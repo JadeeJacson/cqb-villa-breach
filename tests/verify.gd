@@ -1168,8 +1168,9 @@ func _check_scenario_table() -> void:
     _ok(Objectives.raid_done(true, 3, 3), "突袭判据：拆了且收齐才收工")
     _ok(not Objectives.raid_done(true, 2, 3) and not Objectives.raid_done(false, 3, 3),
             "反证：只拆弹或只搜证都不收工")
-    _ok(Objectives.inside_zone(Vector3(-5.8, 3.3, 0.2), Vector3(-5.75, 0.1, 0.0), 3.2),
-            "站没站进圈只按水平距离算（跨层不算，同层偏移算圈内）")
+    _ok(not Objectives.inside_zone(Vector3(-5.8, 3.3, 0.2), Vector3(-5.75, 0.1, 0.0), 3.2)
+            and Objectives.inside_zone(Vector3(-4.0, 0.9, 1.5), Vector3(-5.75, 0.1, 0.0), 3.2),
+            "站没站进圈：跨层不算（二楼正上方），同层偏移算圈内")
     _ok(Objectives.leash_ok(Vector3(0, 0, 0), Vector3(7.5, 0, 0), 8.0)
             and not Objectives.leash_ok(Vector3(0, 0, 0), Vector3(8.5, 0, 0), 8.0),
             "人质牵引 8m 是真门槛（7.5m 跟、8.5m 停）")
@@ -4756,6 +4757,10 @@ func _check_tactics() -> void:
         and Enemy.shout_morale_hit(true, 5.0, true) > Enemy.shout_morale_hit(true, 5.0, false)
         and Enemy.shout_morale_hit(false, 15.0, true) < 10.0,
         "喊话招降要当面：有视线或 6m 内 -20、措手不及 -45，隔墙只 -6（不能刷喊话劝降整栋楼）")
+    var sp_run := Enemy.search_plan(Vector3(0, 0, 0), Vector3(3, 0, 0), Vector3(0, 0, 3))
+    var sp_still := Enemy.search_plan(Vector3(0, 0, 0), Vector3.ZERO, Vector3(0, 0, 3))
+    _ok(sp_run.size() == 3 and sp_run[1].x > 3.0 and sp_still.size() == 2,
+        "搜索路线：最后位置 → 顺移动方向前推 3.5m → 附近一角（静止目标不前推）")
     _ok(Buddy.threat_score(8.0, true, false) > Buddy.threat_score(4.0, false, false),
         "队友优先打正在交战的人（8m 交战 > 4m 未察觉）")
     _ok(Buddy.threat_score(5.0, false, true) > Buddy.threat_score(4.0, false, false),
@@ -5569,7 +5574,7 @@ func _check_sound_anchoring() -> void:
     far.set("alertness", 5.0)
     far.set("state", Enemy.State.ALERT)
     far.set("_nav_active", true)
-    far.call("_process", 0.02)        # 回落与回巡逻这一段在 _process 里，不在 _physics_process
+    far.call("_physics_process", 0.02)   # 2026-10：AI 逻辑整体挪到固定物理帧，回落与回巡逻在 _physics_process 里
     _ok(int(far.state) == int(Enemy.State.PATROL),
         "安静下来之后走动着的人也能回巡逻（以前这条要 not _nav_active，永远卡住）")
 

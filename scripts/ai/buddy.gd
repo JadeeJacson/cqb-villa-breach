@@ -314,6 +314,15 @@ func _process(delta: float) -> void:
         _player = get_tree().get_first_node_in_group("player") as Player
         if _player == null:
             return
+    _update_gun_aim(delta)
+    _update_order_label()
+
+
+## 逻辑层（固定物理帧）：扫敌、命令、走位、开火 —— move_and_slide 只该在这里调。
+## 倒地流血仍在 _process（那是计时器，不涉及移动；回归也是直接驱动它的）。
+func _physics_process(delta: float) -> void:
+    if is_dead or is_downed or _player == null or not is_instance_valid(_player):
+        return
     if not _stocked and _player.weapon_mgr != null:
         # 投掷物按玩家携带量的两倍配（制作人的第 8 条）：他是前锋，闪光是主要工具。
         # 在这里现取而不是写死数字，以后改玩家的携带量不用记得同步第二处。
@@ -333,8 +342,6 @@ func _process(delta: float) -> void:
 
     _tick_behavior(delta)
     _tick_firing(delta)
-    _update_gun_aim(delta)
-    _update_order_label()
 
 
 func _scan_enemies() -> void:

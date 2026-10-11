@@ -97,7 +97,13 @@ static func is_complete(op: int, s: Dictionary) -> bool:
 # ============================================================
 
 ## 在圈里吗（只算水平距离：二楼站在客厅正上方不该算守住了客厅）
+## 旧实现只比 XZ，注释说跨层不算、代码却算了（测试也照着错的写）。现在加层高门槛：
+## |dy| 超过 ZONE_DY 就是别的楼层。1.8m 小于一层层高（~3.2m），又大于脚底/胶囊中心的差。
+const ZONE_DY := 1.8
+
 static func inside_zone(at: Vector3, center: Vector3, radius: float) -> bool:
+    if absf(at.y - center.y) > ZONE_DY:
+        return false
     var a := Vector2(at.x, at.z)
     var b := Vector2(center.x, center.z)
     return a.distance_to(b) <= radius

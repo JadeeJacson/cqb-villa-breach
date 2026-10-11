@@ -302,8 +302,10 @@ func _check_table() -> void:
             "统一入口 is_complete 与各条判据一致")
     _ok(not Objectives.is_complete(7, {}), "未知玩法编号不判收工（match 落到默认分支）")
     # 圈内外只按水平距离：站在二楼客厅正上方不该算守住了客厅
-    _ok(Objectives.inside_zone(Vector3(-5.8, 3.3, 0.2), Vector3(-5.75, 0.1, 0.0), 3.2),
-            "圈内外只按水平距离（跨层不算，同层偏移算圈内）")
+    _ok(not Objectives.inside_zone(Vector3(-5.8, 3.3, 0.2), Vector3(-5.75, 0.1, 0.0), 3.2),
+            "跨层不算圈内（二楼站在客厅正上方）")
+    _ok(Objectives.inside_zone(Vector3(-4.0, 0.9, 1.5), Vector3(-5.75, 0.1, 0.0), 3.2),
+            "同层偏移算圈内")
     _ok(not Objectives.inside_zone(Vector3(0.0, 0.1, 13.0), Vector3(-5.75, 0.1, 0.0), 3.2), "圈外算圈外")
     _ok(Objectives.leash_ok(Vector3(0, 0, 0), Vector3(7.5, 0, 0), 8.0), "牵引 7.5m：他跟得上")
     _ok(not Objectives.leash_ok(Vector3(0, 0, 0), Vector3(8.5, 0, 0), 8.0), "反证：8.5m 外他停下等你")
@@ -513,7 +515,7 @@ func _tick_hold(which: String = "别墅") -> void:
             if n == null or not is_instance_valid(n):
                 continue
             var d := n.global_position.distance_to(center)
-            # 水平距离才是玩法认的那一条（Objectives.inside_zone 只算 XZ），
+            # 水平距离才是玩法认的那一条（Objectives.inside_zone 算 XZ 并带层高门槛），
             # 三维距离会把"隔一层楼板"混进来；房间名也不能直接信 Rooms.room_at ——
             # 那张 AABB 表是故意允许重叠、按表序取第一个命中（为了遮挡剔除），
             # 地下一层的 y 区间上沿正好压到 0.1，所以站在客厅地板上的 y=0.1 会被读成「地下大厅」。

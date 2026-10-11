@@ -468,12 +468,21 @@ func _part(mat: StandardMaterial3D, size: Vector3, pos: Vector3) -> MeshInstance
 #  感知
 # ============================================================
 
+## 画面层（每渲染帧）：关节树、受击后仰、枪口朝向 —— 只管"看起来"，不动逻辑。
 func _process(delta: float) -> void:
     # 关节树每帧都要走，所以放在**所有提前返回之前**。
-    # 下面两处 return 会跳过姿势插值：已死亡（downed 的手足收拢永远平滑不进去，
-    # 人就那么直挺挺地砸下去）、以及场上没有玩家（投降/上铐的人姿态会冻住）。
     _apply_flinch(delta)
     _update_rig(delta)
+    if state == State.DEAD or state == State.ARRESTED:
+        return
+    if _player != null and is_instance_valid(_player):
+        _update_gun_aim(delta)
+
+
+## 逻辑层（固定 60Hz 物理帧）：感知、状态机、寻路与 move_and_slide。
+## 以前整套 AI 都跑在 _process 里：move_and_slide 在渲染帧里调用（帧率越高越抖、
+## 物理与导航避让回调对不上拍），144Hz 显示器上每秒的射线/寻路请求还是 60Hz 的 2.4 倍。
+func _physics_process(delta: float) -> void:
     if state == State.DEAD or state == State.ARRESTED:
         return
     if _blind_timer > 0.0:
@@ -518,7 +527,6 @@ func _process(delta: float) -> void:
             _update_vision()
 
     _update_state(delta)
-    _update_gun_aim(delta)
 
 
 func _update_vision() -> void:
@@ -530,6 +538,8 @@ func _update_vision() -> void:
         _los_lost_time = 0.0
         _last_seen_pos = node.global_position
         _last_seen_valid = true
+        var cbv := node as CharacterBody3D
+        _last_seen_vel = Vector3(cbv.velocity.x, 0.0, cbv.velocity.z) if cbv != null else Vector3.ZERO
         if state in [State.PATROL, State.SUSPICIOUS, State.ALERT, State.SEARCH]:
             _enter_combat(true)
     else:
@@ -815,9 +825,35 @@ func _enter_combat(shout: bool) -> void:
             AudioManager.play_3d("voice_contact", global_position, -5.0, randf_range(0.95, 1.05), 26.0)
 
 
+## 搜索不是"走到最后看见的点转一圈就回家"：
+## ① 最后看见的位置 → ② 顺着他当时的移动方向往前 3.5m（人是会跑的）→ ③ 附近一个随机角落。
+## 每到一个点停下环顾 1.2s 再去下一个；三处都扑空才回巡逻。点都先吸附到导航面，落不上就跳过。
+const SEARCH_LOOK := 1.2
+const SEARCH_LEAD := 3.5
+var _last_seen_vel := Vector3.ZERO
+var _search_pts: Array[Vector3] = []
+
+
+static func search_plan(last_pos: Vector3, last_vel: Vector3, jitter: Vector3) -> Array[Vector3]:
+    var pts: Array[Vector3] = [last_pos]
+    var v := Vector3(last_vel.x, 0.0, last_vel.z)
+    if v.length() > 0.4:
+        pts.append(last_pos + v.normalized() * SEARCH_LEAD)
+    pts.append(last_pos + Vector3(jitter.x, 0.0, jitter.z))
+    return pts
+
+
 func _enter_search() -> void:
     state = State.SEARCH
-    _nav_to(_last_seen_pos)
+    _suspect_look_timer = 0.0
+    var ang := randf() * TAU
+    var plan := search_plan(_last_seen_pos, _last_seen_vel, Vector3(cos(ang), 0.0, sin(ang)) * randf_range(2.5, 4.5))
+    _search_pts.clear()
+    for i in plan.size():
+        var p := plan[i] if i == 0 else _nav_snap(plan[i])
+        if p != Vector3.INF:
+            _search_pts.append(p)
+    _nav_to(_search_pts.pop_front() if not _search_pts.is_empty() else _last_seen_pos)
 
 
 func _alert_to(pos: Vector3) -> void:
@@ -894,7 +930,10 @@ func _tick_search(delta: float) -> void:
         _hold(delta)
         _suspect_look_timer += delta
         rotation.y += delta * 1.8
-        if _suspect_look_timer > 3.0:
+        if _suspect_look_timer > SEARCH_LOOK and not _search_pts.is_empty():
+            _suspect_look_timer = 0.0
+            _nav_to(_search_pts.pop_front())
+        elif _suspect_look_timer > 3.0:
             state = State.PATROL
             _suspect_look_timer = 0.0
 
