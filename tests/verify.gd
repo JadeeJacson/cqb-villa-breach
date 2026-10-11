@@ -4752,8 +4752,10 @@ func _check_tactics() -> void:
         and Enemy.fov_cos_for(Enemy.State.COMBAT) < -1.0,
         "视野：巡逻 ±55° < 起疑/搜索 ±75°（不再 360° 透视）< 交战不限")
     _ok(Enemy.shout_morale_hit(true, 15.0) == 20.0 and Enemy.shout_morale_hit(false, 4.0) == 20.0
-        and Enemy.shout_morale_hit(false, 15.0) < 10.0,
-        "喊话招降要当面：有视线或 6m 内 -20，隔墙只 -6（不能刷喊话劝降整栋楼）")
+        and Enemy.shout_morale_hit(false, 15.0) < 10.0
+        and Enemy.shout_morale_hit(true, 5.0, true) > Enemy.shout_morale_hit(true, 5.0, false)
+        and Enemy.shout_morale_hit(false, 15.0, true) < 10.0,
+        "喊话招降要当面：有视线或 6m 内 -20、措手不及 -45，隔墙只 -6（不能刷喊话劝降整栋楼）")
     _ok(Buddy.threat_score(8.0, true, false) > Buddy.threat_score(4.0, false, false),
         "队友优先打正在交战的人（8m 交战 > 4m 未察觉）")
     _ok(Buddy.threat_score(5.0, false, true) > Buddy.threat_score(4.0, false, false),

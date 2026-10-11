@@ -660,7 +660,9 @@ func _on_heard(pos: Vector3, radius: float, kind: StringName, source: Node) -> v
     # 但只有"当面喊"才是招降：看得见喊话的人或 6m 内才整额 -20；隔墙听见只算 -6。
     # 以前隔着三面墙每 2.5s 喊一次，20m 内所有人一起掉士气，刷喊话就能劝降整栋楼。
     if kind == SoundBus.SHOUT:
-        morale -= shout_morale_hit(_has_los, d)
+        # 还没进入交战就被人当面喝住 = 被打了个措手不及，额外再掉一截（CQB 的"出其不意"）
+        var caught := state == State.PATROL or state == State.SUSPICIOUS
+        morale -= shout_morale_hit(_has_los or (_player != null and is_instance_valid(_player) and _can_see_node(_player)), d, caught)
     # 队友的枪声不是玩家的位置：给他一点警觉、枪口转向那边，但人不离哨位。
     # 以前 Buddy 的枪声和玩家的一模一样，等于玩家一开火整栋房子都知道了。
     if source is Buddy:
@@ -670,9 +672,12 @@ func _on_heard(pos: Vector3, radius: float, kind: StringName, source: Node) -> v
     _react_to_sound(pos, kind)
 
 
-## 喊话的士气打击（纯函数）：当面（有视线或 6m 内）20，隔墙 6。
-static func shout_morale_hit(face_to_face: bool, dist: float) -> float:
-    return 20.0 if face_to_face or dist < 6.0 else 6.0
+## 喊话的士气打击（纯函数）：当面（有视线或 6m 内）20，隔墙 6；当面且他还没进入交战（措手不及）45。
+static func shout_morale_hit(face_to_face: bool, dist: float, caught_off_guard: bool = false) -> float:
+    var close := face_to_face or dist < 6.0
+    if not close:
+        return 6.0
+    return 45.0 if caught_off_guard else 20.0
 
 
 ## 声音的响应半径（离声源多远才值得离开口）与「自家区域」的半径。
@@ -772,7 +777,9 @@ func _on_other_died(enemy: Node) -> void:
         return
     var e := enemy as Enemy
     var d := global_position.distance_to(e.global_position)
-    if d < 14.0:
+    # 隔层不算"目击"：楼上倒了一个人，楼下的人听得见枪声（那走听觉），但没看见、也不该冲过去。
+    # 以前 14m 球形半径穿楼板，二楼开一枪一楼整队"冲向队友倒下处"。
+    if d < 14.0 and absf(e.global_position.y - global_position.y) < 2.2:
         _witness_deaths += 1
         alertness = clampf(alertness + 35.0, 0.0, 100.0)
         if randf() < 0.35:
