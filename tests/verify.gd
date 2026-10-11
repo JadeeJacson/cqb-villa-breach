@@ -26,6 +26,7 @@ const Missions = preload("res://scripts/world/missions.gd")
 const Objectives = preload("res://scripts/world/objectives.gd")
 const Scenarios = preload("res://scripts/world/scenarios.gd")
 const Motel = preload("res://scripts/world/motel_builder.gd")
+const MallBuilder = preload("res://scripts/world/mall_builder.gd")
 const GetawayTruckScript = preload("res://scripts/world/getaway_truck.gd")
 const PerfProbeScript = preload("res://scripts/ui/perf_probe.gd")
 ## 枪械零件表：`gun_kit.gd` 不注册 class_name（headless 的全局类表可能没更新），只能 preload。
@@ -165,10 +166,10 @@ func _bootstrap() -> void:
     GameState.difficulty = GameState.DIFF_STANDARD
     GameState.level_variant = 0
     GameState.mission = 0        # 别墅：全套几何/动线断言钉的都是这一张图
-    # 战术档也要钉回 0：制作人可以在游戏里按 F5 把它留在 user://settings.cfg，
-    # 而回归读的就是那份存档 —— 不钉的话"出厂默认关"那条断言会被他的偏好弄红
+    # 战术档钉到出厂默认 2（全开）：回归要测玩家真正玩到的那套 AI。制作人可以按 F5 把别的档
+    # 留在 user://settings.cfg，而回归读的就是那份存档 —— 不钉的话会被他的偏好弄红
     # （硬核+雨夜那次 5 条一起红，就是这个坑；凡新增持久化可选项都要一起钉）。
-    GameState.enemy_tactics = 0
+    GameState.enemy_tactics = 2
     # 玩法也钉回清剿：这一条不是可选的偏好钉法，是 V5.x 加了 op 这个持久化字段之后的必需项 ——
     # 上面那些几何断言（12 名嫌犯、7/3/2 的类型摊布、清空全部敌人收尾）说的都是清剿那一局。
     # 漏钉的话，任何一局把 op 存成 3（突袭）的会话都会让这里读到 9 人 / 5/2/2，
@@ -2069,6 +2070,9 @@ func _check_mall() -> void:
     _ok(_group("doors").size() >= 22, "商场有 %d 扇门" % _group("doors").size())
     _ok(_group("enemies").size() == 19, "商场按标准档摆了 18 名嫌犯 + 1 名司机 = 19（实际 %d）" % _group("enemies").size())
     _ok(_group("hostages").size() >= 3, "商场绑着 %d 名人质" % _group("hostages").size())
+    var ec_m := int(_main.get("enemy_count"))
+    _ok(ec_m == _group("enemies").size(),
+        "商场收工账把卡车司机也算进去（enemy_count=%d，场上 %d）——不会打死司机就提前判胜" % [ec_m, _group("enemies").size()])
     _ok(_group("evidence").size() == 6, "商场有 %d 处物证" % _group("evidence").size())
 
     var nav := _main.get_node_or_null("NavRegion") as NavigationRegion3D
@@ -2190,7 +2194,10 @@ func _check_mall() -> void:
         if enemy == null or enemy.is_dead:
             continue
         var p := (e as Node3D).global_position
-        if (p.z < -10.0 and p.x > -2.0 and p.x < 4.0) or p.z < -19.0:
+        # 判据区 = 两处截击位本身：临街正门 (|x|<4, z<-18) 与月台门口 (x∈[-1,5], z∈[-13,-5.5])。
+        # 旧判据是 `(z<-10 且 -2<x<4) 或 z<-19`：既把月台门口 z=-8 的两个 rush 哨位整个漏掉，
+        # 又把 x=-22 的超市角落算进"正门"（实测数到的 2 人就是月台 hold + 超市巡逻）。
+        if (p.z < -18.0 and absf(p.x) < 4.0) or (p.z > -13.0 and p.z < -5.5 and p.x > -1.0 and p.x < 5.0):
             rush_total += 1
             if String(enemy.behavior) == "rush":
                 rush_ok += 1
@@ -2199,6 +2206,30 @@ func _check_mall() -> void:
             if String(enemy.behavior) == "hold":
                 hold_ok += 1
     _ok(rush_total >= 1 and rush_ok >= 1, "装卸月台/临街正门 %d 名敌人中至少 1 名是 rush（实际 %d 名）" % [rush_total, rush_ok])
+    # 2026-10 重构：抽签保底截击位 + 兵种与姿态一致 + 三档人数
+    var no_rush_seeds := 0
+    var kind_clash := 0
+    for sd_i in 40:
+        var idx_all: Array[int] = MallBuilder.enemy_pick(5000 + sd_i)
+        MallBuilder._ensure_rush_post(idx_all, 18)
+        var pk := idx_all.slice(0, 18)
+        var has_r := false
+        for ii in pk:
+            if String(MallBuilder.SPAWNS[ii].get("behavior", "")) == "rush":
+                has_r = true
+        if not has_r:
+            no_rush_seeds += 1
+        var kd := MallBuilder.assign_kinds(pk, MallBuilder.MALL_PLANS[1])
+        for ii in kd.keys():
+            if int(kd[ii]) == Enemy.Kind.RUSH and String(MallBuilder.SPAWNS[ii].get("behavior", "")) == "hold":
+                kind_clash += 1
+    _ok(no_rush_seeds == 0, "商场 40 个种子都至少抽中 1 个截击位（缺 %d 个）" % no_rush_seeds)
+    _ok(kind_clash == 0, "商场冲锋兵种从不发给 hold 岗（冲突 %d 次）" % kind_clash)
+    _ok(int(MallBuilder.mall_plan(GameState.DIFF_PLAN[0])["enemies"]) == 14
+        and int(MallBuilder.mall_plan(GameState.DIFF_PLAN[1])["enemies"]) == 18
+        and int(MallBuilder.mall_plan(GameState.DIFF_PLAN[2])["enemies"]) == 22
+        and int(MallBuilder.mall_plan({})["enemies"]) == 18,
+        "商场三档人数 14/18/22 随难度走，不再写死 18")
     _ok(hold_total >= 3 and hold_ok >= 1, "后仓/影院深处 %d 名敌人中至少 1 名是 hold（实际 %d 名）" % [hold_total, hold_ok])
 
     # 1F → 2F 扶梯可达
@@ -4710,10 +4741,27 @@ func _check_tactics() -> void:
     # 这条要问"新建一份 GameState"，不能问 autoload 那个 —— _bootstrap 已经把它钉成 0 了，
     # 拿被钉过的值当"出厂默认"是恒真断言；而制作人真能按 F5 把 1/2 写进 user://settings.cfg。
     var fresh_gs = load("res://scripts/core/game_state.gd").new()
-    _ok(int(fresh_gs.get("enemy_tactics")) == 0,
-        "出厂默认「关」＝逐字老行为（制作人 2026-10-09 拍的）")
+    _ok(int(fresh_gs.get("enemy_tactics")) == GameState.TACTICS_SQUAD,
+        "出厂默认「全开」（2026-10 重构：战术层转正，F5 可切回关）")
     fresh_gs.free()
-    _ok(GameState.enemy_tactics == 0, "回归基线已把战术档钉回 0（不钉就会被他自己的偏好弄红）")
+    _ok(GameState.enemy_tactics == 2, "回归基线已把战术档钉到出厂默认 2（不钉就会被他自己的偏好弄红）")
+    # 2026-10 重构：视野 / 队友选目标 / 弹道安全（纯函数）
+    _ok(Enemy.fov_cos_for(Enemy.State.PATROL) > Enemy.fov_cos_for(Enemy.State.SEARCH)
+        and Enemy.fov_cos_for(Enemy.State.SEARCH) > -1.0
+        and Enemy.fov_cos_for(Enemy.State.SUSPICIOUS) > -1.0
+        and Enemy.fov_cos_for(Enemy.State.COMBAT) < -1.0,
+        "视野：巡逻 ±55° < 起疑/搜索 ±75°（不再 360° 透视）< 交战不限")
+    _ok(Enemy.shout_morale_hit(true, 15.0) == 20.0 and Enemy.shout_morale_hit(false, 4.0) == 20.0
+        and Enemy.shout_morale_hit(false, 15.0) < 10.0,
+        "喊话招降要当面：有视线或 6m 内 -20，隔墙只 -6（不能刷喊话劝降整栋楼）")
+    _ok(Buddy.threat_score(8.0, true, false) > Buddy.threat_score(4.0, false, false),
+        "队友优先打正在交战的人（8m 交战 > 4m 未察觉）")
+    _ok(Buddy.threat_score(5.0, false, true) > Buddy.threat_score(4.0, false, false),
+        "队友目标有滞回：近 1m 的新目标不抢走当前目标")
+    _ok(Buddy.line_has_friend(Vector3.ZERO, Vector3(0, 0, -10), [Vector3(0.3, 0, -5)])
+        and not Buddy.line_has_friend(Vector3.ZERO, Vector3(0, 0, -10), [Vector3(2.0, 0, -5)])
+        and not Buddy.line_has_friend(Vector3.ZERO, Vector3(0, 0, -10), [Vector3(0.2, 0, -12)]),
+        "队友弹道安全：玩家/人质贴着弹道就不开火，旁边或目标身后不算")
     _ok(GameState.tactics_level_of(9) == 2 and GameState.tactics_level_of(-3) == 0,
         "越界编号夹回表尾（与难度／时段／任务／玩法同一约定）")
     _ok(GameState.TACTICS_NAMES[0] == "关",

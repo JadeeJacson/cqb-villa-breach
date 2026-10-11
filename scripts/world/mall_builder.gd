@@ -998,6 +998,50 @@ static func enemy_pick(sd: int) -> Array[int]:
 	return indices
 
 
+## 商场三档排布（休闲 / 标准 / 硬核）。DIFF_PLAN 是按别墅 12 嫌犯设计的，商场面积约 2.5 倍，
+## 所以不直接套用人数，而是按档位映射：9→14、12→18、14→22（plan §6.2 Q5）。
+const MALL_PLANS := [
+	{"enemies": 14, "marksmen": 2, "rush": 4},
+	{"enemies": 18, "marksmen": 3, "rush": 5},
+	{"enemies": 22, "marksmen": 4, "rush": 6},
+]
+
+
+static func mall_plan(plan: Dictionary) -> Dictionary:
+	if plan.is_empty() or not plan.has("enemies"):
+		return MALL_PLANS[1]
+	var n := int(plan["enemies"])
+	if n <= 10:
+		return MALL_PLANS[0]
+	if n >= 14:
+		return MALL_PLANS[2]
+	return MALL_PLANS[1]
+
+
+## 「迎玩家」截击位（SPAWNS 里显式写了 behavior=rush 的哨位）至少抽中一个。
+## 原来纯洗牌：正门两处 (±1,-19) 离出生点只有 2m，永远被 9m 安全圈剔掉，
+## 剩下月台门口那两处能否进前 N 全凭运气 —— 于是回归时不时报「月台/正门 0 名 rush」。
+## 只在缺的时候做**一次交换**（把最靠前的截击位换进第 n-1 格），其余布点与随机流都不动。
+static func _ensure_rush_post(indices: Array[int], n: int) -> void:
+	if n <= 0 or indices.size() <= n:
+		return
+	for i in n:
+		if String(SPAWNS[indices[i]].get("behavior", "")) == "rush":
+			return
+	for j in range(n, indices.size()):
+		if String(SPAWNS[indices[j]].get("behavior", "")) == "rush":
+			# 换掉前 n 个里最后一个"没写行为"的普通巡逻位，别把 hold 岗挤掉
+			var slot := n - 1
+			for k in range(n - 1, -1, -1):
+				if String(SPAWNS[indices[k]].get("behavior", "")) == "":
+					slot = k
+					break
+			var tmp := indices[slot]
+			indices[slot] = indices[j]
+			indices[j] = tmp
+			return
+
+
 static func _behavior_for(p: Vector3) -> String:
 	for def in SPAWNS:
 		if (def["pos"] as Vector3) == p and String(def.get("behavior", "")) != "":
@@ -1022,8 +1066,21 @@ static func assign_kinds(picked: Array, plan: Dictionary) -> Dictionary:
 		var q: Vector3 = SPAWNS[idx]["pos"]
 		if kinds.has(idx):
 			continue
-		# 临街正门 + 装卸月台 = 截击位
-		if q.z > 20.0 or (q.z < -10.0 and q.x > 0.0 and q.x < 5.0):
+		# 截击位：先给"行为就是 rush"的哨位（兵种与姿态一致），再给月台门口一带。
+		# 原来这里写的是 `q.z > 20.0`（正门其实在北墙 z=-22，永远匹配不到），
+		# 而且会把 RUSH 兵种发给显式 hold 的月台岗 —— 冲锋兵蹲着守点，兵种和行为互相打架。
+		if _behavior_for(q) == "rush":
+			kinds[idx] = Enemy.Kind.RUSH
+			rush_left -= 1
+	for idx in picked:
+		if rush_left <= 0:
+			break
+		if kinds.has(idx):
+			continue
+		var q: Vector3 = SPAWNS[idx]["pos"]
+		if _behavior_for(q) == "hold":
+			continue
+		if q.z < -6.0 and q.x > -1.0 and q.x < 5.0:
 			kinds[idx] = Enemy.Kind.RUSH
 			rush_left -= 1
 	return kinds
@@ -1034,14 +1091,15 @@ static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary = {}) -> int:
 		return 0
 	# 商场图标准档 18 嫌犯——DIFF_PLAN 是按 12 嫌犯设计的（前两图契约值不动），
 	# 这里按 plan §6.2 Q5 ★ 推荐：14/18/22 写自己的 PLAN_STD。
-	const PLAN_STD := {"enemies": 18, "marksmen": 3, "rush": 5}
-	var use_plan: Dictionary = plan if not plan.is_empty() else PLAN_STD
-	# 就算 plan 传了（main.gd 传 DIFF_PLAN），这里也按 mall 自己的标准覆盖
-	use_plan = PLAN_STD
+	# 以前这里无条件 `use_plan = PLAN_STD`，结果商场三档难度人数完全一样（注释写着 14/18/22 却没兑现）。
+	# 现在按传进来的 DIFF_PLAN 档位映射到商场自己的表；没传 = 标准档（回归契约 18 人不变）。
+	var use_plan := mall_plan(plan)
 	seed(sd)
 	_used.clear()
 	var indices := enemy_pick(sd)
-	var picked := indices.slice(0, mini(int(use_plan["enemies"]), indices.size()))
+	var n_pick := mini(int(use_plan["enemies"]), indices.size())
+	_ensure_rush_post(indices, n_pick)
+	var picked := indices.slice(0, n_pick)
 	var holder := Node3D.new()
 	holder.name = "Enemies"
 	root.add_child(holder)

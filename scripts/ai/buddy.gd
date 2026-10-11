@@ -338,23 +338,65 @@ func _process(delta: float) -> void:
 
 
 func _scan_enemies() -> void:
-    # 玩家开过枪的方向优先扫
+    # 选目标按「威胁分」而不是单纯最近：正在交战/正对着我们的人优先，
+    # 当前目标有滞回加成（别每 0.15s 在两个人之间来回甩枪口）。
     var best: Enemy = null
-    var best_d := INF
+    var best_s := -INF
     for e in get_tree().get_nodes_in_group("enemies"):
         var o := e as Enemy
         if o == null or o.state == o.State.DEAD or o.state == o.State.SURRENDER or o.state == o.State.ARRESTED:
             continue
         if not _can_see(o):
             continue
-        var d := global_position.distance_squared_to(o.global_position)
-        if d < best_d:
-            best_d = d
+        var d := global_position.distance_to(o.global_position)
+        var sc := threat_score(d, o.state == o.State.COMBAT, o == _target)
+        if sc > best_s:
+            best_s = sc
             best = o
     _target = best
     _has_los = best != null
     if _has_los:
         _last_seen = best.global_position
+
+
+## 威胁分（纯函数，回归直接问）：近的高；已经在交战的人 +6m 当量；当前目标 +3m 当量滞回。
+static func threat_score(dist: float, in_combat: bool, is_current: bool) -> float:
+    var sc := -dist
+    if in_combat:
+        sc += 6.0
+    if is_current:
+        sc += 3.0
+    return sc
+
+
+## 这一枪的弹道上有没有自己人：玩家或人质离"枪口→目标"线段不到 0.55m 就不开火。
+## 以前队友的射线 mask 不含玩家层、命中人质也只是什么都不发生 —— 看上去就是隔着玩家/人质开枪。
+static func line_has_friend(from: Vector3, to: Vector3, friends: Array, r: float = 0.55) -> bool:
+    var seg := to - from
+    var L2 := seg.length_squared()
+    if L2 < 0.01:
+        return false
+    for f in friends:
+        var p: Vector3 = f
+        var t := clampf((p - from).dot(seg) / L2, 0.0, 1.0)
+        if t <= 0.02 or t >= 0.98:
+            continue
+        if (from + seg * t).distance_to(p) < r:
+            return true
+    return false
+
+
+func _friend_points() -> Array:
+    var pts: Array = []
+    if _player != null and is_instance_valid(_player) and not _player.is_dead:
+        pts.append(_player.global_position + Vector3.UP * 0.6)
+        pts.append(_player.global_position + Vector3.UP * 1.3)
+    for h in get_tree().get_nodes_in_group("hostages"):
+        var hn := h as Node3D
+        if hn != null:
+            pts.append(hn.global_position + Vector3.UP * 0.5)
+            pts.append(hn.global_position + Vector3.UP * 1.1)
+    return pts
 
 
 func _can_see(e: Enemy) -> bool:
@@ -971,6 +1013,10 @@ func _tick_firing(_delta: float) -> void:
     _fire_cooldown -= _delta
     if _fire_cooldown > 0.0:
         return
+    # 弹道上有玩家或人质 → 这一拍不打，等 0.25s 再看（他会继续瞄着，不丢目标）
+    if line_has_friend(_muzzle.global_position, _target.global_position + Vector3.UP * 1.15, _friend_points()):
+        _fire_cooldown = 0.25
+        return
     if _burst_left <= 0:
         _burst_left = randi_range(3, 5)
         _fire_cooldown = 0.0
@@ -999,12 +1045,16 @@ func _fire_one_shot() -> void:
     var end_pos := muzzle + dir * 50.0
     if not hit.is_empty():
         end_pos = hit.position
-        if hit.collider == _target:
+        var c: Object = hit.collider
+        if c == _target:
             _target.take_damage(randf_range(11.0, 15.0), false, muzzle, self)
+        elif c is Enemy:
+            # 子弹是真的：挡在目标前面的另一个持枪嫌犯照样中弹；举手/戴铐的人不算（不替玩家犯处决）
+            var other := c as Enemy
+            if not other.out_of_fight():
+                other.take_damage(randf_range(11.0, 15.0), false, muzzle, self)
         else:
-            var c: Object = hit.collider
-            if not (c is Enemy):
-                Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
+            Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
     AudioManager.play_3d("buddy_shot", muzzle, -7.0, randf_range(0.97, 1.03), 60.0)
     SoundBus.ping(muzzle, SoundBus.GUNSHOT, 0.55, self)
     Effects.tracer(muzzle, end_pos)

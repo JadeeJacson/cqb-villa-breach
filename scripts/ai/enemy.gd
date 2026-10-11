@@ -72,6 +72,23 @@ static func behavior_of_kind(k: int) -> String:
 ## 所以难度只改这一处入口；const 原表不许运行时改（三个类型共用一份）。
 var _cfg: Dictionary = {}
 const SIGHT_FOV_COS := cos(deg_to_rad(55.0))
+## 起疑/戒备/搜索时视野放宽到 ±75°（端着枪四处扫），但**不是**全向。
+## 以前只有 PATROL 限视角，其它状态都是 360° 透视 —— 背对玩家在搜房的人照样"看见"身后的你，
+## 绕后/背刺的玩法因此不成立。COMBAT 仍不限（他正盯着目标转身）。
+const SIGHT_FOV_ALERT_COS := cos(deg_to_rad(75.0))
+## 贴身感知：这么近的人哪怕在背后也会察觉（脚步、呼吸、衣服摩擦）。蹲着走只算一半。
+const SIGHT_NEAR_SENSE := 1.6
+
+
+## 当前状态下的视野余弦门槛；-2 = 不限视角。纯函数，回归直接喂状态问。
+static func fov_cos_for(st: int) -> float:
+    match st:
+        State.PATROL:
+            return SIGHT_FOV_COS
+        State.SUSPICIOUS, State.ALERT, State.SEARCH:
+            return SIGHT_FOV_ALERT_COS
+        _:
+            return -2.0
 ## 时段不只是氛围：路线图要求「白天更容易被发现」得连 AI 视野与听觉一起改。
 ## V3.5 故意只改了氛围表，所以那句话当时其实没兑现。0 号「夜间」必须是逐字的 1.0 ——
 ## 制作人实机验过的那一版强度就是它，加一档不等于顺手把已验的那版重调一遍。
@@ -567,9 +584,12 @@ func _can_see_node(n: Node3D) -> bool:
     var dist := to_p.length()
     var dir := to_p / dist
 
-    # 朝向限制（FOV ~110°）
+    # 朝向限制：巡逻 ±55°、起疑/戒备/搜索 ±75°、交战不限；贴身 1.6m 内不看朝向（蹲行减半）
     var facing := -global_transform.basis.z
-    if state == State.PATROL and facing.dot(dir) < SIGHT_FOV_COS:
+    var near_r := SIGHT_NEAR_SENSE
+    if n is Player and (n as Player).is_crouched():
+        near_r *= 0.5
+    if facing.dot(dir) < fov_cos_for(state) and dist > near_r:
         return false
 
     # 视距：夜间 15m，手电打亮那段 30m，蹲着更近，最近开过火 +12，再按时段缩放
@@ -585,7 +605,17 @@ func _can_see_node(n: Node3D) -> bool:
         return false
 
     var hit := _ray(eye, dir, dist, 1 | 2 | 4)
-    return not hit.is_empty() and hit.collider == n
+    if not hit.is_empty() and hit.collider == n:
+        return true
+    # 胸口被矮掩体挡住时再看一眼头：探出半个脑袋的人是看得见的（玩家看敌人也是这个规则）。
+    # 只在胸口不通时才多打这一条射线，开销只落在"掩体后"的少数情况上。
+    var head := (n as Player).eye_position() if n is Player else n.global_position + Vector3.UP * 1.55
+    var to_h := head - eye
+    var dh := to_h.length()
+    if dh < 0.05 or dh > max_dist:
+        return false
+    var hit2 := _ray(eye, to_h / dh, dh + 0.3, 1 | 2 | 4)
+    return not hit2.is_empty() and hit2.collider == n
 
 
 ## 当前交战目标（无效则回退玩家）
@@ -627,8 +657,10 @@ func _on_heard(pos: Vector3, radius: float, kind: StringName, source: Node) -> v
     if kind == SoundBus.GUNSHOT or kind == SoundBus.GUNSHOT_SUPPRESSED:
         _player_fired_timer = 5.0
     # 玩家喊「警察！放下武器！」：听得见就得掉士气，这是招降而不是暴露位置
+    # 但只有"当面喊"才是招降：看得见喊话的人或 6m 内才整额 -20；隔墙听见只算 -6。
+    # 以前隔着三面墙每 2.5s 喊一次，20m 内所有人一起掉士气，刷喊话就能劝降整栋楼。
     if kind == SoundBus.SHOUT:
-        morale -= 20.0
+        morale -= shout_morale_hit(_has_los, d)
     # 队友的枪声不是玩家的位置：给他一点警觉、枪口转向那边，但人不离哨位。
     # 以前 Buddy 的枪声和玩家的一模一样，等于玩家一开火整栋房子都知道了。
     if source is Buddy:
@@ -636,6 +668,11 @@ func _on_heard(pos: Vector3, radius: float, kind: StringName, source: Node) -> v
         _face_timer = 1.2
         return
     _react_to_sound(pos, kind)
+
+
+## 喊话的士气打击（纯函数）：当面（有视线或 6m 内）20，隔墙 6。
+static func shout_morale_hit(face_to_face: bool, dist: float) -> float:
+    return 20.0 if face_to_face or dist < 6.0 else 6.0
 
 
 ## 声音的响应半径（离声源多远才值得离开口）与「自家区域」的半径。
@@ -762,7 +799,10 @@ func _enter_combat(shout: bool) -> void:
     _combat_at = float(Time.get_ticks_msec()) / 1000.0
     _role_until = 0.0
     if shout:
-        EventBus.alert_share.emit(self, _player.global_position)
+        # 报的是"我看见的那个人在哪"：看见的是队友就报队友的位置。
+        # 以前固定报玩家坐标 —— 等于队友一露头，全楼都知道了玩家藏在哪。
+        var seen: Node3D = target if target != null and is_instance_valid(target) else _player
+        EventBus.alert_share.emit(self, seen.global_position)
         if not _shouted_contact:
             _shouted_contact = true
             AudioManager.play_3d("voice_contact", global_position, -5.0, randf_range(0.95, 1.05), 26.0)
@@ -1081,7 +1121,8 @@ func _decide_combat_move() -> void:
     var dist := to_p.length()
 
     # 受伤优先找掩体（每次交战只找一次）
-    if (hp < 70.0 or _witness_deaths > 0) and not _used_cover:
+    # 按满血比例判"受伤"，不写死 70：休闲档满血 80（挨一枪就算重伤）、硬核档 125（掉一半才算）。
+    if (hp < _hp_max * 0.7 or _witness_deaths > 0) and not _used_cover:
         var cover := _find_cover()
         if cover != Vector3.INF:
             _used_cover = true
@@ -1151,40 +1192,14 @@ func _squad_flank_turn() -> bool:
     return idx % 2 == 1
 
 
+## 老路径（战术档 0）也用"此刻是否真挡住威胁"挑掩体。
+## 原来按 meta normal 打分 —— 但四张表 normal 的约定一半相反（见 `_occlusion` 注释），
+## 等于一半时候挑中的是"背后朝敌"的格子。现在与战术层共用 `_pick_cover()` 的判据。
 func _find_cover() -> Vector3:
-    var best := Vector3.INF
-    var best_score := -1e9
-    var to_p := (_tgt().global_position - global_position)
-    to_p.y = 0.0
-    for c in get_tree().get_nodes_in_group("cover_points"):
-        var cp := c as Node3D
-        if cp == null:
-            continue
-        Cover.ensure_surveyed(cp)
-        # 同层贴不住任何标了 cover 的家具、或那件东西矮到"跨过去比蹲下省事" —— 这格不是掩体。
-        # 以前表里的一行坐标谁都能选中，蹲下去可能蹲在一块空地上（别墅走廊那格实测就是这样，
-        # 4df0ac2 把点搬走了；但那只是搬点，判据一直没人给）。
-        if not bool(cp.get_meta(Cover.M_USABLE, false)):
-            continue
-        var d_self := global_position.distance_to(cp.global_position)
-        if d_self > 9.0:
-            continue
-        # 同层判据。`d_self` 是三维距离，所以原来一楼挨打的人可以把三楼那格当"9m 内的掩体"选上，
-        # 然后寻路跑两层楼去蹲 —— 商场实测就是这样：那层的 24 格全贴在 0.43m 的货垛后面被拒之后，
-        # 同层一个可用格都不剩，最近的可用格其实在 2F（y 差 3.7m）。
-        # 与 V4.9 那条回归判据同一个教训："凡问两点多近，先问它们在同一层楼吗。"
-        if absf(cp.global_position.y - global_position.y) > Cover.COVER_FLOOR:
-            continue
-        var d_p := cp.global_position.distance_to(_tgt().global_position)
-        if d_p < 3.5:
-            continue
-        # 掩体背向玩家得高分
-        var normal: Vector3 = cp.get_meta("normal", Vector3.UP)
-        var score := normal.dot(to_p.normalized()) - d_self * 0.1
-        if score > best_score:
-            best_score = score
-            best = cp.global_position
-    return best
+    var pick := _pick_cover()
+    if pick.is_empty():
+        return Vector3.INF
+    return (pick["cp"] as Node3D).global_position
 
 
 # ============================================================
@@ -1643,24 +1658,31 @@ func _fire_one_shot() -> void:
     var dmg_lo: float = cfg["dmg"][0]
     var dmg_hi: float = cfg["dmg"][1]
     var shots: int = cfg["shots"]
+    var last_end := muzzle + aim * 40.0
     for i in shots:
         var dir := _cone_dir(aim, spread_deg)
         var hit := _ray(muzzle, dir, 50.0, 1 | 2 | 4)
         var end_pos := muzzle + dir * 50.0
         if not hit.is_empty():
             end_pos = hit.position
-            if hit.collider == t:
+            # 打中的是"我们这边"的任何人都算数：以前只认当前目标，于是瞄着队友打时
+            # 玩家站在弹道上也毫发无伤（子弹穿人）。倒地的队友不再吃伤害（他已经在等救援）。
+            var victim: Object = hit.collider
+            var hittable: bool = victim == t or victim is Player \
+                or (victim is Buddy and not (victim as Buddy).is_downed)
+            if hittable:
                 var dmg := randf_range(dmg_lo, dmg_hi)
                 if shots > 1:
                     dmg *= clampf(1.0 - dist / 16.0, 0.35, 1.0)   # 霰弹距离衰减
-                if t is Player:
-                    (t as Player).damage(dmg, muzzle)
+                if victim is Player:
+                    (victim as Player).damage(dmg, muzzle)
                     if randf() < 0.2:
                         AudioManager.play_3d("voice_confirmed", global_position, -8.0, randf_range(0.95, 1.05), 22.0)
                 else:
-                    t.call("damage", dmg, muzzle)
+                    victim.call("damage", dmg, muzzle)
             else:
                 Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
+        last_end = end_pos
         # 擦身弹道：呼啸声（落点贴近目标就响）
         if end_pos.distance_to(eye) < 2.8 or (hit.is_empty() and randf() < 0.5):
             if t is Player:
@@ -1668,7 +1690,8 @@ func _fire_one_shot() -> void:
 
     var snd := "enemy_shot" if kind != Kind.MARKSMAN else "sniper_shot"
     AudioManager.play_3d(snd, muzzle, -6.0, randf_range(0.94, 1.06) * cfg["voice_pitch"], 55.0)
-    Effects.tracer(muzzle, muzzle + (eye - muzzle).normalized() * 40.0)
+    # 曳光画到真实落点（以前固定画瞄准线 40m —— 打偏/打在掩体上时曳光却穿墙飞向你）
+    Effects.tracer(muzzle, last_end)
     Effects.muzzle_flash(muzzle)
 
 

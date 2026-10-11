@@ -46,6 +46,14 @@ func _ready() -> void:
     # 突袭局留四分之三（对手是时间不是人数），清剿行返回的就是 GameState.diff_cfg() 本身
     enemy_count = map.spawn_enemies(self, GameState.pending_seed,
             Scenarios.initial_plan(GameState.diff_cfg(), GameState.mission, GameState.op))
+    # 收工账按「场上实际有几名嫌犯」记，而不是 builder 的返回值：商场的卡车司机是 build() 时
+    # 另挂的第 19 个 Enemy，不在 spawn_enemies 的返回数里 —— 于是打死司机也计入"已处理"，
+    # 18 个名额满了就提前判胜，场上还站着一个活人（清剿局实测可复现）。
+    var on_field := 0
+    for e in get_tree().get_nodes_in_group("enemies"):
+        if is_ancestor_of(e) and not e.is_queued_for_deletion():
+            on_field += 1
+    enemy_count = maxi(enemy_count, on_field)
     hostage_count = map.spawn_hostages(self, GameState.pending_seed)
     evidence_count = map.spawn_evidence(self, GameState.pending_seed)
 

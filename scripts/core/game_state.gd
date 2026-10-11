@@ -160,7 +160,10 @@ const TACTICS_NAMES := ["关", "标准（掩体／蹲／探头）", "全开（+�
 const TACTICS_COVER := 1          # ≥ 这一档才有掩体／蹲／探头
 const TACTICS_SQUAD := 2          # 这一档再加角色轮换与掩护开火
 
-var enemy_tactics := 0
+## 出厂默认「全开」（2026-10 重构）：掩体/蹲/探头/小队协同这层早就做完并有回归，
+## 却一直默认关着，玩家实际玩到的是只会横移和直冲的老 AI。F5 仍可在局内切回「关」对照。
+## 存档键换成 enemy_tactics_v2：老存档里那个 0 多半只是"保存设置时顺手写下的旧默认值"。
+var enemy_tactics := TACTICS_SQUAD
 
 
 func tactics_name() -> String:
@@ -419,7 +422,7 @@ func _load_settings() -> void:
         # 玩法越界夹回表尾（与难度/时段/图同一约定）；读到的组合在这张图上没排上，
         # 由 lookup 回落成该图的清剿 —— 不在这里报错，也不让存档把游戏搞崩
         op = clampi(int(cfg.get_value("mission", "op", op)), 0, Objectives.count() - 1)
-        enemy_tactics = tactics_level_of(int(cfg.get_value("mission", "enemy_tactics", enemy_tactics)))
+        enemy_tactics = tactics_level_of(int(cfg.get_value("mission", "enemy_tactics_v2", enemy_tactics)))
         # 三个槽各带哪把枪：先把**形状**摆正（改过的存档可能只有两项、写了没登记的号），
         # 而"这把到底给不给用"由 `gun_id()` 在读的时候管——只有它看得见解锁状态。
         var guns_saved: Array = cfg.get_value("loadout", "guns", [])
@@ -452,7 +455,7 @@ func save_settings() -> void:
     cfg.set_value("mission", "level_variant", level_variant)
     cfg.set_value("mission", "id", mission)
     cfg.set_value("mission", "op", op)
-    cfg.set_value("mission", "enemy_tactics", enemy_tactics)
+    cfg.set_value("mission", "enemy_tactics_v2", enemy_tactics)
     cfg.set_value("progress", "best_scores", best_scores)
     cfg.set_value("progress", "records", records)
     cfg.set_value("progress", "career", career)
