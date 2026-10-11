@@ -180,8 +180,43 @@ var hp := 100.0
 var target: Node3D = null          # 当前交战目标：Player 或 Buddy
 ## 警觉值 0~100：所有声音事件按「距离/半径」往里累加，30 起疑去看、70 举枪戒备、看见玩家直接交战
 var alertness := 0.0
+## ============================================================
+##  士气参数表（2026-10-11 收口）
+##  原来这 14 个数散在 6 个函数里（_ready / shout_morale_hit / _on_explosion /
+##  _on_other_died / _update_morale / _rebel），改一个平衡值要满文件找。
+##  **这一轮只是搬家，一个数值都没动** —— 搬家前后同一批固定场景跑出的士气曲线逐帧一致。
+##  下一步（审查稿 2.4 威慑度）要加"性格三档"与"难度乘数"，都只改这张表。
+## ============================================================
+const MORALE := {
+    "start": 100.0,                   # 出生士气
+    "floor_default": 34.0,            # 扛压底线的占位值（_ready 里会被随机覆盖）
+    "floor_min": 30.0,                # 随机带下沿
+    "floor_max": 48.0,                # 随机带上沿：各人扛压不同，避免一屋子人整齐划一地同时举手
+    "aim_drain": 12.0,                # 被玩家准心指着：每秒
+    "recover": 3.0,                   # 没被指着：每秒缓回
+    "suppression_drain": 8.0,         # 弹雨压制：每秒按 _suppression 倍数扣
+    "wound_half": 0.5,                # 血量低于半 → 士气上限压到 cap_wounded
+    "wound_quarter": 0.25,            # 血量低于四分之一 → 压到 cap_critical
+    "cap_wounded": 55.0,
+    "cap_critical": 20.0,             # 半条命都没了：撑不住几秒就会举手
+    "shout_face": 20.0,               # 当面喊话（有视线或 6m 内）
+    "shout_caught": 45.0,             # 当面且他还没进入交战（出其不意）
+    "shout_through_wall": 6.0,        # 隔墙喊话：只掉一点，刷不动一整栋楼
+    "shout_face_dist": 6.0,           # "当面"的距离门槛
+    "witness_death": 25.0,            # 目击队友倒下
+    "flashbang": 40.0,                # 闪光致盲
+    "rebel_bonus": 45.0,              # 反水：士气抬回 底线 + 这个数
+}
+
+## 难度对士气增减的缩放（2026-10-11 只留接口）：DIFF_PLAN 里还没有 `morale_scale` 这个键，
+## 所以今天恒等于 1.0 —— 搬家前后行为完全一致，而审查稿 2.4 要的"难度体现在反应而不是人多"
+## 落地时只往 game_state.gd 的难度表里加一个数即可，不必再动 enemy.gd。
+func _morale_scale() -> float:
+    return float(GameState.diff_cfg().get("morale_scale", 1.0))
+
+
 ## 士气 0~100：被枪口指着、被压制、队友倒下、挨闪光、听玩家喊话都会磨掉；磨到 `_morale_floor` 就举手
-var morale := 100.0
+var morale: float = MORALE["start"]
 
 var is_dead: bool:
     get:
@@ -238,7 +273,7 @@ var _reposition_cd := 0.0
 var _strafe_sign := 1.0
 var _used_cover := false
 var _hp_max := 100.0             # 士气上限随「剩余血量占比」打折，需要知道满血是多少
-var _morale_floor := 34.0        # 各人扛压能力不同，见 _ready 里的随机
+var _morale_floor: float = MORALE["floor_default"]        # 各人扛压能力不同，见 _ready 里的随机
 var _stuck_time := 0.0
 var _door_check_cd := 0.0
 const SURRENDER_LAYER := 64      # 举手/上铐的人所在层：只被"点名要能找到他"的射线读到，不参与任何移动碰撞
@@ -340,7 +375,7 @@ func _ready() -> void:
     hp = _cfg["hp"]
     _hp_max = hp
     # 每个人扛压能力不同：阈值带随机，避免一屋子人整齐划一地同时举手
-    _morale_floor = randf_range(30.0, 48.0)
+    _morale_floor = randf_range(float(MORALE["floor_min"]), float(MORALE["floor_max"]))
     _mag = _mag_size()
 
     var shape := CollisionShape3D.new()
@@ -376,7 +411,7 @@ func _ready() -> void:
     EventBus.run_started.connect(func() -> void:
         _grace = OPENING_GRACE
         alertness = 0.0
-        morale = 100.0
+        morale = MORALE["start"]
     )
 
 
@@ -684,10 +719,10 @@ func _on_heard(pos: Vector3, radius: float, kind: StringName, source: Node) -> v
 
 ## 喊话的士气打击（纯函数）：当面（有视线或 6m 内）20，隔墙 6；当面且他还没进入交战（措手不及）45。
 static func shout_morale_hit(face_to_face: bool, dist: float, caught_off_guard: bool = false) -> float:
-    var close := face_to_face or dist < 6.0
+    var close := face_to_face or dist < float(MORALE["shout_face_dist"])
     if not close:
-        return 6.0
-    return 45.0 if caught_off_guard else 20.0
+        return float(MORALE["shout_through_wall"])
+    return float(MORALE["shout_caught"]) if caught_off_guard else float(MORALE["shout_face"])
 
 
 ## 声音的响应半径（离声源多远才值得离开口）与「自家区域」的半径。
@@ -770,7 +805,7 @@ func _on_explosion(pos: Vector3, is_flash: bool) -> void:
         var dir := (pos - global_position).normalized()
         if d < 3.0 or facing.dot(dir) > 0.05:
             _blind_timer = randf_range(3.8, 4.8)
-            morale -= 40.0
+            morale -= float(MORALE["flashbang"])
             alertness = clampf(alertness + 40.0, 0.0, 100.0)
 
 
@@ -797,7 +832,7 @@ func _on_other_died(enemy: Node) -> void:
         # 目击队友死亡：立即警觉，冲向队友倒下处
         if state == State.PATROL or state == State.SUSPICIOUS:
             _alert_to(e.global_position)
-        morale -= 25.0
+        morale -= float(MORALE["witness_death"])
 
 
 # ============================================================
@@ -1758,16 +1793,17 @@ func _cone_dir(base: Vector3, deg: float) -> Vector3:
 ## 交战中每帧结算：被枪口指着、被弹雨压着，勇气一点点掉；
 ## 松一口气能缓回来，但挂了彩的人再也回不到当初的胆量。
 func _update_morale(delta: float) -> void:
-    var cap := 100.0
-    if hp < _hp_max * 0.5:
-        cap = 55.0
-    if hp < _hp_max * 0.25:
-        cap = 20.0        # 半条命都没了：撑不住几秒就会举手
+    var scale := _morale_scale()      # 今天恒 1.0：DIFF_PLAN 里还没有 morale_scale 这个键
+    var cap := float(MORALE["start"])
+    if hp < _hp_max * float(MORALE["wound_half"]):
+        cap = float(MORALE["cap_wounded"])
+    if hp < _hp_max * float(MORALE["wound_quarter"]):
+        cap = float(MORALE["cap_critical"])        # 半条命都没了：撑不住几秒就会举手
     if _player_aiming_me():
-        morale -= 12.0 * delta
+        morale -= float(MORALE["aim_drain"]) * scale * delta
     else:
-        morale += 3.0 * delta
-    morale -= _suppression * 8.0 * delta
+        morale += float(MORALE["recover"]) * delta
+    morale -= _suppression * float(MORALE["suppression_drain"]) * scale * delta
     morale = clampf(morale, 0.0, cap)
 
 
@@ -1893,7 +1929,7 @@ func _rebel() -> void:
         _gun_world = null
     AudioManager.play_3d("voice_contact", global_position, -5.0, randf_range(0.95, 1.05), 26.0)
     # 敢捡枪反击就是把胆量重新攒起来：不然下一帧士气又把他推回举手
-    morale = _morale_floor + 45.0
+    morale = _morale_floor + float(MORALE["rebel_bonus"])
     _enter_combat(false)
 
 

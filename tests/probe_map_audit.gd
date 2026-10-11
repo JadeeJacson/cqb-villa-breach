@@ -136,7 +136,7 @@ func _audit(mid: int) -> void:
     if _want_check("islands"):
         _check_islands(entry)
     if _want_check("anchors"):
-        _check_anchors(entry, host)
+        _check_anchors(entry, host, map)
     if _want_check("cover"):
         _check_cover()
     if _want_check("holes"):
@@ -749,13 +749,18 @@ func _nav_origin(sp: PhysicsDirectSpaceState3D, entry: Vector3) -> Vector3:
 #  五、锚点可达性
 # ============================================================
 
-func _check_anchors(entry: Vector3, host: Node3D) -> void:
+func _check_anchors(entry: Vector3, host: Node3D, builder: GDScript) -> void:
     _head("五、锚点可达：哨位/人质/物证/掩体点/门两侧")
     var map := _nav_rid()
     var sp := _space()
     var s0 := _nav_origin(sp, entry)
     var anchors: Array = []
     _collect_grouped(anchors, "enemies", "哨位")
+    # 哨位**表**也要整张问一遍：group 里只有被 9m 圈与洗牌挑中的那十几个，
+    # 没被挑中的格子今年一次都没查过 —— 北仓那个刷在梯井口正上方的 (-8.6,0.1,-6.8) 就是这么漏的。
+    if builder != null:
+        for i in builder.SPAWNS.size():
+            anchors.append({"t": "表内哨位[%d]" % i, "p": builder.SPAWNS[i]["pos"] as Vector3})
     _collect_grouped(anchors, "hostages", "人质")
     _collect_grouped(anchors, "cover_points", "掩体点")
     _collect_scripted(anchors, host, "evidence.gd", "物证")
@@ -772,19 +777,31 @@ func _check_anchors(entry: Vector3, host: Node3D) -> void:
     var off_mesh := 0
     var unreached := 0
     var both_ways := 0
+    var floating := 0
     for a in anchors:
         var rec := a as Dictionary
         var p := rec["p"] as Vector3
         var t := String(rec["t"])
+        # 先问脚下有没有地面：北仓那个哨位 (-8.6,0.1,-6.8) 刷在梯井口正上方，
+        # 水平吸附偏得很少、去回程也"通"（吸附到的是台阶顶），于是 2026-10-11 之前
+        # 整本锚点账一条都没报它 —— 人站在那儿其实悬空 2.3m。判据与「六、悬空导航格」同一条尺子。
+        # 这条直接 print 不走 _say：anchors 一类命中动辄上百条会被截到前 34 条，
+        # 而"悬空"是稀有且要紧的事，不能被淹掉（商场那 2 条就是这么被埋的）。
+        if _ray(sp, p + Vector3.UP * 0.6, p + Vector3.DOWN * 2.2, 1 | 4, false).is_empty():
+            floating += 1
+            print("     · %s %s 脚下 2.2m 内没有地面＝悬空（与「六、悬空导航格」同一把尺子）" % [t, _f(p)])
+        # 物证那把尺子放宽到 2.0m：玩家拾取用的是一条 2.4m 的准心射线（player.gd:504），
+        # 摆在车头上／高柜上的东西本来就不要求"站到脚下"，只要求"走得到一个够得着的位置"。
+        var tol := 2.0 if t == "物证" else 0.9
         var snap := NavigationServer3D.map_get_closest_point(map, p + Vector3.UP * 0.1)
         var err := Vector2(snap.x - p.x, snap.z - p.z).length()
         if err > 0.55:
             off_mesh += 1
             _say("anchors", "%s %s 不在导航面上（水平吸附偏 %.2fm）" % [t, _f(p), err])
             continue
-        var fwd_ok := _reachable(map, s0, snap, 0.9)
+        var fwd_ok := _reachable(map, s0, snap, tol)
         var back := NavigationServer3D.map_get_path(map, snap, s0, false)
-        var back_ok := back.size() >= 2 and (back[back.size() - 1] as Vector3).distance_to(s0) <= 0.9
+        var back_ok := back.size() >= 2 and (back[back.size() - 1] as Vector3).distance_to(s0) <= tol
         if not fwd_ok:
             unreached += 1
             if not back_ok:
@@ -794,8 +811,8 @@ func _check_anchors(entry: Vector3, host: Node3D) -> void:
                 _say("anchors", "%s %s 去程走不到（回程通，map_get_path 方向不对称）" % [t, _f(p)])
         elif not back_ok:
             _say("anchors", "%s %s 走得到但回不来（回程残段）" % [t, _f(p)])
-    print("     锚点 %d：不在网上 %d ｜ 走不到 %d（正反都不通 %d）" % [
-        anchors.size(), off_mesh, unreached, both_ways])
+    print("     锚点 %d：不在网上 %d ｜ 走不到 %d（正反都不通 %d）｜ 脚下没地面 %d" % [
+        anchors.size(), off_mesh, unreached, both_ways, floating])
 
     # 每层楼能不能上去
     var by_level := {}

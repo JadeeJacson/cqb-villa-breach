@@ -29,6 +29,9 @@ const ENTRY_FRONT := Vector3(0.0, 0.15, -21.0)      # 临街正门（北立面 z
 #   597 个导航格有 578 个「走不到」——那是坏起点，不是图坏了。
 #   真正开了洞的是北墙（x∈[-3.5,3.5]），装卸月台/卡车也在 -22<z<-12 那一侧，所以入口照北墙改。
 const ENTRY_ROOF := Vector3(0.0, 8.15, 0.0)         # 屋顶广告塔平台中央
+## 卡车司机的站位（2026-10-11 从车斗边挪到月台空地）：离卡车 5.4m、离出生点 ENTRY_FRONT 10.7m，
+## 过 LANDING_SAFE=9.0 那条"着陆圈内不布哨"的规矩。回归里按这个常量验（见 verify.gd 的卡车段）。
+const TRUCK_CREW_POS := Vector3(5.0, 0.1, -11.5)
 const BUDDY_OFFSET := Vector3(1.4, 0.0, 1.0)        # 队友相对偏移（+Z＝往场内偏，避免双胶囊叠在一起）
 
 ## build 阶段由 _roll_entry 写入；main.gd 在 _start_run() 时调 get_player_entry() 读出。
@@ -876,11 +879,16 @@ static func _spawn_truck(root: Node3D) -> void:
 	truck.name = "GetawayTruck"
 	truck.position = Vector3(2.0, 0.5, -16.0)
 	root.add_child(truck)
-	# 司机 NPC（一个 Enemy 当 MARKSMAN）放在卡车旁的装货箱上
+	# 司机 NPC（一个 Enemy 当 MARKSMAN）。
+	# 2026-10-11 核查：他原来钉在 truck+(3,0,0)＝(5,0.5,-16)，离出生点 ENTRY_FRONT 只有 7.08m，
+	# 而且 `_spawn_truck` 直接 add_child，**绕过了 enemy_pick 的 LANDING_SAFE=9m 过滤**
+	# （level_builder.gd:1147/1156 那道"着陆圈内不布哨"的规则）——等于每局开局都有一支
+	# 狙击手正对着玩家门口。改成站在车北侧的月台空地上（离车 5.4m，故事上还是"看车的人"），
+	# 到出生点 10.7m，与四张图所有哨位同一条尺子。
 	var escort: Enemy = Enemy.new()
 	escort.kind = Enemy.Kind.MARKSMAN
 	root.add_child(escort)
-	escort.position = truck.position + Vector3(3.0, 0.0, 0.0)
+	escort.position = TRUCK_CREW_POS
 	# escape_marker —— verify 用来断言位置
 	var marker := Marker3D.new()
 	marker.name = "EscapeMarker"

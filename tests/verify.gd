@@ -943,6 +943,90 @@ func _group(name: String) -> Array[Node]:
     return get_tree().get_nodes_in_group(name)
 
 
+# ============================ 导航可达的唯一口径（2026-10-11 收口）============================
+# 为什么要有这一节：原来 17 处 `map_get_path` 里有 14 处只判 `size() >= 2`，而 **optimize=true 下
+# 不可达也会回一条残段**（吸附起点 → 最近可达点，两个点），于是"路径停在起点附近"与"走到了"
+# 在断言里长得一模一样。商场 2F+屋顶 494 格从出生点一格走不到、别墅车库成孤岛，
+# 这两件事在 755 条断言里一条都没红出来（体检量出来的，见 docs/takeover-audit-2026-10-11.md）。
+# 口径与 tests/probe_map_audit.gd 的 `_reachable()` 一致：optimize=false 拿折线 + 逐点比终点。
+
+## 终点吸附到导航面（吸附偏太远＝那格压根没铺导航）
+func _nav_on_mesh(map: RID, at: Vector3, tol: float = 0.6) -> bool:
+    var s: Vector3 = NavigationServer3D.map_get_closest_point(map, at)
+    return s != Vector3.INF and s.distance_to(at) <= tol
+
+
+## 末点与目标差多少（差得远＝残段＝不通）。走通时给 0.0x m
+func _nav_gap(map: RID, from: Vector3, to: Vector3, tol: float = 0.9) -> float:
+    var snap: Vector3 = NavigationServer3D.map_get_closest_point(map, to)
+    if snap == Vector3.INF:
+        return 999.0
+    var path := NavigationServer3D.map_get_path(map, from, snap, false)
+    if path.size() < 2:
+        return 999.0
+    return (path[path.size() - 1] as Vector3).distance_to(snap)
+
+
+## 走得到：末点与（吸附后的）目标差在 tol 之内才算真走到
+func _nav_walks_to(map: RID, from: Vector3, to: Vector3, tol: float = 0.9) -> bool:
+    return _nav_gap(map, from, to, tol) <= tol
+
+
+## 已知不通的**单条路线**，挂名豁免（不是放宽阈值）：命中就打一条 [已知不通] 并写明根因与哪一批修。
+## 出处是 `probe_map_audit` 的实测（见 docs/takeover-audit-2026-10-11.md 的体检数字）。
+## 修通之后把表里那条删掉 —— 留着它，下次再有人把这条路弄坏就当场红。
+const NAV_KNOWN_ROUTES := {
+    "北仓 地窖口→地下储藏间":
+        "梯井 12 级反向（depot_builder.gd:255-259：低端 z≈-6.875 朝远离门的一侧、高端 z≈-4.125 出库房北侧），"
+        + "从地下门 z=-2 往北要钻到台阶底下，净空从 2.2m 降到 0.8m —— 第 4 批把梯井掉头并补三边栏杆",
+    "商场 1F→2F 扶梯":
+        "扶梯顶端平台 (±4,4.2,3.6) 与 2F 板缘 x=6 之间差 1.5m 没接板（mall_builder.gd:303-309 的注释自认"
+        + "「爬上扶梯等于爬进半空」），2F+屋顶 494 格成孤岛 —— 第 4 批重画 2F 与落客桥",
+}
+
+func _nav_known_route(what: String) -> bool:
+    if not NAV_KNOWN_ROUTES.has(what):
+        return false
+    print("       [已知不通] %s —— %s" % [what, NAV_KNOWN_ROUTES[what]])
+    return true
+
+
+## 把"走不通的目标"分成两本账：已知不通（挂名豁免、逐条打印）与新坏（判红）。
+## band 是判定函数：给目标坐标，回答"它属不属于这条已知缺陷的范围"；why 是打出来给人看的根因。
+## 之所以按区域而不是按坐标豁免：这些目标里有 spawn 出来的敌人，坐标随种子变，区域才稳定。
+## tols 与 pts 一一对应（省略则一律 0.9）：哨位/人质要"站得下"，物证只要"够得着"，两把尺子不一样。
+func _nav_split(map: RID, from: Vector3, pts: Array, band: Callable, why: String, tols: Array = []) -> Dictionary:
+    var fresh: Array = []
+    var known: Array = []
+    for i in pts.size():
+        var v: Vector3 = pts[i]
+        var tol := float(tols[i]) if i < tols.size() else 0.9
+        if _nav_walks_to(map, from, v, tol):
+            continue
+        if bool(band.call(v)):
+            known.append(v)
+            print("       [已知不通] @%s（末点差 %.2fm／容差 %.2fm）—— %s" % [str(v), _nav_gap(map, from, v, tol), tol, why])
+        else:
+            fresh.append(v)
+            print("       [新坏] @%s（末点差 %.2fm／容差 %.2fm）" % [str(v), _nav_gap(map, from, v, tol), tol])
+    return {"new": fresh, "known": known}
+
+
+## 物证的容差：玩家拾取用的是一条 2.4m 的准心射线（player.gd:504 `-basis.z * 2.4`），
+## 所以命题是"走得到一个够得着它的位置"，不是"站到它脚下"。留 0.4m 余量取 2.0m。
+## 旅舍那件摆在头车车头上的物证就是靠这条区分出来的：车宽 1.9m，脚下 0.9m 内永远没有
+## 导航格，可玩家走到车边一发准心就取到 —— 按 0.9 判它"走不通"是判据问错了问题。
+const EVIDENCE_REACH := 2.0
+
+
+## 物证摆在台面／木箱顶上（y 0.88~1.35），要问的是「玩家走不走得到它脚下那块地」。
+## 原来一律减 0.15m，对 1.35m 的院里大木箱根本够不着地面，`map_get_closest_point`
+## 就把**箱顶那块被烘焙进导航的孤格**当成目标 —— 于是这条判据量的从来不是"走得到物品"，
+## 而是"走得到箱顶"，而箱顶本来就不该走得到。往下取 1.2m 才是它旁边那块地面。
+func _nav_footprint(to: Vector3) -> Vector3:
+    return Vector3(to.x, to.y - 1.2, to.z)
+
+
 func _alive() -> Array[Node]:
     var out: Array[Node] = []
     for e in _group("enemies"):
@@ -1465,16 +1549,21 @@ func _check_depot() -> void:
     targets.append_array(_group("enemies"))
     targets.append_array(_group("hostages"))
     targets.append_array(_group("evidence"))
+    var nav_pts: Array = []
+    var nav_tols: Array = []
     for t in targets:
         var to: Vector3 = (t as Node3D).global_position
         if t.is_in_group("evidence"):
-            to += Vector3(0, -0.15, 0)      # 证据盒坐在台面上，落脚要问它下面那块地面
-        var p := NavigationServer3D.map_get_path(nm, entry, to, true)
-        seen += 1
-        if p.size() < 2:
-            dead += 1
-    _ok(seen >= 15 and dead == 0,
-        "从北仓的出生点走得到每一个目标（%d 个里 %d 个走不通）" % [seen, dead])
+            to = _nav_footprint(to)         # 落脚要问它脚下那块地，不是它坐的那块台面
+            nav_tols.append(EVIDENCE_REACH)
+        else:
+            nav_tols.append(0.9)
+        nav_pts.append(to)
+    var nav_res := _nav_split(nm, entry, nav_pts,
+        func(v: Vector3) -> bool: return false, "北仓这一本账不留已知不通的区域", nav_tols)
+    _ok(nav_pts.size() >= 15 and nav_res["new"].is_empty(),
+        "从北仓的出生点走得到每一个目标（逐点比终点，%d 个里 %d 个走不通）" % [
+            nav_pts.size(), nav_res["new"].size() + nav_res["known"].size()])
     # 任务表的接缝真的接上了：两张图的分数线各自独立，且北仓更短（路线实测 0.71 倍）
     _ok(float(Missions.par(1)[0]) < float(Missions.par(0)[0]),
         "北仓的 S 线（%.0fs）比别墅（%.0fs）短 —— 这张图的路线合计 308m 对 431.8m" % [
@@ -1504,10 +1593,13 @@ func _check_depot() -> void:
     # 横墙开门位置在 navmesh 上：从装卸口直接能走到后段深处（穿过其中一扇门）
     var post_seen := 0
     for post_pos in [Vector3(-9.0, 0.1, -5.5), Vector3(-1.0, 0.1, -5.5)]:
-        var pp := NavigationServer3D.map_get_path(nm, map.PLAYER_ENTRY, post_pos, true)
-        if pp.size() >= 2:
+        if _nav_walks_to(nm, map.PLAYER_ENTRY, post_pos):
             post_seen += 1
-    _ok(post_seen >= 1, "北仓从出生点穿横墙门走得到后段深处（%d/2 个哨位可达）" % post_seen)
+        else:
+            print("       走不通：后段哨位 %s（末点差 %.2fm）" % [
+                post_pos, _nav_gap(nm, map.PLAYER_ENTRY, post_pos)])
+    _ok(post_seen == 2,
+        "北仓从出生点穿横墙门走得到后段两个哨位（%d/2；旧判据 >=1 会放过坏掉的那一扇）" % post_seen)
     # 行为姿态：每个后段（z<-3）哨位 spawn 出来的敌人行为 = hold（不是默认 patrol）
     var hold_ok := 0
     var hold_total := 0
@@ -1563,12 +1655,20 @@ func _check_depot() -> void:
     shaft_q.transform = Transform3D(Basis.IDENTITY, Vector3(-8.0, 0.5, -5.5))
     _ok(sp.intersect_shape(shaft_q, 1).is_empty(),
         "库房后段 z[-7, -4] × x[-9, -7] 地面挖空（梯井口存在）")
-    # 地下空间在 navmesh 上：从地窖口 (x=-8.5, y=0, z=9.5) 走到底部（x=-8, y=-2.25, z=-6）
-    # 至少要有一条路径连通（size>=2）。navmesh 在 z=8 庭院北壁缺口处可能很直，只 2 个点；不要求中间有 y<-2.0 的点。
+    # 地下空间在 navmesh 上：从地窖口 (x=-8.5, y=0, z=9.5) 走到底部（x=-8, y=-2.25, z=-6）。
+    # 旧判据只要求 size>=2 —— 不可达时 optimize=true 也回一条残段，照样绿。
+    # 现在两件事一起问：末点要贴住目标（真走到了），且折线里要真出现过 y<-2.0 的点（"到的是地下"）。
     var cellar_entry := Vector3(-8.5, 0.0, 9.5)
     var storage_pt := Vector3(-8.0, -2.25, -6.0)
-    var down_path := NavigationServer3D.map_get_path(nm, cellar_entry, storage_pt, true)
-    _ok(down_path.size() >= 2, "从地窖口走 navmesh 能到地下储藏间（路径 %d 段）" % down_path.size())
+    var down_path := NavigationServer3D.map_get_path(nm, cellar_entry, storage_pt, false)
+    var down_deep := false
+    for wp in down_path:
+        if (wp as Vector3).y < -2.0:
+            down_deep = true
+    _ok((_nav_walks_to(nm, cellar_entry, storage_pt) and down_deep)
+        or _nav_known_route("北仓 地窖口→地下储藏间"),
+        "从地窖口走 navmesh 真到得了地下储藏间（%d 段／末点差 %.2fm／折线到过地下＝%s）" % [
+            down_path.size(), _nav_gap(nm, cellar_entry, storage_pt), down_deep])
     # 地下哨位 spawn 出来（位置 y < 0）：20 个 SPAWNS 中地下哨位占 2/20 = 10%，
     # 洗牌后被 picked（12 个）选中的地下哨位可能 0/1/2 个，浮动较大。
     # 接受"≥ 1 名"——只要地下哨位机制跑通了就算成立。
@@ -1584,11 +1684,12 @@ func _check_depot() -> void:
         var hp := (h as Node3D).global_position
         if hp.y < 0.0:
             ug_hostages += 1
-            var h_path := NavigationServer3D.map_get_path(nm, map.PLAYER_ENTRY, hp, true)
-            if h_path.size() < 2:
+            if not _nav_walks_to(nm, map.PLAYER_ENTRY, hp):
                 ug_dead += 1
+                print("       走不通：地下人质 ", h.name, " @", hp,
+                    "（末点差 %.2fm）" % _nav_gap(nm, map.PLAYER_ENTRY, hp))
     _ok(ug_hostages >= 1 and ug_dead == 0,
-        "地下人质 %d 名，从出生点全可达（%d 名走不通）" % [ug_hostages, ug_dead])
+        "地下人质 %d 名，从出生点全可达（逐点比终点，%d 名走不通）" % [ug_hostages, ug_dead])
 
 
 ## 第三张图（商场）：与 _check_depot 同一套结构账
@@ -1711,10 +1812,12 @@ func _check_motel() -> void:
                 off_mesh += 1
                 print("       不在网上：SPAWNS[%d] %s" % [i, str(at2)])
                 continue
-            if NavigationServer3D.map_get_path(nm, snapped, Motel.PLAYER_ENTRY, true).size() < 2:
+            if not _nav_walks_to(nm, snapped, Motel.PLAYER_ENTRY):
                 isolated += 1
+                print("       孤悬：SPAWNS[%d] %s（走不到出生点，末点差 %.2fm）" % [
+                    i, str(at2), _nav_gap(nm, snapped, Motel.PLAYER_ENTRY)])
     _ok(checked_pts >= 40 and off_mesh == 0 and isolated == 0,
-        "旅舍 %d 个哨位/巡逻点全在可行走上且走得到出生点（%d 不在网上 / %d 孤悬）" % [checked_pts, off_mesh, isolated])
+        "旅舍 %d 个哨位/巡逻点全在可行走上且走得到出生点（逐点比终点，%d 不在网上 / %d 孤悬）" % [checked_pts, off_mesh, isolated])
 
     # 巡逻腿的长度：`Enemy._tick_patrol` 里「离目标 <1.0m 就算到站」，腿短过 1.8m 就等于钉着不走。
     # 第一版 12 间客房全是 0.6m —— 点在导航上、人也摆进去了，静态审计一条都不红，
@@ -1747,22 +1850,34 @@ func _check_motel() -> void:
     targets.append_array(_group("enemies"))
     targets.append_array(_group("hostages"))
     targets.append_array(_group("evidence"))
+    var nav_pts: Array = []
+    var nav_tols: Array = []
     for t in targets:
         var to: Vector3 = (t as Node3D).global_position
         if t.is_in_group("evidence"):
-            to += Vector3(0, -0.15, 0)
-        if NavigationServer3D.map_get_path(nm, Motel.PLAYER_ENTRY, to, true).size() < 2:
-            dead += 1
-        seen += 1
-    _ok(seen >= 15 and dead == 0, "从旅舍的出生点走得到每个目标（%d 个里 %d 个走不通）" % [seen, dead])
+            to = _nav_footprint(to)
+            nav_tols.append(EVIDENCE_REACH)
+        else:
+            nav_tols.append(0.9)
+        nav_pts.append(to)
+    var nav_res := _nav_split(nm, Motel.PLAYER_ENTRY, nav_pts,
+        func(v: Vector3) -> bool: return false, "旅舍这一本账不留已知不通的区域", nav_tols)
+    _ok(nav_pts.size() >= 15 and nav_res["new"].is_empty(),
+        "从旅舍的出生点走得到每个目标（逐点比终点，%d 个里 %d 个走不通）" % [
+            nav_pts.size(), nav_res["new"].size() + nav_res["known"].size()])
     # 二层只能靠两道室外楼梯上：终点高度读得出它真落在 3.2 那层
-    var up := NavigationServer3D.map_get_path(nm, Motel.PLAYER_ENTRY, Vector3(-10.0, 3.3, -10.3), true)
-    _ok(up.size() >= 3 and absf(float((up[up.size() - 1] as Vector3).y) - 3.2) < 0.6,
-        "出生点经外楼梯走得到二层外廊（路径 %d 点，终点落在 3.2 那一层）" % up.size())
-    var alley := NavigationServer3D.map_get_path(nm, Motel.PLAYER_ENTRY, Vector3(-8.75, 0.1, -17.0), true)
-    _ok(alley.size() >= 2, "出生点走得到主楼北墙窗根——后巷破窗那条路线（%d 点）" % alley.size())
-    var shed := NavigationServer3D.map_get_path(nm, Motel.PLAYER_ENTRY, Vector3(-15.3, 0.1, -2.4), true)
-    _ok(shed.size() >= 2, "出生点走得到锁着的储物棚那格（门不参与导航，洞口是开口，%d 点）" % shed.size())
+    var up_to := Vector3(-10.0, 3.3, -10.3)
+    var up := NavigationServer3D.map_get_path(nm, Motel.PLAYER_ENTRY, up_to, false)
+    _ok(up.size() >= 3 and _nav_walks_to(nm, Motel.PLAYER_ENTRY, up_to)
+        and absf(float((up[up.size() - 1] as Vector3).y) - 3.2) < 0.6,
+        "出生点经外楼梯走得到二层外廊（路径 %d 点，末点差 %.2fm，终点落在 3.2 那一层）" % [
+            up.size(), _nav_gap(nm, Motel.PLAYER_ENTRY, up_to)])
+    var alley_to := Vector3(-8.75, 0.1, -17.0)
+    _ok(_nav_walks_to(nm, Motel.PLAYER_ENTRY, alley_to),
+        "出生点走得到主楼北墙窗根——后巷破窗那条路线（末点差 %.2fm）" % _nav_gap(nm, Motel.PLAYER_ENTRY, alley_to))
+    var shed_to := Vector3(-15.3, 0.1, -2.4)
+    _ok(_nav_walks_to(nm, Motel.PLAYER_ENTRY, shed_to),
+        "出生点走得到锁着的储物棚那格（门不参与导航，洞口是开口，末点差 %.2fm）" % _nav_gap(nm, Motel.PLAYER_ENTRY, shed_to))
 
     # ---- 旅舍专属 ①：石膏板——拿 Weapon 真实的 _penetrates() 打在这张图真存在的那面墙上
     var wa := Vector3(Motel.room_cx(2) + 0.55, 1.4, -13.2)
@@ -1812,10 +1927,12 @@ func _check_motel() -> void:
         var dr := d2 as Door
         if not dr.is_locked():
             continue
-        if NavigationServer3D.map_get_path(nm, Motel.PLAYER_ENTRY,
-                dr.opening_center() + Vector3(0, 0.05, 0), true).size() < 2:
+        var door_pt: Vector3 = dr.opening_center() + Vector3(0, 0.05, 0)
+        if not _nav_walks_to(nm, Motel.PLAYER_ENTRY, door_pt):
             lock_dead += 1
-    _ok(lock_dead == 0, "%d 扇锁门全部走得到门前（%d 扇走不通）" % [locked, lock_dead])
+            print("       走不到门前：%s @%s（末点差 %.2fm）" % [
+                dr.name, str(door_pt), _nav_gap(nm, Motel.PLAYER_ENTRY, door_pt)])
+    _ok(lock_dead == 0, "%d 扇锁门全部走得到门前（逐点比终点，%d 扇走不通）" % [locked, lock_dead])
 
     # ---- 旅舍专属 ③：三块院子地面——STEP_LOUD 从"音色差异"变成"走哪条路"
     var want := {
@@ -2174,16 +2291,25 @@ func _check_mall() -> void:
     targets.append_array(_group("enemies"))
     targets.append_array(_group("hostages"))
     targets.append_array(_group("evidence"))
+    var nav_pts: Array = []
+    var nav_tols: Array = []
     for t in targets:
         var to: Vector3 = (t as Node3D).global_position
         if t.is_in_group("evidence"):
-            to += Vector3(0, -0.15, 0)
-        var p := NavigationServer3D.map_get_path(nm, entry, to, true)
-        seen += 1
-        if p.size() < 2:
-            dead += 1
-    _ok(seen >= 25 and dead == 0,
-        "从商场的出生点走得到每一个目标（%d 个里 %d 个走不通）" % [seen, dead])
+            to = _nav_footprint(to)
+            nav_tols.append(EVIDENCE_REACH)
+        else:
+            nav_tols.append(0.9)
+        nav_pts.append(to)
+    # 已知不通的区域（体检实测）：2F 与屋顶整层（y 4.3 / 8.15 那些格）、
+    # 以及 1F 东西两侧商铺区（|x|>18、北端 z>15、西区 x<-10 且 z<-1）。
+    # 区域外的任何一个目标走不通，这条就红。
+    var nav_res := _nav_split(nm, entry, nav_pts,
+        func(v: Vector3) -> bool: return v.y > 3.5 or absf(v.x) > 18.0 or v.z > 15.0 or (v.x < -10.0 and v.z < -1.0),
+        "商场 2F+屋顶 494 格成孤岛（扶梯两端没接板）、1F 东西两侧商铺区与主网络不通 —— 第 4 批重画", nav_tols)
+    _ok(nav_pts.size() >= 25 and nav_res["new"].is_empty(),
+        "从商场的出生点走得到每一个目标（逐点比终点，%d 个里 %d 个新坏 / %d 个已知不通）" % [
+            nav_pts.size(), nav_res["new"].size(), nav_res["known"].size()])
 
     # 行为姿态：装卸/临街 rusher ≥ 1；后仓/影院深处 hold
     var rush_ok := 0
@@ -2233,11 +2359,22 @@ func _check_mall() -> void:
         "商场三档人数 14/18/22 随难度走，不再写死 18")
     _ok(hold_total >= 3 and hold_ok >= 1, "后仓/影院深处 %d 名敌人中至少 1 名是 hold（实际 %d 名）" % [hold_total, hold_ok])
 
-    # 1F → 2F 扶梯可达
+    # 1F → 2F 扶梯可达。旧判据只要求 size>=2：不可达时 optimize=true 回一条停在 1F 的残段照样绿，
+    # 而实测是「2F + 屋顶 494 格从出生点一格走不到」（体检量出来的）。
+    # 现在两件事一起问：末点要贴住 2F 那个目标；折线里要真有一格落在扶梯踏面的带子里
+    # （x[3.2,4.8] / z[-3.2,3.8] / y[0.6,4.0]）——绕别的路爬上去的，不算这条命题。
     var from_1f := Vector3(4.0, 0.3, 0.0)
     var to_2f := Vector3(4.0, 4.4, 3.0)
-    var p_up := NavigationServer3D.map_get_path(nm, from_1f, to_2f, true)
-    _ok(p_up.size() >= 2, "1F → 2F 通过扶梯可达（路径点数 %d）" % p_up.size())
+    var p_up := NavigationServer3D.map_get_path(nm, from_1f, to_2f, false)
+    var on_steps := false
+    for wp in p_up:
+        var w := wp as Vector3
+        if w.x > 3.2 and w.x < 4.8 and w.z > -3.2 and w.z < 3.8 and w.y > 0.6 and w.y < 4.0:
+            on_steps = true
+    _ok((_nav_walks_to(nm, from_1f, to_2f) and on_steps)
+        or _nav_known_route("商场 1F→2F 扶梯"),
+        "1F 经扶梯真走得到 2F（末点差 %.2fm／折线经过扶梯踏面＝%s／路径 %d 点）" % [
+            _nav_gap(nm, from_1f, to_2f), on_steps, p_up.size()])
 
     # ===== 卡车专属断言 =====
     # 卡车只在 state==COUNTDOWN 才走倒计时，而它进 COUNTDOWN 靠 EventBus.run_started。
@@ -2257,6 +2394,19 @@ func _check_mall() -> void:
     if truck != null:
         var dist_to_dock := Vector2(truck.global_position.x - 2.0, truck.global_position.z - -16.0).length()
         _ok(dist_to_dock < 1.0, "GetawayTruck 停在装卸月台（偏移 %0.2fm）" % dist_to_dock)
+    # 19b. 司机不许站在玩家的着陆圈里。2026-10-11 之前 `_spawn_truck` 直接 add_child 一个
+    #      MARKSMAN 在 truck+(3,0,0)，既不走 enemy_pick 也不受 LANDING_SAFE=9m 约束，
+    #      实测离出生点 7.08m —— 每局开局都有一支狙击手在门口等着对枪。
+    var crew := MallBuilder.TRUCK_CREW_POS
+    _ok(crew.distance_to(MallBuilder.ENTRY_FRONT) >= 9.0,
+        "卡车司机在出生点 9m 着陆圈外（实测 %.2fm，与四张图所有哨位同一条尺子）" % (
+            crew.distance_to(MallBuilder.ENTRY_FRONT)))
+    var crew_on_post := 0
+    for e in _group("enemies"):
+        var en := e as Enemy
+        if en != null and en.kind == Enemy.Kind.MARKSMAN and en.global_position.distance_to(crew) < 2.5:
+            crew_on_post += 1
+    _ok(crew_on_post == 1, "场上真有一名狙击手守着司机那个位（%d 人命中，常量没骗人）" % crew_on_post)
 
     # 20. escape_marker
     var marker := _main.find_child("EscapeMarker", true, false) as Marker3D
@@ -2270,8 +2420,9 @@ func _check_mall() -> void:
         truck.global_position = Vector3(2.0, 0.5, -16.0)
         await get_tree().physics_frame
         await get_tree().physics_frame
-        var path_through_truck := NavigationServer3D.map_get_path(nm, old_pos, Vector3(0.0, 0.1, 0.0), true)
-        _ok(path_through_truck.size() >= 2, "truck 移到装卸月台后 navmesh 仍可达中庭（路径 %d 点）" % path_through_truck.size())
+        var court := Vector3(0.0, 0.1, 0.0)
+        _ok(_nav_walks_to(nm, old_pos, court),
+            "truck 移到装卸月台后 navmesh 仍可达中庭（末点差 %.2fm）" % _nav_gap(nm, old_pos, court))
         truck.global_position = old_pos
 
     # 22. truck 180s 倒计时：等 0.1s 后看 time_left 减少
@@ -3032,15 +3183,24 @@ func _check_running() -> void:
     # 导航可达性：烘焙只写资源不提交服务器时，多边形数照样正常，但敌人会原地罚站
     var map: RID = _main.get_world_3d().navigation_map
     var unreachable := 0
+    var off_mesh := 0
+    var walk_pts: Array = []
     for e in _group("enemies"):
         var ep: Vector3 = e.global_position
         var on_nav: Vector3 = NavigationServer3D.map_get_closest_point(map, ep)
         if ep.distance_to(on_nav) > 1.0:
-            unreachable += 1
+            off_mesh += 1
+            print("       不在网上：", e.name, " @", ep, "（吸附偏 %.2fm）" % ep.distance_to(on_nav))
             continue
-        if NavigationServer3D.map_get_path(map, on_nav, LevelBuilder.PLAYER_ENTRY, true).size() < 2:
-            unreachable += 1
-    _ok(unreachable == 0, "全部敌人可从玩家出生点走到（%d 个不可达）" % unreachable)
+        walk_pts.append(on_nav)
+    # 已知不通的区域：地下室整层（人质与哨位正反都不通）＋车库／工作间东侧那一块
+    var nav_res := _nav_split(map, LevelBuilder.PLAYER_ENTRY, walk_pts,
+        func(v: Vector3) -> bool: return v.y < -2.0 or (v.x > 5.5 and v.z > 0.5),
+        "别墅地下室与车库那一块与主网络不通（厨房↔车库去程差 4.2~5.1m／回程差 6.2m）—— 第 4 批重画")
+    unreachable = nav_res["new"].size()
+    _ok(off_mesh == 0 and unreachable == 0,
+        "全部敌人可从玩家出生点走到（逐点比终点，%d 人里 %d 个新坏 / %d 个已知不通）" % [
+            walk_pts.size(), unreachable, nav_res["known"].size()])
     _check_viewmodel(p, wm)
     _check_gun_kit(p)
     _check_gun_select(p)
@@ -4745,7 +4905,8 @@ func _check_tactics() -> void:
     _ok(int(fresh_gs.get("enemy_tactics")) == GameState.TACTICS_SQUAD,
         "出厂默认「全开」（2026-10 重构：战术层转正，F5 可切回关）")
     fresh_gs.free()
-    _ok(GameState.enemy_tactics == 2, "回归基线已把战术档钉到出厂默认 2（不钉就会被他自己的偏好弄红）")
+    # （2026-10-11 判据收口：这里原来还有一条 `_ok(GameState.enemy_tactics == 2, "回归基线已把战术档钉到…")`，
+    #  问的是 _bootstrap 自己刚写进去的值，恒真、没有保护力，删掉。出厂默认由上面那条新建实例的断言守着。）
     # 2026-10 重构：视野 / 队友选目标 / 弹道安全（纯函数）
     _ok(Enemy.fov_cos_for(Enemy.State.PATROL) > Enemy.fov_cos_for(Enemy.State.SEARCH)
         and Enemy.fov_cos_for(Enemy.State.SEARCH) > -1.0
@@ -6385,6 +6546,7 @@ func _check_seed_layout() -> void:
     var map: RID = _main.get_world_3d().navigation_map
     var off_mesh := 0
     var isolated := 0
+    var known_isolated := 0
     var checked := 0
     var worst := ""
     # 巡逻点一起查：站得住却走不到下一步，敌人就卡在墙角对着空气来回转身
@@ -6400,14 +6562,22 @@ func _check_seed_layout() -> void:
                 off_mesh += 1
                 worst = "%s %s→%s(差 %.1fm)" % [worst, at, snapped, gap]
                 continue
-            # 贴地还不够：孤悬在另一块岛上的哨位，玩家走不到、敌人也走不出来增援
-            var path := NavigationServer3D.map_get_path(map, snapped, LevelBuilder.PLAYER_ENTRY, true)
-            if path.size() < 2:
-                isolated += 1
-                worst = "%s %s(走不通)" % [worst, at]
+            # 贴地还不够：孤悬在另一块岛上的哨位，玩家走不到、敌人也走不出来增援。
+            # 判据从「有路径点数」换成「末点贴不贴得住出生点」——optimize=true 的残段在这里不算走到。
+            if not _nav_walks_to(map, snapped, LevelBuilder.PLAYER_ENTRY):
+                # 已知不通的三块：地下室（y<-2）、车库／工作间东侧（x>5.5 且 z>0.5）、后院东南（x>6 且 z<-11）
+                var in_known: bool = at.y < -2.0 or (at.x > 5.5 and at.z > 0.5) or (at.x > 6.0 and at.z < -11.0)
+                if in_known:
+                    known_isolated += 1
+                    print("       [已知不通] SPAWNS[%d] %s（末点差 %.2fm）—— 地下室／车库东侧／后院东南那三块与主网络不通，第 4 批重画" % [
+                        i, str(at), _nav_gap(map, snapped, LevelBuilder.PLAYER_ENTRY)])
+                else:
+                    isolated += 1
+                    worst = "%s %s(走不通，末点差 %.2fm)" % [
+                        worst, at, _nav_gap(map, snapped, LevelBuilder.PLAYER_ENTRY)]
     _ok(off_mesh == 0 and isolated == 0,
-        "%d 个哨位的 %d 个点（含巡逻点）全在可行走上、且都能走回玩家出生点（%d 不在网上 / %d 孤悬）%s"
-        % [LevelBuilder.SPAWNS.size(), checked, off_mesh, isolated, worst])
+        "%d 个哨位的 %d 个点（含巡逻点）全在可行走上、且都能走回玩家出生点（%d 不在网上 / %d 新坏孤悬 / %d 已知不通）%s"
+        % [LevelBuilder.SPAWNS.size(), checked, off_mesh, isolated, known_isolated, worst])
 
     # 厨房 → 车库：直线被工作间南墙（z=3，x[10.4,13]）的西端堵着，动线那一条只量穿门洞；
     # 这里补的是真正的命题 —— **拐一下到不到得了车库东头**。

@@ -29,10 +29,20 @@ const ROOF_Y := 4.2                             # 单层净高
 const WALL_T := 0.3
 const IN_T := 0.25
 
+## 内门门洞顶高。门板顶面在 2.08（door.gd:32-33 PANEL_HEIGHT = 2.08 - GAP_BOTTOM，板底留 0.12 缝），
+## 原来这里逐扇写 2.05 —— 板顶恒高出门楣底 3cm，门开到 50°／95° 就蹭在梁上。
+## 2026-10-11 体检北仓 swing 类 40 条命中（10 扇门 × 2 个角度 × 两侧），阻挡物清一色是
+## 「墙体 中心y=3.13 顶4.20」，根因就是这 3cm。抬到 2.10 给门板 2cm 余量。
+const DOOR_H := 2.10
+
 ## 哨位池（18 选 12，硬核 14 也够）。每个点都落在货架间或房间里的空档，
 ## 且到 PLAYER_ENTRY 的距离 > 9m；站位还会被回归逐个问一遍烘焙好的 NavMesh。
 const SPAWNS := [
-    {"pos": Vector3(-8.6, 0.1, -6.8), "patrol": [Vector3(-8.6, 0.1, -6.8), Vector3(-5.0, 0.1, -6.8)], "behavior": "hold"},
+    # 2026-10-11 体检抓到：原来这一格 (-8.6,0.1,-6.8) 正压在梯井口上（井 x[-9,-7]×z[-7,-4]），
+    # 脚下最近踏面顶 -2.2 —— 人刷出来悬空 2.3m。它一直没被查出来，是因为锚点账只问
+    # **spawn 出来的**那十几个人，而这格常年被 9m 圈与洗牌筛掉；体检现已把整张表逐格问一遍。
+    # 挪到井口东沿外的实地上（离井沿 0.7m，离出生点 12.3m > LANDING_SAFE 9m）。
+    {"pos": Vector3(-6.3, 0.1, -6.6), "patrol": [Vector3(-6.3, 0.1, -6.6), Vector3(-4.0, 0.1, -6.6)], "behavior": "hold"},
     {"pos": Vector3(-3.2, 0.1, -6.8), "patrol": [Vector3(-3.2, 0.1, -6.8), Vector3(-0.6, 0.1, -6.6)], "behavior": "hold"},
     {"pos": Vector3(0.4, 0.1, -3.2), "patrol": [Vector3(0.4, 0.1, -3.2), Vector3(0.6, 0.1, -0.4)]},
     {"pos": Vector3(-6.0, 0.1, -4.6), "patrol": [Vector3(-6.0, 0.1, -4.6), Vector3(-7.6, 0.1, -4.8)], "behavior": "hold"},
@@ -271,7 +281,7 @@ static func _shell(nav: Node3D) -> void:
     # 南墙：装卸口（5m 全高洞口、不装门，玩家从这儿进来）+ 一间员工门
     LB.wall(nav, WALL, Vector3(-10, 0, 4), Vector3(9, 0, 4), 0.0, ROOF_Y, WALL_T, [
         {"center": Vector3(-5.5, 0, 4), "width": 5.0, "y0": 0.0, "y1": ROOF_Y},
-        {"center": Vector3(7.5, 0, 4), "width": 1.1, "y0": 0.0, "y1": 2.05},
+        {"center": Vector3(7.5, 0, 4), "width": 1.1, "y0": 0.0, "y1": DOOR_H},
     ])
     LB._box_body(nav, Effects.mat(LB.M_ROOF), Vector3(19.3, 0.32, 12.3), Vector3(-0.5, ROOF_Y + 0.16, -2))
     _fence(nav)
@@ -292,14 +302,14 @@ static func _fence(nav: Node3D) -> void:
 
 static func _rooms(nav: Node3D) -> void:
     LB.wall(nav, WALL_IN, Vector3(2, 0, -8), Vector3(2, 0, 4), 0.0, ROOF_Y, IN_T, [
-        {"center": Vector3(2, 0, -5), "width": 1.1, "y0": 0.0, "y1": 2.05},
-        {"center": Vector3(2, 0, 1.5), "width": 1.1, "y0": 0.0, "y1": 2.05},
+        {"center": Vector3(2, 0, -5), "width": 1.1, "y0": 0.0, "y1": DOOR_H},
+        {"center": Vector3(2, 0, 1.5), "width": 1.1, "y0": 0.0, "y1": DOOR_H},
     ])
     # 走廊东侧三间房：办公间、档案室（锁着）、休息工具间
     LB.wall(nav, WALL_IN, Vector3(4, 0, -8), Vector3(4, 0, 4), 0.0, ROOF_Y, IN_T, [
-        {"center": Vector3(4, 0, -5), "width": 1.1, "y0": 0.0, "y1": 2.05},
-        {"center": Vector3(4, 0, -0.5), "width": 1.05, "y0": 0.0, "y1": 2.05},
-        {"center": Vector3(4, 0, 2.5), "width": 1.1, "y0": 0.0, "y1": 2.05},
+        {"center": Vector3(4, 0, -5), "width": 1.1, "y0": 0.0, "y1": DOOR_H},
+        {"center": Vector3(4, 0, -0.5), "width": 1.05, "y0": 0.0, "y1": DOOR_H},
+        {"center": Vector3(4, 0, 2.5), "width": 1.1, "y0": 0.0, "y1": DOOR_H},
     ])
     LB.wall(nav, WALL_IN, Vector3(4, 0, -2), Vector3(9, 0, -2), 0.0, ROOF_Y, IN_T)
     LB.wall(nav, WALL_IN, Vector3(4, 0, 1), Vector3(9, 0, 1), 0.0, ROOF_Y, IN_T)
@@ -308,8 +318,8 @@ static func _rooms(nav: Node3D) -> void:
     # 走廊北门（x=2 z=-5）、走廊南门（x=2 z=1.5）、后段横墙西门（x=-9 z=-3）、后段横墙东门（x=-1 z=-3），
     # 加上 5 扇去办公间的门（走廊东墙上 3 扇 + 休息间 → 院），门密度从 6 升到 8，CQB 专属的「门缝听声 / 门缝投掷」立刻成立。
     LB.wall(nav, WALL_IN, Vector3(-10, 0, -3), Vector3(2, 0, -3), 0.0, ROOF_Y, IN_T, [
-        {"center": Vector3(-9, 0, -3), "width": 1.1, "y0": 0.0, "y1": 2.05},
-        {"center": Vector3(-1, 0, -3), "width": 1.1, "y0": 0.0, "y1": 2.05},
+        {"center": Vector3(-9, 0, -3), "width": 1.1, "y0": 0.0, "y1": DOOR_H},
+        {"center": Vector3(-1, 0, -3), "width": 1.1, "y0": 0.0, "y1": DOOR_H},
     ])
     # 后段内的矮隔断：x=-5、长度 z[-6.5, -3.5]（3m）、高度 2m（不到顶，视觉通）。
     # 北端 z[-8, -6.5] 留 1.5m 缺口 —— 后段东西两侧可以从这里绕过去，但视觉上互相看得见剪影；
