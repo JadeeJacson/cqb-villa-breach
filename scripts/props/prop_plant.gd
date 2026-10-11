@@ -1,0 +1,225 @@
+extends RefCounted
+## 植物成品：会随风摆的盆栽。锚点 floor / ceiling（垂吊）。
+##
+## 一盆植物的构成：车削花盆（带唇口）→ 土面（略低于盆口，盆沿在土上留一圈阴影）
+## → 叶柄（沿弧线扫掠的细杆，不是直筒）→ 叶片（curved_quad 双面 + alpha 剪影贴图，
+## 沿长轴弯、沿宽兜，所以是一片"托着光的叶子"而不是一张纸）。
+## 风在 prop_plant_fx.gd：叶子绕自己的叶柄转轴摆，被断言的是"转过多少弧度"，不是"看着像在动"。
+
+const M = preload("res://scripts/props/props_mat.gd")
+const G = preload("res://scripts/props/props_geo.gd")
+const Fx = preload("res://scripts/props/prop_plant_fx.gd")
+
+const TERRACOTTA := Color(0.46, 0.26, 0.18)
+const LEAF_GREEN := Color(0.10, 0.30, 0.12)
+const LEAF_DEAD := Color(0.34, 0.26, 0.12)
+
+
+## 花盆 + 土。r_top/r_bot/h 决定形状；mat 决定陶土/白瓷/暗塑料。
+static func _pot(r_top: float, r_bot: float, h: float, mat: Material, soil_seed: int,
+        rim: float = 0.014) -> Node3D:
+    var root := Node3D.new()
+    var prof := PackedVector2Array()
+    prof.append(Vector2(0.0, 0.0))
+    prof.append(Vector2(r_bot, 0.0))
+    prof.append(Vector2(r_bot + 0.006, 0.006))
+    prof.append(Vector2(r_top - rim * 0.6, h * 0.86))
+    prof.append(Vector2(r_top, h))
+    prof.append(Vector2(r_top - rim * 0.35, h + 0.004))
+    prof.append(Vector2(r_top - rim * 1.35, h * 0.80))
+    prof.append(Vector2(r_top - rim * 1.5, h * 0.06))
+    prof.append(Vector2(0.0, 0.012))
+    root.add_child(G.lathe(prof, 18, mat))
+    # 土面：低于盆口 4mm，盆沿才会在土上投出一圈
+    var soil := G.node(G.mesh_cyl(r_top - rim * 1.6, 0.02, 16),
+        M.surface("soil", {"seed": soil_seed}), Vector3(0, h - 0.022, 0))
+    root.add_child(soil)
+    return root
+
+
+## 一片叶子挂到一个转轴上，转轴记 base 角供风件回读
+static func _leaf(parent: Node3D, pivots: Array, pos: Vector3, rot: Vector3,
+        w: float, len: float, bend: float, cup: float, mat: Material,
+        inner: bool = false) -> Node3D:
+    var pivot := Node3D.new()
+    pivot.position = pos
+    pivot.rotation = rot
+    pivot.set_meta("base_z", rot.z)
+    pivot.set_meta("base_x", rot.x)
+    parent.add_child(pivot)
+    var mi := G.node(G.curved_quad(w, len, bend, cup, 5 if inner else 4), mat,
+        Vector3(0, 0.0, -0.004 if inner else 0.0))
+    pivot.add_child(mi)
+    pivots.append(pivot)
+    return pivot
+
+
+## 叶柄：从土面到叶片根部的一段弧线（扫掠，不是圆柱）
+static func _petiole(parent: Node3D, from: Vector3, mid: Vector3, to: Vector3,
+        r: float, mat: Material) -> void:
+    parent.add_child(G.sweep(PackedVector3Array([from, mid, to]), r, mat, Vector3.ZERO, false, 5))
+
+
+static func plant_monstera(opts: Dictionary) -> Node3D:
+    var root := Node3D.new()
+    var seed := int(opts.get("seed", 211))
+    var pot := _pot(0.165, 0.125, 0.24,
+        M.surface("ceramic", {"color": TERRACOTTA, "seed": seed + 1}), seed + 2)
+    root.add_child(pot)
+    var pivots: Array = []
+    var stem_mat := M.surface("solid", {"color": Color(0.16, 0.26, 0.13), "rough": 0.7})
+    var leaf_mat := M.surface("leaf", {"kind": "monstera", "color": LEAF_GREEN, "seed": seed + 3})
+    var n := int(opts.get("leaves", 7))
+    for i in n:
+        var a := float(i) / float(n) * TAU + float(seed % 7) * 0.11
+        var lean := 0.42 + 0.34 * float((seed + i * 37) % 5) / 5.0
+        var up := 0.30 + 0.42 * float((seed + i * 53) % 6) / 6.0 + float(i % 3) * 0.06
+        var from := Vector3(cos(a) * 0.05, 0.22, sin(a) * 0.05)
+        var to := Vector3(cos(a) * lean * 0.62, 0.22 + up, sin(a) * lean * 0.62)
+        var mid: Vector3 = from.lerp(to, 0.5) + Vector3(cos(a) * 0.05, 0.02, sin(a) * 0.05)
+        _petiole(root, from, mid, to, 0.0085, stem_mat)
+        # 叶子朝外翻：绕自身 Y 转向外侧，再绕 Z 抬头
+        var rot := Vector3(-0.25 - 0.3 * float((seed + i * 17) % 4) / 4.0, -a + PI * 0.5, 0.0)
+        _leaf(root, pivots, to, rot, 0.30, 0.34, 0.16, 0.07, leaf_mat, i % 2 == 1)
+    _add_fx(root, pivots, float(opts.get("amp", 0.05)))
+    return root
+
+
+static func plant_snake(opts: Dictionary) -> Node3D:
+    var root := Node3D.new()
+    var seed := int(opts.get("seed", 221))
+    root.add_child(_pot(0.135, 0.115, 0.20,
+        M.surface("ceramic", {"color": Color(0.72, 0.72, 0.70), "seed": seed + 1}), seed + 2))
+    var pivots: Array = []
+    var blade_mat := M.surface("leaf", {"kind": "blade", "color": Color(0.13, 0.28, 0.13),
+        "seed": seed + 3})
+    var n := int(opts.get("blades", 9))
+    for i in n:
+        var a := float(i) / float(n) * TAU + float(seed % 5) * 0.2
+        var rr := 0.03 + 0.055 * float((seed + i * 29) % 4) / 4.0
+        var h := 0.42 + 0.34 * float((seed + i * 41) % 7) / 7.0
+        var base := Vector3(cos(a) * rr, 0.185, sin(a) * rr)
+        var rot := Vector3(sin(a) * 0.16, -a + PI * 0.5, -cos(a) * 0.16)
+        _leaf(root, pivots, base, rot, 0.075, h, -0.05, 0.012, blade_mat, i % 3 == 0)
+    _add_fx(root, pivots, float(opts.get("amp", 0.022)))
+    return root
+
+
+static func plant_broadleaf(opts: Dictionary) -> Node3D:
+    var root := Node3D.new()
+    var seed := int(opts.get("seed", 231))
+    root.add_child(_pot(0.155, 0.120, 0.23,
+        M.surface("ceramic", {"color": Color(0.30, 0.32, 0.30), "seed": seed + 1}), seed + 2))
+    var pivots: Array = []
+    var trunk_mat := M.surface("veneer", {"tone": Color(0.24, 0.19, 0.13), "seed": seed + 3})
+    var leaf_mat := M.surface("leaf", {"kind": "broad", "color": Color(0.08, 0.24, 0.10),
+        "seed": seed + 4})
+    # 主干：略微 S 形
+    root.add_child(G.sweep(PackedVector3Array([Vector3(0, 0.20, 0), Vector3(0.025, 0.44, 0.01),
+        Vector3(-0.015, 0.70, 0.0)]), 0.024, trunk_mat, Vector3.ZERO, false, 8))
+    var n := int(opts.get("leaves", 13))
+    for i in n:
+        var t := float(i) / float(n)
+        var a := float(i) * 2.399 + float(seed % 9) * 0.3     # 黄金角排叶，不会叠成一排
+        var y := 0.30 + t * 0.62
+        var stem := Vector3(cos(a) * 0.02, y, sin(a) * 0.02)
+        var tip := Vector3(cos(a) * (0.16 + 0.12 * t), y + 0.10 - 0.14 * t,
+            sin(a) * (0.16 + 0.12 * t))
+        _petiole(root, stem, stem.lerp(tip, 0.5) + Vector3(0, 0.035, 0), tip,
+            0.006, M.surface("solid", {"color": Color(0.18, 0.24, 0.14), "rough": 0.7}))
+        _leaf(root, pivots, tip, Vector3(-0.35 - 0.35 * t, -a + PI * 0.5, 0.2 * (i % 3 - 1)),
+            0.13, 0.20, 0.10, 0.05, leaf_mat, i % 2 == 1)
+    _add_fx(root, pivots, float(opts.get("amp", 0.04)))
+    return root
+
+
+## 垂吊绿植：三根吊绳 + 盆 + 下垂的藤（藤上的小叶往下长）
+static func plant_hanging(opts: Dictionary) -> Node3D:
+    var root := Node3D.new()
+    var seed := int(opts.get("seed", 241))
+    var drop := float(opts.get("drop", 0.20))
+    var rope_mat := M.surface("fabric", {"color": Color(0.42, 0.36, 0.26), "seed": seed + 1,
+        "thread": 18})
+    var ring_r := 0.10
+    for i in 3:
+        var a := float(i) / 3.0 * TAU
+        root.add_child(G.sweep(PackedVector3Array([Vector3(0, 0, 0),
+            Vector3(cos(a) * ring_r * 0.7, -drop * 0.55, sin(a) * ring_r * 0.7),
+            Vector3(cos(a) * ring_r, -drop, sin(a) * ring_r)]), 0.0045, rope_mat,
+            Vector3.ZERO, false, 5))
+    var pot := _pot(0.135, 0.105, 0.15,
+        M.surface("ceramic", {"color": Color(0.78, 0.76, 0.70), "seed": seed + 2}), seed + 3)
+    pot.position = Vector3(0, -drop - 0.15, 0)
+    root.add_child(pot)
+    var pivots: Array = []
+    var leaf_mat := M.surface("leaf", {"kind": "broad", "color": Color(0.12, 0.30, 0.14),
+        "seed": seed + 4})
+    var vine_mat := M.surface("solid", {"color": Color(0.16, 0.26, 0.14), "rough": 0.75})
+    var vines := int(opts.get("vines", 6))
+    for i in vines:
+        var a := float(i) / float(vines) * TAU + 0.3
+        var x := cos(a) * 0.12
+        var z := sin(a) * 0.12
+        var y0 := -drop - 0.14
+        var fall := 0.24 + 0.34 * float((seed + i * 43) % 5) / 5.0
+        root.add_child(G.sweep(PackedVector3Array([Vector3(x, y0, z),
+            Vector3(x * 1.25, y0 - fall * 0.45, z * 1.25),
+            Vector3(x * 1.05, y0 - fall, z * 1.05)]), 0.004, vine_mat, Vector3.ZERO, false, 4))
+        # 藤上的小叶：沿藤分布，头朝下（rotation.x 让 +Y 的叶片翻向地面）
+        for k in 4:
+            var t := 0.18 + float(k) * 0.22
+            var lp := Vector3(x * (1.0 + 0.22 * t), y0 - fall * t, z * (1.0 + 0.22 * t))
+            _leaf(root, pivots, lp, Vector3(PI - 0.25 * float(k % 3), -a, 0.4 * (k % 2)),
+                0.055, 0.075, 0.06, 0.03, leaf_mat, k % 2 == 1)
+    _add_fx(root, pivots, float(opts.get("amp", 0.03)))
+    return root
+
+
+## 枯死的盆栽：黄叶 + 光杆 + 地上掉落的叶子（这屋没人住的读数点）
+static func plant_dead(opts: Dictionary) -> Node3D:
+    var root := Node3D.new()
+    var seed := int(opts.get("seed", 251))
+    var dusty := M.surface("ceramic", {"color": Color(0.40, 0.33, 0.27), "seed": seed + 1})
+    root.add_child(_pot(0.135, 0.110, 0.19, dusty, seed + 2))
+    var pivots: Array = []
+    var twig_mat := M.surface("solid", {"color": Color(0.30, 0.25, 0.18), "rough": 0.85})
+    var dead_mat := M.surface("leaf", {"kind": "dead", "color": LEAF_DEAD, "seed": seed + 3})
+    for i in 5:
+        var a := float(i) / 5.0 * TAU + 0.4
+        var lean := 0.16 + 0.12 * float((seed + i * 31) % 4) / 4.0
+        var up := 0.26 + 0.28 * float((seed + i * 19) % 5) / 5.0
+        var tip := Vector3(cos(a) * lean, 0.18 + up, sin(a) * lean)
+        root.add_child(G.sweep(PackedVector3Array([Vector3(cos(a) * 0.03, 0.17, sin(a) * 0.03),
+            Vector3(cos(a) * lean * 0.5, 0.17 + up * 0.55, sin(a) * lean * 0.5), tip]),
+            0.005, twig_mat, Vector3.ZERO, false, 4))
+        if i < 3:
+            _leaf(root, pivots, tip, Vector3(0.9 + 0.4 * float(i), -a + PI * 0.5, 0.2),
+                0.09, 0.13, 0.16, 0.05, dead_mat, i % 2 == 1)
+    # 地上掉落的三片：贴着地面、随机朝向、不参与风
+    for i in 3:
+        var a := float(i) * 1.9 + 0.6
+        var flat := _leaf(root, [], Vector3(cos(a) * 0.26, 0.006, sin(a) * 0.26),
+            Vector3(-PI * 0.5 + 0.06 * float(i), a, 0.0), 0.085, 0.12, 0.02, 0.03,
+            dead_mat, i % 2 == 1)
+        flat.set_meta("fallen", true)
+    _add_fx(root, pivots, float(opts.get("amp", 0.02)))
+    return root
+
+
+static func _add_fx(root: Node3D, pivots: Array, amp: float) -> void:
+    var fx := Fx.new()
+    fx.name = "PlantFx"
+    fx.pivots = pivots
+    fx.amp = amp
+    root.add_child(fx)
+
+
+## 供实验场与回归读：这株的摆动累计量
+static func plant_fx(n: Node) -> Node:
+    if n.name == "PlantFx":
+        return n
+    for c in n.get_children():
+        var r := plant_fx(c)
+        if r != null:
+            return r
+    return null

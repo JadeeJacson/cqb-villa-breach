@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cqbverifprops01"]
+
+[ext_resource type="Script" path="res://tests/verify_props.gd" id="1_vp"]
+
+[node name="VerifyProps" type="Node3D"]
+script = ExtResource("1_vp")

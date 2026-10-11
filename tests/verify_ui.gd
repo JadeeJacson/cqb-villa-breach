@@ -1,0 +1,246 @@
+extends Node
+## UI 排版回归：把每一屏按**真实文案**搭出来，等容器排完版，再用 `ui_kit.audit()` 问判据。
+##
+## 用法：godot --headless --path . res://tests/verify_ui.tscn   （退出码 = 失败条数）
+##
+## 与 tests/shot_ui.tscn 的分工：那边出图给人看"好不好看"，这边钉"不许再画错"。
+## 判据四条（撑破 / 出屏 / 偏心 / 压叠）全在 ui_kit.audit()，两边共用同一把尺 ——
+## 否则"图上是好的、回归是绿的"可以各说各话。
+##
+## 为什么单独一个场景而不塞进 verify.gd：排版要等**一帧**容器才排序，
+## verify.gd 的步机在 _finish() 那一堆活体检查里同步跑，等不了帧。
+##
+## 结算屏那条路径会写 user://settings.cfg（apply_career / add_record），
+## 所以这里先把 career / records / best_scores 抄一份，跑完原样还回去再存盘 ——
+## 回归不该改制作人的生涯档案。
+
+const Ui := preload("res://scripts/ui/ui_kit.gd")
+const Objectives := preload("res://scripts/world/objectives.gd")
+
+var _checks := 0
+var _errors := 0
+var _save_backup: Dictionary = {}
+
+
+func _ready() -> void:
+    _save_backup = {
+        "career": GameState.career.duplicate(true),
+        "records": GameState.records.duplicate(true),
+        "best": GameState.best_scores.duplicate(true),
+        "mission": GameState.mission, "op": GameState.op,
+    }
+    # 契约值钉死（与 verify.gd 同一条纪律）：制作人的偏好不能变成回归的起点
+    GameState.mission = 0
+    GameState.op = Objectives.RESCUE
+    _run()
+
+
+func _run() -> void:
+    await _screen_menu()
+    await _screen_hud()
+    await _screen_pause()
+    await _screen_results()
+    _restore_save()
+    print("[UI-TEST] 通过 %d / 共 %d，失败 %d" % [_checks - _errors, _checks, _errors])
+    get_tree().quit(_errors)
+
+
+# ============================================================
+#  每一屏
+# ============================================================
+
+func _screen_menu() -> void:
+    GameState.career["runs"] = 37
+    GameState.career["wins"] = 21
+    GameState.career["best"] = "S"
+    GameState.career["ach_of"] = 29
+    var done := {}
+    for id in ["clean_sweep", "s_rank", "blitz", "iron_evidence", "all_rescued",
+            "deadeye", "headhunter", "no_kill", "solo_run", "untouched"]:
+        done[id] = "2026-10-0%d" % (1 + done.size() % 9)
+    GameState.career["ach"] = done
+
+    var mm := MainMenu.new()
+    add_child(mm)
+    await _settle()
+    _audit("主菜单", mm)
+
+    mm._help_panel.visible = true
+    await _settle()
+    _audit("操作说明面板", mm._help_panel)
+
+    mm._refresh_loadout()
+    mm._loadout_panel.visible = true
+    await _settle()
+    _audit("装备与配件面板", mm._loadout_panel)
+    # 七颗主菜单按钮必须同宽同中心：旧版实测中心 642/700/663/640…，
+    # 因为 Button 的最小尺寸跟着文字长，把 `pos - (140,0)` 的居中假设顶破了。
+    # 只认「按钮列」那一根 VBox：面板里也有按钮，它们的坐标是面板内的，混进来就是假红。
+    var widths := {}
+    var off := 0
+    for c in _controls_of(mm):
+        if not (c is Button) or (c.get_parent() as Node).name != "按钮列":
+            continue
+        widths[int(c.size.x)] = true
+        # 容器里的子节点 position 是**父节点内**的坐标（这里是 0），要拿屏幕位置得用 global_position
+        if absf(c.global_position.x + c.size.x * 0.5 - 640.0) > 1.0:
+            off += 1
+    _ok(off == 0, "主菜单按钮中心全部落在 640（偏心的 %d 颗）" % off)
+    _ok(widths.size() == 1, "主菜单按钮同宽（实测量出 %d 种宽度）" % widths.size())
+
+    mm._loadout_panel.visible = false
+    mm._refresh_achievements()
+    mm._ach_panel.visible = true
+    await _settle()
+    _audit("战功与称号面板", mm._ach_panel)
+    mm.queue_free()
+    await get_tree().process_frame
+
+
+func _screen_hud() -> void:
+    var hud := HUD.new()
+    add_child(hud)
+    hud.visible = true
+    hud._timer.text = "04:12"
+    hud._objective.text = "需制服 4 / 12"
+    hud._objective_sub.text = "3 人待上铐 · 人质 1 / 2 待解缚 · 证据 3 处待收"
+    hud._buddy_lbl.text = "VIPER-2 ●●●●○ 交战中 · 闪 2 · 雷 1"
+    hud._buddy_lbl.visible = true
+    hud._flashlight_hint.text = "手电 开（T）"
+    hud._weapon_name.text = "AR-15 CARBINE · 抑制器 · 3 倍镜"
+    hud._ammo_big.text = "17"
+    hud._ammo_reserve.text = "/ 62"
+    hud._throwables.text = "闪光 ×3　破片 ×2"
+    hud._interact.text = "点按 F 推开一条缝 · 按住 F 开到底 · 后退着按 F 拉开 · V 踹门 · C+F 低姿观察"
+    for i in 4:
+        hud._feed_lines.append({"text": "只跟着听得见的人走 —— 别离开他半步", "t": 4.0, "tier": 2})
+    hud._render_feed()
+    await _settle()
+    _audit("HUD 战斗中", hud)
+
+    # 交互提示必须真的居中：旧版框从 640 起、宽 500、居中对齐 → 字画在 842~938
+    var ir := Rect2(hud._interact.global_position, hud._interact.size)
+    _ok(absf(ir.position.x + ir.size.x * 0.5 - 640.0) <= 1.0,
+        "交互提示中心在 640（实际 %.0f）" % (ir.position.x + ir.size.x * 0.5))
+    _ok(ir.end.x <= 1280.0 and ir.end.y <= 720.0, "交互提示整框在屏内")
+    # 消息栈分级：四档四个色，不能又退回一色（旧版整栈一个琥珀，击毙和电台词长得一样）
+    var seen := {}
+    for k in [HUD.TIER_TACTIC, HUD.TIER_ORDER, HUD.TIER_RADIO, HUD.TIER_ALERT]:
+        seen[HUD.TIER_COLOR[k]] = true
+    _ok(seen.size() == 4, "消息栈四档四个不同颜色（实际 %d 种）" % seen.size())
+    # 这条里面要等帧（_settle），必须 await —— 不 await 的话它一挂起，
+    # 下面那行 queue_free 就把 HUD 提前拆了（实测：_audit 收到一个已释放的对象）
+    await _screen_hud_briefing(hud)
+    hud.queue_free()
+    await get_tree().process_frame
+
+
+func _screen_hud_briefing(hud: HUD) -> void:
+    hud.show_briefing("别墅 · 带人出来\n夜间行动 · 把别墅里的两组人质带到前院撤离点\n" +
+        "屋内绑着 2 名人质 · 误伤即任务失败\n桌上 3 处物证记得收走 · 门可以踹\n" +
+        "失踪第三天，钱进了这栋楼。人在里面，枪也在里面。\n" +
+        "出发装备：无抑制器 + 红点 · 步枪枪声半径 12m（别墅纵深约 34 m）")
+    hud._briefing_time = 99.0
+    hud._show_briefing(true)
+    await _settle()
+    _audit("HUD 简报屏", hud)
+    _ok(hud._briefing.get_content_height() > 100,
+        "简报卡里真的有字（内容高 %d）" % hud._briefing.get_content_height())
+    _ok(hud._briefing_card.global_position.y + hud._briefing_card.size.y <= 360.0,
+        "简报卡不盖住准星（卡片底 y=%.0f）" % (hud._briefing_card.global_position.y
+            + hud._briefing_card.size.y))
+    _ok(not hud._task_box.visible, "简报期间任务区让位（右上那块地只有一个主人）")
+
+
+func _screen_pause() -> void:
+    var pm := PauseMenu.new()
+    add_child(pm)
+    pm.visible = true
+    await _settle()
+    _audit("暂停菜单", pm)
+    pm._bind_panel.visible = true
+    await _settle()
+    _audit("键位设置面板", pm._bind_panel)
+    pm.queue_free()
+    await get_tree().process_frame
+
+
+func _screen_results() -> void:
+    var r := ResultsScreen.new()
+    add_child(r)
+    r.show_result({
+        "won": true, "rank": "S", "reason": "",
+        "time": 149.4, "kills": 7, "headshots": 4, "surrenders": 3, "executed": 0,
+        "arrests": 5, "accuracy": 0.62, "shots_hit": 33, "shots_fired": 53,
+        "damage_taken": 2.0, "hostage_total": 2, "hostage_rescued": 2, "hostage_killed": 0,
+        "evidence_total": 3, "evidence_taken": 3,
+        "badges": ["干净行动", "教科书", "铁证如山", "爆头大师"], "badges_dark": [],
+        "ach_new": ["民不为敌", "省弹药"], "daily": false, "par_s": 170.0,
+    })
+    await _settle()
+    _audit("结算屏（胜·信息最满）", r)
+    # 统计块不许长到按钮头上：旧版 17 行装进 240px 的框，尾巴直接盖住「再来一次」
+    var body := Rect2(r._body.global_position, r._stats.size + Vector2(0, r._honor.size.y))
+    _ok(body.end.y <= 566.0, "统计与荣誉块收在按钮之上（块底 y=%.0f）" % body.end.y)
+
+    r.show_result({
+        "won": false, "rank": "F", "reason": "hostage_died",
+        "time": 233.0, "kills": 11, "headshots": 2, "surrenders": 1, "executed": 1,
+        "arrests": 0, "accuracy": 0.31, "shots_hit": 12, "shots_fired": 39,
+        "damage_taken": 6.0, "hostage_total": 2, "hostage_rescued": 1, "hostage_killed": 1,
+        "evidence_total": 3, "evidence_taken": 1, "badges": [],
+        "badges_dark": ["鲁莽", "人质杀手"], "ach_new": [], "daily": false, "par_s": 170.0,
+    })
+    await _settle()
+    _audit("结算屏（败·带耻辱柱）", r)
+    r.queue_free()
+    await get_tree().process_frame
+
+
+# ============================================================
+#  帮手
+# ============================================================
+
+## 容器要一帧才排序，字体量具要一帧才拿到 shaped 结果 —— 多等几帧，别拿半成品比
+func _settle() -> void:
+    for i in 6:
+        await get_tree().process_frame
+
+
+func _audit(where: String, root: Node) -> void:
+    var bad := Ui.audit(root)
+    _ok(bad.is_empty(), "%s 排版 0 条违规（实际 %d 条）" % [where, bad.size()])
+    for s in bad:
+        print("       · ", s)
+
+
+## 整棵子树里的 Control。默认参数不能写 `[]`（GDScript 的默认值是共享的，第二次调用会带着上次的）
+func _controls_of(n: Node) -> Array[Control]:
+    var out: Array[Control] = []
+    _collect(n, out)
+    return out
+
+
+func _collect(n: Node, out: Array[Control]) -> void:
+    for c in n.get_children():
+        if c is Control:
+            out.append(c)
+            _collect(c, out)
+
+
+func _ok(cond: bool, label: String) -> void:
+    _checks += 1
+    if cond:
+        print("  OK   ", label)
+    else:
+        _errors += 1
+        print("[FAIL] ", label)
+
+
+func _restore_save() -> void:
+    GameState.career = _save_backup["career"]
+    GameState.records = _save_backup["records"]
+    GameState.best_scores = _save_backup["best"]
+    GameState.mission = int(_save_backup["mission"])
+    GameState.op = int(_save_backup["op"])
+    GameState.save_settings()

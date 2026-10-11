@@ -1,0 +1,586 @@
+extends Node
+## 全局状态（autoload）：运行模式、随机种子、输入注册、设置持久化、每日最佳成绩。
+
+const SETTINGS_PATH := "user://settings.cfg"
+
+## 任务表（哪张图、什么简报、什么分数线）。新脚本不进全局类表，只能 preload 引用。
+const Missions = preload("res://scripts/world/missions.gd")
+## 行动表（在这张图上干什么、什么玩法、什么分数线）—— 见 scenarios.gd 顶部关于两张表分工的说明
+const Scenarios = preload("res://scripts/world/scenarios.gd")
+## 玩法表（清剿/解救/守点/突袭 四种）：只有种类数要用它，具体参数一律问行动表
+const Objectives = preload("res://scripts/world/objectives.gd")
+
+var daily_mode := false          # 是否每日挑战
+var daily_seed := 0              # 每日种子（YYYYMMDD）
+var pending_seed := 0            # 本次关卡构建用的种子
+var auto_start := false          # reload 后是否跳过主菜单直接开局
+var with_buddy := false          # 双人小队模式（AI 队友）
+var best_scores := {}            # "2026-10-01" -> "S"
+
+# ---- 设置 ----
+var sensitivity := 0.0022        # 鼠标灵敏度（rad / pixel）
+var volume_db := 0.0             # 主音量
+var fov := 75.0                  # 基础视场角
+var fullscreen := false          # F11 切换，持久化
+
+# ---- 出发前的装备（也是持久化的：这一局的打法由这几项决定）----
+var suppressor := false          # 步枪/手枪装抑制器：枪声半径 46m → 9m
+var optic := 0                   # 0 红点、1 三倍镜（见 WeaponData.OPTIC_*）
+## 三个槽各带哪把枪（索引 = 槽位：0 主武器 / 1 破门 / 2 副武器）。
+## 键位仍是 1/2/3——加枪不改背包大小，改的是"每个槽装什么"，
+## 于是"带哪把"变成一个真决策，而不是又多两个键。
+var loadout_guns: Array[String] = ["ar15", "m870", "p17"]
+
+## 这个槽此刻真正能用哪把枪：枪表里有这一号 + 已经解锁（每槽 0 号是默认，永远算解锁）。
+## 校验放在**读**的时候而不是只在写的时候：`user://settings.cfg` 是明文，
+## 改一行就白拿一把没打出来的枪，那"装备是打出来的"这条规则就形同虚设（抑制器/倍镜同理）。
+func gun_id(slot: int) -> String:
+    var list := WeaponData.ids_for_slot(slot)
+    if list.is_empty():
+        return "ar15"
+    var want := String(loadout_guns[slot]) if slot >= 0 and slot < loadout_guns.size() else String(list[0])
+    if not list.has(want):
+        return String(list[0])            # 表里没这一号（改过的存档）→ 回落该槽默认
+    if want != String(list[0]) and not is_unlocked(want):
+        return String(list[0])            # 有这一号但没打出来 → 还是给默认那把
+    return want
+
+
+## 该槽能循环到的候选：默认那把 + 已解锁的那些。锁着的枪不出现在循环里，
+## 面板上直接写"未解锁 · 需要：…"，玩家不用猜为什么按了没反应。
+func gun_choices(slot: int) -> Array[String]:
+    var list := WeaponData.ids_for_slot(slot)
+    var out: Array[String] = []
+    for i in list.size():
+        var id := String(list[i])
+        if i == 0 or is_unlocked(id):
+            out.append(id)
+    return out
+
+
+func gun_display_name(slot: int) -> String:
+    return WeaponData.make(gun_id(slot)).display_name
+
+
+func cycle_gun(slot: int) -> void:
+    var list := gun_choices(slot)
+    if list.is_empty():
+        return
+    var at := list.find(gun_id(slot))
+    var nxt := String(list[(at + 1) % list.size()])
+    while loadout_guns.size() <= slot:
+        loadout_guns.append("ar15")
+    loadout_guns[slot] = nxt
+    save_settings()
+
+# ---- 难度分级：改的是「这局有多硬」，不改的是「怎么打才对」----
+# 只有四项参与缩放：人数、类型比例、敌方 hp（TTK）、伤害/散布/开火节奏。
+# 移动速度与 combat_speed 故意不在表里 —— 那是 V3.1 交火手感的既有标定，动它等于重做冲锋兵的判定。
+const DIFF_RELAXED := 0
+const DIFF_STANDARD := 1
+const DIFF_HARD := 2
+const DIFF_NAMES := ["宽松", "标准", "硬核"]
+const DIFF_PLAN := [
+    {"enemies": 9, "marksmen": 1, "rush": 2, "hp": 0.8, "dmg": 0.7, "spread": 1.45, "rate": 1.3, "truck_escape": 240.0},
+    {"enemies": 12, "marksmen": 2, "rush": 3, "hp": 1.0, "dmg": 1.0, "spread": 1.0, "rate": 1.0, "truck_escape": 180.0},
+    {"enemies": 14, "marksmen": 3, "rush": 4, "hp": 1.25, "dmg": 1.35, "spread": 0.85, "rate": 0.8, "truck_escape": 120.0},
+]
+var difficulty := DIFF_STANDARD
+
+## 关卡时段变体：0 号「夜间」是制作人已经实机验过的那一版，所以它既是默认值、也是回归钉住的契约值。
+const VARIANT_NAMES := ["夜间", "白天", "雨夜"]
+var level_variant := 0
+
+## 任务（哪张图）：0 号别墅是已验过的那版。选图与难度、时段一样是持久化偏好，
+## 越界编号夹回表尾 —— 与 DIFF_PLAN / VARIANT_NAMES 同一约定。
+var mission := 0
+
+func mission_name() -> String:
+    return Missions.name_of(clampi(mission, 0, Missions.count() - 1))
+
+func cycle_mission() -> void:
+    mission = (clampi(mission, 0, Missions.count() - 1) + 1) % Missions.count()
+    # 换图之后这一图没排上的玩法要回落（北仓/商场只有清剿），否则读档的人会停在
+    # "北仓·守点"这种表里不存在的组合上，屏幕上写着守点、判据却是清剿 —— 那是在撒谎
+    op = int(Scenarios.lookup(mission, op).get("op", 0))
+    save_settings()
+
+
+## 玩法（在这张图上干什么）：0 号「清剿」＝制作人验过的那一局，规则与文案逐字沿用任务表。
+## 与 mission 成对持久化；组合不存在时由 Scenarios.lookup 回落，不在这里报错。
+var op := 0
+
+func op_name() -> String:
+    return String(Scenarios.lookup(mission, op).get("op_name", "清剿"))
+
+
+## 行动名＝「图 · 玩法」那一行的名字（回落后的真名，HUD 与结算屏都用它）
+func scenario_name() -> String:
+    return String(Scenarios.lookup(mission, op).get("name", ""))
+
+
+## 装备面板那个「行动」按钮：沿着行动表平铺列表走一格，图和玩法一起定
+func cycle_scenario() -> void:
+    var cur := Scenarios.menu_index(mission, op)
+    var nxt: Dictionary = Scenarios.menu_at((cur + 1) % Scenarios.menu_count())
+    mission = clampi(int(nxt["mission"]), 0, Missions.count() - 1)
+    op = int(nxt["op"])
+    save_settings()
+
+func variant_name() -> String:
+    return VARIANT_NAMES[clampi(level_variant, 0, VARIANT_NAMES.size() - 1)]
+
+func cycle_variant() -> void:
+    level_variant = (clampi(level_variant, 0, VARIANT_NAMES.size() - 1) + 1) % VARIANT_NAMES.size()
+    save_settings()
+
+
+func diff_cfg() -> Dictionary:
+    return DIFF_PLAN[clampi(difficulty, 0, DIFF_PLAN.size() - 1)]
+
+
+func diff_name() -> String:
+    return DIFF_NAMES[clampi(difficulty, 0, DIFF_NAMES.size() - 1)]
+
+
+func cycle_difficulty() -> void:
+    difficulty = (clampi(difficulty, 0, DIFF_PLAN.size() - 1) + 1) % DIFF_PLAN.size()
+    save_settings()
+
+
+# ==== 敌人战术层（掩体／蹲下／探头／小队协同）====
+# 制作人 2026-10-09 拍：**默认「关」＝逐字等于接这套系统之前的行为**。
+# 他 06 起两轮实机验过的手感就是那一版，"加一档聪明"不等于顺手把已验的那版重调一遍
+# （与时段变体 0 号逐字等于旧氛围表、标准难度档 scaled_kind 逐字等价，是同一条纪律）。
+# 走运行时热键 F5 而不是装备面板第 6 个按钮，两个理由：那个面板已经排了 5 个循环按钮
+# 加说明文字（V3.6 就为腾位置把文字挪到 y≈306 过一次），更重要的是热键能在**同一局里前后对照**，
+# 判"变聪明是不是变烦人"只要按一次键，不用重开一局。
+# 它是**行为**不是数值倍率，所以不进 DIFF_PLAN，也不碰 scaled_kind —— 标准档的逐字契约不受影响。
+const TACTICS_NAMES := ["关", "标准（掩体／蹲／探头）", "全开（+小队协同）"]
+const TACTICS_COVER := 1          # ≥ 这一档才有掩体／蹲／探头
+const TACTICS_SQUAD := 2          # 这一档再加角色轮换与掩护开火
+
+var enemy_tactics := 0
+
+
+func tactics_name() -> String:
+    return TACTICS_NAMES[tactics_level(enemy_tactics)]
+
+
+## 越界编号夹回表尾 —— 与 difficulty / level_variant / mission / op 同一约定
+func tactics_level(v: int) -> int:
+    return clampi(v, 0, TACTICS_NAMES.size() - 1)
+
+
+func cycle_tactics() -> void:
+    enemy_tactics = (tactics_level(enemy_tactics) + 1) % TACTICS_NAMES.size()
+    save_settings()
+
+
+## 纯函数版，给回归与敌人侧共用：不许在这里读 GameState 的实例字段
+static func tactics_level_of(v: int) -> int:
+    return clampi(v, 0, 2)
+
+
+## 把某一类型的参数表按难度缩放，返回新表（不改 const 那张原表）。
+## 纯函数：回归测试可以直接问「标准档是不是逐字等于原表」，不必重开一局。
+static func scaled_kind(cfg: Dictionary, diff: Dictionary) -> Dictionary:
+    var out: Dictionary = cfg.duplicate(true)
+    out["hp"] = float(cfg["hp"]) * float(diff["hp"])
+    out["spread_base"] = float(cfg["spread_base"]) * float(diff["spread"])
+    var dm: Array = cfg["dmg"]
+    out["dmg"] = [float(dm[0]) * float(diff["dmg"]), float(dm[1]) * float(diff["dmg"])]
+    var ps: Array = cfg["pause"]
+    out["pause"] = [float(ps[0]) * float(diff["rate"]), float(ps[1]) * float(diff["rate"])]
+    return out
+
+# ---- 本地排行榜（普通模式 TOP5）----
+var records: Array = []          # [{rank,time,acc,kills,date}]
+
+# ---- 生涯存档：打出来的解锁与统计（跟着 user:// 走，重开游戏还在）----
+# ach = 成就目录的达成档案 {id: 首次达成日期}，由 achievements.gd 读写；
+# badges 是并进目录之前的旧字段（按中文名计数），只当迁移来源用，见 Achievements.migrate_legacy()。
+var career := {"runs": 0, "wins": 0, "best": "F", "badges": {}, "unlocked": {}, "ach": {}}
+
+## 装备不再白送：抑制器要用「搜干净屋子」换，三倍镜要用「漂亮收工」换。
+## 需要 Callable，所以是 static var 而不是 const（const 里放 lambda 过不了编译）。
+static var UNLOCKS := [
+    {"id": "suppressor", "name": "抑制器", "need": "一局里收齐全部三件物证",
+        "has": func(r: Dictionary) -> bool:
+            var tot := int(r.get("evidence_total", 0))
+            return tot > 0 and int(r.get("evidence_taken", 0)) >= tot},
+    {"id": "scope", "name": "三倍镜", "need": "A 级以上收工，且屋里的人质一个没死",
+        "has": func(r: Dictionary) -> bool:
+            return bool(r.get("won", false)) and ["S", "A"].has(str(r.get("rank", "F"))) \
+                and int(r.get("hostage_killed", 0)) == 0},
+    # ---- 三把新枪：门槛只用结算里已有的字段，不为解锁再造一套计数器；三条彼此不重叠 ----
+    {"id": "vk9", "name": "VK-9 冲锋枪", "need": "一局不挨枪收工",
+        "has": func(r: Dictionary) -> bool:
+            return bool(r.get("won", false)) and int(r.get("kills", 0)) > 0 \
+                and float(r.get("damage_taken", 999.0)) <= 0.0},
+    {"id": "m490", "name": "M490 短管双管", "need": "全数救出人质且不慢于 A 线",
+        "has": func(r: Dictionary) -> bool:
+            var tot := int(r.get("hostage_total", 0))
+            if not bool(r.get("won", false)) or tot <= 0:
+                return false
+            if int(r.get("hostage_rescued", 0)) < tot or int(r.get("hostage_killed", 0)) > 0:
+                return false
+            var par: Array = Missions.par(int(r.get("mission", 0)))
+            return par.size() > 1 and float(r.get("time", 9999.0)) <= float(par[1])},
+    {"id": "ir40", "name": "IR-40 发射器", "need": "S/A 级且铐走 6 人以上",
+        "has": func(r: Dictionary) -> bool:
+            return bool(r.get("won", false)) and ["S", "A"].has(str(r.get("rank", "F"))) \
+                and int(r.get("arrests", 0)) >= 6 and int(r.get("hostage_killed", 0)) == 0},
+]
+
+# ---- 键位重绑定 {action_name: keycode_int} ----
+var keybinds := {}
+
+# ---- 触发方式：false=长按生效，true=按一下切换（默认按一下切换，手不累）----
+var crouch_toggle := true
+var lean_toggle := true
+
+signal slowmo_done
+
+var _slowmo_lock := false
+
+
+func _ready() -> void:
+    process_mode = Node.PROCESS_MODE_ALWAYS
+    pending_seed = randi()
+    _register_input()
+    _load_settings()
+
+
+# ============================================================
+#  输入注册（全部用物理键码，避免 project.godot 序列化的版本差异）
+# ============================================================
+
+func _register_input() -> void:
+    #            动作名              键位列表                        鼠标键
+    _action("move_forward", [KEY_W])
+    _action("move_back", [KEY_S])
+    _action("move_left", [KEY_A])
+    _action("move_right", [KEY_D])
+    _action("jump", [KEY_SPACE])
+    _action("sprint", [KEY_SHIFT])
+    _action("crouch", [KEY_C])
+    _action("lean_left", [KEY_Q])
+    _action("lean_right", [KEY_E])
+    _action("interact", [KEY_F])
+    _action("reload", [KEY_R])
+    _action("flashlight", [KEY_T])
+    _action("throw_flash", [KEY_G])
+    _action("throw_frag", [KEY_B])
+    _action("weapon_1", [KEY_1])
+    _action("weapon_2", [KEY_2])
+    _action("weapon_3", [KEY_3])
+    _action("weapon_next", [], MOUSE_BUTTON_WHEEL_DOWN)
+    _action("weapon_prev", [], MOUSE_BUTTON_WHEEL_UP)
+    _action("fire", [], MOUSE_BUTTON_LEFT)
+    _action("aim", [], MOUSE_BUTTON_RIGHT)
+    _action("melee", [KEY_V])
+    _action("shout", [KEY_X])
+    _action("restart", [KEY_R])
+    _action("squad_follow", [KEY_F1])
+    _action("squad_hold", [KEY_F2])
+    _action("squad_breach", [KEY_Z])
+    _action("squad_flash", [KEY_U])
+    _action("squad_frag", [KEY_N])
+
+
+func _action(action_name: String, keys: Array = [], mouse_btn: int = -1) -> void:
+    if InputMap.has_action(action_name):
+        return
+    InputMap.add_action(action_name)
+    for k in keys:
+        var ev := InputEventKey.new()
+        ev.physical_keycode = k
+        InputMap.action_add_event(action_name, ev)
+    if mouse_btn >= 0:
+        var m := InputEventMouseButton.new()
+        m.button_index = mouse_btn
+        InputMap.action_add_event(action_name, m)
+
+
+# ============================================================
+#  键位重绑定
+# ============================================================
+
+## 应用存档中的自定义键位（_register_input 之后调用）
+func _apply_keybinds() -> void:
+    for action_name in keybinds:
+        if InputMap.has_action(action_name):
+            rebind(action_name, keybinds[action_name], false)
+
+
+## 重绑定动作的主键。save=true 时写入存档。
+func rebind(action_name: String, keycode: int, save: bool = true) -> void:
+    if not InputMap.has_action(action_name):
+        return
+    # 移除所有键盘事件（保留鼠标事件）
+    for ev in InputMap.action_get_events(action_name):
+        if ev is InputEventKey:
+            InputMap.action_erase_event(action_name, ev)
+    var ev := InputEventKey.new()
+    ev.physical_keycode = keycode
+    InputMap.action_add_event(action_name, ev)
+    keybinds[action_name] = keycode
+    if save:
+        save_settings()
+
+
+## 恢复某动作默认键（清掉存档记录）
+func reset_bind(action_name: String) -> void:
+    keybinds.erase(action_name)
+    save_settings()
+
+
+# ============================================================
+#  慢动作（最后一杀 / 玩家死亡演出）
+#  Timer 挂在 autoload（永生节点），ignore_time_scale 保证精确恢复
+# ============================================================
+
+func do_slowmo(scale: float, dur: float) -> void:
+    if _slowmo_lock:
+        return
+    _slowmo_lock = true
+    Engine.time_scale = scale
+    var t := Timer.new()
+    t.one_shot = true
+    t.wait_time = dur
+    t.ignore_time_scale = true
+    add_child(t)
+    t.timeout.connect(func() -> void:
+        Engine.time_scale = 1.0
+        _slowmo_lock = false
+        slowmo_done.emit()
+        t.queue_free()
+    )
+    t.start()
+
+
+# ============================================================
+#  每日种子 / 模式
+# ============================================================
+
+func today_int() -> int:
+    var d := Time.get_date_string_from_system()  # "2026-10-01"
+    var s := d.replace("-", "")
+    return int(s)
+
+
+func today_str() -> String:
+    return Time.get_date_string_from_system()
+
+
+func start_daily() -> void:
+    daily_mode = true
+    daily_seed = today_int()
+    pending_seed = daily_seed
+    auto_start = true
+    get_tree().reload_current_scene()
+
+
+func start_normal() -> void:
+    daily_mode = false
+    pending_seed = randi()
+
+
+func restart() -> void:
+    # 每日挑战重开保持同种子；普通模式换新随机布点
+    if not daily_mode:
+        pending_seed = randi()
+    auto_start = true
+    get_tree().reload_current_scene()
+
+
+# ============================================================
+#  设置持久化
+# ============================================================
+
+func _load_settings() -> void:
+    var cfg := ConfigFile.new()
+    if cfg.load(SETTINGS_PATH) == OK:
+        sensitivity = cfg.get_value("input", "sensitivity", sensitivity)
+        volume_db = cfg.get_value("audio", "volume_db", volume_db)
+        fov = cfg.get_value("video", "fov", fov)
+        fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
+        best_scores = cfg.get_value("progress", "best_scores", {})
+        records = cfg.get_value("progress", "records", [])
+        keybinds = cfg.get_value("input", "keybinds", {})
+        crouch_toggle = cfg.get_value("input", "crouch_toggle", crouch_toggle)
+        lean_toggle = cfg.get_value("input", "lean_toggle", lean_toggle)
+        suppressor = cfg.get_value("loadout", "suppressor", suppressor)
+        optic = int(cfg.get_value("loadout", "optic", optic))
+        difficulty = clampi(int(cfg.get_value("mission", "difficulty", difficulty)), 0, DIFF_PLAN.size() - 1)
+        level_variant = clampi(int(cfg.get_value("mission", "level_variant", level_variant)), 0, VARIANT_NAMES.size() - 1)
+        mission = clampi(int(cfg.get_value("mission", "id", mission)), 0, Missions.count() - 1)
+        # 玩法越界夹回表尾（与难度/时段/图同一约定）；读到的组合在这张图上没排上，
+        # 由 lookup 回落成该图的清剿 —— 不在这里报错，也不让存档把游戏搞崩
+        op = clampi(int(cfg.get_value("mission", "op", op)), 0, Objectives.count() - 1)
+        enemy_tactics = tactics_level_of(int(cfg.get_value("mission", "enemy_tactics", enemy_tactics)))
+        # 三个槽各带哪把枪：先把**形状**摆正（改过的存档可能只有两项、写了没登记的号），
+        # 而"这把到底给不给用"由 `gun_id()` 在读的时候管——只有它看得见解锁状态。
+        var guns_saved: Array = cfg.get_value("loadout", "guns", [])
+        if guns_saved.size() == WeaponData.SLOT_COUNT:
+            loadout_guns = [String(guns_saved[0]), String(guns_saved[1]), String(guns_saved[2])]
+        career = cfg.get_value("progress", "career", career)
+        # 存档是手改得了的（user://settings.cfg 就是个明文文件）：
+        # 没解锁的配件一律收回，否则"打出来"这条规则形同虚设
+        if suppressor and not is_unlocked("suppressor"):
+            suppressor = false
+        if optic != WeaponData.OPTIC_DOT and not is_unlocked("scope"):
+            optic = WeaponData.OPTIC_DOT
+    _apply_volume()
+    _apply_keybinds()
+
+
+func save_settings() -> void:
+    var cfg := ConfigFile.new()
+    cfg.set_value("input", "sensitivity", sensitivity)
+    cfg.set_value("input", "keybinds", keybinds)
+    cfg.set_value("input", "crouch_toggle", crouch_toggle)
+    cfg.set_value("input", "lean_toggle", lean_toggle)
+    cfg.set_value("audio", "volume_db", volume_db)
+    cfg.set_value("video", "fov", fov)
+    cfg.set_value("video", "fullscreen", fullscreen)
+    cfg.set_value("loadout", "suppressor", suppressor)
+    cfg.set_value("loadout", "optic", optic)
+    cfg.set_value("loadout", "guns", loadout_guns)
+    cfg.set_value("mission", "difficulty", difficulty)
+    cfg.set_value("mission", "level_variant", level_variant)
+    cfg.set_value("mission", "id", mission)
+    cfg.set_value("mission", "op", op)
+    cfg.set_value("mission", "enemy_tactics", enemy_tactics)
+    cfg.set_value("progress", "best_scores", best_scores)
+    cfg.set_value("progress", "records", records)
+    cfg.set_value("progress", "career", career)
+    cfg.save(SETTINGS_PATH)
+    _apply_volume()
+
+
+func _apply_volume() -> void:
+    var idx := AudioServer.get_bus_index("Master")
+    if idx >= 0:
+        AudioServer.set_bus_volume_db(idx, volume_db)
+
+
+func record_rank(rank: String) -> void:
+    if daily_mode:
+        best_scores[today_str()] = rank
+        save_settings()
+
+
+# ============================================================
+#  生涯存档：装备解锁与统计
+# ============================================================
+
+## 结算时调用：把这一局记进生涯档案，返回本局「新」解锁的装备名（没解锁就是空）。
+## 同一件装备不会重复报解锁 —— 靠 unlocked 里有没有这个 id 判断。
+func apply_career(result: Dictionary) -> Array[String]:
+    career["runs"] = int(career.get("runs", 0)) + 1
+    if bool(result.get("won", false)):
+        career["wins"] = int(career.get("wins", 0)) + 1
+    var seen: Dictionary = career.get("badges", {})
+    for b in result.get("badges", []):
+        seen[str(b)] = int(seen.get(str(b), 0)) + 1
+    career["badges"] = seen
+    var rank_now := str(result.get("rank", "F"))
+    if int(_rank_order.get(rank_now, 0)) > int(_rank_order.get(str(career.get("best", "F")), 0)):
+        career["best"] = rank_now
+    var unlocked: Dictionary = career.get("unlocked", {})
+    var fresh: Array[String] = []
+    for u in UNLOCKS:
+        if (u["has"] as Callable).call(result):
+            var id := str(u["id"])
+            if not unlocked.has(id):
+                unlocked[id] = true
+                fresh.append(str(u["name"]))
+    career["unlocked"] = unlocked
+    save_settings()
+    return fresh
+
+
+func is_unlocked(id: String) -> bool:
+    return (career.get("unlocked", {}) as Dictionary).has(id)
+
+
+## 没解锁时该在菜单上写"怎么才给"
+func unlock_hint(id: String) -> String:
+    for u in UNLOCKS:
+        if str(u["id"]) == id:
+            return str(u["need"])
+    return ""
+
+
+func unlock_total() -> int:
+    return UNLOCKS.size()
+
+
+func unlock_count() -> int:
+    return (career.get("unlocked", {}) as Dictionary).size()
+
+
+func career_text() -> String:
+    # 「徽章 N 种」改口成「成就 x/y」：并进目录之后"种"这个单位没意义了（同一块牌不会因为
+    # 多打一局再多一种）。分母 ach_of 由 achievements.gd 每次结算时写进档案 ——
+    # 这里不能去 preload 它：game_state ←→ achievements 互相引用会成编译环。
+    var ach: Dictionary = career.get("ach", {})
+    var of := int(career.get("ach_of", 0))
+    var ach_txt := ("成就 %d/%d" % [ach.size(), of]) if of > 0 else ("成就 %d 项" % ach.size())
+    return "出动 %d 次　全胜 %d 次　最高评级 %s　%s　装备解锁 %d/%d" % [
+        int(career.get("runs", 0)), int(career.get("wins", 0)), str(career.get("best", "F")),
+        ach_txt, unlock_count(), unlock_total()]
+
+
+# ============================================================
+#  本地排行榜（普通模式 TOP5）
+# ============================================================
+
+static var _rank_order := {"S": 4, "A": 3, "B": 2, "C": 1, "F": 0}
+
+
+## 录入一局成绩，返回名次（1-based）；未进 TOP5 返回 -1。
+func add_record(result: Dictionary) -> int:
+    if result.get("daily", false):
+        return -1
+    var entry := {
+        "rank": result.get("rank", "F"),
+        "won": result.get("won", false),
+        "time": result.get("time", 9999.0),
+        "acc": result.get("accuracy", 0.0),
+        "kills": result.get("kills", 0),
+        "date": today_str(),
+    }
+    records.append(entry)
+    records.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+        var ra: int = _rank_order.get(a.get("rank", "F"), 0)
+        var rb: int = _rank_order.get(b.get("rank", "F"), 0)
+        if ra != rb:
+            return ra > rb
+        var ta: float = a.get("time", 9999.0)
+        var tb: float = b.get("time", 9999.0)
+        if not is_equal_approx(ta, tb):
+            return ta < tb
+        return a.get("acc", 0.0) > b.get("acc", 0.0)
+    )
+    if records.size() > 5:
+        records.resize(5)
+    save_settings()
+    var place := records.find(entry)
+    return place + 1 if place >= 0 else -1
+
+
+## 排行榜文本（前 n 条）
+func records_text(n: int = 5) -> String:
+    if records.is_empty():
+        return ""
+    var lines: Array[String] = []
+    for i in mini(n, records.size()):
+        var r: Dictionary = records[i]
+        lines.append("第%d名  %s   %s   命中%.0f%%   %d杀   %s" % [
+            i + 1, r.get("rank", "?"), GameManager.fmt_time(r.get("time", 0.0)),
+            r.get("acc", 0.0) * 100.0, r.get("kills", 0), r.get("date", ""),
+        ])
+    return "\n".join(lines)

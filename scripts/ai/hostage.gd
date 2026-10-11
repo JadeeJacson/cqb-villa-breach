@@ -1,0 +1,306 @@
+class_name Hostage
+extends CharacterBody3D
+## 被绑在屋里的平民。不走、不打，但和嫌犯一样有分部位判定体积 ——
+## 一枪落在他身上就是误伤，这一局当场砸掉。靠近按住交互键才解得开。
+## 他是"清房"和"救人"互相拉扯的地方：踹门冲进去最可能先打死他。
+##
+## 解开之后他会走（解救玩法的基本单位）：只在你 8m 内才迈步，你走远了他就停在原地 ——
+## 这样"护送"这件事是真的要你护，而不是割完带子他自顾自跑出画面外。
+
+const Objectives = preload("res://scripts/world/objectives.gd")
+
+enum State { TIED, RESCUED, DEAD }
+
+const HP := 55.0
+## 割开背后束带要按住的时间：比给嫌犯上铐宽松些，他不会反水，没必要惩罚手抖
+const CUT_HOLD := 0.7
+
+## 撤离速度：平民跑不动战术人员那档（嫌犯 3.1~4.1），他是一瘸一拐走的
+const EVAC_SPEED := 1.55
+## 离撤离点多近算「送到了」
+const EVAC_ARRIVE := 2.2
+## 牵引半径：你在这儿他就走，你走远了他停下等你
+const LEASH_R := 8.0
+const GRAVITY := 18.0
+
+var state := State.TIED
+var hp := HP
+## 撤离：目标点 + 是否已被派出去 + 是否已到场
+var exfil := Vector3.ZERO
+var exfil_r := EVAC_ARRIVE
+var evacuating := false
+var evacuated := false
+## 路上顶住东西的累计次数（回归用它证明"门/坎"这条兜底真的会触发，不是装饰）
+var stuck_events := 0
+var door_pushes := 0
+
+var _visual: Node3D
+var _rig: HumanoidRig
+var _band: MeshInstance3D
+var _nav: NavigationAgent3D = null
+var _stall := 0.0
+
+
+func _ready() -> void:
+    # 只与墙面/地面碰撞：人质不推挤、不被嫌犯挤开，站位就是布点位置
+    collision_layer = 8
+    collision_mask = 1
+    add_to_group("hostages")
+
+    var shape := CollisionShape3D.new()
+    var cap := CapsuleShape3D.new()
+    cap.height = 1.72
+    cap.radius = 0.30
+    shape.shape = cap
+    shape.position.y = 0.86
+    add_child(shape)
+
+    _build_body()
+    # 判定框挂到关节上：和敌人、队友同一套，跟姿势走
+    Hitboxes.attach(self, _rig)
+
+
+func _process(delta: float) -> void:
+    # 关节树每帧都要走，放在状态判断之前 —— 死了/救回了姿势也得平滑到位
+    if _rig != null:
+        _rig.tremble = 1.0 if state == State.TIED else 0.0
+        var sp := Vector2(velocity.x, velocity.z).length()
+        _rig.update(delta, sp)
+
+
+# ============================================================
+#  撤离：割开带子之后，他只在你身边才走
+# ============================================================
+
+## 导演在「割带」那一刻派他去撤离点。radius 是撤离圈半径，走进圈里就算送到。
+func order_evac(to: Vector3, radius: float = EVAC_ARRIVE) -> void:
+    if state != State.RESCUED or evacuated:
+        return
+    exfil = to
+    exfil_r = maxf(EVAC_ARRIVE, radius)
+    evacuating = true
+    # 走路要撞得到墙：rescue() 把 mask 关成 0 是为了让他不再挡枪口，
+    # 但一个会挪位置的人如果连墙都不挡，他会直接从客厅"渗"到院子里去。
+    # mask 里**故意不加门板那一层（4）**：他要是把门撞在身上，门板是静态盒，
+    # 一个正在摆的门能把走路的平民钉在门框里（v4.1 给倒地队友"关碰撞层"就是把「洞口有人就不关门」弄坏过的那件事）。
+    # 让他穿过门板难看一点，但不会卡死；真要过得去，前面的 _push_a_door() 会把门开到底。
+    collision_mask = 1
+    if _rig != null:
+        _rig.set_pose_named("relaxed")     # 站起来：跪着的姿势走不出画面可信度
+
+
+func _physics_process(delta: float) -> void:
+    if not evacuating or evacuated or state != State.RESCUED:
+        return
+    var player := get_tree().get_first_node_in_group("player") as Node3D
+    if player == null:
+        return
+    velocity.y -= GRAVITY * delta
+    var flat := Vector3(exfil.x, global_position.y, exfil.z)
+    if Vector2(global_position.x - flat.x, global_position.z - flat.z).length() <= exfil_r:
+        _arrive()
+        return
+    # 牵引：你不在 8m 内他就停下等你 —— "护送"的护字就在这条 if 上。
+    # 没有这条，割完带子他自顾自跑出画面，玩家学到的是"不用管他"
+    if not Objectives.leash_ok(global_position, player.global_position, LEASH_R):
+        _decelerate()
+        return
+    _ensure_nav()
+    _nav.target_position = exfil
+    var want := _desired_step()
+    if want.length_squared() < 0.01:
+        _decelerate()
+        return
+    velocity.x = want.x
+    velocity.z = want.z
+    var before := global_position
+    move_and_slide()
+    var got := Vector3(global_position.x - before.x, 0.0, global_position.z - before.z)
+    # 顶住了：想走 1.55×delta 米却只挪进去三成不到
+    if got.length() < EVAC_SPEED * delta * 0.30:
+        _stall += delta
+        if _stall > 1.2:
+            stuck_events += 1
+            _stall = 0.0
+            if not _push_a_door():
+                _sidestep()
+    else:
+        _stall = maxf(0.0, _stall - delta)
+
+
+## 期望方向：导航给的下一个路径点；路径尽头在脚下（快到了）就直接朝目标点
+func _desired_step() -> Vector3:
+    var next := _nav.get_next_path_position()
+    var to := Vector3(next.x, 0.0, next.z) - Vector3(global_position.x, 0.0, global_position.z)
+    if to.length() < 0.35:
+        to = Vector3(exfil.x, 0.0, exfil.z) - Vector3(global_position.x, 0.0, global_position.z)
+    if to.length() < 0.05:
+        return Vector3.ZERO
+    return to.normalized() * EVAC_SPEED
+
+
+func _decelerate() -> void:
+    velocity.x = move_toward(velocity.x, 0.0, 6.0 * get_physics_process_delta_time())
+    velocity.z = move_toward(velocity.z, 0.0, 6.0 * get_physics_process_delta_time())
+    move_and_slide()
+    # 与 buddy/enemy 同一条纪律：nav.velocity 是我们的期望速度字段，引擎不清，
+    # 留着残值会让"站着等人"的人被观察账读成"想走却走不动"
+    if _nav != null:
+        _nav.velocity = Vector3.ZERO
+
+
+## 顶住的第一个解释是"面前有扇关着的门"：平民过门不会推，撞两下就给他开到底。
+## 上锁的门他开不了 —— 那是玩家的事（先踹开再带人走，任务目标之一）
+func _push_a_door() -> bool:
+    var best: Door = null
+    var best_d := 1.7
+    for n in get_tree().get_nodes_in_group("doors"):
+        var d := n as Door
+        if d == null or d.locked or not d.is_closed():
+            continue
+        var dd := d.global_position.distance_to(global_position)
+        if dd < best_d:
+            best_d = dd
+            best = d
+    if best == null:
+        return false
+    best.swing_open(global_position)
+    door_pushes += 1
+    return true
+
+
+## 第二个解释才是"被家具/同伴挤住"：侧挪半步，别顶着磨（与 V2.9 敌人自救同一类兜底）
+func _sidestep() -> void:
+    var dir := _desired_step()
+    if dir.length_squared() < 0.01:
+        return
+    var side := Vector3(-dir.z, 0.0, dir.x).normalized()
+    velocity.x = side.x * EVAC_SPEED * 0.7
+    velocity.z = side.z * EVAC_SPEED * 0.7
+    move_and_slide()
+
+
+func _arrive() -> void:
+    evacuated = true
+    evacuating = false
+    velocity = Vector3.ZERO
+    if _nav != null:
+        _nav.velocity = Vector3.ZERO
+        _nav.target_position = global_position
+    if _rig != null:
+        _rig.set_pose_named("kneel")      # 到点了，蹲下等上车
+    # 借用队友那一声确认音：到场要有反馈，不给 audio_manager 的声音表添条目（并行 agent 正在改那张表）
+    AudioManager.play_3d("buddy_ack", global_position, -14.0, 1.15)
+    EventBus.hostage_evacuated.emit(self)
+
+
+func _ensure_nav() -> void:
+    if _nav != null:
+        return
+    _nav = NavigationAgent3D.new()
+    _nav.radius = 0.34
+    _nav.height = 1.7
+    _nav.max_speed = EVAC_SPEED
+    # 人质不进避让图：他不该推开别人，也不该因为别人的安全速度而站住 ——
+    # 避让那套阈值（V2.8）是在两个会主动让路的战术人员之间量出来的，平民不在那个模型里
+    _nav.avoidance_enabled = false
+    _nav.use_3d_avoidance = false
+    add_child(_nav)
+
+
+func _build_body() -> void:
+    var cloth := Effects.mat(Color(0.44, 0.42, 0.38), Color.BLACK, 0.9)
+    var pants := Effects.mat(Color(0.22, 0.22, 0.27), Color.BLACK, 0.85)
+    var skin := Effects.mat(Color(0.58, 0.45, 0.36), Color.BLACK, 0.8)
+    var tape := Effects.mat(Color(0.75, 0.72, 0.62), Color.BLACK, 0.6)
+
+    _visual = HumanoidRig.new()
+    _visual.name = "Rig"
+    add_child(_visual)
+    _rig = _visual
+    _rig.build({
+        "cloth": cloth, "skin": skin, "pants": pants,
+        "vest": cloth, "helmet": cloth, "boots": pants,
+    })
+    # 被绑着：双手绕到背后。这里用 cuffed 姿势（原来是把两条手臂各转 24°，
+    # 人其实还是站着的，只是胳膊别在身后）
+    _rig.set_pose_named("cuffed")
+
+    var head := _rig.joint("Head")
+    # 蒙眼布：一眼看出他不是持枪的人
+    _band = MeshInstance3D.new()
+    var bm := BoxMesh.new()
+    bm.size = Vector3(0.30, 0.07, 0.30)
+    _band.mesh = bm
+    _band.material_override = tape
+    _band.name = "Blindfold"
+    head.add_child(_band)
+    # 蒙眼布必须真的在眼睛那条线上（嫌犯/队友/人质共用同一个挂点常量）——
+    # 原来写 y=0.02，落在头颅方块的下沿，看着像嘴上贴了条布。
+    _band.position = Vector3(0, HumanoidRig.EYE_LOCAL_Y, 0)
+
+    # 背后的束带：玩家割的就是这个
+    var strap := MeshInstance3D.new()
+    var sm := BoxMesh.new()
+    sm.size = Vector3(0.30, 0.06, 0.10)
+    strap.mesh = sm
+    strap.material_override = tape
+    strap.name = "Strap"
+    _rig.joint("Hips").add_child(strap)
+    # 束带在**身后**腰窝，与嫌犯的手铐同一个常量 —— 玩法文案一直是「割开背后束带」，
+    # 前一轮重构把它挪到了小腹上（z 的符号读反），现在两处一起回到身后。
+    strap.position = HumanoidRig.BIND_LOCAL
+
+
+func _die() -> void:
+    state = State.DEAD
+    hp = 0.0
+    collision_layer = 0
+    collision_mask = 0
+    Hitboxes.set_active(self, false)
+    _rig.set_pose_named("downed")
+    var tw := create_tween()
+    tw.set_parallel(true)
+    tw.tween_property(_visual, "rotation:x", -deg_to_rad(78), 0.5)
+    tw.tween_property(_visual, "position:y", -0.35, 0.5)
+    EventBus.hostage_died.emit(self)
+
+
+## 玩家割断束带。之后他蹲在原地等撤离，判定体积撤掉：
+## 救回来的人不该再被下一梭子算成误伤
+func rescue() -> void:
+    if state != State.TIED:
+        return
+    state = State.RESCUED
+    if _band != null:
+        _band.visible = false
+    Hitboxes.set_active(self, false)
+    collision_layer = 0
+    collision_mask = 0
+    # 获救后跪下。原来是「两腿对称下蹲」—— 玩家反馈既不像蹲也不像跪。
+    # 现在和敌人投降共用同一个双膝跪姿势，靠蒙眼布/束带区分敌我。
+    _rig.set_pose_named("kneel")
+    AudioManager.play_3d("reload_click", global_position, -6.0, randf_range(0.9, 1.1))
+    EventBus.hostage_rescued.emit(self)
+
+
+## 与 Enemy.take_damage 同一套入口：Weapon 不管打来的是嫌犯还是平民
+## 人质的致死规则：血见底或爆头。抽成纯函数有两个用处——
+## ① 低致命弹那条边界（"IR-40 打中人质不算误伤"）可以直接断言这个函数的对侧，
+##    不必真往人质身上打一发把他打死：误伤人质是**当场任务失败**的硬约束，
+##    夹具为一验规则砸掉后面一整串断言不划算（这条纪律见回归档案）；
+## ② 普通弹的凶险仍然在这里，没有因为多了低致命弹就被改软。
+static func would_die(hp_after: float, is_head: bool) -> bool:
+    return hp_after <= 0.0 or is_head
+
+
+func take_damage(amount: float, is_head: bool, _from: Vector3,
+        _attacker: Node3D = null, _part: String = "") -> void:
+    if state != State.TIED:
+        return
+    hp -= amount
+    AudioManager.play_3d("voice_man_down", global_position, -3.0, 1.45, 24.0)
+    if would_die(hp, is_head):
+        _die()
+
+

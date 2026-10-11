@@ -1,0 +1,219 @@
+class_name WeaponManager
+extends Node
+## 武器管理器：三件套切换、开火输入、ADS、后坐散布、投掷物（闪光/破片）。
+## 挂在 Player 下；viewmodel 挂相机下。
+
+var flash_count := 4
+var frag_count := 3
+
+var weapons: Array[Weapon] = []
+var current_index := 0
+var ads_amount := 0.0            # 0 腰射 .. 1 瞄准（平滑过渡）
+var switching := false
+var vm: ViewModelRig             # 视图模型骨架：枪由它下面那台同步相机画
+
+var _player: Player
+var _cam: Camera3D
+var _swap_timer := 0.0
+var _swap_target := -1
+
+
+func setup(p: Player, cam: Camera3D) -> void:
+    _player = p
+    _cam = cam
+    vm = ViewModelRig.new()
+    cam.add_child(vm)
+    vm.setup(p, cam)
+    var kinds: Array[WeaponData] = []
+    ## 三槽各选一：每槽装哪把由出发前的装备面板决定（`GameState.gun_id(slot)`）。
+    ## 那条函数是唯一的闸——它同时管"枪表里有没有这一号"和"这把打出来了没有"，
+    ## 所以改存档多拿一把枪在这里也会被挡回去。没解锁时它逐字返回 DEFAULT_LOADOUT，
+    ## 也就是制作人两轮实机验过的那三把，回归里有契约断言钉着。
+    for slot in WeaponData.SLOT_COUNT:
+        kinds.append(WeaponData.make(GameState.gun_id(slot)))
+    # 出发前选的配件在这里落到枪上（能装抑制器的才装得上）
+    for d in kinds:
+        WeaponData.apply_loadout(d, GameState.suppressor, GameState.optic)
+    for d in kinds:
+        var w := Weapon.new()
+        vm.holder.add_child(w)
+        w.setup(p, cam, d, vm)
+        weapons.append(w)
+    weapons[0].visible = true
+
+
+func current() -> Weapon:
+    return weapons[current_index]
+
+
+## HUD 准星动态散布（像素）：与 _try_shoot 的实际散布逻辑保持一致
+func current_spread_px() -> float:
+    if weapons.is_empty():
+        return 8.0
+    var w := weapons[current_index]
+    var spread := lerpf(w.data.spread_hip_deg, w.data.spread_ads_deg, ads_amount)
+    var speed := _player.velocity.length()
+    spread += clampf(speed * 0.25, 0.0, 2.2)
+    if not _player.is_on_floor():
+        spread += 2.5
+    return spread * 9.0
+
+
+## 举着枪时的移动倍率。以前 `player.gd` 里写死 0.72、`WeaponData.ads_speed_factor`
+## 是「写了没人读」的死数据 —— V5.4 接上这条线，"端枪机动"才第一次成为能做差异的一维
+## （短管霰 0.90 边走边举、40mm 发射器 0.66 端着最沉）。
+## 默认那三把都填 0.72，所以接完线的一瞬间，已经验过的手感一个字没变。
+func current_ads_speed() -> float:
+    if weapons.is_empty():
+        return 0.72
+    return weapons[current_index].data.ads_speed_factor
+
+
+var ads_active: bool:
+    get:
+        return ads_amount > 0.5
+
+
+## 近战：当前武器快速前捅动画
+func melee_jab() -> void:
+    if weapons.is_empty():
+        return
+    var w := weapons[current_index]
+    if switching or _swap_target >= 0:
+        return
+    var base: Vector3 = w.data.hip_pos.lerp(w.ads_pose(), ads_amount)
+    var tw := _player.create_tween()
+    tw.tween_property(w, "position", base + Vector3(0.0, 0.02, -0.32), 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    tw.tween_property(w, "position", base, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+# ============================================================
+#  输入
+# ============================================================
+
+func _unhandled_input(event: InputEvent) -> void:
+    if _player.is_dead:
+        return
+    if event.is_action_pressed("fire"):
+        _try_shoot()
+    elif event.is_action_pressed("reload"):
+        weapons[current_index].start_reload()
+    elif event.is_action_pressed("weapon_1"):
+        _switch_to(0)
+    elif event.is_action_pressed("weapon_2"):
+        _switch_to(1)
+    elif event.is_action_pressed("weapon_3"):
+        _switch_to(2)
+    elif event.is_action_pressed("weapon_next"):
+        _switch_to((current_index + 1) % weapons.size())
+    elif event.is_action_pressed("throw_flash"):
+        _throw("flash")
+    elif event.is_action_pressed("throw_frag"):
+        _throw("frag")
+
+
+func _process(delta: float) -> void:
+    if _player.is_dead:
+        return
+
+    # ADS 平滑
+    var want_ads := Input.is_action_pressed("aim") and not weapons[current_index].is_reloading
+    ads_amount = move_toward(ads_amount, 1.0 if want_ads else 0.0, delta * 7.0)
+    vm.ads_t = ads_amount         # 视图模型的摆动随机压低
+
+    # FOV 过渡
+    var target_fov := lerpf(GameState.fov, weapons[current_index].data.ads_fov, ads_amount)
+    _cam.fov = lerpf(_cam.fov, target_fov, delta * 12.0)
+
+    # 换枪动画（下收上抬）
+    if _swap_target >= 0:
+        _swap_timer -= delta
+        if _swap_timer <= 0.0:
+            _apply_switch()
+    elif switching:
+        pass
+
+    # 连发
+    if Input.is_action_pressed("fire") and weapons[current_index].data.auto_fire:
+        _try_shoot()
+
+    # 更新所有武器动画（只有当前的做位置动画）
+    for i in weapons.size():
+        weapons[i].update(delta, ads_amount, i == current_index)
+
+
+func _try_shoot() -> void:
+    var w := weapons[current_index]
+    if switching or _swap_target >= 0:
+        return
+    var spread := lerpf(w.data.spread_hip_deg, w.data.spread_ads_deg, ads_amount)
+    # 移动惩罚
+    var speed := _player.velocity.length()
+    spread += clampf(speed * 0.25, 0.0, 2.2)
+    if not _player.is_on_floor():
+        spread += 2.5
+    w.try_fire(spread)
+
+
+# ============================================================
+#  切枪
+# ============================================================
+
+func _switch_to(index: int) -> void:
+    if index == current_index or index < 0 or index >= weapons.size():
+        return
+    _swap_target = index
+    _swap_timer = 0.18
+    var w := weapons[current_index]
+    var tw := _player.create_tween()
+    tw.tween_property(w, "position:y", w.position.y - 0.22, 0.16)
+    AudioManager.play_2d("reload_click", -18.0)
+
+
+func _apply_switch() -> void:
+    weapons[current_index].visible = false
+    current_index = _swap_target
+    _swap_target = -1
+    var w := weapons[current_index]
+    w.visible = true
+    w.position = w.data.hip_pos + Vector3(0, -0.2, 0)
+    var tw := _player.create_tween()
+    tw.tween_property(w, "position", w.data.hip_pos, 0.14)
+
+
+# ============================================================
+#  投掷物
+# ============================================================
+
+func _throw(kind: String) -> void:
+    if kind == "flash" and flash_count <= 0:
+        return
+    if kind == "frag" and frag_count <= 0:
+        return
+    if kind == "flash":
+        flash_count -= 1
+    else:
+        frag_count -= 1
+
+    var from := _player.eye_position()
+    var dir := _player.eye_forward()
+    var t := Throwable.new()
+    t.kind = kind
+    ## 对着开了一条缝的门按 G：闪光弹从缝里进去（制作人的第 7 条）。
+    ## 出手点直接落在门板另一侧的缝位中点，所以不必赌那颗球能不能穿过 15° 的空档。
+    var through_crack := false
+    if kind == "flash":
+        var crack := _player.cracked_door_aimed()
+        if crack != null and is_instance_valid(crack):
+            var gap := crack.gap_slot(from)
+            if not gap.is_empty():
+                var at: Vector3 = gap["at"]
+                var into: Vector3 = gap["dir"]
+                from = at
+                dir = into
+                through_crack = true
+    t.launch_dir = dir.normalized() * (4.5 if through_crack else 9.0) \
+        + Vector3.UP * (1.1 if through_crack else 2.4)
+    Effects.root().add_child(t)
+    t.global_position = from + (Vector3.DOWN * 0.25 if through_crack else dir * 0.35 + Vector3.DOWN * 0.05)
+    AudioManager.play_2d("reload_click", -14.0, 1.4)

@@ -1,0 +1,315 @@
+extends RefCounted
+## 台面小物：瓶子 / 杯子 / 盘子 / 书 / 花瓶 / 垃圾 / 相框 / 闹钟收音机。
+##
+## 这一组是 CQB 里最值钱的素材：物证要放在台面上、"这屋住过谁"靠这些小物读出来。
+## 白模期这些位置是一个 10cm 的盒子，玩家蹲下去看一眼什么也得不到。
+##
+## 内部件的坐标约定（与顶层成品不同，写清楚免得以后有人摆错）：
+## - 顶层成品按 DEFS 的 anchor（floor/surface/hang/ceiling），由 props_lib 负责。
+## - `book_standalone()` 这类**被别人复用的小件**原点在几何中心，并写 meta `half_h`，
+##   调用方按 `y = 承面 + half_h` 放（书架一排书、桌上一摞书都这么来）。
+
+const M = preload("res://scripts/props/props_mat.gd")
+const G = preload("res://scripts/props/props_geo.gd")
+const Tex = preload("res://scripts/props/props_tex.gd")
+
+## 书脊固定 6 色：材质是缓存的，一本书造一个材质会把显存吃光（书架一层就 20 本）
+const SPINE_COLORS := [
+    Color(0.34, 0.12, 0.10), Color(0.12, 0.20, 0.30), Color(0.20, 0.24, 0.14),
+    Color(0.42, 0.32, 0.14), Color(0.16, 0.16, 0.18), Color(0.30, 0.22, 0.28),
+]
+
+const GLASS_DARK := Color(0.08, 0.18, 0.10)
+
+
+## 一本竖着的书（书架/搁板复用它）。flat=true 时是横放的一本。
+static func book_standalone(opts: Dictionary) -> Node3D:
+    # t=厚度 ln=书高（竖着时的那根长边）dp=进深。
+    # 横放时"高度"就是 t、长边躺平 —— 早先这里直接把 h 与 w 互换，
+    # 结果一本横放的书立起 0.17m，整摞书全穿到桌面上方（回归的量盒断言把它抓了出来）。
+    var t := float(opts.get("t", opts.get("w", 0.030)))
+    var ln := float(opts.get("ln", opts.get("h", 0.24)))
+    var dp := float(opts.get("dp", opts.get("d", 0.17)))
+    var flat := bool(opts.get("flat", false))
+    var seed := int(opts.get("seed", 1))
+    var root := Node3D.new()
+    var cover: Color = opts.get("cover", SPINE_COLORS[seed % SPINE_COLORS.size()])
+    var size := Vector3(t, ln, dp)
+    var page := Vector3(t * 0.90, ln - 0.012, dp - 0.008)
+    var page_pos := Vector3(t * 0.05, 0.0, 0.0)
+    var foil_size := Vector3(0.004, ln - 0.03, 0.006)
+    var foil_pos := Vector3(-t * 0.5 + 0.004, 0.0, dp * 0.5 - 0.012)
+    if flat:
+        size = Vector3(ln, t, dp)
+        page = Vector3(ln - 0.012, t - 0.006, dp * 0.90)
+        page_pos = Vector3(0.0, 0.0, dp * 0.05)
+        foil_size = Vector3(ln - 0.03, 0.004, 0.006)
+        foil_pos = Vector3(0.0, t * 0.5 - 0.006, -dp * 0.5 + 0.012)
+    root.add_child(G.node(G.mesh_box(size),
+        M.surface("solid", {"color": cover, "rough": 0.62})))
+    # 书口：比封面缩一点，露出一叠纸的边（纸的浅色在暗房里非常显眼）
+    root.add_child(G.node(G.mesh_box(page),
+        M.surface("paper", {"color": Color(0.86, 0.83, 0.72), "seed": seed + 3, "size": 64}),
+        page_pos))
+    # 封面一道压印烫边
+    root.add_child(G.node(G.mesh_box(foil_size),
+        M.surface("emissive", {"color": Color(0.55, 0.45, 0.22), "energy": 0.15}), foil_pos))
+    root.set_meta("half_h", size.y * 0.5)
+    root.set_meta("book_size", size)
+    return root
+
+
+static func books_stack(opts: Dictionary) -> Node3D:
+    var root := Node3D.new()
+    var seed := int(opts.get("seed", 611))
+    var n := int(opts.get("count", 4))
+    var y := 0.0
+    for i in n:
+        var th := 0.026 + float(absi(hash(seed + i * 17)) % 4) / 100.0
+        var bk := book_standalone({"seed": seed + i, "t": th, "ln": 0.24, "dp": 0.17,
+            "flat": true})
+        bk.position = Vector3(float(i % 2) * 0.012 - 0.006, y + th * 0.5, 0)
+        bk.rotation.y = (float(absi(hash(seed + i * 31)) % 30) - 15.0) * 0.0174
+        root.add_child(bk)
+        y += th + 0.002
+    return root
+
+
+static func bottle_wine(opts: Dictionary) -> Node3D:
+    var root := Node3D.new()
+    var seed := int(opts.get("seed", 621))
+    var gm := (M.surface("glass", {"tint": GLASS_DARK, "clarity": 0.55}) \
+        as StandardMaterial3D)
+    var prof := PackedVector2Array()
+    prof.append(Vector2(0.0, 0.0))
+    prof.append(Vector2(0.036, 0.0))
+    prof.append(Vector2(0.038, 0.006))
+    prof.append(Vector2(0.038, 0.070))
+    prof.append(Vector2(0.034, 0.096))
+    prof.append(Vector2(0.012, 0.132))
+    prof.append(Vector2(0.0105, 0.19))
+    prof.append(Vector2(0.0125, 0.215))
+    prof.append(Vector2(0.0, 0.22))
+    root.add_child(G.lathe(prof, 16, gm))
+    # 瓶里的酒：液面到肩，酒体是一块略小于内径的圆柱
+    var wine := M.surface("glass", {"tint": Color(0.28, 0.04, 0.06), "clarity": 0.85})
+    root.add_child(G.node(G.mesh_cyl(0.0335, 0.062, 14), wine, Vector3(0, 0.037, 0)))
+    root.add_child(G.node(G.mesh_cyl(0.0095, 0.055, 12), wine, Vector3(0, 0.102, 0)))
+    # 标签纸（绕瓶一圈的薄筒）+ 瓶口的锡帽
+    var paper := M.surface("paper", {"color": Color(0.86, 0.80, 0.62), "seed": seed + 1,
+        "size": 64})
+    var label := CylinderMesh.new()
+    label.top_radius = 0.0392
+    label.bottom_radius = 0.0392
+    label.height = 0.052
+    label.radial_segments = 18
+    label.rings = 1
+    label.cap_top = false
+    label.cap_bottom = false
+    root.add_child(G.node(label, paper, Vector3(0, 0.048, 0)))
+    root.add_child(G.node(G.mesh_cyl(0.0135, 0.024, 12),
+        M.surface("metal", {"color": Color(0.44, 0.10, 0.12), "seed": seed + 2}),
+        Vector3(0, 0.207, 0)))
+    return root
+
+
+static func mug_ceramic(opts: Dictionary) -> Node3D:
+    var root := Node3D.new()
+    var seed := int(opts.get("seed", 631))
+    var cm := M.surface("ceramic", {"color": Color(0.84, 0.84, 0.82), "seed": seed + 1})
+    var prof := PackedVector2Array()
+    prof.append(Vector2(0.0, 0.0))
+    prof.append(Vector2(0.032, 0.0))
+    prof.append(Vector2(0.036, 0.005))
+    prof.append(Vector2(0.037, 0.05))
+    prof.append(Vector2(0.038, 0.085))
+    prof.append(Vector2(0.040, 0.092))
+    prof.append(Vector2(0.033, 0.088))
+    prof.append(Vector2(0.032, 0.010))
+    prof.append(Vector2(0.0, 0.008))
+    root.add_child(G.lathe(prof, 11, cm))
+    # 杯底的阴影：内壁朝上看得到一圈暗，不然杯子像个空心塑料
+    root.add_child(G.node(G.mesh_cyl(0.030, 0.006, 14),
+        M.surface("solid", {"color": Color(0.30, 0.28, 0.26), "rough": 0.8}),
+        Vector3(0, 0.030, 0)))
+    # 把手：一段 C 形扫掠 + 两个接点
+    var arc := PackedVector3Array()
+    for i in 7:
+        var a := -PI * 0.42 + float(i) / 6.0 * PI * 0.84
+        arc.append(Vector3(0.050 + cos(a) * 0.020, 0.052 + sin(a) * 0.030, 0))
+    root.add_child(G.sweep(arc, 0.0065, cm, Vector3(0, 0, 0), false, 4))
+    # 杯口一圈釉线
+    root.add_child(G.node(G.mesh_torus(0.039, 0.0022, 10),
+        M.surface("solid", {"color": Color(0.30, 0.36, 0.46), "rough": 0.3}),
+        Vector3(0, 0.092, 0)))
+    return root
+
+
+static func plate_stack(opts: Dictionary) -> Node3D:
+    var root := Node3D.new()
+    var seed := int(opts.get("seed", 641))
+    var cm := M.surface("ceramic", {"color": Color(0.88, 0.89, 0.90), "seed": seed + 1})
+    var prof := PackedVector2Array()
+    prof.append(Vector2(0.0, 0.0))
+    prof.append(Vector2(0.055, 0.004))
+    prof.append(Vector2(0.100, 0.014))
+    prof.append(Vector2(0.122, 0.020))
+    prof.append(Vector2(0.118, 0.012))
+    prof.append(Vector2(0.052, 0.002))
+    prof.append(Vector2(0.0, 0.000))
+    for i in 4:
+        var pl := G.lathe(prof, 11, cm)
+        pl.position = Vector3(float((seed + i * 13) % 5 - 2) * 0.004, float(i) * 0.016,
+            float((seed + i * 7) % 3 - 1) * 0.004)
+        pl.rotation.y = float(absi(hash(seed + i)) % 40) * 0.02
+        root.add_child(pl)
+    # 最上面一只倒了扣着（一叠盘子总有一只反的）
+    return root
+
+
+static func vase_ceramic(opts: Dictionary) -> Node3D:
+    var root := Node3D.new()
+    var h := float(opts.get("h", 0.30))
+    var seed := int(opts.get("seed", 651))
+    var k := h / 0.30
+    var prof := PackedVector2Array()
+    prof.append(Vector2(0.0, 0.0))
+    prof.append(Vector2(0.048 * k, 0.0))
+    prof.append(Vector2(0.052 * k, 0.008 * k))
+    prof.append(Vector2(0.080 * k, 0.070 * k))
+    prof.append(Vector2(0.090 * k, 0.120 * k))
+    prof.append(Vector2(0.062 * k, 0.190 * k))
+    prof.append(Vector2(0.040 * k, 0.240 * k))
+    prof.append(Vector2(0.046 * k, 0.285 * k))
+    prof.append(Vector2(0.040 * k, 0.290 * k))
+    prof.append(Vector2(0.0, 0.286 * k))
+    root.add_child(G.lathe(prof, 18,
+        M.surface("ceramic", {"color": Color(0.28, 0.38, 0.46), "seed": seed + 1})))
+    # 口沿一圈描金
+    root.add_child(G.node(G.mesh_torus(0.044 * k, 0.0028 * k, 16),
+        M.surface("metal", {"color": Color(0.58, 0.46, 0.22), "seed": seed + 2}),
+        Vector3(0, 0.288 * k, 0)))
+    return root
+
+
+static func trash_pile(opts: Dictionary) -> Node3D:
+    var root := Node3D.new()
+    var seed := int(opts.get("seed", 661))
+    # 纸团：低次超椭球（3.0 已经很"揉皱"），比一个方块球更像被捏过的纸
+    var crumpled := M.surface("paper", {"color": Color(0.82, 0.80, 0.74), "seed": seed + 1,
+        "size": 64})
+    for i in 3:
+        var s := 0.07 + float(absi(hash(seed + i * 23)) % 5) / 100.0
+        root.add_child(G.rounded_box(Vector3(s, s * 0.82, s), 2.6, crumpled,
+            Vector3(float(i % 2) * 0.10 - 0.05, s * 0.45, float((i + 1) % 2) * 0.08 - 0.04), 8))
+    # 压扁的罐子：一段圆柱 + 一道凹痕
+    var alu := M.surface("metal", {"color": Color(0.70, 0.71, 0.73), "seed": seed + 2})
+    var can := G.node(G.mesh_cyl(0.031, 0.09, 12), alu, Vector3(0.14, 0.02, 0.06))
+    can.rotation.z = PI * 0.5
+    can.rotation.y = 0.6
+    can.scale = Vector3(1, 1, 0.62)
+    root.add_child(can)
+    # 塑料袋：一个鼓包 + 顶部拧起来的结
+    var bag := M.surface("solid", {"color": Color(0.14, 0.14, 0.15), "rough": 0.45})
+    root.add_child(G.rounded_box(Vector3(0.24, 0.22, 0.20), 3.2, bag, Vector3(-0.12, 0.11, 0.02), 10))
+    root.add_child(G.node(G.mesh_cyl(0.016, 0.07, 8), bag, Vector3(-0.12, 0.25, 0.02),
+        Vector3(0.2, 0, 0.1)))
+    # 一个倒下的外卖杯，上面滚出一团纸巾
+    var cup := G.node(G.mesh_taper(0.036, 0.026, 0.11, 12),
+        M.surface("paper", {"color": Color(0.90, 0.88, 0.84), "seed": seed + 3, "size": 64}),
+        Vector3(0.02, 0.03, -0.14), Vector3(0, 0, PI * 0.5 * 0.92))
+    root.add_child(cup)
+    return root
+
+
+## 桌面小相框：一个后撑支着的框，正面微仰（白模期这里根本没有东西）
+static func picture_small(opts: Dictionary) -> Node3D:
+    var root := Node3D.new()
+    var w := float(opts.get("w", 0.16))
+    var h := float(opts.get("h", 0.21))
+    var seed := int(opts.get("seed", 671))
+    var lean := 0.20
+    var holder := Node3D.new()
+    holder.rotation.x = -lean
+    root.add_child(holder)
+    var frame_mat := M.surface("metal", {"color": Color(0.46, 0.44, 0.40), "seed": seed + 1})
+    holder.add_child(G.node(G.mesh_box(Vector3(w, h, 0.010)), frame_mat, Vector3(0, h * 0.5, 0)))
+    holder.add_child(G.node(G.mesh_quad(w - 0.026, h - 0.026, true),
+        M.surface("art", {"style": "photo", "seed": seed + 2, "size": 128}),
+        Vector3(0, h * 0.5, 0.0065)))
+    # 玻璃面：一条反光，压在照片前面 0.5mm
+    var gl := M.surface("glass", {"tint": Color(0.8, 0.86, 0.9), "clarity": 0.10})
+    holder.add_child(G.node(G.mesh_quad(w - 0.024, h - 0.024, true), gl,
+        Vector3(0, h * 0.5, 0.0078)))
+    # 后撑
+    var kick := G.node(G.mesh_box(Vector3(w * 0.62, h * 0.80, 0.006)),
+        M.surface("solid", {"color": Color(0.24, 0.22, 0.20), "rough": 0.8}),
+        Vector3(0, h * 0.34, -0.036))
+    kick.rotation.x = 0.55
+    holder.add_child(kick)
+    return root
+
+
+## 闹钟收音机：LED 时间在走（这一件的"活着"靠数字，不靠光）
+static func radio_alarm(opts: Dictionary) -> Node3D:
+    var root := Node3D.new()
+    var seed := int(opts.get("seed", 681))
+    var shell := M.surface("solid", {"color": Color(0.16, 0.16, 0.18), "rough": 0.55})
+    root.add_child(G.rounded_box(Vector3(0.22, 0.10, 0.12), 7.0, shell, Vector3(0, 0.05, 0), 8))
+    # 喇叭格栅：一竖排细槽
+    var grille := M.surface("solid", {"color": Color(0.09, 0.09, 0.10), "rough": 0.85})
+    for i in 9:
+        root.add_child(G.node(G.mesh_box(Vector3(0.006, 0.055, 0.003)), grille,
+            Vector3(-0.055 + float(i) * 0.0075, 0.055, 0.061)))
+    # LED 时间：一个暗红底 + 四段数字（用四个小盒当"7 段"，比贴一张字更耐看）
+    var led_bg := M.surface("solid", {"color": Color(0.05, 0.02, 0.02), "rough": 0.4})
+    root.add_child(G.node(G.mesh_box(Vector3(0.095, 0.042, 0.004)), led_bg, Vector3(0.045, 0.062, 0.061)))
+    var seg := M.surface("emissive", {"color": Color(0.95, 0.22, 0.12), "energy": 3.4})
+    var digits := Node3D.new()
+    digits.name = "Digits"
+    digits.position = Vector3(0.045, 0.062, 0.0635)
+    root.add_child(digits)
+    for i in 4:
+        var x := -0.034 + float(i) * 0.0225
+        if i == 2:
+            # 冒号那一位：两个点
+            for yy in [-0.006, 0.008]:
+                digits.add_child(G.node(G.mesh_box(Vector3(0.004, 0.004, 0.002)), seg,
+                    Vector3(x, yy, 0)))
+            continue
+        for k in 7:
+            var on := _seg_on(k, seed + i * 3)
+            if not on:
+                continue
+            var horiz := k < 3
+            var hy := 0.012 - float(k % 3) * 0.012
+            digits.add_child(G.node(G.mesh_box(Vector3(0.014 if horiz else 0.0035,
+                0.0035 if horiz else 0.011, 0.002)), seg,
+                Vector3(x + (0.0 if horiz else 0.006 * (1.0 - float(k % 4) / 2.0)), hy, 0)))
+    # 两个旋钮 + 顶上一根天线
+    var brass := M.surface("metal", {"color": Color(0.42, 0.40, 0.36), "seed": seed + 2})
+    for i in 2:
+        root.add_child(G.node(G.mesh_cyl(0.013, 0.012, 12), brass,
+            Vector3(0.088 - float(i) * 0.03, 0.03, 0.062), Vector3(PI * 0.5, 0, 0)))
+    var ant := G.node(G.mesh_cyl(0.0022, 0.20, 6), brass, Vector3(-0.095, 0.15, -0.02))
+    ant.rotation.z = 0.35
+    root.add_child(ant)
+    # 一颗电源指示灯（夜里这屋的一点红光）
+    root.add_child(G.node(G.mesh_sphere(0.0045, 6),
+        M.surface("emissive", {"color": Color(0.9, 0.15, 0.1), "energy": 2.6}),
+        Vector3(0.098, 0.026, 0.061)))
+    return root
+
+
+## 7 段数码的哪一段亮（按种子的固定表，不是随机 —— 同一种子同一串数字）
+static func _seg_on(k: int, salt: int) -> bool:
+    var table := [
+        [1, 1, 1, 0, 1, 1, 1],     # 8
+        [1, 0, 1, 1, 1, 1, 1],     # 9
+        [1, 1, 1, 1, 0, 0, 1],     # 3
+        [1, 1, 0, 1, 1, 0, 1],     # 5
+        [1, 0, 1, 1, 0, 0, 0],     # 0
+        [0, 0, 1, 0, 0, 1, 1],     # 2
+    ]
+    var row: Array = table[absi(salt) % table.size()]
+    return k < row.size() and int(row[k]) == 1

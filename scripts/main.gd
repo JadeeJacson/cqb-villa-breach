@@ -1,0 +1,282 @@
+extends Node3D
+## 游戏入口：构建关卡 → 烘焙导航 → 生成敌人 → 菜单/开局/暂停/结算 状态机。
+
+const Missions = preload("res://scripts/world/missions.gd")
+const Scenarios = preload("res://scripts/world/scenarios.gd")
+const Director = preload("res://scripts/world/objective_director.gd")
+const PerfProbe = preload("res://scripts/ui/perf_probe.gd")
+## 图外兜底：掉出地图的人（含 AI）捞回最后一次踩实的位置，见该文件头注明所以
+const WorldNet = preload("res://scripts/world/world_net.gd")
+
+enum Mode { MENU, RUNNING, PAUSED, OVER }
+
+var mode := Mode.MENU
+## 本局的地图构建器：由 GameState.mission 在任务表里查出来。
+## 关卡几何、布点、入口点都问它，main 自己不认识任何一张具体的图。
+var map: GDScript = null
+## 本局的行动行（哪张图 × 哪种玩法）：目标参数、剧情文案、波次与锚点都问它
+var scenario: Dictionary = {}
+var player: Player
+var gm: GameManager
+var director = null
+var hud: HUD
+var post: PostFX
+var menu: MainMenu
+var results: ResultsScreen
+var pause_menu: PauseMenu
+var menu_cam: Camera3D
+var enemy_count := 0
+var hostage_count := 0
+var evidence_count := 0
+var _menu_time := 0.0
+
+
+func _ready() -> void:
+    # 不设置 PROCESS_MODE_ALWAYS：暂停必须真的冻住敌人、玩家与计时
+    if GameState.fullscreen:
+        get_window().mode = Window.MODE_FULLSCREEN
+
+    # 1. 世界
+    map = Missions.builder(GameState.mission)
+    map.build(self)
+    await get_tree().physics_frame
+    await get_tree().physics_frame
+    map.bake_nav(self)
+    # 布点只问行动表要一张「这一局开局留几个人」的排布：守点局只留一半（另一半靠增援送进来），
+    # 突袭局留四分之三（对手是时间不是人数），清剿行返回的就是 GameState.diff_cfg() 本身
+    enemy_count = map.spawn_enemies(self, GameState.pending_seed,
+            Scenarios.initial_plan(GameState.diff_cfg(), GameState.mission, GameState.op))
+    hostage_count = map.spawn_hostages(self, GameState.pending_seed)
+    evidence_count = map.spawn_evidence(self, GameState.pending_seed)
+
+    # 图外兜底（掉出地图的人捞回最后踩实点）：只搬坐标、不进任何结算账
+    var net := WorldNet.new()
+    net.name = "WorldNet"
+    add_child(net)
+
+    # 2. 流程与 UI
+    gm = GameManager.new()
+    add_child(gm)
+    # 目标导演：这一局「干什么」由它算（读圈、数送到的人、放装置、看波次）。
+    # 清剿局它也挂着，但不接管收工判据 —— 那一局走的还是 GameManager 原来那条 if。
+    director = Director.new()
+    director.name = "ObjectiveDirector"
+    add_child(director)
+    director.setup(self, gm, map, GameState.mission, GameState.op)
+    gm.director = director
+    # 导演会把"这张图没排上的玩法"回落成该图的清剿，后面简报/结算都按回落后的这行说话
+    scenario = director.row
+
+    hud = HUD.new()
+    add_child(hud)
+    post = PostFX.new()
+    post.hud = hud
+    add_child(post)
+    # 帧时间读数表（F3）：性能项的取舍要靠它给数，headless 只验它的分桶语义
+    var perf := PerfProbe.new()
+    perf.name = "PerfProbe"
+    add_child(perf)
+    results = ResultsScreen.new()
+    add_child(results)
+    pause_menu = PauseMenu.new()
+    add_child(pause_menu)
+    menu = MainMenu.new()
+    add_child(menu)
+
+    menu.start_requested.connect(_on_menu_start)
+    menu.quit_requested.connect(func() -> void: get_tree().quit())
+
+    results.restart_requested.connect(_restart_run)
+    results.menu_requested.connect(_back_to_menu)
+
+    pause_menu.resume_requested.connect(_resume)
+    pause_menu.restart_requested.connect(_restart_run)
+    pause_menu.menu_requested.connect(_back_to_menu)
+    pause_menu.fullscreen_requested.connect(toggle_fullscreen)
+
+    EventBus.run_finished.connect(_on_run_finished)
+    EventBus.player_died.connect(_on_player_died)
+
+    AudioManager.start_ambient()
+
+    # 开发用开关：`godot --path . -- --auto` 直接开局，停在主菜单那一步跳过。
+    # 它存在的理由不是省两次点击：headless 与离线渲染（--write-movie）都摸不到鼠标，
+    # 而"撤离圈画没画出来、HUD 那几行排不排得下"这类问题只有渲染出来的帧能回答。
+    if "--auto" in OS.get_cmdline_user_args():
+        GameState.auto_start = true
+
+    if GameState.auto_start:
+        GameState.auto_start = false
+        _start_run()
+    else:
+        _enter_menu()
+
+
+func _process(delta: float) -> void:
+    if mode == Mode.MENU and menu_cam != null:
+        _menu_time += delta * 0.06
+        var r := 21.0
+        menu_cam.position = Vector3(cos(_menu_time) * r, 7.5 + sin(_menu_time * 0.7) * 1.5, sin(_menu_time) * r + 3.0)
+        menu_cam.look_at(Vector3(0, 2.0, 0))
+
+
+func _enter_menu() -> void:
+    mode = Mode.MENU
+    GameState.daily_mode = false
+    GameState.pending_seed = randi()
+    menu_cam = Camera3D.new()
+    menu_cam.fov = 62.0
+    add_child(menu_cam)
+    menu_cam.make_current()
+    Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+
+func _on_menu_start(daily: bool) -> void:
+    AudioManager.play_2d("ui_click")
+    if daily:
+        GameState.daily_mode = true
+        GameState.daily_seed = int(Time.get_date_string_from_system().replace("-", ""))
+        GameState.pending_seed = GameState.daily_seed
+        GameState.auto_start = true
+        get_tree().reload_current_scene()
+    else:
+        _start_run()
+
+
+func _start_run() -> void:
+    mode = Mode.RUNNING
+    if menu_cam != null:
+        menu_cam.queue_free()
+        menu_cam = null
+    menu.visible = false
+
+    player = Player.new()
+    add_child(player)
+    # 入口点：别墅 / 北仓直接读 const 字段；商场图走 get_player_entry()
+    # 暴露两入口随机（plan §2.2.1）—— 其他两张图没有这两个方法也不会出问题，
+    # 因为 Object 资源查 get_player_entry() 不存在时返回 null，map.get() 兜底。
+    if map.has_method("get_player_entry"):
+        player.position = map.get_player_entry()
+    else:
+        player.position = map.PLAYER_ENTRY
+
+    # AI 队友
+    if GameState.with_buddy:
+        var buddy := Buddy.new()
+        add_child(buddy)
+        if map.has_method("get_buddy_entry"):
+            buddy.position = map.get_buddy_entry()
+        else:
+            buddy.position = map.BUDDY_ENTRY
+        buddy.rotation.y = PI
+
+    hud.bind_player(player)
+    hud.visible = true
+    # 简报要把「这一局有多吵」写在脸上，装备选择才有后果
+    var m: Dictionary = Missions.at(GameState.mission)
+    var gun_r := SoundBus.radius_of(SoundBus.GUNSHOT_SUPPRESSED) \
+        if GameState.suppressor else SoundBus.radius_of(SoundBus.GUNSHOT)
+    # 抬头与纵深说明都取**行动行**：清剿行这两栏是现场从任务表合成的（逐字相同），
+    # 新玩法各行有自己的目标句。原来这里直接用任务的 brief_head，
+    # 于是守点局第一行写着「清除别墅内全部敌人」—— 屏幕上教的是另一种打法。
+    var head := String(scenario.get("brief_head", m["brief_head"]))
+    var span := String(scenario.get("span_note", m["span_note"]))
+    if int(scenario.get("op", 0)) != 0:
+        head = "%s\n%s" % [String(scenario.get("name", "")), head]
+    var story := ""
+    for s in scenario.get("story", []):
+        story += "\n%s" % String(s)
+    hud.show_briefing("%s\n屋内绑着 %d 名人质 · 误伤即任务失败\n桌上 %d 处物证记得收走 · 门可以踹 · 敌人会听声 · 可以投降%s\n出发装备：%s + %s · 步枪枪声半径 %dm（%s）" % [
+        head, hostage_count, evidence_count, story,
+        "抑制器" if GameState.suppressor else "无抑制器",
+        "三倍镜" if GameState.optic == WeaponData.OPTIC_SCOPE else "红点", gun_r, span])
+
+    gm.begin(enemy_count, hostage_count, evidence_count)
+    EventBus.run_started.emit()
+    Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+
+func _restart_run() -> void:
+    GameState.pending_seed = GameState.daily_seed if GameState.daily_mode else randi()
+    GameState.auto_start = true
+    get_tree().paused = false
+    get_tree().reload_current_scene()
+
+
+func _back_to_menu() -> void:
+    GameState.daily_mode = false
+    GameState.pending_seed = randi()
+    GameState.auto_start = false
+    get_tree().paused = false
+    get_tree().reload_current_scene()
+
+
+func _resume() -> void:
+    get_tree().paused = false
+    pause_menu.visible = false
+    mode = Mode.RUNNING
+    Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F11:
+        toggle_fullscreen()
+        return
+    # F5：敌人战术档运行时切换（关 → 掩体/蹲/探头 → 再加小队协同）。
+    # 为什么不是 F4：F4 已经被队友"就地占区"占了（V5.8），F1/F2 是队友跟随与戒备、F3 是帧时间读数表。
+    # 为什么不放暂停菜单：他要判的是"这一枪打出去他缩不缩回掩体"，那得手上正打着的时候改；
+    # 菜单要点开、要恢复、还要重开一局才能对比。热键按一次就是同一局的前后两截。
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F5:
+        if mode == Mode.RUNNING:
+            GameState.cycle_tactics()
+            var lvl := GameState.tactics_level(GameState.enemy_tactics)
+            hud.notify("敌人战术　%s  [F5 切换]" % GameState.tactics_name(), lvl > 0)
+            print("[TACTICS] 切到「%s」" % GameState.tactics_name())
+        return
+    if event.is_action_pressed("ui_cancel") and mode == Mode.RUNNING:
+        GameState.save_settings()
+        get_tree().paused = true
+        pause_menu.visible = true
+        mode = Mode.PAUSED
+        Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+
+## F11 / 暂停菜单共用：切全屏或窗口，并保持当前鼠标状态
+func toggle_fullscreen() -> void:
+    var win := get_window()
+    GameState.fullscreen = win.mode != Window.MODE_FULLSCREEN
+    win.mode = Window.MODE_FULLSCREEN if GameState.fullscreen else Window.MODE_WINDOWED
+    GameState.save_settings()
+    pause_menu.refresh_fullscreen_label()
+    if mode == Mode.RUNNING:
+        Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+    AudioManager.play_2d("ui_click", -14.0)
+
+
+func _notification(what: int) -> void:
+    # Alt+Tab 回到窗口后重新抓回鼠标，否则视角不动
+    if what == NOTIFICATION_APPLICATION_FOCUS_IN and mode == Mode.RUNNING:
+        Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+
+func _on_run_finished(result: Dictionary) -> void:
+    mode = Mode.OVER
+    hud.visible = false
+    results.show_result(result)
+    AudioManager.play_2d("victory" if result["won"] else "defeat", -4.0)
+
+
+## 关卡这一场走掉时把还在放的声音收干净。--verbose 实测：只在 autoload 的 _exit_tree 里收，
+## 退出时仍漏 2 条 AudioStreamWAV + 2 条 AudioStreamPlaybackWAV（引用计数各 1）——
+## 那时音频驱动已经把它们抓着了，所以要在场景还在的时候停。
+func _exit_tree() -> void:
+    AudioManager.stop_all()
+
+
+func _on_player_died() -> void:
+    # 死亡后稍等倒地动画再结算
+    await get_tree().create_timer(2.0, true).timeout
+    if mode != Mode.OVER:
+        mode = Mode.OVER
+        hud.visible = false
+        # GameManager 通过 player_died 分支出结果

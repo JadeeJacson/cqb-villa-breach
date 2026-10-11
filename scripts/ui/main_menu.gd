@@ -1,0 +1,493 @@
+class_name MainMenu
+extends CanvasLayer
+## 主菜单：标题 + 开局三选 + 查阅三项 + 退出，外加装备 / 战功 / 操作三块面板。
+##
+## 排版规矩（2026-10-10 体检后立的，判据在 ui_kit.audit）：
+## 1. 按钮一律放进容器，宽度由容器给 —— 不再 `position = pos - (140,0)` 自己居中。
+##    旧写法被实测打脸：主菜单七颗按钮中心量出来是 642/700/663/640…，
+##    因为 Button 的最小尺寸跟着文字长，那颗「双人小队（AI 队友 VIPER-2）」宽到 400px。
+## 2. 面板用 PanelContainer 装**一个** VBox，绝不在 PanelContainer 里直接塞按钮
+##    （容器会把子节点拉满 → 旧的操作说明面板那个「关 闭」按钮就压在键位正文中间）；
+## 3. 字号与颜色只从 ui_kit 取；
+## 4. 键位表用两列表格对齐，不再用空格堆假表格。
+
+const Ach = preload("res://scripts/core/achievements.gd")
+const Ui := preload("res://scripts/ui/ui_kit.gd")
+
+signal start_requested(daily: bool)
+signal quit_requested
+
+const CX := Ui.FRAME.x * 0.5        # 屏幕中线：所有居中的东西对齐到这一根
+const COL_W := 420.0                # 按钮列宽
+const BTN_W := 330.0                # 面板里那颗按钮的宽
+
+var _root: Control
+var _help_panel: Control
+var _loadout_panel: Control
+var _ach_panel: Control
+var _ach_rt: RichTextLabel
+var _ach_head: Label
+var _sup_btn: Button
+var _optic_btn: Button
+var _diff_btn: Button
+var _variant_btn: Button
+var _mission_btn: Button
+var _notes_rt: RichTextLabel
+## 三个槽的选枪按钮（索引 = 槽位）
+var _gun_btns: Array[Button] = []
+var _loadout_line: Label
+var _career_line: Label
+
+
+func _ready() -> void:
+    layer = 20
+    _root = Control.new()
+    _root.set_anchors_preset(Control.PRESET_FULL_RECT)
+    _root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    add_child(_root)
+
+    var dim := ColorRect.new()
+    dim.color = Color(0.02, 0.03, 0.05, 0.62)
+    dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+    dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _root.add_child(dim)
+
+    _build_title()
+    _build_menu()
+    _build_status()
+    _build_help()
+    _build_loadout()
+    _build_achievements()
+    _refresh_loadout()
+
+
+# ============================================================
+#  摆位帮手
+# ============================================================
+
+## 一个竖直容器：位置按设计帧给，宽度就是里面所有行的宽度（按钮因此同宽）
+func _col(name: String, pos: Vector2, sz: Vector2, sep := 10) -> VBoxContainer:
+    var box := VBoxContainer.new()
+    box.name = name
+    box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    box.position = pos
+    box.size = sz
+    box.add_theme_constant_override("separation", sep)
+    _root.add_child(box)
+    return box
+
+
+## 容器里的一行居中文字：把"居中于 640"这件事记进 meta，audit 才量得到
+func _row(parent: Control, text: String, sz: int, col: Color, bold := false) -> Label:
+    var l := Label.new()
+    l.name = "L:" + text.left(10)
+    l.text = text
+    l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    Ui.ink(l, sz, col, bold, 0)
+    l.set_meta("cx", CX)
+    parent.add_child(l)
+    return l
+
+
+func _spacer(parent: Control, h: float) -> void:
+    var s := Control.new()
+    s.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    s.custom_minimum_size = Vector2(0, h)
+    parent.add_child(s)
+
+
+## HBox 里的一列
+func _subcol(parent: HBoxContainer, name: String, sep := 8) -> VBoxContainer:
+    var c := VBoxContainer.new()
+    c.name = name
+    c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    c.add_theme_constant_override("separation", sep)
+    parent.add_child(c)
+    return c
+
+
+## 一颗进容器的按钮：宽度由容器给，文字过长就自己折行，绝不把按钮撑出列宽
+func _btn(parent: Control, text: String, cb: Callable) -> Button:
+    var b := Ui.button(parent, text, Ui.S_LEAD)
+    b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    b.custom_minimum_size = Vector2(0, 46)
+    b.pressed.connect(cb)
+    return b
+
+
+## 面板里的按钮：小一号、固定宽。
+## 为什么不把字号当参数传给 `_btn`：GDScript 里 lambda 后面不能再跟实参
+## （`_btn(p, t, func() -> void: ..., 17)` 会被整个吞进 lambda 体），所以分两个工厂。
+func _pbtn(parent: Control, text: String, cb: Callable) -> Button:
+    var b := Ui.button(parent, text, Ui.S_BODY)
+    b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER   # 面板宽 ≠ 按钮宽，别被拉满
+    b.custom_minimum_size = Vector2(BTN_W, 44)
+    b.pressed.connect(cb)
+    return b
+
+
+## 一块居中的面板：PanelContainer 只装一个子节点（那个子节点才是 VBox）
+func _panel(name: String, w: float, h: float) -> VBoxContainer:
+    var p := PanelContainer.new()
+    p.name = name
+    p.add_theme_stylebox_override("panel", Ui.panel_style(
+        Color(0.04, 0.05, 0.08, 1.0), Color(0.40, 0.42, 0.45), 6, 26.0))
+    p.position = Vector2(CX - w * 0.5, (Ui.FRAME.y - h) * 0.5 - 8)
+    p.size = Vector2(w, h)
+    p.visible = false
+    _root.add_child(p)
+    var v := VBoxContainer.new()
+    v.name = name + "/内容"
+    v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    v.add_theme_constant_override("separation", 8)
+    p.add_child(v)
+    return v
+
+
+# ============================================================
+#  标题 / 菜单 / 底部状态
+# ============================================================
+
+func _build_title() -> void:
+    var box := _col("标题区", Vector2(CX - 320, 70), Vector2(640, 150), 6)
+    _row(box, "VILLA BREACH", Ui.S_HERO, Color(0.96, 0.93, 0.85), true)
+    _row(box, "夜间战术清房", Ui.S_TITLE, Ui.MUTED)
+    # 日期与今日最佳从按钮文案里挪出来：旧版「每日挑战   2026-10-10」让那颗按钮
+    # 比别的宽 45px，整列中心从 640 漂到 663。
+    var d := Time.get_date_string_from_system()
+    var best := String(GameState.best_scores.get(d, ""))
+    _row(box, "每日挑战 · %s%s" % [d, ("　·　今日最佳 %s" % best) if best != "" else ""],
+        Ui.S_TINY, Ui.GOLD)
+
+
+func _build_menu() -> void:
+    # 三组：开局 / 查阅 / 系统。旧版七颗平铺一列，三种性质混在一起。
+    var box := _col("按钮列", Vector2(CX - COL_W * 0.5, 232), Vector2(COL_W, 430), 9)
+    _btn(box, "开 始 行 动（单 人）", func() -> void:
+        GameState.with_buddy = false
+        start_requested.emit(false))
+    _btn(box, "双 人 小 队（AI 队友）", func() -> void:
+        GameState.with_buddy = true
+        start_requested.emit(false))
+    _btn(box, "每 日 挑 战", func() -> void: start_requested.emit(true))
+    _spacer(box, 12)
+    _btn(box, "装 备 与 配 件", func() -> void:
+        _refresh_loadout()
+        _loadout_panel.visible = true)
+    _btn(box, "战 功 与 称 号", func() -> void:
+        _refresh_achievements()
+        _ach_panel.visible = true)
+    _btn(box, "操 作 说 明", func() -> void: _help_panel.visible = true)
+    _spacer(box, 12)
+    _btn(box, "退 出", func() -> void: quit_requested.emit())
+    # 查阅与系统那四项比"开局"轻一号：同一列里也要分得出主次
+    for i in range(3, box.get_child_count()):
+        var c := box.get_child(i) as Button
+        if c != null:
+            c.add_theme_font_size_override("font_size", Ui.S_BODY)
+
+
+func _build_status() -> void:
+    var box := _col("状态行", Vector2(CX - 460, 654), Vector2(920, 44), 2)
+    _loadout_line = _row(box, "", Ui.S_TINY, Color(0.50, 0.52, 0.42))
+    _career_line = _row(box, "", Ui.S_TINY, Ui.MUTED)
+    # 版本号挪到左下角：跟"退出"按钮挤在中间那一条里，实测压叠 44×20
+    var ver := Ui.label(_root, "GODOT 4.7 · CQB PROTOTYPE · v5.1", Ui.S_TINY,
+        Color(0.40, 0.42, 0.45), Vector2(Ui.MARGIN, 696), Vector2(320, 20))
+    ver.name = "L:版本"
+
+
+# ============================================================
+#  操作说明：两列表格（键位 | 动作），不再用空格对齐
+# ============================================================
+
+const KEYS := [
+    ["W A S D", "移动"],
+    ["Shift / C / Space", "疾跑 / 蹲下 / 跳跃"],
+    ["Q / E", "左右侧倾（探头射击）"],
+    ["鼠标左键 / 右键", "开火 / 机瞄"],
+    ["R / 1 / 2 / 3 / 滚轮", "换弹 / 切换武器"],
+    ["G / B", "投掷闪光弹 / 破片手雷"],
+    ["V", "枪托近战（对门 = 踹门）"],
+    ["F（按住）", "开门 · 上铐 · 割带 · 救起 · 拆弹"],
+    ["X / T", "喊话招降 / 战术手电"],
+    ["F1 / F2 / F4 / H", "队友：跟随 / 待命 / 就地占区 / 收俘"],
+    ["F3 / F5", "帧时间读数表 / 敌人战术档"],
+    ["Esc / F11", "暂停 / 全屏"],
+]
+
+const RULES := [
+    "评分取决于 用时 · 命中率 · 受击 · 人质 · 逮捕与物证。",
+    "敌人会巡逻、听声、包抄、找掩体，也会投降；夜间行动，手电是双刃剑。",
+    "每局的目标与规矩以开局简报为准 —— 四张行动表各不相同。",
+]
+
+
+func _build_help() -> void:
+    var v := _panel("操作说明面板", 740, 660)
+    _help_panel = v.get_parent()
+    _row(v, "操 作 说 明", Ui.S_TITLE, Ui.INK, true)
+    _spacer(v, 6)
+
+    var g := Ui.grid(2, Vector2(26, 5))
+    g.add_theme_constant_override("v_separation", 5)
+    v.add_child(g)
+    for kv in KEYS:
+        _grid_cell(g, String(kv[0]), Ui.S_BODY, Ui.GOLD, HORIZONTAL_ALIGNMENT_RIGHT,
+            Control.SIZE_SHRINK_END)
+        _grid_cell(g, String(kv[1]), Ui.S_BODY, Ui.INK, HORIZONTAL_ALIGNMENT_LEFT,
+            Control.SIZE_SHRINK_BEGIN)
+
+    _spacer(v, 10)
+    for r in RULES:
+        _grid_note(v, String(r))
+    _spacer(v, 8)
+    _pbtn(v, "关 闭", func() -> void: _help_panel.visible = false)
+
+
+func _grid_cell(g: GridContainer, text: String, sz: int, col: Color,
+        align: int, flag: int) -> void:
+    var l := Label.new()
+    l.name = "L:" + text.left(10)
+    l.text = text
+    l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    l.horizontal_alignment = align
+    l.size_flags_horizontal = flag
+    Ui.ink(l, sz, col, false, 0)
+    g.add_child(l)
+
+
+## 表下那条说明：整宽、折行，居中于 640
+func _grid_note(v: VBoxContainer, text: String) -> Label:
+    var l := Label.new()
+    l.name = "L:" + text.left(10)
+    l.text = text
+    l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    Ui.ink(l, Ui.S_TINY, Ui.MUTED, false, 0)
+    l.set_meta("cx", CX)
+    v.add_child(l)
+    return l
+
+
+# ============================================================
+#  装备与配件：两样东西都能改变这一局怎么打
+# ============================================================
+
+func _build_loadout() -> void:
+    var v := _panel("装备面板", 760, 620)
+    _loadout_panel = v.get_parent()
+    _row(v, "装 备 与 配 件", Ui.S_TITLE, Ui.INK, true)
+    _grid_note(v, "点「开始行动」就落到枪上；配件都有代价，枪要一局一局挣出来")
+
+    _spacer(v, 4)
+    # 两列：左边三个枪槽、右边五个开关。
+    # 旧版十一个控件竖着一列排，面板 620 高装不下 → 「关 闭」按钮被顶到屏幕外。
+    var cols := HBoxContainer.new()
+    cols.name = "装备两列"
+    cols.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    cols.add_theme_constant_override("separation", 18)
+    v.add_child(cols)
+    var left := _subcol(cols, "枪槽")
+    var right := _subcol(cols, "开关")
+
+    # 三个槽各选一（键位仍是 1/2/3；加枪不改背包大小，改的是"每个槽装什么"）
+    for slot in WeaponData.SLOT_COUNT:
+        var s := slot
+        var b := _pbtn(left, "", func() -> void:
+            GameState.cycle_gun(s)
+            _refresh_loadout())
+        _gun_btns.append(b)
+
+    _sup_btn = _pbtn(right, "", func() -> void:
+        if not GameState.is_unlocked("suppressor"):
+            return
+        GameState.suppressor = not GameState.suppressor
+        GameState.save_settings()
+        _refresh_loadout())
+    _optic_btn = _pbtn(right, "", func() -> void:
+        if not GameState.is_unlocked("scope"):
+            return
+        GameState.optic = WeaponData.OPTIC_DOT if GameState.optic == WeaponData.OPTIC_SCOPE else WeaponData.OPTIC_SCOPE
+        GameState.save_settings()
+        _refresh_loadout())
+    # 难度不需要解锁：它是"这一局想多硬"的选择，不是"你配不配"的奖励
+    _diff_btn = _pbtn(right, "", func() -> void:
+        GameState.cycle_difficulty()
+        _refresh_loadout())
+    # 时段（夜间/白天/雨夜）：放在这里而不是做成三张地图 —— 变的是氛围参数，不是关卡几何
+    _variant_btn = _pbtn(right, "", func() -> void:
+        GameState.cycle_variant()
+        _refresh_loadout())
+    # 行动（这张图上干什么）：一个按钮沿行动表平铺列表走一格，图与玩法一起定
+    _mission_btn = _pbtn(right, "", func() -> void:
+        GameState.cycle_scenario()
+        _refresh_loadout())
+
+    _spacer(v, 6)
+    # 说明块：可滚动，所以再长也不会溢出面板（旧版那块 847px 宽、8 行高，画出框 275px）
+    _notes_rt = RichTextLabel.new()
+    _notes_rt.name = "L:装备说明"
+    _notes_rt.bbcode_enabled = false     # 这段是纯文本（里面有 ×0.72、+0.5°，别当标签解析）
+    _notes_rt.scroll_active = true
+    _notes_rt.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    _notes_rt.custom_minimum_size = Vector2(660, 120)
+    _notes_rt.add_theme_font_override("normal_font", Ui.FONT_REG)
+    _notes_rt.add_theme_font_size_override("normal_font_size", Ui.S_TINY)
+    _notes_rt.add_theme_color_override("default_color", Ui.MUTED)
+    v.add_child(_notes_rt)
+
+    _pbtn(v, "关 闭", func() -> void: _loadout_panel.visible = false)
+
+# ============================================================
+#  战功与称号：把成就目录摊开 —— 已达成的写"哪天拿的"，没达成的写"怎么才给"
+# ============================================================
+#
+# 只读 `GameState.career`，不写、不判、不碰装备解锁门槛与分数线（成就纯荣誉，这是制作人 2026-10-09 定过的）
+# 未达成的条目也把判据原话写在牌位上：让玩家不用先猜有个隐藏条件、再在菜单里纳闷。
+
+func _build_achievements() -> void:
+    var v := _panel("战功面板", 760, 620)
+    _ach_panel = v.get_parent()
+    _row(v, "战 功 与 称 号", Ui.S_TITLE, Ui.INK, true)
+    _ach_head = _grid_note(v, "")
+    _ach_head.add_theme_color_override("font_color", Color(0.62, 0.60, 0.44))
+    _ach_head.set_meta("cx", CX)
+
+    var sc := ScrollContainer.new()
+    sc.name = "成就滚动"
+    sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    sc.custom_minimum_size = Vector2(0, 400)
+    v.add_child(sc)
+
+    _ach_rt = RichTextLabel.new()
+    _ach_rt.name = "L:成就目录"
+    _ach_rt.bbcode_enabled = true
+    _ach_rt.fit_content = true          # 由内容决定高度，ScrollContainer 才有得滚
+    _ach_rt.scroll_active = false
+    _ach_rt.custom_minimum_size = Vector2(680, 0)
+    _ach_rt.add_theme_font_override("normal_font", Ui.FONT_REG)
+    _ach_rt.add_theme_font_size_override("normal_font_size", Ui.S_BODY)
+    _ach_rt.add_theme_color_override("default_color", Ui.MUTED)
+    sc.add_child(_ach_rt)
+
+    _pbtn(v, "关 闭", func() -> void: _ach_panel.visible = false)
+
+
+## 每次打开重画一遍：档案在结算时就变了，菜单不重开也要看得见新牌
+func _refresh_achievements() -> void:
+    var career: Dictionary = GameState.career
+    var done: Dictionary = career.get("ach", {})
+    var of := int(career.get("ach_of", Ach.total_count()))
+    _ach_head.text = "已达成 %d / %d　·　称号：%s" % [done.size(), of, Ach.title_of(career)]
+
+    var body: Array[String] = []
+    for line in Ach.gallery_lines(career):
+        var s := String(line)
+        if s.strip_edges() == "":
+            body.append("")
+        elif s.begins_with("——"):
+            body.append("[color=#8a93a6]%s[/color]" % s)
+        elif s.contains("〔耻辱柱〕"):
+            # 黑底白字的那一类：白到发冷，跟金牌一眼分得开
+            body.append("[color=#e9edf2]%s[/color]" % s)
+        elif s.begins_with("■"):
+            body.append("[color=#d8c07a]%s[/color]" % s)
+        else:
+            body.append("[color=#767d8b]%s[/color]" % s)
+    _ach_rt.text = "\n".join(body)
+
+
+## 面板里那段「拿到了什么 / 付出了什么」——数字直接从 SoundBus 读，不写死
+## 分隔规矩（全场统一）：全角空格「　」分**标签与值**，「 · 」分**句内子句**。
+func _loadout_notes_text() -> String:
+    var l: Array[String] = []
+    var r := SoundBus.radius_of(SoundBus.GUNSHOT)
+    var s := SoundBus.radius_of(SoundBus.GUNSHOT_SUPPRESSED)
+    if GameState.suppressor:
+        l.append("抑制器　枪声半径 %dm → %dm：一枪下去隔壁只当是关门" % [r, s])
+        l.append("　　　　代价　枪管变长：腰射散布 +0.5°，换弹 +0.25s")
+    else:
+        l.append("抑制器　未装：步枪 / 手枪枪声 %dm，别墅纵深都能听见" % r)
+        l.append("　　　　好处　手感不变，破门霰弹枪本来也不给装")
+    if GameState.optic == WeaponData.OPTIC_SCOPE:
+        l.append("三倍镜　机瞄视场 ×0.72、瞄准散布 ×0.7：二十米外点得中脑袋")
+        l.append("　　　　代价　视场窄、腰射散布 +0.4°：贴脸基本等于闭眼")
+    else:
+        l.append("红点　视场宽，室内转角贴脸更利索")
+    l.append("M870 破门霰弹枪不能装抑制器 —— 它要的就是那一声响。")
+    # 没解锁的东西把"怎么才给"写在这儿：按钮上只留状态，门槛原话在这块里查。
+    # 只列**表里真写了门槛**的：默认就有的枪没有 need，硬打一行会留一个光秃秃的冒号。
+    for id in ["suppressor", "scope"]:
+        if not GameState.is_unlocked(id) and GameState.unlock_hint(id) != "":
+            l.append("未解锁 · %s：%s" % ["抑制器" if id == "suppressor" else "瞄具",
+                GameState.unlock_hint(id)])
+    for gid in GameState.loadout_guns:
+        var g := String(gid)
+        if not GameState.is_unlocked(g) and GameState.unlock_hint(g) != "":
+            l.append("未解锁 · %s：%s" % [WeaponData.make(g).display_name,
+                GameState.unlock_hint(g)])
+    l.append("难度　%s" % _diff_notes_text())
+    l.append("时段　只改氛围（环境光 / 雾 / 天光 / glow），不改任何战斗数值与灯预算")
+    l.append("行动　换的是这一局的目标与收工判据（清剿 / 解救 / 守点 / 突袭），AI、伤害、门、音效全部共用同一套")
+    l.append("枪　三个槽各带一把，键位仍是 1/2/3；没打出来的枪就算改了存档也拿不到（读的时候就要校验）")
+    return "\n".join(l)
+
+
+## 难度那行的数字全部从 DIFF_PLAN 读，绝不在 UI 里再抄一份数值表
+func _diff_notes_text() -> String:
+    var d := GameState.diff_cfg()
+    return "%d 名嫌犯（%d 狙击 + %d 冲锋）· 敌方血量 ×%.2f、伤害 ×%.2f、散布 ×%.2f、开火间隔 ×%.2f" % [
+        int(d["enemies"]), int(d["marksmen"]), int(d["rush"]),
+        float(d["hp"]), float(d["dmg"]), float(d["spread"]), float(d["rate"])]
+
+
+## 三个选枪按钮的文案：只报"这一槽现在是谁 + 下一把还差什么"，门槛原话在下面的说明块里
+func _refresh_gun_buttons() -> void:
+    var labels := ["主武器", "破门", "副武器"]
+    for i in _gun_btns.size():
+        var b := _gun_btns[i]
+        var cur := GameState.gun_id(i)
+        var choices := GameState.gun_choices(i)
+        var locked := ""
+        for cand in WeaponData.ids_for_slot(i):
+            var id := String(cand)
+            if not GameState.is_unlocked(id) and id != String(WeaponData.ids_for_slot(i)[0]):
+                if locked == "":
+                    locked = "%s（未解锁）" % WeaponData.make(id).display_name
+        var t := "%s　%s" % [labels[i], WeaponData.make(cur).display_name]
+        if locked != "":
+            t += "\n下一把：%s" % locked
+        else:
+            t += "（点击切换）"
+        b.text = t
+        b.disabled = choices.size() <= 1
+
+
+func _refresh_loadout() -> void:
+    # 解锁没到手时按钮是灰的，门槛写在下面的说明块里：
+    # 玩家不需要先猜到有个隐藏门槛，再在菜单里纳闷为什么按了没反应
+    var sup_ok := GameState.is_unlocked("suppressor")
+    var scope_ok := GameState.is_unlocked("scope")
+    _sup_btn.disabled = not sup_ok
+    _optic_btn.disabled = not scope_ok
+    _sup_btn.text = ("抑制器　已装" if GameState.suppressor else "抑制器　未装") \
+        if sup_ok else "抑制器　未解锁"
+    _optic_btn.text = ("瞄具　三倍镜" if GameState.optic == WeaponData.OPTIC_SCOPE else "瞄具　红点") \
+        if scope_ok else "瞄具　未解锁"
+    # 三个槽：当前这把 + 下一把没打出来时提示去说明块看门槛。
+    # 只有一把可用时按钮置灰 —— 按了没反应比按得动却转不动诚实。
+    _refresh_gun_buttons()
+    _diff_btn.text = "难度　%s（点击切换）" % GameState.diff_name()
+    _variant_btn.text = "时段　%s（点击切换）" % GameState.variant_name()
+    _mission_btn.text = "行动　%s（点击切换）" % GameState.scenario_name()
+    _notes_rt.text = _loadout_notes_text()
+    _loadout_line.text = "装备：%s · %s · %s · %s" % [
+        "抑制器" if GameState.suppressor else "无抑制器",
+        "三倍镜" if GameState.optic == WeaponData.OPTIC_SCOPE else "红点",
+        GameState.gun_display_name(0),
+        GameState.diff_name()]
+    _career_line.text = GameState.career_text()

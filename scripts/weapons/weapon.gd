@@ -1,0 +1,453 @@
+class_name Weapon
+extends Node3D
+## 单件武器：弹道（hitscan）、散布、换弹、viewmodel 组装与动画。
+## 挂在 WeaponManager（相机子节点）下。
+##
+## 视图模型长什么样不在本文件里——零件、挂点、锚点全部登记在 `gun_kit.gd`（V5.7 片 A）。
+## 以前这里是"每把枪各写六行 `_box()`"外加三张手工对齐的表（抛壳口／瞄具基座／枪口 z），
+## 加一把枪要同时改四处、还随时可能对不齐；现在本文件只管弹道与动画，几何问表。
+
+## 不写 class_name（headless 的全局类表可能没更新），跨文件一律 preload
+const GunKit = preload("res://scripts/weapons/gun_kit.gd")
+
+var data: WeaponData
+var ammo_in_mag := 0
+var mags: Array[int] = []      # 备用弹匣：每个元素是这一匣现有的子弹数（满匣优先取）
+var is_reloading := false
+
+var _player: Player
+var _cam: Camera3D
+var _rig: ViewModelRig
+var _model: Node3D
+var _muzzle: Node3D
+var _sight: Node3D                # 瞄具参考点：机瞄姿态由它反推
+var _port: Node3D                 # 抛壳口：弹壳从这里甩出去
+var _vm_light: OmniLight3D = null  # 只照枪自己的那盏火光，常驻复用
+var _vm_light_tw: Tween = null
+var _fire_cd := 0.0
+var _reload_timer := 0.0
+var _slide_sound_done := false
+var _kick := 0.0                  # viewmodel 后坐偏移
+var _kick_rot := 0.0
+var _optic_lens: MeshInstance3D = null    # 瞄具镜片（只在举起瞄具时显形）
+var _optic_mat: StandardMaterial3D = null
+var _lens_alpha := 0.14                    # 表里配好的满 ADS 透明度
+
+## 每种枪的抛壳口/瞄具基座/枪口锚点、零件与材质：都在 `gun_kit.gd` 的表里（V5.7 片 A）。
+## 这三样以前是本文件的 const，散成三张表、必须与几何手工对齐，加一把枪就多处漏改一处。
+
+
+func setup(p: Player, cam: Camera3D, d: WeaponData, rig: ViewModelRig) -> void:
+    _player = p
+    _cam = cam
+    _rig = rig
+    data = d
+    ammo_in_mag = d.mag_size
+    _build_mags(d)
+    _build_model()
+
+
+## 备弹拆成整匣：reserve 只是出发前的规格数，进了战场就只有「匣」这个单位。
+## 除不尽的那一截单独成一匣，一颗子弹都不会凭空多、也不会凭空少。
+func _build_mags(d: WeaponData) -> void:
+    mags.clear()
+    var left := d.reserve
+    while left >= d.mag_size:
+        mags.append(d.mag_size)
+        left -= d.mag_size
+    if left > 0:
+        mags.append(left)
+
+
+func mags_remaining() -> int:
+    return mags.size()
+
+
+func reserve_rounds() -> int:
+    var total := 0
+    for m in mags:
+        total += int(m)
+    return total
+
+
+## 机瞄该把枪放在哪：x/y 由瞄具位置反推，瞄具就正好压在屏幕中心准心上，
+## 不用拿肉眼一点点挪 ads_pos。z 仍用数据里那支枪的贴脸距离。
+func ads_pose() -> Vector3:
+    return Vector3(-_sight.position.x, -_sight.position.y, data.ads_pos.z)
+
+
+# ============================================================
+#  viewmodel（几何拼装：枪身/护木/弹匣/瞄具/枪口）
+# ============================================================
+
+func _build_model() -> void:
+    _model = Node3D.new()
+    add_child(_model)
+
+    # 零件 / 材质 / 挂点全在 gun_kit 的表里；本文件只管把三个锚点节点放上去。
+    GunKit.build(data.model_kind, _model)
+    # 配件件在锚点之前挂：装了抑制器之后，"看得见的那截前端"就是抑制器口
+    GunKit.build_accessories(bool(data.suppressed), _model, data.model_kind)
+
+    # 枪口节点（火光/曳光起点）：必须贴在看得见的那截枪管末端上，
+    # 火光浮在枪口前面十几厘米，玩家一眼就觉得那是贴上去的特效而不是枪在响。
+    _muzzle = Node3D.new()
+    _model.add_child(_muzzle)
+    _muzzle.position = GunKit.muzzle_anchor(data.model_kind, bool(data.suppressed))
+
+    _sight = Node3D.new()
+    _sight.position = GunKit.anchor(data.model_kind, "sight")
+    _model.add_child(_sight)
+    _build_optic()
+
+    _port = Node3D.new()
+    _port.position = GunKit.anchor(data.model_kind, "port")
+    _model.add_child(_port)
+
+    visible = false
+
+
+## 红点镜：镜筒两端开口，看出去就是房间本身 —— 白膜机瞄那两根立柱正好压在屏幕正中，
+## 右键一按等于拿枪把自己的目标挡住。真正的「点」是 HUD 上那颗 2D 红点（永远钉在弹道起点），
+## 3D 镜筒只负责跟着 sway 微摆的那点枪感。
+## 尺寸与材质从 V5.7 起登记在 `gun_kit.OPTICS`：一个瞄具就是一行表，
+## 换 GLB 时瞄具要能跟着换件，"另做新瞄具"（制作人的口径）也只是往表里加一行。
+func _build_optic() -> void:
+    var built: Dictionary = GunKit.build_optic(
+        data.optic == WeaponData.OPTIC_SCOPE, _model, _sight.position)
+    _optic_lens = built["lens"] as MeshInstance3D
+    _optic_mat = built["mat"] as StandardMaterial3D
+    _lens_alpha = float(built["alpha"])
+
+
+## 镜片只在举起瞄具的过程中显形（制作人的第 9 条：腰射时那片玻璃看着不对）。
+## 它是一块 CULL_DISABLED 的透明方片，从正后方看是「镜面上的镀膜」，
+## 而从腰射那个斜后角度看就成了一张贴在镜筒里的纸 —— 越不该看见的时候越该收起。
+## 也正因为这里要**每帧改 alpha**，镜片材质必须是这把枪自己的实例，
+## 不能走 `Effects.mat` 的共享缓存：共享的话一把枪淡入会把别的枪一起点亮。
+func _update_optic(ads_amount: float) -> void:
+    if _optic_lens == null:
+        return
+    var t := smoothstep(0.30, 0.85, ads_amount)
+    _optic_lens.visible = t > 0.02
+    _optic_mat.albedo_color.a = _lens_alpha * t
+
+
+# ============================================================
+#  开火
+# ============================================================
+
+func can_fire() -> bool:
+    return not is_reloading and _fire_cd <= 0.0 and ammo_in_mag > 0
+
+
+func try_fire(spread_deg: float) -> bool:
+    if not can_fire():
+        if ammo_in_mag <= 0 and not is_reloading and _fire_cd <= 0.0:
+            AudioManager.play_2d("dry_fire", -10.0)
+            _fire_cd = 0.25
+        return false
+
+    _fire_cd = 60.0 / data.rpm
+    ammo_in_mag -= 1
+
+    var from := _player.eye_position()
+    var base_dir := _player.eye_forward()
+    var muzzle_world := _muzzle.global_position
+    var any_hit := false
+
+    for i in data.pellets:
+        var dir := _cone_dir(base_dir, spread_deg)
+        if _fire_bullet(from, dir, muzzle_world):
+            any_hit = true
+
+    # 压制：子弹从活着的敌人身边 1.3m 内掠过 → 惊惧缩头
+    _suppress_near_misses(muzzle_world, from + base_dir * 60.0)
+
+    AudioManager.play_3d(data.sound_key, muzzle_world, -4.0, randf_range(0.97, 1.03), 70.0)
+    # 枪声按半径广播：装了抑制器就只剩 9m，隔壁房间听不见
+    SoundBus.ping(muzzle_world,
+        SoundBus.GUNSHOT_SUPPRESSED if data.suppressed else SoundBus.GUNSHOT,
+        data.loudness, _player)
+    EventBus.stats_shot_fired.emit()
+    if any_hit:
+        EventBus.stats_shot_hit.emit()
+
+    # viewmodel 后坐
+    _kick = 1.0
+    _kick_rot = data.recoil_vert * 0.8
+    if _rig != null:
+        _rig.on_shot_fired(0.012 + data.recoil_vert * 0.012, data.recoil_vert * 0.5)
+    _player.add_recoil(data.recoil_vert * randf_range(0.85, 1.15),
+            data.recoil_horiz * (1.0 if randf() > 0.5 else -1.0) * randf_range(0.5, 1.3))
+    Effects.muzzle_flash(muzzle_world)
+    _vm_muzzle_light()
+    Effects.eject_casing(_port.global_position, global_transform.basis.x,
+            GunKit.big_casing(data.model_kind))
+    return true
+
+
+## 视图模型专用的一发光：世界那盏照不到枪（枪不在主画面里），
+## 所以再点一盏只照枪自己的 —— 不然夜间开火时枪是剪影，看不出火光。
+## 灯常驻复用而不是每发新建一盏：这一层只有枪看得见，同时有一盏在亮就够了，
+## 连射时反复建灯/删灯只是在给渲染器添活。
+func _vm_muzzle_light() -> void:
+    if _vm_light == null:
+        _vm_light = OmniLight3D.new()
+        _vm_light.light_cull_mask = ViewModelRig.VM_LAYER
+        _vm_light.light_color = Color(1, 0.82, 0.5)
+        _vm_light.omni_range = 0.7
+        _vm_light.shadow_enabled = false
+        _vm_light.visible = false
+        _muzzle.add_child(_vm_light)
+    if _vm_light_tw != null and _vm_light_tw.is_valid():
+        _vm_light_tw.kill()
+    _vm_light.light_energy = 3.0
+    _vm_light.visible = true
+    _vm_light_tw = _vm_light.create_tween()
+    _vm_light_tw.tween_property(_vm_light, "light_energy", 0.0, 0.05)
+    _vm_light_tw.tween_callback(func() -> void: _vm_light.visible = false)
+
+
+## 材质需要的穿透力：低于此值就打不过去。混凝土/承重墙不在表里＝永远打不穿。
+const MATERIAL_PEN := {"wood_door": 20.0, "wood": 22.0, "drywall": 26.0, "glass": 5.0}
+
+## 一发的完整弹道：木门、薄隔墙能被打穿，穿过去那一段伤害减半；
+## 命中人体则这发结束。分部位判定让爆头与擦腿拉开差距。
+func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
+    var pos := from
+    var dmg := data.damage
+    var rest := from + dir * 60.0
+    var hit_any := false
+    for seg in 2:
+        var hit := _shoot_ray(pos, dir)
+        if hit.is_empty():
+            break
+        rest = hit.position
+        var part := String(hit.collider.get_meta("body_part", "")) if (hit.collider as Object) != null else ""
+        var person := _hit_target(hit.collider)
+        if person != null:
+            # 嫌犯与人质走同一套部位判定与同一个结算入口——差别只在"倒下之后任务砸不砸"，
+            # 那是 Hostage 自己的事，不该在弹道里分两条路写
+            part = _torso_behind_limb(hit, part, dir, person)
+            apply_hit_on_person(person, part, dmg * _part_mult(part), muzzle)
+            hit_any = true
+            break
+        Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
+        _try_breach_lock(hit)
+        if not _penetrates(hit.collider, hit.normal):
+            break
+        dmg *= 0.5
+        pos = hit.position + dir * 0.08
+    Effects.tracer(muzzle, rest)
+    return hit_any
+
+
+## 命中一个"人"之后的结算分流。抽成一个入口有两个理由：
+## ① 「低致命弹不碰任何人的血条」这条边界只写一处，嫌犯与人质共用，不会一头硬一头漏；
+## ② 回归可以直接对它调（拿真实 Enemy／Hostage），不必先把一发子弹打到那具身体上——
+##    这个取舍是有代价的：真打中人质会当场把任务判失败（硬约束），
+##    夹具不该为了验一条弹药规则去砸掉后面一整串断言。
+func apply_hit_on_person(person: Node, part: String, dmg: float, muzzle: Vector3) -> void:
+    var is_head := part == Hitboxes.HEAD
+    var foe := person as Enemy
+    if foe != null:
+        if data.less_lethal:
+            # 传过去的 `data.damage` 只决定"顿得多狠"，带不走命（Enemy.submit 不扣血）
+            foe.submit(muzzle, _player, data.damage, part)
+        else:
+            foe.take_damage(dmg, is_head, muzzle, _player, part)
+        return
+    var civ := person as Hostage
+    if civ != null:
+        if data.less_lethal:
+            return                # 人质吃低致命弹：不掉血、不判死，误伤失败那条硬约束也就不会被触发
+        civ.take_damage(dmg, is_head, muzzle, _player, part)
+
+
+## 上锁的门：霰弹打在门锁位（±Door.BREACH_RANGE）一发就开。
+## 别的枪不做这件事是有意的 —— 步枪穿得过去门板却开不了锁，逼玩家要么踹、要么把破门枪端出来。
+func _try_breach_lock(hit: Dictionary) -> void:
+    var collider: Object = hit.get("collider")
+    if collider == null or not collider.has_meta("door") or data.pellets <= 1:
+        return
+    var door: Door = collider.get_meta("door") as Door
+    if door == null or not door.locked:
+        return
+    if hit.position.distance_to(door.latch_world()) <= Door.BREACH_RANGE:
+        door.breach()
+
+
+func _shoot_ray(from: Vector3, dir: Vector3) -> Dictionary:
+    var query := PhysicsRayQueryParameters3D.create(from, from + dir * 60.0, 1 | 4 | Hitboxes.LAYER)
+    query.collide_with_areas = true       # 判定体积是 Area3D，不开这个就打不到分部位
+    # 不含敌人身体胶囊（层 8）：那颗胶囊比画出来的身体粗一圈，
+    # 留着它的话射线永远先撞胶囊，分部位判定形同虚设。
+    return _player.get_world_3d().direct_space_state.intersect_ray(query)
+
+
+## 分部位判定的优先级：**瞄的是胸口就该算胸口**（制作人 2026-10-08 拍的口径）。
+## 关节树把四肢拆到关节上之后，端枪与举枪的两条小臂横在胸口正前方，
+## 射线于是先撞到手臂 —— 按四肢（×0.45 且不致死）结算等于玩家明明打中了躯干却没打中。
+## 做法：先撞到四肢时，往同一具身体里再问一句「紧接着是不是这个人的躯干」，是就按躯干算。
+## 三条边界：① 只认**同一个主人**（两个人前后站时不能把后面那位的胸口算进来）；
+## ② 头不参与（头在身体纵轴上，本来就挡不到）；③ 探针只有 0.45m，
+## 出了这具身体就停 —— 打胳膊外侧那种真正只擦到四肢的一发，仍然是四肢。
+func _torso_behind_limb(hit: Dictionary, part: String, dir: Vector3, owner_node: Object) -> String:
+    if not part.begins_with("limb") or owner_node == null:
+        return part
+    var p: Vector3 = hit.position + dir * 0.02
+    var q := PhysicsRayQueryParameters3D.create(p, p + dir * 0.45, Hitboxes.LAYER)
+    q.collide_with_areas = true
+    var second := _player.get_world_3d().direct_space_state.intersect_ray(q)
+    if second.is_empty():
+        return part
+    var c: Object = second.collider
+    if c != null and c.get_meta("target") == owner_node \
+            and String(c.get_meta("body_part", "")) == Hitboxes.TORSO:
+        return Hitboxes.TORSO
+    return part
+
+
+## 命中的是判定体积，顺着 meta 找回这个人（嫌犯与人质共用一条：分流在 `apply_hit_on_person`）
+static func _hit_target(collider: Object) -> Node:
+    if collider == null or not collider.has_meta("target"):
+        return null
+    return collider.get_meta("target") as Node
+    if collider == null or not collider.has_meta("target"):
+        return null
+    return collider.get_meta("target") as Node
+
+
+func _part_mult(part: String) -> float:
+    if part == Hitboxes.HEAD:
+        return data.headshot_mult
+    if part.begins_with("limb"):
+        return data.limb_mult
+    return 1.0
+
+
+## 纯函数：这把穿透力能不能打过这一层材质。运行时与回归共用同一份真值——
+## 判据原来埋在 `_penetrates` 里，要问"VK-9 打不打得穿木门"只能在关卡里摆一块真门板再开一枪，
+## 那是物理测试而不是规则测试；抽出来之后"穿不过门板所以必须把门打开"这句话可以直接被断言。
+## 不在表里的材质（砖、混凝土、什么标记都没有）一律打不穿。
+static func can_penetrate(penetration: float, mat_key: String) -> bool:
+    if not MATERIAL_PEN.has(mat_key):
+        return false
+    return penetration >= float(MATERIAL_PEN[mat_key])
+
+
+func _penetrates(collider: Object, normal: Vector3) -> bool:
+    if collider == null or absf(normal.y) > 0.4:
+        return false                      # 地面/天花板绝不穿透，否则二楼一枪打掉楼下的人
+    var key := ""
+    if collider.has_meta("pen_mat"):
+        key = String(collider.get_meta("pen_mat"))
+    elif bool(collider.get_meta("thin_wall", false)):
+        key = "drywall"                   # 薄内隔墙／家具板：以前这里直接写 26.0，与表里同一格
+    if key == "":
+        return false
+    return can_penetrate(data.penetration, key)
+
+
+## 点到线段最近距离
+static func _seg_dist(a: Vector3, b: Vector3, p: Vector3) -> float:
+    var ab := b - a
+    var denom := maxf(ab.length_squared(), 0.0001)
+    var t := clampf((p - a).dot(ab) / denom, 0.0, 1.0)
+    return (a + ab * t).distance_to(p)
+
+
+## 子弹掠过压制：对未命中的敌人施加压制值
+func _suppress_near_misses(a: Vector3, b: Vector3) -> void:
+    for e in get_tree().get_nodes_in_group("enemies"):
+        var enemy := e as Enemy
+        if enemy == null or enemy.state == enemy.State.DEAD:
+            continue
+        var d := _seg_dist(a, b, enemy.global_position + Vector3.UP * 1.2)
+        if d < 1.3:
+            enemy.add_suppression(0.34, a)
+
+
+func _cone_dir(base: Vector3, deg: float) -> Vector3:
+    if deg <= 0.01:
+        return base
+    var rad := deg_to_rad(randf_range(0.0, deg))
+    var ang := randf() * TAU
+    var up := Vector3.UP if absf(base.y) < 0.9 else Vector3.RIGHT
+    var right := base.cross(up).normalized()
+    var true_up := right.cross(base).normalized()
+    return (base + right * cos(ang) * tan(rad) + true_up * sin(ang) * tan(rad)).normalized()
+
+
+# ============================================================
+#  换弹
+# ============================================================
+
+func start_reload() -> void:
+    if is_reloading or ammo_in_mag >= data.mag_size or mags.is_empty():
+        return
+    is_reloading = true
+    _reload_timer = data.reload_time
+    _slide_sound_done = false
+    AudioManager.play_2d("reload_click", -12.0)
+
+
+## 弹匣制（不是弹药池）：整匣换整匣，换下的半匣不销毁、回到池子里，
+## 取的时候满匣优先、其次挑最满的那一匣 —— 急着换弹不该摸到空匣。
+## 所以「打了几发就换」不会凭空多出子弹，也不会把那半匣扔掉。
+func _finish_reload() -> void:
+    if ammo_in_mag < data.mag_size and not mags.is_empty():
+        var i := _pick_mag()
+        var fresh := int(mags[i])
+        mags.remove_at(i)
+        if ammo_in_mag > 0:
+            mags.append(ammo_in_mag)
+        ammo_in_mag = fresh
+    is_reloading = false
+
+
+func _pick_mag() -> int:
+    var best := 0
+    for i in mags.size():
+        if int(mags[i]) >= data.mag_size:
+            return i
+        if int(mags[i]) > int(mags[best]):
+            best = i
+    return best
+
+
+# ============================================================
+#  帧更新（动画）
+# ============================================================
+
+func update(delta: float, ads_amount: float, is_current: bool) -> void:
+    if _fire_cd > 0.0:
+        _fire_cd -= delta
+    _kick = lerpf(_kick, 0.0, delta * 12.0)
+    _kick_rot = lerpf(_kick_rot, 0.0, delta * 10.0)
+
+    # 换弹推进（状态机，避免 await 悬挂在场景重载时）
+    if is_reloading:
+        _reload_timer -= delta
+        if not _slide_sound_done and _reload_timer < data.reload_time * 0.45:
+            _slide_sound_done = true
+            AudioManager.play_2d("reload_slide", -12.0)
+        if _reload_timer <= 0.0:
+            _finish_reload()
+
+    if not is_current:
+        return
+
+    var target_pos: Vector3 = data.hip_pos.lerp(ads_pose(), ads_amount)
+    if is_reloading:
+        # 枪口下垂靠俯角，不靠把整把枪挪出画面：原来 -0.09 的下移配上 -0.5 的俯角，
+        # 弹匣一掉下去玩家就看不见自己的枪了 —— 枪永远得留在屏幕里。
+        # 实测 -0.045 + 俯角 0.32 仍把手枪枪口从 528px 顶到 696px（视口高 720），
+        # 瞄具压到底边上 19px：等于整把枪坐在屏幕下沿。这里再收到俯角 0.16 / 下移 0.018，
+        # 枪口仍低约一截（约 80px），但瞄具与机匣留在框内。
+        target_pos += Vector3(0.01, -0.018, 0.02)
+    position = position.lerp(target_pos, delta * 14.0)
+    rotation.x = lerpf(rotation.x, _kick_rot * 0.15 + (-0.16 if is_reloading else 0.0), delta * 12.0)
+    _model.position.z = _kick * 0.05
+    _update_optic(ads_amount)

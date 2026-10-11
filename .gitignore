@@ -1,0 +1,17 @@
+# 本仓库根就是 Godot 工程根（cqb/）。引擎本体可重下，不入库。
+.godot/
+*.uid.tmp
+
+# 回归与探针的日志：每次跑都会重写，不进版本库
+verify*.log
+temp_*.log
+_scratch/
+
+# 编译产物 / 导出包
+*.pck
+*.zip
+exports/
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,2317 @@
+class_name Enemy
+extends CharacterBody3D
+## L2 敌人 AI：状态机（巡逻/警觉/交战/搜索/投降/逮捕/死亡）+ 视觉/听觉感知 +
+## NavMesh 寻路 + 掩体 + 小队喊话 + 闪光致盲 + 遇门自动开门。
+## 碰撞：layer=8（敌人），mask=1|2|4|8。
+
+## 掩体调查层：现场量出「这格掩体贴着哪件家具、那件东西有多高」。
+## 新脚本不注册 class_name（headless 靠编辑器写的全局类表），一律 preload。
+const Cover = preload("res://scripts/ai/cover_survey.gd")
+
+enum State { PATROL, SUSPICIOUS, ALERT, COMBAT, SEARCH, SURRENDER, ARRESTED, DEAD }
+enum Kind { RIFLE, RUSH, MARKSMAN }
+
+const GRAVITY := 18.0
+const PATROL_SPEED := 1.15
+const SUSPICIOUS_SPEED := 1.9
+const ALERT_SPEED := 1.55
+const COMBAT_SPEED := 3.1
+
+## 路线图第二阶段「NavMesh 寻路 + 动态避让」里避让的那半。
+## 只有寻路时，两个 AI 一旦对上就只会顶着彼此磨：挤在同一个哨位上、在门的两侧互相推。
+## 开引擎的 RVO 之后，每物理帧会回一条「避开同伴的安全速度」，这里把它当转向输入用。
+const AVOID_RADIUS := 0.34
+## 安全速度低于想要的这个比例就当作没解出解，退回原方向 ——
+## 实测两轮：完全不采纳引擎的答复会「顶着挤」，全盘采纳（包括它喊停）会「站着不动」，
+## 只有「停得太狠就当没解」这一种两边都不砸锅。
+const AVOID_KEEP_MIN := 0.25
+## 顶住同伴走不动超过这么久就开始让路。实测不侧身时，两个赶去同一个门框的 AI
+## 能互相顶着 6.6 秒（回归里「单个 AI 连续走不动最久」量的就是它）。
+const AVOID_STALL := 0.6
+## 一次让路要持续这么久。实测只做一帧的侧身等于没让：侧一步立刻又回到顶人上，
+## 全程照样僵住 6~7 秒 —— 让开半边得让人真的走过去。
+const AVOID_GIVE := 0.55
+
+## 让过一轮路还是走不动，说明挡在前面的多半不是同伴：矮掩体只到胸口射线以下、
+## NavMesh 在墙角贴着边。攒够这么久就自己探一个真空位挪过去。
+const UNSTUCK_T := 0.75
+const UNSTUCK_GIVE := 0.55
+## 探位也救不了（这条路本身走不通）就放弃它，让状态机重给目标。
+## 不放弃的话，实测会有 AI 在沙发前顶着磨到本局结束。
+const UNSTUCK_GIVEUP := 2.2
+## 探左右有多少空位（胯部和胸口各打一条，取较近的）
+const UNSTUCK_PROBE := 1.0
+## 整局统计：自救触发了几次、其中几次不得不放弃路径（回归测试读这两个数证明这套逻辑真在跑）
+static var unstuck_runs := 0
+static var nav_giveups := 0
+
+# --- 类型参数表 ---
+const KIND_CFG := {
+    Kind.RIFLE:     {"hp": 100.0, "combat_speed": 3.1, "dmg": [10.0, 14.0], "burst": [3, 5], "burst_cd": 0.11, "pause": [0.85, 1.6], "spread_base": 2.2, "shots": 1, "voice_pitch": 1.0},
+    Kind.RUSH:       {"hp": 70.0,  "combat_speed": 4.1, "dmg": [7.0, 11.0], "burst": [2, 4], "burst_cd": 0.35, "pause": [0.7, 1.3], "spread_base": 6.5, "shots": 6, "voice_pitch": 1.15},
+    Kind.MARKSMAN:   {"hp": 85.0,  "combat_speed": 2.6, "dmg": [24.0, 32.0], "burst": [1, 1], "burst_cd": 0.0, "pause": [1.8, 2.6], "spread_base": 0.7, "shots": 1, "voice_pitch": 0.9},
+}
+
+var kind := Kind.RIFLE
+## 行为姿态："hold" 守掩体对射 / "patrol" 中距横移（默认）/ "rush" 冲锋贴脸。
+## spawn 时由 depot_builder.spawn_enemies 按 kind 自动填默认（MARKSMAN→hold、RUSH→rush、RIFLE→patrol），
+## SPAWN 字典里写了 "behavior" 字段可以显式覆盖——比如"院门口站个哨兵，但他是步枪兵"，
+## 就可以写一个 behavior="hold" 的 RIFLE，让"行为"和"武器类型"解耦。
+## 空字符串 = 老逻辑（spawn 时按 kind 填一次）。
+var behavior: String = ""
+
+static func behavior_of_kind(k: int) -> String:
+    match k:
+        Kind.MARKSMAN:
+            return "hold"
+        Kind.RUSH:
+            return "rush"
+        _:
+            return "patrol"
+## 本局这套类型的参数（KIND_CFG 按难度缩放后的副本）。开火、压制、停顿都读它，
+## 所以难度只改这一处入口；const 原表不许运行时改（三个类型共用一份）。
+var _cfg: Dictionary = {}
+const SIGHT_FOV_COS := cos(deg_to_rad(55.0))
+## 时段不只是氛围：路线图要求「白天更容易被发现」得连 AI 视野与听觉一起改。
+## V3.5 故意只改了氛围表，所以那句话当时其实没兑现。0 号「夜间」必须是逐字的 1.0 ——
+## 制作人实机验过的那一版强度就是它，加一档不等于顺手把已验的那版重调一遍。
+const PERC_VARIANTS := [
+    {"see": 1.00, "hear": 1.00},     # 夜间
+    {"see": 1.25, "hear": 1.00},     # 白天：开阔处更早被发现
+    {"see": 0.80, "hear": 0.80},     # 雨夜：雾压视距，雨声盖掉脚步与枪声
+]
+const SIGHT_BASE_D := 15.0
+const SIGHT_FLASH_D := 30.0
+const SIGHT_CROUCH_K := 0.72
+const SIGHT_FIRED_BONUS := 12.0
+
+
+static func perc_for(v: int) -> Dictionary:
+    return PERC_VARIANTS[clampi(v, 0, PERC_VARIANTS.size() - 1)]
+
+
+## 本局敌人实际读到的感知倍率（取 GameState 的时段编号，不取氛围表）
+func _perc() -> Dictionary:
+    return perc_for(GameState.level_variant)
+
+
+## 视距上限（纯函数，运行时与回归共用）：没照 15m、手电打亮 30m、蹲姿先打折、
+## 最近开过火再 +12，**最后**才按时段缩放。顺序是有意的：那 12m 是枪声暴露位置换来的加成，
+## 不该被蹲姿再乘一遍；而雾/日光该作用于最终结果，包括手电照出去的那一段。
+static func sight_range(lit: bool, crouched: bool, fired_recently: bool, see_mult: float) -> float:
+    var d := SIGHT_FLASH_D if lit else SIGHT_BASE_D
+    if crouched:
+        d *= SIGHT_CROUCH_K
+    if fired_recently:
+        d += SIGHT_FIRED_BONUS
+    return d * see_mult
+
+
+## 听见声音后"真的挪窝过去查"的半径（18m 是夜间的原值）
+static func hear_move_r(hear_mult: float) -> float:
+    return HEAR_MOVE_R * hear_mult
+## 开局静默（秒）：给玩家一段渗透进场的时间，否则敌人会立刻集火出生点
+const OPENING_GRACE := 3.5
+
+# --- 逼掩体（敌人手雷）---
+## 玩家躲在掩体后不动时，打不到他的敌人会扔雷把他逼出来。三段：静止计时 → 安全门 → 前摇喊话。
+## 前摇（FLUSH_TELEGRAPH）是公平窗口：听见喊声之后还能跑、能把人质拖走、或者先把投手打死。
+const FLUSH_STILL := 2.6
+const FLUSH_TELEGRAPH := 0.85
+const FLUSH_CD := 15.0
+const FLUSH_MIN_D := 3.5
+const FLUSH_MAX_D := 15.0
+const FLUSH_FRIEND_R := 3.0
+const FLUSH_HOSTAGE_R := 5.0
+const FRAG_FUSE := 2.1          # 与 throwable.gd 的破片雷引信保持一致
+const FLUSH_STILL_SPEED := 0.6    # 目标速度低于这个数才算"他没动"
+## 整局统计：扔了几次、被安全门拦下几次、落点都在哪（回归读这三个数）
+static var flush_throws := 0
+static var flush_refused := 0
+static var flush_landings: Array = []   # 每发记 {"from": 出手点, "to": aim 点}
+## 「触发门开着但没有动手」累计了多少物理秒 —— 这是密度账的分母：
+## 一场里到底有多少个"该扔"的瞬间，与到底扔了几次，是两件事，以前只能报后者。
+static var flush_gate_s := 0.0
+
+
+## 触发门（纯函数）：看得见就不该扔、太近太远都不该扔、他在动也不该扔。
+## 运行时的逐帧判定与回归里的观测账共用这一条，改数值只改这里的常量。
+static func flush_gate(has_los: bool, dist: float, target_speed: float) -> bool:
+    return not has_los and dist >= FLUSH_MIN_D and dist <= FLUSH_MAX_D \
+        and target_speed <= FLUSH_STILL_SPEED
+
+
+## 这条投掷路线能不能走：从出手到落点取三段采样，自己人和人质都必须在安全半径外。
+## 纯函数，回归可以直接喂坐标问"人质站在弹道上时它拦不拦"，不必重开一局。
+static func flush_clear(from_p: Vector3, to_p: Vector3, friends: Array, hostages: Array) -> bool:
+    for i in range(1, 4):
+        var pt: Vector3 = from_p.lerp(to_p, float(i) / 3.0)
+        for f in friends:
+            if pt.distance_to(f as Vector3) < FLUSH_FRIEND_R:
+                return false
+        for h in hostages:
+            if pt.distance_to(h as Vector3) < FLUSH_HOSTAGE_R:
+                return false
+    return true
+## 俘虏反水：玩家背对且距离够近时，每秒按概率重新开战——别对着举手的人转身
+const REBEL_RADIUS := 7.0
+const REBEL_CHANCE := 0.22
+const EYE_OFFSET := Vector3(0, 1.55, 0)
+
+var state := State.PATROL
+var hp := 100.0
+var target: Node3D = null          # 当前交战目标：Player 或 Buddy
+## 警觉值 0~100：所有声音事件按「距离/半径」往里累加，30 起疑去看、70 举枪戒备、看见玩家直接交战
+var alertness := 0.0
+## 士气 0~100：被枪口指着、被压制、队友倒下、挨闪光、听玩家喊话都会磨掉；磨到 `_morale_floor` 就举手
+var morale := 100.0
+
+var is_dead: bool:
+    get:
+        return state == State.DEAD
+var squad_id := 0
+var patrol_points: Array[Vector3] = []
+var _home_pos := Vector3.ZERO          # 没有巡逻点时当作哨位的出生位置（懒取）
+var last_hit_head := false
+var surrendered := false
+
+
+## 举手或已上铐 = 这人已经不用管了：不感知、不转向、队友也不会再朝他开枪
+func out_of_fight() -> bool:
+    return state == State.SURRENDER or state == State.ARRESTED
+
+var _player: Player
+var _nav: NavigationAgent3D
+## 引擎避让给的安全速度。回调比本帧 _physics_process 晚一拍，用的是上一物理帧算出的那条。
+var _avoid_vel := Vector3.ZERO
+var _avoid_fresh := false
+var _avoid_side := 1.0
+var _avoid_stall := 0.0
+## 让路还剩多少秒（>0 就继续侧着走）、这一轮固定往哪一侧
+var _avoid_give := 0.0
+var _avoid_side_now := 1.0
+## 自救还剩多少秒、往哪个方向挪；以及「想走却走不动」累计了多久（一走通就清零）
+var _unstuck := 0.0
+var _unstuck_dir := Vector3.ZERO
+var _stuck_total := 0.0
+## 逼掩体：目标静止了多久、冷却还剩多久、前摇还剩多久（>0 就是已经喊过"手雷"了）
+var _flush_still := 0.0
+var _flush_cd := 4.0
+var _flush_windup := 0.0
+var _visual: Node3D            # 身体根（倒地时整体旋转用；就是关节树本身）
+var _rig: HumanoidRig          # 关节树：姿势、走路、后坐力、受击都由它驱动
+var _gun: Node3D
+var _gun_world: Node3D
+
+var _patrol_index := 0
+var _nav_active := false
+var _has_los := false
+var _los_lost_time := 0.0
+var _last_seen_pos := Vector3.ZERO
+var _last_seen_valid := false
+var _suspicious_pos := Vector3.ZERO
+var _suspect_look_timer := 0.0
+var _witness_deaths := 0
+var _blind_timer := 0.0
+var _player_fired_timer := 0.0
+var _vision_timer := 0.0
+var _fire_cooldown := 1.0      # 首次接敌前的犹豫
+var _burst_left := 0
+var _reposition_cd := 0.0
+var _strafe_sign := 1.0
+var _used_cover := false
+var _hp_max := 100.0             # 士气上限随「剩余血量占比」打折，需要知道满血是多少
+var _morale_floor := 34.0        # 各人扛压能力不同，见 _ready 里的随机
+var _stuck_time := 0.0
+var _door_check_cd := 0.0
+const SURRENDER_LAYER := 64      # 举手/上铐的人所在层：只被"点名要能找到他"的射线读到，不参与任何移动碰撞
+var _door_in_hand: Door = null      # 我刚弄开的那扇门：穿过去之后随手带上（切断身后视线）
+var _hand_side := 0
+var _aim_pitch := 0.0          # 当前枪口俯仰（度），交给关节树做上半身叠加
+var _muzzle: Node3D
+var _gun_pitch := 0.0          # 枪在「手链基底」之上的额外俯仰（弧度）
+var _dead_frozen := false
+# --- 压制 / 换弹 / 硬直 ---
+var _suppression := 0.0       # 0..1，被弹雨压制程度
+var _stun_timer := 0.0         # 近战硬直（无法行动）
+var _mag := 0                  # 弹匣余量
+var _reload_timer := 0.0       # 换弹剩余时间
+var _shouted_contact := false  # 接敌喊话（每人一次）
+var _grace := 0.0              # 开局静默剩余时间
+var _rebel_cd := 1.0           # 俘虏反水判定倒计时
+var _face_pos := Vector3.ZERO  # 最近一次要转头去看的位置（声音/情报）
+var _face_timer := 0.0
+
+
+# ============================================================
+#  战术层：掩体／蹲／探头（GameState.enemy_tactics ≥ 1 才生效，默认关＝逐字老行为）
+# ============================================================
+## 交战**内部**的姿态层。刻意不进 `State` 枚举：
+## 新开一个 State 会连坐 `out_of_fight()`、HUD 播报、`GameManager._handled` 的清剿判据、
+## `rank()`、成就结算字典 —— 潜行线定过同一条纪律（非致命制服也复用 SURRENDER，不新开状态）。
+## 玩家读的仍然是那七个状态，这里只决定"他在状态机里怎么动"。
+enum Tack { OPEN, TO_COVER, HOLD, PEEK, FLANKING }
+## 协同角色（≥2 档才分配）。刻意不叫 "Suppress/Maneuver" 的缩写：
+## 这套代码里已经有 `Kind.RUSH` 与 `behavior="rush"`，再加一个 rush 会读成三件事。
+enum Role { SUPPRESS, MOVE, FLANK }
+
+## 探头：走出去 0.55m、停 0.55s 打一个点射、再走回来。
+## 时间常量分两头的理由：`PEEK_OUT` 要**够打完一个连发**（步枪 burst 3~5 发 × burst_cd 0.11s
+## ≈ 0.45s），缩回去比出手快就成了"抖一下"，读不出战术动作。
+const PEEK_STEP := 0.55         # 侧移出去多少米
+const PEEK_OUT := 0.55          # 探出去之后停留多久（秒）
+const PEEK_CD_LO := 1.1         # 缩回后的最短等待
+const PEEK_CD_HI := 2.8         # 等待上限：欲望高的人更常探头
+const PEEK_SPEED_K := 0.45      # 侧移时的速度倍率（探头不是冲锋）
+const COVER_RELEAVE := 7.0      # 同一格最多蹲这么久（防龟缩；也是 V3.4 手雷的解药）
+const COVER_STALE_M := 1.5      # 目标离"进掩体时看到的位置"超过它 → 这格不再成立
+const COVER_CLAIM_TTL := 3.5    # 掩体认领过期（秒），没人续占就当他走了
+const SQUAD_ROLE_TTL := 4.5     # 协同角色多久重新分配一次（≥2 档才用）
+
+## 本局的战术档（0 关 / 1 掩体蹲探头 / 2 再加小队协同）
+func _tac() -> int:
+    return GameState.tactics_level_of(GameState.enemy_tactics)
+
+
+func _tactics_cover() -> bool:
+    return _tac() >= GameState.TACTICS_COVER
+
+
+func _tactics_squad() -> bool:
+    return _tac() >= GameState.TACTICS_SQUAD
+
+
+## 交战内部的姿态。`HOLD` 是"蹲在掩体里不出枪"，`PEEK` 是"探出去打"。
+var _tack := Tack.OPEN
+## 当前认领的那格掩体与它的顶面高度（米）
+var _cover_cp: Node3D = null
+var _cover_h := 0.0
+## 在这格蹲了多久 / 探出去还剩多久 / 缩回后还要等多久
+var _cover_hold := 0.0
+var _peek_timer := 0.0
+var _peek_cd := 1.0
+## 平滑后写进关节树的两个连续量（蹲与探头侧倾）
+var _crouch_amt := 0.0
+var _lean_amt := 0.0
+## 这一轮往哪一侧探（-1 左 / +1 右），HOLD 期间保持同一侧，别一次左一次右像抽搐
+var _peek_side := 1.0
+## 协同角色、换岗时限、接敌时刻（≥2 档才分配；角色按接敌先后排，不是按 instance_id 奇偶）
+var _role := 0
+var _role_until := 0.0
+var _combat_at := 0.0
+## 整场统计（回归读这几个数证明这套逻辑真在跑，而不是"分支写了没人调"）。
+## **static 跨关卡重开仍然累计**，打印与文档都要按"整场"解释，不能当单局数读。
+static var cover_uses := 0
+static var peeks := 0
+static var crouch_secs := 0.0
+static var flanks := 0
+## 进这格掩体时目标站在哪儿 —— 他挪了就说明这格挡不住他了
+var _cover_ref_pos := Vector3.ZERO
+## 攻击欲望 0~1：由类型、行为与个体差合成，第一次用到时才算（见 `_aggro()`）。
+## **-1 是"还没算"的哨兵**，不是"欲望为零"：这里刻意不在 `_ready()` 里抽 `randf()` ——
+## 布点／巡逻／物证共用同一条随机流，`_ready` 多抽一次等于把整局布点重洗
+## （V2.8 就这么洗掉过「着陆区 9m 内无敌人」那条断言）。改用与避让同源的 instance_id 盐。
+var aggression := -1.0
+
+
+func _ready() -> void:
+    collision_layer = 8
+    collision_mask = 1 | 2 | 4 | 8
+    add_to_group("enemies")
+    # 判定体积在 _build_body() 里随关节树一起挂 —— 见 Hitboxes.attach
+    _cfg = GameState.scaled_kind(KIND_CFG[kind], GameState.diff_cfg())
+    hp = _cfg["hp"]
+    _hp_max = hp
+    # 每个人扛压能力不同：阈值带随机，避免一屋子人整齐划一地同时举手
+    _morale_floor = randf_range(30.0, 48.0)
+    _mag = _mag_size()
+
+    var shape := CollisionShape3D.new()
+    var cap := CapsuleShape3D.new()
+    cap.height = 1.75
+    cap.radius = 0.32
+    shape.shape = cap
+    shape.position.y = 0.875
+    add_child(shape)
+
+    _nav = NavigationAgent3D.new()
+    _nav.path_desired_distance = 0.7
+    _nav.target_desired_distance = 1.2
+    _nav.avoidance_enabled = true
+    _nav.radius = AVOID_RADIUS
+    _nav.height = 1.75
+    _nav.use_3d_avoidance = false
+    # 每人优先级差一点、各固定往一侧让：门口对上时总有一个先侧身，不会俩人互相等对方让路。
+    # 这两个数不能从全局 randf() 抽：布点与巡逻路线都从同一条随机流里取数，避让去抽它
+    # 等于把整局布点重洗一遍（实测就把「着陆区 9m 内无敌人的初始布点」洗成了失败）。
+    var salt := absi(hash(get_instance_id()))
+    _avoid_side = 1.0 if (salt & 1) == 0 else -1.0
+    _nav.avoidance_priority = 0.72 + float(salt % 28) / 100.0
+    _nav.velocity_computed.connect(_on_avoidance_velocity)
+    add_child(_nav)
+
+    _build_body()
+
+    SoundBus.heard.connect(_on_heard)
+    EventBus.explosion.connect(_on_explosion)
+    EventBus.enemy_died.connect(_on_other_died)
+    EventBus.alert_share.connect(_on_alert_share)
+    EventBus.run_started.connect(func() -> void:
+        _grace = OPENING_GRACE
+        alertness = 0.0
+        morale = 100.0
+    )
+
+
+# ============================================================
+#  外观（纯几何：黑衣 + 红眼 + 步枪）
+# ============================================================
+
+func _build_body() -> void:
+    # 类型配色：步枪黑 / 冲锋橙 / 狙击深蓝
+    var cloth_col := Color(0.13, 0.13, 0.16)
+    match kind:
+        Kind.RUSH:
+            cloth_col = Color(0.32, 0.14, 0.08)
+        Kind.MARKSMAN:
+            cloth_col = Color(0.06, 0.1, 0.24)
+    var eye_col := Color(0.5, 0.05, 0.05)
+    var eye_em := Color(4.0, 0.4, 0.4)
+    if kind == Kind.MARKSMAN:
+        eye_col = Color(0.05, 0.3, 0.5)      # 狙击手冷蓝镜片
+        eye_em = Color(0.3, 1.6, 3.0)
+    elif kind == Kind.RUSH:
+        eye_col = Color(0.6, 0.25, 0.02)    # 冲锋兵橙红
+        eye_em = Color(4.5, 1.6, 0.3)
+
+    # --- 关节树：20 个关节，躯干/四肢都是真正的关节，原地旋转的整块方框没有了
+    _visual = HumanoidRig.new()
+    _visual.name = "Rig"
+    add_child(_visual)
+    _rig = _visual
+    _rig.build({
+        "cloth": Effects.mat(cloth_col, Color.BLACK, 0.85),
+        "skin": Effects.mat(Color(0.55, 0.42, 0.34), Color.BLACK, 0.8),
+        "vest": Effects.mat(cloth_col.darkened(0.35), Color.BLACK, 0.8),
+        "helmet": Effects.mat(cloth_col.lightened(0.12), Color.BLACK, 0.8),
+        "boots": Effects.mat(Color(0.09, 0.09, 0.1), Color.BLACK, 0.85),
+    })
+
+    # 眼睛挂在头关节上 —— 抬头低头时眼睛跟着走，不会像原来那样钉在固定高度
+    var eye_mat := Effects.mat(eye_col, eye_em, 0.3)
+    var head := _rig.joint("Head")
+    for side in [-1.0, 1.0]:
+        var eye := _part(eye_mat, HumanoidRig.EYE_SIZE, Vector3(
+            HumanoidRig.EYE_LOCAL_X * side, HumanoidRig.EYE_LOCAL_Y, HumanoidRig.EYE_LOCAL_Z))
+        eye.name = "Eye_L" if side < 0 else "Eye_R"
+        head.add_child(eye)
+
+    # --- 枪：挂在**右手**上。躯干前倾时枪跟着走，手举起来时枪也跟着举起来 ——
+    # 挂 Chest 的老问题是手由姿势独立算出、枪却钉在胸口，两者毫无约束，
+    # 「人已经双手举过头、枪还扶在胸口」这种矛盾迟早复现。挂到手上就消失了。
+    # 挂点常量由 solve_gunhand.gd 反解，保证持枪姿势下枪的世界位置和挂 Chest 时一致。
+    _gun = Node3D.new()
+    _gun.name = "WeaponMount"
+    _gun.transform = HumanoidRig.weapon_hand_local()
+    _rig.joint("Hand_R").add_child(_gun)
+    _gun_pitch = 0.0
+    var gun_mat := Effects.mat(Color(0.15, 0.15, 0.17), Color.BLACK, 0.5, 0.5)
+    var gun_len := 0.55 if kind != Kind.MARKSMAN else 0.85
+    var gun_body := _part(gun_mat, Vector3(0.05, 0.08, gun_len), HumanoidRig.WEAPON_BODY_OFFSET)
+    _gun.add_child(gun_body)
+    var gun_mag := _part(gun_mat, Vector3(0.04, 0.12, 0.05),
+        HumanoidRig.WEAPON_BODY_OFFSET + Vector3(0, -0.08, 0.05))
+    _gun.add_child(gun_mag)
+    if kind == Kind.MARKSMAN:
+        # 瞄准镜
+        var scope := _part(gun_mat, Vector3(0.045, 0.045, 0.22),
+            HumanoidRig.WEAPON_BODY_OFFSET + Vector3(0, 0.075, -0.05))
+        _gun.add_child(scope)
+    _muzzle = Node3D.new()
+    # 枪口贴在枪管最前端：偏移量 = 枪身中心 + 半长。写死 -0.32 会在改枪长后
+    # 把火光浮在枪管中间十几厘米。
+    _muzzle.position = HumanoidRig.WEAPON_BODY_OFFSET + Vector3(0, 0, -gun_len * 0.5)
+    _gun.add_child(_muzzle)
+
+    # 判定框挂到关节上：以前是写死的局部坐标，跪下/倒地后判定框还停在站立的高度
+    Hitboxes.attach(self, _rig)
+
+
+func _part(mat: StandardMaterial3D, size: Vector3, pos: Vector3) -> MeshInstance3D:
+    var m := MeshInstance3D.new()
+    var b := BoxMesh.new()
+    b.size = size
+    m.mesh = b
+    m.material_override = mat
+    m.position = pos
+    return m
+
+
+# ============================================================
+#  感知
+# ============================================================
+
+func _process(delta: float) -> void:
+    # 关节树每帧都要走，所以放在**所有提前返回之前**。
+    # 下面两处 return 会跳过姿势插值：已死亡（downed 的手足收拢永远平滑不进去，
+    # 人就那么直挺挺地砸下去）、以及场上没有玩家（投降/上铐的人姿态会冻住）。
+    _apply_flinch(delta)
+    _update_rig(delta)
+    if state == State.DEAD or state == State.ARRESTED:
+        return
+    if _blind_timer > 0.0:
+        _blind_timer -= delta
+    if _player_fired_timer > 0.0:
+        _player_fired_timer -= delta
+    # 压制衰减 / 近战硬直倒计时
+    if _suppression > 0.0:
+        _suppression = maxf(0.0, _suppression - delta * 0.22)
+    if _stun_timer > 0.0:
+        _stun_timer -= delta
+
+    if _player == null or not is_instance_valid(_player):
+        _player = get_tree().get_first_node_in_group("player") as Player
+        if _player == null:
+            return
+
+    if _grace > 0.0:
+        _grace = maxf(0.0, _grace - delta)
+
+    # 警觉值随时间回落：没人再出声，慢慢放回巡逻
+    alertness = maxf(0.0, alertness - delta * 2.6)
+    if _face_timer > 0.0:
+        _face_timer -= delta
+        var to_f := _face_pos - global_position
+        to_f.y = 0.0
+        if to_f.length_squared() > 0.04:
+            rotation.y = lerp_angle(rotation.y, atan2(to_f.x, to_f.z) + PI, delta * 3.6)
+    if state in [State.SUSPICIOUS, State.ALERT] and alertness < 12.0:
+        # 以前这条还要求 not _nav_active，可人只要在走路 _nav_active 就一直是真 ——
+        # 结果听见枪声跑出来的人永远回不到巡逻，整栋房子越聚越多。
+        state = State.PATROL
+        alertness = 0.0
+        if global_position.distance_to(_home()) > 2.0:
+            _nav_to(_home())           # 走回自己的哨位再恢复巡逻
+
+    _vision_timer -= delta
+    if _vision_timer <= 0.0:
+        _vision_timer = 0.12
+        # 静默期内不做视觉识别（枪声等听觉事件仍可惊醒他们）
+        if _grace <= 0.0:
+            _update_vision()
+
+    _update_state(delta)
+    _update_gun_aim(delta)
+
+
+func _update_vision() -> void:
+    var was_los := _has_los
+    var node := _pick_visible_target()
+    _has_los = node != null
+    if _has_los:
+        target = node
+        _los_lost_time = 0.0
+        _last_seen_pos = node.global_position
+        _last_seen_valid = true
+        if state in [State.PATROL, State.SUSPICIOUS, State.ALERT, State.SEARCH]:
+            _enter_combat(true)
+    else:
+        _los_lost_time += 0.12
+        if state == State.COMBAT and _los_lost_time > 4.0 and _last_seen_valid:
+            _enter_search()
+
+
+## 候选目标（玩家+队友）里选最近的可见者
+func _pick_visible_target() -> Node3D:
+    var best: Node3D = null
+    var best_d := INF
+    if _player != null and is_instance_valid(_player) and not _player.is_dead:
+        if _can_see_node(_player):
+            best = _player
+            best_d = global_position.distance_squared_to(_player.global_position)
+    for b in get_tree().get_nodes_in_group("buddies"):
+        if not is_instance_valid(b) or b.is_dead or _is_downed(b):
+            continue
+        if not _can_see_node(b):
+            continue
+        var d := global_position.distance_squared_to(b.global_position)
+        if d < best_d:
+            best_d = d
+            best = b
+    return best
+
+
+## 视线起点。以前这里是 `global_position + EYE_OFFSET`（写死 1.55m），而 V5.2 之后
+## 眼睛网格挂在 Head 关节上、判定框也挂关节（`hitboxes.gd:33-44`）—— 跪姿实测头高约 0.94m。
+## 也就是说：身体一旦低于站立高度，"他的眼睛"还留在 1.55m 的半空里，
+## 蹲在 0.75m 沙发后他会认为自己照样看得见你。矮掩体那条("蹲下才挡得住")要成立，
+## 起点必须先跟着头走，否则掩体是假的。
+##
+## 为什么取头关节的**水平轴心**而不是眼睛网格那份局部偏移（`EYE_LOCAL_Z = -0.185`，脸前 18.5cm）：
+## 贴在关着的门板上时，往前提 18.5cm 会把射线起点落进门板内部，
+## 而 `intersect_ray` 默认 `hit_from_inside = false` —— 起点在几何体内部的射线什么都打不到，
+## 他就成了"能看穿关门"的那类 bug。高度跟着头走、水平留在身体轴线上，两头都要。
+func _eye_pos() -> Vector3:
+    if _rig == null:
+        return global_position + EYE_OFFSET
+    var head: Node3D = _rig.joint("Head")
+    if head == null:
+        return global_position + EYE_OFFSET
+    return head.to_global(Vector3(0, HumanoidRig.EYE_LOCAL_Y, 0))
+
+
+func _can_see_node(n: Node3D) -> bool:
+    var eye := _eye_pos()
+    var aim := n.global_position + Vector3.UP * 1.15
+    var to_p := aim - eye
+    var dist := to_p.length()
+    var dir := to_p / dist
+
+    # 朝向限制（FOV ~110°）
+    var facing := -global_transform.basis.z
+    if state == State.PATROL and facing.dot(dir) < SIGHT_FOV_COS:
+        return false
+
+    # 视距：夜间 15m，手电打亮那段 30m，蹲着更近，最近开过火 +12，再按时段缩放
+    var lit := false
+    var crouched := false
+    if n is Player:
+        var p := n as Player
+        var fwd := -p.cam.global_transform.basis.z
+        lit = p.flashlight_on and fwd.dot(-dir) > 0.55
+        crouched = p.is_crouched()
+    var max_dist := sight_range(lit, crouched, _player_fired_timer > 0.0, float(_perc()["see"]))
+    if dist > max_dist:
+        return false
+
+    var hit := _ray(eye, dir, dist, 1 | 2 | 4)
+    return not hit.is_empty() and hit.collider == n
+
+
+## 当前交战目标（无效则回退玩家）
+func _tgt() -> Node3D:
+    if target != null and is_instance_valid(target) and not target.is_dead and not _is_downed(target):
+        return target
+    return _player
+
+
+## 倒地呼救的队友不再是"能打的目标"，别让敌人凑上去补枪
+static func _is_downed(n: Node3D) -> bool:
+    return n is Buddy and (n as Buddy).is_downed
+
+
+func _tgt_eye() -> Vector3:
+    var t := _tgt()
+    if t is Player:
+        return (t as Player).eye_position()
+    return t.global_position + Vector3.UP * 1.55
+
+
+func _ray(from: Vector3, dir: Vector3, dist: float, mask: int) -> Dictionary:
+    var q := PhysicsRayQueryParameters3D.create(from, from + dir * dist, mask)
+    return get_world_3d().direct_space_state.intersect_ray(q)
+
+
+# ---- 听觉：订阅声音事件总线，按 距离/半径 折算警觉值 ----
+
+func _on_heard(pos: Vector3, radius: float, kind: StringName, source: Node) -> void:
+    if state == State.DEAD or out_of_fight() or source == self:
+        return
+    if source is Enemy:
+        return                       # 同伙的枪声不该把他们吓一跳；情报走 alert_share
+    var d := global_position.distance_to(pos)
+    if d > radius:
+        return
+    var closeness := clampf(1.0 - d / maxf(radius, 0.001), 0.0, 1.0)
+    alertness = clampf(alertness + SoundBus.alert_gain(kind) * (0.45 + 0.55 * closeness), 0.0, 100.0)
+    if kind == SoundBus.GUNSHOT or kind == SoundBus.GUNSHOT_SUPPRESSED:
+        _player_fired_timer = 5.0
+    # 玩家喊「警察！放下武器！」：听得见就得掉士气，这是招降而不是暴露位置
+    if kind == SoundBus.SHOUT:
+        morale -= 20.0
+    # 队友的枪声不是玩家的位置：给他一点警觉、枪口转向那边，但人不离哨位。
+    # 以前 Buddy 的枪声和玩家的一模一样，等于玩家一开火整栋房子都知道了。
+    if source is Buddy:
+        _face_pos = pos
+        _face_timer = 1.2
+        return
+    _react_to_sound(pos, kind)
+
+
+## 声音的响应半径（离声源多远才值得离开口）与「自家区域」的半径。
+## 别墅纵深约 34m，而步枪枪声的广播半径 46m —— 所以每一枪全场都听得见，
+## 原来又总是把「声源原点」当作导航目标（那就是玩家开火时站的真实位置），
+## 于是一开火所有人都往这儿跑（制作人的第 1 条）。
+## 现在：远处只戒备，近处才移动；而移动的目标点夹在自己的哨位周围。
+const HEAR_MOVE_R := 18.0
+const HOME_R := 7.5
+## 听见声音后，只有这么高比例的个体会真的离开自家区域去追（制作者要的分布：
+## 大概率待在自己那块、小概率被枪声引走）。夹住的半径对这两类人是两个值。
+const ROAM_CHANCE := 0.25
+const ROAM_R := 20.0
+
+
+## 哨位：巡逻路线的第一个点就是他的岗位；没有巡逻点的退回到出生位置
+func _home() -> Vector3:
+    if not patrol_points.is_empty():
+        return patrol_points[0]
+    if _home_pos == Vector3.ZERO:
+        _home_pos = global_position
+    return _home_pos
+
+
+## 把「因为声音而去查看」的目标点夹在哨位周围 reach 米内：隔三间房的枪声只会让他朝那边端着枪，
+## 不会让他横穿整栋别墅。真看见玩家（alert_share / COMBAT）不受这个限制 —— 那是情报不是猜测。
+func _anchored(pos: Vector3, reach: float = HOME_R) -> Vector3:
+    var h := _home()
+    var to := pos - h
+    to.y = 0.0
+    if to.length() <= reach:
+        return pos
+    return h + to.normalized() * reach
+
+
+## 声音把状态推到哪一档：≥70 举枪戒备，≥30 起疑过去看看
+func _react_to_sound(pos: Vector3, kind: StringName) -> void:
+    if state == State.COMBAT:
+        _last_seen_pos = pos
+        _last_seen_valid = true
+        return
+    var loud := kind == SoundBus.DOOR_KICK or kind == SoundBus.EXPLOSION
+    if not (loud or alertness >= 30.0):
+        return
+    # 离得远就只转身戒备，原地不动；离得近才真的过去查。
+    # 而"过去查"能查多远是个体差异：少数个体会离开自家区域（小概率被枪声引走），
+    # 大多数仍被夹在哨位附近 —— 制作者要的正是这个分布。
+    var reach := ROAM_R if randf() < ROAM_CHANCE else HOME_R
+    var at := _anchored(pos, reach) \
+        if global_position.distance_to(pos) <= hear_move_r(float(_perc()["hear"])) else global_position
+    # 破门/爆炸这种动静，直接进戒备状态并把枪口对准声源
+    if loud or alertness >= 70.0:
+        if alertness >= 70.0 and state != State.ALERT:
+            _enter_alert(at)
+        elif state == State.ALERT:
+            _nav_to(at)
+            _suspicious_pos = at
+        elif state == State.PATROL or state == State.SUSPICIOUS:
+            _alert_to(at)
+        _face_pos = pos          # 枪口指向真实声源，哪怕人不走过去
+        _face_timer = 1.2
+    elif alertness >= 30.0:
+        _alert_to(at)
+
+
+func _enter_alert(pos: Vector3) -> void:
+    state = State.ALERT
+    _suspicious_pos = pos
+    _suspect_look_timer = 0.0
+    _nav_to(pos)
+    if randf() < 0.5:
+        AudioManager.play_3d("voice_contact", global_position, -8.0, randf_range(0.95, 1.05), 20.0)
+
+
+func _on_explosion(pos: Vector3, is_flash: bool) -> void:
+    # 闪光致盲：范围内且面向爆点
+    var d := global_position.distance_to(pos)
+    if is_flash and d < 9.5:
+        var facing := -global_transform.basis.z
+        var dir := (pos - global_position).normalized()
+        if d < 3.0 or facing.dot(dir) > 0.05:
+            _blind_timer = randf_range(3.8, 4.8)
+            morale -= 40.0
+            alertness = clampf(alertness + 40.0, 0.0, 100.0)
+
+
+func _on_alert_share(from: Node, target_pos: Vector3) -> void:
+    if from == self or state == State.DEAD or out_of_fight():
+        return
+    if global_position.distance_to(from.global_position) < 20.0:
+        alertness = clampf(alertness + 55.0, 0.0, 100.0)
+        _alert_to(target_pos)
+
+
+func _on_other_died(enemy: Node) -> void:
+    if enemy == self or state == State.DEAD or out_of_fight():
+        return
+    var e := enemy as Enemy
+    var d := global_position.distance_to(e.global_position)
+    if d < 14.0:
+        _witness_deaths += 1
+        alertness = clampf(alertness + 35.0, 0.0, 100.0)
+        if randf() < 0.35:
+            AudioManager.play_3d("voice_man_down", global_position, -6.0, randf_range(0.92, 1.06), 24.0)
+        # 目击队友死亡：立即警觉，冲向队友倒下处
+        if state == State.PATROL or state == State.SUSPICIOUS:
+            _alert_to(e.global_position)
+        morale -= 25.0
+
+
+# ============================================================
+#  状态机
+# ============================================================
+
+func _enter_combat(shout: bool) -> void:
+    state = State.COMBAT
+    _fire_cooldown = randf_range(0.35, 0.8)   # 接敌犹豫
+    _burst_left = 0
+    _reposition_cd = 0.0
+    # 新一轮交战从"站在原地"开始：上一格掩体是按上一个位置挑的，人挪了它就不挡了
+    _leave_cover()
+    _peek_cd = randf_range(0.4, 1.2)
+    # 接敌时刻是角色分配的唯一排序键（谁先撞上玩家谁先压制）；置零换岗时限 → 立刻重排
+    _combat_at = float(Time.get_ticks_msec()) / 1000.0
+    _role_until = 0.0
+    if shout:
+        EventBus.alert_share.emit(self, _player.global_position)
+        if not _shouted_contact:
+            _shouted_contact = true
+            AudioManager.play_3d("voice_contact", global_position, -5.0, randf_range(0.95, 1.05), 26.0)
+
+
+func _enter_search() -> void:
+    state = State.SEARCH
+    _nav_to(_last_seen_pos)
+
+
+func _alert_to(pos: Vector3) -> void:
+    if state == State.COMBAT or state == State.DEAD or out_of_fight():
+        return
+    if alertness >= 70.0:
+        _enter_alert(pos)
+        return
+    state = State.SUSPICIOUS
+    _suspicious_pos = pos
+    _suspect_look_timer = 0.0
+    _face_pos = pos
+    _face_timer = 1.2
+    _nav_to(pos)
+
+
+func _update_state(delta: float) -> void:
+    if _stun_timer > 0.0:
+        _move(0.0, delta)      # 硬直：原地停住
+        return
+    match state:
+        State.PATROL:
+            _tick_patrol(delta)
+        State.SUSPICIOUS:
+            _tick_suspicious(delta)
+        State.ALERT:
+            _tick_alert(delta)
+        State.COMBAT:
+            _tick_combat(delta)
+        State.SEARCH:
+            _tick_search(delta)
+        State.SURRENDER:
+            _tick_surrender(delta)
+
+
+func _tick_patrol(delta: float) -> void:
+    if patrol_points.is_empty():
+        return
+    var target := patrol_points[_patrol_index]
+    # 「到站」的阈值必须宽过导航自己的收尾阈值，否则实测到的这条死锁会把哨位钉死：
+    # `_nav.target_desired_distance = 1.2` 意味着路径在离目标 1.2m 处就算走完，
+    # 而这里原来写的是 <1.0m —— 停在 1.0~1.2m 之间的人，按巡逻算"还没到站"，
+    # 按导航算"已经走完"：`_nav_to` 发出去下一帧就被 `is_navigation_finished()` 取消，
+    # 他对着 1.17m 外的下一个点站着不动，这个哨位整局再也不迈步。
+    # 别墅躲过去了是因为它的巡逻点排得密（相邻两点不到 1.0m，到站判定先成立了）；
+    # 旅舍按「腿要够长」把点拉开到 2~3m 之后，12 名嫌犯 15 秒只有 2 人挪过窝，才把这条量出来。
+    var arrive := maxf(1.0, _nav.target_desired_distance + 0.15)
+    if global_position.distance_to(target) < arrive:
+        _patrol_index = (_patrol_index + 1) % patrol_points.size()
+        if randf() < 0.3:
+            _nav_to(patrol_points[_patrol_index])
+        return
+    if not _nav_active:
+        _nav_to(target)
+    _move(PATROL_SPEED, delta)
+
+
+func _tick_suspicious(delta: float) -> void:
+    if _nav_active:
+        _move(SUSPICIOUS_SPEED, delta)
+    else:
+        _hold(delta)
+        _suspect_look_timer += delta
+        # 原地缓慢环顾
+        rotation.y += delta * 1.2
+        if _suspect_look_timer > 2.6:
+            state = State.PATROL
+
+
+func _tick_search(delta: float) -> void:
+    if _nav_active:
+        _move(COMBAT_SPEED * 0.75, delta)
+    else:
+        _hold(delta)
+        _suspect_look_timer += delta
+        rotation.y += delta * 1.8
+        if _suspect_look_timer > 3.0:
+            state = State.PATROL
+            _suspect_look_timer = 0.0
+
+
+## 戒备：枪已抬起，慢速压向声源；看得见玩家才开火（反应延迟照旧）
+func _tick_alert(delta: float) -> void:
+    if _nav_active:
+        _move(ALERT_SPEED, delta)
+        return
+    _hold(delta)
+    _suspect_look_timer += delta
+    if _face_timer <= 0.0:
+        rotation.y += delta * 1.5
+    # 举枪缓步搜索：比"去看看"更警觉，但没锁定目标前不开枪
+    if _suspect_look_timer > 4.5:
+        state = State.SUSPICIOUS
+        _suspect_look_timer = 0.0
+        alertness = minf(alertness, 45.0)
+
+
+func _tick_combat(delta: float) -> void:
+    # 投降判定：士气磨到他的承受底线就举手
+    _update_morale(delta)
+    if morale <= _morale_floor:
+        _surrender()
+        return
+
+    if _player.is_dead:
+        state = State.SEARCH
+        _nav_to(_player.global_position)
+        return
+
+    # 开火
+    if _blind_timer <= 0.0:
+        _tick_firing(delta)
+    # 打不到就逼出来
+    _tick_flush(delta)
+    # 战术层每帧走一遍计时器与蹲/探的连续量（决策仍按下面 _reposition_cd 的拍子）
+    _tick_tack(delta)
+
+    # 移动决策
+    _reposition_cd -= delta
+    if _reposition_cd <= 0.0:
+        _reposition_cd = randf_range(1.4, 2.4)
+        _decide_combat_move()
+    # 决策只给目标，执行还得有人每帧走。这一行以前不存在：COMBAT 从头到尾没调过 _move，
+    # 于是找掩体/包抄的 path 请求了却没人走（敌人只转身不开步），重力也不积分，
+    # 而 nav.velocity 留着上一条路径的方向 —— 观察账把这种"站着开枪"读成
+    # 「想走却走不动、前面没东西」（实测那 2.13s 就是这么来的）。
+    if _nav_active:
+        # 探头那半步要慢下来（0.45 倍），否则读起来是"冲出去"而不是"探出去"。
+        # 转移与老行为都按 KIND_CFG 的原速 —— 速度是 V3.1 定过的手感，难度表不缩放它。
+        _move(float(KIND_CFG[kind]["combat_speed"]) * _tack_speed(), delta)
+    else:
+        _hold(delta)
+
+
+func _tick_flush(delta: float) -> void:
+    _flush_cd -= delta
+    # 已经喊过"手雷"了：前摇走完就撒手（这段时间玩家可以跑、可以把人质拖走、可以先打死我）
+    if _flush_windup > 0.0:
+        _flush_windup -= delta
+        if _flush_windup <= 0.0:
+            _release_grenade()
+        return
+    if kind == Kind.RUSH or _flush_cd > 0.0:
+        _flush_still = 0.0
+        return
+    var t := _tgt()
+    if not (t is Player):
+        _flush_still = 0.0
+        return
+    var d := global_position.distance_to(t.global_position)
+    var tv := 0.0
+    var tcb := t as CharacterBody3D
+    if tcb != null:
+        tv = tcb.velocity.length()
+    # 只在"知道他在哪但打不到、而且他不动"时扔：这才是躲在掩体后卡住的那局死局
+    var open := flush_gate(_has_los, d, tv)
+    if open:
+        flush_gate_s += delta
+    if not open:
+        _flush_still = 0.0
+        return
+    _flush_still += delta
+    if _flush_still < FLUSH_STILL:
+        return
+    _flush_still = 0.0
+    var aim_pt: Vector3 = t.global_position
+    if not flush_clear(global_position, aim_pt, _friend_positions(), _hostage_positions()):
+        flush_refused += 1
+        _flush_cd = FLUSH_CD * 0.5
+        return
+    flush_throws += 1
+    flush_landings.append({"from": global_position, "to": aim_pt})
+    _flush_cd = FLUSH_CD
+    _flush_windup = FLUSH_TELEGRAPH
+    AudioManager.play_3d("voice_contact", global_position, -6.0, float(KIND_CFG[kind]["voice_pitch"]), 26.0)
+    SoundBus.ping(global_position, SoundBus.SHOUT, 1.0, self)
+
+
+## 观测用（不改任何状态）：玩家要是此刻站在这个点上不动，我会不会决定扔雷。
+## 密度账靠它把"整场一次都没扔"这种结果拆成"根本没有这种站位"还是"有，但脚本玩家没走到"。
+## 不看朝向（交战中身体是朝玩家的，朝向门在这里只会把答案糊掉），只看遮挡、距离与安全门。
+func flush_opportunity(at_p: Vector3) -> bool:
+    if kind == Kind.RUSH or is_dead:
+        return false
+    if not flush_gate(_sees_point(at_p), global_position.distance_to(at_p), 0.0):
+        return false
+    return flush_clear(global_position, at_p, _friend_positions(), _hostage_positions())
+
+
+## "这个点上的身体我看得见于吗"：与 _can_see_node 同一条射线，只是终点是坐标而不是节点
+func _sees_point(at_p: Vector3) -> bool:
+    var eye := _eye_pos()
+    var aim := at_p + Vector3.UP * 1.15
+    var to_p := aim - eye
+    var dist := to_p.length()
+    if dist < 0.2:
+        return true
+    var hit := _ray(eye, to_p / dist, dist, 1 | 2 | 4)
+    if hit.is_empty():
+        return true
+    var hp: Vector3 = hit["position"]
+    return hp.distance_to(eye) > dist - 0.35
+
+
+## 撒手：复用玩家那套 Throwable（破片雷 2.1s 引信、走 EventBus.explosion 的既有范围伤害）
+func _release_grenade() -> void:
+    var t := _tgt()
+    if t == null or not is_instance_valid(t):
+        return
+    var to_p: Vector3 = t.global_position
+    var h := Vector3(to_p.x - global_position.x, 0.0, to_p.z - global_position.z)
+    if h.length_squared() < 0.2:
+        return
+    var dir_h := h.normalized()
+    var tb := Throwable.new()
+    tb.kind = "frag"
+    tb.launch_dir = dir_h * clampf(h.length() / FRAG_FUSE, 3.0, 9.0) + Vector3.UP * 2.4
+    Effects.root().add_child(tb)
+    tb.global_position = global_position + Vector3(0, 1.5, 0) + dir_h * 0.45
+
+
+func _friend_positions() -> Array:
+    var out: Array = []
+    for n in get_tree().get_nodes_in_group("enemies"):
+        var e := n as Enemy
+        if e == null or e == self or e.is_dead or e.out_of_fight():
+            continue
+        out.append(e.global_position)
+    return out
+
+
+func _hostage_positions() -> Array:
+    var out: Array = []
+    for n in get_tree().get_nodes_in_group("hostages"):
+        var body := n as Node3D
+        if body != null:
+            out.append(body.global_position)
+    return out
+
+
+func _tick_firing(delta: float) -> void:
+    var cfg: Dictionary = _cfg
+    # 换弹中：缩在掩体后不出枪
+    if _reload_timer > 0.0:
+        _reload_timer -= delta
+        if _reload_timer <= 0.0:
+            _mag = _mag_size()
+        return
+    # 重度压制：缩头不敢开火
+    if _suppression > 0.65:
+        return
+    # 蹲在掩体里不还手，只有探出来的那一下才打（`_quiet_in_cover`）。
+    # 这条把"掩体"从一个站着开枪的位置变成一套节奏：他不出来你打不到他、他也打不疼你。
+    # 顺带兑现 README:154 那句"打空后 2.3 秒换弹并主动找掩体"——换弹这一拍会走
+    # `_decide_combat_move()` → `_tack_decide()`，≥1 档时真有掩体可找（老代码里那条分支
+    # 只有受伤或 hold 兵才够得到，满血的步枪兵换弹全程站在空地，实测与文档不符）。
+    if _quiet_in_cover():
+        return
+    # 交替掩护（≥2 档）：我在挪、同队有人正替我打着 → 我不还手。
+    # 省子弹是一半，另一半是不在自己人的枪口前面晃 —— 玩家那边读到的就是"他们轮换着压上来"。
+    if _covered_by_mate():
+        return
+    _fire_cooldown -= delta
+    if _fire_cooldown > 0.0:
+        return
+    if _burst_left <= 0:
+        var b: Array = cfg["burst"]
+        _burst_left = randi_range(b[0], b[1])
+        _fire_cooldown = 0.0
+        return
+    if not _has_los:
+        return
+    _fire_one_shot()
+    _mag -= 1
+    _burst_left -= 1
+    if _mag <= 0:
+        # 打空弹匣 → 换弹 + 主动找掩体
+        _reload_timer = 2.8 if kind == Kind.RUSH else 2.3
+        _fire_cooldown = _reload_timer
+        AudioManager.play_3d("enemy_reload", global_position, -10.0, randf_range(0.9, 1.1), 22.0)
+        if randf() < 0.5:
+            AudioManager.play_3d("voice_reload", global_position, -8.0, randf_range(0.95, 1.05), 22.0)
+        _decide_combat_move()
+    else:
+        var pause: Array = cfg["pause"]
+        var cd: float = cfg["burst_cd"]
+        _fire_cooldown = (cd if _burst_left > 0 else randf_range(pause[0], pause[1])) * (1.0 + _suppression * 0.7)
+
+
+func _mag_size() -> int:
+    match kind:
+        Kind.RUSH:
+            return 6
+        Kind.MARKSMAN:
+            return 5
+        _:
+            return randi_range(18, 26)
+
+
+func _decide_combat_move() -> void:
+    # 战术层接管这一拍。关着（默认）或冲锋兵时 `_tack_decide()` 直接返回 false，
+    # 下面那套老路径一个字都不改 —— 制作人验过的手感因此不会被动到。
+    if _tack_decide():
+        return
+    var tgt := _tgt()
+    var to_p := tgt.global_position - global_position
+    to_p.y = 0.0
+    var dist := to_p.length()
+
+    # 受伤优先找掩体（每次交战只找一次）
+    if (hp < 70.0 or _witness_deaths > 0) and not _used_cover:
+        var cover := _find_cover()
+        if cover != Vector3.INF:
+            _used_cover = true
+            _nav_to(cover)
+            return
+
+    # 类型个性
+    match kind:
+        Kind.MARKSMAN:
+            # 狙击手：拉开距离站桩架点
+            if dist < 10.0 and not _nav_active:
+                _nav_to(global_position - to_p.normalized() * 4.5)
+            return
+        Kind.RUSH:
+            # 冲锋兵：直冲目标脸上（霰弹近距离才是死神）
+            if dist > 3.0:
+                _nav_to(tgt.global_position - to_p.normalized() * 2.2)
+            return
+
+    # hold 兵（RIFLE 但显式标 hold / 装了 SPAWN 覆盖）：守掩体不压上。
+    # 第一次交战找掩体，之后就在掩体后对射。原来的横移压上会让所有步枪兵听到玩家就压过来，
+    # 把"逐门清"变成"全员冲锋"。区分 hold 与默认 patrol 之后，CQB 节奏就出来了。
+    if behavior == "hold":
+        if not _used_cover:
+            var cover := _find_cover()
+            if cover != Vector3.INF:
+                _used_cover = true
+                _nav_to(cover)
+                return
+        return                                          # 不横移、不压上
+
+    # 小队协同：同小队多人交战时，一半压制一半包抄侧翼
+    if _squad_flank_turn():
+        var side := Vector3(-to_p.z, 0.0, to_p.x).normalized()
+        if side.length_squared() > 0.5:
+            _nav_to(tgt.global_position + side * _strafe_sign * randf_range(5.0, 7.0))
+            return
+
+    # 有视线：保持中距离横移
+    if _has_los and dist > 3.0 and dist < 18.0:
+        if randf() < 0.6:
+            _strafe_sign = -_strafe_sign
+        var side := Vector3(-to_p.z, 0.0, to_p.x).normalized() * _strafe_sign
+        _nav_to(global_position + side * randf_range(1.2, 2.2) + to_p.normalized() * (1.0 if dist > 10.0 else -1.0))
+    elif not _has_los and _last_seen_valid:
+        if randf() < 0.3:
+            AudioManager.play_3d("voice_flank", global_position, -7.0, randf_range(0.95, 1.05), 24.0)
+        _nav_to(_last_seen_pos)
+    # 太近且看不见（背身）：原地转身由瞄准逻辑处理
+
+
+## 同小队交战成员按稳定序分配：偶数位压制、奇数位包抄
+func _squad_flank_turn() -> bool:
+    var mates: Array = []
+    for e in get_tree().get_nodes_in_group("enemies"):
+        var o := e as Enemy
+        if o == null or o == self or o.state != State.COMBAT:
+            continue
+        if o.squad_id == squad_id:
+            mates.append(o)
+    if mates.is_empty():
+        return false
+    mates.append(self)
+    mates.sort_custom(func(a: Enemy, b: Enemy) -> bool:
+        return a.get_instance_id() < b.get_instance_id())
+    var idx := mates.find(self)
+    return idx % 2 == 1
+
+
+func _find_cover() -> Vector3:
+    var best := Vector3.INF
+    var best_score := -1e9
+    var to_p := (_tgt().global_position - global_position)
+    to_p.y = 0.0
+    for c in get_tree().get_nodes_in_group("cover_points"):
+        var cp := c as Node3D
+        if cp == null:
+            continue
+        Cover.ensure_surveyed(cp)
+        # 同层贴不住任何标了 cover 的家具、或那件东西矮到"跨过去比蹲下省事" —— 这格不是掩体。
+        # 以前表里的一行坐标谁都能选中，蹲下去可能蹲在一块空地上（别墅走廊那格实测就是这样，
+        # 4df0ac2 把点搬走了；但那只是搬点，判据一直没人给）。
+        if not bool(cp.get_meta(Cover.M_USABLE, false)):
+            continue
+        var d_self := global_position.distance_to(cp.global_position)
+        if d_self > 9.0:
+            continue
+        # 同层判据。`d_self` 是三维距离，所以原来一楼挨打的人可以把三楼那格当"9m 内的掩体"选上，
+        # 然后寻路跑两层楼去蹲 —— 商场实测就是这样：那层的 24 格全贴在 0.43m 的货垛后面被拒之后，
+        # 同层一个可用格都不剩，最近的可用格其实在 2F（y 差 3.7m）。
+        # 与 V4.9 那条回归判据同一个教训："凡问两点多近，先问它们在同一层楼吗。"
+        if absf(cp.global_position.y - global_position.y) > Cover.COVER_FLOOR:
+            continue
+        var d_p := cp.global_position.distance_to(_tgt().global_position)
+        if d_p < 3.5:
+            continue
+        # 掩体背向玩家得高分
+        var normal: Vector3 = cp.get_meta("normal", Vector3.UP)
+        var score := normal.dot(to_p.normalized()) - d_self * 0.1
+        if score > best_score:
+            best_score = score
+            best = cp.global_position
+    return best
+
+
+# ============================================================
+#  战术层：找掩体 → 蹲 → 探头 → 失效重找（≥1 档才生效）
+# ============================================================
+
+## 攻击欲望，第一次用到时才算一次：类型打底 + 行为修正 + 个体盐 ±0.15。
+func _aggro() -> float:
+    if aggression < 0.0:
+        var base := 0.45
+        match kind:
+            Kind.RUSH:
+                base = 0.85
+            Kind.MARKSMAN:
+                base = 0.30
+        if behavior == "hold":
+            base -= 0.20
+        var salt := absi(hash(get_instance_id()))
+        aggression = clampf(base - 0.15 + float(salt % 13) / 40.0, 0.0, 1.0)
+    return aggression
+
+
+## 谁能进掩体（制作人 2026-10-09 拍板；纯函数，回归直接喂参数问）。
+## RUSH 一条分支都不给：他的定位就是冲脸，给他掩体等于废掉 V3.1 定过的手感
+## —— 与「RUSH 永远不投雷」是同一条纪律。MARKSMAN 只认站着就藏得住的高掩体（架点的人）。
+static func cover_allowed(k: int, beh: String, block_h: float) -> bool:
+    if k == Kind.RUSH or beh == "rush":
+        return false
+    if not Cover.usable_cover(block_h):
+        return false
+    if k == Kind.MARKSMAN:
+        return Cover.hides_standing(block_h)
+    return true
+
+
+## 探头许可（纯函数真值表）。三条"不探"各有各的理由：
+## 换弹中探出去是送、被压得抬不起头时探不出去、贴脸时探不探都在对方枪口下。
+static func peek_gate(reloading: bool, suppression: float, dist: float, cd_left: float,
+        has_los: bool, in_cover: bool) -> bool:
+    if not in_cover or reloading or not has_los or cd_left > 0.0:
+        return false
+    if suppression > 0.65:
+        return false
+    return dist >= 2.6
+
+
+## 缩在掩体里还不还手？—— 不。这是探头节奏的另一半：他不出来你就打不到他，
+## 出来了才还手。老行为是无条件对射，所以"掩体"只是一个站着开枪的位置。
+## 注意只在**已经到位蹲好**（HOLD 且不再移动）时才哑火；正在转移的路上照打，
+## 否则一整段路不还手会被读成"他怂了"而不是"他在走位"。
+func _quiet_in_cover() -> bool:
+    if not _tactics_cover() or _cover_cp == null:
+        return false
+    return _tack == Tack.HOLD and not _nav_active
+
+
+## 这格掩体**此刻**挡不挡住那个威胁：三层采样问射线，不看 meta normal。
+## 为什么不用 normal：四张表里两种相反的约定混着（别墅"朝开阔方向"、北仓"指向那件掩体"），
+## 上一轮 verify.log 自己印的是「25 格里 11 格指着掩体、14 格指离」——
+## 同一个 `normal·指向玩家` 打分读两张表，其中一半格子"选中它的时机"和"它挡得住的方向"是反的。
+## 三层高度（0.95/1.30/1.65）是把 V3.2 那条「只按胸口打会漏掉矮掩体」的教训搬过来。
+func _occlusion(base: Vector3, tgt_eye: Vector3) -> float:
+    var blocked := 0
+    var total := 0
+    for k in [0.95, 1.30, 1.65]:
+        var from := base + Vector3.UP * float(k)
+        var to := tgt_eye - from
+        var d := to.length()
+        total += 1
+        if d < 0.35:
+            continue
+        if not _ray(from, to / d, d, 1 | 2 | 4).is_empty():
+            blocked += 1
+    if total == 0:
+        return 0.0
+    return float(blocked) / float(total)
+
+
+## 这格被同伴占着吗。认领记在**掩体点自己的 meta** 上，不用 static 字典：
+## static 跨关卡重开仍然累计（V3.4 那批账就是靠这条要求打印"整场而非单局"的），
+## 用它就会出现"上一局蹲过的格子，这一局还写着被别人占着"。
+func _claimed(cp: Node3D) -> bool:
+    var c: Dictionary = cp.get_meta(M_CLAIM_KEY, {})
+    if c.is_empty():
+        return false
+    if float(c["until"]) < Time.get_ticks_msec() / 1000.0:
+        return false
+    return int(c["by"]) != int(get_instance_id())
+
+
+const M_CLAIM_KEY := "claim"        # 与 cover_survey 的 M_CLAIM 同一个键名
+
+
+func _claim(cp: Node3D) -> void:
+    cp.set_meta(M_CLAIM_KEY, {"by": int(get_instance_id()),
+        "until": Time.get_ticks_msec() / 1000.0 + COVER_CLAIM_TTL})
+
+
+## 选掩体：可达、同层、够高、**此刻真挡住那个威胁**、没被同伴占着。
+## 返回空 = 这一带没有他能用的掩体（商场 1F 眼下就是：48 格里 24 格贴在半埋货垛后面、
+## 其余都在 2F）—— 调用方必须回落到老行为，不能站着发呆。
+func _pick_cover() -> Dictionary:
+    var t := _tgt()
+    if t == null or not is_instance_valid(t):
+        return {}
+    var tgt_eye := _tgt_eye()
+    var best: Dictionary = {}
+    var best_score := -1e9
+    for c in get_tree().get_nodes_in_group("cover_points"):
+        var cp := c as Node3D
+        if cp == null:
+            continue
+        Cover.ensure_surveyed(cp)
+        if not bool(cp.get_meta(Cover.M_USABLE, false)):
+            continue
+        var h := float(cp.get_meta(Cover.M_BLOCK_H, 0.0))
+        if not cover_allowed(kind, behavior, h):
+            continue
+        if absf(cp.global_position.y - global_position.y) > Cover.COVER_FLOOR:
+            continue
+        var d_self := Vector2(cp.global_position.x - global_position.x,
+                cp.global_position.z - global_position.z).length()
+        if d_self > 9.0:
+            continue
+        if cp.global_position.distance_to(t.global_position) < 3.5:
+            continue
+        var occ := _occlusion(cp.global_position, tgt_eye)
+        if occ <= 0.0:
+            continue            # 为挡不住的格子跑过去，等于背着枪穿过院子
+        var score := occ * 2.4 - d_self * 0.12
+        if Cover.hides_crouched(h):
+            score += 0.35
+        if _claimed(cp):
+            score -= 0.9
+        if cp == _cover_cp:
+            score += 0.5        # 滞回：已经在这格就别为一点噪声换点（换来换去像喝醉）
+        if score > best_score:
+            best_score = score
+            best = {"cp": cp, "h": h, "score": score}
+    return best
+
+
+## 一拍决策（由 `_decide_combat_move()` 现成的 1.4~2.4s 节拍调用，不新开计时器）。
+## 返回 true = 这一拍归战术层，老那套横移/包抄不要再接手。
+func _tack_decide() -> bool:
+    if not _tactics_cover() or kind == Kind.RUSH or behavior == "rush":
+        return false
+    var t := _tgt()
+    if t == null or not is_instance_valid(t):
+        return false
+    # 贴脸时找掩体是自杀：交回老路径（步枪兵此时的老行为是原地转身，本来也不该跑）
+    if global_position.distance_to(t.global_position) < 2.6:
+        _leave_cover()
+        return false
+
+    # ≥2 档先分角色。包抄的人这一拍去走包抄线，而不是蹲进掩体 ——
+    # 全队都蹲下就没有人推进了，"掩体"反而会变成集体龟缩。
+    if _tactics_squad():
+        _refresh_role(float(Time.get_ticks_msec()) / 1000.0)
+        if _role == Role.FLANK:
+            var fp := _flank_point(t)
+            if fp != Vector3.INF:
+                _leave_cover()
+                _tack = Tack.FLANKING
+                _nav_to(fp)
+                flanks += 1
+                return true
+            # 找不到能落地的包抄点就老实回去找掩体，不许朝一个不存在的点走位
+
+    if _tack == Tack.TO_COVER:
+        if _nav_active:
+            return true                     # 正在路上，别打断自己
+        _tack = Tack.HOLD
+        _cover_hold = 0.0
+        cover_uses += 1
+        _peek_cd = _next_peek_cd()
+        return true
+
+    if _tack == Tack.HOLD or _tack == Tack.PEEK:
+        var stale := _cover_cp == null or _cover_hold > COVER_RELEAVE \
+            or _cover_ref_pos.distance_to(t.global_position) > COVER_STALE_M \
+            or _occlusion(_cover_cp.global_position, _tgt_eye()) <= 0.0
+        if not stale:
+            _claim(_cover_cp)               # 续认领：不续就 3.5s 后被同伴抢走
+            return true
+        _leave_cover()
+
+    var pick := _pick_cover()
+    if pick.is_empty():
+        _leave_cover()
+        return false                        # 没掩体 → 老行为原样，不许站着不动
+    _cover_cp = pick["cp"]
+    _cover_h = float(pick["h"])
+    _cover_ref_pos = t.global_position
+    _cover_hold = 0.0
+    _tack = Tack.TO_COVER
+    _claim(_cover_cp)
+    _nav_to(_cover_cp.global_position)
+    return true
+
+
+func _next_peek_cd() -> float:
+    var a := _aggro()
+    var lo := lerpf(PEEK_CD_HI, PEEK_CD_LO, a)
+    # 压制角色探头更勤（他就是那挺 base of fire），包抄的人专心走位、少露头
+    if _tactics_squad():
+        if _role == Role.SUPPRESS:
+            lo *= 0.7
+        elif _role == Role.FLANK:
+            lo *= 1.5
+    return randf_range(maxf(0.15, lo * 0.6), lo)
+
+
+## 每帧走一遍：计时器、探头那三步、以及写进关节树的两个连续量。
+func _tick_tack(delta: float) -> void:
+    if not _tactics_cover() or _cover_cp == null:
+        _crouch_amt = lerpf(_crouch_amt, 0.0, minf(1.0, delta * 7.0))
+        _lean_amt = lerpf(_lean_amt, 0.0, minf(1.0, delta * 8.0))
+        return
+    _cover_hold += delta
+    _peek_cd = maxf(0.0, _peek_cd - delta)
+    _peek_timer = maxf(0.0, _peek_timer - delta)
+
+    if _tack == Tack.HOLD and not _nav_active and _peek_cd <= 0.0:
+        var t := _tgt()
+        var d := 999.0
+        if t != null and is_instance_valid(t):
+            d = global_position.distance_to(t.global_position)
+        if peek_gate(_reload_timer > 0.0, _suppression, d, 0.0, _has_los, true):
+            _start_peek()
+    elif _tack == Tack.PEEK and _peek_timer <= 0.0:
+        # 缩回：走回那一格，回去之后由 HOLD 等下一次冷却
+        _tack = Tack.HOLD
+        _peek_cd = _next_peek_cd()
+        if is_instance_valid(_cover_cp):
+            _nav_to(_cover_cp.global_position)
+
+    # 蹲：矮掩体（B/C 档）才蹲，A 档站着就已经藏住头，蹲反而慢半拍
+    var want_crouch := 0.0
+    if _cover_cp != null and Cover.needs_crouch(_cover_h):
+        want_crouch = 1.0
+    _crouch_amt = lerpf(_crouch_amt, want_crouch, minf(1.0, delta * 7.0))
+    if _crouch_amt > 0.02:
+        crouch_secs += delta
+    var want_lean := 0.0
+    if _tack == Tack.PEEK:
+        want_lean = _peek_side
+    _lean_amt = lerpf(_lean_amt, want_lean, minf(1.0, delta * 8.0))
+
+
+## 探出去：往偏离威胁轴的那一侧走半步，打一个点射再回来。
+## 左右哪一边不是掷硬币 —— 用现成的 `_clear_side()`（胯部与胸口各打一条、取空位大的方向），
+## 否则会出现"探出去结果探进墙里/探到同伴枪口前面"。
+func _start_peek() -> void:
+    var t := _tgt()
+    if t == null or not is_instance_valid(t):
+        return
+    var to := t.global_position - global_position
+    to.y = 0.0
+    if to.length_squared() < 0.04:
+        return
+    var side := Vector3(-to.z, 0.0, to.x).normalized()
+    var gl := _gap(side)
+    var gr := _gap(-side)
+    peeks += 1
+    # 两侧都塞不下半步（沙发两端都顶着墙、货架夹在柱子中间）就**原地探头**：
+    # 不横移，只解除哑火。没有这一条的话他会朝一堵墙要一条路径，
+    # 撞上去之后由 V2.9 的自救层接管 —— 玩家看到的就变成"对着墙挣扎的人"。
+    if maxf(gl, gr) < 0.45:
+        _peek_side = 0.0
+        _tack = Tack.PEEK
+        _peek_timer = PEEK_OUT + 0.30
+        return
+    var sgn := -1.0 if gl > gr else 1.0
+    _peek_side = sgn
+    _tack = Tack.PEEK
+    _peek_timer = PEEK_OUT + 0.30       # 走出去那 0.3m 的时间也算在窗口里
+    _nav_to(global_position + side * sgn * PEEK_STEP)
+
+
+func _leave_cover() -> void:
+    _cover_cp = null
+    _cover_h = 0.0
+    _cover_hold = 0.0
+    _peek_timer = 0.0
+    _tack = Tack.OPEN
+
+
+## 转移时的速度倍率：探头要慢（读得出"探"而不是"冲"），其余按原速。
+func _tack_speed() -> float:
+    if _tack == Tack.PEEK:
+        return PEEK_SPEED_K
+    return 1.0
+
+
+# ---- 协同（≥2 档）：角色轮换 / 交替掩护 / 火力轴分离 ----
+
+## 同小队正在交战的同伴，按**接敌先后**排序。
+## 排序键换成 `_combat_at` 是这一片的全部要点：V1.3 那套按 instance_id 奇偶分岗，
+## 让同一个人每局都包抄、另一个人每局都压制 —— 那只是分工，不是配合；
+## 按接敌时刻排则天然轮换，而且死一个就自动补位。
+func _squad_combat_ranking() -> Array:
+    var mates: Array = []
+    for m in get_tree().get_nodes_in_group("enemies"):
+        var o := m as Enemy
+        if o == null or o.state != State.COMBAT or o.squad_id != squad_id:
+            continue
+        mates.append(o)
+    mates.sort_custom(func(a: Enemy, b: Enemy) -> bool:
+        return a._combat_at < b._combat_at)
+    return mates
+
+
+## 该我干什么（纯函数，回归直接喂 (idx,total) 问真值表）。
+## 1 人 → 没人可掩护，就地对射；2 人 → 先接敌的压制、后来者包抄；
+## ≥3 人 → 一个包抄、一个转移找掩体、其余压制。
+static func squad_role_of(idx: int, total: int) -> int:
+    if idx < 0 or total <= 1:
+        return Role.SUPPRESS
+    if total == 2:
+        return Role.SUPPRESS if idx == 0 else Role.FLANK
+    if idx == 1:
+        return Role.FLANK
+    if idx == 2:
+        return Role.MOVE
+    return Role.SUPPRESS
+
+
+## 从目标看过去的水平方位角（纯函数）
+static func azimuth(from: Vector3, at: Vector3) -> float:
+    var v := at - from
+    return atan2(v.x, v.z)
+
+
+## 这个候选点是否与某个同伴挤在同一条火力轴上（夹角小于 min_deg 就算挤）。
+## 两个人站同一轴线 = 玩家探一次头同时看见两个、一发子弹可能穿两个；分开才有交叉火力，
+## 这也是"配合"这件事在画面上唯一读得出来的方式。
+static func axis_conflict(cand: Vector3, peers: Array, tgt: Vector3, min_deg: float) -> bool:
+    var a := azimuth(tgt, cand)
+    for pv in peers:
+        var p2 := pv as Vector3
+        var diff := absf(rad_to_deg(a - azimuth(tgt, p2)))
+        if diff > 180.0:
+            diff = 360.0 - diff
+        if diff < min_deg:
+            return true
+    return false
+
+
+## 候选点吸附到导航网格。老写法是 `tgt + side * randf_range(5,7)`，完全不验落点：
+## 那个点可能在墙里、楼下、院子里，于是包抄的人"转身就走"却走进沙发里磨到本局结束
+## （V2.9 自救那批现场里就有他的份）。`map_get_closest_point` 不认楼层，
+## 所以还要自己再比一次 y —— 同层判据在这个项目里已经第三次被迫补上了。
+func _nav_snap(p: Vector3) -> Vector3:
+    var nm := get_world_3d().navigation_map
+    var q: Vector3 = NavigationServer3D.map_get_closest_point(nm, p)
+    if q.distance_to(p) > 1.5 or absf(q.y - p.y) > Cover.COVER_FLOOR:
+        return Vector3.INF
+    return q
+
+
+## 同小队同伴现在各站在哪儿（火力轴判据的输入）
+func _squad_positions() -> Array:
+    var out: Array = []
+    for m in _squad_combat_ranking():
+        var o := m as Enemy
+        if o != self:
+            out.append(o.global_position)
+    return out
+
+
+## 有没有同伴正替我打着（只有我在挪动的时候才需要他掩护）
+func _peer_suppressing() -> bool:
+    for m in _squad_combat_ranking():
+        var o := m as Enemy
+        if o == self:
+            continue
+        if int(o.get("_role")) != int(Role.MOVE) and bool(o.get("_has_los")):
+            return true
+    return false
+
+
+## 角色换岗。节拍沿用 `_reposition_cd` 那一拍，另挂 SQUAD_ROLE_TTL 的时限：
+## 到点就重排 —— 不给时限的话，角色又会像奇偶制那样钉在同一个人身上。
+func _refresh_role(now: float) -> void:
+    if _role_until > now:
+        return
+    var mates := _squad_combat_ranking()
+    _role = squad_role_of(mates.find(self), mates.size())
+    _role_until = now + SQUAD_ROLE_TTL
+
+
+## 包抄落点：目标侧向 6m 起，依次退让 4.5 / 8m，左右两个方向各试一遍；
+## 每个候选先过导航吸附、再过火力轴分离。全都不行返回 INF → 调用方老实回去找掩体，
+## 不许"朝一个不存在的点走位"。
+func _flank_point(t: Node3D) -> Vector3:
+    var to := t.global_position - global_position
+    to.y = 0.0
+    if to.length_squared() < 0.04:
+        return Vector3.INF
+    var side := Vector3(-to.z, 0.0, to.x).normalized()
+    var peers := _squad_positions()
+    for sgn in [1.0, -1.0]:
+        for d in [6.0, 4.5, 8.0]:
+            var cand: Vector3 = t.global_position + side * float(sgn) * float(d)
+            if axis_conflict(cand, peers, t.global_position, 20.0):
+                continue
+            var snapped := _nav_snap(cand)
+            if snapped != Vector3.INF:
+                return snapped
+    return Vector3.INF
+
+
+## 交替掩护：我在挪、而同队有人在替我打 → 我不还手。
+## 老代码里开火与移动互不知情（`_tick_firing` 只看视线与冷却），
+## "一半压制一半包抄"因此只是两个人各自站着对射、第三个人在旁边慢慢走位，读不出配合。
+func _covered_by_mate() -> bool:
+    if not _tactics_squad():
+        return false
+    if _role == Role.SUPPRESS:
+        return false
+    if _tack != Tack.TO_COVER and _tack != Tack.FLANKING:
+        return false
+    return _peer_suppressing()
+
+
+# ============================================================
+#  开火（对目标：玩家或队友）
+# ============================================================
+
+func _fire_one_shot() -> void:
+    var cfg: Dictionary = _cfg
+    var t := _tgt()
+    var muzzle := _muzzle.global_position
+    var eye := _tgt_eye()
+    var aim := (eye - muzzle)
+    var dist := aim.length()
+    aim = aim.normalized()
+
+    # 后坐力：交给关节树，双臂后顶 + 上身后仰，随后自己衰减。
+    # 冲锋兵一梭子多发会连续顶几次，看着像连发后坐。
+    if _rig != null:
+        _rig.recoil = 1.0
+
+    # 散布：类型基础 + 距离 + 目标移动 + 蹲姿
+    var spread_deg: float = cfg["spread_base"]
+    if kind != Kind.MARKSMAN:
+        spread_deg = clampf(spread_deg + dist * 0.34, 2.0, 12.0)
+    var cb := t as CharacterBody3D
+    var p_speed: float = cb.velocity.length() if cb != null else 0.0
+    spread_deg += clampf(p_speed * 0.55, 0.0, 3.5)
+    if t is Player and (t as Player).is_crouched():
+        spread_deg += 1.6
+    spread_deg *= 1.0 + _suppression * 1.2   # 被压制 → 手抖
+
+    var dmg_lo: float = cfg["dmg"][0]
+    var dmg_hi: float = cfg["dmg"][1]
+    var shots: int = cfg["shots"]
+    for i in shots:
+        var dir := _cone_dir(aim, spread_deg)
+        var hit := _ray(muzzle, dir, 50.0, 1 | 2 | 4)
+        var end_pos := muzzle + dir * 50.0
+        if not hit.is_empty():
+            end_pos = hit.position
+            if hit.collider == t:
+                var dmg := randf_range(dmg_lo, dmg_hi)
+                if shots > 1:
+                    dmg *= clampf(1.0 - dist / 16.0, 0.35, 1.0)   # 霰弹距离衰减
+                if t is Player:
+                    (t as Player).damage(dmg, muzzle)
+                    if randf() < 0.2:
+                        AudioManager.play_3d("voice_confirmed", global_position, -8.0, randf_range(0.95, 1.05), 22.0)
+                else:
+                    t.call("damage", dmg, muzzle)
+            else:
+                Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
+        # 擦身弹道：呼啸声（落点贴近目标就响）
+        if end_pos.distance_to(eye) < 2.8 or (hit.is_empty() and randf() < 0.5):
+            if t is Player:
+                AudioManager.play_2d("whiz", -8.0, randf_range(0.9, 1.15))
+
+    var snd := "enemy_shot" if kind != Kind.MARKSMAN else "sniper_shot"
+    AudioManager.play_3d(snd, muzzle, -6.0, randf_range(0.94, 1.06) * cfg["voice_pitch"], 55.0)
+    Effects.tracer(muzzle, muzzle + (eye - muzzle).normalized() * 40.0)
+    Effects.muzzle_flash(muzzle)
+
+
+func _cone_dir(base: Vector3, deg: float) -> Vector3:
+    var rad := deg_to_rad(randf_range(0.0, deg))
+    var ang := randf() * TAU
+    var up := Vector3.UP if absf(base.y) < 0.9 else Vector3.RIGHT
+    var right := base.cross(up).normalized()
+    var true_up := right.cross(base).normalized()
+    var t := tan(rad)
+    return (base + right * cos(ang) * t + true_up * sin(ang) * t).normalized()
+
+
+# ============================================================
+#  士气
+# ============================================================
+
+## 交战中每帧结算：被枪口指着、被弹雨压着，勇气一点点掉；
+## 松一口气能缓回来，但挂了彩的人再也回不到当初的胆量。
+func _update_morale(delta: float) -> void:
+    var cap := 100.0
+    if hp < _hp_max * 0.5:
+        cap = 55.0
+    if hp < _hp_max * 0.25:
+        cap = 20.0        # 半条命都没了：撑不住几秒就会举手
+    if _player_aiming_me():
+        morale -= 12.0 * delta
+    else:
+        morale += 3.0 * delta
+    morale -= _suppression * 8.0 * delta
+    morale = clampf(morale, 0.0, cap)
+
+
+## 玩家的准心线是不是正落在我身上：从他的眼睛打一条射线，第一个撞到的就是我
+func _player_aiming_me() -> bool:
+    if _player == null or not is_instance_valid(_player) or _player.is_dead:
+        return false
+    var hit := _ray(_player.eye_position(), _player.eye_forward(), 22.0, 1 | 4 | 8 | 64)
+    return hit.get("collider") == self
+
+
+# ============================================================
+#  投降
+# ============================================================
+
+## 「非致命部位可能倒地/投降，而不是永远死战」里被漏掉的那一半：以前四肢打空血照样走 _die()。
+## 现在血条见底这一枪如果落在四肢，他不死，只留 LIMB_MERCY_HP 一丝血跪地举手 —— 铐走他算逮捕，
+## 想打死他得改打头或躯干。规则做成绝对的一句话（打腿永远打不死人），玩家能学、也能被断言两头钉住。
+const LIMB_MERCY_HP := 1.0
+
+
+static func is_less_lethal_hit(part: String, is_head: bool) -> bool:
+    return not is_head and part.begins_with("limb")
+
+
+## 低致命弹（IR-40）的落点：**不扣血、不判死，直接跪地举手**。
+## 复用现成的 `State.SURRENDER` 而不是新造一个"倒地"状态——与 V4.4「四肢这一枪不带走人」同构：
+## 上铐、HUD 播报、`arrests`／处决记账一处都不用改，多一档状态只会多一处漏判的系统。
+## `force` 只决定"顿得多狠"（中弹动作），带不走命；爆头也一样迫降——
+## 「逮捕枪里藏着一颗处决键」会让玩家误杀还找不到原因，这条边界是制作人拍的。
+func submit(from_pos: Vector3, attacker: Node3D = null, force: float = 20.0, part: String = "") -> void:
+    if state == State.DEAD or out_of_fight():
+        return                      # 已经举手／戴铐的人不被重复"迫降"，否则举手播报会被刷
+    var p := part
+    if p == "":
+        p = "torso"
+    _suppression = 1.0
+    _stun_timer = maxf(_stun_timer, 0.22)
+    if attacker != null and is_instance_valid(attacker) and not attacker.is_dead:
+        target = attacker
+    _flinch = maxf(_flinch, flinch_rad(p, force))
+    _flinch_side = flinch_roll(global_transform.basis.x, from_pos - global_position)
+    _last_seen_pos = from_pos
+    _surrender()
+
+
+func _surrender() -> void:
+    state = State.SURRENDER
+    surrendered = true
+    # 举手的人换到 SURRENDER_LAYER：玩家的"上铐射线"和枪托近战照样找他（他仍可被打、可被处决），
+    # 但没有任何移动 mask 包含这一层 —— 跪在门口的人不该把整条通路堵死（制作人的第 1 条）。
+    collision_layer = SURRENDER_LAYER
+    collision_mask = 0
+    velocity = Vector3.ZERO
+    _nav_active = false
+
+    # 投降时**不收枪**：枪挂在右手上，双手举起来时那把枪跟着手一起举高，
+    # 看着就是「举着枪投降」，比胸口凭空挂一把枪自然得多。枪在上铐时才被收走。
+    # 注意这一枪打死举手的敌人时 _die() 照样会把枪交给物理掉在地上。
+
+    # 双手高举 + 双膝跪地。
+    _rig.set_pose_named("kneel")
+
+    # 头顶白旗（反水时要摘掉，故命名）。挂在头关节上，跪着的时候旗也跟着低下来。
+    var head := _rig.joint("Head")
+    var flag := MeshInstance3D.new()
+    var b := BoxMesh.new()
+    b.size = Vector3(0.22, 0.14, 0.01)
+    flag.mesh = b
+    flag.name = "WhiteFlag"
+    flag.material_override = Effects.mat(Color(0.92, 0.92, 0.92))
+    head.add_child(flag)
+    flag.position = Vector3(0, 0.46, 0)
+    var pole := MeshInstance3D.new()
+    var pb := BoxMesh.new()
+    pb.size = Vector3(0.02, 0.3, 0.02)
+    pole.mesh = pb
+    pole.name = "FlagPole"
+    pole.material_override = Effects.mat(Color(0.8, 0.75, 0.65))
+    head.add_child(pole)
+    pole.position = Vector3(0.11, 0.36, 0)
+
+    AudioManager.play_3d("surrender", global_position, -2.0)
+    EventBus.enemy_surrendered.emit(self)
+
+
+## 举手不等于安全：玩家背对且靠近时，按秒掷骰决定反水重新交战
+func _tick_surrender(delta: float) -> void:
+    _rebel_cd -= delta
+    if _rebel_cd > 0.0:
+        return
+    _rebel_cd = 1.0
+    if _player == null or not is_instance_valid(_player) or _player.is_dead:
+        return
+    var to_me := global_position - _player.global_position
+    var dist := to_me.length()
+    if dist > REBEL_RADIUS or dist < 0.4:
+        return
+    # 玩家视线没落在我身上 = 背对我
+    if _player.eye_forward().dot(to_me / dist) > -0.15:
+        return
+    if randf() < REBEL_CHANCE:
+        _rebel()
+
+
+func _rebel() -> void:
+    surrendered = false
+    collision_mask = 1 | 2 | 4 | 8
+    # 举手时他被挪到 SURRENDER_LAYER(64) 让开通路，反水就必须把 8 层穿回去：
+    # 只恢复 mask 的话他留在 64 层，所有人照穿、队友与子弹的射线(mask 1|4|8)打不到他、
+    # Door.doorway_occupied() 也看不见他 —— 一个"存在但没人能碰"的幽灵。
+    # （2026-10-07 代码审查清单 #1）
+    collision_layer = 8
+    _rig.set_pose_named("relaxed")
+    _remove_flag()
+    # 只有「还没被上铐」才谈得上把枪拿回手上。反水只在 State.SURRENDER 下触发，
+    # 而 arrest() 会立刻切到 ARRESTED，所以这里 _gun_world 一定是空的。
+    # 顺序依赖写在明面上：将来若给 ARRESTED 也开反水路径，下面这两行会造出第二把枪。
+    if _gun != null and state != State.ARRESTED:
+        _gun.visible = true
+    if _gun_world != null and is_instance_valid(_gun_world):
+        _gun_world.queue_free()
+        _gun_world = null
+    AudioManager.play_3d("voice_contact", global_position, -5.0, randf_range(0.95, 1.05), 26.0)
+    # 敢捡枪反击就是把胆量重新攒起来：不然下一帧士气又把他推回举手
+    morale = _morale_floor + 45.0
+    _enter_combat(false)
+
+
+# ============================================================
+#  逮捕
+# ============================================================
+
+## 白旗和旗杆现在挂在头关节上（跪着的时候旗要跟着低下来），
+## 所以两处「撤旗」都走这一个函数，别再各自去 _visual 底下找。
+func _remove_flag() -> void:
+    var head := _rig.joint("Head")
+    if head == null:
+        return
+    for n in [head.get_node_or_null("WhiteFlag"), head.get_node_or_null("FlagPole")]:
+        if n != null:
+            n.queue_free()
+
+## 玩家按住交互键把人铐上：撤白旗、手绕到背后，之后不再感知也不再反水。
+## 判定体积故意留着 —— 上铐的人仍能被一枪打死，打死他算「处决」，评分要付代价。
+func arrest() -> void:
+    if state != State.SURRENDER:
+        return
+    state = State.ARRESTED
+    velocity = Vector3.ZERO
+    _nav_active = false
+    _stun_timer = 0.0
+
+    _remove_flag()
+
+    # 收枪：投降时他还举着枪（跟着手一起举高），到这一步才被收走并交给物理。
+    # 交给物理而不是直接藏掉，是为了「缴获的枪在地上」这件事看得见。
+    if _gun != null and _gun.visible:
+        _gun_world = Effects.drop_prop(_gun)
+        _gun.visible = false
+
+    # 双手背后 + 双膝跪地。
+    _rig.set_pose_named("cuffed")
+
+    var cuffs := MeshInstance3D.new()
+    var cm := BoxMesh.new()
+    cm.size = Vector3(0.30, 0.07, 0.09)
+    cuffs.mesh = cm
+    cuffs.name = "Cuffs"
+    cuffs.material_override = Effects.mat(Color(0.35, 0.32, 0.28))
+    _rig.joint("Hips").add_child(cuffs)
+    # 挂在**身后**的腰窝（与人质束带共用 HumanoidRig.BIND_LOCAL）—— 手就并在那儿。
+    # 原来这行是身前 -0.20，于是手铐浮在小腹上、被铐的人看着像摊手要人抱。
+    cuffs.position = HumanoidRig.BIND_LOCAL
+
+    AudioManager.play_3d("reload_click", global_position, -4.0, randf_range(0.9, 1.1))
+    SoundBus.ping(global_position, SoundBus.ARREST, 1.0, self)
+    EventBus.enemy_arrested.emit(self)
+
+
+# ============================================================
+#  受击 / 死亡
+# ============================================================
+
+## 「敌人中弹动作」——第五阶段那条以前只有投降的一半：挨枪只改硬直与压制，身体姿态一动不动。
+## 刻意不用 randf()：布点／巡逻路线／物证台面共用同一条随机流，挨一发枪多抽一次会把整局布点重洗。
+## 幅度只由「部位 + 伤害」决定，侧倾方向只由「射手在他哪一侧」决定 —— 两头都是纯函数，能被断言直接问。
+const FLINCH_LIMB := 0.12     # 弧度：躯干/头/四肢被打中各顿多少
+const FLINCH_TORSO := 0.20
+const FLINCH_HEAD := 0.28
+const FLINCH_DMG_K := 0.0035  # 每点伤害再叠一点（散弹那一发比手枪那一发明显更"吃得住"）
+const FLINCH_MAX := 0.42      # 上限：没有哪一枪能把他顿到趴下
+const FLINCH_RECOVER := 2.4   # 每秒自己回正多少弧度
+const FLINCH_ROLL_K := 0.55   # 侧倾 = 后仰 × 这个系数 × ±1（朝射手那一侧）
+const FLINCH_FULL := 0.42     # 达到这个后仰量就算「满格」硬直（= FLINCH_MAX）
+
+var _flinch := 0.0            # 当前后仰量，每帧回正
+var _flinch_side := 0.0       # -1 / 0 / +1：射手在他左舷还是右舷
+
+
+static func flinch_rad(part: String, amount: float) -> float:
+    var base := FLINCH_LIMB
+    if part == "head":
+        base = FLINCH_HEAD
+    elif part == "torso":
+        base = FLINCH_TORSO
+    return clampf(base + amount * FLINCH_DMG_K, 0.0, FLINCH_MAX)
+
+
+## 只取水平分量定符号：三楼打一楼的人不该把他顿成侧翻（高低差不该进这条）
+static func flinch_roll(right_dir: Vector3, to_shooter: Vector3) -> float:
+    var r := Vector3(right_dir.x, 0.0, right_dir.z)
+    var t := Vector3(to_shooter.x, 0.0, to_shooter.z)
+    if r.length() < 0.01 or t.length() < 0.01:
+        return 0.0
+    return signf(r.normalized().dot(t.normalized()))
+
+
+func _apply_flinch(delta: float) -> void:
+    if _flinch > 0.0:
+        _flinch = maxf(0.0, _flinch - delta * FLINCH_RECOVER)
+    if _rig == null:
+        return
+    # 以前是直接转 _visual，现在交给关节树：受击变成上身后仰 + 朝射手那一侧歪，
+    # 而不是整个模型（含腿）一起转 —— 转整个身体看起来像被推了一跤，不像中弹。
+    _rig.flinch = clampf(_flinch / FLINCH_FULL, 0.0, 1.0)
+    _rig.flinch_roll = _flinch_side
+
+
+## 打中四肢：伤害低，但人会站不住／不想打了 —— 这是"逮捕"而非"屠杀"的入口
+const LIMB_BREAK_CHANCE := 0.24
+
+func take_damage(amount: float, is_head: bool, from_pos: Vector3, attacker: Node3D = null, part: String = "") -> void:
+    if state == State.DEAD:
+        return
+    if out_of_fight():
+        _suppression = 1.0
+    hp -= amount
+    last_hit_head = is_head
+    _suppression = clampf(_suppression + 0.45, 0.0, 1.0)
+    _stun_timer = maxf(_stun_timer, 0.22)   # 中弹硬直
+    # 队友打的 → 立刻还击队友；玩家打的 → 保持原目标
+    if attacker != null and is_instance_valid(attacker) and not attacker.is_dead:
+        target = attacker
+
+    if hp <= 0.0:
+        # 四肢这一枪带不走人：血见底也只是留一丝跪地举手 —— 他从「可击毙」变成「可逮捕」
+        if is_less_lethal_hit(part, is_head):
+            hp = LIMB_MERCY_HP
+            if not out_of_fight():
+                _surrender()
+            return
+        _die(is_head)
+        return
+
+    # 腿／胳膊中弹：伤不致命，但人会站不住直接举手
+    if part.begins_with("limb") and not out_of_fight() and randf() < LIMB_BREAK_CHANCE:
+        _surrender()
+        return
+
+    # 中弹动作：往后（并朝射手那一侧）一顿，然后自己回正。举手/上铐的人身体归投降动作管，不再叠
+    if not out_of_fight():
+        _flinch = maxf(_flinch, flinch_rad(part, amount))
+        _flinch_side = flinch_roll(global_transform.basis.x, from_pos - global_position)
+
+    # 被打醒：知道开枪方向
+    if state in [State.PATROL, State.SUSPICIOUS, State.SEARCH]:
+        _enter_combat(false)
+    _last_seen_pos = from_pos
+    _last_seen_valid = true
+    _reposition_cd = 0.0
+
+
+## 外部压制入口：子弹掠过耳边 / 爆炸震撼
+func add_suppression(amount: float, from_pos: Vector3) -> void:
+    if state == State.DEAD or out_of_fight():
+        return
+    _suppression = clampf(_suppression + amount, 0.0, 1.0)
+    if _suppression >= 0.4 and state in [State.PATROL, State.SUSPICIOUS, State.SEARCH]:
+        _last_seen_pos = from_pos
+        _last_seen_valid = true
+        _enter_combat(false)
+
+
+## 近战硬直（枪托/踢击）
+func apply_stun(t: float) -> void:
+    if state == State.DEAD:
+        return
+    _stun_timer = maxf(_stun_timer, t)
+
+
+func _die(is_head: bool) -> void:
+    state = State.DEAD
+    collision_layer = 0
+    collision_mask = 0
+    Hitboxes.set_active(self, false)
+    velocity = Vector3.ZERO
+    _nav_active = false
+    # 尸体退出避让：躺平的人只剩一个 0.34 的圆在地板上，留着活人就会绕着一具尸体走位。
+    _nav.avoidance_enabled = false
+
+    # 手里的枪要掉在地上（制作人的第 6 条）：枪挂在 _visual 下面，以前只把身体按倒，
+    # 于是它停在离地约 0.4m 的持枪姿态上 —— 看着像尸体旁边悬着一把枪。
+    # 注意要在倒地补间开始**之前**取变换，否则复制出来的是已经躺平的姿势。
+    if _gun != null and _gun.visible:
+        Effects.drop_prop(_gun)
+        _gun.visible = false
+
+    # 倒地。先摆姿势再转根节点：手足收拢，转躺平时才不会像一根棍子砸下去。
+    _rig.set_pose_named("downed")
+    var dir_sign := 1.0 if randf() > 0.5 else -1.0
+    var tw := create_tween()
+    tw.set_parallel(true)
+    tw.tween_property(_visual, "rotation:x", deg_to_rad(-90) * dir_sign, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+    # 躺平后身体是绕脚底这个原点转的，横截面正好压在楼板中间：抬半个身位让它躺在板面上。
+    # 原来这里是 -0.72（往下压），一层楼板才 0.2 厚 —— 一楼的尸体会从地下室天花板里露出来。
+    tw.tween_property(_visual, "position:y", 0.12, 0.35)
+
+    # 血渍
+    var root := Effects.root()
+    var blood := MeshInstance3D.new()
+    var c := CylinderMesh.new()
+    c.top_radius = 0.0
+    c.bottom_radius = randf_range(0.45, 0.7)
+    c.height = 0.02
+    blood.mesh = c
+    blood.material_override = Effects.mat(Color(0.25, 0.02, 0.02))
+    root.add_child(blood)
+    blood.global_position = Vector3(global_position.x, global_position.y + 0.011, global_position.z)
+
+    if is_head:
+        AudioManager.play_2d("kill_confirm", -6.0)
+    else:
+        AudioManager.play_2d("kill_confirm", -10.0, 0.8)
+    EventBus.enemy_died.emit(self)
+
+
+# ============================================================
+#  移动（寻路 + 遇门开门）
+# ============================================================
+
+func _nav_to(pos: Vector3) -> void:
+    _nav.target_position = pos
+    _nav_active = true
+
+
+## 避让回调：引擎算完一帧的 RVO 就把「避开同伴的安全速度」送过来。
+func _on_avoidance_velocity(v: Vector3) -> void:
+    _avoid_vel = v
+    _avoid_fresh = true
+
+
+## 顶住之后往哪一侧让。优先听避让系统的：它回的那条安全速度哪怕弱到不能直接采用，
+## 横向分量指的方向通常就是唯一还走得通的缝。它什么都没说（没路径时恒回零向量）
+## 才退回各自随机定的一侧 —— 否则一对里两人各掷一次硬币，一半概率往同一侧挤。
+func _yield_side(dir: Vector3) -> float:
+    var lateral := _avoid_vel - dir * _avoid_vel.dot(dir)
+    if lateral.length() < 0.05:
+        return _avoid_side
+    return 1.0 if lateral.dot(dir.cross(Vector3.UP)) > 0.0 else -1.0
+
+
+## 站着不动的那些帧也得把物理走完：清掉「想去」、把速度收干、重力照常积分。
+## nav.velocity 是引擎不会替我们清的字段，留着上一帧的方向会让站着开枪的人
+## 在观察账里被读成「想走却走不动」（实测那次 2.13s「前面没东西」就是这么来的）；
+## 而不调 move_and_slide 的话连重力都不积分 —— 站定的人会悬着不掉。
+func _hold(delta: float) -> void:
+    _nav.velocity = Vector3.ZERO
+    velocity.x = move_toward(velocity.x, 0.0, delta * 20.0)
+    velocity.z = move_toward(velocity.z, 0.0, delta * 20.0)
+    velocity.y -= GRAVITY * delta
+    move_and_slide()
+
+
+func _move(speed: float, delta: float) -> void:
+    if not _nav_active:
+        _hold(delta)
+        return
+
+    if _nav.is_navigation_finished():
+        _nav_active = false
+        _hold(delta)
+        return
+    var next := _nav.get_next_path_position()
+    var dir := next - global_position
+    dir.y = 0.0
+    if dir.length() < 0.05:
+        _hold(delta)
+        return
+    dir = dir.normalized()
+
+    # 想走的方向交给引擎的避让系统，它换回一条「不会撞到同伴」的安全速度。
+    # 上一帧被顶到走不动（move_and_slide 会把撞死的分量清零）就累计时间，
+    # 攒够 AVOID_STALL 便侧身让开半边：该先过去的先过去，另一个跟在后面，
+    # 而不是两个人在门框里互相推。
+    var want := dir * speed
+    _nav.velocity = want
+    if _avoid_fresh and _avoid_vel.length() >= AVOID_KEEP_MIN * speed:
+        want = Vector3(_avoid_vel.x, 0.0, _avoid_vel.z)
+    _avoid_fresh = false
+    if speed > 0.3:
+        # 上一帧被顶到走不动就攒时间，攒够（时机按避让优先级错开，让优先级低的那个先让）
+        # 就侧身让开半边 —— 但让路得持续一段，不是顶住时抖一下：实测一帧的侧身立刻被
+        # 下一帧的顶人抵消，两个人能这样耗六七秒。走通了就自己收，免得一直侧着飘。
+        var free_flow := Vector3(velocity.x, 0.0, velocity.z).length() > 0.7 * speed
+        if _avoid_give > 0.0 and free_flow:
+            _avoid_give = 0.0
+        if _avoid_give > 0.0:
+            _avoid_give -= delta
+            _avoid_stall = 0.0
+            want = (dir * 0.25 + dir.cross(Vector3.UP) * _avoid_side_now).normalized() * speed
+        elif free_flow:
+            _avoid_stall = 0.0
+        else:
+            _avoid_stall += delta
+            if _avoid_stall > AVOID_STALL * _nav.avoidance_priority:
+                _avoid_side_now = _yield_side(dir)
+                _avoid_give = AVOID_GIVE
+                _avoid_stall = 0.0
+                want = (dir * 0.25 + dir.cross(Vector3.UP) * _avoid_side_now).normalized() * speed
+
+    # 自救：让过一轮路还是走不动，挡在前面的就不是同伴 —— 沙发/箱子只到胸口射线以下，
+    # NavMesh 又常在墙角贴着边。实测探一个真空位挪过去；探位也挪不动就放弃这条路径，
+    # 让状态机重给目标。不放弃的话会有人顶着沙发磨到本局结束（回归里 2.40s 那次就是它）。
+    var flowing := speed > 0.3 and Vector3(velocity.x, 0.0, velocity.z).length() > 0.7 * speed
+    _stuck_total = 0.0 if (flowing or speed <= 0.3) else _stuck_total + delta
+    if _unstuck > 0.0:
+        _unstuck -= delta
+        if not flowing:
+            want = _unstuck_dir * speed
+    elif _stuck_total > UNSTUCK_T:
+        _unstuck = UNSTUCK_GIVE
+        _unstuck_dir = _clear_side(dir)
+        unstuck_runs += 1
+        want = _unstuck_dir * speed
+    if _stuck_total > UNSTUCK_GIVEUP:
+        _unstuck = 0.0
+        _stuck_total = 0.0
+        _nav_active = false
+        nav_giveups += 1
+
+    velocity.x = want.x
+    velocity.z = want.z
+    velocity.y -= GRAVITY * delta
+
+    # 面向移动方向（交战时面向玩家在瞄准逻辑处理）
+    var target_yaw := atan2(want.x, want.z) + PI
+    rotation.y = lerp_angle(rotation.y, target_yaw, delta * 8.0)
+
+    var was_on_wall := move_and_slide()
+
+    # 卡门检测 → 开门
+    if is_on_wall():
+        _stuck_time += delta
+        _door_check_cd -= delta
+        if _stuck_time > 0.35 and _door_check_cd <= 0.0:
+            _door_check_cd = 0.8
+            _try_open_door_ahead(want)
+            _stuck_time = 0.0
+    else:
+        _stuck_time = 0.0
+    _tick_door_in_hand()
+
+
+## 自救往哪挪：左右和身后各探一遍，挑空位最大的那个方向斜着走。
+## 只看胸口高度会漏掉沙发/集装箱这类矮掩体 —— 那正是把 AI 顶住的东西，所以胯部也打一条。
+func _clear_side(dir: Vector3) -> Vector3:
+    var lateral := dir.cross(Vector3.UP)
+    var best := -dir
+    var best_score := _gap(-dir)
+    for s in [1.0, -1.0]:
+        var cand: Vector3 = (dir * 0.45 + lateral * s).normalized()
+        # 斜着往前挪比倒退更值钱：两边同样空时选前者，否则一卡住就全在原地后退
+        var score := _gap(cand) + 0.2
+        if score > best_score:
+            best_score = score
+            best = cand
+    return best
+
+
+func _gap(side: Vector3) -> float:
+    var low := _clear_at(global_position + Vector3(0, 0.35, 0), side)
+    var high := _clear_at(global_position + Vector3(0, 1.0, 0), side)
+    return minf(low, high)
+
+
+func _clear_at(from: Vector3, side: Vector3) -> float:
+    var q := PhysicsRayQueryParameters3D.create(from, from + side * UNSTUCK_PROBE, 1 | 2 | 4 | 8)
+    q.exclude = [get_rid()]
+    var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
+    return UNSTUCK_PROBE if hit.is_empty() else from.distance_to(hit.position)
+
+
+## 找门要按「想去的方向」打射线，不能按「面向」：ALERT/COMBAT 里身体是朝着玩家转的
+## （要举枪指人），脚却往门口踩 —— 按面向找门就永远瞄偏，人一直顶在关着的门板上磨。
+## 归因账实测「顶在门板上」最长连续 0.85~1.05s，现场都是身体贴门、想去方向与面向差得远。
+func _try_open_door_ahead(dir: Vector3) -> void:
+    var fwd := Vector3(dir.x, 0.0, dir.z)
+    if fwd.length_squared() < 0.01:
+        fwd = -global_transform.basis.z
+    fwd = fwd.normalized()
+    var hit := _ray(global_position + Vector3.UP * 1.0, fwd, 1.5, 4)
+    if not hit.is_empty():
+        var c: Object = hit.collider
+        if c != null and c.has_meta("door"):
+            var d: Door = c.get_meta("door")
+            # NavMesh 把门口当地面，所以 AI 撞上挡路的门就自己处理掉 ——
+            # 开、关、还是踹（锁着的）由门自己按当前开度决定，见 Door.ai_clear_way。
+            # 以前这里只认 is_closed()，玩家留的那条缝就把人钉死了。
+            match d.ai_clear_way(global_position):
+                &"open", &"kick":
+                    _door_in_hand = d
+                    _hand_side = d.side_of(global_position)
+                _:
+                    pass
+
+
+## 穿过门口之后把门带上：他不再暴露在你的视线里，你也更难判断他刚才进了哪间房。
+## 只在「符号翻到另一侧」那一下动作，所以不会一路走一路关门。
+func _tick_door_in_hand() -> void:
+    if _door_in_hand == null:
+        return
+    if not is_instance_valid(_door_in_hand):
+        _door_in_hand = null
+        return
+    if _hand_side != 0 and _door_in_hand.is_open and _door_in_hand.side_of(global_position) == -_hand_side:
+        _door_in_hand.ai_close()
+        _door_in_hand = null
+        _hand_side = 0
+
+
+# ============================================================
+#  视觉小动作
+# ============================================================
+
+func _update_gun_aim(delta: float) -> void:
+    if state == State.ALERT:
+        # 戒备：枪抬起但没有锁定目标，朝向搜索方向
+        _aim_pitch = rad_to_deg(-0.18)
+        _set_gun_pitch(deg_to_rad(-0.18), delta * 6.0)
+        return
+    if state == State.COMBAT:
+        var t := _tgt()
+        if t != null and is_instance_valid(t) and not t.is_dead:
+            var to_p := _tgt_eye() - _muzzle.global_position
+            var target_yaw := atan2(to_p.x, to_p.z) + PI
+            rotation.y = lerp_angle(rotation.y, target_yaw, delta * 10.0)
+            # 枪口俯仰
+            var flat := Vector3(to_p.x, 0, to_p.z)
+            var pitch := atan2(-to_p.y, flat.length())
+            if _suppression > 0.55:
+                pitch += deg_to_rad(28.0)   # 被压制：压枪缩头
+            _aim_pitch = rad_to_deg(pitch)
+            _set_gun_pitch(pitch, delta * 10.0)
+            return
+    _aim_pitch = 0.0
+    _set_gun_pitch(0.0, delta * 6.0)
+
+
+## 枪挂在右手上，整条手链都会被姿势和瞄准叠加带着旋转。
+##
+## 这里**不能**用「把各关节的 rotation.x 加起来」来减掉已累积的俯仰 —— 那个近似只在
+## 链条里每一节都只有 X 旋转时成立。枪挂 Chest 时躯干确实满足；挂到手上之后链条里
+## 多了肩关节的 Z 外展（±35°），Euler 分量相加和真实合成旋转就��不上，
+## 实测请求 -10° 结果枪口仰角变成 -89°（枪直接指向脚下）。
+##
+## 所以改成伺服：直接量枪口**实际**的世界仰角，按差值补。再叠加一个 k 做缓动。
+func _set_gun_pitch(world_pitch: float, k: float) -> void:
+    if _gun == null:
+        return
+    var fwd := -_gun.global_transform.basis.z
+    var now := asin(clampf(fwd.y, -1.0, 1.0))
+    _gun_pitch += (world_pitch - now) * k
+    var base := HumanoidRig.weapon_hand_local()
+    _gun.transform = Transform3D(
+        base.basis * Basis.from_euler(Vector3(_gun_pitch, 0.0, 0.0)), base.origin)
+
+
+func _update_rig(delta: float) -> void:
+    if _rig == null:
+        return
+    _sync_pose()
+    var speed := Vector2(velocity.x, velocity.z).length()
+    # 上半身朝枪口方向压：交战时往前俯，巡逻时基本不压
+    _rig.aim_pitch = _aim_pitch if state == State.COMBAT else 0.0
+    _rig.aim_weight = 0.55 if state == State.COMBAT else 0.15
+    # 蹲与探头：写连续量给关节树自己平滑（不是 set_pose_named —— 那条路会被
+    # _sync_pose() 按 state 每帧抢回 relaxed，探针第一次就栽在这儿）。
+    # 每帧写同一个值是免费的：rig 的静止早退会把"还在往目标走"算进在动的条件里。
+    _rig.crouch = _crouch_amt
+    _rig.lean = _lean_amt
+    var steps_before := _rig.step_serial
+    _rig.update(delta, speed)
+    # 脚步：rig 每跨过半步 step_serial 加 1，步频跟着速度变也不会连响或漏响
+    if speed > 0.3 and is_on_floor() and _rig.step_serial != steps_before:
+        AudioManager.play_3d("enemy_footstep", global_position, -14.0, randf_range(0.9, 1.1), 14.0)
+
+
+## 状态 → 姿势。**以前只有投降/上铐/倒地会换姿势，交战与巡逻是同一副动作**
+## （`set_pose_named("aim")` 全项目没有任何运行时代码调用过），于是玩家读不出
+## 他是不是正在瞄自己 —— 制作人报的「敌人拿枪的动作很怪」的一半是这个。
+## 只在名字真的变了时才 set_pose：那函数会 bump 版本号并重启平滑，每帧无脑调
+## 会把关节树的「静止即跳过」早退废掉（十几个角色 × 20 个关节）。
+func _sync_pose() -> void:
+    var want := "relaxed"
+    match state:
+        State.COMBAT:
+            want = "aim"
+        State.SURRENDER:
+            want = "kneel"
+        State.ARRESTED:
+            want = "cuffed"
+        State.DEAD:
+            want = "downed"
+    if _rig.pose_name() != want:
+        _rig.set_pose_named(want)
