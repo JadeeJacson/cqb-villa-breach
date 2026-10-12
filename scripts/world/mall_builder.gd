@@ -89,8 +89,11 @@ const SPAWNS: Array = [
 	{"pos": Vector3(0.0, 0.1, -8.0), "patrol": [Vector3(0.0, 0.1, -8.0), Vector3(0.0, 0.1, -12.0)], "behavior": "rush"},
 	{"pos": Vector3(2.0, 0.1, -8.0), "patrol": [Vector3(2.0, 0.1, -8.0), Vector3(0.0, 0.1, -10.0)], "behavior": "rush"},
 	# 临街正门（z<-19, 截击位）
-	{"pos": Vector3(-1.0, 0.1, -19.0), "patrol": [Vector3(-1.0, 0.1, -19.0), Vector3(-1.0, 0.1, -15.0)], "behavior": "rush"},
-	{"pos": Vector3(1.0, 0.1, -19.0), "patrol": [Vector3(1.0, 0.1, -19.0), Vector3(1.0, 0.1, -15.0)], "behavior": "rush"},
+	# 临街正门这两格原来标的是 rush（"迎玩家"截击位），但它们离出生点 ENTRY_FRONT 只有 2.2m，
+	# 永远被 9m 着陆安全圈剔掉 —— 标什么其实都不生效。据守改造后改成 hold，
+	# 意思诚实一点：万一入口哪天挪了，这两格是守门的人，不是每局必出的机动兵力。
+	{"pos": Vector3(-1.0, 0.1, -19.0), "patrol": [Vector3(-1.0, 0.1, -19.0), Vector3(-1.0, 0.1, -15.0)], "behavior": "hold"},
+	{"pos": Vector3(1.0, 0.1, -19.0), "patrol": [Vector3(1.0, 0.1, -19.0), Vector3(1.0, 0.1, -15.0)], "behavior": "hold"},
 	# 1F 食杂超市 A（patrol）
 	{"pos": Vector3(-22.0, 0.1, -19.0), "patrol": [Vector3(-22.0, 0.1, -19.0), Vector3(-15.0, 0.1, -19.0)]},
 	{"pos": Vector3(-18.0, 0.1, -12.0), "patrol": [Vector3(-18.0, 0.1, -12.0), Vector3(-12.0, 0.1, -12.0)]},
@@ -174,20 +177,15 @@ const EVIDENCE_SPOTS: Array = [
 #  行为姿态按坐标推算（与北仓同款；Step 7 写满后由 _behavior_at 走默认）
 # ------------------------------------------------------------
 static func _behavior_at(pos: Vector3) -> String:
-	# 「迎玩家」两条必须先判，否则会被下面那条大 hold 带吞掉：
-	# 玩家从北墙临街正门（z=-21，见 ENTRY_FRONT）与装卸月台进来，站在那两道门口的人
-	# 按设计是 rush —— 原来这段把正门写成 z>20（图上门洞开在北墙 z=-22，那条永远匹配不到人），
-	# 于是回归报「装卸月台/临街正门 2 名敌人中至少 1 名是 rush（实际 0 名）」。
-	if pos.z < -18.0 and absf(pos.x) < 4.0:
-		return "rush"     # 临街正门迎玩家
-	if pos.z >= -10.0 and pos.z < -6.0 and pos.x > 0.0 and pos.x < 5.0:
-		return "rush"     # 装卸月台门口迎玩家
-	# 后仓（z>15）→ hold；装卸月台（-22<z<-12）→ hold；其余中庭 / 商铺 → 默认 patrol
-	if pos.z > 15.0:
-		return "hold"
-	if pos.z < -12.0 and pos.z > -22.0:
-		return "hold"
-	return ""             # 退回 kind 自带默认
+	# 2026-10-11 据守改造。原来那两条 rush 带（临街正门 z<-18 且 |x|<4、月台门口 x∈[0,5] 且 z∈[-10,-6]）
+	# 加上"其余中庭/商铺默认 patrol"，等于每局有 4~6 个主动出击的人 ——
+	# 与审查稿 2.2 的「70~80% 据守、每图 0~2 个反应小组」直接冲突。
+	# 现在只有 **1F 中庭**那三格算外围巡逻；2F、屋顶、东西两侧商铺区一律据守 ——
+	# 那几片本来就是体检量出来的导航孤岛（1F 东西两侧 6 个锚点正反不通、2F+屋顶 494 格走不到），
+	# 给它们标 patrol 只会造出"有腿却走不了"的人。反应小组由表里明写 behavior="rush" 的行决定（2 个）。
+	if pos.y < 1.0 and absf(pos.x) <= 4.0 and pos.z >= -6.0 and pos.z <= 6.0:
+		return "patrol"     # 1F 中庭：(-3,0)、(0,-4)、(4,6)
+	return ""             # 其余一律据守（behavior_of_kind 兜底 = hold）
 
 
 # ------------------------------------------------------------
@@ -1026,30 +1024,11 @@ static func mall_plan(plan: Dictionary) -> Dictionary:
 	return MALL_PLANS[1]
 
 
-## 「迎玩家」截击位（SPAWNS 里显式写了 behavior=rush 的哨位）至少抽中一个。
-## 原来纯洗牌：正门两处 (±1,-19) 离出生点只有 2m，永远被 9m 安全圈剔掉，
-## 剩下月台门口那两处能否进前 N 全凭运气 —— 于是回归时不时报「月台/正门 0 名 rush」。
-## 只在缺的时候做**一次交换**（把最靠前的截击位换进第 n-1 格），其余布点与随机流都不动。
-static func _ensure_rush_post(indices: Array[int], n: int) -> void:
-	if n <= 0 or indices.size() <= n:
-		return
-	for i in n:
-		if String(SPAWNS[indices[i]].get("behavior", "")) == "rush":
-			return
-	for j in range(n, indices.size()):
-		if String(SPAWNS[indices[j]].get("behavior", "")) == "rush":
-			# 换掉前 n 个里最后一个"没写行为"的普通巡逻位，别把 hold 岗挤掉
-			var slot := n - 1
-			for k in range(n - 1, -1, -1):
-				if String(SPAWNS[indices[k]].get("behavior", "")) == "":
-					slot = k
-					break
-			var tmp := indices[slot]
-			indices[slot] = indices[j]
-			indices[j] = tmp
-			return
-
-
+## 「每局必有截击位」的洗牌保底已删（2026-10-11 据守改造）。
+## 它当初是为了修「月台/正门 0 名 rush」才加的：正门那两处 (±1,-19) 离出生点 2m、
+## 永远被 9m 安全圈剔掉，月台那两处能否进前 N 全凭运气。但"每局必有主动出击的人"
+## 与「反应小组 0~2 个、按房间配置在地图数据里」是两回事 —— 现在反应小组就是表里
+## 明写 behavior="rush" 的那两格，抽没抽中都是合法结果，不再拿交换去凑。
 static func _behavior_for(p: Vector3) -> String:
 	for def in SPAWNS:
 		if (def["pos"] as Vector3) == p and String(def.get("behavior", "")) != "":
@@ -1074,23 +1053,15 @@ static func assign_kinds(picked: Array, plan: Dictionary) -> Dictionary:
 		var q: Vector3 = SPAWNS[idx]["pos"]
 		if kinds.has(idx):
 			continue
-		# 截击位：先给"行为就是 rush"的哨位（兵种与姿态一致），再给月台门口一带。
+		# 反应小组的兵种只跟着姿态走。
 		# 原来这里写的是 `q.z > 20.0`（正门其实在北墙 z=-22，永远匹配不到），
 		# 而且会把 RUSH 兵种发给显式 hold 的月台岗 —— 冲锋兵蹲着守点，兵种和行为互相打架。
 		if _behavior_for(q) == "rush":
 			kinds[idx] = Enemy.Kind.RUSH
 			rush_left -= 1
-	for idx in picked:
-		if rush_left <= 0:
-			break
-		if kinds.has(idx):
-			continue
-		var q: Vector3 = SPAWNS[idx]["pos"]
-		if _behavior_for(q) == "hold":
-			continue
-		if q.z < -6.0 and q.x > -1.0 and q.x < 5.0:
-			kinds[idx] = Enemy.Kind.RUSH
-			rush_left -= 1
+	# 第二段兜底已删（2026-10-11 据守改造）：原来名额没填满就"往月台门口一带(z<-6 且 x∈[-1,5])补 RUSH 兵种"。
+	# 在"其余默认 patrol"的旧世界里那是"迎玩家"；据守改造之后那些岗全是 hold，补进去就是冲锋兵蹲着守点，
+	# 正是 `商场冲锋兵种从不发给 hold 岗` 那条断言要拦的事。反应小组有几个，只看表里明写了几个 rush。
 	return kinds
 
 
@@ -1106,7 +1077,8 @@ static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary = {}) -> int:
 	_used.clear()
 	var indices := enemy_pick(sd)
 	var n_pick := mini(int(use_plan["enemies"]), indices.size())
-	_ensure_rush_post(indices, n_pick)
+	# （这里原来有一句 `_ensure_rush_post(indices, n_pick)`：洗牌保底"每局必有截击位"，
+	#  与「反应小组 0~2 个、由地图数据明写」冲突，2026-10-11 据守改造删掉。抽不抽中得到都是合法结果。）
 	var picked := indices.slice(0, n_pick)
 	var holder := Node3D.new()
 	holder.name = "Enemies"

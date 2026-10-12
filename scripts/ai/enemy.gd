@@ -60,14 +60,16 @@ var kind := Kind.RIFLE
 ## 空字符串 = 老逻辑（spawn 时按 kind 填一次）。
 var behavior: String = ""
 
+## 兵种兜底出来的姿态。**2026-10-11 起默认是据守（hold），不是巡逻**：
+## 制作者要的感觉是"敌人据守建筑、严阵以待，主角带着搭档进去逐屋清扫"，
+## 所以"会自己找上门来"必须是**表里明写的例外**（每图 2~3 个外围巡逻 + 0~2 个反应小组），
+## 而不是默认。谁 patrol / 谁 rush 一律写在 SPAWN 表里，见各 builder 的 `_behavior_at`。
 static func behavior_of_kind(k: int) -> String:
     match k:
-        Kind.MARKSMAN:
-            return "hold"
         Kind.RUSH:
             return "rush"
         _:
-            return "patrol"
+            return "hold"
 ## 本局这套类型的参数（KIND_CFG 按难度缩放后的副本）。开火、压制、停顿都读它，
 ## 所以难度只改这一处入口；const 原表不许运行时改（三个类型共用一份）。
 var _cfg: Dictionary = {}
@@ -732,9 +734,14 @@ static func shout_morale_hit(face_to_face: bool, dist: float, caught_off_guard: 
 ## 现在：远处只戒备，近处才移动；而移动的目标点夹在自己的哨位周围。
 const HEAR_MOVE_R := 18.0
 const HOME_R := 7.5
-## 听见声音后，只有这么高比例的个体会真的离开自家区域去追（制作者要的分布：
-## 大概率待在自己那块、小概率被枪声引走）。夹住的半径对这两类人是两个值。
-const ROAM_CHANCE := 0.25
+## 听见声音后，只有这么高比例的个体会真的离开自家区域去追。
+## 2026-10-11 从 0.25 收到 0.05：制作者的口径是"听到动静 ≠ 去找"，枪声/破门/喊话只该让人
+## 进入戒备（就近掩体、枪口预瞄本房门口），而不是离岗。剩下那一点概率是给"总有个人沉不住气"
+## 留的意外感 —— 而且从 2B 起这条只对**明写的巡逻兵与反应小组**生效，据守者由 `_may_leave_post()`
+## 直接拦住，抽到什么概率都不动。
+## ROAM_R 保持 20m 没有收到 HOME_R：能走到这条分支的人本来就已经过了闸门（patrol/rush），
+## 对他们 20m 的追击是合法的；把它压成 7.5m 等于让"离岗"和"就地戒备"变成同一件事。
+const ROAM_CHANCE := 0.05
 const ROAM_R := 20.0
 
 
@@ -745,6 +752,19 @@ func _home() -> Vector3:
     if _home_pos == Vector3.ZERO:
         _home_pos = global_position
     return _home_pos
+
+
+## ============================================================
+##  据守闸门（2026-10-11 第 2 批 2B）—— 制作者那句「听到动静 ≠ 去找」在代码里的唯一落点
+## ============================================================
+## 只有表里明写的巡逻兵（patrol）与反应小组（rush）会真的挪窝。据守者（hold，现在的默认）
+## 被枪声、破门、警报、同伴倒下惊动的是**朝向与戒备**，不是目的地：就近掩体、枪口转向，
+## 人不离开房间。下面这些调用点统一问这一个函数，别的地方不许再判 `behavior`：
+##   _tick_patrol（站着不走巡逻线）、_alert_to、_enter_alert、_enter_search、
+##   _on_alert_share（同层才传，见该函数）、_on_other_died（不冲尸）、
+##   _decide_combat_move 里"追最后见到的位置"那一条、_squad_flank_turn（不参与包抄）。
+func _may_leave_post() -> bool:
+    return behavior == "patrol" or behavior == "rush"
 
 
 ## 把「因为声音而去查看」的目标点夹在哨位周围 reach 米内：隔三间房的枪声只会让他朝那边端着枪，
@@ -792,7 +812,9 @@ func _enter_alert(pos: Vector3) -> void:
     state = State.ALERT
     _suspicious_pos = pos
     _suspect_look_timer = 0.0
-    _nav_to(pos)
+    # 据守者不发导航目标：他原地举枪、朝声源方向缓步扫视（`_tick_alert` 只在 _nav_active 时才走）
+    if _may_leave_post():
+        _nav_to(pos)
     if randf() < 0.5:
         AudioManager.play_3d("voice_contact", global_position, -8.0, randf_range(0.95, 1.05), 20.0)
 
@@ -812,8 +834,15 @@ func _on_explosion(pos: Vector3, is_flash: bool) -> void:
 func _on_alert_share(from: Node, target_pos: Vector3) -> void:
     if from == self or state == State.DEAD or out_of_fight():
         return
-    if global_position.distance_to(from.global_position) < 20.0:
+    # 同层才算"听见同伴喊"。这是最后一个还在穿楼板的判定：2026-10 第 3 批把目击死亡
+    # 那条修成同层（`_on_other_died` 里的 2.2m 高差门）时，这一条漏了 ——
+    # 于是二楼一个人发现玩家，一楼整栋楼的人都被广播过来。阈值与那条对齐用 2.2m。
+    # 「同区域」这一半要等地图数据描述给出 floor_index / region 才能做（第 3 批），
+    # 现在先按同层 + 20m 收口。
+    if global_position.distance_to(from.global_position) < 20.0 \
+            and absf(from.global_position.y - global_position.y) < 2.2:
         alertness = clampf(alertness + 55.0, 0.0, 100.0)
+        # 据守者从这里往下只会被 `_alert_to` 改成"转身抬枪"，目的地不动（见该函数的闸门）
         _alert_to(target_pos)
 
 
@@ -879,6 +908,17 @@ static func search_plan(last_pos: Vector3, last_vel: Vector3, jitter: Vector3) -
 
 
 func _enter_search() -> void:
+    # 离岗去搜是巡逻兵与反应小组的事（审查稿 2.2：「SEARCH 会离岗去追，只该留给少数巡逻兵和反应小组」）。
+    # 据守者失去视线之后不进 SEARCH：他进戒备、朝最后见到的方向原地扫视，4.5s 后回岗位站着。
+    # 这一条比"给搜索点夹一根绳"更贴近规格 —— 夹绳会把巡逻兵的"推进"也夹没，
+    # 而 2.2 明写只有少数人会推进或绕侧，那些人本来就该走远。
+    if not _may_leave_post():
+        state = State.ALERT
+        _suspicious_pos = _home()
+        _suspect_look_timer = 0.0
+        _face_pos = _last_seen_pos
+        _face_timer = 2.0
+        return
     state = State.SEARCH
     _suspect_look_timer = 0.0
     var ang := randf() * TAU
@@ -902,7 +942,9 @@ func _alert_to(pos: Vector3) -> void:
     _suspect_look_timer = 0.0
     _face_pos = pos
     _face_timer = 1.2
-    _nav_to(pos)
+    # 据守者：记下"朝哪儿看"，但不发导航目标 —— 听到动静不等于去找（闸门见 _may_leave_post）
+    if _may_leave_post():
+        _nav_to(pos)
 
 
 func _update_state(delta: float) -> void:
@@ -926,6 +968,16 @@ func _update_state(delta: float) -> void:
 
 func _tick_patrol(delta: float) -> void:
     if patrol_points.is_empty():
+        return
+    if not _may_leave_post():
+        # 据守：站在岗位上，**不沿巡逻线走**。这条才是"默认姿态改成 hold"真正的落地——
+        # 2A 只换了姿态名，腿还是照走（`_tick_patrol` 谁都不问 behavior），
+        # 所以那一步跑完全绿恰恰说明它什么都没改。
+        # 这里刻意**不做"离岗太远就走回去"**：第一版写了 >1.5m 回位，结果它和"打完回岗"
+        # 不是一回事 —— 夹具（以及任何把他搬动的机制）把人摆到哪儿，他就被拽回哨位，
+        # 贴脸射击那条断言因此连续打空（人在枪响的路上）。"打完回岗"要等 2C 的
+        # home_post（位置+朝向）一起做，那才有资格谈"回哪个岗"。
+        _hold(delta)
         return
     var target := patrol_points[_patrol_index]
     # 「到站」的阈值必须宽过导航自己的收尾阈值，否则实测到的这条死锁会把哨位钉死：
@@ -1223,10 +1275,10 @@ func _decide_combat_move() -> void:
                 _nav_to(tgt.global_position - to_p.normalized() * 2.2)
             return
 
-    # hold 兵（RIFLE 但显式标 hold / 装了 SPAWN 覆盖）：守掩体不压上。
-    # 第一次交战找掩体，之后就在掩体后对射。原来的横移压上会让所有步枪兵听到玩家就压过来，
-    # 把"逐门清"变成"全员冲锋"。区分 hold 与默认 patrol 之后，CQB 节奏就出来了。
-    if behavior == "hold":
+    # 据守兵：守掩体不压上。第一次交战找一次掩体，之后就在掩体后对射。
+    # 判据从 `behavior == "hold"` 换成问闸门 —— 姿态这件事只许 `_may_leave_post()` 一处说了算，
+    # 否则以后加一档（比如"半据守"）就得满文件找谁在比字符串。
+    if not _may_leave_post():
         if not _used_cover:
             var cover := _find_cover()
             if cover != Vector3.INF:
@@ -1251,12 +1303,21 @@ func _decide_combat_move() -> void:
     elif not _has_los and _last_seen_valid:
         if randf() < 0.3:
             AudioManager.play_3d("voice_flank", global_position, -7.0, randf_range(0.95, 1.05), 24.0)
-        _nav_to(_last_seen_pos)
-    # 太近且看不见（背身）：原地转身由瞄准逻辑处理
+        # 失去视线就追"最后见到的位置"是巡逻兵与反应小组的事。据守者看不见玩家时
+        # 只把枪口转向那个方向等着（审查稿 2.2：被压制时往里撤，不往外压）。
+        # 走到这里还不许走的人，说明上面那条 hold 分支被绕过了 —— 留着这道兜底。
+        if _may_leave_post():
+            _nav_to(_last_seen_pos)
+        else:
+            _face_pos = _last_seen_pos
+            _face_timer = 1.5
 
 
 ## 同小队交战成员按稳定序分配：偶数位压制、奇数位包抄
 func _squad_flank_turn() -> bool:
+    # 包抄 = 离开自己的岗位绕到玩家侧翼 5~7m。据守者不参与（他要绕的是自家门口，不是玩家）。
+    if not _may_leave_post():
+        return false
     var mates: Array = []
     for e in get_tree().get_nodes_in_group("enemies"):
         var o := e as Enemy

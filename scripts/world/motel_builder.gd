@@ -715,7 +715,8 @@ const SPAWNS := [
     {"pos": Vector3(3.0, 0.1, -6.2), "patrol": [Vector3(3.0, 0.1, -6.2), Vector3(0.0, 0.1, -6.0)]},
     {"pos": Vector3(-8.0, 0.1, -1.2), "patrol": [Vector3(-8.0, 0.1, -1.2), Vector3(-12.0, 0.1, -0.8)]},
     {"pos": Vector3(-1.0, 0.1, 0.0), "patrol": [Vector3(-1.0, 0.1, 0.0), Vector3(-5.0, 0.1, 0.2)]},
-    {"pos": Vector3(4.0, 0.1, -1.0), "patrol": [Vector3(4.0, 0.1, -1.0), Vector3(2.0, 0.1, -0.4)]},
+    # 东端水泥台这一格是本图唯一的反应小组：离玩家出生点 (13.6,0.15,0.2) 最近的一块 1F 空地。
+    {"pos": Vector3(4.0, 0.1, -1.0), "patrol": [Vector3(4.0, 0.1, -1.0), Vector3(2.0, 0.1, -0.4)], "behavior": "rush"},
     {"pos": Vector3(-14.0, 0.1, 0.2), "patrol": [Vector3(-14.0, 0.1, 0.2), Vector3(-11.0, 0.1, 0.6)]},
     # ---- 后巷（破窗那条路线的守方；6 扇一层北窗现在全都能翻）----
     {"pos": Vector3(-10.0, 0.1, -18.0), "patrol": [Vector3(-10.0, 0.1, -18.0), Vector3(-14.0, 0.1, -18.0)], "behavior": "hold"},
@@ -757,12 +758,15 @@ static func assign_kinds(picked: Array, plan: Dictionary) -> Dictionary:
     var kinds := {}
     for i in mini(int(plan.get("marksmen", 2)), long_shot.size()):
         kinds[long_shot[i]] = Enemy.Kind.MARKSMAN
+    # 反应小组 = 表里明写 behavior=="rush" 的那一格。以前按"1F 且 z>=-9"撒 3 个 RUSH 兵种，
+    # 落点大半是据守岗；兵种跟着坐标、姿态跟着另一套坐标，两边会打架。
     var rush_left := int(plan.get("rush", 3))
     for idx in picked:
         if rush_left <= 0:
             break
-        var q: Vector3 = SPAWNS[idx]["pos"]
-        if kinds.has(idx) or q.y > 1.0 or q.z < -9.0:
+        if kinds.has(idx):
+            continue
+        if _behavior_for(SPAWNS[idx]["pos"] as Vector3) != "rush":
             continue
         kinds[idx] = Enemy.Kind.RUSH
         rush_left -= 1
@@ -777,15 +781,22 @@ static func assign_kinds(picked: Array, plan: Dictionary) -> Dictionary:
 ##   一层客房（z ∈ [-16,-11.4]）→ ""（spawn 时退回 behavior_of_kind）
 ## 储物棚那一格与二层、附楼一样显式写死 hold：它不在任何一条坐标区里（在院子的西南角）。
 static func _behavior_at(pos: Vector3) -> String:
-    if pos.y >= 3.0:
-        return "hold"
-    if pos.z < -16.0:
-        return "hold"
-    if pos.z > 4.0:
-        return "hold"
-    if pos.z >= -11.4 and pos.z <= 4.0:
-        return "rush"
+    # 2026-10-11 据守改造。原来最后那条「前廊 / 车位 / 草坪（1F 且 z∈[-11.4,4]）→ rush」
+    # 一开局往院子里放 8 个主动出击的人（28 格里抽 12），加上"一层客房 → 兜底 patrol"，
+    # 等于全场一半会自己找上门 —— 与审查稿 2.2 的「70~80% 据守、每图 0~2 个反应小组」直接冲突。
+    # 现在：只有**院子**（车位带 + 草坪那 6 格）算外围巡逻 ≈ 18%，
+    # 前廊、二层、后巷、附楼、客房一律据守；反应小组只有表里明写 behavior="rush" 的那 1 格。
+    if pos.y < 1.0 and pos.z >= -7.0 and pos.z <= 4.0:
+        return "patrol"
     return ""
+
+
+## 表里明写 > 坐标推算。assign_kinds 与 spawn_enemies 都问这一个函数。
+static func _behavior_for(pos: Vector3) -> String:
+    for def in SPAWNS:
+        if (def["pos"] as Vector3) == pos and String(def.get("behavior", "")) != "":
+            return String(def["behavior"])
+    return _behavior_at(pos)
 
 
 ## 小队编号按这张图自己的分区：院 0 / 一层前廊与客房 1 / 二层 2 / 附楼 3 / 后巷 4

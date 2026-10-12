@@ -1027,6 +1027,32 @@ func _nav_footprint(to: Vector3) -> Vector3:
     return Vector3(to.x, to.y - 1.2, to.z)
 
 
+## 主动出击的人是不是只站在表里明写的反应位上。
+## 据守改造（2026-10-11）之后 `behavior="rush"` 只能来自 SPAWN 表的明写行 ——
+## 旧断言「某坐标带里至少 1 名是 rush」的前提是"每局必有人主动迎玩家"，那个方向已经废了；
+## 现在真正要钉的是**姿态没被表以外的地方改写**（跑偏一个就红），人数则 0~表里的格数都合法。
+func _rush_posts(builder, tol: float = 1.5) -> Dictionary:
+    var rows: Array = []
+    for def in builder.SPAWNS:
+        if String(def.get("behavior", "")) == "rush":
+            rows.append(def["pos"])
+    var stray := 0
+    var on_field := 0
+    for e in _group("enemies"):
+        var en := e as Enemy
+        if en == null or String(en.behavior) != "rush":
+            continue
+        on_field += 1
+        var nearest := 999.0
+        for rp in rows:
+            nearest = minf(nearest, (e as Node3D).global_position.distance_to(rp as Vector3))
+        if nearest > tol:
+            stray += 1
+            print("       跑偏的反应小组：@%s 离最近的 rush 岗 %.2fm" % [
+                str((e as Node3D).global_position), nearest])
+    return {"posts": rows.size(), "on_field": on_field, "stray": stray}
+
+
 func _alive() -> Array[Node]:
     var out: Array[Node] = []
     for e in _group("enemies"):
@@ -1123,8 +1149,11 @@ func _check_structure() -> void:
     var kinds := [0, 0, 0]
     for e in _group("enemies"):
         kinds[int(e.get("kind"))] += 1
-    _ok(kinds[0] == 7 and kinds[1] == 3 and kinds[2] == 2,
-        "敌人类型 7 步枪/3 冲锋/2 狙击（实际 %d/%d/%d）" % [kinds[0], kinds[1], kinds[2]])
+    # 2026-10-11 据守改造：冲锋兵种不再按坐标带固定发 3 名，只发给表里明写 behavior="rush" 的那一格
+    # —— 抽没抽中得到都合法。所以这里钉的是**总数、狙击名额与反应小组上限**，
+    # 而不是旧的 7/3/2 配比（那个配比的前提就是"每局三个主动来找玩家的人"）。
+    _ok(kinds[0] + kinds[1] + kinds[2] == 12 and kinds[2] == 2 and kinds[1] <= 1,
+        "别墅 12 人 = 2 名狙击 + 至多 1 名反应小组 + 其余步枪（实际 %d/%d/%d）" % [kinds[0], kinds[1], kinds[2]])
     var too_close := 0
     for e in _group("enemies"):
         if (e as Node3D).global_position.distance_to(LevelBuilder.PLAYER_ENTRY) < 9.0:
@@ -1615,21 +1644,13 @@ func _check_depot() -> void:
             hold_ok += 1
     _ok(hold_total >= 3 and hold_ok == hold_total,
         "后段 %d 名敌人的行为姿态全是 hold（实际 %d 名）" % [hold_total, hold_ok])
-    # 行为姿态：装卸口前 / 院里哨位的敌人行为至少有一个是 rush
-    var rush_ok := 0
-    var rush_total := 0
-    for e in _group("enemies"):
-        var enemy := e as Enemy
-        if enemy == null or enemy.is_dead:
-            continue
-        var pp := (e as Node3D).global_position
-        if not (pp.z >= 0.0 and pp.x < 2.0) and pp.z <= 4.0:
-            continue
-        rush_total += 1
-        if String(enemy.behavior) == "rush":
-            rush_ok += 1
-    _ok(rush_total >= 1 and rush_ok >= 1,
-        "装卸口前 / 院里 %d 名敌人中至少 1 名是 rush（实际 %d 名）" % [rush_total, rush_ok])
+    # 反应小组：本图表里明写 2 格（(2.6,3.0) 与 (0.0,0.5)，都是离装卸口最近的室内空地）。
+    # 旧断言「装卸口前/院里至少 1 名是 rush」的前提是每局必有人主动迎玩家 ——
+    # 据守改造之后抽没抽中都合法，改成钉"主动出击的人只站在明写的位上"。
+    var rp_depot := _rush_posts(Missions.builder(1))
+    _ok(rp_depot["posts"] == 2 and rp_depot["stray"] == 0 and rp_depot["on_field"] <= 2,
+        "北仓主动出击的人只站在表里明写的 %d 个反应位上（场上 %d 名，跑偏 %d 名）" % [
+            rp_depot["posts"], rp_depot["on_field"], rp_depot["stray"]])
 
     # --- 地下空间（地窖 + 通道 + 储藏间 + 梯井）---
     # 门总数从 8 升到 10：库房 8 扇 + 庭院北壁 1 扇 + 通道北壁 1 扇
@@ -2057,7 +2078,8 @@ func _tick_motel_live(delta: float) -> void:
         var id := body.get_instance_id()
         var p := body.global_position
         if not _ml_seen.has(id):
-            _ml_seen[id] = {"from": p, "name": String(body.name), "miles": 0.0, "at": p}
+            _ml_seen[id] = {"from": p, "name": String(body.name), "miles": 0.0, "at": p,
+                "behavior": String(body.get("behavior"))}
         var rec: Dictionary = _ml_seen[id]
         var last: Vector3 = rec["at"]
         rec["miles"] = float(rec["miles"]) + Vector2(p.x - last.x, p.z - last.z).length()
@@ -2103,6 +2125,13 @@ func _report_motel_live() -> void:
         _ml_player_layer = -1
     var movers := 0
     var miles := 0.0
+    # 2026-10-11 据守改造：这条原来只问"有没有 3 个人挪过 2m"，前提是所有非交战的人都会走巡逻线。
+    # 现在按姿态分两本账 —— 巡逻兵/反应小组**必须**走（不然说明腿坏了），据守者**必须不走**
+    # （不然说明闸门没生效）。两本账互为反证：任何一本全零，另一本的绿灯都不算数。
+    var hold_ids := 0
+    var hold_left_post := 0
+    var roam_ids := 0
+    var roam_moved := 0
     var detail: Array[String] = []
     for id in _ml_seen.keys():
         var rec: Dictionary = _ml_seen[id]
@@ -2112,6 +2141,19 @@ func _report_motel_live() -> void:
             movers += 1
         var from: Vector3 = rec["from"]
         var at: Vector3 = rec["at"]
+        var net := Vector2(at.x - from.x, at.z - from.z).length()
+        var is_roam: bool = String(rec["behavior"]) == "patrol" or String(rec["behavior"]) == "rush"
+        if is_roam:
+            roam_ids += 1
+            # 巡逻兵要看的是**里程**不是净位移：两点一线本来就来回绕，实测两名巡逻兵
+            # 15 秒走了 16.9m / 17.0m 里程，净位移却只有 0.6m / 0.9m —— 按净位移判就是"腿断了"。
+            if m >= 2.0:
+                roam_moved += 1
+        else:
+            hold_ids += 1
+            # 据守者要看的是净位移：里程会被"被同伴挤两下"这种抖出来，离岗才是命题。
+            if net > 2.0:
+                hold_left_post += 1
         # 现场读一遍它自己：为什么这 15 秒没走几步，答案在状态机里而不在里程数里
         var who := instance_from_id(id) as Enemy
         var dbg := "本体已离场"
@@ -2121,23 +2163,27 @@ func _report_motel_live() -> void:
             var pi := int(who.get("_patrol_index"))
             var tgt: Vector3 = pts[pi] as Vector3 if pi < pts.size() else Vector3.INF
             var z := Motel._squad_of(at)
-            dbg = "状态 %d｜_nav_active=%s｜巡逻点 %d 个｜离当前目标 %.2fm｜走完了=%s｜静默余量 %.1fs｜警觉 %.0f｜区%s" % [
-                int(who.get("state")), str(bool(who.get("_nav_active"))), pts.size(),
+            dbg = "姿态 %s｜状态 %d｜_nav_active=%s｜巡逻点 %d 个｜离当前目标 %.2fm｜走完了=%s｜静默余量 %.1fs｜警觉 %.0f｜区%s" % [
+                String(rec["behavior"]), int(who.get("state")), str(bool(who.get("_nav_active"))), pts.size(),
                 who.global_position.distance_to(tgt) if tgt != Vector3.INF else -1.0,
                 str(nav.is_navigation_finished()) if nav != null else "?",
                 float(who.get("_grace")), float(who.get("alertness")),
                 MOTEL_ZONES[z] if z < MOTEL_ZONES.size() else str(z)]
         detail.append("%s 里程 %.1fm 净位移 %.1fm ｜ %s" % [
-            String(rec["name"]), m, Vector2(at.x - from.x, at.z - from.z).length(), dbg])
+            String(rec["name"]), m, net, dbg])
     detail.sort()
     print("      跑了 %d 物理帧（含暖机 %d），活动嫌犯 %d 名，「想走」共 %.1fs，里程合计 %.1fm" % [
         _ml_frames, MOTEL_LIVE_WARMUP, _ml_seen.size(), _ml_walk_secs, miles])
     for s in detail:
         print("        %s" % s)
     # 反证先立住：这局要是压根没人走，下面所有的「0 次冻住」都是假的绿。
-    _ok(_ml_walk_secs > 3.0 and movers >= 3,
+    _ok(_ml_walk_secs > 3.0 and movers >= 1,
         "这一局 AI 真的在走：有活要干的人累计想走 %.1fs、%d 名嫌犯自己挪过 2m 以上" % [
             _ml_walk_secs, movers])
+    _ok(roam_ids >= 1 and roam_moved >= 1,
+        "明写的巡逻兵与反应小组在走（%d 人里 %d 人净位移 ≥2m）—— 腿没被闸门误伤" % [roam_ids, roam_moved])
+    _ok(hold_ids == 0 or float(hold_left_post) / float(hold_ids) <= 0.25,
+        "据守者整局主动离房的占比 ≤25%%（%d 人里 %d 人挪出 2m 以上）" % [hold_ids, hold_left_post])
     var zs: Array[String] = []
     for z in _ml_zone.keys():
         zs.append("区%s %.2fs" % [MOTEL_ZONES[int(z)] if int(z) < MOTEL_ZONES.size() else str(z),
@@ -2311,9 +2357,8 @@ func _check_mall() -> void:
         "从商场的出生点走得到每一个目标（逐点比终点，%d 个里 %d 个新坏 / %d 个已知不通）" % [
             nav_pts.size(), nav_res["new"].size(), nav_res["known"].size()])
 
-    # 行为姿态：装卸/临街 rusher ≥ 1；后仓/影院深处 hold
-    var rush_ok := 0
-    var rush_total := 0
+    # 行为姿态：后仓/影院深处必须 hold（据守改造之后"深处全是守点的人"是要钉死的方向）；
+    # 主动出击的人由下面那条"只站在表里明写的反应位上"管，不再按坐标带数 rush。
     var hold_ok := 0
     var hold_total := 0
     for e in _group("enemies"):
@@ -2321,37 +2366,51 @@ func _check_mall() -> void:
         if enemy == null or enemy.is_dead:
             continue
         var p := (e as Node3D).global_position
-        # 判据区 = 两处截击位本身：临街正门 (|x|<4, z<-18) 与月台门口 (x∈[-1,5], z∈[-13,-5.5])。
-        # 旧判据是 `(z<-10 且 -2<x<4) 或 z<-19`：既把月台门口 z=-8 的两个 rush 哨位整个漏掉，
-        # 又把 x=-22 的超市角落算进"正门"（实测数到的 2 人就是月台 hold + 超市巡逻）。
-        if (p.z < -18.0 and absf(p.x) < 4.0) or (p.z > -13.0 and p.z < -5.5 and p.x > -1.0 and p.x < 5.0):
-            rush_total += 1
-            if String(enemy.behavior) == "rush":
-                rush_ok += 1
         if p.z > 15.0 or (p.y > 4.0 and p.x < -10.0):
             hold_total += 1
             if String(enemy.behavior) == "hold":
                 hold_ok += 1
-    _ok(rush_total >= 1 and rush_ok >= 1, "装卸月台/临街正门 %d 名敌人中至少 1 名是 rush（实际 %d 名）" % [rush_total, rush_ok])
-    # 2026-10 重构：抽签保底截击位 + 兵种与姿态一致 + 三档人数
-    var no_rush_seeds := 0
+    # 旧断言「装卸月台/临街正门 %d 名敌人中至少 1 名是 rush」的前提是"每局必有人主动迎玩家"，
+    # 据守改造之后不成立：商场反应小组只有表里明写的 2 格，抽没抽中都合法。
+    # 换成一条更硬的命题：**主动出击的人只能站在表里那些位上**（跑偏一个就红），
+    # 顺带把"人数 ≤ 表里的格数"钉住 —— 这比"至少 1 名"信息量大得多，也不靠洗牌保底。
+    var rp_mall := _rush_posts(MallBuilder)
+    _ok(rp_mall["posts"] == 2 and rp_mall["stray"] == 0 and rp_mall["on_field"] <= 2,
+        "商场主动出击的人只站在表里明写的 %d 个反应位上（场上 %d 名，跑偏 %d 名）" % [
+            rp_mall["posts"], rp_mall["on_field"], rp_mall["stray"]])
+    # 2026-10-11 据守改造：反应小组改由 SPAWN 表**明写**（商场 2 格），洗牌保底 `_ensure_rush_post` 已删。
+    # 所以「每局必有截击位」不再是要验的事 —— 它的旧前提是"总得有人主动来找玩家"，方向反了。
+    # 现在要验的是这两条：
+    #   ① 反应小组的人数只能来自表，抽不抽中得到都合法，但不许凭空多出来；
+    #   ② RUSH 兵种与姿态**双向**对齐 —— 旧断言只查了"不发给 hold 岗"，
+    #      而据守改造后"没写 behavior 的岗"也全是 hold，所以这里直接要求"只落在 rush 岗上"。
+    var rush_posts_in_table := 0
+    for def in MallBuilder.SPAWNS:
+        if String(def.get("behavior", "")) == "rush":
+            rush_posts_in_table += 1
+    var rush_over := 0
     var kind_clash := 0
+    var kind_seen := 0
     for sd_i in 40:
         var idx_all: Array[int] = MallBuilder.enemy_pick(5000 + sd_i)
-        MallBuilder._ensure_rush_post(idx_all, 18)
         var pk := idx_all.slice(0, 18)
-        var has_r := false
+        var got_rush := 0
         for ii in pk:
             if String(MallBuilder.SPAWNS[ii].get("behavior", "")) == "rush":
-                has_r = true
-        if not has_r:
-            no_rush_seeds += 1
+                got_rush += 1
+        if got_rush > rush_posts_in_table:
+            rush_over += 1
         var kd := MallBuilder.assign_kinds(pk, MallBuilder.MALL_PLANS[1])
         for ii in kd.keys():
-            if int(kd[ii]) == Enemy.Kind.RUSH and String(MallBuilder.SPAWNS[ii].get("behavior", "")) == "hold":
-                kind_clash += 1
-    _ok(no_rush_seeds == 0, "商场 40 个种子都至少抽中 1 个截击位（缺 %d 个）" % no_rush_seeds)
-    _ok(kind_clash == 0, "商场冲锋兵种从不发给 hold 岗（冲突 %d 次）" % kind_clash)
+            if int(kd[ii]) == Enemy.Kind.RUSH:
+                kind_seen += 1
+                if String(MallBuilder.SPAWNS[ii].get("behavior", "")) != "rush":
+                    kind_clash += 1
+    _ok(rush_posts_in_table == 2 and rush_over == 0,
+        "商场反应小组只有表里明写的那 2 格（40 个种子里凭空多出的 %d 次）" % rush_over)
+    # kind_seen > 0 是环境哨兵：40 个种子一次都没抽到 rush 岗的话，下面这条是恒真的空账。
+    _ok(kind_clash == 0 and kind_seen > 0,
+        "商场 RUSH 兵种只落在 behavior==rush 的岗上（40 个种子共 %d 次，错位 %d 次）" % [kind_seen, kind_clash])
     _ok(int(MallBuilder.mall_plan(GameState.DIFF_PLAN[0])["enemies"]) == 14
         and int(MallBuilder.mall_plan(GameState.DIFF_PLAN[1])["enemies"]) == 18
         and int(MallBuilder.mall_plan(GameState.DIFF_PLAN[2])["enemies"]) == 22
@@ -3063,8 +3122,12 @@ func _check_difficulty() -> void:
             n_sniper += 1
         elif int(k) == int(Enemy.Kind.RUSH):
             n_rush += 1
-    _ok(n_sniper == int(d2["marksmen"]) and n_rush == int(d2["rush"]),
-        "硬核档排布多出 %d 名狙击 + %d 名冲锋（摊到 %d 个哨位）" % [int(d2["marksmen"]), int(d2["rush"]), plan_hard.size()])
+    # 旧断言要求"硬核档必须正好 4 名冲锋"，前提同样是"难度=更多人主动冲上来"。
+    # 据守改造之后反应小组只有表里那一格，所以钉的是：狙击名额照发、冲锋名额**不超过表里的格数**、
+    # 且真发了的话必须发在 rush 岗上（下面那条 sniper_upstairs 与商场版 kind_clash 一起管对齐）。
+    _ok(n_sniper == int(d2["marksmen"]) and n_rush <= 1,
+        "硬核档多出 %d 名狙击（名额照旧）+ 反应小组至多 1 名（实际 %d 名；旧断言要求固定 %d 名）" % [
+            int(d2["marksmen"]), n_rush, int(d2["rush"])])
     var sniper_upstairs := true
     for idx in plan_hard.keys():
         if int(plan_hard[idx]) == int(Enemy.Kind.MARKSMAN) \
@@ -3780,7 +3843,25 @@ func _do_shot() -> void:
         _shots_before = int(_game_manager().get("shots_fired"))
         _hits_before = int(_gm.get("shots_hit"))
         var eye: Vector3 = p.call("eye_position")
-        _target.global_position = eye + p.call("eye_forward") * 4.0 - Vector3(0, 0.3, 0)
+        var fwd: Vector3 = p.call("eye_forward")
+        # 摆位之前先问一次「准心这条线上第一块挡着的东西在哪」。武器自己的射线 mask 是
+        # `1|4|判定层`，**故意不含敌人胶囊**（weapon.gd:282 的注释：胶囊比身体粗一圈，
+        # 留着它分部位判定形同虚设）—— 所以挡在他前面的一块板会直接吃掉这一发。
+        # 2026-10-12 据守改造之后他不再从摆好的位置走开，这件事第一次暴露：
+        # 以前他下一帧就走掉了，测试"看起来"是过的（红的其实是夹具）。
+        var pq := PhysicsRayQueryParameters3D.create(eye, eye + fwd * 6.0, 1 | 4)
+        var blocker := p.get_world_3d().direct_space_state.intersect_ray(pq)
+        var room := 6.0 if blocker.is_empty() else (blocker["position"] as Vector3).distance_to(eye)
+        var place := clampf(room - 0.9, 1.6, 4.0)
+        # 摆位按**躯干判定盒的高度**下沉，不是按脚底：判定盒挂在关节树上，
+        # Hitboxes.PARTS[torso].pos.y = 1.16（hitboxes.gd:26），而准心走的是眼睛高度。
+        # 原来只减 0.3m，等于把他的胸口摆在准心上方 0.86m —— 人走着的时候顺带被导航路径
+        # 拽回瞄线附近，据守改造之后他站着不动，这条线就整个打空（实测：目标离眼 4.01m，
+        # 而准心射线 7.17m 才撞到东西）。
+        _target.global_position = eye + fwd * place - Vector3(0, 1.16, 0)
+        print("      摆位：准心前方 %.2fm 处有%s，目标放在 %.2fm" % [
+            room, "静态几何挡着" if not blocker.is_empty() else "什么都没有", place])
+        _ok(place >= 1.6, "准心这条线至少留出 1.6m 的净空，否则这一发测不到命中（实得 %.2fm）" % place)
         return
     if _t < 4:
         return
@@ -3804,6 +3885,27 @@ func _do_shot() -> void:
     var keep_ads := cur.data.spread_ads_deg
     cur.data.spread_hip_deg = 0.0
     cur.data.spread_ads_deg = 0.0
+    # 现场探针：这一发究竟先打在什么上面。这条红过两轮，两轮都是"掉血是真的、记账没动"，
+    # 而只看两本账分不清是"根本没打到人"还是"打到了没记账"（2026-10-11 这轮又是这个形状：
+    # hp 掉到 49 而 shots_hit +0，而档案里写着那 52 点其实是**队友**打的）。
+    var probe_eye: Vector3 = p.call("eye_position")
+    var pq := PhysicsRayQueryParameters3D.create(
+        probe_eye, probe_eye + p.call("eye_forward") * 8.0, 1 | 4 | 32)
+    pq.collide_with_areas = true      # 与 weapon.gd:282 同一条 mask：静态几何 + 门 + 判定层，不含敌人胶囊
+    var phit := p.get_world_3d().direct_space_state.intersect_ray(pq)
+    var hit_desc := "<空>"
+    if not phit.is_empty():
+        var hc: Object = phit.get("collider")
+        hit_desc = "%s part=%s @%.2fm" % [str(hc.get("name")), String(hc.get_meta("body_part", "")),
+            (phit.get("position") as Vector3).distance_to(probe_eye)]
+    print("      准心射线第一命中：%s｜目标离眼 %.2fm｜目标状态 %d 姿态 %s" % [
+        hit_desc, probe_eye.distance_to(_target.global_position),
+        int(_target.get("state")), String(_target.get("behavior"))])
+    # 前置条件自己声明成一条断言：这一发要测的是「打中人体 → 发 stats_shot_hit → 命中率账」，
+    # 而武器那条射线故意不含敌人胶囊（weapon.gd:282），所以准心没钉在判定盒上时
+    # 这一发根本打不到人 —— 让这件事在这里红，比让"命中 +0"在那里红得莫名其妙好。
+    _ok(hit_desc != "<空>" and hit_desc.find("part=") > 0 and hit_desc.split("part=")[1].split(" ")[0] != "",
+        "开火前准心必须钉在某个判定盒上（实得：%s）" % hit_desc)
     wm.call("_try_shoot")
     cur.data.spread_hip_deg = keep_hip
     cur.data.spread_ads_deg = keep_ads
@@ -4227,6 +4329,7 @@ func _tick_door() -> void:
             SoundBus.heard.disconnect(_on_heard_test)
             _check_door_v36()
             _check_sound_anchoring()
+            _check_hold_gate()
             _check_squad_cmd()
             # 门口这一组要按物理帧往后推一拍：门测试期间全场 AI 被 process_mode=DISABLED 冻住，
             # 而**被 DISABLED 的 CharacterBody3D 不在物理服务器里** —— 刚把 INHERIT 还回去的同一步里
@@ -5722,8 +5825,12 @@ func _check_sound_anchoring() -> void:
     _ok(roam_at.distance_to(home_at) > Enemy.HOME_R + 0.5,
         "那「小概率」的个体确实能走得更远（夹到 %.1fm，而不是 %.1fm）" % [
             roam_at.distance_to(home_at), Enemy.HOME_R])
-    _ok(Enemy.ROAM_CHANCE > 0.05 and Enemy.ROAM_CHANCE < 0.5,
-        "离岗的概率是个小概率（%.0f%%），不是人人都被引走" % (Enemy.ROAM_CHANCE * 100.0))
+    # 旧判据是 `> 0.05 and < 0.5`，据守改造把值定在 0.05 正好压在开区间下沿上。
+    # 这条真正要守的是两端：不是零（留一点"总有个人沉不住气"的意外感）、也不能高到"人人都被引走"。
+    # 而且从这批起它只对**明写的巡逻兵与反应小组**生效 —— 据守者由 `_may_leave_post()` 拦住，
+    # 抽到什么概率都不动（见本文件新增的那条"隔壁房开枪不离岗"）。
+    _ok(Enemy.ROAM_CHANCE >= 0.02 and Enemy.ROAM_CHANCE <= 0.25,
+        "离岗是个小概率（%.0f%%，允许带 2%%~25%%），不是人人都被引走" % (Enemy.ROAM_CHANCE * 100.0))
     var buds := _group("buddies")
     if buds.size() > 0:
         var near := es[1] as Enemy
@@ -5738,6 +5845,143 @@ func _check_sound_anchoring() -> void:
     far.call("_physics_process", 0.02)   # 2026-10：AI 逻辑整体挪到固定物理帧，回落与回巡逻在 _physics_process 里
     _ok(int(far.state) == int(Enemy.State.PATROL),
         "安静下来之后走动着的人也能回巡逻（以前这条要 not _nav_active，永远卡住）")
+
+
+## 夹具复原：把测试期间改过的敌人状态原样还回去，并**取消他正在执行的那道导航命令**。
+## 不这么做会有两种假象：① "我为测试派出去的人"走进门洞占住它，后面的门测试全红
+## （本轮实测就是 `close_door 后回到闭合态`／`按住交互键＝缓速开门`／`触发门秒表` 三条一起红，
+## 而 `Door.doorway_occupied()` 正是靠角色层找人）；② 带着被扣掉的士气与目击计数去影响后面的投降判定。
+func _restore_enemy(e: Enemy, keep: Dictionary) -> void:
+    var nv: NavigationAgent3D = e.get("_nav")
+    # 4.7 的 NavigationAgent3D **没有 `stop_navigation()`**（3.x 的 API，写上去就是
+    # 「Nonexistent function」并中断整个夹具函数 —— 本轮实测踩过）。取消一道导航命令
+    # 的等价写法：把目标点设成他自己脚下，路径当场走完。
+    if nv != null:
+        nv.target_position = e.global_position
+    e.set("_nav_active", bool(keep.get("nav", false)))
+    e.set("state", int(keep.get("st", int(e.state))))
+    e.set("alertness", float(keep.get("al", e.alertness)))
+    e.morale = float(keep.get("mo", e.morale))
+    if keep.has("wd"):
+        e.set("_witness_deaths", int(keep["wd"]))
+    if keep.has("sp"):
+        e.set("_suspicious_pos", keep["sp"])
+    if keep.has("face_t"):
+        e.set("_face_timer", float(keep["face_t"]))
+
+
+## 据守闸门的行为账（2026-10-11 第 2 批 2B）。## 制作者的规格是一句话：「听到动静 ≠ 去找」——惊动的是朝向与戒备，不是目的地。
+## 每条都是**成对**写的：同一件事，据守者不该做、明写的巡逻兵/反应小组该做。
+## 只测"不该做"的那一半，绿灯可能只是夹具把两个人都冻住了（这条纪律是 2026-10-10 用四条假红换来的）。
+func _check_hold_gate() -> void:
+    print("[TEST] 据守闸门：听到动静不等于去找")
+    var hold_one: Enemy = null
+    var roam_one: Enemy = null
+    for n in _group("enemies"):
+        var e := n as Enemy
+        if e == null or e.state == Enemy.State.DEAD or e.out_of_fight():
+            continue
+        if e.behavior == "patrol" or e.behavior == "rush":
+            if roam_one == null:
+                roam_one = e
+        elif hold_one == null and e.patrol_points.size() > 0:
+            hold_one = e
+    if hold_one == null or roam_one == null:
+        _ok(false, "闸门要两种人都在场上才测得出来（据守 %s / 会走的 %s）" % [
+            "无" if hold_one == null else "有", "无" if roam_one == null else "有"])
+        return
+    # 声源摆在两人各自哨位 6m 外：这既在「值得离开口」的响应半径(18m)内、又在绳(HOME_R 7.5m)内，
+    # 所以"该过去看的人"一定拿得到导航目标 —— 否则下面那半边的对照就是空的。
+    var h_at: Vector3 = hold_one.call("_home")
+    var r_at: Vector3 = roam_one.call("_home")
+    var shout_h: Vector3 = h_at + Vector3(6.0, 0.0, 0.0)
+    var shout_r: Vector3 = r_at + Vector3(6.0, 0.0, 0.0)
+    var hold_moves := false
+    var roam_moves := false
+    var probe_res: Array = []
+    for probe in [[hold_one, shout_h, "据守"], [roam_one, shout_r, "%s" % roam_one.behavior]]:
+        var who := probe[0] as Enemy
+        var snd: Vector3 = probe[1]
+        # 夹具复原要复原到抓到的原状，不是"我以为的默认值"：下面紧接着是门的六种交互
+        # 与队友指挥，读的是同一个关卡。留一道真导航命令在谁身上，谁就会走过去占住门洞 ——
+        # 本轮「close_door 后回到闭合态」「按住交互键＝缓速开门」「触发门秒表」三条
+        # 就是这么被弄红的（`Door.doorway_occupied()` 靠角色层找人，而洞口站着我为测试派出去的人）。
+        var keep := {"al": float(who.alertness), "st": int(who.state), "morale": float(who.morale),
+            "wd": int(who.get("_witness_deaths")), "nav": bool(who.get("_nav_active")),
+            "sp": who.get("_suspicious_pos"), "face_t": float(who.get("_face_timer"))}
+        who.set("alertness", 60.0)
+        who.set("state", Enemy.State.PATROL)
+        who.set("_nav_active", false)
+        who._on_heard(snd, 46.0, SoundBus.GUNSHOT, null)
+        var moves: bool = bool(who.get("_nav_active"))
+        probe_res.append([String(probe[2]), moves, who, keep, snd])
+    for r in probe_res:
+        var who2 := r[2] as Enemy
+        var keep2: Dictionary = r[3]
+        _restore_enemy(who2, keep2)
+        print("      %s：响枪 6m → _nav_active=%s（复原到 姿态%s/状态%d/警觉%.0f）" % [
+            String(r[0]), str(bool(r[1])), who2.behavior, int(who2.state), who2.alertness])
+    hold_moves = bool(probe_res[0][1])
+    roam_moves = bool(probe_res[1][1])
+    _ok(hold_moves == false,
+        "据守者听到 6m 内的枪声只转身抬枪，不发导航目标（%s）" % hold_one.name)
+    _ok(roam_moves,
+        "同样一枪，明写的 %s 还是会过去看（闸门没有把腿一起废掉）" % roam_one.behavior)
+    # 失去视线之后不许去搜：SEARCH 只留给巡逻兵与反应小组
+    var st_keep := int(hold_one.state)
+    hold_one.set("state", Enemy.State.PATROL)
+    hold_one.call("_enter_search")
+    _ok(int(hold_one.state) != int(Enemy.State.SEARCH),
+        "据守者根本不进 SEARCH 态（看不见玩家时原地戒备，而不是满屋找）")
+    hold_one.set("state", st_keep)
+    # 同伴倒在面前也不许冲过去（旧代码：PATROL/SUSPICIOUS 下 _alert_to(尸体位)）
+    var victim: Enemy = null
+    for n in _group("enemies"):
+        var e := n as Enemy
+        if e == null or e == hold_one or e.state == Enemy.State.DEAD:
+            continue
+        if e.global_position.distance_to(hold_one.global_position) < 12.0 \
+                and absf(e.global_position.y - hold_one.global_position.y) < 2.2:
+            victim = e          # 必须真在同一层、14m 内，否则 _on_other_died 自己就返回，断言恒真
+            break
+    if victim == null:
+        _ok(false, "目击那条要有个 12m 内同层的同伴可死（环境不满足，这条不算过）")
+    else:
+        var kw := {"st": int(hold_one.state), "al": float(hold_one.alertness),
+            "mo": float(hold_one.morale), "wd": int(hold_one.get("_witness_deaths")),
+            "nav": bool(hold_one.get("_nav_active"))}
+        hold_one.set("state", Enemy.State.PATROL)
+        hold_one.set("_nav_active", false)
+        var d0 := hold_one.global_position.distance_to(victim.global_position)
+        hold_one._on_other_died(victim)
+        var moved_to_body := bool(hold_one.get("_nav_active"))
+        _restore_enemy(hold_one, kw)
+        _ok(not moved_to_body,
+            "目击同伴倒下也不冲向尸体（离尸 %.1fm，只转向+抬枪；旧行为是导航过去）" % d0)
+    # 警报广播不跨层：二楼的人发现玩家，一楼的据守者不该被叫走
+    var sender: Enemy = null
+    for n in _group("enemies"):
+        var e := n as Enemy
+        if e == null or e == hold_one or e.state == Enemy.State.DEAD:
+            continue
+        if absf(e.global_position.y - hold_one.global_position.y) >= 2.2 \
+                and e.global_position.distance_to(hold_one.global_position) < 20.0:
+            sender = e
+            break
+    if sender == null:
+        print("      本局没有「20m 内但差一层」的配对可用 —— 跨层这条只由北仓/商场那两本的账间接守")
+    else:
+        var ka := {"al": float(hold_one.alertness), "st": int(hold_one.state),
+            "nav": bool(hold_one.get("_nav_active")), "sp": hold_one.get("_suspicious_pos"),
+            "face_t": float(hold_one.get("_face_timer"))}
+        hold_one.set("_nav_active", false)
+        hold_one.call("_on_alert_share", sender, sender.global_position)
+        var called_away := bool(hold_one.get("_nav_active"))
+        _restore_enemy(hold_one, ka)
+        _ok(not called_away,
+            "隔层传来的警报不把他叫走（ sender 在 %.1fm 外、差 %.1fm 层）" % [
+                hold_one.global_position.distance_to(sender.global_position),
+                absf(sender.global_position.y - hold_one.global_position.y)])
 
 
 ## 制作人 2026-10-07 要的六种门行为：点按开小缝 / 身体推多少开多少 / 关得掉 /

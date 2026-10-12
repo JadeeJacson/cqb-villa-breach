@@ -52,10 +52,11 @@ const SPAWNS := [
     {"pos": Vector3(6.5, 0.1, -6.0), "patrol": [Vector3(6.5, 0.1, -6.0), Vector3(7.8, 0.1, -4.2)], "behavior": "hold"},
     {"pos": Vector3(7.6, 0.1, -0.6), "patrol": [Vector3(7.6, 0.1, -0.6), Vector3(5.4, 0.1, -0.4)]},
     {"pos": Vector3(7.5, 0.1, 5.5), "patrol": [Vector3(7.5, 0.1, 5.5), Vector3(4.0, 0.1, 6.5)]},
-    {"pos": Vector3(2.6, 0.1, 3.0), "patrol": [Vector3(2.6, 0.1, 3.0), Vector3(2.6, 0.1, 0.6)]},
+    # 这两格是本图的两个反应小组：离装卸口最近的两块室内空地，玩家从月台进来就会压上前来。
+    {"pos": Vector3(2.6, 0.1, 3.0), "patrol": [Vector3(2.6, 0.1, 3.0), Vector3(2.6, 0.1, 0.6)], "behavior": "rush"},
     {"pos": Vector3(-2.8, 0.1, -7.2), "patrol": [Vector3(-2.8, 0.1, -7.2), Vector3(-4.6, 0.1, -7.2)], "behavior": "hold"},
     {"pos": Vector3(-9.0, 0.1, -4.0), "patrol": [Vector3(-9.0, 0.1, -4.0), Vector3(-9.2, 0.1, -6.4)], "behavior": "hold"},
-    {"pos": Vector3(0.0, 0.1, 0.5), "patrol": [Vector3(0.0, 0.1, 0.5), Vector3(-2.6, 0.1, 0.4)]},
+    {"pos": Vector3(0.0, 0.1, 0.5), "patrol": [Vector3(0.0, 0.1, 0.5), Vector3(-2.6, 0.1, 0.4)], "behavior": "rush"},
     {"pos": Vector3(-4.4, 0.1, -3.0), "patrol": [Vector3(-4.4, 0.1, -3.0), Vector3(-1.8, 0.1, -3.2)]},
     {"pos": Vector3(7.5, 0.1, 8.5), "patrol": [Vector3(7.5, 0.1, 8.5), Vector3(7.2, 0.1, 10.6)]},
     {"pos": Vector3(-1.2, 0.1, 0.8), "patrol": [Vector3(-1.2, 0.1, 0.8), Vector3(-4.0, 0.1, 1.0)]},
@@ -502,12 +503,15 @@ static func assign_kinds(picked: Array, plan: Dictionary) -> Dictionary:
     var kinds := {}
     for i in mini(int(plan.get("marksmen", 2)), long_shot.size()):
         kinds[long_shot[i]] = Enemy.Kind.MARKSMAN
+    # 反应小组 = 表里明写 behavior=="rush" 的那两格。以前按"z>=0 且非狙击手"撒 3 个 RUSH 兵种，
+    # 落点大半是据守岗 —— 兵种跟着坐标、姿态跟着另一套坐标，两边会打架。
     var rush_left := int(plan.get("rush", 3))
     for idx in picked:
         if rush_left <= 0:
             break
-        var q: Vector3 = SPAWNS[idx]["pos"]
-        if kinds.has(idx) or q.z < 0.0:
+        if kinds.has(idx):
+            continue
+        if _behavior_for(SPAWNS[idx]["pos"] as Vector3) != "rush":
             continue
         kinds[idx] = Enemy.Kind.RUSH
         rush_left -= 1
@@ -523,13 +527,22 @@ const PLAN_STD := {"enemies": 12, "marksmen": 2, "rush": 3}
 ##   其余（走廊 / 中段中部 / 办公块 / 院-办公交界）→ ""（spawn 时退回 Enemy.behavior_of_kind）
 ## SPAWN 字典里写了 "behavior" 字段可以显式覆盖，比如「院门口站个步枪哨兵守门不冲」。
 static func _behavior_at(pos: Vector3) -> String:
-    if pos.z < -3.0:
-        return "hold"
-    if pos.z >= 0.0 and pos.x < 2.0:
-        return "rush"
-    if pos.z > 4.0:
-        return "rush"
-    return ""
+    # 2026-10-11 据守改造。原来这三条是按坐标带猜的：后段 z<-3 → hold、
+    # 「装卸口前 -3<=z<=4 且 x<2」与「z>4」→ rush，于是本图一开局就有 4~5 个主动出击的人，
+    # 与审查稿 2.2 要的「70~80% 据守、每图 0~2 个反应小组」直接冲突。
+    # 现在：只有**院子里**那两格算外围巡逻（10%），反应小组由表里明写 behavior="rush" 的行决定（2 个），
+    # 库房内一律据守。
+    if pos.y > -1.0 and pos.z > 4.0:
+        return "patrol"     # 院：(7.5,5.5) 与 (7.5,8.5)
+    return ""               # 其余一律据守（兜底 = hold）
+
+
+## 表里明写 > 坐标推算。assign_kinds 与 spawn_enemies 都问这一个函数，兵种才不会再落到相反的姿态上。
+static func _behavior_for(pos: Vector3) -> String:
+    for def in SPAWNS:
+        if (def["pos"] as Vector3) == pos and String(def.get("behavior", "")) != "":
+            return String(def["behavior"])
+    return _behavior_at(pos)
 
 static var _used: Array[Vector3] = []
 

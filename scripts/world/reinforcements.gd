@@ -114,6 +114,10 @@ func _spawn_one(kind: int) -> bool:
         var at := _snap(raw)
         var e := Enemy.new()
         e.kind = kind                 # Enemy.Kind 就是 int，别再 as 一遍绕自己
+        # 增援就是"反应小组"，不是据守者：2026-10-11 据守改造之后 behavior 默认是 hold，
+        # 而 `_may_leave_post()` 会拦住据守者的一切离岗 —— 不显式标 rush，这支援军会
+        # 在门口被自己的闸门冻住（下面那句 `_enter_alert` 就走不动了）。
+        e.behavior = "rush"
         _host.add_child(e)
         e.position = at
         # **巡逻线的第一个点就是这支队伍的"家"**：v3.6 那条"听觉按哨位归属"把每个人被声音引去的

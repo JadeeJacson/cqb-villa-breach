@@ -38,8 +38,14 @@ const SPAWNS := [
     {"pos": Vector3(0, 0.1, 4.5), "patrol": [Vector3(0, 0.1, 4.5), Vector3(1.5, 0.1, 3.8), Vector3(-1.5, 0.1, 4.2)]},
     {"pos": Vector3(-6, 0.1, -2), "patrol": [Vector3(-6, 0.1, -2), Vector3(-4, 0.1, 2), Vector3(-7, 0.1, 3)]},
     {"pos": Vector3(7, 0.1, 3), "patrol": [Vector3(7, 0.1, 3), Vector3(7.5, 0.1, 0.5), Vector3(6, 0.1, 4.5)]},
-    {"pos": Vector3(1, 0.1, -1), "patrol": [Vector3(1, 0.1, -1), Vector3(3, 0.1, 0.5), Vector3(0.5, 0.1, -3.5)]},
-    {"pos": Vector3(-4, 0.1, -9), "patrol": [Vector3(-4, 0.1, -9), Vector3(-2, 0.1, -12), Vector3(2, 0.1, -9.5)]},
+    # 客厅中央这一格是本图唯一的反应小组（behavior="rush"）：玩家一进门，
+    # 全屋只有他会主动压上来 —— 据守改造后要的就是"这栋楼里有一个人是机动兵力"。
+    {"pos": Vector3(1, 0.1, -1), "patrol": [Vector3(1, 0.1, -1), Vector3(3, 0.1, 0.5), Vector3(0.5, 0.1, -3.5)], "behavior": "rush"},
+    # 这一格原来在 (-4, 0.1, -9)：±0.6m 的抖动盒正好盖到**泳池北沿**（pool_rim 在 (-4.5,0.425,-10.5)，
+    # 顶面约 0.93m）。旧世界里他是巡逻兵、开局就走开了，看不出问题；据守改造之后他站着不动，
+    # 就整天骑在池沿上（实测落点 y=1.04、离最近导航面 1.15m，回归的可达性账当场报新坏）。
+    # 往南挪 1.6m 到 patio 与池沿之间的空地上，巡逻线一个字没动。
+    {"pos": Vector3(-4, 0.1, -7.4), "patrol": [Vector3(-4, 0.1, -7.4), Vector3(-2, 0.1, -12), Vector3(2, 0.1, -9.5)]},
     {"pos": Vector3(1, 3.3, 4.5), "patrol": [Vector3(1, 3.3, 4.5), Vector3(-1, 3.3, 4), Vector3(3.2, 3.3, 4.2)]},
     {"pos": Vector3(-5.5, 3.3, -1), "patrol": [Vector3(-5.5, 3.3, -1), Vector3(-7, 3.3, 1.5), Vector3(-4, 3.3, -3)]},
     {"pos": Vector3(3.8, 3.3, -1.5), "patrol": [Vector3(3.8, 3.3, -1.5), Vector3(4.6, 3.3, 0.5)]},
@@ -1182,12 +1188,49 @@ static func assign_kinds(picked: Array, plan: Dictionary) -> Dictionary:
     var kinds := {}   # idx -> Enemy.Kind
     for i in mini(int(plan.get("marksmen", 2)), upstairs.size()):
         kinds[upstairs[i]] = Enemy.Kind.MARKSMAN
+    # 反应小组 = 表里明写 behavior=="rush" 的那几格（本图 1 个：客厅中央）。
+    # 以前这里按"一层且 z<0"撒 3 个 RUSH 兵种，落点全是据守岗 —— 兵种与姿态互相打架，
+    # 也让审查稿 2.2 要的"每图 0~2 个反应小组"落空。2026-10-11 据守改造：兵种跟着姿态走。
     var rush_left := int(plan.get("rush", 3))
     for idx in ground:
-        if rush_left > 0 and (SPAWNS[idx]["pos"] as Vector3).z < 0.0:
-            kinds[idx] = Enemy.Kind.RUSH
-            rush_left -= 1
+        if rush_left <= 0:
+            break
+        if kinds.has(idx):
+            continue
+        if _behavior_for(SPAWNS[idx]["pos"] as Vector3) != "rush":
+            continue
+        kinds[idx] = Enemy.Kind.RUSH
+        rush_left -= 1
     return kinds
+
+
+## 这张图的行为姿态推算（三级覆盖的中间一级）：
+##   SPAWN 字典里明写 "behavior" > 本函数按坐标推 > `Enemy.behavior_of_kind(kind)` 兜底。
+## 别墅以前**根本没有这一级**，也没有 behavior 键 —— `spawn_enemies` 压根不给 `e.behavior` 赋值，
+## 24 个哨位全员 ""；而 enemy.gd 只在三处读 behavior（`== "hold"` ×2、`== "rush"` ×1），
+## 从不比较 `== "patrol"`，所以 "" 一直等价于"巡逻/会追人"。这一条是 2026-10-11 核查抓到的：
+## **不先接上这条管道，四张表里改的默认姿态在别墅一律无效。**
+##
+## 2026-10-11 据守改造：只有**前院与门廊**算外围巡逻（3 格 / 24 ≈ 12.5%），屋里各处一律据守；
+## 反应小组由表里明写 `behavior="rush"` 的行决定（本图 1 个：客厅中央那格）。
+static func _behavior_at(pos: Vector3) -> String:
+    # 第一版把巡逻带画在「前院与门廊 z>3.5」，跑出来场上一个巡逻兵都没有 ——
+    # 那三格 ((2,11)/(0.5,7.8)/(0,4.5)) 离出生点 (0,0.15,13.2) 只有 2.97/5.4/8.7m，
+    # 全部被 LANDING_SAFE=9m 的着陆圈剔掉，标什么都不会 spawn 出来。
+    # 现在画在**一层西翼与后屋**：四格都离出生点 16~21m、都在可行走上（不在车库/地下室那几块孤岛上），
+    # 占 24 格里的 17%，正落在「10~20% 外围巡逻」那条规格里。
+    if pos.y < 1.0 and pos.z < -1.5 and pos.x < -2.0:
+        return "patrol"     # (-6,-2)、(-4,-7.4)、(-2.6,-6.9)、(-7.4,-5.4)
+    return ""               # 其余一律据守（兜底 = hold）
+
+
+## 表里明写 > 坐标推算。`assign_kinds` 与 `spawn_enemies` 都问这一个函数，
+## 免得两边各写一套 —— 兵种跟着 A、姿态跟着 B，就会出现"冲锋兵蹲着守点"。
+static func _behavior_for(pos: Vector3) -> String:
+    for def in SPAWNS:
+        if (def["pos"] as Vector3) == pos and String(def.get("behavior", "")) != "":
+            return String(def["behavior"])
+    return _behavior_at(pos)
 
 
 static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary = {}) -> int:
@@ -1216,6 +1259,13 @@ static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary = {}) -> int:
             e.patrol_points.append(p)
         # 小队编号：同层同区算一队（前院/一层/二楼/地下室/侧院）
         e.squad_id = _squad_of(pos)
+        # 行为姿态：SPAWN 字典 > 坐标推算 > kind 推算（与北仓/商场/旅舍同一套三级覆盖）
+        var desired: String = String(def.get("behavior", ""))
+        if desired == "":
+            desired = _behavior_at(pos)
+        if desired == "":
+            desired = Enemy.behavior_of_kind(e.kind)
+        e.behavior = desired
         used_positions.append(e.position)
         count += 1
     return count

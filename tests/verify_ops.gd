@@ -384,7 +384,22 @@ func _tick_rescue(which: String = "别墅") -> void:
         _nudge(pl, h0.global_position + Vector3(1.5, 0.0, 0.0))
         await get_tree().physics_frame
     var moved := h0.global_position.distance_to(origin)
-    _ok(moved > 3.0, "玩家贴身带了他 4 秒，他真走了 %.1fm（他那一档 1.55 m/s）" % moved)
+    # 现场打印（2026-10-12 据守改造这一轮加的）：这一条从"走 3m+"掉到 1.8m，
+    # 而方向是对的、最后也确实走进了撤离圈 —— 形状像"被挡住"而不是"没在走"。
+    # 据守之后人会**站在原地不动**，以前他走开了就不会挡道，所以先把"贴身的是谁"量出来。
+    var nearest_foe := 99.0
+    var nearest_who := "-"
+    for e in get_tree().get_nodes_in_group("enemies"):
+        var en := e as Node3D
+        if en == null:
+            continue
+        var d := en.global_position.distance_to(h0.global_position)
+        if d < nearest_foe:
+            nearest_foe = d
+            nearest_who = "%s 姿态%s 状态%d" % [String(en.name), String((e as Enemy).behavior),
+                int((e as Enemy).state)]
+    _ok(moved > 3.0, "玩家贴身带了他 4 秒，他真走了 %.1fm（他那一档 1.55 m/s）｜离他最近的嫌犯 %.2fm：%s" % [
+        moved, nearest_foe, nearest_who])
     var closer := origin.distance_to(ex) - h0.global_position.distance_to(ex)
     _ok(closer > 1.0, "而且走的方向是撤离点（离它近了 %.1fm）" % closer)
 
