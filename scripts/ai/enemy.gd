@@ -2494,9 +2494,16 @@ func _set_gun_pitch(world_pitch: float, k: float) -> void:
     var fwd := -_gun.global_transform.basis.z
     var now := asin(clampf(fwd.y, -1.0, 1.0))
     _gun_pitch += (world_pitch - now) * k
-    var base := HumanoidRig.weapon_hand_local()
-    _gun.transform = Transform3D(
-        base.basis * Basis.from_euler(Vector3(_gun_pitch, 0.0, 0.0)), base.origin)
+    _gun.transform = HumanoidRig.weapon_pitch_transform(_gun_pitch)
+    _aim_support_hand()
+
+
+## 左手托护木：护木点跟着枪俯仰走，手必须跟着 —— 这是 3C 那套两骨 IK 的唯一消费者。
+## 规矩（哪几个姿势接管、极向量往哪弯）在 HumanoidRig.support_hand_on 里，敌人和队友共用。
+func _aim_support_hand() -> void:
+    if _rig == null:
+        return
+    _rig.support_hand_on(_gun)
 
 
 func _update_rig(delta: float) -> void:

@@ -1241,9 +1241,10 @@ func _set_gun_pitch(world_pitch: float, k: float) -> void:
     var fwd := -_gun.global_transform.basis.z
     var now := asin(clampf(fwd.y, -1.0, 1.0))
     _gun_pitch += (world_pitch - now) * k
-    var base := HumanoidRig.weapon_hand_local()
-    _gun.transform = Transform3D(
-        base.basis * Basis.from_euler(Vector3(_gun_pitch, 0.0, 0.0)), base.origin)
+    # 与 enemy.gd 同一把式子：绕右手握点转 + 左手用两骨 IK 跟住护木。
+    # 队友原来抄的是同一份"只掰枪不掰手"的代码，所以俯仰一变他也托着空气开枪。
+    _gun.transform = HumanoidRig.weapon_pitch_transform(_gun_pitch)
+    _rig.support_hand_on(_gun)
 
 
 func _update_rig(delta: float) -> void:

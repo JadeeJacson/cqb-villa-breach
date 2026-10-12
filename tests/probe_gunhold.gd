@@ -141,6 +141,78 @@ func _run() -> void:
         _check("%s 走路时手没甩脱" % pose, worst <= WALK_DRIFT,
             "最大漂移 %.3f <= %.2f" % [worst, WALK_DRIFT])
 
+    print("=== 枪口俯仰时两只手还在握点上（2026-10-12 3C 新增）===")
+    # 这一段以前根本没有 —— 全部判据都在俯仰 0° 量手，而 `_set_gun_pitch` 只转枪不转手，
+    # 所以"俯仰一变左手就脱把"这个洞从项目第一天绿到今天。
+    # 现在把枪按运行时的同一个式子（HumanoidRig.weapon_pitch_transform）转起来，
+    # 左手交给两骨 IK 跟护木，右手靠"绕握点转"天然不脱。
+    for pose in ["relaxed", "aim"]:
+        for deg in [0.0, 15.0, 30.0, -20.0]:
+            rig.set_pose_named(pose)
+            _settle(rig, 0.6)
+            var worst_r := 0.0
+            var worst_l := 0.0
+            for i in 40:
+                gun.transform = HumanoidRig.weapon_pitch_transform(deg_to_rad(deg))
+                rig.support_hand_on(gun)    # 走游戏同一句：不在探针里另立一套"什么时候接管"的规矩
+                rig.update(1.0 / 60.0, 0.0)
+                worst_r = maxf(worst_r, rig.joint("Hand_R").global_position.distance_to(
+                    gun.to_global(HumanoidRig.GRIP_LOCAL)))
+                worst_l = maxf(worst_l, rig.joint("Hand_L").global_position.distance_to(
+                    gun.to_global(HumanoidRig.FORE_LOCAL)))
+            print("  %-8s 俯仰 %+5.0f°  右手离握把 %.3f  左手离护木 %.3f" % [
+                pose, deg, worst_r, worst_l])
+            _check("%s 俯仰 %+0.f° 右手不脱握把" % [pose, deg], worst_r <= TOL,
+                "%.3f <= %.2f" % [worst_r, TOL])
+            _check("%s 俯仰 %+0.f° 左手不脱护木" % [pose, deg], worst_l <= TOL,
+                "%.3f <= %.2f" % [worst_l, TOL])
+    rig.clear_hand_targets()
+    # 反证：把 IK 关掉，同一套俯仰必须量到脱手 —— 否则上面那 8 条绿灯
+    # 可能只是"枪压根没转起来"或者"手本来就碰得到"。
+    rig.set_pose_named("aim")
+    _settle(rig, 0.6)
+    var no_ik := 0.0
+    for i in 40:
+        gun.transform = HumanoidRig.weapon_pitch_transform(deg_to_rad(30.0))
+        rig.update(1.0 / 60.0, 0.0)
+        no_ik = maxf(no_ik, rig.joint("Hand_L").global_position.distance_to(
+            gun.to_global(HumanoidRig.FORE_LOCAL)))
+    print("  反证：关掉 IK、俯仰 30°，左手离护木 %.3f" % no_ik)
+    _check("反证：没有 IK 时左手确实会脱把（这条要红着才对，所以判 >TOL）",
+        no_ik > TOL, "%.3f > %.2f" % [no_ik, TOL])
+
+    # 极限档：servo −59°（= 世界 −35°，就是往楼下那个人瞄）时，肩到护木已经顶到臂长上限，
+    # 手会短两三厘米。这不是脱把，是胳膊不够长 —— 所以单独一档、单独一个宽阈，
+    # 并把"够不着多少"和"臂长上限"一起打出来：下次这条红了，去找的是高低差，不是 IK。
+    rig.set_pose_named("aim")
+    _settle(rig, 0.6)
+    var arm := HumanoidRig._bone_len("LowerArm_L") + HumanoidRig._bone_len("Hand_L")
+    var worst_x := 0.0
+    var span := 0.0
+    for i in 40:
+        gun.transform = HumanoidRig.weapon_pitch_transform(deg_to_rad(-58.7))
+        rig.support_hand_on(gun)
+        rig.update(1.0 / 60.0, 0.0)
+        var t2: Vector3 = gun.to_global(HumanoidRig.FORE_LOCAL)
+        span = maxf(span, rig.joint("UpperArm_L").global_position.distance_to(t2))
+        worst_x = maxf(worst_x, rig.joint("Hand_L").global_position.distance_to(t2))
+    print("  极限档 servo −59°：肩→护木 %.3fm（臂长 %.2fm）  左手离护木 %.3f" % [span, arm, worst_x])
+    _check("极限档（往楼下瞄）左手仍贴在护木附近", worst_x <= 0.06,
+        "%.3f <= 0.06；差的是臂长够不着的那截，不是约束没接上" % worst_x)
+
+    # 交回姿势表：取消 IK 之后手臂必须**走回**静态姿势的位置。
+    # 这条专抓两个坑：① clear 不置 _rev → update() 静止早退，手永远冻在 IK 那一帧；
+    # ② clear 不把当前朝向折算回 _current → 取消的那一帧手臂瞬移。
+    # 先把枪摆回俯仰 0°（姿势表就是按 0° 解的），才谈得上"回到姿势表的位置"。
+    gun.transform = HumanoidRig.weapon_hand_local()
+    rig.clear_hand_targets()
+    _settle(rig, 0.6)
+    var back := rig.joint("Hand_L").global_position.distance_to(
+        gun.to_global(HumanoidRig.FORE_LOCAL))
+    print("  取消 IK、枪回俯仰 0°：左手离护木 %.3f（应贴回姿势表解出的位置）" % back)
+    _check("取消 IK 后左手走回姿势表位置（不冻在 IK 那一帧）", back <= TOL,
+        "%.3f <= %.2f" % [back, TOL])
+
     print("")
     print("=========================================")
     print("PASS %d   FAIL %d" % [_pass, _fail])
