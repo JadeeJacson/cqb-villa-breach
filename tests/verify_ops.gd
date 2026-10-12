@@ -380,8 +380,25 @@ func _tick_rescue(which: String = "别墅") -> void:
             "玩家在 20m 外时他原地等（挪了 %.2fm，该 <0.5m）" % h0.global_position.distance_to(origin))
     _ok(not bool(holes[0].get("evacuated")), "还没送到")
 
+    # 归因结论（2026-10-12）：他卡在 (-7.4,-2.6)、路径存在（47 点、末点差 0.00m）、推门 0 次
+    # —— 因为挡他的那道门**锁着**：`level_builder.gd:1035` 客厅→储藏室那道 `locked=true`，
+    # 而 `hostage.gd:159` 明确跳过 locked 门（注释：上锁的门他开不了，那是玩家的事）。
+    # 被测没错，是夹具缺了前置：要测"玩家带着他走"，得先把玩家该做的那件事做掉。
+    var unlocked := 0
+    for n in get_tree().get_nodes_in_group("doors"):
+        var d := n as Door
+        if d != null and d.is_locked() and d.global_position.distance_to(h0.global_position) < 3.2:
+            d.set("locked", false)
+            d.swing_open(h0.global_position)
+            unlocked += 1
+    _ok(unlocked >= 1, "护送之前先把挡在他那道锁门开了（开了 %d 扇）—— 人质不会开锁，这是玩家的活" % unlocked)
+
     for i in 240:
-        _nudge(pl, h0.global_position + Vector3(1.5, 0.0, 0.0))
+        # 落点从"人质东侧 1.5m"改成"沿路线在他身后 2m"：牵引只要求 8m 内，摆在他正前方
+        # 等于夹具站在他要走的路上。**这不是本次红的原因**（改成身后仍然 1.8m，见下面的归因），
+        # 但它会让"最近嫌犯"这类现场读数混进玩家自己，所以留着这个改法。
+        var behind := (h0.global_position - Vector3(ex.x, h0.global_position.y, ex.z)).normalized()
+        _nudge(pl, h0.global_position + behind * 2.0)
         await get_tree().physics_frame
     var moved := h0.global_position.distance_to(origin)
     # 现场打印（2026-10-12 据守改造这一轮加的）：这一条从"走 3m+"掉到 1.8m，
@@ -398,8 +415,29 @@ func _tick_rescue(which: String = "别墅") -> void:
             nearest_foe = d
             nearest_who = "%s 姿态%s 状态%d" % [String(en.name), String((e as Enemy).behavior),
                 int((e as Enemy).state)]
-    _ok(moved > 3.0, "玩家贴身带了他 4 秒，他真走了 %.1fm（他那一档 1.55 m/s）｜离他最近的嫌犯 %.2fm：%s" % [
-        moved, nearest_foe, nearest_who])
+    # 归因要用被测自己的账，不是我猜的：hostage.gd 里 `卡住 1.2s` 就 stuck_events += 1，
+    # 然后 _push_a_door() 失败才 _sidestep()（hostage.gd:120-128）。
+    # 这两个数一分开，"卡在门上"和"卡在墙上"就是两件事。
+    var leash_msg := "玩家贴身带了他 4 秒，他真走了 %.1fm（他那一档 1.55 m/s）｜最近嫌犯 %.2fm：%s｜卡住 %d 次｜推门 %d 次｜他在 %s｜离撤离点 %.1fm"
+    # 再往下一层：卡住 2 次而推门 0 次，说明挡他的不是门板，是几何或**根本没有路**。
+    # 用被测自己那张导航图问一遍（optimize=false + 逐点比终点，与 verify.gd 同一把尺子）：
+    # 他脚下在不在导航面上、从这里到撤离点走不走得到。走不到就是地图缺陷，不是牵引逻辑的错。
+    var nav_map: RID = _main.get_world_3d().navigation_map
+    var hole_pos: Vector3 = h0.global_position
+    var snap: Vector3 = NavigationServer3D.map_get_closest_point(nav_map, hole_pos)
+    var to_exfil: Vector3 = Vector3(ex.x, hole_pos.y, ex.z)
+    var snap2: Vector3 = NavigationServer3D.map_get_closest_point(nav_map, to_exfil)
+    var route := NavigationServer3D.map_get_path(nav_map, snap, snap2, false)
+    var route_gap := 999.0
+    if route.size() >= 2:
+        route_gap = (route[route.size() - 1] as Vector3).distance_to(snap2)
+    _ok(moved > 3.0, leash_msg % [moved, nearest_foe, nearest_who,
+        int(h0.get("stuck_events")), int(h0.get("door_pushes")),
+        "(%.1f, %.1f, %.1f) 吸附偏 %.2fm" % [hole_pos.x, hole_pos.y, hole_pos.z, snap.distance_to(hole_pos)],
+        hole_pos.distance_to(ex)])
+    _ok(snap.distance_to(hole_pos) <= 0.9 and route_gap <= 1.2,
+        "他站的这块地本身走得到撤离点（吸附偏 %.2fm、路径末点差 %.2fm、折线 %d 点）" % [
+            snap.distance_to(hole_pos), route_gap, route.size()])
     var closer := origin.distance_to(ex) - h0.global_position.distance_to(ex)
     _ok(closer > 1.0, "而且走的方向是撤离点（离它近了 %.1fm）" % closer)
 

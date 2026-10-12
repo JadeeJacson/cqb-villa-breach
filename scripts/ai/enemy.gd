@@ -522,6 +522,8 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
     if state == State.DEAD or state == State.ARRESTED:
         return
+    if not _post_set:
+        _setup_post()                 # 岗位朝向：等 builder 把 patrol/behavior 写完的那一帧
     if _blind_timer > 0.0:
         _blind_timer -= delta
     if _player_fired_timer > 0.0:
@@ -755,6 +757,58 @@ func _home() -> Vector3:
 
 
 ## ============================================================
+##  哨位朝向与"开局松懈"（2026-10-12 第 3 批 3B）
+## ============================================================
+## 审查稿 2.2 要的两件事并存：已戒备的人**枪口预瞄本房间的门口**，
+## 开局则有一部分人背对门在做事（给潜入与突袭留空间）。
+## 这两件都不需要新的地图数据：门在 group `doors` 里、`opening_center()` 给洞中心，
+## 同层用现成的 `|dy| < 2.2` 近似（真楼层表排在第 5 批的地图数据描述里，届时换掉这把尺子）。
+const LOOSE_PCT := 30               # 开局背对门的比例（按哨位坐标哈希定，可复现）
+const POST_DOOR_R := 12.0           # 找"本房间那道门"的搜索半径
+var home_yaw := 0.0                 # 岗位朝向：alert = 朝门，loose = 背门
+var stance := "alert"
+var _post_set := false
+
+
+## 离这个点最近、且在同一层的那道门的洞中心；找不到返回 Vector3.INF。
+## 运行时与测试共用这一个入口 —— 测试另写一套等价判断是档案里点名的错。
+func nearest_door(from: Vector3, max_d: float = POST_DOOR_R) -> Vector3:
+    var best := Vector3.INF
+    var best_d := max_d
+    for n in get_tree().get_nodes_in_group("doors"):
+        var d := n as Door
+        if d == null:
+            continue
+        var c := d.opening_center()
+        if absf(c.y - from.y) >= 2.2:
+            continue
+        var dd := Vector2(c.x - from.x, c.z - from.z).length()
+        if dd < best_d:
+            best_d = dd
+            best = c
+    return best
+
+
+## 岗位朝向在第一次物理帧里定：那时 builder 才把 pos / patrol / behavior 全写完。
+## （`spawn_enemies` 的顺序是 add_child → position → patrol_points → behavior，
+##  而 `_ready` 跑在 add_child 那一步，看不到 patrol_points。）
+func _setup_post() -> void:
+    _post_set = true
+    var h := _home()
+    var d := nearest_door(h)
+    if d == Vector3.INF:
+        home_yaw = rotation.y         # 孤房：没有门可瞄，保持出生朝向（账里单独数出来）
+    else:
+        var to := d - h
+        home_yaw = atan2(to.x, to.z) + PI     # 与 `_face_timer` 那条同一套角度约定
+    # 用坐标哈希而不是 randf()：抽全局随机流会重洗整局布点（档案里那条坑）。
+    if int(hash("%s|%d" % [str(h), GameState.mission])) % 100 < LOOSE_PCT:
+        stance = "loose"
+        home_yaw += PI                # 背对门
+    rotation.y = home_yaw
+
+
+## ============================================================
 ##  据守闸门（2026-10-11 第 2 批 2B）—— 制作者那句「听到动静 ≠ 去找」在代码里的唯一落点
 ## ============================================================
 ## 只有表里明写的巡逻兵（patrol）与反应小组（rush）会真的挪窝。据守者（hold，现在的默认）
@@ -810,6 +864,7 @@ func _react_to_sound(pos: Vector3, kind: StringName) -> void:
 
 func _enter_alert(pos: Vector3) -> void:
     state = State.ALERT
+    stance = "alert"                  # 被惊动之后不再"松懈"：从此进入预瞄账（2026-10-12 3B）
     _suspicious_pos = pos
     _suspect_look_timer = 0.0
     # 据守者不发导航目标：他原地举枪、朝声源方向缓步扫视（`_tick_alert` 只在 _nav_active 时才走）
@@ -938,6 +993,7 @@ func _alert_to(pos: Vector3) -> void:
         _enter_alert(pos)
         return
     state = State.SUSPICIOUS
+    stance = "alert"                  # 同上：惊动过一次，就不再算"松懈"（3B）
     _suspicious_pos = pos
     _suspect_look_timer = 0.0
     _face_pos = pos

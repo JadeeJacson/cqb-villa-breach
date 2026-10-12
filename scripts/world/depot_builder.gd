@@ -367,6 +367,9 @@ static func _furniture(nav: Node3D) -> void:
     for x in [-4.4, -0.8]:
         LB._kit_at(nav, "rack_tall", Vector3(x, 0.95, -6.0), PI * 0.5)
     LB._kit_at(nav, "rack_mid", Vector3(-6.2, 0.7, -3.6), PI * 0.5)
+    # 试过往西挪 0.8m 让门 (-1.55,0,-3.00) 的 95° 扫掠：swing 没降，反而多出
+    # navfit +1、anchors +1（挪过去的位置压住一格导航面）—— 实测不利，回退。
+    # 这一条蹭门板与那 8 条地下门同属"要重画一段几何"的档，留给第 5 批。
     LB._kit_at(nav, "rack_mid", Vector3(-2.6, 0.7, -3.6), PI * 0.5)
     # 库房里的托盘与工具
     LB._kit_at(nav, "crate_l", Vector3(1.2, 0.55, -7.2))
@@ -389,6 +392,10 @@ static func _furniture(nav: Node3D) -> void:
     LB._kit_at(nav, "workbench", Vector3(6.0, 0.425, 1.8))
     LB._kit_at(nav, "sofa_l", Vector3(8.45, 0.375, 2.4), PI * 0.5)   # 原来横在 (6.5, 3.3)：2.6m 长的沙发正好盖住「休息间 → 院」那道门（洞跨 x[6.95,8.05]），体检报洞内带宽 0.00m＝过不去；改成贴东墙立着
     LB._kit_at(nav, "table_coffee", Vector3(6.5, 0.21, 2.3))
+    # 试过沿南墙往东挪 0.8m 让门 (4.00,0,3.05) 的 95° 扫掠不蹭它：swing 确实 -1，
+    # 但那个位置压住一格导航面（体检 navfit 8→9）。实测不利，回退。
+    # 与 rack_mid 那条合起来说明：北仓剩的 10 条 swing 不是"挪个家具"能收的，
+    # 门洞、家具、导航面三者互相咬着，归第 5 批重画那一段几何一起处理。
     LB._kit_at(nav, "fridge", Vector3(4.6, 0.925, 3.3), PI * 0.5)
 
 

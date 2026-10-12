@@ -3264,6 +3264,8 @@ func _check_running() -> void:
     _ok(off_mesh == 0 and unreachable == 0,
         "全部敌人可从玩家出生点走到（逐点比终点，%d 人里 %d 个新坏 / %d 个已知不通）" % [
             walk_pts.size(), unreachable, nav_res["known"].size()])
+    # 预瞄与开局松懈要**在任何枪响之前**量：stance 一旦被惊动就单向转成 alert，之后就量不到"开局"了
+    _check_preaim()
     _check_viewmodel(p, wm)
     _check_gun_kit(p)
     _check_gun_select(p)
@@ -5868,6 +5870,65 @@ func _restore_enemy(e: Enemy, keep: Dictionary) -> void:
         e.set("_suspicious_pos", keep["sp"])
     if keep.has("face_t"):
         e.set("_face_timer", float(keep["face_t"]))
+
+
+## 岗位预瞄与开局松懈（2026-10-12 第 3 批 3B）。
+## 规格两句话：已戒备的人枪口对着本房间的门口；开局一部分人背对门在做事（给潜入留空间）。
+## 判据用被测自己的 `nearest_door()`（运行时与测试同一份），不另写一套等价判断。
+func _check_preaim() -> void:
+    print("[TEST] 门口预瞄与开局松懈并存")
+    var aim_ok := 0
+    var aim_bad := 0
+    var no_door := 0
+    var loose_ids := 0
+    var loose_back := 0
+    var roam_ids := 0
+    var roam_angles: Array[String] = []
+    var total := 0
+    for n in _group("enemies"):
+        var e := n as Enemy
+        if e == null or e.state == Enemy.State.DEAD or e.out_of_fight():
+            continue
+        total += 1
+        var d := e.nearest_door(e.call("_home"))
+        if d == Vector3.INF:
+            no_door += 1                  # 孤房：没有门可瞄，单独数出来，不算它偏
+            continue
+        var to := d - e.global_position
+        to.y = 0.0
+        var facing := -e.global_transform.basis.z
+        facing.y = 0.0
+        var dotf := facing.normalized().dot(to.normalized())
+        var ang := rad_to_deg(acos(clampf(dotf, -1.0, 1.0)))     # 4.7 没有 acosf()，写 acos()
+        if e.stance == "loose":
+            loose_ids += 1
+            if dotf < 0.0:
+                loose_back += 1
+            else:
+                print("       松懈却没背对门：%s 夹角 %.0f°" % [e.name, ang])
+        elif e.behavior == "patrol" or e.behavior == "rush":
+            # 反证的一半：巡逻兵与反应小组**不该**被门钉住 —— 他们在走线，朝向随位置变。
+            # 实测这两个就是 153° 与 174°。他们不进 ≤25° 那本账，但必须被数出来，
+            # 否则"全部人都对门"这种假绿（= 闸门把腿也废了）就看不出来。
+            roam_ids += 1
+            roam_angles.append("%s %.0f°" % [e.name, ang])
+        else:
+            if ang <= 25.0:
+                aim_ok += 1
+            else:
+                aim_bad += 1
+                print("       没对着门：%s 姿态%s 离门 %.1fm 夹角 %.0f°" % [
+                    e.name, e.behavior, to.length(), ang])
+    _ok(total >= 8, "预瞄这条要有东西可量（场上 %d 个活人）" % total)
+    _ok(aim_bad == 0 and aim_ok >= 3,
+        "已戒备的据守者枪口对着本房间那道门（%d 人达标 / %d 人偏了，夹角 ≤25°；孤房 %d 人不计）" % [
+            aim_ok, aim_bad, no_door])
+    _ok(roam_ids >= 1, "场上有 %d 名巡逻兵/反应小组不参与预瞄账（朝向：%s）—— 他们该走线，不该被门钉住" % [
+        roam_ids, ", ".join(roam_angles)])
+    _ok(loose_ids >= 1 and loose_back == loose_ids,
+        "开局松懈的人都背对本房间的门（%d 人，全部点积 <0）" % loose_ids)
+    _ok(float(loose_ids) <= float(maxi(1, total - no_door)) * 0.45,
+        "松懈比例没超过设计上限（%d/%d，设计值 %d%%）" % [loose_ids, total - no_door, Enemy.LOOSE_PCT])
 
 
 ## 据守闸门的行为账（2026-10-11 第 2 批 2B）。## 制作者的规格是一句话：「听到动静 ≠ 去找」——惊动的是朝向与戒备，不是目的地。
