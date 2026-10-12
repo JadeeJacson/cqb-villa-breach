@@ -217,6 +217,12 @@ func _process(_delta: float) -> void:
             if _t == 1:
                 _setup_damage_rig()
             elif _t == 8:
+                # 先把靶子的姿势与枪俯仰钉住，再**空两帧**开火。
+                # 射线问的是物理服务器，而服务器只在物理帧里同步场景树：同一帧里
+                # 写完关节立刻打，服务器拿到的还是上一帧那具"举枪瞄准"的身体 ——
+                # 他的小臂正横在脸前 26cm，头部那一发就被自己的胳膊挡住了（实测三轮红两轮）。
+                _settle_target_pose()
+            elif _t == 10:
                 _damage_parts_phase()
             elif _t == 14:
                 _damage_penetration_phase()
@@ -4351,6 +4357,7 @@ func _tick_door() -> void:
             _check_limb_mercy()
             _check_less_lethal()
             _check_rig_poses()
+            _check_gunhold()
             _check_tactics()
             _enter(Step.MANTLE)
 
@@ -5380,6 +5387,94 @@ func _check_rig_poses() -> void:
         "「割开背后束带」的束带真的在身后（改前它浮在小腹上 %.2fm）" % strap_behind)
 
 
+## 3C 那套「枪俯仰 → 手跟着走」在**关卡里那个活人**身上的账。
+## 为什么放回归、不满足于 probe_gunhold：探针量的是它自己搭的那棵 rig，
+## 这里读的是游戏每帧自己驱动的结果 —— 只有这样才能拦住"式子对但没人调用"
+## （v3.1 那个「进了交战态却没有执行者」藏了十几个版本，缺的就是这一层）。
+func _check_gunhold() -> void:
+    print("[TEST] 持枪接线：枪俯仰时两只手还贴在握持点上")
+    var live: Enemy = null
+    var with_gun := 0     # 活着、带着可见枪的人（不管站没站直）
+    var armed := 0        # 其中"站着端枪"的，也就是这笔账的合格样本
+    for n in _group("enemies"):
+        var e := n as Enemy
+        if e == null or e.is_dead or e.out_of_fight() or e.state == Enemy.State.COMBAT:
+            continue          # 交战的人每帧自己转体，别拿他当静止量具
+        if e == _dmg_enemy:
+            continue          # 靶架是夹具：后面伤害那一串要按"他没被谁动过"来量
+        var r := e.get("_rig") as HumanoidRig
+        var g := e.get("_gun") as Node3D
+        if r == null or g == null or not g.visible:
+            continue          # 枪被收走的人，手上本来就不该有枪
+        with_gun += 1
+        if r.pose_name() != "relaxed" and r.pose_name() != "aim":
+            continue          # 跪/铐/倒地时双手不在枪上，不进这笔账
+        if r.global_transform.basis.y.y < 0.9:
+            continue          # 名字还叫 relaxed、身体却被放倒了：servo 的"转多少=俯仰多少"不成立
+        armed += 1
+        if live == null:
+            live = e
+    if live == null:
+        _ok(false, "场上要有一个站着的、端着枪的活敌人来量握点（带枪 %d 人，合格的 0 人）" % with_gun)
+        return
+    var rig: HumanoidRig = live.get("_rig")
+    var gun: Node3D = live.get("_gun")
+    var fwd_at := func() -> Vector3: return -gun.global_transform.basis.z
+    print("      量的是 %s（姿势 %s、state %d、枪口世界俯角 %.1f°；场上带枪 %d 人、合格 %d 人）"
+        % [live.name, rig.pose_name(), int(live.state),
+            rad_to_deg(asin(clampf(fwd_at.call().y, -1.0, 1.0))), with_gun, armed])
+    var grip_d := func() -> float:
+        return rig.point_of("Hand_R").distance_to(gun.to_global(HumanoidRig.GRIP_LOCAL))
+    var fore_d := func() -> float:
+        return rig.point_of("Hand_L").distance_to(gun.to_global(HumanoidRig.FORE_LOCAL))
+
+    # ① 什么都不碰，先读他现在的样子：游戏每帧自己在管（_update_gun_aim → _set_gun_pitch）
+    _ok(grip_d.call() <= 0.01,
+        "右手离握把 %.3fm <= 0.01（枪绕握点转，转多少都不脱手）" % grip_d.call())
+    _ok(fore_d.call() <= 0.03,
+        "左手离护木 %.3fm <= 0.03（support_hand_on 每帧在接管，不是只搭好没人调）" % fore_d.call())
+
+    # ② 肘要在肩的外下方 —— 极向量给反了它会翻到身侧/上方，数值上先拦住，别等看图。
+    # 左右用 |x| 比大小，不写符号：这个 4.7 里 Euler/atan2 的正负方向猜反过两次，记在案。
+    var sh := live.to_local(rig.point_of("Shoulder_L"))
+    var el := live.to_local(rig.point_of("LowerArm_L"))      # LowerArm 的原点就是肘
+    print("      左肩 x %.2f y %.2f ｜ 左肘 x %.2f y %.2f（角色局部系，-X 是他的左侧）"
+        % [sh.x, sh.y, el.x, el.y])
+    _ok(absf(el.x) > absf(sh.x) + 0.02 and el.y < sh.y - 0.02,
+        "左肘落在肩的外下方（离中线 %.2fm vs 肩 %.2fm；低 %.2fm）"
+            % [absf(el.x), absf(sh.x), sh.y - el.y])
+
+    # ③ 压枪 25°：servo 一步到位之后，量"枪真朝那儿"与"手还贴着"。
+    # 请求量按**他当前**的世界俯角往下 25° 提，不写死绝对角：他的基线随姿势在动。
+    var fwd0 := -gun.global_transform.basis.z
+    var base_pitch := asin(clampf(fwd0.y, -1.0, 1.0))
+    var want := base_pitch - deg_to_rad(25.0)
+    live.call("_set_gun_pitch", want, 1.0)
+    rig.update(1.0 / 60.0, 0.0)
+    var fwd1 := -gun.global_transform.basis.z
+    var got := asin(clampf(fwd1.y, -1.0, 1.0))
+    _ok(absf(rad_to_deg(got - want)) < 1.0,
+        "请求压到 %.1f°，枪口实际在 %.1f°（误差 %.2f° < 1°）"
+            % [rad_to_deg(want), rad_to_deg(got), rad_to_deg(absf(got - want))])
+    _ok(grip_d.call() <= 0.01 and fore_d.call() <= 0.03,
+        "压枪 25° 之后 右手离握把 %.3f、左手离护木 %.3f（<= 0.01 / 0.03）"
+            % [grip_d.call(), fore_d.call()])
+
+    # ④ 反证：同一档俯仰、把 IK 撤掉，左手必须脱把。
+    # 没有这一条，上面那盏绿灯可能只是"手本来就够得到"——那它量的是臂展，不是约束。
+    rig.clear_hand_targets()
+    rig.update(1.0 / 60.0, 0.0)
+    var off_no_ik: float = fore_d.call()
+    _ok(off_no_ik > 0.03,
+        "反证：撤掉 IK 之后左手离护木 %.3fm（> 0.03，判据量的确实是那套约束）" % off_no_ik)
+
+    # ⑤ 成对断言的"退回来"：交回游戏自己那一句，手必须回到握点上
+    live.call("_set_gun_pitch", base_pitch, 1.0)
+    rig.update(1.0 / 60.0, 0.0)
+    _ok(grip_d.call() <= 0.01 and fore_d.call() <= 0.03,
+        "收回俯仰之后手回到原位（右手 %.3f、左手 %.3f）" % [grip_d.call(), fore_d.call()])
+
+
 func _check_limb_mercy() -> void:
     print("[TEST] 四肢这一枪不带走人：倒地举手，铐走他算逮捕")
     _ok(Enemy.is_less_lethal_hit(Hitboxes.ARM, false), "打中四肢且不是爆头 → 这一枪算非致命")
@@ -6316,8 +6411,12 @@ func _probe_ray(from: Vector3, dir: Vector3) -> String:
     if hit.is_empty():
         return "什么都没打到"
     var c: Object = hit.collider
-    return "%s[%s]@%.2fm" % [c.get_class(), String(c.get_meta("body_part", "-")),
-        from.distance_to(hit.position)]
+    var who := "?"
+    var par := (c as Node).get_parent() as Node3D
+    if par != null:
+        who = String(par.name)        # 挂在哪个关节上 —— 只报部位名分不出左右上下臂
+    return "%s[%s@%s]@%.2fm" % [c.get_class(), String(c.get_meta("body_part", "-")),
+        who, from.distance_to(hit.position)]
 
 
 ## 朝敌人的某个部位中心打一发（走 Weapon 真实的 _fire_bullet：射线＋分部位＋穿透），返回实际伤害
@@ -6350,6 +6449,37 @@ func _rig_front() -> Vector3:
 
 ## 现算现打一个部位。射击点和部位中心必须同一瞬间取：敌人中弹会立刻转身，
 ## 四肢横向只有 17cm，拿上一发算出来的朝向打下一发，腿就整发穿过去打空。
+## 靶子那支枪现在在世界里朝上多少（弧度）。头部那一发会不会被他自己抬起的小臂挡住，
+## 取决于这个数：枪抬到脸颊高，托护木的那条小臂就横在脸前面。
+func _gun_world_pitch(e: Enemy) -> float:
+    var g: Node3D = e.get("_gun")
+    if g == null:
+        return 0.0
+    var f := -g.global_transform.basis.z
+    return asin(clampf(f.y, -1.0, 1.0))
+
+
+## 靶子身上所有"臂"盒挂在谁下面、在角色局部系的哪儿 —— 用来判"这一发到底被谁挡住了"。
+## 只报伤害数字分不出"倍率算错"与"被自己的胳膊挡住"，这轮就是靠它定位的。
+func _arm_boxes() -> String:
+    var out := ""
+    var boxes: Array = _dmg_enemy.get_meta("hitboxes", [])
+    for a in boxes:
+        var ar := a as Area3D
+        if ar == null:
+            continue
+        var part := str(ar.get_meta("body_part", ""))
+        if not part.contains("arm") and part != "head":
+            continue
+        var par := ar.get_parent() as Node3D
+        var who := "?"
+        if par != null:
+            who = String(par.name)
+        var p := _dmg_enemy.to_local(ar.global_position)
+        out += "%s/%s %s  " % [part, who, str(p.snapped(Vector3(0.01, 0.01, 0.01)))]
+    return out
+
+
 func _shot_part_now(w: Weapon, part: String) -> float:
     _settle_target_pose()
     var from := _rig_front()
@@ -6367,6 +6497,11 @@ func _settle_target_pose(pose: String = "relaxed") -> void:
     if rig == null:
         return
     rig.set_pose_named(pose)
+    # 枪的俯仰要跟着一起收。3C 之后左手被 IK 钉在护木上，而靶架这个靶子最后是在
+    # 交战态里瞄着脚下 22m 的玩家被钉住的 —— 枪停在 -72° 时，那条小臂被拽到哪儿去都有可能，
+    # 部位判定量的就不再是"判定"而是夹具留下的残值了。（伺服一步到位：k=1.0）
+    for i in 5:
+        _dmg_enemy.call("_set_gun_pitch", 0.0, 1.0)   # 伺服几步收敛（一步的残差实测 0.26°）
     for i in 60:
         rig.update(1.0 / 60.0, 0.0)
 
@@ -6400,7 +6535,20 @@ func _damage_parts_phase() -> void:
     # 「打躯干」会变成「打手臂」——不是判定错了，是真的被打胳膊挡住了。
     # 所以每一发的射击点和部位中心都现算，弹道永远平行于它此刻的身体纵轴。
     var base := rifle.data.damage
-    var d_head := _shot_part_now(rifle, Hitboxes.HEAD)
+    _settle_target_pose()                     # 与 _shot_part_now 同一步：先收到 relaxed 再量
+    var head_from := _rig_front()
+    var head_at := _part_point(Hitboxes.HEAD, head_from)
+    var d_head: float = _shot_part(rifle, head_from, head_at)
+    # 头部这一发也要当场报"射线先落到了谁"：12.1 既可能是"部位倍率算错"，也可能是
+    # "被他自己抬起的胳膊挡住了" —— 只看数字分不出来（v156/v157 那串红就是后一种）。
+    print("[TEST]   头部这一发现场：瞄 %s｜这条射线先落到 %s（伤害 %.1f）"
+        % [str(head_at.snapped(Vector3(0.01, 0.01, 0.01))),
+            _probe_ray(head_from, (head_at - head_from).normalized()), d_head])
+    # 被挡住时要知道"是谁、挂在哪根骨上、姿势叫什么"，否则只能靠猜（这条打印就是这轮抓出来的）
+    var drig: HumanoidRig = _dmg_enemy.get("_rig")
+    print("[TEST]     靶子姿势 %s｜枪俯角 %.1f°｜臂与头盒：%s" % [
+        drig.pose_name() if drig != null else "?",
+        rad_to_deg(_gun_world_pitch(_dmg_enemy)), _arm_boxes()])
     # 躯干这一发沿**正面中线**打（与头/臂/腿同一条已验过的弹道，别自作主张换方向 ——
     # v156/v157 把落点横向挪 0.19m，正好撞进他自己垂在两侧的上臂盒里，还顺带打到了人质）。
     # 打之前先把姿势收到 relaxed：关节树是逐帧平滑的，同步块里 `_shot_part` 光改 state 收不到。

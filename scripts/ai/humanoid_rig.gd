@@ -453,9 +453,15 @@ func _snap_to_target() -> void:
 # 解法：给定肩（固定）与目标手位，余弦定理解出肘的位置，极向量决定肘往哪边弯，
 # 再把两条骨的对齐转成各自的局部欧拉。骨长从 SKELETON 取，不在这里写第二份。
 
-## 侧写 -> 目标世界坐标（"L" / "R"）。空了就退回姿势表。
-var _ik_hand := {}
-var _ik_pole := {}
+## 左手被"钉"在哪支枪的护木上。存**引用**不存快照 —— 枪挂在 Hand_R 下，走路摆臂时
+## 整条手链每帧都在动，存快照量到的就是"手慢一帧"（实测巡逻中左手离护木 3.9cm，站住才归零）。
+var _ik_gun: Node3D = null
+## 上一次解算时枪的世界变换：只有它真的变了才置 _rev。不做这个判断就得每帧 _rev += 1，
+## 那等于把 update() 的静止早退整个废掉 —— idle 的人本来一帧都不用算。
+var _ik_gun_xf := Transform3D()
+## 左肘要偏向的方向，在**角色自己的**局部系里（-X 是他的左外侧、-Y 向下、+Z 略靠后）。
+## 不能用世界轴：人朝南站着时世界 -X 是他背后，肘会被拽进身子里侧。
+const GUN_POLE_LOCAL := Vector3(-0.45, -0.55, 0.15)
 
 
 static func _bone_len(name: String) -> float:
@@ -466,14 +472,7 @@ static func _bone_len(name: String) -> float:
     return 0.3
 
 
-## 让这只手去世界坐标 target；pole 是肘要偏向的一个世界点（向下向外）。
-func solve_hand_to(side: String, target: Vector3, pole: Vector3) -> void:
-    _ik_hand[side] = target
-    _ik_pole[side] = pole
-    _rev += 1             # 不然 update() 的静止早退会跳过这一帧的解算
-
-
-## 「左手托护木」这一条规矩的唯一落点：哪几个姿势双手在枪上、极向量往哪弯、枪不在手里怎么办。
+## 「左手托护木」这一条规矩的唯一落点：哪几个姿势双手在枪上、肘往哪边弯、枪不在手里怎么办。
 ## 敌人、队友、探针、出图脚本全调这一句 —— 各抄一份正是接管收口那轮抓的「同族漏修」形状：
 ## 改了一边，另两边悄悄留在旧行为上，而且旧行为看起来也是绿的。
 func support_hand_on(gun: Node3D) -> void:
@@ -481,56 +480,52 @@ func support_hand_on(gun: Node3D) -> void:
         clear_hand_targets()      # 枪收起来了还把手拴在原地，等于对着空气托枪
         return
     if _pose_name != "relaxed" and _pose_name != "aim":
-        clear_hand_targets()      # 跪/铐/倒地时双手不在枪上，交回姿势表
+        clear_hand_targets()      # 跪/铐/倒地时双手本来不在枪上，交回姿势表
         return
-    var sh: Node3D = joints.get("Shoulder_L")
-    if sh == null:
-        return
-    # 极向量：左肘往"下 + 外"弯（真人托护木就是这个方向），不给它就会反折到身侧
-    var pole := sh.global_position + Vector3(-0.45, -0.55, 0.15)
-    solve_hand_to("L", gun.to_global(FORE_LOCAL), pole)
+    if _ik_gun != gun or gun.global_transform != _ik_gun_xf:
+        _ik_gun = gun
+        _rev += 1                 # 枪挪了（servo 转了俯仰，或手链带着它动）才要重解
 
 
-## 取消 IK。两句不能省：
+## 取消这条约束。两句不能省：
 ## ① 把骨头**当下**的朝向（IK 那一帧写进去的）扣掉叠加层、折算回基准值塞进 _current，
 ##    下一帧才从"手还搭在枪上"这个位置走回姿势表 —— 不然 _current 仍是姿势表的老值，
 ##    手臂会瞬移（交战中转跪地时左手凭空弹一下，就是在地上打滚的人质看得到的那种）。
 ## ② _rev += 1：否则姿势再没别的变化时 update() 直接静止早退，
 ##    手臂永远冻在 IK 解出的那一帧上 —— 跪下了左手还举在枪的位置。
 func clear_hand_targets() -> void:
-    if _ik_hand.is_empty():
+    if _ik_gun == null:
         return
-    for side in _ik_hand.keys():
-        var s := String(side).to_upper()
-        for jn in ["UpperArm_%s" % s, "LowerArm_%s" % s]:
-            var b: Node3D = joints.get(jn)
-            if b == null:
-                continue
-            _current[jn] = b.rotation - _additive.get(jn, Vector3.ZERO)
-    _ik_hand.clear()
-    _ik_pole.clear()
+    _ik_gun = null
+    for jn in ["UpperArm_L", "LowerArm_L"]:
+        var b: Node3D = joints.get(jn)
+        if b == null:
+            continue
+        _current[jn] = b.rotation - _additive.get(jn, Vector3.ZERO)
     _rev += 1
 
 
+## 两骨解析解：余弦定理解出肘的位置、极向量定它往哪边弯，再把两条骨的对齐转成局部欧拉。
+## 骨长从 SKELETON 取（_bone_len），这里不写第二份数字。
 func _solve_ik_arms() -> void:
-    for side in _ik_hand.keys():
-        _solve_arm(String(side))
-
-
-func _solve_arm(side: String) -> void:
-    var s := side.to_upper()
+    if _ik_gun == null:
+        return
+    if not is_instance_valid(_ik_gun):
+        _ik_gun = null            # 枪被释放（换枪/收枪）：下一句 support_hand_on 自会接手
+        return
     # 一次性动作（举手、中弹抖动）freeze 住的骨头不抢：freeze 说了谁算，
     # 不然绑定动画播到一半会被 IK 拽回枪上 —— 和 _sync_pose 抢命名姿势是同一类架。
-    if is_frozen("UpperArm_%s" % s) or is_frozen("LowerArm_%s" % s):
+    if is_frozen("UpperArm_L") or is_frozen("LowerArm_L"):
         return
-    var ua: Node3D = joints.get("UpperArm_%s" % s)
-    var la: Node3D = joints.get("LowerArm_%s" % s)
+    var ua: Node3D = joints.get("UpperArm_L")
+    var la: Node3D = joints.get("LowerArm_L")
     if ua == null or la == null:
         return
-    var target: Vector3 = _ik_hand[side]
-    var l1 := _bone_len("LowerArm_%s" % s)        # 上臂：LowerArm 挂在 UpperArm 下 -0.34
-    var l2 := _bone_len("Hand_%s" % s)            # 前臂：Hand 挂在 LowerArm 下 -0.30
+    var l1 := _bone_len("LowerArm_L")             # 上臂：LowerArm 挂在 UpperArm 下 -0.34
+    var l2 := _bone_len("Hand_L")                 # 前臂：Hand 挂在 LowerArm 下 -0.30
     var shoulder := ua.global_position
+    var target := _ik_gun.to_global(FORE_LOCAL)   # 现算：这一帧枪在哪儿，手就去哪儿
+    _ik_gun_xf = _ik_gun.global_transform         # 记下"这次解的是枪的哪个姿态"
     var dir := target - shoulder
     var d := dir.length()
     if d < 1e-4:
@@ -540,7 +535,9 @@ func _solve_arm(side: String) -> void:
     d = clampf(d, absf(l1 - l2) + 0.01, (l1 + l2) * 0.995)
     var along := (l1 * l1 - l2 * l2 + d * d) / (2.0 * d)
     var bend := sqrt(maxf(0.0, l1 * l1 - along * along))
-    var pole_dir: Vector3 = _ik_pole[side]
+    # 极向量是"从肩出发的方向"，不是世界坐标里的一个点 —— 直接把点当方向用，
+    # 肘往哪弯就取决于角色站在地图的哪一格（回归里「肘在肩的外下方」第一次跑就红：0.02 < 0.10）。
+    var pole_dir := global_transform.basis * GUN_POLE_LOCAL
     pole_dir = pole_dir - pole_dir.dot(dir) * dir          # 只取与臂轴垂直的分量
     if pole_dir.length_squared() < 1e-6:
         pole_dir = ua.global_transform.basis.x
