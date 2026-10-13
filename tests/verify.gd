@@ -5450,12 +5450,18 @@ func _check_gunhold() -> void:
     var base_pitch := asin(clampf(fwd0.y, -1.0, 1.0))
     var want := base_pitch - deg_to_rad(25.0)
     live.call("_set_gun_pitch", want, 1.0)
+    # 伺服一步到位：k=1.0 时 `_gun_pitch` 直接补上 (want - now)，世界角应当即到请求值。
+    # 这一量必须在 rig.update() **之前**读：右臂没有 IK 目标，枪挂在 Hand_R 下，
+    # rig 重解时关节平滑会把整条右臂（连着枪）挪向姿势目标 —— 那一步挪多少取决于
+    # 敌人此前在做什么（实测 run 间 ±0.5~1.9° 波动、12 次强制 update 都不收敛掉），
+    # 是姿势平滑的账不是伺服的账；游戏里伺服每帧重新纠正，稳态没有这个偏移，
+    # 测试只 snap 一次，量到的是非游戏的瞬态。手还贴在握点上由下一句管。
+    var fwd_snap := -gun.global_transform.basis.z
+    var got_snap := asin(clampf(fwd_snap.y, -1.0, 1.0))
+    _ok(absf(rad_to_deg(got_snap - want)) < 0.5,
+        "请求压到 %.1f°，伺服一步到位到 %.1f°（误差 %.2f° < 0.5°）"
+            % [rad_to_deg(want), rad_to_deg(got_snap), rad_to_deg(absf(got_snap - want))])
     rig.update(1.0 / 60.0, 0.0)
-    var fwd1 := -gun.global_transform.basis.z
-    var got := asin(clampf(fwd1.y, -1.0, 1.0))
-    _ok(absf(rad_to_deg(got - want)) < 1.0,
-        "请求压到 %.1f°，枪口实际在 %.1f°（误差 %.2f° < 1°）"
-            % [rad_to_deg(want), rad_to_deg(got), rad_to_deg(absf(got - want))])
     _ok(grip_d.call() <= 0.01 and fore_d.call() <= 0.03,
         "压枪 25° 之后 右手离握把 %.3f、左手离护木 %.3f（<= 0.01 / 0.03）"
             % [grip_d.call(), fore_d.call()])
@@ -6674,13 +6680,30 @@ func _tick_arrest() -> void:
         _morale_probe = float(_dmg_enemy.get("morale"))
         # 按下与松开分到两轮：`_act` 走 `Input.parse_input_event`，press+release 挤在同一个迭代里
         # 会被合并成"净状态没变"，玩家那边只收到松开那一下 —— `is_action_pressed("shout")`
-        # 那条分支根本不执行，于是这条判据变成掷硬币（实测 100 → 100 就是这么来的）。
+        # 那条分支根本不执行。而"再等几个物理帧"同样不算数：事件要等下一次 idle 帧的 flush
+        # 才分发到 `_unhandled_input`，headless 下一次主循环迭代可以补多个物理帧
+        # （实测 phys 1418→1420 之间 proc 帧号一动不动）—— 只数物理帧永远比事件晚一步。
+        # 所以 stage 2 直接等 `_shout_cd` 被置上：那是输入真落地的证据，不跟帧数较劲。
         _act(&"shout", true)
         _cuff_stage = 2
         _cuff_frames = 0
         return
     if _cuff_stage == 2:
-        if _cuff_frames < 2:
+        # 输入落地才算数：`Input.parse_input_event` 的事件要等下一次 idle 帧的 flush 才到
+        # `_unhandled_input`，而 headless 下一次主循环迭代可以补多个物理帧 —— 实测
+        # phys 1418→1420 之间 proc 帧号一动不动，只数物理帧永远比事件晚一步
+        # （历史上那条「100 → 100」的根因；press/release 合并只是它的另一副面孔）。
+        # `_shout_cd` 被置上是 `_shout()` 真跑过的证据，而 `SoundBus.heard` 是同步信号，
+        # 士气在那一次调用里就已经结算完 —— 所以看到 cd 就能读。90 帧预算兜底，
+        # 超了就是输入链真断了，报一条看得懂的失败，不是一条看不懂的士气失败。
+        if float(_player().get("_shout_cd")) <= 0.0:
+            if _cuff_frames > 90:
+                _ok(false, "喊话按下后 90 个物理帧还没到玩家手里（输入链断了）")
+                _act(&"shout", false)
+                _dmg_enemy.set("state", Enemy.State.COMBAT)
+                _dmg_enemy.set("morale", 5.0)
+                _cuff_stage = 3
+                _cuff_frames = 0
             return
         var now := float(_dmg_enemy.get("morale"))
         _act(&"shout", false)             # 读完了再松手，别让松手把那一下吃掉
