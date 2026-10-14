@@ -23,13 +23,14 @@ var shots_hit := 0
 var damage_taken := 0.0
 var headshots := 0
 var executed := 0            # 击杀已投降者数
-var roe_violations := 0      # 对犹豫中的人开枪（4C；警告射击不算 —— 没打中就不触发）
+var roe_violations := 0      # 玩家打受保护嫌犯；致命射击举手者另记 executed，不重复罚同一命中
 var hostage_total := 0
 var hostage_rescued := 0
 var hostage_killed := 0      # 只要 >0 这一局就已经砸了
 var evidence_total := 0
 var evidence_taken := 0      # 不收也能通关，但「清完屋什么都没带走」这局不算干净
 var _surrender_seen := {}    # instance_id -> true：反水后再次投降不重复计数
+var _deaths_seen := {}       # 死亡事件幂等；已上铐者仍允许记一次处决
 var _handled := {}           # instance_id -> true：此人已被击毙或已戴铐，只算一次
 
 
@@ -67,6 +68,7 @@ func begin(total: int, hostages: int = 0, evidences: int = 0) -> void:
     evidence_total = evidences
     evidence_taken = 0
     _surrender_seen.clear()
+    _deaths_seen.clear()
     _handled.clear()
     elapsed = 0.0
     is_running = true
@@ -144,12 +146,15 @@ func _on_player_died_slowmo() -> void:
 
 
 func _on_enemy_died(enemy: Node) -> void:
+    var did_id := enemy.get_instance_id()
+    if _deaths_seen.has(did_id):
+        return
+    _deaths_seen[did_id] = true
     var e := enemy as Enemy
     if e != null and e.last_hit_head:
         headshots += 1
-    var did_id := enemy.get_instance_id()
-    # 已经举过手（或已戴铐）的人再被打死 = 处决。名额早就算过了，这一笔还是要记
-    if _surrender_seen.has(did_id):
+    # 只问致命命中当时：反水恢复威胁之后击毙合法；敌方/搭档/机关不替玩家记处决。
+    if e != null and e.last_hit_surrendered and e.last_hit_by_player:
         executed += 1
     if _handled.has(did_id):
         return

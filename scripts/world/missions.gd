@@ -11,6 +11,7 @@ extends RefCounted
 const MISSIONS := [
     {
         "id": 0,
+        "map_key": "villa",
         "name": "夜袭别墅",
         "builder": "res://scripts/world/level_builder.gd",
         "brief_head": "夜间行动 · 清除别墅内全部敌人",
@@ -19,6 +20,7 @@ const MISSIONS := [
     },
     {
         "id": 1,
+        "map_key": "depot",
         "name": "北仓",
         "builder": "res://scripts/world/depot_builder.gd",
         "brief_head": "夜间行动 · 清除北仓内外全部敌人",
@@ -31,6 +33,7 @@ const MISSIONS := [
     },
     {
         "id": 2,
+        "map_key": "motel",
         "name": "夜栖旅舍",
         "builder": "res://scripts/world/motel_builder.gd",
         "brief_head": "夜间行动 · 肃清公路旅舍两层客房与附楼，旅客可能还锁在房里",
@@ -47,6 +50,7 @@ const MISSIONS := [
     },
     {
         "id": 3,
+        "map_key": "mall",
         "name": "商场",
         "builder": "res://scripts/world/mall_builder.gd",
         "brief_head": "夜间行动 · 在劫匪的卡车开走前拦截商场里的雷管帮交易团伙",
@@ -71,6 +75,13 @@ static func count() -> int:
 ## 存档是明文可改的，读到 9 号不能崩、也不能变成"没有地图"。
 static func at(i: int) -> Dictionary:
     return MISSIONS[clampi(i, 0, MISSIONS.size() - 1)]
+
+
+## 地图身份不随菜单排序改变；未知编号不夹成另一张图。
+static func map_key(i: int) -> String:
+    if i < 0 or i >= MISSIONS.size():
+        return ""
+    return String(MISSIONS[i]["map_key"])
 
 
 static func name_of(i: int) -> String:

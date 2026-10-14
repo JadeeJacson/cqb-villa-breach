@@ -44,7 +44,7 @@ static var CATALOG := [
         "id": "clean_sweep", "name": "干净行动", "group": "行动", "scope": SCOPE_RUN, "dark": false,
         "need": "全胜，且人质一个没死、没处决过举手的人、桌上物证一件不落全收走",
         "test": func(r: Dictionary, _c: Dictionary) -> bool:
-            return bool(r.get("won", false)) and int(r.get("hostage_killed", 0)) == 0 and int(r.get("executed", 0)) == 0 and int(r.get("evidence_total", 0)) > 0 and int(r.get("evidence_taken", 0)) >= int(r.get("evidence_total", 0))},
+            return bool(r.get("won", false)) and int(r.get("hostage_killed", 0)) == 0 and int(r.get("executed", 0)) == 0 and int(r.get("roe_violations", 0)) == 0 and int(r.get("evidence_total", 0)) > 0 and int(r.get("evidence_taken", 0)) >= int(r.get("evidence_total", 0))},
     {
         "id": "s_rank", "name": "教科书", "group": "行动", "scope": SCOPE_RUN, "dark": false,
         "need": "以 S 级收工（用时、命中率、带活口过半、人质不落一个，四样一起过线）",

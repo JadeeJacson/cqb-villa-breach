@@ -176,7 +176,7 @@ func _melee() -> void:
         var enemy := collider as Enemy
         enemy.add_suppression(0.8, from)
         enemy.apply_stun(0.9)
-        enemy.take_damage(55.0, false, from)
+        enemy.take_damage(55.0, false, from, self)
         AudioManager.play_2d("melee_hit", -4.0)
         EventBus.hit_confirmed.emit(false)
     elif collider != null and collider.has_meta("door"):

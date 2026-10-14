@@ -55,6 +55,7 @@ const TARGETS := [
     # 第 4 批 4A：威慑度量具。它自己会抽随机数（士气底线），所以独立进程跑、不进回归，
     # 但必须跟着被测代码一起被 parse 检查 —— 否则它腐烂了没人知道。
     "res://tests/probe_intimidation.gd",
+    "res://tests/verify_foundation.gd",
 ]
 
 

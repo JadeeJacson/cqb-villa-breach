@@ -8,32 +8,37 @@ extends RefCounted
 ##
 ## 数据来历：tests/probe_floorplan.gd 导出的楼板顶面标高实测（2026-10-13）：
 ##   别墅 -2.6 / 0.0 / 3.2 / 6.2（阁楼）；北仓 -2.2（地下）/ 0.0；
-##   商场 0.0 / 4.2 / 8.0（屋顶）；旅舍 0.0 / 3.2。
-## 层间边界取相邻两块楼板标高的中点（楼梯上的过渡位置归哪层都说得过去，边界只服务
-## 「站在不同楼板上的两个点算不算同层」这个问题）。
+##   旅舍 0.0 / 3.2；商场 -3.2 / 0.0 / 4.2 / 8.4（2026-10-13 四层重构）。
+## 商场边界取相邻楼板中点；别墅/北仓/旅舍保留既有过渡阈值。边界只服务
+## 「站在不同楼板上的两个点算不算同层」这个问题。输入应是角色脚点/门铰链脚点，
+## 不是眼睛或抬高的洞口中心；楼梯过渡位置按区间归层。
 ##
 ## 不注册 class_name：与 missions.gd 同理由（headless 跑回归时全局类表可能没更新），
-## 引用方一律 preload。地图重构（商场）会改楼板位置，那时先改本表再改 builder。
+## 引用方一律 preload。未来重构先核对本表与 builder，不以菜单序号绑定几何。
 
+const Missions = preload("res://scripts/world/missions.gd")
+
+## 键是稳定地图身份，不是菜单序号。
 const BANDS := {
-    0: [   # 夜袭别墅：地下室 / 1F / 2F / 阁楼（阁楼楼梯未通，见 producer-decisions 追记）
+    "villa": [   # 夜袭别墅：地下室 / 1F / 2F / 阁楼（第 6 批已修通）
         {"lo": -9.0, "hi": -1.4, "name": "B1 地下室"},
         {"lo": -1.4, "hi": 2.6, "name": "1F"},
         {"lo": 2.6, "hi": 4.6, "name": "2F"},
         {"lo": 4.6, "hi": 99.0, "name": "3F 阁楼"},
     ],
-    1: [   # 北仓：地下通道 / 库房
+    "depot": [   # 北仓：地下通道 / 库房
         {"lo": -9.0, "hi": -1.2, "name": "B1 地下"},
         {"lo": -1.2, "hi": 99.0, "name": "1F"},
     ],
-    2: [   # 商场：1F 卖场 / 2F 商铺 / 屋顶（重构中，以 mall-rework-plan 为准）
-        {"lo": -9.0, "hi": 2.5, "name": "1F"},
-        {"lo": 2.5, "hi": 6.5, "name": "2F"},
-        {"lo": 6.5, "hi": 99.0, "name": "屋顶"},
-    ],
-    3: [   # 夜栖旅舍：1F 客房 / 2F 客房
+    "motel": [   # 夜栖旅舍：1F 客房 / 2F 客房
         {"lo": -9.0, "hi": 2.6, "name": "1F"},
         {"lo": 2.6, "hi": 99.0, "name": "2F"},
+    ],
+    "mall": [   # 商场：B1 停车场 / 1F 卖场 / 2F 商铺 / 3F 交易层
+        {"lo": -9.0, "hi": -1.6, "name": "B1 停车场"},
+        {"lo": -1.6, "hi": 2.1, "name": "1F"},
+        {"lo": 2.1, "hi": 6.3, "name": "2F"},
+        {"lo": 6.3, "hi": 99.0, "name": "3F 交易层"},
     ],
 }
 
@@ -42,12 +47,12 @@ const LEGACY_DY := 2.2
 
 
 static func bands(map_id: int) -> Array:
-    return BANDS.get(map_id, [])
+    return BANDS.get(Missions.map_key(map_id), [])
 
 
 ## 这个 y 在第几层；没有这张图的表或 y 落在表外返回 -1。
 static func floor_of(map_id: int, y: float) -> int:
-    var bs: Array = BANDS.get(map_id, [])
+    var bs: Array = bands(map_id)
     for i in bs.size():
         var b: Dictionary = bs[i]
         if y >= float(b["lo"]) and y < float(b["hi"]):
@@ -56,7 +61,7 @@ static func floor_of(map_id: int, y: float) -> int:
 
 
 static func floor_name(map_id: int, idx: int) -> String:
-    var bs: Array = BANDS.get(map_id, [])
+    var bs: Array = bands(map_id)
     if idx < 0 or idx >= bs.size():
         return "?"
     return String((bs[idx] as Dictionary)["name"])

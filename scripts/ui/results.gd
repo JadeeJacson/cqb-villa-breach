@@ -174,6 +174,10 @@ func show_result(result: Dictionary) -> void:
         sur += " · 处决投降者 %d（评级封顶 B）" % result["executed"]
     Ui.grid_row(_stats, "投降", sur, Ui.S_BODY, Ui.MUTED,
         Ui.DANGER if result["executed"] > 0 else Ui.INK)
+    var roe := int(result.get("roe_violations", 0))
+    if roe > 0:
+        Ui.grid_row(_stats, "交战违规", "%d 次 · 射击犹豫/举手者（评级封顶 B）" % roe,
+            Ui.S_BODY, Ui.MUTED, Ui.DANGER)
     Ui.grid_row(_stats, "逮捕", "%d · 铐走比击毙值钱，过半才够格 S/A" % result["arrests"],
         Ui.S_BODY, Ui.MUTED)
     Ui.grid_row(_stats, "命中率", "%.1f%% · %d / %d 发" % [

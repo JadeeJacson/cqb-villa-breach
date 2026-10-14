@@ -11,7 +11,7 @@ signal explosion(pos: Vector3, is_flash: bool)           # 爆炸/闪光弹起�
 signal enemy_died(enemy: Node)                           # 敌人死亡（带 enemy 引用）
 signal enemy_surrendered(enemy: Node)                     # 敌人投降
 signal enemy_arrested(enemy: Node)                        # 投降者被上铐逮捕
-signal roe_violated(enemy: Node)                          # ROE 违规（对犹豫/已举手的人开枪，4C）
+signal roe_violated(enemy: Node)                          # 玩家命中受保护嫌犯；致命举手命中另走 executed
 signal alert_share(from: Node, target_pos: Vector3)      # 敌人间喊话共享情报
 signal hostage_died(hostage: Node)                        # 人质伤亡 → 任务失败条件
 signal hostage_rescued(hostage: Node)                     # 人质被割开束带送出危险区

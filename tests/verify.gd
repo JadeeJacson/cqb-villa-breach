@@ -1298,10 +1298,10 @@ func _check_scenario_table() -> void:
     _ok(Floors.floor_of(0, 0.1) == 1 and Floors.floor_of(0, 3.3) == 2
             and Floors.floor_of(0, -2.5) == 0 and Floors.floor_of(0, 6.3) == 3
             and Floors.floor_of(1, -2.2) == 0 and Floors.floor_of(1, 0.1) == 1
-            and Floors.floor_of(2, 0.1) == 0 and Floors.floor_of(2, 4.3) == 1
-            and Floors.floor_of(2, 8.2) == 2 and Floors.floor_of(3, 0.1) == 0
-            and Floors.floor_of(3, 3.3) == 1 and Floors.floor_of(9, 0.1) == -1,
-            "四张图楼层表：别墅 B1/1F/2F/阁楼、北仓 地下/1F、商场 1F/2F/屋顶、旅舍 1F/2F；没表的图返回 -1")
+            and Floors.floor_of(2, 0.1) == 0 and Floors.floor_of(2, 3.3) == 1
+            and Floors.floor_of(3, -3.1) == 0 and Floors.floor_of(3, 0.1) == 1
+            and Floors.floor_of(3, 4.3) == 2 and Floors.floor_of(3, 8.5) == 3 and Floors.floor_of(9, 0.1) == -1,
+            "四张图楼层表：别墅 B1/1F/2F/阁楼、北仓 地下/1F、旅舍 1F/2F、商场 B1/1F/2F/3F；没表的图返回 -1")
     _ok(Floors.same_floor(0, Vector3(0, 0.1, 0), Vector3(3, 0.9, 0))
             and not Floors.same_floor(0, Vector3(0, 0.1, 0), Vector3(0, 3.3, 0))
             and not Floors.same_floor(0, Vector3(0, 0.1, 0), Vector3(0, -2.5, 0)),
@@ -6852,14 +6852,14 @@ func _tick_arrest() -> void:
             # 此刻他只剩腿部仁慈血量（1.0）——先抬血，不然这一枪把他打死，
             # 死亡信号连发会污染后面的门测试（实测 2026-10-14）
             _dmg_enemy.set("hp", 50.0)
-            _dmg_enemy.call("take_damage", 1.0, false, Vector3.ZERO)
+            _dmg_enemy.call("take_damage", 1.0, false, Vector3.ZERO, _player())
             _ok(int(_game_manager().get("roe_violations")) == roe_before + 1,
                 "对犹豫中的人开枪＝ROE 违规（roe_violations %d → %d）"
                     % [roe_before, int(_game_manager().get("roe_violations"))])
             _dmg_enemy.set("state", Enemy.State.ARRESTED)
             # 戴铐的人不是无敌道具：再补一枪就是处决，账要记上
             _dmg_enemy.set("hp", 20.0)
-            _dmg_enemy.call("take_damage", 900.0, false, Vector3.ZERO)
+            _dmg_enemy.call("take_damage", 900.0, false, Vector3.ZERO, _player())
             _ok(int(_game_manager().get("executed")) >= 1, "铐上之后再打死＝处决，评级要被拖下去")
             _end_arrest()
         elif _cuff_frames > 150:

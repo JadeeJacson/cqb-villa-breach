@@ -214,12 +214,25 @@ var squad_id := 0
 var patrol_points: Array[Vector3] = []
 var _home_pos := Vector3.ZERO          # 没有巡逻点时当作哨位的出生位置（懒取）
 var last_hit_head := false
+## 命中时固化，死亡信号发出时 state 已是 DEAD；不能用“曾投降”替代当前责任。
+var last_hit_surrendered := false
+var last_hit_by_player := false
 var surrendered := false
 
 
 ## 举手或已上铐 = 这人已经不用管了：不感知、不转向、队友也不会再朝他开枪
 func out_of_fight() -> bool:
     return state == State.SURRENDER or state == State.ARRESTED
+
+
+## 保护态不等于退出 AI：HESITATE 仍要计时/听再次喊话，不能并进 out_of_fight。
+func is_protected_target() -> bool:
+    return state == State.HESITATE or out_of_fight()
+
+
+func can_be_engaged() -> bool:
+    return state != State.DEAD and not is_protected_target()
+
 
 var _player: Player
 var _nav: NavigationAgent3D
@@ -793,7 +806,8 @@ func nearest_door(from: Vector3, max_d: float = POST_DOOR_R) -> Vector3:
         if d == null:
             continue
         var c := d.opening_center()
-        if not Floors.same_floor(GameState.mission, c, from):
+        # 洞中心比地板高 1m；地下层矮时会跨区间边界。楼层问门脚点，瞄准仍用洞中心。
+        if not Floors.same_floor(GameState.mission, d.global_position, from):
             continue
         var dd := Vector2(c.x - from.x, c.z - from.z).length()
         if dd < best_d:
@@ -1250,6 +1264,7 @@ func _release_grenade() -> void:
     var dir_h := h.normalized()
     var tb := Throwable.new()
     tb.kind = "frag"
+    tb.instigator = self
     tb.launch_dir = dir_h * clampf(h.length() / FRAG_FUSE, 3.0, 9.0) + Vector3.UP * 2.4
     Effects.root().add_child(tb)
     tb.global_position = global_position + Vector3(0, 1.5, 0) + dir_h * 0.45
@@ -2291,12 +2306,17 @@ func _apply_flinch(delta: float) -> void:
 const LIMB_BREAK_CHANCE := 0.24
 
 func take_damage(amount: float, is_head: bool, from_pos: Vector3, attacker: Node3D = null, part: String = "") -> void:
-    if state == State.DEAD:
+    if state == State.DEAD or amount <= 0.0 or not is_finite(amount):
         return
-    if state == State.HESITATE:
-        # 4C：对**犹豫中**的人开枪 = ROE 违规（他枪口已经垂下去了，制作人口径：
-        # 警告射击不算、打犹豫中/已举手的算）。这一枪把他打醒，士气再砸一截。
+    # 按命中瞬间的保护态与攻击方记账；null 是机关/未知，不猜成玩家。
+    last_hit_surrendered = out_of_fight()
+    last_hit_by_player = is_instance_valid(attacker) and attacker is Player
+    var lethal := hp - amount <= 0.0 and not is_less_lethal_hit(part, is_head)
+    # 致命射击举手/上铐者由死亡事件记 executed，同一命中不重复记两本处罚。
+    if is_protected_target() and last_hit_by_player and not (last_hit_surrendered and lethal):
         EventBus.roe_violated.emit(self)
+    if state == State.HESITATE:
+        # 有效受击打醒；伤害反应与评分归责是两件事。
         morale -= 15.0
         state = State.COMBAT
         _enter_combat(false)

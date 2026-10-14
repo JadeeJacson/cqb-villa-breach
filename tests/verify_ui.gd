@@ -185,14 +185,21 @@ func _screen_results() -> void:
 
     r.show_result({
         "won": false, "rank": "F", "reason": "hostage_died",
-        "time": 233.0, "kills": 11, "headshots": 2, "surrenders": 1, "executed": 1,
+        "time": 233.0, "kills": 11, "headshots": 2, "surrenders": 1, "executed": 1, "roe_violations": 4,
         "arrests": 0, "accuracy": 0.31, "shots_hit": 12, "shots_fired": 39,
         "damage_taken": 6.0, "hostage_total": 2, "hostage_rescued": 1, "hostage_killed": 1,
         "evidence_total": 3, "evidence_taken": 1, "badges": [],
         "badges_dark": ["鲁莽", "人质杀手"], "ach_new": [], "daily": false, "par_s": 170.0,
     })
     await _settle()
-    _audit("结算屏（败·带耻辱柱）", r)
+    _audit("结算屏（败·带处决与交战违规）", r)
+    var roe_visible := false
+    for c in _controls_of(r):
+        if c is Label and c.text.contains("射击犹豫/举手者") and c.text.contains("4 次"):
+            roe_visible = true
+    _ok(roe_visible, "结算明确显示交战违规次数、原因与评级封顶")
+    _ok(r._body.global_position.y + r._body.get_combined_minimum_size().y <= 566.0,
+        "最坏处决+违规文案仍收在按钮上方")
     r.queue_free()
     await get_tree().process_frame
 

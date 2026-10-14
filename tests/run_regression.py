@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Godot 4.7.2 验收入口；退出码、完成标记、样本、引擎报错四重守门。
+
+python tests/run_regression.py --godot /path/to/godot --suites foundation ui
+完整回归默认包含威慑仪器（其通过不代表平衡概率达标）。日志与存档均在工程外。
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+SPECS = {
+    "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
+    "foundation": ("verify_foundation.tscn", 90, 108, r"\[FOUNDATION\] checks=(\d+) failed=(\d+)"),
+    "verify": ("verify.tscn", 900, 783, r"\[TEST\] 断言 (\d+) 项，失败 (\d+) 项"),
+    "ops": ("verify_ops.tscn", 600, 230, r"\[OPS\] 断言 (\d+) 项，失败 (\d+) 项"),
+    "ui": ("verify_ui.tscn", 90, 21, r"\[UI-TEST\] 通过 \d+ / 共 (\d+)，失败 (\d+)"),
+    "buddy": ("probe_buddy.tscn", 300, 72, r"\[PROBE\] 断言 (\d+) 项，失败 (\d+) 项"),
+    "intimidation": ("probe_intimidation.tscn", 1050, 10, r"(?m)^断言 (\d+) 项，失败 (\d+) 项$"),
+}
+ENGINE_ERROR = re.compile(r"SCRIPT ERROR|Parse Error|Compile Error|(?:^|\n)ERROR:")
+
+
+def assess(name: str, code: int, text: str, timed_out: bool = False) -> dict:
+    """Pure verdict function, independently unit tested. Never accept a partial green log."""
+    spec = SPECS[name]
+    matches = re.findall(spec[3], text)
+    problems = []
+    if timed_out:
+        problems.append("timeout")
+    if code != 0:
+        problems.append(f"exit={code}")
+    engine_errors = ENGINE_ERROR.findall(text)
+    if engine_errors:
+        problems.append(f"engine_errors={len(engine_errors)}")
+    if "[FAIL]" in text or " -> FAIL" in text:
+        problems.append("failure_line")
+    checks, failed = 0, 0
+    if name == "compile":
+        target_text = (ROOT / "tests/compile_probe.gd").read_text(encoding="utf-8")
+        expected = len(re.findall(r'^\s*"res://[^\n]+",?\s*$', target_text, re.M))
+        checks = len(matches)
+        if checks != expected or checks == 0:
+            problems.append(f"compiled={checks}/expected={expected}")
+    elif len(matches) != 1:
+        problems.append(f"completion_markers={len(matches)}")
+    else:
+        checks, failed = map(int, matches[0])
+        if failed:
+            problems.append(f"assertions_failed={failed}")
+        if checks < spec[2]:
+            problems.append(f"checks={checks}/minimum={spec[2]}")
+    return dict(suite=name, passed=not problems, checks=checks, failed=failed,
+                exit_code=code, engine_errors=len(engine_errors), problems=problems)
+
+
+def execute(name: str, args: list[str], budget: int, godot: str, output: Path) -> dict:
+    log = output / f"{name}.log"
+    env = os.environ.copy()
+    env.update(GODOT_SILENCE_ROOT_WARNING="1", XDG_DATA_HOME=str(output / "user" / name))
+    command = [godot, "--headless", "--path", str(ROOT), *args]
+    start = time.monotonic()
+    timed_out = False
+    with log.open("wb") as stream:
+        try:
+            code = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT,
+                                  timeout=budget, env=env).returncode
+        except subprocess.TimeoutExpired:
+            code, timed_out = 124, True
+    raw = log.read_bytes()
+    text = re.sub(r"\x1b\[[0-9;]*m", "", raw.decode("utf-8", errors="replace"))
+    if name == "import":
+        errors = len(ENGINE_ERROR.findall(text))
+        result = dict(suite=name, passed=code == 0 and not timed_out and errors == 0,
+                      exit_code=code, engine_errors=errors, timeout=timed_out)
+    else:
+        result = assess(name, code, text, timed_out)
+    result.update(seconds=round(time.monotonic() - start, 2), log=log.name,
+                  sha256=hashlib.sha256(raw).hexdigest())
+    print(json.dumps(result, ensure_ascii=False), flush=True)
+    return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
+    parser.add_argument("--suites", nargs="+", choices=SPECS, default=list(SPECS))
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--no-import", action="store_true", help="Only after a successful import")
+    args = parser.parse_args()
+    godot = shutil.which(args.godot)
+    if not godot:
+        parser.error("Godot executable not found; use --godot or GODOT")
+    version = subprocess.check_output([godot, "--version"], text=True, timeout=15).strip()
+    if not version.startswith("4.7.2.stable"):
+        parser.error(f"Expected Godot 4.7.2 stable; got {version}")
+    output = (args.output or Path(tempfile.mkdtemp(prefix="cqb-regression-"))).resolve()
+    if output.is_relative_to(ROOT):
+        parser.error("--output must be outside the project (logs/saves are not source)")
+    output.mkdir(parents=True, exist_ok=True)
+    report = dict(engine=version, project=str(ROOT), suites=[])
+    def record(result: dict) -> None:
+        report["suites"].append(result)
+        (output / "summary.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not args.no_import:
+        result = execute("import", ["--editor", "--import", "--quit"], 180, godot, output)
+        record(result)
+        if not result["passed"]:
+            return 1
+    for name in args.suites:
+        target, budget, _, _ = SPECS[name]
+        switches = ["--script"] if name == "compile" else []
+        record(execute(name, [*switches, f"res://tests/{target}"], budget, godot, output))
+    print("PASS" if all(r["passed"] for r in report["suites"]) else "FAIL", str(output))
+    return int(any(not r["passed"] for r in report["suites"]))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

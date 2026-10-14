@@ -199,6 +199,7 @@ func _throw(kind: String) -> void:
     var dir := _player.eye_forward()
     var t := Throwable.new()
     t.kind = kind
+    t.instigator = _player
     ## 对着开了一条缝的门按 G：闪光弹从缝里进去（制作人的第 7 条）。
     ## 出手点直接落在门板另一侧的缝位中点，所以不必赌那颗球能不能穿过 15° 的空档。
     var through_crack := false

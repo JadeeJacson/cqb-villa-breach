@@ -2,6 +2,7 @@ class_name Throwable
 extends RigidBody3D
 ## 投掷物：闪光弹（1.7s 起爆，致盲视野内敌人+玩家）/ 破片雷（2.1s，范围伤害）。
 
+var instigator: Node3D = null   # 出手时绑定；敌人/搭档的破片不能记在玩家账上
 var kind := "flash"              # "flash" / "frag"
 var launch_dir := Vector3.ZERO
 
@@ -76,7 +77,7 @@ func _frag_damage(pos: Vector3) -> void:
             continue
         var d := enemy.global_position.distance_to(pos)
         if d < 6.5:
-            enemy.take_damage(95.0 * (1.0 - d / 6.5) + 12.0, false, pos)
+            enemy.take_damage(95.0 * (1.0 - d / 6.5) + 12.0, false, pos, instigator if is_instance_valid(instigator) else null, "grenade")
         elif d < 11.0:
             # 近失弹震撼：压制但无伤害
             enemy.add_suppression(0.7, pos)

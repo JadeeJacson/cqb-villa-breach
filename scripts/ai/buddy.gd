@@ -347,7 +347,7 @@ func _scan_enemies() -> void:
     var best_s := -INF
     for e in get_tree().get_nodes_in_group("enemies"):
         var o := e as Enemy
-        if o == null or o.state == o.State.DEAD or o.state == o.State.SURRENDER or o.state == o.State.ARRESTED:
+        if o == null or not o.can_be_engaged():
             continue
         if not _can_see(o):
             continue
@@ -399,6 +399,12 @@ func _friend_points() -> Array:
         if hn != null:
             pts.append(hn.global_position + Vector3.UP * 0.5)
             pts.append(hn.global_position + Vector3.UP * 1.1)
+    # 犹豫/举手者虽不是己方，也不能隔着他朝后方的武装目标扫射。
+    for n in get_tree().get_nodes_in_group("enemies"):
+        var e := n as Enemy
+        if e != null and e.is_protected_target():
+            pts.append(e.global_position + Vector3.UP * 0.5)
+            pts.append(e.global_position + Vector3.UP * 1.1)
     return pts
 
 
@@ -834,6 +840,7 @@ func _toss_through(d: Door, kind: String) -> bool:
         frag_count -= 1
     var t := Throwable.new()
     t.kind = kind
+    t.instigator = self
     t.launch_dir = into.normalized() * 4.5 + Vector3.UP * 1.1
     Effects.root().add_child(t)
     t.global_position = at + Vector3.DOWN * 0.25
@@ -980,7 +987,7 @@ func _tick_firing(_delta: float) -> void:
     # 可能已经是 SURRENDER 了。以前队友的子弹（mask 不含 64）会直接穿过跪着的人，
     # 加了 SIGHT_MASK 之后他**第一次会成为队友枪下的人** —— 这条守卫是配套的安全门，
     # 不是可选项：队友替玩家犯一次处决，评级就封顶 B，而玩家根本不知道是谁开的枪。
-    if _target.out_of_fight():
+    if not is_instance_valid(_target) or not _target.can_be_engaged():
         _drop_target()
         return
     _fire_cooldown -= _delta
@@ -1008,6 +1015,10 @@ func _tick_firing(_delta: float) -> void:
 
 
 func _fire_one_shot() -> void:
+    # 命中入口再守一次：直接调用或目标刚切态也不能绕过保护。
+    if not is_instance_valid(_target) or not _target.can_be_engaged():
+        _drop_target()
+        return
     var muzzle := _muzzle.global_position
     var aim := (_target.global_position + Vector3.UP * 1.15 - muzzle).normalized()
     var dist := global_position.distance_to(_target.global_position)
@@ -1024,7 +1035,7 @@ func _fire_one_shot() -> void:
         elif c is Enemy:
             # 子弹是真的：挡在目标前面的另一个持枪嫌犯照样中弹；举手/戴铐的人不算（不替玩家犯处决）
             var other := c as Enemy
-            if not other.out_of_fight():
+            if other.can_be_engaged():
                 other.take_damage(randf_range(11.0, 15.0), false, muzzle, self)
         else:
             Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
