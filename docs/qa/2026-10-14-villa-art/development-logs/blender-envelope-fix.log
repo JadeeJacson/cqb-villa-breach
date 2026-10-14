@@ -1,0 +1,454 @@
+Info: Packed 15 file(s)
+Info: Saved as "villa_living.generated.blend"
+INFO Draco mesh compression is available, use library at /data/tools/blender-4.5.4-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+14:02:25 | INFO: Starting glTF 2.0 export
+14:02:25 | INFO: Extracting primitive: Cube.344
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.345
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.346
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.347
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.348
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.349
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.350
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.351
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.352
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.353
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.354
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.355
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.356
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.357
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.358
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.359
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.360
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.361
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.362
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.363
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.364
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.365
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.366
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.367
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.368
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.369
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.370
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.371
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.372
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.373
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.374
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.375
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.376
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.377
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.378
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.379
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.380
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.381
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.382
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.383
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Finished glTF 2.0 export in 0.09210443496704102 s
+
+VILLA_EXPORT shell bytes 74551 triangles 480 meshes 40
+14:02:25 | INFO: Starting glTF 2.0 export
+14:02:25 | INFO: Extracting primitive: Cube.384
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.385
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.386
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.387
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.388
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.389
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Extracting primitive: Cube.390
+14:02:25 | INFO: Primitives created: 1
+14:02:25 | INFO: Finished glTF 2.0 export in 0.07828712463378906 s
+
+VILLA_EXPORT surfaces bytes 13852 triangles 84 meshes 7
+14:02:26 | INFO: Starting glTF 2.0 export
+14:02:26 | INFO: Extracting primitive: Cube.391
+14:02:26 | INFO: Primitives created: 1
+14:02:26 | INFO: Extracting primitive: Cube.393
+14:02:26 | INFO: Primitives created: 1
+14:02:26 | INFO: Extracting primitive: Cube.400
+14:02:26 | INFO: Primitives created: 1
+14:02:26 | INFO: Extracting primitive: Cube.465
+14:02:26 | INFO: Primitives created: 1
+14:02:26 | INFO: Extracting primitive: SconceTube.006
+14:02:26 | INFO: Primitives created: 1
+14:02:26 | INFO: Finished glTF 2.0 export in 0.07345771789550781 s
+
+VILLA_EXPORT joinery bytes 664385 triangles 16052 meshes 5
+14:02:27 | INFO: Starting glTF 2.0 export
+14:02:27 | INFO: Extracting primitive: Cube.471
+14:02:27 | INFO: Primitives created: 1
+14:02:27 | INFO: Extracting primitive: Cube.472
+14:02:27 | INFO: Primitives created: 1
+14:02:27 | INFO: Extracting primitive: Cylinder.233
+14:02:27 | INFO: Primitives created: 1
+14:02:27 | INFO: Extracting primitive: GlassGuard.002
+14:02:27 | INFO: Primitives created: 1
+14:02:27 | INFO: Finished glTF 2.0 export in 0.061360836029052734 s
+
+VILLA_EXPORT staircase bytes 334029 triangles 8080 meshes 4
+14:02:28 | INFO: Starting glTF 2.0 export
+14:02:28 | INFO: Extracting primitive: WalnutPlinth.001
+14:02:28 | INFO: Primitives created: 1
+14:02:28 | INFO: Extracting primitive: Foot.004
+14:02:28 | INFO: Primitives created: 1
+14:02:28 | INFO: Extracting primitive: Cube.511
+14:02:28 | INFO: Primitives created: 1
+14:02:28 | INFO: Extracting primitive: SeatPiping_0.001
+14:02:28 | INFO: Primitives created: 1
+14:02:28 | INFO: Extracting primitive: Cube.521
+14:02:28 | INFO: Primitives created: 1
+14:02:28 | INFO: Extracting primitive: Cube.522
+14:02:28 | INFO: Primitives created: 1
+14:02:28 | INFO: Finished glTF 2.0 export in 0.06810855865478516 s
+
+VILLA_EXPORT sofa bytes 322761 triangles 8860 meshes 6
+14:02:29 | INFO: Starting glTF 2.0 export
+14:02:29 | INFO: Extracting primitive: Cylinder.243
+14:02:29 | INFO: Primitives created: 1
+14:02:29 | INFO: Extracting primitive: Cube.523
+14:02:29 | INFO: Primitives created: 1
+14:02:29 | INFO: Finished glTF 2.0 export in 0.07229757308959961 s
+
+VILLA_EXPORT armchair bytes 113681 triangles 2820 meshes 2
+14:02:29 | INFO: Starting glTF 2.0 export
+14:02:29 | INFO: Extracting primitive: Cylinder.249
+14:02:29 | INFO: Primitives created: 1
+14:02:29 | INFO: Extracting primitive: BrassFoot.004
+14:02:29 | INFO: Primitives created: 1
+14:02:29 | INFO: Extracting primitive: Cube.525
+14:02:29 | INFO: Primitives created: 1
+14:02:29 | INFO: Finished glTF 2.0 export in 0.05457949638366699 s
+
+VILLA_EXPORT dining_chair bytes 94707 triangles 2384 meshes 3
+14:02:30 | INFO: Starting glTF 2.0 export
+14:02:30 | INFO: Extracting primitive: StoneTop.002
+14:02:30 | INFO: Primitives created: 1
+14:02:30 | INFO: Extracting primitive: FlutedBase.002
+14:02:30 | INFO: Primitives created: 1
+14:02:30 | INFO: Finished glTF 2.0 export in 0.0502324104309082 s
+
+VILLA_EXPORT coffee_table bytes 97257 triangles 1876 meshes 2
+14:02:30 | INFO: Starting glTF 2.0 export
+14:02:30 | INFO: Extracting primitive: WalnutTop.001
+14:02:30 | INFO: Primitives created: 1
+14:02:30 | INFO: Extracting primitive: BrassPlinth.002
+14:02:30 | INFO: Primitives created: 1
+14:02:30 | INFO: Finished glTF 2.0 export in 0.04864692687988281 s
+
+VILLA_EXPORT dining_table bytes 84709 triangles 2140 meshes 2
+14:02:31 | INFO: Starting glTF 2.0 export
+14:02:31 | INFO: Extracting primitive: Pedestal.005
+14:02:31 | INFO: Primitives created: 1
+14:02:31 | INFO: Extracting primitive: StoneTop.003
+14:02:31 | INFO: Primitives created: 1
+14:02:31 | INFO: Extracting primitive: CeramicCup.001
+14:02:31 | INFO: Primitives created: 1
+14:02:31 | INFO: Finished glTF 2.0 export in 0.07240486145019531 s
+
+VILLA_EXPORT side_table bytes 40507 triangles 952 meshes 3
+14:02:31 | INFO: Starting glTF 2.0 export
+14:02:31 | INFO: Extracting primitive: Cylinder.291
+14:02:31 | INFO: Primitives created: 1
+14:02:31 | INFO: Extracting primitive: Cube.526
+14:02:31 | INFO: Primitives created: 1
+14:02:31 | INFO: Extracting primitive: Cube.527
+14:02:31 | INFO: Primitives created: 1
+14:02:31 | INFO: Extracting primitive: DisplayVase.001
+14:02:31 | INFO: Primitives created: 1
+14:02:31 | INFO: Extracting primitive: Cube.531
+14:02:31 | INFO: Primitives created: 1
+14:02:31 | INFO: Extracting primitive: Cube.533
+14:02:31 | INFO: Primitives created: 1
+14:02:31 | INFO: Extracting primitive: Cube.535
+14:02:31 | INFO: Primitives created: 1
+14:02:31 | INFO: Extracting primitive: Cube.537
+14:02:31 | INFO: Primitives created: 1
+14:02:31 | INFO: Extracting primitive: Dish.001
+14:02:31 | INFO: Primitives created: 1
+14:02:31 | INFO: Finished glTF 2.0 export in 0.06627154350280762 s
+
+VILLA_EXPORT sideboard bytes 149037 triangles 3328 meshes 9
+14:02:32 | INFO: Starting glTF 2.0 export
+14:02:32 | INFO: Extracting primitive: Cube.541
+14:02:32 | INFO: Primitives created: 1
+14:02:32 | INFO: Extracting primitive: Cylinder.298
+14:02:32 | INFO: Primitives created: 1
+14:02:32 | INFO: Extracting primitive: Cube.546
+14:02:32 | INFO: Primitives created: 1
+14:02:32 | INFO: Extracting primitive: Cube.547
+14:02:32 | INFO: Primitives created: 1
+14:02:32 | INFO: Extracting primitive: Cube.548
+14:02:32 | INFO: Primitives created: 1
+14:02:32 | INFO: Extracting primitive: Cube.549
+14:02:32 | INFO: Primitives created: 1
+14:02:32 | INFO: Extracting primitive: Cube.551
+14:02:32 | INFO: Primitives created: 1
+14:02:32 | INFO: Extracting primitive: Cube.553
+14:02:32 | INFO: Primitives created: 1
+14:02:32 | INFO: Finished glTF 2.0 export in 0.0850529670715332 s
+
+VILLA_EXPORT media_console bytes 112971 triangles 2460 meshes 8
+14:02:34 | INFO: Starting glTF 2.0 export
+14:02:34 | INFO: Extracting primitive: Cube.555
+14:02:34 | INFO: Primitives created: 1
+14:02:34 | INFO: Extracting primitive: Cube.565
+14:02:34 | INFO: Primitives created: 1
+14:02:34 | INFO: Extracting primitive: Cube.566
+14:02:34 | INFO: Primitives created: 1
+14:02:34 | INFO: Extracting primitive: Cube.567
+14:02:34 | INFO: Primitives created: 1
+14:02:34 | INFO: Extracting primitive: Cube.569
+14:02:34 | INFO: Primitives created: 1
+14:02:34 | INFO: Extracting primitive: Cube.571
+14:02:34 | INFO: Primitives created: 1
+14:02:34 | INFO: Extracting primitive: Vase.001
+14:02:34 | INFO: Primitives created: 1
+14:02:34 | INFO: Extracting primitive: VaseTall.001
+14:02:34 | INFO: Primitives created: 1
+14:02:34 | INFO: Finished glTF 2.0 export in 0.13982868194580078 s
+
+VILLA_EXPORT bookcase bytes 425179 triangles 10064 meshes 8
+14:02:35 | INFO: Starting glTF 2.0 export
+14:02:35 | INFO: Extracting primitive: WovenRug.001
+14:02:35 | INFO: Primitives created: 1
+14:02:35 | INFO: Extracting primitive: Cylinder.300
+14:02:35 | INFO: Primitives created: 1
+14:02:35 | INFO: Extracting primitive: Cube.631
+14:02:35 | INFO: Primitives created: 1
+14:02:35 | INFO: Finished glTF 2.0 export in 0.05562758445739746 s
+
+VILLA_EXPORT rug bytes 164402 triangles 2676 meshes 3
+14:02:35 | INFO: Starting glTF 2.0 export
+14:02:35 | INFO: Extracting primitive: PleatedCloth.001
+14:02:35 | INFO: Primitives created: 1
+14:02:35 | INFO: Extracting primitive: Cylinder.410
+14:02:35 | INFO: Primitives created: 1
+14:02:35 | INFO: Extracting primitive: Sphere.065
+14:02:35 | INFO: Primitives created: 1
+14:02:35 | INFO: Finished glTF 2.0 export in 0.05402708053588867 s
+
+VILLA_EXPORT curtain bytes 145052 triangles 3644 meshes 3
+14:02:36 | INFO: Starting glTF 2.0 export
+14:02:36 | INFO: Extracting primitive: WeightedBase.001
+14:02:36 | INFO: Primitives created: 1
+14:02:36 | INFO: Extracting primitive: Cylinder.411
+14:02:36 | INFO: Primitives created: 1
+14:02:36 | INFO: Extracting primitive: Shade.002
+14:02:36 | INFO: Primitives created: 1
+14:02:36 | INFO: Extracting primitive: Bulb.001
+14:02:36 | INFO: Primitives created: 1
+14:02:36 | INFO: Finished glTF 2.0 export in 0.08192634582519531 s
+
+VILLA_EXPORT floor_lamp bytes 45326 triangles 1040 meshes 4
+14:02:36 | INFO: Starting glTF 2.0 export
+14:02:36 | INFO: Extracting primitive: Cylinder.413
+14:02:36 | INFO: Primitives created: 1
+14:02:36 | INFO: Extracting primitive: Shade.003
+14:02:36 | INFO: Primitives created: 1
+14:02:36 | INFO: Extracting primitive: OpalDiffuser.001
+14:02:36 | INFO: Primitives created: 1
+14:02:36 | INFO: Finished glTF 2.0 export in 0.07040524482727051 s
+
+VILLA_EXPORT pendant_round bytes 54281 triangles 1392 meshes 3
+14:02:37 | INFO: Starting glTF 2.0 export
+14:02:37 | INFO: Extracting primitive: Cylinder.415
+14:02:37 | INFO: Primitives created: 1
+14:02:37 | INFO: Extracting primitive: Cylinder.417
+14:02:37 | INFO: Primitives created: 1
+14:02:37 | INFO: Extracting primitive: Sphere.075
+14:02:37 | INFO: Primitives created: 1
+14:02:37 | INFO: Finished glTF 2.0 export in 0.05275154113769531 s
+
+VILLA_EXPORT pendant_linear bytes 83014 triangles 2292 meshes 3
+14:02:38 | INFO: Starting glTF 2.0 export
+14:02:38 | INFO: Extracting primitive: Cube.635
+14:02:38 | INFO: Primitives created: 1
+14:02:38 | INFO: Extracting primitive: Cube.636
+14:02:38 | INFO: Primitives created: 1
+14:02:38 | INFO: Extracting primitive: HandleRose.002
+14:02:38 | INFO: Primitives created: 1
+14:02:38 | INFO: Finished glTF 2.0 export in 0.09918069839477539 s
+
+VILLA_EXPORT door_leaf bytes 73334 triangles 1512 meshes 3
+14:02:38 | INFO: Starting glTF 2.0 export
+14:02:38 | INFO: Extracting primitive: Cube.640
+14:02:38 | INFO: Primitives created: 1
+14:02:38 | INFO: Extracting primitive: Cylinder.425
+14:02:38 | INFO: Primitives created: 1
+14:02:38 | INFO: Finished glTF 2.0 export in 0.08390307426452637 s
+
+VILLA_EXPORT entry_panel bytes 198118 triangles 4776 meshes 2
+14:02:39 | INFO: Starting glTF 2.0 export
+14:02:39 | INFO: Extracting primitive: Cube.665
+14:02:39 | INFO: Primitives created: 1
+14:02:39 | INFO: Extracting primitive: Cube.666
+14:02:39 | INFO: Primitives created: 1
+14:02:39 | INFO: Extracting primitive: Sphere.078
+14:02:39 | INFO: Primitives created: 1
+14:02:39 | INFO: Extracting primitive: Sphere.079
+14:02:39 | INFO: Primitives created: 1
+14:02:39 | INFO: Extracting primitive: BrassContour.005
+14:02:39 | INFO: Primitives created: 1
+14:02:39 | INFO: Finished glTF 2.0 export in 0.11257672309875488 s
+
+VILLA_EXPORT relief_art bytes 190338 triangles 5492 meshes 5
+14:02:42 | INFO: Starting glTF 2.0 export
+14:02:42 | INFO: Extracting primitive: Planter.002
+14:02:42 | INFO: Primitives created: 1
+14:02:42 | INFO: Extracting primitive: Soil.002
+14:02:42 | INFO: Primitives created: 1
+14:02:42 | INFO: Extracting primitive: Trunk.002
+14:02:42 | INFO: Primitives created: 1
+14:02:42 | INFO: Extracting primitive: LanceolateLeaf.392
+14:02:42 | INFO: Primitives created: 1
+14:02:42 | INFO: Extracting primitive: LanceolateLeaf.394
+14:02:42 | INFO: Primitives created: 1
+14:02:42 | INFO: Finished glTF 2.0 export in 0.06364202499389648 s
+
+VILLA_EXPORT plant_large bytes 268103 triangles 7324 meshes 5
+14:02:44 | INFO: Starting glTF 2.0 export
+14:02:44 | INFO: Extracting primitive: Planter.003
+14:02:44 | INFO: Primitives created: 1
+14:02:44 | INFO: Extracting primitive: Soil.003
+14:02:44 | INFO: Primitives created: 1
+14:02:44 | INFO: Extracting primitive: Trunk.003
+14:02:44 | INFO: Primitives created: 1
+14:02:44 | INFO: Extracting primitive: LanceolateLeaf.588
+14:02:44 | INFO: Primitives created: 1
+14:02:44 | INFO: Extracting primitive: LanceolateLeaf.590
+14:02:44 | INFO: Primitives created: 1
+14:02:44 | INFO: Finished glTF 2.0 export in 0.05945730209350586 s
+
+VILLA_EXPORT garden_tree bytes 268437 triangles 7324 meshes 5
+14:02:44 | INFO: Starting glTF 2.0 export
+14:02:44 | INFO: Extracting primitive: Cube.667
+14:02:44 | INFO: Primitives created: 1
+14:02:44 | INFO: Extracting primitive: Cube.668
+14:02:44 | INFO: Primitives created: 1
+14:02:44 | INFO: Extracting primitive: Cube.669
+14:02:44 | INFO: Primitives created: 1
+14:02:44 | INFO: Extracting primitive: SmallVase.001
+14:02:44 | INFO: Primitives created: 1
+14:02:44 | INFO: Extracting primitive: Bowl.001
+14:02:44 | INFO: Primitives created: 1
+14:02:44 | INFO: Extracting primitive: Sphere.080
+14:02:44 | INFO: Primitives created: 1
+14:02:44 | INFO: Finished glTF 2.0 export in 0.08336544036865234 s
+
+VILLA_EXPORT coffee_props bytes 96322 triangles 2444 meshes 6
+14:02:46 | INFO: Starting glTF 2.0 export
+14:02:46 | INFO: Extracting primitive: Centerpiece.001
+14:02:46 | INFO: Primitives created: 1
+14:02:46 | INFO: Extracting primitive: Stem.004
+14:02:46 | INFO: Primitives created: 1
+14:02:46 | INFO: Extracting primitive: Sprig.012
+14:02:46 | INFO: Primitives created: 1
+14:02:46 | INFO: Extracting primitive: Plate.006
+14:02:46 | INFO: Primitives created: 1
+14:02:46 | INFO: Extracting primitive: Cube.670
+14:02:46 | INFO: Primitives created: 1
+14:02:46 | INFO: Extracting primitive: Cylinder.426
+14:02:46 | INFO: Primitives created: 1
+14:02:46 | INFO: Extracting primitive: WaterGlass.006
+14:02:46 | INFO: Primitives created: 1
+14:02:46 | INFO: Finished glTF 2.0 export in 0.07033562660217285 s
+
+VILLA_EXPORT dining_props bytes 295646 triangles 7292 meshes 7
+14:02:48 | INFO: Starting glTF 2.0 export
+14:02:48 | INFO: Extracting primitive: Cube.676
+14:02:48 | INFO: Primitives created: 1
+14:02:48 | INFO: Extracting primitive: Cube.678
+14:02:48 | INFO: Primitives created: 1
+14:02:48 | INFO: Extracting primitive: Cube.681
+14:02:48 | INFO: Primitives created: 1
+14:02:48 | INFO: Extracting primitive: GardenLeaf.070
+14:02:48 | INFO: Primitives created: 1
+14:02:48 | INFO: Extracting primitive: GardenLeaf.071
+14:02:48 | INFO: Primitives created: 1
+14:02:48 | INFO: Extracting primitive: Cube.685
+14:02:48 | INFO: Primitives created: 1
+14:02:48 | INFO: Finished glTF 2.0 export in 0.07042765617370605 s
+
+VILLA_EXPORT garden bytes 437633 triangles 11516 meshes 6
+14:02:48 | INFO: Starting glTF 2.0 export
+14:02:48 | INFO: Extracting primitive: Plane.001
+14:02:48 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:02:48 | INFO: Primitives created: 1
+14:02:48 | INFO: Finished glTF 2.0 export in 0.09946179389953613 s
+
+VILLA_EXPORT material_oak bytes 374342 triangles 2 meshes 1
+14:02:49 | INFO: Starting glTF 2.0 export
+14:02:49 | INFO: Extracting primitive: Plane.003
+14:02:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:02:49 | INFO: Primitives created: 1
+14:02:49 | INFO: Finished glTF 2.0 export in 0.06438875198364258 s
+
+VILLA_EXPORT material_walnut bytes 342855 triangles 2 meshes 1
+14:02:49 | INFO: Starting glTF 2.0 export
+14:02:49 | INFO: Extracting primitive: Plane.005
+14:02:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:02:49 | INFO: Primitives created: 1
+14:02:49 | INFO: Finished glTF 2.0 export in 0.06441926956176758 s
+
+VILLA_EXPORT material_linen bytes 513985 triangles 2 meshes 1
+14:02:50 | INFO: Starting glTF 2.0 export
+14:02:50 | INFO: Extracting primitive: Plane.007
+14:02:50 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:02:50 | INFO: Primitives created: 1
+14:02:50 | INFO: Finished glTF 2.0 export in 0.061689138412475586 s
+
+VILLA_EXPORT material_stone bytes 236246 triangles 2 meshes 1
+14:02:50 | INFO: Starting glTF 2.0 export
+14:02:50 | INFO: Extracting primitive: Plane.009
+14:02:50 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:02:50 | INFO: Primitives created: 1
+14:02:50 | INFO: Finished glTF 2.0 export in 0.08707094192504883 s
+
+VILLA_EXPORT material_plaster bytes 58141 triangles 2 meshes 1
+VILLA_BUILD_OK assets=31 runtime_bytes=6373201
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+
+Blender quit
