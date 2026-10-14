@@ -22,6 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SPECS = {
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
     "audit_contract": ("verify_audit_contract.tscn", 90, 28, r"\[AUDIT-CONTRACT\] checks=(\d+) failed=(\d+)"),
+    "level_definition": ("verify_level_definition.tscn", 90, 58, r"\[LEVEL-DEFINITION\] checks=(\d+) failed=(\d+)"),
+    "door_space": ("verify_door_space.tscn", 90, 64, r"\[DOOR-SPACE\] checks=(\d+) failed=(\d+)"),
+    "level_sample": ("verify_level_sample.tscn", 240, 94, r"\[LEVEL-SAMPLE\] checks=(\d+) failed=(\d+)"),
     "map_audit": ("probe_map_audit.tscn", 600, 1, r"(?m)^\[MAP-AUDIT\] (\{[^\n]+\})$"),
     "spawn": ("verify_spawn.tscn", 90, 6, r"\[SPAWN\] checks=(\d+) failed=(\d+)"),
     "foundation": ("verify_foundation.tscn", 90, 108, r"\[FOUNDATION\] checks=(\d+) failed=(\d+)"),
@@ -106,6 +109,27 @@ def assess(name: str, code: int, text: str, timed_out: bool = False, expected_ma
             problems.append(f"assertions_failed={failed}")
         if checks < spec[2]:
             problems.append(f"checks={checks}/minimum={spec[2]}")
+    if name == "level_sample":
+        coverage = re.findall(r"(?m)^\[LEVEL-SAMPLE-COVERAGE\] (\[[^\n]*\])$", text)
+        expected_routes = sorted(f"route.{route}.{direction}" for route in ("door", "stair", "full") for direction in ("forward", "reverse"))
+        try:
+            executed = json.loads(coverage[0]) if len(coverage) == 1 else None
+            if not isinstance(executed, list) or not all(isinstance(x, str) for x in executed) or sorted(executed) != expected_routes:
+                problems.append("traversal_coverage_mismatch")
+            else:
+                extra["physical_traversals_executed"] = len(executed)
+        except (ValueError, TypeError):
+            problems.append("invalid_traversal_coverage")
+        expected_ai_routes = sorted(f"{route}.{side}" for route in expected_routes for side in ("left", "right"))
+        ai_coverage = re.findall(r"(?m)^\[LEVEL-SAMPLE-AI-COVERAGE\] (\[[^\n]*\])$", text)
+        try:
+            ai_routes = json.loads(ai_coverage[0]) if len(ai_coverage) == 1 else None
+            if not isinstance(ai_routes, list) or not all(isinstance(x, str) for x in ai_routes) or sorted(ai_routes) != expected_ai_routes:
+                problems.append("ai_traversal_coverage_mismatch")
+            else:
+                extra["ai_motor_traversals_executed"] = len(ai_routes)
+        except (ValueError, TypeError):
+            problems.append("invalid_ai_traversal_coverage")
     return dict(suite=name, passed=not problems, checks=checks, failed=failed,
                 exit_code=code, engine_errors=len(engine_errors), warnings=warnings, problems=problems, **extra)
 

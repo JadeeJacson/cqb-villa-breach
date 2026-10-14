@@ -1,0 +1,862 @@
+{
+  "version": 1,
+  "map_key": "m0_sample",
+  "status": "technical_sample",
+  "coordinate_system": {
+    "unit": "metre",
+    "up": "Y",
+    "north": "-Z"
+  },
+  "profile": {
+    "radius": 0.34,
+    "height": 1.8,
+    "nav_radius": 0.375,
+    "nav_height": 1.875,
+    "cell_size": 0.125,
+    "cell_height": 0.125,
+    "max_climb": 0.25,
+    "max_slope": 45.0
+  },
+  "floors": [
+    {
+      "id": "1f",
+      "elevation": 0,
+      "label": "房间/走廊"
+    },
+    {
+      "id": "2f",
+      "elevation": 3.2,
+      "label": "上层平台"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "sample.room",
+      "label": "样板房间",
+      "floor": "1f",
+      "bounds": [
+        -4,
+        2,
+        0,
+        6
+      ],
+      "purpose": "材质、窗、道具与近距离视野",
+      "tags": [
+        "lighting",
+        "cover"
+      ]
+    },
+    {
+      "id": "sample.corridor",
+      "label": "样板走廊",
+      "floor": "1f",
+      "bounds": [
+        2,
+        4.5,
+        0,
+        8.8
+      ],
+      "purpose": "真实门洞与地板接缝",
+      "tags": [
+        "junction"
+      ]
+    },
+    {
+      "id": "sample.lower",
+      "label": "梯底平台",
+      "floor": "1f",
+      "bounds": [
+        4.5,
+        6.2,
+        6.2,
+        8.8
+      ],
+      "purpose": "楼梯下口与转向净空；落点留出既有 Buddy 1m 到达距离",
+      "tags": [
+        "stair_landing"
+      ]
+    },
+    {
+      "id": "sample.upper",
+      "label": "上层平台",
+      "floor": "2f",
+      "bounds": [
+        2,
+        6.2,
+        -2.8,
+        0.2
+      ],
+      "purpose": "楼梯上口与反向通行；落点留出既有 Buddy 1m 到达距离",
+      "tags": [
+        "stair_landing"
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "id": "p.sample_door",
+      "from": "sample.room",
+      "to": "sample.corridor",
+      "start": [
+        1.3,
+        0,
+        4
+      ],
+      "end": [
+        2.7,
+        0,
+        4
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "height": 2.2,
+      "bidirectional": true
+    },
+    {
+      "id": "p.lower",
+      "from": "sample.corridor",
+      "to": "sample.lower",
+      "start": [
+        3.9,
+        0,
+        7.7
+      ],
+      "end": [
+        5.1,
+        0,
+        7.7
+      ],
+      "kind": "opening",
+      "width": 1.5,
+      "height": 2.2,
+      "bidirectional": true
+    },
+    {
+      "id": "p.sample_stair",
+      "from": "sample.lower",
+      "to": "sample.upper",
+      "start": [
+        5.3,
+        0,
+        7.7
+      ],
+      "end": [
+        5.3,
+        3.2,
+        -1.5
+      ],
+      "kind": "stairs",
+      "width": 1.5,
+      "height": 2.8,
+      "bidirectional": true,
+      "volume": {
+        "min": [
+          4.5,
+          0,
+          0.2
+        ],
+        "max": [
+          6.2,
+          3.2,
+          6.2
+        ]
+      }
+    }
+  ],
+  "anchors": [
+    {
+      "id": "start.player",
+      "room": "sample.room",
+      "position": [
+        -1.4,
+        0,
+        4.2
+      ],
+      "role": "player_start",
+      "purpose": "复用真实 Player 在样板中行走",
+      "facing": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "probe.room",
+      "room": "sample.room",
+      "position": [
+        0,
+        0,
+        4
+      ],
+      "role": "observation",
+      "purpose": "门前起点，非自动敌人出生",
+      "facing": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "probe.corridor",
+      "room": "sample.corridor",
+      "position": [
+        3.6,
+        0,
+        4
+      ],
+      "role": "observation",
+      "purpose": "过门与接缝终点",
+      "facing": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "probe.lower",
+      "room": "sample.lower",
+      "position": [
+        5.3,
+        0,
+        7.7
+      ],
+      "role": "observation",
+      "purpose": "梯底；不能把脚点贴在梯口，须实测整个人体到达平台",
+      "facing": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "probe.upper",
+      "room": "sample.upper",
+      "position": [
+        5.3,
+        3.2,
+        -1.5
+      ],
+      "role": "observation",
+      "purpose": "梯顶；不能把脚点贴在梯口，须实测整个人体到达平台",
+      "facing": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "hold.console",
+      "room": "sample.room",
+      "position": [
+        -2.9,
+        0,
+        2.5
+      ],
+      "role": "hold",
+      "purpose": "家具旁候选，实际体积/视线另测",
+      "facing": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "route.door",
+      "from": "probe.room",
+      "to": "probe.corridor",
+      "purpose": "开门可过、关门真实阻挡"
+    },
+    {
+      "id": "route.stair",
+      "from": "probe.lower",
+      "to": "probe.upper",
+      "purpose": "上下梯真实胶囊移动"
+    },
+    {
+      "id": "route.full",
+      "from": "probe.room",
+      "to": "probe.upper",
+      "purpose": "房间/门洞/地板接缝/楼梯完整链"
+    }
+  ],
+  "geometry": [
+    {
+      "id": "FloorRoom",
+      "type": "box",
+      "center": [
+        -1,
+        -0.12,
+        3
+      ],
+      "size": [
+        6,
+        0.24,
+        6
+      ],
+      "material": "oak",
+      "collision": "static"
+    },
+    {
+      "id": "FloorCorridor",
+      "type": "box",
+      "center": [
+        3.25,
+        -0.12,
+        4.4
+      ],
+      "size": [
+        2.5,
+        0.24,
+        8.8
+      ],
+      "material": "stone",
+      "collision": "static"
+    },
+    {
+      "id": "FloorLower",
+      "type": "box",
+      "center": [
+        5.35,
+        -0.12,
+        7.5
+      ],
+      "size": [
+        1.7,
+        0.24,
+        2.6
+      ],
+      "material": "concrete",
+      "collision": "static"
+    },
+    {
+      "id": "FloorUpper",
+      "type": "box",
+      "center": [
+        4.1,
+        3.08,
+        -1.3
+      ],
+      "size": [
+        4.2,
+        0.24,
+        3.0
+      ],
+      "material": "stone",
+      "collision": "static"
+    },
+    {
+      "id": "RoomNorth",
+      "type": "box",
+      "center": [
+        -1,
+        1.5,
+        0
+      ],
+      "size": [
+        6,
+        3.0,
+        0.2
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "RoomSouth",
+      "type": "box",
+      "center": [
+        -1,
+        1.5,
+        6
+      ],
+      "size": [
+        6,
+        3,
+        0.2
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "RoomEastA",
+      "type": "box",
+      "center": [
+        2,
+        1.5,
+        1.7375
+      ],
+      "size": [
+        0.2,
+        3,
+        3.475
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "RoomEastB",
+      "type": "box",
+      "center": [
+        2,
+        1.5,
+        5.2625
+      ],
+      "size": [
+        0.2,
+        3,
+        1.475
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "DoorHeader",
+      "type": "box",
+      "center": [
+        2,
+        2.6,
+        4
+      ],
+      "size": [
+        0.2,
+        0.8,
+        1.05
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "WestA",
+      "type": "box",
+      "center": [
+        -4,
+        1.5,
+        0.25
+      ],
+      "size": [
+        0.2,
+        3,
+        0.5
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "WestB",
+      "type": "box",
+      "center": [
+        -4,
+        1.5,
+        4.65
+      ],
+      "size": [
+        0.2,
+        3,
+        2.7
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "WindowSill",
+      "type": "box",
+      "center": [
+        -4,
+        0.425,
+        1.9
+      ],
+      "size": [
+        0.2,
+        0.85,
+        2.8
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "WindowLintel",
+      "type": "box",
+      "center": [
+        -4,
+        2.575,
+        1.9
+      ],
+      "size": [
+        0.2,
+        0.85,
+        2.8
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "RoomCeiling",
+      "type": "box",
+      "center": [
+        -1,
+        3.06,
+        3
+      ],
+      "size": [
+        6,
+        0.12,
+        6
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "CorridorNorth",
+      "type": "box",
+      "center": [
+        3.25,
+        1.5,
+        0
+      ],
+      "size": [
+        2.5,
+        3,
+        0.2
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "CorridorSouth",
+      "type": "box",
+      "center": [
+        4.1,
+        1.5,
+        8.8
+      ],
+      "size": [
+        4.2,
+        3,
+        0.2
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "CorridorEast",
+      "type": "box",
+      "center": [
+        4.5,
+        1.5,
+        3.05
+      ],
+      "size": [
+        0.15,
+        3,
+        6.1
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "CorridorCeiling",
+      "type": "box",
+      "center": [
+        3.25,
+        3.06,
+        4.4
+      ],
+      "size": [
+        2.5,
+        0.12,
+        8.8
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "StairEast",
+      "type": "box",
+      "center": [
+        6.2,
+        3.1,
+        4.4
+      ],
+      "size": [
+        0.18,
+        6.2,
+        8.8
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "StairCeiling",
+      "type": "box",
+      "center": [
+        5.35,
+        6.26,
+        4.4
+      ],
+      "size": [
+        1.7,
+        0.12,
+        8.8
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "UpperNorth",
+      "type": "box",
+      "center": [
+        4.1,
+        4.7,
+        -2.8
+      ],
+      "size": [
+        4.2,
+        3,
+        0.18
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "UpperWest",
+      "type": "box",
+      "center": [
+        2,
+        4.7,
+        -1.3
+      ],
+      "size": [
+        0.18,
+        3,
+        3.0
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "UpperEast",
+      "type": "box",
+      "center": [
+        6.2,
+        4.7,
+        -1.3
+      ],
+      "size": [
+        0.18,
+        3,
+        3.0
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "UpperCeiling",
+      "type": "box",
+      "center": [
+        4.1,
+        6.26,
+        -1.3
+      ],
+      "size": [
+        4.2,
+        0.12,
+        3.0
+      ],
+      "material": "plaster",
+      "collision": "static"
+    },
+    {
+      "id": "Console",
+      "type": "box",
+      "center": [
+        -3.45,
+        0.43,
+        3.9
+      ],
+      "size": [
+        0.7,
+        0.86,
+        1.5
+      ],
+      "material": "walnut",
+      "collision": "static"
+    },
+    {
+      "id": "DoorFrameA",
+      "type": "box",
+      "center": [
+        1.88,
+        1.1,
+        3.435
+      ],
+      "size": [
+        0.06,
+        2.2,
+        0.08
+      ],
+      "material": "walnut",
+      "collision": "none"
+    },
+    {
+      "id": "DoorFrameB",
+      "type": "box",
+      "center": [
+        1.88,
+        1.1,
+        4.565
+      ],
+      "size": [
+        0.06,
+        2.2,
+        0.08
+      ],
+      "material": "walnut",
+      "collision": "none"
+    },
+    {
+      "id": "DoorFrameTop",
+      "type": "box",
+      "center": [
+        1.88,
+        2.24,
+        4
+      ],
+      "size": [
+        0.06,
+        0.08,
+        1.15
+      ],
+      "material": "walnut",
+      "collision": "none"
+    },
+    {
+      "id": "StairFlight",
+      "type": "stairs",
+      "start": [
+        5.35,
+        0,
+        6.2
+      ],
+      "end": [
+        5.35,
+        3.2,
+        0.2
+      ],
+      "width": 1.5,
+      "steps": 20,
+      "material": "concrete",
+      "collision": "ramp"
+    },
+    {
+      "id": "UpperGuardBase",
+      "type": "box",
+      "center": [
+        3.25,
+        3.29,
+        0.2
+      ],
+      "size": [
+        2.5,
+        0.18,
+        0.1
+      ],
+      "material": "stone",
+      "collision": "static"
+    },
+    {
+      "id": "UpperGuardGlass",
+      "type": "box",
+      "center": [
+        3.25,
+        3.8,
+        0.2
+      ],
+      "size": [
+        2.5,
+        1.0,
+        0.035
+      ],
+      "material": "glass",
+      "collision": "static"
+    },
+    {
+      "id": "UpperGuardTop",
+      "type": "box",
+      "center": [
+        3.25,
+        4.32,
+        0.2
+      ],
+      "size": [
+        2.5,
+        0.035,
+        0.065
+      ],
+      "material": "metal",
+      "collision": "static"
+    }
+  ],
+  "dynamic_door": {
+    "portal": "p.sample_door",
+    "hinge": [
+      2,
+      0,
+      3.475
+    ],
+    "width": 1.05,
+    "yaw_degrees": -90,
+    "open_sign": 1
+  },
+  "visual_asset": "res://assets/environment/m0/room_stair.gltf",
+  "lighting": [
+    {
+      "id": "RoomLight",
+      "position": [
+        -0.9,
+        2.7,
+        3.3
+      ],
+      "color": [
+        1,
+        0.79,
+        0.55
+      ],
+      "energy": 1.25,
+      "range": 7,
+      "shadow": true
+    },
+    {
+      "id": "CorridorLight",
+      "position": [
+        3.1,
+        2.6,
+        5.6
+      ],
+      "color": [
+        1,
+        0.89,
+        0.72
+      ],
+      "energy": 0.7,
+      "range": 4.2,
+      "shadow": false
+    },
+    {
+      "id": "UpperLight",
+      "position": [
+        3.8,
+        5.7,
+        -0.6
+      ],
+      "color": [
+        0.71,
+        0.82,
+        1
+      ],
+      "energy": 0.85,
+      "range": 4.5,
+      "shadow": false
+    }
+  ]
+}

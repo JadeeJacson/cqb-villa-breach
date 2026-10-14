@@ -59,6 +59,12 @@ const TARGETS := [
     "res://tests/verify_spawn.gd",
     "res://tests/support/nav_audit_contract.gd",
     "res://tests/verify_audit_contract.gd",
+    "res://scripts/world/level_definition.gd",
+    "res://scripts/world/level_sample_builder.gd",
+    "res://scripts/dev/level_sample_lab.gd",
+    "res://tests/verify_level_definition.gd",
+    "res://tests/verify_level_sample.gd",
+    "res://tests/verify_door_space.gd",
 ]
 
 

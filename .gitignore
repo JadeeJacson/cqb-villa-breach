@@ -19,3 +19,9 @@ Thumbs.db
 # Python 验收工具缓存
 __pycache__/
 *.pyc
+
+
+# Blender 技术样板的可重建二进制中间产物
+art_sources/*.blend
+art_sources/*.blend1
+art_sources/*.glb

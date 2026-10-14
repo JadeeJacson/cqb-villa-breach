@@ -205,8 +205,17 @@ func pull_dir(from: Vector3) -> float:
     return -_side_of_point(from)
 
 
+## _base_rot is LOCAL to the level wrapper, not a world-space yaw.
+## Keep the closed frame separate from the moving leaf; imported room instances
+## may rotate their parent even when the original code-built maps did not.
+func _closed_world_basis() -> Basis:
+    var local_closed := Basis(Vector3.UP, _base_rot)
+    var parent := get_parent_node_3d()
+    return parent.global_transform.basis * local_closed if parent != null else local_closed
+
+
 func _side_of_point(from: Vector3) -> float:
-    var n := Basis(Vector3.UP, _base_rot).z          # 闭合态的门板法线（世界）
+    var n := _closed_world_basis().z.normalized()
     var s := signf((from - global_position).dot(n))
     if s == 0.0:
         return 1.0                                   # 正好站在门平面上：按关卡默认那侧
@@ -216,7 +225,7 @@ func _side_of_point(from: Vector3) -> float:
 ## 门尖此刻在世界里的位置。断言"门是往人对面倒的"要拿它比，
 ## 不能只断言两侧摆向相反 —— 后者符号整体反了也照样绿（v3.6 就是这么漏掉的）。
 func tip_world() -> Vector3:
-    return global_position + (Basis(Vector3.UP, rotation.y) * Vector3(_width, 0.0, 0.0))
+    return to_global(Vector3(_width, 0.0, 0.0))
 
 
 ## 从 from 这一点看，门现在是「推开的」还是「拉着打开的」
@@ -232,8 +241,7 @@ func latch_world() -> Vector3:
 ## 「我到门口了」必须用这个点：把手长在门板上，门开到一半它已经侧移一米多，
 ## 拿它当目标点的人会追着一把摆动的门把手绕圈，命令永远完不成。
 func opening_center() -> Vector3:
-    return global_position + (Basis(Vector3.UP, _base_rot) * Vector3.RIGHT) * (_width * 0.5) \
-        + Vector3.UP * 1.0
+    return global_position + _closed_world_basis() * Vector3(_width * 0.5, 1.0, 0.0)
 
 
 func is_locked() -> bool:
@@ -352,7 +360,7 @@ func doorway_occupied() -> bool:
 ## 人在门的哪一侧：+1 / -1（正站在门板上算 0）。
 ## 「穿过去之后把门带上」靠的就是这个符号从一侧翻到另一侧。
 func side_of(p: Vector3) -> int:
-    var n := Basis(Vector3.UP, _base_rot).z
+    var n := _closed_world_basis().z.normalized()
     var d := (p - global_position).dot(n)
     if d > 0.05:
         return 1
@@ -516,12 +524,11 @@ func is_cracked() -> bool:
 func gap_slot(from: Vector3) -> Dictionary:
     if locked or _a < deg_to_rad(5.0):
         return {}
-    var rot := Basis(Vector3.UP, _base_rot)          # 闭合态的朝向（与当前开度无关）
-    var hole: Vector3 = rot * Vector3.RIGHT          # 洞口沿这条线展开
-    var n: Vector3 = rot * Vector3.BACK              # 闭合态的门板法线
+    var rot := _closed_world_basis()
+    var n: Vector3 = rot.z.normalized()
     var covered := _width * cos(_a)
     var open_len := maxf(_width - covered, 0.02)
-    var slot_mid := global_position + hole * (covered + open_len * 0.5) + Vector3.UP * 1.05
+    var slot_mid := global_position + rot * Vector3(covered + open_len * 0.5, 1.05, 0.0)
     var side := signf((from - global_position).dot(n))
     if side == 0.0:
         side = -signf(_open_sign * _dir)
@@ -546,8 +553,7 @@ func arm_trap(kind: int, fuse: float = -1.0) -> bool:
     # arm_trap 时 latch 还没入树。knob 在 body 局部坐标 = (width - 0.1, 1.02, 0.06)，
     # body 又是 door 的 identity 子节点，所以用 door 自身 transform 计算。
     var knob_local := Vector3(_width - 0.1, 1.02, 0.06)
-    var knob_world: Vector3 = global_position + global_transform.basis * knob_local
-    var handle_pos := knob_world + Vector3(0, -0.08, 0.06)
+    var handle_pos := to_global(knob_local + Vector3(0, -0.08, 0))
     match kind:
         Trap.HANDLE_GRENADE:
             trap_fuse = fuse if fuse > 0.0 else 1.5
@@ -563,8 +569,7 @@ func arm_trap(kind: int, fuse: float = -1.0) -> bool:
             trap_flash = true
         Trap.TRIPWIRE:
             trap_fuse = fuse if fuse > 0.0 else 1.0
-            var n := Basis(Vector3.UP, _base_rot).z
-            trap_pos = global_position + (-n) * TRIPWIRE_BEHIND + Vector3(0, 0.06, 0)
+            trap_pos = global_position + _closed_world_basis() * Vector3(0, 0.06, -TRIPWIRE_BEHIND)
             trap_radius = 4.0
             trap_dmg = 80.0
             trap_flash = false
@@ -671,8 +676,7 @@ func _check_trap_trigger() -> void:
                 SoundBus.ping(global_position + Vector3.UP * 1.0, SoundBus.DOOR_KICK, 0.5, self)
                 AudioManager.play_3d("throw_pin", global_position, -10.0, 1.0, 8.0)
         Trap.TRIPWIRE:
-            var n := Basis(Vector3.UP, _base_rot).z
-            var mid := global_position + (-n) * TRIPWIRE_BEHIND + Vector3(0, 1.0, 0)
+            var mid := global_position + _closed_world_basis() * Vector3(0, 1.0, -TRIPWIRE_BEHIND)
             if _count_bodies_in(mid, 2 | 8) > 0:
                 trap_detonate_at = now + trap_fuse
                 AudioManager.play_3d("throw_pin", trap_pos, -8.0, 1.0, 6.0)
@@ -732,7 +736,7 @@ func _count_bodies_in(mid: Vector3, mask: int) -> int:
     var shp := BoxShape3D.new()
     shp.size = Vector3(TRIPWIRE_HALF_W * 2.0, 2.0, TRIPWIRE_HALF_D * 2.0)
     q.shape = shp
-    q.transform = Transform3D(Basis(), mid)
+    q.transform = Transform3D(_closed_world_basis(), mid)
     q.collision_mask = mask
     q.collide_with_bodies = true
     var hits := space.intersect_shape(q, 8)
@@ -741,9 +745,7 @@ func _count_bodies_in(mid: Vector3, mask: int) -> int:
 
 ## 内部：陷阱视觉表达。HANDLE_* = 门把手下挂红色 cylinder（手雷）+ emission 灯；
 ## TRIPWIRE = 门后 1m 处地面上方 0.04m 拉一根细 cylinder 横跨门口。
-## 视觉组一律用 door 的**局部坐标**（不是 global_position），避开子节点入树前
-## 访问 global_position 触发的 `!is_inside_tree()` 警告（arm_trap 在 builder 配置时
-## 立即调用，latch/stake/line 在那一刻不一定都进树）。
+## 把手挂件随门板移动；固定绊线使用闭合态世界框架，不得随门板摆动或重复旋转。
 func _show_trap_visual() -> void:
     _hide_trap_visual()
     if trap_kind == Trap.NONE:
@@ -794,12 +796,10 @@ func _make_handle_grenade_visual(parent: Node3D, body_color: Color) -> void:
 
 
 func _make_tripwire_visual(parent: Node3D) -> void:
-    var n := Basis(Vector3.UP, _base_rot).z
-    var right := Basis(Vector3.UP, _base_rot).x
-    # parent = _trap_vis，加到 door 上了。trap 整体位置 = behind（door 局部坐标）。
-    var behind_local := (-n) * TRIPWIRE_BEHIND + Vector3(0, 0.04, 0)
-    parent.position = behind_local
-    parent.rotation = Vector3(0.0, _base_rot, 0.0)
+    parent.set_as_top_level(true)
+    var closed := _closed_world_basis()
+    parent.global_transform = Transform3D(closed,
+        global_position + closed * Vector3(0, 0.04, -TRIPWIRE_BEHIND))
     # 两端桩子（parent 局部坐标）
     for side in [-1, 1]:
         var stake := MeshInstance3D.new()

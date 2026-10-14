@@ -225,7 +225,17 @@ func _ready() -> void:
     add_child(shape)
 
     _nav = NavigationAgent3D.new()
-    _nav.path_desired_distance = 0.6
+    # Fixed route points must be followed more closely than the body clearance.
+    # M0's real stair/corner fixture reproduced a 0.6m early waypoint skip:
+    # it aimed upstairs before clearing the separating wall (left yield failed).
+    # Recast's quantized floor sits above the physical FOOT origin. A shorter
+    # waypoint distance alone stalls on slopes (the point stays above our feet).
+    # Current baked maps use the same 1..2 voxel lift band; center that band in
+    # the agent's returned path frame. Raw NavMesh/query geometry is unchanged.
+    # Regression exercises actual door/corner/stair motion in both yield sides.
+    _nav.path_height_offset = NavigationServer3D.map_get_cell_height(get_world_3d().navigation_map) * 1.5
+    _nav.path_desired_distance = 0.2
+    # Arrival policy is separate, intentionally unchanged.
     _nav.target_desired_distance = 1.0
     _nav.avoidance_enabled = true
     _nav.radius = AVOID_RADIUS
@@ -878,6 +888,9 @@ func _move_nav(speed: float, delta: float) -> void:
     var dir := next - global_position
     dir.y = 0.0
     if dir.length() < 0.05:
+        # No lateral step still needs gravity/floor motion; never freeze physics
+        # while waiting for the agent to advance a near-vertical path point.
+        _decelerate(delta)
         return
     dir = dir.normalized()
     # 想走的方向交给避让系统换一条「不撞同伴」的安全速度；它没解出解就照原样走

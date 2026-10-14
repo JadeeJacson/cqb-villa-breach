@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "status": "technical_sample_not_final_art",
+  "asset": "room_stair.gltf",
+  "sha256": "1286f509fecce91013358b7e9cced11d83644af4d6d9df4a368e2803734b83a9",
+  "blender_version": "4.5.4 LTS",
+  "units": "metre",
+  "runtime_up": "Y",
+  "runtime_north": "-Z",
+  "editable_source": "tools/art/build_m0_sample.py + data/levels/m0_room_stair.json",
+  "generated_blend": "art_sources/room_stair.blend (rebuildable, not binary-versioned yet)",
+  "source_sha256": {
+    "data/levels/m0_room_stair.json": "0a2c21d5815ddd3a2e249d0050348527a2cdb02b9dea957cf409e369c63eec6b",
+    "tools/art/build_m0_sample.py": "9458d3cabec8d22a5f58917c8fa598b325eab1a25edc76c2df5b657ab48c7347",
+    "tools/art/embed_gltf.py": "dc0fdeae5a21f090ff4caf2f15ef6666ddd4613f821b8c61c3688cb959925bfd"
+  },
+  "meshes": 62,
+  "nodes": 63,
+  "license_note": "Original project engineering geometry; no downloaded character, animation, texture or model assets."
+}
