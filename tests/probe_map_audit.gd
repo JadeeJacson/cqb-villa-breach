@@ -1,29 +1,15 @@
 extends Node3D
-## 四张地图的几何体检 —— 一次性审计探针，跑完出报告，不进回归套件。
-##
-## 它问的都是「玩家身体能不能真的过去、脚下有没有地、两件东西有没有长在一起」：
-##   一 doors      洞口净宽（胶囊可站位带宽）+ 门内外 0.5/1.0m 站不站得下人
-##   二 threshold  门槛高差（>0.12m 的坎会把人钉在门口）
-##   三 navfit     NavMesh 给了落脚点、几何却站不下玩家胶囊的格子
-##   四 islands    出生点走不到的导航格（孤岛＝「有些地方过不去」）
-##   五 anchors    每个哨位/人质/物证/掩体点/门两侧 到底能不能走到（正反各问一遍）
-##   六 holes      导航格脚下没地面（悬空的 NavMesh）
-##   七 edges      无护栏的落差边缘；往下 40m 什么都没有＝掉出世界
-##   八 overlap    碰撞盒互相穿插（穿模）与面共面（z-fighting 闪烁）
-##   九 swing      门板开到 50°/100° 时被什么东西挡住
-##
-## 用法（四张图全跑）：
-##   cd cqb && ../engines/godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --headless --path . \
-##     res://tests/probe_map_audit.tscn -- --maps=0,1,2,3 > ../_scratch/audit.txt 2>&1
-## 只跑某几张／某几类：-- --maps=2 --only=doors,islands,edges
-##
-## 判据口径全部取自被测者本身：玩家胶囊 r=0.34/h=1.8（player.gd:77），
-## 导航 agent r=0.375（level_builder.gd:85），静态几何层 1、门板层 4。
+## Exploratory map audit, NOT a map acceptance suite. Use tests/run_regression.py --suites map_audit.
+## Raw vertices, static AABBs and single rays produce review candidates, not confirmed defects.
+## Logs retain native errors; the external runner rejects errors even when Godot exits zero.
+## Standing profile matches the real Player collider; closed door leaves are audited separately.
+## Usage: python3 tests/run_regression.py --godot /path/to/godot --suites map_audit
 
 const Missions = preload("res://scripts/world/missions.gd")
+const NavContract = preload("res://tests/support/nav_audit_contract.gd")
 
 const PLAYER_R := 0.34
-const PLAYER_H := 1.70                 # 站立胶囊总高 1.8，留 0.1 给头顶余量
+const PLAYER_H := 1.80                 # 实际站立胶囊总高；不偷偷缩短探针来消红
 const BAND_PASS := 0.06                # 洞内可站位带宽下限：低于这个数就是过不去
 const SEED := 20261005                 # 与回归同一份布点种子
 
@@ -35,6 +21,14 @@ var _bodies: Array = []                # {"n","aabb","layer","kind","zone"}
 var _nav_pts: Array = []               # 导航格（NavMesh 顶点，0.05m 去重）
 var _counts: Dictionary = {}
 var _shown: Dictionary = {}
+var _findings: Array[Dictionary] = []
+var _completed_maps: Array[int] = []
+var _fatal_errors: Array[String] = []
+var _query_counts: Dictionary = {}
+var _query_failures: Array[Dictionary] = []
+var _samples: Dictionary = {}
+var _completed_checks: Dictionary = {}
+var _trace_paths := false
 var _caps := {"doors": 40, "cover": 20, "threshold": 20, "navfit": 26, "islands": 26,
         "anchors": 34, "holes": 20, "edges": 34, "overlap": 36, "swing": 30}
 
@@ -50,10 +44,22 @@ func _parse_args() -> void:
         if s.begins_with("--maps="):
             _want.clear()
             for part in s.substr(7).split(","):
-                _want.append(int(part))
+                if not part.is_valid_int() or int(part) < 0 or int(part) >= Missions.count():
+                    _fatal("invalid_map=" + part)
+                elif not _want.has(int(part)):
+                    _want.append(int(part))
+            if _want.is_empty():
+                _fatal("no_maps_requested")
         elif s.begins_with("--only="):
             for part in s.substr(7).split(","):
-                _only[String(part)] = true
+                if not _caps.has(String(part)):
+                    _fatal("invalid_category=" + part)
+                else:
+                    _only[String(part)] = true
+        elif s == "--trace-paths":
+            _trace_paths = true
+        else:
+            _fatal("invalid_argument=" + s)
 
 
 func _want_check(cat: String) -> bool:
@@ -63,10 +69,11 @@ func _want_check(cat: String) -> bool:
 func _run() -> void:
     print("======== 地图几何体检 ========")
     print("胶囊 r=%.2f h=%.2f ｜ 带宽判据 %.2f ｜ 种子 %d" % [PLAYER_R, PLAYER_H, BAND_PASS, SEED])
-    for mid in _want:
-        await _audit(int(mid))
+    if _fatal_errors.is_empty():
+        for mid in _want:
+            await _audit(int(mid))
     print("")
-    print("======== 汇总（每类命中条数）========")
+    print("======== 候选摘要组数（不是确认缺陷总数）========")
     for mid in _want:
         var line := "图 %d %s：" % [int(mid), _Missions_name(int(mid))]
         for cat in ["doors", "threshold", "navfit", "islands", "anchors", "cover", "holes", "edges", "overlap", "swing"]:
@@ -74,7 +81,20 @@ func _run() -> void:
             if _counts.has(key):
                 line += " %s=%d" % [String(cat), int(_counts[key])]
         print(line)
-    get_tree().quit(0)
+    var categories: Array = _caps.keys() if _only.is_empty() else _only.keys()
+    categories.sort()
+    var report := {"protocol": 1, "requested_categories": categories, "completed_checks": _completed_checks, "requested_maps": _want, "completed_maps": _completed_maps,
+        "map_acceptance": "not_assessed", "fatal_errors": _fatal_errors,
+        "candidate_groups": _counts, "findings": _findings, "query_counts": _query_counts,
+        "query_failures": _query_failures, "samples": _samples,
+        "engine_error_gate": "external_runner_required"}
+    print("[MAP-AUDIT] " + JSON.stringify(report))
+    get_tree().quit(0 if _fatal_errors.is_empty() else 1)
+
+
+func _fatal(message: String) -> void:
+    _fatal_errors.append(message)
+    print("[FAIL] audit ", message)
 
 
 static func _Missions_name(i: int) -> String:
@@ -103,11 +123,17 @@ func _audit(mid: int) -> void:
     await get_tree().physics_frame
     await get_tree().physics_frame
     map.bake_nav(host)
+    var ready := await NavContract.wait_for_region(host.get_meta("nav_region") as NavigationRegion3D)
+    if not ready["ready"]:
+        _fatal("map=%d readiness=%s" % [mid, String(ready["reason"])])
+        await _dispose_host(host)
+        return
+    _samples["%d:readiness" % mid] = ready
     map.spawn_enemies(host, SEED, GameState.diff_cfg())
     map.spawn_hostages(host, SEED)
     map.spawn_evidence(host, SEED)
-    # 烘焙结果与碰撞登记都要若干物理帧才查得到（少等这段＝每条路径都返回空）
-    for i in 260:
+    # Nav is queryable before spawning. These frames only register new physical colliders.
+    for i in 2:
         await get_tree().physics_frame
 
     _gather(host)
@@ -127,27 +153,45 @@ func _audit(mid: int) -> void:
     if _ground_y(sp, entry) < -90.0:
         print("  ！出生点 %s 脚下没有地面" % _f(entry))
 
+    _completed_checks[str(mid)] = []
     if _want_check("doors"):
         _check_doors()
+        (_completed_checks[str(mid)] as Array).append("doors")
     if _want_check("threshold"):
         _check_thresholds()
+        (_completed_checks[str(mid)] as Array).append("threshold")
     if _want_check("navfit"):
         _check_nav_fit()
+        (_completed_checks[str(mid)] as Array).append("navfit")
     if _want_check("islands"):
         _check_islands(entry)
+        (_completed_checks[str(mid)] as Array).append("islands")
     if _want_check("anchors"):
         _check_anchors(entry, host, map)
+        (_completed_checks[str(mid)] as Array).append("anchors")
     if _want_check("cover"):
         _check_cover()
+        (_completed_checks[str(mid)] as Array).append("cover")
     if _want_check("holes"):
         _check_holes()
+        (_completed_checks[str(mid)] as Array).append("holes")
     if _want_check("edges"):
         _check_edges()
+        (_completed_checks[str(mid)] as Array).append("edges")
     if _want_check("overlap"):
         _check_overlap()
+        (_completed_checks[str(mid)] as Array).append("overlap")
     if _want_check("swing"):
         _check_swing()
+        (_completed_checks[str(mid)] as Array).append("swing")
 
+    _completed_maps.append(mid)
+    await _dispose_host(host)
+
+
+func _dispose_host(host: Node3D) -> void:
+    if Effects.level_root == host:
+        Effects.level_root = null
     remove_child(host)
     host.queue_free()
     for i in 4:
@@ -288,15 +332,13 @@ func _gather_nav_points(host: Node3D) -> void:
     if nav == null:
         nav = _first_nav_region(host)
     if nav == null:
-        _head("拿不到 NavigationRegion3D，导航类检查全部跳过")
+        _fatal("map=%d missing_navigation_region" % _map_id)
         return
     var nm := nav.navigation_mesh
-    if not nm.has_method("get_vertices"):
-        _head("这个构建里 NavigationMesh 没有 get_vertices()，导航类检查跳过")
-        return
     var raw: PackedVector3Array = nm.get_vertices()
     var seen := {}
-    for v in raw:
+    for local_vertex in raw:
+        var v: Vector3 = nav.global_transform * local_vertex
         var key := "%d|%d|%d" % [int(roundf(v.x * 20.0)), int(roundf(v.y * 20.0)), int(roundf(v.z * 20.0))]
         if seen.has(key):
             continue
@@ -351,13 +393,13 @@ func _feet_y(sp: PhysicsDirectSpaceState3D, at: Vector3) -> float:
     return (hit["position"] as Vector3).y
 
 
-## 在 at 这一点站得下人吗。返回空数组＝站得下。
-## 判据是「现场地面标高 + 玩家胶囊」，不是「门轴高度 + 胶囊」。
-func _fit_at(sp: PhysicsDirectSpaceState3D, at: Vector3) -> Array:
+## Three states: missing support is neither clear nor blocked. Never treat missing data as success.
+func _fit_at(sp: PhysicsDirectSpaceState3D, at: Vector3) -> Dictionary:
     var fy := _feet_y(sp, at)
-    if is_nan(fy):
-        return []
-    return _capsule_hits(sp, Vector3(at.x, fy, at.z), PLAYER_R, PLAYER_H, 1)
+    if not is_finite(fy):
+        return {"status": "no_floor", "hits": []}
+    var hits := _capsule_hits(sp, Vector3(at.x, fy, at.z), PLAYER_R, PLAYER_H, 1)
+    return {"status": "clear" if hits.is_empty() else "blocked", "hits": hits, "feet_y": fy}
 
 
 ## box 形状在给定姿态下撞到什么（门板扫掠用）
@@ -455,6 +497,7 @@ func _hit_names_excl(hits: Array, anchor: Vector3) -> Array:
 
 
 func _say(cat: String, msg: String) -> void:
+    _findings.append({"map": _map_id, "category": cat, "classification": "candidate", "message": msg})
     var key := "%d:%s" % [_map_id, cat]
     _counts[key] = int(_counts.get(key, 0)) + 1
     var shown := int(_shown.get(key, 0))
@@ -495,8 +538,8 @@ func _check_doors() -> void:
         var no_ground := false
         var t := 0.04
         while t <= w - 0.04:
-            var hits := _fit_at(sp, hinge + u * t)
-            if hits.is_empty():
+            var fit := _fit_at(sp, hinge + u * t)
+            if fit["status"] == "clear":
                 run += 0.08
                 if run > best:
                     best = run
@@ -514,24 +557,25 @@ func _check_doors() -> void:
             msgs.append("洞口里没有地面（悬空门洞）")
         elif best < BAND_PASS:
             impassable += 1
-            var bn := _hit_names(_fit_at(sp, mid))
-            msgs.append("洞内带宽 %.2fm（门宽 %.2f）＝过不去，堵在它里面的是：%s" % [best, w, _list(bn)])
+            var bn := _hit_names(_fit_at(sp, mid)["hits"])
+            msgs.append("洞内带宽 %.2fm（门宽 %.2f）（待角色穿门复核），采样碰撞物：%s" % [best, w, _list(bn)])
         elif best < 0.15:
             msgs.append("洞内只剩 %.2fm 可站位，很挤" % best)
         for depth in [-1.0, -0.5, 0.5, 1.0]:
             var p: Vector3 = mid + nr * depth
             var fy := _feet_y(sp, p)
             if is_nan(fy):
+                msgs.append("门侧 %.1fm 未找到支撑面，不能算可站位" % depth)
                 continue
             var hs := _capsule_hits(sp, Vector3(p.x, fy, p.z), PLAYER_R, PLAYER_H, 1)
             if hs.is_empty():
                 continue
-            # 硬堵/擦过分个级：0.18 半径的窄胶囊还堵着，才是真进不去
+            # 小体积复测只是定位线索，不代表玩家可以缩小体积穿门。
             var hard := not _capsule_hits(sp, Vector3(p.x, fy, p.z), 0.18, 1.2, 1).is_empty()
             var lab := "里"
             if depth > 0.0:
                 lab = "外"
-            msgs.append("%s %.1fm 站不下%s：%s" % [lab, absf(depth), "" if hard else "（擦碰，窄身能过）", _list(_hit_names(hs))])
+            msgs.append("%s %.1fm 站不下%s：%s" % [lab, absf(depth), "" if hard else "（仅标准体积碰撞）", _list(_hit_names(hs))])
         if msgs.is_empty():
             continue
         _say("doors", "门 %s 宽%.2f ｜ %s" % [_f(hinge), w, _join(msgs, "；")])
@@ -582,7 +626,7 @@ func _ground_y(sp: PhysicsDirectSpaceState3D, at: Vector3) -> float:
 # ============================================================
 
 func _check_nav_fit() -> void:
-    _head("三、导航格站不下人（NavMesh 有落脚点、几何却堵着）")
+    _head("三、导航顶点胶囊碰撞候选（顶点不等于可站脚点）")
     var sp := _space()
     var by_blocker := {}
     var bad_cells := 0
@@ -594,7 +638,7 @@ func _check_nav_fit() -> void:
         if hits.is_empty():
             continue
         bad_cells += 1
-        # 窄一号还堵着才算硬堵：0.18 半径＝侧身能挤过去的擦碰不算「过不去」
+        # 小体积复测只用于候选排序；玩家胶囊转身不会变窄，不能据此声称可以侧身通过。
         var hard := not _capsule_hits(sp, feet, 0.18, 1.2, 1).is_empty()
         if hard:
             hard_cells += 1
@@ -636,6 +680,8 @@ func _check_islands(entry: Vector3) -> void:
     _head("四、孤岛：出生点走不到的导航格（1.6m 群聚）")
     var map := _nav_rid()
     var s0 := _nav_origin(_space(), entry)
+    if not s0.is_finite():
+        return
     var lat := _lattice(_nav_pts, 1.15)
     var dead: Array = []
     var one_way := 0
@@ -646,6 +692,7 @@ func _check_islands(entry: Vector3) -> void:
         if _reachable(map, v, s0, 0.9):
             one_way += 1
         dead.append(v)
+    _samples["%d:islands" % _map_id] = {"sampled_vertices": lat.size(), "unreached": dead.size(), "reverse_only": one_way}
     print("     采样导航格 %d（1.15m 点阵）｜ 走不到 %d（其中回程能通 %d＝方向不对称）" % [lat.size(), dead.size(), one_way])
     var groups := {}
     for p in dead:
@@ -667,10 +714,9 @@ func _check_islands(entry: Vector3) -> void:
         arr.append({"n": n, "k": _f(c), "at": "%s ↔ %s" % [_f(g2["min"]), _f(g2["max"])], "c": c})
     arr.sort_custom(_by_count)
     for rec in arr.slice(0, 26):
-        _say("islands", "孤岛 %d 格 中心%s 范围 %s" % [int(rec["n"]), String(rec["k"]), String(rec["at"])])
+        _say("islands", "不可达采样组 %d 点 中心%s 范围 %s" % [int(rec["n"]), String(rec["k"]), String(rec["at"])])
 
-    # 断在哪儿：从群中心朝最近一个「走得到的格子」打射线，第一下撞到什么就是切断物。
-    # 报「没撞到东西」意味着中间没有几何挡着 —— 那是导航自己没铺过去（坡度/落差过限）。
+    # One ray is a localization clue, not proof of why the route fails (or that no obstacle exists).
     var live: Array = []
     for p in lat:
         var vv := p as Vector3
@@ -692,19 +738,25 @@ func _check_islands(entry: Vector3) -> void:
             continue
         var hit := _ray(sp, c2 + Vector3.UP * 0.55, nearest + Vector3.UP * 0.55, 1 | 4, false)
         if hit.is_empty():
-            print("     > 断点 %s → %s（%.2fm）中间没有东西挡着＝导航没铺过去，查坡度/落差" % [
+            print("     > 断点 %s → %s（%.2fm）本射线未命中；阻断原因待复核" % [
                 _f(c2), _f(nearest), nd])
         else:
-            print("     > 断点 %s → %s（%.2fm）被 %s 切断 @%s" % [
+            print("     > 断点 %s → %s（%.2fm）射线命中 %s @%s（未证明其切断整条路线）" % [
                 _f(c2), _f(nearest), nd, _desc(hit), _f(hit["position"])])
 
 
-## 逐点比终点：optimize=false 拿折线，末点与目标差太远就是残段（＝不通）
+## Check both endpoints and retain uncertain outcomes; native errors remain in the external log.
 func _reachable(map: RID, from: Vector3, to: Vector3, tol: float) -> bool:
-    var path := NavigationServer3D.map_get_path(map, from, to, false)
-    if path.size() < 2:
-        return false
-    return (path[path.size() - 1] as Vector3).distance_to(to) <= tol
+    if _trace_paths:
+        print("[NAV_QUERY] map=", _map_id, " from=", from, " to=", to)
+    var result := NavContract.route(map, from, to, tol)
+    var key := "%d:%s" % [_map_id, String(result["status"])]
+    _query_counts[key] = int(_query_counts.get(key, 0)) + 1
+    if result["status"] != "reachable":
+        var example := result.duplicate()
+        example.merge({"map": _map_id, "from": _f(from), "to": _f(to), "tolerance": tol})
+        _query_failures.append(example)
+    return result["status"] == "reachable"
 
 
 func _lattice(pts: Array, step: float) -> Array:
@@ -720,29 +772,19 @@ func _lattice(pts: Array, step: float) -> Array:
     return out
 
 
-## 起点自证：出生点吸附到导航面之后，自己得站得下人、也离出生点不太远，
-## 否则后面整本「走不到」的账量的是坏起点（商场实测：出生点扎在南外墙里，
-## 吸附点站不下人，于是 597 格里 578 格报成孤岛）。
+## Validate the actual entry and support before connectivity sampling. A bad origin aborts dependent
+## checks with a fixture error; it is never replaced with a convenient reachable point.
 func _nav_origin(sp: PhysicsDirectSpaceState3D, entry: Vector3) -> Vector3:
     var map := _nav_rid()
     var s0 := NavigationServer3D.map_get_closest_point(map, entry + Vector3.UP * 0.2)
-    var fit := _capsule_hits(sp, s0 + Vector3.DOWN * 0.02, PLAYER_R, PLAYER_H, 1).is_empty()
-    if fit and s0.distance_to(entry) <= 2.0:
+    var support := _fit_at(sp, s0)
+    var fit: bool = support["status"] == "clear"
+    var supported: bool = support.has("feet_y") and absf(s0.y - float(support["feet_y"])) <= 0.5
+    if fit and supported and s0.distance_to(entry) <= 2.0:
         return s0
-    var best := s0
-    var best_d := 1e9
-    for p in _nav_pts:
-        var v := p as Vector3
-        var d := v.distance_to(entry)
-        if d >= best_d or d > 14.0:
-            continue
-        if not _capsule_hits(sp, v + Vector3.DOWN * 0.02, PLAYER_R, PLAYER_H, 1).is_empty():
-            continue
-        best_d = d
-        best = v
-    _say("anchors", "出生点 %s 本身是坏的：吸附到 %s（偏 %.2fm）%s；可达性账改用 %s 起算" % [
-        _f(entry), _f(s0), s0.distance_to(entry), "站不下人" if not fit else "站得下", _f(best)])
-    return best
+    _fatal("map=%d invalid_entry=%s snap=%s gap=%.2f clear=%s supported=%s; origin not replaced" % [
+        _map_id, _f(entry), _f(s0), s0.distance_to(entry), str(fit), str(supported)])
+    return Vector3.INF
 
 
 # ============================================================
@@ -754,6 +796,8 @@ func _check_anchors(entry: Vector3, host: Node3D, builder: GDScript) -> void:
     var map := _nav_rid()
     var sp := _space()
     var s0 := _nav_origin(sp, entry)
+    if not s0.is_finite():
+        return
     var anchors: Array = []
     _collect_grouped(anchors, "enemies", "哨位")
     # 哨位**表**也要整张问一遍：group 里只有被 9m 圈与洗牌挑中的那十几个，
@@ -800,17 +844,17 @@ func _check_anchors(entry: Vector3, host: Node3D, builder: GDScript) -> void:
             _say("anchors", "%s %s 不在导航面上（水平吸附偏 %.2fm）" % [t, _f(p), err])
             continue
         var fwd_ok := _reachable(map, s0, snap, tol)
-        var back := NavigationServer3D.map_get_path(map, snap, s0, false)
-        var back_ok := back.size() >= 2 and (back[back.size() - 1] as Vector3).distance_to(s0) <= tol
+        var back_ok := _reachable(map, snap, s0, tol)
         if not fwd_ok:
             unreached += 1
             if not back_ok:
                 both_ways += 1
-                _say("anchors", "%s %s 正反都走不到＝真孤岛" % [t, _f(p)])
+                _say("anchors", "%s %s 两次路径均未达（采样/查询/几何原因待分辨）" % [t, _f(p)])
             else:
                 _say("anchors", "%s %s 去程走不到（回程通，map_get_path 方向不对称）" % [t, _f(p)])
         elif not back_ok:
             _say("anchors", "%s %s 走得到但回不来（回程残段）" % [t, _f(p)])
+    _samples["%d:anchors" % _map_id] = {"anchors": anchors.size(), "off_mesh": off_mesh, "unreached": unreached, "both_unreached": both_ways, "no_floor_ray": floating}
     print("     锚点 %d：不在网上 %d ｜ 走不到 %d（正反都不通 %d）｜ 脚下没地面 %d" % [
         anchors.size(), off_mesh, unreached, both_ways, floating])
 
@@ -837,7 +881,7 @@ func _check_anchors(entry: Vector3, host: Node3D, builder: GDScript) -> void:
         print("     层高 y=%s：导航格 %d ｜ 2m 采样里走得到 %d" % [
             String(k), int(rec4["n"]), int(rec4["ok"])])
         if int(rec4["ok"]) == 0 and int(rec4["n"]) >= 4:
-            _say("anchors", "y=%s 这层有 %d 个导航格却一格都走不到＝这层上不去" % [String(k), int(rec4["n"])])
+            _say("anchors", "y=%s 有 %d 个导航顶点，当前采样未验证可达（不能据此判整层不可达）" % [String(k), int(rec4["n"])])
 
 
 func _collect_grouped(out: Array, group: String, label: String) -> void:
@@ -969,7 +1013,7 @@ func _check_edges() -> void:
 # ============================================================
 
 func _check_overlap() -> void:
-    _head("八、碰撞盒：互相穿插（穿模）与面共面（闪烁）")
+    _head("八、AABB 宽相交/共面候选（不证明实际碰撞或可见面闪烁）")
     var list: Array = []
     for b in _bodies:
         var rec := b as Dictionary
@@ -1033,13 +1077,13 @@ func _check_overlap() -> void:
                         zfight[zk]["n"] = int(zfight[zk]["n"]) + 1
     print("     参与比对的静态体 %d ｜ 相交对 %d" % [list.size(), seen.size()])
     for rec in _ranked(clip, 18):
-        _say("overlap", "穿插 %d 对 ｜ %s ｜ 最深 %.2fm 在 %s（容器 %s）" % [
+        _say("overlap", "AABB 相交候选 %d 对 ｜ %s ｜ 最深 %.2fm 在 %s（容器 %s）" % [
             int(rec["n"]), String(rec["k"]), float(rec["depth"]), String(rec["at"]), String(rec["zone"])])
     for rec in _ranked(zfight, 18):
-        _say("overlap", "共面 %d 对 ｜ %s ｜ 例 %s" % [int(rec["n"]), String(rec["k"]), String(rec["at"])])
+        _say("overlap", "AABB 共面候选 %d 对 ｜ %s ｜ 例 %s" % [int(rec["n"]), String(rec["k"]), String(rec["at"])])
 
 
-## 两个盒子是不是「面贴面共面」：同向薄板顶面齐平＝地面闪烁；侧面齐平＝墙皮闪烁
+## AABB face coincidence only; rendered triangle planes/materials are not inspected here.
 func _zplane(ra: Dictionary, rb: Dictionary) -> String:
     var a: AABB = ra["aabb"]
     var b: AABB = rb["aabb"]

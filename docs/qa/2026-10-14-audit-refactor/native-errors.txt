@@ -1,0 +1,31 @@
+ERROR: It's not expect to not find the most reachable polygons
+   at: _query_task_build_path_corridor (modules/navigation_3d/3d/nav_mesh_queries_3d.cpp:404)
+   GDScript backtrace (most recent call first):
+       [0] route (res://tests/support/nav_audit_contract.gd:36)
+       [1] _reachable (res://tests/probe_map_audit.gd:752)
+       [2] _check_islands (res://tests/probe_map_audit.gd:690)
+       [3] _audit (res://tests/probe_map_audit.gd:167)
+
+ERROR: It's not expect to not find the most reachable polygons
+   at: _query_task_build_path_corridor (modules/navigation_3d/3d/nav_mesh_queries_3d.cpp:404)
+   GDScript backtrace (most recent call first):
+       [0] route (res://tests/support/nav_audit_contract.gd:36)
+       [1] _reachable (res://tests/probe_map_audit.gd:752)
+       [2] _check_islands (res://tests/probe_map_audit.gd:690)
+       [3] _audit (res://tests/probe_map_audit.gd:167)
+
+ERROR: It's not expect to not find the most reachable polygons
+   at: _query_task_build_path_corridor (modules/navigation_3d/3d/nav_mesh_queries_3d.cpp:404)
+   GDScript backtrace (most recent call first):
+       [0] route (res://tests/support/nav_audit_contract.gd:36)
+       [1] _reachable (res://tests/probe_map_audit.gd:752)
+       [2] _check_anchors (res://tests/probe_map_audit.gd:875)
+       [3] _audit (res://tests/probe_map_audit.gd:170)
+
+ERROR: It's not expect to not find the most reachable polygons
+   at: _query_task_build_path_corridor (modules/navigation_3d/3d/nav_mesh_queries_3d.cpp:404)
+   GDScript backtrace (most recent call first):
+       [0] route (res://tests/support/nav_audit_contract.gd:36)
+       [1] _reachable (res://tests/probe_map_audit.gd:752)
+       [2] _check_anchors (res://tests/probe_map_audit.gd:875)
+       [3] _audit (res://tests/probe_map_audit.gd:170)

@@ -2,7 +2,8 @@
 """Godot 4.7.2 验收入口；退出码、完成标记、样本、引擎报错四重守门。
 
 python tests/run_regression.py --godot /path/to/godot --suites foundation ui
-完整回归默认包含威慑仪器（其通过不代表平衡概率达标）。日志与存档均在工程外。
+完整回归默认包含威慑仪器（不代表平衡达标）。探索性地图审计需 --suites map_audit；
+它只检验仪器完成情况，map_acceptance 始终是 not_assessed。日志与存档均在工程外。
 """
 from __future__ import annotations
 import argparse
@@ -20,6 +21,8 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = {
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
+    "audit_contract": ("verify_audit_contract.tscn", 90, 28, r"\[AUDIT-CONTRACT\] checks=(\d+) failed=(\d+)"),
+    "map_audit": ("probe_map_audit.tscn", 600, 1, r"(?m)^\[MAP-AUDIT\] (\{[^\n]+\})$"),
     "spawn": ("verify_spawn.tscn", 90, 6, r"\[SPAWN\] checks=(\d+) failed=(\d+)"),
     "foundation": ("verify_foundation.tscn", 90, 108, r"\[FOUNDATION\] checks=(\d+) failed=(\d+)"),
     "verify": ("verify.tscn", 900, 802, r"\[TEST\] 断言 (\d+) 项，失败 (\d+) 项"),
@@ -28,10 +31,12 @@ SPECS = {
     "buddy": ("probe_buddy.tscn", 300, 72, r"\[PROBE\] 断言 (\d+) 项，失败 (\d+) 项"),
     "intimidation": ("probe_intimidation.tscn", 1050, 10, r"(?m)^断言 (\d+) 项，失败 (\d+) 项$"),
 }
+DEFAULT_SUITES = [name for name in SPECS if name != "map_audit"]
+AUDIT_CATEGORIES = ("doors", "threshold", "navfit", "islands", "anchors", "cover", "holes", "edges", "overlap", "swing")
 ENGINE_ERROR = re.compile(r"SCRIPT ERROR|Parse Error|Compile Error|(?:^|\n)ERROR:")
 
 
-def assess(name: str, code: int, text: str, timed_out: bool = False) -> dict:
+def assess(name: str, code: int, text: str, timed_out: bool = False, expected_maps: list[int] | None = None, expected_categories: list[str] | None = None) -> dict:
     """Pure verdict function, independently unit tested. Never accept a partial green log."""
     spec = SPECS[name]
     matches = re.findall(spec[3], text)
@@ -47,7 +52,47 @@ def assess(name: str, code: int, text: str, timed_out: bool = False) -> dict:
     if "[FAIL]" in text or " -> FAIL" in text:
         problems.append("failure_line")
     checks, failed = 0, 0
-    if name == "compile":
+    extra = {}
+    if name == "map_audit":
+        extra["map_acceptance"] = "not_assessed"
+        if len(matches) != 1:
+            problems.append(f"completion_markers={len(matches)}")
+        else:
+            try:
+                payload = json.loads(matches[0])
+                expected = [0, 1, 2, 3] if expected_maps is None else expected_maps
+                requested, completed = payload["requested_maps"], payload["completed_maps"]
+                valid_maps = lambda rows: isinstance(rows, list) and all(type(x) is int for x in rows)
+                if (not valid_maps(requested) or not valid_maps(completed)
+                        or sorted(requested) != sorted(expected) or sorted(completed) != sorted(expected)):
+                    problems.append("map_coverage_mismatch")
+                else:
+                    checks = len(completed)
+                categories = list(AUDIT_CATEGORIES) if expected_categories is None else expected_categories
+                completed_checks = payload["completed_checks"]
+                if (sorted(payload["requested_categories"]) != sorted(categories)
+                        or not isinstance(completed_checks, dict)
+                        or any(sorted(completed_checks.get(str(mid), [])) != sorted(categories) for mid in expected)):
+                    problems.append("category_coverage_mismatch")
+                if type(payload["protocol"]) is not int or payload["protocol"] != 1 or payload["map_acceptance"] != "not_assessed":
+                    problems.append("invalid_audit_protocol")
+                fatal = payload["fatal_errors"]
+                if not isinstance(fatal, list) or fatal:
+                    problems.append("audit_fixture_failures")
+                groups = payload["candidate_groups"]
+                if not isinstance(groups, dict) or any(type(v) is not int or v < 0 for v in groups.values()):
+                    problems.append("invalid_candidate_counts")
+                else:
+                    extra["candidate_summary_groups"] = sum(groups.values())
+                queries, samples = payload["query_counts"], payload["samples"]
+                if (not isinstance(queries, dict) or any(type(v) is not int or v < 0 for v in queries.values())
+                        or not isinstance(samples, dict)):
+                    problems.append("invalid_measurements")
+                elif any(samples.get(f"{mid}:readiness", {}).get("ready") is not True for mid in expected):
+                    problems.append("missing_readiness_evidence")
+            except (ValueError, TypeError, KeyError, AttributeError):
+                problems.append("invalid_audit_report")
+    elif name == "compile":
         target_text = (ROOT / "tests/compile_probe.gd").read_text(encoding="utf-8")
         expected = len(re.findall(r'^\s*"res://[^\n]+",?\s*$', target_text, re.M))
         checks = len(matches)
@@ -62,10 +107,10 @@ def assess(name: str, code: int, text: str, timed_out: bool = False) -> dict:
         if checks < spec[2]:
             problems.append(f"checks={checks}/minimum={spec[2]}")
     return dict(suite=name, passed=not problems, checks=checks, failed=failed,
-                exit_code=code, engine_errors=len(engine_errors), warnings=warnings, problems=problems)
+                exit_code=code, engine_errors=len(engine_errors), warnings=warnings, problems=problems, **extra)
 
 
-def execute(name: str, args: list[str], budget: int, godot: str, output: Path) -> dict:
+def execute(name: str, args: list[str], budget: int, godot: str, output: Path, expected_maps: list[int] | None = None, expected_categories: list[str] | None = None) -> dict:
     log = output / f"{name}.log"
     env = os.environ.copy()
     env.update(GODOT_SILENCE_ROOT_WARNING="1", XDG_DATA_HOME=str(output / "user" / name))
@@ -85,7 +130,15 @@ def execute(name: str, args: list[str], budget: int, godot: str, output: Path) -
         result = dict(suite=name, passed=code == 0 and not timed_out and errors == 0,
                       exit_code=code, engine_errors=errors, warnings=len(re.findall(r"(?m)^WARNING:", text)), timeout=timed_out)
     else:
-        result = assess(name, code, text, timed_out)
+        result = assess(name, code, text, timed_out, expected_maps, expected_categories)
+        if name == "map_audit":
+            matches = re.findall(SPECS[name][3], text)
+            if len(matches) == 1:
+                try:
+                    (output / "map-audit-findings.json").write_text(
+                        json.dumps(json.loads(matches[0]), ensure_ascii=False, indent=2), encoding="utf-8")
+                except (ValueError, TypeError):
+                    pass  # The assessment above already rejects an invalid protocol payload.
     result.update(seconds=round(time.monotonic() - start, 2), log=log.name,
                   sha256=hashlib.sha256(raw).hexdigest())
     print(json.dumps(result, ensure_ascii=False), flush=True)
@@ -95,8 +148,11 @@ def execute(name: str, args: list[str], budget: int, godot: str, output: Path) -
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
-    parser.add_argument("--suites", nargs="+", choices=SPECS, default=list(SPECS))
+    parser.add_argument("--suites", nargs="+", choices=SPECS, default=DEFAULT_SUITES)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--audit-maps", nargs="+", type=int, choices=range(4), default=[0, 1, 2, 3])
+    parser.add_argument("--audit-only", nargs="+", choices=AUDIT_CATEGORIES)
+    parser.add_argument("--trace-audit-paths", action="store_true")
     parser.add_argument("--no-import", action="store_true", help="Only after a successful import")
     args = parser.parse_args()
     godot = shutil.which(args.godot)
@@ -121,7 +177,20 @@ def main() -> int:
     for name in args.suites:
         target, budget, _, _ = SPECS[name]
         switches = ["--script"] if name == "compile" else []
-        record(execute(name, [*switches, f"res://tests/{target}"], budget, godot, output))
+        suite_args = [*switches, f"res://tests/{target}"]
+        expected_maps = None
+        if name == "map_audit":
+            expected_maps = list(dict.fromkeys(args.audit_maps))
+            suite_args += ["--", "--maps=" + ",".join(map(str, expected_maps))]
+            if args.audit_only:
+                suite_args.append("--only=" + ",".join(args.audit_only))
+            if args.trace_audit_paths:
+                suite_args.append("--trace-paths")
+        result = execute(name, suite_args, budget, godot, output, expected_maps,
+                         list(dict.fromkeys(args.audit_only)) if args.audit_only else None)
+        record(result)
+        if name == "compile" and not result["passed"]:
+            break  # Dependent scenes cannot be meaningful and may hang on a parse error.
     print("PASS" if all(r["passed"] for r in report["suites"]) else "FAIL", str(output))
     return int(any(not r["passed"] for r in report["suites"]))
 
