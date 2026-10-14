@@ -1,0 +1,84 @@
+{
+  "engine": "Godot 4.7.2",
+  "renderer": "Vulkan Forward+ / llvmpipe LLVM 15.0.7 software",
+  "mode": "actual imported scene, static cameras, audio Dummy",
+  "captures": [
+    {
+      "name": "room.png",
+      "sha256": "2749b5e0bee6fd6b606bf1f5424e68e505b907d184152b8153909012ec7b15ef",
+      "size": [
+        1280,
+        720
+      ],
+      "inspected": true,
+      "observation": "已逐张查看：木地板、门框/门叶和基础材质正确显示，标记未遮住门口；天花阴影边缘仍有锯齿，室内仅工程样板，不能当成品美术。",
+      "binary_storage": "Notion stage report, not this text-only repository publication"
+    },
+    {
+      "name": "corridor.png",
+      "sha256": "d8ab93b363957e736ee33d208a83f11a0b1078876512c9ef35f557ade7e82e4f",
+      "size": [
+        1280,
+        720
+      ],
+      "inspected": true,
+      "observation": "已逐张查看：门洞、开门叶、走廊与材质接缝可见，无缺失资源色或全黑帧；实体能否通过仍由物理套件单独判断。",
+      "binary_storage": "Notion stage report, not this text-only repository publication"
+    },
+    {
+      "name": "stair.png",
+      "sha256": "f4c26adccc29c123cd48b9136770784704a6595be7211117310ca05329219f4e",
+      "size": [
+        1280,
+        720
+      ],
+      "inspected": true,
+      "observation": "已逐张查看：梯级、双侧细扶手、梯顶和顶层结构可见；扶手仍缺防坠碰撞验收，弱光踏面与细杆抗锯齿待后续灯光/美术打磨。",
+      "binary_storage": "Notion stage report, not this text-only repository publication"
+    }
+  ],
+  "target_device_performance": "not_measured",
+  "interactive_forward_attempt": {
+    "exit_code": 124,
+    "timeout_seconds": 120,
+    "reason": "120-frame software Vulkan startup did not finish within budget; no engine error was printed; not graded as passed"
+  },
+  "open_gl_interactive": {
+    "exit_code": 0,
+    "engine_errors": 0,
+    "warnings": 1,
+    "mode": "120 main-loop iterations, Compatibility renderer",
+    "limits": "Software-driver V-Sync unsupported; XDG_RUNTIME_DIR unset. This is startup/exit only, not yet explicit Player readiness observation."
+  },
+  "notes": [
+    "Initial graphical attempts failed due to missing X11 libraries, then ALSA without a sound device. Display libraries installed; clean Forward+ captures used Dummy audio.",
+    "Compatibility-mode screenshots were also inspected, but are not silently relabeled as Forward+ captures.",
+    "No human keyboard/mouse feel, animation quality, target Windows performance, or final-art acceptance is claimed."
+  ],
+  "player_observation": {
+    "probe": "interactive-probe.gd.txt",
+    "source_change": "none; observer external to game",
+    "actual_player_group": true,
+    "actual_camera_child": true,
+    "weapon_manager": true,
+    "forward": {
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "log": "visual-interactive-forward-observation.log",
+      "image": "first-person-forward.png",
+      "sha256": "b5bd23cc352d376f13d730b22aa3f04bc562a64cc6c61c1793cb407d3c2e793b",
+      "inspected": true
+    },
+    "compatibility": {
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 1,
+      "log": "visual-interactive-observation.log",
+      "image": "first-person.png",
+      "sha256": "386565046cdec2be8845e2317a0dca8e22a0ad8fc15136de6fa409dcd285d091",
+      "inspected": true
+    },
+    "visual_acceptance": "not_passed: sample viewmodel nearly black in both renderers; compatibility flashlight hotspot overexposed. These are explicit pending viewmodel/lighting issues, not polished visual delivery."
+  }
+}

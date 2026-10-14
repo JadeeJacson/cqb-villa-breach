@@ -1,0 +1,86 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   authoring definition loaded
+  OK   all authoring geometry supported
+  OK   duplicate geometry cannot silently overwrite collider
+  OK   zero size rejected
+  OK   boolean coordinate rejected
+  OK   unknown collision policy rejected
+  OK   unsupported shape is not a placeholder pass
+  OK   empty stair flight rejected
+  OK   unwalkable stair slope rejected at authoring boundary
+  OK   door visual/physical width must match portal
+  OK   missing lighting is explicit failure
+  OK   invalid light range rejected
+  OK   string is not a shadow flag
+  OK   empty visual scene fails, no procedural fallback
+  OK   missing import fails before constructing placeholder
+  OK   actual exported glTF imported as PackedScene
+  OK   centimetre-scaled imported visual rejected
+  OK   actual Blender visual/physics wrapper built
+  OK   profile matches instantiated real Player height
+  OK   profile matches instantiated real Player radius
+  OK   every authored box/stair has measured imported dimensions
+  OK   runtime owns the same spatial definition
+  OK   all semantic anchors instantiated
+  OK   dynamic door matches authored opening
+  OK   bake plus actual server ownership ready within budget
+  OK   navigation uses full standing height
+  OK   navigation includes real body radius
+  OK   supported room position fits real standing capsule
+  OK   corridor position fits
+  OK   upper landing fits, no hidden head collision
+  OK   empty air is not valid standing point
+  OK   real console blocks body, not visual-only cover
+  OK   closed leaf blocks actual world ray
+  OK   closed leaf blocks standing body despite static nav connection
+  OK   independent 1.76 m ceiling rejects real 1.8 m capsule
+  OK   real door transition completes with bounded wait
+  OK   open door clears same standing volume
+  OK   native both-endpoint route: route.door.forward
+[M0-TRAVERSE] route.door.forward { "passed": true, "frames": 60, "position": (3.144194, 0.000845, 4.0), "endpoint_gap": 0.15580812096596, "points_completed": 9, "points": 9 }
+  OK   real Player input/physics traversal: route.door.forward
+  OK   native both-endpoint route: route.door.reverse
+[M0-TRAVERSE] route.door.reverse { "passed": true, "frames": 58, "position": (0.119992, 0.000312, 4.0), "endpoint_gap": 0.1199928894639, "points_completed": 9, "points": 9 }
+  OK   real Player input/physics traversal: route.door.reverse
+  OK   native both-endpoint route: route.stair.forward
+[M0-TRAVERSE] route.stair.forward { "passed": true, "frames": 158, "position": (5.3, 3.199761, -0.677664), "endpoint_gap": 0.1223361492157, "points_completed": 9, "points": 9 }
+  OK   real Player input/physics traversal: route.stair.forward
+  OK   native both-endpoint route: route.stair.reverse
+[M0-TRAVERSE] route.stair.reverse { "passed": true, "frames": 129, "position": (5.300709, 0.000507, 6.674414), "endpoint_gap": 0.12558905780315, "points_completed": 8, "points": 8 }
+  OK   real Player input/physics traversal: route.stair.reverse
+  OK   native both-endpoint route: route.full.forward
+[M0-TRAVERSE] route.full.forward { "passed": true, "frames": 259, "position": (5.295592, 3.200253, -0.689148), "endpoint_gap": 0.11093961447477, "points_completed": 17, "points": 17 }
+  OK   real Player input/physics traversal: route.full.forward
+  OK   native both-endpoint route: route.full.reverse
+[M0-TRAVERSE] route.full.reverse { "passed": true, "frames": 230, "position": (0.149319, 0.000312, 4.006736), "endpoint_gap": 0.14947165548801, "points_completed": 16, "points": 16 }
+  OK   real Player input/physics traversal: route.full.reverse
+  OK   baked profile covers actual Buddy capsule as well as Player
+[M0-AI-TRAVERSE] route.door.forward { "passed": true, "frames": 41, "position": (2.323334, 0.000826, 4.0), "endpoint_gap": 0.97666656970978, "arrival_policy": "existing Buddy target_desired_distance", "teleport_during_route": false }
+  OK   original Buddy navigation/avoidance/physics motor: route.door.forward
+  OK   Buddy arrives in intended space, not just near another floor: route.door.forward
+[M0-AI-TRAVERSE] route.door.reverse { "passed": true, "frames": 43, "position": (0.97666, 0.000828, 4.0), "endpoint_gap": 0.97666037082672, "arrival_policy": "existing Buddy target_desired_distance", "teleport_during_route": false }
+  OK   original Buddy navigation/avoidance/physics motor: route.door.reverse
+  OK   Buddy arrives in intended space, not just near another floor: route.door.reverse
+[M0-AI-TRAVERSE] route.stair.forward { "passed": true, "frames": 154, "position": (5.299816, 3.202904, 0.214187), "endpoint_gap": 1.01419103145599, "arrival_policy": "existing Buddy target_desired_distance", "teleport_during_route": false }
+  OK   original Buddy navigation/avoidance/physics motor: route.stair.forward
+[FAIL] Buddy arrives in intended space, not just near another floor: route.stair.forward
+[M0-AI-TRAVERSE] route.stair.reverse { "passed": true, "frames": 121, "position": (5.30507, 0.171845, 5.958764), "endpoint_gap": 0.85862362384796, "arrival_policy": "existing Buddy target_desired_distance", "teleport_during_route": false }
+  OK   original Buddy navigation/avoidance/physics motor: route.stair.reverse
+[FAIL] Buddy arrives in intended space, not just near another floor: route.stair.reverse
+[M0-AI-TRAVERSE] route.full.forward { "passed": true, "frames": 319, "position": (5.261063, 3.203141, 0.207978), "endpoint_gap": 1.0087343454361, "arrival_policy": "existing Buddy target_desired_distance", "teleport_during_route": false }
+  OK   original Buddy navigation/avoidance/physics motor: route.full.forward
+[FAIL] Buddy arrives in intended space, not just near another floor: route.full.forward
+[M0-AI-TRAVERSE] route.full.reverse { "passed": true, "frames": 218, "position": (0.997124, 0.000829, 4.073326), "endpoint_gap": 0.99981701374054, "arrival_policy": "existing Buddy target_desired_distance", "teleport_during_route": false }
+  OK   original Buddy navigation/avoidance/physics motor: route.full.reverse
+  OK   Buddy arrives in intended space, not just near another floor: route.full.reverse
+  OK   same sample instantiates in translated/yaw-rotated level wrapper
+  OK   door semantic point stays aligned after wrapper rotation
+  OK   transformed region uses actual world-space server sample
+  OK   transformed cross-layer native route
+  OK   local spatial identity independent of world placement
+  OK   scaled wrapper cannot silently invalidate metre contract
+  OK   invalid asynchronous budget fails without hanging
+[LEVEL-SAMPLE-COVERAGE] ["route.door.forward","route.door.reverse","route.stair.forward","route.stair.reverse","route.full.forward","route.full.reverse"]
+[LEVEL-SAMPLE-AI-COVERAGE] ["route.door.forward","route.door.reverse","route.stair.forward","route.stair.reverse","route.full.forward","route.full.reverse"]
+[LEVEL-SAMPLE] checks=69 failed=3
