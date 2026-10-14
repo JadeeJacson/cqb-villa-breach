@@ -80,10 +80,13 @@ const DIFF_RELAXED := 0
 const DIFF_STANDARD := 1
 const DIFF_HARD := 2
 const DIFF_NAMES := ["宽松", "标准", "硬核"]
+## truck_escape 只有商场消费。2026-10-13 商场重构为四层（步行路程实测 1435.6m，
+## 目标 27+，约为旧版两倍），倒计时按同比例放宽：240/180/120 → 720/600/480。
+## 占位值，等制作人窗口里实机跑过再校准（probe_route_len 量路程，missions.gd 对 par）。
 const DIFF_PLAN := [
-    {"enemies": 9, "marksmen": 1, "rush": 2, "hp": 0.8, "dmg": 0.7, "spread": 1.45, "rate": 1.3, "truck_escape": 240.0},
-    {"enemies": 12, "marksmen": 2, "rush": 3, "hp": 1.0, "dmg": 1.0, "spread": 1.0, "rate": 1.0, "truck_escape": 180.0},
-    {"enemies": 14, "marksmen": 3, "rush": 4, "hp": 1.25, "dmg": 1.35, "spread": 0.85, "rate": 0.8, "truck_escape": 120.0},
+    {"enemies": 9, "marksmen": 1, "rush": 2, "hp": 0.8, "dmg": 0.7, "spread": 1.45, "rate": 1.3, "truck_escape": 720.0},
+    {"enemies": 12, "marksmen": 2, "rush": 3, "hp": 1.0, "dmg": 1.0, "spread": 1.0, "rate": 1.0, "truck_escape": 600.0},
+    {"enemies": 14, "marksmen": 3, "rush": 4, "hp": 1.25, "dmg": 1.35, "spread": 0.85, "rate": 0.8, "truck_escape": 480.0},
 ]
 var difficulty := DIFF_STANDARD
 
@@ -418,7 +421,37 @@ func _load_settings() -> void:
         optic = int(cfg.get_value("loadout", "optic", optic))
         difficulty = clampi(int(cfg.get_value("mission", "difficulty", difficulty)), 0, DIFF_PLAN.size() - 1)
         level_variant = clampi(int(cfg.get_value("mission", "level_variant", level_variant)), 0, VARIANT_NAMES.size() - 1)
-        mission = clampi(int(cfg.get_value("mission", "id", mission)), 0, Missions.count() - 1)
+        # missions 对调（2026-10-13）：商场 2↔旅舍 3 换位。老存档没有 id_version 标记，
+        # 读到旧账就把 2/3 互换（0/1 不受影响），并写入新版本号防止重复迁移。
+        # 连带三处按 mission id 记的旧账：records[].mission、career.s_missions 的键。
+        var id_ver := int(cfg.get_value("mission", "id_version", 0))
+        var mid := int(cfg.get_value("mission", "id", mission))
+        if id_ver < 1:
+            if mid == 2:
+                mid = 3
+            elif mid == 3:
+                mid = 2
+            var recs: Array = cfg.get_value("progress", "records", [])
+            var swapped := false
+            for r in recs:
+                if r is Dictionary and r.has("mission"):
+                    var rm := int(r["mission"])
+                    if rm == 2 or rm == 3:
+                        r["mission"] = 5 - rm
+                        swapped = true
+            if swapped:
+                cfg.set_value("progress", "records", recs)
+            var career_saved: Dictionary = cfg.get_value("progress", "career", {})
+            var sm: Dictionary = career_saved.get("s_missions", {})
+            if sm.has(2) or sm.has(3):
+                var sm2: Dictionary = {}
+                for k in sm:
+                    var ki := int(k)
+                    sm2[5 - ki if (ki == 2 or ki == 3) else ki] = sm[k]
+                career_saved["s_missions"] = sm2
+                cfg.set_value("progress", "career", career_saved)
+            cfg.set_value("mission", "id_version", 1)
+        mission = clampi(mid, 0, Missions.count() - 1)
         # 玩法越界夹回表尾（与难度/时段/图同一约定）；读到的组合在这张图上没排上，
         # 由 lookup 回落成该图的清剿 —— 不在这里报错，也不让存档把游戏搞崩
         op = clampi(int(cfg.get_value("mission", "op", op)), 0, Objectives.count() - 1)
@@ -454,6 +487,7 @@ func save_settings() -> void:
     cfg.set_value("mission", "difficulty", difficulty)
     cfg.set_value("mission", "level_variant", level_variant)
     cfg.set_value("mission", "id", mission)
+    cfg.set_value("mission", "id_version", 1)
     cfg.set_value("mission", "op", op)
     cfg.set_value("mission", "enemy_tactics_v2", enemy_tactics)
     cfg.set_value("progress", "best_scores", best_scores)

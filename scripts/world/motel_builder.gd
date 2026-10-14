@@ -213,6 +213,12 @@ static func _ground(nav: Node3D) -> void:
     # 9) 场外两侧
     LB._slab(nav, LB.M_GRASS, -24.0, -19.4, -22.0, 14.5, 0.0, "grass")
     LB._slab(nav, LB.M_GRASS, 12.0, 19.0, -22.0, 14.5, 0.0, "grass")
+    # 2026-10-13 边界封口：地块 x[-24,19] z[-22,14.5]，沿草沿一圈闭合围墙。
+    var bm := Effects.mat(LB.M_FENCE)
+    LB._box_body(nav, bm, Vector3(43.3, 2.3, 0.3), Vector3(-2.5, 1.15, -21.85))
+    LB._box_body(nav, bm, Vector3(43.3, 2.3, 0.3), Vector3(-2.5, 1.15, 14.35))
+    LB._box_body(nav, bm, Vector3(0.3, 2.3, 36.6), Vector3(-23.85, 1.15, -3.75))
+    LB._box_body(nav, bm, Vector3(0.3, 2.3, 36.6), Vector3(18.85, 1.15, -3.75))
 
 
 # ============================================================

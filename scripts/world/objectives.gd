@@ -11,6 +11,8 @@ extends RefCounted
 ##
 ## 不注册 class_name：headless 跑回归时全局类表可能没更新，引用方一律 preload。
 
+const Floors = preload("res://scripts/world/floors.gd")
+
 const SWEEP := 0      # 清剿：现有那局的规则，一个字没改
 const RESCUE := 1     # 解救：割带 → 人质跟着你走到撤离点
 const HOLD := 2       # 守点：在指定区域站满 N 秒，期间敌方增援不断进来
@@ -97,12 +99,17 @@ static func is_complete(op: int, s: Dictionary) -> bool:
 # ============================================================
 
 ## 在圈里吗（只算水平距离：二楼站在客厅正上方不该算守住了客厅）
-## 旧实现只比 XZ，注释说跨层不算、代码却算了（测试也照着错的写）。现在加层高门槛：
-## |dy| 超过 ZONE_DY 就是别的楼层。1.8m 小于一层层高（~3.2m），又大于脚底/胶囊中心的差。
+## 旧实现只比 XZ，注释说跨层不算、代码却算了（测试也照着错的写）。后来加的是
+## `|dy| > 1.8` 高差门槛；2026-10-13 楼层统一后改问楼层表（floors.gd）：
+## 传了 map_id 就按层判，没传（探针/未登记图）退回高差近似。1.8m 小于一层层高
+## （~3.2m），又大于脚底/胶囊中心的差 —— 这个数只留在兜底路径里。
 const ZONE_DY := 1.8
 
-static func inside_zone(at: Vector3, center: Vector3, radius: float) -> bool:
-    if absf(at.y - center.y) > ZONE_DY:
+static func inside_zone(at: Vector3, center: Vector3, radius: float, map_id: int = -1) -> bool:
+    if map_id >= 0:
+        if not Floors.same_floor(map_id, at, center):
+            return false
+    elif absf(at.y - center.y) > ZONE_DY:
         return false
     var a := Vector2(at.x, at.z)
     var b := Vector2(center.x, center.z)
@@ -120,14 +127,19 @@ static func leash_ok(hole: Vector3, player: Vector3, radius: float) -> bool:
 ## 增援落点合不合格：离玩家够远（默认 12m），而且不在玩家正前方的视野锥里。
 ## 「背后或隔墙」是这类玩法的底线 —— 当面刷一个人出来，玩家只会觉得游戏在变戏法。
 ## 挡不挡视线是射线的事，导演在运行时补问那一句；这里只管距离与朝向。
+## 增援落点合不合格：离玩家够远（默认 12m），不在玩家正前方的视野锥里，
+## 并且（传了 map_id 时）与玩家同层 —— 后者是 5.5 的跨层漏项：在楼板另一面刷人，
+## 玩家只听到动静却找不到人。没传 map_id 时只按距离与朝向判（探针口径）。
 static func ingress_ok(at: Vector3, player: Vector3, player_fwd: Vector3,
-        min_d: float, max_align: float) -> bool:
+        min_d: float, max_align: float, map_id: int = -1) -> bool:
     var to := at - player
     to.y = 0.0
     var d := to.length()
     if d < min_d:
         return false
     if d < 0.05:
+        return false
+    if map_id >= 0 and not Floors.same_floor(map_id, at, player):
         return false
     var fwd := Vector3(player_fwd.x, 0.0, player_fwd.z)
     if fwd.length_squared() < 0.0001:

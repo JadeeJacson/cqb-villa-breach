@@ -134,7 +134,7 @@ func _process(delta: float) -> void:
         var z: Dictionary = row.get("hold", {})
         if not z.is_empty() and player != null:
             _zone_inside = Objectives.inside_zone(player.global_position,
-                    z["center"] as Vector3, float(z["radius"]))
+                    z["center"] as Vector3, float(z["radius"]), GameState.mission)
             if _zone_inside:
                 held += delta
         var need := float(row.get("hold_seconds", 0.0))

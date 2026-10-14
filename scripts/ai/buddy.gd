@@ -35,6 +35,7 @@ const SIGHT_MASK := 1 | 4 | 8 | 64
 ## 移动口径：跪在门口的人不该把整条通路堵死（制作人的第 1 条），所以 64 层不进这里。
 ## `_clear_at()`（自救探位）用这一条 —— 挡在他前面的人形确实是要侧身让开的对象。
 const MOVE_MASK := 1 | 2 | 4 | 8
+const Ai = preload("res://scripts/ai/ai_common.gd")
 ## 净空口径又和这两个不同：选点位问的是"这块地有没有墙/家具/门板"，**不含任何角色层**。
 ## 含了 2 的话，玩家站在哪儿哪儿就"不净空"——实测过这条：占区永远选不出点位，只会退回到站圆心。
 ## （1 = 墙/楼板/家具，4 = 门板；见 `level_builder.gd:209` 与 `door.gd:104`）
@@ -44,13 +45,8 @@ const CLEAR_PROBE := 0.4      # 点位净空探针长度：必须 ≥ 胶囊半�
 const AVOID_RADIUS := 0.34
 ## 同 enemy.gd：安全速度太弱就不采纳，顶住走不动这么久就侧身让开半边，
 ## 并且让路要持续 AVOID_GIVE 这么久 —— 只侧一帧等于没让，实测两个人能这样耗六七秒。
-const AVOID_KEEP_MIN := 0.25
-const AVOID_STALL := 0.6
-const AVOID_GIVE := 0.55
+## AVOID_* / UNSTUCK_* 常量已收编进 ai_common.gd（5.1 公共件第一批，数值逐字保留）。
 ## 同 enemy.gd：让过路还走不动＝挡在前面的是矮家具/贴墙路径，探一个真空位挪过去
-const UNSTUCK_T := 0.75
-const UNSTUCK_GIVE := 0.55
-const UNSTUCK_PROBE := 1.0
 static var unstuck_runs := 0
 ## 待命的扫视范围：以**接到命令那一刻的朝向**为中心，左右各摆这么多。
 ## 原来这里是 `rotation.y += delta * 0.35` 匀速转整圈 —— 那是展台上的电风扇，不是持枪警戒。
@@ -864,10 +860,7 @@ func _on_avoidance_velocity(v: Vector3) -> void:
 ## 顶住之后往哪一侧让：优先顺着避让系统那条安全速度的横向分量走（弱到不能整条采纳时，
 ## 它指的方向通常还是唯一走得通的缝）；它什么都没说才退回各自随机定的一侧。
 func _yield_side(dir: Vector3) -> float:
-    var lateral := _avoid_vel - dir * _avoid_vel.dot(dir)
-    if lateral.length() < 0.05:
-        return _avoid_side
-    return 1.0 if lateral.dot(dir.cross(Vector3.UP)) > 0.0 else -1.0
+    return Ai.yield_side(dir, _avoid_vel, _avoid_side)
 
 
 func _move_nav(speed: float, delta: float) -> void:
@@ -883,40 +876,26 @@ func _move_nav(speed: float, delta: float) -> void:
     # 想走的方向交给避让系统换一条「不撞同伴」的安全速度；它没解出解就照原样走
     var want := dir * speed
     _nav.velocity = want
-    if _avoid_fresh and _avoid_vel.length() >= AVOID_KEEP_MIN * speed:
-        want = Vector3(_avoid_vel.x, 0.0, _avoid_vel.z)
+    # 同 enemy.gd 的避让/让路/自救：策略本体在 ai_common（5.1 公共件第一批）；
+    # buddy 没有"放弃路径"分支（giveup_at 传 DISABLE）。
+    var st := Ai.steer(dir, speed, delta, want, _avoid_fresh, _avoid_vel,
+            _avoid_stall, _avoid_give, _avoid_side_now, _nav.avoidance_priority,
+            velocity, _yield_side(dir))
     _avoid_fresh = false
-    if speed > 0.3:
-        # 同 enemy.gd：顶住攒够时间就开始让路，让路是一段持续的侧行而不是抖一下
-        var free_flow := Vector3(velocity.x, 0.0, velocity.z).length() > 0.7 * speed
-        if _avoid_give > 0.0 and free_flow:
-            _avoid_give = 0.0
-        if _avoid_give > 0.0:
-            _avoid_give -= delta
-            _avoid_stall = 0.0
-            want = (dir * 0.25 + dir.cross(Vector3.UP) * _avoid_side_now).normalized() * speed
-        elif free_flow:
-            _avoid_stall = 0.0
-        else:
-            _avoid_stall += delta
-            if _avoid_stall > AVOID_STALL * _nav.avoidance_priority:
-                _avoid_side_now = _yield_side(dir)
-                _avoid_give = AVOID_GIVE
-                _avoid_stall = 0.0
-                want = (dir * 0.25 + dir.cross(Vector3.UP) * _avoid_side_now).normalized() * speed
+    _avoid_stall = st["stall"]
+    _avoid_give = st["give"]
+    _avoid_side_now = st["side_now"]
+    want = st["want"]
 
-    # 同 enemy.gd：让过路还是走不动，就是被矮家具或贴墙路径顶住了，探个真空位挪过去
-    var flowing := speed > 0.3 and Vector3(velocity.x, 0.0, velocity.z).length() > 0.7 * speed
-    _stuck_total = 0.0 if (flowing or speed <= 0.3) else _stuck_total + delta
-    if _unstuck > 0.0:
-        _unstuck -= delta
-        if not flowing:
-            want = _unstuck_dir * speed
-    elif _stuck_total > UNSTUCK_T:
-        _unstuck = UNSTUCK_GIVE
-        _unstuck_dir = _clear_side(dir)
+    var us := Ai.unstuck_step(dir, speed, delta, velocity, _stuck_total, _unstuck,
+            _unstuck_dir, Callable(self, "_clear_side"), Ai.GIVEUP_AT_DISABLE)
+    _stuck_total = us["stuck_total"]
+    _unstuck = us["unstuck"]
+    _unstuck_dir = us["unstuck_dir"]
+    if us["fired"]:
         unstuck_runs += 1
-        want = _unstuck_dir * speed
+    if us["has_override"]:
+        want = us["want_override"]
 
     velocity.x = want.x
     velocity.z = want.z
@@ -937,30 +916,17 @@ func _move_nav(speed: float, delta: float) -> void:
 
 ## 同 enemy.gd._clear_side：左右斜前和身后各探一遍，挑最空的（斜前方加分，别一卡住就倒退）
 func _clear_side(dir: Vector3) -> Vector3:
-    var lateral := dir.cross(Vector3.UP)
-    var best := -dir
-    var best_score := _gap(-dir)
-    for s in [1.0, -1.0]:
-        var cand: Vector3 = (dir * 0.45 + lateral * s).normalized()
-        var score := _gap(cand) + 0.2
-        if score > best_score:
-            best_score = score
-            best = cand
-    return best
+    return Ai.clear_side(global_position, dir, Callable(self, "_gap"))
 
 
 ## 胯部＋胸口两个高度都探：只看胸口会漏掉把 AI 顶住的那些矮东西
 func _gap(side: Vector3) -> float:
-    var low := _clear_at(global_position + Vector3(0, 0.35, 0), side)
-    var high := _clear_at(global_position + Vector3(0, 1.0, 0), side)
-    return minf(low, high)
+    return Ai.gap_h2(get_world_3d().direct_space_state, global_position, side, get_rid())
 
 
 func _clear_at(from: Vector3, side: Vector3) -> float:
-    var q := PhysicsRayQueryParameters3D.create(from, from + side * UNSTUCK_PROBE, MOVE_MASK)
-    q.exclude = [get_rid()]
-    var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
-    return UNSTUCK_PROBE if hit.is_empty() else from.distance_to(hit.position)
+    # Ai.gap_at 的掩码 1|2|4|8 == MOVE_MASK（逐字核对过）， buddy 侧不再单独留一份
+    return Ai.gap_at(get_world_3d().direct_space_state, from, side, get_rid())
 
 
 func _decelerate(delta: float) -> void:

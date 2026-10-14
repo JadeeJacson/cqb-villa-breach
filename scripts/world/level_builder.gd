@@ -45,13 +45,13 @@ const SPAWNS := [
     # 顶面约 0.93m）。旧世界里他是巡逻兵、开局就走开了，看不出问题；据守改造之后他站着不动，
     # 就整天骑在池沿上（实测落点 y=1.04、离最近导航面 1.15m，回归的可达性账当场报新坏）。
     # 往南挪 1.6m 到 patio 与池沿之间的空地上，巡逻线一个字没动。
-    {"pos": Vector3(-4, 0.1, -7.4), "patrol": [Vector3(-4, 0.1, -7.4), Vector3(-2, 0.1, -12), Vector3(2, 0.1, -9.5)]},
+    {"pos": Vector3(-4, 0.1, -7.4), "patrol": [Vector3(-4, 0.1, -7.4), Vector3(-0.5, 0.1, -10.5), Vector3(2, 0.1, -9.5)]},
     {"pos": Vector3(1, 3.3, 4.5), "patrol": [Vector3(1, 3.3, 4.5), Vector3(-1, 3.3, 4), Vector3(3.2, 3.3, 4.2)]},
     {"pos": Vector3(-5.5, 3.3, -1), "patrol": [Vector3(-5.5, 3.3, -1), Vector3(-7, 3.3, 1.5), Vector3(-4, 3.3, -3)]},
     {"pos": Vector3(3.8, 3.3, -1.5), "patrol": [Vector3(3.8, 3.3, -1.5), Vector3(4.6, 3.3, 0.5)]},
     {"pos": Vector3(7, 3.3, -2), "patrol": [Vector3(7, 3.3, -2), Vector3(4.5, 3.3, -3), Vector3(7.5, 3.3, 0.5)]},
     {"pos": Vector3(0, -2.5, -3), "patrol": [Vector3(0, -2.5, -3), Vector3(-4.5, -2.5, -2), Vector3(3.5, -2.5, 3)]},
-    {"pos": Vector3(12.4, 0.1, 1.6), "patrol": [Vector3(12.4, 0.1, 1.6), Vector3(11, 0.1, 1), Vector3(13.6, 0.1, 0.6)]},
+    {"pos": Vector3(12.4, 0.1, 1.6), "patrol": [Vector3(12.4, 0.1, 1.6), Vector3(11, 0.1, 1), Vector3(11, 0.1, 4.5)]},
     {"pos": Vector3(11.5, 0.1, -10.5), "patrol": [Vector3(11.5, 0.1, -10.5), Vector3(9.8, 0.1, -12), Vector3(14.2, 0.1, -9)]},
     {"pos": Vector3(13.0, 0.1, -13.0), "patrol": [Vector3(13.0, 0.1, -13.0), Vector3(10.2, 0.1, -12.5), Vector3(14.9, 0.1, -11.0)]},
     {"pos": Vector3(-2.6, 0.1, -6.9), "patrol": [Vector3(-2.6, 0.1, -6.9), Vector3(-4.6, 0.1, -8.8), Vector3(-7.8, 0.1, -10.6)]},
@@ -63,7 +63,7 @@ const SPAWNS := [
     {"pos": Vector3(5.6, 0.1, -0.6), "patrol": [Vector3(5.6, 0.1, -0.6), Vector3(7.0, 0.1, -1.6), Vector3(5.4, 0.1, 0.6)]},
     {"pos": Vector3(2.4, 0.1, -4.6), "patrol": [Vector3(2.4, 0.1, -4.6), Vector3(0.6, 0.1, -2.0)]},
     {"pos": Vector3(-7.4, 0.1, -5.4), "patrol": [Vector3(-7.4, 0.1, -5.4), Vector3(-7.6, 0.1, -3.4)]},
-    {"pos": Vector3(13.6, 0.1, 0.6), "patrol": [Vector3(13.6, 0.1, 0.6), Vector3(12.4, 0.1, 1.6)]},
+    {"pos": Vector3(10.6, 0.1, 3.4), "patrol": [Vector3(10.6, 0.1, 3.4), Vector3(11.5, 0.1, 1.2)]},
     {"pos": Vector3(5.0, -2.5, -1.0), "patrol": [Vector3(5.0, -2.5, -1.0), Vector3(4.6, -2.5, -3.6)]},
     {"pos": Vector3(-2.4, 3.3, 1.6), "patrol": [Vector3(-2.4, 3.3, 1.6), Vector3(-0.5, 3.3, 3.4)]},
     {"pos": Vector3(2.6, 3.3, -2.8), "patrol": [Vector3(2.6, 3.3, -2.8), Vector3(4.4, 3.3, -2.9)]},
@@ -133,6 +133,10 @@ static func build(root: Node3D) -> void:
 static func bake_nav(root: Node3D) -> void:
     var nav := root.get_meta("nav_region") as NavigationRegion3D
     if nav != null:
+        # 异步烘焙（on_thread=true）。**调用方必须在生怪/发车前 await nav.bake_finished**——
+        # 解析线程与主线程的后续加子节点并发，谁后谁先会改变烤出的网格
+        # （2026-10-13：main.gd 生怪与解析线程竞态，增援入口/撤离点路线
+        #   "时通时不通"全是它；main.gd 现在 await bake_finished 串行化）。
         nav.bake_navigation_mesh(true)
 
 
@@ -256,8 +260,12 @@ static func _slope_roof(parent: Node3D, color: Color, size: Vector3, center: Vec
     body.add_child(cs)
     parent.add_child(body)
     body.position = center
-    # 西(x=-span/2) 抬到 y_west、东(x=+span/2) 落到 y_east,需要 rot.x = atan(height_diff/span) 但方向使 +X 端落下
-    body.rotation.x = atan(height_diff / span)
+    # 西(x=-span/2) 抬到 y_west、东(x=+span/2) 落到 y_east：坡度沿 X 变化，必须绕 **Z 轴**转
+    # （rotation.x 绕 X 转是让 Z 向两端翘——2026-10-13 才发现这轴一直搞错了：
+    #   12m 的 z 边长只把板翘出 2m 的 y 包围盒，整个"斜屋顶"实际是块 y[6.8,8.8] 的近平板，
+    #   把阁楼头部空间封死在 0.6m，阁楼 navmesh 从斜屋顶改版那天起就全灭）。
+    # rotation.z = -angle：+x（东端）落下、-x（西端）抬起。
+    body.rotation.z = -atan(height_diff / span)
     return body
 
 
@@ -423,7 +431,9 @@ static func _terrain(nav: Node3D, root: Node3D) -> void:
     _box_body(nav, grass, Vector3(3, 0.3, 6), Vector3(16.5, -0.15, 3), 0.0, "grass")
     # 车道
     _box_visual(nav, Effects.mat(M_PATH), Vector3(4.5, 0.04, 10.5), Vector3(0, 0.02, 10.8))
-    # 围墙（前开口作大门）
+    # 围墙（前开口作大门）+ 2026-10-13 边界封口：草地铺到 x[-16,18] z[-16.5,17.5]，
+    # 原围墙 x[-14,16] z[-15,16] 且大门留缺口 —— 围墙外还有 2m 草地可绕行、缺口直通
+    # 草沿，体检 14 个"掉出世界"点全从这儿来。补法：外圈沿草地边闭合 4 道 + 大门缺口横杠。
     var fm := Effects.mat(M_FENCE)
     _box_body(nav, fm, Vector3(30, 2.3, 0.3), Vector3(1, 1.15, 16))
     _box_body(nav, fm, Vector3(30, 2.3, 0.3), Vector3(1, 1.15, -15))
@@ -431,6 +441,11 @@ static func _terrain(nav: Node3D, root: Node3D) -> void:
     _box_body(nav, fm, Vector3(0.3, 2.3, 31), Vector3(16, 1.15, 0.5))
     _box_body(nav, fm, Vector3(11, 2.3, 0.3), Vector3(-8.5, 1.15, 16))
     _box_body(nav, fm, Vector3(11, 2.3, 0.3), Vector3(10.5, 1.15, 16))
+    _box_body(nav, fm, Vector3(8.6, 1.6, 0.3), Vector3(1, 0.8, 16))   # 大门缺口横杠（装饰门关上）
+    _box_body(nav, fm, Vector3(34.8, 2.3, 0.3), Vector3(1, 1.15, -16.4))
+    _box_body(nav, fm, Vector3(34.8, 2.3, 0.3), Vector3(1, 1.15, 17.35))
+    _box_body(nav, fm, Vector3(0.3, 2.3, 34.2), Vector3(-16.05, 1.15, 0.475))
+    _box_body(nav, fm, Vector3(0.3, 2.3, 34.2), Vector3(17.95, 1.15, 0.475))
     # 铁门（装饰，敞开）
     var iron := Effects.mat(Color(0.16, 0.17, 0.2), Color.BLACK, 0.5, 0.7)
     for sx in [-3.2, 3.2]:
@@ -444,18 +459,21 @@ static func _terrain(nav: Node3D, root: Node3D) -> void:
 # ============================================================
 
 static func _villa_shell(nav: Node3D) -> void:
-    # ---- 一层地板（挖地下室楼梯口 x[2.5,3.7] z[-6,-1.5]）----
-    # 储藏室+西翼西扩 3m 后，最西一块板的西边界 -9 → -12；其余 2 块从 x=2.5 / x=3.7 起，不动
-    _slab(nav, M_WOOD, -12, 2.5, -6, 6, 0.0, "wood")
-    _slab(nav, M_WOOD, 2.5, 3.7, -1.5, 6, 0.0, "wood")
-    _slab(nav, M_WOOD, 3.7, 9, -6, 6, 0.0, "wood")
+    # ---- 一层地板（挖地下室楼梯口，洞 x[2.2,4.0] z[-6,-1.5]——比梯宽各宽 0.55/0.3，
+    #      洞沿侵蚀吃不到梯面，见二层地板注释）----
+    _slab(nav, M_WOOD, -12, 2.2, -6, 6, 0.0, "wood")
+    _slab(nav, M_WOOD, 2.2, 4.0, -1.5, 6, 0.0, "wood")
+    _slab(nav, M_WOOD, 4.0, 9, -6, 6, 0.0, "wood")
 
-    # ---- 二层地板（挖主楼梯井 x[3.7,5] z[1.5,5.8]）----
-    # 西扩 3m 后，最西两块的西边界 -9 → -12；东侧两块从 x=5 起，不动
+    # ---- 二层地板（挖主楼梯井）----
+    # 井洞 east 边加宽到 5.55（梯东沿 5.0 + 0.55 侵蚀余量）。west 边保持 3.7 与梯沿
+    # 重合：这里再往西 0.55 就是次卧A门洞（x[2.0,3.2]），洞沿、门洞、墙端三者的
+    # 侵蚀带必须互不叠吃——west 用原位（主梯 nav 的 west 侧靠踏步与地板的潜入式
+    # 齐平融合连接，不依赖 west 余量；实测 2026-10-13）。
     _slab(nav, M_WOOD, -12, 9, -6, 1.5, 3.2, "wood")
     _slab(nav, M_WOOD, -12, 3.7, 1.5, 5.8, 3.2, "wood")
-    _slab(nav, M_WOOD, 5, 9, 1.5, 5.8, 3.2, "wood")
-    _slab(nav, M_WOOD, 3.7, 5, 4.7, 6, 3.2, "wood")   # 井口南留 1.3m 过桥，否则二楼东侧走廊是孤岛
+    _slab(nav, M_WOOD, 5.55, 9, 1.5, 5.8, 3.2, "wood")
+    _slab(nav, M_WOOD, 3.7, 5.55, 4.7, 6, 3.2, "wood")   # 井口南留过桥，否则二楼东侧走廊是孤岛
 
     # ---- 二层天花板 ----
     # 西扩 3m 后，最西一块的西边界 -9 → -12
@@ -468,7 +486,7 @@ static func _villa_shell(nav: Node3D) -> void:
     # ---- 一层外墙 ----
     # 南（正门 + 客厅窗×2）—— 西扩 3m 后，南外墙西端 -9 → -12
     wall(nav, M_EXT, Vector3(-12, 0, 6), Vector3(9, 0, 6), 0, 3.2, 0.25, [
-        {"center": Vector3(0, 0, 6), "width": 1.2, "y0": 0, "y1": 2.1},
+        {"center": Vector3(0, 0, 6), "width": 1.4, "y0": 0, "y1": 2.1},
         {"center": Vector3(-6.5, 0, 6), "width": 1.5, "y0": 0.95, "y1": 2.15},
         {"center": Vector3(-4, 0, 6), "width": 1.5, "y0": 0.95, "y1": 2.15},
     ])
@@ -476,7 +494,7 @@ static func _villa_shell(nav: Node3D) -> void:
     _window(nav, Vector3(-4, 1.55, 6), 1.5, 0.95, 2.15, true)
     # 北（后门 + 客厅窗 + 餐厅窗）—— 西扩 3m 后，北外墙西端 -9 → -12
     wall(nav, M_EXT, Vector3(-12, 0, -6), Vector3(9, 0, -6), 0, 3.2, 0.25, [
-        {"center": Vector3(2, 0, -6), "width": 1.2, "y0": 0, "y1": 2.1},
+        {"center": Vector3(2, 0, -6), "width": 1.4, "y0": 0, "y1": 2.1},
         {"center": Vector3(-6, 0, -6), "width": 1.5, "y0": 0.95, "y1": 2.15},
         {"center": Vector3(7, 0, -6), "width": 1.4, "y0": 0.95, "y1": 2.15},
     ])
@@ -492,7 +510,7 @@ static func _villa_shell(nav: Node3D) -> void:
     # 东（餐厅窗 + 侧门通车库 + 厨房窗）
     wall(nav, M_EXT, Vector3(9, 0, -6), Vector3(9, 0, 6), 0, 3.2, 0.25, [
         {"center": Vector3(9, 0, -3), "width": 1.4, "y0": 0.95, "y1": 2.15},
-        {"center": Vector3(9, 0, 3), "width": 1.15, "y0": 0, "y1": 2.1},
+        {"center": Vector3(9, 0, 3), "width": 1.4, "y0": 0, "y1": 2.1},   # 1.15→1.4：门洞通道侵蚀后太窄，车库一度成孤岛
         {"center": Vector3(9, 0, 4.8), "width": 1.2, "y0": 0.95, "y1": 2.15},
     ])
     _window(nav, Vector3(9, 1.55, -3), 1.4, 0.95, 2.15, false)
@@ -547,19 +565,21 @@ static func _villa_shell(nav: Node3D) -> void:
     _slope_roof(nav, M_ROOF, Vector3(21, 0.2, 12), Vector3(-1.5, 7.8, 0), 9.4, 6.2)
 
     # ---- 阁楼（y[6.2, 9.4]）----
-    # 阁楼地板：补 z[2, 5.5] 段被挖的二层天花板（玩家爬上阁楼时脚下踩的就是这层 y=6.2 板）
-    _slab(nav, M_WOOD, -12, 9, 2.0, 5.5, 6.2, "wood")
+    # 阁楼地板：补 z[2, 5.5] 段被挖的二层天花板。**只补楼梯洞（x[-5.2,-2.8]）以外的两条**——
+    # 第一版整条补死，楼梯往上撞的就是这层板的底面，整个阁楼 navmesh 不可达（商场同款坑）。
+    # 洞沿与梯沿留 0.55m：地板侧壁的侵蚀半径 0.375 吃不到梯面。
+    _slab(nav, M_WOOD, -12, -5.9, 2.0, 5.5, 6.2, "wood")
+    _slab(nav, M_WOOD, -2.8, 9, 2.0, 5.5, 6.2, "wood")
     # 阁楼外墙 4 道 y[6.2, 9.4]（从二层外墙 y=6.2 延上去）
     wall(nav, M_EXT, Vector3(-12, 0, 6), Vector3(9, 0, 6), 6.2, 9.4, 0.25)
     wall(nav, M_EXT, Vector3(-12, 0, -6), Vector3(9, 0, -6), 6.2, 9.4, 0.25)
     wall(nav, M_EXT, Vector3(-12, 0, -6), Vector3(-12, 0, 6), 6.2, 9.4, 0.25)
     wall(nav, M_EXT, Vector3(9, 0, -6), Vector3(9, 0, 6), 6.2, 9.4, 0.25)
-    # 阁楼内隔墙 2 道 y[6.2, 9.4]（卧室-储物 z=0、储物-楼梯 z=3）
+    # 阁楼内隔墙 1 道 y[6.2, 9.4]（卧室-储物 z=0）。
+    # 原 z=3 那道（储物-楼梯）删除：它正压在楼梯井上方，台阶上部净空不足 1.75m，
+    # 导航在墙下断链 —— 坡屋顶西高东低，楼梯本来就只有西边头顶才站得直（见楼梯注释）。
     wall(nav, M_INT, Vector3(-12, 0, 0), Vector3(9, 0, 0), 6.2, 9.4, 0.12, [
-        {"center": Vector3(-7, 0, 0), "width": 1.05, "y0": 6.2, "y1": 8.3},  # 卧室门
-    ])
-    wall(nav, M_INT, Vector3(-12, 0, 3), Vector3(9, 0, 3), 6.2, 9.4, 0.12, [
-        {"center": Vector3(-7, 0, 3), "width": 1.05, "y0": 6.2, "y1": 8.3},  # 储物门
+        {"center": Vector3(-7, 0, 0), "width": 1.4, "y0": 6.2, "y1": 8.3},  # 卧室门
     ])
 
     # ---- 阁楼家具（卧室 z[-6,0]、储物 z[0,3]、楼梯段 z[3,6]）----
@@ -591,17 +611,16 @@ static func _villa_shell(nav: Node3D) -> void:
     wall(nav, M_INT, Vector3(9.5, 0, 0), Vector3(9.5, 0, 2), 0, 2.8, 0.12)
     wall(nav, M_INT, Vector3(13, 0, 0), Vector3(13, 0, 2), 0, 2.8, 0.12)
     wall(nav, M_INT, Vector3(9.5, 0, 2), Vector3(13, 0, 2), 0, 2.8, 0.12, [
-        {"center": Vector3(10, 0, 2), "width": 1.0, "y0": 0, "y1": 2.1},
+        {"center": Vector3(10.1, 0, 2), "width": 1.4, "y0": 0, "y1": 2.1},   # 1.0→1.4（中心随铰链东移 0.1，门板才落在洞内）
     ])
     # 卷帘门（半开装饰）
     var shutter := Effects.mat(Color(0.5, 0.5, 0.53), Color.BLACK, 0.4, 0.6)
     for i in 3:
         _box_visual(nav, shutter, Vector3(2.9, 0.06, 0.1), Vector3(12, 2.25 - i * 0.14, 6.0))
-    # 卷帘下沿这道横杠从 0.55 压到 0.45：玩家 STEP_UP（player.gd:16）与导航
-    # agent_max_climb（本文件 87 行）都是 0.5 —— 0.55 双双超线，等于在车库唯一的大开口
-    # （z=6 那道 3m 宽洞口）底下焊了一道门槛，整个车库+工作间在 NavMesh 上是一座孤岛
-    # （体检实测：哨位 (12.4,0.1,1.6) 正反都走不到、工作间掩体点也不在网上）。
-    _box_body(nav, shutter, Vector3(2.9, 0.45, 0.12), Vector3(12, 0.225, 6.0))
+    # 卷帘下沿这道横杠：0.55 → 0.45 → 0.3（2026-10-13）。0.45 名义上低于 0.5 的
+    # 爬升上限，但体素量化后梯口带宽吃紧，车库仍时通时不通（诊断实测卷帘内不可达）；
+    # 0.3 留足余量，视觉上仍是"半开的卷帘底下有道杠"。
+    _box_body(nav, shutter, Vector3(2.9, 0.3, 0.12), Vector3(12, 0.15, 6.0))
 
 
 # ============================================================
@@ -612,11 +631,11 @@ static func _interior_walls(nav: Node3D) -> void:
     # ---- 一层 ----
     # A：客厅 | 走廊（x=-2.5），门洞 z=0.5
     wall(nav, M_INT, Vector3(-2.5, 0, -6), Vector3(-2.5, 0, 6), 0, 3.0, 0.12, [
-        {"center": Vector3(-2.5, 0, 0.5), "width": 1.15, "y0": 0, "y1": 2.1},
+        {"center": Vector3(-2.5, 0, 0.5), "width": 1.4, "y0": 0, "y1": 2.1},
     ])
     # B：走廊 | 厨房（x=5），门洞 z=0
     wall(nav, M_INT, Vector3(5, 0, -6), Vector3(5, 0, 6), 0, 3.0, 0.12, [
-        {"center": Vector3(5, 0, 0), "width": 1.15, "y0": 0, "y1": 2.1},
+        {"center": Vector3(5, 0, 0), "width": 1.4, "y0": 0, "y1": 2.1},
     ])
     # C：玄关 | 走廊（z=1.5）—— 玄关北扩 1.5m 后，墙 C z=3 → 1.5；门洞同步
     # 到 x=3.7 收口，给主楼梯留出井道
@@ -628,7 +647,7 @@ static func _interior_walls(nav: Node3D) -> void:
     # 注：西厢包含储藏室(z[-6,-3])+书房(z[-3,0])+健身房(z[0,6])，z=-3 既是客厅-储藏室隔墙，
     #     也是储藏室-书房隔墙的一部分（D 段 z[-6,-3] 分储藏/书房，z[-3,0] 是书房-客厅开门段）
     wall(nav, M_INT, Vector3(-12, 0, -3), Vector3(-6.8, 0, -3), 0, 3.0, 0.12, [
-        {"center": Vector3(-7.9, 0, -3), "width": 1.05, "y0": 0, "y1": 2.1},
+        {"center": Vector3(-7.9, 0, -3), "width": 1.4, "y0": 0, "y1": 2.1},
     ])
     # E：储藏室隔墙（x=-6.8, z[-6,-3]）
     wall(nav, M_INT, Vector3(-6.8, 0, -6), Vector3(-6.8, 0, -3), 0, 3.0, 0.12)
@@ -636,41 +655,43 @@ static func _interior_walls(nav: Node3D) -> void:
     # 西扩 3m 后，书房(z[-3,0])与健身房(z[0,6])在 z=0 平面需要墙隔开；
     # 健身房与客厅 z=0 段在 x[-6.8,-2.5] 仍然开放（无墙），玩家可从客厅西端绕进健身房
     wall(nav, M_INT, Vector3(-12, 0, 0), Vector3(-6.8, 0, 0), 0, 3.0, 0.12, [
-        {"center": Vector3(-9.4, 0, 0), "width": 1.05, "y0": 0, "y1": 2.1},
+        {"center": Vector3(-9.4, 0, 0), "width": 1.4, "y0": 0, "y1": 2.1},
     ])
 
     # ---- 二层 ----
     # F1：主卧 | 走廊（x=-2.5, z[3,6]），门洞 z=4.2
     wall(nav, M_INT, Vector3(-2.5, 0, 3), Vector3(-2.5, 0, 6), 3.2, 6.2, 0.12, [
-        {"center": Vector3(-2.5, 0, 4.2), "width": 1.15, "y0": 3.2, "y1": 5.3},
+        {"center": Vector3(-2.5, 0, 4.2), "width": 1.4, "y0": 3.2, "y1": 5.3},
     ])
     # F2：主卧 | 卫生间（x=-2.5, z[-6,3]）
     wall(nav, M_INT, Vector3(-2.5, 0, -6), Vector3(-2.5, 0, 3), 3.2, 6.2, 0.12)
     # G：卫生间 | 走廊（z=3, x[-2.5,2]），门洞 x=0.5
     wall(nav, M_INT, Vector3(-2.5, 0, 3), Vector3(2, 0, 3), 3.2, 6.2, 0.12, [
-        {"center": Vector3(0.5, 0, 3), "width": 1.05, "y0": 3.2, "y1": 5.3},
+        {"center": Vector3(0.5, 0, 3), "width": 1.4, "y0": 3.2, "y1": 5.3},
     ])
     # H：次卧A | 走廊（z=3, x[2,3.7] 与 x[5,5.5]），门洞 x=3.2
     # 中间 x[3.7,5] 让给楼梯井，用护栏封边（否则墙会横穿斜坡，二层也下不来）
     wall(nav, M_INT, Vector3(2, 0, 3), Vector3(3.7, 0, 3), 3.2, 6.2, 0.12, [
-        {"center": Vector3(3.2, 0, 3), "width": 1.05, "y0": 3.2, "y1": 5.3},
+        {"center": Vector3(3.2, 0, 3), "width": 1.05, "y0": 3.2, "y1": 5.3},   # 1.05：门洞东沿 3.725 必须窄于主梯井沿 3.7+0.375 侵蚀带——此门不能加宽（2026-10-13）
     ])
     wall(nav, M_INT, Vector3(5, 0, 3), Vector3(5.5, 0, 3), 3.2, 6.2, 0.12)
     # I：次卧A | 次卧B（x=5.5）
     wall(nav, M_INT, Vector3(5.5, 0, -6), Vector3(5.5, 0, 3), 3.2, 6.2, 0.12)
     # J：次卧B | 走廊（z=3, x[5.5,9]），门洞 x=7
     wall(nav, M_INT, Vector3(5.5, 0, 3), Vector3(9, 0, 3), 3.2, 6.2, 0.12, [
-        {"center": Vector3(7, 0, 3), "width": 1.05, "y0": 3.2, "y1": 5.3},
+        {"center": Vector3(7, 0, 3), "width": 1.4, "y0": 3.2, "y1": 5.3},
     ])
 
     # ---- 地下室 ----
     # K：大厅 | 酒窖（x=-2.5），门洞 z=0
+    # 门洞 1.2m（2026-10-13）：0.9m 减去两侧墙面的侵蚀半径（0.375×2）只剩 0.15m，
+    # 边际翻转—— west 半个地下室时通时不通。1.2m 是全宅内门的统一宽度。
     wall(nav, M_CONC, Vector3(-2.5, 0, -6), Vector3(-2.5, 0, 6), -2.6, 0, 0.12, [
-        {"center": Vector3(-2.5, 0, 0), "width": 0.9, "y0": -2.6, "y1": -0.5},
+        {"center": Vector3(-2.5, 0, 0), "width": 1.4, "y0": -2.6, "y1": -0.5},
     ])
-    # L：酒窖 | 储藏（z=2, x[-6,-2.5]），门洞 x=-4
+    # L：酒窖 | 储藏（z=2, x[-6,-2.5]），门洞 x=-4（同上加宽到 1.2）
     wall(nav, M_CONC, Vector3(-6, 0, 2), Vector3(-2.5, 0, 2), -2.6, 0, 0.12, [
-        {"center": Vector3(-4, 0, 2), "width": 0.9, "y0": -2.6, "y1": -0.5},
+        {"center": Vector3(-4, 0, 2), "width": 1.4, "y0": -2.6, "y1": -0.5},
     ])
 
 
@@ -682,6 +703,7 @@ static func _stairs(nav: Node3D) -> void:
     var wood := Effects.mat(M_WOOD_D)
     var rail := Effects.mat(M_WOOD)
     var ramp_t := 0.24      # 斜坡碰撞厚度
+
 
     # ---- 主楼梯：直跑 x[3.7,5]，z 5.8(y0) → 1.5(y3.2) ----
     # 梯段从 z=5.3 起（不是 5.8）：留出半米踏步平台，否则坡底被外墙挤死、上不去
@@ -705,55 +727,71 @@ static func _stairs(nav: Node3D) -> void:
         _box_visual(nav, wood, Vector3(1.3, 0.09, run_len / steps * 0.9),
                 Vector3(4.35, rise * t - 0.06, Z_BOTTOM - run_len * t))
     # 西侧不再立栏杆：坡面本身就是实心斜面，而扶手下端会悬在梯脚 0.95m 处堵住入口
-    # 二层井口两侧护栏：沿 x=3.7 与 x=5 全段；z=1.5 一侧留作上梯出口，不能拦
+    # 二层井口两侧护栏：立在**洞沿**（x=3.19/5.51）而不是梯沿 —— 原来贴着梯沿且
+    # y[3.2,4.15] 正好在梯顶的胶囊高度带里，把 1.3m 梯面的行走带侵蚀到 0.39m，
+    # 导航时通时断（烘焙的边际翻转）。挪到洞沿后距梯沿 0.55m，侵蚀够不着梯面；
+    # z=1.5 一侧留作上梯出口，不能拦。
+    # 二层井口两侧护栏：贴梯沿（x=3.74/4.96）——2026-10-13 曾挪到洞沿 3.19/5.51，
+    # 结果西栏穿过次卧A门洞的侵蚀带、把门通道啃断（AI 绕主楼梯坠井超时），回退。
+    # 主梯 west 侧的 nav 依赖踏步与地板的潜入式齐平融合（见 _stairs 注释）。
     _box_body(nav, rail, Vector3(0.08, 0.95, 3.2), Vector3(3.74, 3.68, 3.1))
     _box_body(nav, rail, Vector3(0.08, 0.95, 3.2), Vector3(4.96, 3.68, 3.1))
 
-    # ---- 地下室楼梯：直跑 x[2.5,3.7]，z -1.5(y0) → -6(y-2.6) ----
-    # 同一个坑：它的端头盖露出走廊地面 10cm，照上面的算法压回齐平
-    var run_len2 := 4.5
+    # ---- 地下室楼梯：直跑 x[2.5,3.7]，z -1.5(y0) → -5.7(y-2.6) ----
+    # 2026-10-13 三处：① 1F 楼板洞 x[2.5,3.7] 加边距到 x[2.2,4.0]（同主楼梯的侵蚀坑）；
+    # ② run 4.5 → 4.2：原梯底端头盖（斜板比行程长 0.3）插进地下室南墙 z=-6 里，
+    #    底部 0.5m 被墙挡住，导航下到一半断链；改 z=-5.7 落在地板上，离墙 0.3m；
+    # ③ 东侧栏柱/扶手从 x=3.64（梯面正中偏东）挪到 x=3.78（梯沿外）。
+    var run_len2 := 4.2
     var rise2 := 2.6
     var angle2 := atan2(rise2, run_len2)
     var slope_len2 := sqrt(run_len2 * run_len2 + rise2 * rise2)
     var lip2 := (slope_len2 + 0.3) * 0.5 * sin(angle2) + ramp_t * 0.5 * cos(angle2)
-    var ramp2 := _box_body(nav, wood, Vector3(1.2, ramp_t, slope_len2 + 0.3), Vector3(3.1, 0.0 - lip2, -3.75), 0.0, "wood")
+    var ramp2 := _box_body(nav, wood, Vector3(1.2, ramp_t, slope_len2 + 0.3), Vector3(3.1, 0.0 - lip2, -3.6), 0.0, "wood")
     ramp2.rotation.x = -angle2
     var steps2 := 10
     for i in steps2:
         var t := (i + 0.5) / float(steps2)
         _box_visual(nav, wood, Vector3(1.2, 0.09, run_len2 / steps2 * 0.9),
                 Vector3(3.1, -rise2 * t - 0.06, -1.5 - run_len2 * t))
-    # 侧栏（东侧）
+    # 侧栏（东侧，x=3.78 在梯沿 x=3.7 之外——原 3.64 立在梯面上，行走带被吃掉 0.14m）
     for i in 5:
         var t := (i + 0.5) / 5.0
         _box_body(nav, rail, Vector3(0.06, 0.9, 0.06),
-                Vector3(3.64, -rise2 * t + 0.45, -1.5 - run_len2 * t))
-    var hand2 := _box_body(nav, rail, Vector3(0.08, 0.08, slope_len2), Vector3(3.64, -rise2 * 0.5 + 0.92, -3.75))
+                Vector3(3.78, -rise2 * t + 0.45, -1.5 - run_len2 * t))
+    var hand2 := _box_body(nav, rail, Vector3(0.08, 0.08, slope_len2), Vector3(3.78, -rise2 * 0.5 + 0.92, -3.6))
     hand2.rotation.x = -angle2
 
-    # ---- 阁楼楼梯：直跑 14 级踏步从二层（z=5.5, y=3.2）到阁楼（z=2.0, y=6.0）----
-    # 沿 z 向北跑 3.5m,踏步 0.2m 高 × 0.25m 深,共 2.8m 高,坡度 38.7°（同主楼梯）
-    # 二层走廊天花板 z[2.0, 5.5] 段挖洞（_slab 那两段）
+    # ---- 阁楼楼梯：直跑从二层（z=5.5, y=3.2）到阁楼（z=2.0, y=6.2 齐平）----
+    # 沿 z 向北跑 3.5m，升 3.0m，坡度 40.6°（< agent_max_slope 50°）。
+    # 2026-10-13 两处改动：① x 2.0 → -4.0 —— 坡屋顶西高东低（y = 9.4 - 0.152(x+12)），
+    #   梯口在 x=2 时屋顶只剩 7.27m，距阁楼地板 1.07m 站不住人；x=-4 屋顶 8.18m，
+    #   落点净空 1.98m 才够 1.75m 的 agent_height。② RISE 2.8 → 3.0：梯顶原本比
+    #   阁楼地板低 0.2m，差的就是这口气（与商场消防梯同一坑）。
+    # RUN 3.5：梯顶（y=6.2）恰在洞沿 z=2.0，斜板端头再向北潜入地板条**下方** 0.15m ——
+    # 与商场同款"潜入式齐平"：端头与楼板顶面共面融合，没有侧壁可侵蚀。
+    # （若让梯顶戳出洞沿，尖端凸出地板条上表面 0.1~0.3m，洞沿侧壁的侵蚀会把
+    #   梯顶与地板的连接啃断 —— 实测 2026-10-13。）
     const ATTIC_RUN := 3.5
-    const ATTIC_RISE := 2.8
-    var attic_angle := atan2(ATTIC_RISE, ATTIC_RUN)  # 38.7°
+    const ATTIC_RISE := 3.0
+    var attic_angle := atan2(ATTIC_RISE, ATTIC_RUN)  # 40.6°
     var attic_slope_len := sqrt(ATTIC_RUN * ATTIC_RUN + ATTIC_RISE * ATTIC_RISE)
     var attic_lip := (attic_slope_len + 0.3) * 0.5 * sin(attic_angle) + ramp_t * 0.5 * cos(attic_angle)
     var attic_steps := 14
     var attic_mid_z := (5.5 + 2.0) * 0.5  # 梯段中心 z=3.75
-    var attic_mid_y := (3.2 + 6.0) * 0.5  # 梯段中心 y=4.6
-    # 踏步平台端头（覆盖洞口 z=2.0 入口端与 z=5.5 出口端，与二层地板/阁楼地板齐平）
+    # 斜板端头（洞口 z=2.0 入口端与 z=5.5 出口端与二层地板/阁楼地板齐平）
     var attic_ramp := _box_body(nav, wood, Vector3(1.3, ramp_t, attic_slope_len + 0.3),
-            Vector3(2.0, 6.0 - attic_lip, attic_mid_z), 0.0, "wood")
+            Vector3(-5.0, 6.2 - attic_lip, attic_mid_z), 0.0, "wood")
     attic_ramp.rotation.x = attic_angle
     for i in attic_steps:
         var t := (i + 0.5) / float(attic_steps)
-        # 踏步在 (z=5.5, 3.2) 到 (z=2.0, 6.0) 沿 z 走 -3.5m,沿 y 升 +2.8m
+        # 踏步在 (z=5.5, 3.2) 到 (z=2.0, 6.2) 沿 z 走 -3.5m,沿 y 升 +3.0m（视觉，不碰 nav）
         _box_visual(nav, wood, Vector3(1.3, 0.09, ATTIC_RUN / attic_steps * 0.9),
-                Vector3(2.0, 3.2 + ATTIC_RISE * t - 0.06, 5.5 - ATTIC_RUN * t))
-    # 西侧扶手（与主楼梯一样避免挡入口）
-    _box_body(nav, rail, Vector3(0.08, 0.95, ATTIC_RUN),
-            Vector3(2.04, 3.2 + ATTIC_RISE * 0.5 + 0.4, 5.5 - ATTIC_RUN * 0.5))
+                Vector3(-5.0, 3.2 + ATTIC_RISE * t - 0.06, 5.5 - ATTIC_RUN * t))
+    # 西侧扶手改**视觉件**：梯井洞只有 2.4m 宽，实体栏贴着 1.3m 梯沿立会把行走带
+    # 侵蚀到不足 0.75m（主楼梯踩过的坑）——阁楼扶手只求看着像，不参与碰撞。
+    _box_visual(nav, rail, Vector3(0.08, 0.95, ATTIC_RUN),
+            Vector3(-5.61, 3.2 + ATTIC_RISE * 0.5 + 0.4, 5.5 - ATTIC_RUN * 0.5))
     # 东侧扶手（沿梯段 z=2.0~5.5 中段）
 
 
@@ -923,15 +961,19 @@ static func _furniture(nav: Node3D) -> void:
     # 2026-10-11 体检：车身西沿正好落在 x=10.0，而西侧那道人行门 (9,0,3.58) 的「门外 1m」探针
     # 就在 x=10.0 —— 门一开就顶在车侧（swing 也撞）。整组往东挪 0.5m 让开门带，
     # 卷帘洞口（南墙 z=5.875 内皮）与车南沿的距离由 1.525m 变 1.525m（z 没动，不受影响）。
+    # 2026-10-13：车头改成朝北（沿 Z 停，rot 90°）—— 原来沿 X 停时车身 x[10.5,14.9]，
+    # 西侧过道（车身 → 房东墙）只剩 1.0m，侵蚀后 0.625m < 0.75m，车库内部从卷帘口
+    # 进不去（诊断实测卷帘内可达、工作间哨位不可达）。沿 Z 停 x[12.85,14.75]，
+    # 西侧过道 3.35m，卷帘口（x[10.5,13.5]）还剩 2.35m 可走。
     _kit_rows(nav, [
-        ["car_body", Vector3(12.7, 0.605, 3.4)],
-        ["car_top", Vector3(12.5, 1.2, 3.4)],
-        ["tire", Vector3(11.4, 0.33, 2.6)],
-        ["tire", Vector3(11.4, 0.33, 4.2)],
-        ["tire", Vector3(13.6, 0.33, 2.6)],
-        ["tire", Vector3(13.6, 0.33, 4.2)],
-        ["rack_wide", Vector3(14.5, 0.9, 1.2)],
-        ["drum", Vector3(11.0, 0.45, 5.2)],      # 先试过 (12.5,1.5)：正好压在 SPAWN[12] (12.4,0.1,1.6) 头上，回归报「哨位不在可行走上（差 0.8m）」——挪到车南边那道 1.5m 通道里
+        ["car_body", Vector3(13.8, 0.605, 3.4), PI * 0.5],
+        ["car_top", Vector3(13.8, 1.2, 3.4), PI * 0.5],
+        ["tire", Vector3(13.1, 0.33, 1.9)],
+        ["tire", Vector3(13.1, 0.33, 4.9)],
+        ["tire", Vector3(14.5, 0.33, 1.9)],
+        ["tire", Vector3(14.5, 0.33, 4.9)],
+        ["rack_wide", Vector3(14.5, 0.9, 1.2), PI * 0.5],
+        ["drum", Vector3(10.2, 0.45, 5.3)],
     ])
 
     # ---- 工作间（x[9.5,13] × z[0,2]，3.5m × 2m = 7m²）----
@@ -939,9 +981,13 @@ static func _furniture(nav: Node3D) -> void:
     # cover 家具只剩 workbench（贴工作间东北角 z∈[0.25,0.95],避开 SPAWN 巡逻 z=1）
     # 2026-10-11 体检：门口 (9.5,0,2) 的「门里 1m」被一只油桶 + 一张凳子占死（这房间只有 3.5×2m，
     # 桶与凳都标着「造景,非 cover」）—— 挪到哪儿都还会撞别的东西，直接撤掉这两件装饰。
+    # 2026-10-13：工作台挪出工作间 —— 房间进深只有 2m，0.7m 深的工作台贴北墙后，
+    # 南侧行走带剩 1.05m，再被两面侵蚀只剩 0.24m < 0.75m，工作间内部 nav 成死区
+    # （诊断实测：门口可达、哨位不可达）。工作台挪到车库东南角（ cover 还在库里），
+    # 工作间留空给 SPAWN[12] 巡逻。
     _kit_rows(nav, [
-        ["workbench", Vector3(11.65, 0.425, 0.6)],    # 东北角（x∈[10.55,12.75] z∈[0.25,0.95] 长边 2.2m 沿 X,cover）
-        ["stool", Vector3(9.55, 0.23, 5.2)],         # 改到车库南段西南角（造景）。原先放 (11.9,1.5) 时正卡在 SPAWN[12] (12.4,0.1,1.6) 与工作台之间：回归抓到该哨位顶在凳子东沿 0.32m 处 2.48s（阈值 2.45s），下一路径点还高出 0.7m——是往工作台顶上找路
+        ["workbench", Vector3(10.5, 0.425, -15.2)],  # 北院（集装箱旁的户外工作台；车库内已被车占满）
+        ["stool", Vector3(9.55, 0.23, 5.2)],         # 车库南段西南角（造景）
     ])
 
 
@@ -1025,19 +1071,19 @@ static func _doors(root: Node3D) -> void:
     dp.name = "Doors"
     root.add_child(dp)
     # 一律按"墙洞中心"给位，铰链偏移由 _door_at 负责；y 传该层地面标高
-    _door_at(dp, Vector3(0, 0, 6), 1.2, "x", 0.0, 1.0)        # 前门 → 玄关
-    _door_at(dp, Vector3(2, 0, -6), 1.2, "x", 0.0, -1.0)      # 后门 → 餐厅
-    _door_at(dp, Vector3(9, 0, 3), 1.15, "z", 0.0, -1.0)       # 厨房 → 车库
-    _door_at(dp, Vector3(10, 0, 2), 1.0, "x", 0.0, 1.0)         # 车库中段 → 工作间（南墙 z=2，门开在西端，避开堆在 x≈11 的胎与车）
-    _door_at(dp, Vector3(0, 0, 1.5), 1.2, "x", 0.0, 1.0)        # 玄关 → 走廊（玄关北扩 1.5m，门洞跟着墙 C 挪到 z=1.5）
-    _door_at(dp, Vector3(-2.5, 0, 0.5), 1.15, "z", 0.0, -1.0)  # 走廊 → 客厅
-    _door_at(dp, Vector3(5, 0, 0), 1.15, "z", 0.0, -1.0)       # 走廊 → 厨房
-    _door_at(dp, Vector3(-7.9, 0, -3), 1.05, "x", 0.0, 1.0, true)   # 客厅 → 储藏室（锁着）
-    _door_at(dp, Vector3(-9.4, 0, 0), 1.05, "x", 0.0, 1.0)            # 书房 → 健身房（西翼新门，居中开）
-    _door_at(dp, Vector3(-2.5, 0, 4.2), 1.15, "z", 3.2, -1.0)  # 二层走廊 → 主卧
-    _door_at(dp, Vector3(0.5, 0, 3), 1.05, "x", 3.2, -1.0)     # 二层走廊 → 卫生间
+    _door_at(dp, Vector3(0, 0, 6), 1.4, "x", 0.0, 1.0)        # 前门 → 玄关
+    _door_at(dp, Vector3(2, 0, -6), 1.4, "x", 0.0, -1.0)      # 后门 → 餐厅
+    _door_at(dp, Vector3(9, 0, 3), 1.4, "z", 0.0, -1.0)       # 厨房 → 车库
+    _door_at(dp, Vector3(10.1, 0, 2), 1.4, "x", 0.0, 1.0)         # 车库中段 → 工作间（洞随门宽东移 0.1）
+    _door_at(dp, Vector3(0, 0, 1.5), 1.4, "x", 0.0, 1.0)        # 玄关 → 走廊（玄关北扩 1.5m，门洞跟着墙 C 挪到 z=1.5）
+    _door_at(dp, Vector3(-2.5, 0, 0.5), 1.4, "z", 0.0, -1.0)  # 走廊 → 客厅
+    _door_at(dp, Vector3(5, 0, 0), 1.4, "z", 0.0, -1.0)       # 走廊 → 厨房
+    _door_at(dp, Vector3(-7.9, 0, -3), 1.4, "x", 0.0, 1.0, true)   # 客厅 → 储藏室（锁着）
+    _door_at(dp, Vector3(-9.4, 0, 0), 1.4, "x", 0.0, 1.0)            # 书房 → 健身房（西翼新门，居中开）
+    _door_at(dp, Vector3(-2.5, 0, 4.2), 1.4, "z", 3.2, -1.0)  # 二层走廊 → 主卧
+    _door_at(dp, Vector3(0.5, 0, 3), 1.4, "x", 3.2, -1.0)     # 二层走廊 → 卫生间
     _door_at(dp, Vector3(3.2, 0, 3), 1.05, "x", 3.2, -1.0)     # 二层走廊 → 次卧A
-    _door_at(dp, Vector3(7, 0, 3), 1.05, "x", 3.2, -1.0, true)   # 二层走廊 → 次卧B（锁着）
+    _door_at(dp, Vector3(7, 0, 3), 1.4, "x", 3.2, -1.0, true)   # 二层走廊 → 次卧B（锁着）
 
 
 ## 按墙洞中心放一扇关门。axis="x" 表示所在墙沿 X 走，"z" 表示沿 Z 走。
@@ -1124,8 +1170,8 @@ static func _cover_points(root: Node3D) -> void:
         [Vector3(4.6, 3.2, -4.7), Vector3(0, 0, 1)],      # 书桌前（次卧A）
         [Vector3(8.3, 3.2, -3.6), Vector3(-1, 0, 0)],     # 床侧（次卧B）
         [Vector3(11.4, 0, 4.65), Vector3(0, 0, 1)],         # 车尾南侧（车库；车身 z[2.45,4.35]，原来写 3.2 时车在 4.6，车挪回来这点就埋进车肚了）
-        [Vector3(13.2, 0, 4.65), Vector3(0, 0, 1)],       # 车南侧偏东（同上：车体 z[2.45,4.35]）
-        [Vector3(10.3, 0, 1.1), Vector3(1, 0, 0)],    # 工作间台西（workbench 西沿 10.55,西侧 0.25m, z=1.1 错开 workbench z 范围 0.25-0.95,normal 指向 workbench）
+        [Vector3(10.8, 0, 3.4), Vector3(1, 0, 0)],       # 车西侧过道（2026-10-13 车改沿 Z 停 x[12.85,14.75]，原车南点埋进车肚）
+        [Vector3(10.5, 0, -14.3), Vector3(0, 0, 1)],    # 北院工作台北（workbench 挪到北院 (10.5,-15.2)）
         [Vector3(-7.55, 0, -10.3), Vector3(0, 0, 1)],     # 树篱后（后院）
         [Vector3(-4.5, 0, -8.3), Vector3(0, 0, 1)],       # 泳池沿
         [Vector3(-4.9, -2.6, -2.8), Vector3(1, 0, 0)],    # 酒架东

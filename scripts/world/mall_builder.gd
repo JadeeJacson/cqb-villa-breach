@@ -1,204 +1,186 @@
 extends RefCounted
-## 「商场」——第三张图：1F + 2F + 屋顶 + 中央挑空中庭的废弃商场。
-## 视觉气质参照 TLOU Left Behind 闭店多年的商场 + TLOU 2 Hillcrest 的废土植被入侵。
-## 任务：180s 内拦截装卸月台开走的抢劫卡车，否则任务失败。
+## 商场 · 全面重建设计稿的施工版（2026-10-13）
 ##
-## 与前两张图共用全部机制（门、AI、伤害、音效、灯预算与遮挡的容器约定），本文件里
-## 只有几何、布点、家具与任务专属的卡车 / 倒计时接入，没有一条游戏规则。
+## 结构（设计稿 docs/mall-redesign-2026-10-13.md）：
+##   B1 地下停车场 y=-3.2 ｜ 1F 卖场 y=0 ｜ 2F 商铺 y=4.2 ｜ 3F 办公交易层 y=8.4
+##   中庭 x[-7,7] z[-9,9] 从 B1 采光井一路贯通到 3F 玻璃天花（y=11.6，可击碎）。
+##   竖向：主楼梯 A/B 只到 2F（上 3F 必须走消防梯①/②+货梯）；车辆坡道从南侧街道
+##   穿过 1F 东南角下到 B1（10° 坡，人可走）。
+##   入口三选一（按种子抽）：北正门 / 南月台门 / B1 坡道。
 ##
-## 入口点采用"随机两入口"：临街正门 OR 屋顶，由 GameState.pending_seed 在 build 内
-## 抽签（详见 _roll_entry）。main.gd 读 `get_player_entry()` / `get_buddy_entry()`
-## 而不是 GDScript 上的 const（GDScript 4.7 不允许从 GDScript 资源读 static var）。
-##
-## 坐标系与别墅一致（Y 上、X 东、Z 南）。
-## 楼层高：1F 0..4.2 / 2F 4.2..8.0 / 屋顶 8.0..10.5。中庭挑空 8m。
-##
-## 不注册 class_name：headless 跑回归时全局类表不重建，引用一律 preload。
+## 施工约定沿用旧版：几何一律挂 NavRegion 下；内墙 0.25 / 外墙 0.4；门挂关卡 root；
+## 家具只写"哪件摆哪儿"（套件表在 furniture_kit.gd）；掩体点贴 cover 家具。
+## 旧版（1F+2F+屋顶三局结构）备份在 _scratch/review/mall_builder_old_backup.gd。
 
 const LB = preload("res://scripts/world/level_builder.gd")
 const GetawayTruck = preload("res://scripts/world/getaway_truck.gd")
 const Kit = preload("res://scripts/world/furniture_kit.gd")
+const GlassPane = preload("res://scripts/props/prop_glass.gd")
+const GlassFx = preload("res://scripts/props/prop_glass_fx.gd")
 
 # ------------------------------------------------------------
-#  入口 / 出生点（随机两入口，plan §2.2.1）
+#  入口 / 出生点
 # ------------------------------------------------------------
-const ENTRY_FRONT := Vector3(0.0, 0.15, -21.0)      # 临街正门（北立面 z=-22 那道 7m 宽门洞** inside 1m**）
-# ↑ 2026-10-10 体检抓到的第一条就是它：原来的落位是 (0, 0.15, +22)，而 z=+22 那道南外墙
-#   一个字都没挖（LB.wall(..., 0.0, 10.5, 0.4) 没有 holes），玩家一开局就**砌在墙里**
-#   （探针报「出生点 (0,0.15,22) 站不下：墙体@(0,5.25,22)」），而吸附到导航面之后整张图
-#   597 个导航格有 578 个「走不到」——那是坏起点，不是图坏了。
-#   真正开了洞的是北墙（x∈[-3.5,3.5]），装卸月台/卡车也在 -22<z<-12 那一侧，所以入口照北墙改。
-const ENTRY_ROOF := Vector3(0.0, 8.15, 0.0)         # 屋顶广告塔平台中央
-## 卡车司机的站位（2026-10-11 从车斗边挪到月台空地）：离卡车 5.4m、离出生点 ENTRY_FRONT 10.7m，
-## 过 LANDING_SAFE=9.0 那条"着陆圈内不布哨"的规矩。回归里按这个常量验（见 verify.gd 的卡车段）。
-const TRUCK_CREW_POS := Vector3(5.0, 0.1, -11.5)
-const BUDDY_OFFSET := Vector3(1.4, 0.0, 1.0)        # 队友相对偏移（+Z＝往场内偏，避免双胶囊叠在一起）
+const ENTRY_FRONT := Vector3(0.0, 0.15, -21.0)      # ① 北正门（门洞内 1m）
+const ENTRY_DOCK := Vector3(0.0, 0.15, 21.0)        # ② 南月台门（进货门内 1m）
+const ENTRY_RAMP := Vector3(22.0, 0.15, 25.5)       # ③ 街面坡道口（南院，进槽下 B1）
+const BUDDY_OFFSET := Vector3(1.4, 0.0, 1.0)
+## 卡车与司机：月台在南侧（z=+24 那道门），卡车沿 +Z 逃逸（getaway_truck.gd 的
+## DRIVING 目标已配套改成 +Z，见该文件 _physics_process）。
+const TRUCK_POS := Vector3(-15.0, 0.5, 19.0)
+const TRUCK_CREW_POS := Vector3(-11.0, 0.1, 19.0)   # 车北侧空地，离两入口 ≥11m
+const ESCAPE_MARKER := Vector3(-15.0, 1.5, 28.0)
 
-## build 阶段由 _roll_entry 写入；main.gd 在 _start_run() 时调 get_player_entry() 读出。
-## 注意：实例变量在 GDScript 4.7 上 main.gd 持有 GDScript 资源时读不到（资源自身只能
-## 调 static 方法 / 读 const）。get_player_entry / get_buddy_entry 走 static var。
-var _use_roof := false
+## 入口抽签结果（static var：main.gd 持 GDScript 资源，只能读 static）。
+static var _entry_mode := 0        # 0=正门 1=月台 2=坡道
 
-## main.gd 不会变 const 字段，所以提供两个 static getter 代替。
-## 静态方法可以从 GDScript 资源自身调（`MallBuilder.get_player_entry()` 或
-## `mall_script.new().get_player_entry()` 都行，main.gd 走的是后者那条路径——
-## 持有 GDScript 资源自身，调它的 static 方法）。但 verify.gd 走 `map.get_player_entry()`，
-## 这需要 main.gd 持有的 map 是实例；改用 static 让两边都通：map.PLAYER_ENTRY 失败时
-## 走 has_method 判断，改调 map.get_player_entry()。
 static func get_player_entry() -> Vector3:
-	return ENTRY_ROOF if _entry_use_roof else ENTRY_FRONT
+	if _entry_mode == 1:
+		return ENTRY_DOCK
+	if _entry_mode == 2:
+		return ENTRY_RAMP
+	return ENTRY_FRONT
 
 static func get_buddy_entry() -> Vector3:
-	return (ENTRY_ROOF + Vector3(2.0, 0.0, -2.0)) if _entry_use_roof else (ENTRY_FRONT + BUDDY_OFFSET)
-
-
-# ------------------------------------------------------------
-#  颜色（与前两图同源色 + 商场景象补充）
-# ------------------------------------------------------------
-const M_INT := Color(0.83, 0.80, 0.74)               # 内墙米白
-const M_FLOOR := Color(0.78, 0.76, 0.70)              # 大理石地砖
-const M_CARPET := Color(0.36, 0.27, 0.22)              # 老式地毯（影城/街机厅）
-const M_CONC := Color(0.40, 0.40, 0.42)               # 混凝土
-const M_GLASS := Color(0.45, 0.62, 0.8, 0.22)         # 玻璃幕墙（半透）
-const M_RUST := Color(0.55, 0.32, 0.20)                # 锈红（护栏/卷帘）
-const M_GRASS := Color(0.12, 0.17, 0.10)              # 夜草
-const M_NEON := Color(1.0, 0.85, 0.25)                 # 霓虹
-const M_SIGN_RED := Color(0.85, 0.18, 0.18)            # 招牌红
-const M_SIGN_BLUE := Color(0.20, 0.40, 0.85)           # 招牌蓝
-const M_SIGN_GREEN := Color(0.18, 0.65, 0.32)          # 招牌绿
-const M_PLANT := Color(0.18, 0.34, 0.18)               # 失控灌木暗绿
-const M_MOSS := Color(0.28, 0.36, 0.20)               # 苔藓暗绿
-const M_PUDDLE := Color(0.06, 0.10, 0.16)              # 积水
-const M_SPORE := Color(0.20, 0.42, 0.55)               # 真菌辉光
-const M_ATRIUM_DARK := Color(0.16, 0.16, 0.18)         # 中庭破吊顶
+	return get_player_entry() + BUDDY_OFFSET
 
 # ------------------------------------------------------------
-#  哨位池（§2.7 / §2.8 行为姿态分布；标准档抽 18 + 难档抽 22 候选）
-#  hold 11（后仓 / 装卸 / 影城）+ rush 4（临街正门 / 装卸门口）+ patrol 25
+#  几何常量（设计稿的坐标，改动先改设计稿）
+# ------------------------------------------------------------
+const X0 := -28.0
+const X1 := 28.0
+const Z0 := -24.0
+const Z1 := 24.0
+const AX0 := -7.0                # 中庭
+const AX1 := 7.0
+const AZ0 := -9.0
+const AZ1 := 9.0
+const Y_B1 := -3.2
+const Y_1F := 0.0
+const Y_2F := 4.2
+const Y_3F := 8.4
+const Y_ROOF := 11.6
+const T_IN := 0.25               # 内墙厚
+const T_OUT := 0.4               # 外墙厚
+# 环廊四角的核心筒 [x0, z0, x1, z1]
+const CORE_NW := [-14.0, -16.0, -9.0, -11.0]   # 主楼梯A（仅 1F↔2F）
+const CORE_NE := [9.0, -16.0, 14.0, -11.0]     # 主楼梯B（仅 1F↔2F）
+const CORE_SW := [-14.0, 11.0, -9.0, 16.0]     # 消防梯①+货梯（B1↔3F）
+const CORE_SE := [9.0, 11.0, 14.0, 16.0]       # 消防梯②（B1↔3F）
+
+# ------------------------------------------------------------
+#  颜色
+# ------------------------------------------------------------
+const M_INT := Color(0.83, 0.80, 0.74)
+const M_FLOOR := Color(0.78, 0.76, 0.70)
+const M_TILE := Color(0.62, 0.64, 0.68)
+const M_CONC := Color(0.40, 0.40, 0.42)
+const M_WOOD := Color(0.45, 0.33, 0.22)
+const M_RUST := Color(0.55, 0.32, 0.20)
+const M_CARPET := Color(0.36, 0.27, 0.22)
+const M_GLASS := Color(0.45, 0.62, 0.8, 0.22)
+const M_NEON := Color(1.0, 0.85, 0.25)
+const M_SIGN_RED := Color(0.85, 0.18, 0.18)
+const M_SIGN_BLUE := Color(0.20, 0.40, 0.85)
+const M_SIGN_GREEN := Color(0.18, 0.65, 0.32)
+const M_PLANT := Color(0.18, 0.34, 0.18)
+const M_GRASS := Color(0.12, 0.17, 0.10)
+const M_CAR := Color(0.20, 0.24, 0.30)
+const M_ATRIUM_DARK := Color(0.16, 0.16, 0.18)
+const M_STAIR := Color(0.55, 0.55, 0.60)
+
+# ------------------------------------------------------------
+#  SPAWNS（据守规格：hold 默认，反应组/巡逻明写）
+# ------------------------------------------------------------
 const SPAWNS: Array = [
-	# 后仓（z>15, hold）
-	{"pos": Vector3(-22.0, 0.1, 17.0), "patrol": [Vector3(-22.0, 0.1, 17.0), Vector3(-18.0, 0.1, 19.0)], "behavior": "hold"},
-	{"pos": Vector3(-19.0, 0.1, 19.0), "patrol": [Vector3(-19.0, 0.1, 19.0), Vector3(-22.0, 0.1, 16.0)], "behavior": "hold"},
-	{"pos": Vector3(-23.0, 0.1, 18.0), "patrol": [Vector3(-23.0, 0.1, 18.0), Vector3(-25.0, 0.1, 20.0)], "behavior": "hold"},
-	{"pos": Vector3(-20.0, 0.1, 20.5), "patrol": [Vector3(-20.0, 0.1, 20.5), Vector3(-22.0, 0.1, 18.0)], "behavior": "hold"},
-	# 装卸月台（-22<z<-10, hold + rush）
-	{"pos": Vector3(2.0, 0.1, -10.0), "patrol": [Vector3(2.0, 0.1, -10.0), Vector3(0.0, 0.1, -14.0)], "behavior": "hold"},
-	{"pos": Vector3(-2.0, 0.1, -14.0), "patrol": [Vector3(-2.0, 0.1, -14.0), Vector3(-4.0, 0.1, -16.0)], "behavior": "hold"},
-	{"pos": Vector3(4.0, 0.1, -16.0), "patrol": [Vector3(4.0, 0.1, -16.0), Vector3(2.0, 0.1, -19.0)], "behavior": "hold"},
-	{"pos": Vector3(-5.0, 0.1, -18.0), "patrol": [Vector3(-5.0, 0.1, -18.0), Vector3(-3.0, 0.1, -20.0)], "behavior": "hold"},
-	{"pos": Vector3(0.0, 0.1, -8.0), "patrol": [Vector3(0.0, 0.1, -8.0), Vector3(0.0, 0.1, -12.0)], "behavior": "rush"},
-	{"pos": Vector3(2.0, 0.1, -8.0), "patrol": [Vector3(2.0, 0.1, -8.0), Vector3(0.0, 0.1, -10.0)], "behavior": "rush"},
-	# 临街正门（z<-19, 截击位）
-	# 临街正门这两格原来标的是 rush（"迎玩家"截击位），但它们离出生点 ENTRY_FRONT 只有 2.2m，
-	# 永远被 9m 着陆安全圈剔掉 —— 标什么其实都不生效。据守改造后改成 hold，
-	# 意思诚实一点：万一入口哪天挪了，这两格是守门的人，不是每局必出的机动兵力。
-	{"pos": Vector3(-1.0, 0.1, -19.0), "patrol": [Vector3(-1.0, 0.1, -19.0), Vector3(-1.0, 0.1, -15.0)], "behavior": "hold"},
-	{"pos": Vector3(1.0, 0.1, -19.0), "patrol": [Vector3(1.0, 0.1, -19.0), Vector3(1.0, 0.1, -15.0)], "behavior": "hold"},
-	# 1F 食杂超市 A（patrol）
-	{"pos": Vector3(-22.0, 0.1, -19.0), "patrol": [Vector3(-22.0, 0.1, -19.0), Vector3(-15.0, 0.1, -19.0)]},
-	{"pos": Vector3(-18.0, 0.1, -12.0), "patrol": [Vector3(-18.0, 0.1, -12.0), Vector3(-12.0, 0.1, -12.0)]},
-	{"pos": Vector3(-14.0, 0.1, -10.0), "patrol": [Vector3(-14.0, 0.1, -10.0), Vector3(-11.0, 0.1, -10.0)]},
-	# 1F 美妆 B
-	{"pos": Vector3(-15.0, 0.1, -4.0), "patrol": [Vector3(-15.0, 0.1, -4.0), Vector3(-12.0, 0.1, -2.0)]},
-	{"pos": Vector3(-22.0, 0.1, 0.0), "patrol": [Vector3(-22.0, 0.1, 0.0), Vector3(-15.0, 0.1, 0.0)]},
-	{"pos": Vector3(-20.0, 0.1, 2.0), "patrol": [Vector3(-20.0, 0.1, 2.0), Vector3(-13.0, 0.1, 2.0)]},
-	# 1F 餐饮 C
-	{"pos": Vector3(-22.0, 0.1, 6.0), "patrol": [Vector3(-22.0, 0.1, 6.0), Vector3(-13.0, 0.1, 6.0)]},
-	{"pos": Vector3(-18.0, 0.1, 11.0), "patrol": [Vector3(-18.0, 0.1, 11.0), Vector3(-12.0, 0.1, 11.0)]},
-	# 1F 中庭
-	{"pos": Vector3(-3.0, 0.1, 0.0), "patrol": [Vector3(-3.0, 0.1, 0.0), Vector3(3.0, 0.1, 0.0)]},
-	{"pos": Vector3(0.0, 0.1, -4.0), "patrol": [Vector3(0.0, 0.1, -4.0), Vector3(0.0, 0.1, 4.0)]},
-	{"pos": Vector3(4.0, 0.1, 6.0), "patrol": [Vector3(4.0, 0.1, 6.0), Vector3(-4.0, 0.1, 6.0)]},
-	# 1F 服务总台 D
-	{"pos": Vector3(-18.0, 0.1, 18.0), "patrol": [Vector3(-18.0, 0.1, 18.0), Vector3(-22.0, 0.1, 16.0)], "behavior": "hold"},
-	{"pos": Vector3(-12.0, 0.1, 16.0), "patrol": [Vector3(-12.0, 0.1, 16.0), Vector3(-15.0, 0.1, 19.0)], "behavior": "hold"},
-	# 2F 西回廊（3 间商铺）
-	{"pos": Vector3(-22.0, 4.3, -12.0), "patrol": [Vector3(-22.0, 4.3, -12.0), Vector3(-15.0, 4.3, -12.0)]},
-	{"pos": Vector3(-19.0, 4.3, -10.0), "patrol": [Vector3(-19.0, 4.3, -10.0), Vector3(-12.0, 4.3, -10.0)]},
-	{"pos": Vector3(-22.0, 4.3, 0.0), "patrol": [Vector3(-22.0, 4.3, 0.0), Vector3(-15.0, 4.3, 0.0)]},
-	{"pos": Vector3(-20.0, 4.3, 2.0), "patrol": [Vector3(-20.0, 4.3, 2.0), Vector3(-13.0, 4.3, 2.0)]},
-	{"pos": Vector3(-23.0, 4.3, 9.0), "patrol": [Vector3(-23.0, 4.3, 9.0), Vector3(-15.0, 4.3, 9.0)]},
-	{"pos": Vector3(-19.0, 4.3, 11.0), "patrol": [Vector3(-19.0, 4.3, 11.0), Vector3(-12.0, 4.3, 11.0)]},
-	# 2F 东回廊（3 间商铺）
-	{"pos": Vector3(23.0, 4.3, -14.0), "patrol": [Vector3(23.0, 4.3, -14.0), Vector3(20.0, 4.3, -10.0)]},
-	{"pos": Vector3(22.0, 4.3, -12.0), "patrol": [Vector3(22.0, 4.3, -12.0), Vector3(18.0, 4.3, -10.0)]},
-	{"pos": Vector3(23.0, 4.3, 0.0), "patrol": [Vector3(23.0, 4.3, 0.0), Vector3(18.0, 4.3, 4.0)]},
-	{"pos": Vector3(22.0, 4.3, 2.0), "patrol": [Vector3(22.0, 4.3, 2.0), Vector3(17.0, 4.3, 4.0)]},
-	{"pos": Vector3(23.0, 4.3, 8.0), "patrol": [Vector3(23.0, 4.3, 8.0), Vector3(18.0, 4.3, 11.0)]},
-	{"pos": Vector3(22.0, 4.3, 11.0), "patrol": [Vector3(22.0, 4.3, 11.0), Vector3(17.0, 4.3, 12.0)]},
-	# 影城（hold）
-	{"pos": Vector3(-19.0, 4.3, 6.0), "patrol": [Vector3(-19.0, 4.3, 6.0), Vector3(-17.0, 4.3, 7.0)], "behavior": "hold"},
-	{"pos": Vector3(-19.0, 4.3, 12.0), "patrol": [Vector3(-19.0, 4.3, 12.0), Vector3(-17.0, 4.3, 13.0)], "behavior": "hold"},
-	# 2F 北/南 商铺
-	{"pos": Vector3(-10.0, 4.3, -19.0), "patrol": [Vector3(-10.0, 4.3, -19.0), Vector3(0.0, 4.3, -19.0)]},
-	{"pos": Vector3(10.0, 4.3, -19.0), "patrol": [Vector3(10.0, 4.3, -19.0), Vector3(0.0, 4.3, -19.0)]},
-	{"pos": Vector3(-10.0, 4.3, 19.0), "patrol": [Vector3(-10.0, 4.3, 19.0), Vector3(10.0, 4.3, 19.0)]},
-	{"pos": Vector3(0.0, 4.3, 19.0), "patrol": [Vector3(0.0, 4.3, 19.0), Vector3(10.0, 4.3, 19.0)]},
-	# 屋顶（patrol）
-	{"pos": Vector3(0.0, 8.15, 0.0), "patrol": [Vector3(0.0, 8.15, 0.0), Vector3(2.0, 8.15, 4.0)]},
-	{"pos": Vector3(-10.0, 8.15, 0.0), "patrol": [Vector3(-10.0, 8.15, 0.0), Vector3(10.0, 8.15, 0.0)]},
-	{"pos": Vector3(0.0, 8.15, 10.0), "patrol": [Vector3(0.0, 8.15, 10.0), Vector3(0.0, 8.15, -10.0)]},
+	# ---- B1 停车场（4）----
+	{"pos": Vector3(22.0, Y_B1 + 0.1, 13.0), "patrol": [Vector3(22.0, Y_B1 + 0.1, 13.0), Vector3(22.0, Y_B1 + 0.1, 18.0)], "behavior": "hold"},      # 坡道槽底守卫
+	{"pos": Vector3(-8.0, Y_B1 + 0.1, -21.5), "patrol": [Vector3(-8.0, Y_B1 + 0.1, -21.5), Vector3(-5.0, Y_B1 + 0.1, -21.5)], "behavior": "hold"},   # 管理室
+	{"pos": Vector3(-4.5, Y_B1 + 0.1, -21.5), "patrol": [Vector3(-4.5, Y_B1 + 0.1, -21.5), Vector3(-8.0, Y_B1 + 0.1, -21.5)], "behavior": "hold"},   # 管理室
+	{"pos": Vector3(0.0, Y_B1 + 0.1, 10.0), "patrol": [Vector3(0.0, Y_B1 + 0.1, 10.0), Vector3(0.0, Y_B1 + 0.1, -2.0), Vector3(0.0, Y_B1 + 0.1, 10.0)], "behavior": "patrol"},
+	# ---- 1F 卖场（13 hold + 1 rush + 1 patrol）----
+	{"pos": Vector3(-20.0, 0.1, -20.0), "patrol": [Vector3(-20.0, 0.1, -20.0), Vector3(-14.0, 0.1, -20.0)], "behavior": "hold"},   # 超市
+	{"pos": Vector3(-14.0, 0.1, -20.0), "patrol": [Vector3(-14.0, 0.1, -20.0), Vector3(-20.0, 0.1, -20.0)], "behavior": "hold"},
+	{"pos": Vector3(-23.0, 0.1, -18.0), "patrol": [Vector3(-23.0, 0.1, -18.0), Vector3(-17.0, 0.1, -18.0)], "behavior": "hold"},
+	{"pos": Vector3(-2.0, 0.1, -20.0), "patrol": [Vector3(-2.0, 0.1, -20.0), Vector3(2.0, 0.1, -20.0)], "behavior": "hold"},        # 珠宝店
+	{"pos": Vector3(10.0, 0.1, -20.0), "patrol": [Vector3(10.0, 0.1, -20.0), Vector3(14.0, 0.1, -20.0)], "behavior": "hold"},       # 药店
+	{"pos": Vector3(21.0, 0.1, -20.0), "patrol": [Vector3(21.0, 0.1, -20.0), Vector3(17.0, 0.1, -20.0)], "behavior": "hold"},       # 员工区
+	{"pos": Vector3(-20.0, 0.1, -6.0), "patrol": [Vector3(-20.0, 0.1, -6.0), Vector3(-20.0, 0.1, 0.0)], "behavior": "hold"},        # 影城大厅
+	{"pos": Vector3(-20.0, 0.1, 9.0), "patrol": [Vector3(-20.0, 0.1, 9.0), Vector3(-20.0, 0.1, 13.0)], "behavior": "hold"},
+	{"pos": Vector3(-20.0, 0.1, 13.0), "patrol": [Vector3(-20.0, 0.1, 13.0), Vector3(-20.0, 0.1, 9.0)], "behavior": "hold"},        # 街机厅
+	{"pos": Vector3(20.0, 0.1, -6.0), "patrol": [Vector3(20.0, 0.1, -6.0), Vector3(20.0, 0.1, 0.0)], "behavior": "hold"},           # 家具城
+	{"pos": Vector3(20.0, 0.1, 9.0), "patrol": [Vector3(20.0, 0.1, 9.0), Vector3(20.0, 0.1, 13.0)], "behavior": "hold"},            # 运动城
+	{"pos": Vector3(4.0, 0.1, 20.0), "patrol": [Vector3(4.0, 0.1, 20.0), Vector3(8.0, 0.1, 20.0)], "behavior": "hold"},             # 餐饮档口
+	{"pos": Vector3(-15.0, 0.1, 20.0), "patrol": [Vector3(-15.0, 0.1, 20.0), Vector3(-20.0, 0.1, 20.0)], "behavior": "hold"},       # 后仓
+	{"pos": Vector3(0.0, 0.1, -12.0), "patrol": [Vector3(0.0, 0.1, -12.0), Vector3(0.0, 0.1, -6.0)], "behavior": "rush"},            # 反应组·北环廊
+	{"pos": Vector3(-8.5, 0.1, -13.0), "patrol": [Vector3(-8.5, 0.1, -13.0), Vector3(-4.0, 0.1, -13.0), Vector3(-8.5, 0.1, -13.0)], "behavior": "patrol"},
+	# ---- 2F 商铺层（8 hold）----
+	{"pos": Vector3(-20.0, 4.3, -19.0), "patrol": [Vector3(-20.0, 4.3, -19.0), Vector3(-14.0, 4.3, -19.0)], "behavior": "hold"},   # 家居馆
+	{"pos": Vector3(-2.0, 4.3, -19.0), "patrol": [Vector3(-2.0, 4.3, -19.0), Vector3(2.0, 4.3, -19.0)], "behavior": "hold"},        # 空置铺面
+	{"pos": Vector3(10.0, 4.3, -19.0), "patrol": [Vector3(10.0, 4.3, -19.0), Vector3(14.0, 4.3, -19.0)], "behavior": "hold"},       # 鞋城
+	{"pos": Vector3(-20.0, 4.3, -6.0), "patrol": [Vector3(-20.0, 4.3, -6.0), Vector3(-20.0, 4.3, 0.0)], "behavior": "hold"},        # 服装A
+	{"pos": Vector3(-20.0, 4.3, 9.0), "patrol": [Vector3(-20.0, 4.3, 9.0), Vector3(-20.0, 4.3, 13.0)], "behavior": "hold"},         # 服装B
+	{"pos": Vector3(20.0, 4.3, -6.0), "patrol": [Vector3(20.0, 4.3, -6.0), Vector3(20.0, 4.3, 0.0)], "behavior": "hold"},           # 家电
+	{"pos": Vector3(10.0, 4.3, 19.0), "patrol": [Vector3(10.0, 4.3, 19.0), Vector3(14.0, 4.3, 19.0)], "behavior": "hold"},          # 儿童乐园
+	{"pos": Vector3(-20.0, 4.3, 19.0), "patrol": [Vector3(-20.0, 4.3, 19.0), Vector3(-14.0, 4.3, 19.0)], "behavior": "hold"},       # 美容美发
+	# ---- 3F 办公交易层（7 hold + 2 rush）----
+	{"pos": Vector3(-17.0, 8.5, -18.0), "patrol": [Vector3(-17.0, 8.5, -18.0), Vector3(-12.0, 8.5, -18.0)], "behavior": "hold"},    # 会议室
+	{"pos": Vector3(-12.0, 8.5, -14.0), "patrol": [Vector3(-12.0, 8.5, -14.0), Vector3(-17.0, 8.5, -14.0)], "behavior": "hold"},
+	{"pos": Vector3(-2.0, 8.5, -18.0), "patrol": [Vector3(-2.0, 8.5, -18.0), Vector3(2.0, 8.5, -18.0)], "behavior": "hold"},        # 财务室
+	{"pos": Vector3(10.0, 8.5, -18.0), "patrol": [Vector3(10.0, 8.5, -18.0), Vector3(14.0, 8.5, -18.0)], "behavior": "hold"},       # 主办公室
+	{"pos": Vector3(-20.0, 8.5, -2.0), "patrol": [Vector3(-20.0, 8.5, -2.0), Vector3(-20.0, 8.5, 4.0)], "behavior": "hold"},        # 仓储区
+	{"pos": Vector3(20.0, 8.5, -4.0), "patrol": [Vector3(20.0, 8.5, -4.0), Vector3(20.0, 8.5, 0.0)], "behavior": "hold"},           # 机房
+	{"pos": Vector3(-15.0, 8.5, 18.0), "patrol": [Vector3(-15.0, 8.5, 18.0), Vector3(-20.0, 8.5, 18.0)], "behavior": "hold"},       # 档案室
+	{"pos": Vector3(-11.0, 8.5, 13.0), "patrol": [Vector3(-11.0, 8.5, 13.0), Vector3(-6.0, 8.5, 13.0)], "behavior": "rush"},        # 反应组·SW 梯口
+	{"pos": Vector3(11.0, 8.5, 13.0), "patrol": [Vector3(11.0, 8.5, 13.0), Vector3(6.0, 8.5, 13.0)], "behavior": "rush"},           # 反应组·SE 梯口
 ]
 
-## 人质候选 4 组（plan §2.8）：影城放映厅、化妆间、后仓仓库、屋顶机房。
-## 标准档抽 3，硬核抽 4。
+## 人质候选（每组 3 个候选点，spawn 时按种子选最远的一处）
 const HOSTAGE_SPOTS: Array = [
-	[Vector3(-22.0, 4.2, -8.0), Vector3(-20.5, 4.2, -8.0), Vector3(-21.0, 4.2, -7.0)],   # 影城放映厅
-	[Vector3(8.0, 0.1, 6.0), Vector3(9.0, 0.1, 6.5), Vector3(8.5, 0.1, 5.0)],            # 化妆间
-	[Vector3(-22.0, 0.1, 18.0), Vector3(-21.0, 0.1, 18.5), Vector3(-22.5, 0.1, 19.0)],    # 后仓仓库
-	[Vector3(0.0, 8.15, 2.0), Vector3(1.0, 8.15, 2.5), Vector3(-1.0, 8.15, 2.0)],         # 屋顶机房
+	[Vector3(8.0, Y_B1 + 0.1, -21.5), Vector3(9.5, Y_B1 + 0.1, -21.0), Vector3(7.0, Y_B1 + 0.1, -22.0)],   # B1 储物间·夜班保安
+	[Vector3(10.0, 0.1, -20.0), Vector3(12.0, 0.1, -20.0), Vector3(11.0, 0.1, -18.5)],                     # 1F 药店·店员
+	[Vector3(20.0, 4.3, 12.0), Vector3(22.0, 4.3, 12.0), Vector3(21.0, 4.3, 10.0)],                        # 2F 玩具城·店员
+	[Vector3(4.0, 8.5, 18.0), Vector3(6.0, 8.5, 18.0), Vector3(5.0, 8.5, 16.0)],                           # 3F 档案室·中间人
 ]
 const HOSTAGE_CLEAR := 3.0
 
-## 物证候选 6 类 × 4 个候选点（Step 7 填具体台面）。每类固定 4 个候选台面，evidence
-## spawn 时按 seed 选 1 个，并强制与已选物证 ≥2.5m 距离（避免挤同一张台面）。
+## 物证（终章拼图：1F 买家名单 → 2F 交易账本 → 3F 买家名单正本 + B1 改装枪械）
 const EVIDENCE_SPOTS: Array = [
-	{"label": "监控录像带", "spots": [
-		Vector3(-19.0, 4.2, -8.0), Vector3(-21.0, 4.2, -7.0), Vector3(-20.0, 4.2, -9.0), Vector3(-19.5, 4.2, -6.5),
+	{"label": "买家名单", "spots": [
+		Vector3(-1.0, 0.95, -13.0), Vector3(1.0, 0.95, -13.0), Vector3(0.0, 0.95, -11.5), Vector3(-2.0, 0.95, -11.5),
 	]},
-	{"label": "劫匪通联记录", "spots": [
-		Vector3(8.0, 0.95, 6.0), Vector3(9.0, 0.95, 6.5), Vector3(8.5, 0.95, 5.0), Vector3(7.5, 0.95, 5.5),
+	{"label": "交易账本", "spots": [
+		Vector3(-4.0, 4.35, -22.8), Vector3(0.0, 4.35, -22.8), Vector3(4.0, 4.35, -22.8), Vector3(-2.0, 4.35, -22.8),
 	]},
-	{"label": "失窃商品清单", "spots": [
-		Vector3(-22.0, 0.95, 18.0), Vector3(-21.0, 0.95, 18.5), Vector3(-22.5, 0.95, 19.0), Vector3(-23.0, 0.95, 17.5),
+	{"label": "买家名单正本", "spots": [
+		Vector3(10.0, 8.55, -18.0), Vector3(12.0, 8.55, -18.0), Vector3(11.0, 8.55, -16.5), Vector3(9.0, 8.55, -16.5),
 	]},
-	{"label": "仓库锁柜钥匙标记", "spots": [
-		Vector3(-23.0, 0.95, 18.5), Vector3(-22.0, 0.95, 17.0), Vector3(-21.0, 0.95, 19.5), Vector3(-23.5, 0.95, 19.0),
+	{"label": "改装枪械", "spots": [
+		Vector3(8.0, Y_B1 + 0.75, -21.5), Vector3(10.0, Y_B1 + 0.75, -21.0), Vector3(7.0, Y_B1 + 0.75, -22.0), Vector3(9.0, Y_B1 + 0.75, -22.5),
 	]},
-	{"label": "装卸区运单", "spots": [
-		Vector3(2.0, 0.95, -19.0), Vector3(3.0, 0.95, -19.5), Vector3(1.0, 0.95, -20.0), Vector3(2.5, 0.95, -20.5),
+	{"label": "货运单", "spots": [
+		Vector3(-13.5, 0.95, 21.5), Vector3(-18.0, 0.95, 20.0), Vector3(-16.0, 0.95, 18.5), Vector3(-19.0, 0.95, 18.5),
 	]},
-	{"label": "店员手机照片", "spots": [
-		Vector3(0.0, 8.95, 2.0), Vector3(1.0, 8.95, 2.5), Vector3(-1.0, 8.95, 2.0), Vector3(0.0, 8.95, 3.0),
+	{"label": "监控硬盘", "spots": [
+		Vector3(21.0, 0.95, -20.0), Vector3(23.0, 0.95, -20.0), Vector3(22.0, 0.95, -18.5), Vector3(19.0, 0.95, -18.5),
 	]},
 ]
 
 # ------------------------------------------------------------
-#  行为姿态按坐标推算（与北仓同款；Step 7 写满后由 _behavior_at 走默认）
+#  行为姿态：只有表里明写的 patrol/rush 会动，其余一律据守
 # ------------------------------------------------------------
-static func _behavior_at(pos: Vector3) -> String:
-	# 2026-10-11 据守改造。原来那两条 rush 带（临街正门 z<-18 且 |x|<4、月台门口 x∈[0,5] 且 z∈[-10,-6]）
-	# 加上"其余中庭/商铺默认 patrol"，等于每局有 4~6 个主动出击的人 ——
-	# 与审查稿 2.2 的「70~80% 据守、每图 0~2 个反应小组」直接冲突。
-	# 现在只有 **1F 中庭**那三格算外围巡逻；2F、屋顶、东西两侧商铺区一律据守 ——
-	# 那几片本来就是体检量出来的导航孤岛（1F 东西两侧 6 个锚点正反不通、2F+屋顶 494 格走不到），
-	# 给它们标 patrol 只会造出"有腿却走不了"的人。反应小组由表里明写 behavior="rush" 的行决定（2 个）。
-	if pos.y < 1.0 and absf(pos.x) <= 4.0 and pos.z >= -6.0 and pos.z <= 6.0:
-		return "patrol"     # 1F 中庭：(-3,0)、(0,-4)、(4,6)
-	return ""             # 其余一律据守（behavior_of_kind 兜底 = hold）
-
+static func _behavior_at(_pos: Vector3) -> String:
+	return ""
 
 # ------------------------------------------------------------
-#  Main 接口（与 depot_builder.gd 同一套约定）
+#  Main 接口
 # ------------------------------------------------------------
 
 static func build(root: Node3D) -> void:
 	Effects.level_root = root
-	# 入口抽签：每局 GameState.pending_seed 决定 player/buddy 落位
 	_roll_entry()
 	LB._environment(root)
 
-	# NavRegion（与 level_builder / depot_builder 同款）—— 几何挂它下参与 navmesh 烘焙
 	var nav := NavigationRegion3D.new()
 	nav.name = "NavRegion"
 	var nm := NavigationMesh.new()
@@ -217,36 +199,29 @@ static func build(root: Node3D) -> void:
 	NavigationServer3D.map_set_cell_size(map_rid, 0.125)
 	NavigationServer3D.map_set_cell_height(map_rid, 0.125)
 
-	# 1F / 2F / 屋顶层板 + 中庭挑空（Step 2）
-	_ground(nav)
-	# 外墙（Step 2）
-	_shell(nav)
-	# 商铺隔墙 + 门（Step 3）
-	_walls(nav)
-	_doors(root)
-	# 自动扶梯（Step 4）
-	_escalators(nav)
-	# 家具容器（Step 5）—— 挂 NavRegion 下，verify 查 NavRegion/Furniture
+	_ground(nav)        # 四层楼板 + 中庭/采光井 + 玻璃天花
+	_shell(nav)         # 外墙（三门洞）
+	_walls(nav)         # 各层房间隔墙（带门洞）
+	_railings(nav)      # 中庭各层护栏 + B1 采光井护栏
+	_stairs(nav)        # 主楼梯 A/B、消防梯①②、坡道踏步
+	_doors(root)        # 全部门（与墙洞对齐）
+
 	var furn := Node3D.new()
 	furn.name = "Furniture"
 	nav.add_child(furn)
 	_furniture(furn)
-	# 院落 / 植被 / 倒塌物（Step 5）
+
+	# 注意：不能叫 "Props" —— verify 的套件审计扫 Furniture/Props 两个容器，
+	# 自制静态件（柱/车/招牌/电梯轿厢）没有 kit 键会被记成"未登记家具"。
 	var props := Node3D.new()
-	props.name = "Props"
+	props.name = "Fixtures"
 	nav.add_child(props)
-	_yard_props(props)
-	# 灯光（Step 6）
+	_props(props)
+
 	_lights(root)
-	# 装卸月台 + 屋顶硬装（Step 6）
-	_dock(root)
-	_rooftop(root)
-	# 抢劫卡车（Step 6）
 	_spawn_truck(root)
-	# 哨位 / 人质 / 物证 / 掩体点（Step 7）
 	_cover_points(root)
 
-	# 灯预算与遮挡剔除沿用
 	var budget := LB.LightBudget.new()
 	budget.name = "LightBudget"
 	budget.add_to_group("light_budget")
@@ -257,724 +232,788 @@ static func bake_nav(root: Node3D) -> void:
 	LB.bake_nav(root)
 
 
-# ------------------------------------------------------------
-#  入口抽签（plan §2.2.1）
-# ------------------------------------------------------------
 static func _roll_entry() -> void:
-	# 静态变量属于 GDScript 类本身；这里 mall_builder 自身有 _use_roof 实例字段，
-	# 但 build() 是 static func。改用 static var 即可。
 	seed(GameState.pending_seed)
-	# 50/50：临街正门 OR 屋顶
-	var s = randf()
-	# 抽签照抽，但结果这一阵**不用**（写明姓名的债，不是把判据放宽）：屋顶↔2F 那 8 级铁梯挂在
-	# root 下、不进导航烘焙，而且两端都悬在中庭空腔里（下端 4.65 在半空、上端埋进屋面板），
-	# 抽到屋顶的玩家等于被空投到一个下不来的地方。等屋顶楼梯与梯洞做完，把
-	# ROOF_ENTRY_READY 翻成 true 就恢复两入口随机。见 docs/map-defects-2026-10-10.md 第五节。
-	const ROOF_ENTRY_READY := false
-	# 暂存到 static var，main.gd 在 _start_run() 时调 get_player_entry() 取
-	_entry_use_roof = ROOF_ENTRY_READY and (s < 0.5)
-
-
-# 这是 GDScript 4.7 的限制：static var 只能从 GDScript 自身读（不通过 .new()）。
-# 但 main.gd 拿到的就是 GDScript 资源，所以让 _entry_use_roof 也是 const 字段会被
-# 覆盖不到。解法：把 _entry_use_roof 声明为 GDScript 的 static var，让 get_player_entry
-# 走 `self._entry_use_roof` 路径访问——GDScript 资源自身在 4.7.2 上可以读 static var
-# 通过 `GDScript.STATIC_VAR`（实测可行）。下面用 static var 实现。
-static var _entry_use_roof: bool = false
-
+	var s := randf()          # 只抽一次：省掉/多抽都会挪动共享随机流（布点全变）
+	_entry_mode = 0 if s < 0.34 else (1 if s < 0.67 else 2)
 
 # ------------------------------------------------------------
-#  Step 2 — 层板与外墙
+#  层板：B1 / 1F / 2F / 3F / 屋顶 + 中庭贯通 + 玻璃天花
 # ------------------------------------------------------------
-## 商场平面 x[-26,26] / z[-22,22]，中庭挑空 x[-6,6] / z[-8,8]。
-## 1F 与 2F 在中庭处都挖空，留出 8m 高的挑空（1F 0..4.2 / 2F 4.2..8.0）。
-## 屋顶层板在 y=8.0 全覆盖，遮风挡雨。
 static func _ground(parent: Node3D) -> void:
-	# 1F 层板（y=0，厚 0.2m）：绕中庭分 4 块
-	# 西：x[-26, -6], z[-22, 22]  → 20×44m
-	LB._slab(parent, M_FLOOR, -26.0, -6.0, -22.0, 22.0, 0.0, "tile")
-	# 东：x[6, 26], z[-22, 22]  → 20×44m
-	LB._slab(parent, M_FLOOR, 6.0, 26.0, -22.0, 22.0, 0.0, "tile")
-	# 北：x[-6, 6], z[8, 22]  → 12×14m
-	LB._slab(parent, M_FLOOR, -6.0, 6.0, 8.0, 22.0, 0.0, "tile")
-	# 南：x[-6, 6], z[-22, -8]  → 12×14m
-	LB._slab(parent, M_FLOOR, -6.0, 6.0, -22.0, -8.0, 0.0, "tile")
-	# 中央挑空 x[-6,6] / z[-8,8]：**1F 这里现在铺板了**（2026-10-10 体检）。
-	# 原来 1F 与 2F 在同一个位置都挖空，中庭底下什么都没有了 —— 旋转木马、盆栽、
-	# 两部扶梯的底端全都悬在 8m 深的空腔上，玩家从 2F 回廊走进去就直接掉出世界
-	# （体检「掉出世界的测点 102 个」）。中庭照旧是挑空 4.2m 的天井，但底下是**一层大厅**，
-	# 不是无底洞；掉下去是摔 4.2m，不是掉出图。
-	LB._slab(parent, M_FLOOR, -6.0, 6.0, -8.0, 8.0, 0.0, "tile")
+	# ---- B1（y=-3.2）：整片挖掉中庭采光井 ----
+	LB._slab(parent, M_CONC, X0, AX0, Z0, Z1, Y_B1, "concrete")
+	LB._slab(parent, M_CONC, AX1, X1, Z0, Z1, Y_B1, "concrete")
+	LB._slab(parent, M_CONC, AX0, AX1, Z0, AZ0, Y_B1, "concrete")
+	LB._slab(parent, M_CONC, AX0, AX1, AZ1, Z1, Y_B1, "concrete")
+	# 采光井底（接住失足：-6.6，摔 3.4m 不是掉出世界）
+	LB._slab(parent, M_CONC, AX0, AX1, AZ0, AZ1, -6.6, "concrete")
+	# 井底四周矮墙（2026-10-13）：井底自身边缘再往外就是虚空（体检 3 个"掉出世界"
+	# 点在井底边沿），0.8m 矮墙围一圈，人在井底不会二次坠落。
+	var wb := Effects.mat(M_CONC)
+	LB._box_body(parent, wb, Vector3(AX1 - AX0 + 0.4, 0.8, 0.3), Vector3(0, -6.2, AZ0 - 0.05))
+	LB._box_body(parent, wb, Vector3(AX1 - AX0 + 0.4, 0.8, 0.3), Vector3(0, -6.2, AZ1 + 0.05))
+	LB._box_body(parent, wb, Vector3(0.3, 0.8, AZ1 - AZ0 + 0.4), Vector3(AX0 - 0.05, -6.2, 0))
+	LB._box_body(parent, wb, Vector3(0.3, 0.8, AZ1 - AZ0 + 0.4), Vector3(AX1 + 0.05, -6.2, 0))
 
-	# 2F 扶梯落客桥：两部扶梯的顶端平台在 (±4, 4.2, 3.6)，而中庭的 2F 整圈都没板，
-	# 平台四周最近的板缘是 x=6（差 1.5m）与 z=8（差 4.25m）—— 爬上扶梯等于爬进半空。
-	# 各补一条 1.2m 宽、顶面 4.2 的桥，把平台接到 2F 北板（x[-6,6] × z[8,22]）上。
-	LB._slab(parent, M_FLOOR, 3.4, 4.6, 4.2, 8.0, 4.2, "tile")     # 东侧好梯
-	LB._slab(parent, M_FLOOR, -4.6, -3.4, 4.2, 8.0, 4.2, "tile")   # 西侧坏梯
+	# ---- 南院街面（y=0）：坡道入口 ENTRY_RAMP 在南墙外，得有落脚地面 ----
+	LB._slab(parent, M_CONC, 16.0, 28.0, Z1, Z1 + 6.0, 0.0, "concrete")
+	# ---- 地块边界围墙（2026-10-13）：最外圈地坪 x[-42,42] z[-38,38]，沿边一圈闭合，
+	#      堵住"走出地坪掉出世界"（体检 edges=64 的主来源）。
+	var bm := Effects.mat(M_CONC)
+	LB._box_body(parent, bm, Vector3(84.3, 2.3, 0.5), Vector3(0, 1.15, -37.75))
+	LB._box_body(parent, bm, Vector3(84.3, 2.3, 0.5), Vector3(0, 1.15, 37.75))
+	LB._box_body(parent, bm, Vector3(0.5, 2.3, 76.0), Vector3(-41.75, 1.15, 0))
+	LB._box_body(parent, bm, Vector3(0.5, 2.3, 76.0), Vector3(41.75, 1.15, 0))
 
-	# 2F 楼板（y=4.2）：与 1F 同样 4 块挖空中庭
-	LB._slab(parent, M_FLOOR, -26.0, -6.0, -22.0, 22.0, 4.2, "tile")
-	LB._slab(parent, M_FLOOR, 6.0, 26.0, -22.0, 22.0, 4.2, "tile")
-	LB._slab(parent, M_FLOOR, -6.0, 6.0, 8.0, 22.0, 4.2, "tile")
-	LB._slab(parent, M_FLOOR, -6.0, 6.0, -22.0, -8.0, 4.2, "tile")
-	# 2F 中庭上方不铺
+	# ---- 1F / 2F / 3F：四块绕中庭；南带在坡道口（x[18,26] z[22.9,24]）不铺，
+	#      让坡道从街道穿进 1F 板面（见 _stairs 的坡道段）----
+	for y in [Y_1F, Y_2F, Y_3F]:
+		# 北带：2F 挖主楼梯 A/B 的井洞。**洞必须盖到净空线以外**：navmesh 要 1.75m
+		# 净空，斜板上半截被 2F 楼板压着（板底 4.0 减梯面 ≥1.75 才有网，算出来 z ≤ -12.4），
+		# 洞只开到 -11.2 时梯子中段以上烤不出导航 —— 别墅梯井洞大所以通，这儿吃过亏。
+		var n_holes: Array = []
+		if absf(y - Y_2F) < 0.01:
+			n_holes = [[-12.5, -10.5, -14.4, -9.9], [10.5, 12.5, -14.4, -9.9]]
+		_slab_cut(parent, M_FLOOR, y, X0, X1, Z0, AZ0, n_holes)
+		# 南带：消防梯井洞（同样盖过净空线：x 超过 ±14.45 以外没网，洞开到 ±14.8）。
+		# 1F 另有坡道明槽 x[18,26] z[16,24]（2F/3F 楼板在此完好，坡道从槽里走下 B1）。
+		# 洞沿（x=∓11.1）要放在梯面高过楼板的地方：梯面在洞沿必须比上层楼板高 ≤0.5m
+		# 的爬升差 —— 洞沿在 11.4 时梯面 7.86、楼板 8.4，落差 0.54m 超过 agent_max_climb，
+		# 导航在洞口断（3F 上不去的根因）；挪到 11.1 梯面 8.48，反超楼板 0.08m，阶差可过。
+		var s_holes: Array = [[-14.8, -11.1, 11.8, 13.2], [11.1, 14.8, 11.8, 13.2]]
+		_slab_cut(parent, M_FLOOR, y, X0, 18.0, AZ1, Z1, s_holes)
+		# 南带东段：坡道明槽只存在于 1F（x[18,26]×z[16,24]），2F/3F 此处铺满。
+		# 别用 continue：第一版在 1F 直接跳过后面全部，连西/东带的楼板一起丢了
+		# —— 影城/街机/家具/运动四间房的 z[-9,9] 段脚下没板，z=-6 的门全悬空。
+		if absf(y - Y_1F) < 0.01:
+			LB._slab(parent, M_FLOOR, 18.0, 26.0, AZ1, 16.0, y, "tile")
+		else:
+			LB._slab(parent, M_FLOOR, 18.0, 26.0, AZ1, Z1, y, "tile")
+		LB._slab(parent, M_FLOOR, 26.0, X1, AZ1, Z1, y, "tile")
+		# 西/东带（无楼梯穿过）
+		LB._slab(parent, M_FLOOR, X0, AX0, AZ0, AZ1, y, "tile")
+		LB._slab(parent, M_FLOOR, AX1, X1, AZ0, AZ1, y, "tile")
+	# 1F 坡道槽两沿的护栏（槽北沿 z=16、东沿 x=26；西沿是安保室东墙）
+	LB._box_body(parent, Effects.mat(M_RUST), Vector3(8.0, 1.1, 0.16),
+			Vector3(22.0, Y_1F + 0.55, 16.0))
+	LB._box_body(parent, Effects.mat(M_RUST), Vector3(0.16, 1.1, 8.0),
+			Vector3(26.0, Y_1F + 0.55, 20.0))
 
-	# 屋顶楼板（y=8.0）：全覆盖，含中庭上方（让中庭上方有个顶棚）
-	LB._slab(parent, M_ATRIUM_DARK, -26.0, 26.0, -22.0, 22.0, 8.0, "tile")
-	# 屋顶上方还要留广告塔嵌入的开口 —— 用几个浅薄壁表示塔楼钢架（不挖空，只加视觉）
+	# ---- 屋顶（y=11.6）：全覆盖除中庭；中庭上盖玻璃天花 ----
+	LB._slab(parent, M_ATRIUM_DARK, X0, X1, Z0, AZ0, Y_ROOF, "tile")
+	LB._slab(parent, M_ATRIUM_DARK, X0, X1, AZ1, Z1, Y_ROOF, "tile")
+	LB._slab(parent, M_ATRIUM_DARK, X0, AX0, AZ0, AZ1, Y_ROOF, "tile")
+	LB._slab(parent, M_ATRIUM_DARK, AX1, X1, AZ0, AZ1, Y_ROOF, "tile")
+	_glass_ceiling(parent)
 
-	# 院落地砖（紧贴商场外侧 4 边）
-	LB._slab(parent, M_CONC, -32.0, 32.0, -28.0, -22.0, 0.0, "concrete")     # 南侧
-	LB._slab(parent, M_CONC, -32.0, -26.0, -28.0, 28.0, 0.0, "concrete")     # 西侧
-	LB._slab(parent, M_CONC, 26.0, 32.0, -28.0, 28.0, 0.0, "concrete")      # 东侧
-	LB._slab(parent, M_CONC, -32.0, 32.0, 22.0, 28.0, 0.0, "concrete")      # 北侧
-	# 院外草地
-	LB._slab(parent, M_GRASS, -42.0, 42.0, -42.0, -28.0, 0.0, "grass")
-	LB._slab(parent, M_GRASS, -42.0, -32.0, -28.0, 28.0, 0.0, "grass")
-	LB._slab(parent, M_GRASS, 32.0, 42.0, -28.0, 28.0, 0.0, "grass")
-	LB._slab(parent, M_GRASS, -42.0, 42.0, 28.0, 42.0, 0.0, "grass")
+	# ---- 院落地砖 + 草地（图外兜底）----
+	LB._slab(parent, M_CONC, X0 - 6.0, X1 + 6.0, Z0 - 6.0, Z0, Y_1F, "concrete")
+	LB._slab(parent, M_CONC, X0 - 6.0, X1 + 6.0, Z1, Z1 + 6.0, Y_1F, "concrete")
+	LB._slab(parent, M_CONC, X0 - 6.0, X0, Z0 - 6.0, Z1 + 6.0, Y_1F, "concrete")
+	LB._slab(parent, M_CONC, X1, X1 + 6.0, Z0 - 6.0, Z1 + 6.0, Y_1F, "concrete")
+	LB._slab(parent, M_GRASS, X0 - 14.0, X1 + 14.0, Z0 - 14.0, Z0 - 6.0, Y_1F, "grass")
+	LB._slab(parent, M_GRASS, X0 - 14.0, X1 + 14.0, Z1 + 6.0, Z1 + 14.0, Y_1F, "grass")
+	LB._slab(parent, M_GRASS, X0 - 14.0, X0 - 6.0, Z0 - 14.0, Z1 + 14.0, Y_1F, "grass")
+	LB._slab(parent, M_GRASS, X1 + 6.0, X1 + 14.0, Z0 - 14.0, Z1 + 14.0, Y_1F, "grass")
 
 
-## 四面外墙 + 屋顶女儿墙 + 中央天井护栏
+## 楼板挖洞：base 矩形减掉若干洞矩形 [x0, x1, z0, z1]（洞之间 x 不重叠）。
+## 按 x 切列、列内按 z 切段 —— 楼梯井穿楼板的位置必须留洞，不然梯顶撞进上层楼板，
+## 导航在板面处整段断（体检「断点 … 被 地面[tile] 切断」说的就是它）。
+static func _slab_cut(parent: Node3D, color: Color, y: float,
+		x0: float, x1: float, z0: float, z1: float, holes: Array) -> void:
+	var xs := [x0, x1]
+	for h in holes:
+		xs.append(float(h[0]))
+		xs.append(float(h[1]))
+	xs.sort()
+	for i in xs.size() - 1:
+		var a := float(xs[i])
+		var b := float(xs[i + 1])
+		if b - a < 0.05:
+			continue
+		var zs := [z0, z1]
+		for h in holes:
+			if float(h[0]) >= a - 0.01 and float(h[1]) <= b + 0.01:
+				zs.append(float(h[2]))
+				zs.append(float(h[3]))
+		zs.sort()
+		for j in zs.size() - 1:
+			var c := float(zs[j])
+			var d := float(zs[j + 1])
+			if d - c < 0.05:
+				continue
+			# 落在洞里的段不能铺（第一版的 bug：把洞本身也当实心段铺了出去，
+			# 楼板洞等于没切 —— 楼梯全断、坡道全断都是它）
+			var in_hole := false
+			for h in holes:
+				if float(h[0]) >= a - 0.01 and float(h[1]) <= b + 0.01:
+					if c >= float(h[2]) - 0.01 and d <= float(h[3]) + 0.01:
+						in_hole = true
+			if in_hole:
+				continue
+			LB._slab(parent, color, a, b, c, d, y, "tile")
+
+
+## 3F 中庭上方的玻璃天花：一整块带碰撞的玻璃体（meta glass_fx 供 weapon.gd 命中时
+## 调 shatter；shatter 关掉碰撞层 = 洞口打开）+ 视觉面板。
+static func _glass_ceiling(parent: Node3D) -> void:
+	var g := Node3D.new()
+	g.name = "GlassCeiling"
+	parent.add_child(g)
+	var cx := (AX0 + AX1) * 0.5
+	var cz := (AZ0 + AZ1) * 0.5
+	var w := AX1 - AX0
+	var d := AZ1 - AZ0
+	var body := StaticBody3D.new()
+	body.name = "GlassPaneBody"
+	body.collision_layer = 1
+	var cs := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(w, 0.08, d)
+	cs.shape = box
+	body.add_child(cs)
+	body.position = Vector3(cx, Y_ROOF, cz)
+	g.add_child(body)
+	for i in 2:
+		var pane_root: Node3D = GlassPane.glass_pane({"w": w * 0.5, "h": d * 0.5, "seed": 411 + i})
+		pane_root.position = Vector3(cx + (-w * 0.25 + w * 0.5 * i), Y_ROOF - 0.06, cz)
+		pane_root.rotation.y = PI * 0.5
+		g.add_child(pane_root)
+	var fx := GlassFx.new()
+	fx.name = "GlassFx"
+	fx.pane_body = body
+	fx.width = w
+	fx.height = d
+	fx.break_gain = 1.6
+	g.add_child(fx)
+
+
+# ------------------------------------------------------------
+#  外墙：B1 底 (-3.4) 到屋顶 (11.6)，三道门洞
+# ------------------------------------------------------------
 static func _shell(parent: Node3D) -> void:
-	# 北外墙（z=-22）：1F 实墙 + 2F 实墙 + 屋顶女儿墙 —— 留临街正门双开门门洞
-	# （x ∈ [-3.5, 3.5], y ∈ [0, 2.08]，覆盖两扇门的位置 + 安全余量）
-	LB.wall(parent, M_INT, Vector3(-26, 0, -22), Vector3(26, 0, -22), 0.0, 10.5, 0.4, [
-		{"center": Vector3(0.0, 0.0, -22.0), "width": 7.0, "y0": 0.0, "y1": 2.08},
+	# 北墙：临街正门 7m 双开门洞
+	LB.wall(parent, M_INT, Vector3(X0, 0, Z0), Vector3(X1, 0, Z0), -3.4, Y_ROOF, T_OUT, [
+		{"center": Vector3(0.0, 0, Z0), "width": 7.0, "y0": 0.0, "y1": 2.1},
 	])
-	# 南外墙（z=22）：同上
-	LB.wall(parent, M_INT, Vector3(-26, 0, 22), Vector3(26, 0, 22), 0.0, 10.5, 0.4)
-	# 西外墙（x=-26）
-	LB.wall(parent, M_INT, Vector3(-26, 0, -22), Vector3(-26, 0, 22), 0.0, 10.5, 0.4)
-	# 东外墙（x=26）
-	LB.wall(parent, M_INT, Vector3(26, 0, -22), Vector3(26, 0, 22), 0.0, 10.5, 0.4)
-
-	# 中央天井护栏（2F 楼板上方 1.1m 高）：围住 x[-6,6] / z[-8,8] 一圈
-	# —— 2026-10-10 体检：原来这四根是 `_box_visual_no_collide`，而且 y 算成了
-	#   8.0+1.1*0.5+0.2＝8.75，落在**屋面板**上（2F 回廊顶面才是 4.2）。
-	#   也就是说 2F 回廊沿中庭那一圈是**完全敞开**的：往中庭走一步就掉下去，
-	#   而 1F 当时也没板，于是「中间完全是空的，掉下去直接掉出地图外」。
-	#   现在改成带碰撞的真护栏（1.1m 高、16cm 厚，挂在 NavRegion 下 → 导航会自动离边退开
-	#   agent_radius 0.375，AI 也不会再往井口站），北边给两条扶梯落客桥留出 x[3.4,4.6]
-	#   与 x[-4.6,-3.4] 两个缺口。屋顶那四根纯视觉的保留当女儿墙装饰。
-	var atrium_mat := Effects.mat(M_RUST)
-	var RY := 4.2 + 0.55                       # 护栏中心标高（底 4.2、顶 5.3）
-	LB._box_body(parent, atrium_mat, Vector3(12.0, 1.1, 0.16), Vector3(0.0, RY, -8.0))
-	LB._box_body(parent, atrium_mat, Vector3(1.4, 1.1, 0.16), Vector3(-5.3, RY, 8.0))
-	LB._box_body(parent, atrium_mat, Vector3(6.8, 1.1, 0.16), Vector3(0.0, RY, 8.0))
-	LB._box_body(parent, atrium_mat, Vector3(1.4, 1.1, 0.16), Vector3(5.3, RY, 8.0))
-	LB._box_body(parent, atrium_mat, Vector3(0.16, 1.1, 16.0), Vector3(-6.0, RY, 0.0))
-	LB._box_body(parent, atrium_mat, Vector3(0.16, 1.1, 16.0), Vector3(6.0, RY, 0.0))
-	# 两条落客桥两侧的栏杆（沿 z[3.0,8.0]，把扶梯顶端平台那段也一并围住）
-	for bx in [3.4, 4.6, -3.4, -4.6]:
-		LB._box_body(parent, atrium_mat, Vector3(0.16, 1.1, 5.0), Vector3(float(bx), RY, 5.5))
-
-
-static func _box_visual_no_collide(parent: Node3D, mat: Material, size: Vector3, world_pos: Vector3) -> void:
-	# 不参与 navmesh 的视觉盒（用于护栏、广告招牌、招牌字等薄壳）
-	var mi := MeshInstance3D.new()
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	mi.mesh = mesh
-	mi.material_override = mat
-	parent.add_child(mi)
-	mi.position = world_pos
-
+	# 南墙：月台出货门（宽 8m）+ 坡道穿墙洞（宽 8m，从板面往下）
+	LB.wall(parent, M_INT, Vector3(X0, 0, Z1), Vector3(X1, 0, Z1), -3.4, Y_ROOF, T_OUT, [
+		{"center": Vector3(-15.0, 0, Z1), "width": 8.0, "y0": 0.0, "y1": 2.6},
+		{"center": Vector3(22.0, 0, Z1), "width": 8.0, "y0": -0.6, "y1": 2.6},
+	])
+	# 西 / 东墙：实心
+	LB.wall(parent, M_INT, Vector3(X0, 0, Z0), Vector3(X0, 0, Z1), -3.4, Y_ROOF, T_OUT)
+	LB.wall(parent, M_INT, Vector3(X1, 0, Z0), Vector3(X1, 0, Z1), -3.4, Y_ROOF, T_OUT)
 
 # ------------------------------------------------------------
-#  Step 3 — 商铺隔墙 + 门
+#  各层房间隔墙（内墙 0.25；门洞与 _doors 的门一一对应）
 # ------------------------------------------------------------
-## 1F 商铺单元划分：
-##   A 食杂超市：x[-26, -10] / z[-22, -8]  (西 1F 北)
-##   B 美妆：x[-26, -10] / z[-8, 4]        (西 1F 中)
-##   C 餐饮：x[-26, -10] / z[4, 14]        (西 1F 南-中)
-##   D 服务总台：x[-26, -10] / z[14, 22]   (西 1F 南尽头)
-##   E 街机厅 (1F 西侧过渡) 与影院同在 2F —— 1F 不再放
-##   F 仓库 / 货梯：x[-26, -16] / z[-22, -16] 后仓
-##   G 装卸月台：x[-10, 10] / z[-22, -8]   (南 1F 西段 —— 卡车所在)
-##   H 街机/影院 (2F)：x[-26, -16] / z[-22, 0] 在 2F
-##
-## 1F 共 6 个商铺单元（A/B/C/D/G + 后仓 F），每单元一扇门。
-## 2F 回廊 8 间商铺，每间一扇门。
-## 装卸卷帘门 1 扇；屋顶机房门 1 扇；屋顶楼梯门 1 扇。
-## 影城 2 个放映厅门（locked）= 2。
-## 后仓主货梯门 1（locked）。
-## 总计 ≈ 6 (1F) + 8 (2F) + 1 (卷帘) + 1 (屋顶机房) + 1 (屋顶楼梯) + 2 (影城) + 1 (后仓) = 20。
-## 补 1F 街机厅门 + 中庭安全门 = 22。
-
-## 记录所有门的位置供 verify 校验（按 _doors 顺序 append）
-static var _door_list: Array = []
-
-
 static func _walls(parent: Node3D) -> void:
-	# 1F 商铺隔墙（厚度 0.25m）
-	# A/B 分隔：x=-10, z[-8, -8]：一堵
-	LB.wall(parent, M_INT, Vector3(-10, 0, -8), Vector3(-10, 0, -22), 0.0, 4.2, 0.25)
-	# A 西外墙分隔 y=4.2 不动
-	# B/C 分隔：x=-10, z[4, -8]
-	LB.wall(parent, M_INT, Vector3(-10, 0, -8), Vector3(-10, 0, 4), 0.0, 4.2, 0.25)
-	# C/D 分隔：x=-10, z[4, 14]
-	LB.wall(parent, M_INT, Vector3(-10, 0, 4), Vector3(-10, 0, 14), 0.0, 4.2, 0.25)
-	# D 南端墙：x=-10, z[14, 22]
-	LB.wall(parent, M_INT, Vector3(-10, 0, 14), Vector3(-10, 0, 22), 0.0, 4.2, 0.25)
-	# A 北墙：z=-22 已经有外墙
-
-	# 后仓 F：x[-26, -16] / z[-22, -16]（与 A 共用 x=-26 西外墙）
-	LB.wall(parent, M_INT, Vector3(-26, 0, -16), Vector3(-16, 0, -16), 0.0, 4.2, 0.25)
-	LB.wall(parent, M_INT, Vector3(-16, 0, -16), Vector3(-16, 0, -22), 0.0, 4.2, 0.25)
-
-	# 装卸月台 G：x[-10, 10] / z[-22, -8]（南 1F 西段）
-	LB.wall(parent, M_INT, Vector3(-10, 0, -8), Vector3(10, 0, -8), 0.0, 4.2, 0.25, [
-		{"center": Vector3(2.0, 0, -8), "width": 4.0, "y0": 0.0, "y1": 2.4},   # 装卸卷帘门洞
-	])
-	LB.wall(parent, M_INT, Vector3(10, 0, -8), Vector3(10, 0, -22), 0.0, 4.2, 0.25)
-	# G 东端墙：x=10, z[-22, -8]
-	LB.wall(parent, M_INT, Vector3(-10, 0, -22), Vector3(10, 0, -22), 0.0, 4.2, 0.25, [
-		# 临街正门入口（plan §2.2.1）—— 大洞，玩家从这进
-		{"center": Vector3(0, 0, -22), "width": 6.0, "y0": 0.0, "y1": 2.6},
+	# ===== B1（y[-3.4, 0]）=====
+	# 南带四间房 z[-24,-19]：配电间 / 泵房 / 管理室 / 储物间（门开在北墙 z=-19）
+	for dx in [-18.0, -12.0, -4.0, 4.0, 12.0]:
+		LB.wall(parent, M_INT, Vector3(dx, 0, -24.0), Vector3(dx, 0, -19.0), -3.4, 0.0, T_IN)
+	LB.wall(parent, M_INT, Vector3(-26.0, 0, -19.0), Vector3(12.0, 0, -19.0), -3.4, 0.0, T_IN, [
+		{"center": Vector3(-22.0, 0, -19.0), "width": 1.2, "y0": -3.2, "y1": -1.1},
+		{"center": Vector3(-15.0, 0, -19.0), "width": 1.2, "y0": -3.2, "y1": -1.1},
+		{"center": Vector3(-8.0, 0, -19.0), "width": 1.2, "y0": -3.2, "y1": -1.1},
+		{"center": Vector3(8.0, 0, -19.0), "width": 1.2, "y0": -3.2, "y1": -1.1},
 	])
 
-	# 1F 中庭区 (x[-6, 6] / z[-8, 8] 周边)
-	# 北/南/西/东 中庭边缘已经在楼板里分开了 —— 没有物理墙，只有护栏
-
-	# 2F 回廊商铺（共 8 间，沿外墙内侧布置）
-	# 西 2F：x=-25, z[-22, 22]，3 个单元（B' = 化妆品 / C' = 服装 / D' = 运动专卖）
-	for div_z in [-8.0, 4.0, 14.0]:
-		LB.wall(parent, M_INT, Vector3(-25, 4.2, div_z - 6), Vector3(-25, 4.2, div_z), 4.2, 8.0, 0.25)
-	# 东 2F：x=25, z[-22, 22]，3 个单元（E' = 街机厅 / F' = 餐饮 / G' = 影城走廊）
-	for div_z in [-8.0, 4.0, 14.0]:
-		LB.wall(parent, M_INT, Vector3(25, 4.2, div_z - 6), Vector3(25, 4.2, div_z), 4.2, 8.0, 0.25)
-	# 北 2F：z=-21, x[-25, 25]，1 个单元（书店 / 美妆）
-	LB.wall(parent, M_INT, Vector3(-14, 4.2, -21), Vector3(14, 4.2, -21), 4.2, 8.0, 0.25)
-	# 南 2F：z=21, x[-25, 25]，1 个单元
-	LB.wall(parent, M_INT, Vector3(-14, 4.2, 21), Vector3(14, 4.2, 21), 4.2, 8.0, 0.25)
-
-	# 影城 D 区（2F 末位，x[-26, -16] / z[4, 14]）：包一圈 + 2 个放映厅门
-	LB.wall(parent, M_INT, Vector3(-25, 4.2, 4), Vector3(-16, 4.2, 4), 4.2, 8.0, 0.25, [
-		{"center": Vector3(-20.5, 4.2, 4), "width": 1.4, "y0": 4.2, "y1": 6.4},  # 放映厅 1
+	# ===== 1F（y[0, 4.2]）=====
+	# 北带 z[-24,-16]：超市 / 珠宝店 / 药店 / 员工区（门开在南墙 z=-16）
+	for dx in [-8.0, 4.0, 16.0]:
+		LB.wall(parent, M_INT, Vector3(dx, 0, -24.0), Vector3(dx, 0, -16.0), 0.0, Y_2F, T_IN)
+	_wall_with_cores(parent, -16.0, 0.0, Y_2F, [
+		{"center": Vector3(-17.0, 0, -16.0), "width": 1.2, "y0": 0.0, "y1": 2.1},
+		{"center": Vector3(-2.0, 0, -16.0), "width": 1.2, "y0": 0.0, "y1": 2.1},
+		{"center": Vector3(10.0, 0, -16.0), "width": 1.2, "y0": 0.0, "y1": 2.1},
+		{"center": Vector3(21.0, 0, -16.0), "width": 1.2, "y0": 0.0, "y1": 2.1},
 	])
-	LB.wall(parent, M_INT, Vector3(-25, 4.2, 14), Vector3(-16, 4.2, 14), 4.2, 8.0, 0.25, [
-		{"center": Vector3(-20.5, 4.2, 14), "width": 1.4, "y0": 4.2, "y1": 6.4},  # 放映厅 2
+	# 西带 x[-26,-14]：影城大厅 z[-15,3] / 街机厅 z[3,15]（门开在东墙 x=-14）
+	LB.wall(parent, M_INT, Vector3(-26.0, 0, 3.0), Vector3(-14.0, 0, 3.0), 0.0, Y_2F, T_IN)
+	# 同东带：给消防梯①的井道开洞（见东带注释）
+	LB.wall(parent, M_INT, Vector3(-14.0, 0, -15.0), Vector3(-14.0, 0, 15.0), 0.0, Y_2F, T_IN, [
+		{"center": Vector3(-14.0, 0, -6.0), "width": 1.2, "y0": 0.0, "y1": 2.1},
+		{"center": Vector3(-14.0, 0, 9.0), "width": 1.2, "y0": 0.0, "y1": 2.1},
+		{"center": Vector3(-14.0, 0, 12.5), "width": 3.0, "y0": 0.0, "y1": Y_2F},
 	])
-	LB.wall(parent, M_INT, Vector3(-16, 4.2, 4), Vector3(-16, 4.2, 14), 4.2, 8.0, 0.25)
+	# 东带 x[14,26]：家具城 z[-15,3] / 运动城 z[3,15]（门开在西墙 x=14）
+	LB.wall(parent, M_INT, Vector3(14.0, 0, 3.0), Vector3(26.0, 0, 3.0), 0.0, Y_2F, T_IN)
+	# x=14 这道墙从消防梯井（z[11.8,13.2] 的梯段在 x 17.5→11.2 斜穿 x=14）中间穿过，
+	# 不开洞的话三条梯段全在 x=14 被墙切断 —— 消防梯整井不通的根因（东西两道都是）。
+	LB.wall(parent, M_INT, Vector3(14.0, 0, -15.0), Vector3(14.0, 0, 15.0), 0.0, Y_2F, T_IN, [
+		{"center": Vector3(14.0, 0, -6.0), "width": 1.2, "y0": 0.0, "y1": 2.1},
+		{"center": Vector3(14.0, 0, 9.0), "width": 1.2, "y0": 0.0, "y1": 2.1},
+		{"center": Vector3(14.0, 0, 12.5), "width": 3.0, "y0": 0.0, "y1": Y_2F},
+	])
+	# 南带 z[16,24]：后仓月台 / 餐饮 / 安保室 / 坡道厅（门开在北墙 z=16）
+	for dx in [-4.0, 12.0, 18.0]:
+		LB.wall(parent, M_INT, Vector3(dx, 0, 16.0), Vector3(dx, 0, 24.0), 0.0, Y_2F, T_IN)
+	# 南带北墙只到 x=18：x[18,26] 是坡道明槽（1F），不砌墙
+	var s_spans := [[X0, -14.0], [-9.0, 9.0], [14.0, 18.0]]
+	for sp in s_spans:
+		var hs: Array = []
+		for cxw in [-15.0, 4.0, 15.0]:
+			if cxw >= float(sp[0]) - 0.01 and cxw <= float(sp[1]) + 0.01:
+				var ww := 1.6 if absf(cxw + 15.0) < 0.01 else 1.2
+				hs.append({"center": Vector3(cxw, 0, 16.0), "width": ww,
+						"y0": 0.0, "y1": 2.4 if absf(cxw + 15.0) < 0.01 else 2.1})
+		LB.wall(parent, M_INT, Vector3(float(sp[0]), 0, 16.0), Vector3(float(sp[1]), 0, 16.0),
+				0.0, Y_2F, T_IN, hs)
 
-	# 屋顶：广告塔开口（中央 4×4m 露出钢架）
-	# —— 视觉：在屋顶 y=8.0 中部加一个 thin_wall 标记为"广告塔开洞"的薄板
-	# 暂时不开洞（避免影响 navmesh 完整性），改为屋顶全实 + 单独加广告塔视觉
+	# ===== 2F（y[4.2, 8.4]）=====
+	# 后走廊沿外墙 2.4m；房间前门朝中庭环廊、后门朝后走廊（双环）
+	# 北带：后墙 z=-21.6（后门）+ 隔墙 + 前墙 z=-16（前门）
+	LB.wall(parent, M_INT, Vector3(-26.0, 0, -21.6), Vector3(26.0, 0, -21.6), Y_2F, Y_3F, T_IN, [
+		{"center": Vector3(-17.0, 0, -21.6), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(-2.0, 0, -21.6), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(10.0, 0, -21.6), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(21.0, 0, -21.6), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+	])
+	for dx in [-8.0, 4.0, 16.0]:
+		LB.wall(parent, M_INT, Vector3(dx, 0, -21.6), Vector3(dx, 0, -16.0), Y_2F, Y_3F, T_IN)
+	_wall_with_cores(parent, -16.0, Y_2F, Y_3F, [
+		{"center": Vector3(-17.0, 0, -16.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(-2.0, 0, -16.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(10.0, 0, -16.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(21.0, 0, -16.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+	])
+	# 西带：后墙 x=-25.6 + 隔墙 z=3 + 前墙 x=-14
+	LB.wall(parent, M_INT, Vector3(-25.6, 0, -15.0), Vector3(-25.6, 0, 15.0), Y_2F, Y_3F, T_IN, [
+		{"center": Vector3(-25.6, 0, -6.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(-25.6, 0, 9.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+	])
+	LB.wall(parent, M_INT, Vector3(-25.6, 0, 3.0), Vector3(-14.0, 0, 3.0), Y_2F, Y_3F, T_IN)
+	# 前墙给消防梯①井道开全高洞（见 1F 东带注释）
+	LB.wall(parent, M_INT, Vector3(-14.0, 0, -15.0), Vector3(-14.0, 0, 15.0), Y_2F, Y_3F, T_IN, [
+		{"center": Vector3(-14.0, 0, -6.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(-14.0, 0, 9.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(-14.0, 0, 12.5), "width": 3.0, "y0": Y_2F, "y1": Y_3F},
+	])
+	# 东带：后墙 x=25.6 + 隔墙 z=3 + 前墙 x=14（前墙给消防梯②井道开全高洞，见 1F 东带注释）
+	LB.wall(parent, M_INT, Vector3(25.6, 0, -15.0), Vector3(25.6, 0, 15.0), Y_2F, Y_3F, T_IN, [
+		{"center": Vector3(25.6, 0, -6.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(25.6, 0, 9.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+	])
+	LB.wall(parent, M_INT, Vector3(14.0, 0, 3.0), Vector3(25.6, 0, 3.0), Y_2F, Y_3F, T_IN)
+	LB.wall(parent, M_INT, Vector3(14.0, 0, -15.0), Vector3(14.0, 0, 15.0), Y_2F, Y_3F, T_IN, [
+		{"center": Vector3(14.0, 0, -6.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(14.0, 0, 9.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(14.0, 0, 12.5), "width": 3.0, "y0": Y_2F, "y1": Y_3F},
+	])
+	# 南带：后墙 z=21.6 + 隔墙 + 前墙 z=16
+	LB.wall(parent, M_INT, Vector3(-26.0, 0, 21.6), Vector3(26.0, 0, 21.6), Y_2F, Y_3F, T_IN, [
+		{"center": Vector3(-17.0, 0, 21.6), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(-2.0, 0, 21.6), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(10.0, 0, 21.6), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(21.0, 0, 21.6), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+	])
+	for dx in [-8.0, 4.0, 16.0]:
+		LB.wall(parent, M_INT, Vector3(dx, 0, 16.0), Vector3(dx, 0, 21.6), Y_2F, Y_3F, T_IN)
+	_wall_with_cores(parent, 16.0, Y_2F, Y_3F, [
+		{"center": Vector3(-17.0, 0, 16.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(-2.0, 0, 16.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(10.0, 0, 16.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+		{"center": Vector3(21.0, 0, 16.0), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+	])
+	# 经理室（北后走廊里 x[-6,6] z[-24,-21.6]，门开在东墙 x=6）
+	LB.wall(parent, M_INT, Vector3(6.0, 0, -24.0), Vector3(6.0, 0, -21.6), Y_2F, Y_3F, T_IN, [
+		{"center": Vector3(6.0, 0, -22.8), "width": 1.2, "y0": Y_2F, "y1": Y_2F + 2.1},
+	])
 
+	# ===== 3F（y[8.4, 11.6]）=====
+	# 北带 z[-24,-12]：会议室 / 财务室 / 主办公室 / 茶水间（门开在南墙 z=-12）
+	for dx in [-8.0, 4.0, 16.0]:
+		LB.wall(parent, M_INT, Vector3(dx, 0, -24.0), Vector3(dx, 0, -12.0), Y_3F, Y_ROOF, T_IN)
+	_wall_with_cores(parent, -12.0, Y_3F, Y_ROOF, [
+		{"center": Vector3(-17.0, 0, -12.0), "width": 1.4, "y0": Y_3F, "y1": Y_3F + 2.1},
+		{"center": Vector3(-2.0, 0, -12.0), "width": 1.2, "y0": Y_3F, "y1": Y_3F + 2.1},
+		{"center": Vector3(10.0, 0, -12.0), "width": 1.2, "y0": Y_3F, "y1": Y_3F + 2.1},
+		{"center": Vector3(21.0, 0, -12.0), "width": 1.2, "y0": Y_3F, "y1": Y_3F + 2.1},
+	])
+	# 西带 x[-26,-14] z[-12,9]：仓储区（门开在东墙 x=-14）
+	LB.wall(parent, M_INT, Vector3(-26.0, 0, 9.0), Vector3(-14.0, 0, 9.0), Y_3F, Y_ROOF, T_IN)
+	LB.wall(parent, M_INT, Vector3(-14.0, 0, -12.0), Vector3(-14.0, 0, 9.0), Y_3F, Y_ROOF, T_IN, [
+		{"center": Vector3(-14.0, 0, -2.0), "width": 1.4, "y0": Y_3F, "y1": Y_3F + 2.1},
+	])
+	# 东带 x[14,26]：机房 z[-12,4] / 安保室 z[4,12]（门开在西墙 x=14）。
+	# 墙尾从 z=12 收到 11.6：梯井口在 z[11.8,13.2]，原来探进井口 0.2m 压着落梯平台。
+	LB.wall(parent, M_INT, Vector3(14.0, 0, 4.0), Vector3(26.0, 0, 4.0), Y_3F, Y_ROOF, T_IN)
+	LB.wall(parent, M_INT, Vector3(14.0, 0, -12.0), Vector3(14.0, 0, 11.6), Y_3F, Y_ROOF, T_IN, [
+		{"center": Vector3(14.0, 0, -4.0), "width": 1.2, "y0": Y_3F, "y1": Y_3F + 2.1},
+		{"center": Vector3(14.0, 0, 8.0), "width": 1.2, "y0": Y_3F, "y1": Y_3F + 2.1},
+	])
+	# 南带 z[12,24]：员工休息室 / 档案室 / 设备间（门开在北墙 z=12）
+	for dx in [-4.0, 12.0]:
+		LB.wall(parent, M_INT, Vector3(dx, 0, 12.0), Vector3(dx, 0, 24.0), Y_3F, Y_ROOF, T_IN)
+	_wall_with_cores(parent, 12.0, Y_3F, Y_ROOF, [
+		{"center": Vector3(-15.0, 0, 12.0), "width": 1.2, "y0": Y_3F, "y1": Y_3F + 2.1},
+		{"center": Vector3(4.0, 0, 12.0), "width": 1.2, "y0": Y_3F, "y1": Y_3F + 2.1},
+		{"center": Vector3(19.0, 0, 12.0), "width": 1.2, "y0": Y_3F, "y1": Y_3F + 2.1},
+	])
+
+
+## 沿 X 的环廊墙：按四个核心筒（楼梯井）切成三段，核心筒处不砌墙（只留护栏）。
+static func _wall_with_cores(parent: Node3D, z: float, y0: float, y1: float,
+		holes: Array) -> void:
+	var spans := [[X0, CORE_NW[0]], [CORE_NW[2], CORE_NE[0]], [CORE_NE[2], X1]]
+	for sp in spans:
+		var hs: Array = []
+		for h in holes:
+			var c: Vector3 = h["center"]
+			if c.x >= float(sp[0]) - 0.01 and c.x <= float(sp[1]) + 0.01:
+				hs.append(h)
+		LB.wall(parent, M_INT, Vector3(float(sp[0]), 0, z), Vector3(float(sp[1]), 0, z),
+				y0, y1, T_IN, hs)
+
+
+# ------------------------------------------------------------
+#  护栏：中庭各层沿边 + B1 采光井
+# ------------------------------------------------------------
+static func _railings(parent: Node3D) -> void:
+	var rm := Effects.mat(M_RUST)
+	var RY := 1.1
+	# 楼梯在环廊（x=±11.5）不在中庭沿，所以护栏就是中庭矩形一整圈，没有缺口
+	for y in [Y_1F, Y_2F, Y_3F]:
+		var base: float = float(y) + 0.55
+		LB._box_body(parent, rm, Vector3(14.0, RY, 0.16), Vector3(0.0, base, AZ0))
+		LB._box_body(parent, rm, Vector3(14.0, RY, 0.16), Vector3(0.0, base, AZ1))
+		LB._box_body(parent, rm, Vector3(0.16, RY, 18.0), Vector3(AX0, base, 0.0))
+		LB._box_body(parent, rm, Vector3(0.16, RY, 18.0), Vector3(AX1, base, 0.0))
+	# B1 采光井护栏
+	var b := Y_B1 + 0.55
+	LB._box_body(parent, rm, Vector3(14.0, RY, 0.16), Vector3(0.0, b, AZ0))
+	LB._box_body(parent, rm, Vector3(14.0, RY, 0.16), Vector3(0.0, b, AZ1))
+	LB._box_body(parent, rm, Vector3(0.16, RY, 18.0), Vector3(AX0, b, 0.0))
+	LB._box_body(parent, rm, Vector3(0.16, RY, 18.0), Vector3(AX1, b, 0.0))
+
+
+# ------------------------------------------------------------
+#  楼梯与坡道（全部用踏步盒，nav 按 0.2m 步高烘焙）
+# ------------------------------------------------------------
+static func _stairs(parent: Node3D) -> void:
+	var sm := Effects.mat(M_STAIR)
+	var rm := Effects.mat(M_RUST)
+	# ---- 主楼梯 A/B（1F→2F，北环廊沿 Z 跑，x=±11.5，z -15.5→-9.7）----
+	# 顶端必须伸到 2F 楼板沿（洞内沿 z=-9.9）**之外**：差一点就是洞里的空隙，
+	# navmesh 跨不过去（体检「末点差 4m」就是这么来的）。
+	for sx in [-11.5, 11.5]:
+		_stair_run(parent, sm, sx, -15.5, Y_1F, -9.7, Y_2F, 1.4)
+	# ---- 消防梯①/②（B1→3F，南环廊**沿 X 跑**：环廊深只有 7m，沿 Z 跑坡度顶 45° 上限；
+	# 沿 X 有整条环廊的长度，36° 舒服。顶落在 x=∓11.8，对应南带楼板洞）----
+	# 梯顶要伸到楼板沿（洞内沿 x=∓11.4）**之外**：差一点就是洞里那 0.4m 空隙，
+	# navmesh 跨不过去（主楼梯那边同样吃过一次，见 _stair_run 注释）
+	for sxx in [-17.5, 17.5]:
+		var top_x := -11.2 if sxx < 0.0 else 11.2
+		_stair_run_x(parent, sm, sxx, Y_B1, top_x, Y_1F, 12.5, 1.4)   # B1→1F
+		_stair_run_x(parent, sm, sxx, Y_1F, top_x, Y_2F, 12.5, 1.4)   # 1F→2F
+		_stair_run_x(parent, sm, sxx, Y_2F, top_x, Y_3F, 12.5, 1.4)   # 2F→3F
+	# 电梯井（SE，视觉）：四柱 + 轿厢（不走 nav；避开梯段 z=12.5）
+	var em := Effects.mat(Color(0.5, 0.5, 0.55))
+	for ex in [13.5, 15.5]:
+		for ez in [13.9, 15.5]:
+			LB._box_body(parent, em, Vector3(0.2, 3.2, 0.2), Vector3(ex, -1.6, ez))
+	LB._box_body(parent, em, Vector3(1.8, 2.2, 1.4), Vector3(14.5, -1.5, 14.7))
+	# ---- 车辆坡道（街面→B1）：走 1F 楼板上的明槽 x[18,26] z[16,24]，
+	#      从 (z=24, y=0) 下到 (z=16, y=-3.2)，21.8°，人可走。
+	#      明槽上方无楼板（2F/3F 板在 y=4.0/8.2，净空 ≥4m），导航整段烤得出来。
+	_stair_run(parent, Effects.mat(M_CONC), 22.0, 24.0, Y_1F, 16.0, Y_B1, 7.0)
+
+
+## 一段直跑梯/坡：从 (x, z0, y0) 到 (x, z1, y1)，宽 w。两个方向都支持
+## （z1 < z0 往北，z1 > z0 往南）—— 主楼梯 A/B 就是从北环廊南端爬上的。
+## **必须是整块斜板（旋转盒）**：逐级踏步盒烘焙出来互不相连（旧商场扶梯"两端没接上"
+## 的真相就是这个 —— 别墅能用的主楼梯/地下室楼梯全是斜板，踏步只是视觉）。
+## 端头齐平用别墅同一把尺子：lip = 半长×sin(angle) + 半厚×cos(angle)，中心压回去。
+## 旋转符号：往北上升 = +angle，往南上升 = -angle（与别墅主楼梯/地下室楼梯对齐）。
+static func _stair_run(parent: Node3D, mat: Material, x: float, z0: float, y0: float,
+		z1: float, y1: float, w: float) -> void:
+	var rise := y1 - y0
+	var run := absf(z1 - z0)
+	var north := z1 < z0
+	var angle := atan2(absf(rise), run)
+	var slope_len := sqrt(run * run + rise * rise)
+	var t := 0.24
+	var lip := (slope_len + 0.3) * 0.5 * sin(angle) + t * 0.5 * cos(angle)
+	var mid_z := (z0 + z1) * 0.5
+	var cy := (y1 - lip) if rise > 0.0 else (y0 - lip)
+	var ramp := LB._box_body(parent, mat, Vector3(w, t, slope_len + 0.3),
+			Vector3(x, cy, mid_z), 0.0, "wood")
+	ramp.rotation.x = angle if ((rise > 0.0) == north) else -angle
+	# 视觉踏步（不长碰撞）
+	var steps := 12
+	for i in steps:
+		var tt := (float(i) + 0.5) / float(steps)
+		LB._box_visual(parent, mat, Vector3(w, 0.05, run / float(steps) * 0.9),
+				Vector3(x, lerpf(y0, y1, tt) + 0.13, lerpf(z0, z1, tt)))
+	# 两侧栏杆（帖着坡面高度走，不占步行宽度）
+	var rail_h := 0.95
+	LB._box_visual(parent, Effects.mat(M_RUST), Vector3(0.06, rail_h, run),
+			Vector3(x - w * 0.5 + 0.03, (y0 + y1) * 0.5 + rail_h * 0.5, mid_z))
+	LB._box_visual(parent, Effects.mat(M_RUST), Vector3(0.06, rail_h, run),
+			Vector3(x + w * 0.5 - 0.03, (y0 + y1) * 0.5 + rail_h * 0.5, mid_z))
+
+
+## 沿 X 的直跑梯/坡：从 (x0, y0) 到 (x1, y1)，固定在 z，宽 w。
+## 盒子长边直接做成 X 向（size 前两维对调），倾斜绕 Z 轴：往东上升 = +angle。
+static func _stair_run_x(parent: Node3D, mat: Material, x0: float, y0: float,
+		x1: float, y1: float, z: float, w: float) -> void:
+	var rise := y1 - y0
+	var run := absf(x1 - x0)
+	var east := x1 > x0
+	var angle := atan2(absf(rise), run)
+	var slope_len := sqrt(run * run + rise * rise)
+	var t := 0.24
+	var lip := (slope_len + 0.3) * 0.5 * sin(angle) + t * 0.5 * cos(angle)
+	var mid_x := (x0 + x1) * 0.5
+	var cy := (y1 - lip) if rise > 0.0 else (y0 - lip)
+	var ramp := LB._box_body(parent, mat, Vector3(slope_len + 0.3, t, w),
+			Vector3(mid_x, cy, z), 0.0, "wood")
+	ramp.rotation.z = angle if ((rise > 0.0) == east) else -angle
+	var steps := 12
+	for i in steps:
+		var tt := (float(i) + 0.5) / float(steps)
+		LB._box_visual(parent, mat, Vector3(run / float(steps) * 0.9, 0.05, w),
+				Vector3(lerpf(x0, x1, tt), lerpf(y0, y1, tt) + 0.13, z))
+	var rail_h := 0.95
+	LB._box_visual(parent, Effects.mat(M_RUST), Vector3(run, rail_h, 0.06),
+			Vector3(mid_x, (y0 + y1) * 0.5 + rail_h * 0.5, z - w * 0.5 + 0.03))
+	LB._box_visual(parent, Effects.mat(M_RUST), Vector3(run, rail_h, 0.06),
+			Vector3(mid_x, (y0 + y1) * 0.5 + rail_h * 0.5, z + w * 0.5 - 0.03))
+
+
+# ------------------------------------------------------------
+#  门（与墙洞一一对应；hinge 在洞心 - width/2）
+# ------------------------------------------------------------
+static var _door_list: Array = []
 
 static func _doors(root: Node3D) -> void:
 	_door_list.clear()
-	# 1F 商铺门（6 扇）：A/B/C/D 每扇 + 后仓 F + 装卸月台 G 卷帘
-	# A 食杂超市：朝向中庭（+X 方向），门洞中心 x=-10, y=0
-	_door_list.append(Door.create(root, Vector3(-10.0, 0, -15), 1.0, 0.0, 1.0, false))
-	# B 美妆：朝向中庭
-	_door_list.append(Door.create(root, Vector3(-10.0, 0, -2), 1.0, 0.0, 1.0, false))
-	# C 餐饮：朝向中庭
-	_door_list.append(Door.create(root, Vector3(-10.0, 0, 9), 1.0, 0.0, 1.0, false))
-	# D 服务总台
-	_door_list.append(Door.create(root, Vector3(-10.0, 0, 18), 1.0, 0.0, 1.0, false))
-	# F 后仓主门（locked）
-	_door_list.append(Door.create(root, Vector3(-21.0, 0, -16), 1.0, deg_to_rad(90), 1.0, true))
-	# G 装卸卷帘门（视觉降下用 Door 模拟）
-	_door_list.append(Door.create(root, Vector3(0.0, 0, -8), 4.0, deg_to_rad(90), 1.0, false))
-
-	# 临街正门（南立面 z=-22，宽 6m 洞口里摆 2 扇双开门）
-	_door_list.append(Door.create(root, Vector3(-1.5, 0, -22), 2.5, 0.0, 1.0, false))
-	_door_list.append(Door.create(root, Vector3(1.5, 0, -22), 2.5, 0.0, -1.0, false))
-
-	# 2F 商铺门（8 扇）
-	# 西 2F 3 扇：门洞在隔墙之间，朝向中庭（+X 方向）
-	_door_list.append(Door.create(root, Vector3(-25.0, 4.2, -13), 1.0, deg_to_rad(90), 1.0, false))   # 化妆品
-	_door_list.append(Door.create(root, Vector3(-25.0, 4.2, 0), 1.0, deg_to_rad(90), 1.0, false))     # 服装
-	_door_list.append(Door.create(root, Vector3(-25.0, 4.2, 9), 1.0, deg_to_rad(90), 1.0, false))     # 运动专卖
-	# 东 2F 3 扇：门洞在隔墙之间，朝向中庭（-X 方向）
-	_door_list.append(Door.create(root, Vector3(25.0, 4.2, -13), 1.0, deg_to_rad(-90), 1.0, false))   # 街机厅
-	_door_list.append(Door.create(root, Vector3(25.0, 4.2, 0), 1.0, deg_to_rad(-90), 1.0, false))     # 餐饮
-	_door_list.append(Door.create(root, Vector3(25.0, 4.2, 9), 1.0, deg_to_rad(-90), 1.0, false))     # 影城走廊入口
-	# 北 2F 书店（朝 -Z）
-	_door_list.append(Door.create(root, Vector3(0, 4.2, -21), 1.2, 0.0, 1.0, false))
-	# 南 2F 商铺（朝 +Z）
-	_door_list.append(Door.create(root, Vector3(0, 4.2, 21), 1.2, 0.0, -1.0, false))
-
-	# 影城 2 个放映厅门（locked）
-	_door_list.append(Door.create(root, Vector3(-20.5, 4.2, 4), 1.4, 0.0, 1.0, true))
-	_door_list.append(Door.create(root, Vector3(-20.5, 4.2, 14), 1.4, 0.0, 1.0, true))
-
-	# 屋顶机房（locked）
-	_door_list.append(Door.create(root, Vector3(2.0, 8.0, 0), 1.0, 0.0, 1.0, true))
-	# 屋顶楼梯门（从 2F 后段电梯厅上屋顶）
-	_door_list.append(Door.create(root, Vector3(0, 4.2, 0), 1.0, 0.0, 1.0, false))
-
-	# 1F 街机厅门（西 2F 末位，玩家想从 1F 进 街机厅要走 —— 实际街机厅在 2F，这里
-	# 是 1F → 2F 的"中庭南门"）
-	_door_list.append(Door.create(root, Vector3(0, 0, -8), 1.4, 0.0, -1.0, false))   # 1F 中庭南门（已被 G 卷帘替代，这条去掉）
-	# 改：加一扇"中庭北门" → 服务总台 D 与中庭之间的门
-	# 实际实现中：服务总台 D 在 x[-26,-10] / z[14,22]，中庭在 x[-6,6] / z[-8,8]——它们之间隔着餐饮 C。
-	# 改放在 C 餐饮 x=-10, z=9 → 已有 door。我们就用现有 6 扇 1F 商铺门 + 1 扇临街双开 + 1 扇屋顶机房门 + 2 扇影城门 + 8 扇 2F 商铺门 + 1 扇后仓门 = 19 扇。
-	# 还差 3 扇到 22：补"1F → 2F 内部楼梯门"×2 + 屋顶楼梯出口门
-	# —— 已经在屋顶楼梯门 (Vector3(0, 4.2, 0)) 算 1 扇。再加 1F → 2F 内部楼梯门
-	_door_list.append(Door.create(root, Vector3(-10.0, 0, 0), 1.0, 0.0, 1.0, false))  # 1F 西内部楼梯口
-	_door_list.append(Door.create(root, Vector3(-10.0, 4.2, 0), 1.0, 0.0, 1.0, false))  # 2F 西内部楼梯口
-	# 现在 22 扇门刚好
-
+	# 北外墙：临街正门双开（7m 洞里两扇 2.5m）
+	_door_list.append(Door.create(root, Vector3(-3.25, 0.0, Z0), 2.5, 0.0, 1.0, false))
+	_door_list.append(Door.create(root, Vector3(0.75, 0.0, Z0), 2.5, 0.0, -1.0, false))
+	# 南外墙：月台出货双开（8m 洞里两扇 4m）；坡道洞不装门（常通）
+	_door_list.append(Door.create(root, Vector3(-19.0, 0.0, Z1), 4.0, 0.0, 1.0, false))
+	_door_list.append(Door.create(root, Vector3(-15.0, 0.0, Z1), 4.0, 0.0, -1.0, false))
+	# B1 四间房门（z=-19 墙）
+	for cx in [-22.0, -15.0, -8.0, 8.0]:
+		_door_list.append(Door.create(root, Vector3(cx - 0.6, Y_B1, -19.0), 1.2, 0.0, 1.0, false))
+	# 1F 北带四门（z=-16）
+	for cx in [-17.0, -2.0, 10.0, 21.0]:
+		_door_list.append(Door.create(root, Vector3(cx - 0.6, Y_1F, -16.0), 1.2, 0.0, 1.0, false))
+	# 1F 西/东带各两门（x=∓14）。rot=+90° 时门扇朝 -Z 展开 → 铰链在 cz+0.6；
+	# rot=-90° 时朝 +Z → 铰链在 cz-0.6（体检的 mid=hinge+u*w/2 要落在洞心）
+	for cz in [-6.0, 9.0]:
+		_door_list.append(Door.create(root, Vector3(-14.0, Y_1F, cz + 0.6), 1.2, PI * 0.5, 1.0, false))
+		_door_list.append(Door.create(root, Vector3(14.0, Y_1F, cz - 0.6), 1.2, -PI * 0.5, 1.0, false))
+	# 1F 南带三门（z=16；月台门宽 1.6；坡道厅已改为明槽，无门）
+	for cx in [-15.0, 4.0, 15.0]:
+		var w1 := 1.6 if absf(cx + 15.0) < 0.01 else 1.2
+		_door_list.append(Door.create(root, Vector3(cx - w1 * 0.5, Y_1F, 16.0), w1, 0.0, 1.0, false))
+	# 2F 每间前后两门（24）+ 经理室 1
+	for cx in [-17.0, -2.0, 10.0, 21.0]:
+		_door_list.append(Door.create(root, Vector3(cx - 0.6, Y_2F, -21.6), 1.2, 0.0, 1.0, false))
+		_door_list.append(Door.create(root, Vector3(cx - 0.6, Y_2F, -16.0), 1.2, 0.0, 1.0, false))
+		_door_list.append(Door.create(root, Vector3(cx - 0.6, Y_2F, 16.0), 1.2, 0.0, -1.0, false))
+		_door_list.append(Door.create(root, Vector3(cx - 0.6, Y_2F, 21.6), 1.2, 0.0, -1.0, false))
+	for cz in [-6.0, 9.0]:
+		_door_list.append(Door.create(root, Vector3(-25.6, Y_2F, cz + 0.6), 1.2, PI * 0.5, 1.0, false))
+		_door_list.append(Door.create(root, Vector3(-14.0, Y_2F, cz + 0.6), 1.2, PI * 0.5, 1.0, false))
+		_door_list.append(Door.create(root, Vector3(14.0, Y_2F, cz - 0.6), 1.2, -PI * 0.5, 1.0, false))
+		_door_list.append(Door.create(root, Vector3(25.6, Y_2F, cz - 0.6), 1.2, -PI * 0.5, 1.0, false))
+	_door_list.append(Door.create(root, Vector3(6.0, Y_2F, -22.2), 1.2, PI * 0.5, 1.0, false))
+	# 3F 十门
+	for cx in [-17.0, -2.0, 10.0, 21.0]:
+		var w3 := 1.4 if absf(cx + 17.0) < 0.01 else 1.2
+		_door_list.append(Door.create(root, Vector3(cx - w3 * 0.5, Y_3F, -12.0), w3, 0.0, 1.0, false))
+	_door_list.append(Door.create(root, Vector3(-14.0, Y_3F, -1.3), 1.4, PI * 0.5, 1.0, false))
+	for cz in [-4.0, 8.0]:
+		_door_list.append(Door.create(root, Vector3(14.0, Y_3F, cz - 0.6), 1.2, -PI * 0.5, 1.0, false))
+	for cx in [-15.0, 4.0, 19.0]:
+		_door_list.append(Door.create(root, Vector3(cx - 0.6, Y_3F, 12.0), 1.2, 0.0, 1.0, false))
 
 # ------------------------------------------------------------
-#  Step 4 — 扶梯
+#  家具（只写"哪件摆哪儿"；规格在 furniture_kit.gd）
 # ------------------------------------------------------------
-## 两部扶梯：左好右坏（TLOU 那种"另一部踏面已经断开几级"）
-## 位置：中庭 x[-6, 6] / z[-8, 8] 之内偏东（不挡中央旋转木马）
-## 扶梯宽度 1.0m，每级踏面 (1.0, 0.18, 0.30)，12 级 → 坡度 atan(0.18/0.30)=31° < 50° ✓
-##
-## 上行：1F 起点 y=0 → 顶端 y=4.2；总长 = 12 × 0.30 = 3.6m，垂直 12 × 0.18 = 2.16m
-## 实际需要 4.2m 落差，11m 水平距离太陡。改用 22 级踏面 → 长 6.6m，垂直 3.96m
-## —— 坡度 31° 不变。OK 落地。
-static func _escalators(parent: Node3D) -> void:
-	var metal := Effects.mat(Color(0.62, 0.62, 0.66))
-	var step_count := 22
-	var step_dz := 0.30
-	var step_dy := 0.18
-	var total_dz := float(step_count) * step_dz         # 6.6
-	var total_dy := float(step_count) * step_dy         # 3.96
-	# 上行扶梯：起点 (4, 0, -3) → 终点 (4, 4.0, -3 + 6.6 = 3.6)
-	_build_escalator(parent, metal, Vector3(4.0, 0.0, -3.0), step_count, step_dz, step_dy, total_dy, false)
-	# 坏的那部：起点 (-4, 0, -3) → 终点 (-4, 4.0, 3.6)；4 级断开（踏面缺失 4~7）
-	_build_escalator(parent, metal, Vector3(-4.0, 0.0, -3.0), step_count, step_dz, step_dy, total_dy, true)
-
-	# 顶/底过渡平台（落在 1F / 2F 楼板上）
-	var platform_mat := Effects.mat(Color(0.55, 0.55, 0.6))
-	# 1F 底端平台（x=±4, z=-3, y=0.05，1.2×1.2）
-	LB._box_body(parent, platform_mat, Vector3(1.2, 0.1, 1.2), Vector3(4.0, 0.05, -3.0), 0.0, "metal")
-	LB._box_body(parent, platform_mat, Vector3(1.2, 0.1, 1.2), Vector3(-4.0, 0.05, -3.0), 0.0, "metal")
-	# 2F 顶端平台（x=±4, z=3.6, y=4.2）
-	LB._box_body(parent, platform_mat, Vector3(1.2, 0.1, 1.2), Vector3(4.0, 4.2, 3.6), 0.0, "metal")
-	LB._box_body(parent, platform_mat, Vector3(1.2, 0.1, 1.2), Vector3(-4.0, 4.2, 3.6), 0.0, "metal")
-
-	# 扶梯两侧扶手（薄金属盒，不与踏面重叠，留 0.08m 空隙）
-	var rail_mat := Effects.mat(Color(0.42, 0.42, 0.46))
-	for x_off in [4.0, -4.0]:
-		# 左侧扶手（沿扶梯长度方向，0.05 厚，0.9 高）
-		# 简化：只在扶梯中段放一根直线扶手（不沿斜面）—— 视觉用
-		_box_visual_no_collide(parent, rail_mat, Vector3(0.05, 0.9, total_dz),
-			Vector3(x_off - 0.55, total_dy * 0.5 + 0.4, -3.0 + total_dz * 0.5))
-		_box_visual_no_collide(parent, rail_mat, Vector3(0.05, 0.9, total_dz),
-			Vector3(x_off + 0.55, total_dy * 0.5 + 0.4, -3.0 + total_dz * 0.5))
-
-
-static func _build_escalator(parent: Node3D, metal: Material, start: Vector3,
-		step_count: int, step_dz: float, step_dy: float, total_dy: float, broken: bool) -> void:
-	# start = (x, 0, z0)；踏面从 (x, 0, z0) 升到 (x, total_dy, z0 + step_count*step_dz)
-	for i in step_count:
-		# 第 4~7 级踏面缺失（坏的那部）
-		if broken and i >= 3 and i <= 6:
-			continue
-		var z := start.z + float(i + 1) * step_dz
-		var y := float(i + 1) * step_dy
-		LB._box_body(parent, metal, Vector3(1.0, step_dy, step_dz), Vector3(start.x, y, z), 0.0, "metal")
-	# 在坏的那部上补一块"坍塌残骸"（躺在 1F 地面）
-	if broken:
-		LB._box_body(parent, metal, Vector3(1.0, 0.05, 0.4), Vector3(start.x, 0.03, start.z + 0.2), 0.0, "metal")
-
-
-# ------------------------------------------------------------
-#  Step 5 — 家具与植被
-# ------------------------------------------------------------
-## 目标：Furniture 容器里 ≥ 80 件带 kit meta 的子节点。
-## 装饰件（招牌、霓虹、积水、苔藓、藤蔓等）放 Props 容器 —— verify 也查 Props。
 static func _furniture(furn: Node3D) -> void:
-	# 1F 食杂超市 A（x[-26, -10] / z[-22, -8]）
-	for i in 6:
-		LB._kit_at(furn, "shelf_long", Vector3(-24.0 + float(i) * 2.8, 0.0, -20.0))
-	# 3 个收银台
-	for i in 3:
-		LB._kit_at(furn, "cash_register", Vector3(-13.0 + float(i) * 1.5, 0.0, -10.5))
-	# 2 件散落购物车
-	LB._kit_at(furn, "shopping_cart_toppled", Vector3(-15.0, 0.0, -18.0))
-	LB._kit_at(furn, "shopping_cart", Vector3(-20.0, 0.0, -10.0))
-
-	# 1F 美妆 B（x[-26, -10] / z[-8, 4]）
-	for i in 4:
-		LB._kit_at(furn, "display_case", Vector3(-24.0 + float(i) * 2.5, 0.0, -6.0))
-	for i in 4:
-		LB._kit_at(furn, "shelf_short", Vector3(-12.0, 0.0, -5.0 + float(i) * 2.4))
-
-	# 1F 餐饮街 C（x[-26, -10] / z[4, 14]）
-	for i in 4:
-		LB._kit_at(furn, "table_cafe_round", Vector3(-22.0, 0.0, 5.0 + float(i) * 2.4))
-	# 椅子围着桌子
-	for i in 4:
-		for side in [-0.6, 0.6]:
-			LB._kit_at(furn, "chair_cafe", Vector3(-22.0 + side, 0.0, 5.0 + float(i) * 2.4))
-	# 倾倒的椅子
-	for i in 3:
-		LB._kit_at(furn, "chair_cafe_toppled", Vector3(-19.0, 0.0, 5.0 + float(i) * 2.4))
-
-	# 1F 服务总台 D（x[-26, -10] / z[14, 22]）
-	LB._kit_at(furn, "service_counter", Vector3(-18.0, 0.0, 18.0))
-	LB._kit_at(furn, "shelf_short", Vector3(-12.0, 0.0, 18.0))
-	LB._kit_at(furn, "display_case", Vector3(-22.0, 0.0, 16.0))
-
-	# 1F 后仓 F（x[-26, -16] / z[-22, -16]）
-	for i in 5:
-		LB._kit_at(furn, "pallet_stack", Vector3(-24.0 + float(i) * 2.4, 0.0, -19.0))
-	LB._kit_at(furn, "pallet_stack", Vector3(-18.0, 0.0, -19.0))
-	LB._kit_at(furn, "pallet_stack", Vector3(-19.6, 0.0, -17.0))	# 原在 x=-21：正好堵住后仓 z=-16 那道门（洞跨 x[-21.5,-20.5]），体检「洞内带宽 0.00m」
-	LB._kit_at(furn, "pallet_stack", Vector3(-17.0, 0.0, -17.0))
-
-	# 1F 中庭（x[-6, 6] / z[-8, 8]）：旋转木马
-	LB._kit_at(furn, "carcass_carousel", Vector3(0.0, 0.0, 0.0))
-	# 4 匹马（简化为四个 1×0.6×0.4 的子盒）—— 走 ad_panel 复用？不行；用 4 个 box_visual。
-	# 因为 verify 不查子盒形状与 kit key 的对应，只看 Furniture 容器里有多少带 kit 的节点，
-	# 这 4 匹马用 4 个 BoxMesh 直接挂 carousel 父节点下，不走 kit_at。
-	# —— 上面 carousel 自己算 1 件，够 80 不需要这些。下面凑 80 走其它渠道。
-
-	# 1F 装卸月台 G（x[-10, 10] / z[-22, -8]）：栈板 / 沙包
-	for i in 3:
-		LB._kit_at(furn, "pallet_stack", Vector3(-7.0, 0.0, -10.0 - float(i) * 1.5))
-	for i in 2:
-		LB._kit_at(furn, "pallet_stack", Vector3(7.0, 0.0, -12.0 - float(i) * 1.5))
-	LB._kit_at(furn, "pallet_stack", Vector3(2.4, 0.0, -10.0))	# 原在 x=0：正对中庭南门（洞宽 4.0，跨 x[-2,2]）的进门带，体检报内外 0.5m 都站不下
-
-	# 2F 西回廊（化妆品 / 服装 / 运动专卖，3 间）
-	for i in 3:
-		LB._kit_at(furn, "display_case", Vector3(-23.0, 4.2, -14.0 + float(i) * 7.0))
-	# 服装旗舰 F：模特 + 衣架
-	for i in 4:
-		LB._kit_at(furn, "mannequin", Vector3(-23.0, 4.2, 0.0 + float(i) * 1.4))
-	for i in 3:
-		LB._kit_at(furn, "rack_clothes", Vector3(-22.0, 4.2, 0.5 + float(i) * 1.8))
-	# 运动专卖 B：试鞋凳 + 玻璃柜
-	for i in 6:
-		LB._kit_at(furn, "display_case", Vector3(-22.0, 4.2, 9.0 + float(i) * 0.7))
-	LB._kit_at(furn, "rack_clothes", Vector3(-23.0, 4.2, 12.0))
-	LB._kit_at(furn, "rack_clothes", Vector3(-23.0, 4.2, 13.5))
-
-	# 2F 东回廊（街机厅 / 餐饮 / 影城走廊）
-	# 街机厅：5 台机柜
-	for i in 5:
-		LB._kit_at(furn, "arcade_cabinet", Vector3(23.0, 4.2, -14.0 + float(i) * 1.1))
-	# 2F 餐饮：圆桌 + 椅
-	for i in 3:
-		LB._kit_at(furn, "table_cafe_round", Vector3(23.0, 4.2, -1.0 + float(i) * 2.4))
-		for side in [-0.6, 0.6]:
-			LB._kit_at(furn, "chair_cafe", Vector3(23.0 + side, 4.2, -1.0 + float(i) * 2.4))
-	# 影城走廊（4 把椅子当走廊隔断）
-	for i in 4:
-		LB._kit_at(furn, "chair_cafe", Vector3(23.0, 4.2, 8.0 + float(i) * 1.4))
-
-	# 2F 影城（x[-26, -16] / z[4, 14]）：6 排 × 14 座椅 → 用 6 排 × 6 = 36 简化
-	for row in 6:
-		for col in 6:
-			LB._kit_at(furn, "theater_seat", Vector3(-25.0 + float(col) * 1.2, 4.2, 5.0 + float(row) * 1.4))
-	# 放映厅 1 内的额外座椅
-	for col in 4:
-		LB._kit_at(furn, "theater_seat", Vector3(-25.0 + float(col) * 1.2, 4.2, 4.5))
-
-	# 2F 北 书店（x[-14, 14] / z=-21）：半倒塌书架
-	for i in 3:
-		LB._kit_at(furn, "shelf_toppled", Vector3(-10.0 + float(i) * 6.0, 4.2, -19.0))
-	LB._kit_at(furn, "shelf_short", Vector3(-12.0, 4.2, -20.0))
-	LB._kit_at(furn, "shelf_short", Vector3(0.0, 4.2, -20.0))
-	LB._kit_at(furn, "shelf_short", Vector3(12.0, 4.2, -20.0))
-
-	# 2F 南 商铺（x[-14, 14] / z=21）：货架
-	for i in 4:
-		LB._kit_at(furn, "shelf_short", Vector3(-10.0 + float(i) * 6.0, 4.2, 20.0))
-	for i in 3:
-		LB._kit_at(furn, "display_case", Vector3(-12.0 + float(i) * 7.0, 4.2, 19.0))
-
-
-## Props 容器：招牌 / 霓虹 / 植被 / 潮湿残留 / 倒塌物
-static func _yard_props(props: Node3D) -> void:
-	# 临街前脸：4 块连锁店招牌（自发光）
-	LB._kit_at(props, "shopfront_sign", Vector3(-18.0, 2.2, -21.5))
-	LB._kit_at(props, "shopfront_sign", Vector3(-6.0, 2.2, -21.5), PI * 0.5)
-	LB._kit_at(props, "shopfront_sign", Vector3(6.0, 2.2, -21.5), PI * 0.5)
-	LB._kit_at(props, "shopfront_sign", Vector3(18.0, 2.2, -21.5))
-
-	# 卷帘门视觉降下
-	LB._kit_at(props, "security_shutter", Vector3(2.0, 1.2, -21.5))
-	LB._kit_at(props, "closed_sign", Vector3(2.0, 2.5, -21.0))
-
-	# 中庭内壁霓虹（贴在 2F 内侧护栏旁）
-	for i in 4:
-		LB._kit_at(props, "neon_strip", Vector3(0.0, 5.5, -7.5 + float(i) * 5.0))
-	for i in 4:
-		LB._kit_at(props, "neon_strip", Vector3(-5.5 + float(i) * 3.6, 5.5, 0.0), PI * 0.5)
-
-	# 街机厅长条霓虹（2F 西段）
-	LB._kit_at(props, "neon_strip", Vector3(-22.0, 6.5, -19.0))
-	LB._kit_at(props, "neon_strip", Vector3(-22.0, 6.5, -10.0))
-
-	# 失控盆栽 × 12（散布在中庭 / 立柱脚）
-	for i in 12:
-		var x := -5.0 + float(i % 6) * 2.0
-		var z := -7.0 + float(i / 6) * 14.0
-		LB._kit_at(props, "overgrown_planter", Vector3(x, 0.5, z))
-	# 街机厅内也放两个
-	LB._kit_at(props, "overgrown_planter", Vector3(23.0, 4.7, -16.0))
-	LB._kit_at(props, "overgrown_planter", Vector3(23.0, 4.7, -12.0))
-
-	# 藤蔓 × 16（贴在立柱 / 护栏）
-	for i in 8:
-		LB._kit_at(props, "vine_clump", Vector3(-25.5, 0.0 + float(i) * 0.5, -10.0 + float(i / 4) * 12.0))
-	for i in 8:
-		LB._kit_at(props, "vine_clump", Vector3(25.5, 0.0 + float(i) * 0.5, -10.0 + float(i / 4) * 12.0))
-
-	# 苔藓 × 8（贴 1F 地面斑块）
-	for i in 8:
-		LB._kit_at(props, "moss_patch", Vector3(-20.0 + float(i % 4) * 6.0, 0.01, -10.0 + float(i / 4) * 6.0))
-
-	# 积水 × 6（贴 1F 地面）
-	for i in 6:
-		LB._kit_at(props, "puddle", Vector3(-15.0 + float(i % 3) * 8.0, 0.005, -15.0 + float(i / 3) * 12.0))
-
-	# 真菌辉光 × 6（中庭 / 屋顶）
-	for i in 4:
-		LB._kit_at(props, "spore_glow", Vector3(-4.0 + float(i) * 2.5, 0.8, -3.0 + float(i) * 1.5))
-	LB._kit_at(props, "spore_glow", Vector3(0.0, 4.7, 0.0))
-	LB._kit_at(props, "spore_glow", Vector3(2.0, 8.5, 0.0))
-
-	# 屋顶广告塔骨架（用 Kit.metal 颜色手动搭）—— 走 ad_panel 复用不行
-	# —— 用 4 根立柱 + 1 顶板（直接 BoxMesh，挂到 Props 容器下，无 kit meta）
-	# 但 plan 要求"全部来自套件表"。补：把 4 根立柱当作"细长架"
-	# —— 加 2 个 ad_panel 当顶板 + 4 个 thin pillar 走 atruim_railing
-	for i in 4:
-		LB._kit_at(props, "atrium_railing", Vector3(-3.0 + float(i % 2) * 6.0, 9.0, -3.0 + float(i / 2) * 6.0),
-			deg_to_rad(90.0))
-	# 顶板
-	LB._kit_at(props, "ad_panel", Vector3(0.0, 10.0, 0.0))
+	# ---- B1 ----
+	LB._kit_rows(furn, [
+		["box_low", Vector3(-24.5, Y_B1, -22.5)], ["box_hi", Vector3(-24.5, Y_B1, -21.0)],
+		["box_low", Vector3(-19.5, Y_B1, -22.5)], ["box_low", Vector3(-14.5, Y_B1, -22.5)],
+		["desk", Vector3(-10.5, Y_B1, -22.0), 0.0], ["stool", Vector3(-10.5, Y_B1, -20.8)],
+		["box_low", Vector3(-6.0, Y_B1, -22.0)],
+		["rack_mid", Vector3(6.0, Y_B1, -22.5)], ["rack_mid", Vector3(10.0, Y_B1, -22.5)],
+		["box_low", Vector3(8.0, Y_B1 + 0.55, -21.5)],   # 物证台面（改装枪械）
+		# 停车区散件
+		["rack_low", Vector3(-16.0, Y_B1, 12.0)], ["box_low", Vector3(-12.0, Y_B1, 14.0)],
+		["crate_wood", Vector3(-22.0, Y_B1, 4.0)], ["crate_wood", Vector3(12.0, Y_B1, 2.2)],
+	])
+	# ---- 1F 附加：珠宝/药店/员工区/街机/餐饮/安保（内容丰富度）----
+	LB._kit_rows(furn, [
+		["display_case", Vector3(-6.0, 0.0, -21.0)], ["display_case", Vector3(-2.0, 0.0, -21.0)],
+		["counter", Vector3(-4.0, 0.0, -18.2)],
+		["shelf_short", Vector3(8.0, 0.0, -21.0)], ["shelf_short", Vector3(12.0, 0.0, -21.0)],
+		["counter", Vector3(10.0, 0.0, -18.2)],
+		["desk", Vector3(19.0, 0.0, -22.0)], ["desk", Vector3(22.0, 0.0, -22.0)],
+		["rack_low", Vector3(24.0, 0.0, -19.5)],
+		["console", Vector3(-24.0, 0.0, 6.0)], ["console", Vector3(-20.0, 0.0, 6.0)],
+		["stool", Vector3(-24.0, 0.0, 7.2)], ["stool", Vector3(-20.0, 0.0, 7.2)],
+		["table_dining", Vector3(6.0, 0.0, 19.5)],
+		["desk", Vector3(14.5, 0.0, 22.0)], ["box_low", Vector3(16.5, 0.0, 22.5)],
+	])
+	# ---- 1F ----
+	LB._kit_rows(furn, [
+		# 超市：四道货架列（切视线）+ 收银
+		["shelf_long", Vector3(-24.0, 0.0, -22.0), 0.0], ["shelf_long", Vector3(-18.0, 0.0, -22.0), 0.0],
+		["shelf_long", Vector3(-12.0, 0.0, -22.0), 0.0], ["shelf_long", Vector3(-21.0, 0.0, -19.0), 0.0],
+		["shelf_long", Vector3(-15.0, 0.0, -19.0), 0.0],
+		["cash_register", Vector3(-6.0, 0.0, -17.0), 0.0], ["cash_register", Vector3(-4.0, 0.0, -17.0), 0.0],
+		["pallet_stack", Vector3(-24.0, 0.0, -17.0), 0.0],
+		# 珠宝店 / 药店 / 员工区
+		["display_case", Vector3(-5.0, 0.0, -21.0), 0.0], ["display_case", Vector3(-3.0, 0.0, -21.0), 0.0],
+		["counter", Vector3(-1.0, 0.0, -18.0), 0.0],
+		["shelf_short", Vector3(8.0, 0.0, -21.0), 0.0], ["shelf_short", Vector3(12.0, 0.0, -21.0), 0.0],
+		["counter", Vector3(13.0, 0.0, -18.0), 0.0],
+		["desk", Vector3(23.0, 0.0, -21.0), 0.0], ["rack_tall", Vector3(19.0, 0.0, -21.0), 0.0],
+		["fridge", Vector3(17.0, 0.0, -21.0), 0.0], ["box_low", Vector3(21.0, 0.0, -19.0)],
+		# 影城大厅 / 街机厅
+		["sofa_l", Vector3(-22.0, 0.0, -10.0), 0.0], ["table_coffee", Vector3(-22.0, 0.0, -8.0), 0.0],
+		["rug", Vector3(-20.0, 0.02, -6.0), 0.0],
+		["rack_tall", Vector3(-22.0, 0.0, 6.0), 0.0], ["rack_tall", Vector3(-22.0, 0.0, 9.0), 0.0],
+		["sofa_s", Vector3(-22.0, 0.0, 12.0), 0.0],
+		# 家具城 / 运动城
+		["sofa_l", Vector3(22.0, 0.0, -10.0), 0.0], ["bed_double", Vector3(22.0, 0.0, -6.0), 0.0],
+		["wardrobe", Vector3(18.0, 0.0, -10.0), 0.0], ["wardrobe", Vector3(18.0, 0.0, -7.0), 0.0],
+		["rack_mid", Vector3(22.0, 0.0, 6.0), 0.0], ["shelf_short", Vector3(18.0, 0.0, 9.0), 0.0],
+		["rack_mid", Vector3(22.0, 0.0, 12.0), 0.0],
+		# 后仓月台 / 餐饮 / 安保室 / 坡道厅
+		["pallet_stack", Vector3(-22.0, 0.0, 18.0), 0.0], ["pallet_stack", Vector3(-18.0, 0.0, 18.0), 0.0],
+		["pallet_stack", Vector3(-24.0, 0.0, 21.0), 0.0], ["rack_mid", Vector3(-20.0, 0.0, 22.0), 0.0],
+		["box_low", Vector3(-13.5, 0.95, 21.5)],   # 物证台面（货运单，避开月台门摆动）
+		["table_dining", Vector3(0.0, 0.0, 19.0), 0.0], ["stool", Vector3(0.0, 0.0, 20.2)],
+		["table_dining", Vector3(4.0, 0.0, 21.5), 0.0], ["stool", Vector3(4.0, 0.0, 22.6)],
+		["counter", Vector3(8.0, 0.0, 18.0), 0.0],
+		["desk", Vector3(15.0, 0.0, 21.0), 0.0], ["rack_low", Vector3(16.5, 0.0, 18.5), 0.0],
+		# 服务台（正门内）
+		["service_counter", Vector3(-1.5, 0.0, -13.5), 0.0], ["service_counter", Vector3(1.5, 0.0, -13.5), 0.0],
+		["box_low", Vector3(-1.0, 0.95, -13.5)],   # 物证台面（买家名单）
+	])
+	# ---- 2F（前后两排，前门后门都有掩体）----
+	LB._kit_rows(furn, [
+		["bed_queen", Vector3(-22.0, 4.2, -19.5), 0.0], ["wardrobe", Vector3(-17.0, 4.2, -19.5), 0.0],
+		["dresser", Vector3(-22.0, 4.2, -17.0), 0.0],
+		["rack_low", Vector3(-4.0, 4.2, -19.0), 0.0], ["box_low", Vector3(0.0, 4.2, -19.5)],
+		["rack_low", Vector3(2.0, 4.2, -19.0), 0.0], ["box_hi", Vector3(-1.0, 4.2, -20.5)],
+		["shoe_cabinet", Vector3(8.0, 4.2, -19.5), 0.0], ["shoe_cabinet", Vector3(13.0, 4.2, -19.5), 0.0],
+		["bookshelf", Vector3(20.0, 4.2, -19.5), 0.0], ["bookshelf", Vector3(23.0, 4.2, -19.5), 0.0],
+		["rack_clothes", Vector3(-22.0, 4.2, -8.0), 0.0], ["rack_clothes", Vector3(-22.0, 4.2, -4.0), 0.0],
+		["rack_clothes", Vector3(-22.0, 4.2, 7.0), 0.0], ["rack_clothes", Vector3(-22.0, 4.2, 11.0), 0.0],
+		["fridge", Vector3(22.0, 4.2, -8.0), 0.0], ["tv_stand", Vector3(22.0, 4.2, -4.0), 0.0],
+		["tv_screen", Vector3(22.0, 4.2, -3.2), 0.0],
+		["rack_low", Vector3(22.0, 4.2, 7.0), 0.0], ["box_low", Vector3(22.0, 4.2, 11.0)],
+		["vanity", Vector3(-22.0, 4.2, 18.5), 0.0], ["console", Vector3(-17.0, 4.2, 18.5), 0.0],
+		["display_case", Vector3(-2.0, 4.2, 18.5), 0.0], ["display_case", Vector3(2.0, 4.2, 18.5), 0.0],
+		["sofa_s", Vector3(8.0, 4.2, 19.0), 0.0], ["rug", Vector3(12.0, 4.22, 19.0), 0.0],
+		["rack_low", Vector3(16.0, 4.2, 18.5), 0.0], ["box_low", Vector3(21.0, 4.2, 19.0)],
+		["rack_tall", Vector3(22.0, 4.2, 20.5), 0.0],
+		# 经理室
+		["desk", Vector3(-4.0, 4.2, -23.0), 0.0], ["bookshelf", Vector3(-1.0, 4.2, -23.0), 0.0],
+		["box_low", Vector3(-4.0, 4.95, -22.8)],   # 物证台面（交易账本）
+	])
+	# ---- 3F ----
+	LB._kit_rows(furn, [
+		# 会议室：交易桌 + 一圈凳
+		["counter", Vector3(-17.0, 8.4, -18.0), 0.0], ["stool", Vector3(-17.0, 8.4, -19.0)],
+		["stool", Vector3(-14.0, 8.4, -19.0)], ["stool", Vector3(-20.0, 8.4, -19.0)],
+		["counter", Vector3(-17.0, 8.4, -15.0), 0.0],
+		# 财务室 / 主办公室 / 茶水间
+		["desk", Vector3(-2.0, 8.4, -18.0), 0.0], ["cabinet_wall", Vector3(1.0, 8.4, -18.0), 0.0],
+		["desk", Vector3(10.0, 8.4, -18.0), 0.0], ["bookshelf", Vector3(14.0, 8.4, -18.0), 0.0],
+		["sofa_l", Vector3(12.0, 8.4, -14.0), 0.0], ["box_low", Vector3(10.0, 8.95, -18.0)],  # 物证（买家名单正本）
+		["counter", Vector3(21.0, 8.4, -18.0), 0.0], ["fridge", Vector3(24.0, 8.4, -18.0), 0.0],
+		["stool", Vector3(21.0, 8.4, -19.5)],
+		# 仓储区 / 机房 / 安保室
+		["rack_tall", Vector3(-22.0, 8.4, -8.0), 0.0], ["rack_tall", Vector3(-22.0, 8.4, -4.0), 0.0],
+		["rack_tall", Vector3(-18.0, 8.4, -8.0), 0.0], ["pallet_stack", Vector3(-18.0, 8.4, 4.0), 0.0],
+		["rack_tall", Vector3(22.0, 8.4, -8.0), 0.0], ["rack_tall", Vector3(22.0, 8.4, -4.0), 0.0],
+		["box_hi", Vector3(18.0, 8.4, -8.0)], ["box_hi", Vector3(18.0, 8.4, -4.0)],
+		["desk", Vector3(22.0, 8.4, 8.0), 0.0], ["rack_low", Vector3(18.0, 8.4, 8.0), 0.0],
+		# 员工休息室 / 档案室 / 设备间
+		["sofa_l", Vector3(-22.0, 8.4, 18.0), 0.0], ["table_coffee", Vector3(-17.0, 8.4, 18.0), 0.0],
+		["tv_stand", Vector3(-22.0, 8.4, 21.0), 0.0], ["tv_screen", Vector3(-22.0, 8.4, 21.8), 0.0],
+		["bookshelf", Vector3(-2.0, 8.4, 18.0), 0.0], ["bookshelf", Vector3(2.0, 8.4, 18.0), 0.0],
+		["box_low", Vector3(4.0, 8.95, 18.0)],   # 物证台面（中间人）
+		["rack_tall", Vector3(22.0, 8.4, 18.0), 0.0], ["box_hi", Vector3(18.0, 8.4, 21.0)],
+	])
+	# 2F 附加：四间北铺各补一道矮架（内容丰富度）
+	LB._kit_rows(furn, [
+		["rack_low", Vector3(-24.0, Y_2F, -20.5)], ["rack_low", Vector3(-5.0, Y_2F, -20.5)],
+		["rack_low", Vector3(7.0, Y_2F, -20.5)], ["rack_low", Vector3(19.0, Y_2F, -20.5)],
+	])
+	# 3F 附加：仓储/机房/茶水间（内容丰富度）
+	LB._kit_rows(furn, [
+		["rack_mid", Vector3(-24.0, Y_3F, -8.0)], ["rack_mid", Vector3(-24.0, Y_3F, -4.0)],
+		["box_low", Vector3(-20.0, Y_3F, 0.0)],
+		["box_hi", Vector3(18.0, Y_3F, -9.0)], ["box_hi", Vector3(22.0, Y_3F, -9.0)],
+		["counter", Vector3(8.0, Y_3F, -22.0)], ["stool", Vector3(10.5, Y_3F, -21.0)],
+	])
 
 
 # ------------------------------------------------------------
-#  Step 6 — 灯光 / 装卸月台 / 屋顶 / 卡车
+#  道具：柱网 / 车辆 / 招牌霓虹 / 机电箱
 # ------------------------------------------------------------
-## 灯光总数控制在 ≤ 30 盏（plan §3 Step 6）；每盏都进组 "villa_lights"
-## —— light_budget 的 _apply() 走同名组（实际上 light_budget.gd 用的是
-## "villa_lights" 组名，跨图沿用即可）。
+static func _props(props: Node3D) -> void:
+	var pm := Effects.mat(M_CONC)
+	# B1 柱网 6×5（跳过房间/坡道/采光井/楼梯位）
+	for px in [-20.0, -12.0, -4.0, 4.0, 12.0, 20.0]:
+		for pz in [-16.0, -8.0, 0.0, 8.0, 16.0]:
+			if pz < -18.0 or (px > 17.0 and pz > 4.0) or (absf(px) < 8.0 and absf(pz) < 10.0):
+				continue
+			if absf(px - 11.5) < 2.5 and pz > 8.0:
+				continue
+			LB._box_body(props, pm, Vector3(0.5, 3.2, 0.5), Vector3(px, -1.6, pz))
+	# B1 车辆（两排，盖在柱网间）
+	var cm := Effects.mat(M_CAR)
+	var car_spots := [
+		[-20.0, -12.0], [-12.0, -12.0], [-4.0, -12.0], [4.0, -12.0], [12.0, -12.0],
+		[-20.0, 12.0], [-12.0, 12.0], [-4.0, 12.0], [4.0, 12.0], [12.0, 12.0],
+		[-20.0, 16.0], [-12.0, 16.0], [-4.0, 16.0], [12.0, 16.0], [-20.0, -8.0], [12.0, -8.0],
+	]
+	for c in car_spots:
+		LB._box_body(props, cm, Vector3(2.0, 1.5, 4.4), Vector3(float(c[0]), Y_B1 + 0.75, float(c[1])))
+		LB._box_visual(props, Effects.mat(Color(0.1, 0.12, 0.16)), Vector3(1.7, 0.5, 2.2),
+				Vector3(float(c[0]), Y_B1 + 1.5, float(c[1])))
+	# 招牌（各层临街面）+ 霓虹
+	var sign_mats := [Effects.mat(M_SIGN_RED), Effects.mat(M_SIGN_BLUE), Effects.mat(M_SIGN_GREEN)]
+	var sign_names := ["MALL", "商  场", "24H", "餐饮", "影城", "服饰"]
+	for i in 6:
+		var x := -22.0 + float(i) * 8.8
+		LB._box_visual(props, sign_mats[i % 3], Vector3(6.0, 1.6, 0.1),
+				Vector3(x, 6.4, Z0 - 0.3))
+	# 中庭对面的霓虹横额
+	LB._box_visual(props, Effects.mat(M_NEON), Vector3(10.0, 0.5, 0.08), Vector3(0.0, 9.8, Z0 + 0.3))
+	# 各层机电箱
+	for mx in [-16.0, 16.0]:
+		LB._box_body(props, Effects.mat(Color(0.5, 0.5, 0.55)), Vector3(0.8, 1.8, 0.5),
+				Vector3(mx, 0.9, 23.0))
+	# 3F 玻璃天花下方的"交易区"吊灯架（视觉）
+	LB._box_visual(props, Effects.mat(Color(0.3, 0.3, 0.34)), Vector3(10.0, 0.15, 0.15),
+			Vector3(0.0, Y_3F + 2.6, -4.0))
+
+
+# ------------------------------------------------------------
+#  灯光：夜间为主 —— 大部分关，关键位置几盏 + 中庭"玻璃光"
+# ------------------------------------------------------------
 static func _lights(root: Node3D) -> void:
-	var lamp_count := 0
-	# 1F 西商铺（每间 1~2 盏）：A 食杂 / B 美妆 / C 餐饮 / D 服务总台
-	for i in 4:
-		_omni(root, Vector3(-18.0, 3.5, -20.0 + float(i) * 4.0))
-		lamp_count += 1
-	for i in 4:
-		_omni(root, Vector3(-18.0, 3.5, -6.0 + float(i) * 3.0))
-		lamp_count += 1
-	for i in 4:
-		_omni(root, Vector3(-18.0, 3.5, 6.0 + float(i) * 2.5))
-		lamp_count += 1
-	_omni(root, Vector3(-18.0, 3.5, 18.0))
-	lamp_count += 1
-
-	# 1F 后仓 / 装卸
-	for i in 2:
-		_omni(root, Vector3(-22.0, 3.5, -19.0))
-		lamp_count += 1
-	# 装卸月台 2 盏（门口 / 车头）
-	_omni(root, Vector3(0.0, 3.5, -10.0))
-	_omni(root, Vector3(0.0, 3.5, -18.0))
-	lamp_count += 2
-
-	# 中庭大吊灯 1 盏
-	_omni(root, Vector3(0.0, 7.5, 0.0), 6.0, 12.0)
-	lamp_count += 1
-
-	# 1F 街机厅 / 餐饮 / 走廊（2F 回廊 4 盏 + 街机厅 1 盏）
-	for i in 4:
-		_omni(root, Vector3(0.0, 7.5, -20.0 + float(i) * 12.0))
-		lamp_count += 1
-	_omni(root, Vector3(20.0, 7.5, -10.0))
-	lamp_count += 1
-
-	# 2F 商铺回廊（4 盏）
-	for i in 4:
-		_omni(root, Vector3(-20.0, 7.5, -10.0 + float(i) * 8.0))
-		lamp_count += 1
-
-	# 影城 2 盏
-	_omni(root, Vector3(-22.0, 7.5, 6.0))
-	_omni(root, Vector3(-22.0, 7.5, 12.0))
-	lamp_count += 2
-
-	# 屋顶 0 盏
-	# 街机厅内 2 盏
-	_omni(root, Vector3(20.0, 7.5, -14.0))
-	_omni(root, Vector3(20.0, 7.5, -12.0))
-	lamp_count += 2
-	# 影城走廊内
-	_omni(root, Vector3(20.0, 7.5, 9.0))
-	lamp_count += 1
-
-	# 总计应 ≤ 30 盏（plan §3 Step 6）
-	if lamp_count > 30:
-		push_warning("商场灯数超出 30 盏预算：%d" % lamp_count)
+	# 中庭光（从玻璃天花下来的月光/街灯）：每层一盏冷光，弱
+	for y in [Y_1F + 2.6, Y_2F + 2.6, Y_3F + 2.6]:
+		_omni(root, Vector3(0.0, y, 0.0), 0.5, 13.0)
+	# 1F 关键位（正门 / 超市收银 / 月台）
+	_omni(root, Vector3(0.0, 3.0, -19.0), 0.9, 9.0)
+	_omni(root, Vector3(-5.0, 3.0, -17.0), 0.7, 7.0)
+	_omni(root, Vector3(-15.0, 3.0, 19.0), 0.8, 8.0)
+	# 2F 环廊两盏 + 3F 会议室一盏（交易区是亮的——戏在光里）
+	_omni(root, Vector3(-11.0, 6.2, -13.0), 0.6, 7.0)
+	_omni(root, Vector3(11.0, 6.2, 13.0), 0.6, 7.0)
+	_omni(root, Vector3(-17.0, 10.4, -16.5), 1.1, 9.0)
+	# B1 一盏（坡道口）
+	_omni(root, Vector3(22.0, Y_B1 + 2.6, 3.0), 0.7, 8.0)
+	# 外面街灯两颗
+	_omni(root, Vector3(-8.0, 4.0, Z0 - 3.0), 0.8, 10.0)
+	_omni(root, Vector3(10.0, 4.0, Z1 + 3.0), 0.8, 10.0)
 
 
 static func _omni(parent: Node3D, pos: Vector3, energy: float = 1.0, range: float = 8.0) -> void:
 	var l := OmniLight3D.new()
-	l.light_color = Color(1.0, 0.85, 0.55)     # 应急灯暖黄
+	l.position = pos
 	l.light_energy = energy
 	l.omni_range = range
-	l.add_to_group("villa_lights")
+	l.light_color = Color(0.75, 0.82, 0.95)
 	parent.add_child(l)
-	l.global_position = pos
+	l.add_to_group("villa_lights")
 
 
-static func _dock(root: Node3D) -> void:
-	# 装卸月台硬装：栈板 / 沙包 / 卸货斜坡 / 卷帘门视觉
-	# 栈板（Plan §2.7）：8 件 —— 在 _furniture 里已摆 6 件。再补 2 件
-	LB._kit_at(_furniture_target(root), "pallet_stack", Vector3(-4.0, 0.0, -19.0))
-	LB._kit_at(_furniture_target(root), "pallet_stack", Vector3(5.0, 0.0, -19.0))
-	# 月台卷帘门视觉（薄壳）
-	LB._kit_at(_furniture_target(root), "security_shutter", Vector3(2.0, 1.2, -8.0), PI * 0.5)
-	LB._kit_at(_furniture_target(root), "closed_sign", Vector3(2.0, 2.5, -7.5), PI * 0.5)
-
-	# 卸货斜坡（1m 高的金属斜板，从月台 z=-22 一直延伸到 z=-28 路面）
-	# 用 box_body 1.5m 宽 × 0.2m 厚 × 6m 长
-	LB._box_body(root, Effects.mat(Color(0.45, 0.45, 0.48)),
-		Vector3(1.5, 0.2, 6.0), Vector3(2.0, 0.1, -25.0), deg_to_rad(-10.0), "metal")
-	# 沙包堆 4 件（用 box_visual 无 kit key 不行 —— 用 pallet_stack 复用）
-	LB._kit_at(_furniture_target(root), "pallet_stack", Vector3(-2.0, 0.0, -18.0))
-	LB._kit_at(_furniture_target(root), "pallet_stack", Vector3(6.0, 0.0, -18.0))
-	LB._kit_at(_furniture_target(root), "pallet_stack", Vector3(-2.0, 0.0, -16.0))
-	LB._kit_at(_furniture_target(root), "pallet_stack", Vector3(6.0, 0.0, -16.0))
-
-
-static func _rooftop(root: Node3D) -> void:
-	# 屋顶硬装：广告塔 / 冷却塔 / 通讯天线 / 楼梯
-	# 广告塔骨架用 4 根 ad_panel 立柱 + 1 顶板（在 _yard_props 里已摆）
-	# 冷却塔 × 2（用 cyl 视觉挂上 —— 但要求带 kit key；用 2 个 thin_wall 标记的 atruim_railing）
-	LB._kit_at(_furniture_target(root), "atrium_railing", Vector3(-15.0, 8.5, 8.0), 0.0)
-	LB._kit_at(_furniture_target(root), "atrium_railing", Vector3(15.0, 8.5, -8.0), 0.0)
-	# 通讯天线（薄柱）—— 用 box_visual 不能带 kit key；用 1 个 atruim_railing 当柱子
-	LB._kit_at(_furniture_target(root), "atrium_railing", Vector3(0.0, 9.5, -10.0), 0.0)
-	# 屋顶楼梯（小型铁梯）—— 一段短台阶从 2F (y=4.2) 上到屋顶 (y=8.0)
-	for i in 8:
-		var y := 4.2 + float(i + 1) * 0.45
-		LB._box_body(root, Effects.mat(Color(0.5, 0.5, 0.55)),
-			Vector3(0.8, 0.1, 0.3), Vector3(0.0, y, -1.0 + float(i) * 0.3), 0.0, "metal")
-	# 屋顶护栏（4 边）
-	for sgn_z in [-1, 1]:
-		LB._box_body(root, Effects.mat(M_RUST), Vector3(52.0, 0.1, 0.1),
-			Vector3(0.0, 8.0, 22.0 * float(sgn_z)), 0.0, "concrete")
-	for sgn_x in [-1, 1]:
-		LB._box_body(root, Effects.mat(M_RUST), Vector3(0.1, 0.1, 44.0),
-			Vector3(26.0 * float(sgn_x), 8.0, 0.0), 0.0, "concrete")
-
-
-## 拿 Furniture 容器（要保证存在）
-static func _furniture_target(root: Node3D) -> Node3D:
-	var n := root.get_node_or_null("NavRegion/Furniture")
-	if n == null:
-		# 兜底：直接挂 root
-		return root
-	return n
-
+# ------------------------------------------------------------
+#  装卸月台 + 逃跑卡车（南侧，+Z 逃逸）
+# ------------------------------------------------------------
 static func _spawn_truck(root: Node3D) -> void:
-	# 卡车挂为 root 的子节点，命名 = "GetawayTruck" 方便 verify 抓
 	var truck := GetawayTruck.new()
 	truck.name = "GetawayTruck"
-	truck.position = Vector3(2.0, 0.5, -16.0)
+	truck.position = TRUCK_POS
+	truck.rotation.y = PI          # 车头朝 +Z（南）
 	root.add_child(truck)
-	# 司机 NPC（一个 Enemy 当 MARKSMAN）。
-	# 2026-10-11 核查：他原来钉在 truck+(3,0,0)＝(5,0.5,-16)，离出生点 ENTRY_FRONT 只有 7.08m，
-	# 而且 `_spawn_truck` 直接 add_child，**绕过了 enemy_pick 的 LANDING_SAFE=9m 过滤**
-	# （level_builder.gd:1147/1156 那道"着陆圈内不布哨"的规则）——等于每局开局都有一支
-	# 狙击手正对着玩家门口。改成站在车北侧的月台空地上（离车 5.4m，故事上还是"看车的人"），
-	# 到出生点 10.7m，与四张图所有哨位同一条尺子。
+	# 司机（MARKSMAN），离两入口 ≥11m
 	var escort: Enemy = Enemy.new()
 	escort.kind = Enemy.Kind.MARKSMAN
 	root.add_child(escort)
 	escort.position = TRUCK_CREW_POS
-	# escape_marker —— verify 用来断言位置
+	# escape marker（南侧院外）
 	var marker := Marker3D.new()
 	marker.name = "EscapeMarker"
-	marker.position = Vector3(2.0, 1.5, -28.0)
+	marker.position = ESCAPE_MARKER
 	root.add_child(marker)
 	truck.escape_marker_path = marker.get_path()
-	# 倒计时由 DIFF_PLAN[relax/std/hard] = 240/180/120 注入；非商场图没有卡车，读不到也无害。
 	var d := GameState.diff_cfg()
 	truck.escape_countdown = float(d.get("truck_escape", 180.0))
 
 
 # ------------------------------------------------------------
-#  Step 7 — 哨位 / 人质 / 物证（占位）
+#  掩体点（贴 cover 家具；标高按各层楼板）
 # ------------------------------------------------------------
 static func _cover_points(root: Node3D) -> void:
-	# 与北仓同一套：掩体点必须贴在 cover 家具边上，verify 会查。
-	# 标高按 verify 的 COVER_FLOOR=0.5 选：
-	#  - 1F 全部用 y=0 —— pallet/cash_register/display_case/service_counter/table_cafe_round
-	#    的 bot 都在 [-0.5, -0.36]，diff ≤ 0.5；shelf_long / shelf_short / rack_clothes
-	#    这种 1.5~1.85m 高的不去匹配，让 verify 在「同层家具」这一栏把覆盖查干净。
-	#  - 2F 全部用 y=3.7 —— 兼容 rack_clothes/shelf_toppled/theater_seat/display_case 的
-	#    bot 区间 [3.275, 3.7]，diff ≤ 0.5。
 	var holder := Node3D.new()
 	holder.name = "CoverPoints"
 	root.add_child(holder)
 	var defs := [
-		# === 1F（y=0）===
-		# 后仓 pallet_stack 排 5 件后（x=-24+i*2.4, z=-19 平面）——  AI 从 z>0 方向看
-		[Vector3(-24.0, 0.0, -19.6), Vector3(0, 0, 1)],
-		[Vector3(-21.6, 0.0, -19.6), Vector3(0, 0, 1)],
-		[Vector3(-19.2, 0.0, -19.6), Vector3(0, 0, 1)],
-		[Vector3(-16.8, 0.0, -19.6), Vector3(0, 0, 1)],
-		[Vector3(-14.4, 0.0, -19.6), Vector3(0, 0, 1)],
-		# 后仓散 pallet（-18,-19 / -21,-17 / -17,-17）后
-		[Vector3(-18.0, 0.0, -19.6), Vector3(0, 0, 1)],
-		[Vector3(-21.0, 0.0, -17.6), Vector3(0, 0, 1)],
-		[Vector3(-17.0, 0.0, -17.6), Vector3(0, 0, 1)],
-		# 装卸月台 pallet 后：_furniture 里 6 件 + _dock 里 6 件
-		[Vector3(-7.0, 0.0, -10.6), Vector3(0, 0, 1)],
-		[Vector3(-7.0, 0.0, -12.1), Vector3(0, 0, 1)],
-		[Vector3(-7.0, 0.0, -13.6), Vector3(0, 0, 1)],
-		[Vector3(7.0, 0.0, -12.6), Vector3(0, 0, 1)],
-		[Vector3(7.0, 0.0, -14.1), Vector3(0, 0, 1)],
-		[Vector3(7.0, 0.0, -15.6), Vector3(0, 0, 1)],
-		[Vector3(-4.0, 0.0, -19.6), Vector3(0, 0, 1)],
-		[Vector3(5.0, 0.0, -19.6), Vector3(0, 0, 1)],
-		# 食杂 cash_register 3 件后（z=-10.825）
-		[Vector3(-13.0, 0.0, -10.825), Vector3(0, 0, 1)],
-		[Vector3(-11.5, 0.0, -10.825), Vector3(0, 0, 1)],
-		[Vector3(-10.0, 0.0, -10.825), Vector3(0, 0, 1)],
-		# 服务总台 service_counter 后（z=17.5）
-		[Vector3(-18.0, 0.0, 17.5), Vector3(0, 0, -1)],
-		# 餐饮 table_cafe_round 4 张北侧（z=4.5/6.9/9.3/11.7）——  AI 从 z>0 看
-		[Vector3(-22.0, 0.0, 4.5), Vector3(0, 0, 1)],
-		[Vector3(-22.0, 0.0, 6.9), Vector3(0, 0, 1)],
-		[Vector3(-22.0, 0.0, 9.3), Vector3(0, 0, 1)],
-		[Vector3(-22.0, 0.0, 11.7), Vector3(0, 0, 1)],
-		# === 2F（y=3.7）===
-		# 西 rack_clothes 3 件后（z=0.275 / 2.075 / 3.875）
-		[Vector3(-22.0, 3.7, 0.275), Vector3(0, 0, -1)],
-		[Vector3(-22.0, 3.7, 2.075), Vector3(0, 0, -1)],
-		[Vector3(-22.0, 3.7, 3.875), Vector3(0, 0, -1)],
-		# 影城剧院座椅 6 排后排（z=5+1.4*row+0.3, x=-22.6）—— 威胁从 z<-12 来
-		[Vector3(-22.6, 3.7, 5.3), Vector3(0, 0, -1)],
-		[Vector3(-22.6, 3.7, 6.7), Vector3(0, 0, -1)],
-		[Vector3(-22.6, 3.7, 8.1), Vector3(0, 0, -1)],
-		[Vector3(-22.6, 3.7, 9.5), Vector3(0, 0, -1)],
-		[Vector3(-22.6, 3.7, 10.9), Vector3(0, 0, -1)],
-		[Vector3(-22.6, 3.7, 12.3), Vector3(0, 0, -1)],
-		# 北 2F 书店倒塌书架 3 件后（z=-19.275）—— 威胁从 -z>0 看
-		[Vector3(-10.0, 3.7, -19.275), Vector3(0, 0, 1)],
-		[Vector3(-4.0, 3.7, -19.275), Vector3(0, 0, 1)],
-		[Vector3(2.0, 3.7, -19.275), Vector3(0, 0, 1)],
-		# 北 2F 书店短书架 3 件后（z=-20.225）
-		[Vector3(-12.0, 3.7, -20.225), Vector3(0, 0, 1)],
-		[Vector3(0.0, 3.7, -20.225), Vector3(0, 0, 1)],
-		[Vector3(12.0, 3.7, -20.225), Vector3(0, 0, 1)],
-		# 南 2F 商铺短货架 4 件前（z=20.225）
-		[Vector3(-10.0, 3.7, 20.225), Vector3(0, 0, -1)],
-		[Vector3(-4.0, 3.7, 20.225), Vector3(0, 0, -1)],
-		[Vector3(2.0, 3.7, 20.225), Vector3(0, 0, -1)],
-		[Vector3(8.0, 3.7, 20.225), Vector3(0, 0, -1)],
-		# 东 2F 街机厅机柜 5 件西侧（x=22.5）—— 威胁从 -x>0 来
-		[Vector3(22.5, 3.7, -14.0), Vector3(1, 0, 0)],
-		[Vector3(22.5, 3.7, -12.9), Vector3(1, 0, 0)],
-		[Vector3(22.5, 3.7, -11.8), Vector3(1, 0, 0)],
-		[Vector3(22.5, 3.7, -10.7), Vector3(1, 0, 0)],
-		[Vector3(22.5, 3.7, -9.6), Vector3(1, 0, 0)],
+		# B1（停车区：箱子当掩体，见 _furniture 的对应 box_low）
+		[Vector3(-16.0, Y_B1, 14.6), Vector3(0, 0, 1)],
+		[Vector3(-22.0, Y_B1, 5.4), Vector3(0, 0, 1)],
+		[Vector3(12.0, Y_B1, 3.6), Vector3(0, 0, 1)],
+		# 1F
+		[Vector3(-24.0, 0.0, -17.6), Vector3(0, 0, 1)],
+		[Vector3(-6.0, 0.0, -16.4), Vector3(0, 0, 1)],
+		[Vector3(-1.0, 0.0, -17.4), Vector3(0, 0, 1)],
+		[Vector3(13.0, 0.0, -17.4), Vector3(0, 0, 1)],
+		[Vector3(-22.0, 0.0, -8.6), Vector3(0, 0, 1)],
+		[Vector3(-22.0, 0.0, 10.6), Vector3(0, 0, 1)],
+		[Vector3(-22.0, 0.0, 13.4), Vector3(0, 0, 1)],
+		[Vector3(22.0, 0.0, -8.6), Vector3(0, 0, 1)],
+		[Vector3(22.0, 0.0, -4.6), Vector3(0, 0, 1)],
+		[Vector3(-22.0, 0.0, 19.4), Vector3(0, 0, -1)],
+		[Vector3(-18.0, 0.0, 19.4), Vector3(0, 0, -1)],
+		[Vector3(0.0, 0.0, 20.2), Vector3(0, 0, -1)],
+		[Vector3(4.0, 0.0, 22.6), Vector3(0, 0, -1)],
+		[Vector3(8.0, 0.0, 19.2), Vector3(0, 0, -1)],
+		[Vector3(16.5, 0.0, 19.7), Vector3(0, 0, -1)],
+		[Vector3(-1.5, 0.0, -12.9), Vector3(0, 0, -1)],
+		[Vector3(1.5, 0.0, -12.9), Vector3(0, 0, -1)],
+		# 2F
+		[Vector3(-22.0, 3.7, -18.3), Vector3(0, 0, 1)],
+		[Vector3(-4.0, 3.7, -18.2), Vector3(0, 0, 1)],
+		[Vector3(2.0, 3.7, -18.2), Vector3(0, 0, 1)],
+		[Vector3(8.0, 3.7, -18.3), Vector3(0, 0, 1)],
+		[Vector3(-22.0, 3.7, -6.8), Vector3(0, 0, 1)],
+		[Vector3(-22.0, 3.7, 8.2), Vector3(0, 0, 1)],
+		[Vector3(22.0, 3.7, -6.8), Vector3(0, 0, 1)],
+		[Vector3(22.0, 3.7, 8.2), Vector3(0, 0, 1)],
+		[Vector3(-17.0, 3.7, 19.7), Vector3(0, 0, -1)],
+		[Vector3(8.0, 3.7, 20.2), Vector3(0, 0, -1)],
+		[Vector3(16.0, 3.7, 19.7), Vector3(0, 0, -1)],
+		[Vector3(22.0, 3.7, 21.7), Vector3(0, 0, -1)],
+		[Vector3(-4.0, 3.7, -22.4), Vector3(0, 0, -1)],
+		# 3F
+		[Vector3(-17.0, 8.3, -19.2), Vector3(0, 0, 1)],
+		[Vector3(-14.0, 3.7 + 4.6, -19.2), Vector3(0, 0, 1)],
+		[Vector3(-20.0, 8.3, -19.2), Vector3(0, 0, 1)],
+		[Vector3(-17.0, 8.3, -14.2), Vector3(0, 0, 1)],
+		[Vector3(-2.0, 8.3, -17.2), Vector3(0, 0, 1)],
+		[Vector3(10.0, 8.3, -17.2), Vector3(0, 0, 1)],
+		[Vector3(12.0, 8.3, -12.8), Vector3(0, 0, 1)],
+		[Vector3(21.0, 8.3, -17.2), Vector3(0, 0, 1)],
+		[Vector3(22.0, 8.3, 9.2), Vector3(0, 0, 1)],
 	]
 	for d in defs:
 		var cp := Node3D.new()
@@ -985,7 +1024,7 @@ static func _cover_points(root: Node3D) -> void:
 
 
 # ------------------------------------------------------------
-#  Step 7 — spawn 接口（与北仓同款；SPAWNS 数组 Step 7 写满）
+#  Step 7 — spawn 接口
 # ------------------------------------------------------------
 static var _used: Array[Vector3] = []
 
@@ -1004,12 +1043,11 @@ static func enemy_pick(sd: int) -> Array[int]:
 	return indices
 
 
-## 商场三档排布（休闲 / 标准 / 硬核）。DIFF_PLAN 是按别墅 12 嫌犯设计的，商场面积约 2.5 倍，
-## 所以不直接套用人数，而是按档位映射：9→14、12→18、14→22（plan §6.2 Q5）。
+## 商场三档（休闲 / 标准 / 硬核）：四层结构 + 约 30 个哨位，比旧版（14/18/22）上调。
 const MALL_PLANS := [
-	{"enemies": 14, "marksmen": 2, "rush": 4},
-	{"enemies": 18, "marksmen": 3, "rush": 5},
-	{"enemies": 22, "marksmen": 4, "rush": 6},
+	{"enemies": 20, "marksmen": 3, "rush": 3},
+	{"enemies": 26, "marksmen": 4, "rush": 3},
+	{"enemies": 32, "marksmen": 5, "rush": 4},
 ]
 
 
@@ -1024,11 +1062,7 @@ static func mall_plan(plan: Dictionary) -> Dictionary:
 	return MALL_PLANS[1]
 
 
-## 「每局必有截击位」的洗牌保底已删（2026-10-11 据守改造）。
-## 它当初是为了修「月台/正门 0 名 rush」才加的：正门那两处 (±1,-19) 离出生点 2m、
-## 永远被 9m 安全圈剔掉，月台那两处能否进前 N 全凭运气。但"每局必有主动出击的人"
-## 与「反应小组 0~2 个、按房间配置在地图数据里」是两回事 —— 现在反应小组就是表里
-## 明写 behavior="rush" 的那两格，抽没抽中都是合法结果，不再拿交换去凑。
+## 行为：表里明写 > 默认（其余一律据守）
 static func _behavior_for(p: Vector3) -> String:
 	for def in SPAWNS:
 		if (def["pos"] as Vector3) == p and String(def.get("behavior", "")) != "":
@@ -1040,45 +1074,33 @@ static func assign_kinds(picked: Array, plan: Dictionary) -> Dictionary:
 	var long_shot: Array[int] = []
 	for idx in picked:
 		var p: Vector3 = SPAWNS[idx]["pos"]
-		# 屋顶 + 中庭二楼挑空岗哨 = 远视，优先 marksmen
-		if p.y > 7.0 or (p.y > 3.0 and absf(p.x) < 6.0 and absf(p.z) < 8.0):
+		# 3F / 2F 环廊岗 = 远视位，优先 marksmen
+		if p.y > 7.0 or (p.y > 3.0 and absf(p.x) < 14.0 and absf(p.z) < 16.0):
 			long_shot.append(idx)
 	var kinds := {}
-	for i in mini(int(plan.get("marksmen", 3)), long_shot.size()):
+	for i in mini(int(plan.get("marksmen", 4)), long_shot.size()):
 		kinds[long_shot[i]] = Enemy.Kind.MARKSMAN
-	var rush_left := int(plan.get("rush", 5))
+	var rush_left := int(plan.get("rush", 3))
 	for idx in picked:
 		if rush_left <= 0:
 			break
 		var q: Vector3 = SPAWNS[idx]["pos"]
 		if kinds.has(idx):
 			continue
-		# 反应小组的兵种只跟着姿态走。
-		# 原来这里写的是 `q.z > 20.0`（正门其实在北墙 z=-22，永远匹配不到），
-		# 而且会把 RUSH 兵种发给显式 hold 的月台岗 —— 冲锋兵蹲着守点，兵种和行为互相打架。
 		if _behavior_for(q) == "rush":
 			kinds[idx] = Enemy.Kind.RUSH
 			rush_left -= 1
-	# 第二段兜底已删（2026-10-11 据守改造）：原来名额没填满就"往月台门口一带(z<-6 且 x∈[-1,5])补 RUSH 兵种"。
-	# 在"其余默认 patrol"的旧世界里那是"迎玩家"；据守改造之后那些岗全是 hold，补进去就是冲锋兵蹲着守点，
-	# 正是 `商场冲锋兵种从不发给 hold 岗` 那条断言要拦的事。反应小组有几个，只看表里明写了几个 rush。
 	return kinds
 
 
 static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary = {}) -> int:
 	if SPAWNS.is_empty():
 		return 0
-	# 商场图标准档 18 嫌犯——DIFF_PLAN 是按 12 嫌犯设计的（前两图契约值不动），
-	# 这里按 plan §6.2 Q5 ★ 推荐：14/18/22 写自己的 PLAN_STD。
-	# 以前这里无条件 `use_plan = PLAN_STD`，结果商场三档难度人数完全一样（注释写着 14/18/22 却没兑现）。
-	# 现在按传进来的 DIFF_PLAN 档位映射到商场自己的表；没传 = 标准档（回归契约 18 人不变）。
 	var use_plan := mall_plan(plan)
 	seed(sd)
 	_used.clear()
 	var indices := enemy_pick(sd)
 	var n_pick := mini(int(use_plan["enemies"]), indices.size())
-	# （这里原来有一句 `_ensure_rush_post(indices, n_pick)`：洗牌保底"每局必有截击位"，
-	#  与「反应小组 0~2 个、由地图数据明写」冲突，2026-10-11 据守改造删掉。抽不抽中得到都是合法结果。）
 	var picked := indices.slice(0, n_pick)
 	var holder := Node3D.new()
 	holder.name = "Enemies"
@@ -1095,9 +1117,7 @@ static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary = {}) -> int:
 		e.position = pos + Vector3(randf_range(-0.6, 0.6), 0.0, randf_range(-0.6, 0.6))
 		for p in def["patrol"]:
 			e.patrol_points.append(p)
-		# 商场特有小队：装卸月台 0 / 后仓 1 / 中庭 2 / 2F 回廊 3 / 屋顶 4
 		e.squad_id = _squad_of(pos)
-		# 行为：直接读 SPAWNS["behavior"]，否则按 _behavior_at 推
 		var desired: String = String(def.get("behavior", ""))
 		if desired == "":
 			desired = _behavior_at(pos)
@@ -1108,15 +1128,13 @@ static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary = {}) -> int:
 
 
 static func _squad_of(pos: Vector3) -> int:
-	if pos.z < -10.0:
-		return 0      # 装卸月台
-	if pos.z > 15.0:
-		return 1      # 后仓
+	if pos.y < -2.0:
+		return 0      # B1
 	if pos.y > 7.0:
-		return 4      # 屋顶
+		return 3      # 3F
 	if pos.y > 3.5:
-		return 3      # 2F 回廊
-	return 2          # 1F 中庭 / 商铺
+		return 2      # 2F
+	return 1          # 1F
 
 
 static func spawn_hostages(root: Node3D, sd: int) -> int:

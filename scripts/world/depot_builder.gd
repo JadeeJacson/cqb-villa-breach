@@ -185,6 +185,13 @@ static func _ground(nav: Node3D) -> void:
     LB._slab(nav, LB.M_GRASS, -14.0, -10.0, -8.0, 12.0, 0.0, "grass")
     LB._slab(nav, LB.M_GRASS, 9.0, 13.0, -8.0, 12.0, 0.0, "grass")
     LB._slab(nav, LB.M_GRASS, -14.0, 13.0, 12.0, 14.0, 0.0, "grass")
+    # 2026-10-13 边界封口：草地铺到 x[-14,13] z[-12,14]，沿草沿一圈闭合围墙，
+    # 堵住"绕出铁网缺口上草地、从草沿掉出世界"的路（体检 edges 类的主来源）。
+    var bm := Effects.mat(LB.M_FENCE)
+    LB._box_body(nav, bm, Vector3(27.3, 2.3, 0.3), Vector3(-0.5, 1.15, -11.85))
+    LB._box_body(nav, bm, Vector3(27.3, 2.3, 0.3), Vector3(-0.5, 1.15, 13.85))
+    LB._box_body(nav, bm, Vector3(0.3, 2.3, 26.0), Vector3(-13.85, 1.15, 1.0))
+    LB._box_body(nav, bm, Vector3(0.3, 2.3, 26.0), Vector3(12.85, 1.15, 1.0))
 
 
 # ============================================================
@@ -259,15 +266,29 @@ static func _underground(nav: Node3D) -> void:
     LB._box_body(nav, m, Vector3(UG_T, UG_Y_TOP - UG_Y_BOT, 15.0),
             Vector3(-7.0, (UG_Y_TOP + UG_Y_BOT) * 0.5, 0.5))
 
-    # ----- 梯井：12 级台阶从地下储藏间底部 y=-2.4 到库房地面 y=0 -----
-    # 位置 x[-9, -7] × z[-7, -4]（与库房地面挖空区齐平）
-    # 12 级 × 0.2m 高 = 2.4m 总高，12 级 × 0.25m 深 = 3m 总深
-    # 起点（i=0）y=-2.3, z=-6.875（中心）；终点（i=11）y=-0.1, z=-4.125（中心）
+    # ----- 梯井：整块斜板从地下通道（z=-4, y=-2.4）向北升到库房地面（z=-7, y=0）-----
+    # 2026-10-13 两处重做：
+    # ① **楼梯掉头**——原方向低端在 z=-7（远离通道门 z=-2 的一侧），人从门往北走
+    #   先钻到台阶底下（净空 2.2→0.2m），永远到不了第一级；掉头后低端 z=-4 正接
+    #   通道北端，出门即上梯。
+    # ② **踏步盒 → 整块斜板**——逐级踏步盒烘焙出来互不相连（别墅/商场同一铁律）。
+    # 坡度 38.7°（<50°）；北端头潜入库房地坪下方 0.15m 齐平融合；南端头潜入通道地板。
+    var ramp_angle := atan2(2.4, 3.0)
+    var ramp_len := sqrt(3.0 * 3.0 + 2.4 * 2.4)
+    var ramp_lip := (ramp_len + 0.3) * 0.5 * sin(ramp_angle) + 0.12 * cos(ramp_angle)
+    var well_ramp := LB._box_body(nav, m, Vector3(2.0, 0.24, ramp_len + 0.3),
+            Vector3(-8.0, -ramp_lip, -5.5), 0.0, "wood")
+    well_ramp.rotation.x = ramp_angle
+    # 视觉踏步（不参与碰撞）
     for i in range(12):
-        var step_y := UG_Y_BOT + (i + 0.5) * 0.2
-        var step_z := -7.0 + (i + 0.5) * 0.25
-        LB._box_body(nav, m, Vector3(2.0, 0.2, 0.25),
-                Vector3(-8.0, step_y, step_z))
+        var t := (i + 0.5) / 12.0
+        LB._box_visual(nav, m, Vector3(2.0, 0.09, 3.0 / 12.0 * 0.9),
+                Vector3(-8.0, -2.4 + 2.4 * t - 0.06, -4.0 - 3.0 * t))
+    # 库房侧井口三边护栏（南/东/西，1.0m；北边是梯口不拦）——防走空掉进梯井
+    var rm := Effects.mat(LB.M_FENCE)
+    LB._box_body(nav, rm, Vector3(2.3, 1.0, 0.15), Vector3(-8.0, 0.5, -3.925))
+    LB._box_body(nav, rm, Vector3(0.15, 1.0, 3.2), Vector3(-6.925, 0.5, -5.5))
+    LB._box_body(nav, rm, Vector3(0.15, 1.0, 3.2), Vector3(-9.075, 0.5, -5.5))
 
 
 static func _shell(nav: Node3D) -> void:
@@ -295,6 +316,7 @@ static func _fence(nav: Node3D) -> void:
     LB._box_body(nav, fm, Vector3(6.0, 2.3, 0.3), Vector3(6.0, 1.15, 12.0))
     LB._box_body(nav, fm, Vector3(0.3, 2.3, 8.0), Vector3(-10.0, 1.15, 8.0))
     LB._box_body(nav, fm, Vector3(0.3, 2.3, 8.0), Vector3(9.0, 1.15, 8.0))
+    LB._box_body(nav, fm, Vector3(6.4, 1.6, 0.3), Vector3(0.0, 0.8, 12.0))   # 大门缺口横杠（铁门关上）
 
 
 # ============================================================

@@ -28,10 +28,12 @@ var menu_cam: Camera3D
 var enemy_count := 0
 var hostage_count := 0
 var evidence_count := 0
+var level_ready := false         # bake+spawn 全部走完（verify 等它，别数半建成场景）
 var _menu_time := 0.0
 
 
 func _ready() -> void:
+    level_ready = false
     # 不设置 PROCESS_MODE_ALWAYS：暂停必须真的冻住敌人、玩家与计时
     if GameState.fullscreen:
         get_window().mode = Window.MODE_FULLSCREEN
@@ -42,6 +44,20 @@ func _ready() -> void:
     await get_tree().physics_frame
     await get_tree().physics_frame
     map.bake_nav(self)
+    # 等异步烘焙完成再继续（解析线程与下面的生怪并发会把烤网变成非确定性的二态——
+    # 2026-10-14：同一份种子，商场 B1/1F 北带刷怪点时在网时不在，失败坐标集逐跑逐字
+    # 复现；同步烤在 _ready 语境下实测确定性炸出 0 人，不可用，见账本）。
+    # **三个信号陷阱，全踩过**：① `while not region.bake_finished` 是永假循环
+    # （bake_finished 是信号对象，取反恒 false，循环体一次不跑）；
+    # ② await 只保证线程完成，不保证网已并入地图——随后立刻 map_force_update；
+    # ③ 极端形态是空网（0 多边形），要兜底重烤。
+    var nav_region := get_node_or_null("NavRegion") as NavigationRegion3D
+    if nav_region != null:
+        await nav_region.bake_finished
+        if nav_region.navigation_mesh.get_polygon_count() == 0:
+            push_warning("navmesh 异步烘焙产出空网，同步重烤一次")
+            nav_region.bake_navigation_mesh(false)
+        NavigationServer3D.map_force_update(get_world_3d().navigation_map)
     # 布点只问行动表要一张「这一局开局留几个人」的排布：守点局只留一半（另一半靠增援送进来），
     # 突袭局留四分之三（对手是时间不是人数），清剿行返回的就是 GameState.diff_cfg() 本身
     enemy_count = map.spawn_enemies(self, GameState.pending_seed,
@@ -56,6 +72,7 @@ func _ready() -> void:
     enemy_count = maxi(enemy_count, on_field)
     hostage_count = map.spawn_hostages(self, GameState.pending_seed)
     evidence_count = map.spawn_evidence(self, GameState.pending_seed)
+    level_ready = true
 
     # 图外兜底（掉出地图的人捞回最后踩实点）：只搬坐标、不进任何结算账
     var net := WorldNet.new()

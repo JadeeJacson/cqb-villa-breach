@@ -106,7 +106,8 @@ func _spawn_one(kind: int) -> bool:
     for i in ingress.size():
         var idx := (_cursor + i) % ingress.size()
         var raw: Vector3 = ingress[idx]
-        if not Objectives.ingress_ok(raw, player.global_position, fwd, min_d, max_align):
+        if not Objectives.ingress_ok(raw, player.global_position, fwd, min_d, max_align,
+                GameState.mission):
             continue
         if not _hidden_from(eye, raw):
             skipped_view += 1

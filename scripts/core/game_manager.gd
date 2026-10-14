@@ -23,6 +23,7 @@ var shots_hit := 0
 var damage_taken := 0.0
 var headshots := 0
 var executed := 0            # 击杀已投降者数
+var roe_violations := 0      # 对犹豫中的人开枪（4C；警告射击不算 —— 没打中就不触发）
 var hostage_total := 0
 var hostage_rescued := 0
 var hostage_killed := 0      # 只要 >0 这一局就已经砸了
@@ -35,6 +36,7 @@ var _handled := {}           # instance_id -> true：此人已被击毙或已戴
 func _ready() -> void:
     EventBus.enemy_died.connect(_on_enemy_died)
     EventBus.enemy_surrendered.connect(_on_enemy_surrendered)
+    EventBus.roe_violated.connect(_on_roe_violated)
     EventBus.enemy_arrested.connect(_on_enemy_arrested)
     EventBus.hostage_died.connect(_on_hostage_died)
     EventBus.hostage_rescued.connect(_on_hostage_rescued)
@@ -58,6 +60,7 @@ func begin(total: int, hostages: int = 0, evidences: int = 0) -> void:
     damage_taken = 0.0
     headshots = 0
     executed = 0
+    roe_violations = 0
     hostage_total = hostages
     hostage_rescued = 0
     hostage_killed = 0
@@ -154,6 +157,10 @@ func _on_enemy_died(enemy: Node) -> void:
     kills += 1
 
 
+func _on_roe_violated(_enemy: Node) -> void:
+    roe_violations += 1
+
+
 ## 反水的敌人会再次投降：按敌人身份计一次，否则 surrenders 能超过总人数
 func _on_enemy_surrendered(enemy: Node) -> void:
     var eid := enemy.get_instance_id()
@@ -231,7 +238,8 @@ func rank(won: bool) -> String:
     var half_in_custody := enemy_total > 0 and arrests * 2 >= enemy_total
     # S 再多一条：屋里绑着的人一个不落全送出去 —— 只清怪不搜房算不上干净行动
     var all_rescued := hostage_total == 0 or hostage_rescued >= hostage_total
-    if executed == 0 and half_in_custody:
+    # 对犹豫中的人开过枪：与处决同档 —— 枪法再好也换不回 S/A（4C 制作人口径）
+    if executed == 0 and roe_violations == 0 and half_in_custody:
         if all_rescued and elapsed < float(p[0]) and acc >= 0.5 and damage_taken <= 25:
             return "S"
         if elapsed < float(p[1]) and acc >= 0.32 and damage_taken <= 60:
@@ -272,6 +280,7 @@ func _finish(won: bool) -> void:
         "damage_taken": damage_taken,
         "headshots": headshots,
         "executed": executed,
+        "roe_violations": roe_violations,
         "hostage_total": hostage_total,
         "hostage_rescued": hostage_rescued,
         "hostage_killed": hostage_killed,

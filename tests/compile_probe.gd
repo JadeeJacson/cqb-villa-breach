@@ -38,6 +38,8 @@ const TARGETS := [
     "res://tests/probe_gunhold.gd",
     "res://tests/probe_prop.gd",
     "res://tests/probe_enemy_rig.gd",
+    "res://tests/probe_floorplan.gd",
+    "res://scripts/world/floors.gd",
     "res://tests/probe_guns.gd",
     "res://tests/probe_kitdump.gd",
     "res://tests/probe_glb_plumb.gd",

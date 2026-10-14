@@ -85,7 +85,8 @@ func _ready() -> void:
     EventBus.truck_escaped.connect(_on_truck_escaped)
     EventBus.objective_beat.connect(_on_objective_beat)
     # 商场图专属：truck_enabled 标志由 main.gd 启动时设
-    _truck_enabled = (GameState.mission == 2)
+    # 2026-10-13 missions 对调：商场从 2 号位挪到 3 号终章位
+    _truck_enabled = (GameState.mission == 3)
 
 
 func bind_player(p: Player) -> void:

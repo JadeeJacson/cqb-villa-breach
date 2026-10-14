@@ -85,12 +85,12 @@ func _physics_process(delta: float) -> void:
 		if _is_disabled() or _flipped or _is_stalled():
 			linear_velocity = Vector3.ZERO
 			return
-		# 沿 -Z 方向加速（装卸月台朝南开，z 越小越远离商场）
-		var target := Vector3(0, 0, -8.0)
+		# 沿 +Z 方向加速（2026-10-13 重构：装卸月台在南墙 z=+24，z 越大越远离商场）
+		var target := Vector3(0, 0, 8.0)
 		apply_central_force(target * mass)
 		# 检测越过 escape_marker
 		var marker := get_node_or_null(escape_marker_path) as Marker3D
-		if marker != null and global_position.z < marker.global_position.z - 0.5:
+		if marker != null and global_position.z > marker.global_position.z + 0.5:
 			state = State.ESCAPED
 			EventBus.truck_escaped.emit()
 

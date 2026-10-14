@@ -42,7 +42,7 @@ func _ok(cond: bool, msg: String) -> void:
 func _ready() -> void:
     # 3 = 第四张图的编号（还没进 missions 表）。必须设：`LB.surface_at` 里那条
     # 「车道补判」只在 mission==0 时生效，别墅的 LANES 矩形会压到本图的南草带上。
-    GameState.mission = 3
+    GameState.mission = 2
     GameState.difficulty = 1
     Motel.build(self)
     await get_tree().physics_frame
@@ -113,7 +113,7 @@ func _mission_table() -> void:
     # 菜单那一层认不认这张图：scenario_name() 走的是 Scenarios.lookup(mission, op)，
     # 这张表是并行另一路新加的——没有旅舍的行就必须能退回"清剿"现场合成，不然一点开就是报错
     var keep := GameState.mission
-    GameState.mission = 3
+    GameState.mission = 2
     var nm := GameState.scenario_name()
     _ok(nm.find("旅舍") >= 0, "主菜单的任务按钮念得出这张图：%s" % nm)
     GameState.cycle_mission()
@@ -121,7 +121,7 @@ func _mission_table() -> void:
     # 停在这张图时，读档带来却这张图没排上的玩法必须回落 ——
     # 否则屏幕上写着「夜栖旅舍 · 守点」、判据跑的却是清剿，那是在撒谎（另一路把回落做在 lookup 里，
     # 这条断言钉的是"这张图真吃到了那个回落"，不是回落函数本身存在）
-    GameState.mission = 3
+    GameState.mission = 2
     GameState.op = 2
     var back := Scenarios.lookup(3, 2)
     _ok(int(back.get("op", -1)) == 0 and String(back.get("op_name", "")).find("清剿") >= 0,

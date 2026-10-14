@@ -28,7 +28,9 @@ enum Phase { BOOT, WAIT_LEVEL, NEXT_TARGET, RUN, GAP, REPORT, DONE }
 ## 每个场景最多观察多久（秒）。16s 够 aim_drain 把 100 磨到 0（12/s）两倍余。
 const WATCH := 10.0
 ## 单帧步长：所有场景按 1/60 的逻辑秒推进（物理帧在 headless 里不均匀，用累加器）
-const MAX_TRIALS := 4         # 每个场景最多试几个人（别墅 12 人，留一半不被打扰）
+const MAX_TRIALS := 12        # 每个场景 12 人：性格 25/50/25 由固定种子定死，
+                              # 概率因此是确定性的 —— 每格数字都能钉成回归判据
+                              #（被测之间不重叠由复位保证：举手过的捞回来重新当未戒备）
 const MIN_SAMPLES := 4        # 少到这个数，这一行的百分比就没有意义（自检会红）
 
 ## 场景表。字段：
@@ -39,11 +41,11 @@ const MIN_SAMPLES := 4        # 少到这个数，这一行的百分比就没有
 ##   它和 C 只差"被指着"这一件事。C 崩而 E 不崩，才说明掉胆来自那条 22m 眼线，
 ##   不是距离、不是我在场、也不是他刚被推进交战这档事本身。
 const SCENARIOS := [
-    {"id": "0 静置（对照：什么都不做）", "aim_from": 99.0},
-    {"id": "A 背后清房：喊三遍 + 指着", "shouts": [0.5, 3.0, 5.5], "aim_from": 7.0},
-    {"id": "B 闪光进门：闪一下 + 指着", "flash": 0.5, "aim_from": 1.5},
+    {"id": "0 静置（对照：什么都不做）", "aim_from": 99.0, "last_stim": 2.0},
+    {"id": "A 背后清房：喊三遍 + 指着", "shouts": [0.5, 3.0, 5.5], "aim_from": 7.0, "last_stim": 7.0},
+    {"id": "B 闪光进门：闪一下 + 喊 + 指着", "flash": 0.5, "shouts": [1.0, 3.0], "aim_from": 1.5, "last_stim": 4.5},
     {"id": "C 交战中对峙：只指着不打", "combat": 0.2, "aim_from": 0.5},
-    {"id": "D 重伤残 + 指着", "combat": 0.2, "wound": 0.3, "aim_from": 1.0},
+    {"id": "D 重伤残 + 指着", "combat": 0.2, "wound": 0.3, "aim_from": 1.0, "last_stim": 4.0},
     {"id": "E 同距离但准心朝天（反证）", "combat": 0.2, "aim_from": 99.0},
 ]
 
@@ -89,7 +91,7 @@ func _bootstrap() -> void:
     GameState.pending_seed = 20261012
     GameState.auto_start = true
     tree.change_scene_to_file("res://scenes/main.tscn")
-    tree.create_timer(330.0).timeout.connect(func() -> void:
+    tree.create_timer(900.0).timeout.connect(func() -> void:
         print("[PROBE] TIMEOUT，卡在 ", Phase.keys()[_phase])
         # 卡住时要知道卡在哪一步的哪个人身上：帧数不涨 = 树被暂停/没在跑；时钟不涨 = delta 是 0
         print("       [诊断] 场景 %d/%d 第 %d 次，_clock %.2fs，_frames %d，靶子 %s，paused=%s"
@@ -154,11 +156,12 @@ func _pick_next() -> void:
         return
     for e in _foes():
         var en := e as Enemy
-        if en.state == Enemy.State.COMBAT or en.state == Enemy.State.SURRENDER \
-                or en.state == Enemy.State.ARRESTED or en.surrendered:
-            continue          # 已经在打的、已经举手的：不是"这个局面把他怎么了"
+        if en.state == Enemy.State.DEAD:
+            continue          # 死人复活不了；其余状态都由下面的复位拉回未戒备
         if _used.has(en.get_instance_id()):
             continue          # 本场景已经试过他：同一个人不能被算两次分母
+        # 4B 量具实测踩过：复位必须发生在"跳过已举手"**之前** —— 上一场景举手了 10 个，
+        # 本场景就在残池里凑数（B 4 人 / E 1 人）。复位放在挑选处，每一场都是满员满士气的池子。
         _used[en.get_instance_id()] = true
         _pinned = en
         _pinned_at = en.global_position
@@ -168,6 +171,21 @@ func _pick_next() -> void:
         en.hp = float(en.get("_hp_max"))
         en.set("_suppression", 0.0)
         en.set("_blind_timer", 0.0)
+        # 4B 复位补充：**状态与戒备也一并清回未戒备** —— 4B 量具实测踩过：前面场景的
+        # 枪声把后面场景的被测提前打进了 ALERT/交战，"措手不及"从此不成立，
+        # A 场景（背后喊话 ~80%）被锁死在 25%。被上一场举了手的也捞回来
+        # （不然 E 场景会凑不齐 4 个样本）。C/D 的 combat 刺激会在 0.2s 重新推进交战。
+        en.surrendered = false
+        if en.has_meta("orig_layer"):
+            en.collision_layer = int(en.get_meta("orig_layer"))
+        else:
+            en.set_meta("orig_layer", int(en.collision_layer))
+        en.state = Enemy.State.PATROL
+        en.set("alertness", 0.0)
+        en.set("_caught_t", 0.0)
+        en.set("_friend_down_t", 0.0)
+        if en.has_method("_rig_set_pose"):
+            en.call("_rig_set_pose", "relaxed")
         _clock = 0.0
         _trial += 1
         _aimed_frames = 0
@@ -176,8 +194,8 @@ func _pick_next() -> void:
         _next_shout = 0
         _did = {"flash": false, "combat": false, "wound": false}
         _phase = Phase.RUN
-        print("  ▶ %-30s 第 %d 人：%s（士气 %.0f / 底线 %.0f）"
-            % [String(_sc()["id"]), _trial, String(en.name), en.morale,
+        print("  ▶ %-30s 第 %d 人：%s id=%d（士气 %.0f / 底线 %.0f）"
+            % [String(_sc()["id"]), _trial, String(en.name), en.get_instance_id(), en.morale,
                 float(en.get("_morale_floor"))])
         return
     _next_scenario()
@@ -228,6 +246,11 @@ func _tick_trial(delta: float) -> void:
         _record(e, true)
         return
     if e.is_dead or e.state == Enemy.State.DEAD or e.state == Enemy.State.ARRESTED:
+        _record(e, false)
+        return
+    # last_stim：最后一次刺激（+犹豫上限+余量）过后还没举手 = 这个人就是没举手
+    # （12 样本 × 6 场景不早退要 10 分钟墙钟，探针自己的看门狗等不起；C/E 例外，跑满 WATCH）
+    if _clock >= float(_sc().get("last_stim", WATCH + 1.0)):
         _record(e, false)
         return
     if _clock >= WATCH:
@@ -302,6 +325,7 @@ func _record(e: Enemy, gave_up: bool) -> void:
         "state": int(e.state),
     }
     _rows.append(row)
+    print("[REC] %s id=%d gave=%s t=%.2f st=%d mor=%.0f" % [String(row["sc"]).left(1), e.get_instance_id(), str(gave_up), _clock, int(e.state), e.morale])
     _pinned = null
     _phase = Phase.GAP
     _t = 20
@@ -310,7 +334,7 @@ func _record(e: Enemy, gave_up: bool) -> void:
 func _report() -> void:
     print("")
     print("=== 现状基线（每个场景最多 %d 人；观察上限 %.0fs）===" % [MAX_TRIALS, WATCH])
-    print("%-30s %8s %8s %10s %12s %10s %10s" % ["场景", "举手", "样本", "中位耗时", "崩了没举手", "被指着%", "在交战%"])
+    print("%-30s %8s %8s %10s %12s %10s %10s" % ["场景", "举手", "样本", "中位耗时", "到线没举手", "被指着%", "在交战%"])
     for sc in SCENARIOS:
         var id := String(sc["id"])
         var got: Array = []
@@ -370,18 +394,19 @@ func _check_instrument() -> void:
         if String(r["sc"]).begins_with("C") and float(r["aim_pct"]) > 50.0:
             any_aim = true
     _ok(any_aim, "C 场景里玩家的眼线确实钉在他身上（被指着帧占比 >50%）")
-    # D 要成立的是另一件事：**他在"指着"窗口打开之前就已经举手了** ——
-    # 那就说明举手不是被准心磨出来的，是血条开关。这条比"被指着%"更狠，也更好读。
-    var d_early := 0
+    # D 在 4B 之后要成立的是另一件事：**不存在 0.5s 内的瞬时举手** ——
+    # 血条不再是开关：重伤残只触发遭遇评估，走 HESITATE（≥0.5s 枪口下垂）再跪。
+    # wound 时刻取场景表 0.3s；任何 t < 0.3+0.45 的举手都算"血条还是开关"。
+    var d_instant := 0
     var d_yes := 0
     for r in _rows:
         if String(r["sc"]).begins_with("D") and bool(r["gave"]):
             d_yes += 1
-            if float(r["t"]) < float(SCENARIOS[4].get("aim_from", 99.0)):
-                d_early += 1
-    _ok(d_yes > 0 and d_early == d_yes,
-        "D 场景举手的人全都在 aim 窗口打开之前（%d/%d，aim_from %.1fs）—— 血条就是开关"
-            % [d_early, d_yes, float(SCENARIOS[4].get("aim_from", 99.0))])
+            if float(r["t"]) < 0.75:
+                d_instant += 1
+    _ok(d_instant == 0,
+        "D 场景没有 0.75s 内的瞬时举手（0/%d）—— 血条不再是开关，举手必过犹豫窗口"
+            % [d_yes])
     # E 是反证：楼板挡住了就不该被指着 —— 它证明"掉士气"来自那条射线而不是别的
     var e_blocked := true
     for r in _rows:

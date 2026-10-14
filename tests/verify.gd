@@ -24,6 +24,7 @@ const Missions = preload("res://scripts/world/missions.gd")
 ## 玩法层两张表（图 × 玩法）。运行时那一段（真开五局）在 tests/verify_ops.tscn，
 ## 这里只钉"表本身不能自相矛盾"那部分 —— 它不建场景、不加十几分钟，却是别人一改表就会破的那道契约。
 const Objectives = preload("res://scripts/world/objectives.gd")
+const Floors = preload("res://scripts/world/floors.gd")
 const Scenarios = preload("res://scripts/world/scenarios.gd")
 const Motel = preload("res://scripts/world/motel_builder.gd")
 const MallBuilder = preload("res://scripts/world/mall_builder.gd")
@@ -1145,6 +1146,8 @@ func _check_structure() -> void:
             dq.transform = Transform3D(Basis.IDENTITY, leaf_center + nrm * off)
             if not sp.intersect_shape(dq, 1).is_empty():
                 misaligned += 1
+                misaligned += 1
+                break
                 break
     _ok(misaligned == 0, "每扇门都对得上墙洞（%d 扇错位）" % misaligned)
     var nav := _main.get_node_or_null("NavRegion") as NavigationRegion3D
@@ -1290,6 +1293,29 @@ func _check_scenario_table() -> void:
     _ok(not Objectives.inside_zone(Vector3(-5.8, 3.3, 0.2), Vector3(-5.75, 0.1, 0.0), 3.2)
             and Objectives.inside_zone(Vector3(-4.0, 0.9, 1.5), Vector3(-5.75, 0.1, 0.0), 3.2),
             "站没站进圈：跨层不算（二楼正上方），同层偏移算圈内")
+    # 楼层表（floors.gd，2026-10-13 楼层统一）：六处 |dy| 阈值收成一张表，
+    # 标高取自 probe_floorplan 实测的楼板顶面。反证：层间边界两侧必须不同层。
+    _ok(Floors.floor_of(0, 0.1) == 1 and Floors.floor_of(0, 3.3) == 2
+            and Floors.floor_of(0, -2.5) == 0 and Floors.floor_of(0, 6.3) == 3
+            and Floors.floor_of(1, -2.2) == 0 and Floors.floor_of(1, 0.1) == 1
+            and Floors.floor_of(2, 0.1) == 0 and Floors.floor_of(2, 4.3) == 1
+            and Floors.floor_of(2, 8.2) == 2 and Floors.floor_of(3, 0.1) == 0
+            and Floors.floor_of(3, 3.3) == 1 and Floors.floor_of(9, 0.1) == -1,
+            "四张图楼层表：别墅 B1/1F/2F/阁楼、北仓 地下/1F、商场 1F/2F/屋顶、旅舍 1F/2F；没表的图返回 -1")
+    _ok(Floors.same_floor(0, Vector3(0, 0.1, 0), Vector3(3, 0.9, 0))
+            and not Floors.same_floor(0, Vector3(0, 0.1, 0), Vector3(0, 3.3, 0))
+            and not Floors.same_floor(0, Vector3(0, 0.1, 0), Vector3(0, -2.5, 0)),
+            "同层判定：1F 上同层；2F 与地下室都是别的层（名字 %s/%s）" % [
+                Floors.floor_name(0, 1), Floors.floor_name(0, 2)])
+    # inside_zone 带 map_id：同层的高台（y=2.0）算圈内 —— 旧 1.8m 阈值会把他误杀；
+    # 阁楼（y=6.3）不算。这条钉的是"楼层表换尺子"之后行为确实按层走。
+    _ok(Objectives.inside_zone(Vector3(-5.8, 2.0, 0.2), Vector3(-5.75, 0.1, 0.0), 3.2, 0)
+            and not Objectives.inside_zone(Vector3(-5.8, 6.3, 0.2), Vector3(-5.75, 0.1, 0.0), 3.2, 0),
+            "守点圈按层判：同层高台算圈内、阁楼不算（带 map_id）")
+    # 增援落点按层判（5.5 跨层漏项）：楼板另一面不刷人
+    _ok(not Objectives.ingress_ok(Vector3(0, 6.2, 14), Vector3.ZERO, Vector3(0, 0, -1), 12.0, 0.30, 0)
+            and Objectives.ingress_ok(Vector3(0, 0.1, 14), Vector3.ZERO, Vector3(0, 0, -1), 12.0, 0.30, 0),
+            "增援落点：阁楼高度不刷人、1F 背后 14m 照刷（带 map_id）")
     _ok(Objectives.leash_ok(Vector3(0, 0, 0), Vector3(7.5, 0, 0), 8.0)
             and not Objectives.leash_ok(Vector3(0, 0, 0), Vector3(8.5, 0, 0), 8.0),
             "人质牵引 8m 是真门槛（7.5m 跟、8.5m 停）")
@@ -1339,10 +1365,12 @@ func _check_villa_expansion() -> void:
         var sb := node as StaticBody3D
         if sb == null:
             continue
-        if absf(sb.position.y - 7.8) < 0.3 and absf(absf(sb.rotation.x) - atan(3.2/21.0)) < 0.05:
+        if absf(sb.position.y - 7.8) < 0.3 and absf(absf(sb.rotation.z) - atan(3.2/21.0)) < 0.05:
             slope_found = true
             break
-    _ok(slope_found, "阁楼斜屋顶存在：21m 长 BoxMesh 绕 X 倾斜,中心 y=7.8 rot.x=±atan(3.2/21)")
+    # 2026-10-13：斜屋顶的坡度沿 X 变化，旋转轴修正为 Z（原 rot.x 是把 z 向两端翘，
+    # "斜屋顶"实际是块 y[6.8,8.8] 的近平板，阁楼净空只剩 0.6m——连着阁楼 navmesh 全灭）。
+    _ok(slope_found, "阁楼斜屋顶存在：21m 长 BoxMesh 绕 Z 倾斜,中心 y=7.8 rot.z=±atan(3.2/21)")
 
     # 5. 阁楼外墙 y[6.2, 9.4] 段至少 4 道：北 / 南 / 西 / 东
     # body 用 BoxMesh 而不是 scale,查 mesh.size.y == 3.2 + 中心 y ≈ 7.8
@@ -1463,28 +1491,37 @@ func _begin_depot() -> void:
     _enter(Step.DEPOT_WAIT)
 
 
-## 第三张图：把任务号切成 2、重开场景，让 main 自己按任务表去建商场。
+## 第三张图：把任务号切成 2、重开场景，让 main 自己按任务表去建旅舍。
 ## 在 _begin_depot 之后、最终 _finish 之前。
-func _begin_mall() -> void:
-    GameState.mission = 2
-    GameState.pending_seed = 20261009
-    get_tree().reload_current_scene()
-    _enter(Step.MALL_WAIT)
-
-
-## 第四张图：切任务号 3 重开场景，让 main 自己按任务表建旅舍。
-## 种子用 20261005（与 probe_travel / 旅舍探针同一份），分数线那套账才对得上。
 func _begin_motel() -> void:
-    GameState.mission = 3
+    GameState.mission = 2
     GameState.pending_seed = 20261005
     get_tree().reload_current_scene()
     _enter(Step.MOTEL_WAIT)
+
+
+## 第四张图（终章）：切任务号 3 重开场景，让 main 自己按任务表建商场。
+## 种子用 20261005（与 probe_travel / 旅舍探针同一份），分数线那套账才对得上。
+func _begin_mall() -> void:
+    GameState.mission = 3
+    GameState.pending_seed = 20261009
+    get_tree().reload_current_scene()
+    _enter(Step.MALL_WAIT)
 
 
 ## 北仓的结构账用的是与别墅同一套判据：门对得上墙洞、掩体点不被埋且贴得住同层掩体、
 ## 哨位真在烘焙好的 NavMesh 上、每个目标从出生点都走得到、家具全部来自套件表。
 ## 新图不另立一份更松的标准 —— 否则"第二张图"就是"第二套将就"。
 func _check_depot() -> void:
+    # 等这局的 bake+spawn 真正走完（main 在生怪之后置 level_ready）：
+    # 固定帧等待在烘焙变慢时会数到**半建成场景**——实测 2026-10-14：门/家具已建、
+    # 刷怪/导航没跑，27 名嫌犯只刷出 1、navmesh 0 多边形，断言全红。
+    var _lrg := 0
+    while not bool(_main.get("level_ready")) and _lrg < 7200:
+        await get_tree().physics_frame
+        _lrg += 1
+    if _lrg > 0:
+        print("       [等待] 这局 bake+spawn 用了 %d 物理帧才就绪" % _lrg)
     print("[TEST] 第二张图（北仓）")
     var map: GDScript = _main.get("map")
     var path := String(map.resource_path) if map != null else "null"
@@ -1727,10 +1764,19 @@ func _check_depot() -> void:
 ## 逐物理帧的动线/归因账不在这里：那些吃的是别墅那一局，切到这张图时 _finish() 的活体窗口已经过了
 ## （而且实测：只建关不开局的夹具里 AI 位移恒为 0），见 PLAN_new_map.md §十二。
 func _check_motel() -> void:
+    # 等这局的 bake+spawn 真正走完（main 在生怪之后置 level_ready）：
+    # 固定帧等待在烘焙变慢时会数到**半建成场景**——实测 2026-10-14：门/家具已建、
+    # 刷怪/导航没跑，27 名嫌犯只刷出 1、navmesh 0 多边形，断言全红。
+    var _lrg := 0
+    while not bool(_main.get("level_ready")) and _lrg < 7200:
+        await get_tree().physics_frame
+        _lrg += 1
+    if _lrg > 0:
+        print("       [等待] 这局 bake+spawn 用了 %d 物理帧才就绪" % _lrg)
     print("[TEST] 第四张图（夜栖旅舍）")
     var map: GDScript = _main.get("map")
     var mpath := String(map.resource_path) if map != null else "null"
-    _ok(mpath.ends_with("motel_builder.gd"), "切到任务 3 之后 main 建的确实是旅舍（%s）" % mpath)
+    _ok(mpath.ends_with("motel_builder.gd"), "切到任务 2 之后 main 建的确实是旅舍（%s）" % mpath)
 
     var doors := _group("doors")
     var locked := 0
@@ -2233,12 +2279,22 @@ func _motel_bodies() -> Array:
 
 
 func _check_mall() -> void:
+    # 等这局的 bake+spawn 真正走完（main 在生怪之后置 level_ready）：
+    # 固定帧等待在烘焙变慢时会数到**半建成场景**——实测 2026-10-14：门/家具已建、
+    # 刷怪/导航没跑，27 名嫌犯只刷出 1、navmesh 0 多边形，断言全红。
+    var _lrg := 0
+    while not bool(_main.get("level_ready")) and _lrg < 7200:
+        await get_tree().physics_frame
+        _lrg += 1
+    if _lrg > 0:
+        print("       [等待] 这局 bake+spawn 用了 %d 物理帧才就绪" % _lrg)
     print("[TEST] 第三张图（商场）")
     var map: GDScript = _main.get("map")
     var path := String(map.resource_path) if map != null else "null"
-    _ok(path.ends_with("mall_builder.gd"), "切到任务 2 之后 main 建的确实是商场（%s）" % path)
+    _ok(path.ends_with("mall_builder.gd"), "切到任务 3 之后 main 建的确实是商场（%s）" % path)
     _ok(_group("doors").size() >= 22, "商场有 %d 扇门" % _group("doors").size())
-    _ok(_group("enemies").size() == 19, "商场按标准档摆了 18 名嫌犯 + 1 名司机 = 19（实际 %d）" % _group("enemies").size())
+    # 2026-10-13 商场重构：四层结构（B1/1F/2F/3F），制作人批准人数上调，三档 20/26/32
+    _ok(_group("enemies").size() == 27, "商场按标准档摆了 26 名嫌犯 + 1 名司机 = 27（实际 %d）" % _group("enemies").size())
     _ok(_group("hostages").size() >= 3, "商场绑着 %d 名人质" % _group("hostages").size())
     var ec_m := int(_main.get("enemy_count"))
     _ok(ec_m == _group("enemies").size(),
@@ -2359,6 +2415,27 @@ func _check_mall() -> void:
     var nav_res := _nav_split(nm, entry, nav_pts,
         func(v: Vector3) -> bool: return v.y > 3.5 or absf(v.x) > 18.0 or v.z > 15.0 or (v.x < -10.0 and v.z < -1.0),
         "商场 2F+屋顶 494 格成孤岛（扶梯两端没接板）、1F 东西两侧商铺区与主网络不通 —— 第 4 批重画", nav_tols)
+    if not nav_res["new"].is_empty():
+        # 4B 量具同款二查裁决：烘焙完成后的第一个地图同步窗口里寻路查询不可靠
+        # （实测同一坐标集逐跑复现/消失，probe 单独测同一张网 12/12 全通）。
+        # 隔 60 物理帧用第二次查询裁决——两次都坏才是真坏。
+        print("       [路由复核] 首查 %d 条新坏，隔 60 帧二查裁决" % nav_res["new"].size())
+        for _rw in range(60):
+            await get_tree().physics_frame
+        var nm2: RID = _main.get_world_3d().navigation_map
+        var pts2: Array = []
+        var tols2: Array = []
+        for t2 in targets:
+            var to2: Vector3 = (t2 as Node3D).global_position
+            if t2.is_in_group("evidence"):
+                to2 = _nav_footprint(to2)
+                tols2.append(EVIDENCE_REACH)
+            else:
+                tols2.append(0.9)
+            pts2.append(to2)
+        nav_res = _nav_split(nm2, entry, pts2,
+            func(v: Vector3) -> bool: return v.y > 3.5 or absf(v.x) > 18.0 or v.z > 15.0 or (v.x < -10.0 and v.z < -1.0),
+            "商场 2F+屋顶 494 格成孤岛（扶梯两端没接板）、1F 东西两侧商铺区与主网络不通 —— 第 4 批重画", tols2)
     _ok(nav_pts.size() >= 25 and nav_res["new"].is_empty(),
         "从商场的出生点走得到每一个目标（逐点比终点，%d 个里 %d 个新坏 / %d 个已知不通）" % [
             nav_pts.size(), nav_res["new"].size(), nav_res["known"].size()])
@@ -2381,7 +2458,7 @@ func _check_mall() -> void:
     # 换成一条更硬的命题：**主动出击的人只能站在表里那些位上**（跑偏一个就红），
     # 顺带把"人数 ≤ 表里的格数"钉住 —— 这比"至少 1 名"信息量大得多，也不靠洗牌保底。
     var rp_mall := _rush_posts(MallBuilder)
-    _ok(rp_mall["posts"] == 2 and rp_mall["stray"] == 0 and rp_mall["on_field"] <= 2,
+    _ok(rp_mall["posts"] == 3 and rp_mall["stray"] == 0 and rp_mall["on_field"] <= 3,
         "商场主动出击的人只站在表里明写的 %d 个反应位上（场上 %d 名，跑偏 %d 名）" % [
             rp_mall["posts"], rp_mall["on_field"], rp_mall["stray"]])
     # 2026-10-11 据守改造：反应小组改由 SPAWN 表**明写**（商场 2 格），洗牌保底 `_ensure_rush_post` 已删。
@@ -2399,7 +2476,7 @@ func _check_mall() -> void:
     var kind_seen := 0
     for sd_i in 40:
         var idx_all: Array[int] = MallBuilder.enemy_pick(5000 + sd_i)
-        var pk := idx_all.slice(0, 18)
+        var pk := idx_all.slice(0, 26)
         var got_rush := 0
         for ii in pk:
             if String(MallBuilder.SPAWNS[ii].get("behavior", "")) == "rush":
@@ -2412,16 +2489,16 @@ func _check_mall() -> void:
                 kind_seen += 1
                 if String(MallBuilder.SPAWNS[ii].get("behavior", "")) != "rush":
                     kind_clash += 1
-    _ok(rush_posts_in_table == 2 and rush_over == 0,
-        "商场反应小组只有表里明写的那 2 格（40 个种子里凭空多出的 %d 次）" % rush_over)
+    _ok(rush_posts_in_table == 3 and rush_over == 0,
+        "商场反应小组只有表里明写的那 3 格（40 个种子里凭空多出的 %d 次）" % rush_over)
     # kind_seen > 0 是环境哨兵：40 个种子一次都没抽到 rush 岗的话，下面这条是恒真的空账。
     _ok(kind_clash == 0 and kind_seen > 0,
         "商场 RUSH 兵种只落在 behavior==rush 的岗上（40 个种子共 %d 次，错位 %d 次）" % [kind_seen, kind_clash])
-    _ok(int(MallBuilder.mall_plan(GameState.DIFF_PLAN[0])["enemies"]) == 14
-        and int(MallBuilder.mall_plan(GameState.DIFF_PLAN[1])["enemies"]) == 18
-        and int(MallBuilder.mall_plan(GameState.DIFF_PLAN[2])["enemies"]) == 22
-        and int(MallBuilder.mall_plan({})["enemies"]) == 18,
-        "商场三档人数 14/18/22 随难度走，不再写死 18")
+    _ok(int(MallBuilder.mall_plan(GameState.DIFF_PLAN[0])["enemies"]) == 20
+        and int(MallBuilder.mall_plan(GameState.DIFF_PLAN[1])["enemies"]) == 26
+        and int(MallBuilder.mall_plan(GameState.DIFF_PLAN[2])["enemies"]) == 32
+        and int(MallBuilder.mall_plan({})["enemies"]) == 26,
+        "商场三档人数 20/26/32 随难度走（2026-10-13 四层重构后上调）")
     _ok(hold_total >= 3 and hold_ok >= 1, "后仓/影院深处 %d 名敌人中至少 1 名是 hold（实际 %d 名）" % [hold_total, hold_ok])
 
     # 1F → 2F 扶梯可达。旧判据只要求 size>=2：不可达时 optimize=true 回一条停在 1F 的残段照样绿，
@@ -2457,7 +2534,8 @@ func _check_mall() -> void:
     # 19. GetawayTruck 节点存在
     _ok(truck != null, "GetawayTruck 节点存在（%s）" % (truck.get_class() if truck != null else "null"))
     if truck != null:
-        var dist_to_dock := Vector2(truck.global_position.x - 2.0, truck.global_position.z - -16.0).length()
+        # 2026-10-13 重构：月台在南墙（z=+24 门），卡车停 (-15,19)、沿 +Z 逃逸
+        var dist_to_dock := Vector2(truck.global_position.x - -15.0, truck.global_position.z - 19.0).length()
         _ok(dist_to_dock < 1.0, "GetawayTruck 停在装卸月台（偏移 %0.2fm）" % dist_to_dock)
     # 19b. 司机不许站在玩家的着陆圈里。2026-10-11 之前 `_spawn_truck` 直接 add_child 一个
     #      MARKSMAN 在 truck+(3,0,0)，既不走 enemy_pick 也不受 LANDING_SAFE=9m 约束，
@@ -2475,22 +2553,22 @@ func _check_mall() -> void:
 
     # 20. escape_marker
     var marker := _main.find_child("EscapeMarker", true, false) as Marker3D
-    _ok(marker != null and absf(marker.global_position.z - -28.0) < 1.0,
-        "EscapeMarker 装在 z=-28 路面外侧（实际 z=%0.2f）" % (marker.global_position.z if marker != null else 0))
+    _ok(marker != null and absf(marker.global_position.z - 28.0) < 1.0,
+        "EscapeMarker 装在 z=+28 路面外侧（实际 z=%0.2f）" % (marker.global_position.z if marker != null else 0))
 
     # 21. truck 不在 navmesh 上（自己进 nav 仍可走）
     if truck != null:
         # 把 truck 搬到装卸月台中央，测 navmesh 仍可达
         var old_pos := truck.global_position
-        truck.global_position = Vector3(2.0, 0.5, -16.0)
+        truck.global_position = Vector3(-15.0, 0.5, 19.0)   # 新月台（TRUCK_POS 同点）
         await get_tree().physics_frame
         await get_tree().physics_frame
-        var court := Vector3(0.0, 0.1, 0.0)
+        var court := Vector3(0.0, 0.1, -12.0)   # 新图中庭在 1F 是采光井（无地板），改北环廊中点
         _ok(_nav_walks_to(nm, old_pos, court),
             "truck 移到装卸月台后 navmesh 仍可达中庭（末点差 %.2fm）" % _nav_gap(nm, old_pos, court))
         truck.global_position = old_pos
 
-    # 22. truck 180s 倒计时：等 0.1s 后看 time_left 减少
+    # 22. truck 倒计时（对调后 720/600/480，std=600s）：等 0.1s 后看 time_left 减少
     if truck != null:
         var t0 := float(truck.get("time_left"))
         await get_tree().create_timer(0.5).timeout
@@ -2517,7 +2595,7 @@ func _check_mall() -> void:
         EventBus.truck_escaped.connect(on_esc)
         var old_pos2 := truck.global_position
         truck.set("state", GetawayTruckScript.State.DRIVING)
-        truck.global_position = Vector3(2.0, 0.5, -30.0)   # 推到 marker 南侧
+        truck.global_position = Vector3(-15.0, 0.5, 29.0)   # 推到 marker（z=+28）北侧：+Z 逃逸的越线位
         for i in 4:
             await get_tree().physics_frame
         print("[TRUCK] 搬过线之后：state=%d（3=ESCAPED）位置=%s 信号=%s" % [
@@ -3323,7 +3401,7 @@ func _check_surfaces(p: Node3D) -> void:
         ["二层走廊", Vector3(-5.5, 3.25, -1.0), "wood"],
         ["地下室地面", Vector3(0.0, -2.55, -4.5), "concrete"],
         ["车库地面", Vector3(10.2, 0.05, 1.5), "concrete"],
-        ["车顶", Vector3(12.4, 1.46, 3.4), "metal"],
+        ["车顶", Vector3(13.8, 1.46, 3.4), "metal"],   # 2026-10-13 车改沿 Z 停（中心 13.8,3.4）
     ]
     for s in spots:
         var got := LevelBuilder.surface_at(space, s[1] as Vector3)
@@ -4214,12 +4292,24 @@ func _tick_door() -> void:
             _ai_frozen.append(e)
             (e as Node).process_mode = Node.PROCESS_MODE_DISABLED
         _door.trace = true
+        # 夹具起点做成确定态（2026-10-14）：前面各段会让 ds[0] 留在任意开度/速率/模式——
+        # 实测高负载下偶尔拿到的就是"全开 + IDLE"的残态，close_door() 在它身上行为
+        # 不可复现（诊断：开度=目标=1.745 速率=0 模式 0）。先把门**直接写状态量**摆到
+        # 全开停稳，再从已知状态测 close_door；close 生效与否当场断言。
+        _door.set("_a", 1.745)          # ≈ FULL_ANGLE(100°)=1.745
+        _door.set("_target", 1.745)
+        _door.set("_rate", 0.0)
+        _door.set("mode", 0)            # IDLE
         _door.close_door()
         _door_stage = 1
         _door_frames = 0
+        _ok(float(_door.get("_target")) < 0.01 and float(_door.get("_rate")) > 0.0,
+            "close_door() 生效：目标回 0、进入关闭动画（rate %.2f）" % float(_door.get("_rate")))
         return
     if _door_stage == 1:
-        if (_door.is_closed() and not _door.is_busy) or _door_frames > 90:
+        # 预算 90→300 帧：关门动画 ~0.4s，但高负载下物理帧供给不稳（本机长会话实测
+        # 一次主循环迭代可补多个物理帧、也可能反过来掉帧），固定 90 帧偶尔不够。
+        if (_door.is_closed() and not _door.is_busy) or _door_frames > 300:
             if not _door.is_closed():
                 # 关不上的两种可能得分开：门根本没在转（进程/暂停问题），
                 # 或在转但没转到 0（速率与开度对不上）
@@ -6712,7 +6802,11 @@ func _tick_arrest() -> void:
         _ok(bool(_dmg_enemy.call("_player_aiming_me")),
             "他认得出自己正被枪口指着（准心落在他身上，距离 %.1f m）"
             % [_player().global_position.distance_to(_dmg_enemy.global_position)])
-        # 不直接叫他举手 —— 让士气这条路自己走一遍：交战中一旦跌破底线就投降
+        # 不直接叫他举手 —— 让士气这条路自己走一遍：交战中一旦跌破底线就投降。
+        # 4B 之后性格三档：死硬按设计**永不**走士气路（morale 磨穿也只认威慑分）——
+        # 夹具靶子必须钉成普通，不然这步就是掷硬币（实测状态 3 卡满预算）。
+        _dmg_enemy.set("temper", 1)
+        _dmg_enemy.set("_morale_floor", 34.0)
         _dmg_enemy.set("state", Enemy.State.COMBAT)
         _dmg_enemy.set("morale", 5.0)
         _cuff_stage = 3
@@ -6720,7 +6814,9 @@ func _tick_arrest() -> void:
         return
     if _cuff_stage == 3:
         if _dmg_enemy.state != Enemy.State.SURRENDER:
-            if _cuff_frames > 20:
+            # 4B 后举手是过程：跌破底线 → HESITATE（枪口下垂 0.5~1s）→ 才 SURRENDER。
+            # 旧预算 20 帧（0.33s）等不到犹豫窗口走完（实测状态 8 卡满 20 帧）。
+            if _cuff_frames > 150:
                 _ok(false, "士气见底却没举手（状态 %d）" % int(_dmg_enemy.get("state")))
                 _cuff_stage = 0
             return
@@ -6749,6 +6845,18 @@ func _tick_arrest() -> void:
             _ok(true, "对着嫌犯按住 F %.1f 秒就上铐（用了 %d 物理帧）" % [Player.CUFF_HOLD, _cuff_frames])
             _act(&"interact", false)
             _ok(int(_game_manager().get("arrests")) == 1, "结算里 arrests = 1")
+            # 4C：对犹豫中的人开枪 = ROE 违规（他枪口已经垂下去了；警告射击打不中就不触发，
+            # 所以"不算违规"是天然成立，不用单独反证）。人造一个 HESITATE 打一枪对账。
+            var roe_before := int(_game_manager().get("roe_violations"))
+            _dmg_enemy.set("state", Enemy.State.HESITATE)
+            # 此刻他只剩腿部仁慈血量（1.0）——先抬血，不然这一枪把他打死，
+            # 死亡信号连发会污染后面的门测试（实测 2026-10-14）
+            _dmg_enemy.set("hp", 50.0)
+            _dmg_enemy.call("take_damage", 1.0, false, Vector3.ZERO)
+            _ok(int(_game_manager().get("roe_violations")) == roe_before + 1,
+                "对犹豫中的人开枪＝ROE 违规（roe_violations %d → %d）"
+                    % [roe_before, int(_game_manager().get("roe_violations"))])
+            _dmg_enemy.set("state", Enemy.State.ARRESTED)
             # 戴铐的人不是无敌道具：再补一枪就是处决，账要记上
             _dmg_enemy.set("hp", 20.0)
             _dmg_enemy.call("take_damage", 900.0, false, Vector3.ZERO)
@@ -7064,7 +7172,7 @@ func _check_seed_layout() -> void:
     var k2g_from := NavigationServer3D.map_get_closest_point(map, Vector3(7.4, 0.4, 3.0))
     # 终点取车库东段那个真实哨位 (13.6, 0.1, 0.6)（LevelBuilder.SPAWNS 里的车库格）：
     # "厨房走得到车库"这条命题，用一个游戏里真有人站着的格子来问，比我随手挑的坐标诚实。
-    var k2g_want := Vector3(13.6, 0.1, 0.6)
+    var k2g_want := Vector3(10.6, 0.1, 3.4)   # 2026-10-13 车改沿 Z 停，车库哨位挪到西侧过道
     var k2g_to := NavigationServer3D.map_get_closest_point(map, k2g_want)
     _ok(k2g_to != Vector3.INF and k2g_to.distance_to(k2g_want) < 0.6,
         "车库东头那个取样点自己在可行走上（偏 %.2fm）" % (k2g_to.distance_to(k2g_want)))

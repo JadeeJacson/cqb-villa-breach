@@ -7,8 +7,11 @@ extends CharacterBody3D
 ## 掩体调查层：现场量出「这格掩体贴着哪件家具、那件东西有多高」。
 ## 新脚本不注册 class_name（headless 靠编辑器写的全局类表），一律 preload。
 const Cover = preload("res://scripts/ai/cover_survey.gd")
+const Det = preload("res://scripts/ai/deterrence.gd")
+const Ai = preload("res://scripts/ai/ai_common.gd")
+const Floors = preload("res://scripts/world/floors.gd")
 
-enum State { PATROL, SUSPICIOUS, ALERT, COMBAT, SEARCH, SURRENDER, ARRESTED, DEAD }
+enum State { PATROL, SUSPICIOUS, ALERT, COMBAT, SEARCH, SURRENDER, ARRESTED, DEAD, HESITATE }
 enum Kind { RIFLE, RUSH, MARKSMAN }
 
 const GRAVITY := 18.0
@@ -21,26 +24,10 @@ const COMBAT_SPEED := 3.1
 ## 只有寻路时，两个 AI 一旦对上就只会顶着彼此磨：挤在同一个哨位上、在门的两侧互相推。
 ## 开引擎的 RVO 之后，每物理帧会回一条「避开同伴的安全速度」，这里把它当转向输入用。
 const AVOID_RADIUS := 0.34
-## 安全速度低于想要的这个比例就当作没解出解，退回原方向 ——
-## 实测两轮：完全不采纳引擎的答复会「顶着挤」，全盘采纳（包括它喊停）会「站着不动」，
-## 只有「停得太狠就当没解」这一种两边都不砸锅。
-const AVOID_KEEP_MIN := 0.25
-## 顶住同伴走不动超过这么久就开始让路。实测不侧身时，两个赶去同一个门框的 AI
-## 能互相顶着 6.6 秒（回归里「单个 AI 连续走不动最久」量的就是它）。
-const AVOID_STALL := 0.6
-## 一次让路要持续这么久。实测只做一帧的侧身等于没让：侧一步立刻又回到顶人上，
-## 全程照样僵住 6~7 秒 —— 让开半边得让人真的走过去。
-const AVOID_GIVE := 0.55
-
-## 让过一轮路还是走不动，说明挡在前面的多半不是同伴：矮掩体只到胸口射线以下、
-## NavMesh 在墙角贴着边。攒够这么久就自己探一个真空位挪过去。
-const UNSTUCK_T := 0.75
-const UNSTUCK_GIVE := 0.55
-## 探位也救不了（这条路本身走不通）就放弃它，让状态机重给目标。
-## 不放弃的话，实测会有 AI 在沙发前顶着磨到本局结束。
+## AVOID_KEEP_MIN / AVOID_STALL / AVOID_GIVE / UNSTUCK_T / UNSTUCK_GIVE 已收编进
+## ai_common.gd（5.1 公共件第一批，数值逐字保留）；UNSTUCK_GIVEUP 是 enemy 独有，留在下面。
 const UNSTUCK_GIVEUP := 2.2
-## 探左右有多少空位（胯部和胸口各打一条，取较近的）
-const UNSTUCK_PROBE := 1.0
+
 ## 整局统计：自救触发了几次、其中几次不得不放弃路径（回归测试读这两个数证明这套逻辑真在跑）
 static var unstuck_runs := 0
 static var nav_giveups := 0
@@ -276,6 +263,11 @@ var _strafe_sign := 1.0
 var _used_cover := false
 var _hp_max := 100.0             # 士气上限随「剩余血量占比」打折，需要知道满血是多少
 var _morale_floor: float = MORALE["floor_default"]        # 各人扛压能力不同，见 _ready 里的随机
+## ---- 4B/4C 威慑系统（deterrence.gd 是纯函数表，这里只存状态）----
+var temper: int = 1                # 0 死硬 / 1 普通 / 2 动摇（_ready 里按种子 roll）
+var _hesitate_t := 0.0             # 犹豫剩余秒数：举手前枪口下垂的可读窗口
+var _friend_down_t := 0.0          # 同伴 10s 内倒下/投降的传染余温
+var _caught_t := 0.0               # 被打措手不及的余温（接敌瞬间背对/没在看 & 近距离）
 var _stuck_time := 0.0
 var _door_check_cd := 0.0
 const SURRENDER_LAYER := 64      # 举手/上铐的人所在层：只被"点名要能找到他"的射线读到，不参与任何移动碰撞
@@ -378,6 +370,13 @@ func _ready() -> void:
     _hp_max = hp
     # 每个人扛压能力不同：阈值带随机，避免一屋子人整齐划一地同时举手
     _morale_floor = randf_range(float(MORALE["floor_min"]), float(MORALE["floor_max"]))
+    # 性格三档（4B，25/50/25 制作人拍板）：占全局 RNG 流（builders 已 seed），同种子可复现。
+    # 底线按性格调：死硬几乎磨不穿（连 cap_critical 20 都够不着 6），动摇比普通人先垮。
+    temper = Det.roll_temper()
+    match temper:
+        0: _morale_floor = 6.0
+        2: _morale_floor = randf_range(48.0, 58.0)
+        _: pass                          # 普通：保持 30~48
     _mag = _mag_size()
 
     var shape := CollisionShape3D.new()
@@ -526,6 +525,8 @@ func _physics_process(delta: float) -> void:
         _setup_post()                 # 岗位朝向：等 builder 把 patrol/behavior 写完的那一帧
     if _blind_timer > 0.0:
         _blind_timer -= delta
+        _caught_t = maxf(0.0, _caught_t - delta)
+        _friend_down_t = maxf(0.0, _friend_down_t - delta)
     if _player_fired_timer > 0.0:
         _player_fired_timer -= delta
     # 压制衰减 / 近战硬直倒计时
@@ -710,8 +711,19 @@ func _on_heard(pos: Vector3, radius: float, kind: StringName, source: Node) -> v
     # 以前隔着三面墙每 2.5s 喊一次，20m 内所有人一起掉士气，刷喊话就能劝降整栋楼。
     if kind == SoundBus.SHOUT:
         # 还没进入交战就被人当面喝住 = 被打了个措手不及，额外再掉一截（CQB 的"出其不意"）
-        var caught := state == State.PATROL or state == State.SUSPICIOUS
-        morale -= shout_morale_hit(_has_los or (_player != null and is_instance_valid(_player) and _can_see_node(_player)), d, caught)
+        # 措手不及 = 没进入交战（巡逻/起疑）**或正被闪光致盲** —— 睁不开眼的人只会更措手不及
+        # （B 场景"闪光+突入+喊话 ~70%"靠的就是这一条：闪 → 警觉，但盲着挨喊仍是措手不及）。
+        var caught := state == State.PATROL or state == State.SUSPICIOUS or _blind_timer > 0.0
+        var face := _has_los or (_player != null and is_instance_valid(_player) and _can_see_node(_player))
+        morale -= shout_morale_hit(face, d, caught)
+        # 4B：喊话本身就是一次遭遇评估。**"当面"的判据是喊话距离（<6m），不是他的视线**——
+        # CQB 的出其不意恰恰是"你看得见他、他看不见你"（背后清房）：敌人 LOS 在这里必为 false，
+        # 拿它做门控会把 A 场景（背后喊话 ~80%）整个锁死成 0%（实测踩过）。
+        # 已在犹豫中的再喊一声 = 当场拿下（见 _maybe_hesitate）。
+        var close_shout := d < float(MORALE["shout_face_dist"])
+        if caught and close_shout:
+            _caught_t = maxf(_caught_t, 4.0)   # 措手不及 = 近距离 + 没进入交战，缺一不算
+        _maybe_hesitate(close_shout)
     # 队友的枪声不是玩家的位置：给他一点警觉、枪口转向那边，但人不离哨位。
     # 以前 Buddy 的枪声和玩家的一模一样，等于玩家一开火整栋房子都知道了。
     if source is Buddy:
@@ -762,7 +774,8 @@ func _home() -> Vector3:
 ## 审查稿 2.2 要的两件事并存：已戒备的人**枪口预瞄本房间的门口**，
 ## 开局则有一部分人背对门在做事（给潜入与突袭留空间）。
 ## 这两件都不需要新的地图数据：门在 group `doors` 里、`opening_center()` 给洞中心，
-## 同层用现成的 `|dy| < 2.2` 近似（真楼层表排在第 5 批的地图数据描述里，届时换掉这把尺子）。
+## 同层现在问楼层表（floors.gd，2026-10-13 统一）：门口的层号得和哨位对得上。
+## 旧写法是 `|dy| < 2.2` 近似，四张图六个阈值各写各的时代就此结束。
 const LOOSE_PCT := 30               # 开局背对门的比例（按哨位坐标哈希定，可复现）
 const POST_DOOR_R := 12.0           # 找"本房间那道门"的搜索半径
 var home_yaw := 0.0                 # 岗位朝向：alert = 朝门，loose = 背门
@@ -780,7 +793,7 @@ func nearest_door(from: Vector3, max_d: float = POST_DOOR_R) -> Vector3:
         if d == null:
             continue
         var c := d.opening_center()
-        if absf(c.y - from.y) >= 2.2:
+        if not Floors.same_floor(GameState.mission, c, from):
             continue
         var dd := Vector2(c.x - from.x, c.z - from.z).length()
         if dd < best_d:
@@ -834,6 +847,10 @@ func _anchored(pos: Vector3, reach: float = HOME_R) -> Vector3:
 
 ## 声音把状态推到哪一档：≥70 举枪戒备，≥30 起疑过去看看
 func _react_to_sound(pos: Vector3, kind: StringName) -> void:
+    if state == State.HESITATE:
+        return        # 4B：犹豫（枪口下垂、正要举手）的人不被声音重新调度 ——
+                      # 否则闪光的 alertness≥70 会让 _enter_alert 把 HESITATE 覆盖回 ALERT，
+                      # 犹豫就永远走不完（B 场景 1/12 的真凶，实测 2026-10-14）
     if state == State.COMBAT:
         _last_seen_pos = pos
         _last_seen_valid = true
@@ -863,6 +880,8 @@ func _react_to_sound(pos: Vector3, kind: StringName) -> void:
 
 
 func _enter_alert(pos: Vector3) -> void:
+    if state == State.HESITATE or out_of_fight() or state == State.DEAD:
+        return        # 4B：不覆盖犹豫/已举手（兜底；_react_to_sound 已挡主路）
     state = State.ALERT
     stance = "alert"                  # 被惊动之后不再"松懈"：从此进入预瞄账（2026-10-12 3B）
     _suspicious_pos = pos
@@ -884,18 +903,18 @@ func _on_explosion(pos: Vector3, is_flash: bool) -> void:
             _blind_timer = randf_range(3.8, 4.8)
             morale -= float(MORALE["flashbang"])
             alertness = clampf(alertness + 40.0, 0.0, 100.0)
+            _maybe_hesitate(false)          # 4B：闪得睁不开眼 = 遭遇评估（B 场景 ~70% 的来源）
 
 
 func _on_alert_share(from: Node, target_pos: Vector3) -> void:
     if from == self or state == State.DEAD or out_of_fight():
         return
-    # 同层才算"听见同伴喊"。这是最后一个还在穿楼板的判定：2026-10 第 3 批把目击死亡
-    # 那条修成同层（`_on_other_died` 里的 2.2m 高差门）时，这一条漏了 ——
-    # 于是二楼一个人发现玩家，一楼整栋楼的人都被广播过来。阈值与那条对齐用 2.2m。
-    # 「同区域」这一半要等地图数据描述给出 floor_index / region 才能做（第 3 批），
-    # 现在先按同层 + 20m 收口。
+    # 同层才算"听见同伴喊"（问楼层表，floors.gd）。这是最后一个还在穿楼板的判定：
+    # 2026-10 第 3 批把目击死亡那条修成同层（`_on_other_died` 里的 2.2m 高差门）时，
+    # 这一条漏了 —— 于是二楼一个人发现玩家，一楼整栋楼的人都被广播过来。
+    # 「同区域」这一半要等地图数据描述给出房间归属表才能做，现在先按同层 + 20m 收口。
     if global_position.distance_to(from.global_position) < 20.0 \
-            and absf(from.global_position.y - global_position.y) < 2.2:
+            and Floors.same_floor(GameState.mission, from.global_position, global_position):
         alertness = clampf(alertness + 55.0, 0.0, 100.0)
         # 据守者从这里往下只会被 `_alert_to` 改成"转身抬枪"，目的地不动（见该函数的闸门）
         _alert_to(target_pos)
@@ -908,7 +927,8 @@ func _on_other_died(enemy: Node) -> void:
     var d := global_position.distance_to(e.global_position)
     # 隔层不算"目击"：楼上倒了一个人，楼下的人听得见枪声（那走听觉），但没看见、也不该冲过去。
     # 以前 14m 球形半径穿楼板，二楼开一枪一楼整队"冲向队友倒下处"。
-    if d < 14.0 and absf(e.global_position.y - global_position.y) < 2.2:
+    # 层号问楼层表（floors.gd），不再各自比高差。
+    if d < 14.0 and Floors.same_floor(GameState.mission, e.global_position, global_position):
         _witness_deaths += 1
         alertness = clampf(alertness + 35.0, 0.0, 100.0)
         if randf() < 0.35:
@@ -917,6 +937,8 @@ func _on_other_died(enemy: Node) -> void:
         if state == State.PATROL or state == State.SUSPICIOUS:
             _alert_to(e.global_position)
         morale -= float(MORALE["witness_death"])
+        _friend_down_t = 10.0               # 4B：传染余温（10s 内的遭遇评估带 +0.15）
+        _maybe_hesitate(false)
 
 
 # ============================================================
@@ -925,6 +947,14 @@ func _on_other_died(enemy: Node) -> void:
 
 func _enter_combat(shout: bool) -> void:
     state = State.COMBAT
+    # 4B：接敌瞬间他背对/没在看、而且玩家就在近处 = 被打了个措手不及（8s 余温）。
+    # 这是 A 场景（背后当面喊话 ~80%）里 caught_off_guard 分的另一半来源。
+    if _player != null and is_instance_valid(_player):
+        var to_p := _player.global_position - global_position
+        if to_p.length() < 5.0:
+            var facing := -global_transform.basis.z
+            if facing.dot(to_p.normalized()) < 0.2:
+                _caught_t = 8.0
     _fire_cooldown = randf_range(0.35, 0.8)   # 接敌犹豫
     _burst_left = 0
     _reposition_cd = 0.0
@@ -987,7 +1017,7 @@ func _enter_search() -> void:
 
 
 func _alert_to(pos: Vector3) -> void:
-    if state == State.COMBAT or state == State.DEAD or out_of_fight():
+    if state == State.HESITATE or state == State.COMBAT or state == State.DEAD or out_of_fight():
         return
     if alertness >= 70.0:
         _enter_alert(pos)
@@ -1018,6 +1048,8 @@ func _update_state(delta: float) -> void:
             _tick_combat(delta)
         State.SEARCH:
             _tick_search(delta)
+        State.HESITATE:
+            _tick_hesitate(delta)
         State.SURRENDER:
             _tick_surrender(delta)
 
@@ -1098,11 +1130,13 @@ func _tick_alert(delta: float) -> void:
 
 
 func _tick_combat(delta: float) -> void:
-    # 投降判定：士气磨到他的承受底线就举手
     _update_morale(delta)
+    # 4B：举手不再是"磨到底线瞬间跪"，改成**过程** —— 底线磨穿只触发遭遇评估，
+    # 走 HESITATE（枪口下垂 0.5~1s）再跪。血条开关（D 场景 0.3s 举手 → ≤5%）由此消失。
     if morale <= _morale_floor:
-        _surrender()
-        return
+        _maybe_hesitate(false)
+        if state == State.HESITATE:
+            return
 
     if _player.is_dead:
         state = State.SEARCH
@@ -1917,7 +1951,11 @@ func _update_morale(delta: float) -> void:
     if hp < _hp_max * float(MORALE["wound_quarter"]):
         cap = float(MORALE["cap_critical"])        # 半条命都没了：撑不住几秒就会举手
     if _player_aiming_me():
-        morale -= float(MORALE["aim_drain"]) * scale * delta
+        var drain := float(MORALE["aim_drain"])
+        # 4B：掩体后已戒备 —— 墙挡得住子弹也挡得住一部分恐慌（C 场景 ~15% 的来源之一）
+        if state == State.COMBAT and _cover_cp != null and alertness >= 60.0:
+            drain *= Det.COVERED_AIM_DRAIN
+        morale -= drain * scale * delta
     else:
         morale += float(MORALE["recover"]) * delta
     morale -= _suppression * float(MORALE["suppression_drain"]) * scale * delta
@@ -1935,6 +1973,92 @@ func _player_aiming_me() -> bool:
 # ============================================================
 #  投降
 # ============================================================
+
+## ------------------------------------------------------------
+##  4B/4C 威慑与犹豫（deterrence.gd 是纯函数表，这里只收集情境、走状态）
+## ------------------------------------------------------------
+
+## 遭遇评估入口：任何威慑事件（当面喊话/闪光/目击伤亡/士气磨穿）都汇到这里。
+## 分数过性格阈值（或士气磨穿底线）→ 进 HESITATE；已在犹豫中的再喊一声 = 当场举手。
+func _maybe_hesitate(shouted: bool) -> void:
+    if state == State.DEAD or out_of_fight():
+        return
+    if state == State.HESITATE:
+        if shouted:
+            _surrender()             # 犹豫中喊话：当场拿下（2.4 原文"这段时间喊话就能拿下"）
+        return
+    var score := Det.evaluate(_deterrence_features(shouted))
+    # 士气磨穿只对普通/动摇生效 —— 死硬的底线 6 点本意是"几乎磨不穿"，但三声喊话
+    # 就能把士气打到 0，OR 旁路会让他照样跪（A/B 100% 的来源）。死硬只认威慑分：
+    # 只有闪光+出其不意+喊话+挂彩的完整组合（≈0.92+）才够得着 0.95 的阈值。
+    var by_morale := morale <= _morale_floor and temper != 0
+    if score >= Det.threshold(temper) or by_morale:
+        state = State.HESITATE
+        _hesitate_t = randf_range(Det.HESITATE_MIN, Det.HESITATE_MAX)
+        _nav_active = false
+        velocity = Vector3.ZERO
+        # 枪口下垂的可读信号：把瞄准姿势松成戒备（玩家看得见他"松了"）
+        _rig.set_pose_named("relaxed")
+        _leave_cover()
+
+
+## 犹豫：枪口下垂 0.5~1s。撑完举手；被玩家打中在 take_damage 里打醒（记 ROE）。
+func _tick_hesitate(delta: float) -> void:
+    _hesitate_t -= delta
+    if _hesitate_t <= 0.0:
+        _surrender()
+        return
+    # 面向威胁来源（跪下之前最后盯着他）
+    if _player != null and is_instance_valid(_player) and not _player.is_dead:
+        var look := _player.global_position - global_position
+        look.y = 0.0
+        if look.length_squared() > 0.01:
+            rotation.y = lerp_angle(rotation.y, atan2(-look.x, -look.z), 6.0 * delta)
+
+
+## 收集情境真值给 deterrence.gd —— 这里只准读现场，加减分一律在表里。
+func _deterrence_features(shouted: bool) -> Dictionary:
+    var f := {}
+    f["caught_off_guard"] = _caught_t > 0.0
+    f["flash_blinded"] = _blind_timer > 0.0
+    f["wounded_half"] = hp < _hp_max * 0.5
+    f["wounded_quarter"] = hp < _hp_max * 0.25
+    f["shout_received"] = shouted
+    f["friend_down_recent"] = _friend_down_t > 0.0
+    # 人数优势：我方还拿枪的人（玩家+活着的搭档）vs 身边 12m 同层还在战的同伴
+    var my_side := 0
+    if _player != null and is_instance_valid(_player) and not _player.is_dead:
+        my_side += 1
+    for b in get_tree().get_nodes_in_group("buddies"):
+        var ob := b as Node
+        if ob != null and "is_dead" in ob and not ob.is_dead:
+            my_side += 1
+    var friends := 0
+    var firing := false
+    for o in get_tree().get_nodes_in_group("enemies"):
+        var om := o as Node
+        if om == null or om == self or not (om is Enemy):
+            continue
+        var oe := om as Enemy
+        if oe.state == State.DEAD or oe.out_of_fight():
+            continue
+        if oe.global_position.distance_to(global_position) < 12.0 \
+                and Floors.same_floor(GameState.mission, oe.global_position, global_position):
+            friends += 1
+            if oe.state == State.COMBAT:
+                firing = true
+    f["player_advantage"] = my_side > friends
+    f["friends_firing"] = firing
+    # 掩体后且已戒备：有分配的掩体点 + 正在交战 + 警觉度高（"已戒备"的最弱代理；
+    # 真正的"对门预瞄"判定等 2C 的 home_post/预瞄状态落地后替换）
+    f["in_cover_alerted"] = _cover_cp != null and state == State.COMBAT and alertness >= 60.0
+    return f
+
+
+## 同伴投降的传染（2.4）：14m 同层还在战的人记 10s 余温。
+func note_friend_down() -> void:
+    _friend_down_t = 10.0
+
 
 ## 「非致命部位可能倒地/投降，而不是永远死战」里被漏掉的那一半：以前四肢打空血照样走 _die()。
 ## 现在血条见底这一枪如果落在四肢，他不死，只留 LIMB_MERCY_HP 一丝血跪地举手 —— 铐走他算逮捕，
@@ -1968,6 +2092,8 @@ func submit(from_pos: Vector3, attacker: Node3D = null, force: float = 20.0, par
 
 
 func _surrender() -> void:
+    if state == State.SURRENDER:
+        return
     state = State.SURRENDER
     surrendered = true
     # 举手的人换到 SURRENDER_LAYER：玩家的"上铐射线"和枪托近战照样找他（他仍可被打、可被处决），
@@ -2004,6 +2130,17 @@ func _surrender() -> void:
     pole.position = Vector3(0.11, 0.36, 0)
 
     AudioManager.play_3d("surrender", global_position, -2.0)
+    # 4B 传染（2.4）：同伴看见有人跪了，10s 内的遭遇评估带 friend_down_recent 分
+    for o in get_tree().get_nodes_in_group("enemies"):
+        var om := o as Node
+        if om == null or om == self or not (om is Enemy):
+            continue
+        var oe := om as Enemy
+        if oe.state == State.DEAD or oe.out_of_fight() or oe.state == State.HESITATE:
+            continue
+        if oe.global_position.distance_to(global_position) < 14.0 \
+                and Floors.same_floor(GameState.mission, oe.global_position, global_position):
+            oe.note_friend_down()
     EventBus.enemy_surrendered.emit(self)
 
 
@@ -2156,6 +2293,13 @@ const LIMB_BREAK_CHANCE := 0.24
 func take_damage(amount: float, is_head: bool, from_pos: Vector3, attacker: Node3D = null, part: String = "") -> void:
     if state == State.DEAD:
         return
+    if state == State.HESITATE:
+        # 4C：对**犹豫中**的人开枪 = ROE 违规（他枪口已经垂下去了，制作人口径：
+        # 警告射击不算、打犹豫中/已举手的算）。这一枪把他打醒，士气再砸一截。
+        EventBus.roe_violated.emit(self)
+        morale -= 15.0
+        state = State.COMBAT
+        _enter_combat(false)
     if out_of_fight():
         _suppression = 1.0
     hp -= amount
@@ -2277,10 +2421,7 @@ func _on_avoidance_velocity(v: Vector3) -> void:
 ## 横向分量指的方向通常就是唯一还走得通的缝。它什么都没说（没路径时恒回零向量）
 ## 才退回各自随机定的一侧 —— 否则一对里两人各掷一次硬币，一半概率往同一侧挤。
 func _yield_side(dir: Vector3) -> float:
-    var lateral := _avoid_vel - dir * _avoid_vel.dot(dir)
-    if lateral.length() < 0.05:
-        return _avoid_side
-    return 1.0 if lateral.dot(dir.cross(Vector3.UP)) > 0.0 else -1.0
+    return Ai.yield_side(dir, _avoid_vel, _avoid_side)
 
 
 ## 站着不动的那些帧也得把物理走完：清掉「想去」、把速度收干、重力照常积分。
@@ -2318,49 +2459,29 @@ func _move(speed: float, delta: float) -> void:
     # 而不是两个人在门框里互相推。
     var want := dir * speed
     _nav.velocity = want
-    if _avoid_fresh and _avoid_vel.length() >= AVOID_KEEP_MIN * speed:
-        want = Vector3(_avoid_vel.x, 0.0, _avoid_vel.z)
+    # 避让采纳 + 顶住让路 + 卡住自救：策略本体收编进 ai_common（5.1 公共件第一批，
+    # 数值/分支顺序逐字保留；_avoid_fresh 在调用后清零、计数器留在本类——与原实现同拍）。
+    var st := Ai.steer(dir, speed, delta, want, _avoid_fresh, _avoid_vel,
+            _avoid_stall, _avoid_give, _avoid_side_now, _nav.avoidance_priority,
+            velocity, _yield_side(dir))
     _avoid_fresh = false
-    if speed > 0.3:
-        # 上一帧被顶到走不动就攒时间，攒够（时机按避让优先级错开，让优先级低的那个先让）
-        # 就侧身让开半边 —— 但让路得持续一段，不是顶住时抖一下：实测一帧的侧身立刻被
-        # 下一帧的顶人抵消，两个人能这样耗六七秒。走通了就自己收，免得一直侧着飘。
-        var free_flow := Vector3(velocity.x, 0.0, velocity.z).length() > 0.7 * speed
-        if _avoid_give > 0.0 and free_flow:
-            _avoid_give = 0.0
-        if _avoid_give > 0.0:
-            _avoid_give -= delta
-            _avoid_stall = 0.0
-            want = (dir * 0.25 + dir.cross(Vector3.UP) * _avoid_side_now).normalized() * speed
-        elif free_flow:
-            _avoid_stall = 0.0
-        else:
-            _avoid_stall += delta
-            if _avoid_stall > AVOID_STALL * _nav.avoidance_priority:
-                _avoid_side_now = _yield_side(dir)
-                _avoid_give = AVOID_GIVE
-                _avoid_stall = 0.0
-                want = (dir * 0.25 + dir.cross(Vector3.UP) * _avoid_side_now).normalized() * speed
+    _avoid_stall = st["stall"]
+    _avoid_give = st["give"]
+    _avoid_side_now = st["side_now"]
+    want = st["want"]
 
-    # 自救：让过一轮路还是走不动，挡在前面的就不是同伴 —— 沙发/箱子只到胸口射线以下，
-    # NavMesh 又常在墙角贴着边。实测探一个真空位挪过去；探位也挪不动就放弃这条路径，
-    # 让状态机重给目标。不放弃的话会有人顶着沙发磨到本局结束（回归里 2.40s 那次就是它）。
-    var flowing := speed > 0.3 and Vector3(velocity.x, 0.0, velocity.z).length() > 0.7 * speed
-    _stuck_total = 0.0 if (flowing or speed <= 0.3) else _stuck_total + delta
-    if _unstuck > 0.0:
-        _unstuck -= delta
-        if not flowing:
-            want = _unstuck_dir * speed
-    elif _stuck_total > UNSTUCK_T:
-        _unstuck = UNSTUCK_GIVE
-        _unstuck_dir = _clear_side(dir)
+    var us := Ai.unstuck_step(dir, speed, delta, velocity, _stuck_total, _unstuck,
+            _unstuck_dir, Callable(self, "_clear_side"), UNSTUCK_GIVEUP)
+    _stuck_total = us["stuck_total"]
+    _unstuck = us["unstuck"]
+    _unstuck_dir = us["unstuck_dir"]
+    if us["fired"]:
         unstuck_runs += 1
-        want = _unstuck_dir * speed
-    if _stuck_total > UNSTUCK_GIVEUP:
-        _unstuck = 0.0
-        _stuck_total = 0.0
+    if us["giveup"]:
         _nav_active = false
         nav_giveups += 1
+    if us["has_override"]:
+        want = us["want_override"]
 
     velocity.x = want.x
     velocity.z = want.z
@@ -2388,30 +2509,15 @@ func _move(speed: float, delta: float) -> void:
 ## 自救往哪挪：左右和身后各探一遍，挑空位最大的那个方向斜着走。
 ## 只看胸口高度会漏掉沙发/集装箱这类矮掩体 —— 那正是把 AI 顶住的东西，所以胯部也打一条。
 func _clear_side(dir: Vector3) -> Vector3:
-    var lateral := dir.cross(Vector3.UP)
-    var best := -dir
-    var best_score := _gap(-dir)
-    for s in [1.0, -1.0]:
-        var cand: Vector3 = (dir * 0.45 + lateral * s).normalized()
-        # 斜着往前挪比倒退更值钱：两边同样空时选前者，否则一卡住就全在原地后退
-        var score := _gap(cand) + 0.2
-        if score > best_score:
-            best_score = score
-            best = cand
-    return best
+    return Ai.clear_side(global_position, dir, Callable(self, "_gap"))
 
 
 func _gap(side: Vector3) -> float:
-    var low := _clear_at(global_position + Vector3(0, 0.35, 0), side)
-    var high := _clear_at(global_position + Vector3(0, 1.0, 0), side)
-    return minf(low, high)
+    return Ai.gap_h2(get_world_3d().direct_space_state, global_position, side, get_rid())
 
 
 func _clear_at(from: Vector3, side: Vector3) -> float:
-    var q := PhysicsRayQueryParameters3D.create(from, from + side * UNSTUCK_PROBE, 1 | 2 | 4 | 8)
-    q.exclude = [get_rid()]
-    var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
-    return UNSTUCK_PROBE if hit.is_empty() else from.distance_to(hit.position)
+    return Ai.gap_at(get_world_3d().direct_space_state, from, side, get_rid())
 
 
 ## 找门要按「想去的方向」打射线，不能按「面向」：ALERT/COMBAT 里身体是朝着玩家转的
