@@ -61,14 +61,11 @@ func setup(p: Player, cam: Camera3D) -> void:
     vm_viewport.add_child(vm_cam)
     vm_cam.make_current()
 
-    # 房间再黑枪也看得清 —— 可读性优先于真实感
-    var lamp := OmniLight3D.new()
-    lamp.light_color = Color(0.9, 0.92, 1.0)
-    lamp.light_energy = 0.85
-    lamp.omni_range = 1.1
-    lamp.shadow_enabled = false
-    lamp.light_cull_mask = VM_LAYER
-    add_child(lamp)
+    # Camera visibility layers also cull Light3D. light_cull_mask alone does
+    # not make a default layer-1 light visible to the layer-10 camera. Share
+    # actual world illumination, not an always-on readability fill in the dark.
+    _share_world_lights(get_tree().root)
+    get_tree().node_added.connect(_on_world_node_added)
 
     var canvas := CanvasLayer.new()
     canvas.layer = 5              # 3D 之上、HUD(10) 之下：准星永远压住枪
@@ -82,6 +79,20 @@ func setup(p: Player, cam: Camera3D) -> void:
 
     get_viewport().size_changed.connect(_fit)
     _fit()
+
+
+func _share_world_lights(node: Node) -> void:
+    _on_world_node_added(node)
+    for child in node.get_children():
+        _share_world_lights(child)
+
+
+func _on_world_node_added(node: Node) -> void:
+    if node is Light3D and _cam != null and node.get_world_3d() == _cam.get_world_3d():
+        # Preserve every existing visibility bit and affected-geometry mask.
+        # Dedicated viewmodel lights remain layer 10 only when authored that way.
+        if node.light_cull_mask & VM_LAYER:
+            node.layers |= VM_LAYER
 
 
 func _fit() -> void:

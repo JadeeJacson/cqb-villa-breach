@@ -50,6 +50,18 @@ class GateTests(unittest.TestCase):
     def test_failed_assertion(self):
         self.assertFalse(RUNNER.assess("foundation", 0, "[FOUNDATION] checks=108 failed=1")["passed"])
 
+    def test_navigation_readiness_complete_protocol(self):
+        self.assertTrue(RUNNER.assess("nav_ready", 0, "[NAV-READY] checks=29 failed=0")["passed"])
+
+    def test_navigation_readiness_missing_coverage(self):
+        self.assertFalse(RUNNER.assess("nav_ready", 0, "[NAV-READY] checks=28 failed=0")["passed"])
+
+    def test_navigation_readiness_error_not_hidden_by_green_marker(self):
+        self.assertFalse(RUNNER.assess("nav_ready", 0, "ERROR: real engine failure\n[NAV-READY] checks=29 failed=0")["passed"])
+
+    def test_navigation_readiness_missing_completion(self):
+        self.assertFalse(RUNNER.assess("nav_ready", 0, "")["passed"])
+
 
 if __name__ == "__main__":
     unittest.main()

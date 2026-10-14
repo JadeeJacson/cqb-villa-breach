@@ -143,13 +143,14 @@ static func create(parent: Node3D, spec_path: String = SPEC, asset_path: String 
     var mesh := NavigationMesh.new()
     mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
     mesh.geometry_collision_mask = 1
-    mesh.set("source_geometry_mode", NavigationMesh.SOURCE_GEOMETRY_ROOT_NODE_CHILDREN)
+    mesh.geometry_source_geometry_mode = NavigationMesh.SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
     mesh.cell_size = spec.profile.cell_size
     mesh.cell_height = spec.profile.cell_height
     mesh.agent_radius = spec.profile.nav_radius
     mesh.agent_height = spec.profile.nav_height
     mesh.agent_max_climb = spec.profile.max_climb
     mesh.agent_max_slope = spec.profile.max_slope
+    configure_navigation_region(nav)
     nav.navigation_mesh = mesh
     root.add_child(nav)
     root.set_meta("nav_region", nav)
@@ -224,30 +225,97 @@ static func _lighting(root: Node3D, spec: Dictionary) -> void:
         light.shadow_enabled = row.shadow
         root.add_child(light)
 
+static func configure_navigation_region(nav: NavigationRegion3D) -> void:
+    # Godot 4.7.2 can commit an initial empty region iteration after the in-place
+    # asynchronous geometry bake dirties it, losing that pending update. Configure
+    # BEFORE assigning the mesh/entering the map, not after the empty build starts.
+    # Only these small new regions use synchronous iteration. Recast baking and
+    # map iteration remain asynchronous; old production maps are not changed.
+    NavigationServer3D.region_set_use_async_iterations(nav.get_rid(), false)
+
+static func navigation_status(nav: NavigationRegion3D) -> Dictionary:
+    var map := nav.get_navigation_map()
+    var state := {"baking": nav.is_baking(), "polygons": nav.navigation_mesh.get_polygon_count(),
+        "region_iteration": NavigationServer3D.region_get_iteration_id(nav.get_rid()),
+        "map_iteration": NavigationServer3D.map_get_iteration_id(map),
+        "region_async_iterations": NavigationServer3D.region_get_use_async_iterations(nav.get_rid()),
+        "map_async_iterations": NavigationServer3D.map_get_use_async_iterations(map),
+        "map_active": NavigationServer3D.map_is_active(map),
+        "server_bounds": str(NavigationServer3D.region_get_bounds(nav.get_rid())),
+        "expected_owner": str(nav.get_rid()), "sample_owner": str(RID()),
+        "sample_distance": -1.0, "queryable": false}
+    if state.polygons == 0 or state.map_iteration == 0 or state.region_iteration == 0 or not state.map_active:
+        return state
+    var vertices := nav.navigation_mesh.get_vertices()
+    var polygon := nav.navigation_mesh.get_polygon(0)
+    if polygon.size() < 3:
+        return state
+    var sample := Vector3.ZERO
+    for index in polygon:
+        if index < 0 or index >= vertices.size():
+            return state
+        sample += vertices[index]
+    sample = nav.global_transform * (sample / float(polygon.size()))
+    var owner := NavigationServer3D.map_get_closest_point_owner(map, sample)
+    state.sample_owner = str(owner)
+    state.sample_distance = NavigationServer3D.map_get_closest_point(map, sample).distance_to(sample)
+    state.queryable = owner == nav.get_rid() and state.sample_distance <= .05
+    return state
+
 static func bake(root: Node3D, budget_ms: int = 6000) -> Dictionary:
     if not is_instance_valid(root) or not root.is_inside_tree() or budget_ms <= 0:
         return {"ready": false, "reason": "invalid_region_or_budget"}
-    var nav := root.get_meta("nav_region", null) as NavigationRegion3D
-    if nav == null:
+    if not root.has_meta("nav_region"):
         return {"ready": false, "reason": "invalid_region_or_budget"}
-    await root.get_tree().physics_frame
-    nav.bake_navigation_mesh(true)
+    var candidate: Variant = root.get_meta("nav_region")
+    if not candidate is NavigationRegion3D:
+        return {"ready": false, "reason": "invalid_region_or_budget"}
+    var nav: NavigationRegion3D = candidate
+    if nav.navigation_mesh == null:
+        return {"ready": false, "reason": "invalid_region_or_budget"}
+    if not nav.enabled:
+        return {"ready": false, "reason": "disabled_region"}
+    if nav.is_baking():
+        return {"ready": false, "reason": "already_baking"}
+    var tree := root.get_tree()
     var began := Time.get_ticks_msec()
+    await tree.physics_frame
+    if not is_instance_valid(root) or not root.is_inside_tree() or not is_instance_valid(nav):
+        return {"ready": false, "reason": "cancelled"}
+    # Flush queued construction commands before inspecting their server values.
+    # This also completes the configured synchronous initial empty iteration.
+    NavigationServer3D.map_force_update(nav.get_navigation_map())
+    if NavigationServer3D.region_get_use_async_iterations(nav.get_rid()):
+        return {"ready": false, "reason": "region_async_iteration_not_configured"}
+    if not NavigationServer3D.map_is_active(nav.get_navigation_map()):
+        return {"ready": false, "reason": "inactive_map"}
+    var completion := {"done": false}
+    var finished: Callable = func() -> void: completion.done = true
+    nav.bake_finished.connect(finished, CONNECT_ONE_SHOT)
+    nav.bake_navigation_mesh(true)
+    var requested := false
     var phase := "bake"
+    var state: Dictionary = {}
     while Time.get_ticks_msec() - began < budget_ms:
-        if not nav.is_baking() and nav.navigation_mesh.get_polygon_count() > 0:
+        if not is_instance_valid(root) or not root.is_inside_tree() or not is_instance_valid(nav):
+            return {"ready": false, "reason": "cancelled"}
+        if completion.done:
+            if nav.navigation_mesh.get_polygon_count() == 0:
+                return {"ready": false, "reason": "empty_bake", "diagnostics": navigation_status(nav)}
             phase = "map_sync"
-            var map := nav.get_navigation_map()
-            var vertices := nav.navigation_mesh.get_vertices()
-            var polygon := nav.navigation_mesh.get_polygon(0)
-            var sample := Vector3.ZERO
-            for index in polygon:
-                sample += vertices[index]
-            sample = nav.global_transform * (sample / float(polygon.size()))
-            NavigationServer3D.map_force_update(map)
-            if NavigationServer3D.map_get_iteration_id(map) > 0 \
-                    and NavigationServer3D.map_get_closest_point_owner(map, sample) == nav.get_rid() \
-                    and NavigationServer3D.map_get_closest_point(map, sample).distance_to(sample) <= .05:
-                return {"ready": true, "reason": "queryable", "polygons": nav.navigation_mesh.get_polygon_count()}
-        await root.get_tree().physics_frame
-    return {"ready": false, "reason": "timeout_" + phase}
+            if not requested:
+                # The real completion signal is the commit boundary, not only
+                # is_baking()==false. Force the map once; do not churn iterations.
+                NavigationServer3D.map_force_update(nav.get_navigation_map())
+                requested = true
+            state = navigation_status(nav)
+            if state.queryable:
+                return {"ready": true, "reason": "queryable", "polygons": state.polygons,
+                    "elapsed_ms": Time.get_ticks_msec() - began, "diagnostics": state}
+        await tree.physics_frame
+    if is_instance_valid(nav) and nav.bake_finished.is_connected(finished):
+        nav.bake_finished.disconnect(finished)
+    if is_instance_valid(nav):
+        state = navigation_status(nav)
+    return {"ready": false, "reason": "timeout_" + phase,
+        "elapsed_ms": Time.get_ticks_msec() - began, "diagnostics": state}

@@ -110,6 +110,11 @@ func _ready() -> void:
 
     menu.start_requested.connect(_on_menu_start)
     menu.quit_requested.connect(func() -> void: get_tree().quit())
+    menu.environment_requested.connect(func() -> void:
+        get_tree().paused = false
+        var error: Error = get_tree().change_scene_to_file("res://scenes/dev/villa_art_slice.tscn")
+        if error != OK:
+            push_error("Cannot open furnished villa preview"))
 
     results.restart_requested.connect(_restart_run)
     results.menu_requested.connect(_back_to_menu)

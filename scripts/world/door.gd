@@ -21,7 +21,7 @@ enum Mode { IDLE, HOLD, SWING, CLOSE, PUSH }
 enum Trap { NONE, HANDLE_GRENADE, HANDLE_FLASH, TRIPWIRE }
 
 const FULL_ANGLE := deg_to_rad(100.0)
-const CRACK_ANGLE := deg_to_rad(28.0)      # 点按 F 的那条「小缝」：1.05m 的门上约 13cm，够观察也够丢东西
+const CRACK_ANGLE := deg_to_rad(28.0)      # 点按 F 的那条「小缝」：实际净空取决于宽度/转角/身体，不能把旧“13cm”注释当事实
 const PEEK_ANGLE := deg_to_rad(18.0)       # 低姿门缝观察的开度
 const HOLD_RATE := deg_to_rad(30.0)        # 按住缓开的角速度：约 3.3 秒推到底
 const PUSH_RATE := deg_to_rad(520.0)       # 身体前推时门跟得上手：略快于一步换算出的角速度，否则「推多少开多少」会滞后成「推了才慢慢开」
@@ -90,7 +90,8 @@ var _trap_vis: Node3D = null            # 视觉表达（手雷 / 绊线 mesh �
 
 ## 创建一扇门。hinge_pos 为铰链全局位置；width 门宽；
 ## rot_y 门初始朝向（门板沿枢轴局部 +X 展开）；open_sign 默认开合方向 ±1。
-static func create(parent: Node, hinge_pos: Vector3, width: float, rot_y: float, open_sign: float = 1.0, is_locked: bool = false) -> Door:
+## panel_gap/height 允许重制地图使用真实尺寸；默认保留旧关卡兼容，不把 12cm 门缝当现实规范。
+static func create(parent: Node, hinge_pos: Vector3, width: float, rot_y: float, open_sign: float = 1.0, is_locked: bool = false, panel_gap: float = GAP_BOTTOM, panel_height: float = PANEL_HEIGHT) -> Door:
     var d := Door.new()
     d._width = width
     d._open_sign = open_sign
@@ -108,14 +109,14 @@ static func create(parent: Node, hinge_pos: Vector3, width: float, rot_y: float,
 
     var shape := CollisionShape3D.new()
     var box := BoxShape3D.new()
-    box.size = Vector3(width, PANEL_HEIGHT, 0.06)
+    box.size = Vector3(width, panel_height, 0.06)
     shape.shape = box
     body.add_child(shape)
-    shape.position = Vector3(width * 0.5, GAP_BOTTOM + PANEL_HEIGHT * 0.5, 0)
+    shape.position = Vector3(width * 0.5, panel_gap + panel_height * 0.5, 0)
 
     var panel := MeshInstance3D.new()
     var mesh := BoxMesh.new()
-    mesh.size = Vector3(width, PANEL_HEIGHT, 0.06)
+    mesh.size = Vector3(width, panel_height, 0.06)
     panel.mesh = mesh
     panel.material_override = Effects.mat(Color(0.42, 0.3, 0.19), Color.BLACK, 0.85)
     body.add_child(panel)
@@ -124,11 +125,11 @@ static func create(parent: Node, hinge_pos: Vector3, width: float, rot_y: float,
     for z_off in [-0.035, 0.035]:
         var trim := MeshInstance3D.new()
         var tm := BoxMesh.new()
-        tm.size = Vector3(width, PANEL_HEIGHT, 0.012)
+        tm.size = Vector3(width, panel_height, 0.012)
         trim.mesh = tm
         trim.material_override = Effects.mat(Color(0.25, 0.18, 0.11))
         body.add_child(trim)
-        trim.position = Vector3(width * 0.5, GAP_BOTTOM + PANEL_HEIGHT * 0.5, z_off)
+        trim.position = Vector3(width * 0.5, panel_gap + panel_height * 0.5, z_off)
 
     var knob := MeshInstance3D.new()
     var km := SphereMesh.new()

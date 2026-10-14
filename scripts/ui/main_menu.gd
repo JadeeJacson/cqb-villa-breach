@@ -16,6 +16,7 @@ const Ui := preload("res://scripts/ui/ui_kit.gd")
 
 signal start_requested(daily: bool)
 signal quit_requested
+signal environment_requested
 
 const CX := Ui.FRAME.x * 0.5        # 屏幕中线：所有居中的东西对齐到这一根
 const COL_W := 420.0                # 按钮列宽
@@ -54,6 +55,7 @@ func _ready() -> void:
 
     _build_title()
     _build_menu()
+    _build_environment_entry()
     _build_status()
     _build_help()
     _build_loadout()
@@ -187,6 +189,20 @@ func _build_menu() -> void:
         var c := box.get_child(i) as Button
         if c != null:
             c.add_theme_font_size_override("font_size", Ui.S_BODY)
+
+
+func _build_environment_entry() -> void:
+    # Separate secondary entry; never squeeze an eighth button into the old column.
+    var box := _col("环境预览", Vector2(990, 563), Vector2(266, 72), 5)
+    var button := Ui.button(box, "新别墅 · 环境预览", Ui.S_BODY)
+    button.custom_minimum_size = Vector2(0, 42)
+    button.pressed.connect(func() -> void: environment_requested.emit())
+    var note := Label.new()
+    note.text = "制作中 · 起居翼 · 无完整任务"
+    note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    note.set_meta("cx", 1123.0)
+    Ui.ink(note, Ui.S_TINY, Ui.MUTED, false, 0)
+    box.add_child(note)
 
 
 func _build_status() -> void:

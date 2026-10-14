@@ -334,6 +334,11 @@ func _build_bank() -> void:
         _tone(0.14, 660.0, 20.0, 0.24, 610.0),
         _noise(0.03, 3400.0, 170.0, 0.2),
     ]))
+    # New environment surface IDs reuse existing temporary presets explicitly.
+    # These are not separately recorded/material-authentic final footstep assets.
+    _bank["step_stone"] = _bank["step_concrete"]
+    _bank["step_glass"] = _bank["step_concrete"]
+    _bank["step_fabric"] = _bank["step_wood"]
     _bank["enemy_footstep"] = _make_stream(_mix([
         _noise(0.06, 480.0, 85.0, 0.35),
         _tone(0.05, 72.0, 95.0, 0.2),

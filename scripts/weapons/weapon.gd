@@ -22,8 +22,6 @@ var _model: Node3D
 var _muzzle: Node3D
 var _sight: Node3D                # 瞄具参考点：机瞄姿态由它反推
 var _port: Node3D                 # 抛壳口：弹壳从这里甩出去
-var _vm_light: OmniLight3D = null  # 只照枪自己的那盏火光，常驻复用
-var _vm_light_tw: Tween = null
 var _fire_cd := 0.0
 var _reload_timer := 0.0
 var _slide_sound_done := false
@@ -181,33 +179,14 @@ func try_fire(spread_deg: float) -> bool:
     _player.add_recoil(data.recoil_vert * randf_range(0.85, 1.15),
             data.recoil_horiz * (1.0 if randf() > 0.5 else -1.0) * randf_range(0.5, 1.3))
     Effects.muzzle_flash(muzzle_world)
-    _vm_muzzle_light()
     Effects.eject_casing(_port.global_position, global_transform.basis.x,
             GunKit.big_casing(data.model_kind))
     return true
 
 
-## 视图模型专用的一发光：世界那盏照不到枪（枪不在主画面里），
-## 所以再点一盏只照枪自己的 —— 不然夜间开火时枪是剪影，看不出火光。
-## 灯常驻复用而不是每发新建一盏：这一层只有枪看得见，同时有一盏在亮就够了，
-## 连射时反复建灯/删灯只是在给渲染器添活。
-func _vm_muzzle_light() -> void:
-    if _vm_light == null:
-        _vm_light = OmniLight3D.new()
-        _vm_light.light_cull_mask = ViewModelRig.VM_LAYER
-        _vm_light.light_color = Color(1, 0.82, 0.5)
-        _vm_light.omni_range = 0.7
-        _vm_light.shadow_enabled = false
-        _vm_light.visible = false
-        _muzzle.add_child(_vm_light)
-    if _vm_light_tw != null and _vm_light_tw.is_valid():
-        _vm_light_tw.kill()
-    _vm_light.light_energy = 3.0
-    _vm_light.visible = true
-    _vm_light_tw = _vm_light.create_tween()
-    _vm_light_tw.tween_property(_vm_light, "light_energy", 0.0, 0.05)
-    _vm_light_tw.tween_callback(func() -> void: _vm_light.visible = false)
-
+## 枪口火光复用 Effects 的世界灯池，ViewModelRig 共享它的可见层。
+## 原来另造一盏 VM 灯依赖“世界灯照不到枪”的错误前提；删除重复灯光，
+## 避免修复可见层后世界灯 + VM 灯叠出双倍亮度，也减少瞬时灯成本。
 
 ## 材质需要的穿透力：低于此值就打不过去。混凝土/承重墙不在表里＝永远打不穿。
 const MATERIAL_PEN := {"wood_door": 20.0, "wood": 22.0, "drywall": 26.0, "glass": 5.0}

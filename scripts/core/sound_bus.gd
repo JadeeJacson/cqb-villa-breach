@@ -91,7 +91,10 @@ func alert_gain(kind: StringName) -> float:
 ## 地面材质对"你有多吵"的倍率。木是基准（别墅里能踩到的基本都是木），
 ## 草地吸音、水泥略响、铁皮/车壳最响 —— 蹲着踩上草坪几乎无声，
 ## 而翻上车库那辆车则等于告诉屋里所有人你在哪。
-const STEP_LOUD := {"wood": 1.0, "concrete": 1.15, "grass": 0.6, "metal": 1.45}
+# Provisional stone/glass hard-floor presets match concrete; fabric keeps the
+# former unknown-surface wood baseline. No measured acoustic realism is claimed.
+const STEP_LOUD := {"wood": 1.0, "concrete": 1.15, "grass": 0.6, "metal": 1.45,
+    "stone": 1.15, "glass": 1.15, "fabric": 1.0}
 
 
 ## 脚下材质对应的音量倍率（没标记的材质按木算）

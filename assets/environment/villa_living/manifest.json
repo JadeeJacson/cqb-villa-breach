@@ -1,0 +1,571 @@
+{
+  "version": 1,
+  "stage": "furnished_playable_slice_not_full_mission",
+  "units": "metre",
+  "runtime_up": "Y",
+  "runtime_north": "-Z",
+  "blender_version": "4.5.4 LTS",
+  "generated_blend": "art_sources/villa_living.generated.blend",
+  "binary_source_versioning": "not_yet_configured; generated source rebuildable; hand-edited files not overwritten",
+  "source_sha256": {
+    "data/levels/villa_living_wing.json": "6235c136ad6bc1d77e861ca1203b017b619f03ac14b4b694de826c0caf698c02",
+    "tools/art/build_villa_living.py": "912087ff2e38096b6b4ab57f64b9d7ee7c061be205a87cf9c57bd0417388c9c6",
+    "tools/art/prepare_villa_textures.py": "54e5c2ccd43ac8b914b3d3335663ca2d64fd86794edc14fb9aece36e6fd8a612",
+    "tools/art/embed_gltf.py": "dc0fdeae5a21f090ff4caf2f15ef6666ddd4613f821b8c61c3688cb959925bfd",
+    "data/art/villa_texture_sources.json": "da7113d2d7bd0f23da7d412400ac735cdc98e6e6fca33141c486e554bf828cc0"
+  },
+  "texture_provenance": "data/art/villa_texture_sources.json",
+  "assets": [
+    {
+      "id": "shell",
+      "file": "shell.gltf",
+      "type": "geometry",
+      "sha256": "96ebb52761eeacb9f44981f7094654eabd52d5d41b4bd1241989b7d86379c8d3",
+      "bytes": 74551,
+      "meshes": 40,
+      "nodes": 40,
+      "primitives": 40,
+      "triangles": 480,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Plaster"
+      ]
+    },
+    {
+      "id": "surfaces",
+      "file": "surfaces.gltf",
+      "type": "geometry",
+      "sha256": "97e6784bccc1f2edc2d616bde13fca777ebd49940eb00ffcc8f48c2dc275b807",
+      "bytes": 13852,
+      "meshes": 7,
+      "nodes": 7,
+      "primitives": 7,
+      "triangles": 84,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_FloorOak",
+        "VL_Stone"
+      ]
+    },
+    {
+      "id": "joinery",
+      "file": "joinery.gltf",
+      "type": "geometry",
+      "sha256": "3fdcc0a267d63eb9994d1f276ed970f8c35a9f009f51e66f157874f41d6df92b",
+      "bytes": 664385,
+      "meshes": 5,
+      "nodes": 5,
+      "primitives": 5,
+      "triangles": 16052,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Glass",
+        "VL_Walnut",
+        "VL_BlackMetal",
+        "VL_Brass",
+        "VL_Practical"
+      ]
+    },
+    {
+      "id": "staircase",
+      "file": "staircase.gltf",
+      "type": "geometry",
+      "sha256": "fc5599e12daf9725547b430e2f0540b9a50c679840ba4d2cb6805825519c972f",
+      "bytes": 334029,
+      "meshes": 4,
+      "nodes": 4,
+      "primitives": 4,
+      "triangles": 8080,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Stone",
+        "VL_Walnut",
+        "VL_BlackMetal",
+        "VL_Glass"
+      ]
+    },
+    {
+      "id": "sofa",
+      "file": "sofa.gltf",
+      "type": "geometry",
+      "sha256": "6a6adca12e47ad9be7f9083b748f0b6f93f268a42a20a885c42c5e655b8e2270",
+      "bytes": 322761,
+      "meshes": 6,
+      "nodes": 6,
+      "primitives": 6,
+      "triangles": 8860,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Walnut",
+        "VL_Brass",
+        "VL_FabricOat",
+        "VL_Seam",
+        "VL_FabricOlive",
+        "VL_FabricRust"
+      ]
+    },
+    {
+      "id": "armchair",
+      "file": "armchair.gltf",
+      "type": "geometry",
+      "sha256": "1fa0ab6b54a32b8bc87eeff69b8c5d7b79d6d65f7d52e1e66d83b07614fcf977",
+      "bytes": 113681,
+      "meshes": 2,
+      "nodes": 2,
+      "primitives": 2,
+      "triangles": 2820,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Walnut",
+        "VL_FabricOlive"
+      ]
+    },
+    {
+      "id": "dining_chair",
+      "file": "dining_chair.gltf",
+      "type": "geometry",
+      "sha256": "8cdc0457cd747361c90b21ea5b0023257c03774e6fd09b43b679c996c5149a82",
+      "bytes": 94707,
+      "meshes": 3,
+      "nodes": 3,
+      "primitives": 3,
+      "triangles": 2384,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Walnut",
+        "VL_Brass",
+        "VL_FabricOlive"
+      ]
+    },
+    {
+      "id": "coffee_table",
+      "file": "coffee_table.gltf",
+      "type": "geometry",
+      "sha256": "fa07f9933a003273e1731d0f12fc17f545a7af63df1f649b0d21a7e9a8185ba5",
+      "bytes": 97257,
+      "meshes": 2,
+      "nodes": 2,
+      "primitives": 2,
+      "triangles": 1876,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Stone",
+        "VL_Walnut"
+      ]
+    },
+    {
+      "id": "dining_table",
+      "file": "dining_table.gltf",
+      "type": "geometry",
+      "sha256": "ed054c1a48ada9d1abc45cedfb301a8a42bf932cccc03ff8c59605b83bd3aee8",
+      "bytes": 84709,
+      "meshes": 2,
+      "nodes": 2,
+      "primitives": 2,
+      "triangles": 2140,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Walnut",
+        "VL_Brass"
+      ]
+    },
+    {
+      "id": "side_table",
+      "file": "side_table.gltf",
+      "type": "geometry",
+      "sha256": "e6d9654ae4880a3b7a20fa7d0deb1aa0aa6ed78fa211ccb6f7aab6b3a7476fc2",
+      "bytes": 40507,
+      "meshes": 3,
+      "nodes": 3,
+      "primitives": 3,
+      "triangles": 952,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Walnut",
+        "VL_Stone",
+        "VL_Ceramic"
+      ]
+    },
+    {
+      "id": "sideboard",
+      "file": "sideboard.gltf",
+      "type": "geometry",
+      "sha256": "f3121e3baf8ee7461fecd81e96ab75b4eaeb1551397a96d0d2d8ceffc0e057f8",
+      "bytes": 149037,
+      "meshes": 9,
+      "nodes": 9,
+      "primitives": 9,
+      "triangles": 3328,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Brass",
+        "VL_Walnut",
+        "VL_Stone",
+        "VL_CeramicDark",
+        "VL_Paper",
+        "VL_BookGreen",
+        "VL_BookOchre",
+        "VL_BookBlue",
+        "VL_Ceramic"
+      ]
+    },
+    {
+      "id": "media_console",
+      "file": "media_console.gltf",
+      "type": "geometry",
+      "sha256": "d8991df14f5674e7dbf31baa0c8e6337b9f27ea0aa8de90739997d9c89452c55",
+      "bytes": 112971,
+      "meshes": 8,
+      "nodes": 8,
+      "primitives": 8,
+      "triangles": 2460,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Walnut",
+        "VL_BlackMetal",
+        "VL_TVGlass",
+        "VL_Paper",
+        "VL_Brass",
+        "VL_BookGreen",
+        "VL_BookOchre",
+        "VL_BookBlue"
+      ]
+    },
+    {
+      "id": "bookcase",
+      "file": "bookcase.gltf",
+      "type": "geometry",
+      "sha256": "9db87276c84a7571d8249fca280fe8a2c541fdf0a7d12a18b098329519e2d6dc",
+      "bytes": 425179,
+      "meshes": 8,
+      "nodes": 8,
+      "primitives": 8,
+      "triangles": 10064,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Walnut",
+        "VL_Paper",
+        "VL_Brass",
+        "VL_BookGreen",
+        "VL_BookOchre",
+        "VL_BookBlue",
+        "VL_Ceramic",
+        "VL_CeramicDark"
+      ]
+    },
+    {
+      "id": "rug",
+      "file": "rug.gltf",
+      "type": "geometry",
+      "sha256": "17f9219f561ff9aacbc75e33b4080b1b412bdc8da1b8dff28b9a7a801843bb61",
+      "bytes": 164402,
+      "meshes": 3,
+      "nodes": 3,
+      "primitives": 3,
+      "triangles": 2676,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Rug",
+        "VL_Seam",
+        "VL_FabricOat"
+      ]
+    },
+    {
+      "id": "curtain",
+      "file": "curtain.gltf",
+      "type": "geometry",
+      "sha256": "209f00c8ca429f04e805c46d9b7f602a4d1ef9375992e0723f85e5fe2e9cf2b5",
+      "bytes": 145052,
+      "meshes": 3,
+      "nodes": 3,
+      "primitives": 3,
+      "triangles": 3644,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Curtain",
+        "VL_BlackMetal",
+        "VL_Brass"
+      ]
+    },
+    {
+      "id": "floor_lamp",
+      "file": "floor_lamp.gltf",
+      "type": "geometry",
+      "sha256": "63bc512f80fcaae4c71669d2834823b64d16135385867d34e2710d5366c4f8d7",
+      "bytes": 45326,
+      "meshes": 4,
+      "nodes": 4,
+      "primitives": 4,
+      "triangles": 1040,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_BlackMetal",
+        "VL_Brass",
+        "VL_FabricOat",
+        "VL_Practical"
+      ]
+    },
+    {
+      "id": "pendant_round",
+      "file": "pendant_round.gltf",
+      "type": "geometry",
+      "sha256": "810195da86d5ec815820c4b501d16c51b7f1b32a9ae986ede721a5d1494d3059",
+      "bytes": 54281,
+      "meshes": 3,
+      "nodes": 3,
+      "primitives": 3,
+      "triangles": 1392,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_BlackMetal",
+        "VL_Brass",
+        "VL_Practical"
+      ]
+    },
+    {
+      "id": "pendant_linear",
+      "file": "pendant_linear.gltf",
+      "type": "geometry",
+      "sha256": "5ffb6a296d452ea4d6d3949ed8202f991065965793ff424dd21b6d957eb0b967",
+      "bytes": 83014,
+      "meshes": 3,
+      "nodes": 3,
+      "primitives": 3,
+      "triangles": 2292,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_BlackMetal",
+        "VL_Brass",
+        "VL_Practical"
+      ]
+    },
+    {
+      "id": "door_leaf",
+      "file": "door_leaf.gltf",
+      "type": "geometry",
+      "sha256": "5dd2d41b51627fac2a77aad1b583b612cc82cc2e3fd91a469593e4f6364e24f4",
+      "bytes": 73334,
+      "meshes": 3,
+      "nodes": 3,
+      "primitives": 3,
+      "triangles": 1512,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Walnut",
+        "VL_BlackMetal",
+        "VL_Brass"
+      ]
+    },
+    {
+      "id": "entry_panel",
+      "file": "entry_panel.gltf",
+      "type": "geometry",
+      "sha256": "2550601f293814e84a66aaef7b717375045e5003c23702d9254978363bf07647",
+      "bytes": 198118,
+      "meshes": 2,
+      "nodes": 2,
+      "primitives": 2,
+      "triangles": 4776,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Walnut",
+        "VL_Brass"
+      ]
+    },
+    {
+      "id": "relief_art",
+      "file": "relief_art.gltf",
+      "type": "geometry",
+      "sha256": "e28d5f38197d60e807220e16e82b214f96329008df58231a2bc1226cea4feebb",
+      "bytes": 190338,
+      "meshes": 5,
+      "nodes": 5,
+      "primitives": 5,
+      "triangles": 5492,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Walnut",
+        "VL_Paper",
+        "VL_Clay",
+        "VL_Ink",
+        "VL_Brass"
+      ]
+    },
+    {
+      "id": "plant_large",
+      "file": "plant_large.gltf",
+      "type": "geometry",
+      "sha256": "a228f1fac64d5159a09b0f74a32d1e7f72388917fcb7fa0d0ca8462b87e31259",
+      "bytes": 268103,
+      "meshes": 5,
+      "nodes": 5,
+      "primitives": 5,
+      "triangles": 7324,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_CeramicDark",
+        "VL_Soil",
+        "VL_Walnut",
+        "VL_LeafLight",
+        "VL_Leaf"
+      ]
+    },
+    {
+      "id": "garden_tree",
+      "file": "garden_tree.gltf",
+      "type": "geometry",
+      "sha256": "9b38ffeab96f64427fcb73e3ed1f3769774305c455514aa177c06e93c56d1d1b",
+      "bytes": 268437,
+      "meshes": 5,
+      "nodes": 5,
+      "primitives": 5,
+      "triangles": 7324,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_CeramicDark",
+        "VL_Soil",
+        "VL_Walnut",
+        "VL_LeafLight",
+        "VL_Leaf"
+      ]
+    },
+    {
+      "id": "coffee_props",
+      "file": "coffee_props.gltf",
+      "type": "geometry",
+      "sha256": "cf51c7362410bfeff895bccb4de616b9938f1d5b4bcb14d5e32f3b4648f9c092",
+      "bytes": 96322,
+      "meshes": 6,
+      "nodes": 6,
+      "primitives": 6,
+      "triangles": 2444,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_BookGreen",
+        "VL_Paper",
+        "VL_BookOchre",
+        "VL_Ceramic",
+        "VL_CeramicDark",
+        "VL_Clay"
+      ]
+    },
+    {
+      "id": "dining_props",
+      "file": "dining_props.gltf",
+      "type": "geometry",
+      "sha256": "570a2ab11ef9ee94aef6f2e0c89f156cd65d790db2286c208b5c65f753ac6f19",
+      "bytes": 295646,
+      "meshes": 7,
+      "nodes": 7,
+      "primitives": 7,
+      "triangles": 7292,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_CeramicDark",
+        "VL_Leaf",
+        "VL_LeafLight",
+        "VL_Ceramic",
+        "VL_FabricOat",
+        "VL_Brass",
+        "VL_Glass"
+      ]
+    },
+    {
+      "id": "garden",
+      "file": "garden.gltf",
+      "type": "geometry",
+      "sha256": "de503db29053c1dedfeac1092f5af5a349680069bf97b5c563ee831f01cdbec6",
+      "bytes": 437633,
+      "meshes": 6,
+      "nodes": 6,
+      "primitives": 6,
+      "triangles": 11516,
+      "embedded_images": 0,
+      "material_names": [
+        "VL_Stone",
+        "VL_Plaster",
+        "VL_Soil",
+        "VL_LeafLight",
+        "VL_Leaf",
+        "VL_BlackMetal"
+      ]
+    },
+    {
+      "id": "material_oak",
+      "file": "material_oak.gltf",
+      "type": "material_library",
+      "sha256": "1aa8b3a5c01ba49466cb003c1066ba8fa8c1a0e0c3fad187acbd88e752ee5852",
+      "bytes": 374342,
+      "meshes": 1,
+      "nodes": 1,
+      "primitives": 1,
+      "triangles": 2,
+      "embedded_images": 3,
+      "material_names": [
+        "VL_Catalog_oak"
+      ]
+    },
+    {
+      "id": "material_walnut",
+      "file": "material_walnut.gltf",
+      "type": "material_library",
+      "sha256": "a11f20d743582ff86ad77466c52375fbc890884b67398b39d2a6a4fd4a764af8",
+      "bytes": 342855,
+      "meshes": 1,
+      "nodes": 1,
+      "primitives": 1,
+      "triangles": 2,
+      "embedded_images": 3,
+      "material_names": [
+        "VL_Catalog_walnut"
+      ]
+    },
+    {
+      "id": "material_linen",
+      "file": "material_linen.gltf",
+      "type": "material_library",
+      "sha256": "0abcc540d36432fca9a5b952942c1dd776adcd3ae9e27623c3713f15b729c2fa",
+      "bytes": 513985,
+      "meshes": 1,
+      "nodes": 1,
+      "primitives": 1,
+      "triangles": 2,
+      "embedded_images": 3,
+      "material_names": [
+        "VL_Catalog_linen"
+      ]
+    },
+    {
+      "id": "material_stone",
+      "file": "material_stone.gltf",
+      "type": "material_library",
+      "sha256": "d2998172518a77ed197d668a41dfdf91e486d88b4d9c90e42e444c0f36e58271",
+      "bytes": 236246,
+      "meshes": 1,
+      "nodes": 1,
+      "primitives": 1,
+      "triangles": 2,
+      "embedded_images": 3,
+      "material_names": [
+        "VL_Catalog_stone"
+      ]
+    },
+    {
+      "id": "material_plaster",
+      "file": "material_plaster.gltf",
+      "type": "material_library",
+      "sha256": "fbb56a58b479f924498939295c65643948a06eca3c8ad3fdd75805adc174b4c5",
+      "bytes": 58141,
+      "meshes": 1,
+      "nodes": 1,
+      "primitives": 1,
+      "triangles": 2,
+      "embedded_images": 3,
+      "material_names": [
+        "VL_Catalog_plaster"
+      ]
+    }
+  ],
+  "geometry_origin": "Original project Blender authoring; no downloaded furniture/character model.",
+  "layout_origin": "Redesigned for furnished sightlines and circulation, not an obligatory copy of old box maps."
+}

@@ -26,6 +26,10 @@ SPECS = {
     "door_space": ("verify_door_space.tscn", 90, 64, r"\[DOOR-SPACE\] checks=(\d+) failed=(\d+)"),
     "level_sample": ("verify_level_sample.tscn", 240, 94, r"\[LEVEL-SAMPLE\] checks=(\d+) failed=(\d+)"),
     "map_audit": ("probe_map_audit.tscn", 600, 1, r"(?m)^\[MAP-AUDIT\] (\{[^\n]+\})$"),
+    "villa_art": ("verify_villa_art.tscn", 480, 188, r"\[VILLA-ART\] checks=(\d+) failed=(\d+)"),
+    "nav_ready": ("verify_nav_ready.tscn", 90, 29, r"\[NAV-READY\] checks=(\d+) failed=(\d+)"),
+    "art_entry": ("verify_art_entry.tscn", 90, 21, r"\[ART-ENTRY\] checks=(\d+) failed=(\d+)"),
+    "render_layers": ("verify_render_layers.tscn", 90, 11, r"\[RENDER-LAYERS\] checks=(\d+) failed=(\d+)"),
     "spawn": ("verify_spawn.tscn", 90, 6, r"\[SPAWN\] checks=(\d+) failed=(\d+)"),
     "foundation": ("verify_foundation.tscn", 90, 108, r"\[FOUNDATION\] checks=(\d+) failed=(\d+)"),
     "verify": ("verify.tscn", 900, 802, r"\[TEST\] 断言 (\d+) 项，失败 (\d+) 项"),
@@ -130,6 +134,22 @@ def assess(name: str, code: int, text: str, timed_out: bool = False, expected_ma
                 extra["ai_motor_traversals_executed"] = len(ai_routes)
         except (ValueError, TypeError):
             problems.append("invalid_ai_traversal_coverage")
+    if name == "villa_art":
+        wanted = sorted(f"route.{route}.{direction}" for route in
+                        ("entry", "living_dining", "table_flank", "gallery", "stair", "full")
+                        for direction in ("forward", "reverse"))
+        for marker, expected, label in [
+            ("VILLA-PLAYER-COVERAGE", wanted, "physical_traversals_executed"),
+            ("VILLA-AI-COVERAGE", sorted(f"{r}.{side}" for r in wanted for side in ("left", "right")), "ai_motor_traversals_executed")]:
+            lines = re.findall(r"(?m)^\[" + marker + r"\] (\[[^\n]*\])$", text)
+            try:
+                values = json.loads(lines[0]) if len(lines) == 1 else None
+                if not isinstance(values, list) or not all(isinstance(v, str) for v in values) or sorted(values) != expected:
+                    problems.append(marker.lower() + "_mismatch")
+                else:
+                    extra[label] = len(values)
+            except (ValueError, TypeError):
+                problems.append(marker.lower() + "_invalid")
     return dict(suite=name, passed=not problems, checks=checks, failed=failed,
                 exit_code=code, engine_errors=len(engine_errors), warnings=warnings, problems=problems, **extra)
 
