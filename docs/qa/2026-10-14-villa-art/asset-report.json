@@ -1,0 +1,143 @@
+{
+  "assets": 31,
+  "pbr_families": 5,
+  "instanced_triangles": 202404,
+  "mesh_instances": 245,
+  "shadow_world_lights": 3,
+  "runtime_bytes": 6373201,
+  "embedded_image_import": "BasisU, no external texture source sidecars",
+  "shared_texture_roles": {
+    "material_oak": {
+      "color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "image_format": "JPEG",
+        "bytes": 249477
+      },
+      "normal": {
+        "size": [
+          512,
+          512
+        ],
+        "image_format": "JPEG",
+        "bytes": 7043
+      },
+      "orm": {
+        "size": [
+          512,
+          512
+        ],
+        "image_format": "JPEG",
+        "bytes": 22727
+      }
+    },
+    "material_walnut": {
+      "color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "image_format": "JPEG",
+        "bytes": 155628
+      },
+      "normal": {
+        "size": [
+          512,
+          512
+        ],
+        "image_format": "JPEG",
+        "bytes": 11585
+      },
+      "orm": {
+        "size": [
+          512,
+          512
+        ],
+        "image_format": "JPEG",
+        "bytes": 88402
+      }
+    },
+    "material_linen": {
+      "color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "image_format": "JPEG",
+        "bytes": 269370
+      },
+      "normal": {
+        "size": [
+          512,
+          512
+        ],
+        "image_format": "JPEG",
+        "bytes": 34145
+      },
+      "orm": {
+        "size": [
+          512,
+          512
+        ],
+        "image_format": "JPEG",
+        "bytes": 80451
+      }
+    },
+    "material_stone": {
+      "color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "image_format": "JPEG",
+        "bytes": 146941
+      },
+      "normal": {
+        "size": [
+          512,
+          512
+        ],
+        "image_format": "JPEG",
+        "bytes": 7457
+      },
+      "orm": {
+        "size": [
+          512,
+          512
+        ],
+        "image_format": "JPEG",
+        "bytes": 21265
+      }
+    },
+    "material_plaster": {
+      "color": {
+        "size": [
+          1024,
+          1024
+        ],
+        "image_format": "JPEG",
+        "bytes": 21973
+      },
+      "normal": {
+        "size": [
+          512,
+          512
+        ],
+        "image_format": "JPEG",
+        "bytes": 10697
+      },
+      "orm": {
+        "size": [
+          512,
+          512
+        ],
+        "image_format": "JPEG",
+        "bytes": 9407
+      }
+    }
+  },
+  "visual_acceptance": "not_assessed",
+  "target_hardware_fps": "not_measured"
+}
