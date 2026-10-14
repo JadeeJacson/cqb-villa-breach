@@ -1,0 +1,99 @@
+{
+  "structure": {
+    "collider_bodies": 75,
+    "furniture_instances": 39,
+    "matched_architecture": 47,
+    "mesh_instances": 245,
+    "native_box_occluders": 40,
+    "shadow_world_lights": 3,
+    "surfaces": 245,
+    "triangles": 202404,
+    "world_lights": 11
+  },
+  "views": [
+    {
+      "engine_draw_calls": 73,
+      "engine_primitives": 67216,
+      "renderer": "forward_plus",
+      "size": [
+        1280,
+        720
+      ],
+      "static_inspection_not_manual_play": true,
+      "target_hardware_fps": "not_measured",
+      "view": "living"
+    },
+    {
+      "engine_draw_calls": 115,
+      "engine_primitives": 68538,
+      "renderer": "forward_plus",
+      "size": [
+        1280,
+        720
+      ],
+      "static_inspection_not_manual_play": true,
+      "target_hardware_fps": "not_measured",
+      "view": "living_reverse"
+    },
+    {
+      "engine_draw_calls": 61,
+      "engine_primitives": 54272,
+      "renderer": "forward_plus",
+      "size": [
+        1280,
+        720
+      ],
+      "static_inspection_not_manual_play": true,
+      "target_hardware_fps": "not_measured",
+      "view": "dining"
+    },
+    {
+      "engine_draw_calls": 80,
+      "engine_primitives": 47060,
+      "renderer": "forward_plus",
+      "size": [
+        1280,
+        720
+      ],
+      "static_inspection_not_manual_play": true,
+      "target_hardware_fps": "not_measured",
+      "view": "gallery"
+    },
+    {
+      "engine_draw_calls": 55,
+      "engine_primitives": 38614,
+      "renderer": "forward_plus",
+      "size": [
+        1280,
+        720
+      ],
+      "static_inspection_not_manual_play": true,
+      "target_hardware_fps": "not_measured",
+      "view": "stair"
+    },
+    {
+      "engine_draw_calls": 70,
+      "engine_primitives": 49692,
+      "renderer": "forward_plus",
+      "size": [
+        1280,
+        720
+      ],
+      "static_inspection_not_manual_play": true,
+      "target_hardware_fps": "not_measured",
+      "view": "upper"
+    },
+    {
+      "engine_draw_calls": 111,
+      "engine_primitives": 67598,
+      "renderer": "forward_plus",
+      "size": [
+        1280,
+        720
+      ],
+      "static_inspection_not_manual_play": true,
+      "target_hardware_fps": "not_measured",
+      "view": "entry"
+    }
+  ]
+}

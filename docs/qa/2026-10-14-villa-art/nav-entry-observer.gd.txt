@@ -1,0 +1,93 @@
+extends SceneTree
+var rows: Array = []
+var last := ""
+var observed := 0
+var rebound: Dictionary = {}
+var watched: Dictionary = {}
+var mode := OS.get_environment("VILLA_NAV_OBSERVE_MODE")
+func _initialize() -> void:
+    _run.call_deferred()
+func _record(nav: NavigationRegion3D, label: String) -> void:
+    if nav == null or nav.navigation_mesh == null:return
+    if not watched.has(nav.get_instance_id()):
+        watched[nav.get_instance_id()] = true
+        if mode == "sync_region":
+            var server: Variant = NavigationServer3D
+            if not server.has_method("region_set_use_async_iterations"):
+                push_error("Engine has no per-region iteration control");quit(1);return
+            server.call("region_set_use_async_iterations",nav.get_rid(),false)
+            print("[NAV-EXPERIMENT] per-region async iteration disabled; asynchronous geometry bake and map iteration unchanged")
+        nav.bake_finished.connect(func() -> void:
+            print("[NAV-BAKE-SIGNAL] polygons=",nav.navigation_mesh.get_polygon_count()," node_bounds=",nav.get_bounds()," server_bounds=",NavigationServer3D.region_get_bounds(nav.get_rid()))
+            if mode == "signal_rebind":
+                print("[NAV-EXPERIMENT] reassign same mesh after bake_finished")
+                nav.navigation_mesh = nav.navigation_mesh
+            elif mode == "signal_copy":
+                print("[NAV-EXPERIMENT] deep-copy mesh after bake_finished")
+                nav.navigation_mesh = nav.navigation_mesh.duplicate(true)
+        ,CONNECT_ONE_SHOT)
+    if nav.navigation_mesh.get_polygon_count() == 0:return
+    var map := nav.get_navigation_map()
+    var vertices := nav.navigation_mesh.get_vertices()
+    var polygon := nav.navigation_mesh.get_polygon(0)
+    if polygon.size() < 3:return
+    var sample := Vector3.ZERO
+    var vlist: Array = []
+    for index in polygon:
+        sample += vertices[index]
+        vlist.append(str(vertices[index]))
+    sample = nav.global_transform * (sample / float(polygon.size()))
+    var triangle := nav.global_transform * ((vertices[polygon[0]] + vertices[polygon[1]] + vertices[polygon[2]]) / 3.0)
+    var server: Variant = NavigationServer3D
+    var details: Dictionary = {}
+    for method in ["region_get_iteration_id","region_get_bounds","region_get_navigation_layers","region_get_map","region_get_use_async_iterations"]:
+        if server.has_method(method):details[method] = str(server.call(method,nav.get_rid()))
+    for method in ["map_get_use_async_iterations","map_get_cell_size","map_get_cell_height"]:
+        if server.has_method(method):details[method] = str(server.call(method,map))
+    var close := NavigationServer3D.map_get_closest_point(map,sample)
+    var triclose := NavigationServer3D.map_get_closest_point(map,triangle)
+    var row := {"label":label,"ms":Time.get_ticks_msec(),"baking":nav.is_baking(),"map":str(map),
+        "iteration":NavigationServer3D.map_get_iteration_id(map),"map_active":NavigationServer3D.map_is_active(map),
+        "region_rid":str(nav.get_rid()),"regions":str(NavigationServer3D.map_get_regions(map)),
+        "details":details,"region_enabled":nav.enabled,"polygons":nav.navigation_mesh.get_polygon_count(),"polygon0":vlist,
+        "centroid":str(sample),"centroid_closest":str(close),"centroid_distance":sample.distance_to(close),
+        "centroid_owner":str(NavigationServer3D.map_get_closest_point_owner(map,sample)),
+        "triangle":str(triangle),"triangle_closest":str(triclose),"triangle_distance":triangle.distance_to(triclose),
+        "triangle_owner":str(NavigationServer3D.map_get_closest_point_owner(map,triangle)),"desired_owner":str(nav.get_rid())}
+    var key := str(row.centroid_distance)+str(row.triangle_distance)+str(row.centroid_owner)+str(row.iteration)+str(row.baking)+str(details)
+    if key != last:
+        print("[NAV-ENTRY-OBSERVE] ",JSON.stringify(row));rows.append(row);last=key
+    if not nav.is_baking() and not rebound.has(nav.get_instance_id()):
+        rebound[nav.get_instance_id()] = true
+        if mode == "rebind":
+            print("[NAV-EXPERIMENT] explicit deep-copy rebind")
+            nav.navigation_mesh = nav.navigation_mesh.duplicate(true)
+        elif mode == "syncmap" and server.has_method("map_set_use_async_iterations"):
+            print("[NAV-EXPERIMENT] disable asynchronous map iteration")
+            server.call("map_set_use_async_iterations",map,false)
+func _wait_main() -> bool:
+    var began := Time.get_ticks_msec()
+    while Time.get_ticks_msec()-began < 15000:
+        await process_frame
+        if current_scene != null and current_scene.scene_file_path == "res://scenes/main.tscn" and current_scene.get("level_ready") == true and current_scene.get("menu") != null:return true
+    return false
+func _run() -> void:
+    var state: Variant = root.get_node("GameState")
+    state.mission=0;state.with_buddy=false;state.auto_start=false
+    if change_scene_to_file("res://scenes/main.tscn") != OK or not await _wait_main():push_error("Main not ready");quit(1);return
+    for cycle in 30:
+        print("[NAV-ENTRY-CYCLE] ",cycle)
+        current_scene.menu.environment_requested.emit()
+        var began := Time.get_ticks_msec()
+        var ready := false
+        while Time.get_ticks_msec()-began < 14000:
+            await process_frame
+            if current_scene == null or current_scene.scene_file_path != "res://scenes/dev/villa_art_slice.tscn":continue
+            var nav := current_scene.find_child("NavigationSource",true,false) as NavigationRegion3D
+            _record(nav,"preview-cycle-"+str(cycle))
+            if current_scene.get("player") != null:
+                ready=true;observed+=1;break
+        if not ready:push_error("Preview not ready");quit(1);return
+        if change_scene_to_file("res://scenes/main.tscn") != OK or not await _wait_main():push_error("Return main not ready");quit(1);return
+    print("[NAV-ENTRY-STRESS] completed=",observed)
+    quit(0)

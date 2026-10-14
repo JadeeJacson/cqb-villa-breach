@@ -1,0 +1,16 @@
+extends SceneTree
+func _initialize() -> void:
+    _run.call_deferred()
+func _run() -> void:
+    var world := Node3D.new()
+    root.add_child(world)
+    var builder = load("res://scripts/world/villa_living_builder.gd")
+    var sample: Dictionary = builder.create(world)
+    if not sample.ok:
+        push_error(str(sample)); quit(1); return
+    for i in 3: await physics_frame
+    for height in [1.6,4.6]:
+        var q := PhysicsRayQueryParameters3D.create(Vector3(7.5,height,1),Vector3(4.5,height,1),1)
+        var hit: Dictionary = world.get_world_3d().direct_space_state.intersect_ray(q)
+        print("[STAIR-WEST-SHELL] ",JSON.stringify({"height":height,"hit":not hit.is_empty(),"source":str(hit.collider.get_meta("source_id","")) if not hit.is_empty() else "none"}))
+    quit(0)

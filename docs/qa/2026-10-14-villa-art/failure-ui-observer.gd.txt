@@ -1,0 +1,32 @@
+extends SceneTree
+func _initialize() -> void:
+    _observe.call_deferred()
+func _observe() -> void:
+    var output := OS.get_environment("VILLA_FAILURE_CAPTURE")
+    var state: Variant = root.get_node("GameState")
+    state.mission=0;state.with_buddy=false;state.auto_start=false
+    if change_scene_to_file("res://scenes/dev/villa_art_slice.tscn") != OK:quit(1);return
+    await scene_changed
+    var preview: Variant = current_scene
+    preview._startup_failed({"ready":false,"reason":"fixture_visual_recovery_test"},"navigation")
+    for frame in 6: await RenderingServer.frame_post_draw
+    DirAccess.make_dir_recursive_absolute(output)
+    if root.get_texture().get_image().save_png(output.path_join("preview_failure.png")) != OK:quit(1);return
+    var panel: PanelContainer = preview.find_child("PreviewFailure",true,false)
+    var button: Button = preview.find_child("ReturnMain",true,false)
+    var row := {"protocol":1,"controlled_handler_injection":true,"naturally_occurring_failure":false,
+        "startup_state":preview.startup_state,"panel_rect":str(panel.get_global_rect()),
+        "panel_inside_viewport":root.get_visible_rect().encloses(panel.get_global_rect()),
+        "button_rect":str(button.get_global_rect()),"size":[root.size.x,root.size.y],
+        "renderer":RenderingServer.get_current_rendering_method(),"manual_play":"not_performed"}
+    button.pressed.emit()
+    var began := Time.get_ticks_msec()
+    var restored := false
+    while Time.get_ticks_msec()-began < 15000:
+        await process_frame
+        if current_scene != null and current_scene.scene_file_path == "res://scenes/main.tscn" and current_scene.get("level_ready") == true and current_scene.get("menu") != null:restored=true;break
+    row.returned_to_actual_menu=restored
+    var file:=FileAccess.open(output.path_join("observation.json"),FileAccess.WRITE)
+    file.store_string(JSON.stringify(row,"  ")+"\n")
+    print("[VILLA-RECOVERY-OBSERVED] ",JSON.stringify(row))
+    quit(0 if restored and row.panel_inside_viewport else 1)

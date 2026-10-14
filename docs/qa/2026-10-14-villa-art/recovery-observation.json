@@ -1,0 +1,16 @@
+{
+  "button_rect": "[P: (400.0, 371.0), S: (480.0, 44.0)]",
+  "controlled_handler_injection": true,
+  "manual_play": "not_performed",
+  "naturally_occurring_failure": false,
+  "panel_inside_viewport": true,
+  "panel_rect": "[P: (380.0, 252.0), S: (520.0, 216.0)]",
+  "protocol": 1,
+  "renderer": "forward_plus",
+  "returned_to_actual_menu": true,
+  "size": [
+    1280,
+    720
+  ],
+  "startup_state": "failed"
+}

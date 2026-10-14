@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.289 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 15.0.7, 256 bits)
+
+[VILLA-NAV-READY] {"diagnostics":{"baking":false,"expected_owner":"RID(21973052686336)","map_active":true,"map_async_iterations":true,"map_iteration":2,"polygons":137,"queryable":true,"region_async_iterations":false,"region_iteration":2,"sample_distance":0.0,"sample_owner":"RID(21973052686336)","server_bounds":"[P: (-7.735, 0.135, -4.735), S: (16.5, 6.75, 12.5)]"},"elapsed_ms":210,"polygons":137,"ready":true,"reason":"queryable"}
+[VILLA-STRUCTURE] {"collider_bodies":75,"furniture_instances":39,"matched_architecture":47,"mesh_instances":245,"native_box_occluders":40,"shadow_world_lights":3,"surfaces":245,"triangles":202404,"world_lights":11}
+[VILLA-CAPTURE] {"engine_draw_calls":73,"engine_primitives":67216,"renderer":"forward_plus","size":[1280,720],"static_inspection_not_manual_play":true,"target_hardware_fps":"not_measured","view":"living"}
+[VILLA-CAPTURE] {"engine_draw_calls":115,"engine_primitives":68538,"renderer":"forward_plus","size":[1280,720],"static_inspection_not_manual_play":true,"target_hardware_fps":"not_measured","view":"living_reverse"}
+[VILLA-CAPTURE] {"engine_draw_calls":61,"engine_primitives":54272,"renderer":"forward_plus","size":[1280,720],"static_inspection_not_manual_play":true,"target_hardware_fps":"not_measured","view":"dining"}
+[VILLA-CAPTURE] {"engine_draw_calls":80,"engine_primitives":47060,"renderer":"forward_plus","size":[1280,720],"static_inspection_not_manual_play":true,"target_hardware_fps":"not_measured","view":"gallery"}
+[VILLA-CAPTURE] {"engine_draw_calls":55,"engine_primitives":38614,"renderer":"forward_plus","size":[1280,720],"static_inspection_not_manual_play":true,"target_hardware_fps":"not_measured","view":"stair"}
+[VILLA-CAPTURE] {"engine_draw_calls":70,"engine_primitives":49692,"renderer":"forward_plus","size":[1280,720],"static_inspection_not_manual_play":true,"target_hardware_fps":"not_measured","view":"upper"}
+[VILLA-CAPTURE] {"engine_draw_calls":111,"engine_primitives":67598,"renderer":"forward_plus","size":[1280,720],"static_inspection_not_manual_play":true,"target_hardware_fps":"not_measured","view":"entry"}

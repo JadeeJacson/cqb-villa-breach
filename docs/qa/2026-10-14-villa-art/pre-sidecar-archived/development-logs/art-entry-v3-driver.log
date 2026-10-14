@@ -1,0 +1,3 @@
+{"suite": "import", "passed": true, "exit_code": 0, "engine_errors": 0, "warnings": 0, "timeout": false, "seconds": 4.02, "log": "import.log", "sha256": "f15ffd4c558b01611d562c8c257508942bdc2dc542124f423ae2a592a46edfa6"}
+{"suite": "art_entry", "passed": true, "checks": 10, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 2.12, "log": "art_entry.log", "sha256": "5125ace94f3be8d038ffcd2d0745d1fff74eeb7567014f34daca447d1588556a"}
+PASS /data/cqb-audit/villa-art-2026-10-14/art-entry-v3

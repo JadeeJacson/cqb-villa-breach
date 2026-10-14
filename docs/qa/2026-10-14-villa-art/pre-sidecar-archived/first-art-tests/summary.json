@@ -1,0 +1,75 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/cqb-villa-breach",
+  "suites": [
+    {
+      "suite": "import",
+      "passed": true,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "timeout": false,
+      "seconds": 4.58,
+      "log": "import.log",
+      "sha256": "37a9aab27e495b88d8026cf681f1a4e91a38077dc9b18e3a0bb5febf4e578c32"
+    },
+    {
+      "suite": "compile",
+      "passed": true,
+      "checks": 59,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 2.32,
+      "log": "compile.log",
+      "sha256": "e0cf4678b83e6cabfe767fa6db5f296b4ca8269c71f875149eab27efdb299ba8"
+    },
+    {
+      "suite": "render_layers",
+      "passed": true,
+      "checks": 11,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 1.12,
+      "log": "render_layers.log",
+      "sha256": "abf2d36930ca2c13e6532a69aa8fbf493584bcbd2d9de136ffd91b275e157117"
+    },
+    {
+      "suite": "ui",
+      "passed": true,
+      "checks": 21,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 1.87,
+      "log": "ui.log",
+      "sha256": "36470324434ca79ddb9d06271e31bfdf19ec08f3b9afdde849c61135b0a4e5ef"
+    },
+    {
+      "suite": "villa_art",
+      "passed": false,
+      "checks": 182,
+      "failed": 52,
+      "exit_code": 52,
+      "engine_errors": 0,
+      "warnings": 38,
+      "problems": [
+        "exit=52",
+        "failure_line",
+        "assertions_failed=52"
+      ],
+      "physical_traversals_executed": 12,
+      "ai_motor_traversals_executed": 24,
+      "seconds": 390.73,
+      "log": "villa_art.log",
+      "sha256": "b08adaf3b133baf445817cd63cb5a2bfb5bb85f7dd892bf40612bfef0177fa48"
+    }
+  ]
+}

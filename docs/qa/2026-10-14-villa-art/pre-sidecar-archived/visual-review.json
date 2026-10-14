@@ -1,0 +1,84 @@
+{
+  "protocol": 1,
+  "reviewed_one_at_a_time": true,
+  "criteria": "furnished playable slice visual inspection; not final art/hardware/manual play",
+  "images": [
+    {
+      "image": "capture-final/living.png",
+      "sha256": "d94a52e8cee21ffc4979bfdbc6d8d934d4cffcdaa477e35134daa7b517e1ecec",
+      "result": "pass",
+      "observation": "Sofa upholstery/piping, wood grain, soft furnishings, glass courtyard sightline and lit bookcase are readable; no former opaque-glass/diffuser defect visible. Exterior hard-shadow line and foliage remain art-polish candidates.",
+      "scope": "slice visual inspection only; not AAA/manual-play/hardware acceptance"
+    },
+    {
+      "image": "player-capture-final/player_normal.png",
+      "sha256": "a3d12a964d15f8cbb9f70c7c37e8e8724698edb0d9bd843d9968e094eabc6a09",
+      "result": "pass",
+      "observation": "Actual normal Player view: bottom-left Chinese title/help/room/quality/status and return controls now fit the viewport. World furniture/materials remain readable; existing procedural gun is still a dark placeholder, not a final weapon asset.",
+      "scope": "slice visual inspection only; not AAA/manual-play/hardware acceptance"
+    },
+    {
+      "image": "capture-final/dining.png",
+      "sha256": "5f0fbc8941791d3f77c4d9877c0dc1ade78cfe7f8d4af1a1ff03ab45f6d570f0",
+      "result": "pass",
+      "observation": "Walnut table/sideboard, six bentwood chairs, place settings and artwork remain readable. Bulbs no longer occlude their room light. Strong fixture-bar shadows/foliage are later polish items, not final-photorealism acceptance.",
+      "scope": "slice visual inspection only; not AAA/manual-play/hardware acceptance"
+    },
+    {
+      "image": "capture-final/stair.png",
+      "sha256": "aa60f187e85f297c0e8318f615bf33a5a7f03e3125c701ce186a577601c0eeec",
+      "result": "pass",
+      "observation": "Upper west envelope is closed and former black strip is absent; stone treads, continuous glass guards and handrails remain coherent. Same camera/lighting as failed stair observation; no renderer/brightness workaround.",
+      "scope": "slice visual inspection only; not AAA/manual-play/hardware acceptance"
+    },
+    {
+      "image": "capture-final/upper.png",
+      "sha256": "f7388e7558bbfec0b921c824e773a829f20780c4b1dd334b38c86ecb5315c8b4",
+      "result": "pass",
+      "observation": "Upper gallery is a fully bounded interior, with tile circulation beside console, planter and relief art; the former unbuilt roof/sky void is absent. This dead-end stage boundary is not a finished upstairs mission route.",
+      "scope": "slice visual inspection only; not AAA/manual-play/hardware acceptance"
+    },
+    {
+      "image": "capture-final/gallery.png",
+      "sha256": "95c0be197f207795acd0b8f9efe17ca8efa095d7d2038792a717799f7de9423c",
+      "result": "pass",
+      "observation": "Tile grout/scale, console top/legs, artwork/sconce and room-join sightlines are readable. No gaps seen at doorway joins. Repeated decorative motif remains a polish limitation, not final environmental storytelling.",
+      "scope": "slice visual inspection only; not AAA/manual-play/hardware acceptance"
+    },
+    {
+      "image": "capture-final/living_reverse.png",
+      "sha256": "936e97a1eb08c95a3247ca2df081302a28570299a44282d0461d2bd90714fc6d",
+      "result": "pass",
+      "observation": "TV/slat wall, sofa rear upholstery, lamp weave and dining-room continuity are readable. No room-join void or diffuser z-fighting seen. Near-camera lamp scale is an inspection perspective, not a collision measurement.",
+      "scope": "slice visual inspection only; not AAA/manual-play/hardware acceptance"
+    },
+    {
+      "image": "capture-final/entry.png",
+      "sha256": "c0c71b3a09de55230e8b4a3ee8641153176c14f8edfedbc453db1d4cf22ceb7c",
+      "result": "pass",
+      "observation": "Dynamic modeled leaf and door reveal align with threshold; tile-to-oak transition and sightline into furnished living room are coherent. No visible room-join hole; cabinetry and art are actual imported assets.",
+      "scope": "slice visual inspection only; not AAA/manual-play/hardware acceptance"
+    },
+    {
+      "image": "player-capture-final/player_fixed_lights_on.png",
+      "sha256": "a3d12a964d15f8cbb9f70c7c37e8e8724698edb0d9bd843d9968e094eabc6a09",
+      "result": "pass",
+      "observation": "Frozen-pose baseline retains exact normal Player image, readable Chinese HUD and genuine scene light. Camera/weapon transform is unchanged for subsequent relighting controls; not an extra manual play session.",
+      "scope": "slice visual inspection only; not AAA/manual-play/hardware acceptance"
+    },
+    {
+      "image": "player-capture-final/player_fixed_lights_off.png",
+      "sha256": "50b7bfa26bae71be10ad3ca54657f6102965b1bece6f42205ae5bacd9088e6de",
+      "result": "pass",
+      "observation": "Same frozen pose/camera; practical lights and fixture emission genuinely turn off, cool courtyard light remains and HUD correctly says lights off. Weapon does not retain a permanent artificial fill. This does not certify NVG/identification/night-combat quality.",
+      "scope": "slice visual inspection only; not AAA/manual-play/hardware acceptance"
+    },
+    {
+      "image": "player-capture-final/player_fixed_lights_off_flash.png",
+      "sha256": "bc95d52ccb450fb14d2c8d3cb998ddc119cbd99099bfac2ae7f9621d5175afb2",
+      "result": "pass",
+      "observation": "Same frozen Player pose: actual flashlight restores readable sofa/table/wall within its beam; background stays dark and fixture shadows react. HUD is contained and readable. No broad clipping at this view/range; near-wall and compatibility-renderer calibration are not certified.",
+      "scope": "slice visual inspection only; not AAA/manual-play/hardware acceptance"
+    }
+  ]
+}

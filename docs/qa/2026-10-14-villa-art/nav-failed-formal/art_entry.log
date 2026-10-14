@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   real main scene opens
+  OK   actual main menu/navigation completes
+ERROR: Villa art navigation failed: timeout_map_sync
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _start (res://scripts/dev/villa_art_slice.gd:40)
+       [1] bake (res://scripts/world/villa_living_builder.gd:433)
+       [2] bake (res://scripts/world/level_sample_builder.gd:253)

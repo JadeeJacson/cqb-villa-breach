@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.289 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 15.0.7, 256 bits)
+
+[VILLA-STRUCTURE] {"collider_bodies":74,"furniture_instances":38,"matched_architecture":45,"mesh_instances":238,"native_box_occluders":38,"shadow_world_lights":3,"surfaces":238,"triangles":196900,"world_lights":11}
+[VILLA-CAPTURE] {"engine_draw_calls":79,"engine_primitives":57842,"renderer":"forward_plus","size":[1280,720],"static_inspection_not_manual_play":true,"target_hardware_fps":"not_measured","view":"stair"}

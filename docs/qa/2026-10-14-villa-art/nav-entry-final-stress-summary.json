@@ -1,0 +1,10 @@
+{
+  "source_sha256": "8595e5776f88042aaa814e9e31f7ee7afa112235b5fccd0423b4bc8722dd8a9f",
+  "real_menu_preview_return_cycles": 30,
+  "cycles_with_query_proof": 30,
+  "engine_errors": 0,
+  "diagnostic_interventions": 0,
+  "per_region_async_iteration": false,
+  "map_async_iteration_unchanged": true,
+  "scope": "new preview; not all legacy map navigation errors resolved"
+}

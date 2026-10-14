@@ -1,0 +1,34 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/cqb-villa-breach",
+  "suites": [
+    {
+      "suite": "import",
+      "passed": true,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "timeout": false,
+      "seconds": 4.49,
+      "log": "import.log",
+      "sha256": "1f6afb48483d4997cd847c536fbb5ab3c08008392a93a71193c35c4da347bca3"
+    },
+    {
+      "suite": "art_entry",
+      "passed": false,
+      "checks": 12,
+      "failed": 1,
+      "exit_code": 1,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [
+        "exit=1",
+        "failure_line",
+        "assertions_failed=1"
+      ],
+      "seconds": 2.43,
+      "log": "art_entry.log",
+      "sha256": "cdc12c38802f52e8fc40706630458ba80c9fdcdb0929d42f9945654dfb0bbc8a"
+    }
+  ]
+}

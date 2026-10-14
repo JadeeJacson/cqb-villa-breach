@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   real main scene opens
+  OK   actual main menu/navigation completes
+[VILLA-STRUCTURE] {"collider_bodies":75,"furniture_instances":39,"matched_architecture":47,"mesh_instances":245,"native_box_occluders":40,"shadow_world_lights":3,"surfaces":245,"triangles":202404,"world_lights":11}
+  OK   real menu signal enters furnished preview
+  OK   preview contains real Player and weapon manager
+  OK   normal camera belongs to actual Player, not capture camera
+[FAIL] preview instructions are genuinely inside the viewport, not only visible=true
+  OK   Chinese preview instructions fit their real Control widths
+  OK   real F8 input switches practicals and fixture emission
+  OK   real F9 input changes actual quality effects
+  OK   real T input controls existing player's flashlight
+  OK   real Shift+Esc input returns to loaded main menu
+  OK   scene transition leaves game unpaused
+[ART-ENTRY] checks=12 failed=1

@@ -1,0 +1,14 @@
+extends SceneTree
+func _initialize() -> void:_run.call_deferred()
+func _run() -> void:
+    change_scene_to_file("res://scenes/dev/villa_art_slice.tscn")
+    var start:=Time.get_ticks_msec()
+    while Time.get_ticks_msec()-start < 20000:
+        await process_frame
+        if current_scene != null and current_scene.get("player") != null:break
+    for frame in 5:await process_frame
+    print("[PREVIEW-UI] viewport=",root.get_visible_rect())
+    for child in current_scene.find_children("*","Control",true,false):
+        if child is Label or child is PanelContainer:
+            print("[PREVIEW-UI] ",child.get_class()," text=",child.text if child is Label else "panel"," rect=",child.get_global_rect()," visible=",child.is_visible_in_tree())
+    quit(0)

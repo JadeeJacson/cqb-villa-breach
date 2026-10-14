@@ -1,0 +1,5 @@
+extends SceneTree
+## Diagnosis only: real scene/camera/renderer; force native viewport occlusion off.
+func _initialize() -> void:
+    process_frame.connect(func() -> void: root.use_occlusion_culling = false)
+    change_scene_to_file.call_deferred("res://scenes/dev/villa_art_slice.tscn")
