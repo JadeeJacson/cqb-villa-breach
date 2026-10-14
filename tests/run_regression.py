@@ -20,8 +20,9 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = {
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
+    "spawn": ("verify_spawn.tscn", 90, 6, r"\[SPAWN\] checks=(\d+) failed=(\d+)"),
     "foundation": ("verify_foundation.tscn", 90, 108, r"\[FOUNDATION\] checks=(\d+) failed=(\d+)"),
-    "verify": ("verify.tscn", 900, 783, r"\[TEST\] 断言 (\d+) 项，失败 (\d+) 项"),
+    "verify": ("verify.tscn", 900, 802, r"\[TEST\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ops": ("verify_ops.tscn", 600, 230, r"\[OPS\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ui": ("verify_ui.tscn", 90, 21, r"\[UI-TEST\] 通过 \d+ / 共 (\d+)，失败 (\d+)"),
     "buddy": ("probe_buddy.tscn", 300, 72, r"\[PROBE\] 断言 (\d+) 项，失败 (\d+) 项"),
@@ -40,6 +41,7 @@ def assess(name: str, code: int, text: str, timed_out: bool = False) -> dict:
     if code != 0:
         problems.append(f"exit={code}")
     engine_errors = ENGINE_ERROR.findall(text)
+    warnings = len(re.findall(r"(?m)^WARNING:", text))
     if engine_errors:
         problems.append(f"engine_errors={len(engine_errors)}")
     if "[FAIL]" in text or " -> FAIL" in text:
@@ -60,7 +62,7 @@ def assess(name: str, code: int, text: str, timed_out: bool = False) -> dict:
         if checks < spec[2]:
             problems.append(f"checks={checks}/minimum={spec[2]}")
     return dict(suite=name, passed=not problems, checks=checks, failed=failed,
-                exit_code=code, engine_errors=len(engine_errors), problems=problems)
+                exit_code=code, engine_errors=len(engine_errors), warnings=warnings, problems=problems)
 
 
 def execute(name: str, args: list[str], budget: int, godot: str, output: Path) -> dict:
@@ -81,7 +83,7 @@ def execute(name: str, args: list[str], budget: int, godot: str, output: Path) -
     if name == "import":
         errors = len(ENGINE_ERROR.findall(text))
         result = dict(suite=name, passed=code == 0 and not timed_out and errors == 0,
-                      exit_code=code, engine_errors=errors, timeout=timed_out)
+                      exit_code=code, engine_errors=errors, warnings=len(re.findall(r"(?m)^WARNING:", text)), timeout=timed_out)
     else:
         result = assess(name, code, text, timed_out)
     result.update(seconds=round(time.monotonic() - start, 2), log=log.name,

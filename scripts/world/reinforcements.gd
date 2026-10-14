@@ -113,14 +113,16 @@ func _spawn_one(kind: int) -> bool:
             skipped_view += 1
             continue
         var at := _snap(raw)
+        if not _spawn_fits(at):
+            continue                     # 入口被活人占着就换口／顺延，不能把胶囊叠在一起
         var e := Enemy.new()
         e.kind = kind                 # Enemy.Kind 就是 int，别再 as 一遍绕自己
         # 增援就是"反应小组"，不是据守者：2026-10-11 据守改造之后 behavior 默认是 hold，
         # 而 `_may_leave_post()` 会拦住据守者的一切离岗 —— 不显式标 rush，这支援军会
         # 在门口被自己的闸门冻住（下面那句 `_enter_alert` 就走不动了）。
         e.behavior = "rush"
-        _host.add_child(e)
         e.position = at
+        _host.add_child(e)
         # **巡逻线的第一个点就是这支队伍的"家"**：v3.6 那条"听觉按哨位归属"把每个人被声音引去的
         # 目标点夹在 `patrol_points[0]` 周围 HOME_R(7.5m) 内。上一版这里放的是入口坐标，
         # 于是增援一进场就被钉在屋外 7.5m 圈里 —— 实测五名里只有 2~4 名进得了屋、
@@ -170,3 +172,23 @@ func _live() -> int:
         if en != null and en.state != en.State.DEAD and en.state != en.State.ARRESTED:
             n += 1
     return n
+
+
+## 与 Enemy 的实体胶囊同尺寸。物理查询挡住玩家/敌人；节点占位补本帧未同步的新生敌人。
+func _spawn_fits(at: Vector3) -> bool:
+    for id in spawned_ids:
+        var en := instance_from_id(id) as Enemy
+        if en == null or not is_instance_valid(en) or (en.collision_layer & 8) == 0:
+            continue
+        var flat := Vector2(en.global_position.x - at.x, en.global_position.z - at.z).length()
+        if flat < 0.69 and absf(en.global_position.y - at.y) < 1.75:
+            return false
+    var capsule := CapsuleShape3D.new()
+    capsule.radius = 0.32
+    capsule.height = 1.75
+    var query := PhysicsShapeQueryParameters3D.new()
+    query.shape = capsule
+    query.transform = Transform3D(Basis.IDENTITY, at + Vector3.UP * 0.875)
+    query.collision_mask = 2 | 8
+    query.margin = 0.025
+    return _host.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()

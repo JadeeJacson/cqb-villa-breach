@@ -49,6 +49,8 @@ func _run() -> void:
     await _check_buddy()
     _enemy_source.free()
     Effects.level_root = null
+    _stop_test_audio(get_tree().root)
+    await get_tree().create_timer(0.1).timeout
     print("[FOUNDATION] checks=%d failed=%d" % [_checks, _errors])
     get_tree().quit(_errors)
 
@@ -230,3 +232,12 @@ func _check_grenades() -> void:
             "真实破片范围伤害按出手人归责（玩家=%s，违规=%d）" % [source == _player, _gm.roe_violations])
         t.free()
         e.free()
+
+
+## 短测退场时音频仍在播放；只清理夹具，业务音效时序不改。
+func _stop_test_audio(node: Node) -> void:
+    if node is AudioStreamPlayer or node is AudioStreamPlayer3D:
+        node.stop()
+        node.stream = null
+    for child in node.get_children():
+        _stop_test_audio(child)

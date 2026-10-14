@@ -56,6 +56,7 @@ const TARGETS := [
     # 但必须跟着被测代码一起被 parse 检查 —— 否则它腐烂了没人知道。
     "res://tests/probe_intimidation.gd",
     "res://tests/verify_foundation.gd",
+    "res://tests/verify_spawn.gd",
 ]
 
 

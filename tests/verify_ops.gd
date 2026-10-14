@@ -126,26 +126,22 @@ func _drive() -> void:
 
 ## 等这一局真的在跑：main 场景 + GameManager + 目标导演都解析到
 func _await_run(limit: float) -> bool:
-    var t := 0.0
-    while t < limit:
+    var started := Time.get_ticks_msec()
+    while float(Time.get_ticks_msec() - started) / 1000.0 < limit:
         await get_tree().physics_frame
-        t += 1.0 / 60.0
         _main = _resolve_main()
         _gm = _game_manager()
         _director = get_tree().get_first_node_in_group("op_director")
-        if _main != null and _gm != null and _director != null:
-            # 2026-10-13：bake_navigation_mesh(true) 是线程异步烘焙——高负载机器上
-            # 固定帧数等待会查到半成品 navmesh（增援入口/撤离点路线两处假失败），
-            # 这里等 bake_finished 再返回。
-            var nr := _main.get_node_or_null("NavRegion") as NavigationRegion3D
-            if nr != null:
-                # 注意：不能 await bake_finished——烘焙多半早已完成，信号已发，
-                # 再 await 就是永久挂起；轮询"网格里有多边形"才可靠。
-                var g := 0
-                while nr.navigation_mesh.get_polygon_count() == 0 and g < 7200:
-                    await get_tree().physics_frame
-                    g += 1
-            return true
+        if _main == null or _gm == null or _director == null:
+            continue
+        if not bool(_main.get("level_ready")) or not bool(_gm.is_running):
+            continue
+        var nr := _main.get_node_or_null("NavRegion") as NavigationRegion3D
+        if nr == null or nr.navigation_mesh == null or nr.navigation_mesh.get_polygon_count() == 0:
+            continue
+        NavigationServer3D.map_force_update(_main.get_world_3d().navigation_map)
+        return true
+    _ok(false, "开局等待超时：%s（需 level_ready、运行态、非空导航同时就绪）" % _phase)
     return false
 
 

@@ -316,7 +316,7 @@ static func _fence(nav: Node3D) -> void:
     LB._box_body(nav, fm, Vector3(6.0, 2.3, 0.3), Vector3(6.0, 1.15, 12.0))
     LB._box_body(nav, fm, Vector3(0.3, 2.3, 8.0), Vector3(-10.0, 1.15, 8.0))
     LB._box_body(nav, fm, Vector3(0.3, 2.3, 8.0), Vector3(9.0, 1.15, 8.0))
-    LB._box_body(nav, fm, Vector3(6.4, 1.6, 0.3), Vector3(0.0, 0.8, 12.0))   # 大门缺口横杠（铁门关上）
+    # 外围墙已兜底；内院正门必须保留通路，不能用静态横杠切断撤离与增援。
 
 
 # ============================================================

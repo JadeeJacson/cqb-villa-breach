@@ -281,7 +281,10 @@ static func _ground(parent: Node3D) -> void:
 		# 洞沿（x=∓11.1）要放在梯面高过楼板的地方：梯面在洞沿必须比上层楼板高 ≤0.5m
 		# 的爬升差 —— 洞沿在 11.4 时梯面 7.86、楼板 8.4，落差 0.54m 超过 agent_max_climb，
 		# 导航在洞口断（3F 上不去的根因）；挪到 11.1 梯面 8.48，反超楼板 0.08m，阶差可过。
-		var s_holes: Array = [[-14.8, -11.1, 11.8, 13.2], [11.1, 14.8, 11.8, 13.2]]
+		# B1 层高只有 3.2m（上层是 4.2m）；沿用 14.8 会被 1F 板底压断中段净空。
+		# 只将 1F 两侧井洞外沿延至 15.8，留足现有 agent_height，不改烘焙容差。
+		var shaft_outer := 15.8 if absf(y - Y_1F) < 0.01 else 14.8
+		var s_holes: Array = [[-shaft_outer, -11.1, 11.8, 13.2], [11.1, shaft_outer, 11.8, 13.2]]
 		_slab_cut(parent, M_FLOOR, y, X0, 18.0, AZ1, Z1, s_holes)
 		# 南带东段：坡道明槽只存在于 1F（x[18,26]×z[16,24]），2F/3F 此处铺满。
 		# 别用 continue：第一版在 1F 直接跳过后面全部，连西/东带的楼板一起丢了
@@ -548,7 +551,9 @@ static func _walls(parent: Node3D) -> void:
 	])
 	# 南带 z[12,24]：员工休息室 / 档案室 / 设备间（门开在北墙 z=12）
 	for dx in [-4.0, 12.0]:
-		LB.wall(parent, M_INT, Vector3(dx, 0, 12.0), Vector3(dx, 0, 24.0), Y_3F, Y_ROOF, T_IN)
+		# 东侧分隔墙不能从梯井中间起砌：墙底虽在 3F，仍会挡住爬梯者头顶。
+		var partition_z0 := 14.0 if dx == 12.0 else 12.0
+		LB.wall(parent, M_INT, Vector3(dx, 0, partition_z0), Vector3(dx, 0, 24.0), Y_3F, Y_ROOF, T_IN)
 	_wall_with_cores(parent, 12.0, Y_3F, Y_ROOF, [
 		{"center": Vector3(-15.0, 0, 12.0), "width": 1.2, "y0": Y_3F, "y1": Y_3F + 2.1},
 		{"center": Vector3(4.0, 0, 12.0), "width": 1.2, "y0": Y_3F, "y1": Y_3F + 2.1},

@@ -979,44 +979,42 @@ func _nav_walks_to(map: RID, from: Vector3, to: Vector3, tol: float = 0.9) -> bo
     return _nav_gap(map, from, to, tol) <= tol
 
 
-## 已知不通的**单条路线**，挂名豁免（不是放宽阈值）：命中就打一条 [已知不通] 并写明根因与哪一批修。
-## 出处是 `probe_map_audit` 的实测（见 docs/takeover-audit-2026-10-11.md 的体检数字）。
-## 修通之后把表里那条删掉 —— 留着它，下次再有人把这条路弄坏就当场红。
-const NAV_KNOWN_ROUTES := {
-    "北仓 地窖口→地下储藏间":
-        "梯井 12 级反向（depot_builder.gd:255-259：低端 z≈-6.875 朝远离门的一侧、高端 z≈-4.125 出库房北侧），"
-        + "从地下门 z=-2 往北要钻到台阶底下，净空从 2.2m 降到 0.8m —— 第 4 批把梯井掉头并补三边栏杆",
-    "商场 1F→2F 扶梯":
-        "扶梯顶端平台 (±4,4.2,3.6) 与 2F 板缘 x=6 之间差 1.5m 没接板（mall_builder.gd:303-309 的注释自认"
-        + "「爬上扶梯等于爬进半空」），2F+屋顶 494 格成孤岛 —— 第 4 批重画 2F 与落客桥",
-}
-
-func _nav_known_route(what: String) -> bool:
-    if not NAV_KNOWN_ROUTES.has(what):
-        return false
-    print("       [已知不通] %s —— %s" % [what, NAV_KNOWN_ROUTES[what]])
-    return true
-
-
-## 把"走不通的目标"分成两本账：已知不通（挂名豁免、逐条打印）与新坏（判红）。
-## band 是判定函数：给目标坐标，回答"它属不属于这条已知缺陷的范围"；why 是打出来给人看的根因。
-## 之所以按区域而不是按坐标豁免：这些目标里有 spawn 出来的敌人，坐标随种子变，区域才稳定。
-## tols 与 pts 一一对应（省略则一律 0.9）：哨位/人质要"站得下"，物证只要"够得着"，两把尺子不一样。
-func _nav_split(map: RID, from: Vector3, pts: Array, band: Callable, why: String, tols: Array = []) -> Dictionary:
-    var fresh: Array = []
-    var known: Array = []
+## 当前地图的真实故障全部计入失败，不再按旧路线名/楼层区域豁免。
+func _nav_failures(map: RID, from: Vector3, pts: Array, tols: Array = []) -> Array:
+    var failed: Array = []
     for i in pts.size():
         var v: Vector3 = pts[i]
         var tol := float(tols[i]) if i < tols.size() else 0.9
-        if _nav_walks_to(map, from, v, tol):
-            continue
-        if bool(band.call(v)):
-            known.append(v)
-            print("       [已知不通] @%s（末点差 %.2fm／容差 %.2fm）—— %s" % [str(v), _nav_gap(map, from, v, tol), tol, why])
-        else:
-            fresh.append(v)
-            print("       [新坏] @%s（末点差 %.2fm／容差 %.2fm）" % [str(v), _nav_gap(map, from, v, tol), tol])
-    return {"new": fresh, "known": known}
+        if not _nav_walks_to(map, from, v, tol):
+            failed.append(v)
+            print("       [不可达] @%s（末点差 %.2fm／容差 %.2fm）" % [str(v), _nav_gap(map, from, v, tol), tol])
+    return failed
+
+
+## 双向走完指定梯段；起止都贴网，路径真跨高度且经过本梯，不靠另一条梯绕过去。
+func _check_vertical_route(map: RID, label: String, low: Vector3, high: Vector3, along_x: bool) -> void:
+    for reverse in [false, true]:
+        var a := high if reverse else low
+        var b := low if reverse else high
+        var sa := NavigationServer3D.map_get_closest_point(map, a)
+        var sb := NavigationServer3D.map_get_closest_point(map, b)
+        var path := NavigationServer3D.map_get_path(map, sa, sb, false)
+        var end_gap := 999.0
+        var on_stair := false
+        if path.size() >= 2:
+            end_gap = path[path.size() - 1].distance_to(sb)
+        for wp in path:
+            var w := wp as Vector3
+            var in_lane := absf(w.z - low.z) < 0.9 if along_x else absf(w.x - low.x) < 0.9
+            var run_pos := w.x if along_x else w.z
+            var run_a := low.x if along_x else low.z
+            var run_b := high.x if along_x else high.z
+            in_lane = in_lane and run_pos >= minf(run_a, run_b) - 0.9 and run_pos <= maxf(run_a, run_b) + 0.9
+            if in_lane and w.y > low.y + 0.4 and w.y < high.y - 0.4:
+                on_stair = true
+        _ok(a.distance_to(sa) <= 0.9 and b.distance_to(sb) <= 0.9 and end_gap <= 0.9 and on_stair,
+            "%s %s：起/终贴网 %.2f/%.2fm，末点差 %.2fm，经过本梯=%s" % [
+                label, "下行" if reverse else "上行", a.distance_to(sa), b.distance_to(sb), end_gap, on_stair])
 
 
 ## 物证的容差：玩家拾取用的是一条 2.4m 的准心射线（player.gd:504 `-basis.z * 2.4`），
@@ -1522,6 +1520,9 @@ func _check_depot() -> void:
         _lrg += 1
     if _lrg > 0:
         print("       [等待] 这局 bake+spawn 用了 %d 物理帧才就绪" % _lrg)
+    _ok(bool(_main.get("level_ready")), "切图后 level_ready 在预算内完成")
+    if not bool(_main.get("level_ready")):
+        return
     print("[TEST] 第二张图（北仓）")
     var map: GDScript = _main.get("map")
     var path := String(map.resource_path) if map != null else "null"
@@ -1631,11 +1632,10 @@ func _check_depot() -> void:
         else:
             nav_tols.append(0.9)
         nav_pts.append(to)
-    var nav_res := _nav_split(nm, entry, nav_pts,
-        func(v: Vector3) -> bool: return false, "北仓这一本账不留已知不通的区域", nav_tols)
-    _ok(nav_pts.size() >= 15 and nav_res["new"].is_empty(),
+    var nav_bad := _nav_failures(nm, entry, nav_pts, nav_tols)
+    _ok(nav_pts.size() >= 15 and nav_bad.is_empty(),
         "从北仓的出生点走得到每一个目标（逐点比终点，%d 个里 %d 个走不通）" % [
-            nav_pts.size(), nav_res["new"].size() + nav_res["known"].size()])
+            nav_pts.size(), nav_bad.size()])
     # 任务表的接缝真的接上了：两张图的分数线各自独立，且北仓更短（路线实测 0.71 倍）
     _ok(float(Missions.par(1)[0]) < float(Missions.par(0)[0]),
         "北仓的 S 线（%.0fs）比别墅（%.0fs）短 —— 这张图的路线合计 308m 对 431.8m" % [
@@ -1729,8 +1729,7 @@ func _check_depot() -> void:
     for wp in down_path:
         if (wp as Vector3).y < -2.0:
             down_deep = true
-    _ok((_nav_walks_to(nm, cellar_entry, storage_pt) and down_deep)
-        or _nav_known_route("北仓 地窖口→地下储藏间"),
+    _ok(_nav_walks_to(nm, cellar_entry, storage_pt) and down_deep,
         "从地窖口走 navmesh 真到得了地下储藏间（%d 段／末点差 %.2fm／折线到过地下＝%s）" % [
             down_path.size(), _nav_gap(nm, cellar_entry, storage_pt), down_deep])
     # 地下哨位 spawn 出来（位置 y < 0）：20 个 SPAWNS 中地下哨位占 2/20 = 10%，
@@ -1773,6 +1772,9 @@ func _check_motel() -> void:
         _lrg += 1
     if _lrg > 0:
         print("       [等待] 这局 bake+spawn 用了 %d 物理帧才就绪" % _lrg)
+    _ok(bool(_main.get("level_ready")), "切图后 level_ready 在预算内完成")
+    if not bool(_main.get("level_ready")):
+        return
     print("[TEST] 第四张图（夜栖旅舍）")
     var map: GDScript = _main.get("map")
     var mpath := String(map.resource_path) if map != null else "null"
@@ -1933,11 +1935,10 @@ func _check_motel() -> void:
         else:
             nav_tols.append(0.9)
         nav_pts.append(to)
-    var nav_res := _nav_split(nm, Motel.PLAYER_ENTRY, nav_pts,
-        func(v: Vector3) -> bool: return false, "旅舍这一本账不留已知不通的区域", nav_tols)
-    _ok(nav_pts.size() >= 15 and nav_res["new"].is_empty(),
+    var nav_bad := _nav_failures(nm, Motel.PLAYER_ENTRY, nav_pts, nav_tols)
+    _ok(nav_pts.size() >= 15 and nav_bad.is_empty(),
         "从旅舍的出生点走得到每个目标（逐点比终点，%d 个里 %d 个走不通）" % [
-            nav_pts.size(), nav_res["new"].size() + nav_res["known"].size()])
+            nav_pts.size(), nav_bad.size()])
     # 二层只能靠两道室外楼梯上：终点高度读得出它真落在 3.2 那层
     var up_to := Vector3(-10.0, 3.3, -10.3)
     var up := NavigationServer3D.map_get_path(nm, Motel.PLAYER_ENTRY, up_to, false)
@@ -2288,6 +2289,9 @@ func _check_mall() -> void:
         _lrg += 1
     if _lrg > 0:
         print("       [等待] 这局 bake+spawn 用了 %d 物理帧才就绪" % _lrg)
+    _ok(bool(_main.get("level_ready")), "切图后 level_ready 在预算内完成")
+    if not bool(_main.get("level_ready")):
+        return
     print("[TEST] 第三张图（商场）")
     var map: GDScript = _main.get("map")
     var path := String(map.resource_path) if map != null else "null"
@@ -2409,36 +2413,9 @@ func _check_mall() -> void:
         else:
             nav_tols.append(0.9)
         nav_pts.append(to)
-    # 已知不通的区域（体检实测）：2F 与屋顶整层（y 4.3 / 8.15 那些格）、
-    # 以及 1F 东西两侧商铺区（|x|>18、北端 z>15、西区 x<-10 且 z<-1）。
-    # 区域外的任何一个目标走不通，这条就红。
-    var nav_res := _nav_split(nm, entry, nav_pts,
-        func(v: Vector3) -> bool: return v.y > 3.5 or absf(v.x) > 18.0 or v.z > 15.0 or (v.x < -10.0 and v.z < -1.0),
-        "商场 2F+屋顶 494 格成孤岛（扶梯两端没接板）、1F 东西两侧商铺区与主网络不通 —— 第 4 批重画", nav_tols)
-    if not nav_res["new"].is_empty():
-        # 4B 量具同款二查裁决：烘焙完成后的第一个地图同步窗口里寻路查询不可靠
-        # （实测同一坐标集逐跑复现/消失，probe 单独测同一张网 12/12 全通）。
-        # 隔 60 物理帧用第二次查询裁决——两次都坏才是真坏。
-        print("       [路由复核] 首查 %d 条新坏，隔 60 帧二查裁决" % nav_res["new"].size())
-        for _rw in range(60):
-            await get_tree().physics_frame
-        var nm2: RID = _main.get_world_3d().navigation_map
-        var pts2: Array = []
-        var tols2: Array = []
-        for t2 in targets:
-            var to2: Vector3 = (t2 as Node3D).global_position
-            if t2.is_in_group("evidence"):
-                to2 = _nav_footprint(to2)
-                tols2.append(EVIDENCE_REACH)
-            else:
-                tols2.append(0.9)
-            pts2.append(to2)
-        nav_res = _nav_split(nm2, entry, pts2,
-            func(v: Vector3) -> bool: return v.y > 3.5 or absf(v.x) > 18.0 or v.z > 15.0 or (v.x < -10.0 and v.z < -1.0),
-            "商场 2F+屋顶 494 格成孤岛（扶梯两端没接板）、1F 东西两侧商铺区与主网络不通 —— 第 4 批重画", tols2)
-    _ok(nav_pts.size() >= 25 and nav_res["new"].is_empty(),
-        "从商场的出生点走得到每一个目标（逐点比终点，%d 个里 %d 个新坏 / %d 个已知不通）" % [
-            nav_pts.size(), nav_res["new"].size(), nav_res["known"].size()])
+    var nav_bad := _nav_failures(nm, entry, nav_pts, nav_tols)
+    _ok(nav_pts.size() >= 25 and nav_bad.is_empty(),
+        "从商场出生点走得到四层每一个目标（%d 个里 %d 个不可达，无区域豁免）" % [nav_pts.size(), nav_bad.size()])
 
     # 行为姿态：后仓/影院深处必须 hold（据守改造之后"深处全是守点的人"是要钉死的方向）；
     # 主动出击的人由下面那条"只站在表里明写的反应位上"管，不再按坐标带数 rush。
@@ -2501,22 +2478,18 @@ func _check_mall() -> void:
         "商场三档人数 20/26/32 随难度走（2026-10-13 四层重构后上调）")
     _ok(hold_total >= 3 and hold_ok >= 1, "后仓/影院深处 %d 名敌人中至少 1 名是 hold（实际 %d 名）" % [hold_total, hold_ok])
 
-    # 1F → 2F 扶梯可达。旧判据只要求 size>=2：不可达时 optimize=true 回一条停在 1F 的残段照样绿，
-    # 而实测是「2F + 屋顶 494 格从出生点一格走不到」（体检量出来的）。
-    # 现在两件事一起问：末点要贴住 2F 那个目标；折线里要真有一格落在扶梯踏面的带子里
-    # （x[3.2,4.8] / z[-3.2,3.8] / y[0.6,4.0]）——绕别的路爬上去的，不算这条命题。
-    var from_1f := Vector3(4.0, 0.3, 0.0)
-    var to_2f := Vector3(4.0, 4.4, 3.0)
-    var p_up := NavigationServer3D.map_get_path(nm, from_1f, to_2f, false)
-    var on_steps := false
-    for wp in p_up:
-        var w := wp as Vector3
-        if w.x > 3.2 and w.x < 4.8 and w.z > -3.2 and w.z < 3.8 and w.y > 0.6 and w.y < 4.0:
-            on_steps = true
-    _ok((_nav_walks_to(nm, from_1f, to_2f) and on_steps)
-        or _nav_known_route("商场 1F→2F 扶梯"),
-        "1F 经扶梯真走得到 2F（末点差 %.2fm／折线经过扶梯踏面＝%s／路径 %d 点）" % [
-            _nav_gap(nm, from_1f, to_2f), on_steps, p_up.size()])
+    # 2026-10-13 新商场没有旧扶梯：两道北主梯 + 两道三段消防梯，共 8 段逐一双向验证。
+    for sx in [-11.5, 11.5]:
+        _check_vertical_route(nm, "商场北主梯 x=%.1f" % sx,
+            Vector3(sx, MallBuilder.Y_1F + 0.1, -15.5),
+            Vector3(sx, MallBuilder.Y_2F + 0.1, -9.3), false)
+    var heights := [MallBuilder.Y_B1, MallBuilder.Y_1F, MallBuilder.Y_2F, MallBuilder.Y_3F]
+    for sx in [-17.5, 17.5]:
+        for floor_i in 3:
+            var top_x := -10.6 if sx < 0 else 10.6
+            _check_vertical_route(nm, "商场消防梯 x=%.1f 第%d段" % [sx, floor_i],
+                Vector3(sx, float(heights[floor_i]) + 0.1, 12.5),
+                Vector3(top_x, float(heights[floor_i + 1]) + 0.1, 12.5), true)
 
     # ===== 卡车专属断言 =====
     # 卡车只在 state==COUNTDOWN 才走倒计时，而它进 COUNTDOWN 靠 EventBus.run_started。
@@ -3340,14 +3313,11 @@ func _check_running() -> void:
             print("       不在网上：", e.name, " @", ep, "（吸附偏 %.2fm）" % ep.distance_to(on_nav))
             continue
         walk_pts.append(on_nav)
-    # 已知不通的区域：地下室整层（人质与哨位正反都不通）＋车库／工作间东侧那一块
-    var nav_res := _nav_split(map, LevelBuilder.PLAYER_ENTRY, walk_pts,
-        func(v: Vector3) -> bool: return v.y < -2.0 or (v.x > 5.5 and v.z > 0.5),
-        "别墅地下室与车库那一块与主网络不通（厨房↔车库去程差 4.2~5.1m／回程差 6.2m）—— 第 4 批重画")
-    unreachable = nav_res["new"].size()
+    var nav_bad := _nav_failures(map, LevelBuilder.PLAYER_ENTRY, walk_pts)
+    unreachable = nav_bad.size()
     _ok(off_mesh == 0 and unreachable == 0,
-        "全部敌人可从玩家出生点走到（逐点比终点，%d 人里 %d 个新坏 / %d 个已知不通）" % [
-            walk_pts.size(), unreachable, nav_res["known"].size()])
+        "全部敌人可从玩家出生点走到（%d 人里 %d 个不贴网 / %d 个不可达，无区域豁免）" % [
+            walk_pts.size(), off_mesh, unreachable])
     # 预瞄与开局松懈要**在任何枪响之前**量：stance 一旦被惊动就单向转成 alert，之后就量不到"开局"了
     _check_preaim()
     _check_viewmodel(p, wm)
@@ -7130,7 +7100,6 @@ func _check_seed_layout() -> void:
     var map: RID = _main.get_world_3d().navigation_map
     var off_mesh := 0
     var isolated := 0
-    var known_isolated := 0
     var checked := 0
     var worst := ""
     # 巡逻点一起查：站得住却走不到下一步，敌人就卡在墙角对着空气来回转身
@@ -7149,19 +7118,12 @@ func _check_seed_layout() -> void:
             # 贴地还不够：孤悬在另一块岛上的哨位，玩家走不到、敌人也走不出来增援。
             # 判据从「有路径点数」换成「末点贴不贴得住出生点」——optimize=true 的残段在这里不算走到。
             if not _nav_walks_to(map, snapped, LevelBuilder.PLAYER_ENTRY):
-                # 已知不通的三块：地下室（y<-2）、车库／工作间东侧（x>5.5 且 z>0.5）、后院东南（x>6 且 z<-11）
-                var in_known: bool = at.y < -2.0 or (at.x > 5.5 and at.z > 0.5) or (at.x > 6.0 and at.z < -11.0)
-                if in_known:
-                    known_isolated += 1
-                    print("       [已知不通] SPAWNS[%d] %s（末点差 %.2fm）—— 地下室／车库东侧／后院东南那三块与主网络不通，第 4 批重画" % [
-                        i, str(at), _nav_gap(map, snapped, LevelBuilder.PLAYER_ENTRY)])
-                else:
-                    isolated += 1
-                    worst = "%s %s(走不通，末点差 %.2fm)" % [
-                        worst, at, _nav_gap(map, snapped, LevelBuilder.PLAYER_ENTRY)]
+                isolated += 1
+                worst = "%s %s(走不通，末点差 %.2fm)" % [
+                    worst, at, _nav_gap(map, snapped, LevelBuilder.PLAYER_ENTRY)]
     _ok(off_mesh == 0 and isolated == 0,
-        "%d 个哨位的 %d 个点（含巡逻点）全在可行走上、且都能走回玩家出生点（%d 不在网上 / %d 新坏孤悬 / %d 已知不通）%s"
-        % [LevelBuilder.SPAWNS.size(), checked, off_mesh, isolated, known_isolated, worst])
+        "%d 个哨位的 %d 个点（含巡逻点）全在可行走上、且都能走回玩家出生点（%d 不在网上 / %d 孤悬，无区域豁免）%s"
+        % [LevelBuilder.SPAWNS.size(), checked, off_mesh, isolated, worst])
 
     # 厨房 → 车库：直线被工作间南墙（z=3，x[10.4,13]）的西端堵着，动线那一条只量穿门洞；
     # 这里补的是真正的命题 —— **拐一下到不到得了车库东头**。
@@ -7176,22 +7138,14 @@ func _check_seed_layout() -> void:
     var k2g_to := NavigationServer3D.map_get_closest_point(map, k2g_want)
     _ok(k2g_to != Vector3.INF and k2g_to.distance_to(k2g_want) < 0.6,
         "车库东头那个取样点自己在可行走上（偏 %.2fm）" % (k2g_to.distance_to(k2g_want)))
-    # 导航连通性要正反各问一遍（既有纪律：`map_get_path` 在这个项目里方向不对称，
-    # 只问一侧会把"其实走得到"报成"孤岛"）。终点也先验过在不在网上——两条都是这轮踩出来的：
-    # 上一版用 optimize=true 拿回一条被简化到 1.6m 的**残段**（比直线 7.7m 还短），
-    # 我却按"走到了"在报绕行系数；换成 optimize=false 并逐点比终点之后，才暴露出真事：
-    # 厨房那一侧与车库东段的哨位在 navmesh 上根本不通（去程差 4.2~5.1m、回程差 6.2m）。
-    # 为什么先不判红：我按这条去把工作间西墙从 x=9.5 挪到 x=10.4（想让门洞外那条 0.5m 缝
-    # 宽过两个 agent_radius），实测只把去程从"差 5.12m"推到"差 4.23m"，而(10.3,0,1.1) 那格
-    # 掩体点被新墙埋了 —— 收益没拿到、先把别墅的账弄红，所以那一版已经回退。
-    # 剩下的断点不在那道缝里，需要拿 navmesh 多边形图逐段看（别墅的账，不是这张旅舍的）。
-    # 留成每次回归都打印的一行事实，等制作人判：玩家能从厨房侧门挤进车库，AI 走不了这条路。
+    # 正反两向都验末点；旧注释所述故障已在第 6 批修复，不能继续只打印不判。
     var fwd := NavigationServer3D.map_get_path(map, k2g_from, k2g_to, false)
     var rev := NavigationServer3D.map_get_path(map, k2g_to, k2g_from, false)
     var fwd_end := (fwd[fwd.size() - 1] as Vector3) if fwd.size() >= 1 else Vector3.INF
     var rev_end := (rev[rev.size() - 1] as Vector3) if rev.size() >= 1 else Vector3.INF
-    print("      [FINDING] 厨房↔车库哨位导航不通（这条待判，不是新坏）：去程 %d 个点、终点差 %.2fm｜回程 %d 个点、终点差 %.2fm" % [
-        fwd.size(), fwd_end.distance_to(k2g_to), rev.size(), rev_end.distance_to(k2g_from)])
+    _ok(fwd.size() >= 2 and rev.size() >= 2 and fwd_end.distance_to(k2g_to) <= 0.9 and rev_end.distance_to(k2g_from) <= 0.9,
+        "厨房↔车库双向可达：去程 %d 点/末点差 %.2fm，回程 %d 点/末点差 %.2fm" % [
+            fwd.size(), fwd_end.distance_to(k2g_to), rev.size(), rev_end.distance_to(k2g_from)])
 
 
 func _tick_evidence() -> void:

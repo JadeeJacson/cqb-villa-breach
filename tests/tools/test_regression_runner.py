@@ -38,6 +38,15 @@ class GateTests(unittest.TestCase):
     def test_failure_line_cannot_be_erased_by_summary(self):
         self.assertFalse(RUNNER.assess("foundation", 0, "[FAIL] first attempt\n" + self.GOOD)["passed"])
 
+    def test_warnings_are_reported_separately(self):
+        result = RUNNER.assess("foundation", 0, self.GOOD + "WARNING: fixture cleanup\n")
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["warnings"], 1)
+        self.assertEqual(result["engine_errors"], 0)
+
+    def test_old_verify_coverage_is_not_current_coverage(self):
+        self.assertFalse(RUNNER.assess("verify", 0, "[TEST] 断言 783 项，失败 0 项")["passed"])
+
     def test_failed_assertion(self):
         self.assertFalse(RUNNER.assess("foundation", 0, "[FOUNDATION] checks=108 failed=1")["passed"])
 

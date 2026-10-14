@@ -376,6 +376,8 @@ var aggression := -1.0
 func _ready() -> void:
     collision_layer = 8
     collision_mask = 1 | 2 | 4 | 8
+    # 角色不是移动地台，不能继承同伴碰撞产生的垂直平台速度。
+    platform_floor_layers = 1 | 4
     add_to_group("enemies")
     # 判定体积在 _build_body() 里随关节树一起挂 —— 见 Hitboxes.attach
     _cfg = GameState.scaled_kind(KIND_CFG[kind], GameState.diff_cfg())
