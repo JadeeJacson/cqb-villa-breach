@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   actual service preview builds and bakes before input
+  OK   preview starts Balanced with fifteen individually audited/authored shadow lights
+  OK   viewport F7 reaches preview and retains Low occlusion
+  OK   F7 updates actual status label
+  OK   viewport F7 returns Balanced without losing guards
+  OK   viewport F6 hides actual practical lights
+  OK   F6 also disables actual emitter material
+  OK   F7 does not secretly turn practicals back on
+  OK   F6 restores lights and emitter
+  OK   flashlight hint matches actual InputMap rather than hardcoded L
+  OK   bound viewport key toggles actual production Player flashlight
+  OK   second bound key restores actual flashlight
+  OK   hint follows in-memory user remap
+  OK   remapped key reaches real Player without actor modification
+[SERVICE-PREVIEW-INPUT] checks=14 failed=0
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

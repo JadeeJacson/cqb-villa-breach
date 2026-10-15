@@ -1,7 +1,12 @@
 extends RefCounted
 ## Isolated service preview policy, not a silent edit to legacy production maps.
 ## Low reduces screen-space effects, NOT geometric light occlusion.
-const GUARDED_WALL_LIGHTS := ["UpperSconce", "UpperGallery"]
+# Named allowlist, NOT every unshadowed/new room light. Six additional fixtures
+# each have real imported opaque-geometry/off/removal evidence in villa-six-light-audit.
+# LivingFloorLamp: CeilingLiving; EntrySconce: EntryWest; GallerySconce: GallerySouth;
+# StairSconceA/B: StairEast; GardenLow: opaque LivingWestB (not its window).
+const GUARDED_WALL_LIGHTS := ["UpperSconce", "UpperGallery", "LivingFloorLamp",
+    "EntrySconce", "GallerySconce", "StairSconceA", "StairSconceB", "GardenLow"]
 static func apply_quality(environment: Environment, lights: Array[OmniLight3D], low: bool) -> Dictionary:
     environment.ssao_enabled = not low
     environment.ssao_radius = .55
@@ -14,6 +19,7 @@ static func apply_quality(environment: Environment, lights: Array[OmniLight3D], 
     var guarded: Array[String] = []
     for light in lights:
         var guard: bool = String(light.name) in GUARDED_WALL_LIGHTS
+        # Applies only to explicitly audited fixtures; future/new room lights are unaffected.
         # base_shadow remains the authored value for traceability.
         light.shadow_enabled = bool(light.get_meta("base_shadow", false)) or guard
         if light.shadow_enabled:

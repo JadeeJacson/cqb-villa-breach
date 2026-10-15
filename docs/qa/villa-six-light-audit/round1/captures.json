@@ -1,0 +1,860 @@
+{
+  "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+  "checks": 164,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failed": 1,
+  "scope": "six real runtime lights and published opaque wall meshes; explicit diagnostic receivers; isolated direct light, not full-floor/game/hardware acceptance",
+  "shots": [
+    {
+      "authored": "[(-6.35, 1.75, 0.15), (1.0, 0.72, 0.44, 1.0), 0.69999998807907, 3.0, 1.39999997615814, false]",
+      "camera": "[X: (-1.0, 0.0, 0.0), Y: (-0.0, -0.0, -1.0), Z: (0.0, -1.0, 0.0), O: (-6.35, 3.52, 0.15)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "LivingFloorLamp_off",
+      "light": "LivingFloorLamp",
+      "mode": "off",
+      "receiver": "(-6.35, 3.95, 0.15)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "CeilingLiving",
+      "wall_aabb": "[P: (-8.0, 3.2, -3.0), S: (8.0, 0.16, 8.0)]"
+    },
+    {
+      "authored": "[(-6.35, 1.75, 0.15), (1.0, 0.72, 0.44, 1.0), 0.69999998807907, 3.0, 1.39999997615814, false]",
+      "camera": "[X: (-1.0, 0.0, 0.0), Y: (-0.0, -0.0, -1.0), Z: (0.0, -1.0, 0.0), O: (-6.35, 3.52, 0.15)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "LivingFloorLamp_current_balanced",
+      "light": "LivingFloorLamp",
+      "mode": "current_balanced",
+      "receiver": "(-6.35, 3.95, 0.15)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "CeilingLiving",
+      "wall_aabb": "[P: (-8.0, 3.2, -3.0), S: (8.0, 0.16, 8.0)]"
+    },
+    {
+      "authored": "[(-6.35, 1.75, 0.15), (1.0, 0.72, 0.44, 1.0), 0.69999998807907, 3.0, 1.39999997615814, false]",
+      "camera": "[X: (-1.0, 0.0, 0.0), Y: (-0.0, -0.0, -1.0), Z: (0.0, -1.0, 0.0), O: (-6.35, 3.52, 0.15)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "LivingFloorLamp_current_low",
+      "light": "LivingFloorLamp",
+      "mode": "current_low",
+      "receiver": "(-6.35, 3.95, 0.15)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "CeilingLiving",
+      "wall_aabb": "[P: (-8.0, 3.2, -3.0), S: (8.0, 0.16, 8.0)]"
+    },
+    {
+      "authored": "[(-6.35, 1.75, 0.15), (1.0, 0.72, 0.44, 1.0), 0.69999998807907, 3.0, 1.39999997615814, false]",
+      "camera": "[X: (-1.0, 0.0, 0.0), Y: (-0.0, -0.0, -1.0), Z: (0.0, -1.0, 0.0), O: (-6.35, 3.52, 0.15)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "LivingFloorLamp_candidate_balanced",
+      "light": "LivingFloorLamp",
+      "mode": "candidate_balanced",
+      "receiver": "(-6.35, 3.95, 0.15)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "CeilingLiving",
+      "wall_aabb": "[P: (-8.0, 3.2, -3.0), S: (8.0, 0.16, 8.0)]"
+    },
+    {
+      "authored": "[(-6.35, 1.75, 0.15), (1.0, 0.72, 0.44, 1.0), 0.69999998807907, 3.0, 1.39999997615814, false]",
+      "camera": "[X: (-1.0, 0.0, 0.0), Y: (-0.0, -0.0, -1.0), Z: (0.0, -1.0, 0.0), O: (-6.35, 3.52, 0.15)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "LivingFloorLamp_candidate_low",
+      "light": "LivingFloorLamp",
+      "mode": "candidate_low",
+      "receiver": "(-6.35, 3.95, 0.15)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "CeilingLiving",
+      "wall_aabb": "[P: (-8.0, 3.2, -3.0), S: (8.0, 0.16, 8.0)]"
+    },
+    {
+      "authored": "[(-6.35, 1.75, 0.15), (1.0, 0.72, 0.44, 1.0), 0.69999998807907, 3.0, 1.39999997615814, false]",
+      "camera": "[X: (-1.0, 0.0, 0.0), Y: (-0.0, -0.0, -1.0), Z: (0.0, -1.0, 0.0), O: (-6.35, 3.52, 0.15)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "LivingFloorLamp_removed_wall",
+      "light": "LivingFloorLamp",
+      "mode": "removed_wall",
+      "receiver": "(-6.35, 3.95, 0.15)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "CeilingLiving",
+      "wall_aabb": "[P: (-8.0, 3.2, -3.0), S: (8.0, 0.16, 8.0)]"
+    },
+    {
+      "authored": "[(-6.35, 1.75, 0.15), (1.0, 0.72, 0.44, 1.0), 0.69999998807907, 3.0, 1.39999997615814, false]",
+      "camera": "[X: (-0.159629, 0.987177, 0.0), Y: (0.331959, 0.053678, -0.941765), Z: (-0.929689, -0.150333, -0.336271), O: (-6.35, 2.9, 0.15)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "LivingFloorLamp_front_candidate",
+      "light": "LivingFloorLamp",
+      "mode": "front_candidate",
+      "receiver": "(-6.35, 3.95, 0.15)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "CeilingLiving",
+      "wall_aabb": "[P: (-8.0, 3.2, -3.0), S: (8.0, 0.16, 8.0)]"
+    },
+    {
+      "authored": "[(-3.4, 2.25, 6.55), (1.0, 0.8, 0.58, 1.0), 0.66000002622604, 3.5, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, -1.0), Y: (0.0, 1.0, 0.0), Z: (1.0, 0.0, -0.0), O: (-4.35, 2.25, 6.55)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "EntrySconce_off",
+      "light": "EntrySconce",
+      "mode": "off",
+      "receiver": "(-5.15, 2.25, 6.55)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "EntryWest",
+      "wall_aabb": "[P: (-4.11, 0.0, 5.0), S: (0.22, 3.2, 3.0)]"
+    },
+    {
+      "authored": "[(-3.4, 2.25, 6.55), (1.0, 0.8, 0.58, 1.0), 0.66000002622604, 3.5, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, -1.0), Y: (0.0, 1.0, 0.0), Z: (1.0, 0.0, -0.0), O: (-4.35, 2.25, 6.55)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "EntrySconce_current_balanced",
+      "light": "EntrySconce",
+      "mode": "current_balanced",
+      "receiver": "(-5.15, 2.25, 6.55)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "EntryWest",
+      "wall_aabb": "[P: (-4.11, 0.0, 5.0), S: (0.22, 3.2, 3.0)]"
+    },
+    {
+      "authored": "[(-3.4, 2.25, 6.55), (1.0, 0.8, 0.58, 1.0), 0.66000002622604, 3.5, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, -1.0), Y: (0.0, 1.0, 0.0), Z: (1.0, 0.0, -0.0), O: (-4.35, 2.25, 6.55)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "EntrySconce_current_low",
+      "light": "EntrySconce",
+      "mode": "current_low",
+      "receiver": "(-5.15, 2.25, 6.55)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "EntryWest",
+      "wall_aabb": "[P: (-4.11, 0.0, 5.0), S: (0.22, 3.2, 3.0)]"
+    },
+    {
+      "authored": "[(-3.4, 2.25, 6.55), (1.0, 0.8, 0.58, 1.0), 0.66000002622604, 3.5, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, -1.0), Y: (0.0, 1.0, 0.0), Z: (1.0, 0.0, -0.0), O: (-4.35, 2.25, 6.55)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "EntrySconce_candidate_balanced",
+      "light": "EntrySconce",
+      "mode": "candidate_balanced",
+      "receiver": "(-5.15, 2.25, 6.55)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "EntryWest",
+      "wall_aabb": "[P: (-4.11, 0.0, 5.0), S: (0.22, 3.2, 3.0)]"
+    },
+    {
+      "authored": "[(-3.4, 2.25, 6.55), (1.0, 0.8, 0.58, 1.0), 0.66000002622604, 3.5, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, -1.0), Y: (0.0, 1.0, 0.0), Z: (1.0, 0.0, -0.0), O: (-4.35, 2.25, 6.55)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "EntrySconce_candidate_low",
+      "light": "EntrySconce",
+      "mode": "candidate_low",
+      "receiver": "(-5.15, 2.25, 6.55)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "EntryWest",
+      "wall_aabb": "[P: (-4.11, 0.0, 5.0), S: (0.22, 3.2, 3.0)]"
+    },
+    {
+      "authored": "[(-3.4, 2.25, 6.55), (1.0, 0.8, 0.58, 1.0), 0.66000002622604, 3.5, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, -1.0), Y: (0.0, 1.0, 0.0), Z: (1.0, 0.0, -0.0), O: (-4.35, 2.25, 6.55)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "EntrySconce_removed_wall",
+      "light": "EntrySconce",
+      "mode": "removed_wall",
+      "receiver": "(-5.15, 2.25, 6.55)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "EntryWest",
+      "wall_aabb": "[P: (-4.11, 0.0, 5.0), S: (0.22, 3.2, 3.0)]"
+    },
+    {
+      "authored": "[(-3.4, 2.25, 6.55), (1.0, 0.8, 0.58, 1.0), 0.66000002622604, 3.5, 1.39999997615814, false]",
+      "camera": "[X: (0.045408, 0.0, -0.998969), Y: (-0.507816, 0.861156, -0.023083), Z: (0.860268, 0.50834, 0.039103), O: (-2.9, 2.25, 6.55)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "EntrySconce_front_candidate",
+      "light": "EntrySconce",
+      "mode": "front_candidate",
+      "receiver": "(-5.15, 2.25, 6.55)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "EntryWest",
+      "wall_aabb": "[P: (-4.11, 0.0, 5.0), S: (0.22, 3.2, 3.0)]"
+    },
+    {
+      "authored": "[(2.75, 2.5, 7.65), (1.0, 0.8, 0.59, 1.0), 0.72000002861023, 4.5, 1.39999997615814, false]",
+      "camera": "[X: (-1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (-0.0, 0.0, -1.0), O: (2.75, 2.5, 8.35)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GallerySconce_off",
+      "light": "GallerySconce",
+      "mode": "off",
+      "receiver": "(2.75, 2.5, 9.15)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "GallerySouth",
+      "wall_aabb": "[P: (0.0, 0.0, 7.89), S: (6.0, 3.2, 0.22)]"
+    },
+    {
+      "authored": "[(2.75, 2.5, 7.65), (1.0, 0.8, 0.59, 1.0), 0.72000002861023, 4.5, 1.39999997615814, false]",
+      "camera": "[X: (-1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (-0.0, 0.0, -1.0), O: (2.75, 2.5, 8.35)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GallerySconce_current_balanced",
+      "light": "GallerySconce",
+      "mode": "current_balanced",
+      "receiver": "(2.75, 2.5, 9.15)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "GallerySouth",
+      "wall_aabb": "[P: (0.0, 0.0, 7.89), S: (6.0, 3.2, 0.22)]"
+    },
+    {
+      "authored": "[(2.75, 2.5, 7.65), (1.0, 0.8, 0.59, 1.0), 0.72000002861023, 4.5, 1.39999997615814, false]",
+      "camera": "[X: (-1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (-0.0, 0.0, -1.0), O: (2.75, 2.5, 8.35)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GallerySconce_current_low",
+      "light": "GallerySconce",
+      "mode": "current_low",
+      "receiver": "(2.75, 2.5, 9.15)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "GallerySouth",
+      "wall_aabb": "[P: (0.0, 0.0, 7.89), S: (6.0, 3.2, 0.22)]"
+    },
+    {
+      "authored": "[(2.75, 2.5, 7.65), (1.0, 0.8, 0.59, 1.0), 0.72000002861023, 4.5, 1.39999997615814, false]",
+      "camera": "[X: (-1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (-0.0, 0.0, -1.0), O: (2.75, 2.5, 8.35)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GallerySconce_candidate_balanced",
+      "light": "GallerySconce",
+      "mode": "candidate_balanced",
+      "receiver": "(2.75, 2.5, 9.15)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "GallerySouth",
+      "wall_aabb": "[P: (0.0, 0.0, 7.89), S: (6.0, 3.2, 0.22)]"
+    },
+    {
+      "authored": "[(2.75, 2.5, 7.65), (1.0, 0.8, 0.59, 1.0), 0.72000002861023, 4.5, 1.39999997615814, false]",
+      "camera": "[X: (-1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (-0.0, 0.0, -1.0), O: (2.75, 2.5, 8.35)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GallerySconce_candidate_low",
+      "light": "GallerySconce",
+      "mode": "candidate_low",
+      "receiver": "(2.75, 2.5, 9.15)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "GallerySouth",
+      "wall_aabb": "[P: (0.0, 0.0, 7.89), S: (6.0, 3.2, 0.22)]"
+    },
+    {
+      "authored": "[(2.75, 2.5, 7.65), (1.0, 0.8, 0.59, 1.0), 0.72000002861023, 4.5, 1.39999997615814, false]",
+      "camera": "[X: (-1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (-0.0, 0.0, -1.0), O: (2.75, 2.5, 8.35)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GallerySconce_removed_wall",
+      "light": "GallerySconce",
+      "mode": "removed_wall",
+      "receiver": "(2.75, 2.5, 9.15)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "GallerySouth",
+      "wall_aabb": "[P: (0.0, 0.0, 7.89), S: (6.0, 3.2, 0.22)]"
+    },
+    {
+      "authored": "[(2.75, 2.5, 7.65), (1.0, 0.8, 0.59, 1.0), 0.72000002861023, 4.5, 1.39999997615814, false]",
+      "camera": "[X: (-0.982006, 0.0, 0.188847), Y: (0.106175, 0.826984, 0.552109), Z: (-0.156174, 0.562226, -0.812104), O: (2.75, 2.5, 6.7)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GallerySconce_front_candidate",
+      "light": "GallerySconce",
+      "mode": "front_candidate",
+      "receiver": "(2.75, 2.5, 9.15)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "GallerySouth",
+      "wall_aabb": "[P: (0.0, 0.0, 7.89), S: (6.0, 3.2, 0.22)]"
+    },
+    {
+      "authored": "[(8.72, 2.05, 2.6), (1.0, 0.79, 0.58, 1.0), 0.80000001192093, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (9.35, 2.05, 2.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceA_off",
+      "light": "StairSconceA",
+      "mode": "off",
+      "receiver": "(10.15, 2.05, 2.6)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(8.72, 2.05, 2.6), (1.0, 0.79, 0.58, 1.0), 0.80000001192093, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (9.35, 2.05, 2.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceA_current_balanced",
+      "light": "StairSconceA",
+      "mode": "current_balanced",
+      "receiver": "(10.15, 2.05, 2.6)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(8.72, 2.05, 2.6), (1.0, 0.79, 0.58, 1.0), 0.80000001192093, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (9.35, 2.05, 2.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceA_current_low",
+      "light": "StairSconceA",
+      "mode": "current_low",
+      "receiver": "(10.15, 2.05, 2.6)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(8.72, 2.05, 2.6), (1.0, 0.79, 0.58, 1.0), 0.80000001192093, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (9.35, 2.05, 2.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceA_candidate_balanced",
+      "light": "StairSconceA",
+      "mode": "candidate_balanced",
+      "receiver": "(10.15, 2.05, 2.6)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(8.72, 2.05, 2.6), (1.0, 0.79, 0.58, 1.0), 0.80000001192093, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (9.35, 2.05, 2.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceA_candidate_low",
+      "light": "StairSconceA",
+      "mode": "candidate_low",
+      "receiver": "(10.15, 2.05, 2.6)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(8.72, 2.05, 2.6), (1.0, 0.79, 0.58, 1.0), 0.80000001192093, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (9.35, 2.05, 2.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceA_removed_wall",
+      "light": "StairSconceA",
+      "mode": "removed_wall",
+      "receiver": "(10.15, 2.05, 2.6)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(8.72, 2.05, 2.6), (1.0, 0.79, 0.58, 1.0), 0.80000001192093, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (0.707107, 0.0, 0.707107), Y: (-0.442912, 0.779525, 0.442912), Z: (-0.551207, -0.626372, 0.551207), O: (7.9, 2.05, 2.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceA_front_candidate",
+      "light": "StairSconceA",
+      "mode": "front_candidate",
+      "receiver": "(10.15, 2.05, 2.6)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(8.72, 4.1, -0.1), (1.0, 0.79, 0.58, 1.0), 0.85000002384186, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (9.35, 4.1, -0.1)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceB_off",
+      "light": "StairSconceB",
+      "mode": "off",
+      "receiver": "(10.15, 4.1, -0.1)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(8.72, 4.1, -0.1), (1.0, 0.79, 0.58, 1.0), 0.85000002384186, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (9.35, 4.1, -0.1)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceB_current_balanced",
+      "light": "StairSconceB",
+      "mode": "current_balanced",
+      "receiver": "(10.15, 4.1, -0.1)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(8.72, 4.1, -0.1), (1.0, 0.79, 0.58, 1.0), 0.85000002384186, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (9.35, 4.1, -0.1)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceB_current_low",
+      "light": "StairSconceB",
+      "mode": "current_low",
+      "receiver": "(10.15, 4.1, -0.1)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(8.72, 4.1, -0.1), (1.0, 0.79, 0.58, 1.0), 0.85000002384186, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (9.35, 4.1, -0.1)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceB_candidate_balanced",
+      "light": "StairSconceB",
+      "mode": "candidate_balanced",
+      "receiver": "(10.15, 4.1, -0.1)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(8.72, 4.1, -0.1), (1.0, 0.79, 0.58, 1.0), 0.85000002384186, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (9.35, 4.1, -0.1)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceB_candidate_low",
+      "light": "StairSconceB",
+      "mode": "candidate_low",
+      "receiver": "(10.15, 4.1, -0.1)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(8.72, 4.1, -0.1), (1.0, 0.79, 0.58, 1.0), 0.85000002384186, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (9.35, 4.1, -0.1)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceB_removed_wall",
+      "light": "StairSconceB",
+      "mode": "removed_wall",
+      "receiver": "(10.15, 4.1, -0.1)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(8.72, 4.1, -0.1), (1.0, 0.79, 0.58, 1.0), 0.85000002384186, 4.80000019073486, 1.39999997615814, false]",
+      "camera": "[X: (-0.824042, 0.0, 0.566529), Y: (0.21582, 0.924595, 0.313921), Z: (-0.523809, 0.380952, -0.761905), O: (7.9, 4.1, -0.1)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "StairSconceB_front_candidate",
+      "light": "StairSconceB",
+      "mode": "front_candidate",
+      "receiver": "(10.15, 4.1, -0.1)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "StairEast",
+      "wall_aabb": "[P: (8.89, 0.0, -5.0), S: (0.219999, 6.6, 13.0)]"
+    },
+    {
+      "authored": "[(-9.15, 0.72, 0.5), (0.65, 0.78, 1.0, 1.0), 0.40000000596046, 4.0, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (-7.65, 0.72, 3.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GardenLow_off",
+      "light": "GardenLow",
+      "mode": "off",
+      "receiver": "(-7.1, 0.72, 3.6)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "LivingWestB",
+      "wall_aabb": "[P: (-8.11, 0.0, 2.8), S: (0.22, 3.2, 2.2)]"
+    },
+    {
+      "authored": "[(-9.15, 0.72, 0.5), (0.65, 0.78, 1.0, 1.0), 0.40000000596046, 4.0, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (-7.65, 0.72, 3.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GardenLow_current_balanced",
+      "light": "GardenLow",
+      "mode": "current_balanced",
+      "receiver": "(-7.1, 0.72, 3.6)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "LivingWestB",
+      "wall_aabb": "[P: (-8.11, 0.0, 2.8), S: (0.22, 3.2, 2.2)]"
+    },
+    {
+      "authored": "[(-9.15, 0.72, 0.5), (0.65, 0.78, 1.0, 1.0), 0.40000000596046, 4.0, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (-7.65, 0.72, 3.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GardenLow_current_low",
+      "light": "GardenLow",
+      "mode": "current_low",
+      "receiver": "(-7.1, 0.72, 3.6)",
+      "save_error": 0,
+      "shadow": false,
+      "wall": "LivingWestB",
+      "wall_aabb": "[P: (-8.11, 0.0, 2.8), S: (0.22, 3.2, 2.2)]"
+    },
+    {
+      "authored": "[(-9.15, 0.72, 0.5), (0.65, 0.78, 1.0, 1.0), 0.40000000596046, 4.0, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (-7.65, 0.72, 3.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GardenLow_candidate_balanced",
+      "light": "GardenLow",
+      "mode": "candidate_balanced",
+      "receiver": "(-7.1, 0.72, 3.6)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "LivingWestB",
+      "wall_aabb": "[P: (-8.11, 0.0, 2.8), S: (0.22, 3.2, 2.2)]"
+    },
+    {
+      "authored": "[(-9.15, 0.72, 0.5), (0.65, 0.78, 1.0, 1.0), 0.40000000596046, 4.0, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (-7.65, 0.72, 3.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GardenLow_candidate_low",
+      "light": "GardenLow",
+      "mode": "candidate_low",
+      "receiver": "(-7.1, 0.72, 3.6)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "LivingWestB",
+      "wall_aabb": "[P: (-8.11, 0.0, 2.8), S: (0.22, 3.2, 2.2)]"
+    },
+    {
+      "authored": "[(-9.15, 0.72, 0.5), (0.65, 0.78, 1.0, 1.0), 0.40000000596046, 4.0, 1.39999997615814, false]",
+      "camera": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (-7.65, 0.72, 3.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GardenLow_removed_wall",
+      "light": "GardenLow",
+      "mode": "removed_wall",
+      "receiver": "(-7.1, 0.72, 3.6)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "LivingWestB",
+      "wall_aabb": "[P: (-8.11, 0.0, 2.8), S: (0.22, 3.2, 2.2)]"
+    },
+    {
+      "authored": "[(-9.15, 0.72, 0.5), (0.65, 0.78, 1.0, 1.0), 0.40000000596046, 4.0, 1.39999997615814, false]",
+      "camera": "[X: (-0.196116, 0.0, 0.980581), Y: (-0.488966, 0.866804, -0.097793), Z: (-0.849971, -0.49865, -0.169994), O: (-9.5, 0.72, 3.6)]",
+      "current_policy": {
+        "guarded_wall_lights": [],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 0,
+        "world_lights": 1
+      },
+      "fov": 60.0,
+      "id": "GardenLow_front_candidate",
+      "light": "GardenLow",
+      "mode": "front_candidate",
+      "receiver": "(-7.1, 0.72, 3.6)",
+      "save_error": 0,
+      "shadow": true,
+      "wall": "LivingWestB",
+      "wall_aabb": "[P: (-8.11, 0.0, 2.8), S: (0.22, 3.2, 2.2)]"
+    }
+  ],
+  "source_commit": "b3bad42ffa1480a11453abc94441e41101f7c62a"
+}

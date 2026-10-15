@@ -1,0 +1,46 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.289 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 15.0.7, 256 bits)
+
+[LIGHT-AUDIT-SHOT] LivingFloorLamp_off
+[LIGHT-AUDIT-SHOT] LivingFloorLamp_baseline_balanced
+[LIGHT-AUDIT-SHOT] LivingFloorLamp_baseline_low
+[LIGHT-AUDIT-SHOT] LivingFloorLamp_policy_balanced
+[LIGHT-AUDIT-SHOT] LivingFloorLamp_policy_low
+[LIGHT-AUDIT-SHOT] LivingFloorLamp_removed_wall
+[LIGHT-AUDIT-SHOT] LivingFloorLamp_front_policy
+[LIGHT-AUDIT-SHOT] EntrySconce_off
+[LIGHT-AUDIT-SHOT] EntrySconce_baseline_balanced
+[LIGHT-AUDIT-SHOT] EntrySconce_baseline_low
+[LIGHT-AUDIT-SHOT] EntrySconce_policy_balanced
+[LIGHT-AUDIT-SHOT] EntrySconce_policy_low
+[LIGHT-AUDIT-SHOT] EntrySconce_removed_wall
+[LIGHT-AUDIT-SHOT] EntrySconce_front_policy
+[LIGHT-AUDIT-SHOT] GallerySconce_off
+[LIGHT-AUDIT-SHOT] GallerySconce_baseline_balanced
+[LIGHT-AUDIT-SHOT] GallerySconce_baseline_low
+[LIGHT-AUDIT-SHOT] GallerySconce_policy_balanced
+[LIGHT-AUDIT-SHOT] GallerySconce_policy_low
+[LIGHT-AUDIT-SHOT] GallerySconce_removed_wall
+[LIGHT-AUDIT-SHOT] GallerySconce_front_policy
+[LIGHT-AUDIT-SHOT] StairSconceA_off
+[LIGHT-AUDIT-SHOT] StairSconceA_baseline_balanced
+[LIGHT-AUDIT-SHOT] StairSconceA_baseline_low
+[LIGHT-AUDIT-SHOT] StairSconceA_policy_balanced
+[LIGHT-AUDIT-SHOT] StairSconceA_policy_low
+[LIGHT-AUDIT-SHOT] StairSconceA_removed_wall
+[LIGHT-AUDIT-SHOT] StairSconceA_front_policy
+[LIGHT-AUDIT-SHOT] StairSconceB_off
+[LIGHT-AUDIT-SHOT] StairSconceB_baseline_balanced
+[LIGHT-AUDIT-SHOT] StairSconceB_baseline_low
+[LIGHT-AUDIT-SHOT] StairSconceB_policy_balanced
+[LIGHT-AUDIT-SHOT] StairSconceB_policy_low
+[LIGHT-AUDIT-SHOT] StairSconceB_removed_wall
+[LIGHT-AUDIT-SHOT] StairSconceB_front_policy
+[LIGHT-AUDIT-SHOT] GardenLow_off
+[LIGHT-AUDIT-SHOT] GardenLow_baseline_balanced
+[LIGHT-AUDIT-SHOT] GardenLow_baseline_low
+[LIGHT-AUDIT-SHOT] GardenLow_policy_balanced
+[LIGHT-AUDIT-SHOT] GardenLow_policy_low
+[LIGHT-AUDIT-SHOT] GardenLow_removed_wall
+[LIGHT-AUDIT-SHOT] GardenLow_front_policy
+[LIGHT-AUDIT] checks=212 failed=0

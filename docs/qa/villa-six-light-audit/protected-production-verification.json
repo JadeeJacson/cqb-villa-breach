@@ -1,0 +1,10 @@
+{
+  "baseline": "b3bad42ffa1480a11453abc94441e41101f7c62a",
+  "intentional_owned_policy_change": [
+    "scripts/world/villa_light_policy.gd"
+  ],
+  "other_protected_scripts_matching_previous_fingerprint": 80,
+  "mismatches": [],
+  "published_environment_assets_modified": false,
+  "new_room_or_character_files_modified": false
+}

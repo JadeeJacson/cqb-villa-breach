@@ -52,6 +52,15 @@ func _run() -> void:
     actor.flashlight.reparent(qa_camera, false)
     qa_camera.make_current()
     var shots := [
+        ["floor_lamp_balanced",Vector3(-7.1,1.62,1.3),Vector3(-6.35,1.75,.15),false,true,false],
+        ["floor_lamp_low",Vector3(-7.1,1.62,1.3),Vector3(-6.35,1.75,.15),true,true,false],
+        ["entry_balanced",Vector3(-1.2,1.62,6.1),Vector3(-3.4,2.25,6.55),false,true,false],
+        ["entry_low",Vector3(-1.2,1.62,6.1),Vector3(-3.4,2.25,6.55),true,true,false],
+        ["gallery_balanced",Vector3(3,1.62,5.0),Vector3(2.75,2.5,7.65),false,true,false],
+        ["gallery_low",Vector3(3,1.62,5.0),Vector3(2.75,2.5,7.65),true,true,false],
+        ["stair_a_balanced",Vector3(7.4,1.7,3.6),Vector3(8.72,2.05,2.6),false,true,false],
+        ["stair_b_low",Vector3(7.1,3.5,.5),Vector3(8.72,4.1,-.1),true,true,false],
+        ["garden_balanced",Vector3(-9.6,1.6,3.8),Vector3(-8.0,1.5,3.9),false,true,false],
         ["kitchen_balanced",Vector3(1.5,1.62,-3.9),Vector3(3.6,1.25,-6.0),false,true,false],
         ["kitchen_low",Vector3(1.5,1.62,-3.9),Vector3(3.6,1.25,-6.0),true,true,false],
         ["kitchen_dark",Vector3(1.5,1.62,-3.9),Vector3(3.6,1.25,-6.0),false,false,false],

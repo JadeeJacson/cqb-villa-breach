@@ -1,0 +1,302 @@
+{
+  "method": "42 round3 frames compared with individually viewed full-resolution round2 seven-state sheets; decoded pixel equality verified",
+  "all_references_individually_viewed": true,
+  "rows": [
+    {
+      "id": "LivingFloorLamp_off",
+      "sha256": "2d7d9125d30b11cddc38dd4b2fa274beb22aca4bdce5f5f253f48594af4ed7a4",
+      "reviewed_full_resolution_round2_reference": "LivingFloorLamp_off.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "LivingFloorLamp_baseline_balanced",
+      "sha256": "5a6740af64eac895b9eaba67b13eef41d283a8fcfb9dced2ca6f173a001174ec",
+      "reviewed_full_resolution_round2_reference": "LivingFloorLamp_current_balanced.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "LivingFloorLamp_baseline_low",
+      "sha256": "f613c2b1df1720c40ebe277cc1c4853e85f95c957e02fd56ec5fd1b1dc349859",
+      "reviewed_full_resolution_round2_reference": "LivingFloorLamp_current_low.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "LivingFloorLamp_policy_balanced",
+      "sha256": "2d7d9125d30b11cddc38dd4b2fa274beb22aca4bdce5f5f253f48594af4ed7a4",
+      "reviewed_full_resolution_round2_reference": "LivingFloorLamp_candidate_balanced.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "LivingFloorLamp_policy_low",
+      "sha256": "2d7d9125d30b11cddc38dd4b2fa274beb22aca4bdce5f5f253f48594af4ed7a4",
+      "reviewed_full_resolution_round2_reference": "LivingFloorLamp_candidate_low.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "LivingFloorLamp_removed_wall",
+      "sha256": "5a6740af64eac895b9eaba67b13eef41d283a8fcfb9dced2ca6f173a001174ec",
+      "reviewed_full_resolution_round2_reference": "LivingFloorLamp_removed_wall.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "LivingFloorLamp_front_policy",
+      "sha256": "b8ced32f3cee8536cd6789a578a205b687246cdac9de800b8f127007e1259924",
+      "reviewed_full_resolution_round2_reference": "LivingFloorLamp_front_candidate.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "EntrySconce_off",
+      "sha256": "edf503c9c05a74d4e5e6388ce42c4c5a75b426731a7e267357d5b79d9a559af4",
+      "reviewed_full_resolution_round2_reference": "EntrySconce_off.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "EntrySconce_baseline_balanced",
+      "sha256": "681a760528b10c201868a23e1dafb47431005a6e7c78fee495ed5ae9fcbd7668",
+      "reviewed_full_resolution_round2_reference": "EntrySconce_current_balanced.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "EntrySconce_baseline_low",
+      "sha256": "1b75a61752e95fb5a71d0782b77418dc0f9b7c429213ea1e798f9c976d2cefc1",
+      "reviewed_full_resolution_round2_reference": "EntrySconce_current_low.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "EntrySconce_policy_balanced",
+      "sha256": "edf503c9c05a74d4e5e6388ce42c4c5a75b426731a7e267357d5b79d9a559af4",
+      "reviewed_full_resolution_round2_reference": "EntrySconce_candidate_balanced.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "EntrySconce_policy_low",
+      "sha256": "edf503c9c05a74d4e5e6388ce42c4c5a75b426731a7e267357d5b79d9a559af4",
+      "reviewed_full_resolution_round2_reference": "EntrySconce_candidate_low.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "EntrySconce_removed_wall",
+      "sha256": "681a760528b10c201868a23e1dafb47431005a6e7c78fee495ed5ae9fcbd7668",
+      "reviewed_full_resolution_round2_reference": "EntrySconce_removed_wall.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "EntrySconce_front_policy",
+      "sha256": "5dead358b780688294b1a6909b9c3f3f5b41349e718d978f6060c1be360d81bb",
+      "reviewed_full_resolution_round2_reference": "EntrySconce_front_candidate.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GallerySconce_off",
+      "sha256": "edf503c9c05a74d4e5e6388ce42c4c5a75b426731a7e267357d5b79d9a559af4",
+      "reviewed_full_resolution_round2_reference": "GallerySconce_off.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GallerySconce_baseline_balanced",
+      "sha256": "32e942589e340bcd51412044c608ce8d5c2f0c7dd2c59db151036b8e2b970610",
+      "reviewed_full_resolution_round2_reference": "GallerySconce_current_balanced.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GallerySconce_baseline_low",
+      "sha256": "49f7e8d6da98a124f665a41b148ed108766f8e476b4bb400c5eddd68b8d1b200",
+      "reviewed_full_resolution_round2_reference": "GallerySconce_current_low.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GallerySconce_policy_balanced",
+      "sha256": "edf503c9c05a74d4e5e6388ce42c4c5a75b426731a7e267357d5b79d9a559af4",
+      "reviewed_full_resolution_round2_reference": "GallerySconce_candidate_balanced.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GallerySconce_policy_low",
+      "sha256": "edf503c9c05a74d4e5e6388ce42c4c5a75b426731a7e267357d5b79d9a559af4",
+      "reviewed_full_resolution_round2_reference": "GallerySconce_candidate_low.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GallerySconce_removed_wall",
+      "sha256": "32e942589e340bcd51412044c608ce8d5c2f0c7dd2c59db151036b8e2b970610",
+      "reviewed_full_resolution_round2_reference": "GallerySconce_removed_wall.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GallerySconce_front_policy",
+      "sha256": "6c7b7d69a56f5669a56ae4cb9f57fa6df19ff7950c7e6071c78d2c2a94b68bfd",
+      "reviewed_full_resolution_round2_reference": "GallerySconce_front_candidate.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceA_off",
+      "sha256": "edf503c9c05a74d4e5e6388ce42c4c5a75b426731a7e267357d5b79d9a559af4",
+      "reviewed_full_resolution_round2_reference": "StairSconceA_off.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceA_baseline_balanced",
+      "sha256": "f46471aa810a7745239f5f3c1a552f36a005e232c86bb129894a83dd934bde7c",
+      "reviewed_full_resolution_round2_reference": "StairSconceA_current_balanced.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceA_baseline_low",
+      "sha256": "b9ed3077d521331489103eee45bfc386f40dc24085f5df77aba3f597a516a615",
+      "reviewed_full_resolution_round2_reference": "StairSconceA_current_low.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceA_policy_balanced",
+      "sha256": "edf503c9c05a74d4e5e6388ce42c4c5a75b426731a7e267357d5b79d9a559af4",
+      "reviewed_full_resolution_round2_reference": "StairSconceA_candidate_balanced.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceA_policy_low",
+      "sha256": "edf503c9c05a74d4e5e6388ce42c4c5a75b426731a7e267357d5b79d9a559af4",
+      "reviewed_full_resolution_round2_reference": "StairSconceA_candidate_low.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceA_removed_wall",
+      "sha256": "f46471aa810a7745239f5f3c1a552f36a005e232c86bb129894a83dd934bde7c",
+      "reviewed_full_resolution_round2_reference": "StairSconceA_removed_wall.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceA_front_policy",
+      "sha256": "98f2028c73262078abdd2e4997e6868c20ff600c5274e27f517888ec1e8de86f",
+      "reviewed_full_resolution_round2_reference": "StairSconceA_front_candidate.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceB_off",
+      "sha256": "edf503c9c05a74d4e5e6388ce42c4c5a75b426731a7e267357d5b79d9a559af4",
+      "reviewed_full_resolution_round2_reference": "StairSconceB_off.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceB_baseline_balanced",
+      "sha256": "440b76a3bf73d5e66e08539cba313cc2e9df3ff863d730dd6ed49e18dbce735e",
+      "reviewed_full_resolution_round2_reference": "StairSconceB_current_balanced.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceB_baseline_low",
+      "sha256": "c680e9dcfc01e794e756402f869acfaa7b38150b4e844b3730750395bff5fecb",
+      "reviewed_full_resolution_round2_reference": "StairSconceB_current_low.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceB_policy_balanced",
+      "sha256": "edf503c9c05a74d4e5e6388ce42c4c5a75b426731a7e267357d5b79d9a559af4",
+      "reviewed_full_resolution_round2_reference": "StairSconceB_candidate_balanced.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceB_policy_low",
+      "sha256": "edf503c9c05a74d4e5e6388ce42c4c5a75b426731a7e267357d5b79d9a559af4",
+      "reviewed_full_resolution_round2_reference": "StairSconceB_candidate_low.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceB_removed_wall",
+      "sha256": "440b76a3bf73d5e66e08539cba313cc2e9df3ff863d730dd6ed49e18dbce735e",
+      "reviewed_full_resolution_round2_reference": "StairSconceB_removed_wall.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "StairSconceB_front_policy",
+      "sha256": "3e1384e32a1cd013d0a46002ff15d5b4cd89830406f64a570a527bd0d4f41075",
+      "reviewed_full_resolution_round2_reference": "StairSconceB_front_candidate.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GardenLow_off",
+      "sha256": "2d7d9125d30b11cddc38dd4b2fa274beb22aca4bdce5f5f253f48594af4ed7a4",
+      "reviewed_full_resolution_round2_reference": "GardenLow_off.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GardenLow_baseline_balanced",
+      "sha256": "6467277302d7042357f1101ef491a1f14b50cb3e240cc058b473b44ba1152c7c",
+      "reviewed_full_resolution_round2_reference": "GardenLow_current_balanced.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GardenLow_baseline_low",
+      "sha256": "54f4914a443b30f8ba3284c73225d473e24c5c0b958fdc59e9df9d2ae83a6aac",
+      "reviewed_full_resolution_round2_reference": "GardenLow_current_low.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GardenLow_policy_balanced",
+      "sha256": "2d7d9125d30b11cddc38dd4b2fa274beb22aca4bdce5f5f253f48594af4ed7a4",
+      "reviewed_full_resolution_round2_reference": "GardenLow_candidate_balanced.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GardenLow_policy_low",
+      "sha256": "2d7d9125d30b11cddc38dd4b2fa274beb22aca4bdce5f5f253f48594af4ed7a4",
+      "reviewed_full_resolution_round2_reference": "GardenLow_candidate_low.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GardenLow_removed_wall",
+      "sha256": "6467277302d7042357f1101ef491a1f14b50cb3e240cc058b473b44ba1152c7c",
+      "reviewed_full_resolution_round2_reference": "GardenLow_removed_wall.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    },
+    {
+      "id": "GardenLow_front_policy",
+      "sha256": "ef14fb17e8c35b901d2baef5292d0ee042018230af8e2d03f8e080da447f6180",
+      "reviewed_full_resolution_round2_reference": "GardenLow_front_candidate.png",
+      "decoded_pixels_identical_to_viewed_reference": true,
+      "observation": "关灯/策略阻断回到基线；原无阴影与移墙对照变亮，前侧仍受光。GardenLow 增量弱，仅支持仪器检测，不夸大肉眼亮度或完整场景影响。"
+    }
+  ],
+  "all_floor_leakage_accepted": false,
+  "hardware_performance_accepted": false
+}
