@@ -12,6 +12,9 @@ func _fully_inside(point: Vector3, definition, room: String) -> bool:
     return true
 
 func _finish() -> void:
+    AudioManager.stop_all()
+    await get_tree().process_frame
+    await get_tree().process_frame
     print("[SERVICE-COVERAGE] ", JSON.stringify({"player":executed,"buddy":ai_executed,"reports":reports}))
     print("[VILLA-SERVICE] checks=%d failed=%d" % [checks,failures])
     get_tree().quit(failures)

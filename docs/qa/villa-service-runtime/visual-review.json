@@ -1,0 +1,80 @@
+{
+  "renderer": "Godot 4.7.2 Forward+ Vulkan llvmpipe software",
+  "screenshots_in_attachment_archive_not_text_git": true,
+  "shots": [
+    {
+      "id": "garage_balanced",
+      "sha256": "8a5129dce0262b6032d129a1214926c6136bddd32404fcdca04b8a1554b9a61c",
+      "bytes": 380962,
+      "width": 960,
+      "height": 540,
+      "individually_viewed": true,
+      "observation": "工作台/工具板/车位线/闭合卷帘门可见；卷帘门不是可通行第四入口。"
+    },
+    {
+      "id": "kitchen_balanced",
+      "sha256": "f6f199f1af49beba5d3046c3d752b546c30cfbe320528c9d3b43fac5fe0f7986",
+      "bytes": 369965,
+      "width": 960,
+      "height": 540,
+      "individually_viewed": true,
+      "observation": "真实第一人称模型、石材/木材/涂装与门框可见；厨房壁面接收烟机阴影。非精品最终画面。"
+    },
+    {
+      "id": "kitchen_dark",
+      "sha256": "3cb71e7f7c56b4e30d578df03fcae555b84ecd38fed754a9a2481957fe6fa0d9",
+      "bytes": 182922,
+      "width": 960,
+      "height": 540,
+      "individually_viewed": true,
+      "observation": "实用灯关闭后亮度确实下降；保留月光/环境光，不应绝对全黑。"
+    },
+    {
+      "id": "kitchen_low",
+      "sha256": "0e7cf39e6d58d922726ff171a4620688d57571b01252d1fee1b4258abba632dc",
+      "bytes": 350561,
+      "width": 960,
+      "height": 540,
+      "individually_viewed": true,
+      "observation": "主体可读，部分道具/门叶阴影消失；Low 关闭非 MoonWindow 世界光阴影，会有隔墙串光风险，未验收为无漏光。"
+    },
+    {
+      "id": "kitchen_torch",
+      "sha256": "65120e8cd653929a3d548d9d9123c849fc68d8b7de1690ab2ad8525778074ae8",
+      "bytes": 268904,
+      "width": 960,
+      "height": 540,
+      "individually_viewed": true,
+      "observation": "实际 Player 手电点亮中心，近处岛台形成阴影；当前锯齿/阴影分辨率不是发行画质验收。"
+    },
+    {
+      "id": "sink_balanced",
+      "sha256": "b1d3389f7d8e6b813db5efed40e855f5112463aa614172e2a77deddfe6baf329",
+      "bytes": 332811,
+      "width": 960,
+      "height": 540,
+      "individually_viewed": true,
+      "observation": "台面分段未见先前大缝，水槽开口存在；此暗视角不能证明盆底所有细节。"
+    },
+    {
+      "id": "upper_hall_repro",
+      "sha256": "a4d7fd945cec3532a4635dae95a172bfb4ff6165cf0637e4b8cdbbcd75b56609",
+      "bytes": 301754,
+      "width": 960,
+      "height": 540,
+      "individually_viewed": true,
+      "observation": "拍到上层柜/墙，但没有覆盖灯后侧或隔墙受光面，不能证明日志中的壁灯漏光已复现或修复。"
+    },
+    {
+      "id": "utility_balanced",
+      "sha256": "6ecab5085a91477ef4f8f124b35f456e91d438caa96d98e24191fa767319047a",
+      "bytes": 326755,
+      "width": 960,
+      "height": 540,
+      "individually_viewed": true,
+      "observation": "热水器/支架/管线/封闭柜可见；管线阴影偏硬且锯齿明显，需画质继续调整。"
+    }
+  ],
+  "hardware_performance_accepted": false,
+  "upper_light_leak_fixed": false
+}

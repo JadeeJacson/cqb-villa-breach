@@ -33,3 +33,10 @@ Blender 4.5.4 LTS 已安装，已重建起居翼并重新制作厨房/设备间/
 新增 `villa_service_builder.gd`、`villa_service_runtime.json` 与独立 `scenes/dev/villa_service_slice.tscn`。适配器复用已发布起居翼构建器：核对源指纹；移除 DiningNorth/EntrySouth 的旧可视网格、静态碰撞及遮挡盒；加入服务翼原生导入、VS_Counter 共享石材 PBR、静态导航来源、7 扇真实 Door、三个分离外平台与语义空间、灯光与入口重置。旧生产入口、旧起居翼预览、人物分支未改。
 
 本次先提交代码防丢。Godot 4.7.2 已安装；原版运行依赖正在通过 GitHub MCP 恢复（私仓签名 raw 下载失效，不伪称完整 clone）。代码检查点并不代表导入、实际 Player/Buddy、任务或视觉验收通过。独立启动：`godot --path . res://scenes/dev/villa_service_slice.tscn`；Esc 返回生产主场景，仅在完整仓库中可用。主菜单暂不添加入口，避免未验证路径冒充可交付。
+
+
+## 已执行的原生接入阶段（取代前两节的“尚未接入”状态）
+
+运行时适配与真实资产已分阶段推 PR。Godot 4.7.2 最终服务翼 round6 204/0，旧起居翼切片 188/0；厨房岛台实际西移 0.5m 解决体素侵蚀后的断路，未靠缩小玩家或碰撞假通。新重建 glTF 共 1,290,348 字节；源另进程复开与完整资产验证重新通过。原生视口 8 机位逐图观察已记录，软件渲染不作硬件性能保证。详细最新证据/失败记录/命令/边界在 `docs/qa/villa-service-runtime/README.md`。
+
+依然未完成：上层壁灯漏光充分复现与修复、Low 串光控制、完整主菜单/失败恢复、敌人/任务、整栋剩余空间、Windows/4060 与发行包。PR 仍草稿，不合入 main，不覆盖人物成果。原生新 blend 及截图/QA/缓存另有当前附件备份；早期附件的旧岛台位置不可充作当前源。

@@ -1,0 +1,8 @@
+{
+  "scope": "native_source_separate_process_reopen_only",
+  "service_editable_mesh_objects": 232,
+  "packed_used_images": 15,
+  "removed_base_walls_absent": true,
+  "external_linked_objects": false,
+  "gameplay_accepted": false
+}
