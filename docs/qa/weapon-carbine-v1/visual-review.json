@@ -1,0 +1,76 @@
+{
+  "method": "Seven native Godot screenshots opened individually in listed order; automated tests are not visual acceptance. SVG only losslessly wraps original PNG, not a redraw.",
+  "renderer": "Godot4.7.2 Compatibility / Mesa llvmpipe / Dummy audio / 1280x720",
+  "images": [
+    {
+      "inspection_order": 1,
+      "image": "views/side-final.svg",
+      "result": "pass_for_exterior_asset_scope",
+      "observation": "枪管与枪口连成连续轮廓，托/握把/弹匣和护木可辨；护圈不再挤进弹匣，完整模型在独立视口内。",
+      "source_png_sha256": "554439b0c17b72f80f1270aad0742500fe473b0c2b6cb52e8accf86a78324b54",
+      "svg_sha256": "02bbcceb116b4a61365f4e6490181c6290d37b4060ad89d433febafc5c1bbf8b",
+      "native_capture_log": "runs/side-final.log",
+      "scope_excludes": "human hold/reload, production ADS, final texture quality, hardware performance"
+    },
+    {
+      "inspection_order": 2,
+      "image": "views/top-final.svg",
+      "result": "pass_for_exterior_asset_scope",
+      "observation": "整枪横向俯视未裁切；中轴、导轨和托宽可读。托顶在工作室主光下较亮，仍能分辨轮廓，不作为最终纹理质量通过。",
+      "source_png_sha256": "3adbbaa3e6100dfacb5f811c5f87791585f7aef3df35f215c1760762e79e9624",
+      "svg_sha256": "cc23f948cad0c2f689fa9418f789abae9f84245e486e889029e0f169dee82a82",
+      "native_capture_log": "runs/top-final.log",
+      "scope_excludes": "human hold/reload, production ADS, final texture quality, hardware performance"
+    },
+    {
+      "inspection_order": 3,
+      "image": "views/grip-final.svg",
+      "result": "pass_for_exterior_asset_scope",
+      "observation": "握把/扳机护圈和独立弹匣接触区域完整；旧托/机匣共面条纹已消失。画面是局部特写，枪口与瞄具顶有意在特写之外，不与 UI 重叠。",
+      "source_png_sha256": "68e8b356fcde5ea81cfa9ffdbe0cbd94e35405b1d60502160339a9f03a8393ed",
+      "svg_sha256": "1461605d00acd4f198c0e031cdc835eaee99a2b44e9a7c2a403ba1b09b1b2ff2",
+      "native_capture_log": "runs/grip-final.log",
+      "scope_excludes": "human hold/reload, production ADS, final texture quality, hardware performance"
+    },
+    {
+      "inspection_order": 4,
+      "image": "views/well-out-final.svg",
+      "result": "pass_for_exterior_asset_scope",
+      "observation": "弹匣已移出，弹匣井四壁和开口可读，护圈有独立净空。取景聚焦井口，弹匣底在特写之外；整匣形状另由 hero-out 覆盖。",
+      "source_png_sha256": "6e2e2520476dea68e196df15c0d63e0baa045fda9d3322f9d78c3123ebce417e",
+      "svg_sha256": "4943429cb08f7b1e2a4e1e6ea2087f5a4756be991f86b6c720b29c4042deba9d",
+      "native_capture_log": "runs/well-out-final.log",
+      "scope_excludes": "human hold/reload, production ADS, final texture quality, hardware performance"
+    },
+    {
+      "inspection_order": 5,
+      "image": "views/hero-final.svg",
+      "result": "pass_for_exterior_asset_scope",
+      "observation": "装入状态机匣、枪托、镂空护木和开放瞄具可读，无旧共面条纹；是基础材质外观样板，非最终纹理美术。",
+      "source_png_sha256": "e1fa5a9e87468287e94e6c077569d19b2764eefa46720f8df52d01c7aeacf6cd",
+      "svg_sha256": "2f5e5273ec8f0e70dc898cb2d0df0e4eb8194dde98a62d23c889c7e579e153bc",
+      "native_capture_log": "runs/hero-final.log",
+      "scope_excludes": "human hold/reload, production ADS, final texture quality, hardware performance"
+    },
+    {
+      "inspection_order": 6,
+      "image": "views/hero-out-final.svg",
+      "result": "pass_for_exterior_asset_scope",
+      "observation": "整枪和整只弹匣均在视口内，沿保存的 -Y 路径清楚分离，枪体不移动；不是人物换弹演出。",
+      "source_png_sha256": "a53753a774883599644273737ed0533cfb692bcc7549c4d399c13125fa0c6b18",
+      "svg_sha256": "602fa5e66f18826c63a93d6a52841d3cd5bb55e6e36a0269ad22072a20855a01",
+      "native_capture_log": "runs/hero-out-final.log",
+      "scope_excludes": "human hold/reload, production ADS, final texture quality, hardware performance"
+    },
+    {
+      "inspection_order": 7,
+      "image": "views/sight-final.svg",
+      "result": "pass_for_exterior_asset_scope",
+      "observation": "瞄具中心无遮挡、框架完整，不用不透明假镜片堵视线；只验外观视线，不验人物眼位/ADS/弹道光学。",
+      "source_png_sha256": "aac7fcd203690752a00d9e84dde1bdadd94d6f2a207988ba60f787a170f1fc5d",
+      "svg_sha256": "482293382f892679d5fd283b29cad074768d6c7927e9042b7dde453aea2c5230",
+      "native_capture_log": "runs/sight-final.log",
+      "scope_excludes": "human hold/reload, production ADS, final texture quality, hardware performance"
+    }
+  ]
+}

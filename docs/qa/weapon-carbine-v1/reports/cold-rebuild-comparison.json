@@ -1,0 +1,275 @@
+{
+  "files": {
+    "carbine_v1.gltf": {
+      "delivered_sha256": "213bb9d4e8bdaddd2039218d705c54f4d12880d3d3708e210a0e6b58b38a1105",
+      "rebuilt_sha256": "503013c16443490810f6c1a06ac66b060028b054045267d9fb085b8e23de33c4",
+      "byte_equal": false
+    },
+    "interface.json": {
+      "delivered_sha256": "d8d1e0f46d6169046cc2de2f965bce41d8684ec0a80679f97b5c719dd96539c3",
+      "rebuilt_sha256": "d8d1e0f46d6169046cc2de2f965bce41d8684ec0a80679f97b5c719dd96539c3",
+      "byte_equal": true
+    }
+  },
+  "semantic_array_comparisons": 223,
+  "differences": [
+    {
+      "mesh": "Buttpad",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 5.960464477539063e-08
+    },
+    {
+      "mesh": "ForeendJunction",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "GuardBottom",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "GuardFront",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 5.960464477539063e-08
+    },
+    {
+      "mesh": "GuardRear",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "HandguardLower",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "HandguardSide_L",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "HandguardSide_R",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "HandguardUpper",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "LowerBridge",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "LowerRear",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "MagwellFront",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 5.960464477539063e-08
+    },
+    {
+      "mesh": "MagwellLeft",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "MagwellRear",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "MagwellRight",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "OpticBase",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "OpticMount",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "OpticSide_-0.021",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "OpticSide_0.021",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "OpticTop",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "PortDarkInset",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "RailRidge_00",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "RailRidge_01",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "RailRidge_02",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "RailRidge_03",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "RailRidge_04",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 5.960464477539063e-08
+    },
+    {
+      "mesh": "RailRidge_05",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "RailRidge_06",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "RailRidge_07",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "RailRidge_08",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "RailRidge_09",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "RailRidge_10",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "RailRidge_11",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "RailRidge_12",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "RailRidge_13",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "RailRidge_14",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "RailRidge_15",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "RailRidge_16",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "ReceiverSidePanel",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 0.9736006855964661
+    },
+    {
+      "mesh": "ReceiverSidePanel",
+      "semantic": "indices",
+      "maximum_difference": 1
+    },
+    {
+      "mesh": "StockCheek",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 5.960464477539063e-08
+    },
+    {
+      "mesh": "TopRail",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "TriggerVisual",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "MagazineBase",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.7881393432617188e-07
+    },
+    {
+      "mesh": "MagazineCollar",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "MagazineRib_-0.019_0",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "MagazineRib_-0.019_1",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "MagazineRib_-0.019_2",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    },
+    {
+      "mesh": "MagazineRib_0.019_0",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 5.960464477539063e-08
+    },
+    {
+      "mesh": "MagazineRib_0.019_1",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 5.960464477539063e-08
+    },
+    {
+      "mesh": "MagazineRib_0.019_2",
+      "semantic": "TEXCOORD_0",
+      "maximum_difference": 1.1920928955078125e-07
+    }
+  ],
+  "geometry_indices_normals_equal": true,
+  "nodes_materials_scenes_equal": true,
+  "limits": "Blender-generated unused UVs, equivalent duplicate-vertex index choices and accessor allocation order differ. Oriented triangle position/normal semantics are compared independently. No textures use these UVs in this study. Runtime/blend byte-for-byte determinism is NOT claimed."
+}
