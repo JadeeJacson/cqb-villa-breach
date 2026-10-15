@@ -61,3 +61,8 @@ Blender 4.5.4 LTS and Godot 4.7.2 were authoring/validation tools, not bundled
 third-party binaries in this addition. Editable source reproduction and the
 incomplete binary Git LFS version-chain status are documented in the weapon
 source README.
+
+
+## 2026-10-15：AR / AK 外观候选照片参考（PR #7）
+
+realism_v1 网格与平铺表面纹理由本项目生成，没有导入第三方枪械模型/商业贴图或商标。参考照片不随资产再分发，也未投影成纹理。来源：Wikimedia Commons Carbine_M4_1.jpg（U.S. Army / tri.army.mil，页面标美国公有领域）；AKM_(rifle).jpg（Themothman1138，GFDL1.2+ / CC BY-SA3.0）；Rifle_AK_MON.jpg（Polish Ministry of National Defence / www.wp.mil.pl，页面 Attribution 许可）。精确链接和许可在 art_sources/weapons/realism_v1/REFERENCES.md。改名或不完全相同不自动消除其他权利，发行前审查另行进行。旧素材声明完全保留。

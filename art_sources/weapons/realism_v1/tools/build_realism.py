@@ -35,9 +35,9 @@ def material(name,c,metal,rough,texture=None):
     v=min(.98,max(.05,rough+rng.uniform(-.045,.045)));q.extend([v,v,v,1])
   rm.colorspace_settings.name='Non-Color';rm.pixels.foreach_set(q);rm.pack();t=m.node_tree.nodes.new('ShaderNodeTexImage');t.image=rm;m.node_tree.links.new(t.outputs['Color'],p.inputs['Roughness'])
  mats[name]=m;return m
-material('Graphite',(0.055,.064,.072),.78,.34,'metal')
-material('Steel',(0.09,.10,.11),.90,.30,'metal')
-material('Edge',(0.12,.13,.14),.78,.39)
+material('Graphite',(0.12,.13,.14),.42,.43,'metal')
+material('Steel',(0.14,.15,.16),.75,.38,'metal')
+material('Edge',(0.10,.11,.12),.55,.45)
 material('BlackPolymer',(.032,.034,.031),0,.7,'polymer')
 material('SandPolymer',(.22,.16,.095),0,.69,'polymer')
 material('Rubber',(.014,.016,.017),0,.9)
@@ -180,11 +180,12 @@ def ar():
  for y in (-.071,-.076):tube('BufferCollar',y,.004,.018,.013,.066)
  # Broad sculpted stock with cheek, open brace and adjustment lever.
  stock=profile('AdjustableStock',[(-.277,.008),(-.278,.102),(-.252,.108),(-.134,.087),(-.121,.068),(-.165,.054),(-.218,.041),(-.250,.006)],.051,'SandPolymer',.004)
- cut(stock,(0,-.214,.038),(.080,.057,.023))
+ cut(stock,(0,-.234,.055),(.080,.040,.018))
  loft('StockCheek',[(-.267,.026,.094,.010),(-.24,.030,.096,.013),(-.17,.026,.084,.013),(-.145,.021,.080,.008)],'SandPolymer',16,4,.001)
  loft('Buttpad',[(-.285,.028,.053,.051),(-.277,.029,.053,.051)],'Rubber',16,4,.0015)
  for z in (.018,.031,.044,.057,.070,.083):box('ButtpadTread',(0,-.287,z),(.049,.002,.002),'Rubber',.0004)
  profile('StockLatch',[(-.230,.012),(-.165,.034),(-.158,.041),(-.216,.028)],.017,'BlackPolymer',.0015)
+ box('StockLatchMount',(0,-.205,.038),(.014,.025,.020),'BlackPolymer',.001)
  # Contoured rear-swept grip with inset textured side panels, not a trapezoid slab.
  grip_loft('PistolGrip',[(-.095,.014,-.039,.016),(-.089,.018,-.037,.021),(-.068,.019,-.030,.022),(-.038,.018,-.019,.023),(-.012,.016,-.008,.023),(.014,.015,-.003,.019)],'SandPolymer')
  for x in (-.018,.018):
@@ -193,8 +194,9 @@ def ar():
   for v in panel.data.vertices:v.co.x+=x
  for j in range(5):line('GripFrontTexture',[(x,-.013+j*.0004,-.020-j*.008) for x in (-.013,0,.013)],.0011,'SandPolymer')
  active='foreend'
- hand=loft('OctagonalFreefloat',[(.155,.028,.064,.031),(.170,.030,.064,.031),(.366,.027,.064,.029),(.375,.026,.064,.028)],n=8,shape=2.5,bev=.001)
- # Repeated through slots with rounded cutters along both side faces.
+ hand=loft('OctagonalFreefloat',[(.155,.028,.064,.031),(.170,.030,.064,.031),(.366,.030,.064,.031),(.375,.026,.064,.028)],n=8,shape=2.5,bev=.001)
+ cut(hand,(0,.265,.064),(.038,.250,.040),'Hollow exterior foreend')
+ # Repeated through slots along both side faces.
  for y in [ .191+j*.033 for j in range(5) ]:
   cut(hand,(0,y,.057),(.10,.022,.010))
  for y in [.203+j*.040 for j in range(4)]:cut(hand,(0,y,.081),(.10,.020,.006))
@@ -258,8 +260,7 @@ def ak():
  loft('StockButtplate',[(-.333,.027,.016,.049),(-.327,.027,.016,.049)],'Steel',20,3,.0008)
  for x in (-.027,.027):screw('StockScrew',x,-.296,.014,.0035)
  grip_loft('BakeliteGrip',[(-.100,.013,-.042,.014),(-.095,.017,-.040,.020),(-.065,.018,-.030,.021),(-.030,.017,-.017,.022),(.011,.014,-.004,.018)],'Bakelite')
- for x in (-.017,.017):
-  for j in range(5):line('GripCheckering',[(x,-.052+j*.005,-.069+j*.008),(x,-.043+j*.005,-.065+j*.008)],.00065,'Bakelite',6)
+ # Grip microtexture stays in the surface maps, no floating decorative wires.
  active='foreend'
  # Distinct lower palm swell and upper gas-tube cover.
  loft('WoodLowerHandguard',[(.170,.020,.041,.020),(.181,.026,.039,.024),(.214,.028,.038,.023),(.276,.025,.041,.022),(.290,.022,.044,.019)],'Walnut',20,3,.001)
@@ -276,6 +277,7 @@ def ak():
  for x in (-.011,.011):box('FrontSightEar',(x,.447,.112),(.004,.014,.024),'Steel',.0008)
  cylinder('FrontSightPost',(0,.447,.111),.0016,.019,'Steel','Z',12,.0002)
  active='optic'
+ box('RearSightSupport',(0,.157,.090),(.024,.037,.028),'Steel',.001)
  box('RearSightBlock',(0,.157,.094),(.026,.037,.014),'Steel',.001)
  box('RearSightLeaf',(0,.154,.105),(.018,.056,.004),'Steel',.0005)
  for x in (-.006,.006):box('RearNotch',(x,.132,.110),(.006,.005,.008),'Steel',.0005)
@@ -291,8 +293,28 @@ for o in objects:
  bm=bmesh.new();bm.from_mesh(o.data)
  bmesh.ops.triangulate(bm,faces=list(bm.faces),quad_method='BEAUTY',ngon_method='EAR_CLIP')
  bmesh.ops.dissolve_degenerate(bm,dist=1e-7,edges=list(bm.edges))
+ bmesh.ops.triangulate(bm,faces=list(bm.faces),quad_method='BEAUTY',ngon_method='EAR_CLIP')
+ # Dissolve redundant collinear cut vertices before the final authoritative triangles.
+ for attempt in range(6):
+  bad=[f for f in bm.faces if f.calc_area()<1e-12]
+  if not bad:break
+  for f in bad:
+   if not f.is_valid:continue
+   vertices=list(f.verts)
+   if len(vertices)!=3:continue
+   mids=[v for v in vertices if (vertices[(vertices.index(v)+1)%3].co-v.co).dot(vertices[(vertices.index(v)+2)%3].co-v.co)<0]
+   if mids:bmesh.ops.dissolve_verts(bm,verts=[mids[0]],use_face_split=False,use_boundary_tear=False)
+  bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-7)
+  bmesh.ops.triangulate(bm,faces=list(bm.faces),quad_method='BEAUTY',ngon_method='EAR_CLIP')
+ if any(f.calc_area()<1e-12 for f in bm.faces):raise RuntimeError('Unresolved degenerate source triangles '+o.name)
  bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(o.data);bm.free()
 
+if FAMILY=='ar':
+ hand=bpy.data.objects['OctagonalFreefloat'];normals=[(0,0,0)]*len(hand.data.loops)
+ for face in hand.data.polygons:
+  face.use_smooth=False
+  for li in face.loop_indices:normals[li]=tuple(face.normal)
+ hand.data.normals_split_custom_set(normals)
 active='receiver'
 anchors={'WPN_Grip_R':((.022,-.018,-.005),body),'WPN_Support_L':(info['support'],body),'WPN_Magwell':((0,.108,.020),body),'WPN_MagazineSeated':(tuple(mag.location),body),'WPN_MagazineOut':((0,.108,-.280),body),'WPN_Muzzle':(info['muzzle'],body),'WPN_StockContact':(info['stock'],body),'WPN_SightRear':(info['sight_back'],body),'WPN_SightFront':(info['sight_front'],body),'WPN_MagazineGrip':((-.024,.025,-.040),mag)}
 for name,(p,parent) in anchors.items():e=empty(name,parent,p);e['interface_version']='realism-'+FAMILY+'-v1'
