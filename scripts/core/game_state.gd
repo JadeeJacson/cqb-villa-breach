@@ -168,6 +168,16 @@ const TACTICS_SQUAD := 2          # 这一档再加角色轮换与掩护开火
 ## 存档键换成 enemy_tactics_v2：老存档里那个 0 多半只是"保存设置时顺手写下的旧默认值"。
 var enemy_tactics := TACTICS_SQUAD
 
+## 纯表现设置；0关闭、1少量、2标准。关闭清除已有血迹，不影响伤害与评分。
+const BLOOD_NAMES := ["关闭", "少量", "标准"]
+var blood_level := 2
+
+func cycle_blood() -> void:
+    blood_level = (clampi(blood_level, 0, 2) + 1) % 3
+    Effects.set_blood_level(blood_level)
+    save_settings()
+
+
 
 func tactics_name() -> String:
     return TACTICS_NAMES[tactics_level(enemy_tactics)]
@@ -412,6 +422,7 @@ func _load_settings() -> void:
         volume_db = cfg.get_value("audio", "volume_db", volume_db)
         fov = cfg.get_value("video", "fov", fov)
         fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
+        blood_level = clampi(int(cfg.get_value("video", "blood_level", blood_level)), 0, 2)
         best_scores = cfg.get_value("progress", "best_scores", {})
         records = cfg.get_value("progress", "records", [])
         keybinds = cfg.get_value("input", "keybinds", {})
@@ -481,6 +492,7 @@ func save_settings() -> void:
     cfg.set_value("audio", "volume_db", volume_db)
     cfg.set_value("video", "fov", fov)
     cfg.set_value("video", "fullscreen", fullscreen)
+    cfg.set_value("video", "blood_level", clampi(blood_level, 0, 2))
     cfg.set_value("loadout", "suppressor", suppressor)
     cfg.set_value("loadout", "optic", optic)
     cfg.set_value("loadout", "guns", loadout_guns)

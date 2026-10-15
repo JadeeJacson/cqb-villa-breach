@@ -150,6 +150,8 @@ static func create(parent: Node, hinge_pos: Vector3, width: float, rot_y: float,
         body.add_child(plate)
         plate.position = Vector3(width - 0.12, 1.02, -0.045)
 
+    # 门饰面比碰撞面外凸11mm；表面贴花需要贴可见饰面，不改门碰撞厚度。
+    body.set_meta("blood_surface_offset", 0.012)
     body.set_meta("door", d)
     # 子弹穿透判定用：门板是 4cm 松木门板
     body.set_meta("pen_mat", d._door_mat_key)

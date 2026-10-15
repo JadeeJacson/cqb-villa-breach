@@ -22,6 +22,7 @@ var _model: Node3D
 var _muzzle: Node3D
 var _sight: Node3D                # 瞄具参考点：机瞄姿态由它反推
 var _port: Node3D                 # 抛壳口：弹壳从这里甩出去
+var _blood_shot_id := -1
 var _fire_cd := 0.0
 var _reload_timer := 0.0
 var _slide_sound_done := false
@@ -154,6 +155,7 @@ func try_fire(spread_deg: float) -> bool:
     var muzzle_world := _muzzle.global_position
     var any_hit := false
 
+    _blood_shot_id = Effects.next_blood_shot()
     for i in data.pellets:
         var dir := _cone_dir(base_dir, spread_deg)
         if _fire_bullet(from, dir, muzzle_world):
@@ -209,7 +211,9 @@ func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
             # 嫌犯与人质走同一套部位判定与同一个结算入口——差别只在"倒下之后任务砸不砸"，
             # 那是 Hostage 自己的事，不该在弹道里分两条路写
             part = _torso_behind_limb(hit, part, dir, person)
-            apply_hit_on_person(person, part, dmg * _part_mult(part), muzzle)
+            var context := {"position": hit.position, "direction": dir, "shot_id": _blood_shot_id,
+                "anchor": (hit.collider as Node).get_parent()}
+            apply_hit_on_person(person, part, dmg * _part_mult(part), muzzle, context)
             hit_any = true
             break
         Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
@@ -227,7 +231,7 @@ func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
 ## ② 回归可以直接对它调（拿真实 Enemy／Hostage），不必先把一发子弹打到那具身体上——
 ##    这个取舍是有代价的：真打中人质会当场把任务判失败（硬约束），
 ##    夹具不该为了验一条弹药规则去砸掉后面一整串断言。
-func apply_hit_on_person(person: Node, part: String, dmg: float, muzzle: Vector3) -> void:
+func apply_hit_on_person(person: Node, part: String, dmg: float, muzzle: Vector3, impact: Dictionary = {}) -> void:
     var is_head := part == Hitboxes.HEAD
     var foe := person as Enemy
     if foe != null:
@@ -235,7 +239,7 @@ func apply_hit_on_person(person: Node, part: String, dmg: float, muzzle: Vector3
             # 传过去的 `data.damage` 只决定"顿得多狠"，带不走命（Enemy.submit 不扣血）
             foe.submit(muzzle, _player, data.damage, part)
         else:
-            foe.take_damage(dmg, is_head, muzzle, _player, part)
+            foe.take_damage(dmg, is_head, muzzle, _player, part, impact)
         return
     var civ := person as Hostage
     if civ != null:

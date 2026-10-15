@@ -2,6 +2,10 @@ class_name Effects
 ## 视觉特效工具（全静态）：曳光、弹孔、火花、血渍、爆炸、枪口焰、抛壳。
 ## 所有节点挂到关卡根节点（LevelBuilder 注入），用 Tween/Timer 自动回收。
 
+const BloodSurface = preload("res://scripts/vfx/blood_surface.gd")
+static var _blood_system: Node3D = null
+static var _blood_shot_serial := 0
+
 const TRACER_LIFE := 0.055
 const FLASH_LIFE := 0.05
 
@@ -201,28 +205,47 @@ static func _sparks(pos: Vector3, normal: Vector3, color: Color, count: int) -> 
 #  血
 # ============================================================
 
-static func blood(pos: Vector3, dir: Vector3) -> void:
-    _sparks(pos, dir, Color(0.5, 0.05, 0.05), 5)
-    var root := _root()
-    if root == null:
+## 每次射击（非每颗霰弹丸）一个序号；不读取全局随机源。
+static func next_blood_shot() -> int:
+    _blood_shot_serial += 1
+    return _blood_shot_serial
+
+
+static func blood_system() -> Node3D:
+    var owner_root := root()
+    if owner_root == null:
+        return null
+    if not is_instance_valid(_blood_system) or _blood_system.get_parent() != owner_root:
+        if is_instance_valid(_blood_system):
+            _blood_system.clear()
+            _blood_system.queue_free()
+        _blood_system = BloodSurface.new()
+        _blood_system.name = "BloodEffects"
+        owner_root.add_child(_blood_system)
+    _blood_system.set_quality(GameState.blood_level)
+    return _blood_system
+
+
+static func set_blood_level(value: int) -> void:
+    if is_instance_valid(_blood_system):
+        _blood_system.set_quality(value)
+
+
+## 兼容旧工具入口；不再在每次中弹时造地面圆柱。
+static func blood(pos: Vector3, dir: Vector3, target_id: int = 0, shot_id: int = -1) -> void:
+    if GameState.blood_level == 0:
         return
-    # 地面血渍
-    var stain := MeshInstance3D.new()
-    var cyl := CylinderMesh.new()
-    cyl.top_radius = randf_range(0.18, 0.3)
-    cyl.bottom_radius = cyl.top_radius
-    cyl.height = 0.02
-    stain.mesh = cyl
-    stain.material_override = mat(Color(0.28, 0.02, 0.02), Color(0.1, 0, 0), 0.95)
-    root.add_child(stain)
-    # 找下方地面（往下打 3m 射线）
-    var query := PhysicsRayQueryParameters3D.create(pos + Vector3.UP * 0.1, pos + Vector3.DOWN * 3.0, 1)
-    var hit := (root as Node3D).get_world_3d().direct_space_state.intersect_ray(query)
-    if hit.is_empty():
-        stain.global_position = pos
-    else:
-        stain.global_position = hit.position + Vector3.UP * 0.011
-    _free_later(stain, 600.0)  # 尸体期间的血渍长期保留，回合结束随场景重载清除
+    var system := blood_system()
+    if system != null:
+        system.hit_person(pos, dir, target_id, shot_id)
+
+
+static func death_blood(origin: Vector3) -> void:
+    if GameState.blood_level == 0:
+        return
+    var system := blood_system()
+    if system != null:
+        system.death_pool(origin)
 
 
 # ============================================================
