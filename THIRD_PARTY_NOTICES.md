@@ -25,3 +25,23 @@ Furniture, architectural assets, plants and relief artwork in this slice are
 original project Blender authoring, not third-party furniture/character downloads.
 This file describes this addition; it is not a blanket audit of every future or
 historical asset in the repository.
+
+## MakeHuman / MPFB2 anatomy — isolated character V2 study
+
+Base human mesh, rig, weights and macro targets: MPFB2 v2.0.18, commit
+`d0a32e57a7f915cb2f2b95410e2117648c7bbb7e`:
+https://github.com/makehumancommunity/mpfb2/tree/d0a32e57a7f915cb2f2b95410e2117648c7bbb7e
+
+Upstream separates GPLv3 plugin code from CC0 1.0 asset data and permits scripted
+output. This repository distributes generated character assets and its own
+authoring scripts, not the plugin source code. The base human is not claimed as
+original anatomy. Clothing processing, gear, four basic textures and study
+animation clips are project authoring.
+
+Upstream statement and full asset license are retained at
+`art_sources/characters/v2/MPFB-LICENSE.md` and `LICENSE.ASSETS.md`.
+Plugin code license:
+https://github.com/makehumancommunity/mpfb2/blob/d0a32e57a7f915cb2f2b95410e2117648c7bbb7e/LICENSE.CODE.md
+
+Reproduction and editing: `art_sources/characters/v2/README.md`.
+This is an isolated editable study, not a production-character replacement.
