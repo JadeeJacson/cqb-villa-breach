@@ -1,0 +1,292 @@
+{
+  "interface_version": "carbine-v1.0",
+  "unit": "metre",
+  "blender_axes": {
+    "right": "+X",
+    "up": "+Z",
+    "forward": "+Y"
+  },
+  "runtime_axes": {
+    "right": "+X",
+    "up": "+Y",
+    "forward": "-Z"
+  },
+  "origin": "grip geometric centre",
+  "root_transform": "identity, scale 1",
+  "removal_vector": [
+    0,
+    -1,
+    0
+  ],
+  "removal_distance_m": 0.22,
+  "anchors": {
+    "WPN_Grip_R": {
+      "parent": "WPN_Body",
+      "position": [
+        0.023,
+        0.005,
+        0.004
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WPN_Support_L": {
+      "parent": "WPN_Body",
+      "position": [
+        -0.027,
+        0.022,
+        -0.232
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WPN_Magwell": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.015,
+        -0.101
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WPN_MagazineSeated": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        -0.062,
+        -0.101
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WPN_MagazineOut": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        -0.282,
+        -0.101
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WPN_Muzzle": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.057,
+        -0.534
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WPN_StockContact": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.062,
+        0.223
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WPN_SightRear": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.155,
+        0.075
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WPN_SightFront": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.155,
+        -0.085
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WPN_MagazineGrip": {
+      "parent": "WPN_Magazine",
+      "position": [
+        -0.024,
+        -0.02,
+        -0.01
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "magazine_installed": {
+    "position": [
+      0.0,
+      -0.062,
+      -0.101
+    ],
+    "rotation_quaternion_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "source_bounds_blender": {
+    "body": {
+      "min": [
+        -0.039000000804662704,
+        -0.22299998998641968,
+        -0.07999999821186066
+      ],
+      "max": [
+        0.039000000804662704,
+        0.5339999794960022,
+        0.1849999874830246
+      ],
+      "size": [
+        0.07800000160932541,
+        0.7569999694824219,
+        0.26499998569488525
+      ]
+    },
+    "magazine_seated": {
+      "min": [
+        -0.0215000007301569,
+        0.06949999928474426,
+        -0.14499999582767487
+      ],
+      "max": [
+        0.0215000007301569,
+        0.15346436202526093,
+        0.023000001907348633
+      ],
+      "size": [
+        0.0430000014603138,
+        0.08396436274051666,
+        0.1679999977350235
+      ]
+    }
+  },
+  "triangles": 11724,
+  "mesh_count": 48,
+  "materials": [
+    "AnodizedGraphite",
+    "PolymerSlate",
+    "RubberCharcoal",
+    "SatinSteel",
+    "SightFrame"
+  ],
+  "source": "original project external appearance; no external models/textures",
+  "legacy_aim_reference": {
+    "root_position": [
+      0.145,
+      1.479,
+      -0.415
+    ],
+    "root_rotation_quaternion_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "status": "placement reference only; not human hold acceptance"
+  }
+}
