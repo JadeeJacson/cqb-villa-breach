@@ -1,0 +1,82 @@
+[
+  {
+    "frame": "01-pool-start.png",
+    "width": 1280,
+    "height": 720,
+    "sha256": "eb90cfecd2749e6cfe7a8865614996c1fb41b9a9ff18522c887d07f61dc92582",
+    "review": "真实射击后0.65秒；小池大部分被尸体挡住。",
+    "thumbnail_sha256": "72adc8ab14abb92cad80b53369d687393137e2651d7d267a176b1c4ba4c63ad2"
+  },
+  {
+    "frame": "02-pool-grown.png",
+    "width": 1280,
+    "height": 720,
+    "sha256": "1692cc554b5cb75d3abcb9502c1427c95e53bddcc4a929ee7f99abffc326688c",
+    "review": "约8秒后；池中心在躯干下，远视角依然受遮挡。不声称显眼的电影效果。",
+    "thumbnail_sha256": "49d7900844835f1b9c274c7f3536e016e99ed4587ba71c67fc0ffe9f3d3b75c6"
+  },
+  {
+    "frame": "03-wall-close.png",
+    "width": 1280,
+    "height": 720,
+    "sha256": "6131b58f20134e70a56b965326e214eeeabffe8c45062c3efc9a43083fe431bd",
+    "review": "墙近景：暗红小溅射、透明底，无白矩形。",
+    "thumbnail_sha256": "ab654e1013e6af66222825aeeb43a967676598441df8688a50b5e18e6f73be63"
+  },
+  {
+    "frame": "04-door-front.png",
+    "width": 1280,
+    "height": 720,
+    "sha256": "4137679fac8662383792f1b1629a01614bba24d4c937b1854d382f0414efa518",
+    "review": "门正面：饰面不掩埋贴花。",
+    "thumbnail_sha256": "37cfbeebeb8bf1ae5fdbd6ca6e0cc13e0a26103ad450a675d8668b4516595a59"
+  },
+  {
+    "frame": "05-door-open.png",
+    "width": 1280,
+    "height": 720,
+    "sha256": "d2c1b7a51b72bf612a25f866906c41c0fb7ea4e9286d03c3d99f2615aa8009b5",
+    "review": "打开真实门后，血迹随门移动。",
+    "thumbnail_sha256": "edd6c761a54f5cf239c2888dea7c31ac2180cb5cccb2e82ce6e0ed200af1471b"
+  },
+  {
+    "frame": "06-door-back.png",
+    "width": 1280,
+    "height": 720,
+    "sha256": "8ede64b05c0dc5ba2e6c3f799df5f7c9b0ad529af665187f7e91a96ddae77943",
+    "review": "门背面无透印；与上轮该帧字节一致。",
+    "thumbnail_sha256": "e3191f390b56e5e9662e8af2ce487954b4e57337def25326813827675093f5bb"
+  },
+  {
+    "frame": "07-stair-edge.png",
+    "width": 1280,
+    "height": 720,
+    "sha256": "ff5d152f45ba04fdb9910c78547193da4ecb2b896d8626b2cb30b61a1fb8162f",
+    "review": "直接池接口仪器：顶层台阶留血，不跨下层/侧面。",
+    "thumbnail_sha256": "721ec927b704cc66628bd51f464806e62e94e887d971b4822c4e27d09f78b361"
+  },
+  {
+    "frame": "08-hit-spray.png",
+    "width": 1280,
+    "height": 720,
+    "sha256": "ced1437e015eddce0d091d619800792dd2dc5d367dd400f1a569cd2b16673681",
+    "review": "诊断：真实命中后特效冻结45ms；胸口仅微小血滴，不能据此声称实时喷雾或帧率。",
+    "thumbnail_sha256": "1d661752e13793358edcbb805961987cebbf652ef0a6227156c5e74708851bc0"
+  },
+  {
+    "frame": "09-pause-settings.png",
+    "width": 1280,
+    "height": 720,
+    "sha256": "8bcb2b54f3aa92bb4dfa994e9b8eaef5fa010e24da098e6767f05bf9b072990c",
+    "review": "实际暂停菜单，血迹标准按钮，无重叠。",
+    "thumbnail_sha256": "980f93c9b402af8dc2595ea0970b908e05caf6eb5f5431db14520fe8d2cb9deb"
+  },
+  {
+    "frame": "10-pool-position-diagnostic.png",
+    "width": 1280,
+    "height": 720,
+    "sha256": "f6774288ecdbc17900ad1d9e8f5fa7eb7fc6fdeb629bf8250661f32bd593b080",
+    "review": "诊断：临时隐藏左尸体，展示实际躯干下血泊；非正常游戏帧。",
+    "thumbnail_sha256": "4f548d92e13d5ff13d020b32ffe8d409f334bfb3b273085807f2c429c49a8741"
+  }
+]

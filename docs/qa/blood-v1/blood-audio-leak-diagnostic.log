@@ -1,0 +1,105 @@
+WorkerThreadPool: 2 threads, 1 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://scripts/core/event_bus.gd remapped: res://scripts/core/event_bus.gd
+Completed load for: 'res://scripts/core/event_bus.gd' remapped 'res://scripts/core/event_bus.gd' at thread -1
+Loading resource: res://scripts/core/sound_bus.gd remapped: res://scripts/core/sound_bus.gd
+Completed load for: 'res://scripts/core/sound_bus.gd' remapped 'res://scripts/core/sound_bus.gd' at thread -1
+Loading resource: res://scripts/core/audio_manager.gd remapped: res://scripts/core/audio_manager.gd
+Loading resource: res://assets/vfx/blood/blood_surface.gdshader remapped: res://assets/vfx/blood/blood_surface.gdshader
+Completed load for: 'res://assets/vfx/blood/blood_surface.gdshader' remapped 'res://assets/vfx/blood/blood_surface.gdshader' at thread -1
+Completed load for: 'res://scripts/core/audio_manager.gd' remapped 'res://scripts/core/audio_manager.gd' at thread -1
+Loading resource: res://scripts/core/achievements.gd remapped: res://scripts/core/achievements.gd
+Loading resource: res://fonts/NotoSansSC-Regular.ttf remapped: res://fonts/NotoSansSC-Regular.ttf
+Loading resource: res://.godot/imported/NotoSansSC-Regular.ttf-db41a8780687c9977c3f5812be0b3493.fontdata remapped: res://.godot/imported/NotoSansSC-Regular.ttf-db41a8780687c9977c3f5812be0b3493.fontdata
+Completed load for: 'res://fonts/NotoSansSC-Regular.ttf' remapped 'res://fonts/NotoSansSC-Regular.ttf' at thread -1
+Loading resource: res://fonts/NotoSansSC-Bold.ttf remapped: res://fonts/NotoSansSC-Bold.ttf
+Loading resource: res://.godot/imported/NotoSansSC-Bold.ttf-b1c78b0076181d792bec788dc6396b2b.fontdata remapped: res://.godot/imported/NotoSansSC-Bold.ttf-b1c78b0076181d792bec788dc6396b2b.fontdata
+Completed load for: 'res://fonts/NotoSansSC-Bold.ttf' remapped 'res://fonts/NotoSansSC-Bold.ttf' at thread -1
+Completed load for: 'res://scripts/core/achievements.gd' remapped 'res://scripts/core/achievements.gd' at thread -1
+Loaded system CA certificates
+Loading resource: res://tests/verify_blood.tscn remapped: res://tests/verify_blood.tscn
+Loading resource: res://tests/verify_blood.gd remapped: res://tests/verify_blood.gd
+Completed load for: 'res://tests/verify_blood.gd' remapped 'res://tests/verify_blood.gd' at thread -1
+Completed load for: 'res://tests/verify_blood.tscn' remapped 'res://tests/verify_blood.tscn' at thread -1
+OK reject nonfinite position
+OK reject zero direction
+OK reject nonfinite direction
+OK invalid input never queries physics
+OK reject invalid pool origin
+OK valid ballistic hit accepted
+OK spatter belongs to first actual wall
+OK wall mark at contact, not body origin
+OK blood casts no shadow
+OK blood cannot block world ray
+OK wall vertices stay on contacted face
+OK Godot clockwise front-face winding
+OK wall beyond 2m receives no blood
+OK open space receives no floating mark
+OK lower floor 3m down is not support
+OK no ground means no pool
+OK pool lands on current floor
+OK pool starts small
+OK pool reaches bounded final shape after 8s
+OK pool dries without emission
+OK settled marks stop per-frame updates
+OK small stair tread retains supported patch
+OK referenced pool vertices never overhang stair support
+OK unsupported triangles actually removed
+OK sloped floor accepts pool
+OK pool normal follows slope
+OK closed door blocks blood before other surfaces
+OK door mark retains local transform
+OK door blood follows real door rotation
+OK door-edge hit keeps visible supported portion
+OK door-edge blood cannot extend past panel or onto back
+OK first pellet produces effect
+OK same shot target coalesces pellets
+OK coalesced pellet creates no extra spray
+OK same shot different target still receives effect
+OK VFX never consumes global gameplay RNG
+OK spatter hard budget 96
+OK pool reserved budget 24
+OK spray hard budget 8
+OK low mode trims existing budgets
+OK off clears all managed effects
+OK off rejects new hit
+OK off rejects pool
+OK real player hitscan reaches actual enemy hitbox
+OK real player shot still damages
+OK real player shot forwards impact context
+OK less-lethal retains original no-hp rule
+OK less-lethal never emits ballistic blood
+OK invalid damage cannot emit blood
+OK actual buddy ray damages enemy
+OK actual buddy ray shares blood interface
+OK multi-pellet damage is not coalesced
+OK multi-pellet actual hitscan visual is coalesced
+OK disabled blood does not change damage
+OK disabled production path produces no visuals
+OK pause label reads current blood setting
+OK pause button switches to off
+OK blood setting persists in isolated config
+OK pause button switches to low
+OK pause button switches back to standard
+OK changing level root replaces manager
+OK freed scene leaves no dangling manager
+[BLOOD] checks=62 failed=0
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Leaked instance: AudioStreamWAV:9223372098980808242 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372285308569374 - Reference count: 1
+Hint: Leaked instances typically happen when nodes are removed from the scene tree (with `remove_child()`) but not freed (with `free()` or `queue_free()`).
+Orphan StringName: Master (static: 0, total: 2)
+StringName: 1 unclaimed string names at exit.

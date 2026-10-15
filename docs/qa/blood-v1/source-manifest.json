@@ -1,0 +1,297 @@
+[
+  {
+    "path": "README.md",
+    "sha256": "c988077d70db6003353a515062a70c0cd4e89acdfee81de13ad067d4f3a458cf",
+    "git_blob": "e90a10e1f89113b93d030daef6b859a4f2c29bb9"
+  },
+  {
+    "path": "assets/vfx/blood/README.md",
+    "sha256": "fb476c790d1df02cf2b504f7c08da1f4d7a722b1ba7d79e27b3219c2e4656b6e",
+    "git_blob": "49232857cedb6d0a3a40b4f1f6301b5c0d5ffb90"
+  },
+  {
+    "path": "assets/vfx/blood/blood_surface.gdshader",
+    "sha256": "7fca0d80e94eb98ab06f9c41bdf2e82b311af0ef1a2492fb191cb965cd5af373",
+    "git_blob": "964a041ab6b7aff1e852fcf08534d341d84c9016"
+  },
+  {
+    "path": "assets/vfx/blood/blood_surface.gdshader.uid",
+    "sha256": "7944e75171e012ab3bd1a34f9b8980ae7aa78b9396f318ab189e8c3450b00041",
+    "git_blob": "52a405e6602d9f872686bf6bb029b8d62bff789b"
+  },
+  {
+    "path": "assets/vfx/blood/blood_textures.gd",
+    "sha256": "2883d0b82a31afb1c9c17f76319a0fb02fdcb761643c8755f2357a6caf56dc75",
+    "git_blob": "c0209e84273b7d0cb0672c401dd0f9b89311bd54"
+  },
+  {
+    "path": "assets/vfx/blood/blood_textures.gd.uid",
+    "sha256": "5e7429f1131df2e4448b7f6bd4d3e1f4179bc6ae608339b23ae4d8ddc25cf744",
+    "git_blob": "dc60bf77d73a09b6620e92d4b0f5cbee9a6a41ff"
+  },
+  {
+    "path": "docs/BLOOD-V1-2026-10-15.md",
+    "sha256": "fca4f8d5fe66dcb150c5db42d12e2b8324384b290631567d201c092764d3c721",
+    "git_blob": "e62d4fb319997d7694f3cc860d77edcec5b10929"
+  },
+  {
+    "path": "docs/REFACTOR-2026-10.md",
+    "sha256": "34e81988a143f15f8400bb4044c4ddcb249e149946488941ba9db541f73e6198",
+    "git_blob": "fb67acc85b462a8cdf7de05017ca5a2d7fe4e0f1"
+  },
+  {
+    "path": "docs/qa/blood-v1/GATES.md",
+    "sha256": "7505da57bfd2d8f9f1f3fc44fdbe3297cc0189002ae6569db30862718ea87506",
+    "git_blob": "117f40ef1dce53b9319be19d560870267ec09fed"
+  },
+  {
+    "path": "docs/qa/blood-v1/README.md",
+    "sha256": "9fdc6a05fc74e7b0346fd3b6a8304d85d147bc3c1efe52dbeee29d123a29516a",
+    "git_blob": "69a67bbb38b886c8cedcb9169618dc85e2073ef9"
+  },
+  {
+    "path": "docs/qa/blood-v1/baseline-old-blood.log",
+    "sha256": "9d56d7e6edadaad36893ef976b334a48a3dd8e767df4eee8e45e9a45ffbe421a",
+    "git_blob": "59bbba5323b2a4074473e19d6a534111b94037d2"
+  },
+  {
+    "path": "docs/qa/blood-v1/baseline-verify-isolated.json",
+    "sha256": "24bd69db3980dc23f07ac3ce45d6f495e53c284ace4baa77c31e42cd385ce8f6",
+    "git_blob": "1f6c03b0e9b3ae62184bfdb92fc9f390efe534ab"
+  },
+  {
+    "path": "docs/qa/blood-v1/blood-audio-leak-diagnostic.log",
+    "sha256": "aa281b38da68b9f589d15618ee8397e4c1b53046d3cc9354c477df9726a06238",
+    "git_blob": "888ab9125e6a1ae78b9682df440dc4a92f40f405"
+  },
+  {
+    "path": "docs/qa/blood-v1/candidate-verify-isolated.json",
+    "sha256": "a36b2e0c53b870787485cc0317b3d41d0a2d8c6d7415347178da3e4dd85cf890",
+    "git_blob": "996bf2c2835095c4112b6a2804be9ebf5cfcce26"
+  },
+  {
+    "path": "docs/qa/blood-v1/earlier-full-run.json",
+    "sha256": "21c604dd9d8150933fe6ffc12166f894e20f0c7a0f5f79288035a039c23e8561",
+    "git_blob": "f335724841b82219783e82f7a6f13ca34993ceeb"
+  },
+  {
+    "path": "docs/qa/blood-v1/failure-display.log",
+    "sha256": "2dfbef621dc89cb8a455b857186e24630cce4e8df1d6d91cc979f43b8066c3ab",
+    "git_blob": "cd648a5c484945b8cb5631bb5631c1a2505fce11"
+  },
+  {
+    "path": "docs/qa/blood-v1/failure-freed-cast.log",
+    "sha256": "3fcd1482bc2c6492c0aafcdd6df6a641272bddf07b99e1fd00add40cb28fd9ba",
+    "git_blob": "068c7c16a5fbd475223ec58aab43843ed8afd271"
+  },
+  {
+    "path": "docs/qa/blood-v1/failure-invisible-stamps.log",
+    "sha256": "94f81e8c4084ec7b2215f33047b1137d74e94e2b069916953c4d17c40603faa4",
+    "git_blob": "07a1873547a1a5d886a54a5169e6ee899f5d2e54"
+  },
+  {
+    "path": "docs/qa/blood-v1/failure-navigation-verify.log",
+    "sha256": "fb05edc79e3d7031d2bb746224e7f5c4a903d0950e87d1a1440f82a33868570a",
+    "git_blob": "252824b7915a577ffbd3154f8e766ced5f0d4520"
+  },
+  {
+    "path": "docs/qa/blood-v1/failure-parse.log",
+    "sha256": "59466ae04cbb8c32b0c9d44378674f802c24c1c44d8492ce1aee637b3e223a8b",
+    "git_blob": "2ddd69aeba98473b5a079f8afb6d6d13455ba0bc"
+  },
+  {
+    "path": "docs/qa/blood-v1/failure-rng.log",
+    "sha256": "b1050206c1ac86040be1f8d86ca8886edc6a793eb8c7726c92b0cd733fa86926",
+    "git_blob": "4aa0929c0ea9e921578937ef81c095b1bd6ebfb3"
+  },
+  {
+    "path": "docs/qa/blood-v1/frames.json",
+    "sha256": "7ae74de39bd8f0dd08ab87a66764729fbfa2647fbc5bcef65c70992b3e329890",
+    "git_blob": "60a170e9779c672b6e2ce85343d5e3c508f0100e"
+  },
+  {
+    "path": "docs/qa/blood-v1/release-blood.log",
+    "sha256": "6b3af7d4c9661216e3e5c1fc1e11ed13e1510a03f5b8e827c9bc922f81e76c4d",
+    "git_blob": "fbe63832a88c37e4b6018d2beec94378ced2075e"
+  },
+  {
+    "path": "docs/qa/blood-v1/release-blood_baseline.log",
+    "sha256": "8df19469bb86ba80f6c56c8ade9f4217fb90139ae80028660a3b98f0c6c8152a",
+    "git_blob": "b23657af0b7bf1b43acd09e98b437a961fca9a46"
+  },
+  {
+    "path": "docs/qa/blood-v1/release-buddy.log",
+    "sha256": "3459b83880dcf68bb4a0224313eebf1de737ad409d7d8b32d3fa42574a1d8c37",
+    "git_blob": "db1c0a28324573f1e0545e3f4a8d7b8ebb6e7d1e"
+  },
+  {
+    "path": "docs/qa/blood-v1/release-compile.log",
+    "sha256": "c4973f4dd2136dae7f426fe849caf3b835b487bd228178da4952888ee30d1f9f",
+    "git_blob": "f29ba93d9de227067fe256706ac19e2c63271d54"
+  },
+  {
+    "path": "docs/qa/blood-v1/release-foundation.log",
+    "sha256": "989f060653a6a02c310cf43ef43475d03e4e9dd2250c70eec4e4d068946bf087",
+    "git_blob": "0e8e20e98d394b9916e9587537c62ef7b80f23c9"
+  },
+  {
+    "path": "docs/qa/blood-v1/release-import.log",
+    "sha256": "0ce7f15b789bf9a60441a1db5ad2cb13bb3f8016f3f19b53127f066a6d9b1159",
+    "git_blob": "741cd3356b5f94e677b59ce659629a90f4fc8c23"
+  },
+  {
+    "path": "docs/qa/blood-v1/release-ops.log",
+    "sha256": "e59f92d1f01f0595300adfa6dc1963c85dd4a4076db46612008531e7fa2ae8d3",
+    "git_blob": "a278c687e12e62255af1e87a6e67c2e68267bf25"
+  },
+  {
+    "path": "docs/qa/blood-v1/release-render_layers.log",
+    "sha256": "abf2d36930ca2c13e6532a69aa8fbf493584bcbd2d9de136ffd91b275e157117",
+    "git_blob": "b45c94df3552735429407364d7305adb4013c1fc"
+  },
+  {
+    "path": "docs/qa/blood-v1/release-summary.json",
+    "sha256": "a337bfbccefb30ca563a396058701f2353bcfae44a1ba98b57edbf38791b2e8a",
+    "git_blob": "290379a4cdb75e004f9ec8de4c87e871ff356cda"
+  },
+  {
+    "path": "docs/qa/blood-v1/release-ui.log",
+    "sha256": "36470324434ca79ddb9d06271e31bfdf19ec08f3b9afdde849c61135b0a4e5ef",
+    "git_blob": "d9249924885d74b44c7956fa0a7efe444f21ba8a"
+  },
+  {
+    "path": "docs/qa/blood-v1/release-verify.log",
+    "sha256": "b21dfb3ae357015ecb75c818f96122db6e1096ff47eb93825ed620f2fda49df5",
+    "git_blob": "cde923f75463f8f6de1a58ae2b494e9300aa159b"
+  },
+  {
+    "path": "docs/qa/blood-v1/render-release.log",
+    "sha256": "29374cc1c6e7399af7e93eafb6b8ca5f76e04ea5a0e82f0543cec1087dacbc6b",
+    "git_blob": "ab0fbab03e2e917e7d40e12d6dd50709546b56d4"
+  },
+  {
+    "path": "docs/qa/blood-v1/rng-diagnosis.log",
+    "sha256": "0ed8a4fb6287be10ebf8dc9ad9a3d28f645ed4c081f8bfca1ca476cfed6f8eef",
+    "git_blob": "20e3aed8be28024af2f3f71f6851c6c300fe0ef0"
+  },
+  {
+    "path": "docs/qa/blood-v1/visual-evidence.html",
+    "sha256": "fcf60ca539034c0acd86b5ecb9a831fc739b54581959b54933bc912b57fbef41",
+    "git_blob": "96da1fc9bd0ab379d718f1e048c0c0e42fb5de35"
+  },
+  {
+    "path": "scenes/labs/blood_lab.tscn",
+    "sha256": "1e62e8644278655e954b6da4893a95876c779e46750af6360e5961105e02aff8",
+    "git_blob": "399893ff13039354337db2f8eda2054d51ba558d"
+  },
+  {
+    "path": "scripts/ai/buddy.gd",
+    "sha256": "5d88847989a576911c9733d01051f61b861b5b4e3c390a693174985c7c298621",
+    "git_blob": "3428f97161842bded1bf13a43240d43157d4d1bc"
+  },
+  {
+    "path": "scripts/ai/enemy.gd",
+    "sha256": "96539d5f3f3568fdd6d723121df55e7f63ce11146ad4e832008feef22936946f",
+    "git_blob": "d7d3d1ab5002cb754365db5f57411004135cf75f"
+  },
+  {
+    "path": "scripts/core/game_state.gd",
+    "sha256": "8813d54e904060eb3bba7c933f9918b5ef77bbc6ca9bd3b35e630416856e34f9",
+    "git_blob": "95ca6024a0ad85061219c82eea6cdee117d65170"
+  },
+  {
+    "path": "scripts/dev/blood_lab.gd",
+    "sha256": "6320acd1b93075d634f17cfd8ea5effa0904028c32c384f3bdacbb7023160254",
+    "git_blob": "d5eaa640ef3129ffaffa88ab60847acd6a5bf59c"
+  },
+  {
+    "path": "scripts/dev/blood_lab.gd.uid",
+    "sha256": "246cd50308f17e5f1d4d8eb5f6738969888c85e52d55f2834ab92606dd2e918f",
+    "git_blob": "b32703837ae9685da3891240b95cfdc96fdb2c32"
+  },
+  {
+    "path": "scripts/ui/pause_menu.gd",
+    "sha256": "9680e720ed3e1d55adf1501949d94f90f2b4abe7e951088e24341bcd0415a5e7",
+    "git_blob": "03cb5aa02b68a0dd31545e602e9bb1bad5d5c4d0"
+  },
+  {
+    "path": "scripts/vfx/blood_surface.gd",
+    "sha256": "08e5a47e916455c847122175263d278e8063b92b9a34de08174ef6e23f531460",
+    "git_blob": "4dedf4826ceae5dcaa48e6164fb8053c3b6fbc93"
+  },
+  {
+    "path": "scripts/vfx/blood_surface.gd.uid",
+    "sha256": "4630426f432a00f5c25ddb0f8f91700d62fa5517237b7c76543a95205efdb769",
+    "git_blob": "879ebe6072be7f50cce78928463582491e22970e"
+  },
+  {
+    "path": "scripts/weapons/weapon.gd",
+    "sha256": "886b7494a35191a01ddab0a77f6a18ff0e25efd2efee5f913fd70d0555309ce6",
+    "git_blob": "746df6f585a2e8bd5d1d9d04247549fd4dedf599"
+  },
+  {
+    "path": "scripts/world/door.gd",
+    "sha256": "e200526f575b5ffac568b1d212df0526fb8ba4e6a7ad74b9fce987c9ec683343",
+    "git_blob": "d9045fdd9a64d599a09e23b9db0de2b9788ec3a4"
+  },
+  {
+    "path": "scripts/world/effects.gd",
+    "sha256": "e9ab75fa219fdcbaf6fd85fd7112d2bbdc354cb01e23515bb12937a463b3ac06",
+    "git_blob": "905c03d8b41b7ca7ebcc743bdafb5a8e8a5a955c"
+  },
+  {
+    "path": "tests/blood_rng_diagnosis.gd",
+    "sha256": "541bab46431021338479d507642bf0248d8b5829f76ed5b5a19ae117c15f205c",
+    "git_blob": "e837f8227a30f7efd3ce3123d46807b8f5d16210"
+  },
+  {
+    "path": "tests/blood_rng_diagnosis.gd.uid",
+    "sha256": "7ccdebbf66f470d4488c9cca46cd62a32482fd1d5c82063208b576a60c847d7c",
+    "git_blob": "3bdfb00ca16986fdd3024d2e2e20f0a7ad1992f9"
+  },
+  {
+    "path": "tests/compile_probe.gd",
+    "sha256": "2f412570ecc840bd5b0550d6c571e39281db78958cedcad4be33ce9ffd50d788",
+    "git_blob": "78e50947343804797972b2232efdbbe8e0309251"
+  },
+  {
+    "path": "tests/run_regression.py",
+    "sha256": "a7613a2fd39a837418cdbc7fb8d1f9bcaec89ab942ee175bf6401ae4b52ceff4",
+    "git_blob": "82cece63aebe8db7641328dfb511b374b36d48e4"
+  },
+  {
+    "path": "tests/verify_blood.gd",
+    "sha256": "189fd2eb9ce347542d936f7816ee3844651cb89b92c1d4e473c49b80a6fb9d5a",
+    "git_blob": "782ce45344d0efeec482c8ad6c60afa93a5cc145"
+  },
+  {
+    "path": "tests/verify_blood.gd.uid",
+    "sha256": "1d85839a159c70038fd5735880f21939599917f01070d9bab28538ec34ae57ed",
+    "git_blob": "3e9116e2cb8fce1a178c7a2b3afb04f1df459359"
+  },
+  {
+    "path": "tests/verify_blood.tscn",
+    "sha256": "fd5dbde36506761c760bbab3bb5cf7eb1b7a3cd198609ee0ec6a0cb35d0f1a96",
+    "git_blob": "d804693dc4cae466ee811ee10ee9d0cea5aec0c6"
+  },
+  {
+    "path": "tests/verify_blood_baseline.gd",
+    "sha256": "8d3863c80fdcac2c53e11197fc10c53c91685c59235d52e71f2114174026bb9c",
+    "git_blob": "69329072602f95606061b74286fb888735239f02"
+  },
+  {
+    "path": "tests/verify_blood_baseline.gd.uid",
+    "sha256": "713064221bc9e2bd5dc8e0ff5eada35db751436e6965215dc02092da990a9982",
+    "git_blob": "d7984eab6225b0ec6ca153e6ad0470f053d58c67"
+  },
+  {
+    "path": "tests/verify_blood_baseline.tscn",
+    "sha256": "508e4c9f038c3c4f5d71c847c7173c1a19607a02eb2d94fff21540827a462ca8",
+    "git_blob": "f16506c7cc3d5293acaa42989cd41915ea5c9a19"
+  },
+  {
+    "path": "tools/blood_textures.py",
+    "sha256": "b268312b94b1e8a8f5c95ecdf2625d3ca61957dbc8c3dbd53d0553d64e6dba40",
+    "git_blob": "7af7552e729dd21b045722172461d9a6432a53a9"
+  }
+]
