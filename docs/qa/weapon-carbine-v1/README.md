@@ -74,3 +74,7 @@ view 为 side/top/grip/well/hero/sight，--out 是拆匣。必须看到 CARBINE_
 源只生成 source/carbine_v1.generated.blend，手工精修另存新名。原 art_sources/.gdignore 保留。二进制 .blend 完整 Git LFS 提交/拉取链 **未建立**；可重建脚本与标准自包含 UTF-8 glTF 入仓不是 .blend 已完整版本化。summary.json 的本地源大小/指纹只用于本轮溯源，不当二进制版本链。
 
 回退：主游戏不引用本片，正常 revert PR 的 merge 提交可回退独立新增项和追加记录；禁止 force-push。
+
+## 远端交付核对
+
+在远端 3774ef4b 检查完整88路径：83项以完整新增patch或精确追加hunk核对，GitHub截断patch的模型与四图以完整远端blob逐字/实际Git blob SHA再次核对。无未解决项，三份旧文档只追加；不含人物、生产枪、地图/任务、主工程、art_sources/.gdignore或二进制源改动。审计文件下一次仅追加记录，资产与接口不再改，详见 remote-delivery-audit.json。
