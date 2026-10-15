@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+STAND_CROUCH_FAIL load succeeded
+CHARACTER_V2_STAND_CROUCH_DONE checks=1 failures=1
+
+ERROR: CHARACTER_V2: Primary glTF has no skeleton/animation player
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail (res://scripts/characters/v2/character_v2.gd:137)
+       [1] _ready (res://scripts/characters/v2/character_v2.gd:32)
+       [2] _ready (res://tests/character_v2_stand_crouch_probe.gd:21)

@@ -14,7 +14,7 @@ for view in ['body','feet']:
  for segment in range(4):
   sheet=Image.new('RGB',(1920,1072),(25,30,32));draw=ImageDraw.Draw(sheet)
   for j,frame in enumerate(range(segment*120,segment*120+121,4)):
-   im=Image.open(frames[frame]);im=im.crop((445,150,835,760) if view=='body' else (410,330,940,735));im.thumbnail((238,238));x=(j%8)*240+(240-im.width)//2;y=(j//8)*268+24
+   im=Image.open(frames[frame]);im=im.crop((480,110,790,610) if view=='body' else (450,300,890,610));im.thumbnail((238,238));x=(j%8)*240+(240-im.width)//2;y=(j//8)*268+24
    sheet.paste(im,(x,y));draw.text(((j%8)*240+5,(j//8)*268+3),f'{view} t={frame/60:.3f}s frame={frame}',font=font,fill='white')
   sheet.save(root/'views'/f'motion-{view}-{segment}.png')
 print('MOTION_SHEETS_DONE 8 sheets;15Hz chronological inspection from uninterrupted60Hz recording')
