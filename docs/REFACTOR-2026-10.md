@@ -489,6 +489,19 @@ foundation/ops 各有一条退出 ObjectDB 警告（12 / 2 实例），未逐对
 细节、失败/警告、逐图记录及重建方式见 `docs/qa/character-v2-animation-authoring/README.md`（从制作目录回到仓库根路径）。
 
 
+## 2026-10-15：并行武器外观支线，卡宾 v1（PR #5）
+
+从最新远端 main b4889297 出发，独立 feat/weapon-model-carbine-interface；第一检查点 b0c867e2 先发布十个固定动画锚点和独立枪体/弹匣，最终模型与工具 ca808479。服从现有 ar15/rifle 主武器方向，只做一把无商标 AR-pattern 外观，不引入外部模型或真实内部制造数据。
+
+Blender4.5.4 LTS 外观源/标准自包含 glTF，57网格/13,598三角形/5基础PBR；开放弹匣井、完全装入变换和-Y拔出0.22m。已有十锚点、单位/原点/尺寸包络始终不动，护圈/托接缝与薄板退化面按反证修正。
+
+当前与空源目录重建各自源重开343/0、干净Godot4.7.2资产286/0和真实按键预览25/0，门禁自检8/0。七张实际软件渲染图逐张查看；失败、警告、等价索引/未使用UV的非逐字重建差异保留。不是完整人物持枪/换弹/ADS通过，也不是 Windows/RTX4060 或平台CI成绩（Checks403）。
+
+新增 start-carbine-model-lab.bat / scenes/labs/carbine_model_lab.tscn，不替换训练枪或生产枪；射击/弹药/伤害/背包/交互、人物骨架、Enemy/Buddy/Hitboxes、地图/任务/主入口均不改。人物动画PR #4和并行服务翼PR #3/既有起居翼/地图优先计划继续保留，本条只追加，不改写历史。
+
+拉机柄/枪机、正式纹理/UV/LOD/配件、生产整合和人物联合验收仍未完成；完整 .blend Git LFS 链未建立，生成器只写 *.generated.blend，手工源另存。接口：docs/WEAPON-CARBINE-V1-INTERFACE.md；源：art_sources/weapons/carbine_v1/README.md；实证：docs/qa/weapon-carbine-v1/README.md。验收后只正常 merge，禁止强推或推本地合成历史。
+
+
 ## 2026-10-15：站定脚接触小片（PR #6）
 
 在远端 main b4889297e2d3ecf9ac008feb6901c4999ddc9f1f 上新增独立 standing_weight_shift：4秒、97个控件/变形骨关键姿态，骨盆左右各25mm、轻屈膝下沉45mm，双脚支撑保持；原 v2、v2_authoring_probes 资产与入口不改，生产 Enemy/Buddy/Hitboxes、地图、枪械、规则不改。164骨顺序/层级/rest/inverse-bind 与原交付精确一致。原生制作源308个驱动与四链IK保留；只另存 foot_contact.authoring.generated.blend 和 foot_contact.generated.blend，不声称完整LFS二进制源链。

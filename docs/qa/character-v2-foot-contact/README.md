@@ -80,3 +80,8 @@ python art_sources/characters/v2/tools/build_foot_contact_review_sheets.py --evi
 脚本只录制/生成联系表，不自动将manual reviewed置true。实际观看者必须逐张记录观察，关联源PNG/包装SVG/录像及运行日志指纹。截图不是最终美术/硬件认证。
 
 终端日志入仓仅规范化CR/换行与行尾空白，诊断文字/失败不删；原始本地日志字节指纹和入仓指纹见 reports/log-normalization.json。视频编码日志不是引擎门禁成绩。
+
+
+## 发布前并行协调
+
+初始基准b4889297不改写。发布前远端main已到1304eb8（PR #5普通merge）；只读取并完整保留其计划/重构追加记录，再追加本人物记录。枪械模型/接口/证据不改，本片不接入它做换弹。远端逐blob/子树指纹结果见remote-delivery-audit.json；本片测试仍为独立人物夹具，不冒称合并后的主游戏全量回归。
