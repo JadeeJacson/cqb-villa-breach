@@ -27,3 +27,9 @@
 Blender 4.5.4 LTS 已安装，已重建起居翼并重新制作厨房/设备间/车库及三入口源布局。独立源重开、静态规划/反例、glTF 结构/指纹校验以及四个源机位逐图检查已执行，最终值和失败记录见 `docs/qa/villa-service-recovery/README.md` 与 JSON 清单。生成器、规格、glTF 与 QA 均分阶段推送本草稿 PR；原生 `.blend` 和 PNG/缓存备份以本轮附件留存，不只留在沙箱。
 
 完整命令行 git clone 仍缺认证，本轮通过已授权 GitHub MCP 取回所需文本源，不称已经完整克隆仓库。Godot 环境与游戏接入未完成；生产主入口/人物/旧图未修改。动态门、真实 Player/Buddy、完整任务、上层廊道漏光与旧图回归仍待实测。本 PR 保持草稿，不合入 main。
+
+## 服务翼运行时接入代码检查点（尚未运行验收）
+
+新增 `villa_service_builder.gd`、`villa_service_runtime.json` 与独立 `scenes/dev/villa_service_slice.tscn`。适配器复用已发布起居翼构建器：核对源指纹；移除 DiningNorth/EntrySouth 的旧可视网格、静态碰撞及遮挡盒；加入服务翼原生导入、VS_Counter 共享石材 PBR、静态导航来源、7 扇真实 Door、三个分离外平台与语义空间、灯光与入口重置。旧生产入口、旧起居翼预览、人物分支未改。
+
+本次先提交代码防丢。Godot 4.7.2 已安装；原版运行依赖正在通过 GitHub MCP 恢复（私仓签名 raw 下载失效，不伪称完整 clone）。代码检查点并不代表导入、实际 Player/Buddy、任务或视觉验收通过。独立启动：`godot --path . res://scenes/dev/villa_service_slice.tscn`；Esc 返回生产主场景，仅在完整仓库中可用。主菜单暂不添加入口，避免未验证路径冒充可交付。
