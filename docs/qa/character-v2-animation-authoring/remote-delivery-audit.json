@@ -1,0 +1,618 @@
+{
+  "head": "6777c471e8736c67e1179e5db918f21c4fc85cf4",
+  "files": [
+    {
+      "path": "art_sources/characters/v2/README.md",
+      "result": "all_remote_new_hunks_match",
+      "local_sha256": "dfb4e6dc5f2ed945687509edda8f87578979fd21779f8479c094cde3c088b089"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/accept_animation_authoring.py",
+      "result": "exact_patch_match",
+      "local_sha256": "c49879811efd440d7d31a36ab0d3d8a5b574154fa10fc6f545d4d389a854f817"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/add_animation_authoring.py",
+      "result": "exact_patch_match",
+      "local_sha256": "06030e5bbf0024ffed2f6dbf9a8f6d7148f13427f11de6ccdc246847244f9ace"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/bake_authoring_probes.py",
+      "result": "exact_patch_match",
+      "local_sha256": "9cc9706158c84c509e583fb15ba283075cc80b047acab1daf10b7a526eb0ee6d"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/build_character.py",
+      "result": "all_remote_new_hunks_match",
+      "local_sha256": "c43f663a8f33bbad01e93b6c3103444a30e594f4c370e3706284d3a13519acdb"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/test_animation_authoring.py",
+      "result": "exact_patch_match",
+      "local_sha256": "90a5fd01a554962ebe8eb24434764c4453e038272a162e0e34cfc1e16bc2fec7"
+    },
+    {
+      "path": "assets/characters/v2_authoring_probes/manifest.json",
+      "result": "exact_patch_match",
+      "local_sha256": "039abb393efe459a6b20c3dc8c41c52b60e48bde763f9977d1729deb9e214a3b"
+    },
+    {
+      "path": "assets/characters/v2_authoring_probes/parts/00_Skin_HeadNeck.gltf",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "25c85624e7cae595c237fcc34cddae88ce8c8d09f1ca9201e3ad6295801625cc",
+      "remote_blob_sha": "092576ee2921c3159896742629032609a63cb10d"
+    },
+    {
+      "path": "assets/characters/v2_authoring_probes/parts/01_Articulated_Gloves.gltf",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "ec0594d3bb600fff6c33f5e6a36f7495bef1968e64d3a438b4adcc0a3e1fff29",
+      "remote_blob_sha": "8f8a7bf4e94a70d0de44fa015693f70708c8b3f0"
+    },
+    {
+      "path": "assets/characters/v2_authoring_probes/parts/02_Combat_Shirt.gltf",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "26ea821554c9a9990102ad022dc7489d40c31269cff0989c36164c954881981c",
+      "remote_blob_sha": "56d01d1f84d6bdabee4b17e613fac8aa0eee8f9d"
+    },
+    {
+      "path": "assets/characters/v2_authoring_probes/parts/03_Combat_Trousers.gltf",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "79db7ec132c2a3593aa5d1df43239b81127e6b58818a024f6bccc02ac1a6ba23",
+      "remote_blob_sha": "2ef513c6e57be4b6c3c4602837964bc5d1956239"
+    },
+    {
+      "path": "assets/characters/v2_authoring_probes/parts/04_Equipment_BoneBound__Carrier_Charcoal.gltf",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "8e21ed6181c36bfa8656c47aacd20e996a33a09851a89c282da8a90afeb1f6ae",
+      "remote_blob_sha": "c1ee197874d75864ddbd78129870b92815c83c8f"
+    },
+    {
+      "path": "assets/characters/v2_authoring_probes/parts/05_Equipment_BoneBound__Uniform_Slate.gltf",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "958b1e93acff6d7f8d692c526d3d8f2eac22c91840927c2b73d553d54199fc03",
+      "remote_blob_sha": "0f503a9d292cc74224e3cafa7b4a3c41327a2dd5"
+    },
+    {
+      "path": "assets/characters/v2_authoring_probes/parts/06_Equipment_BoneBound__Matte_Polymer.gltf",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "7c63aa02ceef6576d38b07b35b9d47a135f7bca4e186438bc56d32cee4a784b9",
+      "remote_blob_sha": "bc738ddba39167527287816efbc39900ba1532b4"
+    },
+    {
+      "path": "assets/characters/v2_authoring_probes/parts/07_Equipment_BoneBound.gltf",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "f57e20878c5c70e38af7daf0655e793060948729f0b3e75854c0ec35a9d77beb",
+      "remote_blob_sha": "5e60fb23d168f768a0b9dc9e7051b7319d48af4e"
+    },
+    {
+      "path": "assets/characters/v2_authoring_probes/parts/08_Equipment_BoneBound__Pants_Charcoal.gltf",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "8d10ee1f15518c4c0ba7a04c4c33384f3b5346eaaff5446fa27041ec9c0757dc",
+      "remote_blob_sha": "6234db2249e21a2e36776bda4036cf7e33ff53cb"
+    },
+    {
+      "path": "docs/CHARACTER-V2-STUDY.md",
+      "result": "all_remote_new_hunks_match",
+      "local_sha256": "f5adb67472cefec992f6504577f109c7fd56275894821e1779fd6e64e6aa4ede"
+    },
+    {
+      "path": "docs/DEVELOPMENT-PLAN-2026-10-14.md",
+      "result": "all_remote_new_hunks_match",
+      "local_sha256": "536e9bfe8edb58f3c073d215a04801dbe3e930cd33208f8fbd77c62013241986"
+    },
+    {
+      "path": "docs/REFACTOR-2026-10.md",
+      "result": "all_remote_new_hunks_match",
+      "local_sha256": "2238a50ecf6e0fb0dd7533500d911ab7fbc39700d9ac65657d87570ff82c4fd6"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/README.md",
+      "result": "exact_patch_match",
+      "local_sha256": "1d69b9e7afc8065ce296d2ceb24600e5d34df886349c58381000606be35f3f5a"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/reports/animation_authoring_build.json",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "4a39f539e55f347b0e4cf6c295a93d1d8a60e8e0364350de21fd9c775a4126d5",
+      "remote_blob_sha": "aac57ab7bdac641581bf158d041428356305756c"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/reports/animation_authoring_test.json",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "4d3b83008663cb6e143cfc96d1e0dbc17bb3e169faef3bb8cdf6a30ad0f66469",
+      "remote_blob_sha": "928af6b3eab015ccc32248a00ee77c26e65b738e"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/reports/authoring_bake_report.json",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "71bf5b899ebe709debc47394745d68a7dac5d84e6e35dc5dddad75186dabf695",
+      "remote_blob_sha": "a757405bc94032dc8b1d7d08c4a8f3b04b6fbd4d"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/reports/authoring_rig_report.json",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "e8dafc9ad791b77ac4eebfa36b2eef669c578386a5ee648523f16ed8f116b6c1",
+      "remote_blob_sha": "0a6093e1922d4b730ca3b4bcd506f88b3504f225"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/reports/authoring_roundtrip_report.json",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "3c8e394cc60a6a31206e9227e002fb5a59d7c40897e02f900d55415a56c6aa20",
+      "remote_blob_sha": "85d23acb2c5c339706d97db7a1f0f63c79d60ff3"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/reports/weapon-hold-current.json",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "0d463f5489dbc7870ca31c119544b6b5cf47528c6048fbe0fd053a1dff699213",
+      "remote_blob_sha": "2acdee8b1e61a4562255a3753b267deffff44832"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/authoring-bake.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "c2730e50c98d87e4fdf0b0d8e1ae8ecc74a7694a27a3bdc289d5a87f931eb7cb",
+      "remote_blob_sha": "bdf7dcfb8bee160148c66605574ca9622ed422f3"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/authoring-clean-driver.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "09d30c3084dadcf9e676e512d3f9155e63f16f5dfbcea5b5eb61dd382f221bc6",
+      "remote_blob_sha": "847ca8b6d0d88d5108c7761c8d8d8e86b6f99054"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/authoring-clean/mismatched_bind-import.log",
+      "result": "exact_patch_match",
+      "local_sha256": "d02ab160c5b4076fdde43cb72fda5baeadf7d1c7c0f3be25cfaa87d687f0a84b"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/authoring-clean/mismatched_bind-probe.log",
+      "result": "exact_patch_match",
+      "local_sha256": "1335652e7c22998ad0d2b2b07b10261b6838efd8b2e54d12feb06f9abaafb352"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/authoring-clean/missing_clip-import.log",
+      "result": "exact_patch_match",
+      "local_sha256": "d02ab160c5b4076fdde43cb72fda5baeadf7d1c7c0f3be25cfaa87d687f0a84b"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/authoring-clean/missing_clip-probe.log",
+      "result": "exact_patch_match",
+      "local_sha256": "e251bbedb03148057e6919c599654cee850be1d66d2652e712fb8d02b3200eff"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/authoring-clean/missing_module-import.log",
+      "result": "exact_patch_match",
+      "local_sha256": "3e0a357730c7c3ca87c97e4037917cfa7fd1754e4f42539425f05966621eb75a"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/authoring-clean/missing_module-probe.log",
+      "result": "exact_patch_match",
+      "local_sha256": "02535af410d67d4b0ced791a155a9bb469eca58a95d049b8ed7daa979f490d0c"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/authoring-clean/positive-import.log",
+      "result": "exact_patch_match",
+      "local_sha256": "d02ab160c5b4076fdde43cb72fda5baeadf7d1c7c0f3be25cfaa87d687f0a84b"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/authoring-clean/positive-probe.log",
+      "result": "exact_patch_match",
+      "local_sha256": "efe8d8088d79ef52eca79d34da492000ea534a78330cae21e747393a5a636895"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/authoring-clean/summary.json",
+      "result": "exact_patch_match",
+      "local_sha256": "ad4e41f7b831bcbd81c821c0d33f6192d916b6b33d1e34fa4096c9e0920d253a"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/base-godot-final-driver.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "73796bf879cf5070b2b6541fb8be3cf49c25c4add1d275ddabcaced310438244",
+      "remote_blob_sha": "5524459f7fac787902b478a024b2ad556f480918"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/base-godot-final/import.log",
+      "result": "exact_patch_match",
+      "local_sha256": "d7757aeed893192bcc62e89edd2f8d415b0c6308cfbdbf98d4bbea99e3f9f868"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/base-godot-final/mismatched_bind-import.log",
+      "result": "exact_patch_match",
+      "local_sha256": "55251fee1875d97362d3759269aaddb8434367cb5929829a4840519a75b66940"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/base-godot-final/mismatched_bind-probe.log",
+      "result": "exact_patch_match",
+      "local_sha256": "6779d5eb92f2bc6ff7f3f8c82da0ea3f38a57001a3560a84bae911b8c58956b9"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/base-godot-final/missing_clip-import.log",
+      "result": "exact_patch_match",
+      "local_sha256": "55251fee1875d97362d3759269aaddb8434367cb5929829a4840519a75b66940"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/base-godot-final/missing_clip-probe.log",
+      "result": "exact_patch_match",
+      "local_sha256": "a4217f87397ee652011b59b4f6d1b185eaecda0d82ebec7392c8252b0e9cd29f"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/base-godot-final/missing_module-import.log",
+      "result": "exact_patch_match",
+      "local_sha256": "fc98b3a53b109a42a33d910866ce355736d75df27c106a425e76a43f050295cd"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/base-godot-final/missing_module-probe.log",
+      "result": "exact_patch_match",
+      "local_sha256": "1c520c7997b6ecd1276b2331a50ad3f86825b356ce3635a1cee0abe0d5729c69"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/base-godot-final/probe.log",
+      "result": "exact_patch_match",
+      "local_sha256": "f9ba1851cd7cfa6f8f1198630ecfbd0bc71dfe90a8739c3c2fb2f207e0267b46"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/base-godot-final/result.json",
+      "result": "exact_patch_match",
+      "local_sha256": "d5e199e20c9fe19141ace43c7fa788c38f0dd18f2fddaf6ac13cdbb63ca9ede3"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/base-native-restored.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "10cec37762a24ea059de2bd69c1ae144e0e62f12a194dab559d84269cb2d031e",
+      "remote_blob_sha": "e53480a0877a3f8a1135087e8e1615e9eeb179ea"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/base-native.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "0815365f72c9b6dca91d6f8842314a859a420b907a317875c06fd43ee2ee88e3",
+      "remote_blob_sha": "64a5b9e55cbdda92677af722ac78874f4cf432a2"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/base-roundtrip.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "a867e75e4021ac0bfa70f6b492149d5b499d30b28a39ad361d0eaafa2078bee9",
+      "remote_blob_sha": "fa7918583d0999009869732b1de622cb56acb913"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/body-mid-graphic.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "b9d279ad9645d948e0962ef6275b376c3a21cec7e0470e996efb988fd4f0a619",
+      "remote_blob_sha": "135c837b5a37f384c51532b0bd61677cb1a39d13"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/body-start-graphic.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "b9d279ad9645d948e0962ef6275b376c3a21cec7e0470e996efb988fd4f0a619",
+      "remote_blob_sha": "135c837b5a37f384c51532b0bd61677cb1a39d13"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/default-delivered-driver.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "73796bf879cf5070b2b6541fb8be3cf49c25c4add1d275ddabcaced310438244",
+      "remote_blob_sha": "5524459f7fac787902b478a024b2ad556f480918"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/default-delivered-godot/import.log",
+      "result": "exact_patch_match",
+      "local_sha256": "794ad314563966e09be5d7c3c0500beb76931023adc92aab61b7ae329b5231c1"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/default-delivered-godot/mismatched_bind-import.log",
+      "result": "exact_patch_match",
+      "local_sha256": "55251fee1875d97362d3759269aaddb8434367cb5929829a4840519a75b66940"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/default-delivered-godot/mismatched_bind-probe.log",
+      "result": "exact_patch_match",
+      "local_sha256": "6779d5eb92f2bc6ff7f3f8c82da0ea3f38a57001a3560a84bae911b8c58956b9"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/default-delivered-godot/missing_clip-import.log",
+      "result": "exact_patch_match",
+      "local_sha256": "55251fee1875d97362d3759269aaddb8434367cb5929829a4840519a75b66940"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/default-delivered-godot/missing_clip-probe.log",
+      "result": "exact_patch_match",
+      "local_sha256": "a4217f87397ee652011b59b4f6d1b185eaecda0d82ebec7392c8252b0e9cd29f"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/default-delivered-godot/missing_module-import.log",
+      "result": "exact_patch_match",
+      "local_sha256": "fc98b3a53b109a42a33d910866ce355736d75df27c106a425e76a43f050295cd"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/default-delivered-godot/missing_module-probe.log",
+      "result": "exact_patch_match",
+      "local_sha256": "1c520c7997b6ecd1276b2331a50ad3f86825b356ce3635a1cee0abe0d5729c69"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/default-delivered-godot/probe.log",
+      "result": "exact_patch_match",
+      "local_sha256": "925212691893824c1db1082477ba24d20ab5ceaf97c4ece673e6639a3ee1fc17"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/default-delivered-godot/result.json",
+      "result": "exact_patch_match",
+      "local_sha256": "d5e199e20c9fe19141ace43c7fa788c38f0dd18f2fddaf6ac13cdbb63ca9ede3"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/environment-dependencies.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "5a42160198faabf5baa4b7b967f1f41ca95e8e34efefdff7c268fc6c671247da",
+      "remote_blob_sha": "45e825f720b94f7de1f74ef04143b95fc923679b"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/environment-mpfb.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "6604a044d8ea1fcdee2c7e176b343e2a92ff19ed1ecfcb3b2eb33dd0c3a74bd6",
+      "remote_blob_sha": "446afc9a2fd18309f03b36b6c7cf6433e06a0da5"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/feet-mid-graphic.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "b9d279ad9645d948e0962ef6275b376c3a21cec7e0470e996efb988fd4f0a619",
+      "remote_blob_sha": "135c837b5a37f384c51532b0bd61677cb1a39d13"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/feet-start-graphic.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "b9d279ad9645d948e0962ef6275b376c3a21cec7e0470e996efb988fd4f0a619",
+      "remote_blob_sha": "135c837b5a37f384c51532b0bd61677cb1a39d13"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/footwear-build.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "8336560dc36ea004e1048f67c7e458812c7c199b585a4fb4acd689f01b9bd03b",
+      "remote_blob_sha": "0ae228a96a9e78756a08735e25dd4ab44febd5d3"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/footwear-native.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "10cec37762a24ea059de2bd69c1ae144e0e62f12a194dab559d84269cb2d031e",
+      "remote_blob_sha": "e53480a0877a3f8a1135087e8e1615e9eeb179ea"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/full-rig-build-02.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "d5f68c8e4da8233fa747f50d5a6b0f0fa69bd7f3cbe498b7208327165b31869b",
+      "remote_blob_sha": "ebad21a06efb594604b45ed83332b45a9eaf12cd"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/full-rig-build-03.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "346f7a6e57cd04d3821a4f70baf7fe8dffc85534939af6c610908c83290f3f47",
+      "remote_blob_sha": "c4e60cdc50726372c4937844a06d1986ab1a5b3a"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/full-rig-build-04.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "c8e66cbd584464baf764bf0f45197d01da30987b94eaea4236047b152f0effc2",
+      "remote_blob_sha": "a1190942247192618767b9f821a7f55b4679c7db"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/full-rig-build-05.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "c8e66cbd584464baf764bf0f45197d01da30987b94eaea4236047b152f0effc2",
+      "remote_blob_sha": "a1190942247192618767b9f821a7f55b4679c7db"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/full-rig-build-06.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "42c412bd2114ddc1d6223d965927d00905c4f578314434a58e0e143b7df87a4d",
+      "remote_blob_sha": "2b0122284951315a4c0dd2b8fa6a73a5f6b3e56f"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/full-rig-build-07.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "167ac380d8435c863ceae3ca26c22f7c95e11ec6c0b225a924212508dc8322ee",
+      "remote_blob_sha": "2e7afebb2c0f01fe86bab6e73376c228843c4e1a"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/full-rig-build.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "e46866f1e5499f284d9d7b44cac2764b0a6a28cd1e44aaa6a65b3032db5e195c",
+      "remote_blob_sha": "3d17f13e3468ae008a020f9c4c2884237bf35680"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/full-rig-final-build.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "73c92059cc86f98364b965d2f64afb7dc6b4666fb37fa172771b531dd8059bc5",
+      "remote_blob_sha": "7595e1e43037aded3d0b7ed972564e40df1bc052"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/full-rig-final-test.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "deaba6d43e24c3a211a890352373cc2765980fe00606c0dfe1930859e41c2ff4",
+      "remote_blob_sha": "09c43e1ea65556b2ae99c2a2f2a8785af37461a5"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/full-rig-surface-baseline.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "483831c7fa0343ff267fb87d26bc96f496ad48aae46cf0a29cf3f290e93bb665",
+      "remote_blob_sha": "29511244ff7357128999d981b7d8deb3e3b4de6a"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/godot-authoring-probe-01.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "4f62471a9ae97ad1caacacd8af995d6e84199557bb92ddce23bb4410d10b88d8",
+      "remote_blob_sha": "cf91c8035a7990adbc98ec05cd293928d695ca1f"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/godot-authoring-probe-02.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "e4d7cc146de9ee814e3ad60f2900b6803048bfc3d4c028f7c710a5884b529061",
+      "remote_blob_sha": "6a9ec0a9089ecf343c9fe21d85221d55d7ac0f66"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/godot-authoring-probe-final.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "bb8c376b2b04112f1fd703d094333f196cdaa6472451b1dc18aafb5cb2b378e6",
+      "remote_blob_sha": "1c76a058b0a7dd75454762e9490583eba5ca0575"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/godot-import-final.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "42dc975d054e4968fdf8146b60e472994117717c52f9328f9a3a337bfd7733e8",
+      "remote_blob_sha": "14dd8a72b9a5e1bf286a1da4fffea11dfe50ceaa"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/godot-import-initial.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "2be36c7dc782cb7cd52d5df0bd1273000d2b5f60739a7f8c3a3da93c7e383bb4",
+      "remote_blob_sha": "beee0fa9992b34cf449e4ae47ff1ae4dfaff721d"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/hand-mid-graphic.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "b9d279ad9645d948e0962ef6275b376c3a21cec7e0470e996efb988fd4f0a619",
+      "remote_blob_sha": "135c837b5a37f384c51532b0bd61677cb1a39d13"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/hand-start-graphic.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "b9d279ad9645d948e0962ef6275b376c3a21cec7e0470e996efb988fd4f0a619",
+      "remote_blob_sha": "135c837b5a37f384c51532b0bd61677cb1a39d13"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/inspect.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "faa58a8ea834214dced8980cc7b9e65d664b9fb1d6947aa235fe0769e2018178",
+      "remote_blob_sha": "c790978b72cf1970126720c9b020817023274448"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/native-roundtrip-current.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "a867e75e4021ac0bfa70f6b492149d5b499d30b28a39ad361d0eaafa2078bee9",
+      "remote_blob_sha": "fa7918583d0999009869732b1de622cb56acb913"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/probe-bake-02.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "5e72451fd445b96d909a7132b537ebf69a3b7cfdc606c84df59aeb732f0b8bc8",
+      "remote_blob_sha": "91d0d48851f5271a01c2fb0b9cbe97c06a16456e"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/probe-bake-03.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "bef0779f5af397fcb6ebd993cb6b4bd52d315e2d121bfa724c0300906e5326b1",
+      "remote_blob_sha": "b4b05ab4f4c5c09f7dda16d02c78ae17f6f5644e"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/probe-bake-final.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "51b90cc3701d59d178426e5d6519b5643a3a782b9d7c46ad283e55a4070f3668",
+      "remote_blob_sha": "85a3049af7e1b5dbfe6729e7f64c969332e54f1c"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/reach-mid-graphic.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "b9d279ad9645d948e0962ef6275b376c3a21cec7e0470e996efb988fd4f0a619",
+      "remote_blob_sha": "135c837b5a37f384c51532b0bd61677cb1a39d13"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/weapon-hold-current.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "79f420ba7daf83c46b3cea96071e5b8038b914b76a40028c67edbf51b652aed0",
+      "remote_blob_sha": "2c90a5bf918045eb4508f74b26124e92f227c6ac"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/runs/xvfb.log",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "e2861dbf17c9cb74d57668ceaa0ec8111c014cd26d10d2d0dffdf37188dac690",
+      "remote_blob_sha": "7a95ade4b733404567705eb5390f85a340858ad8"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/views/body-mid.svg",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "388b59398b731c759865a24e014584e93ab422f75a2e8012e8c43757eb5a265c",
+      "remote_blob_sha": "083adf35863075feb9e44f48e8a6b24e58899417"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/views/body-start.svg",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "ca1606439cef0c56acde5467acfe6092b667560ccee25a636c35e23958550cc7",
+      "remote_blob_sha": "5d5031739971149356fc56a041c49a3ffecf4046"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/views/feet-mid.svg",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "28ffab23f689700ae953d1a3629047fdb6d96e257bcd9f6e7fd1c145efaf717f",
+      "remote_blob_sha": "7fc5c2df68f625505006603696c87cd405e9e6e8"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/views/feet-start.svg",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "a73842abb795cbcb9c5b14da6fb3d213e27d5f0f1a0d04feead6949a471d6b07",
+      "remote_blob_sha": "eb707e93e2f3593117884c453373028aa334ad51"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/views/hand-mid.svg",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "3333b4258083f53d6b3591200fdff146ac56007ba42aeae5c730ee28655ac9a5",
+      "remote_blob_sha": "6031ea736cb93d576620d111e679bc8815698164"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/views/hand-start.svg",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "064ee5d2b6b334996f792c6cf7f0216b36fb574bb041d7d2e7fab09fad241a26",
+      "remote_blob_sha": "751c872d464fc5f94ee09d98c51994a0c557e4d6"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/views/reach-mid.svg",
+      "result": "exact_remote_blob_sha_match",
+      "local_sha256": "9f7c5e68fb39af423474ecafa97ee95b1cd72cdb9721c6c34a15c6619d566dde",
+      "remote_blob_sha": "1de189317c6785a300939ed349099d4a671ced66"
+    },
+    {
+      "path": "docs/qa/character-v2-animation-authoring/visual-review.json",
+      "result": "exact_patch_match",
+      "local_sha256": "4ef9f970017ac851ea177859e3939342496d06eca1539a032977b816a6a8d312"
+    },
+    {
+      "path": "scenes/labs/character_v2_authoring_lab.tscn",
+      "result": "exact_patch_match",
+      "local_sha256": "166fc995b46cbb97c00e61542b54b95b8bff90626897b2e75a88329c08d6cc8e"
+    },
+    {
+      "path": "scripts/characters/v2/character_v2.gd",
+      "result": "all_remote_new_hunks_match",
+      "local_sha256": "cab8f459a1500d01e785768807f86d5afba15efa9af264e564bd663a802f7ade"
+    },
+    {
+      "path": "scripts/characters/v2/character_v2_authoring_lab.gd",
+      "result": "exact_patch_match",
+      "local_sha256": "2e5379295b0f4f1a43006e62f60be12d01b58a0ad0af825b1256b912c8977c30"
+    },
+    {
+      "path": "scripts/characters/v2/character_v2_authoring_lab.gd.uid",
+      "result": "exact_patch_match",
+      "local_sha256": "a56982554b57064b013f90e230ab2b3bc272a379ea3c2cf1b16c749d681faf3c"
+    },
+    {
+      "path": "start-character-v2-authoring-lab.bat",
+      "result": "exact_patch_match",
+      "local_sha256": "b89e114c74193167224e3a0e7d05f5899a6aae0720153e230559650c7ec0e3b4"
+    },
+    {
+      "path": "tests/character_v2_authoring_probe.gd",
+      "result": "exact_patch_match",
+      "local_sha256": "d45f848a1723e39c0dfaa17cc54f23b3bce6618cda536877a04e3f5315c2a3c3"
+    },
+    {
+      "path": "tests/character_v2_authoring_probe.gd.uid",
+      "result": "exact_patch_match",
+      "local_sha256": "6d4b6abbc67ff5da98c1519f06eb79b9629c25c2de528b1bd0f5757621252292"
+    },
+    {
+      "path": "tests/character_v2_authoring_probe.tscn",
+      "result": "exact_patch_match",
+      "local_sha256": "b6ed05fb68ca968e17757ff8592cb9c58a183efb198f90e9e8d9b929220578d0"
+    }
+  ],
+  "base": "e1126c5ed4a8e19700b791001054384ea48afa23",
+  "scope": "All 109 PR paths reviewed. Added contents verified from exact patches or remote blob SHA; six modified files new-side hunks match tested files. Original v2 assets, .gdignore and production/maps not changed. This audit precedes its own commit.",
+  "checked_remote_blob_files": 62,
+  "github_checks": "403 Resource not accessible by personal access token; not validated",
+  "authoring_fixture_checks": 33,
+  "default_fixture_checks": 59
+}
