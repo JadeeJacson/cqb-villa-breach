@@ -45,7 +45,7 @@ func _ready() -> void:
     var sky := Sky.new()
     sky.sky_material = sky_material
     env.sky = sky
-    env.reflected_light_source = Environment.REFLECTED_SOURCE_SKY
+    env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
     env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
     env.ambient_light_color = Color(.78,.83,.90)
     env.ambient_light_energy = .45
@@ -96,7 +96,7 @@ func build_ui() -> void:
     canvas.add_child(status)
     var hint := Label.new()
     hint.position = Vector2(32,846)
-    hint.text = "A / K Family    1 Side    2 Opposite    3 Top    4 Receiver    5 Hero    M Separate magazine    Space Motion    R Reset"
+    hint.text = "A / K Family    1 Side    2 Opposite    3 Top    4 Receiver    5 Hero    6 Well    M Separate magazine    Space Motion    R Reset"
     hint.add_theme_font_size_override("font_size",16)
     hint.modulate = Color(.64,.72,.79)
     canvas.add_child(hint)
@@ -134,12 +134,16 @@ func select_view(value: String) -> void:
             target = Vector3(0,.01,-.045)
             pos = target + Vector3(.65,.15,.25)
             camera.size = .29
+        "well":
+            target = Vector3(0,.005,-.108)
+            pos = target + Vector3(.40,-.30,.16)
+            camera.size = .25
         "hero": pass
         _:
             push_error("unknown view " + value)
             get_tree().quit(1)
             return
-    if out or moving:
+    if (out or moving) and value not in ["detail","well"]:
         target.y -= .10
         pos.y -= .10
         camera.size = maxf(camera.size,.63)
@@ -173,6 +177,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
         KEY_3: select_view("top")
         KEY_4: select_view("detail")
         KEY_5: select_view("hero")
+        KEY_6: select_view("well")
         KEY_M:
             moving = false
             set_out(not out)

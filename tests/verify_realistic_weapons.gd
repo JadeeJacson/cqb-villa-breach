@@ -104,7 +104,7 @@ func _ready() -> void:
         press(key)
         await get_tree().process_frame
         check(lab.family == ("ak" if key == KEY_K else "ar"),"keyboard family")
-        for pair in [[KEY_1,"side"],[KEY_2,"left"],[KEY_3,"top"],[KEY_4,"detail"],[KEY_5,"hero"]]:
+        for pair in [[KEY_1,"side"],[KEY_2,"left"],[KEY_3,"top"],[KEY_4,"detail"],[KEY_5,"hero"],[KEY_6,"well"]]:
             press(pair[0])
             await get_tree().process_frame
             check(lab.view_name == pair[1],"keyboard view " + str(pair[1]))

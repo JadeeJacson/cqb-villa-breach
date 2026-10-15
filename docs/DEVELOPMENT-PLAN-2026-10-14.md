@@ -257,3 +257,14 @@ Blender4.5.4 LTS 外观源/标准自包含 glTF，57网格/13,598三角形/5基�
 新增 start-carbine-model-lab.bat / scenes/labs/carbine_model_lab.tscn，不替换训练枪或生产枪；射击/弹药/伤害/背包/交互、人物骨架、Enemy/Buddy/Hitboxes、地图/任务/主入口均不改。人物动画PR #4和并行服务翼PR #3/既有起居翼/地图优先计划继续保留，本条只追加，不改写历史。
 
 拉机柄/枪机、正式纹理/UV/LOD/配件、生产整合和人物联合验收仍未完成；完整 .blend Git LFS 链未建立，生成器只写 *.generated.blend，手工源另存。接口：docs/WEAPON-CARBINE-V1-INTERFACE.md；源：art_sources/weapons/carbine_v1/README.md；实证：docs/qa/weapon-carbine-v1/README.md。验收后只正常 merge，禁止强推或推本地合成历史。
+
+
+## 2026-10-15：枪械 AR / AK 外观候选（PR #7）
+
+制作人认为 PR #5 的 carbine_v1 只适合 Demo，最新要求允许参考真实 AR / AK 外形，故保留旧模板，独立增加 realism_v1 两种候选，不扩展武器玩法。现代 AR 117网格/33,492三角形；木托 AK 65网格/18,702三角形；每把10个保存导出的接触/视线锚点，分件弹匣和外部拉柄。新 realism-ar-v1 / realism-ak-v1 命名空间，不静默替换 carbine-v1.0 或人物训练枪。
+
+当前和独立空源重建：AR源763/0、AK源451/0，干净Godot4.7.2各2478/0，当前实际图形同套件2478/0；12张逐图检查，保留布尔切孔/退化面、预览Parse Error/超时、初图材质与连接问题修复记录。此为外观候选技术与可读性检查，不是最终写实/AAA、完整换弹/贴肩/眼瞄或生产接入通过。
+
+入口 start-realistic-weapon-lab.bat；独立场景 scenes/labs/realistic_weapon_lab.tscn。独特UV/磨损/法线烘焙、LOD/合批、人物与事件联合验收继续未完成。完整.blend LFS链、Windows4060/CI/主游戏全量回归未验收。照片仅参考可见外形，来源/许可留档，无商业模型/照片纹理/商标搬用。
+
+计划既有历史和整栋别墅/人物/并行服务翼成果保留；本片不改生产枪械/骨架/Enemy/Buddy/Hitboxes/地图/任务。详见 docs/WEAPON-REALISM-V1-INTERFACE.md 和 docs/qa/weapon-realism-v1/README.md。新文件普通增量PR，未强推或推本地合成历史，后续若合并只用普通merge并遵守保护。
