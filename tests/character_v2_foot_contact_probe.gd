@@ -75,8 +75,10 @@ func _ready() -> void:
     var max_drop := 0.0
     var min_x := INF
     var max_x := -INF
-    for sample_index in 193:
-        var time := sample_index/48.0
+    var sample_count := 481 if OS.get_environment("CQB_CONTACT_TWO_CYCLES")=="1" else 193
+    var sample_rate := 60.0 if sample_count==481 else 48.0
+    for sample_index in sample_count:
+        var time := sample_index/sample_rate
         actor.animation_player.seek(time,true)
         actor.skeleton.force_update_all_bone_transforms()
         await get_tree().process_frame
@@ -135,7 +137,7 @@ func _ready() -> void:
     var report_path := OS.get_environment("CQB_CONTACT_REPORT")
     if not report_path.is_empty():
         var file := FileAccess.open(report_path,FileAccess.WRITE)
-        file.store_string(JSON.stringify({"checks":checks,"failures":failures,"samples":193,
+        file.store_string(JSON.stringify({"checks":checks,"failures":failures,"samples":sample_count,
             "footwear_vertices":vertices.size(),"supports":supports,"maximum_pelvis_drop_m":max_drop,
             "pelvis_lateral_range_m":max_x-min_x,"maximum_loop_position_error_m":loop_error,"rows":rows},"  "))
     finish()

@@ -244,3 +244,16 @@
 原 `assets/characters/v2` 不动，新权重练习在 `v2_authoring_probes`。真实贴肩/瞄具继续未验收，不再阻塞本片。整栋别墅/入口/任务行为优先级、已有起居翼和并行服务翼 PR #3 历史均保留。主游戏 verify/ops/UI/Buddy 全量、Windows4060/音频、完整 LFS 二进制链未验收；Checks读取403不称CI成功。下一人物小片是可验证道具接触的换弹制作与事件时间轴、脚接触/转换，另行验收。
 
 细节、失败/警告、逐图记录及重建方式见 `docs/qa/character-v2-animation-authoring/README.md`（从制作目录回到仓库根路径）。
+
+
+## 2026-10-15：站定脚接触小片（PR #6）
+
+在远端 main b4889297e2d3ecf9ac008feb6901c4999ddc9f1f 上新增独立 standing_weight_shift：4秒、97个控件/变形骨关键姿态，骨盆左右各25mm、轻屈膝下沉45mm，双脚支撑保持；原 v2、v2_authoring_probes 资产与入口不改，生产 Enemy/Buddy/Hitboxes、地图、枪械、规则不改。164骨顺序/层级/rest/inverse-bind 与原交付精确一致。原生制作源308个驱动与四链IK保留；只另存 foot_contact.authoring.generated.blend 和 foot_contact.generated.blend，不声称完整LFS二进制源链。
+
+本轮实测：旧练习97姿态鞋顶点基线穿地58.12mm/支撑漂移42.24mm，保留失败；新源193姿态接触门禁通过，另开原生源8/0；干净Godot1111/0及缺模块/缺动作/错inverse-bind反例拒绝；另跑60Hz两循环481姿态2263/0，支撑最大漂移1.80mm、最大离地1.03mm、无穿地、循环骨骼位置误差0。Godot导入插值误差比Blender源大，仍在实现前冻结的2mm支撑漂移/离地门槛内，不扩大门槛。
+
+12张实际关键帧＋1张背景诊断＋8张连续播放时间序列联系表已逐张检查并记录；全身/脚近景各录制481帧两循环（60Hz离线时间推进），目检使用15Hz抽帧联系表，不宣称人类实时窗口观看或软件渲染达到60FPS。录像以标准自包含HTML嵌入压缩MP4入仓，完整PNG帧仅本地保留、逐帧SHA索引入仓。图形为Linux llvmpipe Compatibility、Dummy音频，每次V-Sync警告保留。
+
+观察入口 start-character-v2-foot-contact-lab.bat，或 scenes/labs/character_v2_foot_contact_lab.tscn；详细门槛、命令、失败与证据见 docs/qa/character-v2-foot-contact/README.md。本片仅站定重心/轻屈膝支撑，非通用接地、heel/toe roll、步态或站蹲转换；鞋服接缝仍粗糙，未作最终美术验收。站↔蹲、举手↔跪下依次另做一组可验收转换，枪械接口稳定后再做真正换弹；并行枪械PR #5已出现，不接管/重做模型。整栋别墅、入口、任务行为与服务翼PR #3优先级和历史保留。
+
+主游戏verify/ops/UI/Buddy全量、Windows4060、真实音频、真实瞄准、事件/换弹、命中区/布娃娃/LOD/生产整合未验收；旧原入口本轮没有重新跑59项，不借用旧计数。GitHub Checks读取本轮403，不能称平台CI通过；仍仅正常merge，不绕保护。

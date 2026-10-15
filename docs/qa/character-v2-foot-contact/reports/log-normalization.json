@@ -1,0 +1,14 @@
+[
+  {
+    "path": "docs/qa/character-v2-foot-contact/runs/motion-body-encode.log",
+    "original_local_log_sha256": "1c8af2a0d62aa9f0923d9e2995acdc89c8900de953a56b72e14137d7af8e5b54",
+    "normalized_log_sha256": "3b40f921d3203409ae276e346f8049884e85df2702d11a2e0c3c9ecb05fc75ed",
+    "normalization": "terminal CR/line endings and trailing whitespace only; diagnostic content preserved; original bytes kept locally"
+  },
+  {
+    "path": "docs/qa/character-v2-foot-contact/runs/motion-feet-encode.log",
+    "original_local_log_sha256": "60491c3b24d4e8936769cea128aba87199b81642430a5d090c60d4425f70e460",
+    "normalized_log_sha256": "f2cece165bf70f6fa578e870e2e29e33ba168b4495376c8267017ee6db123c45",
+    "normalization": "terminal CR/line endings and trailing whitespace only; diagnostic content preserved; original bytes kept locally"
+  }
+]

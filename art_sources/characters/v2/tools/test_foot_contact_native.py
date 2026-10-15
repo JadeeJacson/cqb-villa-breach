@@ -27,7 +27,8 @@ bpy.ops.wm.open_mainfile(filepath=str(ROOT/'source/foot_contact.generated.blend'
 for f,pose in zip(frames,snap):
  bpy.context.scene.frame_set(int(f),subframe=f%1);bpy.context.view_layer.update();errors.append(max(abs(a.pose.bones[n].matrix[i][j]-pose[n][i][j]) for n in rest for i in range(4) for j in range(4)))
 # Native IK and linear baked interpolation differ slightly between keys;
-# independently gate 0.5 mm-equivalent matrix components, not exact key identity.
+# independently gate matrix components (translation metres, rotation unitless),
+# not a claimed 0.5 mm skinned-surface bound or exact key identity.
 check('integer bake matches native',max(errors[::2])<5e-5,max(errors[::2]))
 check('half-frame native/bake continuity',max(errors)<.0005,max(errors))
 result={'checks':len(checks),'failures':sum(not c['passed'] for c in checks),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'results':checks,'native_contact':report}
