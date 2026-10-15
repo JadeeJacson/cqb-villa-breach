@@ -1,0 +1,874 @@
+{
+  "scope": "127 delivered paths, exact blobs or recursive Git trees; not whole-game regression",
+  "initial_remote_main": "b4889297e2d3ecf9ac008feb6901c4999ddc9f1f",
+  "latest_main_preserved": "1304eb8bffd908ca9b92a6009300907b64a226ad",
+  "audited_head": "bbf420aa4d851be2553ca489fb7871c931eda42a",
+  "recorded_at": "2026-10-15T07:33:24.943438+00:00",
+  "remote_read_commits": {
+    "runtime_source": "4d86667a99d88bd698673bd3e1dfffe37287788c",
+    "reconciled_docs_qa": "bbf420aa4d851be2553ca489fb7871c931eda42a"
+  },
+  "ancestry_coordination": {
+    "initial_update": "GitHub merge conflict between base/head append-only shared docs",
+    "resolution": "Temporarily restored two docs to verified ancestor blobs on feature branch (51440c3); GitHub ordinary base update merged 1304eb8 at36aef427; restored exact latest-main-prefix plus contact appendices atbbf420aa. No forced update, rebase, or local synthetic history."
+  },
+  "subtrees": {
+    "assets/characters/v2_foot_contact": {
+      "local_tree_sha": "c9719f95f8b413bc4bd43c619749e51fe6b44090",
+      "remote_tree_sha": "c9719f95f8b413bc4bd43c619749e51fe6b44090"
+    },
+    "docs/qa/character-v2-foot-contact": {
+      "local_tree_sha": "a01f9a216d962b9189ea01e51f134091f06e5f55",
+      "remote_tree_sha": "a01f9a216d962b9189ea01e51f134091f06e5f55"
+    }
+  },
+  "files": [
+    {
+      "path": "art_sources/characters/v2/README.md",
+      "local_blob_sha": "761f6616a96b3fcb7724ff6cc3ba71f15276b728",
+      "remote_blob_sha": "761f6616a96b3fcb7724ff6cc3ba71f15276b728",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/accept_foot_contact.py",
+      "local_blob_sha": "296254c2964cfb3d7f20483a73a7e0733bd79d99",
+      "remote_blob_sha": "296254c2964cfb3d7f20483a73a7e0733bd79d99",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/bake_foot_contact.py",
+      "local_blob_sha": "46939a91f65b3d61f01020bf28f895b5de4ea6b5",
+      "remote_blob_sha": "46939a91f65b3d61f01020bf28f895b5de4ea6b5",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/build_foot_contact_review_sheets.py",
+      "local_blob_sha": "8e0344104d839e4616c0effb4f4c8894b47bf40e",
+      "remote_blob_sha": "8e0344104d839e4616c0effb4f4c8894b47bf40e",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/capture_foot_contact.py",
+      "local_blob_sha": "36102591c1acd42d331655c6398b3b9ddea620d5",
+      "remote_blob_sha": "36102591c1acd42d331655c6398b3b9ddea620d5",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/foot_contact_contract.py",
+      "local_blob_sha": "d89e92d2cc4b491d8258323478affdaa275f7036",
+      "remote_blob_sha": "d89e92d2cc4b491d8258323478affdaa275f7036",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/test_foot_contact.py",
+      "local_blob_sha": "ef1df063dfede601999f4bc52396e74e0f821481",
+      "remote_blob_sha": "ef1df063dfede601999f4bc52396e74e0f821481",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/test_foot_contact_native.py",
+      "local_blob_sha": "60ed53820a4fa37a21f5928008441013b34405d5",
+      "remote_blob_sha": "60ed53820a4fa37a21f5928008441013b34405d5",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "assets/characters/v2_foot_contact/manifest.json",
+      "local_blob_sha": "541c604b1e5c1a72d1b0aa23624a224a5803e1de",
+      "remote_blob_sha": "541c604b1e5c1a72d1b0aa23624a224a5803e1de",
+      "verified_by": "assets/characters/v2_foot_contact exact recursive Git tree"
+    },
+    {
+      "path": "assets/characters/v2_foot_contact/parts/00_Skin_HeadNeck.gltf",
+      "local_blob_sha": "822812ff1d3753ca6300860144ab8add059cfe5d",
+      "remote_blob_sha": "822812ff1d3753ca6300860144ab8add059cfe5d",
+      "verified_by": "assets/characters/v2_foot_contact exact recursive Git tree"
+    },
+    {
+      "path": "assets/characters/v2_foot_contact/parts/01_Articulated_Gloves.gltf",
+      "local_blob_sha": "8f8a7bf4e94a70d0de44fa015693f70708c8b3f0",
+      "remote_blob_sha": "8f8a7bf4e94a70d0de44fa015693f70708c8b3f0",
+      "verified_by": "assets/characters/v2_foot_contact exact recursive Git tree"
+    },
+    {
+      "path": "assets/characters/v2_foot_contact/parts/02_Combat_Shirt.gltf",
+      "local_blob_sha": "56d01d1f84d6bdabee4b17e613fac8aa0eee8f9d",
+      "remote_blob_sha": "56d01d1f84d6bdabee4b17e613fac8aa0eee8f9d",
+      "verified_by": "assets/characters/v2_foot_contact exact recursive Git tree"
+    },
+    {
+      "path": "assets/characters/v2_foot_contact/parts/03_Combat_Trousers.gltf",
+      "local_blob_sha": "2ef513c6e57be4b6c3c4602837964bc5d1956239",
+      "remote_blob_sha": "2ef513c6e57be4b6c3c4602837964bc5d1956239",
+      "verified_by": "assets/characters/v2_foot_contact exact recursive Git tree"
+    },
+    {
+      "path": "assets/characters/v2_foot_contact/parts/04_Equipment_BoneBound__Carrier_Charcoal.gltf",
+      "local_blob_sha": "e6b66266b834353eef65dbd76b534e8f9fe8d9ed",
+      "remote_blob_sha": "e6b66266b834353eef65dbd76b534e8f9fe8d9ed",
+      "verified_by": "assets/characters/v2_foot_contact exact recursive Git tree"
+    },
+    {
+      "path": "assets/characters/v2_foot_contact/parts/05_Equipment_BoneBound__Uniform_Slate.gltf",
+      "local_blob_sha": "0f503a9d292cc74224e3cafa7b4a3c41327a2dd5",
+      "remote_blob_sha": "0f503a9d292cc74224e3cafa7b4a3c41327a2dd5",
+      "verified_by": "assets/characters/v2_foot_contact exact recursive Git tree"
+    },
+    {
+      "path": "assets/characters/v2_foot_contact/parts/06_Equipment_BoneBound__Matte_Polymer.gltf",
+      "local_blob_sha": "358d27910e3bfa91f9c5197acdfe35b4af7f072c",
+      "remote_blob_sha": "358d27910e3bfa91f9c5197acdfe35b4af7f072c",
+      "verified_by": "assets/characters/v2_foot_contact exact recursive Git tree"
+    },
+    {
+      "path": "assets/characters/v2_foot_contact/parts/07_Equipment_BoneBound.gltf",
+      "local_blob_sha": "fd4af00e5528e732fb11a83735fee3040e85881a",
+      "remote_blob_sha": "fd4af00e5528e732fb11a83735fee3040e85881a",
+      "verified_by": "assets/characters/v2_foot_contact exact recursive Git tree"
+    },
+    {
+      "path": "assets/characters/v2_foot_contact/parts/08_Equipment_BoneBound__Pants_Charcoal.gltf",
+      "local_blob_sha": "91bb6e57fac569bad5c6d999e35d42f704d073d0",
+      "remote_blob_sha": "91bb6e57fac569bad5c6d999e35d42f704d073d0",
+      "verified_by": "assets/characters/v2_foot_contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/CHARACTER-V2-STUDY.md",
+      "local_blob_sha": "0db524de827183233f5dcdf618959814a237b951",
+      "remote_blob_sha": "0db524de827183233f5dcdf618959814a237b951",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "docs/DEVELOPMENT-PLAN-2026-10-14.md",
+      "local_blob_sha": "4ffe43aa0df88beebd36cb2012ade422d142add2",
+      "remote_blob_sha": "4ffe43aa0df88beebd36cb2012ade422d142add2",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "docs/REFACTOR-2026-10.md",
+      "local_blob_sha": "b30e18d856fd06a4d1dbce4a8d7909cf0613143a",
+      "remote_blob_sha": "b30e18d856fd06a4d1dbce4a8d7909cf0613143a",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/README.md",
+      "local_blob_sha": "b304e41fb55ada53d9232997a9b00ac72ae8e21b",
+      "remote_blob_sha": "b304e41fb55ada53d9232997a9b00ac72ae8e21b",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/reports/baseline.json",
+      "local_blob_sha": "1c1e057a3bb027e7fe86d8505e361fe568be6e94",
+      "remote_blob_sha": "1c1e057a3bb027e7fe86d8505e361fe568be6e94",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/reports/contact-two-cycles.json",
+      "local_blob_sha": "3b04ce66c506c063ac1d38b53646a5c17149740c",
+      "remote_blob_sha": "3b04ce66c506c063ac1d38b53646a5c17149740c",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/reports/foot_contact_bake.json",
+      "local_blob_sha": "b3e437d65e0837965b4d5db26c05cf727b03b326",
+      "remote_blob_sha": "b3e437d65e0837965b4d5db26c05cf727b03b326",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/reports/foot_contact_native.json",
+      "local_blob_sha": "eda440959fab68fe5ad71e0ea57f32fcbf3df33a",
+      "remote_blob_sha": "eda440959fab68fe5ad71e0ea57f32fcbf3df33a",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/reports/foot_contact_runtime_contract.json",
+      "local_blob_sha": "db10d09222d64a033dd4fa98aebda38faf8386f3",
+      "remote_blob_sha": "db10d09222d64a033dd4fa98aebda38faf8386f3",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/reports/foot_contact_test.json",
+      "local_blob_sha": "5c5dfdd71e9eb20708182d406bc008ad5b290034",
+      "remote_blob_sha": "5c5dfdd71e9eb20708182d406bc008ad5b290034",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/reports/log-normalization.json",
+      "local_blob_sha": "4d5bd7f869bab1c1a76d5919ed020b3c8a1860fa",
+      "remote_blob_sha": "4d5bd7f869bab1c1a76d5919ed020b3c8a1860fa",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/reports/motion-body-frames.json",
+      "local_blob_sha": "ddd33a49307558c9abc592fe52217d1a52d07d68",
+      "remote_blob_sha": "ddd33a49307558c9abc592fe52217d1a52d07d68",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/reports/motion-feet-frames.json",
+      "local_blob_sha": "df87ecf0b8187386598b0d4cabc839c4cb5b664f",
+      "remote_blob_sha": "df87ecf0b8187386598b0d4cabc839c4cb5b664f",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/reports/restoration-selected-files.json",
+      "local_blob_sha": "a621601f021221dfb9f5241ec0eb3916450c105d",
+      "remote_blob_sha": "a621601f021221dfb9f5241ec0eb3916450c105d",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/back-low-graphic.log",
+      "local_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "remote_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/baseline.log",
+      "local_blob_sha": "21f28a75b2993f799dd5566ecdbf8e6cbd49c39e",
+      "remote_blob_sha": "21f28a75b2993f799dd5566ecdbf8e6cbd49c39e",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/capture-driver.log",
+      "local_blob_sha": "466b740ef04d5e6f892770ee8b6d8dc3916230e4",
+      "remote_blob_sha": "466b740ef04d5e6f892770ee8b6d8dc3916230e4",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-driver.log",
+      "local_blob_sha": "2db907190e27e3bec004b0d7f7c5d52255787b55",
+      "remote_blob_sha": "2db907190e27e3bec004b0d7f7c5d52255787b55",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final-driver.log",
+      "local_blob_sha": "2db907190e27e3bec004b0d7f7c5d52255787b55",
+      "remote_blob_sha": "2db907190e27e3bec004b0d7f7c5d52255787b55",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/contact-metrics.json",
+      "local_blob_sha": "1254c4f41129184811d105cd0180ca533412294a",
+      "remote_blob_sha": "1254c4f41129184811d105cd0180ca533412294a",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/mismatched_bind-import.log",
+      "local_blob_sha": "2a1f5b9419ccc2ad7b1c3661b20d832698222fb2",
+      "remote_blob_sha": "2a1f5b9419ccc2ad7b1c3661b20d832698222fb2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/mismatched_bind-probe.log",
+      "local_blob_sha": "082e1bb6dbc3ca65f9fc21592f5873c846db0d75",
+      "remote_blob_sha": "082e1bb6dbc3ca65f9fc21592f5873c846db0d75",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/missing_clip-import.log",
+      "local_blob_sha": "2a1f5b9419ccc2ad7b1c3661b20d832698222fb2",
+      "remote_blob_sha": "2a1f5b9419ccc2ad7b1c3661b20d832698222fb2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/missing_clip-probe.log",
+      "local_blob_sha": "fd3bfcc6d9b81d2a6b3f94c5d51bbc53d0c83738",
+      "remote_blob_sha": "fd3bfcc6d9b81d2a6b3f94c5d51bbc53d0c83738",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/missing_module-import.log",
+      "local_blob_sha": "a3f3b7baef96f2c206b1ac9b69e79c8bf1e05c70",
+      "remote_blob_sha": "a3f3b7baef96f2c206b1ac9b69e79c8bf1e05c70",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/missing_module-probe.log",
+      "local_blob_sha": "d7cdf48c52ac681fca5fc0f713dd869bd3754305",
+      "remote_blob_sha": "d7cdf48c52ac681fca5fc0f713dd869bd3754305",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/positive-import.log",
+      "local_blob_sha": "2a1f5b9419ccc2ad7b1c3661b20d832698222fb2",
+      "remote_blob_sha": "2a1f5b9419ccc2ad7b1c3661b20d832698222fb2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/positive-probe.log",
+      "local_blob_sha": "9aed1e941620c63b052c778b2badbf26683ab151",
+      "remote_blob_sha": "9aed1e941620c63b052c778b2badbf26683ab151",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/summary.json",
+      "local_blob_sha": "1487fc9b949a6402299f3b326f69e303868b05bb",
+      "remote_blob_sha": "1487fc9b949a6402299f3b326f69e303868b05bb",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/contact-metrics.json",
+      "local_blob_sha": "1254c4f41129184811d105cd0180ca533412294a",
+      "remote_blob_sha": "1254c4f41129184811d105cd0180ca533412294a",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/mismatched_bind-import.log",
+      "local_blob_sha": "2a1f5b9419ccc2ad7b1c3661b20d832698222fb2",
+      "remote_blob_sha": "2a1f5b9419ccc2ad7b1c3661b20d832698222fb2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/mismatched_bind-probe.log",
+      "local_blob_sha": "082e1bb6dbc3ca65f9fc21592f5873c846db0d75",
+      "remote_blob_sha": "082e1bb6dbc3ca65f9fc21592f5873c846db0d75",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/missing_clip-import.log",
+      "local_blob_sha": "2a1f5b9419ccc2ad7b1c3661b20d832698222fb2",
+      "remote_blob_sha": "2a1f5b9419ccc2ad7b1c3661b20d832698222fb2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/missing_clip-probe.log",
+      "local_blob_sha": "fd3bfcc6d9b81d2a6b3f94c5d51bbc53d0c83738",
+      "remote_blob_sha": "fd3bfcc6d9b81d2a6b3f94c5d51bbc53d0c83738",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/missing_module-import.log",
+      "local_blob_sha": "a3f3b7baef96f2c206b1ac9b69e79c8bf1e05c70",
+      "remote_blob_sha": "a3f3b7baef96f2c206b1ac9b69e79c8bf1e05c70",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/missing_module-probe.log",
+      "local_blob_sha": "d7cdf48c52ac681fca5fc0f713dd869bd3754305",
+      "remote_blob_sha": "d7cdf48c52ac681fca5fc0f713dd869bd3754305",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/positive-import.log",
+      "local_blob_sha": "2a1f5b9419ccc2ad7b1c3661b20d832698222fb2",
+      "remote_blob_sha": "2a1f5b9419ccc2ad7b1c3661b20d832698222fb2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/positive-probe.log",
+      "local_blob_sha": "9aed1e941620c63b052c778b2badbf26683ab151",
+      "remote_blob_sha": "9aed1e941620c63b052c778b2badbf26683ab151",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/summary.json",
+      "local_blob_sha": "1487fc9b949a6402299f3b326f69e303868b05bb",
+      "remote_blob_sha": "1487fc9b949a6402299f3b326f69e303868b05bb",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-godot-01.log",
+      "local_blob_sha": "3e8e8a13da9bb17b8a6176cee8a3bdffda6500cd",
+      "remote_blob_sha": "3e8e8a13da9bb17b8a6176cee8a3bdffda6500cd",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-godot-02.log",
+      "local_blob_sha": "4448a5c92cb61072b023f04fed773b9bcc663f39",
+      "remote_blob_sha": "4448a5c92cb61072b023f04fed773b9bcc663f39",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-import-01.log",
+      "local_blob_sha": "ee9773b7720fc05d08dfe4ff23050518aab67e24",
+      "remote_blob_sha": "ee9773b7720fc05d08dfe4ff23050518aab67e24",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/contact-two-cycles.log",
+      "local_blob_sha": "f8fedb8edde052c773238c6ace3f69385be6c59d",
+      "remote_blob_sha": "f8fedb8edde052c773238c6ace3f69385be6c59d",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/feet-back-low-graphic.log",
+      "local_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "remote_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/feet-left-graphic.log",
+      "local_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "remote_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/feet-low-graphic.log",
+      "local_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "remote_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/feet-right-graphic.log",
+      "local_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "remote_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/feet-side-low-graphic.log",
+      "local_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "remote_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/feet-start-graphic.log",
+      "local_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "remote_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/foot-bake-01.log",
+      "local_blob_sha": "2da3378be9d5311727afa8a639b49675a50cbde5",
+      "remote_blob_sha": "2da3378be9d5311727afa8a639b49675a50cbde5",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/foot-bake-02.log",
+      "local_blob_sha": "78aa5e6d5aad87c35f3ff364a6c1d7b9a0207825",
+      "remote_blob_sha": "78aa5e6d5aad87c35f3ff364a6c1d7b9a0207825",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/foot-bake-03.log",
+      "local_blob_sha": "68375aed85a5dc12ddac791e55551c0b80fe26c0",
+      "remote_blob_sha": "68375aed85a5dc12ddac791e55551c0b80fe26c0",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/foot-bake-04.log",
+      "local_blob_sha": "74220240dcd3dfc43695dfb903ff458489f8479b",
+      "remote_blob_sha": "74220240dcd3dfc43695dfb903ff458489f8479b",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/foot-bake-05.log",
+      "local_blob_sha": "32e7281645fad8e9e2beef0238d80e3bc526d351",
+      "remote_blob_sha": "32e7281645fad8e9e2beef0238d80e3bc526d351",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/foot-native-01.log",
+      "local_blob_sha": "ab2f29e21dcd86d29cf958f6fd8b960934bf8067",
+      "remote_blob_sha": "ab2f29e21dcd86d29cf958f6fd8b960934bf8067",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/foot-test-01.log",
+      "local_blob_sha": "90200c9fd0f9153c0fdd689bd8d9588a1f5e64c7",
+      "remote_blob_sha": "90200c9fd0f9153c0fdd689bd8d9588a1f5e64c7",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/foot-test-04.log",
+      "local_blob_sha": "a8ca3b66ddc2b7d6857159af71cca9feacadda6f",
+      "remote_blob_sha": "a8ca3b66ddc2b7d6857159af71cca9feacadda6f",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/foot-test-05.log",
+      "local_blob_sha": "30f0c60194aa448db359465056af47a14fe4273c",
+      "remote_blob_sha": "30f0c60194aa448db359465056af47a14fe4273c",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/foot-test-06.log",
+      "local_blob_sha": "48656e8f01dda57df9861a40d1485dc4ae8fecb7",
+      "remote_blob_sha": "48656e8f01dda57df9861a40d1485dc4ae8fecb7",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/front-left-graphic.log",
+      "local_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "remote_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/front-low-graphic.log",
+      "local_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "remote_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/front-right-graphic.log",
+      "local_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "remote_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/front-start-graphic.log",
+      "local_blob_sha": "135c837b5a37f384c51532b0bd61677cb1a39d13",
+      "remote_blob_sha": "135c837b5a37f384c51532b0bd61677cb1a39d13",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/front-start-grid-graphic.log",
+      "local_blob_sha": "135c837b5a37f384c51532b0bd61677cb1a39d13",
+      "remote_blob_sha": "135c837b5a37f384c51532b0bd61677cb1a39d13",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/motion-body-encode.log",
+      "local_blob_sha": "81ce36cef198a0d97a74e75f85ded73f92914268",
+      "remote_blob_sha": "81ce36cef198a0d97a74e75f85ded73f92914268",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/motion-body-graphic.log",
+      "local_blob_sha": "2179e238cf459ab53be55317c8cd5d8c7a387a2b",
+      "remote_blob_sha": "2179e238cf459ab53be55317c8cd5d8c7a387a2b",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/motion-feet-encode.log",
+      "local_blob_sha": "d06292be0f79f493670b4baf6b7ee743c03e4113",
+      "remote_blob_sha": "d06292be0f79f493670b4baf6b7ee743c03e4113",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/motion-feet-graphic.log",
+      "local_blob_sha": "2179e238cf459ab53be55317c8cd5d8c7a387a2b",
+      "remote_blob_sha": "2179e238cf459ab53be55317c8cd5d8c7a387a2b",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/rebuild/add_animation_authoring.log",
+      "local_blob_sha": "7277b7f676f0ac1551e0bee74b43633dc8361301",
+      "remote_blob_sha": "7277b7f676f0ac1551e0bee74b43633dc8361301",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/rebuild/add_authoring_rig.log",
+      "local_blob_sha": "492b69dff5962077a2b1e3523d3b78b166a37900",
+      "remote_blob_sha": "492b69dff5962077a2b1e3523d3b78b166a37900",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/rebuild/bake_authoring_probes.log",
+      "local_blob_sha": "953106bc170b0a8e43c1b1a37aa113c0fa75ade3",
+      "remote_blob_sha": "953106bc170b0a8e43c1b1a37aa113c0fa75ade3",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/rebuild/build_character.log",
+      "local_blob_sha": "e517d2f1341990d56b86e7c322470d0c09094b6d",
+      "remote_blob_sha": "e517d2f1341990d56b86e7c322470d0c09094b6d",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/rebuild/create_foundation.log",
+      "local_blob_sha": "ccf4e7fb473443597a85590f4a5511c073dcdbe0",
+      "remote_blob_sha": "ccf4e7fb473443597a85590f4a5511c073dcdbe0",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/rebuild/test_animation_authoring.log",
+      "local_blob_sha": "a6cbd8daf9edf76548a82e523f317399af52e3cc",
+      "remote_blob_sha": "a6cbd8daf9edf76548a82e523f317399af52e3cc",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/rebuild/test_authoring_roundtrip.log",
+      "local_blob_sha": "d66d15cc08128c437b4ffe3565fd09b117c517f5",
+      "remote_blob_sha": "d66d15cc08128c437b4ffe3565fd09b117c517f5",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/side-flat-diagnostic.log",
+      "local_blob_sha": "135c837b5a37f384c51532b0bd61677cb1a39d13",
+      "remote_blob_sha": "135c837b5a37f384c51532b0bd61677cb1a39d13",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/side-low-graphic.log",
+      "local_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "remote_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/runs/xvfb.log",
+      "local_blob_sha": "7a95ade4b733404567705eb5390f85a340858ad8",
+      "remote_blob_sha": "7a95ade4b733404567705eb5390f85a340858ad8",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/back-low.svg",
+      "local_blob_sha": "e482c4562d6216d525c35edb03b9224c863b9131",
+      "remote_blob_sha": "e482c4562d6216d525c35edb03b9224c863b9131",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/feet-back-low.svg",
+      "local_blob_sha": "5f3ebc2f4ecccb45c54f81c279882054dba2483d",
+      "remote_blob_sha": "5f3ebc2f4ecccb45c54f81c279882054dba2483d",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/feet-left.svg",
+      "local_blob_sha": "c800d776062b0f7fb417537eedf2a68abb030ac6",
+      "remote_blob_sha": "c800d776062b0f7fb417537eedf2a68abb030ac6",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/feet-low.svg",
+      "local_blob_sha": "725470d558fdcc005d318e4b57e4f79c2b7361c7",
+      "remote_blob_sha": "725470d558fdcc005d318e4b57e4f79c2b7361c7",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/feet-right.svg",
+      "local_blob_sha": "688fef8e3335e4100ce5bc642787616e31ddc404",
+      "remote_blob_sha": "688fef8e3335e4100ce5bc642787616e31ddc404",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/feet-side-low.svg",
+      "local_blob_sha": "8f4d09718353661d31427632f6d8d484a883715e",
+      "remote_blob_sha": "8f4d09718353661d31427632f6d8d484a883715e",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/feet-start.svg",
+      "local_blob_sha": "0dd8f6f9870c5ac2493cf817bb00607180eb8cb4",
+      "remote_blob_sha": "0dd8f6f9870c5ac2493cf817bb00607180eb8cb4",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/front-left.svg",
+      "local_blob_sha": "42eaad8149b720188ca62e87a33da3c015607da4",
+      "remote_blob_sha": "42eaad8149b720188ca62e87a33da3c015607da4",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/front-low.svg",
+      "local_blob_sha": "23912279b7eb66f301d093b498b8c5ce5faac7ab",
+      "remote_blob_sha": "23912279b7eb66f301d093b498b8c5ce5faac7ab",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/front-right.svg",
+      "local_blob_sha": "ec754c6d45d80aca69fc9c60980c59ad2fde653f",
+      "remote_blob_sha": "ec754c6d45d80aca69fc9c60980c59ad2fde653f",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/front-start.svg",
+      "local_blob_sha": "32ab5068aa13efa8353bdd1988d07099e8c01da6",
+      "remote_blob_sha": "32ab5068aa13efa8353bdd1988d07099e8c01da6",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/motion-body-0.svg",
+      "local_blob_sha": "130d4f30aa72852d7d814ce3557798debc5d98af",
+      "remote_blob_sha": "130d4f30aa72852d7d814ce3557798debc5d98af",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/motion-body-1.svg",
+      "local_blob_sha": "ea10d7ba130fa6769f11cc5ac1253add71a91732",
+      "remote_blob_sha": "ea10d7ba130fa6769f11cc5ac1253add71a91732",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/motion-body-2.svg",
+      "local_blob_sha": "d7fcab866b11caf3113207b0ccee5cc5168a4e35",
+      "remote_blob_sha": "d7fcab866b11caf3113207b0ccee5cc5168a4e35",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/motion-body-3.svg",
+      "local_blob_sha": "22e64a327b384245451820a187b7aaf1b52f5595",
+      "remote_blob_sha": "22e64a327b384245451820a187b7aaf1b52f5595",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/motion-body.html",
+      "local_blob_sha": "8de93b4f9c943bbada66371c2c7963b97619e7e8",
+      "remote_blob_sha": "8de93b4f9c943bbada66371c2c7963b97619e7e8",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/motion-feet-0.svg",
+      "local_blob_sha": "82010e4a2fdf0b95f39c3e422b46fdbb444b4950",
+      "remote_blob_sha": "82010e4a2fdf0b95f39c3e422b46fdbb444b4950",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/motion-feet-1.svg",
+      "local_blob_sha": "dd451fc17377e4a472b9b7c8c62b63ceba749d8b",
+      "remote_blob_sha": "dd451fc17377e4a472b9b7c8c62b63ceba749d8b",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/motion-feet-2.svg",
+      "local_blob_sha": "6664a774ac5e4836f45d6e974ecdaee32ac116d5",
+      "remote_blob_sha": "6664a774ac5e4836f45d6e974ecdaee32ac116d5",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/motion-feet-3.svg",
+      "local_blob_sha": "cc674d50866e9c837ae250cb66382da8be94db1e",
+      "remote_blob_sha": "cc674d50866e9c837ae250cb66382da8be94db1e",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/motion-feet.html",
+      "local_blob_sha": "a72779d4e69c60470cae45dfbf86470b7b990730",
+      "remote_blob_sha": "a72779d4e69c60470cae45dfbf86470b7b990730",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/side-flat-diagnostic.svg",
+      "local_blob_sha": "e5d8c0ba10b08097a2d315eb5ab6dc0b45c95985",
+      "remote_blob_sha": "e5d8c0ba10b08097a2d315eb5ab6dc0b45c95985",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/views/side-low.svg",
+      "local_blob_sha": "9e975373ae8dc07f2a17b38560ee167b2c8f9fca",
+      "remote_blob_sha": "9e975373ae8dc07f2a17b38560ee167b2c8f9fca",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "docs/qa/character-v2-foot-contact/visual-review.json",
+      "local_blob_sha": "21c323907067ad277376b3c6603113d7915d6fdb",
+      "remote_blob_sha": "21c323907067ad277376b3c6603113d7915d6fdb",
+      "verified_by": "docs/qa/character-v2-foot-contact exact recursive Git tree"
+    },
+    {
+      "path": "scenes/labs/character_v2_foot_contact_lab.tscn",
+      "local_blob_sha": "f895733f77043328817b91ffd22dc7d73e2ea337",
+      "remote_blob_sha": "f895733f77043328817b91ffd22dc7d73e2ea337",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "scripts/characters/v2/character_v2_foot_contact_lab.gd",
+      "local_blob_sha": "0a082dbde2cf2c29294fab98f957b31c1d514719",
+      "remote_blob_sha": "0a082dbde2cf2c29294fab98f957b31c1d514719",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "scripts/characters/v2/character_v2_foot_contact_lab.gd.uid",
+      "local_blob_sha": "fa6f80efe3cbf1771298056fe56be29a13c9d04f",
+      "remote_blob_sha": "fa6f80efe3cbf1771298056fe56be29a13c9d04f",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "start-character-v2-foot-contact-lab.bat",
+      "local_blob_sha": "9a79f2e78175e95ecc2132d24238f057a3e3ab07",
+      "remote_blob_sha": "9a79f2e78175e95ecc2132d24238f057a3e3ab07",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "tests/character_v2_foot_contact_probe.gd",
+      "local_blob_sha": "56e2feba2f5cea6c65d89f03704fde49a10bf36c",
+      "remote_blob_sha": "56e2feba2f5cea6c65d89f03704fde49a10bf36c",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "tests/character_v2_foot_contact_probe.gd.uid",
+      "local_blob_sha": "95c82df25cc4e19c82109332fd003432b8e71729",
+      "remote_blob_sha": "95c82df25cc4e19c82109332fd003432b8e71729",
+      "verified_by": "GitHub directory blob SHA"
+    },
+    {
+      "path": "tests/character_v2_foot_contact_probe.tscn",
+      "local_blob_sha": "c6b29f278fc1af5c39ba6c7372555f553b1f8208",
+      "remote_blob_sha": "c6b29f278fc1af5c39ba6c7372555f553b1f8208",
+      "verified_by": "GitHub directory blob SHA"
+    }
+  ],
+  "verified_paths": 127,
+  "mismatches": 0,
+  "whitespace_check": {
+    "command": "git diff --no-index --check [base or /dev/null] [file]",
+    "checked_paths": 127,
+    "non_eof_whitespace_errors": 0,
+    "raw_log_eof_blank_warnings": [
+      {
+        "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/mismatched_bind-import.log",
+        "exit_code": 3,
+        "diagnostics": "/data/cqb-rig-stage/docs/qa/character-v2-foot-contact/runs/contact-clean-final/mismatched_bind-import.log:118: new blank line at EOF.\n"
+      },
+      {
+        "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/missing_clip-import.log",
+        "exit_code": 3,
+        "diagnostics": "/data/cqb-rig-stage/docs/qa/character-v2-foot-contact/runs/contact-clean-final/missing_clip-import.log:118: new blank line at EOF.\n"
+      },
+      {
+        "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/missing_module-import.log",
+        "exit_code": 3,
+        "diagnostics": "/data/cqb-rig-stage/docs/qa/character-v2-foot-contact/runs/contact-clean-final/missing_module-import.log:109: new blank line at EOF.\n"
+      },
+      {
+        "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/positive-import.log",
+        "exit_code": 3,
+        "diagnostics": "/data/cqb-rig-stage/docs/qa/character-v2-foot-contact/runs/contact-clean-final/positive-import.log:118: new blank line at EOF.\n"
+      },
+      {
+        "path": "docs/qa/character-v2-foot-contact/runs/contact-clean-final/positive-probe.log",
+        "exit_code": 3,
+        "diagnostics": "/data/cqb-rig-stage/docs/qa/character-v2-foot-contact/runs/contact-clean-final/positive-probe.log:5: new blank line at EOF.\n"
+      },
+      {
+        "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/mismatched_bind-import.log",
+        "exit_code": 3,
+        "diagnostics": "/data/cqb-rig-stage/docs/qa/character-v2-foot-contact/runs/contact-clean/mismatched_bind-import.log:118: new blank line at EOF.\n"
+      },
+      {
+        "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/missing_clip-import.log",
+        "exit_code": 3,
+        "diagnostics": "/data/cqb-rig-stage/docs/qa/character-v2-foot-contact/runs/contact-clean/missing_clip-import.log:118: new blank line at EOF.\n"
+      },
+      {
+        "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/missing_module-import.log",
+        "exit_code": 3,
+        "diagnostics": "/data/cqb-rig-stage/docs/qa/character-v2-foot-contact/runs/contact-clean/missing_module-import.log:109: new blank line at EOF.\n"
+      },
+      {
+        "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/positive-import.log",
+        "exit_code": 3,
+        "diagnostics": "/data/cqb-rig-stage/docs/qa/character-v2-foot-contact/runs/contact-clean/positive-import.log:118: new blank line at EOF.\n"
+      },
+      {
+        "path": "docs/qa/character-v2-foot-contact/runs/contact-clean/positive-probe.log",
+        "exit_code": 3,
+        "diagnostics": "/data/cqb-rig-stage/docs/qa/character-v2-foot-contact/runs/contact-clean/positive-probe.log:5: new blank line at EOF.\n"
+      }
+    ],
+    "exit_semantics": "--no-index returns1 for ordinary differences;3 here is difference plus EOF-blank warning. Initial audit assertion incorrectly expected0, then corrected; ten log EOF blank-line warnings preserved.",
+    "existing_docs": "Only appended diff checked; main prefix retained byte-for-byte except terminal blank separator"
+  },
+  "parallel_boundaries": {
+    "service_wing_pr3": "unchanged branch d136cf86e395262d3c92752aa0bbb81e45719b67 at last check",
+    "weapon_pr5": "merged to main 1304eb8 by parallel work; preserved through ordinary merge, not reimplemented",
+    "assets/models": "1dcdfd0b2b1faee7d7644d4588fe10130ce03deb identical main/head",
+    "assets/environment": "6892593e772ccec7a28155bedc8bedeb116ec806 identical main/head",
+    "original_v2_tree": "d54c47c9e5e2d4a5e66373846022d1643a5d3ee6",
+    "original_authoring_probes_tree": "ff87fc04788ff1c04d99058d8fef008018dfd78c",
+    "original_loader_blob": "c5b450247867974291c32465f8a2da699d526e17",
+    "production_actors_maps_weapons_rules": "No payload paths in these boundaries"
+  },
+  "checks": "GitHub check-runs read403 this run; not CI acceptance; no protection bypass",
+  "acceptance": {
+    "clean_fixture": "1111/0 + three explicit resource rejections",
+    "60hz_two_cycles": "2263/0,481 samples",
+    "visual": "21 images individually viewed; two481-frame real-rendered sequences,15Hz chronological sheets inspected; not human real-time viewing"
+  },
+  "limitations": [
+    "main verify/ops/UI/Buddy not rerun",
+    "Windows4060 and real audio untested",
+    "Linux llvmpipe Compatibility + Dummy audio; V-Sync warning retained",
+    "Source blends not in full binary Git LFS chain",
+    "No general foot grounding/gait/crouch transition/reload/production integration"
+  ],
+  "audit_self_scope": "This file records the prior audited content commit; its own publication commit is identified by PR history, not a recursive self-hash."
+}

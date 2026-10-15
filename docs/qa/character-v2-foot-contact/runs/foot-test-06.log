@@ -1,0 +1,9 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+FOOT_CONTACT_TEST_DONE {"samples": 193, "footwear_vertex_counts": {"L": 504, "R": 504}, "support_vertex_counts": {"L": 10, "R": 10}, "thresholds_m": {"penetration": 0.001, "gap": 0.002, "drift": 0.002, "step": 0.02, "seam": 0.006}, "metrics": {"minimum_footwear_height_m": 0.0004897871986031532, "maximum_support_gap_m": 0.0005004890263080597, "maximum_support_horizontal_drift_m": 4.07042476860122e-06, "maximum_vertex_step_m": 0.0007043871391995214, "maximum_leg_seam_m": 3.495329711973983e-05}, "failures": [], "source_sha256": "9229a0d061b58c33f6a944e7c53968500c56e46c7705be2eb650644ea194c2ea", "clip": "standing_weight_shift", "scope": "standing two-foot contact only; not gait, transitions or production integration"}
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/vercel/sandbox/data/cqb-rig-stage/art_sources/characters/v2/source/foot_contact.generated.blend"
+
+Blender quit

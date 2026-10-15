@@ -1,0 +1,4561 @@
+{
+  "samples": 193,
+  "footwear_vertex_counts": {
+    "L": 504,
+    "R": 504
+  },
+  "support_vertex_counts": {
+    "L": 10,
+    "R": 10
+  },
+  "thresholds_m": {
+    "penetration": 0.001,
+    "gap": 0.002,
+    "drift": 0.002,
+    "step": 0.02,
+    "seam": 0.006
+  },
+  "metrics": {
+    "minimum_footwear_height_m": 0.0004897871986031532,
+    "maximum_support_gap_m": 0.0005004890263080597,
+    "maximum_support_horizontal_drift_m": 4.07042476860122e-06,
+    "maximum_vertex_step_m": 0.0007043871391995214,
+    "maximum_leg_seam_m": 3.495329711973983e-05
+  },
+  "failures": [],
+  "rows": [
+    {
+      "frame": 0.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001649260520935,
+          "maximum_support_height_m": 0.0005002206889912486,
+          "maximum_support_horizontal_drift_m": 0.0
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000500071793794632,
+          "maximum_support_height_m": 0.0005001571262255311,
+          "maximum_support_horizontal_drift_m": 0.0
+        }
+      },
+      "maximum_vertex_step_m": 0.0,
+      "maximum_leg_seam_m": 6.1202421902312114e-06,
+      "pelvis": [
+        0.0,
+        0.066585972905159,
+        0.9425536394119263
+      ]
+    },
+    {
+      "frame": 0.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000743549317122,
+          "maximum_support_height_m": 0.0005001256940886378,
+          "maximum_support_horizontal_drift_m": 5.819089469244073e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000215023756027,
+          "maximum_support_height_m": 0.0005001112585887313,
+          "maximum_support_horizontal_drift_m": 1.2818463544611077e-07
+        }
+      },
+      "maximum_vertex_step_m": 5.4567885457205205e-05,
+      "maximum_leg_seam_m": 6.103787901745406e-06,
+      "pelvis": [
+        3.497080342640402e-06,
+        0.06658598780632019,
+        0.942529559135437
+      ]
+    },
+    {
+      "frame": 1.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000743549317122,
+          "maximum_support_height_m": 0.0005001594545319676,
+          "maximum_support_horizontal_drift_m": 5.3726900748371916e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001209210604429,
+          "maximum_support_height_m": 0.0005001759855076671,
+          "maximum_support_horizontal_drift_m": 1.0848209096909341e-07
+        }
+      },
+      "maximum_vertex_step_m": 5.457375081361612e-05,
+      "maximum_leg_seam_m": 6.128532873320483e-06,
+      "pelvis": [
+        6.994160685280804e-06,
+        0.06658600270748138,
+        0.9425054788589478
+      ]
+    },
+    {
+      "frame": 1.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004997604992240667,
+          "maximum_support_height_m": 0.0004998537478968501,
+          "maximum_support_horizontal_drift_m": 6.664001874625056e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004994415212422609,
+          "maximum_support_height_m": 0.0004994699265807867,
+          "maximum_support_horizontal_drift_m": 2.2413743967549985e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00016350638950486955,
+      "maximum_leg_seam_m": 6.114598771459463e-06,
+      "pelvis": [
+        3.1294406653614715e-05,
+        0.06658599525690079,
+        0.9424333572387695
+      ]
+    },
+    {
+      "frame": 2.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005002892576158047,
+          "maximum_support_height_m": 0.0005003667902201414,
+          "maximum_support_horizontal_drift_m": 1.4975481660844222e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000500100664794445,
+          "maximum_support_height_m": 0.0005001617828384042,
+          "maximum_support_horizontal_drift_m": 1.0745380149674383e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00016392920761190574,
+      "maximum_leg_seam_m": 6.102082650199608e-06,
+      "pelvis": [
+        5.559465353144333e-05,
+        0.06658598780632019,
+        0.9423611760139465
+      ]
+    },
+    {
+      "frame": 2.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004987942520529032,
+          "maximum_support_height_m": 0.0004988679429516196,
+          "maximum_support_horizontal_drift_m": 1.1880113720224779e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004988010041415691,
+          "maximum_support_height_m": 0.0004988717846572399,
+          "maximum_support_horizontal_drift_m": 3.0946021768837125e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0002668800182943316,
+      "maximum_leg_seam_m": 6.100224003685615e-06,
+      "pelvis": [
+        0.00012061211600666866,
+        0.06658598780632019,
+        0.9422412514686584
+      ]
+    },
+    {
+      "frame": 3.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001502577215433,
+          "maximum_support_height_m": 0.0005002012476325035,
+          "maximum_support_horizontal_drift_m": 1.043081283569336e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001258105039597,
+          "maximum_support_height_m": 0.0005002038087695837,
+          "maximum_support_horizontal_drift_m": 7.950817056689195e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0002679638508394733,
+      "maximum_leg_seam_m": 6.145758153118448e-06,
+      "pelvis": [
+        0.0001856295857578516,
+        0.06658598780632019,
+        0.9421213269233704
+      ]
+    },
+    {
+      "frame": 3.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004973758477717638,
+          "maximum_support_height_m": 0.0004975104238837957,
+          "maximum_support_horizontal_drift_m": 1.7943374184954607e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004980848170816898,
+          "maximum_support_height_m": 0.0004981495440006256,
+          "maximum_support_horizontal_drift_m": 5.080072263995047e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00035984904348892744,
+      "maximum_leg_seam_m": 6.1090061510193524e-06,
+      "pelvis": [
+        0.000309534661937505,
+        0.0665859803557396,
+        0.9419541358947754
+      ]
+    },
+    {
+      "frame": 4.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999665543437004,
+          "maximum_support_height_m": 0.0005000734236091375,
+          "maximum_support_horizontal_drift_m": 9.541398640621973e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000284872949123,
+          "maximum_support_height_m": 0.0005000879755243659,
+          "maximum_support_horizontal_drift_m": 7.77863451012265e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0003619717447735347,
+      "maximum_leg_seam_m": 6.138239628052911e-06,
+      "pelvis": [
+        0.00043343970901332796,
+        0.066585972905159,
+        0.9417870044708252
+      ]
+    },
+    {
+      "frame": 4.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004957236815243959,
+          "maximum_support_height_m": 0.0004959335783496499,
+          "maximum_support_horizontal_drift_m": 2.4027400458748785e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004969683941453695,
+          "maximum_support_height_m": 0.0004970510490238667,
+          "maximum_support_horizontal_drift_m": 8.344982877131202e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0004395158480095655,
+      "maximum_leg_seam_m": 6.058424004426078e-06,
+      "pelvis": [
+        0.0006318723317235708,
+        0.0665859803557396,
+        0.9415732622146606
+      ]
+    },
+    {
+      "frame": 5.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999469965696335,
+          "maximum_support_height_m": 0.0005000315140932798,
+          "maximum_support_horizontal_drift_m": 6.143906154658885e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004997446667402983,
+          "maximum_support_height_m": 0.0004998052027076483,
+          "maximum_support_horizontal_drift_m": 1.2818463544611077e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00044286090724912793,
+      "maximum_leg_seam_m": 6.054026560929344e-06,
+      "pelvis": [
+        0.0008303049253299832,
+        0.06658598780632019,
+        0.9413595795631409
+      ]
+    },
+    {
+      "frame": 5.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004944654647260904,
+          "maximum_support_height_m": 0.0004946984117850661,
+          "maximum_support_horizontal_drift_m": 3.397987559733206e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004961113445460796,
+          "maximum_support_height_m": 0.0004962466191500425,
+          "maximum_support_horizontal_drift_m": 1.258470111848348e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005060369058478282,
+      "maximum_leg_seam_m": 6.096472643758974e-06,
+      "pelvis": [
+        0.0011156860273331404,
+        0.06658598780632019,
+        0.9411002397537231
+      ]
+    },
+    {
+      "frame": 6.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001300014555454,
+          "maximum_support_height_m": 0.000500232563354075,
+          "maximum_support_horizontal_drift_m": 6.95583252740735e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999714437872171,
+          "maximum_support_height_m": 0.0005000017117708921,
+          "maximum_support_horizontal_drift_m": 1.1638178938488147e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005103286761725431,
+      "maximum_leg_seam_m": 6.133043352681373e-06,
+      "pelvis": [
+        0.0014010672457516193,
+        0.06658598780632019,
+        0.9408409595489502
+      ]
+    },
+    {
+      "frame": 6.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004931071307510138,
+          "maximum_support_height_m": 0.0004934590542688966,
+          "maximum_support_horizontal_drift_m": 6.252386782328213e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004955350887030363,
+          "maximum_support_height_m": 0.0004957423079758883,
+          "maximum_support_horizontal_drift_m": 1.6375691416485604e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005598492409315693,
+      "maximum_leg_seam_m": 6.156324919545562e-06,
+      "pelvis": [
+        0.001782036037184298,
+        0.06658598780632019,
+        0.9405370950698853
+      ]
+    },
+    {
+      "frame": 7.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998729564249516,
+          "maximum_support_height_m": 0.0004999443190172315,
+          "maximum_support_horizontal_drift_m": 1.043081283569336e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000205710530281,
+          "maximum_support_height_m": 0.000500068417750299,
+          "maximum_support_horizontal_drift_m": 1.2038222426218186e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005650231017857972,
+      "maximum_leg_seam_m": 6.185732085387607e-06,
+      "pelvis": [
+        0.0021630048286169767,
+        0.06658598780632019,
+        0.9402332901954651
+      ]
+    },
+    {
+      "frame": 7.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004921434447169304,
+          "maximum_support_height_m": 0.0004925883840769529,
+          "maximum_support_horizontal_drift_m": 9.64101962452099e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004950753645971417,
+          "maximum_support_height_m": 0.0004953464958816767,
+          "maximum_support_horizontal_drift_m": 2.0257360004747667e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006028367878481955,
+      "maximum_leg_seam_m": 6.186436018533195e-06,
+      "pelvis": [
+        0.0026440024375915527,
+        0.06658598780632019,
+        0.939886212348938
+      ]
+    },
+    {
+      "frame": 8.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000922828912735,
+          "maximum_support_height_m": 0.0005001927493140101,
+          "maximum_support_horizontal_drift_m": 4.78255905680635e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999134689569473,
+          "maximum_support_height_m": 0.0005000005476176739,
+          "maximum_support_horizontal_drift_m": 6.365778852490731e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0006085978889606556,
+      "maximum_leg_seam_m": 6.188531640058808e-06,
+      "pelvis": [
+        0.0031250000465661287,
+        0.06658598780632019,
+        0.9395391941070557
+      ]
+    },
+    {
+      "frame": 8.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004912631120532751,
+          "maximum_support_height_m": 0.0004917783662676811,
+          "maximum_support_horizontal_drift_m": 1.3123230675357158e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004948489367961884,
+          "maximum_support_height_m": 0.0004952107556164265,
+          "maximum_support_horizontal_drift_m": 2.4431344467875765e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006360675142330169,
+      "maximum_leg_seam_m": 6.1747875070032275e-06,
+      "pelvis": [
+        0.003706017043441534,
+        0.0665859803557396,
+        0.9391504526138306
+      ]
+    },
+    {
+      "frame": 9.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998198710381985,
+          "maximum_support_height_m": 0.0004998794756829739,
+          "maximum_support_horizontal_drift_m": 2.1073424255447017e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000350065529346,
+          "maximum_support_height_m": 0.0005001018289476633,
+          "maximum_support_horizontal_drift_m": 1.3328003749250113e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0006422722497509523,
+      "maximum_leg_seam_m": 6.153600640338963e-06,
+      "pelvis": [
+        0.004287033807486296,
+        0.066585972905159,
+        0.9387617111206055
+      ]
+    },
+    {
+      "frame": 9.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004905411042273045,
+          "maximum_support_height_m": 0.0004911264404654503,
+          "maximum_support_horizontal_drift_m": 1.7358453752049698e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004945804830640554,
+          "maximum_support_height_m": 0.0004950338043272495,
+          "maximum_support_horizontal_drift_m": 2.8515022822255515e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006620898912551625,
+      "maximum_leg_seam_m": 6.1416696170306645e-06,
+      "pelvis": [
+        0.004963532090187073,
+        0.06658598780632019,
+        0.9383329153060913
+      ]
+    },
+    {
+      "frame": 10.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001469980925322,
+          "maximum_support_height_m": 0.000500180060043931,
+          "maximum_support_horizontal_drift_m": 1.0848209096909341e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000440869480371,
+          "maximum_support_height_m": 0.0005001053214073181,
+          "maximum_support_horizontal_drift_m": 1.0745380149674383e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0006685489638460328,
+      "maximum_leg_seam_m": 6.130141557569835e-06,
+      "pelvis": [
+        0.0056400299072265625,
+        0.06658600270748138,
+        0.9379041194915771
+      ]
+    },
+    {
+      "frame": 10.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004903504159301519,
+          "maximum_support_height_m": 0.0004910242278128862,
+          "maximum_support_horizontal_drift_m": 2.094928517666188e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004943127278238535,
+          "maximum_support_height_m": 0.0004948277492076159,
+          "maximum_support_horizontal_drift_m": 3.1517717242342215e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006806891796342135,
+      "maximum_leg_seam_m": 6.0966445067808006e-06,
+      "pelvis": [
+        0.006403039209544659,
+        0.06658599525690079,
+        0.937437117099762
+      ]
+    },
+    {
+      "frame": 11.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000277888029814,
+          "maximum_support_height_m": 0.000500112771987915,
+          "maximum_support_horizontal_drift_m": 7.598131170262075e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001355893909931,
+          "maximum_support_height_m": 0.0005001717945560813,
+          "maximum_support_horizontal_drift_m": 9.541398640621973e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0006871340636361612,
+      "maximum_leg_seam_m": 6.097090076092633e-06,
+      "pelvis": [
+        0.007166048977524042,
+        0.06658598780632019,
+        0.936970055103302
+      ]
+    },
+    {
+      "frame": 11.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004900593776255846,
+          "maximum_support_height_m": 0.0004908053670078516,
+          "maximum_support_horizontal_drift_m": 2.5279574026934613e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004941807128489017,
+          "maximum_support_height_m": 0.0004947602283209562,
+          "maximum_support_horizontal_drift_m": 3.4701554036448465e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006925253448772379,
+      "maximum_leg_seam_m": 6.084299587649258e-06,
+      "pelvis": [
+        0.008002442307770252,
+        0.06658598780632019,
+        0.9364668130874634
+      ]
+    },
+    {
+      "frame": 12.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001372192054987,
+          "maximum_support_height_m": 0.0005002645775675774,
+          "maximum_support_horizontal_drift_m": 8.69677776838001e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000352393835783,
+          "maximum_support_height_m": 0.0005001261597499251,
+          "maximum_support_horizontal_drift_m": 6.664001874625056e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0006989092166900635,
+      "maximum_leg_seam_m": 6.15535686190297e-06,
+      "pelvis": [
+        0.008838835172355175,
+        0.06658598780632019,
+        0.93596351146698
+      ]
+    },
+    {
+      "frame": 12.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004901147913187742,
+          "maximum_support_height_m": 0.0004909412236884236,
+          "maximum_support_horizontal_drift_m": 2.8777403397582236e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004940109793096781,
+          "maximum_support_height_m": 0.000494649400934577,
+          "maximum_support_horizontal_drift_m": 3.7420684756085646e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.000698082988714551,
+      "maximum_leg_seam_m": 6.193387832610943e-06,
+      "pelvis": [
+        0.009731758385896683,
+        0.0665859803557396,
+        0.9354262351989746
+      ]
+    },
+    {
+      "frame": 13.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005002229008823633,
+          "maximum_support_height_m": 0.0005003151018172503,
+          "maximum_support_horizontal_drift_m": 1.3123389299071234e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005002722609788179,
+          "maximum_support_height_m": 0.0005002877442166209,
+          "maximum_support_horizontal_drift_m": 8.024520884654677e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0007043871391995214,
+      "maximum_leg_seam_m": 6.225406575289554e-06,
+      "pelvis": [
+        0.010624682530760765,
+        0.066585972905159,
+        0.9348889589309692
+      ]
+    },
+    {
+      "frame": 13.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004901993088424206,
+          "maximum_support_height_m": 0.0004910293500870466,
+          "maximum_support_horizontal_drift_m": 3.023836745592538e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004940363578498363,
+          "maximum_support_height_m": 0.0004947236739099026,
+          "maximum_support_horizontal_drift_m": 3.928556631895421e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006977389143794394,
+      "maximum_leg_seam_m": 6.183870318068481e-06,
+      "pelvis": [
+        0.011554142460227013,
+        0.066585972905159,
+        0.9343198537826538
+      ]
+    },
+    {
+      "frame": 14.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000517703592777,
+          "maximum_support_height_m": 0.0005001035751774907,
+          "maximum_support_horizontal_drift_m": 1.592752212765213e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000876262784004,
+          "maximum_support_height_m": 0.0005001734243705869,
+          "maximum_support_horizontal_drift_m": 8.940696716308594e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0007038560598643264,
+      "maximum_leg_seam_m": 6.143716484040043e-06,
+      "pelvis": [
+        0.012483603321015835,
+        0.066585972905159,
+        0.9337508082389832
+      ]
+    },
+    {
+      "frame": 14.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004902789369225502,
+          "maximum_support_height_m": 0.0004910732386633754,
+          "maximum_support_horizontal_drift_m": 3.1188667898061586e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004940314684063196,
+          "maximum_support_height_m": 0.0004946908447891474,
+          "maximum_support_horizontal_drift_m": 3.996417050701531e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006918207052808283,
+      "maximum_leg_seam_m": 6.176159518901549e-06,
+      "pelvis": [
+        0.013427171856164932,
+        0.066585972905159,
+        0.933152437210083
+      ]
+    },
+    {
+      "frame": 15.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005002124235033989,
+          "maximum_support_height_m": 0.000500289723277092,
+          "maximum_support_horizontal_drift_m": 4.712160915387242e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001507233828306,
+          "maximum_support_height_m": 0.0005002255784347653,
+          "maximum_support_horizontal_drift_m": 7.563807258101908e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.000697701588291265,
+      "maximum_leg_seam_m": 6.209852491176599e-06,
+      "pelvis": [
+        0.01437074039131403,
+        0.066585972905159,
+        0.9325540065765381
+      ]
+    },
+    {
+      "frame": 15.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004905578680336475,
+          "maximum_support_height_m": 0.0004913875600323081,
+          "maximum_support_horizontal_drift_m": 3.0921255938386215e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004936892073601484,
+          "maximum_support_height_m": 0.000494369538500905,
+          "maximum_support_horizontal_drift_m": 4.07042476860122e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006809631815329703,
+      "maximum_leg_seam_m": 6.186262163398399e-06,
+      "pelvis": [
+        0.015304358676075935,
+        0.0665859803557396,
+        0.931928813457489
+      ]
+    },
+    {
+      "frame": 16.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005002077668905258,
+          "maximum_support_height_m": 0.0005002892576158047,
+          "maximum_support_horizontal_drift_m": 1.3123389299071234e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000373348593712,
+          "maximum_support_height_m": 0.0005000876262784004,
+          "maximum_support_horizontal_drift_m": 1.2649541233740484e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0006864574325053039,
+      "maximum_leg_seam_m": 6.170326870970591e-06,
+      "pelvis": [
+        0.016237976029515266,
+        0.06658598780632019,
+        0.9313036203384399
+      ]
+    },
+    {
+      "frame": 16.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000491009559482336,
+          "maximum_support_height_m": 0.0004917341284453869,
+          "maximum_support_horizontal_drift_m": 2.9457602007750435e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004937968915328383,
+          "maximum_support_height_m": 0.0004944838583469391,
+          "maximum_support_horizontal_drift_m": 4.066597600083091e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006651788628906175,
+      "maximum_leg_seam_m": 6.3253976459286e-06,
+      "pelvis": [
+        0.0171368271112442,
+        0.06658599525690079,
+        0.9306543469429016
+      ]
+    },
+    {
+      "frame": 17.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001726094633341,
+          "maximum_support_height_m": 0.0005002074176445603,
+          "maximum_support_horizontal_drift_m": 1.1926748300777466e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001653917133808,
+          "maximum_support_height_m": 0.000500231166370213,
+          "maximum_support_horizontal_drift_m": 7.450580596923828e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0006703117654615142,
+      "maximum_leg_seam_m": 6.4807338597784594e-06,
+      "pelvis": [
+        0.018035678192973137,
+        0.06658600270748138,
+        0.9300051331520081
+      ]
+    },
+    {
+      "frame": 17.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004914714954793453,
+          "maximum_support_height_m": 0.0004921270301565528,
+          "maximum_support_horizontal_drift_m": 2.73407123217172e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004937500925734639,
+          "maximum_support_height_m": 0.0004943981766700745,
+          "maximum_support_horizontal_drift_m": 3.929388457262399e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.000645417803754546,
+      "maximum_leg_seam_m": 6.567884626620193e-06,
+      "pelvis": [
+        0.01887509599328041,
+        0.06658599525690079,
+        0.9293345808982849
+      ]
+    },
+    {
+      "frame": 18.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001239478588104,
+          "maximum_support_height_m": 0.0005002171965315938,
+          "maximum_support_horizontal_drift_m": 1.5840151626966372e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999160300940275,
+          "maximum_support_height_m": 0.0004999965894967318,
+          "maximum_support_horizontal_drift_m": 1.6429332696795422e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0006501364026231199,
+      "maximum_leg_seam_m": 6.6479684173414235e-06,
+      "pelvis": [
+        0.019714511930942535,
+        0.06658598780632019,
+        0.9286640286445618
+      ]
+    },
+    {
+      "frame": 18.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004919646307826042,
+          "maximum_support_height_m": 0.0004925813991576433,
+          "maximum_support_horizontal_drift_m": 2.3174090472992927e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004937924677506089,
+          "maximum_support_height_m": 0.000494376989081502,
+          "maximum_support_horizontal_drift_m": 3.7409037979344105e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006221747241644151,
+      "maximum_leg_seam_m": 6.879805618232031e-06,
+      "pelvis": [
+        0.020470883697271347,
+        0.06658598780632019,
+        0.9279749989509583
+      ]
+    },
+    {
+      "frame": 19.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999118391424417,
+          "maximum_support_height_m": 0.0004999492084607482,
+          "maximum_support_horizontal_drift_m": 1.884864366154897e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001358222216368,
+          "maximum_support_height_m": 0.0005001882091164589,
+          "maximum_support_horizontal_drift_m": 1.5359765386647212e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0006264672175539065,
+      "maximum_leg_seam_m": 7.119411831164302e-06,
+      "pelvis": [
+        0.02122725360095501,
+        0.06658598780632019,
+        0.9272860288619995
+      ]
+    },
+    {
+      "frame": 19.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004927031695842743,
+          "maximum_support_height_m": 0.0004932011943310499,
+          "maximum_support_horizontal_drift_m": 1.8009495889468256e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004937958437949419,
+          "maximum_support_height_m": 0.0004943071398884058,
+          "maximum_support_horizontal_drift_m": 3.442992619599698e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.000596360929794369,
+      "maximum_leg_seam_m": 7.2551520576180965e-06,
+      "pelvis": [
+        0.021878890693187714,
+        0.06658598780632019,
+        0.9265815615653992
+      ]
+    },
+    {
+      "frame": 20.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001015961170197,
+          "maximum_support_height_m": 0.0005001893732696772,
+          "maximum_support_horizontal_drift_m": 1.3738191809196602e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000499956076964736,
+          "maximum_support_height_m": 0.0004999941447749734,
+          "maximum_support_horizontal_drift_m": 1.431209796093296e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0006002729384587148,
+      "maximum_leg_seam_m": 7.3919917585862e-06,
+      "pelvis": [
+        0.02253052592277527,
+        0.06658598780632019,
+        0.9258770942687988
+      ]
+    },
+    {
+      "frame": 20.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004930177237838507,
+          "maximum_support_height_m": 0.0004934212192893028,
+          "maximum_support_horizontal_drift_m": 1.3695749990022487e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004937830381095409,
+          "maximum_support_height_m": 0.0004942112136632204,
+          "maximum_support_horizontal_drift_m": 3.066346163685772e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005678729688180629,
+      "maximum_leg_seam_m": 8.161566089388736e-06,
+      "pelvis": [
+        0.023058466613292694,
+        0.06658598780632019,
+        0.9251601099967957
+      ]
+    },
+    {
+      "frame": 21.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000939127057791,
+          "maximum_support_height_m": 0.000500180758535862,
+          "maximum_support_horizontal_drift_m": 6.50593981019146e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999218508601189,
+          "maximum_support_height_m": 0.0004999994998797774,
+          "maximum_support_horizontal_drift_m": 1.5200827839302395e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005714574141444494,
+      "maximum_leg_seam_m": 8.932914457544835e-06,
+      "pelvis": [
+        0.02358640916645527,
+        0.06658598780632019,
+        0.9244431853294373
+      ]
+    },
+    {
+      "frame": 21.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004937951453030109,
+          "maximum_support_height_m": 0.000494067557156086,
+          "maximum_support_horizontal_drift_m": 8.658796026683941e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004935674369335175,
+          "maximum_support_height_m": 0.0004938803613185883,
+          "maximum_support_horizontal_drift_m": 2.6489302671523676e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.000539857033005206,
+      "maximum_leg_seam_m": 9.886990634429083e-06,
+      "pelvis": [
+        0.023975122720003128,
+        0.0665859803557396,
+        0.9237168431282043
+      ]
+    },
+    {
+      "frame": 22.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998454824090004,
+          "maximum_support_height_m": 0.0004999286029487848,
+          "maximum_support_horizontal_drift_m": 1.999200562387517e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999185912311077,
+          "maximum_support_height_m": 0.0004999713273718953,
+          "maximum_support_horizontal_drift_m": 1.698993779866603e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005430866161412758,
+      "maximum_leg_seam_m": 1.0834679136101126e-05,
+      "pelvis": [
+        0.024363838136196136,
+        0.066585972905159,
+        0.9229905009269714
+      ]
+    },
+    {
+      "frame": 22.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004943409003317356,
+          "maximum_support_height_m": 0.0004944996908307076,
+          "maximum_support_horizontal_drift_m": 4.367495774679235e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004942157538607717,
+          "maximum_support_height_m": 0.0004944363608956337,
+          "maximum_support_horizontal_drift_m": 2.08291704429581e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005290538665120413,
+      "maximum_leg_seam_m": 1.157160593504647e-05,
+      "pelvis": [
+        0.024601800367236137,
+        0.0665859803557396,
+        0.9222579002380371
+      ]
+    },
+    {
+      "frame": 23.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999835509806871,
+          "maximum_support_height_m": 0.0005000534001737833,
+          "maximum_support_horizontal_drift_m": 1.164413959390505e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005002040416002274,
+          "maximum_support_height_m": 0.0005002375692129135,
+          "maximum_support_horizontal_drift_m": 1.6743097494724565e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005319499614524937,
+      "maximum_leg_seam_m": 1.2302009631727438e-05,
+      "pelvis": [
+        0.02483976259827614,
+        0.06658598780632019,
+        0.921525239944458
+      ]
+    },
+    {
+      "frame": 23.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004948507994413376,
+          "maximum_support_height_m": 0.0004948920104652643,
+          "maximum_support_horizontal_drift_m": 5.057621821307283e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004942863015457988,
+          "maximum_support_height_m": 0.0004943967796862125,
+          "maximum_support_horizontal_drift_m": 1.5035596542515282e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005282736817834211,
+      "maximum_leg_seam_m": 1.291929201851591e-05,
+      "pelvis": [
+        0.02491988241672516,
+        0.0665859803557396,
+        0.9207894206047058
+      ]
+    },
+    {
+      "frame": 24.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999191733077168,
+          "maximum_support_height_m": 0.0004999565426260233,
+          "maximum_support_horizontal_drift_m": 1.8685961073613842e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001446697860956,
+          "maximum_support_height_m": 0.0005001833196729422,
+          "maximum_support_horizontal_drift_m": 1.3328003749250113e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005310550277191178,
+      "maximum_leg_seam_m": 1.3538141927487762e-05,
+      "pelvis": [
+        0.02500000037252903,
+        0.066585972905159,
+        0.9200536608695984
+      ]
+    },
+    {
+      "frame": 24.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004951520822942257,
+          "maximum_support_height_m": 0.0004952233284711838,
+          "maximum_support_horizontal_drift_m": 8.886203499046388e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004938649944961071,
+          "maximum_support_height_m": 0.0004939185455441475,
+          "maximum_support_horizontal_drift_m": 1.0227544186365857e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005273578681344115,
+      "maximum_leg_seam_m": 1.5227789733968133e-05,
+      "pelvis": [
+        0.02491988241672516,
+        0.0665859803557396,
+        0.9193178415298462
+      ]
+    },
+    {
+      "frame": 25.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000500035472214222,
+          "maximum_support_height_m": 0.000500083900988102,
+          "maximum_support_horizontal_drift_m": 2.0607287713794903e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004998841322958469,
+          "maximum_support_height_m": 0.000499970861710608,
+          "maximum_support_horizontal_drift_m": 1.744136200952474e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005302312221467989,
+      "maximum_leg_seam_m": 1.6919856002050274e-05,
+      "pelvis": [
+        0.02483976259827614,
+        0.06658598780632019,
+        0.9185820817947388
+      ]
+    },
+    {
+      "frame": 25.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004958938807249069,
+          "maximum_support_height_m": 0.0004960444057360291,
+          "maximum_support_horizontal_drift_m": 1.3285661728722078e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004939129576086998,
+          "maximum_support_height_m": 0.0004940860671922565,
+          "maximum_support_horizontal_drift_m": 6.531061828378179e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005290650463976172,
+      "maximum_leg_seam_m": 2.1763272362003974e-05,
+      "pelvis": [
+        0.024601800367236137,
+        0.06658598780632019,
+        0.9178494215011597
+      ]
+    },
+    {
+      "frame": 26.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999972879886627,
+          "maximum_support_height_m": 0.0005000554956495762,
+          "maximum_support_horizontal_drift_m": 8.72068100476237e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000361707061529,
+          "maximum_support_height_m": 0.000500085880048573,
+          "maximum_support_horizontal_drift_m": 1.0023731028343521e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005321932645456185,
+      "maximum_leg_seam_m": 2.662073082126058e-05,
+      "pelvis": [
+        0.024363838136196136,
+        0.06658598780632019,
+        0.9171168208122253
+      ]
+    },
+    {
+      "frame": 26.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004963362589478493,
+          "maximum_support_height_m": 0.0004965520929545164,
+          "maximum_support_horizontal_drift_m": 1.7198580445366918e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004940296057611704,
+          "maximum_support_height_m": 0.000494306324981153,
+          "maximum_support_horizontal_drift_m": 5.538042168065349e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005304820718385149,
+      "maximum_leg_seam_m": 3.078211308603783e-05,
+      "pelvis": [
+        0.023975122720003128,
+        0.06658599525690079,
+        0.9163904786109924
+      ]
+    },
+    {
+      "frame": 27.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000500161899253726,
+          "maximum_support_height_m": 0.0005002431571483612,
+          "maximum_support_horizontal_drift_m": 2.017168159884346e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999658558517694,
+          "maximum_support_height_m": 0.0005000198725610971,
+          "maximum_support_horizontal_drift_m": 1.7329608424921346e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005334219854601611,
+      "maximum_leg_seam_m": 3.495329711973983e-05,
+      "pelvis": [
+        0.02358640916645527,
+        0.06658600270748138,
+        0.9156641364097595
+      ]
+    },
+    {
+      "frame": 27.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004962456878274679,
+          "maximum_support_height_m": 0.0004965213593095541,
+          "maximum_support_horizontal_drift_m": 2.1665982202996087e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004941786173731089,
+          "maximum_support_height_m": 0.0004945480031892657,
+          "maximum_support_horizontal_drift_m": 9.958447252189576e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005313624089860565,
+      "maximum_leg_seam_m": 2.411082197315812e-05,
+      "pelvis": [
+        0.023058466613292694,
+        0.06658599525690079,
+        0.9149471521377563
+      ]
+    },
+    {
+      "frame": 28.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000755190849304,
+          "maximum_support_height_m": 0.0005001332610845566,
+          "maximum_support_horizontal_drift_m": 1.6118070224511577e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001060198992491,
+          "maximum_support_height_m": 0.0005001480458304286,
+          "maximum_support_horizontal_drift_m": 1.0437463019879088e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005340877412970449,
+      "maximum_leg_seam_m": 1.3948861685828304e-05,
+      "pelvis": [
+        0.02253052592277527,
+        0.06658598780632019,
+        0.914230227470398
+      ]
+    },
+    {
+      "frame": 28.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004966796841472387,
+          "maximum_support_height_m": 0.000497033353894949,
+          "maximum_support_horizontal_drift_m": 2.342292383465161e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004942622035741806,
+          "maximum_support_height_m": 0.000494695152156055,
+          "maximum_support_horizontal_drift_m": 1.4454894438717097e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.000527825414109722,
+      "maximum_leg_seam_m": 1.8266639542613283e-05,
+      "pelvis": [
+        0.021878890693187714,
+        0.0665859803557396,
+        0.9135257005691528
+      ]
+    },
+    {
+      "frame": 29.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000500100664794445,
+          "maximum_support_height_m": 0.0005001171957701445,
+          "maximum_support_horizontal_drift_m": 1.3493575361575808e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004997516516596079,
+          "maximum_support_height_m": 0.000499773072078824,
+          "maximum_support_horizontal_drift_m": 1.884864366154897e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005302407406895739,
+      "maximum_leg_seam_m": 2.2588905337909737e-05,
+      "pelvis": [
+        0.02122725360095501,
+        0.066585972905159,
+        0.9128212332725525
+      ]
+    },
+    {
+      "frame": 29.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004968103021383286,
+          "maximum_support_height_m": 0.0004971863236278296,
+          "maximum_support_horizontal_drift_m": 2.5465404371395264e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004943592939525843,
+          "maximum_support_height_m": 0.0004948689602315426,
+          "maximum_support_horizontal_drift_m": 1.833270579574407e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005239396810596011,
+      "maximum_leg_seam_m": 2.752156584465644e-05,
+      "pelvis": [
+        0.020470883697271347,
+        0.066585972905159,
+        0.9121322631835938
+      ]
+    },
+    {
+      "frame": 30.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000499968882650137,
+          "maximum_support_height_m": 0.0004999793600291014,
+          "maximum_support_horizontal_drift_m": 1.7791917825131942e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001863464713097,
+          "maximum_support_height_m": 0.0005002443213015795,
+          "maximum_support_horizontal_drift_m": 1.9375091230788594e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005262805974521259,
+      "maximum_leg_seam_m": 3.245660012996669e-05,
+      "pelvis": [
+        0.019714511930942535,
+        0.0665859654545784,
+        0.911443293094635
+      ]
+    },
+    {
+      "frame": 30.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004970486043021083,
+          "maximum_support_height_m": 0.0004974314942955971,
+          "maximum_support_horizontal_drift_m": 2.5691002085159223e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004945313557982445,
+          "maximum_support_height_m": 0.0004950710572302341,
+          "maximum_support_horizontal_drift_m": 2.0085637721722687e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005290158628715643,
+      "maximum_leg_seam_m": 2.274560490652873e-05,
+      "pelvis": [
+        0.01887509599328041,
+        0.066585972905159,
+        0.9107726812362671
+      ]
+    },
+    {
+      "frame": 31.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998641088604927,
+          "maximum_support_height_m": 0.0004999419907107949,
+          "maximum_support_horizontal_drift_m": 1.592752212765213e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004998063668608665,
+          "maximum_support_height_m": 0.000499835005030036,
+          "maximum_support_horizontal_drift_m": 2.3868036984862905e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005311328608638478,
+      "maximum_leg_seam_m": 1.6453439627355143e-05,
+      "pelvis": [
+        0.018035678192973137,
+        0.066585972905159,
+        0.9101020097732544
+      ]
+    },
+    {
+      "frame": 31.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004972865572199225,
+          "maximum_support_height_m": 0.0004976694472134113,
+          "maximum_support_horizontal_drift_m": 2.594353787677922e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004947604611515999,
+          "maximum_support_height_m": 0.0004953544121235609,
+          "maximum_support_horizontal_drift_m": 2.2081891957333926e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.000511021607329703,
+      "maximum_leg_seam_m": 1.8235626323077482e-05,
+      "pelvis": [
+        0.0171368271112442,
+        0.066585972905159,
+        0.9094527959823608
+      ]
+    },
+    {
+      "frame": 32.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000405944883823,
+          "maximum_support_height_m": 0.0005000599194318056,
+          "maximum_support_horizontal_drift_m": 2.942979335784912e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004998110234737396,
+          "maximum_support_height_m": 0.000499880756251514,
+          "maximum_support_horizontal_drift_m": 1.4102081381341592e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005127834919138855,
+      "maximum_leg_seam_m": 2.0020325989860643e-05,
+      "pelvis": [
+        0.016237976029515266,
+        0.066585972905159,
+        0.9088035225868225
+      ]
+    },
+    {
+      "frame": 32.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004977110074833035,
+          "maximum_support_height_m": 0.0004980689845979214,
+          "maximum_support_horizontal_drift_m": 2.5668331495104623e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004950929433107376,
+          "maximum_support_height_m": 0.0004956885240972042,
+          "maximum_support_horizontal_drift_m": 2.3409529789275506e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0004963203968809746,
+      "maximum_leg_seam_m": 2.3797977338187478e-05,
+      "pelvis": [
+        0.015304358676075935,
+        0.0665859803557396,
+        0.908178448677063
+      ]
+    },
+    {
+      "frame": 33.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001602694392204,
+          "maximum_support_height_m": 0.0005002026446163654,
+          "maximum_support_horizontal_drift_m": 1.592752212765213e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004997181240469217,
+          "maximum_support_height_m": 0.0004998123040422797,
+          "maximum_support_horizontal_drift_m": 2.640492490927778e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0004978779171320749,
+      "maximum_leg_seam_m": 2.757263430111498e-05,
+      "pelvis": [
+        0.01437074039131403,
+        0.06658598780632019,
+        0.9075533151626587
+      ]
+    },
+    {
+      "frame": 33.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004979895893484354,
+          "maximum_support_height_m": 0.0004983618855476379,
+          "maximum_support_horizontal_drift_m": 2.405049263174679e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004954917822033167,
+          "maximum_support_height_m": 0.0004960750229656696,
+          "maximum_support_horizontal_drift_m": 2.3354569545443777e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0004774257077359679,
+      "maximum_leg_seam_m": 3.085699763941124e-05,
+      "pelvis": [
+        0.013427171856164932,
+        0.06658599525690079,
+        0.9069549441337585
+      ]
+    },
+    {
+      "frame": 34.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999572411179543,
+          "maximum_support_height_m": 0.0004999866941943765,
+          "maximum_support_horizontal_drift_m": 1.9155383307013573e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999665543437004,
+          "maximum_support_height_m": 0.0004999851807951927,
+          "maximum_support_horizontal_drift_m": 2.2413743967549985e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0004782173554164696,
+      "maximum_leg_seam_m": 3.4135550043778995e-05,
+      "pelvis": [
+        0.012483603321015835,
+        0.06658599525690079,
+        0.9063565135002136
+      ]
+    },
+    {
+      "frame": 34.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004979615332558751,
+          "maximum_support_height_m": 0.0004982948303222656,
+          "maximum_support_horizontal_drift_m": 2.2954076828019172e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004960722289979458,
+          "maximum_support_height_m": 0.0004965855041518807,
+          "maximum_support_horizontal_drift_m": 2.146698332466418e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0004519171301537215,
+      "maximum_leg_seam_m": 2.3469036842342906e-05,
+      "pelvis": [
+        0.011554142460227013,
+        0.06658598780632019,
+        0.9057874083518982
+      ]
+    },
+    {
+      "frame": 35.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001418758183718,
+          "maximum_support_height_m": 0.0005001730751246214,
+          "maximum_support_horizontal_drift_m": 1.7026655200163185e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000499931164085865,
+          "maximum_support_height_m": 0.0005000102100893855,
+          "maximum_support_horizontal_drift_m": 2.499000702984396e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00045264575378914785,
+      "maximum_leg_seam_m": 2.494747826736677e-05,
+      "pelvis": [
+        0.010624682530760765,
+        0.066585972905159,
+        0.9052183628082275
+      ]
+    },
+    {
+      "frame": 35.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004984274273738265,
+          "maximum_support_height_m": 0.0004986850544810295,
+          "maximum_support_horizontal_drift_m": 1.971833140082489e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004967125132679939,
+          "maximum_support_height_m": 0.0004971860907971859,
+          "maximum_support_horizontal_drift_m": 2.007416499217514e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0004238754338953918,
+      "maximum_leg_seam_m": 2.9239057574375398e-05,
+      "pelvis": [
+        0.009731758385896683,
+        0.0665859803557396,
+        0.9046810269355774
+      ]
+    },
+    {
+      "frame": 36.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001181270927191,
+          "maximum_support_height_m": 0.0005001770332455635,
+          "maximum_support_horizontal_drift_m": 1.3123389299071234e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001812241971493,
+          "maximum_support_height_m": 0.0005002644611522555,
+          "maximum_support_horizontal_drift_m": 1.301187962038292e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00042444631209044207,
+      "maximum_leg_seam_m": 3.353388797128146e-05,
+      "pelvis": [
+        0.008838835172355175,
+        0.06658598780632019,
+        0.904143750667572
+      ]
+    },
+    {
+      "frame": 36.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004986294079571962,
+          "maximum_support_height_m": 0.0004988573491573334,
+          "maximum_support_horizontal_drift_m": 1.7434358596801758e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004973041359335184,
+          "maximum_support_height_m": 0.0004977467469871044,
+          "maximum_support_horizontal_drift_m": 1.818872749790175e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0003997295336210181,
+      "maximum_leg_seam_m": 2.323087684764741e-05,
+      "pelvis": [
+        0.008002442307770252,
+        0.06658598780632019,
+        0.9036405086517334
+      ]
+    },
+    {
+      "frame": 37.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999239463359118,
+          "maximum_support_height_m": 0.0004999949596822262,
+          "maximum_support_horizontal_drift_m": 1.812804499357408e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001027602702379,
+          "maximum_support_height_m": 0.0005001559620723128,
+          "maximum_support_horizontal_drift_m": 1.9401723190754824e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0004002826064200663,
+      "maximum_leg_seam_m": 1.4831066843043491e-05,
+      "pelvis": [
+        0.007166048977524042,
+        0.06658598780632019,
+        0.9031372666358948
+      ]
+    },
+    {
+      "frame": 37.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004987290594726801,
+          "maximum_support_height_m": 0.0004989337176084518,
+          "maximum_support_horizontal_drift_m": 1.527755131707066e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004977826029062271,
+          "maximum_support_height_m": 0.0004981098463758826,
+          "maximum_support_horizontal_drift_m": 1.47161698243295e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.00035886761270574196,
+      "maximum_leg_seam_m": 1.5174981005000248e-05,
+      "pelvis": [
+        0.006403039209544659,
+        0.06658599525690079,
+        0.9026702642440796
+      ]
+    },
+    {
+      "frame": 38.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004997188225388527,
+          "maximum_support_height_m": 0.0004997439682483673,
+          "maximum_support_horizontal_drift_m": 2.3144818197204272e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999695811420679,
+          "maximum_support_height_m": 0.0004999877419322729,
+          "maximum_support_horizontal_drift_m": 2.8672637648722316e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00035926872691667636,
+      "maximum_leg_seam_m": 1.552633829897147e-05,
+      "pelvis": [
+        0.0056400299072265625,
+        0.06658600270748138,
+        0.9022032022476196
+      ]
+    },
+    {
+      "frame": 38.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004987828433513641,
+          "maximum_support_height_m": 0.0004989374428987503,
+          "maximum_support_horizontal_drift_m": 1.29642243340232e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004981949459761381,
+          "maximum_support_height_m": 0.0004984352272003889,
+          "maximum_support_horizontal_drift_m": 1.1909048672364246e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0003212912429002937,
+      "maximum_leg_seam_m": 1.5948029360846674e-05,
+      "pelvis": [
+        0.004963532090187073,
+        0.06658598780632019,
+        0.9017744064331055
+      ]
+    },
+    {
+      "frame": 39.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000184755772352,
+          "maximum_support_height_m": 0.0005000376841053367,
+          "maximum_support_horizontal_drift_m": 2.384185791015625e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000804085284472,
+          "maximum_support_height_m": 0.0005001095123589039,
+          "maximum_support_horizontal_drift_m": 1.4694841893997804e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00032161447397353367,
+      "maximum_leg_seam_m": 1.6370003344723526e-05,
+      "pelvis": [
+        0.004287033807486296,
+        0.066585972905159,
+        0.9013456106185913
+      ]
+    },
+    {
+      "frame": 39.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004992985632270575,
+          "maximum_support_height_m": 0.0004994210321456194,
+          "maximum_support_horizontal_drift_m": 1.0338066524526755e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004986876156181097,
+          "maximum_support_height_m": 0.0004989075241610408,
+          "maximum_support_horizontal_drift_m": 9.217139123562026e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0002824849505705153,
+      "maximum_leg_seam_m": 1.668038991761736e-05,
+      "pelvis": [
+        0.003706017043441534,
+        0.066585972905159,
+        0.9009568095207214
+      ]
+    },
+    {
+      "frame": 40.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000500017311424017,
+          "maximum_support_height_m": 0.0005000471137464046,
+          "maximum_support_horizontal_drift_m": 2.905726432800293e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000500053633004427,
+          "maximum_support_height_m": 0.0005000731907784939,
+          "maximum_support_horizontal_drift_m": 1.7943374184954607e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00028262554726261847,
+      "maximum_leg_seam_m": 1.69895530957641e-05,
+      "pelvis": [
+        0.0031250000465661287,
+        0.066585972905159,
+        0.9005679488182068
+      ]
+    },
+    {
+      "frame": 40.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004994927439838648,
+          "maximum_support_height_m": 0.0004995956551283598,
+          "maximum_support_horizontal_drift_m": 7.440142472279029e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004990037996321917,
+          "maximum_support_height_m": 0.0004991362802684307,
+          "maximum_support_horizontal_drift_m": 6.901747523022147e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00024280148715619473,
+      "maximum_leg_seam_m": 1.726278954295723e-05,
+      "pelvis": [
+        0.0026440024375915527,
+        0.0665859803557396,
+        0.9002209901809692
+      ]
+    },
+    {
+      "frame": 41.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000904202461243,
+          "maximum_support_height_m": 0.0005001428071409464,
+          "maximum_support_horizontal_drift_m": 1.5273690223693848e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000585224479437,
+          "maximum_support_height_m": 0.0005000700475648046,
+          "maximum_support_horizontal_drift_m": 2.602375924076584e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0002429577816341262,
+      "maximum_leg_seam_m": 1.7536031035558437e-05,
+      "pelvis": [
+        0.0021630048286169767,
+        0.06658598780632019,
+        0.8998740315437317
+      ]
+    },
+    {
+      "frame": 41.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004995686467736959,
+          "maximum_support_height_m": 0.0004996417555958033,
+          "maximum_support_horizontal_drift_m": 5.521604117916059e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004992655012756586,
+          "maximum_support_height_m": 0.0004993990296497941,
+          "maximum_support_horizontal_drift_m": 5.228694099045619e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00020350594837969453,
+      "maximum_leg_seam_m": 1.7658569212592137e-05,
+      "pelvis": [
+        0.001782036037184298,
+        0.0665859803557396,
+        0.8995701670646667
+      ]
+    },
+    {
+      "frame": 42.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998806398361921,
+          "maximum_support_height_m": 0.0004999188240617514,
+          "maximum_support_horizontal_drift_m": 2.2099050354582448e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000126548111439,
+          "maximum_support_height_m": 0.0005000869277864695,
+          "maximum_support_horizontal_drift_m": 1.343172518709298e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00020351397596302904,
+      "maximum_leg_seam_m": 1.7781127886284968e-05,
+      "pelvis": [
+        0.0014010672457516193,
+        0.066585972905159,
+        0.8992663621902466
+      ]
+    },
+    {
+      "frame": 42.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004996510688215494,
+          "maximum_support_height_m": 0.0004997039213776588,
+          "maximum_support_horizontal_drift_m": 4.889221768232691e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004994629416614771,
+          "maximum_support_height_m": 0.0004995339550077915,
+          "maximum_support_horizontal_drift_m": 2.476687750010887e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0001655065319446819,
+      "maximum_leg_seam_m": 1.804991495739179e-05,
+      "pelvis": [
+        0.0011156860273331404,
+        0.0665859803557396,
+        0.8990070223808289
+      ]
+    },
+    {
+      "frame": 43.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000985693186522,
+          "maximum_support_height_m": 0.0005001124227419496,
+          "maximum_support_horizontal_drift_m": 3.440200203840493e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001889076083899,
+          "maximum_support_height_m": 0.0005002317484468222,
+          "maximum_support_horizontal_drift_m": 2.0267770452403194e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00016577174753239763,
+      "maximum_leg_seam_m": 1.8318844592568785e-05,
+      "pelvis": [
+        0.0008303049253299832,
+        0.06658598780632019,
+        0.8987477421760559
+      ]
+    },
+    {
+      "frame": 43.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000500180060043931,
+          "maximum_support_height_m": 0.0005002059042453766,
+          "maximum_support_horizontal_drift_m": 4.0234859857859036e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004997854121029377,
+          "maximum_support_height_m": 0.0004998217336833477,
+          "maximum_support_horizontal_drift_m": 2.735743219813281e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00012951797180550345,
+      "maximum_leg_seam_m": 1.8448545937163647e-05,
+      "pelvis": [
+        0.0006318723317235708,
+        0.0665859803557396,
+        0.8985339999198914
+      ]
+    },
+    {
+      "frame": 44.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005002773832529783,
+          "maximum_support_height_m": 0.0005003057885915041,
+          "maximum_support_horizontal_drift_m": 2.2013912651977178e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000729579478502,
+          "maximum_support_height_m": 0.0005000878591090441,
+          "maximum_support_horizontal_drift_m": 2.7680185419708375e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0001295897181068958,
+      "maximum_leg_seam_m": 1.856957670760769e-05,
+      "pelvis": [
+        0.00043343970901332796,
+        0.066585972905159,
+        0.8983203172683716
+      ]
+    },
+    {
+      "frame": 44.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000500035472214222,
+          "maximum_support_height_m": 0.0005000726087018847,
+          "maximum_support_horizontal_drift_m": 2.742781547082958e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004998536314815283,
+          "maximum_support_height_m": 0.0004998741205781698,
+          "maximum_support_horizontal_drift_m": 2.6205107044241945e-07
+        }
+      },
+      "maximum_vertex_step_m": 9.601601112717853e-05,
+      "maximum_leg_seam_m": 1.868265566940605e-05,
+      "pelvis": [
+        0.000309534661937505,
+        0.066585972905159,
+        0.8981531262397766
+      ]
+    },
+    {
+      "frame": 45.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999954253435135,
+          "maximum_support_height_m": 0.0005000110249966383,
+          "maximum_support_horizontal_drift_m": 1.8495606761137262e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005002007819712162,
+          "maximum_support_height_m": 0.0005002322141081095,
+          "maximum_support_horizontal_drift_m": 3.911377414586153e-07
+        }
+      },
+      "maximum_vertex_step_m": 9.613062004666943e-05,
+      "maximum_leg_seam_m": 1.8795766138497016e-05,
+      "pelvis": [
+        0.0001856295857578516,
+        0.066585972905159,
+        0.8979858756065369
+      ]
+    },
+    {
+      "frame": 45.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999397788196802,
+          "maximum_support_height_m": 0.0004999922821298242,
+          "maximum_support_horizontal_drift_m": 2.3383430878036045e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000573582947254,
+          "maximum_support_height_m": 0.0005000701639801264,
+          "maximum_support_horizontal_drift_m": 3.0575193886611764e-07
+        }
+      },
+      "maximum_vertex_step_m": 6.531005391056584e-05,
+      "maximum_leg_seam_m": 1.8929748260071137e-05,
+      "pelvis": [
+        0.00012061212328262627,
+        0.0665859803557396,
+        0.8978660106658936
+      ]
+    },
+    {
+      "frame": 46.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000324454158545,
+          "maximum_support_height_m": 0.0005001042736694217,
+          "maximum_support_horizontal_drift_m": 2.0914776396182476e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005002056714147329,
+          "maximum_support_height_m": 0.0005002215038985014,
+          "maximum_support_horizontal_drift_m": 2.2429217731193258e-07
+        }
+      },
+      "maximum_vertex_step_m": 6.530320624695527e-05,
+      "maximum_leg_seam_m": 1.9072560803861346e-05,
+      "pelvis": [
+        5.559465353144333e-05,
+        0.06658598780632019,
+        0.8977461457252502
+      ]
+    },
+    {
+      "frame": 46.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001125391572714,
+          "maximum_support_height_m": 0.0005001554964110255,
+          "maximum_support_horizontal_drift_m": 2.086162567138672e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000955425202847,
+          "maximum_support_height_m": 0.00050016597378999,
+          "maximum_support_horizontal_drift_m": 2.351658657504116e-07
+        }
+      },
+      "maximum_vertex_step_m": 3.7496987544945966e-05,
+      "maximum_leg_seam_m": 1.9154344571126338e-05,
+      "pelvis": [
+        3.1294406653614715e-05,
+        0.06658599525690079,
+        0.8976739645004272
+      ]
+    },
+    {
+      "frame": 47.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998741205781698,
+          "maximum_support_height_m": 0.0004999118391424417,
+          "maximum_support_horizontal_drift_m": 3.185504425530426e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000547971576452,
+          "maximum_support_height_m": 0.0005001808749511838,
+          "maximum_support_horizontal_drift_m": 3.7997961044311523e-07
+        }
+      },
+      "maximum_vertex_step_m": 3.759599882327168e-05,
+      "maximum_leg_seam_m": 1.9243397658045305e-05,
+      "pelvis": [
+        6.994160685280804e-06,
+        0.06658600270748138,
+        0.897601842880249
+      ]
+    },
+    {
+      "frame": 47.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000068340450525,
+          "maximum_support_height_m": 0.0005000360542908311,
+          "maximum_support_horizontal_drift_m": 2.128637526506432e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.00050003407523036,
+          "maximum_support_height_m": 0.0005000990349799395,
+          "maximum_support_horizontal_drift_m": 2.8351392731726835e-07
+        }
+      },
+      "maximum_vertex_step_m": 1.2028553380899178e-05,
+      "maximum_leg_seam_m": 1.9223136138117234e-05,
+      "pelvis": [
+        3.497080342640402e-06,
+        0.06658600270748138,
+        0.8975777626037598
+      ]
+    },
+    {
+      "frame": 48.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004997837822884321,
+          "maximum_support_height_m": 0.0004998224321752787,
+          "maximum_support_horizontal_drift_m": 2.6749555872404934e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004998662043362856,
+          "maximum_support_height_m": 0.0004998898366466165,
+          "maximum_support_horizontal_drift_m": 2.640492490927778e-07
+        }
+      },
+      "maximum_vertex_step_m": 1.200876435701194e-05,
+      "maximum_leg_seam_m": 1.9204227031900022e-05,
+      "pelvis": [
+        0.0,
+        0.06658600270748138,
+        0.8975536227226257
+      ]
+    },
+    {
+      "frame": 48.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999374505132437,
+          "maximum_support_height_m": 0.0004999949596822262,
+          "maximum_support_horizontal_drift_m": 2.499000702984396e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001209210604429,
+          "maximum_support_height_m": 0.0005001685349270701,
+          "maximum_support_horizontal_drift_m": 2.0624116861323131e-07
+        }
+      },
+      "maximum_vertex_step_m": 1.2054968031075455e-05,
+      "maximum_leg_seam_m": 1.9204599573002064e-05,
+      "pelvis": [
+        -3.497080342640402e-06,
+        0.06658600270748138,
+        0.8975777626037598
+      ]
+    },
+    {
+      "frame": 49.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000077653676271,
+          "maximum_support_height_m": 0.0005000719102099538,
+          "maximum_support_horizontal_drift_m": 2.9950963321688443e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004998345393687487,
+          "maximum_support_height_m": 0.0004998685326427221,
+          "maximum_support_horizontal_drift_m": 3.0045799987657685e-07
+        }
+      },
+      "maximum_vertex_step_m": 1.2082315064984116e-05,
+      "maximum_leg_seam_m": 1.9213672264302244e-05,
+      "pelvis": [
+        -6.994160685280804e-06,
+        0.06658600270748138,
+        0.897601842880249
+      ]
+    },
+    {
+      "frame": 49.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999402444809675,
+          "maximum_support_height_m": 0.0004999596858397126,
+          "maximum_support_horizontal_drift_m": 1.959941750461743e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999642260372639,
+          "maximum_support_height_m": 0.0005000196397304535,
+          "maximum_support_horizontal_drift_m": 2.4268772415671244e-07
+        }
+      },
+      "maximum_vertex_step_m": 3.755051228507048e-05,
+      "maximum_leg_seam_m": 1.9176784253332764e-05,
+      "pelvis": [
+        -3.1294406653614715e-05,
+        0.06658599525690079,
+        0.8976739645004272
+      ]
+    },
+    {
+      "frame": 50.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001160316169262,
+          "maximum_support_height_m": 0.0005001313984394073,
+          "maximum_support_horizontal_drift_m": 2.2794393510786228e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999537486582994,
+          "maximum_support_height_m": 0.0005000024102628231,
+          "maximum_support_horizontal_drift_m": 2.291886272321943e-07
+        }
+      },
+      "maximum_vertex_step_m": 3.747134833206966e-05,
+      "maximum_leg_seam_m": 1.9139897701137558e-05,
+      "pelvis": [
+        -5.559465353144333e-05,
+        0.06658598780632019,
+        0.8977461457252502
+      ]
+    },
+    {
+      "frame": 50.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998897202312946,
+          "maximum_support_height_m": 0.0004999116063117981,
+          "maximum_support_horizontal_drift_m": 2.32882791878101e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999558441340923,
+          "maximum_support_height_m": 0.0004999738885089755,
+          "maximum_support_horizontal_drift_m": 2.5463115409962923e-07
+        }
+      },
+      "maximum_vertex_step_m": 6.536689172536627e-05,
+      "maximum_leg_seam_m": 1.8964844549050004e-05,
+      "pelvis": [
+        -0.00012061211600666866,
+        0.0665859803557396,
+        0.8978660106658936
+      ]
+    },
+    {
+      "frame": 51.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001442041248083,
+          "maximum_support_height_m": 0.0005001543322578073,
+          "maximum_support_horizontal_drift_m": 3.1327897372288464e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999401280656457,
+          "maximum_support_height_m": 0.0004999770317226648,
+          "maximum_support_horizontal_drift_m": 2.0267770452403194e-07
+        }
+      },
+      "maximum_vertex_step_m": 6.52532856865355e-05,
+      "maximum_leg_seam_m": 1.878244857193775e-05,
+      "pelvis": [
+        -0.0001856295857578516,
+        0.066585972905159,
+        0.8979858756065369
+      ]
+    },
+    {
+      "frame": 51.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998203366994858,
+          "maximum_support_height_m": 0.000499861896969378,
+          "maximum_support_horizontal_drift_m": 3.2444263055627054e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000489763915539,
+          "maximum_support_height_m": 0.000500083900988102,
+          "maximum_support_horizontal_drift_m": 2.26627833228136e-07
+        }
+      },
+      "maximum_vertex_step_m": 9.608248978943836e-05,
+      "maximum_leg_seam_m": 1.8681786809058142e-05,
+      "pelvis": [
+        -0.000309534661937505,
+        0.066585972905159,
+        0.8981531262397766
+      ]
+    },
+    {
+      "frame": 52.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999653901904821,
+          "maximum_support_height_m": 0.0005000001983717084,
+          "maximum_support_horizontal_drift_m": 2.8312206268310547e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000845994800329,
+          "maximum_support_height_m": 0.0005001272074878216,
+          "maximum_support_horizontal_drift_m": 2.1335215960854819e-07
+        }
+      },
+      "maximum_vertex_step_m": 9.601102160848109e-05,
+      "maximum_leg_seam_m": 1.858113856872516e-05,
+      "pelvis": [
+        -0.00043343970901332796,
+        0.066585972905159,
+        0.8983203172683716
+      ]
+    },
+    {
+      "frame": 52.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998368676751852,
+          "maximum_support_height_m": 0.0004998934455215931,
+          "maximum_support_horizontal_drift_m": 3.7890066623303863e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000500043504871428,
+          "maximum_support_height_m": 0.0005000864621251822,
+          "maximum_support_horizontal_drift_m": 4.026072050960748e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00012956807894108307,
+      "maximum_leg_seam_m": 1.8416371885843993e-05,
+      "pelvis": [
+        -0.0006318723317235708,
+        0.0665859803557396,
+        0.8985339999198914
+      ]
+    },
+    {
+      "frame": 53.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000500173307955265,
+          "maximum_support_height_m": 0.0005002119578421116,
+          "maximum_support_horizontal_drift_m": 3.0757906217080376e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999779630452394,
+          "maximum_support_height_m": 0.0004999933298677206,
+          "maximum_support_horizontal_drift_m": 3.3932875716837877e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0001295135563130409,
+      "maximum_leg_seam_m": 1.8251617198493904e-05,
+      "pelvis": [
+        -0.0008303049253299832,
+        0.06658598780632019,
+        0.8987477421760559
+      ]
+    },
+    {
+      "frame": 53.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004995351191610098,
+          "maximum_support_height_m": 0.0004996150964871049,
+          "maximum_support_horizontal_drift_m": 3.108776516471068e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004997133510187268,
+          "maximum_support_height_m": 0.0004997702781111002,
+          "maximum_support_horizontal_drift_m": 4.1783079185515503e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00016579835845511527,
+      "maximum_leg_seam_m": 1.7970223357605376e-05,
+      "pelvis": [
+        -0.0011156860273331404,
+        0.0665859803557396,
+        0.8990070223808289
+      ]
+    },
+    {
+      "frame": 54.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000500052934512496,
+          "maximum_support_height_m": 0.0005000996170565486,
+          "maximum_support_horizontal_drift_m": 2.086162567138672e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999209195375443,
+          "maximum_support_height_m": 0.0004999504890292883,
+          "maximum_support_horizontal_drift_m": 1.6118070224511577e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00016550168062522263,
+      "maximum_leg_seam_m": 1.772257126267861e-05,
+      "pelvis": [
+        -0.0014010672457516193,
+        0.066585972905159,
+        0.8992663621902466
+      ]
+    },
+    {
+      "frame": 54.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004992180038243532,
+          "maximum_support_height_m": 0.000499361427500844,
+          "maximum_support_horizontal_drift_m": 5.268356063861754e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000499491230584681,
+          "maximum_support_height_m": 0.000499567948281765,
+          "maximum_support_horizontal_drift_m": 6.118668823293271e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00020356736074787036,
+      "maximum_leg_seam_m": 1.758989772622644e-05,
+      "pelvis": [
+        -0.001782036037184298,
+        0.0665859803557396,
+        0.8995701670646667
+      ]
+    },
+    {
+      "frame": 55.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000636447221041,
+          "maximum_support_height_m": 0.0005000785458832979,
+          "maximum_support_horizontal_drift_m": 3.143403397460131e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000499937916174531,
+          "maximum_support_height_m": 0.0004999717930331826,
+          "maximum_support_horizontal_drift_m": 2.285519488182361e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0002034081255350513,
+      "maximum_leg_seam_m": 1.74659106372628e-05,
+      "pelvis": [
+        -0.0021630048286169767,
+        0.06658598780632019,
+        0.8998740315437317
+      ]
+    },
+    {
+      "frame": 55.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004989760927855968,
+          "maximum_support_height_m": 0.0004991467576473951,
+          "maximum_support_horizontal_drift_m": 7.227063179016113e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004992701578885317,
+          "maximum_support_height_m": 0.0004993537440896034,
+          "maximum_support_horizontal_drift_m": 8.658796026683941e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00024303208680082538,
+      "maximum_leg_seam_m": 1.7194598768075884e-05,
+      "pelvis": [
+        -0.0026440024375915527,
+        0.0665859803557396,
+        0.9002209901809692
+      ]
+    },
+    {
+      "frame": 56.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998947260901332,
+          "maximum_support_height_m": 0.0004999346565455198,
+          "maximum_support_horizontal_drift_m": 1.3493575361575808e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004997153300791979,
+          "maximum_support_height_m": 0.0004997638752683997,
+          "maximum_support_horizontal_drift_m": 3.332000937312528e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00024284212416238852,
+      "maximum_leg_seam_m": 1.6923416762006006e-05,
+      "pelvis": [
+        -0.0031250000465661287,
+        0.066585972905159,
+        0.9005679488182068
+      ]
+    },
+    {
+      "frame": 56.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004987306892871857,
+          "maximum_support_height_m": 0.0004989111330360174,
+          "maximum_support_horizontal_drift_m": 9.704363351803605e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004992717877030373,
+          "maximum_support_height_m": 0.0004993914626538754,
+          "maximum_support_horizontal_drift_m": 1.1054073180010413e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.000282568192568762,
+      "maximum_leg_seam_m": 1.6647315030366348e-05,
+      "pelvis": [
+        -0.003706017043441534,
+        0.066585972905159,
+        0.9009568095207214
+      ]
+    },
+    {
+      "frame": 57.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005002242978662252,
+          "maximum_support_height_m": 0.0005002547986805439,
+          "maximum_support_horizontal_drift_m": 2.0336127376491101e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000499956076964736,
+          "maximum_support_height_m": 0.0005000120727345347,
+          "maximum_support_horizontal_drift_m": 2.901185672348371e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0002824662355058986,
+      "maximum_leg_seam_m": 1.6364013056198315e-05,
+      "pelvis": [
+        -0.004287033807486296,
+        0.066585972905159,
+        0.9013456106185913
+      ]
+    },
+    {
+      "frame": 57.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004981982056051493,
+          "maximum_support_height_m": 0.0004984538536518812,
+          "maximum_support_horizontal_drift_m": 1.1979053122496045e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004990117158740759,
+          "maximum_support_height_m": 0.0004991671303287148,
+          "maximum_support_horizontal_drift_m": 1.3252193371300102e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0003216880776885597,
+      "maximum_leg_seam_m": 1.595215156249465e-05,
+      "pelvis": [
+        -0.004963532090187073,
+        0.06658598780632019,
+        0.9017744064331055
+      ]
+    },
+    {
+      "frame": 58.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998329095542431,
+          "maximum_support_height_m": 0.0004998731892555952,
+          "maximum_support_horizontal_drift_m": 2.905726432800293e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999835509806871,
+          "maximum_support_height_m": 0.0005000048549845815,
+          "maximum_support_horizontal_drift_m": 1.862645149230957e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0003212748547568374,
+      "maximum_leg_seam_m": 1.5547800200595546e-05,
+      "pelvis": [
+        -0.0056400299072265625,
+        0.06658600270748138,
+        0.9022032022476196
+      ]
+    },
+    {
+      "frame": 58.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004976927302777767,
+          "maximum_support_height_m": 0.0004980101948603988,
+          "maximum_support_horizontal_drift_m": 1.4898972425047796e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004990238230675459,
+          "maximum_support_height_m": 0.000499233603477478,
+          "maximum_support_horizontal_drift_m": 1.4761365855775553e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0003592296559404061,
+      "maximum_leg_seam_m": 1.5144202938126325e-05,
+      "pelvis": [
+        -0.006403039209544659,
+        0.06658599525690079,
+        0.9026702642440796
+      ]
+    },
+    {
+      "frame": 59.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998988006263971,
+          "maximum_support_height_m": 0.0004999202210456133,
+          "maximum_support_horizontal_drift_m": 3.0719530773294425e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001069512218237,
+          "maximum_support_height_m": 0.000500128953717649,
+          "maximum_support_horizontal_drift_m": 2.176028768198227e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0003587647215130418,
+      "maximum_leg_seam_m": 1.4739522199089635e-05,
+      "pelvis": [
+        -0.007166048977524042,
+        0.06658598780632019,
+        0.9031372666358948
+      ]
+    },
+    {
+      "frame": 59.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004970384761691093,
+          "maximum_support_height_m": 0.0004974673502147198,
+          "maximum_support_horizontal_drift_m": 1.7833871639191231e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004986301064491272,
+          "maximum_support_height_m": 0.0004988634027540684,
+          "maximum_support_horizontal_drift_m": 1.7963935411058211e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.00040035176510349327,
+      "maximum_leg_seam_m": 2.3293871029414786e-05,
+      "pelvis": [
+        -0.008002442307770252,
+        0.06658598780632019,
+        0.9036405086517334
+      ]
+    },
+    {
+      "frame": 60.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000270903110504,
+          "maximum_support_height_m": 0.0005001014797016978,
+          "maximum_support_horizontal_drift_m": 2.086162567138672e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999719094485044,
+          "maximum_support_height_m": 0.0004999885568395257,
+          "maximum_support_horizontal_drift_m": 2.493719454285437e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00039971747270284844,
+      "maximum_leg_seam_m": 3.3584264208194625e-05,
+      "pelvis": [
+        -0.008838835172355175,
+        0.06658598780632019,
+        0.904143750667572
+      ]
+    },
+    {
+      "frame": 60.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004965842235833406,
+          "maximum_support_height_m": 0.0004970594309270382,
+          "maximum_support_horizontal_drift_m": 2.0746890529599203e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004982430255040526,
+          "maximum_support_height_m": 0.0004985183477401733,
+          "maximum_support_horizontal_drift_m": 2.032793668244476e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0004243988750789719,
+      "maximum_leg_seam_m": 2.9317299995403187e-05,
+      "pelvis": [
+        -0.009731758385896683,
+        0.0665859803557396,
+        0.9046810269355774
+      ]
+    },
+    {
+      "frame": 61.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998568911105394,
+          "maximum_support_height_m": 0.0004999053198844194,
+          "maximum_support_horizontal_drift_m": 2.439709652965209e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000389646738768,
+          "maximum_support_height_m": 0.000500071095302701,
+          "maximum_support_horizontal_drift_m": 2.388837865275353e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0004239533925250103,
+      "maximum_leg_seam_m": 2.5053093131845865e-05,
+      "pelvis": [
+        -0.010624682530760765,
+        0.066585972905159,
+        0.9052183628082275
+      ]
+    },
+    {
+      "frame": 61.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004961879458278418,
+          "maximum_support_height_m": 0.0004967181012034416,
+          "maximum_support_horizontal_drift_m": 2.2401388236208746e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004979902878403664,
+          "maximum_support_height_m": 0.0004983257967978716,
+          "maximum_support_horizontal_drift_m": 2.30653237338848e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.00045267539665227785,
+      "maximum_leg_seam_m": 2.3415226232220998e-05,
+      "pelvis": [
+        -0.011554142460227013,
+        0.06658598780632019,
+        0.9057874083518982
+      ]
+    },
+    {
+      "frame": 62.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999691154807806,
+          "maximum_support_height_m": 0.0005000027595087886,
+          "maximum_support_horizontal_drift_m": 2.0914776396182476e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999255761504173,
+          "maximum_support_height_m": 0.0004999542143195868,
+          "maximum_support_horizontal_drift_m": 1.5359765386647212e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0004519324577117317,
+      "maximum_leg_seam_m": 3.401411748441479e-05,
+      "pelvis": [
+        -0.012483603321015835,
+        0.06658599525690079,
+        0.9063565135002136
+      ]
+    },
+    {
+      "frame": 62.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000495674554258585,
+          "maximum_support_height_m": 0.0004962425446137786,
+          "maximum_support_horizontal_drift_m": 2.2804406476456483e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004979261429980397,
+          "maximum_support_height_m": 0.000498281791806221,
+          "maximum_support_horizontal_drift_m": 2.4170933991620535e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0004782272471305338,
+      "maximum_leg_seam_m": 3.0757426044042185e-05,
+      "pelvis": [
+        -0.013427171856164932,
+        0.06658599525690079,
+        0.9069549441337585
+      ]
+    },
+    {
+      "frame": 63.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004997102078050375,
+          "maximum_support_height_m": 0.0004998079966753721,
+          "maximum_support_horizontal_drift_m": 2.833425532252553e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000566598027945,
+          "maximum_support_height_m": 0.0005001057870686054,
+          "maximum_support_horizontal_drift_m": 2.0701354726329154e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00047736208514329335,
+      "maximum_leg_seam_m": 2.750340634659836e-05,
+      "pelvis": [
+        -0.01437074039131403,
+        0.06658598780632019,
+        0.9075533151626587
+      ]
+    },
+    {
+      "frame": 63.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004950561560690403,
+          "maximum_support_height_m": 0.0004956361372023821,
+          "maximum_support_horizontal_drift_m": 2.342150182166833e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004979071673005819,
+          "maximum_support_height_m": 0.0004982934333384037,
+          "maximum_support_horizontal_drift_m": 2.576834759317983e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0004979337072503767,
+      "maximum_leg_seam_m": 2.3758767514919677e-05,
+      "pelvis": [
+        -0.015304358676075935,
+        0.0665859803557396,
+        0.908178448677063
+      ]
+    },
+    {
+      "frame": 64.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998657386749983,
+          "maximum_support_height_m": 0.000499898218549788,
+          "maximum_support_horizontal_drift_m": 1.6391277313232422e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000500209629535675,
+          "maximum_support_height_m": 0.0005002461839467287,
+          "maximum_support_horizontal_drift_m": 2.2549548671277697e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0004962662365957197,
+      "maximum_leg_seam_m": 2.0011207123570308e-05,
+      "pelvis": [
+        -0.016237976029515266,
+        0.066585972905159,
+        0.9088035225868225
+      ]
+    },
+    {
+      "frame": 64.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004950156435370445,
+          "maximum_support_height_m": 0.0004956070333719254,
+          "maximum_support_horizontal_drift_m": 2.2511883347010883e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004973956383764744,
+          "maximum_support_height_m": 0.0004977721255272627,
+          "maximum_support_horizontal_drift_m": 2.6576754660163542e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005128196052294391,
+      "maximum_leg_seam_m": 1.8204597051750224e-05,
+      "pelvis": [
+        -0.0171368271112442,
+        0.066585972905159,
+        0.9094527959823608
+      ]
+    },
+    {
+      "frame": 65.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005002114921808243,
+          "maximum_support_height_m": 0.0005002482794225216,
+          "maximum_support_horizontal_drift_m": 1.884864366154897e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999858792871237,
+          "maximum_support_height_m": 0.0005000437377020717,
+          "maximum_support_horizontal_drift_m": 2.205485122742606e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005109543988029681,
+      "maximum_leg_seam_m": 1.6392369067386385e-05,
+      "pelvis": [
+        -0.018035678192973137,
+        0.066585972905159,
+        0.9101020097732544
+      ]
+    },
+    {
+      "frame": 65.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004946407862007618,
+          "maximum_support_height_m": 0.000495213782414794,
+          "maximum_support_horizontal_drift_m": 2.105263692365851e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004970700247213244,
+          "maximum_support_height_m": 0.0004974401090294123,
+          "maximum_support_horizontal_drift_m": 2.6529507802273144e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005312728936724253,
+      "maximum_leg_seam_m": 2.2809944150865343e-05,
+      "pelvis": [
+        -0.01887509599328041,
+        0.066585972905159,
+        0.9107726812362671
+      ]
+    },
+    {
+      "frame": 66.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000692326575518,
+          "maximum_support_height_m": 0.0005001011304557323,
+          "maximum_support_horizontal_drift_m": 1.0803341865539551e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999414086341858,
+          "maximum_support_height_m": 0.0004999544471502304,
+          "maximum_support_horizontal_drift_m": 1.5503653918716917e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005290152198425639,
+      "maximum_leg_seam_m": 3.252917905156267e-05,
+      "pelvis": [
+        -0.019714511930942535,
+        0.0665859654545784,
+        0.911443293094635
+      ]
+    },
+    {
+      "frame": 66.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004945481196045876,
+          "maximum_support_height_m": 0.0004950356669723988,
+          "maximum_support_horizontal_drift_m": 1.7777559936755106e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004967954009771347,
+          "maximum_support_height_m": 0.000497171189635992,
+          "maximum_support_horizontal_drift_m": 2.6140497667630862e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005262696647299375,
+      "maximum_leg_seam_m": 2.7578059277809433e-05,
+      "pelvis": [
+        -0.020470883697271347,
+        0.066585972905159,
+        0.9121322631835938
+      ]
+    },
+    {
+      "frame": 67.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000811070203781,
+          "maximum_support_height_m": 0.0005001007812097669,
+          "maximum_support_horizontal_drift_m": 1.812804499357408e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000741221010685,
+          "maximum_support_height_m": 0.0005001060198992491,
+          "maximum_support_horizontal_drift_m": 2.313282295504216e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005238226081830076,
+      "maximum_leg_seam_m": 2.2631179361180287e-05,
+      "pelvis": [
+        -0.02122725360095501,
+        0.066585972905159,
+        0.9128212332725525
+      ]
+    },
+    {
+      "frame": 67.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004943127278238535,
+          "maximum_support_height_m": 0.0004947768757119775,
+          "maximum_support_horizontal_drift_m": 1.452696046320532e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004965979605913162,
+          "maximum_support_height_m": 0.0004969174042344093,
+          "maximum_support_horizontal_drift_m": 2.466446034506144e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005303686988780145,
+      "maximum_leg_seam_m": 1.832469994882689e-05,
+      "pelvis": [
+        -0.021878890693187714,
+        0.0665859803557396,
+        0.9135257005691528
+      ]
+    },
+    {
+      "frame": 68.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000500052236020565,
+          "maximum_support_height_m": 0.0005001088138669729,
+          "maximum_support_horizontal_drift_m": 8.195638656616211e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004998480435460806,
+          "maximum_support_height_m": 0.0004998943768441677,
+          "maximum_support_horizontal_drift_m": 2.443972150513042e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005278118647348018,
+      "maximum_leg_seam_m": 1.4023111017676046e-05,
+      "pelvis": [
+        -0.02253052592277527,
+        0.06658598780632019,
+        0.914230227470398
+      ]
+    },
+    {
+      "frame": 68.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004941602237522602,
+          "maximum_support_height_m": 0.0004945517284795642,
+          "maximum_support_horizontal_drift_m": 9.702933189928356e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004960738588124514,
+          "maximum_support_height_m": 0.0004963655956089497,
+          "maximum_support_horizontal_drift_m": 2.210011004742334e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005340578799534475,
+      "maximum_leg_seam_m": 2.4048539387573927e-05,
+      "pelvis": [
+        -0.023058466613292694,
+        0.06658599525690079,
+        0.9149471521377563
+      ]
+    },
+    {
+      "frame": 69.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000077653676271,
+          "maximum_support_height_m": 0.0005000454839318991,
+          "maximum_support_horizontal_drift_m": 1.5717016987300655e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004998629447072744,
+          "maximum_support_height_m": 0.0004999490920454264,
+          "maximum_support_horizontal_drift_m": 1.3557562642558537e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005313075053517267,
+      "maximum_leg_seam_m": 3.4890352599681684e-05,
+      "pelvis": [
+        -0.02358640916645527,
+        0.06658600270748138,
+        0.9156641364097595
+      ]
+    },
+    {
+      "frame": 69.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004941173829138279,
+          "maximum_support_height_m": 0.0004943832755088806,
+          "maximum_support_horizontal_drift_m": 5.563543648300907e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004959914367645979,
+          "maximum_support_height_m": 0.0004962058737874031,
+          "maximum_support_horizontal_drift_m": 1.7060406088792606e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005334454014861046,
+      "maximum_leg_seam_m": 3.069136793144975e-05,
+      "pelvis": [
+        -0.023975122720003128,
+        0.06658599525690079,
+        0.9163904786109924
+      ]
+    },
+    {
+      "frame": 70.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001563113182783,
+          "maximum_support_height_m": 0.0005002154503017664,
+          "maximum_support_horizontal_drift_m": 1.2293457984924316e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.00049988878890872,
+          "maximum_support_height_m": 0.0004999265074729919,
+          "maximum_support_horizontal_drift_m": 1.8685961073613842e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005304665677285898,
+      "maximum_leg_seam_m": 2.6494854988072465e-05,
+      "pelvis": [
+        -0.024363838136196136,
+        0.06658598780632019,
+        0.9171168208122253
+      ]
+    },
+    {
+      "frame": 70.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004941050428897142,
+          "maximum_support_height_m": 0.0004942356608808041,
+          "maximum_support_horizontal_drift_m": 5.724839184373184e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004956226330250502,
+          "maximum_support_height_m": 0.0004957691999152303,
+          "maximum_support_horizontal_drift_m": 1.3716354973278397e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.000532179632779251,
+      "maximum_leg_seam_m": 2.1676038187173347e-05,
+      "pelvis": [
+        -0.024601800367236137,
+        0.06658598780632019,
+        0.9178494215011597
+      ]
+    },
+    {
+      "frame": 71.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999565426260233,
+          "maximum_support_height_m": 0.0004999801749363542,
+          "maximum_support_horizontal_drift_m": 1.4975481660844222e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001113750040531,
+          "maximum_support_height_m": 0.0005001703975722194,
+          "maximum_support_horizontal_drift_m": 2.0336127376491101e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005291204630438092,
+      "maximum_leg_seam_m": 1.6869725723427107e-05,
+      "pelvis": [
+        -0.02483976259827614,
+        0.06658598780632019,
+        0.9185820817947388
+      ]
+    },
+    {
+      "frame": 71.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004940431099385023,
+          "maximum_support_height_m": 0.0004940932849422097,
+          "maximum_support_horizontal_drift_m": 9.794571951922828e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004953970201313496,
+          "maximum_support_height_m": 0.0004954737378284335,
+          "maximum_support_horizontal_drift_m": 8.912090393487024e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005302058809679704,
+      "maximum_leg_seam_m": 1.5169311193894663e-05,
+      "pelvis": [
+        -0.02491988241672516,
+        0.0665859803557396,
+        0.9193178415298462
+      ]
+    },
+    {
+      "frame": 72.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001456011086702,
+          "maximum_support_height_m": 0.0005001709796488285,
+          "maximum_support_horizontal_drift_m": 1.0956407464930968e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000499987043440342,
+          "maximum_support_height_m": 0.0005000190576538444,
+          "maximum_support_horizontal_drift_m": 1.5717016987300655e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005274051039511932,
+      "maximum_leg_seam_m": 1.3478321158934721e-05,
+      "pelvis": [
+        -0.02500000037252903,
+        0.066585972905159,
+        0.9200536608695984
+      ]
+    },
+    {
+      "frame": 72.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004939609207212925,
+          "maximum_support_height_m": 0.0004940859507769346,
+          "maximum_support_horizontal_drift_m": 1.564200556021103e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004948722198605537,
+          "maximum_support_height_m": 0.0004949418362230062,
+          "maximum_support_horizontal_drift_m": 5.401670932769775e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005311426769956519,
+      "maximum_leg_seam_m": 1.2913011845430002e-05,
+      "pelvis": [
+        -0.02491988241672516,
+        0.0665859803557396,
+        0.9207894206047058
+      ]
+    },
+    {
+      "frame": 73.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999344237148762,
+          "maximum_support_height_m": 0.0004999481607228518,
+          "maximum_support_horizontal_drift_m": 1.48311475197929e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000500064343214035,
+          "maximum_support_height_m": 0.00050014303997159,
+          "maximum_support_horizontal_drift_m": 1.4831604406840658e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005282352159533094,
+      "maximum_leg_seam_m": 1.2356529185377269e-05,
+      "pelvis": [
+        -0.02483976259827614,
+        0.06658598780632019,
+        0.921525239944458
+      ]
+    },
+    {
+      "frame": 73.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004941018996760249,
+          "maximum_support_height_m": 0.0004943448584526777,
+          "maximum_support_horizontal_drift_m": 2.0954848991302144e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000494339969009161,
+          "maximum_support_height_m": 0.0004944812972098589,
+          "maximum_support_horizontal_drift_m": 3.553996378350121e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.000531878397286173,
+      "maximum_leg_seam_m": 1.1541686480347895e-05,
+      "pelvis": [
+        -0.024601800367236137,
+        0.0665859803557396,
+        0.9222579002380371
+      ]
+    },
+    {
+      "frame": 74.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005002641119062901,
+          "maximum_support_height_m": 0.0005003154510632157,
+          "maximum_support_horizontal_drift_m": 1.8671101460071903e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004997910000383854,
+          "maximum_support_height_m": 0.0004998303484171629,
+          "maximum_support_horizontal_drift_m": 1.9082797281243946e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005289531252467114,
+      "maximum_leg_seam_m": 1.0736192441096634e-05,
+      "pelvis": [
+        -0.024363838136196136,
+        0.066585972905159,
+        0.9229905009269714
+      ]
+    },
+    {
+      "frame": 74.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004937390331178904,
+          "maximum_support_height_m": 0.0004940482322126627,
+          "maximum_support_horizontal_drift_m": 2.6331346908077705e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004937292542308569,
+          "maximum_support_height_m": 0.0004939720965921879,
+          "maximum_support_horizontal_drift_m": 8.514876077967656e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005430197508701836,
+      "maximum_leg_seam_m": 9.754315369203942e-06,
+      "pelvis": [
+        -0.023975122720003128,
+        0.0665859803557396,
+        0.9237168431282043
+      ]
+    },
+    {
+      "frame": 75.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000499919056892395,
+          "maximum_support_height_m": 0.0004999989178031683,
+          "maximum_support_horizontal_drift_m": 1.501712528671799e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001132376492023,
+          "maximum_support_height_m": 0.0005001474637538195,
+          "maximum_support_horizontal_drift_m": 5.3726900748371916e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0005398785042195097,
+      "maximum_leg_seam_m": 8.773790679450475e-06,
+      "pelvis": [
+        -0.02358640916645527,
+        0.06658598780632019,
+        0.9244431853294373
+      ]
+    },
+    {
+      "frame": 75.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004937364719808102,
+          "maximum_support_height_m": 0.0004941453225910664,
+          "maximum_support_horizontal_drift_m": 3.055121907242649e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004931425210088491,
+          "maximum_support_height_m": 0.0004935156321153045,
+          "maximum_support_horizontal_drift_m": 1.4125925527010971e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0005714143058444722,
+      "maximum_leg_seam_m": 8.054050917552473e-06,
+      "pelvis": [
+        -0.023058466613292694,
+        0.06658598780632019,
+        0.9251601099967957
+      ]
+    },
+    {
+      "frame": 76.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001416429877281,
+          "maximum_support_height_m": 0.0005001977551728487,
+          "maximum_support_horizontal_drift_m": 9.253429135959015e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000680685043335,
+          "maximum_support_height_m": 0.0005001238314434886,
+          "maximum_support_horizontal_drift_m": 1.8671101460071903e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005679275247510631,
+      "maximum_leg_seam_m": 7.336269525723127e-06,
+      "pelvis": [
+        -0.02253052592277527,
+        0.06658598780632019,
+        0.9258770942687988
+      ]
+    },
+    {
+      "frame": 76.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004938165657222271,
+          "maximum_support_height_m": 0.0004943660460412502,
+          "maximum_support_horizontal_drift_m": 3.442498819259794e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004925152752548456,
+          "maximum_support_height_m": 0.0004929786082357168,
+          "maximum_support_horizontal_drift_m": 1.7802990453010687e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006002733068850496,
+      "maximum_leg_seam_m": 7.189621355006444e-06,
+      "pelvis": [
+        -0.021878890693187714,
+        0.06658598780632019,
+        0.9265815615653992
+      ]
+    },
+    {
+      "frame": 77.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999344237148762,
+          "maximum_support_height_m": 0.0004999737720936537,
+          "maximum_support_horizontal_drift_m": 1.802055034406159e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999570082873106,
+          "maximum_support_height_m": 0.0004999734228476882,
+          "maximum_support_horizontal_drift_m": 2.2351741790771484e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005963531048014843,
+      "maximum_leg_seam_m": 7.050653008088028e-06,
+      "pelvis": [
+        -0.02122725360095501,
+        0.06658598780632019,
+        0.9272860288619995
+      ]
+    },
+    {
+      "frame": 77.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004934847820550203,
+          "maximum_support_height_m": 0.000494085717946291,
+          "maximum_support_horizontal_drift_m": 3.7058157315973723e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004919199272990227,
+          "maximum_support_height_m": 0.0004924888489767909,
+          "maximum_support_horizontal_drift_m": 2.256246911058827e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006264859770365437,
+      "maximum_leg_seam_m": 6.870902845256752e-06,
+      "pelvis": [
+        -0.020470883697271347,
+        0.06658598780632019,
+        0.9279749989509583
+      ]
+    },
+    {
+      "frame": 78.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999060183763504,
+          "maximum_support_height_m": 0.0005000127712264657,
+          "maximum_support_horizontal_drift_m": 1.0848209096909341e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001230165362358,
+          "maximum_support_height_m": 0.0005001528188586235,
+          "maximum_support_horizontal_drift_m": 1.4156103134155273e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0006221638348048648,
+      "maximum_leg_seam_m": 6.683902796181089e-06,
+      "pelvis": [
+        -0.019714511930942535,
+        0.06658598780632019,
+        0.9286640286445618
+      ]
+    },
+    {
+      "frame": 78.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004938255297020078,
+          "maximum_support_height_m": 0.0004944643005728722,
+          "maximum_support_horizontal_drift_m": 3.842306022435393e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004913797602057457,
+          "maximum_support_height_m": 0.0004920405335724354,
+          "maximum_support_horizontal_drift_m": 2.6523674510948846e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006502082959509787,
+      "maximum_leg_seam_m": 6.530131060245182e-06,
+      "pelvis": [
+        -0.01887509599328041,
+        0.06658599525690079,
+        0.9293345808982849
+      ]
+    },
+    {
+      "frame": 79.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000500071793794632,
+          "maximum_support_height_m": 0.0005001650424674153,
+          "maximum_support_horizontal_drift_m": 9.424321830774485e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999644588679075,
+          "maximum_support_height_m": 0.0004999830853193998,
+          "maximum_support_horizontal_drift_m": 4.470348358154297e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0006453786076465827,
+      "maximum_leg_seam_m": 6.376719421740567e-06,
+      "pelvis": [
+        -0.018035678192973137,
+        0.06658600270748138,
+        0.9300051331520081
+      ]
+    },
+    {
+      "frame": 79.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004936154000461102,
+          "maximum_support_height_m": 0.000494303647428751,
+          "maximum_support_horizontal_drift_m": 4.014572014469764e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004908202681690454,
+          "maximum_support_height_m": 0.0004915628815069795,
+          "maximum_support_horizontal_drift_m": 2.918954535477266e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006702851240222471,
+      "maximum_leg_seam_m": 6.243344883454458e-06,
+      "pelvis": [
+        -0.0171368271112442,
+        0.06658599525690079,
+        0.9306543469429016
+      ]
+    },
+    {
+      "frame": 80.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000499895540997386,
+          "maximum_support_height_m": 0.0004999364027753472,
+          "maximum_support_horizontal_drift_m": 7.963761063826065e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001798272132874,
+          "maximum_support_height_m": 0.0005002262769266963,
+          "maximum_support_horizontal_drift_m": 7.450580596923828e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0006652211942306794,
+      "maximum_leg_seam_m": 6.182433868816906e-06,
+      "pelvis": [
+        -0.016237976029515266,
+        0.06658598780632019,
+        0.9313036203384399
+      ]
+    },
+    {
+      "frame": 80.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004938150523230433,
+          "maximum_support_height_m": 0.0004945211112499237,
+          "maximum_support_horizontal_drift_m": 4.027726261282262e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004906356334686279,
+          "maximum_support_height_m": 0.0004914295859634876,
+          "maximum_support_horizontal_drift_m": 3.045711322491518e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006864320465425437,
+      "maximum_leg_seam_m": 6.157725976961625e-06,
+      "pelvis": [
+        -0.015304358676075935,
+        0.0665859803557396,
+        0.931928813457489
+      ]
+    },
+    {
+      "frame": 81.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005002550315111876,
+          "maximum_support_height_m": 0.0005003093974664807,
+          "maximum_support_horizontal_drift_m": 9.541398640621973e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005002347752451897,
+          "maximum_support_height_m": 0.0005003259284421802,
+          "maximum_support_horizontal_drift_m": 1.1175870895385742e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0006808821224588566,
+      "maximum_leg_seam_m": 6.149177036687918e-06,
+      "pelvis": [
+        -0.01437074039131403,
+        0.066585972905159,
+        0.9325540065765381
+      ]
+    },
+    {
+      "frame": 81.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004940654616802931,
+          "maximum_support_height_m": 0.0004947418347001076,
+          "maximum_support_horizontal_drift_m": 3.9704325057112805e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004903620574623346,
+          "maximum_support_height_m": 0.0004911563592031598,
+          "maximum_support_horizontal_drift_m": 3.0956870990315958e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.000697737526875575,
+      "maximum_leg_seam_m": 6.151690163543159e-06,
+      "pelvis": [
+        -0.013427171856164932,
+        0.066585972905159,
+        0.933152437210083
+      ]
+    },
+    {
+      "frame": 82.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000350065529346,
+          "maximum_support_height_m": 0.0005001329118385911,
+          "maximum_support_horizontal_drift_m": 8.059035112255788e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000459495931864,
+          "maximum_support_height_m": 0.0005000695819035172,
+          "maximum_support_horizontal_drift_m": 8.111065763906764e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0006918886138529476,
+      "maximum_leg_seam_m": 6.17923544824357e-06,
+      "pelvis": [
+        -0.012483603321015835,
+        0.066585972905159,
+        0.9337508082389832
+      ]
+    },
+    {
+      "frame": 82.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004938902566209435,
+          "maximum_support_height_m": 0.0004945332184433937,
+          "maximum_support_horizontal_drift_m": 3.917454063028671e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004900719504803419,
+          "maximum_support_height_m": 0.0004908855771645904,
+          "maximum_support_horizontal_drift_m": 3.025522903240763e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0007038486324284346,
+      "maximum_leg_seam_m": 6.125052478964949e-06,
+      "pelvis": [
+        -0.011554142460227013,
+        0.066585972905159,
+        0.9343198537826538
+      ]
+    },
+    {
+      "frame": 83.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000500138383358717,
+          "maximum_support_height_m": 0.0005001941462978721,
+          "maximum_support_horizontal_drift_m": 1.2013700229374393e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005002138204872608,
+          "maximum_support_height_m": 0.0005002899561077356,
+          "maximum_support_horizontal_drift_m": 9.06402249678704e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.000697739996375951,
+      "maximum_leg_seam_m": 6.1577913344835625e-06,
+      "pelvis": [
+        -0.010624682530760765,
+        0.066585972905159,
+        0.9348889589309692
+      ]
+    },
+    {
+      "frame": 83.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004939230857416987,
+          "maximum_support_height_m": 0.00049453298561275,
+          "maximum_support_horizontal_drift_m": 3.74324762060823e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004900565836578608,
+          "maximum_support_height_m": 0.0004908690461888909,
+          "maximum_support_horizontal_drift_m": 2.8364801649235652e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0007043545662660324,
+      "maximum_leg_seam_m": 6.127293524927149e-06,
+      "pelvis": [
+        -0.009731758385896683,
+        0.0665859803557396,
+        0.9354262351989746
+      ]
+    },
+    {
+      "frame": 84.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000138189643621,
+          "maximum_support_height_m": 0.0005001018289476633,
+          "maximum_support_horizontal_drift_m": 6.664001874625056e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000242963433266,
+          "maximum_support_height_m": 0.0005001253448426723,
+          "maximum_support_horizontal_drift_m": 1.341104507446289e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0006980616084790158,
+      "maximum_leg_seam_m": 6.183838899310829e-06,
+      "pelvis": [
+        -0.008838835172355175,
+        0.06658598780632019,
+        0.93596351146698
+      ]
+    },
+    {
+      "frame": 84.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000494136824272573,
+          "maximum_support_height_m": 0.0004947423003613949,
+          "maximum_support_horizontal_drift_m": 3.4450073971511015e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004897871986031532,
+          "maximum_support_height_m": 0.0004905357491225004,
+          "maximum_support_horizontal_drift_m": 2.5118624484824e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006989451313023886,
+      "maximum_leg_seam_m": 6.165493382258e-06,
+      "pelvis": [
+        -0.008002442307770252,
+        0.06658598780632019,
+        0.9364668130874634
+      ]
+    },
+    {
+      "frame": 85.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004999525845050812,
+          "maximum_support_height_m": 0.0005000380333513021,
+          "maximum_support_horizontal_drift_m": 9.424321830774485e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999458324164152,
+          "maximum_support_height_m": 0.0005000262754037976,
+          "maximum_support_horizontal_drift_m": 8.940696716308594e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.000692498870569085,
+      "maximum_leg_seam_m": 6.147246630797115e-06,
+      "pelvis": [
+        -0.007166048977524042,
+        0.06658598780632019,
+        0.936970055103302
+      ]
+    },
+    {
+      "frame": 85.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004942910745739937,
+          "maximum_support_height_m": 0.0004948268178850412,
+          "maximum_support_horizontal_drift_m": 3.1308399966168034e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004901860374957323,
+          "maximum_support_height_m": 0.0004908496048301458,
+          "maximum_support_horizontal_drift_m": 2.1384723869113324e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006871668738022485,
+      "maximum_leg_seam_m": 6.156359296495439e-06,
+      "pelvis": [
+        -0.006403039209544659,
+        0.06658599525690079,
+        0.937437117099762
+      ]
+    },
+    {
+      "frame": 86.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001190584152937,
+          "maximum_support_height_m": 0.0005001837853342295,
+          "maximum_support_horizontal_drift_m": 6.869095904598301e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999998491257429,
+          "maximum_support_height_m": 0.000500019290484488,
+          "maximum_support_horizontal_drift_m": 1.2013700229374393e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0006807573923261226,
+      "maximum_leg_seam_m": 6.164108372568548e-06,
+      "pelvis": [
+        -0.0056400299072265625,
+        0.06658600270748138,
+        0.9379041194915771
+      ]
+    },
+    {
+      "frame": 86.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004946353146806359,
+          "maximum_support_height_m": 0.0004950915463268757,
+          "maximum_support_horizontal_drift_m": 2.7892350804314706e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004909222479909658,
+          "maximum_support_height_m": 0.0004915213212370872,
+          "maximum_support_horizontal_drift_m": 1.7728977079358213e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006682856956659534,
+      "maximum_leg_seam_m": 6.122174948112677e-06,
+      "pelvis": [
+        -0.004963532090187073,
+        0.06658598780632019,
+        0.9383329153060913
+      ]
+    },
+    {
+      "frame": 87.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000799428671598,
+          "maximum_support_height_m": 0.0005001394310966134,
+          "maximum_support_horizontal_drift_m": 4.7706993203109864e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000692326575518,
+          "maximum_support_height_m": 0.000500104739330709,
+          "maximum_support_horizontal_drift_m": 7.450580596923828e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0006620981117757283,
+      "maximum_leg_seam_m": 6.091633450718971e-06,
+      "pelvis": [
+        -0.004287033807486296,
+        0.066585972905159,
+        0.9387617111206055
+      ]
+    },
+    {
+      "frame": 87.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.000494753010571003,
+          "maximum_support_height_m": 0.0004951311275362968,
+          "maximum_support_horizontal_drift_m": 2.3972467397445694e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004915369208902121,
+          "maximum_support_height_m": 0.0004920185310766101,
+          "maximum_support_horizontal_drift_m": 1.304091065420135e-06
+        }
+      },
+      "maximum_vertex_step_m": 0.0006423045029789779,
+      "maximum_leg_seam_m": 6.1137541324752014e-06,
+      "pelvis": [
+        -0.003706017043441534,
+        0.0665859803557396,
+        0.9391504526138306
+      ]
+    },
+    {
+      "frame": 88.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998177755624056,
+          "maximum_support_height_m": 0.0004998891381546855,
+          "maximum_support_horizontal_drift_m": 3.332000937312528e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000345408916473,
+          "maximum_support_height_m": 0.0005001348908990622,
+          "maximum_support_horizontal_drift_m": 1.1348386266624791e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0006361861322240663,
+      "maximum_leg_seam_m": 6.137088805840479e-06,
+      "pelvis": [
+        -0.0031250000465661287,
+        0.06658598780632019,
+        0.9395391941070557
+      ]
+    },
+    {
+      "frame": 88.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004951328737661242,
+          "maximum_support_height_m": 0.0004953988827764988,
+          "maximum_support_horizontal_drift_m": 1.9372405033779943e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004922421649098396,
+          "maximum_support_height_m": 0.0004926829133182764,
+          "maximum_support_horizontal_drift_m": 8.971687092477303e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0006085590097116014,
+      "maximum_leg_seam_m": 6.1276360126939895e-06,
+      "pelvis": [
+        -0.0026440024375915527,
+        0.06658598780632019,
+        0.939886212348938
+      ]
+    },
+    {
+      "frame": 89.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000634118914604,
+          "maximum_support_height_m": 0.0005001469980925322,
+          "maximum_support_horizontal_drift_m": 9.424321830774485e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001451354473829,
+          "maximum_support_height_m": 0.0005002463003620505,
+          "maximum_support_horizontal_drift_m": 6.664001874625056e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0006027888628899965,
+      "maximum_leg_seam_m": 6.11953298143023e-06,
+      "pelvis": [
+        -0.0021630048286169767,
+        0.06658598780632019,
+        0.9402332901954651
+      ]
+    },
+    {
+      "frame": 89.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004956880584359169,
+          "maximum_support_height_m": 0.0004958873614668846,
+          "maximum_support_horizontal_drift_m": 1.549881946223718e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004932503215968609,
+          "maximum_support_height_m": 0.0004935901379212737,
+          "maximum_support_horizontal_drift_m": 6.348751602403129e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005650090563905001,
+      "maximum_leg_seam_m": 6.121305565976091e-06,
+      "pelvis": [
+        -0.001782036037184298,
+        0.06658598780632019,
+        0.9405370950698853
+      ]
+    },
+    {
+      "frame": 90.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000222008675337,
+          "maximum_support_height_m": 0.0005000856472179294,
+          "maximum_support_horizontal_drift_m": 1.228781230931777e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000499906949698925,
+          "maximum_support_height_m": 0.0004999777302145958,
+          "maximum_support_horizontal_drift_m": 1.2731557704981462e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005600427175434898,
+      "maximum_leg_seam_m": 6.1482946144297636e-06,
+      "pelvis": [
+        -0.0014010672457516193,
+        0.06658598780632019,
+        0.9408409595489502
+      ]
+    },
+    {
+      "frame": 90.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004963078536093235,
+          "maximum_support_height_m": 0.0004964503459632397,
+          "maximum_support_horizontal_drift_m": 1.1376294904727782e-06
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004943818785250187,
+          "maximum_support_height_m": 0.0004946220433339477,
+          "maximum_support_horizontal_drift_m": 2.927613661347106e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.0005103348502208214,
+      "maximum_leg_seam_m": 6.095354775656009e-06,
+      "pelvis": [
+        -0.0011156860273331404,
+        0.06658598780632019,
+        0.9411002397537231
+      ]
+    },
+    {
+      "frame": 91.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998960066586733,
+          "maximum_support_height_m": 0.0004999414086341858,
+          "maximum_support_horizontal_drift_m": 6.006850114687196e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999528173357248,
+          "maximum_support_height_m": 0.0005000309320166707,
+          "maximum_support_horizontal_drift_m": 3.332000937312528e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0005059384411480473,
+      "maximum_leg_seam_m": 6.041074904272013e-06,
+      "pelvis": [
+        -0.0008303049253299832,
+        0.06658598780632019,
+        0.9413595795631409
+      ]
+    },
+    {
+      "frame": 91.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004967646673321724,
+          "maximum_support_height_m": 0.0004968421999365091,
+          "maximum_support_horizontal_drift_m": 8.074518383229573e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004958452191203833,
+          "maximum_support_height_m": 0.0004960463847965002,
+          "maximum_support_horizontal_drift_m": 2.1335215960854819e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00044280618452039995,
+      "maximum_leg_seam_m": 6.122138112391349e-06,
+      "pelvis": [
+        -0.0006318723317235708,
+        0.0665859803557396,
+        0.9415732622146606
+      ]
+    },
+    {
+      "frame": 92.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004998256918042898,
+          "maximum_support_height_m": 0.0004998745862394571,
+          "maximum_support_horizontal_drift_m": 6.365778852490731e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000378005206585,
+          "maximum_support_height_m": 0.000500100664794445,
+          "maximum_support_horizontal_drift_m": 8.69677776838001e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.000439520600931121,
+      "maximum_leg_seam_m": 6.194633070137682e-06,
+      "pelvis": [
+        -0.00043343970901332796,
+        0.066585972905159,
+        0.9417870044708252
+      ]
+    },
+    {
+      "frame": 92.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004980713129043579,
+          "maximum_support_height_m": 0.0004981275415048003,
+          "maximum_support_horizontal_drift_m": 5.389711071970112e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004973981995135546,
+          "maximum_support_height_m": 0.0004975256742909551,
+          "maximum_support_horizontal_drift_m": 1.744136200952474e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00036202009246444035,
+      "maximum_leg_seam_m": 6.122362736008532e-06,
+      "pelvis": [
+        -0.000309534661937505,
+        0.0665859803557396,
+        0.9419541358947754
+      ]
+    },
+    {
+      "frame": 93.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005004086997359991,
+          "maximum_support_height_m": 0.0005004890263080597,
+          "maximum_support_horizontal_drift_m": 7.450580596923828e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005000303499400616,
+          "maximum_support_height_m": 0.0005000773817300797,
+          "maximum_support_horizontal_drift_m": 1.3328003749250113e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00035988301045047715,
+      "maximum_leg_seam_m": 6.041479132875634e-06,
+      "pelvis": [
+        -0.0001856295857578516,
+        0.06658598780632019,
+        0.9421213269233704
+      ]
+    },
+    {
+      "frame": 93.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004989516455680132,
+          "maximum_support_height_m": 0.0004990323213860393,
+          "maximum_support_horizontal_drift_m": 3.147153818680806e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000498700188472867,
+          "maximum_support_height_m": 0.0004987496649846435,
+          "maximum_support_horizontal_drift_m": 1.645887049613485e-07
+        }
+      },
+      "maximum_vertex_step_m": 0.00026801842134880065,
+      "maximum_leg_seam_m": 6.106358770834966e-06,
+      "pelvis": [
+        -0.00012061212328262627,
+        0.06658598780632019,
+        0.9422412514686584
+      ]
+    },
+    {
+      "frame": 94.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000417586416006,
+          "maximum_support_height_m": 0.0005001003155484796,
+          "maximum_support_horizontal_drift_m": 6.869095904598301e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0005001940298825502,
+          "maximum_support_height_m": 0.0005002572434023023,
+          "maximum_support_horizontal_drift_m": 3.332000937312528e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0002668128311151231,
+      "maximum_leg_seam_m": 6.178705960626264e-06,
+      "pelvis": [
+        -5.559465353144333e-05,
+        0.06658598780632019,
+        0.9423611760139465
+      ]
+    },
+    {
+      "frame": 94.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0004995092749595642,
+          "maximum_support_height_m": 0.0004995729541406035,
+          "maximum_support_horizontal_drift_m": 1.7854209194066762e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004996706265956163,
+          "maximum_support_height_m": 0.0004997483920305967,
+          "maximum_support_horizontal_drift_m": 9.424321830774485e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.00016394613750053954,
+      "maximum_leg_seam_m": 6.185026529532782e-06,
+      "pelvis": [
+        -3.1294406653614715e-05,
+        0.06658599525690079,
+        0.9424333572387695
+      ]
+    },
+    {
+      "frame": 95.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000887904316187,
+          "maximum_support_height_m": 0.0005001634126529098,
+          "maximum_support_horizontal_drift_m": 6.143906154658885e-08
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004999598022550344,
+          "maximum_support_height_m": 0.0005000532837584615,
+          "maximum_support_horizontal_drift_m": 9.06402249678704e-08
+        }
+      },
+      "maximum_vertex_step_m": 0.0001634991592576698,
+      "maximum_leg_seam_m": 6.1852881337629505e-06,
+      "pelvis": [
+        -6.994160685280804e-06,
+        0.06658600270748138,
+        0.9425054788589478
+      ]
+    },
+    {
+      "frame": 95.5,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005000366363674402,
+          "maximum_support_height_m": 0.0005001223180443048,
+          "maximum_support_horizontal_drift_m": 1.069775098394681e-07
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.0004998636431992054,
+          "maximum_support_height_m": 0.000499941292218864,
+          "maximum_support_horizontal_drift_m": 7.028863677424642e-08
+        }
+      },
+      "maximum_vertex_step_m": 5.461316438693805e-05,
+      "maximum_leg_seam_m": 6.15578972739438e-06,
+      "pelvis": [
+        -3.497080342640402e-06,
+        0.06658598780632019,
+        0.942529559135437
+      ]
+    },
+    {
+      "frame": 96.0,
+      "feet": {
+        "L": {
+          "minimum_footwear_height_m": 0.0005001649260520935,
+          "maximum_support_height_m": 0.0005002206889912486,
+          "maximum_support_horizontal_drift_m": 0.0
+        },
+        "R": {
+          "minimum_footwear_height_m": 0.000500071793794632,
+          "maximum_support_height_m": 0.0005001571262255311,
+          "maximum_support_horizontal_drift_m": 0.0
+        }
+      },
+      "maximum_vertex_step_m": 5.452738854710057e-05,
+      "maximum_leg_seam_m": 6.1202421902312114e-06,
+      "pelvis": [
+        0.0,
+        0.066585972905159,
+        0.9425536394119263
+      ]
+    }
+  ],
+  "source_sha256": "9229a0d061b58c33f6a944e7c53968500c56e46c7705be2eb650644ea194c2ea",
+  "clip": "standing_weight_shift",
+  "scope": "standing two-foot contact only; not gait, transitions or production integration",
+  "negative_fixtures": {
+    "penetrating_root": {
+      "samples": 5,
+      "footwear_vertex_counts": {
+        "L": 504,
+        "R": 504
+      },
+      "support_vertex_counts": {
+        "L": 10,
+        "R": 10
+      },
+      "thresholds_m": {
+        "penetration": 0.001,
+        "gap": 0.002,
+        "drift": 0.002,
+        "step": 0.02,
+        "seam": 0.006
+      },
+      "metrics": {
+        "minimum_footwear_height_m": -0.00950020644813776,
+        "maximum_support_gap_m": -0.009499777108430862,
+        "maximum_support_horizontal_drift_m": 2.6749555872404934e-07,
+        "maximum_vertex_step_m": 0.0259931709601563,
+        "maximum_leg_seam_m": 1.9204227031900022e-05
+      },
+      "failures": [
+        "minimum_footwear_height_m",
+        "maximum_vertex_step_m"
+      ],
+      "rows": [
+        {
+          "frame": 0,
+          "feet": {
+            "L": {
+              "minimum_footwear_height_m": -0.009499829262495041,
+              "maximum_support_height_m": -0.009499777108430862,
+              "maximum_support_horizontal_drift_m": 0.0
+            },
+            "R": {
+              "minimum_footwear_height_m": -0.009499914944171906,
+              "maximum_support_height_m": -0.009499826468527317,
+              "maximum_support_horizontal_drift_m": 0.0
+            }
+          },
+          "maximum_vertex_step_m": 0.0,
+          "maximum_leg_seam_m": 6.11653707046054e-06,
+          "pelvis": [
+            0.0,
+            0.066585972905159,
+            0.9325536489486694
+          ]
+        },
+        {
+          "frame": 24,
+          "feet": {
+            "L": {
+              "minimum_footwear_height_m": -0.009500071406364441,
+              "maximum_support_height_m": -0.009500034153461456,
+              "maximum_support_horizontal_drift_m": 1.8685961073613842e-07
+            },
+            "R": {
+              "minimum_footwear_height_m": -0.009499846026301384,
+              "maximum_support_height_m": -0.009499807842075825,
+              "maximum_support_horizontal_drift_m": 1.3328003749250113e-07
+            }
+          },
+          "maximum_vertex_step_m": 0.025993083555599608,
+          "maximum_leg_seam_m": 1.3538141927487762e-05,
+          "pelvis": [
+            0.02500000037252903,
+            0.066585972905159,
+            0.9100536704063416
+          ]
+        },
+        {
+          "frame": 48,
+          "feet": {
+            "L": {
+              "minimum_footwear_height_m": -0.00950020644813776,
+              "maximum_support_height_m": -0.009500168263912201,
+              "maximum_support_horizontal_drift_m": 2.6749555872404934e-07
+            },
+            "R": {
+              "minimum_footwear_height_m": -0.009500150568783283,
+              "maximum_support_height_m": -0.00950012356042862,
+              "maximum_support_horizontal_drift_m": 2.640492490927778e-07
+            }
+          },
+          "maximum_vertex_step_m": 0.016514271994219364,
+          "maximum_leg_seam_m": 1.9204227031900022e-05,
+          "pelvis": [
+            0.0,
+            0.06658600270748138,
+            0.8875536322593689
+          ]
+        },
+        {
+          "frame": 72,
+          "feet": {
+            "L": {
+              "minimum_footwear_height_m": -0.00949984509497881,
+              "maximum_support_height_m": -0.009499819949269295,
+              "maximum_support_horizontal_drift_m": 1.0956407464930968e-07
+            },
+            "R": {
+              "minimum_footwear_height_m": -0.009499947540462017,
+              "maximum_support_height_m": -0.009499912150204182,
+              "maximum_support_horizontal_drift_m": 1.5717016987300655e-07
+            }
+          },
+          "maximum_vertex_step_m": 0.016514286203112873,
+          "maximum_leg_seam_m": 1.3474630947011826e-05,
+          "pelvis": [
+            -0.02500000037252903,
+            0.066585972905159,
+            0.9100536704063416
+          ]
+        },
+        {
+          "frame": 96,
+          "feet": {
+            "L": {
+              "minimum_footwear_height_m": -0.009499829262495041,
+              "maximum_support_height_m": -0.009499777108430862,
+              "maximum_support_horizontal_drift_m": 0.0
+            },
+            "R": {
+              "minimum_footwear_height_m": -0.009499914944171906,
+              "maximum_support_height_m": -0.009499826468527317,
+              "maximum_support_horizontal_drift_m": 0.0
+            }
+          },
+          "maximum_vertex_step_m": 0.0259931709601563,
+          "maximum_leg_seam_m": 6.11653707046054e-06,
+          "pelvis": [
+            0.0,
+            0.066585972905159,
+            0.9325536489486694
+          ]
+        }
+      ]
+    },
+    "sliding_root": {
+      "samples": 5,
+      "footwear_vertex_counts": {
+        "L": 504,
+        "R": 504
+      },
+      "support_vertex_counts": {
+        "L": 10,
+        "R": 10
+      },
+      "thresholds_m": {
+        "penetration": 0.001,
+        "gap": 0.002,
+        "drift": 0.002,
+        "step": 0.02,
+        "seam": 0.006
+      },
+      "metrics": {
+        "minimum_footwear_height_m": 0.0004997837822884321,
+        "maximum_support_gap_m": 0.0005002206889912486,
+        "maximum_support_horizontal_drift_m": 0.010000079870424531,
+        "maximum_vertex_step_m": 0.02599315024621267,
+        "maximum_leg_seam_m": 1.9204227031900022e-05
+      },
+      "failures": [
+        "maximum_support_horizontal_drift_m",
+        "maximum_vertex_step_m"
+      ],
+      "rows": [
+        {
+          "frame": 0,
+          "feet": {
+            "L": {
+              "minimum_footwear_height_m": 0.0005001649260520935,
+              "maximum_support_height_m": 0.0005002206889912486,
+              "maximum_support_horizontal_drift_m": 0.0
+            },
+            "R": {
+              "minimum_footwear_height_m": 0.000500071793794632,
+              "maximum_support_height_m": 0.0005001571262255311,
+              "maximum_support_horizontal_drift_m": 0.0
+            }
+          },
+          "maximum_vertex_step_m": 0.0,
+          "maximum_leg_seam_m": 6.1202421902312114e-06,
+          "pelvis": [
+            0.0,
+            0.066585972905159,
+            0.9425536394119263
+          ]
+        },
+        {
+          "frame": 24,
+          "feet": {
+            "L": {
+              "minimum_footwear_height_m": 0.0004999191733077168,
+              "maximum_support_height_m": 0.0004999565426260233,
+              "maximum_support_horizontal_drift_m": 1.8685961073613842e-07
+            },
+            "R": {
+              "minimum_footwear_height_m": 0.0005001446697860956,
+              "maximum_support_height_m": 0.0005001833196729422,
+              "maximum_support_horizontal_drift_m": 1.3328003749250113e-07
+            }
+          },
+          "maximum_vertex_step_m": 0.025993083555599608,
+          "maximum_leg_seam_m": 1.3538141927487762e-05,
+          "pelvis": [
+            0.02500000037252903,
+            0.066585972905159,
+            0.9200536608695984
+          ]
+        },
+        {
+          "frame": 48,
+          "feet": {
+            "L": {
+              "minimum_footwear_height_m": 0.0004997837822884321,
+              "maximum_support_height_m": 0.0004998224321752787,
+              "maximum_support_horizontal_drift_m": 0.010000064971904957
+            },
+            "R": {
+              "minimum_footwear_height_m": 0.0004998662043362856,
+              "maximum_support_height_m": 0.0004998898366466165,
+              "maximum_support_horizontal_drift_m": 0.009999930861820628
+            }
+          },
+          "maximum_vertex_step_m": 0.016344239711163104,
+          "maximum_leg_seam_m": 1.9204227031900022e-05,
+          "pelvis": [
+            0.009999999776482582,
+            0.06658600270748138,
+            0.8975536227226257
+          ]
+        },
+        {
+          "frame": 72,
+          "feet": {
+            "L": {
+              "minimum_footwear_height_m": 0.0005001456011086702,
+              "maximum_support_height_m": 0.0005001709796488285,
+              "maximum_support_horizontal_drift_m": 0.010000079870424531
+            },
+            "R": {
+              "minimum_footwear_height_m": 0.000499987043440342,
+              "maximum_support_height_m": 0.0005000190576538444,
+              "maximum_support_horizontal_drift_m": 0.010000020266696394
+            }
+          },
+          "maximum_vertex_step_m": 0.016514286203112873,
+          "maximum_leg_seam_m": 1.3478321158934721e-05,
+          "pelvis": [
+            -0.015000000596046448,
+            0.066585972905159,
+            0.9200536608695984
+          ]
+        },
+        {
+          "frame": 96,
+          "feet": {
+            "L": {
+              "minimum_footwear_height_m": 0.0005001649260520935,
+              "maximum_support_height_m": 0.0005002206889912486,
+              "maximum_support_horizontal_drift_m": 0.010000020265579224
+            },
+            "R": {
+              "minimum_footwear_height_m": 0.000500071793794632,
+              "maximum_support_height_m": 0.0005001571262255311,
+              "maximum_support_horizontal_drift_m": 0.01000000536441803
+            }
+          },
+          "maximum_vertex_step_m": 0.02599315024621267,
+          "maximum_leg_seam_m": 6.1202421902312114e-06,
+          "pelvis": [
+            0.009999999776482582,
+            0.066585972905159,
+            0.9425536394119263
+          ]
+        }
+      ]
+    }
+  }
+}

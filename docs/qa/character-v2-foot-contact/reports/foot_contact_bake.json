@@ -1,0 +1,13 @@
+{
+  "clip": "standing_weight_shift",
+  "frames": 97,
+  "duration_s": 4.0,
+  "deform_bones": 164,
+  "rest_matrix_error": 0.0,
+  "maximum_bake_matrix_error": 1.430511474609375e-06,
+  "source_sha256": "dad99467b08f1c5c2d263acbe933cbcc343853306d12df70fe8051319c630711",
+  "edit_source_sha256": "c31a665098d3fa601f6dc56e9ab505a73eb4be55d9353d555bb17015b1eaab0e",
+  "baked_source_sha256": "9229a0d061b58c33f6a944e7c53968500c56e46c7705be2eb650644ea194c2ea",
+  "runtime_glb_sha256": "fb97aa6ff77b053e435048eccd736faddf7bfea3cafc26dcfbc43a7bd6392033",
+  "scope": "Two-foot planted standing weight shift and mild knee flexion; not a universal grounding or heel/toe roll system"
+}
