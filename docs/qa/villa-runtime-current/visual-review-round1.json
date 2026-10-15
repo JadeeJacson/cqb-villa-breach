@@ -166,5 +166,6 @@
       "observation": "设备柜、热水器与管线完整；管线投影有明显锯齿/波纹，保留为待改项。",
       "leakage_acceptance": false
     }
-  ]
+  ],
+  "review_correction": "Later round3 review identifies central black foreground rectangles as production weapon CanvasLayer overlay, not authored lamp shells. Prior lamp-shell black-block observations are withdrawn as ungrounded; prior frames retained, not valid fixed-camera comparisons."
 }

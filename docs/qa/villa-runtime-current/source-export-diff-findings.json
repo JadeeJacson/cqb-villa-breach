@@ -1,0 +1,302 @@
+{
+  "scope": "first-difference triage only; not resolved export equivalence",
+  "findings": [
+    {
+      "file": "assets/environment/villa_living/armchair.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:590658a6e2db066d76754d64227c38733ad3eebece46bf67e89d6d9ca5e7d83e",
+        "rebuilt": "sha256:7e10c08a5457fa36b192877b1974693e1b8f1ecc873a53c3f8b50b0e3d24f067"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/bookcase.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:69f748bd01db6ecf6d07715ee15725669f1873ad3d56e77b5b9203415f50ecbe",
+        "rebuilt": "sha256:032c2f8a9790d000f224c408e8ab76066df1048f8d15bcde2aa4d71368b6c7be"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/coffee_props.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:cdc92798c0a73329dad9170a5f7d89ed40a5244e6a36ca307335db5eac18aeab",
+        "rebuilt": "sha256:e1b57036c6fb4068d308736f26cac547e5c7ecec198be785c57cd91c1fbe9ff0"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/coffee_table.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:2fc43ccabe3a910d7a3da9ed27c945c015d9443d6e4a38e3b93c559f6e3945db",
+        "rebuilt": "sha256:aa2bfd2d092fd10890ca18a0ede10dc1001cdf5463a7c2492464cb0ee0c6e358"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/curtain.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:eda81ab4e902e9f4d6b30d60891b81843e8770c11b215b1812dddb91e9788bf0",
+        "rebuilt": "sha256:18c391d7f9c221922acddb721a0e3e5f146a9581ee201dcc786ce3811c5b9062"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/dining_chair.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:7fb3818d42d60547611746be0970d86ded1b4614fc68a359d66ab2e02026cacf",
+        "rebuilt": "sha256:4eb182b9ac4fa9bad413292bc45ad4d2dc157e5aa8aa2a86533ffcc306ddebf1"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/dining_props.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:7dd57d6d97e018989b0c699185e87eda4b5376d5ac77280f00a1f38a9ed2b1bf",
+        "rebuilt": "sha256:a46a4460d198ce6e03fe79ff891d24eecacc415dc4f34089ba987b25b887317c"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/dining_table.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:8b1fa29dc87e88de7ea1b0276f8b1ba3528465f632e33e7c6265685db8c97d0b",
+        "rebuilt": "sha256:f1ff460658579f18954d07b547bc113cf18482aba08c4444aa64458b620e3165"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/door_leaf.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:48eb58e764de36aee501e8f1855958e58a5c80ee872de57a85eb6316fe6af951",
+        "rebuilt": "sha256:d189caa825da3437022ddf6f067581c9e720750042dadd11a7732353cd3e23ce"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/entry_panel.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:a9ad566758eac778e0ee2e8da4277a4e258913404c2804670f062bca78a1127f",
+        "rebuilt": "sha256:415e530148f6c46efd23452ad197825481b39e0e992703f3a320a6b22b0cd1af"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/garden.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:bdb0e0fb241d047ee95f5134416090133fc3e3293a8c85a3ba3875f6222e7a19",
+        "rebuilt": "sha256:993a284c6b96cdd1cdc4bf770f7c48ec48335589a846dccda2732d6c08fbdd80"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/joinery.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:f76c71adaa26401f8f41e9a5d0cf26ecf6508e82d39ec858cb8c427e3046bd6f",
+        "rebuilt": "sha256:d1aa8c2f97775a8f3faa41ba262db3d7b2c65851430802e6d9bfb8961be511e8"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/media_console.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:8c7e39bb204bc444e40685db0dbb9633f0b4470d66baf8e018dd5f6114bd9fec",
+        "rebuilt": "sha256:a6f453dd9968295e2c8fee9b74c8203a6ee5ed10b20ec65243b56d9ad017ab6e"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/pendant_linear.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:b7daddc9ed2f007b9779deed2791a7e3a740e2bdcb79f8d666f27134c11f3ddc",
+        "rebuilt": "sha256:ce2bde59f7fb1479cc69d4d15812b1d9639578c2584a8855a2262e3566baa33f"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/relief_art.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:6d33702e3eb84a2f2594540cf30b8a4aa44f76f0baf739c14ca7bc9f9eb925db",
+        "rebuilt": "sha256:b7b730ed7f54de6a6635401e7e97e48a9ca9090891ecc9b8cc8702be25abbfc4"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/rug.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:56161e29fe5ae10564e60d6ee4518277b6d290d32c0b58303289e92f7daeea1c",
+        "rebuilt": "sha256:b0f64f356b980119b35a48d1a9af0bb6d44d0224e1849efa394106d81a92a434"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/sideboard.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:eeb13ff9a115f06fa04e109be0b0782d1bd42754b48012d35846d62fd68e96db",
+        "rebuilt": "sha256:3eea4a903af1372685c251205596741bf25700765eae14d0e6a82e100206019a"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/sofa.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:224f03910d85a4d3e4214cdf22469bcf012c9f5c222d4aca305c3af1ca1353a8",
+        "rebuilt": "sha256:dc2a6341dccdd7ec7b8782c182afaed1223ef1c6ed3f24c8a0ca2043410711f9"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_living/staircase.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:fc275c2a85869e1c75c2251344ae7bf1db54b78244a68e0e8af8144dcaea76b6",
+        "rebuilt": "sha256:abcfc52bdb98c2ff3f64462bdc70c79bde1e16cd2a060c13a24358d817defddb"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_service/garage_shelf.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:da15a40ffb2b7511b8dc3036c8389a1aed4c0116f110d380114e6a28debdf917",
+        "rebuilt": "sha256:415ce3c99ecc73c9ad8dec8dfa61d851adbd45eb280ac355595aa2a912332aa9"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_service/garage_workbench.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:da5ab3181508e82d53d827d9f93c12d788df088cf51c67d439c68b874789b778",
+        "rebuilt": "sha256:693260e07bba54c3b34bc4739546a669f0c0ebdfb2ad6c88062ca7037d7b766e"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_service/kitchen_cabinets.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:9802d88dc45c834933b4dd7b9bb3ce2ae2b4b6a5c03712abc25cbf35c2060e6c",
+        "rebuilt": "sha256:b4938a0305b3474db164d7f5cf40af019f781f9033309ff0847977ec909e43f4"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_service/kitchen_fridge.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:ad742610daa4b28e4a1bfd599ce5d376f3961806be862156ba17660e7afa2e56",
+        "rebuilt": "sha256:7633d3a42ed3f0a0777307b137caa736f2ec190e0317e7c9b4772eb2a994100e"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_service/kitchen_island.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:74aaf38b0d3d63a59fbce44b1faa69229026b047d6996d1d79f71c8a21955b92",
+        "rebuilt": "sha256:f3d36bb3adf146388bcfd9293c0e5f519502ec0c3ad2f96ff2f26ce5e5191139"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_service/service_joinery.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:5fb100534ffb0f7ace5815bd68b5bf9c9ff521eca1e8915e42f96df0550b6247",
+        "rebuilt": "sha256:7cbf15d628bfce34556ebd6a58c3cdf8f0fc5eaac766b8a3920a7ae0b9987643"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_service/service_luminaires.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:0c0160d4a372f634e0721197ac8cb62bdee3ba1f763971c786976d39b8742246",
+        "rebuilt": "sha256:bfa706dece326743bd9c49b1741aa8ace32e65cc4994eae1331111d2140aebc4"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    },
+    {
+      "file": "assets/environment/villa_service/utility_equipment.gltf",
+      "first_non_generator_difference": {
+        "path": "/buffers/0/uri",
+        "kind": "value",
+        "published": "sha256:ce04863b43c8268f9c294fc3fd16db70527fc6c4d10c89a9e8f29ca65ed7cac8",
+        "rebuilt": "sha256:73d013542a2077cc8f1ffd22af5088ee18696c84899d560308d1350954409f10"
+      },
+      "buffer_payloads_equal": false,
+      "accessors_equal": true
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+{
+  "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+  "driver": "vulkan",
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "method": "forward_plus",
+  "shots": [
+    {
+      "file": "kitchen_balanced.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "kitchen_balanced",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": false,
+      "position": "(1.5, 1.62, -3.9)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(3.6, 1.25, -6.0)",
+      "width": 960
+    },
+    {
+      "file": "kitchen_low.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "kitchen_low",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": true,
+      "position": "(1.5, 1.62, -3.9)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(3.6, 1.25, -6.0)",
+      "width": 960
+    },
+    {
+      "file": "kitchen_dark.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "kitchen_dark",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": false,
+      "position": "(1.5, 1.62, -3.9)",
+      "practicals": false,
+      "save_error": 0,
+      "target": "(3.6, 1.25, -6.0)",
+      "width": 960
+    },
+    {
+      "file": "kitchen_torch.png",
+      "flashlight": true,
+      "height": 540,
+      "id": "kitchen_torch",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": false,
+      "position": "(1.5, 1.62, -3.9)",
+      "practicals": false,
+      "save_error": 0,
+      "target": "(3.6, 1.25, -6.0)",
+      "width": 960
+    },
+    {
+      "file": "utility_balanced.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "utility_balanced",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": false,
+      "position": "(7.5, 1.62, -7.7)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(8.0, 1.3, -9.4)",
+      "width": 960
+    },
+    {
+      "file": "garage_balanced.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "garage_balanced",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": false,
+      "position": "(1.6, 1.62, -8.1)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(4.25, 1.15, -11.8)",
+      "width": 960
+    },
+    {
+      "file": "sink_balanced.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "sink_balanced",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": false,
+      "position": "(2.0, 1.62, -3.8)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(0.46, 1.05, -5.1)",
+      "width": 960
+    },
+    {
+      "file": "upper_hall_repro.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "upper_hall_repro",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": false,
+      "position": "(3.5, 5.02, -3.65)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(3.5, 4.6, -5.0)",
+      "width": 960
+    },
+    {
+      "file": "living_balanced.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "living_balanced",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": false,
+      "position": "(-7.7, 1.62, 4.7)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(-4.2, 1.3, 1.5)",
+      "width": 960
+    },
+    {
+      "file": "living_low.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "living_low",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": true,
+      "position": "(-7.7, 1.62, 4.7)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(-4.2, 1.3, 1.5)",
+      "width": 960
+    },
+    {
+      "file": "living_balanced_return.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "living_balanced_return",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": false,
+      "position": "(-7.7, 1.62, 4.7)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(-4.2, 1.3, 1.5)",
+      "width": 960
+    },
+    {
+      "file": "living_torch.png",
+      "flashlight": true,
+      "height": 540,
+      "id": "living_torch",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": true,
+      "position": "(-7.7, 1.62, 4.7)",
+      "practicals": false,
+      "save_error": 0,
+      "target": "(-4.2, 1.3, 1.5)",
+      "width": 960
+    },
+    {
+      "file": "upper_sconce_balanced.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "upper_sconce_balanced",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": false,
+      "position": "(7.5, 5.02, -3.2)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(7.5, 5.6, -4.7)",
+      "width": 960
+    },
+    {
+      "file": "upper_sconce_low.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "upper_sconce_low",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": true,
+      "position": "(7.5, 5.02, -3.2)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(7.5, 5.6, -4.7)",
+      "width": 960
+    },
+    {
+      "file": "upper_sconce_balanced_return.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "upper_sconce_balanced_return",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": false,
+      "position": "(7.5, 5.02, -3.2)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(7.5, 5.6, -4.7)",
+      "width": 960
+    },
+    {
+      "file": "upper_sconce_rear.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "upper_sconce_rear",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": true,
+      "position": "(7.5, 5.02, -6.0)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(7.5, 5.1, -4.7)",
+      "width": 960
+    },
+    {
+      "file": "upper_gallery_balanced.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "upper_gallery_balanced",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": false,
+      "position": "(3.0, 5.02, -3.2)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(3.0, 5.6, -4.6)",
+      "width": 960
+    },
+    {
+      "file": "upper_gallery_low.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "upper_gallery_low",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": true,
+      "position": "(3.0, 5.02, -3.2)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(3.0, 5.6, -4.6)",
+      "width": 960
+    },
+    {
+      "file": "upper_gallery_balanced_return.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "upper_gallery_balanced_return",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Balanced",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": false,
+      "position": "(3.0, 5.02, -3.2)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(3.0, 5.6, -4.6)",
+      "width": 960
+    },
+    {
+      "file": "upper_gallery_rear.png",
+      "flashlight": false,
+      "height": 540,
+      "id": "upper_gallery_rear",
+      "lighting_policy": {
+        "guarded_wall_lights": [
+          "UpperSconce",
+          "UpperGallery"
+        ],
+        "occlusion_preserved_in_low": true,
+        "quality": "Low",
+        "shadow_world_lights": 9,
+        "world_lights": 15
+      },
+      "low": true,
+      "position": "(3.0, 5.02, -6.0)",
+      "practicals": true,
+      "save_error": 0,
+      "target": "(3.0, 5.1, -4.6)",
+      "width": 960
+    }
+  ]
+}

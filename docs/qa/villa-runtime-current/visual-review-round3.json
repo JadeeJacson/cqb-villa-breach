@@ -1,0 +1,54 @@
+{
+  "round": "round3",
+  "exit_code": 0,
+  "render_exit_is_not_visual_acceptance": true,
+  "fixed_camera_comparison_accepted": false,
+  "reason": "Actual transform/FOV stable but visible framing still differs; weapon CanvasLayer remains centrally occluding all nine frames. These black foreground rectangles are NOT reliable evidence of authored lamp-shell appearance. Keep failed capture and switch to independent QA world camera/no viewmodel overlay. Do not modify production actors.",
+  "frames": [
+    {
+      "id": "living_balanced",
+      "sha256": "087b412395d0a0c34a48f9e4454f1136622834269a73d27601761f196123995e",
+      "reviewed": true
+    },
+    {
+      "id": "living_low",
+      "sha256": "43b2981de413fb4a0db98ed5219e7923b00dd18b96dcaa6922bc4908a156c264",
+      "reviewed": true
+    },
+    {
+      "id": "living_balanced_return",
+      "sha256": "14c1747593004e7867292b10e0aa75d9c03a7a46847d67b3430ad2181b5417e2",
+      "reviewed": true
+    },
+    {
+      "id": "upper_sconce_balanced",
+      "sha256": "36441f02343ae99ef731d79006f693578999e6a661981f619d1c6ed973c5401c",
+      "reviewed": true
+    },
+    {
+      "id": "upper_sconce_low",
+      "sha256": "3e4e669c7b6bdc80ef7483bedeb3a961949b9f1782c33f98c078ea212388d9a1",
+      "reviewed": true
+    },
+    {
+      "id": "upper_sconce_balanced_return",
+      "sha256": "58836694b196f8b9173ce65c6d0ef0996359f6084acd659ded038fb2c8b757dc",
+      "reviewed": true
+    },
+    {
+      "id": "upper_gallery_balanced",
+      "sha256": "e65e887ac7842f7fdef6d3d0751ee29fc68d57a5ff29b77f7d6232501c16ad0c",
+      "reviewed": true
+    },
+    {
+      "id": "upper_gallery_low",
+      "sha256": "c098ffb991bb1a2aa9a0d567a51246382b0e1b129455607655fe48bd21063f4b",
+      "reviewed": true
+    },
+    {
+      "id": "upper_gallery_balanced_return",
+      "sha256": "207e7e707214143102d8e346d29590584b472bed3d8a8dd5ab94ec60b589749b",
+      "reviewed": true
+    }
+  ]
+}
