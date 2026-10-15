@@ -74,3 +74,9 @@ godot --headless --path . res://tests/verify_villa_service_preview_input.tscn
 ```
 
 完整家具下的新保护名单画面已另存 integrated，不能用仪器图替代整体画面验收。主菜单/Esc、失败恢复、任务链、全游戏745、四生产图、Windows/4060、新 Low 性能、最终灯具造型和全楼无串光均未验收。本批不扩新房间；其他 agent 独立负责。
+
+## 最新 main 的并行协作边界
+
+最后通过 GitHub MCP 单独读取 main ref，发现已推进到 `eb34bcca743e33a148e8719768083d887ddb3574`，提交说明为合入人物 V2 站立脚部接触样例并保留已合入武器工作。PR 的旧 base 快照不能当作 main 最新 HEAD。
+
+本阶段测试运行的是 PR #3 分支的恢复工程，不是最新 main 整合工程；没有合并/rebase main，也没有覆盖人物或武器分支。上述通过数字、指纹核对与画面仅适用于本批 PR fixture，不声称验证 main 上最新人物/武器集成。下一批先读取最新 main 差异，协调共享接口和测试文件，再决定如何更新依赖，保留本检查点。
