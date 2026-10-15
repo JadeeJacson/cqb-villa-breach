@@ -45,16 +45,18 @@ def cabinet(id,front='x'):
  box(id+'BasePanel',[x,.15,z],[w,.04,d],'VL_Walnut',.004)
  if front=='x':
   box(id+'BackPanel',[x-w/2+.02,y,z],[.04,h,d],'VL_Walnut',.004)
+  box(id+'FrontStretcher',[x+w/2-.02,h-.014,z],[.04,.028,d],'VL_Walnut',.002)
   for zz in [z-d/2+.02,z+d/2-.02]:box(id+'EndPanel',[x,y,zz],[w,h,.04],'VL_Walnut',.004)
  else:
   box(id+'BackPanel',[x,y,z-d/2+.02],[w,h,.04],'VL_Walnut',.004)
+  box(id+'FrontStretcher',[x,h-.014,z+d/2-.02],[w,.028,.04],'VL_Walnut',.002)
   for xx in [x-w/2+.02,x+w/2-.02]:box(id+'EndPanel',[xx,y,z],[.04,h,d],'VL_Walnut',.004)
  if front=='x':
   for j in range(round(d/.55)):
-   zz=z-d/2+(j+.5)*d/round(d/.55);box(id+'Inset',[x+w/2+.012,y,zz],[.028,h-.09,d/round(d/.55)-.025],'VS_Paint',.008);rod(id+'Pull',[x+w/2+.035,y+.1,zz-.07],[x+w/2+.035,y+.1,zz+.07],.004,'VL_Brass')
+   zz=z-d/2+(j+.5)*d/round(d/.55);box(id+'Inset',[x+w/2+.012,y,zz],[.028,h-.04,d/round(d/.55)-.025],'VS_Paint',.008);rod(id+'Pull',[x+w/2+.035,y+.1,zz-.07],[x+w/2+.035,y+.1,zz+.07],.004,'VL_Brass')
  else:
   for j in range(round(w/.55)):
-   xx=x-w/2+(j+.5)*w/round(w/.55);box(id+'Inset',[xx,y,z+d/2+.012],[w/round(w/.55)-.025,h-.09,.028],'VS_Paint',.008);rod(id+'Pull',[xx-.07,y+.1,z+d/2+.038],[xx+.07,y+.1,z+d/2+.038],.004,'VL_Brass')
+   xx=x-w/2+(j+.5)*w/round(w/.55);box(id+'Inset',[xx,y,z+d/2+.012],[w/round(w/.55)-.025,h-.04,.028],'VS_Paint',.008);rod(id+'Pull',[xx-.07,y+.1,z+d/2+.038],[xx+.07,y+.1,z+d/2+.038],.004,'VL_Brass')
  box(id+'ToeKick',[x,.06,z],[w-.06,.12,d-.06],'VL_BlackMetal',.003)
 
 group('service_shell')
@@ -76,8 +78,8 @@ for x in [2.67,5.53]:box('GarageDoorTrack',[x,1.48,-13.83],[.07,2.9,.07],'VS_Ste
 group('kitchen_cabinets');cabinet('KitchenWestCabinet');cabinet('KitchenNorthCabinet','z')
 # Real sink opening: countertop perimeter + open basin, no solid cover over a black decal.
 x=.46;z=-5.1
-for zz,length in [(-6.105,1.11),(-4.07,1.08)]:box('WestCounterRun',[x,.963,zz],[.74,.042,length],'VS_Counter',.005)
-for xx in [.145,.775]:box('SinkCounterRail',[xx,.963,z],[.11,.042,.88],'VS_Counter',.005)
+for zz,length in [(-6.095,1.21),(-4.055,1.31)]:box('WestCounterRun',[x,.963,zz],[.74,.042,length],'VS_Counter',.005)
+for xx in [.145,.775]:box('SinkCounterRail',[xx,.963,z],[.11,.042,.78],'VS_Counter',.005)
 box('BasinFloor',[.46,.80,z],[.50,.018,.73],'VS_Steel',.008)
 for xx in [.20,.72]:box('SinkSide',[xx,.87,z],[.02,.16,.76],'VS_Steel',.005)
 for zz in [z-.38,z+.38]:box('SinkEnd',[.46,.87,zz],[.54,.16,.02],'VS_Steel',.005)
@@ -197,7 +199,7 @@ print('SERVICE_BUILD_OK',json.dumps({'modules':len(entries),'triangles':sum(e['t
 if skip_renders:sys.exit(0)
 # Three source-layout views. This is Cycles CPU, not an engine screenshot.
 world=bpy.data.worlds.new('ServiceAuthoringWorld');scene.world=world;world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.06,.075,.10,1);world.node_tree.nodes['Background'].inputs[1].default_value=.16
-scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=24;scene.cycles.use_denoising=True;scene.render.resolution_x=960;scene.render.resolution_y=600;scene.render.resolution_percentage=100
+scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=16;scene.cycles.use_denoising=True;scene.render.resolution_x=960;scene.render.resolution_y=600;scene.render.resolution_percentage=100
 cam_data=bpy.data.cameras.new('ServiceReview');cam=bpy.data.objects.new('ServiceReview',cam_data);collection.objects.link(cam);scene.camera=cam;cam_data.lens=21;cam_data.clip_start=.04
 renders=root/'docs/qa/villa-service-recovery/source-renders';renders.mkdir(parents=True,exist_ok=True)
 for name,position,target in [('kitchen',[1.3,1.68,-3.5],[3.7,1.3,-6.2]),('utility',[7.5,1.68,-7.3],[7.6,1.4,-9.2]),('garage',[1.6,1.68,-7.65],[4.25,1.15,-11.8]),('kitchen_sink',[2.35,1.68,-3.72],[.46,1.05,-5.1])]:
