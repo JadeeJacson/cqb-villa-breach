@@ -22,6 +22,8 @@
 - 未经实际运行不标绿；工程占位不叫精品美术；Linux 云端结果不冒充 Windows/RTX4060 性能。
 - `.generated.blend` 可重建并不等于手工 Blender 二进制已入库。手改源应另存并明确发布位置；未配置二进制版本链前不把本地文件当唯一权威源。
 
-## 当前阻塞
+## 本轮建模检查点结果
 
-普通 HTTPS git clone 要求认证，当前沙箱未配置 GitHub 凭据；GitHub MCP 读取/提交可用。Blender 与 Godot 不在 PATH。下一阶段通过已授权 MCP 取回所需文本源，并检查可安装的官方运行环境。
+Blender 4.5.4 LTS 已安装，已重建起居翼并重新制作厨房/设备间/车库及三入口源布局。独立源重开、静态规划/反例、glTF 结构/指纹校验以及四个源机位逐图检查已执行，最终值和失败记录见 `docs/qa/villa-service-recovery/README.md` 与 JSON 清单。生成器、规格、glTF 与 QA 均分阶段推送本草稿 PR；原生 `.blend` 和 PNG/缓存备份以本轮附件留存，不只留在沙箱。
+
+完整命令行 git clone 仍缺认证，本轮通过已授权 GitHub MCP 取回所需文本源，不称已经完整克隆仓库。Godot 环境与游戏接入未完成；生产主入口/人物/旧图未修改。动态门、真实 Player/Buddy、完整任务、上层廊道漏光与旧图回归仍待实测。本 PR 保持草稿，不合入 main。

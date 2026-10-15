@@ -7,7 +7,7 @@
       "id": "service_shell",
       "file": "service_shell.gltf",
       "bytes": 52918,
-      "sha256": "8be485895feeaa7a0a9f81db9f6b56c4027af2c356bf268f31a4b4b04d59635c",
+      "sha256": "3947e3c4462f7f2b0aaa418510c588256929c7614907eb97d7b323883b21e1eb",
       "triangles": 336,
       "meshes": 28
     },
@@ -15,7 +15,7 @@
       "id": "service_floors",
       "file": "service_floors.gltf",
       "bytes": 13921,
-      "sha256": "a73921d698b01f9a67f7a1dca7f7882338071d8094d6a0eff00cbf6a0b7177b3",
+      "sha256": "e5e719ec64257a57a768461f109d77a2ea5dfa3530c974b838de5d7a1b4a46d7",
       "triangles": 84,
       "meshes": 7
     },
@@ -23,23 +23,23 @@
       "id": "service_joinery",
       "file": "service_joinery.gltf",
       "bytes": 271111,
-      "sha256": "43e183bd43dee51ad50b61e8d1fdc4b1123dcd414241fb3caad4fc5e78427f38",
+      "sha256": "c0b7b1f6eb0f8fe9c5f08454ec12bf73ad937ae79e22dc740bbed001db51d551",
       "triangles": 6580,
       "meshes": 3
     },
     {
       "id": "kitchen_cabinets",
       "file": "kitchen_cabinets.gltf",
-      "bytes": 352811,
-      "sha256": "9594a0b740265140c74d6d6cb163092f4a6c5cfb0164aa13c73911699b042b07",
-      "triangles": 8084,
+      "bytes": 368108,
+      "sha256": "2596329b13f213b53de1a3bc3490f2ef3f6755420e7838c9d3611082cba3211e",
+      "triangles": 8460,
       "meshes": 7
     },
     {
       "id": "kitchen_island",
       "file": "kitchen_island.gltf",
       "bytes": 95092,
-      "sha256": "d482d93367fa9124c4a3db19e11bcbe143350e955938bfa28122bba05d662f97",
+      "sha256": "70bbac2f465a1bb71f434149515f69e70f4025719013f1a7b60c29fc19a546a1",
       "triangles": 2132,
       "meshes": 5
     },
@@ -47,7 +47,7 @@
       "id": "kitchen_fridge",
       "file": "kitchen_fridge.gltf",
       "bytes": 30817,
-      "sha256": "ea3b007cfcc31d05e5cfc7a83b626a0c440f679d317a7e0db5eb3156893e2bf5",
+      "sha256": "eef2e2d8c2af2045a8f1ca56a310f59512e20adc98cbf0a11613698bea36aefa",
       "triangles": 652,
       "meshes": 2
     },
@@ -55,7 +55,7 @@
       "id": "utility_equipment",
       "file": "utility_equipment.gltf",
       "bytes": 101844,
-      "sha256": "6fbd60b4bcd66b46871091a3e61820882e4f85a1b72bc665513510b489319150",
+      "sha256": "5a236ede7c1ea452f7e56c43946c550298105b872a079a10090a09e639e9fad5",
       "triangles": 2148,
       "meshes": 6
     },
@@ -63,7 +63,7 @@
       "id": "garage_workbench",
       "file": "garage_workbench.gltf",
       "bytes": 147397,
-      "sha256": "42a62142844aab0315c79b135f6bcb19a0162c475c1420c276915f991e1c706b",
+      "sha256": "b1d3050a4a431577ab92649626c62a93be904ecbee3611a250c3e3368cca551c",
       "triangles": 3340,
       "meshes": 5
     },
@@ -71,7 +71,7 @@
       "id": "garage_shelf",
       "file": "garage_shelf.gltf",
       "bytes": 144854,
-      "sha256": "a9c53c70d81913df77610d683e174b2668b55fd3d4aec377db3035188c19b981",
+      "sha256": "61e8a8c7a918a55c48479b209f53c873813d737ebe5efdbcb1a8ec20cb172c35",
       "triangles": 3420,
       "meshes": 4
     },
@@ -79,7 +79,7 @@
       "id": "service_luminaires",
       "file": "service_luminaires.gltf",
       "bytes": 64285,
-      "sha256": "dd5458acfb87b1d164d189b67120fc83ec5106c9bc9110bcac3550dcd71c8229",
+      "sha256": "144baaf5d2b88e1c7cf61fade8129121bcdbc50847ef13e25b45d6ca83670724",
       "triangles": 1504,
       "meshes": 2
     }
@@ -87,7 +87,7 @@
   "shared_PBR_binding": "requires existing villa material catalogs plus VS_Counter stone; runtime adapter pending",
   "binary_source": "art_sources/villa_service.generated.blend; generated binary not Git LFS versioned",
   "source_sha256": {
-    "tools/art/build_villa_service.py": "cb12a98b4368a0fdcd0270eac8ddc82f82f297ed405b5b44e9ce172954164172",
+    "tools/art/build_villa_service.py": "f63f782f31c9faa769976a156899b806b759b8e7ac9d0e6e48a702c583e5e563",
     "data/levels/villa_service_wing.json": "7ec4ea7507789a57d54e202ae15c30b7ebe6754da7629b706b50cecac6ebc4ab",
     "tools/art/build_villa_living.py": "912087ff2e38096b6b4ab57f64b9d7ee7c061be205a87cf9c57bd0417388c9c6",
     "data/levels/villa_living_wing.json": "6235c136ad6bc1d77e861ca1203b017b619f03ac14b4b694de826c0caf698c02"

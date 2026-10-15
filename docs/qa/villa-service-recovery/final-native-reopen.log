@@ -1,0 +1,5 @@
+SERVICE_SOURCE_REOPEN_OK {"scope": "native_source_separate_process_reopen_only", "service_editable_mesh_objects": 232, "packed_used_images": 15, "removed_base_walls_absent": true, "external_linked_objects": false, "gameplay_accepted": false}
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/data/cqb-villa-breach/art_sources/villa_service.generated.blend"
+
+Blender quit
