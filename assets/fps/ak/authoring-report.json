@@ -1,10 +1,11 @@
 {
   "blender": "4.5.3 LTS",
+  "max_bake_joint_error_m": 1.335463315392022e-06,
   "scope": "scripted contact poses baked into editable Blender keyframes; not manually polished or production accepted",
   "arm_export": {
     "path": "assets/fps/ak/arms_ads.gltf",
-    "bytes": 912114,
-    "sha256": "d3949ff4f3b65351a1c034cff74bafff24166df988b0463c2a0e9b86567e6d13",
+    "bytes": 765190,
+    "sha256": "d5d373cded36f9647d83612e6e7ba0d4e57f16bf5c29cce1c7e988b7c32c63a4",
     "animations": [
       [
         "fps_ads",
@@ -15,7 +16,7 @@
   "optic_export": {
     "path": "assets/fps/ak/reddot_body.gltf",
     "bytes": 40942,
-    "sha256": "ad7777e5419303194edd6bb9a463b98f398fcd888da7e775bb92423f0a932877",
+    "sha256": "5a89b65e909c9f17daf0d771fa73e27ac55de3da8605ae998f6f9ea4f15c4f97",
     "animations": []
   },
   "mesh_counts": {
@@ -45,5 +46,5 @@
       -1
     ]
   },
-  "source_pose_sha256": "736bcf064dc651b0e3bdc8057752f2b89519e3a254611a5dd8a4bd0fbdedcccb"
+  "source_pose_sha256": "e604c35bf210f2cbac80a9a98858440ce1591a87e96c7060c1ef7b0587a522a2"
 }
