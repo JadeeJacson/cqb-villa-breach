@@ -1,0 +1,49 @@
+{
+  "blender": "4.5.3 LTS",
+  "scope": "scripted contact poses baked into editable Blender keyframes; not manually polished or production accepted",
+  "arm_export": {
+    "path": "assets/fps/ak/arms_ads.gltf",
+    "bytes": 912114,
+    "sha256": "d3949ff4f3b65351a1c034cff74bafff24166df988b0463c2a0e9b86567e6d13",
+    "animations": [
+      [
+        "fps_ads",
+        492
+      ]
+    ]
+  },
+  "optic_export": {
+    "path": "assets/fps/ak/reddot_body.gltf",
+    "bytes": 40942,
+    "sha256": "ad7777e5419303194edd6bb9a463b98f398fcd888da7e775bb92423f0a932877",
+    "animations": []
+  },
+  "mesh_counts": {
+    "Combat_Shirt": {
+      "before_vertices": 2587
+    },
+    "FPS_Sleeves": {
+      "after_vertices": 1076
+    },
+    "Articulated_Gloves.001": {
+      "before_vertices": 3631
+    },
+    "FPS_Gloves": {
+      "after_vertices": 3631
+    }
+  },
+  "lens_godot": {
+    "center": [
+      0,
+      0.18,
+      -0.024
+    ],
+    "radius": 0.0215,
+    "forward": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "source_pose_sha256": "736bcf064dc651b0e3bdc8057752f2b89519e3a254611a5dd8a4bd0fbdedcccb"
+}
