@@ -1,0 +1,5 @@
+SQUARE_ADS_NATIVE_SOURCE {"scope": "reopened editable keyed FPS arms source only; optics/AK remain independent assets", "blender": "4.5.3 LTS", "rig": "FPS_AK_ArmsRig", "deform_bones": 164, "mesh_objects": 3, "action": "fps_ads", "frame_range": [0.0, 24.0], "fps": 60, "keyframe_samples": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0, 24.0]}
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:38:15)
+Read blend: "/data/fps-square/delivery/FPS_AK_Square_ADS_Editable.blend"
+
+Blender quit
