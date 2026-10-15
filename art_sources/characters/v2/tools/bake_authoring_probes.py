@@ -48,7 +48,7 @@ for action in list(bpy.data.actions):bpy.data.actions.remove(action)
 errors=[];bpy.context.scene.render.fps=24
 for clip,poses in snapshots.items():
  action=bpy.data.actions.new(clip);a.animation_data_create();a.animation_data.action=action
- for frame,pose in enumerate(poses,1):
+ for frame,pose in enumerate(poses):
   bpy.context.scene.frame_set(frame)
   for n in names:
    bone=a.data.bones[n];kwargs={}
@@ -58,7 +58,7 @@ for clip,poses in snapshots.items():
   update();errors.append(max(abs(a.pose.bones[n].matrix[i][j]-pose[n][i][j]) for n in names for i in range(4) for j in range(4)))
  action.use_fake_user=True
 if max(errors)>5e-5:raise RuntimeError('Deform bake diverges from controls: '+str(max(errors)))
-a.animation_data.action=bpy.data.actions[clips[0]];bpy.context.scene.frame_set(1);bpy.context.scene.frame_start=1;bpy.context.scene.frame_end=frames
+a.animation_data.action=bpy.data.actions[clips[0]];bpy.context.scene.frame_set(0);bpy.context.scene.frame_start=0;bpy.context.scene.frame_end=frames-1
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'source/authoring_probes.generated.blend'),compress=True)
 bpy.ops.object.select_all(action='DESELECT');a.select_set(True)
 for name in ['Skin_HeadNeck','Combat_Shirt','Combat_Trousers','Articulated_Gloves','Equipment_BoneBound']:bpy.data.objects[name].select_set(True)
