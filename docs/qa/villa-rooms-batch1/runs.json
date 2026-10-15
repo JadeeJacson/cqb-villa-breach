@@ -175,5 +175,14 @@
       "log": "logs/bedroom-source-audit.log",
       "log_sha256": "1013cdcbe96174e4a845bbacd52ea0e14e35b81600ad793930e984f6039ec828"
     }
-  ]
+  ],
+  "closeout": {
+    "record": "closure/index.json",
+    "readme": "CLOSEOUT.md",
+    "six_process_repeats": 6,
+    "route_checks_per_process": 31,
+    "native_preview_processes": 3,
+    "native_preview_checks_per_process": 14,
+    "native_format_warnings_per_process": 15
+  }
 }

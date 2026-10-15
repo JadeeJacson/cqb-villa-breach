@@ -89,11 +89,23 @@ func run() -> void:
     room.door.close_door()
     for i in 65:await get_tree().physics_frame
     check(room.door.open_frac < 0.01,"production door closes")
-    var report := {"scope":"isolated fixture: actual Player input and Buddy production motor/physics with directed destination; not full squad command tree", "quality":room.quality,"passed":passed,"failed":failed,"routes":route_results}
-    FileAccess.open("user://bedroom-verify.json",FileAccess.WRITE).store_string(JSON.stringify(report,"  "))
-    print("ROOM_VERIFY ",JSON.stringify(report))
+    var quality: String = room.quality
     world.queue_free()
     await get_tree().process_frame
+    # QA lifecycle only: stop existing production audio through its public API.
+    # Audio mixing is wall-clock threaded: fixed-FPS frames alone do not drain it.
+    # Do not clear the bank, swap production scripts or suppress leak diagnostics.
+    var stopped: int = AudioManager.stop_all()
+    var drain_started: int = Time.get_ticks_usec()
+    while Time.get_ticks_usec() - drain_started < 250000:
+        await get_tree().process_frame
+        OS.delay_msec(2)
+    var drain_elapsed: float = (Time.get_ticks_usec() - drain_started) / 1000000.0
+    for i in 2:await get_tree().process_frame
+    check(get_tree().get_nodes_in_group("sfx_players").is_empty(),"QA shutdown frees transient audio players")
+    var report := {"scope":"isolated fixture: actual Player input and Buddy production motor/physics with directed destination; not full squad command tree", "quality":quality,"passed":passed,"failed":failed,"routes":route_results,"teardown":{"audio_stop_api":"AudioManager.stop_all", "wall_clock_wait_seconds":drain_elapsed,"stopped_players":stopped,"remaining_transient_nodes":get_tree().get_nodes_in_group("sfx_players").size()}}
+    FileAccess.open("user://bedroom-verify.json",FileAccess.WRITE).store_string(JSON.stringify(report,"  "))
+    print("ROOM_VERIFY ",JSON.stringify(report))
     get_tree().quit(0 if failed == 0 else 1)
 func planar(a: Vector3,b: Vector3) -> float:
     return Vector2(a.x,a.z).distance_to(Vector2(b.x,b.z))

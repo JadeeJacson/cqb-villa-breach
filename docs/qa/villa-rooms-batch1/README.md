@@ -50,7 +50,7 @@
 
 真实通行：landing↔inside、inside↔bedfoot、inside↔window、bedfoot↔wardrobe，每方向分别由生产 Player 和 Buddy 走。Player 用生产输入动作/移动/碰撞；Buddy夹具只覆写目标选择，保留生产 `_physics_process`、`_move_nav`、避让、重力、门推开与原胶囊/1米到达距离。**不是只查导航路径，也不是完整小队命令树认证。** 起终点摆位属于测试准备，途中没有传送、胶囊缩放或换移动算法。门路线额外要求整颗胶囊过墙；最大单物理帧位移约0.06412m，自救事件0。完整结果和每条路线终点均在最终两份日志。
 
-重要未消除项：最终 Balanced 进程退出出现 **11 ObjectDB instances leaked** WARNING；Low 本轮日志未出现该 WARNING。此前轮次也有不同数目的退出警告，仍待定位，**不称“日志干净”或“生命周期回归全过”**。没有为了消掉它改动生产角色/音频/公共脚本。
+历史退出警告（原证据保留）：本节所称“最终”是初次提交的 round3/30项版本，Balanced 曾有 **11 ObjectDB instances leaked** WARNING。后续收尾诊断定位到 AudioStreamWAV / AudioStreamPlaybackWAV；只在独占 QA 加入生产停音 API 和单调时钟真实等待，六次新跑 Balanced/Low 各三次 **31/0、exit0，verbose 无 ERROR/WARNING、泄漏或 orphan 记录**。这是夹具退出流程修正，不是生产 AudioManager 修复或全游戏音频认证。具体见 [CLOSEOUT.md](CLOSEOUT.md) 与 closure/；旧失败日志不替换。
 
 ### 灯光隔离的具体含义
 
@@ -116,3 +116,7 @@ xvfb-run -a godot --path /data/bedroom-fixture --audio-driver Dummy --resolution
 5. 三盏新灯的局部质量行为及隔离证据供公共策略评审，不擅自加入共享allowlist。菜单、任务链及房间图登记另外协调。
 
 未验收：公共接缝/楼层连接/全楼照明，完整小队AI命令树，敌人战斗布点，主菜单/任务/恢复链，全游戏回归、Windows、4060或任何硬件FPS/显存、发行包、最终家具/灯罩美术。当前先交Draft，不开第二房间掩盖这些待办。
+
+## 收尾状态
+
+初次提交的资产/模型/画面未在收尾中重做，也没有把旧图称作新拍。收尾只更新独占QA生命周期、重复运行器、实际预览输入测试和交接记录。当前结论及最终命令以 [CLOSEOUT.md](CLOSEOUT.md) 为准；公共集成、美术限制及完整游戏/硬件未验收范围继续保留。
