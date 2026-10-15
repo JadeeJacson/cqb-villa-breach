@@ -1,0 +1,21 @@
+Info: Saved as "stand_crouch.authoring.generated.blend"
+Info: Saved as "stand_crouch.generated.blend"
+INFO Draco mesh compression is available, use library at /data/toolchain/blender-4.5.4-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+09:03:51 | INFO: Starting glTF 2.0 export
+09:03:51 | INFO: Extracting primitive: Articulated_Gloves
+09:03:51 | INFO: Primitives created: 1
+09:03:51 | INFO: Extracting primitive: Combat_Shirt
+09:03:51 | INFO: Primitives created: 1
+09:03:51 | INFO: Extracting primitive: Combat_Trousers
+09:03:51 | INFO: Primitives created: 1
+09:03:51 | INFO: Extracting primitive: ClosedSleeveHems
+09:03:51 | INFO: Primitives created: 12
+09:03:51 | INFO: Extracting primitive: Skin_HeadNeck
+09:03:51 | INFO: Primitives created: 2
+09:03:53 | INFO: Finished glTF 2.0 export in 1.6554417610168457 s
+
+STAND_CROUCH_BAKE_DONE {"clips": ["stand_to_crouch", "crouch_to_stand"], "frames_per_clip": 49, "duration_s_per_clip": 2.0, "deform_bones": 164, "rest_matrix_error": 0.0, "maximum_bake_matrix_error": 1.7881393432617188e-06, "source_sha256": "dad99467b08f1c5c2d263acbe933cbcc343853306d12df70fe8051319c630711", "edit_source_sha256": "6106b1ddc38dbacb22f2dda01af4dac5b5cd5cdf974cf00b17a804d96e4cf33e", "baked_source_sha256": "fe477724c6bd146ec4424a032dc3bafce2300cf07e76122184373a023d340def", "runtime_glb_sha256": "7ae1d5898b4ac32d22bd22afa1234e6266d4e8867307704de3a4a112f28c34e4", "scope": "Isolated planted standing/crouching pair; not production state logic, gait or kneeling"}
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/data/cqb-rig-stage/art_sources/characters/v2/source/buddy_v2.animation-authoring.generated.blend"
+
+Blender quit

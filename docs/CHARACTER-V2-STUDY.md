@@ -54,3 +54,16 @@
 观察入口 start-character-v2-foot-contact-lab.bat，或 scenes/labs/character_v2_foot_contact_lab.tscn；详细门槛、命令、失败与证据见 docs/qa/character-v2-foot-contact/README.md。本片仅站定重心/轻屈膝支撑，非通用接地、heel/toe roll、步态或站蹲转换；鞋服接缝仍粗糙，未作最终美术验收。站↔蹲、举手↔跪下依次另做一组可验收转换，枪械接口稳定后再做真正换弹；并行枪械PR #5已出现，不接管/重做模型。整栋别墅、入口、任务行为与服务翼PR #3优先级和历史保留。
 
 主游戏verify/ops/UI/Buddy全量、Windows4060、真实音频、真实瞄准、事件/换弹、命中区/布娃娃/LOD/生产整合未验收；旧原入口本轮没有重新跑59项，不借用旧计数。GitHub Checks读取本轮403，不能称平台CI通过；仍仅正常merge，不绕保护。
+
+
+## 2026-10-15：人物站立↔蹲下独立转换（PR #8）
+
+从 main eb34bcca 出发，先冻结门槛/基线再制作 stand_to_crouch、crouch_to_stand 各2秒；骨盆下移28cm/后移12cm、低点两膝约90.8度，双脚支撑。164变形骨rest/inverse-bind不变，308驱动/四链原生IK保留；双手随上体路径，不接武器、不替换生产Enemy/Buddy/Hitboxes或游戏规则。
+
+环境切换丢失未提交缓存后，从真实PR #8完整文本补丁和既有原生源缓存恢复；重建九模块SHA-256均与远端b5a1ce41精确一致，加载器Git blob亦一致。不是空源目录重建或完整Git克隆，未推本地合成历史。恢复后重新执行原生/烘焙门禁18/0、干净Godot4846/0及缺模块/缺clip/错inverse-bind反例拒绝；真实自动回调双循环3/0。Godot实际1008鞋顶点/20支撑顶点×481姿态：最深无穿地、最大支撑漂移0.646mm/离地0.825mm，骨盆降28cm，端点位置误差0、近衔接最大骨点移动0.319mm/1/60秒。原始2mm接触门槛未放宽。
+
+11张实际关键帧与8张时间序列联系表逐张复核；全身/脚各481帧真实渲染双循环，录像HTML及逐帧SHA入仓。目检为15Hz抽帧联系表，不冒称人类实时窗口观看或软件渲染60FPS。图形为Linux llvmpipe Compatibility、Dummy音频，V-Sync警告与恢复依赖失败均保留。
+
+入口start-character-v2-stand-crouch-lab.bat；门槛、命令、失败和证据见docs/qa/character-v2-stand-crouch/README.md。鞋服袖领裤脚仍粗糙，非最终美术/通用接地/生产状态机。举手↔跪下与真正换弹尚未制作验收；不接管并行服务翼#3或枪械模型，保留PR #5及原起居翼历史，整栋别墅/入口/任务行为优先级不变。
+
+主游戏verify/ops/UI/Buddy全量、Windows4060、真实音频、瞄准/换弹/游戏事件、命中区/布娃娃/LOD/生产整合与完整二进制LFS链未验收。GitHub Checks本轮403、commit status为零结果pending，不称平台CI成功、不绕保护，仅普通merge。人体CC0与插件代码许可沿用既有分离声明。
