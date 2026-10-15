@@ -1,0 +1,77 @@
+{
+  "scope": "central60percent_linear_luminance_of_explicit_neutral_witness_not_full_gameplay",
+  "thresholds": {
+    "legacy_and_no_wall_min_increment": 0.02,
+    "fixed_max_absolute_delta": 0.002,
+    "front_min_luminance": 0.1
+  },
+  "rows": [
+    {
+      "light": "UpperSconce",
+      "off_luminance": 0.0003254416317610636,
+      "legacy_luminance": 0.10200145700383467,
+      "fixed_balanced_luminance": 0.0003254416317610636,
+      "fixed_low_luminance": 0.0003254416317610636,
+      "no_wall_luminance": 0.09998295997230644,
+      "legacy_leak_detected": true,
+      "balanced_restores_dark_baseline": true,
+      "low_restores_dark_baseline": true,
+      "removing_wall_restores_light": true,
+      "front_fixed_luminance": 0.6045027709009713,
+      "passed": true
+    },
+    {
+      "light": "UpperGallery",
+      "off_luminance": 0.0003254416317610636,
+      "legacy_luminance": 0.0614509051568651,
+      "fixed_balanced_luminance": 0.0003254416317610636,
+      "fixed_low_luminance": 0.0003254416317610636,
+      "no_wall_luminance": 0.06015250003916018,
+      "legacy_leak_detected": true,
+      "balanced_restores_dark_baseline": true,
+      "low_restores_dark_baseline": true,
+      "removing_wall_restores_light": true,
+      "front_fixed_luminance": 0.542823497237226,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "negative_metrics_fixtures": [
+    {
+      "fixture": "unfixed_shadow",
+      "rejected": true
+    },
+    {
+      "fixture": "missing_receiver_control",
+      "rejected": true
+    }
+  ],
+  "files_sha256": {
+    "UpperSconce_front_fixed_balanced.png": "67f65dc4e33efea2f7823b0a977b549c8d8260f6b412da7f27235f317aa372f4",
+    "UpperSconce_back_off.png": "2d7d9125d30b11cddc38dd4b2fa274beb22aca4bdce5f5f253f48594af4ed7a4",
+    "UpperSconce_back_legacy.png": "ad398ff76e8f24a6e57f50c47694cfe8f485d195c187ca91c9a2cbf16ed10045",
+    "UpperSconce_back_fixed_balanced.png": "2d7d9125d30b11cddc38dd4b2fa274beb22aca4bdce5f5f253f48594af4ed7a4",
+    "UpperSconce_back_fixed_low.png": "2d7d9125d30b11cddc38dd4b2fa274beb22aca4bdce5f5f253f48594af4ed7a4",
+    "UpperSconce_back_no_wall.png": "c7afde8e0ad10e4034eed02c37caea5f53c5e6c2e0ebf9c17a5793c5a8910053",
+    "UpperGallery_front_fixed_balanced.png": "4c5704e90b26a8e85db3dc1d7766b4efeb142e8504c6e6c31ba84396b1ebf043",
+    "UpperGallery_back_off.png": "2d7d9125d30b11cddc38dd4b2fa274beb22aca4bdce5f5f253f48594af4ed7a4",
+    "UpperGallery_back_legacy.png": "cdd8a3b736b496694da5dc5144d67041c1445c185fefced6ae50b878931c82fa",
+    "UpperGallery_back_fixed_balanced.png": "2d7d9125d30b11cddc38dd4b2fa274beb22aca4bdce5f5f253f48594af4ed7a4",
+    "UpperGallery_back_fixed_low.png": "2d7d9125d30b11cddc38dd4b2fa274beb22aca4bdce5f5f253f48594af4ed7a4",
+    "UpperGallery_back_no_wall.png": "c88184e0de5a71a8c4275ba5e895195393b984a7a17ec844c6efbfb986bd865f"
+  },
+  "metrics": {
+    "UpperSconce_front_fixed_balanced": 0.6045027709009713,
+    "UpperSconce_back_off": 0.0003254416317610636,
+    "UpperSconce_back_legacy": 0.10200145700383467,
+    "UpperSconce_back_fixed_balanced": 0.0003254416317610636,
+    "UpperSconce_back_fixed_low": 0.0003254416317610636,
+    "UpperSconce_back_no_wall": 0.09998295997230644,
+    "UpperGallery_front_fixed_balanced": 0.542823497237226,
+    "UpperGallery_back_off": 0.0003254416317610636,
+    "UpperGallery_back_legacy": 0.0614509051568651,
+    "UpperGallery_back_fixed_balanced": 0.0003254416317610636,
+    "UpperGallery_back_fixed_low": 0.0003254416317610636,
+    "UpperGallery_back_no_wall": 0.06015250003916018
+  }
+}

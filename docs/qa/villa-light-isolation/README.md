@@ -23,3 +23,24 @@ godot --headless --path /outside/repo/light-isolation --script res://tests/light
 # 有图形显示服务，不加 --headless：
 godot --path /outside/repo/light-isolation -- --output-dir /outside/repo/light-captures
 ```
+
+
+## 最新实测（不是上一轮 204/188 数字）
+
+Godot 4.7.2.stable.official.ed1daf0bf，Forward+ / Vulkan / llvmpipe。实际运行策略 **245 checks / 0 failed / exit 0**；新建的独立恢复项目再次导入并跑相同策略测试通过。两轮渲染均 exit 0，无 ERROR/WARNING。初轮 12 张与改进后 12 张画面均逐张查看，SHA256/观察在 visual-review.json，原 PNG 在当前附件。没有用首轮墙背面假阴性冒充成功。
+
+第二轮定量：图中央 60% 区域转线性光亮度。UpperSconce 墙后原无阴影为 0.10200，UpperGallery 为 0.06145；两者关灯基线约 0.000325。使用实际新策略后 Balanced/Low 均回到该基线。隐藏真实墙、保持阴影时分别恢复到 0.09998/0.06015；墙前仍有正常照明。这证明所测两盏灯在当前真实墙体上的穿墙直射已被局部策略阻止，不证明灯罩造型、其他空间、完整家具下所有阴影都正确。
+
+测光判定器还注入“修复图替换为未修复亮图”“移墙对照替换成关灯暗图”两类反例，均拒绝。测试板本身只在诊断工程存在，绝不进入别墅场景。
+
+服务翼预览现在只为 UpperSconce/UpperGallery 增加阴影，并在质量切换时保留原有必要阴影：配置阴影灯 Balanced 从 7→9、Low 从 1→9。**Low 不再代表旧的单世界光阴影预算**，硬件开销必须后续评估；6 盏原无阴影灯仍保留原值，其他位置漏光尚未逐处排除。
+
+接入文件已做最小针对性改动，但因沙箱重建后并非完整仓库，**本轮没有重新运行服务翼整体 204 项或旧起居翼 188 项**；前者是旧代码检查点成绩，不能算当前接入回归。旧生产 Base/旧预览策略未改，主菜单、任务、人物、Windows/4060 未动或未验收。下一步恢复完整运行依赖后，先做新策略下的完整视口与 204/188 回归，再推进其他灯具/任务。
+
+额外复现测光：
+
+```bash
+python tools/check_villa_light_captures.py --captures /outside/repo/light-captures --report /outside/repo/light-metrics.json
+```
+
+该检查只需 Pillow；亮度阈值是隔离诊断仪器阈值，不是别墅画质分数或物理能量准确度认证。
