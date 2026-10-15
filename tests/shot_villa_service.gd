@@ -34,7 +34,7 @@ func _run() -> void:
     ]
     var records: Array = []
     for row in shots:
-        Base.apply_quality(sample.environment,sample.lights,row[3])
+        Builder.apply_quality(sample.environment,sample.lights,row[3])
         Base.set_practicals(sample,row[4])
         actor.flashlight.visible = row[5]
         actor.global_position = row[1]-Vector3.UP*1.62

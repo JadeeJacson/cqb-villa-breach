@@ -59,7 +59,7 @@ func _unhandled_input(event: InputEvent) -> void:
             Base.set_practicals(sample, practicals)
         KEY_F7:
             low = not low
-            Base.apply_quality(sample.environment, sample.lights, low)
+            Builder.apply_quality(sample.environment, sample.lights, low)
         _: return
     if not entrance.is_empty():
         actor.global_position = sample.root.to_global(Definition.vec3(sample.definition.anchors["service." + entrance].position)) + Vector3.UP * .03

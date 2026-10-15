@@ -1,6 +1,7 @@
 extends RefCounted
 ## Additive preview adapter. Production maps and character code remain untouched.
 ## A successful create means imported construction only; bake/movement are separate.
+const LightPolicy = preload("res://scripts/world/villa_light_policy.gd")
 const Base = preload("res://scripts/world/villa_living_builder.gd")
 const Definition = preload("res://scripts/world/level_definition.gd")
 const Sample = preload("res://scripts/world/level_sample_builder.gd")
@@ -243,7 +244,14 @@ static func create(parent: Node3D) -> Dictionary:
                 var extra: Dictionary = Base.geometry_statistics(child)
                 for key in extra:
                     sample.stats[key] += extra[key]
+    var lighting: Dictionary = apply_quality(sample.environment, sample.lights, false)
+    sample["lighting_policy"] = lighting
+    sample.stats["world_lights"] = lighting.world_lights
+    sample.stats["shadow_world_lights"] = lighting.shadow_world_lights
     return sample
+
+static func apply_quality(environment: Environment, lights: Array[OmniLight3D], low: bool) -> Dictionary:
+    return LightPolicy.apply_quality(environment, lights, low)
 
 static func bake(root: Node3D, budget_ms: int = 10000) -> Dictionary:
     return await Base.bake(root, budget_ms)
