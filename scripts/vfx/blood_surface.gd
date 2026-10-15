@@ -10,6 +10,11 @@ const SPRAY_MAX := 8
 const SPLASH_DISTANCE := 2.0
 const POOL_DROP := 0.65
 const OFFSET := 0.003
+# 制作人确认：墙血/血泊线性尺寸2倍（面积约4倍）；瞬时血滴维持克制。
+const SIZE_SCALE := 2.0
+# 世界空间采样密度不因放大而变稀，保留原门边/台阶支撑精度。
+const SPLAT_CELLS := 8
+const POOL_CELLS := 12
 
 var quality := 2  # 0关闭 / 1少量 / 2标准
 var queries := 0
@@ -94,7 +99,7 @@ func hit_person(pos: Vector3, direction: Vector3, target_id: int = 0, shot_id: i
     var hit := _ray(pos + dir * 0.01, pos + dir * SPLASH_DISTANCE)
     if not hit.is_empty():
         var distance := pos.distance_to(hit.position)
-        var diameter := lerpf(0.26, 0.48, clampf(distance / SPLASH_DISTANCE, 0.0, 1.0))
+        var diameter := lerpf(0.26, 0.48, clampf(distance / SPLASH_DISTANCE, 0.0, 1.0)) * SIZE_SCALE
         if quality == 1:
             diameter *= 0.7
         var mark := _stamp(hit, diameter, false)
@@ -110,7 +115,7 @@ func death_pool(origin: Vector3) -> MeshInstance3D:
     var hit := _ray(origin + Vector3.UP * 0.12, origin + Vector3.DOWN * POOL_DROP)
     if hit.is_empty() or (hit.normal as Vector3).dot(Vector3.UP) < 0.65:
         return null
-    var diameter := _rng.randf_range(0.7, 1.05) * (0.7 if quality == 1 else 1.0)
+    var diameter := _rng.randf_range(0.7, 1.05) * SIZE_SCALE * (0.7 if quality == 1 else 1.0)
     var mark := _stamp(hit, diameter, true)
     if mark != null:
         _pools.append(mark)
@@ -146,7 +151,7 @@ func _stamp(hit: Dictionary, diameter: float, pool: bool) -> MeshInstance3D:
     var offset := OFFSET
     if absf(n.dot(owner_node.global_basis.z.normalized())) > 0.9:
         offset += float(owner_node.get_meta("blood_surface_offset", 0.0))
-    var cells := 6 if pool else 4
+    var cells := POOL_CELLS if pool else SPLAT_CELLS
     var samples: Array[Dictionary] = []
     var vertices := PackedVector3Array()
     var normals := PackedVector3Array()
@@ -174,11 +179,44 @@ func _stamp(hit: Dictionary, diameter: float, pool: bool) -> MeshInstance3D:
                 indices.append_array(PackedInt32Array(tri))
     if indices.is_empty():
         return null
+    # 拒绝的三角形会留下锯齿边：只羽化保留网格的边界，不外扩支撑或补跨面三角形。
+    # 不相连的全边界细三角形自然淡出，内部仍不透明；shader把过渡压在窄带内。
+    var edges: Dictionary = {}
+    for i in range(0, indices.size(), 3):
+        for pair in [[indices[i], indices[i + 1]], [indices[i + 1], indices[i + 2]], [indices[i + 2], indices[i]]]:
+            var key := Vector2i(mini(pair[0], pair[1]), maxi(pair[0], pair[1]))
+            edges[key] = int(edges.get(key, 0)) + 1
+    var colors := PackedColorArray()
+    colors.resize(vertices.size())
+    colors.fill(Color.WHITE)
+    for key in edges:
+        if int(edges[key]) == 1:
+            colors[key.x] = Color(1, 1, 1, 0)
+            colors[key.y] = Color(1, 1, 1, 0)
+    # 极窄支撑可能整片都只有边界顶点；给已接受三角形加内部中心点，不能整片羽化消失。
+    # 中心就是上面已经通过支撑检测的中点；只细分原三角形，不跨出原接受范围。
+    var has_interior := false
+    for index in indices:
+        has_interior = has_interior or colors[index].a > 0.99
+    if not has_interior:
+        var original_indices := indices.duplicate()
+        indices.clear()
+        for i in range(0, original_indices.size(), 3):
+            var a := original_indices[i]
+            var b := original_indices[i + 1]
+            var c := original_indices[i + 2]
+            var mid_index := vertices.size()
+            vertices.append((vertices[a] + vertices[b] + vertices[c]) / 3.0)
+            normals.append(Vector3.UP)
+            uvs.append((uvs[a] + uvs[b] + uvs[c]) / 3.0)
+            colors.append(Color.WHITE)
+            indices.append_array(PackedInt32Array([a, b, mid_index, b, c, mid_index, c, a, mid_index]))
     var arrays := []
     arrays.resize(Mesh.ARRAY_MAX)
     arrays[Mesh.ARRAY_VERTEX] = vertices
     arrays[Mesh.ARRAY_NORMAL] = normals
     arrays[Mesh.ARRAY_TEX_UV] = uvs
+    arrays[Mesh.ARRAY_COLOR] = colors
     arrays[Mesh.ARRAY_INDEX] = indices
     var mesh := ArrayMesh.new()
     mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)

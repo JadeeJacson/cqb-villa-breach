@@ -32,7 +32,7 @@ SPECS = {
     "render_layers": ("verify_render_layers.tscn", 90, 11, r"\[RENDER-LAYERS\] checks=(\d+) failed=(\d+)"),
     "spawn": ("verify_spawn.tscn", 90, 6, r"\[SPAWN\] checks=(\d+) failed=(\d+)"),
     "foundation": ("verify_foundation.tscn", 90, 108, r"\[FOUNDATION\] checks=(\d+) failed=(\d+)"),
-    "blood": ("verify_blood.tscn", 90, 62, r"\[BLOOD\] checks=(\d+) failed=(\d+)"),
+    "blood": ("verify_blood.tscn", 90, 67, r"\[BLOOD\] checks=(\d+) failed=(\d+)"),
     "blood_baseline": ("verify_blood_baseline.tscn", 90, 4, r"\[BLOOD-BASELINE\] checks=(\d+) failed=(\d+)"),
     "verify": ("verify.tscn", 900, 802, r"\[TEST\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ops": ("verify_ops.tscn", 600, 230, r"\[OPS\] 断言 (\d+) 项，失败 (\d+) 项"),

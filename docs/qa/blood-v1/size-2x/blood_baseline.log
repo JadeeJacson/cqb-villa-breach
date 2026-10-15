@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+OK one pool after death
+OK pool under final torso, not feet
+OK dead enemy cannot create another pool
+OK no support means no floating pool
+[BLOOD-BASELINE] checks=4 failed=0

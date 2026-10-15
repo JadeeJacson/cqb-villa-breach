@@ -58,6 +58,8 @@ func run() -> void:
     ok(mark != null and mark.get_parent() == wall, "spatter belongs to first actual wall")
     if mark != null:
         ok(absf(mark.global_position.z + 1.16) < 0.01, "wall mark at contact, not body origin")
+        var expected_diameter := lerpf(0.26, 0.48, 1.16 / 2.0) * 2.0
+        ok(is_equal_approx(mark.mesh.get_aabb().size.x, expected_diameter) and is_equal_approx(mark.mesh.get_aabb().size.z, expected_diameter), "wall footprint doubles linear size on full support")
         ok(mark.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "blood casts no shadow")
         ok(system._ray(Vector3(0, 1.25, 0), Vector3(0, 1.25, -2)).get("collider") == wall, "blood cannot block world ray")
         var vertices: PackedVector3Array = mark.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
@@ -79,9 +81,13 @@ func run() -> void:
     await clear_marks()
     ok(system.death_pool(Vector3(30, 0.2, 0)) == null, "lower floor 3m down is not support")
     ok(system.death_pool(Vector3(50, 0.2, 0)) == null, "no ground means no pool")
+    system._rng.seed = 123456
+    var standard_pool_diameter := 0.0
     var pool := system.death_pool(Vector3(1, 0.2, 1)) as MeshInstance3D
     ok(pool != null and pool.get_parent() == ground, "pool lands on current floor")
     if pool != null:
+        standard_pool_diameter = pool.mesh.get_aabb().size.x
+        ok(standard_pool_diameter >= 1.4 and standard_pool_diameter <= 2.1 and is_equal_approx(pool.mesh.get_aabb().size.z, standard_pool_diameter), "pool footprint doubles to 1.4-2.1m on full support")
         var mat := pool.material_override as ShaderMaterial
         ok(float(mat.get_shader_parameter("growth")) < 0.3, "pool starts small")
         system._process(8.0)
@@ -101,7 +107,14 @@ func run() -> void:
             var p := narrow.to_local(clipped.to_global(vertices[index]))
             good = good and absf(p.x) <= 0.176 and absf(p.z) <= 0.351
         ok(good, "referenced pool vertices never overhang stair support")
-        ok(indices.size() < 216, "unsupported triangles actually removed")
+        ok(indices.size() < Blood.POOL_CELLS * Blood.POOL_CELLS * 6, "unsupported triangles actually removed")
+        var edge_colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+        var feathered := false
+        var opaque := false
+        for index in indices:
+            feathered = feathered or edge_colors[index].a < 0.01
+            opaque = opaque or edge_colors[index].a > 0.99
+        ok(feathered and opaque, "clipped narrow patch has feathered boundary and visible interior")
     await clear_marks()
     var sloped := system.death_pool(Vector3(15, 0.2, 0)) as MeshInstance3D
     ok(sloped != null and sloped.get_parent() == slope, "sloped floor accepts pool")
@@ -156,6 +169,13 @@ func run() -> void:
     ok(system.counts().sprays <= 8, "spray hard budget 8")
     system.set_quality(1)
     ok(system.counts().splats <= 32 and system.counts().pools <= 12, "low mode trims existing budgets")
+    await clear_marks()
+    system.hit_person(Vector3(0, 1.25, 0), Vector3.FORWARD)
+    var low_wall := spatter()
+    ok(low_wall != null and is_equal_approx(low_wall.mesh.get_aabb().size.x, lerpf(0.26, 0.48, 1.16 / 2.0) * 2.0 * 0.7), "low wall stays 70 percent of enlarged standard")
+    system._rng.seed = 123456
+    var low_pool := system.death_pool(Vector3(1, 0.2, 1)) as MeshInstance3D
+    ok(low_pool != null and is_equal_approx(low_pool.mesh.get_aabb().size.x, standard_pool_diameter * 0.7), "low pool stays 70 percent of enlarged standard")
     system.set_quality(0)
     ok(system.counts() == {"splats": 0, "pools": 0, "sprays": 0}, "off clears all managed effects")
     ok(not system.hit_person(Vector3(0, 1, 0), Vector3.FORWARD), "off rejects new hit")

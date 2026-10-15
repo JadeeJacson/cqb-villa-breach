@@ -15,7 +15,7 @@ void fragment() {
     vec4 tex = texture(blood_tex, UV);
     float reveal = 1.0 - smoothstep(max(0.0, growth * 0.74 - 0.045), growth * 0.74, length(UV - vec2(0.5)));
     ALBEDO = tex.rgb * mix(1.0, 0.66, dry);
-    ALPHA = tex.a * opacity * reveal * (airborne ? 1.0 - smoothstep(0.08, 0.22, age) : 1.0);
+    ALPHA = tex.a * opacity * reveal * (airborne ? 1.0 - smoothstep(0.08, 0.22, age) : smoothstep(0.0, 0.15, COLOR.a));
     ROUGHNESS = mix(0.34, 0.88, dry);
     METALLIC = 0.0;
 }

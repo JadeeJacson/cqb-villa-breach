@@ -1,4 +1,6 @@
-# 血迹 V1 验收记录
+# 血迹 V1 初版验收记录
+
+> 本页及同目录release日志、frames/source-manifest均冻结于初版候选07633d7c；不冒充放大后的最新证据。制作人随后要求墙血/血泊线性×2并明确授权正常合main，最新尺寸、逐帧检查及回归见 [size-2x](size-2x/README.md)。原失败和未关闭项保留，合并不等于根因已修复。
 
 基线 main `8f70a38ce6b0af07b50ea52abe759e0d689210e1`。Godot `4.7.2.stable.official.ed1daf0bf`，Linux，headless物理/断言；画面用Xvfb91、Vulkan Forward+ llvmpipe，Dummy音频。只下载相关真实源/测试/字体，不是完整资源/LFS克隆。主入口与并行资产未改。
 
