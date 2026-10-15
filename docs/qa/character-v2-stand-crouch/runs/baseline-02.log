@@ -1,0 +1,5 @@
+STAND_CROUCH_BASELINE_DONE {"delta": [0.0, 0.1600000113248825, -0.31000006198883057], "clips": {"ready_idle": {"failures": ["maximum_support_gap_m"], "metrics": {"minimum_footwear_height_m": 0.00197434495203197, "maximum_support_gap_m": 0.0020302815828472376, "maximum_support_horizontal_drift_m": 1.376080938762177e-05, "maximum_vertex_step_m": 0.00029288922222054866, "maximum_leg_seam_m": 0.0011442361245403124}}, "crouch_ready": {"failures": ["maximum_support_gap_m"], "metrics": {"minimum_footwear_height_m": 0.00199980940669775, "maximum_support_gap_m": 0.0020003013778477907, "maximum_support_horizontal_drift_m": 2.640492490927778e-07, "maximum_vertex_step_m": 5.651491253138648e-05, "maximum_leg_seam_m": 5.769045420206879e-06}}}}
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/data/cqb-rig-stage/art_sources/characters/v2/source/buddy_v2.animation-authoring.generated.blend"
+
+Blender quit
