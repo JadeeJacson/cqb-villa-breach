@@ -487,3 +487,16 @@ foundation/ops 各有一条退出 ObjectDB 警告（12 / 2 实例），未逐对
 原 `assets/characters/v2` 不动，新权重练习在 `v2_authoring_probes`。真实贴肩/瞄具继续未验收，不再阻塞本片。整栋别墅/入口/任务行为优先级、已有起居翼和并行服务翼 PR #3 历史均保留。主游戏 verify/ops/UI/Buddy 全量、Windows4060/音频、完整 LFS 二进制链未验收；Checks读取403不称CI成功。下一人物小片是可验证道具接触的换弹制作与事件时间轴、脚接触/转换，另行验收。
 
 细节、失败/警告、逐图记录及重建方式见 `docs/qa/character-v2-animation-authoring/README.md`（从制作目录回到仓库根路径）。
+
+
+## 2026-10-15：并行武器外观支线，卡宾 v1（PR #5）
+
+从最新远端 main b4889297 出发，独立 feat/weapon-model-carbine-interface；第一检查点 b0c867e2 先发布十个固定动画锚点和独立枪体/弹匣，最终模型与工具 ca808479。服从现有 ar15/rifle 主武器方向，只做一把无商标 AR-pattern 外观，不引入外部模型或真实内部制造数据。
+
+Blender4.5.4 LTS 外观源/标准自包含 glTF，57网格/13,598三角形/5基础PBR；开放弹匣井、完全装入变换和-Y拔出0.22m。已有十锚点、单位/原点/尺寸包络始终不动，护圈/托接缝与薄板退化面按反证修正。
+
+当前与空源目录重建各自源重开343/0、干净Godot4.7.2资产286/0和真实按键预览25/0，门禁自检8/0。七张实际软件渲染图逐张查看；失败、警告、等价索引/未使用UV的非逐字重建差异保留。不是完整人物持枪/换弹/ADS通过，也不是 Windows/RTX4060 或平台CI成绩（Checks403）。
+
+新增 start-carbine-model-lab.bat / scenes/labs/carbine_model_lab.tscn，不替换训练枪或生产枪；射击/弹药/伤害/背包/交互、人物骨架、Enemy/Buddy/Hitboxes、地图/任务/主入口均不改。人物动画PR #4和并行服务翼PR #3/既有起居翼/地图优先计划继续保留，本条只追加，不改写历史。
+
+拉机柄/枪机、正式纹理/UV/LOD/配件、生产整合和人物联合验收仍未完成；完整 .blend Git LFS 链未建立，生成器只写 *.generated.blend，手工源另存。接口：docs/WEAPON-CARBINE-V1-INTERFACE.md；源：art_sources/weapons/carbine_v1/README.md；实证：docs/qa/weapon-carbine-v1/README.md。验收后只正常 merge，禁止强推或推本地合成历史。

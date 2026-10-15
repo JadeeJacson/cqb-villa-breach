@@ -45,3 +45,19 @@ https://github.com/makehumancommunity/mpfb2/blob/d0a32e57a7f915cb2f2b95410e21176
 
 Reproduction and editing: `art_sources/characters/v2/README.md`.
 This is an isolated editable study, not a production-character replacement.
+
+
+## AR-pattern carbine v1 exterior study (2026-10-15)
+
+`art_sources/weapons/carbine_v1` and `assets/models/weapons/carbine_v1` contain
+original project exterior game-art geometry and plain PBR materials. No external
+weapon model, commercial mesh, brand logo, or third-party texture was used.
+The AR-pattern choice follows the existing ar15/rifle game direction; this is
+not a branded replica, internal mechanism model, manufacturing specification
+or assembly guide. Existing character MPFB and villa texture notices above
+remain unchanged and are not reattributed to this weapon.
+
+Blender 4.5.4 LTS and Godot 4.7.2 were authoring/validation tools, not bundled
+third-party binaries in this addition. Editable source reproduction and the
+incomplete binary Git LFS version-chain status are documented in the weapon
+source README.

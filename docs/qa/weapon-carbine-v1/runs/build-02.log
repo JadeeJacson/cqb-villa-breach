@@ -1,0 +1,105 @@
+Info: Saved as "carbine_v1.generated.blend"
+INFO Draco mesh compression is available, use library at /vercel/sandbox/data/toolchain/blender-4.5.4-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+06:43:26 | INFO: Starting glTF 2.0 export
+06:43:26 | INFO: Extracting primitive: BarrelCollar
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: BarrelExterior
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.001
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.006
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.007
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.005
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.017
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.015
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.016
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.018
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.004
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.003
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.012
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.009
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.011
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.010
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: MuzzleExterior
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.041
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.037
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.038
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.039
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.040
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: PistolGrip
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.020
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.021
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.022
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.023
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.024
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.025
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.026
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.027
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.028
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.029
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.030
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.031
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.032
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.033
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.034
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.035
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.036
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.002
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: StockShell
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.019
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.008
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: UpperReceiver
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.013
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: Cube.014
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Extracting primitive: MagazineShell
+06:43:26 | INFO: Primitives created: 1
+06:43:26 | INFO: Finished glTF 2.0 export in 0.06918096542358398 s
+
+CARBINE_BUILD_DONE meshes=48 triangles=11724
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+
+Blender quit
