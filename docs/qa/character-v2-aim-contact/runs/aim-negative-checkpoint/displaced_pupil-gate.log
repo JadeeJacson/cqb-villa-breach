@@ -1,0 +1,8 @@
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/tmp/cqb-aim-negative-48xdpmrn/fault.generated.blend"
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+AIM_CONTACT_DONE {"source_sha256": "7191d9e270e5f337d9422c1350377794df32ee6b148e7deb2edeb45630100a7a", "samples": 97, "failures": 97, "legacy_baseline": false, "maximum_pupil_axis_error_m": 0.025001886998250365, "minimum_contact_span_m": 0, "visual_acceptance": false}
+

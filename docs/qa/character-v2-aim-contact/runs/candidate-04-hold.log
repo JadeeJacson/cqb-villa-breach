@@ -1,0 +1,8 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+WEAPON_CLEARANCE_FAIL {"clip": "aim_idle", "frame": 1, "stock_cloth_intersections": 0, "stock_equipment_intersections": 48, "intersecting_equipment_materials": ["Carrier_Charcoal", "Uniform_Slate"], "inside_clothing_volume_vertices": 0, "diagnostic_boundary_edges": 146, "nearest_stock_cloth_m": 0.010990329086780548, "support_grip_error_m": 0.0, "support_hand_rotation_error_deg": 0.0, "wrist_turn_deg": {"L": 53.14423344119766, "R": 83.65843823749896}, "passed": false, "reasons": ["stock intersects equipment"]}
+WEAPON_CLEARANCE_DONE {"source": "buddy_v2.generated.blend", "source_sha256": "12ec7358c9e0080d9b5663e75a5b91196c2cf7aafe22344bd0fcb1a3b67ab70c", "samples": 7, "failures": 1, "stock_vertices": 192, "instrument_tests": 3, "maximum_support_grip_error_m": 4.550585436359166e-07, "maximum_support_hand_rotation_error_deg": 0.0, "maximum_wrist_turn_deg": {"L": 58.01138526261373, "R": 83.65843823749896}, "minimum_stock_cloth_clearance_m": 0.010990329086780548, "visual_acceptance": "Not assessed by this geometric test"}
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/vercel/sandbox/data/cqb-work/art_sources/characters/v2/source/buddy_v2.generated.blend"

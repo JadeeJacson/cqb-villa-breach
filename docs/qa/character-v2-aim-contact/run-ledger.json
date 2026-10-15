@@ -1,0 +1,118 @@
+{
+  "runs": [
+    {
+      "report": "aim-baseline.json",
+      "input_sha256": "1280d09a9b74b91ad458f59cd7532ab1ad94a194e84b851bd22ef032aca9cb4e",
+      "samples": 97,
+      "failures": 97,
+      "note": ""
+    },
+    {
+      "report": "candidate-01-aim.json",
+      "input_sha256": "12ec7358c9e0080d9b5663e75a5b91196c2cf7aafe22344bd0fcb1a3b67ab70c",
+      "samples": 97,
+      "failures": 97,
+      "note": ""
+    },
+    {
+      "report": "candidate-02-hold.json",
+      "input_sha256": "12ec7358c9e0080d9b5663e75a5b91196c2cf7aafe22344bd0fcb1a3b67ab70c",
+      "samples": 7,
+      "failures": 1,
+      "note": "Source SHA is authoritative, not filename. candidate-02-hold and candidate-04-hold used candidate01 because failed/in-flight builds had not replaced the source."
+    },
+    {
+      "report": "candidate-04-hold.json",
+      "input_sha256": "12ec7358c9e0080d9b5663e75a5b91196c2cf7aafe22344bd0fcb1a3b67ab70c",
+      "samples": 7,
+      "failures": 1,
+      "note": "Source SHA is authoritative, not filename. candidate-02-hold and candidate-04-hold used candidate01 because failed/in-flight builds had not replaced the source."
+    },
+    {
+      "report": "candidate-04-aim.json",
+      "input_sha256": "a7dcd7b274bf042d767871c24aa33fa8546af6bc849902288c91aed422d0f0da",
+      "samples": 97,
+      "failures": 97,
+      "note": ""
+    },
+    {
+      "report": "candidate-04-hold-current.json",
+      "input_sha256": "a7dcd7b274bf042d767871c24aa33fa8546af6bc849902288c91aed422d0f0da",
+      "samples": 7,
+      "failures": 0,
+      "note": ""
+    },
+    {
+      "report": "candidate-04-strengthened.json",
+      "input_sha256": "a7dcd7b274bf042d767871c24aa33fa8546af6bc849902288c91aed422d0f0da",
+      "samples": 97,
+      "failures": 97,
+      "note": ""
+    },
+    {
+      "report": "candidate-05-aim.json",
+      "input_sha256": "7b5f28fc64c3cb3f30526f01246ba12f22802498ec200aacde98d601f79ecd4a",
+      "samples": 97,
+      "failures": 97,
+      "note": ""
+    },
+    {
+      "report": "candidate-05-hold.json",
+      "input_sha256": "7b5f28fc64c3cb3f30526f01246ba12f22802498ec200aacde98d601f79ecd4a",
+      "samples": 7,
+      "failures": 7,
+      "note": ""
+    },
+    {
+      "report": "candidate-06-aim.json",
+      "input_sha256": "bcd3bcf3367f14d9b4b941cd02d304ec5fcf1f327b0fab2e34ca4bd40208d281",
+      "samples": 97,
+      "failures": 97,
+      "note": ""
+    },
+    {
+      "report": "candidate-06-hold-full.json",
+      "input_sha256": "bcd3bcf3367f14d9b4b941cd02d304ec5fcf1f327b0fab2e34ca4bd40208d281",
+      "samples": 448,
+      "failures": 0,
+      "note": ""
+    },
+    {
+      "report": "candidate-07-aim.json",
+      "input_sha256": "4da6a10fe047c30b644762f1589e6c0c19e676d4898919de9b6b1b8e54453757",
+      "samples": 97,
+      "failures": 97,
+      "note": ""
+    },
+    {
+      "report": "candidate-07-hold-full.json",
+      "input_sha256": "4da6a10fe047c30b644762f1589e6c0c19e676d4898919de9b6b1b8e54453757",
+      "samples": 448,
+      "failures": 97,
+      "note": ""
+    },
+    {
+      "report": "baseline-strengthened.json",
+      "input_sha256": "c49163f30b915d8ae8bbf30a32b623b311cc100829b71d78fccd8f3edae4aecf",
+      "samples": 97,
+      "failures": 97,
+      "note": ""
+    },
+    {
+      "report": "checkpoint-aim.json",
+      "input_sha256": "6c4f45cd0b3cf3ee68471448885fbd66a16f1ce09f14099dc483491f1a3d08a5",
+      "samples": 97,
+      "failures": 97,
+      "note": ""
+    },
+    {
+      "report": "checkpoint-hold.json",
+      "input_sha256": "6c4f45cd0b3cf3ee68471448885fbd66a16f1ce09f14099dc483491f1a3d08a5",
+      "samples": 448,
+      "failures": 0,
+      "note": ""
+    }
+  ],
+  "source_input_identity_is_authoritative": true,
+  "overall_acceptance": false
+}

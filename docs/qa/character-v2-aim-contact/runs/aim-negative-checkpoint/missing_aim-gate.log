@@ -1,0 +1,16 @@
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/tmp/cqb-aim-negative-6vrnarzs/fault.generated.blend"
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+
+Blender quit
+
+Traceback (most recent call last):
+  File "/data/cqb-work/art_sources/characters/v2/tools/test_aim_contact.py", line 15, in <module>
+    a.animation_data.action=bpy.data.actions['aim_idle'];bpy.context.scene.frame_set(1);bpy.context.view_layer.update()
+                            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'bpy_prop_collection[key]: key "aim_idle" not found'
+
+Error: script failed, file: '/data/cqb-work/art_sources/characters/v2/tools/test_aim_contact.py', exiting.

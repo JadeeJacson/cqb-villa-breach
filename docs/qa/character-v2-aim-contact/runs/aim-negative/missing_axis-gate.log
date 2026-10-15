@@ -1,0 +1,16 @@
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/tmp/cqb-aim-negative-6w6exorn/fault.generated.blend"
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+
+Blender quit
+
+Traceback (most recent call last):
+  File "/data/cqb-work/art_sources/characters/v2/tools/test_aim_contact.py", line 11, in <module>
+    if 'optic_axis_bind' not in rifle and not args.legacy_baseline:raise RuntimeError('Missing optic bind axis')
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Missing optic bind axis
+
+Error: script failed, file: '/data/cqb-work/art_sources/characters/v2/tools/test_aim_contact.py', exiting.

@@ -1,0 +1,1468 @@
+{
+  "summary": {
+    "source_sha256": "a7dcd7b274bf042d767871c24aa33fa8546af6bc849902288c91aed422d0f0da",
+    "samples": 97,
+    "failures": 97,
+    "legacy_baseline": false,
+    "maximum_pupil_axis_error_m": 8.723574444031013e-06,
+    "minimum_contact_span_m": 0,
+    "visual_acceptance": false
+  },
+  "records": [
+    {
+      "frame": 1.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037629250437021255,
+      "pupil_axis_error_m": 8.408464675120945e-07,
+      "pupil_behind_optic_m": 0.13697376847266174,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 1.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.0376298613846302,
+      "pupil_axis_error_m": 2.02868809623574e-06,
+      "pupil_behind_optic_m": 0.13697242736819826,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 2.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03763032704591751,
+      "pupil_axis_error_m": 3.5744765668544167e-06,
+      "pupil_behind_optic_m": 0.13697117567067596,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 2.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762984275817871,
+      "pupil_axis_error_m": 2.3780807305367367e-06,
+      "pupil_behind_optic_m": 0.1369723081589974,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 3.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762894123792648,
+      "pupil_axis_error_m": 1.4529419928298955e-06,
+      "pupil_behind_optic_m": 0.13697439432156422,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 3.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762855380773544,
+      "pupil_axis_error_m": 3.5857859723990194e-06,
+      "pupil_behind_optic_m": 0.13697496056552616,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 4.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.0376286506652832,
+      "pupil_axis_error_m": 2.537963700186768e-06,
+      "pupil_behind_optic_m": 0.13697482645516568,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 4.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628840655088425,
+      "pupil_axis_error_m": 3.388016928561669e-06,
+      "pupil_behind_optic_m": 0.13697460293803765,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 5.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762945160269737,
+      "pupil_axis_error_m": 8.891289653335885e-07,
+      "pupil_behind_optic_m": 0.13697360455963464,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 5.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03763030096888542,
+      "pupil_axis_error_m": 3.260160985765538e-06,
+      "pupil_behind_optic_m": 0.13697186112376497,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 6.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03763054683804512,
+      "pupil_axis_error_m": 3.934833086593971e-06,
+      "pupil_behind_optic_m": 0.13697086274628573,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 6.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762948140501976,
+      "pupil_axis_error_m": 2.9867649922787725e-07,
+      "pupil_behind_optic_m": 0.13697232306001883,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 7.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762856498360634,
+      "pupil_axis_error_m": 3.5400489952310824e-06,
+      "pupil_behind_optic_m": 0.13697442412375327,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 7.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762858733534813,
+      "pupil_axis_error_m": 4.375969090198435e-06,
+      "pupil_behind_optic_m": 0.1369748115535197,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 8.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762832283973694,
+      "pupil_axis_error_m": 5.390431785310454e-06,
+      "pupil_behind_optic_m": 0.13697472214599998,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 8.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762947767972946,
+      "pupil_axis_error_m": 1.9675835511755274e-06,
+      "pupil_behind_optic_m": 0.13697221875137233,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 9.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037630416452884674,
+      "pupil_axis_error_m": 5.171293804716829e-06,
+      "pupil_behind_optic_m": 0.13696971535699198,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 9.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762930631637573,
+      "pupil_axis_error_m": 1.2056860222854514e-06,
+      "pupil_behind_optic_m": 0.13697314262379812,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 10.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628334015607834,
+      "pupil_axis_error_m": 4.111659987398326e-06,
+      "pupil_behind_optic_m": 0.1369765549905752,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 10.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762834891676903,
+      "pupil_axis_error_m": 3.5250520810667937e-06,
+      "pupil_behind_optic_m": 0.13697561621636045,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 11.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628836929798126,
+      "pupil_axis_error_m": 3.5197707563826213e-06,
+      "pupil_behind_optic_m": 0.1369743347160638,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 11.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037629224359989166,
+      "pupil_axis_error_m": 1.5648004186661424e-06,
+      "pupil_behind_optic_m": 0.13697379827476125,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 12.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762943297624588,
+      "pupil_axis_error_m": 4.2550329646946503e-07,
+      "pupil_behind_optic_m": 0.13697341084469605,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 12.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762862831354141,
+      "pupil_axis_error_m": 3.1104005016747375e-06,
+      "pupil_behind_optic_m": 0.13697567582126524,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 13.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762765973806381,
+      "pupil_axis_error_m": 8.352383983196645e-06,
+      "pupil_behind_optic_m": 0.13697753846626348,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 13.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628643214702606,
+      "pupil_axis_error_m": 2.9060858335516723e-06,
+      "pupil_behind_optic_m": 0.1369754821056749,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 14.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762943297624588,
+      "pupil_axis_error_m": 4.2550329646946503e-07,
+      "pupil_behind_optic_m": 0.13697341084469605,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 14.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037629157304763794,
+      "pupil_axis_error_m": 1.7695173951984965e-06,
+      "pupil_behind_optic_m": 0.13697360456000457,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 15.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628836929798126,
+      "pupil_axis_error_m": 3.5197707563826213e-06,
+      "pupil_behind_optic_m": 0.1369743347160638,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 15.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762829303741455,
+      "pupil_axis_error_m": 3.5654554312390753e-06,
+      "pupil_behind_optic_m": 0.1369755864127843,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 16.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628334015607834,
+      "pupil_axis_error_m": 4.111659987398326e-06,
+      "pupil_behind_optic_m": 0.1369765549905752,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 16.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.0376293919980526,
+      "pupil_axis_error_m": 1.193766651262881e-06,
+      "pupil_behind_optic_m": 0.13697320222857168,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 17.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037630416452884674,
+      "pupil_axis_error_m": 5.171293804716829e-06,
+      "pupil_behind_optic_m": 0.13696971535699198,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 17.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037629399448633194,
+      "pupil_axis_error_m": 1.8298574395842237e-06,
+      "pupil_behind_optic_m": 0.13697232306012774,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 18.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762832283973694,
+      "pupil_axis_error_m": 5.390431785310454e-06,
+      "pupil_behind_optic_m": 0.13697472214599998,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 18.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762843832373619,
+      "pupil_axis_error_m": 4.031779031766546e-06,
+      "pupil_behind_optic_m": 0.13697473704836827,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 19.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762856498360634,
+      "pupil_axis_error_m": 3.5400489952310824e-06,
+      "pupil_behind_optic_m": 0.13697442412375327,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 19.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762967139482498,
+      "pupil_axis_error_m": 5.403379822532716e-07,
+      "pupil_behind_optic_m": 0.13697238266476197,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 20.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03763054683804512,
+      "pupil_axis_error_m": 3.934833086593971e-06,
+      "pupil_behind_optic_m": 0.13697086274628573,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 20.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03763040527701378,
+      "pupil_axis_error_m": 2.8915244431500845e-06,
+      "pupil_behind_optic_m": 0.13697206974067838,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 21.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762945160269737,
+      "pupil_axis_error_m": 8.891289653335885e-07,
+      "pupil_behind_optic_m": 0.13697360455963464,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 21.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628911435604095,
+      "pupil_axis_error_m": 3.5216160853552093e-06,
+      "pupil_behind_optic_m": 0.1369747519490636,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 22.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.0376286506652832,
+      "pupil_axis_error_m": 2.537963700186768e-06,
+      "pupil_behind_optic_m": 0.13697482645516568,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 22.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762855380773544,
+      "pupil_axis_error_m": 2.6093611902636936e-06,
+      "pupil_behind_optic_m": 0.13697500526951423,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 23.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762894123792648,
+      "pupil_axis_error_m": 1.4529419928298955e-06,
+      "pupil_behind_optic_m": 0.13697439432156422,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 23.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.0376298762857914,
+      "pupil_axis_error_m": 1.5293506919368638e-06,
+      "pupil_behind_optic_m": 0.1369727104904595,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 24.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03763032704591751,
+      "pupil_axis_error_m": 3.5744765668544167e-06,
+      "pupil_behind_optic_m": 0.13697117567067596,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 24.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03763007000088692,
+      "pupil_axis_error_m": 3.101146360379318e-06,
+      "pupil_behind_optic_m": 0.13697209954266865,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 25.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037629250437021255,
+      "pupil_axis_error_m": 8.408464675120945e-07,
+      "pupil_behind_optic_m": 0.13697376847266174,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 25.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762894123792648,
+      "pupil_axis_error_m": 2.8885195448308183e-06,
+      "pupil_behind_optic_m": 0.13697484135640853,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 26.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628620862960815,
+      "pupil_axis_error_m": 3.955411905337577e-06,
+      "pupil_behind_optic_m": 0.13697473704803775,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 26.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762882575392723,
+      "pupil_axis_error_m": 2.3801921332522124e-06,
+      "pupil_behind_optic_m": 0.1369738876820391,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 27.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762926906347275,
+      "pupil_axis_error_m": 1.212556790082655e-06,
+      "pupil_behind_optic_m": 0.13697315752489403,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 27.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628330290317535,
+      "pupil_axis_error_m": 4.1868093717295136e-06,
+      "pupil_behind_optic_m": 0.13697634637398992,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 28.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037627559155225754,
+      "pupil_axis_error_m": 8.723574444031013e-06,
+      "pupil_behind_optic_m": 0.1369787305598299,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 28.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762766346335411,
+      "pupil_axis_error_m": 7.64250101215936e-06,
+      "pupil_behind_optic_m": 0.136978805064621,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 29.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762771934270859,
+      "pupil_axis_error_m": 6.3410981316309034e-06,
+      "pupil_behind_optic_m": 0.13697800040227215,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 29.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762867674231529,
+      "pupil_axis_error_m": 2.8895960836921107e-06,
+      "pupil_behind_optic_m": 0.1369751542804395,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 30.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762923181056976,
+      "pupil_axis_error_m": 2.462866854879166e-07,
+      "pupil_behind_optic_m": 0.13697327673433146,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 30.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762876242399216,
+      "pupil_axis_error_m": 2.14852528051375e-06,
+      "pupil_behind_optic_m": 0.13697402179246643,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 31.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628598511219025,
+      "pupil_axis_error_m": 2.632872797150066e-06,
+      "pupil_behind_optic_m": 0.1369748413561539,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 31.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762947767972946,
+      "pupil_axis_error_m": 6.30742108123438e-07,
+      "pupil_behind_optic_m": 0.13697275519365015,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 32.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037630319595336914,
+      "pupil_axis_error_m": 4.569664072965645e-06,
+      "pupil_behind_optic_m": 0.13697075843890294,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 32.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762993589043617,
+      "pupil_axis_error_m": 1.1271086529943684e-06,
+      "pupil_behind_optic_m": 0.13697186112367588,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 33.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762935474514961,
+      "pupil_axis_error_m": 9.924557968315974e-07,
+      "pupil_behind_optic_m": 0.13697390258290915,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 33.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037629857659339905,
+      "pupil_axis_error_m": 2.0390983765038534e-06,
+      "pupil_behind_optic_m": 0.13697201013579674,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 34.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03763040527701378,
+      "pupil_axis_error_m": 2.752821247978133e-06,
+      "pupil_behind_optic_m": 0.1369704753162596,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 34.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.0376286581158638,
+      "pupil_axis_error_m": 3.650359209692665e-06,
+      "pupil_behind_optic_m": 0.1369740217936819,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 35.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762730583548546,
+      "pupil_axis_error_m": 8.331518473983566e-06,
+      "pupil_behind_optic_m": 0.13697764277626778,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 35.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762747719883919,
+      "pupil_axis_error_m": 8.228412102653138e-06,
+      "pupil_behind_optic_m": 0.13697762787432327,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 36.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762778267264366,
+      "pupil_axis_error_m": 5.896467129780708e-06,
+      "pupil_behind_optic_m": 0.13697758317039388,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 36.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762867674231529,
+      "pupil_axis_error_m": 4.851991765152166e-06,
+      "pupil_behind_optic_m": 0.1369755566126103,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 37.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037629544734954834,
+      "pupil_axis_error_m": 1.0934146160212335e-06,
+      "pupil_behind_optic_m": 0.13697345554813944,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 37.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628959864377975,
+      "pupil_axis_error_m": 4.777376796493009e-06,
+      "pupil_behind_optic_m": 0.13697554171024612,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 38.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762778267264366,
+      "pupil_axis_error_m": 5.896467129780708e-06,
+      "pupil_behind_optic_m": 0.13697758317039388,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 38.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762754052877426,
+      "pupil_axis_error_m": 7.896609692359545e-06,
+      "pupil_behind_optic_m": 0.13697759807049215,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 39.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762730583548546,
+      "pupil_axis_error_m": 8.331518473983566e-06,
+      "pupil_behind_optic_m": 0.13697764277626778,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 39.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628836929798126,
+      "pupil_axis_error_m": 2.542103030464346e-06,
+      "pupil_behind_optic_m": 0.13697397708871217,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 40.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03763040527701378,
+      "pupil_axis_error_m": 2.752821247978133e-06,
+      "pupil_behind_optic_m": 0.1369704753162596,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 40.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037629835307598114,
+      "pupil_axis_error_m": 2.0267405131715906e-06,
+      "pupil_behind_optic_m": 0.13697192072870257,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 41.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762935474514961,
+      "pupil_axis_error_m": 9.924557968315974e-07,
+      "pupil_behind_optic_m": 0.13697390258290915,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 41.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762998431921005,
+      "pupil_axis_error_m": 1.1418273634013647e-06,
+      "pupil_behind_optic_m": 0.13697212934486402,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 42.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037630319595336914,
+      "pupil_axis_error_m": 4.569664072965645e-06,
+      "pupil_behind_optic_m": 0.13697075843890294,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 42.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762941062450409,
+      "pupil_axis_error_m": 6.727996486604592e-07,
+      "pupil_behind_optic_m": 0.1369726955890651,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 43.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628598511219025,
+      "pupil_axis_error_m": 2.632872797150066e-06,
+      "pupil_behind_optic_m": 0.1369748413561539,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 43.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628959864377975,
+      "pupil_axis_error_m": 1.954758095566399e-06,
+      "pupil_behind_optic_m": 0.13697409629934076,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 44.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762923181056976,
+      "pupil_axis_error_m": 2.462866854879166e-07,
+      "pupil_behind_optic_m": 0.13697327673433146,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 44.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762856498360634,
+      "pupil_axis_error_m": 3.0595952459758996e-06,
+      "pupil_behind_optic_m": 0.13697548210720273,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 45.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762771934270859,
+      "pupil_axis_error_m": 6.3410981316309034e-06,
+      "pupil_behind_optic_m": 0.13697800040227215,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 45.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762764856219292,
+      "pupil_axis_error_m": 7.150665417629526e-06,
+      "pupil_behind_optic_m": 0.13697868585599343,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 46.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037627559155225754,
+      "pupil_axis_error_m": 8.723574444031013e-06,
+      "pupil_behind_optic_m": 0.1369787305598299,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 46.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628453224897385,
+      "pupil_axis_error_m": 3.8260132138518e-06,
+      "pupil_behind_optic_m": 0.1369760930541415,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 47.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762926906347275,
+      "pupil_axis_error_m": 1.212556790082655e-06,
+      "pupil_behind_optic_m": 0.13697315752489403,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 47.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.0376289002597332,
+      "pupil_axis_error_m": 1.357893130666301e-06,
+      "pupil_behind_optic_m": 0.13697388768201424,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 48.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037628620862960815,
+      "pupil_axis_error_m": 3.955411905337577e-06,
+      "pupil_behind_optic_m": 0.13697473704803775,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 48.5,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.03762904182076454,
+      "pupil_axis_error_m": 1.35236795884318e-06,
+      "pupil_behind_optic_m": 0.13697393238521866,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    },
+    {
+      "frame": 49.0,
+      "shoulder_surface_faces": 94,
+      "pad_rear_vertices": 16,
+      "contact_vertices": 0,
+      "contact_span_m": 0,
+      "minimum_pad_shoulder_gap_m": 0.037629250437021255,
+      "pupil_axis_error_m": 8.408464675120945e-07,
+      "pupil_behind_optic_m": 0.13697376847266174,
+      "gaze_axis_error_deg": 0.0,
+      "passed": false,
+      "reasons": [
+        "insufficient actual shoulder pad contact"
+      ]
+    }
+  ]
+}

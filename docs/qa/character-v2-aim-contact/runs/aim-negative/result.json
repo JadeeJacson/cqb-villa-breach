@@ -1,0 +1,22 @@
+{
+  "source_sha256": "4da6a10fe047c30b644762f1589e6c0c19e676d4898919de9b6b1b8e54453757",
+  "negative_fixtures": [
+    {
+      "fixture": "missing_axis",
+      "expected_specific_rejection": true,
+      "exit_code": 1
+    },
+    {
+      "fixture": "missing_aim",
+      "expected_specific_rejection": true,
+      "exit_code": 1
+    },
+    {
+      "fixture": "displaced_pupil",
+      "expected_specific_rejection": true,
+      "exit_code": 1
+    }
+  ],
+  "original_source_acceptance": false,
+  "scope": "Fault classification only; original shoulder/visual acceptance must be independently passed"
+}

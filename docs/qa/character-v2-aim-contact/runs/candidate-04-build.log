@@ -1,0 +1,29 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+Info: Packed 4 file(s)
+Info: Saved as "buddy_v2.generated.blend"
+INFO Draco mesh compression is available, use library at /vercel/sandbox/data/toolchain/blender-4.5.4-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+04:52:47 | INFO: Starting glTF 2.0 export
+04:52:47 | INFO: Extracting primitive: Articulated_Gloves
+04:52:47 | INFO: Primitives created: 1
+04:52:47 | INFO: Extracting primitive: Combat_Shirt
+04:52:47 | INFO: Primitives created: 1
+04:52:47 | INFO: Extracting primitive: Combat_Trousers
+04:52:47 | INFO: Primitives created: 1
+04:52:47 | INFO: Extracting primitive: Cuff_Ring_L
+04:52:47 | INFO: Primitives created: 1
+04:52:47 | INFO: Extracting primitive: ClosedSleeveHems
+04:52:47 | INFO: Primitives created: 12
+04:52:47 | INFO: Extracting primitive: Skin_HeadNeck
+04:52:47 | INFO: Primitives created: 2
+04:52:47 | INFO: Extracting primitive: Cube.077
+04:52:47 | INFO: Primitives created: 3
+04:52:52 | INFO: Finished glTF 2.0 export in 5.080875873565674 s
+
+CHARACTER_V2_BUILD_DONE {"objects": 7, "vertices": 29061, "triangles": 55756, "deformation_bones": 164, "authoring_handles": 8, "clips": 9, "glb_bytes": 3458828}
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/vercel/sandbox/data/cqb-work/art_sources/characters/v2/source/foundation.generated.blend"
+
+Blender quit

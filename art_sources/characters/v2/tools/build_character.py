@@ -514,7 +514,7 @@ def pose(kind,t=0):
  if kind=='aim':
   # Raise the anatomical right shoulder, not the whole mesh or pad geometry.
   p=arm.pose.bones['clavicle.R'];m=p.matrix.copy()
-  p.matrix=Matrix.Translation(m.translation)@Quaternion((0,1,0),math.radians(22)).to_matrix().to_4x4()@m.to_3x3().to_4x4()
+  p.matrix=Matrix.Translation(m.translation)@Quaternion((0,1,0),math.radians(35)).to_matrix().to_4x4()@m.to_3x3().to_4x4()
   bpy.context.view_layer.update()
  pitch=READY_PITCH_DEG if kind in ['ready','look','walk'] else 7 if kind in ['crouch','crouch_walk'] else 0
  weapon_q=Quaternion((0,0,1),math.radians(0))@Quaternion((1,0,0),math.radians(pitch))
@@ -523,7 +523,7 @@ def pose(kind,t=0):
  low=Vector((0,-.015,-.085)) if kind in ['ready','look','walk'] else Vector()
  hold=Matrix.Translation(grips['R']+Vector((0,back,-drop+bob))+low)@weapon_q.to_matrix().to_4x4()@Matrix.Translation(-grips['R'])
  if kind=='aim':
-  hold=Matrix.Translation(Vector((.045,.080,.015)))@hold
+  hold=Matrix.Translation(Vector((.045,.100,0)))@hold
   # Bend the neck around its real pivot; never translate the head or eye mesh.
   # Solve transverse pupil position using two angular DOFs, then aim the eyes.
   neck=arm.pose.bones['neck02'];base=neck.matrix.copy();angles=[-.45,.12]

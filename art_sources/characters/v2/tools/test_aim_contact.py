@@ -34,11 +34,20 @@ for k in range(round((last-first)*2)+1):
  surface=BVHTree.FromPolygons(sv,faces)
  # Actual rear pad face. World normals follow the right-hand-driven weapon frame.
  axis=(a.pose.bones['wrist.R'].matrix@a.data.bones['wrist.R'].matrix_local.inverted()).to_3x3()@Vector(rifle['optic_axis_bind']) if 'optic_axis_bind' in rifle else (a.pose.bones['wrist.R'].matrix@rest_wrist.inverted()).to_3x3()@Vector((0,1,0));axis.normalize()
- rear=max(rv[i].dot(axis) for i in pad_ids)
- contact_ids=[i for i in pad_ids if rear-rv[i].dot(axis)<.002]
- distances=[surface.find_nearest(rv[i])[3] for i in contact_ids]
- contacts=[i for i,d in zip(contact_ids,distances) if d<=.006]
- span=max(((rv[i]-rv[j]).length for i in contacts for j in contacts),default=0)
+ # Uniform barycentric sampling of actual rear-face triangles; sparse bevel
+ # corner vertices cannot measure the middle of a flat pad's contact patch.
+ rm.calc_loop_triangles();pad_samples=[]
+ for tri in rm.loop_triangles:
+  if tag.data[tri.polygon_index].value!=2 or tri.normal.dot(axis)<.95:continue
+  v0,v1,v2=[rv[i] for i in tri.vertices]
+  divisions=max(1,math.ceil(max((v1-v0).length,(v2-v0).length,(v2-v1).length)/.004))
+  for i in range(divisions+1):
+   for j in range(divisions+1-i):pad_samples.append(v0+(v1-v0)*(i/divisions)+(v2-v0)*(j/divisions))
+ if len(pad_samples)<20:raise RuntimeError('Missing actual rear pad face sampling')
+ distances=[surface.find_nearest(v)[3] for v in pad_samples]
+ contacts=[v for v,d in zip(pad_samples,distances) if d<=.006]
+ span=max(((v-w).length for v in contacts for w in contacts),default=0)
+ contact_fraction=len(contacts)/len(pad_samples)
  optic=sum((rv[i] for i in optic_ids),Vector())/len(optic_ids)
  ge=gear.evaluated_get(dg);gm=ge.to_mesh()
  eye=sum((gm.vertices[i].co for i in pupil_ids),Vector())/len(pupil_ids)
@@ -50,12 +59,12 @@ for k in range(round((last-first)*2)+1):
  gaze=(a.pose.bones['eye.R'].matrix@a.data.bones['eye.R'].matrix_local.inverted()).to_3x3()@Vector((0,-1,0))
  angle=math.degrees(gaze.angle(-axis))
  reasons=[]
- if min(distances)>.006 or len(contacts)<4 or span<.025:reasons.append('insufficient actual shoulder pad contact')
+ if min(distances)>.006 or len(contacts)<4 or span<.025 or contact_fraction<.10:reasons.append('insufficient actual shoulder pad contact')
  if transverse>.003:reasons.append('pupil outside optic centerline by >3mm')
  if behind<.05:reasons.append('pupil is not behind optic')
  if angle>2:reasons.append('pupil gaze differs from optic axis by >2deg')
  if aperture_hit is not None:reasons.append('actual optic opening is obstructed')
- records.append({'frame':frame,'shoulder_surface_faces':len(faces),'pad_rear_vertices':len(contact_ids),'contact_vertices':len(contacts),'contact_span_m':span,'minimum_pad_shoulder_gap_m':min(distances),'pupil_axis_error_m':transverse,'pupil_behind_optic_m':behind,'gaze_axis_error_deg':angle,'pupil_surface_vertices':len(pupil_ids),'optic_opening_clear':aperture_hit is None,'passed':not reasons,'reasons':reasons})
+ records.append({'frame':frame,'shoulder_surface_faces':len(faces),'pad_rear_surface_samples':len(pad_samples),'contact_surface_samples':len(contacts),'contact_fraction':contact_fraction,'contact_span_m':span,'minimum_pad_shoulder_gap_m':min(distances),'pupil_axis_error_m':transverse,'pupil_behind_optic_m':behind,'gaze_axis_error_deg':angle,'pupil_surface_vertices':len(pupil_ids),'optic_opening_clear':aperture_hit is None,'passed':not reasons,'reasons':reasons})
  re.to_mesh_clear();se.to_mesh_clear();ge.to_mesh_clear()
 summary={'source_sha256':hashlib.sha256(args.source.read_bytes()).hexdigest(),'samples':len(records),'failures':sum(not r['passed'] for r in records),'legacy_baseline':args.legacy_baseline,'maximum_pupil_axis_error_m':max(r['pupil_axis_error_m'] for r in records),'minimum_contact_span_m':min(r['contact_span_m'] for r in records),'visual_acceptance':False}
 args.report.parent.mkdir(parents=True,exist_ok=True);args.report.write_text(json.dumps({'summary':summary,'records':records},indent=2)+'\n');print('AIM_CONTACT_DONE',json.dumps(summary));sys.exit(1 if summary['failures'] else 0)
