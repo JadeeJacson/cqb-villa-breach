@@ -4,7 +4,8 @@ const Asset=preload("res://scripts/weapons/labs/realistic_weapon_asset.gd")
 const IK=preload("res://scripts/characters/ak_integration/ak_contact_ik.gd")
 const EYE_HEIGHT=1.62
 const ADS_SECONDS=0.40
-const LENS_CENTER=Vector3(0,0.180,-0.024)
+const OPTIC_OFFSET=Vector3(0,0,0.12) # rearward mount on the receiver, not a change to the AK asset
+const LENS_CENTER=Vector3(0,0.180,0.096)
 const LENS_RADIUS=0.0215
 var arms: Node3D
 var skeleton: Skeleton3D
@@ -39,6 +40,7 @@ func _ready() -> void:
     if result.root==null:failure=str(result.failures);push_error(failure);return
     weapon=result.root;add_child(weapon)
     optic=load("res://assets/fps/ak/reddot_body.gltf").instantiate()
+    optic.position=OPTIC_OFFSET
     weapon.add_child(optic)
     weapon.transform=weapon_pose(0)
     for side in ["R","L"]:
@@ -69,8 +71,8 @@ static func weight(value: float) -> float:
     return smoothstep(0,1,clampf(value,0,1))
 static func weapon_pose(value: float) -> Transform3D:
     var w=weight(value)
-    var hip=Transform3D(Basis(Vector3.UP,-0.045)*Basis(Vector3.RIGHT,-0.10),Vector3(0.18,-0.27,-0.25))
-    var ads=Transform3D(Basis.IDENTITY,Vector3(0,-0.180,-0.25))
+    var hip=Transform3D(Basis(Vector3.UP,-0.045)*Basis(Vector3.RIGHT,-0.10),Vector3(0.18,-0.27,-0.28))
+    var ads=Transform3D(Basis.IDENTITY,Vector3(0,-0.180,-0.35))
     return Transform3D(hip.basis.slerp(ads.basis,w),hip.origin.lerp(ads.origin,w))
 func _process(delta: float) -> void:
     if automatic:advance(delta)
@@ -97,9 +99,12 @@ func sample(value: float) -> void:
     update_optic()
 func update_optic() -> void:
     if camera==null:return
-    lens_material.set_shader_parameter("eye_world",camera.global_position)
-    lens_material.set_shader_parameter("optical_forward",-weapon.global_basis.z)
-    lens_material.set_shader_parameter("lens_center_world",weapon.to_global(LENS_CENTER))
+    var eye=weapon.to_local(camera.global_position)
+    var dot_center=Vector2(eye.x-LENS_CENTER.x,LENS_CENTER.y-eye.y)/LENS_RADIUS
+    lens_material.set_shader_parameter("dot_center",dot_center)
+    lens_material.set_shader_parameter("eye_behind_lens",eye.z>LENS_CENTER.z)
+    # Nominal 6-MOA angular diameter; subpixel dots use a documented readability floor.
+    lens_material.set_shader_parameter("dot_radius_aperture",0.000872665*absf(eye.z-LENS_CENTER.z)/LENS_RADIUS)
 # CPU counterpart of collimated ray/lens intersection; used by optical acceptance.
 func optical_hit(eye: Vector3) -> Dictionary:
     var local_eye=weapon.to_local(eye)

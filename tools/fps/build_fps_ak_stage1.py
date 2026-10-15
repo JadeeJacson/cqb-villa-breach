@@ -36,16 +36,24 @@ rest_blender={b.name:rig.matrix_world@b.matrix_local for b in rig.data.bones}
 rest_godot={n:Matrix(m) for n,m in poses['rest'].items()}
 rig.animation_data_create();action=bpy.data.actions.new('fps_ads');rig.animation_data.action=action
 scene=bpy.context.scene;scene.render.fps=60;scene.frame_start=0;scene.frame_end=24
+bake_error=0.0
 for sample in poses['frames']:
  scene.frame_set(sample['frame'])
+ desired={}
+ for b in rig.pose.bones:
+  delta=C@Matrix(sample['bones'][b.name])@rest_godot[b.name].inverted()@Ci
+  desired[b.name]=Rinv@delta@rest_blender[b.name]
  for b in rig.pose.bones:
   b.rotation_mode='QUATERNION'
-  delta=C@Matrix(sample['bones'][b.name])@rest_godot[b.name].inverted()@Ci
-  b.matrix=Rinv@delta@rest_blender[b.name]
+  # Solve all local bases from desired parent matrices, not stale evaluated parents.
+  b.matrix_basis=b.bone.matrix_local.inverted()@b.parent.bone.matrix_local@desired[b.parent.name].inverted()@desired[b.name] if b.parent else b.bone.matrix_local.inverted()@desired[b.name]
   b.keyframe_insert(data_path='location',frame=sample['frame'],group=b.name)
   b.keyframe_insert(data_path='rotation_quaternion',frame=sample['frame'],group=b.name)
   b.keyframe_insert(data_path='scale',frame=sample['frame'],group=b.name)
  bpy.context.view_layer.update()
+ for b in rig.pose.bones:
+  bake_error=max(bake_error,(b.matrix.translation-desired[b.name].translation).length)
+ assert bake_error<0.0001, f'Blender pose matrix reconstruction drift {bake_error}'
 # Linear densely baked keys; source easing is in the actual generated weapon poses.
 for fc in action.fcurves:
  for k in fc.keyframe_points:k.interpolation='LINEAR'
@@ -72,7 +80,7 @@ arm_export=export_embedded('arms_ads',[rig]+meshes,True)
 # Godot metres -> Blender: x,-z,y. Source AK is not imported or changed.
 metal=bpy.data.materials.new('RDS_HardAnodized');metal.diffuse_color=(.035,.045,.052,1);metal.use_nodes=True
 p=metal.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(.035,.045,.052,1);p.inputs['Metallic'].default_value=.75;p.inputs['Roughness'].default_value=.36
-edge=bpy.data.materials.new('RDS_Mount');edge.diffuse_color=(.08,.09,.1,1);edge.metallic=.6;edge.roughness=.4
+edge=bpy.data.materials.new('RDS_Mount');edge.diffuse_color=(.08,.09,.1,1);edge.metallic=.6;edge.roughness=.4;edge.use_nodes=True;edge.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.08,.09,.1,1);edge.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.6;edge.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.4
 optic=[]
 def coords(p):return Vector((p[0],-p[2],p[1]))
 def box(name,center,size,material=metal):
@@ -89,10 +97,10 @@ for z,radius in [(back,.027),(front,.027),(back,.022),(front,.022)]:
 for i in range(N):
  j=(i+1)%N
  faces.extend([(i,j,N+j,N+i),(2*N+i,3*N+i,3*N+j,2*N+j),(i,2*N+i,2*N+j,j),(N+i,N+j,3*N+j,3*N+i)])
-mesh=bpy.data.meshes.new('RDS_OpenBoreMesh');mesh.from_pydata(verts,[],faces);mesh.update();tube=bpy.data.objects.new('RDS_OpenBore',mesh);scene.collection.objects.link(tube);tube.data.materials.append(metal);optic.append(tube)
+mesh=bpy.data.meshes.new('RDS_OpenBoreMesh');mesh.from_pydata(verts,[],[tuple(reversed(f)) for f in faces]);mesh.update();tube=bpy.data.objects.new('RDS_OpenBore',mesh);scene.collection.objects.link(tube);tube.data.materials.append(metal);optic.append(tube)
 box('RDS_Brightness_Control',(.032,.181,-.056),(.014,.020,.026))
 box('RDS_Top_Adjustment',(0,.211,-.067),(.018,.008,.018))
 optic_export=export_embedded('reddot_body',optic,False)
 Path(args[2]).parent.mkdir(parents=True,exist_ok=True);bpy.ops.wm.save_as_mainfile(filepath=args[2])
-report={'blender':bpy.app.version_string,'scope':'scripted contact poses baked into editable Blender keyframes; not manually polished or production accepted','arm_export':arm_export,'optic_export':optic_export,'mesh_counts':source_counts,'lens_godot':{'center':[0,.180,-.024],'radius':.0215,'forward':[0,0,-1]},'source_pose_sha256':hashlib.sha256(Path(args[1]).read_bytes()).hexdigest()}
+report={'blender':bpy.app.version_string,'max_bake_joint_error_m':bake_error,'scope':'scripted contact poses baked into editable Blender keyframes; not manually polished or production accepted','arm_export':arm_export,'optic_export':optic_export,'mesh_counts':source_counts,'lens_godot':{'center':[0,.180,-.024],'radius':.0215,'forward':[0,0,-1]},'source_pose_sha256':hashlib.sha256(Path(args[1]).read_bytes()).hexdigest()}
 (out/'authoring-report.json').write_text(json.dumps(report,indent=2));print('FPS_BLENDER_EXPORT_DONE',json.dumps(report))

@@ -15,9 +15,10 @@ func cube(at: Vector3,size: Vector3,mat: Material) -> void:
     var m=MeshInstance3D.new();var b=BoxMesh.new();b.size=size;m.mesh=b;m.material_override=mat;m.position=at;add_child(m)
 func _ready() -> void:
     capture_mode=not OS.get_environment("CQB_FPS_CAPTURE_DIR").is_empty()
-    var environment=WorldEnvironment.new();var env=Environment.new();env.background_mode=Environment.BG_COLOR;env.background_color=Color("81909a");env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.ambient_light_color=Color("bccbd2");env.ambient_light_energy=.55;env.tonemap_mode=Environment.TONE_MAPPER_FILMIC;environment.environment=env;add_child(environment)
-    var key=DirectionalLight3D.new();key.rotation_degrees=Vector3(-40,-25,0);key.light_energy=1.8;key.shadow_enabled=true;key.layers=513;key.light_cull_mask=513;add_child(key)
-    var fill=OmniLight3D.new();fill.position=Vector3(1.5,3,4);fill.light_energy=1.6;fill.omni_range=10;fill.layers=513;fill.light_cull_mask=513;add_child(fill)
+    var environment=WorldEnvironment.new();var env=Environment.new();env.background_mode=Environment.BG_COLOR;env.background_color=Color("81909a");env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.ambient_light_color=Color("bccbd2");env.ambient_light_energy=.25;env.tonemap_mode=Environment.TONE_MAPPER_ACES;environment.environment=env;add_child(environment)
+    var key=DirectionalLight3D.new();key.rotation_degrees=Vector3(-40,-25,0);key.light_energy=.7;key.shadow_enabled=true;key.layers=513;key.light_cull_mask=513;add_child(key)
+    var fill=OmniLight3D.new();fill.position=Vector3(1.5,3,4);fill.light_energy=.35;fill.omni_range=10;fill.layers=513;fill.light_cull_mask=513;add_child(fill)
+    var vm_fill=OmniLight3D.new();vm_fill.position=Vector3(-.7,2.5,4.5);vm_fill.light_energy=1.3;vm_fill.omni_range=5;vm_fill.layers=512;vm_fill.light_cull_mask=512;add_child(vm_fill) # controlled lab fill, not production world lighting
     cube(Vector3(0,-.10,-2),Vector3(10,.20,20),material(Color("677a82")))
     cube(Vector3(0,2,-9),Vector3(10,4,.20),material(Color("b5b8b0")))
     cube(Vector3(-4.5,2,-2),Vector3(.20,4,14),material(Color("8b9897")))
@@ -36,6 +37,8 @@ func _ready() -> void:
     var layer=CanvasLayer.new();layer.layer=5;add_child(layer)
     var rect=TextureRect.new();rect.set_anchors_preset(Control.PRESET_FULL_RECT);rect.texture=vp.get_texture();rect.stretch_mode=TextureRect.STRETCH_SCALE;rect.mouse_filter=Control.MOUSE_FILTER_IGNORE;layer.add_child(rect)
     var hud=CanvasLayer.new();hud.layer=10;add_child(hud)
+    var header_bg=ColorRect.new();header_bg.position=Vector2.ZERO;header_bg.size=Vector2(1280,100);header_bg.color=Color(.025,.045,.055,.84);header_bg.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.add_child(header_bg)
+    var footer_bg=ColorRect.new();footer_bg.position=Vector2(0,632);footer_bg.size=Vector2(1280,88);footer_bg.color=Color(.025,.045,.055,.90);footer_bg.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.add_child(footer_bg)
     var title=Label.new();title.position=Vector2(28,20);title.text="AK / RED DOT — FIRST PERSON";title.add_theme_font_size_override("font_size",24);hud.add_child(title)
     state_label=Label.new();state_label.position=Vector2(28,57);state_label.add_theme_font_size_override("font_size",18);hud.add_child(state_label)
     var footer=Label.new();footer.position=Vector2(28,646);footer.text="RMB: ADS   |   Mouse: look   |   Tab: cursor   |   F1: eye-box test\nStage 01 isolated lab — no firing, reload or production player integration";footer.add_theme_font_size_override("font_size",17);hud.add_child(footer)

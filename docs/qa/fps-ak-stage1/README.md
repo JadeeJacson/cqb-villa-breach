@@ -26,3 +26,36 @@
 独立第一人称手臂/袖子、Blender脚本烘焙fps_ads、AK红点镜附件、镜片shader、举放枪lab已实现。Blender安装包校验通过；不是人工精修动画。首轮Godot连续渲染240帧，但有19条不可达IK记录、红点未可靠显示、背景过曝和文字对比不足，**本checkpoint明确失败，不能用截图当作阶段一通过**。声音设备初始化也失败并回退Dummy，保留完整日志；后续图形验收应显式使用Dummy音频。未制作换弹/射击/生产玩家接入。
 
 原始失败细节：checkpoint-first.json、render-first-failed.log。实际采集PNG留在工作区，修复后将归档可核验的最终帧/GIF。
+
+
+## Checkpoint 2 — 独立阶段一检查通过，整体仍为Draft
+
+- 完整说明：[FPS-AK-STAGE1](../../FPS-AK-STAGE1.md)。PR #11已保存门槛、首轮失败实现与修复版本，不合并main；别墅未修改。
+- `cold-summary.json` / `cold-behavior.json`：官方Godot4.7.2，冷导入0error/0warning；**80977 assertions / 0 failed**。大多数计数为逐采样的骨位置/缩放检查，不是八万种独立功能，也不能替代生产回归。
+- Blender往返关节最大误差 0.294724mm（在运行时IK修正之前检查），接触最大 0.217902mm，骨链漂移 0.000119mm；光轴投影在CPU测试的FOV/宽高比/眼位/旋转组合中≤1px。
+- `render-delivery.log` / `capture.json`：实际Godot连续240帧/8秒，solver failures0；软件渲染不代表目标GPU帧率。
+- `rendered-delivery.json`：全240帧检查尺寸/接触，另对143个明确对齐/明确超出孔径的帧检查**实际shader红色像素**与≤1px重心误差，0失败。边缘过渡不计光学像素通过；FOV/宽高比测试主要是CPU轴投影，不伪称全部组合都已实际渲染。
+- `rendered-first-negative.json`：以真实首轮失败录屏作为回归反例，明确拒绝（298条问题），不是崩溃当成功负例。
+- `visual-review.json`：逐张查看7个代表状态/恢复帧，其中4个原PNG以标准SVG无损嵌入归档；不是声称逐帧人工评审全部240帧。手指与安装架仍需精修，故保持Draft。
+- GIF来自同一240帧，原生1280×720、20fps、160帧/8秒，不插帧。普通GIF调色板曾抹掉细红点；最终只从实际红点像素采样保留调色板颜色，没有画点或改源帧。`gif-encoding.json`记录SHA/时长/颜色核对，`make_fps_gif.py`可复现。GIF/MP4通过Notion进度页与会话附件交付，不伪称二进制已推入Git。
+
+### 真实失败与修复（保留）
+
+1. 首轮Blender按旧评估父骨设置世界矩阵，导出后骨位移错误，IK出现19条不可达；修为由目标父矩阵直接解局部matrix_basis，并在Blender中复核重建误差，不靠拉长骨链补救。首轮已在PR checkpoint1保留。
+2. 构图把常态枪前移过量时，源IK左手5个姿态不可达；仅将常态枪退回合法范围，未改骨长/门槛。之后源求解0失败。
+3. 默认30Hz导入造成关键帧往返最大约1.192mm，超过1mm检查；`bake-30fps-failed.*`保留，改60Hz导入后约0.295mm，未放宽标准。
+4. 首轮红点世界向量shader未通过可见像素检查，改为可核验的瞄具局部平行光线/镜片求交，并保留失败shader诊断。红点有最小像素尺寸的可读性近似，不假称精确光学。
+5. 冷导入复制自动提取PNG的.import导致缺失纹理错误；`cold-texture-first-failed.log`保留，改只复制glTF源导入配置、内嵌纹理模式3，重新全新目录冷导入0error/0warning。
+6. 首轮音频设备初始化失败后回退；后续显式Dummy音频，VSync不支持warning保留；镜像工具包重建后补齐图形运行依赖。不当作声音/目标硬件验收。
+
+### 复现图形证据
+
+```sh
+CQB_FPS_CAPTURE_DIR=/tmp/fps-frames godot --audio-driver Dummy --path . res://scenes/labs/fps_ak_reddot_lab.tscn
+python tools/fps/audit_fps_recording.py /tmp/fps-frames /tmp/fps-pixel-report.json
+python tools/fps/make_fps_gif.py /tmp/fps-frames /tmp/ak-stage1.gif
+```
+
+Linux无桌面时可用`xvfb-run -a`；需实际图形驱动，headless不代替图形验收。使用全新帧目录以免混入旧帧。
+
+第一人称换弹/空仓机件、射击后坐/弹药权威、正式玩家/走跑蹲/侧倾/碰墙、真实弹道归零、Windows/目标GPU/全游戏回归尚未验收，下一checkpoint另立门槛。

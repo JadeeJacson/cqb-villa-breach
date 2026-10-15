@@ -4,8 +4,8 @@ const IK = preload("res://scripts/characters/ak_integration/ak_contact_ik.gd")
 class PoseSource extends Adapter:
     func _weapon_pose() -> Transform3D:
         var w := smoothstep(0.0,1.0,aim_weight)
-        var hip := Transform3D(Basis(Vector3.UP,-0.045)*Basis(Vector3.RIGHT,-0.10),Vector3(0.18,1.35,-0.25))
-        var ads := Transform3D(Basis.IDENTITY,Vector3(0,1.440,-0.25))
+        var hip := Transform3D(Basis(Vector3.UP,-0.045)*Basis(Vector3.RIGHT,-0.10),Vector3(0.18,1.35,-0.28))
+        var ads := Transform3D(Basis.IDENTITY,Vector3(0,1.440,-0.35))
         return Transform3D(hip.basis.slerp(ads.basis,w),hip.origin.lerp(ads.origin,w))
 func _initialize() -> void:
     call_deferred("run")
