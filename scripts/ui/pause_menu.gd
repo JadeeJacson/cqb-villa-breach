@@ -29,6 +29,7 @@ var _hint: Label
 var _fs_btn: Button
 var _crouch_btn: Button
 var _lean_btn: Button
+var _blood_btn: Button
 
 
 func _ready() -> void:
@@ -93,8 +94,12 @@ func _ready() -> void:
     root.add_child(fov_s)
     fov_s.value_changed.connect(func(v: float) -> void: GameState.fov = v)
 
-    _fs_btn = _mk_btn(root, "", Vector2(640, 545), func() -> void: fullscreen_requested.emit())
+    _fs_btn = _mk_btn(root, "", Vector2(480, 545), func() -> void: fullscreen_requested.emit())
     refresh_fullscreen_label()
+    _blood_btn = _mk_btn(root, "", Vector2(800, 545), func() -> void:
+        GameState.cycle_blood()
+        refresh_toggle_labels()
+    )
 
     # 蹲 / 侧倾 的触发方式
     _crouch_btn = _mk_btn(root, "", Vector2(430, 615), func() -> void:
@@ -133,6 +138,8 @@ func refresh_fullscreen_label() -> void:
 
 
 func refresh_toggle_labels() -> void:
+    if _blood_btn != null:
+        _blood_btn.text = "血迹：" + GameState.BLOOD_NAMES[clampi(GameState.blood_level, 0, 2)]
     if _crouch_btn != null:
         _crouch_btn.text = "蹲下：切换" if GameState.crouch_toggle else "蹲下：长按"
     if _lean_btn != null:

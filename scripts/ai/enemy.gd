@@ -265,6 +265,9 @@ var _last_seen_pos := Vector3.ZERO
 var _last_seen_valid := false
 var _suspicious_pos := Vector3.ZERO
 var _suspect_look_timer := 0.0
+var _blood_anchor: Node3D = null
+var _blood_local := Vector3.ZERO
+
 var _witness_deaths := 0
 var _blind_timer := 0.0
 var _player_fired_timer := 0.0
@@ -2307,9 +2310,18 @@ func _apply_flinch(delta: float) -> void:
 ## 打中四肢：伤害低，但人会站不住／不想打了 —— 这是"逮捕"而非"屠杀"的入口
 const LIMB_BREAK_CHANCE := 0.24
 
-func take_damage(amount: float, is_head: bool, from_pos: Vector3, attacker: Node3D = null, part: String = "") -> void:
+func take_damage(amount: float, is_head: bool, from_pos: Vector3, attacker: Node3D = null, part: String = "", impact: Dictionary = {}) -> void:
     if state == State.DEAD or amount <= 0.0 or not is_finite(amount):
         return
+    # 仅有真实枪弹命中上下文才喷血；近战/爆炸保留原五参数行为。
+    if impact.get("position") is Vector3 and impact.get("direction") is Vector3:
+        var hit_pos: Vector3 = impact.position
+        var hit_dir: Vector3 = impact.direction
+        if hit_pos.is_finite() and hit_dir.is_finite() and hit_dir.length_squared() > 0.000001:
+            var candidate := impact.get("anchor") as Node3D
+            _blood_anchor = candidate if is_instance_valid(candidate) and is_ancestor_of(candidate) else _rig.joint("Head" if is_head else "Chest")
+            _blood_local = _blood_anchor.to_local(hit_pos)
+            Effects.blood(hit_pos, hit_dir, get_instance_id(), int(impact.get("shot_id", -1)))
     # 按命中瞬间的保护态与攻击方记账；null 是机关/未知，不猜成玩家。
     last_hit_surrendered = out_of_fight()
     last_hit_by_player = is_instance_valid(attacker) and attacker is Player
@@ -2405,23 +2417,23 @@ func _die(is_head: bool) -> void:
     # 原来这里是 -0.72（往下压），一层楼板才 0.2 厚 —— 一楼的尸体会从地下室天花板里露出来。
     tw.tween_property(_visual, "position:y", 0.12, 0.35)
 
-    # 血渍
-    var root := Effects.root()
-    var blood := MeshInstance3D.new()
-    var c := CylinderMesh.new()
-    c.top_radius = 0.0
-    c.bottom_radius = randf_range(0.45, 0.7)
-    c.height = 0.02
-    blood.mesh = c
-    blood.material_override = Effects.mat(Color(0.25, 0.02, 0.02))
-    root.add_child(blood)
-    blood.global_position = Vector3(global_position.x, global_position.y + 0.011, global_position.z)
+    # 等倒地过渡完成后读取骨骼挂点，不用站立脚底原点，也不依赖未来布娃娃。
+    tw.chain().tween_callback(_finish_blood_pool)
 
     if is_head:
         AudioManager.play_2d("kill_confirm", -6.0)
     else:
         AudioManager.play_2d("kill_confirm", -10.0, 0.8)
     EventBus.enemy_died.emit(self)
+
+
+func _finish_blood_pool() -> void:
+    if state != State.DEAD or _rig == null:
+        return
+    var origin := _rig.point_of("Chest")
+    if is_instance_valid(_blood_anchor):
+        origin = _blood_anchor.to_global(_blood_local)
+    Effects.death_blood(origin)
 
 
 # ============================================================

@@ -1,0 +1,30 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "selected source snapshot",
+  "suites": [
+    {
+      "suite": "import",
+      "passed": true,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "timeout": false,
+      "seconds": 3.53,
+      "log": "import.log",
+      "sha256": "f15ffd4c558b01611d562c8c257508942bdc2dc542124f423ae2a592a46edfa6"
+    },
+    {
+      "suite": "verify",
+      "passed": true,
+      "checks": 802,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 58.56,
+      "log": "verify.log",
+      "sha256": "f5204856dccd8c45eaab4a80b165a809d028d4fa80c07e12f888e49a2209edb8"
+    }
+  ]
+}

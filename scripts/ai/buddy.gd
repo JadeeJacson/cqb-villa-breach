@@ -1043,13 +1043,14 @@ func _fire_one_shot() -> void:
     if not hit.is_empty():
         end_pos = hit.position
         var c: Object = hit.collider
+        var context := {"position": hit.position, "direction": dir, "shot_id": Effects.next_blood_shot()}
         if c == _target:
-            _target.take_damage(randf_range(11.0, 15.0), false, muzzle, self)
+            _target.take_damage(randf_range(11.0, 15.0), false, muzzle, self, "torso", context)
         elif c is Enemy:
             # 子弹是真的：挡在目标前面的另一个持枪嫌犯照样中弹；举手/戴铐的人不算（不替玩家犯处决）
             var other := c as Enemy
             if other.can_be_engaged():
-                other.take_damage(randf_range(11.0, 15.0), false, muzzle, self)
+                other.take_damage(randf_range(11.0, 15.0), false, muzzle, self, "torso", context)
         else:
             Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
     AudioManager.play_3d("buddy_shot", muzzle, -7.0, randf_range(0.97, 1.03), 60.0)
