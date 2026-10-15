@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "source_glb_sha256": "4f672f1bd9fec4b538e39ef2488ee2a6b8ab0e59e95a872575b0cdd313a2cee4",
+  "expected_bones": 164,
+  "clips": [
+    "aim_idle",
+    "crouch_ready",
+    "crouch_walk",
+    "cuffed_idle",
+    "finger_articulation",
+    "kneel_hands_up",
+    "look_scan",
+    "ready_idle",
+    "walk_ready"
+  ],
+  "modules": [
+    {
+      "path": "parts/00_Skin_HeadNeck.gltf",
+      "node": "Skin_HeadNeck",
+      "source_mesh": "Skin_HeadNeck",
+      "primary": true,
+      "bytes": 847096,
+      "sha256": "54efe189baf70268b0c6f6603a71d88a7cf892f11944ab7c704f9b9e446be81e"
+    },
+    {
+      "path": "parts/01_Articulated_Gloves.gltf",
+      "node": "Articulated_Gloves",
+      "source_mesh": "Articulated_Gloves",
+      "primary": false,
+      "bytes": 359566,
+      "sha256": "38a31601131f977e7ec36a9ea4173f2a4aa860fa2ce93a7293ca9cc89d9d5a79"
+    },
+    {
+      "path": "parts/02_Combat_Shirt.gltf",
+      "node": "Combat_Shirt",
+      "source_mesh": "Combat_Shirt",
+      "primary": false,
+      "bytes": 463800,
+      "sha256": "1e25829e19007d15c3f02e56e5193c1d5cbc0ced7ed1c8c12dad6c08b0089e40"
+    },
+    {
+      "path": "parts/03_Combat_Trousers.gltf",
+      "node": "Combat_Trousers",
+      "source_mesh": "Combat_Trousers",
+      "primary": false,
+      "bytes": 363943,
+      "sha256": "5084507af5a6b072d62615d5a6fb74f17d9ac3bd88cb22c96210949278b7271e"
+    },
+    {
+      "path": "parts/04_Cuffs.gltf",
+      "node": "Cuffs",
+      "source_mesh": "Cuffs",
+      "primary": false,
+      "bytes": 126434,
+      "sha256": "6dc40a9ec4bdfa766a554db0c2b41e827debc2b6a9c541a45a33eb2cd0c7220a"
+    },
+    {
+      "path": "parts/05_Equipment_BoneBound__Carrier_Charcoal.gltf",
+      "node": "Equipment_BoneBound__Carrier_Charcoal",
+      "source_mesh": "Equipment_BoneBound",
+      "primary": false,
+      "bytes": 395143,
+      "sha256": "b502b8f6761db6705d322c32f21d6c19b6bf339110aee627fe62424dce6976c9"
+    },
+    {
+      "path": "parts/06_Equipment_BoneBound__Uniform_Slate.gltf",
+      "node": "Equipment_BoneBound__Uniform_Slate",
+      "source_mesh": "Equipment_BoneBound",
+      "primary": false,
+      "bytes": 262527,
+      "sha256": "51e24e8150c445064e563094069e1ab3efd1015bbf15ce8c1657649a74386164"
+    },
+    {
+      "path": "parts/07_Equipment_BoneBound__Matte_Polymer.gltf",
+      "node": "Equipment_BoneBound__Matte_Polymer",
+      "source_mesh": "Equipment_BoneBound",
+      "primary": false,
+      "bytes": 757137,
+      "sha256": "7ed87a804f3f8098f21567f6e2fc124aff8e87a54966330eb6dc6959d982640c"
+    },
+    {
+      "path": "parts/08_Equipment_BoneBound.gltf",
+      "node": "Equipment_BoneBound",
+      "source_mesh": "Equipment_BoneBound",
+      "primary": false,
+      "bytes": 517257,
+      "sha256": "34d7fc3a6a4d3b0e42e29c8783f08b2d7cc2ae6d4d06eee7075d6cd0a5b63147"
+    },
+    {
+      "path": "parts/09_Equipment_BoneBound__Pants_Charcoal.gltf",
+      "node": "Equipment_BoneBound__Pants_Charcoal",
+      "source_mesh": "Equipment_BoneBound",
+      "primary": false,
+      "bytes": 283431,
+      "sha256": "b1f8107688378e939abe2b4784dd7dca63a28adc363e69c41f2cba23997e738c"
+    },
+    {
+      "path": "parts/10_TrainingRifle.gltf",
+      "node": "TrainingRifle",
+      "source_mesh": "TrainingRifle",
+      "primary": false,
+      "bytes": 266559,
+      "sha256": "57614de82badbdb7b08606e2e0c907f7e139310fed9c30c9c095834a12ce2cbc"
+    }
+  ],
+  "motion_track_pruning": {
+    "before": 4428,
+    "after": 585,
+    "active_node_properties": 65
+  }
+}
