@@ -17,12 +17,12 @@ report.update({'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'
 if not baseline:
  # Adversarial edits happen after frame evaluation, then evaluated geometry is
  # measured. Never perturb only a target or a report constant.
- from mathutils import Vector
+ from mathutils import Matrix
  def penetration(a,f):
-  p=a.pose.bones['root'];p.location += Vector((0,0,-.010));a.update_tag();bpy.context.view_layer.update()
+  p=a.pose.bones['root'];p.matrix = Matrix.Translation((0,0,-.010)) @ p.matrix;a.update_tag();bpy.context.view_layer.update()
  def slide(a,f):
   if f>=48:
-   p=a.pose.bones['root'];p.location += Vector((.010,0,0));a.update_tag();bpy.context.view_layer.update()
+   p=a.pose.bones['root'];p.matrix = Matrix.Translation((.010,0,0)) @ p.matrix;a.update_tag();bpy.context.view_layer.update()
  negatives={}
  for name,fn in [('penetrating_root',penetration),('sliding_root',slide)]:
   negatives[name]=sample(arm,[0,24,48,72,96],fn)

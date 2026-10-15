@@ -1,0 +1,8 @@
+{
+  "reference": "b4889297e2d3ecf9ac008feb6901c4999ddc9f1f delivered authoring probes",
+  "joint_names_order_equal": true,
+  "deform_parent_hierarchy_equal": true,
+  "maximum_inverse_bind_component_error": 0.0,
+  "joint_rest_TRS_equal": true,
+  "reference_sha256": "25c85624e7cae595c237fcc34cddae88ce8c8d09f1ca9201e3ad6295801625cc"
+}
