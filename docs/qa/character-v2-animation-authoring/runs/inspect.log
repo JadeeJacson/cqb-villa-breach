@@ -1,0 +1,10 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+BONES [('pelvis', 'root'), ('pelvis.L', 'pelvis'), ('foot.L', 'lowerleg02.L'), ('toe1-1.L', 'foot.L'), ('toe1-2.L', 'toe1-1.L'), ('toe2-1.L', 'foot.L'), ('toe2-2.L', 'toe2-1.L'), ('toe2-3.L', 'toe2-2.L'), ('toe3-1.L', 'foot.L'), ('toe3-2.L', 'toe3-1.L'), ('toe3-3.L', 'toe3-2.L'), ('toe4-1.L', 'foot.L'), ('toe4-2.L', 'toe4-1.L'), ('toe4-3.L', 'toe4-2.L'), ('toe5-1.L', 'foot.L'), ('toe5-2.L', 'toe5-1.L'), ('toe5-3.L', 'toe5-2.L'), ('pelvis.R', 'pelvis'), ('foot.R', 'lowerleg02.R'), ('toe1-1.R', 'foot.R'), ('toe1-2.R', 'toe1-1.R'), ('toe2-1.R', 'foot.R'), ('toe2-2.R', 'toe2-1.R'), ('toe2-3.R', 'toe2-2.R'), ('toe3-1.R', 'foot.R'), ('toe3-2.R', 'toe3-1.R'), ('toe3-3.R', 'toe3-2.R'), ('toe4-1.R', 'foot.R'), ('toe4-2.R', 'toe4-1.R'), ('toe4-3.R', 'toe4-2.R'), ('toe5-1.R', 'foot.R'), ('toe5-2.R', 'toe5-1.R'), ('toe5-3.R', 'toe5-2.R'), ('spine05', 'pelvis'), ('spine04', 'spine05'), ('spine03', 'spine04'), ('spine02', 'spine03'), ('spine01', 'spine02'), ('clavicle.L', 'spine01'), ('clavicle.R', 'spine01'), ('neck01', 'spine01'), ('neck02', 'neck01'), ('neck03', 'neck02')]
+OBJECTS [('Anatomy_FootReference', 2286), ('AnatomyReference', 13380), ('Articulated_Gloves', 3209), ('Combat_Shirt', 2466), ('Combat_Trousers', 1343), ('CQB_CharacterRig', 'ARMATURE'), ('Cuffs', 936), ('Equipment_BoneBound', 14374), ('Skin_HeadNeck', 4333), ('TrainingRifle', 2112)]
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/data/cqb-rig-stage/art_sources/characters/v2/source/buddy_v2.generated.blend"
+
+Blender quit

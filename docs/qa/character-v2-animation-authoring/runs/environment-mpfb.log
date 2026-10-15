@@ -1,0 +1,17 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/vercel-sandbox/.config/blender/4.5/mpfb/config/log_levels.json
+[WARN ] services.locationservice ...............: User home directory does not exist /home/vercel-sandbox/.config/blender/4.5/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/vercel-sandbox/.config/blender/4.5/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/vercel-sandbox/.config/blender/4.5/extensions/.user/user_default/mpfb/data
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/vercel-sandbox/.config/blender/4.5/extensions/.user/user_default/mpfb/config
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/vercel-sandbox/.config/blender/4.5/extensions/.user/user_default/mpfb/cache
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/vercel-sandbox/.config/blender/4.5/extensions/.user/user_default/mpfb/logs
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+Info: Preferences saved
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Writing userprefs: "/home/vercel-sandbox/.config/blender/4.5/config/userpref.blend" ok
+
+Blender quit
