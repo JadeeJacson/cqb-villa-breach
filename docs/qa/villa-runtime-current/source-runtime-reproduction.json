@@ -1,0 +1,458 @@
+{
+  "scope": "isolated generated runtime payload comparison; original runtime files never overwritten",
+  "assets": [
+    {
+      "file": "assets/environment/villa_living/armchair.gltf",
+      "byte_identical": false,
+      "sha256": "1fa0ab6b54a32b8bc87eeff69b8c5d7b79d6d65f7d52e1e66d83b07614fcf977"
+    },
+    {
+      "file": "assets/environment/villa_living/bookcase.gltf",
+      "byte_identical": false,
+      "sha256": "9db87276c84a7571d8249fca280fe8a2c541fdf0a7d12a18b098329519e2d6dc"
+    },
+    {
+      "file": "assets/environment/villa_living/coffee_props.gltf",
+      "byte_identical": false,
+      "sha256": "cf51c7362410bfeff895bccb4de616b9938f1d5b4bcb14d5e32f3b4648f9c092"
+    },
+    {
+      "file": "assets/environment/villa_living/coffee_table.gltf",
+      "byte_identical": false,
+      "sha256": "fa07f9933a003273e1731d0f12fc17f545a7af63df1f649b0d21a7e9a8185ba5"
+    },
+    {
+      "file": "assets/environment/villa_living/curtain.gltf",
+      "byte_identical": false,
+      "sha256": "209f00c8ca429f04e805c46d9b7f602a4d1ef9375992e0723f85e5fe2e9cf2b5"
+    },
+    {
+      "file": "assets/environment/villa_living/dining_chair.gltf",
+      "byte_identical": false,
+      "sha256": "8cdc0457cd747361c90b21ea5b0023257c03774e6fd09b43b679c996c5149a82"
+    },
+    {
+      "file": "assets/environment/villa_living/dining_props.gltf",
+      "byte_identical": false,
+      "sha256": "570a2ab11ef9ee94aef6f2e0c89f156cd65d790db2286c208b5c65f753ac6f19"
+    },
+    {
+      "file": "assets/environment/villa_living/dining_table.gltf",
+      "byte_identical": false,
+      "sha256": "ed054c1a48ada9d1abc45cedfb301a8a42bf932cccc03ff8c59605b83bd3aee8"
+    },
+    {
+      "file": "assets/environment/villa_living/door_leaf.gltf",
+      "byte_identical": false,
+      "sha256": "5dd2d41b51627fac2a77aad1b583b612cc82cc2e3fd91a469593e4f6364e24f4"
+    },
+    {
+      "file": "assets/environment/villa_living/entry_panel.gltf",
+      "byte_identical": false,
+      "sha256": "2550601f293814e84a66aaef7b717375045e5003c23702d9254978363bf07647"
+    },
+    {
+      "file": "assets/environment/villa_living/floor_lamp.gltf",
+      "byte_identical": false,
+      "sha256": "63bc512f80fcaae4c71669d2834823b64d16135385867d34e2710d5366c4f8d7"
+    },
+    {
+      "file": "assets/environment/villa_living/garden.gltf",
+      "byte_identical": false,
+      "sha256": "de503db29053c1dedfeac1092f5af5a349680069bf97b5c563ee831f01cdbec6"
+    },
+    {
+      "file": "assets/environment/villa_living/garden_tree.gltf",
+      "byte_identical": false,
+      "sha256": "9b38ffeab96f64427fcb73e3ed1f3769774305c455514aa177c06e93c56d1d1b"
+    },
+    {
+      "file": "assets/environment/villa_living/joinery.gltf",
+      "byte_identical": false,
+      "sha256": "3fdcc0a267d63eb9994d1f276ed970f8c35a9f009f51e66f157874f41d6df92b"
+    },
+    {
+      "file": "assets/environment/villa_living/material_linen.gltf",
+      "byte_identical": false,
+      "sha256": "0abcc540d36432fca9a5b952942c1dd776adcd3ae9e27623c3713f15b729c2fa"
+    },
+    {
+      "file": "assets/environment/villa_living/material_oak.gltf",
+      "byte_identical": false,
+      "sha256": "1aa8b3a5c01ba49466cb003c1066ba8fa8c1a0e0c3fad187acbd88e752ee5852"
+    },
+    {
+      "file": "assets/environment/villa_living/material_plaster.gltf",
+      "byte_identical": false,
+      "sha256": "fbb56a58b479f924498939295c65643948a06eca3c8ad3fdd75805adc174b4c5"
+    },
+    {
+      "file": "assets/environment/villa_living/material_stone.gltf",
+      "byte_identical": false,
+      "sha256": "d2998172518a77ed197d668a41dfdf91e486d88b4d9c90e42e444c0f36e58271"
+    },
+    {
+      "file": "assets/environment/villa_living/material_walnut.gltf",
+      "byte_identical": false,
+      "sha256": "a11f20d743582ff86ad77466c52375fbc890884b67398b39d2a6a4fd4a764af8"
+    },
+    {
+      "file": "assets/environment/villa_living/media_console.gltf",
+      "byte_identical": false,
+      "sha256": "d8991df14f5674e7dbf31baa0c8e6337b9f27ea0aa8de90739997d9c89452c55"
+    },
+    {
+      "file": "assets/environment/villa_living/pendant_linear.gltf",
+      "byte_identical": false,
+      "sha256": "5ffb6a296d452ea4d6d3949ed8202f991065965793ff424dd21b6d957eb0b967"
+    },
+    {
+      "file": "assets/environment/villa_living/pendant_round.gltf",
+      "byte_identical": false,
+      "sha256": "810195da86d5ec815820c4b501d16c51b7f1b32a9ae986ede721a5d1494d3059"
+    },
+    {
+      "file": "assets/environment/villa_living/plant_large.gltf",
+      "byte_identical": false,
+      "sha256": "a228f1fac64d5159a09b0f74a32d1e7f72388917fcb7fa0d0ca8462b87e31259"
+    },
+    {
+      "file": "assets/environment/villa_living/relief_art.gltf",
+      "byte_identical": false,
+      "sha256": "e28d5f38197d60e807220e16e82b214f96329008df58231a2bc1226cea4feebb"
+    },
+    {
+      "file": "assets/environment/villa_living/rug.gltf",
+      "byte_identical": false,
+      "sha256": "17f9219f561ff9aacbc75e33b4080b1b412bdc8da1b8dff28b9a7a801843bb61"
+    },
+    {
+      "file": "assets/environment/villa_living/shell.gltf",
+      "byte_identical": false,
+      "sha256": "96ebb52761eeacb9f44981f7094654eabd52d5d41b4bd1241989b7d86379c8d3"
+    },
+    {
+      "file": "assets/environment/villa_living/side_table.gltf",
+      "byte_identical": false,
+      "sha256": "e6d9654ae4880a3b7a20fa7d0deb1aa0aa6ed78fa211ccb6f7aab6b3a7476fc2"
+    },
+    {
+      "file": "assets/environment/villa_living/sideboard.gltf",
+      "byte_identical": false,
+      "sha256": "f3121e3baf8ee7461fecd81e96ab75b4eaeb1551397a96d0d2d8ceffc0e057f8"
+    },
+    {
+      "file": "assets/environment/villa_living/sofa.gltf",
+      "byte_identical": false,
+      "sha256": "6a6adca12e47ad9be7f9083b748f0b6f93f268a42a20a885c42c5e655b8e2270"
+    },
+    {
+      "file": "assets/environment/villa_living/staircase.gltf",
+      "byte_identical": false,
+      "sha256": "fc5599e12daf9725547b430e2f0540b9a50c679840ba4d2cb6805825519c972f"
+    },
+    {
+      "file": "assets/environment/villa_living/surfaces.gltf",
+      "byte_identical": false,
+      "sha256": "97e6784bccc1f2edc2d616bde13fca777ebd49940eb00ffcc8f48c2dc275b807"
+    },
+    {
+      "file": "assets/environment/villa_service/garage_shelf.gltf",
+      "byte_identical": false,
+      "sha256": "62d396891655694f3fb96ab662439a824a3c4e4b97ee9b37d4cf7c6442d12d60"
+    },
+    {
+      "file": "assets/environment/villa_service/garage_workbench.gltf",
+      "byte_identical": false,
+      "sha256": "58cb9e0b898cbab81e5457be4aa2475b3a938c76de4f850552258135199dbd00"
+    },
+    {
+      "file": "assets/environment/villa_service/kitchen_cabinets.gltf",
+      "byte_identical": false,
+      "sha256": "680f5d869baf119b2fae59d0a2065090f7d11a8d7da8b9a66a4a44c1f5ce5b4d"
+    },
+    {
+      "file": "assets/environment/villa_service/kitchen_fridge.gltf",
+      "byte_identical": false,
+      "sha256": "2806264ef8a4c0f3c066a4adb3d9fbdffcfc6870462be0ffe250c8f71717a0c8"
+    },
+    {
+      "file": "assets/environment/villa_service/kitchen_island.gltf",
+      "byte_identical": false,
+      "sha256": "69158db1f7a9c4f034ade75f37e7fdd3310b75a0215911ee06107842be1c6580"
+    },
+    {
+      "file": "assets/environment/villa_service/service_floors.gltf",
+      "byte_identical": false,
+      "sha256": "e5e719ec64257a57a768461f109d77a2ea5dfa3530c974b838de5d7a1b4a46d7"
+    },
+    {
+      "file": "assets/environment/villa_service/service_joinery.gltf",
+      "byte_identical": false,
+      "sha256": "5352bebf0f778f3049d47c27199b6427bf291ce651ae741088759b6728c6226c"
+    },
+    {
+      "file": "assets/environment/villa_service/service_luminaires.gltf",
+      "byte_identical": false,
+      "sha256": "189dcc6e4129a5081bf28b819597966f44c0c29f8a932ad09f78d5416497a5a1"
+    },
+    {
+      "file": "assets/environment/villa_service/service_shell.gltf",
+      "byte_identical": false,
+      "sha256": "3947e3c4462f7f2b0aaa418510c588256929c7614907eb97d7b323883b21e1eb"
+    },
+    {
+      "file": "assets/environment/villa_service/utility_equipment.gltf",
+      "byte_identical": false,
+      "sha256": "4bbe3193f224b95002ca52f2b153a220c813b1abb202c859692988e98f7bf63d"
+    }
+  ],
+  "semantic_comparison": [
+    {
+      "file": "assets/environment/villa_living/armchair.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/bookcase.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/coffee_props.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/coffee_table.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/curtain.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/dining_chair.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/dining_props.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/dining_table.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/door_leaf.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/entry_panel.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/floor_lamp.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_living/garden.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/garden_tree.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_living/joinery.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/material_linen.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_living/material_oak.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_living/material_plaster.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_living/material_stone.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_living/material_walnut.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_living/media_console.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/pendant_linear.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/pendant_round.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_living/plant_large.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_living/relief_art.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/rug.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/shell.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_living/side_table.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_living/sideboard.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/sofa.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/staircase.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_living/surfaces.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_service/garage_shelf.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_service/garage_workbench.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_service/kitchen_cabinets.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_service/kitchen_fridge.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_service/kitchen_island.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_service/service_floors.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_service/service_joinery.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_service/service_luminaires.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    },
+    {
+      "file": "assets/environment/villa_service/service_shell.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": true
+    },
+    {
+      "file": "assets/environment/villa_service/utility_equipment.gltf",
+      "published_generator": "Khronos glTF Blender I/O v4.5.49",
+      "rebuilt_generator": "Khronos glTF Blender I/O v4.5.48",
+      "parsed_payload_equal_excluding_generator": false
+    }
+  ]
+}

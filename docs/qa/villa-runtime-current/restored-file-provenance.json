@@ -1,0 +1,1763 @@
+{
+  "commit": "d136cf86e395262d3c92752aa0bbb81e45719b67",
+  "method": "MCP returned per-file download links, verified Git blob hashes; not git clone",
+  "verified_file_count": 432,
+  "files": {
+    "fonts/NotoSansSC-Bold.ttf": {
+      "sha": "1decf2bfb1e0e81741cd17314879cb4e657bd55a",
+      "size": 10530408
+    },
+    "fonts/NotoSansSC-Bold.ttf.import": {
+      "sha": "34cb5b8766c47f7cb393996d894a502f83710ef2",
+      "size": 776
+    },
+    "fonts/NotoSansSC-Regular.ttf": {
+      "sha": "927148691e6debcff3a90e8e8c41e2d595106559",
+      "size": 10540644
+    },
+    "fonts/NotoSansSC-Regular.ttf.import": {
+      "sha": "2e2a8319eb80ab20fd813d6aa21128517c45ea54",
+      "size": 784
+    },
+    "fonts/OFL.txt": {
+      "sha": "d5df51855b885ca9908081d8c00f70c59a55da50",
+      "size": 4643
+    },
+    ".gitignore": {
+      "sha": "3e5af1b163246af56eb407642138d77cc6e593b8",
+      "size": 447
+    },
+    "ACHIEVEMENTS.md": {
+      "sha": "664d7120f873e6ac8b55520313fa4c546ed97617",
+      "size": 25594
+    },
+    "PLAN_enemy_tactics.md": {
+      "sha": "af1efdda2990c1e589b803173dc60ae0717f8301",
+      "size": 30351
+    },
+    "PLAN_gun_asset_kit.md": {
+      "sha": "e55c2f471c290bb0986b32605adf2b51f4434b86",
+      "size": 22956
+    },
+    "PLAN_new_guns.md": {
+      "sha": "b5ad0697ca2b0b1cbcb9a899d0e60a9a2763d53c",
+      "size": 24094
+    },
+    "PLAN_new_map.md": {
+      "sha": "7fac1ff259b4f1d1c49bc70254c34dde4992416b",
+      "size": 31514
+    },
+    "PLAN_stealth.md": {
+      "sha": "e98497548a985cfd250b6aae08cad858463f2feb",
+      "size": 30575
+    },
+    "PROPS.md": {
+      "sha": "9b9056111456c343b4c20819a84f1102850916e0",
+      "size": 33327
+    },
+    "README.md": {
+      "sha": "7c3309e6d60cf334071d314e530925d7ced7903a",
+      "size": 8980
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "sha": "8fb9b544e9ad472eb29646c545afac0e573ad53b",
+      "size": 2488
+    },
+    "export_presets.cfg": {
+      "sha": "26ba159bf911d07a9b3fd51f42bac28bd49936ea",
+      "size": 1054
+    },
+    "icon.svg": {
+      "sha": "da5e95e1d0c4d0ee6fbcb6f06b1f2b1d1fded809",
+      "size": 657
+    },
+    "icon.svg.import": {
+      "sha": "f39ce811199dd68f42af9fa233316468e4fb98c2",
+      "size": 1013
+    },
+    "project.godot": {
+      "sha": "695e4677987b005b706bde51682940b18afe4208",
+      "size": 811
+    },
+    "start-character-v2-lab.bat": {
+      "sha": "c59046cacd407c579bdec676de7c72cd3f0f66ce",
+      "size": 144
+    },
+    "start-game.bat": {
+      "sha": "ff349218062003e0883ca9a80185f52d9a93e242",
+      "size": 351
+    },
+    "start-lab.bat": {
+      "sha": "daa13d8a0b225ba8626ff45e68ce22638a50c322",
+      "size": 530
+    },
+    "tests/character_v2_probe.gd": {
+      "sha": "0dd964b042344d8dd91198aaed29e3ea00903ffb",
+      "size": 13613
+    },
+    "tests/character_v2_probe.gd.uid": {
+      "sha": "f0aaf42e0fef66c4265f49375909bbc9af976b29",
+      "size": 20
+    },
+    "tests/character_v2_probe.tscn": {
+      "sha": "29bca052eae77f09279a1a343226e2c9371cf21b",
+      "size": 184
+    },
+    "tests/compile_ops.gd": {
+      "sha": "7e5de311177bea4a784e7e64329e2ff2a761435b",
+      "size": 1797
+    },
+    "tests/compile_ops.gd.uid": {
+      "sha": "d4f25dd66692611beed0bccebdc0877e8c52664a",
+      "size": 19
+    },
+    "tests/compile_probe.gd": {
+      "sha": "3170a89ac89ad2c7012434c8d42cd1e960618719",
+      "size": 3685
+    },
+    "tests/compile_probe.gd.uid": {
+      "sha": "7e152f18832125d928dbe93dd8554867fa751534",
+      "size": 20
+    },
+    "tests/probe_achievements.gd": {
+      "sha": "5f239b21e6a1ea86d92b53c3e6b0b41a4d7f3dec",
+      "size": 28502
+    },
+    "tests/probe_achievements.gd.uid": {
+      "sha": "862d4c15b740c2d1abec66abdcb4fac01aa0edc2",
+      "size": 19
+    },
+    "tests/probe_achievements.tscn": {
+      "sha": "0b819f9b7520d1451fac79812ec028e942f96e46",
+      "size": 222
+    },
+    "tests/probe_anchors.gd": {
+      "sha": "3fce3eb2086f6ef0306c90011ee155c530e29e03",
+      "size": 24494
+    },
+    "tests/probe_anchors.gd.uid": {
+      "sha": "b5f0dd17a1497d240384facfb3f5f1e8ec8b83f0",
+      "size": 19
+    },
+    "tests/probe_anchors.tscn": {
+      "sha": "2896a0e3c867a9426c6dcc635d6d07130f40be86",
+      "size": 174
+    },
+    "tests/probe_api_check.gd": {
+      "sha": "90250f4762d4f787479904950949d02dfc4def50",
+      "size": 2470
+    },
+    "tests/probe_api_check2.gd": {
+      "sha": "006e3bf90ebf62936d1f09c6a3275938e73207d6",
+      "size": 1052
+    },
+    "tests/probe_asset_api.gd": {
+      "sha": "7471786508c7a58811ad8e0a48cf8c0acc180c0a",
+      "size": 5734
+    },
+    "tests/probe_asset_api.gd.uid": {
+      "sha": "eec95cdb58e1273d3a8d10f8d57e5e8948031235",
+      "size": 20
+    },
+    "tests/probe_buddy.gd": {
+      "sha": "63dd570fe3efc6499062a959324a40576453f8df",
+      "size": 38231
+    },
+    "tests/probe_buddy.gd.uid": {
+      "sha": "3fa35ebadeac5d444e406e7bf223f1126d05b277",
+      "size": 20
+    },
+    "tests/probe_buddy.tscn": {
+      "sha": "22d9a6f080e3f49fdd9e193e9f8823e9e5fb6e73",
+      "size": 215
+    },
+    "tests/probe_cover.gd": {
+      "sha": "168ede3720532e76db4dba387f1a3319d9f5ed45",
+      "size": 16078
+    },
+    "tests/probe_cover.gd.uid": {
+      "sha": "ae5df796a30edbbe48cd79ffa6704608e5e35d3a",
+      "size": 20
+    },
+    "tests/probe_cover.tscn": {
+      "sha": "e194b8ed09bbd0b3a1bb605cb39ba649bfbaf03d",
+      "size": 170
+    },
+    "tests/probe_crouch.gd": {
+      "sha": "09a5f4937ce407428e804e08cf16d9e47dd5c0db",
+      "size": 10064
+    },
+    "tests/probe_crouch.gd.uid": {
+      "sha": "cea1c490aa783d341a28af7cd3a52f0d80d10502",
+      "size": 19
+    },
+    "tests/probe_crouch.tscn": {
+      "sha": "04b6b5ac1939171b54c0c3a19c2dd6aca080e928",
+      "size": 172
+    },
+    "tests/probe_door_trap.gd": {
+      "sha": "146c782dd661cd98d9f229a68a5230d83e313bf4",
+      "size": 12800
+    },
+    "tests/probe_door_trap.gd.uid": {
+      "sha": "c53ed0fb1eaea94ad6374a32049a76e8d17f445a",
+      "size": 20
+    },
+    "tests/probe_door_trap.tscn": {
+      "sha": "d2e564ff66c512c12d8fa5a11996db49f72abf83",
+      "size": 177
+    },
+    "tests/probe_enemy_rig.gd": {
+      "sha": "e813bcd7fbaabbae3ad1af93cc81dab2fb900ee2",
+      "size": 6738
+    },
+    "tests/probe_enemy_rig.gd.uid": {
+      "sha": "fbe7a372cfb4522d509f8c24f1f6b777127f04cd",
+      "size": 19
+    },
+    "tests/probe_enemy_rig.tscn": {
+      "sha": "d746142fbad73ab9524f430bf54afe77ad22da21",
+      "size": 176
+    },
+    "tests/probe_floorplan.gd": {
+      "sha": "0ade06ed2fb3a97a6e2283bbe506bb90bbdc2860",
+      "size": 8384
+    },
+    "tests/probe_floorplan.tscn": {
+      "sha": "aaacb73c060ac0c8993af2addfed64bfd7f0c8f9",
+      "size": 179
+    },
+    "tests/probe_glb_plumb.gd": {
+      "sha": "da1e323c56747a6762e6063a47c0babd06c345d0",
+      "size": 8203
+    },
+    "tests/probe_glb_plumb.gd.uid": {
+      "sha": "b1d1839b306afb8fccc30822674deb723264af2f",
+      "size": 19
+    },
+    "tests/probe_glb_plumb.tscn": {
+      "sha": "e387c4bfd08743d1f48431d6a6ea6046f8f594b7",
+      "size": 177
+    },
+    "tests/probe_gunhold.gd": {
+      "sha": "84eb3eef9195bc43640c519d2d82afdf0204d137",
+      "size": 12052
+    },
+    "tests/probe_gunhold.gd.uid": {
+      "sha": "a1a1d16bc04090f362502fc8b1b3a1b320678ff0",
+      "size": 20
+    },
+    "tests/probe_guns.gd": {
+      "sha": "3067a69483e81d22b9690fb7adaa9c66c0c6b5d3",
+      "size": 11825
+    },
+    "tests/probe_guns.gd.uid": {
+      "sha": "cbcb7992ac21d17fa32b78148c74122b62cd6a29",
+      "size": 20
+    },
+    "tests/probe_guns.tscn": {
+      "sha": "6b0ff2e268f49ff3c19cf85eabe00febb969cbce",
+      "size": 168
+    },
+    "tests/probe_hears.gd": {
+      "sha": "49177051b5a7262f98a404292b71066725c80681",
+      "size": 9385
+    },
+    "tests/probe_hears.gd.uid": {
+      "sha": "70db76d79beaeb45af1302b5a4def62450883019",
+      "size": 20
+    },
+    "tests/probe_hears.tscn": {
+      "sha": "c4d8a8eaffb717e0c7370950f2e76a51626d35cc",
+      "size": 170
+    },
+    "tests/probe_intimidation.gd": {
+      "sha": "3631ffc195a1432767d1be558b705b3ee385a06c",
+      "size": 20378
+    },
+    "tests/probe_intimidation.tscn": {
+      "sha": "b9a32cbf31e36472f3ba08225145536a1203b55e",
+      "size": 229
+    },
+    "tests/probe_kitdump.gd": {
+      "sha": "227663e142406bb36e43e829137744197fe3989b",
+      "size": 3959
+    },
+    "tests/probe_kitdump.gd.uid": {
+      "sha": "4393847bb27b800ad200a4a4d0e815f27c8b1a80",
+      "size": 20
+    },
+    "tests/probe_kitdump.tscn": {
+      "sha": "858db348e3a359d9a81803714680f1d0a74ad6fb",
+      "size": 174
+    },
+    "tests/probe_map_audit.gd": {
+      "sha": "405b7fcf639f15ba5c99d1fef79e52f8a8e61a99",
+      "size": 46687
+    },
+    "tests/probe_map_audit.tscn": {
+      "sha": "0b09daba6b9aec380e6215ca6d9248d73c98af29",
+      "size": 172
+    },
+    "tests/probe_motel.gd": {
+      "sha": "fbef3dfa9c319185cd175be3f3ecf6f3463a52c5",
+      "size": 33538
+    },
+    "tests/probe_motel.gd.uid": {
+      "sha": "1d7e56e9360103843b8340c34fc4dc2203ba452b",
+      "size": 20
+    },
+    "tests/probe_motel.tscn": {
+      "sha": "25678155e58e07350b901ba73d8785ab6bf949e6",
+      "size": 170
+    },
+    "tests/probe_multimesh_xf.gd": {
+      "sha": "92a656a73a0bb4176aa7f02dd47ba1104c2498dd",
+      "size": 2648
+    },
+    "tests/probe_multimesh_xf.gd.uid": {
+      "sha": "9b9f2b9efd8d95332a8d6704e0dfe754cc00ef50",
+      "size": 20
+    },
+    "tests/probe_nav_diag.gd": {
+      "sha": "fa7808a86a48c98dcca3ecdc7df473ee8b9dfc48",
+      "size": 2416
+    },
+    "tests/probe_nav_diag.tscn": {
+      "sha": "7dfa228583dc1d23999c0e8f18e5a772c2581e15",
+      "size": 170
+    },
+    "tests/probe_part_empty.tscn": {
+      "sha": "f9def070745d7f9da429e744591aa91f5422d668",
+      "size": 59
+    },
+    "tests/probe_part_nested.tscn": {
+      "sha": "22f1b8b2341fa433fb4faefcea01e8bc333941cf",
+      "size": 383
+    },
+    "tests/probe_poses.gd": {
+      "sha": "8b32fcb49793f2e612496f8b01cb01f8568324df",
+      "size": 9896
+    },
+    "tests/probe_poses.gd.uid": {
+      "sha": "acf74d4b6077d6c38a011de8282657074a56d8d7",
+      "size": 20
+    },
+    "tests/probe_poses.tscn": {
+      "sha": "2646ff0396571bd77c51c17caed3cb0c2e3f7972",
+      "size": 170
+    },
+    "tests/probe_prop.gd": {
+      "sha": "29ea1014e03a3572948187d6dd66d0c9d4dcd8a2",
+      "size": 10628
+    },
+    "tests/probe_prop.gd.uid": {
+      "sha": "80ca687ddcbc6543c342533754be6413f6a3dec3",
+      "size": 20
+    },
+    "tests/probe_prop.tscn": {
+      "sha": "77d7d10171d5d640e290e421572b1862df0c1fcb",
+      "size": 167
+    },
+    "tests/probe_props_build.gd": {
+      "sha": "51e71e73be30af2e9f11ce044458e99df5b9a6d8",
+      "size": 3722
+    },
+    "tests/probe_props_build.gd.uid": {
+      "sha": "cfa820f7835a0ad932b80928ebccf7df110615ef",
+      "size": 20
+    },
+    "tests/probe_props_load.gd": {
+      "sha": "6c799356e6b44d78dfbb3a0751aa6a4d3b7a9251",
+      "size": 834
+    },
+    "tests/probe_props_load.gd.uid": {
+      "sha": "c0cd2c4c1c25ecd1fa6fd3a11f6566c72eb83738",
+      "size": 20
+    },
+    "tests/probe_props_parse.gd": {
+      "sha": "96eb452b47f277e615daf94e891c3572c8e2a7c9",
+      "size": 4202
+    },
+    "tests/probe_props_parse.gd.uid": {
+      "sha": "5461583b1cdf70b3f861e4366c9ff2ec87f504a9",
+      "size": 19
+    },
+    "tests/probe_rig.gd": {
+      "sha": "bc195290b7c9b0248995586467a16ed11d95d937",
+      "size": 10487
+    },
+    "tests/probe_rig.gd.uid": {
+      "sha": "3783b152583003f2b48d3e9a32568420b16431d7",
+      "size": 19
+    },
+    "tests/probe_route_len.gd": {
+      "sha": "f75c919ce7182ae91d2e40b87dedf1e4807b9b73",
+      "size": 2177
+    },
+    "tests/probe_route_len.tscn": {
+      "sha": "82df924ea9b09df9e192e187568f1784036b37de",
+      "size": 172
+    },
+    "tests/probe_tex.gd": {
+      "sha": "5fb4314bd845f5640bc24304de6aec113127f271",
+      "size": 5418
+    },
+    "tests/probe_tex.gd.uid": {
+      "sha": "4dcaaa30916aa17777b01563eca6da82858d2bc8",
+      "size": 20
+    },
+    "tests/probe_tex2.gd": {
+      "sha": "520e1913b0ee1433ed27a74c44b7973075d9e8e7",
+      "size": 8406
+    },
+    "tests/probe_tex2.gd.uid": {
+      "sha": "2c8b5ebef92aeeaeaa2be042b8f3c84d738a7f7f",
+      "size": 19
+    },
+    "tests/probe_travel.gd": {
+      "sha": "39db128146b91f2ab52c4a5115257d5b55ef212e",
+      "size": 2573
+    },
+    "tests/probe_travel.gd.uid": {
+      "sha": "002ec0759c71684d471c3675689f86d509735a43",
+      "size": 19
+    },
+    "tests/probe_travel.tscn": {
+      "sha": "ad2e825a569476c0f2b7422e18fc36b087f8200e",
+      "size": 172
+    },
+    "tests/probe_tv_luma.gd": {
+      "sha": "bcd0cbec2fc061886a63e5b3cd30021a80330e39",
+      "size": 1515
+    },
+    "tests/probe_tv_luma.gd.uid": {
+      "sha": "acc6cb4de041eb93a859a951a4ffaa35f6192048",
+      "size": 20
+    },
+    "tests/probe_uv_dir.gd": {
+      "sha": "8a26458d88239bf45158c9174891833d16762a1b",
+      "size": 2040
+    },
+    "tests/probe_uv_dir.gd.uid": {
+      "sha": "fad2f8342de5c0ddd12348baf9d303c7bcfb8bb1",
+      "size": 19
+    },
+    "tests/run_regression.py": {
+      "sha": "6acf32980440c1a6e08ab02ee2fa20397ba2fc6d",
+      "size": 14076
+    },
+    "tests/shot_rig.gd": {
+      "sha": "f5d28097cae75f911915952b4344e961ee3cc864",
+      "size": 18388
+    },
+    "tests/shot_rig.gd.uid": {
+      "sha": "149bf745d1430b0e29dbba8249c721bb75e82336",
+      "size": 20
+    },
+    "tests/shot_rig.tscn": {
+      "sha": "c3f28fb5d84f1cede23cddd786389286938ebf6d",
+      "size": 163
+    },
+    "tests/shot_ui.gd": {
+      "sha": "06e736f686e50d219608c03bfe4495e6eaf26f8f",
+      "size": 13199
+    },
+    "tests/shot_ui.gd.uid": {
+      "sha": "02c084ffcb7a5bd74189f83cac069e2dd0feffd2",
+      "size": 20
+    },
+    "tests/shot_ui.tscn": {
+      "sha": "36b7f12c6e2e68825ff76abe79e71ce9e2013ca1",
+      "size": 160
+    },
+    "tests/shot_villa_service.gd": {
+      "sha": "ae50fb80dc7b5b91062e5c2868bc1322fbc45784",
+      "size": 3110
+    },
+    "tests/shot_villa_service.tscn": {
+      "sha": "782386f7a1d675bb0c0d73e6545ca21738a0556a",
+      "size": 181
+    },
+    "tests/solve_crouch.gd": {
+      "sha": "bdec55e827bd08d3058f2d5ff5f8397eb72fe087",
+      "size": 7553
+    },
+    "tests/solve_crouch.gd.uid": {
+      "sha": "63f616e1b9976947c87b66ab4b34a1d1f8cb9981",
+      "size": 20
+    },
+    "tests/solve_gunhand.gd": {
+      "sha": "605a7f7ee97d3589cfa9897db4e14f5606f28754",
+      "size": 4217
+    },
+    "tests/solve_gunhand.gd.uid": {
+      "sha": "8a645490f3bd45c0b8b7356c55e86164e951f2b8",
+      "size": 20
+    },
+    "tests/solve_gunhold.gd": {
+      "sha": "b5b7165415e0a754dc0480c92aa7b3b114d8bab6",
+      "size": 4792
+    },
+    "tests/solve_gunhold.gd.uid": {
+      "sha": "1d92e25487e6b93e30ebe2fffc470c46955d724d",
+      "size": 20
+    },
+    "tests/solve_kneel.gd": {
+      "sha": "3283f94229640bd50cf1d7abf70a86571efad617",
+      "size": 5356
+    },
+    "tests/solve_kneel.gd.uid": {
+      "sha": "2fa2899c441dc73d5e28847aed185a76833f29dd",
+      "size": 19
+    },
+    "tests/solve_poses.gd": {
+      "sha": "642c60d5454624ced2903bd09e3883b98a9e582a",
+      "size": 10834
+    },
+    "tests/solve_poses.gd.uid": {
+      "sha": "1d258ae09fbad86008db585968a35e673e8366ee",
+      "size": 19
+    },
+    "tests/verify.gd": {
+      "sha": "c239f611e9a7a9c44c5e5cb7a80d8326dd2da3e3",
+      "size": 416560
+    },
+    "tests/verify.gd.uid": {
+      "sha": "85de8437161330208899737e51a1cd1b61616aa0",
+      "size": 20
+    },
+    "tests/verify.tscn": {
+      "sha": "a60f717d6629af6074183945803a800ad7387287",
+      "size": 211
+    },
+    "tests/verify_art_entry.gd": {
+      "sha": "604c7de231aee75c575d2517901855d24b5660c8",
+      "size": 6233
+    },
+    "tests/verify_art_entry.gd.uid": {
+      "sha": "0ab9412b5fcf5177b33763ca20725f4bc174a3ad",
+      "size": 20
+    },
+    "tests/verify_art_entry.tscn": {
+      "sha": "f171a7ddfb6cff20656cc14d7c46d0c8f5bb432f",
+      "size": 177
+    },
+    "tests/verify_audit_contract.gd": {
+      "sha": "289390d13708d80da41e2cc59b2410fd17923f51",
+      "size": 7115
+    },
+    "tests/verify_audit_contract.gd.uid": {
+      "sha": "e322aa0d3939be7d48449c8d77c03b253785571e",
+      "size": 20
+    },
+    "tests/verify_audit_contract.tscn": {
+      "sha": "a5eac2207f94a1c059d9ee559a36abd90e867128",
+      "size": 183
+    },
+    "tests/verify_door_space.gd": {
+      "sha": "9029d06949f0cb61faed53545e10fe40cd4e8698",
+      "size": 4912
+    },
+    "tests/verify_door_space.gd.uid": {
+      "sha": "424e5fd6a392a728a8de5c9ac09bd6dd2c05b691",
+      "size": 19
+    },
+    "tests/verify_door_space.tscn": {
+      "sha": "f1b0c8efe30ce6fbade928571051f4a3bb6b1110",
+      "size": 181
+    },
+    "tests/verify_foundation.gd": {
+      "sha": "2c93c7c3853978a97b9dff11932122a450e59fe7",
+      "size": 10258
+    },
+    "tests/verify_foundation.gd.uid": {
+      "sha": "1fd9a6b04bad10224fd1878e447b3f4b14c9f135",
+      "size": 20
+    },
+    "tests/verify_foundation.tscn": {
+      "sha": "ebfbd8e9218c319f6fee43d413ee0149ea798d05",
+      "size": 176
+    },
+    "tests/verify_level_definition.gd": {
+      "sha": "90ab79262485943941318521de86720433b6a490",
+      "size": 9170
+    },
+    "tests/verify_level_definition.gd.uid": {
+      "sha": "e510e37836708e873f8534382c2b9fc4fe633c70",
+      "size": 20
+    },
+    "tests/verify_level_definition.tscn": {
+      "sha": "a06cc865450019ac1079fca580ddc12a11657824",
+      "size": 191
+    },
+    "tests/verify_level_sample.gd": {
+      "sha": "26a32dcf850f3fc3a9fe6cd9fbd43f260c28cd1c",
+      "size": 16281
+    },
+    "tests/verify_level_sample.gd.uid": {
+      "sha": "b37419de0eecf34fc7d61d32c90c82520d84ba18",
+      "size": 20
+    },
+    "tests/verify_level_sample.tscn": {
+      "sha": "806e86d8abb4c2aa4ac3f0f0822d1d730906a13d",
+      "size": 185
+    },
+    "tests/verify_nav_ready.gd": {
+      "sha": "2c4ae6af5ee25478516e51c98409119a22b31b7a",
+      "size": 6420
+    },
+    "tests/verify_nav_ready.gd.uid": {
+      "sha": "c98973b6516e0dce41e1b10ba17512f6acf3a3d5",
+      "size": 20
+    },
+    "tests/verify_nav_ready.tscn": {
+      "sha": "db6e8f84ed5d798c52338257b8cbdf032481ea35",
+      "size": 188
+    },
+    "tests/verify_ops.gd": {
+      "sha": "f3e164a0e1da0486a1e6cbeceb5e4531d4d6fa87",
+      "size": 47614
+    },
+    "tests/verify_ops.gd.uid": {
+      "sha": "f144efa0d81f3f00e10bcdc53622f190f6a731be",
+      "size": 20
+    },
+    "tests/verify_ops.tscn": {
+      "sha": "a5b9266573755dafbfdbdb9c222ee6c2f587dc3f",
+      "size": 216
+    },
+    "tests/verify_props.gd": {
+      "sha": "0211489c5f5ae93347441381fe9a9ca8ce9a4f39",
+      "size": 36130
+    },
+    "tests/verify_props.gd.uid": {
+      "sha": "b9b722a09cc542c92535897c77df14f688c374ae",
+      "size": 20
+    },
+    "tests/verify_props.tscn": {
+      "sha": "b81fb005383a431ded0fd3f30a0175d028ee60c6",
+      "size": 206
+    },
+    "tests/verify_render_layers.gd": {
+      "sha": "c3e262a905446cde9a5448d08fd21caf49b78d45",
+      "size": 2642
+    },
+    "tests/verify_render_layers.gd.uid": {
+      "sha": "e2222b037280071feac2b062ca00d080c73b7799",
+      "size": 20
+    },
+    "tests/verify_render_layers.tscn": {
+      "sha": "90c892227210082780d4e46beeb580ba1f700d99",
+      "size": 187
+    },
+    "tests/verify_spawn.gd": {
+      "sha": "52a938e2e5102ade8a321ded25ba595db1ee1805",
+      "size": 3837
+    },
+    "tests/verify_spawn.gd.uid": {
+      "sha": "8f4a4a2c138867ecf038e7734d33a87198ac4337",
+      "size": 20
+    },
+    "tests/verify_spawn.tscn": {
+      "sha": "9da572b27c02955cadd3313331c6f52af4d17797",
+      "size": 169
+    },
+    "tests/verify_ui.gd": {
+      "sha": "1d98534428623e5b0fe3cbd38044f7845bf079cc",
+      "size": 10844
+    },
+    "tests/verify_ui.tscn": {
+      "sha": "7367a14e08edd26fd92164b5c4671cf000aa06d7",
+      "size": 164
+    },
+    "tests/verify_villa_art.gd": {
+      "sha": "e2b1760afe5637fe90e22d65402ba82e30675725",
+      "size": 15072
+    },
+    "tests/verify_villa_art.gd.uid": {
+      "sha": "287d29de1aa34fd78414a6c2a8c8f608b88d016b",
+      "size": 20
+    },
+    "tests/verify_villa_art.tscn": {
+      "sha": "c30d5e432a302c4f35c97b7afbfc3d17b893afe6",
+      "size": 179
+    },
+    "tests/verify_villa_service.gd": {
+      "sha": "2a9f582d3a5431402134500c60ce1fc3de416095",
+      "size": 10461
+    },
+    "tests/verify_villa_service.tscn": {
+      "sha": "f6eb9ae75d55c559f5821d9b9642ce6d212cdb1e",
+      "size": 187
+    },
+    "scripts/main.gd": {
+      "sha": "94185e51ddcb80fb2af744c579a17b3bedf0de38",
+      "size": 13603
+    },
+    "scripts/main.gd.uid": {
+      "sha": "3e6851705b623e6ac6858975cc50e3fbb5c662d9",
+      "size": 19
+    },
+    "scenes/main.tscn": {
+      "sha": "43c0bb7da020020283bfe1859828053e276a75eb",
+      "size": 169
+    },
+    "scenes/prop_lab.tscn": {
+      "sha": "8acd8047d9bc427957c022164e6f0fd526645713",
+      "size": 203
+    },
+    "tools/check_villa_light_captures.py": {
+      "sha": "6590a8d36690afbc757e112ff425a8d1746e638d",
+      "size": 2836
+    },
+    "tools/prepare_villa_light_isolation.py": {
+      "sha": "93cd477e74ba86063d94874855cc0ba0cb654391",
+      "size": 1400
+    },
+    "tools/validate_level_assets.py": {
+      "sha": "18d1fd72e48b0dc22ee91cd186212928a56a9bf5",
+      "size": 4885
+    },
+    "tools/validate_villa_art.py": {
+      "sha": "9eec2d91238616a8ddb3bfde1f366c351d2aec28",
+      "size": 10182
+    },
+    "tools/validate_villa_service.py": {
+      "sha": "23b016952380954c87345296b5f42085d3dc0e3d",
+      "size": 3473
+    },
+    "tools/validate_villa_service_assets.py": {
+      "sha": "9bfe3936a98d498d65c220ad844c786ae89737ff",
+      "size": 3799
+    },
+    "scripts/world/charge.gd": {
+      "sha": "66c0d450f30c4af6a1d02a7da2aa6a721cffa0af",
+      "size": 6570
+    },
+    "scripts/world/charge.gd.uid": {
+      "sha": "1931109349947b5f9a4ce40ae12ac93e4454e138",
+      "size": 20
+    },
+    "scripts/world/depot_builder.gd": {
+      "sha": "9f930af6687dc8b686d136983b8ae6141c801afb",
+      "size": 40892
+    },
+    "scripts/world/depot_builder.gd.uid": {
+      "sha": "de183f865bfb3686911924ae542d9d262aeca680",
+      "size": 20
+    },
+    "scripts/world/door.gd": {
+      "sha": "dee6650141ea1e41ccc86082459a026e0526100c",
+      "size": 35019
+    },
+    "scripts/world/door.gd.uid": {
+      "sha": "2fbd5089c0e32bc89b6945a79c3ef25bf52ce996",
+      "size": 19
+    },
+    "scripts/world/effects.gd": {
+      "sha": "6c6a0211ff3f64e315e8e5e579b5d0508375bfc3",
+      "size": 26561
+    },
+    "scripts/world/effects.gd.uid": {
+      "sha": "64851b4a4e2dc9fd86c336df947a4ac80970739c",
+      "size": 20
+    },
+    "scripts/world/evidence.gd": {
+      "sha": "feabbab3fc7429efcda17adb5aee6b139e6425c3",
+      "size": 1789
+    },
+    "scripts/world/evidence.gd.uid": {
+      "sha": "7b6a1fc7723512590f39243f481330553f536749",
+      "size": 20
+    },
+    "scripts/world/floors.gd": {
+      "sha": "5beb9082d7b415c5f26c26aa1116b8acdc29e831",
+      "size": 3430
+    },
+    "scripts/world/furniture_kit.gd": {
+      "sha": "487d84284a5b915c4269c8db6df329da6d16396f",
+      "size": 14088
+    },
+    "scripts/world/furniture_kit.gd.uid": {
+      "sha": "37dd46a0ade0e55796bfe05ba4adacca01445f2b",
+      "size": 20
+    },
+    "scripts/world/getaway_truck.gd": {
+      "sha": "c9a56c4aefc5c1c3191b2bd90b15a0d08b73ace8",
+      "size": 4950
+    },
+    "scripts/world/getaway_truck.gd.uid": {
+      "sha": "4afe2646e604caead3e0c29f571f2627dba9e720",
+      "size": 19
+    },
+    "scripts/world/level_builder.gd": {
+      "sha": "ad9946b41b65d960fe3ceb7c695c42e641dcf705",
+      "size": 80071
+    },
+    "scripts/world/level_builder.gd.uid": {
+      "sha": "0770688374e4ed59c85489858dc0272894262df9",
+      "size": 20
+    },
+    "scripts/world/level_definition.gd": {
+      "sha": "695dc77f334597e1dfac4b9000d88ff938c73122",
+      "size": 12444
+    },
+    "scripts/world/level_definition.gd.uid": {
+      "sha": "5d300de98918266105c3b8576da0045c2a766b06",
+      "size": 20
+    },
+    "scripts/world/level_sample_builder.gd": {
+      "sha": "8e69c8dc3dc830b8c3fb07aeb75dce039fb25ce8",
+      "size": 17401
+    },
+    "scripts/world/level_sample_builder.gd.uid": {
+      "sha": "6342b9ece08f062473a6348617c24b72da5cda4b",
+      "size": 20
+    },
+    "scripts/world/light_budget.gd": {
+      "sha": "243efe919668ffdeb1d72fc4e5c5efc9508d1b6f",
+      "size": 4156
+    },
+    "scripts/world/light_budget.gd.uid": {
+      "sha": "37358c60b0d0aa2d3c83dc46b7151e67dc7d63b5",
+      "size": 19
+    },
+    "scripts/world/mall_builder.gd": {
+      "sha": "02ca69e050ba07e84d4b63c28f0616e8c5655ad1",
+      "size": 63179
+    },
+    "scripts/world/mall_builder.gd.uid": {
+      "sha": "e7a20aed5317311e64c36ac616ab5dd88f930306",
+      "size": 20
+    },
+    "scripts/world/missions.gd": {
+      "sha": "a9df18e4091de1e4e678335bd7ddc01aef96fb66",
+      "size": 4860
+    },
+    "scripts/world/missions.gd.uid": {
+      "sha": "669580490043f3910fa1661267729a2f37833073",
+      "size": 20
+    },
+    "scripts/world/motel_builder.gd": {
+      "sha": "be4a702107b83a3894562c29bf950956924129a0",
+      "size": 54191
+    },
+    "scripts/world/motel_builder.gd.uid": {
+      "sha": "0fe9f727cda895429adca5ddd3734d69d3c29d40",
+      "size": 19
+    },
+    "scripts/world/objective_director.gd": {
+      "sha": "e3522432479729120a029240ab39c02c78c6044a",
+      "size": 14774
+    },
+    "scripts/world/objective_director.gd.uid": {
+      "sha": "91f47c058eceac49b12282abc7879fde1d925f0e",
+      "size": 20
+    },
+    "scripts/world/objectives.gd": {
+      "sha": "8b4fdddc9c041761ae51eb70ee0e13882bec027c",
+      "size": 7481
+    },
+    "scripts/world/objectives.gd.uid": {
+      "sha": "ab09ff9a97fe388977d7fbebd28e1892a1de3910",
+      "size": 20
+    },
+    "scripts/world/occlusion.gd": {
+      "sha": "78170a4244f2039d840ad24f9967a5f4caa28355",
+      "size": 5248
+    },
+    "scripts/world/occlusion.gd.uid": {
+      "sha": "bf2d349dfa8dbac5c696ae489ed05f1c48ea8f38",
+      "size": 20
+    },
+    "scripts/world/reinforcements.gd": {
+      "sha": "fcd2c35765da97d1ea8dc59e9352d2f9d030e621",
+      "size": 8721
+    },
+    "scripts/world/reinforcements.gd.uid": {
+      "sha": "248f73752e02b3a86d7c2acebce15b931b5d519b",
+      "size": 20
+    },
+    "scripts/world/rooms.gd": {
+      "sha": "7acea1d87936b5235fab8bae429b5f9df5e20cd5",
+      "size": 6000
+    },
+    "scripts/world/rooms.gd.uid": {
+      "sha": "4f1e84359617ada6f958bbb40953ea1061c33948",
+      "size": 20
+    },
+    "scripts/world/scenarios.gd": {
+      "sha": "4aa08a30db3ff30a89948036e9de9bc9edb10b62",
+      "size": 22990
+    },
+    "scripts/world/scenarios.gd.uid": {
+      "sha": "240b11496247e350e18baba5943cf92d4a189940",
+      "size": 19
+    },
+    "scripts/world/villa_light_policy.gd": {
+      "sha": "b2e801fa222290f8f2cac2ca6a65cd12fdb48f19",
+      "size": 1218
+    },
+    "scripts/world/villa_living_builder.gd": {
+      "sha": "494b03f620c5f6de18db546b447b5a1e07b61a33",
+      "size": 20827
+    },
+    "scripts/world/villa_living_builder.gd.uid": {
+      "sha": "7d5377ee7d4df0108d6119a5e1fb10335e77c0da",
+      "size": 20
+    },
+    "scripts/world/villa_service_builder.gd": {
+      "sha": "0324384c451c988c5696ce4160654eff12a9b98e",
+      "size": 14022
+    },
+    "scripts/world/world_net.gd": {
+      "sha": "687789882c974ec7ea5cb093bf1769070fb29bc7",
+      "size": 2962
+    },
+    "scripts/world/world_net.gd.uid": {
+      "sha": "74aeae9abd6760cf48facb2d6b9539315262dede",
+      "size": 20
+    },
+    "scripts/weapons/gun_kit.gd": {
+      "sha": "ddc749dcdd1c774e43c3f14e78445f463f583b4f",
+      "size": 19313
+    },
+    "scripts/weapons/gun_kit.gd.uid": {
+      "sha": "d5579dfe633222a2e3692289082bbbf0f7fdea01",
+      "size": 20
+    },
+    "scripts/weapons/throwable.gd": {
+      "sha": "98e7800f1cf3ce68e3f80007a582ac5bdb053697",
+      "size": 2811
+    },
+    "scripts/weapons/throwable.gd.uid": {
+      "sha": "9f3296ab5864eea554b2fded1d4da49c12dbbd9d",
+      "size": 20
+    },
+    "scripts/weapons/viewmodel_rig.gd": {
+      "sha": "e87d22654e6e7b72097e1eee590a12895fcd6f84",
+      "size": 6499
+    },
+    "scripts/weapons/viewmodel_rig.gd.uid": {
+      "sha": "7f49aeabd9f0dd72529a2d9d31a438b20348e3d3",
+      "size": 20
+    },
+    "scripts/weapons/weapon.gd": {
+      "sha": "0a1b8df8c0f6ceb6973764a5c6176c1dab36db1c",
+      "size": 19034
+    },
+    "scripts/weapons/weapon.gd.uid": {
+      "sha": "4056a5ff1a728c8cc4903c01ea77dc0ed21ff798",
+      "size": 20
+    },
+    "scripts/weapons/weapon_data.gd": {
+      "sha": "1b042ee7d0765ecc571dff108f6d267bcddf6b29",
+      "size": 11766
+    },
+    "scripts/weapons/weapon_data.gd.uid": {
+      "sha": "45e8cb7580e514111b8eeacf08a1d935a078d729",
+      "size": 20
+    },
+    "scripts/weapons/weapon_manager.gd": {
+      "sha": "531eb242144f5a0d45bd9137bc2a54a66fcccdb3",
+      "size": 7810
+    },
+    "scripts/weapons/weapon_manager.gd.uid": {
+      "sha": "2b38bb68989093109b360edc6289afebb398fd17",
+      "size": 19
+    },
+    "scripts/player/player.gd": {
+      "sha": "facb30adc95333254c491d3b79f248ce6c1b5478",
+      "size": 34358
+    },
+    "scripts/player/player.gd.uid": {
+      "sha": "15035e1d9273556500faeb004939cadfad80c464",
+      "size": 20
+    },
+    "scripts/core/achievements.gd": {
+      "sha": "b0cded7e18d745c8b9f235d814d44c65dcbf5211",
+      "size": 24473
+    },
+    "scripts/core/achievements.gd.uid": {
+      "sha": "866a0e66582bff40c10e0cb6e05f7d8cb4fc7a11",
+      "size": 19
+    },
+    "scripts/core/audio_manager.gd": {
+      "sha": "98874b07248b0590b359710d496a7dcc725b680c",
+      "size": 18474
+    },
+    "scripts/core/audio_manager.gd.uid": {
+      "sha": "c7690c8dab52c314008f9d3cda68d040ca0d710b",
+      "size": 19
+    },
+    "scripts/core/event_bus.gd": {
+      "sha": "313c8607b389b0ef8f3e876ae5c714cceb8890ba",
+      "size": 3028
+    },
+    "scripts/core/event_bus.gd.uid": {
+      "sha": "ad2d318149d386f55d54202cddab0705de2585d4",
+      "size": 20
+    },
+    "scripts/core/game_manager.gd": {
+      "sha": "87947c03a658ff343e0aecd191407171134efc1f",
+      "size": 13371
+    },
+    "scripts/core/game_manager.gd.uid": {
+      "sha": "60e984fe3b4fe78630ca964d4f125ea459ab13b6",
+      "size": 20
+    },
+    "scripts/core/game_state.gd": {
+      "sha": "69f7331be71598ddb6bc053d7f2043d6ed665ec4",
+      "size": 28263
+    },
+    "scripts/core/game_state.gd.uid": {
+      "sha": "71c521f8bd7c186f844015752c3689e38c3dc33c",
+      "size": 20
+    },
+    "scripts/core/hears.gd": {
+      "sha": "79cc25bb8f24bb63bff55f70c25ffa819c0e3267",
+      "size": 10084
+    },
+    "scripts/core/hears.gd.uid": {
+      "sha": "826786172d68a746919d36ed5b35811ebf92916f",
+      "size": 20
+    },
+    "scripts/core/sound_bus.gd": {
+      "sha": "691cd16edeb8db6217900d6c265001123eabd208",
+      "size": 3613
+    },
+    "scripts/core/sound_bus.gd.uid": {
+      "sha": "06d15e2eb7349ae25afe3439acee7626e1b64e27",
+      "size": 20
+    },
+    "scripts/ai/ai_common.gd": {
+      "sha": "ffefe41793deb0a93f94d7718a33d8f62bc11ef1",
+      "size": 7459
+    },
+    "scripts/ai/buddy.gd": {
+      "sha": "2daee34225fc73c02163ac7880ecc84bc0a3a945",
+      "size": 58346
+    },
+    "scripts/ai/buddy.gd.uid": {
+      "sha": "286479c15106e1df3652fb2878bd18ad68877cf4",
+      "size": 20
+    },
+    "scripts/ai/cover_survey.gd": {
+      "sha": "05fb69f673dad256aac7bc71638a243343beaba0",
+      "size": 10064
+    },
+    "scripts/ai/cover_survey.gd.uid": {
+      "sha": "82c1d82024c80b41843696549f6345cd914f5e3b",
+      "size": 19
+    },
+    "scripts/ai/deterrence.gd": {
+      "sha": "59755b3a54efa5e059a64df84500974ca5b94315",
+      "size": 3653
+    },
+    "scripts/ai/enemy.gd": {
+      "sha": "08d7cdcffcbd5ea1d91006d5c221373cb41a29e5",
+      "size": 122932
+    },
+    "scripts/ai/enemy.gd.uid": {
+      "sha": "7cf6c0f0ea23a5675fcc7366863649547abe24c3",
+      "size": 20
+    },
+    "scripts/ai/hitboxes.gd": {
+      "sha": "bfcf9f039d01e3158a03c4c6bdf7a4ebd455381c",
+      "size": 6595
+    },
+    "scripts/ai/hitboxes.gd.uid": {
+      "sha": "3b0d44a23a580a675b797282292b64a8d3626854",
+      "size": 19
+    },
+    "scripts/ai/hostage.gd": {
+      "sha": "21196e9f0417f5e91f7dca85e693628a25808381",
+      "size": 12491
+    },
+    "scripts/ai/hostage.gd.uid": {
+      "sha": "7717757a6c0ea72c378b2e150d066aa4f78591db",
+      "size": 20
+    },
+    "scripts/ai/humanoid_rig.gd": {
+      "sha": "7994704e358c952b163de422f637d5ca2de6db27",
+      "size": 40369
+    },
+    "scripts/ai/humanoid_rig.gd.uid": {
+      "sha": "653d154b576eb4ca792ebe603b4d0cbffca5c07f",
+      "size": 20
+    },
+    "scripts/props/prop_beacon_fx.gd": {
+      "sha": "c1b5bb398aa377bfc2c6526f5bf3b1a409f48e27",
+      "size": 3406
+    },
+    "scripts/props/prop_beacon_fx.gd.uid": {
+      "sha": "f273ace4fa1d307f6feae6766752684567cc9613",
+      "size": 20
+    },
+    "scripts/props/prop_broadcast.gd": {
+      "sha": "67f765e924993d3a37656aa3a8cd237bb65c83b9",
+      "size": 27987
+    },
+    "scripts/props/prop_broadcast.gd.uid": {
+      "sha": "1952160dd984b0ee62914fa3a77ae0ab4dddaf07",
+      "size": 20
+    },
+    "scripts/props/prop_clock_fx.gd": {
+      "sha": "faf14af67439763e84d4cb44a03ca8b0ef1a6920",
+      "size": 1454
+    },
+    "scripts/props/prop_clock_fx.gd.uid": {
+      "sha": "5e316f8a2e4fd51a0eec90445f4126cee2eb5d36",
+      "size": 20
+    },
+    "scripts/props/prop_clutter.gd": {
+      "sha": "2561f34e14eb3f6e681ae0f784c136eaaa627268",
+      "size": 14857
+    },
+    "scripts/props/prop_clutter.gd.uid": {
+      "sha": "5b782a0fcb4f9b7717c53eca802c082d5c0294d6",
+      "size": 19
+    },
+    "scripts/props/prop_courtyard.gd": {
+      "sha": "6d198124a661d7cb377b55f89cd2e3f6b76b6331",
+      "size": 28552
+    },
+    "scripts/props/prop_courtyard.gd.uid": {
+      "sha": "388f70c40f2be4161c9cf983ee3276ccd26390a1",
+      "size": 20
+    },
+    "scripts/props/prop_furniture.gd": {
+      "sha": "f41886e56229df7659f5167b8f5ebd47935d96f2",
+      "size": 32385
+    },
+    "scripts/props/prop_furniture.gd.uid": {
+      "sha": "5a7e151b4d016205b1abbccc14447a0091fa83b8",
+      "size": 20
+    },
+    "scripts/props/prop_glass.gd": {
+      "sha": "79f21dec0715d5951ee241ba89c2b00237b77e84",
+      "size": 11153
+    },
+    "scripts/props/prop_glass.gd.uid": {
+      "sha": "8619fd53549a12b1ba5d7ea77a7c0f506a3b1abe",
+      "size": 20
+    },
+    "scripts/props/prop_glass_fx.gd": {
+      "sha": "c5e84e8b9d3c7181affebbb1dea8fbd7fd28ddbe",
+      "size": 6662
+    },
+    "scripts/props/prop_glass_fx.gd.uid": {
+      "sha": "e64310586ee3163795391304299805ef7085813a",
+      "size": 20
+    },
+    "scripts/props/prop_hotel.gd": {
+      "sha": "5e7018080596b8fb10f32d74b5745efc2649f291",
+      "size": 25286
+    },
+    "scripts/props/prop_hotel.gd.uid": {
+      "sha": "e8f7a7caf3cd27d82c6df78dbfca45bd226a8cca",
+      "size": 20
+    },
+    "scripts/props/prop_lamp_fx.gd": {
+      "sha": "cd8322bee3a68e4cd10e8a5d370b4af4e3272102",
+      "size": 5206
+    },
+    "scripts/props/prop_lamp_fx.gd.uid": {
+      "sha": "9e1ede8d432501889b06d9e6b6a6af5053f74b85",
+      "size": 19
+    },
+    "scripts/props/prop_library.gd": {
+      "sha": "7e9e8eda2bdff17b8d0588590d1238f99e8bdad7",
+      "size": 33919
+    },
+    "scripts/props/prop_library.gd.uid": {
+      "sha": "5ecbb26b591983486ff70e8e7933639f3d209449",
+      "size": 20
+    },
+    "scripts/props/prop_light.gd": {
+      "sha": "a084b465f69e515a2e3b8e767b887492c4a7134d",
+      "size": 17365
+    },
+    "scripts/props/prop_light.gd.uid": {
+      "sha": "cc8ec9de70e5b2e2665d61205c121cd07eb642d3",
+      "size": 20
+    },
+    "scripts/props/prop_mall.gd": {
+      "sha": "6c7d0766ef75b51afe553f5857b0b99aae4a1f92",
+      "size": 28277
+    },
+    "scripts/props/prop_mall.gd.uid": {
+      "sha": "93ab11581667b2c2af9e90ad73acba61ee97bf8c",
+      "size": 20
+    },
+    "scripts/props/prop_museum.gd": {
+      "sha": "11a5578019127c6a50c7fae154bd5ba3b5b4b20d",
+      "size": 23939
+    },
+    "scripts/props/prop_museum.gd.uid": {
+      "sha": "72adf32f932969fbf1be6756881c577d9844f223",
+      "size": 20
+    },
+    "scripts/props/prop_plant.gd": {
+      "sha": "e25199aec2716dd6d25012756d76d46b03a4eabc",
+      "size": 10884
+    },
+    "scripts/props/prop_plant.gd.uid": {
+      "sha": "537a3b96ca994cf125f976396e8212425d8b090d",
+      "size": 20
+    },
+    "scripts/props/prop_plant_fx.gd": {
+      "sha": "e136771a7c83b695790c59e1cd8192853baa8b1f",
+      "size": 1891
+    },
+    "scripts/props/prop_plant_fx.gd.uid": {
+      "sha": "a8c481b0f0706fcdc34bead7e3c8bb7a8be54215",
+      "size": 20
+    },
+    "scripts/props/prop_prison.gd": {
+      "sha": "17922e58590ae2327e824c8fadb304b595ecc92a",
+      "size": 22731
+    },
+    "scripts/props/prop_prison.gd.uid": {
+      "sha": "33a971c7f1046b53051e7bcf290af5b14feba654",
+      "size": 20
+    },
+    "scripts/props/prop_screen.gd": {
+      "sha": "1ab878da56cae8b351be9ef2680e540cfa7b09e5",
+      "size": 5218
+    },
+    "scripts/props/prop_screen.gd.uid": {
+      "sha": "87eba7b91194576fcc793306ca875a61770e8157",
+      "size": 19
+    },
+    "scripts/props/prop_tv_fx.gd": {
+      "sha": "38f7e843653e170cc626eef73b12618ceb6df2c7",
+      "size": 4715
+    },
+    "scripts/props/prop_tv_fx.gd.uid": {
+      "sha": "1da8a589622ed64f33167fb073b77da4b7490de8",
+      "size": 20
+    },
+    "scripts/props/prop_wall.gd": {
+      "sha": "1df233b325ed72227d2e2ff3e232788cc064243f",
+      "size": 10171
+    },
+    "scripts/props/prop_wall.gd.uid": {
+      "sha": "1b4157ca39682bfd5343eee0bdfd9514b6fb960e",
+      "size": 19
+    },
+    "scripts/props/props_geo.gd": {
+      "sha": "83571aa37ff8efc29f7f0de93c6aa81fa8d6bf28",
+      "size": 32010
+    },
+    "scripts/props/props_geo.gd.uid": {
+      "sha": "1b2b63daa9af91d8670792439ce831977cc82657",
+      "size": 20
+    },
+    "scripts/props/props_lib.gd": {
+      "sha": "24754a75cf1745565263fb769999d85bbcffb360",
+      "size": 53975
+    },
+    "scripts/props/props_lib.gd.uid": {
+      "sha": "ea56c7223430ba8728337acbbff4797fcf5d42af",
+      "size": 19
+    },
+    "scripts/props/props_mat.gd": {
+      "sha": "76efd1d65aa27bb48d644c5d421745830ccb1aa1",
+      "size": 16031
+    },
+    "scripts/props/props_mat.gd.uid": {
+      "sha": "11d8964a0bfd04b1ff34065f6a9833c772f1d853",
+      "size": 20
+    },
+    "scripts/props/props_tex.gd": {
+      "sha": "12d39ac7295ff889381bfe3f00c67703203c8433",
+      "size": 83124
+    },
+    "scripts/props/props_tex.gd.uid": {
+      "sha": "cc913de74d7661d8821c0d89967c1afb3303dcce",
+      "size": 20
+    },
+    "scripts/ui/hud.gd": {
+      "sha": "50db9134b3d375d0a3a1b8a65372aba978508f88",
+      "size": 30617
+    },
+    "scripts/ui/hud.gd.uid": {
+      "sha": "6dca7bae34434f081f00043a37be8ffe5bbd9ff6",
+      "size": 19
+    },
+    "scripts/ui/main_menu.gd": {
+      "sha": "ada7d86bf388ffece332565b1dc99a1dcc561a4c",
+      "size": 22644
+    },
+    "scripts/ui/main_menu.gd.uid": {
+      "sha": "ac1f440ef8ac2239a712367c369951546c6f8319",
+      "size": 20
+    },
+    "scripts/ui/pause_menu.gd": {
+      "sha": "1833bbf1d6d0ee7a8d310928365c73c29cb3f05b",
+      "size": 10352
+    },
+    "scripts/ui/pause_menu.gd.uid": {
+      "sha": "b431c33b3d79094c62bf668fecfae2e4ebca9725",
+      "size": 19
+    },
+    "scripts/ui/perf_probe.gd": {
+      "sha": "cfe0516e20adc08db5c35360a7eb8b5efcfe9bd0",
+      "size": 4571
+    },
+    "scripts/ui/perf_probe.gd.uid": {
+      "sha": "2b321404bd9bd07899a152afe57081206753e272",
+      "size": 20
+    },
+    "scripts/ui/post_fx.gd": {
+      "sha": "1000ed63320ef8f88d6138f6e5e2ba831bb80f25",
+      "size": 2639
+    },
+    "scripts/ui/post_fx.gd.uid": {
+      "sha": "28dbe938971f5f4a6e35521cfb00e06f28e93720",
+      "size": 20
+    },
+    "scripts/ui/results.gd": {
+      "sha": "a2acbfad62cfc116ef5ca965a161c4d971bc813d",
+      "size": 11745
+    },
+    "scripts/ui/results.gd.uid": {
+      "sha": "29eeaeb918adf45a7a112f0fe3469c04826f7f6b",
+      "size": 20
+    },
+    "scripts/ui/ui_kit.gd": {
+      "sha": "b35eac57daa78dfc677db18a7182e16101924ae6",
+      "size": 14484
+    },
+    "scripts/ui/ui_kit.gd.uid": {
+      "sha": "ae73d9e4dbd5f20c04e5db7829b9d4d221516050",
+      "size": 20
+    },
+    "data/levels/m0_room_stair.json": {
+      "sha": "3587f33e9d6fc1623ca87b580fe040828b5a3557",
+      "size": 13963
+    },
+    "data/levels/villa_blueprint.json": {
+      "sha": "90887f2a4f9e99d2d04d56cce9a20084f2a7f006",
+      "size": 21304
+    },
+    "data/levels/villa_living_wing.json": {
+      "sha": "fe909ee149c97f3faec48d1adee94ebe635ef6ae",
+      "size": 43085
+    },
+    "data/levels/villa_service_runtime.json": {
+      "sha": "3d0949be237cc001c3d6eef4865ba1056de11c52",
+      "size": 9644
+    },
+    "data/levels/villa_service_wing.json": {
+      "sha": "4f44f242fa30dc12f9606a71af355d74a6bcb47f",
+      "size": 14425
+    },
+    "assets/environment/villa_service/garage_shelf.gltf": {
+      "sha": "bd0706425f83f18aa2223f1b0e562719e74fe25c",
+      "size": 144854
+    },
+    "assets/environment/villa_service/garage_workbench.gltf": {
+      "sha": "dda3e126e649ff7dfef57e98e3079598b5a0abd5",
+      "size": 147397
+    },
+    "assets/environment/villa_service/kitchen_cabinets.gltf": {
+      "sha": "cd4408fb75bdb3a5d9c3b050dd934f0dc28093c7",
+      "size": 368108
+    },
+    "assets/environment/villa_service/kitchen_fridge.gltf": {
+      "sha": "c56b7a29be644260198400443be75a7f0c1f0601",
+      "size": 30817
+    },
+    "assets/environment/villa_service/kitchen_island.gltf": {
+      "sha": "db4f0702d33abb5aba9c363a17933baeb36d7e4a",
+      "size": 95093
+    },
+    "assets/environment/villa_service/manifest.json": {
+      "sha": "a0fbfcaf6e289dd341ce7e545086c1d967bd55d2",
+      "size": 3159
+    },
+    "assets/environment/villa_service/service_floors.gltf": {
+      "sha": "5ac5c13950b9de1ac5c0db27aa02f454bdad2fc2",
+      "size": 13921
+    },
+    "assets/environment/villa_service/service_joinery.gltf": {
+      "sha": "5e82cfac7b2b824784fbdbe4b26be05f136aaf34",
+      "size": 271111
+    },
+    "assets/environment/villa_service/service_luminaires.gltf": {
+      "sha": "1dfb100d72b082988841d2ba9f2e9762ad35a92c",
+      "size": 64285
+    },
+    "assets/environment/villa_service/service_shell.gltf": {
+      "sha": "056f0664817b8557c2e2a5be6a76fe86d1f93bb4",
+      "size": 52918
+    },
+    "assets/environment/villa_service/utility_equipment.gltf": {
+      "sha": "bd24873771f29ba2386833aa139312f6cf489c34",
+      "size": 101844
+    },
+    "assets/environment/villa_living/armchair.gltf": {
+      "sha": "fa3d75753501e21e4e9333c035e6cde6256171f2",
+      "size": 113681
+    },
+    "assets/environment/villa_living/armchair.gltf.import": {
+      "sha": "b8a91f3f05c2b8b1af3712c1a50aadbffa015e23",
+      "size": 1173
+    },
+    "assets/environment/villa_living/bookcase.gltf": {
+      "sha": "6a68b112240c904706fbb870b835de16b9a6236b",
+      "size": 425179
+    },
+    "assets/environment/villa_living/bookcase.gltf.import": {
+      "sha": "c0d483c3f93584d7c7c6b7975c3ee9e54f0583d7",
+      "size": 1174
+    },
+    "assets/environment/villa_living/coffee_props.gltf": {
+      "sha": "a0d7cf1c47a012b7e64f2e6e88d3f38cfdb8795c",
+      "size": 96322
+    },
+    "assets/environment/villa_living/coffee_props.gltf.import": {
+      "sha": "11ddc82be7a55a0df12fad57532f9a33b0199f8b",
+      "size": 1186
+    },
+    "assets/environment/villa_living/coffee_table.gltf": {
+      "sha": "3e8da73cab1a700829b43397e8abe0e8dbb8bf76",
+      "size": 97257
+    },
+    "assets/environment/villa_living/coffee_table.gltf.import": {
+      "sha": "1ef8a721d21b1a9548f872a1307d28188e1a8f14",
+      "size": 1186
+    },
+    "assets/environment/villa_living/curtain.gltf": {
+      "sha": "9cd61307421beb653a26aff602a64a0566277ede",
+      "size": 145052
+    },
+    "assets/environment/villa_living/curtain.gltf.import": {
+      "sha": "bbfa347c8b163f269520cb4e2338bf993471f09e",
+      "size": 1171
+    },
+    "assets/environment/villa_living/dining_chair.gltf": {
+      "sha": "9af71097579d8ad0e0d78ad05d51a658f5f650aa",
+      "size": 94707
+    },
+    "assets/environment/villa_living/dining_chair.gltf.import": {
+      "sha": "f3c9db79cd159b8dde04334b12d063c4bce249ef",
+      "size": 1186
+    },
+    "assets/environment/villa_living/dining_props.gltf": {
+      "sha": "e7f9c68283805ad1a47da82c105e10e384aeee4b",
+      "size": 295646
+    },
+    "assets/environment/villa_living/dining_props.gltf.import": {
+      "sha": "2f6940a2fd1822a506d61457b78b757f474d7c5c",
+      "size": 1185
+    },
+    "assets/environment/villa_living/dining_table.gltf": {
+      "sha": "12d61278666eb37a4e69f83458267111f0cbda7a",
+      "size": 84709
+    },
+    "assets/environment/villa_living/dining_table.gltf.import": {
+      "sha": "28dd5658f372a9713234b7d64ce7987bfd0c18f8",
+      "size": 1186
+    },
+    "assets/environment/villa_living/door_leaf.gltf": {
+      "sha": "ea72921c8463646fdc8a9c954336908c36742ae7",
+      "size": 73334
+    },
+    "assets/environment/villa_living/door_leaf.gltf.import": {
+      "sha": "de1b54c837f995a812c126ec620cdb1a32333bfd",
+      "size": 1177
+    },
+    "assets/environment/villa_living/entry_panel.gltf": {
+      "sha": "4f6827c16ebc1e90fa059db63583d9aae4d0dcb7",
+      "size": 198118
+    },
+    "assets/environment/villa_living/entry_panel.gltf.import": {
+      "sha": "9e0c4726fcae36cb72b707a2ca690a5705fe6555",
+      "size": 1183
+    },
+    "assets/environment/villa_living/floor_lamp.gltf": {
+      "sha": "7842005beb8a761e965150efed9c07ecc780859e",
+      "size": 45326
+    },
+    "assets/environment/villa_living/floor_lamp.gltf.import": {
+      "sha": "50c40142c09243bf88434fde83a54810e0c2d455",
+      "size": 1180
+    },
+    "assets/environment/villa_living/garden.gltf": {
+      "sha": "5ef9c3bd3ce87ad6bce1351b31109165e50eaf16",
+      "size": 437633
+    },
+    "assets/environment/villa_living/garden.gltf.import": {
+      "sha": "4dd559a6a472ee7f17740d6ef0d7585e865912aa",
+      "size": 1168
+    },
+    "assets/environment/villa_living/garden_tree.gltf": {
+      "sha": "074e197726bea4b577b286f611d47614d5e27947",
+      "size": 268437
+    },
+    "assets/environment/villa_living/garden_tree.gltf.import": {
+      "sha": "35caced03181b28c94d961e6ed583d6af622b07d",
+      "size": 1182
+    },
+    "assets/environment/villa_living/joinery.gltf": {
+      "sha": "7e231210ab4051770c0db7272e6ce0f26a7456dd",
+      "size": 664385
+    },
+    "assets/environment/villa_living/joinery.gltf.import": {
+      "sha": "4257a3830987b67696238e7824460fcfd417a0ca",
+      "size": 1171
+    },
+    "assets/environment/villa_living/manifest.json": {
+      "sha": "45aad9596e00c093f7d3805f8b155ebc812fcc8f",
+      "size": 14683
+    },
+    "assets/environment/villa_living/material_linen.gltf": {
+      "sha": "3fb71c754cdaba716c455674b76302fc9d2972f7",
+      "size": 513985
+    },
+    "assets/environment/villa_living/material_linen.gltf.import": {
+      "sha": "138e0851d9c72e120ca9e692e8fbdb0c90e9c1de",
+      "size": 1192
+    },
+    "assets/environment/villa_living/material_oak.gltf": {
+      "sha": "ab6a8df82bc5a60e26dda296b76bde38c9b1343b",
+      "size": 374342
+    },
+    "assets/environment/villa_living/material_oak.gltf.import": {
+      "sha": "309baf13b4e6fea60ac23ad0ae3b12ef85b11afa",
+      "size": 1186
+    },
+    "assets/environment/villa_living/material_plaster.gltf": {
+      "sha": "72dded5b59162bf9f8ef081ea133e33aa9b335b5",
+      "size": 58141
+    },
+    "assets/environment/villa_living/material_plaster.gltf.import": {
+      "sha": "d5f5ca256e42f533617f0821ff130a59bc44301f",
+      "size": 1198
+    },
+    "assets/environment/villa_living/material_stone.gltf": {
+      "sha": "69c5c0508dfc2f44ef799d761acee606576748c6",
+      "size": 236246
+    },
+    "assets/environment/villa_living/material_stone.gltf.import": {
+      "sha": "b2cf0d5fb08a3d7567b747c29780c110bab51c5f",
+      "size": 1191
+    },
+    "assets/environment/villa_living/material_walnut.gltf": {
+      "sha": "f7914f8382e3cad5d6f66ca600439dc1267c1fdb",
+      "size": 342855
+    },
+    "assets/environment/villa_living/material_walnut.gltf.import": {
+      "sha": "85a153bef3062561f707d071e8d6ca58c595b9e7",
+      "size": 1195
+    },
+    "assets/environment/villa_living/media_console.gltf": {
+      "sha": "12a6aaae3f7f43da532bfc167e7c8d4fb23299d3",
+      "size": 112971
+    },
+    "assets/environment/villa_living/media_console.gltf.import": {
+      "sha": "5bd4a827fe5c844be5a1e00e4d8dbcf6b78a3b15",
+      "size": 1189
+    },
+    "assets/environment/villa_living/pendant_linear.gltf": {
+      "sha": "7d61ab686665000757b14123757758799006c40d",
+      "size": 83014
+    },
+    "assets/environment/villa_living/pendant_linear.gltf.import": {
+      "sha": "51d0749996e5c177c213ee41559b688c8594c871",
+      "size": 1192
+    },
+    "assets/environment/villa_living/pendant_round.gltf": {
+      "sha": "4babfb0a463013946aaae56f4c109f001f274cc5",
+      "size": 54281
+    },
+    "assets/environment/villa_living/pendant_round.gltf.import": {
+      "sha": "582a2b6d773dc3cd46e8f4ae173cc7e01eb2279c",
+      "size": 1189
+    },
+    "assets/environment/villa_living/plant_large.gltf": {
+      "sha": "137a33c352ef030ae8ce6ad3f3126cfcd48e1584",
+      "size": 268103
+    },
+    "assets/environment/villa_living/plant_large.gltf.import": {
+      "sha": "a52ca9a465d0c6aabfaf6cd1d11df673cde7a688",
+      "size": 1183
+    },
+    "assets/environment/villa_living/relief_art.gltf": {
+      "sha": "a6c0200294d81af1ac3ac2990a93180389a809d1",
+      "size": 190338
+    },
+    "assets/environment/villa_living/relief_art.gltf.import": {
+      "sha": "4873a5f8b37b9c526b6358bce39477f0740f47a3",
+      "size": 1179
+    },
+    "assets/environment/villa_living/rug.gltf": {
+      "sha": "d2593a7bdf192841bc44e34eb80a378b332858b8",
+      "size": 164402
+    },
+    "assets/environment/villa_living/rug.gltf.import": {
+      "sha": "932a107d8120bbe3c5e84e5dd9d857dea5d95c69",
+      "size": 1159
+    },
+    "assets/environment/villa_living/shell.gltf": {
+      "sha": "6ff91605854cd3534c56a2ce323af6c3960528fd",
+      "size": 74551
+    },
+    "assets/environment/villa_living/shell.gltf.import": {
+      "sha": "a36a6aa71f99afc7bceeafb8b69c87af921f4f74",
+      "size": 1165
+    },
+    "assets/environment/villa_living/side_table.gltf": {
+      "sha": "f11fef536facff4693195c640cc6b5ab440ab5d4",
+      "size": 40507
+    },
+    "assets/environment/villa_living/side_table.gltf.import": {
+      "sha": "5fbafa426c7e39c9fe0abbc96bbb88f9feaeede7",
+      "size": 1180
+    },
+    "assets/environment/villa_living/sideboard.gltf": {
+      "sha": "74f32614239e9314890339aaabddfea39592bcc5",
+      "size": 149037
+    },
+    "assets/environment/villa_living/sideboard.gltf.import": {
+      "sha": "e73e5e5aab2299b0bf5788db0d5cce8b00a26772",
+      "size": 1177
+    },
+    "assets/environment/villa_living/sofa.gltf": {
+      "sha": "9574f76471451f5bb50dda14fb92a9f7ef36f97f",
+      "size": 322761
+    },
+    "assets/environment/villa_living/sofa.gltf.import": {
+      "sha": "a582b1ada0e716d8af3c450409cb788bd0836708",
+      "size": 1162
+    },
+    "assets/environment/villa_living/staircase.gltf": {
+      "sha": "0477518ba8e973b2e3a5e10dac55fb51e11742da",
+      "size": 334029
+    },
+    "assets/environment/villa_living/staircase.gltf.import": {
+      "sha": "b7d98ef3e9105869bbcaec7b66d08f7c64f2df76",
+      "size": 1177
+    },
+    "assets/environment/villa_living/surfaces.gltf": {
+      "sha": "70376823bfa8f38f3a72b74eb1502f634f71b055",
+      "size": 13852
+    },
+    "assets/environment/villa_living/surfaces.gltf.import": {
+      "sha": "974b2097cd02a1d90d98b4076dfa3569d1c89504",
+      "size": 1174
+    },
+    "scripts/dev/level_sample_lab.gd": {
+      "sha": "38e1877f4fa51088fd8de0e4662f948a654575fe",
+      "size": 5308
+    },
+    "scripts/dev/level_sample_lab.gd.uid": {
+      "sha": "105fb7fbd9c0e0a3afdbb92783b9ffc70d01b08b",
+      "size": 20
+    },
+    "scripts/dev/villa_art_slice.gd": {
+      "sha": "20e4e2af8e2ea7fdb221f0733627d1a92692daa2",
+      "size": 11185
+    },
+    "scripts/dev/villa_art_slice.gd.uid": {
+      "sha": "f1950c544866a20eaddee5f2c2f6020895a62cda",
+      "size": 20
+    },
+    "scripts/dev/villa_service_slice.gd": {
+      "sha": "b7787bd372684e405af831d85ec4e7c0dbe3f9e7",
+      "size": 2643
+    },
+    "tools/art/build_m0_sample.py": {
+      "sha": "22c2987fc93c54da009b6acfecdf96cce7db21b0",
+      "size": 8248
+    },
+    "tools/art/build_villa_living.py": {
+      "sha": "e7f971c4fa117533ae6c3a7939e47cd6cc159d6f",
+      "size": 38321
+    },
+    "tools/art/build_villa_service.py": {
+      "sha": "c41258d3397034b4b1f29b5061e3085c37f9d6aa",
+      "size": 16347
+    },
+    "tools/art/check_villa_service_source.py": {
+      "sha": "4cca8326a6a15ab7f79e95f2f645991570569bc3",
+      "size": 1630
+    },
+    "tools/art/embed_gltf.py": {
+      "sha": "fc0ee6be0a1b28f636447f6dceeeec25dc030893",
+      "size": 2818
+    },
+    "tools/art/prepare_villa_service_runtime.py": {
+      "sha": "c91fd5764b19aff5dca3b1806632d85f6fbaac8c",
+      "size": 3343
+    },
+    "tools/art/prepare_villa_textures.py": {
+      "sha": "ec5118b42de791009933a9c95d32fea808dde1aa",
+      "size": 5344
+    },
+    "scenes/dev/level_sample_lab.tscn": {
+      "sha": "34d1f1da6801fb993fce2b55c8a849c1a177103c",
+      "size": 185
+    },
+    "scenes/dev/villa_art_slice.tscn": {
+      "sha": "48a03d642600545b484869706b894e4654fe1d28",
+      "size": 183
+    },
+    "scenes/dev/villa_service_slice.tscn": {
+      "sha": "7de17f355ca173926e14af500e8e68d3cb1c6ad3",
+      "size": 191
+    },
+    "scripts/characters/v2/character_v2.gd": {
+      "sha": "841cef7c2ea4dc43cbb68dd1dc2dbe9aa833404c",
+      "size": 5997
+    },
+    "scripts/characters/v2/character_v2.gd.uid": {
+      "sha": "f6f4463b1c0be296680e0519d16adf9707e5cb69",
+      "size": 20
+    },
+    "scripts/characters/v2/character_v2_lab.gd": {
+      "sha": "2ad2b0f88b05dd8f76eb03dd51151964b8380c84",
+      "size": 7763
+    },
+    "scripts/characters/v2/character_v2_lab.gd.uid": {
+      "sha": "97672ca58bb97724387979701095f3d428af850e",
+      "size": 20
+    },
+    "tests/support/nav_audit_contract.gd": {
+      "error": "HTTPError"
+    },
+    "tests/support/nav_audit_contract.gd.uid": {
+      "error": "HTTPError"
+    },
+    "scripts/lab/prop_lab.gd": {
+      "error": "HTTPError"
+    },
+    "scripts/lab/prop_lab.gd.uid": {
+      "error": "HTTPError"
+    },
+    "tests/tools/draw_floorplan.py": {
+      "error": "HTTPError"
+    },
+    "tests/tools/test_level_assets.py": {
+      "error": "HTTPError"
+    },
+    "tests/tools/test_map_audit_gate.py": {
+      "error": "HTTPError"
+    },
+    "tests/tools/test_regression_runner.py": {
+      "error": "HTTPError"
+    },
+    "tests/tools/test_villa_assets.py": {
+      "error": "HTTPError"
+    },
+    "data/art/villa_texture_sources.json": {
+      "sha": "fdc85b96c0dd32c14edb4e549fc07e7e8cd89010",
+      "size": 13416
+    }
+  },
+  "notes": "Auxiliary stale-link download failures retained. QA-only modifications occur after restore. No signed URLs or credentials are published."
+}

@@ -96,6 +96,7 @@ func _run() -> void:
             await get_tree().physics_frame
         _ok(door.open_frac > .99 and space.intersect_ray(query).is_empty(),"production animated leaf really opens: " + row.id)
     sample.door.restore_to(sample.door.global_position,Door.FULL_ANGLE,1)
+    _configure_sample(sample)
     var ready: Dictionary = await ServiceBuilder.bake(sample.root)
     _ok(ready.ready,"combined static source baked and navigation server query-ready")
     print("[SERVICE-NAV] ",ready)

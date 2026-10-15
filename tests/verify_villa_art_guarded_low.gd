@@ -1,0 +1,8 @@
+extends "res://tests/verify_villa_art.gd"
+## QA applies new policy to the full imported fixture, then traverses in Low.
+## It does not change the legacy production Base/preview or actor parameters.
+const FullLightContract = preload("res://tests/villa_runtime_light_contract.gd")
+func _configure_sample(sample: Dictionary) -> void:
+    for result in FullLightContract.verify(sample, 11, 5):
+        _ok(result[0], result[1])
+    print("[GUARDED-LOW-TRAVERSAL] fixture=art quality=Low")

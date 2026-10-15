@@ -36,8 +36,15 @@ func _build() -> void:
     ready_for_input = true
     _status()
 
+static func _action_key(action: String) -> String:
+    for event in InputMap.action_get_events(action):
+        if event is InputEventKey:
+            var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+            return OS.get_keycode_string(key)
+    return "unbound"
+
 func _status() -> void:
-    status.text = "SERVICE WING / isolated art preview, NOT mission\nWASD / F doors / flashlight: L | F1 front, F2 rear, F3 side (preview reset)\nF6 practical lights / F7 quality (%s) / Esc return" % ("Low" if low else "Balanced")
+    status.text = "SERVICE WING / isolated art preview, NOT mission\nWASD / %s doors / flashlight: %s | F1 front, F2 rear, F3 side (preview reset)\nF6 practical lights / F7 quality (%s) / Esc return" % [_action_key("interact"), _action_key("flashlight"), "Low" if low else "Balanced"]
 
 func _unhandled_input(event: InputEvent) -> void:
     if not event is InputEventKey or not event.pressed or event.echo:

@@ -1,0 +1,5 @@
+SERVICE_SOURCE_REOPEN_OK {"scope": "native_source_separate_process_reopen_only", "service_editable_mesh_objects": 232, "packed_used_images": 15, "removed_base_walls_absent": true, "external_linked_objects": false, "gameplay_accepted": false}
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:38:15)
+Read blend: "/data/villa-authoring-rebuild/art_sources/villa_service.generated.blend"
+
+Blender quit

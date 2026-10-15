@@ -1,0 +1,174 @@
+INFO Draco mesh compression is available, use library at /data/tools/blender/blender-4.5.3-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+07:52:51 | INFO: Starting glTF 2.0 export
+07:52:51 | INFO: Extracting primitive: Cube.514
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.515
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.516
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.517
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.518
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.519
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.520
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.521
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.522
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.523
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.524
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.525
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.526
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.527
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.528
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.529
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.530
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.531
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.532
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.533
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.534
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.535
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.536
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.537
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.538
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.539
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.540
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Extracting primitive: Cube.541
+07:52:51 | INFO: Primitives created: 1
+07:52:51 | INFO: Finished glTF 2.0 export in 0.15445208549499512 s
+
+07:52:52 | INFO: Starting glTF 2.0 export
+07:52:52 | INFO: Extracting primitive: Cube.542
+07:52:52 | INFO: Primitives created: 1
+07:52:52 | INFO: Extracting primitive: Cube.543
+07:52:52 | INFO: Primitives created: 1
+07:52:52 | INFO: Extracting primitive: Cube.544
+07:52:52 | INFO: Primitives created: 1
+07:52:52 | INFO: Extracting primitive: Cube.545
+07:52:52 | INFO: Primitives created: 1
+07:52:52 | INFO: Extracting primitive: Cube.546
+07:52:52 | INFO: Primitives created: 1
+07:52:52 | INFO: Extracting primitive: Cube.547
+07:52:52 | INFO: Primitives created: 1
+07:52:52 | INFO: Extracting primitive: Cube.548
+07:52:52 | INFO: Primitives created: 1
+07:52:52 | INFO: Finished glTF 2.0 export in 0.09694981575012207 s
+
+07:52:53 | INFO: Starting glTF 2.0 export
+07:52:53 | INFO: Extracting primitive: Cube.549
+07:52:53 | INFO: Primitives created: 1
+07:52:53 | INFO: Extracting primitive: Cube.570
+07:52:53 | INFO: Primitives created: 1
+07:52:53 | INFO: Extracting primitive: Cube.582
+07:52:53 | INFO: Primitives created: 1
+07:52:53 | INFO: Finished glTF 2.0 export in 0.07042694091796875 s
+
+07:52:54 | INFO: Starting glTF 2.0 export
+07:52:54 | INFO: Extracting primitive: Cube.584
+07:52:54 | INFO: Primitives created: 1
+07:52:54 | INFO: Extracting primitive: Cube.589
+07:52:54 | INFO: Primitives created: 1
+07:52:54 | INFO: Extracting primitive: Cylinder.266
+07:52:54 | INFO: Primitives created: 1
+07:52:54 | INFO: Extracting primitive: Cube.595
+07:52:54 | INFO: Primitives created: 1
+07:52:54 | INFO: Extracting primitive: Cube.607
+07:52:54 | INFO: Primitives created: 1
+07:52:54 | INFO: Extracting primitive: Cube.611
+07:52:54 | INFO: Primitives created: 1
+07:52:54 | INFO: Extracting primitive: Cube.618
+07:52:54 | INFO: Primitives created: 1
+07:52:54 | INFO: Finished glTF 2.0 export in 0.06676721572875977 s
+
+07:52:54 | INFO: Starting glTF 2.0 export
+07:52:54 | INFO: Extracting primitive: Cube.623
+07:52:54 | INFO: Primitives created: 1
+07:52:54 | INFO: Extracting primitive: Cube.624
+07:52:54 | INFO: Primitives created: 1
+07:52:54 | INFO: Extracting primitive: Cube.625
+07:52:54 | INFO: Primitives created: 1
+07:52:54 | INFO: Extracting primitive: Cylinder.279
+07:52:54 | INFO: Primitives created: 1
+07:52:54 | INFO: Extracting primitive: UtensilPot.001
+07:52:54 | INFO: Primitives created: 1
+07:52:54 | INFO: Finished glTF 2.0 export in 0.055800437927246094 s
+
+07:52:55 | INFO: Starting glTF 2.0 export
+07:52:55 | INFO: Extracting primitive: Cube.629
+07:52:55 | INFO: Primitives created: 1
+07:52:55 | INFO: Extracting primitive: Cube.630
+07:52:55 | INFO: Primitives created: 1
+07:52:55 | INFO: Finished glTF 2.0 export in 0.06051921844482422 s
+
+07:52:55 | INFO: Starting glTF 2.0 export
+07:52:55 | INFO: Extracting primitive: Cube.632
+07:52:55 | INFO: Primitives created: 1
+07:52:55 | INFO: Extracting primitive: InsulatedHeater.001
+07:52:55 | INFO: Primitives created: 1
+07:52:55 | INFO: Extracting primitive: Cylinder.287
+07:52:55 | INFO: Primitives created: 1
+07:52:55 | INFO: Extracting primitive: Cube.636
+07:52:55 | INFO: Primitives created: 1
+07:52:55 | INFO: Extracting primitive: Cube.638
+07:52:55 | INFO: Primitives created: 1
+07:52:55 | INFO: Extracting primitive: Cube.647
+07:52:55 | INFO: Primitives created: 1
+07:52:55 | INFO: Finished glTF 2.0 export in 0.0574641227722168 s
+
+07:52:56 | INFO: Starting glTF 2.0 export
+07:52:56 | INFO: Extracting primitive: Cube.648
+07:52:56 | INFO: Primitives created: 1
+07:52:56 | INFO: Extracting primitive: Cube.649
+07:52:56 | INFO: Primitives created: 1
+07:52:56 | INFO: Extracting primitive: Cube.653
+07:52:56 | INFO: Primitives created: 1
+07:52:56 | INFO: Extracting primitive: Cube.655
+07:52:56 | INFO: Primitives created: 1
+07:52:56 | INFO: Extracting primitive: Cylinder.303
+07:52:56 | INFO: Primitives created: 1
+07:52:56 | INFO: Finished glTF 2.0 export in 0.05702805519104004 s
+
+07:52:57 | INFO: Starting glTF 2.0 export
+07:52:57 | INFO: Extracting primitive: Cube.656
+07:52:57 | INFO: Primitives created: 1
+07:52:57 | INFO: Extracting primitive: Cube.660
+07:52:57 | INFO: Primitives created: 1
+07:52:57 | INFO: Extracting primitive: Cube.665
+07:52:57 | INFO: Primitives created: 1
+07:52:57 | INFO: Extracting primitive: Cube.666
+07:52:57 | INFO: Primitives created: 1
+07:52:57 | INFO: Finished glTF 2.0 export in 0.06618165969848633 s
+
+07:52:57 | INFO: Starting glTF 2.0 export
+07:52:57 | INFO: Extracting primitive: Cube.677
+07:52:57 | INFO: Primitives created: 1
+07:52:57 | INFO: Extracting primitive: Cube.678
+07:52:57 | INFO: Primitives created: 1
+07:52:57 | INFO: Finished glTF 2.0 export in 0.04864859580993652 s
+
+Info: No new files have been packed
+Info: Saved as "villa_service.generated.blend"
+SERVICE_BUILD_OK {"modules": 10, "triangles": 28656, "bytes": 1290348}
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:38:15)
+Read blend: "/data/villa-authoring-rebuild/art_sources/villa_living.generated.blend"
