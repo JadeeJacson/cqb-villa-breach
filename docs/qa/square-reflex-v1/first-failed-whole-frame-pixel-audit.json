@@ -1,0 +1,60 @@
+{
+  "engine": "4.7.2-stable (official)",
+  "records": [
+    {
+      "cpu_visible": true,
+      "eye_distance_m": 0.127000002190471,
+      "model": "sq01_frameless",
+      "passed": true,
+      "png": "sq01_frameless_near.png",
+      "red_pixels": 32,
+      "state": "near"
+    },
+    {
+      "cpu_visible": true,
+      "eye_distance_m": 0.254000006243587,
+      "model": "sq01_frameless",
+      "passed": true,
+      "png": "sq01_frameless_far.png",
+      "red_pixels": 12,
+      "state": "far"
+    },
+    {
+      "cpu_visible": false,
+      "eye_distance_m": 0.127000002190471,
+      "model": "sq01_frameless",
+      "passed": false,
+      "png": "sq01_frameless_offset.png",
+      "red_pixels": 21,
+      "state": "offset"
+    },
+    {
+      "cpu_visible": true,
+      "eye_distance_m": 0.127000002190471,
+      "model": "sq02_thinframe",
+      "passed": true,
+      "png": "sq02_thinframe_near.png",
+      "red_pixels": 32,
+      "state": "near"
+    },
+    {
+      "cpu_visible": true,
+      "eye_distance_m": 0.254000006243587,
+      "model": "sq02_thinframe",
+      "passed": true,
+      "png": "sq02_thinframe_far.png",
+      "red_pixels": 12,
+      "state": "far"
+    },
+    {
+      "cpu_visible": false,
+      "eye_distance_m": 0.127000002190471,
+      "model": "sq02_thinframe",
+      "passed": false,
+      "png": "sq02_thinframe_offset.png",
+      "red_pixels": 21,
+      "state": "offset"
+    }
+  ],
+  "scope": "six actual isolated Godot rendered states, not player ADS integration"
+}

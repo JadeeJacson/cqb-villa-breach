@@ -1,0 +1,6 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="PackedScene" path="res://assets/models/optics/square_reflex_v1/sq02_thinframe.gltf" id="1"]
+[ext_resource type="Script" path="res://scripts/optics/square_reflex_optic.gd" id="2"]
+[node name="sq02_thinframe" type="Node3D"]
+script = ExtResource("2")
+[node name="Geometry" parent="." instance=ExtResource("1")]

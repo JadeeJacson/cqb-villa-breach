@@ -1,0 +1,17 @@
+{
+  "version":"square-reflex-v1",
+  "unit":"metre",
+  "runtime_axes":"+X right, +Y up, -Z forward",
+  "variants":["sq01_frameless","sq02_thinframe"],
+  "mount_anchor":"OPTIC_Mount",
+  "aperture_anchor":"OPTIC_Aperture",
+  "reticle_surface":"LensReticleSurface",
+  "lens_center_m":[0,0.028,-0.00856],
+  "aperture_half_size_m":[0.015,0.013],
+  "aperture_corner_radius_m":0.0015,
+  "rail_clamp_datum_m":[0,0.0075,0],
+  "ak_candidate_fit":{"reference_commit":"b4f7020e0afa8b20b10e1fa5faa45646ef8fab89","reference_file":"assets/models/weapons/realism_v1/ak/core.gltf","rail_position_m":[0,0.0991,-0.015],"optic_position_m":[0,0.1066,-0.015],"scope":"core-only fit preview; unchanged weapon mesh; not production/player/mechanical acceptance"},
+  "reticle_scope":"runtime lens shader in tscn; geometry-only gltf/glb has no baked dot",
+  "nominal_diameter_moa":6,
+  "readability_floor_radius_px":1.75
+}
