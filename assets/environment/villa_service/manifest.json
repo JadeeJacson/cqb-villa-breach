@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "stage": "authoring_checkpoint_not_runtime_integrated",
+  "blender_version": "4.5.4 LTS",
+  "assets": [
+    {
+      "id": "service_shell",
+      "file": "service_shell.gltf",
+      "bytes": 52918,
+      "sha256": "aab5ec0cd30bc9c2f57dcafb6ecc8d83a7c93e1bd8d8e40452d706b9914285da",
+      "triangles": 336,
+      "meshes": 28
+    },
+    {
+      "id": "service_floors",
+      "file": "service_floors.gltf",
+      "bytes": 13921,
+      "sha256": "e415290b80f7ca34287606efd02c958ac3eaa68ebebf8c8c35a72107d1a95c27",
+      "triangles": 84,
+      "meshes": 7
+    },
+    {
+      "id": "service_joinery",
+      "file": "service_joinery.gltf",
+      "bytes": 254318,
+      "sha256": "42913c790f28fcdad00d07310e4ce843e3bd3945ead9964197230a34be032f8c",
+      "triangles": 6580,
+      "meshes": 35
+    },
+    {
+      "id": "kitchen_cabinets",
+      "file": "kitchen_cabinets.gltf",
+      "bytes": 370323,
+      "sha256": "54486573ae67891820860d0a0bb441f7bb46d8c49617d200f3333f2c1b6b2cb1",
+      "triangles": 8084,
+      "meshes": 56
+    },
+    {
+      "id": "kitchen_island",
+      "file": "kitchen_island.gltf",
+      "bytes": 100349,
+      "sha256": "72218a4ecd5c1b8ca73d84b2a5caf5bbb51da7e8e1aa280d556aaab0d20d7e74",
+      "triangles": 2132,
+      "meshes": 16
+    },
+    {
+      "id": "kitchen_fridge",
+      "file": "kitchen_fridge.gltf",
+      "bytes": 33318,
+      "sha256": "dbd184b554a4f56d710edba8d47fda09d16f89289025d65170d90852caf0353b",
+      "triangles": 652,
+      "meshes": 5
+    },
+    {
+      "id": "utility_equipment",
+      "file": "utility_equipment.gltf",
+      "bytes": 81362,
+      "sha256": "3cecfc516518ec52a51b7d6fbe3c1709c3eba5e529a900aa2e5f240c0d905f14",
+      "triangles": 1396,
+      "meshes": 20
+    },
+    {
+      "id": "garage_workbench",
+      "file": "garage_workbench.gltf",
+      "bytes": 157535,
+      "sha256": "043330f53001d68169b8dab8a88c338e3befed75579a38137f8f650e491638c9",
+      "triangles": 3340,
+      "meshes": 30
+    },
+    {
+      "id": "garage_shelf",
+      "file": "garage_shelf.gltf",
+      "bytes": 136457,
+      "sha256": "932717c6d2e28a589825d4917b816ace3413da67f62cbfe059d2a77ddb822dc9",
+      "triangles": 3420,
+      "meshes": 21
+    },
+    {
+      "id": "service_luminaires",
+      "file": "service_luminaires.gltf",
+      "bytes": 66753,
+      "sha256": "38867a1d7905f1644722847c36a9fede50b631f5047c87d7c8655d0dc53e16c5",
+      "triangles": 1504,
+      "meshes": 8
+    }
+  ],
+  "shared_PBR_binding": "requires existing villa material catalogs plus VS_Counter stone; runtime adapter pending",
+  "binary_source": "art_sources/villa_service.generated.blend; generated binary not Git LFS versioned",
+  "source_sha256": {
+    "tools/art/build_villa_service.py": "b8b269414b01fc8cd049dd228aed19985c6e5c6d7d9f5723d6b0a65baea0a5e0",
+    "data/levels/villa_service_wing.json": "0315567ad653fa77aef0085b659e54cc90943d1051b941750e0ccb6086f71a73",
+    "tools/art/build_villa_living.py": "912087ff2e38096b6b4ab57f64b9d7ee7c061be205a87cf9c57bd0417388c9c6",
+    "data/levels/villa_living_wing.json": "6235c136ad6bc1d77e861ca1203b017b619f03ac14b4b694de826c0caf698c02"
+  },
+  "production_runtime_changed": false
+}

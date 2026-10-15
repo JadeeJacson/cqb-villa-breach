@@ -30,7 +30,15 @@ def group(name):
  begin(name);modules[name]=namespace['CURRENT']
 def fixture(id):return next(r for r in spec['fixtures'] if r['id']==id)
 def cabinet(id,front='x'):
- r=fixture(id);x,y,z=r['center'];w,h,d=r['size'];box(id+'Carcass',[x,y,z],[w,h,d],'VL_Walnut',.012)
+ r=fixture(id);x,y,z=r['center'];w,h,d=r['size']
+ # Panel carcass leaves the sink cavity empty; collision remains a coarse body.
+ box(id+'BasePanel',[x,.15,z],[w,.04,d],'VL_Walnut',.004)
+ if front=='x':
+  box(id+'BackPanel',[x-w/2+.02,y,z],[.04,h,d],'VL_Walnut',.004)
+  for zz in [z-d/2+.02,z+d/2-.02]:box(id+'EndPanel',[x,y,zz],[w,h,.04],'VL_Walnut',.004)
+ else:
+  box(id+'BackPanel',[x,y,z-d/2+.02],[w,h,.04],'VL_Walnut',.004)
+  for xx in [x-w/2+.02,x+w/2-.02]:box(id+'EndPanel',[xx,y,z],[.04,h,d],'VL_Walnut',.004)
  if front=='x':
   for j in range(round(d/.55)):
    zz=z-d/2+(j+.5)*d/round(d/.55);box(id+'Inset',[x+w/2+.012,y,zz],[.028,h-.09,d/round(d/.55)-.025],'VS_Paint',.008);rod(id+'Pull',[x+w/2+.035,y+.1,zz-.07],[x+w/2+.035,y+.1,zz+.07],.004,'VL_Brass')
@@ -157,7 +165,7 @@ for name,items in modules.items():
  for ob in copies:bpy.data.objects.remove(ob,do_unlink=True)
 assert sum(e['triangles'] for e in entries)<=spec['budget']['service_triangles']
 assert sum(e['bytes'] for e in entries)<=spec['budget']['service_gltf_bytes']
-manifest={'version':1,'stage':spec['stage'],'blender_version':bpy.app.version_string,'assets':entries,'shared_PBR_binding':'requires existing villa material catalogs plus VS_Counter stone; runtime adapter pending','binary_source':'art_sources/villa_service.generated.blend; generated binary not Git LFS versioned','source_sha256':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),spec_path,base,root/spec['base_spec']]},'production_runtime_changed':False}
+manifest={'version':1,'stage':spec['stage'],'blender_version':bpy.app.version_string,'assets':entries,'shared_PBR_binding':'requires existing villa material catalogs plus VS_Counter stone; runtime adapter pending','binary_source':'art_sources/villa_service.generated.blend; generated binary not Git LFS versioned','source_sha256':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__).resolve(),spec_path,base,root/spec['base_spec']]},'production_runtime_changed':False}
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(root/'art_sources/villa_service.generated.blend'),compress=True)
 print('SERVICE_BUILD_OK',json.dumps({'modules':len(entries),'triangles':sum(e['triangles'] for e in entries),'bytes':sum(e['bytes'] for e in entries)}),flush=True)
