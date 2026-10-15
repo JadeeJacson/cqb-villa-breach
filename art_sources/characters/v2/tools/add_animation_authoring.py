@@ -88,13 +88,10 @@ for n in digits:
  a.data.collections['03 · Mechanisms (do not animate)'].assign(b)
 for side in ['L','R']:a.data.collections['01 · IK targets & poles'].assign(a.data.bones['CTRL_ankle_articulation.'+side])
 a['Limb_IK']=1.;a['Rig_version']='animation-authoring-v2';a['Rig_scope']='164-bone full FK + 4 limb IK + 10 digit curl/splay pairs + ankle pitch/bank. No facial performance rig, IK/FK auto-match, foot locking or reload events.';a.update_tag();bpy.context.view_layer.update()
-print('ANKLE_DEBUG', [(n,list(a.data.bones[n].matrix_local.to_quaternion()),list(a.pose.bones[n].matrix_basis.to_quaternion()),list(a.pose.bones[n].rotation_euler)) for n in ['CTRL_foot_ik.L','CTRL_ankle_articulation.L']],flush=True)
-print('FOOT_MATRICES',[(n,list(a.pose.bones[n].head),list(a.pose.bones[n].matrix.to_quaternion())) for n in ['foot.L','CTRL_FK_foot.L','CTRL_foot_ik.L','CTRL_ankle_articulation.L','CTRL_FK_toe3-1.L']],list(ref['foot.L'].to_quaternion()),flush=True)
 error=max((a.pose.bones[n].head-ref[n].translation).length for n in names)
 rest_error=max(abs(rest[n][i][j]-a.data.bones[n].matrix_local[i][j]) for n in names for i in range(4) for j in range(4))
 report={'deform_bones':164,'fk_controls':len(names),'digit_mechanisms':len(digits),'ankle_controls':2,'rest_matrix_error':rest_error,'initial_head_error_m':error,'source_sha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest(),'scope':'Native animation authoring, not finished gameplay animation'}
 (ROOT/'diagnostics/animation_authoring_build.json').write_text(json.dumps(report,indent=2)+'\n')
-print('LARGEST_ERRORS',sorted([(n,(a.pose.bones[n].head-ref[n].translation).length,list(a.pose.bones['CTRL_FK_'+n].head),list(ref[n].translation)) for n in names],key=lambda x:-x[1])[:5],flush=True)
 if rest_error>1e-6 or error>.001:raise RuntimeError('Authoring controls changed original ready anatomy: '+str(report))
 bpy.data.texts.new('ANIMATION AUTHORING — start here').write('Body_FK=1 enables CTRL_FK body/digits. Limb_IK=1 overrides limbs with targets/poles.\nWrist FK properties Curl_1..5 / Splay_1..5 are additive; zero preserves snapped pose, manual FK remains available.\nFoot IK properties Ankle_pitch / Ankle_bank are ankle rotations, not foot roll pivots or automatic contact.\nShow collections 04/05/06 for body, fingers and toes. Controls are native constraints and drivers; no Python callback.\nFor original clips turn BOTH Body_FK and Limb_IK off. Targets start at ready frame 1; no auto match.\nSave manual work under a NEW non-generated filename.\n')
 bpy.ops.wm.save_as_mainfile(filepath=str(OUTPUT),compress=True);print('ANIMATION_AUTHORING_DONE',json.dumps(report),flush=True)
