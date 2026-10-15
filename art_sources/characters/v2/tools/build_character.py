@@ -488,6 +488,7 @@ def safe_index(q_hand,weapon_q):
   pose_bone_orientation(name,pb.head.copy(),current.rotation_difference(wanted)@q_hand)
 
 def pose(kind,t=0):
+ global aim_weapon_frame
  reset();phase=t*2*pi
  drop=.025 if kind=='walk' else 0;back=0
  if kind in ['crouch','crouch_walk']:drop=.31;back=.16
@@ -510,12 +511,44 @@ def pose(kind,t=0):
  scan=.18*sin(phase) if kind=='look' else 0
  p.matrix=Matrix.Translation(m.translation)@Quaternion((0,0,1),-body_yaw+scan).to_matrix().to_4x4()@m.to_3x3().to_4x4()
  bpy.context.view_layer.update()
+ if kind=='aim':
+  # Raise the anatomical right shoulder, not the whole mesh or pad geometry.
+  p=arm.pose.bones['clavicle.R'];m=p.matrix.copy()
+  p.matrix=Matrix.Translation(m.translation)@Quaternion((0,1,0),math.radians(22)).to_matrix().to_4x4()@m.to_3x3().to_4x4()
+  bpy.context.view_layer.update()
  pitch=READY_PITCH_DEG if kind in ['ready','look','walk'] else 7 if kind in ['crouch','crouch_walk'] else 0
- weapon_q=Quaternion((1,0,0),math.radians(pitch))
+ weapon_q=Quaternion((0,0,1),math.radians(0))@Quaternion((1,0,0),math.radians(pitch))
  # Keep low-ready away from the carrier/radio rather than translating back
  # through the shoulder straps.
  low=Vector((0,-.015,-.085)) if kind in ['ready','look','walk'] else Vector()
  hold=Matrix.Translation(grips['R']+Vector((0,back,-drop+bob))+low)@weapon_q.to_matrix().to_4x4()@Matrix.Translation(-grips['R'])
+ if kind=='aim':
+  hold=Matrix.Translation(Vector((.045,.080,.015)))@hold
+  # Bend the neck around its real pivot; never translate the head or eye mesh.
+  # Solve transverse pupil position using two angular DOFs, then aim the eyes.
+  neck=arm.pose.bones['neck02'];base=neck.matrix.copy();angles=[-.45,.12]
+  target=hold@Vector((-.145,-.350-HOLD_FORWARD_M,1.572+.045))
+  transverse=weapon_q@Vector((1,0,0))
+  def pupil_at(roll,pitch):
+   rotation=Quaternion((1,0,0),pitch)@Quaternion((0,1,0),roll)
+   neck.matrix=Matrix.Translation(base.translation)@rotation.to_matrix().to_4x4()@base.to_3x3().to_4x4()
+   bpy.context.view_layer.update()
+   eye=arm.pose.bones['eye.R']
+   return eye.head+weapon_q@Vector((0,-.013,-.0002))
+  for iteration in range(12):
+   v=pupil_at(*angles);error=Vector(((v-target).dot(transverse),v.z-target.z))
+   if error.length<.00001:break
+   eps=.0001;u=pupil_at(angles[0]+eps,angles[1]);w=pupil_at(angles[0],angles[1]+eps)
+   jac=Matrix((((u-v).dot(transverse)/eps,(w-v).dot(transverse)/eps),((u.z-v.z)/eps,(w.z-v.z)/eps)))
+   delta=jac.inverted()@error
+   angles=[angles[i]-max(-.10,min(.10,delta[i])) for i in range(2)]
+   if max(abs(v) for v in angles)>math.radians(40):raise RuntimeError('Aim neck bend exceeds 40deg study bound '+str(angles)+' error='+str(tuple(error)))
+  else:raise RuntimeError('Aim pupil solve did not converge')
+  pupil_at(*angles)
+  for side in ['R','L']:
+   eye=arm.pose.bones['eye.'+side];pose_bone_orientation(eye.name,eye.head.copy(),weapon_q)
+
+ aim_weapon_frame=hold.copy()
  for s in ['L','R']:
   sign=1 if s=='L' else -1;foot=basefeet[s].copy();footq=None
   if kind in ['walk','crouch_walk']:
@@ -576,13 +609,17 @@ tube('Rifle_Barrel',[(-.145,-.707,1.49),(-.145,-.873,1.49)],.011,metal,'wrist.R'
 tube('Rifle_Muzzle',[(-.145,-.858,1.49),(-.145,-.899,1.49)],.016,metal,'wrist.R',16)
 cube('Rifle_Rail',(-.145,-.465,1.534),(.048,.33,.012),metal,'wrist.R',.002)
 for j in range(13):cube('Rifle_RailTooth',(-.145,-.310-j*.022,1.542),(.051,.010,.010),metal,'wrist.R',.001)
-cube('Rifle_Optic',(-.145,-.350,1.572),(.038,.043,.052),polymer,'wrist.R',.009)
+# Same study optic envelope, now an actual sight opening rather than a solid block.
+for sign in [-1,1]:
+ cube('Rifle_Optic_Side',(-.145+sign*.015,-.350,1.572),(.008,.043,.052),polymer,'wrist.R',.001)
+ cube('Rifle_Optic_Horizontal',(-.145,-.350,1.572+sign*.022),(.022,.043,.008),polymer,'wrist.R',.001)
 tube('Rifle_TriggerGuard',[(-.145,-.394,1.467),(-.145,-.424,1.467),(-.145,-.426,1.446),(-.145,-.395,1.446)],.003,metal,'wrist.R',8)
 inv=rest['wrist.R'] @ arm.pose.bones['wrist.R'].matrix.inverted()
+optic_axis_bind=list(inv.to_3x3()@aim_weapon_frame.to_3x3()@Vector((0,1,0)))
 for o in [o for o in export_objs if o not in before]:
  tag=o.data.attributes.new('qa_part','INT','FACE')
- for face in tag.data:face.value=1 if o.name.startswith('Rifle_Stock') else 2 if o.name.startswith('Rifle_Buttpad') else 0
- for v in o.data.vertices:v.co=inv@(v.co+Vector((0,-HOLD_FORWARD_M,.045)))
+ for face in tag.data:face.value=1 if o.name.startswith('Rifle_Stock') else 2 if o.name.startswith('Rifle_Buttpad') else 3 if o.name.startswith('Rifle_Optic') else 0
+ for v in o.data.vertices:v.co=inv@(aim_weapon_frame@(v.co+Vector((0,-HOLD_FORWARD_M,.045))))
  o.name='TrainingRifle_'+o.name;weapon.append(o)
 # Separate restrained-state prop; hidden in every other study clip.
 pose('cuffed',0)
@@ -611,6 +648,7 @@ def join_list(items,name):
  return o
 rigiditems=[o for o in gear if o not in weapon and o not in cuffparts]
 weaponobj=join_list(weapon,'TrainingRifle')
+weaponobj['optic_axis_bind']=optic_axis_bind
 cuffobj=join_list(cuffparts,'Cuffs')
 gearobj=join_list(rigiditems,'Equipment_BoneBound')
 export_objs=[body,shirt,pants,gloves,gearobj,weaponobj,cuffobj]
