@@ -47,7 +47,17 @@
 
 每条入口独立，不加总为全游戏。服务翼的门与实际 Player 10/Buddy 20 次路线、旧起居翼 Player 12/Buddy 24 次路线仍按原 fixture 运行；Low QA 覆盖真实节点反复切换后同样通行，输入 fixture 使用 viewport 分发而非人工物理键盘。以 regression-summary 和原日志为准。
 
-输入首轮虽为 14/0、exit 0，但退出时出现 2 个 ObjectDB 泄漏 WARNING，原日志保留。详细日志复查未出现警告；两次原命令复查分别为日志干净和再次出现同一 WARNING，均另存于 regression/input-recheck。已确认退出警告可间歇复现，尚未定位原因，不宣称已修复资源生命周期问题。四个完整通行入口日志无 ERROR/WARNING，输入首轮不标日志干净。
+输入首轮虽为 14/0、exit 0，但退出时出现 2 个 ObjectDB 泄漏 WARNING；后续有干净轮次也有同一警告。详细复查最终定位泄漏对象为 AudioStreamWAV / AudioStreamPlaybackWAV（4 个），证据全部保存于 regression/input-recheck。两个无节流 headless 帧可能在音频混音线程释放播放引用前结束，不能把短暂未复现标为修复。
+
+仅修改 QA 输入 fixture：stop_all 和两帧之后增加 0.2 秒真实时间等待，不修改生产 AudioManager/人物/武器或关闭实际动作。随后五次新跑均 14/0、exit 0、无 ERROR/WARNING（其中两次 verbose），见 regression/input-cleanup/summary.json。这是该 QA 退出清理的重复验证，不是生产音频输出/整个游戏生命周期已修复。
+
+## 完整家具画面
+
+新策略 14 张真实 640×360 完整视口按四张原尺寸拼图逐图观察，exit 0、无 ERROR/WARNING；实际相机 transform/FOV、当前相机身份与 15/15 灯节点计数见 integrated/captures.json，每图 SHA256/观察见 integrated/visual-review.json。这里不沿用前一阶段 960×540 图作为新代码画面成绩。
+
+落地灯、玄关灯、廊道灯、两段楼梯灯、完整起居翼家具、Balanced→Low→Balanced 和真实生产手电均有新帧。灯罩未让整灯熄灭；落地灯新增的天花环形遮光边界很明显，仍需后续造型/阴影边界改善。设备间管线投影锯齿/波纹仍在，本批没有改善该项。
+
+庭院完整场景机位只拍到外墙/邻窗，未拍到灯具本体，明确覆盖不足，不拿它验收庭院美术或漏光。GardenLow 的弱直射结论仅来自前述有效实墙/测光板/关灯/隐藏墙对照。之前两盏上层灯壳体 Low 偏黑仍待改善。本阶段不是全楼无串光或最终画质通过。
 
 ## 复现
 
@@ -63,4 +73,4 @@ godot --headless --path . res://tests/verify_villa_art_guarded_low.tscn
 godot --headless --path . res://tests/verify_villa_service_preview_input.tscn
 ```
 
-完整家具下的新保护名单画面须另外检查，不能用本页仪器图代替。主菜单/Esc、失败恢复、任务链、全游戏745、四生产图、Windows/4060、新 Low 性能、最终灯具造型和全楼无串光均未验收。本批不扩新房间；其他 agent 独立负责。
+完整家具下的新保护名单画面已另存 integrated，不能用仪器图替代整体画面验收。主菜单/Esc、失败恢复、任务链、全游戏745、四生产图、Windows/4060、新 Low 性能、最终灯具造型和全楼无串光均未验收。本批不扩新房间；其他 agent 独立负责。

@@ -78,5 +78,9 @@ func _run() -> void:
     AudioManager.stop_all()
     await get_tree().process_frame
     await get_tree().process_frame
+    # stop_all() requests teardown; two unthrottled headless frames can finish
+    # before the audio mix thread releases WAV playbacks. Allow real time to drain.
+    # QA fixture only: no production AudioManager edits or audio-output acceptance.
+    await get_tree().create_timer(.2).timeout
     print("[SERVICE-PREVIEW-INPUT] checks=%d failed=%d" % [checks, failures])
     get_tree().quit(failures)
