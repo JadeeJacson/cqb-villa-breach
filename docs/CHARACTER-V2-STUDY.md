@@ -54,3 +54,12 @@
 观察入口 start-character-v2-foot-contact-lab.bat，或 scenes/labs/character_v2_foot_contact_lab.tscn；详细门槛、命令、失败与证据见 docs/qa/character-v2-foot-contact/README.md。本片仅站定重心/轻屈膝支撑，非通用接地、heel/toe roll、步态或站蹲转换；鞋服接缝仍粗糙，未作最终美术验收。站↔蹲、举手↔跪下依次另做一组可验收转换，枪械接口稳定后再做真正换弹；并行枪械PR #5已出现，不接管/重做模型。整栋别墅、入口、任务行为与服务翼PR #3优先级和历史保留。
 
 主游戏verify/ops/UI/Buddy全量、Windows4060、真实音频、真实瞄准、事件/换弹、命中区/布娃娃/LOD/生产整合未验收；旧原入口本轮没有重新跑59项，不借用旧计数。GitHub Checks读取本轮403，不能称平台CI通过；仍仅正常merge，不绕保护。
+
+
+## 2026-10-15 追加：Character V2 × AK 动作联调（Draft）
+
+制作人已指定使用 AK；别墅由另一 agent 并行推进，本支线不修改其地图/任务/分支。工作分支 `feat/character-v2-ak-action-integration` 基于 PR #7 `4dca0e4`，以 PR #7 分支为 stacked Draft base；未合并 main，武器/人物原资源与生产 Enemy/Buddy/Hitboxes 未改。
+
+已实现独立 V2 持 AK、低准备/抬枪、两骨接触 IK、旧匣摇出/收纳/新匣挂入摇锁、父节点归属、一次性库存 demo 和拆匣前取消。程序化动作，不是新 Blender clip 或生产接入。详见 [人物×AK说明](CHARACTER-AK-INTEGRATION.md) 与 [QA日志](qa/character-ak-integration/README.md)。
+
+冷启动独立验收4521/0；实际722姿态的枪体网格顶点穿透候选0，故意穿透负例15条且exit1；6张实际Godot截图已查看归档。未验收完整表面接触/ADS/站蹲移动混合/生产射击弹药/Windows/全游戏；手指包握、肩颈蒙皮和弹袋位置有可见问题，故保持Draft。此条不改别墅优先级，不把旧历史状态覆盖成当前游戏进度。

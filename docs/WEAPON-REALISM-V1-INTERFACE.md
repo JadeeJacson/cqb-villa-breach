@@ -35,3 +35,12 @@
 |AR|117 / 33492|[0.071, 0.334, 0.809]|[-0.034, -0.1545, -0.521]|
 
 人物手指/贴肩/眼瞄、动画事件/reparent、生产第一/第三人称整合仍须联合验收。AR 镜片为候选表面显示，不是已经验收的 ADS 光学/准星。
+
+
+## 2026-10-15 追加：Character V2 × AK 动作联调（Draft）
+
+制作人已指定使用 AK；别墅由另一 agent 并行推进，本支线不修改其地图/任务/分支。工作分支 `feat/character-v2-ak-action-integration` 基于 PR #7 `4dca0e4`，以 PR #7 分支为 stacked Draft base；未合并 main，武器/人物原资源与生产 Enemy/Buddy/Hitboxes 未改。
+
+已实现独立 V2 持 AK、低准备/抬枪、两骨接触 IK、旧匣摇出/收纳/新匣挂入摇锁、父节点归属、一次性库存 demo 和拆匣前取消。程序化动作，不是新 Blender clip 或生产接入。详见 [人物×AK说明](CHARACTER-AK-INTEGRATION.md) 与 [QA日志](qa/character-ak-integration/README.md)。
+
+冷启动独立验收4521/0；实际722姿态的枪体网格顶点穿透候选0，故意穿透负例15条且exit1；6张实际Godot截图已查看归档。未验收完整表面接触/ADS/站蹲移动混合/生产射击弹药/Windows/全游戏；手指包握、肩颈蒙皮和弹袋位置有可见问题，故保持Draft。此条不改别墅优先级，不把旧历史状态覆盖成当前游戏进度。

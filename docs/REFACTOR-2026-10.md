@@ -524,3 +524,12 @@ Blender4.5.4 LTS 外观源/标准自包含 glTF，57网格/13,598三角形/5基�
 入口 start-realistic-weapon-lab.bat；独立场景 scenes/labs/realistic_weapon_lab.tscn。独特UV/磨损/法线烘焙、LOD/合批、人物与事件联合验收继续未完成。完整.blend LFS链、Windows4060/CI/主游戏全量回归未验收。照片仅参考可见外形，来源/许可留档，无商业模型/照片纹理/商标搬用。
 
 计划既有历史和整栋别墅/人物/并行服务翼成果保留；本片不改生产枪械/骨架/Enemy/Buddy/Hitboxes/地图/任务。详见 docs/WEAPON-REALISM-V1-INTERFACE.md 和 docs/qa/weapon-realism-v1/README.md。新文件普通增量PR，未强推或推本地合成历史，后续若合并只用普通merge并遵守保护。
+
+
+## 2026-10-15 追加：Character V2 × AK 动作联调（Draft）
+
+制作人已指定使用 AK；别墅由另一 agent 并行推进，本支线不修改其地图/任务/分支。工作分支 `feat/character-v2-ak-action-integration` 基于 PR #7 `4dca0e4`，以 PR #7 分支为 stacked Draft base；未合并 main，武器/人物原资源与生产 Enemy/Buddy/Hitboxes 未改。
+
+已实现独立 V2 持 AK、低准备/抬枪、两骨接触 IK、旧匣摇出/收纳/新匣挂入摇锁、父节点归属、一次性库存 demo 和拆匣前取消。程序化动作，不是新 Blender clip 或生产接入。详见 [人物×AK说明](CHARACTER-AK-INTEGRATION.md) 与 [QA日志](qa/character-ak-integration/README.md)。
+
+冷启动独立验收4521/0；实际722姿态的枪体网格顶点穿透候选0，故意穿透负例15条且exit1；6张实际Godot截图已查看归档。未验收完整表面接触/ADS/站蹲移动混合/生产射击弹药/Windows/全游戏；手指包握、肩颈蒙皮和弹袋位置有可见问题，故保持Draft。此条不改别墅优先级，不把旧历史状态覆盖成当前游戏进度。
