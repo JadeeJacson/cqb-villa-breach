@@ -1,0 +1,1190 @@
+{
+  "content_head": "2632156aa0d90ee3443b7de1c07c4c616024d973",
+  "delivery_files_verified": 75,
+  "delivery_files": {
+    "art_sources/characters/v2/README.md": {
+      "bytes": 13154,
+      "sha256": "3fa1c92a17f079306178029b073c034b8b55abea361e46f29314fd2347533873",
+      "git_blob_sha": "adf8bd0697074a44b4efec442b94d6336dae2277"
+    },
+    "art_sources/characters/v2/tools/build_stand_crouch_review_sheets.py": {
+      "bytes": 1413,
+      "sha256": "126668a40dc5ad0034016e132f7c9781185f590f0505125ddb2a2230fb68fa19",
+      "git_blob_sha": "b13187b1293d2edf3f050ed46562a763914a091c"
+    },
+    "docs/CHARACTER-V2-STUDY.md": {
+      "bytes": 9832,
+      "sha256": "32902ac833307735d6bf9a566c335622065e7e1271c070d1245d5bf4ab5c1b6b",
+      "git_blob_sha": "375d060f428b141b3c06937a803e9ec881a15b31"
+    },
+    "docs/DEVELOPMENT-PLAN-2026-10-14.md": {
+      "bytes": 34084,
+      "sha256": "2cc04bf6de64b7ca9a30936db1b8d000d740ac97f857e82b12475c8c9af7765f",
+      "git_blob_sha": "e00ae26c5a21e163f680aa009c8ee3896ebdcb18"
+    },
+    "docs/REFACTOR-2026-10.md": {
+      "bytes": 54687,
+      "sha256": "f305a6530eeddde8c155fb3938f65b623fdc51a40eb6aede94adefdfa54c55f4",
+      "git_blob_sha": "7e1fc0e11595721cb5832f7f901eac55c35eeaa5"
+    },
+    "docs/qa/character-v2-stand-crouch/README.md": {
+      "bytes": 6827,
+      "sha256": "ffc6df97050e060dd85d6b0a3c4ded7b6a5fc29720979498939fd8c8878f1450",
+      "git_blob_sha": "0aacf347f825bb8b86d316afc92e3c6f97cbb919"
+    },
+    "docs/qa/character-v2-stand-crouch/reports/motion-body-frames.json": {
+      "bytes": 70541,
+      "sha256": "8a6c2fea805c82c4494d4a398a9a95285317fad7d8f8c53be97df9f968f4c438",
+      "git_blob_sha": "71e5ffe88a6c2bbd1c95fc61bd53507123e40458"
+    },
+    "docs/qa/character-v2-stand-crouch/reports/motion-feet-frames.json": {
+      "bytes": 70541,
+      "sha256": "60b0544982ca077ae1df4dbe0c53bd85a82e4ef60506f4b9c46b2e8a05897839",
+      "git_blob_sha": "7eefa63252f2101b5a4be1a7091ac178667dc60a"
+    },
+    "docs/qa/character-v2-stand-crouch/reports/playback.json": {
+      "bytes": 355,
+      "sha256": "cc31b66951270997bd1a75fc0f6b48b7fd2b30aab999df5fbc95811b07342c91",
+      "git_blob_sha": "d49fcbe34a5a67122c8700f4fa0a1de9988ae49c"
+    },
+    "docs/qa/character-v2-stand-crouch/reports/recovery-clean-summary.json": {
+      "bytes": 447,
+      "sha256": "492fa4abae8bd0ffc038443955d5b01d87ee154e7c1ac81cfcd6da70cdf0f3e9",
+      "git_blob_sha": "ca95fd2b79a4deeba34ad704081cb7a6fe5554c2"
+    },
+    "docs/qa/character-v2-stand-crouch/reports/recovery-godot-metrics.json": {
+      "bytes": 209728,
+      "sha256": "3cd247e07801165671c30b020b62fbe0feb95ba8f84f7bff7d188c5a7825db1e",
+      "git_blob_sha": "a1371e8c15620f8b086a1f37cd24cc4237c47ef5"
+    },
+    "docs/qa/character-v2-stand-crouch/reports/recovery-stand_crouch_bake.json": {
+      "bytes": 692,
+      "sha256": "13d437ec12274d5c343254a0ed0b495ac968ea904e8eb515ca9a84fded868943",
+      "git_blob_sha": "5c923c7658bd0990afea6084a99236156edc8f95"
+    },
+    "docs/qa/character-v2-stand-crouch/reports/recovery-stand_crouch_test.json": {
+      "bytes": 433556,
+      "sha256": "6d24fc0da149c4f5fb514ebb4b78aba019f12753bdcc7aee4b9bb0b3b1ec2adc",
+      "git_blob_sha": "130b6c0c44aa9085072942e7de1100fb7bcda4fe"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/back-crouch-graphic.log": {
+      "bytes": 393,
+      "sha256": "61b25fd5ce207d7f1757808c61b29ae62a2f23e0a87bffc2b98376e056644cbe",
+      "git_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/capture-driver-01-failed.log": {
+      "bytes": 430,
+      "sha256": "ea6db6cf5b78e501d5d69232108c9e93fb19244b5dcdfd35982b0116bc9bfaac",
+      "git_blob_sha": "a4f0f7d5184674df472354ddb99920874743b1c8"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/capture-driver.log": {
+      "bytes": 95,
+      "sha256": "50a059bd04e1af2090d5c16e0371f21f590d83134b977ca9e27eead980c74bb9",
+      "git_blob_sha": "466b740ef04d5e6f892770ee8b6d8dc3916230e4"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean-driver.log": {
+      "bytes": 376,
+      "sha256": "ac95ba84d476d0183c17b1edd84bf6105facff070d224f6a1d4ac0475253f9d2",
+      "git_blob_sha": "a6d09c2e95dc99929b3f64ce272a40f8bd3586dd"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/mismatched_bind-import.log": {
+      "bytes": 6916,
+      "sha256": "547bd23f901ed0eb4524ab339df18b6e96370f61e80658face217e6f38446daf",
+      "git_blob_sha": "8a00260a1b59bb8dd9fccba17e7a9fcbf6325e4f"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/mismatched_bind-probe.log": {
+      "bytes": 557,
+      "sha256": "76b5015f145741a25e3b81e9cd4aecd8f96e93aa80fb156d364df535006f8c4d",
+      "git_blob_sha": "cf2d866f68e7c80f599c4eda47598a35c39d3035"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/missing_clip-import.log": {
+      "bytes": 6916,
+      "sha256": "547bd23f901ed0eb4524ab339df18b6e96370f61e80658face217e6f38446daf",
+      "git_blob_sha": "8a00260a1b59bb8dd9fccba17e7a9fcbf6325e4f"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/missing_clip-probe.log": {
+      "bytes": 535,
+      "sha256": "54e041a15d40958e6a082d434d0c2231aef2e66e8256ecd1189cfda392aa81b6",
+      "git_blob_sha": "4a28f66079478267a66419dfd7a1772975c5454b"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/missing_module-import.log": {
+      "bytes": 6399,
+      "sha256": "e44df1c7d92edcc4d4897c80acb6d559148fa06b895b3e834ad7b4d032fabd28",
+      "git_blob_sha": "2947d4be8d03ed4c00fddf2f6c0188fe3f7a780f"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/missing_module-probe.log": {
+      "bytes": 675,
+      "sha256": "0d785eb107ef6b8f40dcd0225b97b906008b330638515b1546d4ec692560adc8",
+      "git_blob_sha": "754013da968326ef04a19a7a6a28f81836dbe5f3"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/positive-import.log": {
+      "bytes": 6916,
+      "sha256": "547bd23f901ed0eb4524ab339df18b6e96370f61e80658face217e6f38446daf",
+      "git_blob_sha": "8a00260a1b59bb8dd9fccba17e7a9fcbf6325e4f"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/positive-probe.log": {
+      "bytes": 186,
+      "sha256": "d2bea2625710f58408d97d3a38ef56ca9ce26621120e8b0b8d8d1bf47f0a7382",
+      "git_blob_sha": "00b9094bbdd0a6a05c8c0332baa344e76ccc5a79"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/crouch-clone.log": {
+      "bytes": 127,
+      "sha256": "8e318d0f6eb8b036531756011b710d7ce2027c8d03b6e6a087fb68faab3b3faa",
+      "git_blob_sha": "503893208ed805280e4cbfb2422701aa78b6623f"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/crouch-dependencies-recovery.log": {
+      "bytes": 6522,
+      "sha256": "3325e78f271e0dbf58ad9f858488205dc83f1e9b9f338e3f3247075a7c8ce450",
+      "git_blob_sha": "59300e6ec87a545aaf592c273b57a177343730d8"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/crouch-rebuild.log": {
+      "bytes": 1705,
+      "sha256": "98a77ed7aa80de52491c23df13f269a38541b7b14e5d1fb3d0ec61904defacc3",
+      "git_blob_sha": "e8d8346534c479ee78f3d54151bd5269e5188775"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/crouch-xcursor-recovery.log": {
+      "bytes": 1759,
+      "sha256": "22ac5e9fd613971dfc3d136f9f3fffead6c4b819f1eec4b9d8fbb1c24b19fa0c",
+      "git_blob_sha": "a46cb714ab70a8d5d9e14e57d926652e66be9f42"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/failed-missing-Xcursor.log": {
+      "bytes": 1183,
+      "sha256": "730c9e229e347c8d7b9a9f70a754fc8c003b525e465a2e59c4677a065574b562",
+      "git_blob_sha": "3e97d9854f0ec982b6fe48f4898848a22903b847"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/feet-back-crouch-graphic.log": {
+      "bytes": 393,
+      "sha256": "61b25fd5ce207d7f1757808c61b29ae62a2f23e0a87bffc2b98376e056644cbe",
+      "git_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/feet-crouch-graphic.log": {
+      "bytes": 393,
+      "sha256": "61b25fd5ce207d7f1757808c61b29ae62a2f23e0a87bffc2b98376e056644cbe",
+      "git_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/feet-side-crouch-graphic.log": {
+      "bytes": 393,
+      "sha256": "61b25fd5ce207d7f1757808c61b29ae62a2f23e0a87bffc2b98376e056644cbe",
+      "git_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/feet-standing-graphic.log": {
+      "bytes": 393,
+      "sha256": "61b25fd5ce207d7f1757808c61b29ae62a2f23e0a87bffc2b98376e056644cbe",
+      "git_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/front-crouch-graphic.log": {
+      "bytes": 393,
+      "sha256": "61b25fd5ce207d7f1757808c61b29ae62a2f23e0a87bffc2b98376e056644cbe",
+      "git_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/front-mid-graphic.log": {
+      "bytes": 393,
+      "sha256": "61b25fd5ce207d7f1757808c61b29ae62a2f23e0a87bffc2b98376e056644cbe",
+      "git_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/front-standing-graphic.log": {
+      "bytes": 393,
+      "sha256": "61b25fd5ce207d7f1757808c61b29ae62a2f23e0a87bffc2b98376e056644cbe",
+      "git_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/graphic-import.log": {
+      "bytes": 6973,
+      "sha256": "73f04bf030bdc6727990c18e8ae05468476b5984958e881cb11372acacb866a4",
+      "git_blob_sha": "9ac87e3fb40f0b56656875bc9b66e351d7ed4e69"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/hands-crouch-graphic.log": {
+      "bytes": 393,
+      "sha256": "61b25fd5ce207d7f1757808c61b29ae62a2f23e0a87bffc2b98376e056644cbe",
+      "git_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/knees-crouch-graphic.log": {
+      "bytes": 393,
+      "sha256": "61b25fd5ce207d7f1757808c61b29ae62a2f23e0a87bffc2b98376e056644cbe",
+      "git_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/motion-body-encode.log": {
+      "bytes": 5224,
+      "sha256": "d0ca1ea57e91875663d70db1b6f35286faa17660cf348f9b600489b89f90497d",
+      "git_blob_sha": "6b0a7797116892d6da5de3be0be13aca54e1e854"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/motion-body-graphic.log": {
+      "bytes": 419,
+      "sha256": "35683d56dd89fe3cc4ef3a4403596a1f9a3362d78d935bf3d37e4bda8dcc481d",
+      "git_blob_sha": "46d35a369b42d5d52cf591eb5600747295cb402b"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/motion-feet-encode.log": {
+      "bytes": 5447,
+      "sha256": "58100ed1d9f031f40e27656a5145d1a30e0b10c1411cd22fe44df1b90d717fbd",
+      "git_blob_sha": "24dbdd631f0db46972804de93dd567094154a71b"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/motion-feet-graphic.log": {
+      "bytes": 419,
+      "sha256": "35683d56dd89fe3cc4ef3a4403596a1f9a3362d78d935bf3d37e4bda8dcc481d",
+      "git_blob_sha": "46d35a369b42d5d52cf591eb5600747295cb402b"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/native-test.log": {
+      "bytes": 3145,
+      "sha256": "a1c309d1149b7af9bc415ce3725946165cc223cc947cca52cd7ec71580e63ff7",
+      "git_blob_sha": "3148556918b2fcff6164897f0df0377273badab2"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/package.log": {
+      "bytes": 112,
+      "sha256": "79d90557e004df9e40a659766345fac8d6567446d2a198186a5b553b5cb413fc",
+      "git_blob_sha": "e9e279fe8f0a035c90818cd9f960cd8174ef9e3f"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/playback.log": {
+      "bytes": 403,
+      "sha256": "85d7aa76534dae8e032073c4f5d8e3c4b47a1e27c52b08439c2500f42fc655e5",
+      "git_blob_sha": "3e9f79596e97d09530421099415e60d622f5a1b7"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/remote-module-match.json": {
+      "bytes": 831,
+      "sha256": "8938168ee944a30b5c5cc6dc182f53c47805ebb6af94f1f60b2e77a28f2f8904",
+      "git_blob_sha": "0091d4bd1a2955c69b2331e6dd724a6ce13dd05f"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/review-sheets.log": {
+      "bytes": 91,
+      "sha256": "1df220a0b25fc6c71467bd62f4af89043b121d50e8094859f7766e80f2b0e6d5",
+      "git_blob_sha": "40f95f9b1c3bb04221fabc825fb31d1bacc521c5"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/runtime-contract.log": {
+      "bytes": 330,
+      "sha256": "5d9c324d65a8c7750b201a1177f7aad914d0a3cff57b7402d4c46c9ddac4ada2",
+      "git_blob_sha": "942067e33c55ebc35d04ac93f87eea6024342765"
+    },
+    "docs/qa/character-v2-stand-crouch/runs/recovery/side-crouch-graphic.log": {
+      "bytes": 393,
+      "sha256": "61b25fd5ce207d7f1757808c61b29ae62a2f23e0a87bffc2b98376e056644cbe",
+      "git_blob_sha": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2"
+    },
+    "docs/qa/character-v2-stand-crouch/views/back-crouch.svg": {
+      "bytes": 245869,
+      "sha256": "c959ee4db2501aaa4be03df4fc0229482dd5783149bc7338bf2f4dbfd5817924",
+      "git_blob_sha": "2cd8b6d014585c4ec4b40ce84ac0147096554eb2"
+    },
+    "docs/qa/character-v2-stand-crouch/views/feet-back-crouch.svg": {
+      "bytes": 336213,
+      "sha256": "827ad9593a003c1802a39050ce5b30e6e3f405eace560d35076613b90038e45f",
+      "git_blob_sha": "4afa4e7bb59e7776ac6e690e1488895055bd9431"
+    },
+    "docs/qa/character-v2-stand-crouch/views/feet-crouch.svg": {
+      "bytes": 441757,
+      "sha256": "c3581a795786fb75587c9d495f087f604c691e74ec82a000d938a2e445c67982",
+      "git_blob_sha": "0c55f69eb80c5ae07c5603b71471441ae0c1434a"
+    },
+    "docs/qa/character-v2-stand-crouch/views/feet-side-crouch.svg": {
+      "bytes": 371409,
+      "sha256": "03e8c5373666797a4992e368f28b3fa3d1110506e04a8040b73b1b6675f6721e",
+      "git_blob_sha": "845ceced53d61bf7ff3488cd82f61e6427d12430"
+    },
+    "docs/qa/character-v2-stand-crouch/views/feet-standing.svg": {
+      "bytes": 389181,
+      "sha256": "069deb2f059c8aaeb3fa8afe8614933ce7bbe433a1b460c25924e03fcf42e974",
+      "git_blob_sha": "46b10eefccc597f700bb6c8c439590a202d27467"
+    },
+    "docs/qa/character-v2-stand-crouch/views/front-crouch.svg": {
+      "bytes": 314949,
+      "sha256": "8247d2caac121f54f1becaa0e5d58c06cce43565ce10290dd2629fbead7edf2e",
+      "git_blob_sha": "cb190c8aa0c7bfe4ab3226841ddbf3fabac9b819"
+    },
+    "docs/qa/character-v2-stand-crouch/views/front-mid.svg": {
+      "bytes": 318669,
+      "sha256": "54b2ec033c73bcfbed787bf4351188201ad348cf27518f77a6cb57a29e763722",
+      "git_blob_sha": "6a9159946cd679babdeba0157029d2f8019bb560"
+    },
+    "docs/qa/character-v2-stand-crouch/views/front-standing.svg": {
+      "bytes": 321057,
+      "sha256": "91d21c0786e17c58dca9200aec60d7c5542cd86fd5e815bd472e7f202982aa0b",
+      "git_blob_sha": "d01f525cb9d36b27ae0800e797df997c42250cfc"
+    },
+    "docs/qa/character-v2-stand-crouch/views/hands-crouch.svg": {
+      "bytes": 409597,
+      "sha256": "6fc63d73b39cdb224c831d5ce1217b117bf94f9af34330d4f2d293dd5a1ec22c",
+      "git_blob_sha": "209eb7954916b8e8421b780030401959997abb32"
+    },
+    "docs/qa/character-v2-stand-crouch/views/knees-crouch.svg": {
+      "bytes": 490125,
+      "sha256": "01825e75d866f727ee1982651f9c57a387f01b5023b70f647267d7b79552156a",
+      "git_blob_sha": "d43eb044ead01bafb60050612057d742c0cd4cb8"
+    },
+    "docs/qa/character-v2-stand-crouch/views/motion-body-0.svg": {
+      "bytes": 360173,
+      "sha256": "1f1fe9a46d3f986455849e120d4ef1ecc44acd3c30da7e4f3b6bd508b8f34451",
+      "git_blob_sha": "27eb7d1657618c8c230dca64ce5086384c7f9371"
+    },
+    "docs/qa/character-v2-stand-crouch/views/motion-body-1.svg": {
+      "bytes": 364969,
+      "sha256": "d346c76905fafed25dc265ed68e35ce3e50c30b87762eada244973f4153522bf",
+      "git_blob_sha": "27b4ff91a70f1acb45fd50470ae481f7d0a5f026"
+    },
+    "docs/qa/character-v2-stand-crouch/views/motion-body-2.svg": {
+      "bytes": 364989,
+      "sha256": "b1ef573d42a5ab71adbf41b717a7d219cd8c31c7e08418d07a80e0b45a7b10f0",
+      "git_blob_sha": "77849dd9468d7b20bdd5f180910852ca3721f7e8"
+    },
+    "docs/qa/character-v2-stand-crouch/views/motion-body-3.svg": {
+      "bytes": 364797,
+      "sha256": "422d05e958cf4d7df0301c2e1b66e23f085222542759c5a250396c62220775a2",
+      "git_blob_sha": "b775e9c5da8e82eade18f366abaaf0b6290b346c"
+    },
+    "docs/qa/character-v2-stand-crouch/views/motion-body.html": {
+      "bytes": 439825,
+      "sha256": "9550354452395bb1f27668c4b4ab9b85eadc74e58c595fa4df4aa6c664ba7616",
+      "git_blob_sha": "e26b0766905ff9bced5534799572898cb34581d8"
+    },
+    "docs/qa/character-v2-stand-crouch/views/motion-feet-0.svg": {
+      "bytes": 385605,
+      "sha256": "5358070c99694af900a97019fd1d19252e6781acf859a39e9814a9c29e1899e1",
+      "git_blob_sha": "d6c16ddc8f1205197c101017ac14cece6c8ec224"
+    },
+    "docs/qa/character-v2-stand-crouch/views/motion-feet-1.svg": {
+      "bytes": 390985,
+      "sha256": "a93d8b635dab7bd37cca1e451e886b2c397e74c215c860495906cd1b051e7657",
+      "git_blob_sha": "14fe7186eacac174d24c8407555aecc69df9d2dc"
+    },
+    "docs/qa/character-v2-stand-crouch/views/motion-feet-2.svg": {
+      "bytes": 391121,
+      "sha256": "4070cab1fae1d6f03c4878cf14ce6ab8b45a40f3c6e0a210ff2f29575f0724d6",
+      "git_blob_sha": "1d6154686ce30f93b63faa8d5a4475d25b4997d2"
+    },
+    "docs/qa/character-v2-stand-crouch/views/motion-feet-3.svg": {
+      "bytes": 390989,
+      "sha256": "2c7845e27363afceb5fa8d235e5baf8b449abb0431a6e1ef216b1577827a0d1f",
+      "git_blob_sha": "73890cb9bd175a4344866c03e966dd1e2ee6e11f"
+    },
+    "docs/qa/character-v2-stand-crouch/views/motion-feet.html": {
+      "bytes": 673409,
+      "sha256": "cebd36456f4c2842239526c7267be7b79840c02c4729a747df8f547749334beb",
+      "git_blob_sha": "4c8528e8c0e4d14d5ae480a8d0bd0b7e8693396c"
+    },
+    "docs/qa/character-v2-stand-crouch/views/side-crouch.svg": {
+      "bytes": 287929,
+      "sha256": "e955712c6436011b991c59634a6d0798f4c8f3b0e6f5cb73b020860b0db03a1f",
+      "git_blob_sha": "fdb174f1245d46addc5da39b008e18c3da943faa"
+    },
+    "docs/qa/character-v2-stand-crouch/visual-review.json": {
+      "bytes": 14424,
+      "sha256": "ebe6a47f63504e20c0f1ef82ae2efaa6db60f120fe758a460fd2c21547a698f2",
+      "git_blob_sha": "8d7ab3a72a932c02f4a47ffdeca68278c849b7e3"
+    },
+    "tests/character_v2_stand_crouch_playback.gd": {
+      "bytes": 1746,
+      "sha256": "55a1204ccc38dd0cf26b88c146c7b6f57d5078fdd9527bac4383b2f8d0d92392",
+      "git_blob_sha": "bd4472673cdf4da3a437b790d7e6e00f62834648"
+    },
+    "tests/character_v2_stand_crouch_playback.tscn": {
+      "bytes": 196,
+      "sha256": "b7c4a7b3aeceddf4c6bdfa719cb6c415e7b81d01e873f976f7c980958ce2beae",
+      "git_blob_sha": "4b8ab7116d9954581eb03ad47201a48899505cae"
+    }
+  },
+  "remote_blob_shas": {
+    "art_sources/characters/v2/README.md": "adf8bd0697074a44b4efec442b94d6336dae2277",
+    "art_sources/characters/v2/tools/build_stand_crouch_review_sheets.py": "b13187b1293d2edf3f050ed46562a763914a091c",
+    "docs/CHARACTER-V2-STUDY.md": "375d060f428b141b3c06937a803e9ec881a15b31",
+    "docs/DEVELOPMENT-PLAN-2026-10-14.md": "e00ae26c5a21e163f680aa009c8ee3896ebdcb18",
+    "docs/REFACTOR-2026-10.md": "7e1fc0e11595721cb5832f7f901eac55c35eeaa5",
+    "docs/qa/character-v2-stand-crouch/README.md": "0aacf347f825bb8b86d316afc92e3c6f97cbb919",
+    "docs/qa/character-v2-stand-crouch/reports/motion-body-frames.json": "71e5ffe88a6c2bbd1c95fc61bd53507123e40458",
+    "docs/qa/character-v2-stand-crouch/reports/motion-feet-frames.json": "7eefa63252f2101b5a4be1a7091ac178667dc60a",
+    "docs/qa/character-v2-stand-crouch/reports/playback.json": "d49fcbe34a5a67122c8700f4fa0a1de9988ae49c",
+    "docs/qa/character-v2-stand-crouch/reports/recovery-clean-summary.json": "ca95fd2b79a4deeba34ad704081cb7a6fe5554c2",
+    "docs/qa/character-v2-stand-crouch/reports/recovery-godot-metrics.json": "a1371e8c15620f8b086a1f37cd24cc4237c47ef5",
+    "docs/qa/character-v2-stand-crouch/reports/recovery-stand_crouch_bake.json": "5c923c7658bd0990afea6084a99236156edc8f95",
+    "docs/qa/character-v2-stand-crouch/reports/recovery-stand_crouch_test.json": "130b6c0c44aa9085072942e7de1100fb7bcda4fe",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/back-crouch-graphic.log": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/capture-driver-01-failed.log": "a4f0f7d5184674df472354ddb99920874743b1c8",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/capture-driver.log": "466b740ef04d5e6f892770ee8b6d8dc3916230e4",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean-driver.log": "a6d09c2e95dc99929b3f64ce272a40f8bd3586dd",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/mismatched_bind-import.log": "8a00260a1b59bb8dd9fccba17e7a9fcbf6325e4f",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/mismatched_bind-probe.log": "cf2d866f68e7c80f599c4eda47598a35c39d3035",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/missing_clip-import.log": "8a00260a1b59bb8dd9fccba17e7a9fcbf6325e4f",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/missing_clip-probe.log": "4a28f66079478267a66419dfd7a1772975c5454b",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/missing_module-import.log": "2947d4be8d03ed4c00fddf2f6c0188fe3f7a780f",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/missing_module-probe.log": "754013da968326ef04a19a7a6a28f81836dbe5f3",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/positive-import.log": "8a00260a1b59bb8dd9fccba17e7a9fcbf6325e4f",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/clean/positive-probe.log": "00b9094bbdd0a6a05c8c0332baa344e76ccc5a79",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/crouch-clone.log": "503893208ed805280e4cbfb2422701aa78b6623f",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/crouch-dependencies-recovery.log": "59300e6ec87a545aaf592c273b57a177343730d8",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/crouch-rebuild.log": "e8d8346534c479ee78f3d54151bd5269e5188775",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/crouch-xcursor-recovery.log": "a46cb714ab70a8d5d9e14e57d926652e66be9f42",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/failed-missing-Xcursor.log": "3e97d9854f0ec982b6fe48f4898848a22903b847",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/feet-back-crouch-graphic.log": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/feet-crouch-graphic.log": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/feet-side-crouch-graphic.log": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/feet-standing-graphic.log": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/front-crouch-graphic.log": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/front-mid-graphic.log": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/front-standing-graphic.log": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/graphic-import.log": "9ac87e3fb40f0b56656875bc9b66e351d7ed4e69",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/hands-crouch-graphic.log": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/knees-crouch-graphic.log": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/motion-body-encode.log": "6b0a7797116892d6da5de3be0be13aca54e1e854",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/motion-body-graphic.log": "46d35a369b42d5d52cf591eb5600747295cb402b",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/motion-feet-encode.log": "24dbdd631f0db46972804de93dd567094154a71b",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/motion-feet-graphic.log": "46d35a369b42d5d52cf591eb5600747295cb402b",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/native-test.log": "3148556918b2fcff6164897f0df0377273badab2",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/package.log": "e9e279fe8f0a035c90818cd9f960cd8174ef9e3f",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/playback.log": "3e9f79596e97d09530421099415e60d622f5a1b7",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/remote-module-match.json": "0091d4bd1a2955c69b2331e6dd724a6ce13dd05f",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/review-sheets.log": "40f95f9b1c3bb04221fabc825fb31d1bacc521c5",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/runtime-contract.log": "942067e33c55ebc35d04ac93f87eea6024342765",
+    "docs/qa/character-v2-stand-crouch/runs/recovery/side-crouch-graphic.log": "c133fab1c901c88d3356c6b88217bf1e3b42ccc2",
+    "docs/qa/character-v2-stand-crouch/views/back-crouch.svg": "2cd8b6d014585c4ec4b40ce84ac0147096554eb2",
+    "docs/qa/character-v2-stand-crouch/views/feet-back-crouch.svg": "4afa4e7bb59e7776ac6e690e1488895055bd9431",
+    "docs/qa/character-v2-stand-crouch/views/feet-crouch.svg": "0c55f69eb80c5ae07c5603b71471441ae0c1434a",
+    "docs/qa/character-v2-stand-crouch/views/feet-side-crouch.svg": "845ceced53d61bf7ff3488cd82f61e6427d12430",
+    "docs/qa/character-v2-stand-crouch/views/feet-standing.svg": "46b10eefccc597f700bb6c8c439590a202d27467",
+    "docs/qa/character-v2-stand-crouch/views/front-crouch.svg": "cb190c8aa0c7bfe4ab3226841ddbf3fabac9b819",
+    "docs/qa/character-v2-stand-crouch/views/front-mid.svg": "6a9159946cd679babdeba0157029d2f8019bb560",
+    "docs/qa/character-v2-stand-crouch/views/front-standing.svg": "d01f525cb9d36b27ae0800e797df997c42250cfc",
+    "docs/qa/character-v2-stand-crouch/views/hands-crouch.svg": "209eb7954916b8e8421b780030401959997abb32",
+    "docs/qa/character-v2-stand-crouch/views/knees-crouch.svg": "d43eb044ead01bafb60050612057d742c0cd4cb8",
+    "docs/qa/character-v2-stand-crouch/views/motion-body-0.svg": "27eb7d1657618c8c230dca64ce5086384c7f9371",
+    "docs/qa/character-v2-stand-crouch/views/motion-body-1.svg": "27b4ff91a70f1acb45fd50470ae481f7d0a5f026",
+    "docs/qa/character-v2-stand-crouch/views/motion-body-2.svg": "77849dd9468d7b20bdd5f180910852ca3721f7e8",
+    "docs/qa/character-v2-stand-crouch/views/motion-body-3.svg": "b775e9c5da8e82eade18f366abaaf0b6290b346c",
+    "docs/qa/character-v2-stand-crouch/views/motion-body.html": "e26b0766905ff9bced5534799572898cb34581d8",
+    "docs/qa/character-v2-stand-crouch/views/motion-feet-0.svg": "d6c16ddc8f1205197c101017ac14cece6c8ec224",
+    "docs/qa/character-v2-stand-crouch/views/motion-feet-1.svg": "14fe7186eacac174d24c8407555aecc69df9d2dc",
+    "docs/qa/character-v2-stand-crouch/views/motion-feet-2.svg": "1d6154686ce30f93b63faa8d5a4475d25b4997d2",
+    "docs/qa/character-v2-stand-crouch/views/motion-feet-3.svg": "73890cb9bd175a4344866c03e966dd1e2ee6e11f",
+    "docs/qa/character-v2-stand-crouch/views/motion-feet.html": "4c8528e8c0e4d14d5ae480a8d0bd0b7e8693396c",
+    "docs/qa/character-v2-stand-crouch/views/side-crouch.svg": "fdb174f1245d46addc5da39b008e18c3da943faa",
+    "docs/qa/character-v2-stand-crouch/visual-review.json": "8d7ab3a72a932c02f4a47ffdeca68278c849b7e3",
+    "tests/character_v2_stand_crouch_playback.gd": "bd4472673cdf4da3a437b790d7e6e00f62834648",
+    "tests/character_v2_stand_crouch_playback.tscn": "4b8ab7116d9954581eb03ad47201a48899505cae"
+  },
+  "pr_file_count": 117,
+  "pr_changed_files": [
+    {
+      "filename": "art_sources/characters/v2/README.md",
+      "status": "modified",
+      "additions": 13,
+      "changes": 13
+    },
+    {
+      "filename": "art_sources/characters/v2/tools/accept_stand_crouch.py",
+      "status": "added",
+      "additions": 47,
+      "changes": 47
+    },
+    {
+      "filename": "art_sources/characters/v2/tools/bake_stand_crouch.py",
+      "status": "added",
+      "additions": 91,
+      "changes": 91
+    },
+    {
+      "filename": "art_sources/characters/v2/tools/baseline_stand_crouch.py",
+      "status": "added",
+      "additions": 10,
+      "changes": 10
+    },
+    {
+      "filename": "art_sources/characters/v2/tools/build_stand_crouch_review_sheets.py",
+      "status": "added",
+      "additions": 20,
+      "changes": 20
+    },
+    {
+      "filename": "art_sources/characters/v2/tools/capture_stand_crouch.py",
+      "status": "added",
+      "additions": 22,
+      "changes": 22
+    },
+    {
+      "filename": "art_sources/characters/v2/tools/check_stand_crouch_contract.py",
+      "status": "added",
+      "additions": 20,
+      "changes": 20
+    },
+    {
+      "filename": "art_sources/characters/v2/tools/test_stand_crouch.py",
+      "status": "added",
+      "additions": 62,
+      "changes": 62
+    },
+    {
+      "filename": "assets/characters/v2_stand_crouch/manifest.json",
+      "status": "added",
+      "additions": 88,
+      "changes": 88
+    },
+    {
+      "filename": "assets/characters/v2_stand_crouch/parts/00_Skin_HeadNeck.gltf",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "assets/characters/v2_stand_crouch/parts/01_Articulated_Gloves.gltf",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "assets/characters/v2_stand_crouch/parts/02_Combat_Shirt.gltf",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "assets/characters/v2_stand_crouch/parts/03_Combat_Trousers.gltf",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "assets/characters/v2_stand_crouch/parts/04_Equipment_BoneBound__Carrier_Charcoal.gltf",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "assets/characters/v2_stand_crouch/parts/05_Equipment_BoneBound__Uniform_Slate.gltf",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "assets/characters/v2_stand_crouch/parts/06_Equipment_BoneBound__Matte_Polymer.gltf",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "assets/characters/v2_stand_crouch/parts/07_Equipment_BoneBound.gltf",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "assets/characters/v2_stand_crouch/parts/08_Equipment_BoneBound__Pants_Charcoal.gltf",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/CHARACTER-V2-STUDY.md",
+      "status": "modified",
+      "additions": 13,
+      "changes": 13
+    },
+    {
+      "filename": "docs/DEVELOPMENT-PLAN-2026-10-14.md",
+      "status": "modified",
+      "additions": 13,
+      "changes": 13
+    },
+    {
+      "filename": "docs/REFACTOR-2026-10.md",
+      "status": "modified",
+      "additions": 13,
+      "changes": 13
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/README.md",
+      "status": "added",
+      "additions": 60,
+      "changes": 60
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/reports/bake-final.json",
+      "status": "added",
+      "additions": 16,
+      "changes": 16
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/reports/baseline.json",
+      "status": "added",
+      "additions": 2227,
+      "changes": 2227
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/reports/motion-body-frames.json",
+      "status": "added",
+      "additions": 2411,
+      "changes": 2411
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/reports/motion-feet-frames.json",
+      "status": "added",
+      "additions": 2411,
+      "changes": 2411
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/reports/playback.json",
+      "status": "added",
+      "additions": 14,
+      "changes": 14
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/reports/recovery-clean-summary.json",
+      "status": "added",
+      "additions": 23,
+      "changes": 23
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/reports/recovery-godot-metrics.json",
+      "status": "added",
+      "additions": 5319,
+      "changes": 5319
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/reports/recovery-stand_crouch_bake.json",
+      "status": "added",
+      "additions": 16,
+      "changes": 16
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/reports/recovery-stand_crouch_test.json",
+      "status": "added",
+      "additions": 15033,
+      "changes": 15033
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/reports/runtime-contract.json",
+      "status": "added",
+      "additions": 8,
+      "changes": 8
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/reports/test-01.json",
+      "status": "added",
+      "additions": 15033,
+      "changes": 15033
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/reports/test-final.json",
+      "status": "added",
+      "additions": 15033,
+      "changes": 15033
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/bake-01.log",
+      "status": "added",
+      "additions": 21,
+      "changes": 21
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/baseline-01-missing-libGL.log",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/baseline-02.log",
+      "status": "added",
+      "additions": 5,
+      "changes": 5
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/capture-driver.log",
+      "status": "added"
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/clean-driver.log",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/godot-01.log",
+      "status": "added",
+      "additions": 6,
+      "changes": 6
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/godot-02.log",
+      "status": "added",
+      "additions": 4,
+      "changes": 4
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/import-01.log",
+      "status": "added",
+      "additions": 119,
+      "changes": 119
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/package.log",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/back-crouch-graphic.log",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/capture-driver-01-failed.log",
+      "status": "added",
+      "additions": 5,
+      "changes": 5
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/capture-driver.log",
+      "status": "added",
+      "additions": 3,
+      "changes": 3
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/clean-driver.log",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/clean/mismatched_bind-import.log",
+      "status": "added",
+      "additions": 119,
+      "changes": 119
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/clean/mismatched_bind-probe.log",
+      "status": "added",
+      "additions": 11,
+      "changes": 11
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/clean/missing_clip-import.log",
+      "status": "added",
+      "additions": 119,
+      "changes": 119
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/clean/missing_clip-probe.log",
+      "status": "added",
+      "additions": 11,
+      "changes": 11
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/clean/missing_module-import.log",
+      "status": "added",
+      "additions": 110,
+      "changes": 110
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/clean/missing_module-probe.log",
+      "status": "added",
+      "additions": 12,
+      "changes": 12
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/clean/positive-import.log",
+      "status": "added",
+      "additions": 119,
+      "changes": 119
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/clean/positive-probe.log",
+      "status": "added",
+      "additions": 5,
+      "changes": 5
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/crouch-clone.log",
+      "status": "added",
+      "additions": 2,
+      "changes": 2
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/crouch-dependencies-recovery.log",
+      "status": "added",
+      "additions": 97,
+      "changes": 97
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/crouch-rebuild.log",
+      "status": "added",
+      "additions": 21,
+      "changes": 21
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/crouch-xcursor-recovery.log",
+      "status": "added",
+      "additions": 37,
+      "changes": 37
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/failed-missing-Xcursor.log",
+      "status": "added",
+      "additions": 19,
+      "changes": 19
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/feet-back-crouch-graphic.log",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/feet-crouch-graphic.log",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/feet-side-crouch-graphic.log",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/feet-standing-graphic.log",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/front-crouch-graphic.log",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/front-mid-graphic.log",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/front-standing-graphic.log",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/graphic-import.log",
+      "status": "added",
+      "additions": 119,
+      "changes": 119
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/hands-crouch-graphic.log",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/knees-crouch-graphic.log",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/motion-body-encode.log",
+      "status": "added",
+      "additions": 58,
+      "changes": 58
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/motion-body-graphic.log",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/motion-feet-encode.log",
+      "status": "added",
+      "additions": 60,
+      "changes": 60
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/motion-feet-graphic.log",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/native-test.log",
+      "status": "added",
+      "additions": 8,
+      "changes": 8
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/package.log",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/playback.log",
+      "status": "added",
+      "additions": 3,
+      "changes": 3
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/remote-module-match.json",
+      "status": "added",
+      "additions": 38,
+      "changes": 38
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/review-sheets.log",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/runtime-contract.log",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/recovery/side-crouch-graphic.log",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/runtime-contract-02.log",
+      "status": "added",
+      "additions": 17,
+      "changes": 17
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/runtime-contract-03.log",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/runtime-contract.log",
+      "status": "added",
+      "additions": 17,
+      "changes": 17
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/test-01.log",
+      "status": "added",
+      "additions": 15,
+      "changes": 15
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/runs/test-02.log",
+      "status": "added",
+      "additions": 8,
+      "changes": 8
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/back-crouch.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/feet-back-crouch.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/feet-crouch.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/feet-side-crouch.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/feet-standing.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/front-crouch.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/front-mid.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/front-standing.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/hands-crouch.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/knees-crouch.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/motion-body-0.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/motion-body-1.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/motion-body-2.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/motion-body-3.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/motion-body.html",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/motion-feet-0.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/motion-feet-1.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/motion-feet-2.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/motion-feet-3.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/motion-feet.html",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/views/side-crouch.svg",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "docs/qa/character-v2-stand-crouch/visual-review.json",
+      "status": "added",
+      "additions": 239,
+      "changes": 239
+    },
+    {
+      "filename": "scenes/labs/character_v2_stand_crouch_lab.tscn",
+      "status": "added",
+      "additions": 4,
+      "changes": 4
+    },
+    {
+      "filename": "scripts/characters/v2/character_v2_stand_crouch_lab.gd",
+      "status": "added",
+      "additions": 273,
+      "changes": 273
+    },
+    {
+      "filename": "scripts/characters/v2/character_v2_stand_crouch_lab.gd.uid",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "start-character-v2-stand-crouch-lab.bat",
+      "status": "added",
+      "additions": 7,
+      "changes": 7
+    },
+    {
+      "filename": "tests/character_v2_stand_crouch_playback.gd",
+      "status": "added",
+      "additions": 33,
+      "changes": 33
+    },
+    {
+      "filename": "tests/character_v2_stand_crouch_playback.tscn",
+      "status": "added",
+      "additions": 4,
+      "changes": 4
+    },
+    {
+      "filename": "tests/character_v2_stand_crouch_probe.gd",
+      "status": "added",
+      "additions": 225,
+      "changes": 225
+    },
+    {
+      "filename": "tests/character_v2_stand_crouch_probe.gd.uid",
+      "status": "added",
+      "additions": 1,
+      "changes": 1
+    },
+    {
+      "filename": "tests/character_v2_stand_crouch_probe.tscn",
+      "status": "added",
+      "additions": 4,
+      "changes": 4
+    }
+  ],
+  "scope_exact_match": true,
+  "historical_docs_append_only": true,
+  "base_main": "eb34bcca743e33a148e8719768083d887ddb3574",
+  "previous_checkpoint": "b5a1ce41c6239c2d695e88e751df2384f221f15b",
+  "pr_url": "https://github.com/JadeeJacson/cqb-villa-breach/pull/8",
+  "audit_scope": "All75 recovery delivery file Git blobs against pinned content commit; complete117-file PR changed-path set verified against intended union. Not a claim of a full repository clone or of rehashing every unchanged repository blob. Original 9 module SHA-256 reproduced exactly from remote manifest; candidate gate report carries runtime bind/rest comparison.",
+  "logs": "Readable encoder logs LF-normalized; exact original bytes retained in reports/encoder-log-byte-preservation.json",
+  "ci": {
+    "checks": "403 Resource not accessible by personal access token",
+    "commit_status": "pending; total_count0",
+    "reviews": [],
+    "claim_passed": false
+  },
+  "merge": {
+    "method_required": "merge",
+    "status_at_audit": "pending; this file does not predict merge success",
+    "bypass_protection": false
+  },
+  "parallel_branch_heads_before_finalization": {
+    "feat/villa-service-wing-recovery-20261015": "8084d8e6596fd15f93524d29eb1a5b8cf2bcfea6",
+    "feat/weapon-model-realistic-ar-ak": "4dca0e44431ec9c0a37694a468399211ce201fa4",
+    "feat/weapon-model-carbine-interface": "e8a3fa174552b898464227185196a97c7867fa6e"
+  },
+  "limitations": [
+    "Linux llvmpipe Compatibility, Dummy audio; V-Sync warning retained",
+    "Not Windows4060 or full-game regression acceptance",
+    "Not production actors, weapon/reload, kneeling, final art, full binary LFS source chain",
+    "Audit file and exact-log preservation record are committed subsequently; self hash intentionally not recursive"
+  ]
+}
