@@ -1,0 +1,143 @@
+{
+  "baked_source_sha256": "6c4f45cd0b3cf3ee68471448885fbd66a16f1ce09f14099dc483491f1a3d08a5",
+  "authoring_source_sha256": "4264b77926599f4cfb531ca68f88a06b3f07f0309e6f165bcc09d9eca95b8081",
+  "mpfb_commit": "d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+  "blender": "4.5.4 LTS",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "files": [
+    {
+      "path": "art_sources/characters/v2/tools/build_character.py",
+      "sha256": "40a0d9596f0967297de2f86b87be93b67608e406626fa88d190c3d6856fd6d5d"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/accept_character_v2.py",
+      "sha256": "1274547d5af910755d1116fad306dc70120770206c87dd532f331725f296e9c3"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/add_authoring_rig.py",
+      "sha256": "8417afb189b79e57c651ff31cf1096e2583971dd208d93f07827d9493d09dcb1"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/create_foundation.py",
+      "sha256": "872a7c49b440f13423550d7e53791d0ea2cec65a1318d95eb128b19397e8a396"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/package_gltf.py",
+      "sha256": "938819b607e7f68545c76d6281fd7f0c97bf1013dd5759d1c87f74c9453f238e"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/extract_textures.py",
+      "sha256": "a7de0a54043443c3c44e99e182b48fa70c77ff68146fe13f12c752d5f88dd2af"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/test_weapon_clearance.py",
+      "sha256": "b576ed1d06fe0176f17a875fc14e62732132b8a137d7ae6295df3aff860f6e6f"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/render_character.py",
+      "sha256": "2f35de0a81e976677726edd5b23a0c0c2ea39c67b2d320dee32e67d999458927"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/test_authoring_roundtrip.py",
+      "sha256": "c0a521de227cb0b35b56679f75837d81786aa3f1dfc772ba58eebf4770007920"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/test_aim_contact.py",
+      "sha256": "611923d6f72c201b09b4a1928c95419463d1b0947e09098f2db715c397cda747"
+    },
+    {
+      "path": "art_sources/characters/v2/tools/test_aim_contact_faults.py",
+      "sha256": "7492f609a5fb16fbc54866b49defa71df072388a1f7c16800406e8894bd1777c"
+    },
+    {
+      "path": "assets/characters/v2/build_summary.json",
+      "sha256": "7c441da2dbf77c317c70435c7d855c21bfbf9e26f022b928ffaf690f408f6a27"
+    },
+    {
+      "path": "assets/characters/v2/character_definition.json",
+      "sha256": "974da57878dfc34e63efdb1d6fa973dd0585f8b529021b1b43ef0462a76976ac"
+    },
+    {
+      "path": "assets/characters/v2/manifest.json",
+      "sha256": "53e8167c9f12a0fb51d64c0d4cb0695b4c36bfca8c6acdb2126db8bcc33df0fc"
+    },
+    {
+      "path": "assets/characters/v2/parts/04_Cuffs.gltf",
+      "sha256": "6dc40a9ec4bdfa766a554db0c2b41e827debc2b6a9c541a45a33eb2cd0c7220a"
+    },
+    {
+      "path": "assets/characters/v2/parts/03_Combat_Trousers.gltf",
+      "sha256": "5084507af5a6b072d62615d5a6fb74f17d9ac3bd88cb22c96210949278b7271e"
+    },
+    {
+      "path": "assets/characters/v2/parts/01_Articulated_Gloves.gltf",
+      "sha256": "38a31601131f977e7ec36a9ea4173f2a4aa860fa2ce93a7293ca9cc89d9d5a79"
+    },
+    {
+      "path": "assets/characters/v2/parts/00_Skin_HeadNeck.gltf",
+      "sha256": "7fc7aa28880d7e287098216f102465d2691c0feb238395da9eac896c4e388c13"
+    },
+    {
+      "path": "assets/characters/v2/parts/02_Combat_Shirt.gltf",
+      "sha256": "1e25829e19007d15c3f02e56e5193c1d5cbc0ced7ed1c8c12dad6c08b0089e40"
+    },
+    {
+      "path": "assets/characters/v2/parts/06_Equipment_BoneBound__Uniform_Slate.gltf",
+      "sha256": "51e24e8150c445064e563094069e1ab3efd1015bbf15ce8c1657649a74386164"
+    },
+    {
+      "path": "assets/characters/v2/parts/05_Equipment_BoneBound__Carrier_Charcoal.gltf",
+      "sha256": "80d57d2f10edc0d86e26edf1b17b35e0cac8712cb80ddfcb68f236084f5a36a6"
+    },
+    {
+      "path": "assets/characters/v2/parts/07_Equipment_BoneBound__Matte_Polymer.gltf",
+      "sha256": "737f99d659eaabc3bc30ceed4c4223d52a2edbee797020c3a1f9b83bc67d1d63"
+    },
+    {
+      "path": "assets/characters/v2/parts/08_Equipment_BoneBound.gltf",
+      "sha256": "97636755c8eddfdc71b271ad28b526578d9005057b7467b48979a4089afbfc8e"
+    },
+    {
+      "path": "assets/characters/v2/parts/09_Equipment_BoneBound__Pants_Charcoal.gltf",
+      "sha256": "0cfa97e68fb45247ba94975d49dca5812a52a616548b0e059695231e1dfcd7b7"
+    },
+    {
+      "path": "assets/characters/v2/parts/10_TrainingRifle.gltf",
+      "sha256": "afab1a38676008fbca11f071e344cf9dcbd77ad9f008d45f2a94a004bc76dee6"
+    },
+    {
+      "path": "scripts/characters/v2/character_v2.gd",
+      "sha256": "2251b49656a8259c973b415625b86e10554405eb02edae83c825865b7b8fabe0"
+    },
+    {
+      "path": "scripts/characters/v2/character_v2.gd.uid",
+      "sha256": "e086f40abdc7f5ad0fcc94309a67e904ea962617f6ab5b93d4f28af7f499945e"
+    },
+    {
+      "path": "scripts/characters/v2/character_v2_lab.gd",
+      "sha256": "be66a6584c113a2d715bae62368b1f0f6643d58d83ac004c15795aac21cf2080"
+    },
+    {
+      "path": "scripts/characters/v2/character_v2_lab.gd.uid",
+      "sha256": "cf98993f3280d11f90c89ff789256259e445dcd3865ec432b578112fa25d2441"
+    },
+    {
+      "path": "scenes/labs/character_v2_lab.tscn",
+      "sha256": "833214146fae3082e5e0590edbe803e13a8dc97988435b342c319b4e1072ea7b"
+    },
+    {
+      "path": "tests/character_v2_probe.gd",
+      "sha256": "578243a1866d9794a396548204c4382f555cf1a24d423fb381e9c0527aa054d5"
+    },
+    {
+      "path": "tests/character_v2_probe.gd.uid",
+      "sha256": "09d76617d365eb5c40128c941d5e682fc219f19419f2f7fe76970fd5fe3edda8"
+    },
+    {
+      "path": "tests/character_v2_probe.tscn",
+      "sha256": "11412985d011f015fe3ffae694c75114f332fd28e113a76d6bd8dac9d0d9654d"
+    }
+  ],
+  "runtime_assets_committed": false,
+  "binary_sources_committed": false
+}

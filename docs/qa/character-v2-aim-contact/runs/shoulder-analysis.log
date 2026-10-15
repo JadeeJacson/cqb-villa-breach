@@ -1,0 +1,28 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+FRONT -0.17 1.47 [-0.17000000178813934, -0.019361257553100586, 1.4700000286102295]
+FRONT -0.17 1.49 [-0.17000000178813934, -0.2425093948841095, 1.4900000095367432]
+FRONT -0.17 1.51 [-0.17000000178813934, -0.251895010471344, 1.5099999904632568]
+FRONT -0.17 1.53 None
+FRONT -0.17 1.55 None
+FRONT -0.145 1.47 [-0.14499999582767487, -0.0015901029109954834, 1.4700000286102295]
+FRONT -0.145 1.49 None
+FRONT -0.145 1.51 None
+FRONT -0.145 1.53 None
+FRONT -0.145 1.55 None
+FRONT -0.12 1.47 [-0.11999999731779099, -0.026462048292160034, 1.4700000286102295]
+FRONT -0.12 1.49 [-0.11999999731779099, -0.030157417058944702, 1.4900000095367432]
+FRONT -0.12 1.51 [-0.11999999731779099, 0.05202975869178772, 1.5099999904632568]
+FRONT -0.12 1.53 None
+FRONT -0.12 1.55 None
+FRONT -0.1 1.47 [-0.10000000149011612, -0.07112966477870941, 1.4700000286102295]
+FRONT -0.1 1.49 [-0.10000000149011612, -0.053530871868133545, 1.4900000095367432]
+FRONT -0.1 1.51 [-0.10000000149011612, 0.061188459396362305, 1.5099999904632568]
+FRONT -0.1 1.53 None
+FRONT -0.1 1.55 None
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/data/cqb-work/art_sources/characters/v2/source/buddy_v2.generated.blend"
+
+Blender quit

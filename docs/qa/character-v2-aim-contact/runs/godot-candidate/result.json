@@ -1,0 +1,23 @@
+{
+  "positive_checks": 59,
+  "positive_failures": 0,
+  "positive_engine_errors": 0,
+  "positive_warnings": 0,
+  "negative_fixtures": [
+    {
+      "name": "missing_module",
+      "expected_rejection": true,
+      "exit_code": 1
+    },
+    {
+      "name": "missing_clip",
+      "expected_rejection": true,
+      "exit_code": 1
+    },
+    {
+      "name": "mismatched_bind",
+      "expected_rejection": true,
+      "exit_code": 1
+    }
+  ]
+}

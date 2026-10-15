@@ -1,0 +1,51 @@
+{
+  "entries": [
+    {
+      "image": "candidate-01-shoulder-side.png",
+      "sha256": "77064549c21dcff4643c271ce24015f2d5e6025532f1f02ed5d9af743c2fab77",
+      "observation": "逐图检查：枪托位于肩上方及颈侧；眼睛未沿瞄具，装备穿插由7/1门禁确认。不接受贴肩。",
+      "visual_acceptance": false,
+      "renderer": "Blender4.5.4 Cycles CPU, not Godot runtime"
+    },
+    {
+      "image": "candidate-04-shoulder-side.png",
+      "sha256": "6ccd0bf65412117d43d8f1486047a1a293b82b3dd5e5716ddc0d1c08fd5dd3e8",
+      "observation": "逐图检查：头部右倾且下俯，瞄具仍被侧框挡住；后垫未坐入肩前接触区，肩颈衣片仍工程级。不接受贴肩或最终瞄准视觉。",
+      "visual_acceptance": false,
+      "renderer": "Blender4.5.4 Cycles CPU, not Godot runtime"
+    },
+    {
+      "image": "candidate-07-godot-aim.png",
+      "sha256": "1af3e1dfa294c39bff276d004e1f90d7b4474a0c3f238ec0a802c571412466e6",
+      "source_sha256": "4da6a10fe047c30b644762f1589e6c0c19e676d4898919de9b6b1b8e54453757",
+      "renderer": "Godot4.7.2 / llvmpipe Compatibility / Dummy audio",
+      "observation": "逐图检查：人物、双手、开放瞄具与UI可见；头部明显侧倾，不能由该斜前视接受眼窝/眼球和肩前接触的最终视觉。完整448采样中97个aim样本有装备穿插，候选被拒绝。",
+      "visual_acceptance": false
+    },
+    {
+      "image": "checkpoint-godot-aim_idle.png",
+      "sha256": "b65acc8b735577cf935ea70e31caa70c495b29af7f219f8f500f182a7eaf8e60",
+      "source_sha256": "6c4f45cd0b3cf3ee68471448885fbd66a16f1ce09f14099dc483491f1a3d08a5",
+      "renderer": "Godot4.7.2 / llvmpipe Compatibility / Dummy audio",
+      "observation": "逐图检查：同一实际实验场中的双手、武器和瞄具框可见；头部明显侧倾，眼窝/瞳孔外观和肩前接触仍不接受。UI可辨，但局部镜头并非全身、不得验脚底。无贴肩/最终瞄准视觉通过。",
+      "visual_acceptance": false
+    },
+    {
+      "image": "checkpoint-godot-ready_idle.png",
+      "sha256": "096f97adce410e084a3fa0f00a235789123953d2ffb2fb92c87eb95f3804206b",
+      "source_sha256": "6c4f45cd0b3cf3ee68471448885fbd66a16f1ce09f14099dc483491f1a3d08a5",
+      "renderer": "Godot4.7.2 / llvmpipe Compatibility / Dummy audio",
+      "observation": "逐图检查：低准备双手与枪可见，视线不是瞄准态；肩颈接缝、衣领边和肩带仍明显工程级，未精修。局部镜头裁去下身，不能验证脚滑/接触。UI在窗口内，未进行音频或目标设备验证。",
+      "visual_acceptance": false
+    },
+    {
+      "image": "checkpoint-source-shoulder-side.png",
+      "sha256": "97f9894344f2d57bf5bea185cac2be1c44c60dfabb2d3656a8e9a7c118979bf6",
+      "source_sha256": "6c4f45cd0b3cf3ee68471448885fbd66a16f1ce09f14099dc483491f1a3d08a5",
+      "renderer": "Blender4.5.4 Cycles CPU, not Godot runtime",
+      "observation": "逐图检查：后垫仍在颈侧上方，未形成肩前面接触；头盔和头部明显倾斜，侧面遮住眼睛，不将该图作为瞄准视线的视觉通过。领口/肩带和右袖边仍有工程级外观。保持未通过。",
+      "visual_acceptance": false
+    }
+  ],
+  "images_committed": false
+}
