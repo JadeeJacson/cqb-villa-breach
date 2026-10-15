@@ -198,8 +198,8 @@
       ]
     }
   },
-  "mesh_count": 116,
-  "triangles": 33100,
+  "mesh_count": 117,
+  "triangles": 33492,
   "modules": [
     "core.gltf",
     "foreend.gltf",
