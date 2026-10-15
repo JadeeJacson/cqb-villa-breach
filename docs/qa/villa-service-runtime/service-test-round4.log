@@ -1,0 +1,242 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   merged runtime spatial schema parses
+  OK   undersized visual/physical leaf rejected
+  OK   duplicate portal leaf rejected
+  OK   drifted authoring spec rejected before construction
+  OK   all real service glTF imports and shared PBR construct
+  OK   69 actual imported service meshes
+  OK   actual service triangles match exported manifest
+  OK   every service shell/floor imported bounds matches authored metre/Y-up geometry
+  OK   published door plus seven real service doors
+  OK   uncut old visible walls removed
+  OK   uncut old static walls removed from bake source
+  OK   old decorative front leaf removed
+  OK   service counter uses shared actual stone PBR, not glTF flat placeholder
+[SERVICE-STATS] {"combined":{"mesh_instances":331,"surfaces":331,"triangles":236844},"service":{"added_colliders":43,"added_occluders":28,"matched_architecture":35,"mesh_instances":69,"surfaces":69,"triangles":28656}}
+  OK   closed leaf physically blocks its actual portal: service.front
+  OK   door gameplay identity and ballistics preserved: service.front
+  OK   production animated leaf really opens: service.front
+  OK   closed leaf physically blocks its actual portal: service.dining_kitchen
+  OK   door gameplay identity and ballistics preserved: service.dining_kitchen
+  OK   production animated leaf really opens: service.dining_kitchen
+  OK   closed leaf physically blocks its actual portal: service.kitchen_hall
+  OK   door gameplay identity and ballistics preserved: service.kitchen_hall
+  OK   production animated leaf really opens: service.kitchen_hall
+  OK   closed leaf physically blocks its actual portal: service.kitchen_garage
+  OK   door gameplay identity and ballistics preserved: service.kitchen_garage
+  OK   production animated leaf really opens: service.kitchen_garage
+  OK   closed leaf physically blocks its actual portal: service.side
+  OK   door gameplay identity and ballistics preserved: service.side
+  OK   production animated leaf really opens: service.side
+  OK   closed leaf physically blocks its actual portal: service.hall_utility
+  OK   door gameplay identity and ballistics preserved: service.hall_utility
+  OK   production animated leaf really opens: service.hall_utility
+  OK   closed leaf physically blocks its actual portal: service.rear
+  OK   door gameplay identity and ballistics preserved: service.rear
+  OK   production animated leaf really opens: service.rear
+  OK   combined static source baked and navigation server query-ready
+[SERVICE-NAV] { "ready": true, "reason": "queryable", "polygons": 229, "elapsed_ms": 31, "diagnostics": { "baking": false, "polygons": 229, "region_iteration": 2, "map_iteration": 2, "region_async_iterations": false, "map_async_iterations": true, "map_active": true, "server_bounds": "[P: (-7.735, 0.135, -15.625), S: (18.375, 6.75, 25.5)]", "expected_owner": "RID(4002909519872)", "sample_owner": "RID(4002909519872)", "sample_distance": 0.0, "queryable": true } }
+  OK   true capsule + supported floor at service.front
+  OK   true capsule + supported floor at service.rear
+  OK   true capsule + supported floor at service.side
+  OK   true capsule + supported floor at service.kitchen
+  OK   true capsule + supported floor at service.utility
+  OK   true capsule + supported floor at service.bench
+  OK   actual locked entrance stops input-driven Player: front
+  OK   actual locked entrance stops input-driven Player: rear
+  OK   actual locked entrance stops input-driven Player: side
+  OK   real path endpoint, not nearest disconnected stub: service.front_to_kitchen.forward
+[SERVICE-PLAYER] service.front_to_kitchen.forward { "passed": true, "frames": 249, "max_horizontal_step": 0.06000009179115, "position": (1.477295, 0.000312, -4.459348), "endpoint_gap": 0.14247328042984, "points_completed": 26, "points": 26 }
+  OK   actual input-driven Player arrives: service.front_to_kitchen.forward
+  OK   no hidden horizontal teleport: service.front_to_kitchen.forward
+  OK   Player endpoint truly supported and clear: service.front_to_kitchen.forward
+  OK   Player reached declared target room: service.front_to_kitchen.forward
+  OK   whole Player footprint entered target room: service.front_to_kitchen.forward
+[SERVICE-BUDDY] service.front_to_kitchen.forward.left { "passed": true, "frames": 243, "position": (1.32046, 0.000801, -3.645838), "endpoint_gap": 0.97090667486191, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05667946115136, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.front_to_kitchen.forward.left
+  OK   no teleport or unstuck recovery hides failure: service.front_to_kitchen.forward.left
+  OK   Buddy arrived in correct room: service.front_to_kitchen.forward.left
+  OK   Buddy endpoint supported and clear: service.front_to_kitchen.forward.left
+  OK   whole Buddy footprint entered target room: service.front_to_kitchen.forward.left
+[SERVICE-BUDDY] service.front_to_kitchen.forward.right { "passed": true, "frames": 243, "position": (1.320161, 0.000792, -3.644637), "endpoint_gap": 0.97214210033417, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05668005347252, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.front_to_kitchen.forward.right
+  OK   no teleport or unstuck recovery hides failure: service.front_to_kitchen.forward.right
+  OK   Buddy arrived in correct room: service.front_to_kitchen.forward.right
+  OK   Buddy endpoint supported and clear: service.front_to_kitchen.forward.right
+  OK   whole Buddy footprint entered target room: service.front_to_kitchen.forward.right
+  OK   real path endpoint, not nearest disconnected stub: service.front_to_kitchen.reverse
+[SERVICE-PLAYER] service.front_to_kitchen.reverse { "passed": true, "frames": 249, "max_horizontal_step": 0.06000034883618, "position": (-2.003448, 0.000312, 9.257006), "endpoint_gap": 0.14303582906723, "points_completed": 26, "points": 26 }
+  OK   actual input-driven Player arrives: service.front_to_kitchen.reverse
+  OK   no hidden horizontal teleport: service.front_to_kitchen.reverse
+  OK   Player endpoint truly supported and clear: service.front_to_kitchen.reverse
+  OK   Player reached declared target room: service.front_to_kitchen.reverse
+  OK   whole Player footprint entered target room: service.front_to_kitchen.reverse
+[SERVICE-BUDDY] service.front_to_kitchen.reverse.left { "passed": true, "frames": 245, "position": (-2.024259, 0.000831, 8.429605), "endpoint_gap": 0.970698595047, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05666719377041, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.front_to_kitchen.reverse.left
+  OK   no teleport or unstuck recovery hides failure: service.front_to_kitchen.reverse.left
+  OK   Buddy arrived in correct room: service.front_to_kitchen.reverse.left
+  OK   Buddy endpoint supported and clear: service.front_to_kitchen.reverse.left
+  OK   whole Buddy footprint entered target room: service.front_to_kitchen.reverse.left
+[SERVICE-BUDDY] service.front_to_kitchen.reverse.right { "passed": true, "frames": 243, "position": (-2.024326, 0.000825, 8.426956), "endpoint_gap": 0.97334778308868, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05666726455092, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.front_to_kitchen.reverse.right
+  OK   no teleport or unstuck recovery hides failure: service.front_to_kitchen.reverse.right
+  OK   Buddy arrived in correct room: service.front_to_kitchen.reverse.right
+  OK   Buddy endpoint supported and clear: service.front_to_kitchen.reverse.right
+  OK   whole Buddy footprint entered target room: service.front_to_kitchen.reverse.right
+  OK   real path endpoint, not nearest disconnected stub: service.rear_to_kitchen.forward
+[SERVICE-PLAYER] service.rear_to_kitchen.forward { "passed": true, "frames": 184, "max_horizontal_step": 0.0600061416626, "position": (1.500001, -0.000469, -4.759973), "endpoint_gap": 0.15997335314751, "points_completed": 19, "points": 19 }
+  OK   actual input-driven Player arrives: service.rear_to_kitchen.forward
+  OK   no hidden horizontal teleport: service.rear_to_kitchen.forward
+  OK   Player endpoint truly supported and clear: service.rear_to_kitchen.forward
+  OK   Player reached declared target room: service.rear_to_kitchen.forward
+  OK   whole Player footprint entered target room: service.rear_to_kitchen.forward
+[SERVICE-BUDDY] service.rear_to_kitchen.forward.left { "passed": true, "frames": 175, "position": (1.500001, 0.000838, -5.583348), "endpoint_gap": 0.9833482503891, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05667400360107, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.rear_to_kitchen.forward.left
+  OK   no teleport or unstuck recovery hides failure: service.rear_to_kitchen.forward.left
+  OK   Buddy arrived in correct room: service.rear_to_kitchen.forward.left
+  OK   Buddy endpoint supported and clear: service.rear_to_kitchen.forward.left
+  OK   whole Buddy footprint entered target room: service.rear_to_kitchen.forward.left
+[SERVICE-BUDDY] service.rear_to_kitchen.forward.right { "passed": true, "frames": 175, "position": (1.500001, 0.000816, -5.583323), "endpoint_gap": 0.98332345485687, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05669116973877, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.rear_to_kitchen.forward.right
+  OK   no teleport or unstuck recovery hides failure: service.rear_to_kitchen.forward.right
+  OK   Buddy arrived in correct room: service.rear_to_kitchen.forward.right
+  OK   Buddy endpoint supported and clear: service.rear_to_kitchen.forward.right
+  OK   whole Buddy footprint entered target room: service.rear_to_kitchen.forward.right
+  OK   real path endpoint, not nearest disconnected stub: service.rear_to_kitchen.reverse
+[SERVICE-PLAYER] service.rear_to_kitchen.reverse { "passed": true, "frames": 184, "max_horizontal_step": 0.0600004196167, "position": (1.500003, 0.000817, -15.34004), "endpoint_gap": 0.15995901823044, "points_completed": 19, "points": 19 }
+  OK   actual input-driven Player arrives: service.rear_to_kitchen.reverse
+  OK   no hidden horizontal teleport: service.rear_to_kitchen.reverse
+  OK   Player endpoint truly supported and clear: service.rear_to_kitchen.reverse
+  OK   Player reached declared target room: service.rear_to_kitchen.reverse
+  OK   whole Player footprint entered target room: service.rear_to_kitchen.reverse
+[SERVICE-BUDDY] service.rear_to_kitchen.reverse.left { "passed": true, "frames": 177, "position": (1.500003, 0.000779, -14.51667), "endpoint_gap": 0.98333388566971, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05668544769287, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.rear_to_kitchen.reverse.left
+  OK   no teleport or unstuck recovery hides failure: service.rear_to_kitchen.reverse.left
+  OK   Buddy arrived in correct room: service.rear_to_kitchen.reverse.left
+  OK   Buddy endpoint supported and clear: service.rear_to_kitchen.reverse.left
+  OK   whole Buddy footprint entered target room: service.rear_to_kitchen.reverse.left
+[SERVICE-BUDDY] service.rear_to_kitchen.reverse.right { "passed": true, "frames": 175, "position": (1.500003, 0.000772, -14.51667), "endpoint_gap": 0.98333293199539, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05667686462402, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.rear_to_kitchen.reverse.right
+  OK   no teleport or unstuck recovery hides failure: service.rear_to_kitchen.reverse.right
+  OK   Buddy arrived in correct room: service.rear_to_kitchen.reverse.right
+  OK   Buddy endpoint supported and clear: service.rear_to_kitchen.reverse.right
+  OK   whole Buddy footprint entered target room: service.rear_to_kitchen.reverse.right
+  OK   real path endpoint, not nearest disconnected stub: service.side_to_kitchen.forward
+[SERVICE-PLAYER] service.side_to_kitchen.forward { "passed": true, "frames": 165, "max_horizontal_step": 0.05997484177351, "position": (1.581852, 0.000943, -4.498228), "endpoint_gap": 0.13060665130615, "points_completed": 20, "points": 20 }
+  OK   actual input-driven Player arrives: service.side_to_kitchen.forward
+  OK   no hidden horizontal teleport: service.side_to_kitchen.forward
+  OK   Player endpoint truly supported and clear: service.side_to_kitchen.forward
+  OK   Player reached declared target room: service.side_to_kitchen.forward
+  OK   whole Player footprint entered target room: service.side_to_kitchen.forward
+[SERVICE-BUDDY] service.side_to_kitchen.forward.left { "passed": true, "frames": 152, "position": (2.33167, 0.000821, -4.02655), "endpoint_gap": 1.01020777225494, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05667245015502, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.side_to_kitchen.forward.left
+  OK   no teleport or unstuck recovery hides failure: service.side_to_kitchen.forward.left
+  OK   Buddy arrived in correct room: service.side_to_kitchen.forward.left
+  OK   Buddy endpoint supported and clear: service.side_to_kitchen.forward.left
+  OK   whole Buddy footprint entered target room: service.side_to_kitchen.forward.left
+[SERVICE-BUDDY] service.side_to_kitchen.forward.right { "passed": true, "frames": 151, "position": (2.331788, 0.000816, -4.026551), "endpoint_gap": 1.01030445098877, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05667304992676, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.side_to_kitchen.forward.right
+  OK   no teleport or unstuck recovery hides failure: service.side_to_kitchen.forward.right
+  OK   Buddy arrived in correct room: service.side_to_kitchen.forward.right
+  OK   Buddy endpoint supported and clear: service.side_to_kitchen.forward.right
+  OK   whole Buddy footprint entered target room: service.side_to_kitchen.forward.right
+  OK   real path endpoint, not nearest disconnected stub: service.side_to_kitchen.reverse
+[SERVICE-PLAYER] service.side_to_kitchen.reverse { "passed": true, "frames": 172, "max_horizontal_step": 0.05999951064587, "position": (10.38309, 0.000942, -5.975933), "endpoint_gap": 0.11936901509762, "points_completed": 21, "points": 21 }
+  OK   actual input-driven Player arrives: service.side_to_kitchen.reverse
+  OK   no hidden horizontal teleport: service.side_to_kitchen.reverse
+  OK   Player endpoint truly supported and clear: service.side_to_kitchen.reverse
+  OK   Player reached declared target room: service.side_to_kitchen.reverse
+  OK   whole Player footprint entered target room: service.side_to_kitchen.reverse
+[SERVICE-BUDDY] service.side_to_kitchen.reverse.left { "passed": true, "frames": 157, "position": (9.546727, 0.000831, -5.806975), "endpoint_gap": 0.97261941432953, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05668199434876, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.side_to_kitchen.reverse.left
+  OK   no teleport or unstuck recovery hides failure: service.side_to_kitchen.reverse.left
+  OK   Buddy arrived in correct room: service.side_to_kitchen.reverse.left
+  OK   Buddy endpoint supported and clear: service.side_to_kitchen.reverse.left
+  OK   whole Buddy footprint entered target room: service.side_to_kitchen.reverse.left
+[SERVICE-BUDDY] service.side_to_kitchen.reverse.right { "passed": true, "frames": 155, "position": (9.519316, 0.000829, -5.801424), "endpoint_gap": 1.00058722496033, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05666725337505, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.side_to_kitchen.reverse.right
+  OK   no teleport or unstuck recovery hides failure: service.side_to_kitchen.reverse.right
+  OK   Buddy arrived in correct room: service.side_to_kitchen.reverse.right
+  OK   Buddy endpoint supported and clear: service.side_to_kitchen.reverse.right
+  OK   whole Buddy footprint entered target room: service.side_to_kitchen.reverse.right
+  OK   real path endpoint, not nearest disconnected stub: service.kitchen_to_utility.forward
+[SERVICE-PLAYER] service.kitchen_to_utility.forward { "passed": true, "frames": 157, "max_horizontal_step": 0.05999556556344, "position": (7.38676, 0.000312, -8.656455), "endpoint_gap": 0.1441547870636, "points_completed": 22, "points": 22 }
+  OK   actual input-driven Player arrives: service.kitchen_to_utility.forward
+  OK   no hidden horizontal teleport: service.kitchen_to_utility.forward
+  OK   Player endpoint truly supported and clear: service.kitchen_to_utility.forward
+  OK   Player reached declared target room: service.kitchen_to_utility.forward
+  OK   whole Player footprint entered target room: service.kitchen_to_utility.forward
+[SERVICE-BUDDY] service.kitchen_to_utility.forward.left { "passed": true, "frames": 143, "position": (7.332291, 0.000819, -7.793487), "endpoint_gap": 1.00878882408142, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05668206885457, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.kitchen_to_utility.forward.left
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_utility.forward.left
+  OK   Buddy arrived in correct room: service.kitchen_to_utility.forward.left
+  OK   Buddy endpoint supported and clear: service.kitchen_to_utility.forward.left
+  OK   whole Buddy footprint entered target room: service.kitchen_to_utility.forward.left
+[SERVICE-BUDDY] service.kitchen_to_utility.forward.right { "passed": true, "frames": 145, "position": (7.335503, 0.000828, -7.837492), "endpoint_gap": 0.96466660499573, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05667887255549, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.kitchen_to_utility.forward.right
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_utility.forward.right
+  OK   Buddy arrived in correct room: service.kitchen_to_utility.forward.right
+  OK   Buddy endpoint supported and clear: service.kitchen_to_utility.forward.right
+  OK   whole Buddy footprint entered target room: service.kitchen_to_utility.forward.right
+  OK   real path endpoint, not nearest disconnected stub: service.kitchen_to_utility.reverse
+[SERVICE-PLAYER] service.kitchen_to_utility.reverse { "passed": true, "frames": 157, "max_horizontal_step": 0.05999593436718, "position": (1.58885, 0.000312, -4.490598), "endpoint_gap": 0.14093671739101, "points_completed": 20, "points": 20 }
+  OK   actual input-driven Player arrives: service.kitchen_to_utility.reverse
+  OK   no hidden horizontal teleport: service.kitchen_to_utility.reverse
+  OK   Player endpoint truly supported and clear: service.kitchen_to_utility.reverse
+  OK   Player reached declared target room: service.kitchen_to_utility.reverse
+  OK   whole Player footprint entered target room: service.kitchen_to_utility.reverse
+[SERVICE-BUDDY] service.kitchen_to_utility.reverse.left { "passed": true, "frames": 145, "position": (2.304947, 0.000829, -4.027407), "endpoint_gap": 0.98782753944397, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05667155236006, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.kitchen_to_utility.reverse.left
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_utility.reverse.left
+  OK   Buddy arrived in correct room: service.kitchen_to_utility.reverse.left
+  OK   Buddy endpoint supported and clear: service.kitchen_to_utility.reverse.left
+  OK   whole Buddy footprint entered target room: service.kitchen_to_utility.reverse.left
+[SERVICE-BUDDY] service.kitchen_to_utility.reverse.right { "passed": true, "frames": 144, "position": (2.336091, 0.000829, -4.025982), "endpoint_gap": 1.01417243480682, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05666721984744, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.kitchen_to_utility.reverse.right
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_utility.reverse.right
+  OK   Buddy arrived in correct room: service.kitchen_to_utility.reverse.right
+  OK   Buddy endpoint supported and clear: service.kitchen_to_utility.reverse.right
+  OK   whole Buddy footprint entered target room: service.kitchen_to_utility.reverse.right
+  OK   real path endpoint, not nearest disconnected stub: service.kitchen_to_garage_bench.forward
+[SERVICE-PLAYER] service.kitchen_to_garage_bench.forward { "passed": true, "frames": 135, "max_horizontal_step": 0.06000041589141, "position": (4.348698, 0.000312, -11.70766), "endpoint_gap": 0.10563165694475, "points_completed": 9, "points": 9 }
+  OK   actual input-driven Player arrives: service.kitchen_to_garage_bench.forward
+  OK   no hidden horizontal teleport: service.kitchen_to_garage_bench.forward
+  OK   Player endpoint truly supported and clear: service.kitchen_to_garage_bench.forward
+  OK   Player reached declared target room: service.kitchen_to_garage_bench.forward
+  OK   whole Player footprint entered target room: service.kitchen_to_garage_bench.forward
+[SERVICE-BUDDY] service.kitchen_to_garage_bench.forward.left { "passed": true, "frames": 122, "position": (3.910527, 0.000824, -10.91746), "endpoint_gap": 1.00918853282928, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.0566672757268, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.kitchen_to_garage_bench.forward.left
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_garage_bench.forward.left
+  OK   Buddy arrived in correct room: service.kitchen_to_garage_bench.forward.left
+  OK   Buddy endpoint supported and clear: service.kitchen_to_garage_bench.forward.left
+  OK   whole Buddy footprint entered target room: service.kitchen_to_garage_bench.forward.left
+[SERVICE-BUDDY] service.kitchen_to_garage_bench.forward.right { "passed": true, "frames": 122, "position": (3.926167, 0.000824, -10.94568), "endpoint_gap": 0.97692215442657, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05667694658041, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.kitchen_to_garage_bench.forward.right
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_garage_bench.forward.right
+  OK   Buddy arrived in correct room: service.kitchen_to_garage_bench.forward.right
+  OK   Buddy endpoint supported and clear: service.kitchen_to_garage_bench.forward.right
+  OK   whole Buddy footprint entered target room: service.kitchen_to_garage_bench.forward.right
+  OK   real path endpoint, not nearest disconnected stub: service.kitchen_to_garage_bench.reverse
+[SERVICE-PLAYER] service.kitchen_to_garage_bench.reverse { "passed": true, "frames": 135, "max_horizontal_step": 0.0600001513958, "position": (1.513145, 0.000817, -4.705966), "endpoint_gap": 0.10678096860647, "points_completed": 9, "points": 9 }
+  OK   actual input-driven Player arrives: service.kitchen_to_garage_bench.reverse
+  OK   no hidden horizontal teleport: service.kitchen_to_garage_bench.reverse
+  OK   Player endpoint truly supported and clear: service.kitchen_to_garage_bench.reverse
+  OK   Player reached declared target room: service.kitchen_to_garage_bench.reverse
+  OK   whole Player footprint entered target room: service.kitchen_to_garage_bench.reverse
+[SERVICE-BUDDY] service.kitchen_to_garage_bench.reverse.left { "passed": true, "frames": 124, "position": (1.607047, 0.000816, -5.56601), "endpoint_gap": 0.97192394733429, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05666763335466, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.kitchen_to_garage_bench.reverse.left
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_garage_bench.reverse.left
+  OK   Buddy arrived in correct room: service.kitchen_to_garage_bench.reverse.left
+  OK   Buddy endpoint supported and clear: service.kitchen_to_garage_bench.reverse.left
+  OK   whole Buddy footprint entered target room: service.kitchen_to_garage_bench.reverse.left
+[SERVICE-BUDDY] service.kitchen_to_garage_bench.reverse.right { "passed": true, "frames": 122, "position": (1.607573, 0.00082, -5.57028), "endpoint_gap": 0.97622501850128, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05666738376021, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.kitchen_to_garage_bench.reverse.right
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_garage_bench.reverse.right
+  OK   Buddy arrived in correct room: service.kitchen_to_garage_bench.reverse.right
+  OK   Buddy endpoint supported and clear: service.kitchen_to_garage_bench.reverse.right
+  OK   whole Buddy footprint entered target room: service.kitchen_to_garage_bench.reverse.right
+[SERVICE-COVERAGE] {"buddy":["service.front_to_kitchen.forward.left","service.front_to_kitchen.forward.right","service.front_to_kitchen.reverse.left","service.front_to_kitchen.reverse.right","service.rear_to_kitchen.forward.left","service.rear_to_kitchen.forward.right","service.rear_to_kitchen.reverse.left","service.rear_to_kitchen.reverse.right","service.side_to_kitchen.forward.left","service.side_to_kitchen.forward.right","service.side_to_kitchen.reverse.left","service.side_to_kitchen.reverse.right","service.kitchen_to_utility.forward.left","service.kitchen_to_utility.forward.right","service.kitchen_to_utility.reverse.left","service.kitchen_to_utility.reverse.right","service.kitchen_to_garage_bench.forward.left","service.kitchen_to_garage_bench.forward.right","service.kitchen_to_garage_bench.reverse.left","service.kitchen_to_garage_bench.reverse.right"],"player":["service.front_to_kitchen.forward","service.front_to_kitchen.reverse","service.rear_to_kitchen.forward","service.rear_to_kitchen.reverse","service.side_to_kitchen.forward","service.side_to_kitchen.reverse","service.kitchen_to_utility.forward","service.kitchen_to_utility.reverse","service.kitchen_to_garage_bench.forward","service.kitchen_to_garage_bench.reverse"],"reports":[{"actor":"Player","id":"negative.locked.front","result":{"endpoint_gap":1.07008647918701,"frames":180,"max_horizontal_step":0.0480365753173828,"passed":false,"points":2,"points_completed":1,"position":"(-2.0, 0.000004, 8.370087)"}},{"actor":"Player","id":"negative.locked.rear","result":{"endpoint_gap":1.07021617889404,"frames":180,"max_horizontal_step":0.0483713150024414,"passed":false,"points":2,"points_completed":1,"position":"(1.5, -0.000078, -14.37022)"}},{"actor":"Player","id":"negative.locked.side","result":{"endpoint_gap":1.07021617889404,"frames":180,"max_horizontal_step":0.0483713150024414,"passed":false,"points":2,"points_completed":1,"position":"(9.370216, 0.000312, -6.0)"}},{"actor":"Player","id":"service.front_to_kitchen.forward","result":{"endpoint_gap":0.14247328042984,"frames":249,"max_horizontal_step":0.060000091791153,"passed":true,"points":26,"points_completed":26,"position":"(1.477295, 0.000312, -4.459348)"}},{"actor":"Buddy","id":"service.front_to_kitchen.forward.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.970906674861908,"frames":243,"max_horizontal_step":0.0566794611513615,"motor_recoveries":0,"passed":true,"position":"(1.32046, 0.000801, -3.645838)","yield_side":-1.0}},{"actor":"Buddy","id":"service.front_to_kitchen.forward.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.972142100334167,"frames":243,"max_horizontal_step":0.0566800534725189,"motor_recoveries":0,"passed":true,"position":"(1.320161, 0.000792, -3.644637)","yield_side":1.0}},{"actor":"Player","id":"service.front_to_kitchen.reverse","result":{"endpoint_gap":0.14303582906723,"frames":249,"max_horizontal_step":0.0600003488361835,"passed":true,"points":26,"points_completed":26,"position":"(-2.003448, 0.000312, 9.257006)"}},{"actor":"Buddy","id":"service.front_to_kitchen.reverse.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.970698595046997,"frames":245,"max_horizontal_step":0.0566671937704086,"motor_recoveries":0,"passed":true,"position":"(-2.024259, 0.000831, 8.429605)","yield_side":-1.0}},{"actor":"Buddy","id":"service.front_to_kitchen.reverse.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.973347783088684,"frames":243,"max_horizontal_step":0.0566672645509243,"motor_recoveries":0,"passed":true,"position":"(-2.024326, 0.000825, 8.426956)","yield_side":1.0}},{"actor":"Player","id":"service.rear_to_kitchen.forward","result":{"endpoint_gap":0.159973353147507,"frames":184,"max_horizontal_step":0.0600061416625977,"passed":true,"points":19,"points_completed":19,"position":"(1.500001, -0.000469, -4.759973)"}},{"actor":"Buddy","id":"service.rear_to_kitchen.forward.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.983348250389099,"frames":175,"max_horizontal_step":0.0566740036010742,"motor_recoveries":0,"passed":true,"position":"(1.500001, 0.000838, -5.583348)","yield_side":-1.0}},{"actor":"Buddy","id":"service.rear_to_kitchen.forward.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.983323454856873,"frames":175,"max_horizontal_step":0.0566911697387695,"motor_recoveries":0,"passed":true,"position":"(1.500001, 0.000816, -5.583323)","yield_side":1.0}},{"actor":"Player","id":"service.rear_to_kitchen.reverse","result":{"endpoint_gap":0.159959018230438,"frames":184,"max_horizontal_step":0.0600004196166992,"passed":true,"points":19,"points_completed":19,"position":"(1.500003, 0.000817, -15.34004)"}},{"actor":"Buddy","id":"service.rear_to_kitchen.reverse.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.983333885669708,"frames":177,"max_horizontal_step":0.0566854476928711,"motor_recoveries":0,"passed":true,"position":"(1.500003, 0.000779, -14.51667)","yield_side":-1.0}},{"actor":"Buddy","id":"service.rear_to_kitchen.reverse.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.983332931995392,"frames":175,"max_horizontal_step":0.0566768646240234,"motor_recoveries":0,"passed":true,"position":"(1.500003, 0.000772, -14.51667)","yield_side":1.0}},{"actor":"Player","id":"service.side_to_kitchen.forward","result":{"endpoint_gap":0.130606651306152,"frames":165,"max_horizontal_step":0.05997484177351,"passed":true,"points":20,"points_completed":20,"position":"(1.581852, 0.000943, -4.498228)"}},{"actor":"Buddy","id":"service.side_to_kitchen.forward.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01020777225494,"frames":152,"max_horizontal_step":0.0566724501550198,"motor_recoveries":0,"passed":true,"position":"(2.33167, 0.000821, -4.02655)","yield_side":-1.0}},{"actor":"Buddy","id":"service.side_to_kitchen.forward.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01030445098877,"frames":151,"max_horizontal_step":0.0566730499267578,"motor_recoveries":0,"passed":true,"position":"(2.331788, 0.000816, -4.026551)","yield_side":1.0}},{"actor":"Player","id":"service.side_to_kitchen.reverse","result":{"endpoint_gap":0.119369015097618,"frames":172,"max_horizontal_step":0.0599995106458664,"passed":true,"points":21,"points_completed":21,"position":"(10.38309, 0.000942, -5.975933)"}},{"actor":"Buddy","id":"service.side_to_kitchen.reverse.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.972619414329529,"frames":157,"max_horizontal_step":0.0566819943487644,"motor_recoveries":0,"passed":true,"position":"(9.546727, 0.000831, -5.806975)","yield_side":-1.0}},{"actor":"Buddy","id":"service.side_to_kitchen.reverse.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00058722496033,"frames":155,"max_horizontal_step":0.0566672533750534,"motor_recoveries":0,"passed":true,"position":"(9.519316, 0.000829, -5.801424)","yield_side":1.0}},{"actor":"Player","id":"service.kitchen_to_utility.forward","result":{"endpoint_gap":0.144154787063599,"frames":157,"max_horizontal_step":0.0599955655634403,"passed":true,"points":22,"points_completed":22,"position":"(7.38676, 0.000312, -8.656455)"}},{"actor":"Buddy","id":"service.kitchen_to_utility.forward.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00878882408142,"frames":143,"max_horizontal_step":0.0566820688545704,"motor_recoveries":0,"passed":true,"position":"(7.332291, 0.000819, -7.793487)","yield_side":-1.0}},{"actor":"Buddy","id":"service.kitchen_to_utility.forward.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.964666604995728,"frames":145,"max_horizontal_step":0.0566788725554943,"motor_recoveries":0,"passed":true,"position":"(7.335503, 0.000828, -7.837492)","yield_side":1.0}},{"actor":"Player","id":"service.kitchen_to_utility.reverse","result":{"endpoint_gap":0.140936717391014,"frames":157,"max_horizontal_step":0.0599959343671799,"passed":true,"points":20,"points_completed":20,"position":"(1.58885, 0.000312, -4.490598)"}},{"actor":"Buddy","id":"service.kitchen_to_utility.reverse.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.98782753944397,"frames":145,"max_horizontal_step":0.0566715523600578,"motor_recoveries":0,"passed":true,"position":"(2.304947, 0.000829, -4.027407)","yield_side":-1.0}},{"actor":"Buddy","id":"service.kitchen_to_utility.reverse.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01417243480682,"frames":144,"max_horizontal_step":0.0566672198474407,"motor_recoveries":0,"passed":true,"position":"(2.336091, 0.000829, -4.025982)","yield_side":1.0}},{"actor":"Player","id":"service.kitchen_to_garage_bench.forward","result":{"endpoint_gap":0.105631656944752,"frames":135,"max_horizontal_step":0.0600004158914089,"passed":true,"points":9,"points_completed":9,"position":"(4.348698, 0.000312, -11.70766)"}},{"actor":"Buddy","id":"service.kitchen_to_garage_bench.forward.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00918853282928,"frames":122,"max_horizontal_step":0.0566672757267952,"motor_recoveries":0,"passed":true,"position":"(3.910527, 0.000824, -10.91746)","yield_side":-1.0}},{"actor":"Buddy","id":"service.kitchen_to_garage_bench.forward.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.976922154426575,"frames":122,"max_horizontal_step":0.05667694658041,"motor_recoveries":0,"passed":true,"position":"(3.926167, 0.000824, -10.94568)","yield_side":1.0}},{"actor":"Player","id":"service.kitchen_to_garage_bench.reverse","result":{"endpoint_gap":0.106780968606472,"frames":135,"max_horizontal_step":0.0600001513957977,"passed":true,"points":9,"points_completed":9,"position":"(1.513145, 0.000817, -4.705966)"}},{"actor":"Buddy","id":"service.kitchen_to_garage_bench.reverse.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.97192394733429,"frames":124,"max_horizontal_step":0.0566676333546638,"motor_recoveries":0,"passed":true,"position":"(1.607047, 0.000816, -5.56601)","yield_side":-1.0}},{"actor":"Buddy","id":"service.kitchen_to_garage_bench.reverse.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.976225018501282,"frames":122,"max_horizontal_step":0.0566673837602139,"motor_recoveries":0,"passed":true,"position":"(1.607573, 0.00082, -5.57028)","yield_side":1.0}}]}
+[VILLA-SERVICE] checks=204 failed=0
+WARNING: 5 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

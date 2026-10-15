@@ -98,12 +98,16 @@ box('HoodChimney',[4.0,2.47,-6.69],[.27,.95,.25],'VS_Steel',.005)
 box('HoodCanopy',[4.0,1.97,-6.53],[.78,.09,.60],'VS_Steel',.012)
 
 group('kitchen_island');r=fixture('KitchenIsland');box('IslandBody',r['center'],r['size'],'VS_Paint',.012)
-box('IslandStone',[3.6,.989,-4.92],[1.47,.05,1.0],'VS_Counter',.009)
-for xx in [3.22,3.62,4.02]:
- box('DrawerFront',[xx,.70,-4.454],[.37,.32,.025],'VL_Walnut',.004);rod('DrawerPull',[xx-.08,.72,-4.43],[xx+.08,.72,-4.43],.004,'VL_Brass')
-box('CuttingBoard',[3.35,1.025,-4.90],[.38,.018,.27],'VL_Walnut',.006)
-lathe('UtensilPot',[4.02,1.02,-5.12],[(0,.055),(.11,.06),(.125,.057),(.12,.045),(.012,.04)],'VL_Ceramic',24)
-for i in range(3):rod('SpoonStem',[4+i*.016,1.04,-5.12],[4+i*.016,1.25,-5.10],.003,'VL_Walnut');ball('SpoonBowl',[4+i*.016,1.26,-5.10],[.015,.045,.009],'VL_Walnut',12,8)
+# Keep all island details relative to the authored body. Runtime voxel erosion
+# exposed the former 0.775m east aisle as disconnected; the body moves with art.
+ix,iy,iz=r['center']
+box('IslandStone',[ix,.989,iz],[1.47,.05,1.0],'VS_Counter',.009)
+for dx in [-.38,.02,.42]:
+ xx=ix+dx
+ box('DrawerFront',[xx,.70,iz+.466],[.37,.32,.025],'VL_Walnut',.004);rod('DrawerPull',[xx-.08,.72,iz+.49],[xx+.08,.72,iz+.49],.004,'VL_Brass')
+box('CuttingBoard',[ix-.25,1.025,iz+.02],[.38,.018,.27],'VL_Walnut',.006)
+lathe('UtensilPot',[ix+.42,1.02,iz-.20],[(0,.055),(.11,.06),(.125,.057),(.12,.045),(.012,.04)],'VL_Ceramic',24)
+for i in range(3):rod('SpoonStem',[ix+.40+i*.016,1.04,iz-.20],[ix+.40+i*.016,1.25,iz-.18],.003,'VL_Walnut');ball('SpoonBowl',[ix+.40+i*.016,1.26,iz-.18],[.015,.045,.009],'VL_Walnut',12,8)
 
 group('kitchen_fridge');r=fixture('Fridge');box('FridgeBody',r['center'],r['size'],'VS_Steel',.022)
 for y,h in [(.39,.70),(1.42,1.30)]:box('FridgeDoor',[5.44,y,-4.0],[.74,h,.045],'VS_Paint',.016);rod('FridgePull',[5.16,y-.2,-4.04],[5.16,y+.2,-4.04],.008,'VS_Steel')

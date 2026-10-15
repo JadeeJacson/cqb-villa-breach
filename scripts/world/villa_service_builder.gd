@@ -50,8 +50,11 @@ static func definition(source: Dictionary, runtime: Dictionary) -> Dictionary:
     for row in runtime.doors:
         if not row is Dictionary or seen.has(row.get("portal")) or not parsed.definition.portals.has(row.get("portal")) \
                 or not Definition._vec(row.get("hinge"), 3) or not Definition._number(row.get("width")) \
-                or not Definition._number(row.get("yaw_degrees")) or row.get("open_sign") not in [-1, 1] \
-                or row.get("panel_gap") != .018 or row.get("panel_height") != 2.162:
+                or not Definition._number(row.get("yaw_degrees")) or not Definition._number(row.get("open_sign")) \
+                or not Definition._number(row.get("panel_gap")) or not Definition._number(row.get("panel_height")):
+            return _fail("invalid_service_door")
+        if absf(absf(row.open_sign) - 1.0) > .000001 or absf(row.panel_gap - .018) > .000001 \
+                or absf(row.panel_height - 2.162) > .000001:
             return _fail("invalid_service_door")
         var portal: Dictionary = parsed.definition.portals[row.portal]
         if absf(row.width - (portal.width - .04)) > .00001:
@@ -90,9 +93,9 @@ static func _architecture(visual: Node3D, source: Dictionary) -> Dictionary:
         var stem: String = ("service_floors__" if row.kind == "floor" else "service_shell__") + row.id
         var candidates: Array = []
         for name in nodes:
-            # Blender gives exported copies .001; accept only an explicit numeric suffix.
-            var suffix: String = String(name).trim_prefix(stem + ".")
-            if name == stem or (String(name).begins_with(stem + ".") and suffix.is_valid_int()):
+            # Blender exports .001; Godot sanitizes it to _001. Require one numeric-suffixed identity.
+            var suffix: String = String(name).trim_prefix(stem + "_")
+            if name == stem or (String(name).begins_with(stem + "_") and suffix.is_valid_int()):
                 candidates.append(nodes[name])
         if candidates.size() != 1 or not candidates[0].node is MeshInstance3D:
             return _fail("missing_or_ambiguous_service_architecture: " + stem)
@@ -127,6 +130,8 @@ static func create(parent: Node3D) -> Dictionary:
         for candidate in old.geometry:
             if candidate.id == ident:
                 row = candidate
+        if row.is_empty():
+            return _abort(sample, previous, "base_geometry_identity_missing: " + ident)
         var visual: Node = sample.visual.find_child("shell__" + ident, true, false)
         var body: Node = sample.nav_region.get_node_or_null(String(ident) + "_Collision")
         var occluders: Array = []
@@ -230,9 +235,14 @@ static func create(parent: Node3D) -> Dictionary:
     sample.service_stats["added_occluders"] = occluder_count
     sample["stats"] = Base.geometry_statistics(sample.visual)
     for door in doors.values():
-        var extra: Dictionary = Base.geometry_statistics(door)
-        for key in extra:
-            sample.stats[key] += extra[key]
+        # Old production door primitives stay hidden for gameplay identity.
+        # Count imported visible leaves only; ArrayMesh-only Base statistics must
+        # never be called on the retained PrimitiveMesh panels/colliders.
+        for child in door._body.get_children():
+            if child is Node3D and not child is MeshInstance3D:
+                var extra: Dictionary = Base.geometry_statistics(child)
+                for key in extra:
+                    sample.stats[key] += extra[key]
     return sample
 
 static func bake(root: Node3D, budget_ms: int = 10000) -> Dictionary:
