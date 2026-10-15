@@ -7,10 +7,14 @@ import sys,json,hashlib,importlib.util
 import bpy
 from mathutils import Vector
 argv=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+skip_renders='--skip-renders' in argv
+if skip_renders:
+ argv.remove('--skip-renders');sys.argv.remove('--skip-renders')
 # Reuse established modelling/PBR helpers without executing the base build/export.
 root=Path(argv[argv.index('--project')+1]).resolve() if '--project' in argv else Path(__file__).resolve().parents[2]
 base=root/'tools/art/build_villa_living.py';namespace={'__file__':str(base),'__name__':'villa_source_helpers'}
-exec(compile(base.read_text().split('# Architectural shells retain')[0],str(base),'exec'),namespace)
+base_text=base.read_text();assert '# Architectural shells retain' in base_text,'base helper boundary changed; re-audit required'
+exec(compile(base_text.split('# Architectural shells retain')[0],str(base),'exec'),namespace)
 source=root/'art_sources/villa_living.generated.blend'
 if not source.is_file():raise FileNotFoundError('Rebuild the living wing first: '+str(source))
 bpy.ops.wm.open_mainfile(filepath=str(source))
@@ -18,6 +22,12 @@ scene=bpy.context.scene;spec_path=root/'data/levels/villa_service_wing.json';spe
 namespace['scene']=scene;namespace['MAT']={m.name:m for m in bpy.data.materials};namespace['PROTOTYPES']={}
 for ob in list(bpy.data.objects):
  if ob.get('source_id') in spec['remove_base_geometry']:bpy.data.objects.remove(ob,do_unlink=True)
+# Remove the old decorative front leaf and its children; it is not a dynamic door.
+for ident in spec['remove_base_instances']:
+ parent=bpy.data.objects.get(ident)
+ if parent is None:raise ValueError('missing audited base instance: '+ident)
+ for child in list(parent.children_recursive):bpy.data.objects.remove(child,do_unlink=True)
+ bpy.data.objects.remove(parent,do_unlink=True)
 collection=bpy.data.collections.new('SERVICE_WING_AUTHORING');scene.collection.children.link(collection)
 bpy.context.view_layer.active_layer_collection=bpy.context.view_layer.layer_collection.children[collection.name]
 begin=namespace['begin'];box=namespace['box'];rod=namespace['rod'];lathe=namespace['lathe'];rounded=namespace['rounded'];tube=namespace['tube'];ball=namespace['ball']
@@ -97,6 +107,9 @@ group('kitchen_fridge');r=fixture('Fridge');box('FridgeBody',r['center'],r['size
 for y,h in [(.39,.70),(1.42,1.30)]:box('FridgeDoor',[5.44,y,-4.0],[.74,h,.045],'VS_Paint',.016);rod('FridgePull',[5.16,y-.2,-4.04],[5.16,y+.2,-4.04],.008,'VS_Steel')
 
 group('utility_equipment')
+for yy in [.67,1.58]:
+ box('HeaterWallPlate',[8.46,yy,-9.85],[.42,.10,.055],'VS_Steel',.004)
+ box('HeaterStandOff',[8.46,yy,-9.70],[.10,.085,.28],'VS_Steel',.003)
 lathe('InsulatedHeater',[8.46,.42,-9.37],[(0,.21),(.05,.28),(1.44,.28),(1.49,.22)],'VL_Ceramic',40)
 for xx in [8.28,8.62]:tube('HeaterPipe',[[xx,1.91,-9.37],[xx,2.12,-9.37],[xx,2.12,-9.77],[xx,.25,-9.77]],.014,'VS_Steel')
 rod('ValveCross',[8.19,2.1,-9.37],[8.37,2.1,-9.37],.008,'VL_Brass')
@@ -138,7 +151,7 @@ for x,z,length in [(3.25,-5.0,1.25),(7.5,-5.85,.8),(7.5,-8.5,.8),(3,-10.5,2.4)]:
 for row in json.loads((root/spec['base_spec']).read_text())['lighting']:
  data=bpy.data.lights.new('Authoring_'+row['id'],'POINT');data.energy=row['energy']*95;data.color=row['color'];data.shadow_soft_size=.10
  ob=bpy.data.objects.new(data.name,data);collection.objects.link(ob);ob.location=namespace['point'](row['position'])
-for id,x,z,size,power in [('Kitchen',3.25,-5,1.3,210),('Hall',7.5,-5.8,.85,110),('Utility',7.5,-8.5,.85,170),('Garage',3,-10.5,2.4,290)]:
+for id,x,z,size,power in [('Kitchen',3.25,-5,1.3,210),('Hall',7.5,-5.8,.85,110),('Utility',7.5,-8.5,.85,95),('Garage',3,-10.5,2.4,290)]:
  data=bpy.data.lights.new('Authoring_'+id,'AREA');data.energy=power;data.shape='RECTANGLE';data.size=size;data.size_y=.16;data.color=(1,.88,.72)
  ob=bpy.data.objects.new(data.name,data);collection.objects.link(ob);ob.location=namespace['point']([x,3.0,z]);ob.rotation_euler=(0,0,0)
 scene['service_stage']=spec['stage'];scene['runtime_integration']='pending; do not load overlay on top of unmodified base walls';scene['remove_base_geometry']=','.join(spec['remove_base_geometry'])
@@ -153,6 +166,17 @@ for name,items in modules.items():
    if m and (m.name.startswith('VL_') or m.name=='VS_Counter') and any(n.type=='TEX_IMAGE' for n in m.node_tree.nodes):
     p=bpy.data.materials.get('EXPORT_'+m.name) or namespace['flat_material']('EXPORT_'+m.name,(.55,.52,.46));p['shared_binding']=m.name;ob.data.materials[i]=p
   copies.append(ob)
+ # Join runtime detail by material, but keep native source parts individually editable.
+ if name not in ['service_shell','service_floors']:
+  grouped={}
+  for ob in copies:grouped.setdefault(ob.data.materials[0].name,[]).append(ob)
+  copies=[]
+  for material,grouped_objects in grouped.items():
+   bpy.ops.object.select_all(action='DESELECT')
+   for ob in grouped_objects:ob.select_set(True)
+   bpy.context.view_layer.objects.active=grouped_objects[0]
+   if len(grouped_objects)>1:bpy.ops.object.join()
+   ob=bpy.context.object;ob.name=name+'__'+material.replace('EXPORT_','');copies.append(ob)
  bpy.ops.object.select_all(action='DESELECT')
  for ob in copies:ob.select_set(True)
  glb=root/'art_sources'/(name+'.glb');bpy.ops.export_scene.gltf(filepath=str(glb),export_format='GLB',use_selection=True,export_animations=False,export_extras=True,export_apply=True)
@@ -163,17 +187,19 @@ for name,items in modules.items():
  triangles=sum(doc['accessors'][p.get('indices',p['attributes']['POSITION'])]['count']//3 for mesh in doc.get('meshes',[]) for p in mesh['primitives'])
  entries.append({'id':name,'file':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'triangles':triangles,'meshes':len(doc.get('meshes',[]))})
  for ob in copies:bpy.data.objects.remove(ob,do_unlink=True)
+assert sum(e['meshes'] for e in entries)<=spec['budget']['service_mesh_instances']
 assert sum(e['triangles'] for e in entries)<=spec['budget']['service_triangles']
 assert sum(e['bytes'] for e in entries)<=spec['budget']['service_gltf_bytes']
 manifest={'version':1,'stage':spec['stage'],'blender_version':bpy.app.version_string,'assets':entries,'shared_PBR_binding':'requires existing villa material catalogs plus VS_Counter stone; runtime adapter pending','binary_source':'art_sources/villa_service.generated.blend; generated binary not Git LFS versioned','source_sha256':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__).resolve(),spec_path,base,root/spec['base_spec']]},'production_runtime_changed':False}
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(root/'art_sources/villa_service.generated.blend'),compress=True)
 print('SERVICE_BUILD_OK',json.dumps({'modules':len(entries),'triangles':sum(e['triangles'] for e in entries),'bytes':sum(e['bytes'] for e in entries)}),flush=True)
+if skip_renders:sys.exit(0)
 # Three source-layout views. This is Cycles CPU, not an engine screenshot.
 world=bpy.data.worlds.new('ServiceAuthoringWorld');scene.world=world;world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.06,.075,.10,1);world.node_tree.nodes['Background'].inputs[1].default_value=.16
 scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=24;scene.cycles.use_denoising=True;scene.render.resolution_x=960;scene.render.resolution_y=600;scene.render.resolution_percentage=100
 cam_data=bpy.data.cameras.new('ServiceReview');cam=bpy.data.objects.new('ServiceReview',cam_data);collection.objects.link(cam);scene.camera=cam;cam_data.lens=21;cam_data.clip_start=.04
 renders=root/'docs/qa/villa-service-recovery/source-renders';renders.mkdir(parents=True,exist_ok=True)
-for name,position,target in [('kitchen',[1.3,1.68,-3.5],[3.7,1.3,-6.2]),('utility',[7.45,1.68,-7.5],[7.85,1.15,-9.35]),('garage',[1.6,1.68,-7.65],[4.25,1.15,-11.8])]:
+for name,position,target in [('kitchen',[1.3,1.68,-3.5],[3.7,1.3,-6.2]),('utility',[7.5,1.68,-7.3],[7.6,1.4,-9.2]),('garage',[1.6,1.68,-7.65],[4.25,1.15,-11.8]),('kitchen_sink',[2.35,1.68,-3.72],[.46,1.05,-5.1])]:
  cam.location=namespace['point'](position);cam.rotation_euler=(namespace['point'](target)-cam.location).to_track_quat('-Z','Y').to_euler();scene.render.filepath=str(renders/(name+'.png'));bpy.ops.render.render(write_still=True)
 print('SERVICE_SOURCE_RENDER_OK',flush=True)

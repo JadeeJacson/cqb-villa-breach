@@ -35,6 +35,7 @@ def main():
   path=directory/row['file'];raw=path.read_bytes();assert len(raw)==row['bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256'];tri=check(json.loads(raw));assert tri==row['triangles'];rows.append({'asset':row['id'],'triangles':tri,'validated':True})
  spec=json.loads((ROOT/'data/levels/villa_service_wing.json').read_text());assert sum(r['triangles'] for r in rows)<=spec['budget']['service_triangles']
  assert sum(r['bytes'] for r in manifest['assets'])<=spec['budget']['service_gltf_bytes']
+ assert sum(r['meshes'] for r in manifest['assets'])<=spec['budget']['service_mesh_instances']
  negative=[]
  doc=json.loads((directory/manifest['assets'][0]['file']).read_text());doc['buffers'][0]['byteLength']+=1
  try:check(doc)

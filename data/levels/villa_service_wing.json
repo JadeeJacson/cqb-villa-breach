@@ -896,6 +896,10 @@
     "service_triangles": 80000,
     "service_gltf_bytes": 3000000,
     "capsule_radius": 0.375,
-    "capsule_height": 1.875
-  }
+    "capsule_height": 1.875,
+    "service_mesh_instances": 100
+  },
+  "remove_base_instances": [
+    "entry.front_leaf"
+  ]
 }
