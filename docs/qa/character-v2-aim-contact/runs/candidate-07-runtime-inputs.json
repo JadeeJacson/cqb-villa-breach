@@ -1,0 +1,61 @@
+{
+  "source_sha256": "4da6a10fe047c30b644762f1589e6c0c19e676d4898919de9b6b1b8e54453757",
+  "files": [
+    {
+      "path": "build_summary.json",
+      "sha256": "488042316535ca0c4eb0b84143f62186485a1a1a31fac9fef4604a950a8e6bac"
+    },
+    {
+      "path": "character_definition.json",
+      "sha256": "98971657ee4d50e7b1167cc54220d46389789d86f08e0e57956e6005e1637392"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "d790ddaaf1d4e31a1a903f1e913eefe968fa5455f9a20e0cfdc513a1b38393c5"
+    },
+    {
+      "path": "parts/04_Cuffs.gltf",
+      "sha256": "6dc40a9ec4bdfa766a554db0c2b41e827debc2b6a9c541a45a33eb2cd0c7220a"
+    },
+    {
+      "path": "parts/03_Combat_Trousers.gltf",
+      "sha256": "5084507af5a6b072d62615d5a6fb74f17d9ac3bd88cb22c96210949278b7271e"
+    },
+    {
+      "path": "parts/01_Articulated_Gloves.gltf",
+      "sha256": "38a31601131f977e7ec36a9ea4173f2a4aa860fa2ce93a7293ca9cc89d9d5a79"
+    },
+    {
+      "path": "parts/00_Skin_HeadNeck.gltf",
+      "sha256": "4a858408adceacffa9785b4b39cf8faa033e42e705a6061aefe9fab97adac369"
+    },
+    {
+      "path": "parts/02_Combat_Shirt.gltf",
+      "sha256": "1e25829e19007d15c3f02e56e5193c1d5cbc0ced7ed1c8c12dad6c08b0089e40"
+    },
+    {
+      "path": "parts/06_Equipment_BoneBound__Uniform_Slate.gltf",
+      "sha256": "51e24e8150c445064e563094069e1ab3efd1015bbf15ce8c1657649a74386164"
+    },
+    {
+      "path": "parts/05_Equipment_BoneBound__Carrier_Charcoal.gltf",
+      "sha256": "6c6b0aaf9ec6e814db92d394d1e19351658e047e5009ca9a50c7d2c7ae430cad"
+    },
+    {
+      "path": "parts/07_Equipment_BoneBound__Matte_Polymer.gltf",
+      "sha256": "86ebaa2daca7e52c4610be485da54434a855524ba1972e209f5935c546b6e3ab"
+    },
+    {
+      "path": "parts/08_Equipment_BoneBound.gltf",
+      "sha256": "18231ffc2173e24e68c44bc6d0e56f6fcf17a24d10730e15480717356f164537"
+    },
+    {
+      "path": "parts/09_Equipment_BoneBound__Pants_Charcoal.gltf",
+      "sha256": "31c8d8e5007a563de2b29600970657e36e6c0d99bed662e19c64b6459e5d3592"
+    },
+    {
+      "path": "parts/10_TrainingRifle.gltf",
+      "sha256": "87458c8ddc34ee7e3bc4d9864201b8bceed5cdf1879935d91dbe948ff31be727"
+    }
+  ]
+}
