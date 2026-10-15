@@ -1,0 +1,16 @@
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/vercel/sandbox/data/cqb-rig-stage/art_sources/characters/v2/source/buddy_v2.animation-authoring.generated.blend"
+Traceback (most recent call last):
+  File "/data/cqb-rig-stage/art_sources/characters/v2/tools/bake_foot_contact.py", line 52, in <module>
+    for pb in a.pose.bones:pb.constraints.clear()
+                           ^^^^^^^^^^^^^^^^^^^^
+AttributeError: bpy_prop_collection: attribute "clear" not found
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+Info: Saved as "foot_contact.authoring.generated.blend"
+
+Error: script failed, file: 'art_sources/characters/v2/tools/bake_foot_contact.py', exiting.
+
+Blender quit
