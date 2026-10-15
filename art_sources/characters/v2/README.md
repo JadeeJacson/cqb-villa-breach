@@ -63,3 +63,33 @@ python art_sources/characters/v2/tools/accept_character_v2.py --godot /path/to/g
 ```
 
 要求至少59项正例、零失败/引擎错误，另验证缺模块、缺动作、错误inverse bind三个负例。生成目录、PNG提取与导入缓存不入Git；`.uid`保留。完整范围、失败和未验收项目见[阶段说明](../../../docs/CHARACTER-V2-STUDY.md)。
+
+
+## 2026-10-15：人物 V2 动画制作基础小片（PR #4）
+
+按制作人最新指示停止细抠贴肩/瞄具；PR #2 关闭保留，不把失败候选并入稳定样板。继续全身/手臂/十指/腕踝原生控件、真实衣裤/手套/鞋前掌绑定，以及三段控件烘焙练习。164 变形骨不扩容；新增 164 FK、30 手指机制、2 踝控件，原 4 链 IK 保留。独立 `start-character-v2-authoring-lab.bat`，不替换生产 Enemy/Buddy/Hitboxes，不修改地图/枪械/任务规则。
+
+本轮另开全身源 211/0，三段147姿态烘焙（最大矩阵误差1.73e-6，末端接缝3.11mm），新练习干净 Godot 33/0及三类反例，原入口原资产重新59/0及三类反例，当前源持枪448/0；原生构建33/0和手套/鞋面重开14/0均本轮执行。七张实际图已逐张看过；脚踝练习穿地可见，**不算脚接触通过**。袖/领/裤脚仍是样板美术；不算完整换弹、状态转换、事件或最终角色完成。
+
+原 `assets/characters/v2` 不动，新权重练习在 `v2_authoring_probes`。真实贴肩/瞄具继续未验收，不再阻塞本片。整栋别墅/入口/任务行为优先级、已有起居翼和并行服务翼 PR #3 历史均保留。主游戏 verify/ops/UI/Buddy 全量、Windows4060/音频、完整 LFS 二进制链未验收；Checks读取403不称CI成功。下一人物小片是可验证道具接触的换弹制作与事件时间轴、脚接触/转换，另行验收。
+
+细节、失败/警告、逐图记录及重建方式见 `docs/qa/character-v2-animation-authoring/README.md`（从制作目录回到仓库根路径）。
+
+### 全身动作制作层重建（本片新增）
+
+沿用上方固定 Blender/MPFB 安装、foundation、texture、build 命令及固定上游提交，随后执行：
+
+```bash
+"$BLENDER" -b --python art_sources/characters/v2/tools/add_authoring_rig.py
+"$BLENDER" -b --python art_sources/characters/v2/tools/add_animation_authoring.py
+"$BLENDER" -b --python art_sources/characters/v2/tools/test_animation_authoring.py
+"$BLENDER" -b --python art_sources/characters/v2/tools/bake_authoring_probes.py
+python art_sources/characters/v2/tools/package_gltf.py art_sources/characters/v2/runtime/authoring_probes.glb assets/characters/v2_authoring_probes
+python art_sources/characters/v2/tools/accept_animation_authoring.py --godot "$GODOT" --project . --evidence /path/to/authoring-qa
+```
+
+Blender 脚本失败时部分进程可能仍 exit 0，必须核对终止标记和 JSON failures，不能只看 shell 返回值。生成前保留 `art_sources/.gdignore`，避免 Godot 导入制作文件。新增源为 `buddy_v2.animation-authoring.generated.blend`，练习烘焙另存 `authoring_probes.generated.blend`；手工精修必须另存不带 generated 的新名字。
+
+编辑：Body_FK=1 启用全身FK，Limb_IK=1覆盖手脚；腕FK属性 Curl_1..5/Splay_1..5 是相对快照的附加偏移，0保留原姿态。足IK的 Ankle_pitch/Ankle_bank 是角度，不是 heel/toe roll 或自动接地。集合04/05/06分别为全身、指链、足趾；MCH不直接动画。播放原烘焙动作必须将两个开关都设0。新 `.blend` 是可重建制作源，不入仓库二进制LFS链；运行时只导出原164变形骨。
+
+本片有意保留既有 `assets/characters/v2` 资产；新鞋权重仅交付于新练习集，不要用重建的 `buddy_v2.glb` 默默覆盖原九段资产。重建未来发布时必须另跑原入口测试和逐图审查。

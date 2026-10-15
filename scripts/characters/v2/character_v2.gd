@@ -3,7 +3,8 @@ extends Node3D
 ## AnimationPlayer is the only bone writer in this study, not a gameplay adapter.
 signal study_loaded
 signal study_failed(reason: String)
-const ASSET_ROOT := "res://assets/characters/v2/"
+@export var asset_root := "res://assets/characters/v2/"
+@export var initial_clip := "ready_idle"
 var skeleton: Skeleton3D
 var animation_player: AnimationPlayer
 var meshes: Array[MeshInstance3D] = []
@@ -14,7 +15,7 @@ var weapon_meshes: Array[MeshInstance3D] = []
 var cuff_meshes: Array[MeshInstance3D] = []
 
 func _ready() -> void:
-    manifest = JSON.parse_string(FileAccess.get_file_as_string(ASSET_ROOT + "manifest.json"))
+    manifest = JSON.parse_string(FileAccess.get_file_as_string(asset_root + "manifest.json"))
     if manifest.is_empty():
         _fail("Missing/invalid character manifest")
         return
@@ -65,11 +66,14 @@ func _ready() -> void:
             _fail("Required clip is missing: " + clip)
             return
         animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+    if not animation_player.has_animation(initial_clip):
+        _fail("Required initial clip is missing: " + initial_clip)
+        return
     study_loaded.emit()
-    play_study_clip("ready_idle", 0.0)
+    play_study_clip(initial_clip, 0.0)
 
 func _instantiate_module(entry: Dictionary) -> Node3D:
-    var path: String = ASSET_ROOT + String(entry["path"])
+    var path: String = asset_root + String(entry["path"])
     if not ResourceLoader.exists(path):
         _fail("Required glTF module is missing: " + path)
         return null

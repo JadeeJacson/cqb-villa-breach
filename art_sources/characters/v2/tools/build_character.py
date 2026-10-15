@@ -268,6 +268,17 @@ cube('Radio',(-.147,-.194,1.366),(.048,.042,.105),polymer,chest,.006)
 tube('Radio_Antenna',[(-.159,-.192,1.415),(-.159,-.192,1.524)],.003,polymer,chest)
 tube('Radio_Cable',[(-.135,-.204,1.39),(-.162,-.168,1.444),(-.173,-.079,1.469),(-.143,-.014,1.499)],.003,polymer,chest)
 cube('Medical_Pouch',(.194,.050,1.000),(.060,.104,.114),nylon,waist,.012)
+# A coherent boot forefoot bend follows the middle proximal toe, not five
+# separate toe wiggles. The ankle cuff retains its original shin/foot blend.
+def boot_forefoot_weights(obj,side):
+ ankle=arm.data.bones['foot.'+side].head_local
+ foot=obj.vertex_groups['foot.'+side]
+ toe=obj.vertex_groups.new(name='toe3-1.'+side)
+ for vertex in obj.data.vertices:
+  t=max(0,min(1,(ankle.y-.09-vertex.co.y)/.11));weight=.85*t*t*(3-2*t)
+  foot.add([vertex.index],1-weight,'REPLACE')
+  if weight>0:toe.add([vertex.index],weight,'REPLACE')
+
 # Real leg pads / cargo pockets with source skeletal sides.
 for side in ['L','R']:
  sign=1 if side=='L' else -1
@@ -291,7 +302,7 @@ for side in ['L','R']:
  bf.extend([tuple(range(9,-1,-1)),tuple(range(10,20))])
  bm=bpy.data.meshes.new('BootLast_'+side);bm.from_pydata(bv,[],bf);bm.update()
  bo=bpy.data.objects.new('Boot_Leather_'+side,bm);bpy.context.collection.objects.link(bo);bm.materials.append(polymer)
- be=bo.modifiers.new('Leather rounding','BEVEL');be.width=.009;be.segments=3;applymods(bo);bind(bo,bone='foot.'+side);gear.append(bo)
+ be=bo.modifiers.new('Leather rounding','BEVEL');be.width=.009;be.segments=3;applymods(bo);bind(bo,bone='foot.'+side);boot_forefoot_weights(bo,side);gear.append(bo)
  av=[];af=[];rings=7;sides=24
  for level in range(rings):
   z=.105+level*.098/(rings-1);alpha=level/(rings-1)
@@ -312,10 +323,11 @@ for side in ['L','R']:
  sf.extend([tuple(range(9,-1,-1)),tuple(range(10,20))])
  sm=bpy.data.meshes.new('BootSole_'+side);sm.from_pydata(sv,[],sf);sm.update()
  so=bpy.data.objects.new('Boot_Sole_'+side,sm);bpy.context.collection.objects.link(so);sm.materials.append(rubber)
- be=so.modifiers.new('Sole rounding','BEVEL');be.width=.008;be.segments=3;applymods(so);bind(so,bone='foot.'+side);gear.append(so)
+ be=so.modifiers.new('Sole rounding','BEVEL');be.width=.008;be.segments=3;applymods(so);bind(so,bone='foot.'+side);boot_forefoot_weights(so,side);gear.append(so)
  for j in range(4):
   y=ankle.y-.070-j*.027;z=.140-j*.010
   lace=tube('Boot_Laces_'+side,[(ankle.x-.032,y,z),(ankle.x+.032,y-.012,z)],.0017,thread,'foot.'+side,6)
+  boot_forefoot_weights(lace,side)
  # Small non-rigid-looking knuckle pads follow each proximal finger rather than a single mitten.
  for digit in [2,3,4,5]:
   b=arm.data.bones[f'finger{digit}-1.{side}'];pt=b.head_local

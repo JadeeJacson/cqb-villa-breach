@@ -1,0 +1,100 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+SEAM authoring_body_foot_probe 8 L lowerleg 0.00635135735999524
+SEAM authoring_body_foot_probe 8 R lowerleg 0.00635141891254998
+SEAM authoring_body_foot_probe 9 L lowerleg 0.008369041310905847
+SEAM authoring_body_foot_probe 9 R lowerleg 0.008369102060346068
+SEAM authoring_body_foot_probe 10 L lowerleg 0.010499646151139855
+SEAM authoring_body_foot_probe 10 R lowerleg 0.010499696061901688
+SEAM authoring_body_foot_probe 11 L lowerleg 0.012706674292922588
+SEAM authoring_body_foot_probe 11 R lowerleg 0.012706737344355892
+SEAM authoring_body_foot_probe 12 L lowerleg 0.014952141221628742
+SEAM authoring_body_foot_probe 12 R lowerleg 0.014952203728424263
+SEAM authoring_body_foot_probe 13 L lowerleg 0.01719808512758691
+SEAM authoring_body_foot_probe 13 R lowerleg 0.017198147050319693
+SEAM authoring_body_foot_probe 14 L lowerarm 0.006327441244348363
+SEAM authoring_body_foot_probe 14 L lowerleg 0.019405428166646456
+SEAM authoring_body_foot_probe 14 R lowerleg 0.019405490932392543
+SEAM authoring_body_foot_probe 15 L lowerarm 0.008511152766055604
+SEAM authoring_body_foot_probe 15 L lowerleg 0.021536986357613877
+SEAM authoring_body_foot_probe 15 R lowerleg 0.021537047796731018
+SEAM authoring_body_foot_probe 16 L lowerarm 0.010586893199777524
+SEAM authoring_body_foot_probe 16 L lowerleg 0.023555940387701924
+SEAM authoring_body_foot_probe 16 R lowerleg 0.02355600130393689
+SEAM authoring_body_foot_probe 17 L lowerarm 0.01251847236401194
+SEAM authoring_body_foot_probe 17 L lowerleg 0.025427738030453468
+SEAM authoring_body_foot_probe 17 R lowerleg 0.025427844703834294
+SEAM authoring_body_foot_probe 18 L lowerarm 0.014270958909557945
+SEAM authoring_body_foot_probe 18 L lowerleg 0.027120421789322967
+SEAM authoring_body_foot_probe 18 R lowerleg 0.027120482795420994
+SEAM authoring_body_foot_probe 19 L lowerarm 0.01581250343236321
+SEAM authoring_body_foot_probe 19 L lowerleg 0.028605063380288294
+SEAM authoring_body_foot_probe 19 R lowerleg 0.02860512692428265
+SEAM authoring_body_foot_probe 20 L lowerarm 0.017114430701233495
+SEAM authoring_body_foot_probe 20 L lowerleg 0.02985609828004516
+SEAM authoring_body_foot_probe 20 R lowerleg 0.029856161507030833
+SEAM authoring_body_foot_probe 21 L lowerarm 0.01815230199804789
+SEAM authoring_body_foot_probe 21 L lowerleg 0.030852032858522956
+SEAM authoring_body_foot_probe 21 R lowerleg 0.030852094854238652
+SEAM authoring_body_foot_probe 22 L lowerarm 0.018908105022515956
+SEAM authoring_body_foot_probe 22 L lowerleg 0.031575672002067366
+SEAM authoring_body_foot_probe 22 R lowerleg 0.0315757345815421
+SEAM authoring_body_foot_probe 23 L lowerarm 0.019367397312027898
+SEAM authoring_body_foot_probe 23 L lowerleg 0.032015104750161394
+SEAM authoring_body_foot_probe 23 R lowerleg 0.032015168821467
+SEAM authoring_body_foot_probe 24 L lowerarm 0.019520965491035453
+SEAM authoring_body_foot_probe 24 L lowerleg 0.03216239093025656
+SEAM authoring_body_foot_probe 24 R lowerleg 0.03216245417086633
+SEAM authoring_body_foot_probe 25 L lowerarm 0.019367397312027898
+SEAM authoring_body_foot_probe 25 L lowerleg 0.032015104750161394
+SEAM authoring_body_foot_probe 25 R lowerleg 0.032015168821467
+SEAM authoring_body_foot_probe 26 L lowerarm 0.018908105022515956
+SEAM authoring_body_foot_probe 26 L lowerleg 0.031575672002067366
+SEAM authoring_body_foot_probe 26 R lowerleg 0.0315757345815421
+SEAM authoring_body_foot_probe 27 L lowerarm 0.01815230199804789
+SEAM authoring_body_foot_probe 27 L lowerleg 0.030852032858522956
+SEAM authoring_body_foot_probe 27 R lowerleg 0.030852094854238652
+SEAM authoring_body_foot_probe 28 L lowerarm 0.017114430701233495
+SEAM authoring_body_foot_probe 28 L lowerleg 0.02985609828004516
+SEAM authoring_body_foot_probe 28 R lowerleg 0.029856161507030833
+SEAM authoring_body_foot_probe 29 L lowerarm 0.01581250343236321
+SEAM authoring_body_foot_probe 29 L lowerleg 0.028605063380288294
+SEAM authoring_body_foot_probe 29 R lowerleg 0.02860512692428265
+SEAM authoring_body_foot_probe 30 L lowerarm 0.014270958909557945
+SEAM authoring_body_foot_probe 30 L lowerleg 0.027120421789322967
+SEAM authoring_body_foot_probe 30 R lowerleg 0.027120482795420994
+SEAM authoring_body_foot_probe 31 L lowerarm 0.01251847236401194
+SEAM authoring_body_foot_probe 31 L lowerleg 0.025427738030453468
+SEAM authoring_body_foot_probe 31 R lowerleg 0.025427844703834294
+SEAM authoring_body_foot_probe 32 L lowerarm 0.010586893199777524
+SEAM authoring_body_foot_probe 32 L lowerleg 0.023555940387701924
+SEAM authoring_body_foot_probe 32 R lowerleg 0.02355600130393689
+SEAM authoring_body_foot_probe 33 L lowerarm 0.008511152766055604
+SEAM authoring_body_foot_probe 33 L lowerleg 0.021536986357613877
+SEAM authoring_body_foot_probe 33 R lowerleg 0.021537047796731018
+SEAM authoring_body_foot_probe 34 L lowerarm 0.006327441244348363
+SEAM authoring_body_foot_probe 34 L lowerleg 0.019405428166646456
+SEAM authoring_body_foot_probe 34 R lowerleg 0.019405490932392543
+SEAM authoring_body_foot_probe 35 L lowerleg 0.01719808512758691
+SEAM authoring_body_foot_probe 35 R lowerleg 0.017198147050319693
+SEAM authoring_body_foot_probe 36 L lowerleg 0.014952141221628742
+SEAM authoring_body_foot_probe 36 R lowerleg 0.014952203728424263
+SEAM authoring_body_foot_probe 37 L lowerleg 0.012706674292922588
+SEAM authoring_body_foot_probe 37 R lowerleg 0.012706737344355892
+SEAM authoring_body_foot_probe 38 L lowerleg 0.010499646151139855
+SEAM authoring_body_foot_probe 38 R lowerleg 0.010499696061901688
+SEAM authoring_body_foot_probe 39 L lowerleg 0.008369041310905847
+SEAM authoring_body_foot_probe 39 R lowerleg 0.008369102060346068
+SEAM authoring_body_foot_probe 40 L lowerleg 0.00635135735999524
+SEAM authoring_body_foot_probe 40 R lowerleg 0.00635141891254998
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/data/cqb-rig-stage/art_sources/characters/v2/source/buddy_v2.animation-authoring.generated.blend"
+Traceback (most recent call last):
+  File "/data/cqb-rig-stage/art_sources/characters/v2/tools/bake_authoring_probes.py", line 44, in <module>
+    if max(seams)>.006:raise RuntimeError('Probe limb chain disconnects by '+str(max(seams)))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Probe limb chain disconnects by 0.03216245417086633
+
+Blender quit

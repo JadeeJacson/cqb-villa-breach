@@ -1,0 +1,15 @@
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/data/cqb-rig-stage/art_sources/characters/v2/source/buddy_v2.authoring.generated.blend"
+Traceback (most recent call last):
+  File "/data/cqb-rig-stage/art_sources/characters/v2/tools/add_animation_authoring.py", line 95, in <module>
+    if rest_error>1e-6 or error>.001:raise RuntimeError('Authoring controls changed original ready anatomy: '+str(report))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Authoring controls changed original ready anatomy: {'deform_bones': 164, 'fk_controls': 164, 'digit_mechanisms': 30, 'ankle_controls': 2, 'rest_matrix_error': 0.0, 'initial_head_error_m': 0.33166643742445884, 'source_sha256': '42634ccabab7d448945f3aa0e5e828658319e1b22ab207653d3187512a530692', 'scope': 'Native animation authoring, not finished gameplay animation'}
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+
+Error: script failed, file: '/data/cqb-rig-stage/art_sources/characters/v2/tools/add_animation_authoring.py', exiting.
+
+Blender quit

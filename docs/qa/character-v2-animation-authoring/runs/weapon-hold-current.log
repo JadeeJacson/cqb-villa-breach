@@ -1,0 +1,9 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+WEAPON_CLEARANCE_DONE {"source": "buddy_v2.generated.blend", "source_sha256": "9f67e3eef3504d794128c16e53fd1d433205f3257531ea1e24bba77e3638dc65", "samples": 448, "failures": 0, "stock_vertices": 192, "instrument_tests": 3, "maximum_support_grip_error_m": 9.416385124153713e-07, "maximum_support_hand_rotation_error_deg": 0.0, "maximum_wrist_turn_deg": {"L": 58.011467224883766, "R": 68.6809262179282}, "minimum_stock_cloth_clearance_m": 0.034835584461688995, "visual_acceptance": "Not assessed by this geometric test"}
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/data/cqb-rig-stage/art_sources/characters/v2/source/buddy_v2.generated.blend"
+
+Blender quit
