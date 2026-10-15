@@ -1,0 +1,12 @@
+{
+  "asset_files_compared": 14,
+  "byte_identical": 8,
+  "different_files": [
+    "assets/characters/v2/manifest.json",
+    "assets/characters/v2/parts/05_Equipment_BoneBound__Carrier_Charcoal.gltf",
+    "assets/characters/v2/parts/07_Equipment_BoneBound__Matte_Polymer.gltf",
+    "assets/characters/v2/parts/08_Equipment_BoneBound.gltf",
+    "assets/characters/v2/parts/09_Equipment_BoneBound__Pants_Charcoal.gltf",
+    "assets/characters/v2/parts/10_TrainingRifle.gltf"
+  ]
+}
