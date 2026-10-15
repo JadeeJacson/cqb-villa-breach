@@ -19,7 +19,7 @@ for name,color,metal,rough in [('AnodizedGraphite',(.115,.135,.15,1),.7,.36),('P
  m=bpy.data.materials.new(name);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=color;p.inputs['Metallic'].default_value=metal;p.inputs['Roughness'].default_value=rough;materials[name]=m
 meshes=[]
 def finish(o,name,parent,material,bevel=.002):
- o.name=name; bpy.context.view_layer.objects.active=o
+ o.name=name; o.data.name=name; bpy.context.view_layer.objects.active=o
  bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(o.data);bm.free()
  if bevel:
   b=o.modifiers.new('Soft external edges','BEVEL');b.width=bevel;b.segments=3;b.affect='EDGES';bpy.ops.object.modifier_apply(modifier=b.name)
@@ -48,10 +48,10 @@ box('LowerRear',(0,-.030,.029),(.052,.07,.035),b=.003)
 box('LowerBridge',(0,.030,.033),(.05,.05,.026))
 profile('PistolGrip',[(-.028,.021),(.029,.021),(.015,-.080),(-.024,-.080),(-.031,-.019)],.034,'RubberCharcoal',b=.005)
 # Trigger guard is a visible perimeter with finger clearance, not a filled slab.
-box('GuardRear',(0,.025,-.010),(.011,.010,.038),b=.0015)
-box('GuardBottom',(0,.050,-.028),(.011,.062,.008),b=.0015)
-box('GuardFront',(0,.079,-.010),(.011,.009,.038),b=.0015)
-box('TriggerVisual',(0,.048,-.004),(.008,.005,.02),'SatinSteel',b=.001)
+box('GuardRear',(0,.025,-.004),(.011,.010,.050),b=.0015)
+box('GuardBottom',(0,.039,-.028),(.011,.038,.008),b=.0015)
+box('GuardFront',(0,.057,-.004),(.011,.009,.050),b=.0015)
+box('TriggerVisual',(0,.041,-.004),(.008,.005,.02),'SatinSteel',b=.001)
 # Genuine exterior well aperture. Cosmetic upper overlap is .008 m, not welding.
 box('MagwellLeft',(-.025,.101,.016),(.011,.080,.045),b=.002)
 box('MagwellRight',(.025,.101,.016),(.011,.080,.045),b=.002)
@@ -65,7 +65,7 @@ box('MagazineCollar',(0,0,.032),(.04,.063,.010),'PolymerSlate',mag,b=.001)
 for x in [-.029,.029]:box('HandguardSide_'+('L' if x<0 else 'R'),(x,.258,.054),(.010,.19,.055),'PolymerSlate',b=.003)
 box('HandguardLower',(0,.258,.028),(.058,.19,.010),'PolymerSlate',b=.003)
 box('HandguardUpper',(0,.258,.081),(.053,.19,.012),'AnodizedGraphite',b=.002)
-ring('BarrelExterior',.415,.130,.011,.004,.057)
+ring('BarrelExterior',.415,.160,.011,.004,.057)
 ring('MuzzleExterior',.514,.040,.016,.006,.057)
 ring('BarrelCollar',.358,.015,.014,.008,.057)
 box('TopRail',(0,.155,.098),(.042,.39,.010),b=.0015)
@@ -75,6 +75,32 @@ box('OpticMount',(0,-.008,.119),(.034,.052,.024),'SightFrame',b=.002)
 for x in [-.021,.021]:box('OpticSide_'+str(x),(x,-.008,.154),(.008,.032,.052),'SightFrame',b=.002)
 box('OpticTop',(0,-.008,.181),(.046,.032,.008),'SightFrame',b=.002)
 box('OpticBase',(0,-.008,.130),(.046,.032,.008),'SightFrame',b=.002)
+# Silhouette-first exterior refinement; same v1.0 envelope and contact anchors.
+def cut_external(target, name, pos, size, parent=body):
+ bpy.ops.mesh.primitive_cube_add(size=1,location=pos);tool=bpy.context.object;tool.name=name;tool.dimensions=size;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+ # Cutter points are in the target part frame, no production collision effects.
+ tool.parent=parent
+ bpy.context.view_layer.objects.active=target
+ mod=target.modifiers.new(name,'BOOLEAN');mod.operation='DIFFERENCE';mod.solver='EXACT';mod.object=tool;bpy.ops.object.modifier_apply(modifier=mod.name);bpy.data.objects.remove(tool,do_unlink=True)
+ bm=bmesh.new();bm.from_mesh(target.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(target.data);bm.free()
+ n=target.modifiers.new('Refined surface normals','WEIGHTED_NORMAL');n.keep_sharp=True;bpy.ops.object.modifier_apply(modifier=n.name)
+ return target
+stock=next(o for o in meshes if o.name=='StockShell')
+cut_external(stock,'Stock external relief',(0,-.158,.059),(.080,.062,.023))
+cut_external(stock,'Stock clean receiver seam',(0,.05,.06),(.080,.230,.20))
+receiver=next(o for o in meshes if o.name=='UpperReceiver')
+cut_external(receiver,'Exterior port recess',(.029,.073,.066),(.016,.072,.023))
+box('PortDarkInset',(.022,.073,.066),(.002,.068,.019),'RubberCharcoal',b=.0004)
+box('ReceiverSidePanel',(-.030,.032,.064),(.002,.085,.036),'AnodizedGraphite',b=.0004)
+box('ForeendJunction',(0,.160,.057),(.057,.023,.048),'AnodizedGraphite',b=.002)
+for side in ['L','R']:
+ handguard=next(o for o in meshes if o.name=='HandguardSide_'+side)
+ for j in range(5):
+  cut_external(handguard,'Vent_'+side+str(j),(-.029 if side=='L' else .029,.19+j*.030,.058),(.025,.018,.020))
+for x in [-.019,.019]:
+ for j in range(3):
+  box('MagazineRib_%s_%d'%(x,j),(x,-.015+j*.018,-.018),(.002,.006,.070),'PolymerSlate',mag,b=.0008)
+
 anchors={
  'WPN_Grip_R':((.023,-.004,.005),body),
  'WPN_Support_L':((-.027,.232,.022),body),

@@ -84,6 +84,7 @@ func _ready() -> void:
     bad.free()
     bad = root.duplicate() as Node3D
     var bad_mag := Asset.find_named(bad,"WPN_Magazine")
+    bad_mag.owner = null
     bad_mag.get_parent().remove_child(bad_mag)
     Asset.find_named(bad,"WPN_Body").add_child(bad_mag)
     check(not Asset.validate(bad,contract).is_empty(), "negative welded hierarchy rejected")
