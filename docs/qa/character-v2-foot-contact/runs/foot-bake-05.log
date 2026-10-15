@@ -1,0 +1,25 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+Info: Saved as "foot_contact.authoring.generated.blend"
+Info: Saved as "foot_contact.generated.blend"
+INFO Draco mesh compression is available, use library at /vercel/sandbox/data/toolchain/blender-4.5.4-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+06:51:56 | INFO: Starting glTF 2.0 export
+06:51:56 | INFO: Extracting primitive: Articulated_Gloves
+06:51:56 | INFO: Primitives created: 1
+06:51:56 | INFO: Extracting primitive: Combat_Shirt
+06:51:56 | INFO: Primitives created: 1
+06:51:56 | INFO: Extracting primitive: Combat_Trousers
+06:51:56 | INFO: Primitives created: 1
+06:51:56 | INFO: Extracting primitive: ClosedSleeveHems
+06:51:56 | INFO: Primitives created: 12
+06:51:56 | INFO: Extracting primitive: Skin_HeadNeck
+06:51:56 | INFO: Primitives created: 2
+06:51:58 | INFO: Finished glTF 2.0 export in 1.4763450622558594 s
+
+FOOT_CONTACT_BAKE_DONE {"clip": "standing_weight_shift", "frames": 97, "duration_s": 4.0, "deform_bones": 164, "rest_matrix_error": 0.0, "maximum_bake_matrix_error": 1.430511474609375e-06, "source_sha256": "dad99467b08f1c5c2d263acbe933cbcc343853306d12df70fe8051319c630711", "edit_source_sha256": "c31a665098d3fa601f6dc56e9ab505a73eb4be55d9353d555bb17015b1eaab0e", "baked_source_sha256": "9229a0d061b58c33f6a944e7c53968500c56e46c7705be2eb650644ea194c2ea", "runtime_glb_sha256": "fb97aa6ff77b053e435048eccd736faddf7bfea3cafc26dcfbc43a7bd6392033", "scope": "Two-foot planted standing weight shift and mild knee flexion; not a universal grounding or heel/toe roll system"}
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/vercel/sandbox/data/cqb-rig-stage/art_sources/characters/v2/source/buddy_v2.animation-authoring.generated.blend"
+
+Blender quit
