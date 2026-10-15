@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REALISTIC_WEAPONS_DONE checks=2537 failures=5
+FAIL indexed nondegenerate triangles OctagonalFreefloat
+FAIL indexed nondegenerate triangles ReceiverStampedDimple
+FAIL indexed nondegenerate triangles ReceiverStampedDimple
+FAIL indexed nondegenerate triangles ReceiverStampedDimple_001
+FAIL indexed nondegenerate triangles ReceiverStampedDimple_001
