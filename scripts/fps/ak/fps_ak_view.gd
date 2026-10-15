@@ -4,9 +4,14 @@ const Asset=preload("res://scripts/weapons/labs/realistic_weapon_asset.gd")
 const IK=preload("res://scripts/characters/ak_integration/ak_contact_ik.gd")
 const EYE_HEIGHT=1.62
 const ADS_SECONDS=0.40
-const OPTIC_OFFSET=Vector3(0,0,0.12) # rearward mount on the receiver, not a change to the AK asset
-const LENS_CENTER=Vector3(0,0.180,0.096)
-const LENS_RADIUS=0.0215
+const RAIL_OFFSET=Vector3(0,0.0991,-0.015)
+const OPTIC_OFFSET=Vector3(0,0.1066,-0.015)
+const LENS_CENTER=OPTIC_OFFSET+Vector3(0,0.028,-0.00856)
+const LENS_HALF_SIZE=Vector2(0.015,0.013)
+const TARGET_EYE_DISTANCE=0.127
+const OPTIC_MODELS=["sq01_frameless","sq02_thinframe"]
+var optic_variant=1 # default thin protective frame; 1/2 switch in the isolated lab
+var rail: Node3D
 var arms: Node3D
 var skeleton: Skeleton3D
 var animation: AnimationPlayer
@@ -26,7 +31,7 @@ var baseline_positions: Array[Vector3]=[]
 var baseline_scales: Array[Vector3]=[]
 var automatic=true
 func _ready() -> void:
-    arms=load("res://assets/fps/ak/arms_ads.gltf").instantiate()
+    arms=load(_get_arms_asset()).instantiate()
     arms.position.y=-EYE_HEIGHT
     add_child(arms)
     skeleton=_find_class(arms,"Skeleton3D")
@@ -39,9 +44,10 @@ func _ready() -> void:
     var result=Asset.instantiate_checked("ak")
     if result.root==null:failure=str(result.failures);push_error(failure);return
     weapon=result.root;add_child(weapon)
-    optic=load("res://assets/fps/ak/reddot_body.gltf").instantiate()
-    optic.position=OPTIC_OFFSET
-    weapon.add_child(optic)
+    rail=load("res://assets/models/optics/square_reflex_v1/ak_dustcover_toprail.gltf").instantiate()
+    rail.position=RAIL_OFFSET
+    weapon.add_child(rail)
+    set_optic_variant(1)
     weapon.transform=weapon_pose(0)
     for side in ["R","L"]:
         var wrist=IK.world(skeleton,skeleton.find_bone("wrist."+side))
@@ -51,13 +57,25 @@ func _ready() -> void:
     for b in skeleton.get_bone_count():
         baseline_positions.append(skeleton.get_bone_pose_position(b))
         baseline_scales.append(skeleton.get_bone_pose_scale(b))
-    lens=MeshInstance3D.new();lens.name="CollimatedLensSurface"
-    var quad=QuadMesh.new();quad.size=Vector2.ONE*LENS_RADIUS*2.0;lens.mesh=quad
-    lens.position=LENS_CENTER
-    lens_material=ShaderMaterial.new();lens_material.shader=preload("res://scripts/fps/ak/fps_reddot.gdshader")
-    lens.material_override=lens_material;weapon.add_child(lens)
     _set_layer(self,1<<9)
     sample(0)
+func _get_arms_asset() -> String:
+    return "res://assets/fps/ak/square_ads/arms_ads.gltf"
+func set_optic_variant(index: int) -> void:
+    if index<0 or index>=OPTIC_MODELS.size():return
+    if optic!=null:
+        weapon.remove_child(optic)
+        optic.free()
+    optic_variant=index
+    optic=load("res://assets/models/optics/square_reflex_v1/%s.tscn"%OPTIC_MODELS[index]).instantiate()
+    optic.position=OPTIC_OFFSET
+    weapon.add_child(optic)
+    # The FPS adapter is the one camera-parameter writer for this presentation.
+    optic.set_process(false)
+    lens=optic.lens
+    lens_material=optic.material
+    _set_layer(optic,1<<9)
+    update_optic()
 func _find_class(node: Node,type_name: String):
     if node.is_class(type_name):return node
     for child in node.get_children():
@@ -72,7 +90,7 @@ static func weight(value: float) -> float:
 static func weapon_pose(value: float) -> Transform3D:
     var w=weight(value)
     var hip=Transform3D(Basis(Vector3.UP,-0.045)*Basis(Vector3.RIGHT,-0.10),Vector3(0.18,-0.27,-0.28))
-    var ads=Transform3D(Basis.IDENTITY,Vector3(0,-0.180,-0.35))
+    var ads=Transform3D(Basis.IDENTITY,Vector3(0,-LENS_CENTER.y,-TARGET_EYE_DISTANCE-LENS_CENTER.z))
     return Transform3D(hip.basis.slerp(ads.basis,w),hip.origin.lerp(ads.origin,w))
 func _process(delta: float) -> void:
     if automatic:advance(delta)
@@ -98,18 +116,12 @@ func sample(value: float) -> void:
         contact_error[side]=(IK.world(skeleton,skeleton.find_bone("wrist."+side))*contact[side]).distance_to(target)
     update_optic()
 func update_optic() -> void:
-    if camera==null:return
-    var eye=weapon.to_local(camera.global_position)
-    var dot_center=Vector2(eye.x-LENS_CENTER.x,LENS_CENTER.y-eye.y)/LENS_RADIUS
-    lens_material.set_shader_parameter("dot_center",dot_center)
-    lens_material.set_shader_parameter("eye_behind_lens",eye.z>LENS_CENTER.z)
-    # Nominal 6-MOA angular diameter; subpixel dots use a documented readability floor.
-    lens_material.set_shader_parameter("dot_radius_aperture",0.000872665*absf(eye.z-LENS_CENTER.z)/LENS_RADIUS)
-# CPU counterpart of collimated ray/lens intersection; used by optical acceptance.
+    if camera==null or optic==null:return
+    optic.camera=camera
+    optic.update_optic()
+# CPU counterpart of the same rounded-square aperture in the lens shader.
 func optical_hit(eye: Vector3) -> Dictionary:
-    var local_eye=weapon.to_local(eye)
-    if local_eye.z<=LENS_CENTER.z:return {"visible":false,"reason":"eye in front/backward"}
-    var p=Vector3(local_eye.x,local_eye.y,LENS_CENTER.z)
-    var radial=Vector2(p.x-LENS_CENTER.x,p.y-LENS_CENTER.y).length()
-    # Both tube rims must pass. View along axis has constant x/y.
-    return {"visible":radial<LENS_RADIUS,"point":weapon.to_global(p),"radial":radial}
+    return optic.optical_hit(eye)
+func eye_distance() -> float:
+    if camera==null:return NAN
+    return float(optic.optical_hit(camera.global_position).distance_m)

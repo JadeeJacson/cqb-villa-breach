@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, blend_mix, fog_disabled;
 // On the real lens plane. Parallel local-axis ray approximation, not a HUD dot.
+// Imported glTF UV V increases with optic-local +Y; keep eye offsets in metres.
 uniform vec2 half_size_m = vec2(0.015,0.013);
 uniform float corner_radius_m = 0.0015;
 uniform vec2 dot_center_m = vec2(0.0);
@@ -11,7 +12,7 @@ float aperture_sd(vec2 p) {
     return length(max(q,vec2(0.0)))+min(max(q.x,q.y),0.0)-corner_radius_m;
 }
 void fragment() {
-    vec2 p=vec2((UV.x*2.0-1.0)*half_size_m.x,(1.0-UV.y*2.0)*half_size_m.y);
+    vec2 p=vec2((UV.x*2.0-1.0)*half_size_m.x,(UV.y*2.0-1.0)*half_size_m.y);
     if(aperture_sd(p)>0.0){discard;}
     float px=max(length(dFdx(p)),length(dFdy(p)));
     // Documented readability floor, not a claim of exact physical MOA at all resolutions.
