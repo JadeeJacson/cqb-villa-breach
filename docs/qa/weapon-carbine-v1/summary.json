@@ -1,0 +1,18 @@
+{
+  "interface": "carbine-v1.0",
+  "first_checkpoint": "b0c867e2693314c1bcbee1992b6fc7109977c388",
+  "refined_asset_commit": "ca80847912081f2d53c80d605de697eb9f66b8be",
+  "source_checks": 343,
+  "native_checks": 286,
+  "lab_checks": 25,
+  "source_failure_count": 0,
+  "native_failure_count": 0,
+  "lab_failure_count": 0,
+  "cold_rebuild_independently_imported": true,
+  "complete_binary_lfs_chain": false,
+  "visual_images_inspected": 7,
+  "warnings": "Every graphical run retains V-Sync driver warning. No target Windows/GPU/audio acceptance.",
+  "source_file_size_bytes": 1554230,
+  "source_file_sha256": "35cd4479ddb9e2c1872fed56dc95c28e5b1ef40efb55c6f30fd724ea7dfbed4b",
+  "scope": "independent exterior asset; not production weapon or human reload acceptance"
+}

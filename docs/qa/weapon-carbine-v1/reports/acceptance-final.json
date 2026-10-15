@@ -1,0 +1,24 @@
+{
+  "asset_audit": {
+    "mesh_count": 57,
+    "triangles": 13598,
+    "accessors": 185,
+    "standard_embedded_buffers": 1,
+    "anchors": 10
+  },
+  "import": {
+    "exit_code": 0,
+    "accepted": true,
+    "warning_lines": []
+  },
+  "native": {
+    "exit_code": 0,
+    "accepted": true,
+    "warning_lines": []
+  },
+  "lab": {
+    "exit_code": 0,
+    "accepted": true,
+    "warning_lines": []
+  }
+}

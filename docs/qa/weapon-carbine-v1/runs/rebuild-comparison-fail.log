@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/data/cqb-villa-breach/art_sources/weapons/carbine_v1/tools/compare_rebuild.py", line 20, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/data/cqb-villa-breach/art_sources/weapons/carbine_v1/tools/compare_rebuild.py", line 19, in main
+    args.report.write_text(json.dumps(report,indent=2)+'\n');assert report['geometry_indices_normals_equal'] and report['nodes_materials_scenes_equal'] and files['interface.json']['byte_equal'];print('CARBINE_REBUILD_COMPARE_DONE semantic_arrays=%d unused_uv_differences=%d; geometry/indices/normals/interface exact, byte determinism NOT claimed'%(comparisons,len(diff)))
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

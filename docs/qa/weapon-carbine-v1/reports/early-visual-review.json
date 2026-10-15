@@ -1,0 +1,44 @@
+[
+  {
+    "image": "side-01.png",
+    "result": "fail",
+    "observation": "muzzle disconnected by a visible gap; polymer overbright; featureless solid fore-end",
+    "action": "extend barrel without moving muzzle; cut external vents/relief; reduce studio lighting"
+  },
+  {
+    "image": "side-02.png",
+    "result": "needs-retest",
+    "observation": "connected muzzle and readable vented silhouette; trigger guard/magazine overlap suspected, confirmed by source test"
+  },
+  {
+    "image": "top-02.png",
+    "result": "fail",
+    "observation": "muzzle and butt cropped, body overlaps footer",
+    "action": "rotate camera screen-up to X and confine studio to separate native SubViewport"
+  },
+  {
+    "image": "grip-02.png",
+    "result": "fail",
+    "observation": "magazine overlaps footer; co-planar stock/receiver stripes visible; guard too close to collar"
+  },
+  {
+    "image": "well-out-02.png",
+    "result": "fail",
+    "observation": "four-wall opening is readable, but geometry and removed magazine overlap UI"
+  },
+  {
+    "image": "hero-02.png",
+    "result": "needs-retest",
+    "observation": "open optic and vents visible; stock seam has co-planar stripes"
+  },
+  {
+    "image": "hero-out-02.png",
+    "result": "fail",
+    "observation": "independent removed magazine but bottom cropped and overlaps UI"
+  },
+  {
+    "image": "sight-02.png",
+    "result": "fail",
+    "observation": "open sight aperture is visible, stock/base overlaps footer"
+  }
+]
