@@ -83,3 +83,13 @@ python3 tools/villa_m1/inspection_matrix.py check # 当前预期退出1，不能
 ```bash
 DISPLAY=:99 XDG_RUNTIME_DIR=/data/xdg LP_NUM_THREADS=2 VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json ROUND1_ART_OUTPUT=/data/qa-round1/forward-plus ROUND1_ART_VIEWS=courtyard-stand timeout 180 "$G" --path . --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 res://scenes/dev/capture_villa_round1.tscn
 ```
+
+## 续执行：庭院局部阴影修复与29张原图
+
+生产代码提交af8eb54191cf97c3302b0702aef5780f92f6177f，仅庭院壁灯shadow_bias .03→.14；保留阴影与其他灯、几何、碰撞和正式入口。后续HEAD可能包含证据文档更新，以PR23最新HEAD为准。R1-VIS-001部分改善、未关闭：Forward+大面积地面/墙面伪影改善，椅下颗粒仍在；Compatibility条带仍在。未强推.4/.8控制参数，不声称双后端修复。
+
+当前新环境实际复测：原规格6/0，原家具507/0+92生产通行，原预览11/0，新阴影结构22/0（修改前22检查1失败）；原断言没有改。ObjectDB警告复现，verbose指向音频Stream/Playback；只定位类别，未根因修复。
+
+双后端原尺寸庭院8张+跨B1/一层/二层/露台8张+13张控制实验共29张已实际生成、逐张看过。主卧仅床角、酒窖未见酒架，必须补镜头，不据此签收区域。矩阵仍92passed/4blocked/384not_checked，首轮未完成。
+
+详见continuation/REVIEW.md、COMMANDS.md、image-index.json、完整红绿日志和bundle-index.json。原PNG与585文件局部运行加速快照封存在Notion附件（不是全仓库clone，不含引擎/缓存/授权凭据）：https://app.notion.com/p/b936db416da046bab379fd240221d6c6 。先核对GitHub最新HEAD，运行continuation/verify_bundle.py校验附件SHA256、585文件与29原图，再重新导入。关键640×360同镜头对照在continuation/*.png.base64，其他原图在附件。不能用快照覆盖更新，不能将软件后端当目标Windows GPU。

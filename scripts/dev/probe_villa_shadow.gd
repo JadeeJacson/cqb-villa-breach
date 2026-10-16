@@ -71,11 +71,11 @@ func _run() -> void:
     var old_bias=courtyard.shadow_bias
     var old_normal=courtyard.shadow_normal_bias
     var selected:=OS.get_environment("ROUND1_PROBE_MODES")
-    for mode in ["courtyard-no-shadow","bias-003","bias-006","bias-010","bias-014","bias-020","normal-2"]:
+    for mode in ["courtyard-no-shadow","bias-003","bias-006","bias-010","bias-014","bias-020","bias-040","bias-080","normal-2"]:
         if not selected.is_empty() and mode not in selected.split(","):continue
         for pair in lights:pair[0].shadow_enabled=pair[1]
         courtyard.shadow_enabled=mode!="courtyard-no-shadow"
-        courtyard.shadow_bias={"bias-003":.03,"bias-006":.06,"bias-010":.10,"bias-014":.14,"bias-020":.20}.get(mode,.03)
+        courtyard.shadow_bias={"bias-003":.03,"bias-006":.06,"bias-010":.10,"bias-014":.14,"bias-020":.20,"bias-040":.4,"bias-080":.8}.get(mode,.03)
         courtyard.shadow_normal_bias=2.0 if mode=="normal-2" else old_normal
         for mat in materials:mat.normal_enabled=false if mode=="no-normals" else materials[mat]
         get_viewport().msaa_3d=Viewport.MSAA_DISABLED if mode=="no-msaa" else msaa
