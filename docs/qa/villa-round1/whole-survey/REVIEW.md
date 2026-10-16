@@ -20,3 +20,7 @@ Final 24 separate 960×540 images, all manually viewed: bed seams are subdued an
 
 ## Scope and platform limits
 Linux Godot4.7.2, Vulkan1.3 llvmpipe software Forward+, not Windows GPU or FPS evidence. No AI/task/dynamic-door/audio stability acceptance. Production remains three files at 4e691d1; 37 regions,30 doors,46 routes and original colliders/entry unchanged. Full-round candidate gate NOT met.
+
+## Subsequent repair checkpoint (9607ce)
+
+MDL004 along-slope rails locally repaired with two one-sided physical rails,12 posts;51/0 and original507/0+92 /255/0+28 regressions.9 final images reviewed. Exposed step-side UV and upper joints remain; no visual matrix rows promoted. Kitchen/closet/arrival door camera failures have19 successful supplemental captures at4e691; repeated/too-close/dark angles and remaining storage/guard obstruction require further captures. See STAIR-REPAIR.md; original screening notes preserve what was visible before repair.
