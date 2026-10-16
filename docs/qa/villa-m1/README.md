@@ -60,3 +60,14 @@ Run 2 全量汇总：638 checks / 15 failed，失败全部为同一外门门板�
 - 1F 吊顶与 2F 楼板在部分区域为重叠盒体（沿用 living wing 既有做法），外立面 3.2–3.4 m 接缝在灯光/外观阶段处理。
 - 屋顶上表面会生成不可达的导航多边形（无楼梯连接，不影响路线），后续可用烘焙 AABB 过滤。
 - 无敌人 AI 战术、硬件 FPS、人工试玩认证。
+
+## 实机效果图（预览，非最终画面）
+`tests/villa_m1/shot_villa_full.tscn`：构建整屋、打开全部门，16 个固定机位（外景/各层房间/鸟瞰）输出 PNG。
+```
+DISPLAY=:99 M1_SHOT_DIR=/data/shots [M1_SHOT_ONLY=01_front_exterior,15_aerial_sw] \
+  godot --path . --audio-driver Dummy --resolution 960x540 --rendering-method gl_compatibility \
+  res://tests/villa_m1/shot_villa_full.tscn
+```
+- 仅出图用：临时 WorldEnvironment（纯色天空+环境光）、无阴影太阳光、120 m 草地平面；默认隐藏房间点光源（`M1_SHOT_OMNI=1` 开启），`M1_SHOT_SUN_SHADOW=1` 开太阳阴影。
+- 无 GPU 沙箱（Xvfb + llvmpipe）首两帧着色器编译约 20–50 s，之后约 4–5 s/张；GPU 机器秒级。
+- 画面为灰盒材质+临时灯光，只用于看结构，不代表 M2 美术/光照验收。
