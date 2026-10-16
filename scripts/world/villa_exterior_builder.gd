@@ -111,5 +111,6 @@ static func create(parent: Node3D) -> Dictionary:
     s["exterior_spec"]=spec
     s["exterior_visual"]=root
     s["exterior_materials"]=m
+    s["b1_stair_finish"]=preload("res://scripts/world/villa_stair_finish.gd").apply(s)
     return s
 static func bake(root: Node3D) -> Dictionary:return await Upper.bake(root)

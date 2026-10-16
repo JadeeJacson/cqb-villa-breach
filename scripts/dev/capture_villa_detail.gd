@@ -56,6 +56,9 @@ func _run() -> void:
             push_error("Unknown selected detail view: "+id)
             get_tree().quit(1)
             return
+    var fingerprints: Dictionary={}
+    for source_path in ["scripts/world/villa_furniture_kit.gd","scripts/world/villa_upper_builder.gd","scripts/world/villa_basement_dressing.gd","scripts/world/villa_exterior_builder.gd","scripts/world/villa_stair_finish.gd"]:
+        fingerprints[source_path]=FileAccess.get_sha256("res://"+source_path)
     var s: Dictionary=Builder.create(self)
     if not s.ok:
         push_error(str(s))
@@ -112,7 +115,7 @@ func _run() -> void:
         RenderingServer.set_render_loop_enabled(false)
         failed=failed or error!=OK or not hits.is_empty()
         var evidence: Dictionary=row.duplicate(true)
-        evidence.merge({"save_error":error,"size":[image.get_width(),image.get_height()],"fov":camera.fov,"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),"ambient":s.environment.ambient_light_energy,"inspection_torch":false,"full_scene":true,"ssao":false,"glow":false,"shadow_atlas":2048,"camera_radius_m":.08,"camera_overlaps":hit_names},true)
+        evidence.merge({"source_sha256":fingerprints,"declared_commit":OS.get_environment("ROUND1_COMMIT"),"save_error":error,"size":[image.get_width(),image.get_height()],"fov":camera.fov,"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),"ambient":s.environment.ambient_light_energy,"inspection_torch":false,"full_scene":true,"ssao":false,"glow":false,"shadow_atlas":2048,"camera_radius_m":.08,"camera_overlaps":hit_names},true)
         manifest.append(evidence)
         print("[ROUND1-DETAIL] ",JSON.stringify(evidence))
     var file:=FileAccess.open(output+"/capture-index.json",FileAccess.WRITE)
