@@ -60,7 +60,7 @@ func _run() -> void:
             var box_min: Vector3=mesh.transform*bounds.position
             var box_max: Vector3=mesh.transform*bounds.end
             # Trims may touch exterior wall faces but never occupy the actual aperture.
-            if box_max.x>0 and box_min.x<float(row.width) and box_min.y<2.18 and box_max.y>0:clear=false
+            if box_max.x>0 and box_min.x<float(row.width) and box_min.y<float(row.panel_height)+float(row.panel_gap) and box_max.y>0:clear=false
         check(clear,"door trim leaves full original leaf aperture clear: "+row.portal)
     check(frames==8,"all eight authored doors receive complete joinery")
     for id in ["plaster","lower","tile","wood","edge","fabric"]:
@@ -83,6 +83,14 @@ func _run() -> void:
             var hit:=get_world_3d().direct_space_state.intersect_ray(q)
             if hit.is_empty() or not String(hit.collider.get_meta("source_id","")).begins_with("B1Wall"):backed=false
         check(backed,"all four board corners mount on real wall, never door aperture: "+id)
+    var drain: MeshInstance3D=detail.get_node("LightwellDrain")
+    var drain_supported:=true
+    for corner in [Vector3(-.26,0,-.12),Vector3(.26,0,-.12),Vector3(-.26,0,.12),Vector3(.26,0,.12)]:
+        var at: Vector3=drain.to_global(corner)
+        var q:=PhysicsRayQueryParameters3D.create(at+Vector3.UP*.06,at-Vector3.UP*.10,1)
+        var hit:=get_world_3d().direct_space_state.intersect_ray(q)
+        if hit.is_empty() or String(hit.collider.get_meta("source_id",""))!="B1LightwellFloor":drain_supported=false
+    check(drain_supported,"flush outdoor drain has real floor support at all four corners")
     var new_bodies:=detail.find_children("*","CollisionObject3D",true,false)
     check(new_bodies.is_empty(),"surface trim/detail adds no solid navigation obstruction or cover")
     check(detail.has_node("LightwellDrain") and detail.has_node("EntryPlate"),"outdoor entry receives flush supported drain and identity plate")

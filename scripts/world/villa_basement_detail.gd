@@ -50,7 +50,7 @@ static func apply(sample: Dictionary, mats: Dictionary) -> void:
     # Wall switch plates at full wall portions, not doorway apertures.
     for at in [Vector3(-3.128,-1.95,-4.65),Vector3(-4.372,-1.95,-11.45),Vector3(-8.872,-1.95,-12.1)]:
         Art.cube(root,"SwitchPlate",at,Vector3(.018,.13,.085),mats.white)
-        Art.cube(root,"SwitchRocker",at+Vector3.RIGHT*.011,Vector3(.008,.055,.035),mats.metal)
+        Art.cube(root,"SwitchRocker",at+Vector3.RIGHT*(-.011 if at.x>-3.2 else .011),Vector3(.008,.055,.035),mats.metal)
     # Flush utility pipe brackets and a valve; no freestanding navigation obstacle.
     for x in [-8.35,-7.35,-6.35,-5.35]:
         Art.cube(root,"PipeBracket",Vector3(x,-1.07,-13.89),Vector3(.065,.15,.09),mats.metal)
@@ -72,9 +72,11 @@ static func apply(sample: Dictionary, mats: Dictionary) -> void:
         for line in 4:
             Art.cube(board,"NoticeRule",Vector3(x,-.12+line*.055,.026),Vector3(.20,.008,.002),mats.lower)
     # Flush drain on existing outdoor platform, at the same supported floor plane.
-    Art.cube(root,"LightwellDrain",Vector3(-9.95,-3.197,-13.63),Vector3(.52,.004,.24),mats.metal)
+    var grate:=Art.cube(root,"LightwellDrain",Vector3(-9.95,-3.197,-13.63),Vector3(.52,.004,.24),mats.steel)
+    grate.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     for slot in 7:
-        Art.cube(root,"DrainSlot",Vector3(-10.16+slot*.07,-3.194,-13.63),Vector3(.027,.001,.19),mats.black)
+        var slot_mesh:=Art.cube(root,"DrainSlot",Vector3(-10.16+slot*.07,-3.194,-13.63),Vector3(.027,.001,.19),mats.black)
+        slot_mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     panel(root,mats,"EntryPlate",Vector3(-9.126,-1.50,-12.10),-PI*.5,Vector2(.40,.24),"B1 / SERVICE")
     sample["b1_detail"]={"stage":2,"frames":8,"world_mounted_panels":6,"new_colliders":0,"new_world_lights":0}
 static func panel(root: Node3D,mats: Dictionary,id: String,at: Vector3,yaw: float,size: Vector2,label: String) -> void:

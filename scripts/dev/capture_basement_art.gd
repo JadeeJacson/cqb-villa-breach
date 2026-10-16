@@ -59,7 +59,8 @@ func _run() -> void:
         ["store",Vector3(-5.05,-1.58,-10.5),Vector3(-7.4,-2.1,-9.55)],
         ["arrival",Vector3(-8.55,-1.58,-8.5),Vector3(-4.4,-1.9,-6.8)],
         ["hall",Vector3(-.5,-1.58,-9.4),Vector3(-3.4,-1.9,-10.3)],
-        ["lightwell",Vector3(-10.6,-1.58,-12.8),Vector3(-9.4,-2.25,-13.25)],
+        ["lightwell",Vector3(-10.68,-1.58,-13.30),Vector3(-9.05,-2.05,-13.0)],
+        ["lightwell-drain",Vector3(-10.65,-1.58,-12.75),Vector3(-9.9,-3.16,-13.55)],
         ["wine-crouch",Vector3(-1.5,-2.12,-6.8),Vector3(-1.5,-2.18,-3.15)],
         ["archive-crouch",Vector3(-3.9,-2.12,-11.65),Vector3(-1.6,-2.25,-13.3)]]
     var filter:=OS.get_environment("B1_ART_VIEWS")

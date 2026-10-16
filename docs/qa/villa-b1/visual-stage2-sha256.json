@@ -1,0 +1,34 @@
+{
+  "stage": 2,
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "render": "Godot Compatibility / llvmpipe;960x540;75FOV;shadow atlas2048;B1-only environment photography;no actors/HUD",
+  "sources": {
+    "scripts/world/villa_basement_detail.gd": "104d0b5c97fc8648d3449d04ea611319e2fbf42336df5276686bb546f96b3d99",
+    "scripts/world/villa_basement_dressing.gd": "d859651b5be144c035395f34b7322d71864c933e48e26cce99aeedc8fc7e2096",
+    "scripts/world/villa_basement_encounter.gd": "813fa5b0a02753addd9b9c34d287d35282b50ff1c824c49a63c80453931c277c",
+    "scripts/world/villa_basement_builder.gd": "2f1528c9d483a8e0c72aeed5fb6c18b9a742aef4ed4edae19efcb8ff69fb882d",
+    "scripts/dev/capture_basement_art.gd": "208dec411e8dd57b85f4c77b61e5f730d53a460b7f423d0f5408d656f60a7b14",
+    "tests/villa_b1/verify_basement_art.gd": "3d84e5ba7c954b485e028332ed556dbe5ea9269fc2da1c171b286b19376caf72",
+    "tests/villa_b1/verify_basement_live_mission.gd": "2d673fe4431ebe5c9106aa033c7292db0ac41c8a63701b9792d725bb16e43984",
+    "data/levels/villa_basement_m1.json": "3af54c9458ac941e775ed6028ea188a3e72335d96f8c1df137db83237da6e8a7",
+    "data/levels/villa_basement_encounter_m1.json": "109dd597156be4d4671dddc8d8d403f67c41397853a84842f2171b4f4d06d59a"
+  },
+  "images": {
+    "archive-crouch.png": "b43601010f83ef1264bdea82f24f6dc34c06941a86ef2e12c7f28a078019fe9f",
+    "archive.png": "25a1abb4c48523be3d29bd0fc50b904e4e1d8541e8c25a5808380a045357b295",
+    "arrival.png": "ae8b636fdb5f6eda63b846e2976b353b5e60618264186cd408669ef5dd4908d1",
+    "hall.png": "6916abe263a9f5c65e9ba4382f6981024a90e05ac5cd5377b76991bfae5a4db9",
+    "lightwell-drain.png": "b894e0b059a9f23d139ea43f8e13621be0c5243bcb6e84358d37a35d258627ac",
+    "lightwell.png": "784dec10140d4dd09a09c352f45d0e15c69ed64892afc19f9e4736c652c2c366",
+    "lounge.png": "eaea91aa6de371c66ad639735ec771ceef4c863c9c4da599aa26b51fdf0397fe",
+    "store.png": "3a239683421dee9d7713321db80c2025552d5196a5969a4bff9f5e96e860e459",
+    "utility.png": "8b6e97b93595d435aa71acecd9129bf52c5d82174ea92b673c3c755e3504e6a7",
+    "wine-crouch.png": "665a824953059a506be86075c88ca89aef4c8fdb5092037a72b78a77eb500cb1",
+    "wine.png": "57a34e2be5bcf989681bdc48b6cbc1cbddbbc7f22b5ca2bc486c5bd7e75ac369"
+  },
+  "capture_logs": [
+    "detail-capture-delivery.log",
+    "detail-capture-final-lounge.log"
+  ],
+  "limits": "Not human mission, dynamic light leak sweep, Forward+ or target GPU acceptance. Low-eye shots are camera positions, not controller crouch testing."
+}
