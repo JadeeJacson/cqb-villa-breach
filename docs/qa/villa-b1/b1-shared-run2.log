@@ -1,0 +1,123 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   shared-passage whole villa builds
+  OK   shared-passage navigation ready
+  OK   shared-passage physical supports b1.route.internal_descent
+  OK   both actors reach opposite goals b1.route.internal_descent.left
+  OK   both motors have bounded steps and no recovery b1.route.internal_descent.left
+[FAIL] no mutual capsule penetration b1.route.internal_descent.left
+[B1-SHARED-CASE] b1.route.internal_descent.left { "min_capsule_gap": -0.62412086486816, "overlap_frames": 14, "frames": 133, "player": { "passed": true, "frames": 98, "max_horizontal_step": 0.06074237823486, "position": (-8.292475, -3.199698, -7.0), "endpoint_gap": 0.10752529650927, "points_completed": 9, "points": 9 }, "buddy": { "passed": true, "frames": 130, "max_step": 0.05666637420654, "motor_recoveries": 0, "position": (-3.64149, -0.169227, -7.0) } }
+  OK   both actors reach opposite goals b1.route.internal_descent.right
+  OK   both motors have bounded steps and no recovery b1.route.internal_descent.right
+[FAIL] no mutual capsule penetration b1.route.internal_descent.right
+[B1-SHARED-CASE] b1.route.internal_descent.right { "min_capsule_gap": -0.64856019973755, "overlap_frames": 13, "frames": 133, "player": { "passed": true, "frames": 96, "max_horizontal_step": 0.06074619293213, "position": (-8.291774, -3.19998, -7.0), "endpoint_gap": 0.10822582244873, "points_completed": 9, "points": 9 }, "buddy": { "passed": true, "frames": 130, "max_step": 0.0566668510437, "motor_recoveries": 0, "position": (-3.64149, -0.169229, -7.0) } }
+  OK   shared-passage physical supports b1.route.external_descent
+  OK   both actors reach opposite goals b1.route.external_descent.left
+  OK   both motors have bounded steps and no recovery b1.route.external_descent.left
+[FAIL] no mutual capsule penetration b1.route.external_descent.left
+[B1-SHARED-CASE] b1.route.external_descent.left { "min_capsule_gap": -0.59935453146696, "overlap_frames": 13, "frames": 159, "player": { "passed": true, "frames": 129, "max_horizontal_step": 0.06091286242008, "position": (-9.921986, -3.199687, -13.16713), "endpoint_gap": 0.13579495251179, "points_completed": 6, "points": 6 }, "buddy": { "passed": true, "frames": 156, "max_step": 0.05666756629944, "motor_recoveries": 0, "position": (-9.969285, 0.001407, -6.677876) } }
+  OK   both actors reach opposite goals b1.route.external_descent.right
+  OK   both motors have bounded steps and no recovery b1.route.external_descent.right
+[FAIL] no mutual capsule penetration b1.route.external_descent.right
+[B1-SHARED-CASE] b1.route.external_descent.right { "min_capsule_gap": -0.59993903696537, "overlap_frames": 13, "frames": 159, "player": { "passed": true, "frames": 129, "max_horizontal_step": 0.06091763079166, "position": (-9.922095, -3.199834, -13.1683), "endpoint_gap": 0.13462714850903, "points_completed": 6, "points": 6 }, "buddy": { "passed": true, "frames": 156, "max_step": 0.05666756629944, "motor_recoveries": 0, "position": (-9.969283, 0.001389, -6.677887) } }
+  OK   shared-passage physical supports b1.route.arrival_wine
+  OK   both actors reach opposite goals b1.route.arrival_wine.left
+  OK   both motors have bounded steps and no recovery b1.route.arrival_wine.left
+[FAIL] no mutual capsule penetration b1.route.arrival_wine.left
+[B1-SHARED-CASE] b1.route.arrival_wine.left { "min_capsule_gap": -0.60323199242353, "overlap_frames": 11, "frames": 130, "player": { "passed": true, "frames": 128, "max_horizontal_step": 0.05999978259206, "position": (-1.655332, -3.199687, -5.511872), "endpoint_gap": 0.15578553080559, "points_completed": 11, "points": 11 }, "buddy": { "passed": true, "frames": 115, "max_step": 0.0566672757268, "motor_recoveries": 0, "position": (-7.854944, -3.198262, -6.166121) } }
+  OK   both actors reach opposite goals b1.route.arrival_wine.right
+  OK   both motors have bounded steps and no recovery b1.route.arrival_wine.right
+[FAIL] no mutual capsule penetration b1.route.arrival_wine.right
+[B1-SHARED-CASE] b1.route.arrival_wine.right { "min_capsule_gap": -0.6029295770824, "overlap_frames": 11, "frames": 130, "player": { "passed": true, "frames": 128, "max_horizontal_step": 0.05999978259206, "position": (-1.655332, -3.199687, -5.511872), "endpoint_gap": 0.15578553080559, "points_completed": 11, "points": 11 }, "buddy": { "passed": true, "frames": 114, "max_step": 0.0566672757268, "motor_recoveries": 0, "position": (-7.844239, -3.199172, -6.158919) } }
+  OK   shared-passage physical supports b1.route.arrival_store
+  OK   both actors reach opposite goals b1.route.arrival_store.left
+  OK   both motors have bounded steps and no recovery b1.route.arrival_store.left
+[FAIL] no mutual capsule penetration b1.route.arrival_store.left
+[B1-SHARED-CASE] b1.route.arrival_store.left { "min_capsule_gap": -0.61968383550644, "overlap_frames": 11, "frames": 72, "player": { "passed": true, "frames": 70, "max_horizontal_step": 0.0599827542901, "position": (-6.252708, -3.199687, -9.779974), "endpoint_gap": 0.15401636064053, "points_completed": 9, "points": 9 }, "buddy": { "passed": true, "frames": 53, "max_step": 0.0566675812006, "motor_recoveries": 0, "position": (-8.061713, -3.199175, -7.937767) } }
+  OK   both actors reach opposite goals b1.route.arrival_store.right
+  OK   both motors have bounded steps and no recovery b1.route.arrival_store.right
+[FAIL] no mutual capsule penetration b1.route.arrival_store.right
+[B1-SHARED-CASE] b1.route.arrival_store.right { "min_capsule_gap": -0.640104399845, "overlap_frames": 11, "frames": 72, "player": { "passed": true, "frames": 70, "max_horizontal_step": 0.0599827542901, "position": (-6.252708, -3.199687, -9.779974), "endpoint_gap": 0.15401636064053, "points_completed": 9, "points": 9 }, "buddy": { "passed": true, "frames": 53, "max_step": 0.05666709691286, "motor_recoveries": 0, "position": (-8.069434, -3.199175, -7.918783) } }
+  OK   shared-passage physical supports b1.route.store_hall
+  OK   both actors reach opposite goals b1.route.store_hall.left
+  OK   both motors have bounded steps and no recovery b1.route.store_hall.left
+[FAIL] no mutual capsule penetration b1.route.store_hall.left
+[B1-SHARED-CASE] b1.route.store_hall.left { "min_capsule_gap": -0.60541817158461, "overlap_frames": 11, "frames": 73, "player": { "passed": true, "frames": 71, "max_horizontal_step": 0.05999989807606, "position": (-2.144702, -3.199687, -9.992941), "endpoint_gap": 0.14487461745739, "points_completed": 8, "points": 8 }, "buddy": { "passed": true, "frames": 56, "max_step": 0.05666720494628, "motor_recoveries": 0, "position": (-5.135485, -3.199169, -9.847046) } }
+  OK   both actors reach opposite goals b1.route.store_hall.right
+  OK   both motors have bounded steps and no recovery b1.route.store_hall.right
+[FAIL] no mutual capsule penetration b1.route.store_hall.right
+[B1-SHARED-CASE] b1.route.store_hall.right { "min_capsule_gap": -0.63208584658802, "overlap_frames": 11, "frames": 73, "player": { "passed": true, "frames": 71, "max_horizontal_step": 0.05999989807606, "position": (-2.144702, -3.199687, -9.992941), "endpoint_gap": 0.14487461745739, "points_completed": 8, "points": 8 }, "buddy": { "passed": true, "frames": 55, "max_step": 0.05666691437364, "motor_recoveries": 0, "position": (-5.112965, -3.199163, -9.848145) } }
+  OK   shared-passage physical supports b1.route.hall_wine
+  OK   both actors reach opposite goals b1.route.hall_wine.left
+  OK   both motors have bounded steps and no recovery b1.route.hall_wine.left
+[FAIL] no mutual capsule penetration b1.route.hall_wine.left
+[B1-SHARED-CASE] b1.route.hall_wine.left { "min_capsule_gap": -0.61770176127553, "overlap_frames": 11, "frames": 88, "player": { "passed": true, "frames": 86, "max_horizontal_step": 0.05996969714761, "position": (-1.485963, -3.199133, -5.646875), "endpoint_gap": 0.14754715561867, "points_completed": 7, "points": 7 }, "buddy": { "passed": true, "frames": 69, "max_step": 0.05666782334447, "motor_recoveries": 0, "position": (-1.388203, -3.199175, -9.24272) } }
+  OK   both actors reach opposite goals b1.route.hall_wine.right
+  OK   both motors have bounded steps and no recovery b1.route.hall_wine.right
+[FAIL] no mutual capsule penetration b1.route.hall_wine.right
+[B1-SHARED-CASE] b1.route.hall_wine.right { "min_capsule_gap": -0.64805740475655, "overlap_frames": 11, "frames": 88, "player": { "passed": true, "frames": 86, "max_horizontal_step": 0.05996969714761, "position": (-1.48963, -3.199133, -5.658443), "endpoint_gap": 0.15878482162952, "points_completed": 7, "points": 7 }, "buddy": { "passed": true, "frames": 68, "max_step": 0.05667183175683, "motor_recoveries": 0, "position": (-1.389167, -3.199175, -9.247749) } }
+  OK   shared-passage physical supports b1.route.wine_lounge
+  OK   both actors reach opposite goals b1.route.wine_lounge.left
+  OK   both motors have bounded steps and no recovery b1.route.wine_lounge.left
+[FAIL] no mutual capsule penetration b1.route.wine_lounge.left
+[B1-SHARED-CASE] b1.route.wine_lounge.left { "min_capsule_gap": -0.5623040831089, "overlap_frames": 12, "frames": 123, "player": { "passed": true, "frames": 121, "max_horizontal_step": 0.05999640747905, "position": (-7.726023, -3.199687, -3.480288), "endpoint_gap": 0.10917346924543, "points_completed": 14, "points": 14 }, "buddy": { "passed": true, "frames": 106, "max_step": 0.05666726827621, "motor_recoveries": 0, "position": (-2.468315, -3.199181, -5.494475) } }
+  OK   both actors reach opposite goals b1.route.wine_lounge.right
+  OK   both motors have bounded steps and no recovery b1.route.wine_lounge.right
+[FAIL] no mutual capsule penetration b1.route.wine_lounge.right
+[B1-SHARED-CASE] b1.route.wine_lounge.right { "min_capsule_gap": -0.57279625892639, "overlap_frames": 11, "frames": 123, "player": { "passed": true, "frames": 121, "max_horizontal_step": 0.05999640747905, "position": (-7.726023, -3.199687, -3.480288), "endpoint_gap": 0.10917346924543, "points_completed": 14, "points": 14 }, "buddy": { "passed": true, "frames": 105, "max_step": 0.0566672720015, "motor_recoveries": 0, "position": (-2.490082, -3.199182, -5.494311) } }
+  OK   shared-passage physical supports b1.route.outside_utility
+  OK   both actors reach opposite goals b1.route.outside_utility.left
+  OK   both motors have bounded steps and no recovery b1.route.outside_utility.left
+[FAIL] no mutual capsule penetration b1.route.outside_utility.left
+[B1-SHARED-CASE] b1.route.outside_utility.left { "min_capsule_gap": -0.60883267208934, "overlap_frames": 11, "frames": 72, "player": { "passed": true, "frames": 70, "max_horizontal_step": 0.05999997630715, "position": (-6.127605, -3.199687, -12.52584), "endpoint_gap": 0.13019652664661, "points_completed": 9, "points": 9 }, "buddy": { "passed": true, "frames": 56, "max_step": 0.05666782334447, "motor_recoveries": 0, "position": (-9.000207, -3.19918, -13.10764) } }
+  OK   both actors reach opposite goals b1.route.outside_utility.right
+  OK   both motors have bounded steps and no recovery b1.route.outside_utility.right
+[FAIL] no mutual capsule penetration b1.route.outside_utility.right
+[B1-SHARED-CASE] b1.route.outside_utility.right { "min_capsule_gap": -0.61324157178402, "overlap_frames": 11, "frames": 72, "player": { "passed": true, "frames": 70, "max_horizontal_step": 0.05999997630715, "position": (-6.127605, -3.199687, -12.52584), "endpoint_gap": 0.13019652664661, "points_completed": 9, "points": 9 }, "buddy": { "passed": true, "frames": 54, "max_step": 0.05666773021221, "motor_recoveries": 0, "position": (-8.999104, -3.199172, -13.10742) } }
+  OK   shared-passage physical supports b1.route.utility_store
+  OK   both actors reach opposite goals b1.route.utility_store.left
+  OK   both motors have bounded steps and no recovery b1.route.utility_store.left
+[FAIL] no mutual capsule penetration b1.route.utility_store.left
+[B1-SHARED-CASE] b1.route.utility_store.left { "min_capsule_gap": -0.63518459148705, "overlap_frames": 11, "frames": 63, "player": { "passed": true, "frames": 61, "max_horizontal_step": 0.05956335738301, "position": (-6.227926, -3.199687, -9.728083), "endpoint_gap": 0.14675618708134, "points_completed": 10, "points": 10 }, "buddy": { "passed": true, "frames": 40, "max_step": 0.05666755884886, "motor_recoveries": 0, "position": (-6.497978, -3.199172, -11.63596) } }
+  OK   both actors reach opposite goals b1.route.utility_store.right
+  OK   both motors have bounded steps and no recovery b1.route.utility_store.right
+[FAIL] no mutual capsule penetration b1.route.utility_store.right
+[B1-SHARED-CASE] b1.route.utility_store.right { "min_capsule_gap": -0.61171097293496, "overlap_frames": 12, "frames": 63, "player": { "passed": true, "frames": 61, "max_horizontal_step": 0.05956335738301, "position": (-6.227926, -3.199687, -9.728083), "endpoint_gap": 0.14675618708134, "points_completed": 10, "points": 10 }, "buddy": { "passed": true, "frames": 41, "max_step": 0.05666766315699, "motor_recoveries": 0, "position": (-6.498641, -3.199172, -11.63425) } }
+  OK   shared-passage physical supports b1.route.hall_target
+  OK   both actors reach opposite goals b1.route.hall_target.left
+  OK   both motors have bounded steps and no recovery b1.route.hall_target.left
+[FAIL] no mutual capsule penetration b1.route.hall_target.left
+[B1-SHARED-CASE] b1.route.hall_target.left { "min_capsule_gap": -0.6325664332509, "overlap_frames": 12, "frames": 48, "player": { "passed": true, "frames": 46, "max_horizontal_step": 0.05998611450195, "position": (-2.0, -3.199687, -12.46007), "endpoint_gap": 0.13992916047573, "points_completed": 9, "points": 9 }, "buddy": { "passed": true, "frames": 30, "max_step": 0.0566674657166, "motor_recoveries": 0, "position": (-1.999972, -3.199191, -11.00672) } }
+  OK   both actors reach opposite goals b1.route.hall_target.right
+  OK   both motors have bounded steps and no recovery b1.route.hall_target.right
+[FAIL] no mutual capsule penetration b1.route.hall_target.right
+[B1-SHARED-CASE] b1.route.hall_target.right { "min_capsule_gap": -0.62314430236816, "overlap_frames": 13, "frames": 48, "player": { "passed": true, "frames": 46, "max_horizontal_step": 0.05998611450195, "position": (-2.0, -3.199687, -12.46007), "endpoint_gap": 0.13992916047573, "points_completed": 9, "points": 9 }, "buddy": { "passed": true, "frames": 28, "max_step": 0.05666732788086, "motor_recoveries": 0, "position": (-2.0, -3.199219, -11.01333) } }
+  OK   shared-passage physical supports b1.route.inside_to_target
+  OK   both actors reach opposite goals b1.route.inside_to_target.left
+  OK   both motors have bounded steps and no recovery b1.route.inside_to_target.left
+[FAIL] no mutual capsule penetration b1.route.inside_to_target.left
+[B1-SHARED-CASE] b1.route.inside_to_target.left { "min_capsule_gap": -0.63739078849554, "overlap_frames": 11, "frames": 286, "player": { "passed": true, "frames": 268, "max_horizontal_step": 0.06062030792236, "position": (-2.028217, -3.199785, -12.4701), "endpoint_gap": 0.13293313980103, "points_completed": 28, "points": 28 }, "buddy": { "passed": true, "frames": 280, "max_step": 0.05667344853282, "motor_recoveries": 0, "position": (-3.642416, -0.16989, -7.069173) } }
+  OK   both actors reach opposite goals b1.route.inside_to_target.right
+  OK   both motors have bounded steps and no recovery b1.route.inside_to_target.right
+[FAIL] no mutual capsule penetration b1.route.inside_to_target.right
+[B1-SHARED-CASE] b1.route.inside_to_target.right { "min_capsule_gap": -0.63731421142817, "overlap_frames": 11, "frames": 286, "player": { "passed": true, "frames": 268, "max_horizontal_step": 0.06068658828735, "position": (-2.028227, -3.19998, -12.47005), "endpoint_gap": 0.13298369944096, "points_completed": 28, "points": 28 }, "buddy": { "passed": true, "frames": 280, "max_step": 0.0566730350256, "motor_recoveries": 0, "position": (-3.642405, -0.169813, -7.069149) } }
+  OK   shared-passage physical supports b1.route.outside_to_target
+  OK   both actors reach opposite goals b1.route.outside_to_target.left
+  OK   both motors have bounded steps and no recovery b1.route.outside_to_target.left
+[FAIL] no mutual capsule penetration b1.route.outside_to_target.left
+[B1-SHARED-CASE] b1.route.outside_to_target.left { "min_capsule_gap": -0.64138022609055, "overlap_frames": 13, "frames": 348, "player": { "passed": true, "frames": 341, "max_horizontal_step": 0.06090724468231, "position": (-2.027747, -3.199067, -12.4723), "endpoint_gap": 0.130680128932, "points_completed": 31, "points": 31 }, "buddy": { "passed": true, "frames": 342, "max_step": 0.05666786059737, "motor_recoveries": 0, "position": (-9.914298, 0.003065, -6.712772) } }
+  OK   both actors reach opposite goals b1.route.outside_to_target.right
+  OK   both motors have bounded steps and no recovery b1.route.outside_to_target.right
+[FAIL] no mutual capsule penetration b1.route.outside_to_target.right
+[B1-SHARED-CASE] b1.route.outside_to_target.right { "min_capsule_gap": -0.639313056916, "overlap_frames": 13, "frames": 348, "player": { "passed": true, "frames": 341, "max_horizontal_step": 0.0608880892396, "position": (-2.02774, -3.199057, -12.47233), "endpoint_gap": 0.13064788281918, "points_completed": 31, "points": 31 }, "buddy": { "passed": true, "frames": 342, "max_step": 0.05666765198112, "motor_recoveries": 0, "position": (-9.914278, 0.003105, -6.713447) } }
+  OK   shared-passage physical supports b1.route.entry_to_entry
+  OK   both actors reach opposite goals b1.route.entry_to_entry.left
+  OK   both motors have bounded steps and no recovery b1.route.entry_to_entry.left
+[FAIL] no mutual capsule penetration b1.route.entry_to_entry.left
+[B1-SHARED-CASE] b1.route.entry_to_entry.left { "min_capsule_gap": -0.12850728988647, "overlap_frames": 6, "frames": 436, "player": { "passed": true, "frames": 434, "max_horizontal_step": 0.06081819534302, "position": (-9.971631, 0.000914, -5.845971), "endpoint_gap": 0.14756770431995, "points_completed": 43, "points": 43 }, "buddy": { "passed": true, "frames": 379, "max_step": 0.0583495721221, "motor_recoveries": 0, "position": (-3.64238, -0.169795, -7.071008) } }
+  OK   both actors reach opposite goals b1.route.entry_to_entry.right
+  OK   both motors have bounded steps and no recovery b1.route.entry_to_entry.right
+[FAIL] no mutual capsule penetration b1.route.entry_to_entry.right
+[B1-SHARED-CASE] b1.route.entry_to_entry.right { "min_capsule_gap": -0.15955099821091, "overlap_frames": 7, "frames": 436, "player": { "passed": true, "frames": 434, "max_horizontal_step": 0.06074380874634, "position": (-9.971631, 0.00003, -5.846091), "endpoint_gap": 0.14768373966217, "points_completed": 43, "points": 43 }, "buddy": { "passed": true, "frames": 377, "max_step": 0.05729929730296, "motor_recoveries": 0, "position": (-3.64243, -0.169826, -7.071028) } }
+  OK   all 13 B1 routes with both Buddy yield sides
+[B1-SHARED-PASSAGE] cases=26 checks=94 failed=26
