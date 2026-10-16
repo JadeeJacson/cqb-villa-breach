@@ -6,7 +6,7 @@ class ExteriorSpec(unittest.TestCase):
  def setUp(self):self.s=json.loads((ROOT/'data/levels/villa_exterior_furniture_m1.json').read_text())
  def test_reproducible(self):self.assertEqual(gen.build(),self.s)
  def test_dependencies(self):
-  self.assertEqual(len(self.s['base_sha256']),3)
+  self.assertEqual(len(self.s['base_sha256']),4)
   for p,h in self.s['base_sha256'].items():self.assertEqual(hashlib.sha256((ROOT/p).read_bytes()).hexdigest(),h,p)
  def test_ten_unique(self):self.assertEqual(len(self.s['props']),10);self.assertEqual(len({r['id'] for r in self.s['props']}),10)
  def test_original_supported_platforms(self):

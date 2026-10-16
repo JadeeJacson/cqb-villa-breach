@@ -24,6 +24,7 @@ static func create(parent: Node3D) -> Dictionary:
     if not problem.is_empty():return {"ok":false,"error":problem}
     var s: Dictionary=Upper.create(parent)
     if not s.ok:return s
+    s["garden_fit"]=load("res://scripts/world/villa_garden_fit.gd").apply(s)
     var root:=Node3D.new()
     root.name="ExteriorFinishStage1"
     s.visual.add_child(root)
@@ -81,17 +82,19 @@ static func create(parent: Node3D) -> Dictionary:
         glass.emission=Color("eedab4")
         glass.emission_energy_multiplier=.5
         Art.cube(mount,"Diffuser",Vector3(0,0,.035),Vector3(.16,.23,.04),glass)
-        var light:=OmniLight3D.new()
+        var light:=SpotLight3D.new()
         light.name="ExteriorPractical_"+f[0]
         light.position=mount.position+mount.basis.z*.15
         light.light_color=Color("eedab4")
-        light.light_energy=.85
-        light.omni_range=4.8
+        light.light_energy=2.0
+        light.spot_range=5.5
+        light.spot_angle=65.0
+        light.spot_attenuation=1.0
         light.shadow_enabled=true
         light.set_meta("base_shadow",true)
         light.set_meta("art_light_group","practical")
         s.root.add_child(light)
-        s.lights.append(light)
+        light.look_at(light.position+mount.basis.z*.65+Vector3.DOWN)
         exterior_lights.append(light)
     s["exterior_lights"]=exterior_lights
     s["exterior_spec"]=spec

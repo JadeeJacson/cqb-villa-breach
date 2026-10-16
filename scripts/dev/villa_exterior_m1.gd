@@ -61,6 +61,7 @@ func _unhandled_input(event: InputEvent) -> void:
         practicals = not practicals
         var living: Script = load("res://scripts/world/villa_living_builder.gd")
         living.set_practicals(sample, practicals)
+        for light in sample.exterior_lights:light.visible=practicals
     elif event.keycode == KEY_F7:
         low = not low
         var service: Script = load("res://scripts/world/villa_service_builder.gd")

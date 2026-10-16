@@ -62,6 +62,23 @@ func _run() -> void:
         _ok(supported,"four footprint corners supported on real floor: "+row.id)
         _ok(footprint,"rotated footprint inside original declared room: "+row.id)
     print("[EXTERIOR-COMPONENTS] ",part_count)
+    _ok(part_count==101,"all101 actual solid exterior components checked")
+    print("[GARDEN-FIT] ",sample.garden_fit)
+    _ok(sample.garden_fit.removed_decorative_components>0 and sample.garden_fit.kept_components>0,"trim only invading disconnected garden components; retain rest")
+    # Actual rendered-triangle check, not a physics-only ray that misses decorative impostor walls.
+    var view_origin:=Vector3(-7.4,1.62,-3.65)
+    var view_target:=Vector3(-5.8,.60,-5.58)
+    var blocked:=false
+    for mesh in sample.visual.get_node("garden").find_children("*","MeshInstance3D",true,false):
+        if not mesh.is_visible_in_tree():continue
+        var inverse: Transform3D=mesh.global_transform.affine_inverse()
+        var start: Vector3=inverse*view_origin
+        var finish: Vector3=inverse*view_target
+        if mesh.get_aabb().intersects_segment(start,finish)==null:continue
+        var faces: PackedVector3Array=mesh.mesh.get_faces()
+        for i in range(0,faces.size(),3):
+            if Geometry3D.segment_intersects_triangle(start,finish,faces[i],faces[i+1],faces[i+2])!=null:blocked=true
+    _ok(not blocked,"legacy visual triangles no longer wall off playable courtyard furniture")
     var leaf_count:=0
     for mesh in sample.exterior_visual.find_children("SoftLeaf*","MeshInstance3D",true,false):
         leaf_count+=1
@@ -97,7 +114,7 @@ func _run() -> void:
         _ok(backed,"all four rainpipe clamps fixed to actual opaque wall: "+String(pipe.name))
     _ok(sample.exterior_lights.size()==4,"only four declared new exterior practical lights")
     for light in sample.exterior_lights:
-        _ok(light.shadow_enabled and light.get_meta("base_shadow"),"new exterior practical retains wall shadows: "+String(light.name))
+        _ok(light is SpotLight3D and light.shadow_enabled and light.get_meta("base_shadow") and (-light.basis.z).y<-.7,"downward exterior spot retains wall shadows: "+String(light.name))
         var mount: Node3D=sample.exterior_visual.get_node(String(light.name).replace("ExteriorPractical_","ExteriorLamp_"))
         var q:=PhysicsRayQueryParameters3D.create(mount.position+mount.basis.z*.03,mount.position-mount.basis.z*.08,1)
         var hit:=space.intersect_ray(q)

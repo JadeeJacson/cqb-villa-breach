@@ -27,6 +27,8 @@ func _run() -> void:
     # Full scene and night lighting retained. No photography-only daylight or facade substitutions.
     _decode(sample.visual)
     for id in sample.doors:_decode(sample.doors[id])
+    for prop in sample.exterior_visual.get_children():
+        if "Courtyard" in String(prop.name):print("[EXT-PROP] ",prop.name," ",prop.global_transform," visible=",prop.is_visible_in_tree()," children=",prop.get_child_count())
     var camera:=Camera3D.new()
     camera.fov=75
     camera.near=.05

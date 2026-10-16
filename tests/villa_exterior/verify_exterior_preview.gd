@@ -27,6 +27,25 @@ func _run() -> void:
             Input.parse_input_event(event)
             var position:=Vector3(scene.sample.definition.anchors[row[1]].position[0],scene.sample.definition.anchors[row[1]].position[1],scene.sample.definition.anchors[row[1]].position[2])
             check(scene.actor.global_position.distance_to(position)<.2,"dev inspection key works: "+row[1])
+        for expected in [false,true]:
+            var event:=InputEventKey.new()
+            event.keycode=KEY_F6
+            event.pressed=true
+            Input.parse_input_event(event)
+            for frame in 2:await get_tree().process_frame
+            event.pressed=false
+            Input.parse_input_event(event)
+            var matches:=true
+            for light in scene.sample.exterior_lights:matches=matches and light.visible==expected
+            check(matches,"F6 toggles all separate exterior spotlights: "+str(expected))
+        var low:=InputEventKey.new()
+        low.keycode=KEY_F7
+        low.pressed=true
+        Input.parse_input_event(low)
+        for frame in 2:await get_tree().process_frame
+        var shadows:=true
+        for light in scene.sample.exterior_lights:shadows=shadows and light.shadow_enabled
+        check(scene.low and shadows,"Low mode preserves exterior occlusion")
     scene.free()
     AudioManager.stop_all()
     await get_tree().process_frame

@@ -14,6 +14,6 @@ def build():
  add('TerraceBench','upper.terrace','bench',1.5,7.3,[1.65,.82,.56],3.4)
  add('TerraceTable','upper.terrace','table',1.6,5.7,[.85,.65,.60],3.4)
  add('TerracePlanter','upper.terrace','planter',5.4,7.35,[.65,1.0,.65],3.4)
- paths=['data/levels/villa_full_m1.json','data/levels/villa_basement_m1.json','data/levels/villa_upper_furniture_m1.json']
+ paths=['data/levels/villa_full_m1.json','data/levels/villa_basement_m1.json','data/levels/villa_upper_furniture_m1.json','assets/environment/villa_living/garden.gltf']
  return dict(version=1,stage='m1_exterior_furniture_1',base_sha256={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths},props=p)
 if __name__=='__main__':(ROOT/'data/levels/villa_exterior_furniture_m1.json').write_text(json.dumps(build(),indent=2)+'\n')
