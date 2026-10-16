@@ -24,7 +24,9 @@ func _ready() -> void:
 func _run() -> void:
     var sample: Dictionary=Builder.create(self)
     if not sample.ok:push_error(str(sample));get_tree().quit(1);return
-    # Full scene and night lighting retained. No photography-only daylight or facade substitutions.
+    # Full scene retained. Standard night views plus explicitly labeled inspection lighting.
+    # West/side use a camera inspection torch with production Player light parameters.
+    # Roof only raises ambient for mesh/material review, NOT a normal-night acceptance frame.
     _decode(sample.visual)
     for id in sample.doors:_decode(sample.doors[id])
     for prop in sample.exterior_visual.get_children():
@@ -38,6 +40,15 @@ func _run() -> void:
     get_viewport().positional_shadow_atlas_size=2048
     sample.environment.ssao_enabled=false
     sample.environment.glow_enabled=false
+    var inspection:=SpotLight3D.new()
+    inspection.light_color=Color(1.0,.95,.82)
+    inspection.light_energy=2.4
+    inspection.spot_range=24.0
+    inspection.spot_angle=33.0
+    inspection.shadow_enabled=true
+    camera.add_child(inspection)
+    inspection.position=Vector3(.22,-.18,0)
+    var night_ambient: float=sample.environment.ambient_light_energy
     var output:=OS.get_environment("EXTERIOR_ART_OUTPUT")
     if output.is_empty():output="/data/qa-exterior/art1"
     DirAccess.make_dir_recursive_absolute(output)
@@ -45,13 +56,17 @@ func _run() -> void:
         ["courtyard",Vector3(-7.4,1.62,-3.65),Vector3(-4.8,1.1,-5.6)],
         ["west-facade",Vector3(-10.35,1.62,-4.7),Vector3(-8.1,3.0,-9.3)],
         ["rear",Vector3(-5.7,1.62,-15.55),Vector3(-1.4,1.9,-13.5)],
-        ["front",Vector3(-3.8,1.62,9.9),Vector3(-2.3,1.4,8)],
+        ["rear-entry",Vector3(3.7,1.62,-15.7),Vector3(4.9,1.2,-14.5)],
+        ["front",Vector3(-.6,1.62,9.85),Vector3(-2.5,1.1,8.6)],
         ["side",Vector3(10.6,1.62,-6.7),Vector3(9.2,1.5,-4.6)],
-        ["terrace",Vector3(5.25,5.02,5.15),Vector3(1.5,4.3,7.1)],
+        ["terrace",Vector3(3.0,5.02,4.5),Vector3(3.0,4.2,7.1)],
         ["roof-inspection",Vector3(-10.2,8.2,-15.2),Vector3(-3,6.0,-5)]]
     var filter:=OS.get_environment("EXTERIOR_ART_VIEWS")
     for view in views:
         if not filter.is_empty() and String(view[0]) not in filter.split(","):continue
+        camera.fov=90 if view[0]=="terrace" else 75
+        inspection.visible=view[0] in ["west-facade","side"]
+        sample.environment.ambient_light_energy=.8 if view[0]=="roof-inspection" else night_ambient
         camera.position=view[1]
         camera.look_at(view[2])
         RenderingServer.set_render_loop_enabled(true)
@@ -59,6 +74,6 @@ func _run() -> void:
         await RenderingServer.frame_post_draw
         var image:=get_viewport().get_texture().get_image()
         var error:=image.save_png(output+"/"+view[0]+".png")
-        print("[EXTERIOR-ART-CAPTURE] ",view[0]," save=",error," size=",image.get_size()," camera=",camera.position)
+        print("[EXTERIOR-ART-CAPTURE] ",view[0]," save=",error," size=",image.get_size()," camera=",camera.position," fov=",camera.fov," inspection_torch=",inspection.visible," ambient=",sample.environment.ambient_light_energy)
         RenderingServer.set_render_loop_enabled(false)
     get_tree().quit()

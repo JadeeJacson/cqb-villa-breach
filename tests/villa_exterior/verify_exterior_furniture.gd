@@ -112,6 +112,11 @@ func _run() -> void:
             var hit:=space.intersect_ray(q)
             backed=backed and not hit.is_empty() and hit.normal.x<-.9
         _ok(backed,"all four rainpipe clamps fixed to actual opaque wall: "+String(pipe.name))
+    for band in sample.exterior_visual.find_children("FacadeCourse_*","MeshInstance3D",true,false):
+        var n: Vector3=band.get_meta("wall_normal")
+        var q:=PhysicsRayQueryParameters3D.create(band.position+n*.03,band.position-n*.12,1)
+        var hit:=space.intersect_ray(q)
+        _ok(not hit.is_empty() and hit.normal.dot(n)>.9,"exterior stone course backed by original wall: "+String(band.name))
     _ok(sample.exterior_lights.size()==4,"only four declared new exterior practical lights")
     for light in sample.exterior_lights:
         _ok(light is SpotLight3D and light.shadow_enabled and light.get_meta("base_shadow") and (-light.basis.z).y<-.7,"downward exterior spot retains wall shadows: "+String(light.name))

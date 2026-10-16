@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 24.2.6 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+[EXT-PROP] CourtyardBench [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (-5.8, 0.0, -5.58)] visible=true children=13
+[EXT-PROP] CourtyardPlanter [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (-4.1, 0.0, -5.55)] visible=true children=22
+[EXT-PROP] ExteriorLamp_Courtyard [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (-5.0, 2.5, -5.87)] visible=true children=2
+[EXTERIOR-ART-CAPTURE] west-facade save=0 size=(960, 540) camera=(-10.35, 1.62, -4.7) fov=75.0 inspection_torch=true ambient=0.31999999284744
+[EXTERIOR-ART-CAPTURE] roof-inspection save=0 size=(960, 540) camera=(-10.2, 8.2, -15.2) fov=75.0 inspection_torch=false ambient=0.80000001192093

@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 24.2.6 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+[EXT-PROP] CourtyardBench [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (-5.8, 0.0, -5.58)] visible=true children=13
+[EXT-PROP] CourtyardPlanter [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (-4.1, 0.0, -5.55)] visible=true children=22
+[EXT-PROP] ExteriorLamp_Courtyard [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (-5.0, 2.5, -5.87)] visible=true children=2
+[EXTERIOR-ART-CAPTURE] courtyard save=0 size=(960, 540) camera=(-7.4, 1.62, -3.65)
+[EXTERIOR-ART-CAPTURE] west-facade save=0 size=(960, 540) camera=(-10.35, 1.62, -4.7)
+[EXTERIOR-ART-CAPTURE] rear save=0 size=(960, 540) camera=(-5.7, 1.62, -15.55)
+[EXTERIOR-ART-CAPTURE] front save=0 size=(960, 540) camera=(-3.8, 1.62, 9.9)
+[EXTERIOR-ART-CAPTURE] side save=0 size=(960, 540) camera=(10.6, 1.62, -6.7)
+[EXTERIOR-ART-CAPTURE] terrace save=0 size=(960, 540) camera=(5.25, 5.02, 5.15)
+[EXTERIOR-ART-CAPTURE] roof-inspection save=0 size=(960, 540) camera=(-10.2, 8.2, -15.2)

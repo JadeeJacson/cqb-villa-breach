@@ -53,6 +53,14 @@ static func create(parent: Node3D) -> Dictionary:
             at.x=-8.121
             at.y=.15
             Art.cube(root,"WestPlinth_"+id,at,Vector3(.018,.30,row.size[2]-.012),m.stone)
+    # Exterior stone stringcourse covers interior skirting that otherwise exposed a timber stripe outside.
+    var bands: Array=[
+        ["West",Vector3(-8.129,3.475,-2.8),Vector3(.026,.16,15.86),Vector3.LEFT],
+        ["North",Vector3(-4.0,3.475,-10.729),Vector3(8.26,.16,.026),Vector3.FORWARD],
+        ["South",Vector3(-4.0,3.475,5.129),Vector3(8.26,.16,.026),Vector3.BACK]]
+    for band in bands:
+        var mesh:=Art.cube(root,"FacadeCourse_"+band[0],band[1],band[2],m.stone)
+        mesh.set_meta("wall_normal",band[3])
     # Actual west wall has continuous solid backing at both selected z coordinates.
     for z in [-10.1,-2.4]:
         var p:=Node3D.new()
@@ -86,7 +94,7 @@ static func create(parent: Node3D) -> Dictionary:
         light.name="ExteriorPractical_"+f[0]
         light.position=mount.position+mount.basis.z*.15
         light.light_color=Color("eedab4")
-        light.light_energy=2.0
+        light.light_energy=.5 if f[0]=="Terrace" else 2.0
         light.spot_range=5.5
         light.spot_angle=65.0
         light.spot_attenuation=1.0
