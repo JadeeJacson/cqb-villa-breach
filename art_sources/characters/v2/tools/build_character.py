@@ -524,7 +524,8 @@ def axial_twist(name):
  a=2*math.atan2(q.y,q.w)
  return (a+pi)%(2*pi)-pi
 
-def distribute_forearm_twist(side,target,q):
+WRIST_TWIST_CLEARANCE_LIMIT=math.radians(22)
+def distribute_forearm_twist(side,target,q,clearance_limited=False):
  # The analytical IK uses minimal-rotation bones, so most pronation /
  # supination lands on wrist.* (up to ~174 deg). Take the signed forearm
  # total T = twist(lowerarm01)+twist(lowerarm02)+twist(wrist) and re-split it
@@ -533,7 +534,12 @@ def distribute_forearm_twist(side,target,q):
  # does not move; only the roll is spread along the forearm.
  w='wrist.'+side;l1='lowerarm01.'+side;l2='lowerarm02.'+side
  t1,t2,tw=axial_twist(l1),axial_twist(l2),axial_twist(w);T=t1+t2+tw
- d1=TWIST_SHARES['lowerarm01']*T-t1;d2=TWIST_SHARES['lowerarm02']*T-t2
+ d1=TWIST_SHARES['lowerarm01']*T-t1;d2=TWIST_SHARES['lowerarm02']*T-t2;want_w=TWIST_SHARES['wrist']*T
+ if clearance_limited:
+  # Right (trigger) forearm sits millimetres under the shouldered stock: a full
+  # 35/55/10 re-split rolls the sleeve/cuff into it (clearance run 2/3). Move
+  # only the excess above the wrist limit, into lowerarm02 alone.
+  d1=0;want_w=max(-WRIST_TWIST_CLEARANCE_LIMIT,min(WRIST_TWIST_CLEARANCE_LIMIT,tw));d2=tw-want_w
  if abs(d1)+abs(d2)<1e-5:return
  axis=(arm.pose.bones[l2].tail-arm.pose.bones[l1].head).normalized()
  saved={n:arm.pose.bones[n].matrix.copy() for n in (l1,l2)}
@@ -544,7 +550,7 @@ def distribute_forearm_twist(side,target,q):
   arm.pose.bones[l2].matrix=Matrix.Translation(saved[l2].translation)@Quaternion(axis,sign*(d1+d2)).to_matrix().to_4x4()@saved[l2].to_3x3().to_4x4()
   bpy.context.view_layer.update()
   pose_bone_orientation(w,target,q)
-  return abs(axial_twist(w)-TWIST_SHARES['wrist']*T)
+  return abs(axial_twist(w)-want_w)
  if apply(1)>apply(-1):pass
  else:apply(1)
 
@@ -648,7 +654,11 @@ def pose(kind,t=0):
   if armed:q=weapon_q@q
   pose_bone_orientation('wrist.'+s,target,q)
   if V3_STAGE1:
-   distribute_forearm_twist(s,target,q)
+   # aim/crouch right forearm: ANY roll of lowerarm02 puts the cuff into the
+   # stock (clearance run 4, 17 deg already fails), so it keeps V2's wrist
+   # twist (38-39 deg) and is reported as an open gate failure, not hidden.
+   if not (s=='R' and kind in ['aim','crouch','crouch_walk']):
+    distribute_forearm_twist(s,target,q,clearance_limited=(s=='R' and armed))
    arch={'kneel':(2,3,5,7),'cuffed':(2,3,5,7),'finger':(2,3,5,7)}.get(kind,((2,3,6,9) if s=='R' else (2,3,5,8)))
    metacarpal_arch(s,arch)
   fingers(s,.0 if kind=='kneel' else .22 if kind=='cuffed' else 1.4*(.5-.5*cos(phase)) if kind=='finger' else (.85 if s=='R' else .48),trigger_mode=kind not in ['finger','kneel','cuffed'])
