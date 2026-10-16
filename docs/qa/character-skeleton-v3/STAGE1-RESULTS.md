@@ -31,5 +31,8 @@ Branch `feat/character-skeleton-v3-stage1-20261016` · candidate `assets/charact
 ## Size-cap trade-offs
 The 880 KB text-module cap (unchanged) forced: no breathing on spine/girdle, look_scan stays on neck02 only, metacarpal arch static in finger_articulation, kneel lean 3° (shares tracks with finger_articulation), clavicle/neck targets in local space so identical values share glTF accessors.
 
+## Visual review (preliminary)
+Workbench 4-view close-ups of both forearms for aim_idle / ready_idle / kneel_hands_up / cuffed_idle were rendered (baseline vs candidate) in the sandbox. Left forearm: the V2 "candy-wrapper" pinch at the sleeve cuff in aim/cuffed is visibly reduced. Camera framing was partly occluded by the rifle/carrier, so this is **not** a full visual acceptance; a proper turntable review is still open. (PNG sheets are not committed: the MCP push path is text-only.)
+
 ## Not done in this stage
-Visual 4-view wrist review (gate `visual`) is still to do; plan items 3–6 untouched.
+Full visual acceptance; plan items 3–6 untouched; production loaders still use `assets/characters/v2`.
