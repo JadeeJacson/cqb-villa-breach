@@ -16,6 +16,9 @@ import os
 V3_STAGE1=os.environ.get('CQB_V3_STAGE1')=='1'
 TWIST_SHARES={'lowerarm01':.35,'lowerarm02':.55,'wrist':.10}
 SPINE_SHARES=[('spine05',.10),('spine04',.15),('spine03',.30),('spine02',.25),('spine01',.20)]
+# Lean pivots at/above spine03 (V2's single lean joint) so the chest never
+# moves forward into the shouldered stock; yaw uses the full chain.
+LEAN_SHARES={'spine03':.35,'spine02':.35,'spine01':.30}
 NECK_SHARES=[('neck01',.25),('neck02',.25),('neck03',.15),('head',.35)]
 OUT_STEM='buddy_v2_twist_channels' if V3_STAGE1 else 'buddy_v2'
 bpy.ops.wm.open_mainfile(filepath=str(ROOT/'source/foundation.generated.blend'))
@@ -522,43 +525,42 @@ def axial_twist(name):
  return (a+pi)%(2*pi)-pi
 
 def distribute_forearm_twist(side,target,q):
- # The analytical IK uses minimal-rotation bones, so all pronation/supination
- # lands on wrist.* (up to ~160 deg). Rotate both forearm twist segments about
- # the forearm line (bone heads stay on that line) and re-impose the identical
- # wrist world frame: the hand does not move, the twist is spread instead.
+ # The analytical IK uses minimal-rotation bones, so most pronation /
+ # supination lands on wrist.* (up to ~174 deg). Take the signed forearm
+ # total T = twist(lowerarm01)+twist(lowerarm02)+twist(wrist) and re-split it
+ # 35/55/10 by rotating both forearm segments about the forearm line (their
+ # heads stay on it), then re-impose the identical wrist world frame: the hand
+ # does not move; only the roll is spread along the forearm.
  w='wrist.'+side;l1='lowerarm01.'+side;l2='lowerarm02.'+side
- theta=axial_twist(w)
- if abs(theta)<1e-5:return
+ t1,t2,tw=axial_twist(l1),axial_twist(l2),axial_twist(w);T=t1+t2+tw
+ d1=TWIST_SHARES['lowerarm01']*T-t1;d2=TWIST_SHARES['lowerarm02']*T-t2
+ if abs(d1)+abs(d2)<1e-5:return
  axis=(arm.pose.bones[l2].tail-arm.pose.bones[l1].head).normalized()
  saved={n:arm.pose.bones[n].matrix.copy() for n in (l1,l2)}
- cum1=TWIST_SHARES['lowerarm01'];cum2=cum1+TWIST_SHARES['lowerarm02']
- best=None
- for sign in (1,-1):
+ def apply(sign):
   for n,m in saved.items():arm.pose.bones[n].matrix=m
   bpy.context.view_layer.update()
-  world_rotate(l1,axis,sign*cum1*theta)
-  arm.pose.bones[l2].matrix=Matrix.Translation(saved[l2].translation)@Quaternion(axis,sign*cum2*theta).to_matrix().to_4x4()@saved[l2].to_3x3().to_4x4()
+  world_rotate(l1,axis,sign*d1)
+  arm.pose.bones[l2].matrix=Matrix.Translation(saved[l2].translation)@Quaternion(axis,sign*(d1+d2)).to_matrix().to_4x4()@saved[l2].to_3x3().to_4x4()
   bpy.context.view_layer.update()
   pose_bone_orientation(w,target,q)
-  r=abs(axial_twist(w))
-  if best is None or r<best[0]:best=(r,sign)
- if best[1]!=-1:
-  for n,m in saved.items():arm.pose.bones[n].matrix=m
-  bpy.context.view_layer.update()
-  world_rotate(l1,axis,cum1*theta)
-  arm.pose.bones[l2].matrix=Matrix.Translation(saved[l2].translation)@Quaternion(axis,cum2*theta).to_matrix().to_4x4()@saved[l2].to_3x3().to_4x4()
-  bpy.context.view_layer.update()
-  pose_bone_orientation(w,target,q)
+  return abs(axial_twist(w)-TWIST_SHARES['wrist']*T)
+ if apply(1)>apply(-1):pass
+ else:apply(1)
 
 FORWARD=Vector((0,-1,0));UP=Vector((0,0,1))
 def girdle(side,elevate_deg,protract_deg):
- # Absolute per-frame targets (reset() zeroes every bone first): no drift.
+ # Absolute per-frame LOCAL targets (reset() zeroes every bone first): no
+ # drift, and identical values across clips share one glTF accessor.
  for name,share in (('clavicle.'+side,1.0),('shoulder01.'+side,.35)):
-  p=arm.pose.bones[name];d=(p.tail-p.head).normalized()
+  bone=arm.data.bones[name];d=(bone.tail_local-bone.head_local).normalized();inv=bone.matrix_local.to_3x3().inverted()
+  q=Quaternion()
   ax=d.cross(UP)
-  if ax.length>.05:world_rotate(name,ax,math.radians(elevate_deg*share))
-  d=(p.tail-p.head).normalized();ax=d.cross(FORWARD)
-  if ax.length>.05:world_rotate(name,ax,math.radians(protract_deg*share))
+  if ax.length>.05:q=Quaternion(inv@ax.normalized(),math.radians(elevate_deg*share))@q
+  ax=d.cross(FORWARD)
+  if ax.length>.05:q=Quaternion(inv@ax.normalized(),math.radians(protract_deg*share))@q
+  arm.pose.bones[name].rotation_quaternion=q
+ bpy.context.view_layer.update()
 
 def metacarpal_arch(side,degs):
  # Palm cupping: ring/little metacarpals fold toward the palm more than the
@@ -583,9 +585,9 @@ def pose(kind,t=0):
  if kind in ['kneel','cuffed']:lean=0
  if V3_STAGE1:
   breath=0  # static: keeps the animation module under the 880 KB delivery cap
-  if kind=='kneel':lean=2
+  if kind=='kneel':lean=3  # same as finger_articulation: shared static tracks
   if kind=='cuffed':lean=5
-  for n,share in SPINE_SHARES:arm.pose.bones[n].rotation_quaternion=Quaternion((1,0,0),math.radians((lean+breath)*share))
+  for n,_ in SPINE_SHARES:arm.pose.bones[n].rotation_quaternion=Quaternion((1,0,0),math.radians((lean+breath)*LEAN_SHARES.get(n,0)))
  else:arm.pose.bones['spine03'].rotation_quaternion=Quaternion((1,0,0),math.radians(lean))
  bpy.context.view_layer.update()
  armed=kind not in ['kneel','cuffed','finger']
@@ -599,11 +601,13 @@ def pose(kind,t=0):
   for n,share in SPINE_SHARES:world_rotate(n,(0,0,1),body_yaw*share)
   nod=-math.radians(.55*lean)
   for n,share in NECK_SHARES:
-   world_rotate(n,(0,0,1),(-body_yaw+scan)*share)
-   p=arm.pose.bones[n];side_ax=Vector((1,0,0))
-   world_rotate(n,side_ax,nod*share)
+   # Local (rest-axis) yaw/nod so static shares stay static; the animated
+   # scan stays on neck02 only, as in V2 (keeps the module under 880 KB).
+   inv=arm.data.bones[n].matrix_local.to_3x3().inverted()
+   arm.pose.bones[n].rotation_quaternion=Quaternion(inv@Vector((0,0,1)),-body_yaw*share+(scan if n=='neck02' else 0))@Quaternion(inv@Vector((1,0,0)),nod*share)
+  bpy.context.view_layer.update()
   for s_ in ['L','R']:
-   el,pr={'kneel':(16,4),'cuffed':(-5,-9),'finger':(4,2)}.get(kind,(3,9 if s_=='L' else 6) if armed else (1,1))
+   el,pr={'kneel':(16,4),'cuffed':(-5,-9),'finger':(4,2)}.get(kind,((3,9) if s_=='L' else (2,-2)) if armed else (1,1))  # R: slight retraction keeps the stock pocket clear
    girdle(s_,el,pr)
  else:
   p=arm.pose.bones['spine03'];m=p.matrix.copy()
@@ -645,8 +649,7 @@ def pose(kind,t=0):
   pose_bone_orientation('wrist.'+s,target,q)
   if V3_STAGE1:
    distribute_forearm_twist(s,target,q)
-   curl=1.4*(.5-.5*cos(phase))
-   arch={'kneel':(1,1.5,2,3),'cuffed':(2,3,5,7),'finger':(1+2*curl,2+3*curl,3+5*curl,4+7*curl)}.get(kind,((2,3,6,9) if s=='R' else (2,3,5,8)))
+   arch={'kneel':(2,3,5,7),'cuffed':(2,3,5,7),'finger':(2,3,5,7)}.get(kind,((2,3,6,9) if s=='R' else (2,3,5,8)))
    metacarpal_arch(s,arch)
   fingers(s,.0 if kind=='kneel' else .22 if kind=='cuffed' else 1.4*(.5-.5*cos(phase)) if kind=='finger' else (.85 if s=='R' else .48),trigger_mode=kind not in ['finger','kneel','cuffed'])
   if s=='L' and armed:support_fingers(q,weapon_q)
