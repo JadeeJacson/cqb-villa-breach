@@ -1,45 +1,75 @@
-# 第一轮收口 / 首个可恢复检查点
+# 第一轮收口 / 引擎基线与庭院巡检检查点
 
-状态：接手与验收工具检查点，**不是视觉与模型候选版交付**。尚未修改模型、材质、灯光或正式入口。
+状态：**第一轮进行中，不是“视觉与模型候选版”交付**。新增巡检工具与证据；尚未修改生产模型、材质、灯光或正式入口。下一步应继续实际全区域巡检和按证据修复，不能把本检查点当作收尾完成。
 
-## 远端基线
+## 远端与恢复
 
-- 上游 PR22: `feat/villa-exterior-finish-stage1-20261016`，`a38634262cf55edafc46b1b5f7b36e5334a689b8`。
-- 本轮分支：`feat/villa-round1-closeout-20261016`，base 为上述 PR22 分支。保持 Draft、不自动合并。
-- 已逐项核实 PR19/20/21/22 都仍 open、Draft、未合并。
-- 远端 `scenes/main.tscn` 存在并引用 `scripts/main.gd`；不把本地缺文件判成远端缺入口，不修改正式入口。
+- Draft PR23: https://github.com/JadeeJacson/cqb-villa-breach/pull/23 。分支 `feat/villa-round1-closeout-20261016`，base `feat/villa-exterior-finish-stage1-20261016`（PR22）。未经授权不合并。
+- 上游准确提交 `a38634262cf55edafc46b1b5f7b36e5334a689b8`；首个本轮工具检查点 `aa63d88c80b003413e7cb81ef8f77a10fc528764`。恢复应取PR23最新HEAD，不退回旧PR22覆盖本轮工作。包含本文的提交由远端PR显示，以免自引用SHA。
+- 接手时核实PR19/20/21/22均open、Draft、未合并；仍为依赖链19→20→21→22。
+- **GitHub连接有权限**。本地Git无认证不代表连接不可用；已经用连接返回的授权下载URL恢复，不需要用户ZIP。禁止将短时URL或令牌提交。
+- `recovered-files-sha256.json`记录531个已枚举文件下载成功，**不是全仓库完整性证明**。本地为逐文件恢复目录，无Git历史。已恢复本次测试引用的场景/脚本/字体/环境资源；三份环境manifest共57个原glTF指纹匹配。未全面枚举的角色资源、美术源文件等仍须补全；不擅改正式入口。
+- 原 `scenes/main.tscn`已恢复，引用原 `scripts/main.gd`，保持原状。
+- Linux x86_64，官方 Godot `4.7.2.stable.official.ed1daf0bf`。工程 `/data/cqb-villa-breach`；引擎 `/data/engine/Godot_v4.7.2-stable_linux.x86_64`。Xvfb :99，Mesa24.2.6 llvmpipe LLVM15，无目标Windows GPU。
 
-## 本次实际执行
+## 本轮重新执行的结果（不是复制历史成绩）
 
-1. 本地 Git 无认证不等于 GitHub 连接无权限。已改用连接返回的逐文件授权 URL 下载，不再要求用户上传 ZIP。下载 URL 短时有效，须即时使用；不把 URL/令牌写入仓库。
-2. 当前恢复清单 `recovered-files-sha256.json` 记录 296 个已枚举文件全部下载成功，**并不是全仓库完整性证明**。其中客厅/服务翼/北卧室三份 manifest 的57个原始glTF指纹全部匹配。仍须补齐脚本、场景及其引用后，才能进行完整引擎/视觉验收。
-3. 已下载并验证官方 Godot `4.7.2.stable.official.ed1daf0bf`，位于 `/data/engine/Godot_v4.7.2-stable_linux.x86_64`。工程目录 `/data/cqb-villa-breach`。本地为逐文件恢复目录，无完整Git历史；远端分支是代码依据。
-4. 本轮外部规格 Python 基线首次4通过/2错误：缺 `garden.gltf`，不是产品缺陷；保留 `baseline-python.log`。恢复准确原资源后 **6/0**，见 `baseline-python-green.log`。未修改原测试、规格或断言。
-5. 首次部分工程Godot导入保留 `import-partial-red.log`，存在 Enemy/Hostage/Buddy 等类型缺失；它是恢复过程错误，不是完整工程引擎通过证明。继续恢复依赖，不改生产代码去消除假缺失。
-6. 新增 `tools/villa_m1/inspection_matrix.py` 与12个单元测试，**12/0**。该工具按真实 living→service→full→B1 append 合成规则和B1 anchor patch生成矩阵，不使用旧 `villa_blueprint.json` 代替实际平台。
+| 检查 | 本轮结果 | 原始证据 |
+|---|---|---|
+| 外部规格Python基线 | 初次4通过/2缺文件错误，恢复原garden.gltf后6/0 | baseline-python.log / baseline-python-green.log |
+| 新矩阵工具单测 | 12/0 | matrix-tests.log |
+| Godot导入 | 前3次恢复依赖错误；第4次退出0，无SCRIPT ERROR/ERROR/WARNING | import-first/second/third/fourth.log；早期import-partial-red.log |
+| 原外部家具/碰撞/路线引擎套件 | 507检查/0失败，92次生产Player连续通行；退出0 | engine-furniture-second.log |
+| 原预览套件 | 11检查/0失败，退出0 | engine-preview.log |
+| 原正式入口启动smoke | headless运行120帧退出0，无错误；**不是任务完成或战斗验收** | formal-entry-smoke.log |
+| 实际庭院四视角摄影 | 4张960×540原图，正常夜景ambient0.32、无检查手电、未裁剪楼层；退出0 | capture-courtyard.log / screenshots/index.json |
+| 矩阵验收门槛 | **未通过**：92passed /4blocked /384not_checked，预期退出1 | inspection-matrix.csv / matrix-gate.log |
 
-## 矩阵：全部未检查，不代表完成
+原家具测试第一次因恢复副本缺测试继承链无法加载，运行终止后保留 `engine-furniture-first.log`；补齐原始测试，未改变断言，再取得绿色结果。507/92只覆盖原套件定义，**不等于活跃AI、声音、站蹲全检或整栋视觉通过**。本次通过日志未出现ObjectDB退出警告，不代表历史根因已修复。
 
-`inspection-matrix.csv` 是 UTF-8、17列、480条数据的工作记录：
+## 检查矩阵与四视角观察
 
-- 37区域 × 站/蹲/贴近/反向 =148项；覆盖B1、两层及原有室外平台。
-- 30门 × 两侧 × 四视角 =240项。
-- 46原路线 × 双向 =92项。
+UTF-8 CSV，17列480条：37区域×4视角=148、30门×两侧×4=240、46路线×双向=92。来源指纹见 `inspection-matrix.sources.json`。工具按真实living→service→full→B1合成与anchor patch生成，不用旧蓝图替代实际平台。
 
-全部初始 `not_checked`、复测 `not_run`。本轮尚未实际完成这些480项。不是家具/窗/灯具对象级清单已完整；实际巡检时应另加对象级问题索引与截图，尤其细部、楼梯与窗洞，不可用单张房间图批量签收。
+92条路线已逐条与 `[EXTERIOR-WALK] route.direction` 原始通过日志匹配，标记仅限headless物理/导航范围。门态变化、站蹲动作、AI实战未据此签收。其余384项未检查。
 
-填写字段：区域、对象/坐标、视角、状态、严重性、问题、修复提交、证据提交、场景、渲染后端、光照、截图/日志、复测。门行是视觉/动作检查记录，不等于0..100°扫掠测试已经运行；路线行不等于活跃AI任务已运行。
+庭院stand/crouch/close/reverse四张已逐张查看，但仅是局部诊断视图，4项仍blocked。摄影视角不等于实际Player碰撞验证；站姿1.62m、蹲姿0.98m取生产Player常量。没有将截图数充当完整区域验收。
 
-工具禁止覆盖已有CSV、删减/更改检查身份、无证据标通过；规格指纹改变时拒绝静默沿用旧表。`check` 在未检查项存在时返回1，见 `matrix-gate.log`，这是预期的**未验收**结果，不是产品测试失败。填完表也不等于所有验收门槛通过，仍需人工证据核查与计划中的其余门槛。
+- R1-ENV-001（待复现，非已确认产品根因）：站/蹲/反向图可见靠窗墙面条带状阴影。当前仅Compatibility/llvmpipe证据，需在Forward+及正常游戏光下复核，不能据此盲调生产阴影参数或宣称修复。
+- 近景能看到长椅木条/金属支撑与花箱边缘；尚不足以签收全部背面、底面、门窗收口或材质尺度。没有确认新阻断缺陷，也没有宣称该区域无缺陷。
+- 全部图片保持整栋场景，仅环境摄影无AI/HUD；SSAO和glow按原摄影脚本关闭，shadow atlas2048、FOV75，详见index与摄影源码。不是目标画质或性能证据。
+
+### 原图保存与校验
+
+GitHub连接此工具只接受文本文件，故将**未经缩放/后处理的PNG字节**无损保存为 `screenshots/*.png.base64`，各原图SHA256/大小见 `screenshots/index.json`。它们不是PNG伪装扩展名；先恢复后看原图：
+
+```bash
+python3 docs/qa/villa-round1/screenshots/restore_png.py
+```
+
+恢复脚本先校验SHA256再输出PNG，已本地执行并验证4张。不要把运行生成的PNG、`.godot`、`.import`或CSV翻译缓存当作生产更改提交；目录`.gdignore`阻止Godot把检查CSV误导入翻译。
+
+## 实际命令
 
 ```bash
 python3 -m unittest discover -s tests/villa_exterior -p 'test_*.py' -v
 python3 -m unittest discover -s tests/villa_round1 -p 'test_*.py' -v
-# seed只在首次创建新表时执行；已有表禁止覆盖
-python3 tools/villa_m1/inspection_matrix.py seed
-python3 tools/villa_m1/inspection_matrix.py check
+# Godot变量G指向上述4.7.2引擎；运行目录为工程根
+G=/data/engine/Godot_v4.7.2-stable_linux.x86_64
+"$G" --headless --editor --path . --import
+# 导入退出0也须检查日志中的SCRIPT ERROR / ERROR，不能仅看退出码。
+timeout 180 "$G" --headless --fixed-fps 60 --max-fps 120 --path . res://tests/villa_exterior/verify_exterior_furniture.tscn
+# 原预览验证场景
+"$G" --headless --path . res://tests/villa_exterior/verify_exterior_preview.tscn
+timeout 45 "$G" --headless --path . --quit-after 120
+DISPLAY=:99 XDG_RUNTIME_DIR=/data/xdg LP_NUM_THREADS=2 ROUND1_ART_OUTPUT=/data/qa-round1/courtyard timeout 180 "$G" --path . --rendering-method gl_compatibility --audio-driver Dummy --resolution 960x540 res://scenes/dev/capture_villa_round1.tscn
+python3 tools/villa_m1/inspection_matrix.py check # 当前预期退出1，不能说验收通过
 ```
 
-## 下一步
+`seed`只在首次建新表执行，禁止覆盖已有检查记录。工具拒绝更改覆盖身份、来源指纹漂移、无证据标通过。即使将来全表填满，仍需人工证据复核和本计划其他门槛。
 
-继续从准确远端提交恢复剩余依赖（尤其AI全局类、dev场景、正式main及其脚本），保留每轮导入日志。资源完整性核实后再运行真实家具/路线/预览基线，开始全区域实际引擎巡检与轮内修复。未完成Forward+、站蹲贴近、任何新实战或Windows性能验收；历史507/0、92次通行不算本轮成绩。暂不改正式入口，不删内容、不降低断言。
+## 接续工作与未验证
+
+从PR23最新HEAD恢复，先补齐全仓库/资源枚举，读取既有外部、二层RESUME及规格。继续B1/一层/二层/全部既有室外平台实际站蹲近看反向巡检；补充家具、窗、楼梯对象级索引。按实测缺陷修复模型、材质、灯光并回归门扫掠与原路线；不要为了制造“修复”修改未复现问题。
+
+Forward+、目标Windows性能、整栋细部视觉、完整活跃AI任务、声音/动态门态导航、3次完整任务循环仍未验证。当前只能交进行中的检查点，不能称首轮候选版或整栋完成。不删内容、不缩小家具、不放宽碰撞、不降低断言、不自动合并。

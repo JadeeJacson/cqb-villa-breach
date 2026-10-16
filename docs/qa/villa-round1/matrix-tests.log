@@ -12,7 +12,7 @@ test_pass_requires_evidence (test_inspection_matrix.InspectionMatrix.test_pass_r
 test_seed_cannot_overwrite (test_inspection_matrix.InspectionMatrix.test_seed_cannot_overwrite) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.263s
+Ran 12 tests in 0.128s
 
 OK
 Seeded 480 NOT-CHECKED rows; no acceptance claimed.
