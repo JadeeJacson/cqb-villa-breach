@@ -1,0 +1,55 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   actual CQB scene includes stage1 dressing
+  OK   original physical furniture size retained: B1Blockout_wine_rack_a
+  OK   all visible parts fit existing collision envelope: B1Blockout_wine_rack_a
+  OK   coarse box hidden, not stacked over authored furniture: B1Blockout_wine_rack_a
+  OK   original physical furniture size retained: B1Blockout_wine_rack_b
+  OK   all visible parts fit existing collision envelope: B1Blockout_wine_rack_b
+  OK   coarse box hidden, not stacked over authored furniture: B1Blockout_wine_rack_b
+  OK   original physical furniture size retained: B1Blockout_store_shelf
+  OK   all visible parts fit existing collision envelope: B1Blockout_store_shelf
+  OK   coarse box hidden, not stacked over authored furniture: B1Blockout_store_shelf
+  OK   original physical furniture size retained: B1Blockout_utility_machine
+  OK   all visible parts fit existing collision envelope: B1Blockout_utility_machine
+  OK   coarse box hidden, not stacked over authored furniture: B1Blockout_utility_machine
+  OK   original physical furniture size retained: B1Blockout_lounge_table
+  OK   all visible parts fit existing collision envelope: B1Blockout_lounge_table
+  OK   coarse box hidden, not stacked over authored furniture: B1Blockout_lounge_table
+  OK   original physical furniture size retained: B1Blockout_target_cabinet
+  OK   all visible parts fit existing collision envelope: B1Blockout_target_cabinet
+  OK   coarse box hidden, not stacked over authored furniture: B1Blockout_target_cabinet
+  OK   original physical furniture size retained: B1Slice_archive_desk
+  OK   all visible parts fit existing collision envelope: B1Slice_archive_desk
+  OK   coarse box hidden, not stacked over authored furniture: B1Slice_archive_desk
+  OK   original physical furniture size retained: B1Slice_lounge_sofa
+  OK   all visible parts fit existing collision envelope: B1Slice_lounge_sofa
+  OK   coarse box hidden, not stacked over authored furniture: B1Slice_lounge_sofa
+  OK   original physical furniture size retained: B1Slice_utility_workbench
+  OK   all visible parts fit existing collision envelope: B1Slice_utility_workbench
+  OK   coarse box hidden, not stacked over authored furniture: B1Slice_utility_workbench
+  OK   original physical furniture size retained: B1Slice_store_crates
+  OK   all visible parts fit existing collision envelope: B1Slice_store_crates
+  OK   coarse box hidden, not stacked over authored furniture: B1Slice_store_crates
+  OK   original physical furniture size retained: B1Slice_archive_chair
+  OK   all visible parts fit existing collision envelope: B1Slice_archive_chair
+  OK   coarse box hidden, not stacked over authored furniture: B1Slice_archive_chair
+  OK   authored room light retains wall occlusion: B1Light_b1_arrival
+[FAIL] visible ceiling fixture mounts below real B1 ceiling: B1Light_b1_arrival
+  OK   authored room light retains wall occlusion: B1Light_b1_wine
+  OK   visible ceiling fixture mounts below real B1 ceiling: B1Light_b1_wine
+  OK   authored room light retains wall occlusion: B1Light_b1_lounge
+  OK   visible ceiling fixture mounts below real B1 ceiling: B1Light_b1_lounge
+  OK   authored room light retains wall occlusion: B1Light_b1_store
+  OK   visible ceiling fixture mounts below real B1 ceiling: B1Light_b1_store
+  OK   authored room light retains wall occlusion: B1Light_b1_utility
+  OK   visible ceiling fixture mounts below real B1 ceiling: B1Light_b1_utility
+  OK   authored room light retains wall occlusion: B1Light_b1_hall
+  OK   visible ceiling fixture mounts below real B1 ceiling: B1Light_b1_hall
+  OK   authored room light retains wall occlusion: B1Light_b1_target
+  OK   visible ceiling fixture mounts below real B1 ceiling: B1Light_b1_target
+  OK   reuse exactly seven B1 practical sources, no extra unbudgeted lights
+  OK   all eleven furniture envelopes receive visible construction
+  OK   stage metadata declares conservative collision contract
+  OK   B1 base hash remains pinned, no dependency bypass
+[B1-ART] checks=52 failed=1

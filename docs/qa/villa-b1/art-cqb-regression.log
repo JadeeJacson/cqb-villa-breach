@@ -1,0 +1,543 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   actual CQB session builds with all furniture and real actors
+  OK   wrong-floor defender rejected
+  OK   duplicate defender rejected
+  OK   geometry/spec drift rejected
+  OK   defender fits actual furniture b1_guard_wine
+  OK   authored hold/door watch is active b1_guard_wine
+  OK   defender fits actual furniture b1_guard_utility
+  OK   authored hold/door watch is active b1_guard_utility
+  OK   defender fits actual furniture b1_guard_target
+  OK   authored hold/door watch is active b1_guard_target
+  OK   structural anchor remains clear with furniture b1.a.inside_top
+  OK   structural anchor remains clear with furniture b1.a.outside_top
+  OK   structural anchor remains clear with furniture b1.a.arrival
+  OK   structural anchor remains clear with furniture b1.a.wine
+  OK   structural anchor remains clear with furniture b1.a.lounge
+  OK   structural anchor remains clear with furniture b1.a.store
+  OK   structural anchor remains clear with furniture b1.a.utility
+  OK   structural anchor remains clear with furniture b1.a.hall
+  OK   structural anchor remains clear with furniture b1.a.target
+  OK   structural anchor remains clear with furniture b1.a.outside_bottom
+  OK   fabric sofa does not default to impenetrable hard cover
+  OK   furniture metadata uses existing weapon penetration rule
+  OK   ledger approach is not occupied by chair/table/cabinet
+  OK   ledger ray reaches real evidence before furniture
+  OK   ledger lies within interaction reach
+  OK   closed door occludes defender b1.guard.wine
+  OK   entry is not exposed directly to b1.guard.wine from inside
+  OK   entry is not exposed directly to b1.guard.wine from outside
+  OK   closed door occludes defender b1.guard.utility
+  OK   entry is not exposed directly to b1.guard.utility from inside
+  OK   entry is not exposed directly to b1.guard.utility from outside
+  OK   closed door occludes defender b1.guard.target
+  OK   entry is not exposed directly to b1.guard.target from inside
+  OK   entry is not exposed directly to b1.guard.target from outside
+  OK   opened door exposes authored defender without furniture blocking b1.guard.wine
+  OK   opened door exposes authored defender without furniture blocking b1.guard.utility
+  OK   opened door exposes authored defender without furniture blocking b1.guard.target
+  OK   nav-only leaf has isolated mask b1.p.arrival_wine
+  OK   nav-only source matches real default-open panel pose b1.p.arrival_wine
+  OK   nav-only source matches real panel size b1.p.arrival_wine
+  OK   nav-only leaf has isolated mask b1.p.arrival_lounge
+  OK   nav-only source matches real default-open panel pose b1.p.arrival_lounge
+  OK   nav-only source matches real panel size b1.p.arrival_lounge
+  OK   nav-only leaf has isolated mask b1.p.arrival_store
+  OK   nav-only source matches real default-open panel pose b1.p.arrival_store
+  OK   nav-only source matches real panel size b1.p.arrival_store
+  OK   nav-only leaf has isolated mask b1.p.store_hall
+  OK   nav-only source matches real default-open panel pose b1.p.store_hall
+  OK   nav-only source matches real panel size b1.p.store_hall
+  OK   nav-only leaf has isolated mask b1.p.hall_wine
+  OK   nav-only source matches real default-open panel pose b1.p.hall_wine
+  OK   nav-only source matches real panel size b1.p.hall_wine
+  OK   nav-only leaf has isolated mask b1.p.store_utility
+  OK   nav-only source matches real default-open panel pose b1.p.store_utility
+  OK   nav-only source matches real panel size b1.p.store_utility
+  OK   nav-only leaf has isolated mask b1.p.hall_target
+  OK   nav-only source matches real default-open panel pose b1.p.hall_target
+  OK   nav-only source matches real panel size b1.p.hall_target
+  OK   nav-only leaf has isolated mask b1.p.outside_utility
+  OK   nav-only source matches real default-open panel pose b1.p.outside_utility
+  OK   nav-only source matches real panel size b1.p.outside_utility
+  OK   production vision acquires player through open doorway b1.guard.wine
+  OK   production ballistic ray can damage exposed player b1.guard.wine
+  OK   production vision acquires player through open doorway b1.guard.utility
+  OK   production ballistic ray can damage exposed player b1.guard.utility
+  OK   production vision acquires player through open doorway b1.guard.target
+  OK   production ballistic ray can damage exposed player b1.guard.target
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 0
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 5
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 10
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 15
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 20
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 25
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 30
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 35
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 40
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 45
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 50
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 55
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 60
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 65
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 70
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 75
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 80
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 85
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 90
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 95
+  OK   door sweep clears furniture b1.p.arrival_wine -1.0 100
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 0
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 5
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 10
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 15
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 20
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 25
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 30
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 35
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 40
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 45
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 50
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 55
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 60
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 65
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 70
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 75
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 80
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 85
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 90
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 95
+  OK   door sweep clears furniture b1.p.arrival_wine 1.0 100
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 0
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 5
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 10
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 15
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 20
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 25
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 30
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 35
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 40
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 45
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 50
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 55
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 60
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 65
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 70
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 75
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 80
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 85
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 90
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 95
+  OK   door sweep clears furniture b1.p.arrival_lounge -1.0 100
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 0
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 5
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 10
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 15
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 20
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 25
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 30
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 35
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 40
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 45
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 50
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 55
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 60
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 65
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 70
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 75
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 80
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 85
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 90
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 95
+  OK   door sweep clears furniture b1.p.arrival_lounge 1.0 100
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 0
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 5
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 10
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 15
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 20
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 25
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 30
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 35
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 40
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 45
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 50
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 55
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 60
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 65
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 70
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 75
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 80
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 85
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 90
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 95
+  OK   door sweep clears furniture b1.p.arrival_store -1.0 100
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 0
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 5
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 10
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 15
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 20
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 25
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 30
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 35
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 40
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 45
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 50
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 55
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 60
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 65
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 70
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 75
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 80
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 85
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 90
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 95
+  OK   door sweep clears furniture b1.p.arrival_store 1.0 100
+  OK   door sweep clears furniture b1.p.store_hall -1.0 0
+  OK   door sweep clears furniture b1.p.store_hall -1.0 5
+  OK   door sweep clears furniture b1.p.store_hall -1.0 10
+  OK   door sweep clears furniture b1.p.store_hall -1.0 15
+  OK   door sweep clears furniture b1.p.store_hall -1.0 20
+  OK   door sweep clears furniture b1.p.store_hall -1.0 25
+  OK   door sweep clears furniture b1.p.store_hall -1.0 30
+  OK   door sweep clears furniture b1.p.store_hall -1.0 35
+  OK   door sweep clears furniture b1.p.store_hall -1.0 40
+  OK   door sweep clears furniture b1.p.store_hall -1.0 45
+  OK   door sweep clears furniture b1.p.store_hall -1.0 50
+  OK   door sweep clears furniture b1.p.store_hall -1.0 55
+  OK   door sweep clears furniture b1.p.store_hall -1.0 60
+  OK   door sweep clears furniture b1.p.store_hall -1.0 65
+  OK   door sweep clears furniture b1.p.store_hall -1.0 70
+  OK   door sweep clears furniture b1.p.store_hall -1.0 75
+  OK   door sweep clears furniture b1.p.store_hall -1.0 80
+  OK   door sweep clears furniture b1.p.store_hall -1.0 85
+  OK   door sweep clears furniture b1.p.store_hall -1.0 90
+  OK   door sweep clears furniture b1.p.store_hall -1.0 95
+  OK   door sweep clears furniture b1.p.store_hall -1.0 100
+  OK   door sweep clears furniture b1.p.store_hall 1.0 0
+  OK   door sweep clears furniture b1.p.store_hall 1.0 5
+  OK   door sweep clears furniture b1.p.store_hall 1.0 10
+  OK   door sweep clears furniture b1.p.store_hall 1.0 15
+  OK   door sweep clears furniture b1.p.store_hall 1.0 20
+  OK   door sweep clears furniture b1.p.store_hall 1.0 25
+  OK   door sweep clears furniture b1.p.store_hall 1.0 30
+  OK   door sweep clears furniture b1.p.store_hall 1.0 35
+  OK   door sweep clears furniture b1.p.store_hall 1.0 40
+  OK   door sweep clears furniture b1.p.store_hall 1.0 45
+  OK   door sweep clears furniture b1.p.store_hall 1.0 50
+  OK   door sweep clears furniture b1.p.store_hall 1.0 55
+  OK   door sweep clears furniture b1.p.store_hall 1.0 60
+  OK   door sweep clears furniture b1.p.store_hall 1.0 65
+  OK   door sweep clears furniture b1.p.store_hall 1.0 70
+  OK   door sweep clears furniture b1.p.store_hall 1.0 75
+  OK   door sweep clears furniture b1.p.store_hall 1.0 80
+  OK   door sweep clears furniture b1.p.store_hall 1.0 85
+  OK   door sweep clears furniture b1.p.store_hall 1.0 90
+  OK   door sweep clears furniture b1.p.store_hall 1.0 95
+  OK   door sweep clears furniture b1.p.store_hall 1.0 100
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 0
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 5
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 10
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 15
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 20
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 25
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 30
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 35
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 40
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 45
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 50
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 55
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 60
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 65
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 70
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 75
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 80
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 85
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 90
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 95
+  OK   door sweep clears furniture b1.p.hall_wine -1.0 100
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 0
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 5
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 10
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 15
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 20
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 25
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 30
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 35
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 40
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 45
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 50
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 55
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 60
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 65
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 70
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 75
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 80
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 85
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 90
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 95
+  OK   door sweep clears furniture b1.p.hall_wine 1.0 100
+  OK   door sweep clears furniture b1.p.store_utility -1.0 0
+  OK   door sweep clears furniture b1.p.store_utility -1.0 5
+  OK   door sweep clears furniture b1.p.store_utility -1.0 10
+  OK   door sweep clears furniture b1.p.store_utility -1.0 15
+  OK   door sweep clears furniture b1.p.store_utility -1.0 20
+  OK   door sweep clears furniture b1.p.store_utility -1.0 25
+  OK   door sweep clears furniture b1.p.store_utility -1.0 30
+  OK   door sweep clears furniture b1.p.store_utility -1.0 35
+  OK   door sweep clears furniture b1.p.store_utility -1.0 40
+  OK   door sweep clears furniture b1.p.store_utility -1.0 45
+  OK   door sweep clears furniture b1.p.store_utility -1.0 50
+  OK   door sweep clears furniture b1.p.store_utility -1.0 55
+  OK   door sweep clears furniture b1.p.store_utility -1.0 60
+  OK   door sweep clears furniture b1.p.store_utility -1.0 65
+  OK   door sweep clears furniture b1.p.store_utility -1.0 70
+  OK   door sweep clears furniture b1.p.store_utility -1.0 75
+  OK   door sweep clears furniture b1.p.store_utility -1.0 80
+  OK   door sweep clears furniture b1.p.store_utility -1.0 85
+  OK   door sweep clears furniture b1.p.store_utility -1.0 90
+  OK   door sweep clears furniture b1.p.store_utility -1.0 95
+  OK   door sweep clears furniture b1.p.store_utility -1.0 100
+  OK   door sweep clears furniture b1.p.store_utility 1.0 0
+  OK   door sweep clears furniture b1.p.store_utility 1.0 5
+  OK   door sweep clears furniture b1.p.store_utility 1.0 10
+  OK   door sweep clears furniture b1.p.store_utility 1.0 15
+  OK   door sweep clears furniture b1.p.store_utility 1.0 20
+  OK   door sweep clears furniture b1.p.store_utility 1.0 25
+  OK   door sweep clears furniture b1.p.store_utility 1.0 30
+  OK   door sweep clears furniture b1.p.store_utility 1.0 35
+  OK   door sweep clears furniture b1.p.store_utility 1.0 40
+  OK   door sweep clears furniture b1.p.store_utility 1.0 45
+  OK   door sweep clears furniture b1.p.store_utility 1.0 50
+  OK   door sweep clears furniture b1.p.store_utility 1.0 55
+  OK   door sweep clears furniture b1.p.store_utility 1.0 60
+  OK   door sweep clears furniture b1.p.store_utility 1.0 65
+  OK   door sweep clears furniture b1.p.store_utility 1.0 70
+  OK   door sweep clears furniture b1.p.store_utility 1.0 75
+  OK   door sweep clears furniture b1.p.store_utility 1.0 80
+  OK   door sweep clears furniture b1.p.store_utility 1.0 85
+  OK   door sweep clears furniture b1.p.store_utility 1.0 90
+  OK   door sweep clears furniture b1.p.store_utility 1.0 95
+  OK   door sweep clears furniture b1.p.store_utility 1.0 100
+  OK   door sweep clears furniture b1.p.hall_target -1.0 0
+  OK   door sweep clears furniture b1.p.hall_target -1.0 5
+  OK   door sweep clears furniture b1.p.hall_target -1.0 10
+  OK   door sweep clears furniture b1.p.hall_target -1.0 15
+  OK   door sweep clears furniture b1.p.hall_target -1.0 20
+  OK   door sweep clears furniture b1.p.hall_target -1.0 25
+  OK   door sweep clears furniture b1.p.hall_target -1.0 30
+  OK   door sweep clears furniture b1.p.hall_target -1.0 35
+  OK   door sweep clears furniture b1.p.hall_target -1.0 40
+  OK   door sweep clears furniture b1.p.hall_target -1.0 45
+  OK   door sweep clears furniture b1.p.hall_target -1.0 50
+  OK   door sweep clears furniture b1.p.hall_target -1.0 55
+  OK   door sweep clears furniture b1.p.hall_target -1.0 60
+  OK   door sweep clears furniture b1.p.hall_target -1.0 65
+  OK   door sweep clears furniture b1.p.hall_target -1.0 70
+  OK   door sweep clears furniture b1.p.hall_target -1.0 75
+  OK   door sweep clears furniture b1.p.hall_target -1.0 80
+  OK   door sweep clears furniture b1.p.hall_target -1.0 85
+  OK   door sweep clears furniture b1.p.hall_target -1.0 90
+  OK   door sweep clears furniture b1.p.hall_target -1.0 95
+  OK   door sweep clears furniture b1.p.hall_target -1.0 100
+  OK   door sweep clears furniture b1.p.hall_target 1.0 0
+  OK   door sweep clears furniture b1.p.hall_target 1.0 5
+  OK   door sweep clears furniture b1.p.hall_target 1.0 10
+  OK   door sweep clears furniture b1.p.hall_target 1.0 15
+  OK   door sweep clears furniture b1.p.hall_target 1.0 20
+  OK   door sweep clears furniture b1.p.hall_target 1.0 25
+  OK   door sweep clears furniture b1.p.hall_target 1.0 30
+  OK   door sweep clears furniture b1.p.hall_target 1.0 35
+  OK   door sweep clears furniture b1.p.hall_target 1.0 40
+  OK   door sweep clears furniture b1.p.hall_target 1.0 45
+  OK   door sweep clears furniture b1.p.hall_target 1.0 50
+  OK   door sweep clears furniture b1.p.hall_target 1.0 55
+  OK   door sweep clears furniture b1.p.hall_target 1.0 60
+  OK   door sweep clears furniture b1.p.hall_target 1.0 65
+  OK   door sweep clears furniture b1.p.hall_target 1.0 70
+  OK   door sweep clears furniture b1.p.hall_target 1.0 75
+  OK   door sweep clears furniture b1.p.hall_target 1.0 80
+  OK   door sweep clears furniture b1.p.hall_target 1.0 85
+  OK   door sweep clears furniture b1.p.hall_target 1.0 90
+  OK   door sweep clears furniture b1.p.hall_target 1.0 95
+  OK   door sweep clears furniture b1.p.hall_target 1.0 100
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 0
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 5
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 10
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 15
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 20
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 25
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 30
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 35
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 40
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 45
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 50
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 55
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 60
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 65
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 70
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 75
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 80
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 85
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 90
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 95
+  OK   door sweep clears furniture b1.p.outside_utility -1.0 100
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 0
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 5
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 10
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 15
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 20
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 25
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 30
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 35
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 40
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 45
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 50
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 55
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 60
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 65
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 70
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 75
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 80
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 85
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 90
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 95
+  OK   door sweep clears furniture b1.p.outside_utility 1.0 100
+  OK   furnished navigation reaches all stops b1.route.internal_descent.forward
+  OK   furnished navigation has physical support b1.route.internal_descent.forward
+  OK   real Player traverses furniture layout b1.route.internal_descent.forward
+[B1-FURNITURE-WALK] b1.route.internal_descent.forward { "passed": true, "frames": 98, "max_horizontal_step": 0.06074237823486, "position": (-8.292475, -3.199698, -7.0), "endpoint_gap": 0.10752529650927, "points_completed": 8, "points": 8 }
+  OK   furnished navigation reaches all stops b1.route.internal_descent.reverse
+  OK   furnished navigation has physical support b1.route.internal_descent.reverse
+  OK   real Player traverses furniture layout b1.route.internal_descent.reverse
+[B1-FURNITURE-WALK] b1.route.internal_descent.reverse { "passed": true, "frames": 134, "max_horizontal_step": 0.05999994277954, "position": (-2.924202, 0.000616, -7.0), "endpoint_gap": 0.12420401722193, "points_completed": 8, "points": 8 }
+  OK   furnished navigation reaches all stops b1.route.external_descent.forward
+  OK   furnished navigation has physical support b1.route.external_descent.forward
+  OK   real Player traverses furniture layout b1.route.external_descent.forward
+[B1-FURNITURE-WALK] b1.route.external_descent.forward { "passed": true, "frames": 129, "max_horizontal_step": 0.06088447570801, "position": (-9.95, -3.199832, -13.17126), "endpoint_gap": 0.12873755395412, "points_completed": 9, "points": 9 }
+  OK   furnished navigation reaches all stops b1.route.external_descent.reverse
+  OK   furnished navigation has physical support b1.route.external_descent.reverse
+  OK   real Player traverses furniture layout b1.route.external_descent.reverse
+[B1-FURNITURE-WALK] b1.route.external_descent.reverse { "passed": true, "frames": 160, "max_horizontal_step": 0.05999994277954, "position": (-9.95, 0.000137, -5.823166), "endpoint_gap": 0.12316615879536, "points_completed": 9, "points": 9 }
+  OK   furnished navigation reaches all stops b1.route.arrival_wine.forward
+  OK   furnished navigation has physical support b1.route.arrival_wine.forward
+  OK   real Player traverses furniture layout b1.route.arrival_wine.forward
+[B1-FURNITURE-WALK] b1.route.arrival_wine.forward { "passed": true, "frames": 129, "max_horizontal_step": 0.05999992787838, "position": (-1.63628, -3.199395, -5.507508), "endpoint_gap": 0.13648769259453, "points_completed": 11, "points": 11 }
+  OK   furnished navigation reaches all stops b1.route.arrival_wine.reverse
+  OK   furnished navigation has physical support b1.route.arrival_wine.reverse
+  OK   real Player traverses furniture layout b1.route.arrival_wine.reverse
+[B1-FURNITURE-WALK] b1.route.arrival_wine.reverse { "passed": true, "frames": 130, "max_horizontal_step": 0.05999986827374, "position": (-8.362417, -3.199687, -6.91059), "endpoint_gap": 0.09698789566755, "points_completed": 10, "points": 10 }
+  OK   furnished navigation reaches all stops b1.route.arrival_store.forward
+  OK   furnished navigation has physical support b1.route.arrival_store.forward
+  OK   real Player traverses furniture layout b1.route.arrival_store.forward
+[B1-FURNITURE-WALK] b1.route.arrival_store.forward { "passed": true, "frames": 75, "max_horizontal_step": 0.05996995046735, "position": (-6.208836, -3.199687, -10.13738), "endpoint_gap": 0.11507534235716, "points_completed": 8, "points": 8 }
+  OK   furnished navigation reaches all stops b1.route.arrival_store.reverse
+  OK   furnished navigation has physical support b1.route.arrival_store.reverse
+  OK   real Player traverses furniture layout b1.route.arrival_store.reverse
+[B1-FURNITURE-WALK] b1.route.arrival_store.reverse { "passed": true, "frames": 75, "max_horizontal_step": 0.059994161129, "position": (-8.40715, -3.199687, -7.105372), "endpoint_gap": 0.10561523586512, "points_completed": 9, "points": 9 }
+  OK   furnished navigation reaches all stops b1.route.store_hall.forward
+  OK   furnished navigation has physical support b1.route.store_hall.forward
+  OK   real Player traverses furniture layout b1.route.store_hall.forward
+[B1-FURNITURE-WALK] b1.route.store_hall.forward { "passed": true, "frames": 71, "max_horizontal_step": 0.05999989807606, "position": (-2.141176, -3.199687, -10.00344), "endpoint_gap": 0.14121852815151, "points_completed": 9, "points": 9 }
+  OK   furnished navigation reaches all stops b1.route.store_hall.reverse
+  OK   furnished navigation has physical support b1.route.store_hall.reverse
+  OK   real Player traverses furniture layout b1.route.store_hall.reverse
+[B1-FURNITURE-WALK] b1.route.store_hall.reverse { "passed": true, "frames": 71, "max_horizontal_step": 0.05999965965748, "position": (-5.958823, -3.199687, -10.09656), "endpoint_gap": 0.14121900498867, "points_completed": 9, "points": 9 }
+  OK   furnished navigation reaches all stops b1.route.hall_wine.forward
+  OK   furnished navigation has physical support b1.route.hall_wine.forward
+  OK   real Player traverses furniture layout b1.route.hall_wine.forward
+[B1-FURNITURE-WALK] b1.route.hall_wine.forward { "passed": true, "frames": 84, "max_horizontal_step": 0.0599869787693, "position": (-1.457265, -3.199687, -5.596059), "endpoint_gap": 0.10513632744551, "points_completed": 7, "points": 7 }
+  OK   furnished navigation reaches all stops b1.route.hall_wine.reverse
+  OK   furnished navigation has physical support b1.route.hall_wine.reverse
+  OK   real Player traverses furniture layout b1.route.hall_wine.reverse
+[B1-FURNITURE-WALK] b1.route.hall_wine.reverse { "passed": true, "frames": 84, "max_horizontal_step": 0.05999109521508, "position": (-1.896823, -3.199687, -9.952342), "endpoint_gap": 0.11365226656199, "points_completed": 8, "points": 8 }
+  OK   furnished navigation reaches all stops b1.route.wine_lounge.forward
+  OK   furnished navigation has physical support b1.route.wine_lounge.forward
+  OK   real Player traverses furniture layout b1.route.wine_lounge.forward
+[B1-FURNITURE-WALK] b1.route.wine_lounge.forward { "passed": true, "frames": 121, "max_horizontal_step": 0.05999640747905, "position": (-7.69949, -3.199687, -3.504653), "endpoint_gap": 0.14510203897953, "points_completed": 12, "points": 12 }
+  OK   furnished navigation reaches all stops b1.route.wine_lounge.reverse
+  OK   furnished navigation has physical support b1.route.wine_lounge.reverse
+  OK   real Player traverses furniture layout b1.route.wine_lounge.reverse
+[B1-FURNITURE-WALK] b1.route.wine_lounge.reverse { "passed": true, "frames": 121, "max_horizontal_step": 0.05996399372816, "position": (-1.625582, -3.200078, -5.490438), "endpoint_gap": 0.12594601511955, "points_completed": 11, "points": 11 }
+  OK   furnished navigation reaches all stops b1.route.outside_utility.forward
+  OK   furnished navigation has physical support b1.route.outside_utility.forward
+  OK   real Player traverses furniture layout b1.route.outside_utility.forward
+[B1-FURNITURE-WALK] b1.route.outside_utility.forward { "passed": true, "frames": 70, "max_horizontal_step": 0.05999997630715, "position": (-6.127606, -3.199687, -12.52584), "endpoint_gap": 0.13019765913486, "points_completed": 11, "points": 11 }
+  OK   furnished navigation reaches all stops b1.route.outside_utility.reverse
+  OK   furnished navigation has physical support b1.route.outside_utility.reverse
+  OK   real Player traverses furniture layout b1.route.outside_utility.reverse
+[B1-FURNITURE-WALK] b1.route.outside_utility.reverse { "passed": true, "frames": 70, "max_horizontal_step": 0.05999951064587, "position": (-9.822392, -3.199687, -13.27416), "endpoint_gap": 0.13019932806492, "points_completed": 11, "points": 11 }
+  OK   furnished navigation reaches all stops b1.route.utility_store.forward
+  OK   furnished navigation has physical support b1.route.utility_store.forward
+  OK   real Player traverses furniture layout b1.route.utility_store.forward
+[B1-FURNITURE-WALK] b1.route.utility_store.forward { "passed": true, "frames": 51, "max_horizontal_step": 0.05956335738301, "position": (-6.224349, -3.199687, -10.15881), "endpoint_gap": 0.13755643367767, "points_completed": 8, "points": 8 }
+  OK   furnished navigation reaches all stops b1.route.utility_store.reverse
+  OK   furnished navigation has physical support b1.route.utility_store.reverse
+  OK   real Player traverses furniture layout b1.route.utility_store.reverse
+[B1-FURNITURE-WALK] b1.route.utility_store.reverse { "passed": true, "frames": 52, "max_horizontal_step": 0.0596573613584, "position": (-6.047856, -3.199133, -12.40227), "endpoint_gap": 0.1088227853179, "points_completed": 8, "points": 8 }
+  OK   furnished navigation reaches all stops b1.route.hall_target.forward
+  OK   furnished navigation has physical support b1.route.hall_target.forward
+  OK   real Player traverses furniture layout b1.route.hall_target.forward
+[B1-FURNITURE-WALK] b1.route.hall_target.forward { "passed": true, "frames": 46, "max_horizontal_step": 0.05998611450195, "position": (-2.0, -3.199687, -12.46007), "endpoint_gap": 0.13992916047573, "points_completed": 8, "points": 8 }
+  OK   furnished navigation reaches all stops b1.route.hall_target.reverse
+  OK   furnished navigation has physical support b1.route.hall_target.reverse
+  OK   real Player traverses furniture layout b1.route.hall_target.reverse
+[B1-FURNITURE-WALK] b1.route.hall_target.reverse { "passed": true, "frames": 46, "max_horizontal_step": 0.05998611450195, "position": (-2.0, -3.199687, -10.13993), "endpoint_gap": 0.13992916047573, "points_completed": 8, "points": 8 }
+  OK   furnished navigation reaches all stops b1.route.inside_to_target.forward
+  OK   furnished navigation has physical support b1.route.inside_to_target.forward
+  OK   real Player traverses furniture layout b1.route.inside_to_target.forward
+[B1-FURNITURE-WALK] b1.route.inside_to_target.forward { "passed": true, "frames": 273, "max_horizontal_step": 0.06058502197266, "position": (-2.022292, -3.19998, -12.47355), "endpoint_gap": 0.12839858233929, "points_completed": 27, "points": 27 }
+  OK   furnished navigation reaches all stops b1.route.inside_to_target.reverse
+  OK   furnished navigation has physical support b1.route.inside_to_target.reverse
+  OK   real Player traverses furniture layout b1.route.inside_to_target.reverse
+[B1-FURNITURE-WALK] b1.route.inside_to_target.reverse { "passed": true, "frames": 311, "max_horizontal_step": 0.05999996513128, "position": (-2.946593, -0.000535, -7.000009), "endpoint_gap": 0.14659360051155, "points_completed": 27, "points": 27 }
+  OK   furnished navigation reaches all stops b1.route.outside_to_target.forward
+  OK   furnished navigation has physical support b1.route.outside_to_target.forward
+  OK   real Player traverses furniture layout b1.route.outside_to_target.forward
+[B1-FURNITURE-WALK] b1.route.outside_to_target.forward { "passed": true, "frames": 325, "max_horizontal_step": 0.06147480010986, "position": (-2.020903, -3.199172, -12.48009), "endpoint_gap": 0.1217203438282, "points_completed": 31, "points": 31 }
+  OK   furnished navigation reaches all stops b1.route.outside_to_target.reverse
+  OK   furnished navigation has physical support b1.route.outside_to_target.reverse
+  OK   real Player traverses furniture layout b1.route.outside_to_target.reverse
+[B1-FURNITURE-WALK] b1.route.outside_to_target.reverse { "passed": true, "frames": 356, "max_horizontal_step": 0.05999994277954, "position": (-9.95001, -0.000018, -5.802678), "endpoint_gap": 0.1026782989502, "points_completed": 30, "points": 30 }
+  OK   furnished navigation reaches all stops b1.route.entry_to_entry.forward
+  OK   furnished navigation has physical support b1.route.entry_to_entry.forward
+  OK   real Player traverses furniture layout b1.route.entry_to_entry.forward
+[B1-FURNITURE-WALK] b1.route.entry_to_entry.forward { "passed": true, "frames": 434, "max_horizontal_step": 0.06074571609497, "position": (-9.950012, 0.000162, -5.806403), "endpoint_gap": 0.10640347748995, "points_completed": 43, "points": 43 }
+  OK   furnished navigation reaches all stops b1.route.entry_to_entry.reverse
+  OK   furnished navigation has physical support b1.route.entry_to_entry.reverse
+  OK   real Player traverses furniture layout b1.route.entry_to_entry.reverse
+[B1-FURNITURE-WALK] b1.route.entry_to_entry.reverse { "passed": true, "frames": 441, "max_horizontal_step": 0.06082820892334, "position": (-2.958093, 0.000202, -7.000016), "endpoint_gap": 0.15809358656406, "points_completed": 43, "points": 43 }
+  OK   furnished navigation reaches all stops slice.inside_ledger.forward
+  OK   furnished navigation has physical support slice.inside_ledger.forward
+  OK   real Player traverses furniture layout slice.inside_ledger.forward
+[B1-FURNITURE-WALK] slice.inside_ledger.forward { "passed": true, "frames": 264, "max_horizontal_step": 0.0607385635376, "position": (-2.532902, -3.19959, -11.82054), "endpoint_gap": 0.10400059819221, "points_completed": 26, "points": 26 }
+  OK   furnished navigation reaches all stops slice.inside_ledger.reverse
+  OK   furnished navigation has physical support slice.inside_ledger.reverse
+  OK   real Player traverses furniture layout slice.inside_ledger.reverse
+[B1-FURNITURE-WALK] slice.inside_ledger.reverse { "passed": true, "frames": 302, "max_horizontal_step": 0.05999994277954, "position": (-2.94826, -0.000504, -7.000014), "endpoint_gap": 0.14826120436192, "points_completed": 26, "points": 26 }
+  OK   furnished navigation reaches all stops slice.outside_ledger.forward
+  OK   furnished navigation has physical support slice.outside_ledger.forward
+  OK   real Player traverses furniture layout slice.outside_ledger.forward
+[B1-FURNITURE-WALK] slice.outside_ledger.forward { "passed": true, "frames": 315, "max_horizontal_step": 0.06085300445557, "position": (-2.499851, -3.199151, -11.77699), "endpoint_gap": 0.15862579643726, "points_completed": 30, "points": 30 }
+  OK   furnished navigation reaches all stops slice.outside_ledger.reverse
+  OK   furnished navigation has physical support slice.outside_ledger.reverse
+  OK   real Player traverses furniture layout slice.outside_ledger.reverse
+[B1-FURNITURE-WALK] slice.outside_ledger.reverse { "passed": true, "frames": 347, "max_horizontal_step": 0.05999994277954, "position": (-9.95001, 0.000063, -5.803384), "endpoint_gap": 0.10338450968266, "points_completed": 29, "points": 29 }
+  OK   13 B1 routes + 2 entry/ledger routes, both ways
+  OK   exit alone cannot win
+  OK   surrender without cuffs is not handled
+  OK   production arrest events count three suspects once
+  OK   all suspects without ledger cannot win
+  OK   real Player aim selects ledger around chair/table
+  OK   actual Evidence.take signal reaches GameManager
+  OK   ledger and suspects still require exfil
+  OK   same XZ on B1 does not count as upper exit
+  OK   all objectives plus actual upper exit complete
+  OK   local victory stops session without campaign finish
+  OK   slice emits no campaign result or rank-write path
+  OK   mission/op restored on slice exit
+  OK   outside entry actually builds
+  OK   outside entry spawns at exterior stair landing
+  OK   production player death event fails local slice
+  OK   failure also avoids campaign result/save path
+[B1-CQB-SLICE] furniture_walks=30 checks=510 failed=0

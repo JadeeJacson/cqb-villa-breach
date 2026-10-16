@@ -76,7 +76,7 @@ static func dress_prop(visuals: Node3D, row: Dictionary, mats: Dictionary) -> No
                 var z := -h.z+.16+index*(s.z-.32)/6.0
                 cyl(root,"Bottle",Vector3(0,y+.14,z),.055,.22,mats.glass)
                 cyl(root,"BottleNeck",Vector3(0,y+.28,z),.025,.07,mats.glass)
-                cube(root,"BottleLabel",Vector3(h.x-.12,y+.14,z),Vector3(.01,.09,.08),mats.paper)
+                cyl(root,"BottleLabel",Vector3(0,y+.14,z),.056,.09,mats.paper)
     elif "cabinet" in id:
         cube(root,"CabinetBody",Vector3(.04,0,0),Vector3(s.x-.08,s.y,s.z),mats.metal)
         # Front faces west toward the room; labels sit within the collider.
@@ -119,8 +119,10 @@ static func dress_prop(visuals: Node3D, row: Dictionary, mats: Dictionary) -> No
         cube(root,"ControlPanel",Vector3(0,h.y-.12,h.z-.012),Vector3(s.x-.10,.15,.02),mats.steel)
         var drum := cyl(root,"Drum",Vector3(0,-.04,h.z-.016),.29,.025,mats.black)
         drum.rotation.x=PI*.5
+        drum.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         var rim := cyl(root,"DrumGlass",Vector3(0,-.04,h.z-.006),.22,.008,mats.steel)
         rim.rotation.x=PI*.5
+        rim.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     elif "shelf" in id:
         for x in [-h.x+.025,h.x-.025]:
             for z in [-h.z+.025,h.z-.025]:
@@ -171,6 +173,9 @@ static func apply(sample: Dictionary, props: Array=[]) -> void:
         light.light_energy=1.25 if cool else 1.05
         light.omni_range=4.0
         light.omni_attenuation=1.2
+        # The arrival source was in the stair opening. Mount the actual fixture
+        # on adjacent solid B1 ceiling instead; retain source count and shadows.
+        if String(light.name)=="B1Light_b1_arrival":light.position.z=-8.4
         var at: Vector3=light.position
         at.y=-.49
         cube(root,"CeilingHousing",at,Vector3(.68,.07,.27),mats.metal)

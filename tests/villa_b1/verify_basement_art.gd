@@ -40,6 +40,9 @@ func _run() -> void:
         if String(light.name).begins_with("B1Light_"):
             lights+=1
             check(light.shadow_enabled and light.get_meta("base_shadow"),"authored room light retains wall occlusion: "+light.name)
+            var q:=PhysicsRayQueryParameters3D.create(light.position,light.position+Vector3.UP*.6,1)
+            var support:=get_world_3d().direct_space_state.intersect_ray(q)
+            check(not support.is_empty() and String(support.collider.get_meta("source_id","")).begins_with("B1Ceiling"),"visible ceiling fixture mounts below real B1 ceiling: "+light.name)
     check(lights==7,"reuse exactly seven B1 practical sources, no extra unbudgeted lights")
     check(props.size()==11,"all eleven furniture envelopes receive visible construction")
     check(sample.b1_dressing.collision_envelopes_unchanged,"stage metadata declares conservative collision contract")
