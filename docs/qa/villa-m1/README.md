@@ -39,3 +39,7 @@ python3 tools/villa_m1/build_full_villa_spec.py && python3 tools/villa_m1/render
 ### Run 1 — 失败（门铰链侧）
 `m1.route.hall_storage` 双向、`storage_yard` 部分失败：储藏室门铰链在西侧门框，开启后门板像刀片立在从西侧接近的路径上，Player 反向卡在 (-2.24, -11.46)，Buddy 卡在门板旁。摘录见 `logs/run1-hinge-failure-excerpt.txt`。
 修复：生成器按“门板扫入的房间”选择离房间墙角更近的门框作铰链，开启后门板贴墙（yaw 0/180/±90）。
+
+### Run 2 — 失败（外门向西院开启）
+铰链修复后储藏室路线全部通过；新失败：`m1.route.courtyard_yard` 双向、`m1.route.yard_rear` 双向。书房/储藏室外门从室内推开后门板向 3 m 宽西院伸出 1.36 m，横在南北通行路径上（Player 卡在 (-9.04,-7.26) 和 (-8.72,-12.93)）。摘录 `logs/run2-exterior-leaf-failure-excerpt.txt`。
+修复：外门 portal 改为 `exterior.west → 室内`，门板向室内开启（建筑常规）。子集复跑 `courtyard_yard,yard_rear,study_yard,storage_yard`：182 checks / 0 failed。

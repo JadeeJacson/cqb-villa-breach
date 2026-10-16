@@ -62,8 +62,10 @@ PORTALS = [
     ("m1.hall_courtyard", "door", "west.hall", "exterior.courtyard", "x", -2.2, -4.5, F1, DOOR_W),
     ("m1.hall_study", "door", "west.hall", "west.study", "x", -2.2, -8.5, F1, DOOR_W),
     ("m1.hall_storage", "door", "west.hall", "west.storage", "z", -11, -1.1, F1, DOOR_W),
-    ("m1.study_yard", "door", "west.study", "exterior.west", "x", -8, -8.5, F1, DOOR_W),
-    ("m1.storage_yard", "door", "west.storage", "exterior.west", "x", -8, -12.5, F1, DOOR_W),
+    # Exterior doors swing INTO the building: a leaf opened into the 3 m west yard
+    # stands across the yard path (QA run 2: courtyard_yard / yard_rear blocked).
+    ("m1.study_yard", "door", "exterior.west", "west.study", "x", -8, -8.5, F1, DOOR_W),
+    ("m1.storage_yard", "door", "exterior.west", "west.storage", "x", -8, -12.5, F1, DOOR_W),
     ("m1.courtyard_yard", "opening", "exterior.courtyard", "exterior.west", "x", -8, -4.5, F1, 2.6),
     ("m1.yard_rear_west", "opening", "exterior.west", "exterior.rear_west", "x", -8, -15, F1, 1.8),
     ("m1.rear_west_rear", "opening", "exterior.rear_west", "exterior.rear", "x", 0, -15, F1, 1.8),

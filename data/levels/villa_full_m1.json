@@ -302,15 +302,15 @@
   {
    "id": "m1.study_yard",
    "kind": "door",
-   "from": "west.study",
-   "to": "exterior.west",
+   "from": "exterior.west",
+   "to": "west.study",
    "start": [
-    -7.3,
+    -8.7,
     0.0,
     -8.5
    ],
    "end": [
-    -8.7,
+    -7.3,
     0.0,
     -8.5
    ],
@@ -321,15 +321,15 @@
   {
    "id": "m1.storage_yard",
    "kind": "door",
-   "from": "west.storage",
-   "to": "exterior.west",
+   "from": "exterior.west",
+   "to": "west.storage",
    "start": [
-    -7.3,
+    -8.7,
     0.0,
     -12.5
    ],
    "end": [
-    -8.7,
+    -7.3,
     0.0,
     -12.5
    ],

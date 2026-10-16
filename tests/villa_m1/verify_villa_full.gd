@@ -52,6 +52,29 @@ static func _length(path: PackedVector3Array) -> float:
         total += path[i].distance_to(path[i - 1])
     return total
 
+## Runtime nav must only cross room boundaries where the plan declares a portal.
+func _undeclared_crossings(def: RefCounted, path: PackedVector3Array) -> Array:
+    var rooms: Array[String] = []
+    for i in range(1, path.size()):
+        var a := path[i - 1]
+        var b := path[i]
+        var steps := maxi(1, int(a.distance_to(b) / .2))
+        for k in steps + 1:
+            var located: Dictionary = def.locate(a.lerp(b, float(k) / steps))
+            var room: String = located.get("room_id", "")
+            if located.status == "room" and (rooms.is_empty() or rooms[rooms.size() - 1] != room):
+                rooms.append(room)
+    var bad: Array = []
+    for i in range(1, rooms.size()):
+        var ok := false
+        for ident in def.portals:
+            var p: Dictionary = def.portals[ident]
+            if (p.from == rooms[i - 1] and p.to == rooms[i]) or (p.to == rooms[i - 1] and p.from == rooms[i]):
+                ok = true
+        if not ok:
+            bad.append(rooms[i - 1] + "->" + rooms[i])
+    return bad
+
 func _run() -> void:
     var spec: Dictionary = Builder._json(FullBuilder.SPEC)
     var merged: Dictionary = FullBuilder.definition(spec)
@@ -140,8 +163,12 @@ func _run() -> void:
     var map: RID = get_world_3d().navigation_map
     var only: String = OS.get_environment("M1_ROUTE_FILTER")
     for route in def.data.routes:
-        if not only.is_empty() and not String(route.id).contains(only):
-            continue
+        if not only.is_empty():
+            var keep := false
+            for token in only.split(","):
+                keep = keep or String(route.id).contains(token)
+            if not keep:
+                continue
         for reverse in [false, true]:
             var origin: Vector3 = Definition.vec3(def.anchors[route.to if reverse else route.from].position)
             var goal: Vector3 = Definition.vec3(def.anchors[route.from if reverse else route.to].position)
@@ -149,6 +176,12 @@ func _run() -> void:
             var path: PackedVector3Array = NavigationServer3D.map_get_path(map, origin, goal, true)
             var ident: String = route.id + (".reverse" if reverse else ".forward")
             _ok(path.size() >= 2 and path[path.size() - 1].distance_to(goal) < .3, "real nav path endpoint: " + ident)
+            var leaks: Array = _undeclared_crossings(def, path)
+            if not leaks.is_empty():
+                print("[M1-LEAK] ", ident, " ", leaks)
+            _ok(leaks.is_empty(), "nav path crosses rooms only through declared portals: " + ident)
+            if OS.get_environment("M1_PATH_ONLY") == "1":
+                continue
             walk_frame_limit = maxi(900, int(_length(path) / .055 * 1.4))
             buddy_frame_limit = walk_frame_limit
             var report: Dictionary = await _walk(path, origin, goal)
