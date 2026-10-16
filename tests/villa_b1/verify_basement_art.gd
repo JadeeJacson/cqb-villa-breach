@@ -1,0 +1,51 @@
+extends Node3D
+const Encounter=preload("res://scripts/world/villa_basement_encounter.gd")
+var checks:=0
+var failed:=0
+func check(value: bool, label: String) -> void:
+    checks+=1
+    if not value:failed+=1
+    print("  OK   " if value else "[FAIL] ",label)
+func _ready() -> void:_run.call_deferred()
+func _run() -> void:
+    var session:=Encounter.new()
+    add_child(session)
+    var result: Dictionary=await session.build()
+    check(result.ok,"actual CQB scene includes stage1 dressing")
+    if not result.ok:get_tree().quit(1);return
+    var sample: Dictionary=session.sample
+    var props: Array=[]
+    for row in sample.b1_spec.geometry:
+        if String(row.id).begins_with("B1Blockout_"):props.append(row)
+    props.append_array(session.spec.props)
+    for row in props:
+        var root: Node3D=sample.b1_visual.get_node("Art_"+row.id)
+        var body: StaticBody3D=sample.nav_region.get_node(row.id+"_Collision")
+        var collider: CollisionShape3D=body.get_child(0)
+        var size:=Vector3(row.size[0],row.size[1],row.size[2])
+        check(collider.shape.size.is_equal_approx(size),"original physical furniture size retained: "+row.id)
+        var within:=true
+        for child in root.get_children():
+            if not child is MeshInstance3D:continue
+            var box: AABB=child.mesh.get_aabb()
+            for i in 8:
+                var point: Vector3=child.transform*box.get_endpoint(i)
+                if absf(point.x)>size.x*.5+.001 or absf(point.y)>size.y*.5+.001 or absf(point.z)>size.z*.5+.001:
+                    within=false
+                    print("[ART-ENVELOPE] ",row.id," ",child.name," at=",point," size=",size)
+        check(within,"all visible parts fit existing collision envelope: "+row.id)
+        check(not sample.b1_visual.get_node("b1__"+row.id).visible,"coarse box hidden, not stacked over authored furniture: "+row.id)
+    var lights:=0
+    for light in sample.lights:
+        if String(light.name).begins_with("B1Light_"):
+            lights+=1
+            check(light.shadow_enabled and light.get_meta("base_shadow"),"authored room light retains wall occlusion: "+light.name)
+    check(lights==7,"reuse exactly seven B1 practical sources, no extra unbudgeted lights")
+    check(props.size()==11,"all eleven furniture envelopes receive visible construction")
+    check(sample.b1_dressing.collision_envelopes_unchanged,"stage metadata declares conservative collision contract")
+    check(FileAccess.get_sha256("res://data/levels/villa_basement_m1.json")==session.spec.base_sha256,"B1 base hash remains pinned, no dependency bypass")
+    print("[B1-ART] checks=%d failed=%d" % [checks,failed])
+    session.free()
+    AudioManager.stop_all()
+    await get_tree().process_frame
+    get_tree().quit(failed)

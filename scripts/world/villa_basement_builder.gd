@@ -38,6 +38,7 @@ static func create(parent: Node3D) -> Dictionary:
     sample["b1_spec"] = spec
     var service: Script = load("res://scripts/world/villa_service_builder.gd")
     sample["lighting_policy"] = service.apply_quality(sample.environment, sample.lights, false)
+    load("res://scripts/world/villa_basement_dressing.gd").apply(sample)
     return sample
 
 static func bake(root: Node3D, budget_ms: int = 30000) -> Dictionary:
