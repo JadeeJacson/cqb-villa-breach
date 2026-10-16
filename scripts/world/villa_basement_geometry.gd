@@ -41,6 +41,8 @@ static func validate_geometry(spec: Dictionary) -> String:
         for edge in row.size:
             if edge <= 0:
                 return "nonpositive_b1_box: " + row.id
+        if row.has("pen_mat") and row.pen_mat not in ["wood","wood_door","glass","drywall"]:
+            return "unsupported_b1_penetration_material: " + row.id
         seen[row.id] = true
     for flight in spec.get("stairs", []):
         if not Definition._vec(flight.get("start"), 3) or not Definition._vec(flight.get("end"), 3) \
@@ -80,7 +82,9 @@ static func box(parent: Node3D, visuals: Node3D, row: Dictionary, palette: Dicti
     body.collision_mask = 0
     body.set_meta("source_id", row.id)
     body.set_meta("surf", row.get("surf", "concrete"))
-    if row.get("surf") == "wood":
+    if row.has("pen_mat"):
+        body.set_meta("pen_mat",row.pen_mat)
+    elif row.get("surf") == "wood":
         body.set_meta("pen_mat", "wood")
     var shape := BoxShape3D.new()
     shape.size = Definition.vec3(row.size)
@@ -174,6 +178,24 @@ static func apply(sample: Dictionary, spec: Dictionary, door_factory: Callable) 
         if not door is Node3D:
             return {"ok": false, "error": "b1_door_creation_failed: " + row.portal}
         sample.doors[row.portal] = door
+        # Dynamic leaves are on layer 4 and intentionally absent from the base
+        # static bake. Furniture can then route a capsule THROUGH a fully open
+        # leaf. Add a navigation-only canonical-open source on layer 128: actors,
+        # gun/vision rays and physical occupancy probes do not collide with it.
+        # This is the default portal.start push pose, not all dynamic door states.
+        var source := StaticBody3D.new()
+        source.name="B1NavOpenLeaf_"+String(row.portal).replace(".","_")
+        source.collision_layer=128
+        source.collision_mask=0
+        var basis := Basis(Vector3.UP,deg_to_rad(row.yaw_degrees+100.0*row.open_sign))
+        source.transform=Transform3D(basis,Definition.vec3(row.hinge)+basis*Vector3(row.width*.5,row.panel_gap+row.panel_height*.5,0))
+        var collision := CollisionShape3D.new()
+        var panel := BoxShape3D.new()
+        panel.size=Vector3(row.width,row.panel_height,.06)
+        collision.shape=panel
+        source.add_child(collision)
+        sample.nav_region.add_child(source)
+    sample.nav_region.navigation_mesh.geometry_collision_mask |= 128
     for row in spec.lighting:
         var light := OmniLight3D.new()
         light.name = row.id

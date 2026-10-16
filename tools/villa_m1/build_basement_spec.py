@@ -111,8 +111,8 @@ def generate(base_bytes):
     for ident,bd,mat,surf in [
         ('wine_rack_a',[-2.65,-2.1,Y,Y+1.6,-4.8,-2.7],'VL_Walnut','wood'),
         ('wine_rack_b',[-.8,-.25,Y,Y+1.6,-4.8,-2.7],'VL_Walnut','wood'),
-        ('store_shelf',[-6.3,-5.3,Y,Y+1.8,-10.7,-10.3],'VL_Walnut','wood'),
-        ('utility_machine',[-8.45,-7.4,Y,Y+.95,-11.9,-11.3],'VL_Stone','metal'),
+        ('store_shelf',[-6.8,-5.8,Y,Y+1.8,-9.55,-9.15],'VL_Walnut','wood'),
+        ('utility_machine',[-7.25,-6.2,Y,Y+.95,-13.85,-13.25],'VL_Stone','metal'),
         ('lounge_table',[-6.8,-5.4,Y,Y+.75,-3.6,-2.8],'VL_Walnut','wood'),
         ('target_cabinet',[-.7,-.25,Y,Y+1.8,-13.6,-11.8],'VL_Walnut','wood')]:
         geo.append(box('B1Blockout_'+ident,'fixture',bd,mat,surf))
@@ -120,7 +120,7 @@ def generate(base_bytes):
     for name,room,pos,role in [
       ('inside_top','west.study',[-2.8,0,-7],'observation'),('outside_top','exterior.west',[-9.95,0,-5.7],'entry'),
       ('arrival','b1.arrival',[-8.4,Y,-7],'observation'),('wine','b1.wine',[-1.5,Y,-5.5],'observation'),
-      ('lounge','b1.lounge',[-7.8,Y,-3.4],'observation'),('store','b1.store',[-6.1,Y,-9.8],'patrol'),
+      ('lounge','b1.lounge',[-7.8,Y,-3.4],'observation'),('store','b1.store',[-6.1,Y,-10.1],'patrol'),
       ('utility','b1.utility',[-6.0,Y,-12.5],'observation'),('hall','b1.hall',[-2,Y,-10.0],'observation'),
       ('target','b1.target',[-2,Y,-12.6],'objective'),('outside_bottom','b1.lightwell',[-9.95,Y,-13.3],'entry')]:
         anchors.append(dict(id='b1.a.'+name,room=room,position=pos,role=role,facing=[0,0,-1],purpose='结构验证端点；非已验收战术站位'))

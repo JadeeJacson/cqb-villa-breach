@@ -232,7 +232,12 @@ func _run() -> void:
                 for index in range(1,path.size()):
                     length += path[index-1].distance_to(path[index])
                 ok(length<12,"descent uses its own staircase, not the alternate entrance " + ident)
-            var walk: Dictionary = await walk_path(path,origin,goal)
+            var supported: Dictionary = _physical_waypoints(path)
+            ok(supported.ok,"nearby physical waypoint support " + ident)
+            if not supported.ok:
+                print("[B1-UNSUPPORTED-PATH] ",ident," ",supported)
+                continue
+            var walk: Dictionary = await walk_path(supported.path,origin,goal)
             print("[B1-CAPSULE] ",ident," ",walk)
             ok(walk.passed,"capsule reaches " + ident)
             ok(walk.max_step<.18,"no movement teleport " + ident)
@@ -271,3 +276,17 @@ func walk_path(path: PackedVector3Array, origin: Vector3, goal: Vector3) -> Dict
     var gap := actor.position-goal
     return {"passed":next==path.size() and Vector2(gap.x,gap.z).length()<.25 and absf(gap.y)<.2,
         "frames":frames,"max_step":max_step,"position":actor.position,"gap":gap.length()}
+
+func _physical_waypoints(path: PackedVector3Array) -> Dictionary:
+    var result := PackedVector3Array()
+    var max_offset := 0.0
+    var space := get_world_3d().direct_space_state
+    for point in path:
+        var query := PhysicsRayQueryParameters3D.create(point+Vector3.UP*.20,point-Vector3.UP*.40,1)
+        var support := space.intersect_ray(query)
+        if support.is_empty() or support.normal.y < .7:
+            return {"ok":false,"point":point,"reason":"no_walkable_physical_support"}
+        var height: float = support.position.y
+        max_offset=maxf(max_offset,absf(height-point.y))
+        result.append(Vector3(point.x,height,point.z))
+    return {"ok":true,"path":result,"max_y_offset":max_offset}

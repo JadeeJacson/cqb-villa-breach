@@ -1,0 +1,176 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   actual CQB session builds with all furniture and real actors
+  OK   wrong-floor defender rejected
+  OK   duplicate defender rejected
+  OK   geometry/spec drift rejected
+  OK   defender fits actual furniture b1_guard_wine
+  OK   authored hold/door watch is active b1_guard_wine
+  OK   defender fits actual furniture b1_guard_utility
+  OK   authored hold/door watch is active b1_guard_utility
+  OK   defender fits actual furniture b1_guard_target
+  OK   authored hold/door watch is active b1_guard_target
+  OK   structural anchor remains clear with furniture b1.a.inside_top
+  OK   structural anchor remains clear with furniture b1.a.outside_top
+  OK   structural anchor remains clear with furniture b1.a.arrival
+  OK   structural anchor remains clear with furniture b1.a.wine
+  OK   structural anchor remains clear with furniture b1.a.lounge
+  OK   structural anchor remains clear with furniture b1.a.store
+  OK   structural anchor remains clear with furniture b1.a.utility
+  OK   structural anchor remains clear with furniture b1.a.hall
+  OK   structural anchor remains clear with furniture b1.a.target
+  OK   structural anchor remains clear with furniture b1.a.outside_bottom
+  OK   ledger approach is not occupied by chair/table/cabinet
+[FAIL] ledger ray reaches real evidence before furniture
+  OK   ledger lies within interaction reach
+  OK   closed door occludes defender b1.guard.wine
+  OK   entry is not exposed directly to b1.guard.wine from inside
+  OK   entry is not exposed directly to b1.guard.wine from outside
+  OK   closed door occludes defender b1.guard.utility
+  OK   entry is not exposed directly to b1.guard.utility from inside
+  OK   entry is not exposed directly to b1.guard.utility from outside
+  OK   closed door occludes defender b1.guard.target
+  OK   entry is not exposed directly to b1.guard.target from inside
+  OK   entry is not exposed directly to b1.guard.target from outside
+  OK   opened door exposes authored defender without furniture blocking b1.guard.wine
+  OK   opened door exposes authored defender without furniture blocking b1.guard.utility
+  OK   opened door exposes authored defender without furniture blocking b1.guard.target
+  OK   furnished navigation reaches all stops b1.route.internal_descent.forward
+  OK   furnished navigation has physical support b1.route.internal_descent.forward
+  OK   real Player traverses furniture layout b1.route.internal_descent.forward
+[B1-FURNITURE-WALK] b1.route.internal_descent.forward { "passed": true, "frames": 98, "max_horizontal_step": 0.06074237823486, "position": (-8.292475, -3.199698, -7.0), "endpoint_gap": 0.10752529650927, "points_completed": 8, "points": 8 }
+  OK   furnished navigation reaches all stops b1.route.internal_descent.reverse
+  OK   furnished navigation has physical support b1.route.internal_descent.reverse
+  OK   real Player traverses furniture layout b1.route.internal_descent.reverse
+[B1-FURNITURE-WALK] b1.route.internal_descent.reverse { "passed": true, "frames": 134, "max_horizontal_step": 0.05999994277954, "position": (-2.924202, 0.000616, -7.0), "endpoint_gap": 0.12420401722193, "points_completed": 8, "points": 8 }
+  OK   furnished navigation reaches all stops b1.route.external_descent.forward
+  OK   furnished navigation has physical support b1.route.external_descent.forward
+  OK   real Player traverses furniture layout b1.route.external_descent.forward
+[B1-FURNITURE-WALK] b1.route.external_descent.forward { "passed": true, "frames": 129, "max_horizontal_step": 0.06088447570801, "position": (-9.95, -3.199832, -13.17126), "endpoint_gap": 0.12873755395412, "points_completed": 9, "points": 9 }
+  OK   furnished navigation reaches all stops b1.route.external_descent.reverse
+  OK   furnished navigation has physical support b1.route.external_descent.reverse
+  OK   real Player traverses furniture layout b1.route.external_descent.reverse
+[B1-FURNITURE-WALK] b1.route.external_descent.reverse { "passed": true, "frames": 160, "max_horizontal_step": 0.05999994277954, "position": (-9.95, 0.000137, -5.823166), "endpoint_gap": 0.12316615879536, "points_completed": 9, "points": 9 }
+  OK   furnished navigation reaches all stops b1.route.arrival_wine.forward
+  OK   furnished navigation has physical support b1.route.arrival_wine.forward
+  OK   real Player traverses furniture layout b1.route.arrival_wine.forward
+[B1-FURNITURE-WALK] b1.route.arrival_wine.forward { "passed": true, "frames": 129, "max_horizontal_step": 0.05999983847141, "position": (-1.63623, -3.199395, -5.50777), "endpoint_gap": 0.1364531815052, "points_completed": 14, "points": 14 }
+  OK   furnished navigation reaches all stops b1.route.arrival_wine.reverse
+  OK   furnished navigation has physical support b1.route.arrival_wine.reverse
+  OK   real Player traverses furniture layout b1.route.arrival_wine.reverse
+[B1-FURNITURE-WALK] b1.route.arrival_wine.reverse { "passed": true, "frames": 130, "max_horizontal_step": 0.05999986827374, "position": (-8.362417, -3.199687, -6.91059), "endpoint_gap": 0.09698789566755, "points_completed": 13, "points": 13 }
+  OK   furnished navigation reaches all stops b1.route.arrival_store.forward
+  OK   furnished navigation has physical support b1.route.arrival_store.forward
+  OK   real Player traverses furniture layout b1.route.arrival_store.forward
+[B1-FURNITURE-WALK] b1.route.arrival_store.forward { "passed": true, "frames": 71, "max_horizontal_step": 0.05996995046735, "position": (-6.24297, -3.199687, -9.791101), "endpoint_gap": 0.14324763417244, "points_completed": 9, "points": 9 }
+  OK   furnished navigation reaches all stops b1.route.arrival_store.reverse
+  OK   furnished navigation has physical support b1.route.arrival_store.reverse
+  OK   real Player traverses furniture layout b1.route.arrival_store.reverse
+[B1-FURNITURE-WALK] b1.route.arrival_store.reverse { "passed": true, "frames": 72, "max_horizontal_step": 0.05997282639146, "position": (-8.405417, -3.199687, -7.103334), "endpoint_gap": 0.10347635298967, "points_completed": 10, "points": 10 }
+  OK   furnished navigation reaches all stops b1.route.store_hall.forward
+  OK   furnished navigation has physical support b1.route.store_hall.forward
+  OK   real Player traverses furniture layout b1.route.store_hall.forward
+[B1-FURNITURE-WALK] b1.route.store_hall.forward { "passed": true, "frames": 71, "max_horizontal_step": 0.05999989807606, "position": (-2.144702, -3.200078, -9.992941), "endpoint_gap": 0.144874304533, "points_completed": 8, "points": 8 }
+  OK   furnished navigation reaches all stops b1.route.store_hall.reverse
+  OK   furnished navigation has physical support b1.route.store_hall.reverse
+  OK   real Player traverses furniture layout b1.route.store_hall.reverse
+[B1-FURNITURE-WALK] b1.route.store_hall.reverse { "passed": true, "frames": 71, "max_horizontal_step": 0.05999970808625, "position": (-5.955297, -3.199687, -9.807059), "endpoint_gap": 0.14487533271313, "points_completed": 8, "points": 8 }
+  OK   furnished navigation reaches all stops b1.route.hall_wine.forward
+  OK   furnished navigation has physical support b1.route.hall_wine.forward
+  OK   real Player traverses furniture layout b1.route.hall_wine.forward
+[B1-FURNITURE-WALK] b1.route.hall_wine.forward { "passed": true, "frames": 86, "max_horizontal_step": 0.05996969714761, "position": (-1.48963, -3.199133, -5.658443), "endpoint_gap": 0.15878482162952, "points_completed": 7, "points": 7 }
+  OK   furnished navigation reaches all stops b1.route.hall_wine.reverse
+  OK   furnished navigation has physical support b1.route.hall_wine.reverse
+  OK   real Player traverses furniture layout b1.route.hall_wine.reverse
+[B1-FURNITURE-WALK] b1.route.hall_wine.reverse { "passed": true, "frames": 86, "max_horizontal_step": 0.05993220955133, "position": (-1.860708, -3.199064, -9.92533), "endpoint_gap": 0.15804669260979, "points_completed": 7, "points": 7 }
+  OK   furnished navigation reaches all stops b1.route.wine_lounge.forward
+  OK   furnished navigation has physical support b1.route.wine_lounge.forward
+  OK   real Player traverses furniture layout b1.route.wine_lounge.forward
+[B1-FURNITURE-WALK] b1.route.wine_lounge.forward { "passed": true, "frames": 121, "max_horizontal_step": 0.05999640747905, "position": (-7.701015, -3.199687, -3.50247), "endpoint_gap": 0.14247226715088, "points_completed": 15, "points": 15 }
+  OK   furnished navigation reaches all stops b1.route.wine_lounge.reverse
+  OK   furnished navigation has physical support b1.route.wine_lounge.reverse
+  OK   real Player traverses furniture layout b1.route.wine_lounge.reverse
+[B1-FURNITURE-WALK] b1.route.wine_lounge.reverse { "passed": true, "frames": 121, "max_horizontal_step": 0.05996645614505, "position": (-1.627608, -3.200078, -5.497157), "endpoint_gap": 0.12763927876949, "points_completed": 14, "points": 14 }
+  OK   furnished navigation reaches all stops b1.route.outside_utility.forward
+  OK   furnished navigation has physical support b1.route.outside_utility.forward
+  OK   real Player traverses furniture layout b1.route.outside_utility.forward
+[B1-FURNITURE-WALK] b1.route.outside_utility.forward { "passed": true, "frames": 70, "max_horizontal_step": 0.05999997630715, "position": (-6.127606, -3.200078, -12.52584), "endpoint_gap": 0.13019692897797, "points_completed": 7, "points": 7 }
+  OK   furnished navigation reaches all stops b1.route.outside_utility.reverse
+  OK   furnished navigation has physical support b1.route.outside_utility.reverse
+  OK   real Player traverses furniture layout b1.route.outside_utility.reverse
+[B1-FURNITURE-WALK] b1.route.outside_utility.reverse { "passed": true, "frames": 70, "max_horizontal_step": 0.05999951064587, "position": (-9.822392, -3.199687, -13.27416), "endpoint_gap": 0.13019932806492, "points_completed": 7, "points": 7 }
+  OK   furnished navigation reaches all stops b1.route.utility_store.forward
+  OK   furnished navigation has physical support b1.route.utility_store.forward
+  OK   real Player traverses furniture layout b1.route.utility_store.forward
+[B1-FURNITURE-WALK] b1.route.utility_store.forward { "passed": true, "frames": 61, "max_horizontal_step": 0.05969719216228, "position": (-6.220142, -3.199687, -9.727381), "endpoint_gap": 0.14038479328156, "points_completed": 9, "points": 9 }
+  OK   furnished navigation reaches all stops b1.route.utility_store.reverse
+  OK   furnished navigation has physical support b1.route.utility_store.reverse
+  OK   real Player traverses furniture layout b1.route.utility_store.reverse
+[B1-FURNITURE-WALK] b1.route.utility_store.reverse { "passed": true, "frames": 61, "max_horizontal_step": 0.05992858111858, "position": (-6.043111, -3.200078, -12.40638), "endpoint_gap": 0.10307051986456, "points_completed": 9, "points": 9 }
+  OK   furnished navigation reaches all stops b1.route.hall_target.forward
+  OK   furnished navigation has physical support b1.route.hall_target.forward
+  OK   real Player traverses furniture layout b1.route.hall_target.forward
+[B1-FURNITURE-WALK] b1.route.hall_target.forward { "passed": true, "frames": 46, "max_horizontal_step": 0.05998611450195, "position": (-2.0, -3.199687, -12.46007), "endpoint_gap": 0.13992916047573, "points_completed": 9, "points": 9 }
+  OK   furnished navigation reaches all stops b1.route.hall_target.reverse
+  OK   furnished navigation has physical support b1.route.hall_target.reverse
+  OK   real Player traverses furniture layout b1.route.hall_target.reverse
+[B1-FURNITURE-WALK] b1.route.hall_target.reverse { "passed": true, "frames": 46, "max_horizontal_step": 0.05998611450195, "position": (-2.0, -3.199687, -10.13993), "endpoint_gap": 0.13992916047573, "points_completed": 9, "points": 9 }
+  OK   furnished navigation reaches all stops b1.route.inside_to_target.forward
+  OK   furnished navigation has physical support b1.route.inside_to_target.forward
+  OK   real Player traverses furniture layout b1.route.inside_to_target.forward
+[B1-FURNITURE-WALK] b1.route.inside_to_target.forward { "passed": true, "frames": 270, "max_horizontal_step": 0.0610613822937, "position": (-2.035717, -3.19959, -12.44514), "endpoint_gap": 0.15892185270786, "points_completed": 28, "points": 28 }
+  OK   furnished navigation reaches all stops b1.route.inside_to_target.reverse
+  OK   furnished navigation has physical support b1.route.inside_to_target.reverse
+  OK   real Player traverses furniture layout b1.route.inside_to_target.reverse
+[B1-FURNITURE-WALK] b1.route.inside_to_target.reverse { "passed": true, "frames": 310, "max_horizontal_step": 0.05999994277954, "position": (-2.901871, 0.000334, -7.000012), "endpoint_gap": 0.10187155753374, "points_completed": 28, "points": 28 }
+  OK   furnished navigation reaches all stops b1.route.outside_to_target.forward
+  OK   furnished navigation has physical support b1.route.outside_to_target.forward
+  OK   real Player traverses furniture layout b1.route.outside_to_target.forward
+[B1-FURNITURE-WALK] b1.route.outside_to_target.forward { "passed": true, "frames": 343, "max_horizontal_step": 0.06144618988037, "position": (-2.024737, -3.19906, -12.50253), "endpoint_gap": 0.10056848824024, "points_completed": 33, "points": 33 }
+  OK   furnished navigation reaches all stops b1.route.outside_to_target.reverse
+  OK   furnished navigation has physical support b1.route.outside_to_target.reverse
+  OK   real Player traverses furniture layout b1.route.outside_to_target.reverse
+[B1-FURNITURE-WALK] b1.route.outside_to_target.reverse { "passed": true, "frames": 370, "max_horizontal_step": 0.05999994277954, "position": (-9.95001, 0.000244, -5.808487), "endpoint_gap": 0.10848788172007, "points_completed": 33, "points": 33 }
+  OK   furnished navigation reaches all stops b1.route.entry_to_entry.forward
+  OK   furnished navigation has physical support b1.route.entry_to_entry.forward
+  OK   real Player traverses furniture layout b1.route.entry_to_entry.forward
+[B1-FURNITURE-WALK] b1.route.entry_to_entry.forward { "passed": true, "frames": 434, "max_horizontal_step": 0.06069850921631, "position": (-9.950013, 0.000116, -5.857104), "endpoint_gap": 0.15710406005383, "points_completed": 40, "points": 40 }
+  OK   furnished navigation reaches all stops b1.route.entry_to_entry.reverse
+  OK   furnished navigation has physical support b1.route.entry_to_entry.reverse
+  OK   real Player traverses furniture layout b1.route.entry_to_entry.reverse
+[B1-FURNITURE-WALK] b1.route.entry_to_entry.reverse { "passed": true, "frames": 442, "max_horizontal_step": 0.06085300445557, "position": (-2.902251, 0.000346, -7.000013), "endpoint_gap": 0.10225187987089, "points_completed": 40, "points": 40 }
+  OK   furnished navigation reaches all stops slice.inside_ledger.forward
+  OK   furnished navigation has physical support slice.inside_ledger.forward
+  OK   real Player traverses furniture layout slice.inside_ledger.forward
+[B1-FURNITURE-WALK] slice.inside_ledger.forward { "passed": true, "frames": 261, "max_horizontal_step": 0.06072425842285, "position": (-2.519133, -3.199883, -11.7919), "endpoint_gap": 0.13500081002712, "points_completed": 27, "points": 27 }
+  OK   furnished navigation reaches all stops slice.inside_ledger.reverse
+  OK   furnished navigation has physical support slice.inside_ledger.reverse
+  OK   real Player traverses furniture layout slice.inside_ledger.reverse
+[B1-FURNITURE-WALK] slice.inside_ledger.reverse { "passed": true, "frames": 301, "max_horizontal_step": 0.05999994277954, "position": (-2.903967, 0.000352, -7.000013), "endpoint_gap": 0.10396778583527, "points_completed": 27, "points": 27 }
+  OK   furnished navigation reaches all stops slice.outside_ledger.forward
+  OK   furnished navigation has physical support slice.outside_ledger.forward
+  OK   real Player traverses furniture layout slice.outside_ledger.forward
+[B1-FURNITURE-WALK] slice.outside_ledger.forward { "passed": true, "frames": 333, "max_horizontal_step": 0.06082153320312, "position": (-2.517929, -3.199058, -11.79105), "endpoint_gap": 0.13640183210373, "points_completed": 32, "points": 32 }
+  OK   furnished navigation reaches all stops slice.outside_ledger.reverse
+  OK   furnished navigation has physical support slice.outside_ledger.reverse
+  OK   real Player traverses furniture layout slice.outside_ledger.reverse
+[B1-FURNITURE-WALK] slice.outside_ledger.reverse { "passed": true, "frames": 361, "max_horizontal_step": 0.05999994277954, "position": (-9.95001, 0.000231, -5.813437), "endpoint_gap": 0.11343740671873, "points_completed": 32, "points": 32 }
+  OK   13 B1 routes + 2 entry/ledger routes, both ways
+  OK   exit alone cannot win
+  OK   surrender without cuffs is not handled
+  OK   production arrest events count three suspects once
+  OK   all suspects without ledger cannot win
+  OK   actual Evidence.take signal reaches GameManager
+  OK   ledger and suspects still require exfil
+  OK   same XZ on B1 does not count as upper exit
+  OK   all objectives plus actual upper exit complete
+  OK   local victory stops session without campaign finish
+  OK   slice emits no campaign result or rank-write path
+  OK   mission/op restored on slice exit
+  OK   outside entry actually builds
+  OK   outside entry spawns at exterior stair landing
+  OK   production player death event fails local slice
+  OK   failure also avoids campaign result/save path
+[B1-CQB-SLICE] furniture_walks=30 checks=141 failed=1
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
