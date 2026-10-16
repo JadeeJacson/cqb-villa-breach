@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   actual slice ready within budget
+[FAIL] R reload never destroys/rebuilds the mission
+[FAIL] original weapon survives R
+[FAIL] 2 switches weapon without restarting outside
+[FAIL] 1 switches weapon without restarting inside
+  OK   restart completes within budget: 4194333
+[FAIL] dedicated function key restarts entire requested entry
+  OK   new mission has fresh objective counters
+[FAIL] new mission starts on upper landing, not mid-run teleport
+  OK   restart completes within budget: 4194332
+[FAIL] dedicated function key restarts entire requested entry
+  OK   new mission has fresh objective counters
+  OK   new mission starts on upper landing, not mid-run teleport
+  OK   restart completes within budget: 4194335
+[FAIL] dedicated function key restarts entire requested entry
+  OK   new mission has fresh objective counters
+  OK   new mission starts on upper landing, not mid-run teleport
+  OK   Esc releases cursor
+[FAIL] Esc recaptures cursor
+[B1-SLICE-INPUT] checks=19 failed=9
