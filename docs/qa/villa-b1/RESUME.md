@@ -7,7 +7,7 @@ Updated 2026-10-16 12:17 Asia/Shanghai. Single developer, no parallel agents.
 - B1 implementation commit: `e90229c8d201d64acb9ccb5485adc95d8805826d`.
 - 175/0 independent structural checks twice; Python 8/0. These are NOT production integration results.
 - Next gate: `tests/villa_b1/verify_basement_production.tscn` using real Player, MovingBuddy, Door and imported villa assets; 46 routes both ways.
-- No production test result yet. Do not treat downloading resources or parsing wrappers as a pass.
+- Production suite now passed twice: 748/0 each, 92 Player + 184 Buddy walks. Preview smoke 10/0, dynamic Door API + Player 32 cases / 194/0. See README and run5/run6 logs. Next: simultaneous actor/companion passage, dynamic AI doors, then combat slice.
 - Notion: https://app.notion.com/p/f1babd9add504831a9d6a63239d4df61
 
 ## Current recovery procedure
@@ -21,3 +21,5 @@ Official Linux engine used: Godot 4.7.2 stable `ed1daf0bf`. Run import before pr
 
 ## Scope constraints
 Keep base M1/main menu untouched. B1 overlay opens generated west study and west yard floors only, preserving imported living/service art. No fine art or combat completion claims. After a completed production gate, checkpoint code + logs + updated plan + Notion. User warns sandbox may reset at 80 minutes; checkpoint early and repeatedly. At this checkpoint sandbox uptime was about 41 minutes.
+
+Latest dependency staging is ready for actual dev preview and production tests. Import using the explicit dev scene to avoid requiring the untouched main-menu scene in this partial checkout. Tests use actual map/actor files and autoloads, not structural mock doors. The waypoint Y projection fix is harness-only; map and motors unchanged. Sandbox uptime around 52 minutes at this checkpoint. Short fast audio tests have recorded shutdown warnings; do not call all logs warning-free.

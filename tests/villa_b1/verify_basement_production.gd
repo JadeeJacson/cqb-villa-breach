@@ -1,6 +1,6 @@
 extends "res://tests/villa_m1/verify_villa_full.gd"
 ## NEXT GATE: actual whole-M1 assets + production Player/Buddy/Door.
-## This suite is shipped but NOT executed in the partial-resource sandbox.
+## Navigation waypoints are checked against physical supports before input-driven walking.
 const Basement = preload("res://scripts/world/villa_basement_builder.gd")
 
 func _finish() -> void:
@@ -80,10 +80,25 @@ func _run() -> void:
             _ok(valid,"navigation completes all via segments " + ident)
             if not valid:
                 continue
+            if origin.y < -3.0 and goal.y < -3.0:
+                var stays_below := true
+                for point in path:
+                    stays_below=stays_below and point.y < -2.65
+                _ok(stays_below,"underground route does not detour upstairs " + ident)
             _ok(_undeclared_crossings(def,path).is_empty(),"no undeclared room crossing " + ident)
             walk_frame_limit=maxi(900,int(_length(path)/.055*1.5))
             buddy_frame_limit=walk_frame_limit
-            var report: Dictionary = await _walk(path,origin,goal)
+            var supported: Dictionary = _physical_waypoints(path)
+            _ok(supported.ok,"navigation waypoints have nearby physical support " + ident)
+            if not supported.ok:
+                print("[B1-UNSUPPORTED-PATH] ",ident," ",supported)
+                continue
+            var report: Dictionary = await _walk(supported.path,origin,goal)
+            if not report.passed:
+                print("[B1-FAILED-PATH] ",ident," ",path)
+                for index in actor.get_slide_collision_count():
+                    var contact := actor.get_slide_collision(index)
+                    print("[B1-FAILED-CONTACT] ",contact.get_collider().name," ",contact.get_position()," normal=",contact.get_normal())
             executed.append(ident)
             print("[B1-PRODUCTION-PLAYER] ",ident," ",report)
             _ok(report.passed and report.max_horizontal_step<=.18,"Player walk/no teleport " + ident)
@@ -97,6 +112,7 @@ func _run() -> void:
                 print("[B1-PRODUCTION-BUDDY] ",case," ",result)
                 _ok(result.passed and result.motor_recoveries==0 and result.max_step<=.18,"Buddy continuous walk/no recovery " + case)
             buddy.global_position=Vector3(-30,2,-30)
+    _ok(expected_directions>0,"route filter selected at least one route")
     _ok(executed.size()==expected_directions,"all selected Player directions executed")
     _ok(ai_executed.size()==expected_directions*2,"both Buddy avoidance sides executed")
     buddy.free()
@@ -142,3 +158,22 @@ func _walk_buddy_stops(buddy: Buddy, stops: Array[Vector3]) -> Dictionary:
     buddy.set_physics_process(false)
     buddy.velocity=Vector3.ZERO
     return {"passed":passed,"frames":frames,"max_step":max_step,"motor_recoveries":buddy.unstuck_runs-recoveries_before,"position":buddy.global_position}
+
+## Recast mesh vertices are voxel-space, not exact physical feet heights. At the
+## lower stair landing a diagonal polygon yields a vertex .261 m above the flat
+## floor: a .26 m y-arrival test otherwise loops at a reached XZ waypoint forever.
+## Keep every XZ waypoint, require nearby walkable world collision, and project Y
+## only. Do not expand arrival tolerances, bypass endpoints or move the actor.
+func _physical_waypoints(path: PackedVector3Array) -> Dictionary:
+    var result := PackedVector3Array()
+    var max_offset := 0.0
+    var space := get_world_3d().direct_space_state
+    for point in path:
+        var query := PhysicsRayQueryParameters3D.create(point+Vector3.UP*.20,point-Vector3.UP*.40,1)
+        var support := space.intersect_ray(query)
+        if support.is_empty() or support.normal.y < .7:
+            return {"ok":false,"point":point,"reason":"no_walkable_physical_support"}
+        var height: float = support.position.y
+        max_offset=maxf(max_offset,absf(height-point.y))
+        result.append(Vector3(point.x,height,point.z))
+    return {"ok":true,"path":result,"max_y_offset":max_offset}

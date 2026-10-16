@@ -5,12 +5,14 @@
 
 ## 当前交付与边界
 
+最新阶段：生产整合初步通过，下一步为玩家／搭档同时通行与动态门组合。不会用导航／门 API 通过代替 CQB 交火验收。
+
 **已提交范围：新增 B1 同源规格、结构灰盒、双楼梯、门和大件占位、整图附加构建器与独立预览入口。**
-本批是结构检查点，不是正式任务、精细美术、交火或整图生产整合验收。
+结构之后已完成第一道生产整合回归；仍不是正式任务、精细美术或交火验收。
 
 已实测：独立结构夹具 175 checks / 0 failed，连续两次；13 条路线双向，共 26 次实际 CharacterBody3D 胶囊移动。Python 8 项规格检查通过。新构建适配器语法检查通过。
 
-**没有实测：完整资产导入后的 B1 预览、生产 Player/Buddy/Door 的整图组合、原 M1 33 条路线的影响面、动态门开合交互、敌人战术、人质／任务、实际画面／声音、Windows 4060 性能。** 旧 M1 的 704/0 不属于本批 B1 的成绩。
+**新增实测：生产整图连续两轮 748/0（每轮 Player 92 次、Buddy 184 次）；真实预览键盘 smoke 10/0；门 API 两侧推拉 32 cases、194/0。详见 QA 日志。没有实测：双人同时通行、鼠标/F门交互、敌人战术、人质／任务、实际画面／声音、Windows 4060 性能。** 旧 M1 的 704/0 不属于本批 B1 的成绩。
 
 ## 空间方案
 
@@ -49,12 +51,12 @@ godot --path . res://scenes/dev/villa_basement_m1.tscn
 
 F1 室内梯顶；F2 室外梯顶；F4 地下梯底；F5 任务房；F6 实用灯；F7 Low/Balanced；Esc 回主菜单。沿用真实 Player 的移动、门交互与手电。
 
-**以上整图预览接入已写好，但本轮因未能拉取私有仓库全部资源，尚未运行验证。不能把“有运行入口”当“入口已验收”。**
+**整图预览已实际执行 headless 构建与功能键 smoke 10/0；仍未审阅实际画面、鼠标/F交互和 Esc 主菜单回退。**
 
 ## 制作顺序与下一道门槛
 
 1. **本批**：拓扑、楼板开洞、双梯、门、大件灰盒和独立结构物理验证。
-2. **下一批优先**：完整资源导入；实际运行整图 B1 预览；生产 Player/Buddy/Door 与原 M1 路线的影响面验证。入口 `tests/villa_b1/verify_basement_production.tscn` 已提供，尚未执行。
+2. **下一批优先**：完整资源导入；实际运行整图 B1 预览；生产 Player/Buddy/Door 与原 M1 路线的影响面验证。入口 `tests/villa_b1/verify_basement_production.tscn` 已执行，连续两轮 748/0。
 3. **再后**：玩家与搭档同时通过、关门／半开／推拉、交汇让行、上下楼视线；通过后做敌人／任务切片。
 4. 观察内外两种进路、楼梯口压力、门后落脚、掩体材质与人质误伤风险。交火验证可能继续调整局部门位与大件，不冻结错误结构。
 5. 最后替换精细资产、审阅真实第一人称画面，处理灯光／漏光、声区和目标机性能。
@@ -66,7 +68,7 @@ python3 tools/villa_m1/build_basement_spec.py
 python3 -m unittest discover -s tests/villa_b1 -p 'test_*.py' -v
 # 独立结构夹具：不是 Player/Buddy 或整图实战验收
 godot --headless --fixed-fps 60 --path . res://tests/villa_b1/verify_basement_structure.tscn
-# 下一道生产整合门禁：本批未运行
+# 生产整合门禁：已实测，连续两轮 748/0
 # 默认覆盖原 M1 33 条 + B1 13 条，共 46 条双向路线
 # 对含 via 的路线，Player 连续走完整路径；Buddy 不得在中间点重设坐标
 godot --headless --path . res://tests/villa_b1/verify_basement_production.tscn
@@ -88,4 +90,4 @@ B1_PRODUCTION_ROUTE_FILTER=b1.route godot --headless --path . res://tests/villa_
 ## 回退与同步
 
 本批仅新增独立文件。无需进入 B1 场景即可继续原 M1 和旧四图；不要 force-push，也不要用本地部分资源工作区覆盖整仓。
-计划和实际状态同步到工作区 cqb 下的 B1 制作笔记；仓库与笔记均以本批“结构检查点／生产整合待验”为口径。
+计划和实际状态同步到工作区 cqb 下的 B1 制作笔记；仓库与笔记均以本批“生产整合初步通过／双人通行待验”为口径。

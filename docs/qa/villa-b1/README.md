@@ -1,5 +1,35 @@
 # B1 结构检查点 QA — 2026-10-16
 
+## 生产整合检查点（2026-10-16，新增于结构检查点之后）
+
+- 使用实际 M1 客厅／服务翼／batch1 导入资产、原生产 autoload、Player、Door 与继承生产 Buddy `_move_nav` 的测试驱动器。未替换生产运动代码；Buddy 行为决策被限定为向测试目标移动，不等于敌人／搭档战术验收。
+- `b1-production-run5.log`、`run6.log` 连续两轮 **748 checks / 0 failed**；每轮 46 条路线双向，Player 92 次，Buddy 左右避让侧共 184 次。含所有原 M1 33 条和 B1 13 条。地下内部路线明确拒绝上楼绕路；含 via 的路线连续行走，不在中途重设坐标。无 SCRIPT ERROR / ERROR，退出 0。
+- 真实预览场景输入 smoke：**10/0**，覆盖构建与导航 ready、正式 Player、F1/F2/F4/F5 传送、F6 灯、F7 质量档。通过引擎输入事件触发，不是直接调用 `_unhandled_input`。没有画面审阅、Esc 主菜单回退或鼠标/F门交互验收。
+- 动态门 API + 玩家 motor：**32 cases / 194 checks / 0 failed**，8 门 × 两侧 × 推/拉。每例关门阻挡、28°开缝、摆向、100°全开、真实 Player 走过，再关闭阻挡。不是玩家与 Buddy 同时过门，也不是手动按 F 操作验证。
+- Python 规格检查仍为 8/0。指定实际 dev 场景的编辑器导入退出 0，无 SCRIPT ERROR / ERROR。
+
+### 首轮失败与修正（不修改地图或放宽通过条件）
+
+首轮导入缺仓库字体，并且未获取主菜单场景；补齐真实字体、以实际 dev 场景导入后干净通过。生产 run1/run2 的玩家 arrival↔wine 有 3 项失败：导航网格在楼梯底部插值得到的拐点高出实际地面 .261m，原测试 .26m 高度阈值使玩家已到 XZ 点却不换点。Buddy 与其他路线能通过。
+
+生产验证器现在要求每个路径点在向上 .20 / 向下 .40m 内有可行走世界碰撞支撑，只投影路径点 Y、不变 XZ；仍使用原玩家 motor、原 .26m 换点阈值、严格终点和无传送要求。不改角色位置以跨过障碍，不改原 M1/B1 几何。保留所有失败与小范围复现日志；子集通过不能替代 run5/run6 全量结果。
+
+### 明确未完成
+
+玩家和搭档并行／迎面通行、搭档动态门处理、楼梯口视线和交火、敌人／任务、人质与证物、精细美术、画面／声音、Windows 目标机性能。全量成功日志无退出泄漏告警；短时单路线与动态门测试出现 ObjectDB 音频 playback 释放警告，verbose 诊断记录 AudioStreamWAV/PlaybackWAV，尚未修复，不隐去警告、不作“无警告”承诺。
+
+### 复现
+
+```bash
+godot --headless --editor --path . --import res://scenes/dev/villa_basement_m1.tscn
+godot --headless --fixed-fps 60 --path . res://tests/villa_b1/verify_basement_production.tscn
+godot --headless --fixed-fps 60 --path . res://tests/villa_b1/verify_basement_preview.tscn
+godot --headless --fixed-fps 60 --path . res://tests/villa_b1/verify_basement_doors.tscn
+```
+
+下方为 e90229c 的历史结构夹具记录；其中“未运行生产整合”的说法仅指当时，不是当前状态。
+
+
 ## 已执行
 
 - 官方 Godot 4.7.2 stable `ed1daf0bf`，Linux headless；实际执行新几何核心和生产 LevelDefinition。
