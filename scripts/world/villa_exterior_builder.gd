@@ -113,6 +113,7 @@ static func create(parent: Node3D) -> Dictionary:
     s["exterior_materials"]=m
     s["b1_stair_finish"]=preload("res://scripts/world/villa_stair_finish.gd").apply(s)
     s["platform_finish"]=preload("res://scripts/world/villa_platform_finish.gd").apply(s)
+    s["portal_visual_finish"]=preload("res://scripts/world/villa_portal_visual_finish.gd").apply(s)
     s["door_hardware_finish"]=preload("res://scripts/world/villa_door_hardware_finish.gd").apply(s)
     s["visual_quality_lease"]=preload("res://scripts/world/villa_visual_quality.gd").apply(s.root)
     return s
