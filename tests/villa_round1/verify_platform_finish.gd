@@ -36,6 +36,17 @@ func _ready() -> void:
                     supported=supported and not hit.is_empty() and hit.normal.y>.9 and absf(hit.position.y)<.02
         check(valid,"all visual and collision extents INSIDE original supported room: "+b.name)
         check(supported,"all base/cap corner projections supported by original floor: "+b.name)
+    for pair in [["FrontWest","FrontOuter",2],["FrontEast","FrontOuter",2],["RearEast","RearOuter",2],["SideNorth","SideOuter",0],["SideSouth","SideOuter",0]]:
+        for part in ["Wall","Coping"]:
+            var a: MeshInstance3D=finish.root.get_node(pair[0]+"/"+part)
+            var b: MeshInstance3D=finish.root.get_node(pair[1]+"/"+part)
+            var aa: AABB=a.global_transform*a.get_aabb()
+            var bb: AABB=b.global_transform*b.get_aabb()
+            var axis: int=pair[2]
+            var gap:=minf(absf(aa.end[axis]-bb.position[axis]),absf(bb.end[axis]-aa.position[axis]))
+            var other:=2 if axis==0 else 0
+            var cross_overlap:=minf(aa.end[other],bb.end[other])-maxf(aa.position[other],bb.position[other])
+            check(gap<.0001 and cross_overlap>.02,"flush butt joint, no gap or coplanar cap overlap: "+pair[0]+"/"+pair[1]+"/"+part)
     for id in s.doors:
         var door: Node3D=s.doors[id]
         var leaf: CollisionShape3D=door._body.get_child(0)
