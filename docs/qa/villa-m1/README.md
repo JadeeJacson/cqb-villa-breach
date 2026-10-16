@@ -45,3 +45,18 @@ python3 tools/villa_m1/build_full_villa_spec.py && python3 tools/villa_m1/render
 修复：外门 portal 改为 `exterior.west → 室内`，门板向室内开启（建筑常规）。子集复跑 `courtyard_yard,yard_rear,study_yard,storage_yard`：182 checks / 0 failed。
 Run 2 全量汇总：638 checks / 15 failed，失败全部为同一外门门板问题（另含 `m1.mission.west_to_terrace.reverse` 同样卡在书房外门门板 (-9.04,-7.26)），其余 55 条 walk 方向全部通过。汇总 `logs/run2-summary.txt`。
 测试走路器的 15 s 墙钟上限对 40–50 m 整屋路线过紧（两进程并行时会提前截断），M1 测试改为 60 s 墙钟 + 按路径长度的帧上限。
+
+### Run 3 — 通过（最终全量）
+`verify_villa_full.tscn`：**704 checks / 0 failed**，退出码 0。
+- 33 条路线（客厅 6 + 服务区 5 + M1 22，含 4 条跨层任务主线）× 正反两向：Player 66/66 到达目标房间、无瞬移；Buddy 132/132 到达、无 unstuck 恢复。
+- 每条导航路径只经由声明的门洞跨房间（0 处未声明穿越）——计划图与运行时同源。
+- 22 扇门（含原入口门/7 扇服务门/13 扇新门/北卧室门）关闭阻挡、开启放行；4 处 M1 开口物理通畅；全部锚点胶囊站立通过。
+- 整屋导航一次烘焙 388 多边形，可查询。
+明细：`logs/run3-final-summary.md`。
+
+## 已知限制 / 后续
+- 新房间为灰盒（共享 PBR + triplanar），无家具、无窗；后续逐房间用导入资产替换，保持 spec id 不变。
+- 新房间补光无阴影、北卧室灯阴影暂关；灯光审计（阴影预算、漏光）留到灯光阶段。
+- 1F 吊顶与 2F 楼板在部分区域为重叠盒体（沿用 living wing 既有做法），外立面 3.2–3.4 m 接缝在灯光/外观阶段处理。
+- 屋顶上表面会生成不可达的导航多边形（无楼梯连接，不影响路线），后续可用烘焙 AABB 过滤。
+- 无敌人 AI 战术、硬件 FPS、人工试玩认证。
