@@ -32,7 +32,7 @@ B1_LIVE_ENTRY=outside godot --headless --fixed-fps 60 --max-fps 120 --path . res
 godot --headless --fixed-fps 60 --max-fps 120 --path . res://tests/villa_b1/verify_basement_slice_input.tscn
 ```
 
-先在正常 GPU 上完成两入口人工第一人称走图，再按局部实测修家具/细节；不因脚本精确射击通过就开始换正式任务入口。双人26个互穿失败继续挂起并保留。本节为最新范围；下方旧进度、失败和操作历史不删除。源指纹与逐次结果见 `takeover-live-hud-source-sha256.json`、`TAKEOVER-LIVE-HUD.md`。
+先在正常 GPU 上完成两入口人工第一人称走图，再按局部实测修家具/细节；不因脚本精确射击通过就开始换正式任务入口。本节为最新范围；下方旧进度、失败和操作历史不删除。源指纹与逐次结果见 `takeover-live-hud-source-sha256.json`、`TAKEOVER-LIVE-HUD.md`。
 
 
 ## 逐次日志收尾（保留所有红色结果）

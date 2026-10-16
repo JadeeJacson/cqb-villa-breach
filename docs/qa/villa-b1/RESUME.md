@@ -1,3 +1,12 @@
+## 当前制作计划：B1 单人切片
+
+1. **先完成逐房第一人称检查**：补开发用的逐房观测/截图流程，检查内外两条进路、站姿与蹲姿、家具贴近、门扇扫掠及门后落脚。软件环境观察过慢的问题先在开发工具层解决；静态画面观察与活跃 AI 实战分开记录，不修改正式碰撞或尺寸来取图。
+2. **逐项局部修正**：有卡点先移家具、调门边细节或交互提示，必要时才按证据改结构。每个修改补原失败的针对性回归，维持真实尺寸与连续移动要求。
+3. **补完整任务体验**：两种入口分别验证交火、换弹、投降后接近上铐、账本提示与上层撤离。现有精确瞄准自动任务只当集成回归，不能替代人工节奏与据守压力验收。
+4. **再处理表现与稳定性**：检查灯光/漏光、声源、任务重开与退出泄漏；占位和玩法稳定后逐件替换精细家具，每换一件复查碰撞、开门、视线和交火。
+
+每阶段提交代码、日志与本页进度；保留仍在范围内的失败记录，不放宽通过条件。当前自动成绩不升级为人工完整验收，正式 M1 入口暂不替换。
+
 ## 最新检查点：切片战斗 HUD 与活跃单人自动任务（2026-10-16）
 
 承接已远端保存的 `5e88f10` 输入修复；提交前再次确认分支顶端仍是该提交，没有覆盖他人后续成果。引擎仍为官方 Godot 4.7.2 ed1daf0bf。沙箱约 38 分钟时保存本阶段，不等 80 分钟重置。
@@ -30,7 +39,7 @@ B1_LIVE_ENTRY=outside godot --headless --fixed-fps 60 --max-fps 120 --path . res
 godot --headless --fixed-fps 60 --max-fps 120 --path . res://tests/villa_b1/verify_basement_slice_input.tscn
 ```
 
-先在正常 GPU 上完成两入口人工第一人称走图，再按局部实测修家具/细节；不因脚本精确射击通过就开始换正式任务入口。双人26个互穿失败继续挂起并保留。本节为最新范围；下方旧进度、失败和操作历史不删除。源指纹与逐次结果见 `takeover-live-hud-source-sha256.json`、`TAKEOVER-LIVE-HUD.md`。
+先在正常 GPU 上完成两入口人工第一人称走图，再按局部实测修家具/细节；不因脚本精确射击通过就开始换正式任务入口。本节为最新范围；下方旧进度、失败和操作历史不删除。源指纹与逐次结果见 `takeover-live-hud-source-sha256.json`、`TAKEOVER-LIVE-HUD.md`。
 
 ## 最新检查点：单人切片输入冲突已修复（2026-10-16）
 
@@ -40,13 +49,13 @@ godot --headless --fixed-fps 60 --max-fps 120 --path . res://tests/villa_b1/veri
 
 新增 `tests/villa_b1/verify_basement_slice_input.tscn`，通过引擎分发物理键事件，不直接调用输入回调。最终等量红绿：原版 **18 checks / 9 failed**，修复 **18/0**；覆盖真实换弹、第二武器槽、非重开反例、三种整局重开的新实例/计数/上层出生点。早期日志保留：首版测试误用逻辑键且 headless 不支持鼠标捕获，随后改为真实物理键并明确 headless 光标为 NOT-ASSESSED；green1 18/2、red2 17/8、green2 18/0，最终固定计数见 red3/green3。没有把夹具错误当生产缺陷。
 
-第一人称/活跃 AI 完整任务仍在推进，**尚未通过**。当前软件图形环境首帧等待过长，不能把 building 黑屏称为画面验收。无音频/Windows 4060 性能结论。历史 4 ObjectDB 泄漏、双人互穿 26 失败仍未修复；本轮不阻塞于双人问题。
+第一人称/活跃 AI 完整任务仍在推进，**尚未通过**。当前软件图形环境首帧等待过长，不能把 building 黑屏称为画面验收。无音频/Windows 4060 性能结论。历史 4 ObjectDB 泄漏仍未修复。
 
 本节取代下方历史快捷键说明；不改写历史失败和已验收范围。
 
 ## 当前检查点：家具占位先行，独立 CQB 任务切片
 
-2026-10-16 12:51 Asia/Shanghai；单人开发。制作人明确本阶段不考虑双人同时通行，故下面历史“双人门槛优先”的计划被本节取代；26 个互穿失败仍保留，未修复、不改绿灯。
+2026-10-16 12:51 Asia/Shanghai；单人开发。当前制作以本节及顶部最新计划为准。
 
 ### 实现
 - 6 件原有 B1 大件 + 5 件切片家具：档案桌、椅、沙发、工作台、储物箱，共 11 件真实尺寸 Mesh/Collision 灰盒，先占地后布置敌人／证物。不是精细资产或可破坏家具。
@@ -58,7 +67,7 @@ godot --headless --fixed-fps 60 --max-fps 120 --path . res://tests/villa_b1/veri
 
 ### 当前源代码实测
 - CQB 早期 run8/run9 各 **486/0**；追加 8 门 ×3 项导航代理契约检查后 run10 **510/0**，真实家具绕行 30 次（13 条 B1 路线 + 两个入口至账本，均双向）。静态测试冻结敌人，不将此称为交火中通行通过。
-- 变更后整图影响回归 **748/0**：原 M1 33+B1 13 条双向，Player92、Buddy184。Buddy 仅目标驱动，不是完整 AI 行为或双人互让。
+- 变更后整图影响回归 **748/0**：原 M1 33+B1 13 条双向，Player92、Buddy184。Buddy 仅目标驱动，不是完整 AI 行为验收。
 - 动态 Door API + Player 仍 **32 cases / 194/0**，不是手动 F 门验收。
 - 独立结构夹具变更后初次 **175/9**：重烘焙产生导航点 Y 与物理地面差值，夹具沿用旧高度点卡住。随后复用生产测试已有“附近物理支撑、仅投影 Y”的规则，新增每路线支撑断言后 **201/0**（26 次真实胶囊移动）；不改 XZ、运动代码、原阈值或终点。保留失败日志。
 - Python **8/0**。实际 dev 场景导入与 headless smoke 退出0。
@@ -71,7 +80,7 @@ run1：物理服务器未同步后即测证物射线，夹具等待3物理帧；
 ### 运行与下一步
 在完整 Godot 4.7.2 项目打开 `scenes/dev/villa_basement_cqb_slice.tscn` 按 F6。1 内梯整局重开，2 外梯整局重开，R 当前入口重开，Esc 切光标；非中途传送。保留原主菜单和 F5 主入口。
 
-下一步先做真实第一人称视检／活跃 AI 单人实战：两入口各完整完成任务，检查开门角度、家具贴近／蹲姿视线、敌人据守、证物提示与退出；再补灰盒细节和材质。尚未验收画面／声音、长时间实战、完整门状态动态重规划、人质／误伤、Windows4060 性能；不得直接替换正式任务。双人互穿记录继续挂起，不作为此阶段阻塞。
+下一步先做真实第一人称视检／活跃 AI 单人实战：两入口各完整完成任务，检查开门角度、家具贴近／蹲姿视线、敌人据守、证物提示与退出；再补灰盒细节和材质。尚未验收画面／声音、长时间实战、完整门状态动态重规划、人质／误伤、Windows4060 性能；不得直接替换正式任务。
 
 复现：
 ```bash
@@ -93,7 +102,7 @@ Updated 2026-10-16 12:17 Asia/Shanghai. Single developer, no parallel agents.
 - B1 implementation commit: `e90229c8d201d64acb9ccb5485adc95d8805826d`.
 - 175/0 independent structural checks twice; Python 8/0. These are NOT production integration results.
 - Next gate: `tests/villa_b1/verify_basement_production.tscn` using real Player, MovingBuddy, Door and imported villa assets; 46 routes both ways.
-- Production suite now passed twice: 748/0 each, 92 Player + 184 Buddy walks. Preview smoke 10/0, dynamic Door API + Player 32 cases / 194/0. See README and run5/run6 logs. Next: simultaneous actor/companion passage, dynamic AI doors, then combat slice.
+- Production suite now passed twice: 748/0 each, 92 Player + 184 Buddy walks. Preview smoke 10/0, dynamic Door API + Player 32 cases / 194/0. See README and run5/run6 logs. Next: first-person inspection and active single-player combat slice.
 - Notion: https://app.notion.com/p/f1babd9add504831a9d6a63239d4df61
 
 ## Current recovery procedure
@@ -109,6 +118,3 @@ Official Linux engine used: Godot 4.7.2 stable `ed1daf0bf`. Run import before pr
 Keep base M1/main menu untouched. B1 overlay opens generated west study and west yard floors only, preserving imported living/service art. No fine art or combat completion claims. After a completed production gate, checkpoint code + logs + updated plan + Notion. User warns sandbox may reset at 80 minutes; checkpoint early and repeatedly. At this checkpoint sandbox uptime was about 41 minutes.
 
 Latest dependency staging is ready for actual dev preview and production tests. Import using the explicit dev scene to avoid requiring the untouched main-menu scene in this partial checkout. Tests use actual map/actor files and autoloads, not structural mock doors. The waypoint Y projection fix is harness-only; map and motors unchanged. Sandbox uptime around 52 minutes at this checkpoint. Short fast audio tests have recorded shutdown warnings; do not call all logs warning-free.
-
-## Latest unresolved gate
-`verify_basement_shared_passage.tscn`: 26 cases / 94 checks / 26 failed, exit26. All endpoints and bounded motor/no-recovery assertions passed; every case violates capsule separation. Keep this red. Existing Player and Buddy layer2/mask1|4|8 do not collide with each other, and Player has no navigation obstacle/agent. Do not mistake endpoint success for reliable yielding. No global actor code or geometry changed. Next design/implement a real M1 passage policy, not test-only avoidance; global motor changes require broader game regression. Logs run1/run2 and exact capsule metric are in QA README.

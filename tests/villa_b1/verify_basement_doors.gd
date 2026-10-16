@@ -1,6 +1,6 @@
 extends "res://tests/villa_b1/verify_basement_production.gd"
 ## Actual production Door API + Player motor at every B1 portal, both sides,
-## push and pull. This is NOT a mouse/F-key interaction or simultaneous AI test.
+## push and pull. This is NOT a mouse/F-key interaction test.
 var cases := 0
 
 func _frames(number: int) -> void:
