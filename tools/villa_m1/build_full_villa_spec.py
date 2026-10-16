@@ -150,10 +150,16 @@ def portal_rows():
                      "width": w, "height": DOOR_H, "bidirectional": True})
         cuts.setdefault((axis, c, y), []).append((m - w / 2, m + w / 2, y + DOOR_H if kind == "door" else y + DOOR_H + 0.3, pid))
         if kind == "door":
+            # The leaf sweeps into the "to" room. Hinge on the jamb nearest that
+            # room's corner so the open leaf folds against the side wall instead
+            # of standing as a blade in the approach path (QA: hall_storage).
+            tb = ALL_ROOMS[b]
+            lo, hi = (tb[0], tb[1]) if axis == "z" else (tb[2], tb[3])
+            near_low = (m - w / 2) - lo <= hi - (m + w / 2)
             if axis == "z":
-                hinge, yaw = [m - w / 2 + 0.02, y, c], 0
+                hinge, yaw = ([m - w / 2 + 0.02, y, c], 0) if near_low else ([m + w / 2 - 0.02, y, c], 180)
             else:
-                hinge, yaw = [c, y, m + w / 2 - 0.02], 90
+                hinge, yaw = ([c, y, m - w / 2 + 0.02], -90) if near_low else ([c, y, m + w / 2 - 0.02], 90)
             doors.append({"portal": pid, "hinge": r3(hinge), "width": round(LEAF_W, 4), "yaw_degrees": yaw,
                           "open_sign": 1, "panel_gap": 0.018, "panel_height": 2.162})
     return rows, doors, cuts

@@ -1,0 +1,41 @@
+# Villa M1 — 完整地图结构 QA 记录
+
+分支：`feat/villa-m1-full-structure-20261016`（基于 PR #9 `feat/villa-rooms-batch1-20261015` head `be3d87cf`）
+Godot 4.7.2 stable（官方 linux x86_64），无 GPU 沙箱，`--headless`。
+
+## 范围（M1 门槛）
+- 全图结构可玩：29 个房间（1F 15 / 2F 14，含 6 个室外区域）、32 个门洞（门 21 + 北卧室门 1 / 开口 9 / 楼梯 1）。
+- 关键路线双向通过：每条 route 正反两向，各跑 1 次真实输入 Player + 2 次（左/右让行）生产 Buddy 电机。
+- 接缝/门洞/楼梯无已知阻断：门关闭射线阻挡、开启后放行；开口射线通畅；锚点胶囊站立检测。
+- 计划图与运行时同源：`tools/villa_m1/build_full_villa_spec.py` → `data/levels/villa_full_m1.json`；
+  运行时 `scripts/world/villa_full_builder.gd` 与平面图 `tools/villa_m1/render_plan.py` / 轴测图 `render_axonometric.py` 读同一批 JSON。
+  基础规格（living/service/bedroom）sha256 写入 full spec，漂移即拒绝构建（需重新生成）。
+
+不在 M1 范围（后续阶段）：最终灯光/阴影审计（新房间只有无阴影补光）、灰盒房间的美术资产替换、窗户/玻璃、屋顶外观、敌人 AI 战术、硬件 FPS。
+
+## 新增房间
+| 楼层 | id | 说明 |
+|---|---|---|
+| 1F | west.hall / west.study / west.storage | 西翼走廊、书房、储藏室（灰盒） |
+| 1F | exterior.courtyard / exterior.west / exterior.rear_west | 客厅北窗外有顶廊下、西院、后院西段（外环：西院↔后院↔车库后门） |
+| 2F | upper.west_hall / bedroom_b / bath | 二层西走廊、次卧、公共浴室 |
+| 2F | upper.master / closet / master_bath | 主卧套房（客厅上方，任务目标锚点 `m1.master`） |
+| 2F | upper.lounge / terrace | 餐厅上方起居室、画廊上方露台（1.1 m 矮墙） |
+| 2F | upper.north_bedroom | PR #9 batch1 北卧室正式接入（导入资产 + 原碰撞 + 门） |
+
+对已发布几何的改动（只在 M1 构建器内，不改原 JSON/资产）：拆除未开洞的 `UpperNorth`、`UpperWest`、`UpperGallerySouth`、`LivingNorthB` 并以带门洞的灰盒墙替换；`UpperPlanter`/`upper.plant` 挪到起居室东南角（原位置堵住画廊西开口）。
+
+## 运行
+```
+godot --headless --editor --path . --import
+godot --headless --path . res://tests/villa_m1/verify_villa_full.tscn          # M1 门槛（约 10+ 分钟）
+M1_ROUTE_FILTER=m1.mission godot --headless --path . res://tests/villa_m1/verify_villa_full.tscn   # 只跑部分路线
+godot --path . res://scenes/dev/villa_full_m1.tscn                             # 可玩预览：F1 正门 F2 后门 F3 侧门 F4 西院 F5 主卧 F8 露台
+python3 tools/villa_m1/build_full_villa_spec.py && python3 tools/villa_m1/render_plan.py && python3 tools/villa_m1/render_axonometric.py
+```
+（PNG 证据由脚本再生成；GitHub MCP 只能提交文本，故图片不入库。）
+
+## 结果记录（如实保留失败）
+### Run 1 — 失败（门铰链侧）
+`m1.route.hall_storage` 双向、`storage_yard` 部分失败：储藏室门铰链在西侧门框，开启后门板像刀片立在从西侧接近的路径上，Player 反向卡在 (-2.24, -11.46)，Buddy 卡在门板旁。摘录见 `logs/run1-hinge-failure-excerpt.txt`。
+修复：生成器按“门板扫入的房间”选择离房间墙角更近的门框作铰链，开启后门板贴墙（yaw 0/180/±90）。
