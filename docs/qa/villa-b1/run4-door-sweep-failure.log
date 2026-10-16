@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[B1-NAV] polygons=243 map_iteration=2 active=true
+[B1-CAPSULE] b1.route.internal_descent.forward { "passed": true, "frames": 110, "max_step": 0.05061626434326, "position": (-8.3111, -3.199159, -7.0), "gap": 0.0889035910368 }
+[B1-CAPSULE] b1.route.internal_descent.reverse { "passed": true, "frames": 197, "max_step": 0.05003952980042, "position": (-2.911197, 0.000836, -7.0), "gap": 0.11119990050793 }
+[B1-CAPSULE] b1.route.external_descent.forward { "passed": true, "frames": 149, "max_step": 0.05061960220337, "position": (-9.95, -3.19917, -13.16047), "gap": 0.13953265547752 }
+[B1-CAPSULE] b1.route.external_descent.reverse { "passed": true, "frames": 221, "max_step": 0.05000114440918, "position": (-9.95, 0.000794, -5.811038), "gap": 0.11104056984186 }
+[B1-CAPSULE] b1.route.arrival_wine.forward { "passed": true, "frames": 822, "max_step": 0.05047806724906, "position": (-1.511464, -3.19917, -5.620871), "gap": 0.12141590565443 }
+[B1-CAPSULE] b1.route.arrival_wine.reverse { "passed": true, "frames": 808, "max_step": 0.05068463459611, "position": (-8.300546, -3.199171, -7.010016), "gap": 0.09996043890715 }
+[B1-CAPSULE] b1.route.arrival_store.forward { "passed": true, "frames": 684, "max_step": 0.05101355910301, "position": (-6.159516, -3.199165, -9.61669), "gap": 0.1309936195612 }
+[B1-CAPSULE] b1.route.arrival_store.reverse { "passed": true, "frames": 670, "max_step": 0.050666783005, "position": (-8.300582, -3.199165, -7.010011), "gap": 0.09992395341396 }
+[B1-CAPSULE] b1.route.store_hall.forward { "passed": false, "frames": 2400, "max_step": 0.05000028759241, "position": (-5.379599, -3.201183, -9.680283), "gap": 3.39120173454285 }
+[B1-FAIL] capsule reaches b1.route.store_hall.forward
+[B1-FAIL] target room b1.route.store_hall.forward
+[B1-CAPSULE] b1.route.store_hall.reverse { "passed": false, "frames": 2400, "max_step": 0.05000050365925, "position": (-5.194764, -3.200729, -9.670381), "gap": 0.92113119363785 }
+[B1-FAIL] capsule reaches b1.route.store_hall.reverse
+[B1-CAPSULE] b1.route.hall_wine.forward { "passed": true, "frames": 76, "max_step": 0.05000045895576, "position": (-1.512745, -3.199177, -5.634661), "gap": 0.13526505231857 }
+[B1-CAPSULE] b1.route.hall_wine.reverse { "passed": true, "frames": 76, "max_step": 0.05000067874789, "position": (-1.975199, -3.19917, -9.267082), "gap": 0.13521398603916 }
+[B1-CAPSULE] b1.route.wine_lounge.forward { "passed": true, "frames": 919, "max_step": 0.05086381360888, "position": (-7.674169, -3.199243, -3.488077), "gap": 0.15359576046467 }
+[B1-CAPSULE] b1.route.wine_lounge.reverse { "passed": true, "frames": 943, "max_step": 0.05048426985741, "position": (-1.511453, -3.199159, -5.620749), "gap": 0.12129336595535 }
+[B1-CAPSULE] b1.route.outside_utility.forward { "passed": true, "frames": 78, "max_step": 0.05000062286854, "position": (-6.127611, -3.199171, -12.52585), "gap": 0.13020507991314 }
+[B1-CAPSULE] b1.route.outside_utility.reverse { "passed": true, "frames": 78, "max_step": 0.05000062286854, "position": (-9.82238, -3.19916, -13.27415), "gap": 0.13021346926689 }
+[B1-CAPSULE] b1.route.utility_store.forward { "passed": true, "frames": 64, "max_step": 0.05000089854002, "position": (-6.150704, -3.199177, -9.600777), "gap": 0.11281648278236 }
+[B1-CAPSULE] b1.route.utility_store.reverse { "passed": true, "frames": 64, "max_step": 0.050004594028, "position": (-6.049642, -3.199171, -12.39662), "gap": 0.11468840390444 }
+[B1-CAPSULE] b1.route.hall_target.forward { "passed": true, "frames": 61, "max_step": 0.05000114440918, "position": (-2.0, -3.199171, -12.44999), "gap": 0.15000954270363 }
+[B1-CAPSULE] b1.route.hall_target.reverse { "passed": true, "frames": 61, "max_step": 0.05000019073486, "position": (-2.0, -3.199171, -9.55001), "gap": 0.15001240372658 }
+[B1-CAPSULE] b1.route.inside_to_target.forward { "passed": true, "frames": 606, "max_step": 0.05115662887692, "position": (-2.017093, -3.199171, -12.4668), "gap": 0.13429923355579 }
+[B1-CAPSULE] b1.route.inside_to_target.reverse { "passed": true, "frames": 679, "max_step": 0.05001060664654, "position": (-2.785837, 0.000794, -7.125045), "gap": 0.12584687769413 }
+[B1-CAPSULE] b1.route.outside_to_target.forward { "passed": true, "frames": 356, "max_step": 0.05072475969791, "position": (-2.017915, -3.199171, -12.4608), "gap": 0.14035169780254 }
+[B1-CAPSULE] b1.route.outside_to_target.reverse { "passed": true, "frames": 429, "max_step": 0.05000089481473, "position": (-9.941528, 0.000822, -5.826113), "gap": 0.12640030682087 }
+[B1-CAPSULE] b1.route.entry_to_entry.forward { "passed": true, "frames": 266, "max_step": 0.05001094192266, "position": (-9.804935, 0.000834, -5.681855), "gap": 0.14619709551334 }
+[B1-CAPSULE] b1.route.entry_to_entry.reverse { "passed": true, "frames": 266, "max_step": 0.05000058934093, "position": (-2.785577, 0.00077, -7.126226), "gap": 0.12704963982105 }
+[B1-COVERAGE] route_directions=26 expected=26
+[B1-STRUCTURE] checks=155 failed=3
