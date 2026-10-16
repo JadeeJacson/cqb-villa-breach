@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   actual authored mission builds: inside
+  OK   all three production defenders remain live
+  OK   continuous active-AI Player arrives: inside stairs
+[LIVE-WALK] inside stairs at=(-8.292475, -3.199698, -7.0) hp=100.0 points=8/8
+  OK   continuous active-AI Player arrives: b1.p.arrival_wine.approach
+[LIVE-WALK] b1.p.arrival_wine.approach at=(-3.868485, -3.199175, -5.790116) hp=100.0 points=7/7
+  OK   real Player F ray acquires door: b1.p.arrival_wine
+  OK   held F actually opens door: b1.p.arrival_wine
+[LIVE-CONTACT] b1_guard_wine state=7 hp=-8.0 player_hp=52.656592141262 frames=5
+  OK   continuous active-AI Player arrives: b1.p.arrival_wine.cross
+[LIVE-WALK] b1.p.arrival_wine.cross at=(-2.443305, -3.199175, -5.800746) hp=52.656592141262 points=4/4
+  OK   continuous active-AI Player arrives: b1.p.hall_wine.approach
+[LIVE-WALK] b1.p.hall_wine.approach at=(-0.993561, -3.199175, -8.17918) hp=52.656592141262 points=6/6
+  OK   real Player F ray acquires door: b1.p.hall_wine
+  OK   held F actually opens door: b1.p.hall_wine
+[LIVE-CONTACT] b1_guard_target state=7 hp=-8.0 player_hp=30.0882734758885 frames=5
+[LIVE-CONTACT] b1_guard_utility state=7 hp=-8.0 player_hp=30.0882734758885 frames=15
+[FAIL] continuous active-AI Player arrives: b1.p.hall_wine.cross
+[LIVE-WALK] b1.p.hall_wine.cross at=(-1.012808, -3.200043, -9.32777) hp=30.0882734758885 points=6/7
+[B1-LIVE-MISSION] entry=inside checks=11 failed=1 frames=2510 max_step=0.0607 shots=8 hp=30.1 handled=3 evidence=0 won=false

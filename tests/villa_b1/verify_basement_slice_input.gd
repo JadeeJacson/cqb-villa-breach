@@ -32,6 +32,13 @@ func _run() -> void:
     if not is_instance_valid(view.session) or not view.session.ready_for_play:
         _finish(view)
         return
+    for draw in 3:
+        await get_tree().process_frame
+    var overlay := view.get_node_or_null("CombatOverlay")
+    _ok(overlay is CanvasLayer and overlay.layer>5,"slice combat HUD renders above production gun viewport")
+    _ok(overlay!=null and overlay.get_node_or_null("Reticle")!=null,"slice provides a center aiming reference")
+    var ammo := overlay.get_node_or_null("Ammo") if overlay!=null else null
+    _ok(ammo is Label and ammo.text.contains("%d / %d" % [view.session.actor.weapon_mgr.current().ammo_in_mag,view.session.actor.weapon_mgr.current().reserve_rounds()]),"slice shows actual current weapon ammo")
     var ident: int = view.session.get_instance_id()
     var weapon: Weapon = view.session.actor.weapon_mgr.current()
     weapon.ammo_in_mag-=1  # Fixture: one expended round, not forced reload state.
