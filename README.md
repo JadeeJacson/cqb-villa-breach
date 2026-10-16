@@ -131,4 +131,4 @@ python3 tests/run_regression.py --godot /path/to/godot \
 
 制作人已授权阶段成果直接提交 GitHub **`main`**，不再交付压缩包；使用可回退的普通增量提交，禁止 force-push、覆盖并行修改或推送合成基线。方向和架构可以根据独立证据重构或重写，不为维持旧断言继续堆补丁。
 
-旧 README 混合了过时地图、人数、断言数与历次“已修复”结论，已退出当前规格入口；其内容保留在 [Git 历史](https://github.com/JadeeJacson/cqb-villa-breach/blob/11d95cbbd34381ff3a762b874d0b6024a3bc7204/README.md)，需要时逐条核实，而非默认继承。
+旧 README 混合了过时地图、人数、断言数与历次“已修复”结论，已退出当前规格入口；其内容保留在 [Git 历史](https://github.com/JadeeJacson/cqb-villa-breach/blob/11d95cbbd34381ff3a762b874d0b6024a3bc7204/README.md)，其内容已被现行文档取代，仅供追溯。
