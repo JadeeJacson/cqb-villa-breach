@@ -111,11 +111,72 @@ static func soft_box(size: Vector3, radius: float=.06) -> ArrayMesh:
     var mesh:=st.commit()
     cache[key]=mesh
     return mesh
+static func quilt_height(x: float,z: float) -> float:
+    # Centimetre-scale compression folds; never displace outside the original cover box.
+    return -.010*pow(sin(x*11.0+.35*sin(z*4.0)),2)*pow(sin(z*7.0),2)
+static func quilt(size: Vector3) -> ArrayMesh:
+    var key: String="quilt:"+str(size)
+    if cache.has(key):return cache[key]
+    var half:=size*.5
+    var radius: float=minf(.012,half.y*.8)
+    var core:=half-Vector3.ONE*radius
+    var counts: Array=[32,2,24]
+    var st:=SurfaceTool.new()
+    st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    for axis in 3:
+        var a: int=(axis+1)%3
+        var b: int=(axis+2)%3
+        for sign in [-1.0,1.0]:
+            for u in counts[a]:
+                for v in counts[b]:
+                    var points: Array=[]
+                    for cell in [Vector2(u,v),Vector2(u+1,v),Vector2(u+1,v+1),Vector2(u,v+1)]:
+                        var outer:=Vector3.ZERO
+                        outer[axis]=half[axis]*sign
+                        outer[a]=lerpf(-half[a],half[a],cell.x/counts[a])
+                        outer[b]=lerpf(-half[b],half[b],cell.y/counts[b])
+                        var center:=outer.clamp(-core,core)
+                        var normal: Vector3=(outer-center).normalized()
+                        var point: Vector3=center+normal*radius
+                        point.y+=quilt_height(point.x,point.z)*maxf(normal.y,0.0)
+                        points.append(point)
+                    var normal:=Vector3.ZERO
+                    normal[axis]=sign
+                    for tri in [[0,1,2],[0,2,3]]:
+                        var ids: Array=tri.duplicate()
+                        if (points[ids[1]]-points[ids[0]]).cross(points[ids[2]]-points[ids[0]]).dot(normal)>0:ids.reverse()
+                        for id in ids:
+                            var point: Vector3=points[id]
+                            st.set_uv(Vector2(point.x,point.z))
+                            st.add_vertex(point)
+    st.generate_normals()
+    st.index()
+    var mesh:=st.commit()
+    cache[key]=mesh
+    return mesh
+static func stitch(parent: Node3D,id: String,size: Vector3,along_x: bool,fixed: float,mat: Material) -> void:
+    # Narrow seam ribbons follow the same production quilt surface, not hovering boxes.
+    var st:=SurfaceTool.new()
+    st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var length: float=(size.x if along_x else size.z)-.10
+    for i in 64:
+        var points: Array=[]
+        for uv in [Vector2(i,-1),Vector2(i+1,-1),Vector2(i+1,1),Vector2(i,1)]:
+            var moving: float=lerpf(-length*.5,length*.5,uv.x/64.0)
+            var x: float=moving if along_x else fixed+uv.y*.0015
+            var z: float=fixed+uv.y*.0015 if along_x else moving
+            points.append(Vector3(x,.60+size.y*.5+quilt_height(x,z)+.0008,z+.25))
+        _face(st,points,Vector3.UP)
+    var node:=MeshInstance3D.new()
+    node.name=id
+    node.mesh=st.commit()
+    node.material_override=mat
+    parent.add_child(node)
 static func part(visual: Node3D, body: StaticBody3D,id: String,at: Vector3,size: Vector3,material: Material,solid: bool=true) -> MeshInstance3D:
     var mesh:=MeshInstance3D.new()
     mesh.name=id+"_%03d" % visual.get_child_count()
     mesh.position=at
-    mesh.mesh=soft_box(size) if id in ["Pillow","Mattress"] else bevel(size,.035 if id in ["Seat","Arm"] else .008)
+    mesh.mesh=quilt(size) if id=="Cover" else (soft_box(size) if id in ["Pillow","Mattress","Cistern"] else bevel(size,.035 if id in ["Seat","Arm"] else .008))
     mesh.material_override=material
     visual.add_child(mesh)
     mesh.set_meta("part_size",size)
@@ -164,12 +225,12 @@ static func build(parent: Node3D,nav: Node3D,row: Dictionary,m: Dictionary) -> N
         for x in [-w*.5+.10,w*.5-.10]:
             for z in [-d*.5+.15,d*.5-.15]:part(p,body,"Foot",Vector3(x,.12,z),Vector3(.10,.24,.10),m.wood)
         part(p,body,"Frame",Vector3(0,.27,0),Vector3(w,.18,d),m.wood)
-        part(p,body,"Mattress",Vector3(0,.47,.02),Vector3(w-.08,.24,d-.12),m.white)
+        part(p,body,"Mattress",Vector3(0,.47,.02),Vector3(w-.08,.24,d-.12),m.get("linen",m.white))
         part(p,body,"Cover",Vector3(0,.60,.25),Vector3(w-.07,.035,d-.65),m.fabric)
         part(p,body,"Headboard",Vector3(0,h*.5,-d*.5+.045),Vector3(w,h,.09),m.wood)
         for x in [-w*.24,w*.24]:
-            part(p,body,"Pillow",Vector3(x,.65,-d*.5+.38),Vector3(w*.40,.13,.40),m.paper)
-        for x in [-w*.5+.12,w*.5-.12]:part(p,body,"CoverSeam",Vector3(x,.622,.24),Vector3(.012,.008,d-.7),m.white,false)
+            part(p,body,"Pillow",Vector3(x,.65,-d*.5+.38),Vector3(w*.40,.13,.40),m.get("linen",m.paper))
+        for x in [-w*.5+.12,w*.5-.12]:stitch(p,"CoverStitchSide_"+str(x),Vector3(w-.07,.035,d-.65),false,x,m.get("thread",m.white))
     elif kind=="wardrobe":
         for x in [-w*.5+.025,w*.5-.025]:part(p,body,"Side",Vector3(x,h*.5,0),Vector3(.05,h,d),m.wood)
         for y in [.045,h-.025]:part(p,body,"Shelf",Vector3(0,y,0),Vector3(w,.05,d),m.wood)
@@ -220,7 +281,21 @@ static func build(parent: Node3D,nav: Node3D,row: Dictionary,m: Dictionary) -> N
     elif kind=="toilet":
         round_part(p,body,"Pedestal",Vector3(0,.20,.10),.15,.40,m.white)
         round_part(p,body,"Bowl",Vector3(0,.42,.10),.25,.20,m.white)
+        # Taper only the visible ceramic; keep original conservative cylinder collision.
+        p.get_children()[-1].mesh.bottom_radius=.15
         round_part(p,body,"SeatInset",Vector3(0,.526,.10),.17,.008,m.black)
+        var rim:=MeshInstance3D.new()
+        rim.name="CeramicSeatRim"
+        var torus:=TorusMesh.new()
+        torus.inner_radius=.17
+        torus.outer_radius=.25
+        torus.rings=48
+        torus.ring_segments=12
+        rim.mesh=torus
+        rim.position=Vector3(0,.526,.10)
+        rim.scale.y=.25
+        rim.material_override=m.white
+        p.add_child(rim)
         part(p,body,"Cistern",Vector3(0,.55,-d*.5+.10),Vector3(w*.82,.56,.20),m.white)
         part(p,body,"FlushButton",Vector3(0,.834,-d*.5+.10),Vector3(.08,.008,.04),m.steel)
     return p
