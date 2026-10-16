@@ -553,3 +553,11 @@ Blender4.5.4 LTS 外观源/标准自包含 glTF，57网格/13,598三角形/5基�
 GIF20fps/240帧与MP4原30fps/360帧均由同一真实帧序列生成，原生手臂源另开验证；同世界视角75°FOV新旧对照随Notion进度页交付。Linux llvmpipe、补光/Dummy音频、确定性采样，各录制VSync warning保留，不是实时性能或Windows4060/完整游戏通过。
 
 手套袖口/手指/手腕仍粗糙，第一人称换弹/开火/弹药/生产接入/行走蹲/碰墙/目标GPU与主游戏全量未验收；继续Draft、不合并main，不动别墅并行分工。阶段说明[FPS-SQUARE-REFLEX-STAGE2](FPS-SQUARE-REFLEX-STAGE2.md)，实证[QA](qa/fps-square-reflex/README.md)。历史记录仅追加，二进制.blend通过原生附件交付，不冒称Git LFS链已完成。
+
+
+## 2026-10-16 追加：第一人称手部精修 + AK 战术换弹（阶段三 Draft checkpoint）
+
+- 独立实验室成果，**非正式游戏整合**；分支 `feat/fps-hands-reload-20261015`，Draft PR #15（base 为 PR #14 分支，不合并 main）。生产 Player／弹药／Enemy／Buddy／Hitboxes 未改，骨架／rest／骨长／缩放／武器接口未改。
+- 结果：verify 4172/0；冷隔离验收通过且早 seat 变异体按预期失败；阶段二 81127/1915 原样通过、150mm 负例失败；手部 H1/H2/H4/H5 通过，**H3 ADS 袖口未达标（右0.568／左0.679，门槛0.70）**；真实 Godot 连续录制 330 帧审计通过（llvmpipe 软件渲染，唯一 warning 为 V-Sync）。
+- 换弹为 GDScript 标定时间轴 + IK，不是 Blender 烘焙；未借用旧第三人称换弹。详见 `docs/FPS-HANDS-RELOAD-STAGE3.md` 与 `docs/qa/fps-hands-reload/`。
+- 重构影响：新增文件均在 `scripts/fps/ak/`、`tools/fps/`、`tests/`、`scenes/labs/`，弹药规则仅在实验室规则层，不接生产弹药系统。
