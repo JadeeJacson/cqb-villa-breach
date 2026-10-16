@@ -39,6 +39,18 @@ static func apply(s: Dictionary) -> Dictionary:
     mat.albedo_color=Color("353d40")
     mat.metallic=.65
     mat.roughness=.36
+    # Each original step is a tall box. Default box UVs stretch the same slab
+    # image independently over every different-height side. Share one world-space
+    # stone material across all 19 segments, retaining geometry and source PBR.
+    var stone: StandardMaterial3D=s.materials.shared.VL_Stone.duplicate()
+    stone.uv1_triplanar=true
+    stone.uv1_world_triplanar=true
+    stone.uv1_scale=Vector3.ONE*.7
+    stone.resource_name="B1StairMetricStone"
+    for flight in s.b1_spec.stairs:
+        for i in int(flight.steps):
+            var step: MeshInstance3D=s.b1_visual.get_node(String(flight.id)+"_Step%d"%i)
+            step.material_override=stone
     var rails:=0
     var posts:=0
     for flight in s.b1_spec.stairs:

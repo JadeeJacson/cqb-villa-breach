@@ -57,7 +57,7 @@ func _run() -> void:
             get_tree().quit(1)
             return
     var fingerprints: Dictionary={}
-    for source_path in ["scripts/world/villa_furniture_kit.gd","scripts/world/villa_upper_builder.gd","scripts/world/villa_basement_dressing.gd","scripts/world/villa_exterior_builder.gd","scripts/world/villa_stair_finish.gd"]:
+    for source_path in ["scripts/world/villa_furniture_kit.gd","scripts/world/villa_upper_builder.gd","scripts/world/villa_basement_dressing.gd","scripts/world/villa_exterior_builder.gd","scripts/world/villa_stair_finish.gd","scripts/world/villa_platform_finish.gd","scripts/world/villa_visual_quality.gd"]:
         fingerprints[source_path]=FileAccess.get_sha256("res://"+source_path)
     var s: Dictionary=Builder.create(self)
     if not s.ok:
@@ -72,9 +72,8 @@ func _run() -> void:
     add_child(camera)
     camera.current=true
     get_window().size=Vector2i(960,540)
-    get_viewport().positional_shadow_atlas_size=2048
-    s.environment.ssao_enabled=false
-    s.environment.glow_enabled=false
+    # Use the actual production scene-owned atlas; do not substitute photographer settings.
+    # Retain the actual Balanced production SSAO/glow and normal ambient.
     var output:=OS.get_environment("ROUND1_ART_OUTPUT")
     if output.is_empty():output="/data/qa-round1-resumed/detail"
     var directory_error:=DirAccess.make_dir_recursive_absolute(output)
@@ -115,7 +114,7 @@ func _run() -> void:
         RenderingServer.set_render_loop_enabled(false)
         failed=failed or error!=OK or not hits.is_empty()
         var evidence: Dictionary=row.duplicate(true)
-        evidence.merge({"source_sha256":fingerprints,"declared_commit":OS.get_environment("ROUND1_COMMIT"),"save_error":error,"size":[image.get_width(),image.get_height()],"fov":camera.fov,"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),"ambient":s.environment.ambient_light_energy,"inspection_torch":false,"full_scene":true,"ssao":false,"glow":false,"shadow_atlas":2048,"camera_radius_m":.08,"camera_overlaps":hit_names},true)
+        evidence.merge({"capture_tool_sha256":FileAccess.get_sha256(get_script().resource_path),"source_sha256":fingerprints,"declared_commit":OS.get_environment("ROUND1_COMMIT"),"save_error":error,"size":[image.get_width(),image.get_height()],"fov":camera.fov,"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),"ambient":s.environment.ambient_light_energy,"inspection_torch":false,"full_scene":true,"ssao":s.environment.ssao_enabled,"glow":s.environment.glow_enabled,"shadow_atlas":get_viewport().positional_shadow_atlas_size,"camera_radius_m":.08,"camera_overlaps":hit_names},true)
         manifest.append(evidence)
         print("[ROUND1-DETAIL] ",JSON.stringify(evidence))
     var file:=FileAccess.open(output+"/capture-index.json",FileAccess.WRITE)
