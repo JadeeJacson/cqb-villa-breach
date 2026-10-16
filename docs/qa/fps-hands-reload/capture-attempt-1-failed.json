@@ -1,0 +1,7 @@
+{
+ "attempt": 1,
+ "result": "failed before any frame was rendered (exit 1, 0 frames)",
+ "cause": "rebuilt sandbox lacked X11 client libraries (libXcursor etc.); Godot: 'Can't load XCursor dynamically' -> 'Unable to create DisplayServer, all display drivers failed'",
+ "fix": "installed libXcursor/libXinerama/libXrandr/libXi/mesa-libGL/mesa-dri-drivers; no code or gate change",
+ "attempt_2": "exit 0, 330 frames, capture-audit passed (capture-audit.json)"
+}
