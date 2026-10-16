@@ -1,3 +1,7 @@
+## Latest continuation: ce8429 postrepair visual review, authorization pending
+
+Read closeout2/FINAL-REVIEW.md first. Productionce8429;142 final images manually reviewed;14ZIP709rawPNG verified. Existing matrix388blocked/92physicalpassed unchanged; write-back safety-blocked, user approval requested. PR23 Draft/open; no merge, no Round2 bypass. Earlier sections below are historical.
+
 # 第一轮收口 / 引擎基线与庭院巡检检查点
 
 ## 最新检查点：388视角粗筛、家具细化与 B1 实体扶手
