@@ -99,6 +99,9 @@ static func create(parent: Node3D) -> Dictionary:
         light.spot_angle=65.0
         light.spot_attenuation=1.0
         light.shadow_enabled=true
+        # R1-VIS-001: courtyard-only depth bias, isolated against normal/MSAA/shadow controls.
+        # Retain occlusion, normal bias, intensity, geometry and every other light unchanged.
+        if f[0]=="Courtyard":light.shadow_bias=.14
         light.set_meta("base_shadow",true)
         light.set_meta("art_light_group","practical")
         s.root.add_child(light)
