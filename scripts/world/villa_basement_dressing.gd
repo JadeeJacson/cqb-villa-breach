@@ -141,6 +141,7 @@ static func dress_prop(visuals: Node3D, row: Dictionary, mats: Dictionary) -> No
 static func apply(sample: Dictionary, props: Array=[]) -> void:
     var visuals: Node3D=sample.b1_visual
     var mats := palette()
+    sample["b1_art_materials"]=mats
     var root := Node3D.new()
     root.name="B1VisibleStage1"
     visuals.add_child(root)
