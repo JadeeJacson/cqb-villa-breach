@@ -193,4 +193,5 @@ static func apply(sample: Dictionary, props: Array=[]) -> void:
     # Surface-mounted service pipe on north wall, entirely inside existing wall.
     var pipe := cyl(root,"ServicePipe",Vector3(-6.75,-1.07,-13.91),.035,3.9,mats.steel)
     pipe.rotation.z=PI*.5
-    sample["b1_dressing"]={"stage":1,"collision_envelopes_unchanged":true,"new_world_lights":0}
+    load("res://scripts/world/villa_basement_detail.gd").apply(sample,mats)
+    sample["b1_dressing"]={"stage":2,"collision_envelopes_unchanged":true,"new_world_lights":0}
