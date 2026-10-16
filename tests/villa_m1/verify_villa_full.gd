@@ -46,6 +46,40 @@ func _walk_buddy(buddy: Buddy, origin: Vector3, goal: Vector3) -> Dictionary:
         "frames": frames, "position": buddy.global_position, "endpoint_gap": diff.length(),
         "max_horizontal_step": max_step, "motor_recoveries": buddy.unstuck_runs - recovery_before}
 
+## Same input-driven walker as verify_villa_service, with a wall-clock budget sized
+## for 40-50 m whole-villa routes (frame cap from path length is the real limit).
+func _walk(path: PackedVector3Array, origin: Vector3, goal: Vector3) -> Dictionary:
+    actor.set_physics_process(false)
+    actor.global_position = origin + Vector3.UP * .03  # before movement only
+    actor.velocity = Vector3.ZERO
+    for _settle in 2:
+        await get_tree().physics_frame
+    var next := 0
+    var frames := 0
+    var previous := actor.global_position
+    var max_step := 0.0
+    var deadline := Time.get_ticks_msec() + 60000  # long whole-villa routes; frame cap still applies
+    Input.action_press("move_forward")
+    actor.set_physics_process(true)
+    while next < path.size() and frames < walk_frame_limit and Time.get_ticks_msec() < deadline:
+        var delta := path[next] - actor.global_position
+        if Vector2(delta.x,delta.z).length() <= .16 and absf(delta.y) <= .26:
+            next += 1
+            continue
+        actor._yaw = atan2(-delta.x,-delta.z)
+        actor.rotation.y = actor._yaw
+        await get_tree().physics_frame
+        frames += 1
+        var step := actor.global_position - previous
+        max_step = maxf(max_step,Vector2(step.x,step.z).length())
+        previous = actor.global_position
+    Input.action_release("move_forward")
+    actor.set_physics_process(false)
+    actor.velocity = Vector3.ZERO
+    var diff := actor.global_position - goal
+    return {"passed": not path.is_empty() and next == path.size() and Vector2(diff.x,diff.z).length() < .22 and absf(diff.y) < .18,
+        "frames":frames,"max_horizontal_step":max_step,"position":actor.global_position,"endpoint_gap":diff.length(),"points_completed":next,"points":path.size()}
+
 static func _length(path: PackedVector3Array) -> float:
     var total := 0.0
     for i in range(1, path.size()):

@@ -43,3 +43,5 @@ python3 tools/villa_m1/build_full_villa_spec.py && python3 tools/villa_m1/render
 ### Run 2 — 失败（外门向西院开启）
 铰链修复后储藏室路线全部通过；新失败：`m1.route.courtyard_yard` 双向、`m1.route.yard_rear` 双向。书房/储藏室外门从室内推开后门板向 3 m 宽西院伸出 1.36 m，横在南北通行路径上（Player 卡在 (-9.04,-7.26) 和 (-8.72,-12.93)）。摘录 `logs/run2-exterior-leaf-failure-excerpt.txt`。
 修复：外门 portal 改为 `exterior.west → 室内`，门板向室内开启（建筑常规）。子集复跑 `courtyard_yard,yard_rear,study_yard,storage_yard`：182 checks / 0 failed。
+Run 2 全量汇总：638 checks / 15 failed，失败全部为同一外门门板问题（另含 `m1.mission.west_to_terrace.reverse` 同样卡在书房外门门板 (-9.04,-7.26)），其余 55 条 walk 方向全部通过。汇总 `logs/run2-summary.txt`。
+测试走路器的 15 s 墙钟上限对 40–50 m 整屋路线过紧（两进程并行时会提前截断），M1 测试改为 60 s 墙钟 + 按路径长度的帧上限。
