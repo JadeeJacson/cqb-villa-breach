@@ -35,7 +35,7 @@ UTF-8 CSV，17列480条：37区域×4视角=148、30门×两侧×4=240、46路�
 
 庭院stand/crouch/close/reverse四张已逐张查看，但仅是局部诊断视图，4项仍blocked。摄影视角不等于实际Player碰撞验证；站姿1.62m、蹲姿0.98m取生产Player常量。没有将截图数充当完整区域验收。
 
-- R1-ENV-001（待复现，非已确认产品根因）：站/蹲/反向图可见靠窗墙面条带状阴影。当前仅Compatibility/llvmpipe证据，需在Forward+及正常游戏光下复核，不能据此盲调生产阴影参数或宣称修复。
+- R1-VIS-001（已观察，根因未定）：Compatibility站/蹲/反向图可见靠窗墙面条带。追加同机同镜头Vulkan Forward+单帧原图后，窗侧墙面仍可见条带，地面也有细密图案/阴影伪影；不能再说只在Compatibility出现。当前两个后端均为llvmpipe软件渲染，尚未隔离光源/材质/驱动原因，不能盲调参数或宣称修复；需目标GPU复现。
 - 近景能看到长椅木条/金属支撑与花箱边缘；尚不足以签收全部背面、底面、门窗收口或材质尺度。没有确认新阻断缺陷，也没有宣称该区域无缺陷。
 - 全部图片保持整栋场景，仅环境摄影无AI/HUD；SSAO和glow按原摄影脚本关闭，shadow atlas2048、FOV75，详见index与摄影源码。不是目标画质或性能证据。
 
@@ -47,7 +47,7 @@ GitHub连接此工具只接受文本文件，故将**未经缩放/后处理的PN
 python3 docs/qa/villa-round1/screenshots/restore_png.py
 ```
 
-恢复脚本先校验SHA256再输出PNG，已本地执行并验证4张。不要把运行生成的PNG、`.godot`、`.import`或CSV翻译缓存当作生产更改提交；目录`.gdignore`阻止Godot把检查CSV误导入翻译。
+恢复脚本先校验SHA256再输出PNG，已本地执行并验证5张。不要把运行生成的PNG、`.godot`、`.import`或CSV翻译缓存当作生产更改提交；目录`.gdignore`阻止Godot把检查CSV误导入翻译。
 
 ## 实际命令
 
@@ -72,4 +72,14 @@ python3 tools/villa_m1/inspection_matrix.py check # 当前预期退出1，不能
 
 从PR23最新HEAD恢复，先补齐全仓库/资源枚举，读取既有外部、二层RESUME及规格。继续B1/一层/二层/全部既有室外平台实际站蹲近看反向巡检；补充家具、窗、楼梯对象级索引。按实测缺陷修复模型、材质、灯光并回归门扫掠与原路线；不要为了制造“修复”修改未复现问题。
 
-Forward+、目标Windows性能、整栋细部视觉、完整活跃AI任务、声音/动态门态导航、3次完整任务循环仍未验证。当前只能交进行中的检查点，不能称首轮候选版或整栋完成。不删内容、不缩小家具、不放宽碰撞、不降低断言、不自动合并。
+整栋Forward+视觉、目标Windows性能、整栋细部视觉、完整活跃AI任务、声音/动态门态导航、3次完整任务循环仍未验证。当前只能交进行中的检查点，不能称首轮候选版或整栋完成。不删内容、不缩小家具、不放宽碰撞、不降低断言、不自动合并。
+
+## 追加：软件Forward+实际探测
+
+安装vulkan-loader及mesa-vulkan-drivers后，Vulkan1.3.289 / Forward+ / llvmpipe实际启动，正常夜景同镜头庭院站姿960×540截图保存成功、退出0。**不是物理GPU性能证据，也不是整栋Forward+验收。** 原图为screenshots/courtyard-stand-forward-plus.png.base64；与另外4张一起通过restore_png.py还原并校验。R1-VIS-001仍保留，矩阵不改通过。
+
+首次命令误用`gl_forward_plus`被Godot拒绝，保留forward-plus-probe-cli-red.log；改为正确`forward_plus`后成功，见forward-plus-probe.log。参数错误不记为产品失败。
+
+```bash
+DISPLAY=:99 XDG_RUNTIME_DIR=/data/xdg LP_NUM_THREADS=2 VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json ROUND1_ART_OUTPUT=/data/qa-round1/forward-plus ROUND1_ART_VIEWS=courtyard-stand timeout 180 "$G" --path . --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 res://scenes/dev/capture_villa_round1.tscn
+```

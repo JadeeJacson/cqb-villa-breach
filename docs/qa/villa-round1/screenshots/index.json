@@ -31,6 +31,19 @@
       "name": "courtyard-stand.png",
       "sha256": "569d32044529a63f0a45f74a6ce150f7ff1c6391c9a4652fbe2244a0796ba215",
       "bytes": 420749
+    },
+    {
+      "name": "courtyard-stand-forward-plus.png",
+      "sha256": "7de1966e47de1de6c44e49989ab62ea5b50b1d0af2538ff9b4ddc9555af8c635",
+      "bytes": 475816,
+      "renderer": "Vulkan1.3.289 Forward+ / Mesa24.2.6 llvmpipe LLVM15 (software)",
+      "scene": "res://scenes/dev/capture_villa_round1.tscn",
+      "camera": [
+        -7.4,
+        1.62,
+        -3.65
+      ]
     }
-  ]
+  ],
+  "note": "First four images Compatibility; the forward-plus-named image uses software Vulkan. No Windows hardware/performance acceptance."
 }
