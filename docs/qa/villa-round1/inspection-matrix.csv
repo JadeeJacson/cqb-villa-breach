@@ -1,0 +1,481 @@
+check_id,kind,floor,region,label,object_location,view,status,severity,issue,repair_commit,evidence_commit,scene,renderer,lighting,screenshot_or_log,retest_status
+region/villa.living/stand,region,1f,villa.living,客厅,"[-8, 0, -3, 5]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.living/crouch,region,1f,villa.living,客厅,"[-8, 0, -3, 5]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.living/close,region,1f,villa.living,客厅,"[-8, 0, -3, 5]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.living/reverse,region,1f,villa.living,客厅,"[-8, 0, -3, 5]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.entry/stand,region,1f,villa.entry,玄关,"[-4, 0, 5, 8]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.entry/crouch,region,1f,villa.entry,玄关,"[-4, 0, 5, 8]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.entry/close,region,1f,villa.entry,玄关,"[-4, 0, 5, 8]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.entry/reverse,region,1f,villa.entry,玄关,"[-4, 0, 5, 8]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.dining/stand,region,1f,villa.dining,餐厅,"[0, 6, -3, 4]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.dining/crouch,region,1f,villa.dining,餐厅,"[0, 6, -3, 4]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.dining/close,region,1f,villa.dining,餐厅,"[0, 6, -3, 4]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.dining/reverse,region,1f,villa.dining,餐厅,"[0, 6, -3, 4]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.gallery/stand,region,1f,villa.gallery,廊道,"[0, 6, 4, 8]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.gallery/crouch,region,1f,villa.gallery,廊道,"[0, 6, 4, 8]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.gallery/close,region,1f,villa.gallery,廊道,"[0, 6, 4, 8]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.gallery/reverse,region,1f,villa.gallery,廊道,"[0, 6, 4, 8]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.lower/stand,region,1f,villa.lower,梯底,"[6, 9, 4, 8]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.lower/crouch,region,1f,villa.lower,梯底,"[6, 9, 4, 8]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.lower/close,region,1f,villa.lower,梯底,"[6, 9, 4, 8]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.lower/reverse,region,1f,villa.lower,梯底,"[6, 9, 4, 8]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.upper/stand,region,2f,villa.upper,梯顶,"[6, 9, -5, -2.8]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.upper/crouch,region,2f,villa.upper,梯顶,"[6, 9, -5, -2.8]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.upper/close,region,2f,villa.upper,梯顶,"[6, 9, -5, -2.8]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.upper/reverse,region,2f,villa.upper,梯顶,"[6, 9, -5, -2.8]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.upper_gallery/stand,region,2f,villa.upper_gallery,上层廊道,"[0, 6, -5, -2.8]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.upper_gallery/crouch,region,2f,villa.upper_gallery,上层廊道,"[0, 6, -5, -2.8]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.upper_gallery/close,region,2f,villa.upper_gallery,上层廊道,"[0, 6, -5, -2.8]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/villa.upper_gallery/reverse,region,2f,villa.upper_gallery,上层廊道,"[0, 6, -5, -2.8]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.kitchen/stand,region,1f,service.kitchen,厨房,"[0, 6, -7, -3]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.kitchen/crouch,region,1f,service.kitchen,厨房,"[0, 6, -7, -3]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.kitchen/close,region,1f,service.kitchen,厨房,"[0, 6, -7, -3]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.kitchen/reverse,region,1f,service.kitchen,厨房,"[0, 6, -7, -3]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.service_hall/stand,region,1f,service.service_hall,服务廊道,"[6, 9, -7, -3]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.service_hall/crouch,region,1f,service.service_hall,服务廊道,"[6, 9, -7, -3]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.service_hall/close,region,1f,service.service_hall,服务廊道,"[6, 9, -7, -3]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.service_hall/reverse,region,1f,service.service_hall,服务廊道,"[6, 9, -7, -3]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.utility/stand,region,1f,service.utility,设备间,"[6, 9, -10, -7]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.utility/crouch,region,1f,service.utility,设备间,"[6, 9, -10, -7]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.utility/close,region,1f,service.utility,设备间,"[6, 9, -10, -7]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.utility/reverse,region,1f,service.utility,设备间,"[6, 9, -10, -7]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.garage/stand,region,1f,service.garage,车库,"[0, 6, -14, -7]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.garage/crouch,region,1f,service.garage,车库,"[0, 6, -14, -7]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.garage/close,region,1f,service.garage,车库,"[0, 6, -14, -7]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/service.garage/reverse,region,1f,service.garage,车库,"[0, 6, -14, -7]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.front/stand,region,1f,exterior.front,front入口外平台,"[-4, 0, 8, 10.3]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.front/crouch,region,1f,exterior.front,front入口外平台,"[-4, 0, 8, 10.3]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.front/close,region,1f,exterior.front,front入口外平台,"[-4, 0, 8, 10.3]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.front/reverse,region,1f,exterior.front,front入口外平台,"[-4, 0, 8, 10.3]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.rear/stand,region,1f,exterior.rear,rear入口外平台,"[0, 6, -16, -14]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.rear/crouch,region,1f,exterior.rear,rear入口外平台,"[0, 6, -16, -14]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.rear/close,region,1f,exterior.rear,rear入口外平台,"[0, 6, -16, -14]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.rear/reverse,region,1f,exterior.rear,rear入口外平台,"[0, 6, -16, -14]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.side/stand,region,1f,exterior.side,side入口外平台,"[9, 11, -7, -3]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.side/crouch,region,1f,exterior.side,side入口外平台,"[9, 11, -7, -3]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.side/close,region,1f,exterior.side,side入口外平台,"[9, 11, -7, -3]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.side/reverse,region,1f,exterior.side,side入口外平台,"[9, 11, -7, -3]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/west.hall/stand,region,1f,west.hall,西翼走廊,"[-2.2, 0, -11, -3]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/west.hall/crouch,region,1f,west.hall,西翼走廊,"[-2.2, 0, -11, -3]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/west.hall/close,region,1f,west.hall,西翼走廊,"[-2.2, 0, -11, -3]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/west.hall/reverse,region,1f,west.hall,西翼走廊,"[-2.2, 0, -11, -3]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/west.study/stand,region,1f,west.study,书房,"[-8, -2.2, -11, -6]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/west.study/crouch,region,1f,west.study,书房,"[-8, -2.2, -11, -6]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/west.study/close,region,1f,west.study,书房,"[-8, -2.2, -11, -6]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/west.study/reverse,region,1f,west.study,书房,"[-8, -2.2, -11, -6]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/west.storage/stand,region,1f,west.storage,储藏室,"[-8, 0, -14, -11]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/west.storage/crouch,region,1f,west.storage,储藏室,"[-8, 0, -14, -11]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/west.storage/close,region,1f,west.storage,储藏室,"[-8, 0, -14, -11]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/west.storage/reverse,region,1f,west.storage,储藏室,"[-8, 0, -14, -11]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.courtyard/stand,region,1f,exterior.courtyard,内院廊下,"[-8, -2.2, -6, -3]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.courtyard/crouch,region,1f,exterior.courtyard,内院廊下,"[-8, -2.2, -6, -3]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.courtyard/close,region,1f,exterior.courtyard,内院廊下,"[-8, -2.2, -6, -3]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.courtyard/reverse,region,1f,exterior.courtyard,内院廊下,"[-8, -2.2, -6, -3]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.west/stand,region,1f,exterior.west,西院,"[-11, -8, -16, -3]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.west/crouch,region,1f,exterior.west,西院,"[-11, -8, -16, -3]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.west/close,region,1f,exterior.west,西院,"[-11, -8, -16, -3]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.west/reverse,region,1f,exterior.west,西院,"[-11, -8, -16, -3]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.rear_west/stand,region,1f,exterior.rear_west,后院西段,"[-8, 0, -16, -14]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.rear_west/crouch,region,1f,exterior.rear_west,后院西段,"[-8, 0, -16, -14]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.rear_west/close,region,1f,exterior.rear_west,后院西段,"[-8, 0, -16, -14]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/exterior.rear_west/reverse,region,1f,exterior.rear_west,后院西段,"[-8, 0, -16, -14]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.west_hall/stand,region,2f,upper.west_hall,二层西走廊,"[-2.2, 0, -10.6, -2.8]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.west_hall/crouch,region,2f,upper.west_hall,二层西走廊,"[-2.2, 0, -10.6, -2.8]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.west_hall/close,region,2f,upper.west_hall,二层西走廊,"[-2.2, 0, -10.6, -2.8]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.west_hall/reverse,region,2f,upper.west_hall,二层西走廊,"[-2.2, 0, -10.6, -2.8]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.bedroom_b/stand,region,2f,upper.bedroom_b,次卧,"[-8, -2.2, -6.8, -2.8]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.bedroom_b/crouch,region,2f,upper.bedroom_b,次卧,"[-8, -2.2, -6.8, -2.8]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.bedroom_b/close,region,2f,upper.bedroom_b,次卧,"[-8, -2.2, -6.8, -2.8]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.bedroom_b/reverse,region,2f,upper.bedroom_b,次卧,"[-8, -2.2, -6.8, -2.8]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.bath/stand,region,2f,upper.bath,公共浴室,"[-8, -2.2, -10.6, -6.8]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.bath/crouch,region,2f,upper.bath,公共浴室,"[-8, -2.2, -10.6, -6.8]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.bath/close,region,2f,upper.bath,公共浴室,"[-8, -2.2, -10.6, -6.8]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.bath/reverse,region,2f,upper.bath,公共浴室,"[-8, -2.2, -10.6, -6.8]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.master/stand,region,2f,upper.master,主卧,"[-8, 0, -2.8, 2.2]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.master/crouch,region,2f,upper.master,主卧,"[-8, 0, -2.8, 2.2]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.master/close,region,2f,upper.master,主卧,"[-8, 0, -2.8, 2.2]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.master/reverse,region,2f,upper.master,主卧,"[-8, 0, -2.8, 2.2]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.closet/stand,region,2f,upper.closet,主卧衣帽间,"[-8, -4, 2.2, 5]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.closet/crouch,region,2f,upper.closet,主卧衣帽间,"[-8, -4, 2.2, 5]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.closet/close,region,2f,upper.closet,主卧衣帽间,"[-8, -4, 2.2, 5]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.closet/reverse,region,2f,upper.closet,主卧衣帽间,"[-8, -4, 2.2, 5]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.master_bath/stand,region,2f,upper.master_bath,主卧浴室,"[-4, 0, 2.2, 5]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.master_bath/crouch,region,2f,upper.master_bath,主卧浴室,"[-4, 0, 2.2, 5]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.master_bath/close,region,2f,upper.master_bath,主卧浴室,"[-4, 0, 2.2, 5]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.master_bath/reverse,region,2f,upper.master_bath,主卧浴室,"[-4, 0, 2.2, 5]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.lounge/stand,region,2f,upper.lounge,二层起居室,"[0, 6, -2.8, 4]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.lounge/crouch,region,2f,upper.lounge,二层起居室,"[0, 6, -2.8, 4]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.lounge/close,region,2f,upper.lounge,二层起居室,"[0, 6, -2.8, 4]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.lounge/reverse,region,2f,upper.lounge,二层起居室,"[0, 6, -2.8, 4]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.terrace/stand,region,2f,upper.terrace,南露台,"[0, 6, 4, 8]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.terrace/crouch,region,2f,upper.terrace,南露台,"[0, 6, 4, 8]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.terrace/close,region,2f,upper.terrace,南露台,"[0, 6, 4, 8]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.terrace/reverse,region,2f,upper.terrace,南露台,"[0, 6, 4, 8]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.north_bedroom/stand,region,2f,upper.north_bedroom,北卧室,"[0, 6, -10.6, -5]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.north_bedroom/crouch,region,2f,upper.north_bedroom,北卧室,"[0, 6, -10.6, -5]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.north_bedroom/close,region,2f,upper.north_bedroom,北卧室,"[0, 6, -10.6, -5]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/upper.north_bedroom/reverse,region,2f,upper.north_bedroom,北卧室,"[0, 6, -10.6, -5]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.arrival/stand,region,b1,b1.arrival,梯底分流厅,"[-9, -3, -9, -5]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.arrival/crouch,region,b1,b1.arrival,梯底分流厅,"[-9, -3, -9, -5]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.arrival/close,region,b1,b1.arrival,梯底分流厅,"[-9, -3, -9, -5]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.arrival/reverse,region,b1,b1.arrival,梯底分流厅,"[-9, -3, -9, -5]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.wine/stand,region,b1,b1.wine,酒窖,"[-3, 0, -9, -2]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.wine/crouch,region,b1,b1.wine,酒窖,"[-3, 0, -9, -2]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.wine/close,region,b1,b1.wine,酒窖,"[-3, 0, -9, -2]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.wine/reverse,region,b1,b1.wine,酒窖,"[-3, 0, -9, -2]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.lounge/stand,region,b1,b1.lounge,地下多用途室,"[-9, -3, -5, -2]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.lounge/crouch,region,b1,b1.lounge,地下多用途室,"[-9, -3, -5, -2]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.lounge/close,region,b1,b1.lounge,地下多用途室,"[-9, -3, -5, -2]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.lounge/reverse,region,b1,b1.lounge,地下多用途室,"[-9, -3, -5, -2]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.store/stand,region,b1,b1.store,储藏间,"[-9, -4.5, -11, -9]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.store/crouch,region,b1,b1.store,储藏间,"[-9, -4.5, -11, -9]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.store/close,region,b1,b1.store,储藏间,"[-9, -4.5, -11, -9]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.store/reverse,region,b1,b1.store,储藏间,"[-9, -4.5, -11, -9]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.utility/stand,region,b1,b1.utility,设备／洗衣间,"[-9, -4.5, -14, -11]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.utility/crouch,region,b1,b1.utility,设备／洗衣间,"[-9, -4.5, -14, -11]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.utility/close,region,b1,b1.utility,设备／洗衣间,"[-9, -4.5, -14, -11]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.utility/reverse,region,b1,b1.utility,设备／洗衣间,"[-9, -4.5, -14, -11]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.hall/stand,region,b1,b1.hall,后勤分流厅,"[-4.5, 0, -11, -9]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.hall/crouch,region,b1,b1.hall,后勤分流厅,"[-4.5, 0, -11, -9]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.hall/close,region,b1,b1.hall,后勤分流厅,"[-4.5, 0, -11, -9]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.hall/reverse,region,b1,b1.hall,后勤分流厅,"[-4.5, 0, -11, -9]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.target/stand,region,b1,b1.target,档案／贵重物室,"[-4.5, 0, -14, -11]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.target/crouch,region,b1,b1.target,档案／贵重物室,"[-4.5, 0, -14, -11]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.target/close,region,b1,b1.target,档案／贵重物室,"[-4.5, 0, -14, -11]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.target/reverse,region,b1,b1.target,档案／贵重物室,"[-4.5, 0, -14, -11]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.lightwell/stand,region,b1,b1.lightwell,下沉入口平台,"[-10.9, -9, -14, -11.7]",stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.lightwell/crouch,region,b1,b1.lightwell,下沉入口平台,"[-10.9, -9, -14, -11.7]",crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.lightwell/close,region,b1,b1.lightwell,下沉入口平台,"[-10.9, -9, -14, -11.7]",close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+region/b1.lightwell/reverse,region,b1,b1.lightwell,下沉入口平台,"[-10.9, -9, -14, -11.7]",reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/p.entry/from/stand,door,1f,villa.entry,p.entry,"{""start"": [-2.3, 0, 5.7], ""end"": [-2.3, 0, 4.3]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/p.entry/from/crouch,door,1f,villa.entry,p.entry,"{""start"": [-2.3, 0, 5.7], ""end"": [-2.3, 0, 4.3]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/p.entry/from/close,door,1f,villa.entry,p.entry,"{""start"": [-2.3, 0, 5.7], ""end"": [-2.3, 0, 4.3]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/p.entry/from/reverse,door,1f,villa.entry,p.entry,"{""start"": [-2.3, 0, 5.7], ""end"": [-2.3, 0, 4.3]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/p.entry/to/stand,door,1f,villa.living,p.entry,"{""start"": [-2.3, 0, 5.7], ""end"": [-2.3, 0, 4.3]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/p.entry/to/crouch,door,1f,villa.living,p.entry,"{""start"": [-2.3, 0, 5.7], ""end"": [-2.3, 0, 4.3]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/p.entry/to/close,door,1f,villa.living,p.entry,"{""start"": [-2.3, 0, 5.7], ""end"": [-2.3, 0, 4.3]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/p.entry/to/reverse,door,1f,villa.living,p.entry,"{""start"": [-2.3, 0, 5.7], ""end"": [-2.3, 0, 4.3]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.front/from/stand,door,1f,exterior.front,service.front,"{""start"": [-2.0, 0, 8.7], ""end"": [-2.0, 0, 7.3]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.front/from/crouch,door,1f,exterior.front,service.front,"{""start"": [-2.0, 0, 8.7], ""end"": [-2.0, 0, 7.3]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.front/from/close,door,1f,exterior.front,service.front,"{""start"": [-2.0, 0, 8.7], ""end"": [-2.0, 0, 7.3]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.front/from/reverse,door,1f,exterior.front,service.front,"{""start"": [-2.0, 0, 8.7], ""end"": [-2.0, 0, 7.3]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.front/to/stand,door,1f,villa.entry,service.front,"{""start"": [-2.0, 0, 8.7], ""end"": [-2.0, 0, 7.3]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.front/to/crouch,door,1f,villa.entry,service.front,"{""start"": [-2.0, 0, 8.7], ""end"": [-2.0, 0, 7.3]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.front/to/close,door,1f,villa.entry,service.front,"{""start"": [-2.0, 0, 8.7], ""end"": [-2.0, 0, 7.3]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.front/to/reverse,door,1f,villa.entry,service.front,"{""start"": [-2.0, 0, 8.7], ""end"": [-2.0, 0, 7.3]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.dining_kitchen/from/stand,door,1f,villa.dining,service.dining_kitchen,"{""start"": [1.5, 0, -2.3], ""end"": [1.5, 0, -3.7]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.dining_kitchen/from/crouch,door,1f,villa.dining,service.dining_kitchen,"{""start"": [1.5, 0, -2.3], ""end"": [1.5, 0, -3.7]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.dining_kitchen/from/close,door,1f,villa.dining,service.dining_kitchen,"{""start"": [1.5, 0, -2.3], ""end"": [1.5, 0, -3.7]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.dining_kitchen/from/reverse,door,1f,villa.dining,service.dining_kitchen,"{""start"": [1.5, 0, -2.3], ""end"": [1.5, 0, -3.7]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.dining_kitchen/to/stand,door,1f,service.kitchen,service.dining_kitchen,"{""start"": [1.5, 0, -2.3], ""end"": [1.5, 0, -3.7]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.dining_kitchen/to/crouch,door,1f,service.kitchen,service.dining_kitchen,"{""start"": [1.5, 0, -2.3], ""end"": [1.5, 0, -3.7]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.dining_kitchen/to/close,door,1f,service.kitchen,service.dining_kitchen,"{""start"": [1.5, 0, -2.3], ""end"": [1.5, 0, -3.7]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.dining_kitchen/to/reverse,door,1f,service.kitchen,service.dining_kitchen,"{""start"": [1.5, 0, -2.3], ""end"": [1.5, 0, -3.7]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_hall/from/stand,door,1f,service.kitchen,service.kitchen_hall,"{""start"": [5.3, 0, -5.0], ""end"": [6.7, 0, -5.0]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_hall/from/crouch,door,1f,service.kitchen,service.kitchen_hall,"{""start"": [5.3, 0, -5.0], ""end"": [6.7, 0, -5.0]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_hall/from/close,door,1f,service.kitchen,service.kitchen_hall,"{""start"": [5.3, 0, -5.0], ""end"": [6.7, 0, -5.0]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_hall/from/reverse,door,1f,service.kitchen,service.kitchen_hall,"{""start"": [5.3, 0, -5.0], ""end"": [6.7, 0, -5.0]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_hall/to/stand,door,1f,service.service_hall,service.kitchen_hall,"{""start"": [5.3, 0, -5.0], ""end"": [6.7, 0, -5.0]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_hall/to/crouch,door,1f,service.service_hall,service.kitchen_hall,"{""start"": [5.3, 0, -5.0], ""end"": [6.7, 0, -5.0]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_hall/to/close,door,1f,service.service_hall,service.kitchen_hall,"{""start"": [5.3, 0, -5.0], ""end"": [6.7, 0, -5.0]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_hall/to/reverse,door,1f,service.service_hall,service.kitchen_hall,"{""start"": [5.3, 0, -5.0], ""end"": [6.7, 0, -5.0]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_garage/from/stand,door,1f,service.kitchen,service.kitchen_garage,"{""start"": [1.5, 0, -6.3], ""end"": [1.5, 0, -7.7]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_garage/from/crouch,door,1f,service.kitchen,service.kitchen_garage,"{""start"": [1.5, 0, -6.3], ""end"": [1.5, 0, -7.7]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_garage/from/close,door,1f,service.kitchen,service.kitchen_garage,"{""start"": [1.5, 0, -6.3], ""end"": [1.5, 0, -7.7]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_garage/from/reverse,door,1f,service.kitchen,service.kitchen_garage,"{""start"": [1.5, 0, -6.3], ""end"": [1.5, 0, -7.7]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_garage/to/stand,door,1f,service.garage,service.kitchen_garage,"{""start"": [1.5, 0, -6.3], ""end"": [1.5, 0, -7.7]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_garage/to/crouch,door,1f,service.garage,service.kitchen_garage,"{""start"": [1.5, 0, -6.3], ""end"": [1.5, 0, -7.7]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_garage/to/close,door,1f,service.garage,service.kitchen_garage,"{""start"": [1.5, 0, -6.3], ""end"": [1.5, 0, -7.7]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.kitchen_garage/to/reverse,door,1f,service.garage,service.kitchen_garage,"{""start"": [1.5, 0, -6.3], ""end"": [1.5, 0, -7.7]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.side/from/stand,door,1f,exterior.side,service.side,"{""start"": [9.7, 0, -6.0], ""end"": [8.3, 0, -6.0]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.side/from/crouch,door,1f,exterior.side,service.side,"{""start"": [9.7, 0, -6.0], ""end"": [8.3, 0, -6.0]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.side/from/close,door,1f,exterior.side,service.side,"{""start"": [9.7, 0, -6.0], ""end"": [8.3, 0, -6.0]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.side/from/reverse,door,1f,exterior.side,service.side,"{""start"": [9.7, 0, -6.0], ""end"": [8.3, 0, -6.0]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.side/to/stand,door,1f,service.service_hall,service.side,"{""start"": [9.7, 0, -6.0], ""end"": [8.3, 0, -6.0]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.side/to/crouch,door,1f,service.service_hall,service.side,"{""start"": [9.7, 0, -6.0], ""end"": [8.3, 0, -6.0]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.side/to/close,door,1f,service.service_hall,service.side,"{""start"": [9.7, 0, -6.0], ""end"": [8.3, 0, -6.0]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.side/to/reverse,door,1f,service.service_hall,service.side,"{""start"": [9.7, 0, -6.0], ""end"": [8.3, 0, -6.0]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.hall_utility/from/stand,door,1f,service.service_hall,service.hall_utility,"{""start"": [7.5, 0, -6.3], ""end"": [7.5, 0, -7.7]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.hall_utility/from/crouch,door,1f,service.service_hall,service.hall_utility,"{""start"": [7.5, 0, -6.3], ""end"": [7.5, 0, -7.7]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.hall_utility/from/close,door,1f,service.service_hall,service.hall_utility,"{""start"": [7.5, 0, -6.3], ""end"": [7.5, 0, -7.7]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.hall_utility/from/reverse,door,1f,service.service_hall,service.hall_utility,"{""start"": [7.5, 0, -6.3], ""end"": [7.5, 0, -7.7]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.hall_utility/to/stand,door,1f,service.utility,service.hall_utility,"{""start"": [7.5, 0, -6.3], ""end"": [7.5, 0, -7.7]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.hall_utility/to/crouch,door,1f,service.utility,service.hall_utility,"{""start"": [7.5, 0, -6.3], ""end"": [7.5, 0, -7.7]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.hall_utility/to/close,door,1f,service.utility,service.hall_utility,"{""start"": [7.5, 0, -6.3], ""end"": [7.5, 0, -7.7]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.hall_utility/to/reverse,door,1f,service.utility,service.hall_utility,"{""start"": [7.5, 0, -6.3], ""end"": [7.5, 0, -7.7]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.rear/from/stand,door,1f,exterior.rear,service.rear,"{""start"": [1.5, 0, -14.7], ""end"": [1.5, 0, -13.3]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.rear/from/crouch,door,1f,exterior.rear,service.rear,"{""start"": [1.5, 0, -14.7], ""end"": [1.5, 0, -13.3]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.rear/from/close,door,1f,exterior.rear,service.rear,"{""start"": [1.5, 0, -14.7], ""end"": [1.5, 0, -13.3]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.rear/from/reverse,door,1f,exterior.rear,service.rear,"{""start"": [1.5, 0, -14.7], ""end"": [1.5, 0, -13.3]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.rear/to/stand,door,1f,service.garage,service.rear,"{""start"": [1.5, 0, -14.7], ""end"": [1.5, 0, -13.3]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.rear/to/crouch,door,1f,service.garage,service.rear,"{""start"": [1.5, 0, -14.7], ""end"": [1.5, 0, -13.3]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.rear/to/close,door,1f,service.garage,service.rear,"{""start"": [1.5, 0, -14.7], ""end"": [1.5, 0, -13.3]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/service.rear/to/reverse,door,1f,service.garage,service.rear,"{""start"": [1.5, 0, -14.7], ""end"": [1.5, 0, -13.3]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.living_hall/from/stand,door,1f,west.hall,m1.living_hall,"{""start"": [-1.1, 0.0, -3.7], ""end"": [-1.1, 0.0, -2.3]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.living_hall/from/crouch,door,1f,west.hall,m1.living_hall,"{""start"": [-1.1, 0.0, -3.7], ""end"": [-1.1, 0.0, -2.3]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.living_hall/from/close,door,1f,west.hall,m1.living_hall,"{""start"": [-1.1, 0.0, -3.7], ""end"": [-1.1, 0.0, -2.3]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.living_hall/from/reverse,door,1f,west.hall,m1.living_hall,"{""start"": [-1.1, 0.0, -3.7], ""end"": [-1.1, 0.0, -2.3]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.living_hall/to/stand,door,1f,villa.living,m1.living_hall,"{""start"": [-1.1, 0.0, -3.7], ""end"": [-1.1, 0.0, -2.3]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.living_hall/to/crouch,door,1f,villa.living,m1.living_hall,"{""start"": [-1.1, 0.0, -3.7], ""end"": [-1.1, 0.0, -2.3]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.living_hall/to/close,door,1f,villa.living,m1.living_hall,"{""start"": [-1.1, 0.0, -3.7], ""end"": [-1.1, 0.0, -2.3]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.living_hall/to/reverse,door,1f,villa.living,m1.living_hall,"{""start"": [-1.1, 0.0, -3.7], ""end"": [-1.1, 0.0, -2.3]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_courtyard/from/stand,door,1f,west.hall,m1.hall_courtyard,"{""start"": [-1.5, 0.0, -4.5], ""end"": [-2.9, 0.0, -4.5]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_courtyard/from/crouch,door,1f,west.hall,m1.hall_courtyard,"{""start"": [-1.5, 0.0, -4.5], ""end"": [-2.9, 0.0, -4.5]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_courtyard/from/close,door,1f,west.hall,m1.hall_courtyard,"{""start"": [-1.5, 0.0, -4.5], ""end"": [-2.9, 0.0, -4.5]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_courtyard/from/reverse,door,1f,west.hall,m1.hall_courtyard,"{""start"": [-1.5, 0.0, -4.5], ""end"": [-2.9, 0.0, -4.5]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_courtyard/to/stand,door,1f,exterior.courtyard,m1.hall_courtyard,"{""start"": [-1.5, 0.0, -4.5], ""end"": [-2.9, 0.0, -4.5]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_courtyard/to/crouch,door,1f,exterior.courtyard,m1.hall_courtyard,"{""start"": [-1.5, 0.0, -4.5], ""end"": [-2.9, 0.0, -4.5]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_courtyard/to/close,door,1f,exterior.courtyard,m1.hall_courtyard,"{""start"": [-1.5, 0.0, -4.5], ""end"": [-2.9, 0.0, -4.5]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_courtyard/to/reverse,door,1f,exterior.courtyard,m1.hall_courtyard,"{""start"": [-1.5, 0.0, -4.5], ""end"": [-2.9, 0.0, -4.5]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_study/from/stand,door,1f,west.hall,m1.hall_study,"{""start"": [-1.5, 0.0, -8.5], ""end"": [-2.9, 0.0, -8.5]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_study/from/crouch,door,1f,west.hall,m1.hall_study,"{""start"": [-1.5, 0.0, -8.5], ""end"": [-2.9, 0.0, -8.5]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_study/from/close,door,1f,west.hall,m1.hall_study,"{""start"": [-1.5, 0.0, -8.5], ""end"": [-2.9, 0.0, -8.5]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_study/from/reverse,door,1f,west.hall,m1.hall_study,"{""start"": [-1.5, 0.0, -8.5], ""end"": [-2.9, 0.0, -8.5]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_study/to/stand,door,1f,west.study,m1.hall_study,"{""start"": [-1.5, 0.0, -8.5], ""end"": [-2.9, 0.0, -8.5]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_study/to/crouch,door,1f,west.study,m1.hall_study,"{""start"": [-1.5, 0.0, -8.5], ""end"": [-2.9, 0.0, -8.5]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_study/to/close,door,1f,west.study,m1.hall_study,"{""start"": [-1.5, 0.0, -8.5], ""end"": [-2.9, 0.0, -8.5]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_study/to/reverse,door,1f,west.study,m1.hall_study,"{""start"": [-1.5, 0.0, -8.5], ""end"": [-2.9, 0.0, -8.5]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_storage/from/stand,door,1f,west.hall,m1.hall_storage,"{""start"": [-1.1, 0.0, -10.3], ""end"": [-1.1, 0.0, -11.7]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_storage/from/crouch,door,1f,west.hall,m1.hall_storage,"{""start"": [-1.1, 0.0, -10.3], ""end"": [-1.1, 0.0, -11.7]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_storage/from/close,door,1f,west.hall,m1.hall_storage,"{""start"": [-1.1, 0.0, -10.3], ""end"": [-1.1, 0.0, -11.7]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_storage/from/reverse,door,1f,west.hall,m1.hall_storage,"{""start"": [-1.1, 0.0, -10.3], ""end"": [-1.1, 0.0, -11.7]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_storage/to/stand,door,1f,west.storage,m1.hall_storage,"{""start"": [-1.1, 0.0, -10.3], ""end"": [-1.1, 0.0, -11.7]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_storage/to/crouch,door,1f,west.storage,m1.hall_storage,"{""start"": [-1.1, 0.0, -10.3], ""end"": [-1.1, 0.0, -11.7]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_storage/to/close,door,1f,west.storage,m1.hall_storage,"{""start"": [-1.1, 0.0, -10.3], ""end"": [-1.1, 0.0, -11.7]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_storage/to/reverse,door,1f,west.storage,m1.hall_storage,"{""start"": [-1.1, 0.0, -10.3], ""end"": [-1.1, 0.0, -11.7]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.study_yard/from/stand,door,1f,exterior.west,m1.study_yard,"{""start"": [-8.7, 0.0, -8.5], ""end"": [-7.3, 0.0, -8.5]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.study_yard/from/crouch,door,1f,exterior.west,m1.study_yard,"{""start"": [-8.7, 0.0, -8.5], ""end"": [-7.3, 0.0, -8.5]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.study_yard/from/close,door,1f,exterior.west,m1.study_yard,"{""start"": [-8.7, 0.0, -8.5], ""end"": [-7.3, 0.0, -8.5]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.study_yard/from/reverse,door,1f,exterior.west,m1.study_yard,"{""start"": [-8.7, 0.0, -8.5], ""end"": [-7.3, 0.0, -8.5]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.study_yard/to/stand,door,1f,west.study,m1.study_yard,"{""start"": [-8.7, 0.0, -8.5], ""end"": [-7.3, 0.0, -8.5]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.study_yard/to/crouch,door,1f,west.study,m1.study_yard,"{""start"": [-8.7, 0.0, -8.5], ""end"": [-7.3, 0.0, -8.5]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.study_yard/to/close,door,1f,west.study,m1.study_yard,"{""start"": [-8.7, 0.0, -8.5], ""end"": [-7.3, 0.0, -8.5]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.study_yard/to/reverse,door,1f,west.study,m1.study_yard,"{""start"": [-8.7, 0.0, -8.5], ""end"": [-7.3, 0.0, -8.5]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.storage_yard/from/stand,door,1f,exterior.west,m1.storage_yard,"{""start"": [-8.7, 0.0, -12.5], ""end"": [-7.3, 0.0, -12.5]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.storage_yard/from/crouch,door,1f,exterior.west,m1.storage_yard,"{""start"": [-8.7, 0.0, -12.5], ""end"": [-7.3, 0.0, -12.5]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.storage_yard/from/close,door,1f,exterior.west,m1.storage_yard,"{""start"": [-8.7, 0.0, -12.5], ""end"": [-7.3, 0.0, -12.5]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.storage_yard/from/reverse,door,1f,exterior.west,m1.storage_yard,"{""start"": [-8.7, 0.0, -12.5], ""end"": [-7.3, 0.0, -12.5]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.storage_yard/to/stand,door,1f,west.storage,m1.storage_yard,"{""start"": [-8.7, 0.0, -12.5], ""end"": [-7.3, 0.0, -12.5]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.storage_yard/to/crouch,door,1f,west.storage,m1.storage_yard,"{""start"": [-8.7, 0.0, -12.5], ""end"": [-7.3, 0.0, -12.5]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.storage_yard/to/close,door,1f,west.storage,m1.storage_yard,"{""start"": [-8.7, 0.0, -12.5], ""end"": [-7.3, 0.0, -12.5]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.storage_yard/to/reverse,door,1f,west.storage,m1.storage_yard,"{""start"": [-8.7, 0.0, -12.5], ""end"": [-7.3, 0.0, -12.5]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bedroom_b/from/stand,door,2f,upper.west_hall,m1.hall_bedroom_b,"{""start"": [-1.5, 3.4, -4.8], ""end"": [-2.9, 3.4, -4.8]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bedroom_b/from/crouch,door,2f,upper.west_hall,m1.hall_bedroom_b,"{""start"": [-1.5, 3.4, -4.8], ""end"": [-2.9, 3.4, -4.8]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bedroom_b/from/close,door,2f,upper.west_hall,m1.hall_bedroom_b,"{""start"": [-1.5, 3.4, -4.8], ""end"": [-2.9, 3.4, -4.8]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bedroom_b/from/reverse,door,2f,upper.west_hall,m1.hall_bedroom_b,"{""start"": [-1.5, 3.4, -4.8], ""end"": [-2.9, 3.4, -4.8]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bedroom_b/to/stand,door,2f,upper.bedroom_b,m1.hall_bedroom_b,"{""start"": [-1.5, 3.4, -4.8], ""end"": [-2.9, 3.4, -4.8]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bedroom_b/to/crouch,door,2f,upper.bedroom_b,m1.hall_bedroom_b,"{""start"": [-1.5, 3.4, -4.8], ""end"": [-2.9, 3.4, -4.8]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bedroom_b/to/close,door,2f,upper.bedroom_b,m1.hall_bedroom_b,"{""start"": [-1.5, 3.4, -4.8], ""end"": [-2.9, 3.4, -4.8]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bedroom_b/to/reverse,door,2f,upper.bedroom_b,m1.hall_bedroom_b,"{""start"": [-1.5, 3.4, -4.8], ""end"": [-2.9, 3.4, -4.8]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bath/from/stand,door,2f,upper.west_hall,m1.hall_bath,"{""start"": [-1.5, 3.4, -8.7], ""end"": [-2.9, 3.4, -8.7]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bath/from/crouch,door,2f,upper.west_hall,m1.hall_bath,"{""start"": [-1.5, 3.4, -8.7], ""end"": [-2.9, 3.4, -8.7]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bath/from/close,door,2f,upper.west_hall,m1.hall_bath,"{""start"": [-1.5, 3.4, -8.7], ""end"": [-2.9, 3.4, -8.7]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bath/from/reverse,door,2f,upper.west_hall,m1.hall_bath,"{""start"": [-1.5, 3.4, -8.7], ""end"": [-2.9, 3.4, -8.7]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bath/to/stand,door,2f,upper.bath,m1.hall_bath,"{""start"": [-1.5, 3.4, -8.7], ""end"": [-2.9, 3.4, -8.7]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bath/to/crouch,door,2f,upper.bath,m1.hall_bath,"{""start"": [-1.5, 3.4, -8.7], ""end"": [-2.9, 3.4, -8.7]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bath/to/close,door,2f,upper.bath,m1.hall_bath,"{""start"": [-1.5, 3.4, -8.7], ""end"": [-2.9, 3.4, -8.7]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_bath/to/reverse,door,2f,upper.bath,m1.hall_bath,"{""start"": [-1.5, 3.4, -8.7], ""end"": [-2.9, 3.4, -8.7]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_master/from/stand,door,2f,upper.west_hall,m1.hall_master,"{""start"": [-1.1, 3.4, -3.5], ""end"": [-1.1, 3.4, -2.1]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_master/from/crouch,door,2f,upper.west_hall,m1.hall_master,"{""start"": [-1.1, 3.4, -3.5], ""end"": [-1.1, 3.4, -2.1]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_master/from/close,door,2f,upper.west_hall,m1.hall_master,"{""start"": [-1.1, 3.4, -3.5], ""end"": [-1.1, 3.4, -2.1]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_master/from/reverse,door,2f,upper.west_hall,m1.hall_master,"{""start"": [-1.1, 3.4, -3.5], ""end"": [-1.1, 3.4, -2.1]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_master/to/stand,door,2f,upper.master,m1.hall_master,"{""start"": [-1.1, 3.4, -3.5], ""end"": [-1.1, 3.4, -2.1]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_master/to/crouch,door,2f,upper.master,m1.hall_master,"{""start"": [-1.1, 3.4, -3.5], ""end"": [-1.1, 3.4, -2.1]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_master/to/close,door,2f,upper.master,m1.hall_master,"{""start"": [-1.1, 3.4, -3.5], ""end"": [-1.1, 3.4, -2.1]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.hall_master/to/reverse,door,2f,upper.master,m1.hall_master,"{""start"": [-1.1, 3.4, -3.5], ""end"": [-1.1, 3.4, -2.1]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_closet/from/stand,door,2f,upper.master,m1.master_closet,"{""start"": [-5.9, 3.4, 1.5], ""end"": [-5.9, 3.4, 2.9]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_closet/from/crouch,door,2f,upper.master,m1.master_closet,"{""start"": [-5.9, 3.4, 1.5], ""end"": [-5.9, 3.4, 2.9]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_closet/from/close,door,2f,upper.master,m1.master_closet,"{""start"": [-5.9, 3.4, 1.5], ""end"": [-5.9, 3.4, 2.9]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_closet/from/reverse,door,2f,upper.master,m1.master_closet,"{""start"": [-5.9, 3.4, 1.5], ""end"": [-5.9, 3.4, 2.9]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_closet/to/stand,door,2f,upper.closet,m1.master_closet,"{""start"": [-5.9, 3.4, 1.5], ""end"": [-5.9, 3.4, 2.9]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_closet/to/crouch,door,2f,upper.closet,m1.master_closet,"{""start"": [-5.9, 3.4, 1.5], ""end"": [-5.9, 3.4, 2.9]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_closet/to/close,door,2f,upper.closet,m1.master_closet,"{""start"": [-5.9, 3.4, 1.5], ""end"": [-5.9, 3.4, 2.9]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_closet/to/reverse,door,2f,upper.closet,m1.master_closet,"{""start"": [-5.9, 3.4, 1.5], ""end"": [-5.9, 3.4, 2.9]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_bath/from/stand,door,2f,upper.master,m1.master_bath,"{""start"": [-1.9, 3.4, 1.5], ""end"": [-1.9, 3.4, 2.9]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_bath/from/crouch,door,2f,upper.master,m1.master_bath,"{""start"": [-1.9, 3.4, 1.5], ""end"": [-1.9, 3.4, 2.9]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_bath/from/close,door,2f,upper.master,m1.master_bath,"{""start"": [-1.9, 3.4, 1.5], ""end"": [-1.9, 3.4, 2.9]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_bath/from/reverse,door,2f,upper.master,m1.master_bath,"{""start"": [-1.9, 3.4, 1.5], ""end"": [-1.9, 3.4, 2.9]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_bath/to/stand,door,2f,upper.master_bath,m1.master_bath,"{""start"": [-1.9, 3.4, 1.5], ""end"": [-1.9, 3.4, 2.9]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_bath/to/crouch,door,2f,upper.master_bath,m1.master_bath,"{""start"": [-1.9, 3.4, 1.5], ""end"": [-1.9, 3.4, 2.9]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_bath/to/close,door,2f,upper.master_bath,m1.master_bath,"{""start"": [-1.9, 3.4, 1.5], ""end"": [-1.9, 3.4, 2.9]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.master_bath/to/reverse,door,2f,upper.master_bath,m1.master_bath,"{""start"": [-1.9, 3.4, 1.5], ""end"": [-1.9, 3.4, 2.9]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_lounge/from/stand,door,2f,villa.upper_gallery,m1.gallery_lounge,"{""start"": [1.4, 3.4, -3.5], ""end"": [1.4, 3.4, -2.1]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_lounge/from/crouch,door,2f,villa.upper_gallery,m1.gallery_lounge,"{""start"": [1.4, 3.4, -3.5], ""end"": [1.4, 3.4, -2.1]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_lounge/from/close,door,2f,villa.upper_gallery,m1.gallery_lounge,"{""start"": [1.4, 3.4, -3.5], ""end"": [1.4, 3.4, -2.1]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_lounge/from/reverse,door,2f,villa.upper_gallery,m1.gallery_lounge,"{""start"": [1.4, 3.4, -3.5], ""end"": [1.4, 3.4, -2.1]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_lounge/to/stand,door,2f,upper.lounge,m1.gallery_lounge,"{""start"": [1.4, 3.4, -3.5], ""end"": [1.4, 3.4, -2.1]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_lounge/to/crouch,door,2f,upper.lounge,m1.gallery_lounge,"{""start"": [1.4, 3.4, -3.5], ""end"": [1.4, 3.4, -2.1]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_lounge/to/close,door,2f,upper.lounge,m1.gallery_lounge,"{""start"": [1.4, 3.4, -3.5], ""end"": [1.4, 3.4, -2.1]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_lounge/to/reverse,door,2f,upper.lounge,m1.gallery_lounge,"{""start"": [1.4, 3.4, -3.5], ""end"": [1.4, 3.4, -2.1]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.lounge_terrace/from/stand,door,2f,upper.lounge,m1.lounge_terrace,"{""start"": [3.0, 3.4, 3.3], ""end"": [3.0, 3.4, 4.7]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.lounge_terrace/from/crouch,door,2f,upper.lounge,m1.lounge_terrace,"{""start"": [3.0, 3.4, 3.3], ""end"": [3.0, 3.4, 4.7]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.lounge_terrace/from/close,door,2f,upper.lounge,m1.lounge_terrace,"{""start"": [3.0, 3.4, 3.3], ""end"": [3.0, 3.4, 4.7]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.lounge_terrace/from/reverse,door,2f,upper.lounge,m1.lounge_terrace,"{""start"": [3.0, 3.4, 3.3], ""end"": [3.0, 3.4, 4.7]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.lounge_terrace/to/stand,door,2f,upper.terrace,m1.lounge_terrace,"{""start"": [3.0, 3.4, 3.3], ""end"": [3.0, 3.4, 4.7]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.lounge_terrace/to/crouch,door,2f,upper.terrace,m1.lounge_terrace,"{""start"": [3.0, 3.4, 3.3], ""end"": [3.0, 3.4, 4.7]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.lounge_terrace/to/close,door,2f,upper.terrace,m1.lounge_terrace,"{""start"": [3.0, 3.4, 3.3], ""end"": [3.0, 3.4, 4.7]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.lounge_terrace/to/reverse,door,2f,upper.terrace,m1.lounge_terrace,"{""start"": [3.0, 3.4, 3.3], ""end"": [3.0, 3.4, 4.7]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_north_bedroom/from/stand,door,2f,villa.upper_gallery,m1.gallery_north_bedroom,"{""start"": [5.2, 3.4, -4.2], ""end"": [5.2, 3.4, -5.8]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_north_bedroom/from/crouch,door,2f,villa.upper_gallery,m1.gallery_north_bedroom,"{""start"": [5.2, 3.4, -4.2], ""end"": [5.2, 3.4, -5.8]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_north_bedroom/from/close,door,2f,villa.upper_gallery,m1.gallery_north_bedroom,"{""start"": [5.2, 3.4, -4.2], ""end"": [5.2, 3.4, -5.8]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_north_bedroom/from/reverse,door,2f,villa.upper_gallery,m1.gallery_north_bedroom,"{""start"": [5.2, 3.4, -4.2], ""end"": [5.2, 3.4, -5.8]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_north_bedroom/to/stand,door,2f,upper.north_bedroom,m1.gallery_north_bedroom,"{""start"": [5.2, 3.4, -4.2], ""end"": [5.2, 3.4, -5.8]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_north_bedroom/to/crouch,door,2f,upper.north_bedroom,m1.gallery_north_bedroom,"{""start"": [5.2, 3.4, -4.2], ""end"": [5.2, 3.4, -5.8]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_north_bedroom/to/close,door,2f,upper.north_bedroom,m1.gallery_north_bedroom,"{""start"": [5.2, 3.4, -4.2], ""end"": [5.2, 3.4, -5.8]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/m1.gallery_north_bedroom/to/reverse,door,2f,upper.north_bedroom,m1.gallery_north_bedroom,"{""start"": [5.2, 3.4, -4.2], ""end"": [5.2, 3.4, -5.8]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_wine/from/stand,door,b1,b1.arrival,b1.p.arrival_wine,"{""start"": [-3.7, -3.2, -5.8], ""end"": [-2.3, -3.2, -5.8]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_wine/from/crouch,door,b1,b1.arrival,b1.p.arrival_wine,"{""start"": [-3.7, -3.2, -5.8], ""end"": [-2.3, -3.2, -5.8]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_wine/from/close,door,b1,b1.arrival,b1.p.arrival_wine,"{""start"": [-3.7, -3.2, -5.8], ""end"": [-2.3, -3.2, -5.8]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_wine/from/reverse,door,b1,b1.arrival,b1.p.arrival_wine,"{""start"": [-3.7, -3.2, -5.8], ""end"": [-2.3, -3.2, -5.8]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_wine/to/stand,door,b1,b1.wine,b1.p.arrival_wine,"{""start"": [-3.7, -3.2, -5.8], ""end"": [-2.3, -3.2, -5.8]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_wine/to/crouch,door,b1,b1.wine,b1.p.arrival_wine,"{""start"": [-3.7, -3.2, -5.8], ""end"": [-2.3, -3.2, -5.8]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_wine/to/close,door,b1,b1.wine,b1.p.arrival_wine,"{""start"": [-3.7, -3.2, -5.8], ""end"": [-2.3, -3.2, -5.8]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_wine/to/reverse,door,b1,b1.wine,b1.p.arrival_wine,"{""start"": [-3.7, -3.2, -5.8], ""end"": [-2.3, -3.2, -5.8]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_lounge/from/stand,door,b1,b1.arrival,b1.p.arrival_lounge,"{""start"": [-5.0, -3.2, -5.7], ""end"": [-5.0, -3.2, -4.3]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_lounge/from/crouch,door,b1,b1.arrival,b1.p.arrival_lounge,"{""start"": [-5.0, -3.2, -5.7], ""end"": [-5.0, -3.2, -4.3]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_lounge/from/close,door,b1,b1.arrival,b1.p.arrival_lounge,"{""start"": [-5.0, -3.2, -5.7], ""end"": [-5.0, -3.2, -4.3]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_lounge/from/reverse,door,b1,b1.arrival,b1.p.arrival_lounge,"{""start"": [-5.0, -3.2, -5.7], ""end"": [-5.0, -3.2, -4.3]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_lounge/to/stand,door,b1,b1.lounge,b1.p.arrival_lounge,"{""start"": [-5.0, -3.2, -5.7], ""end"": [-5.0, -3.2, -4.3]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_lounge/to/crouch,door,b1,b1.lounge,b1.p.arrival_lounge,"{""start"": [-5.0, -3.2, -5.7], ""end"": [-5.0, -3.2, -4.3]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_lounge/to/close,door,b1,b1.lounge,b1.p.arrival_lounge,"{""start"": [-5.0, -3.2, -5.7], ""end"": [-5.0, -3.2, -4.3]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_lounge/to/reverse,door,b1,b1.lounge,b1.p.arrival_lounge,"{""start"": [-5.0, -3.2, -5.7], ""end"": [-5.0, -3.2, -4.3]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_store/from/stand,door,b1,b1.arrival,b1.p.arrival_store,"{""start"": [-7.9, -3.2, -8.3], ""end"": [-7.9, -3.2, -9.7]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_store/from/crouch,door,b1,b1.arrival,b1.p.arrival_store,"{""start"": [-7.9, -3.2, -8.3], ""end"": [-7.9, -3.2, -9.7]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_store/from/close,door,b1,b1.arrival,b1.p.arrival_store,"{""start"": [-7.9, -3.2, -8.3], ""end"": [-7.9, -3.2, -9.7]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_store/from/reverse,door,b1,b1.arrival,b1.p.arrival_store,"{""start"": [-7.9, -3.2, -8.3], ""end"": [-7.9, -3.2, -9.7]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_store/to/stand,door,b1,b1.store,b1.p.arrival_store,"{""start"": [-7.9, -3.2, -8.3], ""end"": [-7.9, -3.2, -9.7]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_store/to/crouch,door,b1,b1.store,b1.p.arrival_store,"{""start"": [-7.9, -3.2, -8.3], ""end"": [-7.9, -3.2, -9.7]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_store/to/close,door,b1,b1.store,b1.p.arrival_store,"{""start"": [-7.9, -3.2, -8.3], ""end"": [-7.9, -3.2, -9.7]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.arrival_store/to/reverse,door,b1,b1.store,b1.p.arrival_store,"{""start"": [-7.9, -3.2, -8.3], ""end"": [-7.9, -3.2, -9.7]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_hall/from/stand,door,b1,b1.store,b1.p.store_hall,"{""start"": [-5.2, -3.2, -10.0], ""end"": [-3.8, -3.2, -10.0]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_hall/from/crouch,door,b1,b1.store,b1.p.store_hall,"{""start"": [-5.2, -3.2, -10.0], ""end"": [-3.8, -3.2, -10.0]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_hall/from/close,door,b1,b1.store,b1.p.store_hall,"{""start"": [-5.2, -3.2, -10.0], ""end"": [-3.8, -3.2, -10.0]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_hall/from/reverse,door,b1,b1.store,b1.p.store_hall,"{""start"": [-5.2, -3.2, -10.0], ""end"": [-3.8, -3.2, -10.0]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_hall/to/stand,door,b1,b1.hall,b1.p.store_hall,"{""start"": [-5.2, -3.2, -10.0], ""end"": [-3.8, -3.2, -10.0]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_hall/to/crouch,door,b1,b1.hall,b1.p.store_hall,"{""start"": [-5.2, -3.2, -10.0], ""end"": [-3.8, -3.2, -10.0]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_hall/to/close,door,b1,b1.hall,b1.p.store_hall,"{""start"": [-5.2, -3.2, -10.0], ""end"": [-3.8, -3.2, -10.0]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_hall/to/reverse,door,b1,b1.hall,b1.p.store_hall,"{""start"": [-5.2, -3.2, -10.0], ""end"": [-3.8, -3.2, -10.0]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_wine/from/stand,door,b1,b1.hall,b1.p.hall_wine,"{""start"": [-1.0, -3.2, -9.7], ""end"": [-1.0, -3.2, -8.3]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_wine/from/crouch,door,b1,b1.hall,b1.p.hall_wine,"{""start"": [-1.0, -3.2, -9.7], ""end"": [-1.0, -3.2, -8.3]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_wine/from/close,door,b1,b1.hall,b1.p.hall_wine,"{""start"": [-1.0, -3.2, -9.7], ""end"": [-1.0, -3.2, -8.3]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_wine/from/reverse,door,b1,b1.hall,b1.p.hall_wine,"{""start"": [-1.0, -3.2, -9.7], ""end"": [-1.0, -3.2, -8.3]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_wine/to/stand,door,b1,b1.wine,b1.p.hall_wine,"{""start"": [-1.0, -3.2, -9.7], ""end"": [-1.0, -3.2, -8.3]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_wine/to/crouch,door,b1,b1.wine,b1.p.hall_wine,"{""start"": [-1.0, -3.2, -9.7], ""end"": [-1.0, -3.2, -8.3]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_wine/to/close,door,b1,b1.wine,b1.p.hall_wine,"{""start"": [-1.0, -3.2, -9.7], ""end"": [-1.0, -3.2, -8.3]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_wine/to/reverse,door,b1,b1.wine,b1.p.hall_wine,"{""start"": [-1.0, -3.2, -9.7], ""end"": [-1.0, -3.2, -8.3]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_utility/from/stand,door,b1,b1.store,b1.p.store_utility,"{""start"": [-7.0, -3.2, -10.3], ""end"": [-7.0, -3.2, -11.7]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_utility/from/crouch,door,b1,b1.store,b1.p.store_utility,"{""start"": [-7.0, -3.2, -10.3], ""end"": [-7.0, -3.2, -11.7]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_utility/from/close,door,b1,b1.store,b1.p.store_utility,"{""start"": [-7.0, -3.2, -10.3], ""end"": [-7.0, -3.2, -11.7]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_utility/from/reverse,door,b1,b1.store,b1.p.store_utility,"{""start"": [-7.0, -3.2, -10.3], ""end"": [-7.0, -3.2, -11.7]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_utility/to/stand,door,b1,b1.utility,b1.p.store_utility,"{""start"": [-7.0, -3.2, -10.3], ""end"": [-7.0, -3.2, -11.7]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_utility/to/crouch,door,b1,b1.utility,b1.p.store_utility,"{""start"": [-7.0, -3.2, -10.3], ""end"": [-7.0, -3.2, -11.7]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_utility/to/close,door,b1,b1.utility,b1.p.store_utility,"{""start"": [-7.0, -3.2, -10.3], ""end"": [-7.0, -3.2, -11.7]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.store_utility/to/reverse,door,b1,b1.utility,b1.p.store_utility,"{""start"": [-7.0, -3.2, -10.3], ""end"": [-7.0, -3.2, -11.7]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_target/from/stand,door,b1,b1.hall,b1.p.hall_target,"{""start"": [-2.0, -3.2, -10.3], ""end"": [-2.0, -3.2, -11.7]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_target/from/crouch,door,b1,b1.hall,b1.p.hall_target,"{""start"": [-2.0, -3.2, -10.3], ""end"": [-2.0, -3.2, -11.7]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_target/from/close,door,b1,b1.hall,b1.p.hall_target,"{""start"": [-2.0, -3.2, -10.3], ""end"": [-2.0, -3.2, -11.7]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_target/from/reverse,door,b1,b1.hall,b1.p.hall_target,"{""start"": [-2.0, -3.2, -10.3], ""end"": [-2.0, -3.2, -11.7]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_target/to/stand,door,b1,b1.target,b1.p.hall_target,"{""start"": [-2.0, -3.2, -10.3], ""end"": [-2.0, -3.2, -11.7]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_target/to/crouch,door,b1,b1.target,b1.p.hall_target,"{""start"": [-2.0, -3.2, -10.3], ""end"": [-2.0, -3.2, -11.7]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_target/to/close,door,b1,b1.target,b1.p.hall_target,"{""start"": [-2.0, -3.2, -10.3], ""end"": [-2.0, -3.2, -11.7]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.hall_target/to/reverse,door,b1,b1.target,b1.p.hall_target,"{""start"": [-2.0, -3.2, -10.3], ""end"": [-2.0, -3.2, -11.7]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.outside_utility/from/stand,door,b1,b1.lightwell,b1.p.outside_utility,"{""start"": [-9.7, -3.2, -13.1], ""end"": [-8.3, -3.2, -13.1]}",from:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.outside_utility/from/crouch,door,b1,b1.lightwell,b1.p.outside_utility,"{""start"": [-9.7, -3.2, -13.1], ""end"": [-8.3, -3.2, -13.1]}",from:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.outside_utility/from/close,door,b1,b1.lightwell,b1.p.outside_utility,"{""start"": [-9.7, -3.2, -13.1], ""end"": [-8.3, -3.2, -13.1]}",from:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.outside_utility/from/reverse,door,b1,b1.lightwell,b1.p.outside_utility,"{""start"": [-9.7, -3.2, -13.1], ""end"": [-8.3, -3.2, -13.1]}",from:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.outside_utility/to/stand,door,b1,b1.utility,b1.p.outside_utility,"{""start"": [-9.7, -3.2, -13.1], ""end"": [-8.3, -3.2, -13.1]}",to:stand,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.outside_utility/to/crouch,door,b1,b1.utility,b1.p.outside_utility,"{""start"": [-9.7, -3.2, -13.1], ""end"": [-8.3, -3.2, -13.1]}",to:crouch,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.outside_utility/to/close,door,b1,b1.utility,b1.p.outside_utility,"{""start"": [-9.7, -3.2, -13.1], ""end"": [-8.3, -3.2, -13.1]}",to:close,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+door/b1.p.outside_utility/to/reverse,door,b1,b1.utility,b1.p.outside_utility,"{""start"": [-9.7, -3.2, -13.1], ""end"": [-8.3, -3.2, -13.1]}",to:reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/route.entry/forward,route,1f,villa.entry,route.entry,probe.entry -> probe.living,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/route.entry/reverse,route,1f,villa.living,route.entry,probe.living -> probe.entry,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/route.living_dining/forward,route,1f,villa.living,route.living_dining,probe.living_north -> probe.dining_west,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/route.living_dining/reverse,route,1f,villa.dining,route.living_dining,probe.dining_west -> probe.living_north,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/route.table_flank/forward,route,1f,villa.dining,route.table_flank,probe.dining_west -> probe.dining_east,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/route.table_flank/reverse,route,1f,villa.dining,route.table_flank,probe.dining_east -> probe.dining_west,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/route.gallery/forward,route,1f,villa.dining,route.gallery,probe.dining_east -> probe.gallery,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/route.gallery/reverse,route,1f,villa.gallery,route.gallery,probe.gallery -> probe.dining_east,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/route.stair/forward,route,1f,villa.lower,route.stair,probe.lower -> probe.upper,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/route.stair/reverse,route,2f,villa.upper,route.stair,probe.upper -> probe.lower,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/route.full/forward,route,1f,villa.entry,route.full,probe.entry -> probe.upper_gallery,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/route.full/reverse,route,2f,villa.upper_gallery,route.full,probe.upper_gallery -> probe.entry,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/service.front_to_kitchen/forward,route,1f,exterior.front,service.front_to_kitchen,service.front -> service.kitchen,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/service.front_to_kitchen/reverse,route,1f,service.kitchen,service.front_to_kitchen,service.kitchen -> service.front,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/service.rear_to_kitchen/forward,route,1f,exterior.rear,service.rear_to_kitchen,service.rear -> service.kitchen,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/service.rear_to_kitchen/reverse,route,1f,service.kitchen,service.rear_to_kitchen,service.kitchen -> service.rear,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/service.side_to_kitchen/forward,route,1f,exterior.side,service.side_to_kitchen,service.side -> service.kitchen,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/service.side_to_kitchen/reverse,route,1f,service.kitchen,service.side_to_kitchen,service.kitchen -> service.side,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/service.kitchen_to_utility/forward,route,1f,service.kitchen,service.kitchen_to_utility,service.kitchen -> service.utility,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/service.kitchen_to_utility/reverse,route,1f,service.utility,service.kitchen_to_utility,service.utility -> service.kitchen,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/service.kitchen_to_garage_bench/forward,route,1f,service.kitchen,service.kitchen_to_garage_bench,service.kitchen -> service.bench,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/service.kitchen_to_garage_bench/reverse,route,1f,service.garage,service.kitchen_to_garage_bench,service.bench -> service.kitchen,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.living_hall/forward,route,1f,villa.living,m1.route.living_hall,probe.living_north -> m1.west_hall,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.living_hall/reverse,route,1f,west.hall,m1.route.living_hall,m1.west_hall -> probe.living_north,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.hall_study/forward,route,1f,west.hall,m1.route.hall_study,m1.west_hall -> m1.study,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.hall_study/reverse,route,1f,west.study,m1.route.hall_study,m1.study -> m1.west_hall,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.hall_courtyard/forward,route,1f,west.hall,m1.route.hall_courtyard,m1.west_hall -> m1.courtyard,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.hall_courtyard/reverse,route,1f,exterior.courtyard,m1.route.hall_courtyard,m1.courtyard -> m1.west_hall,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.hall_storage/forward,route,1f,west.hall,m1.route.hall_storage,m1.west_hall -> m1.storage,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.hall_storage/reverse,route,1f,west.storage,m1.route.hall_storage,m1.storage -> m1.west_hall,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.study_yard/forward,route,1f,west.study,m1.route.study_yard,m1.study -> m1.west_yard,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.study_yard/reverse,route,1f,exterior.west,m1.route.study_yard,m1.west_yard -> m1.study,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.storage_yard/forward,route,1f,west.storage,m1.route.storage_yard,m1.storage -> m1.west_yard,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.storage_yard/reverse,route,1f,exterior.west,m1.route.storage_yard,m1.west_yard -> m1.storage,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.courtyard_yard/forward,route,1f,exterior.courtyard,m1.route.courtyard_yard,m1.courtyard -> m1.west_yard,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.courtyard_yard/reverse,route,1f,exterior.west,m1.route.courtyard_yard,m1.west_yard -> m1.courtyard,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.yard_rear/forward,route,1f,exterior.west,m1.route.yard_rear,m1.west_yard -> service.rear,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.yard_rear/reverse,route,1f,exterior.rear,m1.route.yard_rear,service.rear -> m1.west_yard,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.gallery_hall/forward,route,2f,villa.upper_gallery,m1.route.gallery_hall,probe.upper_gallery -> m1.upper_hall,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.gallery_hall/reverse,route,2f,upper.west_hall,m1.route.gallery_hall,m1.upper_hall -> probe.upper_gallery,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.hall_bedroom_b/forward,route,2f,upper.west_hall,m1.route.hall_bedroom_b,m1.upper_hall -> m1.bedroom_b,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.hall_bedroom_b/reverse,route,2f,upper.bedroom_b,m1.route.hall_bedroom_b,m1.bedroom_b -> m1.upper_hall,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.hall_bath/forward,route,2f,upper.west_hall,m1.route.hall_bath,m1.upper_hall -> m1.bath,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.hall_bath/reverse,route,2f,upper.bath,m1.route.hall_bath,m1.bath -> m1.upper_hall,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.hall_master/forward,route,2f,upper.west_hall,m1.route.hall_master,m1.upper_hall -> m1.master,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.hall_master/reverse,route,2f,upper.master,m1.route.hall_master,m1.master -> m1.upper_hall,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.master_closet/forward,route,2f,upper.master,m1.route.master_closet,m1.master -> m1.closet,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.master_closet/reverse,route,2f,upper.closet,m1.route.master_closet,m1.closet -> m1.master,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.master_bath/forward,route,2f,upper.master,m1.route.master_bath,m1.master -> m1.master_bath,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.master_bath/reverse,route,2f,upper.master_bath,m1.route.master_bath,m1.master_bath -> m1.master,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.gallery_lounge/forward,route,2f,villa.upper_gallery,m1.route.gallery_lounge,probe.upper_gallery -> m1.lounge,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.gallery_lounge/reverse,route,2f,upper.lounge,m1.route.gallery_lounge,m1.lounge -> probe.upper_gallery,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.lounge_terrace/forward,route,2f,upper.lounge,m1.route.lounge_terrace,m1.lounge -> m1.terrace,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.lounge_terrace/reverse,route,2f,upper.terrace,m1.route.lounge_terrace,m1.terrace -> m1.lounge,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.gallery_north_bedroom/forward,route,2f,villa.upper_gallery,m1.route.gallery_north_bedroom,probe.upper_gallery -> m1.north_bedroom,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.gallery_north_bedroom/reverse,route,2f,upper.north_bedroom,m1.route.gallery_north_bedroom,m1.north_bedroom -> probe.upper_gallery,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.north_bedroom_window/forward,route,2f,upper.north_bedroom,m1.route.north_bedroom_window,m1.north_bedroom -> m1.north_bedroom_window,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.route.north_bedroom_window/reverse,route,2f,upper.north_bedroom,m1.route.north_bedroom_window,m1.north_bedroom_window -> m1.north_bedroom,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.mission.front_to_master/forward,route,1f,exterior.front,m1.mission.front_to_master,service.front -> m1.master,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.mission.front_to_master/reverse,route,2f,upper.master,m1.mission.front_to_master,m1.master -> service.front,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.mission.rear_to_north_bedroom/forward,route,1f,exterior.rear,m1.mission.rear_to_north_bedroom,service.rear -> m1.north_bedroom_window,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.mission.rear_to_north_bedroom/reverse,route,2f,upper.north_bedroom,m1.mission.rear_to_north_bedroom,m1.north_bedroom_window -> service.rear,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.mission.west_to_terrace/forward,route,1f,exterior.west,m1.mission.west_to_terrace,m1.west_yard -> m1.terrace,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.mission.west_to_terrace/reverse,route,2f,upper.terrace,m1.mission.west_to_terrace,m1.terrace -> m1.west_yard,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.mission.side_to_bath/forward,route,1f,exterior.side,m1.mission.side_to_bath,service.side -> m1.bath,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/m1.mission.side_to_bath/reverse,route,2f,upper.bath,m1.mission.side_to_bath,m1.bath -> service.side,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.internal_descent/forward,route,1f,west.study,b1.route.internal_descent,b1.a.inside_top -> b1.a.arrival,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.internal_descent/reverse,route,b1,b1.arrival,b1.route.internal_descent,b1.a.arrival -> b1.a.inside_top,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.external_descent/forward,route,1f,exterior.west,b1.route.external_descent,b1.a.outside_top -> b1.a.outside_bottom,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.external_descent/reverse,route,b1,b1.lightwell,b1.route.external_descent,b1.a.outside_bottom -> b1.a.outside_top,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.arrival_wine/forward,route,b1,b1.arrival,b1.route.arrival_wine,b1.a.arrival -> b1.a.wine,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.arrival_wine/reverse,route,b1,b1.wine,b1.route.arrival_wine,b1.a.wine -> b1.a.arrival,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.arrival_store/forward,route,b1,b1.arrival,b1.route.arrival_store,b1.a.arrival -> b1.a.store,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.arrival_store/reverse,route,b1,b1.store,b1.route.arrival_store,b1.a.store -> b1.a.arrival,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.store_hall/forward,route,b1,b1.store,b1.route.store_hall,b1.a.store -> b1.a.hall,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.store_hall/reverse,route,b1,b1.hall,b1.route.store_hall,b1.a.hall -> b1.a.store,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.hall_wine/forward,route,b1,b1.hall,b1.route.hall_wine,b1.a.hall -> b1.a.wine,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.hall_wine/reverse,route,b1,b1.wine,b1.route.hall_wine,b1.a.wine -> b1.a.hall,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.wine_lounge/forward,route,b1,b1.wine,b1.route.wine_lounge,b1.a.wine -> b1.a.lounge,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.wine_lounge/reverse,route,b1,b1.lounge,b1.route.wine_lounge,b1.a.lounge -> b1.a.wine,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.outside_utility/forward,route,b1,b1.lightwell,b1.route.outside_utility,b1.a.outside_bottom -> b1.a.utility,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.outside_utility/reverse,route,b1,b1.utility,b1.route.outside_utility,b1.a.utility -> b1.a.outside_bottom,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.utility_store/forward,route,b1,b1.utility,b1.route.utility_store,b1.a.utility -> b1.a.store,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.utility_store/reverse,route,b1,b1.store,b1.route.utility_store,b1.a.store -> b1.a.utility,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.hall_target/forward,route,b1,b1.hall,b1.route.hall_target,b1.a.hall -> b1.a.target,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.hall_target/reverse,route,b1,b1.target,b1.route.hall_target,b1.a.target -> b1.a.hall,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.inside_to_target/forward,route,1f,west.study,b1.route.inside_to_target,b1.a.inside_top -> b1.a.target,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.inside_to_target/reverse,route,b1,b1.target,b1.route.inside_to_target,b1.a.target -> b1.a.inside_top,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.outside_to_target/forward,route,1f,exterior.west,b1.route.outside_to_target,b1.a.outside_top -> b1.a.target,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.outside_to_target/reverse,route,b1,b1.target,b1.route.outside_to_target,b1.a.target -> b1.a.outside_top,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.entry_to_entry/forward,route,1f,west.study,b1.route.entry_to_entry,b1.a.inside_top -> b1.a.outside_top,forward,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run
+route/b1.route.entry_to_entry/reverse,route,1f,exterior.west,b1.route.entry_to_entry,b1.a.outside_top -> b1.a.inside_top,reverse,not_checked,,,,,res://scenes/dev/villa_exterior_m1.tscn,,,,not_run

@@ -1,0 +1,1482 @@
+[
+  {
+    "path": "assets/environment/villa_living/armchair.gltf",
+    "size": 113681,
+    "sha256": "1fa0ab6b54a32b8bc87eeff69b8c5d7b79d6d65f7d52e1e66d83b07614fcf977"
+  },
+  {
+    "path": "assets/environment/villa_living/armchair.gltf.import",
+    "size": 1173,
+    "sha256": "6430e94468f80d1163a78ee16d9c3de62e700cc651b33f1c4e599a3bbdad89a3"
+  },
+  {
+    "path": "assets/environment/villa_living/bookcase.gltf",
+    "size": 425179,
+    "sha256": "9db87276c84a7571d8249fca280fe8a2c541fdf0a7d12a18b098329519e2d6dc"
+  },
+  {
+    "path": "assets/environment/villa_living/bookcase.gltf.import",
+    "size": 1174,
+    "sha256": "05144e234c02394bfcf56abf55d398cc7d3107c8f5f77bef12e9d5e0940dcc15"
+  },
+  {
+    "path": "assets/environment/villa_living/coffee_props.gltf",
+    "size": 96322,
+    "sha256": "cf51c7362410bfeff895bccb4de616b9938f1d5b4bcb14d5e32f3b4648f9c092"
+  },
+  {
+    "path": "assets/environment/villa_living/coffee_props.gltf.import",
+    "size": 1186,
+    "sha256": "de9649a063bd75a862dca948649c9ad24d87bf75ee14a7fe46f47bd647eca003"
+  },
+  {
+    "path": "assets/environment/villa_living/coffee_table.gltf",
+    "size": 97257,
+    "sha256": "fa07f9933a003273e1731d0f12fc17f545a7af63df1f649b0d21a7e9a8185ba5"
+  },
+  {
+    "path": "assets/environment/villa_living/coffee_table.gltf.import",
+    "size": 1186,
+    "sha256": "c70bf45651c82350cbd1de207b7e9b012d6063f8a00b2dfa78d5d8ad0b999888"
+  },
+  {
+    "path": "assets/environment/villa_living/curtain.gltf",
+    "size": 145052,
+    "sha256": "209f00c8ca429f04e805c46d9b7f602a4d1ef9375992e0723f85e5fe2e9cf2b5"
+  },
+  {
+    "path": "assets/environment/villa_living/curtain.gltf.import",
+    "size": 1171,
+    "sha256": "8d5c43fa396f7e7ff57c2f4c8c0b79f7b96eba803aae9f806f43e7be52c6369c"
+  },
+  {
+    "path": "assets/environment/villa_living/dining_chair.gltf",
+    "size": 94707,
+    "sha256": "8cdc0457cd747361c90b21ea5b0023257c03774e6fd09b43b679c996c5149a82"
+  },
+  {
+    "path": "assets/environment/villa_living/dining_chair.gltf.import",
+    "size": 1186,
+    "sha256": "85360790dd13b9a8e20775027e7ddf12939ce170216befb41afccb7e6b59e523"
+  },
+  {
+    "path": "assets/environment/villa_living/dining_props.gltf",
+    "size": 295646,
+    "sha256": "570a2ab11ef9ee94aef6f2e0c89f156cd65d790db2286c208b5c65f753ac6f19"
+  },
+  {
+    "path": "assets/environment/villa_living/dining_props.gltf.import",
+    "size": 1185,
+    "sha256": "c4d5b248c291a457edb6e775023aa9524d81591852d898ebdd6514189d805589"
+  },
+  {
+    "path": "assets/environment/villa_living/dining_table.gltf",
+    "size": 84709,
+    "sha256": "ed054c1a48ada9d1abc45cedfb301a8a42bf932cccc03ff8c59605b83bd3aee8"
+  },
+  {
+    "path": "assets/environment/villa_living/dining_table.gltf.import",
+    "size": 1186,
+    "sha256": "7d883a5287751fe4362b69feb21f183209c7d70241738f4d2031ec8e0d452aca"
+  },
+  {
+    "path": "assets/environment/villa_living/door_leaf.gltf",
+    "size": 73334,
+    "sha256": "5dd2d41b51627fac2a77aad1b583b612cc82cc2e3fd91a469593e4f6364e24f4"
+  },
+  {
+    "path": "assets/environment/villa_living/door_leaf.gltf.import",
+    "size": 1177,
+    "sha256": "703a2a171690315af883ccd1ab50527b6873254b870fa28d571075cf4a363ccd"
+  },
+  {
+    "path": "assets/environment/villa_living/entry_panel.gltf",
+    "size": 198118,
+    "sha256": "2550601f293814e84a66aaef7b717375045e5003c23702d9254978363bf07647"
+  },
+  {
+    "path": "assets/environment/villa_living/entry_panel.gltf.import",
+    "size": 1183,
+    "sha256": "72c7ea4d0218ed49caebc8d67572ae8c38222c59804b2c7c11cf42f634712647"
+  },
+  {
+    "path": "assets/environment/villa_living/floor_lamp.gltf",
+    "size": 45326,
+    "sha256": "63bc512f80fcaae4c71669d2834823b64d16135385867d34e2710d5366c4f8d7"
+  },
+  {
+    "path": "assets/environment/villa_living/floor_lamp.gltf.import",
+    "size": 1180,
+    "sha256": "143541bf60c18255210150e9fd7e8e93a9eb5cbb95199bd17fa1e16fd092d1f7"
+  },
+  {
+    "path": "assets/environment/villa_living/garden.gltf",
+    "size": 437633,
+    "sha256": "de503db29053c1dedfeac1092f5af5a349680069bf97b5c563ee831f01cdbec6"
+  },
+  {
+    "path": "assets/environment/villa_living/garden.gltf.import",
+    "size": 1168,
+    "sha256": "a664982b8497e1010d46e2dfb653d9615f7942eb137186844bdc49ed3633888d"
+  },
+  {
+    "path": "assets/environment/villa_living/garden_tree.gltf",
+    "size": 268437,
+    "sha256": "9b38ffeab96f64427fcb73e3ed1f3769774305c455514aa177c06e93c56d1d1b"
+  },
+  {
+    "path": "assets/environment/villa_living/garden_tree.gltf.import",
+    "size": 1182,
+    "sha256": "6f9f17997d348cdd4261f2e01932857ab97f743d24dc891132968106d4ef1239"
+  },
+  {
+    "path": "assets/environment/villa_living/joinery.gltf",
+    "size": 664385,
+    "sha256": "3fdcc0a267d63eb9994d1f276ed970f8c35a9f009f51e66f157874f41d6df92b"
+  },
+  {
+    "path": "assets/environment/villa_living/joinery.gltf.import",
+    "size": 1171,
+    "sha256": "b3161d674cdefa7a05334879a4f7b5b657ebe711f81d98c576427ed10ef0ef63"
+  },
+  {
+    "path": "assets/environment/villa_living/manifest.json",
+    "size": 14683,
+    "sha256": "3a3d1d12d0acb4a475cf41a409ca5807e7ea79af4d81941c0602e192bf8212bd"
+  },
+  {
+    "path": "assets/environment/villa_living/material_linen.gltf",
+    "size": 513985,
+    "sha256": "0abcc540d36432fca9a5b952942c1dd776adcd3ae9e27623c3713f15b729c2fa"
+  },
+  {
+    "path": "assets/environment/villa_living/material_linen.gltf.import",
+    "size": 1192,
+    "sha256": "84ed7027d1ce5b7bc20d698753725140505f8c7924c7abb6c3a00c52a851a59d"
+  },
+  {
+    "path": "assets/environment/villa_living/material_oak.gltf",
+    "size": 374342,
+    "sha256": "1aa8b3a5c01ba49466cb003c1066ba8fa8c1a0e0c3fad187acbd88e752ee5852"
+  },
+  {
+    "path": "assets/environment/villa_living/material_oak.gltf.import",
+    "size": 1186,
+    "sha256": "5c0370dc8745e2f484b44e784dc2730232700df1cba4ae89e74d8577bfc581f8"
+  },
+  {
+    "path": "assets/environment/villa_living/material_plaster.gltf",
+    "size": 58141,
+    "sha256": "fbb56a58b479f924498939295c65643948a06eca3c8ad3fdd75805adc174b4c5"
+  },
+  {
+    "path": "assets/environment/villa_living/material_plaster.gltf.import",
+    "size": 1198,
+    "sha256": "fc59ee544c9f7549ab9787c956ede96ea92f8b9cec01b75c26d5ec8dae6c0ae1"
+  },
+  {
+    "path": "assets/environment/villa_living/material_stone.gltf",
+    "size": 236246,
+    "sha256": "d2998172518a77ed197d668a41dfdf91e486d88b4d9c90e42e444c0f36e58271"
+  },
+  {
+    "path": "assets/environment/villa_living/material_stone.gltf.import",
+    "size": 1191,
+    "sha256": "cfc23e9cd49c5fa0534d0d5513bcc3269cdaaef50c78f34a11b45f1fd463d234"
+  },
+  {
+    "path": "assets/environment/villa_living/material_walnut.gltf",
+    "size": 342855,
+    "sha256": "a11f20d743582ff86ad77466c52375fbc890884b67398b39d2a6a4fd4a764af8"
+  },
+  {
+    "path": "assets/environment/villa_living/material_walnut.gltf.import",
+    "size": 1195,
+    "sha256": "186abb3f1223e38451ce184df8152de48c88636d644de27db4a6588766012842"
+  },
+  {
+    "path": "assets/environment/villa_living/media_console.gltf",
+    "size": 112971,
+    "sha256": "d8991df14f5674e7dbf31baa0c8e6337b9f27ea0aa8de90739997d9c89452c55"
+  },
+  {
+    "path": "assets/environment/villa_living/media_console.gltf.import",
+    "size": 1189,
+    "sha256": "86e37cf61991b96576bd0c62a4d17bb8fd8977c43a85ffcba151c0475dd41574"
+  },
+  {
+    "path": "assets/environment/villa_living/pendant_linear.gltf",
+    "size": 83014,
+    "sha256": "5ffb6a296d452ea4d6d3949ed8202f991065965793ff424dd21b6d957eb0b967"
+  },
+  {
+    "path": "assets/environment/villa_living/pendant_linear.gltf.import",
+    "size": 1192,
+    "sha256": "60bef8bd5470c10168f0915c74f56e57ac99b51c7815573012caaebbb9069bff"
+  },
+  {
+    "path": "assets/environment/villa_living/pendant_round.gltf",
+    "size": 54281,
+    "sha256": "810195da86d5ec815820c4b501d16c51b7f1b32a9ae986ede721a5d1494d3059"
+  },
+  {
+    "path": "assets/environment/villa_living/pendant_round.gltf.import",
+    "size": 1189,
+    "sha256": "ce965c2ce58764571f495f57043e553d6391b5caf1c5998d87ebdfde24781748"
+  },
+  {
+    "path": "assets/environment/villa_living/plant_large.gltf",
+    "size": 268103,
+    "sha256": "a228f1fac64d5159a09b0f74a32d1e7f72388917fcb7fa0d0ca8462b87e31259"
+  },
+  {
+    "path": "assets/environment/villa_living/plant_large.gltf.import",
+    "size": 1183,
+    "sha256": "e026d88122ce99d2ad6fa44e5b1f6d505fe04c737156651fdc704811954bddf0"
+  },
+  {
+    "path": "assets/environment/villa_living/relief_art.gltf",
+    "size": 190338,
+    "sha256": "e28d5f38197d60e807220e16e82b214f96329008df58231a2bc1226cea4feebb"
+  },
+  {
+    "path": "assets/environment/villa_living/relief_art.gltf.import",
+    "size": 1179,
+    "sha256": "9c3f6bc966a96a578a3dff83975130610f020fca012efc40faa428cc1fd2fa4e"
+  },
+  {
+    "path": "assets/environment/villa_living/rug.gltf",
+    "size": 164402,
+    "sha256": "17f9219f561ff9aacbc75e33b4080b1b412bdc8da1b8dff28b9a7a801843bb61"
+  },
+  {
+    "path": "assets/environment/villa_living/rug.gltf.import",
+    "size": 1159,
+    "sha256": "5c2c0aec2e30868ebc7775f82b4c825040e1d2100ca1f3ca2d7b3765bb5b7915"
+  },
+  {
+    "path": "assets/environment/villa_living/shell.gltf",
+    "size": 74551,
+    "sha256": "96ebb52761eeacb9f44981f7094654eabd52d5d41b4bd1241989b7d86379c8d3"
+  },
+  {
+    "path": "assets/environment/villa_living/shell.gltf.import",
+    "size": 1165,
+    "sha256": "315d4f1ee065b5ab823185c4e0eeebc121c65023f8d19acd7ce381de076426a8"
+  },
+  {
+    "path": "assets/environment/villa_living/side_table.gltf",
+    "size": 40507,
+    "sha256": "e6d9654ae4880a3b7a20fa7d0deb1aa0aa6ed78fa211ccb6f7aab6b3a7476fc2"
+  },
+  {
+    "path": "assets/environment/villa_living/side_table.gltf.import",
+    "size": 1180,
+    "sha256": "bfd63e8d811a7d50cbc7b2abcf127eca955c17a43c0bf6c384bc2f3add4e3c0a"
+  },
+  {
+    "path": "assets/environment/villa_living/sideboard.gltf",
+    "size": 149037,
+    "sha256": "f3121e3baf8ee7461fecd81e96ab75b4eaeb1551397a96d0d2d8ceffc0e057f8"
+  },
+  {
+    "path": "assets/environment/villa_living/sideboard.gltf.import",
+    "size": 1177,
+    "sha256": "a96750d3ef571799cdfde84f258676ca45778aace20efbb7a65415a9b89f3c17"
+  },
+  {
+    "path": "assets/environment/villa_living/sofa.gltf",
+    "size": 322761,
+    "sha256": "6a6adca12e47ad9be7f9083b748f0b6f93f268a42a20a885c42c5e655b8e2270"
+  },
+  {
+    "path": "assets/environment/villa_living/sofa.gltf.import",
+    "size": 1162,
+    "sha256": "31511ae68c3a20f18a105bea634f23f7174b4518f1f8f4c14e2229d7a51479b5"
+  },
+  {
+    "path": "assets/environment/villa_living/staircase.gltf",
+    "size": 334029,
+    "sha256": "fc5599e12daf9725547b430e2f0540b9a50c679840ba4d2cb6805825519c972f"
+  },
+  {
+    "path": "assets/environment/villa_living/staircase.gltf.import",
+    "size": 1177,
+    "sha256": "2e04e5592e5d75a53516a71d7433985bbf6eaa2e54dbad9cca136fdf3b5d72c7"
+  },
+  {
+    "path": "assets/environment/villa_living/surfaces.gltf",
+    "size": 13852,
+    "sha256": "97e6784bccc1f2edc2d616bde13fca777ebd49940eb00ffcc8f48c2dc275b807"
+  },
+  {
+    "path": "assets/environment/villa_living/surfaces.gltf.import",
+    "size": 1174,
+    "sha256": "04b5b388a3810d5fbd348898ff60a658bf24f0f0b54534ed905ab5506674f436"
+  },
+  {
+    "path": "data/levels/m0_room_stair.json",
+    "size": 13963,
+    "sha256": "0a2c21d5815ddd3a2e249d0050348527a2cdb02b9dea957cf409e369c63eec6b"
+  },
+  {
+    "path": "data/levels/villa_basement_encounter_m1.json",
+    "size": 2700,
+    "sha256": "109dd597156be4d4671dddc8d8d403f67c41397853a84842f2171b4f4d06d59a"
+  },
+  {
+    "path": "data/levels/villa_basement_m1.json",
+    "size": 30677,
+    "sha256": "3af54c9458ac941e775ed6028ea188a3e72335d96f8c1df137db83237da6e8a7"
+  },
+  {
+    "path": "data/levels/villa_blueprint.json",
+    "size": 21304,
+    "sha256": "489927f6affbecaba7377bcb21af658940b24b7fef4b8c602e7ab9f9e7180d2b"
+  },
+  {
+    "path": "data/levels/villa_exterior_furniture_m1.json",
+    "size": 3019,
+    "sha256": "3ab3a7e079750380df29ed88103fdcac987246766499542e8e7c9d1e94a908a0"
+  },
+  {
+    "path": "data/levels/villa_full_m1.json",
+    "size": 36849,
+    "sha256": "784753ed789ae4d1723ca97e6a34458a573de806837d7c2c3dbf365a02782e7b"
+  },
+  {
+    "path": "data/levels/villa_living_wing.json",
+    "size": 43085,
+    "sha256": "6235c136ad6bc1d77e861ca1203b017b619f03ac14b4b694de826c0caf698c02"
+  },
+  {
+    "path": "data/levels/villa_service_runtime.json",
+    "size": 9644,
+    "sha256": "1d1832b4676a8efefe1689346c85dfe5cd05554bd44516734b68ac48661113f7"
+  },
+  {
+    "path": "data/levels/villa_service_wing.json",
+    "size": 14425,
+    "sha256": "c59b249a185fa1af3e9faedf9f2edb72856dbef13d8b7fbe1582eda49c354043"
+  },
+  {
+    "path": "data/levels/villa_upper_furniture_m1.json",
+    "size": 5416,
+    "sha256": "b4ef30be4bde5fe45f21c1c3619753f2778f239873ef1fe1d8edb277e3c78d06"
+  },
+  {
+    "path": "data/levels/villa_west_furniture_m1.json",
+    "size": 3301,
+    "sha256": "4e79c8ef0ec5b68f25fa1d3bb4abebbe21d31230cb8a61806c950009244e0cd2"
+  },
+  {
+    "path": "scripts/world/charge.gd",
+    "size": 6570,
+    "sha256": "a2ed8c9cfd35f609c2e197e6f0b571fe2fe2b44614127285c550e944e6bd3016"
+  },
+  {
+    "path": "scripts/world/charge.gd.uid",
+    "size": 20,
+    "sha256": "b58558c1eac325f995af3c10df5706bf36796c67a80d275d360ad4de369f6ea8"
+  },
+  {
+    "path": "scripts/world/depot_builder.gd",
+    "size": 40892,
+    "sha256": "59fbf6b5c90c814a93da32d5693d668807a3239d5bcc2dc1c4260f08c5eb081e"
+  },
+  {
+    "path": "scripts/world/depot_builder.gd.uid",
+    "size": 20,
+    "sha256": "6f4fecb68b36e4d4066fb194a530163effa6b79a02a88391bc6ea3583841ec91"
+  },
+  {
+    "path": "scripts/world/door.gd",
+    "size": 35019,
+    "sha256": "d2df42ecc5a788d9b2b96d7a9f8f14fa8a8115de9270a456be346f947dd14794"
+  },
+  {
+    "path": "scripts/world/door.gd.uid",
+    "size": 19,
+    "sha256": "a627c36c2a0a245eae4d1b6b6f0d52f4ee698b41a852bfe37150afb9812902b2"
+  },
+  {
+    "path": "scripts/world/effects.gd",
+    "size": 26561,
+    "sha256": "429195215d8e8eeb1bec780c7eee345773588cc727228d6104cd555d586beeb2"
+  },
+  {
+    "path": "scripts/world/effects.gd.uid",
+    "size": 20,
+    "sha256": "3a5a793b8722c6f4884f07c97f59028dcddb66d21f5d282dc612dc88e368a612"
+  },
+  {
+    "path": "scripts/world/evidence.gd",
+    "size": 1789,
+    "sha256": "5bb03aecf4fa99ffb74b95486ef54c76e1f19c9888011c8148c3458ff4262516"
+  },
+  {
+    "path": "scripts/world/evidence.gd.uid",
+    "size": 20,
+    "sha256": "58aabfd72b4bc414491ee85f60fc80b6a443906e7d106d3aa6e0c0549646077b"
+  },
+  {
+    "path": "scripts/world/floors.gd",
+    "size": 3430,
+    "sha256": "c4aa6866f5896e98e964ccf9669cd6a16b2e1f065e89b1bd33f1e10697afbdf9"
+  },
+  {
+    "path": "scripts/world/furniture_kit.gd",
+    "size": 14088,
+    "sha256": "48d585f7801ebbe4394871be8c3ab54f26a47a1f5cca354f09f6eb4d9ed41941"
+  },
+  {
+    "path": "scripts/world/furniture_kit.gd.uid",
+    "size": 20,
+    "sha256": "71818e99527fe1fe5736d8f6217d3826a089725143ad7253428be2ab9c0e9952"
+  },
+  {
+    "path": "scripts/world/getaway_truck.gd",
+    "size": 4950,
+    "sha256": "1677940c54b398a90cda566e043acef22925944c7b37f976769446535a0c9e92"
+  },
+  {
+    "path": "scripts/world/getaway_truck.gd.uid",
+    "size": 19,
+    "sha256": "c7ae10591e0ac021a0edd68eb9ab8c60ccd41b87a3aaa8f5b4cf6dc7070663fc"
+  },
+  {
+    "path": "scripts/world/level_builder.gd",
+    "size": 80071,
+    "sha256": "733c1ee27573d7d5bbf3db855f5fb8ac8c458ca768cb3c3a1437a9118f6096c4"
+  },
+  {
+    "path": "scripts/world/level_builder.gd.uid",
+    "size": 20,
+    "sha256": "f95f1c79152c0dc67155b3c62d1552365e9cfa1c9a713deb4d853a78a4bf7a5e"
+  },
+  {
+    "path": "scripts/world/level_definition.gd",
+    "size": 12444,
+    "sha256": "4bea68772cc54baabdac7060e99bc01a1ddc3fa5538742e7a84da774080f21f0"
+  },
+  {
+    "path": "scripts/world/level_definition.gd.uid",
+    "size": 20,
+    "sha256": "4955f63aff0fda83c8a0ca866e1066d00119f5cf962bb2c60330c2f86988fcb8"
+  },
+  {
+    "path": "scripts/world/level_sample_builder.gd",
+    "size": 17401,
+    "sha256": "2240db65ef4c2d6b28bc063e2e93582f0924145ef5bc8a5e39376d69a2d5673c"
+  },
+  {
+    "path": "scripts/world/level_sample_builder.gd.uid",
+    "size": 20,
+    "sha256": "9f2ee4c89e7564b8c5f6c32c4bc560f818f54677d4693e60a2f06aca11c2069a"
+  },
+  {
+    "path": "scripts/world/light_budget.gd",
+    "size": 4156,
+    "sha256": "bf4323516d6536e021e0659f4efe2198fd60895658078eafc21a3b9c4ae4beba"
+  },
+  {
+    "path": "scripts/world/light_budget.gd.uid",
+    "size": 19,
+    "sha256": "5a5ea6477136229fa2c8ee47648b2d08785d8b4c35a248188314204a7524ba69"
+  },
+  {
+    "path": "scripts/world/mall_builder.gd",
+    "size": 63179,
+    "sha256": "22283f8c0a2f5d628e40c3cfee4036bc0c26c062eebfa758e986e9903ac8f6f2"
+  },
+  {
+    "path": "scripts/world/mall_builder.gd.uid",
+    "size": 20,
+    "sha256": "42e2a65db1b9a19419592e95b18a4b02e15e1a19105732d02353901a09c86a74"
+  },
+  {
+    "path": "scripts/world/missions.gd",
+    "size": 4860,
+    "sha256": "0b431a741ab14846c83bcf1aa64d1308b9536aec39a9b96dde40d323e29fb494"
+  },
+  {
+    "path": "scripts/world/missions.gd.uid",
+    "size": 20,
+    "sha256": "9ebcd7f11245a80b239d7904315d5050ad3a2e01089d853e731ae262aaf8da72"
+  },
+  {
+    "path": "scripts/world/motel_builder.gd",
+    "size": 54191,
+    "sha256": "54dc9a761fa6f658031252e54986529b9d74e2d6e9b3a4aba14eac2cb979caf2"
+  },
+  {
+    "path": "scripts/world/motel_builder.gd.uid",
+    "size": 19,
+    "sha256": "a156993f5320eb04bf0794b401548a9e819b8e3563486821dec2ac2cd527a7a8"
+  },
+  {
+    "path": "scripts/world/objective_director.gd",
+    "size": 14774,
+    "sha256": "b638894a2a6b810dad2a2e8cb525d70451b352cce93947dbe449de6b94545762"
+  },
+  {
+    "path": "scripts/world/objective_director.gd.uid",
+    "size": 20,
+    "sha256": "19e7846cbc4aacf93a0e73a6deb248699479af059e76f3e0456397c86797e914"
+  },
+  {
+    "path": "scripts/world/objectives.gd",
+    "size": 7481,
+    "sha256": "391cd8d68ded0df16402535941ef90d2cdcd9e65920e2d0f7694f342743fffb8"
+  },
+  {
+    "path": "scripts/world/objectives.gd.uid",
+    "size": 20,
+    "sha256": "6671a698459ffb71087f226c9ef03a54db8ae6ef3107977dcff4a7e1771ac4e3"
+  },
+  {
+    "path": "scripts/world/occlusion.gd",
+    "size": 5248,
+    "sha256": "0aefc1b65f1a41913d48890bce15a5165d2e7d9275e586eb0a0ca5b39db5269f"
+  },
+  {
+    "path": "scripts/world/occlusion.gd.uid",
+    "size": 20,
+    "sha256": "6983ce9f774f96af7baf7a31a018040651ca6fa7869301632950be332921d7c2"
+  },
+  {
+    "path": "scripts/world/reinforcements.gd",
+    "size": 8721,
+    "sha256": "a15b6eaa13083a2c0377c5b02a1fbf7c9501f0834b48fba23c69901ca5355bcb"
+  },
+  {
+    "path": "scripts/world/reinforcements.gd.uid",
+    "size": 20,
+    "sha256": "a4993022d1e3ff3660e02e0bd4f4287e474d6f76d98997164143d6ae64bab6a5"
+  },
+  {
+    "path": "scripts/world/rooms.gd",
+    "size": 6000,
+    "sha256": "f79bc2164fc3daef26ac22d9561bb5f97de8abc5e384aed8d2cc4f8dc51441ed"
+  },
+  {
+    "path": "scripts/world/rooms.gd.uid",
+    "size": 20,
+    "sha256": "0d9a11727c4b4783d6f899bf32f521746c60fcb342db3cbcdf7683620bd5c367"
+  },
+  {
+    "path": "scripts/world/scenarios.gd",
+    "size": 22990,
+    "sha256": "a5213e9d31d6c15f93108d00737c42350b438e68520e8d79782d5fed42681fcc"
+  },
+  {
+    "path": "scripts/world/scenarios.gd.uid",
+    "size": 19,
+    "sha256": "c8baed1b1a944eeb0bddf2bd2192c06af1d9e0c7627537f626279a538b6880f1"
+  },
+  {
+    "path": "scripts/world/villa_basement_builder.gd",
+    "size": 2441,
+    "sha256": "2f1528c9d483a8e0c72aeed5fb6c18b9a742aef4ed4edae19efcb8ff69fb882d"
+  },
+  {
+    "path": "scripts/world/villa_basement_detail.gd",
+    "size": 5706,
+    "sha256": "104d0b5c97fc8648d3449d04ea611319e2fbf42336df5276686bb546f96b3d99"
+  },
+  {
+    "path": "scripts/world/villa_basement_dressing.gd",
+    "size": 10400,
+    "sha256": "d859651b5be144c035395f34b7322d71864c933e48e26cce99aeedc8fc7e2096"
+  },
+  {
+    "path": "scripts/world/villa_basement_dressing.gd.uid",
+    "size": 20,
+    "sha256": "b61350127c969093733ced2027ae58d4f6e70fcb30d27bc12f80c7133a3f849f"
+  },
+  {
+    "path": "scripts/world/villa_basement_encounter.gd",
+    "size": 6922,
+    "sha256": "813fa5b0a02753addd9b9c34d287d35282b50ff1c824c49a63c80453931c277c"
+  },
+  {
+    "path": "scripts/world/villa_basement_encounter.gd.uid",
+    "size": 20,
+    "sha256": "f40347baab2e5747dedc39492140006b676846341c860c48de00b768af2fa86d"
+  },
+  {
+    "path": "scripts/world/villa_basement_geometry.gd",
+    "size": 11117,
+    "sha256": "3686025e0e99c441e4350a60e37f0647c7f8a7ef56c25b326ecea7c03b567da3"
+  },
+  {
+    "path": "scripts/world/villa_exterior_builder.gd",
+    "size": 5869,
+    "sha256": "acd030a9438418677bc2afd134c696827d6769814c3933137de498b6c95ecf2e"
+  },
+  {
+    "path": "scripts/world/villa_full_builder.gd",
+    "size": 14284,
+    "sha256": "076bc6df165abfc8eacc5cbb0eb455981724e90d59d30ae49a0910c3f34b6c6a"
+  },
+  {
+    "path": "scripts/world/villa_furniture_kit.gd",
+    "size": 9419,
+    "sha256": "9b7eb0afb8ca24cb41da8ec82667f8bb44ede217d61ad6db4840b1d579330afb"
+  },
+  {
+    "path": "scripts/world/villa_furniture_kit.gd.uid",
+    "size": 19,
+    "sha256": "156e73e3786d5d25f78f89b2f041e2e73d6ce4bd080db9f6724f5ef1d036d54c"
+  },
+  {
+    "path": "scripts/world/villa_garden_fit.gd",
+    "size": 3686,
+    "sha256": "84da87f9ac7489e2ac2cd1d031e54dcedd35135037c1052cc9451c2911633561"
+  },
+  {
+    "path": "scripts/world/villa_light_policy.gd",
+    "size": 1745,
+    "sha256": "2561e02ccf16bdc382049d241b7d3e9b475772e0780284f10c4817dcdbe7e323"
+  },
+  {
+    "path": "scripts/world/villa_living_builder.gd",
+    "size": 20827,
+    "sha256": "0003028db8971748783c6e8e3c741a7fa6b08cd483316f4ed96a35b325dc31ed"
+  },
+  {
+    "path": "scripts/world/villa_living_builder.gd.uid",
+    "size": 20,
+    "sha256": "a092630bce697aeaec675f0b61be71ce0c5f98817036379c714b2b689ef82d95"
+  },
+  {
+    "path": "scripts/world/villa_outdoor_kit.gd",
+    "size": 2760,
+    "sha256": "b08869fb3129ae93394ac3bf798cc64b05f8a5197f5f445f6fe4e3f9f13d318c"
+  },
+  {
+    "path": "scripts/world/villa_service_builder.gd",
+    "size": 14022,
+    "sha256": "93ecf98ac5441b4dddb3eaffe62612121dbe40b540841f6e6660f85bf170f422"
+  },
+  {
+    "path": "scripts/world/villa_upper_builder.gd",
+    "size": 8103,
+    "sha256": "f046ccfc95e175670e4471e2d024f17ff44957699ab7ce646c4b3f0c985613d6"
+  },
+  {
+    "path": "scripts/world/villa_upper_builder.gd.uid",
+    "size": 20,
+    "sha256": "e79db8468f915c0ef339bb09dabc4979dfaf1a8c140ac3229861cf0b3fd421e9"
+  },
+  {
+    "path": "scripts/world/villa_west_builder.gd",
+    "size": 8614,
+    "sha256": "9ffad0662fd4a324c080055f86ebcc7944a1683d7fa851173021eb7c5ef8dbd6"
+  },
+  {
+    "path": "scripts/world/villa_west_builder.gd.uid",
+    "size": 20,
+    "sha256": "c4aa28f8c32989f8f8c93a5be33fa9340805b7048f7fc03cb193b583870ced7e"
+  },
+  {
+    "path": "scripts/world/world_net.gd",
+    "size": 2962,
+    "sha256": "39dd748191bd122473d90195cd4c400527ea1eda9102bd8446125d4ce9288571"
+  },
+  {
+    "path": "scripts/world/world_net.gd.uid",
+    "size": 20,
+    "sha256": "0c4e717faa968b61c000425ae83d3aba59067afb38a4bea0b213bbb1bbbe9dac"
+  },
+  {
+    "path": "tests/villa_exterior/audit_furnished.gd",
+    "size": 1726,
+    "sha256": "d3067e7ee40664002e40763ae38d4dbed74116f3d7a31b70127ac9de97a18461"
+  },
+  {
+    "path": "tests/villa_exterior/audit_furnished.tscn",
+    "size": 180,
+    "sha256": "71eec02c266a73faccb275c577b33bafe366dad6315b24315922e752d468e708"
+  },
+  {
+    "path": "tests/villa_exterior/inspect_courtyard.gd",
+    "size": 1361,
+    "sha256": "849e4a6bb238f9d37bd502ce75885d83472c92265afc98c307c0777d248585bd"
+  },
+  {
+    "path": "tests/villa_exterior/inspect_courtyard.tscn",
+    "size": 184,
+    "sha256": "2fc1d137bbd850df6aa1ab49abaecb647434b3a04dda15039086c1d40627945c"
+  },
+  {
+    "path": "tests/villa_exterior/test_exterior_spec.py",
+    "size": 1706,
+    "sha256": "90764c31f5b416e33b5e2482a5e3b5aa59ee4076cb5ba4e0b0c86d23043947d1"
+  },
+  {
+    "path": "tests/villa_exterior/verify_exterior_furniture.gd",
+    "size": 10285,
+    "sha256": "c6b5046024e38e3da2490871e2e056d3eb827d62443f0dc43ed7d17deb81880e"
+  },
+  {
+    "path": "tests/villa_exterior/verify_exterior_furniture.tscn",
+    "size": 201,
+    "sha256": "5bc2ebddd5f240c43954762ac048c9befd69f81e644333aecad280fe329b7490"
+  },
+  {
+    "path": "tests/villa_exterior/verify_exterior_preview.gd",
+    "size": 2684,
+    "sha256": "fe93ebe843dacc9d961c745ae9056e4effa2ce68933715975f11fa711b764ffe"
+  },
+  {
+    "path": "tests/villa_exterior/verify_exterior_preview.tscn",
+    "size": 199,
+    "sha256": "a2b11b5ef13e99250bd2ebc29179416e64168c524a52bdd42e99c61ef4bbdc5e"
+  },
+  {
+    "path": ".gitignore",
+    "size": 447,
+    "sha256": "1b982a71c82e4d5ca81e9b2faa6d91bfedd169480bb2490ff98b2287108722db"
+  },
+  {
+    "path": "ACHIEVEMENTS.md",
+    "size": 25594,
+    "sha256": "1aa7b065d35e42979b92db3bba156324a8ab01816ed7761faaf36359e3d0a0a1"
+  },
+  {
+    "path": "PLAN_enemy_tactics.md",
+    "size": 30351,
+    "sha256": "0306781f0dc90172617d04c4250fc4cd00b1108717e6acfb7b0cf519b16392a2"
+  },
+  {
+    "path": "PLAN_gun_asset_kit.md",
+    "size": 22956,
+    "sha256": "3d265271741702d137b31a727fa193f19abdafefa72b7eb2765c18435a02ee78"
+  },
+  {
+    "path": "PLAN_new_guns.md",
+    "size": 24094,
+    "sha256": "1b9c8c4fa39613da49ead999967a1157d762ef436f08c222896452a1e6c393d7"
+  },
+  {
+    "path": "PLAN_new_map.md",
+    "size": 31514,
+    "sha256": "56f6cc4e08862349d02616d1c1b8457b9f65e19c9b2f876f906e72d16da56681"
+  },
+  {
+    "path": "PLAN_stealth.md",
+    "size": 30575,
+    "sha256": "3ad67e4e8744557f774136a7c8a7c6de40479e1a2e62af65bf923c1d4f2942e7"
+  },
+  {
+    "path": "PROPS.md",
+    "size": 33327,
+    "sha256": "cbb056c8d7e879edc9ec0c670c959ebc04ac1dbbd14f76bf23ddaaeeafe2d879"
+  },
+  {
+    "path": "README.md",
+    "size": 8980,
+    "sha256": "b101e94b435e28cee164fb16706dcc86160ad93839e4d52f47690c5a270709f7"
+  },
+  {
+    "path": "THIRD_PARTY_NOTICES.md",
+    "size": 2488,
+    "sha256": "b89dd8b743da7a90e46f84ee63fd86132063b6ce3d7506094a5f24bd9bf8495c"
+  },
+  {
+    "path": "export_presets.cfg",
+    "size": 1054,
+    "sha256": "5efa8dc46f621a2ad6459cddbd6d41f010306007fe901c6330ea94ee76f9add4"
+  },
+  {
+    "path": "icon.svg",
+    "size": 657,
+    "sha256": "80045da3a27da2bf75d49c9e3d5ac0a24db786f4f533e4af17c90b62d7cc6185"
+  },
+  {
+    "path": "icon.svg.import",
+    "size": 1013,
+    "sha256": "244020f9eda109afaf784c2034a6748fe67f18a36391743a7e35b94409180463"
+  },
+  {
+    "path": "project.godot",
+    "size": 811,
+    "sha256": "d6eab05b9c4982d75fda9e4f54d90120202f1c8a4075d36e873c8befc0f1c1d0"
+  },
+  {
+    "path": "start-character-v2-lab.bat",
+    "size": 144,
+    "sha256": "41dc73b8273f692753eb35fde036028ab5ad339c990a3840f33eb79f32e3edfb"
+  },
+  {
+    "path": "start-game.bat",
+    "size": 351,
+    "sha256": "78bd0628a35e0b096af176de789908a4d066668c74afcd5d2e1b3c3ccb9520fa"
+  },
+  {
+    "path": "start-lab.bat",
+    "size": 530,
+    "sha256": "762803ea467941b6e80169a6917aa0e4b9a7ae823952f7e4227e3dd294341104"
+  },
+  {
+    "path": "tools/villa_m1/build_basement_spec.py",
+    "size": 10875,
+    "sha256": "338d9441ee8faae15b0b57dda0b6605d74621db0606e6cf3a8eca595f69f49c1"
+  },
+  {
+    "path": "tools/villa_m1/build_exterior_furniture.py",
+    "size": 1411,
+    "sha256": "a8d5cd7f6b621c2c3333d2df60cb79bdc619520d11f956f3a7ef1a61a5f0d45c"
+  },
+  {
+    "path": "tools/villa_m1/build_full_villa_spec.py",
+    "size": 18651,
+    "sha256": "977c6013232dcf8e1d99cca77311f265f269d679230682234124ba76a927e3d4"
+  },
+  {
+    "path": "tools/villa_m1/build_upper_furniture.py",
+    "size": 2117,
+    "sha256": "7966c1a01d77ee1174a01258ba7c55a59adcffe716895077ce848eb02d25f316"
+  },
+  {
+    "path": "tools/villa_m1/build_west_furniture.py",
+    "size": 1479,
+    "sha256": "4f90588b4c453fc8a14d6032281fbb76d0e8750ce382d084b3be29cd173f4f65"
+  },
+  {
+    "path": "tools/villa_m1/render_axonometric.py",
+    "size": 2803,
+    "sha256": "00bd05aec37c65b8da4f6ad0c14c6ec49291440f8b334ed018faa7971dd71805"
+  },
+  {
+    "path": "tools/villa_m1/render_plan.py",
+    "size": 4077,
+    "sha256": "7e72e460d75122786ecc5368b3b1c8bdc0d888f3797e571e8e796d79b5ca3089"
+  },
+  {
+    "path": "scripts/player/player.gd",
+    "size": 34358,
+    "sha256": "a2016b3348fc79993ef4c4f44148c7de94468523a971783629206e1e6954592b"
+  },
+  {
+    "path": "scripts/player/player.gd.uid",
+    "size": 20,
+    "sha256": "5548ce665e2e884a8204c5653f904cb9b9726b04ff3d15d5134f533215f6ec3f"
+  },
+  {
+    "path": "scripts/weapons/gun_kit.gd",
+    "size": 19313,
+    "sha256": "41c5fc4e12a40d448bfdbd54ab5979ea8b6c961374eb776be83388fb46b72a62"
+  },
+  {
+    "path": "scripts/weapons/gun_kit.gd.uid",
+    "size": 20,
+    "sha256": "a36698786d93d17b2046877b436572c5f312c0d520d94ff02aa3a4712979d406"
+  },
+  {
+    "path": "scripts/weapons/throwable.gd",
+    "size": 2811,
+    "sha256": "9cdfb50038c97391d2bda1e5727eacfbf3e9ced0a69c99d95146309f9634569f"
+  },
+  {
+    "path": "scripts/weapons/throwable.gd.uid",
+    "size": 20,
+    "sha256": "d59146903e52962090cad037016961fadc5f5ae629085168468bd59ec9204876"
+  },
+  {
+    "path": "scripts/weapons/viewmodel_rig.gd",
+    "size": 6499,
+    "sha256": "e3f8ce43b6ed333771260c9a996ac3a90f81103fc76ef9cb4c76c43ff47f73ce"
+  },
+  {
+    "path": "scripts/weapons/viewmodel_rig.gd.uid",
+    "size": 20,
+    "sha256": "890724b24f8d4b7d81ae8812c358eec1de7cf8a234c5e1ee5accb5d45cc87189"
+  },
+  {
+    "path": "scripts/weapons/weapon.gd",
+    "size": 19034,
+    "sha256": "f2e38cdbac187912ac5d18dfe941f4e8ce04d008f57da5f792b1045571535b97"
+  },
+  {
+    "path": "scripts/weapons/weapon.gd.uid",
+    "size": 20,
+    "sha256": "01b32a1162c811e00596fbd284d8ed062c0d4dfec2c3c8f2e6d5613b4292953f"
+  },
+  {
+    "path": "scripts/weapons/weapon_data.gd",
+    "size": 11766,
+    "sha256": "c82dff131d76ffd4761717f7d4cd3c2dbd4f5002bf2aa2f50d787a3f9559e24a"
+  },
+  {
+    "path": "scripts/weapons/weapon_data.gd.uid",
+    "size": 20,
+    "sha256": "69059e4d56b897a6e4fd2307603cc97b0fc5c8dbae677e7f60c1e5451be6d554"
+  },
+  {
+    "path": "scripts/weapons/weapon_manager.gd",
+    "size": 7810,
+    "sha256": "37de5005f490584ce8498ede8607aab0933724b228d5def64dcc2063971e9766"
+  },
+  {
+    "path": "scripts/weapons/weapon_manager.gd.uid",
+    "size": 19,
+    "sha256": "9ee4117b05fea5714ced2aea5b896239b5bcaf28de68ec66e5a64aefc7ce0a4d"
+  },
+  {
+    "path": "scripts/props/prop_beacon_fx.gd",
+    "size": 3406,
+    "sha256": "592c303ac80c2b7c62c80bb0b0166b6055d26217f66dd9c82972e71b262954fe"
+  },
+  {
+    "path": "scripts/props/prop_beacon_fx.gd.uid",
+    "size": 20,
+    "sha256": "e85af44fe831e2093c1a40c25d1b3750d22bda35820e01957328c4ae48934fe4"
+  },
+  {
+    "path": "scripts/props/prop_broadcast.gd",
+    "size": 27987,
+    "sha256": "c20da5d3f0882287dd71226602389b414c9abadb3431b5da72242182687af30b"
+  },
+  {
+    "path": "scripts/props/prop_broadcast.gd.uid",
+    "size": 20,
+    "sha256": "149ff896a20317ae6ef3744afed64127f1c62992413f36810670c3e6efe0b945"
+  },
+  {
+    "path": "scripts/props/prop_clock_fx.gd",
+    "size": 1454,
+    "sha256": "5ab036d23cfbbac2a27fa1b095d9a8bf89cdb654aae40e12b48072763ef06b79"
+  },
+  {
+    "path": "scripts/props/prop_clock_fx.gd.uid",
+    "size": 20,
+    "sha256": "101be1fa53cd5ce8a39522d95797b118df4e3ee19bc2e2893cb6c00add6483c9"
+  },
+  {
+    "path": "scripts/props/prop_clutter.gd",
+    "size": 14857,
+    "sha256": "45ef3490eb886c1c3109af3a0ed2a82f39eec79d4ad45a3c602d15205d079aff"
+  },
+  {
+    "path": "scripts/props/prop_clutter.gd.uid",
+    "size": 19,
+    "sha256": "5479995a97571a1efbd00192bb64d0c6df93a46124f908a3bbe3d5ccf257710c"
+  },
+  {
+    "path": "scripts/props/prop_courtyard.gd",
+    "size": 28552,
+    "sha256": "2ca981495d1eabfba28cea758559178efb2ceadc119489bc94947d542215ef8d"
+  },
+  {
+    "path": "scripts/props/prop_courtyard.gd.uid",
+    "size": 20,
+    "sha256": "1d462cd85c6de7edc4839adc3ece9bf58a6d036108cae5b4159bc0b76c8d7051"
+  },
+  {
+    "path": "scripts/props/prop_furniture.gd",
+    "size": 32385,
+    "sha256": "b3fa66ef38ae1f047412f7ed29baa583774e4b02bad2e9bb4f892a25bc86bbef"
+  },
+  {
+    "path": "scripts/props/prop_furniture.gd.uid",
+    "size": 20,
+    "sha256": "d7462d17171c0cdf26b2caa3f959cf200fdeb2bf3cc47699a837a66add35d8b4"
+  },
+  {
+    "path": "scripts/props/prop_glass.gd",
+    "size": 11153,
+    "sha256": "3800806c83eed5d10e2cd1e01ba47c76fc2b4602d02a5baebba5a9bf65b02713"
+  },
+  {
+    "path": "scripts/props/prop_glass.gd.uid",
+    "size": 20,
+    "sha256": "c360def058a027f126974132049df67581b77c87138175f96c80a9c403db2adf"
+  },
+  {
+    "path": "scripts/props/prop_glass_fx.gd",
+    "size": 6662,
+    "sha256": "95607ab8340a8d8811e50ccf850848371c29097081d449dd9b94c3efdfd49ce9"
+  },
+  {
+    "path": "scripts/props/prop_glass_fx.gd.uid",
+    "size": 20,
+    "sha256": "d6c6e76c67e3017d54b6f5bf9fd729da2e151561c8b68c9477c97f0c093e2512"
+  },
+  {
+    "path": "scripts/props/prop_hotel.gd",
+    "size": 25286,
+    "sha256": "d12449c20c632ac255f32bd9954741c3b5f884cc7522d9970ed9fd4024462b06"
+  },
+  {
+    "path": "scripts/props/prop_hotel.gd.uid",
+    "size": 20,
+    "sha256": "07993c93938b5c120a404087c8147e0fc16b19bea7cf88c9433d81502c464135"
+  },
+  {
+    "path": "scripts/props/prop_lamp_fx.gd",
+    "size": 5206,
+    "sha256": "f146bde29edff4e939c3bba1175509839bede7bd3da446a4198c1b536ec8c821"
+  },
+  {
+    "path": "scripts/props/prop_lamp_fx.gd.uid",
+    "size": 19,
+    "sha256": "d10d9d7ab44dbc001d222aa1649e7e79b276e397506c44ba9acad2d7bca88ed4"
+  },
+  {
+    "path": "scripts/props/prop_library.gd",
+    "size": 33919,
+    "sha256": "d75e561e39f05c98cee691ba91e5c3b552ddeaa5bbd929f82ee50b0436165457"
+  },
+  {
+    "path": "scripts/props/prop_library.gd.uid",
+    "size": 20,
+    "sha256": "2426d691ed5d1cab2096322d2dc564e1d6af56079693375d84d723d559b62f31"
+  },
+  {
+    "path": "scripts/props/prop_light.gd",
+    "size": 17365,
+    "sha256": "224d16f53276149b29f5e333cf0870eb54d85e6831eafe32ff1f8181cb723364"
+  },
+  {
+    "path": "scripts/props/prop_light.gd.uid",
+    "size": 20,
+    "sha256": "fa31ec36cf179cff5d4db0fdb0461cac75da1c34cd6143c2ca96ea0aa126627d"
+  },
+  {
+    "path": "scripts/props/prop_mall.gd",
+    "size": 28277,
+    "sha256": "73af7525c17635e6918040b4bf03fee5d1e9d9ff27d57939b7f1751efb663a42"
+  },
+  {
+    "path": "scripts/props/prop_mall.gd.uid",
+    "size": 20,
+    "sha256": "1a316bd28f3f97d3c8675f43e11648d49cf65d2c7dd35f2f897b45432b001c28"
+  },
+  {
+    "path": "scripts/props/prop_museum.gd",
+    "size": 23939,
+    "sha256": "aff9968806ee4c18c72d763d9d680a21df836ea4f154f0d5a4d31018de48c1d5"
+  },
+  {
+    "path": "scripts/props/prop_museum.gd.uid",
+    "size": 20,
+    "sha256": "81f9e6b6f1f4e5a9a5b9865b6182f07d7f09ef8b001ea541b2fa445dc38596ba"
+  },
+  {
+    "path": "scripts/props/prop_plant.gd",
+    "size": 10884,
+    "sha256": "1f7551a0416f8fcb7ba6375bb5a6bdba2be902d9f46c7176b0ea1813e40489b3"
+  },
+  {
+    "path": "scripts/props/prop_plant.gd.uid",
+    "size": 20,
+    "sha256": "05ac15810b35b77ae09c4fe2e09a11e41351218360c9bad76c3c817f18e4e7ce"
+  },
+  {
+    "path": "scripts/props/prop_plant_fx.gd",
+    "size": 1891,
+    "sha256": "2dbf0fb3d947360aefdd6fc8df43e3b68e98d4a84e9f7769874c99416fe69703"
+  },
+  {
+    "path": "scripts/props/prop_plant_fx.gd.uid",
+    "size": 20,
+    "sha256": "c85e05de4a75f352b6332b144189ee64ecb364c62944209e7afca98ab1ead019"
+  },
+  {
+    "path": "scripts/props/prop_prison.gd",
+    "size": 22731,
+    "sha256": "4aa8e6f6ae1500c89487abfa6fa08cfbe72e3005ee0ffd2d7888bd99f31a5c3e"
+  },
+  {
+    "path": "scripts/props/prop_prison.gd.uid",
+    "size": 20,
+    "sha256": "273edf41ab470197b32ca97033456ce21239c6836ae95e39599b4c5768e9c2c3"
+  },
+  {
+    "path": "scripts/props/prop_screen.gd",
+    "size": 5218,
+    "sha256": "9f31ef9ba2ecc5f7b40f461522ae5fd5f73d8287debd26d69857ebf81b780b52"
+  },
+  {
+    "path": "scripts/props/prop_screen.gd.uid",
+    "size": 19,
+    "sha256": "a4464929ac4bfcfb77d7fef11c29418cfdbf4d8517b46bdae30403cdc276a1e5"
+  },
+  {
+    "path": "scripts/props/prop_tv_fx.gd",
+    "size": 4715,
+    "sha256": "de2da2e0d0a06531a794575a28ae5d1c203d09828de3c444fd201d47cd26bc3d"
+  },
+  {
+    "path": "scripts/props/prop_tv_fx.gd.uid",
+    "size": 20,
+    "sha256": "15803e8cdeee524bdcb7be83ca1216a39bd16c151e54d0d1d48925215328f602"
+  },
+  {
+    "path": "scripts/props/prop_wall.gd",
+    "size": 10171,
+    "sha256": "4e481d6ef4ac936ec7b0106ffab51a5dcc9968b2d7fca61a5ca2643db68d07f9"
+  },
+  {
+    "path": "scripts/props/prop_wall.gd.uid",
+    "size": 19,
+    "sha256": "f02a700e60683be00fa643a9604bb869c4d6c6d54f825635617e316561547f57"
+  },
+  {
+    "path": "scripts/props/props_geo.gd",
+    "size": 32010,
+    "sha256": "d9d17c4b23863871a323a1d9ad84df8d40722e7d1f76faf6f635e9fe7be0d58e"
+  },
+  {
+    "path": "scripts/props/props_geo.gd.uid",
+    "size": 20,
+    "sha256": "a86500956ab285b109d966bf0f057e45b16f0b0a7ba8954cb028b0274ba9c0a1"
+  },
+  {
+    "path": "scripts/props/props_lib.gd",
+    "size": 53975,
+    "sha256": "bdaa4d660fb93e8b176ca06582316599e9e80ae08664fc431fa8816b33e6bfdb"
+  },
+  {
+    "path": "scripts/props/props_lib.gd.uid",
+    "size": 19,
+    "sha256": "dbdd3d4012abc41de43fb7a609190924b42c734a493b5643f27f56275471a216"
+  },
+  {
+    "path": "scripts/props/props_mat.gd",
+    "size": 16031,
+    "sha256": "9020cb2b59d1f3a925738e62f28453db7105352b54b3da311b1229ba0dcd29df"
+  },
+  {
+    "path": "scripts/props/props_mat.gd.uid",
+    "size": 20,
+    "sha256": "8ca6bfa53b5a23f4f725f1a91a62a137dcf5754365f4ccbb836878ae5a5383db"
+  },
+  {
+    "path": "scripts/props/props_tex.gd",
+    "size": 83124,
+    "sha256": "48cac6fe09afa14da43e01634091ba588f7b4c491a69511fb45b02d0ce4a68e0"
+  },
+  {
+    "path": "scripts/props/props_tex.gd.uid",
+    "size": 20,
+    "sha256": "0b40892c9e84bca7ae71c14e69e6be2058559379cce77c86ad51d85e68f19b9f"
+  },
+  {
+    "path": "scripts/core/achievements.gd",
+    "size": 24473,
+    "sha256": "917002e59441849091538f8b0e74667c84eff5f61b7ebccad0f04ebedf2d2a36"
+  },
+  {
+    "path": "scripts/core/achievements.gd.uid",
+    "size": 19,
+    "sha256": "f2bda05957191db1f3142a95078519730d2f90a4ff1c3be2f71627df8eaf305f"
+  },
+  {
+    "path": "scripts/core/audio_manager.gd",
+    "size": 18474,
+    "sha256": "e9d6f9870aef52e9611534b8128ce33f146133c186d147ec57de4bcf9b662912"
+  },
+  {
+    "path": "scripts/core/audio_manager.gd.uid",
+    "size": 19,
+    "sha256": "4187b2ae52c3e0531e9fd1fc4dd6d7154d09fe494919441138e14333bfe15a6e"
+  },
+  {
+    "path": "scripts/core/event_bus.gd",
+    "size": 3028,
+    "sha256": "fa086567b0a2b139e536bc6f16d145a695c298fb503447eb02beb8c97a4bc975"
+  },
+  {
+    "path": "scripts/core/event_bus.gd.uid",
+    "size": 20,
+    "sha256": "215cc154c468c69e1f10c2c2300118dbf2a490b729c2fc4880ce7307ce6d1f2b"
+  },
+  {
+    "path": "scripts/core/game_manager.gd",
+    "size": 13371,
+    "sha256": "593deb9803309a4fe4ea8f0a2a302e2694c229857a7303f125222105f1acaa18"
+  },
+  {
+    "path": "scripts/core/game_manager.gd.uid",
+    "size": 20,
+    "sha256": "fdb3cfeb8fbca2cfdc136a8dcac820ce1c3709450e59bbfbab20e817a137fa71"
+  },
+  {
+    "path": "scripts/core/game_state.gd",
+    "size": 28263,
+    "sha256": "c10eec10ecb6a6474736fe794640f61d1c5ac985fd361876da08cd821b7f1c15"
+  },
+  {
+    "path": "scripts/core/game_state.gd.uid",
+    "size": 20,
+    "sha256": "b391631efbdd1996d1d108a155bcc42b3b3251acb7f499b9e96aa338d59d0c18"
+  },
+  {
+    "path": "scripts/core/hears.gd",
+    "size": 10084,
+    "sha256": "2761b7ab1e15b051943d53acb3e22368b8bbb642a933d5781ac030a702d54e94"
+  },
+  {
+    "path": "scripts/core/hears.gd.uid",
+    "size": 20,
+    "sha256": "42bcd9add918f6f87f94fc70994294b024669d7b619de6cffc3ab9fce187ddbc"
+  },
+  {
+    "path": "scripts/core/sound_bus.gd",
+    "size": 3613,
+    "sha256": "965b27d41eeed7b5b53bf6a1aa52ebcac457c2110cb36cb5ab6a513cd006d922"
+  },
+  {
+    "path": "scripts/core/sound_bus.gd.uid",
+    "size": 20,
+    "sha256": "08ec401dc6d76ead117c2266dae60d3fcb73bef03913679a81cdfe8e397125c1"
+  },
+  {
+    "path": "assets/environment/villa_service/garage_shelf.gltf",
+    "size": 144854,
+    "sha256": "62d396891655694f3fb96ab662439a824a3c4e4b97ee9b37d4cf7c6442d12d60"
+  },
+  {
+    "path": "assets/environment/villa_service/garage_workbench.gltf",
+    "size": 147397,
+    "sha256": "58cb9e0b898cbab81e5457be4aa2475b3a938c76de4f850552258135199dbd00"
+  },
+  {
+    "path": "assets/environment/villa_service/kitchen_cabinets.gltf",
+    "size": 368108,
+    "sha256": "680f5d869baf119b2fae59d0a2065090f7d11a8d7da8b9a66a4a44c1f5ce5b4d"
+  },
+  {
+    "path": "assets/environment/villa_service/kitchen_fridge.gltf",
+    "size": 30817,
+    "sha256": "2806264ef8a4c0f3c066a4adb3d9fbdffcfc6870462be0ffe250c8f71717a0c8"
+  },
+  {
+    "path": "assets/environment/villa_service/kitchen_island.gltf",
+    "size": 95093,
+    "sha256": "69158db1f7a9c4f034ade75f37e7fdd3310b75a0215911ee06107842be1c6580"
+  },
+  {
+    "path": "assets/environment/villa_service/manifest.json",
+    "size": 3159,
+    "sha256": "031d0d080efa5862a2fa8a397b8c150bfb52afae433b9eb09e73fc3f983f4673"
+  },
+  {
+    "path": "assets/environment/villa_service/service_floors.gltf",
+    "size": 13921,
+    "sha256": "e5e719ec64257a57a768461f109d77a2ea5dfa3530c974b838de5d7a1b4a46d7"
+  },
+  {
+    "path": "assets/environment/villa_service/service_joinery.gltf",
+    "size": 271111,
+    "sha256": "5352bebf0f778f3049d47c27199b6427bf291ce651ae741088759b6728c6226c"
+  },
+  {
+    "path": "assets/environment/villa_service/service_luminaires.gltf",
+    "size": 64285,
+    "sha256": "189dcc6e4129a5081bf28b819597966f44c0c29f8a932ad09f78d5416497a5a1"
+  },
+  {
+    "path": "assets/environment/villa_service/service_shell.gltf",
+    "size": 52918,
+    "sha256": "3947e3c4462f7f2b0aaa418510c588256929c7614907eb97d7b323883b21e1eb"
+  },
+  {
+    "path": "assets/environment/villa_service/utility_equipment.gltf",
+    "size": 101844,
+    "sha256": "4bbe3193f224b95002ca52f2b153a220c813b1abb202c859692988e98f7bf63d"
+  },
+  {
+    "path": "data/levels/villa_rooms/batch1.json",
+    "size": 9779,
+    "sha256": "d4dd236899659437b7a4847f6d1b31170d92529c4adb7c2e0065a197f4651c90"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/bedroom_bed.gltf",
+    "size": 306526,
+    "sha256": "f55af5e02041c6b6db545b34ec5275c9a34dfc1edbd0aa89dd25167224879bc6"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/bedroom_console.gltf",
+    "size": 82849,
+    "sha256": "20829cf997eb0112daff95fe257c2db4b14ef0c77e85d43ff375a0cf11620197"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/bedroom_curtains.gltf",
+    "size": 135294,
+    "sha256": "25dd7f0691170a643a68fbf4abe65cda5859dfacdd016e6ec2a9932d9e1d6a6f"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/bedroom_details.gltf",
+    "size": 122729,
+    "sha256": "75a4584f4a86fa7774ddb1786db69d2c98a5e4e033b47debd39955dda889754c"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/bedroom_door_leaf.gltf",
+    "size": 65479,
+    "sha256": "f22ff7d6bc1da8db977cfb2ee3c64e10d17e8f3f11680391d35ea9291f3835b7"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/bedroom_joinery.gltf",
+    "size": 127374,
+    "sha256": "602bb93ac3c44e48fa102c9c07bd034bd95b07e5fc598853ee08498a7c65bd22"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/bedroom_luminaires.gltf",
+    "size": 97787,
+    "sha256": "d09f06dccddce56cb86d5a293c391738a35a74eae4d9e04672c9514d4b664021"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/bedroom_nightstands.gltf",
+    "size": 72471,
+    "sha256": "e327e755004a000958a7c60d962075f1bb5799be75af91de8cf2561dcd586b68"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/bedroom_rug.gltf",
+    "size": 21501,
+    "sha256": "efc9f420d8bb51bbbef3865b0027353b56b9aae0adc289ef598f960626cccafa"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/bedroom_shell.gltf",
+    "size": 21971,
+    "sha256": "f0ff28bc431714cbd40fe107902b26dc725ce4fbfee916989128a4a8c1fe3d9c"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/bedroom_wardrobe.gltf",
+    "size": 63186,
+    "sha256": "8f01b05bf7418ce545a65eb6f7f0a88c372512308805a9a98610067f82f61d0f"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/manifest.json",
+    "size": 4701,
+    "sha256": "198f46fd68aa933fdd8fd71a9484dac982ea6eb1e6c3c976935f49bd4f8665d9"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/material_linen.gltf",
+    "size": 514131,
+    "sha256": "057fffed57b7b73ce9f019dd8c1a604ffa4ba153917a3e214128dd4f54d58eef"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/material_oak.gltf",
+    "size": 374488,
+    "sha256": "1df2a48387422fafc5db315a881145b4ab84575ed0ac34220582eb08018df108"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/material_plaster.gltf",
+    "size": 58287,
+    "sha256": "cdd2613d88f946b94919e8ab64c2155b8ec1aa441f0dbc65ef857d0028b86e84"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/material_stone.gltf",
+    "size": 236392,
+    "sha256": "78371a4ef73e15e6cb6be17b935675b1947c607c921f1b88f3e373a5c6e230af"
+  },
+  {
+    "path": "assets/environment/villa_rooms/batch1/material_walnut.gltf",
+    "size": 343001,
+    "sha256": "c4144a15db54b5714158cae172e51ba1a450bd9930b0021cd1e2d01ee985d1b6"
+  },
+  {
+    "path": "tests/villa_b1/test_basement_spec.py",
+    "size": 3858,
+    "sha256": "793e6dd29e078c4162dd192e7b50b3a020771a8d4648f73532dbb078896a0967"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_art.gd",
+    "size": 6612,
+    "sha256": "3d84e5ba7c954b485e028332ed556dbe5ea9269fc2da1c171b286b19376caf72"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_art.gd.uid",
+    "size": 20,
+    "sha256": "7f2f01a2f2c6e5c6cc06832f3760a84c145f38e16a3de3bbb70249ec994864e4"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_art.tscn",
+    "size": 194,
+    "sha256": "2f41b0e8010dbd9ed7ab2a637f7d225bd048d4859afbaf0e9b4921fe1c52638c"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_doors.gd",
+    "size": 3567,
+    "sha256": "be2316ce9d0fa07744da9b1bb1c78390976e0ba85d462db88e7e3b66bff0fdd6"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_doors.tscn",
+    "size": 198,
+    "sha256": "37fa0b047f7fe48b3221e5c94ece6a6567f2b44868fa047b3689da74c7be5685"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_encounter.gd",
+    "size": 13171,
+    "sha256": "37a116d28b8a5d176efc645dc29b2bc4f79700b27f821357ce4d821b9121c40e"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_encounter.tscn",
+    "size": 206,
+    "sha256": "988ac9b8b6f4dd2b235f561a8c175978a6a1dee582959de4d31bf2da9cdc23d7"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_live_mission.gd",
+    "size": 14110,
+    "sha256": "2d673fe4431ebe5c9106aa033c7292db0ac41c8a63701b9792d725bb16e43984"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_live_mission.gd.uid",
+    "size": 20,
+    "sha256": "7ced014a80ab8198cf5a7eb67e85cdb9ebcd632fdd9b5c51fb2f660a3d1bf2cd"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_live_mission.tscn",
+    "size": 197,
+    "sha256": "1873929e1cca6e0c00b4a7e62e001eb0dca3f518bc37104dcaf6d6b8e9e149b0"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_preview.gd",
+    "size": 2266,
+    "sha256": "05969a91b4e6e5abea4cc1177855ad46e0879fe82e643372c0ffe5bf7c333758"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_preview.tscn",
+    "size": 200,
+    "sha256": "f8e333154a2f5df0a085617e39d82ee36e98380137c9223c57bd5faef43e3d6a"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_production.gd",
+    "size": 9207,
+    "sha256": "9ca15482a556b6434219cff26e881145c2bbad7c3ec6c3436141a77f2f0143f4"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_production.tscn",
+    "size": 204,
+    "sha256": "947c82eeebad48062b1b62268cb15a0400d31ead43976fc9f24d980597c56428"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_slice_input.gd",
+    "size": 4549,
+    "sha256": "8e90db09836b0172f82d231ca190958ed963c47faad9c57776f83bba7c40d9a2"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_slice_input.gd.uid",
+    "size": 19,
+    "sha256": "2ea0178354e73597de0dbb9129c9a03d516c724372673dee7050c57a02afe977"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_slice_input.tscn",
+    "size": 193,
+    "sha256": "88908520382225dd684d8fbf7e6120169f40755610cc838d4cbbcf7ccb8489f3"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_structure.gd",
+    "size": 13703,
+    "sha256": "b3d3ffdc2829760bb808159c3e467caa1d25d361fb1e2df3341bfe76b17a0327"
+  },
+  {
+    "path": "tests/villa_b1/verify_basement_structure.tscn",
+    "size": 206,
+    "sha256": "634c4e55e19e5606cf5a9f15a688f70b3bf9565dcce8454faf7f44a378b728b8"
+  }
+]
