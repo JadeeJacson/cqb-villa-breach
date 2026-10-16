@@ -57,7 +57,7 @@ func _run() -> void:
             get_tree().quit(1)
             return
     var fingerprints: Dictionary={}
-    for source_path in ["scripts/world/villa_furniture_kit.gd","scripts/world/villa_upper_builder.gd","scripts/world/villa_basement_dressing.gd","scripts/world/villa_exterior_builder.gd","scripts/world/villa_stair_finish.gd","scripts/world/villa_platform_finish.gd","scripts/world/villa_visual_quality.gd"]:
+    for source_path in ["scripts/world/villa_furniture_kit.gd","scripts/world/villa_upper_builder.gd","scripts/world/villa_basement_dressing.gd","scripts/world/villa_exterior_builder.gd","scripts/world/villa_stair_finish.gd","scripts/world/villa_platform_finish.gd","scripts/world/villa_visual_quality.gd","scripts/world/villa_door_hardware_finish.gd"]:
         fingerprints[source_path]=FileAccess.get_sha256("res://"+source_path)
     var s: Dictionary=Builder.create(self)
     if not s.ok:
