@@ -165,7 +165,7 @@ static func build(parent: Node3D,nav: Node3D,row: Dictionary,m: Dictionary) -> N
         for x in [-w*.25,w*.25]:
             part(p,body,"VanityDoor",Vector3(x,.42,d*.5-.015),Vector3(w*.5-.015,.66,.025),m.edge)
             part(p,body,"VanityPull",Vector3(x,.65,d*.5-.001),Vector3(.14,.018,.002),m.steel)
-            part(p,body,"MirrorSupport",Vector3(x,1.10,-d*.5+.05),Vector3(.025,.70,.025),m.steel)
+            part(p,body,"MirrorSupport",Vector3(x,.98,-d*.5+.05),Vector3(.025,.50,.025),m.steel)
         part(p,body,"BasinBase",Vector3(0,.83,0),Vector3(w,.06,d),m.white)
         for x in [-w*.5+.04,w*.5-.04]:part(p,body,"BasinRim",Vector3(x,.89,0),Vector3(.08,.10,d),m.white)
         for z in [-d*.5+.04,d*.5-.04]:part(p,body,"BasinRim",Vector3(0,.89,z),Vector3(w,.10,.08),m.white)

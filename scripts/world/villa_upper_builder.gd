@@ -99,7 +99,7 @@ static func create(parent: Node3D) -> Dictionary:
         diffuser.emission_energy_multiplier=.4
         Art.cube(root,"UpperCeilingLens",at+Vector3.DOWN*.04,Vector3(.53,.02,.53),diffuser)
     # Surface-mounted detail stays shallow; furniture parts above are the physical obstacles.
-    _picture(root,"SecondaryPrint",Vector3(-5.4,5.25,-2.922),PI,Vector2(1.2,.65),m)
+    _picture(root,"SecondaryPrint",Vector3(-6.5,5.25,-6.678),0,Vector2(1.2,.65),m)
     _picture(root,"MasterPrint",Vector3(-6.15,5.3,-2.678),0,Vector2(1.5,.7),m)
     _picture(root,"LoungePrint",Vector3(.122,5.15,1.3),PI*.5,Vector2(1.4,.8),m)
     for r in spec.props:

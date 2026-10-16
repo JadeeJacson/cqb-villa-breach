@@ -46,9 +46,9 @@ func _run() -> void:
             q.exclude=[body.get_rid()]
             for hit in space.intersect_shape(q,32):
                 var src: String=hit.collider.get_meta("source_id","")
-                if src.begins_with("W2_") or src in ids:outside=true;print("[UPPER-INTERSECT] ",row.id,"/",name," / ",src)
+                if true:outside=true;print("[UPPER-INTERSECT] ",row.id,"/",name," / ",src)
         _ok(shapes_match,"each solid part matches visible size and local transform: "+row.id)
-        _ok(not outside,"no furniture solid overlaps shell or another prop: "+row.id)
+        _ok(not outside,"no furniture solid overlaps ANY existing world collider: "+row.id)
         var supported:=true
         var footprint:=true
         for x in [-.5,.5]:
@@ -125,7 +125,14 @@ func _run() -> void:
                 var q:=PhysicsRayQueryParameters3D.create(at+n*.04,at-n*.16,1)
                 var hit:=space.intersect_ray(q)
                 backed=backed and not hit.is_empty() and hit.normal.dot(n)>.9
-        _ok(backed,"picture corners backed by real wall: "+id)
+        _ok(backed,"panel corners backed by real wall: "+id)
+        var front:=PhysicsShapeQueryParameters3D.new()
+        var box:=BoxShape3D.new()
+        box.size=Vector3(size.x,size.y,.65)
+        front.shape=box
+        front.transform=panel.global_transform*Transform3D(Basis.IDENTITY,Vector3(0,0,.36))
+        front.collision_mask=1
+        _ok(space.intersect_shape(front).is_empty(),"wall detail not concealed behind furniture: "+id)
     var nav: Dictionary=await Upper.bake(sample.root)
     _ok(nav.ready,"whole-villa navigation baked after furniture solids")
     if not nav.ready:_finish();return
