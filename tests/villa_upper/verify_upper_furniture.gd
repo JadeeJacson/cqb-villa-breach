@@ -13,6 +13,10 @@ func _run() -> void:
     bad.base_sha256["data/levels/villa_full_m1.json"]="drift"
     _ok(not Upper.error(bad).is_empty(),"changed base rejected")
     for frame in 3:await get_tree().physics_frame
+    actor=Player.new()
+    add_child(actor)
+    actor.set_physics_process(false)
+    actor.set_process(false)
     var space:=get_world_3d().direct_space_state
     var ids: Array=[]
     for row in sample.upper_spec.props:ids.append(row.id)
@@ -58,6 +62,29 @@ func _run() -> void:
         _ok(supported,"four footprint corners supported on real floor: "+row.id)
         _ok(footprint,"rotated footprint inside original declared room: "+row.id)
     print("[UPPER-COMPONENTS] ",part_count)
+    _ok(part_count==164,"all164 solid components were inspected")
+    for id in sample.definition.anchors:
+        var a: Dictionary=sample.definition.anchors[id]
+        if String(a.room).begins_with("upper.") or id=="probe.upper_gallery":
+            _ok(_standing(Definition.vec3(a.position))=="clear","original upper anchor supported and capsule clear: "+id)
+    for id in sample.upper_doors:
+        var frame: Node3D=sample.upper_visual.get_node("UpperFrame_"+String(id).replace(".","_"))
+        var width: float=sample.doors[id]._width
+        var clear:=true
+        for mesh in frame.get_children():
+            var box: AABB=mesh.mesh.get_aabb()
+            var low: Vector3=mesh.transform*box.position
+            var high: Vector3=mesh.transform*box.end
+            if high.x>0 and low.x<width and low.y<2.2 and high.y>0:clear=false
+        _ok(clear,"trim preserves full original door aperture: "+id)
+    # Open under-desk space must really remain empty, unlike a high proxy box.
+    var desk: Node3D=sample.upper_visual.get_node("UpperSecondaryDesk")
+    var under:=PhysicsRayQueryParameters3D.create(desk.to_global(Vector3(-.4,.4,0)),desk.to_global(Vector3(.4,.4,0)),1)
+    _ok(space.intersect_ray(under).is_empty(),"visible empty under-desk space is physically empty")
+    var top:=PhysicsRayQueryParameters3D.create(desk.to_global(Vector3(0,1,0)),desk.to_global(Vector3(0,.5,0)),1)
+    var hit_top:=space.intersect_ray(top)
+    _ok(not hit_top.is_empty() and hit_top.collider==sample.nav_region.get_node("UpperSecondaryDesk_Collision"),"actual desk top intercepts physical ray")
+
     for id in sample.upper_doors:
         var door: Door=sample.doors[id]
         var leaf: CollisionShape3D=door._body.get_child(0)
@@ -87,7 +114,7 @@ func _run() -> void:
         var hit:=space.intersect_ray(q)
         _ok(not hit.is_empty() and "Ceiling_upper" in String(hit.collider.get_meta("source_id","")),"fixture mounted below real ceiling: "+light.name)
     _ok(practicals==7,"reuse7 original upper practical sources")
-    for id in ["SecondaryPrint","MasterPrint","LoungePrint"]:
+    for id in ["SecondaryPrint","MasterPrint","LoungePrint","PublicTowel","MasterTowel"]:
         var panel: Node3D=sample.upper_visual.get_node(id)
         var backed:=true
         var size: Vector3=panel.get_child(0).mesh.size
@@ -102,10 +129,6 @@ func _run() -> void:
     var nav: Dictionary=await Upper.bake(sample.root)
     _ok(nav.ready,"whole-villa navigation baked after furniture solids")
     if not nav.ready:_finish();return
-    actor=Player.new()
-    add_child(actor)
-    actor.set_physics_process(false)
-    actor.set_process(false)
     var selected: Array=["m1.route.gallery_hall","m1.route.hall_bedroom_b","m1.route.hall_bath","m1.route.hall_master","m1.route.master_closet","m1.route.master_bath","m1.route.gallery_lounge","m1.route.lounge_terrace","m1.route.gallery_north_bedroom","m1.route.north_bedroom_window","m1.mission.front_to_master","m1.mission.rear_to_north_bedroom","m1.mission.west_to_terrace","m1.mission.side_to_bath"]
     var map: RID=get_world_3d().navigation_map
     var directions:=0

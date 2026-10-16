@@ -71,7 +71,7 @@ static func part(visual: Node3D, body: StaticBody3D,id: String,at: Vector3,size:
     var mesh:=MeshInstance3D.new()
     mesh.name=id+"_%03d" % visual.get_child_count()
     mesh.position=at
-    mesh.mesh=bevel(size)
+    mesh.mesh=bevel(size,.035 if id in ["Pillow","Mattress","Seat","Arm"] else .008)
     mesh.material_override=material
     visual.add_child(mesh)
     mesh.set_meta("part_size",size)
@@ -162,6 +162,10 @@ static func build(parent: Node3D,nav: Node3D,row: Dictionary,m: Dictionary) -> N
         part(p,body,"TapSpout",Vector3(-w*.3,h-.03,-d*.5+.13),Vector3(.035,.035,.14),m.steel)
     elif kind=="vanity":
         part(p,body,"Cabinet",Vector3(0,.40,0),Vector3(w,.8,d),m.wood)
+        for x in [-w*.25,w*.25]:
+            part(p,body,"VanityDoor",Vector3(x,.42,d*.5-.015),Vector3(w*.5-.015,.66,.025),m.edge)
+            part(p,body,"VanityPull",Vector3(x,.65,d*.5-.001),Vector3(.14,.018,.002),m.steel)
+            part(p,body,"MirrorSupport",Vector3(x,1.10,-d*.5+.05),Vector3(.025,.70,.025),m.steel)
         part(p,body,"BasinBase",Vector3(0,.83,0),Vector3(w,.06,d),m.white)
         for x in [-w*.5+.04,w*.5-.04]:part(p,body,"BasinRim",Vector3(x,.89,0),Vector3(.08,.10,d),m.white)
         for z in [-d*.5+.04,d*.5-.04]:part(p,body,"BasinRim",Vector3(0,.89,z),Vector3(w,.10,.08),m.white)

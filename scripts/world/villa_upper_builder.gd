@@ -41,8 +41,11 @@ static func create(parent: Node3D) -> Dictionary:
     # Replace finishes only on authored shell, never imported north-bedroom assets.
     for row in s.full_spec.geometry:
         var id: String=row.id
-        if not (id.begins_with("W2_") or id in ["Floor_upper_bath","Floor_upper_master_bath"]):continue
+        if not (id.begins_with("W2_") or id.begins_with("Floor_upper_")):continue
         var mesh: MeshInstance3D=s.m1_visual.get_node("m1__"+id)
+        # A 3mm visual finish avoids z-fighting with existing 1F wall tops at3.4m.
+        # Physical floor remains exactly3.4m; no blueprint or collider changes.
+        if id.begins_with("Floor_upper_"):mesh.position.y+=.003
         if id.begins_with("W2_") and id!="W2_UpperNorthEast_0":
             mesh.material_override=m.plaster
             if not "Head" in id:
@@ -109,20 +112,32 @@ static func create(parent: Node3D) -> Dictionary:
             var h: float=r.size[1]
             Art.cube(p,"Book",Vector3(0,h+.025,0),Vector3(r.size[0]*.45,.05,r.size[2]*.65),m.fabric)
             Art.cube(p,"Pages",Vector3(0,h+.025,.005),Vector3(r.size[0]*.43,.036,r.size[2]*.64),m.paper)
+    _towel(root,"PublicTowel",Vector3(-2.322,4.80,-10.05),-PI*.5,m)
+    _towel(root,"MasterTowel",Vector3(-3.878,4.80,4.0),PI*.5,m)
     s["upper_spec"]=spec
     s["upper_visual"]=root
     s["upper_materials"]=m
     s["upper_doors"]=door_ids
     return s
+static func _towel(root: Node3D,id: String,at: Vector3,yaw: float,m: Dictionary) -> void:
+    var p:=Node3D.new()
+    p.name=id
+    p.position=at
+    p.rotation.y=yaw
+    root.add_child(p)
+    Art.cube(p,"WallPlate",Vector3.ZERO,Vector3(.56,.06,.018),m.steel)
+    Art.cube(p,"Rail",Vector3(0,0,.03),Vector3(.52,.022,.022),m.steel)
+    Art.cube(p,"FoldedTowel",Vector3(0,-.18,.034),Vector3(.35,.38,.018),m.fabric)
+    for x in [-.14,.14]:Art.cube(p,"TowelHem",Vector3(x,-.18,.045),Vector3(.008,.35,.003),m.paper)
 static func _tile(root: Node3D,row: Dictionary,mat: Material) -> void:
     var c:=D.vec3(row.center)
     var size:=D.vec3(row.size)
     for i in int(size.x/.5):
         var x: float=c.x-size.x*.5+.5*(i+1)
-        Art.cube(root,"TileGrout",Vector3(x,3.401,c.z),Vector3(.006,.002,size.z-.23),mat)
+        Art.cube(root,"TileGrout",Vector3(x,3.404,c.z),Vector3(.006,.002,size.z-.23),mat)
     for i in int(size.z/.5):
         var z: float=c.z-size.z*.5+.5*(i+1)
-        Art.cube(root,"TileGrout",Vector3(c.x,3.401,z),Vector3(size.x-.23,.002,.006),mat)
+        Art.cube(root,"TileGrout",Vector3(c.x,3.404,z),Vector3(size.x-.23,.002,.006),mat)
 static func _picture(root: Node3D,id: String,at: Vector3,yaw: float,size: Vector2,m: Dictionary) -> void:
     var p:=Node3D.new()
     p.name=id
