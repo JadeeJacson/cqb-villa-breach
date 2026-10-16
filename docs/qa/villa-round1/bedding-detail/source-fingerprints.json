@@ -1,0 +1,15 @@
+{
+  "baseline_head": "c55d9c1a254b63d5899621f49c69e783492929e6",
+  "baseline_kit_sha256": "9b7eb0afb8ca24cb41da8ec82667f8bb44ede217d61ad6db4840b1d579330afb",
+  "files": {
+    "scripts/world/villa_furniture_kit.gd": "4a1334a908c9e92a817924295d467154250912eecd1d9f8799721d6c4b7b5271",
+    "scripts/dev/capture_villa_detail.gd": "a37c6cd5a4eced7cc255f1fe3215f44158bc44e1d4db56f01276515622f363df",
+    "scripts/dev/capture_villa_detail.gd.uid": "65bcc4ac78b2448b70cd8b6b11a3f1c94fee2c7ec6a5debbc95fdc677af4e14e",
+    "scenes/dev/capture_villa_detail.tscn": "9c290788e368af145c3c193a658f2f1982610a311aa22c7211733222144f0904",
+    "data/qa/villa_round1_detail_views.json": "2b836e7a990026bc8bab7a6bb87cb8ae4b424bb3968caa7f05d94c591acdc97b",
+    "tests/villa_round1/verify_bedding_mesh.gd": "a516814a357a79a88ce155f512b285ac226f421164116209b81ff856e1af0e19",
+    "tests/villa_round1/verify_bedding_mesh.tscn": "0c7cdbb1b38f9eefbae0145255a6c85814245084ef6440e61342c0cdaa56b12a",
+    "tests/villa_round1/verify_bedding_mesh.gd.uid": "a20285e9de63f134c7faf4aad265798c2ccfad5e8673d26fee6401b69a3d2397"
+  },
+  "production_commit": "72a4474f485566695654fd2acfbadfa766f534f2"
+}
