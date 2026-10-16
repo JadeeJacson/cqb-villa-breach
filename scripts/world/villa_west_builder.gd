@@ -36,6 +36,7 @@ static func create(parent: Node3D) -> Dictionary:
     imported.uv1_triplanar=true
     imported.uv1_world_triplanar=true
     imported.uv1_scale=Vector3.ONE*.8
+    imported.albedo_color=Color("b4a08b")
     mats.edge=imported
     mats.wood=imported
     for row in spec.props:
@@ -100,6 +101,29 @@ static func create(parent: Node3D) -> Dictionary:
         source.add_child(cs)
         sample.nav_region.add_child(source)
     sample.nav_region.navigation_mesh.geometry_collision_mask|=128
+    # Shallow wall-mounted finish only: never a freestanding gameplay obstacle.
+    var notice:=Node3D.new()
+    notice.name="StudyNotice"
+    notice.position=Vector3(-5.0,1.88,-10.872)
+    root.add_child(notice)
+    Art.cube(notice,"NoticeFrame",Vector3.ZERO,Vector3(1.16,.64,.025),mats.edge)
+    Art.cube(notice,"Cork",Vector3(0,0,.015),Vector3(1.10,.58,.008),mats.box)
+    for x in [-.32,0,.32]:
+        Art.cube(notice,"Paper",Vector3(x,-.015,.022),Vector3(.25,.37,.004),mats.paper)
+        for line in 4:Art.cube(notice,"Rule",Vector3(x,-.10+line*.055,.025),Vector3(.17,.007,.002),mats.lower)
+    var sign:=Node3D.new()
+    sign.name="HallDirection"
+    sign.position=Vector3(-2.072,1.7,-6.5)
+    sign.rotation.y=PI*.5
+    root.add_child(sign)
+    Art.cube(sign,"Backing",Vector3.ZERO,Vector3(.65,.26,.018),mats.edge)
+    Art.text(sign,"STUDY  /  B1",Vector3(0,0,.013),0,.001)
+    var store:=Node3D.new()
+    store.name="StorageIdentity"
+    store.position=Vector3(-4.0,2.55,-13.872)
+    root.add_child(store)
+    Art.cube(store,"Backing",Vector3.ZERO,Vector3(.7,.24,.018),mats.metal)
+    Art.text(store,"STORAGE / 1F",Vector3(0,0,.013),0,.001)
     sample["west_visual"]=root
     sample["west_spec"]=spec
     sample["west_materials"]=mats

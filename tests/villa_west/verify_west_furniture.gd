@@ -79,6 +79,28 @@ func _run() -> void:
         var leaf: CollisionShape3D=door._body.get_child(0)
         _ok(source.collision_layer==128 and source.collision_mask==0,"nav-only leaf not actor/ray collision: "+id)
         _ok(source.global_transform.is_equal_approx(leaf.global_transform),"canonical nav leaf matches production start-side full-open leaf: "+id)
+    for id in ["StudyNotice","HallDirection","StorageIdentity"]:
+        var panel: Node3D=sample.west_visual.get_node(id)
+        var backed:=true
+        var size: Vector3=panel.get_child(0).mesh.size
+        for x in [-.5,.5]:
+            for y in [-.5,.5]:
+                var at: Vector3=panel.to_global(Vector3(size.x*x,size.y*y,0))
+                var n: Vector3=panel.global_basis.z
+                var q:=PhysicsRayQueryParameters3D.create(at+n*.04,at-n*.16,1)
+                var hit:=space.intersect_ray(q)
+                if hit.is_empty() or hit.normal.dot(n)<.9:backed=false
+        _ok(backed,"all panel corners on real wall, not doorway: "+id)
+    for id in sample.west_spec.door_portals:
+        var frame: Node3D=sample.west_visual.get_node("Frame_"+String(id).replace(".","_"))
+        var width: float=sample.doors[id]._width
+        var clear:=true
+        for mesh in frame.get_children():
+            var box: AABB=mesh.mesh.get_aabb()
+            var low: Vector3=mesh.transform*box.position
+            var high: Vector3=mesh.transform*box.end
+            if high.x>0 and low.x<width and low.y<2.2 and high.y>0:clear=false
+        _ok(clear,"door frame preserves full original aperture: "+id)
     var practicals:=0
     for light in sample.lights:
         if String(light.name) not in ["M1Fill_west_hall","M1Fill_west_study","M1Fill_west_storage"]:continue

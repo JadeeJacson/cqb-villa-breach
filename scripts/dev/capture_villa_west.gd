@@ -26,8 +26,10 @@ func _run() -> void:
     if not sample.ok:push_error(str(sample));get_tree().quit(1);return
     # Render actual meshes intersecting west1F, retaining adjoining real wall faces.
     # This changes visibility only, never geometry/collision/navigation.
+    var authored: Dictionary={}
     var clip:=AABB(Vector3(-8.3,-.3,-14.3),Vector3(8.6,3.66,11.6))
     for mesh in sample.visual.find_children("*","MeshInstance3D",true,false):
+        authored[mesh]=mesh.visible
         var bounds: AABB=mesh.global_transform*mesh.get_aabb()
         mesh.visible=mesh.visible and clip.intersects(bounds)  # Never resurrect hidden coarse envelope boxes.
     for id in sample.doors:sample.doors[id].visible=id in sample.west_spec.door_portals
@@ -51,10 +53,15 @@ func _run() -> void:
         ["study-reverse",Vector3(-7.4,1.62,-9.1),Vector3(-3.3,1.25,-9.8)],
         ["storage",Vector3(-1.2,1.62,-11.9),Vector3(-5,1.0,-13.3)],
         ["hall",Vector3(-1.1,1.62,-4),Vector3(-1.1,1.25,-9.8)],
-        ["study-stair",Vector3(-4.8,1.62,-8.6),Vector3(-5.1,-.2,-7)]]
+        ["study-stair",Vector3(-2.8,1.62,-7),Vector3(-6.6,-1.4,-7)]]
     var filter:=OS.get_environment("WEST_ART_VIEWS")
     for view in views:
         if not filter.is_empty() and String(view[0]) not in filter.split(","):continue
+        if view[0]=="study-stair":
+            for mesh in sample.b1_visual.find_children("*","MeshInstance3D",true,false):mesh.visible=authored.get(mesh,false)
+            for light in sample.lights:
+                if String(light.name).begins_with("B1Light_"):light.visible=true
+            _decode(sample.b1_visual)
         camera.position=view[1]
         camera.look_at(view[2])
         RenderingServer.set_render_loop_enabled(true)
