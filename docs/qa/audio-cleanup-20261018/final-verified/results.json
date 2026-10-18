@@ -1,0 +1,182 @@
+[
+  {
+    "name": "cleanup",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.12,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quick-01",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.77,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quick-02",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.77,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quick-03",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.77,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quick-04",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.77,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quick-05",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.77,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quick-06",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.77,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quick-07",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.77,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quick-08",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.87,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quick-09",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.77,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quick-10",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.97,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quit-menu",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.22,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quit-window",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.22,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quit-paused",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.22,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "quit-exit-code",
+    "exit": 7,
+    "expected_exit": 7,
+    "marker_found": true,
+    "seconds": 1.22,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "actual-main-menu",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 1.47,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "exterior",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 299.96,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  },
+  {
+    "name": "upper",
+    "exit": 0,
+    "expected_exit": 0,
+    "marker_found": true,
+    "seconds": 126.67,
+    "source_unchanged": true,
+    "bad_lines": [],
+    "passed": true
+  }
+]

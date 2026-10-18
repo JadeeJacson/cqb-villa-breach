@@ -1,3 +1,9 @@
+## Current override: user approved shadows; audio lifecycle fix verified
+
+User: “关于阴影效果我看了，可以通过了”. Current shadow appearance is accepted; do not keep its prior grain/projection aesthetics as blockers or redesign it. This is not approval of420 unreviewed images/all geometry or the full matrix.
+
+Audio fix production7980389a9a6e4e59c8757a012f7b5d095082c9e7: stream detachment, restartable ambient, weak-reference native playback retirement before graceful quit. Final18/18 unique-log tests clean,10 quick exits, actual main-menu quit, window/paused/exit-code cases, exterior508/0+92walks and upper256/0+28walks, no leak warnings in these final tests. Historical13-instance warning remains an old observation, not the current result. See `../audio-cleanup-20261018/README.md`, SHADOW-APPROVAL.md and final-verified/. No shadow/model settings changed or matrix rows bulk promoted. Other whole-villa visual/door acceptance and Windows real-audio validation remain separate.
+
 ## Latest continuation 2026-10-18 — long-run capture COMPLETE, Round1 INCOMPLETE
 
 Read `closeout3-20261018/FINAL-HANDOFF.md` and `capture-summary.json` first. Productione87c51b, tests1fb3528; latest branch HEAD also contains final capture indexes.448 canonical actual normal PNGs (388 original+60 open), hashes/source fingerprints verified and all raw PNGs found in saved archives.33 review records cover28 canonical images only:15 candidates/13blocked;420 still not individually reviewed. No bulk acceptance.
