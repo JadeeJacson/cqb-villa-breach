@@ -941,47 +941,23 @@
     "region": "villa.upper",
     "view": "stand",
     "position": [
-      6.6,
+      7.5,
       5.02,
-      -3.2399999999999998
+      -4.1
     ],
     "target": [
       7.5,
-      4.25,
-      -3.9
+      2.4,
+      1.0
     ],
     "candidates": [
       [
-        6.6,
-        5.02,
-        -3.2399999999999998
-      ],
-      [
-        6.6,
-        5.02,
-        -3.2399999999999998
-      ],
-      [
-        8.4,
-        5.02,
-        -4.56
-      ],
-      [
-        6.6,
-        5.02,
-        -4.56
-      ],
-      [
-        8.4,
-        5.02,
-        -3.2399999999999998
-      ],
-      [
         7.5,
         5.02,
-        -3.9
+        -4.1
       ]
-    ]
+    ],
+    "retarget_reason": "Use actual authored probe.upper landing anchor and look down real StairFlight, not generic wall corner."
   },
   {
     "id": "region--villa.upper--crouch",
@@ -15272,47 +15248,24 @@
     "region": "b1.arrival",
     "view": "from:reverse",
     "position": [
-      -4.4,
+      -7.6,
       -1.58,
-      -6.6
+      -8.1
     ],
     "target": [
-      -5.0,
-      -2.2,
-      -5.0
+      -5,
+      -2.05,
+      -5
     ],
     "candidates": [
       [
-        -4.4,
+        -7.6,
         -1.58,
-        -6.6
-      ],
-      [
-        -4.1,
-        -1.58,
-        -6.6
-      ],
-      [
-        -4.7,
-        -1.58,
-        -6.6
-      ],
-      [
-        -5.0,
-        -1.58,
-        -6.6
-      ],
-      [
-        -4.4,
-        -1.58,
-        -6.6
-      ],
-      [
-        -5.6,
-        -1.58,
-        -6.6
+        -8.1
       ]
-    ]
+    ],
+    "retarget_reason": "Proposed collision-free arrival perimeter. RENDERED but visually obscured by original stair; NOT accepted. Original failed reverse retained in canonical evidence, pending better complementary coverage.",
+    "fov": 75
   },
   {
     "id": "door--b1.p.arrival_lounge--to--stand",

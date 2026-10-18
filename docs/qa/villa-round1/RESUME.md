@@ -1,3 +1,9 @@
+## Latest continuation 2026-10-18 — long-run capture COMPLETE, Round1 INCOMPLETE
+
+Read `closeout3-20261018/FINAL-HANDOFF.md` and `capture-summary.json` first. Productione87c51b, tests1fb3528; latest branch HEAD also contains final capture indexes.448 canonical actual normal PNGs (388 original+60 open), hashes/source fingerprints verified and all raw PNGs found in saved archives.33 review records cover28 canonical images only:15 candidates/13blocked;420 still not individually reviewed. No bulk acceptance.
+
+Site PBR/normals and transmitting diffuser/17 finite-source corrections; living ceiling ring isolated to actual metal projection, living.04 trial rejected. Kitchen/dining/upper successful retargets retained; arrival reverse remains failed/obstructed. Courtyard grain and mirror teeth unresolved. Original480CSV unchanged, gate exit1 also flags narrative physical retest_status; no writeback bypass. Final exterior507/0+92 traversals still emits13 ObjectDB leak warning. First round NOT complete; do not merge or label full villa accepted. Exact raw ZIP SHA256/Notion archive pages in archive-index.json. Earlier sections below are historical.
+
 ## Latest continuation: ce8429 postrepair visual review, authorization pending
 
 Read closeout2/FINAL-REVIEW.md first. Productionce8429;142 final images manually reviewed;14ZIP709rawPNG verified. Existing matrix388blocked/92physicalpassed unchanged; write-back safety-blocked, user approval requested. PR23 Draft/open; no merge, no Round2 bypass. Earlier sections below are historical.
