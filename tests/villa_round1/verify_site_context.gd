@@ -21,6 +21,10 @@ func _run() -> void:
         check(site.root.find_children("*","Light3D",true,false).is_empty(),"no unbudgeted lights to brighten background")
         var mesh: MeshInstance3D=site.root.get_node("EstateTerrain")
         var vertices: PackedVector3Array=mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+        var normals: PackedVector3Array=mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
+        var normals_up:=true
+        for normal in normals:normals_up=normals_up and normal.y>.5
+        check(normals_up,"terrain winding/normals face the sky rather than black backfaces")
         var outside:=true
         for point in vertices:
             outside=outside and ((absf(point.x)>=23.0 or point.z<=-25.0 or point.z>=22.0) or point.y<=-5.5)

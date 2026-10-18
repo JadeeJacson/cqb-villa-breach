@@ -27,7 +27,7 @@ static func apply(sample: Dictionary) -> Dictionary:
             var b:=_vertex(x+STEP,z)
             var c:=_vertex(x+STEP,z+STEP)
             var d:=_vertex(x,z+STEP)
-            for point in [a,c,b,a,d,c]:
+            for point in [a,b,c,a,c,d]:
                 surface.set_uv(Vector2(point.x,point.z)*.04)
                 surface.add_vertex(point)
             triangles+=2
@@ -39,9 +39,7 @@ static func apply(sample: Dictionary) -> Dictionary:
     material.resource_name="Villa_Distant_Estate_Ground"
     material.albedo_color=Color("7b897a")
     material.roughness=1.0
-    material.cull_mode=BaseMaterial3D.CULL_DISABLED
-    material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
-    material.albedo_color=Color("30434a")
+    material.cull_mode=BaseMaterial3D.CULL_BACK
     var noise:=FastNoiseLite.new()
     noise.seed=20261018
     noise.frequency=.1
@@ -49,10 +47,13 @@ static func apply(sample: Dictionary) -> Dictionary:
     texture.width=128
     texture.height=128
     texture.noise=noise
+    var ramp:=Gradient.new()
+    ramp.colors=PackedColorArray([Color(.72,.76,.70),Color(.95,.97,.92)])
+    texture.color_ramp=ramp
     material.albedo_texture=texture
     mesh.material_override=material
-    # Sky-backdrop shading: no emitted light, no influence on indoor illumination.
-    # A distant landscape uses a night palette rather than artificial gameplay fill.
+    # Proper upward-facing PBR terrain receives the unchanged night ambient.
+    # No unshaded/emission workaround, inspection light or artificial indoor fill.
     mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     root.add_child(mesh)
     # Break up the horizon with sparsely grouped original low-poly vegetation.
