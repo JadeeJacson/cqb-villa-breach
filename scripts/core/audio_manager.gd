@@ -11,10 +11,17 @@ const FAR_SHOT_MIN_M := 16.0
 var _bank: Dictionary = {}
 var _ui_player: AudioStreamPlayer
 var _wind_player: AudioStreamPlayer
+# Weak references observe native audio-thread retirement without keeping playback alive.
+var _playback_refs: Dictionary = {}
+var _draining := false
+var _quit_requested := false
+signal drain_finished(ok: bool)
 
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
+    # Window-close must retire native audio playback while the tree/driver still run.
+    get_tree().auto_accept_quit = false
     _build_bank()
     _ui_player = AudioStreamPlayer.new()
     _ui_player.bus = "Master"
@@ -26,6 +33,8 @@ func _ready() -> void:
 # ============================================================
 
 func play_3d(key: String, pos: Vector3, vol_db: float = 0.0, pitch: float = 1.0, max_dist: float = 60.0) -> void:
+    if _draining or _quit_requested:
+        return
     if not _bank.has(key):
         push_warning("AudioManager: missing key '%s'" % key)
         return
@@ -42,6 +51,7 @@ func play_3d(key: String, pos: Vector3, vol_db: float = 0.0, pitch: float = 1.0,
     p.add_to_group("sfx_players")
     scene.add_child(p)
     p.play()
+    _remember_playback(p)
     p.finished.connect(p.queue_free)
 
 
@@ -79,16 +89,25 @@ func stop_all(also_ambient: bool = true) -> int:
         var pl := p as AudioStreamPlayer3D
         if pl == null:
             continue
+        _remember_playback(pl)
         if pl.is_playing():
             pl.stop()
             n += 1
+        # stop() is not a release of the assigned stream. Break the player ->
+        # stream ownership before deferred deletion / SceneTree shutdown.
+        pl.stream = null
         pl.queue_free()
     if not also_ambient:
         return n
     for amb: AudioStreamPlayer in [_ui_player, _wind_player]:
-        if amb != null and amb.is_playing():
-            amb.stop()
-            n += 1
+        if is_instance_valid(amb):
+            _remember_playback(amb)
+            if amb.is_playing():
+                amb.stop()
+                n += 1
+            amb.stream = null
+    # A stopped ambient node must not prevent start_ambient() from restarting.
+    stop_ambient()
     return n
 
 
@@ -97,6 +116,8 @@ func _exit_tree() -> void:
 
 
 func play_2d(key: String, vol_db: float = 0.0, pitch: float = 1.0) -> void:
+    if _draining or _quit_requested:
+        return
     if not _bank.has(key):
         push_warning("AudioManager: missing key '%s'" % key)
         return
@@ -104,6 +125,7 @@ func play_2d(key: String, vol_db: float = 0.0, pitch: float = 1.0) -> void:
     _ui_player.volume_db = vol_db
     _ui_player.pitch_scale = pitch
     _ui_player.play()
+    _remember_playback(_ui_player)
 
 
 ## 音效库里有没有这一条（调用方拼出来的 key 先问一下，别等运行时才警告）
@@ -112,6 +134,8 @@ func has_key(key: String) -> bool:
 
 
 func start_ambient() -> void:
+    if _draining or _quit_requested:
+        return
     if _wind_player != null and is_instance_valid(_wind_player):
         return
     _wind_player = AudioStreamPlayer.new()
@@ -119,12 +143,69 @@ func start_ambient() -> void:
     _wind_player.volume_db = -14.0
     add_child(_wind_player)
     _wind_player.play()
+    _remember_playback(_wind_player)
 
 
 func stop_ambient() -> void:
     if _wind_player != null and is_instance_valid(_wind_player):
+        _remember_playback(_wind_player)
+        _wind_player.stop()
+        _wind_player.stream = null
         _wind_player.queue_free()
     _wind_player = null
+
+
+# Godot4.7.2 stop_playback_stream schedules FADE_OUT_TO_DELETION; the
+# audio mix thread marks retirement and AudioServer.update cleans the list.
+# One process_frame is NOT a guarantee that the native playback has retired.
+func _remember_playback(player: Node) -> void:
+    if is_instance_valid(player) and player.has_stream_playback():
+        var playback: AudioStreamPlayback = player.get_stream_playback()
+        _playback_refs[playback.get_instance_id()] = weakref(playback)
+
+
+func pending_playback_count() -> int:
+    for id in _playback_refs.keys():
+        if _playback_refs[id].get_ref() == null:
+            _playback_refs.erase(id)
+    return _playback_refs.size()
+
+
+func _process(_delta: float) -> void:
+    # 3D play() can become active on the next physics tick.
+    for player in get_tree().get_nodes_in_group("sfx_players"):
+        _remember_playback(player)
+    pending_playback_count()
+
+
+func drain_playbacks(timeout_ms: int = 1000) -> bool:
+    if _draining:
+        return await drain_finished
+    _draining = true
+    stop_all()
+    var deadline := Time.get_ticks_msec() + maxi(timeout_ms,0)
+    # Yield even with zero playbacks so queued one-shot nodes can be deleted.
+    await get_tree().process_frame
+    while pending_playback_count() > 0 and Time.get_ticks_msec() < deadline:
+        await get_tree().process_frame
+    var ok := pending_playback_count() == 0
+    _draining = false
+    drain_finished.emit(ok)
+    return ok
+
+
+func request_quit(exit_code: int = 0) -> void:
+    if _quit_requested:
+        return
+    _quit_requested = true
+    if not await drain_playbacks():
+        push_warning("Audio cleanup timed out with %d native playback references" % pending_playback_count())
+    get_tree().quit(exit_code)
+
+
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_WM_CLOSE_REQUEST:
+        request_quit.call_deferred()
 
 
 # ============================================================

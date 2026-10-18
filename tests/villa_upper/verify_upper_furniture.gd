@@ -1,7 +1,8 @@
 extends "res://tests/villa_b1/verify_basement_production.gd"
 const Upper=preload("res://scripts/world/villa_upper_builder.gd")
 func _finish() -> void:
-    AudioManager.stop_all()
+    var audio_drained: bool = await AudioManager.drain_playbacks()
+    _ok(audio_drained,"native audio playback references retired before exit")
     await get_tree().process_frame
     print("[UPPER-FURNITURE] walks=%d checks=%d failed=%d" % [executed.size(),checks,failures])
     get_tree().quit(failures)

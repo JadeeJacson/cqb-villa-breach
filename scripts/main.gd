@@ -109,7 +109,7 @@ func _ready() -> void:
     add_child(menu)
 
     menu.start_requested.connect(_on_menu_start)
-    menu.quit_requested.connect(func() -> void: get_tree().quit())
+    menu.quit_requested.connect(AudioManager.request_quit)
     menu.environment_requested.connect(func() -> void:
         get_tree().paused = false
         var error: Error = get_tree().change_scene_to_file("res://scenes/dev/villa_art_slice.tscn")
