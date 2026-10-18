@@ -1,6 +1,8 @@
 extends Node3D
 ## F6 this independent scene. It does not replace the F5 game or baseline M1.
 const Builder = preload("res://scripts/world/villa_exterior_builder.gd")
+const Practicals = preload("res://scripts/world/villa_practical_controller.gd")
+var practical_controller: RefCounted
 var sample: Dictionary = {}
 var actor: Node3D
 var label: Label
@@ -27,6 +29,7 @@ func _build() -> void:
     if not sample.ok:
         _fail(str(sample.error))
         return
+    practical_controller = Practicals.new(sample)
     var nav: Dictionary = await Builder.bake(sample.root)
     if not nav.get("ready", false):
         _fail(str(nav))
@@ -41,7 +44,7 @@ func _build() -> void:
 func _status() -> void:
     label.text = "EXTERIOR / furnished preview, NOT full villa art or combat acceptance\n" \
         + "F1 courtyard | F2 west | F3 rear | F4 front | F5 terrace\n" \
-        + "F6 practicals | F7 Low/Balanced | Esc return | WASD / mouse / F door / T flashlight"
+        + "F6 practicals: %s | F7 quality: %s | Esc return | WASD / mouse / F door / T flashlight" % ["ON" if practicals else "OFF", "Low" if low else "Balanced"]
 
 func _unhandled_input(event: InputEvent) -> void:
     if not event is InputEventKey or not event.pressed or event.echo:
@@ -59,13 +62,12 @@ func _unhandled_input(event: InputEvent) -> void:
         actor.set("velocity", Vector3.ZERO)
     elif event.keycode == KEY_F6:
         practicals = not practicals
-        var living: Script = load("res://scripts/world/villa_living_builder.gd")
-        living.set_practicals(sample, practicals)
-        for light in sample.exterior_lights:light.visible=practicals
+        practical_controller.set_enabled(practicals)
     elif event.keycode == KEY_F7:
         low = not low
         var service: Script = load("res://scripts/world/villa_service_builder.gd")
         service.apply_quality(sample.environment, sample.lights, low)
     else:
         return
+    _status()
     get_viewport().set_input_as_handled()
