@@ -115,6 +115,8 @@ static func create(parent: Node3D) -> Dictionary:
     s["platform_finish"]=preload("res://scripts/world/villa_platform_finish.gd").apply(s)
     s["portal_visual_finish"]=preload("res://scripts/world/villa_portal_visual_finish.gd").apply(s)
     s["door_hardware_finish"]=preload("res://scripts/world/villa_door_hardware_finish.gd").apply(s)
+    s["luminaire_finish"]=preload("res://scripts/world/villa_luminaire_finish.gd").apply(s)
+    s["site_context"]=preload("res://scripts/world/villa_site_context.gd").apply(s)
     s["visual_quality_lease"]=preload("res://scripts/world/villa_visual_quality.gd").apply(s.root)
     return s
 static func bake(root: Node3D) -> Dictionary:return await Upper.bake(root)
