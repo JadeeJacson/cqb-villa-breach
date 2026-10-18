@@ -17,7 +17,7 @@ func scan(node: Node) -> void:
         if only_emitter:
             lenses+=1
             check(node.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,"transmitting opal/diffuser is not an opaque shadow card: "+str(node.get_path()))
-        elif node.get_meta("luminaire_opaque_housing",false):
+        elif ("/living_floorlamp/" in str(node.get_path()) or "/dining_practical/" in str(node.get_path())) and ("BlackMetal" in String(node.name) or "Brass" in String(node.name)):
             opaque+=1
             check(node.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,"opaque fixture housing still occludes")
     for child in node.get_children():scan(child)
@@ -26,9 +26,10 @@ func _ready() -> void:
     check(s.ok,"production intact full villa builds")
     scan(s.visual)
     check(lenses>=23,"all authored emitter families covered")
+    check(opaque>=4,"actual imported floor-lamp and dining metal casters covered")
     for light in s.lights:
         if String(light.name).begins_with("B1Light_") or String(light.name).begins_with("M1Fill_upper_") or String(light.name) in ["M1Fill_west_hall","M1Fill_west_study","M1Fill_west_storage"]:
-            check(is_equal_approx(light.light_size,.04),"compact LED source has measured 4cm area radius: "+String(light.name))
+            check(is_equal_approx(light.light_size,.04),"compact LED source uses selected 4cm area radius: "+String(light.name))
     for light in s.lights+s.exterior_lights:
         if light.get_meta("base_shadow",false):check(light.shadow_enabled,"authored light shadows retained: "+String(light.name))
     if s.has("luminaire_finish"):negative_fixture()
