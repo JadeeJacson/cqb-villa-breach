@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   unchanged ten bed solids; no collision deletion
+  OK   original solid envelope and transform retained: Foot_000
+  OK   original solid envelope and transform retained: Foot_001
+  OK   original solid envelope and transform retained: Foot_002
+  OK   original solid envelope and transform retained: Foot_003
+  OK   original solid envelope and transform retained: Frame_004
+  OK   original solid envelope and transform retained: Mattress_005
+  OK   curved normals replace hard chamfer on bedding: Mattress_005
+  OK   bounded mesh budget <=800 triangles: Mattress_005
+  OK   nondegenerate clockwise triangles: Mattress_005
+  OK   unit vertex normals: Mattress_005
+  OK   position-welded mesh has no open boundary: Mattress_005
+  OK   all visible vertices within original solid envelope: Mattress_005
+  OK   original solid envelope and transform retained: Cover_006
+  OK   original solid envelope and transform retained: Headboard_007
+  OK   original solid envelope and transform retained: Pillow_008
+  OK   curved normals replace hard chamfer on bedding: Pillow_008
+  OK   bounded mesh budget <=800 triangles: Pillow_008
+  OK   nondegenerate clockwise triangles: Pillow_008
+  OK   unit vertex normals: Pillow_008
+  OK   position-welded mesh has no open boundary: Pillow_008
+  OK   all visible vertices within original solid envelope: Pillow_008
+  OK   original solid envelope and transform retained: Pillow_009
+  OK   curved normals replace hard chamfer on bedding: Pillow_009
+  OK   bounded mesh budget <=800 triangles: Pillow_009
+  OK   nondegenerate clockwise triangles: Pillow_009
+  OK   unit vertex normals: Pillow_009
+  OK   position-welded mesh has no open boundary: Pillow_009
+  OK   all visible vertices within original solid envelope: Pillow_009
+  OK   both pillows and the mattress tested
+  OK   hard-furniture mesh unchanged
+[ROUND1-BEDDING-MESH] checks=31 failed=0

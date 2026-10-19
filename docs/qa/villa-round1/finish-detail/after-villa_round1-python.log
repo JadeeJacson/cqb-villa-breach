@@ -1,0 +1,21 @@
+test_30_doors_both_sides_all_views (test_inspection_matrix.InspectionMatrix.test_30_doors_both_sides_all_views) ... ok
+test_46_routes_both_ways (test_inspection_matrix.InspectionMatrix.test_46_routes_both_ways) ... ok
+test_actual_37_rooms (test_inspection_matrix.InspectionMatrix.test_actual_37_rooms) ... ok
+test_cannot_change_region_identity (test_inspection_matrix.InspectionMatrix.test_cannot_change_region_identity) ... ok
+test_duplicate_check_rejected (test_inspection_matrix.InspectionMatrix.test_duplicate_check_rejected) ... ok
+test_failure_requires_issue (test_inspection_matrix.InspectionMatrix.test_failure_requires_issue) ... ok
+test_fresh_ledger_fails_acceptance_check (test_inspection_matrix.InspectionMatrix.test_fresh_ledger_fails_acceptance_check) ... ok
+test_missing_check_rejected (test_inspection_matrix.InspectionMatrix.test_missing_check_rejected) ... ok
+test_no_automatic_passes (test_inspection_matrix.InspectionMatrix.test_no_automatic_passes) ... ok
+test_original_spec_fingerprints (test_inspection_matrix.InspectionMatrix.test_original_spec_fingerprints) ... ok
+test_pass_requires_evidence (test_inspection_matrix.InspectionMatrix.test_pass_requires_evidence) ... ok
+test_seed_cannot_overwrite (test_inspection_matrix.InspectionMatrix.test_seed_cannot_overwrite) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.092s
+
+OK
+Seeded 480 NOT-CHECKED rows; no acceptance claimed.
+{"not_checked": 480}
+INCOMPLETE: required engine/visual checks remain; this is NOT an acceptance pass.
+Seeded 480 NOT-CHECKED rows; no acceptance claimed.

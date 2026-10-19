@@ -1,0 +1,232 @@
+WorkerThreadPool: 2 threads, 1 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://scripts/core/event_bus.gd remapped: res://scripts/core/event_bus.gd
+Completed load for: 'res://scripts/core/event_bus.gd' remapped 'res://scripts/core/event_bus.gd' at thread -1
+Loading resource: res://scripts/core/sound_bus.gd remapped: res://scripts/core/sound_bus.gd
+Completed load for: 'res://scripts/core/sound_bus.gd' remapped 'res://scripts/core/sound_bus.gd' at thread -1
+Loading resource: res://scripts/core/audio_manager.gd remapped: res://scripts/core/audio_manager.gd
+Completed load for: 'res://scripts/core/audio_manager.gd' remapped 'res://scripts/core/audio_manager.gd' at thread -1
+Loading resource: res://scripts/core/achievements.gd remapped: res://scripts/core/achievements.gd
+Loading resource: res://fonts/NotoSansSC-Regular.ttf remapped: res://fonts/NotoSansSC-Regular.ttf
+Loading resource: res://.godot/imported/NotoSansSC-Regular.ttf-db41a8780687c9977c3f5812be0b3493.fontdata remapped: res://.godot/imported/NotoSansSC-Regular.ttf-db41a8780687c9977c3f5812be0b3493.fontdata
+Completed load for: 'res://fonts/NotoSansSC-Regular.ttf' remapped 'res://fonts/NotoSansSC-Regular.ttf' at thread -1
+Loading resource: res://fonts/NotoSansSC-Bold.ttf remapped: res://fonts/NotoSansSC-Bold.ttf
+Loading resource: res://.godot/imported/NotoSansSC-Bold.ttf-b1c78b0076181d792bec788dc6396b2b.fontdata remapped: res://.godot/imported/NotoSansSC-Bold.ttf-b1c78b0076181d792bec788dc6396b2b.fontdata
+Completed load for: 'res://fonts/NotoSansSC-Bold.ttf' remapped 'res://fonts/NotoSansSC-Bold.ttf' at thread -1
+Completed load for: 'res://scripts/core/achievements.gd' remapped 'res://scripts/core/achievements.gd' at thread -1
+Loaded system CA certificates
+Loading resource: res://tests/villa_upper/verify_upper_preview.tscn remapped: res://tests/villa_upper/verify_upper_preview.tscn
+Loading resource: res://tests/villa_upper/verify_upper_preview.gd remapped: res://tests/villa_upper/verify_upper_preview.gd
+Completed load for: 'res://tests/villa_upper/verify_upper_preview.gd' remapped 'res://tests/villa_upper/verify_upper_preview.gd' at thread -1
+Completed load for: 'res://tests/villa_upper/verify_upper_preview.tscn' remapped 'res://tests/villa_upper/verify_upper_preview.tscn' at thread -1
+Loading resource: res://scenes/dev/villa_upper_m1.tscn remapped: res://scenes/dev/villa_upper_m1.tscn
+Loading resource: res://scripts/dev/villa_upper_m1.gd remapped: res://scripts/dev/villa_upper_m1.gd
+Completed load for: 'res://scripts/dev/villa_upper_m1.gd' remapped 'res://scripts/dev/villa_upper_m1.gd' at thread -1
+Completed load for: 'res://scenes/dev/villa_upper_m1.tscn' remapped 'res://scenes/dev/villa_upper_m1.tscn' at thread -1
+Loading resource: res://scripts/world/villa_full_builder.gd remapped: res://scripts/world/villa_full_builder.gd
+Completed load for: 'res://scripts/world/villa_full_builder.gd' remapped 'res://scripts/world/villa_full_builder.gd' at thread -1
+Loading resource: res://assets/environment/villa_service/service_shell.gltf remapped: res://assets/environment/villa_service/service_shell.gltf
+Loading resource: res://.godot/imported/service_shell.gltf-6625a5c6f9ef76f25b72a2761a5cdeab.scn remapped: res://.godot/imported/service_shell.gltf-6625a5c6f9ef76f25b72a2761a5cdeab.scn
+Completed load for: 'res://assets/environment/villa_service/service_shell.gltf' remapped 'res://assets/environment/villa_service/service_shell.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/service_floors.gltf remapped: res://assets/environment/villa_service/service_floors.gltf
+Loading resource: res://.godot/imported/service_floors.gltf-3d7036f1a89b00bc2808a05afb04d787.scn remapped: res://.godot/imported/service_floors.gltf-3d7036f1a89b00bc2808a05afb04d787.scn
+Completed load for: 'res://assets/environment/villa_service/service_floors.gltf' remapped 'res://assets/environment/villa_service/service_floors.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/service_joinery.gltf remapped: res://assets/environment/villa_service/service_joinery.gltf
+Loading resource: res://.godot/imported/service_joinery.gltf-23fd987623d26c33a01caac110df8595.scn remapped: res://.godot/imported/service_joinery.gltf-23fd987623d26c33a01caac110df8595.scn
+Completed load for: 'res://assets/environment/villa_service/service_joinery.gltf' remapped 'res://assets/environment/villa_service/service_joinery.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/kitchen_cabinets.gltf remapped: res://assets/environment/villa_service/kitchen_cabinets.gltf
+Loading resource: res://.godot/imported/kitchen_cabinets.gltf-2c0c54d0ca3b479255eb015bc97735be.scn remapped: res://.godot/imported/kitchen_cabinets.gltf-2c0c54d0ca3b479255eb015bc97735be.scn
+Completed load for: 'res://assets/environment/villa_service/kitchen_cabinets.gltf' remapped 'res://assets/environment/villa_service/kitchen_cabinets.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/kitchen_island.gltf remapped: res://assets/environment/villa_service/kitchen_island.gltf
+Loading resource: res://.godot/imported/kitchen_island.gltf-6806137ca3972a839a0af0d752e88a05.scn remapped: res://.godot/imported/kitchen_island.gltf-6806137ca3972a839a0af0d752e88a05.scn
+Completed load for: 'res://assets/environment/villa_service/kitchen_island.gltf' remapped 'res://assets/environment/villa_service/kitchen_island.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/kitchen_fridge.gltf remapped: res://assets/environment/villa_service/kitchen_fridge.gltf
+Loading resource: res://.godot/imported/kitchen_fridge.gltf-5ada6c60912bfa2f061aa16a1cd845ad.scn remapped: res://.godot/imported/kitchen_fridge.gltf-5ada6c60912bfa2f061aa16a1cd845ad.scn
+Completed load for: 'res://assets/environment/villa_service/kitchen_fridge.gltf' remapped 'res://assets/environment/villa_service/kitchen_fridge.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/utility_equipment.gltf remapped: res://assets/environment/villa_service/utility_equipment.gltf
+Loading resource: res://.godot/imported/utility_equipment.gltf-0fc41a7071426c57094d8fee8bb06654.scn remapped: res://.godot/imported/utility_equipment.gltf-0fc41a7071426c57094d8fee8bb06654.scn
+Completed load for: 'res://assets/environment/villa_service/utility_equipment.gltf' remapped 'res://assets/environment/villa_service/utility_equipment.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/garage_workbench.gltf remapped: res://assets/environment/villa_service/garage_workbench.gltf
+Loading resource: res://.godot/imported/garage_workbench.gltf-ff74ef8e14288609f7aca7f9c37ec627.scn remapped: res://.godot/imported/garage_workbench.gltf-ff74ef8e14288609f7aca7f9c37ec627.scn
+Completed load for: 'res://assets/environment/villa_service/garage_workbench.gltf' remapped 'res://assets/environment/villa_service/garage_workbench.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/garage_shelf.gltf remapped: res://assets/environment/villa_service/garage_shelf.gltf
+Loading resource: res://.godot/imported/garage_shelf.gltf-2b4d42297281b9abeeccf342ec734f1e.scn remapped: res://.godot/imported/garage_shelf.gltf-2b4d42297281b9abeeccf342ec734f1e.scn
+Completed load for: 'res://assets/environment/villa_service/garage_shelf.gltf' remapped 'res://assets/environment/villa_service/garage_shelf.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/service_luminaires.gltf remapped: res://assets/environment/villa_service/service_luminaires.gltf
+Loading resource: res://.godot/imported/service_luminaires.gltf-f6f9241b2bff277734dedfcc973f2c20.scn remapped: res://.godot/imported/service_luminaires.gltf-f6f9241b2bff277734dedfcc973f2c20.scn
+Completed load for: 'res://assets/environment/villa_service/service_luminaires.gltf' remapped 'res://assets/environment/villa_service/service_luminaires.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/shell.gltf remapped: res://assets/environment/villa_living/shell.gltf
+Loading resource: res://.godot/imported/shell.gltf-50b7c6d700e94b9153747f2a20ee47e7.scn remapped: res://.godot/imported/shell.gltf-50b7c6d700e94b9153747f2a20ee47e7.scn
+Completed load for: 'res://assets/environment/villa_living/shell.gltf' remapped 'res://assets/environment/villa_living/shell.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/surfaces.gltf remapped: res://assets/environment/villa_living/surfaces.gltf
+Loading resource: res://.godot/imported/surfaces.gltf-9564e242ec9e141ef66b2643972afc0f.scn remapped: res://.godot/imported/surfaces.gltf-9564e242ec9e141ef66b2643972afc0f.scn
+Completed load for: 'res://assets/environment/villa_living/surfaces.gltf' remapped 'res://assets/environment/villa_living/surfaces.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/joinery.gltf remapped: res://assets/environment/villa_living/joinery.gltf
+Loading resource: res://.godot/imported/joinery.gltf-5817b5e781f00cc9b56da1851785a7ce.scn remapped: res://.godot/imported/joinery.gltf-5817b5e781f00cc9b56da1851785a7ce.scn
+Completed load for: 'res://assets/environment/villa_living/joinery.gltf' remapped 'res://assets/environment/villa_living/joinery.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/staircase.gltf remapped: res://assets/environment/villa_living/staircase.gltf
+Loading resource: res://.godot/imported/staircase.gltf-3966abd0988652d417a13bc256eaabd2.scn remapped: res://.godot/imported/staircase.gltf-3966abd0988652d417a13bc256eaabd2.scn
+Completed load for: 'res://assets/environment/villa_living/staircase.gltf' remapped 'res://assets/environment/villa_living/staircase.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/sofa.gltf remapped: res://assets/environment/villa_living/sofa.gltf
+Loading resource: res://.godot/imported/sofa.gltf-fffe4effe73e61719c1b8d669563986d.scn remapped: res://.godot/imported/sofa.gltf-fffe4effe73e61719c1b8d669563986d.scn
+Completed load for: 'res://assets/environment/villa_living/sofa.gltf' remapped 'res://assets/environment/villa_living/sofa.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/armchair.gltf remapped: res://assets/environment/villa_living/armchair.gltf
+Loading resource: res://.godot/imported/armchair.gltf-d813407956a8714d0e2dab76589c6089.scn remapped: res://.godot/imported/armchair.gltf-d813407956a8714d0e2dab76589c6089.scn
+Completed load for: 'res://assets/environment/villa_living/armchair.gltf' remapped 'res://assets/environment/villa_living/armchair.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/dining_chair.gltf remapped: res://assets/environment/villa_living/dining_chair.gltf
+Loading resource: res://.godot/imported/dining_chair.gltf-691b2ac04aa07a643d07bc91ca3aaf78.scn remapped: res://.godot/imported/dining_chair.gltf-691b2ac04aa07a643d07bc91ca3aaf78.scn
+Completed load for: 'res://assets/environment/villa_living/dining_chair.gltf' remapped 'res://assets/environment/villa_living/dining_chair.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/coffee_table.gltf remapped: res://assets/environment/villa_living/coffee_table.gltf
+Loading resource: res://.godot/imported/coffee_table.gltf-7a3f9c98b7801a0b4d94a568b694978b.scn remapped: res://.godot/imported/coffee_table.gltf-7a3f9c98b7801a0b4d94a568b694978b.scn
+Completed load for: 'res://assets/environment/villa_living/coffee_table.gltf' remapped 'res://assets/environment/villa_living/coffee_table.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/dining_table.gltf remapped: res://assets/environment/villa_living/dining_table.gltf
+Loading resource: res://.godot/imported/dining_table.gltf-4fc22957a3c60df64a69fdb6458b8d54.scn remapped: res://.godot/imported/dining_table.gltf-4fc22957a3c60df64a69fdb6458b8d54.scn
+Completed load for: 'res://assets/environment/villa_living/dining_table.gltf' remapped 'res://assets/environment/villa_living/dining_table.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/side_table.gltf remapped: res://assets/environment/villa_living/side_table.gltf
+Loading resource: res://.godot/imported/side_table.gltf-87373a1cc09e16b967ee4991de2fb852.scn remapped: res://.godot/imported/side_table.gltf-87373a1cc09e16b967ee4991de2fb852.scn
+Completed load for: 'res://assets/environment/villa_living/side_table.gltf' remapped 'res://assets/environment/villa_living/side_table.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/sideboard.gltf remapped: res://assets/environment/villa_living/sideboard.gltf
+Loading resource: res://.godot/imported/sideboard.gltf-988cb973fb2477001f7410b53b0c89eb.scn remapped: res://.godot/imported/sideboard.gltf-988cb973fb2477001f7410b53b0c89eb.scn
+Completed load for: 'res://assets/environment/villa_living/sideboard.gltf' remapped 'res://assets/environment/villa_living/sideboard.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/media_console.gltf remapped: res://assets/environment/villa_living/media_console.gltf
+Loading resource: res://.godot/imported/media_console.gltf-575e82b65bdbb142b24c106b99dacec6.scn remapped: res://.godot/imported/media_console.gltf-575e82b65bdbb142b24c106b99dacec6.scn
+Completed load for: 'res://assets/environment/villa_living/media_console.gltf' remapped 'res://assets/environment/villa_living/media_console.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/bookcase.gltf remapped: res://assets/environment/villa_living/bookcase.gltf
+Loading resource: res://.godot/imported/bookcase.gltf-4f8b93eefd9a40cf2bf8d12ae0851125.scn remapped: res://.godot/imported/bookcase.gltf-4f8b93eefd9a40cf2bf8d12ae0851125.scn
+Completed load for: 'res://assets/environment/villa_living/bookcase.gltf' remapped 'res://assets/environment/villa_living/bookcase.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/rug.gltf remapped: res://assets/environment/villa_living/rug.gltf
+Loading resource: res://.godot/imported/rug.gltf-dfa8f8fd706fad141d48ef91e8a5d8c4.scn remapped: res://.godot/imported/rug.gltf-dfa8f8fd706fad141d48ef91e8a5d8c4.scn
+Completed load for: 'res://assets/environment/villa_living/rug.gltf' remapped 'res://assets/environment/villa_living/rug.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/curtain.gltf remapped: res://assets/environment/villa_living/curtain.gltf
+Loading resource: res://.godot/imported/curtain.gltf-fc086ace6d0084356dc972a5c9ac3a15.scn remapped: res://.godot/imported/curtain.gltf-fc086ace6d0084356dc972a5c9ac3a15.scn
+Completed load for: 'res://assets/environment/villa_living/curtain.gltf' remapped 'res://assets/environment/villa_living/curtain.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/floor_lamp.gltf remapped: res://assets/environment/villa_living/floor_lamp.gltf
+Loading resource: res://.godot/imported/floor_lamp.gltf-f7cd67f2d40ff5885db9d88ea0601850.scn remapped: res://.godot/imported/floor_lamp.gltf-f7cd67f2d40ff5885db9d88ea0601850.scn
+Completed load for: 'res://assets/environment/villa_living/floor_lamp.gltf' remapped 'res://assets/environment/villa_living/floor_lamp.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/pendant_round.gltf remapped: res://assets/environment/villa_living/pendant_round.gltf
+Loading resource: res://.godot/imported/pendant_round.gltf-47169d554b3cb49dd732b832b7550e67.scn remapped: res://.godot/imported/pendant_round.gltf-47169d554b3cb49dd732b832b7550e67.scn
+Completed load for: 'res://assets/environment/villa_living/pendant_round.gltf' remapped 'res://assets/environment/villa_living/pendant_round.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/pendant_linear.gltf remapped: res://assets/environment/villa_living/pendant_linear.gltf
+Loading resource: res://.godot/imported/pendant_linear.gltf-a4879271c364fcd781c509d4d98681f0.scn remapped: res://.godot/imported/pendant_linear.gltf-a4879271c364fcd781c509d4d98681f0.scn
+Completed load for: 'res://assets/environment/villa_living/pendant_linear.gltf' remapped 'res://assets/environment/villa_living/pendant_linear.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/door_leaf.gltf remapped: res://assets/environment/villa_living/door_leaf.gltf
+Loading resource: res://.godot/imported/door_leaf.gltf-3aea179570e9bf074b6fa4d4b8c272ab.scn remapped: res://.godot/imported/door_leaf.gltf-3aea179570e9bf074b6fa4d4b8c272ab.scn
+Completed load for: 'res://assets/environment/villa_living/door_leaf.gltf' remapped 'res://assets/environment/villa_living/door_leaf.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/entry_panel.gltf remapped: res://assets/environment/villa_living/entry_panel.gltf
+Loading resource: res://.godot/imported/entry_panel.gltf-bf855f4b7ece1f8e16458f5168655cd9.scn remapped: res://.godot/imported/entry_panel.gltf-bf855f4b7ece1f8e16458f5168655cd9.scn
+Completed load for: 'res://assets/environment/villa_living/entry_panel.gltf' remapped 'res://assets/environment/villa_living/entry_panel.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/relief_art.gltf remapped: res://assets/environment/villa_living/relief_art.gltf
+Loading resource: res://.godot/imported/relief_art.gltf-ef59f24ef108d77e291249c5554575f7.scn remapped: res://.godot/imported/relief_art.gltf-ef59f24ef108d77e291249c5554575f7.scn
+Completed load for: 'res://assets/environment/villa_living/relief_art.gltf' remapped 'res://assets/environment/villa_living/relief_art.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/plant_large.gltf remapped: res://assets/environment/villa_living/plant_large.gltf
+Loading resource: res://.godot/imported/plant_large.gltf-7cda71035cea21ec901144b09cb819d9.scn remapped: res://.godot/imported/plant_large.gltf-7cda71035cea21ec901144b09cb819d9.scn
+Completed load for: 'res://assets/environment/villa_living/plant_large.gltf' remapped 'res://assets/environment/villa_living/plant_large.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/garden_tree.gltf remapped: res://assets/environment/villa_living/garden_tree.gltf
+Loading resource: res://.godot/imported/garden_tree.gltf-e8001c38484190769f0f07e71aba7bd3.scn remapped: res://.godot/imported/garden_tree.gltf-e8001c38484190769f0f07e71aba7bd3.scn
+Completed load for: 'res://assets/environment/villa_living/garden_tree.gltf' remapped 'res://assets/environment/villa_living/garden_tree.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/coffee_props.gltf remapped: res://assets/environment/villa_living/coffee_props.gltf
+Loading resource: res://.godot/imported/coffee_props.gltf-75a585b2ec7beeec4093165638599e10.scn remapped: res://.godot/imported/coffee_props.gltf-75a585b2ec7beeec4093165638599e10.scn
+Completed load for: 'res://assets/environment/villa_living/coffee_props.gltf' remapped 'res://assets/environment/villa_living/coffee_props.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/dining_props.gltf remapped: res://assets/environment/villa_living/dining_props.gltf
+Loading resource: res://.godot/imported/dining_props.gltf-e190bb49848cff4b7d999962157d4f6b.scn remapped: res://.godot/imported/dining_props.gltf-e190bb49848cff4b7d999962157d4f6b.scn
+Completed load for: 'res://assets/environment/villa_living/dining_props.gltf' remapped 'res://assets/environment/villa_living/dining_props.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/garden.gltf remapped: res://assets/environment/villa_living/garden.gltf
+Loading resource: res://.godot/imported/garden.gltf-24c46998b6bc79cec108512ebf05f375.scn remapped: res://.godot/imported/garden.gltf-24c46998b6bc79cec108512ebf05f375.scn
+Completed load for: 'res://assets/environment/villa_living/garden.gltf' remapped 'res://assets/environment/villa_living/garden.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/material_oak.gltf remapped: res://assets/environment/villa_living/material_oak.gltf
+Loading resource: res://.godot/imported/material_oak.gltf-d2ac774fa01379491c701aa5987ed7e0.scn remapped: res://.godot/imported/material_oak.gltf-d2ac774fa01379491c701aa5987ed7e0.scn
+BasisU: Transcoding a 1024x1024 image with 10 mipmaps into BPTC_RGBA took 20 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 5 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into RGTC RedGreen8 took 3 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 5 ms.
+Completed load for: 'res://assets/environment/villa_living/material_oak.gltf' remapped 'res://assets/environment/villa_living/material_oak.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/material_walnut.gltf remapped: res://assets/environment/villa_living/material_walnut.gltf
+Loading resource: res://.godot/imported/material_walnut.gltf-25d5e459dbee43b48aed2a6e7db8a77d.scn remapped: res://.godot/imported/material_walnut.gltf-25d5e459dbee43b48aed2a6e7db8a77d.scn
+BasisU: Transcoding a 1024x1024 image with 10 mipmaps into BPTC_RGBA took 20 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 5 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into RGTC RedGreen8 took 4 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 5 ms.
+Completed load for: 'res://assets/environment/villa_living/material_walnut.gltf' remapped 'res://assets/environment/villa_living/material_walnut.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/material_linen.gltf remapped: res://assets/environment/villa_living/material_linen.gltf
+Loading resource: res://.godot/imported/material_linen.gltf-b14e41c3067d272b0103535dc6f50edb.scn remapped: res://.godot/imported/material_linen.gltf-b14e41c3067d272b0103535dc6f50edb.scn
+BasisU: Transcoding a 1024x1024 image with 10 mipmaps into BPTC_RGBA took 20 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 5 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into RGTC RedGreen8 took 5 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 5 ms.
+Completed load for: 'res://assets/environment/villa_living/material_linen.gltf' remapped 'res://assets/environment/villa_living/material_linen.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/material_stone.gltf remapped: res://assets/environment/villa_living/material_stone.gltf
+Loading resource: res://.godot/imported/material_stone.gltf-742c61a6c74a211a3a6bb0f0722136c0.scn remapped: res://.godot/imported/material_stone.gltf-742c61a6c74a211a3a6bb0f0722136c0.scn
+BasisU: Transcoding a 1024x1024 image with 10 mipmaps into BPTC_RGBA took 21 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 5 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into RGTC RedGreen8 took 1 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 5 ms.
+Completed load for: 'res://assets/environment/villa_living/material_stone.gltf' remapped 'res://assets/environment/villa_living/material_stone.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/material_plaster.gltf remapped: res://assets/environment/villa_living/material_plaster.gltf
+Loading resource: res://.godot/imported/material_plaster.gltf-b6d7811665110504a6027b9dee5bbfa2.scn remapped: res://.godot/imported/material_plaster.gltf-b6d7811665110504a6027b9dee5bbfa2.scn
+BasisU: Transcoding a 1024x1024 image with 10 mipmaps into BPTC_RGBA took 15 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 4 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into RGTC RedGreen8 took 4 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 4 ms.
+Completed load for: 'res://assets/environment/villa_living/material_plaster.gltf' remapped 'res://assets/environment/villa_living/material_plaster.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/door_leaf.gltf remapped: res://assets/environment/villa_living/door_leaf.gltf
+Loading resource: res://.godot/imported/door_leaf.gltf-3aea179570e9bf074b6fa4d4b8c272ab.scn remapped: res://.godot/imported/door_leaf.gltf-3aea179570e9bf074b6fa4d4b8c272ab.scn
+Completed load for: 'res://assets/environment/villa_living/door_leaf.gltf' remapped 'res://assets/environment/villa_living/door_leaf.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_shell.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_shell.gltf
+Loading resource: res://.godot/imported/bedroom_shell.gltf-c3009bfb282144ab705405cf73a27f31.scn remapped: res://.godot/imported/bedroom_shell.gltf-c3009bfb282144ab705405cf73a27f31.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_shell.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_shell.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_joinery.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_joinery.gltf
+Loading resource: res://.godot/imported/bedroom_joinery.gltf-c5c64729d7e1c6aff0847586d5c4029b.scn remapped: res://.godot/imported/bedroom_joinery.gltf-c5c64729d7e1c6aff0847586d5c4029b.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_joinery.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_joinery.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_curtains.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_curtains.gltf
+Loading resource: res://.godot/imported/bedroom_curtains.gltf-78cf09abcb5812baa6d4819794903fab.scn remapped: res://.godot/imported/bedroom_curtains.gltf-78cf09abcb5812baa6d4819794903fab.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_curtains.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_curtains.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_bed.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_bed.gltf
+Loading resource: res://.godot/imported/bedroom_bed.gltf-613c04ca1e6f72c7f47925fe5f0b2ca9.scn remapped: res://.godot/imported/bedroom_bed.gltf-613c04ca1e6f72c7f47925fe5f0b2ca9.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_bed.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_bed.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_nightstands.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_nightstands.gltf
+Loading resource: res://.godot/imported/bedroom_nightstands.gltf-b0aef1f1cf27d02a6fdcdafa972d36ef.scn remapped: res://.godot/imported/bedroom_nightstands.gltf-b0aef1f1cf27d02a6fdcdafa972d36ef.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_nightstands.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_nightstands.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_luminaires.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_luminaires.gltf
+Loading resource: res://.godot/imported/bedroom_luminaires.gltf-197e110782136e6c6ad540b96e1a183c.scn remapped: res://.godot/imported/bedroom_luminaires.gltf-197e110782136e6c6ad540b96e1a183c.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_luminaires.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_luminaires.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_wardrobe.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_wardrobe.gltf
+Loading resource: res://.godot/imported/bedroom_wardrobe.gltf-22005fcd06922361df3b711e9251be70.scn remapped: res://.godot/imported/bedroom_wardrobe.gltf-22005fcd06922361df3b711e9251be70.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_wardrobe.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_wardrobe.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_console.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_console.gltf
+Loading resource: res://.godot/imported/bedroom_console.gltf-5dccdd601be32adf68286715ac6c9112.scn remapped: res://.godot/imported/bedroom_console.gltf-5dccdd601be32adf68286715ac6c9112.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_console.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_console.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_details.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_details.gltf
+Loading resource: res://.godot/imported/bedroom_details.gltf-99d58d6b0656ac39a6bc7a6e4777ac5f.scn remapped: res://.godot/imported/bedroom_details.gltf-99d58d6b0656ac39a6bc7a6e4777ac5f.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_details.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_details.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_rug.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_rug.gltf
+Loading resource: res://.godot/imported/bedroom_rug.gltf-62ae359143d49c1bd47b00554035b1c3.scn remapped: res://.godot/imported/bedroom_rug.gltf-62ae359143d49c1bd47b00554035b1c3.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_rug.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_rug.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/door_leaf.gltf remapped: res://assets/environment/villa_living/door_leaf.gltf
+Loading resource: res://.godot/imported/door_leaf.gltf-3aea179570e9bf074b6fa4d4b8c272ab.scn remapped: res://.godot/imported/door_leaf.gltf-3aea179570e9bf074b6fa4d4b8c272ab.scn
+Completed load for: 'res://assets/environment/villa_living/door_leaf.gltf' remapped 'res://assets/environment/villa_living/door_leaf.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_door_leaf.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_door_leaf.gltf
+Loading resource: res://.godot/imported/bedroom_door_leaf.gltf-abb9a9232579ff218a762add9f05f6a3.scn remapped: res://.godot/imported/bedroom_door_leaf.gltf-abb9a9232579ff218a762add9f05f6a3.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_door_leaf.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_door_leaf.gltf' at thread -1
+Loading resource: res://scripts/world/villa_basement_detail.gd remapped: res://scripts/world/villa_basement_detail.gd
+Completed load for: 'res://scripts/world/villa_basement_detail.gd' remapped 'res://scripts/world/villa_basement_detail.gd' at thread -1
+  OK   actual F6 preview builds navigation and production Player
+  OK   preview uses real Player not camera proxy
+  OK   initial upper-hall spawn
+  OK   dev inspection key works: m1.bedroom_b
+  OK   dev inspection key works: m1.bath
+  OK   dev inspection key works: m1.master
+  OK   dev inspection key works: m1.closet
+  OK   dev inspection key works: m1.lounge
+[UPPER-PREVIEW] checks=8 failed=0
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"

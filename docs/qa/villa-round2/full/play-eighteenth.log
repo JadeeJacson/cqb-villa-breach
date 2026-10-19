@@ -1,0 +1,89 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-DOOR] service_front angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-2.0, 0.000785, 9.75996)
+[PLAY-DOOR] @Node3D@120 angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-1.941099, 0.000929, 7.712859)
+[PLAY-DOOR] service_dining_kitchen angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(0.450941, 0.000933, -0.52993)
+[PLAY-APPROACH] Villa_3 at=(-4.742581, 0.000799, -8.478275) state=2 hp=100.0
+[PLAY-DOOR] m1_living_hall angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-0.510201, 0.000933, -0.518023)
+[PLAY-DOOR] m1_hall_courtyard angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(-0.744677, 0.00094, -2.701026)
+[PLAY-DOOR] m1_hall_study angle=0.55555555555556 side=1.0 preferred=1.0 mode=2 player=(-1.154581, 0.00094, -6.178308)
+[PLAY-APPROACH] Villa_8 at=(-8.647496, -3.200634, -12.80001) state=2 hp=100.0
+[PLAY-DOOR] m1_study_yard angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(-10.24738, -0.29544, -7.30918)
+[PLAY-APPROACH] Villa_2 at=(-6.799809, -3.655013, -11.81688) state=5 hp=100.0
+[PLAY-APPROACH] Villa_1 at=(7.015193, 0.411358, 3.254153) state=2 hp=100.0
+[PLAY-APPROACH] Villa_4 at=(7.020174, 1.780819, 0.515483) state=2 hp=100.0
+[PLAY-APPROACH] Villa_7 at=(-1.421288, 3.400819, -7.64783) state=2 hp=100.0
+[PLAY-OK] active-AI operator handled all enemies cycle 0
+[PLAY-OK] physical ray reaches evidence 书房交易名单
+[PLAY-DOOR] m1_gallery_lounge angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(3.821866, 3.400062, -3.657992)
+[PLAY-OK] physical ray reaches evidence 主卧通联记录
+[PLAY-DOOR] b1_p_store_utility angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-8.094892, -3.19911, -13.39123)
+[PLAY-DOOR] b1_p_arrival_store angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-6.97415, -3.19911, -11.4027)
+[PLAY-DOOR] b1_p_arrival_lounge angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-7.409791, -3.199436, -5.845231)
+[PLAY-OK] physical ray reaches evidence 地下休息室账本
+[PLAY-OK] real F interactions collected all evidence
+[PLAY-OK] return on foot to extraction
+[PLAY-OK] real complete sweep cycle 0
+[PLAY-OK] operator physically visited B1/1F/2F
+[PLAY-OK] no hidden horizontal teleport
+[PLAY-CYCLE] {"arrests":3,"cycle":0,"doors":11,"evidence":3,"frames":9084,"hp":100.0,"kills":6,"max_step":0.0599996671080589,"shots":30,"won":true}
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-DOOR] service_front angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-2.0, 0.000785, 9.759892)
+[PLAY-DOOR] @Node3D@2847 angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-1.975719, 0.000929, 7.508618)
+[PLAY-DOOR] service_dining_kitchen angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(0.454126, 0.000936, -0.711918)
+[PLAY-APPROACH] Villa_6 at=(4.275032, 0.000814, -11.5739) state=2 hp=100.0
+[PLAY-DOOR] service_kitchen_garage angle=0.07196881091618 side=1.0 preferred=1.0 mode=3 player=(1.593283, 0.000936, -4.463519)
+[PLAY-DOOR] service_kitchen_garage angle=1.0 side=1.0 preferred=1.0 mode=0 player=(1.69429, 0.000936, -4.463431)
+[PLAY-APPROACH] Villa_3 at=(-3.050668, 0.000831, -9.21183) state=8 hp=100.0
+[PLAY-DOOR] m1_living_hall angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-0.513131, 0.000822, -0.531684)
+[PLAY-DOOR] m1_hall_courtyard angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(-0.734572, 0.00094, -2.643883)
+[PLAY-APPROACH] Villa_1 at=(3.721754, 0.000819, 3.749593) state=2 hp=100.0
+[PLAY-APPROACH] Villa_4 at=(7.006035, 0.92231, 2.23235) state=2 hp=100.0
+[PLAY-APPROACH] Villa_7 at=(4.599917, 3.400805, -5.756892) state=2 hp=100.0
+[PLAY-DOOR] m1_gallery_north_bedroom angle=0.77777777777778 side=1.0 preferred=1.0 mode=2 player=(5.255631, 3.400941, -6.340719)
+[PLAY-APPROACH] Villa_2 at=(-8.20406, -3.200028, -13.56916) state=2 hp=100.0
+[PLAY-DOOR] m1_study_yard angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(-10.247, -0.298803, -7.315062)
+[PLAY-APPROACH] Villa_5 at=(-7.082504, -3.199172, -11.95802) state=2 hp=100.0
+[PLAY-OK] active-AI operator handled all enemies cycle 1
+[PLAY-OK] physical ray reaches evidence 书房交易名单
+[PLAY-DOOR] m1_gallery_lounge angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(3.796728, 3.400012, -3.661238)
+[PLAY-OK] physical ray reaches evidence 主卧通联记录
+[PLAY-DOOR] b1_p_store_utility angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-8.098353, -3.199115, -13.39198)
+[PLAY-DOOR] b1_p_arrival_store angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-6.968626, -3.199115, -11.35996)
+[PLAY-DOOR] b1_p_arrival_lounge angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-7.411592, -3.199286, -5.846713)
+[PLAY-OK] physical ray reaches evidence 地下休息室账本
+[PLAY-OK] real F interactions collected all evidence
+[PLAY-OK] return on foot to extraction
+[PLAY-OK] real complete sweep cycle 1
+[PLAY-OK] operator physically visited B1/1F/2F
+[PLAY-OK] no hidden horizontal teleport
+[PLAY-CYCLE] {"arrests":2,"cycle":1,"doors":13,"evidence":3,"frames":9500,"hp":100.0,"kills":7,"max_step":0.0447350107133389,"shots":26,"won":true}
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-DOOR] service_front angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-2.0, 0.000785, 9.759892)
+[PLAY-DOOR] @Node3D@5586 angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-1.975719, 0.000929, 7.508618)
+[PLAY-DOOR] service_dining_kitchen angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(0.454126, 0.000936, -0.711918)
+[PLAY-DOOR] service_kitchen_garage angle=0.0 side=1.0 preferred=1.0 mode=2 player=(1.589583, 0.000936, -4.46381)
+[PLAY-APPROACH] Villa_6 at=(2.476351, 0.000831, -8.001817) state=2 hp=100.0
+[PLAY-APPROACH] Villa_3 at=(-3.050611, 0.000834, -9.211725) state=2 hp=100.0
+[PLAY-DOOR] m1_living_hall angle=0.8338473703124 side=1.0 preferred=1.0 mode=2 player=(-0.513463, 0.000942, -0.534406)
+[PLAY-DOOR] m1_hall_courtyard angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(-0.735, 0.00094, -2.648771)
+[PLAY-APPROACH] Villa_4 at=(6.895682, 0.293773, 3.488949) state=2 hp=100.0
+[PLAY-APPROACH] Villa_7 at=(1.286354, 3.399559, -3.007383) state=2 hp=100.0
+[PLAY-APPROACH] Villa_2 at=(-8.325751, -3.199181, -12.67875) state=2 hp=100.0
+[PLAY-DOOR] m1_study_yard angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(-10.24875, -0.30009, -7.317315)
+[PLAY-APPROACH] Villa_8 at=(-7.695999, -3.199175, -12.84003) state=3 hp=100.0
+[PLAY-APPROACH] Villa_5 at=(-5.269714, -3.199169, -10.22579) state=2 hp=100.0
+[PLAY-OK] active-AI operator handled all enemies cycle 2
+[PLAY-OK] physical ray reaches evidence 书房交易名单
+[PLAY-OK] physical ray reaches evidence 主卧通联记录
+[PLAY-DOOR] b1_p_arrival_store angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-6.971172, -3.1991, -11.36711)
+[PLAY-DOOR] b1_p_arrival_lounge angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-7.414401, -3.199275, -5.849129)
+[PLAY-OK] physical ray reaches evidence 地下休息室账本
+[PLAY-OK] real F interactions collected all evidence
+[PLAY-OK] return on foot to extraction
+[PLAY-OK] real complete sweep cycle 2
+[PLAY-OK] operator physically visited B1/1F/2F
+[PLAY-OK] no hidden horizontal teleport
+[PLAY-CYCLE] {"arrests":3,"cycle":2,"doors":9,"evidence":3,"frames":8333,"hp":92.1710950819359,"kills":6,"max_step":0.058694526553154,"shots":34,"won":true}
+[PLAY-FULL-DONE] checks=27 failures=0

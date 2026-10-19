@@ -1,3 +1,7 @@
+## 后续制作已进入一层西翼
+
+B1 Stage2实现不变。新阶段PR20及9件西翼家具、真实Player16次通行、最终151/0见 `docs/qa/villa-west/RESUME.md`；最新运行入口为独立 `scenes/dev/villa_west_m1.tscn`。以下保留B1本身的完整续接记录。
+
 ## 已保存结果：B1 可见内容 Stage 2 / PR #19
 
 在同一阶段PR继续完成7个室内区域及室外下沉入口的第二轮可见细节；实现检查点49353a9、9fd8c59已远端保存，最终修正与证据见本节对应提交。分支`feat/villa-b1-visual-stage1-20261016`，PR19仍Draft、未自动合并；目标为原M1分支。

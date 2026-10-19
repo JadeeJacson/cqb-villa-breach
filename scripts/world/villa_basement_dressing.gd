@@ -1,6 +1,7 @@
 extends RefCounted
 ## B1 visual stage 1. Existing solid collision envelopes intentionally retained.
 ## Visible furniture parts and contents NEVER enlarge their authored envelope.
+static var cached_bottle: ArrayMesh
 const G = preload("res://scripts/world/villa_basement_geometry.gd")
 static func mat(color: Color, rough: float=.7, metal: float=0.0) -> StandardMaterial3D:
     var m := StandardMaterial3D.new()
@@ -51,6 +52,43 @@ static func text(p: Node3D, value: String, at: Vector3, yaw: float, scale_px: fl
     label.position=at
     label.rotation.y=yaw
     p.add_child(label)
+static func wine_bottle(parent: Node3D,at: Vector3,material: Material) -> MeshInstance3D:
+    if cached_bottle==null:
+        # One closed surface: foot, body, shoulder, neck and lip; original bottle envelope.
+        var profile: Array=[Vector2(0,.030),Vector2(.045,.030),Vector2(.055,.040),Vector2(.055,.205),Vector2(.052,.225),Vector2(.043,.244),Vector2(.027,.269),Vector2(.024,.281),Vector2(.024,.309),Vector2(.026,.310),Vector2(.026,.315),Vector2(0,.315)]
+        var st:=SurfaceTool.new()
+        st.begin(Mesh.PRIMITIVE_TRIANGLES)
+        for ring in range(profile.size()-1):
+            var low: Vector2=profile[ring]
+            var high: Vector2=profile[ring+1]
+            for segment in 32:
+                var points: Array=[]
+                var normals: Array=[]
+                for ij in [Vector2(0,0),Vector2(1,0),Vector2(1,1),Vector2(0,1)]:
+                    var angle: float=(segment+ij.x)*TAU/32.0
+                    var profile_point: Vector2=low if ij.y==0 else high
+                    var normal:=Vector3(cos(angle)*(high.y-low.y),low.x-high.x,sin(angle)*(high.y-low.y)).normalized()
+                    points.append(Vector3(cos(angle)*profile_point.x,profile_point.y,sin(angle)*profile_point.x))
+                    normals.append(normal)
+                for tri in [[0,1,2],[0,2,3]]:
+                    var ids: Array=tri.duplicate()
+                    var cross: Vector3=(points[ids[1]]-points[ids[0]]).cross(points[ids[2]]-points[ids[0]])
+                    if cross.length_squared()<1e-15:continue
+                    if cross.dot(normals[ids[0]])>0:ids.reverse()
+                    for id in ids:
+                        st.set_normal(normals[id])
+                        st.set_uv(Vector2(float(segment)/32.0,points[id].y/.315))
+                        st.add_vertex(points[id])
+        st.index()
+        cached_bottle=st.commit()
+    var mesh:=MeshInstance3D.new()
+    mesh.name="Bottle"
+    mesh.mesh=cached_bottle
+    mesh.position=at
+    mesh.material_override=material
+    mesh.set_meta("profiled_wine_bottle",true)
+    parent.add_child(mesh)
+    return mesh
 static func dress_prop(visuals: Node3D, row: Dictionary, mats: Dictionary) -> Node3D:
     var old := visuals.get_node_or_null("b1__"+String(row.id))
     if old!=null: old.visible=false
@@ -70,13 +108,14 @@ static func dress_prop(visuals: Node3D, row: Dictionary, mats: Dictionary) -> No
                 cube(root,"Upright",Vector3(x,0,z),Vector3(.05,s.y,.07),mats.wood)
         for level in 5:
             var y := -h.y+.035+level*(s.y-.07)/4.0
-            cube(root,"Shelf",Vector3(0,y,0),Vector3(s.x,.055,s.z),mats.edge)
+            var shelf:=cube(root,"Shelf",Vector3(0,y,0),Vector3(s.x-.10,.055,s.z),mats.edge)
+            shelf.set_meta("wine_shelf",true)
             if level==4: continue
             for index in 7:
                 var z := -h.z+.16+index*(s.z-.32)/6.0
-                cyl(root,"Bottle",Vector3(0,y+.14,z),.055,.22,mats.glass)
-                cyl(root,"BottleNeck",Vector3(0,y+.28,z),.025,.07,mats.glass)
-                cyl(root,"BottleLabel",Vector3(0,y+.14,z),.056,.09,mats.paper)
+                wine_bottle(root,Vector3(0,y,z),mats.glass)
+                var label:=cyl(root,"BottleLabel",Vector3(0,y+.14,z),.056,.09,mats.paper)
+                label.mesh.radial_segments=32
     elif "cabinet" in id:
         cube(root,"CabinetBody",Vector3(.04,0,0),Vector3(s.x-.08,s.y,s.z),mats.metal)
         # Front faces west toward the room; labels sit within the collider.

@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.289 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 15.0.7, 256 bits)
+
+  OK   actual full-villa preview ready with real Player/nav
+[PRACTICAL-EMITTERS] unique_materials=23
+  OK   fixture scan covers imported/B1/west/upper/exterior materials
+  OK   all interior/exterior practical light visibility: true
+  OK   moon/non-practical visibility unchanged: true
+  OK   authored intensity/shadows retained: true
+  OK   ALL fixture emissive materials match switch: true
+  OK   authored ambient mode: true
+  OK   saved genuine viewport: upper/initial
+  OK   saved genuine viewport: courtyard/initial
+  OK   all interior/exterior practical light visibility: false
+  OK   moon/non-practical visibility unchanged: false
+  OK   authored intensity/shadows retained: false
+[FAIL] ALL fixture emissive materials match switch: false
+  OK   authored ambient mode: false
+  OK   saved genuine viewport: upper/off
+  OK   saved genuine viewport: courtyard/off
+  OK   second villa still builds while first practicals are off
+  OK   second villa emitters stay on (cross-scene isolation)
+  OK   all interior/exterior practical light visibility: true
+  OK   moon/non-practical visibility unchanged: true
+  OK   authored intensity/shadows retained: true
+  OK   ALL fixture emissive materials match switch: true
+  OK   authored ambient mode: true
+  OK   saved genuine viewport: upper/restored
+  OK   saved genuine viewport: courtyard/restored
+  OK   all interior/exterior practical light visibility: false
+  OK   moon/non-practical visibility unchanged: false
+  OK   authored intensity/shadows retained: false
+[FAIL] ALL fixture emissive materials match switch: false
+  OK   authored ambient mode: false
+  OK   all interior/exterior practical light visibility: true
+  OK   moon/non-practical visibility unchanged: true
+  OK   authored intensity/shadows retained: true
+  OK   ALL fixture emissive materials match switch: true
+  OK   authored ambient mode: true
+  OK   all interior/exterior practical light visibility: false
+  OK   moon/non-practical visibility unchanged: false
+  OK   authored intensity/shadows retained: false
+[FAIL] ALL fixture emissive materials match switch: false
+  OK   authored ambient mode: false
+  OK   all interior/exterior practical light visibility: true
+  OK   moon/non-practical visibility unchanged: true
+  OK   authored intensity/shadows retained: true
+  OK   ALL fixture emissive materials match switch: true
+  OK   authored ambient mode: true
+  OK   Low mode still controls post effects
+  OK   Low retains exterior occlusion
+[FAIL] Low mode switch still disables all fixture emissions
+  OK   Balanced post effects restored
+[VILLA-PRACTICALS] checks=49 failed=4

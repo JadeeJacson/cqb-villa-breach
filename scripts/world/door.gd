@@ -173,7 +173,12 @@ func restore_to(pos: Vector3, angle: float, dir: float) -> void:
 func _physics_process(delta: float) -> void:
     if _rate > 0.0:
         var step := _rate * delta
-        _a = clampf(_a + step, 0.0, _target) if _a < _target else maxf(_target, _a - step)
+        var proposed := clampf(_a + step, 0.0, _target) if _a < _target else maxf(_target, _a - step)
+        # Furnished-villa static leaf animation must not sweep through live
+        # capsules. Check the real next panel pose, never a shrunken proxy.
+        # Keep the motion pending so it resumes after the doorway clears.
+        if not has_meta("ai_open_from") or not _panel_pose_occupied(proposed):
+            _a = proposed
         if absf(_a - _target) <= 0.0001:
             _a = _target
             _rate = 0.0
@@ -192,6 +197,22 @@ func _physics_process(delta: float) -> void:
 # ============================================================
 #  摆向：默认是「推」—— 门板朝远离来人的那侧倒；想要拉就明确拉
 # ============================================================
+
+func _panel_pose_occupied(angle: float, actor: Node = null) -> bool:
+    if _body==null:return false
+    var shape:=_body.get_child(0) as CollisionShape3D
+    var q:=PhysicsShapeQueryParameters3D.new()
+    q.shape=shape.shape
+    var local:=Transform3D(Basis(Vector3.UP,_base_rot+angle*_open_sign*_dir),position)
+    var parent:=get_parent_node_3d()
+    q.transform=(parent.global_transform*local if parent!=null else local)*shape.transform
+    q.collision_mask=2|8
+    var hits:=get_world_3d().direct_space_state.intersect_shape(q,32)
+    if actor==null:return not hits.is_empty()
+    for hit in hits:
+        if hit.collider==actor:return true
+    return false
+
 
 ## 来人站在 from 这一点时门该往哪一侧摆（默认＝推）。
 ## 符号依据（这处上一版算反了，玩家按 F 得到的是"门朝自己怀里来"）：
@@ -302,6 +323,10 @@ func push_door_by(rad: float, from: Vector3 = Vector3.INF, pull: bool = false) -
 
 ## 摆向取哪个：给了来人坐标就按推/拉现算，没给（老调用点/测试）就沿用手上的那一侧
 func _dir_for(from: Vector3, pull: bool) -> float:
+    # A real hinged leaf cannot jump through its closed plane. Retain the
+    # selected side until fully closed, including no-op pushes at full angle.
+    if _a > 0.001:
+        return _dir
     if from == Vector3.INF:
         return _dir if _a > 0.0 else 1.0
     return pull_dir(from) if pull else push_dir(from)
@@ -371,7 +396,7 @@ func side_of(p: Vector3) -> int:
 
 
 func _dir_from(from: Vector3) -> float:
-    return push_dir(from) if from != Vector3.INF else _dir if _a > 0.0 else 1.0
+    return _dir_for(from, false)
 
 
 ## 按住交互键：匀速缓推向全开。途中松手就停在当前开度 = 门缝观察。
@@ -463,6 +488,11 @@ func locked_refuse() -> void:
 ## AI 自己推门（玩家听得见 —— 隔壁房间有人出来的紧张感）。
 ## 遇到上锁的门就一脚一脚踹：踹门声比推门响得多，玩家隔着两间房都知道有人要出来。
 func ai_open(from: Vector3 = Vector3.INF) -> void:
+    # Optional authored pull/push side in furnished narrow corridors. Only AI;
+    # Player still controls both directions. Legacy doors have no such policy.
+    var approach: Variant = get_meta("ai_open_from", from)
+    if approach is Vector3:
+        from = approach
     if locked:
         _dir = _dir_from(from)
         _kicks += 1

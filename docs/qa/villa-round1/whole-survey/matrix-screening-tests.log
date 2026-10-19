@@ -1,0 +1,9 @@
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.213s
+
+OK
+Seeded 480 NOT-CHECKED rows; no acceptance claimed.
+{"not_checked": 480}
+INCOMPLETE: required engine/visual checks remain; this is NOT an acceptance pass.
+Seeded 480 NOT-CHECKED rows; no acceptance claimed.

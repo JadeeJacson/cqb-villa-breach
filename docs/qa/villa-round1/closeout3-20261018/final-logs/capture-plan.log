@@ -1,0 +1,5 @@
+CAPTURE-PLAN original=388 open=60; coverage only, NOT acceptance
+negative control correctly rejected: missing-open
+negative control correctly rejected: duplicate
+negative control correctly rejected: missing-original
+CAPTURE-PLAN passed=4 failed=0
