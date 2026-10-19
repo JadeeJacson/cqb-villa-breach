@@ -23,3 +23,7 @@ python restore.py会恢复索引中的全部历史和本阶段动图并校验SHA
 取样视觉检查见review.txt，未宣称逐帧物理质量验收。连续原始帧与完整录制日志在工作目录/data/cqb-qa/ragdoll/gif-frames；本目录GIF、校验信息与录制方法已持久化。
 
 复录：python prepare_capture.py <独立验证项目根目录>，运行Godot场景res://scenes/labs/ragdoll_gif_capture.tscn，设RAGDOLL_CAPTURE_DIR绝对输出目录、RAGDOLL_GIF_SAMPLE=0或2，--resolution 960x640 --fixed-fps 60 --disable-render-loop。PNG序列按15fps缩放768宽，palettegen=max_colors=128，paletteuse=dither=bayer:bayer_scale=3，GIF loop=0。此脚本仅创建验证录制夹具，不改物理实现。
+
+
+## 阶段09惯性矩阵（源码906db8b）
+新增后退、左右横移、面向下楼背后中弹、背向下坡正面中弹五份真实动图。restore.py恢复后文件名带stage09，索引有SHA256。当前共14份。均84帧/768×512/约5.6秒，含0.5秒实际移动/姿态预演、死亡交接和明确timeout_forced结尾，无生成动作或补帧。个别楼梯抬腿/中段卡住仍为WIP，不能代表自然停稳或完整滚到底；观察见stage09-review.txt。
