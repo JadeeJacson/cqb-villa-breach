@@ -28,10 +28,23 @@ func _ready() -> void:
         var light:=DirectionalLight3D.new()
         light.rotation_degrees=item[0];light.light_energy=item[1]
         light.shadow_enabled=true;add_child(light)
-    box(Vector3(0,-.065,0),Vector3(60,.1,60),Color("#344253"))
-    for i in range(-24,25):
-        box(Vector3(i,-.012,0),Vector3(.018,.006,48),Color("#526276"))
-        box(Vector3(0,-.012,i),Vector3(48,.006,.018),Color("#526276"))
+    var floor_mesh:=MeshInstance3D.new()
+    var plane:=PlaneMesh.new();plane.size=Vector2(100,100);floor_mesh.mesh=plane
+    var grid:=Shader.new()
+    grid.code="""shader_type spatial;
+varying vec3 world_pos;
+void vertex(){world_pos=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
+void fragment(){
+    vec2 uv=world_pos.xz;
+    vec2 width=max(fwidth(uv),vec2(0.001));
+    vec2 edge=abs(fract(uv-0.5)-0.5)/width;
+    float line=1.0-clamp(min(edge.x,edge.y),0.0,1.0);
+    float fade=1.0-smoothstep(5.0,18.0,distance(CAMERA_POSITION_WORLD,world_pos));
+    ALBEDO=mix(vec3(0.14,0.18,0.23),vec3(0.25,0.31,0.38),line*fade);
+    ROUGHNESS=1.0;
+}"""
+    var grid_material:=ShaderMaterial.new();grid_material.shader=grid
+    floor_mesh.material_override=grid_material;floor_mesh.position.y=-.015;add_child(floor_mesh)
     actor=Actor.new();add_child(actor)
     if not actor.movement_ready:get_tree().quit(2);return
     camera=Camera3D.new();camera.current=true;camera.fov=36;add_child(camera)
