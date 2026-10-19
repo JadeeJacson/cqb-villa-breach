@@ -2,6 +2,7 @@ extends Node3D
 ## Isolated lab: keys 1-5 select pose/geometry, Space applies impact, R resets.
 const Character = preload("res://scripts/characters/v2/character_v2.gd")
 const Ragdoll = preload("res://scripts/characters/ragdoll/character_ragdoll.gd")
+const DeathWeapon = preload("res://scripts/characters/ragdoll/death_weapon.gd")
 const Budget = preload("res://scripts/characters/ragdoll/ragdoll_budget.gd")
 var actor
 var rag
@@ -101,7 +102,10 @@ func hit() -> void:
     var part: String=sample.part
     var target: PhysicalBone3D=rag.bodies[part]
     var failure: String=rag.begin_death(sample.velocity,part,sample.impulse,target.global_position+Vector3(.03,.02,0))
-    if failure.is_empty():budget.admit(rag)
+    if failure.is_empty():
+        budget.admit(rag)
+        var dropped = DeathWeapon.release(actor,fixtures,sample.velocity,20261019+sample_id)
+        if dropped==null:push_error("RAGDOLL_LAB weapon release failed")
     else:push_error("RAGDOLL_LAB "+failure)
 func _process(_delta: float) -> void:
     if is_instance_valid(rag):
