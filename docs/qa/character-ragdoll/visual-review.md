@@ -1,0 +1,5 @@
+- visual-first/standing_front-000.png：已逐张看，V2完整蒙皮可见，持枪站姿与地面接触可观察，原材质/模型样板；只作原型起始状态，不证明倒地通过。
+- visual-bounded/standing_front-241.png：已逐张看，人物发生倒地而非替换模型，但下肢收折过度且部分轮廓被躯干遮住；4秒画面仍simulating，不作为稳定倒地通过。需修关节参考姿态/限位并补冻结后帧。
+- visual-current/standing_front-249.png：已逐张看，4.02秒明确timeout_forced，当前版本确实倒地并持有蒙皮姿态；双腿向侧后收折、装备/手臂轮廓交叠，不能据此判定自然静止或无穿透。画面不作为效果通过。
+- visual-current/stairs-249.png：已逐张看，身体斜倒跨在台阶上，双膝屈曲偏集中；4.02秒timeout_forced，不能认定自然顺楼梯滑落。此视角不足以排除台阶/装备穿插，数值穿透门槛仍失败。
+- visual-current/walking-249.png：已逐张看，2.58秒natural，人物侧卧、腿部较伸展，原蒙皮/装备可见；仅自然静止通过，运动期间大腿约3.98厘米穿入的数值失败仍保留，不能作为整体效果通过。

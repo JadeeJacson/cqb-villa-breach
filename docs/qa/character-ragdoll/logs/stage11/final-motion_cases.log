@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MOTION_LAB_HIT front_stationary world_velocity=(0.0, 0.0, 0.0) world_impulse=(0.0, 0.0, 2.4) inherited=16
+MOTION_START front_stationary P=(-0.0, -0.0, 2.4) angular_sum=0.0 penetration=0.0
+MOTION_CASE front_stationary delta_com=(-0.24056, -0.937362, 0.16798) penetration=0.05454398691654 max_speed=6.43915987014771 upper=false lower=false stop=timeout_forced
+MOTION_LAB_HIT backpedal_front_hit world_velocity=(0.0, 0.0, 1.4) world_impulse=(0.0, 0.0, 2.4) inherited=16
+MOTION_START backpedal_front_hit P=(-0.0, -0.0, 114.4) angular_sum=4.96592901706026 penetration=0.0
+MOTION_CASE backpedal_front_hit delta_com=(-0.056189, -0.932709, 0.9067) penetration=0.029351323843 max_speed=5.95300197601318 upper=false lower=false stop=timeout_forced
+MOTION_LAB_HIT strafe_left_front_hit world_velocity=(-1.8, 0.0, 0.0) world_impulse=(0.0, 0.0, 2.4) inherited=16
+MOTION_START strafe_left_front_hit P=(-144.0, -0.0, 2.399999) angular_sum=4.96592901706026 penetration=0.0
+MOTION_CASE strafe_left_front_hit delta_com=(-1.147233, -0.939954, 0.157719) penetration=0.04198750853539 max_speed=5.7095775604248 upper=false lower=false stop=timeout_forced
+MOTION_LAB_HIT strafe_right_front_hit world_velocity=(1.8, 0.0, 0.0) world_impulse=(0.0, 0.0, 2.4) inherited=16
+MOTION_START strafe_right_front_hit P=(144.0, -0.0, 2.399999) angular_sum=4.96592901706026 penetration=0.0
+MOTION_CASE strafe_right_front_hit delta_com=(0.918806, -0.91553, 0.211014) penetration=0.03301436826587 max_speed=5.55432081222534 upper=false lower=false stop=timeout_forced
+MOTION_LAB_HIT stairs_facing_down_rear_hit world_velocity=(0.0, 0.0, -1.0) world_impulse=(0.0, 0.0, -2.4) inherited=16
+MOTION_START stairs_facing_down_rear_hit P=(-0.0, 0.0, -82.40001) angular_sum=4.96592901706026 penetration=0.0
+MOTION_CASE stairs_facing_down_rear_hit delta_com=(0.652978, -1.446949, -1.042039) penetration=0.02364164590836 max_speed=6.0660400390625 upper=true lower=true stop=timeout_forced
+MOTION_LAB_HIT stairs_back_to_descent_front_hit world_velocity=(-0.0, 0.0, -1.0) world_impulse=(-0.0, 0.0, -2.4) inherited=16
+MOTION_START stairs_back_to_descent_front_hit P=(-0.000007, 0.0, -82.40001) angular_sum=4.96593129384564 penetration=0.0
+MOTION_CASE stairs_back_to_descent_front_hit delta_com=(0.095664, -1.273107, -0.769813) penetration=0.03001630306244 max_speed=7.88832807540894 upper=true lower=true stop=timeout_forced
+MOTION_LAB_HIT stairs_oblique_front_hit world_velocity=(0.98995, 0.0, -0.212132) world_impulse=(1.697056, 0.0, -1.697056) inherited=16
+MOTION_START stairs_oblique_front_hit P=(80.89302, 0.0, -18.66762) angular_sum=4.96591364043707 penetration=0.0
+MOTION_CASE stairs_oblique_front_hit delta_com=(0.611739, -1.092847, -0.417205) penetration=0.03614604473114 max_speed=4.95714712142944 upper=true lower=true stop=timeout_forced
+MOTION_CASES_DONE checks=58 failures=0

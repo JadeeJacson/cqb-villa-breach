@@ -1,0 +1,90 @@
+extends Node3D
+## Opt-in lab presentation policy. Never reports physical natural sleep.
+## No damage/AI/EventBus integration; budget-forced corpses do not get fake blood.
+const QUIET_WINDOW:=0.65
+const MIN_SETTLE_TIME:=1.6
+const MAX_POSE_DRIFT:=0.025
+var rag:Node
+var ready_to_settle:=false
+var quiet_time:=0.0
+var _reference:Array[Vector3]=[]
+var pool_created:=false
+var pool_center:=Vector3.ZERO
+var pool_vertex_count:=0
+var pool_age:=0.0
+var pool:MeshInstance3D
+var freeze_reason:=''
+func bind(controller:Node)->void:
+ rag=controller
+ rag.frozen.connect(_on_frozen)
+ process_physics_priority=20
+func reset_quiet()->void:
+ quiet_time=0;ready_to_settle=false;_reference.clear()
+func observe_quiet(points:Array,elapsed:float,dt:float,supported:bool)->bool:
+ if elapsed<MIN_SETTLE_TIME or not supported or points.is_empty():reset_quiet();return false
+ if _reference.size()!=points.size():
+  _reference.assign(points);quiet_time=0
+ for i in points.size():
+  if points[i].distance_to(_reference[i])>MAX_POSE_DRIFT:
+   _reference.assign(points);quiet_time=0;ready_to_settle=false;return false
+ quiet_time+=dt
+ ready_to_settle=quiet_time>=QUIET_WINDOW
+ return ready_to_settle
+func _physics_process(dt:float)->void:
+ if not is_instance_valid(rag) or rag.state!='simulating':return
+ var points:Array[Vector3]=[]
+ var supported:=false
+ for body:PhysicalBone3D in rag.bodies.values():
+  var collision:CollisionShape3D=body.get_child(0)
+  var shape:CapsuleShape3D=collision.shape
+  var axis:Vector3=collision.global_basis.y.normalized()*maxf(0,shape.height*.5-shape.radius)
+  points.append(collision.global_position+axis);points.append(collision.global_position-axis)
+  var bottom:Vector3=collision.global_position-Vector3.UP*(shape.radius+absf(axis.y))
+  if not supported:
+   supported=not _ray(bottom+Vector3.UP*.06,bottom-Vector3.UP*.10).is_empty()
+ if observe_quiet(points,rag.elapsed,dt,supported):rag.freeze('presentation_settled')
+func _ray(a:Vector3,b:Vector3)->Dictionary:
+ return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(a,b,1))
+func _on_frozen(reason:String)->void:
+ freeze_reason=reason
+ if reason not in ['natural','presentation_settled','timeout_forced']:return
+ # Server body transforms are no longer authoritative after stop; use final skeleton pose.
+ var body:PhysicalBone3D=rag.bodies['pelvis']
+ var anchor:Vector3=(rag.skeleton.global_transform*rag.skeleton.get_bone_global_pose(body.get_bone_id())*body.body_offset).origin
+ create_pool(anchor)
+ print('AFTERMATH_STOP reason=',reason,' pool=',pool_created,' center=',pool_center)
+func create_pool(anchor:Vector3)->bool:
+ if pool_created:return false
+ var hit:=_ray(anchor+Vector3.UP*.08,anchor-Vector3.UP*2.0)
+ if hit.is_empty() or hit.normal.dot(Vector3.UP)<.97:return false
+ pool_center=hit.position+Vector3.UP*.004
+ var vertices:=PackedVector3Array()
+ # Irregular but deterministic silhouette; skip wedges crossing stair edges.
+ for i in 48:
+  var corners:Array[Vector3]=[pool_center]
+  var valid:=true
+  for k in [i,i+1]:
+   var angle:=TAU*float(k)/48.0
+   var radius:=.46*(1.0+.07*sin(angle*5.0)+.04*cos(angle*9.0))
+   var p:=pool_center+Vector3(cos(angle)*radius,0,sin(angle)*radius*.78)
+   var ground:=_ray(p+Vector3.UP*.08,p-Vector3.UP*.08)
+   if ground.is_empty() or absf(ground.position.y-hit.position.y)>.018 or ground.normal.dot(hit.normal)<.98:
+    valid=false;break
+   corners.append(ground.position+Vector3.UP*.004)
+  if valid:
+   for j in [0,2,1]:vertices.append(corners[j]-pool_center)
+ if vertices.is_empty():return false
+ var arrays:=[];arrays.resize(Mesh.ARRAY_MAX);arrays[Mesh.ARRAY_VERTEX]=vertices
+ var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+ pool=MeshInstance3D.new();pool.name='FinalPositionBloodPool';pool.mesh=mesh
+ var mat:=StandardMaterial3D.new();mat.albedo_color=Color(.20,.016,.023,.88);mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;mat.cull_mode=BaseMaterial3D.CULL_DISABLED;mat.depth_draw_mode=BaseMaterial3D.DEPTH_DRAW_DISABLED
+ pool.material_override=mat;pool.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ add_child(pool);pool.global_position=pool_center;pool.scale=Vector3(.1,1,.1)
+ pool_vertex_count=vertices.size();pool_created=true;return true
+func _process(dt:float)->void:
+ if not pool_created:return
+ pool_age+=dt
+ var t:=clampf(pool_age/2.0,0,1);t=t*t*(3.0-2.0*t)
+ pool.scale=Vector3(lerpf(.1,1,t),1,lerpf(.1,1,t))
+func snapshot()->Dictionary:
+ return {'version':1,'pool_created':pool_created,'center':[pool_center.x,pool_center.y,pool_center.z],'age':pool_age,'freeze_reason':freeze_reason}

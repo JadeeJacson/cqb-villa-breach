@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MOTION_LAB_HIT front_stationary world_velocity=(0.0, 0.0, 0.0) world_impulse=(0.0, 0.0, 2.4) inherited=16
+ARM_CLEARANCE front_stationary initial=0.0 max_self=0.00444114953279 pair=forearm_L/pelvis worst_frame=61 deep_frames=0 overlap_time_integral=0.00038245705267 max_world=0.01650000736117 final_self=0.0 stop=timeout_forced
+MOTION_LAB_HIT backpedal_front_hit world_velocity=(0.0, 0.0, 1.4) world_impulse=(0.0, 0.0, 2.4) inherited=16
+ARM_CLEARANCE backpedal_front_hit initial=0.0 max_self=0.07722256332636 pair=forearm_L/pelvis worst_frame=61 deep_frames=2 overlap_time_integral=0.00260033508142 max_world=0.03156819194555 final_self=0.00015155225992 stop=timeout_forced
+FAIL backpedal_front_hit arm torso proxy overlap <2.5cm
+MOTION_LAB_HIT strafe_left_front_hit world_velocity=(-1.8, 0.0, 0.0) world_impulse=(0.0, 0.0, 2.4) inherited=16
+ARM_CLEARANCE strafe_left_front_hit initial=0.0 max_self=0.00795613974333 pair=forearm_L/chest worst_frame=151 deep_frames=0 overlap_time_integral=0.01937498487532 max_world=0.01942122355103 final_self=0.00310764461756 stop=timeout_forced
+MOTION_LAB_HIT strafe_right_front_hit world_velocity=(1.8, 0.0, 0.0) world_impulse=(0.0, 0.0, 2.4) inherited=16
+ARM_CLEARANCE strafe_right_front_hit initial=0.0 max_self=0.01525325328112 pair=forearm_R/chest worst_frame=77 deep_frames=0 overlap_time_integral=0.00319799048205 max_world=0.02593532204628 final_self=0.0 stop=timeout_forced
+MOTION_LAB_HIT stairs_facing_down_rear_hit world_velocity=(0.0, 0.0, -1.0) world_impulse=(0.0, 0.0, -2.4) inherited=16
+ARM_CLEARANCE stairs_facing_down_rear_hit initial=0.0 max_self=0.03276095539331 pair=forearm_R/pelvis worst_frame=88 deep_frames=1 overlap_time_integral=0.00602231385807 max_world=0.02910351753235 final_self=0.0054047331214 stop=timeout_forced
+FAIL stairs_facing_down_rear_hit arm torso proxy overlap <2.5cm
+MOTION_LAB_HIT stairs_back_to_descent_front_hit world_velocity=(-0.0, 0.0, -1.0) world_impulse=(-0.0, 0.0, -2.4) inherited=16
+ARM_CLEARANCE stairs_back_to_descent_front_hit initial=0.0 max_self=0.034782089293 pair=forearm_L/pelvis worst_frame=60 deep_frames=1 overlap_time_integral=0.01634606719017 max_world=0.04283893108368 final_self=0.00715487450361 stop=timeout_forced
+FAIL stairs_back_to_descent_front_hit arm torso proxy overlap <2.5cm
+MOTION_LAB_HIT stairs_oblique_front_hit world_velocity=(0.98995, 0.0, -0.212132) world_impulse=(1.697056, 0.0, -1.697056) inherited=16
+ARM_CLEARANCE stairs_oblique_front_hit initial=0.0 max_self=0.0666223987937 pair=forearm_L/pelvis worst_frame=61 deep_frames=1 overlap_time_integral=0.00483960372706 max_world=0.01530089974403 final_self=0.00064941495657 stop=timeout_forced
+FAIL stairs_oblique_front_hit arm torso proxy overlap <2.5cm
+ARM_CLEARANCE_DONE checks=28 failures=4

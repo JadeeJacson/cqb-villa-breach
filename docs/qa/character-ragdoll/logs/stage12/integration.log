@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MOTION_LAB_HIT front_stationary world_velocity=(0.0, 0.0, 0.0) world_impulse=(0.0, 0.0, 2.4) inherited=16
+AFTERMATH_STOP reason=timeout_forced pool=true center=(-0.295714, 0.004, 0.116979)
+AFTERMATH_CASE front_stationary reason=timeout_forced t=4.01666666666666 pool=true center=(-0.295714, 0.004, 0.116979) vertices=144
+MOTION_LAB_HIT backpedal_front_hit world_velocity=(0.0, 0.0, 1.4) world_impulse=(0.0, 0.0, 2.4) inherited=16
+AFTERMATH_STOP reason=presentation_settled pool=true center=(0.01691, 0.004, 0.80169)
+AFTERMATH_CASE backpedal_front_hit reason=presentation_settled t=2.45 pool=true center=(0.01691, 0.004, 0.80169) vertices=144
+MOTION_LAB_HIT strafe_left_front_hit world_velocity=(-1.8, 0.0, 0.0) world_impulse=(0.0, 0.0, 2.4) inherited=16
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-1.086118, 0.004, 0.07276)
+AFTERMATH_CASE strafe_left_front_hit reason=presentation_settled t=2.45 pool=true center=(-1.086118, 0.004, 0.07276) vertices=144
+MOTION_LAB_HIT strafe_right_front_hit world_velocity=(1.8, 0.0, 0.0) world_impulse=(0.0, 0.0, 2.4) inherited=16
+AFTERMATH_STOP reason=presentation_settled pool=true center=(0.883947, 0.004, 0.212818)
+AFTERMATH_CASE strafe_right_front_hit reason=presentation_settled t=2.61666666666666 pool=true center=(0.883947, 0.004, 0.212818) vertices=144
+MOTION_LAB_HIT stairs_facing_down_rear_hit world_velocity=(0.0, 0.0, -1.0) world_impulse=(0.0, 0.0, -2.4) inherited=16
+AFTERMATH_STOP reason=timeout_forced pool=true center=(0.603022, 0.684, -1.065052)
+AFTERMATH_CASE stairs_facing_down_rear_hit reason=timeout_forced t=4.01666666666666 pool=true center=(0.603022, 0.684, -1.065052) vertices=45
+MOTION_LAB_HIT stairs_back_to_descent_front_hit world_velocity=(-0.0, 0.0, -1.0) world_impulse=(-0.0, 0.0, -2.4) inherited=16
+AFTERMATH_STOP reason=presentation_settled pool=true center=(0.058412, 0.854, -0.665019)
+AFTERMATH_CASE stairs_back_to_descent_front_hit reason=presentation_settled t=3.26666666666666 pool=true center=(0.058412, 0.854, -0.665019) vertices=36
+MOTION_LAB_HIT stairs_oblique_front_hit world_velocity=(0.98995, 0.0, -0.212132) world_impulse=(1.697056, 0.0, -1.697056) inherited=16
+AFTERMATH_STOP reason=presentation_settled pool=true center=(0.549279, 1.024, -0.296624)
+AFTERMATH_CASE stairs_oblique_front_hit reason=presentation_settled t=3.18333333333333 pool=true center=(0.549279, 1.024, -0.296624) vertices=36
+AFTERMATH_INTEGRATION 35 checks / 0 failures

@@ -1,0 +1,90 @@
+{
+  "baseline_commit": "567601593a3ae71ac0252fd156a3a78a17e4b32c",
+  "scope": "Partial restored V2 dependencies, not full clone. Compare git_blob to repository baseline. Original signed URL failures are historical, restored content listed here.",
+  "inputs": [
+    {
+      "path": "assets/characters/v2/parts/00_Skin_HeadNeck.gltf",
+      "git_blob": "a97d54a1a92bdf7ce3b54f23870e1380dd95f9d1",
+      "sha256": "54efe189baf70268b0c6f6603a71d88a7cf892f11944ab7c704f9b9e446be81e",
+      "bytes": 847096
+    },
+    {
+      "path": "assets/characters/v2/parts/01_Articulated_Gloves.gltf",
+      "git_blob": "97d672065ed014361827508bade7f62c1d250e3f",
+      "sha256": "38a31601131f977e7ec36a9ea4173f2a4aa860fa2ce93a7293ca9cc89d9d5a79",
+      "bytes": 359566
+    },
+    {
+      "path": "assets/characters/v2/parts/02_Combat_Shirt.gltf",
+      "git_blob": "67298a6a6ccab7720bd6fa36a77d52b802a770e1",
+      "sha256": "1e25829e19007d15c3f02e56e5193c1d5cbc0ced7ed1c8c12dad6c08b0089e40",
+      "bytes": 463800
+    },
+    {
+      "path": "assets/characters/v2/parts/03_Combat_Trousers.gltf",
+      "git_blob": "d7b83c744f9b3df9f0b6cb07e1d1730be6de4c9a",
+      "sha256": "5084507af5a6b072d62615d5a6fb74f17d9ac3bd88cb22c96210949278b7271e",
+      "bytes": 363943
+    },
+    {
+      "path": "assets/characters/v2/parts/04_Cuffs.gltf",
+      "git_blob": "fd760e81657e14b54c83baa72184f5547d4da47b",
+      "sha256": "6dc40a9ec4bdfa766a554db0c2b41e827debc2b6a9c541a45a33eb2cd0c7220a",
+      "bytes": 126434
+    },
+    {
+      "path": "assets/characters/v2/parts/05_Equipment_BoneBound__Carrier_Charcoal.gltf",
+      "git_blob": "868fabcb61948245da9fc780a73b3748fa8c57c5",
+      "sha256": "b502b8f6761db6705d322c32f21d6c19b6bf339110aee627fe62424dce6976c9",
+      "bytes": 395143
+    },
+    {
+      "path": "assets/characters/v2/parts/06_Equipment_BoneBound__Uniform_Slate.gltf",
+      "git_blob": "50d443e23fb98c474eac33bd1cdf9b349fdf0ec7",
+      "sha256": "51e24e8150c445064e563094069e1ab3efd1015bbf15ce8c1657649a74386164",
+      "bytes": 262527
+    },
+    {
+      "path": "assets/characters/v2/parts/07_Equipment_BoneBound__Matte_Polymer.gltf",
+      "git_blob": "52facdc924f5a39b721930d0376805d397d7d0a7",
+      "sha256": "7ed87a804f3f8098f21567f6e2fc124aff8e87a54966330eb6dc6959d982640c",
+      "bytes": 757137
+    },
+    {
+      "path": "assets/characters/v2/parts/08_Equipment_BoneBound.gltf",
+      "git_blob": "abb9250b5d2a2d60e52ed1d1791019fbe580cc17",
+      "sha256": "34d7fc3a6a4d3b0e42e29c8783f08b2d7cc2ae6d4d06eee7075d6cd0a5b63147",
+      "bytes": 517257
+    },
+    {
+      "path": "assets/characters/v2/parts/09_Equipment_BoneBound__Pants_Charcoal.gltf",
+      "git_blob": "7ed4f1c398476cdfac8dbdbdfc3f5ebb4b4563a5",
+      "sha256": "b1f8107688378e939abe2b4784dd7dca63a28adc363e69c41f2cba23997e738c",
+      "bytes": 283431
+    },
+    {
+      "path": "assets/characters/v2/parts/10_TrainingRifle.gltf",
+      "git_blob": "9c8006ec78bae21cabe681e040f198ce7b03a84e",
+      "sha256": "57614de82badbdb7b08606e2e0c907f7e139310fed9c30c9c095834a12ce2cbc",
+      "bytes": 266559
+    },
+    {
+      "path": "scripts/characters/v2/character_v2.gd",
+      "git_blob": "c5b450247867974291c32465f8a2da699d526e17",
+      "sha256": "cab8f459a1500d01e785768807f86d5afba15efa9af264e564bd663a802f7ade",
+      "bytes": 6183
+    },
+    {
+      "path": "assets/characters/v2/manifest.json",
+      "git_blob": "57c5ecb24f3ea24fce63962bb3b41a6e1e1fc9db",
+      "sha256": "6a17d9f7f54f39221d95e90b3631fef111a1092acda38fa25e021477a53e0519",
+      "bytes": 3496
+    },
+    {
+      "path": "assets/characters/v2/character_definition.json",
+      "git_blob": "6e385a65328d9ca3b6c3438501baa316f4785fc5",
+      "sha256": "974da57878dfc34e63efdb1d6fa973dd0585f8b529021b1b43ef0462a76976ac",
+      "bytes": 5626
+    }
+  ]
+}

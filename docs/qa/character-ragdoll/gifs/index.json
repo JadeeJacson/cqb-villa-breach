@@ -1,0 +1,302 @@
+[
+  {
+    "name": "v2-ragdoll-standing-WIP.gif",
+    "bytes": 427762,
+    "sha256": "6c316378febf668f872c97817994d8e33a24e4943028901c00b86dfd6639a23c",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 frames, 60Hz physics, every fourth step, 15fps GIF; no generated/interpolated motion",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-walking-WIP.gif",
+    "bytes": 387416,
+    "sha256": "1a1c92b409a28e12052a9125cbd5350b5883ab572383231782dfebc125bc1dd3",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 frames, 60Hz physics, every fourth step, 15fps GIF; no generated/interpolated motion",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-weapon-drop-WIP.gif",
+    "bytes": 459116,
+    "sha256": "01ce7b583f523589466bcb7b4e5e210d958c20c9ca2d127fbe28c73aee3107a2",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 death weapon release. 60Hz physics, every 4 steps, no interpolated/generated motion.",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-standing-damping-ON-stage06-WIP.gif",
+    "bytes": 470339,
+    "sha256": "85771d7757e8126633c17cba12fcea7f0877f92e6a1ff8d4b6184175386e9a96",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 60Hz; every4 physics steps; 15fps; no generated/interpolated motion",
+    "logic_commit": "d0152a93353181f76fc5b31dc1afc2f09a5128f9",
+    "sample": 0,
+    "damping": true,
+    "final_stop": "timeout_forced",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-standing-damping-OFF-stage06-WIP.gif",
+    "bytes": 451020,
+    "sha256": "6af8186a3dcdfe886e746401d993f765ded4aeaee19958330f913c047e9c679b",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 60Hz; every4 physics steps; 15fps; no generated/interpolated motion",
+    "logic_commit": "d0152a93353181f76fc5b31dc1afc2f09a5128f9",
+    "sample": 0,
+    "damping": false,
+    "final_stop": "timeout_forced",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-walking-damping-ON-stage06-WIP.gif",
+    "bytes": 565696,
+    "sha256": "384ac481bfe8a66525499f3343ac0f1ee610b519f51e7984a30327e8ccafbfa9",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 60Hz; every4 physics steps; 15fps; no generated/interpolated motion",
+    "logic_commit": "d0152a93353181f76fc5b31dc1afc2f09a5128f9",
+    "sample": 2,
+    "damping": true,
+    "final_stop": "timeout_forced",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-stairs-damping-ON-stage06-WIP.gif",
+    "bytes": 444875,
+    "sha256": "253224d7dd4c976170b03b4b8502ad21cb95174fb534b1849116b97c0fd84429",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 60Hz; every4 physics steps; 15fps; no generated/interpolated motion",
+    "logic_commit": "d0152a93353181f76fc5b31dc1afc2f09a5128f9",
+    "sample": 4,
+    "damping": true,
+    "final_stop": "timeout_forced",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-initial-contact-fix-stage07-WIP.gif",
+    "bytes": 418687,
+    "sha256": "aa5e531280815ed8d5aa45876db1e51be5cf1615a8a37e7b38c91f70dbd0eb9c",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2,60Hz physics, every4 steps sampled,15fps; no generated/interpolated motion",
+    "logic_commit": "aa21f6a90d44ad2aa05f65eedaed25f686324399",
+    "sample": 0,
+    "final_stop": "timeout_forced",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-valid-wall-stage08-WIP.gif",
+    "bytes": 321817,
+    "sha256": "4f17bd7a53a764b9cc5ae2673398b77cb25e56b21bad2cfdb1a8d8d739c6d82a",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2,60Hz physics, every4 steps sampled,15fps; no generated/interpolated motion",
+    "logic_commit": "e6104695f95a1a739144ac3ea00bac7f24592b04",
+    "sample": 3,
+    "final_stop": "timeout_forced",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-backpedal-stage09-WIP.gif",
+    "bytes": 441254,
+    "sha256": "766eac26edcc170f7a5d0110f7c97b8c99894d3f69b640b9a0d82eb6601f4a76",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 frames,60Hz,every fourth step,15fps; no generated/interpolated motion",
+    "source_checkpoint": "906db8b8fa00c45e3705cc4752641efe86342ce6",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-strafe-left-stage09-WIP.gif",
+    "bytes": 443571,
+    "sha256": "3a5f93599da442ac5b80b1c3778c5b7452b59bf4dacfc28c207e62b34e9d9a00",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 frames,60Hz,every fourth step,15fps; no generated/interpolated motion",
+    "source_checkpoint": "906db8b8fa00c45e3705cc4752641efe86342ce6",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-strafe-right-stage09-WIP.gif",
+    "bytes": 615260,
+    "sha256": "89eede5384fd5dde48ab502b5fb2246bd84ed2b229d8da2d2c398ed7062b00e3",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 frames,60Hz,every fourth step,15fps; no generated/interpolated motion",
+    "source_checkpoint": "906db8b8fa00c45e3705cc4752641efe86342ce6",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-stairs-down-stage09-WIP.gif",
+    "bytes": 470669,
+    "sha256": "155e5f4d637f38a16adee5d229376882931aa41597a534620feb0583edb0056f",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 frames,60Hz,every fourth step,15fps; no generated/interpolated motion",
+    "source_checkpoint": "906db8b8fa00c45e3705cc4752641efe86342ce6",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-stairs-back-stage09-WIP.gif",
+    "bytes": 346021,
+    "sha256": "da6f401ae5ed55ab8cc85c07489bdeec737930255bf20e751f6a7d7498ac9881",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 frames,60Hz,every fourth step,15fps; no generated/interpolated motion",
+    "source_checkpoint": "906db8b8fa00c45e3705cc4752641efe86342ce6",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-arm-before-after-stage11-WIP.gif",
+    "bytes": 682119,
+    "sha256": "3953b84e14d6069eefc2d2d3bf9c917273f1c8973911e44a39065ad78ccee07b",
+    "frames": 68,
+    "duration_ms": 4540,
+    "dimensions": [
+      892,
+      398
+    ],
+    "source_checkpoint": "2a940f7cb8a2f8ccdfc46ac2b2caa4b2b274c240",
+    "source": "Side-by-side crops of actual stage09 versus stage11; source frames64..332,68frames; full stage11 recording also archived",
+    "WIP": true,
+    "before_checkpoint": "906db8b8fa00c45e3705cc4752641efe86342ce6"
+  },
+  {
+    "name": "v2-ragdoll-arm-clearance-right-stage11-WIP.gif",
+    "bytes": 615647,
+    "sha256": "b5ccb7f783948a33138dd47cde42dab9b3f45a247379b3b113782b76e60de4e0",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "2a940f7cb8a2f8ccdfc46ac2b2caa4b2b274c240",
+    "source": "Actual Godot 4.7.2 60Hz frames; sampled every4 steps; 15fps; no synthetic motion",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-arm-clearance-stairs-stage11-WIP.gif",
+    "bytes": 365747,
+    "sha256": "9680dae7b0f3be883769ced6bfd766e242650a908695796995fb13baf7995b23",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "2a940f7cb8a2f8ccdfc46ac2b2caa4b2b274c240",
+    "source": "Actual Godot 4.7.2 60Hz frames; sampled every4 steps; 15fps; no synthetic motion",
+    "WIP": true
+  },
+  {
+    "name": "v2-complete-death-right-stage12-WIP.gif",
+    "bytes": 528885,
+    "sha256": "2aa3cebaaa15c70ed3628c4dae59e968e368975c916d530e5bd4752f997dea0b",
+    "frames": 129,
+    "duration_ms": 8600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "79037801ed148ca54e14d43ea79d3a6ebbb99cc1",
+    "source": "Actual Godot4.7.2 60Hz physics frames0..512 sampled every4, 15fps. Includes preroll, impact, dropped weapon, freeze and pool growth. No generated/interpolated motion.",
+    "stop_reason": "presentation_settled",
+    "stop_time": 2.65,
+    "WIP": true
+  },
+  {
+    "name": "v2-complete-death-stairs-back-stage12-WIP.gif",
+    "bytes": 364976,
+    "sha256": "485704a45cdaf4822178a2905da0a345d95c009763f35861e5fefb4e46d609ae",
+    "frames": 129,
+    "duration_ms": 8600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "79037801ed148ca54e14d43ea79d3a6ebbb99cc1",
+    "source": "Actual Godot4.7.2 60Hz physics frames0..512 sampled every4, 15fps. Includes preroll, impact, dropped weapon, freeze and pool growth. No generated/interpolated motion.",
+    "stop_reason": "presentation_settled",
+    "stop_time": 3.38333333333333,
+    "WIP": true
+  },
+  {
+    "name": "v2-complete-death-stairs-down-stage12-WIP.gif",
+    "bytes": 463860,
+    "sha256": "5c1795c63591ce976a9aad017814662b2769646e78172055e4982f39cfa2e5b0",
+    "frames": 129,
+    "duration_ms": 8600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "79037801ed148ca54e14d43ea79d3a6ebbb99cc1",
+    "source": "Actual Godot4.7.2 60Hz physics frames0..512 sampled every4, 15fps. Includes preroll, impact, dropped weapon, freeze and pool growth. No generated/interpolated motion.",
+    "stop_reason": "timeout_forced",
+    "stop_time": 4.01666666666666,
+    "WIP": true
+  }
+]

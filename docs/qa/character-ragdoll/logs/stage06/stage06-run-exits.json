@@ -1,0 +1,28 @@
+[
+  {
+    "name": "final-runtime",
+    "exit_code": 1
+  },
+  {
+    "name": "final-live",
+    "exit_code": 0
+  },
+  {
+    "name": "final-anatomy",
+    "exit_code": 0
+  },
+  {
+    "name": "final-damping",
+    "exit_code": 0
+  },
+  {
+    "name": "final-fit-experiment",
+    "exit_code": 0
+  },
+  {
+    "name": "final-weapon",
+    "exit_code": 0,
+    "scene": "res://tests/ragdoll/verify_weapon_drop.tscn",
+    "note": "Initial invocation used nonexistent verify_death_weapon.tscn (exit1), excluded; corrected scene rerun."
+  }
+]

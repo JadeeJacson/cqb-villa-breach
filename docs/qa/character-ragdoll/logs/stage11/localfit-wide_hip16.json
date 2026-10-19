@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "id": "mpfb_v2_death_v1",
+  "expected_skeleton_bones": 164,
+  "total_mass": 80.0,
+  "segments": [
+    {
+      "part": "pelvis",
+      "bone": "pelvis",
+      "end_bone": "spine03",
+      "mass": 18,
+      "radius": 0.16,
+      "joint": "none",
+      "swing_deg": 35,
+      "twist_deg": 20,
+      "joint_damping": 0.0
+    },
+    {
+      "part": "abdomen",
+      "bone": "spine03",
+      "end_bone": "spine01",
+      "mass": 12,
+      "radius": 0.125,
+      "joint": "cone",
+      "swing_deg": 20,
+      "twist_deg": 15,
+      "joint_damping": 3.0
+    },
+    {
+      "part": "chest",
+      "bone": "spine01",
+      "end_bone": "neck01",
+      "mass": 10,
+      "radius": 0.16,
+      "joint": "cone",
+      "swing_deg": 20,
+      "twist_deg": 15,
+      "joint_damping": 2.2
+    },
+    {
+      "part": "head",
+      "bone": "head",
+      "end_bone": "",
+      "mass": 5,
+      "radius": 0.085,
+      "joint": "cone",
+      "swing_deg": 40,
+      "twist_deg": 45,
+      "tip": [
+        0,
+        0.13,
+        0
+      ],
+      "joint_damping": 0.35
+    },
+    {
+      "part": "upperarm_L",
+      "bone": "upperarm01.L",
+      "end_bone": "lowerarm01.L",
+      "mass": 3,
+      "radius": 0.047,
+      "joint": "cone",
+      "swing_deg": 80,
+      "twist_deg": 45,
+      "joint_damping": 0.12
+    },
+    {
+      "part": "forearm_L",
+      "bone": "lowerarm01.L",
+      "end_bone": "wrist.L",
+      "mass": 2,
+      "radius": 0.05,
+      "joint": "hinge",
+      "swing_deg": 140,
+      "twist_deg": 0,
+      "joint_damping": 0.1
+    },
+    {
+      "part": "hand_L",
+      "bone": "wrist.L",
+      "end_bone": "finger3-1.L",
+      "mass": 1,
+      "radius": 0.045,
+      "joint": "cone",
+      "swing_deg": 30,
+      "twist_deg": 20,
+      "joint_damping": 0.08
+    },
+    {
+      "part": "thigh_L",
+      "bone": "upperleg01.L",
+      "end_bone": "lowerleg01.L",
+      "mass": 7,
+      "radius": 0.068,
+      "joint": "cone",
+      "swing_deg": 60,
+      "twist_deg": 20,
+      "joint_damping": 0.12
+    },
+    {
+      "part": "shin_L",
+      "bone": "lowerleg01.L",
+      "end_bone": "foot.L",
+      "mass": 3,
+      "radius": 0.05,
+      "joint": "hinge",
+      "swing_deg": 140,
+      "twist_deg": 0,
+      "joint_damping": 0.08
+    },
+    {
+      "part": "foot_L",
+      "bone": "foot.L",
+      "end_bone": "",
+      "mass": 1.5,
+      "radius": 0.045,
+      "joint": "cone",
+      "swing_deg": 25,
+      "twist_deg": 15,
+      "tip": [
+        0,
+        -0.015,
+        0.15
+      ],
+      "joint_damping": 0.25
+    },
+    {
+      "part": "upperarm_R",
+      "bone": "upperarm01.R",
+      "end_bone": "lowerarm01.R",
+      "mass": 3,
+      "radius": 0.047,
+      "joint": "cone",
+      "swing_deg": 80,
+      "twist_deg": 45,
+      "joint_damping": 0.12
+    },
+    {
+      "part": "forearm_R",
+      "bone": "lowerarm01.R",
+      "end_bone": "wrist.R",
+      "mass": 2,
+      "radius": 0.05,
+      "joint": "hinge",
+      "swing_deg": 140,
+      "twist_deg": 0,
+      "joint_damping": 0.1
+    },
+    {
+      "part": "hand_R",
+      "bone": "wrist.R",
+      "end_bone": "finger3-1.R",
+      "mass": 1,
+      "radius": 0.045,
+      "joint": "cone",
+      "swing_deg": 30,
+      "twist_deg": 20,
+      "joint_damping": 0.08
+    },
+    {
+      "part": "thigh_R",
+      "bone": "upperleg01.R",
+      "end_bone": "lowerleg01.R",
+      "mass": 7,
+      "radius": 0.068,
+      "joint": "cone",
+      "swing_deg": 60,
+      "twist_deg": 20,
+      "joint_damping": 0.12
+    },
+    {
+      "part": "shin_R",
+      "bone": "lowerleg01.R",
+      "end_bone": "foot.R",
+      "mass": 3,
+      "radius": 0.05,
+      "joint": "hinge",
+      "swing_deg": 140,
+      "twist_deg": 0,
+      "joint_damping": 0.08
+    },
+    {
+      "part": "foot_R",
+      "bone": "foot.R",
+      "end_bone": "",
+      "mass": 1.5,
+      "radius": 0.045,
+      "joint": "cone",
+      "swing_deg": 25,
+      "twist_deg": 15,
+      "tip": [
+        0,
+        -0.015,
+        0.15
+      ],
+      "joint_damping": 0.25
+    }
+  ]
+}

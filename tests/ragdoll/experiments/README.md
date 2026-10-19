@@ -1,0 +1,1 @@
+隔离物理实验，未接入character_ragdoll.gd。接触滚动/扭转阻力的数学及真实球体接触/空气对照209检查通过，但接入完整布娃娃383/10失败，比采用版本383/9更差，故拒绝默认启用。运行Godot --headless --fixed-fps 60 --script res://tests/ragdoll/experiments/verify_contact_resistance.gd。不能把209项单元通过当成整套人物通过。

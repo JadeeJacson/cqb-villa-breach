@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LIVE_HANDOFF crouch_ready motion=0.30176311731339 speed=7.17217969894409 spin=32.1550102233887
+FAIL crouch_ready no ghost impulse position
+FAIL crouch_ready no ghost linear speed
+FAIL crouch_ready no ghost spin
+LIVE_HANDOFF walk_ready motion=0.08839542418718 speed=2.16263771057129 spin=13.1982641220093
+FAIL walk_ready no ghost impulse position
+FAIL walk_ready no ghost linear speed
+FAIL walk_ready no ghost spin
+LIVE_HANDOFF aim_idle motion=0.00941316504031 speed=0.22315187752247 spin=22.4908237457275
+FAIL aim_idle no ghost impulse position
+FAIL aim_idle no ghost linear speed
+FAIL aim_idle no ghost spin
+LIVE_HANDOFF_DONE checks=15 failures=9

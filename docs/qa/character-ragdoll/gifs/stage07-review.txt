@@ -1,0 +1,2 @@
+stage07 capture aa21f6a, frame80 /0.83s: legs folded with pelvis low; torso leaning back; rifle separate. No obvious limb explosion in this view. Cannot validate small penetration from this camera or infer natural rest. Capture used verified stage07 source, not later resistance experiment.
+stage07 frame332 /forced4.02s: side-lying bent-knee pose, dropped rifle remains separate. timeout_forced is visible; do not claim natural settle, no full collision acceptance from screenshot. Small mesh/body overlaps remain possible.
