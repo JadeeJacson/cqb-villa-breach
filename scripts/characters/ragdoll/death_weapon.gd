@@ -13,6 +13,8 @@ static func release(actor: Node3D, world: Node3D, velocity: Vector3, seed_value:
     var rig: Skeleton3D = actor.get("skeleton")
     var sources = actor.get("weapon_meshes")
     if rig == null or not sources is Array or sources.is_empty():return null
+    var chest_bone := rig.find_bone("spine01")
+    if chest_bone<0 or not rig.global_basis.get_scale().is_equal_approx(Vector3.ONE):return null
     rig.force_update_all_bone_transforms()
     var surfaces := []
     var all_points := PackedVector3Array()
@@ -87,8 +89,8 @@ static func release(actor: Node3D, world: Node3D, velocity: Vector3, seed_value:
     collision.shape=shape
     body.add_child(collision)
     world.add_child(body)
-    body.global_position=center
-    var chest: Vector3=rig.global_transform*rig.get_bone_global_pose(rig.find_bone("spine01")).origin
+    body.global_transform=Transform3D(Basis.IDENTITY,center)
+    var chest: Vector3=rig.global_transform*rig.get_bone_global_pose(chest_bone).origin
     var away:=center-chest
     away.y=0.0
     if away.length_squared()<.001:away=actor.global_basis.x

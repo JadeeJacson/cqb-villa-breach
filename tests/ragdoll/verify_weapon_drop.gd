@@ -16,16 +16,25 @@ func run():
   var before_children:=get_child_count()
   check(Drop.release(actor,self,Vector3(INF,0,0))==null,"invalid velocity rejected")
   check(get_child_count()==before_children and actor.weapon_meshes[0].visible,"invalid leaves source and scene")
+  seed(12345)
+  var expected_random:=randf()
+  seed(12345)
   var dropped=Drop.release(actor,self,inherited,42)
+  check(randf()==expected_random,"does not perturb global RNG")
   check(dropped!=null,"release "+clip)
   if dropped==null:actor.free();continue
   check(not actor.weapon_meshes[0].visible,"held gun hidden")
   check(dropped.get_child(0).skin==null,"dropped mesh unskinned")
   check(dropped.source_vertex_count>0,"real mesh vertices")
+  check(dropped.linear_velocity.is_equal_approx(dropped.launch_velocity),"actual body inherits launch velocity")
+  check(dropped.angular_velocity.is_equal_approx(dropped.launch_spin),"actual body receives spin")
   check(absf((dropped.launch_velocity-inherited).y-Drop.UP_SPEED)<.0001,"small upward delta")
   var horizontal:Vector3=dropped.launch_velocity-inherited;horizontal.y=0
   check(absf(horizontal.length()-Drop.OUTWARD_SPEED)<.0001,"bounded outward delta")
   check(dropped.launch_spin.length()<3.0,"bounded spin")
+  var local_rng:=RandomNumberGenerator.new();local_rng.seed=42
+  var expected_spin:=Vector3(local_rng.randf_range(-1.8,1.8),local_rng.randf_range(-1.2,1.2),local_rng.randf_range(-1.8,1.8))
+  check(dropped.launch_spin.is_equal_approx(expected_spin),"seeded spin reproducible")
   check(Drop.release(actor,self,inherited,42)==null,"no duplicate release")
   var start:Vector3=dropped.global_position
   print("WEAPON_START ",clip," center=",start," size=",dropped.get_child(0).mesh.get_aabb().size," vertices=",dropped.source_vertex_count)

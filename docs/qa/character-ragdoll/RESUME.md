@@ -1,3 +1,9 @@
+# 最新续接：阶段04死亡脱枪（WIP）
+
+先读WEAPON-DROP.md和weapon-checkpoint.json。独立实验室已接死亡脱枪，新增death_weapon.gd及两套weapon测试；54项脱枪检查通过、3姿态图形蒙皮对照通过，但原布娃娃仍371项9失败。新GIF已归档到gifs索引，restore.py可恢复。1c9caf7是首个脱枪检查点，后续以远端HEAD为准。系统依赖可能重置，重要源码/日志/GIF已在/data和仓库，不将软件缓存/临时URL入仓。
+
+---
+
 # 恢复检查点03 · WIP
 
 先读本目录RESULTS.md及checkpoint03-sources.json，不能凭历史阶段日志宣布完成。分支feat/character-ragdoll-lab-20261019，Draft PR26，禁止自动合并。仅独立V2死亡布娃娃实验室；生产方块人、别墅、人物原资产与全局设置未改。
