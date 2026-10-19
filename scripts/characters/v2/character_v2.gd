@@ -3,8 +3,8 @@ extends Node3D
 ## AnimationPlayer is the only bone writer in this study, not a gameplay adapter.
 signal study_loaded
 signal study_failed(reason: String)
-const ASSET_ROOT := "res://assets/characters/v2/"
-@export_dir var asset_root: String = ASSET_ROOT
+@export var asset_root := "res://assets/characters/v2/"
+@export var initial_clip := "ready_idle"
 var skeleton: Skeleton3D
 var animation_player: AnimationPlayer
 var meshes: Array[MeshInstance3D] = []
@@ -61,14 +61,17 @@ func _ready() -> void:
             weapon_meshes.append(mesh)
         elif String(mesh.name).begins_with("Cuffs"):
             cuff_meshes.append(mesh)
+    CharacterMaterials.apply_study_meshes(meshes)
     for clip in manifest["clips"]:
         if not animation_player.has_animation(clip):
             _fail("Required clip is missing: " + clip)
             return
         animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
-    CharacterMaterials.apply_study_meshes(meshes)
+    if not animation_player.has_animation(initial_clip):
+        _fail("Required initial clip is missing: " + initial_clip)
+        return
     study_loaded.emit()
-    play_study_clip("ready_idle", 0.0)
+    play_study_clip(initial_clip, 0.0)
 
 func _instantiate_module(entry: Dictionary) -> Node3D:
     var path: String = asset_root + String(entry["path"])
