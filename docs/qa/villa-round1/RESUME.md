@@ -1,3 +1,18 @@
+## 制作人最新决定 · 2026-10-19：第一轮收口，第二轮接续
+
+本节取代下文历史段落中“第一轮仍未完成 / 必须补完420张精查后才可继续”的当前状态表述。制作人明确：**“不用这么精细，1.2.视为完成，第一轮收尾，准备进入第二轮”**，并授权“按照计划完整完成”。
+
+- 到达厅门口取景与剩余420张规范截图逐张复核：按制作人决定视为第一轮完成，不再作为阻塞项；不继续补拍/精查，也不转移成第二轮同名待办。
+- 这是制作人范围确认，不是已经拍到合格机位或420张已逐张检验的技术声明。保留失败镜头、历史矩阵、原始日志；不批量改成passed，不修改历史门槛来制造全绿。
+- 当前阴影已获认可，保留现状。音频退出生命周期修复沿用本文件紧随的最新有效结论，不再把旧13实例泄漏当作当前待修问题。
+- 第一轮阶段性收口不等于新别墅完整AI任务/动态门导航/三次任务循环/Windows实机性能全部通过。
+- 第二轮按同一栋别墅的任务与行为整合推进；不插入新枪械、新地图或额外装修。人物V3、武器实验支线不顺带合并。
+- PR23原base依赖保持；本次不自动合并整条堆叠PR。第一轮范围确认与GitHub合并状态分别记录。
+
+执行入口：`docs/VILLA-ROUND2-2026-10-19.md`。以下为原样保留的历史实测和恢复资料，不得重新当作当前第1轮待办。
+
+---
+
 ## Current override: user approved shadows; audio lifecycle fix verified
 
 User: “关于阴影效果我看了，可以通过了”. Current shadow appearance is accepted; do not keep its prior grain/projection aesthetics as blockers or redesign it. This is not approval of420 unreviewed images/all geometry or the full matrix.
