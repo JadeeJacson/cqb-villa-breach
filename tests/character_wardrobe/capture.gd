@@ -104,6 +104,13 @@ func capture() -> void:
                 event.keycode = code
                 _unhandled_input(event)
             await get_tree().process_frame
+            var lab_capture := OS.get_environment("M3_GARMENT_LAB_SMOKE_CAPTURE")
+            if not lab_capture.is_empty():
+                await RenderingServer.frame_post_draw
+                var saved := get_viewport().get_texture().get_image().save_png(lab_capture)
+                if saved != OK:
+                    get_tree().quit(3)
+                    return
             print("GARMENT_LAB_SMOKE_DONE")
             get_tree().quit(0)
         return

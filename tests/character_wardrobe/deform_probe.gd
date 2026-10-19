@@ -17,12 +17,13 @@ func skin_vertices(mesh: MeshInstance3D, sk: Skeleton3D, arrays: Array) -> Packe
     var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
     var joints: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
     var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+    var influences := weights.size() / vertices.size()
     var result := PackedVector3Array()
     result.resize(vertices.size())
     for i in vertices.size():
         var point := Vector3.ZERO
-        for j in 4:
-            var k := i * 4 + j
+        for j in influences:
+            var k := i * influences + j
             point += (transforms[joints[k]] * vertices[i]) * weights[k]
         result[i] = point
     return result
@@ -43,6 +44,10 @@ func probe() -> void:
         var arrays := mesh.mesh.surface_get_arrays(0)
         var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
         var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+        var skin_weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+        check(String(mesh.name)+" actually imports eight skin influences",skin_weights.size()==vertices.size()*8)
+        var fabric := mesh.get_active_material(0) as StandardMaterial3D
+        check(String(mesh.name)+" keeps fabric PBR",fabric != null and fabric.normal_enabled and fabric.metallic==0.0 and fabric.metallic_specular<=0.16)
         var edges := PackedInt32Array()
         var lengths := PackedFloat32Array()
         for i in range(0, indices.size(), 3):

@@ -35,24 +35,24 @@
       "node": "Combat_Shirt_Left",
       "source_mesh": "Combat_Shirt_Left",
       "primary": false,
-      "bytes": 696623,
-      "sha256": "669141030ceea41131bd9183d99f24e9845134fa9f447436019ef2197b8a9be0"
+      "bytes": 857138,
+      "sha256": "9f43a12c2a5f673fdc067e2f402eb05b8cdbee1fd4a7988bddbfb671de29753f"
     },
     {
       "path": "parts/02_Combat_Shirt_Right.gltf",
       "node": "Combat_Shirt_Right",
       "source_mesh": "Combat_Shirt_Right",
       "primary": false,
-      "bytes": 697137,
-      "sha256": "e54fa68d430aba4f18cdb506a7a95affbc60f0142da129cdd21b54f5ed5e53c6"
+      "bytes": 857844,
+      "sha256": "dff24f7681fa8788332e614692079ed7504ccebdedc4d862a75ac5c6ccc70fd0"
     },
     {
       "path": "parts/03_Combat_Trousers.gltf",
       "node": "Combat_Trousers",
       "source_mesh": "Combat_Trousers",
       "primary": false,
-      "bytes": 733636,
-      "sha256": "a9f26e1e7d14c165f5a2e8b451bff2f9c7b77ecf1ef606a9efc746616b58001c"
+      "bytes": 907463,
+      "sha256": "76534e7b2c7cd4f64a55ff97b6bd238750a5607d83afc10fcc7f008760167a3e"
     },
     {
       "path": "../v2/parts/04_Cuffs.gltf",
@@ -115,8 +115,8 @@
       "node": "Garment_Edge_Details",
       "source_mesh": "Garment_Edge_Details",
       "primary": false,
-      "bytes": 295800,
-      "sha256": "99c4aadd769ed466d8eb695bc12ec049ffe339b6223aaf1225a3436fa8c7fdc7"
+      "bytes": 313621,
+      "sha256": "72a5940a1bff7d730ffc788eafacd3a89328f3c5f5b089304d9d3da602a2f9d5"
     }
   ],
   "motion_track_pruning": {
@@ -131,7 +131,7 @@
     "shirt": {
       "vertices": 9959,
       "triangles": 19160,
-      "min_ease_m": 0.00024513651365667825,
+      "min_ease_m": 0.0002444304644213721,
       "max_ease_fold_m": 0.01419758004416704,
       "reversed_faces": 0,
       "locally_constrained_vertices": 130,

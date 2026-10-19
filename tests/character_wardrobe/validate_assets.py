@@ -40,8 +40,12 @@ for entry in manifest['modules']:
     check(entry['node']+' finite vertices',np.all(np.isfinite(a['POSITION'])))
     check(entry['node']+' unit normals',np.all(abs(np.linalg.norm(a['NORMAL'],axis=1)-1)<.002))
     check(entry['node']+' valid indices',int(f.min())>=0 and int(f.max())<len(a['POSITION']))
-    check(entry['node']+' normalized four skin weights',np.all(abs(a['WEIGHTS_0'].sum(1)-1)<.0001) and np.all(a['WEIGHTS_0']>=0) and np.all(a['JOINTS_0']<164))
-    check(entry['node']+' original albedo texture retained',doc['materials'][0]['pbrMetallicRoughness'].get('baseColorTexture')==source_doc['materials'][0]['pbrMetallicRoughness'].get('baseColorTexture'))
+    check(entry['node']+' normalized skin weights',np.all(abs(a['WEIGHTS_0'].sum(1)-1)<.0001) and np.all(a['WEIGHTS_0']>=0) and np.all(a['JOINTS_0']<164))
+    ref_doc,ref_bin=g.load('03_Combat_Trousers.gltf' if entry['node']=='Combat_Trousers' else '02_Combat_Shirt.gltf')
+    def texture_payload(d,b):
+        im=d['images'][0];view=d['bufferViews'][im['bufferView']];begin=view.get('byteOffset',0);return b[begin:begin+view['byteLength']]
+    check(entry['node']+' original albedo PNG retained',texture_payload(doc,binary)==texture_payload(ref_doc,ref_bin))
+    check(entry['node']+' eight-influence export',a['JOINTS_0'].shape[1]==8 and a['WEIGHTS_0'].shape[1]==8)
     triangles[entry['node']]=len(f);bytes_total+=len(data)
 check('shirt has real refined triangles',triangles.get('Combat_Shirt_Left',0)+triangles.get('Combat_Shirt_Right',0)==19160)
 check('trousers have real refined triangles',triangles.get('Combat_Trousers',0)==10416)

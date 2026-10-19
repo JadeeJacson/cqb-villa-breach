@@ -33,7 +33,11 @@ def read(doc, binary, index):
 
 def source_arrays(doc, binary):
     p = doc['meshes'][0]['primitives'][0]
-    return {k:read(doc,binary,v) for k,v in p['attributes'].items()},read(doc,binary,p['indices']).reshape(-1,3)
+    a={k:read(doc,binary,v) for k,v in p['attributes'].items()}
+    if 'JOINTS_1' in a:
+        a['JOINTS_0']=np.concatenate([a['JOINTS_0'],a.pop('JOINTS_1')],axis=1)
+        a['WEIGHTS_0']=np.concatenate([a['WEIGHTS_0'],a.pop('WEIGHTS_1')],axis=1)
+    return a,read(doc,binary,p['indices']).reshape(-1,3)
 
 def bone_positions(doc):
     parents = {c:i for i,n in enumerate(doc['nodes']) for c in n.get('children',[])}
@@ -51,8 +55,10 @@ def bone_positions(doc):
     return {n['name']:matrix(i)[:3,3] for i,n in enumerate(doc['nodes']) if 'name' in n}
 
 def subdivide(arrays, faces):
-    """One linear split, retaining UV seams and <=4 normalized skin influences."""
+    """One linear split, retaining UV seams and all eight endpoint influences."""
     work={k:list(a.astype(float)) for k,a in arrays.items()}; edges={}
+    for k in ['JOINTS_0','WEIGHTS_0']:
+        work[k]=[np.pad(a,(0,8-len(a)))for a in work[k]]
     def midpoint(a,b):
         key=tuple(sorted((int(a),int(b))))
         if key in edges:return edges[key]
@@ -63,8 +69,8 @@ def subdivide(arrays, faces):
         for index in [a,b]:
             for joint,weight in zip(arrays['JOINTS_0'][index],arrays['WEIGHTS_0'][index]):
                 combined[int(joint)]=combined.get(int(joint),0)+float(weight)*0.5
-        ranked=sorted(combined.items(),key=lambda x:(-x[1],x[0]))[:4]
-        ranked += [(0,0)]*(4-len(ranked)); total=sum(w for _,w in ranked)
+        ranked=sorted(combined.items(),key=lambda x:(-x[1],x[0]))[:8]
+        ranked += [(0,0)]*(8-len(ranked)); total=sum(w for _,w in ranked)
         work['JOINTS_0'].append(np.array([j for j,_ in ranked],dtype=float))
         work['WEIGHTS_0'].append(np.array([w/total for _,w in ranked]))
         return i
@@ -97,73 +103,36 @@ def ridge(t,angle,center,width,amplitude,phase=0.,skew=0.04):
     return amplitude*profile*(0.6+0.4*np.cos(angle-phase))**2
 
 def garment_weights(arrays,faces,doc,garment):
-    """Continuous 2-bone chain interpolation + torso blend, <=4 influences.
-    Avoid the small-edge discontinuities in the original body-derived garment weights.
-    Skeleton/rest/binds are not edited; only this variant's cloth skin is authored.
+    """Screened, distance-weighted smoothing of the source garment skin field.
+    Eight influences retain interpolated endpoint weights instead of a discontinuous
+    top-four truncation. No global shoulder-axis remap, skeleton edit, or rest change.
     """
-    vertices=arrays['POSITION'].astype(float);positions=bone_positions(doc)
-    names=[doc['nodes'][i]['name']for i in doc['skins'][0]['joints']];lookup={n:i for i,n in enumerate(names)}
-    weights=np.zeros((len(vertices),164),dtype=float)
-    def chain(bones):
-        points=np.array([positions[n]for n in bones]);segments=points[1:]-points[:-1]
-        lengths=np.linalg.norm(segments,axis=1);cumulative=np.r_[0.,np.cumsum(lengths)]
-        # A nearest-segment projection has discontinuous Voronoi jumps on the inside
-        # of the bent rest elbow. Project to the whole limb axis instead.
-        axis=points[-1]-points[0];axis/=np.linalg.norm(axis)
-        distance=(vertices-points[0])@axis
-        centers=np.r_[((points[:-1]+points[1:])*.5-points[0])@axis,(points[-1]-points[0])@axis+.015]
-        result=np.zeros((len(vertices),164))
-        for row,t in enumerate(distance):
-            i=int(np.clip(np.searchsorted(centers,t)-1,0,len(centers)-2));blend=float(np.clip((t-centers[i])/(centers[i+1]-centers[i]),0,1))
-            result[row,lookup[bones[i]]]=1-blend;result[row,lookup[bones[i+1]]]=blend
-        return result
-    if garment=='trousers':
-        left=chain(['upperleg01.L','upperleg02.L','lowerleg01.L','lowerleg02.L','foot.L'])
-        right=chain(['upperleg01.R','upperleg02.R','lowerleg01.R','lowerleg02.R','foot.R'])
-        legs=np.where((vertices[:,0]<0)[:,None],left,right)
-        cross=np.clip((vertices[:,0]+.10)/.20,0,1);cross=cross*cross*(3-2*cross)
-        hips=np.zeros_like(weights)
-        hips[:,lookup['upperleg01.L']]=1-cross
-        hips[:,lookup['upperleg01.R']]=cross
-        groin=np.clip((vertices[:,1]-.72)/.10,0,1);groin=groin*groin*(3-2*groin)
-        weights=legs*(1-groin[:,None])+hips*groin[:,None]
-        belt=np.clip((vertices[:,1]-.89)/.11,0,1);belt=belt*belt*(3-2*belt)
-        weights*=1-belt[:,None];weights[:,lookup['pelvis']]+=belt
-        indices=np.argsort(-weights,axis=1,kind='stable')[:,:4]
-        values=np.take_along_axis(weights,indices,axis=1);values/=values.sum(1,keepdims=True)
-        arrays['JOINTS_0']=indices.astype('<u2');arrays['WEIGHTS_0']=values.astype('<f4')
-        return
-    for side in ['L','R']:
-        side_mask=vertices[:,0]<0 if side=='L' else vertices[:,0]>=0
-        if garment=='shirt':
-            bones=['upperarm01.'+side,'upperarm02.'+side,'lowerarm01.'+side,'lowerarm02.'+side,'wrist.'+side]
-            relevant=np.array([n.endswith('.'+side) and n.startswith(('upperarm','lowerarm','wrist','shoulder'))for n in names])
-            blend=np.clip((abs(vertices[:,0])-.11)/.17,0,1)
-            blend=blend*blend*(3-2*blend)
-        else:
-            bones=['upperleg01.'+side,'upperleg02.'+side,'lowerleg01.'+side,'lowerleg02.'+side,'foot.'+side]
-            blend=np.ones(len(vertices))
-            crotch=np.clip(abs(vertices[:,0])/.080,0,1)
-            crotch=crotch*crotch*(3-2*crotch)
-            hip=np.clip((vertices[:,1]-.70)/.10,0,1)
-            blend=1-hip*(1-crotch)
-        # Smooth the semantic torso/limb mask across welded topology, not top-4 selection.
-        _,first,inverse=np.unique(np.round(vertices,6),axis=0,return_index=True,return_inverse=True)
-        count=np.bincount(inverse);field=np.bincount(inverse,weights=blend)/count
-        blend=np.clip(field[inverse],0,1)*side_mask
-        weights+=chain(bones)*blend[:,None]
-    remainder=np.maximum(0,1-weights.sum(1))
-    if garment=='trousers':weights[:,lookup['pelvis']]+=remainder
-    else:
-        spine=['spine05','spine04','spine03','spine02','spine01']
-        ys=np.array([positions[n][1]for n in spine])
-        for row,y in enumerate(vertices[:,1]):
-            i=int(np.clip(np.searchsorted(ys,y)-1,0,len(spine)-2));blend=float(np.clip((y-ys[i])/(ys[i+1]-ys[i]),0,1))
-            weights[row,lookup[spine[i]]]+=remainder[row]*(1-blend)
-            weights[row,lookup[spine[i+1]]]+=remainder[row]*blend
-    indices=np.argsort(-weights,axis=1,kind='stable')[:,:4]
-    values=np.take_along_axis(weights,indices,axis=1);values/=values.sum(1,keepdims=True)
-    arrays['JOINTS_0']=indices.astype('<u2');arrays['WEIGHTS_0']=values.astype('<f4')
+    vertices=arrays['POSITION'].astype(float)
+    full=np.zeros((len(vertices),164),dtype=float)
+    for i in range(arrays['JOINTS_0'].shape[1]):
+        np.add.at(full,(np.arange(len(vertices)),arrays['JOINTS_0'][:,i]),arrays['WEIGHTS_0'][:,i])
+    active=np.flatnonzero(np.max(full,axis=0)>0)
+    _,first,inverse=np.unique(np.round(vertices,6),axis=0,return_index=True,return_inverse=True)
+    count=np.bincount(inverse);original=np.zeros((len(first),len(active)))
+    np.add.at(original,inverse,full[:,active]);original/=count[:,None]
+    field=original.copy();points=vertices[first]
+    edge=np.sort(np.concatenate([inverse[faces[:,[0,1]]],inverse[faces[:,[1,2]]],inverse[faces[:,[2,0]]]]),axis=1)
+    edge=np.unique(edge[edge[:,0]!=edge[:,1]],axis=0);edges=np.r_[edge,edge[:,::-1]]
+    # Metre-scale regularization: tiny original armpit/crotch edges cannot carry
+    # a large isolated weight jump merely because they were subdivided.
+    strength=.00012/np.maximum(np.sum((points[edges[:,0]]-points[edges[:,1]])**2,axis=1),1e-7)
+    degree=np.bincount(edges[:,0],weights=strength,minlength=len(first))
+    for _ in range(48):
+        neighbors=np.zeros_like(field)
+        np.add.at(neighbors,edges[:,0],field[edges[:,1]]*strength[:,None])
+        field=(original+neighbors)/(1+degree[:,None])
+    # Continuous weak-tail shrinkage before the eight-influence export cap.
+    field=np.maximum(field-.004,0);field/=field.sum(1,keepdims=True)
+    complete=np.zeros((len(first),164));complete[:,active]=field
+    indices=np.argsort(-complete,axis=1,kind='stable')[:,:8]
+    values=np.take_along_axis(complete,indices,axis=1);values/=values.sum(1,keepdims=True)
+    arrays['JOINTS_0']=indices[inverse].astype('<u2')
+    arrays['WEIGHTS_0']=values[inverse].astype('<f4')
 
 def sculpt(arrays,faces,doc,garment):
     v=arrays['POSITION'].astype(float); n=arrays['NORMAL'].astype(float)
@@ -232,7 +201,12 @@ def write_module(doc,binary,arrays,faces,name,filename):
     d['skins'][0]['inverseBindMatrices']=append(binds,'MAT4',5126)
     used=np.unique(faces);mapping=np.full(len(arrays['POSITION']),-1,dtype=int);mapping[used]=np.arange(len(used))
     attrs={}
-    for k,a in arrays.items():attrs[k]=append(a[used],{2:'VEC2',3:'VEC3',4:'VEC4'}[a.shape[1]],5123 if k=='JOINTS_0' else 5126,34962,k=='POSITION')
+    for k,a in arrays.items():
+        if k in ['JOINTS_0','WEIGHTS_0'] and a.shape[1]==8:
+            attrs[k]=append(a[used,:4],'VEC4',5123 if k.startswith('JOINTS') else 5126,34962)
+            attrs[k.replace('_0','_1')]=append(a[used,4:],'VEC4',5123 if k.startswith('JOINTS') else 5126,34962)
+        else:
+            attrs[k]=append(a[used],{2:'VEC2',3:'VEC3',4:'VEC4'}[a.shape[1]],5123 if k.startswith('JOINTS') else 5126,34962,k=='POSITION')
     indices=append(mapping[faces].reshape(-1,1),'SCALAR',5123,34963)
     for im in d.get('images',[]):
         old=doc['bufferViews'][im['bufferView']];raw=binary[old.get('byteOffset',0):old.get('byteOffset',0)+old['byteLength']]
@@ -294,7 +268,14 @@ def details(doc,arrays,source_faces):
                 j=(i+1)%len(ids);a,b,c,e=rings[r][i],rings[r][j],rings[nr][i],rings[nr][j]
                 faces.extend([[a,b,c],[b,e,c]])
     # Open-front stand collar: cloth edge has actual 3mm thickness, no new headgear.
+    collar_start=len(verts)
     band(np.array([0.,1.523,-.013]),np.array([0.,1.,0.]),.080,.066,.038,40,.48)
+    chest=next(i for i,n in enumerate(doc['skins'][0]['joints'])if doc['nodes'][n]['name']=='spine01')
+    # A stand collar follows the shirt/chest, not whichever neck/shoulder vertex
+    # happens to be nearest around the ring. That nearest-neighbor transfer tore it.
+    for i in range(collar_start,len(verts)):
+        joint[i]=np.array([chest]+[0]*7,dtype='<u2')
+        weights[i]=np.array([1.]+[0.]*7,dtype='<f4')
     a={'POSITION':np.asarray(verts,dtype='<f4'),'NORMAL':np.zeros((len(verts),3),dtype='<f4'),'TEXCOORD_0':np.asarray(uv,dtype='<f4'),'JOINTS_0':np.asarray(joint,dtype='<u2'),'WEIGHTS_0':np.asarray(weights,dtype='<f4')}
     f=np.asarray(faces,dtype='<u2')[:,[0,2,1]];a['NORMAL']=normals(a['POSITION'],f)
     return a,f
