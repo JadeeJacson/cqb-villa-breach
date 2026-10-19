@@ -251,11 +251,20 @@ func _is_physical_bone(bone_name: String) -> bool:
             return true
     return false
 
-func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: Vector3) -> String:
+func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: Vector3, bone_motion: Dictionary = {}) -> String:
     if state != "animated":
         return "not_animated"
     if not bodies.has(part) or not velocity.is_finite() or not impulse.is_finite() or not world_hit.is_finite():
         return "invalid_impact"
+    # Optional complete WORLD-space motion map, captured before animation stops.
+    # Legacy callers retain uniform root velocity and zero spin.
+    if not bone_motion.is_empty():
+        if bone_motion.size() != bodies.size():return "invalid_motion"
+        for key in bodies:
+            var row = bone_motion.get(key)
+            if not row is Dictionary:return "invalid_motion"
+            if not row.get("linear") is Vector3 or not row.get("angular") is Vector3:return "invalid_motion"
+            if not row.linear.is_finite() or not row.angular.is_finite():return "invalid_motion"
     animation_player.pause()
     animation_player.active = false
     skeleton.force_update_all_bone_transforms()
@@ -266,8 +275,9 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
     simulator.active = true
     simulator.physical_bones_start_simulation()
     for body: PhysicalBone3D in bodies.values():
-        body.linear_velocity = velocity
-        body.angular_velocity = Vector3.ZERO
+        var row: Dictionary = bone_motion.get(bodies.find_key(body), {})
+        body.linear_velocity = row.get("linear", velocity)
+        body.angular_velocity = row.get("angular", Vector3.ZERO)
     var hit: PhysicalBone3D = bodies[part]
     hit.apply_impulse(impulse, world_hit - hit.global_position)
     elapsed = 0.0
