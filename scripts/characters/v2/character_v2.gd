@@ -65,6 +65,7 @@ func _ready() -> void:
             _fail("Required clip is missing: " + clip)
             return
         animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+    CharacterMaterials.apply_study_meshes(meshes)
     study_loaded.emit()
     play_study_clip("ready_idle", 0.0)
 
