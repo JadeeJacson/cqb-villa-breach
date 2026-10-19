@@ -1,3 +1,9 @@
+# 最新续接：阶段07首次接触过滤同步（WIP）
+
+先读OPTIMIZATION-07.md和stage07-sources.json。configure结束预同步PhysicsServer mask，保持STATIC/layer0/simulator inactive；新增首次接触32项从12失败到0。完整主套件383/9失败（4穿入、5自然静止），仍不接生产。阶段06源码指纹是历史版本，不再对应最新core；以stage07为准。分支PR26仍Draft；先核对远端HEAD，小片推送。
+
+---
+
 # 最新续接：阶段06相对关节阻尼 / 屈曲方向（WIP）
 
 先读OPTIMIZATION-06.md和stage06-sources.json。默认胶囊保留；脚盒仅实验参数。实验室D切阻尼A/B；新阻尼607/0、屈曲方向13/0、live15/0、脱枪54/0，**主验收383/10失败**（5穿入、5自然停稳），比阶段05多1项物理失败，不能宣布完成。分支/PR26仍Draft，不自动合并，不改生产人物/别墅/全局设置。接手前核对远端HEAD。重要文件在/data且阶段推送到仓库。

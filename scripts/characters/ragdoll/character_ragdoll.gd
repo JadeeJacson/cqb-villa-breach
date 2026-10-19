@@ -183,6 +183,12 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
                     break
             if found:break
             parent_id=skeleton.get_bone_parent(parent_id)
+    # Adding an inactive PhysicalBone clears its server mask to zero while
+    # the Node property still says 5. Prime filters while dormant rather than
+    # relying on an activation-time filter change; this delayed floor contacts.
+    # Keep STATIC, layer 0 and simulator inactive: no second animation writer.
+    for body:PhysicalBone3D in bodies.values():
+        PhysicsServer3D.body_set_collision_mask(body.get_rid(),body.collision_mask)
     state = "animated"
     set_physics_process(false)
     return ""
