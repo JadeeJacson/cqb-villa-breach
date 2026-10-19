@@ -42,7 +42,7 @@ const SKELETON := [
 ## 网格挂在关节下但重心按骨长往前挪，这样旋转才绕真正的关节走 ——
 ## 原来整条腿是一个方块、绕自己的中心转，髋是原地不动的，腿在地板里划。
 const PARTS := [
-    {"bone": "Head",  "size": Vector3(0.34, 0.30, 0.34), "offset": Vector3(0, 0.13, 0),    "group": "cloth"},
+    {"bone": "Head",  "size": Vector3(0.34, 0.30, 0.34), "offset": Vector3(0, 0.13, 0),    "group": "skin"},
     {"bone": "Head",  "size": Vector3(0.38, 0.12, 0.38), "offset": Vector3(0, 0.27, 0),    "group": "helmet"},
     {"bone": "Chest", "size": Vector3(0.42, 0.34, 0.25), "offset": Vector3(0, 0.10, 0),    "group": "cloth"},
     {"bone": "Chest", "size": Vector3(0.46, 0.28, 0.30), "offset": Vector3(0, 0.09, 0.02), "group": "vest"},
@@ -305,7 +305,7 @@ func build(materials: Dictionary) -> void:
     _build_right_side()
 
     for p in PARTS:
-        _box(String(p["bone"]), p["size"], p["offset"], _group_of(String(p["bone"])), materials)
+        _box(String(p["bone"]), p["size"], p["offset"], String(p["group"]), materials)
     for p in SIDE_PARTS:
         for s in ["L", "R"]:
             var off: Vector3 = p["offset"]
@@ -349,6 +349,8 @@ func _build_right_side() -> void:
 
 func _box(bone: String, size: Vector3, offset: Vector3, group: String,
         materials: Dictionary) -> void:
+    if group == "cloth" and (bone.begins_with("Thigh_") or bone.begins_with("Shin_")) and materials.has("pants"):
+        group = "pants"
     var j: Node3D = joints.get(bone)
     if j == null:
         push_warning("[HumanoidRig] 部件引用了不存在的骨：" + bone)
