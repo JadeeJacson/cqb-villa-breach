@@ -32,14 +32,15 @@ func run():
   await reset_sample(index)
   initial_depth=0
   var row:Dictionary=samples[index]
-  var worst:=0.0;var worst_pair:="";var integral:=0.0;var arm_world:=0.0;var finite:=true
+  var worst:=0.0;var worst_pair:="";var integral:=0.0;var arm_world:=0.0;var finite:=true;var worst_frame:=-1;var deep_frames:=0
   for frame in 300:
    await get_tree().physics_frame
    if rag.state=="animated":continue
    if rag.state=="frozen":break
    var info:=arm_depth()
-   if info[0]>worst:worst=info[0];worst_pair=info[1]
+   if info[0]>worst:worst=info[0];worst_pair=info[1];worst_frame=frame
    integral+=float(info[0])/60.0
+   if info[0]>.025:deep_frames+=1
    for part in ["upperarm_L","upperarm_R","forearm_L","forearm_R","hand_L","hand_R"]:
     var b:PhysicalBone3D=rag.bodies[part]
     finite=finite and b.global_transform.is_finite() and b.linear_velocity.length()<15.0
@@ -47,7 +48,7 @@ func run():
     var q:=PhysicsShapeQueryParameters3D.new();q.shape=c.shape;q.transform=c.global_transform;q.collision_mask=5
     var points:=get_world_3d().direct_space_state.collide_shape(q,32)
     for i in range(0,points.size(),2):arm_world=maxf(arm_world,points[i].distance_to(points[i+1]))
-  print("ARM_CLEARANCE ",row.id," initial=",initial_depth," max_self=",worst," pair=",worst_pair," overlap_time_integral=",integral," max_world=",arm_world," final_self=",arm_depth()[0]," stop=",rag.stop_reason)
+  print("ARM_CLEARANCE ",row.id," initial=",initial_depth," max_self=",worst," pair=",worst_pair," worst_frame=",worst_frame," deep_frames=",deep_frames," overlap_time_integral=",integral," max_world=",arm_world," final_self=",arm_depth()[0]," stop=",rag.stop_reason)
   check(initial_depth<.002,row.id+" initial arms clear")
   check(worst<.025,row.id+" arm torso proxy overlap <2.5cm")
   check(float(arm_depth()[0])<.01,row.id+" final arm torso proxy overlap <1cm")

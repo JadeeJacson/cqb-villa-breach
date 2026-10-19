@@ -1,0 +1,44 @@
+{
+  "parent_checkpoint": "facf2f98a3afefde80d6b75234929f9d331496cd",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "physics_hz": 60,
+  "scope": "isolated chest proxy fit and optional worst-frame diagnostic; production backend unchanged",
+  "files": [
+    {
+      "path": "data/characters/ragdoll_v2.json",
+      "sha256": "c3edc60f30e7ba2246330f979cc9cd0a6c5ce6be5e01d90c32bc39a6d7ce3561"
+    },
+    {
+      "path": "scripts/characters/ragdoll/motion_gif_capture.gd",
+      "sha256": "824902dd1463dcfe7321fc033b837734ee305a94cf4c7d451f3ceb8ac4c41ba4"
+    },
+    {
+      "path": "tests/ragdoll/verify_arm_clearance.gd",
+      "sha256": "71ada949aaf15e3fa2cf890ade0d0908d49134acdf849d11624669f709c729c8"
+    },
+    {
+      "path": "scripts/characters/ragdoll/motion_gif_capture.gd.uid",
+      "sha256": "b5afd9bd21996d6fd9ca448607c92f24588d1c1b1072c5faa898a1f2425e8814"
+    },
+    {
+      "path": "tests/ragdoll/verify_arm_clearance.gd.uid",
+      "sha256": "aae55f7ce3231a350cc9f58f955b9a2c67765d1709d3bec93624fc34b3e5d8e6"
+    },
+    {
+      "path": "scripts/characters/ragdoll/character_ragdoll.gd",
+      "sha256": "e952a116866d2d0e6760700a80c97989683f41c119a73972191a6cdc94758173"
+    },
+    {
+      "path": "scripts/characters/ragdoll/death_motion.gd",
+      "sha256": "6aed8fb4bcf3e6010af0ce86f9a3a2dc4a993981f2190bf73bed165c1c2b9a3f"
+    },
+    {
+      "path": "scripts/characters/ragdoll/ragdoll_motion_lab.gd",
+      "sha256": "57b0b8cea1045677d098cc8d846e1dbd664bcf9557cb63e4410d48d0d0108d18"
+    },
+    {
+      "path": "scripts/characters/ragdoll/motion_cases.gd",
+      "sha256": "8a94279b492ee008b4f82dc86ee9c7f4e582644e06f419caa608881ba21e0c0b"
+    }
+  ]
+}

@@ -31,7 +31,7 @@
       "bone": "spine01",
       "end_bone": "neck01",
       "mass": 10,
-      "radius": 0.13,
+      "radius": 0.16,
       "joint": "cone",
       "swing_deg": 20,
       "twist_deg": 15,
