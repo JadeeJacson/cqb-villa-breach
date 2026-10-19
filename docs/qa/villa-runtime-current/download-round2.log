@@ -1,0 +1,3 @@
+Verified files: 406 bytes: 31745083
+Failures: {'tools/check_villa_light_captures.py': {'error': 'HTTPError'}, 'tools/prepare_villa_light_isolation.py': {'error': 'HTTPError'}, 'tools/validate_level_assets.py': {'error': 'HTTPError'}, 'tools/validate_villa_art.py': {'error': 'HTTPError'}, 'tools/validate_villa_service.py': {'error': 'HTTPError'}, 'tools/validate_villa_service_assets.py': {'error': 'HTTPError'}}
+Child directories: ['scripts/ai', 'scripts/characters', 'scripts/core', 'scripts/dev', 'scripts/lab', 'scripts/player', 'scripts/props', 'scripts/ui', 'scripts/weapons', 'scripts/world', 'scenes/dev', 'scenes/labs']

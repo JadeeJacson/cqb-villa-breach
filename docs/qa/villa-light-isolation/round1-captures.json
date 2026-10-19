@@ -1,0 +1,319 @@
+{
+  "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "method": "forward_plus",
+  "scope": "real published UpperNorth mesh, exact authored two upper lights, isolated direct illumination; not integrated scene",
+  "shots": [
+    {
+      "height": 360,
+      "id": "UpperSconce_front_off",
+      "light": {
+        "color": [
+          1.0,
+          0.82,
+          0.64
+        ],
+        "energy": 0.75,
+        "group": "practical",
+        "id": "UpperSconce",
+        "position": [
+          7.5,
+          5.68,
+          -4.7
+        ],
+        "range": 4.5,
+        "shadow": false
+      },
+      "mode": "off",
+      "position": "(7.5, 5.4, -3.7)",
+      "side": "front",
+      "width": 640
+    },
+    {
+      "height": 360,
+      "id": "UpperSconce_front_legacy",
+      "light": {
+        "color": [
+          1.0,
+          0.82,
+          0.64
+        ],
+        "energy": 0.75,
+        "group": "practical",
+        "id": "UpperSconce",
+        "position": [
+          7.5,
+          5.68,
+          -4.7
+        ],
+        "range": 4.5,
+        "shadow": false
+      },
+      "mode": "legacy",
+      "position": "(7.5, 5.4, -3.7)",
+      "side": "front",
+      "width": 640
+    },
+    {
+      "height": 360,
+      "id": "UpperSconce_front_shadow",
+      "light": {
+        "color": [
+          1.0,
+          0.82,
+          0.64
+        ],
+        "energy": 0.75,
+        "group": "practical",
+        "id": "UpperSconce",
+        "position": [
+          7.5,
+          5.68,
+          -4.7
+        ],
+        "range": 4.5,
+        "shadow": false
+      },
+      "mode": "shadow",
+      "position": "(7.5, 5.4, -3.7)",
+      "side": "front",
+      "width": 640
+    },
+    {
+      "height": 360,
+      "id": "UpperSconce_back_off",
+      "light": {
+        "color": [
+          1.0,
+          0.82,
+          0.64
+        ],
+        "energy": 0.75,
+        "group": "practical",
+        "id": "UpperSconce",
+        "position": [
+          7.5,
+          5.68,
+          -4.7
+        ],
+        "range": 4.5,
+        "shadow": false
+      },
+      "mode": "off",
+      "position": "(7.5, 5.4, -6.3)",
+      "side": "back",
+      "width": 640
+    },
+    {
+      "height": 360,
+      "id": "UpperSconce_back_legacy",
+      "light": {
+        "color": [
+          1.0,
+          0.82,
+          0.64
+        ],
+        "energy": 0.75,
+        "group": "practical",
+        "id": "UpperSconce",
+        "position": [
+          7.5,
+          5.68,
+          -4.7
+        ],
+        "range": 4.5,
+        "shadow": false
+      },
+      "mode": "legacy",
+      "position": "(7.5, 5.4, -6.3)",
+      "side": "back",
+      "width": 640
+    },
+    {
+      "height": 360,
+      "id": "UpperSconce_back_shadow",
+      "light": {
+        "color": [
+          1.0,
+          0.82,
+          0.64
+        ],
+        "energy": 0.75,
+        "group": "practical",
+        "id": "UpperSconce",
+        "position": [
+          7.5,
+          5.68,
+          -4.7
+        ],
+        "range": 4.5,
+        "shadow": false
+      },
+      "mode": "shadow",
+      "position": "(7.5, 5.4, -6.3)",
+      "side": "back",
+      "width": 640
+    },
+    {
+      "height": 360,
+      "id": "UpperGallery_front_off",
+      "light": {
+        "color": [
+          1.0,
+          0.82,
+          0.64
+        ],
+        "energy": 0.6,
+        "group": "practical",
+        "id": "UpperGallery",
+        "position": [
+          3.0,
+          5.75,
+          -4.6
+        ],
+        "range": 4.2,
+        "shadow": false
+      },
+      "mode": "off",
+      "position": "(3.0, 5.4, -3.7)",
+      "side": "front",
+      "width": 640
+    },
+    {
+      "height": 360,
+      "id": "UpperGallery_front_legacy",
+      "light": {
+        "color": [
+          1.0,
+          0.82,
+          0.64
+        ],
+        "energy": 0.6,
+        "group": "practical",
+        "id": "UpperGallery",
+        "position": [
+          3.0,
+          5.75,
+          -4.6
+        ],
+        "range": 4.2,
+        "shadow": false
+      },
+      "mode": "legacy",
+      "position": "(3.0, 5.4, -3.7)",
+      "side": "front",
+      "width": 640
+    },
+    {
+      "height": 360,
+      "id": "UpperGallery_front_shadow",
+      "light": {
+        "color": [
+          1.0,
+          0.82,
+          0.64
+        ],
+        "energy": 0.6,
+        "group": "practical",
+        "id": "UpperGallery",
+        "position": [
+          3.0,
+          5.75,
+          -4.6
+        ],
+        "range": 4.2,
+        "shadow": false
+      },
+      "mode": "shadow",
+      "position": "(3.0, 5.4, -3.7)",
+      "side": "front",
+      "width": 640
+    },
+    {
+      "height": 360,
+      "id": "UpperGallery_back_off",
+      "light": {
+        "color": [
+          1.0,
+          0.82,
+          0.64
+        ],
+        "energy": 0.6,
+        "group": "practical",
+        "id": "UpperGallery",
+        "position": [
+          3.0,
+          5.75,
+          -4.6
+        ],
+        "range": 4.2,
+        "shadow": false
+      },
+      "mode": "off",
+      "position": "(3.0, 5.4, -6.3)",
+      "side": "back",
+      "width": 640
+    },
+    {
+      "height": 360,
+      "id": "UpperGallery_back_legacy",
+      "light": {
+        "color": [
+          1.0,
+          0.82,
+          0.64
+        ],
+        "energy": 0.6,
+        "group": "practical",
+        "id": "UpperGallery",
+        "position": [
+          3.0,
+          5.75,
+          -4.6
+        ],
+        "range": 4.2,
+        "shadow": false
+      },
+      "mode": "legacy",
+      "position": "(3.0, 5.4, -6.3)",
+      "side": "back",
+      "width": 640
+    },
+    {
+      "height": 360,
+      "id": "UpperGallery_back_shadow",
+      "light": {
+        "color": [
+          1.0,
+          0.82,
+          0.64
+        ],
+        "energy": 0.6,
+        "group": "practical",
+        "id": "UpperGallery",
+        "position": [
+          3.0,
+          5.75,
+          -4.6
+        ],
+        "range": 4.2,
+        "shadow": false
+      },
+      "mode": "shadow",
+      "position": "(3.0, 5.4, -6.3)",
+      "side": "back",
+      "width": 640
+    }
+  ],
+  "wall_aabb": "[P: (0.0, 3.4, -5.11), S: (9.0, 3.1, 0.22)]"
+}

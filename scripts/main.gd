@@ -39,25 +39,31 @@ func _ready() -> void:
         get_window().mode = Window.MODE_FULLSCREEN
 
     # 1. 世界
-    map = Missions.builder(GameState.mission)
-    map.build(self)
-    await get_tree().physics_frame
-    await get_tree().physics_frame
-    map.bake_nav(self)
-    # 等异步烘焙完成再继续（解析线程与下面的生怪并发会把烤网变成非确定性的二态——
-    # 2026-10-14：同一份种子，商场 B1/1F 北带刷怪点时在网时不在，失败坐标集逐跑逐字
-    # 复现；同步烤在 _ready 语境下实测确定性炸出 0 人，不可用，见账本）。
-    # **三个信号陷阱，全踩过**：① `while not region.bake_finished` 是永假循环
-    # （bake_finished 是信号对象，取反恒 false，循环体一次不跑）；
-    # ② await 只保证线程完成，不保证网已并入地图——随后立刻 map_force_update；
-    # ③ 极端形态是空网（0 多边形），要兜底重烤。
-    var nav_region := get_node_or_null("NavRegion") as NavigationRegion3D
-    if nav_region != null:
-        await nav_region.bake_finished
-        if nav_region.navigation_mesh.get_polygon_count() == 0:
-            push_warning("navmesh 异步烘焙产出空网，同步重烤一次")
-            nav_region.bake_navigation_mesh(false)
-        NavigationServer3D.map_force_update(get_world_3d().navigation_map)
+    map = Missions.runtime_builder(GameState.mission)
+    if map.has_method("initialize"):
+        var built: Dictionary = await map.initialize(self)
+        if not built.ok:
+            _show_build_failure(str(built.get("error", "unknown")))
+            return
+    else:
+        map.build(self)
+        await get_tree().physics_frame
+        await get_tree().physics_frame
+        map.bake_nav(self)
+        # 等异步烘焙完成再继续（解析线程与下面的生怪并发会把烤网变成非确定性的二态——
+        # 2026-10-14：同一份种子，商场 B1/1F 北带刷怪点时在网时不在，失败坐标集逐跑逐字
+        # 复现；同步烤在 _ready 语境下实测确定性炸出 0 人，不可用，见账本）。
+        # **三个信号陷阱，全踩过**：① `while not region.bake_finished` 是永假循环
+        # （bake_finished 是信号对象，取反恒 false，循环体一次不跑）；
+        # ② await 只保证线程完成，不保证网已并入地图——随后立刻 map_force_update；
+        # ③ 极端形态是空网（0 多边形），要兜底重烤。
+        var nav_region := get_node_or_null("NavRegion") as NavigationRegion3D
+        if nav_region != null:
+            await nav_region.bake_finished
+            if nav_region.navigation_mesh.get_polygon_count() == 0:
+                push_warning("navmesh 异步烘焙产出空网，同步重烤一次")
+                nav_region.bake_navigation_mesh(false)
+            NavigationServer3D.map_force_update(get_world_3d().navigation_map)
     # 布点只问行动表要一张「这一局开局留几个人」的排布：守点局只留一半（另一半靠增援送进来），
     # 突袭局留四分之三（对手是时间不是人数），清剿行返回的就是 GameState.diff_cfg() 本身
     enemy_count = map.spawn_enemies(self, GameState.pending_seed,
@@ -109,7 +115,7 @@ func _ready() -> void:
     add_child(menu)
 
     menu.start_requested.connect(_on_menu_start)
-    menu.quit_requested.connect(func() -> void: get_tree().quit())
+    menu.quit_requested.connect(AudioManager.request_quit)
     menu.environment_requested.connect(func() -> void:
         get_tree().paused = false
         var error: Error = get_tree().change_scene_to_file("res://scenes/dev/villa_art_slice.tscn")
@@ -185,16 +191,20 @@ func _start_run() -> void:
     # 入口点：别墅 / 北仓直接读 const 字段；商场图走 get_player_entry()
     # 暴露两入口随机（plan §2.2.1）—— 其他两张图没有这两个方法也不会出问题，
     # 因为 Object 资源查 get_player_entry() 不存在时返回 null，map.get() 兜底。
-    if map.has_method("get_player_entry"):
+    if map.has_method("get_player_entry_for"):
+        player.position = map.get_player_entry_for(self)
+    elif map.has_method("get_player_entry"):
         player.position = map.get_player_entry()
     else:
         player.position = map.PLAYER_ENTRY
 
     # AI 队友
     if GameState.with_buddy:
-        var buddy := Buddy.new()
+        var buddy: Buddy = map.make_buddy() if map.has_method("make_buddy") else Buddy.new()
         add_child(buddy)
-        if map.has_method("get_buddy_entry"):
+        if map.has_method("get_buddy_entry_for"):
+            buddy.position = map.get_buddy_entry_for(self)
+        elif map.has_method("get_buddy_entry"):
             buddy.position = map.get_buddy_entry()
         else:
             buddy.position = map.BUDDY_ENTRY
@@ -301,6 +311,10 @@ func _on_run_finished(result: Dictionary) -> void:
 ## 那时音频驱动已经把它们抓着了，所以要在场景还在的时候停。
 func _exit_tree() -> void:
     AudioManager.stop_all()
+    # Runtime adapter reuses this process on retry/menu. Never leave a freed
+    # furnished world in the shared Effects owner slot (contract-second red).
+    if not is_instance_valid(Effects.level_root) or is_ancestor_of(Effects.level_root):
+        Effects.level_root = null
 
 
 func _on_player_died() -> void:
@@ -310,3 +324,26 @@ func _on_player_died() -> void:
         mode = Mode.OVER
         hud.visible = false
         # GameManager 通过 player_died 分支出结果
+
+
+## Failed geometry/nav never falls back to an unrelated map or claims level_ready.
+func _show_build_failure(reason: String) -> void:
+    push_error("Mission build failed: "+reason)
+    Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+    var layer:=CanvasLayer.new()
+    add_child(layer)
+    var box:=VBoxContainer.new()
+    box.position=Vector2(40,100)
+    box.size.x=1100
+    layer.add_child(box)
+    var label:=Label.new()
+    label.text="关卡载入失败，未开始任务："+reason
+    label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+    preload("res://scripts/ui/ui_kit.gd").ink(label,20,Color.WHITE)
+    box.add_child(label)
+    for text in ["重试","退出"]:
+        var button:=Button.new()
+        button.text=text
+        box.add_child(button)
+        if text=="重试":button.pressed.connect(func():get_tree().reload_current_scene())
+        else:button.pressed.connect(AudioManager.request_quit)

@@ -1,0 +1,12 @@
+{
+  "blender": "4.5.3 LTS",
+  "objects": 129,
+  "meshes": 126,
+  "images": 15,
+  "packed": 15,
+  "unpacked": [],
+  "collections": [
+    "Collection"
+  ],
+  "source_sha256": "8d8e613dfadacdf99ab29021e5484d3459f900820a8f5b5cace57805973ac0a7"
+}

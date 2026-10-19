@@ -1,0 +1,83 @@
+{
+  "scope": "14 current full-furnished service-slice native 640x360 frames, not previous 960x540 acceptance",
+  "engine": "Godot 4.7.2 Forward+/Vulkan/llvmpipe",
+  "capture_mode": "dedicated QA scene-art camera and actual production flashlight, no weapon overlay",
+  "exit_code": 0,
+  "errors_or_warnings": false,
+  "individually_reviewed_in_four_full_resolution_contact_sheets": true,
+  "all_floor_leakage_accepted": false,
+  "hardware_performance_accepted": false,
+  "final_art_accepted": false,
+  "frames": [
+    {
+      "id": "floor_lamp_balanced",
+      "sha256": "fac98624fb73956c6e9b9b4c462c4fbb3001a19b6d02059c1195df6e218d282e",
+      "observation": "实际灯罩、书柜、植物和家具完整；落地灯产生明显天花环形遮光边界，未作为最终美术通过。"
+    },
+    {
+      "id": "floor_lamp_low",
+      "sha256": "768a16d962d7b9b299d9138f982158083eeb5a3016581bfb099ba534ecb9f4a9",
+      "observation": "固定构图灯罩及天花环形照明保留，无整灯熄灭；阴影边界仍待美术/硬件分辨率检查。"
+    },
+    {
+      "id": "entry_balanced",
+      "sha256": "22a3933da23648770f810942ebb2a361a0dd8263316a7ec103e5d75d2440a927",
+      "observation": "真实门叶、壁灯、画框与玄关柜可见；门叶遮挡部分墙面，不拿此机位验全玄关无漏光。"
+    },
+    {
+      "id": "entry_low",
+      "sha256": "9930c1204079eb78b1e2c65e17f802b4b3feb3a7fe586554bb37f7e8d1e84b72",
+      "observation": "固定构图，玄关家具和灯光保留；局部阴影未在 Low 消失。"
+    },
+    {
+      "id": "gallery_balanced",
+      "sha256": "0a0434798a9da9569a2434fcb58ab0c9723965c6e3d362cf2ad5ccae348c0072",
+      "observation": "柜台书本、盘子、花瓶与壁灯发光面可见，近墙照明存在。"
+    },
+    {
+      "id": "gallery_low",
+      "sha256": "2d98aed8a695cfa326a5356e4d38f03a35afbfcc4668da246a709ad0c4f1de2e",
+      "observation": "固定构图，新保护名单未让灯具/家具整组消失；不判最终灯具造型。"
+    },
+    {
+      "id": "stair_a_balanced",
+      "sha256": "5126402586922382190ffafa8113a4aee3f83fc75ec29c0c86e6fa3d67b149b4",
+      "observation": "真实楼梯、扶手和壁灯完整，墙前受光与台阶阴影可见。"
+    },
+    {
+      "id": "stair_b_low",
+      "sha256": "2b8f8b8bb8bbb74b07f68bd861a4539ab0f0dd4e2607efd8103fe18fb2224d6e",
+      "observation": "上段楼梯与实际壁灯仍照亮墙前；不是新增二层房间或主任务验收。"
+    },
+    {
+      "id": "garden_balanced",
+      "sha256": "e400d4595aafc16a413d749b9407fbf73592e3f918084fe6a9d49832bcba1c21",
+      "observation": "外部机位可见真实外墙和邻窗，未拍到庭院灯本体，覆盖不足；不用于漏光/庭院美术验收，仪器隔离结论单列。"
+    },
+    {
+      "id": "utility_balanced",
+      "sha256": "fde2fa5034eb05c438e4533324be28544badb066f1e0c525265d9e34ac445083",
+      "observation": "设备柜、热水器和管线完整，管线投影波纹/锯齿仍明显，未改善。"
+    },
+    {
+      "id": "living_balanced",
+      "sha256": "8bbc851a2f7e8b8a216071026dcdb37f863860b514d83705edb2ba5afa94257c",
+      "observation": "完整沙发、茶几、书柜、植物、吊灯罩和餐厅可见，新增天花环形照明明显。"
+    },
+    {
+      "id": "living_low",
+      "sha256": "fb7c82bf616ca93e9653b4a5f68a304db96d280ad2ecf9787835ff291e813385",
+      "observation": "固定构图完整家具与遮光保留；15阴影灯不冒充旧Low预算。"
+    },
+    {
+      "id": "living_balanced_return",
+      "sha256": "8bbc851a2f7e8b8a216071026dcdb37f863860b514d83705edb2ba5afa94257c",
+      "observation": "固定构图返回Balanced，家具照明恢复；不声明像素级完全一致。"
+    },
+    {
+      "id": "living_torch",
+      "sha256": "878a2ef742ced8faab64501f959c7a61be4853c1ebe56b582881b02143b77e9e",
+      "observation": "关闭实用灯后生产手电照亮沙发与远墙，灯罩未封黑；不验收人物/武器。"
+    }
+  ]
+}

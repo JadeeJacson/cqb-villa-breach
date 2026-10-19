@@ -1,0 +1,50 @@
+Excerpt only. Full raw log is in the user-session QA backup ZIP.
+INFO Draco mesh compression is available, use library at /vercel/sandbox/data/toolchain/blender-4.5.4-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+05:28:17 | INFO: Starting glTF 2.0 export
+05:28:17 | INFO: Extracting primitive: Cube.514
+... omitted bulk exporter/progress output ...
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.32M, Peak:38.32M | Scene, ViewLayer | Updating Geometry BVH Cube.188 253/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.32M, Peak:38.36M | Scene, ViewLayer | Updating Geometry BVH DisplayVase 252/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.32M, Peak:38.36M | Scene, ViewLayer | Updating Geometry BVH Cylinder.025 238/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.35M, Peak:38.36M | Scene, ViewLayer | Updating Geometry BVH Cylinder.026 239/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.36M, Peak:38.36M | Scene, ViewLayer | Updating Geometry BVH Cylinder.063 240/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.37M, Peak:38.37M | Scene, ViewLayer | Updating Geometry BVH Cylinder.064 241/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.39M, Peak:38.39M | Scene, ViewLayer | Updating Geometry BVH Cylinder.065 242/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.41M, Peak:38.41M | Scene, ViewLayer | Updating Geometry BVH Cylinder.066 243/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.40M, Peak:38.41M | Scene, ViewLayer | Updating Geometry BVH Cylinder.069 251/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.40M, Peak:38.41M | Scene, ViewLayer | Updating Geometry BVH Cube.183 244/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.41M, Peak:38.41M | Scene, ViewLayer | Updating Geometry BVH Cube.187 250/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.44M, Peak:38.45M | Scene, ViewLayer | Updating Geometry BVH Cube.184 245/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.44M, Peak:38.45M | Scene, ViewLayer | Updating Geometry BVH Cylinder.068 249/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.45M, Peak:38.45M | Scene, ViewLayer | Updating Geometry BVH Cube.186 248/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.48M, Peak:38.48M | Scene, ViewLayer | Updating Geometry BVH Cube.185 246/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.48M, Peak:38.48M | Scene, ViewLayer | Updating Geometry BVH Cylinder.067 247/484 | Building BVH
+Fra:1 Mem:159.68M (Peak 213.35M) | Time:00:00.27 | Mem:38.50M, Peak:38.50M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:159.71M (Peak 213.35M) | Time:00:00.27 | Mem:38.50M, Peak:38.50M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:159.71M (Peak 213.35M) | Time:00:00.29 | Mem:46.54M, Peak:49.97M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:159.71M (Peak 213.35M) | Time:00:00.29 | Mem:46.54M, Peak:49.97M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:163.67M (Peak 213.35M) | Time:00:00.29 | Mem:46.54M, Peak:49.97M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:163.67M (Peak 213.35M) | Time:00:00.29 | Mem:50.50M, Peak:50.50M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:163.67M (Peak 213.35M) | Time:00:00.29 | Mem:50.52M, Peak:50.52M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:163.68M (Peak 213.35M) | Time:00:00.29 | Mem:50.53M, Peak:50.53M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:163.68M (Peak 213.35M) | Time:00:00.29 | Mem:50.53M, Peak:50.53M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:163.68M (Peak 213.35M) | Time:00:00.29 | Mem:50.53M, Peak:50.53M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:163.68M (Peak 213.35M) | Time:00:00.29 | Mem:50.61M, Peak:50.61M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:163.69M (Peak 213.35M) | Time:00:00.29 | Mem:50.61M, Peak:50.61M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:164.52M (Peak 213.35M) | Time:00:00.30 | Mem:51.45M, Peak:51.45M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:164.52M (Peak 213.35M) | Time:00:00.30 | Mem:51.45M, Peak:51.45M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:164.52M (Peak 213.35M) | Time:00:00.30 | Mem:51.37M, Peak:51.45M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:164.52M (Peak 213.35M) | Time:00:00.30 | Mem:51.45M, Peak:51.45M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:164.52M (Peak 213.35M) | Time:00:00.30 | Mem:51.45M, Peak:51.45M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:164.57M (Peak 213.35M) | Time:00:00.30 | Mem:51.45M, Peak:51.45M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:164.57M (Peak 213.35M) | Time:00:00.30 | Mem:51.45M, Peak:51.45M | Scene, ViewLayer | Sample 0/16
+Fra:1 Mem:206.34M (Peak 213.35M) | Time:00:03.63 | Remaining:00:49.97 | Mem:93.22M, Peak:93.22M | Scene, ViewLayer | Sample 1/16
+Fra:1 Mem:206.34M (Peak 213.35M) | Time:00:29.30 | Remaining:00:22.55 | Mem:93.22M, Peak:93.22M | Scene, ViewLayer | Sample 9/16
+Fra:1 Mem:223.92M (Peak 250.29M) | Time:00:55.19 | Mem:93.22M, Peak:93.22M | Scene, ViewLayer | Sample 16/16
+Fra:1 Mem:223.92M (Peak 250.29M) | Time:00:55.19 | Mem:93.22M, Peak:93.22M | Scene, ViewLayer | Finished
+Saved: '/vercel/sandbox/data/cqb-villa-breach/docs/qa/villa-service-recovery/source-renders/kitchen_sink.png'
+Time: 00:55.26 (Saving: 00:00.06)
+
+SERVICE_SOURCE_RENDER_OK
+
+Blender quit

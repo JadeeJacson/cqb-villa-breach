@@ -1,0 +1,159 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-DOOR] service_front angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-2.0, 0.000785, 9.75996)
+[PLAY-DOOR] @Node3D@120 angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-1.941099, 0.000929, 7.712859)
+[PLAY-DOOR] service_dining_kitchen angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(0.450941, 0.000933, -0.52993)
+[PLAY-APPROACH] Villa_3 at=(-4.871291, 0.000841, -8.489139) state=2 hp=100.0
+[PLAY-DOOR] m1_living_hall angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-0.510053, 0.000933, -0.517944)
+[PLAY-DOOR] m1_hall_courtyard angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(-0.744653, 0.00094, -2.70089)
+[PLAY-DOOR] m1_hall_study angle=0.55555555555556 side=1.0 preferred=1.0 mode=2 player=(-1.154575, 0.00094, -6.178186)
+[PLAY-APPROACH] Villa_6 at=(-0.566776, -0.45418, -1.420915) state=5 hp=100.0
+[PLAY-APPROACH] Villa_1 at=(7.010013, 1.645002, 0.786114) state=2 hp=100.0
+[PLAY-APPROACH] Villa_4 at=(6.976634, 2.206368, -0.335537) state=2 hp=100.0
+[PLAY-APPROACH] Villa_7 at=(4.987749, 3.400889, -4.977724) state=2 hp=100.0
+[PLAY-APPROACH] Villa_5 at=(-7.413289, -3.199176, -11.76824) state=2 hp=100.0
+[PLAY-DOOR] m1_study_yard angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(-10.2485, -0.288722, -7.297422)
+[PLAY-OK] active-AI operator handled all enemies cycle 0
+[PLAY-OK] physical ray reaches evidence 书房交易名单
+[PLAY-DOOR] m1_gallery_lounge angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(3.797158, 3.40003, -3.66117)
+[PLAY-OK] physical ray reaches evidence 主卧通联记录
+[PLAY-DOOR] b1_p_arrival_store angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-6.973695, -3.199163, -11.39362)
+[PLAY-DOOR] b1_p_arrival_lounge angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-7.405216, -3.19992, -5.841663)
+[PLAY-OK] physical ray reaches evidence 地下休息室账本
+[PLAY-OK] real F interactions collected all evidence
+[PLAY-OK] return on foot to extraction
+[PLAY-OK] real complete sweep cycle 0
+[PLAY-OK] operator physically visited B1/1F/2F
+[PLAY-OK] no hidden horizontal teleport
+[PLAY-CYCLE] {"arrests":1,"cycle":0,"doors":10,"evidence":3,"frames":8177,"hp":54.0542542588913,"kills":8,"max_step":0.0599996671080589,"shots":29,"won":true}
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-DOOR] service_front angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-2.0, 0.000785, 9.759892)
+[PLAY-DOOR] @Node3D@2863 angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-1.975719, 0.000929, 7.508618)
+[PLAY-DOOR] service_dining_kitchen angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(0.454126, 0.000936, -0.711918)
+[PLAY-APPROACH] Villa_6 at=(4.337517, 0.000829, -11.68695) state=2 hp=100.0
+[PLAY-DOOR] service_kitchen_garage angle=0.62222222222222 side=1.0 preferred=1.0 mode=3 player=(1.593294, 0.000936, -4.463518)
+[PLAY-DOOR] service_kitchen_garage angle=1.0 side=1.0 preferred=1.0 mode=0 player=(1.693935, 0.000936, -4.463449)
+[PLAY-APPROACH] Villa_3 at=(-3.050614, 0.000831, -9.211733) state=8 hp=100.0
+[PLAY-DOOR] m1_living_hall angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-0.513133, 0.000822, -0.531726)
+[PLAY-DOOR] m1_hall_courtyard angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(-0.734568, 0.00094, -2.643914)
+[PLAY-APPROACH] Villa_1 at=(2.024078, 0.000826, 2.322079) state=2 hp=100.0
+[PLAY-APPROACH] Villa_7 at=(4.100108, 3.400899, -5.810801) state=2 hp=100.0
+[PLAY-DOOR] m1_gallery_north_bedroom angle=0.94444444444444 side=1.0 preferred=1.0 mode=2 player=(4.884194, 3.400943, -6.13038)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=1.0 side=1.0 preferred=1.0 mode=0 player=(4.733293, 3.400943, -6.809805)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=1.0 side=1.0 preferred=1.0 mode=3 player=(4.607712, 3.400943, -6.475276)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=0.0 side=1.0 preferred=1.0 mode=0 player=(4.604165, 3.400943, -6.744552)
+[PLAY-APPROACH] Villa_5 at=(-8.796564, -3.199175, -13.1696) state=2 hp=92.9250331481415
+[PLAY-DOOR] m1_gallery_north_bedroom angle=1.0 side=1.0 preferred=1.0 mode=0 player=(4.351666, 3.400943, -7.483819)
+[PLAY-DOOR] m1_study_yard angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(-10.24516, -0.295505, -7.309289)
+[PLAY-APPROACH] Villa_8 at=(-8.10799, -3.199172, -13.16951) state=2 hp=92.9250331481415
+[PLAY-APPROACH] Villa_2 at=(-7.365893, -3.200291, -11.57049) state=2 hp=92.9250331481415
+[PLAY-OK] active-AI operator handled all enemies cycle 1
+[PLAY-OK] physical ray reaches evidence 书房交易名单
+[PLAY-DOOR] m1_gallery_lounge angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(3.820848, 3.40083, -3.658157)
+[PLAY-OK] physical ray reaches evidence 主卧通联记录
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-8.100792, -3.199167, -13.39244)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.877227, -3.199167, -13.41641)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.757281, -3.199167, -13.41871)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.704523, -3.199167, -13.43639)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.684133, -3.199167, -13.44241)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687765, -3.199167, -13.44137)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68712, -3.199167, -13.44152)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687221, -3.199167, -13.44146)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687192, -3.199167, -13.44144)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68719, -3.199167, -13.44142)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687178, -3.199167, -13.44139)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68717, -3.199167, -13.44137)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687162, -3.199167, -13.44134)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687153, -3.199167, -13.44131)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687145, -3.199167, -13.44129)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687136, -3.199167, -13.44126)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68713, -3.199167, -13.44124)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68712, -3.199167, -13.44121)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687114, -3.199167, -13.44119)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687106, -3.199167, -13.44116)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687099, -3.199167, -13.44114)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687088, -3.199167, -13.44111)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687081, -3.199167, -13.44109)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687073, -3.199167, -13.44106)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687066, -3.199167, -13.44104)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687057, -3.199167, -13.44101)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687049, -3.199167, -13.44099)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687041, -3.199167, -13.44096)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687032, -3.199167, -13.44094)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687025, -3.199167, -13.44091)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687016, -3.199167, -13.44088)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687008, -3.199167, -13.44086)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.687, -3.199167, -13.44083)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68699, -3.199167, -13.44081)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686982, -3.199167, -13.44078)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686975, -3.199167, -13.44075)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686967, -3.199167, -13.44073)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686958, -3.199167, -13.4407)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68695, -3.199167, -13.44068)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686942, -3.199167, -13.44065)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686934, -3.199167, -13.44063)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686924, -3.199167, -13.4406)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686915, -3.199167, -13.44057)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686908, -3.199167, -13.44055)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.6869, -3.199167, -13.44052)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686892, -3.199167, -13.4405)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686883, -3.199167, -13.44047)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686875, -3.199167, -13.44045)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686868, -3.199167, -13.44042)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68686, -3.199167, -13.44039)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686851, -3.199167, -13.44037)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686842, -3.199167, -13.44034)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686834, -3.199167, -13.44032)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686827, -3.199167, -13.44029)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686817, -3.199167, -13.44027)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686809, -3.199167, -13.44024)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686801, -3.199167, -13.44021)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686793, -3.199167, -13.44019)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686785, -3.199167, -13.44016)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686777, -3.199167, -13.44014)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686768, -3.199167, -13.44011)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686761, -3.199167, -13.44009)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686753, -3.199167, -13.44007)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686747, -3.199167, -13.44004)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686738, -3.199167, -13.44002)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686729, -3.199167, -13.43999)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686722, -3.199167, -13.43997)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686715, -3.199167, -13.43995)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686708, -3.199167, -13.43992)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686699, -3.199167, -13.4399)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686693, -3.199167, -13.43987)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686684, -3.199167, -13.43985)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686675, -3.199167, -13.43982)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686669, -3.199167, -13.4398)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68666, -3.199167, -13.43978)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686654, -3.199167, -13.43975)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686645, -3.199167, -13.43973)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686636, -3.199167, -13.4397)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68663, -3.199167, -13.43968)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68662, -3.199167, -13.43965)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686614, -3.199167, -13.43963)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686604, -3.199167, -13.4396)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686596, -3.199167, -13.43958)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686589, -3.199167, -13.43955)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686581, -3.199167, -13.43953)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686574, -3.199167, -13.4395)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686566, -3.199167, -13.43948)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686558, -3.199167, -13.43945)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686551, -3.199167, -13.43943)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686543, -3.199167, -13.4394)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686535, -3.199167, -13.43938)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686525, -3.199167, -13.43935)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686517, -3.199167, -13.43933)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68651, -3.199167, -13.4393)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686501, -3.199167, -13.43928)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686493, -3.199167, -13.43925)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686484, -3.199167, -13.43922)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686477, -3.199167, -13.4392)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.686469, -3.199167, -13.43917)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68646, -3.199167, -13.43915)
+[PLAY-DOOR] b1_p_store_utility angle=0.0 side=1.0 preferred=1.0 mode=0 player=(-7.68645, -3.199167, -13.43912)
+[PLAY-BLOCKER] B1Floor_Collision:<StaticBody3D#2176977999856> position=(-7.68645, -3.2, -13.43912)
+[PLAY-MOVE-FAIL] (-7.68645, -3.199167, -13.43912) -> (-7.8, -3.2, -3.4) hp=92.9250331481415 frames=42388
+[PLAY-FAIL] reach evidence 地下休息室账本
+[PLAY-FULL-DONE] checks=13 failures=1

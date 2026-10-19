@@ -1,0 +1,48 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   actual authored mission builds: outside
+  OK   all three production defenders remain live
+  OK   continuous active-AI Player arrives: outside stairs
+[LIVE-WALK] outside stairs at=(-9.95, -3.199643, -13.13696) hp=100.0 points=9/9
+  OK   real Player F ray acquires door: b1.p.outside_utility
+[LIVE-F-PRESS] b1.p.outside_utility fraction=0.0 mode=0 distance=1.41132807731628
+[LIVE-CONTACT] b1_guard_utility state=7 hp=-8.0 player_hp=100.0 frames=15
+[LIVE-F-RESULT] b1.p.outside_utility fraction=1.0 mode=0
+  OK   held F actually opens door: b1.p.outside_utility
+  OK   continuous active-AI Player arrives: b1.p.outside_utility.cross_to_b1.utility
+[LIVE-WALK] b1.p.outside_utility.cross_to_b1.utility at=(-6.155287, -3.199643, -12.53683) hp=100.0 points=11/11
+  OK   real Player F ray acquires door: b1.p.store_utility
+[LIVE-F-PRESS] b1.p.store_utility fraction=0.0 mode=0 distance=1.73308598995209
+[LIVE-F-RESULT] b1.p.store_utility fraction=1.0 mode=0
+  OK   held F actually opens door: b1.p.store_utility
+  OK   continuous active-AI Player arrives: b1.p.store_utility.cross_to_b1.store
+[LIVE-WALK] b1.p.store_utility.cross_to_b1.store at=(-6.261491, -3.199643, -10.17977) hp=100.0 points=9/9
+[LIVE-CONTACT] b1_guard_wine state=7 hp=-8.0 player_hp=100.0 frames=15
+[LIVE-CONTACT] b1_guard_target state=7 hp=-8.0 player_hp=100.0 frames=25
+  OK   continuous active-AI Player arrives: b1.p.store_hall.cross_to_b1.hall
+[LIVE-WALK] b1.p.store_hall.cross_to_b1.hall at=(-2.17514, -3.200623, -9.999377) hp=100.0 points=9/9
+  OK   continuous active-AI Player arrives: b1.p.hall_wine.cross_to_b1.wine
+[LIVE-WALK] b1.p.hall_wine.cross_to_b1.wine at=(-1.415154, -3.200623, -5.676341) hp=100.0 points=7/7
+  OK   continuous active-AI Player arrives: b1.p.hall_wine.cross_to_b1.hall
+[LIVE-WALK] b1.p.hall_wine.cross_to_b1.hall at=(-1.842957, -3.200623, -9.931561) hp=100.0 points=7/7
+  OK   continuous active-AI Player arrives: b1.p.hall_target.cross_to_b1.target
+[LIVE-WALK] b1.p.hall_target.cross_to_b1.target at=(-2.013812, -3.200623, -12.40714) hp=100.0 points=8/8
+  OK   continuous active-AI Player arrives: ledger approach
+[LIVE-WALK] ledger approach at=(-2.529867, -3.200623, -12.07595) hp=100.0 points=2/2
+  OK   real Player acquires evidence prompt
+  OK   actual F collects ledger
+  OK   all three live suspects handled, not just raised hands
+  OK   continuous active-AI Player arrives: b1.p.hall_target.cross_to_b1.hall
+[LIVE-WALK] b1.p.hall_target.cross_to_b1.hall at=(-2.035199, -3.200623, -10.16277) hp=100.0 points=7/7
+  OK   continuous active-AI Player arrives: b1.p.store_hall.cross_to_b1.store
+[LIVE-WALK] b1.p.store_hall.cross_to_b1.store at=(-5.953214, -3.200623, -10.10416) hp=100.0 points=10/10
+  OK   continuous active-AI Player arrives: b1.p.store_utility.cross_to_b1.utility
+[LIVE-WALK] b1.p.store_utility.cross_to_b1.utility at=(-6.078272, -3.200623, -12.32039) hp=100.0 points=8/8
+  OK   continuous active-AI Player arrives: b1.p.outside_utility.cross_to_b1.lightwell
+[LIVE-WALK] b1.p.outside_utility.cross_to_b1.lightwell at=(-9.808913, -3.199254, -13.26408) hp=100.0 points=11/11
+  OK   continuous active-AI Player arrives: return to actual upper landing
+[LIVE-WALK] return to actual upper landing at=(-9.934841, 0.000052, -6.514874) hp=100.0 points=8/9
+  OK   actual task exits through local win path
+  OK   full live mission must complete, early abort is failure
+  OK   live physical horizontal step stays within existing .18m bound
+[B1-LIVE-MISSION] entry=outside checks=25 failed=0 frames=1491 max_step=0.0608 shots=13 hp=100.0 handled=3 evidence=1 won=true

@@ -61,6 +61,7 @@ func _ready() -> void:
             weapon_meshes.append(mesh)
         elif String(mesh.name).begins_with("Cuffs"):
             cuff_meshes.append(mesh)
+    CharacterMaterials.apply_study_meshes(meshes)
     for clip in manifest["clips"]:
         if not animation_player.has_animation(clip):
             _fail("Required clip is missing: " + clip)

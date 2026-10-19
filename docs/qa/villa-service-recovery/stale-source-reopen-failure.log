@@ -1,0 +1,11 @@
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Read blend: "/data/cqb-villa-breach/art_sources/villa_service.generated.blend"
+Traceback (most recent call last):
+  File "/data/cqb-villa-breach/tools/art/check_villa_service_source.py", line 9, in <module>
+    assert bpy.data.objects.get('entry.front_leaf') is None, 'old decorative leaf blocks proposed front entry'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: old decorative leaf blocks proposed front entry
+
+Error: script failed, file: '/data/cqb-villa-breach/tools/art/check_villa_service_source.py', exiting.
+
+Blender quit

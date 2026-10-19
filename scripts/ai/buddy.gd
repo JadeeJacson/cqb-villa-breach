@@ -252,8 +252,8 @@ func _ready() -> void:
 
 
 func _build_body() -> void:
-    var cloth := Effects.mat(Color(0.1, 0.16, 0.12), Color.BLACK, 0.85)   # 军绿
-    var vest := Effects.mat(Color(0.05, 0.08, 0.07), Color.BLACK, 0.9)
+    var cloth := CharacterMaterials.fabric(Color(0.1, 0.16, 0.12))   # 军绿
+    var vest := CharacterMaterials.fabric(Color(0.05, 0.08, 0.07), true)
     var skin := Effects.mat(Color(0.5, 0.38, 0.3), Color.BLACK, 0.8)
     var gun_mat := Effects.mat(Color(0.12, 0.12, 0.15), Color.BLACK, 0.5, 0.5)
     var eye_mat := Effects.mat(Color(0.1, 0.5, 0.15), Color(0.5, 3.0, 0.8), 0.3)   # 绿眼=友军
@@ -266,8 +266,8 @@ func _build_body() -> void:
     _rig = _visual
     _rig.build({
         "cloth": cloth, "skin": skin, "vest": vest,
-        "helmet": Effects.mat(Color(0.14, 0.2, 0.16), Color.BLACK, 0.85),
-        "boots": Effects.mat(Color(0.09, 0.09, 0.1), Color.BLACK, 0.85),
+        "helmet": CharacterMaterials.rigid(Color(0.14, 0.2, 0.16)),
+        "boots": CharacterMaterials.rigid(Color(0.09, 0.09, 0.1), true),
     })
 
     var head := _rig.joint("Head")

@@ -1,0 +1,131 @@
+extends "res://scripts/dev/villa_basement_cqb_slice.gd"
+## Disposable external QA controller; no actor teleport, health/AI/weapon override.
+var frame := 0
+var last_command := -1
+var restored := false
+var held_ticks := 0
+var held_actions: Array = []
+var path := PackedVector3Array()
+var next_point := 0
+func _physics_process(_delta: float) -> void:
+    if not busy and is_instance_valid(session) and session.ready_for_play and not path.is_empty():
+        var p: Player = session.actor
+        while next_point<path.size():
+            var d := path[next_point]-p.global_position
+            if Vector2(d.x,d.z).length()<.16 and absf(d.y)<.26:
+                next_point+=1
+            else: break
+        if next_point>=path.size():
+            Input.action_release("move_forward")
+            path=PackedVector3Array()
+            print("[LIVE-VISUAL-WALK] arrived ",p.global_position)
+        else:
+            var d := path[next_point]-p.global_position
+            p._yaw=atan2(-d.x,-d.z)
+            p._pitch=0
+            Input.action_press("move_forward")
+    if held_ticks>0:
+        held_ticks-=1
+        if held_ticks==0:
+            for action in held_actions:
+                Input.action_release(action)
+                var ev := InputEventAction.new()
+                ev.action=action
+                Input.parse_input_event(ev)
+            held_actions.clear()
+func _ready() -> void:
+    RenderingServer.set_render_loop_enabled(false)
+    print("[LIVE] building with render submissions suspended; no lighting changes")
+    super._ready()
+func _process(delta: float) -> void:
+    super._process(delta)
+    if not busy and is_instance_valid(session) and session.ready_for_play and not restored:
+        restored=true
+        get_window().size=Vector2i(640,360)
+        load("res://scripts/world/villa_service_builder.gd").apply_quality(session.sample.environment,session.sample.lights,true)
+        get_viewport().positional_shadow_atlas_size=512
+        print("[LIVE] QA software Low / 640x360 / shadow atlas512 / same decoded pixels; no target hardware claim")
+        _decode_textures(session)
+        print("[LIVE] actual scene ready; restoring render loop")
+        RenderingServer.set_render_loop_enabled(true)
+    frame+=1
+    if frame%6!=0 or busy or not is_instance_valid(session) or not session.ready_for_play:
+        return
+    var p: Player = session.actor
+    if FileAccess.file_exists("/data/live/command.json"):
+        var cmd: Variant = JSON.parse_string(FileAccess.get_file_as_string("/data/live/command.json"))
+        if cmd is Dictionary and int(cmd.id)!=last_command:
+            last_command=int(cmd.id)
+            if cmd.has("walk"):
+                var goal := Vector3(cmd.walk[0],cmd.walk[1],cmd.walk[2])
+                path=NavigationServer3D.map_get_path(get_world_3d().navigation_map,p.global_position,goal,true)
+                next_point=0
+                for i in path.size():
+                    var q := PhysicsRayQueryParameters3D.create(path[i]+Vector3.UP*.2,path[i]-Vector3.UP*.4,1)
+                    var hit := get_world_3d().direct_space_state.intersect_ray(q)
+                    if hit.is_empty() or hit.normal.y<.7:
+                        push_error("visual path lacks physical support")
+                        path=PackedVector3Array()
+                        break
+                    path[i].y=hit.position.y
+            if cmd.has("look"):
+                var target := Vector3(cmd.look[0],cmd.look[1],cmd.look[2])
+                var direction := target-p.cam.global_position
+                p._yaw=atan2(-direction.x,-direction.z)
+                p._pitch=atan2(direction.y,Vector2(direction.x,direction.z).length())
+            held_actions=cmd.get("press",[])
+            held_ticks=int(cmd.get("ticks",0))
+            for action in cmd.get("press",[]):
+                Input.action_press(action)
+                var ev := InputEventAction.new()
+                ev.action=action
+                ev.pressed=true
+                Input.parse_input_event(ev)
+            for action in cmd.get("release",[]):
+                Input.action_release(action)
+                var ev := InputEventAction.new()
+                ev.action=action
+                Input.parse_input_event(ev)
+            if cmd.has("key"):
+                var ev := InputEventKey.new()
+                ev.keycode=int(cmd.key)
+                ev.physical_keycode=int(cmd.key)
+                ev.pressed=true
+                Input.parse_input_event(ev)
+                ev=InputEventKey.new()
+                ev.keycode=int(cmd.key)
+                ev.physical_keycode=int(cmd.key)
+                Input.parse_input_event(ev)
+            if cmd.has("shot"):
+                await RenderingServer.frame_post_draw
+                get_viewport().get_texture().get_image().save_png("/data/qa-b1/"+str(cmd.shot)+".png")
+    var guards: Array = []
+    for enemy in session.enemies:
+        guards.append({"name":enemy.name,"pos":enemy.global_position,"hp":enemy.hp,"dead":enemy.is_dead,"surrendered":enemy.surrendered,"state":enemy.state,"physics":enemy.is_physics_processing()})
+    var state := {"frame":frame,"path_remaining":path.size()-next_point,"command":last_command,"pos":p.global_position,"hp":p.hp,"dead":p.is_dead,"yaw":p._yaw,"pitch":p._pitch,"interact":p.current_interact_text,"finished":session.finished,"won":session.won,"handled":session.manager._handled.size(),"evidence":session.manager.evidence_taken,"guards":guards,"ammo":p.weapon_mgr.current().ammo_in_mag}
+    var out := FileAccess.open("/data/live/state.json",FileAccess.WRITE)
+    out.store_string(JSON.stringify(state))
+
+var decoded := {}
+func _decode_textures(node: Node) -> void:
+    if node is MeshInstance3D and node.mesh!=null:
+        var mats: Array = [node.material_override]
+        for index in node.mesh.get_surface_count():
+            mats.append(node.get_active_material(index))
+        for mat in mats:
+            if not mat is StandardMaterial3D: continue
+            for key in ["albedo_texture","normal_texture","roughness_texture","metallic_texture","ambient_occlusion_texture","emission_texture"]:
+                var tex: Texture2D = mat.get(key)
+                if tex==null: continue
+                if decoded.has(tex):
+                    mat.set(key,decoded[tex])
+                    continue
+                var img := tex.get_image()
+                if img!=null and img.is_compressed():
+                    var error := img.decompress()
+                    if error==OK:
+                        var raw := ImageTexture.create_from_image(img)
+                        decoded[tex]=raw
+                        mat.set(key,raw)
+                        print("[LIVE-SOFTWARE-DECODE] ",key," ",img.get_size())
+    for child in node.get_children(): _decode_textures(child)

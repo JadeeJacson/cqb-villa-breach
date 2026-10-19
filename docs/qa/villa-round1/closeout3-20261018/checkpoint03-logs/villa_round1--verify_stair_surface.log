@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   full villa constructs
+  OK   original visible tread size and position retained: B1InternalFlight_Step0
+  OK   original visible tread size and position retained: B1InternalFlight_Step1
+  OK   original visible tread size and position retained: B1InternalFlight_Step2
+  OK   original visible tread size and position retained: B1InternalFlight_Step3
+  OK   original visible tread size and position retained: B1InternalFlight_Step4
+  OK   original visible tread size and position retained: B1InternalFlight_Step5
+  OK   original visible tread size and position retained: B1InternalFlight_Step6
+  OK   original visible tread size and position retained: B1InternalFlight_Step7
+  OK   original visible tread size and position retained: B1InternalFlight_Step8
+  OK   original visible tread size and position retained: B1InternalFlight_Step9
+  OK   original visible tread size and position retained: B1InternalFlight_Step10
+  OK   original visible tread size and position retained: B1InternalFlight_Step11
+  OK   original visible tread size and position retained: B1InternalFlight_Step12
+  OK   original visible tread size and position retained: B1InternalFlight_Step13
+  OK   original visible tread size and position retained: B1InternalFlight_Step14
+  OK   original visible tread size and position retained: B1InternalFlight_Step15
+  OK   original visible tread size and position retained: B1InternalFlight_Step16
+  OK   original visible tread size and position retained: B1InternalFlight_Step17
+  OK   original visible tread size and position retained: B1InternalFlight_Step18
+  OK   all19 step segments share one continuous material: B1InternalFlight
+  OK   world-triplanar mapping eliminates per-box side stretching: B1InternalFlight
+  OK   metric stone scale consistent across varying riser sides: B1InternalFlight
+  OK   retains full source stone PBR textures: B1InternalFlight
+  OK   original eight-point continuous collision ramp retained: B1InternalFlight
+  OK   original visible tread size and position retained: B1ExternalFlight_Step0
+  OK   original visible tread size and position retained: B1ExternalFlight_Step1
+  OK   original visible tread size and position retained: B1ExternalFlight_Step2
+  OK   original visible tread size and position retained: B1ExternalFlight_Step3
+  OK   original visible tread size and position retained: B1ExternalFlight_Step4
+  OK   original visible tread size and position retained: B1ExternalFlight_Step5
+  OK   original visible tread size and position retained: B1ExternalFlight_Step6
+  OK   original visible tread size and position retained: B1ExternalFlight_Step7
+  OK   original visible tread size and position retained: B1ExternalFlight_Step8
+  OK   original visible tread size and position retained: B1ExternalFlight_Step9
+  OK   original visible tread size and position retained: B1ExternalFlight_Step10
+  OK   original visible tread size and position retained: B1ExternalFlight_Step11
+  OK   original visible tread size and position retained: B1ExternalFlight_Step12
+  OK   original visible tread size and position retained: B1ExternalFlight_Step13
+  OK   original visible tread size and position retained: B1ExternalFlight_Step14
+  OK   original visible tread size and position retained: B1ExternalFlight_Step15
+  OK   original visible tread size and position retained: B1ExternalFlight_Step16
+  OK   original visible tread size and position retained: B1ExternalFlight_Step17
+  OK   original visible tread size and position retained: B1ExternalFlight_Step18
+  OK   all19 step segments share one continuous material: B1ExternalFlight
+  OK   world-triplanar mapping eliminates per-box side stretching: B1ExternalFlight
+  OK   metric stone scale consistent across varying riser sides: B1ExternalFlight
+  OK   retains full source stone PBR textures: B1ExternalFlight
+  OK   original eight-point continuous collision ramp retained: B1ExternalFlight
+[STAIR-SURFACE] checks=49 failed=0

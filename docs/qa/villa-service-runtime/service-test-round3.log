@@ -1,0 +1,383 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   merged runtime spatial schema parses
+  OK   undersized visual/physical leaf rejected
+  OK   duplicate portal leaf rejected
+  OK   drifted authoring spec rejected before construction
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_array_index_len' in base 'BoxMesh'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [3] create (res://scripts/world/villa_service_builder.gd:238)
+              [4] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] create (res://scripts/world/villa_service_builder.gd:238)
+              [3] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] create (res://scripts/world/villa_service_builder.gd:238)
+              [2] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_array_index_len' in base 'BoxMesh'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [3] create (res://scripts/world/villa_service_builder.gd:238)
+              [4] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] create (res://scripts/world/villa_service_builder.gd:238)
+              [3] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] create (res://scripts/world/villa_service_builder.gd:238)
+              [2] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_array_index_len' in base 'BoxMesh'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [3] create (res://scripts/world/villa_service_builder.gd:238)
+              [4] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] create (res://scripts/world/villa_service_builder.gd:238)
+              [3] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] create (res://scripts/world/villa_service_builder.gd:238)
+              [2] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_array_index_len' in base 'BoxMesh'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [3] create (res://scripts/world/villa_service_builder.gd:238)
+              [4] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] create (res://scripts/world/villa_service_builder.gd:238)
+              [3] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] create (res://scripts/world/villa_service_builder.gd:238)
+              [2] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_array_index_len' in base 'BoxMesh'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [3] create (res://scripts/world/villa_service_builder.gd:238)
+              [4] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] create (res://scripts/world/villa_service_builder.gd:238)
+              [3] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] create (res://scripts/world/villa_service_builder.gd:238)
+              [2] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_array_index_len' in base 'BoxMesh'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [3] create (res://scripts/world/villa_service_builder.gd:238)
+              [4] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] create (res://scripts/world/villa_service_builder.gd:238)
+              [3] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] create (res://scripts/world/villa_service_builder.gd:238)
+              [2] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_array_index_len' in base 'BoxMesh'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [3] create (res://scripts/world/villa_service_builder.gd:238)
+              [4] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] create (res://scripts/world/villa_service_builder.gd:238)
+              [3] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] create (res://scripts/world/villa_service_builder.gd:238)
+              [2] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_array_index_len' in base 'BoxMesh'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:159)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [3] create (res://scripts/world/villa_service_builder.gd:238)
+              [4] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] geometry_statistics (res://scripts/world/villa_living_builder.gd:163)
+              [2] create (res://scripts/world/villa_service_builder.gd:238)
+              [3] _run (res://tests/verify_villa_service.gd:57)
+SCRIPT ERROR: Invalid access to property or key 'mesh_instances' on a base object of type 'Dictionary'.
+          at: geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+          GDScript backtrace (most recent call first):
+              [0] geometry_statistics (res://scripts/world/villa_living_builder.gd:165)
+              [1] create (res://scripts/world/villa_service_builder.gd:238)
+              [2] _run (res://tests/verify_villa_service.gd:57)
+  OK   all real service glTF imports and shared PBR construct
+  OK   69 actual imported service meshes
+  OK   actual service triangles match exported manifest
+  OK   every service shell/floor imported bounds matches authored metre/Y-up geometry
+  OK   published door plus seven real service doors
+  OK   uncut old visible walls removed
+  OK   uncut old static walls removed from bake source
+  OK   old decorative front leaf removed
+  OK   service counter uses shared actual stone PBR, not glTF flat placeholder
+[SERVICE-STATS] {"combined":{"mesh_instances":307,"surfaces":307,"triangles":224748},"service":{"added_colliders":43,"added_occluders":28,"matched_architecture":35,"mesh_instances":69,"surfaces":69,"triangles":28656}}
+  OK   closed leaf physically blocks its actual portal: service.front
+  OK   door gameplay identity and ballistics preserved: service.front
+  OK   production animated leaf really opens: service.front
+  OK   closed leaf physically blocks its actual portal: service.dining_kitchen
+  OK   door gameplay identity and ballistics preserved: service.dining_kitchen
+  OK   production animated leaf really opens: service.dining_kitchen
+  OK   closed leaf physically blocks its actual portal: service.kitchen_hall
+  OK   door gameplay identity and ballistics preserved: service.kitchen_hall
+  OK   production animated leaf really opens: service.kitchen_hall
+  OK   closed leaf physically blocks its actual portal: service.kitchen_garage
+  OK   door gameplay identity and ballistics preserved: service.kitchen_garage
+  OK   production animated leaf really opens: service.kitchen_garage
+  OK   closed leaf physically blocks its actual portal: service.side
+  OK   door gameplay identity and ballistics preserved: service.side
+  OK   production animated leaf really opens: service.side
+  OK   closed leaf physically blocks its actual portal: service.hall_utility
+  OK   door gameplay identity and ballistics preserved: service.hall_utility
+  OK   production animated leaf really opens: service.hall_utility
+  OK   closed leaf physically blocks its actual portal: service.rear
+  OK   door gameplay identity and ballistics preserved: service.rear
+  OK   production animated leaf really opens: service.rear
+  OK   combined static source baked and navigation server query-ready
+[SERVICE-NAV] { "ready": true, "reason": "queryable", "polygons": 226, "elapsed_ms": 22, "diagnostics": { "baking": false, "polygons": 226, "region_iteration": 2, "map_iteration": 2, "region_async_iterations": false, "map_async_iterations": true, "map_active": true, "server_bounds": "[P: (-7.735, 0.135, -15.625), S: (18.375, 6.75, 25.5)]", "expected_owner": "RID(4002909519872)", "sample_owner": "RID(4002909519872)", "sample_distance": 0.0, "queryable": true } }
+  OK   true capsule + supported floor at service.front
+  OK   true capsule + supported floor at service.rear
+  OK   true capsule + supported floor at service.side
+  OK   true capsule + supported floor at service.kitchen
+  OK   true capsule + supported floor at service.utility
+  OK   true capsule + supported floor at service.bench
+  OK   real path endpoint, not nearest disconnected stub: service.front_to_kitchen.forward
+[SERVICE-PLAYER] service.front_to_kitchen.forward { "passed": true, "frames": 242, "max_horizontal_step": 0.06000009179115, "position": (1.4828, 0.000824, -3.860322), "endpoint_gap": 0.14073596894741, "points_completed": 26, "points": 26 }
+  OK   actual input-driven Player arrives: service.front_to_kitchen.forward
+  OK   no hidden horizontal teleport: service.front_to_kitchen.forward
+  OK   Player endpoint truly supported and clear: service.front_to_kitchen.forward
+  OK   Player reached declared target room: service.front_to_kitchen.forward
+[SERVICE-BUDDY] service.front_to_kitchen.forward.left { "passed": true, "frames": 232, "position": (1.302503, 0.000831, -3.002079), "endpoint_gap": 1.01727640628815, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05667946115136, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.front_to_kitchen.forward.left
+  OK   no teleport or unstuck recovery hides failure: service.front_to_kitchen.forward.left
+  OK   Buddy arrived in correct room: service.front_to_kitchen.forward.left
+  OK   Buddy endpoint supported and clear: service.front_to_kitchen.forward.left
+[SERVICE-BUDDY] service.front_to_kitchen.forward.right { "passed": true, "frames": 232, "position": (1.302089, 0.000825, -3.000775), "endpoint_gap": 1.01863670349121, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05668015033007, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.front_to_kitchen.forward.right
+  OK   no teleport or unstuck recovery hides failure: service.front_to_kitchen.forward.right
+  OK   Buddy arrived in correct room: service.front_to_kitchen.forward.right
+  OK   Buddy endpoint supported and clear: service.front_to_kitchen.forward.right
+  OK   real path endpoint, not nearest disconnected stub: service.front_to_kitchen.reverse
+[SERVICE-PLAYER] service.front_to_kitchen.reverse { "passed": true, "frames": 240, "max_horizontal_step": 0.06000022217631, "position": (-2.00247, -0.000078, 9.294944), "endpoint_gap": 0.10508486628532, "points_completed": 26, "points": 26 }
+  OK   actual input-driven Player arrives: service.front_to_kitchen.reverse
+  OK   no hidden horizontal teleport: service.front_to_kitchen.reverse
+  OK   Player endpoint truly supported and clear: service.front_to_kitchen.reverse
+  OK   Player reached declared target room: service.front_to_kitchen.reverse
+[SERVICE-BUDDY] service.front_to_kitchen.reverse.left { "passed": true, "frames": 234, "position": (-2.025387, 0.000826, 8.384523), "endpoint_gap": 1.015793800354, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05667701736093, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.front_to_kitchen.reverse.left
+  OK   no teleport or unstuck recovery hides failure: service.front_to_kitchen.reverse.left
+  OK   Buddy arrived in correct room: service.front_to_kitchen.reverse.left
+  OK   Buddy endpoint supported and clear: service.front_to_kitchen.reverse.left
+[SERVICE-BUDDY] service.front_to_kitchen.reverse.right { "passed": true, "frames": 232, "position": (-2.02542, 0.000826, 8.383219), "endpoint_gap": 1.01709890365601, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05667786672711, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.front_to_kitchen.reverse.right
+  OK   no teleport or unstuck recovery hides failure: service.front_to_kitchen.reverse.right
+  OK   Buddy arrived in correct room: service.front_to_kitchen.reverse.right
+  OK   Buddy endpoint supported and clear: service.front_to_kitchen.reverse.right
+  OK   real path endpoint, not nearest disconnected stub: service.rear_to_kitchen.forward
+[SERVICE-PLAYER] service.rear_to_kitchen.forward { "passed": true, "frames": 186, "max_horizontal_step": 0.0600004196167, "position": (1.5, 0.000817, -4.139983), "endpoint_gap": 0.13998508453369, "points_completed": 18, "points": 18 }
+  OK   actual input-driven Player arrives: service.rear_to_kitchen.forward
+  OK   no hidden horizontal teleport: service.rear_to_kitchen.forward
+  OK   Player endpoint truly supported and clear: service.rear_to_kitchen.forward
+  OK   Player reached declared target room: service.rear_to_kitchen.forward
+[SERVICE-BUDDY] service.rear_to_kitchen.forward.left { "passed": true, "frames": 177, "position": (1.500001, 0.000828, -4.970036), "endpoint_gap": 0.97003638744354, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05667209625244, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.rear_to_kitchen.forward.left
+  OK   no teleport or unstuck recovery hides failure: service.rear_to_kitchen.forward.left
+  OK   Buddy arrived in correct room: service.rear_to_kitchen.forward.left
+  OK   Buddy endpoint supported and clear: service.rear_to_kitchen.forward.left
+[SERVICE-BUDDY] service.rear_to_kitchen.forward.right { "passed": true, "frames": 177, "position": (1.500001, 0.000826, -4.970011), "endpoint_gap": 0.97001111507416, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05667352676392, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.rear_to_kitchen.forward.right
+  OK   no teleport or unstuck recovery hides failure: service.rear_to_kitchen.forward.right
+  OK   Buddy arrived in correct room: service.rear_to_kitchen.forward.right
+  OK   Buddy endpoint supported and clear: service.rear_to_kitchen.forward.right
+  OK   real path endpoint, not nearest disconnected stub: service.rear_to_kitchen.reverse
+[SERVICE-PLAYER] service.rear_to_kitchen.reverse { "passed": true, "frames": 186, "max_horizontal_step": 0.0600004196167, "position": (1.500003, 0.000817, -14.86005), "endpoint_gap": 0.13995504379272, "points_completed": 18, "points": 18 }
+  OK   actual input-driven Player arrives: service.rear_to_kitchen.reverse
+  OK   no hidden horizontal teleport: service.rear_to_kitchen.reverse
+  OK   Player endpoint truly supported and clear: service.rear_to_kitchen.reverse
+  OK   Player reached declared target room: service.rear_to_kitchen.reverse
+[SERVICE-BUDDY] service.rear_to_kitchen.reverse.left { "passed": true, "frames": 179, "position": (1.500003, 0.000895, -14.03002), "endpoint_gap": 0.96998447179794, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05668354034424, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.rear_to_kitchen.reverse.left
+  OK   no teleport or unstuck recovery hides failure: service.rear_to_kitchen.reverse.left
+  OK   Buddy arrived in correct room: service.rear_to_kitchen.reverse.left
+  OK   Buddy endpoint supported and clear: service.rear_to_kitchen.reverse.left
+[SERVICE-BUDDY] service.rear_to_kitchen.reverse.right { "passed": true, "frames": 177, "position": (1.500003, 0.000892, -14.03), "endpoint_gap": 0.97000068426132, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.0566840171814, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.rear_to_kitchen.reverse.right
+  OK   no teleport or unstuck recovery hides failure: service.rear_to_kitchen.reverse.right
+  OK   Buddy arrived in correct room: service.rear_to_kitchen.reverse.right
+  OK   Buddy endpoint supported and clear: service.rear_to_kitchen.reverse.right
+[FAIL] real path endpoint, not nearest disconnected stub: service.side_to_kitchen.forward
+[SERVICE-PLAYER] service.side_to_kitchen.forward { "passed": false, "frames": 98, "max_horizontal_step": 0.05999997258186, "position": (4.611028, 0.000312, -5.707489), "endpoint_gap": 3.54880452156067, "points_completed": 13, "points": 13 }
+[FAIL] actual input-driven Player arrives: service.side_to_kitchen.forward
+  OK   no hidden horizontal teleport: service.side_to_kitchen.forward
+  OK   Player endpoint truly supported and clear: service.side_to_kitchen.forward
+  OK   Player reached declared target room: service.side_to_kitchen.forward
+[VILLA-AI-TRACE] { "target": (1.5, 0.0, -4.0), "path": [(10.0, 0.135, -6.0), (9.515, 0.135, -5.914109), (9.384659, 0.135, -5.891026), (9.265, 0.135, -5.869835), (8.80302, 0.135, -5.788021), (8.406134, 0.135, -5.717733), (8.2341, 0.135, -5.687267), (7.176669, 0.135, -5.5), (6.515, 0.135, -5.382822), (6.47349, 0.135, -5.37547), (5.765, 0.135, -5.25), (4.969545, 0.135, -5.568182), (4.515, 0.135, -5.75)], "trace": [{ "frame": 0, "position": (10.0, 0.03, -6.0), "path_index": 14, "finished": false, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 120, "position": (4.319052, 0.000828, -5.740817), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 240, "position": (4.319052, 0.000828, -5.740817), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 360, "position": (4.319052, 0.000828, -5.740817), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 480, "position": (4.319052, 0.000828, -5.740817), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 600, "position": (4.319052, 0.000828, -5.740817), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 720, "position": (4.319052, 0.000828, -5.740817), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 840, "position": (4.319052, 0.000828, -5.740817), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }] }
+[SERVICE-BUDDY] service.side_to_kitchen.forward.left { "passed": false, "frames": 900, "position": (4.319052, 0.000828, -5.740817), "endpoint_gap": 3.31323099136353, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05667152255774, "motor_recoveries": 0 }
+[FAIL] production Buddy motor arrives: service.side_to_kitchen.forward.left
+  OK   no teleport or unstuck recovery hides failure: service.side_to_kitchen.forward.left
+  OK   Buddy arrived in correct room: service.side_to_kitchen.forward.left
+  OK   Buddy endpoint supported and clear: service.side_to_kitchen.forward.left
+[VILLA-AI-TRACE] { "target": (1.5, 0.0, -4.0), "path": [(10.0, 0.135, -6.0), (9.515, 0.135, -5.914109), (9.384659, 0.135, -5.891026), (9.265, 0.135, -5.869835), (8.80302, 0.135, -5.788021), (8.406134, 0.135, -5.717733), (8.2341, 0.135, -5.687267), (7.176669, 0.135, -5.5), (6.515, 0.135, -5.382822), (6.47349, 0.135, -5.37547), (5.765, 0.135, -5.25), (4.969545, 0.135, -5.568182), (4.515, 0.135, -5.75)], "trace": [{ "frame": 0, "position": (10.0, 0.03, -6.0), "path_index": 12, "finished": false, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 120, "position": (4.361853, 0.000828, -5.72459), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 240, "position": (4.361853, 0.000828, -5.72459), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 360, "position": (4.361853, 0.000828, -5.72459), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 480, "position": (4.361853, 0.000828, -5.72459), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 600, "position": (4.361853, 0.000828, -5.72459), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 720, "position": (4.361853, 0.000828, -5.72459), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 840, "position": (4.361853, 0.000828, -5.72459), "path_index": 12, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }] }
+[SERVICE-BUDDY] service.side_to_kitchen.forward.right { "passed": false, "frames": 900, "position": (4.361853, 0.000828, -5.72459), "endpoint_gap": 3.34131908416748, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05668083205819, "motor_recoveries": 0 }
+[FAIL] production Buddy motor arrives: service.side_to_kitchen.forward.right
+  OK   no teleport or unstuck recovery hides failure: service.side_to_kitchen.forward.right
+  OK   Buddy arrived in correct room: service.side_to_kitchen.forward.right
+  OK   Buddy endpoint supported and clear: service.side_to_kitchen.forward.right
+[FAIL] real path endpoint, not nearest disconnected stub: service.side_to_kitchen.reverse
+[SERVICE-PLAYER] service.side_to_kitchen.reverse { "passed": false, "frames": 123, "max_horizontal_step": 0.05999945476651, "position": (5.370922, 0.000312, -7.50949), "endpoint_gap": 4.86897563934326, "points_completed": 6, "points": 6 }
+[FAIL] actual input-driven Player arrives: service.side_to_kitchen.reverse
+  OK   no hidden horizontal teleport: service.side_to_kitchen.reverse
+  OK   Player endpoint truly supported and clear: service.side_to_kitchen.reverse
+[FAIL] Player reached declared target room: service.side_to_kitchen.reverse
+[VILLA-AI-TRACE] { "target": (10.0, 0.0, -6.0), "path": [(1.5, 0.135, -4.0), (1.718878, 0.135, -6.477857), (1.743394, 0.135, -6.755402), (1.765, 0.135, -7.0), (2.015, 0.135, -7.5), (5.515, 0.135, -7.5)], "trace": [{ "frame": 0, "position": (1.5, 0.03, -4.0), "path_index": 12, "finished": false, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 120, "position": (5.307611, 0.0008, -7.495687), "path_index": 5, "finished": false, "velocity": (3.399265, 0.0, -0.070694), "unstuck_runs": 0 }, { "frame": 240, "position": (5.565214, 0.000825, -7.496865), "path_index": 5, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 360, "position": (5.565214, 0.000825, -7.496865), "path_index": 5, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 480, "position": (5.565214, 0.000825, -7.496865), "path_index": 5, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 600, "position": (5.565214, 0.000825, -7.496865), "path_index": 5, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 720, "position": (5.565214, 0.000825, -7.496865), "path_index": 5, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 840, "position": (5.565214, 0.000825, -7.496865), "path_index": 5, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }] }
+[SERVICE-BUDDY] service.side_to_kitchen.reverse.left { "passed": false, "frames": 900, "position": (5.565214, 0.000825, -7.496865), "endpoint_gap": 4.68059110641479, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05666718259454, "motor_recoveries": 0 }
+[FAIL] production Buddy motor arrives: service.side_to_kitchen.reverse.left
+  OK   no teleport or unstuck recovery hides failure: service.side_to_kitchen.reverse.left
+[FAIL] Buddy arrived in correct room: service.side_to_kitchen.reverse.left
+[FAIL] Buddy endpoint supported and clear: service.side_to_kitchen.reverse.left
+[VILLA-AI-TRACE] { "target": (10.0, 0.0, -6.0), "path": [(1.5, 0.135, -4.0), (1.718878, 0.135, -6.477857), (1.743394, 0.135, -6.755402), (1.765, 0.135, -7.0), (2.015, 0.135, -7.5), (5.515, 0.135, -7.5)], "trace": [{ "frame": 0, "position": (1.5, 0.03, -4.0), "path_index": 5, "finished": false, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 120, "position": (5.3076, 0.000801, -7.495684), "path_index": 5, "finished": false, "velocity": (3.399264, 0.0, -0.070742), "unstuck_runs": 0 }, { "frame": 240, "position": (5.568026, 0.000786, -7.496863), "path_index": 5, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 360, "position": (5.568026, 0.000786, -7.496863), "path_index": 5, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 480, "position": (5.568026, 0.000786, -7.496863), "path_index": 5, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 600, "position": (5.568026, 0.000786, -7.496863), "path_index": 5, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 720, "position": (5.568026, 0.000786, -7.496863), "path_index": 5, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 840, "position": (5.568026, 0.000786, -7.496863), "path_index": 5, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }] }
+[SERVICE-BUDDY] service.side_to_kitchen.reverse.right { "passed": false, "frames": 900, "position": (5.568026, 0.000786, -7.496863), "endpoint_gap": 4.67792654037476, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05667261406779, "motor_recoveries": 0 }
+[FAIL] production Buddy motor arrives: service.side_to_kitchen.reverse.right
+  OK   no teleport or unstuck recovery hides failure: service.side_to_kitchen.reverse.right
+[FAIL] Buddy arrived in correct room: service.side_to_kitchen.reverse.right
+[FAIL] Buddy endpoint supported and clear: service.side_to_kitchen.reverse.right
+[FAIL] real path endpoint, not nearest disconnected stub: service.kitchen_to_utility.forward
+[SERVICE-PLAYER] service.kitchen_to_utility.forward { "passed": false, "frames": 126, "max_horizontal_step": 0.0599993430078, "position": (5.389431, 0.000312, -8.749221), "endpoint_gap": 2.01121020317078, "points_completed": 7, "points": 7 }
+[FAIL] actual input-driven Player arrives: service.kitchen_to_utility.forward
+  OK   no hidden horizontal teleport: service.kitchen_to_utility.forward
+  OK   Player endpoint truly supported and clear: service.kitchen_to_utility.forward
+[FAIL] Player reached declared target room: service.kitchen_to_utility.forward
+[VILLA-AI-TRACE] { "target": (7.4, 0.0, -8.8), "path": [(1.5, 0.135, -4.0), (1.718878, 0.135, -6.477857), (1.743394, 0.135, -6.755402), (1.765, 0.135, -7.0), (2.015, 0.135, -7.5), (5.193067, 0.135, -8.680425), (5.515, 0.135, -8.8)], "trace": [{ "frame": 0, "position": (1.5, 0.03, -4.0), "path_index": 5, "finished": false, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 120, "position": (5.080469, 0.00082, -8.635721), "path_index": 6, "finished": false, "velocity": (3.160056, 0.0, -1.254611), "unstuck_runs": 0 }, { "frame": 240, "position": (5.562877, 0.000832, -8.777751), "path_index": 6, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 360, "position": (5.562877, 0.000832, -8.777751), "path_index": 6, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 480, "position": (5.562877, 0.000832, -8.777751), "path_index": 6, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 600, "position": (5.562877, 0.000832, -8.777751), "path_index": 6, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 720, "position": (5.562877, 0.000832, -8.777751), "path_index": 6, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 840, "position": (5.562877, 0.000832, -8.777751), "path_index": 6, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }] }
+[SERVICE-BUDDY] service.kitchen_to_utility.forward.left { "passed": false, "frames": 900, "position": (5.562877, 0.000832, -8.777751), "endpoint_gap": 1.83725774288177, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05666730180383, "motor_recoveries": 0 }
+[FAIL] production Buddy motor arrives: service.kitchen_to_utility.forward.left
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_utility.forward.left
+[FAIL] Buddy arrived in correct room: service.kitchen_to_utility.forward.left
+[FAIL] Buddy endpoint supported and clear: service.kitchen_to_utility.forward.left
+[VILLA-AI-TRACE] { "target": (7.4, 0.0, -8.8), "path": [(1.5, 0.135, -4.0), (1.718878, 0.135, -6.477857), (1.743394, 0.135, -6.755402), (1.765, 0.135, -7.0), (2.015, 0.135, -7.5), (5.193067, 0.135, -8.680425), (5.515, 0.135, -8.8)], "trace": [{ "frame": 0, "position": (1.5, 0.03, -4.0), "path_index": 6, "finished": false, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 120, "position": (5.080464, 0.000808, -8.635717), "path_index": 6, "finished": false, "velocity": (3.160045, 0.0, -1.254637), "unstuck_runs": 0 }, { "frame": 240, "position": (5.562591, 0.000835, -8.77775), "path_index": 6, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 360, "position": (5.562591, 0.000835, -8.77775), "path_index": 6, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 480, "position": (5.562591, 0.000835, -8.77775), "path_index": 6, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 600, "position": (5.562591, 0.000835, -8.77775), "path_index": 6, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 720, "position": (5.562591, 0.000835, -8.77775), "path_index": 6, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 840, "position": (5.562591, 0.000835, -8.77775), "path_index": 6, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }] }
+[SERVICE-BUDDY] service.kitchen_to_utility.forward.right { "passed": false, "frames": 900, "position": (5.562591, 0.000835, -8.77775), "endpoint_gap": 1.83754432201385, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05666707083583, "motor_recoveries": 0 }
+[FAIL] production Buddy motor arrives: service.kitchen_to_utility.forward.right
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_utility.forward.right
+[FAIL] Buddy arrived in correct room: service.kitchen_to_utility.forward.right
+[FAIL] Buddy endpoint supported and clear: service.kitchen_to_utility.forward.right
+[FAIL] real path endpoint, not nearest disconnected stub: service.kitchen_to_utility.reverse
+[SERVICE-PLAYER] service.kitchen_to_utility.reverse { "passed": false, "frames": 98, "max_horizontal_step": 0.05996546521783, "position": (4.661572, 0.000312, -5.689005), "endpoint_gap": 3.58444952964783, "points_completed": 11, "points": 11 }
+[FAIL] actual input-driven Player arrives: service.kitchen_to_utility.reverse
+  OK   no hidden horizontal teleport: service.kitchen_to_utility.reverse
+  OK   Player endpoint truly supported and clear: service.kitchen_to_utility.reverse
+  OK   Player reached declared target room: service.kitchen_to_utility.reverse
+[VILLA-AI-TRACE] { "target": (1.5, 0.0, -4.0), "path": [(7.4, 0.135, -8.8), (7.391987, 0.135, -8.708002), (7.380726, 0.135, -8.578702), (7.305059, 0.135, -7.709941), (7.273561, 0.135, -7.348288), (7.265, 0.135, -7.25), (7.015, 0.135, -6.5), (6.515, 0.135, -5.5), (5.765, 0.135, -5.25), (4.969545, 0.135, -5.568182), (4.515, 0.135, -5.75)], "trace": [{ "frame": 0, "position": (7.4, 0.03, -8.8), "path_index": 6, "finished": false, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 120, "position": (4.360534, 0.000827, -5.724669), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 240, "position": (4.360534, 0.000827, -5.724669), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 360, "position": (4.360534, 0.000827, -5.724669), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 480, "position": (4.360534, 0.000827, -5.724669), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 600, "position": (4.360534, 0.000827, -5.724669), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 720, "position": (4.360534, 0.000827, -5.724669), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 840, "position": (4.360534, 0.000827, -5.724669), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }] }
+[SERVICE-BUDDY] service.kitchen_to_utility.reverse.left { "passed": false, "frames": 900, "position": (4.360534, 0.000827, -5.724669), "endpoint_gap": 3.3402304649353, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05666744336486, "motor_recoveries": 0 }
+[FAIL] production Buddy motor arrives: service.kitchen_to_utility.reverse.left
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_utility.reverse.left
+  OK   Buddy arrived in correct room: service.kitchen_to_utility.reverse.left
+  OK   Buddy endpoint supported and clear: service.kitchen_to_utility.reverse.left
+[VILLA-AI-TRACE] { "target": (1.5, 0.0, -4.0), "path": [(7.4, 0.135, -8.8), (7.391987, 0.135, -8.708002), (7.380726, 0.135, -8.578702), (7.305059, 0.135, -7.709941), (7.273561, 0.135, -7.348288), (7.265, 0.135, -7.25), (7.015, 0.135, -6.5), (6.515, 0.135, -5.5), (5.765, 0.135, -5.25), (4.969545, 0.135, -5.568182), (4.515, 0.135, -5.75)], "trace": [{ "frame": 0, "position": (7.4, 0.03, -8.8), "path_index": 10, "finished": false, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 120, "position": (4.360739, 0.000828, -5.724589), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 240, "position": (4.360739, 0.000828, -5.724589), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 360, "position": (4.360739, 0.000828, -5.724589), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 480, "position": (4.360739, 0.000828, -5.724589), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 600, "position": (4.360739, 0.000828, -5.724589), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 720, "position": (4.360739, 0.000828, -5.724589), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }, { "frame": 840, "position": (4.360739, 0.000828, -5.724589), "path_index": 10, "finished": true, "velocity": (0.0, 0.0, 0.0), "unstuck_runs": 0 }] }
+[SERVICE-BUDDY] service.kitchen_to_utility.reverse.right { "passed": false, "frames": 900, "position": (4.360739, 0.000828, -5.724589), "endpoint_gap": 3.34036445617676, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05666740238667, "motor_recoveries": 0 }
+[FAIL] production Buddy motor arrives: service.kitchen_to_utility.reverse.right
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_utility.reverse.right
+  OK   Buddy arrived in correct room: service.kitchen_to_utility.reverse.right
+  OK   Buddy endpoint supported and clear: service.kitchen_to_utility.reverse.right
+  OK   real path endpoint, not nearest disconnected stub: service.kitchen_to_garage_bench.forward
+[SERVICE-PLAYER] service.kitchen_to_garage_bench.forward { "passed": true, "frames": 145, "max_horizontal_step": 0.06000040471554, "position": (4.349098, 0.000312, -11.70839), "endpoint_gap": 0.10479962080717, "points_completed": 8, "points": 8 }
+  OK   actual input-driven Player arrives: service.kitchen_to_garage_bench.forward
+  OK   no hidden horizontal teleport: service.kitchen_to_garage_bench.forward
+  OK   Player endpoint truly supported and clear: service.kitchen_to_garage_bench.forward
+  OK   Player reached declared target room: service.kitchen_to_garage_bench.forward
+[SERVICE-BUDDY] service.kitchen_to_garage_bench.forward.left { "passed": true, "frames": 132, "position": (3.91486, 0.000834, -10.92526), "endpoint_gap": 1.00026726722717, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05666753649712, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.kitchen_to_garage_bench.forward.left
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_garage_bench.forward.left
+  OK   Buddy arrived in correct room: service.kitchen_to_garage_bench.forward.left
+  OK   Buddy endpoint supported and clear: service.kitchen_to_garage_bench.forward.left
+[SERVICE-BUDDY] service.kitchen_to_garage_bench.forward.right { "passed": true, "frames": 132, "position": (3.912595, 0.000824, -10.92116), "endpoint_gap": 1.00494706630707, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05666781589389, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.kitchen_to_garage_bench.forward.right
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_garage_bench.forward.right
+  OK   Buddy arrived in correct room: service.kitchen_to_garage_bench.forward.right
+  OK   Buddy endpoint supported and clear: service.kitchen_to_garage_bench.forward.right
+  OK   real path endpoint, not nearest disconnected stub: service.kitchen_to_garage_bench.reverse
+[SERVICE-PLAYER] service.kitchen_to_garage_bench.reverse { "passed": true, "frames": 145, "max_horizontal_step": 0.0600001513958, "position": (1.507299, 0.000312, -4.10465), "endpoint_gap": 0.10490471869707, "points_completed": 8, "points": 8 }
+  OK   actual input-driven Player arrives: service.kitchen_to_garage_bench.reverse
+  OK   no hidden horizontal teleport: service.kitchen_to_garage_bench.reverse
+  OK   Player endpoint truly supported and clear: service.kitchen_to_garage_bench.reverse
+  OK   Player reached declared target room: service.kitchen_to_garage_bench.reverse
+[SERVICE-BUDDY] service.kitchen_to_garage_bench.reverse.left { "passed": true, "frames": 134, "position": (1.589136, 0.000825, -4.998629), "endpoint_gap": 1.00259912014008, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": -1.0, "max_horizontal_step": 0.05666774883866, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.kitchen_to_garage_bench.reverse.left
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_garage_bench.reverse.left
+  OK   Buddy arrived in correct room: service.kitchen_to_garage_bench.reverse.left
+  OK   Buddy endpoint supported and clear: service.kitchen_to_garage_bench.reverse.left
+[SERVICE-BUDDY] service.kitchen_to_garage_bench.reverse.right { "passed": true, "frames": 132, "position": (1.589695, 0.000819, -5.003404), "endpoint_gap": 1.00740540027618, "arrival_policy": "existing Buddy target_desired_distance", "yield_side": 1.0, "max_horizontal_step": 0.05666761100292, "motor_recoveries": 0 }
+  OK   production Buddy motor arrives: service.kitchen_to_garage_bench.reverse.right
+  OK   no teleport or unstuck recovery hides failure: service.kitchen_to_garage_bench.reverse.right
+  OK   Buddy arrived in correct room: service.kitchen_to_garage_bench.reverse.right
+  OK   Buddy endpoint supported and clear: service.kitchen_to_garage_bench.reverse.right
+[SERVICE-COVERAGE] {"buddy":["service.front_to_kitchen.forward.left","service.front_to_kitchen.forward.right","service.front_to_kitchen.reverse.left","service.front_to_kitchen.reverse.right","service.rear_to_kitchen.forward.left","service.rear_to_kitchen.forward.right","service.rear_to_kitchen.reverse.left","service.rear_to_kitchen.reverse.right","service.side_to_kitchen.forward.left","service.side_to_kitchen.forward.right","service.side_to_kitchen.reverse.left","service.side_to_kitchen.reverse.right","service.kitchen_to_utility.forward.left","service.kitchen_to_utility.forward.right","service.kitchen_to_utility.reverse.left","service.kitchen_to_utility.reverse.right","service.kitchen_to_garage_bench.forward.left","service.kitchen_to_garage_bench.forward.right","service.kitchen_to_garage_bench.reverse.left","service.kitchen_to_garage_bench.reverse.right"],"player":["service.front_to_kitchen.forward","service.front_to_kitchen.reverse","service.rear_to_kitchen.forward","service.rear_to_kitchen.reverse","service.side_to_kitchen.forward","service.side_to_kitchen.reverse","service.kitchen_to_utility.forward","service.kitchen_to_utility.reverse","service.kitchen_to_garage_bench.forward","service.kitchen_to_garage_bench.reverse"],"reports":[{"actor":"Player","id":"service.front_to_kitchen.forward","result":{"endpoint_gap":0.140735968947411,"frames":242,"max_horizontal_step":0.060000091791153,"passed":true,"points":26,"points_completed":26,"position":"(1.4828, 0.000824, -3.860322)"}},{"actor":"Buddy","id":"service.front_to_kitchen.forward.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01727640628815,"frames":232,"max_horizontal_step":0.0566794611513615,"motor_recoveries":0,"passed":true,"position":"(1.302503, 0.000831, -3.002079)","yield_side":-1.0}},{"actor":"Buddy","id":"service.front_to_kitchen.forward.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01863670349121,"frames":232,"max_horizontal_step":0.0566801503300667,"motor_recoveries":0,"passed":true,"position":"(1.302089, 0.000825, -3.000775)","yield_side":1.0}},{"actor":"Player","id":"service.front_to_kitchen.reverse","result":{"endpoint_gap":0.105084866285324,"frames":240,"max_horizontal_step":0.0600002221763134,"passed":true,"points":26,"points_completed":26,"position":"(-2.00247, -0.000078, 9.294944)"}},{"actor":"Buddy","id":"service.front_to_kitchen.reverse.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.015793800354,"frames":234,"max_horizontal_step":0.0566770173609257,"motor_recoveries":0,"passed":true,"position":"(-2.025387, 0.000826, 8.384523)","yield_side":-1.0}},{"actor":"Buddy","id":"service.front_to_kitchen.reverse.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01709890365601,"frames":232,"max_horizontal_step":0.0566778667271137,"motor_recoveries":0,"passed":true,"position":"(-2.02542, 0.000826, 8.383219)","yield_side":1.0}},{"actor":"Player","id":"service.rear_to_kitchen.forward","result":{"endpoint_gap":0.139985084533691,"frames":186,"max_horizontal_step":0.0600004196166992,"passed":true,"points":18,"points_completed":18,"position":"(1.5, 0.000817, -4.139983)"}},{"actor":"Buddy","id":"service.rear_to_kitchen.forward.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.970036387443542,"frames":177,"max_horizontal_step":0.0566720962524414,"motor_recoveries":0,"passed":true,"position":"(1.500001, 0.000828, -4.970036)","yield_side":-1.0}},{"actor":"Buddy","id":"service.rear_to_kitchen.forward.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.970011115074158,"frames":177,"max_horizontal_step":0.056673526763916,"motor_recoveries":0,"passed":true,"position":"(1.500001, 0.000826, -4.970011)","yield_side":1.0}},{"actor":"Player","id":"service.rear_to_kitchen.reverse","result":{"endpoint_gap":0.139955043792725,"frames":186,"max_horizontal_step":0.0600004196166992,"passed":true,"points":18,"points_completed":18,"position":"(1.500003, 0.000817, -14.86005)"}},{"actor":"Buddy","id":"service.rear_to_kitchen.reverse.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.969984471797943,"frames":179,"max_horizontal_step":0.0566835403442383,"motor_recoveries":0,"passed":true,"position":"(1.500003, 0.000895, -14.03002)","yield_side":-1.0}},{"actor":"Buddy","id":"service.rear_to_kitchen.reverse.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.970000684261322,"frames":177,"max_horizontal_step":0.0566840171813965,"motor_recoveries":0,"passed":true,"position":"(1.500003, 0.000892, -14.03)","yield_side":1.0}},{"actor":"Player","id":"service.side_to_kitchen.forward","result":{"endpoint_gap":3.54880452156067,"frames":98,"max_horizontal_step":0.0599999725818634,"passed":false,"points":13,"points_completed":13,"position":"(4.611028, 0.000312, -5.707489)"}},{"actor":"Buddy","id":"service.side_to_kitchen.forward.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":3.31323099136353,"frames":900,"max_horizontal_step":0.0566715225577354,"motor_recoveries":0,"passed":false,"position":"(4.319052, 0.000828, -5.740817)","yield_side":-1.0}},{"actor":"Buddy","id":"service.side_to_kitchen.forward.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":3.34131908416748,"frames":900,"max_horizontal_step":0.0566808320581913,"motor_recoveries":0,"passed":false,"position":"(4.361853, 0.000828, -5.72459)","yield_side":1.0}},{"actor":"Player","id":"service.side_to_kitchen.reverse","result":{"endpoint_gap":4.86897563934326,"frames":123,"max_horizontal_step":0.0599994547665119,"passed":false,"points":6,"points_completed":6,"position":"(5.370922, 0.000312, -7.50949)"}},{"actor":"Buddy","id":"service.side_to_kitchen.reverse.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":4.68059110641479,"frames":900,"max_horizontal_step":0.0566671825945377,"motor_recoveries":0,"passed":false,"position":"(5.565214, 0.000825, -7.496865)","yield_side":-1.0}},{"actor":"Buddy","id":"service.side_to_kitchen.reverse.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":4.67792654037476,"frames":900,"max_horizontal_step":0.0566726140677929,"motor_recoveries":0,"passed":false,"position":"(5.568026, 0.000786, -7.496863)","yield_side":1.0}},{"actor":"Player","id":"service.kitchen_to_utility.forward","result":{"endpoint_gap":2.01121020317078,"frames":126,"max_horizontal_step":0.059999343007803,"passed":false,"points":7,"points_completed":7,"position":"(5.389431, 0.000312, -8.749221)"}},{"actor":"Buddy","id":"service.kitchen_to_utility.forward.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.83725774288177,"frames":900,"max_horizontal_step":0.0566673018038273,"motor_recoveries":0,"passed":false,"position":"(5.562877, 0.000832, -8.777751)","yield_side":-1.0}},{"actor":"Buddy","id":"service.kitchen_to_utility.forward.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.83754432201385,"frames":900,"max_horizontal_step":0.0566670708358288,"motor_recoveries":0,"passed":false,"position":"(5.562591, 0.000835, -8.77775)","yield_side":1.0}},{"actor":"Player","id":"service.kitchen_to_utility.reverse","result":{"endpoint_gap":3.58444952964783,"frames":98,"max_horizontal_step":0.0599654652178288,"passed":false,"points":11,"points_completed":11,"position":"(4.661572, 0.000312, -5.689005)"}},{"actor":"Buddy","id":"service.kitchen_to_utility.reverse.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":3.3402304649353,"frames":900,"max_horizontal_step":0.0566674433648586,"motor_recoveries":0,"passed":false,"position":"(4.360534, 0.000827, -5.724669)","yield_side":-1.0}},{"actor":"Buddy","id":"service.kitchen_to_utility.reverse.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":3.34036445617676,"frames":900,"max_horizontal_step":0.0566674023866653,"motor_recoveries":0,"passed":false,"position":"(4.360739, 0.000828, -5.724589)","yield_side":1.0}},{"actor":"Player","id":"service.kitchen_to_garage_bench.forward","result":{"endpoint_gap":0.104799620807171,"frames":145,"max_horizontal_step":0.060000404715538,"passed":true,"points":8,"points_completed":8,"position":"(4.349098, 0.000312, -11.70839)"}},{"actor":"Buddy","id":"service.kitchen_to_garage_bench.forward.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00026726722717,"frames":132,"max_horizontal_step":0.0566675364971161,"motor_recoveries":0,"passed":true,"position":"(3.91486, 0.000834, -10.92526)","yield_side":-1.0}},{"actor":"Buddy","id":"service.kitchen_to_garage_bench.forward.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00494706630707,"frames":132,"max_horizontal_step":0.0566678158938885,"motor_recoveries":0,"passed":true,"position":"(3.912595, 0.000824, -10.92116)","yield_side":1.0}},{"actor":"Player","id":"service.kitchen_to_garage_bench.reverse","result":{"endpoint_gap":0.104904718697071,"frames":145,"max_horizontal_step":0.0600001513957977,"passed":true,"points":8,"points_completed":8,"position":"(1.507299, 0.000312, -4.10465)"}},{"actor":"Buddy","id":"service.kitchen_to_garage_bench.reverse.left","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00259912014008,"frames":134,"max_horizontal_step":0.0566677488386631,"motor_recoveries":0,"passed":true,"position":"(1.589136, 0.000825, -4.998629)","yield_side":-1.0}},{"actor":"Buddy","id":"service.kitchen_to_garage_bench.reverse.right","result":{"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00740540027618,"frames":132,"max_horizontal_step":0.0566676110029221,"motor_recoveries":0,"passed":true,"position":"(1.589695, 0.000819, -5.003404)","yield_side":1.0}}]}
+[VILLA-SERVICE] checks=171 failed=26

@@ -106,6 +106,9 @@ func _finish() -> void:
     print("[VILLA-AI-COVERAGE] ", JSON.stringify(ai_executed))
     print("[VILLA-ART] checks=%d failed=%d" % [checks,failures])
     get_tree().quit(failures)
+func _configure_sample(_sample: Dictionary) -> void:
+    pass  # Optional QA-only policy hook; legacy production builder is unchanged.
+
 func _run() -> void:
     var read: Dictionary = Definition.read(Builder.SPEC)
     _ok(read.ok,"furnished spatial source parses")
@@ -175,6 +178,7 @@ func _run() -> void:
     _ok(not sample.materials.shared.VL_Practical.emission_enabled,"night switch also disables emissive fixture material")
     _ok(hidden and absf(sample.environment.ambient_light_energy - base.environment.moon_ambient_energy) < .000001,"night switch removes practicals and drops ambient, not fake black filter")
     Builder.set_practicals(sample,true)
+    _configure_sample(sample)
     var ready: Dictionary = await Builder.bake(sample.root)
     _ok(ready.ready,"baked nav server really owns queryable polygons")
     if not ready.ready:

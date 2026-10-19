@@ -461,11 +461,11 @@ func _build_body() -> void:
     add_child(_visual)
     _rig = _visual
     _rig.build({
-        "cloth": Effects.mat(cloth_col, Color.BLACK, 0.85),
+        "cloth": CharacterMaterials.fabric(cloth_col),
         "skin": Effects.mat(Color(0.55, 0.42, 0.34), Color.BLACK, 0.8),
-        "vest": Effects.mat(cloth_col.darkened(0.35), Color.BLACK, 0.8),
-        "helmet": Effects.mat(cloth_col.lightened(0.12), Color.BLACK, 0.8),
-        "boots": Effects.mat(Color(0.09, 0.09, 0.1), Color.BLACK, 0.85),
+        "vest": CharacterMaterials.fabric(cloth_col.darkened(0.35), true),
+        "helmet": CharacterMaterials.rigid(cloth_col.lightened(0.12)),
+        "boots": CharacterMaterials.rigid(Color(0.09, 0.09, 0.1), true),
     })
 
     # 眼睛挂在头关节上 —— 抬头低头时眼睛跟着走，不会像原来那样钉在固定高度

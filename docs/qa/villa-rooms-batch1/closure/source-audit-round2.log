@@ -1,0 +1,5 @@
+EDITABLE_SOURCE_AUDIT_OK {"blender": "4.5.3 LTS", "objects": 129, "meshes": 126, "images": 15, "packed": 15, "unpacked": [], "collections": ["Collection"], "source_sha256": "8d8e613dfadacdf99ab29021e5484d3459f900820a8f5b5cace57805973ac0a7"}
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:38:15)
+Read blend: "/data/cqb-villa-breach/art_sources/villa_rooms/batch1/north_bedroom.generated.blend"
+
+Blender quit

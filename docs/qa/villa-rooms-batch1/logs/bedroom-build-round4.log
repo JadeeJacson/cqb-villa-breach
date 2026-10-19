@@ -1,0 +1,168 @@
+Info: Packed 15 file(s)
+Info: Saved as "north_bedroom.generated.blend"
+INFO Draco mesh compression is available, use library at /data/tooling/blender-4.5.3-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: Cube.066
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.067
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.068
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.069
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.070
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.071
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.072
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.073
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.074
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.075
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.076
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.018291950225830078 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: Cube.077
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.087
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.092
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.093
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.015074729919433594 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: PleatedLinen.002
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cylinder.034
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.009819746017456055 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: TimberBase.001
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Foot.004
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.094
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: MattressPiping.001
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.095
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.022211551666259766 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: NightstandBody.002
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cylinder.035
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.100
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.010828971862792969 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: LampBase.002
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: BedsideShade.002
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: BedsideDiffuser.002
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: CeilingRose.001
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.013960838317871094 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: Cube.103
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cylinder.040
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.108
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.01036977767944336 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: Cube.109
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cylinder.044
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cylinder.048
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.111
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.013381719589233398 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: Cube.112
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.113
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cylinder.053
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: WaterCup.001
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.114
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.117
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Sphere.002
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Sphere.003
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.0228118896484375 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: WovenRug.001
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.119
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.007558107376098633 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: Cube.121
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cube.122
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Extracting primitive: Cylinder.054
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.010173320770263672 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: Plane.001
+11:01:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.018269777297973633 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: Plane.003
+11:01:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.01755046844482422 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: Plane.005
+11:01:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.0198209285736084 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: Plane.007
+11:01:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.01700305938720703 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: Plane.009
+11:01:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.015183448791503906 s
+
+BEDROOM_BUILD_OK {"assets": 16, "triangles": 27582, "bytes": 2643466}
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:38:15)
+
+Blender quit

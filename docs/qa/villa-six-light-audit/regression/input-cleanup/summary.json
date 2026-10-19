@@ -1,0 +1,93 @@
+{
+  "scope": "QA fixture waits real time for audio-thread playback teardown; not production audio fix or audio-output acceptance",
+  "runs": [
+    {
+      "attempt": 1,
+      "command": [
+        "/data/tools/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/data/cqb-villa-breach",
+        "res://tests/verify_villa_service_preview_input.tscn",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "checks": 14,
+      "failed": 0,
+      "errors_or_warnings": false,
+      "log_sha256": "4217712a8d24535fff7ee51088ae36bc91587658f3867ad9830787a807be3cea"
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "/data/tools/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/data/cqb-villa-breach",
+        "res://tests/verify_villa_service_preview_input.tscn"
+      ],
+      "exit_code": 0,
+      "checks": 14,
+      "failed": 0,
+      "errors_or_warnings": false,
+      "log_sha256": "ac055b464713b667743ab77d054880758b42e35c7d2eb3723fb944b2c3092a71"
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "/data/tools/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/data/cqb-villa-breach",
+        "res://tests/verify_villa_service_preview_input.tscn"
+      ],
+      "exit_code": 0,
+      "checks": 14,
+      "failed": 0,
+      "errors_or_warnings": false,
+      "log_sha256": "ac055b464713b667743ab77d054880758b42e35c7d2eb3723fb944b2c3092a71"
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "/data/tools/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/data/cqb-villa-breach",
+        "res://tests/verify_villa_service_preview_input.tscn"
+      ],
+      "exit_code": 0,
+      "checks": 14,
+      "failed": 0,
+      "errors_or_warnings": false,
+      "log_sha256": "ac055b464713b667743ab77d054880758b42e35c7d2eb3723fb944b2c3092a71"
+    },
+    {
+      "attempt": 5,
+      "command": [
+        "/data/tools/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/data/cqb-villa-breach",
+        "res://tests/verify_villa_service_preview_input.tscn",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "checks": 14,
+      "failed": 0,
+      "errors_or_warnings": false,
+      "log_sha256": "2652e07e95d9ba641cd82cf5c735f56c445e8396fee48514cf7e376eb12e2e76"
+    }
+  ],
+  "all_clean": true
+}

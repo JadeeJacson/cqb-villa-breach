@@ -1,0 +1,171 @@
+{
+  "round": "round1",
+  "renderer": "Forward+/Vulkan/llvmpipe",
+  "audio_initialization_failed": true,
+  "audio_accepted": false,
+  "manual_play_accepted": false,
+  "all_floor_light_leakage_accepted": false,
+  "frames": [
+    {
+      "id": "garage_balanced",
+      "file": "garage_balanced.png",
+      "sha256": "ffa3d4da072ae155054e61ed993b52b6e3721b03c87aab429d8dd0d39efa2df4",
+      "individually_viewed": true,
+      "observation": "车库灯具发光面、卷门、工作台、货架与停车标记可见；门叶和工作台有阴影。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "kitchen_balanced",
+      "file": "kitchen_balanced.png",
+      "sha256": "2a5ddcf0da93a546a9ab35e9f6148be88d5878a3005b9c461b3cd2872697981d",
+      "individually_viewed": true,
+      "observation": "完整岛台、抽油烟机、柜体、冰箱和门洞可见；墙、抽油烟机及门叶阴影存在。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "kitchen_dark",
+      "file": "kitchen_dark.png",
+      "sha256": "7b00a5fd16ffdbe3d1687b8b69b6fa4f7476ab72cd5a8134c4d1942beb597a88",
+      "individually_viewed": true,
+      "observation": "实用灯关闭后场景变暗但仍有环境/月光；家具保持可辨，不是黑色覆盖层。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "kitchen_low",
+      "file": "kitchen_low.png",
+      "sha256": "e14d5a3dac79164b3ab2e1d9e539588a4261e31256b9fc22978f136a69f1cb42",
+      "individually_viewed": true,
+      "observation": "同机位完整家具保留，抽油烟机与墙面遮光未因 Low 消失；SSAO/glow 差异不等同性能证明。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "kitchen_torch",
+      "file": "kitchen_torch.png",
+      "sha256": "04eecec00be502c951efbc7a583c1c2b740548b583b0c3b3f2b6a0987529a4c3",
+      "individually_viewed": true,
+      "observation": "关实用灯时真实手电光锥照亮岛台和抽油烟机墙面；遮光和落光边界可见。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "living_balanced",
+      "file": "living_balanced.png",
+      "sha256": "fcbedf50ac10589a3191ac66739359923d1c637ad4cfceda37f96d4e75c05d50",
+      "individually_viewed": true,
+      "observation": "起居翼完整沙发、茶几、书柜、植物、落地灯、吊灯与远处餐厅可见；吊灯罩未把发光面封黑。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "living_balanced_return",
+      "file": "living_balanced_return.png",
+      "sha256": "5d3ac10b0a6de1fa91c6edbd052d204223bcf2f43634ebf80729585f839fc9e1",
+      "individually_viewed": true,
+      "observation": "切回 Balanced 后世界家具与光照恢复；生产武器子节点动态导致前景不要求像素逐点相同。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "living_low",
+      "file": "living_low.png",
+      "sha256": "1435f01669a07a73f64bed9cad44cabdd843d5aee30cc06bba584600eccd7e23",
+      "individually_viewed": true,
+      "observation": "同起居翼机位仍有沙发/家具遮光，未退回旧 Low 仅月光阴影；环境效果较少。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "living_torch",
+      "file": "living_torch.png",
+      "sha256": "2843de3e173aff31b4c814d73dfb1e6cdbdc3473311d331fc500490b14bcca94",
+      "individually_viewed": true,
+      "observation": "实用灯关闭，手电照亮沙发、吊灯罩和墙；未修改人物或武器视图。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "sink_balanced",
+      "file": "sink_balanced.png",
+      "sha256": "feff4c5d2732661e5d6b368adcb1921bb825b8deb79078f746eecae6d0d8a644",
+      "individually_viewed": true,
+      "observation": "水槽、细水龙头、台面与柜门可见；未发现整柜缺失，不作最终审美验收。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "upper_gallery_balanced",
+      "file": "upper_gallery_balanced.png",
+      "sha256": "918025aba3841ab3fe8f4bde23c8897302fc011eb7469f32d31e02a247372dd6",
+      "individually_viewed": true,
+      "observation": "廊道壁灯壳体、近墙材质和下缘书本可见，正面受光存在。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "upper_gallery_balanced_return",
+      "file": "upper_gallery_balanced_return.png",
+      "sha256": "3ca4eaeb55b37a024b7aa2e9e6cbcb3a67c3f2ebc64791932b7b32d171729aca",
+      "individually_viewed": true,
+      "observation": "返回 Balanced 后墙前光与亮晕恢复；不证明其他房间无漏光。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "upper_gallery_low",
+      "file": "upper_gallery_low.png",
+      "sha256": "f5ea2334c2d51eb4550f09460f57a0e1b1a9561ece3a57bf322264a2b9cc5e66",
+      "individually_viewed": true,
+      "observation": "墙前仍正常受光，灯壳黑色轮廓明显；glow 关闭，不以此宣称灯罩最终造型合格。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "upper_gallery_rear",
+      "file": "upper_gallery_rear.png",
+      "sha256": "9a6ba161bcf3aa5a7bbeb256a4ff0922160dd6f3553d13fa65936e8f5b5f6567",
+      "individually_viewed": true,
+      "observation": "只见背墙，缺有效墙后接收面/关灯反例；明确不通过漏光覆盖充分性。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "upper_hall_repro",
+      "file": "upper_hall_repro.png",
+      "sha256": "0f696715ae4d77a103d6e9036c71ad5a579f2955d502eb0ea801c5b7a332a641",
+      "individually_viewed": true,
+      "observation": "上层柜前书本、花瓶和盘子完整，墙面受光及物体阴影存在；不是墙后漏光对照。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "upper_sconce_balanced",
+      "file": "upper_sconce_balanced.png",
+      "sha256": "5cf93fe2e36dd304ace6a420dbe88ebe9a2ea9c3ae1a6b5768617627af564c9b",
+      "individually_viewed": true,
+      "observation": "真实壁灯壳体与装饰画存在；墙前受光、装饰画投影可见，glow 使灯壳边缘有亮晕。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "upper_sconce_balanced_return",
+      "file": "upper_sconce_balanced_return.png",
+      "sha256": "f537f52af9e3daa16657bad63d9b0e36fb1e71e8ade7e0f4e9794026b74af6cf",
+      "individually_viewed": true,
+      "observation": "返回 Balanced 后恢复亮晕及装饰画阴影；仅是正面机位。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "upper_sconce_low",
+      "file": "upper_sconce_low.png",
+      "sha256": "fe8a8e09f18d10482aa694004da3a2ae527429544f3646d1e0c1c70c66afd295",
+      "individually_viewed": true,
+      "observation": "灯壳主体呈黑色矩形、glow 被关闭；装饰画阴影保留，造型/发光表现未做美术改善。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "upper_sconce_rear",
+      "file": "upper_sconce_rear.png",
+      "sha256": "30839e1a65570ad81d9bf6e3c39e8c4d335537655b38f919c87cf79847f08466",
+      "individually_viewed": true,
+      "observation": "只见背墙受环境光，未命中可证明漏光的独立接收面；覆盖不足，不能宣布无串光。",
+      "leakage_acceptance": false
+    },
+    {
+      "id": "utility_balanced",
+      "file": "utility_balanced.png",
+      "sha256": "eb56d3adef701cb8559347915ffa5c852ca2101b6f5603e939ed8e9934209700",
+      "individually_viewed": true,
+      "observation": "设备柜、热水器与管线完整；管线投影有明显锯齿/波纹，保留为待改项。",
+      "leakage_acceptance": false
+    }
+  ],
+  "review_correction": "Later round3 review identifies central black foreground rectangles as production weapon CanvasLayer overlay, not authored lamp shells. Prior lamp-shell black-block observations are withdrawn as ungrounded; prior frames retained, not valid fixed-camera comparisons."
+}

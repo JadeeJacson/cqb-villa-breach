@@ -1,0 +1,49 @@
+Amazon Linux 2023 repository                     16 kB/s | 3.6 kB     00:00    
+Amazon Linux 2023 SPAL repository                11 kB/s | 2.6 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package          Arch       Version                      Repository       Size
+================================================================================
+Installing:
+ mesa-libGL       x86_64     24.2.6-1268.amzn2023.0.1     amazonlinux     170 k
+Installing dependencies:
+ libXxf86vm       x86_64     1.1.5-6.amzn2023.0.1         amazonlinux      19 k
+ libglvnd         x86_64     1:1.7.0-4.amzn2023.0.2       amazonlinux     135 k
+ libglvnd-glx     x86_64     1:1.7.0-4.amzn2023.0.2       amazonlinux     141 k
+
+Transaction Summary
+================================================================================
+Install  4 Packages
+
+Total download size: 465 k
+Installed size: 1.9 M
+Downloading Packages:
+(1/4): libXxf86vm-1.1.5-6.amzn2023.0.1.x86_64.r 683 kB/s |  19 kB     00:00    
+(2/4): libglvnd-1.7.0-4.amzn2023.0.2.x86_64.rpm 4.4 MB/s | 135 kB     00:00    
+(3/4): libglvnd-glx-1.7.0-4.amzn2023.0.2.x86_64 4.0 MB/s | 141 kB     00:00    
+(4/4): mesa-libGL-24.2.6-1268.amzn2023.0.1.x86_ 9.2 MB/s | 170 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                           1.8 MB/s | 465 kB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : libglvnd-1:1.7.0-4.amzn2023.0.2.x86_64                 1/4 
+  Installing       : libXxf86vm-1.1.5-6.amzn2023.0.1.x86_64                 2/4 
+  Installing       : libglvnd-glx-1:1.7.0-4.amzn2023.0.2.x86_64             3/4 
+  Installing       : mesa-libGL-24.2.6-1268.amzn2023.0.1.x86_64             4/4 
+  Running scriptlet: mesa-libGL-24.2.6-1268.amzn2023.0.1.x86_64             4/4 
+  Verifying        : libXxf86vm-1.1.5-6.amzn2023.0.1.x86_64                 1/4 
+  Verifying        : libglvnd-1:1.7.0-4.amzn2023.0.2.x86_64                 2/4 
+  Verifying        : libglvnd-glx-1:1.7.0-4.amzn2023.0.2.x86_64             3/4 
+  Verifying        : mesa-libGL-24.2.6-1268.amzn2023.0.1.x86_64             4/4 
+
+Installed:
+  libXxf86vm-1.1.5-6.amzn2023.0.1.x86_64                                        
+  libglvnd-1:1.7.0-4.amzn2023.0.2.x86_64                                        
+  libglvnd-glx-1:1.7.0-4.amzn2023.0.2.x86_64                                    
+  mesa-libGL-24.2.6-1268.amzn2023.0.1.x86_64                                    
+
+Complete!

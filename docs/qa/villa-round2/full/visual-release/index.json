@@ -1,0 +1,31 @@
+{
+  "capture": "actual formal main, Forward+, Linux llvmpipe, offline fixed-fps60, Dummy audio; not FPS/audio/human-feel certification",
+  "source_commit": "See ../release-source-sha256.json; publication commit is PR25 head",
+  "archive_sha256": "162b69bef845dd6a961fd2b19d25e9599f47c3f43ad0702dbcf175d3b1e25f7d",
+  "parts": [
+    "formal-render.zip.b64.part001",
+    "formal-render.zip.b64.part002",
+    "formal-render.zip.b64.part003",
+    "formal-render.zip.b64.part004"
+  ],
+  "images": {
+    "formal-briefing.png": {
+      "bytes": 846336,
+      "sha256": "af4f463ba3cced1a6a2ca2992d1d05e5c32c0204c3a6f81d11a076f3b63b38e3",
+      "width": 1280,
+      "height": 720
+    },
+    "formal-paused.png": {
+      "bytes": 652240,
+      "sha256": "a78347ac5fe1eafde00b5d3e0ca0c9c0fdd21bf8d2c24d789efc8169c05194f5",
+      "width": 1280,
+      "height": 720
+    },
+    "formal-running.png": {
+      "bytes": 1098545,
+      "sha256": "1090b6828bc1f042ca183568de40bf5d895b694e6d261c744c516a54bc638482",
+      "width": 1280,
+      "height": 720
+    }
+  }
+}

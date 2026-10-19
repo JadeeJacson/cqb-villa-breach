@@ -199,6 +199,7 @@ def main() -> int:
     parser.add_argument("--audit-maps", nargs="+", type=int, choices=range(4), default=[0, 1, 2, 3])
     parser.add_argument("--audit-only", nargs="+", choices=AUDIT_CATEGORIES)
     parser.add_argument("--trace-audit-paths", action="store_true")
+    parser.add_argument("--legacy-villa", action="store_true", help="Run historical geometry-specific fixtures against the preserved legacy villa")
     parser.add_argument("--no-import", action="store_true", help="Only after a successful import")
     args = parser.parse_args()
     godot = shutil.which(args.godot)
@@ -211,7 +212,7 @@ def main() -> int:
     if output.is_relative_to(ROOT):
         parser.error("--output must be outside the project (logs/saves are not source)")
     output.mkdir(parents=True, exist_ok=True)
-    report = dict(engine=version, project=str(ROOT), suites=[])
+    report = dict(engine=version, project=str(ROOT), villa_mode="legacy" if args.legacy_villa else "furnished-runtime", suites=[])
     def record(result: dict) -> None:
         report["suites"].append(result)
         (output / "summary.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -232,6 +233,9 @@ def main() -> int:
                 suite_args.append("--only=" + ",".join(args.audit_only))
             if args.trace_audit_paths:
                 suite_args.append("--trace-paths")
+        if args.legacy_villa:
+            if "--" not in suite_args:suite_args.append("--")
+            suite_args.append("--legacy-villa")
         result = execute(name, suite_args, budget, godot, output, expected_maps,
                          list(dict.fromkeys(args.audit_only)) if args.audit_only else None)
         record(result)

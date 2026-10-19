@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/data/tools/godot/Godot_v4.7.2-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/data/cqb-villa-breach",
+    "res://tests/verify_villa_art_guarded_low.tscn"
+  ],
+  "exit_code": 0,
+  "checks": 299,
+  "failed": 0,
+  "errors_or_warnings": false,
+  "wall_seconds": 80.51,
+  "log_sha256": "1b50c11ea385e5dfa630267a5d66c119aedcd9b58bbe6dea21b51496ea235663"
+}

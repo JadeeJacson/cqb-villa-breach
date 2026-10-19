@@ -1,0 +1,188 @@
+{
+  "date": "2026-10-15",
+  "cwd": "/data/cqb-villa-breach",
+  "Godot": "4.7.2.stable.official.ed1daf0bf",
+  "Blender": "4.5.3 LTS 67807e1800cc",
+  "exporter": "4.5.48",
+  "renderer": "Forward+ Vulkan llvmpipe LLVM15 256bits; software, NOT hardware performance",
+  "runs": [
+    {
+      "name": "Blender build round1",
+      "command": "/data/tooling/blender-4.5.3-linux-x64/blender --background --python tools/art/villa_rooms/build_batch1.py -- --project /data/cqb-villa-breach --textures /data/villa-textures/processed",
+      "exit_code": 0,
+      "log": "logs/bedroom-build-round1.log",
+      "scope": "owned new assets only",
+      "log_sha256": "40eb0e68ae3d1bc007a2ef741b9934c0ea528fbff66c711d6c44feb57f0479a5"
+    },
+    {
+      "name": "Blender build round2",
+      "command": "/data/tooling/blender-4.5.3-linux-x64/blender --background --python tools/art/villa_rooms/build_batch1.py -- --project /data/cqb-villa-breach --textures /data/villa-textures/processed",
+      "exit_code": 0,
+      "log": "logs/bedroom-build-round2.log",
+      "scope": "owned new assets only",
+      "log_sha256": "3dfa14ea73bd209c7faeab12f0a9bda5e885fc2acbeff6ef8531c2104efb044d"
+    },
+    {
+      "name": "Blender build round3",
+      "command": "/data/tooling/blender-4.5.3-linux-x64/blender --background --python tools/art/villa_rooms/build_batch1.py -- --project /data/cqb-villa-breach --textures /data/villa-textures/processed",
+      "exit_code": 0,
+      "log": "logs/bedroom-build-round3.log",
+      "scope": "owned new assets only",
+      "log_sha256": "08e656985555b70f630a23eb2d4a25717e5cc1ee6a2ca1a2dbfae2061efbbaa3"
+    },
+    {
+      "name": "Blender build round4",
+      "command": "/data/tooling/blender-4.5.3-linux-x64/blender --background --python tools/art/villa_rooms/build_batch1.py -- --project /data/cqb-villa-breach --textures /data/villa-textures/processed",
+      "exit_code": 0,
+      "log": "logs/bedroom-build-round4.log",
+      "scope": "owned new assets only",
+      "log_sha256": "3f9e9a2a632d4bc7355bcc707eceb3407aa354de324b00bda62ad8f2da37250d"
+    },
+    {
+      "name": "verify round1",
+      "command": "timeout 90 /data/tooling/Godot_v4.7.2-stable_linux.x86_64 --headless --path /data/bedroom-fixture --fixed-fps 60 --script res://tests/villa_rooms/verify_batch1.gd",
+      "exit_code": 124,
+      "log": "logs/bedroom-verify-round1.log",
+      "log_sha256": "8a573f201d42944f8a712ba8defdd2339c95e3dc735306d2b15b25e42b518949"
+    },
+    {
+      "name": "verify round2",
+      "command": "timeout 90 /data/tooling/Godot_v4.7.2-stable_linux.x86_64 --headless --path /data/bedroom-fixture --fixed-fps 60 res://tests/villa_rooms/verify_batch1.tscn",
+      "exit_code": 1,
+      "log": "logs/bedroom-verify-round2.log",
+      "log_sha256": "2ece7d1fe735c50f372c4f84e5b7deb095fee6687ba557e30bad436ee2add117"
+    },
+    {
+      "name": "verify round3",
+      "command": "timeout 90 /data/tooling/Godot_v4.7.2-stable_linux.x86_64 --headless --path /data/bedroom-fixture --fixed-fps 60 res://tests/villa_rooms/verify_batch1.tscn",
+      "exit_code": 1,
+      "log": "logs/bedroom-verify-round3.log",
+      "log_sha256": "8cbbd963ff1293b67e77b24b33fabb787d8864998e148c398d870c8297c7ac4f"
+    },
+    {
+      "name": "verify round4",
+      "command": "timeout 90 /data/tooling/Godot_v4.7.2-stable_linux.x86_64 --headless --path /data/bedroom-fixture --fixed-fps 60 res://tests/villa_rooms/verify_batch1.tscn",
+      "exit_code": 0,
+      "log": "logs/bedroom-verify-round4.log",
+      "log_sha256": "247387edaf3e210a189a282eca32dadf1e4584108854081388bcdfe448889f36"
+    },
+    {
+      "name": "verify round5",
+      "command": "timeout 90 /data/tooling/Godot_v4.7.2-stable_linux.x86_64 --headless --path /data/bedroom-fixture --fixed-fps 60 res://tests/villa_rooms/verify_batch1.tscn",
+      "exit_code": 0,
+      "log": "logs/bedroom-verify-round5.log",
+      "log_sha256": "e641344405269799280448bcb29e0674e73af790ed055aacea7255e36fd73393"
+    },
+    {
+      "name": "final balanced",
+      "command": "timeout 90 /data/tooling/Godot_v4.7.2-stable_linux.x86_64 --headless --path /data/bedroom-fixture --fixed-fps 60 res://tests/villa_rooms/verify_batch1.tscn -- ",
+      "exit_code": 0,
+      "log": "logs/bedroom-verify-final-balanced.log",
+      "log_sha256": "ebdab4dfc795e0bfe00ec80432109ce7b5cfc0ac000a410ff8508fc492f02f05"
+    },
+    {
+      "name": "final low",
+      "command": "timeout 90 /data/tooling/Godot_v4.7.2-stable_linux.x86_64 --headless --path /data/bedroom-fixture --fixed-fps 60 res://tests/villa_rooms/verify_batch1.tscn -- --low",
+      "exit_code": 0,
+      "log": "logs/bedroom-verify-final-low.log",
+      "log_sha256": "7464230e996a3ce0e85e5c553cb5dadbf3d6673373a486918e8fb3234fbf3101"
+    },
+    {
+      "name": "Native shots round1",
+      "command": "xvfb-run -a timeout 120 /data/tooling/Godot_v4.7.2-stable_linux.x86_64 --path /data/bedroom-fixture --audio-driver Dummy --resolution 1280x720 res://tests/villa_rooms/shot_batch1.tscn -- --output=/data/cqb-villa-breach/docs/qa/villa-rooms-batch1/screenshots",
+      "exit_code": 124,
+      "log": "logs/bedroom-shots-round1.log",
+      "log_sha256": "2aaed26100b513afe9cde3658465f83c32ddabbb6e2e4da55e40f6abddb9cdf6"
+    },
+    {
+      "name": "isolation round1",
+      "command": "xvfb-run -a timeout 240 /data/tooling/Godot_v4.7.2-stable_linux.x86_64 --path /data/bedroom-fixture --audio-driver Dummy --resolution 640x360 res://tests/villa_rooms/light_isolation.tscn -- --output=/data/cqb-villa-breach/docs/qa/villa-rooms-batch1/light-isolation-round1",
+      "exit_code": 1,
+      "log": "logs/bedroom-isolation-round1.log",
+      "log_sha256": "ad149ba84d2598ddf0456752f332f97058e5d116ee7b6e225321bb3c66cbe1bf"
+    },
+    {
+      "name": "Native shots round2",
+      "command": "xvfb-run -a timeout 240 /data/tooling/Godot_v4.7.2-stable_linux.x86_64 --path /data/bedroom-fixture --audio-driver Dummy --resolution 960x540 res://tests/villa_rooms/shot_batch1.tscn -- --output=/data/cqb-villa-breach/docs/qa/villa-rooms-batch1/screenshots-round2",
+      "exit_code": 0,
+      "log": "logs/bedroom-shots-round2.log",
+      "log_sha256": "17504982a0c80eca68b099ea4e9256d7927e15e7265437576f3da05a14825e2b"
+    },
+    {
+      "name": "isolation round2",
+      "command": "xvfb-run -a timeout 240 /data/tooling/Godot_v4.7.2-stable_linux.x86_64 --path /data/bedroom-fixture --audio-driver Dummy --resolution 640x360 res://tests/villa_rooms/light_isolation.tscn -- --output=/data/cqb-villa-breach/docs/qa/villa-rooms-batch1/light-isolation-round2",
+      "exit_code": 1,
+      "log": "logs/bedroom-isolation-round2.log",
+      "log_sha256": "dcaa0f165eb2535503df232f9a237a2090756761681338c3e6941a9cc14cc413"
+    },
+    {
+      "name": "Native shots round3",
+      "command": "xvfb-run -a timeout 180 /data/tooling/Godot_v4.7.2-stable_linux.x86_64 --path /data/bedroom-fixture --audio-driver Dummy --resolution 960x540 res://tests/villa_rooms/shot_batch1.tscn -- --output=/data/cqb-villa-breach/docs/qa/villa-rooms-batch1/screenshots-round3",
+      "exit_code": 0,
+      "log": "logs/bedroom-shots-round3.log",
+      "log_sha256": "17504982a0c80eca68b099ea4e9256d7927e15e7265437576f3da05a14825e2b"
+    },
+    {
+      "name": "isolation round3",
+      "command": "xvfb-run -a timeout 180 /data/tooling/Godot_v4.7.2-stable_linux.x86_64 --path /data/bedroom-fixture --audio-driver Dummy --resolution 640x360 res://tests/villa_rooms/light_isolation.tscn -- --output=/data/cqb-villa-breach/docs/qa/villa-rooms-batch1/light-isolation-round3",
+      "exit_code": 0,
+      "log": "logs/bedroom-isolation-round3.log",
+      "log_sha256": "6209c202a4caa8e4b27568e44e0a1c0abbf05da08217b6e012205efc31880e3f"
+    },
+    {
+      "name": "import round1",
+      "command": "/data/tooling/Godot_v4.7.2-stable_linux.x86_64 --headless --path /data/bedroom-fixture --editor --import",
+      "exit_code": 0,
+      "log": "logs/bedroom-import-round1.log",
+      "accepted": false,
+      "log_sha256": "29dcb9e7fd78dd1e7de5299c7f7286047a073f2654f5dbabd134028d2d2e256f"
+    },
+    {
+      "name": "import round2",
+      "command": "/data/tooling/Godot_v4.7.2-stable_linux.x86_64 --headless --path /data/bedroom-fixture --editor --import",
+      "exit_code": 0,
+      "log": "logs/bedroom-import-round2.log",
+      "accepted": true,
+      "log_sha256": "d50fef80a23ebda7cdda62bbe2ca07515a84c993fd53207bc7c7394453d8cc3a"
+    },
+    {
+      "name": "import round3",
+      "command": "/data/tooling/Godot_v4.7.2-stable_linux.x86_64 --headless --path /data/bedroom-fixture --editor --import",
+      "exit_code": 0,
+      "log": "logs/bedroom-import-round3.log",
+      "accepted": true,
+      "log_sha256": "9c6695a7b2f03853abcc8972d87aaffcf8fedff6963fe1232b1f5516c7c80995"
+    },
+    {
+      "name": "import round4",
+      "command": "/data/tooling/Godot_v4.7.2-stable_linux.x86_64 --headless --path /data/bedroom-fixture --editor --import",
+      "exit_code": 0,
+      "log": "logs/bedroom-import-round4.log",
+      "accepted": true,
+      "log_sha256": "d890256ed6619868b844ef439174940b410fcfad05d0a0235e4a903aebf5e9f9"
+    },
+    {
+      "name": "static assets",
+      "command": "python tests/villa_rooms/audit_assets.py",
+      "exit_code": 0,
+      "log": "logs/bedroom-static-round1.json",
+      "log_sha256": "b22090b86ebc977c81059a78cd87edd167ed82ad8a7eaf2f7892096ec7102ce7"
+    },
+    {
+      "name": "editable source reopen",
+      "command": "/data/tooling/blender-4.5.3-linux-x64/blender --background art_sources/villa_rooms/batch1/north_bedroom.generated.blend --python tests/villa_rooms/audit_source.py -- /data/logs/bedroom-source-audit.json",
+      "exit_code": 0,
+      "log": "logs/bedroom-source-audit.log",
+      "log_sha256": "1013cdcbe96174e4a845bbacd52ea0e14e35b81600ad793930e984f6039ec828"
+    }
+  ],
+  "closeout": {
+    "record": "closure/index.json",
+    "readme": "CLOSEOUT.md",
+    "six_process_repeats": 6,
+    "route_checks_per_process": 31,
+    "native_preview_processes": 3,
+    "native_preview_checks_per_process": 14,
+    "native_format_warnings_per_process": 15
+  }
+}

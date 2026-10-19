@@ -1,0 +1,11 @@
+{
+  "scope": "final_export_buffer_manifest_and_source_hash_consistency",
+  "totals": {
+    "modules": 10,
+    "meshes": 69,
+    "triangles": 28656,
+    "bytes": 1290348
+  },
+  "source_blend_sha256": "95c97fac38fd53830d5410e457d9ad6258c1d57b2d09e6332545524ba029598d",
+  "passed": true
+}

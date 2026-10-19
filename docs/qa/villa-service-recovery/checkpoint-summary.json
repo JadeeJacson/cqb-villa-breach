@@ -1,0 +1,11 @@
+{
+  "stage": "authoring_checkpoint_not_runtime_integrated",
+  "modules": 10,
+  "service_meshes": 69,
+  "service_triangles": 28656,
+  "gltf_bytes": 1290347,
+  "native_blend_sha256": "4aa6e4215ecdf1f7d2c5273d703ff9bd90f512a4c501abbe7980348e7a6e8714",
+  "native_blend_bytes": 2562089,
+  "binary_delivery": "user-session attachment; not Git LFS",
+  "full_game_tests": "not_run"
+}

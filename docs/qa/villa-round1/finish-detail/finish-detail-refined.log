@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   complete production builder constructs
+  OK   real nonplanar quilt surface: UpperMasterBed
+  OK   bounded quilt tessellation: UpperMasterBed
+  OK   cover original AABB retained: UpperMasterBed
+  OK   all ten original bed colliders retained: UpperMasterBed
+  OK   matte cloth, not ceramic: UpperMasterBed
+  OK   woven cloth detail: UpperMasterBed
+  OK   stitched curves replace floating straight bars: UpperMasterBed
+  OK   real nonplanar quilt surface: UpperSecondaryBed
+  OK   bounded quilt tessellation: UpperSecondaryBed
+  OK   cover original AABB retained: UpperSecondaryBed
+  OK   all ten original bed colliders retained: UpperSecondaryBed
+  OK   matte cloth, not ceramic: UpperSecondaryBed
+  OK   woven cloth detail: UpperSecondaryBed
+  OK   stitched curves replace floating straight bars: UpperSecondaryBed
+  OK   glazed ceramic finish: UpperPublicToilet
+  OK   glazed ceramic finish: UpperMasterToilet
+  OK   all56 bottles have continuous body/shoulder/neck meshes
+[ROUND1-FINISH-DETAIL] checks=18 failed=0

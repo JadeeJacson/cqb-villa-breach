@@ -1,0 +1,13 @@
+{
+  "source_commit": "d136cf86e395262d3c92752aa0bbb81e45719b67",
+  "command": [
+    "/data/tools/godot/Godot_v4.7.2-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/data/cqb-villa-breach",
+    "res://tests/verify_villa_art.tscn"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 80.33,
+  "finished_at": "2026-10-15T07:41:11.343407+00:00"
+}

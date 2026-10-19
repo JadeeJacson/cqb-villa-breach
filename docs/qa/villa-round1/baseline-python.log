@@ -1,0 +1,44 @@
+test_actual_B1_stair_void_untouched (test_exterior_spec.ExteriorSpec.test_actual_B1_stair_void_untouched) ... ok
+test_dependencies (test_exterior_spec.ExteriorSpec.test_dependencies) ... ERROR
+test_no_blueprint_extension (test_exterior_spec.ExteriorSpec.test_no_blueprint_extension) ... ok
+test_original_supported_platforms (test_exterior_spec.ExteriorSpec.test_original_supported_platforms) ... ok
+test_reproducible (test_exterior_spec.ExteriorSpec.test_reproducible) ... ERROR
+test_ten_unique (test_exterior_spec.ExteriorSpec.test_ten_unique) ... ok
+
+======================================================================
+ERROR: test_dependencies (test_exterior_spec.ExteriorSpec.test_dependencies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cqb-villa-breach/tests/villa_exterior/test_exterior_spec.py", line 10, in test_dependencies
+    for p,h in self.s['base_sha256'].items():self.assertEqual(hashlib.sha256((ROOT/p).read_bytes()).hexdigest(),h,p)
+                                                                             ~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/cqb-villa-breach/assets/environment/villa_living/garden.gltf'
+
+======================================================================
+ERROR: test_reproducible (test_exterior_spec.ExteriorSpec.test_reproducible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cqb-villa-breach/tests/villa_exterior/test_exterior_spec.py", line 7, in test_reproducible
+    def test_reproducible(self):self.assertEqual(gen.build(),self.s)
+                                                 ~~~~~~~~~^^
+  File "/data/cqb-villa-breach/tools/villa_m1/build_exterior_furniture.py", line 18, in build
+    return dict(version=1,stage='m1_exterior_furniture_1',base_sha256={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths},props=p)
+                                                                                        ~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/cqb-villa-breach/assets/environment/villa_living/garden.gltf'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.010s
+
+FAILED (errors=2)

@@ -1,0 +1,49 @@
+{
+  "archive_restored_files": 96,
+  "archive_all_sha256_matched": true,
+  "restored_github_resources": [
+    {
+      "path": "data/levels/villa_living_wing.json",
+      "source_uri": "repo://JadeeJacson/cqb-villa-breach/sha/6c4fb8a58329cddcf3038c2bb7443e2a91617f45/contents/data/levels/villa_living_wing.json",
+      "expected_git_blob": "fe909ee149c97f3faec48d1adee94ebe635ef6ae",
+      "actual_git_blob": "fe909ee149c97f3faec48d1adee94ebe635ef6ae",
+      "matches": true
+    },
+    {
+      "path": "assets/environment/villa_living/joinery.gltf",
+      "source_uri": "repo://JadeeJacson/cqb-villa-breach/sha/6c4fb8a58329cddcf3038c2bb7443e2a91617f45/contents/assets/environment/villa_living/joinery.gltf",
+      "expected_git_blob": "7e231210ab4051770c0db7272e6ce0f26a7456dd",
+      "actual_git_blob": "7e231210ab4051770c0db7272e6ce0f26a7456dd",
+      "matches": true
+    },
+    {
+      "path": "assets/environment/villa_living/shell.gltf",
+      "source_uri": "repo://JadeeJacson/cqb-villa-breach/sha/6c4fb8a58329cddcf3038c2bb7443e2a91617f45/contents/assets/environment/villa_living/shell.gltf",
+      "expected_git_blob": "6ff91605854cd3534c56a2ce323af6c3960528fd",
+      "actual_git_blob": "6ff91605854cd3534c56a2ce323af6c3960528fd",
+      "matches": true
+    },
+    {
+      "path": "scripts/world/villa_living_builder.gd",
+      "source_uri": "repo://JadeeJacson/cqb-villa-breach/sha/6c4fb8a58329cddcf3038c2bb7443e2a91617f45/contents/scripts/world/villa_living_builder.gd",
+      "expected_git_blob": "494b03f620c5f6de18db546b447b5a1e07b61a33",
+      "actual_git_blob": "494b03f620c5f6de18db546b447b5a1e07b61a33",
+      "matches": true
+    },
+    {
+      "path": "assets/environment/villa_living/material_plaster.gltf",
+      "source_uri": "repo://JadeeJacson/cqb-villa-breach/sha/6c4fb8a58329cddcf3038c2bb7443e2a91617f45/contents/assets/environment/villa_living/material_plaster.gltf",
+      "expected_git_blob": "72dded5b59162bf9f8ef081ea133e33aa9b335b5",
+      "actual_git_blob": "72dded5b59162bf9f8ef081ea133e33aa9b335b5",
+      "matches": true
+    },
+    {
+      "path": "assets/environment/villa_living/surfaces.gltf",
+      "source_uri": "repo://JadeeJacson/cqb-villa-breach/sha/6c4fb8a58329cddcf3038c2bb7443e2a91617f45/contents/assets/environment/villa_living/surfaces.gltf",
+      "expected_git_blob": "70376823bfa8f38f3a72b74eb1502f634f71b055",
+      "actual_git_blob": "70376823bfa8f38f3a72b74eb1502f634f71b055",
+      "matches": true
+    }
+  ],
+  "full_clone": false
+}

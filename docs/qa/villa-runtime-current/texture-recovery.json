@@ -1,0 +1,96 @@
+{
+  "scope": "exact processed derivatives recovered from runtime assets",
+  "original_download_cache_recovered": false,
+  "images": [
+    {
+      "file": "oak_normal.jpg",
+      "bytes": 7043,
+      "sha256": "5c528ba1b2f5614b4788620c880e61c8c04bd480beecaa24b1e203759e192a91",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "oak_orm.jpg",
+      "bytes": 22727,
+      "sha256": "f8d508c29e7754edc65390dd5d067e31195935f2350c520ba5aa6e52610c05eb",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "oak_color.jpg",
+      "bytes": 249477,
+      "sha256": "38d8eb4ac34d53138a91ebdef13e65ad5f33a4ed0efa2464455854cb8462ecee",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "walnut_normal.jpg",
+      "bytes": 11585,
+      "sha256": "daaa9676eb52b761de6bd75b483d363612467740394bbbd9ed633b4f5c552552",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "walnut_orm.jpg",
+      "bytes": 88402,
+      "sha256": "4615eb21d5bffdb0c3c5ab8a6daf9c37206fadee58a21a429733fe182c46dc2f",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "walnut_color.jpg",
+      "bytes": 155628,
+      "sha256": "28657444d8e069b4023a32626a6f864f7913c13e9419328cc444a9890af53306",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "linen_normal.jpg",
+      "bytes": 34145,
+      "sha256": "dbdf56463b94bd32753ef1a5c0cb08f0845338967d55d3d613b222c40b37bef7",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "linen_orm.jpg",
+      "bytes": 80451,
+      "sha256": "5515c58366a5b7f061222cf2864b7395ba1866ab90a5595faa9a4e5d9c55801b",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "linen_color.jpg",
+      "bytes": 269370,
+      "sha256": "aa008d3c74d4941ef64cc1800b3e8e7639d629b84d1ffa7445c1dc4ef8d476bf",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "stone_normal.jpg",
+      "bytes": 7457,
+      "sha256": "47cf6384314654221279188b4f3576295acfaf1b2fc4ff4d615066108d88196c",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "stone_orm.jpg",
+      "bytes": 21265,
+      "sha256": "c55d8c4033b2c54d60907ba6e7626b4c02a9ac9288dc44a9bea7646ed4363ac3",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "stone_color.jpg",
+      "bytes": 146941,
+      "sha256": "28e25dd66a49e7695b4d7b16c9b2df59820199fe18ea73731beeaa32ea5ca948",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "plaster_normal.jpg",
+      "bytes": 10697,
+      "sha256": "c357357a58e038868a0c0e290c5b5f8a71746dad61bef060a0382c291cbdabc3",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "plaster_orm.jpg",
+      "bytes": 9407,
+      "sha256": "a9747877672ab873f185de371b1dfbbfbaef1c2fb9c0bb471faa283e0c6c83a2",
+      "origin": "embedded release glTF image; not original download cache"
+    },
+    {
+      "file": "plaster_color.jpg",
+      "bytes": 21973,
+      "sha256": "729dba96c65a7bb7e05c985537fe0bf50162bfeed23aa678526a756de921a95c",
+      "origin": "embedded release glTF image; not original download cache"
+    }
+  ]
+}

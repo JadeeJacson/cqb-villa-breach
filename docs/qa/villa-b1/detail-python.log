@@ -1,0 +1,13 @@
+test_all_doors_have_a_leaf_and_sweep_into_destination (test_basement_spec.BasementSpecTests.test_all_doors_have_a_leaf_and_sweep_into_destination) ... ok
+test_floor_patch_area_conserved (test_basement_spec.BasementSpecTests.test_floor_patch_area_conserved) ... ok
+test_interior_area_and_underground_entry_route (test_basement_spec.BasementSpecTests.test_interior_area_and_underground_entry_route) ... ok
+test_no_room_overlap (test_basement_spec.BasementSpecTests.test_no_room_overlap) ... ok
+test_reproducible_output (test_basement_spec.BasementSpecTests.test_reproducible_output) ... ok
+test_stable_unique_ids_and_positive_boxes (test_basement_spec.BasementSpecTests.test_stable_unique_ids_and_positive_boxes) ... ok
+test_task_room_is_terminal_and_both_entries_connected (test_basement_spec.BasementSpecTests.test_task_room_is_terminal_and_both_entries_connected) ... ok
+test_two_stairs_meet_profile (test_basement_spec.BasementSpecTests.test_two_stairs_meet_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.024s
+
+OK

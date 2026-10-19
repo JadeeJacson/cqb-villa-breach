@@ -1,0 +1,25 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "pr": "https://github.com/JadeeJacson/cqb-villa-breach/pull/19",
+  "base_checkpoint": "4f62689df7629ec8895b9b9eed6d120a6a1cf549",
+  "implementation_checkpoint": "e03f93f7e32a24627a128e56c0b2f965c1bba337",
+  "render": "actual Godot compatibility / llvmpipe, 960x540, shadow atlas2048, no SSAO/glow; environment-only, other floors hidden; no actors or HUD",
+  "source_sha256": {
+    "scripts/world/villa_basement_dressing.gd": "701f502b5d60141f1cc53a9715a76e5a6dc13ef24ea328694204320acd05d71c",
+    "scripts/world/villa_basement_builder.gd": "2f1528c9d483a8e0c72aeed5fb6c18b9a742aef4ed4edae19efcb8ff69fb882d",
+    "scripts/world/villa_basement_encounter.gd": "8506963f759c7c9decbc80d98f63da4e31337737af527c95c2fda19800d5c307",
+    "scripts/dev/capture_basement_art.gd": "0c93cf669f74c43f1e9d6cd9833bf30ac2fe117e9b01e19b038b52de00f297a9",
+    "tests/villa_b1/verify_basement_art.gd": "2f30fcfaf839bb95a29e222905160f3164b86f5de7bee90207120e9c72351a15",
+    "data/levels/villa_basement_m1.json": "3af54c9458ac941e775ed6028ea188a3e72335d96f8c1df137db83237da6e8a7",
+    "data/levels/villa_basement_encounter_m1.json": "109dd597156be4d4671dddc8d8d403f67c41397853a84842f2171b4f4d06d59a"
+  },
+  "image_sha256": {
+    "archive.png": "0814f2fdab15d14d2a3f27ee0258128c37645022606d7c10e7486642f64416aa",
+    "arrival.png": "36a5303fb16618b319449c8a8982f36a78fc26202484bc2a0ed32d60643b7070",
+    "hall.png": "9fdb8dcbf8fd9939407cb0d53c60e2b89f240fee43c70768455282a694dbda59",
+    "lounge.png": "d2bb74840f98f10eee8abef72df612ad6e57b76b245c2952743d58cf3b79d580",
+    "store.png": "fbd83914e7a62c8197e6a8f7ff42a8890785f41ad21ed8ffe4ae0c2c7993d2d0",
+    "utility.png": "321cbcd803aa46d9a887477136297222df0b6112617fb781c05dde80bbe883f6",
+    "wine.png": "cc86819bc02e0dbba10a8303fed4a8f6377a00403e08fa2329f14b196cb765b8"
+  }
+}
