@@ -250,5 +250,53 @@
     "source_checkpoint": "2a940f7cb8a2f8ccdfc46ac2b2caa4b2b274c240",
     "source": "Actual Godot 4.7.2 60Hz frames; sampled every4 steps; 15fps; no synthetic motion",
     "WIP": true
+  },
+  {
+    "name": "v2-complete-death-right-stage12-WIP.gif",
+    "bytes": 528885,
+    "sha256": "2aa3cebaaa15c70ed3628c4dae59e968e368975c916d530e5bd4752f997dea0b",
+    "frames": 129,
+    "duration_ms": 8600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "79037801ed148ca54e14d43ea79d3a6ebbb99cc1",
+    "source": "Actual Godot4.7.2 60Hz physics frames0..512 sampled every4, 15fps. Includes preroll, impact, dropped weapon, freeze and pool growth. No generated/interpolated motion.",
+    "stop_reason": "presentation_settled",
+    "stop_time": 2.65,
+    "WIP": true
+  },
+  {
+    "name": "v2-complete-death-stairs-back-stage12-WIP.gif",
+    "bytes": 364976,
+    "sha256": "485704a45cdaf4822178a2905da0a345d95c009763f35861e5fefb4e46d609ae",
+    "frames": 129,
+    "duration_ms": 8600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "79037801ed148ca54e14d43ea79d3a6ebbb99cc1",
+    "source": "Actual Godot4.7.2 60Hz physics frames0..512 sampled every4, 15fps. Includes preroll, impact, dropped weapon, freeze and pool growth. No generated/interpolated motion.",
+    "stop_reason": "presentation_settled",
+    "stop_time": 3.38333333333333,
+    "WIP": true
+  },
+  {
+    "name": "v2-complete-death-stairs-down-stage12-WIP.gif",
+    "bytes": 463860,
+    "sha256": "5c1795c63591ce976a9aad017814662b2769646e78172055e4982f39cfa2e5b0",
+    "frames": 129,
+    "duration_ms": 8600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "79037801ed148ca54e14d43ea79d3a6ebbb99cc1",
+    "source": "Actual Godot4.7.2 60Hz physics frames0..512 sampled every4, 15fps. Includes preroll, impact, dropped weapon, freeze and pool growth. No generated/interpolated motion.",
+    "stop_reason": "timeout_forced",
+    "stop_time": 4.01666666666666,
+    "WIP": true
   }
 ]

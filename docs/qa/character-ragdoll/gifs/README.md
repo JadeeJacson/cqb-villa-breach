@@ -30,3 +30,6 @@ python restore.py会恢复索引中的全部历史和本阶段动图并校验SHA
 
 ## 阶段11：手臂选择性碰撞与胸部包络
 新增三份真实动图：修复前后裁剪对比、右移完整过程、背向楼梯完整过程。当前共17份；restore.py按索引恢复并校验SHA256。源码2a940f7；未通过项及观察见stage11-review.txt与../OPTIMIZATION-11.md，仍为隔离实验室WIP。
+
+## 阶段12：完整死亡收尾观感版
+新增右移、背向楼梯、面向楼梯三份完整8.6秒实机GIF，包含预演到血泊生长，当前共20份。源码7903780；restore.py按索引恢复并校验。观察与残余问题见stage12-review.txt，完整方案见../OPTIMIZATION-12.md。presentation_settled不是natural，未接正式游戏。
