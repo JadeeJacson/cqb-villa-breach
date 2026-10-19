@@ -144,6 +144,23 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
         simulator.add_child(body)
         PhysicsServer3D.body_set_enable_continuous_collision_detection(body.get_rid(), true)
         bodies[String(entry.part)] = body
+    _bind_joints_current_pose()
+    # No self-collisions. Shapes deliberately overlap at anatomical joints.
+    for body: PhysicalBone3D in bodies.values():
+        for other: PhysicalBone3D in bodies.values():
+            if body != other:
+                body.add_collision_exception_with(other)
+    state = "animated"
+    set_physics_process(false)
+    return ""
+
+func _bind_joints_current_pose() -> void:
+    # PhysicalBone stores parent-local joint frames at construction time.
+    # Rebind only at death, never while simulation is running.
+    for body: PhysicalBone3D in bodies.values():
+        body.joint_type = PhysicalBone3D.JOINT_TYPE_NONE
+    for body: PhysicalBone3D in bodies.values():
+        body.global_transform = skeleton.global_transform * skeleton.get_bone_global_pose(body.get_bone_id()) * body.body_offset
     # Bind parents before joints, including skipped twist bones in MPFB's hierarchy.
     for entry: Dictionary in profile.segments:
         var body: PhysicalBone3D = bodies[String(entry.part)]
@@ -188,14 +205,6 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
                 lower = -upper
             body.set(prefix + "angular_limit_lower", lower)
             body.set(prefix + "angular_limit_upper", upper)
-    # No self-collisions. Shapes deliberately overlap at anatomical joints.
-    for body: PhysicalBone3D in bodies.values():
-        for other: PhysicalBone3D in bodies.values():
-            if body != other:
-                body.add_collision_exception_with(other)
-    state = "animated"
-    set_physics_process(false)
-    return ""
 
 func _is_physical_bone(bone_name: String) -> bool:
     for entry: Dictionary in profile.segments:
@@ -211,6 +220,7 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
     animation_player.pause()
     animation_player.active = false
     skeleton.force_update_all_bone_transforms()
+    _bind_joints_current_pose()
     _base_pose.clear()
     for i in skeleton.get_bone_count():
         _base_pose.append(skeleton.get_bone_pose(i))
