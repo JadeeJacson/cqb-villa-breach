@@ -1,0 +1,50 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: Property agent_radius is ceiled to cell_size voxel units and loses precision.
+     at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:373)
+     GDScript backtrace (most recent call first):
+         [0] _ready (res://scripts/world/villa_rooms/batch1_builder.gd:100)
+         [1] run (res://tests/villa_rooms/verify_batch1.gd:22)
+WARNING: A navigation mesh that uses a `cell_size` of 0.05000000074506 was assigned to a navigation map set to a larger `cell_size` of 0.25.
+This mismatch in cell size can cause rasterization errors with navigation mesh edges on the navigation map.
+The cell size for navigation maps can be changed by using the NavigationServer map_set_cell_size() function.
+The cell size for default navigation maps can also be changed in the project settings.
+This warning can be toggled under 'navigation/3d/warnings/navmesh_cell_size_mismatch' in the project settings.
+     at: set_navigation_mesh (modules/navigation_3d/nav_region_3d.cpp:110)
+WARNING: A navigation mesh that uses a `cell_height` of 0.05000000074506 was assigned to a navigation map set to a larger `cell_height` of 0.25.
+This mismatch in cell height can cause rasterization errors with navigation mesh edges on the navigation map.
+The cell height for navigation maps can be changed by using the NavigationServer map_set_cell_height() function.
+The cell height for default navigation maps can also be changed in the project settings.
+This warning can be toggled under 'navigation/3d/warnings/navmesh_cell_size_mismatch' in the project settings.
+     at: set_navigation_mesh (modules/navigation_3d/nav_region_3d.cpp:113)
+ROOM_READY polygons=39 box_colliders=31
+PASS room baked actual static colliders
+PASS three owned practical lights
+PASS no trimesh furniture collisions
+PASS all ten furnished room modules loaded
+PASS local Low postprocessing
+PASS local Low preserves room shadow flags
+PASS production Player capsule unchanged
+PASS production Buddy navigation defaults unchanged
+PASS closed real door blocks production Player
+PASS production door swing completes with imported leaf
+PASS Player actual landing -> inside
+FAIL Buddy actual landing -> inside
+PASS Player actual inside -> landing
+FAIL Buddy actual inside -> landing
+PASS Player actual inside -> bedfoot
+PASS Buddy actual inside -> bedfoot
+PASS Player actual bedfoot -> inside
+PASS Buddy actual bedfoot -> inside
+FAIL Player actual inside -> window
+FAIL Buddy actual inside -> window
+FAIL Player actual window -> inside
+FAIL Buddy actual window -> inside
+PASS Player actual bedfoot -> wardrobe
+PASS Buddy actual bedfoot -> wardrobe
+PASS Player actual wardrobe -> bedfoot
+PASS Buddy actual wardrobe -> bedfoot
+PASS production door closes
+ROOM_VERIFY {"failed":6,"passed":21,"routes":[{"buddy":{"end":"(5.2, 3.40093, -5.429988)","goal_error":0.970011711120605,"max_step":0.0584290288388729,"ok":false,"physics_frames":27,"recovery_events":0,"whole_capsule_crossed":false},"from":"landing","player":{"end":"(5.2, 3.400313, -6.240099)","goal_error":0.159901142120361,"max_step":0.0599803924560547,"ok":true,"path_points":10,"physics_frames":44},"to":"inside"},{"buddy":{"end":"(5.2, 3.400805, -4.870009)","goal_error":0.970008850097656,"max_step":0.0641182065010071,"ok":false,"physics_frames":29,"recovery_events":0,"whole_capsule_crossed":false},"from":"inside","player":{"end":"(5.2, 3.400313, -4.059908)","goal_error":0.159907817840576,"max_step":0.0599808692932129,"ok":true,"path_points":10,"physics_frames":46},"to":"landing"},{"buddy":{"end":"(3.653338, 3.400932, -6.894482)","goal_error":1.00109708309174,"max_step":0.0638461112976074,"ok":true,"physics_frames":30,"recovery_events":0,"whole_capsule_crossed":true},"from":"inside","player":{"end":"(2.819206, 3.399922, -7.160864)","goal_error":0.125465929508209,"max_step":0.0599862560629845,"ok":true,"path_points":7,"physics_frames":48},"to":"bedfoot"},{"buddy":{"end":"(4.26515, 3.400935, -6.699152)","goal_error":0.981547832489014,"max_step":0.0641179978847504,"ok":true,"physics_frames":31,"recovery_events":0,"whole_capsule_crossed":true},"from":"bedfoot","player":{"end":"(5.100163, 3.400313, -6.431952)","goal_error":0.104825168848038,"max_step":0.0599890351295471,"ok":true,"path_points":7,"physics_frames":49},"to":"inside"},{"buddy":{"end":"(4.092927, 3.400935, -8.932423)","goal_error":1.28049731254578,"max_step":0.0641181245446205,"ok":false,"physics_frames":900,"recovery_events":0,"whole_capsule_crossed":true},"from":"inside","player":{"end":"(4.145677, 3.399922, -8.641825)","goal_error":1.50757384300232,"max_step":0.0599870271980762,"ok":false,"path_points":9,"physics_frames":48},"to":"window"},{"buddy":{"end":"(4.700797, 3.400932, -9.707254)","goal_error":3.34471750259399,"max_step":0.0641181915998459,"ok":false,"physics_frames":900,"recovery_events":2,"whole_capsule_crossed":true},"from":"window","player":{"end":"(4.653213, 3.400944, -9.680617)","goal_error":3.32587218284607,"max_step":0.0447142161428928,"ok":false,"path_points":9,"physics_frames":900},"to":"inside"},{"buddy":{"end":"(2.592372, 3.400934, -7.150289)","goal_error":0.964713096618652,"max_step":0.0638458132743835,"ok":true,"physics_frames":4,"recovery_events":0,"whole_capsule_crossed":true},"from":"bedfoot","player":{"end":"(1.904268, 3.400313, -6.661391)","goal_error":0.12099864333868,"max_step":0.0586657226085663,"ok":true,"path_points":2,"physics_frames":21},"to":"wardrobe"},{"buddy":{"end":"(1.894844, 3.400934, -6.662067)","goal_error":0.968322098255157,"max_step":0.0638459101319313,"ok":true,"physics_frames":4,"recovery_events":0,"whole_capsule_crossed":true},"from":"wardrobe","player":{"end":"(2.60375, 3.400313, -7.136585)","goal_error":0.115262530744076,"max_step":0.0587323904037476,"ok":true,"path_points":2,"physics_frames":23},"to":"bedfoot"}],"scope":"isolated fixture: actual Player input and Buddy production motor/physics with directed destination; not full squad command tree"}
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

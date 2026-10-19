@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ROOM_READY polygons=50 box_colliders=20
+PASS room baked actual static colliders
+PASS three owned practical lights
+PASS no trimesh furniture collisions
+PASS all ten furnished room modules loaded
+PASS local Low postprocessing
+PASS local Low preserves room shadow flags
+PASS production Player capsule unchanged
+PASS production Buddy navigation defaults unchanged
+PASS closed real door blocks production Player
+PASS production Player interaction ray hits new door
+PASS production interact tap cracks imported door
+PASS production flashlight action toggles real light
+PASS production door swing completes with imported leaf
+PASS Player actual landing -> inside
+PASS Buddy actual landing -> inside
+PASS Player actual inside -> landing
+PASS Buddy actual inside -> landing
+PASS Player actual inside -> bedfoot
+PASS Buddy actual inside -> bedfoot
+PASS Player actual bedfoot -> inside
+PASS Buddy actual bedfoot -> inside
+PASS Player actual inside -> window
+PASS Buddy actual inside -> window
+PASS Player actual window -> inside
+PASS Buddy actual window -> inside
+PASS Player actual bedfoot -> wardrobe
+PASS Buddy actual bedfoot -> wardrobe
+PASS Player actual wardrobe -> bedfoot
+PASS Buddy actual wardrobe -> bedfoot
+PASS production door closes
+ROOM_VERIFY {"failed":0,"passed":30,"quality":"Low","routes":[{"buddy":{"end":"(5.2, 3.400784, -5.766658)","goal_error":0.983342170715332,"max_step":0.058618325740099,"ok":true,"physics_frames":40,"recovery_events":0,"whole_capsule_crossed":true},"from":"landing","player":{"end":"(5.2, 3.399922, -6.620009)","goal_error":0.129990577697754,"max_step":0.0599980354309082,"ok":true,"path_points":12,"physics_frames":57},"to":"inside"},{"buddy":{"end":"(5.2, 3.400829, -4.483331)","goal_error":0.983330726623535,"max_step":0.0638461112976074,"ok":true,"physics_frames":42,"recovery_events":0,"whole_capsule_crossed":true},"from":"inside","player":{"end":"(5.2, 3.400313, -3.629998)","goal_error":0.129997968673706,"max_step":0.0599982738494873,"ok":true,"path_points":12,"physics_frames":59},"to":"landing"},{"buddy":{"end":"(3.65063, 3.400831, -7.028843)","goal_error":0.96591454744339,"max_step":0.0638461112976074,"ok":true,"physics_frames":29,"recovery_events":0,"whole_capsule_crossed":true},"from":"inside","player":{"end":"(2.852112, 3.400313, -7.170518)","goal_error":0.154942393302917,"max_step":0.059975903481245,"ok":true,"path_points":12,"physics_frames":46},"to":"bedfoot"},{"buddy":{"end":"(4.205802, 3.400814, -6.928955)","goal_error":1.01017534732819,"max_step":0.0638458579778671,"ok":true,"physics_frames":29,"recovery_events":0,"whole_capsule_crossed":true},"from":"bedfoot","player":{"end":"(5.062125, 3.400313, -6.774834)","goal_error":0.140093713998795,"max_step":0.0599842518568039,"ok":true,"path_points":12,"physics_frames":47},"to":"inside"},{"buddy":{"end":"(4.918574, 3.40081, -9.038288)","goal_error":0.968994081020355,"max_step":0.0638459101319313,"ok":true,"physics_frames":42,"recovery_events":0,"whole_capsule_crossed":true},"from":"inside","player":{"end":"(4.815901, 3.399922, -9.886903)","goal_error":0.114209540188313,"max_step":0.0599960535764694,"ok":true,"path_points":7,"physics_frames":59},"to":"window"},{"buddy":{"end":"(5.076884, 3.400825, -7.75031)","goal_error":1.00785791873932,"max_step":0.064117968082428,"ok":true,"physics_frames":42,"recovery_events":0,"whole_capsule_crossed":true},"from":"window","player":{"end":"(5.181108, 3.399922, -6.903352)","goal_error":0.154511541128159,"max_step":0.0599981583654881,"ok":true,"path_points":7,"physics_frames":59},"to":"inside"},{"buddy":{"end":"(2.659773, 3.400835, -7.112325)","goal_error":1.00084257125854,"max_step":0.0641182139515877,"ok":true,"physics_frames":2,"recovery_events":0,"whole_capsule_crossed":true},"from":"bedfoot","player":{"end":"(1.928118, 3.400313, -6.676392)","goal_error":0.149164393544197,"max_step":0.0585172772407532,"ok":true,"path_points":5,"physics_frames":21},"to":"wardrobe"},{"buddy":{"end":"(1.892812, 3.400825, -6.665252)","goal_error":0.968250095844269,"max_step":0.0641179606318474,"ok":true,"physics_frames":4,"recovery_events":0,"whole_capsule_crossed":true},"from":"wardrobe","player":{"end":"(2.603698, 3.400313, -7.136723)","goal_error":0.115230202674866,"max_step":0.0587320923805237,"ok":true,"path_points":5,"physics_frames":23},"to":"bedfoot"}],"scope":"isolated fixture: actual Player input and Buddy production motor/physics with directed destination; not full squad command tree"}

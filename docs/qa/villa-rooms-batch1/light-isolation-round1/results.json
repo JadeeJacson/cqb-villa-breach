@@ -1,0 +1,42 @@
+{
+  "failures": 3,
+  "results": [
+    {
+      "diagnostic_receiver": "(5.0, 5.5, -11.0)",
+      "intact_balanced_luma": 0.0,
+      "intact_low_luma": 0.0,
+      "lamp": "BedroomPendant",
+      "leak_fraction": 0.0,
+      "light_off_luma": 0.0,
+      "ok": false,
+      "positive_control_delta": 0.00877603549548552,
+      "wall": "RoomNorthB",
+      "wall_removed_luma": 0.00877603549548552
+    },
+    {
+      "diagnostic_receiver": "(-0.5, 4.42, -9.8)",
+      "intact_balanced_luma": 0.0,
+      "intact_low_luma": 0.0,
+      "lamp": "BedroomBedsideW",
+      "leak_fraction": 0.0,
+      "light_off_luma": 0.0,
+      "ok": false,
+      "positive_control_delta": 0.0,
+      "wall": "RoomWest",
+      "wall_removed_luma": 0.0
+    },
+    {
+      "diagnostic_receiver": "(4.4, 4.42, -11.0)",
+      "intact_balanced_luma": 0.0,
+      "intact_low_luma": 0.0,
+      "lamp": "BedroomBedsideE",
+      "leak_fraction": 0.0,
+      "light_off_luma": 0.0,
+      "ok": false,
+      "positive_control_delta": 0.0,
+      "wall": "RoomNorthB",
+      "wall_removed_luma": 0.0
+    }
+  ],
+  "scope": "Diagnostic receivers outside real imported walls; camera on illuminated receiver side. Only named wall hidden for positive counterexample."
+}

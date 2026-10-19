@@ -57,6 +57,8 @@ func setup(host_node: Node3D, game_manager, builder, mission: int, choice: int) 
     map_script = builder
     op = clampi(choice, 0, Objectives.count() - 1)
     row = Scenarios.lookup(mission, op)
+    if builder.has_method("configure_scenario"):
+        row = builder.configure_scenario(row, host_node)
     op = int(row.get("op", op))          # 这张图没排这种玩法时，表会把它夹回清剿
 
 func _ready() -> void:
@@ -85,7 +87,7 @@ func _on_run_started() -> void:
 
 ## 只有清剿之外的玩法接管收工判据
 func takes_over_clear_rule() -> bool:
-    return Objectives.replaces_clear(op)
+    return bool(row.get("villa_extraction",false)) or Objectives.replaces_clear(op)
 
 
 func snapshot() -> Dictionary:
@@ -119,6 +121,10 @@ func evidence_need() -> int:
 
 
 func is_complete() -> bool:
+    if bool(row.get("villa_extraction",false)):
+        var actor:=get_tree().get_first_node_in_group("player") as Node3D
+        var zone: Dictionary=row.exfil
+        return actor!=null and Objectives.sweep_done(_gi("_handled"),_gi("enemy_total")) and _gi("evidence_taken")>=_gi("evidence_total") and Objectives.inside_zone(actor.global_position,zone.center,zone.radius,GameState.mission)
     return Objectives.is_complete(op, snapshot())
 
 
@@ -257,7 +263,7 @@ func rein_ref() -> Node:
 # ============================================================
 
 func _build_markers() -> void:
-    if op == Objectives.RESCUE:
+    if op == Objectives.RESCUE or bool(row.get("villa_extraction",false)):
         var z: Dictionary = row.get("exfil", {})
         if not z.is_empty():
             _ring(z["center"] as Vector3, float(z["radius"]),
@@ -318,6 +324,8 @@ func _beam(at: Vector3, col: Color) -> void:
 ## 分段符「　·　」是与 hud.gd:_process 的切法绑定的契约：改这里必须同时改那里。
 ## （hud 用 split("　·　")，所以这里别换成半角空格，否则整行会挤进主目标那一栏。）
 func objective_line() -> String:
+    if bool(row.get("villa_extraction",false)):
+        return "制服 %d/%d　·　物证 %d/%d　·　前院绿圈撤离" % [_gi("_handled"),_gi("enemy_total"),_gi("evidence_taken"),_gi("evidence_total")]
     match op:
         Objectives.RESCUE:
             var tied := _tied_hostages()

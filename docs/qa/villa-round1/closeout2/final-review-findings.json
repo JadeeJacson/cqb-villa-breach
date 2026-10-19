@@ -1,0 +1,21 @@
+{
+  "production_commit": "ce8429c49f4a50bcf334dcd1b2cf84514bdac49d",
+  "normal_images": 82,
+  "diagnostic_inspection_images": 60,
+  "all_142_manually_viewed": true,
+  "raw_metadata_conditions_verified": true,
+  "findings": [
+    "Latest both-side normal full-open gallery-lounge aperture has no crossing rail; outside rail remains in wider context. Triangle test14/0 independently checks removal and preservation.",
+    "Latest B1 both-side normal closed/open images show knobs/hinge edge; inspection light images disclose simple material and attached geometry, not normal lighting. Geometry98/0 verifies original latch/collision and pose following.",
+    "Near arrival-lounge from-side framing crops header: pair prior wider context and current to-side/open view.",
+    "External study/storage close views crop header; prior wide view + near threshold and upper details retained. Original physical stair guard not hidden.",
+    "No new obvious severe leaf/frame/support penetration in shown static poses. Static images are not dynamic AI/navigation/gameplay tests."
+  ],
+  "open_limits": [
+    "finite-platform outside black environment not repaired, not user-accepted final art",
+    "some fixture soft-shadow edge grain remains; actual fixture projections not removed blindly",
+    "AudioStream/ObjectDB teardown warning root cause not fixed; Dummy audio is not audio acceptance",
+    "Windows target GPU/performance, active AI/combat, dynamic navigation/audio and3 complete loops not accepted"
+  ],
+  "matrix_state": "Existing480-row CSV unchanged:388 blocked/92 physical passed. Candidate evidence write-back blocked by safety reviewer, awaiting user approval. No assertion or threshold changed."
+}

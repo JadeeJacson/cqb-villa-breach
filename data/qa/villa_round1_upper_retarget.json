@@ -1,0 +1,26 @@
+[
+  {
+    "id": "region--villa.upper--stand",
+    "check_id": "region/villa.upper/stand",
+    "region": "villa.upper",
+    "view": "stand",
+    "position": [
+      7.5,
+      5.02,
+      -4.1
+    ],
+    "target": [
+      7.5,
+      2.4,
+      1.0
+    ],
+    "candidates": [
+      [
+        7.5,
+        5.02,
+        -4.1
+      ]
+    ],
+    "retarget_reason": "Use actual authored probe.upper landing anchor and look down real StairFlight, not generic wall corner."
+  }
+]

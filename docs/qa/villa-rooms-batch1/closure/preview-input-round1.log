@@ -1,0 +1,138 @@
+WorkerThreadPool: 2 threads, 1 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://scripts/core/event_bus.gd remapped: res://scripts/core/event_bus.gd
+Completed load for: 'res://scripts/core/event_bus.gd' remapped 'res://scripts/core/event_bus.gd' at thread -1
+Loading resource: res://scripts/core/sound_bus.gd remapped: res://scripts/core/sound_bus.gd
+Completed load for: 'res://scripts/core/sound_bus.gd' remapped 'res://scripts/core/sound_bus.gd' at thread -1
+Loading resource: res://scripts/core/audio_manager.gd remapped: res://scripts/core/audio_manager.gd
+Completed load for: 'res://scripts/core/audio_manager.gd' remapped 'res://scripts/core/audio_manager.gd' at thread -1
+Loaded system CA certificates
+Loading resource: res://tests/villa_rooms/verify_preview_input.tscn remapped: res://tests/villa_rooms/verify_preview_input.tscn
+Loading resource: res://tests/villa_rooms/verify_preview_input.gd remapped: res://tests/villa_rooms/verify_preview_input.gd
+Loading resource: res://scenes/dev/villa_rooms/north_bedroom.tscn remapped: res://scenes/dev/villa_rooms/north_bedroom.tscn
+Loading resource: res://scripts/world/villa_rooms/preview_batch1.gd remapped: res://scripts/world/villa_rooms/preview_batch1.gd
+Completed load for: 'res://scripts/world/villa_rooms/preview_batch1.gd' remapped 'res://scripts/world/villa_rooms/preview_batch1.gd' at thread -1
+Completed load for: 'res://scenes/dev/villa_rooms/north_bedroom.tscn' remapped 'res://scenes/dev/villa_rooms/north_bedroom.tscn' at thread -1
+Completed load for: 'res://tests/villa_rooms/verify_preview_input.gd' remapped 'res://tests/villa_rooms/verify_preview_input.gd' at thread -1
+Completed load for: 'res://tests/villa_rooms/verify_preview_input.tscn' remapped 'res://tests/villa_rooms/verify_preview_input.tscn' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_oak.gltf remapped: res://assets/environment/villa_rooms/batch1/material_oak.gltf
+Loading resource: res://.godot/imported/material_oak.gltf-ea9e92a1e12a7327b48ac1e861eea38f.scn remapped: res://.godot/imported/material_oak.gltf-ea9e92a1e12a7327b48ac1e861eea38f.scn
+Loading resource: res://assets/environment/villa_rooms/batch1/material_oak_oak_color.jpg remapped: res://assets/environment/villa_rooms/batch1/material_oak_oak_color.jpg
+Loading resource: res://.godot/imported/material_oak_oak_color.jpg-8b283965a0d874722251bb3f36666831.ctex remapped: res://.godot/imported/material_oak_oak_color.jpg-8b283965a0d874722251bb3f36666831.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_oak_oak_color.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_oak_oak_color.jpg' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_oak_oak_orm.jpg remapped: res://assets/environment/villa_rooms/batch1/material_oak_oak_orm.jpg
+Loading resource: res://.godot/imported/material_oak_oak_orm.jpg-b795490545bd78c796df41a9eda79bf3.ctex remapped: res://.godot/imported/material_oak_oak_orm.jpg-b795490545bd78c796df41a9eda79bf3.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_oak_oak_orm.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_oak_oak_orm.jpg' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_oak_oak_normal.jpg remapped: res://assets/environment/villa_rooms/batch1/material_oak_oak_normal.jpg
+Loading resource: res://.godot/imported/material_oak_oak_normal.jpg-a35757f0c432e320ee0c9b5e8faf4673.ctex remapped: res://.godot/imported/material_oak_oak_normal.jpg-a35757f0c432e320ee0c9b5e8faf4673.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_oak_oak_normal.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_oak_oak_normal.jpg' at thread -1
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_oak.gltf' remapped 'res://assets/environment/villa_rooms/batch1/material_oak.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_walnut.gltf remapped: res://assets/environment/villa_rooms/batch1/material_walnut.gltf
+Loading resource: res://.godot/imported/material_walnut.gltf-5eec2f3b73e23f0f1ed5b02a5af87dc6.scn remapped: res://.godot/imported/material_walnut.gltf-5eec2f3b73e23f0f1ed5b02a5af87dc6.scn
+Loading resource: res://assets/environment/villa_rooms/batch1/material_walnut_walnut_color.jpg remapped: res://assets/environment/villa_rooms/batch1/material_walnut_walnut_color.jpg
+Loading resource: res://.godot/imported/material_walnut_walnut_color.jpg-399fb0a8226a9e8045d5395c2921ea6d.ctex remapped: res://.godot/imported/material_walnut_walnut_color.jpg-399fb0a8226a9e8045d5395c2921ea6d.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_walnut_walnut_color.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_walnut_walnut_color.jpg' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_walnut_walnut_orm.jpg remapped: res://assets/environment/villa_rooms/batch1/material_walnut_walnut_orm.jpg
+Loading resource: res://.godot/imported/material_walnut_walnut_orm.jpg-ba61f328cbff694ac14e3214f752187d.ctex remapped: res://.godot/imported/material_walnut_walnut_orm.jpg-ba61f328cbff694ac14e3214f752187d.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_walnut_walnut_orm.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_walnut_walnut_orm.jpg' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_walnut_walnut_normal.jpg remapped: res://assets/environment/villa_rooms/batch1/material_walnut_walnut_normal.jpg
+Loading resource: res://.godot/imported/material_walnut_walnut_normal.jpg-fdf5da657b8f7e481b00f70b4c3b5b13.ctex remapped: res://.godot/imported/material_walnut_walnut_normal.jpg-fdf5da657b8f7e481b00f70b4c3b5b13.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_walnut_walnut_normal.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_walnut_walnut_normal.jpg' at thread -1
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_walnut.gltf' remapped 'res://assets/environment/villa_rooms/batch1/material_walnut.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_linen.gltf remapped: res://assets/environment/villa_rooms/batch1/material_linen.gltf
+Loading resource: res://.godot/imported/material_linen.gltf-0762fd744a10fef6bb08c1f1c6a7b13c.scn remapped: res://.godot/imported/material_linen.gltf-0762fd744a10fef6bb08c1f1c6a7b13c.scn
+Loading resource: res://assets/environment/villa_rooms/batch1/material_linen_linen_color.jpg remapped: res://assets/environment/villa_rooms/batch1/material_linen_linen_color.jpg
+Loading resource: res://.godot/imported/material_linen_linen_color.jpg-32d17753b2c421137bed27d0b5809034.ctex remapped: res://.godot/imported/material_linen_linen_color.jpg-32d17753b2c421137bed27d0b5809034.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_linen_linen_color.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_linen_linen_color.jpg' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_linen_linen_orm.jpg remapped: res://assets/environment/villa_rooms/batch1/material_linen_linen_orm.jpg
+Loading resource: res://.godot/imported/material_linen_linen_orm.jpg-6f890e7cb26b91df9259ec28d515fdfd.ctex remapped: res://.godot/imported/material_linen_linen_orm.jpg-6f890e7cb26b91df9259ec28d515fdfd.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_linen_linen_orm.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_linen_linen_orm.jpg' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_linen_linen_normal.jpg remapped: res://assets/environment/villa_rooms/batch1/material_linen_linen_normal.jpg
+Loading resource: res://.godot/imported/material_linen_linen_normal.jpg-dfe59d96549a64dd362394757f47f020.ctex remapped: res://.godot/imported/material_linen_linen_normal.jpg-dfe59d96549a64dd362394757f47f020.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_linen_linen_normal.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_linen_linen_normal.jpg' at thread -1
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_linen.gltf' remapped 'res://assets/environment/villa_rooms/batch1/material_linen.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_stone.gltf remapped: res://assets/environment/villa_rooms/batch1/material_stone.gltf
+Loading resource: res://.godot/imported/material_stone.gltf-a0cd96a0ee27d9e2d14bbf8846f36321.scn remapped: res://.godot/imported/material_stone.gltf-a0cd96a0ee27d9e2d14bbf8846f36321.scn
+Loading resource: res://assets/environment/villa_rooms/batch1/material_stone_stone_color.jpg remapped: res://assets/environment/villa_rooms/batch1/material_stone_stone_color.jpg
+Loading resource: res://.godot/imported/material_stone_stone_color.jpg-a5d81a3bcd4a40f2d1f3cf0f17c1ea9a.ctex remapped: res://.godot/imported/material_stone_stone_color.jpg-a5d81a3bcd4a40f2d1f3cf0f17c1ea9a.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_stone_stone_color.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_stone_stone_color.jpg' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_stone_stone_orm.jpg remapped: res://assets/environment/villa_rooms/batch1/material_stone_stone_orm.jpg
+Loading resource: res://.godot/imported/material_stone_stone_orm.jpg-5f85d050dee12b04bc4ed2c711483287.ctex remapped: res://.godot/imported/material_stone_stone_orm.jpg-5f85d050dee12b04bc4ed2c711483287.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_stone_stone_orm.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_stone_stone_orm.jpg' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_stone_stone_normal.jpg remapped: res://assets/environment/villa_rooms/batch1/material_stone_stone_normal.jpg
+Loading resource: res://.godot/imported/material_stone_stone_normal.jpg-c89c9e5d148d8607862c7c6e15dc316e.ctex remapped: res://.godot/imported/material_stone_stone_normal.jpg-c89c9e5d148d8607862c7c6e15dc316e.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_stone_stone_normal.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_stone_stone_normal.jpg' at thread -1
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_stone.gltf' remapped 'res://assets/environment/villa_rooms/batch1/material_stone.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_plaster.gltf remapped: res://assets/environment/villa_rooms/batch1/material_plaster.gltf
+Loading resource: res://.godot/imported/material_plaster.gltf-e659bd0fe2b807bec84a850a4cec4db3.scn remapped: res://.godot/imported/material_plaster.gltf-e659bd0fe2b807bec84a850a4cec4db3.scn
+Loading resource: res://assets/environment/villa_rooms/batch1/material_plaster_plaster_color.jpg remapped: res://assets/environment/villa_rooms/batch1/material_plaster_plaster_color.jpg
+Loading resource: res://.godot/imported/material_plaster_plaster_color.jpg-0b52fcc012e7c1e8b1f349375790d6fd.ctex remapped: res://.godot/imported/material_plaster_plaster_color.jpg-0b52fcc012e7c1e8b1f349375790d6fd.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_plaster_plaster_color.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_plaster_plaster_color.jpg' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_plaster_plaster_orm.jpg remapped: res://assets/environment/villa_rooms/batch1/material_plaster_plaster_orm.jpg
+Loading resource: res://.godot/imported/material_plaster_plaster_orm.jpg-6f2e0366240226591d49d04b6a04b875.ctex remapped: res://.godot/imported/material_plaster_plaster_orm.jpg-6f2e0366240226591d49d04b6a04b875.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_plaster_plaster_orm.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_plaster_plaster_orm.jpg' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/material_plaster_plaster_normal.jpg remapped: res://assets/environment/villa_rooms/batch1/material_plaster_plaster_normal.jpg
+Loading resource: res://.godot/imported/material_plaster_plaster_normal.jpg-656ef42442d84e8031c028849c45ea41.ctex remapped: res://.godot/imported/material_plaster_plaster_normal.jpg-656ef42442d84e8031c028849c45ea41.ctex
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_plaster_plaster_normal.jpg' remapped 'res://assets/environment/villa_rooms/batch1/material_plaster_plaster_normal.jpg' at thread -1
+Completed load for: 'res://assets/environment/villa_rooms/batch1/material_plaster.gltf' remapped 'res://assets/environment/villa_rooms/batch1/material_plaster.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_shell.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_shell.gltf
+Loading resource: res://.godot/imported/bedroom_shell.gltf-c3009bfb282144ab705405cf73a27f31.scn remapped: res://.godot/imported/bedroom_shell.gltf-c3009bfb282144ab705405cf73a27f31.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_shell.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_shell.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_joinery.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_joinery.gltf
+Loading resource: res://.godot/imported/bedroom_joinery.gltf-c5c64729d7e1c6aff0847586d5c4029b.scn remapped: res://.godot/imported/bedroom_joinery.gltf-c5c64729d7e1c6aff0847586d5c4029b.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_joinery.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_joinery.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_curtains.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_curtains.gltf
+Loading resource: res://.godot/imported/bedroom_curtains.gltf-78cf09abcb5812baa6d4819794903fab.scn remapped: res://.godot/imported/bedroom_curtains.gltf-78cf09abcb5812baa6d4819794903fab.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_curtains.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_curtains.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_bed.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_bed.gltf
+Loading resource: res://.godot/imported/bedroom_bed.gltf-613c04ca1e6f72c7f47925fe5f0b2ca9.scn remapped: res://.godot/imported/bedroom_bed.gltf-613c04ca1e6f72c7f47925fe5f0b2ca9.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_bed.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_bed.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_nightstands.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_nightstands.gltf
+Loading resource: res://.godot/imported/bedroom_nightstands.gltf-b0aef1f1cf27d02a6fdcdafa972d36ef.scn remapped: res://.godot/imported/bedroom_nightstands.gltf-b0aef1f1cf27d02a6fdcdafa972d36ef.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_nightstands.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_nightstands.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_luminaires.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_luminaires.gltf
+Loading resource: res://.godot/imported/bedroom_luminaires.gltf-197e110782136e6c6ad540b96e1a183c.scn remapped: res://.godot/imported/bedroom_luminaires.gltf-197e110782136e6c6ad540b96e1a183c.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_luminaires.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_luminaires.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_wardrobe.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_wardrobe.gltf
+Loading resource: res://.godot/imported/bedroom_wardrobe.gltf-22005fcd06922361df3b711e9251be70.scn remapped: res://.godot/imported/bedroom_wardrobe.gltf-22005fcd06922361df3b711e9251be70.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_wardrobe.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_wardrobe.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_console.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_console.gltf
+Loading resource: res://.godot/imported/bedroom_console.gltf-5dccdd601be32adf68286715ac6c9112.scn remapped: res://.godot/imported/bedroom_console.gltf-5dccdd601be32adf68286715ac6c9112.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_console.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_console.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_details.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_details.gltf
+Loading resource: res://.godot/imported/bedroom_details.gltf-99d58d6b0656ac39a6bc7a6e4777ac5f.scn remapped: res://.godot/imported/bedroom_details.gltf-99d58d6b0656ac39a6bc7a6e4777ac5f.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_details.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_details.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_rug.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_rug.gltf
+Loading resource: res://.godot/imported/bedroom_rug.gltf-62ae359143d49c1bd47b00554035b1c3.scn remapped: res://.godot/imported/bedroom_rug.gltf-62ae359143d49c1bd47b00554035b1c3.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_rug.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_rug.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_door_leaf.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_door_leaf.gltf
+Loading resource: res://.godot/imported/bedroom_door_leaf.gltf-abb9a9232579ff218a762add9f05f6a3.scn remapped: res://.godot/imported/bedroom_door_leaf.gltf-abb9a9232579ff218a762add9f05f6a3.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_door_leaf.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_door_leaf.gltf' at thread -1
+ROOM_READY polygons=50 box_colliders=20
+PASS preview instantiates real production actors
+PASS preview actual navigation bake ready
+PASS preview starts Balanced
+PASS viewport F6 switches actual preview Low
+PASS preview Low preserves all three owned shadow flags
+PASS viewport F6 returns actual preview Balanced
+PASS viewport F7 disables actual room lights
+PASS F7 disables practical surface emission
+PASS viewport F7 restores room lights
+PASS viewport dispatch reaches production flashlight handler
+PASS preview Escape releases mouse only
+PASS preview states standalone scope
+PASS preview does not rewrite production input bindings
+PASS preview QA shutdown frees transient players
+PREVIEW_INPUT_VERIFY {"failed":0,"passed":14,"scope":"actual standalone preview viewport events; not main menu, task chain or full game","stopped_players":1}
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"

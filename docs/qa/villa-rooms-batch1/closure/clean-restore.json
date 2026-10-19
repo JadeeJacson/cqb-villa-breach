@@ -1,0 +1,26 @@
+{
+  "runs": [
+    {
+      "command": [
+        "python",
+        "/data/closure/clean-restore/tools/art/villa_rooms/restore_sources.py"
+      ],
+      "exit_code": 0,
+      "stdout": "RESTORED_EXACT_EDITABLE_SOURCE /data/closure/clean-restore/art_sources/villa_rooms/batch1/north_bedroom.generated.blend 8d8e613dfadacdf99ab29021e5484d3459f900820a8f5b5cace57805973ac0a7\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "/data/closure/clean-restore/tests/villa_rooms/restore_evidence.py"
+      ],
+      "exit_code": 0,
+      "stdout": "RESTORED_EXACT_NATIVE_EVIDENCE 49 files\n",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": "8d8e613dfadacdf99ab29021e5484d3459f900820a8f5b5cace57805973ac0a7",
+  "identical_restored_pngs": 49,
+  "unchanged_baseline_files": 40,
+  "scope": "Clean directory exact binary source/evidence restoration and local baseline hashes; not complete clone/full-game import."
+}

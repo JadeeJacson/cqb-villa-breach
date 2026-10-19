@@ -1,0 +1,6 @@
+4.7.2.stable.official.ed1daf0bf
+[VILLA-PRACTICALS] checks=50 failed=0
+[EXTERIOR-PREVIEW] checks=11 failed=0
+[VISUAL-QUALITY] checks=8 failed=0
+Logs: /data/cqb-qa/repro-run
+Dummy audio; no listening/AI/combat/mission/FPS acceptance. Read images manually.

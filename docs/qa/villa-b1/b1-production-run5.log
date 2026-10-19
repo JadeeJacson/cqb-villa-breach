@@ -1,0 +1,1028 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   whole villa + B1 imports and constructs
+  OK   production closed leaf blocks b1.p.arrival_wine
+  OK   production closed leaf blocks b1.p.arrival_lounge
+  OK   production closed leaf blocks b1.p.arrival_store
+  OK   production closed leaf blocks b1.p.store_hall
+  OK   production closed leaf blocks b1.p.hall_wine
+  OK   production closed leaf blocks b1.p.store_utility
+  OK   production closed leaf blocks b1.p.hall_target
+  OK   production closed leaf blocks b1.p.outside_utility
+  OK   production door open p.entry
+  OK   production door open service.front
+  OK   production door open service.dining_kitchen
+  OK   production door open service.kitchen_hall
+  OK   production door open service.kitchen_garage
+  OK   production door open service.side
+  OK   production door open service.hall_utility
+  OK   production door open service.rear
+  OK   production door open m1.living_hall
+  OK   production door open m1.hall_courtyard
+  OK   production door open m1.hall_study
+  OK   production door open m1.hall_storage
+  OK   production door open m1.study_yard
+  OK   production door open m1.storage_yard
+  OK   production door open m1.hall_bedroom_b
+  OK   production door open m1.hall_bath
+  OK   production door open m1.hall_master
+  OK   production door open m1.master_closet
+  OK   production door open m1.master_bath
+  OK   production door open m1.gallery_lounge
+  OK   production door open m1.lounge_terrace
+  OK   production door open m1.gallery_north_bedroom
+  OK   production door open b1.p.arrival_wine
+  OK   production door open b1.p.arrival_lounge
+  OK   production door open b1.p.arrival_store
+  OK   production door open b1.p.store_hall
+  OK   production door open b1.p.hall_wine
+  OK   production door open b1.p.store_utility
+  OK   production door open b1.p.hall_target
+  OK   production door open b1.p.outside_utility
+  OK   whole-M1+B1 nav query ready
+  OK   capsule supported at start.player
+  OK   capsule supported at start.buddy
+  OK   capsule supported at probe.entry
+  OK   capsule supported at probe.living
+  OK   capsule supported at probe.living_north
+  OK   capsule supported at probe.dining_west
+  OK   capsule supported at probe.dining_east
+  OK   capsule supported at probe.gallery
+  OK   capsule supported at probe.lower
+  OK   capsule supported at probe.upper
+  OK   capsule supported at probe.upper_gallery
+  OK   capsule supported at cover.sofa
+  OK   capsule supported at hold.junction
+  OK   capsule supported at service.front
+  OK   capsule supported at service.rear
+  OK   capsule supported at service.side
+  OK   capsule supported at service.kitchen
+  OK   capsule supported at service.utility
+  OK   capsule supported at service.bench
+  OK   capsule supported at m1.west_hall
+  OK   capsule supported at m1.study
+  OK   capsule supported at m1.storage
+  OK   capsule supported at m1.courtyard
+  OK   capsule supported at m1.west_yard
+  OK   capsule supported at m1.rear_west
+  OK   capsule supported at m1.upper_hall
+  OK   capsule supported at m1.bedroom_b
+  OK   capsule supported at m1.bath
+  OK   capsule supported at m1.master
+  OK   capsule supported at m1.closet
+  OK   capsule supported at m1.master_bath
+  OK   capsule supported at m1.lounge
+  OK   capsule supported at m1.terrace
+  OK   capsule supported at m1.north_bedroom
+  OK   capsule supported at m1.north_bedroom_window
+  OK   capsule supported at b1.a.inside_top
+  OK   capsule supported at b1.a.outside_top
+  OK   capsule supported at b1.a.arrival
+  OK   capsule supported at b1.a.wine
+  OK   capsule supported at b1.a.lounge
+  OK   capsule supported at b1.a.store
+  OK   capsule supported at b1.a.utility
+  OK   capsule supported at b1.a.hall
+  OK   capsule supported at b1.a.target
+  OK   capsule supported at b1.a.outside_bottom
+  OK   navigation completes all via segments route.entry.forward
+  OK   no undeclared room crossing route.entry.forward
+  OK   navigation waypoints have nearby physical support route.entry.forward
+[B1-PRODUCTION-PLAYER] route.entry.forward { "passed": true, "frames": 50, "max_horizontal_step": 0.0599901676178, "position": (-2.3, 0.000785, 3.869757), "endpoint_gap": 0.11975951492786, "points_completed": 8, "points": 8 }
+  OK   Player walk/no teleport route.entry.forward
+  OK   Player target room route.entry.forward
+[B1-PRODUCTION-BUDDY] route.entry.forward.left { "passed": true, "frames": 30, "max_step": 0.0566668510437, "motor_recoveries": 0, "position": (-2.3, 0.000819, 4.750004) }
+  OK   Buddy continuous walk/no recovery route.entry.forward.left
+[B1-PRODUCTION-BUDDY] route.entry.forward.right { "passed": true, "frames": 30, "max_step": 0.0566668510437, "motor_recoveries": 0, "position": (-2.3, 0.000822, 4.750007) }
+  OK   Buddy continuous walk/no recovery route.entry.forward.right
+  OK   navigation completes all via segments route.entry.reverse
+  OK   no undeclared room crossing route.entry.reverse
+  OK   navigation waypoints have nearby physical support route.entry.reverse
+[B1-PRODUCTION-PLAYER] route.entry.reverse { "passed": true, "frames": 48, "max_horizontal_step": 0.05999040603638, "position": (-2.3, 0.000312, 6.33005), "endpoint_gap": 0.11994975060225, "points_completed": 8, "points": 8 }
+  OK   Player walk/no teleport route.entry.reverse
+  OK   Player target room route.entry.reverse
+[B1-PRODUCTION-BUDDY] route.entry.reverse.left { "passed": true, "frames": 32, "max_step": 0.05667495727539, "motor_recoveries": 0, "position": (-2.3, 0.000811, 5.45001) }
+  OK   Buddy continuous walk/no recovery route.entry.reverse.left
+[B1-PRODUCTION-BUDDY] route.entry.reverse.right { "passed": true, "frames": 30, "max_step": 0.05667638778687, "motor_recoveries": 0, "position": (-2.3, 0.000817, 5.450011) }
+  OK   Buddy continuous walk/no recovery route.entry.reverse.right
+  OK   navigation completes all via segments route.living_dining.forward
+  OK   no undeclared room crossing route.living_dining.forward
+  OK   navigation waypoints have nearby physical support route.living_dining.forward
+[B1-PRODUCTION-PLAYER] route.living_dining.forward { "passed": true, "frames": 41, "max_horizontal_step": 0.05996595695615, "position": (0.905594, 0.000312, -0.340583), "endpoint_gap": 0.14471313357353, "points_completed": 9, "points": 9 }
+  OK   Player walk/no teleport route.living_dining.forward
+  OK   Player target room route.living_dining.forward
+[B1-PRODUCTION-BUDDY] route.living_dining.forward.left { "passed": true, "frames": 24, "max_step": 0.05667804926634, "motor_recoveries": 0, "position": (0.043472, 0.000904, -0.282335) }
+  OK   Buddy continuous walk/no recovery route.living_dining.forward.left
+[B1-PRODUCTION-BUDDY] route.living_dining.forward.right { "passed": true, "frames": 23, "max_step": 0.05668005347252, "motor_recoveries": 0, "position": (0.050578, 0.000863, -0.28485) }
+  OK   Buddy continuous walk/no recovery route.living_dining.forward.right
+  OK   navigation completes all via segments route.living_dining.reverse
+  OK   no undeclared room crossing route.living_dining.reverse
+  OK   navigation waypoints have nearby physical support route.living_dining.reverse
+[B1-PRODUCTION-PLAYER] route.living_dining.reverse { "passed": true, "frames": 41, "max_horizontal_step": 0.0599660128355, "position": (-1.105591, -0.000078, -0.209418), "endpoint_gap": 0.14471586048603, "points_completed": 9, "points": 9 }
+  OK   Player walk/no teleport route.living_dining.reverse
+  OK   Player target room route.living_dining.reverse
+[B1-PRODUCTION-BUDDY] route.living_dining.reverse.left { "passed": true, "frames": 25, "max_step": 0.05666672810912, "motor_recoveries": 0, "position": (-0.250547, 0.000828, -0.265181) }
+  OK   Buddy continuous walk/no recovery route.living_dining.reverse.left
+[B1-PRODUCTION-BUDDY] route.living_dining.reverse.right { "passed": true, "frames": 23, "max_step": 0.05666672438383, "motor_recoveries": 0, "position": (-0.250547, 0.000828, -0.265181) }
+  OK   Buddy continuous walk/no recovery route.living_dining.reverse.right
+  OK   navigation completes all via segments route.table_flank.forward
+  OK   no undeclared room crossing route.table_flank.forward
+  OK   navigation waypoints have nearby physical support route.table_flank.forward
+[B1-PRODUCTION-PLAYER] route.table_flank.forward { "passed": true, "frames": 104, "max_horizontal_step": 0.05998135730624, "position": (4.97332, -0.000078, 2.57721), "endpoint_gap": 0.12871357798576, "points_completed": 10, "points": 10 }
+  OK   Player walk/no teleport route.table_flank.forward
+  OK   Player target room route.table_flank.forward
+[B1-PRODUCTION-BUDDY] route.table_flank.forward.left { "passed": true, "frames": 88, "max_step": 0.05666694045067, "motor_recoveries": 0, "position": (4.115151, 0.000824, 2.461815) }
+  OK   Buddy continuous walk/no recovery route.table_flank.forward.left
+[B1-PRODUCTION-BUDDY] route.table_flank.forward.right { "passed": true, "frames": 87, "max_step": 0.0566669665277, "motor_recoveries": 0, "position": (4.10078, 0.000835, 2.458754) }
+  OK   Buddy continuous walk/no recovery route.table_flank.forward.right
+  OK   navigation completes all via segments route.table_flank.reverse
+  OK   no undeclared room crossing route.table_flank.reverse
+  OK   navigation waypoints have nearby physical support route.table_flank.reverse
+[B1-PRODUCTION-PLAYER] route.table_flank.reverse { "passed": true, "frames": 104, "max_horizontal_step": 0.05999867990613, "position": (1.074922, 0.000312, -0.20759), "endpoint_gap": 0.14457474648952, "points_completed": 8, "points": 8 }
+  OK   Player walk/no teleport route.table_flank.reverse
+  OK   Player target room route.table_flank.reverse
+[B1-PRODUCTION-BUDDY] route.table_flank.reverse.left { "passed": true, "frames": 89, "max_step": 0.0566671974957, "motor_recoveries": 0, "position": (1.295153, 0.000828, 0.609079) }
+  OK   Buddy continuous walk/no recovery route.table_flank.reverse.left
+[B1-PRODUCTION-BUDDY] route.table_flank.reverse.right { "passed": true, "frames": 88, "max_step": 0.05666712298989, "motor_recoveries": 0, "position": (1.289313, 0.000825, 0.594974) }
+  OK   Buddy continuous walk/no recovery route.table_flank.reverse.right
+  OK   navigation completes all via segments route.gallery.forward
+  OK   no undeclared room crossing route.gallery.forward
+  OK   navigation waypoints have nearby physical support route.gallery.forward
+[B1-PRODUCTION-PLAYER] route.gallery.forward { "passed": true, "frames": 72, "max_horizontal_step": 0.05999157205224, "position": (3.452008, 0.000817, 6.177746), "endpoint_gap": 0.13285878300667, "points_completed": 7, "points": 7 }
+  OK   Player walk/no teleport route.gallery.forward
+  OK   Player target room route.gallery.forward
+[B1-PRODUCTION-BUDDY] route.gallery.forward.left { "passed": true, "frames": 56, "max_step": 0.05666710063815, "motor_recoveries": 0, "position": (3.79855, 0.000837, 5.380239) }
+  OK   Buddy continuous walk/no recovery route.gallery.forward.left
+[B1-PRODUCTION-BUDDY] route.gallery.forward.right { "passed": true, "frames": 54, "max_step": 0.05666706338525, "motor_recoveries": 0, "position": (3.804059, 0.000837, 5.367499) }
+  OK   Buddy continuous walk/no recovery route.gallery.forward.right
+  OK   navigation completes all via segments route.gallery.reverse
+  OK   no undeclared room crossing route.gallery.reverse
+  OK   navigation waypoints have nearby physical support route.gallery.reverse
+[B1-PRODUCTION-PLAYER] route.gallery.reverse { "passed": true, "frames": 72, "max_horizontal_step": 0.05998011678457, "position": (5.03397, 0.000867, 2.692064), "endpoint_gap": 0.11329837888479, "points_completed": 7, "points": 7 }
+  OK   Player walk/no teleport route.gallery.reverse
+  OK   Player target room route.gallery.reverse
+[B1-PRODUCTION-BUDDY] route.gallery.reverse.left { "passed": true, "frames": 56, "max_step": 0.05666743218899, "motor_recoveries": 0, "position": (4.638409, 0.000829, 3.506225) }
+  OK   Buddy continuous walk/no recovery route.gallery.reverse.left
+[B1-PRODUCTION-BUDDY] route.gallery.reverse.right { "passed": true, "frames": 54, "max_step": 0.05666714534163, "motor_recoveries": 0, "position": (4.638428, 0.000827, 3.506326) }
+  OK   Buddy continuous walk/no recovery route.gallery.reverse.right
+  OK   navigation completes all via segments route.stair.forward
+  OK   no undeclared room crossing route.stair.forward
+  OK   navigation waypoints have nearby physical support route.stair.forward
+[B1-PRODUCTION-PLAYER] route.stair.forward { "passed": true, "frames": 204, "max_horizontal_step": 0.05999994277954, "position": (7.5, 3.400055, -3.943239), "endpoint_gap": 0.15676118433475, "points_completed": 14, "points": 14 }
+  OK   Player walk/no teleport route.stair.forward
+  OK   Player target room route.stair.forward
+[B1-PRODUCTION-BUDDY] route.stair.forward.left { "passed": true, "frames": 203, "max_step": 0.05666700005531, "motor_recoveries": 0, "position": (7.5, 3.400809, -3.10896) }
+  OK   Buddy continuous walk/no recovery route.stair.forward.left
+[B1-PRODUCTION-BUDDY] route.stair.forward.right { "passed": true, "frames": 203, "max_step": 0.05667662620544, "motor_recoveries": 0, "position": (7.5, 3.400834, -3.113989) }
+  OK   Buddy continuous walk/no recovery route.stair.forward.right
+  OK   navigation completes all via segments route.stair.reverse
+  OK   no undeclared room crossing route.stair.reverse
+  OK   navigation waypoints have nearby physical support route.stair.reverse
+[B1-PRODUCTION-PLAYER] route.stair.reverse { "passed": true, "frames": 176, "max_horizontal_step": 0.06055331230164, "position": (7.5, 0.000311, 6.195377), "endpoint_gap": 0.10462330281734, "points_completed": 14, "points": 14 }
+  OK   Player walk/no teleport route.stair.reverse
+  OK   Player target room route.stair.reverse
+[B1-PRODUCTION-BUDDY] route.stair.reverse.left { "passed": true, "frames": 168, "max_step": 0.05710172653198, "motor_recoveries": 0, "position": (7.5, 0.000819, 5.334517) }
+  OK   Buddy continuous walk/no recovery route.stair.reverse.left
+[B1-PRODUCTION-BUDDY] route.stair.reverse.right { "passed": true, "frames": 166, "max_step": 0.0571117401123, "motor_recoveries": 0, "position": (7.5, 0.000822, 5.334885) }
+  OK   Buddy continuous walk/no recovery route.stair.reverse.right
+  OK   navigation completes all via segments route.full.forward
+  OK   no undeclared room crossing route.full.forward
+  OK   navigation waypoints have nearby physical support route.full.forward
+[B1-PRODUCTION-PLAYER] route.full.forward { "passed": true, "frames": 380, "max_horizontal_step": 0.06000021472573, "position": (3.65659, 3.400844, -3.679449), "endpoint_gap": 0.15793511271477, "points_completed": 30, "points": 30 }
+  OK   Player walk/no teleport route.full.forward
+  OK   Player target room route.full.forward
+[B1-PRODUCTION-BUDDY] route.full.forward.left { "passed": true, "frames": 384, "max_step": 0.05668604746461, "motor_recoveries": 0, "position": (4.481164, 3.400832, -3.572211) }
+  OK   Buddy continuous walk/no recovery route.full.forward.left
+[B1-PRODUCTION-BUDDY] route.full.forward.right { "passed": true, "frames": 385, "max_step": 0.05667734146118, "motor_recoveries": 0, "position": (4.459581, 3.400822, -3.574247) }
+  OK   Buddy continuous walk/no recovery route.full.forward.right
+  OK   navigation completes all via segments route.full.reverse
+  OK   no undeclared room crossing route.full.reverse
+  OK   navigation waypoints have nearby physical support route.full.reverse
+[B1-PRODUCTION-PLAYER] route.full.reverse { "passed": true, "frames": 351, "max_horizontal_step": 0.06077321618795, "position": (-2.145035, 0.000117, 6.426299), "endpoint_gap": 0.15676714479923, "points_completed": 27, "points": 27 }
+  OK   Player walk/no teleport route.full.reverse
+  OK   Player target room route.full.reverse
+[B1-PRODUCTION-BUDDY] route.full.reverse.left { "passed": true, "frames": 347, "max_step": 0.05728510022163, "motor_recoveries": 0, "position": (-1.314199, 0.000828, 6.299224) }
+  OK   Buddy continuous walk/no recovery route.full.reverse.left
+[B1-PRODUCTION-BUDDY] route.full.reverse.right { "passed": true, "frames": 347, "max_step": 0.0572852268815, "motor_recoveries": 0, "position": (-1.313964, 0.000835, 6.299188) }
+  OK   Buddy continuous walk/no recovery route.full.reverse.right
+  OK   navigation completes all via segments service.front_to_kitchen.forward
+  OK   no undeclared room crossing service.front_to_kitchen.forward
+  OK   navigation waypoints have nearby physical support service.front_to_kitchen.forward
+[B1-PRODUCTION-PLAYER] service.front_to_kitchen.forward { "passed": true, "frames": 250, "max_horizontal_step": 0.05999970436096, "position": (1.490003, 0.000823, -4.456525), "endpoint_gap": 0.14382480084896, "points_completed": 23, "points": 23 }
+  OK   Player walk/no teleport service.front_to_kitchen.forward
+  OK   Player target room service.front_to_kitchen.forward
+[B1-PRODUCTION-BUDDY] service.front_to_kitchen.forward.left { "passed": true, "frames": 244, "max_step": 0.05668328329921, "motor_recoveries": 0, "position": (1.359068, 0.000801, -3.621543) }
+  OK   Buddy continuous walk/no recovery service.front_to_kitchen.forward.left
+[B1-PRODUCTION-BUDDY] service.front_to_kitchen.forward.right { "passed": true, "frames": 243, "max_step": 0.05667636916041, "motor_recoveries": 0, "position": (1.361034, 0.00083, -3.628585) }
+  OK   Buddy continuous walk/no recovery service.front_to_kitchen.forward.right
+  OK   navigation completes all via segments service.front_to_kitchen.reverse
+  OK   no undeclared room crossing service.front_to_kitchen.reverse
+  OK   navigation waypoints have nearby physical support service.front_to_kitchen.reverse
+[B1-PRODUCTION-PLAYER] service.front_to_kitchen.reverse { "passed": true, "frames": 253, "max_horizontal_step": 0.06000024452806, "position": (-2.002537, 0.000939, 9.297393), "endpoint_gap": 0.10264243930578, "points_completed": 23, "points": 23 }
+  OK   Player walk/no teleport service.front_to_kitchen.reverse
+  OK   Player target room service.front_to_kitchen.reverse
+[B1-PRODUCTION-BUDDY] service.front_to_kitchen.reverse.left { "passed": true, "frames": 245, "max_step": 0.05666732415557, "motor_recoveries": 0, "position": (-2.026188, 0.000817, 8.415524) }
+  OK   Buddy continuous walk/no recovery service.front_to_kitchen.reverse.left
+[B1-PRODUCTION-BUDDY] service.front_to_kitchen.reverse.right { "passed": true, "frames": 243, "max_step": 0.05666732415557, "motor_recoveries": 0, "position": (-2.026178, 0.000826, 8.415909) }
+  OK   Buddy continuous walk/no recovery service.front_to_kitchen.reverse.right
+  OK   navigation completes all via segments service.rear_to_kitchen.forward
+  OK   no undeclared room crossing service.rear_to_kitchen.forward
+  OK   navigation waypoints have nearby physical support service.rear_to_kitchen.forward
+[B1-PRODUCTION-PLAYER] service.rear_to_kitchen.forward { "passed": true, "frames": 184, "max_horizontal_step": 0.0600061416626, "position": (1.5, -0.000469, -4.759973), "endpoint_gap": 0.15997335314751, "points_completed": 17, "points": 17 }
+  OK   Player walk/no teleport service.rear_to_kitchen.forward
+  OK   Player target room service.rear_to_kitchen.forward
+[B1-PRODUCTION-BUDDY] service.rear_to_kitchen.forward.left { "passed": true, "frames": 175, "max_step": 0.0566725730896, "motor_recoveries": 0, "position": (1.5, 0.000829, -5.583368) }
+  OK   Buddy continuous walk/no recovery service.rear_to_kitchen.forward.left
+[B1-PRODUCTION-BUDDY] service.rear_to_kitchen.forward.right { "passed": true, "frames": 175, "max_step": 0.05667495727539, "motor_recoveries": 0, "position": (1.5, 0.000841, -5.583329) }
+  OK   Buddy continuous walk/no recovery service.rear_to_kitchen.forward.right
+  OK   navigation completes all via segments service.rear_to_kitchen.reverse
+  OK   no undeclared room crossing service.rear_to_kitchen.reverse
+  OK   navigation waypoints have nearby physical support service.rear_to_kitchen.reverse
+[B1-PRODUCTION-PLAYER] service.rear_to_kitchen.reverse { "passed": true, "frames": 184, "max_horizontal_step": 0.0600004196167, "position": (1.5, 0.000817, -15.34004), "endpoint_gap": 0.15995901823044, "points_completed": 17, "points": 17 }
+  OK   Player walk/no teleport service.rear_to_kitchen.reverse
+  OK   Player target room service.rear_to_kitchen.reverse
+[B1-PRODUCTION-BUDDY] service.rear_to_kitchen.reverse.left { "passed": true, "frames": 177, "max_step": 0.05668449401855, "motor_recoveries": 0, "position": (1.5, 0.000756, -14.51668) }
+  OK   Buddy continuous walk/no recovery service.rear_to_kitchen.reverse.left
+[B1-PRODUCTION-BUDDY] service.rear_to_kitchen.reverse.right { "passed": true, "frames": 175, "max_step": 0.05668449401855, "motor_recoveries": 0, "position": (1.5, 0.000836, -14.51668) }
+  OK   Buddy continuous walk/no recovery service.rear_to_kitchen.reverse.right
+  OK   navigation completes all via segments service.side_to_kitchen.forward
+  OK   no undeclared room crossing service.side_to_kitchen.forward
+  OK   navigation waypoints have nearby physical support service.side_to_kitchen.forward
+[B1-PRODUCTION-PLAYER] service.side_to_kitchen.forward { "passed": true, "frames": 166, "max_horizontal_step": 0.05998149886727, "position": (1.592856, 0.000944, -4.49337), "endpoint_gap": 0.141396895051, "points_completed": 21, "points": 21 }
+  OK   Player walk/no teleport service.side_to_kitchen.forward
+  OK   Player target room service.side_to_kitchen.forward
+[B1-PRODUCTION-BUDDY] service.side_to_kitchen.forward.left { "passed": true, "frames": 153, "max_step": 0.05667682737112, "motor_recoveries": 0, "position": (2.302321, 0.000822, -4.036398) }
+  OK   Buddy continuous walk/no recovery service.side_to_kitchen.forward.left
+[B1-PRODUCTION-BUDDY] service.side_to_kitchen.forward.right { "passed": true, "frames": 152, "max_step": 0.05666733533144, "motor_recoveries": 0, "position": (2.302821, 0.00082, -4.036369) }
+  OK   Buddy continuous walk/no recovery service.side_to_kitchen.forward.right
+  OK   navigation completes all via segments service.side_to_kitchen.reverse
+  OK   no undeclared room crossing service.side_to_kitchen.reverse
+  OK   navigation waypoints have nearby physical support service.side_to_kitchen.reverse
+[B1-PRODUCTION-PLAYER] service.side_to_kitchen.reverse { "passed": true, "frames": 173, "max_horizontal_step": 0.05999947339296, "position": (10.34749, 0.000944, -5.964559), "endpoint_gap": 0.15658006072044, "points_completed": 22, "points": 22 }
+  OK   Player walk/no teleport service.side_to_kitchen.reverse
+  OK   Player target room service.side_to_kitchen.reverse
+[B1-PRODUCTION-BUDDY] service.side_to_kitchen.reverse.left { "passed": true, "frames": 158, "max_step": 0.0566901601851, "motor_recoveries": 0, "position": (9.544312, 0.000831, -5.795288) }
+  OK   Buddy continuous walk/no recovery service.side_to_kitchen.reverse.left
+[B1-PRODUCTION-BUDDY] service.side_to_kitchen.reverse.right { "passed": true, "frames": 156, "max_step": 0.05666730180383, "motor_recoveries": 0, "position": (9.516149, 0.000807, -5.789339) }
+  OK   Buddy continuous walk/no recovery service.side_to_kitchen.reverse.right
+  OK   navigation completes all via segments service.kitchen_to_utility.forward
+  OK   no undeclared room crossing service.kitchen_to_utility.forward
+  OK   navigation waypoints have nearby physical support service.kitchen_to_utility.forward
+[B1-PRODUCTION-PLAYER] service.kitchen_to_utility.forward { "passed": true, "frames": 158, "max_horizontal_step": 0.05999545380473, "position": (7.390307, 0.000312, -8.695546), "endpoint_gap": 0.10490325838327, "points_completed": 23, "points": 23 }
+  OK   Player walk/no teleport service.kitchen_to_utility.forward
+  OK   Player target room service.kitchen_to_utility.forward
+[B1-PRODUCTION-BUDDY] service.kitchen_to_utility.forward.left { "passed": true, "frames": 144, "max_step": 0.05666779354215, "motor_recoveries": 0, "position": (7.335014, 0.000832, -7.828984) }
+  OK   Buddy continuous walk/no recovery service.kitchen_to_utility.forward.left
+[B1-PRODUCTION-BUDDY] service.kitchen_to_utility.forward.right { "passed": true, "frames": 145, "max_step": 0.05667269974947, "motor_recoveries": 0, "position": (7.334408, 0.000819, -7.816618) }
+  OK   Buddy continuous walk/no recovery service.kitchen_to_utility.forward.right
+  OK   navigation completes all via segments service.kitchen_to_utility.reverse
+  OK   no undeclared room crossing service.kitchen_to_utility.reverse
+  OK   navigation waypoints have nearby physical support service.kitchen_to_utility.reverse
+[B1-PRODUCTION-PLAYER] service.kitchen_to_utility.reverse { "passed": true, "frames": 158, "max_horizontal_step": 0.05999605730176, "position": (1.576441, 0.000817, -4.519649), "endpoint_gap": 0.11090578138828, "points_completed": 21, "points": 21 }
+  OK   Player walk/no teleport service.kitchen_to_utility.reverse
+  OK   Player target room service.kitchen_to_utility.reverse
+[B1-PRODUCTION-BUDDY] service.kitchen_to_utility.reverse.left { "passed": true, "frames": 145, "max_step": 0.05666740611196, "motor_recoveries": 0, "position": (2.315309, 0.00082, -4.012953) }
+  OK   Buddy continuous walk/no recovery service.kitchen_to_utility.reverse.left
+[B1-PRODUCTION-BUDDY] service.kitchen_to_utility.reverse.right { "passed": true, "frames": 145, "max_step": 0.0566745698452, "motor_recoveries": 0, "position": (2.295841, 0.000814, -4.037561) }
+  OK   Buddy continuous walk/no recovery service.kitchen_to_utility.reverse.right
+  OK   navigation completes all via segments service.kitchen_to_garage_bench.forward
+  OK   no undeclared room crossing service.kitchen_to_garage_bench.forward
+  OK   navigation waypoints have nearby physical support service.kitchen_to_garage_bench.forward
+[B1-PRODUCTION-PLAYER] service.kitchen_to_garage_bench.forward { "passed": true, "frames": 135, "max_horizontal_step": 0.06000021845102, "position": (4.349418, 0.000312, -11.70876), "endpoint_gap": 0.10432081669569, "points_completed": 7, "points": 7 }
+  OK   Player walk/no teleport service.kitchen_to_garage_bench.forward
+  OK   Player target room service.kitchen_to_garage_bench.forward
+[B1-PRODUCTION-BUDDY] service.kitchen_to_garage_bench.forward.left { "passed": true, "frames": 122, "max_step": 0.0566676184535, "motor_recoveries": 0, "position": (3.912782, 0.000825, -10.91848) }
+  OK   Buddy continuous walk/no recovery service.kitchen_to_garage_bench.forward.left
+[B1-PRODUCTION-BUDDY] service.kitchen_to_garage_bench.forward.right { "passed": true, "frames": 122, "max_step": 0.05668031424284, "motor_recoveries": 0, "position": (3.928663, 0.000841, -10.94721) }
+  OK   Buddy continuous walk/no recovery service.kitchen_to_garage_bench.forward.right
+  OK   navigation completes all via segments service.kitchen_to_garage_bench.reverse
+  OK   no undeclared room crossing service.kitchen_to_garage_bench.reverse
+  OK   navigation waypoints have nearby physical support service.kitchen_to_garage_bench.reverse
+[B1-PRODUCTION-PLAYER] service.kitchen_to_garage_bench.reverse { "passed": true, "frames": 135, "max_horizontal_step": 0.06000015884638, "position": (1.515067, 0.000867, -4.724812), "endpoint_gap": 0.12572121620178, "points_completed": 7, "points": 7 }
+  OK   Player walk/no teleport service.kitchen_to_garage_bench.reverse
+  OK   Player target room service.kitchen_to_garage_bench.reverse
+[B1-PRODUCTION-BUDDY] service.kitchen_to_garage_bench.reverse.left { "passed": true, "frames": 124, "max_step": 0.05666733533144, "motor_recoveries": 0, "position": (1.609636, 0.000824, -5.56321) }
+  OK   Buddy continuous walk/no recovery service.kitchen_to_garage_bench.reverse.left
+[B1-PRODUCTION-BUDDY] service.kitchen_to_garage_bench.reverse.right { "passed": true, "frames": 122, "max_step": 0.05666740238667, "motor_recoveries": 0, "position": (1.610306, 0.00082, -5.567381) }
+  OK   Buddy continuous walk/no recovery service.kitchen_to_garage_bench.reverse.right
+  OK   navigation completes all via segments m1.route.living_hall.forward
+  OK   no undeclared room crossing m1.route.living_hall.forward
+  OK   navigation waypoints have nearby physical support m1.route.living_hall.forward
+[B1-PRODUCTION-PLAYER] m1.route.living_hall.forward { "passed": true, "frames": 108, "max_horizontal_step": 0.06000001356006, "position": (-1.102899, 0.000312, -6.378243), "endpoint_gap": 0.12179147452116, "points_completed": 12, "points": 12 }
+  OK   Player walk/no teleport m1.route.living_hall.forward
+  OK   Player target room m1.route.living_hall.forward
+[B1-PRODUCTION-BUDDY] m1.route.living_hall.forward.left { "passed": true, "frames": 96, "max_step": 0.05666717141867, "motor_recoveries": 0, "position": (-1.123206, 0.000817, -5.525362) }
+  OK   Buddy continuous walk/no recovery m1.route.living_hall.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.living_hall.forward.right { "passed": true, "frames": 94, "max_step": 0.05666717514396, "motor_recoveries": 0, "position": (-1.123211, 0.000817, -5.525154) }
+  OK   Buddy continuous walk/no recovery m1.route.living_hall.forward.right
+  OK   navigation completes all via segments m1.route.living_hall.reverse
+  OK   no undeclared room crossing m1.route.living_hall.reverse
+  OK   navigation waypoints have nearby physical support m1.route.living_hall.reverse
+[B1-PRODUCTION-PLAYER] m1.route.living_hall.reverse { "passed": true, "frames": 108, "max_horizontal_step": 0.06000001728535, "position": (-1.247101, 0.000312, -0.321748), "endpoint_gap": 0.12178277224302, "points_completed": 12, "points": 12 }
+  OK   Player walk/no teleport m1.route.living_hall.reverse
+  OK   Player target room m1.route.living_hall.reverse
+[B1-PRODUCTION-BUDDY] m1.route.living_hall.reverse.left { "passed": true, "frames": 96, "max_step": 0.05666717141867, "motor_recoveries": 0, "position": (-1.226789, 0.00082, -1.174842) }
+  OK   Buddy continuous walk/no recovery m1.route.living_hall.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.living_hall.reverse.right { "passed": true, "frames": 94, "max_step": 0.05666717141867, "motor_recoveries": 0, "position": (-1.226789, 0.000822, -1.174843) }
+  OK   Buddy continuous walk/no recovery m1.route.living_hall.reverse.right
+  OK   navigation completes all via segments m1.route.hall_study.forward
+  OK   no undeclared room crossing m1.route.hall_study.forward
+  OK   navigation waypoints have nearby physical support m1.route.hall_study.forward
+[B1-PRODUCTION-PLAYER] m1.route.hall_study.forward { "passed": true, "frames": 88, "max_horizontal_step": 0.05999899655581, "position": (-4.864077, 0.000312, -8.489918), "endpoint_gap": 0.1362971663475, "points_completed": 6, "points": 6 }
+  OK   Player walk/no teleport m1.route.hall_study.forward
+  OK   Player target room m1.route.hall_study.forward
+[B1-PRODUCTION-BUDDY] m1.route.hall_study.forward.left { "passed": true, "frames": 72, "max_step": 0.05667321011424, "motor_recoveries": 0, "position": (-3.98605, 0.000821, -8.41904) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_study.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.hall_study.forward.right { "passed": true, "frames": 71, "max_step": 0.05667264387012, "motor_recoveries": 0, "position": (-4.010931, 0.0008, -8.42231) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_study.forward.right
+  OK   navigation completes all via segments m1.route.hall_study.reverse
+  OK   no undeclared room crossing m1.route.hall_study.reverse
+  OK   navigation waypoints have nearby physical support m1.route.hall_study.reverse
+[B1-PRODUCTION-PLAYER] m1.route.hall_study.reverse { "passed": true, "frames": 88, "max_horizontal_step": 0.05997616797686, "position": (-1.115863, -0.000078, -6.617821), "endpoint_gap": 0.11888384819031, "points_completed": 6, "points": 6 }
+  OK   Player walk/no teleport m1.route.hall_study.reverse
+  OK   Player target room m1.route.hall_study.reverse
+[B1-PRODUCTION-BUDDY] m1.route.hall_study.reverse.left { "passed": true, "frames": 72, "max_step": 0.0566784851253, "motor_recoveries": 0, "position": (-1.476723, 0.000828, -7.442684) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_study.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.hall_study.reverse.right { "passed": true, "frames": 71, "max_step": 0.05666717141867, "motor_recoveries": 0, "position": (-1.47725, 0.000802, -7.405781) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_study.reverse.right
+  OK   navigation completes all via segments m1.route.hall_courtyard.forward
+  OK   no undeclared room crossing m1.route.hall_courtyard.forward
+  OK   navigation waypoints have nearby physical support m1.route.hall_courtyard.forward
+[B1-PRODUCTION-PLAYER] m1.route.hall_courtyard.forward { "passed": true, "frames": 88, "max_horizontal_step": 0.0599980391562, "position": (-4.847991, 0.000312, -4.514355), "endpoint_gap": 0.15268611907959, "points_completed": 7, "points": 7 }
+  OK   Player walk/no teleport m1.route.hall_courtyard.forward
+  OK   Player target room m1.route.hall_courtyard.forward
+[B1-PRODUCTION-BUDDY] m1.route.hall_courtyard.forward.left { "passed": true, "frames": 71, "max_step": 0.05666733160615, "motor_recoveries": 0, "position": (-4.0126, 0.000818, -4.584554) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_courtyard.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.hall_courtyard.forward.right { "passed": true, "frames": 71, "max_step": 0.0566672347486, "motor_recoveries": 0, "position": (-3.986676, 0.00082, -4.586588) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_courtyard.forward.right
+  OK   navigation completes all via segments m1.route.hall_courtyard.reverse
+  OK   no undeclared room crossing m1.route.hall_courtyard.reverse
+  OK   navigation waypoints have nearby physical support m1.route.hall_courtyard.reverse
+[B1-PRODUCTION-PLAYER] m1.route.hall_courtyard.reverse { "passed": true, "frames": 88, "max_horizontal_step": 0.05999207124114, "position": (-1.144196, 0.000312, -6.354543), "endpoint_gap": 0.15202355384827, "points_completed": 8, "points": 8 }
+  OK   Player walk/no teleport m1.route.hall_courtyard.reverse
+  OK   Player target room m1.route.hall_courtyard.reverse
+[B1-PRODUCTION-BUDDY] m1.route.hall_courtyard.reverse.left { "passed": true, "frames": 73, "max_step": 0.05667118728161, "motor_recoveries": 0, "position": (-1.451272, 0.000837, -5.582346) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_courtyard.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.hall_courtyard.reverse.right { "passed": true, "frames": 71, "max_step": 0.0566671192646, "motor_recoveries": 0, "position": (-1.471644, 0.000839, -5.565869) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_courtyard.reverse.right
+  OK   navigation completes all via segments m1.route.hall_storage.forward
+  OK   no undeclared room crossing m1.route.hall_storage.forward
+  OK   navigation waypoints have nearby physical support m1.route.hall_storage.forward
+[B1-PRODUCTION-PLAYER] m1.route.hall_storage.forward { "passed": true, "frames": 132, "max_horizontal_step": 0.05999989807606, "position": (-3.891563, 0.000312, -12.46321), "endpoint_gap": 0.11450977623463, "points_completed": 9, "points": 9 }
+  OK   Player walk/no teleport m1.route.hall_storage.forward
+  OK   Player target room m1.route.hall_storage.forward
+[B1-PRODUCTION-BUDDY] m1.route.hall_storage.forward.left { "passed": true, "frames": 117, "max_step": 0.05668537691236, "motor_recoveries": 0, "position": (-3.105778, 0.000836, -12.08794) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_storage.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.hall_storage.forward.right { "passed": true, "frames": 117, "max_step": 0.05667471140623, "motor_recoveries": 0, "position": (-3.072527, 0.00082, -12.08105) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_storage.forward.right
+  OK   navigation completes all via segments m1.route.hall_storage.reverse
+  OK   no undeclared room crossing m1.route.hall_storage.reverse
+  OK   navigation waypoints have nearby physical support m1.route.hall_storage.reverse
+[B1-PRODUCTION-PLAYER] m1.route.hall_storage.reverse { "passed": true, "frames": 132, "max_horizontal_step": 0.06000019609928, "position": (-1.107214, 0.000312, -6.623845), "endpoint_gap": 0.12405545264482, "points_completed": 8, "points": 8 }
+  OK   Player walk/no teleport m1.route.hall_storage.reverse
+  OK   Player target room m1.route.hall_storage.reverse
+[B1-PRODUCTION-BUDDY] m1.route.hall_storage.reverse.left { "passed": true, "frames": 119, "max_step": 0.05667209625244, "motor_recoveries": 0, "position": (-1.157513, 0.000831, -7.491522) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_storage.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.hall_storage.reverse.right { "passed": true, "frames": 118, "max_step": 0.0566675029695, "motor_recoveries": 0, "position": (-1.156083, 0.000831, -7.466873) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_storage.reverse.right
+  OK   navigation completes all via segments m1.route.study_yard.forward
+  OK   no undeclared room crossing m1.route.study_yard.forward
+  OK   navigation waypoints have nearby physical support m1.route.study_yard.forward
+[B1-PRODUCTION-PLAYER] m1.route.study_yard.forward { "passed": true, "frames": 61, "max_horizontal_step": 0.05999946594238, "position": (-8.360005, -0.000078, -8.5), "endpoint_gap": 0.18999482691288, "points_completed": 5, "points": 5 }
+  OK   Player walk/no teleport m1.route.study_yard.forward
+  OK   Player target room m1.route.study_yard.forward
+[B1-PRODUCTION-BUDDY] m1.route.study_yard.forward.left { "passed": true, "frames": 46, "max_step": 0.05666730925441, "motor_recoveries": 0, "position": (-7.546278, 0.00083, -8.490221) }
+  OK   Buddy continuous walk/no recovery m1.route.study_yard.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.study_yard.forward.right { "passed": true, "frames": 45, "max_step": 0.05666685476899, "motor_recoveries": 0, "position": (-7.54999, 0.000825, -8.50019) }
+  OK   Buddy continuous walk/no recovery m1.route.study_yard.forward.right
+  OK   navigation completes all via segments m1.route.study_yard.reverse
+  OK   no undeclared room crossing m1.route.study_yard.reverse
+  OK   navigation waypoints have nearby physical support m1.route.study_yard.reverse
+[B1-PRODUCTION-PLAYER] m1.route.study_yard.reverse { "passed": true, "frames": 62, "max_horizontal_step": 0.05999946594238, "position": (-5.129993, 0.000312, -8.5), "endpoint_gap": 0.12999333441257, "points_completed": 5, "points": 5 }
+  OK   Player walk/no teleport m1.route.study_yard.reverse
+  OK   Player target room m1.route.study_yard.reverse
+[B1-PRODUCTION-BUDDY] m1.route.study_yard.reverse.left { "passed": true, "frames": 47, "max_step": 0.05666732788086, "motor_recoveries": 0, "position": (-6.000008, 0.000816, -8.499998) }
+  OK   Buddy continuous walk/no recovery m1.route.study_yard.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.study_yard.reverse.right { "passed": true, "frames": 45, "max_step": 0.05666732788086, "motor_recoveries": 0, "position": (-6.000043, 0.000814, -8.5) }
+  OK   Buddy continuous walk/no recovery m1.route.study_yard.reverse.right
+  OK   navigation completes all via segments m1.route.storage_yard.forward
+  OK   no undeclared room crossing m1.route.storage_yard.forward
+  OK   navigation waypoints have nearby physical support m1.route.storage_yard.forward
+[B1-PRODUCTION-PLAYER] m1.route.storage_yard.forward { "passed": true, "frames": 209, "max_horizontal_step": 0.06000700220466, "position": (-8.370412, 0.000312, -8.504458), "endpoint_gap": 0.17964392900467, "points_completed": 14, "points": 14 }
+  OK   Player walk/no teleport m1.route.storage_yard.forward
+  OK   Player target room m1.route.storage_yard.forward
+[B1-PRODUCTION-BUDDY] m1.route.storage_yard.forward.left { "passed": true, "frames": 196, "max_step": 0.05668197199702, "motor_recoveries": 0, "position": (-7.578798, 0.000814, -8.534091) }
+  OK   Buddy continuous walk/no recovery m1.route.storage_yard.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.storage_yard.forward.right { "passed": true, "frames": 198, "max_step": 0.05667214840651, "motor_recoveries": 0, "position": (-7.582915, 0.000831, -8.533942) }
+  OK   Buddy continuous walk/no recovery m1.route.storage_yard.forward.right
+  OK   navigation completes all via segments m1.route.storage_yard.reverse
+  OK   no undeclared room crossing m1.route.storage_yard.reverse
+  OK   navigation waypoints have nearby physical support m1.route.storage_yard.reverse
+[B1-PRODUCTION-PLAYER] m1.route.storage_yard.reverse { "passed": true, "frames": 209, "max_horizontal_step": 0.06000011414289, "position": (-3.852326, 0.000766, -12.45141), "endpoint_gap": 0.15546275675297, "points_completed": 16, "points": 16 }
+  OK   Player walk/no teleport m1.route.storage_yard.reverse
+  OK   Player target room m1.route.storage_yard.reverse
+[B1-PRODUCTION-BUDDY] m1.route.storage_yard.reverse.left { "passed": true, "frames": 197, "max_step": 0.05667405202985, "motor_recoveries": 0, "position": (-3.101599, 0.000808, -12.0834) }
+  OK   Buddy continuous walk/no recovery m1.route.storage_yard.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.storage_yard.reverse.right { "passed": true, "frames": 197, "max_step": 0.05667527392507, "motor_recoveries": 0, "position": (-3.102842, 0.000829, -12.08457) }
+  OK   Buddy continuous walk/no recovery m1.route.storage_yard.reverse.right
+  OK   navigation completes all via segments m1.route.courtyard_yard.forward
+  OK   no undeclared room crossing m1.route.courtyard_yard.forward
+  OK   navigation waypoints have nearby physical support m1.route.courtyard_yard.forward
+[B1-PRODUCTION-PLAYER] m1.route.courtyard_yard.forward { "passed": true, "frames": 230, "max_horizontal_step": 0.0600003823638, "position": (-8.354017, 0.000312, -8.496481), "endpoint_gap": 0.1960147768259, "points_completed": 16, "points": 16 }
+  OK   Player walk/no teleport m1.route.courtyard_yard.forward
+  OK   Player target room m1.route.courtyard_yard.forward
+[B1-PRODUCTION-BUDDY] m1.route.courtyard_yard.forward.left { "passed": true, "frames": 219, "max_step": 0.05668391659856, "motor_recoveries": 0, "position": (-7.547018, 0.000839, -8.474243) }
+  OK   Buddy continuous walk/no recovery m1.route.courtyard_yard.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.courtyard_yard.forward.right { "passed": true, "frames": 220, "max_step": 0.05666972696781, "motor_recoveries": 0, "position": (-7.585216, 0.000792, -8.475121) }
+  OK   Buddy continuous walk/no recovery m1.route.courtyard_yard.forward.right
+  OK   navigation completes all via segments m1.route.courtyard_yard.reverse
+  OK   no undeclared room crossing m1.route.courtyard_yard.reverse
+  OK   navigation waypoints have nearby physical support m1.route.courtyard_yard.reverse
+[B1-PRODUCTION-PLAYER] m1.route.courtyard_yard.reverse { "passed": true, "frames": 232, "max_horizontal_step": 0.06000010296702, "position": (-4.882077, 0.000766, -4.509963), "endpoint_gap": 0.11834539473057, "points_completed": 13, "points": 13 }
+  OK   Player walk/no teleport m1.route.courtyard_yard.reverse
+  OK   Player target room m1.route.courtyard_yard.reverse
+[B1-PRODUCTION-BUDDY] m1.route.courtyard_yard.reverse.left { "passed": true, "frames": 219, "max_step": 0.0566676184535, "motor_recoveries": 0, "position": (-4.014478, 0.000825, -4.584362) }
+  OK   Buddy continuous walk/no recovery m1.route.courtyard_yard.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.courtyard_yard.reverse.right { "passed": true, "frames": 219, "max_step": 0.0566673129797, "motor_recoveries": 0, "position": (-4.014528, 0.000838, -4.584357) }
+  OK   Buddy continuous walk/no recovery m1.route.courtyard_yard.reverse.right
+  OK   navigation completes all via segments m1.route.yard_rear.forward
+  OK   no undeclared room crossing m1.route.yard_rear.forward
+  OK   navigation waypoints have nearby physical support m1.route.yard_rear.forward
+[B1-PRODUCTION-PLAYER] m1.route.yard_rear.forward { "passed": true, "frames": 520, "max_horizontal_step": 0.06000372394919, "position": (1.49723, 0.000312, -15.34955), "endpoint_gap": 0.15047843754292, "points_completed": 41, "points": 41 }
+  OK   Player walk/no teleport m1.route.yard_rear.forward
+  OK   Player target room m1.route.yard_rear.forward
+[B1-PRODUCTION-BUDDY] m1.route.yard_rear.forward.left { "passed": true, "frames": 522, "max_step": 0.05668913945556, "motor_recoveries": 0, "position": (1.48159, 0.000821, -14.49996) }
+  OK   Buddy continuous walk/no recovery m1.route.yard_rear.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.yard_rear.forward.right { "passed": true, "frames": 522, "max_step": 0.05668691173196, "motor_recoveries": 0, "position": (1.481831, 0.000814, -14.51309) }
+  OK   Buddy continuous walk/no recovery m1.route.yard_rear.forward.right
+  OK   navigation completes all via segments m1.route.yard_rear.reverse
+  OK   no undeclared room crossing m1.route.yard_rear.reverse
+  OK   navigation waypoints have nearby physical support m1.route.yard_rear.reverse
+[B1-PRODUCTION-PLAYER] m1.route.yard_rear.reverse { "passed": true, "frames": 521, "max_horizontal_step": 0.06000041589141, "position": (-8.375277, 0.000939, -8.496938), "endpoint_gap": 0.17475298047066, "points_completed": 39, "points": 39 }
+  OK   Player walk/no teleport m1.route.yard_rear.reverse
+  OK   Player target room m1.route.yard_rear.reverse
+[B1-PRODUCTION-BUDDY] m1.route.yard_rear.reverse.left { "passed": true, "frames": 522, "max_step": 0.05668621882796, "motor_recoveries": 0, "position": (-7.570981, 0.000789, -8.474563) }
+  OK   Buddy continuous walk/no recovery m1.route.yard_rear.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.yard_rear.reverse.right { "passed": true, "frames": 521, "max_step": 0.05667549371719, "motor_recoveries": 0, "position": (-7.56952, 0.000783, -8.474504) }
+  OK   Buddy continuous walk/no recovery m1.route.yard_rear.reverse.right
+  OK   navigation completes all via segments m1.route.gallery_hall.forward
+  OK   no undeclared room crossing m1.route.gallery_hall.forward
+  OK   navigation waypoints have nearby physical support m1.route.gallery_hall.forward
+[B1-PRODUCTION-PLAYER] m1.route.gallery_hall.forward { "passed": true, "frames": 109, "max_horizontal_step": 0.05999470502138, "position": (-1.08219, 3.400313, -6.400085), "endpoint_gap": 0.10149003565311, "points_completed": 8, "points": 8 }
+  OK   Player walk/no teleport m1.route.gallery_hall.forward
+  OK   Player target room m1.route.gallery_hall.forward
+[B1-PRODUCTION-BUDDY] m1.route.gallery_hall.forward.left { "passed": true, "frames": 92, "max_step": 0.05666707828641, "motor_recoveries": 0, "position": (-0.784699, 3.400782, -5.552505) }
+  OK   Buddy continuous walk/no recovery m1.route.gallery_hall.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.gallery_hall.forward.right { "passed": true, "frames": 93, "max_step": 0.05667668953538, "motor_recoveries": 0, "position": (-0.785805, 3.400831, -5.585701) }
+  OK   Buddy continuous walk/no recovery m1.route.gallery_hall.forward.right
+  OK   navigation completes all via segments m1.route.gallery_hall.reverse
+  OK   no undeclared room crossing m1.route.gallery_hall.reverse
+  OK   navigation waypoints have nearby physical support m1.route.gallery_hall.reverse
+[B1-PRODUCTION-PLAYER] m1.route.gallery_hall.reverse { "passed": true, "frames": 109, "max_horizontal_step": 0.05999507382512, "position": (3.3865, 3.400313, -3.70929), "endpoint_gap": 0.11388010531664, "points_completed": 8, "points": 8 }
+  OK   Player walk/no teleport m1.route.gallery_hall.reverse
+  OK   Player target room m1.route.gallery_hall.reverse
+[B1-PRODUCTION-BUDDY] m1.route.gallery_hall.reverse.left { "passed": true, "frames": 94, "max_step": 0.0566671602428, "motor_recoveries": 0, "position": (2.513509, 3.400831, -3.786399) }
+  OK   Buddy continuous walk/no recovery m1.route.gallery_hall.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.gallery_hall.reverse.right { "passed": true, "frames": 93, "max_step": 0.0566670820117, "motor_recoveries": 0, "position": (2.528919, 3.400831, -3.78426) }
+  OK   Buddy continuous walk/no recovery m1.route.gallery_hall.reverse.right
+  OK   navigation completes all via segments m1.route.hall_bedroom_b.forward
+  OK   no undeclared room crossing m1.route.hall_bedroom_b.forward
+  OK   navigation waypoints have nearby physical support m1.route.hall_bedroom_b.forward
+[B1-PRODUCTION-PLAYER] m1.route.hall_bedroom_b.forward { "passed": true, "frames": 83, "max_horizontal_step": 0.05999820679426, "position": (-4.885721, 3.400313, -4.813542), "endpoint_gap": 0.11507927626371, "points_completed": 6, "points": 6 }
+  OK   Player walk/no teleport m1.route.hall_bedroom_b.forward
+  OK   Player target room m1.route.hall_bedroom_b.forward
+[B1-PRODUCTION-BUDDY] m1.route.hall_bedroom_b.forward.left { "passed": true, "frames": 67, "max_step": 0.05666704103351, "motor_recoveries": 0, "position": (-4.02343, 3.400834, -4.909657) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_bedroom_b.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.hall_bedroom_b.forward.right { "passed": true, "frames": 66, "max_step": 0.05666716396809, "motor_recoveries": 0, "position": (-4.017415, 3.400825, -4.910358) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_bedroom_b.forward.right
+  OK   navigation completes all via segments m1.route.hall_bedroom_b.reverse
+  OK   no undeclared room crossing m1.route.hall_bedroom_b.reverse
+  OK   navigation waypoints have nearby physical support m1.route.hall_bedroom_b.reverse
+[B1-PRODUCTION-PLAYER] m1.route.hall_bedroom_b.reverse { "passed": true, "frames": 84, "max_horizontal_step": 0.05999201908708, "position": (-1.120507, 3.400939, -6.37081), "endpoint_gap": 0.13081119954586, "points_completed": 7, "points": 7 }
+  OK   Player walk/no teleport m1.route.hall_bedroom_b.reverse
+  OK   Player target room m1.route.hall_bedroom_b.reverse
+[B1-PRODUCTION-BUDDY] m1.route.hall_bedroom_b.reverse.left { "passed": true, "frames": 67, "max_step": 0.05668367445469, "motor_recoveries": 0, "position": (-1.565795, 3.400831, -5.609477) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_bedroom_b.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.hall_bedroom_b.reverse.right { "passed": true, "frames": 66, "max_step": 0.05666694417596, "motor_recoveries": 0, "position": (-1.539992, 3.400795, -5.625377) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_bedroom_b.reverse.right
+  OK   navigation completes all via segments m1.route.hall_bath.forward
+  OK   no undeclared room crossing m1.route.hall_bath.forward
+  OK   navigation waypoints have nearby physical support m1.route.hall_bath.forward
+[B1-PRODUCTION-PLAYER] m1.route.hall_bath.forward { "passed": true, "frames": 92, "max_horizontal_step": 0.05999791622162, "position": (-4.856389, 3.400313, -8.689402), "endpoint_gap": 0.14400228857994, "points_completed": 8, "points": 8 }
+  OK   Player walk/no teleport m1.route.hall_bath.forward
+  OK   Player target room m1.route.hall_bath.forward
+[B1-PRODUCTION-BUDDY] m1.route.hall_bath.forward.left { "passed": true, "frames": 75, "max_step": 0.05666732043028, "motor_recoveries": 0, "position": (-4.030416, 3.400828, -8.624028) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_bath.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.hall_bath.forward.right { "passed": true, "frames": 75, "max_step": 0.05668868869543, "motor_recoveries": 0, "position": (-4.00006, 3.400827, -8.621761) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_bath.forward.right
+  OK   navigation completes all via segments m1.route.hall_bath.reverse
+  OK   no undeclared room crossing m1.route.hall_bath.reverse
+  OK   navigation waypoints have nearby physical support m1.route.hall_bath.reverse
+[B1-PRODUCTION-PLAYER] m1.route.hall_bath.reverse { "passed": true, "frames": 92, "max_horizontal_step": 0.05999215692282, "position": (-1.11648, 3.400313, -6.623844), "endpoint_gap": 0.12493616342545, "points_completed": 7, "points": 7 }
+  OK   Player walk/no teleport m1.route.hall_bath.reverse
+  OK   Player target room m1.route.hall_bath.reverse
+[B1-PRODUCTION-BUDDY] m1.route.hall_bath.reverse.left { "passed": true, "frames": 76, "max_step": 0.05666708573699, "motor_recoveries": 0, "position": (-1.428018, 3.400815, -7.463762) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_bath.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.hall_bath.reverse.right { "passed": true, "frames": 75, "max_step": 0.05666712671518, "motor_recoveries": 0, "position": (-1.43127, 3.400789, -7.427702) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_bath.reverse.right
+  OK   navigation completes all via segments m1.route.hall_master.forward
+  OK   no undeclared room crossing m1.route.hall_master.forward
+  OK   navigation waypoints have nearby physical support m1.route.hall_master.forward
+[B1-PRODUCTION-PLAYER] m1.route.hall_master.forward { "passed": true, "frames": 127, "max_horizontal_step": 0.05999968573451, "position": (-3.88905, 3.400313, -0.382242), "endpoint_gap": 0.1381077170372, "points_completed": 10, "points": 10 }
+  OK   Player walk/no teleport m1.route.hall_master.forward
+  OK   Player target room m1.route.hall_master.forward
+[B1-PRODUCTION-BUDDY] m1.route.hall_master.forward.left { "passed": true, "frames": 113, "max_step": 0.05666713044047, "motor_recoveries": 0, "position": (-3.244299, 3.400817, -0.937067) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_master.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.hall_master.forward.right { "passed": true, "frames": 113, "max_step": 0.05666776001453, "motor_recoveries": 0, "position": (-3.227697, 3.400825, -0.943052) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_master.forward.right
+  OK   navigation completes all via segments m1.route.hall_master.reverse
+  OK   no undeclared room crossing m1.route.hall_master.reverse
+  OK   navigation waypoints have nearby physical support m1.route.hall_master.reverse
+[B1-PRODUCTION-PLAYER] m1.route.hall_master.reverse { "passed": true, "frames": 127, "max_horizontal_step": 0.05999994650483, "position": (-1.109577, 3.400313, -6.355301), "endpoint_gap": 0.14501604437828, "points_completed": 11, "points": 11 }
+  OK   Player walk/no teleport m1.route.hall_master.reverse
+  OK   Player target room m1.route.hall_master.reverse
+[B1-PRODUCTION-BUDDY] m1.route.hall_master.reverse.left { "passed": true, "frames": 115, "max_step": 0.05667913332582, "motor_recoveries": 0, "position": (-1.167914, 3.400816, -5.516653) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_master.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.hall_master.reverse.right { "passed": true, "frames": 113, "max_step": 0.05667682737112, "motor_recoveries": 0, "position": (-1.169288, 3.400822, -5.49685) }
+  OK   Buddy continuous walk/no recovery m1.route.hall_master.reverse.right
+  OK   navigation completes all via segments m1.route.master_closet.forward
+  OK   no undeclared room crossing m1.route.master_closet.forward
+  OK   navigation waypoints have nearby physical support m1.route.master_closet.forward
+[B1-PRODUCTION-PLAYER] m1.route.master_closet.forward { "passed": true, "frames": 78, "max_horizontal_step": 0.05999038740993, "position": (-5.969275, 3.400313, 3.491878), "endpoint_gap": 0.11240325123072, "points_completed": 10, "points": 10 }
+  OK   Player walk/no teleport m1.route.master_closet.forward
+  OK   Player target room m1.route.master_closet.forward
+[B1-PRODUCTION-BUDDY] m1.route.master_closet.forward.left { "passed": true, "frames": 63, "max_step": 0.05667659267783, "motor_recoveries": 0, "position": (-5.777247, 3.400811, 2.625509) }
+  OK   Buddy continuous walk/no recovery m1.route.master_closet.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.master_closet.forward.right { "passed": true, "frames": 61, "max_step": 0.05666703358293, "motor_recoveries": 0, "position": (-5.774165, 3.400828, 2.613477) }
+  OK   Buddy continuous walk/no recovery m1.route.master_closet.forward.right
+  OK   navigation completes all via segments m1.route.master_closet.reverse
+  OK   no undeclared room crossing m1.route.master_closet.reverse
+  OK   navigation waypoints have nearby physical support m1.route.master_closet.reverse
+[B1-PRODUCTION-PLAYER] m1.route.master_closet.reverse { "passed": true, "frames": 78, "max_horizontal_step": 0.05999839305878, "position": (-4.067434, 3.400313, -0.215382), "endpoint_gap": 0.10820217430592, "points_completed": 10, "points": 10 }
+  OK   Player walk/no teleport m1.route.master_closet.reverse
+  OK   Player target room m1.route.master_closet.reverse
+[B1-PRODUCTION-BUDDY] m1.route.master_closet.reverse.left { "passed": true, "frames": 63, "max_step": 0.05666700750589, "motor_recoveries": 0, "position": (-4.594296, 3.400829, 0.514352) }
+  OK   Buddy continuous walk/no recovery m1.route.master_closet.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.master_closet.reverse.right { "passed": true, "frames": 61, "max_step": 0.05666700750589, "motor_recoveries": 0, "position": (-4.598237, 3.400829, 0.517652) }
+  OK   Buddy continuous walk/no recovery m1.route.master_closet.reverse.right
+  OK   navigation completes all via segments m1.route.master_bath.forward
+  OK   no undeclared room crossing m1.route.master_bath.forward
+  OK   navigation waypoints have nearby physical support m1.route.master_bath.forward
+[B1-PRODUCTION-PLAYER] m1.route.master_bath.forward { "passed": true, "frames": 80, "max_horizontal_step": 0.05999454110861, "position": (-2.021691, 3.400313, 3.448322), "endpoint_gap": 0.15322107076645, "points_completed": 11, "points": 11 }
+  OK   Player walk/no teleport m1.route.master_bath.forward
+  OK   Player target room m1.route.master_bath.forward
+[B1-PRODUCTION-BUDDY] m1.route.master_bath.forward.left { "passed": true, "frames": 65, "max_step": 0.05666699260473, "motor_recoveries": 0, "position": (-2.066532, 3.400806, 2.629547) }
+  OK   Buddy continuous walk/no recovery m1.route.master_bath.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.master_bath.forward.right { "passed": true, "frames": 64, "max_step": 0.05666694790125, "motor_recoveries": 0, "position": (-2.066061, 3.400827, 2.632636) }
+  OK   Buddy continuous walk/no recovery m1.route.master_bath.forward.right
+  OK   navigation completes all via segments m1.route.master_bath.reverse
+  OK   no undeclared room crossing m1.route.master_bath.reverse
+  OK   navigation waypoints have nearby physical support m1.route.master_bath.reverse
+[B1-PRODUCTION-PLAYER] m1.route.master_bath.reverse { "passed": true, "frames": 80, "max_horizontal_step": 0.05999341607094, "position": (-3.909498, 3.399922, -0.188963), "endpoint_gap": 0.14324742555618, "points_completed": 12, "points": 12 }
+  OK   Player walk/no teleport m1.route.master_bath.reverse
+  OK   Player target room m1.route.master_bath.reverse
+[B1-PRODUCTION-BUDDY] m1.route.master_bath.reverse.left { "passed": true, "frames": 65, "max_step": 0.05666860938072, "motor_recoveries": 0, "position": (-3.338881, 3.400818, 0.472147) }
+  OK   Buddy continuous walk/no recovery m1.route.master_bath.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.master_bath.reverse.right { "passed": true, "frames": 64, "max_step": 0.05668527632952, "motor_recoveries": 0, "position": (-3.367342, 3.400832, 0.436738) }
+  OK   Buddy continuous walk/no recovery m1.route.master_bath.reverse.right
+  OK   navigation completes all via segments m1.route.gallery_lounge.forward
+  OK   no undeclared room crossing m1.route.gallery_lounge.forward
+  OK   navigation waypoints have nearby physical support m1.route.gallery_lounge.forward
+[B1-PRODUCTION-PLAYER] m1.route.gallery_lounge.forward { "passed": true, "frames": 120, "max_horizontal_step": 0.05999998375773, "position": (2.962396, 3.399922, 1.475352), "endpoint_gap": 0.13019719719887, "points_completed": 9, "points": 9 }
+  OK   Player walk/no teleport m1.route.gallery_lounge.forward
+  OK   Player target room m1.route.gallery_lounge.forward
+[B1-PRODUCTION-BUDDY] m1.route.gallery_lounge.forward.left { "passed": true, "frames": 103, "max_step": 0.05666694417596, "motor_recoveries": 0, "position": (2.701883, 3.400825, 0.649226) }
+  OK   Buddy continuous walk/no recovery m1.route.gallery_lounge.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.gallery_lounge.forward.right { "passed": true, "frames": 103, "max_step": 0.0566668882966, "motor_recoveries": 0, "position": (2.698144, 3.400825, 0.636906) }
+  OK   Buddy continuous walk/no recovery m1.route.gallery_lounge.forward.right
+  OK   navigation completes all via segments m1.route.gallery_lounge.reverse
+  OK   no undeclared room crossing m1.route.gallery_lounge.reverse
+  OK   navigation waypoints have nearby physical support m1.route.gallery_lounge.reverse
+[B1-PRODUCTION-PLAYER] m1.route.gallery_lounge.reverse { "passed": true, "frames": 120, "max_horizontal_step": 0.06000004708767, "position": (3.3647, 3.400313, -3.699172), "endpoint_gap": 0.13530281186104, "points_completed": 8, "points": 8 }
+  OK   Player walk/no teleport m1.route.gallery_lounge.reverse
+  OK   Player target room m1.route.gallery_lounge.reverse
+[B1-PRODUCTION-BUDDY] m1.route.gallery_lounge.reverse.left { "passed": true, "frames": 104, "max_step": 0.05666693300009, "motor_recoveries": 0, "position": (2.52162, 3.400826, -3.44448) }
+  OK   Buddy continuous walk/no recovery m1.route.gallery_lounge.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.gallery_lounge.reverse.right { "passed": true, "frames": 103, "max_step": 0.05666686967015, "motor_recoveries": 0, "position": (2.520844, 3.400825, -3.442795) }
+  OK   Buddy continuous walk/no recovery m1.route.gallery_lounge.reverse.right
+  OK   navigation completes all via segments m1.route.lounge_terrace.forward
+  OK   no undeclared room crossing m1.route.lounge_terrace.forward
+  OK   navigation waypoints have nearby physical support m1.route.lounge_terrace.forward
+[B1-PRODUCTION-PLAYER] m1.route.lounge_terrace.forward { "passed": true, "frames": 79, "max_horizontal_step": 0.05999994277954, "position": (3.0, 3.400313, 6.04), "endpoint_gap": 0.15999966859818, "points_completed": 10, "points": 10 }
+  OK   Player walk/no teleport m1.route.lounge_terrace.forward
+  OK   Player target room m1.route.lounge_terrace.forward
+[B1-PRODUCTION-BUDDY] m1.route.lounge_terrace.forward.left { "passed": true, "frames": 65, "max_step": 0.05666689947248, "motor_recoveries": 0, "position": (3.000001, 3.400822, 5.211385) }
+  OK   Buddy continuous walk/no recovery m1.route.lounge_terrace.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.lounge_terrace.forward.right { "passed": true, "frames": 64, "max_step": 0.0566668510437, "motor_recoveries": 0, "position": (3.0, 3.400827, 5.226655) }
+  OK   Buddy continuous walk/no recovery m1.route.lounge_terrace.forward.right
+  OK   navigation completes all via segments m1.route.lounge_terrace.reverse
+  OK   no undeclared room crossing m1.route.lounge_terrace.reverse
+  OK   navigation waypoints have nearby physical support m1.route.lounge_terrace.reverse
+[B1-PRODUCTION-PLAYER] m1.route.lounge_terrace.reverse { "passed": true, "frames": 79, "max_horizontal_step": 0.05999994277954, "position": (3.0, 3.400313, 1.759998), "endpoint_gap": 0.15999835729599, "points_completed": 10, "points": 10 }
+  OK   Player walk/no teleport m1.route.lounge_terrace.reverse
+  OK   Player target room m1.route.lounge_terrace.reverse
+[B1-PRODUCTION-BUDDY] m1.route.lounge_terrace.reverse.left { "passed": true, "frames": 66, "max_step": 0.05667471885681, "motor_recoveries": 0, "position": (3.0, 3.400834, 2.573324) }
+  OK   Buddy continuous walk/no recovery m1.route.lounge_terrace.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.lounge_terrace.reverse.right { "passed": true, "frames": 64, "max_step": 0.05667519569397, "motor_recoveries": 0, "position": (3.0, 3.400834, 2.573324) }
+  OK   Buddy continuous walk/no recovery m1.route.lounge_terrace.reverse.right
+  OK   navigation completes all via segments m1.route.gallery_north_bedroom.forward
+  OK   no undeclared room crossing m1.route.gallery_north_bedroom.forward
+  OK   navigation waypoints have nearby physical support m1.route.gallery_north_bedroom.forward
+[B1-PRODUCTION-PLAYER] m1.route.gallery_north_bedroom.forward { "passed": true, "frames": 72, "max_horizontal_step": 0.05999167263508, "position": (5.186886, 3.400313, -6.644826), "endpoint_gap": 0.1059884801507, "points_completed": 10, "points": 10 }
+  OK   Player walk/no teleport m1.route.gallery_north_bedroom.forward
+  OK   Player target room m1.route.gallery_north_bedroom.forward
+[B1-PRODUCTION-BUDDY] m1.route.gallery_north_bedroom.forward.left { "passed": true, "frames": 54, "max_step": 0.05667522922158, "motor_recoveries": 0, "position": (5.08882, 3.400787, -5.769653) }
+  OK   Buddy continuous walk/no recovery m1.route.gallery_north_bedroom.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.gallery_north_bedroom.forward.right { "passed": true, "frames": 54, "max_step": 0.05667924880981, "motor_recoveries": 0, "position": (5.089423, 3.400797, -5.774042) }
+  OK   Buddy continuous walk/no recovery m1.route.gallery_north_bedroom.forward.right
+  OK   navigation completes all via segments m1.route.gallery_north_bedroom.reverse
+  OK   no undeclared room crossing m1.route.gallery_north_bedroom.reverse
+  OK   navigation waypoints have nearby physical support m1.route.gallery_north_bedroom.reverse
+[B1-PRODUCTION-PLAYER] m1.route.gallery_north_bedroom.reverse { "passed": true, "frames": 72, "max_horizontal_step": 0.05974705517292, "position": (3.616292, 3.400817, -3.70009), "endpoint_gap": 0.11629514396191, "points_completed": 9, "points": 9 }
+  OK   Player walk/no teleport m1.route.gallery_north_bedroom.reverse
+  OK   Player target room m1.route.gallery_north_bedroom.reverse
+[B1-PRODUCTION-BUDDY] m1.route.gallery_north_bedroom.reverse.left { "passed": true, "frames": 55, "max_step": 0.05666717141867, "motor_recoveries": 0, "position": (4.452725, 3.400834, -3.933708) }
+  OK   Buddy continuous walk/no recovery m1.route.gallery_north_bedroom.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.gallery_north_bedroom.reverse.right { "passed": true, "frames": 54, "max_step": 0.05666715279222, "motor_recoveries": 0, "position": (4.443469, 3.400802, -3.915722) }
+  OK   Buddy continuous walk/no recovery m1.route.gallery_north_bedroom.reverse.right
+  OK   navigation completes all via segments m1.route.north_bedroom_window.forward
+  OK   no undeclared room crossing m1.route.north_bedroom_window.forward
+  OK   navigation waypoints have nearby physical support m1.route.north_bedroom_window.forward
+[B1-PRODUCTION-PLAYER] m1.route.north_bedroom_window.forward { "passed": true, "frames": 57, "max_horizontal_step": 0.0599976927042, "position": (4.818875, 3.400313, -9.846645), "endpoint_gap": 0.15451212227345, "points_completed": 3, "points": 3 }
+  OK   Player walk/no teleport m1.route.north_bedroom_window.forward
+  OK   Player target room m1.route.north_bedroom_window.forward
+[B1-PRODUCTION-BUDDY] m1.route.north_bedroom_window.forward.left { "passed": true, "frames": 41, "max_step": 0.0566672720015, "motor_recoveries": 0, "position": (4.914256, 3.400835, -8.990546) }
+  OK   Buddy continuous walk/no recovery m1.route.north_bedroom_window.forward.left
+[B1-PRODUCTION-BUDDY] m1.route.north_bedroom_window.forward.right { "passed": true, "frames": 40, "max_step": 0.05666764080524, "motor_recoveries": 0, "position": (4.923326, 3.400814, -8.999704) }
+  OK   Buddy continuous walk/no recovery m1.route.north_bedroom_window.forward.right
+  OK   navigation completes all via segments m1.route.north_bedroom_window.reverse
+  OK   no undeclared room crossing m1.route.north_bedroom_window.reverse
+  OK   navigation waypoints have nearby physical support m1.route.north_bedroom_window.reverse
+[B1-PRODUCTION-PLAYER] m1.route.north_bedroom_window.reverse { "passed": true, "frames": 57, "max_horizontal_step": 0.05999816954136, "position": (5.181125, 3.399922, -6.903357), "endpoint_gap": 0.15451373159885, "points_completed": 3, "points": 3 }
+  OK   Player walk/no teleport m1.route.north_bedroom_window.reverse
+  OK   Player target room m1.route.north_bedroom_window.reverse
+[B1-PRODUCTION-BUDDY] m1.route.north_bedroom_window.reverse.left { "passed": true, "frames": 42, "max_step": 0.0566676184535, "motor_recoveries": 0, "position": (5.076881, 3.400831, -7.750312) }
+  OK   Buddy continuous walk/no recovery m1.route.north_bedroom_window.reverse.left
+[B1-PRODUCTION-BUDDY] m1.route.north_bedroom_window.reverse.right { "passed": true, "frames": 40, "max_step": 0.05666732788086, "motor_recoveries": 0, "position": (5.076883, 3.400818, -7.750308) }
+  OK   Buddy continuous walk/no recovery m1.route.north_bedroom_window.reverse.right
+  OK   navigation completes all via segments m1.mission.front_to_master.forward
+  OK   no undeclared room crossing m1.mission.front_to_master.forward
+  OK   navigation waypoints have nearby physical support m1.mission.front_to_master.forward
+[B1-PRODUCTION-PLAYER] m1.mission.front_to_master.forward { "passed": true, "frames": 552, "max_horizontal_step": 0.06000024825335, "position": (-3.881078, 3.400167, -0.392814), "endpoint_gap": 0.150854408741, "points_completed": 41, "points": 41 }
+  OK   Player walk/no teleport m1.mission.front_to_master.forward
+  OK   Player target room m1.mission.front_to_master.forward
+[B1-PRODUCTION-BUDDY] m1.mission.front_to_master.forward.left { "passed": true, "frames": 563, "max_step": 0.0566832460463, "motor_recoveries": 0, "position": (-3.252397, 3.400817, -0.912328) }
+  OK   Buddy continuous walk/no recovery m1.mission.front_to_master.forward.left
+[B1-PRODUCTION-BUDDY] m1.mission.front_to_master.forward.right { "passed": true, "frames": 562, "max_step": 0.05667495727539, "motor_recoveries": 0, "position": (-3.22616, 3.400822, -0.936212) }
+  OK   Buddy continuous walk/no recovery m1.mission.front_to_master.forward.right
+  OK   navigation completes all via segments m1.mission.front_to_master.reverse
+  OK   no undeclared room crossing m1.mission.front_to_master.reverse
+  OK   navigation waypoints have nearby physical support m1.mission.front_to_master.reverse
+[B1-PRODUCTION-PLAYER] m1.mission.front_to_master.reverse { "passed": true, "frames": 523, "max_horizontal_step": 0.06076295301318, "position": (-1.959269, 0.000827, 9.262339), "endpoint_gap": 0.14356276392937, "points_completed": 39, "points": 39 }
+  OK   Player walk/no teleport m1.mission.front_to_master.reverse
+  OK   Player target room m1.mission.front_to_master.reverse
+[B1-PRODUCTION-BUDDY] m1.mission.front_to_master.reverse.left { "passed": true, "frames": 525, "max_step": 0.05731327831745, "motor_recoveries": 0, "position": (-1.837581, 0.000825, 8.417468) }
+  OK   Buddy continuous walk/no recovery m1.mission.front_to_master.reverse.left
+[B1-PRODUCTION-BUDDY] m1.mission.front_to_master.reverse.right { "passed": true, "frames": 524, "max_step": 0.05723564326763, "motor_recoveries": 0, "position": (-1.832779, 0.000819, 8.401224) }
+  OK   Buddy continuous walk/no recovery m1.mission.front_to_master.reverse.right
+  OK   navigation completes all via segments m1.mission.rear_to_north_bedroom.forward
+  OK   no undeclared room crossing m1.mission.rear_to_north_bedroom.forward
+  OK   navigation waypoints have nearby physical support m1.mission.rear_to_north_bedroom.forward
+[B1-PRODUCTION-PLAYER] m1.mission.rear_to_north_bedroom.forward { "passed": true, "frames": 690, "max_horizontal_step": 0.06000044196844, "position": (4.819269, 3.400847, -9.858366), "endpoint_gap": 0.14294123649597, "points_completed": 47, "points": 47 }
+  OK   Player walk/no teleport m1.mission.rear_to_north_bedroom.forward
+  OK   Player target room m1.mission.rear_to_north_bedroom.forward
+[B1-PRODUCTION-BUDDY] m1.mission.rear_to_north_bedroom.forward.left { "passed": true, "frames": 709, "max_step": 0.05667408928275, "motor_recoveries": 0, "position": (4.922315, 3.400817, -9.003265) }
+  OK   Buddy continuous walk/no recovery m1.mission.rear_to_north_bedroom.forward.left
+[B1-PRODUCTION-BUDDY] m1.mission.rear_to_north_bedroom.forward.right { "passed": true, "frames": 711, "max_step": 0.05667663365602, "motor_recoveries": 0, "position": (4.922218, 3.400816, -9.00295) }
+  OK   Buddy continuous walk/no recovery m1.mission.rear_to_north_bedroom.forward.right
+  OK   navigation completes all via segments m1.mission.rear_to_north_bedroom.reverse
+  OK   no undeclared room crossing m1.mission.rear_to_north_bedroom.reverse
+  OK   navigation waypoints have nearby physical support m1.mission.rear_to_north_bedroom.reverse
+[B1-PRODUCTION-PLAYER] m1.mission.rear_to_north_bedroom.reverse { "passed": true, "frames": 662, "max_horizontal_step": 0.0606964789331, "position": (1.500126, 0.000328, -15.3567), "endpoint_gap": 0.14329667389393, "points_completed": 44, "points": 44 }
+  OK   Player walk/no teleport m1.mission.rear_to_north_bedroom.reverse
+  OK   Player target room m1.mission.rear_to_north_bedroom.reverse
+[B1-PRODUCTION-BUDDY] m1.mission.rear_to_north_bedroom.reverse.left { "passed": true, "frames": 674, "max_step": 0.05735198408365, "motor_recoveries": 0, "position": (1.500854, 0.000812, -14.52393) }
+  OK   Buddy continuous walk/no recovery m1.mission.rear_to_north_bedroom.reverse.left
+[B1-PRODUCTION-BUDDY] m1.mission.rear_to_north_bedroom.reverse.right { "passed": true, "frames": 674, "max_step": 0.05720414221287, "motor_recoveries": 0, "position": (1.500854, 0.000816, -14.52413) }
+  OK   Buddy continuous walk/no recovery m1.mission.rear_to_north_bedroom.reverse.right
+  OK   navigation completes all via segments m1.mission.west_to_terrace.forward
+  OK   no undeclared room crossing m1.mission.west_to_terrace.forward
+  OK   navigation waypoints have nearby physical support m1.mission.west_to_terrace.forward
+[B1-PRODUCTION-PLAYER] m1.mission.west_to_terrace.forward { "passed": true, "frames": 824, "max_horizontal_step": 0.06000012531877, "position": (2.986784, 3.400825, 6.078518), "endpoint_gap": 0.12220092117786, "points_completed": 52, "points": 52 }
+  OK   Player walk/no teleport m1.mission.west_to_terrace.forward
+  OK   Player target room m1.mission.west_to_terrace.forward
+[B1-PRODUCTION-BUDDY] m1.mission.west_to_terrace.forward.left { "passed": true, "frames": 842, "max_step": 0.05667787417769, "motor_recoveries": 0, "position": (2.891686, 3.400816, 5.194616) }
+  OK   Buddy continuous walk/no recovery m1.mission.west_to_terrace.forward.left
+[B1-PRODUCTION-BUDDY] m1.mission.west_to_terrace.forward.right { "passed": true, "frames": 842, "max_step": 0.05667481571436, "motor_recoveries": 0, "position": (2.895122, 3.400825, 5.226609) }
+  OK   Buddy continuous walk/no recovery m1.mission.west_to_terrace.forward.right
+  OK   navigation completes all via segments m1.mission.west_to_terrace.reverse
+  OK   no undeclared room crossing m1.mission.west_to_terrace.reverse
+  OK   navigation waypoints have nearby physical support m1.mission.west_to_terrace.reverse
+[B1-PRODUCTION-PLAYER] m1.mission.west_to_terrace.reverse { "passed": true, "frames": 794, "max_horizontal_step": 0.06075520068407, "position": (-8.381902, 0.000817, -8.49711), "endpoint_gap": 0.16812527179718, "points_completed": 49, "points": 49 }
+  OK   Player walk/no teleport m1.mission.west_to_terrace.reverse
+  OK   Player target room m1.mission.west_to_terrace.reverse
+[B1-PRODUCTION-BUDDY] m1.mission.west_to_terrace.reverse.left { "passed": true, "frames": 805, "max_step": 0.05727349966764, "motor_recoveries": 0, "position": (-7.538228, 0.000833, -8.473921) }
+  OK   Buddy continuous walk/no recovery m1.mission.west_to_terrace.reverse.left
+[B1-PRODUCTION-BUDDY] m1.mission.west_to_terrace.reverse.right { "passed": true, "frames": 804, "max_step": 0.05722241848707, "motor_recoveries": 0, "position": (-7.540133, 0.000828, -8.474006) }
+  OK   Buddy continuous walk/no recovery m1.mission.west_to_terrace.reverse.right
+  OK   navigation completes all via segments m1.mission.side_to_bath.forward
+  OK   no undeclared room crossing m1.mission.side_to_bath.forward
+  OK   navigation waypoints have nearby physical support m1.mission.side_to_bath.forward
+[B1-PRODUCTION-PLAYER] m1.mission.side_to_bath.forward { "passed": true, "frames": 776, "max_horizontal_step": 0.06000037491322, "position": (-4.859428, 3.39996, -8.68961), "endpoint_gap": 0.1409550756216, "points_completed": 58, "points": 58 }
+  OK   Player walk/no teleport m1.mission.side_to_bath.forward
+  OK   Player target room m1.mission.side_to_bath.forward
+[B1-PRODUCTION-BUDDY] m1.mission.side_to_bath.forward.left { "passed": true, "frames": 787, "max_step": 0.05667772144079, "motor_recoveries": 0, "position": (-3.997335, 3.40082, -8.621515) }
+  OK   Buddy continuous walk/no recovery m1.mission.side_to_bath.forward.left
+[B1-PRODUCTION-BUDDY] m1.mission.side_to_bath.forward.right { "passed": true, "frames": 787, "max_step": 0.05667871236801, "motor_recoveries": 0, "position": (-3.997198, 3.400827, -8.621505) }
+  OK   Buddy continuous walk/no recovery m1.mission.side_to_bath.forward.right
+  OK   navigation completes all via segments m1.mission.side_to_bath.reverse
+  OK   no undeclared room crossing m1.mission.side_to_bath.reverse
+  OK   navigation waypoints have nearby physical support m1.mission.side_to_bath.reverse
+[B1-PRODUCTION-PLAYER] m1.mission.side_to_bath.reverse { "passed": true, "frames": 754, "max_horizontal_step": 0.06076689809561, "position": (10.39806, 0.000807, -5.97661), "endpoint_gap": 0.10459695756435, "points_completed": 53, "points": 53 }
+  OK   Player walk/no teleport m1.mission.side_to_bath.reverse
+  OK   Player target room m1.mission.side_to_bath.reverse
+[B1-PRODUCTION-BUDDY] m1.mission.side_to_bath.reverse.left { "passed": true, "frames": 756, "max_step": 0.05726504325867, "motor_recoveries": 0, "position": (9.536175, 0.000828, -5.793458) }
+  OK   Buddy continuous walk/no recovery m1.mission.side_to_bath.reverse.left
+[B1-PRODUCTION-BUDDY] m1.mission.side_to_bath.reverse.right { "passed": true, "frames": 754, "max_step": 0.05721322819591, "motor_recoveries": 0, "position": (9.535627, 0.000831, -5.793337) }
+  OK   Buddy continuous walk/no recovery m1.mission.side_to_bath.reverse.right
+  OK   navigation completes all via segments b1.route.internal_descent.forward
+  OK   no undeclared room crossing b1.route.internal_descent.forward
+  OK   navigation waypoints have nearby physical support b1.route.internal_descent.forward
+[B1-PRODUCTION-PLAYER] b1.route.internal_descent.forward { "passed": true, "frames": 96, "max_horizontal_step": 0.06073617935181, "position": (-8.291476, -3.199785, -7.0), "endpoint_gap": 0.10852358490229, "points_completed": 9, "points": 9 }
+  OK   Player walk/no teleport b1.route.internal_descent.forward
+  OK   Player target room b1.route.internal_descent.forward
+[B1-PRODUCTION-BUDDY] b1.route.internal_descent.forward.left { "passed": true, "frames": 88, "max_step": 0.05722188949585, "motor_recoveries": 0, "position": (-7.662765, -3.029455, -7.000001) }
+  OK   Buddy continuous walk/no recovery b1.route.internal_descent.forward.left
+[B1-PRODUCTION-BUDDY] b1.route.internal_descent.forward.right { "passed": true, "frames": 86, "max_step": 0.05747890472412, "motor_recoveries": 0, "position": (-7.661019, -3.028327, -7.0) }
+  OK   Buddy continuous walk/no recovery b1.route.internal_descent.forward.right
+  OK   navigation completes all via segments b1.route.internal_descent.reverse
+  OK   no undeclared room crossing b1.route.internal_descent.reverse
+  OK   navigation waypoints have nearby physical support b1.route.internal_descent.reverse
+[B1-PRODUCTION-PLAYER] b1.route.internal_descent.reverse { "passed": true, "frames": 134, "max_horizontal_step": 0.05999994277954, "position": (-2.92377, 0.000709, -7.0), "endpoint_gap": 0.1237725019455, "points_completed": 9, "points": 9 }
+  OK   Player walk/no teleport b1.route.internal_descent.reverse
+  OK   Player target room b1.route.internal_descent.reverse
+[B1-PRODUCTION-BUDDY] b1.route.internal_descent.reverse.left { "passed": true, "frames": 130, "max_step": 0.05666637420654, "motor_recoveries": 0, "position": (-3.641475, -0.169237, -7.0) }
+  OK   Buddy continuous walk/no recovery b1.route.internal_descent.reverse.left
+[B1-PRODUCTION-BUDDY] b1.route.internal_descent.reverse.right { "passed": true, "frames": 130, "max_step": 0.05666637420654, "motor_recoveries": 0, "position": (-3.641521, -0.16919, -7.0) }
+  OK   Buddy continuous walk/no recovery b1.route.internal_descent.reverse.right
+  OK   navigation completes all via segments b1.route.external_descent.forward
+  OK   no undeclared room crossing b1.route.external_descent.forward
+  OK   navigation waypoints have nearby physical support b1.route.external_descent.forward
+[B1-PRODUCTION-PLAYER] b1.route.external_descent.forward { "passed": true, "frames": 129, "max_horizontal_step": 0.06080603599548, "position": (-9.921884, -3.19917, -13.16605), "endpoint_gap": 0.13687175512314, "points_completed": 6, "points": 6 }
+  OK   Player walk/no teleport b1.route.external_descent.forward
+  OK   Player target room b1.route.external_descent.forward
+[B1-PRODUCTION-BUDDY] b1.route.external_descent.forward.left { "passed": true, "frames": 116, "max_step": 0.05732171982527, "motor_recoveries": 0, "position": (-9.863602, -3.15121, -12.29961) }
+  OK   Buddy continuous walk/no recovery b1.route.external_descent.forward.left
+[B1-PRODUCTION-BUDDY] b1.route.external_descent.forward.right { "passed": true, "frames": 116, "max_step": 0.05723967030644, "motor_recoveries": 0, "position": (-9.863595, -3.151249, -12.30001) }
+  OK   Buddy continuous walk/no recovery b1.route.external_descent.forward.right
+  OK   navigation completes all via segments b1.route.external_descent.reverse
+  OK   no undeclared room crossing b1.route.external_descent.reverse
+  OK   navigation waypoints have nearby physical support b1.route.external_descent.reverse
+[B1-PRODUCTION-PLAYER] b1.route.external_descent.reverse { "passed": true, "frames": 160, "max_horizontal_step": 0.06000019609928, "position": (-9.971732, 0.000161, -5.82292), "endpoint_gap": 0.12482696771622, "points_completed": 7, "points": 7 }
+  OK   Player walk/no teleport b1.route.external_descent.reverse
+  OK   Player target room b1.route.external_descent.reverse
+[B1-PRODUCTION-BUDDY] b1.route.external_descent.reverse.left { "passed": true, "frames": 158, "max_step": 0.05666783079505, "motor_recoveries": 0, "position": (-9.969283, 0.00139, -6.677634) }
+  OK   Buddy continuous walk/no recovery b1.route.external_descent.reverse.left
+[B1-PRODUCTION-BUDDY] b1.route.external_descent.reverse.right { "passed": true, "frames": 156, "max_step": 0.05666756629944, "motor_recoveries": 0, "position": (-9.969285, 0.001329, -6.677645) }
+  OK   Buddy continuous walk/no recovery b1.route.external_descent.reverse.right
+  OK   navigation completes all via segments b1.route.arrival_wine.forward
+  OK   underground route does not detour upstairs b1.route.arrival_wine.forward
+  OK   no undeclared room crossing b1.route.arrival_wine.forward
+  OK   navigation waypoints have nearby physical support b1.route.arrival_wine.forward
+[B1-PRODUCTION-PLAYER] b1.route.arrival_wine.forward { "passed": true, "frames": 128, "max_horizontal_step": 0.05999978259206, "position": (-1.655332, -3.199687, -5.511872), "endpoint_gap": 0.15578553080559, "points_completed": 11, "points": 11 }
+  OK   Player walk/no teleport b1.route.arrival_wine.forward
+  OK   Player target room b1.route.arrival_wine.forward
+[B1-PRODUCTION-BUDDY] b1.route.arrival_wine.forward.left { "passed": true, "frames": 114, "max_step": 0.05666725710034, "motor_recoveries": 0, "position": (-2.492298, -3.199172, -5.577189) }
+  OK   Buddy continuous walk/no recovery b1.route.arrival_wine.forward.left
+[B1-PRODUCTION-BUDDY] b1.route.arrival_wine.forward.right { "passed": true, "frames": 114, "max_step": 0.05666724219918, "motor_recoveries": 0, "position": (-2.505106, -3.199171, -5.578185) }
+  OK   Buddy continuous walk/no recovery b1.route.arrival_wine.forward.right
+  OK   navigation completes all via segments b1.route.arrival_wine.reverse
+  OK   underground route does not detour upstairs b1.route.arrival_wine.reverse
+  OK   no undeclared room crossing b1.route.arrival_wine.reverse
+  OK   navigation waypoints have nearby physical support b1.route.arrival_wine.reverse
+[B1-PRODUCTION-PLAYER] b1.route.arrival_wine.reverse { "passed": true, "frames": 129, "max_horizontal_step": 0.05999995023012, "position": (-8.386695, -3.199687, -6.886697), "endpoint_gap": 0.1140820980072, "points_completed": 11, "points": 11 }
+  OK   Player walk/no teleport b1.route.arrival_wine.reverse
+  OK   Player target room b1.route.arrival_wine.reverse
+[B1-PRODUCTION-BUDDY] b1.route.arrival_wine.reverse.left { "passed": true, "frames": 116, "max_step": 0.0566672757268, "motor_recoveries": 0, "position": (-7.858871, -3.199175, -6.174139) }
+  OK   Buddy continuous walk/no recovery b1.route.arrival_wine.reverse.left
+[B1-PRODUCTION-BUDDY] b1.route.arrival_wine.reverse.right { "passed": true, "frames": 114, "max_step": 0.05668952316046, "motor_recoveries": 0, "position": (-7.844018, -3.198457, -6.15784) }
+  OK   Buddy continuous walk/no recovery b1.route.arrival_wine.reverse.right
+  OK   navigation completes all via segments b1.route.arrival_store.forward
+  OK   underground route does not detour upstairs b1.route.arrival_store.forward
+  OK   no undeclared room crossing b1.route.arrival_store.forward
+  OK   navigation waypoints have nearby physical support b1.route.arrival_store.forward
+[B1-PRODUCTION-PLAYER] b1.route.arrival_store.forward { "passed": true, "frames": 70, "max_horizontal_step": 0.0599827542901, "position": (-6.252708, -3.199687, -9.779974), "endpoint_gap": 0.15401636064053, "points_completed": 9, "points": 9 }
+  OK   Player walk/no teleport b1.route.arrival_store.forward
+  OK   Player target room b1.route.arrival_store.forward
+[B1-PRODUCTION-BUDDY] b1.route.arrival_store.forward.left { "passed": true, "frames": 53, "max_step": 0.05666770040989, "motor_recoveries": 0, "position": (-7.064977, -3.199172, -9.491111) }
+  OK   Buddy continuous walk/no recovery b1.route.arrival_store.forward.left
+[B1-PRODUCTION-BUDDY] b1.route.arrival_store.forward.right { "passed": true, "frames": 53, "max_step": 0.05666741728783, "motor_recoveries": 0, "position": (-7.060017, -3.199172, -9.493442) }
+  OK   Buddy continuous walk/no recovery b1.route.arrival_store.forward.right
+  OK   navigation completes all via segments b1.route.arrival_store.reverse
+  OK   underground route does not detour upstairs b1.route.arrival_store.reverse
+  OK   no undeclared room crossing b1.route.arrival_store.reverse
+  OK   navigation waypoints have nearby physical support b1.route.arrival_store.reverse
+[B1-PRODUCTION-PLAYER] b1.route.arrival_store.reverse { "passed": true, "frames": 73, "max_horizontal_step": 0.05997502431273, "position": (-8.402578, -3.199183, -7.096195), "endpoint_gap": 0.09623324871063, "points_completed": 11, "points": 11 }
+  OK   Player walk/no teleport b1.route.arrival_store.reverse
+  OK   Player target room b1.route.arrival_store.reverse
+[B1-PRODUCTION-BUDDY] b1.route.arrival_store.reverse.left { "passed": true, "frames": 54, "max_step": 0.05666795745492, "motor_recoveries": 0, "position": (-8.05574, -3.199175, -7.952376) }
+  OK   Buddy continuous walk/no recovery b1.route.arrival_store.reverse.left
+[B1-PRODUCTION-BUDDY] b1.route.arrival_store.reverse.right { "passed": true, "frames": 53, "max_step": 0.05666729807854, "motor_recoveries": 0, "position": (-8.069474, -3.199175, -7.918686) }
+  OK   Buddy continuous walk/no recovery b1.route.arrival_store.reverse.right
+  OK   navigation completes all via segments b1.route.store_hall.forward
+  OK   underground route does not detour upstairs b1.route.store_hall.forward
+  OK   no undeclared room crossing b1.route.store_hall.forward
+  OK   navigation waypoints have nearby physical support b1.route.store_hall.forward
+[B1-PRODUCTION-PLAYER] b1.route.store_hall.forward { "passed": true, "frames": 71, "max_horizontal_step": 0.05999989807606, "position": (-2.144702, -3.199687, -9.992941), "endpoint_gap": 0.14487461745739, "points_completed": 8, "points": 8 }
+  OK   Player walk/no teleport b1.route.store_hall.forward
+  OK   Player target room b1.route.store_hall.forward
+[B1-PRODUCTION-BUDDY] b1.route.store_hall.forward.left { "passed": true, "frames": 56, "max_step": 0.05666718631983, "motor_recoveries": 0, "position": (-3.012083, -3.199176, -9.950622) }
+  OK   Buddy continuous walk/no recovery b1.route.store_hall.forward.left
+[B1-PRODUCTION-BUDDY] b1.route.store_hall.forward.right { "passed": true, "frames": 55, "max_step": 0.05666695907712, "motor_recoveries": 0, "position": (-2.987035, -3.199181, -9.951852) }
+  OK   Buddy continuous walk/no recovery b1.route.store_hall.forward.right
+  OK   navigation completes all via segments b1.route.store_hall.reverse
+  OK   underground route does not detour upstairs b1.route.store_hall.reverse
+  OK   no undeclared room crossing b1.route.store_hall.reverse
+  OK   navigation waypoints have nearby physical support b1.route.store_hall.reverse
+[B1-PRODUCTION-PLAYER] b1.route.store_hall.reverse { "passed": true, "frames": 71, "max_horizontal_step": 0.05999970808625, "position": (-5.955297, -3.199687, -9.807059), "endpoint_gap": 0.14487533271313, "points_completed": 8, "points": 8 }
+  OK   Player walk/no teleport b1.route.store_hall.reverse
+  OK   Player target room b1.route.store_hall.reverse
+[B1-PRODUCTION-BUDDY] b1.route.store_hall.reverse.left { "passed": true, "frames": 57, "max_step": 0.05666691437364, "motor_recoveries": 0, "position": (-5.112966, -3.199169, -9.848145) }
+  OK   Buddy continuous walk/no recovery b1.route.store_hall.reverse.left
+[B1-PRODUCTION-BUDDY] b1.route.store_hall.reverse.right { "passed": true, "frames": 55, "max_step": 0.05666695907712, "motor_recoveries": 0, "position": (-5.112964, -3.199169, -9.848144) }
+  OK   Buddy continuous walk/no recovery b1.route.store_hall.reverse.right
+  OK   navigation completes all via segments b1.route.hall_wine.forward
+  OK   underground route does not detour upstairs b1.route.hall_wine.forward
+  OK   no undeclared room crossing b1.route.hall_wine.forward
+  OK   navigation waypoints have nearby physical support b1.route.hall_wine.forward
+[B1-PRODUCTION-PLAYER] b1.route.hall_wine.forward { "passed": true, "frames": 86, "max_horizontal_step": 0.05996969714761, "position": (-1.485969, -3.199133, -5.646849), "endpoint_gap": 0.14752048254013, "points_completed": 7, "points": 7 }
+  OK   Player walk/no teleport b1.route.hall_wine.forward
+  OK   Player target room b1.route.hall_wine.forward
+[B1-PRODUCTION-BUDDY] b1.route.hall_wine.forward.left { "passed": true, "frames": 69, "max_step": 0.05666745081544, "motor_recoveries": 0, "position": (-1.362006, -3.199172, -6.476942) }
+  OK   Buddy continuous walk/no recovery b1.route.hall_wine.forward.left
+[B1-PRODUCTION-BUDDY] b1.route.hall_wine.forward.right { "passed": true, "frames": 68, "max_step": 0.05666769295931, "motor_recoveries": 0, "position": (-1.365555, -3.199175, -6.463311) }
+  OK   Buddy continuous walk/no recovery b1.route.hall_wine.forward.right
+  OK   navigation completes all via segments b1.route.hall_wine.reverse
+  OK   underground route does not detour upstairs b1.route.hall_wine.reverse
+  OK   no undeclared room crossing b1.route.hall_wine.reverse
+  OK   navigation waypoints have nearby physical support b1.route.hall_wine.reverse
+[B1-PRODUCTION-PLAYER] b1.route.hall_wine.reverse { "passed": true, "frames": 86, "max_horizontal_step": 0.05993218719959, "position": (-1.860689, -3.199064, -9.925318), "endpoint_gap": 0.15806902945042, "points_completed": 7, "points": 7 }
+  OK   Player walk/no teleport b1.route.hall_wine.reverse
+  OK   Player target room b1.route.hall_wine.reverse
+[B1-PRODUCTION-BUDDY] b1.route.hall_wine.reverse.left { "passed": true, "frames": 69, "max_step": 0.05667092651129, "motor_recoveries": 0, "position": (-1.370319, -3.199175, -9.210623) }
+  OK   Buddy continuous walk/no recovery b1.route.hall_wine.reverse.left
+[B1-PRODUCTION-BUDDY] b1.route.hall_wine.reverse.right { "passed": true, "frames": 68, "max_step": 0.05667075142264, "motor_recoveries": 0, "position": (-1.389026, -3.199175, -9.247025) }
+  OK   Buddy continuous walk/no recovery b1.route.hall_wine.reverse.right
+  OK   navigation completes all via segments b1.route.wine_lounge.forward
+  OK   underground route does not detour upstairs b1.route.wine_lounge.forward
+  OK   no undeclared room crossing b1.route.wine_lounge.forward
+  OK   navigation waypoints have nearby physical support b1.route.wine_lounge.forward
+[B1-PRODUCTION-PLAYER] b1.route.wine_lounge.forward { "passed": true, "frames": 121, "max_horizontal_step": 0.05999640747905, "position": (-7.726023, -3.199687, -3.480288), "endpoint_gap": 0.10917364060879, "points_completed": 14, "points": 14 }
+  OK   Player walk/no teleport b1.route.wine_lounge.forward
+  OK   Player target room b1.route.wine_lounge.forward
+[B1-PRODUCTION-BUDDY] b1.route.wine_lounge.forward.left { "passed": true, "frames": 105, "max_step": 0.05666714161634, "motor_recoveries": 0, "position": (-6.963204, -3.199175, -3.973507) }
+  OK   Buddy continuous walk/no recovery b1.route.wine_lounge.forward.left
+[B1-PRODUCTION-BUDDY] b1.route.wine_lounge.forward.right { "passed": true, "frames": 105, "max_step": 0.05666710436344, "motor_recoveries": 0, "position": (-6.986639, -3.199175, -3.963505) }
+  OK   Buddy continuous walk/no recovery b1.route.wine_lounge.forward.right
+  OK   navigation completes all via segments b1.route.wine_lounge.reverse
+  OK   underground route does not detour upstairs b1.route.wine_lounge.reverse
+  OK   no undeclared room crossing b1.route.wine_lounge.reverse
+  OK   navigation waypoints have nearby physical support b1.route.wine_lounge.reverse
+[B1-PRODUCTION-PLAYER] b1.route.wine_lounge.reverse { "passed": true, "frames": 121, "max_horizontal_step": 0.05997950956225, "position": (-1.618053, -3.199687, -5.494961), "endpoint_gap": 0.11816135048866, "points_completed": 13, "points": 13 }
+  OK   Player walk/no teleport b1.route.wine_lounge.reverse
+  OK   Player target room b1.route.wine_lounge.reverse
+[B1-PRODUCTION-BUDDY] b1.route.wine_lounge.reverse.left { "passed": true, "frames": 107, "max_step": 0.0566671602428, "motor_recoveries": 0, "position": (-2.477438, -3.199182, -5.494548) }
+  OK   Buddy continuous walk/no recovery b1.route.wine_lounge.reverse.left
+[B1-PRODUCTION-BUDDY] b1.route.wine_lounge.reverse.right { "passed": true, "frames": 105, "max_step": 0.05666721612215, "motor_recoveries": 0, "position": (-2.490067, -3.199179, -5.494311) }
+  OK   Buddy continuous walk/no recovery b1.route.wine_lounge.reverse.right
+  OK   navigation completes all via segments b1.route.outside_utility.forward
+  OK   underground route does not detour upstairs b1.route.outside_utility.forward
+  OK   no undeclared room crossing b1.route.outside_utility.forward
+  OK   navigation waypoints have nearby physical support b1.route.outside_utility.forward
+[B1-PRODUCTION-PLAYER] b1.route.outside_utility.forward { "passed": true, "frames": 70, "max_horizontal_step": 0.05999997630715, "position": (-6.127605, -3.200078, -12.52584), "endpoint_gap": 0.13019618391991, "points_completed": 9, "points": 9 }
+  OK   Player walk/no teleport b1.route.outside_utility.forward
+  OK   Player target room b1.route.outside_utility.forward
+[B1-PRODUCTION-BUDDY] b1.route.outside_utility.forward.left { "passed": true, "frames": 54, "max_step": 0.05667046830058, "motor_recoveries": 0, "position": (-6.952214, -3.199172, -12.69285) }
+  OK   Buddy continuous walk/no recovery b1.route.outside_utility.forward.left
+[B1-PRODUCTION-BUDDY] b1.route.outside_utility.forward.right { "passed": true, "frames": 54, "max_step": 0.05667128041387, "motor_recoveries": 0, "position": (-6.950888, -3.199172, -12.69258) }
+  OK   Buddy continuous walk/no recovery b1.route.outside_utility.forward.right
+  OK   navigation completes all via segments b1.route.outside_utility.reverse
+  OK   underground route does not detour upstairs b1.route.outside_utility.reverse
+  OK   no undeclared room crossing b1.route.outside_utility.reverse
+  OK   navigation waypoints have nearby physical support b1.route.outside_utility.reverse
+[B1-PRODUCTION-PLAYER] b1.route.outside_utility.reverse { "passed": true, "frames": 70, "max_horizontal_step": 0.05999951064587, "position": (-9.822392, -3.199687, -13.27416), "endpoint_gap": 0.13019932806492, "points_completed": 9, "points": 9 }
+  OK   Player walk/no teleport b1.route.outside_utility.reverse
+  OK   Player target room b1.route.outside_utility.reverse
+[B1-PRODUCTION-BUDDY] b1.route.outside_utility.reverse.left { "passed": true, "frames": 56, "max_step": 0.05666698515415, "motor_recoveries": 0, "position": (-8.999102, -3.199178, -13.10741) }
+  OK   Buddy continuous walk/no recovery b1.route.outside_utility.reverse.left
+[B1-PRODUCTION-BUDDY] b1.route.outside_utility.reverse.right { "passed": true, "frames": 54, "max_step": 0.05666773021221, "motor_recoveries": 0, "position": (-8.999107, -3.199168, -13.10742) }
+  OK   Buddy continuous walk/no recovery b1.route.outside_utility.reverse.right
+  OK   navigation completes all via segments b1.route.utility_store.forward
+  OK   underground route does not detour upstairs b1.route.utility_store.forward
+  OK   no undeclared room crossing b1.route.utility_store.forward
+  OK   navigation waypoints have nearby physical support b1.route.utility_store.forward
+[B1-PRODUCTION-PLAYER] b1.route.utility_store.forward { "passed": true, "frames": 61, "max_horizontal_step": 0.05956335738301, "position": (-6.227926, -3.199687, -9.728083), "endpoint_gap": 0.14675618708134, "points_completed": 10, "points": 10 }
+  OK   Player walk/no teleport b1.route.utility_store.forward
+  OK   Player target room b1.route.utility_store.forward
+[B1-PRODUCTION-BUDDY] b1.route.utility_store.forward.left { "passed": true, "frames": 38, "max_step": 0.05666740611196, "motor_recoveries": 0, "position": (-6.718588, -3.199174, -10.57436) }
+  OK   Buddy continuous walk/no recovery b1.route.utility_store.forward.left
+[B1-PRODUCTION-BUDDY] b1.route.utility_store.forward.right { "passed": true, "frames": 37, "max_step": 0.05666787549853, "motor_recoveries": 0, "position": (-6.713486, -3.199175, -10.59451) }
+  OK   Buddy continuous walk/no recovery b1.route.utility_store.forward.right
+  OK   navigation completes all via segments b1.route.utility_store.reverse
+  OK   underground route does not detour upstairs b1.route.utility_store.reverse
+  OK   no undeclared room crossing b1.route.utility_store.reverse
+  OK   navigation waypoints have nearby physical support b1.route.utility_store.reverse
+[B1-PRODUCTION-PLAYER] b1.route.utility_store.reverse { "passed": true, "frames": 61, "max_horizontal_step": 0.05986742675304, "position": (-6.053102, -3.199687, -12.39375), "endpoint_gap": 0.11878021806479, "points_completed": 9, "points": 9 }
+  OK   Player walk/no teleport b1.route.utility_store.reverse
+  OK   Player target room b1.route.utility_store.reverse
+[B1-PRODUCTION-BUDDY] b1.route.utility_store.reverse.left { "passed": true, "frames": 41, "max_step": 0.05666783824563, "motor_recoveries": 0, "position": (-6.502851, -3.199172, -11.62443) }
+  OK   Buddy continuous walk/no recovery b1.route.utility_store.reverse.left
+[B1-PRODUCTION-BUDDY] b1.route.utility_store.reverse.right { "passed": true, "frames": 41, "max_step": 0.05666771158576, "motor_recoveries": 0, "position": (-6.498601, -3.199172, -11.63434) }
+  OK   Buddy continuous walk/no recovery b1.route.utility_store.reverse.right
+  OK   navigation completes all via segments b1.route.hall_target.forward
+  OK   underground route does not detour upstairs b1.route.hall_target.forward
+  OK   no undeclared room crossing b1.route.hall_target.forward
+  OK   navigation waypoints have nearby physical support b1.route.hall_target.forward
+[B1-PRODUCTION-PLAYER] b1.route.hall_target.forward { "passed": true, "frames": 46, "max_horizontal_step": 0.05998611450195, "position": (-2.0, -3.199687, -12.46007), "endpoint_gap": 0.13992916047573, "points_completed": 9, "points": 9 }
+  OK   Player walk/no teleport b1.route.hall_target.forward
+  OK   Player target room b1.route.hall_target.forward
+[B1-PRODUCTION-BUDDY] b1.route.hall_target.forward.left { "passed": true, "frames": 29, "max_step": 0.05666788294911, "motor_recoveries": 0, "position": (-1.999986, -3.199213, -11.63518) }
+  OK   Buddy continuous walk/no recovery b1.route.hall_target.forward.left
+[B1-PRODUCTION-BUDDY] b1.route.hall_target.forward.right { "passed": true, "frames": 28, "max_step": 0.05666732788086, "motor_recoveries": 0, "position": (-2.0, -3.199199, -11.58666) }
+  OK   Buddy continuous walk/no recovery b1.route.hall_target.forward.right
+  OK   navigation completes all via segments b1.route.hall_target.reverse
+  OK   underground route does not detour upstairs b1.route.hall_target.reverse
+  OK   no undeclared room crossing b1.route.hall_target.reverse
+  OK   navigation waypoints have nearby physical support b1.route.hall_target.reverse
+[B1-PRODUCTION-PLAYER] b1.route.hall_target.reverse { "passed": true, "frames": 46, "max_horizontal_step": 0.05998611450195, "position": (-2.0, -3.199687, -10.13993), "endpoint_gap": 0.13992916047573, "points_completed": 9, "points": 9 }
+  OK   Player walk/no teleport b1.route.hall_target.reverse
+  OK   Player target room b1.route.hall_target.reverse
+[B1-PRODUCTION-BUDDY] b1.route.hall_target.reverse.left { "passed": true, "frames": 30, "max_step": 0.05666732788086, "motor_recoveries": 0, "position": (-2.0, -3.199172, -11.01334) }
+  OK   Buddy continuous walk/no recovery b1.route.hall_target.reverse.left
+[B1-PRODUCTION-BUDDY] b1.route.hall_target.reverse.right { "passed": true, "frames": 28, "max_step": 0.05666732788086, "motor_recoveries": 0, "position": (-2.0, -3.199158, -11.01334) }
+  OK   Buddy continuous walk/no recovery b1.route.hall_target.reverse.right
+  OK   navigation completes all via segments b1.route.inside_to_target.forward
+  OK   no undeclared room crossing b1.route.inside_to_target.forward
+  OK   navigation waypoints have nearby physical support b1.route.inside_to_target.forward
+[B1-PRODUCTION-PLAYER] b1.route.inside_to_target.forward { "passed": true, "frames": 268, "max_horizontal_step": 0.06071043014526, "position": (-2.028233, -3.19998, -12.47002), "endpoint_gap": 0.13301375508308, "points_completed": 28, "points": 28 }
+  OK   Player walk/no teleport b1.route.inside_to_target.forward
+  OK   Player target room b1.route.inside_to_target.forward
+[B1-PRODUCTION-BUDDY] b1.route.inside_to_target.forward.left { "passed": true, "frames": 237, "max_step": 0.0577449798584, "motor_recoveries": 0, "position": (-2.169476, -3.199178, -11.62459) }
+  OK   Buddy continuous walk/no recovery b1.route.inside_to_target.forward.left
+[B1-PRODUCTION-BUDDY] b1.route.inside_to_target.forward.right { "passed": true, "frames": 238, "max_step": 0.05741840600967, "motor_recoveries": 0, "position": (-2.1704, -3.199174, -11.62035) }
+  OK   Buddy continuous walk/no recovery b1.route.inside_to_target.forward.right
+  OK   navigation completes all via segments b1.route.inside_to_target.reverse
+  OK   no undeclared room crossing b1.route.inside_to_target.reverse
+  OK   navigation waypoints have nearby physical support b1.route.inside_to_target.reverse
+[B1-PRODUCTION-PLAYER] b1.route.inside_to_target.reverse { "passed": true, "frames": 308, "max_horizontal_step": 0.05999994277954, "position": (-2.939306, 0.000108, -7.000025), "endpoint_gap": 0.13930563628674, "points_completed": 29, "points": 29 }
+  OK   Player walk/no teleport b1.route.inside_to_target.reverse
+  OK   Player target room b1.route.inside_to_target.reverse
+[B1-PRODUCTION-BUDDY] b1.route.inside_to_target.reverse.left { "passed": true, "frames": 282, "max_step": 0.05667178705335, "motor_recoveries": 0, "position": (-3.642399, -0.169815, -7.069164) }
+  OK   Buddy continuous walk/no recovery b1.route.inside_to_target.reverse.left
+[B1-PRODUCTION-BUDDY] b1.route.inside_to_target.reverse.right { "passed": true, "frames": 280, "max_step": 0.05667285621166, "motor_recoveries": 0, "position": (-3.642397, -0.169818, -7.069205) }
+  OK   Buddy continuous walk/no recovery b1.route.inside_to_target.reverse.right
+  OK   navigation completes all via segments b1.route.outside_to_target.forward
+  OK   no undeclared room crossing b1.route.outside_to_target.forward
+  OK   navigation waypoints have nearby physical support b1.route.outside_to_target.forward
+[B1-PRODUCTION-PLAYER] b1.route.outside_to_target.forward { "passed": true, "frames": 341, "max_horizontal_step": 0.0608719214797, "position": (-2.027745, -3.199217, -12.47231), "endpoint_gap": 0.13067133724689, "points_completed": 31, "points": 31 }
+  OK   Player walk/no teleport b1.route.outside_to_target.forward
+  OK   Player target room b1.route.outside_to_target.forward
+[B1-PRODUCTION-BUDDY] b1.route.outside_to_target.forward.left { "passed": true, "frames": 304, "max_step": 0.05727069079876, "motor_recoveries": 0, "position": (-2.174046, -3.199178, -11.59976) }
+  OK   Buddy continuous walk/no recovery b1.route.outside_to_target.forward.left
+[B1-PRODUCTION-BUDDY] b1.route.outside_to_target.forward.right { "passed": true, "frames": 304, "max_step": 0.06127724051476, "motor_recoveries": 0, "position": (-2.17361, -3.199175, -11.60191) }
+  OK   Buddy continuous walk/no recovery b1.route.outside_to_target.forward.right
+  OK   navigation completes all via segments b1.route.outside_to_target.reverse
+  OK   no undeclared room crossing b1.route.outside_to_target.reverse
+  OK   navigation waypoints have nearby physical support b1.route.outside_to_target.reverse
+[B1-PRODUCTION-PLAYER] b1.route.outside_to_target.reverse { "passed": true, "frames": 368, "max_horizontal_step": 0.06000021100044, "position": (-9.971598, 0.000046, -5.859538), "endpoint_gap": 0.16099309921265, "points_completed": 32, "points": 32 }
+  OK   Player walk/no teleport b1.route.outside_to_target.reverse
+  OK   Player target room b1.route.outside_to_target.reverse
+[B1-PRODUCTION-BUDDY] b1.route.outside_to_target.reverse.left { "passed": true, "frames": 344, "max_step": 0.05666782334447, "motor_recoveries": 0, "position": (-9.914261, 0.003039, -6.712727) }
+  OK   Buddy continuous walk/no recovery b1.route.outside_to_target.reverse.left
+[B1-PRODUCTION-BUDDY] b1.route.outside_to_target.reverse.right { "passed": true, "frames": 342, "max_step": 0.05666765570641, "motor_recoveries": 0, "position": (-9.914273, 0.003077, -6.712561) }
+  OK   Buddy continuous walk/no recovery b1.route.outside_to_target.reverse.right
+  OK   navigation completes all via segments b1.route.entry_to_entry.forward
+  OK   no undeclared room crossing b1.route.entry_to_entry.forward
+  OK   navigation waypoints have nearby physical support b1.route.entry_to_entry.forward
+[B1-PRODUCTION-PLAYER] b1.route.entry_to_entry.forward { "passed": true, "frames": 434, "max_horizontal_step": 0.0608696937561, "position": (-9.971632, 0.000859, -5.845815), "endpoint_gap": 0.1474132835865, "points_completed": 43, "points": 43 }
+  OK   Player walk/no teleport b1.route.entry_to_entry.forward
+  OK   Player target room b1.route.entry_to_entry.forward
+[B1-PRODUCTION-BUDDY] b1.route.entry_to_entry.forward.left { "passed": true, "frames": 372, "max_step": 0.0572772026062, "motor_recoveries": 0, "position": (-9.914283, 0.003028, -6.712882) }
+  OK   Buddy continuous walk/no recovery b1.route.entry_to_entry.forward.left
+[B1-PRODUCTION-BUDDY] b1.route.entry_to_entry.forward.right { "passed": true, "frames": 372, "max_step": 0.05777340009809, "motor_recoveries": 0, "position": (-9.914301, 0.003037, -6.712779) }
+  OK   Buddy continuous walk/no recovery b1.route.entry_to_entry.forward.right
+  OK   navigation completes all via segments b1.route.entry_to_entry.reverse
+  OK   no undeclared room crossing b1.route.entry_to_entry.reverse
+  OK   navigation waypoints have nearby physical support b1.route.entry_to_entry.reverse
+[B1-PRODUCTION-PLAYER] b1.route.entry_to_entry.reverse { "passed": true, "frames": 442, "max_horizontal_step": 0.06151034682989, "position": (-2.932529, 0.000378, -7.000029), "endpoint_gap": 0.13252931833267, "points_completed": 42, "points": 42 }
+  OK   Player walk/no teleport b1.route.entry_to_entry.reverse
+  OK   Player target room b1.route.entry_to_entry.reverse
+[B1-PRODUCTION-BUDDY] b1.route.entry_to_entry.reverse.left { "passed": true, "frames": 379, "max_step": 0.06127655878663, "motor_recoveries": 0, "position": (-3.642364, -0.169797, -7.070957) }
+  OK   Buddy continuous walk/no recovery b1.route.entry_to_entry.reverse.left
+[B1-PRODUCTION-BUDDY] b1.route.entry_to_entry.reverse.right { "passed": true, "frames": 377, "max_step": 0.05840385705233, "motor_recoveries": 0, "position": (-3.642369, -0.16991, -7.070968) }
+  OK   Buddy continuous walk/no recovery b1.route.entry_to_entry.reverse.right
+  OK   route filter selected at least one route
+  OK   all selected Player directions executed
+  OK   both Buddy avoidance sides executed
+[B1-PRODUCTION-COVERAGE] {"buddy":184,"player":92}
+[B1-PRODUCTION] checks=748 failed=0

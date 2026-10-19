@@ -1,0 +1,55 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   actual authored mission builds: outside
+  OK   all three production defenders remain live
+  OK   continuous active-AI Player arrives: outside stairs
+[LIVE-WALK] outside stairs at=(-9.95, -3.199643, -13.13696) hp=100.0 points=9/9
+  OK   real Player F ray acquires door: b1.p.outside_utility
+[LIVE-F-PRESS] b1.p.outside_utility fraction=0.0 mode=0 distance=1.41132807731628
+       [门 trace] _swing_to 目标 28% 模式 2 调用者 { "source": "res://scripts/world/door.gd", "function": "_swing_to", "line": 496 } <- { "source": "res://scripts/world/door.gd", "function": "crack_open", "line": 265 } <- { "source": "res://scripts/player/player.gd", "function": "_on_interact_pressed", "line": 264 } <- { "source": "res://scripts/player/player.gd", "function": "_unhandled_input", "line": 135 }
+       [门 trace] _swing_to 目标 100% 模式 2 调用者 { "source": "res://scripts/world/door.gd", "function": "_swing_to", "line": 496 } <- { "source": "res://scripts/world/door.gd", "function": "swing_open", "line": 276 } <- { "source": "res://scripts/player/player.gd", "function": "_tick_door_hold", "line": 297 } <- { "source": "res://scripts/player/player.gd", "function": "_physics_process", "line": 675 }
+[LIVE-CONTACT] b1_guard_utility state=7 hp=-8.0 player_hp=100.0 frames=15
+[LIVE-F-RESULT] b1.p.outside_utility fraction=1.0 mode=0
+  OK   held F actually opens door: b1.p.outside_utility
+       [门 trace] _swing_to 目标 100% 模式 2 调用者 { "source": "res://scripts/world/door.gd", "function": "_swing_to", "line": 496 } <- { "source": "res://scripts/world/door.gd", "function": "ai_open", "line": 479 } <- { "source": "res://scripts/world/door.gd", "function": "ai_clear_way", "line": 321 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_try_open_door_ahead", "line": 2561 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_move", "line": 2524 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_tick_alert", "line": 1135 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_update_state", "line": 1062 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_physics_process", "line": 584 }
+  OK   continuous active-AI Player arrives: b1.p.outside_utility.cross_to_b1.utility
+[LIVE-WALK] b1.p.outside_utility.cross_to_b1.utility at=(-6.155286, -3.199643, -12.53683) hp=100.0 points=11/11
+       [门 trace] _swing_to 目标 100% 模式 2 调用者 { "source": "res://scripts/world/door.gd", "function": "_swing_to", "line": 496 } <- { "source": "res://scripts/world/door.gd", "function": "ai_open", "line": 479 } <- { "source": "res://scripts/world/door.gd", "function": "ai_clear_way", "line": 321 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_try_open_door_ahead", "line": 2561 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_move", "line": 2524 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_tick_alert", "line": 1135 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_update_state", "line": 1062 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_physics_process", "line": 584 }
+  OK   real Player F ray acquires door: b1.p.store_utility
+[LIVE-F-PRESS] b1.p.store_utility fraction=0.0 mode=0 distance=1.7330801486969
+       [门 trace] _swing_to 目标 28% 模式 2 调用者 { "source": "res://scripts/world/door.gd", "function": "_swing_to", "line": 496 } <- { "source": "res://scripts/world/door.gd", "function": "crack_open", "line": 265 } <- { "source": "res://scripts/player/player.gd", "function": "_on_interact_pressed", "line": 264 } <- { "source": "res://scripts/player/player.gd", "function": "_unhandled_input", "line": 135 }
+       [门 trace] _swing_to 目标 100% 模式 2 调用者 { "source": "res://scripts/world/door.gd", "function": "_swing_to", "line": 496 } <- { "source": "res://scripts/world/door.gd", "function": "swing_open", "line": 276 } <- { "source": "res://scripts/player/player.gd", "function": "_tick_door_hold", "line": 297 } <- { "source": "res://scripts/player/player.gd", "function": "_physics_process", "line": 675 }
+[LIVE-F-RESULT] b1.p.store_utility fraction=1.0 mode=0
+  OK   held F actually opens door: b1.p.store_utility
+       [门 trace] _swing_to 目标 100% 模式 2 调用者 { "source": "res://scripts/world/door.gd", "function": "_swing_to", "line": 496 } <- { "source": "res://scripts/world/door.gd", "function": "ai_open", "line": 479 } <- { "source": "res://scripts/world/door.gd", "function": "ai_clear_way", "line": 321 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_try_open_door_ahead", "line": 2561 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_move", "line": 2524 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_tick_alert", "line": 1135 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_update_state", "line": 1062 } <- { "source": "res://scripts/ai/enemy.gd", "function": "_physics_process", "line": 584 }
+[LIVE-CONTACT] b1_guard_target state=7 hp=-8.0 player_hp=100.0 frames=10
+[LIVE-CONTACT] b1_guard_wine state=7 hp=-8.0 player_hp=100.0 frames=29
+  OK   continuous active-AI Player arrives: b1.p.store_utility.cross_to_b1.store
+[LIVE-WALK] b1.p.store_utility.cross_to_b1.store at=(-6.243293, -3.199643, -10.23459) hp=100.0 points=9/9
+  OK   continuous active-AI Player arrives: b1.p.store_hall.cross_to_b1.hall
+[LIVE-WALK] b1.p.store_hall.cross_to_b1.hall at=(-2.156847, -3.199643, -10.00984) hp=100.0 points=9/9
+  OK   continuous active-AI Player arrives: b1.p.hall_wine.cross_to_b1.wine
+[LIVE-WALK] b1.p.hall_wine.cross_to_b1.wine at=(-1.418678, -3.199643, -5.657638) hp=100.0 points=7/7
+  OK   continuous active-AI Player arrives: b1.p.hall_wine.cross_to_b1.hall
+[LIVE-WALK] b1.p.hall_wine.cross_to_b1.hall at=(-1.821505, -3.199643, -9.91244) hp=100.0 points=7/7
+  OK   continuous active-AI Player arrives: b1.p.hall_target.cross_to_b1.target
+[LIVE-WALK] b1.p.hall_target.cross_to_b1.target at=(-2.011224, -3.199643, -12.40136) hp=100.0 points=8/8
+  OK   continuous active-AI Player arrives: ledger approach
+[LIVE-WALK] ledger approach at=(-2.533604, -3.199643, -12.07127) hp=100.0 points=2/2
+  OK   real Player acquires evidence prompt
+  OK   actual F collects ledger
+  OK   all three live suspects handled, not just raised hands
+  OK   continuous active-AI Player arrives: b1.p.hall_target.cross_to_b1.hall
+[LIVE-WALK] b1.p.hall_target.cross_to_b1.hall at=(-2.034638, -3.199643, -10.16122) hp=100.0 points=7/7
+  OK   continuous active-AI Player arrives: b1.p.store_hall.cross_to_b1.store
+[LIVE-WALK] b1.p.store_hall.cross_to_b1.store at=(-5.954187, -3.199643, -10.10425) hp=100.0 points=10/10
+  OK   continuous active-AI Player arrives: b1.p.store_utility.cross_to_b1.utility
+[LIVE-WALK] b1.p.store_utility.cross_to_b1.utility at=(-6.077935, -3.199643, -12.32068) hp=100.0 points=8/8
+  OK   continuous active-AI Player arrives: b1.p.outside_utility.cross_to_b1.lightwell
+[LIVE-WALK] b1.p.outside_utility.cross_to_b1.lightwell at=(-9.808841, -3.199643, -13.26408) hp=100.0 points=11/11
+  OK   continuous active-AI Player arrives: return to actual upper landing
+[LIVE-WALK] return to actual upper landing at=(-9.934821, -0.000028, -6.51496) hp=100.0 points=8/9
+  OK   actual task exits through local win path
+  OK   full live mission must complete, early abort is failure
+  OK   live physical horizontal step stays within existing .18m bound
+[B1-LIVE-MISSION] entry=outside checks=25 failed=0 frames=1584 max_step=0.0608 shots=13 hp=100.0 handled=3 evidence=1 won=true

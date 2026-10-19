@@ -359,6 +359,9 @@ func _build_ammo() -> void:
     _damage_flash = _full_rect(Color(0.7, 0.05, 0.05, 0.0))
     _lowhp = _full_rect(Color(0.6, 0.02, 0.02, 0.0))
     _flash_white = _full_rect(Color(1, 1, 1, 0.0))
+    # PostFX reads modulate alpha, not ColorRect color alpha. A fresh
+    # mission must not inherit CanvasItem default alpha1 as a fake flash.
+    _flash_white.modulate.a = 0.0
 
 
 func _full_rect(color: Color) -> ColorRect:

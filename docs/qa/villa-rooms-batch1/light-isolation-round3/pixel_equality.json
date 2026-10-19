@@ -1,0 +1,22 @@
+{
+  "65b095f8650bf6f8d9be6e7529fe0808bfd6068dad62aa31b2e02031e5e587d6": [
+    "BedroomBedsideE_intact_balanced.png",
+    "BedroomBedsideE_intact_low.png",
+    "BedroomBedsideE_off.png",
+    "BedroomBedsideW_intact_balanced.png",
+    "BedroomBedsideW_intact_low.png",
+    "BedroomBedsideW_off.png",
+    "BedroomPendant_intact_balanced.png",
+    "BedroomPendant_intact_low.png",
+    "BedroomPendant_off.png"
+  ],
+  "c8dfdac5756395034c628d85a7b3ec2d6901133e5a2ef719890d9834f4cbf3e3": [
+    "BedroomBedsideE_wall_removed.png"
+  ],
+  "4c8e3f23e6672d054ad9ed744af0e2c7fa33a34826c89ab8f202eb51e432a5c9": [
+    "BedroomBedsideW_wall_removed.png"
+  ],
+  "bf8cd90ad72a56df6e84411074c876b2b59567575f2cf9fa5dd995c6262a385f": [
+    "BedroomPendant_wall_removed.png"
+  ]
+}

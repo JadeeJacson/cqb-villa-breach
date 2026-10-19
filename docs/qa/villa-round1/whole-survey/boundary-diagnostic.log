@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[BOUNDARY-FIT] {"altered_material_meshes":3,"kept_components":78,"platform_zones":6,"removed_decorative_components":48}
+[GARDEN-MESH] {"after_aabb":"[P: (-10.8, -0.23, -5.1), S: (10.4, 0.725, 10.8)]","after_triangles":940,"after_visible":true,"before":{"aabb":"[P: (-10.8, -0.23, -5.1), S: (10.4, 0.725, 10.8)]","triangles":8500,"visible":true},"name":"garden__VL_Stone"}
+[GARDEN-MESH] {"after_aabb":"[P: (-10.88, -0.05, -5.41), S: (8.280001, 1.8, 11.21)]","after_triangles":376,"after_visible":false,"before":{"aabb":"[P: (-10.88, -0.05, -5.41), S: (8.280001, 1.8, 11.21)]","triangles":376,"visible":true},"name":"garden__VL_Plaster"}
+[GARDEN-MESH] {"after_aabb":"[P: (-10.575, 0.494, -2.84), S: (0.65, 0.016, 6.68)]","after_triangles":24,"after_visible":true,"before":{"aabb":"[P: (-10.575, 0.494, -2.84), S: (0.65, 0.016, 6.68)]","triangles":24,"visible":true},"name":"garden__VL_Soil"}
+[GARDEN-MESH] {"after_aabb":"[P: (-10.72252, 0.52, -2.868742), S: (0.812943, 0.386529, 6.327425)]","after_triangles":768,"after_visible":true,"before":{"aabb":"[P: (-10.72252, 0.52, -2.868742), S: (0.812943, 0.386529, 6.327425)]","triangles":768,"visible":true},"name":"garden__VL_LeafLight"}
+[GARDEN-MESH] {"after_aabb":"[P: (-10.635, 0.52, -2.604069), S: (0.95943, 0.385363, 6.3576)]","after_triangles":1440,"after_visible":true,"before":{"aabb":"[P: (-10.635, 0.52, -3.012169), S: (0.95943, 0.388111, 6.765699)]","triangles":1472,"visible":true},"name":"garden__VL_Leaf"}
+[GARDEN-MESH] {"after_aabb":"[P: (-10.055, 0.0, 4.3), S: (0.960001, 0.3, 0.36)]","after_triangles":376,"after_visible":true,"before":{"aabb":"[P: (-10.055, 0.0, 4.3), S: (0.960001, 0.3, 0.36)]","triangles":376,"visible":true},"name":"garden__VL_BlackMetal"}
+[SKY] ():<ProceduralSkyMaterial#-9223371924246098995>
+[SKY-GROUND] (0.015, 0.018, 0.022, 1.0) horizon=(0.035, 0.045, 0.06, 1.0)
+[ROOM] {"bounds":[0.0,6.0,-7.0,-3.0],"floor":"1f","id":"service.kitchen","label":"厨房","purpose":"独立服务翼预览的空间语义，不是已接入生产任务"}
+[ROOM] {"bounds":[-8.0,0.0,-14.0,-11.0],"floor":"1f","id":"west.storage","label":"储藏室","purpose":"北侧长条储藏间，带西院外门"}
+[ROOM] {"bounds":[-8.0,-4.0,2.2,5.0],"floor":"2f","id":"upper.closet","label":"主卧衣帽间","purpose":"主卧西南衣帽间"}
+[ROOM] {"bounds":[-9.0,-3.0,-9.0,-5.0],"floor":"b1","id":"b1.arrival","label":"梯底分流厅","purpose":"内梯落脚；侧向观察与分流，楼梯实体不作为有效站位"}
+[ROOM] {"bounds":[-10.9,-9.0,-14.0,-11.7],"floor":"b1","id":"b1.lightwell","label":"下沉入口平台","purpose":"室外梯底平台；非室内房间，保留退回路线"}

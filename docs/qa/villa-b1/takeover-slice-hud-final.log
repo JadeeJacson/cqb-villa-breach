@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   actual slice ready within budget
+  OK   slice combat HUD renders above production gun viewport
+  OK   slice provides a center aiming reference
+  OK   slice shows actual current weapon ammo
+  OK   R reload never destroys/rebuilds the mission
+  OK   R reaches real Weapon.start_reload
+  OK   2 switches weapon without restarting outside
+  OK   2 reaches production second weapon slot
+  OK   1 switches weapon without restarting inside
+  OK   restart completes within budget: 4194333
+  OK   dedicated function key restarts entire requested entry
+  OK   new mission has fresh objective counters
+  OK   new mission starts on upper landing, not mid-run teleport
+  OK   restart completes within budget: 4194332
+  OK   dedicated function key restarts entire requested entry
+  OK   new mission has fresh objective counters
+  OK   new mission starts on upper landing, not mid-run teleport
+  OK   restart completes within budget: 4194335
+  OK   dedicated function key restarts entire requested entry
+  OK   new mission has fresh objective counters
+  OK   new mission starts on upper landing, not mid-run teleport
+[NOT-ASSESSED] headless display cannot validate captured cursor; use graphical run
+[B1-SLICE-INPUT] checks=21 failed=0

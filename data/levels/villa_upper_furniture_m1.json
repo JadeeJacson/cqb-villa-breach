@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "stage": "m1_upper_furniture_1",
+  "base_sha256": {
+    "data/levels/villa_full_m1.json": "784753ed789ae4d1723ca97e6a34458a573de806837d7c2c3dbf365a02782e7b",
+    "data/levels/villa_basement_m1.json": "3af54c9458ac941e775ed6028ea188a3e72335d96f8c1df137db83237da6e8a7",
+    "data/levels/villa_west_furniture_m1.json": "4e79c8ef0ec5b68f25fa1d3bb4abebbe21d31230cb8a61806c950009244e0cd2"
+  },
+  "props": [
+    {
+      "id": "UpperSecondaryBed",
+      "room": "upper.bedroom_b",
+      "kind": "bed",
+      "position": [
+        -6.5,
+        3.4,
+        -5.45
+      ],
+      "size": [
+        1.5,
+        1.12,
+        2.2
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "UpperSecondaryNight",
+      "room": "upper.bedroom_b",
+      "kind": "night",
+      "position": [
+        -7.55,
+        3.4,
+        -6.15
+      ],
+      "size": [
+        0.48,
+        0.58,
+        0.48
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "UpperSecondaryWardrobe",
+      "room": "upper.bedroom_b",
+      "kind": "wardrobe",
+      "position": [
+        -4.5,
+        3.4,
+        -3.25
+      ],
+      "size": [
+        1.8,
+        2.2,
+        0.56
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "UpperSecondaryDesk",
+      "room": "upper.bedroom_b",
+      "kind": "desk",
+      "position": [
+        -3.5,
+        3.4,
+        -6.3
+      ],
+      "size": [
+        1.2,
+        0.8,
+        0.56
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "UpperPublicTub",
+      "room": "upper.bath",
+      "kind": "tub",
+      "position": [
+        -6.65,
+        3.4,
+        -9.9
+      ],
+      "size": [
+        1.9,
+        0.68,
+        0.85
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "UpperPublicVanity",
+      "room": "upper.bath",
+      "kind": "vanity",
+      "position": [
+        -3.9,
+        3.4,
+        -10.12
+      ],
+      "size": [
+        1.1,
+        2.0,
+        0.55
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "UpperPublicToilet",
+      "room": "upper.bath",
+      "kind": "toilet",
+      "position": [
+        -7.25,
+        3.4,
+        -7.45
+      ],
+      "size": [
+        0.56,
+        0.84,
+        0.8
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "UpperMasterBed",
+      "room": "upper.master",
+      "kind": "bed",
+      "position": [
+        -6.15,
+        3.4,
+        -1.25
+      ],
+      "size": [
+        1.8,
+        1.12,
+        2.3
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "UpperMasterNightL",
+      "room": "upper.master",
+      "kind": "night",
+      "position": [
+        -7.5,
+        3.4,
+        -2.15
+      ],
+      "size": [
+        0.5,
+        0.58,
+        0.5
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "UpperMasterNightR",
+      "room": "upper.master",
+      "kind": "night",
+      "position": [
+        -4.8,
+        3.4,
+        -2.15
+      ],
+      "size": [
+        0.5,
+        0.58,
+        0.5
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "UpperMasterDresser",
+      "room": "upper.master",
+      "kind": "dresser",
+      "position": [
+        -3.45,
+        3.4,
+        -2.3
+      ],
+      "size": [
+        1.4,
+        0.9,
+        0.55
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "UpperClosetWest",
+      "room": "upper.closet",
+      "kind": "wardrobe",
+      "position": [
+        -7.5,
+        3.4,
+        3.65
+      ],
+      "size": [
+        1.8,
+        2.25,
+        0.6
+      ],
+      "yaw": 90
+    },
+    {
+      "id": "UpperClosetEast",
+      "room": "upper.closet",
+      "kind": "wardrobe",
+      "position": [
+        -4.5,
+        3.4,
+        3.65
+      ],
+      "size": [
+        1.8,
+        2.25,
+        0.6
+      ],
+      "yaw": -90
+    },
+    {
+      "id": "UpperMasterTub",
+      "room": "upper.master_bath",
+      "kind": "tub",
+      "position": [
+        -2.65,
+        3.4,
+        4.4
+      ],
+      "size": [
+        1.9,
+        0.68,
+        0.85
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "UpperMasterVanity",
+      "room": "upper.master_bath",
+      "kind": "vanity",
+      "position": [
+        -0.48,
+        3.4,
+        3.6
+      ],
+      "size": [
+        1.1,
+        2.0,
+        0.55
+      ],
+      "yaw": -90
+    },
+    {
+      "id": "UpperMasterToilet",
+      "room": "upper.master_bath",
+      "kind": "toilet",
+      "position": [
+        -3.45,
+        3.4,
+        2.95
+      ],
+      "size": [
+        0.56,
+        0.84,
+        0.8
+      ],
+      "yaw": 90
+    },
+    {
+      "id": "UpperFamilySofa",
+      "room": "upper.lounge",
+      "kind": "sofa",
+      "position": [
+        5.4,
+        3.4,
+        1.5
+      ],
+      "size": [
+        2.1,
+        0.94,
+        0.85
+      ],
+      "yaw": -90
+    },
+    {
+      "id": "UpperFamilyTable",
+      "room": "upper.lounge",
+      "kind": "table",
+      "position": [
+        3.7,
+        3.4,
+        0.5
+      ],
+      "size": [
+        1.2,
+        0.44,
+        0.6
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "UpperFamilyMedia",
+      "room": "upper.lounge",
+      "kind": "media",
+      "position": [
+        4.2,
+        3.4,
+        -2.4
+      ],
+      "size": [
+        2.4,
+        1.65,
+        0.45
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "UpperHallConsole",
+      "room": "upper.west_hall",
+      "kind": "table",
+      "position": [
+        -0.35,
+        3.4,
+        -6.3
+      ],
+      "size": [
+        0.4,
+        0.8,
+        1.0
+      ],
+      "yaw": 0
+    }
+  ]
+}

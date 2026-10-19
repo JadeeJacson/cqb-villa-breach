@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   production full villa constructs
+  OK   night exterior has scene-owned non-playable site context
+  OK   context owned by current villa only
+[FAIL] measured finite backdrop triangle budget
+  OK   no fake playable ground/cover collisions
+  OK   no expansion of authored nav platforms
+  OK   no unbudgeted lights to brighten background
+  OK   all backdrop vertices outside playable footprint plus safety margin
+  OK   original room/door/route topology preserved
+  OK   all original light budget retained
+  OK   normal Balanced lighting not substituted
+[VILLA-SITE-CONTEXT] checks=11 failed=1
