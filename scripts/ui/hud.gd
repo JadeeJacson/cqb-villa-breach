@@ -479,6 +479,8 @@ func _process(delta: float) -> void:
     if not visible or player == null:
         return
 
+    if not player.weapon_mgr.throw_changed.is_connected(_on_throw_changed):
+        player.weapon_mgr.throw_changed.connect(_on_throw_changed)
     # 计时
     _timer.text = GameManager.fmt_time(float(Time.get_ticks_msec() - _start_ticks) / 1000.0)
     # 卡车倒计时（仅商场图）
@@ -744,3 +746,12 @@ func _on_buddy_command(buddy: Node, _id: int, action: int, phase: String, reason
     var detail := " · " + String(reasons.get(reason, reason)) if reason != "" else ""
     notify("%s · %s%s%s" % [buddy.get("call_sign"), name_text, phases.get(phase, phase), detail],
         phase in ["failed", "rejected"])
+
+
+func _on_throw_changed(kind: String, phase: String, reason: String) -> void:
+    var label := "闪光弹" if kind == "flash" else "破片雷"
+    var reasons := {"no_ammo": "弹药不足", "weapon_busy": "武器操作中", "scene_not_ready": "场景未就绪",
+        "no_release_clearance": "出手空间不足", "player_dead": "玩家倒地"}
+    if phase == "prepare": notify(label + " · 拔销")
+    elif phase in ["failed", "rejected"]:
+        notify(label + " · " + String(reasons.get(reason, reason)), true)

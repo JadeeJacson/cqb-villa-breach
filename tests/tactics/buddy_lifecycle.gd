@@ -64,6 +64,29 @@ func _ready() -> void:
         if e.id == id:
             phases.append(e.phase)
     check(phases == ["accepted", "executing", "completed"], "breach lifecycle ordered exactly once")
+    var hostage := Hostage.new()
+    add_child(hostage)
+    hostage.position = door.gap_slot(buddy.global_position).at
+    hostage.process_mode = Node.PROCESS_MODE_DISABLED
+    buddy.frag_count = 1
+    buddy.command_frag(door)
+    for frame in 100:
+        await get_tree().physics_frame
+        if buddy.command_phase == "failed": break
+    check(buddy.command_phase == "failed" and buddy.command_reason == "hostage_nearby", "real unsafe frag command explains hostage refusal")
+    check(buddy.frag_count == 1, "hostage-safe refusal does not consume frag")
+    hostage.queue_free()
+    var prisoner := Enemy.new()
+    add_child(prisoner)
+    prisoner.position = buddy.position + Vector3(0.5,0,0.4)
+    prisoner.call("_surrender")
+    prisoner.process_mode = Node.PROCESS_MODE_DISABLED
+    buddy.command_cuff_sweep()
+    for frame in 150:
+        await get_tree().physics_frame
+        if buddy.command_phase in ["completed", "failed"]: break
+    check(prisoner.state == Enemy.State.ARRESTED, "commanded cuff uses real arrest after hold time")
+    check(buddy.command_phase == "completed" and buddy.order == Buddy.Order.FOLLOW, "actual cuff sweep completion returns to follow")
     buddy.set_order(Buddy.Order.HOLD)
     var hold_id := buddy.command_id
     buddy.flash_count = 0

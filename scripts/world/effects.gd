@@ -343,6 +343,7 @@ static func explosion(pos: Vector3, is_flash: bool) -> void:
     light.light_color = Color(1, 0.9, 0.7) if not is_flash else Color(2.5, 2.5, 2.4)
     light.light_energy = 4.0 if not is_flash else 8.0
     light.omni_range = 12.0
+    light.shadow_enabled = true # short-lived flash must not illuminate through solid rooms
     root.add_child(light)
     light.global_position = pos
     var tw := root.create_tween()

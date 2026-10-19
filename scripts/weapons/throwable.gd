@@ -9,6 +9,8 @@ var launch_dir := Vector3.ZERO
 
 var _fuse := 1.7
 var _done := false
+var _bounce_cd := 0.0
+const GrenadeVisual = preload("res://scripts/tactics/grenade_visual.gd")
 
 
 func _ready() -> void:
@@ -16,7 +18,8 @@ func _ready() -> void:
     collision_mask = 1 | 4 | 8
     mass = 0.4
     continuous_cd = true
-    contact_monitor = false
+    contact_monitor = true
+    max_contacts_reported = 4
 
     var shape := CollisionShape3D.new()
     var s := SphereShape3D.new()
@@ -24,18 +27,8 @@ func _ready() -> void:
     shape.shape = s
     add_child(shape)
 
-    var m := MeshInstance3D.new()
-    var mesh := SphereMesh.new()
-    mesh.radius = 0.07
-    mesh.height = 0.14
-    m.mesh = mesh
-    if kind == "flash":
-        _fuse = 1.7
-        m.material_override = Effects.mat(Color(0.75, 0.78, 0.85), Color(2.2, 2.4, 3.0), 0.4, 0.3)
-    else:
-        _fuse = 2.1
-        m.material_override = Effects.mat(Color(0.2, 0.26, 0.16), Color(0.05, 0.08, 0.03), 0.6, 0.4)
-    add_child(m)
+    _fuse = 1.7 if kind == "flash" else 2.1
+    GrenadeVisual.build(self, kind)
 
     var pm := PhysicsMaterial.new()
     pm.bounce = 0.38
@@ -50,6 +43,10 @@ func _ready() -> void:
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
     if _done:
         return
+    _bounce_cd = maxf(0.0, _bounce_cd - state.get_step())
+    if state.get_contact_count() > 0 and state.linear_velocity.length() > 0.8 and _bounce_cd <= 0.0:
+        AudioManager.play_3d("bounce", global_position, -12.0, 1.15 if kind == "flash" else 0.9, 16.0)
+        _bounce_cd = 0.12
     _fuse -= state.get_step()
     if _fuse <= 0.0:
         _done = true
@@ -58,6 +55,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 
 func _detonate() -> void:
     var pos := global_position
+    SoundBus.ping(pos, SoundBus.FLASHBANG if kind == "flash" else SoundBus.EXPLOSION,
+        1.0, instigator if is_instance_valid(instigator) else null)
     if kind == "flash":
         EventBus.explosion.emit(pos, true)
         AudioManager.play_3d("flash_bang", pos, 2.0, 1.0, 55.0)
