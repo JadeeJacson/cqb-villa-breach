@@ -1,0 +1,30 @@
+{
+  "scope": "finite positions, indices, triangle area, identity scales, named interfaces, self-contained buffers; not watertightness/collision/LOD certification",
+  "passed": true,
+  "records": [
+    {
+      "model": "sq01_frameless",
+      "triangles": 9870,
+      "meshes": 34,
+      "degenerate_triangles": 0,
+      "external_buffers": 0,
+      "sha256": "d546fdccb7b34d6d238fa2934438d13bf688273011faf60fca445e9960d78702"
+    },
+    {
+      "model": "sq02_thinframe",
+      "triangles": 10510,
+      "meshes": 35,
+      "degenerate_triangles": 0,
+      "external_buffers": 0,
+      "sha256": "2f97fb617b862b14b6cc3463d64e7177f059095d110ef5e5447323a693ec2b64"
+    },
+    {
+      "model": "ak_dustcover_toprail",
+      "triangles": 6572,
+      "meshes": 21,
+      "degenerate_triangles": 0,
+      "external_buffers": 0,
+      "sha256": "37c5a8e8440888fcb4052982564bdc966ac67836f39cd7dd6429bed2a1722865"
+    }
+  ]
+}
