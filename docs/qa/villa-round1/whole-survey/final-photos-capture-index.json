@@ -1,0 +1,890 @@
+[
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "master-stand",
+    "inspection_torch": false,
+    "position": [
+      -4.2,
+      5.02,
+      0.3
+    ],
+    "region": "upper.master",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -6.3,
+      4.1,
+      -1.3
+    ],
+    "view": "stand"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "master-crouch",
+    "inspection_torch": false,
+    "position": [
+      -4.2,
+      4.38,
+      0.3
+    ],
+    "region": "upper.master",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -6.3,
+      4.1,
+      -1.3
+    ],
+    "view": "crouch"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "master-close",
+    "inspection_torch": false,
+    "position": [
+      -5.7,
+      5.02,
+      0.5
+    ],
+    "region": "upper.master",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -6.15,
+      4.02,
+      -1.0
+    ],
+    "view": "close"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "master-reverse",
+    "inspection_torch": false,
+    "position": [
+      -7.6,
+      5.02,
+      -0.3
+    ],
+    "region": "upper.master",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -4.7,
+      4.3,
+      -1.3
+    ],
+    "view": "reverse"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "wine-stand",
+    "inspection_torch": false,
+    "position": [
+      -1.45,
+      -1.58,
+      -6.2
+    ],
+    "region": "b1.wine",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -1.45,
+      -2.3,
+      -3.75
+    ],
+    "view": "stand"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "wine-crouch",
+    "inspection_torch": false,
+    "position": [
+      -1.45,
+      -2.22,
+      -6.2
+    ],
+    "region": "b1.wine",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -1.45,
+      -2.3,
+      -3.75
+    ],
+    "view": "crouch"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "wine-close",
+    "inspection_torch": false,
+    "position": [
+      -1.45,
+      -1.58,
+      -4.8
+    ],
+    "region": "b1.wine",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -2.375,
+      -2.3,
+      -3.75
+    ],
+    "view": "close"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "wine-reverse",
+    "inspection_torch": false,
+    "position": [
+      -1.45,
+      -1.58,
+      -2.35
+    ],
+    "region": "b1.wine",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -1.45,
+      -2.3,
+      -4.2
+    ],
+    "view": "reverse"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "bath-stand",
+    "inspection_torch": false,
+    "position": [
+      -5.1,
+      5.02,
+      -8.0
+    ],
+    "region": "upper.bath",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -6.3,
+      3.95,
+      -9.9
+    ],
+    "view": "stand"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "bath-crouch",
+    "inspection_torch": false,
+    "position": [
+      -5.1,
+      4.38,
+      -8.0
+    ],
+    "region": "upper.bath",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -6.3,
+      3.95,
+      -9.9
+    ],
+    "view": "crouch"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "bath-close",
+    "inspection_torch": false,
+    "position": [
+      -6.3,
+      4.38,
+      -8.8
+    ],
+    "region": "upper.bath",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -6.65,
+      3.95,
+      -9.8
+    ],
+    "view": "close"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "bath-reverse",
+    "inspection_torch": false,
+    "position": [
+      -7.45,
+      5.02,
+      -8.9
+    ],
+    "region": "upper.bath",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -5.3,
+      4.2,
+      -9.4
+    ],
+    "view": "reverse"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "secondary-stand",
+    "inspection_torch": false,
+    "position": [
+      -4.9,
+      5.02,
+      -4.1
+    ],
+    "region": "upper.bedroom_b",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -6.5,
+      4.1,
+      -5.45
+    ],
+    "view": "stand"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "secondary-crouch",
+    "inspection_torch": false,
+    "position": [
+      -4.9,
+      4.38,
+      -4.1
+    ],
+    "region": "upper.bedroom_b",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -6.5,
+      4.1,
+      -5.45
+    ],
+    "view": "crouch"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "secondary-close",
+    "inspection_torch": false,
+    "position": [
+      -6.1,
+      5.02,
+      -3.8
+    ],
+    "region": "upper.bedroom_b",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -6.5,
+      4.02,
+      -5.25
+    ],
+    "view": "close"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "secondary-reverse",
+    "inspection_torch": false,
+    "position": [
+      -7.65,
+      5.02,
+      -4.0
+    ],
+    "region": "upper.bedroom_b",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -5.15,
+      4.15,
+      -5.45
+    ],
+    "view": "reverse"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "toilet-public-stand",
+    "inspection_torch": false,
+    "position": [
+      -6.35,
+      5.02,
+      -8.2
+    ],
+    "region": "upper.bath",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -7.25,
+      3.86,
+      -7.45
+    ],
+    "view": "stand"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "toilet-public-crouch",
+    "inspection_torch": false,
+    "position": [
+      -6.35,
+      4.38,
+      -8.2
+    ],
+    "region": "upper.bath",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -7.25,
+      3.86,
+      -7.45
+    ],
+    "view": "crouch"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "toilet-public-close",
+    "inspection_torch": false,
+    "position": [
+      -6.8,
+      5.02,
+      -7.825
+    ],
+    "region": "upper.bath",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -7.25,
+      3.86,
+      -7.45
+    ],
+    "view": "close"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "toilet-public-reverse",
+    "inspection_torch": false,
+    "position": [
+      -6.4,
+      5.02,
+      -8.3
+    ],
+    "region": "upper.bath",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -7.25,
+      3.86,
+      -7.45
+    ],
+    "view": "reverse"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "toilet-master-stand",
+    "inspection_torch": false,
+    "position": [
+      -2.4,
+      5.02,
+      3.65
+    ],
+    "region": "upper.master_bath",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -3.45,
+      3.86,
+      2.95
+    ],
+    "view": "stand"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "toilet-master-crouch",
+    "inspection_torch": false,
+    "position": [
+      -2.4,
+      4.38,
+      3.65
+    ],
+    "region": "upper.master_bath",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -3.45,
+      3.86,
+      2.95
+    ],
+    "view": "crouch"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "toilet-master-close",
+    "inspection_torch": false,
+    "position": [
+      -2.925,
+      5.02,
+      3.3
+    ],
+    "region": "upper.master_bath",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -3.45,
+      3.86,
+      2.95
+    ],
+    "view": "close"
+  },
+  {
+    "adapter": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "ambient": 0.319999992847443,
+    "camera_overlaps": [],
+    "camera_radius_m": 0.08,
+    "declared_commit": "4e691d1c76e176e5975a5df046e4a79f306c8d86",
+    "fov": 75.0,
+    "full_scene": true,
+    "glow": false,
+    "id": "toilet-master-reverse",
+    "inspection_torch": false,
+    "position": [
+      -2.6,
+      5.02,
+      2.5
+    ],
+    "region": "upper.master_bath",
+    "renderer": "forward_plus",
+    "save_error": 0,
+    "shadow_atlas": 2048,
+    "size": [
+      960,
+      540
+    ],
+    "source_sha256": {
+      "scripts/world/villa_basement_dressing.gd": "e36bf9842d88518f5e62e80c2b48b3ce23713c968ff2a40bccbeade9024985cf",
+      "scripts/world/villa_furniture_kit.gd": "0759284e6365aaa3ae1297afedd092c4feaf20372f4bc03eea2b6aa7e03959fb",
+      "scripts/world/villa_upper_builder.gd": "89c094335172d9c6567da771f39415dd677c4f03b1ea325d9032e51b60b3712c"
+    },
+    "ssao": false,
+    "target": [
+      -3.45,
+      3.86,
+      2.95
+    ],
+    "view": "reverse"
+  }
+]

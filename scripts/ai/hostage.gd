@@ -209,10 +209,10 @@ func _ensure_nav() -> void:
 
 
 func _build_body() -> void:
-    var cloth := Effects.mat(Color(0.44, 0.42, 0.38), Color.BLACK, 0.9)
-    var pants := Effects.mat(Color(0.22, 0.22, 0.27), Color.BLACK, 0.85)
+    var cloth := CharacterMaterials.fabric(Color(0.44, 0.42, 0.38))
+    var pants := CharacterMaterials.fabric(Color(0.22, 0.22, 0.27))
     var skin := Effects.mat(Color(0.58, 0.45, 0.36), Color.BLACK, 0.8)
-    var tape := Effects.mat(Color(0.75, 0.72, 0.62), Color.BLACK, 0.6)
+    var tape := CharacterMaterials.fabric(Color(0.75, 0.72, 0.62))
 
     _visual = HumanoidRig.new()
     _visual.name = "Rig"

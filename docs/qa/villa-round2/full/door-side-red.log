@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[SIDE-FAIL] fully-open body push cannot teleport leaf across doorway
+[SIDE-FAIL] repeated hold from opposite side cannot flip leaf
+[SIDE-OK] closed leaf can select the other side normally
+[SIDE-FAIL] fully-open body push cannot teleport leaf across doorway
+[SIDE-FAIL] repeated hold from opposite side cannot flip leaf
+[SIDE-OK] closed leaf can select the other side normally
+[SIDE-DONE] checks=6 failures=4

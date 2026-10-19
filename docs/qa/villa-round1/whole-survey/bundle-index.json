@@ -1,0 +1,44 @@
+[
+  {
+    "name": "round1-evidence-01.zip",
+    "bytes": 15951216,
+    "sha256": "314efabad46f00549b4b8bba9638ccd9a0d5ed1096a132b71f91301c691bad47",
+    "payloads": 170,
+    "png": 55
+  },
+  {
+    "name": "round1-evidence-02.zip",
+    "bytes": 17568887,
+    "sha256": "2f5b59346e14e5271a2ff5a5a16ae9309b930063aa375893d7af68ecc7040b3b",
+    "payloads": 55,
+    "png": 51
+  },
+  {
+    "name": "round1-evidence-03.zip",
+    "bytes": 17294938,
+    "sha256": "0af035c07610c001ba3c9b71b9a22299ee1e134a3e5435941e562e421a628c4c",
+    "payloads": 103,
+    "png": 99
+  },
+  {
+    "name": "round1-evidence-04.zip",
+    "bytes": 17799816,
+    "sha256": "d832254c7b0526c40244f0ae87939bd7036b466b52c42b0fbc8b79044abd6951",
+    "payloads": 112,
+    "png": 112
+  },
+  {
+    "name": "round1-evidence-05.zip",
+    "bytes": 17833674,
+    "sha256": "0b0abab2312f09ddfbb46eb505f82c906eeb118dc042433a387a2758085e5f78",
+    "payloads": 128,
+    "png": 128
+  },
+  {
+    "name": "round1-evidence-06.zip",
+    "bytes": 12841970,
+    "sha256": "263677152a4fddfd140b4e4a47f26eed9d19ba4544ec72d01bf41371cca71052",
+    "payloads": 73,
+    "png": 73
+  }
+]

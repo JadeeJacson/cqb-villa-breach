@@ -1,0 +1,60 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   production intact full villa builds
+  OK   transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/joinery/joinery__VL_Practical
+  OK   transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/living_floorlamp/floor_lamp__VL_Practical
+  OK   transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/living_practical/pendant_round__VL_Practical
+  OK   transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/dining_practical/pendant_linear__VL_Practical
+  OK   transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/ServiceVisuals/service_luminaires/service_luminaires__VL_Practical
+  OK   transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/NorthBedroomVisuals/bedroom_luminaires/bedroom_luminaires__VL_Practical
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/B1StructureBlockout/B1VisibleStage1/CeilingDiffuser
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/B1StructureBlockout/B1VisibleStage1/@MeshInstance3D@872
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/B1StructureBlockout/B1VisibleStage1/@MeshInstance3D@874
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/B1StructureBlockout/B1VisibleStage1/@MeshInstance3D@876
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/B1StructureBlockout/B1VisibleStage1/@MeshInstance3D@878
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/B1StructureBlockout/B1VisibleStage1/@MeshInstance3D@880
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/B1StructureBlockout/B1VisibleStage1/@MeshInstance3D@882
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/WestFurnishedStage1/WestCeilingLens
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/WestFurnishedStage1/@MeshInstance3D@1129
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/WestFurnishedStage1/@MeshInstance3D@1131
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/UpperMeasuredFurniture/UpperCeilingLens
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/UpperMeasuredFurniture/@MeshInstance3D@1260
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/UpperMeasuredFurniture/@MeshInstance3D@1262
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/UpperMeasuredFurniture/@MeshInstance3D@1264
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/UpperMeasuredFurniture/@MeshInstance3D@1266
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/UpperMeasuredFurniture/@MeshInstance3D@1268
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/UpperMeasuredFurniture/@MeshInstance3D@1270
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/ExteriorFinishStage1/ExteriorLamp_Courtyard/Diffuser
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/ExteriorFinishStage1/ExteriorLamp_Front/Diffuser
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/ExteriorFinishStage1/ExteriorLamp_Rear/Diffuser
+[FAIL] transmitting opal/diffuser is not an opaque shadow card: /root/VerifyLuminaireFinish/VillaFullM1WithBasement/ImportedVisuals/ExteriorFinishStage1/ExteriorLamp_Terrace/Diffuser
+  OK   all authored emitter families covered
+  OK   authored light shadows retained: LivingPendant
+  OK   authored light shadows retained: DiningPendant
+  OK   authored light shadows retained: MoonWindow
+  OK   authored light shadows retained: ServiceKitchen
+  OK   authored light shadows retained: ServiceHall
+  OK   authored light shadows retained: ServiceUtility
+  OK   authored light shadows retained: ServiceGarage
+  OK   authored light shadows retained: M1Fill_west_hall
+  OK   authored light shadows retained: M1Fill_west_study
+  OK   authored light shadows retained: M1Fill_west_storage
+  OK   authored light shadows retained: M1Fill_upper_west_hall
+  OK   authored light shadows retained: M1Fill_upper_bedroom_b
+  OK   authored light shadows retained: M1Fill_upper_bath
+  OK   authored light shadows retained: M1Fill_upper_master
+  OK   authored light shadows retained: M1Fill_upper_closet
+  OK   authored light shadows retained: M1Fill_upper_master_bath
+  OK   authored light shadows retained: M1Fill_upper_lounge
+  OK   authored light shadows retained: B1Light_b1_arrival
+  OK   authored light shadows retained: B1Light_b1_wine
+  OK   authored light shadows retained: B1Light_b1_lounge
+  OK   authored light shadows retained: B1Light_b1_store
+  OK   authored light shadows retained: B1Light_b1_utility
+  OK   authored light shadows retained: B1Light_b1_hall
+  OK   authored light shadows retained: B1Light_b1_target
+  OK   authored light shadows retained: ExteriorPractical_Courtyard
+  OK   authored light shadows retained: ExteriorPractical_Front
+  OK   authored light shadows retained: ExteriorPractical_Rear
+  OK   authored light shadows retained: ExteriorPractical_Terrace
+[VILLA-LUMINAIRE] checks=57 failed=21 lenses=27 opaque=0

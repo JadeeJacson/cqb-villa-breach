@@ -528,7 +528,7 @@ func _exit_low_peek() -> void:
 func _interact_ray() -> Dictionary:
     var from := cam.global_position
     var to := from + -cam.global_transform.basis.z * 2.4
-    var query := PhysicsRayQueryParameters3D.create(from, to, 4)
+    var query := PhysicsRayQueryParameters3D.create(from, to, 1 | 4 | 8 | 64 | 16)
     return get_world_3d().direct_space_state.intersect_ray(query)
 
 

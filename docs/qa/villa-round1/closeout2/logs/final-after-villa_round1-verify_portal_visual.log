@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   whole scene constructs
+  OK   old merged timber rail does not span actual door aperture: 0.85
+  OK   old merged timber rail does not span actual door aperture: 1.4
+  OK   old merged timber rail does not span actual door aperture: 1.95
+  OK   non-aperture original rail remains: 0.35
+  OK   non-aperture original rail remains: 2.6
+  OK   non-aperture original rail remains: 4.0
+  OK   37/30/46 unchanged
+  OK   zero changed or added physical objects
+  OK   actual local mesh clipping, not hiding all joinery
+  OK   surface/material count and visibility preserved
+  OK   every non-intersecting original triangle retained exactly
+  OK   surface/material count and visibility preserved
+  OK   every non-intersecting original triangle retained exactly
+[PORTAL-VISUAL] checks=14 failed=0

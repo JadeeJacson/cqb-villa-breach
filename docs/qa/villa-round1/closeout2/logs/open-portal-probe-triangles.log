@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PORTAL-MESH] /root/ProbePortal/VillaFullM1WithBasement/ImportedVisuals/joinery/joinery__VL_Walnut aabb=[P: (-7.95, -0.0, -2.8625), S: (13.95, 4.512, 10.725)]
+[PORTAL-MESH] /root/ProbePortal/VillaFullM1WithBasement/ImportedVisuals/joinery/joinery__VL_BlackMetal aabb=[P: (-7.9225, 0.22, -2.9225), S: (13.9345, 4.27, 5.75)]
+[PORTAL-MESH] /root/ProbePortal/VillaFullM1WithBasement/ImportedVisuals/joinery/joinery__VL_Brass aabb=[P: (-3.49, 1.82, -4.695001), S: (12.37, 4.12, 12.39)]
+[PORTAL-MESH] /root/ProbePortal/VillaFullM1WithBasement/ImportedVisuals/joinery/joinery__VL_Practical aabb=[P: (-3.455, 1.87, -4.77), S: (12.281, 4.04, 12.46)]
+[PORTAL-MESH] /root/ProbePortal/VillaFullM1WithBasement/m1_gallery_lounge/@StaticBody3D@488/door_leaf/door_leaf__VL_Brass aabb=[P: (0.43143, 3.625, -2.817314), S: (0.362233, 1.78, 1.253427)]
+[PORTAL-TRIANGLE] /root/ProbePortal/VillaFullM1WithBasement/ImportedVisuals/joinery/joinery__VL_Walnut at=(1.4, 4.48, -2.819356) tri=(3.9998, 4.4066, 0.0196)(10.0, 4.3994, 0.0243)(10.0, 4.4066, 0.0196)
+[PORTAL-TRIANGLE] /root/ProbePortal/VillaFullM1WithBasement/ImportedVisuals/joinery/joinery__VL_Walnut at=(1.4, 4.48, -2.780789) tri=(3.9998, 4.3994, 0.0554)(3.9998, 4.4066, 0.0603)(10.0, 4.4066, 0.0603)
+[PORTAL-TRIANGLE] /root/ProbePortal/VillaFullM1WithBasement/ImportedVisuals/joinery/joinery__VL_Walnut at=(1.4, 4.5, -2.819341) tri=(3.9998, 4.4305, 0.0243)(3.9998, 4.4234, 0.0196)(10.0, 4.4234, 0.0196)
+[PORTAL-TRIANGLE] /root/ProbePortal/VillaFullM1WithBasement/ImportedVisuals/joinery/joinery__VL_Walnut at=(1.4, 4.5, -2.780804) tri=(3.9998, 4.4234, 0.0603)(10.0, 4.4305, 0.0554)(10.0, 4.4234, 0.0603)
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

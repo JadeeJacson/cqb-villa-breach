@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: UVs are required to generate tangents.
+   at: generate_tangents (scene/resources/surface_tool.cpp:1157)
+   GDScript backtrace (most recent call first):
+       [0] apply (res://scripts/world/villa_garden_fit.gd:67)
+       [1] create (res://scripts/world/villa_exterior_builder.gd:27)
+       [2] _run (res://tests/villa_exterior/inspect_courtyard.gd:5)
+ERROR: UVs are required to generate tangents.
+   at: generate_tangents (scene/resources/surface_tool.cpp:1157)
+   GDScript backtrace (most recent call first):
+       [0] apply (res://scripts/world/villa_garden_fit.gd:67)
+       [1] create (res://scripts/world/villa_exterior_builder.gd:27)
+       [2] _run (res://tests/villa_exterior/inspect_courtyard.gd:5)
+[COURT-RAY] {  }

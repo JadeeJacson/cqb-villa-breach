@@ -1,0 +1,503 @@
+WorkerThreadPool: 2 threads, 1 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://scripts/core/event_bus.gd remapped: res://scripts/core/event_bus.gd
+Completed load for: 'res://scripts/core/event_bus.gd' remapped 'res://scripts/core/event_bus.gd' at thread -1
+Loading resource: res://scripts/core/sound_bus.gd remapped: res://scripts/core/sound_bus.gd
+Completed load for: 'res://scripts/core/sound_bus.gd' remapped 'res://scripts/core/sound_bus.gd' at thread -1
+Loading resource: res://scripts/core/audio_manager.gd remapped: res://scripts/core/audio_manager.gd
+Completed load for: 'res://scripts/core/audio_manager.gd' remapped 'res://scripts/core/audio_manager.gd' at thread -1
+Loading resource: res://scripts/core/achievements.gd remapped: res://scripts/core/achievements.gd
+Loading resource: res://fonts/NotoSansSC-Regular.ttf remapped: res://fonts/NotoSansSC-Regular.ttf
+Loading resource: res://.godot/imported/NotoSansSC-Regular.ttf-db41a8780687c9977c3f5812be0b3493.fontdata remapped: res://.godot/imported/NotoSansSC-Regular.ttf-db41a8780687c9977c3f5812be0b3493.fontdata
+Completed load for: 'res://fonts/NotoSansSC-Regular.ttf' remapped 'res://fonts/NotoSansSC-Regular.ttf' at thread -1
+Loading resource: res://fonts/NotoSansSC-Bold.ttf remapped: res://fonts/NotoSansSC-Bold.ttf
+Loading resource: res://.godot/imported/NotoSansSC-Bold.ttf-b1c78b0076181d792bec788dc6396b2b.fontdata remapped: res://.godot/imported/NotoSansSC-Bold.ttf-b1c78b0076181d792bec788dc6396b2b.fontdata
+Completed load for: 'res://fonts/NotoSansSC-Bold.ttf' remapped 'res://fonts/NotoSansSC-Bold.ttf' at thread -1
+Completed load for: 'res://scripts/core/achievements.gd' remapped 'res://scripts/core/achievements.gd' at thread -1
+Loaded system CA certificates
+Loading resource: res://tests/villa_upper/verify_upper_furniture.tscn remapped: res://tests/villa_upper/verify_upper_furniture.tscn
+Loading resource: res://tests/villa_upper/verify_upper_furniture.gd remapped: res://tests/villa_upper/verify_upper_furniture.gd
+Completed load for: 'res://tests/villa_upper/verify_upper_furniture.gd' remapped 'res://tests/villa_upper/verify_upper_furniture.gd' at thread -1
+Completed load for: 'res://tests/villa_upper/verify_upper_furniture.tscn' remapped 'res://tests/villa_upper/verify_upper_furniture.tscn' at thread -1
+Loading resource: res://assets/environment/villa_service/service_shell.gltf remapped: res://assets/environment/villa_service/service_shell.gltf
+Loading resource: res://.godot/imported/service_shell.gltf-6625a5c6f9ef76f25b72a2761a5cdeab.scn remapped: res://.godot/imported/service_shell.gltf-6625a5c6f9ef76f25b72a2761a5cdeab.scn
+Completed load for: 'res://assets/environment/villa_service/service_shell.gltf' remapped 'res://assets/environment/villa_service/service_shell.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/service_floors.gltf remapped: res://assets/environment/villa_service/service_floors.gltf
+Loading resource: res://.godot/imported/service_floors.gltf-3d7036f1a89b00bc2808a05afb04d787.scn remapped: res://.godot/imported/service_floors.gltf-3d7036f1a89b00bc2808a05afb04d787.scn
+Completed load for: 'res://assets/environment/villa_service/service_floors.gltf' remapped 'res://assets/environment/villa_service/service_floors.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/service_joinery.gltf remapped: res://assets/environment/villa_service/service_joinery.gltf
+Loading resource: res://.godot/imported/service_joinery.gltf-23fd987623d26c33a01caac110df8595.scn remapped: res://.godot/imported/service_joinery.gltf-23fd987623d26c33a01caac110df8595.scn
+Completed load for: 'res://assets/environment/villa_service/service_joinery.gltf' remapped 'res://assets/environment/villa_service/service_joinery.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/kitchen_cabinets.gltf remapped: res://assets/environment/villa_service/kitchen_cabinets.gltf
+Loading resource: res://.godot/imported/kitchen_cabinets.gltf-2c0c54d0ca3b479255eb015bc97735be.scn remapped: res://.godot/imported/kitchen_cabinets.gltf-2c0c54d0ca3b479255eb015bc97735be.scn
+Completed load for: 'res://assets/environment/villa_service/kitchen_cabinets.gltf' remapped 'res://assets/environment/villa_service/kitchen_cabinets.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/kitchen_island.gltf remapped: res://assets/environment/villa_service/kitchen_island.gltf
+Loading resource: res://.godot/imported/kitchen_island.gltf-6806137ca3972a839a0af0d752e88a05.scn remapped: res://.godot/imported/kitchen_island.gltf-6806137ca3972a839a0af0d752e88a05.scn
+Completed load for: 'res://assets/environment/villa_service/kitchen_island.gltf' remapped 'res://assets/environment/villa_service/kitchen_island.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/kitchen_fridge.gltf remapped: res://assets/environment/villa_service/kitchen_fridge.gltf
+Loading resource: res://.godot/imported/kitchen_fridge.gltf-5ada6c60912bfa2f061aa16a1cd845ad.scn remapped: res://.godot/imported/kitchen_fridge.gltf-5ada6c60912bfa2f061aa16a1cd845ad.scn
+Completed load for: 'res://assets/environment/villa_service/kitchen_fridge.gltf' remapped 'res://assets/environment/villa_service/kitchen_fridge.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/utility_equipment.gltf remapped: res://assets/environment/villa_service/utility_equipment.gltf
+Loading resource: res://.godot/imported/utility_equipment.gltf-0fc41a7071426c57094d8fee8bb06654.scn remapped: res://.godot/imported/utility_equipment.gltf-0fc41a7071426c57094d8fee8bb06654.scn
+Completed load for: 'res://assets/environment/villa_service/utility_equipment.gltf' remapped 'res://assets/environment/villa_service/utility_equipment.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/garage_workbench.gltf remapped: res://assets/environment/villa_service/garage_workbench.gltf
+Loading resource: res://.godot/imported/garage_workbench.gltf-ff74ef8e14288609f7aca7f9c37ec627.scn remapped: res://.godot/imported/garage_workbench.gltf-ff74ef8e14288609f7aca7f9c37ec627.scn
+Completed load for: 'res://assets/environment/villa_service/garage_workbench.gltf' remapped 'res://assets/environment/villa_service/garage_workbench.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/garage_shelf.gltf remapped: res://assets/environment/villa_service/garage_shelf.gltf
+Loading resource: res://.godot/imported/garage_shelf.gltf-2b4d42297281b9abeeccf342ec734f1e.scn remapped: res://.godot/imported/garage_shelf.gltf-2b4d42297281b9abeeccf342ec734f1e.scn
+Completed load for: 'res://assets/environment/villa_service/garage_shelf.gltf' remapped 'res://assets/environment/villa_service/garage_shelf.gltf' at thread -1
+Loading resource: res://assets/environment/villa_service/service_luminaires.gltf remapped: res://assets/environment/villa_service/service_luminaires.gltf
+Loading resource: res://.godot/imported/service_luminaires.gltf-f6f9241b2bff277734dedfcc973f2c20.scn remapped: res://.godot/imported/service_luminaires.gltf-f6f9241b2bff277734dedfcc973f2c20.scn
+Completed load for: 'res://assets/environment/villa_service/service_luminaires.gltf' remapped 'res://assets/environment/villa_service/service_luminaires.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/shell.gltf remapped: res://assets/environment/villa_living/shell.gltf
+Loading resource: res://.godot/imported/shell.gltf-50b7c6d700e94b9153747f2a20ee47e7.scn remapped: res://.godot/imported/shell.gltf-50b7c6d700e94b9153747f2a20ee47e7.scn
+Completed load for: 'res://assets/environment/villa_living/shell.gltf' remapped 'res://assets/environment/villa_living/shell.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/surfaces.gltf remapped: res://assets/environment/villa_living/surfaces.gltf
+Loading resource: res://.godot/imported/surfaces.gltf-9564e242ec9e141ef66b2643972afc0f.scn remapped: res://.godot/imported/surfaces.gltf-9564e242ec9e141ef66b2643972afc0f.scn
+Completed load for: 'res://assets/environment/villa_living/surfaces.gltf' remapped 'res://assets/environment/villa_living/surfaces.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/joinery.gltf remapped: res://assets/environment/villa_living/joinery.gltf
+Loading resource: res://.godot/imported/joinery.gltf-5817b5e781f00cc9b56da1851785a7ce.scn remapped: res://.godot/imported/joinery.gltf-5817b5e781f00cc9b56da1851785a7ce.scn
+Completed load for: 'res://assets/environment/villa_living/joinery.gltf' remapped 'res://assets/environment/villa_living/joinery.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/staircase.gltf remapped: res://assets/environment/villa_living/staircase.gltf
+Loading resource: res://.godot/imported/staircase.gltf-3966abd0988652d417a13bc256eaabd2.scn remapped: res://.godot/imported/staircase.gltf-3966abd0988652d417a13bc256eaabd2.scn
+Completed load for: 'res://assets/environment/villa_living/staircase.gltf' remapped 'res://assets/environment/villa_living/staircase.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/sofa.gltf remapped: res://assets/environment/villa_living/sofa.gltf
+Loading resource: res://.godot/imported/sofa.gltf-fffe4effe73e61719c1b8d669563986d.scn remapped: res://.godot/imported/sofa.gltf-fffe4effe73e61719c1b8d669563986d.scn
+Completed load for: 'res://assets/environment/villa_living/sofa.gltf' remapped 'res://assets/environment/villa_living/sofa.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/armchair.gltf remapped: res://assets/environment/villa_living/armchair.gltf
+Loading resource: res://.godot/imported/armchair.gltf-d813407956a8714d0e2dab76589c6089.scn remapped: res://.godot/imported/armchair.gltf-d813407956a8714d0e2dab76589c6089.scn
+Completed load for: 'res://assets/environment/villa_living/armchair.gltf' remapped 'res://assets/environment/villa_living/armchair.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/dining_chair.gltf remapped: res://assets/environment/villa_living/dining_chair.gltf
+Loading resource: res://.godot/imported/dining_chair.gltf-691b2ac04aa07a643d07bc91ca3aaf78.scn remapped: res://.godot/imported/dining_chair.gltf-691b2ac04aa07a643d07bc91ca3aaf78.scn
+Completed load for: 'res://assets/environment/villa_living/dining_chair.gltf' remapped 'res://assets/environment/villa_living/dining_chair.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/coffee_table.gltf remapped: res://assets/environment/villa_living/coffee_table.gltf
+Loading resource: res://.godot/imported/coffee_table.gltf-7a3f9c98b7801a0b4d94a568b694978b.scn remapped: res://.godot/imported/coffee_table.gltf-7a3f9c98b7801a0b4d94a568b694978b.scn
+Completed load for: 'res://assets/environment/villa_living/coffee_table.gltf' remapped 'res://assets/environment/villa_living/coffee_table.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/dining_table.gltf remapped: res://assets/environment/villa_living/dining_table.gltf
+Loading resource: res://.godot/imported/dining_table.gltf-4fc22957a3c60df64a69fdb6458b8d54.scn remapped: res://.godot/imported/dining_table.gltf-4fc22957a3c60df64a69fdb6458b8d54.scn
+Completed load for: 'res://assets/environment/villa_living/dining_table.gltf' remapped 'res://assets/environment/villa_living/dining_table.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/side_table.gltf remapped: res://assets/environment/villa_living/side_table.gltf
+Loading resource: res://.godot/imported/side_table.gltf-87373a1cc09e16b967ee4991de2fb852.scn remapped: res://.godot/imported/side_table.gltf-87373a1cc09e16b967ee4991de2fb852.scn
+Completed load for: 'res://assets/environment/villa_living/side_table.gltf' remapped 'res://assets/environment/villa_living/side_table.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/sideboard.gltf remapped: res://assets/environment/villa_living/sideboard.gltf
+Loading resource: res://.godot/imported/sideboard.gltf-988cb973fb2477001f7410b53b0c89eb.scn remapped: res://.godot/imported/sideboard.gltf-988cb973fb2477001f7410b53b0c89eb.scn
+Completed load for: 'res://assets/environment/villa_living/sideboard.gltf' remapped 'res://assets/environment/villa_living/sideboard.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/media_console.gltf remapped: res://assets/environment/villa_living/media_console.gltf
+Loading resource: res://.godot/imported/media_console.gltf-575e82b65bdbb142b24c106b99dacec6.scn remapped: res://.godot/imported/media_console.gltf-575e82b65bdbb142b24c106b99dacec6.scn
+Completed load for: 'res://assets/environment/villa_living/media_console.gltf' remapped 'res://assets/environment/villa_living/media_console.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/bookcase.gltf remapped: res://assets/environment/villa_living/bookcase.gltf
+Loading resource: res://.godot/imported/bookcase.gltf-4f8b93eefd9a40cf2bf8d12ae0851125.scn remapped: res://.godot/imported/bookcase.gltf-4f8b93eefd9a40cf2bf8d12ae0851125.scn
+Completed load for: 'res://assets/environment/villa_living/bookcase.gltf' remapped 'res://assets/environment/villa_living/bookcase.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/rug.gltf remapped: res://assets/environment/villa_living/rug.gltf
+Loading resource: res://.godot/imported/rug.gltf-dfa8f8fd706fad141d48ef91e8a5d8c4.scn remapped: res://.godot/imported/rug.gltf-dfa8f8fd706fad141d48ef91e8a5d8c4.scn
+Completed load for: 'res://assets/environment/villa_living/rug.gltf' remapped 'res://assets/environment/villa_living/rug.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/curtain.gltf remapped: res://assets/environment/villa_living/curtain.gltf
+Loading resource: res://.godot/imported/curtain.gltf-fc086ace6d0084356dc972a5c9ac3a15.scn remapped: res://.godot/imported/curtain.gltf-fc086ace6d0084356dc972a5c9ac3a15.scn
+Completed load for: 'res://assets/environment/villa_living/curtain.gltf' remapped 'res://assets/environment/villa_living/curtain.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/floor_lamp.gltf remapped: res://assets/environment/villa_living/floor_lamp.gltf
+Loading resource: res://.godot/imported/floor_lamp.gltf-f7cd67f2d40ff5885db9d88ea0601850.scn remapped: res://.godot/imported/floor_lamp.gltf-f7cd67f2d40ff5885db9d88ea0601850.scn
+Completed load for: 'res://assets/environment/villa_living/floor_lamp.gltf' remapped 'res://assets/environment/villa_living/floor_lamp.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/pendant_round.gltf remapped: res://assets/environment/villa_living/pendant_round.gltf
+Loading resource: res://.godot/imported/pendant_round.gltf-47169d554b3cb49dd732b832b7550e67.scn remapped: res://.godot/imported/pendant_round.gltf-47169d554b3cb49dd732b832b7550e67.scn
+Completed load for: 'res://assets/environment/villa_living/pendant_round.gltf' remapped 'res://assets/environment/villa_living/pendant_round.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/pendant_linear.gltf remapped: res://assets/environment/villa_living/pendant_linear.gltf
+Loading resource: res://.godot/imported/pendant_linear.gltf-a4879271c364fcd781c509d4d98681f0.scn remapped: res://.godot/imported/pendant_linear.gltf-a4879271c364fcd781c509d4d98681f0.scn
+Completed load for: 'res://assets/environment/villa_living/pendant_linear.gltf' remapped 'res://assets/environment/villa_living/pendant_linear.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/door_leaf.gltf remapped: res://assets/environment/villa_living/door_leaf.gltf
+Loading resource: res://.godot/imported/door_leaf.gltf-3aea179570e9bf074b6fa4d4b8c272ab.scn remapped: res://.godot/imported/door_leaf.gltf-3aea179570e9bf074b6fa4d4b8c272ab.scn
+Completed load for: 'res://assets/environment/villa_living/door_leaf.gltf' remapped 'res://assets/environment/villa_living/door_leaf.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/entry_panel.gltf remapped: res://assets/environment/villa_living/entry_panel.gltf
+Loading resource: res://.godot/imported/entry_panel.gltf-bf855f4b7ece1f8e16458f5168655cd9.scn remapped: res://.godot/imported/entry_panel.gltf-bf855f4b7ece1f8e16458f5168655cd9.scn
+Completed load for: 'res://assets/environment/villa_living/entry_panel.gltf' remapped 'res://assets/environment/villa_living/entry_panel.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/relief_art.gltf remapped: res://assets/environment/villa_living/relief_art.gltf
+Loading resource: res://.godot/imported/relief_art.gltf-ef59f24ef108d77e291249c5554575f7.scn remapped: res://.godot/imported/relief_art.gltf-ef59f24ef108d77e291249c5554575f7.scn
+Completed load for: 'res://assets/environment/villa_living/relief_art.gltf' remapped 'res://assets/environment/villa_living/relief_art.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/plant_large.gltf remapped: res://assets/environment/villa_living/plant_large.gltf
+Loading resource: res://.godot/imported/plant_large.gltf-7cda71035cea21ec901144b09cb819d9.scn remapped: res://.godot/imported/plant_large.gltf-7cda71035cea21ec901144b09cb819d9.scn
+Completed load for: 'res://assets/environment/villa_living/plant_large.gltf' remapped 'res://assets/environment/villa_living/plant_large.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/garden_tree.gltf remapped: res://assets/environment/villa_living/garden_tree.gltf
+Loading resource: res://.godot/imported/garden_tree.gltf-e8001c38484190769f0f07e71aba7bd3.scn remapped: res://.godot/imported/garden_tree.gltf-e8001c38484190769f0f07e71aba7bd3.scn
+Completed load for: 'res://assets/environment/villa_living/garden_tree.gltf' remapped 'res://assets/environment/villa_living/garden_tree.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/coffee_props.gltf remapped: res://assets/environment/villa_living/coffee_props.gltf
+Loading resource: res://.godot/imported/coffee_props.gltf-75a585b2ec7beeec4093165638599e10.scn remapped: res://.godot/imported/coffee_props.gltf-75a585b2ec7beeec4093165638599e10.scn
+Completed load for: 'res://assets/environment/villa_living/coffee_props.gltf' remapped 'res://assets/environment/villa_living/coffee_props.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/dining_props.gltf remapped: res://assets/environment/villa_living/dining_props.gltf
+Loading resource: res://.godot/imported/dining_props.gltf-e190bb49848cff4b7d999962157d4f6b.scn remapped: res://.godot/imported/dining_props.gltf-e190bb49848cff4b7d999962157d4f6b.scn
+Completed load for: 'res://assets/environment/villa_living/dining_props.gltf' remapped 'res://assets/environment/villa_living/dining_props.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/garden.gltf remapped: res://assets/environment/villa_living/garden.gltf
+Loading resource: res://.godot/imported/garden.gltf-24c46998b6bc79cec108512ebf05f375.scn remapped: res://.godot/imported/garden.gltf-24c46998b6bc79cec108512ebf05f375.scn
+Completed load for: 'res://assets/environment/villa_living/garden.gltf' remapped 'res://assets/environment/villa_living/garden.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/material_oak.gltf remapped: res://assets/environment/villa_living/material_oak.gltf
+Loading resource: res://.godot/imported/material_oak.gltf-d2ac774fa01379491c701aa5987ed7e0.scn remapped: res://.godot/imported/material_oak.gltf-d2ac774fa01379491c701aa5987ed7e0.scn
+BasisU: Transcoding a 1024x1024 image with 10 mipmaps into BPTC_RGBA took 26 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 6 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into RGTC RedGreen8 took 3 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 6 ms.
+Completed load for: 'res://assets/environment/villa_living/material_oak.gltf' remapped 'res://assets/environment/villa_living/material_oak.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/material_walnut.gltf remapped: res://assets/environment/villa_living/material_walnut.gltf
+Loading resource: res://.godot/imported/material_walnut.gltf-25d5e459dbee43b48aed2a6e7db8a77d.scn remapped: res://.godot/imported/material_walnut.gltf-25d5e459dbee43b48aed2a6e7db8a77d.scn
+BasisU: Transcoding a 1024x1024 image with 10 mipmaps into BPTC_RGBA took 24 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 5 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into RGTC RedGreen8 took 4 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 5 ms.
+Completed load for: 'res://assets/environment/villa_living/material_walnut.gltf' remapped 'res://assets/environment/villa_living/material_walnut.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/material_linen.gltf remapped: res://assets/environment/villa_living/material_linen.gltf
+Loading resource: res://.godot/imported/material_linen.gltf-b14e41c3067d272b0103535dc6f50edb.scn remapped: res://.godot/imported/material_linen.gltf-b14e41c3067d272b0103535dc6f50edb.scn
+BasisU: Transcoding a 1024x1024 image with 10 mipmaps into BPTC_RGBA took 23 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 9 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into RGTC RedGreen8 took 10 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 9 ms.
+Completed load for: 'res://assets/environment/villa_living/material_linen.gltf' remapped 'res://assets/environment/villa_living/material_linen.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/material_stone.gltf remapped: res://assets/environment/villa_living/material_stone.gltf
+Loading resource: res://.godot/imported/material_stone.gltf-742c61a6c74a211a3a6bb0f0722136c0.scn remapped: res://.godot/imported/material_stone.gltf-742c61a6c74a211a3a6bb0f0722136c0.scn
+BasisU: Transcoding a 1024x1024 image with 10 mipmaps into BPTC_RGBA took 35 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 8 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into RGTC RedGreen8 took 2 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 9 ms.
+Completed load for: 'res://assets/environment/villa_living/material_stone.gltf' remapped 'res://assets/environment/villa_living/material_stone.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/material_plaster.gltf remapped: res://assets/environment/villa_living/material_plaster.gltf
+Loading resource: res://.godot/imported/material_plaster.gltf-b6d7811665110504a6027b9dee5bbfa2.scn remapped: res://.godot/imported/material_plaster.gltf-b6d7811665110504a6027b9dee5bbfa2.scn
+BasisU: Transcoding a 1024x1024 image with 10 mipmaps into BPTC_RGBA took 27 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 8 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into RGTC RedGreen8 took 7 ms.
+BasisU: Transcoding a 512x512 image with 9 mipmaps into BPTC_RGBA took 8 ms.
+Completed load for: 'res://assets/environment/villa_living/material_plaster.gltf' remapped 'res://assets/environment/villa_living/material_plaster.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/door_leaf.gltf remapped: res://assets/environment/villa_living/door_leaf.gltf
+Loading resource: res://.godot/imported/door_leaf.gltf-3aea179570e9bf074b6fa4d4b8c272ab.scn remapped: res://.godot/imported/door_leaf.gltf-3aea179570e9bf074b6fa4d4b8c272ab.scn
+Completed load for: 'res://assets/environment/villa_living/door_leaf.gltf' remapped 'res://assets/environment/villa_living/door_leaf.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_shell.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_shell.gltf
+Loading resource: res://.godot/imported/bedroom_shell.gltf-c3009bfb282144ab705405cf73a27f31.scn remapped: res://.godot/imported/bedroom_shell.gltf-c3009bfb282144ab705405cf73a27f31.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_shell.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_shell.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_joinery.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_joinery.gltf
+Loading resource: res://.godot/imported/bedroom_joinery.gltf-c5c64729d7e1c6aff0847586d5c4029b.scn remapped: res://.godot/imported/bedroom_joinery.gltf-c5c64729d7e1c6aff0847586d5c4029b.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_joinery.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_joinery.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_curtains.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_curtains.gltf
+Loading resource: res://.godot/imported/bedroom_curtains.gltf-78cf09abcb5812baa6d4819794903fab.scn remapped: res://.godot/imported/bedroom_curtains.gltf-78cf09abcb5812baa6d4819794903fab.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_curtains.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_curtains.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_bed.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_bed.gltf
+Loading resource: res://.godot/imported/bedroom_bed.gltf-613c04ca1e6f72c7f47925fe5f0b2ca9.scn remapped: res://.godot/imported/bedroom_bed.gltf-613c04ca1e6f72c7f47925fe5f0b2ca9.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_bed.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_bed.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_nightstands.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_nightstands.gltf
+Loading resource: res://.godot/imported/bedroom_nightstands.gltf-b0aef1f1cf27d02a6fdcdafa972d36ef.scn remapped: res://.godot/imported/bedroom_nightstands.gltf-b0aef1f1cf27d02a6fdcdafa972d36ef.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_nightstands.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_nightstands.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_luminaires.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_luminaires.gltf
+Loading resource: res://.godot/imported/bedroom_luminaires.gltf-197e110782136e6c6ad540b96e1a183c.scn remapped: res://.godot/imported/bedroom_luminaires.gltf-197e110782136e6c6ad540b96e1a183c.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_luminaires.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_luminaires.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_wardrobe.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_wardrobe.gltf
+Loading resource: res://.godot/imported/bedroom_wardrobe.gltf-22005fcd06922361df3b711e9251be70.scn remapped: res://.godot/imported/bedroom_wardrobe.gltf-22005fcd06922361df3b711e9251be70.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_wardrobe.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_wardrobe.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_console.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_console.gltf
+Loading resource: res://.godot/imported/bedroom_console.gltf-5dccdd601be32adf68286715ac6c9112.scn remapped: res://.godot/imported/bedroom_console.gltf-5dccdd601be32adf68286715ac6c9112.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_console.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_console.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_details.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_details.gltf
+Loading resource: res://.godot/imported/bedroom_details.gltf-99d58d6b0656ac39a6bc7a6e4777ac5f.scn remapped: res://.godot/imported/bedroom_details.gltf-99d58d6b0656ac39a6bc7a6e4777ac5f.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_details.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_details.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_rug.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_rug.gltf
+Loading resource: res://.godot/imported/bedroom_rug.gltf-62ae359143d49c1bd47b00554035b1c3.scn remapped: res://.godot/imported/bedroom_rug.gltf-62ae359143d49c1bd47b00554035b1c3.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_rug.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_rug.gltf' at thread -1
+Loading resource: res://assets/environment/villa_living/door_leaf.gltf remapped: res://assets/environment/villa_living/door_leaf.gltf
+Loading resource: res://.godot/imported/door_leaf.gltf-3aea179570e9bf074b6fa4d4b8c272ab.scn remapped: res://.godot/imported/door_leaf.gltf-3aea179570e9bf074b6fa4d4b8c272ab.scn
+Completed load for: 'res://assets/environment/villa_living/door_leaf.gltf' remapped 'res://assets/environment/villa_living/door_leaf.gltf' at thread -1
+Loading resource: res://assets/environment/villa_rooms/batch1/bedroom_door_leaf.gltf remapped: res://assets/environment/villa_rooms/batch1/bedroom_door_leaf.gltf
+Loading resource: res://.godot/imported/bedroom_door_leaf.gltf-abb9a9232579ff218a762add9f05f6a3.scn remapped: res://.godot/imported/bedroom_door_leaf.gltf-abb9a9232579ff218a762add9f05f6a3.scn
+Completed load for: 'res://assets/environment/villa_rooms/batch1/bedroom_door_leaf.gltf' remapped 'res://assets/environment/villa_rooms/batch1/bedroom_door_leaf.gltf' at thread -1
+Loading resource: res://scripts/world/villa_basement_detail.gd remapped: res://scripts/world/villa_basement_detail.gd
+Completed load for: 'res://scripts/world/villa_basement_detail.gd' remapped 'res://scripts/world/villa_basement_detail.gd' at thread -1
+  OK   actual full villa+B1+west+upper constructs
+  OK   changed base rejected
+  OK   same actual furniture collision transform: UpperSecondaryBed
+  OK   each solid part matches visible size and local transform: UpperSecondaryBed
+  OK   no furniture solid overlaps ANY existing world collider: UpperSecondaryBed
+  OK   four footprint corners supported on real floor: UpperSecondaryBed
+  OK   rotated footprint inside original declared room: UpperSecondaryBed
+  OK   same actual furniture collision transform: UpperSecondaryNight
+  OK   each solid part matches visible size and local transform: UpperSecondaryNight
+  OK   no furniture solid overlaps ANY existing world collider: UpperSecondaryNight
+  OK   four footprint corners supported on real floor: UpperSecondaryNight
+  OK   rotated footprint inside original declared room: UpperSecondaryNight
+  OK   same actual furniture collision transform: UpperSecondaryWardrobe
+  OK   each solid part matches visible size and local transform: UpperSecondaryWardrobe
+  OK   no furniture solid overlaps ANY existing world collider: UpperSecondaryWardrobe
+  OK   four footprint corners supported on real floor: UpperSecondaryWardrobe
+  OK   rotated footprint inside original declared room: UpperSecondaryWardrobe
+  OK   same actual furniture collision transform: UpperSecondaryDesk
+  OK   each solid part matches visible size and local transform: UpperSecondaryDesk
+  OK   no furniture solid overlaps ANY existing world collider: UpperSecondaryDesk
+  OK   four footprint corners supported on real floor: UpperSecondaryDesk
+  OK   rotated footprint inside original declared room: UpperSecondaryDesk
+  OK   same actual furniture collision transform: UpperPublicTub
+  OK   each solid part matches visible size and local transform: UpperPublicTub
+  OK   no furniture solid overlaps ANY existing world collider: UpperPublicTub
+  OK   four footprint corners supported on real floor: UpperPublicTub
+  OK   rotated footprint inside original declared room: UpperPublicTub
+  OK   same actual furniture collision transform: UpperPublicVanity
+  OK   each solid part matches visible size and local transform: UpperPublicVanity
+  OK   no furniture solid overlaps ANY existing world collider: UpperPublicVanity
+  OK   four footprint corners supported on real floor: UpperPublicVanity
+  OK   rotated footprint inside original declared room: UpperPublicVanity
+  OK   same actual furniture collision transform: UpperPublicToilet
+  OK   each solid part matches visible size and local transform: UpperPublicToilet
+  OK   no furniture solid overlaps ANY existing world collider: UpperPublicToilet
+  OK   four footprint corners supported on real floor: UpperPublicToilet
+  OK   rotated footprint inside original declared room: UpperPublicToilet
+  OK   same actual furniture collision transform: UpperMasterBed
+  OK   each solid part matches visible size and local transform: UpperMasterBed
+  OK   no furniture solid overlaps ANY existing world collider: UpperMasterBed
+  OK   four footprint corners supported on real floor: UpperMasterBed
+  OK   rotated footprint inside original declared room: UpperMasterBed
+  OK   same actual furniture collision transform: UpperMasterNightL
+  OK   each solid part matches visible size and local transform: UpperMasterNightL
+  OK   no furniture solid overlaps ANY existing world collider: UpperMasterNightL
+  OK   four footprint corners supported on real floor: UpperMasterNightL
+  OK   rotated footprint inside original declared room: UpperMasterNightL
+  OK   same actual furniture collision transform: UpperMasterNightR
+  OK   each solid part matches visible size and local transform: UpperMasterNightR
+  OK   no furniture solid overlaps ANY existing world collider: UpperMasterNightR
+  OK   four footprint corners supported on real floor: UpperMasterNightR
+  OK   rotated footprint inside original declared room: UpperMasterNightR
+  OK   same actual furniture collision transform: UpperMasterDresser
+  OK   each solid part matches visible size and local transform: UpperMasterDresser
+  OK   no furniture solid overlaps ANY existing world collider: UpperMasterDresser
+  OK   four footprint corners supported on real floor: UpperMasterDresser
+  OK   rotated footprint inside original declared room: UpperMasterDresser
+  OK   same actual furniture collision transform: UpperClosetWest
+  OK   each solid part matches visible size and local transform: UpperClosetWest
+  OK   no furniture solid overlaps ANY existing world collider: UpperClosetWest
+  OK   four footprint corners supported on real floor: UpperClosetWest
+  OK   rotated footprint inside original declared room: UpperClosetWest
+  OK   same actual furniture collision transform: UpperClosetEast
+  OK   each solid part matches visible size and local transform: UpperClosetEast
+  OK   no furniture solid overlaps ANY existing world collider: UpperClosetEast
+  OK   four footprint corners supported on real floor: UpperClosetEast
+  OK   rotated footprint inside original declared room: UpperClosetEast
+  OK   same actual furniture collision transform: UpperMasterTub
+  OK   each solid part matches visible size and local transform: UpperMasterTub
+  OK   no furniture solid overlaps ANY existing world collider: UpperMasterTub
+  OK   four footprint corners supported on real floor: UpperMasterTub
+  OK   rotated footprint inside original declared room: UpperMasterTub
+  OK   same actual furniture collision transform: UpperMasterVanity
+  OK   each solid part matches visible size and local transform: UpperMasterVanity
+  OK   no furniture solid overlaps ANY existing world collider: UpperMasterVanity
+  OK   four footprint corners supported on real floor: UpperMasterVanity
+  OK   rotated footprint inside original declared room: UpperMasterVanity
+  OK   same actual furniture collision transform: UpperMasterToilet
+  OK   each solid part matches visible size and local transform: UpperMasterToilet
+  OK   no furniture solid overlaps ANY existing world collider: UpperMasterToilet
+  OK   four footprint corners supported on real floor: UpperMasterToilet
+  OK   rotated footprint inside original declared room: UpperMasterToilet
+  OK   same actual furniture collision transform: UpperFamilySofa
+  OK   each solid part matches visible size and local transform: UpperFamilySofa
+  OK   no furniture solid overlaps ANY existing world collider: UpperFamilySofa
+  OK   four footprint corners supported on real floor: UpperFamilySofa
+  OK   rotated footprint inside original declared room: UpperFamilySofa
+  OK   same actual furniture collision transform: UpperFamilyTable
+  OK   each solid part matches visible size and local transform: UpperFamilyTable
+  OK   no furniture solid overlaps ANY existing world collider: UpperFamilyTable
+  OK   four footprint corners supported on real floor: UpperFamilyTable
+  OK   rotated footprint inside original declared room: UpperFamilyTable
+  OK   same actual furniture collision transform: UpperFamilyMedia
+  OK   each solid part matches visible size and local transform: UpperFamilyMedia
+  OK   no furniture solid overlaps ANY existing world collider: UpperFamilyMedia
+  OK   four footprint corners supported on real floor: UpperFamilyMedia
+  OK   rotated footprint inside original declared room: UpperFamilyMedia
+  OK   same actual furniture collision transform: UpperHallConsole
+  OK   each solid part matches visible size and local transform: UpperHallConsole
+  OK   no furniture solid overlaps ANY existing world collider: UpperHallConsole
+  OK   four footprint corners supported on real floor: UpperHallConsole
+  OK   rotated footprint inside original declared room: UpperHallConsole
+[UPPER-COMPONENTS] 164
+  OK   all164 solid components were inspected
+  OK   original upper anchor supported and capsule clear: probe.upper_gallery
+  OK   original upper anchor supported and capsule clear: m1.upper_hall
+  OK   original upper anchor supported and capsule clear: m1.bedroom_b
+  OK   original upper anchor supported and capsule clear: m1.bath
+  OK   original upper anchor supported and capsule clear: m1.master
+  OK   original upper anchor supported and capsule clear: m1.closet
+  OK   original upper anchor supported and capsule clear: m1.master_bath
+  OK   original upper anchor supported and capsule clear: m1.lounge
+  OK   original upper anchor supported and capsule clear: m1.terrace
+  OK   original upper anchor supported and capsule clear: m1.north_bedroom
+  OK   original upper anchor supported and capsule clear: m1.north_bedroom_window
+  OK   trim preserves full original door aperture: m1.hall_bedroom_b
+  OK   trim preserves full original door aperture: m1.hall_bath
+  OK   trim preserves full original door aperture: m1.hall_master
+  OK   trim preserves full original door aperture: m1.master_closet
+  OK   trim preserves full original door aperture: m1.master_bath
+  OK   trim preserves full original door aperture: m1.gallery_lounge
+  OK   trim preserves full original door aperture: m1.lounge_terrace
+  OK   visible empty under-desk space is physically empty
+  OK   actual desk top intercepts physical ray
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.hall_bedroom_b
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.hall_bath
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.hall_master
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.master_closet
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.master_bath
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.gallery_lounge
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.lounge_terrace
+  OK   canonical nav leaf matches production door: m1.hall_bedroom_b
+  OK   nav leaf excluded from player/ray layer: m1.hall_bedroom_b
+  OK   canonical nav leaf matches production door: m1.hall_bath
+  OK   nav leaf excluded from player/ray layer: m1.hall_bath
+  OK   canonical nav leaf matches production door: m1.hall_master
+  OK   nav leaf excluded from player/ray layer: m1.hall_master
+  OK   canonical nav leaf matches production door: m1.master_closet
+  OK   nav leaf excluded from player/ray layer: m1.master_closet
+  OK   canonical nav leaf matches production door: m1.master_bath
+  OK   nav leaf excluded from player/ray layer: m1.master_bath
+  OK   canonical nav leaf matches production door: m1.gallery_lounge
+  OK   nav leaf excluded from player/ray layer: m1.gallery_lounge
+  OK   canonical nav leaf matches production door: m1.lounge_terrace
+  OK   nav leaf excluded from player/ray layer: m1.lounge_terrace
+  OK   upper real-shadow practical: M1Fill_upper_west_hall
+  OK   fixture mounted below real ceiling: M1Fill_upper_west_hall
+  OK   upper real-shadow practical: M1Fill_upper_bedroom_b
+  OK   fixture mounted below real ceiling: M1Fill_upper_bedroom_b
+  OK   upper real-shadow practical: M1Fill_upper_bath
+  OK   fixture mounted below real ceiling: M1Fill_upper_bath
+  OK   upper real-shadow practical: M1Fill_upper_master
+  OK   fixture mounted below real ceiling: M1Fill_upper_master
+  OK   upper real-shadow practical: M1Fill_upper_closet
+  OK   fixture mounted below real ceiling: M1Fill_upper_closet
+  OK   upper real-shadow practical: M1Fill_upper_master_bath
+  OK   fixture mounted below real ceiling: M1Fill_upper_master_bath
+  OK   upper real-shadow practical: M1Fill_upper_lounge
+  OK   fixture mounted below real ceiling: M1Fill_upper_lounge
+  OK   reuse7 original upper practical sources
+  OK   panel corners backed by real wall: SecondaryPrint
+  OK   wall detail not concealed behind furniture: SecondaryPrint
+  OK   panel corners backed by real wall: MasterPrint
+  OK   wall detail not concealed behind furniture: MasterPrint
+  OK   panel corners backed by real wall: LoungePrint
+  OK   wall detail not concealed behind furniture: LoungePrint
+  OK   panel corners backed by real wall: PublicTowel
+  OK   wall detail not concealed behind furniture: PublicTowel
+  OK   panel corners backed by real wall: MasterTowel
+  OK   wall detail not concealed behind furniture: MasterTowel
+  OK   whole-villa navigation baked after furniture solids
+  OK   all authored via points reached: m1.route.gallery_hall.forward
+  OK   nav points have nearby physical support: m1.route.gallery_hall.forward
+[UPPER-WALK] m1.route.gallery_hall.forward { "passed": true, "frames": 111, "max_horizontal_step": 0.05999268218875, "position": (-1.090387, 3.400809, -6.359068), "endpoint_gap": 0.14126187562943, "points_completed": 12, "points": 12 }
+  OK   production Player continuous/no in-route teleport: m1.route.gallery_hall.forward
+  OK   all authored via points reached: m1.route.gallery_hall.reverse
+  OK   nav points have nearby physical support: m1.route.gallery_hall.reverse
+[UPPER-WALK] m1.route.gallery_hall.reverse { "passed": true, "frames": 109, "max_horizontal_step": 0.05999763682485, "position": (3.393444, 3.400313, -3.708609), "endpoint_gap": 0.10690408200026, "points_completed": 12, "points": 12 }
+  OK   production Player continuous/no in-route teleport: m1.route.gallery_hall.reverse
+  OK   all authored via points reached: m1.route.hall_bedroom_b.forward
+  OK   nav points have nearby physical support: m1.route.hall_bedroom_b.forward
+[UPPER-WALK] m1.route.hall_bedroom_b.forward { "passed": true, "frames": 84, "max_horizontal_step": 0.05997847765684, "position": (-4.844707, 3.400313, -4.815619), "endpoint_gap": 0.15607634186745, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_bedroom_b.forward
+  OK   all authored via points reached: m1.route.hall_bedroom_b.reverse
+  OK   nav points have nearby physical support: m1.route.hall_bedroom_b.reverse
+[UPPER-WALK] m1.route.hall_bedroom_b.reverse { "passed": true, "frames": 84, "max_horizontal_step": 0.05999741330743, "position": (-1.164644, 3.400313, -6.364586), "endpoint_gap": 0.15005302429199, "points_completed": 10, "points": 10 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_bedroom_b.reverse
+  OK   all authored via points reached: m1.route.hall_bath.forward
+  OK   nav points have nearby physical support: m1.route.hall_bath.forward
+[UPPER-WALK] m1.route.hall_bath.forward { "passed": true, "frames": 93, "max_horizontal_step": 0.05997540056705, "position": (-4.842694, 3.400313, -8.688312), "endpoint_gap": 0.15773965418339, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_bath.forward
+  OK   all authored via points reached: m1.route.hall_bath.reverse
+  OK   nav points have nearby physical support: m1.route.hall_bath.reverse
+[UPPER-WALK] m1.route.hall_bath.reverse { "passed": true, "frames": 93, "max_horizontal_step": 0.05999730527401, "position": (-1.145319, 3.400313, -6.644561), "endpoint_gap": 0.15149885416031, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_bath.reverse
+  OK   all authored via points reached: m1.route.hall_master.forward
+  OK   nav points have nearby physical support: m1.route.hall_master.forward
+[UPPER-WALK] m1.route.hall_master.forward { "passed": true, "frames": 127, "max_horizontal_step": 0.05999968573451, "position": (-3.89009, 3.400313, -0.394469), "endpoint_gap": 0.14493052661419, "points_completed": 20, "points": 20 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_master.forward
+  OK   all authored via points reached: m1.route.hall_master.reverse
+  OK   nav points have nearby physical support: m1.route.hall_master.reverse
+[UPPER-WALK] m1.route.hall_master.reverse { "passed": true, "frames": 127, "max_horizontal_step": 0.06000000983477, "position": (-1.110021, 3.400313, -6.355758), "endpoint_gap": 0.14459028840065, "points_completed": 20, "points": 20 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_master.reverse
+  OK   all authored via points reached: m1.route.master_closet.forward
+  OK   nav points have nearby physical support: m1.route.master_closet.forward
+[UPPER-WALK] m1.route.master_closet.forward { "passed": true, "frames": 78, "max_horizontal_step": 0.05999451130629, "position": (-5.973783, 3.400313, 3.458632), "endpoint_gap": 0.14377845823765, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: m1.route.master_closet.forward
+  OK   all authored via points reached: m1.route.master_closet.reverse
+  OK   nav points have nearby physical support: m1.route.master_closet.reverse
+[UPPER-WALK] m1.route.master_closet.reverse { "passed": true, "frames": 78, "max_horizontal_step": 0.05999656766653, "position": (-4.090077, 3.400766, -0.179886), "endpoint_gap": 0.15013892948627, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: m1.route.master_closet.reverse
+  OK   all authored via points reached: m1.route.master_bath.forward
+  OK   nav points have nearby physical support: m1.route.master_bath.forward
+[UPPER-WALK] m1.route.master_bath.forward { "passed": true, "frames": 79, "max_horizontal_step": 0.05999454110861, "position": (-2.007383, 3.400313, 3.389323), "endpoint_gap": 0.21080622076988, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: m1.route.master_bath.forward
+  OK   all authored via points reached: m1.route.master_bath.reverse
+  OK   nav points have nearby physical support: m1.route.master_bath.reverse
+[UPPER-WALK] m1.route.master_bath.reverse { "passed": true, "frames": 80, "max_horizontal_step": 0.05999786779284, "position": (-3.901767, 3.399531, -0.19607), "endpoint_gap": 0.14300854504108, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: m1.route.master_bath.reverse
+  OK   all authored via points reached: m1.route.gallery_lounge.forward
+  OK   nav points have nearby physical support: m1.route.gallery_lounge.forward
+[UPPER-WALK] m1.route.gallery_lounge.forward { "passed": true, "frames": 120, "max_horizontal_step": 0.05999961495399, "position": (2.923387, 3.400313, 1.487561), "endpoint_gap": 0.1360597461462, "points_completed": 12, "points": 12 }
+  OK   production Player continuous/no in-route teleport: m1.route.gallery_lounge.forward
+  OK   all authored via points reached: m1.route.gallery_lounge.reverse
+  OK   nav points have nearby physical support: m1.route.gallery_lounge.reverse
+[UPPER-WALK] m1.route.gallery_lounge.reverse { "passed": true, "frames": 120, "max_horizontal_step": 0.05999989435077, "position": (3.360765, 3.400313, -3.69897), "endpoint_gap": 0.13923941552639, "points_completed": 11, "points": 11 }
+  OK   production Player continuous/no in-route teleport: m1.route.gallery_lounge.reverse
+  OK   all authored via points reached: m1.route.lounge_terrace.forward
+  OK   nav points have nearby physical support: m1.route.lounge_terrace.forward
+[UPPER-WALK] m1.route.lounge_terrace.forward { "passed": true, "frames": 79, "max_horizontal_step": 0.05999994277954, "position": (3.0, 3.400313, 6.04), "endpoint_gap": 0.15999966859818, "points_completed": 11, "points": 11 }
+  OK   production Player continuous/no in-route teleport: m1.route.lounge_terrace.forward
+  OK   all authored via points reached: m1.route.lounge_terrace.reverse
+  OK   nav points have nearby physical support: m1.route.lounge_terrace.reverse
+[UPPER-WALK] m1.route.lounge_terrace.reverse { "passed": true, "frames": 79, "max_horizontal_step": 0.05999994277954, "position": (3.0, 3.400313, 1.759998), "endpoint_gap": 0.15999788045883, "points_completed": 11, "points": 11 }
+  OK   production Player continuous/no in-route teleport: m1.route.lounge_terrace.reverse
+  OK   all authored via points reached: m1.route.gallery_north_bedroom.forward
+  OK   nav points have nearby physical support: m1.route.gallery_north_bedroom.forward
+[UPPER-WALK] m1.route.gallery_north_bedroom.forward { "passed": true, "frames": 72, "max_horizontal_step": 0.05999167263508, "position": (5.186886, 3.400313, -6.644826), "endpoint_gap": 0.1059884801507, "points_completed": 10, "points": 10 }
+  OK   production Player continuous/no in-route teleport: m1.route.gallery_north_bedroom.forward
+  OK   all authored via points reached: m1.route.gallery_north_bedroom.reverse
+  OK   nav points have nearby physical support: m1.route.gallery_north_bedroom.reverse
+[UPPER-WALK] m1.route.gallery_north_bedroom.reverse { "passed": true, "frames": 72, "max_horizontal_step": 0.05974705517292, "position": (3.616219, 3.400817, -3.700103), "endpoint_gap": 0.11622148007154, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: m1.route.gallery_north_bedroom.reverse
+  OK   all authored via points reached: m1.route.north_bedroom_window.forward
+  OK   nav points have nearby physical support: m1.route.north_bedroom_window.forward
+[UPPER-WALK] m1.route.north_bedroom_window.forward { "passed": true, "frames": 57, "max_horizontal_step": 0.0599976927042, "position": (4.818875, 3.399922, -9.846645), "endpoint_gap": 0.15451183915138, "points_completed": 3, "points": 3 }
+  OK   production Player continuous/no in-route teleport: m1.route.north_bedroom_window.forward
+  OK   all authored via points reached: m1.route.north_bedroom_window.reverse
+  OK   nav points have nearby physical support: m1.route.north_bedroom_window.reverse
+[UPPER-WALK] m1.route.north_bedroom_window.reverse { "passed": true, "frames": 57, "max_horizontal_step": 0.05999816954136, "position": (5.181125, 3.399922, -6.903357), "endpoint_gap": 0.15451373159885, "points_completed": 3, "points": 3 }
+  OK   production Player continuous/no in-route teleport: m1.route.north_bedroom_window.reverse
+  OK   all authored via points reached: m1.mission.front_to_master.forward
+  OK   nav points have nearby physical support: m1.mission.front_to_master.forward
+[UPPER-WALK] m1.mission.front_to_master.forward { "passed": true, "frames": 552, "max_horizontal_step": 0.06000015512109, "position": (-3.882862, 3.400839, -0.397623), "endpoint_gap": 0.15248695015907, "points_completed": 44, "points": 44 }
+  OK   production Player continuous/no in-route teleport: m1.mission.front_to_master.forward
+  OK   all authored via points reached: m1.mission.front_to_master.reverse
+  OK   nav points have nearby physical support: m1.mission.front_to_master.reverse
+[UPPER-WALK] m1.mission.front_to_master.reverse { "passed": true, "frames": 523, "max_horizontal_step": 0.060710914433, "position": (-1.959292, 0.00088, 9.262471), "endpoint_gap": 0.14342938363552, "points_completed": 41, "points": 41 }
+  OK   production Player continuous/no in-route teleport: m1.mission.front_to_master.reverse
+  OK   all authored via points reached: m1.mission.rear_to_north_bedroom.forward
+  OK   nav points have nearby physical support: m1.mission.rear_to_north_bedroom.forward
+[UPPER-WALK] m1.mission.rear_to_north_bedroom.forward { "passed": true, "frames": 690, "max_horizontal_step": 0.06000044196844, "position": (4.819426, 3.400731, -9.857175), "endpoint_gap": 0.14414200186729, "points_completed": 47, "points": 47 }
+  OK   production Player continuous/no in-route teleport: m1.mission.rear_to_north_bedroom.forward
+  OK   all authored via points reached: m1.mission.rear_to_north_bedroom.reverse
+  OK   nav points have nearby physical support: m1.mission.rear_to_north_bedroom.reverse
+[UPPER-WALK] m1.mission.rear_to_north_bedroom.reverse { "passed": true, "frames": 662, "max_horizontal_step": 0.06072543933988, "position": (1.500125, 0.000825, -15.35724), "endpoint_gap": 0.1427589058876, "points_completed": 44, "points": 44 }
+  OK   production Player continuous/no in-route teleport: m1.mission.rear_to_north_bedroom.reverse
+  OK   all authored via points reached: m1.mission.west_to_terrace.forward
+  OK   nav points have nearby physical support: m1.mission.west_to_terrace.forward
+[UPPER-WALK] m1.mission.west_to_terrace.forward { "passed": true, "frames": 825, "max_horizontal_step": 0.06000924110413, "position": (2.984436, 3.400103, 6.071846), "endpoint_gap": 0.129095941782, "points_completed": 57, "points": 57 }
+  OK   production Player continuous/no in-route teleport: m1.mission.west_to_terrace.forward
+  OK   all authored via points reached: m1.mission.west_to_terrace.reverse
+  OK   nav points have nearby physical support: m1.mission.west_to_terrace.reverse
+[UPPER-WALK] m1.mission.west_to_terrace.reverse { "passed": true, "frames": 795, "max_horizontal_step": 0.06076964735985, "position": (-8.377826, 0.000829, -8.494728), "endpoint_gap": 0.17225714027882, "points_completed": 53, "points": 53 }
+  OK   production Player continuous/no in-route teleport: m1.mission.west_to_terrace.reverse
+  OK   all authored via points reached: m1.mission.side_to_bath.forward
+  OK   nav points have nearby physical support: m1.mission.side_to_bath.forward
+[UPPER-WALK] m1.mission.side_to_bath.forward { "passed": true, "frames": 777, "max_horizontal_step": 0.0600000731647, "position": (-4.842416, 3.399979, -8.688278), "endpoint_gap": 0.15801906585693, "points_completed": 63, "points": 63 }
+  OK   production Player continuous/no in-route teleport: m1.mission.side_to_bath.forward
+  OK   all authored via points reached: m1.mission.side_to_bath.reverse
+  OK   nav points have nearby physical support: m1.mission.side_to_bath.reverse
+[UPPER-WALK] m1.mission.side_to_bath.reverse { "passed": true, "frames": 755, "max_horizontal_step": 0.06074821576476, "position": (10.34668, -0.000045, -5.96437), "endpoint_gap": 0.15740501880646, "points_completed": 58, "points": 58 }
+  OK   production Player continuous/no in-route teleport: m1.mission.side_to_bath.reverse
+  OK   all14 selected routes execute both directions
+  OK   native audio playback references retired before exit
+[UPPER-FURNITURE] walks=28 checks=256 failed=0
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
