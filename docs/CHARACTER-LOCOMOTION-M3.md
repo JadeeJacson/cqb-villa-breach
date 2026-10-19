@@ -105,3 +105,20 @@ Evidence: `docs/qa/character-locomotion/stage2`. Smoke: 22 states, 66 pose sampl
 164 bones, 15 direction/stance input cases and retained width assertion. Maximum
 generated leg-target error is about 22 mm at an extremum; this is a prototype
 reach limitation, not a millimetre-accurate foot-lock claim.
+
+### Software recording fallback
+
+The normal software-driver captures stopped advancing mid-recording (both
+Compatibility and Forward+ attempts are preserved in evidence logs). The final
+recording completed with `LP_NUM_THREADS=1 M3_MOVE_SOFTWARE_SAFE=1`, Compatibility
+rendering and 12 fps. This capture-only option disables cloth normal maps,
+anisotropic filtering and shadows on duplicated studio materials; character
+assets, poses, root travel and production materials are unchanged. It is a
+workaround, not a proven diagnosis of the underlying driver issue.
+
+```bash
+LP_NUM_THREADS=1 M3_MOVE_SOFTWARE_SAFE=1 M3_MOVE_RECORD=1 M3_MOVE_STAGE=2 \
+  godot --path /tmp/m3-preview --rendering-method gl_compatibility \
+  --write-movie stage2.avi --fixed-fps 12 \
+  res://tests/character_locomotion/preview.tscn
+```

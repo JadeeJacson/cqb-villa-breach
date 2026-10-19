@@ -23,6 +23,7 @@ var active:=""
 var crouched:=false
 var velocity:=Vector3.ZERO
 func _ready() -> void:
+    var software_safe:=OS.get_environment("M3_MOVE_SOFTWARE_SAFE")=="1"
     var world:=WorldEnvironment.new()
     world.environment=Environment.new()
     world.environment.background_mode=Environment.BG_COLOR
@@ -34,7 +35,7 @@ func _ready() -> void:
     for item:Array in [[Vector3(-40,135,0),1.4],[Vector3(-25,-40,0),.7]]:
         var light:=DirectionalLight3D.new()
         light.rotation_degrees=item[0];light.light_energy=item[1]
-        light.shadow_enabled=true;add_child(light)
+        light.shadow_enabled=not software_safe and float(item[1])>1.0;add_child(light)
     var floor_mesh:=MeshInstance3D.new()
     var plane:=PlaneMesh.new();plane.size=Vector2(100,100);floor_mesh.mesh=plane
     var grid:=Shader.new()
@@ -54,6 +55,17 @@ void fragment(){
     floor_mesh.material_override=grid_material;floor_mesh.position.y=-.015;add_child(floor_mesh)
     actor=Actor.new();add_child(actor)
     if not actor.movement_ready:get_tree().quit(2);return
+    if software_safe:
+        # Capture-only fallback for software drivers; do not edit source materials.
+        for mesh:MeshInstance3D in actor.meshes:
+            for surface in mesh.mesh.get_surface_count():
+                var source:=mesh.get_active_material(surface) as StandardMaterial3D
+                if source==null:continue
+                var material:=source.duplicate() as StandardMaterial3D
+                material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+                material.normal_enabled=false
+                mesh.set_surface_override_material(surface,material)
+        print("SOFTWARE_SAFE_CAPTURE normals=off anisotropy=off shadows=off")
     camera=Camera3D.new();camera.current=true;camera.fov=36;add_child(camera)
     var canvas:=CanvasLayer.new();add_child(canvas)
     label=Label.new();label.position=Vector2(20,16)
