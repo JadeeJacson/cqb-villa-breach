@@ -207,5 +207,48 @@
     "source": "Actual Godot4.7.2 frames,60Hz,every fourth step,15fps; no generated/interpolated motion",
     "source_checkpoint": "906db8b8fa00c45e3705cc4752641efe86342ce6",
     "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-arm-before-after-stage11-WIP.gif",
+    "bytes": 682119,
+    "sha256": "3953b84e14d6069eefc2d2d3bf9c917273f1c8973911e44a39065ad78ccee07b",
+    "frames": 68,
+    "duration_ms": 4540,
+    "dimensions": [
+      892,
+      398
+    ],
+    "source_checkpoint": "2a940f7cb8a2f8ccdfc46ac2b2caa4b2b274c240",
+    "source": "Side-by-side crops of actual stage09 versus stage11; source frames64..332,68frames; full stage11 recording also archived",
+    "WIP": true,
+    "before_checkpoint": "906db8b8fa00c45e3705cc4752641efe86342ce6"
+  },
+  {
+    "name": "v2-ragdoll-arm-clearance-right-stage11-WIP.gif",
+    "bytes": 615647,
+    "sha256": "b5ccb7f783948a33138dd47cde42dab9b3f45a247379b3b113782b76e60de4e0",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "2a940f7cb8a2f8ccdfc46ac2b2caa4b2b274c240",
+    "source": "Actual Godot 4.7.2 60Hz frames; sampled every4 steps; 15fps; no synthetic motion",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-arm-clearance-stairs-stage11-WIP.gif",
+    "bytes": 365747,
+    "sha256": "9680dae7b0f3be883769ced6bfd766e242650a908695796995fb13baf7995b23",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "2a940f7cb8a2f8ccdfc46ac2b2caa4b2b274c240",
+    "source": "Actual Godot 4.7.2 60Hz frames; sampled every4 steps; 15fps; no synthetic motion",
+    "WIP": true
   }
 ]
