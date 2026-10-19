@@ -1,0 +1,211 @@
+{
+  "interface_version": "realism-ar-v1",
+  "unit": "metre",
+  "axes": {
+    "source": "+X right, +Y forward, +Z up",
+    "runtime": "+X right, -Z forward, +Y up"
+  },
+  "origin": "new grip-region origin, not carbine-v1.0 interchangeable",
+  "root_transform": "identity / scale 1",
+  "family": "ar",
+  "anchors": {
+    "WPN_Grip_R": {
+      "parent": "WPN_Body",
+      "position": [
+        0.022,
+        -0.005,
+        0.018
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Support_L": {
+      "parent": "WPN_Body",
+      "position": [
+        -0.029,
+        0.027,
+        -0.245
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Magwell": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.02,
+        -0.108
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_MagazineSeated": {
+      "parent": "WPN_Body",
+      "position": [
+        0.0,
+        -0.04,
+        -0.108
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_MagazineOut": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        -0.28,
+        -0.108
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Muzzle": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.064,
+        -0.521
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_StockContact": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.053,
+        0.289
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_SightRear": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.148,
+        0.075
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_SightFront": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.148,
+        -0.1
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_MagazineGrip": {
+      "parent": "WPN_Magazine",
+      "position": [
+        -0.024,
+        -0.04,
+        -0.025
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "magazine_installed": [
+    0.0,
+    -0.04,
+    -0.108
+  ],
+  "display_pull_vector": [
+    0,
+    -1,
+    0
+  ],
+  "display_pull_distance": 0.24,
+  "display_path_scope": "art separation only, not real assembly or character reload approval",
+  "source_bounds": {
+    "body": {
+      "min": [
+        -0.03400000184774399,
+        -0.2879999876022339,
+        -0.0949999988079071
+      ],
+      "max": [
+        0.03700000047683716,
+        0.5210000276565552,
+        0.17949999868869781
+      ],
+      "size": [
+        0.07100000232458115,
+        0.8090000152587891,
+        0.2744999974966049
+      ]
+    },
+    "magazine_seated": {
+      "min": [
+        -0.02019999921321869,
+        0.07900786399841309,
+        -0.15450000762939453
+      ],
+      "max": [
+        0.02019999921321869,
+        0.1665000021457672,
+        0.03700000047683716
+      ],
+      "size": [
+        0.04039999842643738,
+        0.08749213814735413,
+        0.1915000081062317
+      ]
+    }
+  },
+  "mesh_count": 117,
+  "triangles": 33492,
+  "modules": [
+    "core.gltf",
+    "foreend.gltf",
+    "furniture.gltf",
+    "magazine.gltf",
+    "optic.gltf"
+  ],
+  "appearance_notes": "modern flat-top exterior, not exact reference-photo copy"
+}

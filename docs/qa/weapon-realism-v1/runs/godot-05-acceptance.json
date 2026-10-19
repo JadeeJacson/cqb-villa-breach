@@ -1,0 +1,14 @@
+[
+  {
+    "stage": "import",
+    "exit_code": 0,
+    "engine_error": false,
+    "passed": true
+  },
+  {
+    "stage": "native",
+    "exit_code": 1,
+    "engine_error": false,
+    "passed": false
+  }
+]

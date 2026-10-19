@@ -1,0 +1,14 @@
+{
+  "scope": "actual transformed magazine vertices inside closed imported gun submeshes; not full edge-edge/skin contact proof",
+  "poses": 722,
+  "broadphase_candidate_vertices_tested": 32388,
+  "nonclosed_body_submeshes": [],
+  "penetration_candidates": [],
+  "inputs": {
+    "optic.gltf": "e7ae99a41adf0bb4883bd30b5151f24211f6788eb9ec855fa3e65ec3be89a583",
+    "foreend.gltf": "010f6e7056f1cc96b20e1dd97d55583eff860a2f3ea8c9a2cd2ed8fd049acaf4",
+    "core.gltf": "258dd5a4aedcb3f63aad4c57821187d3df494fd71b463d7ac530eabf0cae81f7",
+    "furniture.gltf": "1c6086f1e838eeb7ded569002388d84628c195f3297230d3d9c98e554702c5d2",
+    "magazine.gltf": "75571a2ca18d1b79b9bdf32763297c51eb4dda31de1387aa28bd5e86c95f8590"
+  }
+}

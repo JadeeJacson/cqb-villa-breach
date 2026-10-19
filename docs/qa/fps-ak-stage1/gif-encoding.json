@@ -1,0 +1,46 @@
+{
+  "scope": "palette-only colour preservation sampled from actual reticle pixels; no source frame modification",
+  "size": [
+    1280,
+    720
+  ],
+  "frames": 160,
+  "duration_ms": 8000,
+  "sampled_colours": [
+    [
+      255,
+      32,
+      26
+    ],
+    [
+      238,
+      62,
+      77
+    ],
+    [
+      238,
+      62,
+      77
+    ]
+  ],
+  "spot_checks": [
+    {
+      "gif_frame": 30,
+      "red_pixels": 12
+    },
+    {
+      "gif_frame": 40,
+      "red_pixels": 12
+    },
+    {
+      "gif_frame": 50,
+      "red_pixels": 12
+    },
+    {
+      "gif_frame": 145,
+      "red_pixels": 12
+    }
+  ],
+  "gif_sha256": "5e00c29421358c2c18f399f6c80426e4b78f346e23f12d0db2d48bb54ee714e8",
+  "bytes": 2025890
+}

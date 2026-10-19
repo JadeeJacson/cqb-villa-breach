@@ -1,0 +1,3180 @@
+{
+  "scope": "Audit actual two-variant 360-frame capture; no drawing or source image changes.\nPixel gate covers stable ADS with >=1mm aperture margin, not all boundary transitions.\nThe physical red emitter is excluded by the complete projected lens rectangle.\n",
+  "frames": 360,
+  "pixel_tested_frames": 200,
+  "variant_pixel_frames": {
+    "0": 100,
+    "1": 100
+  },
+  "max_contact_m": 9.77844365479541e-07,
+  "ads_eye_distance_range_m": [
+    0.127000151202083,
+    0.127000151202083
+  ],
+  "issues": [],
+  "records": [
+    {
+      "frame": 33,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 34,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 35,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 36,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 37,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 38,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 39,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 40,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 41,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 42,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 43,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 44,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 45,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 46,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 47,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 48,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 49,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 50,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 51,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 52,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 53,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 54,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 55,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 56,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 57,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 58,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 59,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 60,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 61,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 62,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 63,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 64,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        579,
+        310,
+        693,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 65,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        568,
+        310,
+        682,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 66,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        552,
+        310,
+        666,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 67,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        534,
+        310,
+        648,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 68,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        514,
+        310,
+        628,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 69,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        496,
+        310,
+        609,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 70,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        480,
+        310,
+        594,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 71,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        469,
+        310,
+        583,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 72,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 73,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 74,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 75,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 76,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 77,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 78,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 79,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 80,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 81,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 82,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        469,
+        310,
+        583,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 83,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        480,
+        310,
+        594,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 84,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        496,
+        310,
+        609,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 85,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        514,
+        310,
+        628,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 86,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        534,
+        310,
+        648,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 87,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        552,
+        310,
+        666,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 88,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        568,
+        310,
+        682,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 89,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        579,
+        310,
+        693,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 90,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 91,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 92,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 93,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 94,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 95,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 96,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 132,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 133,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 134,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 135,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 136,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 137,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 138,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 139,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 140,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 141,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 142,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        315,
+        697,
+        414
+      ],
+      "passed": true
+    },
+    {
+      "frame": 143,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        325,
+        697,
+        424
+      ],
+      "passed": true
+    },
+    {
+      "frame": 144,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        341,
+        697,
+        440
+      ],
+      "passed": true
+    },
+    {
+      "frame": 146,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        379,
+        697,
+        478
+      ],
+      "passed": true
+    },
+    {
+      "frame": 147,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        398,
+        697,
+        497
+      ],
+      "passed": true
+    },
+    {
+      "frame": 148,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        414,
+        697,
+        513
+      ],
+      "passed": true
+    },
+    {
+      "frame": 149,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        425,
+        697,
+        524
+      ],
+      "passed": true
+    },
+    {
+      "frame": 150,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 151,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 152,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 153,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 154,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 155,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 156,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 157,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 158,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        428,
+        697,
+        527
+      ],
+      "passed": true
+    },
+    {
+      "frame": 159,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        420,
+        697,
+        519
+      ],
+      "passed": true
+    },
+    {
+      "frame": 160,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        406,
+        697,
+        505
+      ],
+      "passed": true
+    },
+    {
+      "frame": 161,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        389,
+        697,
+        488
+      ],
+      "passed": true
+    },
+    {
+      "frame": 162,
+      "variant": 1,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        370,
+        697,
+        469
+      ],
+      "passed": true
+    },
+    {
+      "frame": 163,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        350,
+        697,
+        449
+      ],
+      "passed": true
+    },
+    {
+      "frame": 164,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        333,
+        697,
+        432
+      ],
+      "passed": true
+    },
+    {
+      "frame": 165,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        319,
+        697,
+        418
+      ],
+      "passed": true
+    },
+    {
+      "frame": 166,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        312,
+        697,
+        411
+      ],
+      "passed": true
+    },
+    {
+      "frame": 167,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 168,
+      "variant": 1,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 213,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 214,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 215,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 216,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 217,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 218,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 219,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 220,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 221,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 222,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 223,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 224,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 225,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 226,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 227,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 228,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 229,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 230,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 231,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 232,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 233,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 234,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 235,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 236,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 237,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 238,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 239,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 240,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 241,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 242,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 243,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 244,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        579,
+        310,
+        693,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 245,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        568,
+        310,
+        682,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 246,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        552,
+        310,
+        666,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 247,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        534,
+        310,
+        648,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 248,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        514,
+        310,
+        628,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 249,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        496,
+        310,
+        609,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 250,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        480,
+        310,
+        594,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 251,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        469,
+        310,
+        583,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 252,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 253,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 254,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 255,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 256,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 257,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 258,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 259,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 260,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 261,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        465,
+        310,
+        579,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 262,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        469,
+        310,
+        583,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 263,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        480,
+        310,
+        594,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 264,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        496,
+        310,
+        609,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 265,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        514,
+        310,
+        628,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 266,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        534,
+        310,
+        648,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 267,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        552,
+        310,
+        666,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 268,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        568,
+        310,
+        682,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 269,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        579,
+        310,
+        693,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 270,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 271,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 272,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 273,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 274,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 275,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 276,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 312,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 313,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 314,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 315,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 316,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 317,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 318,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 319,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 320,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 321,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 322,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        315,
+        697,
+        414
+      ],
+      "passed": true
+    },
+    {
+      "frame": 323,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        325,
+        697,
+        424
+      ],
+      "passed": true
+    },
+    {
+      "frame": 324,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        341,
+        697,
+        440
+      ],
+      "passed": true
+    },
+    {
+      "frame": 326,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        379,
+        697,
+        478
+      ],
+      "passed": true
+    },
+    {
+      "frame": 327,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        398,
+        697,
+        497
+      ],
+      "passed": true
+    },
+    {
+      "frame": 328,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        414,
+        697,
+        513
+      ],
+      "passed": true
+    },
+    {
+      "frame": 329,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        425,
+        697,
+        524
+      ],
+      "passed": true
+    },
+    {
+      "frame": 330,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 331,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 332,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 333,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 334,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 335,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 336,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 337,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        429,
+        697,
+        528
+      ],
+      "passed": true
+    },
+    {
+      "frame": 338,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        428,
+        697,
+        527
+      ],
+      "passed": true
+    },
+    {
+      "frame": 339,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        420,
+        697,
+        519
+      ],
+      "passed": true
+    },
+    {
+      "frame": 340,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        406,
+        697,
+        505
+      ],
+      "passed": true
+    },
+    {
+      "frame": 341,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        389,
+        697,
+        488
+      ],
+      "passed": true
+    },
+    {
+      "frame": 342,
+      "variant": 0,
+      "case": "outside",
+      "red_pixels_in_lens": 0,
+      "centroid_error_px": null,
+      "roi_xyxy": [
+        583,
+        370,
+        697,
+        469
+      ],
+      "passed": true
+    },
+    {
+      "frame": 343,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        350,
+        697,
+        449
+      ],
+      "passed": true
+    },
+    {
+      "frame": 344,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        333,
+        697,
+        432
+      ],
+      "passed": true
+    },
+    {
+      "frame": 345,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        319,
+        697,
+        418
+      ],
+      "passed": true
+    },
+    {
+      "frame": 346,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        312,
+        697,
+        411
+      ],
+      "passed": true
+    },
+    {
+      "frame": 347,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    },
+    {
+      "frame": 348,
+      "variant": 0,
+      "case": "visible",
+      "red_pixels_in_lens": 12,
+      "centroid_error_px": 0.0,
+      "roi_xyxy": [
+        583,
+        310,
+        697,
+        410
+      ],
+      "passed": true
+    }
+  ],
+  "frame_sha256": {
+    "frame-0000.png": "44dd3b7f87bedab4611ad4a6e969b3712b756bfa3482d54d2e266861ad36d7fb",
+    "frame-0001.png": "bad8551e3ef889b69eac8b6d7a188ac8785f62ea19d273e556f76ec3ec16285f",
+    "frame-0002.png": "3201be378b48c93f8d949b1771370575700a082c9dee4b6b96e201e513f6c9e5",
+    "frame-0003.png": "3c73c837a71e902e2949b96906b47ee6223f295f04f8b22d1502e7f23f02624b",
+    "frame-0004.png": "00160b057fd0128baf4503014bbccf92d26f345f258d76e39bd664bac5b6d6da",
+    "frame-0005.png": "8830e9158f307da0703cc536fc8164c10a281c7ab524de1c9137669b84ce282d",
+    "frame-0006.png": "698b076b6c54d65a83c474f1bfe8f195769470d31518bc07e126cbe60fefc3b5",
+    "frame-0007.png": "16c44a1e8ca6bbed747cca841e07e8f2621d12d022ec02479702919ec835bd7c",
+    "frame-0008.png": "87e681dc492914963c8496de35b0a827933a34f595d20629d60d70f9aec9a972",
+    "frame-0009.png": "d38a8a747f60114937a486f19b338b54fc0fdf734c01248b60d43702472f5254",
+    "frame-0010.png": "3d43ce2553e38197b2dbb5fa1823fe04a82f019b8bc97393cd5e599d9b5b377c",
+    "frame-0011.png": "f9cee383edc86f1aee2136a68fecce8c8b33017dfd9b8d63641881a26b5c70a2",
+    "frame-0012.png": "9646cc821f52a7f186f568fc4412eb521c02c17d49801d92ef1a05974d597f90",
+    "frame-0013.png": "b1c20bffe8eea22a4f4a339997708144ea607f13e3277a208d039d115b0f126b",
+    "frame-0014.png": "f6b2c9618550b5fb5dc056eba3eab131b279430e6dba1445418f288701ecb70c",
+    "frame-0015.png": "5704b801ab6c46600cb88bf14acdcded10854b53f8b62f0d6cc0190dc4254058",
+    "frame-0016.png": "1b4f90dcd52b734223d3e411475596a9807074183ecee3bd2ebfb3d68efc13e2",
+    "frame-0017.png": "7d953af5958765f4034b75aebc16e098222ea2e062dbf110d7b2b9b660917847",
+    "frame-0018.png": "9b2369b6c7d2ba3dbf080d43e7f50eb1e88a9f871ecfdeff7fd7a25b6653a8cf",
+    "frame-0019.png": "b4dfdb197a0112d0e6543e3663b23b851221f3f8137327d7af8cf0a9a3c7d93a",
+    "frame-0020.png": "834f4792bf5f6e8c712912570b8e3e51f08183c8a5dae0ce1f8a1206ab5b689f",
+    "frame-0021.png": "676f82134dd8b08048d36a8465dee6a171708013008b739e29e6d932465dc129",
+    "frame-0022.png": "677f489cfc05682a94e854f812c7f4969a26ff1d692789997665439037527a43",
+    "frame-0023.png": "50cdaa4575dea2f48db95465814fb19f2dd0eaf236ff3171e889ef15abfca352",
+    "frame-0024.png": "979ba2f4277fc78288a1355b16a948960107aa8f5db6bfa91a39ae1ce3c7c3ad",
+    "frame-0025.png": "bfc4b580116af56fb105a5c8cc39c49a2f32b44b9ac6763f8d38767b001be91b",
+    "frame-0026.png": "58ee9c779a7c86df998618d28aa84d64d84c268a94855b1504f22ded789aa0ee",
+    "frame-0027.png": "99489ee9066fd42a993b01396e7d7f7e5fe8c59c3257360aefce58a4e88ac2c7",
+    "frame-0028.png": "6cd16f087c1334158966720cea9d42d1ec9cd81095a2fc6b4c0ba93bfa46648a",
+    "frame-0029.png": "59cc56b029229ee126cdcd00355e707951d015a9b9aa1663f6e8832811d68114",
+    "frame-0030.png": "92b215f71da3dc24f8e594ef6781f62265f6743431bb5e999a05831ebaffd7cb",
+    "frame-0031.png": "85add6c8ea1d034fef059077de205be9b5e06b5b91618dfe566d6f16b9d2794f",
+    "frame-0032.png": "7d494704ae57b83b5298951869d4bf9fc7d7b65c323f2b55674897ff15f51063",
+    "frame-0033.png": "3e8c1e6ffc43436e3489e64c811c971cec7bfa6b04374c3bb00d276f0298150a",
+    "frame-0034.png": "0e189d50612e9ebbc20f416a19da20060345c6f2b9035d3a1392123c7a36afa7",
+    "frame-0035.png": "de481b02bd1c96b2fd0af09707092405e80d706540a454faec86cbed77f079aa",
+    "frame-0036.png": "e126e4b82dc8f0e0d33bcc142d68844e0a29b70104527bebca1c1de1fa538d01",
+    "frame-0037.png": "7981c8799b11f3fac8e4a3da7ed067fde285591cfd7d79fd537f9ac27574d8d5",
+    "frame-0038.png": "bc273b565d40a74652c851880a430d48eb8be526151cd1bc56ed09427e19cf49",
+    "frame-0039.png": "31a1ebe84f4f0341a39108447d21de04bf526ba3f87c6041546a4661c49c401c",
+    "frame-0040.png": "56155264f0797b57c2a25bcab9938a4e322ea517e9c6ca0da6dba847df31ba1a",
+    "frame-0041.png": "7bb7eff6d2585dca293aadc3ee034c7c1df012f8559ffd7b67e2b89001dcc549",
+    "frame-0042.png": "d0ae1ba929543c1f357b2772127c6214f8e5f8bee2793cbdafb556d96d53f64c",
+    "frame-0043.png": "a558fef80523538a882548dbd604002e1610e8ba7f7b7702dbecf046c3ff1676",
+    "frame-0044.png": "18715d2702ed6d1c00a1cab5562b67aea8f00582ef545e33df23f00b2c1a71d5",
+    "frame-0045.png": "09e8bccb7798db273c88503732a885205f5114ceffef251d4c0206ad6ee29af8",
+    "frame-0046.png": "69621e24fa5f9ddc25188d51170f24d1b994978943baff5191f69409a689e10d",
+    "frame-0047.png": "ebd70058f2d9f80f4d67e7de0135512147d274f9ac56c8195daea78b83ec5194",
+    "frame-0048.png": "246cdda843ad55960a04a0bd5f4c87d84063ef79e66b24f69a334672dae5e185",
+    "frame-0049.png": "b7f552b92399c0ae8f23f9ba6e39a425ea61938f43945fdf1c822bb3e5b291a7",
+    "frame-0050.png": "d5ed547e0a8fb0db149dc3c525019f14730071de329b03f867ab2ae235a007ee",
+    "frame-0051.png": "c70af9b6a16e2cd07868c91fd63c5ae0db038740f6c05499b1a1fc1f9e2f68e3",
+    "frame-0052.png": "b4f71e98a6f5a01b35e2383d38c874f2b9859d3470038ad4f3ec127b80c85c6b",
+    "frame-0053.png": "4c6b5e0fc5bd0543ed2f8e8e4b611030059cb9497b62b24103c27af2f9873bf1",
+    "frame-0054.png": "8908e68d65c2fa1a8f8061d72e287fa199ce0e05fb77dc14076f7ace6eb35af5",
+    "frame-0055.png": "d9f111c604c1f47a12fad49fe718bdd4ff7ffe0b5e0f4c0030973f88e9fa59d3",
+    "frame-0056.png": "f5a35f5e861773b24d9699446f38cf25f5d149102ead3e8c6e74cbfd06e6cb9e",
+    "frame-0057.png": "2965157559729f6eae642199e05f072e4260744b15a494d1321c1c19fa19d570",
+    "frame-0058.png": "d2b9b2f61c6d302057f5e87e55eb571565dd435779a5fbc43452c1011012c60a",
+    "frame-0059.png": "e8eb85bcc1a03adcd5e0ba377704ddf480cd4bb95f6b80a64eac76760253a598",
+    "frame-0060.png": "d16527d21c0be77a5d696457c2b588ca3355508c26036d4dadb3a44c4cb7dbc8",
+    "frame-0061.png": "d15e89be42dc14598bfa66fa5f0de11eb24ea9001dbfbdc5a6e57e1367f72216",
+    "frame-0062.png": "b4e82d217c218b6221ef6b0dcc33cda47d561dc837e1e478bdae9fe82541ce9d",
+    "frame-0063.png": "bf317d0f85cca9cab3cc759263525904e1ce15277b2b62b581a090e4e5cf3527",
+    "frame-0064.png": "a44f86d15daf96aee54833944a78021d7a78a52a687f00614b7bf4decacf6ceb",
+    "frame-0065.png": "ca200fb1710c819e2272af73beb264356db9606e20da83e7f6aeee6fa20e4b31",
+    "frame-0066.png": "8d304964cb61f19c6089a546679f0651c9a8b5b6c45d9a11def8781651c4bb83",
+    "frame-0067.png": "3b6aeeec6982d6c8dd6d2d5109616a18a2776131ea4efb2c99f0dba048d28f7a",
+    "frame-0068.png": "5688fa64b80e0d6ccec60401763e701db4e478aa8e49497dfcf4e8084d95c138",
+    "frame-0069.png": "adf695040e62960c01d011d65c9d03edadfff447131662e838b62ba29ac4a105",
+    "frame-0070.png": "115ef3d1d0a30cd5b9464bb778a1127d306e604da166d0bd52451d4bbc909c50",
+    "frame-0071.png": "e11cd435e52948cd30b789dfb8865577faa94e3e900a768c9c070eb86ef9cece",
+    "frame-0072.png": "a2c656be9c97cc9794d1387aafaa1d17e4deec17d55f6712e53f92a707e4f6c8",
+    "frame-0073.png": "d5309a7aeb3f1ea291b71248d5b91cf76b66c2464ed28e7b738e32146b51c378",
+    "frame-0074.png": "98cfcca49b00dc95afadaa7bd2d42007274bf38ac7f3337a3786f2c83f8d20f9",
+    "frame-0075.png": "17c00cd2c6f625af62a99125e3ff1f6b561e32c02acba759dadd05474ead39b8",
+    "frame-0076.png": "f17adfe8a725681e7fde9fc768734b06fdc0f71f16a10ff96a39a85517689214",
+    "frame-0077.png": "fe03ad5941fc92f11e56708b1ddb355a79cf524fb5944c4c633c8040427d023f",
+    "frame-0078.png": "5adbc14cf3cefa82d456edb02881836c66cd32d48f23fc1f3667e0d85c8421c8",
+    "frame-0079.png": "a196b0d982f1536a963ae9295415c374f4fee8c4d7b8d23437b21cb2d84a6564",
+    "frame-0080.png": "6d55c332b4adba2ba6cb7a07c6957e8ee80616af6a188212d278bce4dd476f4a",
+    "frame-0081.png": "ceaa9ceee60e97b3f01a8703fb076cab3226ac3eeea2078d1c0555b6a76338c3",
+    "frame-0082.png": "8a9f1c7d72ffc6d87e811c10fc8812b8c1133ab5163263a48d9af95274f3d2fa",
+    "frame-0083.png": "90bc70bc188b4fbe8b3ab6ee0eb4d8eafb45e5bf70a07a82289783c6ae761d64",
+    "frame-0084.png": "efd1395908ca925ae367ebf69947290bacb42b00b5914ef41c14c1357f8b0591",
+    "frame-0085.png": "5f1f79e6054b51a0c2f3c52b53168969b179c5749eb16261115511f9413dbffd",
+    "frame-0086.png": "5f1d5623f0439828f6c12bbdcd176ce71a149123080ad76897f0b7aca819274f",
+    "frame-0087.png": "ebb5dd828dde54afc7ec816931906f69ed0da7eb8b6d97e8bcb437a5035f79bc",
+    "frame-0088.png": "0e99add29c085f72aeb846ad10f93756f6fedc9a519e75596281e3a93121776f",
+    "frame-0089.png": "f55e245dc97c2f5c621838585815daf211c51cef9d6fcd184abbf909f90e7c02",
+    "frame-0090.png": "5c80ec610efbbdcce1a2ef509b080a163f0b0c56382472afc909c59da89f5f59",
+    "frame-0091.png": "c3e1304d65a4e3e5c616246306acf009622cb7e78f53d178457adb4dbec3dcd9",
+    "frame-0092.png": "3d7c182212d89e2a32fbf15894af3c7b30d1321c7694ff8e786677cf86b38c12",
+    "frame-0093.png": "5e9fdbbc63f5d7172cac1b113b57526a268891d141091d5c4aece640357e1dfc",
+    "frame-0094.png": "2e57f6b8e632bd1a024148b3bd5e86859dfc5f2848be4865f2246de3798889b6",
+    "frame-0095.png": "8455bb594c16f8e6fade284e0d60cfffa96a67c21db9535b32dd39bf1ed08f63",
+    "frame-0096.png": "e9e6a0f0d263caf1af704305794191ffdadb67dc314e66bd6a141ec6e5d96261",
+    "frame-0097.png": "f3df157d99b3a4b85835c84d789eca1431c6e4b085d20a57f15f53ea354cef01",
+    "frame-0098.png": "898b875383dca603eca3d5bb78907eb3d6fcba96ee099ef9cf92002e08bdd923",
+    "frame-0099.png": "9573d5a2ada7358b7f136d13d25ddc0ebd5b49770050bc60170312115247d963",
+    "frame-0100.png": "418613f1bdf15c20606079feb52503feca711648e658fa9a1d530cddf228e7dd",
+    "frame-0101.png": "a37f41dec9c5d8b3bc044e9f8bcd61bd18d984bc4a63ba83df54fd6a55e174f6",
+    "frame-0102.png": "1f3607eec9cb68a349dc38e1452b88bdabf5aa6526b6103ad658cd2d28a5de11",
+    "frame-0103.png": "cb2e0d9240dcfbd6681ba9569239c9e588f47dea0387dbacfd8c77fa9da0acac",
+    "frame-0104.png": "b4410c68204184ec85c713f4e0e2359c15efa8257ea0da3e1a640f5452e707ca",
+    "frame-0105.png": "6f8be72d34386f53e071a84161d1a2dc9f682ee22efb2f3fae5c7bd83c8486c3",
+    "frame-0106.png": "dfa5d7f8b08a324e0bc41280e678a44b20f327d0a827b96609e4ed1bbd88793f",
+    "frame-0107.png": "f185ae404ba097f8f536a6162599a8da9eda5bf65a0b70b0cbe83f8a3d92ae54",
+    "frame-0108.png": "9f7af0cae7d092cae350cf209cf1e6f10118dbf9815221f68e068063b21d2a53",
+    "frame-0109.png": "1d7065cab230559ebbac0dfd47aefc353f36880a79c847eb15cf1add77529c23",
+    "frame-0110.png": "4fff1197219ee49d02681b67cfb7b209f8e254af890e28437d10d635b114dd3a",
+    "frame-0111.png": "461008e5e8b75f3c1b2e65f81de213c57ce4702541dbb50f56e4a0948454f211",
+    "frame-0112.png": "9565fc66745aacd0147739a8df240c6063db69742f624e72223b0c9677d6d438",
+    "frame-0113.png": "a68039b45964afda20d946c29f34cfe80737ccf28ad3a5e56d33f105b00007ef",
+    "frame-0114.png": "85e607a152ef69dc4734c38939cc3f29e8057c740557d4a3e41bb34f1e8caf6a",
+    "frame-0115.png": "b290cea83b0148ec9fad14e4d4d963a708cb40091a68fc145024ea8f0e4cee53",
+    "frame-0116.png": "22648da02d8e5c8ebdc10aaa91c490e5d08939f2b2c179150f2e6f834def10d0",
+    "frame-0117.png": "4fb60d2185c07f3915a829dfe0e1bf18b115534dfaaf82286c64f03f636c513c",
+    "frame-0118.png": "91781abdfcc7ebf359cffb986718dbda27da5033da69f8f7d069645ed1a2f326",
+    "frame-0119.png": "afaa2eb76f268b70747d304a455f91a4e263a2710d140a1895134e4667a8cabd",
+    "frame-0120.png": "8b1e239948507906910b34b189555b1d8bd80dd4e8f5d06cefafe79893ce2ed6",
+    "frame-0121.png": "58d8555acb8a7fe4ddae9855c8b522977e204cf0e7d7bd6b4be7ebc6c9cb6066",
+    "frame-0122.png": "1b4493e2b9f8f34ebef2059b085199db3963e7af625fb738dbb9eb5bfa5cca5a",
+    "frame-0123.png": "f8348bebf9fa5775d5a6f43d64c583dffe2a06c6eb4fc8d4db21e4110c0de9ca",
+    "frame-0124.png": "e5bf9cd6a4cb9e84e022562596aa90082fef82502b9243b24a72519769474713",
+    "frame-0125.png": "1483df5a5c79aaccb3983f05973dbe186df9d7f19e46c614df1453e6859266a4",
+    "frame-0126.png": "6d157432192132e76486c2e094f54e0e5a10e4589d8eaa614ed7480fe0030267",
+    "frame-0127.png": "09b34278304d0a9eda29132d32f2ee8cfe9ec3287aefe39541db4b178d25ad3a",
+    "frame-0128.png": "e5bda649ee483370411bf2c66271054cba56523ab34446e60a36ea33d64cbaf5",
+    "frame-0129.png": "ded1411db82c6d2e654dafb1fedaba59a181f3728566aa631caad42f258b7c2e",
+    "frame-0130.png": "488d8c36db53a41c1ccdf5c2b53fcf67461993c1e55f397e86374721d541555b",
+    "frame-0131.png": "afa95ef422e1154390b465ef9a6dbffdc7e1a8385378084aa81ebcd9487ac5fe",
+    "frame-0132.png": "c3bfbf04da903d4799caa8810b29119c5477c22a0153a9fd28f18f4dbe12015d",
+    "frame-0133.png": "ce3fa9addf185e9e6fe4ab19b4f1695f1a6b6f93b34deb467fedcc440a617546",
+    "frame-0134.png": "10253910e23c38891934a1ce5af3c0995277461930944f3f58c846b5c5fa757d",
+    "frame-0135.png": "8d9e75ec4143b714dbe99885d7acdb94c5995dc94740b6f03cb0e408b531e2f8",
+    "frame-0136.png": "6dc750e0dfd55159edd9d8cb744051caf8903336ed756dc137ff0ec8b62ba229",
+    "frame-0137.png": "80ab935c64b7c6fa81d416e201f22c26bea9be5970dc4b1d5fbb9eab0c9c751e",
+    "frame-0138.png": "d0589be43b5f99cf184733273961a1f3774ec06ba95ba2c9f0bd26687ec411ef",
+    "frame-0139.png": "9b991f15453fa13c1816be9718285b7236af45e1d44bef3c56714b70ed943a43",
+    "frame-0140.png": "12c7aefecb12d159100492e9b42dc0e993f7ca5e6ca3420f016d764e3825cc33",
+    "frame-0141.png": "bca0497f00e89c6f07660b8a499e5707e4aead14789da9ed459517e14acd598d",
+    "frame-0142.png": "84745f4e274a0a8f66cbb48b808d890988d91e0edce381d6394a919f1dd62c37",
+    "frame-0143.png": "ab30d28780d6b0a7f1724b92a7571d02465783540d98e189c9aefc47fb41f6e6",
+    "frame-0144.png": "c48756238dae1fd5b203ba2f44c3b327ce20a34a5586af8d3e730c7dacf8b076",
+    "frame-0145.png": "7e0a95418246445ade4cca603453af18fb2f3041128f2d2474c37cd834d5cc67",
+    "frame-0146.png": "57e4f2ba41d860b0ce0057d7ce8c9bf8d3e06873fae86f7ab5bfc8d68cc10c1c",
+    "frame-0147.png": "10f8d3fd3f8f48e4d074abed09c170b2da5f4102ecb803ff2832fd21a1c17f19",
+    "frame-0148.png": "0cb1270c882a05da7beedf5ba7f5e7683672abe6baa25047724eae4460f3b51c",
+    "frame-0149.png": "616164f28f976bdaea519ae88e2ae94b583e3510153eb2e3f48e38dc1ef74fc8",
+    "frame-0150.png": "175c29ff2dd948513e34b6a61092c2295ba29b34871d10c9eefaa14615371bd8",
+    "frame-0151.png": "d9c564996ea42f93b62babb8238beac32f675d8f00b561a9393420651db8bd28",
+    "frame-0152.png": "c0c58aaa6a93b0988900b374be2de825f09a0162de9a4dec76f293afe32832e8",
+    "frame-0153.png": "cb8c630b50783547147130033b0e0568b8feaa01944b7a1cab325f6c7655c8d3",
+    "frame-0154.png": "f21cf9a268fd2f0086cc9afa308792885b31a12e058bb1ffa40324c851858a81",
+    "frame-0155.png": "c6496e0ac9158856c692d3aa40eeb8bd0edbbfc124c9dd4f695ad25f7dcf500f",
+    "frame-0156.png": "ea9e469dc0d14e6ae904c1684b557ff353ed96d98e262c067d7bc875a05cdba0",
+    "frame-0157.png": "e0c7581b68eb91a010e7f450222529a38634aaa977f2ba352b888f9ed7698729",
+    "frame-0158.png": "903be552e220d989630b603c48420ad17d93146e26debf34634219d4a7099623",
+    "frame-0159.png": "7e89233f6db7e8945de4fccd5bf31c53250a94cf6ea8e7c9ff6698fab19a8bd0",
+    "frame-0160.png": "3a049f587c35003deeb43468951fff8a8489c80209560450abeb06b526eb7afd",
+    "frame-0161.png": "58d8911470c04be512be5d0738970accd7a83638060bf1126c2577cee4c3651e",
+    "frame-0162.png": "c12514279b888fbb40f2064d7d729e59c7eae54b4b7d60ac108f383125374c42",
+    "frame-0163.png": "c49462c5ed34de658d363aea324ee046d85149c4bd032685cf43114a4b01a964",
+    "frame-0164.png": "4b7827684455376ac5a75072253f1c56bc9c1493673b3f6d481a084ccf94a05a",
+    "frame-0165.png": "9781b334f88d1391cf66198c9f212ad75e656e12dbea49eee3a563fb1d18ade8",
+    "frame-0166.png": "ba03988224ffcc91ee558108b718b1a4d5abd48b0b4823da9e38172e6e6150af",
+    "frame-0167.png": "347ff600829d68a49b679027da8518387339f571c56e3a663d558ec5cb560222",
+    "frame-0168.png": "7ae69932c65e35b8fdf4c18a410e0c13db10f04f5460b077ccccffc60d948640",
+    "frame-0169.png": "a24dcde62a3f44b10f60180458a1ffb69d887993a1ca42e1b69f481a9d917a57",
+    "frame-0170.png": "5e6a239b32332b22dbb599b9f70aa48da2ca93d3f0e9a9c11120422339452e55",
+    "frame-0171.png": "f5a90e85e3e6a4ac2d00bfa185078a90d7d529c68440da94cabc176691c770e8",
+    "frame-0172.png": "3bccf96ca6eb058c4e75bc6f0b5b39c37ea62f1990b05fd9eadbff11d5114116",
+    "frame-0173.png": "a89065de1b94be4dc0b80fe587149d088718e72a006c91d05f78e93a18a78385",
+    "frame-0174.png": "945e18a7a1ec7366b3a488fe6c7b337631654de67e347b40c67d948fb34ab005",
+    "frame-0175.png": "24241382c37830b8013f78beccadce284fcc10245edc68508ee6a9ee71c391eb",
+    "frame-0176.png": "572bc51eafcc74c442a63c53cc627d4af2c9c2fa093f30d44e7bedaebc0e44d8",
+    "frame-0177.png": "37a9449021e431c0b7e8b8af7cf07ccd90c9c83d8a6857f01e34e0deb5449ed3",
+    "frame-0178.png": "7a10ac0b1d2fbeac355dcebed4115abee59ecebeeb950da6a28ba6efeb397f46",
+    "frame-0179.png": "3390cffdf218c35ee1f71f30ead32def3abd83a5afced71039ffab6ab0128be8",
+    "frame-0180.png": "b2371fc5db57d5941d1426ec355093a90911d7cb1f4fdcb4495da363077babb8",
+    "frame-0181.png": "74f4894963746b6db8386958cbb0e40cb3957486beeae43e2099cf017a212977",
+    "frame-0182.png": "b0d0b50f6f9d44869f167107a4079b606b8116b8db6f28af9bf13c140404e210",
+    "frame-0183.png": "6d34e1e84819785dfdbc2cd6ab1594bfd2e8fb32551b2e455012159de7dbe214",
+    "frame-0184.png": "82bdaeaeeee134ef51cbe0c009955fc190d6643859a2ec5712d8c7ad087178d9",
+    "frame-0185.png": "fbcd626872ff5ffca6ac391887dbad71b9a9c03a099279ed7935bda33beb8023",
+    "frame-0186.png": "de62cc361fef897b8a42e3041c78962f9e1a45ca3d93c24a1b9d54e03aefe02b",
+    "frame-0187.png": "43fa556852aa7b3735999a575ba1714bf8b5b143377761df5be4ff739d2076b4",
+    "frame-0188.png": "7c98c35473604d1914f49844a804b4c4f888b576a502374d54cf5063b1d8ce38",
+    "frame-0189.png": "49dca82b9e5372a3ef2f6ce7ccd897dbe9c26a0f7ecd15461f1bbe1b8d568304",
+    "frame-0190.png": "8c0fbe09a22a649603f255b97890c2a2bc668562267df59d03f6bb315aef768b",
+    "frame-0191.png": "776d411f63f4413e44350f456c7da88067e7b96d5c8285ea08ab88ce0399ecda",
+    "frame-0192.png": "7347816c68d687a1c8224121cc272798be79d92c9017d65dee0595f8150497ea",
+    "frame-0193.png": "2f7092e48da62bcaab165d4efe16fabb0a0afe1466700f66d391abbf508ac3af",
+    "frame-0194.png": "1b6dfc00b7e9952f8534aa6ab826b47fda544b28a8c36af8a161b25ad1b8d95f",
+    "frame-0195.png": "d23e85c24351009995835670284befd1e72e3b137f01a548a58f88689497b18e",
+    "frame-0196.png": "5ba31e77a2acc27f5a995b8c1d744be946fbb4d856a654e737fac7ca4b49ff3b",
+    "frame-0197.png": "1b87e87431acb24c381fbfb84968138601766b6f3f824ef67d2e9556d288bb21",
+    "frame-0198.png": "c04aa6a232e4550d0401f6d229c096968bc0c6adac739dc555aa4a6c5e6b9adb",
+    "frame-0199.png": "43fc68a4597fdacc88b97e980a7df7fcb3cfdc9e98a58c715e9c144bf973d781",
+    "frame-0200.png": "7cf595b9aa141569c18c6eef3a8ce8fcc357f6d697a1e732285be2dfbfbfd9ac",
+    "frame-0201.png": "1c76f68709e08ab95a9a9a8c36f3b963b917b945b6fd9ba61100dd0555f7fb27",
+    "frame-0202.png": "0b838337b1d165c89ba91cdb2330f81d45a8e9ddbec1f3af30c28f317e853183",
+    "frame-0203.png": "b3d45e921c3dcb0b7afdb354e623b277dee6099f7104df95ce944cb6db42adfb",
+    "frame-0204.png": "083f9cb0021f5ab7a47704a32310208ec72e47f545fcabd31ad2d243cfb3fe21",
+    "frame-0205.png": "2c633cccf667fdbf957460c50ec8936a6a64471effd68ce9e7a2cd60408ec573",
+    "frame-0206.png": "76a554ab90e4654de6ac6d0792a7624a373d9c11a04848146c96246e902268a4",
+    "frame-0207.png": "365b7c02917a3477399ea3f362d78b4821a686276fbe4865f0394ccf99827716",
+    "frame-0208.png": "df2db932c5b90dc24ed9d4029bb0b015ea621f79932c9b1e3a2831599dcd5c92",
+    "frame-0209.png": "406da4e6c8377408a137934441687cbf293553179978249cb594396a9eb1c87f",
+    "frame-0210.png": "9d4e18375d987c830d1141e7fee994df2c9551d314320ceffd03facd76bde8cf",
+    "frame-0211.png": "a57b9fdd462678b24243f131f25f2d886b42d43309f9194ea98b390554ae5c73",
+    "frame-0212.png": "07372f7b6273cff9767e112a701513be53708bb2f4ca4601802d0631ea2d969f",
+    "frame-0213.png": "0bb8cea32d54168d809826011ba35bee1dab23e88e87641fb8a14de0700e992d",
+    "frame-0214.png": "0c09e6270f76b6effd29ae931244a54e9d6919b549bf0a8e2e8be8f59928b828",
+    "frame-0215.png": "2e27d7154e713cbb64f9a6bee899c5239c41e1427a72a3432d755a20d9932e4f",
+    "frame-0216.png": "d9967ffa33435a34efa7b71319e519075f442c3609c6cad6c0947942affed2bc",
+    "frame-0217.png": "e39300f4b8a51c6dc22803ac160b670371df851886e79b4e4ce71d5133bd841d",
+    "frame-0218.png": "4830ef3be9a37a55e0fc44dbab4f254dad98ca7f30252c6d3f8979280074899e",
+    "frame-0219.png": "776c7a6efdaec44cc52a71a820d277b1d57af13dc4ceb22c5e9502eec57ec9ac",
+    "frame-0220.png": "b5f5c185694cc8861cada892a17ebebbd2fb884d2f5405d6d0be3c084e35a545",
+    "frame-0221.png": "a615c53a19ca2c16ac87bf0bf89699050994fbfeccdae5fa6418eb391a727980",
+    "frame-0222.png": "12222aa11a4a1406766c5d70ee8243535e859d0a0c272aa3f197d53bd8f0c401",
+    "frame-0223.png": "c4995b379a31f1bb0334729169a047ee2edb4d7a8b4888670f10db625ae2d0da",
+    "frame-0224.png": "c559dd14f9f128f24d5b65836fa09726e111703818cdf66a5022ef02311d663e",
+    "frame-0225.png": "2cb852bf0f9bcfb61bb583f58b8e502f154ae73a9b83b8ffcbe8ae5073d93689",
+    "frame-0226.png": "8887a482101e98d7bf6d91bc04f52467b2c9d415eeb28384557786821f4f3f5d",
+    "frame-0227.png": "024d510546fffff4a3445475f6673644b266b76aacc3d7fb7b553ae4b45c526b",
+    "frame-0228.png": "ed7ef1bc7012baa76529aa41e76e47af2ca3dceed108690619e888656dc85aa6",
+    "frame-0229.png": "f8caa6b9f05572575822a3f6377b7c8c71badf12713252e427f115d94da6b7a3",
+    "frame-0230.png": "28862e91c3b814cda00c2eecc259667f0ac34896ffc8c74a7849b10c340ce02c",
+    "frame-0231.png": "5d50014b35b20605ce7e1e6a219b217aee7e8eb8d2f46821cfda5306e859c69a",
+    "frame-0232.png": "919da55d188bd23be9463f978a8e73a120f24d5a86ca88a249855d5caf05eaa1",
+    "frame-0233.png": "37ea53c3111a2a0cf22619fb0f555212bb3afb77f2e67fe900b7202b40e07f19",
+    "frame-0234.png": "bb99ba26b2f116e7d15a8ca9aa1e42f8c4a17f1cd16278e5451f13212ae23bbf",
+    "frame-0235.png": "7c9efff6d12911ff78b1e0ec3c0463d48693e5df104fafc63aeddb378f8a616b",
+    "frame-0236.png": "d2b5939228eddbb93766d21558cb554112d460e186089e2dc076190e6738bb6d",
+    "frame-0237.png": "dacd08e0d793a3103ce6af90ec1c9477bd2b3c7153fad5e9299269531b0293fa",
+    "frame-0238.png": "4792eef88a507ed00ec8a0abd96bf6f2805e3dea4da0e30eb03ef52203e600b3",
+    "frame-0239.png": "3c9a7ff2d863d88924321459f478ce46879fde6278a5d5dddebf3e75869227fc",
+    "frame-0240.png": "264f9f0c16058d5cb555fc05db80df9b860a8739caf651dfa12bf311a34444dc",
+    "frame-0241.png": "66844459d2c4a1c5eb48a550d73aa159d21abf2311183648174ea0ecd795f3b9",
+    "frame-0242.png": "2162edb3610ca632b28234a0b82df9a9b628158fd9fdaafb5391b246a72d2ffc",
+    "frame-0243.png": "a72c44e38274768e90196a58aae1e9b63bbf13db018e214752f08d72a9527498",
+    "frame-0244.png": "8126142a0bc9f7f5d518de419bcb2d1f2dbd2d39bb37e9c75836b9412427aa9a",
+    "frame-0245.png": "392c2fbb8eaae84e02cabe2060173a65c5ae7ae47a4f91e842993d227fc73cca",
+    "frame-0246.png": "c7cce037a422af1219e295185046586ba59c5904864596c46a20a2b6a54ed043",
+    "frame-0247.png": "58b432c967a43213bcf7d6ed973fd80f3be9e705551d21689904264cece7fa13",
+    "frame-0248.png": "e8884f7fd7d65b78ae3a3f4fa647aebb16cf025657d4d177441348c6cd7881ca",
+    "frame-0249.png": "3712b0e07382a28a8f412b2b83a88ff4e16722682faac484b38b4469dc1d3b5f",
+    "frame-0250.png": "0393cb7cda1e5f93dc485cb76eab3a7bb026e3351f1d1e9f4061cbe5cbb3b79c",
+    "frame-0251.png": "b380fa526bf2070c2b3ed2f63b5bf0332c954ba80cc9a7ee9f065ebf4acf16af",
+    "frame-0252.png": "741489f78ce20c0fceac6786618ff9bc3fbb2174aa5e835c9044138807cf28f3",
+    "frame-0253.png": "3dc3b8393a732ac43328dfbd6da627d875936498fa67de3baec2400e15cd447f",
+    "frame-0254.png": "965b416fd428f68eb1feb5ecc7113ea773a5af2f25d58f8b2f8fd2a34f4313fa",
+    "frame-0255.png": "0a890464a43aabe52beaa23f62a931208cdee346127579b7d60c5c09623a0a8e",
+    "frame-0256.png": "7b65d8a520195876a6e1c3091239d1d9bd31be3f650cecc278db02b677e35c0f",
+    "frame-0257.png": "fc080e7b2be868118958a43755c944d6e44b5b93f2bc437f49aa0cbf07284001",
+    "frame-0258.png": "7e72979553b8eb76c715325c8559b97e2148d76ba26614971abe3f471dead7cf",
+    "frame-0259.png": "fe7cc532e76fb4e7b57b3a83c6968baf5354fe397130e42e54797cca57dfb255",
+    "frame-0260.png": "1e4cabe629d5c5a2a9734f02cd52ae66478098735f802f365e2a5f729a7557f6",
+    "frame-0261.png": "103fb2e21d21a87d2e1ed9340abfc688c9c4d81fb0b82bef36af57513657b532",
+    "frame-0262.png": "dd50211f8e321c16da55715bc0d60ce8a26c62c6962fd84daaa0ac470018db19",
+    "frame-0263.png": "9807e56630a1469bc3df6c82e47c4473674e6bec196b7c7ca784f85bfc7e668b",
+    "frame-0264.png": "548fe2d47854c2a4fd8a58ff9e9e5be7ad89d7db43804411970968cb41b72f43",
+    "frame-0265.png": "6521ae2aa842da66605980d5ce024c7306e4bd3b07f8cb8e40bbd42f0e593640",
+    "frame-0266.png": "ae51dc83781c7f55a84e988f695c0824fc2798bc0cbea67310f55171afacbc33",
+    "frame-0267.png": "8522ef9f4304b10baa8f45f22377528570d0583486af9eacb745fa0fba91776f",
+    "frame-0268.png": "58fd45235c52d7b7bcaf9e3dcb4a62be3f5f51ac2c87eae9164181ba65877938",
+    "frame-0269.png": "aa3a9d57af35fbc3ebe188dc9e5c79618b9ad528b3386e0c210b778202b8e557",
+    "frame-0270.png": "bbca4e610dc686b33f22580569afe8d44750901da2d1c95536f392841eb83296",
+    "frame-0271.png": "621735addc61c18ce0a91d6e3a8a38a80f7133dd558c0486acd6da448f0708a4",
+    "frame-0272.png": "8612fb1aac5ecb65575c7a93a446b1c9740b803369851d7a3070d8373d526caa",
+    "frame-0273.png": "f067725e410e7c620ac9de3af65982edfca8f2faf73524d0c9d2dcdc4e33dbed",
+    "frame-0274.png": "e12ffb7154d4ccf01740d600edb96f72f5291438c6c112e7bb4f97e9c8225804",
+    "frame-0275.png": "78efad95f6d711b09e6ff911d9b2a62eaf714ae8075eddc5aa839fac6825c10b",
+    "frame-0276.png": "4efa837f2bb63ef81f2927890d7278f4e23939b88678509411a951232007d12e",
+    "frame-0277.png": "60d97733c5284b16b8fcfa32db9ab134b2d5e09a4de7f503bcad79e5e44ec7b7",
+    "frame-0278.png": "705cf4ce5433e3e64ed3f8cd4b6f6755b671f639f89a0bd5399ab40e79d47ca8",
+    "frame-0279.png": "a2008211958058a7c5f51d03baccb699ca65f129936032d0f67a596505277fee",
+    "frame-0280.png": "c7fcce139c33f2e9164cbeb0c425fb410977e06367bdb3e7b236cc403f8b4e92",
+    "frame-0281.png": "2f01508cb0ff69be2d13439e421527ac372034b00d87602481e539e0bfa199ac",
+    "frame-0282.png": "bb2d881f8fc2e479fffe52a15f94bcf4651276aa3e11264f7494450a39ecba32",
+    "frame-0283.png": "a582bbaa1e2789cdeb8ee95a9addb809e8271781f8ea29120cbfd268251770ad",
+    "frame-0284.png": "984976309a11d9e1e54b303608176edf38988e2301bfc4b3f8f4c96bbc0deb07",
+    "frame-0285.png": "b8f2ea5ff72e03592d9c0b72d0400cd50f8ce50fd6e3ba7b9f8d2268a7693111",
+    "frame-0286.png": "f9a82baf73a89ba9ac976d74b2f007e19a2a3ce0fa47f55fbad411582cd82bf8",
+    "frame-0287.png": "b9d57fc441660d84b09506de837cf2cd1f3a91e96fbc69b40fe7f21c51c6a4a7",
+    "frame-0288.png": "da6a9bfb3cccdeec831a92e1e224486c9f9ffd472203477c8b40a667772e10a7",
+    "frame-0289.png": "d6b9d6b25f7496121379296ac5b73afdd1877b00634fb5efe5079a17f87447e5",
+    "frame-0290.png": "be0057f51f79b4257264766b2d0d99e85acb60e7b59c1b863b362f631b70acef",
+    "frame-0291.png": "9a31c9c5401b5e627539e3579b9207c8a89222ae10215dafea925a8f7dc77b27",
+    "frame-0292.png": "94bc69b678c345c9145f0495508c72d2fdfd1fe887aae2d5814b49a11a018437",
+    "frame-0293.png": "7f7e3566f3a42e5eacc3e41f198559709a034202988413f7735a34669a9c71d9",
+    "frame-0294.png": "9a2aaa667ae860d62d0e1bbe5a0adc3a6b0bbadae52d871ad0d0e50c2902bd7d",
+    "frame-0295.png": "6038db3d9b8ff3a48ae34a77c23bc98792adf56c0b84601367ee6d1a76452344",
+    "frame-0296.png": "79f6e1195833eff3241ab29bb20d8244887b07720e62b292fad34066ff5895e1",
+    "frame-0297.png": "44f4cfbbf8c9994e7a31f09c9ae644265249e4d8d7e6da527d12659bb2700dc6",
+    "frame-0298.png": "36ce145ab6942a8f2c6638082e5c6fa45512ffb9465238b5908499ac64863b8f",
+    "frame-0299.png": "37aee1364b40d4e5ae338f53942b54e65672a3c02c4c6ac0d4c0862fb02b3493",
+    "frame-0300.png": "02d2670cfc612fe1302de9c487b59cb6c12f9427954751a4d27702b68b03dc0c",
+    "frame-0301.png": "a35d5c4aea403ee9322a516deace04e779275e2079bccc6f99c48d9b743afb35",
+    "frame-0302.png": "9b80f39b6c7c6e32ad402fa1ca504b8d4f9aecfdbcfc2db53a631452fe59dcfd",
+    "frame-0303.png": "825f69f8f15844d51d8adaefd9764bef3742aac878fc67cb024e89fd14681d54",
+    "frame-0304.png": "32386165b23bcaada9d418051806101c8cc6451f1189a4c3eec6c5533fbca091",
+    "frame-0305.png": "5e8cb143deff408fa9228b84fc8f1f7645f02fbbef26a14d9443335f26b35aa8",
+    "frame-0306.png": "295c6fd3922405bbc01e1d5339b65a5ca76073bb531f75834ba890805a289377",
+    "frame-0307.png": "5819af57d660f258bf3ca5b4447a0c15e1c2c8553da09a38b03cc4c5da214b90",
+    "frame-0308.png": "d051d0a697c68114c8c874c25eb2098f2ca67d77848fd1543f1272611672d0d5",
+    "frame-0309.png": "d2e6ad53934b5c961bdcfa6e31be6ffa5025a71f766710481fd483854edb939d",
+    "frame-0310.png": "efe96b2a7271165efef34f2018a8e3327bd672d9f73cbf47827163e92938856b",
+    "frame-0311.png": "3d9b700e28898a034c32dc0efb552e5456979362d7b347bd936f9812badad80f",
+    "frame-0312.png": "12bc524fc6c99732fb6ca679dec1663e6a7f631bce9cce458fc65f26873b1775",
+    "frame-0313.png": "9313224cf6c4b8854bc3705c37804a8f6e0c71733b0edb0a26ce492d0a87f291",
+    "frame-0314.png": "9c5adc8edf83d2180a7420f6583ae31a7e519dc875ffe088a9e5f472b9ecd88f",
+    "frame-0315.png": "37cdd95146001851edba762e2e6ad2a83d2099866a8af37456cf456f2b9ce45a",
+    "frame-0316.png": "45e94f1c3a5ae19593002e7dd62d5fe0ad3953407c2b7b5b5c36954382ef781f",
+    "frame-0317.png": "b09a585a8e8d4423234bca030151b227dad9becec8237501005d431a008b7d61",
+    "frame-0318.png": "7fb88d3dc17df0b675db8f2cf2f188250da846a1c4b2f70a727d4ecc4d158927",
+    "frame-0319.png": "55aee336616230fcc2094700ece330e73295091f6fa3f7da09c33ab942aee76d",
+    "frame-0320.png": "212e955dcab25496a92d506545f0abdb36721ca9f5f9e9050d39145d94c9bb38",
+    "frame-0321.png": "d09942855be61ddf58fd64604f4af0e481a3d260bc2ab64b4788225c62e51cbe",
+    "frame-0322.png": "3d532025629f23ac69f5e78a097df3b03a0e54b7e0abfd0ea8359b68e3a54294",
+    "frame-0323.png": "f8a360f1e96f3ba706b9fd74f8e41647933dc9a459228ad139f0023b3c3553db",
+    "frame-0324.png": "db2f805a7d2892b3d9bb50197447f3a8278e7a8750bd33dd052b7b3eb9021360",
+    "frame-0325.png": "839566b34afea15f3e58be90c0953f24005855e1d32a6f2cb0aca46506ac3762",
+    "frame-0326.png": "5d86c91665450611372d83c5029dd5de773d7cacd6fc278257eeaf658fc9820f",
+    "frame-0327.png": "488ca226951b7dbe876ee5707fa331b4353e17d02c011162cb5e3500b6da7302",
+    "frame-0328.png": "f1a94ea98c420db8ca07eba1b8c54f3eca1e0c8512228c38a237b94620afc3f4",
+    "frame-0329.png": "5c5a02f172a041a0faead3e482579c15749196adc6facd68a2e736217fee5f78",
+    "frame-0330.png": "575d5b6d835272088d6af71abf56135da9ab104af0806b80b1bacd5a408ea915",
+    "frame-0331.png": "33ea07eade8f191213e5357db2e8352f37eebde36544e884f4d2df68278e05c4",
+    "frame-0332.png": "cf1d6f72eba3846c3b34d1e887a85417ecc0999ea37a46b3731c6b3f7987436a",
+    "frame-0333.png": "d13b9e7598c698068f8e9bbd1ae047376c2d3c8042b865dea64ec30faddcb7d0",
+    "frame-0334.png": "16f7def83edae4fcae4be8f41dc9c55fdfa917c4ae90b3face640b6dd035f693",
+    "frame-0335.png": "7af7d3de205e92571fe299349e2098a1a2721edd748f4bd67d7a6d7cac08b466",
+    "frame-0336.png": "e065faa99ea5cb6a00e1cc1c1f1667fda5079cd1b9d7424d5e464bdee8dd251a",
+    "frame-0337.png": "4586fede0fcf0bf740cb6372db7180efb7274abfcf6ffbcf546dc84c81df7a84",
+    "frame-0338.png": "0207bff421a5130ecbf7cafcd487a917ccbe51ac26323f083081d1328095a49a",
+    "frame-0339.png": "156f2d9aca25b41cb50373d299279bc7f6b3b8a73afee75c3a5048c50e96ebb5",
+    "frame-0340.png": "0feb01a11b8d0974652ca3df1e44d57fc2881c60e93c86044881696548c0bfdc",
+    "frame-0341.png": "e92d0a012ca79af4578181a140d223f4d27d7d943cc2494cb629a876703867a4",
+    "frame-0342.png": "cfaef4d0616e57b92ac728be1d51edd43e2a2ed45c8cee887825baa470dcd39a",
+    "frame-0343.png": "1a76f113a0c93c5d01b25ef4a3620923a25169701a9fae0a75472e993a9d9570",
+    "frame-0344.png": "865abd102c9d6532435478d847fd6dff374db382e3311f000d2dcfe7b1ac837e",
+    "frame-0345.png": "87408cccb7e76cd6ade0df98d199d53a82129e4a66c34c5b02e21eae29dc330a",
+    "frame-0346.png": "c3a97d3dcf996f65cbce3cf77f354e1d249e40f25af18280675443bebeab0b09",
+    "frame-0347.png": "f57fbe8207c2f058f998dbabf06cb8e72435a5de978392a586e51b27cff3008e",
+    "frame-0348.png": "7f16dead00156768f12589729aa06a89298cab05bbed5806eef83d51e7581732",
+    "frame-0349.png": "9accfef59761fe0905ddd040536ea1744de7adc8c4f5e9131d5f83640d450e15",
+    "frame-0350.png": "3a3396f9f467dcd23d1eebd71e2a8cc6566b85ae8516188a1c228f392fea22c1",
+    "frame-0351.png": "bc8aab78f643a8bf6dbd423f5bbf5cb6d38c720896d5cc57460ebef0d546dc0c",
+    "frame-0352.png": "c2a99eab191df50724031bc05b297e7029a85b138d74c9b810142bfcf1da86d9",
+    "frame-0353.png": "0ccdb082b7adfe3edb2cbc2409cae2fd67ca220ca08da8fe3982b94d14bafceb",
+    "frame-0354.png": "727797c494d94154eb0607b2eb21cc262cf43058106c344441b351af71226261",
+    "frame-0355.png": "adcaba74a3e47a3f3305de5d8d78b7ed8351a49d24ed954a88e1c7a9d8524b8a",
+    "frame-0356.png": "410a761f193bd09264f6d6d5983a8edc414d8add83d56c9b11aae33f031bed75",
+    "frame-0357.png": "e4c5f67125d0e649fa69924d0c9df314103d1df597bde705d483d1f51af0ce34",
+    "frame-0358.png": "8d622398d282aac909cef9f3659fa817d4755f28834cd04e54e503e756920f1a",
+    "frame-0359.png": "0c076ea6fe64026200fa1adf3af6a0dac65650b74bdde75babb08962c415acc7"
+  },
+  "passed": true
+}

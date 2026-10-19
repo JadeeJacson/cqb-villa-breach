@@ -1,0 +1,1322 @@
+{
+  "audited_head": "3b12d5bd75c7aa898a24ba4658de33395cd4053b",
+  "expected_files": 197,
+  "remote_files": 197,
+  "complete_patch_or_append_verified": 175,
+  "large_patch_truncated_files": [
+    "assets/models/weapons/realism_v1/ak/core.gltf",
+    "assets/models/weapons/realism_v1/ak/foreend.gltf",
+    "assets/models/weapons/realism_v1/ak/furniture.gltf",
+    "assets/models/weapons/realism_v1/ak/magazine.gltf",
+    "assets/models/weapons/realism_v1/ak/optic.gltf",
+    "assets/models/weapons/realism_v1/ar/core.gltf",
+    "assets/models/weapons/realism_v1/ar/foreend.gltf",
+    "assets/models/weapons/realism_v1/ar/furniture.gltf",
+    "assets/models/weapons/realism_v1/ar/magazine.gltf",
+    "assets/models/weapons/realism_v1/ar/optic.gltf",
+    "docs/qa/weapon-realism-v1/views/ak-detail.svg",
+    "docs/qa/weapon-realism-v1/views/ak-hero-out.svg",
+    "docs/qa/weapon-realism-v1/views/ak-hero.svg",
+    "docs/qa/weapon-realism-v1/views/ak-side.svg",
+    "docs/qa/weapon-realism-v1/views/ak-top.svg",
+    "docs/qa/weapon-realism-v1/views/ak-well.svg",
+    "docs/qa/weapon-realism-v1/views/ar-detail.svg",
+    "docs/qa/weapon-realism-v1/views/ar-hero-out.svg",
+    "docs/qa/weapon-realism-v1/views/ar-hero.svg",
+    "docs/qa/weapon-realism-v1/views/ar-side.svg",
+    "docs/qa/weapon-realism-v1/views/ar-top.svg",
+    "docs/qa/weapon-realism-v1/views/ar-well.svg"
+  ],
+  "remote_blob_sha_verified": [
+    {
+      "path": "assets/models/weapons/realism_v1/ar/core.gltf",
+      "sha": "901e2e3fa7dc61c65624cc635533d12e1fe577b6"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ar/foreend.gltf",
+      "sha": "657d9f6a65daebea5af3c7168d1c62e6a53fc3c2"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ar/furniture.gltf",
+      "sha": "a0ab51697a296fc33c6900d318e7b0ba59b815fa"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ar/interface.json",
+      "sha": "c3955ce5c674ede5e7f877906983b01f6c2f04e6"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ar/magazine.gltf",
+      "sha": "a9772284944558cbea7c31004fa32b0f030137f2"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ar/optic.gltf",
+      "sha": "cae243e3e482f90b78ab93176916b044bf7aa30d"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ak-detail.svg",
+      "sha": "5f2574725404a4eb2f1c74cd0c3549657eacafa2"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ak-hero-out.svg",
+      "sha": "c3ca5a0dfa741b52be7e818843d7c0af2d02217e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ak-hero.svg",
+      "sha": "a54238a26a3a73e0288f86135492d619a459a022"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ak-side.svg",
+      "sha": "1ab8766f001e8dc69efd502c3f7b2e999391888f"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ak-top.svg",
+      "sha": "ce91e1285917b312a349732f2dbf419bdcf3d4b9"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ak-well.svg",
+      "sha": "34daeb77aa85440a1ea1c619c553621debc5ba36"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ar-detail.svg",
+      "sha": "0e43622757fdaad7bc6da659f78cfb7543dc4f1f"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ar-hero-out.svg",
+      "sha": "7651456758fd0feb1b0f2c36a943c9d9346eb439"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ar-hero.svg",
+      "sha": "37974f3e5e03039b301a01931c22c125dcaa9db8"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ar-side.svg",
+      "sha": "205f0dc61b7a67d961b8a2e08ac86ba6f5e9e446"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ar-top.svg",
+      "sha": "8d62f5a0bd596c18b75bf67c0ff5b4d7d585f38e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ar-well.svg",
+      "sha": "d9aebfd92685f7d0e45447ccd196bce90be13e2a"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ak/core.gltf",
+      "sha": "e3452cb70ace498ba82195f4ad5354409acf3571"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ak/foreend.gltf",
+      "sha": "565c3bdbbc26b6a1c45697e061c5352534b28aa2"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ak/furniture.gltf",
+      "sha": "b0ee3656874ce136452d3520ec37d302ffae8aa9"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ak/interface.json",
+      "sha": "4fb384ae5bfa915e80a9298bc1349ceb4ef43ecf"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ak/magazine.gltf",
+      "sha": "d05b529592b3984b150caa2f5e60df00ceca209d"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ak/optic.gltf",
+      "sha": "14fb4cd88d51bb9e616dce1c70ea40085722de61"
+    }
+  ],
+  "unresolved": [],
+  "unexpected_files": [],
+  "old_demo_character_map_production_files_modified": false,
+  "only_existing_modified": [
+    "THIRD_PARTY_NOTICES.md",
+    "docs/DEVELOPMENT-PLAN-2026-10-14.md",
+    "docs/REFACTOR-2026-10.md"
+  ],
+  "history_update": "append only, no deletion hunks",
+  "all_file_fingerprints": [
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 4016,
+      "sha256": "737eaadcadbf2f3b9d040a0ff86ada419e83b183d60f528f3bfee41f293da5fe",
+      "git_blob_sha1": "fd4baea57331f13c0f96afdfe9db9212dfb87686"
+    },
+    {
+      "path": "art_sources/weapons/realism_v1/.gitignore",
+      "bytes": 21,
+      "sha256": "b8b6f8ce9177e3a7ea48248784ef22197dd8a8e6f5d0e1b6edf04d2f896d1eac",
+      "git_blob_sha1": "f1d016e92cb6ec4ed4ba89d64244cd39d5d22ab0"
+    },
+    {
+      "path": "art_sources/weapons/realism_v1/README.md",
+      "bytes": 3826,
+      "sha256": "124d6cd96587686b8d7d13a13e75e0b07885f29029417a4595cdfda476c8f1fd",
+      "git_blob_sha1": "45a251c9a2ff1767eb2937431d7426063e45844c"
+    },
+    {
+      "path": "art_sources/weapons/realism_v1/REFERENCES.md",
+      "bytes": 1640,
+      "sha256": "d50c97d9cac674231266c2d4e77dae3813dfaed6a36771e318317faed310144b",
+      "git_blob_sha1": "a63a44836913916697db4bc2d37aa4ef694635f7"
+    },
+    {
+      "path": "art_sources/weapons/realism_v1/tools/accept.py",
+      "bytes": 2620,
+      "sha256": "e13253311da7f92bb934d14ff34972e0a68b3243c6bfecdf9c30ec536b32bf25",
+      "git_blob_sha1": "23d6c4a54301cb9a144fe785751ea74c1755135f"
+    },
+    {
+      "path": "art_sources/weapons/realism_v1/tools/build_realism.py",
+      "bytes": 24254,
+      "sha256": "a8b96f847a8b5e70935681650f043f83f8ede54e6b825bb04c0c510afa3c138b",
+      "git_blob_sha1": "654675b3506803c6833247d46c2464ca4fdc2cb3"
+    },
+    {
+      "path": "art_sources/weapons/realism_v1/tools/package_modules.py",
+      "bytes": 4146,
+      "sha256": "3f75ae1b7337a9692552a669a9945712d7fc3aac0666ea78b23dfcb8cd596243",
+      "git_blob_sha1": "d8dc412c98f8687bc0915417e7a01dc6996db8ec"
+    },
+    {
+      "path": "art_sources/weapons/realism_v1/tools/test_source.py",
+      "bytes": 3074,
+      "sha256": "1621bfc92f9fd14b4cd60fef95b7ec168aaf2ad1886931feef3a3ce12a0fa2f0",
+      "git_blob_sha1": "4c57efdd8a34393f3a7942c874ffd7e141c56b0c"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ak/core.gltf",
+      "bytes": 553932,
+      "sha256": "258dd5a4aedcb3f63aad4c57821187d3df494fd71b463d7ac530eabf0cae81f7",
+      "git_blob_sha1": "e3452cb70ace498ba82195f4ad5354409acf3571"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ak/foreend.gltf",
+      "bytes": 522749,
+      "sha256": "010f6e7056f1cc96b20e1dd97d55583eff860a2f3ea8c9a2cd2ed8fd049acaf4",
+      "git_blob_sha1": "565c3bdbbc26b6a1c45697e061c5352534b28aa2"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ak/furniture.gltf",
+      "bytes": 439319,
+      "sha256": "1c6086f1e838eeb7ded569002388d84628c195f3297230d3d9c98e554702c5d2",
+      "git_blob_sha1": "b0ee3656874ce136452d3520ec37d302ffae8aa9"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ak/interface.json",
+      "bytes": 3727,
+      "sha256": "111cbf850ba132e22264cb96d26792ec8b83b7c6df68a6bf2614d1d6e267cad1",
+      "git_blob_sha1": "4fb384ae5bfa915e80a9298bc1349ceb4ef43ecf"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ak/magazine.gltf",
+      "bytes": 261599,
+      "sha256": "75571a2ca18d1b79b9bdf32763297c51eb4dda31de1387aa28bd5e86c95f8590",
+      "git_blob_sha1": "d05b529592b3984b150caa2f5e60df00ceca209d"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ak/optic.gltf",
+      "bytes": 254160,
+      "sha256": "e7ae99a41adf0bb4883bd30b5151f24211f6788eb9ec855fa3e65ec3be89a583",
+      "git_blob_sha1": "14fb4cd88d51bb9e616dce1c70ea40085722de61"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ar/core.gltf",
+      "bytes": 652079,
+      "sha256": "827ad7d0d8f7d37628803d9e90b42c31d921c25093f3266d3871adf67d2a3aea",
+      "git_blob_sha1": "901e2e3fa7dc61c65624cc635533d12e1fe577b6"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ar/foreend.gltf",
+      "bytes": 986988,
+      "sha256": "55e937bba1fbc99c34f8a42af0dc8ce0f01d240c2d1b8fa62d2c3d393e55e57d",
+      "git_blob_sha1": "657d9f6a65daebea5af3c7168d1c62e6a53fc3c2"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ar/furniture.gltf",
+      "bytes": 789182,
+      "sha256": "c4f528ec160441b0eba982a945d001fdceb77dc6fae9a9396987538b5d80442f",
+      "git_blob_sha1": "a0ab51697a296fc33c6900d318e7b0ba59b815fa"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ar/interface.json",
+      "bytes": 3712,
+      "sha256": "9060c6396216e4371286ca67a46412ac842e9dc2b9a06be5982cd1e636111ed9",
+      "git_blob_sha1": "c3955ce5c674ede5e7f877906983b01f6c2f04e6"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ar/magazine.gltf",
+      "bytes": 221923,
+      "sha256": "78f688cb87d525f623969c8989710cc0e9e79779c2b4ae2561aa99fd0d190998",
+      "git_blob_sha1": "a9772284944558cbea7c31004fa32b0f030137f2"
+    },
+    {
+      "path": "assets/models/weapons/realism_v1/ar/optic.gltf",
+      "bytes": 522865,
+      "sha256": "4ae01dd92b27f5710860c4a61ae13031bf109b840ed2ea4af6283bc177998200",
+      "git_blob_sha1": "cae243e3e482f90b78ab93176916b044bf7aa30d"
+    },
+    {
+      "path": "docs/DEVELOPMENT-PLAN-2026-10-14.md",
+      "bytes": 31110,
+      "sha256": "77a8c5259442129dfeec2c590baa25b3a2c05fbf9389b4fd87f5e6b15405515b",
+      "git_blob_sha1": "fd5d216b8cababaa2c73fced03d755be74cf40cd"
+    },
+    {
+      "path": "docs/REFACTOR-2026-10.md",
+      "bytes": 51713,
+      "sha256": "4d7aed82fff97714d22614b9ea95f071ae162443a3dfdf1b0d51464fc604ec60",
+      "git_blob_sha1": "fe453fb668c767fadfd35dd5754f338554cd51ec"
+    },
+    {
+      "path": "docs/WEAPON-REALISM-V1-INTERFACE.md",
+      "bytes": 2503,
+      "sha256": "0773105a64d0edb04a2d9ccfce653992bf5031c6d41a7054d4ebfd716809b82b",
+      "git_blob_sha1": "26b5c500fdbbd09acdd33062ca792cf1d5e5c271"
+    },
+    {
+      "path": "scenes/labs/realistic_weapon_lab.tscn",
+      "bytes": 202,
+      "sha256": "25d7be5fa5fdcd00a26560db977866d445ae5ee8a43bb415625fbcc84bd2b5a5",
+      "git_blob_sha1": "01ac62fb1c123c07def9b6ed09a85cc09bd63156"
+    },
+    {
+      "path": "scripts/weapons/labs/realistic_weapon_asset.gd",
+      "bytes": 4166,
+      "sha256": "f620b38b5c31da8d10f1f50dbebbf8ab91cac42f547b25ae15aad33477109e12",
+      "git_blob_sha1": "f541b18fa1245f03df6b249840f2b720effbc5af"
+    },
+    {
+      "path": "scripts/weapons/labs/realistic_weapon_asset.gd.uid",
+      "bytes": 20,
+      "sha256": "91117170b67a2ba7387de681eddbaf7573c5440ab0c10920fef04762b65da22a",
+      "git_blob_sha1": "18fcec6d1385e0c98b1653dae77b048215e42d10"
+    },
+    {
+      "path": "scripts/weapons/labs/realistic_weapon_lab.gd",
+      "bytes": 7115,
+      "sha256": "088379d6b639389aff1ff0703673c536906db1d57bad39f51d5b84b22aa9ced5",
+      "git_blob_sha1": "187ca4eb996debea582769a01ded46a2c926887a"
+    },
+    {
+      "path": "scripts/weapons/labs/realistic_weapon_lab.gd.uid",
+      "bytes": 20,
+      "sha256": "caf4c3853c0727127ea319f2d30f91339b1a97d7cf4e6094d578b6a27a7033bc",
+      "git_blob_sha1": "0ce497af26b1eeaa7222ac5b93c40afe13322f43"
+    },
+    {
+      "path": "start-realistic-weapon-lab.bat",
+      "bytes": 160,
+      "sha256": "4dfccc2bb5a198a6c7d88659f97fb64b3dacf142ae6659f4f93d0fe7f4cd0c44",
+      "git_blob_sha1": "8a962317919aadc76441f4392895b33420189830"
+    },
+    {
+      "path": "tests/verify_realistic_weapons.gd",
+      "bytes": 7826,
+      "sha256": "d41c16dffe2ddf80ecf24da037c75a16fa42ba7f9339ced4cdb3589a13f873ef",
+      "git_blob_sha1": "ed6c97b84ae37ee19f6bda3ab81c073a3eea9b56"
+    },
+    {
+      "path": "tests/verify_realistic_weapons.gd.uid",
+      "bytes": 19,
+      "sha256": "14818d234ec45b96c45033e7434d0f69f30db30dab57048f7e33c9a3bb4899f4",
+      "git_blob_sha1": "8293edb634241b49371b3d45b35f7bdb14f43412"
+    },
+    {
+      "path": "tests/verify_realistic_weapons.tscn",
+      "bytes": 191,
+      "sha256": "5b7d2082d595d93e19a2e16eafb6f8d47d354a7bd8efc73bd79c3995e8628fe9",
+      "git_blob_sha1": "2840654920b3870f041a0d020b784824013667e2"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/.gdignore",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/README.md",
+      "bytes": 4211,
+      "sha256": "65a84b365c49c65afc2667d5fb9d9b5c166dd828305b0c0e99c17a550302f3e4",
+      "git_blob_sha1": "eaf54dc1b306e83229a6d4ad28ae85fbc01fa31a"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/reports/cold-source-ak-delivered.json",
+      "bytes": 1640,
+      "sha256": "b63d5fe7b6fbf6cb61b2c697aac3b235093fe06a196397138c49900e1e8ea248",
+      "git_blob_sha1": "31cbc716839f4c0e56c8539c9be73246e919c875"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/reports/cold-source-ar-accepted.json",
+      "bytes": 1640,
+      "sha256": "22b9747a22035a8a3e8d8866cf9d2fc035a814fb962b33446fe21ffa06862bd8",
+      "git_blob_sha1": "9f3ff02229bbd224399b16c532dad2d8ab23074d"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/reports/final2-graphic-report.json",
+      "bytes": 830,
+      "sha256": "3e69699fdc488ea3e3eb214ed4afc619292468dc51b6436731d26e776a8b44cf",
+      "git_blob_sha1": "56debe8b241739c694ca1f85000f342803ad4af0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/reports/rebuild-comparison.json",
+      "bytes": 3529,
+      "sha256": "1440baadf97803e941d30b93d3f726ac0cb4443ec8f701e1d496857f5e14a89a",
+      "git_blob_sha1": "949ff01f5c66f0e516bdd9ce26750c1b24919bf0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/reports/source-ak-01.json",
+      "bytes": 1732,
+      "sha256": "47594d8445e32c5cd4d6de74e0d868349d5c5aaf5cc83fd4c691908791af1aa2",
+      "git_blob_sha1": "2fb238a3c5c9ae8709b547eaa1791a7506397d35"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/reports/source-ak-delivered.json",
+      "bytes": 1640,
+      "sha256": "b63d5fe7b6fbf6cb61b2c697aac3b235093fe06a196397138c49900e1e8ea248",
+      "git_blob_sha1": "31cbc716839f4c0e56c8539c9be73246e919c875"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/reports/source-ar-01.json",
+      "bytes": 1640,
+      "sha256": "51320aeabb641766b8543fa630912422b850ea6fa2d2c7b45d13fb83424373ce",
+      "git_blob_sha1": "69ec3f9767e90a6a4f72c1bb1b6ca0e19590a254"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/reports/source-ar-03.json",
+      "bytes": 1672,
+      "sha256": "0d92ae3789eec3322b2a9670f506fdb53ecd79a7d86b84f4e56a9f1cc6162b02",
+      "git_blob_sha1": "e33fe7e0e62448daff958b22cb8caaf93dc59a5d"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/reports/source-ar-accepted.json",
+      "bytes": 1640,
+      "sha256": "22b9747a22035a8a3e8d8866cf9d2fc035a814fb962b33446fe21ffa06862bd8",
+      "git_blob_sha1": "9f3ff02229bbd224399b16c532dad2d8ab23074d"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/reports/source-ar-final.json",
+      "bytes": 1682,
+      "sha256": "7216459d7d28022391097c08c248e72f5fc2babed56793dde8710ba991b9b8e1",
+      "git_blob_sha1": "b36e354ca14f643429e6752330abfc6af9485a7b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/accepted-cold-godot-acceptance.json",
+      "bytes": 199,
+      "sha256": "b063b37bd5b19d7bc6d13800c304b4c71b0794d54fe0feff7e0b8fc32133c227",
+      "git_blob_sha1": "5b068dd9043051d35643af11573283d6a9cc870b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/accepted-cold-godot-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/accepted-cold-godot-native-report.json",
+      "bytes": 830,
+      "sha256": "159c9bf5344467e9f1a0a84e1cf3cfdd5df0648101b7970321f3a1867c23ab1a",
+      "git_blob_sha1": "d3dcc05f732623d1c7e575ce84b5733da8a14327"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/accepted-cold-godot-native.log",
+      "bytes": 119,
+      "sha256": "1128b9f993cb3241443a172f966b6144200448ec3f52cf6375541629d3177ae9",
+      "git_blob_sha1": "f9d54cd1fb597c6df4398dbf0780db00e72ed67a"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/accepted-godot-acceptance.json",
+      "bytes": 199,
+      "sha256": "b063b37bd5b19d7bc6d13800c304b4c71b0794d54fe0feff7e0b8fc32133c227",
+      "git_blob_sha1": "5b068dd9043051d35643af11573283d6a9cc870b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/accepted-godot-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/accepted-godot-native-report.json",
+      "bytes": 830,
+      "sha256": "159c9bf5344467e9f1a0a84e1cf3cfdd5df0648101b7970321f3a1867c23ab1a",
+      "git_blob_sha1": "d3dcc05f732623d1c7e575ce84b5733da8a14327"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/accepted-godot-native.log",
+      "bytes": 119,
+      "sha256": "1128b9f993cb3241443a172f966b6144200448ec3f52cf6375541629d3177ae9",
+      "git_blob_sha1": "f9d54cd1fb597c6df4398dbf0780db00e72ed67a"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-detail-accepted.log",
+      "bytes": 461,
+      "sha256": "68d0137c9e8be8818cce8f42679665ebe175acf01cb07c12014fb9150542c8d1",
+      "git_blob_sha1": "8862498e02ac18f11f8469d8ba4d28cc2fda82ed"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-detail-delivered.log",
+      "bytes": 461,
+      "sha256": "68d0137c9e8be8818cce8f42679665ebe175acf01cb07c12014fb9150542c8d1",
+      "git_blob_sha1": "8862498e02ac18f11f8469d8ba4d28cc2fda82ed"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-detail-final.log",
+      "bytes": 461,
+      "sha256": "68d0137c9e8be8818cce8f42679665ebe175acf01cb07c12014fb9150542c8d1",
+      "git_blob_sha1": "8862498e02ac18f11f8469d8ba4d28cc2fda82ed"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-hero-accepted.log",
+      "bytes": 459,
+      "sha256": "70d9aef30ad3c4b9d2b7d18adca13bc9c6fa88abd0b099ed8b011d0eefe29fa0",
+      "git_blob_sha1": "3290d6382a125f1271af1bfd2b8222cdf0c84726"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-hero-delivered.log",
+      "bytes": 459,
+      "sha256": "70d9aef30ad3c4b9d2b7d18adca13bc9c6fa88abd0b099ed8b011d0eefe29fa0",
+      "git_blob_sha1": "3290d6382a125f1271af1bfd2b8222cdf0c84726"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-hero-final.log",
+      "bytes": 459,
+      "sha256": "70d9aef30ad3c4b9d2b7d18adca13bc9c6fa88abd0b099ed8b011d0eefe29fa0",
+      "git_blob_sha1": "3290d6382a125f1271af1bfd2b8222cdf0c84726"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-hero-out-accepted.log",
+      "bytes": 458,
+      "sha256": "3ad6b3c6df1547dc215d4a03a86c5b178bf410f974839eead11286e1939745d2",
+      "git_blob_sha1": "1ac5fc53a637ff6eb84585e7d80bf79679b1dfdd"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-hero-out-delivered.log",
+      "bytes": 458,
+      "sha256": "3ad6b3c6df1547dc215d4a03a86c5b178bf410f974839eead11286e1939745d2",
+      "git_blob_sha1": "1ac5fc53a637ff6eb84585e7d80bf79679b1dfdd"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-hero-out-final.log",
+      "bytes": 458,
+      "sha256": "3ad6b3c6df1547dc215d4a03a86c5b178bf410f974839eead11286e1939745d2",
+      "git_blob_sha1": "1ac5fc53a637ff6eb84585e7d80bf79679b1dfdd"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-side-accepted.log",
+      "bytes": 459,
+      "sha256": "f6c4919c7edd6a7376511f7d50b89573ee809d9e64eb979d27a82e85e100f9d7",
+      "git_blob_sha1": "294ed5e47520d790d10414be9024f28a6e7664d0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-side-delivered.log",
+      "bytes": 459,
+      "sha256": "f6c4919c7edd6a7376511f7d50b89573ee809d9e64eb979d27a82e85e100f9d7",
+      "git_blob_sha1": "294ed5e47520d790d10414be9024f28a6e7664d0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-side-final.log",
+      "bytes": 459,
+      "sha256": "f6c4919c7edd6a7376511f7d50b89573ee809d9e64eb979d27a82e85e100f9d7",
+      "git_blob_sha1": "294ed5e47520d790d10414be9024f28a6e7664d0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-top-accepted.log",
+      "bytes": 458,
+      "sha256": "e40726fa6c5daaeadc8c78dc866077ecea35d20225a83029e6e276c04cdcb771",
+      "git_blob_sha1": "a55f3932793ad3615d18225df3e25d6d09bf46cb"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-top-delivered.log",
+      "bytes": 458,
+      "sha256": "e40726fa6c5daaeadc8c78dc866077ecea35d20225a83029e6e276c04cdcb771",
+      "git_blob_sha1": "a55f3932793ad3615d18225df3e25d6d09bf46cb"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-top-final.log",
+      "bytes": 458,
+      "sha256": "e40726fa6c5daaeadc8c78dc866077ecea35d20225a83029e6e276c04cdcb771",
+      "git_blob_sha1": "a55f3932793ad3615d18225df3e25d6d09bf46cb"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-well-accepted.log",
+      "bytes": 458,
+      "sha256": "7d4d203fec8d61fbef74f925eaf939c6d2cb4f7b9a8f7bee9e1b14ee1265f167",
+      "git_blob_sha1": "4073b140d559d9eb7f3dc91bfeef272bc5b28dfb"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-well-delivered.log",
+      "bytes": 458,
+      "sha256": "7d4d203fec8d61fbef74f925eaf939c6d2cb4f7b9a8f7bee9e1b14ee1265f167",
+      "git_blob_sha1": "4073b140d559d9eb7f3dc91bfeef272bc5b28dfb"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ak-well-final.log",
+      "bytes": 458,
+      "sha256": "7d4d203fec8d61fbef74f925eaf939c6d2cb4f7b9a8f7bee9e1b14ee1265f167",
+      "git_blob_sha1": "4073b140d559d9eb7f3dc91bfeef272bc5b28dfb"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-detail-accepted.log",
+      "bytes": 461,
+      "sha256": "8383503430d7184c5da23ca5348efad0059ab78402693aecc1cc69ff31cdd918",
+      "git_blob_sha1": "309a821e1eae2704c484fafec4487a9c6a8e44c3"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-detail-final.log",
+      "bytes": 461,
+      "sha256": "8383503430d7184c5da23ca5348efad0059ab78402693aecc1cc69ff31cdd918",
+      "git_blob_sha1": "309a821e1eae2704c484fafec4487a9c6a8e44c3"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-hero-01.log",
+      "bytes": 459,
+      "sha256": "22f4cb167663faf36480f2df15d3a89e0235a7d07cffb84a00bef2df72c71b80",
+      "git_blob_sha1": "12dfc60e4c9d3862ec4bc6928ae6e31781bd4e45"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-hero-02.log",
+      "bytes": 708,
+      "sha256": "72efa185bf65208b2cbb89b2220af3ee808b1ef387ea908d58c995a019a6bc36",
+      "git_blob_sha1": "2b9767164a34ec58ccac7b59435990705986b41c"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-hero-03.log",
+      "bytes": 714,
+      "sha256": "035e8eb8ad08bf506b3d4d84713d9bb2cac7300dded11a518a70d9d89ab52fd9",
+      "git_blob_sha1": "36f027880dabde74246350864f07ea527ef6b356"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-hero-accepted.log",
+      "bytes": 459,
+      "sha256": "22f4cb167663faf36480f2df15d3a89e0235a7d07cffb84a00bef2df72c71b80",
+      "git_blob_sha1": "12dfc60e4c9d3862ec4bc6928ae6e31781bd4e45"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-hero-final.log",
+      "bytes": 459,
+      "sha256": "22f4cb167663faf36480f2df15d3a89e0235a7d07cffb84a00bef2df72c71b80",
+      "git_blob_sha1": "12dfc60e4c9d3862ec4bc6928ae6e31781bd4e45"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-hero-out-accepted.log",
+      "bytes": 458,
+      "sha256": "916cdb2ee8151ac87a4cc5533669ea7264293176da886410705dc3cf99e289b5",
+      "git_blob_sha1": "98fc6633d170cd6cb11a9d3f5a4aa8d141b20155"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-hero-out-final.log",
+      "bytes": 458,
+      "sha256": "916cdb2ee8151ac87a4cc5533669ea7264293176da886410705dc3cf99e289b5",
+      "git_blob_sha1": "98fc6633d170cd6cb11a9d3f5a4aa8d141b20155"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-side-accepted.log",
+      "bytes": 459,
+      "sha256": "c3548975a04e566d55e1e76a956648018274ecec228877fa662a858687223c24",
+      "git_blob_sha1": "1352060ef76dd45ab3b6b3258d8dd23350471e60"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-side-final.log",
+      "bytes": 459,
+      "sha256": "c3548975a04e566d55e1e76a956648018274ecec228877fa662a858687223c24",
+      "git_blob_sha1": "1352060ef76dd45ab3b6b3258d8dd23350471e60"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-top-accepted.log",
+      "bytes": 458,
+      "sha256": "1bb98004b00d93ecd88312c4f9dde108d117b884cbf1de328d6e66a8dce01cc6",
+      "git_blob_sha1": "d08dca5cd2dc3792f3251e7cb50183ba8a8e038e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-top-final.log",
+      "bytes": 458,
+      "sha256": "1bb98004b00d93ecd88312c4f9dde108d117b884cbf1de328d6e66a8dce01cc6",
+      "git_blob_sha1": "d08dca5cd2dc3792f3251e7cb50183ba8a8e038e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-well-accepted.log",
+      "bytes": 458,
+      "sha256": "7cceddaebd71fc6460537c9f5d0c3705497c95c4a99171eff358aec2b8412716",
+      "git_blob_sha1": "871361e382b6b38a6194ac30c507a3093488084e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/ar-well-final.log",
+      "bytes": 458,
+      "sha256": "7cceddaebd71fc6460537c9f5d0c3705497c95c4a99171eff358aec2b8412716",
+      "git_blob_sha1": "871361e382b6b38a6194ac30c507a3093488084e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ak-01.log",
+      "bytes": 7289,
+      "sha256": "57c22ab4f2f09f6992d0717c17a4d07864d3f6ce74221c6a81acc7fe443c48ff",
+      "git_blob_sha1": "9e0f479daa8922b1dcb5cbf360450d5d0b38b5e5"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ak-02.log",
+      "bytes": 7288,
+      "sha256": "b1a735f47d4bb047cce95af9b074834410628d97ca81db0a7fbd8c4c783df98c",
+      "git_blob_sha1": "c49173cc1b1dc0de34e9086d48f6cb6d6a4a6b29"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ak-03.log",
+      "bytes": 7288,
+      "sha256": "6d9fb0ce73badde971c7baeb5ad772f8df5aa3168aecd139e8822463f0b398af",
+      "git_blob_sha1": "63954a9ba928faea206caedec62b8b6745393ff2"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ak-04.log",
+      "bytes": 7289,
+      "sha256": "53e499c158103a66c008c3bc14d24936991ab1a23b781b940210bb88728045a4",
+      "git_blob_sha1": "9319d4888b3a41d90e613862ab74006f653025c3"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ak-05.log",
+      "bytes": 7289,
+      "sha256": "d3be6414e30f266c0a98e50297569abea61c3dc9e82657fe2f90bcc1285ac055",
+      "git_blob_sha1": "fa39fecb2a3addd4f10b5af701df59d7e115b1e8"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ak-07.log",
+      "bytes": 7289,
+      "sha256": "22531df65ae74ab9592f83cf0b396b61d08745bf68fba0853859b6cbc9a3022d",
+      "git_blob_sha1": "c0884e159e04dbe1338d6b268a86eae7dd1950c6"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ak-08.log",
+      "bytes": 7289,
+      "sha256": "2f0e9e3506ab2753c4dd3991103843a05ed4dd2b5464fa6d6c819b0471c34152",
+      "git_blob_sha1": "7ff8e73ab7900f9ddd7f8cf4383e3734948af6c1"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ak-12.log",
+      "bytes": 7376,
+      "sha256": "7f74c59429bd1d72a17f09c8b8fe249b0c1fe5a65c55ef4d60551c4c6ee89bbf",
+      "git_blob_sha1": "0a36114cc1bf760d74412f05de07a6bda91c318e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ak-13.log",
+      "bytes": 6410,
+      "sha256": "d6d0f96ddc946d17971432536d58d1671d7cc3a9a054409a662be73e20f9ec9c",
+      "git_blob_sha1": "1b549ea0b54558bb73d1aa2fa681cedd267eba5c"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ar-01.log",
+      "bytes": 11277,
+      "sha256": "e92b7c3546f2a2efcadb83beff5151374271d134b9fc2df93b0e1d7277ae1ca5",
+      "git_blob_sha1": "d41ee84e7c68b8c64627994d3fba712777d5d171"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ar-02.log",
+      "bytes": 10848,
+      "sha256": "8900a0a2e95993d05b0933a4af439098ebd48cb85bffa1624f1ba644eb0caf7f",
+      "git_blob_sha1": "1728961cae91da554efa01f164eb006bc34149eb"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ar-03.log",
+      "bytes": 10848,
+      "sha256": "6027573e8eb9eac465ba4e2fce1838d1ad296e672ef3805ccad9dc9eae598b50",
+      "git_blob_sha1": "a15b37911d11668d6008f0a8b8a2368c677db822"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ar-05.log",
+      "bytes": 10931,
+      "sha256": "7d18baeba2d2379b37d480b10588d21a9c208b9b9ed51707e30757bd74aba836",
+      "git_blob_sha1": "e8c0c55106abab609f083496428a756fecc3cbf3"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ar-06.log",
+      "bytes": 10847,
+      "sha256": "4a42686e518d348c0e8a8ede8edc250745724a508112b873c01c85ec1577931b",
+      "git_blob_sha1": "34b90fdab23aa6be1a718c8722fcac3e71648f92"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ar-07.log",
+      "bytes": 10848,
+      "sha256": "cf56ff22eb4972e449501f161d0735b46b0912704027ef6967da7fc5650059d7",
+      "git_blob_sha1": "2a28986503a0c4316caa4bd0eceb85c23b5f2ab5"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ar-08.log",
+      "bytes": 10848,
+      "sha256": "145139959be4ad99fd00ba6a67a66632eb4258831502214b8fc29ee0fb5af29c",
+      "git_blob_sha1": "a1221def6a831ce4fc3fe97e9d2acc989ea5776d"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ar-09.log",
+      "bytes": 10847,
+      "sha256": "3ed8060d65d496de055384444ba95fb7e5ba576073624798a1ce28ff59cedfd7",
+      "git_blob_sha1": "fe8246594cbcd2a44fb3fa7bf9daf53873bec474"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ar-10.log",
+      "bytes": 10847,
+      "sha256": "680b7d44ea119f2e4412776354b5d204f128e924be2edec287dd34862a7b37df",
+      "git_blob_sha1": "5c17a699eebc09579812a7d8ee4616244bb73c82"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/build-ar-11.log",
+      "bytes": 10935,
+      "sha256": "4452ec3df098040a94b87eb5702019cd30d0c004730aa2a0246d05c4d236469a",
+      "git_blob_sha1": "85a1f0143373cc1c0cb0bb41e6a979d78b05d59e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-build-ak-final.log",
+      "bytes": 7289,
+      "sha256": "be794b91580cfb5b8cd2575cda990fbac8056b2fda6c08bd6e50698322152915",
+      "git_blob_sha1": "0bab02d7ed0b7252faf10722de37192c8ee1e014"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-build-ak-v2.log",
+      "bytes": 7376,
+      "sha256": "8b187e8316a9ee1aa1d09b2cbcd40309a74c562b1dc8070cc32059aa4716c743",
+      "git_blob_sha1": "90606958a4d2946909eb4437981f2a18ba58bb70"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-build-ak-v3.log",
+      "bytes": 6410,
+      "sha256": "7efd776c0c5fdcd8ca976300bedc913c8e14c42161b8fa354a022b0022ecc1ad",
+      "git_blob_sha1": "1adbf96d9824b3bd5f338d0a3f03e60ce7bb232e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-build-ak.log",
+      "bytes": 7288,
+      "sha256": "8e5717aa19b8673dd1dd84e0cd5b70590828842e9bed95cf9e5c26413fdd0e92",
+      "git_blob_sha1": "fbef9ea784fca7065dddf33b505075964d341ae2"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-build-ar-final.log",
+      "bytes": 10934,
+      "sha256": "e5e5266acbde2b46975972d386234ca5be8da5945adb2b8bdd338fde541c6d85",
+      "git_blob_sha1": "43b0930671bea72571ed0002c6756bd35e4fdb6a"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-build-ar.log",
+      "bytes": 10847,
+      "sha256": "8a426abc174886ae7ea9832e21875799f6927b6a964a0909a1ef76c706821043",
+      "git_blob_sha1": "3f8dd3eb2cbde8e92f4175bd088430ea8eb9c5da"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-godot-acceptance.json",
+      "bytes": 199,
+      "sha256": "b063b37bd5b19d7bc6d13800c304b4c71b0794d54fe0feff7e0b8fc32133c227",
+      "git_blob_sha1": "5b068dd9043051d35643af11573283d6a9cc870b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-godot-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-godot-native-report.json",
+      "bytes": 830,
+      "sha256": "e53a414cd155284723cdbbdcede66ae8f9151462373b5cfd63bc8d84bbf9643d",
+      "git_blob_sha1": "8f0297027920f5b9879f6fcdfbb2f714c0985b69"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-godot-native.log",
+      "bytes": 119,
+      "sha256": "c388d6c965aa2c06983865eee8e898bea85b024a50840e4ace8aca5a49a0017a",
+      "git_blob_sha1": "0859017be710dfb8f03af5475fe3b710cc7f91a0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-source-ak-accepted-v2.log",
+      "bytes": 242,
+      "sha256": "d610f253bf0e4c9f5a9ae170997343bd8724b77d7f4159d0232b3099c3c3a4e1",
+      "git_blob_sha1": "cc73f395a70e862594eaac844cd09f94beda45b6"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-source-ak-accepted.log",
+      "bytes": 242,
+      "sha256": "8659334496f4f17223ca71db5d40f1ed06313ba618996701e95d2fe8d5fe8dea",
+      "git_blob_sha1": "824c94c0e44c572f0056c7c705a47e2c6c63e02e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-source-ak-delivered.log",
+      "bytes": 242,
+      "sha256": "15bcef445ef24786d7ca2e895ec2f30f8a4bac9c5f84170a48d11208d6e374a5",
+      "git_blob_sha1": "20b0c742d5e3007fa23fb73821e5d766892d28a3"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-source-ak.log",
+      "bytes": 242,
+      "sha256": "8659334496f4f17223ca71db5d40f1ed06313ba618996701e95d2fe8d5fe8dea",
+      "git_blob_sha1": "824c94c0e44c572f0056c7c705a47e2c6c63e02e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-source-ar-accepted.log",
+      "bytes": 242,
+      "sha256": "e8b9fec4aa213a08d32bd1ed882f94675dc93af10280f8f66661f0a4a699afa5",
+      "git_blob_sha1": "e95c82f4b001e63d498ef5aea1e818392ec5c51d"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/cold-source-ar.log",
+      "bytes": 261,
+      "sha256": "77e95b12957be40680a0414ce8ac78f805f9794b1dbeb3d93f6b08f2eed327c1",
+      "git_blob_sha1": "9c93124d2a77ce318339190d78a09fb0a055bb6c"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/delivered-cold-godot-acceptance.json",
+      "bytes": 199,
+      "sha256": "b063b37bd5b19d7bc6d13800c304b4c71b0794d54fe0feff7e0b8fc32133c227",
+      "git_blob_sha1": "5b068dd9043051d35643af11573283d6a9cc870b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/delivered-cold-godot-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/delivered-cold-godot-native-report.json",
+      "bytes": 830,
+      "sha256": "4e0144477ac39762e6590e720aabb05602b513d20f0f5c1b28aa3997bffce42a",
+      "git_blob_sha1": "0a382e1afb9c7f9745e631962087e417403d7ff3"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/delivered-cold-godot-native.log",
+      "bytes": 119,
+      "sha256": "aa98cdd43fb72940d3086dc8ec02f1848b91af095ed13bb3e30a38ce0965e2c5",
+      "git_blob_sha1": "12d567191abe0e4721b195ec1d7d89ab59641f7d"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/delivered-godot-acceptance.json",
+      "bytes": 199,
+      "sha256": "b063b37bd5b19d7bc6d13800c304b4c71b0794d54fe0feff7e0b8fc32133c227",
+      "git_blob_sha1": "5b068dd9043051d35643af11573283d6a9cc870b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/delivered-godot-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/delivered-godot-native-report.json",
+      "bytes": 830,
+      "sha256": "4e0144477ac39762e6590e720aabb05602b513d20f0f5c1b28aa3997bffce42a",
+      "git_blob_sha1": "0a382e1afb9c7f9745e631962087e417403d7ff3"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/delivered-godot-native.log",
+      "bytes": 119,
+      "sha256": "aa98cdd43fb72940d3086dc8ec02f1848b91af095ed13bb3e30a38ce0965e2c5",
+      "git_blob_sha1": "12d567191abe0e4721b195ec1d7d89ab59641f7d"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/enum.log",
+      "bytes": 225,
+      "sha256": "2e622033dd28ddad77a3042d80bbe36935b724cd48b842324751ddb4d76fc7c4",
+      "git_blob_sha1": "989029cae91f8454689b18d2dfe0daf90267b189"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/final2-cold-godot-acceptance.json",
+      "bytes": 199,
+      "sha256": "b063b37bd5b19d7bc6d13800c304b4c71b0794d54fe0feff7e0b8fc32133c227",
+      "git_blob_sha1": "5b068dd9043051d35643af11573283d6a9cc870b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/final2-cold-godot-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/final2-cold-godot-native-report.json",
+      "bytes": 830,
+      "sha256": "3e69699fdc488ea3e3eb214ed4afc619292468dc51b6436731d26e776a8b44cf",
+      "git_blob_sha1": "56debe8b241739c694ca1f85000f342803ad4af0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/final2-cold-godot-native.log",
+      "bytes": 119,
+      "sha256": "c43ee7ebc6fdfd67c8899309deeaa2261f35686e7dc875ceb1bc4efb9e23b6fe",
+      "git_blob_sha1": "c3bd8cca52db7570e585f0708d27dea449f61d65"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/final2-godot-acceptance.json",
+      "bytes": 199,
+      "sha256": "b063b37bd5b19d7bc6d13800c304b4c71b0794d54fe0feff7e0b8fc32133c227",
+      "git_blob_sha1": "5b068dd9043051d35643af11573283d6a9cc870b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/final2-godot-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/final2-godot-native-report.json",
+      "bytes": 830,
+      "sha256": "3e69699fdc488ea3e3eb214ed4afc619292468dc51b6436731d26e776a8b44cf",
+      "git_blob_sha1": "56debe8b241739c694ca1f85000f342803ad4af0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/final2-godot-native.log",
+      "bytes": 119,
+      "sha256": "c43ee7ebc6fdfd67c8899309deeaa2261f35686e7dc875ceb1bc4efb9e23b6fe",
+      "git_blob_sha1": "c3bd8cca52db7570e585f0708d27dea449f61d65"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/final2-graphic.log",
+      "bytes": 404,
+      "sha256": "f07a2cf861d7017b0da4e9f64d36fad41b488f88b6056c79163bc2c93ead291a",
+      "git_blob_sha1": "0d4bfef1ea3652353d5681e454751b889e4ae9d1"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/first-packaging-failure.txt",
+      "bytes": 239,
+      "sha256": "18070c1018ff2962a93c2f9f759af15b85955a02d624fb5f569a1d59bdb5f69d",
+      "git_blob_sha1": "d763cd85ac04bcfbeffa97a985a45e9e847009a0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-02-acceptance.json",
+      "bytes": 200,
+      "sha256": "30f02189fe679630ddd426e195a418ce0fd1b76d9357fd2204c4af21826ae0da",
+      "git_blob_sha1": "77b1a913ce05ca887999753d576115c053b88f01"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-02-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-02-native-report.json",
+      "bytes": 1142,
+      "sha256": "72c713a8e522e52eb6c0ef816de10f242d49820c518b80c936490287a951f0ba",
+      "git_blob_sha1": "8a2c9516a2f8ab8937b0664e19997efed5cf8a84"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-02-native.log",
+      "bytes": 419,
+      "sha256": "a415a8d0efe1deee2bd49ac5beda8af85e093c5a07562d41d85642aaa02a1bd2",
+      "git_blob_sha1": "9ceb41a2f4c7376fff7e56371c531ea304c35a4a"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-03-acceptance.json",
+      "bytes": 202,
+      "sha256": "0186a254a8beee9e1748510feccb8a89f3453f52e8ba4a9e172f123cd5d7b096",
+      "git_blob_sha1": "228735ed0828324bb9f5f39c9b52b9ba5112b24b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-03-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-03-native.log",
+      "bytes": 946,
+      "sha256": "517fea44dd027dff5e759dac2e04a97c7c88ab9b03b6f1bdb3f9530f1bd6792f",
+      "git_blob_sha1": "8cc7573926a8e167b8c49f5308a8a34328e94420"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-04-acceptance.json",
+      "bytes": 202,
+      "sha256": "0186a254a8beee9e1748510feccb8a89f3453f52e8ba4a9e172f123cd5d7b096",
+      "git_blob_sha1": "228735ed0828324bb9f5f39c9b52b9ba5112b24b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-04-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-04-native.log",
+      "bytes": 952,
+      "sha256": "11041cc69c01f15b89330c6dea04f676b50737bdaa78da7a576ab60a57530c5b",
+      "git_blob_sha1": "b96324e7ae7028d94dd51d2d93523dce0a31271f"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-05-acceptance.json",
+      "bytes": 200,
+      "sha256": "30f02189fe679630ddd426e195a418ce0fd1b76d9357fd2204c4af21826ae0da",
+      "git_blob_sha1": "77b1a913ce05ca887999753d576115c053b88f01"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-05-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-05-native-report.json",
+      "bytes": 890,
+      "sha256": "eba277eba51dc6457b5e813407baa527c1fa3472109e02eb55d06491066a18e6",
+      "git_blob_sha1": "a91532d4e18d1b0ba8ad0c75ba0b80d6ce5977ed"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-05-native.log",
+      "bytes": 175,
+      "sha256": "450e51e5b4a84ae2c7017d62026243c107522a1643b070c60c3e6735383b9ab5",
+      "git_blob_sha1": "9f6e7f9a8939ed94584dc1f953d6ddd31198ac0e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-06-acceptance.json",
+      "bytes": 199,
+      "sha256": "b063b37bd5b19d7bc6d13800c304b4c71b0794d54fe0feff7e0b8fc32133c227",
+      "git_blob_sha1": "5b068dd9043051d35643af11573283d6a9cc870b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-06-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-06-native-report.json",
+      "bytes": 830,
+      "sha256": "34f6dff951694eaa5763b43b61cf322f8223c3e8f1499c43daa2d63549174296",
+      "git_blob_sha1": "13ecbf96dc221ecb3a01510f0f990a7d9a1e9daf"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-06-native.log",
+      "bytes": 119,
+      "sha256": "ab36a167d56431dd96f02eddbd5cccc4eec3e5a5062c30003794d2354e78529e",
+      "git_blob_sha1": "ef68803db1ebb9c5cf830676ac95219eff4400d0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-07-acceptance.json",
+      "bytes": 199,
+      "sha256": "b063b37bd5b19d7bc6d13800c304b4c71b0794d54fe0feff7e0b8fc32133c227",
+      "git_blob_sha1": "5b068dd9043051d35643af11573283d6a9cc870b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-07-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-07-native-report.json",
+      "bytes": 830,
+      "sha256": "34f6dff951694eaa5763b43b61cf322f8223c3e8f1499c43daa2d63549174296",
+      "git_blob_sha1": "13ecbf96dc221ecb3a01510f0f990a7d9a1e9daf"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-07-native.log",
+      "bytes": 119,
+      "sha256": "ab36a167d56431dd96f02eddbd5cccc4eec3e5a5062c30003794d2354e78529e",
+      "git_blob_sha1": "ef68803db1ebb9c5cf830676ac95219eff4400d0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-08-acceptance.json",
+      "bytes": 199,
+      "sha256": "b063b37bd5b19d7bc6d13800c304b4c71b0794d54fe0feff7e0b8fc32133c227",
+      "git_blob_sha1": "5b068dd9043051d35643af11573283d6a9cc870b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-08-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-08-native-report.json",
+      "bytes": 830,
+      "sha256": "e77ec4fe206c323ec04b93e8cf67a47f2e844a14945d40e7f77f129ae2fadab6",
+      "git_blob_sha1": "97decf743acb215bcc840d825bd1c7370fad76f0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-08-native.log",
+      "bytes": 119,
+      "sha256": "ab36a167d56431dd96f02eddbd5cccc4eec3e5a5062c30003794d2354e78529e",
+      "git_blob_sha1": "ef68803db1ebb9c5cf830676ac95219eff4400d0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-final-acceptance.json",
+      "bytes": 199,
+      "sha256": "b063b37bd5b19d7bc6d13800c304b4c71b0794d54fe0feff7e0b8fc32133c227",
+      "git_blob_sha1": "5b068dd9043051d35643af11573283d6a9cc870b"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-final-import.log",
+      "bytes": 6863,
+      "sha256": "38a2ad0e832cbadd101a5d2fe5a1e1175ab6b1bc41e03651dd8cf1d984c0f400",
+      "git_blob_sha1": "b6ca08d530dfd1a9e1e3e5c9f78477bc250881ca"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-final-native-report.json",
+      "bytes": 830,
+      "sha256": "e53a414cd155284723cdbbdcede66ae8f9151462373b5cfd63bc8d84bbf9643d",
+      "git_blob_sha1": "8f0297027920f5b9879f6fcdfbb2f714c0985b69"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/godot-final-native.log",
+      "bytes": 119,
+      "sha256": "c388d6c965aa2c06983865eee8e898bea85b024a50840e4ace8aca5a49a0017a",
+      "git_blob_sha1": "0859017be710dfb8f03af5475fe3b710cc7f91a0"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ak-01.log",
+      "bytes": 301,
+      "sha256": "3c2b000c0a5f9c13dc974980eadf200dd2cddded139eff0ecb5a847c5ac8ae99",
+      "git_blob_sha1": "f38c5c9e0ea9754267295cc9f0fa9a37c22bcc8f"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ak-02.log",
+      "bytes": 239,
+      "sha256": "427367ed8a924a75f418fbfc5bb8b751865d39ad348f8de3dd342558ba30acc6",
+      "git_blob_sha1": "7bcf7e2c30f1ebfaac841839e0400a90e16a2b9a"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ak-03.log",
+      "bytes": 239,
+      "sha256": "427367ed8a924a75f418fbfc5bb8b751865d39ad348f8de3dd342558ba30acc6",
+      "git_blob_sha1": "7bcf7e2c30f1ebfaac841839e0400a90e16a2b9a"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ak-05.log",
+      "bytes": 239,
+      "sha256": "427367ed8a924a75f418fbfc5bb8b751865d39ad348f8de3dd342558ba30acc6",
+      "git_blob_sha1": "7bcf7e2c30f1ebfaac841839e0400a90e16a2b9a"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ak-accepted.log",
+      "bytes": 239,
+      "sha256": "cf4afce45643fd8f49f4d20d29a950d7f08b0d0627f383ee9ed5483e685285b4",
+      "git_blob_sha1": "bb3134178fbd42fb6f701e5fa9b5d3b6e81c411a"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ak-delivered.log",
+      "bytes": 239,
+      "sha256": "22be8b698c5d7ad3078b104ebd0ec2fbd8ee5c4859bb60c73333a7f1d0ac41e9",
+      "git_blob_sha1": "9f968745f24407b1091c97260fe8f2a94ac99ba2"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ak-final.log",
+      "bytes": 239,
+      "sha256": "427367ed8a924a75f418fbfc5bb8b751865d39ad348f8de3dd342558ba30acc6",
+      "git_blob_sha1": "7bcf7e2c30f1ebfaac841839e0400a90e16a2b9a"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ar-01.log",
+      "bytes": 239,
+      "sha256": "982dfd438e101de097e2ecac9e3587f091fa36813e227ecda894219ac08567e0",
+      "git_blob_sha1": "d9ba9c5f9dee4d17bb84c0ae5978abe52228b625"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ar-03.log",
+      "bytes": 248,
+      "sha256": "597c97b225f1dbd916dbeb9b6c98af07a24eeee8113157e93f4bb2a92250a2ce",
+      "git_blob_sha1": "d68ceece505f3c2ba6a5ee559172c72ce40610ee"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ar-04.log",
+      "bytes": 239,
+      "sha256": "982dfd438e101de097e2ecac9e3587f091fa36813e227ecda894219ac08567e0",
+      "git_blob_sha1": "d9ba9c5f9dee4d17bb84c0ae5978abe52228b625"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ar-05.log",
+      "bytes": 239,
+      "sha256": "982dfd438e101de097e2ecac9e3587f091fa36813e227ecda894219ac08567e0",
+      "git_blob_sha1": "d9ba9c5f9dee4d17bb84c0ae5978abe52228b625"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ar-06.log",
+      "bytes": 258,
+      "sha256": "7ad1fee1535ec64659e49dafdb3de76302f5b06226a1a4e5edacd16ae2727ca1",
+      "git_blob_sha1": "26c4a5484d7fb6347a9915b6dfdd7b9a7d5f3de2"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ar-07.log",
+      "bytes": 239,
+      "sha256": "982dfd438e101de097e2ecac9e3587f091fa36813e227ecda894219ac08567e0",
+      "git_blob_sha1": "d9ba9c5f9dee4d17bb84c0ae5978abe52228b625"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ar-accepted.log",
+      "bytes": 239,
+      "sha256": "1fe80e665423c17423bf5b173836052582e15fa529fdb20f7dc129a8062eb2f2",
+      "git_blob_sha1": "b870e756acac6b4bd2434d72b0c1aabf2110eed4"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/runs/source-ar-final.log",
+      "bytes": 258,
+      "sha256": "7ad1fee1535ec64659e49dafdb3de76302f5b06226a1a4e5edacd16ae2727ca1",
+      "git_blob_sha1": "26c4a5484d7fb6347a9915b6dfdd7b9a7d5f3de2"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ak-detail.svg",
+      "bytes": 707262,
+      "sha256": "de77d43261bace9667b6646a72828339c055d852e3176b72dd72b250bfecaa25",
+      "git_blob_sha1": "5f2574725404a4eb2f1c74cd0c3549657eacafa2"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ak-hero-out.svg",
+      "bytes": 264670,
+      "sha256": "23ecbe759a590a30c5c124296aab4873ff0cb6c5ea08fe1a18f3b60fa1763507",
+      "git_blob_sha1": "c3ca5a0dfa741b52be7e818843d7c0af2d02217e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ak-hero.svg",
+      "bytes": 414202,
+      "sha256": "fd7abd9d5d63b5d23018691888b46370f84f50b1300aadd9b46c3e9d02e9b25f",
+      "git_blob_sha1": "a54238a26a3a73e0288f86135492d619a459a022"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ak-side.svg",
+      "bytes": 370054,
+      "sha256": "143c3d7e59ab7848f92b87eb700cf00b55dd82daa85a5932bf03141566ceccef",
+      "git_blob_sha1": "1ab8766f001e8dc69efd502c3f7b2e999391888f"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ak-top.svg",
+      "bytes": 213430,
+      "sha256": "5566b5d59eb4e54bf81f9550d3217e8929d6118b3ee8d44238a21c671ddeaaaa",
+      "git_blob_sha1": "ce91e1285917b312a349732f2dbf419bdcf3d4b9"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ak-well.svg",
+      "bytes": 654730,
+      "sha256": "df9789b9c7f99fcbcf2f558a6985ba51779a1b21617b6ea4cc1e0ba52d52b343",
+      "git_blob_sha1": "34daeb77aa85440a1ea1c619c553621debc5ba36"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ar-detail.svg",
+      "bytes": 713950,
+      "sha256": "94324f635b265f2519747b2f3e1025205db31b39f650ee7c6ce61c2d5a456d52",
+      "git_blob_sha1": "0e43622757fdaad7bc6da659f78cfb7543dc4f1f"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ar-hero-out.svg",
+      "bytes": 256194,
+      "sha256": "d4d39c96677b546188cb46ead66a672234f6d5034c45c85a01bc21ff286c1c0b",
+      "git_blob_sha1": "7651456758fd0feb1b0f2c36a943c9d9346eb439"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ar-hero.svg",
+      "bytes": 400730,
+      "sha256": "25dfca40ccfb2a85ba98f33323ffdc179b643ec3688814d4fa590c37b4eeaf51",
+      "git_blob_sha1": "37974f3e5e03039b301a01931c22c125dcaa9db8"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ar-side.svg",
+      "bytes": 339102,
+      "sha256": "e052a6095c79ddd0d14d59d203586b87b5047d3adceec88e95e5a2db1a13cfc1",
+      "git_blob_sha1": "205f0dc61b7a67d961b8a2e08ac86ba6f5e9e446"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ar-top.svg",
+      "bytes": 234290,
+      "sha256": "ce98035a177c96b16e44863bffba335538957312f401b837d183f7af39c7b58f",
+      "git_blob_sha1": "8d62f5a0bd596c18b75bf67c0ff5b4d7d585f38e"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/views/ar-well.svg",
+      "bytes": 671170,
+      "sha256": "5ef4d9636c3325233731ec5b509e5b0afe0c81e4ad537b740aa17bd7c2d40c04",
+      "git_blob_sha1": "d9aebfd92685f7d0e45447ccd196bce90be13e2a"
+    },
+    {
+      "path": "docs/qa/weapon-realism-v1/visual-review.json",
+      "bytes": 6350,
+      "sha256": "6018bb8844c20eecf219c6393e137a3fffe660749a7e28da1d3a3135c8c23f10",
+      "git_blob_sha1": "7e76121eee18272dcd2048831931aee786c5717f"
+    }
+  ],
+  "scope": "Next commit adds this audit record only; model bytes and interfaces unchanged."
+}

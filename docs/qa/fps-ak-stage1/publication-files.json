@@ -1,0 +1,186 @@
+{
+  "scripts/fps/ak/fps_reddot.gdshader": {
+    "sha256": "7be477144304da974d4a2a4b4f88b612109cac61a6fc7c6f701921676ec306b2",
+    "git_blob_sha1": "d79449ac496817d3526025955fd85fe7e9e116d5"
+  },
+  "scripts/fps/ak/fps_ak_view.gd": {
+    "sha256": "cb55d4aaa8ed291a4079f681da923be69620a24cdb228a56c1e6b2ec9dc13a60",
+    "git_blob_sha1": "956921004a590c58720d49d317f53c41411db48c"
+  },
+  "scripts/fps/ak/fps_ak_lab.gd": {
+    "sha256": "c82d15d4fffbf325634e6ddc68e1587df2e46a871aabb96baaf124a6c5abcc8e",
+    "git_blob_sha1": "4413704e98764f8a64fac64ff26c9b36a4e46a62"
+  },
+  "tools/fps/export_fps_poses.gd": {
+    "sha256": "110fc7ad184ae1cd1700cb0ceb53b461396a54de417f2ddb8c31edb05534f02d",
+    "git_blob_sha1": "037441bd35bc3e8fdc8abae1557c35e8a2143eda"
+  },
+  "tools/fps/build_fps_ak_stage1.py": {
+    "sha256": "21dd371f0bab0c488f6764388a8022d9623e2abfbcb38723eede926c52715828",
+    "git_blob_sha1": "a1c73e444b5c88a64f2abac856beef7f78dd4b6b"
+  },
+  "tools/fps/accept_fps_ak.py": {
+    "sha256": "f142bdc9380eb25e4aaf3d989aedf34e1e7e6aaea38383556ad2d80b9884f465",
+    "git_blob_sha1": "b7009e403884b9312ae558ee65c6f14f4fa060ed"
+  },
+  "tools/fps/audit_fps_recording.py": {
+    "sha256": "2a47aecca4b4451413f4dabae5fd20791aa126e6f886c5c31173b4350ec43611",
+    "git_blob_sha1": "08b80ac3f11bcab615ee2c9bc50d74e1c561ddbf"
+  },
+  "tools/fps/make_fps_gif.py": {
+    "sha256": "7ac27befe8679f3aa36d58a5782f21aecacd5c1f742417cb56b40a9737f5c4e3",
+    "git_blob_sha1": "fb5c6dfea7343c741625aaa8e2e5baff257b56dc"
+  },
+  "tests/verify_fps_ak.gd": {
+    "sha256": "61952a6fe8323186ed4d48645deb40ca629a521cbdf35a64231389d0aa966c03",
+    "git_blob_sha1": "aad26caf0e0f13205a65abfdef991220c682ecc8"
+  },
+  "tests/verify_fps_ak.tscn": {
+    "sha256": "ce39de94a1bf58aa5e70bf492dbf20f29ec321fc82920aec00b1d72bc5388b26",
+    "git_blob_sha1": "a8daa94d918d0d698049e4357b5c592abc718937"
+  },
+  "scenes/labs/fps_ak_reddot_lab.tscn": {
+    "sha256": "4fa91964e983d1d9b82b66fe1e38b71d168471cdcb7052085960ef3ed1b1700f",
+    "git_blob_sha1": "1759d2c5e5f5f83585cbb70e28319cf00cc08d61"
+  },
+  "start-fps-ak-reddot-lab.bat": {
+    "sha256": "171332b12cb434c62be984e11c0d7e05912d3864ffca5ee6d46b803207db654e",
+    "git_blob_sha1": "827635586f4c03f1835eae1bcd6b620797f887ca"
+  },
+  "docs/FPS-AK-STAGE1.md": {
+    "sha256": "0f81138047364b9a4797f227cae8db46a262969afdbd7db18550b24b0c987c5c",
+    "git_blob_sha1": "c8d27b9d35d9c718971e490409182c1dd484cb57"
+  },
+  "docs/REFACTOR-2026-10.md": {
+    "sha256": "e5da3fab7d7ebdd04a59333a068a4830813d1353904fcce90cb379a92eac3ffd",
+    "git_blob_sha1": "0696f2b2f51542a41d19e33203a1a87a0182bf94"
+  },
+  "docs/CHARACTER-V2-STUDY.md": {
+    "sha256": "84faf85e3b677499e8c667c04d73760a779001b746e843d4938f1a273a0468a6",
+    "git_blob_sha1": "7eeed55ff5320c3793548a7a173f6d840e6cc510"
+  },
+  "docs/WEAPON-REALISM-V1-INTERFACE.md": {
+    "sha256": "bfe25962ac37242f1ea8a4f01599a6a6a6c2c9827742b4d973cbae0e3f0564b3",
+    "git_blob_sha1": "d1613547d928d240cadf0bb89cf5adc321ea79f6"
+  },
+  "docs/DEVELOPMENT-PLAN-2026-10-14.md": {
+    "sha256": "c8b6b5858300a6323264a7eca0724aa2aa20c6d7e878607bc568af6dc75c5433",
+    "git_blob_sha1": "d90aaabaf4909b5d9e82f077211f26ea968e585d"
+  },
+  "docs/qa/fps-ak-stage1/README.md": {
+    "sha256": "adc4bee9dfe4c1c32ed05ddcf3c985a8e1ab321ef2a42911a1765c8fdfcb114e",
+    "git_blob_sha1": "6c1c03d2ef8a24e2a8e431d21d495f603376e5f7"
+  },
+  "docs/qa/fps-ak-stage1/checkpoint-first.json": {
+    "sha256": "4e7711c6503631ff30a08c53dd88ea0cd6e89f679a516cd471a1e2856276d45a",
+    "git_blob_sha1": "295eaf642edb1741069ddd3dc9e60117183f4c8e"
+  },
+  "docs/qa/fps-ak-stage1/render-first-failed.log": {
+    "sha256": "39786d469e2d4927f06fb3e0787d3340f4d1e71aa64101cabd8b6c89db92cb9e",
+    "git_blob_sha1": "bb49a6530f96992381860cd5db0c95e148206e38"
+  },
+  "docs/qa/fps-ak-stage1/blender-first.log": {
+    "sha256": "d5a2259f3abdfe3a373525a41f193fc6e80c8ec514204587c277d248c2dccbb5",
+    "git_blob_sha1": "9de1b11200089183106f20c9e9f21eb44ca6d8b1"
+  },
+  "docs/qa/fps-ak-stage1/cold-summary.json": {
+    "sha256": "401c8af7b6e9b966f62f324f84b394db390e22b485d99840abf1a0ec4a29baa6",
+    "git_blob_sha1": "9144262feebd9239e7f62f2152284feb020a80a3"
+  },
+  "docs/qa/fps-ak-stage1/cold-behavior.json": {
+    "sha256": "0ca8e19fa736adf1fdd4622e7979d61c412eab20e37660721bd3b1cde5c691a9",
+    "git_blob_sha1": "755a86d327bd866c941347333529bbd781c81f0c"
+  },
+  "docs/qa/fps-ak-stage1/cold-import.log": {
+    "sha256": "4cc8cfdc9e39826bb01ae3c558f028e4cf3a0d5a84fbd490ddfa81e7c852b16c",
+    "git_blob_sha1": "8e829998586bd18b03e24412701c494c9e05b3b0"
+  },
+  "docs/qa/fps-ak-stage1/cold-behavior.log": {
+    "sha256": "29a9b4bbf3c9ed9a70a27391aef0d9abee19c386f0438dd6f9782e31f338d91a",
+    "git_blob_sha1": "fbf4844fbcb78078cb2feb7152c04dc62ff64597"
+  },
+  "docs/qa/fps-ak-stage1/blender-final.log": {
+    "sha256": "38cb878523f72754c29b6486526136506929b82431b86a5ea266bcc2471f79d8",
+    "git_blob_sha1": "6fd56fc7c4634b14a192876638a89c300337a5f1"
+  },
+  "docs/qa/fps-ak-stage1/render-delivery.log": {
+    "sha256": "89306f00ab9283d2a89d94b2d3e0b5a38d1c0611768a03d04bfa0f7d4860f4b6",
+    "git_blob_sha1": "2f4ffa9f6a9c99d9eb7d50278d4c5de2d9770246"
+  },
+  "docs/qa/fps-ak-stage1/rendered-delivery.json": {
+    "sha256": "5feacfeb3f58dd7ec6a89978271943921702bcc8378bfc3955ec671b2c281656",
+    "git_blob_sha1": "071bb141aece4aebe2c94e2204edf8a4d9909c94"
+  },
+  "docs/qa/fps-ak-stage1/rendered-first-negative.json": {
+    "sha256": "54ebccf14364e70b2da823eca1b875936d92fbfd709cd49cd1ff45eda7dfc014",
+    "git_blob_sha1": "fe063506c2c78f3f1398da9de68acde94f5d7bd2"
+  },
+  "docs/qa/fps-ak-stage1/bake-30fps-failed.json": {
+    "sha256": "24b3006ecb4c819e0c1ddfd3a8ef0aa85d52efcaa255371a73ee823c6ac5220d",
+    "git_blob_sha1": "77073a1b4c5692259936e9044bee4781528462b6"
+  },
+  "docs/qa/fps-ak-stage1/bake-30fps-failed.log": {
+    "sha256": "bf425ab958590895b80ae26b9d495eb06d182b922f50cbfcdcf7d9d58a85baf8",
+    "git_blob_sha1": "afba03c3358e18fe7b255722fd2ac1bbfd43d2e6"
+  },
+  "docs/qa/fps-ak-stage1/lens-diagnostic.log": {
+    "sha256": "49a8a7369c8f3f2422a04038576e1ed07aec34174105f16a04cbdcf4d832d0af",
+    "git_blob_sha1": "cf5a532aac5c8832e4fa2afd489b0dc5e82fb12e"
+  },
+  "docs/qa/fps-ak-stage1/worldray-shader-failed.gdshader": {
+    "sha256": "cb2450a9387a91f88f48398dfb7c52d76a936b75551a4ef08dab752cb31853d2",
+    "git_blob_sha1": "205c7b9e9b86f80f14e60133cb3178abbd227c0a"
+  },
+  "docs/qa/fps-ak-stage1/cold-texture-first-failed.log": {
+    "sha256": "9aa2850e0f7afc6044d3266a59b4dd6faacc4872be3db94e57fe40101e785071",
+    "git_blob_sha1": "0fc20a9f6d8d9e85c57789b35a80369016b4e5fd"
+  },
+  "docs/qa/fps-ak-stage1/capture.json": {
+    "sha256": "57e3051dedd65f5fdade2af8a9bc71f64c40cb3aec77ac74901772ad1b844ee0",
+    "git_blob_sha1": "de0ceb93fbf412bc9a81677a60522c51fb25084e"
+  },
+  "docs/qa/fps-ak-stage1/frame-0000.svg": {
+    "sha256": "e397b50d494705bef463695858b3920e507abe677fc6f62f71ff368e8b6d43c6",
+    "git_blob_sha1": "bc8601ca304ad1a2f5824ae7d69414dec1605171"
+  },
+  "docs/qa/fps-ak-stage1/frame-0050.svg": {
+    "sha256": "aa54e6eb2a130b67fff1ed5a0b4b305526588221dc85f7844da8ee2ecac88630",
+    "git_blob_sha1": "745ebdf2142266738bda29f2a56661e99e11320b"
+  },
+  "docs/qa/fps-ak-stage1/frame-0092.svg": {
+    "sha256": "f2ce87b1c32a6e873465e7fb6bc16988f607135bab72414180787d8fb7d2dc03",
+    "git_blob_sha1": "ec76db4b164a340924645ae1471555de81c98997"
+  },
+  "docs/qa/fps-ak-stage1/frame-0190.svg": {
+    "sha256": "f30f20234a582ed0fadb3dc90aa1616453826819c456d34a5d61c7adcc525bcc",
+    "git_blob_sha1": "fe573d91823a9ef7dd50381e6fa97780c02805b7"
+  },
+  "docs/qa/fps-ak-stage1/visual-review.json": {
+    "sha256": "2eda7167fe72421e24c7de6e0c085e416e7462d331fb65a1f9e2da92a6e52c6b",
+    "git_blob_sha1": "4cdee20541c8e7db2af8be2f4098e7c8571cb06a"
+  },
+  "assets/fps/ak/arms_ads.gltf": {
+    "sha256": "d5d373cded36f9647d83612e6e7ba0d4e57f16bf5c29cce1c7e988b7c32c63a4",
+    "git_blob_sha1": "4d72312e1748e823ce1d5ae497b791a7bb0f6630"
+  },
+  "assets/fps/ak/arms_ads.gltf.import": {
+    "sha256": "bffa7eceac988993f1ee3f8451c016b6341b3065e3949efa61961a2ee9407dec",
+    "git_blob_sha1": "91c59f72f6b126ad38092be08be70634f54de7dd"
+  },
+  "assets/fps/ak/reddot_body.gltf": {
+    "sha256": "5a89b65e909c9f17daf0d771fa73e27ac55de3da8605ae998f6f9ea4f15c4f97",
+    "git_blob_sha1": "b1897f481d88059a5566f282881fab493afd1d8a"
+  },
+  "assets/fps/ak/authoring-report.json": {
+    "sha256": "33ec0737fddb42e2a9e5925e2d1c69e1729150bea8c1686e88b2ee23fdce6b35",
+    "git_blob_sha1": "36f30163ef9b15f89b76b9768e25ee69d48c4bf6"
+  },
+  "assets/fps/ak/bake-reference.json": {
+    "sha256": "719f759bc9f2de1af8d6d6f4f26bda23f20af0b037aabf12ddc004a799eb9012",
+    "git_blob_sha1": "0b0fdcfbbe2d5ada748edd9f886dd2c55f8e7c79"
+  },
+  "docs/qa/fps-ak-stage1/gif-encoding.json": {
+    "sha256": "482cf1302404fe9af10b5aaffb6ae69f521cba51db0f9beb9c2feffbd27deeff",
+    "git_blob_sha1": "d75177aa34482f08e6e9af86a089eaefc2839aba"
+  }
+}

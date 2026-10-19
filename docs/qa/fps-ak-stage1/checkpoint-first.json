@@ -1,0 +1,33 @@
+{
+  "stage": "first implementation, failed acceptance",
+  "frames": 240,
+  "solver_failures": [
+    "R at 0.1667: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.57068419456482, \"limit\": 0.53682281076908 }",
+    "R at 0.3333: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.5907427072525, \"limit\": 0.47327218949795 }",
+    "L at 0.3333: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.66538602113724, \"limit\": 0.62392330169678 }",
+    "R at 0.4167: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.58477687835693, \"limit\": 0.53031286597252 }",
+    "L at 0.4167: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.64534920454025, \"limit\": 0.53063300251961 }",
+    "R at 0.5000: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.57877629995346, \"limit\": 0.53026801347733 }",
+    "L at 0.5000: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.62412011623383, \"limit\": 0.53060591220856 }",
+    "R at 0.5833: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.57311618328094, \"limit\": 0.53030472993851 }",
+    "L at 0.5833: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.6028915643692, \"limit\": 0.53058674931526 }",
+    "R at 0.6667: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.56809669733047, \"limit\": 0.53034818172455 }",
+    "L at 0.6667: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.5828577876091, \"limit\": 0.53057613968849 }",
+    "R at 0.7500: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.56394171714783, \"limit\": 0.5303847193718 }",
+    "L at 0.7500: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.56521010398865, \"limit\": 0.53056305646896 }",
+    "R at 0.8333: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.56081247329712, \"limit\": 0.53039765357971 }",
+    "L at 0.8333: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.5511377453804, \"limit\": 0.53055539727211 }",
+    "R at 0.9167: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.55883276462555, \"limit\": 0.53041243553162 }",
+    "L at 0.9167: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.54182600975037, \"limit\": 0.53055974841118 }",
+    "R at 1.0000: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.55813479423523, \"limit\": 0.53038176894188 }",
+    "L at 1.0000: { \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.53845888376236, \"limit\": 0.53057384490967 }"
+  ],
+  "scope": "isolated first-person only; no reload/fire/player integration",
+  "visual_failures": [
+    "reticle red pixels absent at aligned frame50",
+    "overbright room and low contrast footer",
+    "viewmodel composition not accepted"
+  ],
+  "blender": "4.5.3 LTS / hash67807e1800cc",
+  "blender_archive_sha256": "975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845"
+}

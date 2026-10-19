@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 24.2.6 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+LENS_DIAG position=(0.0, 1.62, 2.626) layer=512 visible=true eye=(0.0, 1.62, 3.0) forward=(0.0, 0.0, -1.0) uniform_eye=(0.0, 1.62, 3.0)
+SHADER_CASE forward (1.0, 0.1255, 0.102, 1.0)
+SHADER_CASE distance (1.0, 0.0824, 0.0941, 1.0)
+SHADER_CASE aperture (1.0, 0.1255, 0.102, 1.0)
+SHADER_CASE ray (0.6392, 0.6392, 0.0, 1.0)
+SHADER_CASE large (1.0, 0.1255, 0.102, 1.0)
