@@ -4,6 +4,9 @@ extends Node
 signal frozen(reason: String)
 const JointDamping=preload("res://scripts/characters/ragdoll/joint_damping.gd")
 var _damping_pairs:Array=[]
+# Private bit for the isolated death laboratory, not a production layer migration.
+const ARM_SELF_LAYER := 1 << 19
+const SELF_GROUP := "isolated_v2_death_self_collision"
 const PROFILE_PATH := "res://data/characters/ragdoll_v2.json"
 const REST_LINEAR := 0.05
 const REST_ANGULAR := 0.1
@@ -145,7 +148,7 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
         body.angular_damp = 3.0
         body.can_sleep = true
         body.collision_layer = 0
-        body.collision_mask = 1 | 4
+        body.collision_mask = 1 | 4 | ARM_SELF_LAYER
         body.joint_type = PhysicalBone3D.JOINT_TYPE_NONE
         var collision := CollisionShape3D.new()
         if entry.has("box_size"):
@@ -166,11 +169,20 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
         PhysicsServer3D.body_set_enable_continuous_collision_detection(body.get_rid(), true)
         bodies[String(entry.part)] = body
     _bind_joints_current_pose()
-    # No self-collisions. Shapes deliberately overlap at anatomical joints.
-    for body: PhysicalBone3D in bodies.values():
-        for other: PhysicalBone3D in bodies.values():
-            if body != other:
-                body.add_collision_exception_with(other)
+    # Only non-adjacent arm/torso pairs collide. Adjacent joints deliberately
+    # overlap and must remain excluded; enabling the full skeleton explodes it.
+    for part in bodies:
+        for other_part in bodies:
+            if part != other_part and not arm_torso_pair(part, other_part):
+                bodies[part].add_collision_exception_with(bodies[other_part])
+    # This private layer must not turn different corpses into colliding piles.
+    # Configure-time cross-controller exclusions keep the original isolation.
+    for other in get_tree().get_nodes_in_group(SELF_GROUP):
+        for body: PhysicalBone3D in bodies.values():
+            for foreign: PhysicalBone3D in other.bodies.values():
+                body.add_collision_exception_with(foreign)
+                foreign.add_collision_exception_with(body)
+    add_to_group(SELF_GROUP)
     for entry:Dictionary in profile.segments:
         var child:PhysicalBone3D=bodies[String(entry.part)]
         var parent_id:=skeleton.get_bone_parent(child.get_bone_id())
@@ -192,6 +204,15 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
     state = "animated"
     set_physics_process(false)
     return ""
+
+static func arm_torso_pair(a: String, b: String) -> bool:
+    if a in ["pelvis", "abdomen", "chest"]:
+        var swap := a
+        a = b
+        b = swap
+    if not b in ["pelvis", "abdomen", "chest"]:return false
+    if a.begins_with("forearm_") or a.begins_with("hand_"):return true
+    return a.begins_with("upperarm_") and b != "chest"
 
 func _bind_joints_current_pose() -> void:
     # PhysicalBone stores parent-local joint frames at construction time.
@@ -272,6 +293,8 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
     _base_pose.clear()
     for i in skeleton.get_bone_count():
         _base_pose.append(skeleton.get_bone_pose(i))
+    for body: PhysicalBone3D in bodies.values():
+        body.collision_layer = ARM_SELF_LAYER
     simulator.active = true
     simulator.physical_bones_start_simulation()
     for body: PhysicalBone3D in bodies.values():

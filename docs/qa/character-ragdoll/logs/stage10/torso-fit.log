@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FOOT pelvis points=904 bounds=[P: (-0.191, 0.843623, -0.135), S: (0.415, 0.235858, 0.291222)] center_offset=(0.0165, 0.017498, 0.077197)
+FOOT spine03 points=1319 bounds=[P: (-0.186, 1.0965, -0.142), S: (0.372, 0.251023, 0.436463)] center_offset=(0.0, 0.100874, 0.094632)
+FOOT spine01 points=6455 bounds=[P: (-0.175977, 1.151, -0.166), S: (0.336593, 0.373, 0.381)] center_offset=(-0.007681, 0.006624, 0.078103)

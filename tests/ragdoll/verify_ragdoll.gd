@@ -90,7 +90,7 @@ func run() -> void:
     for b: PhysicalBone3D in rig.bodies.values():
         total += b.mass
         check(b.get_bone_id()>=0,"actual bone binding "+String(b.name))
-        check(b.collision_layer==0 and b.collision_mask==5,"isolated legacy masks "+String(b.name))
+        check(b.collision_layer==0 and b.collision_mask==(5 | Ragdoll.ARM_SELF_LAYER),"legacy world/door mask plus isolated arm self layer "+String(b.name))
     check(absf(total-float(gate.mass_kg))<.001,"80kg")
     check(rig.configure(fixture.skeleton,fixture.animation_player)=="already_configured","reject double configure")
     check(rig.begin_death(Vector3.ZERO,"missing",Vector3.ZERO,Vector3.ZERO)=="invalid_impact","invalid impact leaves animation")

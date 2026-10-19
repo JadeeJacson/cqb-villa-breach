@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INITIAL_CONTACT yaw=0.0 delay=0 side=0 max_depth=0.01046639680862 first_contact=6
+INITIAL_CONTACT yaw=0.0 delay=0 side=1 max_depth=0.01048016175628 first_contact=6
+INITIAL_CONTACT yaw=0.0 delay=6 side=0 max_depth=0.01046641170979 first_contact=5
+INITIAL_CONTACT yaw=0.0 delay=6 side=1 max_depth=0.0104801543057 first_contact=5
+INITIAL_CONTACT yaw=1.1 delay=0 side=0 max_depth=0.01046643406153 first_contact=6
+INITIAL_CONTACT yaw=1.1 delay=0 side=1 max_depth=0.01048010587692 first_contact=6
+INITIAL_CONTACT yaw=1.1 delay=6 side=0 max_depth=0.01046409830451 first_contact=5
+INITIAL_CONTACT yaw=1.1 delay=6 side=1 max_depth=0.01044127717614 first_contact=5
+INITIAL_CONTACT_DONE checks=32 failures=0
