@@ -3,6 +3,7 @@ extends "res://scripts/characters/hold/hold_input.gd"
 ## AnimationPlayer remains the ONLY visible bone writer. Bridge keys are prepared on a detached solver.
 const PoseSolver=preload("res://scripts/characters/hold/pose_solver.gd")
 const HOLD_ROOT="res://assets/characters/hold/"
+const DIAGNOSTIC=["kneel_hands_up","cuffed_idle","finger_articulation"]
 const ARMED=["ready_idle","aim_idle","walk_ready","crouch_ready","crouch_walk","look_scan","crouch_aim"]
 var hold_initialized:=false
 var transitioning:=false
@@ -19,7 +20,7 @@ func _ready() -> void:
     var definition:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(HOLD_ROOT+"animations.json"))
     if definition.is_empty():_fail("Missing hold animations");return
     var library:=AnimationLibrary.new()
-    for clip:String in ARMED:
+    for clip:String in ARMED+DIAGNOSTIC:
         if not definition.clips.has(clip):_fail("Missing hold clip: "+clip);return
         var path:String=HOLD_ROOT+definition.clips[clip].path
         if FileAccess.get_sha256(path)!=definition.clips[clip].sha256:_fail("Changed hold clip: "+clip);return
@@ -33,7 +34,8 @@ func _ready() -> void:
     animation_player.add_animation_library("bridge",_bridge_library)
     animation_player.animation_finished.connect(_on_animation_finished)
     var scratch:=PoseSolver.clone_skeleton(skeleton)
-    for clip:String in ARMED:pose_cache[clip]=_pose_at(animation_player.get_animation("hold/"+clip),0.0,scratch)
+    add_child(scratch)
+    for clip:String in ARMED+DIAGNOSTIC:pose_cache[clip]=_pose_at(animation_player.get_animation("hold/"+clip),0.0,scratch)
     scratch.free()
     hold_initialized=true
     play_study_clip("ready_idle",0.0)
@@ -55,11 +57,13 @@ func _pose_at(animation:Animation,time:float,scratch:Skeleton3D) -> Array[Transf
 func play_study_clip(clip:String,blend_seconds:=0.12) -> bool:
     if not hold_initialized:return super.play_study_clip(clip,blend_seconds)
     if clip not in ARMED:
-        # Non-armed clips are explicitly diagnostic cuts, not fake holster/arrest transitions.
-        if blend_seconds>0.0:return false
-        if not animation_player.has_animation(clip):return false
-        transitioning=false;bridge_target=""
-        return super.play_study_clip(clip,0.0)
+        # Explicit diagnostic cut; no claimed holster/arrest transition.
+        if blend_seconds>0.0 or clip not in DIAGNOSTIC:return false
+        transitioning=false;bridge_target="";current_clip=clip
+        for mesh:MeshInstance3D in weapon_meshes:mesh.visible=false
+        for mesh:MeshInstance3D in cuff_meshes:mesh.visible=clip=="cuffed_idle"
+        animation_player.play("hold/"+clip,0.0);animation_player.advance(0.0)
+        return true
     if blend_seconds>0.0:return request_armed_state(clip,blend_seconds)
     transitioning=false;bridge_target="";current_clip=clip
     for mesh:MeshInstance3D in weapon_meshes:mesh.visible=true
@@ -75,6 +79,7 @@ func request_armed_state(clip:String,duration:=0.32) -> bool:
     var source:Array[Transform3D]=PoseSolver.snapshot(skeleton)
     var target:Array[Transform3D]=pose_cache[clip]
     var scratch:=PoseSolver.clone_skeleton(skeleton)
+    add_child(scratch)
     var source_frames:=_limb_frames(scratch)
     PoseSolver.apply(scratch,target)
     var target_frames:=_limb_frames(scratch)

@@ -28,12 +28,11 @@ def main():
   # Only original stock vertices; do not touch barrel, receiver, sights, grip or textures.
   drop=.075*keep
   moved=posed.copy();moved[:,1]-=drop
-  moved[:,2]-=np.clip((.338-posed[:,2])/.135,0,1)*.06*keep
+  moved[:,0]=np.where(keep,-.145+(posed[:,0]+.145)*.30,moved[:,0])
   out=(moved-M[:3,3])@inv[:3,:3].T
   normals=read(p['attributes']['NORMAL']);world_n=normals@np.linalg.inv(M[:3,:3])
-  # The extended stock has z scale 1+.06/.135; transform normals inversely.
-  stretch=1+((posed[:,2]>.203)&(posed[:,2]<.338)&keep)*(.06/.135)
-  world_n[:,2]/=stretch
+  # Preserve stock length; inverse-transpose correction for narrower geometry.
+  world_n[:,0]/=np.where(keep,.30,1.0)
   new_n=world_n@M[:3,:3];new_n/=np.maximum(np.linalg.norm(new_n,axis=1)[:,None],1e-12)
   if keep.any():p['attributes']['POSITION']=append(out);p['attributes']['NORMAL']=append(new_n)
   changed.append(int(keep.sum()))
@@ -47,10 +46,11 @@ def main():
   else:row['path']=os.path.relpath(old,OUT)
  manifest['name']='M3 isolated hold and transition study';manifest['source_variant']='../wardrobe'
  (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
- # All landmarks use the unchanged wrist frame. Stock comb drops 75mm, butt extends 60mm; sight/muzzle never move in geometry.
+ # Existing study prop only: lower comb 75mm, preserve length, narrow stock to 30%.
+ # Sight and muzzle geometry remain unchanged. This is not a production weapon asset.
  wrist=np.array(frame['reference_wrist_matrix'])
- frame['butt']=(np.array(frame['butt'])+np.linalg.inv(wrist[:3,:3])@np.array([0,-.075,-.06])).tolist()
- frame['source_prop_sha256']=SHA;frame['stock_face_indices']=stock_faces;frame['stock_drop_m']=.075;frame['butt_extension_m']=.06;frame['changed_vertices']=changed
+ frame['butt']=(np.array(frame['butt'])+np.linalg.inv(wrist[:3,:3])@np.array([0,-.075,0])).tolist()
+ frame['source_prop_sha256']=SHA;frame['stock_face_indices']=stock_faces;frame['stock_drop_m']=.075;frame['butt_extension_m']=0.0;frame['stock_width_factor']=.30;frame['changed_vertices']=changed
  (OUT/'prop-contract.json').write_text(json.dumps(frame,indent=2)+'\n')
  print('HOLD_PROP_BUILD_DONE',json.dumps({'changed_vertices':changed,'stock_triangles':sum(map(len,stock_faces.values())),'output_sha256':hashlib.sha256(dest.read_bytes()).hexdigest()}))
 if __name__=='__main__':main()
