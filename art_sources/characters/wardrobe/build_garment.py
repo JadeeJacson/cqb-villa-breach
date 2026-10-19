@@ -150,11 +150,6 @@ def garment_weights(arrays,faces,doc,garment):
         # Smooth the semantic torso/limb mask across welded topology, not top-4 selection.
         _,first,inverse=np.unique(np.round(vertices,6),axis=0,return_index=True,return_inverse=True)
         count=np.bincount(inverse);field=np.bincount(inverse,weights=blend)/count
-        edge=np.sort(np.concatenate([inverse[faces[:,[0,1]]],inverse[faces[:,[1,2]]],inverse[faces[:,[2,0]]]]),axis=1)
-        edge=np.unique(edge,axis=0);edges=np.r_[edge,edge[:,::-1]];degree=np.bincount(edges[:,0],minlength=len(field))
-        for _ in range(0):
-            neighbors=np.bincount(edges[:,0],weights=field[edges[:,1]],minlength=len(field))
-            field=.65*field+.35*neighbors/np.maximum(degree,1)
         blend=np.clip(field[inverse],0,1)*side_mask
         weights+=chain(bones)*blend[:,None]
     remainder=np.maximum(0,1-weights.sum(1))

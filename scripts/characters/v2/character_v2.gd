@@ -4,6 +4,7 @@ extends Node3D
 signal study_loaded
 signal study_failed(reason: String)
 const ASSET_ROOT := "res://assets/characters/v2/"
+@export_dir var asset_root: String = ASSET_ROOT
 var skeleton: Skeleton3D
 var animation_player: AnimationPlayer
 var meshes: Array[MeshInstance3D] = []
@@ -14,7 +15,7 @@ var weapon_meshes: Array[MeshInstance3D] = []
 var cuff_meshes: Array[MeshInstance3D] = []
 
 func _ready() -> void:
-    manifest = JSON.parse_string(FileAccess.get_file_as_string(ASSET_ROOT + "manifest.json"))
+    manifest = JSON.parse_string(FileAccess.get_file_as_string(asset_root + "manifest.json"))
     if manifest.is_empty():
         _fail("Missing/invalid character manifest")
         return
@@ -70,7 +71,7 @@ func _ready() -> void:
     play_study_clip("ready_idle", 0.0)
 
 func _instantiate_module(entry: Dictionary) -> Node3D:
-    var path: String = ASSET_ROOT + String(entry["path"])
+    var path: String = asset_root + String(entry["path"])
     if not ResourceLoader.exists(path):
         _fail("Required glTF module is missing: " + path)
         return null

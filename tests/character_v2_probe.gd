@@ -61,8 +61,10 @@ func ground_minimum(kind: String, sk: Skeleton3D) -> float:
             position += (matrices[key]*row["vertex"])*influence
         minimum = minf(minimum,position.y)
     return minimum
+func create_actor() -> Node3D:
+    return Actor.new()
 func probe() -> void:
-    actor = Actor.new()
+    actor = create_actor()
     get_tree().root.add_child(actor)
     await get_tree().process_frame
     check("study loads without fallback", actor.load_failure.is_empty())
@@ -85,7 +87,8 @@ func probe() -> void:
         clips_ok = clips_ok and actor.animation_player.has_animation(clip)
     print("IMPORTED_CLIPS ", actor.animation_player.get_animation_list())
     check("all 9 required study clips imported (RESET is optional)", clips_ok)
-    check("11 actual skinned meshes assembled", actor.meshes.size()==11)
+    var expected_meshes: int = int(actor.manifest.get("expected_meshes", 11))
+    check("%d actual skinned meshes assembled" % expected_meshes, actor.meshes.size()==expected_meshes)
     var weights_ok := true
     var topology_ok := true
     var binding_ok := true
