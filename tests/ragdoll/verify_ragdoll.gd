@@ -60,7 +60,7 @@ func run() -> void:
     var fixture = await actor_at(Vector3(0,.015,0), "ready_idle")
     var config: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Ragdoll.PROFILE_PATH))
     check(Ragdoll.validate_profile(fixture.skeleton,config)=="", "valid profile")
-    for kind in ["missing", "duplicate", "mass", "radius", "version", "end", "tip", "angle", "zero_length", "total_nan"]:
+    for kind in ["missing", "duplicate", "mass", "radius", "version", "end", "tip", "angle", "zero_length", "total_nan", "damping_negative", "damping_nan", "damping_string", "box_invalid"]:
         var bad := config.duplicate(true)
         match kind:
             "missing": bad.segments[0].bone = "absent_bone"
@@ -73,6 +73,10 @@ func run() -> void:
             "angle": bad.segments[1].swing_deg = INF
             "zero_length": bad.segments[0].end_bone = bad.segments[0].bone
             "total_nan": bad.total_mass = NAN
+            "damping_negative": bad.segments[1].joint_damping = -1
+            "damping_nan": bad.segments[1].joint_damping = NAN
+            "damping_string": bad.segments[1].joint_damping = "high"
+            "box_invalid": bad.segments[1].box_size = [-1,1,1]
         check(not Ragdoll.validate_profile(fixture.skeleton,bad).is_empty(), "negative profile " + kind)
         var rejected := Ragdoll.new()
         fixture.add_child(rejected)
@@ -154,9 +158,14 @@ func run_sample(sample: Dictionary) -> void:
             query.shape = c.shape
             query.transform = c.global_transform
             query.collision_mask = 1 | 4
-            var cap: CapsuleShape3D = c.shape
-            var half := maxf(cap.height * 0.5 - cap.radius, 0.0)
-            var min_y := minf((c.global_position + c.global_basis.y * half).y, (c.global_position - c.global_basis.y * half).y) - cap.radius
+            var min_y := c.global_position.y
+            if c.shape is CapsuleShape3D:
+                var cap: CapsuleShape3D = c.shape
+                var half := maxf(cap.height * 0.5 - cap.radius, 0.0)
+                min_y = minf((c.global_position+c.global_basis.y*half).y,(c.global_position-c.global_basis.y*half).y)-cap.radius
+            elif c.shape is BoxShape3D:
+                var half: Vector3 = c.shape.size * 0.5
+                min_y -= absf(c.global_basis.x.y)*half.x+absf(c.global_basis.y.y)*half.y+absf(c.global_basis.z.y)*half.z
             max_floor_depth = maxf(max_floor_depth, -min_y)
             var points := get_world_3d().direct_space_state.collide_shape(query,32)
             for i in range(0,points.size(),2):

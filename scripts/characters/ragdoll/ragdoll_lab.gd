@@ -12,6 +12,7 @@ var fixtures: Node3D
 var sample_id := 0
 var budget := Budget.new()
 var _busy := false
+var damping_enabled := true
 var samples := [
     {"id":"standing_front", "clip":"ready_idle","height":0.015,"part":"chest","impulse":Vector3(0,0,-18),"velocity":Vector3.ZERO},
     {"id":"crouched_side", "clip":"crouch_ready","height":0.015,"part":"head","impulse":Vector3(-9,0,0),"velocity":Vector3.ZERO},
@@ -91,7 +92,10 @@ func reset_sample(index: int) -> void:
     actor.skeleton.force_update_all_bone_transforms()
     rag=Ragdoll.new()
     actor.add_child(rag)
-    var failure: String=rag.configure(actor.skeleton,actor.animation_player)
+    var config:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(Ragdoll.PROFILE_PATH))
+    if not damping_enabled:
+        for entry:Dictionary in config.segments:entry["joint_damping"]=0.0
+    var failure: String=rag.configure(actor.skeleton,actor.animation_player,config)
     if not failure.is_empty():push_error("RAGDOLL_LAB "+failure)
     camera.position = Vector3(3.0,2.5,-3.6) + Vector3(0,.4,0) if index==4 else Vector3(3.0,2.5,-3.6)
     camera.look_at(Vector3(0,1.1 if index==4 else .85,-.35))
@@ -109,12 +113,15 @@ func hit() -> void:
     else:push_error("RAGDOLL_LAB "+failure)
 func _process(_delta: float) -> void:
     if is_instance_valid(rag):
-        label.text="V2 DEATH RAGDOLL | ISOLATED LAB\n1 Stand  2 Crouch  3 Walk  4 Wall  5 Stairs\nSpace: impact   R: reset\n%s | %s | stop=%s | %.2fs | 16 bodies / 80kg" % [samples[sample_id].id,rag.state,rag.stop_reason,rag.elapsed]
+        label.text="V2 DEATH RAGDOLL | ISOLATED LAB\n1 Stand  2 Crouch  3 Walk  4 Wall  5 Stairs\nSpace: impact   R: reset   D: damping A/B\nDamping: %s (waist > limbs) | WIP\n%s | %s | stop=%s | %.2fs | 16 bodies / 80kg" % ["ON" if damping_enabled else "OFF",samples[sample_id].id,rag.state,rag.stop_reason,rag.elapsed]
 func _unhandled_key_input(event: InputEvent) -> void:
     if not event is InputEventKey or not event.pressed or event.echo:return
     if event.keycode>=KEY_1 and event.keycode<=KEY_5:reset_sample(event.keycode-KEY_1)
     elif event.keycode==KEY_R:reset_sample(sample_id)
     elif event.keycode==KEY_SPACE:hit()
+    elif event.keycode==KEY_D:
+        damping_enabled=not damping_enabled
+        reset_sample(sample_id)
 func capture_suite() -> void:
     var out:=OS.get_environment("RAGDOLL_CAPTURE_DIR")
     DirAccess.make_dir_recursive_absolute(out)

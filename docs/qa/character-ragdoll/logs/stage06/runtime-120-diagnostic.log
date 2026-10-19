@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+RAGDOLL engine=4.7.2-stable (official) physics_setting=DEFAULT server=PhysicsServer3D
+SAMPLE standing_front state=frozen reason=timeout_forced elapsed=4.00833333333332 gap=0.03711766377091 penetration=0.06768913567066 floor_depth=0.06768913380802 max_body=Body_foot_L frame=17
+FAIL standing_front shape penetration 0.06768913567066
+FAIL standing_front natural settle (forced is NOT accepted)
+SAMPLE crouched_side state=frozen reason=timeout_forced elapsed=4.00833333333332 gap=0.02658899314702 penetration=0.06867226958275 floor_depth=0.06867226585746 max_body=Body_foot_R frame=17
+FAIL crouched_side shape penetration 0.06867226958275
+FAIL crouched_side natural settle (forced is NOT accepted)
+SAMPLE walking state=frozen reason=timeout_forced elapsed=4.00833333333332 gap=0.00859057996422 penetration=0.01496329531074 floor_depth=0.01496329344809 max_body=Body_forearm_R frame=83
+FAIL walking natural settle (forced is NOT accepted)
+SAMPLE wall state=frozen reason=timeout_forced elapsed=4.00833333333332 gap=0.03706282377243 penetration=0.06768656522036 floor_depth=0.06768656522036 max_body=Body_foot_L frame=17
+FAIL wall shape penetration 0.06768656522036
+FAIL wall natural settle (forced is NOT accepted)
+SAMPLE stairs state=frozen reason=timeout_forced elapsed=4.00833333333332 gap=0.03711781278253 penetration=0.06768894195557 floor_depth=0.0 max_body=Body_foot_L frame=17
+FAIL stairs shape penetration 0.06768894195557
+FAIL stairs natural settle (forced is NOT accepted)
+RAGDOLL_DONE checks=371 failures=9

@@ -2,6 +2,8 @@ extends Node
 ## Standalone death-only adapter. No gameplay damage, navigation or SoundBus calls.
 ## Configuration is versioned separately from the MPFB mesh / future V3 mapping.
 signal frozen(reason: String)
+const JointDamping=preload("res://scripts/characters/ragdoll/joint_damping.gd")
+var _damping_pairs:Array=[]
 const PROFILE_PATH := "res://data/characters/ragdoll_v2.json"
 const REST_LINEAR := 0.05
 const REST_ANGULAR := 0.1
@@ -74,6 +76,17 @@ static func validate_profile(rig: Skeleton3D, config: Dictionary) -> String:
             target = rig.get_bone_global_rest(rig.find_bone(end)).origin
         if origin.distance_to(target) < 0.001:
             return "zero_length_segment"
+        if entry.has("box_size") or entry.has("box_center_offset"):
+            for key in ["box_size", "box_center_offset"]:
+                var values = entry.get(key, [])
+                if not values is Array or values.size() != 3:return "invalid_box_shape"
+                for value in values:
+                    if not (value is float or value is int) or not is_finite(float(value)):return "invalid_box_shape"
+                    if key == "box_size" and float(value) <= 0.0:return "invalid_box_shape"
+        var raw_damping = entry.get("joint_damping",0.0)
+        if not (raw_damping is float or raw_damping is int):return "invalid_joint_damping"
+        var damping:=float(raw_damping)
+        if not is_finite(damping) or damping<0.0 or damping>10.0:return "invalid_joint_damping"
         mass += m
     var expected_mass := float(config.get("total_mass", -1.0))
     if not is_finite(expected_mass) or absf(mass - expected_mass) > 0.001:
@@ -134,12 +147,20 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
         body.collision_layer = 0
         body.collision_mask = 1 | 4
         body.joint_type = PhysicalBone3D.JOINT_TYPE_NONE
-        var shape := CapsuleShape3D.new()
-        shape.margin = 0.005
-        shape.radius = float(entry.radius)
-        shape.height = maxf(axis.length(), shape.radius * 2.0)
         var collision := CollisionShape3D.new()
-        collision.shape = shape
+        if entry.has("box_size"):
+            var shape := BoxShape3D.new()
+            shape.size = Vector3(float(entry.box_size[0]),float(entry.box_size[1]),float(entry.box_size[2]))
+            shape.margin = 0.005
+            var center := Vector3(float(entry.box_center_offset[0]),float(entry.box_center_offset[1]),float(entry.box_center_offset[2]))
+            collision.shape = shape
+            collision.transform = frame.affine_inverse() * Transform3D(Basis.IDENTITY,rest.origin + center)
+        else:
+            var shape := CapsuleShape3D.new()
+            shape.margin = 0.005
+            shape.radius = float(entry.radius)
+            shape.height = maxf(axis.length(), shape.radius * 2.0)
+            collision.shape = shape
         body.add_child(collision)
         simulator.add_child(body)
         PhysicsServer3D.body_set_enable_continuous_collision_detection(body.get_rid(), true)
@@ -150,6 +171,18 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
         for other: PhysicalBone3D in bodies.values():
             if body != other:
                 body.add_collision_exception_with(other)
+    for entry:Dictionary in profile.segments:
+        var child:PhysicalBone3D=bodies[String(entry.part)]
+        var parent_id:=skeleton.get_bone_parent(child.get_bone_id())
+        while parent_id>=0:
+            var found:=false
+            for parent:PhysicalBone3D in bodies.values():
+                if parent.get_bone_id()==parent_id:
+                    _damping_pairs.append([child,parent,float(entry.get("joint_damping",0.0))])
+                    found=true
+                    break
+            if found:break
+            parent_id=skeleton.get_bone_parent(parent_id)
     state = "animated"
     set_physics_process(false)
     return ""
@@ -197,8 +230,8 @@ func _bind_joints_current_pose() -> void:
             var upper := 0.0
             if joint == "hinge":
                 if axis == "z":
-                    lower = -initial_bend
-                    upper = float(entry.swing_deg) - initial_bend
+                    lower = initial_bend - float(entry.swing_deg)
+                    upper = initial_bend
             else:
                 # Rectangular swing bounds inscribed in the requested cone.
                 upper = float(entry.twist_deg) if axis == "y" else float(entry.swing_deg) / sqrt(2.0)
@@ -241,6 +274,8 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
 func _physics_process(delta: float) -> void:
     if state != "simulating":
         return
+    for pair in _damping_pairs:
+        if pair[2]>0.0:JointDamping.apply_pair(pair[0],pair[1],pair[2],delta)
     elapsed += delta
     var resting := true
     for body: PhysicalBone3D in bodies.values():

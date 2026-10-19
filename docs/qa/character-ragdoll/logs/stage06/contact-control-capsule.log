@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CONTROL Body_pelvis physical=0.00210054218769 rigid=0.00210054218769 sync=0.0
+CONTROL Body_abdomen physical=0.00212658941746 rigid=0.00212658941746 sync=0.0
+CONTROL Body_chest physical=0.02638009935617 rigid=0.02638009935617 sync=0.0
+CONTROL Body_head physical=0.0016999989748 rigid=0.0016999989748 sync=0.0
+CONTROL Body_upperarm_L physical=0.01245229691267 rigid=0.01245242729783 sync=0.0
+CONTROL Body_forearm_L physical=0.03910829685628 rigid=0.03910862840712 sync=0.0
+CONTROL Body_hand_L physical=0.01371528208256 rigid=0.01371316798031 sync=0.0
+CONTROL Body_thigh_L physical=0.02307114005089 rigid=0.02308252826333 sync=0.0
+CONTROL Body_shin_L physical=0.01519459113479 rigid=0.01537553593516 sync=0.0
+CONTROL Body_foot_L physical=0.01341115683317 rigid=0.01341115310788 sync=0.0
+CONTROL Body_upperarm_R physical=0.01780072599649 rigid=0.01816416531801 sync=0.0
+CONTROL Body_forearm_R physical=0.01876822859049 rigid=0.01883218437433 sync=0.0
+CONTROL Body_hand_R physical=0.01065220311284 rigid=0.01065205410123 sync=0.0
+CONTROL Body_thigh_R physical=0.02307126671076 rigid=0.02308275178075 sync=0.0
+CONTROL Body_shin_R physical=0.01519511267543 rigid=0.01537610217929 sync=0.0
+CONTROL Body_foot_R physical=0.01341118663549 rigid=0.01341118663549 sync=0.0
