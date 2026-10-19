@@ -82,6 +82,7 @@ func _ready() -> void:
     player.night_vision_on = true
     await get_tree().create_timer(2.5).timeout
     var night := await sample("02-dark-nvg")
+    check(get_viewport().use_debanding or RenderingServer.get_current_rendering_method() == "gl_compatibility", "actual supported renderer dithers before night gain")
     var green := average(night)
     var plain := average(normal)
     check(green.g > plain.g * 1.4 and green.g > green.r * 1.5, "NVG raises actual dark-world luminance with green response")
@@ -118,6 +119,7 @@ func _ready() -> void:
     await sample("08-throw-release")
     player.weapon_mgr.call("_tick_throw", 0.5)
     await sample("09-throw-recovered")
+    check(not get_viewport().use_debanding, "actual NVG off restores original non-debanded viewport")
     check(player.weapon_mgr.throw_phase == "completed" and player.weapon_mgr.current().visible,
         "rendered throw recovers visible weapon")
     var report := {"renderer": RenderingServer.get_video_adapter_name(), "meter": meter_rows,

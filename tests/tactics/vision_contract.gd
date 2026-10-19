@@ -87,13 +87,20 @@ func _ready() -> void:
     hud.process_mode = Node.PROCESS_MODE_DISABLED
     layer.hud = hud
     add_child(layer)
+    var previous_deband := get_viewport().use_debanding
     player.night_vision_on = true
     layer.call("_process", 0.1)
     var material: ShaderMaterial = layer.get("_mat")
     check(float(material.get_shader_parameter("nvg")) == 1.0 and layer.layer == 7 and hud.layer == 10, "world and weapon shader stays below legible HUD")
+    check(get_viewport().use_debanding == (previous_deband or RenderingServer.get_current_rendering_method() != "gl_compatibility"), "NVG enables supported pre-gain debanding only")
     player.is_dead = true
     layer.call("_process", 0.1)
     check(float(material.get_shader_parameter("nvg")) == 0.0, "death disables amplification")
+    check(get_viewport().use_debanding == previous_deband, "NVG disable restores original viewport preference")
+    player.is_dead = false
+    layer.call("_process", 0.1)
+    layer.free()
+    check(get_viewport().use_debanding == previous_deband, "active FX teardown restores viewport preference")
     print("[TACTICAL-E-VISION-DONE] checks=%d failures=%d" % [checks, failures])
     Effects.level_root = null
     await AudioManager.request_quit(1 if failures else 0)

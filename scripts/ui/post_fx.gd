@@ -19,6 +19,8 @@ var _sensor_time := 0.0
 var _sensor_pending := false
 var _luminance := 0.24
 var _was_nvg := false
+var _deband_owned := false
+var _deband_previous := false
 
 
 func _ready() -> void:
@@ -40,6 +42,7 @@ func _process(delta: float) -> void:
     var player: Player = hud.player if is_instance_valid(hud) else null
     var enabled := is_instance_valid(player) and not player.is_dead and player.night_vision_on
     if enabled != _was_nvg:
+        _set_night_deband(enabled)
         _night.reset()
         _luminance = 0.24
         _sensor_time = 0.0
@@ -155,3 +158,24 @@ func _update_sensor(player: Player, delta: float) -> void:
     _sensor.render_target_update_mode = SubViewport.UPDATE_ONCE
     _sensor_pending = true
     _sensor_time = 0.25
+
+
+func _set_night_deband(enabled: bool) -> void:
+    # Dither before the amplified LDR read: post-gain noise alone cannot hide
+    # quantized dark-world contour rings. Compatibility has no such viewport pass.
+    if RenderingServer.get_current_rendering_method() == "gl_compatibility":
+        return
+    var viewport := get_viewport()
+    if not is_instance_valid(viewport):
+        return
+    if enabled and not _deband_owned:
+        _deband_previous = viewport.use_debanding
+        viewport.use_debanding = true
+        _deband_owned = true
+    elif not enabled and _deband_owned:
+        viewport.use_debanding = _deband_previous
+        _deband_owned = false
+
+
+func _exit_tree() -> void:
+    _set_night_deband(false)

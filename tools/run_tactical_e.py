@@ -2,7 +2,7 @@
 """Production actors and real physics, NOT whole-villa or graphical acceptance."""
 import argparse, hashlib, json, os, pathlib, re, subprocess, time
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SPECS = {"effects": ("production_effects", "TACTICAL-E-PRODUCTION-DONE", 20), "buddy": ("buddy_lifecycle", "TACTICAL-E-BUDDY-DONE", 22), "vision": ("vision_contract", "TACTICAL-E-VISION-DONE", 25), "throw": ("throw_lifecycle", "TACTICAL-E-THROW-DONE", 19)}
+SPECS = {"effects": ("production_effects", "TACTICAL-E-PRODUCTION-DONE", 20), "buddy": ("buddy_lifecycle", "TACTICAL-E-BUDDY-DONE", 22), "vision": ("vision_contract", "TACTICAL-E-VISION-DONE", 28), "throw": ("throw_lifecycle", "TACTICAL-E-THROW-DONE", 19)}
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--godot', required=True); p.add_argument('--output', required=True)
