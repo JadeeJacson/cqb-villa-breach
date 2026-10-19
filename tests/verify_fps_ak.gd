@@ -25,7 +25,7 @@ func run() -> void:
     var view=View.new();view.automatic=false;add_child(view)
     check(view.failure.is_empty(),"load");check(view.animation.has_animation("fps_ads"),"baked clip exists")
     check(absf(view.animation.get_animation("fps_ads").length-.4)<.001,"clip duration .4s")
-    var reference=JSON.parse_string(FileAccess.get_file_as_string("res://assets/fps/ak/bake-reference.json"))
+    var reference=JSON.parse_string(FileAccess.get_file_as_string("res://assets/fps/ak/square_ads/bake-reference.json"))
     # Inspect raw baked keys BEFORE contact correction; cannot use IK to mask bad baking.
     for frame in reference.frames:
         view.animation.seek(frame.time,true);view.skeleton.force_update_all_bone_transforms()

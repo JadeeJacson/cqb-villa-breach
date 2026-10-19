@@ -1,0 +1,68 @@
+{
+ "gates": {
+  "H1_hip_R": false,
+  "H1_hip_L": false,
+  "H1_mid_R": false,
+  "H1_mid_L": false,
+  "H1_ads_R": false,
+  "H1_ads_L": false,
+  "H2_L": false,
+  "H2_R": true,
+  "H3_hip_R": true,
+  "H3_hip_L": false,
+  "H3_ads_R": false,
+  "H3_ads_L": false
+ },
+ "values": {
+  "H1_hip_R": [
+   16.59,
+   230
+  ],
+  "H1_hip_L": [
+   21.73,
+   383
+  ],
+  "H1_mid_R": [
+   16.59,
+   229
+  ],
+  "H1_mid_L": [
+   21.73,
+   383
+  ],
+  "H1_ads_R": [
+   16.59,
+   229
+  ],
+  "H1_ads_L": [
+   21.73,
+   383
+  ],
+  "H2_L_palm_gap_mm": 0.0,
+  "H2_L_distal_contact": [
+   5
+  ],
+  "H2_R_contact": [
+   3,
+   4,
+   5
+  ],
+  "H3_hip_R": 0.774,
+  "H3_hip_L": 0.251,
+  "H3_ads_R": 0.551,
+  "H3_ads_L": 0.243
+ },
+ "passed": false,
+ "failed": [
+  "H1_hip_R",
+  "H1_hip_L",
+  "H1_mid_R",
+  "H1_mid_L",
+  "H1_ads_R",
+  "H1_ads_L",
+  "H2_L",
+  "H3_hip_L",
+  "H3_ads_R",
+  "H3_ads_L"
+ ]
+}
