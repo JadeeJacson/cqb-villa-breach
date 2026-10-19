@@ -346,5 +346,21 @@
     "stop_reason": "presentation_settled",
     "stop_time": 3.18333333333333,
     "WIP": true
+  },
+  {
+    "name": "v2-unified-death-bridge-stairs-down-stage14-WIP.gif",
+    "bytes": 433306,
+    "sha256": "e76e94a64f69a4eaba1e4f757061991ee77517063d86bddddc60e4e014e526b7",
+    "frames": 129,
+    "dimensions": [
+      768,
+      512
+    ],
+    "duration_ms": 8600,
+    "source_checkpoint": "cb7a230d52745aa48593718362c4b8e6227f8d9d",
+    "source": "Actual Godot4.7.2 60Hz frames0..512/every4,15fps. Real V2 through unified death_presenter. Full preroll, impact, gun, fall, visual settle and pool. No synthetic motion or edits.",
+    "stop_reason": "presentation_settled",
+    "stop_time": 3.18333333333333,
+    "WIP": true
   }
 ]

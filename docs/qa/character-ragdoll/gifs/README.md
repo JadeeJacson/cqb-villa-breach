@@ -36,3 +36,6 @@ python restore.py会恢复索引中的全部历史和本阶段动图并校验SHA
 
 ## 阶段13：左右腿互穿修复
 新增右移、背向楼梯、面向楼梯三份完整8.6秒实际GIF，当前共23份。源码65f8894；restore.py恢复并校验。观察见stage13-review.txt、实现见../OPTIMIZATION-13.md。保留阶段12原录像便于比较，台阶抬腿/小幅穿入仍为WIP。
+
+## 阶段14：统一死亡桥接
+新增第三例修复后通过death_presenter完整运行的实机GIF，当前共24份。源码cb7a230；restore.py恢复并校验SHA256。见stage14-review.txt和../OPTIMIZATION-14.md；未替换正式人物或生产Effects。
