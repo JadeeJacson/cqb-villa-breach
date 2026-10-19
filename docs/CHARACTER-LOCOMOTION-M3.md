@@ -40,3 +40,18 @@ No claim of mocap quality or production combat regression is made.
 
 Quick smoke check: eight states, 24 sampled poses, finite transforms across all
 164 bones. Maximum authoring leg-target error: approximately 6.2 mm.
+
+## Review adjustment — forward walking stance
+
+Forward walking no longer inherits the full wide ready-stance foot separation:
+lateral foot offsets use 78% of the original width (about 41 cm → 32 cm total).
+Its outward knee-pole offset is reduced from 5 cm to 2 cm per side to bring the
+thighs inward as well. Speed, cycle duration, stride travel and all other movement
+states are unchanged.
+
+To record just this revised walk:
+
+```bash
+M3_MOVE_RECORD=1 M3_MOVE_WALK_ONLY=1 godot --path . --write-movie walk.avi \
+  --fixed-fps 24 res://tests/character_locomotion/preview.tscn
+```

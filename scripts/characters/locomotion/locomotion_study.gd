@@ -2,7 +2,7 @@ extends "res://scripts/characters/hold/hold_study.gd"
 ## Stage-one movement preview. Generated clips, not a production Enemy/Buddy adapter.
 ## One AnimationPlayer remains the only visible skeleton writer.
 const MOTIONS={
-    "walk_forward":{"dir":Vector3(0,0,1),"speed":1.10,"cycle":1.04,"stance":.62,"lift":.105,"posture":"ready_idle"},
+    "walk_forward":{"dir":Vector3(0,0,1),"speed":1.10,"cycle":1.04,"stance":.62,"lift":.105,"posture":"ready_idle","width_scale":.78,"knee_out":.02},
     "run_forward":{"dir":Vector3(0,0,1),"speed":2.55,"cycle":.72,"stance":.43,"lift":.18,"posture":"ready_idle"},
     "strafe_left":{"dir":Vector3(1,0,0),"speed":.85,"cycle":1.00,"stance":.62,"lift":.075,"posture":"ready_idle"},
     "strafe_right":{"dir":Vector3(-1,0,0),"speed":.85,"cycle":1.00,"stance":.62,"lift":.075,"posture":"ready_idle"},
@@ -36,7 +36,11 @@ func author_motion(name:String,sk:Skeleton3D) -> Animation:
     var source:Array[Transform3D]=pose_cache[spec.posture]
     PoseSolver.apply(sk,source)
     var feet:Dictionary={}
-    for side:String in ["L","R"]:feet[side]=sk.get_bone_global_pose(sk.find_bone("foot."+side))
+    for side:String in ["L","R"]:
+        var foot_pose:=sk.get_bone_global_pose(sk.find_bone("foot."+side))
+        # Per-motion width: walking need not inherit the broad ready stance.
+        foot_pose.origin.x*=float(spec.get("width_scale",1.0))
+        feet[side]=foot_pose
     var chest:=sk.find_bone("spine02")
     var pelvis:=sk.find_bone("pelvis")
     var base_chest:=sk.get_bone_global_pose(chest)
@@ -98,7 +102,8 @@ func author_motion(name:String,sk:Skeleton3D) -> Animation:
                     pitch=-.17*sin(TAU*u)
                 foot.origin+=spec.dir*travel+Vector3.UP*lift
                 foot.basis=Basis(Vector3.RIGHT,pitch)*foot.basis
-            var knee:=PoseSolver.point(sk,"upperleg01."+side)+Vector3(.05 if side=="L" else -.05,-.35,.45)
+            var knee_out:float=spec.get("knee_out",.05)
+            var knee:=PoseSolver.point(sk,"upperleg01."+side)+Vector3(knee_out if side=="L" else -knee_out,-.35,.45)
             var error:=PoseSolver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,foot,knee)
             authoring_max_leg_error=maxf(authoring_max_leg_error,error)
         for i in sk.get_bone_count():

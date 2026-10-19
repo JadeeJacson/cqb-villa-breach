@@ -75,15 +75,20 @@ func _process(delta:float) -> void:
     if actor==null or camera==null:return
     clock+=delta
     if recording:
-        var remaining:=clock
-        var state:="idle"
-        var complete:=true
-        for step:Array in SEQUENCE:
-            if remaining<float(step[1]):
-                state=step[0];complete=false;break
-            remaining-=float(step[1])
-        if complete:print("LOCOMOTION_RECORD_DONE");get_tree().quit();return
-        change_state(state)
+        if OS.get_environment("M3_MOVE_WALK_ONLY")=="1":
+            if clock>4.2:
+                print("LOCOMOTION_WALK_RECORD_DONE");get_tree().quit();return
+            change_state("walk_forward")
+        else:
+            var remaining:=clock
+            var state:="idle"
+            var complete:=true
+            for step:Array in SEQUENCE:
+                if remaining<float(step[1]):
+                    state=step[0];complete=false;break
+                remaining-=float(step[1])
+            if complete:print("LOCOMOTION_RECORD_DONE");get_tree().quit();return
+            change_state(state)
     else:
         var state:="idle"
         if Input.is_physical_key_pressed(KEY_Q):state="lean_left"
