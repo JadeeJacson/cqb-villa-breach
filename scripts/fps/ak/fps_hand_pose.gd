@@ -1,0 +1,56 @@
+extends RefCounted
+## Stage-03 hand refinement layer (rotation-only, isolated FPS lab).
+## * finger shapes: per-bone local-rotation deltas on top of the baked fps_ads pose, solved
+##   offline against the real weapon triangles (tools/fps/solve_hand_grip.py) and stored in
+##   assets/fps/ak/hands_v2/grip_shapes.json; blended by weight, never changing bone origins.
+## * forearm twist distribution: after the wrist IK writer, a share of the wrist's twist about
+##   the forearm axis is moved to lowerarm01/lowerarm02 (colinear chain -> wrist position is
+##   unchanged), then the wrist world basis is restored exactly. Fixes the cuff "candy wrapper".
+const TWIST_SHARE:=[0.35,0.45] # lowerarm01, lowerarm02; wrist keeps the remainder
+
+static func load_shapes(path:String) -> Dictionary:
+    var data=JSON.parse_string(FileAccess.get_file_as_string(path))
+    return data if data is Dictionary else {}
+
+## shapes[name][bone] = [x,y,z,w] delta quaternion (local, post-multiplied).
+static func apply_shapes(skeleton:Skeleton3D, shapes:Dictionary, weights:Dictionary) -> void:
+    var acc:={}
+    for name in weights:
+        var w:float=weights[name]
+        if w<=0.0001 or not shapes.has(name):continue
+        for bone in shapes[name]:
+            var q:Array=shapes[name][bone]
+            var d:=Quaternion.IDENTITY.slerp(Quaternion(q[0],q[1],q[2],q[3]).normalized(),clampf(w,0,1))
+            acc[bone]=(acc.get(bone,Quaternion.IDENTITY) as Quaternion)*d
+    for bone in acc:
+        var i:=skeleton.find_bone(bone)
+        if i<0:continue
+        skeleton.set_bone_pose_rotation(i,(skeleton.get_bone_pose_rotation(i)*acc[bone]).normalized())
+    skeleton.force_update_all_bone_transforms()
+
+static func twist_angle(skeleton:Skeleton3D, side:String) -> float:
+    var wrist:=skeleton.find_bone("wrist."+side)
+    var rest:=skeleton.get_bone_rest(wrist)
+    var axis:=rest.origin.normalized()
+    var delta:=(skeleton.get_bone_pose_rotation(wrist)*rest.basis.get_rotation_quaternion().inverse()).normalized()
+    var v:=Vector3(delta.x,delta.y,delta.z)
+    var p:=axis*v.dot(axis)
+    return 2.0*atan2(p.dot(axis),delta.w)
+
+static func distribute_twist(skeleton:Skeleton3D, side:String, wrist_world:Basis) -> Dictionary:
+    var wrist:=skeleton.find_bone("wrist."+side)
+    var l2:=skeleton.find_bone("lowerarm02."+side)
+    var l1:=skeleton.find_bone("lowerarm01."+side)
+    var before:=wrapf(twist_angle(skeleton,side),-PI,PI)
+    var pos:=(skeleton.global_transform*skeleton.get_bone_global_pose(wrist)).origin
+    var a1:=skeleton.get_bone_rest(l2).origin.normalized()
+    var a2:=skeleton.get_bone_rest(wrist).origin.normalized()
+    skeleton.set_bone_pose_rotation(l1,(skeleton.get_bone_pose_rotation(l1)*Quaternion(a1,before*TWIST_SHARE[0])).normalized())
+    skeleton.force_update_all_bone_transforms()
+    skeleton.set_bone_pose_rotation(l2,(skeleton.get_bone_pose_rotation(l2)*Quaternion(a2,before*TWIST_SHARE[1])).normalized())
+    skeleton.force_update_all_bone_transforms()
+    var parent_basis:=skeleton.global_basis*skeleton.get_bone_global_pose(l2).basis
+    skeleton.set_bone_pose_rotation(wrist,(parent_basis.inverse()*wrist_world).orthonormalized().get_rotation_quaternion())
+    skeleton.force_update_all_bone_transforms()
+    var after_pos:=(skeleton.global_transform*skeleton.get_bone_global_pose(wrist)).origin
+    return {"before_rad":before,"after_rad":wrapf(twist_angle(skeleton,side),-PI,PI),"wrist_shift_m":pos.distance_to(after_pos)}

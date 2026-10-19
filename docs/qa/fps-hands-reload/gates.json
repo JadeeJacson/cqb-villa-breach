@@ -1,0 +1,25 @@
+{
+ "format": "cqb-fps-stage3-gates-v1",
+ "frozen_before_implementation": true,
+ "baseline_head": "274b0156df2e8d4db84df01407873fe2b3968ce6",
+ "baseline_measured": {"R_pen_max_mm": 16.6, "R_verts_over_1mm": 229, "L_pen_max_mm": 21.7, "L_verts_over_1mm": 383, "L_palm_pen_mm": 19.5, "cuff_p10_ratio": {"ads_R": 0.55, "ads_L": 0.24, "hip_R": 0.77, "hip_L": 0.25}, "L_wrist_twist_deg": "157-163"},
+ "hands": {
+  "H1_pen_max_mm": 3.0, "H1_verts_over_1mm_max": 40, "H1_samples": ["hip", "mid", "ads"],
+  "H2_L_palm_gap_mm": 3.0, "H2_L_long_fingers_in_contact_min": 3, "H2_R_mid_ring_pinky_in_contact_min": 2, "H2_contact_gap_mm": 3.0, "H2_R_index_trigger_discipline": true,
+  "H3_cuff_p10_ratio_min": 0.70,
+  "H4_wrist_residual_twist_deg_max": 60.0,
+  "H5_twist_wrist_shift_mm_max": 0.01,
+  "stage2_unchanged": {"R_contact_mm": 1.0, "solver_failures": 0, "behavior_checks": 81127, "square_checks": 1915, "negative_150mm_must_fail": true}
+ },
+ "reload": {
+  "inventory": {"chamber": 1, "A": [12, "weapon"], "B": [30, "pouch:1"], "C": [30, "pouch:2"], "total": 73},
+  "forward_events": ["mag_release", "mag_stow", "mag_draw", "mag_seat", "reload_end"],
+  "R1_step_hz": [60, 30, 20, 10, 4, 1],
+  "R4_world_jump_mm": 0.1, "R4_world_jump_deg": 0.1, "R4_residual_mm": 1.0, "R4_residual_deg": 0.5, "R4_converge_s": 0.1,
+  "R5_hook_point_mm": 0.5, "R5_rock_peak_deg_min": 15.0,
+  "R6_support_goal_mm": 1.0, "R6_R_contact_mm": 1.0,
+  "R7_mag_step_mm_60hz": 30.0, "R7_wrist_step_mm_60hz": 35.0,
+  "R8_cancel_restores_snapshot": true, "R8_cancel_after_hook_rejected": true,
+  "R9_ads_during_reload": 0.0
+ }
+}
