@@ -105,5 +105,37 @@
     "damping": true,
     "final_stop": "timeout_forced",
     "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-initial-contact-fix-stage07-WIP.gif",
+    "bytes": 418687,
+    "sha256": "aa5e531280815ed8d5aa45876db1e51be5cf1615a8a37e7b38c91f70dbd0eb9c",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2,60Hz physics, every4 steps sampled,15fps; no generated/interpolated motion",
+    "logic_commit": "aa21f6a90d44ad2aa05f65eedaed25f686324399",
+    "sample": 0,
+    "final_stop": "timeout_forced",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-valid-wall-stage08-WIP.gif",
+    "bytes": 321817,
+    "sha256": "4f17bd7a53a764b9cc5ae2673398b77cb25e56b21bad2cfdb1a8d8d739c6d82a",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2,60Hz physics, every4 steps sampled,15fps; no generated/interpolated motion",
+    "logic_commit": "e6104695f95a1a739144ac3ea00bac7f24592b04",
+    "sample": 3,
+    "final_stop": "timeout_forced",
+    "WIP": true
   }
 ]
