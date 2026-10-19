@@ -5,6 +5,7 @@ const Budget = preload("res://scripts/characters/ragdoll/ragdoll_budget.gd")
 var checks := 0
 var failures := 0
 var gate: Dictionary
+var wall_fixture:StaticBody3D
 func check(ok: bool, label: String) -> void:
     checks += 1
     if not ok:
@@ -101,10 +102,10 @@ func run() -> void:
         {"id":"standing_front","clip":"ready_idle","at":Vector3(0,.015,0),"part":"chest","impulse":Vector3(0,0,-18),"velocity":Vector3.ZERO},
         {"id":"crouched_side","clip":"crouch_ready","at":Vector3(5,.015,0),"part":"head","impulse":Vector3(-9,0,0),"velocity":Vector3.ZERO},
         {"id":"walking","clip":"walk_ready","at":Vector3(10,.015,0),"part":"pelvis","impulse":Vector3(0,0,-8),"velocity":Vector3(1.4,0,0)},
-        {"id":"wall","clip":"ready_idle","at":Vector3(15,.015,0),"part":"chest","impulse":Vector3(0,0,-18),"velocity":Vector3.ZERO},
+        {"id":"wall","clip":"ready_idle","at":Vector3(15,.015,0),"part":"chest","impulse":Vector3(0,0,18),"velocity":Vector3.ZERO},
         {"id":"stairs","clip":"ready_idle","at":Vector3(20,.765,0),"part":"chest","impulse":Vector3(0,0,-18),"velocity":Vector3.ZERO}
     ]
-    box(Vector3(15,1,-.65),Vector3(3,2,.2))
+    wall_fixture=box(Vector3(15,1,.5),Vector3(3,2,.2))
     for step in 5:
         box(Vector3(20,.075*(step+1),-.3*float(4-step)),Vector3(3,.15*(step+1),.3))
     for sample in samples:
@@ -117,6 +118,16 @@ func run_sample(sample: Dictionary) -> void:
     var rag = adapter(actor)
     var puppet = await actor_at(sample.at+Vector3(0,0,5),sample.clip)
     puppet.animation_player.active = false
+    var initial_penetration:=0.0
+    for body:PhysicalBone3D in rag.bodies.values():
+        var collision:CollisionShape3D=body.get_child(0)
+        var q:=PhysicsShapeQueryParameters3D.new();q.shape=collision.shape;q.transform=collision.global_transform;q.collision_mask=5
+        var points:=get_world_3d().direct_space_state.collide_shape(q,32)
+        for i in range(0,points.size(),2):initial_penetration=maxf(initial_penetration,points[i].distance_to(points[i+1]))
+        if sample.id=="wall":PhysicsServer3D.body_set_max_contacts_reported(body.get_rid(),8)
+    print("FIXTURE_START ",sample.id," penetration=",initial_penetration)
+    check(initial_penetration<=.002,sample.id+" fixture must start without >2mm overlap")
+    var wall_contact_seen:=false
     var before := globals(actor.skeleton)
     check(rag.begin_death(sample.velocity,sample.part,sample.impulse,rag.bodies[sample.part].global_position+Vector3(.03,.02,0))=="", sample.id+" begins")
     for b: PhysicalBone3D in rag.bodies.values():
@@ -151,6 +162,10 @@ func run_sample(sample: Dictionary) -> void:
         await get_tree().physics_frame
         if rag.state!="simulating": break
         for b: PhysicalBone3D in rag.bodies.values():
+            if sample.id=="wall":
+                var direct:=PhysicsServer3D.body_get_direct_state(b.get_rid())
+                for i in direct.get_contact_count():
+                    if direct.get_contact_collider(i)==wall_fixture.get_rid():wall_contact_seen=true
             finite = finite and b.global_transform.is_finite() and b.linear_velocity.is_finite()
             moving = moving or b.global_position.distance_to(sample.at)>0.1 and b.linear_velocity.length()>.1
             var c: CollisionShape3D = b.get_child(0)
@@ -177,6 +192,9 @@ func run_sample(sample: Dictionary) -> void:
         for link in anchors:
             max_gap=maxf(max_gap,(link[0].global_transform*link[0].joint_offset.origin).distance_to(link[1].global_transform*link[2]))
     print("SAMPLE ",sample.id," state=",rag.state," reason=",rag.stop_reason," elapsed=",rag.elapsed," gap=",max_gap," penetration=",max_penetration," floor_depth=",max_floor_depth," max_body=",max_body," frame=",max_frame)
+    if sample.id=="wall":
+        print("WALL_CONTACT observed=",wall_contact_seen)
+        check(wall_contact_seen,"wall sample must actually contact wall after death")
     check(finite,sample.id+" finite transforms")
     check(moving,sample.id+" actual physics moves")
     check(max_gap<=float(gate.joint_gap_m),sample.id+" joint anchor gap "+str(max_gap))

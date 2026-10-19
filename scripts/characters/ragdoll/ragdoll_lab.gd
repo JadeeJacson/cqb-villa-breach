@@ -17,7 +17,7 @@ var samples := [
     {"id":"standing_front", "clip":"ready_idle","height":0.015,"part":"chest","impulse":Vector3(0,0,-18),"velocity":Vector3.ZERO},
     {"id":"crouched_side", "clip":"crouch_ready","height":0.015,"part":"head","impulse":Vector3(-9,0,0),"velocity":Vector3.ZERO},
     {"id":"walking", "clip":"walk_ready","height":0.015,"part":"pelvis","impulse":Vector3(0,0,-8),"velocity":Vector3(1.4,0,0)},
-    {"id":"wall", "clip":"ready_idle","height":0.015,"part":"chest","impulse":Vector3(0,0,-18),"velocity":Vector3.ZERO},
+    {"id":"wall", "clip":"ready_idle","height":0.015,"part":"chest","impulse":Vector3(0,0,18),"velocity":Vector3.ZERO},
     {"id":"stairs", "clip":"ready_idle","height":0.765,"part":"chest","impulse":Vector3(0,0,-18),"velocity":Vector3.ZERO}
 ]
 func _ready() -> void:
@@ -78,7 +78,7 @@ func reset_sample(index: int) -> void:
     add_child(fixtures)
     sample_id=index
     make_box(Vector3(0,-.15,0),Vector3(16,.3,16),Color(.26,.3,.34))
-    if index==3: make_box(Vector3(0,1,-.65),Vector3(3,2,.2),Color(.36,.41,.46))
+    if index==3: make_box(Vector3(0,1,.5),Vector3(3,2,.2),Color(.36,.41,.46))
     if index==4:
         for step in 5:
             make_box(Vector3(0,.075*(step+1),-.3*float(4-step)),Vector3(3,.15*(step+1),.3),Color(.35+.025*step,.39+.025*step,.43+.025*step))

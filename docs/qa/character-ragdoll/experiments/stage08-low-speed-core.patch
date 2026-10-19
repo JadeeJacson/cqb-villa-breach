@@ -1,0 +1,27 @@
+--- adopted-stage07.gd
++++ stage08-low-speed-core.gd
+@@ -2,6 +2,7 @@
+ ## Standalone death-only adapter. No gameplay damage, navigation or SoundBus calls.
+ ## Configuration is versioned separately from the MPFB mesh / future V3 mapping.
+ signal frozen(reason: String)
++const ContactResistance=preload("res://scripts/characters/ragdoll/contact_resistance.gd")
+ const JointDamping=preload("res://scripts/characters/ragdoll/joint_damping.gd")
+ var _damping_pairs:Array=[]
+ const PROFILE_PATH := "res://data/characters/ragdoll_v2.json"
+@@ -163,6 +164,7 @@
+             collision.shape = shape
+         body.add_child(collision)
+         simulator.add_child(body)
++        PhysicsServer3D.body_set_max_contacts_reported(body.get_rid(),8)
+         PhysicsServer3D.body_set_enable_continuous_collision_detection(body.get_rid(), true)
+         bodies[String(entry.part)] = body
+     _bind_joints_current_pose()
+@@ -280,6 +282,8 @@
+ func _physics_process(delta: float) -> void:
+     if state != "simulating":
+         return
++    for body:PhysicalBone3D in bodies.values():
++        ContactResistance.apply(body,.02)
+     for pair in _damping_pairs:
+         if pair[2]>0.0:JointDamping.apply_pair(pair[0],pair[1],pair[2],delta)
+     elapsed += delta

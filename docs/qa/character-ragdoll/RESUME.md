@@ -1,3 +1,9 @@
+# 最新续接：阶段08有效靠墙夹具 / 后期微动诊断（WIP）
+
+先读OPTIMIZATION-08.md和stage08-sources.json。core仍阶段07 aa21f6a，首次脚接触32/0；新主套件389/9失败（4穿入、5自然停稳）。新增5例初始无重叠前置+1实际撞墙断言。靠墙位置/冲量改为后侧+Z，不能与旧wall直接比较物理改善。候选原生/混合关节、脚盒、活动范围、滚动阻力都未整体通过，未采用；12秒诊断也不自然停稳。PR26仍Draft，不接生产/别墅，不改全局设置/gates。阶段07已推aa21f6a；沙箱图形依赖重置后已恢复，重要文件均/data和仓库。
+
+---
+
 # 最新续接：阶段07首次接触过滤同步（WIP）
 
 先读OPTIMIZATION-07.md和stage07-sources.json。configure结束预同步PhysicsServer mask，保持STATIC/layer0/simulator inactive；新增首次接触32项从12失败到0。完整主套件383/9失败（4穿入、5自然静止），仍不接生产。阶段06源码指纹是历史版本，不再对应最新core；以stage07为准。分支PR26仍Draft；先核对远端HEAD，小片推送。
