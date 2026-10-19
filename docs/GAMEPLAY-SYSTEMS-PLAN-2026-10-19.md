@@ -28,9 +28,9 @@
 
 | 主题 | 仓库现状（已读到的） | 本规划的处理 |
 | --- | --- | --- |
-| 门 | `door.gd`（约 35 KB）：`StaticBody3D` + 手写 `_physics_process` 推角度；玩家 5 种入口、AI 4 种入口、锁门逐脚累加 `KICK_ODDS`、`CRACK_ANGLE=28°` / `PEEK_ANGLE=18°`、`gap_slot()`、`ai_clear_way()`、`doorway_occupied()`。`door-interaction-plan.md` 明确**不做**：tween、RigidBody 门、`HingeJoint3D`、改门尺寸与 `KICK_ODDS` | S1 的门部分**完全服从** `door-interaction-plan.md`，不另起一套门系统；不加滚轮开度 |
+| 门 | `door.gd`（约 35 KB）：`StaticBody3D` + 手写 `_physics_process` 推角度；玩家 5 种入口、AI 4 种入口、锁门逐脚累加 `KICK_ODDS`、`CRACK_ANGLE=28°` / `PEEK_ANGLE=18°`、`gap_slot()`、`ai_clear_way()`、`doorway_occupied()`。`door-interaction-plan.md` 第 6 节列了不做项：tween、RigidBody 门、`HingeJoint3D`、改门尺寸与 `KICK_ODDS` | **两条路线并存**：短期按 `door-interaction-plan.md` 增量改进；同时保留 S1.4 的**门系统替换候选方案**（制作人 2026-10-19：现有门效果一般，考虑更换）。是否替换由制作人决定 |
 | 交互入口 | `player.gd` 有 `current_interact_text` 门分支（行号见 door 规划，待核）；`Evidence.take()` 是另一条交互 | 抽象接口时保留现有入口与文案契约 |
-| 碰撞位 | `project.godot` 没有给层命名；代码里直接用位值：`1` 世界、`4` 门板（`DOOR_LAYER`，碎片/弹壳 `mask = 1 \| 4`）、`2 \| 8` 被 `doorway_occupied()` 当作「人」、`16` 物证；弹壳和玻璃碎片 `collision_layer = 0` | 先盘点所有位值再给层命名，**不重排现有位**；新道具只用空闲位 |
+| 碰撞位 | `project.godot` 没有给层命名；代码里直接用位值：`1` 世界、`4` 门板（`DOOR_LAYER`，碎片/弹壳 `mask = 1 \| 4`）、`2 \| 8` 被 `doorway_occupied()` 当作「人」、`16` 物证；弹壳和玻璃碎片 `collision_layer = 0` | 保留「命名碰撞层表」作为**候选重整方案**（见下文「碰撞层重整候选」），制作人考虑更换；采用前先盘点所有位值并做迁移表，迁移单独成切片 |
 | 玻璃 | `prop_glass.gd` + `prop_glass_fx.gd`：`shatter(at, dir, gain)`、14 片 `RigidBody3D` 碎片、全局上限 64、寿命 7 s、`SoundBus.ping(GLASS)`、4.6 m 内爆炸破窗、裂纹变体、框上残留锯齿。文件头写着 weapon.gd 接线「待制作人点头」 | 不重做；S2 只做接线核对与增量 |
 | 声音 | `SoundBus`：16 种声音 kind、半径与警觉增益表、`step_gain(surf)` 地面材质倍率。`AudioManager`：全部程序合成；枪声有近/远（低通）两版，16 m 切换；已有 `hit_marker`、`kill_confirm`、`heartbeat`、`flash_ring`、`whiz`、`voice_contact/flank/reload/man_down/confirmed`、`buddy_engage/hurt/down/ack/hold`、`surrender`、`slowmo`、`step_*`、`casing_drop` | S6 中的声音项多数是增量；没看到混响总线 |
 | 事件 | `EventBus`：`player_damaged`、`enemy_died`、`enemy_surrendered`、`alert_share`、`evidence_taken`、`hit_confirmed(killed)`、`stats_shot_fired/hit`、`run_started`、`run_finished(result)`、`objective_beat` 等 | S4/S5 直接订阅；新信号按 door 规划的规矩追加，不重排 |
@@ -56,10 +56,10 @@
 ### S1.2 门：按 `door-interaction-plan.md` 执行
 
 - 3.1 事件总线 4 条信号（`door_kicked` / `door_breached` / `door_state_changed` / `door_shot_pierced`）→ 3.2 `ai_open` 人挡 → 3.3 远距离可读 → 3.4 HUD「剩 N 脚 / 缝宽」→ 3.5 双开门 `partner`。
-- 本规划对门**只追加两条需求**，都基于 3.1 的信号：
+- 若不替换门系统，本规划对现有门**只追加两条需求**，都基于 3.1 的信号：
   1. **E1 听觉遮挡接门开度**：`hears.gd` 订阅 `door_state_changed` 或直接查询门开度（`door.gd` 开度字段名待核），让关着的门真正衰减声音。
   2. **S5 回放录制**：门开度变化写入回放事件流。
-- 不新增门洞导航区；锁门与 AI 过门继续由 `ai_clear_way()` 处理。门口偶发 `timeout_map_sync` 的压力测试另列。
+- 不替换时：不新增门洞导航区，锁门与 AI 过门继续由 `ai_clear_way()` 处理。门口偶发 `timeout_map_sync` 的压力测试另列。
 
 ### S1.3 柜门、抽屉、拾取
 
@@ -68,11 +68,67 @@
 - 物品只是数据：拟建 `ItemDefinition`（Resource：id、名称、类别如证据/弹匣/钥匙）+ 柜内 `LootSlot`。拾取复用 `Evidence` 的模式：关碰撞、移除视觉、发事件。证据类继续发 `evidence_taken`，不另造。
 - 钥匙开锁：门端只读「是否持有 `key_id`」，不改 `KICK_ODDS`。
 
+### S1.4 门系统替换候选方案（制作人考虑更换，待决定）
+
+> 制作人 2026-10-19：现有门在游戏中效果一般，会考虑更换。本节是替换的候选设计，**不是已批准的实施项**。`door-interaction-plan.md` 的「不做」列表与本节冲突处，以制作人最终决定为准；决定后在 `producer-decisions` 类文档登记。
+
+**先吸取现有门文档记录的三次教训**（替换方案必须正面回答）：
+
+| 历史教训（door-interaction-plan.md 第 6 节） | 替换方案的对策 |
+| --- | --- |
+| tween 让 seek 速度不可控，AI 的 `is_busy` 检查失效 | **不用 tween**：继续在 `_physics_process` 里按角速度手写推进角度，`is_busy` 语义保留 |
+| v2.x RigidBody 门被 AI 撞得满屋飞，「门挡路径」必红 | 门扇用 `AnimatableBody3D`（运动学刚体，`sync_to_physics = true`），不受力、不会被撞飞，但转动时能推开 S2 的 B/C 级道具 |
+| v3.6 前 `HingeJoint3D` 让 AI 被自己的力互锁 | 不用关节，角度由脚本决定 |
+
+**结构**：`Door`（Node3D，原点在门轴）→ `Leaf`（`AnimatableBody3D`，门板层）→ 网格 + 碰撞盒；两侧各一个 `InteractArea` 判断玩家在哪一侧。数据拆到 `DoorDefinition`（Resource：宽、最大角、可否上锁、可否踹开、材质噪声系数、`key_id`）。
+
+**状态**：`openness`（-1..1，正负表示往哪侧开）、`locked`、`broken`、`blocked_by`（被楔子/家具挡住）。
+
+**操作**（在现有 5 种入口基础上）：
+
+| 操作 | 输入 | 行为 | SoundBus |
+| --- | --- | --- | --- |
+| 开 / 关 | E 点按 | 手写推进到 0 或 1，约 0.6 s | `DOOR_PUSH` |
+| 开缝 / 慢开 | 按住 E + 滚轮 | 每格 ±0.08 开度，≤ 0.25 视为「缝」 | `DOOR_SLOW` |
+| 踹门 | 现有踹门键 | 0.15 s 冲到 1；锁着时沿用 `KICK_ODDS` | `DOOR_KICK` |
+| 撬锁 | 长按 E 3 s | 进度条，可被打断 | `DOOR_SLOW` |
+| 窥视镜 | 门缝 + 装备镜子 | 切到门下视角 | 无 |
+
+- **被挡住**：受阻超过 0.2 s 且角速度接近 0 就停在当前开度，记 `blocked_by`；这也是 S4「门后放楔子」的基础。
+- **导航**：每个门洞单独一个小 `NavigationRegion3D`，锁上/被楔住时 `enabled = false`；切换后等待 `NavigationServer3D.map_changed` 再发寻路。门口已有 `timeout_map_sync` 风险，必须加压力测试：40 次快速开关门 + 3 个 AI 同时过门，日志里该错误计数为 0。
+- **Blender 约定**：门扇原点放在门轴；对象名 `door_<房间>_<序号>`；glTF 自定义属性 `interact=door`、`door_def=…`、`door_id=…`；导入后处理脚本（`EditorScenePostImport`）按属性自动生成 `Door` 节点。`door_id` 以 `villa_blueprint.json` 门洞为准。
+- **必须保持的旧契约**（迁移清单，替换前逐项写测试）：`ai_clear_way()` 返回值集合、`doorway_occupied()`、`gap_slot()` 返回字段 `at` / `dir` / `slot_m`、门下缝 0.12 m（`_check_lean_pose` 在用）、子弹穿透 `pen_mat = wood_door`、弹壳与道具被门板接住、`unlock_how` 记录、door 规划 3.1 的 4 条信号。
+- **迁移方式**：新门作为独立实现（拟 `scripts/world/door_v2.gd`）先在实验室场景并行存在，按地图逐张切换，旧 `door.gd` 保留可回退；不在一个切片里同时换门和改 AI。
+
+**验收**：迁移清单上的旧断言全部继续通过；开缝 ≤ 0.25 时玩家胶囊过不去；锁门时门洞导航区关闭、AI 不规划过门路径；门推椅子被挡住时停在当前开度、不穿模；踹门破锁按种子可复现；`timeout_map_sync` 压力测试计数为 0。
+
 ### S1 验收
 
 - 隔墙射线拿不到交互；超出交互距离不提示；搭档与玩家调同一接口结果一致。
 - 门：按 `door-interaction-plan.md` 第 7 节验收；另加 E1：同层隔一扇关门的抑制枪声听不见，门全开后同一枪声能听见；踹门 25 m 警觉的原断言不变。
 - `enemy.gd` 的门相关区段 `git diff` 只含 E1 接线。
+
+
+## 碰撞层重整候选（制作人考虑更换，待决定）
+
+> 现状是代码里直接写位值、`project.godot` 没有层名。下表是候选的命名方案，**采用前**先全仓盘点所有 `collision_layer` / `collision_mask` / `*_LAYER` 常量，做「旧位 → 新层」迁移表，迁移单独成一个切片，只改位值不改行为，并跑涉及碰撞的全部套件。
+
+| 层 | 名称 | 谁在这层 | 与谁碰撞 |
+| --- | --- | --- | --- |
+| 1 | world_static | 墙、地板、楼梯（Blender `-colonly`） | 全部 |
+| 2 | player | 玩家胶囊 | 1、3、4、6 |
+| 3 | npc | 敌人、搭档胶囊 | 1、2、3、4、6 |
+| 4 | doors | 门扇、柜门、抽屉 | 1、2、3、5 |
+| 5 | props_dynamic | 椅子、摆件 | 1、4、5、6 |
+| 6 | debris | 玻璃碎片、碎屑 | 只与 1 |
+| 7 | interact | 交互探测（无实体） | 只被交互射线检测 |
+| 8 | hitbox | 命中区 / 物理骨 | 只被武器射线检测 |
+| 9 | ragdoll | 布娃娃物理骨 | 1、4、5 |
+| 10 | evidence | 物证（现位值 16） | 只被交互射线检测 |
+
+要点：碎片之间不互撞；布娃娃不撞玩家胶囊；武器射线检测 1 / 4 / 5 / 8 和玻璃。现有「弹壳与碎片 `collision_layer = 0`、永远不成为路障」的纪律保留（表中 debris 层只用于需要被检测的碎屑）。
+
+**注意位值与层号的区别**：层号 n 对应位值 `1 << (n-1)`。现有代码的 `4` 是第 3 层、`8` 是第 4 层、`16` 是第 5 层，迁移表必须按位值逐个对照，不能按数字直接替换。
 
 ---
 
@@ -295,5 +351,5 @@ if rb:
 
 ## 不做 / 推迟
 
-- 在线强化学习；运行时重烘焙导航；门的 tween / RigidBody / HingeJoint 化（door 规划第 6 节）。
+- 在线强化学习；运行时重烘焙导航；门的 tween / RigidBody / HingeJoint 化（door 规划第 6 节；S1.4 替换方案同样不用这三种做法）。
 - 在 PR23/PR25/PR24 的 Draft 分支上实现本规划任何一项。
