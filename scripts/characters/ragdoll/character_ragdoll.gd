@@ -1,0 +1,300 @@
+extends Node
+## Standalone death-only adapter. No gameplay damage, navigation or SoundBus calls.
+## Configuration is versioned separately from the MPFB mesh / future V3 mapping.
+signal frozen(reason: String)
+const PROFILE_PATH := "res://data/characters/ragdoll_v2.json"
+const REST_LINEAR := 0.05
+const REST_ANGULAR := 0.1
+const REST_SECONDS := 0.5
+const TIMEOUT_SECONDS := 4.0
+var skeleton: Skeleton3D
+var animation_player: AnimationPlayer
+var simulator: PhysicalBoneSimulator3D
+var bodies: Dictionary = {}
+var profile: Dictionary = {}
+var state := "unconfigured"
+var stop_reason := ""
+var elapsed := 0.0
+var rest_elapsed := 0.0
+var _base_pose: Array[Transform3D] = []
+var _bone_names: Array[String] = []
+var _rest_signature := ""
+
+static func validate_profile(rig: Skeleton3D, config: Dictionary) -> String:
+    if rig == null or not rig.is_inside_tree():
+        return "skeleton_not_ready"
+    if int(config.get("schema_version", -1)) != 1:
+        return "profile_version"
+    if rig.get_bone_count() != int(config.get("expected_skeleton_bones", -1)):
+        return "bone_count"
+    if not rig.global_basis.get_scale().is_equal_approx(Vector3.ONE):
+        return "scaled_skeleton"
+    var rows = config.get("segments", [])
+    if not rows is Array or rows.is_empty():
+        return "empty_segments"
+    var names := {}
+    var parts := {}
+    var mass := 0.0
+    for entry in rows:
+        if not entry is Dictionary:
+            return "invalid_segment"
+        var n := String(entry.get("bone", ""))
+        var p := String(entry.get("part", ""))
+        if n.is_empty() or rig.find_bone(n) < 0:
+            return "missing_bone:" + n
+        if names.has(n) or parts.has(p) or p.is_empty():
+            return "duplicate_bone_or_part"
+        names[n] = true
+        parts[p] = true
+        var end := String(entry.get("end_bone", ""))
+        if not end.is_empty() and rig.find_bone(end) < 0:
+            return "missing_end_bone:" + end
+        if end.is_empty():
+            var tip = entry.get("tip", [])
+            if not tip is Array or tip.size() != 3:
+                return "invalid_tip"
+            for value in tip:
+                if not (value is float or value is int) or not is_finite(float(value)):
+                    return "invalid_tip"
+        var m := float(entry.get("mass", 0.0))
+        var radius := float(entry.get("radius", 0.0))
+        if not is_finite(m) or m <= 0.0 or not is_finite(radius) or radius <= 0.0:
+            return "invalid_mass_or_radius"
+        if not String(entry.get("joint", "")) in ["none", "cone", "hinge"]:
+            return "invalid_joint"
+        mass += m
+    if absf(mass - float(config.get("total_mass", -1.0))) > 0.001:
+        return "total_mass"
+    return ""
+
+func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}) -> String:
+    if state != "unconfigured":
+        return "already_configured"
+    var source: Dictionary = config
+    if source.is_empty():
+        var parsed = JSON.parse_string(FileAccess.get_file_as_string(PROFILE_PATH))
+        if not parsed is Dictionary:
+            return "invalid_profile_json"
+        source = parsed
+    var failure := validate_profile(rig, source)
+    if not failure.is_empty():
+        return failure
+    if player == null or not player.is_inside_tree():
+        return "animation_player_missing"
+    skeleton = rig
+    animation_player = player
+    profile = source.duplicate(true)
+    var signature := ""
+    for i in skeleton.get_bone_count():
+        _bone_names.append(skeleton.get_bone_name(i))
+        signature += "%s|%s|%s;" % [skeleton.get_bone_name(i), skeleton.get_bone_parent(i), skeleton.get_bone_rest(i)]
+    _rest_signature = signature.sha256_text()
+    simulator = PhysicalBoneSimulator3D.new()
+    simulator.name = "DeathPhysicalSimulator"
+    skeleton.add_child(simulator)
+    simulator.active = false
+    # Body offsets are in the actual bone's rest frame; no mesh vertex dependency.
+    for entry: Dictionary in profile.segments:
+        var id := skeleton.find_bone(String(entry.bone))
+        var rest := skeleton.get_bone_global_rest(id)
+        var target: Vector3
+        if String(entry.end_bone).is_empty():
+            var tip: Array = entry.tip
+            target = rest.origin + Vector3(float(tip[0]), float(tip[1]), float(tip[2]))
+        else:
+            target = skeleton.get_bone_global_rest(skeleton.find_bone(String(entry.end_bone))).origin
+        var axis := target - rest.origin
+        if axis.length() < 0.001:
+            _discard()
+            return "zero_length_segment"
+        var frame := Transform3D(Basis(Quaternion(Vector3.UP, axis.normalized())), (rest.origin + target) * 0.5)
+        var body := PhysicalBone3D.new()
+        body.name = "Body_" + String(entry.part)
+        body.set("bone_name", String(entry.bone))
+        body.body_offset = rest.affine_inverse() * frame
+        body.mass = float(entry.mass)
+        body.friction = 0.85
+        body.bounce = 0.0
+        body.linear_damp = 0.35
+        body.angular_damp = 1.8
+        body.can_sleep = true
+        body.collision_layer = 0
+        body.collision_mask = 1 | 4
+        body.joint_type = PhysicalBone3D.JOINT_TYPE_NONE
+        var shape := CapsuleShape3D.new()
+        shape.radius = float(entry.radius)
+        shape.height = maxf(axis.length(), shape.radius * 2.0)
+        var collision := CollisionShape3D.new()
+        collision.shape = shape
+        body.add_child(collision)
+        simulator.add_child(body)
+        bodies[String(entry.part)] = body
+    # Bind parents before joints, including skipped twist bones in MPFB's hierarchy.
+    for entry: Dictionary in profile.segments:
+        var body: PhysicalBone3D = bodies[String(entry.part)]
+        var joint := String(entry.joint)
+        if joint == "none":
+            continue
+        # DEFAULT-backend cone+hinge prototype became unstable on contact.
+        # Bounded 6DOF uses the same intended angular ranges, with all translations locked.
+        if joint == "hinge":
+            var rest := skeleton.get_bone_global_rest(skeleton.find_bone(String(entry.bone)))
+            var axis_basis := Basis(Vector3(0, 0, -1), Vector3.UP, Vector3.RIGHT)
+            body.joint_rotation = (body.body_offset.basis.inverse() * rest.basis.inverse() * axis_basis).get_euler()
+        body.joint_type = PhysicalBone3D.JOINT_TYPE_6DOF
+        for axis in ["x", "y", "z"]:
+            var prefix: String = "joint_constraints/" + axis + "/"
+            body.set(prefix + "linear_limit_enabled", true)
+            body.set(prefix + "linear_limit_lower", 0.0)
+            body.set(prefix + "linear_limit_upper", 0.0)
+            body.set(prefix + "angular_limit_enabled", true)
+            var lower := 0.0
+            var upper := 0.0
+            if joint == "hinge":
+                if axis == "z":
+                    lower = -5.0
+                    upper = float(entry.swing_deg)
+            else:
+                # Rectangular swing bounds inscribed in the requested cone.
+                upper = float(entry.twist_deg) if axis == "y" else float(entry.swing_deg) / sqrt(2.0)
+                lower = -upper
+            body.set(prefix + "angular_limit_lower", lower)
+            body.set(prefix + "angular_limit_upper", upper)
+    # No self-collisions. Shapes deliberately overlap at anatomical joints.
+    for body: PhysicalBone3D in bodies.values():
+        for other: PhysicalBone3D in bodies.values():
+            if body != other:
+                body.add_collision_exception_with(other)
+    state = "animated"
+    set_physics_process(false)
+    return ""
+
+func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: Vector3) -> String:
+    if state != "animated":
+        return "not_animated"
+    if not bodies.has(part) or not velocity.is_finite() or not impulse.is_finite() or not world_hit.is_finite():
+        return "invalid_impact"
+    animation_player.pause()
+    animation_player.active = false
+    skeleton.force_update_all_bone_transforms()
+    _base_pose.clear()
+    for i in skeleton.get_bone_count():
+        _base_pose.append(skeleton.get_bone_pose(i))
+    simulator.active = true
+    simulator.physical_bones_start_simulation()
+    for body: PhysicalBone3D in bodies.values():
+        body.linear_velocity = velocity
+        body.angular_velocity = Vector3.ZERO
+    var hit: PhysicalBone3D = bodies[part]
+    hit.apply_impulse(impulse, world_hit - hit.global_position)
+    elapsed = 0.0
+    rest_elapsed = 0.0
+    stop_reason = ""
+    state = "simulating"
+    set_physics_process(true)
+    return ""
+
+func _physics_process(delta: float) -> void:
+    if state != "simulating":
+        return
+    elapsed += delta
+    var resting := true
+    for body: PhysicalBone3D in bodies.values():
+        if body.linear_velocity.length() >= REST_LINEAR or body.angular_velocity.length() >= REST_ANGULAR:
+            resting = false
+    rest_elapsed = rest_elapsed + delta if resting else 0.0
+    if rest_elapsed >= REST_SECONDS:
+        freeze("natural")
+    elif elapsed >= TIMEOUT_SECONDS:
+        freeze("timeout_forced")
+
+func _resolved_pose() -> Array[Transform3D]:
+    var result: Array[Transform3D] = []
+    var global_poses: Array[Transform3D] = []
+    var physical := {}
+    if state == "simulating":
+        for body: PhysicalBone3D in bodies.values():
+            physical[body.get_bone_id()] = skeleton.global_transform.affine_inverse() * body.global_transform * body.body_offset.affine_inverse()
+    for i in skeleton.get_bone_count():
+        var parent := skeleton.get_bone_parent(i)
+        var parent_global := Transform3D.IDENTITY if parent < 0 else global_poses[parent]
+        var local := skeleton.get_bone_pose(i) if _base_pose.is_empty() else _base_pose[i]
+        var whole := parent_global * local
+        if physical.has(i):
+            whole = physical[i]
+            local = parent_global.affine_inverse() * whole
+        result.append(local)
+        global_poses.append(whole)
+    return result
+
+func freeze(reason: String = "manual") -> bool:
+    if state != "simulating":
+        return false
+    var poses := _resolved_pose()
+    simulator.active = false
+    simulator.physical_bones_stop_simulation()
+    for body: PhysicalBone3D in bodies.values():
+        body.linear_velocity = Vector3.ZERO
+        body.angular_velocity = Vector3.ZERO
+        body.collision_layer = 0
+        body.collision_mask = 0
+    for i in poses.size():
+        skeleton.set_bone_pose(i, poses[i])
+    skeleton.force_update_all_bone_transforms()
+    _base_pose = poses
+    state = "frozen"
+    stop_reason = reason
+    set_physics_process(false)
+    frozen.emit(reason)
+    return true
+
+func capture_pose() -> Dictionary:
+    if state not in ["simulating", "frozen"]:
+        return {}
+    var transforms: Array = []
+    for pose: Transform3D in _resolved_pose():
+        var q := pose.basis.orthonormalized().get_rotation_quaternion()
+        transforms.append([pose.origin.x, pose.origin.y, pose.origin.z, q.x, q.y, q.z, q.w])
+    return {"version": 1, "rig_signature": _rest_signature, "names": _bone_names.duplicate(), "poses": transforms, "reason": stop_reason}
+
+static func apply_pose(rig: Skeleton3D, snapshot: Dictionary) -> String:
+    if rig == null or int(snapshot.get("version", -1)) != 1:
+        return "snapshot_version"
+    var names = snapshot.get("names", [])
+    var poses = snapshot.get("poses", [])
+    if not names is Array or not poses is Array or names.size() != rig.get_bone_count() or poses.size() != names.size():
+        return "snapshot_size"
+    var signature := ""
+    for i in names.size():
+        if String(names[i]) != rig.get_bone_name(i):
+            return "snapshot_bones"
+        signature += "%s|%s|%s;" % [rig.get_bone_name(i), rig.get_bone_parent(i), rig.get_bone_rest(i)]
+        if not poses[i] is Array or poses[i].size() != 7:
+            return "snapshot_transform"
+        for value in poses[i]:
+            if not (value is float or value is int) or not is_finite(float(value)):
+                return "snapshot_nonfinite"
+        var row: Array = poses[i]
+        if absf(Quaternion(row[3], row[4], row[5], row[6]).length() - 1.0) > 0.001:
+            return "snapshot_rotation"
+    if signature.sha256_text() != String(snapshot.get("rig_signature", "")):
+        return "snapshot_rest"
+    for child in rig.get_children():
+        if child is PhysicalBoneSimulator3D and child.is_simulating_physics():
+            return "snapshot_live_simulator"
+    for i in poses.size():
+        var row: Array = poses[i]
+        rig.set_bone_pose(i, Transform3D(Basis(Quaternion(row[3], row[4], row[5], row[6])), Vector3(row[0], row[1], row[2])))
+    rig.force_update_all_bone_transforms()
+    return ""
+
+func _discard() -> void:
+    if is_instance_valid(simulator):
+        simulator.free()
+    bodies.clear()
+
+func _exit_tree() -> void:
+    if is_instance_valid(simulator):
+        simulator.active = false
+        simulator.physical_bones_stop_simulation()
+        simulator.queue_free()

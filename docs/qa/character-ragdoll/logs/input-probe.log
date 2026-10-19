@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+pelvis rest=(0.0, 0.944054, -0.066586) pose=(0.0, 0.944054, -0.066586)
+spine05 rest=(-0.0, 0.956873, 0.004804) pose=(-0.0, 0.956873, 0.004804)
+spine03 rest=(-0.0, 1.121137, -0.0184) pose=(-0.0, 1.121137, -0.0184)
+spine01 rest=(-0.0, 1.330876, -0.053603) pose=(0.005849, 1.332431, -0.041859)
+head rest=(-0.0, 1.637878, 0.051443) pose=(-0.014851, 1.633514, 0.076612)
+upperarm01.L rest=(0.190726, 1.428051, 0.018127) pose=(0.17235, 1.425718, 0.078719)
+lowerarm01.L rest=(0.361926, 1.232351, 0.017753) pose=(0.095465, 1.331496, 0.308544)
+wrist.L rest=(0.498156, 1.102001, 0.211734) pose=(-0.041, 1.348837, 0.541471)
+finger3-1.L rest=(0.546556, 1.047746, 0.299231) pose=(-0.154704, 1.35047, 0.544724)
+upperleg01.L rest=(0.11218, 0.953999, -0.005524) pose=(0.11218, 0.953999, -0.005524)
+lowerleg01.L rest=(0.15464, 0.52011, 0.035409) pose=(0.161696, 0.520854, 0.035365)
+foot.L rest=(0.205167, 0.073772, 0.013908) pose=(0.205167, 0.073772, 0.013908)
+toe1-1.L rest=(0.177174, 0.033692, 0.159029) pose=(0.177174, 0.033692, 0.159029)
+joint_constraints/swing_span=45.0
+joint_constraints/twist_span=180.0
+joint_constraints/bias=0.30000001192093
+joint_constraints/softness=0.80000001192093
+joint_constraints/relaxation=1.0
+physics_engine=DEFAULT
