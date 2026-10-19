@@ -9,7 +9,7 @@
 - 布料为非金属、无清漆，specular 0.12；战术背心为独立 cordura 织纹、specular 0.16；roughness 0.96，叠加细微粗糙度和切线空间法线。不是通过降低灯光、曝光或把所有表面统一涂黑实现。
 - 512×512 原创确定性程序织纹；微法线、粗糙度使用 mipmaps 和各向异性过滤，远处衰减。不同人物配色共用纹理缓存，不调用全局随机数。
 - 修复 HumanoidRig 同骨多部件材质误绑：原先 Chest 的背心、Head 的头盔读取该骨第一个分组。现在按每个部件自己的 group；脸部用 skin，人质裤装使用原本传入但未生效的 pants。骨名、网格尺寸、关节和姿态均未修改。
-- 正式人物硬质头盔、靴子使用独立聚合物/皮革响应；皮肤、眼睛、武器和手铐不套布料法线。世界/武器 `Effects.mat` 未修改。
+- 正式嫌犯/队友的硬质头盔、靴子使用独立聚合物/皮革响应；皮肤、眼睛、武器和手铐不套布料法线。世界/武器 `Effects.mat` 未修改。
 - 已有稳定 V2 研究人物的 Uniform_Slate / Pants_Charcoal / Carrier_Charcoal 使用复制材质覆盖；保留原始 albedo/UV/蒙皮/动画，原始 glTF 不改。未知材质不猜测，TrainingRifle/Cuffs 明确排除。
 
 ## 范围边界
@@ -24,8 +24,8 @@
 ```bash
 G=/path/to/Godot_v4.7.2-stable_linux.x86_64
 $G --headless --path . --editor --import
-$G --headless --path . res://tests/character_materials/probe.tscn
-$G --headless --path . res://tests/character_v2_probe.tscn
+python3 tests/run_character_materials.py --godot "$G" --output /outside/project/materials
+# 可加 --captures；生成截图不等于通过人工视觉验收。
 python3 tests/run_villa_round2.py --godot "$G" --output /outside/project/round2
 python3 tests/run_regression.py --godot "$G" --suites compile verify ops ui buddy --legacy-villa --output /outside/project/legacy
 ```
