@@ -101,6 +101,10 @@ func _fit() -> void:
 
 
 func _process(delta: float) -> void:
+    # Cosmetic explicit-Euler springs must not explode after shader compilation
+    # or a slow software-rendered frame. This does not touch physics, bullets,
+    # weapon cadence, actor motion, authored model scale or camera FOV.
+    delta = minf(delta, 1.0 / 30.0)
     # 1) 覆盖相机逐帧对齐
     vm_cam.global_transform = _cam.global_transform
 

@@ -95,3 +95,10 @@ static func builder(i: int) -> GDScript:
 ## S/A/B 三档的用时上限
 static func par(i: int) -> Array:
     return at(i)["par"]
+
+
+## Runtime defaults to the furnished villa; legacy builder() stays stable for old probes.
+static func runtime_builder(i: int) -> GDScript:
+    if map_key(i)=="villa" and not "--legacy-villa" in OS.get_cmdline_user_args():
+        return load("res://scripts/world/villa_mission_builder.gd")
+    return builder(i)

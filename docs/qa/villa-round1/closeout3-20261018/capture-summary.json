@@ -1,0 +1,35 @@
+{
+  "capture_complete": true,
+  "canonical_images": 448,
+  "original_views": 388,
+  "open_supplements": 60,
+  "all_png_hashes_verified": true,
+  "dimensions": [
+    960,
+    540
+  ],
+  "source_variants": 1,
+  "source_fingerprints_match_working_files": true,
+  "review_records": 33,
+  "canonical_review_status": {
+    "blocked": 13,
+    "visual_pass_candidate": 15,
+    "not_reviewed": 420
+  },
+  "camera_failures": [
+    {
+      "id": "door--b1.p.arrival_lounge--from--reverse",
+      "hits": [
+        "B1InternalFlight_Collision"
+      ]
+    }
+  ],
+  "camera_gate_pass": false,
+  "visual_review_complete": false,
+  "round1_accepted": false,
+  "matrix_modified": false,
+  "matrix_gate_exit": 1,
+  "matrix_gate_reason": "Historical physical route retest_status is prose rather than exact passed; 388 visual rows also remain blocked.",
+  "production_commit": "e87c51bbb58361750ac5978e341103b3ccec0d28",
+  "exit_warning": "13 ObjectDB instances leaked in final exterior regression; root cause uncorrected."
+}

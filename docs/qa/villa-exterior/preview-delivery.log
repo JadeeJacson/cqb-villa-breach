@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   actual F6 preview builds navigation and production Player
+  OK   preview uses real Player not camera proxy
+  OK   initial courtyard spawn
+  OK   dev inspection key works: m1.courtyard
+  OK   dev inspection key works: m1.west_yard
+  OK   dev inspection key works: service.rear
+  OK   dev inspection key works: service.front
+  OK   dev inspection key works: m1.terrace
+  OK   F6 toggles all separate exterior spotlights: false
+  OK   F6 toggles all separate exterior spotlights: true
+  OK   Low mode preserves exterior occlusion
+[EXTERIOR-PREVIEW] checks=11 failed=0

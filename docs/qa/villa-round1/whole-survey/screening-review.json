@@ -1,0 +1,3106 @@
+[
+  {
+    "check_id": "region/villa.living/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-003: floor shadow grain and ceiling ring require light-source isolation; furniture joints near views incomplete.",
+    "path": "survey/region--villa.living--stand.png",
+    "sha256": "1895f5f00594df437671f84e3a043a644beac5566a3e50c46630b577ec34c96c"
+  },
+  {
+    "check_id": "region/villa.living/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-003: floor shadow grain and ceiling ring require light-source isolation; furniture joints near views incomplete.",
+    "path": "survey/region--villa.living--crouch.png",
+    "sha256": "03f4fbc4e0502fef608d78328660cd743a05cec1759efab7332d27a4631d7b86"
+  },
+  {
+    "check_id": "region/villa.living/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-003: floor shadow grain and ceiling ring require light-source isolation; furniture joints near views incomplete.",
+    "path": "survey/region--villa.living--close.png",
+    "sha256": "ed49125df75f131620573f8e002c47909a029d48fbcc513c96b5999d2bf23319"
+  },
+  {
+    "check_id": "region/villa.living/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-003: floor shadow grain and ceiling ring require light-source isolation; furniture joints near views incomplete.",
+    "path": "survey/region--villa.living--reverse.png",
+    "sha256": "92123f599fef2906d5f141e9d7b243553d167ef9734074942bb7e6d79c253ddc"
+  },
+  {
+    "check_id": "region/villa.entry/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.entry--stand.png",
+    "sha256": "4401e033bdb8bdeff0c9f6b4d44d7b9f05da0254e5aac7235a2ad62e9e698917"
+  },
+  {
+    "check_id": "region/villa.entry/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.entry--crouch.png",
+    "sha256": "d19fa73fff08ed300c3998c2920b67fced9765afd3481d42c27f8f0accd9dbc6"
+  },
+  {
+    "check_id": "region/villa.entry/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.entry--close.png",
+    "sha256": "2cc41ada33a3abe1c7375239e510cda13b3b12f862855a325e217bf3d0fca846"
+  },
+  {
+    "check_id": "region/villa.entry/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.entry--reverse.png",
+    "sha256": "528158421e74e3e8196b919b4fa7c9cc30f16d3911d3e73ae35c5051487d0643"
+  },
+  {
+    "check_id": "region/villa.dining/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: reverse obstructed by plant; floor shadow grain and furniture joints need details.",
+    "path": "survey/region--villa.dining--stand.png",
+    "sha256": "55d6afe51a9a607e941ff4839c7a5ea1dcf55e3e8203efd8927a2fe698ad734d"
+  },
+  {
+    "check_id": "region/villa.dining/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: reverse obstructed by plant; floor shadow grain and furniture joints need details.",
+    "path": "survey/region--villa.dining--crouch.png",
+    "sha256": "de8710a50734c52c8cf8f037939df1e6c2e1c256458f635db029f68224bf7caa"
+  },
+  {
+    "check_id": "region/villa.dining/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: reverse obstructed by plant; floor shadow grain and furniture joints need details.",
+    "path": "survey/region--villa.dining--close.png",
+    "sha256": "9edb9f0f1878a265aba05c0769be3e6764646c48499ecaffe4b466ff540823bf"
+  },
+  {
+    "check_id": "region/villa.dining/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: reverse obstructed by plant; floor shadow grain and furniture joints need details.",
+    "path": "survey/region--villa.dining--reverse.png",
+    "sha256": "b00bfb42c3889e66f11d3ace461dcba2ad3cc1e5307f291ec05617e0a133943b"
+  },
+  {
+    "check_id": "region/villa.gallery/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.gallery--stand.png",
+    "sha256": "e199e918deae37fb93fa16bb644c3b6c5923863325a98a9d103b0a651e5b2a17"
+  },
+  {
+    "check_id": "region/villa.gallery/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.gallery--crouch.png",
+    "sha256": "9abe917cde0da69d517a66bc5e9badcb1e75d0041f53940c9fed7add65cf29ac"
+  },
+  {
+    "check_id": "region/villa.gallery/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.gallery--close.png",
+    "sha256": "37e02e1384e1abde23bcc4eb046263b1684e83f0b20d30dde4d94cbdf08a8d46"
+  },
+  {
+    "check_id": "region/villa.gallery/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.gallery--reverse.png",
+    "sha256": "8491cc32388f1a2a19d23efe6153e84f3c972b8bfb970cedcc3ab778368f8077"
+  },
+  {
+    "check_id": "region/villa.lower/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.lower--stand.png",
+    "sha256": "44f618c86eaf49232a766e2c7cc6619cf782f714f7b62f219fdd1da67f02f2c4"
+  },
+  {
+    "check_id": "region/villa.lower/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.lower--crouch.png",
+    "sha256": "030d12c3a93747cd8b7f6ccccb364a99fba0c96e8612d759d59217e78c0b141c"
+  },
+  {
+    "check_id": "region/villa.lower/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.lower--close.png",
+    "sha256": "695858efaf9479d9d8f25bacad062bb044c1199afd577372da1b54a57cf66fbc"
+  },
+  {
+    "check_id": "region/villa.lower/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.lower--reverse.png",
+    "sha256": "13fef73bad786f3e4886a2bc112c0ebaadc0a3004f72c5e47737770cea8a7262"
+  },
+  {
+    "check_id": "region/villa.upper/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.upper--stand.png",
+    "sha256": "e89a7f6052b0913b303e874f93b0454f4e41d0190fbff4810a97dcb1fc503419"
+  },
+  {
+    "check_id": "region/villa.upper/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.upper--crouch.png",
+    "sha256": "f444724e3862d4fd0166e8f8353f022d747f5e93c6eb028f41dbdfee7b22a7eb"
+  },
+  {
+    "check_id": "region/villa.upper/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.upper--close.png",
+    "sha256": "15b64ee78fdb1754026228de374436bbfdde9a7bbee86c47ee12e31330dd4449"
+  },
+  {
+    "check_id": "region/villa.upper/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.upper--reverse.png",
+    "sha256": "06b488019dc6f9171afd074567b87d65d5438ce70cf9327b098406911b6b0f3f"
+  },
+  {
+    "check_id": "region/villa.upper_gallery/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.upper_gallery--stand.png",
+    "sha256": "9c8a8a64f92d87acc80b90246dbd117a74a4bcfcf3f80a2ea20be2be6233ebbf"
+  },
+  {
+    "check_id": "region/villa.upper_gallery/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.upper_gallery--crouch.png",
+    "sha256": "e342c8b190d5943a7e7072ea9b31fa0328a27fb5f1c279518eba966486199da9"
+  },
+  {
+    "check_id": "region/villa.upper_gallery/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.upper_gallery--close.png",
+    "sha256": "ab1ccd3e9f2b5de01ebd1ec36bd158e2f9393193ca40585cc8ffe8fd3fc594ad"
+  },
+  {
+    "check_id": "region/villa.upper_gallery/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--villa.upper_gallery--reverse.png",
+    "sha256": "d16c3b42174ad1c74f2167b2ba960e8579f55253b0a094025d5cb5ff49ccb796"
+  },
+  {
+    "check_id": "region/service.kitchen/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-001: crouch camera overlaps KitchenWestCabinet_Collision and is occluded; other views screening only; reshoot required.",
+    "path": "survey/region--service.kitchen--stand.png",
+    "sha256": "be84abe01650cd9999be3ae561a8b2a7a0e96ec50fa9d4e10048f5d571984cf4"
+  },
+  {
+    "check_id": "region/service.kitchen/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-001: crouch camera overlaps KitchenWestCabinet_Collision and is occluded; other views screening only; reshoot required. Actual camera overlaps: KitchenWestCabinet_Collision",
+    "path": "survey/region--service.kitchen--crouch.png",
+    "sha256": "e74d849be0e1a7ccd534bb2e45cbbeffe10c965f4986d3daa0e770211b6d35d3"
+  },
+  {
+    "check_id": "region/service.kitchen/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-001: crouch camera overlaps KitchenWestCabinet_Collision and is occluded; other views screening only; reshoot required.",
+    "path": "survey/region--service.kitchen--close.png",
+    "sha256": "21a5b62bc61922632e726ebdfb8bacc2a5cfc39dffd659485d5074798198835c"
+  },
+  {
+    "check_id": "region/service.kitchen/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-001: crouch camera overlaps KitchenWestCabinet_Collision and is occluded; other views screening only; reshoot required.",
+    "path": "survey/region--service.kitchen--reverse.png",
+    "sha256": "9cee5b31fa60b9e96f3a06c3e1b3996d26611ecd74374ab36a564c3c75e5ca6f"
+  },
+  {
+    "check_id": "region/service.service_hall/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--service.service_hall--stand.png",
+    "sha256": "381bdcdb3531c83a5a05419fcb18dc1d4c918a8118335f81faaf2809c8dcc6c1"
+  },
+  {
+    "check_id": "region/service.service_hall/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--service.service_hall--crouch.png",
+    "sha256": "97a924e8d7dfc166df49ee6bde3304aa538905822970fede70b712f63d733679"
+  },
+  {
+    "check_id": "region/service.service_hall/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--service.service_hall--close.png",
+    "sha256": "b15b946f936843f2acfc1e17d525bf10703f3cff9d92edb7f4195dbe0f2babb3"
+  },
+  {
+    "check_id": "region/service.service_hall/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--service.service_hall--reverse.png",
+    "sha256": "61b9b87d56a8d8e2ae344bb76274c9c6bb53f66f8bd74acb4624fb941a546003"
+  },
+  {
+    "check_id": "region/service.utility/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--service.utility--stand.png",
+    "sha256": "e0d34b643753431b2bc901b2e374574e1ed493a5723f1fb6f66b9014917b4bda"
+  },
+  {
+    "check_id": "region/service.utility/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--service.utility--crouch.png",
+    "sha256": "268f9472d11ac29ed96c338558a4fb1a7db35e748dddaccd4478b983ed198f9d"
+  },
+  {
+    "check_id": "region/service.utility/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--service.utility--close.png",
+    "sha256": "c5a49423a9d85c823786f5feb984cc80db21d2cda92a52a0f6ef34ae6e2426ad"
+  },
+  {
+    "check_id": "region/service.utility/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--service.utility--reverse.png",
+    "sha256": "8f7b72ad74884bfdfbd2450b4eacf6dfc639128f447caf0105f459b3c8295bb8"
+  },
+  {
+    "check_id": "region/service.garage/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--service.garage--stand.png",
+    "sha256": "a96b6a238025cf9d581b219810b6f83645d9a7eb86f979a4efa085dd74d6ca4a"
+  },
+  {
+    "check_id": "region/service.garage/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--service.garage--crouch.png",
+    "sha256": "844157dd8c611f346de1534aaa188d20136e90f3889132d7e1a7c5eb2c19a516"
+  },
+  {
+    "check_id": "region/service.garage/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--service.garage--close.png",
+    "sha256": "dd665cbce7fc934f1f90b478f095710965e10df38c57104a182c362f8ba58d51"
+  },
+  {
+    "check_id": "region/service.garage/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--service.garage--reverse.png",
+    "sha256": "9bbbf2817126007f9e5c64dee1ba6c01db80b3265778263d5ece8baad6ad6782"
+  },
+  {
+    "check_id": "region/exterior.front/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: finite platform surrounded by black lower hemisphere/void; night exterior boundary incomplete/unverified.",
+    "path": "survey/region--exterior.front--stand.png",
+    "sha256": "85a0146f2df58bd3d6287c37655e7b0d76026dcec06b21788764510843bf3252"
+  },
+  {
+    "check_id": "region/exterior.front/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: finite platform surrounded by black lower hemisphere/void; night exterior boundary incomplete/unverified.",
+    "path": "survey/region--exterior.front--crouch.png",
+    "sha256": "3529e6cfc3baa7f70bc88b22a01eedc80cc0bab9d19cb866ba9e0bb2ae925ec8"
+  },
+  {
+    "check_id": "region/exterior.front/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: finite platform surrounded by black lower hemisphere/void; night exterior boundary incomplete/unverified.",
+    "path": "survey/region--exterior.front--close.png",
+    "sha256": "a02bbccf860537ba1f7717a27bdd4027caf062682b0526b8c0712202e3f478ad"
+  },
+  {
+    "check_id": "region/exterior.front/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: finite platform surrounded by black lower hemisphere/void; night exterior boundary incomplete/unverified.",
+    "path": "survey/region--exterior.front--reverse.png",
+    "sha256": "35b4ddc6901fdb99207e70582a047148d93123ecc57b1b3884d19d5f83457f12"
+  },
+  {
+    "check_id": "region/exterior.rear/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: finite platform surrounded by black lower hemisphere/void; night exterior boundary incomplete/unverified.",
+    "path": "survey/region--exterior.rear--stand.png",
+    "sha256": "4d184ee9e914ddf976d80928c98015eb7f7ab94dec3094c8fe0ce920ed61c275"
+  },
+  {
+    "check_id": "region/exterior.rear/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: finite platform surrounded by black lower hemisphere/void; night exterior boundary incomplete/unverified.",
+    "path": "survey/region--exterior.rear--crouch.png",
+    "sha256": "ae1eb6f6f9217361308017649c765c456bfcf862116dbaf47ec84bb24dedd38a"
+  },
+  {
+    "check_id": "region/exterior.rear/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: finite platform surrounded by black lower hemisphere/void; night exterior boundary incomplete/unverified.",
+    "path": "survey/region--exterior.rear--close.png",
+    "sha256": "85d844b1a32464c3a74ada45cf530a550f0e5a255d0a38b86611ba744dab747f"
+  },
+  {
+    "check_id": "region/exterior.rear/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: finite platform surrounded by black lower hemisphere/void; night exterior boundary incomplete/unverified.",
+    "path": "survey/region--exterior.rear--reverse.png",
+    "sha256": "f404f8e180db90360142ee351a6445f2e33f3570e8be8184a0cb5b8015dc3479"
+  },
+  {
+    "check_id": "region/exterior.side/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: dark finite platform edge against void; boundary detail incomplete/unverified.",
+    "path": "survey/region--exterior.side--stand.png",
+    "sha256": "9a73851268ed125cbd9822faba4d796ba23903d0baf730f7dce51d41e408ff52"
+  },
+  {
+    "check_id": "region/exterior.side/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: dark finite platform edge against void; boundary detail incomplete/unverified.",
+    "path": "survey/region--exterior.side--crouch.png",
+    "sha256": "640d4a2eaa4dc323d952c7763fa36f823aa9ca80a3b2dfaf0bba716fc49fa687"
+  },
+  {
+    "check_id": "region/exterior.side/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: dark finite platform edge against void; boundary detail incomplete/unverified.",
+    "path": "survey/region--exterior.side--close.png",
+    "sha256": "459fd33f51df0173818837d5ea4fd373761ff60a83a84dcf6f03eb9760a8ccdd"
+  },
+  {
+    "check_id": "region/exterior.side/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: dark finite platform edge against void; boundary detail incomplete/unverified.",
+    "path": "survey/region--exterior.side--reverse.png",
+    "sha256": "47b6879fa8fbb18ad2b49462feae11c7c378c42b4a421f4d59c628a92e454cb2"
+  },
+  {
+    "check_id": "region/west.hall/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--west.hall--stand.png",
+    "sha256": "4cebf48d5d41c3697ec5d12da060f7aeb98c99cec6bc1613fa1817d1ec37b269"
+  },
+  {
+    "check_id": "region/west.hall/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--west.hall--crouch.png",
+    "sha256": "90a2ba38f283b93364bdaf85a66318d7a4dc117db3817c7b088ac03efaed9b02"
+  },
+  {
+    "check_id": "region/west.hall/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--west.hall--close.png",
+    "sha256": "a8f3ce9a4df8e8b69bcc3b21d3aa9586180828498721dbfb831213b31457937d"
+  },
+  {
+    "check_id": "region/west.hall/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--west.hall--reverse.png",
+    "sha256": "721946d5d58f2a7e9117a44e78c739334795ab89ea1618aca5c09acede28d35a"
+  },
+  {
+    "check_id": "region/west.study/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-004: stair void guard boards and stair edge need detail; desk/bookcase only coarse coverage.",
+    "path": "survey/region--west.study--stand.png",
+    "sha256": "40260d030ed46526d52661fd6cf2d297ba5d2bc326acdcaf74044d8d13197378"
+  },
+  {
+    "check_id": "region/west.study/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-004: stair void guard boards and stair edge need detail; desk/bookcase only coarse coverage.",
+    "path": "survey/region--west.study--crouch.png",
+    "sha256": "79c21cdad1672b9c394ef165248bf75c22e8b918df97737868d91e9eeff318d4"
+  },
+  {
+    "check_id": "region/west.study/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-004: stair void guard boards and stair edge need detail; desk/bookcase only coarse coverage.",
+    "path": "survey/region--west.study--close.png",
+    "sha256": "8c36dbbaa646ca43910a171e75a38d897eb0d6a9fdedd5414d1947f59793ade7"
+  },
+  {
+    "check_id": "region/west.study/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-004: stair void guard boards and stair edge need detail; desk/bookcase only coarse coverage.",
+    "path": "survey/region--west.study--reverse.png",
+    "sha256": "0e42d720d66c43afb015000f30a21f8b82d3769cd9045fb8984297aff9df6ec5"
+  },
+  {
+    "check_id": "region/west.storage/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-003: reverse inside/behind rack, close sees wall; room detail incomplete.",
+    "path": "survey/region--west.storage--stand.png",
+    "sha256": "cc019565fa120068ef3e9458592f3f2efad61240f593feb5e086de2131d73c8f"
+  },
+  {
+    "check_id": "region/west.storage/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-003: reverse inside/behind rack, close sees wall; room detail incomplete.",
+    "path": "survey/region--west.storage--crouch.png",
+    "sha256": "75ce77dc3a6aa6684da48537040b9b0eb7b547701f37fd74e2ba3f0a88bf56ee"
+  },
+  {
+    "check_id": "region/west.storage/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-003: reverse inside/behind rack, close sees wall; room detail incomplete.",
+    "path": "survey/region--west.storage--close.png",
+    "sha256": "6fd0c6743a5b281f001dc3b3ad98c5c8d1aca5498beabb4e87e445f4ef878dee"
+  },
+  {
+    "check_id": "region/west.storage/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-003: reverse inside/behind rack, close sees wall; room detail incomplete.",
+    "path": "survey/region--west.storage--reverse.png",
+    "sha256": "4aabb009a540e38b809b2b4b36fdc05656a84e1010ce7497b64dc77ef4e4e5b9"
+  },
+  {
+    "check_id": "region/exterior.courtyard/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-001: grain under bench and window-side strip remain unaccepted.",
+    "path": "survey/region--exterior.courtyard--stand.png",
+    "sha256": "d5ca9fdc1284d46114dac87b5ab6c3f802a758599ccc0c333df3afcd274dd346"
+  },
+  {
+    "check_id": "region/exterior.courtyard/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-001: grain under bench and window-side strip remain unaccepted.",
+    "path": "survey/region--exterior.courtyard--crouch.png",
+    "sha256": "9f26947d4210855e857e987bfbd2df7e3456821ab595ce57d2a8e05c871a216d"
+  },
+  {
+    "check_id": "region/exterior.courtyard/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-001: grain under bench and window-side strip remain unaccepted.",
+    "path": "survey/region--exterior.courtyard--close.png",
+    "sha256": "fe7bff6170d5e0aadb83e722bfa9c2d829a507ab76a4a1c04acf9823483beff3"
+  },
+  {
+    "check_id": "region/exterior.courtyard/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-001: grain under bench and window-side strip remain unaccepted.",
+    "path": "survey/region--exterior.courtyard--reverse.png",
+    "sha256": "6086c8c86f78d66362cb43d996ab8c2dc9a9379eb06329ce13fdccac8bb26926"
+  },
+  {
+    "check_id": "region/exterior.west/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-004: lightwell edge/guard junctions need near inspection; close only pit/wall.",
+    "path": "survey/region--exterior.west--stand.png",
+    "sha256": "37393e098d85f328c9748e4cfe12b8af7013108bc1c829b4a63d6d51e8af15e4"
+  },
+  {
+    "check_id": "region/exterior.west/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-004: lightwell edge/guard junctions need near inspection; close only pit/wall.",
+    "path": "survey/region--exterior.west--crouch.png",
+    "sha256": "a10154cf74340f5ec1f86510d8242cd16eb3b5dd6094667f4a5a827e5040878d"
+  },
+  {
+    "check_id": "region/exterior.west/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-004: lightwell edge/guard junctions need near inspection; close only pit/wall.",
+    "path": "survey/region--exterior.west--close.png",
+    "sha256": "5dba1c5a555a0211d4c6b1756af5be3b73141ef078be345f9bb4c33a7cb66e29"
+  },
+  {
+    "check_id": "region/exterior.west/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-004: lightwell edge/guard junctions need near inspection; close only pit/wall.",
+    "path": "survey/region--exterior.west--reverse.png",
+    "sha256": "1fee027bdc5c6a4a53e4338c6967328a3ad6b1aa89fedcff04a4c440a0d1ae7b"
+  },
+  {
+    "check_id": "region/exterior.rear_west/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: dim perimeter/stone joins require near inspection; not boundary acceptance.",
+    "path": "survey/region--exterior.rear_west--stand.png",
+    "sha256": "a3b804ee370d3ba689777de512d2b789e97508f86fb52eaa86cc0ecc53415c58"
+  },
+  {
+    "check_id": "region/exterior.rear_west/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: dim perimeter/stone joins require near inspection; not boundary acceptance.",
+    "path": "survey/region--exterior.rear_west--crouch.png",
+    "sha256": "4381f146d8913cc4499ca298825a9cdf7405104aefa1d1fdbc1cb0fa19071765"
+  },
+  {
+    "check_id": "region/exterior.rear_west/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: dim perimeter/stone joins require near inspection; not boundary acceptance.",
+    "path": "survey/region--exterior.rear_west--close.png",
+    "sha256": "9f1adaff93fcf797e1072be3a4bb9486cd2b3f7839721fefba54f2ece9184086"
+  },
+  {
+    "check_id": "region/exterior.rear_west/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-002: dim perimeter/stone joins require near inspection; not boundary acceptance.",
+    "path": "survey/region--exterior.rear_west--reverse.png",
+    "sha256": "4a2a373447a2218bf04c5ff95858ebeef4d8e614492edf60bbf5c2c923d9a134"
+  },
+  {
+    "check_id": "region/upper.west_hall/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--upper.west_hall--stand.png",
+    "sha256": "c3852bb61c33b3f8862d9ee3f40cc37189d52a0a3f68f3a3082570d66284bc7e"
+  },
+  {
+    "check_id": "region/upper.west_hall/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--upper.west_hall--crouch.png",
+    "sha256": "1194093b96b281b0eac9dacc792e7ea5d7867b17c7c2bd62304f748146442af5"
+  },
+  {
+    "check_id": "region/upper.west_hall/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--upper.west_hall--close.png",
+    "sha256": "c8b16efb8360984f2cc674b56f185cb24aafa21592dfcc76ef9c622b6c2cfcf8"
+  },
+  {
+    "check_id": "region/upper.west_hall/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--upper.west_hall--reverse.png",
+    "sha256": "7c7a29c7a985be32b975a789beab2406d6b628ad26ef24a63b630be2d50ec2c7"
+  },
+  {
+    "check_id": "region/upper.bedroom_b/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-002: bed detail improved; wardrobe/door lining and all support joints still need detail.",
+    "path": "survey/region--upper.bedroom_b--stand.png",
+    "sha256": "8ac6e895f3347daac71d6b11dac770eb7afe2726f7a946a792319325e89d2a76"
+  },
+  {
+    "check_id": "region/upper.bedroom_b/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-002: bed detail improved; wardrobe/door lining and all support joints still need detail.",
+    "path": "survey/region--upper.bedroom_b--crouch.png",
+    "sha256": "39c39b6ab1ebc512d943e43846dfb848056148bc73b295b58231fd202d81eac8"
+  },
+  {
+    "check_id": "region/upper.bedroom_b/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-002: bed detail improved; wardrobe/door lining and all support joints still need detail.",
+    "path": "survey/region--upper.bedroom_b--close.png",
+    "sha256": "5439da8abb71834ef5c53a63012dac4573c874d6956a247f77a00ece817439ee"
+  },
+  {
+    "check_id": "region/upper.bedroom_b/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-002: bed detail improved; wardrobe/door lining and all support joints still need detail.",
+    "path": "survey/region--upper.bedroom_b--reverse.png",
+    "sha256": "93f7f642d982914e3e840a04bbdb3822a677a4d836a991fc8a48412296f0b6ae"
+  },
+  {
+    "check_id": "region/upper.bath/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-003: ceramic material/tank/rim improved; full fixture/door joints and shadows not accepted.",
+    "path": "survey/region--upper.bath--stand.png",
+    "sha256": "4c946ecd48f6676c2afeefa2a0ae799c4771c16a97fb618bd1e5c3f8229f7d9c"
+  },
+  {
+    "check_id": "region/upper.bath/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-003: ceramic material/tank/rim improved; full fixture/door joints and shadows not accepted.",
+    "path": "survey/region--upper.bath--crouch.png",
+    "sha256": "18d916735f7fca56fbf07c2031a5e35cace033df829287a8499ed0ca57639d31"
+  },
+  {
+    "check_id": "region/upper.bath/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-003: ceramic material/tank/rim improved; full fixture/door joints and shadows not accepted.",
+    "path": "survey/region--upper.bath--close.png",
+    "sha256": "236bb3393a83b69c14db5ee490d599c7576104a786c32b579f5c0ba3be64b55b"
+  },
+  {
+    "check_id": "region/upper.bath/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-003: ceramic material/tank/rim improved; full fixture/door joints and shadows not accepted.",
+    "path": "survey/region--upper.bath--reverse.png",
+    "sha256": "ff7693cd36c0e740e0d2451c788f5cdbaf7e86f2558bacde481bbbf16704d9e2"
+  },
+  {
+    "check_id": "region/upper.master/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-002: bed detail improved; dark cabinet sides, handles and architectural joints not fully accepted.",
+    "path": "survey/region--upper.master--stand.png",
+    "sha256": "f7820118a61a04280aba4b144161a91a3c59fedd211e211a990f57043dd6dca8"
+  },
+  {
+    "check_id": "region/upper.master/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-002: bed detail improved; dark cabinet sides, handles and architectural joints not fully accepted.",
+    "path": "survey/region--upper.master--crouch.png",
+    "sha256": "ba5911f524bfb1750093a119c0dba5bf54bffb56fe66a06692ef60f53d6b0c7c"
+  },
+  {
+    "check_id": "region/upper.master/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-002: bed detail improved; dark cabinet sides, handles and architectural joints not fully accepted.",
+    "path": "survey/region--upper.master--close.png",
+    "sha256": "5db79142ccf5d659769d0f1c43a19fe620454e3d5a87e4537c9d6c288954a789"
+  },
+  {
+    "check_id": "region/upper.master/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-002: bed detail improved; dark cabinet sides, handles and architectural joints not fully accepted.",
+    "path": "survey/region--upper.master--reverse.png",
+    "sha256": "bac611314c6c9f5227089405db69e0b21299aa97a6ad9167c575d56cdcf393b8"
+  },
+  {
+    "check_id": "region/upper.closet/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-002: stand/crouch/reverse point at floor, not wardrobe; close only one wardrobe; reshoot required.",
+    "path": "survey/region--upper.closet--stand.png",
+    "sha256": "e6b88b4d8c483eb76211f2d41dbcc6e6b49324d59c2d05ea667e53c3d006ee89"
+  },
+  {
+    "check_id": "region/upper.closet/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-002: stand/crouch/reverse point at floor, not wardrobe; close only one wardrobe; reshoot required.",
+    "path": "survey/region--upper.closet--crouch.png",
+    "sha256": "e8d649b1fdf693c5b2edc918b04bfb0b078d7232968fd42d6a4c5349571909a7"
+  },
+  {
+    "check_id": "region/upper.closet/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-002: stand/crouch/reverse point at floor, not wardrobe; close only one wardrobe; reshoot required.",
+    "path": "survey/region--upper.closet--close.png",
+    "sha256": "3c8d01d7045a25fa4613356c9d021b6bed5a292d229cfb5892d5b2daf3eff75c"
+  },
+  {
+    "check_id": "region/upper.closet/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-002: stand/crouch/reverse point at floor, not wardrobe; close only one wardrobe; reshoot required.",
+    "path": "survey/region--upper.closet--reverse.png",
+    "sha256": "e6b88b4d8c483eb76211f2d41dbcc6e6b49324d59c2d05ea667e53c3d006ee89"
+  },
+  {
+    "check_id": "region/upper.master_bath/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-003: ceramic material/tank/rim improved; full fixture/door joints and shadows not accepted.",
+    "path": "survey/region--upper.master_bath--stand.png",
+    "sha256": "ce6ba3bf25f54f3c7b17b1cf2c55a1052b151dc4d9dbd37c27acd2256a6baa60"
+  },
+  {
+    "check_id": "region/upper.master_bath/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-003: ceramic material/tank/rim improved; full fixture/door joints and shadows not accepted.",
+    "path": "survey/region--upper.master_bath--crouch.png",
+    "sha256": "cf29ed02b55b101dc10b2c4574467aaf7356450961b21fa19997222368feb18e"
+  },
+  {
+    "check_id": "region/upper.master_bath/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-003: ceramic material/tank/rim improved; full fixture/door joints and shadows not accepted.",
+    "path": "survey/region--upper.master_bath--close.png",
+    "sha256": "1e2e71a65c6d5142de9604feefcfd1c03a1cb98161ad326a88108971bf115bb1"
+  },
+  {
+    "check_id": "region/upper.master_bath/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-003: ceramic material/tank/rim improved; full fixture/door joints and shadows not accepted.",
+    "path": "survey/region--upper.master_bath--reverse.png",
+    "sha256": "0b863163228955f30989a0c23f6c8fda307d29f517ede88d5fbc3783fa0ff139"
+  },
+  {
+    "check_id": "region/upper.lounge/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: close sees blank wall rather than furniture; sofa/TV joins incomplete.",
+    "path": "survey/region--upper.lounge--stand.png",
+    "sha256": "1455d5940c17630a65107ce988d85326463ede14d81a6e1970ca3f6b0cfaa01d"
+  },
+  {
+    "check_id": "region/upper.lounge/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: close sees blank wall rather than furniture; sofa/TV joins incomplete.",
+    "path": "survey/region--upper.lounge--crouch.png",
+    "sha256": "743a5a02c685ad3357312e9e57201401fe86f6e31cd65ce26248229d6bcee697"
+  },
+  {
+    "check_id": "region/upper.lounge/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: close sees blank wall rather than furniture; sofa/TV joins incomplete.",
+    "path": "survey/region--upper.lounge--close.png",
+    "sha256": "1236a8888ff3fbe27acd63b4ac957a38c62d46477b2d36ff035f442aba3563f3"
+  },
+  {
+    "check_id": "region/upper.lounge/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: close sees blank wall rather than furniture; sofa/TV joins incomplete.",
+    "path": "survey/region--upper.lounge--reverse.png",
+    "sha256": "df763c1ddaf3005f358b1d99917f79f7ecaa61fa54fe3e20559f8d70b8257aca"
+  },
+  {
+    "check_id": "region/upper.terrace/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--upper.terrace--stand.png",
+    "sha256": "f147ffa7ccfe41be071fd891c4aa4aa19585d7b5ebc3ee98fe93c1bc132c5ffa"
+  },
+  {
+    "check_id": "region/upper.terrace/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--upper.terrace--crouch.png",
+    "sha256": "f226ced219d31e9eb80d246eeca433c0b879517dfb2fb7b24549ba7f55afd901"
+  },
+  {
+    "check_id": "region/upper.terrace/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--upper.terrace--close.png",
+    "sha256": "4861ae640e4608aea04c3a84d575dc3fc77b8f89a261100ebab4ac26bf39d794"
+  },
+  {
+    "check_id": "region/upper.terrace/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--upper.terrace--reverse.png",
+    "sha256": "6eed95c99b7d1869404020a63ead94a937122bae61046099cc430fad8594ff67"
+  },
+  {
+    "check_id": "region/upper.north_bedroom/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--upper.north_bedroom--stand.png",
+    "sha256": "b15c27cdd10642496eeba8911984aab5b10e42b33d5d6d72979be041f882d674"
+  },
+  {
+    "check_id": "region/upper.north_bedroom/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--upper.north_bedroom--crouch.png",
+    "sha256": "0de9bdbc103d0f928f84633ea2db1ae9843aa197a1a6eefda192d6cadef38a71"
+  },
+  {
+    "check_id": "region/upper.north_bedroom/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--upper.north_bedroom--close.png",
+    "sha256": "76940f2bd994eebce4c627515bffe887a8fd59ef8cfbb858d1c8ec2b6db7a5eb"
+  },
+  {
+    "check_id": "region/upper.north_bedroom/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--upper.north_bedroom--reverse.png",
+    "sha256": "b15c27cdd10642496eeba8911984aab5b10e42b33d5d6d72979be041f882d674"
+  },
+  {
+    "check_id": "region/b1.arrival/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-004: exposed stair side and lack of descending handrail require geometry/route investigation; reverse too close to side.",
+    "path": "survey/region--b1.arrival--stand.png",
+    "sha256": "535893452768fb2cb821609166a1259b53ff5f25b1365dcb826ef66308f4a568"
+  },
+  {
+    "check_id": "region/b1.arrival/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-004: exposed stair side and lack of descending handrail require geometry/route investigation; reverse too close to side.",
+    "path": "survey/region--b1.arrival--crouch.png",
+    "sha256": "024400b450b01aa8cf0f56b378afe43179ba18c4a6111ef0696ba5887a46ca72"
+  },
+  {
+    "check_id": "region/b1.arrival/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-004: exposed stair side and lack of descending handrail require geometry/route investigation; reverse too close to side.",
+    "path": "survey/region--b1.arrival--close.png",
+    "sha256": "a57a02b9457a88cc8fa33e594e579288f68018893a517d915085865d6f202b7f"
+  },
+  {
+    "check_id": "region/b1.arrival/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-MDL-004: exposed stair side and lack of descending handrail require geometry/route investigation; reverse too close to side.",
+    "path": "survey/region--b1.arrival--reverse.png",
+    "sha256": "e9d8e2401632fcd313c8db12b6b47fb1b526ec6b641025750270359450ca60cd"
+  },
+  {
+    "check_id": "region/b1.wine/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-001: upright coplanar stripe repaired; bottle-label shadow/wood grain remain visible. Coarse views repeat long-hall framing.",
+    "path": "survey/region--b1.wine--stand.png",
+    "sha256": "ebb75d620104ba0574ec4b086223a4c345c6724ab8d263475fd2c001898ba4a8"
+  },
+  {
+    "check_id": "region/b1.wine/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-001: upright coplanar stripe repaired; bottle-label shadow/wood grain remain visible. Coarse views repeat long-hall framing.",
+    "path": "survey/region--b1.wine--crouch.png",
+    "sha256": "fa478ceba291019d2e941e06774faafad8e903e591ad4d09939bc99fa49b3ea4"
+  },
+  {
+    "check_id": "region/b1.wine/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-001: upright coplanar stripe repaired; bottle-label shadow/wood grain remain visible. Coarse views repeat long-hall framing.",
+    "path": "survey/region--b1.wine--close.png",
+    "sha256": "a3f62ae0fd4cc823ccd46586446cef62288940b63ebbe9a7fda7987ff6401a50"
+  },
+  {
+    "check_id": "region/b1.wine/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-VIS-001: upright coplanar stripe repaired; bottle-label shadow/wood grain remain visible. Coarse views repeat long-hall framing.",
+    "path": "survey/region--b1.wine--reverse.png",
+    "sha256": "ebb75d620104ba0574ec4b086223a4c345c6724ab8d263475fd2c001898ba4a8"
+  },
+  {
+    "check_id": "region/b1.lounge/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: close sees wall; table/noticeboard only coarse coverage.",
+    "path": "survey/region--b1.lounge--stand.png",
+    "sha256": "61f747409b5a895254d0f2f0a3ed31a3c90440b0c2090d8429f792ac26236340"
+  },
+  {
+    "check_id": "region/b1.lounge/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: close sees wall; table/noticeboard only coarse coverage.",
+    "path": "survey/region--b1.lounge--crouch.png",
+    "sha256": "b530722e92952c85e71cf8e5fd4e9593eac1fb35b64ba176c087e647b44794ed"
+  },
+  {
+    "check_id": "region/b1.lounge/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: close sees wall; table/noticeboard only coarse coverage.",
+    "path": "survey/region--b1.lounge--close.png",
+    "sha256": "b180ed20a016e6918f01e9984cc513c67aac6fa23c1feb38168bd614a143d08d"
+  },
+  {
+    "check_id": "region/b1.lounge/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: close sees wall; table/noticeboard only coarse coverage.",
+    "path": "survey/region--b1.lounge--reverse.png",
+    "sha256": "02ea475c0439545e507b7999da9f757457f26800b72e3e71018b99e53f5d4f0c"
+  },
+  {
+    "check_id": "region/b1.store/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: close sees wall; reverse only partial boxes/rack.",
+    "path": "survey/region--b1.store--stand.png",
+    "sha256": "0311feef19a50abfaa96e846d4d7ded40303bf972c32031848c0979080e10c87"
+  },
+  {
+    "check_id": "region/b1.store/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: close sees wall; reverse only partial boxes/rack.",
+    "path": "survey/region--b1.store--crouch.png",
+    "sha256": "e240debee1c39b896bdfd9112fbce6ece845c45d8fc3e34a9e90a7e57f0ee991"
+  },
+  {
+    "check_id": "region/b1.store/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: close sees wall; reverse only partial boxes/rack.",
+    "path": "survey/region--b1.store--close.png",
+    "sha256": "110beeeac712c2ccac9277eca9015fe45b4544b7abd012a37d445e9a365707c7"
+  },
+  {
+    "check_id": "region/b1.store/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-005: close sees wall; reverse only partial boxes/rack.",
+    "path": "survey/region--b1.store--reverse.png",
+    "sha256": "34d0af50e91432379f7478a23187fbf89ef7a6ef4b972e4db3d9f71a86dacbcf"
+  },
+  {
+    "check_id": "region/b1.utility/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--b1.utility--stand.png",
+    "sha256": "fa78decef89beb5f205b4cd18070d91252c0f35cc0783e7f628620e4f13eb6f3"
+  },
+  {
+    "check_id": "region/b1.utility/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--b1.utility--crouch.png",
+    "sha256": "9fa8bbfa76a0b58f798a2325b51d3a4cd179b7e37015df97f8dbdb701723e865"
+  },
+  {
+    "check_id": "region/b1.utility/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--b1.utility--close.png",
+    "sha256": "0a019d46d66c0045c4ecb79b701e4fbddcc430b19d4cf899ca9dadbfc00b7449"
+  },
+  {
+    "check_id": "region/b1.utility/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--b1.utility--reverse.png",
+    "sha256": "c16f88e085e265b7c5e251036c0672615e54e362e4108d1e21a7706e7e050baf"
+  },
+  {
+    "check_id": "region/b1.hall/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--b1.hall--stand.png",
+    "sha256": "f10a7aa84e2482cfabb6025731dcafd1f633cd8b9116d779df76072ae79417b3"
+  },
+  {
+    "check_id": "region/b1.hall/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--b1.hall--crouch.png",
+    "sha256": "0ceee1367f1b4347b9b9fe009a135b3fed1990d2bd084e46eafea9b79a676b9c"
+  },
+  {
+    "check_id": "region/b1.hall/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--b1.hall--close.png",
+    "sha256": "e4ba9069749d77d9e4aef29ec9febcdf88edd7649c11e800d635edeec7f79e8b"
+  },
+  {
+    "check_id": "region/b1.hall/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--b1.hall--reverse.png",
+    "sha256": "fda25764b84349410853b8ac07b2154c9126bc16f2a7b83611b5bb0ef6eea196"
+  },
+  {
+    "check_id": "region/b1.target/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--b1.target--stand.png",
+    "sha256": "1b9cb5b92255f00ef7592719a2af392ba8ac84a6562498eed72e111cc0ca1985"
+  },
+  {
+    "check_id": "region/b1.target/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--b1.target--crouch.png",
+    "sha256": "2b1539674eb757c69ed0a73d3f880d382d7e3ef10292d5e84188739a925265cd"
+  },
+  {
+    "check_id": "region/b1.target/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--b1.target--close.png",
+    "sha256": "75da3e72085eb843b0adf4b21e582431b13610ed59397e59bbfe6d40d9c1fe00"
+  },
+  {
+    "check_id": "region/b1.target/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-COV-001: coarse screening reviewed; object/window/stair/material joints and image quality not yet individually accepted.",
+    "path": "survey/region--b1.target--reverse.png",
+    "sha256": "1b9cb5b92255f00ef7592719a2af392ba8ac84a6562498eed72e111cc0ca1985"
+  },
+  {
+    "check_id": "region/b1.lightwell/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-004: generic room camera ignores stair/landing layout; close sees wall; reshoot and real stair views required.",
+    "path": "survey/region--b1.lightwell--stand.png",
+    "sha256": "e916f4330aa4b0d72af98afae145621473d4aeaa360253cb568ed6b01b5250cf"
+  },
+  {
+    "check_id": "region/b1.lightwell/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-004: generic room camera ignores stair/landing layout; close sees wall; reshoot and real stair views required.",
+    "path": "survey/region--b1.lightwell--crouch.png",
+    "sha256": "5e42390c36ba52093f2836c7dfd30bab92112afccfd62b29982962460bbdc294"
+  },
+  {
+    "check_id": "region/b1.lightwell/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-004: generic room camera ignores stair/landing layout; close sees wall; reshoot and real stair views required.",
+    "path": "survey/region--b1.lightwell--close.png",
+    "sha256": "9231636681020848a9d62349afa982d3bfb87c047ad81f8999d218c2a4223420"
+  },
+  {
+    "check_id": "region/b1.lightwell/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-004: generic room camera ignores stair/landing layout; close sees wall; reshoot and real stair views required.",
+    "path": "survey/region--b1.lightwell--reverse.png",
+    "sha256": "c65fdc8429e176271008e85843522c1fb791a8d48a9e0ffabacc02545e74fc8f"
+  },
+  {
+    "check_id": "door/p.entry/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--p.entry--from--stand.png",
+    "sha256": "e6b806f9d5e50edd19eeedd3635ecc5a199715771747d34bf6bd1a2c65f4e94d"
+  },
+  {
+    "check_id": "door/p.entry/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--p.entry--from--crouch.png",
+    "sha256": "999fa899b2a132291103bd3ad2d928538bc7111eb54f6db1cf79cc51e9887f52"
+  },
+  {
+    "check_id": "door/p.entry/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--p.entry--from--close.png",
+    "sha256": "f2e7c4539c07ed1a44ac0c1ba988b7b6da4e776df729b6d8f50840cc521b41fa"
+  },
+  {
+    "check_id": "door/p.entry/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--p.entry--from--reverse.png",
+    "sha256": "65b9a5ce6b4e4d5cb4e1fd5d1cf45bb0c8d5e978732fda82c6c0ca0080081f91"
+  },
+  {
+    "check_id": "door/p.entry/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--p.entry--to--stand.png",
+    "sha256": "d3c641c37274ad75f313c760471df30861bd34630c399a2705692df8069ae39e"
+  },
+  {
+    "check_id": "door/p.entry/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--p.entry--to--crouch.png",
+    "sha256": "dc704d274747e8b777af0d45a71db1b217d3e673d81b8ea8ffa1d76fe4e32aec"
+  },
+  {
+    "check_id": "door/p.entry/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--p.entry--to--close.png",
+    "sha256": "b4f28daa456f3cc641a3d3e5a1c9606ae1a2e5ba672e2861a9186bd10660e8f4"
+  },
+  {
+    "check_id": "door/p.entry/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--p.entry--to--reverse.png",
+    "sha256": "df62a2fb03814eab5754ae5d730a915cbad4a7765e43098f72832f9c297ec4ab"
+  },
+  {
+    "check_id": "door/service.front/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.front--from--stand.png",
+    "sha256": "875936bee06c90e5c9873349a252571f19b11b787d2ae31144144735d95fa851"
+  },
+  {
+    "check_id": "door/service.front/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.front--from--crouch.png",
+    "sha256": "9b2d0abaf73ff3834e7a896756ea36784c98555e91f938750d6db6bdd8766de4"
+  },
+  {
+    "check_id": "door/service.front/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.front--from--close.png",
+    "sha256": "b16d460218bf1403ee02c84dda8bc61ebe0e9f47da74fd99cbd55e88d7ffb043"
+  },
+  {
+    "check_id": "door/service.front/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.front--from--reverse.png",
+    "sha256": "3ee4a9a20e67ca108a576abf6f5b96782be2ef62e28177144a0545defdb513a7"
+  },
+  {
+    "check_id": "door/service.front/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.front--to--stand.png",
+    "sha256": "61ef280791a92fd5f85da085a6100437ef6b9c348c00c02918cfd0ab61a03f24"
+  },
+  {
+    "check_id": "door/service.front/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.front--to--crouch.png",
+    "sha256": "fb5ca59a6d01d86c931c82182fc2a6c07569565bd63204437afb64b58731463f"
+  },
+  {
+    "check_id": "door/service.front/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.front--to--close.png",
+    "sha256": "ae3d23731ffde10d622fd971e321e6696fa75403c52bed389ae31b44cb4055a8"
+  },
+  {
+    "check_id": "door/service.front/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.front--to--reverse.png",
+    "sha256": "d94eaf5b8e6debe6ef989e016f5d0a8e2db928d5af1dbef221afecccf209a570"
+  },
+  {
+    "check_id": "door/service.dining_kitchen/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.dining_kitchen--from--stand.png",
+    "sha256": "b76db4e429c2ce6ddf88896ccd21731b0f99ef32e0d5fd8fcffbe73e0a1a0886"
+  },
+  {
+    "check_id": "door/service.dining_kitchen/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.dining_kitchen--from--crouch.png",
+    "sha256": "850576f766bd25e5c9373ccb8679c32ca611422e4f660255a425e1753ce6f0b8"
+  },
+  {
+    "check_id": "door/service.dining_kitchen/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.dining_kitchen--from--close.png",
+    "sha256": "8c0a3781174f7f51e02b6e3030b9cdb37c19b593896e5e1069d9214eef1267fa"
+  },
+  {
+    "check_id": "door/service.dining_kitchen/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.dining_kitchen--from--reverse.png",
+    "sha256": "e7f773f1ba288a45f224c200c3f181d7885618ca428e336442c746276bf39167"
+  },
+  {
+    "check_id": "door/service.dining_kitchen/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.dining_kitchen--to--stand.png",
+    "sha256": "d6beee209375e13c349776ec90c61278984cb9b0be045c7e3b05eb198986cf6f"
+  },
+  {
+    "check_id": "door/service.dining_kitchen/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.dining_kitchen--to--crouch.png",
+    "sha256": "f99d2329845b06fdaaa48c9c585cae71bc6f7c623f4abaa445ce9300d941a843"
+  },
+  {
+    "check_id": "door/service.dining_kitchen/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.dining_kitchen--to--close.png",
+    "sha256": "d6bb6583ac8210003fc6ca6b089a211b2b0df7b89bbcf3c868ad70d8df04e791"
+  },
+  {
+    "check_id": "door/service.dining_kitchen/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.dining_kitchen--to--reverse.png",
+    "sha256": "343fa67856891824da867404fe053e93dadee22cdf13be0b04736c26b8b2aad9"
+  },
+  {
+    "check_id": "door/service.kitchen_hall/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_hall--from--stand.png",
+    "sha256": "fc28e690c15546683224824bcb3274d6fd1c3b0d44e976fdcc7a844f05e4675e"
+  },
+  {
+    "check_id": "door/service.kitchen_hall/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_hall--from--crouch.png",
+    "sha256": "57c10ef3f49b42b67932286dc57cf25660760fdc97a103fe24ca19de839f1cca"
+  },
+  {
+    "check_id": "door/service.kitchen_hall/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_hall--from--close.png",
+    "sha256": "c84c5a4079cace26194c8bf801f403503314f36e97017b3b7c96ad30cdc48492"
+  },
+  {
+    "check_id": "door/service.kitchen_hall/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_hall--from--reverse.png",
+    "sha256": "8a7e37a3b4f8c476ec7b79f86e6b68c50dec850eab54f2507f4cfa46b72ca837"
+  },
+  {
+    "check_id": "door/service.kitchen_hall/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_hall--to--stand.png",
+    "sha256": "ffa771f640e5cd9fb7e032fb9971cbc815b9f3b85f82d277aacd32b19aaeecff"
+  },
+  {
+    "check_id": "door/service.kitchen_hall/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_hall--to--crouch.png",
+    "sha256": "1976a9e19318de04a5225eb5d719c326d097a3bbae22aad24cb2a7208dbb9f73"
+  },
+  {
+    "check_id": "door/service.kitchen_hall/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_hall--to--close.png",
+    "sha256": "a2b325965e7191e0b7d2d0a6e430eacdaa59daea0158a5abf11c7a3f53f1eec9"
+  },
+  {
+    "check_id": "door/service.kitchen_hall/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_hall--to--reverse.png",
+    "sha256": "a7b63990bbc4ad5113904ace8d7ed49e764cb676aa2be68177bdc20ad077b50c"
+  },
+  {
+    "check_id": "door/service.kitchen_garage/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_garage--from--stand.png",
+    "sha256": "617ba9d53cc97015bb2616eaada5fa8a11bb5278972f751d1479606f669918dc"
+  },
+  {
+    "check_id": "door/service.kitchen_garage/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_garage--from--crouch.png",
+    "sha256": "b7f3cbe30403bf3592e880b66dd7b7fa3c87a4fa1d4dad492c8088e5effa639a"
+  },
+  {
+    "check_id": "door/service.kitchen_garage/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_garage--from--close.png",
+    "sha256": "6a2c0c35d48d75636de92bfc8d7c3f519b7d357550078aaf65165fb7a7b16d28"
+  },
+  {
+    "check_id": "door/service.kitchen_garage/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_garage--from--reverse.png",
+    "sha256": "3edf082fe8e52637e94714ff50cedd7e6c085b14af1ab5c1694ca630db45425c"
+  },
+  {
+    "check_id": "door/service.kitchen_garage/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_garage--to--stand.png",
+    "sha256": "e7cd8c841a03f246505ab55602e55e3d200584b4b04f3ba6fc0a3546d740f45a"
+  },
+  {
+    "check_id": "door/service.kitchen_garage/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_garage--to--crouch.png",
+    "sha256": "725014060ea953d24f59f31229591f1d805defc0dd217bb56c477690fd449fe7"
+  },
+  {
+    "check_id": "door/service.kitchen_garage/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_garage--to--close.png",
+    "sha256": "a58317c8ce3333272b6567790a0492ced4fb35529c801e8d19cd352df14df6bf"
+  },
+  {
+    "check_id": "door/service.kitchen_garage/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.kitchen_garage--to--reverse.png",
+    "sha256": "f46df8fbdae166869f3a03523aa67947f2e314a1bb56353c4e0ffd8c221b6cdd"
+  },
+  {
+    "check_id": "door/service.side/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.side--from--stand.png",
+    "sha256": "1d138d52234dca82476f57f0406ba0033a5964d37a7152625b3b833ee133e41b"
+  },
+  {
+    "check_id": "door/service.side/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.side--from--crouch.png",
+    "sha256": "b0f4da8a4bab8d5095f5ce7c3e8f091bf93b193feb18df3d146a1affaf613813"
+  },
+  {
+    "check_id": "door/service.side/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.side--from--close.png",
+    "sha256": "c7fae160acdfb27bcd015285d4ee9396b75f7b137047156c82d1a037b00ebb56"
+  },
+  {
+    "check_id": "door/service.side/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.side--from--reverse.png",
+    "sha256": "6748a92f01ca40bd420f1b262c815ccb5b2107058ee894cd0e5bd999c3ad5668"
+  },
+  {
+    "check_id": "door/service.side/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.side--to--stand.png",
+    "sha256": "701e2d4eda71a3a0b8d74253e2cfd9cd618415eae8f73435deec40a8e1f788f7"
+  },
+  {
+    "check_id": "door/service.side/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.side--to--crouch.png",
+    "sha256": "55a393ae05e40ae9ed9e91e3d1b235d3f5a4c9203dd2de1a5c350145e3d9ff9d"
+  },
+  {
+    "check_id": "door/service.side/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.side--to--close.png",
+    "sha256": "ab3bb002a8d1a06b03527f7e8ec7e0477aae8581bf9d7917f9d25f1f3b3f5889"
+  },
+  {
+    "check_id": "door/service.side/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.side--to--reverse.png",
+    "sha256": "8db0012042797eef0f3e5b0079f4877d7b12afbb9533c1acb393cd796cbdbe08"
+  },
+  {
+    "check_id": "door/service.hall_utility/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.hall_utility--from--stand.png",
+    "sha256": "915c91115f7e7147ed88b7beb43c9736cb20f8a956102c979d9cab547c44371a"
+  },
+  {
+    "check_id": "door/service.hall_utility/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.hall_utility--from--crouch.png",
+    "sha256": "f2d673f6f167e460230a7062665754004781cef61a2afbd619f45002253838db"
+  },
+  {
+    "check_id": "door/service.hall_utility/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.hall_utility--from--close.png",
+    "sha256": "3237c76092aa0d992d2908b2f24057e18cf4ae68fb33f58c234e798a47bd240c"
+  },
+  {
+    "check_id": "door/service.hall_utility/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.hall_utility--from--reverse.png",
+    "sha256": "92478b03a955f5362cad689c2b8b71ebcce9d9ab7dad43e5cb7a4b241061ce58"
+  },
+  {
+    "check_id": "door/service.hall_utility/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.hall_utility--to--stand.png",
+    "sha256": "2a23ad764ef73c47b14432f7bc1f41fd081120078210adb51932c3071186cd18"
+  },
+  {
+    "check_id": "door/service.hall_utility/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.hall_utility--to--crouch.png",
+    "sha256": "36704be8259160726d0ec355eca11e43e6ffa00ec90ba2cc7b726e5e861c9d47"
+  },
+  {
+    "check_id": "door/service.hall_utility/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.hall_utility--to--close.png",
+    "sha256": "a410cf31624cd32d145838624adf9ca18cb5f5f5f05f274a5b1d7602655f3711"
+  },
+  {
+    "check_id": "door/service.hall_utility/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.hall_utility--to--reverse.png",
+    "sha256": "493e61675696869a4db0d9c8668be0ecddaae9926c0e453e54df9b5818e789d7"
+  },
+  {
+    "check_id": "door/service.rear/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.rear--from--stand.png",
+    "sha256": "3f50843aa6226a7f6ed37c53db2f8b10c0fd327718ea0df44ff2c10beedae11d"
+  },
+  {
+    "check_id": "door/service.rear/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.rear--from--crouch.png",
+    "sha256": "41924b5bcaab3f100eb2fd46ced6f5f9cbfd18202bc566b50a581743d51557f3"
+  },
+  {
+    "check_id": "door/service.rear/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.rear--from--close.png",
+    "sha256": "631e51df86c8e841e001099482fe213275d60a545e4f58f6ae5e49667425106d"
+  },
+  {
+    "check_id": "door/service.rear/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.rear--from--reverse.png",
+    "sha256": "71fe76d52ff2ed6ba0a23c7823b3341e277cb74c0202f09b8a8e5605b7faa0e1"
+  },
+  {
+    "check_id": "door/service.rear/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.rear--to--stand.png",
+    "sha256": "b425a63ca9d36624cb82ab38a6b3e72cf37711ce3c8ad950d7882e76d0b6b106"
+  },
+  {
+    "check_id": "door/service.rear/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.rear--to--crouch.png",
+    "sha256": "59ccf2fb9500f69475b56739c1ea225ad9ab4bac3224dc12199db16de539e6e3"
+  },
+  {
+    "check_id": "door/service.rear/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.rear--to--close.png",
+    "sha256": "220c0f13f12bf9c2c797d0e71b20d83ec90581e4ad2b98dea96f11affc925e8d"
+  },
+  {
+    "check_id": "door/service.rear/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--service.rear--to--reverse.png",
+    "sha256": "8f0b0c2411e2d2ba382c522a04f9382ac87600b503c2cb33cba9380517fa24ff"
+  },
+  {
+    "check_id": "door/m1.living_hall/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.living_hall--from--stand.png",
+    "sha256": "a4322c8630c6e3692739b9d2e5a39804314422579f52ddbd8c49a66bb816cba6"
+  },
+  {
+    "check_id": "door/m1.living_hall/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.living_hall--from--crouch.png",
+    "sha256": "abd8b77cb5ccbb59f82038ef2ab0d617f1cc36ade0d7b0ac38ccee27269eb74d"
+  },
+  {
+    "check_id": "door/m1.living_hall/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.living_hall--from--close.png",
+    "sha256": "ffacb11e9878ab3a0293af693d3f2221afa8b3b5982fd10c13b42aadc275154d"
+  },
+  {
+    "check_id": "door/m1.living_hall/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.living_hall--from--reverse.png",
+    "sha256": "2f004adeab3f6b1e7cbde1cf27afb353aa1f7e96c21722f174cf2d7f94b5146b"
+  },
+  {
+    "check_id": "door/m1.living_hall/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.living_hall--to--stand.png",
+    "sha256": "43578c6e25f2e5befe5d6a1988ce2c56b1fc0516ec006fcea68584af9587c2ec"
+  },
+  {
+    "check_id": "door/m1.living_hall/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.living_hall--to--crouch.png",
+    "sha256": "a29e57bdb3948e62aa744c8eb487f5c1a3f4ac8e1188522a387976e9b5fd6593"
+  },
+  {
+    "check_id": "door/m1.living_hall/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.living_hall--to--close.png",
+    "sha256": "4c382a52b61c4457ea877bd8578bc62b7d57ffb613b3814ae2e5417b2b717b96"
+  },
+  {
+    "check_id": "door/m1.living_hall/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.living_hall--to--reverse.png",
+    "sha256": "dda2063182eec347ec8012883183d297e23e29f3edd830c1b8130a96984a51da"
+  },
+  {
+    "check_id": "door/m1.hall_courtyard/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_courtyard--from--stand.png",
+    "sha256": "9ff233a7750858695cdacefff2997ec38ce02d1a227a2727430b3bb8c7cc6b11"
+  },
+  {
+    "check_id": "door/m1.hall_courtyard/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_courtyard--from--crouch.png",
+    "sha256": "6955b5dcfb63b78ac3fa8c43b320a6c9675617a891b66e81711a82ff7839c076"
+  },
+  {
+    "check_id": "door/m1.hall_courtyard/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_courtyard--from--close.png",
+    "sha256": "75c349f144a6a462452ab12563321e4311ef9ffda1287d230140e35f65d12e17"
+  },
+  {
+    "check_id": "door/m1.hall_courtyard/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_courtyard--from--reverse.png",
+    "sha256": "103bfab706ad9e1ea8134fb9e88ff875f867c26d3329d7217bb5edccbe3c0464"
+  },
+  {
+    "check_id": "door/m1.hall_courtyard/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_courtyard--to--stand.png",
+    "sha256": "3ba6902a2a553bdcaa1bbdd666abecda8cf0ba2c69be9625c82a7a622887f362"
+  },
+  {
+    "check_id": "door/m1.hall_courtyard/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_courtyard--to--crouch.png",
+    "sha256": "dfde9a8f5b3c8fef53c13c70244abb017b25b73f6550d5dc8a35db589ece66dc"
+  },
+  {
+    "check_id": "door/m1.hall_courtyard/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_courtyard--to--close.png",
+    "sha256": "0cd7b3510f5127a788a22523fb8c3880eeea4d977c7382a04bd748da928cd7bf"
+  },
+  {
+    "check_id": "door/m1.hall_courtyard/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_courtyard--to--reverse.png",
+    "sha256": "96f3b3000584e3a54d292048acc7e377c5f5a765205ffe76d643d0f831847259"
+  },
+  {
+    "check_id": "door/m1.hall_study/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_study--from--stand.png",
+    "sha256": "5af4af9cea47e26afc9efc68a702c83fc58d3a713384b5ba265500bb2e1b7a49"
+  },
+  {
+    "check_id": "door/m1.hall_study/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_study--from--crouch.png",
+    "sha256": "46181acf89bcdbe60af42c1bf2f3b64322b3973ec4d03b22596293dc0f4c0426"
+  },
+  {
+    "check_id": "door/m1.hall_study/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_study--from--close.png",
+    "sha256": "88b661fadb172292d7b2d9c5fac6e1f15a69031f4a467f2326b564108adde19a"
+  },
+  {
+    "check_id": "door/m1.hall_study/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_study--from--reverse.png",
+    "sha256": "ebd23183f537030293e2a8004bad4285163ebf6d6d6b85ddff77264d02e44e13"
+  },
+  {
+    "check_id": "door/m1.hall_study/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_study--to--stand.png",
+    "sha256": "5155bb34a40eba5cc1dd508303c37ce865aca909bd8d237f806c67c4efc5b0bb"
+  },
+  {
+    "check_id": "door/m1.hall_study/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_study--to--crouch.png",
+    "sha256": "0d38b02a2a83b2ea4e11ad9bb49875368fb7020513666bffd950768aa53e55e7"
+  },
+  {
+    "check_id": "door/m1.hall_study/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_study--to--close.png",
+    "sha256": "de10450a38dc7c4ae1a19782d93fc4fc51d1602154779c16323eec6eba05abb1"
+  },
+  {
+    "check_id": "door/m1.hall_study/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_study--to--reverse.png",
+    "sha256": "f81cd1dc144aec65c30b9625d4de084d0844678d4f4443cecc644f93bc1f88cc"
+  },
+  {
+    "check_id": "door/m1.hall_storage/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_storage--from--stand.png",
+    "sha256": "5fe82a0a059b6cbc0c41ae5d7dc593818051019a06c70c290d67e6952b64d540"
+  },
+  {
+    "check_id": "door/m1.hall_storage/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_storage--from--crouch.png",
+    "sha256": "7dcf6c54126ec3e7f024e852624f5363aebc704fabd3fc30e213f8f46526ed06"
+  },
+  {
+    "check_id": "door/m1.hall_storage/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_storage--from--close.png",
+    "sha256": "36560bcd379c37087ac6846bc726947055d26e3b597252c4bf22a7528b257ed1"
+  },
+  {
+    "check_id": "door/m1.hall_storage/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_storage--from--reverse.png",
+    "sha256": "c4fbbb08f48cd13770554d1bcb3e4ba4ae9adfc614ad2134f31535b4e926ef9c"
+  },
+  {
+    "check_id": "door/m1.hall_storage/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_storage--to--stand.png",
+    "sha256": "1a1b5388df06727ba5f217bdd0806bb7c797174cb6b7117814b01239b4d40bc5"
+  },
+  {
+    "check_id": "door/m1.hall_storage/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_storage--to--crouch.png",
+    "sha256": "0064079475fec78aa90dd6038a9b2151fd03c0b99e7289d42fea83fa0d1514b5"
+  },
+  {
+    "check_id": "door/m1.hall_storage/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_storage--to--close.png",
+    "sha256": "1afc5d0866ad9c629d33bce0a448ae0715fd0e76cf35aabd96f6f32b4731bb0a"
+  },
+  {
+    "check_id": "door/m1.hall_storage/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_storage--to--reverse.png",
+    "sha256": "bb47d118608e6dc579dc009216702713d32e8449535bfd72846160c955ac3e8c"
+  },
+  {
+    "check_id": "door/m1.study_yard/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-007: guard panel blocks lower door; camera framing not valid door evidence.",
+    "path": "survey/door--m1.study_yard--from--stand.png",
+    "sha256": "78fd83cfb1e6bfe36f92a466152c61e9771349663fa373cc1c765eede44797e6"
+  },
+  {
+    "check_id": "door/m1.study_yard/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-007: guard panel blocks lower door; camera framing not valid door evidence.",
+    "path": "survey/door--m1.study_yard--from--crouch.png",
+    "sha256": "063442f001c348e6cfb5f468270bd550c5e584f1037b956e9300aef4e15c0c4b"
+  },
+  {
+    "check_id": "door/m1.study_yard/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.study_yard--from--close.png",
+    "sha256": "598a155d800d650a074c4b95c2a36f0b4135e9b0597f805b504aa09e831e2ee0"
+  },
+  {
+    "check_id": "door/m1.study_yard/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-007: guard panel blocks lower door; camera framing not valid door evidence.",
+    "path": "survey/door--m1.study_yard--from--reverse.png",
+    "sha256": "2bd828e1605b834abe07a400b80f46c322e8e474a15fc4e4e35735cf1294d541"
+  },
+  {
+    "check_id": "door/m1.study_yard/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.study_yard--to--stand.png",
+    "sha256": "2a9574f5698c6d44a8e623e940c7d1443b39967c3705fa89ef5f29aa45dcaab5"
+  },
+  {
+    "check_id": "door/m1.study_yard/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.study_yard--to--crouch.png",
+    "sha256": "15d48b75151970521e85aa3a46753f5e4b9776cb4662287c0ff35544efac4323"
+  },
+  {
+    "check_id": "door/m1.study_yard/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.study_yard--to--close.png",
+    "sha256": "2d9986aac0964fc84dea0001632a6016b6a2a72df3754fbbce1236dab58d91f5"
+  },
+  {
+    "check_id": "door/m1.study_yard/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.study_yard--to--reverse.png",
+    "sha256": "bb0ec67c0e8d8229a7a133ec033d6be0373c11f73e8f9fc866574270e90da629"
+  },
+  {
+    "check_id": "door/m1.storage_yard/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-007: guard panel blocks lower door; camera framing not valid door evidence.",
+    "path": "survey/door--m1.storage_yard--from--stand.png",
+    "sha256": "ee0f5f712351d7a8536e873e624ad67141b4e7347a152aa5cc0dc97e0b99c732"
+  },
+  {
+    "check_id": "door/m1.storage_yard/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-007: guard panel blocks lower door; camera framing not valid door evidence.",
+    "path": "survey/door--m1.storage_yard--from--crouch.png",
+    "sha256": "5947c1b52c7030861d7d4b76dd3bd7009bf61ab510b113f9db72ea28d3e29af7"
+  },
+  {
+    "check_id": "door/m1.storage_yard/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.storage_yard--from--close.png",
+    "sha256": "5765a03c4c9c42e3dc32bb1d5b29e0478e1bf899227e262cfe955a9f3af0e8ea"
+  },
+  {
+    "check_id": "door/m1.storage_yard/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-007: guard panel blocks lower door; camera framing not valid door evidence.",
+    "path": "survey/door--m1.storage_yard--from--reverse.png",
+    "sha256": "683a9aa820d834c7d96aa7045e564c6c3b983f983e6873a1f492729f8480ff7f"
+  },
+  {
+    "check_id": "door/m1.storage_yard/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.storage_yard--to--stand.png",
+    "sha256": "044c19b3d7f92bfc4919457027839b9ddf5a3a4a30844184a80a40489dc7d6ce"
+  },
+  {
+    "check_id": "door/m1.storage_yard/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.storage_yard--to--crouch.png",
+    "sha256": "4ad330825a7ce3dfee73fe0bcfaafaf9d4bc09acd63d09fed8054349dfe6ccb9"
+  },
+  {
+    "check_id": "door/m1.storage_yard/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.storage_yard--to--close.png",
+    "sha256": "fb7c06daa49129be279b00b7c6c5ea25998ce39162920ace5042c013d85631c5"
+  },
+  {
+    "check_id": "door/m1.storage_yard/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.storage_yard--to--reverse.png",
+    "sha256": "527cd1aa2c29b583169431f5d31cdb36c29e42d883d1d2e81f25ff6e3977663f"
+  },
+  {
+    "check_id": "door/m1.hall_bedroom_b/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bedroom_b--from--stand.png",
+    "sha256": "4f354e51c2eaa024df0dead5bc1cccd6a6781adc11abcd1c2a524cfad8152c92"
+  },
+  {
+    "check_id": "door/m1.hall_bedroom_b/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bedroom_b--from--crouch.png",
+    "sha256": "3859c25e094d7e0b1eaea8ed187de8ef87e31a9a208e0fdf5015ac51b581b2c9"
+  },
+  {
+    "check_id": "door/m1.hall_bedroom_b/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bedroom_b--from--close.png",
+    "sha256": "07f6e195a5111a5b0eae3c406c7037504b567a738b4dc1a83d65e8a5e11c1584"
+  },
+  {
+    "check_id": "door/m1.hall_bedroom_b/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bedroom_b--from--reverse.png",
+    "sha256": "bac40f125dd8fc541d232a88dd928696078ce93dd949e8cae4ba80d19509ecd9"
+  },
+  {
+    "check_id": "door/m1.hall_bedroom_b/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bedroom_b--to--stand.png",
+    "sha256": "525938aee67516ab4b48b0c005180ef3a59536bd2af8248110447e583c3ce90e"
+  },
+  {
+    "check_id": "door/m1.hall_bedroom_b/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bedroom_b--to--crouch.png",
+    "sha256": "4baeeb10e5264e6a9f5d626a53ff0a618740e8fc2959f5c9fb6ffc5633a1dcbf"
+  },
+  {
+    "check_id": "door/m1.hall_bedroom_b/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bedroom_b--to--close.png",
+    "sha256": "09229b5c68a877f81bb38c7b9e71f91f98a21eb224c114b5204b2afc261a4430"
+  },
+  {
+    "check_id": "door/m1.hall_bedroom_b/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bedroom_b--to--reverse.png",
+    "sha256": "58407fb6352ae157d66212e43478780357fa5f44470b38152a68bb1f2ccbd98e"
+  },
+  {
+    "check_id": "door/m1.hall_bath/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bath--from--stand.png",
+    "sha256": "dcfa1cc09b18d5f2b8bc472992d638ba784db4a813dab1b4183a2c7424881510"
+  },
+  {
+    "check_id": "door/m1.hall_bath/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bath--from--crouch.png",
+    "sha256": "4ba9c2c46ee7b52990fdf0aa5a01dbbd3cc3fd7152409275516f8003716d12c8"
+  },
+  {
+    "check_id": "door/m1.hall_bath/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bath--from--close.png",
+    "sha256": "060460ff107708c3412ab19fa14b1742d8c248fafe416113a832c90c1b865289"
+  },
+  {
+    "check_id": "door/m1.hall_bath/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bath--from--reverse.png",
+    "sha256": "26a04c9d2d16a954ff763a45d7085a0ea6dd7b32cdc73962c9227562ab3bcd8f"
+  },
+  {
+    "check_id": "door/m1.hall_bath/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bath--to--stand.png",
+    "sha256": "4ee3cddedc0782e1bf3dcc7c9c46d689e7d97c69703f6372968230a10f70bcd2"
+  },
+  {
+    "check_id": "door/m1.hall_bath/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bath--to--crouch.png",
+    "sha256": "f00b33c79a89f4a67ed3ddebd685009948edb2da0b9498329fba31b2065b1e08"
+  },
+  {
+    "check_id": "door/m1.hall_bath/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bath--to--close.png",
+    "sha256": "175c4a0c415978cc035424ebb669bc011b8e0ef2e80b911f39a0e55196faf743"
+  },
+  {
+    "check_id": "door/m1.hall_bath/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_bath--to--reverse.png",
+    "sha256": "6c3463f24f79f1540c2c3b3cb1cca76db0cdf0d5c0ec2f3af1a4551ce9c2712f"
+  },
+  {
+    "check_id": "door/m1.hall_master/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_master--from--stand.png",
+    "sha256": "dfa950c1cbe004c9241a52e73e3352a03d0887e9b911c762e91c4be0bf3e5d91"
+  },
+  {
+    "check_id": "door/m1.hall_master/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_master--from--crouch.png",
+    "sha256": "4ab8bbc48569b0cbf40b2e900c38fcde6c6474efbe728ce337281200675da3ef"
+  },
+  {
+    "check_id": "door/m1.hall_master/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_master--from--close.png",
+    "sha256": "d0278ca099f416fb4e1b25bb37b3be97c76429f11a99d4a5836976713c85e941"
+  },
+  {
+    "check_id": "door/m1.hall_master/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_master--from--reverse.png",
+    "sha256": "1594188715d5a0ca42c45b2580b1fe342b3d40c1eea2d06c7a3f27b2525028bd"
+  },
+  {
+    "check_id": "door/m1.hall_master/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_master--to--stand.png",
+    "sha256": "6897a3b52abdd4073038b302404a4ac54c68e9f669a0d729d82565271952f7ab"
+  },
+  {
+    "check_id": "door/m1.hall_master/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_master--to--crouch.png",
+    "sha256": "51c5f78fbbdb97a1ba3d018819544a1a11fa2dd7a7b59a4d605e0dcb835304d9"
+  },
+  {
+    "check_id": "door/m1.hall_master/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_master--to--close.png",
+    "sha256": "a7ec7d832e1b000fdf203a6be11608206a77018d4316e45fc4d3297f60edf62f"
+  },
+  {
+    "check_id": "door/m1.hall_master/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.hall_master--to--reverse.png",
+    "sha256": "5940e1c5c85ba2f4580987dffee1325598fa167ef5a1c8f88de7d85e3b71b6d5"
+  },
+  {
+    "check_id": "door/m1.master_closet/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_closet--from--stand.png",
+    "sha256": "6604e60f591d816021dad0918bded872d8229fdfe5d918b5cbc8b6bbf1161099"
+  },
+  {
+    "check_id": "door/m1.master_closet/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_closet--from--crouch.png",
+    "sha256": "cef8bee849beeca2a43b50086c6504f2625794fd85f29d92430965ab0a4e9caa"
+  },
+  {
+    "check_id": "door/m1.master_closet/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_closet--from--close.png",
+    "sha256": "7d34064fd5e5e47aac4e98f174179fb7c0541916182f0ba1372627258f58b0d3"
+  },
+  {
+    "check_id": "door/m1.master_closet/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_closet--from--reverse.png",
+    "sha256": "d78c124e25cfeea4eadb130e3e01091639d99ae8c24a6a948b5650d1e124dbb9"
+  },
+  {
+    "check_id": "door/m1.master_closet/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_closet--to--stand.png",
+    "sha256": "b814594538449a317658c96deef50f9bd95fe2ad23f5e1dc563e831ebd782c76"
+  },
+  {
+    "check_id": "door/m1.master_closet/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_closet--to--crouch.png",
+    "sha256": "d699a359bf239d67f79d8212abaeaf6fc7661ea388f33289a93891e435497467"
+  },
+  {
+    "check_id": "door/m1.master_closet/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_closet--to--close.png",
+    "sha256": "788de8896d8e739ef323992929b8544d81bbf19646f838b99f62e037916d81dd"
+  },
+  {
+    "check_id": "door/m1.master_closet/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_closet--to--reverse.png",
+    "sha256": "c511e07c15f97234a154ba7d932de4e026dd997c89b3e2048534a7c889b0da47"
+  },
+  {
+    "check_id": "door/m1.master_bath/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_bath--from--stand.png",
+    "sha256": "5eca74b08025f2be8bf07d98816ce6f22451ab138aafea24c81f9869ff047408"
+  },
+  {
+    "check_id": "door/m1.master_bath/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_bath--from--crouch.png",
+    "sha256": "4f2beb5927b471a96a365bd57011af81b6512bc81046e02c1338f9160eddb416"
+  },
+  {
+    "check_id": "door/m1.master_bath/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_bath--from--close.png",
+    "sha256": "784444a684726b31263303f01540e749b94978c1e0ef4d57d7685bc33ecbea43"
+  },
+  {
+    "check_id": "door/m1.master_bath/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_bath--from--reverse.png",
+    "sha256": "9058dce91cd29bbb06b7f4eaa6a8bba413bff02b704cf1d6e2fbf039af564114"
+  },
+  {
+    "check_id": "door/m1.master_bath/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_bath--to--stand.png",
+    "sha256": "d544bd35f3c67d1531ed8adaec07ffadd9562cb57b54a6facaedd4f1b4895c08"
+  },
+  {
+    "check_id": "door/m1.master_bath/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_bath--to--crouch.png",
+    "sha256": "89312fc3577e72a5f95651e3f69d9071873dc7fef8b4ba59138e1777e12bf819"
+  },
+  {
+    "check_id": "door/m1.master_bath/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_bath--to--close.png",
+    "sha256": "3b362ba77eb3e8972e17525c03435699e1c89ebac9c341ba599f024b9c67d522"
+  },
+  {
+    "check_id": "door/m1.master_bath/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.master_bath--to--reverse.png",
+    "sha256": "cc71f8d8d42fc50cfc89517c41e06f16f67e591e5c07a28283b4ec9455c1741a"
+  },
+  {
+    "check_id": "door/m1.gallery_lounge/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_lounge--from--stand.png",
+    "sha256": "5dca47a15be58c6719b6da5b42872f61e469271878cf07671e19408f95d0e21f"
+  },
+  {
+    "check_id": "door/m1.gallery_lounge/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_lounge--from--crouch.png",
+    "sha256": "ca18503c645fff03b329eb9f22dc51e189caaa314a6ad1d108df7284de16eaff"
+  },
+  {
+    "check_id": "door/m1.gallery_lounge/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_lounge--from--close.png",
+    "sha256": "5bc81f85e8d8085cc14687abfb96612a752f8847d6350b981116e286d59a76bd"
+  },
+  {
+    "check_id": "door/m1.gallery_lounge/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_lounge--from--reverse.png",
+    "sha256": "921b2e2b3bfcc5d1d01f1e40b97f0b9a375f425cc98831ae50897a64c1024491"
+  },
+  {
+    "check_id": "door/m1.gallery_lounge/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_lounge--to--stand.png",
+    "sha256": "4a1f645737653245d0742f9d7e6c13cc3931c81fee2409a14a02f19351355ce1"
+  },
+  {
+    "check_id": "door/m1.gallery_lounge/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_lounge--to--crouch.png",
+    "sha256": "0baf5b1a828d79b24964cdb6a5fc4bd5c86d82267fb0cdae85bc2146b5a16456"
+  },
+  {
+    "check_id": "door/m1.gallery_lounge/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_lounge--to--close.png",
+    "sha256": "688323713704f662136a4d612eb7141784dc2e96522f6b5bf75b534aaca63a49"
+  },
+  {
+    "check_id": "door/m1.gallery_lounge/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_lounge--to--reverse.png",
+    "sha256": "3c4d1f33c57aa3c6fb61a12ed7f0858c52787656a15b3625c17780519d423820"
+  },
+  {
+    "check_id": "door/m1.lounge_terrace/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.lounge_terrace--from--stand.png",
+    "sha256": "e1722ad7ec59a1a50ff10789c0d7bf99e4a2f49a918419817b6e893ff9ee7e71"
+  },
+  {
+    "check_id": "door/m1.lounge_terrace/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.lounge_terrace--from--crouch.png",
+    "sha256": "8ac5b56bdb84d1c2e0646fca66e30eb169028ac7e50d33f3b79546e2108c35da"
+  },
+  {
+    "check_id": "door/m1.lounge_terrace/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.lounge_terrace--from--close.png",
+    "sha256": "1d883b1ffb9a71fff1334e01b4117101d0805d00a45076ac24b8232b66d43d88"
+  },
+  {
+    "check_id": "door/m1.lounge_terrace/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.lounge_terrace--from--reverse.png",
+    "sha256": "6257e06484d87fe6d16908bc364bb4d8d5adc0ef535a160dc77e52305f81ef3d"
+  },
+  {
+    "check_id": "door/m1.lounge_terrace/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.lounge_terrace--to--stand.png",
+    "sha256": "388105f86bdab4c5d671da315adb5d25f3ec00d1b62e90651a70caa89edaccdb"
+  },
+  {
+    "check_id": "door/m1.lounge_terrace/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.lounge_terrace--to--crouch.png",
+    "sha256": "fd8b38f9f76398c8bffc220e94ee0c4f7abe4a9854e118529ecf75fa83fd136e"
+  },
+  {
+    "check_id": "door/m1.lounge_terrace/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.lounge_terrace--to--close.png",
+    "sha256": "c2d8bdc965146daa237dd9257b0980318e3a197c6c195242ac78bc74bc5ede8c"
+  },
+  {
+    "check_id": "door/m1.lounge_terrace/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.lounge_terrace--to--reverse.png",
+    "sha256": "282b5aa1e42a2f972c01ddb85a426eea6c6f1f7fd465b3d31e534aa0ea5230af"
+  },
+  {
+    "check_id": "door/m1.gallery_north_bedroom/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_north_bedroom--from--stand.png",
+    "sha256": "1dbd6f2bf36aae531e52d041bb4aa85bf9e8a26278306c16109dac3f7584eb0d"
+  },
+  {
+    "check_id": "door/m1.gallery_north_bedroom/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_north_bedroom--from--crouch.png",
+    "sha256": "e346f420746ce964e62d5943aeaa306c05c8dff8983452f9da551fbc16322c7a"
+  },
+  {
+    "check_id": "door/m1.gallery_north_bedroom/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_north_bedroom--from--close.png",
+    "sha256": "de73493f1d0e48feb0451048f009c5e17fe52f24fd39af25a25f453d3d20b1d7"
+  },
+  {
+    "check_id": "door/m1.gallery_north_bedroom/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_north_bedroom--from--reverse.png",
+    "sha256": "e2220221c4dbe84b680a7833f566b752cecc680342c30bddcb3fedbb6f3efd51"
+  },
+  {
+    "check_id": "door/m1.gallery_north_bedroom/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_north_bedroom--to--stand.png",
+    "sha256": "ba348c0273d90b11231bf0d593fb0948e242a437fc04ed188b959c4b299663df"
+  },
+  {
+    "check_id": "door/m1.gallery_north_bedroom/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_north_bedroom--to--crouch.png",
+    "sha256": "54e812f6aa3fe31cc83712979fb04a7750915c5061145fc2130d42f64b6e0623"
+  },
+  {
+    "check_id": "door/m1.gallery_north_bedroom/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_north_bedroom--to--close.png",
+    "sha256": "2fc553d8372658d811fc99c93afcc64f0a0646cf1317bb593f02eb142d4b289c"
+  },
+  {
+    "check_id": "door/m1.gallery_north_bedroom/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--m1.gallery_north_bedroom--to--reverse.png",
+    "sha256": "fbc0ad696d6aa5bdd62c33c9cf838773631a0fb6fd4e2a3ab010373ffc8239f8"
+  },
+  {
+    "check_id": "door/b1.p.arrival_wine/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_wine--from--stand.png",
+    "sha256": "9d59082d773b53ec5ecb1556759865ee9de2b404b859042da1badca0c3ea03f4"
+  },
+  {
+    "check_id": "door/b1.p.arrival_wine/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_wine--from--crouch.png",
+    "sha256": "d45203ce3c71a0c9868578a2052674b2de9b4a8973f084c6a0c3b9e928a9e861"
+  },
+  {
+    "check_id": "door/b1.p.arrival_wine/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_wine--from--close.png",
+    "sha256": "db1e5a207efaa2d92988ce6e5190cb61129947414d25f09b60b7248cece8fa77"
+  },
+  {
+    "check_id": "door/b1.p.arrival_wine/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_wine--from--reverse.png",
+    "sha256": "4e02b68a292d30d2fa7a7a2585455abc3704b28294a5138800537584c2fdba88"
+  },
+  {
+    "check_id": "door/b1.p.arrival_wine/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_wine--to--stand.png",
+    "sha256": "c634882ab9a4767cf5b5f233a62f88dd438571e7897e9c38ca24533771230c90"
+  },
+  {
+    "check_id": "door/b1.p.arrival_wine/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_wine--to--crouch.png",
+    "sha256": "1e0087b2db8176d90191baaba0a88ba418427d4ae30a49524949d3db866ab2e4"
+  },
+  {
+    "check_id": "door/b1.p.arrival_wine/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_wine--to--close.png",
+    "sha256": "00398daa72a49097da8e06f80c6f7a54e3b99f3bd9602a1115b5a7d22f7768e2"
+  },
+  {
+    "check_id": "door/b1.p.arrival_wine/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_wine--to--reverse.png",
+    "sha256": "bfaac8febda66be8d8a12ae846375bc8c975084a15cc615472b337f9130223e7"
+  },
+  {
+    "check_id": "door/b1.p.arrival_lounge/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-006: stair side blocks door; camera sphere clear does NOT imply target visible. Reshoot required. Actual camera overlaps: B1InternalFlight_Collision",
+    "path": "survey/door--b1.p.arrival_lounge--from--stand.png",
+    "sha256": "79f8fa95ff0ab8c4da4316155727945d925e3a8a1a95e2ca9e06d8299b231db2"
+  },
+  {
+    "check_id": "door/b1.p.arrival_lounge/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-006: stair side blocks door; camera sphere clear does NOT imply target visible. Reshoot required. Actual camera overlaps: B1InternalFlight_Collision",
+    "path": "survey/door--b1.p.arrival_lounge--from--crouch.png",
+    "sha256": "8330add1464397b70e615b01044a4cee38a7343821b057cc29e15c5b1c9695a8"
+  },
+  {
+    "check_id": "door/b1.p.arrival_lounge/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_lounge--from--close.png",
+    "sha256": "8e329761c8a91572707075243de4f49ec721532585fc446b86a1aaee58cba745"
+  },
+  {
+    "check_id": "door/b1.p.arrival_lounge/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-CAM-006: stair side blocks door; camera sphere clear does NOT imply target visible. Reshoot required. Actual camera overlaps: B1InternalFlight_Collision",
+    "path": "survey/door--b1.p.arrival_lounge--from--reverse.png",
+    "sha256": "dfa21a95e4e75727b418aec6656a26b3c7c38a05783b2bee003e851dcbd2a009"
+  },
+  {
+    "check_id": "door/b1.p.arrival_lounge/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_lounge--to--stand.png",
+    "sha256": "3dbfaa6984eafed1c0bfcdd58e0ce17576ae7fa28788e0c45665edba65c77e0c"
+  },
+  {
+    "check_id": "door/b1.p.arrival_lounge/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_lounge--to--crouch.png",
+    "sha256": "502f8b71121d2432921799154349470850d415043c384bf0298131c51451e771"
+  },
+  {
+    "check_id": "door/b1.p.arrival_lounge/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_lounge--to--close.png",
+    "sha256": "1e663c7f3498cd91d630370cf3afa03062e074e48e09141b780cfe8dbf7c4504"
+  },
+  {
+    "check_id": "door/b1.p.arrival_lounge/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_lounge--to--reverse.png",
+    "sha256": "864bc87215cea70b125b2ffdb07c860ebc898b5775af3f783c0fb991926c6990"
+  },
+  {
+    "check_id": "door/b1.p.arrival_store/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_store--from--stand.png",
+    "sha256": "c56684a0db3d2032aac8209fd268620369d8e4e7fb9cff08fc75e45907b3b29e"
+  },
+  {
+    "check_id": "door/b1.p.arrival_store/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_store--from--crouch.png",
+    "sha256": "1c38b677b7018b4d44dfb071506049d6ffce1d04f12d054b4a30258ce1397945"
+  },
+  {
+    "check_id": "door/b1.p.arrival_store/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_store--from--close.png",
+    "sha256": "c8139a04074d3c55687d4a2e1848d9a412c87a61c36a7f7a3128c461f0f72b88"
+  },
+  {
+    "check_id": "door/b1.p.arrival_store/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_store--from--reverse.png",
+    "sha256": "978affcc1ba4ff4a7d152741f04ea0a77dd621f2c173f8f290312d36a00cf01d"
+  },
+  {
+    "check_id": "door/b1.p.arrival_store/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_store--to--stand.png",
+    "sha256": "85f25face76522b6c1ede7c2a8973cdfa2e532136be13379565057c6a2b692bd"
+  },
+  {
+    "check_id": "door/b1.p.arrival_store/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_store--to--crouch.png",
+    "sha256": "30b159d66704118f4948168a80fd9c2d89e91d7506d5454bf4e201807a1a1162"
+  },
+  {
+    "check_id": "door/b1.p.arrival_store/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_store--to--close.png",
+    "sha256": "3820b6d2049798c784dcb19f6befcfdd7eefa09e7b15add017ce18133b2978cc"
+  },
+  {
+    "check_id": "door/b1.p.arrival_store/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.arrival_store--to--reverse.png",
+    "sha256": "eb779c3e4de2b329c766d26457f13b5eddace3c14b0a9feed38b41326a613f57"
+  },
+  {
+    "check_id": "door/b1.p.store_hall/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_hall--from--stand.png",
+    "sha256": "3addaedf172ad8ceeaef85fa9a965c15d6786f59bfa419305257746c039f9f62"
+  },
+  {
+    "check_id": "door/b1.p.store_hall/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_hall--from--crouch.png",
+    "sha256": "f979cca5fcecb9cac32ec5c044d4797ee60fa4b0ec80c0382631fb7ac8302f47"
+  },
+  {
+    "check_id": "door/b1.p.store_hall/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_hall--from--close.png",
+    "sha256": "6e14d8c3349125574c3b6d8592eb5b83579fbf28d4c1fc3f8f118128c1a7edcb"
+  },
+  {
+    "check_id": "door/b1.p.store_hall/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_hall--from--reverse.png",
+    "sha256": "d48ac91b9f13c64752de8129d0717f9decc5d9a9256d8b13c443e7cdce500f05"
+  },
+  {
+    "check_id": "door/b1.p.store_hall/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_hall--to--stand.png",
+    "sha256": "094edf1e043898032f69475ba9b26902b0b7eb65cc5483d43fc107a69358f849"
+  },
+  {
+    "check_id": "door/b1.p.store_hall/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_hall--to--crouch.png",
+    "sha256": "f1034d7ee5d61698288adbd3567733eff871f82e78f7eef9ce005a98e98869c0"
+  },
+  {
+    "check_id": "door/b1.p.store_hall/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_hall--to--close.png",
+    "sha256": "9ece58e8247dfd9e243537bff3101d0f5799e24764539bb394cbf268be05e264"
+  },
+  {
+    "check_id": "door/b1.p.store_hall/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_hall--to--reverse.png",
+    "sha256": "0038d0706a8297efcfac57d75560c380369d7efa5ef1afe793866d88509e9344"
+  },
+  {
+    "check_id": "door/b1.p.hall_wine/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_wine--from--stand.png",
+    "sha256": "5d3ea5997bdfc79e8b1d3c1b0b9f5600b4163d6725e5bdb9fb57fb26cb99d447"
+  },
+  {
+    "check_id": "door/b1.p.hall_wine/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_wine--from--crouch.png",
+    "sha256": "88b52fb61e193c5f16fca1c2ba9a78fc37ba62ff19a317800ee479aa7908fae4"
+  },
+  {
+    "check_id": "door/b1.p.hall_wine/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_wine--from--close.png",
+    "sha256": "0fb13452475f0f3fed6308a8ab9f3836dd0aa13930774467a85d4ecccd4c393b"
+  },
+  {
+    "check_id": "door/b1.p.hall_wine/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_wine--from--reverse.png",
+    "sha256": "324b807aada26c27fb9130f9fa3fdbcd325b3df195345625e9546ddcfde5d8e6"
+  },
+  {
+    "check_id": "door/b1.p.hall_wine/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_wine--to--stand.png",
+    "sha256": "e08024db67fc872a3e8f41cb6437feff50327ed014ad5d9db80eaeb7bdb55f37"
+  },
+  {
+    "check_id": "door/b1.p.hall_wine/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_wine--to--crouch.png",
+    "sha256": "5bf28caad0d70ad63d69b3b2ed7ce0d38e5b40e5ccbc1069c3b34100ff5a2e9f"
+  },
+  {
+    "check_id": "door/b1.p.hall_wine/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_wine--to--close.png",
+    "sha256": "64d59e3f387d6ac985c49eff0ea91d67096b73f1dd6288017fc11badaf8b626a"
+  },
+  {
+    "check_id": "door/b1.p.hall_wine/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_wine--to--reverse.png",
+    "sha256": "49e865c376f06865c447ce47bbc36600612c6807c2b38b46757e086ce170e4ca"
+  },
+  {
+    "check_id": "door/b1.p.store_utility/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_utility--from--stand.png",
+    "sha256": "61046c356ac2c19f44097e0ab685688219b65f200bf5ee9b1fde86293ef28f17"
+  },
+  {
+    "check_id": "door/b1.p.store_utility/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_utility--from--crouch.png",
+    "sha256": "85a539114d69cf697a826a3a04215ea9b4ac7047b29ca2c7bcf2800984d90ca9"
+  },
+  {
+    "check_id": "door/b1.p.store_utility/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_utility--from--close.png",
+    "sha256": "718430a33d91fc67de61eb12cea664d1ff488ee240fc7a76edfc81e858b36c22"
+  },
+  {
+    "check_id": "door/b1.p.store_utility/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_utility--from--reverse.png",
+    "sha256": "408462c318f4803f6474b0ccc282b56cba4a843a118436065b126a8ad90d4ab8"
+  },
+  {
+    "check_id": "door/b1.p.store_utility/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_utility--to--stand.png",
+    "sha256": "01d29eccda80eef4705ddb1159d0b7564afe652f7034f69d9bb05b962aba8cd1"
+  },
+  {
+    "check_id": "door/b1.p.store_utility/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_utility--to--crouch.png",
+    "sha256": "feeccd0485fe5f91bbc6bbe57cefe1a0d3b48fc234ca160e16f3e19456f6bdaa"
+  },
+  {
+    "check_id": "door/b1.p.store_utility/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_utility--to--close.png",
+    "sha256": "ccf2f47e49b88f86d8a32a064a3f0c3433de2d9d5e0725144c0dfb520dcde48e"
+  },
+  {
+    "check_id": "door/b1.p.store_utility/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.store_utility--to--reverse.png",
+    "sha256": "3907d71983b7f7bc9b77ee0ee0b91b4a2a16f5224b282df65be8dfb7b56283e5"
+  },
+  {
+    "check_id": "door/b1.p.hall_target/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_target--from--stand.png",
+    "sha256": "32c4993a317e9c9ef38a25b78fcbe1df292a1ef61de46853cde9acf4f89f9de2"
+  },
+  {
+    "check_id": "door/b1.p.hall_target/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_target--from--crouch.png",
+    "sha256": "b928f6acb671787de7067bed89aa6247132c0d9c2b52f3a2b59e4989eb3064ea"
+  },
+  {
+    "check_id": "door/b1.p.hall_target/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_target--from--close.png",
+    "sha256": "de7c95b961d0ec01c673550ca3a3c7e2682568692e30337e1e00f45f3e5e44d0"
+  },
+  {
+    "check_id": "door/b1.p.hall_target/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_target--from--reverse.png",
+    "sha256": "fdc33b8d152dddd6944fccd69aca1b78c74c2036d3d43a8c592b1b1f647eec7d"
+  },
+  {
+    "check_id": "door/b1.p.hall_target/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_target--to--stand.png",
+    "sha256": "5e6c223759ccbf6301f72074a0d3a50c88899f91d29b4346d6d9ac51ff15417a"
+  },
+  {
+    "check_id": "door/b1.p.hall_target/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_target--to--crouch.png",
+    "sha256": "00b5f0a5058be0aa539f5ac14f346078b598b2e667e1bdf8ea8b30611d860763"
+  },
+  {
+    "check_id": "door/b1.p.hall_target/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_target--to--close.png",
+    "sha256": "04f56e19d2e4a6412bd50aa2b72a2d6a233eaac9cee30bcff73bc667438a53d5"
+  },
+  {
+    "check_id": "door/b1.p.hall_target/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.hall_target--to--reverse.png",
+    "sha256": "e64a9789664f900587cf69b57f66345d5514aa1d24699931dbdd5b6c21af931c"
+  },
+  {
+    "check_id": "door/b1.p.outside_utility/from/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.outside_utility--from--stand.png",
+    "sha256": "9b175bbde37829a660bc2d6a2ede5d5dfbc098ed41ec539865fadc5054e33e00"
+  },
+  {
+    "check_id": "door/b1.p.outside_utility/from/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.outside_utility--from--crouch.png",
+    "sha256": "1ab4d49abfc8fbfe0ba53f5ba494c1d690108411a5cbbdc788fc8e7638756411"
+  },
+  {
+    "check_id": "door/b1.p.outside_utility/from/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.outside_utility--from--close.png",
+    "sha256": "560b378f9e09668d331690894a135c3c7218804f6f2cecbac92a85eb137bc5a8"
+  },
+  {
+    "check_id": "door/b1.p.outside_utility/from/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.outside_utility--from--reverse.png",
+    "sha256": "d6c128fcb586a1cdb4eee0684aa4f7491e1d00786f48540fbcf69c49a62fbc9e"
+  },
+  {
+    "check_id": "door/b1.p.outside_utility/to/stand",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.outside_utility--to--stand.png",
+    "sha256": "ef87e7a95317c3b9cd079a5bbda4278f8931f6d44da62d70931f7b297e8aaf8c"
+  },
+  {
+    "check_id": "door/b1.p.outside_utility/to/crouch",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.outside_utility--to--crouch.png",
+    "sha256": "907ad2db645c65cf472c7cd4830c984ef0377521cda90f12a08db3fd5a7e25b4"
+  },
+  {
+    "check_id": "door/b1.p.outside_utility/to/close",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.outside_utility--to--close.png",
+    "sha256": "219482ca925cb1d45a85f34b69d9dce767b6e5e6fe944e89565f3a1ca5b03e38"
+  },
+  {
+    "check_id": "door/b1.p.outside_utility/to/reverse",
+    "review_level": "manual_contact_sheet_screening",
+    "acceptance": "blocked",
+    "issue": "R1-DOOR-001: closed-leaf lower/handle views reviewed; many head/hinge joints out of frame, dark sides and painted reveals require 960px head/hinge/open-state detail. Not a door sweep test.",
+    "path": "survey/door--b1.p.outside_utility--to--reverse.png",
+    "sha256": "64d7f47a3cfdffc1f67a25fd81686bb198c7870e58abf4cd58c29d4921e3dd7e"
+  }
+]

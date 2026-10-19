@@ -1,0 +1,50 @@
+--- baseline/villa_upper_builder.gd
++++ modified/villa_upper_builder.gd
+@@ -28,7 +28,7 @@
+     root.name="UpperMeasuredFurniture"
+     s.visual.add_child(root)
+     var m: Dictionary=s.west_materials.duplicate()
+-    m.white=Art.mat(Color("d8d8cd"))
++    m.white=Art.mat(Color("d8d8cd"),.23)
+     m.steel=Art.mat(Color("9da6a5"))
+     m.steel.metallic=.8
+     m.steel.roughness=.24
+@@ -36,7 +36,9 @@
+     m.mirror=Art.mat(Color("778e96"))
+     m.mirror.metallic=.82
+     m.mirror.roughness=.18
+-    m.fabric=Art.mat(Color("677c80"))
++    m.fabric=_linen(Color("677c80"))
++    m.linen=_linen(Color("d8d8cd"))
++    m.thread=Art.mat(Color("9aa6a1"),.9)
+     for row in spec.props:Kit.build(root,s.nav_region,row,m)
+     # Replace finishes only on authored shell, never imported north-bedroom assets.
+     for row in s.full_spec.geometry:
+@@ -107,7 +109,7 @@
+         var p: Node3D=root.get_node(r.id)
+         if r.kind=="bed":
+             var w: float=r.size[0]
+-            for z in [.1,.25,.4,.55]:Art.cube(p,"QuiltStitch",Vector3(0,.622,z),Vector3(w-.15,.005,.008),m.white)
++            for z in [-.25,.25]:Kit.stitch(p,"QuiltStitch_"+str(z),Vector3(w-.07,.035,float(r.size[2])-.65),true,z,m.thread)
+         elif r.kind in ["night","dresser","desk"]:
+             var h: float=r.size[1]
+             Art.cube(p,"Book",Vector3(0,h+.025,0),Vector3(r.size[0]*.45,.05,r.size[2]*.65),m.fabric)
+@@ -149,3 +151,18 @@
+     Art.cube(p,"Horizon",Vector3(0,-size.y*.12,.019),Vector3(size.x-.16,size.y*.25,.004),m.fabric)
+     Art.cube(p,"Sky",Vector3(size.x*.16,size.y*.12,.019),Vector3(size.x*.35,size.y*.17,.004),m.lower)
+ static func bake(root: Node3D) -> Dictionary:return await West.bake(root)
++
++static func _linen(color: Color) -> StandardMaterial3D:
++    var material:=Art.mat(color,.88)
++    var image:=Image.create(128,128,false,Image.FORMAT_RGB8)
++    # Deterministic thread-scale colour variation, no external texture/licence dependency.
++    for y in 128:
++        for x in 128:
++            var warp: float=.985+.015*sin(float(x)*PI*.5)*sin(float(y)*PI*.5)
++            var value: float=warp*(.995+.005*sin(float(x+y)*.7))
++            image.set_pixel(x,y,Color(value,value,value))
++    image.generate_mipmaps()
++    material.albedo_texture=ImageTexture.create_from_image(image)
++    material.uv1_triplanar=true
++    material.uv1_scale=Vector3.ONE*12.0
++    return material

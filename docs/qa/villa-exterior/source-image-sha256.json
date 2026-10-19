@@ -1,0 +1,69 @@
+{
+  "base_commit": "92627aab96291a04250f950e7d8d952c5cc65a7c",
+  "engine": "4.7.2 ed1daf0bf",
+  "sources": {
+    "tools/villa_m1/build_exterior_furniture.py": "a8d5cd7f6b621c2c3333d2df60cb79bdc619520d11f956f3a7ef1a61a5f0d45c",
+    "data/levels/villa_exterior_furniture_m1.json": "3ab3a7e079750380df29ed88103fdcac987246766499542e8e7c9d1e94a908a0",
+    "scripts/world/villa_outdoor_kit.gd": "b08869fb3129ae93394ac3bf798cc64b05f8a5197f5f445f6fe4e3f9f13d318c",
+    "scripts/world/villa_exterior_builder.gd": "acd030a9438418677bc2afd134c696827d6769814c3933137de498b6c95ecf2e",
+    "scripts/world/villa_garden_fit.gd": "84da87f9ac7489e2ac2cd1d031e54dcedd35135037c1052cc9451c2911633561",
+    "scripts/dev/villa_exterior_m1.gd": "ab8a9f0262fa788cc21796d32c2ba15fe502e3ac4b02f7960b380f8770663980",
+    "scripts/dev/capture_villa_exterior.gd": "96a231e9c0fdf6e277900c5e9a9f1fbcbb2222148c37a1047f871570faf3f39d",
+    "scenes/dev/villa_exterior_m1.tscn": "4bdba6c833d60f5b636fe173a04fca3ed880d385f8e40188eae1fdc594af7e7b",
+    "scenes/dev/capture_villa_exterior.tscn": "0f6bb939df5a5007c1a4cd534b07fff2c9b4192eb6ccb877ee4ebcc1491e11b1",
+    "tests/villa_exterior/verify_exterior_furniture.gd": "c6b5046024e38e3da2490871e2e056d3eb827d62443f0dc43ed7d17deb81880e",
+    "tests/villa_exterior/verify_exterior_preview.gd": "fe93ebe843dacc9d961c745ae9056e4effa2ce68933715975f11fa711b764ffe",
+    "tests/villa_exterior/verify_exterior_furniture.tscn": "5bc2ebddd5f240c43954762ac048c9befd69f81e644333aecad280fe329b7490",
+    "tests/villa_exterior/verify_exterior_preview.tscn": "a2b11b5ef13e99250bd2ebc29179416e64168c524a52bdd42e99c61ef4bbdc5e",
+    "tests/villa_exterior/test_exterior_spec.py": "90764c31f5b416e33b5e2482a5e3b5aa59ee4076cb5ba4e0b0c86d23043947d1",
+    "tests/villa_exterior/inspect_courtyard.gd": "849e4a6bb238f9d37bd502ce75885d83472c92265afc98c307c0777d248585bd",
+    "tests/villa_exterior/inspect_courtyard.tscn": "2fc1d137bbd850df6aa1ab49abaecb647434b3a04dda15039086c1d40627945c",
+    "tests/villa_exterior/audit_furnished.gd": "d3067e7ee40664002e40763ae38d4dbed74116f3d7a31b70127ac9de97a18461",
+    "tests/villa_exterior/audit_furnished.tscn": "71eec02c266a73faccb275c577b33bafe366dad6315b24315922e752d468e708"
+  },
+  "unchanged_upper_sources": {
+    "tools/villa_m1/build_upper_furniture.py": "7966c1a01d77ee1174a01258ba7c55a59adcffe716895077ce848eb02d25f316",
+    "data/levels/villa_upper_furniture_m1.json": "b4ef30be4bde5fe45f21c1c3619753f2778f239873ef1fe1d8edb277e3c78d06",
+    "scripts/world/villa_furniture_kit.gd": "9b7eb0afb8ca24cb41da8ec82667f8bb44ede217d61ad6db4840b1d579330afb",
+    "scripts/world/villa_upper_builder.gd": "f046ccfc95e175670e4471e2d024f17ff44957699ab7ce646c4b3f0c985613d6",
+    "scripts/dev/villa_upper_m1.gd": "93cd7c90df87e3b8f66da0fe2adfce666ad8e99486838330eecfd942a6221a58",
+    "scripts/dev/capture_villa_upper.gd": "1e07f339740ef2d651ade2e64d1db1ad97d60e0aec706a804ff8662cbd43e2d2",
+    "scenes/dev/villa_upper_m1.tscn": "869d6bb14514e1d5d83ff2c84fee1b8fbcfc527c8e95137036da6e4c85557764",
+    "scenes/dev/capture_villa_upper.tscn": "db3b9b4307ab17426efd15bcdfe0fffd38ec094a1c5930e5280a2381a9eec662",
+    "tests/villa_upper/verify_upper_furniture.gd": "d03c582edea4b3d2b25f0c86e9596e8511300b455b73488a50db383ebdfeb308",
+    "tests/villa_upper/verify_upper_furniture.tscn": "4bc8b4587fe2aba70899ee1bdd1e59619929550151bd72088da7bc0fdbe31765",
+    "tests/villa_upper/verify_upper_preview.tscn": "59545ddd4aed70bb96c7aed0a1bd100fb099570b8926c5ed7c03e87f7deaa0d4",
+    "tests/villa_upper/verify_upper_preview.gd": "1a596cf3fe4b5cddfc5411fc23234a3bf9394f1ee36e46366a0ef6aa3c393e00",
+    "tests/villa_upper/test_upper_spec.py": "6e289c245a92f7a16aa59e7e773ad4d0a8afd1a4932ce88ce3ff31f360afdf48",
+    "tests/villa_upper/verify_furniture_mesh.gd": "55a0435dadd61c1fad5375f45d6b148269bc1e4555115398c383c2f53f6a0a84",
+    "scripts/world/villa_furniture_kit.gd.uid": "156e73e3786d5d25f78f89b2f041e2e73d6ce4bd080db9f6724f5ef1d036d54c",
+    "scripts/world/villa_upper_builder.gd.uid": "e79db8468f915c0ef339bb09dabc4979dfaf1a8c140ac3229861cf0b3fd421e9",
+    "scripts/dev/villa_upper_m1.gd.uid": "550698ed8bde93815f95b298be83b50b47076efd03cc96746eeeb65f85fd9de8"
+  },
+  "images": {
+    "courtyard.png": "569d32044529a63f0a45f74a6ce150f7ff1c6391c9a4652fbe2244a0796ba215",
+    "front.png": "b2998a3e7c16d6245d8968a07601d23c3c5b484e4df1e52194ccbeb150fb3fe3",
+    "rear-entry.png": "6538618de89cbaf93d44a65f81f6de4fc6c69638a3bb1459dc9fa5622bd944f2",
+    "rear.png": "a7d31a2e614402123d6250a49bbd8b0fc41ce6170af19661bdab136fa321e509",
+    "roof-inspection.png": "ede4cd20d9712fccfb1ab1e0d7713a5a6cb053b0e1a0a65fd4c27eeb7810d66d",
+    "side.png": "b0f09104946d0da0644543b3c6ea343ea2f21fa635a5866f6951e51cead5b8ab",
+    "terrace.png": "4b407731d674f478cf636d6663b24c2b6af234bb26507409000e92b9c7338a15",
+    "west-facade.png": "adbdac1dcda8bfc4e492393923ca63dfdcbd54adc7c9484e97645348b11e5b20"
+  },
+  "capture_scope": {
+    "actual_scene_geometry": "full scene; runtime garden fitting, no photo-only mesh hiding",
+    "normal_night_ambient": 0.32,
+    "inspection_torch_views": [
+      "west-facade",
+      "side"
+    ],
+    "roof_inspection_ambient": 0.8,
+    "fov": {
+      "terrace": 90,
+      "others": 75
+    },
+    "no_actor_or_HUD": true,
+    "ssao": false,
+    "glow": false
+  }
+}

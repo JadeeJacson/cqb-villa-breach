@@ -1,0 +1,161 @@
+[
+  {
+    "id": "region--exterior.front--stand",
+    "check_id": "region/exterior.front/stand",
+    "region": "exterior.front",
+    "view": "stand",
+    "position": [
+      -3.3,
+      1.62,
+      9.84
+    ],
+    "target": [
+      -2.0,
+      0.85,
+      9.15
+    ],
+    "candidates": [
+      [
+        -3.3,
+        1.62,
+        9.84
+      ],
+      [
+        -3.3,
+        1.62,
+        9.84
+      ],
+      [
+        -0.7,
+        1.62,
+        8.46
+      ],
+      [
+        -3.3,
+        1.62,
+        8.46
+      ],
+      [
+        -0.7,
+        1.62,
+        9.84
+      ],
+      [
+        -2.0,
+        1.62,
+        9.15
+      ]
+    ]
+  },
+  {
+    "id": "region--exterior.rear--stand",
+    "check_id": "region/exterior.rear/stand",
+    "region": "exterior.rear",
+    "view": "stand",
+    "position": [
+      0.7,
+      1.62,
+      -14.4
+    ],
+    "target": [
+      3.0,
+      0.85,
+      -15.0
+    ],
+    "candidates": [
+      [
+        0.7,
+        1.62,
+        -14.4
+      ],
+      [
+        0.7,
+        1.62,
+        -14.4
+      ],
+      [
+        5.3,
+        1.62,
+        -15.6
+      ],
+      [
+        0.7,
+        1.62,
+        -15.6
+      ],
+      [
+        5.3,
+        1.62,
+        -14.4
+      ],
+      [
+        3.0,
+        1.62,
+        -15.0
+      ]
+    ]
+  },
+  {
+    "id": "region--exterior.side--stand",
+    "check_id": "region/exterior.side/stand",
+    "region": "exterior.side",
+    "view": "stand",
+    "position": [
+      9.4,
+      1.62,
+      -3.7
+    ],
+    "target": [
+      10.0,
+      0.85,
+      -5.0
+    ],
+    "candidates": [
+      [
+        9.4,
+        1.62,
+        -3.7
+      ],
+      [
+        9.4,
+        1.62,
+        -3.7
+      ],
+      [
+        10.6,
+        1.62,
+        -6.3
+      ],
+      [
+        9.4,
+        1.62,
+        -6.3
+      ],
+      [
+        10.6,
+        1.62,
+        -3.7
+      ],
+      [
+        10.0,
+        1.62,
+        -5.0
+      ]
+    ]
+  },
+  {
+    "id": "fixture-upper",
+    "region": "villa.upper_bedroom",
+    "view": "fixture",
+    "position": [
+      -5.8,
+      5.02,
+      -6.0
+    ],
+    "target": [
+      -6,
+      6.42,
+      -5.6
+    ]
+  }
+]

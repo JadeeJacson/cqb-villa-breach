@@ -1,0 +1,9 @@
+{
+  "known": 671,
+  "missing": [],
+  "mismatch": [
+    "scripts/world/villa_basement_dressing.gd",
+    "scripts/world/villa_furniture_kit.gd",
+    "scripts/world/villa_upper_builder.gd"
+  ]
+}

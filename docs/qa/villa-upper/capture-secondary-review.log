@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 24.2.6 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+[UPPER-ART-CAPTURE] secondary save=0 size=(960, 540) camera=(-3.0, 5.02, -3.8)
+[UPPER-ART-CAPTURE] secondary-reverse save=0 size=(960, 540) camera=(-7.45, 5.02, -4.4)

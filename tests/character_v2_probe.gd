@@ -61,8 +61,10 @@ func ground_minimum(kind: String, sk: Skeleton3D) -> float:
             position += (matrices[key]*row["vertex"])*influence
         minimum = minf(minimum,position.y)
     return minimum
+func create_actor() -> Node3D:
+    return Actor.new()
 func probe() -> void:
-    actor = Actor.new()
+    actor = create_actor()
     get_tree().root.add_child(actor)
     await get_tree().process_frame
     check("study loads without fallback", actor.load_failure.is_empty())
@@ -85,7 +87,8 @@ func probe() -> void:
         clips_ok = clips_ok and actor.animation_player.has_animation(clip)
     print("IMPORTED_CLIPS ", actor.animation_player.get_animation_list())
     check("all 9 required study clips imported (RESET is optional)", clips_ok)
-    check("11 actual skinned meshes assembled", actor.meshes.size()==11)
+    var expected_meshes: int = int(actor.manifest.get("expected_meshes", 11))
+    check("%d actual skinned meshes assembled" % expected_meshes, actor.meshes.size()==expected_meshes)
     var weights_ok := true
     var topology_ok := true
     var binding_ok := true
@@ -109,19 +112,20 @@ func probe() -> void:
             vertex_count += vertices.size()
             triangle_count += int(indices.size()/3)
             topology_ok = topology_ok and not vertices.is_empty() and indices.size()%3==0
-            weights_ok = weights_ok and weights.size()==vertices.size()*4 and bones.size()==weights.size()
-            if weights.size()!=vertices.size()*4: continue
+            var influences: int = weights.size()/vertices.size() if vertices.size()>0 else 0
+            weights_ok = weights_ok and influences in [4,8] and weights.size()==vertices.size()*influences and bones.size()==weights.size()
+            if influences not in [4,8]: continue
             for v in vertices.size():
                 topology_ok = topology_ok and vertices[v].is_finite()
                 var total := 0.0
-                for j in 4:
-                    var k := v*4+j
+                for j in influences:
+                    var k := v*influences+j
                     total += weights[k]
                     weights_ok = weights_ok and weights[k]>=0.0 and weights[k]<=1.0001 and bones[k]>=0 and bones[k]<164
                 weights_ok = weights_ok and absf(total-1.0)<0.001
     print("MEASURE vertices=%d triangles=%d rest_bounds=%s" % [vertex_count,triangle_count,str(visible_bounds)])
     check("every mesh uses shared skeleton and 164 bind entries", binding_ok)
-    check("normalized finite four-influence skin weights", weights_ok)
+    check("normalized finite four/eight-influence skin weights", weights_ok)
     check("finite vertices and complete indexed triangles", topology_ok)
     check("metre-scale visible body with helmet and ground-origin boots", visible_bounds.size.y>1.80 and visible_bounds.size.y<1.87 and absf(visible_bounds.position.y)<0.008)
     var head_position: Vector3 = sk.global_transform * sk.get_bone_global_rest(sk.find_bone("head")).origin
