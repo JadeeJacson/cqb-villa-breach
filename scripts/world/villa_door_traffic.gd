@@ -26,8 +26,12 @@ func _physics_process(delta: float) -> void:
             if body is CharacterBody3D and not body.has_meta("villa_door_recovery"):
                 for candidate in get_tree().get_nodes_in_group("doors"):
                     var d:=candidate as Door
-                    if not d.has_meta("ai_open_from") or not d.is_open or d.is_busy:continue
+                    if not d.has_meta("ai_open_from"):continue
                     if absf(d.global_position.y-body.global_position.y)>.5 or d.opening_center().distance_to(body.global_position+Vector3.UP)>2.2:continue
+                    if d.is_busy and d._panel_pose_occupied(move_toward(d._a,d._target,d._rate*delta),body):
+                        _retreat(body,d)
+                        break
+                    if not d.is_open or d.is_busy:continue
                     if is_equal_approx(d._dir,d.push_dir(d.get_meta("ai_open_from"))):continue
                     if not d.doorway_occupied():
                         d.ai_close()
@@ -54,7 +58,7 @@ func _physics_process(delta: float) -> void:
 
 func _retreat(body: CharacterBody3D, door: Door) -> void:
     var nav: NavigationAgent3D=body._nav
-    var direction:=body.global_position-nav.get_next_path_position()
+    var direction:=body.global_position-door.opening_center()
     direction.y=0
     if direction.length()<.05:direction=body.global_transform.basis.z
     direction=direction.normalized()
@@ -67,7 +71,7 @@ func _retreat(body: CharacterBody3D, door: Door) -> void:
         var q:=PhysicsShapeQueryParameters3D.new();q.shape=cap;q.collision_mask=1|4
         q.transform=Transform3D(Basis.IDENTITY,Vector3(snap.x,body.global_position.y+.9,snap.z))
         if not body.get_world_3d().direct_space_state.intersect_shape(q,1).is_empty():continue
-        jobs[body.get_instance_id()]={"door":door,"goal":nav.target_position,"retreat":snap,"left":7.0,"arrival":nav.target_desired_distance}
+        jobs[body.get_instance_id()]={"door":door,"goal":nav.target_position,"retreat":snap,"left":7.0,"arrival":nav.target_desired_distance,"opening":door.mode!=Door.Mode.CLOSE}
         nav.target_desired_distance=.12 # local retreat must actually leave the occupancy guard
         if OS.get_environment("ROUND2_TRAFFIC_TRACE")=="1":print("[TRAFFIC-RETREAT] ",body.global_position," -> ",snap," door=",door.name)
         body.set_meta("villa_door_recovery",self)
@@ -82,7 +86,7 @@ func recover(body: CharacterBody3D, delta: float) -> bool:
     var door: Door=job.door if is_instance_valid(job.door) else null
     job.left-=delta
     var unavailable: bool=body.is_dead or (body is Buddy and body.is_downed) or (body is Enemy and body.out_of_fight())
-    if unavailable or not is_instance_valid(door) or job.left<=0 or (door!=null and door.is_closed()):
+    if unavailable or not is_instance_valid(door) or job.left<=0 or (door!=null and not door.is_busy and ((job.opening and door.is_open) or (not job.opening and door.is_closed()))):
         if OS.get_environment("ROUND2_TRAFFIC_TRACE")=="1":print("[TRAFFIC-END] at=",body.global_position," left=",job.left)
         body._nav.target_desired_distance=job.arrival
         body._nav.target_position=job.goal
@@ -92,11 +96,9 @@ func recover(body: CharacterBody3D, delta: float) -> bool:
             blocked_count+=1
             if body is Buddy:EventBus.objective_beat.emit("搭档退让超时，清开门口后重新下令",false)
         return false
-    if door.mode==Door.Mode.CLOSE:
-        if body is Buddy:body._decelerate(delta)
-        else:body._hold(delta)
-        return true
-    if not door.doorway_occupied():
+    # A closing leaf may itself be waiting on this capsule. Continue the
+    # physical retreat instead of holding inside its swept volume forever.
+    if not job.opening and not door.is_busy and not door.doorway_occupied():
         door.ai_close()
         if door.mode==Door.Mode.CLOSE:
             recovery_count+=1

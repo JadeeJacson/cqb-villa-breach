@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Round2 full-villa gates. Offline fixed step, NOT a realtime benchmark."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+SPECS = [
+    ("verify_full_mission", "FULL-MISSION-FINAL", 81, 100),
+    ("verify_full_routes", "FULL-ROUTES-DONE", 462, 150),
+    ("verify_dynamic_doors", "FULL-ROUTES-DONE", 6, 80),
+    ("verify_interaction_occlusion", "INTERACT-DONE", 7, 40),
+    ("verify_door_side_lock", "SIDE-DONE", 6, 40),
+    ("verify_door_sweep", "SWEEP-DONE", 4, 40),
+    ("verify_initial_flash", "FLASH-DONE", 4, 40),
+    ("verify_autonomous_ai", "AUTO-DONE", 13, 150),
+    ("verify_formal_flow", "FORMAL-FLOW-DONE", 12, 100),
+    ("play_full_mission", "PLAY-FULL-DONE", 27, 260),
+]
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--godot", default=os.getenv("GODOT", "godot"))
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    godot = shutil.which(args.godot)
+    if not godot:
+        parser.error("Godot executable not found")
+    version = subprocess.check_output([godot, "--version"], text=True).strip()
+    if not version.startswith("4.7.2.stable"):
+        parser.error("Requires official Godot 4.7.2 stable")
+    out = args.output.resolve()
+    if out.is_relative_to(ROOT):
+        parser.error("--output must be outside project")
+    out.mkdir(parents=True, exist_ok=True)
+    report = {"engine": version, "timing": "offline fixed-fps60; not realtime", "suites": []}
+    for name, marker, minimum, budget in SPECS:
+        env = os.environ.copy()
+        env["XDG_DATA_HOME"] = str(out / "profiles" / name)
+        began = time.monotonic()
+        log = out / (name + ".log")
+        with log.open("w") as stream:
+            try:
+                result = subprocess.run([godot, "--headless", "--fixed-fps", "60", "--path", str(ROOT),
+                                         "res://tests/villa_round2/" + name + ".tscn"],
+                                        stdout=stream, stderr=subprocess.STDOUT, env=env, timeout=budget)
+                code = result.returncode
+            except subprocess.TimeoutExpired:
+                code = 124
+        text = log.read_text()
+        matches = re.findall(r"\[" + re.escape(marker) + r"\] checks=(\d+) failures=(\d+)", text)
+        checks, failed = map(int, matches[-1]) if matches else (0, -1)
+        errors = len(re.findall(r"(?m)^(?:SCRIPT ERROR:|ERROR:)", text))
+        warnings = len(re.findall(r"(?m)^WARNING:", text))
+        cycles = re.findall(r"(?m)^\[PLAY-CYCLE\] (.+)$", text)
+        cycle_ok = name != "play_full_mission" or (len(cycles) == 3 and all(json.loads(c)["won"] for c in cycles))
+        passed = code == 0 and checks >= minimum and failed == 0 and errors == 0 and warnings == 0 and cycle_ok
+        row = dict(suite=name, passed=passed, checks=checks, failures=failed, exit_code=code,
+                   engine_errors=errors, warnings=warnings, seconds=round(time.monotonic()-began, 2),
+                   log=log.name, sha256=hashlib.sha256(log.read_bytes()).hexdigest())
+        report["suites"].append(row)
+        (out / "summary.json").write_text(json.dumps(report, indent=2))
+        print(("PASS" if passed else "FAIL"), name, checks, failed, flush=True)
+        if errors:
+            break
+    complete = len(report["suites"]) == len(SPECS) and all(s["passed"] for s in report["suites"])
+    print("PASS" if complete else "FAIL", out)
+    return 0 if complete else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())

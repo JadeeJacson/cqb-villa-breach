@@ -82,7 +82,7 @@ func combat() -> bool:
     Input.action_press("fire")
     await tick()
     return true
-func clear_door(towards: Vector3=Vector3.INF) -> bool:
+func clear_door(towards: Vector3=Vector3.INF, allow_open: bool=true) -> bool:
     var best: Door=null;var near:=2.0
     var contact: Door=null
     for i in actor.get_slide_collision_count():
@@ -93,14 +93,30 @@ func clear_door(towards: Vector3=Vector3.INF) -> bool:
         var v:=d.opening_center()-actor.global_position-Vector3.UP
         if absf(v.y)>.5:continue
         var gap:=Vector2(v.x,v.z).length()
-        if d.is_open and d!=contact:continue
+        if d.is_open and (not allow_open or d!=contact):continue
         if not d.is_open and towards!=Vector3.INF:
             var direction:=towards-actor.global_position;direction.y=0
             if direction.length()>.01 and v.normalized().dot(direction.normalized())<.5:continue
+        # Being close in XZ is not enough: a neighboring closed door can
+        # be behind a solid room wall. Use the same physical occlusion as F.
+        if not d.is_busy:
+            var aim:=d._body.to_global(Vector3(d._width*.5,1,0)) if d.is_open else d.opening_center()
+            var query:=PhysicsRayQueryParameters3D.create(actor.eye_position(),aim,1|4|8|64|16)
+            query.exclude=[actor.get_rid()]
+            var hit:=scene.get_world_3d().direct_space_state.intersect_ray(query)
+            if hit.is_empty() or not hit.collider.has_meta("door") or hit.collider.get_meta("door")!=d:continue
         if gap<near:best=d;near=gap
     if best==null:return false
     stop()
-    if best.is_open:
+    if best.is_busy:
+        look(best.opening_center())
+        Input.action_press("move_back")
+        for backing in 18:await tick()
+        Input.action_release("move_back")
+        for waiting in 60:
+            if not best.is_busy:break
+            await tick()
+    elif best.is_open:
         # An actor inside may have opened the leaf towards this approach.
         # F on the actual moving panel closes it; kicking a fully open leaf
         # is deliberately a no-op in production and cannot be our path fix.
@@ -119,13 +135,15 @@ func clear_door(towards: Vector3=Vector3.INF) -> bool:
         else:
             if pull:Input.action_press("move_back")
             event("interact")
-            Input.action_release("move_back")
             Input.action_press("interact")
+            Input.action_press("move_back")
+            for backing in 18:await tick()
+            Input.action_release("move_back")
             var hold_until:=Time.get_ticks_msec()+260
             while Time.get_ticks_msec()<hold_until:await tick()
             Input.action_release("interact");actor._on_interact_released()
     door_actions+=1
-    print("[PLAY-DOOR] ",best.name," angle=",best.open_frac," player=",actor.global_position)
+    print("[PLAY-DOOR] ",best.name," angle=",best.open_frac," side=",best._dir," preferred=",best.push_dir(best.get_meta("ai_open_from",actor.global_position))," mode=",best.mode," player=",actor.global_position)
     for frame in 30:
         if actor.is_dead or not result.is_empty():break
         await tick()
@@ -146,7 +164,7 @@ func move_to(goal: Vector3, reach: float=.2, suspect: Enemy=null) -> bool:
         while index<path.size() and not actor.is_dead and result.is_empty():
             if suspect!=null and ((suspect.is_dead or suspect.state==Enemy.State.ARRESTED) or close_to(suspect)):stop();return true
             if await combat():continue
-            if await clear_door(path[index]):break
+            if not actor.is_on_wall() and await clear_door(path[index],false):break
             if suspect!=null and suspect.global_position.distance_to(goal)>.5:break
             var delta:=path[index]-actor.global_position
             if Vector2(delta.x,delta.z).length()<.16 and absf(delta.y)<.26:index+=1;continue
@@ -159,7 +177,7 @@ func move_to(goal: Vector3, reach: float=.2, suspect: Enemy=null) -> bool:
             else:moved_from=actor.global_position;stuck=0
             if stuck>180 or frames>=72000:break
         attempts+=1
-        if attempts>20:break
+        if attempts>100:break
     stop()
     if result.get("won",false) and goal.distance_to(B.point(scene,"service.front"))<.01 and preload("res://scripts/world/objectives.gd").inside_zone(actor.global_position,goal,1.8,0):
         stop();return true

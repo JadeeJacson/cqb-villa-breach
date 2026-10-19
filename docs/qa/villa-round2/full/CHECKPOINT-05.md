@@ -1,0 +1,13 @@
+# Checkpoint05 — final verification in progress
+
+Actual production full-sweep three-cycle run passed27/0 (`play-eighteenth.log`), with9handled/3evidence/all3floors/front extraction in each run, HP100/100/92.17, max horizontal steps0.0600/0.04474/0.05869m. No HP/ammo/state/actorposition/GM writes or synthetic victory events; Player inputs, active Enemy/Buddy, physical F/V, real bullets/ROE and real retry signal. Automated operation, not human-feel certification.
+
+A later unified runner repeat failed on the second cycle's B1 evidence approach because its automated door chooser repeatedly chose a nearby door behind an occluding wall. That failed attempt remains preserved under acceptance-attempt01. The chooser now requires a real mask1|4|8|64|16 hit on the chosen door before F. Full final suite is running again; do not turn the isolated prior27/0 into a blanket acceptance claim.
+
+Physical leaf fixes: side choice remains locked until fully closed (real red6/4→green6/0); authored full-villa animated leaf checks its actual next box pose against character layers, waits instead of pushing capsules, resumes when clear (4/0). AI physically retreats out of that swept volume; no mesh/capsule shrinking or warp. Real wrong-side Player negative stays blocked while Buddy positive crosses104frames, maxstep0.05667m (6/0). Enemy wrapper uses Buddy's already-proven0.2m waypoint and voxel height offset, target arrival1.2m unchanged. Six native actor cross-floor samples pass13/0; Enemy trials explicitly provide sustained ALERT target intent every480frames, not hearing/vision certification. Native Buddy FOLLOW is unmodified; actual perception/combat is exercised by complete mission runs.
+
+New formal failure/retry/menu/reentry test12/0 uses production fatal damage, waits actual run_finished(false), real Results/Pause/Menu signals, exact one enemy/Buddy set, and full teardown. It is a lifecycle fixture, not an extra completed combat mission.
+
+Forward+ formal capture revealed an initial false flash: HUD's transparent ColorRect still had default modulate alpha1, read as blind1 by PostFX. Real red4/2→green4/0. Fix is HUD initial flash amount0; approved world/shadow/exposure values are unchanged. Raw overexposed capture saved locally for red evidence; correct formal captures are being regenerated. Explicit Dummy audio driver for visual-only Linux rendering, not a listening test.
+
+Final unified622 checks plus fresh import/compile/legacy suites are pending. No new guns/maps/decor, no first-round420-image/arrival-camera rework, no reopened prior audio issue. Windows RTX4060, real listening/feel remain separate untested M7. Draft dependency chain is not merged.
