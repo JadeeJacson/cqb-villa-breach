@@ -1,5 +1,5 @@
 extends "res://scripts/characters/hold/hold_study.gd"
-## Stage-one movement preview. Generated clips, not a production Enemy/Buddy adapter.
+## Directional movement preview. Generated clips, not a production Enemy/Buddy adapter.
 ## One AnimationPlayer remains the only visible skeleton writer.
 const MOTIONS={
     "walk_forward":{"dir":Vector3(0,0,1),"speed":1.10,"cycle":1.04,"stance":.62,"lift":.105,"posture":"ready_idle","width_scale":.78,"knee_out":.02},
@@ -8,6 +8,20 @@ const MOTIONS={
     "strafe_right":{"dir":Vector3(-1,0,0),"speed":.85,"cycle":1.00,"stance":.62,"lift":.075,"posture":"ready_idle"},
     "walk_backward":{"dir":Vector3(0,0,-1),"speed":.75,"cycle":1.02,"stance":.66,"lift":.075,"posture":"ready_idle"},
     "crouch_forward":{"dir":Vector3(0,0,1),"speed":.55,"cycle":1.16,"stance":.72,"lift":.075,"posture":"crouch_ready"},
+    "walk_forward_left":{"dir":Vector3(.70710678,0,.70710678),"speed":1.10,"cycle":1.04,"stance":.62,"lift":.095,"posture":"ready_idle","width_scale":.88,"knee_out":.025},
+    "walk_forward_right":{"dir":Vector3(-.70710678,0,.70710678),"speed":1.10,"cycle":1.04,"stance":.62,"lift":.095,"posture":"ready_idle","width_scale":.88,"knee_out":.025},
+    "walk_backward_left":{"dir":Vector3(.70710678,0,-.70710678),"speed":.75,"cycle":1.08,"stance":.66,"lift":.075,"posture":"ready_idle"},
+    "walk_backward_right":{"dir":Vector3(-.70710678,0,-.70710678),"speed":.75,"cycle":1.08,"stance":.66,"lift":.075,"posture":"ready_idle"},
+    "crouch_left":{"dir":Vector3(1,0,0),"speed":.43,"cycle":1.20,"stance":.72,"lift":.065,"posture":"crouch_ready"},
+    "crouch_right":{"dir":Vector3(-1,0,0),"speed":.43,"cycle":1.20,"stance":.72,"lift":.065,"posture":"crouch_ready"},
+    "crouch_backward":{"dir":Vector3(0,0,-1),"speed":.40,"cycle":1.20,"stance":.74,"lift":.065,"posture":"crouch_ready"},
+    "crouch_forward_left":{"dir":Vector3(.70710678,0,.70710678),"speed":.50,"cycle":1.20,"stance":.72,"lift":.065,"posture":"crouch_ready"},
+    "crouch_forward_right":{"dir":Vector3(-.70710678,0,.70710678),"speed":.50,"cycle":1.20,"stance":.72,"lift":.065,"posture":"crouch_ready"},
+    "crouch_backward_left":{"dir":Vector3(.70710678,0,-.70710678),"speed":.40,"cycle":1.20,"stance":.74,"lift":.065,"posture":"crouch_ready"},
+    "crouch_backward_right":{"dir":Vector3(-.70710678,0,-.70710678),"speed":.40,"cycle":1.20,"stance":.74,"lift":.065,"posture":"crouch_ready"},
+    "crouch_idle":{"dir":Vector3.ZERO,"speed":0.0,"cycle":1.2,"stance":1.0,"lift":0.0,"posture":"crouch_ready","stationary":true},
+    "crouch_lean_left":{"dir":Vector3.ZERO,"speed":0.0,"cycle":.46,"stance":1.0,"lift":0.0,"posture":"crouch_ready","lean":-1.0},
+    "crouch_lean_right":{"dir":Vector3.ZERO,"speed":0.0,"cycle":.46,"stance":1.0,"lift":0.0,"posture":"crouch_ready","lean":1.0},
     "lean_left":{"dir":Vector3.ZERO,"speed":0.0,"cycle":.46,"stance":1.0,"lift":0.0,"posture":"ready_idle","lean":-1.0},
     "lean_right":{"dir":Vector3.ZERO,"speed":0.0,"cycle":.46,"stance":1.0,"lift":0.0,"posture":"ready_idle","lean":1.0}
 }
@@ -25,7 +39,7 @@ func _ready() -> void:
     animation_player.add_animation_library("move",library)
     movement_ready=true
     set_movement("idle",0.0)
-    print("LOCOMOTION_READY clips=8 max_leg_target_error_m=",authoring_max_leg_error)
+    print("LOCOMOTION_READY clips=",MOTIONS.size()," max_leg_target_error_m=",authoring_max_leg_error)
 func move_global(sk:Skeleton3D,bone:int,delta:Vector3) -> void:
     var parent:=sk.get_bone_parent(bone)
     var basis:=sk.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY
@@ -61,8 +75,9 @@ func author_motion(name:String,sk:Skeleton3D) -> Animation:
         var phase:=float(j)/float(samples-1)
         var wave:=sin(phase*TAU)
         var running:bool=name=="run_forward"
-        var crouched:bool=name=="crouch_forward"
+        var crouched:bool=spec.posture=="crouch_ready"
         var leaning:bool=spec.has("lean")
+        var stationary:bool=spec.get("stationary",false)
         PoseSolver.apply(sk,source)
         var envelope:=phase*phase*(3.0-2.0*phase) if leaning else 0.0
         var roll:float=spec.get("lean",0.0)*envelope*.21
@@ -70,6 +85,7 @@ func author_motion(name:String,sk:Skeleton3D) -> Animation:
         var bob:=-.014*cos(phase*TAU*2.0)
         if running:bob=-.035*cos(phase*TAU*2.0)
         if crouched:bob=-.009*cos(phase*TAU*2.0)
+        if stationary:bob=-.003*cos(phase*TAU*2.0);sway=0.0
         if leaning:bob=0.0;sway=-spec.lean*envelope*.035
         move_global(sk,pelvis,Vector3(sway,bob-(.06 if not crouched and not leaning else 0.0),0))
         var hip_yaw:=wave*(.065 if not crouched else .035)
@@ -86,7 +102,7 @@ func author_motion(name:String,sk:Skeleton3D) -> Animation:
             PoseSolver.arm(sk,side,goal,pole)
         for side:String in ["L","R"]:
             var foot:Transform3D=feet[side]
-            if not leaning:
+            if not leaning and not stationary:
                 var p:=fposmod(phase+(0.5 if side=="R" else 0.0),1.0)
                 var stance:float=spec.stance
                 var amplitude:float=spec.speed*spec.cycle*stance*.5
@@ -102,6 +118,10 @@ func author_motion(name:String,sk:Skeleton3D) -> Animation:
                     pitch=-.17*sin(TAU*u)
                 foot.origin+=spec.dir*travel+Vector3.UP*lift
                 foot.basis=Basis(Vector3.RIGHT,pitch)*foot.basis
+                # Diagonal steps keep separate foot lanes instead of crossing
+                # at the narrowest part of the cycle. Preview clamp, not foot lock.
+                if absf(spec.dir.x)>.1 and absf(spec.dir.z)>.1:
+                    foot.origin.x=maxf(foot.origin.x,.075) if side=="L" else minf(foot.origin.x,-.075)
             var knee_out:float=spec.get("knee_out",.05)
             var knee:=PoseSolver.point(sk,"upperleg01."+side)+Vector3(knee_out if side=="L" else -knee_out,-.35,.45)
             var error:=PoseSolver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,foot,knee)
@@ -130,3 +150,16 @@ func motion_velocity(name:String) -> Vector3:
     if name=="idle" or not MOTIONS.has(name):return Vector3.ZERO
     # Imported skeleton faces local +Z, its actor world facing is -Z.
     return Vector3(-MOTIONS[name].dir.x,0,-MOTIONS[name].dir.z)*MOTIONS[name].speed
+
+static func resolve_direction(intent:Vector2,crouched:bool,running:bool) -> String:
+    # Same convention as screen/game input: x right, y backward; normalize diagonals in clips.
+    var x:=signi(roundi(intent.x))
+    var y:=signi(roundi(intent.y))
+    if x==0 and y==0:return "crouch_idle" if crouched else "idle"
+    var prefix:="crouch_" if crouched else "walk_"
+    if y==0:
+        return (prefix if crouched else "strafe_")+("left" if x<0 else "right")
+    var direction:="forward" if y<0 else "backward"
+    if x!=0:return prefix+direction+("_left" if x<0 else "_right")
+    if running and not crouched and y<0:return "run_forward"
+    return prefix+direction

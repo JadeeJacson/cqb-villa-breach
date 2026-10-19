@@ -4,6 +4,13 @@ const SEQUENCE=[
     ["idle",.6],["walk_forward",2.1],["run_forward",2.0],
     ["strafe_left",1.7],["strafe_right",1.7],["walk_backward",1.8],
     ["crouch_forward",2.3],["lean_left",1.2],["lean_right",1.2],["idle",.6]]
+const SEQUENCE_STAGE2=[
+    ["walk_forward",1.3],["walk_forward_left",1.3],["walk_forward_right",1.3],
+    ["walk_backward_left",1.3],["walk_backward_right",1.3],["crouch_idle",.5],
+    ["crouch_left",1.4],["crouch_right",1.4],["crouch_backward",1.4],
+    ["crouch_forward_left",1.2],["crouch_forward_right",1.2],
+    ["crouch_backward_left",1.2],["crouch_backward_right",1.2],
+    ["crouch_lean_left",.9],["crouch_lean_right",.9]]
 const LABELS={"idle":"READY","walk_forward":"FORWARD WALK","run_forward":"RUN",
     "strafe_left":"STRAFE LEFT","strafe_right":"STRAFE RIGHT","walk_backward":"BACKWARD",
     "crouch_forward":"CROUCH WALK","lean_left":"LEAN LEFT","lean_right":"LEAN RIGHT"}
@@ -60,7 +67,24 @@ void fragment(){
                 actor.animation_player.seek(t,true)
                 for b in actor.skeleton.get_bone_count():
                     assert(actor.skeleton.get_bone_global_pose(b).is_finite())
-        print("LOCOMOTION_SMOKE_PASS states=8 samples=24 bones=164")
+                var spec:Dictionary=Actor.MOTIONS[state]
+                if absf(spec.dir.x)>.1 and absf(spec.dir.z)>.1:
+                    var left:Vector3=Actor.PoseSolver.point(actor.skeleton,"foot.L")
+                    var right:Vector3=Actor.PoseSolver.point(actor.skeleton,"foot.R")
+                    assert(left.x-right.x>.10)
+        assert(Actor.resolve_direction(Vector2(-1,-1),false,false)=="walk_forward_left")
+        assert(Actor.resolve_direction(Vector2(1,-1),false,false)=="walk_forward_right")
+        assert(Actor.resolve_direction(Vector2(-1,1),false,false)=="walk_backward_left")
+        assert(Actor.resolve_direction(Vector2(1,1),false,false)=="walk_backward_right")
+        for y in range(-1,2):
+            for x in range(-1,2):
+                var state:=Actor.resolve_direction(Vector2(x,y),true,true)
+                assert(state.begins_with("crouch_") and Actor.MOTIONS.has(state))
+                assert(actor.motion_velocity(state).length()<=.551)
+        assert(Actor.resolve_direction(Vector2.ZERO,false,false)=="idle")
+        assert(Actor.resolve_direction(Vector2(0,-1),false,true)=="run_forward")
+        assert(is_equal_approx(float(Actor.MOTIONS.walk_forward.width_scale),.78))
+        print("LOCOMOTION_SMOKE_PASS states=",Actor.MOTIONS.size()," samples=",Actor.MOTIONS.size()*3," bones=",actor.skeleton.get_bone_count()," input_cases=15 retained_walk_width=0.78")
         get_tree().quit()
 func box(pos:Vector3,size:Vector3,color:Color) -> void:
     var mesh:=MeshInstance3D.new();var shape:=BoxMesh.new();shape.size=size;mesh.mesh=shape
@@ -69,7 +93,7 @@ func box(pos:Vector3,size:Vector3,color:Color) -> void:
 func change_state(state:String) -> void:
     if state==active:return
     active=state;actor.set_movement(state)
-    label.text="M3 / LOCOMOTION - STAGE 1\n"+LABELS[state]+"\nWASD move   Shift run   C crouch   Q/E lean\nIsolated character preview / not production AI"
+    label.text="M3 / LOCOMOTION - STAGE 2\n"+str(LABELS.get(state,state.replace("_"," ").to_upper()))+"\nWASD / diagonals   Shift run   C crouch   Q/E lean\nIsolated character preview / not production AI"
     print("MOVE_STATE ",state)
 func _process(delta:float) -> void:
     if actor==null or camera==null:return
@@ -83,23 +107,25 @@ func _process(delta:float) -> void:
             var remaining:=clock
             var state:="idle"
             var complete:=true
-            for step:Array in SEQUENCE:
+            var sequence:Array=SEQUENCE_STAGE2 if OS.get_environment("M3_MOVE_STAGE")=="2" else SEQUENCE
+            for step:Array in sequence:
                 if remaining<float(step[1]):
                     state=step[0];complete=false;break
                 remaining-=float(step[1])
             if complete:print("LOCOMOTION_RECORD_DONE");get_tree().quit();return
             change_state(state)
     else:
-        var state:="idle"
-        if Input.is_physical_key_pressed(KEY_Q):state="lean_left"
-        elif Input.is_physical_key_pressed(KEY_E):state="lean_right"
-        elif Input.is_physical_key_pressed(KEY_W):state="crouch_forward" if crouched else ("run_forward" if Input.is_physical_key_pressed(KEY_SHIFT) else "walk_forward")
-        elif Input.is_physical_key_pressed(KEY_S):state="walk_backward"
-        elif Input.is_physical_key_pressed(KEY_A):state="strafe_left"
-        elif Input.is_physical_key_pressed(KEY_D):state="strafe_right"
+        var intent:=Vector2(
+            float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),
+            float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W)))
+        var state:=Actor.resolve_direction(intent,crouched,Input.is_physical_key_pressed(KEY_SHIFT))
+        if Input.is_physical_key_pressed(KEY_Q):state="crouch_lean_left" if crouched else "lean_left"
+        elif Input.is_physical_key_pressed(KEY_E):state="crouch_lean_right" if crouched else "lean_right"
         change_state(state)
     velocity=velocity.move_toward(actor.motion_velocity(active),delta*7)
     actor.position+=velocity*delta
+    var nominal:float=actor.motion_velocity(active).length()
+    actor.animation_player.speed_scale=clampf(velocity.length()/nominal,.15,1.0) if nominal>.01 else 1.0
     camera.position=actor.position+Vector3(-2.9,1.9,-4.5)
     camera.look_at(actor.position+Vector3(0,.95,0))
 func _unhandled_key_input(event:InputEvent) -> void:
