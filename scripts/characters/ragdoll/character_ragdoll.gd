@@ -62,8 +62,21 @@ static func validate_profile(rig: Skeleton3D, config: Dictionary) -> String:
             return "invalid_mass_or_radius"
         if not String(entry.get("joint", "")) in ["none", "cone", "hinge"]:
             return "invalid_joint"
+        for key in ["swing_deg", "twist_deg"]:
+            var value = entry.get(key, 0.0)
+            if not (value is float or value is int) or not is_finite(float(value)) or float(value) < 0.0 or float(value) > 180.0:
+                return "invalid_joint_angle"
+        var origin := rig.get_bone_global_rest(rig.find_bone(n)).origin
+        var target: Vector3
+        if end.is_empty():
+            target = origin + Vector3(float(entry.tip[0]), float(entry.tip[1]), float(entry.tip[2]))
+        else:
+            target = rig.get_bone_global_rest(rig.find_bone(end)).origin
+        if origin.distance_to(target) < 0.001:
+            return "zero_length_segment"
         mass += m
-    if absf(mass - float(config.get("total_mass", -1.0))) > 0.001:
+    var expected_mass := float(config.get("total_mass", -1.0))
+    if not is_finite(expected_mass) or absf(mass - expected_mass) > 0.001:
         return "total_mass"
     return ""
 
@@ -116,18 +129,20 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
         body.friction = 0.85
         body.bounce = 0.0
         body.linear_damp = 0.35
-        body.angular_damp = 1.8
+        body.angular_damp = 3.0
         body.can_sleep = true
         body.collision_layer = 0
         body.collision_mask = 1 | 4
         body.joint_type = PhysicalBone3D.JOINT_TYPE_NONE
         var shape := CapsuleShape3D.new()
+        shape.margin = 0.005
         shape.radius = float(entry.radius)
         shape.height = maxf(axis.length(), shape.radius * 2.0)
         var collision := CollisionShape3D.new()
         collision.shape = shape
         body.add_child(collision)
         simulator.add_child(body)
+        PhysicsServer3D.body_set_enable_continuous_collision_detection(body.get_rid(), true)
         bodies[String(entry.part)] = body
     # Bind parents before joints, including skipped twist bones in MPFB's hierarchy.
     for entry: Dictionary in profile.segments:
@@ -137,23 +152,36 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
             continue
         # DEFAULT-backend cone+hinge prototype became unstable on contact.
         # Bounded 6DOF uses the same intended angular ranges, with all translations locked.
+        var initial_bend := 0.0
         if joint == "hinge":
-            var rest := skeleton.get_bone_global_rest(skeleton.find_bone(String(entry.bone)))
-            var axis_basis := Basis(Vector3(0, 0, -1), Vector3.UP, Vector3.RIGHT)
-            body.joint_rotation = (body.body_offset.basis.inverse() * rest.basis.inverse() * axis_basis).get_euler()
+            var id := skeleton.find_bone(String(entry.bone))
+            var parent_id := skeleton.get_bone_parent(id)
+            while parent_id >= 0 and not _is_physical_bone(skeleton.get_bone_name(parent_id)):
+                parent_id = skeleton.get_bone_parent(parent_id)
+            var pose := skeleton.get_bone_global_pose(id)
+            var upper := (pose.origin - skeleton.get_bone_global_pose(parent_id).origin).normalized()
+            var lower := (skeleton.get_bone_global_pose(skeleton.find_bone(String(entry.end_bone))).origin - pose.origin).normalized()
+            var axis := upper.cross(lower).normalized()
+            if axis.length_squared() < 0.5:
+                axis = Vector3.RIGHT
+            initial_bend = rad_to_deg(acos(clampf(upper.dot(lower), -1.0, 1.0)))
+            var axis_basis := Basis(Quaternion(Vector3.BACK, axis))
+            body.joint_rotation = (body.body_offset.basis.inverse() * pose.basis.inverse() * axis_basis).get_euler()
         body.joint_type = PhysicalBone3D.JOINT_TYPE_6DOF
         for axis in ["x", "y", "z"]:
             var prefix: String = "joint_constraints/" + axis + "/"
             body.set(prefix + "linear_limit_enabled", true)
             body.set(prefix + "linear_limit_lower", 0.0)
             body.set(prefix + "linear_limit_upper", 0.0)
+            body.set(prefix + "linear_limit_softness", 1.0)
+            body.set(prefix + "linear_restitution", 0.8)
             body.set(prefix + "angular_limit_enabled", true)
             var lower := 0.0
             var upper := 0.0
             if joint == "hinge":
                 if axis == "z":
-                    lower = -5.0
-                    upper = float(entry.swing_deg)
+                    lower = -initial_bend
+                    upper = float(entry.swing_deg) - initial_bend
             else:
                 # Rectangular swing bounds inscribed in the requested cone.
                 upper = float(entry.twist_deg) if axis == "y" else float(entry.swing_deg) / sqrt(2.0)
@@ -168,6 +196,12 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
     state = "animated"
     set_physics_process(false)
     return ""
+
+func _is_physical_bone(bone_name: String) -> bool:
+    for entry: Dictionary in profile.segments:
+        if String(entry.bone) == bone_name:
+            return true
+    return false
 
 func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: Vector3) -> String:
     if state != "animated":

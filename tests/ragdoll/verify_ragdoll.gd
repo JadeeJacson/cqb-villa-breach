@@ -60,7 +60,7 @@ func run() -> void:
     var fixture = await actor_at(Vector3(0,.015,0), "ready_idle")
     var config: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Ragdoll.PROFILE_PATH))
     check(Ragdoll.validate_profile(fixture.skeleton,config)=="", "valid profile")
-    for kind in ["missing", "duplicate", "mass", "radius", "version", "end", "tip"]:
+    for kind in ["missing", "duplicate", "mass", "radius", "version", "end", "tip", "angle", "zero_length", "total_nan"]:
         var bad := config.duplicate(true)
         match kind:
             "missing": bad.segments[0].bone = "absent_bone"
@@ -70,7 +70,15 @@ func run() -> void:
             "version": bad.schema_version = 999
             "end": bad.segments[0].end_bone = "absent_end"
             "tip": bad.segments[3].tip = [0]
+            "angle": bad.segments[1].swing_deg = INF
+            "zero_length": bad.segments[0].end_bone = bad.segments[0].bone
+            "total_nan": bad.total_mass = NAN
         check(not Ragdoll.validate_profile(fixture.skeleton,bad).is_empty(), "negative profile " + kind)
+        var rejected := Ragdoll.new()
+        fixture.add_child(rejected)
+        check(not rejected.configure(fixture.skeleton,fixture.animation_player,bad).is_empty(), "configure rejects " + kind)
+        check(rejected.state=="unconfigured" and rejected.simulator==null and rejected.bodies.is_empty(), "bad profile transactional " + kind)
+        rejected.free()
     var rig = adapter(fixture)
     check(rig.bodies.size()==int(gate.physical_bones),"16 physical segments")
     var total := 0.0
@@ -106,7 +114,7 @@ func run_sample(sample: Dictionary) -> void:
     var puppet = await actor_at(sample.at+Vector3(0,0,5),sample.clip)
     puppet.animation_player.active = false
     var before := globals(actor.skeleton)
-    check(rag.begin_death(sample.velocity,sample.part,sample.impulse,actor.global_position+Vector3(0,1.3,.05))=="", sample.id+" begins")
+    check(rag.begin_death(sample.velocity,sample.part,sample.impulse,rag.bodies[sample.part].global_position+Vector3(.03,.02,0))=="", sample.id+" begins")
     for b: PhysicalBone3D in rag.bodies.values():
         check(b.linear_velocity.is_equal_approx(sample.velocity),sample.id+" initial velocity "+String(b.name))
     var immediate: Array[Transform3D] = []
@@ -130,6 +138,9 @@ func run_sample(sample: Dictionary) -> void:
             anchors.append([b,parent_body,parent_body.global_transform.affine_inverse()*(b.global_transform*b.joint_offset.origin)])
     var max_gap := 0.0
     var max_penetration := 0.0
+    var max_floor_depth := 0.0
+    var max_body := ""
+    var max_frame := -1
     var finite := true
     var moving := false
     for frame in 250:
@@ -143,12 +154,20 @@ func run_sample(sample: Dictionary) -> void:
             query.shape = c.shape
             query.transform = c.global_transform
             query.collision_mask = 1 | 4
+            var cap: CapsuleShape3D = c.shape
+            var half := maxf(cap.height * 0.5 - cap.radius, 0.0)
+            var min_y := minf((c.global_position + c.global_basis.y * half).y, (c.global_position - c.global_basis.y * half).y) - cap.radius
+            max_floor_depth = maxf(max_floor_depth, -min_y)
             var points := get_world_3d().direct_space_state.collide_shape(query,32)
             for i in range(0,points.size(),2):
-                max_penetration = maxf(max_penetration,points[i].distance_to(points[i+1]))
+                var depth: float = points[i].distance_to(points[i+1])
+                if depth > max_penetration:
+                    max_penetration = depth
+                    max_body = String(b.name)
+                    max_frame = frame
         for link in anchors:
             max_gap=maxf(max_gap,(link[0].global_transform*link[0].joint_offset.origin).distance_to(link[1].global_transform*link[2]))
-    print("SAMPLE ",sample.id," state=",rag.state," reason=",rag.stop_reason," elapsed=",rag.elapsed," gap=",max_gap," penetration=",max_penetration)
+    print("SAMPLE ",sample.id," state=",rag.state," reason=",rag.stop_reason," elapsed=",rag.elapsed," gap=",max_gap," penetration=",max_penetration," floor_depth=",max_floor_depth," max_body=",max_body," frame=",max_frame)
     check(finite,sample.id+" finite transforms")
     check(moving,sample.id+" actual physics moves")
     check(max_gap<=float(gate.joint_gap_m),sample.id+" joint anchor gap "+str(max_gap))

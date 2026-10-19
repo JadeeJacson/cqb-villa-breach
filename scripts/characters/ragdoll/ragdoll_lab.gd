@@ -120,7 +120,7 @@ func capture_suite() -> void:
         for frame in 251:
             await get_tree().physics_frame
             if frame==1:hit()
-            if frame in [0,61,241]:
+            if frame in [0,61,249]:
                 RenderingServer.force_draw(false)
                 var path:=out+"/"+String(samples[index].id)+"-%03d.png"%frame
                 var image:=get_viewport().get_texture().get_image()
