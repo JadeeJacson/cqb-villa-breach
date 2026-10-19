@@ -2,6 +2,7 @@ extends "res://scripts/world/villa_basement_encounter.gd"
 ## Round2 first playable integration slice: the existing B1 objective on the
 ## complete current furnished villa. Does NOT replace the formal mission table.
 ## No extra encounter furniture; current LevelDefinition anchors own spawns.
+const Ui = preload("res://scripts/ui/ui_kit.gd")
 const WorldBuilder = preload("res://scripts/world/villa_exterior_builder.gd")
 @export var auto_build := true
 var status: Label
@@ -17,8 +18,11 @@ func _start() -> void:
     add_child(canvas)
     var box := VBoxContainer.new()
     box.position=Vector2(20,20)
+    box.size.x=maxf(280.0,get_viewport().get_visible_rect().size.x-40.0)
     canvas.add_child(box)
     status=Label.new()
+    status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+    Ui.ink(status,16,Color(.95,.95,.9))
     status.text="别墅第二轮 · 正在载入任务接入样板"
     box.add_child(status)
     controls=HBoxContainer.new()
@@ -26,6 +30,7 @@ func _start() -> void:
     for item in [["继续",_resume],["重试",_restart],["返回主菜单",_menu]]:
         var button := Button.new()
         button.text=item[0]
+        Ui.ink(button,16,Color(.95,.95,.9))
         button.pressed.connect(item[1])
         controls.add_child(button)
     controls.hide()

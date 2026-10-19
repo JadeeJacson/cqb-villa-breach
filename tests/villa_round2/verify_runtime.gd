@@ -19,6 +19,26 @@ func _run() -> void:
     check(not rejected.ok and rejected.error=="unknown_slice_entry","invalid entry rejected")
     check(invalid.get_child_count()==0,"invalid entry creates no world or actors")
     invalid.free()
+    var blocker:=StaticBody3D.new()
+    blocker.collision_layer=1
+    blocker.position=Vector3(-2.8,.9,-7)
+    var collision:=CollisionShape3D.new()
+    var block_shape:=BoxShape3D.new()
+    block_shape.size=Vector3(.6,1.8,.6)
+    collision.shape=block_shape
+    blocker.add_child(collision)
+    add_child(blocker)
+    for frame in 2:await get_tree().physics_frame
+    var occupied:=Runtime.new()
+    occupied.auto_build=false
+    add_child(occupied)
+    var denied: Dictionary=await occupied.build()
+    check(not denied.ok and denied.error=="occupied_runtime_spawn: player","real occupied entry rejected")
+    check(occupied.enemies.is_empty() and occupied.actor==null,"occupied entry spawns no actors")
+    occupied.free()
+    blocker.free()
+    for frame in 3:await get_tree().physics_frame
+    check(GameState.mission==mission_before and GameState.op==op_before,"failed build preserves mission")
     for cycle in 3:
         var runtime:=Runtime.new()
         runtime.auto_build=false
@@ -58,5 +78,24 @@ func _run() -> void:
         check(get_tree().get_nodes_in_group("player").is_empty(),"no leaked player after teardown")
         check(GameState.mission==mission_before and GameState.op==op_before,"global mission restored")
         AudioManager.stop_all()
+    var ui:=Runtime.new()
+    add_child(ui)
+    var deadline:=Time.get_ticks_msec()+30000
+    while not ui.ready_for_play and Time.get_ticks_msec()<deadline:
+        await get_tree().physics_frame
+    check(ui.ready_for_play,"actual scene startup completes within budget")
+    if ui.ready_for_play:
+        for frame in 2:await get_tree().physics_frame
+        check(ui.status!=null and ui.controls.get_child_count()==3,"actual task UI and actions constructed")
+        var pause:=InputEventAction.new()
+        pause.action="ui_cancel"
+        pause.pressed=true
+        ui._unhandled_input(pause)
+        check(get_tree().paused and ui.controls.visible,"pause exposes controls")
+        ui._resume()
+        check(not get_tree().paused and not ui.controls.visible,"resume restores running state")
+    ui.free()
+    for frame in 3:await get_tree().physics_frame
+    check(GameState.mission==mission_before and GameState.op==op_before,"UI scene teardown restores mission")
     print("[VILLA-R2-DONE] checks=%d failures=%d"%[checks,failures])
     AudioManager.request_quit(0 if failures==0 else 1)

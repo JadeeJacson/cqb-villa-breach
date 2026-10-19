@@ -1,43 +1,63 @@
-# 第二轮检查点 01：整栋精装环境接入现有B1任务
+# 第二轮检查点 02：运行时、场景流程与实际渲染
 
-## 状态与边界
+## 当前状态
 
-WIP，第二轮未完成，不合并、不切换正式任务表。基于第一轮制作人收口提交74c525b291b37b254f5b7e659b4bdc1f13199bf5，新增独立入口 `scenes/dev/villa_round2_runtime.tscn`。主入口、原四图、任务表、第一轮模型/灯光/阴影/碰撞和已有音频退出修复均不改。
+**WIP，第二轮未完成，不合并、不替换正式任务入口。** 第一轮按制作人决定收口，原420张未逐张验收的历史事实保留，不再作为第一轮待办。阴影保持认可现状；已有音频退出修复不重列待修。无新枪械、新地图、额外装修。
 
-当前把**既有B1三嫌犯/账本/撤离目标**放到最新整栋精装环境中，复用Player、Enemy、Evidence、GameManager及既有目标谓词；没有添加B1旧样板的额外家具，不扩新枪械/地图/装修。嫌犯位置取当前LevelDefinition锚点，创建前检查真实胶囊占用和导航归属。它不是已经覆盖37房间的完整正式任务，当前不含搭档整合或新全栋任务布点。
+基于第一轮收口提交74c525b291b37b254f5b7e659b4bdc1f13199bf5；首个实现提交131d55cdd67d03e416e9845e179eafd363b86822。独立入口：`scenes/dev/villa_round2_runtime.tscn`。
 
-提供独立任务提示、暂停/继续、重试、回主菜单和结束反馈。交互按钮/实际键鼠画面、完整任务胜败路径仍待验证；headless不验视觉/手感。
+在当前整栋精装别墅中复用既有B1三嫌犯、账本、撤离目标及生产Player/Enemy/Evidence/GameManager。37房间/30门环境真实创建；不叠加旧B1样板家具。出生点使用当前LevelDefinition锚点，核验实际胶囊占用、导航归属、水平误差和既有max_climb垂直契约；没有缩小胶囊、改地板或改变原Builder.bake门槛。
 
-## 本次真实执行
+## 实际结果（不是完整任务验收）
 
-- 官方Godot4.7.2.stable.official.ed1daf0bf；安装包SHA256及发布digest记录在源文件索引。不是其他版本替代验收。
-- 新接入检查最终 **56检查/0失败**，退出0，无SCRIPT ERROR/ERROR/WARNING。三次完整构建→活跃AI短运行→释放；每轮核对37房间、30门、3嫌犯及无残留Player/Enemy、全局任务状态还原。每轮实际动画开关B1和二层两个生产门；非法入口、未达目标不能撤离、只有物证不能获胜均检查。
-- **三次构建/短运行/清理不是三次完整任务通关。** 任务条件反例含测试直接设置物证计数，不冒充玩家完成交互。
-- 关键引擎导入已实际执行，日志保留。核心verify/ops/UI/Buddy正在单独执行，结果随后追加，不能预填通过。
+| 检查 | 结果 | 证据与限制 |
+| --- | --- | --- |
+| 最终编辑器导入 | 退出0，无错误/警告 | logs/import-final.log |
+| 新运行时 | 64检查/0失败，退出0，无错误/警告 | logs/runtime-ui-font.log；三次构建→120活跃AI帧→释放，不是三次完整任务 |
+| 场景流程 | 21检查/0失败，退出0，无错误/警告 | logs/flow-second.log；真实换场景/重试/返回菜单；胜败由合成事件驱动，不冒充玩家完成射击拘捕和撤离 |
+| 原verify | 802检查/0失败 | core/verify.log；退出时5个ObjectDB实例警告 |
+| 原ops | 230检查/0失败 | core/ops.log；退出时4个ObjectDB实例警告 |
+| 原UI | 21检查/0失败 | core/ui.log；无警告 |
+| 原Buddy | 72检查/0失败 | core/buddy.log；退出时4个ObjectDB实例警告，不代表已接入新任务 |
+| 原核心套件导入 | 退出0，无错误/警告 | core/import.log；完整结果见core/summary.json |
+| 实际Forward+图形启动与退出 | 退出0，无错误/警告；两图保存0 | logs/visual-third.log；1280×720，Linux/Xvfb/Vulkan llvmpipe软件渲染，Dummy音频 |
 
-## 失败与修正
+逐张看过本次运行/暂停两张原始图：任务提示中文可读，暂停显示继续/重试/返回主菜单；不作为全图装修、手感、帧率或Windows验收。图形采集显式force_draw，仅检查渲染输出；不是实时性能样本。原始PNG以无损base64留存在visual/，索引包含字节数/SHA256/尺寸，restore.py可原样还原。
 
-1. 首次新脚本局部Vector3类型无法推断，依赖编译失败，进程停止；这是本次脚手架错误，不是有效产品红→绿缺陷测试。
-2. 第二/三次预检把碰撞地面的角色脚点和Recast体素化后高0.185m的导航面直接作3D距离比较，错误拒绝入口。记录真实坐标，没有移动地板/胶囊或关闭碰撞。
-3. 新出生点检查改为胶囊真实占用、导航owner、5cm水平误差与既有profile.max_climb垂直跨度；原Builder.bake的5cm三维服务器查询门槛原封不动，未扩大。新验证语义与原ready验证语义不同，不借此认定整图路径通过。
-4. 第四次基础30/0后补动态门和条件反例，最终56/0。所有执行日志均保留；测试存档最终置于工程外隔离目录。
+核心套件存在上述未归类退出清理警告，因此只报测试检查通过，不报零警告。新增运行时和场景流程退出无此警告。没有证据将它归因为已修复音频问题回归，也未改写历史音频结论。
 
-## 恢复
+## 负向与失败记录
 
-本地为固定103f52fc生产基线的逐文件恢复，不是完整git clone。445个已有路径与Git blob核对一致；19个旧链接下载失败主要为根说明/启动脚本等，未宣称全仓完整。工程外recovered-files.json仅保留路径/状态/指纹，不含签名链接。历史Notion快照页在当前workspace不可访问，未依赖旧快照覆盖新内容。
+- 新运行时包含非法入口、被实体占用的出生点、过早撤离、仅有物证不能胜利；真实动画开关B1和上层代表门；清理后无Player/Enemy残留且任务选择还原。
+- runtime-first：新增脚手架局部Vector3推断编译失败，停止进程后修复；不是产品缺陷红绿测试。
+- runtime-second/third：错误把碰撞脚点与高0.185m的Recast导航面用3D距离直接比较；修正为出生点适用契约，原bake的5cm3D门槛不动。fourth=30/0，之后56/0、64/0。
+- flow-driver-setup-failure：测试驱动在根节点忙时add_child，修为call_deferred；后续21/0。
+- visual-display-dependency-failure：环境缺少Xcursor等库，补齐依赖。
+- visual-second：本地恢复缺icon.svg且暂停后等重绘超时，退出124，不计通过；恢复原始Git blob并修正测试驱动等待策略后，visual-third退出0。原超时日志保留，旧图不冒充最终图。
 
-源码/自动生成UID/测试、日志、来源指纹通过GitHub MCP普通增量提交工作分支，未推合成历史、凭据、缓存、引擎或临时授权链接。回退仅撤销本检查点新增路径；第一轮收口仍保留。
+## 环境与恢复边界
 
-命令：
+官方Godot4.7.2.stable.official.ed1daf0bf；安装包SHA256 cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4。Linux软件GPU测试，不替代Windows RTX4060、真实听感或键鼠试玩。
+
+本地是固定103f52fc生产基线逐文件恢复，不是完整git clone。原恢复清单445个路径校验Git blob一致、19个下载失败；后来补回原icon.svg（Git blob da5e95e1d0c4d0ee6fbcb6f06b1f2b1d1fded809），未宣称全仓恢复。不能访问旧Notion快照，未用旧内容覆盖现状。GitHub MCP普通增量提交，不推合成历史、凭据、缓存、引擎、签名链接。
+
+## 复现
 
 ```bash
-XDG_DATA_HOME=/data/cqb-qa/round2/userdata "$G" --headless --path . res://tests/villa_round2/verify_runtime.tscn
-python tests/run_regression.py --godot "$G" --suites verify ops ui buddy --output /data/cqb-qa/round2/core
+G=/path/to/Godot_v4.7.2-stable_linux.x86_64
+"$G" --headless --editor --path . --import
+"$G" --headless --path . res://tests/villa_round2/verify_runtime.tscn
+"$G" --headless --path . res://tests/villa_round2/verify_flow.tscn
+python tests/run_regression.py --godot "$G" --suites verify ops ui buddy --output /tmp/round2-core
+# 图形环境已就绪时；不使用--headless
+ROUND2_CAPTURE_DIR=/tmp/round2-visual "$G" --path . --audio-driver Dummy --resolution 1280x720 res://tests/villa_round2/capture_smoke.tscn
 ```
 
-## 下一步（不是已完成）
+## 第二轮尚未完成的范围
 
-- 补齐当前独立入口的真实渲染、任务交互/胜败、暂停/重试/回菜单检查；新增反例覆盖占用出生点、错误楼层和任务退出。
-- 使用同源房间/锚点完善全栋任务布点、搭档、动态门/导航与跨层实际执行，不把本B1目标样板叫整图AI验收。
-- 三次完整任务循环；验证新改动影响面；正式任务切换另有可回退提交，不擅合并堆叠Draft依赖。
-- Windows RTX4060、真实听感/键鼠试玩仍未测，不用云端headless代替。原音频退出修复与已认可阴影不重复列为待修。
+1. 全栋任务布点、搭档接入、跨楼层AI与动态门实际执行；当前仅B1目标接入整栋环境。
+2. 非合成事件的完整任务胜败/物证/撤离，三次完整任务循环及相应影响面回归。
+3. 正式任务入口替换及可回退提交；堆叠Draft依赖仍不合并。
+4. 核心套件退出警告归类；Windows RTX4060、真实键鼠/听感验证。
+
+这些是第二轮工作，不重新打开第一轮已接受的取景与精细逐图复核。
