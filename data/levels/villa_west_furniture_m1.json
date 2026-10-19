@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "stage": "m1_west_visible_1",
+  "base_sha256": {
+    "data/levels/villa_full_m1.json": "784753ed789ae4d1723ca97e6a34458a573de806837d7c2c3dbf365a02782e7b",
+    "data/levels/villa_basement_m1.json": "3af54c9458ac941e775ed6028ea188a3e72335d96f8c1df137db83237da6e8a7"
+  },
+  "props": [
+    {
+      "id": "WestStudy_desk",
+      "room": "west.study",
+      "center": [
+        -5,
+        0.4,
+        -10.35
+      ],
+      "size": [
+        1.8,
+        0.8,
+        0.8
+      ],
+      "kind": "desk",
+      "material": "VL_Walnut",
+      "surf": "wood",
+      "pen_mat": "wood"
+    },
+    {
+      "id": "WestStudy_chair",
+      "room": "west.study",
+      "center": [
+        -5,
+        0.47,
+        -9.45
+      ],
+      "size": [
+        0.6,
+        0.94,
+        0.6
+      ],
+      "kind": "chair",
+      "material": "VL_Walnut",
+      "surf": "wood",
+      "pen_mat": "wood"
+    },
+    {
+      "id": "WestStudy_bookcase",
+      "room": "west.study",
+      "center": [
+        -7.1,
+        1.08,
+        -10.57
+      ],
+      "size": [
+        1.45,
+        2.16,
+        0.5
+      ],
+      "kind": "books",
+      "material": "VL_Walnut",
+      "surf": "wood",
+      "pen_mat": "wood"
+    },
+    {
+      "id": "WestStudy_cabinet",
+      "room": "west.study",
+      "center": [
+        -2.65,
+        0.48,
+        -10.1
+      ],
+      "size": [
+        0.55,
+        0.96,
+        1.1
+      ],
+      "kind": "cabinet",
+      "material": "VL_Walnut",
+      "surf": "wood",
+      "pen_mat": "wood"
+    },
+    {
+      "id": "WestStore_shelf_0",
+      "room": "west.storage",
+      "center": [
+        -5.6,
+        1,
+        -13.48
+      ],
+      "size": [
+        1.7,
+        2,
+        0.65
+      ],
+      "kind": "shelf",
+      "material": "VL_Walnut",
+      "surf": "wood",
+      "pen_mat": "wood"
+    },
+    {
+      "id": "WestStore_shelf_1",
+      "room": "west.storage",
+      "center": [
+        -3.65,
+        1,
+        -13.48
+      ],
+      "size": [
+        1.7,
+        2,
+        0.65
+      ],
+      "kind": "shelf",
+      "material": "VL_Walnut",
+      "surf": "wood",
+      "pen_mat": "wood"
+    },
+    {
+      "id": "WestStore_shelf_2",
+      "room": "west.storage",
+      "center": [
+        -1.7,
+        1,
+        -13.48
+      ],
+      "size": [
+        1.7,
+        2,
+        0.65
+      ],
+      "kind": "shelf",
+      "material": "VL_Walnut",
+      "surf": "wood",
+      "pen_mat": "wood"
+    },
+    {
+      "id": "WestStore_shelf_south",
+      "room": "west.storage",
+      "center": [
+        -4.7,
+        0.9,
+        -11.5
+      ],
+      "size": [
+        2.0,
+        1.8,
+        0.65
+      ],
+      "kind": "shelf",
+      "material": "VL_Walnut",
+      "surf": "wood",
+      "pen_mat": "wood"
+    },
+    {
+      "id": "WestHall_console_table",
+      "room": "west.hall",
+      "center": [
+        -0.35,
+        0.4,
+        -6.1
+      ],
+      "size": [
+        0.4,
+        0.8,
+        1.1
+      ],
+      "kind": "console",
+      "material": "VL_Walnut",
+      "surf": "wood",
+      "pen_mat": "wood"
+    }
+  ],
+  "scope": [
+    "west.study",
+    "west.storage",
+    "west.hall"
+  ],
+  "door_portals": [
+    "m1.hall_study",
+    "m1.hall_storage",
+    "m1.study_yard",
+    "m1.storage_yard",
+    "m1.hall_courtyard",
+    "m1.living_hall"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "input_sha256": {
+    "02_Combat_Shirt.gltf": "1e25829e19007d15c3f02e56e5193c1d5cbc0ced7ed1c8c12dad6c08b0089e40",
+    "03_Combat_Trousers.gltf": "5084507af5a6b072d62615d5a6fb74f17d9ac3bd88cb22c96210949278b7271e"
+  },
+  "garments": {
+    "shirt": {
+      "vertices": 9959,
+      "triangles": 19160,
+      "min_ease_m": 0.0002444304644213721,
+      "max_ease_fold_m": 0.01419758004416704,
+      "reversed_faces": 0,
+      "locally_constrained_vertices": 130,
+      "constraint_iterations": 5
+    },
+    "trousers": {
+      "vertices": 5423,
+      "triangles": 10416,
+      "min_ease_m": 0.0005074519600605463,
+      "max_ease_fold_m": 0.014359506131553335,
+      "reversed_faces": 0,
+      "locally_constrained_vertices": 117,
+      "constraint_iterations": 7
+    }
+  },
+  "detail_vertices": 548,
+  "detail_triangles": 1092,
+  "modules": [
+    {
+      "path": "parts/02_Combat_Shirt_Left.gltf",
+      "node": "Combat_Shirt_Left",
+      "source_mesh": "Combat_Shirt_Left",
+      "primary": false,
+      "bytes": 857138,
+      "sha256": "9f43a12c2a5f673fdc067e2f402eb05b8cdbee1fd4a7988bddbfb671de29753f"
+    },
+    {
+      "path": "parts/02_Combat_Shirt_Right.gltf",
+      "node": "Combat_Shirt_Right",
+      "source_mesh": "Combat_Shirt_Right",
+      "primary": false,
+      "bytes": 857844,
+      "sha256": "dff24f7681fa8788332e614692079ed7504ccebdedc4d862a75ac5c6ccc70fd0"
+    },
+    {
+      "path": "parts/03_Combat_Trousers.gltf",
+      "node": "Combat_Trousers",
+      "source_mesh": "Combat_Trousers",
+      "primary": false,
+      "bytes": 907463,
+      "sha256": "76534e7b2c7cd4f64a55ff97b6bd238750a5607d83afc10fcc7f008760167a3e"
+    },
+    {
+      "path": "parts/11_Garment_Edge_Details.gltf",
+      "node": "Garment_Edge_Details",
+      "source_mesh": "Garment_Edge_Details",
+      "primary": false,
+      "bytes": 313621,
+      "sha256": "72a5940a1bff7d730ffc788eafacd3a89328f3c5f5b089304d9d3da602a2f9d5"
+    }
+  ],
+  "expected_bones": 164,
+  "expected_meshes": 13,
+  "source_assets_unchanged": true
+}

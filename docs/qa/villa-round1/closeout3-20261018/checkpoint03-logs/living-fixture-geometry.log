@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[FIXTURE-LIGHT] DiningPendant (3.2, 2.63, 0.2) shadow=true
+[NEAR-FIXTURE] /root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/shell/shell__CeilingDining aabb=[P: (0.0, 3.2, -3.0), S: (6.0, 0.16, 7.0)]
+[NEAR-FIXTURE] /root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/dining_practical/pendant_linear__VL_BlackMetal aabb=[P: (2.4282, 2.65, 0.1982), S: (1.5436, 0.53, 0.0036)]
+[NEAR-FIXTURE] /root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/dining_practical/pendant_linear__VL_Brass aabb=[P: (2.15, 2.666, 0.176), S: (2.1, 0.048, 0.048)]
+[NEAR-FIXTURE] /root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/dining_practical/pendant_linear__VL_Practical aabb=[P: (2.26, 2.45, 0.08), S: (1.88, 0.24, 0.24)]
+[NEAR-FIXTURE] /root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/M1Structure/m1__Floor_upper_lounge aabb=[P: (0.0, 3.303, -2.8), S: (6.0, 0.1, 6.8)]
+[NEAR-FIXTURE] /root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/UpperMeasuredFurniture/UpperFamilyTable/Leg_001 aabb=[P: (3.11, 3.4, 0.21), S: (0.06, 0.37, 0.06)]
+[CEILING-TRIANGLE-RAY] DiningPendant offset=(0.0, 0.0) blocker=/root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/dining_practical/pendant_linear__VL_Brass distance=0.03600001335144 world=(3.2, 2.666, 0.2)
+[CEILING-TRIANGLE-RAY] DiningPendant offset=(0.3, 0.0) blocker=/root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/dining_practical/pendant_linear__VL_Brass distance=0.04068173468113 world=(3.218947, 2.666, 0.2)
+[CEILING-TRIANGLE-RAY] DiningPendant offset=(0.6, 0.0) blocker=/root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/dining_practical/pendant_linear__VL_Brass distance=0.05226864293218 world=(3.237895, 2.666, 0.2)
+[CEILING-TRIANGLE-RAY] DiningPendant offset=(0.9, 0.0) blocker=/root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/dining_practical/pendant_linear__VL_Brass distance=0.06728316098452 world=(3.256842, 2.666, 0.2)
+[CEILING-TRIANGLE-RAY] DiningPendant offset=(0.0, 0.6) blocker=/root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/shell/shell__CeilingDining distance=0.82758677005768 world=(3.2, 3.2, 0.8)
+[CEILING-TRIANGLE-RAY] DiningPendant offset=(0.6, 0.6) blocker=/root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/shell/shell__CeilingDining distance=1.02220344543457 world=(3.8, 3.2, 0.8)
+[FIXTURE-LIGHT] LivingFloorLamp (-6.35, 1.75, 0.15) shadow=true
+[NEAR-FIXTURE] /root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/garden/garden__VL_Plaster aabb=[P: (-10.88, -0.05, -5.41), S: (8.280001, 1.8, 11.21)]
+[NEAR-FIXTURE] /root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/living_floorlamp/floor_lamp__VL_BlackMetal aabb=[P: (-6.55, 0.0, -0.05), S: (0.4, 1.8225, 0.4)]
+[NEAR-FIXTURE] /root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/living_floorlamp/floor_lamp__VL_Brass aabb=[P: (-6.362, 0.045, 0.138), S: (0.024, 1.785, 0.024)]
+[NEAR-FIXTURE] /root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/living_floorlamp/floor_lamp__VL_FabricOat aabb=[P: (-6.61, 1.61, -0.11), S: (0.52, 0.372, 0.52)]
+[NEAR-FIXTURE] /root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/living_floorlamp/floor_lamp__VL_Practical aabb=[P: (-6.415, 1.69, 0.085), S: (0.13, 0.135, 0.13)]
+[CEILING-TRIANGLE-RAY] LivingFloorLamp offset=(0.0, 0.0) blocker=/root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/living_floorlamp/floor_lamp__VL_BlackMetal distance=0.06749999523163 world=(-6.35, 1.8175, 0.15)
+[CEILING-TRIANGLE-RAY] LivingFloorLamp offset=(0.3, 0.0) blocker=/root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/living_floorlamp/floor_lamp__VL_Brass distance=0.05922835692763 world=(-6.338, 1.808, 0.15)
+[CEILING-TRIANGLE-RAY] LivingFloorLamp offset=(0.6, 0.0) blocker=/root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/living_floorlamp/floor_lamp__VL_Brass distance=0.031384781003 world=(-6.338, 1.779, 0.15)
+[CEILING-TRIANGLE-RAY] LivingFloorLamp offset=(0.9, 0.0) blocker=/root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/living_floorlamp/floor_lamp__VL_Brass distance=0.02275480143726 world=(-6.338, 1.769333, 0.15)
+[CEILING-TRIANGLE-RAY] LivingFloorLamp offset=(0.0, 0.6) blocker=/root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/living_floorlamp/floor_lamp__VL_Brass distance=0.03138474747539 world=(-6.35, 1.779, 0.162)
+[CEILING-TRIANGLE-RAY] LivingFloorLamp offset=(0.6, 0.6) blocker=/root/FixtureProjectionProbe/VillaFullM1WithBasement/ImportedVisuals/living_floorlamp/floor_lamp__VL_Brass distance=0.02352042682469 world=(-6.3416, 1.7703, 0.1584)

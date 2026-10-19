@@ -1,0 +1,11 @@
+test_dependencies (test_upper_spec.UpperSpec.test_dependencies) ... ok
+test_imported_north_not_duplicated (test_upper_spec.UpperSpec.test_imported_north_not_duplicated) ... ok
+test_measured_original_rooms (test_upper_spec.UpperSpec.test_measured_original_rooms) ... ok
+test_reproducible (test_upper_spec.UpperSpec.test_reproducible) ... ok
+test_seven_rooms (test_upper_spec.UpperSpec.test_seven_rooms) ... ok
+test_twenty_unique (test_upper_spec.UpperSpec.test_twenty_unique) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.007s
+
+OK

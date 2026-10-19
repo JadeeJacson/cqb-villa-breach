@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   actual authored mission builds: inside
+  OK   all three production defenders remain live
+  OK   continuous active-AI Player arrives: inside stairs
+[LIVE-WALK] inside stairs at=(-8.292475, -3.199698, -7.0) hp=100.0 points=8/8
+  OK   continuous active-AI Player arrives: b1.p.arrival_wine.approach
+[LIVE-WALK] b1.p.arrival_wine.approach at=(-3.868485, -3.199175, -5.790116) hp=100.0 points=7/7
+  OK   real Player F ray acquires door: b1.p.arrival_wine
+[LIVE-CONTACT] b1_guard_wine state=7 hp=-8.0 player_hp=100.0 frames=15
+  OK   held F actually opens door: b1.p.arrival_wine
+  OK   continuous active-AI Player arrives: b1.p.arrival_wine.cross
+[LIVE-WALK] b1.p.arrival_wine.cross at=(-2.485192, -3.199175, -5.801508) hp=100.0 points=4/4
+  OK   continuous active-AI Player arrives: b1.p.hall_wine.approach
+[LIVE-WALK] b1.p.hall_wine.approach at=(-0.990375, -3.199175, -8.134232) hp=100.0 points=6/6
+  OK   real Player F ray acquires door: b1.p.hall_wine
+[LIVE-CONTACT] b1_guard_target state=7 hp=-8.0 player_hp=100.0 frames=15
+  OK   held F actually opens door: b1.p.hall_wine
+[LIVE-CONTACT] b1_guard_utility state=7 hp=-8.0 player_hp=100.0 frames=10
+[LIVE-BLOCKED] {"collisions":[{"at":"(-1.054294, -1.739066, -9.665871)","body":"@StaticBody3D@612","normal":"(0.315095, 0.0, 0.94906)"}],"doors":{"b1.p.arrival_lounge":{"angle":0.0,"body_pos":"(-4.32, -3.2, -5.0)","dir":1.0,"yaw":-3.14159250259399},"b1.p.arrival_store":{"angle":0.0,"body_pos":"(-8.58, -3.2, -9.0)","dir":1.0,"yaw":0.0},"b1.p.arrival_wine":{"angle":1.74532925199433,"body_pos":"(-3.0, -3.2, -6.48)","dir":1.0,"yaw":0.174532935023308},"b1.p.hall_target":{"angle":1.74532925199433,"body_pos":"(-1.32, -3.2, -11.0)","dir":-1.0,"yaw":-1.39626336097717},"b1.p.hall_wine":{"angle":1.74532925199433,"body_pos":"(-0.32, -3.2, -9.0)","dir":1.0,"yaw":-1.39626336097717},"b1.p.outside_utility":{"angle":0.0,"body_pos":"(-9.0, -3.2, -13.78)","dir":1.0,"yaw":-1.57079637050629},"b1.p.store_hall":{"angle":1.74532925199433,"body_pos":"(-4.5, -3.2, -10.68)","dir":1.0,"yaw":0.174532935023308},"b1.p.store_utility":{"angle":1.74532925199433,"body_pos":"(-7.68, -3.2, -11.0)","dir":-1.0,"yaw":-1.74532926082611}},"goal":"(-1.0, -3.2, -9.7)","route":"b1.p.hall_wine.cross"}
+[FAIL] continuous active-AI Player arrives: b1.p.hall_wine.cross
+[LIVE-WALK] b1.p.hall_wine.cross at=(-0.946339, -3.199171, -9.337672) hp=100.0 points=8/9
+[FAIL] full live mission must complete, early abort is failure
+[FAIL] continuous movement has no hidden horizontal teleport
+[B1-LIVE-MISSION] entry=inside checks=13 failed=3 frames=2470 max_step=0.3800 shots=11 hp=100.0 handled=3 evidence=0 won=false

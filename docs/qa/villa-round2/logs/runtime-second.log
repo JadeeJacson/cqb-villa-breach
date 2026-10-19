@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[VILLA-R2-FAIL] build cycle 0: { "ok": false, "error": "runtime_spawn_off_nav: player" }
+[VILLA-R2-DONE] checks=1 failures=1

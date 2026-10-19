@@ -1,0 +1,8 @@
+{
+  "baseline": "49348e99e1cdda67838b9a5ce412ea012a1bb170",
+  "files": {
+    "scripts/dev/villa_basement_cqb_slice.gd": "eea9c708f75d203f1e46ef3fa7fb63ea4b71fabe2d0948c52414b1b7bd9a535e",
+    "tests/villa_b1/verify_basement_slice_input.gd": "a94e29dfef110f99efbe605bdcfcc5c3bc2a32ffe72bdf0af66de66f592b5a57",
+    "tests/villa_b1/verify_basement_slice_input.tscn": "88908520382225dd684d8fbf7e6120169f40755610cc838d4cbbcf7ccb8489f3"
+  }
+}
