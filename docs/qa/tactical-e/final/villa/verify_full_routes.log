@@ -1,0 +1,650 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   full runtime geometry builds
+  OK   full furnished navigation is ready
+  OK   full route endpoint: route.entry.forward
+[FULL-PLAYER] route.entry.forward {"endpoint_gap":0.119759514927864,"frames":50,"max_horizontal_step":0.0599901676177979,"passed":true,"points":9,"points_completed":9,"position":"(-2.3, 0.000785, 3.869757)"}
+  OK   real Player: route.entry.forward
+  OK   no Player warp: route.entry.forward
+[FULL-BUDDY] route.entry.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00000417232513,"frames":30,"max_horizontal_step":0.0566668510437012,"motor_recoveries":0,"passed":true,"position":"(-2.3, 0.000832, 4.750004)","yield_side":-1.0}
+  OK   real Buddy motor: route.entry.forward
+  OK   no Buddy warp: route.entry.forward
+  OK   full route endpoint: route.entry.reverse
+[FULL-PLAYER] route.entry.reverse {"endpoint_gap":0.119949750602245,"frames":48,"max_horizontal_step":0.059990406036377,"passed":true,"points":9,"points_completed":9,"position":"(-2.3, 0.000312, 6.33005)"}
+  OK   real Player: route.entry.reverse
+  OK   no Player warp: route.entry.reverse
+[FULL-BUDDY] route.entry.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.999989330768585,"frames":32,"max_horizontal_step":0.0566754341125488,"motor_recoveries":0,"passed":true,"position":"(-2.3, 0.000816, 5.450011)","yield_side":-1.0}
+  OK   real Buddy motor: route.entry.reverse
+  OK   no Buddy warp: route.entry.reverse
+  OK   full route endpoint: route.living_dining.forward
+[FULL-PLAYER] route.living_dining.forward {"endpoint_gap":0.144713133573532,"frames":41,"max_horizontal_step":0.0599659569561481,"passed":true,"points":9,"points_completed":9,"position":"(0.905594, 0.000312, -0.340583)"}
+  OK   real Player: route.living_dining.forward
+  OK   no Player warp: route.living_dining.forward
+[FULL-BUDDY] route.living_dining.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00880515575409,"frames":24,"max_horizontal_step":0.0566728413105011,"motor_recoveries":0,"passed":true,"position":"(0.043467, 0.000884, -0.282335)","yield_side":-1.0}
+  OK   real Buddy motor: route.living_dining.forward
+  OK   no Buddy warp: route.living_dining.forward
+  OK   full route endpoint: route.living_dining.reverse
+[FULL-PLAYER] route.living_dining.reverse {"endpoint_gap":0.144715860486031,"frames":41,"max_horizontal_step":0.0599660128355026,"passed":true,"points":9,"points_completed":9,"position":"(-1.105591, -0.000078, -0.209418)"}
+  OK   real Player: route.living_dining.reverse
+  OK   no Player warp: route.living_dining.reverse
+[FULL-BUDDY] route.living_dining.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.0015549659729,"frames":25,"max_horizontal_step":0.0566667132079601,"motor_recoveries":0,"passed":true,"position":"(-0.250569, 0.000829, -0.265186)","yield_side":-1.0}
+  OK   real Buddy motor: route.living_dining.reverse
+  OK   no Buddy warp: route.living_dining.reverse
+  OK   full route endpoint: route.table_flank.forward
+[FULL-PLAYER] route.table_flank.forward {"endpoint_gap":0.128713577985764,"frames":104,"max_horizontal_step":0.059981357306242,"passed":true,"points":10,"points_completed":10,"position":"(4.97332, -0.000078, 2.57721)"}
+  OK   real Player: route.table_flank.forward
+  OK   no Player warp: route.table_flank.forward
+[FULL-BUDDY] route.table_flank.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.994497358798981,"frames":88,"max_horizontal_step":0.0566668696701527,"motor_recoveries":0,"passed":true,"position":"(4.11515, 0.000823, 2.461815)","yield_side":-1.0}
+  OK   real Buddy motor: route.table_flank.forward
+  OK   no Buddy warp: route.table_flank.forward
+  OK   full route endpoint: route.table_flank.reverse
+[FULL-PLAYER] route.table_flank.reverse {"endpoint_gap":0.144574746489525,"frames":104,"max_horizontal_step":0.0599986799061298,"passed":true,"points":8,"points_completed":8,"position":"(1.074922, 0.000312, -0.20759)"}
+  OK   real Player: route.table_flank.reverse
+  OK   no Player warp: route.table_flank.reverse
+[FULL-BUDDY] route.table_flank.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.993791043758392,"frames":89,"max_horizontal_step":0.0566669963300228,"motor_recoveries":0,"passed":true,"position":"(1.28813, 0.000826, 0.614839)","yield_side":-1.0}
+  OK   real Buddy motor: route.table_flank.reverse
+  OK   no Buddy warp: route.table_flank.reverse
+  OK   full route endpoint: route.gallery.forward
+[FULL-PLAYER] route.gallery.forward {"endpoint_gap":0.132858783006668,"frames":72,"max_horizontal_step":0.0599915720522404,"passed":true,"points":7,"points_completed":7,"position":"(3.452008, 0.000817, 6.177746)"}
+  OK   real Player: route.gallery.forward
+  OK   no Player warp: route.gallery.forward
+[FULL-BUDDY] route.gallery.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00270450115204,"frames":56,"max_horizontal_step":0.0566670708358288,"motor_recoveries":0,"passed":true,"position":"(3.798669, 0.000837, 5.379957)","yield_side":-1.0}
+  OK   real Buddy motor: route.gallery.forward
+  OK   no Buddy warp: route.gallery.forward
+  OK   full route endpoint: route.gallery.reverse
+[FULL-PLAYER] route.gallery.reverse {"endpoint_gap":0.113298378884792,"frames":72,"max_horizontal_step":0.0599801167845726,"passed":true,"points":7,"points_completed":7,"position":"(5.03397, 0.000867, 2.692064)"}
+  OK   real Player: route.gallery.reverse
+  OK   no Player warp: route.gallery.reverse
+[FULL-BUDDY] route.gallery.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01685512065887,"frames":56,"max_horizontal_step":0.0566671453416348,"motor_recoveries":0,"passed":true,"position":"(4.638681, 0.000816, 3.506189)","yield_side":-1.0}
+  OK   real Buddy motor: route.gallery.reverse
+  OK   no Buddy warp: route.gallery.reverse
+  OK   full route endpoint: route.stair.forward
+[FULL-PLAYER] route.stair.forward {"endpoint_gap":0.156761184334755,"frames":204,"max_horizontal_step":0.059999942779541,"passed":true,"points":14,"points_completed":14,"position":"(7.5, 3.400055, -3.943239)"}
+  OK   real Player: route.stair.forward
+  OK   no Player warp: route.stair.forward
+[FULL-BUDDY] route.stair.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.992890000343323,"frames":203,"max_horizontal_step":0.0566670969128609,"motor_recoveries":0,"passed":true,"position":"(7.5, 3.400841, -3.10711)","yield_side":-1.0}
+  OK   real Buddy motor: route.stair.forward
+  OK   no Buddy warp: route.stair.forward
+  OK   full route endpoint: route.stair.reverse
+[FULL-PLAYER] route.stair.reverse {"endpoint_gap":0.104623302817345,"frames":176,"max_horizontal_step":0.0605533123016357,"passed":true,"points":14,"points_completed":14,"position":"(7.5, 0.000311, 6.195377)"}
+  OK   real Player: route.stair.reverse
+  OK   no Player warp: route.stair.reverse
+[FULL-BUDDY] route.stair.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.966128706932068,"frames":168,"max_horizontal_step":0.0571158528327942,"motor_recoveries":0,"passed":true,"position":"(7.5, 0.000819, 5.333872)","yield_side":-1.0}
+  OK   real Buddy motor: route.stair.reverse
+  OK   no Buddy warp: route.stair.reverse
+  OK   full route endpoint: route.full.forward
+[FULL-PLAYER] route.full.forward {"endpoint_gap":0.15874470770359,"frames":380,"max_horizontal_step":0.0600002147257328,"passed":true,"points":30,"points_completed":30,"position":"(3.657387, 3.400672, -3.679292)"}
+  OK   real Player: route.full.forward
+  OK   no Player warp: route.full.forward
+[FULL-BUDDY] route.full.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.989224016666412,"frames":384,"max_horizontal_step":0.0566853806376457,"motor_recoveries":0,"passed":true,"position":"(4.48094, 3.400841, -3.572249)","yield_side":-1.0}
+  OK   real Buddy motor: route.full.forward
+  OK   no Buddy warp: route.full.forward
+  OK   full route endpoint: route.full.reverse
+[FULL-PLAYER] route.full.reverse {"endpoint_gap":0.100443914532661,"frames":352,"max_horizontal_step":0.0607588067650795,"passed":true,"points":27,"points_completed":27,"position":"(-2.200711, 0.000117, 6.434813)"}
+  OK   real Player: route.full.reverse
+  OK   no Player warp: route.full.reverse
+[FULL-BUDDY] route.full.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.998824775218964,"frames":347,"max_horizontal_step":0.0572426617145538,"motor_recoveries":0,"passed":true,"position":"(-1.312657, 0.00082, 6.298987)","yield_side":-1.0}
+  OK   real Buddy motor: route.full.reverse
+  OK   no Buddy warp: route.full.reverse
+  OK   full route endpoint: service.front_to_kitchen.forward
+[FULL-PLAYER] service.front_to_kitchen.forward {"endpoint_gap":0.102851033210754,"frames":250,"max_horizontal_step":0.059999868273735,"passed":true,"points":25,"points_completed":25,"position":"(1.492845, 0.000867, -4.497402)"}
+  OK   real Player: service.front_to_kitchen.forward
+  OK   no Player warp: service.front_to_kitchen.forward
+[FULL-BUDDY] service.front_to_kitchen.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.978053569793701,"frames":244,"max_horizontal_step":0.0566830933094025,"motor_recoveries":0,"passed":true,"position":"(1.361908, 0.000792, -3.631744)","yield_side":-1.0}
+  OK   real Buddy motor: service.front_to_kitchen.forward
+  OK   no Buddy warp: service.front_to_kitchen.forward
+  OK   full route endpoint: service.front_to_kitchen.reverse
+[FULL-PLAYER] service.front_to_kitchen.reverse {"endpoint_gap":0.146149709820747,"frames":250,"max_horizontal_step":0.0600001625716686,"passed":true,"points":25,"points_completed":25,"position":"(-2.003569, 0.000813, 9.253896)"}
+  OK   real Player: service.front_to_kitchen.reverse
+  OK   no Player warp: service.front_to_kitchen.reverse
+[FULL-BUDDY] service.front_to_kitchen.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.966279983520508,"frames":245,"max_horizontal_step":0.0566706322133541,"motor_recoveries":0,"passed":true,"position":"(-2.024231, 0.000819, 8.434024)","yield_side":-1.0}
+  OK   real Buddy motor: service.front_to_kitchen.reverse
+  OK   no Buddy warp: service.front_to_kitchen.reverse
+  OK   full route endpoint: service.rear_to_kitchen.forward
+[FULL-PLAYER] service.rear_to_kitchen.forward {"endpoint_gap":0.159973353147507,"frames":184,"max_horizontal_step":0.0600061416625977,"passed":true,"points":17,"points_completed":17,"position":"(1.5, -0.000469, -4.759973)"}
+  OK   real Player: service.rear_to_kitchen.forward
+  OK   no Player warp: service.rear_to_kitchen.forward
+[FULL-BUDDY] service.rear_to_kitchen.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.983364939689636,"frames":175,"max_horizontal_step":0.0566730499267578,"motor_recoveries":0,"passed":true,"position":"(1.5, 0.000814, -5.583364)","yield_side":-1.0}
+  OK   real Buddy motor: service.rear_to_kitchen.forward
+  OK   no Buddy warp: service.rear_to_kitchen.forward
+  OK   full route endpoint: service.rear_to_kitchen.reverse
+[FULL-PLAYER] service.rear_to_kitchen.reverse {"endpoint_gap":0.159957230091095,"frames":184,"max_horizontal_step":0.0600004196166992,"passed":true,"points":17,"points_completed":17,"position":"(1.5, 0.000312, -15.34004)"}
+  OK   real Player: service.rear_to_kitchen.reverse
+  OK   no Player warp: service.rear_to_kitchen.reverse
+[FULL-BUDDY] service.rear_to_kitchen.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.983335852622986,"frames":177,"max_horizontal_step":0.0566701889038086,"motor_recoveries":0,"passed":true,"position":"(1.5, 0.000794, -14.51666)","yield_side":-1.0}
+  OK   real Buddy motor: service.rear_to_kitchen.reverse
+  OK   no Buddy warp: service.rear_to_kitchen.reverse
+  OK   full route endpoint: service.side_to_kitchen.forward
+[FULL-PLAYER] service.side_to_kitchen.forward {"endpoint_gap":0.140305161476135,"frames":166,"max_horizontal_step":0.0599828772246838,"passed":true,"points":19,"points_completed":19,"position":"(1.592256, 0.000822, -4.494294)"}
+  OK   real Player: service.side_to_kitchen.forward
+  OK   no Player warp: service.side_to_kitchen.forward
+[FULL-BUDDY] service.side_to_kitchen.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.980435013771057,"frames":153,"max_horizontal_step":0.0566678643226624,"motor_recoveries":0,"passed":true,"position":"(2.302253, 0.000831, -4.036403)","yield_side":-1.0}
+  OK   real Buddy motor: service.side_to_kitchen.forward
+  OK   no Buddy warp: service.side_to_kitchen.forward
+  OK   full route endpoint: service.side_to_kitchen.reverse
+[FULL-PLAYER] service.side_to_kitchen.reverse {"endpoint_gap":0.145236164331436,"frames":173,"max_horizontal_step":0.0599994733929634,"passed":true,"points":20,"points_completed":20,"position":"(10.35837, 0.000944, -5.96783)"}
+  OK   real Player: service.side_to_kitchen.reverse
+  OK   no Player warp: service.side_to_kitchen.reverse
+[FULL-BUDDY] service.side_to_kitchen.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.97868025302887,"frames":158,"max_horizontal_step":0.0566915273666382,"motor_recoveries":0,"passed":true,"position":"(9.542851, 0.000831, -5.795841)","yield_side":-1.0}
+  OK   real Buddy motor: service.side_to_kitchen.reverse
+  OK   no Buddy warp: service.side_to_kitchen.reverse
+  OK   full route endpoint: service.kitchen_to_utility.forward
+[FULL-PLAYER] service.kitchen_to_utility.forward {"endpoint_gap":0.104902818799019,"frames":158,"max_horizontal_step":0.0599954538047314,"passed":true,"points":23,"points_completed":23,"position":"(7.390307, -0.000078, -8.695546)"}
+  OK   real Player: service.kitchen_to_utility.forward
+  OK   no Player warp: service.kitchen_to_utility.forward
+[FULL-BUDDY] service.kitchen_to_utility.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.973132908344269,"frames":144,"max_horizontal_step":0.0566751509904861,"motor_recoveries":0,"passed":true,"position":"(7.33502, 0.000825, -7.82904)","yield_side":-1.0}
+  OK   real Buddy motor: service.kitchen_to_utility.forward
+  OK   no Buddy warp: service.kitchen_to_utility.forward
+  OK   full route endpoint: service.kitchen_to_utility.reverse
+[FULL-PLAYER] service.kitchen_to_utility.reverse {"endpoint_gap":0.11090175807476,"frames":158,"max_horizontal_step":0.0599960573017597,"passed":true,"points":21,"points_completed":21,"position":"(1.57644, 0.000312, -4.51965)"}
+  OK   real Player: service.kitchen_to_utility.reverse
+  OK   no Player warp: service.kitchen_to_utility.reverse
+[FULL-BUDDY] service.kitchen_to_utility.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00466430187225,"frames":145,"max_horizontal_step":0.0566674470901489,"motor_recoveries":0,"passed":true,"position":"(2.315308, 0.000813, -4.012954)","yield_side":-1.0}
+  OK   real Buddy motor: service.kitchen_to_utility.reverse
+  OK   no Buddy warp: service.kitchen_to_utility.reverse
+  OK   full route endpoint: service.kitchen_to_garage_bench.forward
+[FULL-PLAYER] service.kitchen_to_garage_bench.forward {"endpoint_gap":0.10432081669569,"frames":135,"max_horizontal_step":0.0600002184510231,"passed":true,"points":7,"points_completed":7,"position":"(4.349418, 0.000312, -11.70876)"}
+  OK   real Player: service.kitchen_to_garage_bench.forward
+  OK   no Player warp: service.kitchen_to_garage_bench.forward
+[FULL-BUDDY] service.kitchen_to_garage_bench.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00581836700439,"frames":122,"max_horizontal_step":0.0566678456962109,"motor_recoveries":0,"passed":true,"position":"(3.913452, 0.000824, -10.91969)","yield_side":-1.0}
+  OK   real Buddy motor: service.kitchen_to_garage_bench.forward
+  OK   no Buddy warp: service.kitchen_to_garage_bench.forward
+  OK   full route endpoint: service.kitchen_to_garage_bench.reverse
+[FULL-PLAYER] service.kitchen_to_garage_bench.reverse {"endpoint_gap":0.125583440065384,"frames":135,"max_horizontal_step":0.0600001588463783,"passed":true,"points":7,"points_completed":7,"position":"(1.515051, 0.000867, -4.724675)"}
+  OK   real Player: service.kitchen_to_garage_bench.reverse
+  OK   no Player warp: service.kitchen_to_garage_bench.reverse
+[FULL-BUDDY] service.kitchen_to_garage_bench.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.969435214996338,"frames":124,"max_horizontal_step":0.05666733533144,"motor_recoveries":0,"passed":true,"position":"(1.609637, 0.00082, -5.563215)","yield_side":-1.0}
+  OK   real Buddy motor: service.kitchen_to_garage_bench.reverse
+  OK   no Buddy warp: service.kitchen_to_garage_bench.reverse
+  OK   full route endpoint: m1.route.living_hall.forward
+[FULL-PLAYER] m1.route.living_hall.forward {"endpoint_gap":0.12179146707058,"frames":108,"max_horizontal_step":0.0600000135600567,"passed":true,"points":13,"points_completed":13,"position":"(-1.102899, 0.000312, -6.378243)"}
+  OK   real Player: m1.route.living_hall.forward
+  OK   no Player warp: m1.route.living_hall.forward
+[FULL-BUDDY] m1.route.living_hall.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.974914073944092,"frames":96,"max_horizontal_step":0.0566669330000877,"motor_recoveries":0,"passed":true,"position":"(-1.123206, 0.000817, -5.525362)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.living_hall.forward
+  OK   no Buddy warp: m1.route.living_hall.forward
+  OK   full route endpoint: m1.route.living_hall.reverse
+[FULL-PLAYER] m1.route.living_hall.reverse {"endpoint_gap":0.121783249080181,"frames":108,"max_horizontal_step":0.060000017285347,"passed":true,"points":13,"points_completed":13,"position":"(-1.247101, 0.000312, -0.321748)"}
+  OK   real Player: m1.route.living_hall.reverse
+  OK   no Player warp: m1.route.living_hall.reverse
+[FULL-BUDDY] m1.route.living_hall.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.975125312805176,"frames":96,"max_horizontal_step":0.0566671751439571,"motor_recoveries":0,"passed":true,"position":"(-1.226789, 0.000829, -1.174849)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.living_hall.reverse
+  OK   no Buddy warp: m1.route.living_hall.reverse
+  OK   full route endpoint: m1.route.hall_study.forward
+[FULL-PLAYER] m1.route.hall_study.forward {"endpoint_gap":0.143683075904846,"frames":89,"max_horizontal_step":0.0599988549947739,"passed":true,"points":6,"points_completed":6,"position":"(-4.856344, 0.000312, -8.497216)"}
+  OK   real Player: m1.route.hall_study.forward
+  OK   no Player warp: m1.route.hall_study.forward
+[FULL-BUDDY] m1.route.hall_study.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01165795326233,"frames":73,"max_horizontal_step":0.0566720813512802,"motor_recoveries":0,"passed":true,"position":"(-3.993999, 0.000796, -8.393163)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.hall_study.forward
+  OK   no Buddy warp: m1.route.hall_study.forward
+  OK   full route endpoint: m1.route.hall_study.reverse
+[FULL-PLAYER] m1.route.hall_study.reverse {"endpoint_gap":0.145023718476295,"frames":89,"max_horizontal_step":0.060003150254488,"passed":true,"points":6,"points_completed":6,"position":"(-1.120323, 0.000312, -6.643592)"}
+  OK   real Player: m1.route.hall_study.reverse
+  OK   no Player warp: m1.route.hall_study.reverse
+[FULL-BUDDY] m1.route.hall_study.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.963943183422089,"frames":74,"max_horizontal_step":0.0566779524087906,"motor_recoveries":0,"passed":true,"position":"(-1.438885, 0.000801, -7.40241)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.hall_study.reverse
+  OK   no Buddy warp: m1.route.hall_study.reverse
+  OK   full route endpoint: m1.route.hall_courtyard.forward
+[FULL-PLAYER] m1.route.hall_courtyard.forward {"endpoint_gap":0.141867086291313,"frames":88,"max_horizontal_step":0.0599928349256516,"passed":true,"points":6,"points_completed":6,"position":"(-4.859125, 0.000312, -4.516747)"}
+  OK   real Player: m1.route.hall_courtyard.forward
+  OK   no Player warp: m1.route.hall_courtyard.forward
+[FULL-BUDDY] m1.route.hall_courtyard.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.984528720378876,"frames":71,"max_horizontal_step":0.0566670224070549,"motor_recoveries":0,"passed":true,"position":"(-4.019404, 0.000831, -4.587911)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.hall_courtyard.forward
+  OK   no Buddy warp: m1.route.hall_courtyard.forward
+  OK   full route endpoint: m1.route.hall_courtyard.reverse
+[FULL-PLAYER] m1.route.hall_courtyard.reverse {"endpoint_gap":0.143648907542229,"frames":88,"max_horizontal_step":0.0599887073040009,"passed":true,"points":6,"points_completed":6,"position":"(-1.118932, 0.000312, -6.357605)"}
+  OK   real Player: m1.route.hall_courtyard.reverse
+  OK   no Player warp: m1.route.hall_courtyard.reverse
+[FULL-BUDDY] m1.route.hall_courtyard.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.975816667079926,"frames":73,"max_horizontal_step":0.0566795989871025,"motor_recoveries":0,"passed":true,"position":"(-1.453367, 0.000842, -5.590413)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.hall_courtyard.reverse
+  OK   no Buddy warp: m1.route.hall_courtyard.reverse
+  OK   full route endpoint: m1.route.hall_storage.forward
+[FULL-PLAYER] m1.route.hall_storage.forward {"endpoint_gap":0.146616637706757,"frames":132,"max_horizontal_step":0.0600002519786358,"passed":true,"points":14,"points_completed":14,"position":"(-3.870235, 0.000312, -12.43175)"}
+  OK   real Player: m1.route.hall_storage.forward
+  OK   no Player warp: m1.route.hall_storage.forward
+[FULL-BUDDY] m1.route.hall_storage.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00316798686981,"frames":117,"max_horizontal_step":0.0566676333546638,"motor_recoveries":0,"passed":true,"position":"(-3.082319, 0.000832, -12.09477)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.hall_storage.forward
+  OK   no Buddy warp: m1.route.hall_storage.forward
+  OK   full route endpoint: m1.route.hall_storage.reverse
+[FULL-PLAYER] m1.route.hall_storage.reverse {"endpoint_gap":0.155364543199539,"frames":132,"max_horizontal_step":0.0600002072751522,"passed":true,"points":13,"points_completed":13,"position":"(-1.108795, 0.000312, -6.655115)"}
+  OK   real Player: m1.route.hall_storage.reverse
+  OK   no Player warp: m1.route.hall_storage.reverse
+[FULL-BUDDY] m1.route.hall_storage.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00666689872742,"frames":119,"max_horizontal_step":0.0566723458468914,"motor_recoveries":0,"passed":true,"position":"(-1.156686, 0.000831, -7.505069)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.hall_storage.reverse
+  OK   no Buddy warp: m1.route.hall_storage.reverse
+  OK   full route endpoint: m1.route.study_yard.forward
+[FULL-PLAYER] m1.route.study_yard.forward {"endpoint_gap":0.18999482691288,"frames":61,"max_horizontal_step":0.0599994659423828,"passed":true,"points":5,"points_completed":5,"position":"(-8.360005, -0.000078, -8.5)"}
+  OK   real Player: m1.route.study_yard.forward
+  OK   no Player warp: m1.route.study_yard.forward
+[FULL-BUDDY] m1.route.study_yard.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00389671325684,"frames":46,"max_horizontal_step":0.05666733533144,"motor_recoveries":0,"passed":true,"position":"(-7.546105, 0.000787, -8.498447)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.study_yard.forward
+  OK   no Buddy warp: m1.route.study_yard.forward
+  OK   full route endpoint: m1.route.study_yard.reverse
+[FULL-PLAYER] m1.route.study_yard.reverse {"endpoint_gap":0.129997119307518,"frames":62,"max_horizontal_step":0.0599994659423828,"passed":true,"points":5,"points_completed":5,"position":"(-5.129995, 0.000766, -8.5)"}
+  OK   real Player: m1.route.study_yard.reverse
+  OK   no Player warp: m1.route.study_yard.reverse
+[FULL-BUDDY] m1.route.study_yard.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.999999821186066,"frames":47,"max_horizontal_step":0.05666733533144,"motor_recoveries":0,"passed":true,"position":"(-6.0, 0.000822, -8.500005)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.study_yard.reverse
+  OK   no Buddy warp: m1.route.study_yard.reverse
+  OK   full route endpoint: m1.route.storage_yard.forward
+[FULL-PLAYER] m1.route.storage_yard.forward {"endpoint_gap":0.186750128865242,"frames":211,"max_horizontal_step":0.0600003488361835,"passed":true,"points":16,"points_completed":16,"position":"(-8.3633, 0.000312, -8.504321)"}
+  OK   real Player: m1.route.storage_yard.forward
+  OK   no Player warp: m1.route.storage_yard.forward
+[FULL-BUDDY] m1.route.storage_yard.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.989870011806488,"frames":197,"max_horizontal_step":0.0566787719726562,"motor_recoveries":0,"passed":true,"position":"(-7.560674, 0.000786, -8.532789)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.storage_yard.forward
+  OK   no Buddy warp: m1.route.storage_yard.forward
+  OK   full route endpoint: m1.route.storage_yard.reverse
+[FULL-PLAYER] m1.route.storage_yard.reverse {"endpoint_gap":0.147310063242912,"frames":211,"max_horizontal_step":0.0600000098347664,"passed":true,"points":18,"points_completed":18,"position":"(-3.86975, 0.000766, -12.43119)"}
+  OK   real Player: m1.route.storage_yard.reverse
+  OK   no Player warp: m1.route.storage_yard.reverse
+[FULL-BUDDY] m1.route.storage_yard.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.975157797336578,"frames":199,"max_horizontal_step":0.0566714927554131,"motor_recoveries":0,"passed":true,"position":"(-3.106663, 0.000835, -12.109)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.storage_yard.reverse
+  OK   no Buddy warp: m1.route.storage_yard.reverse
+  OK   full route endpoint: m1.route.courtyard_yard.forward
+[FULL-PLAYER] m1.route.courtyard_yard.forward {"endpoint_gap":0.214934378862381,"frames":231,"max_horizontal_step":0.0600002035498619,"passed":true,"points":13,"points_completed":13,"position":"(-8.3352, 0.000312, -8.492404)"}
+  OK   real Player: m1.route.courtyard_yard.forward
+  OK   no Player warp: m1.route.courtyard_yard.forward
+[FULL-BUDDY] m1.route.courtyard_yard.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00578582286835,"frames":220,"max_horizontal_step":0.0566936507821083,"motor_recoveries":0,"passed":true,"position":"(-7.544935, 0.000778, -8.461948)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.courtyard_yard.forward
+  OK   no Buddy warp: m1.route.courtyard_yard.forward
+  OK   full route endpoint: m1.route.courtyard_yard.reverse
+[FULL-PLAYER] m1.route.courtyard_yard.reverse {"endpoint_gap":0.111635737121105,"frames":233,"max_horizontal_step":0.0600000955164433,"passed":true,"points":13,"points_completed":13,"position":"(-4.889144, 0.000312, -4.513171)"}
+  OK   real Player: m1.route.courtyard_yard.reverse
+  OK   no Player warp: m1.route.courtyard_yard.reverse
+[FULL-BUDDY] m1.route.courtyard_yard.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.99220210313797,"frames":220,"max_horizontal_step":0.0566787458956242,"motor_recoveries":0,"passed":true,"position":"(-4.01175, 0.000809, -4.588469)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.courtyard_yard.reverse
+  OK   no Buddy warp: m1.route.courtyard_yard.reverse
+  OK   full route endpoint: m1.route.yard_rear.forward
+[FULL-PLAYER] m1.route.yard_rear.forward {"endpoint_gap":0.154418379068375,"frames":521,"max_horizontal_step":0.060000367462635,"passed":true,"points":41,"points_completed":41,"position":"(1.497431, 0.000766, -15.3456)"}
+  OK   real Player: m1.route.yard_rear.forward
+  OK   no Player warp: m1.route.yard_rear.forward
+[FULL-BUDDY] m1.route.yard_rear.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01292836666107,"frames":523,"max_horizontal_step":0.0566789470613003,"motor_recoveries":0,"passed":true,"position":"(1.48161, 0.000762, -14.48724)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.yard_rear.forward
+  OK   no Buddy warp: m1.route.yard_rear.forward
+  OK   full route endpoint: m1.route.yard_rear.reverse
+[FULL-PLAYER] m1.route.yard_rear.reverse {"endpoint_gap":0.180426195263863,"frames":522,"max_horizontal_step":0.0600001700222492,"passed":true,"points":38,"points_completed":38,"position":"(-8.369666, 0.000822, -8.494294)"}
+  OK   real Player: m1.route.yard_rear.reverse
+  OK   no Player warp: m1.route.yard_rear.reverse
+[FULL-BUDDY] m1.route.yard_rear.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.983946621417999,"frames":523,"max_horizontal_step":0.0566873773932457,"motor_recoveries":0,"passed":true,"position":"(-7.566751, 0.000816, -8.462955)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.yard_rear.reverse
+  OK   no Buddy warp: m1.route.yard_rear.reverse
+  OK   full route endpoint: m1.route.gallery_hall.forward
+[FULL-PLAYER] m1.route.gallery_hall.forward {"endpoint_gap":0.114724509418011,"frames":109,"max_horizontal_step":0.0599947087466717,"passed":true,"points":12,"points_completed":12,"position":"(-1.095788, 3.400907, -6.385356)"}
+  OK   real Player: m1.route.gallery_hall.forward
+  OK   no Player warp: m1.route.gallery_hall.forward
+[FULL-BUDDY] m1.route.gallery_hall.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.965168178081512,"frames":93,"max_horizontal_step":0.0566671639680862,"motor_recoveries":0,"passed":true,"position":"(-0.942178, 3.400826, -5.547823)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.gallery_hall.forward
+  OK   no Buddy warp: m1.route.gallery_hall.forward
+  OK   full route endpoint: m1.route.gallery_hall.reverse
+[FULL-PLAYER] m1.route.gallery_hall.reverse {"endpoint_gap":0.106903865933418,"frames":109,"max_horizontal_step":0.0599976368248463,"passed":true,"points":12,"points_completed":12,"position":"(3.393444, 3.400313, -3.708609)"}
+  OK   real Player: m1.route.gallery_hall.reverse
+  OK   no Player warp: m1.route.gallery_hall.reverse
+[FULL-BUDDY] m1.route.gallery_hall.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.967348694801331,"frames":95,"max_horizontal_step":0.0566670931875706,"motor_recoveries":0,"passed":true,"position":"(2.536238, 3.400834, -3.783222)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.gallery_hall.reverse
+  OK   no Buddy warp: m1.route.gallery_hall.reverse
+  OK   full route endpoint: m1.route.hall_bedroom_b.forward
+[FULL-PLAYER] m1.route.hall_bedroom_b.forward {"endpoint_gap":0.156075865030289,"frames":84,"max_horizontal_step":0.0599784776568413,"passed":true,"points":8,"points_completed":8,"position":"(-4.844708, 3.400313, -4.815619)"}
+  OK   real Player: m1.route.hall_bedroom_b.forward
+  OK   no Player warp: m1.route.hall_bedroom_b.forward
+[FULL-BUDDY] m1.route.hall_bedroom_b.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.990770161151886,"frames":68,"max_horizontal_step":0.0566670969128609,"motor_recoveries":0,"passed":true,"position":"(-4.011146, 3.400828, -4.861578)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.hall_bedroom_b.forward
+  OK   no Buddy warp: m1.route.hall_bedroom_b.forward
+  OK   full route endpoint: m1.route.hall_bedroom_b.reverse
+[FULL-PLAYER] m1.route.hall_bedroom_b.reverse {"endpoint_gap":0.150053024291992,"frames":84,"max_horizontal_step":0.0599971748888493,"passed":true,"points":10,"points_completed":10,"position":"(-1.164644, 3.400313, -6.364586)"}
+  OK   real Player: m1.route.hall_bedroom_b.reverse
+  OK   no Player warp: m1.route.hall_bedroom_b.reverse
+[FULL-BUDDY] m1.route.hall_bedroom_b.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01964151859283,"frames":68,"max_horizontal_step":0.0566671788692474,"motor_recoveries":0,"passed":true,"position":"(-1.54696, 3.400797, -5.583542)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.hall_bedroom_b.reverse
+  OK   no Buddy warp: m1.route.hall_bedroom_b.reverse
+  OK   full route endpoint: m1.route.hall_bath.forward
+[FULL-PLAYER] m1.route.hall_bath.forward {"endpoint_gap":0.157739654183388,"frames":93,"max_horizontal_step":0.0599754005670547,"passed":true,"points":9,"points_completed":9,"position":"(-4.842694, 3.400313, -8.688312)"}
+  OK   real Player: m1.route.hall_bath.forward
+  OK   no Player warp: m1.route.hall_bath.forward
+[FULL-BUDDY] m1.route.hall_bath.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.969666957855225,"frames":76,"max_horizontal_step":0.0566671453416348,"motor_recoveries":0,"passed":true,"position":"(-4.032687, 3.400819, -8.632484)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.hall_bath.forward
+  OK   no Buddy warp: m1.route.hall_bath.forward
+  OK   full route endpoint: m1.route.hall_bath.reverse
+[FULL-PLAYER] m1.route.hall_bath.reverse {"endpoint_gap":0.151497915387154,"frames":93,"max_horizontal_step":0.0600013509392738,"passed":true,"points":9,"points_completed":9,"position":"(-1.145319, 3.400313, -6.64456)"}
+  OK   real Player: m1.route.hall_bath.reverse
+  OK   no Player warp: m1.route.hall_bath.reverse
+[FULL-BUDDY] m1.route.hall_bath.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01735699176788,"frames":77,"max_horizontal_step":0.0566671453416348,"motor_recoveries":0,"passed":true,"position":"(-1.420965, 3.400799, -7.465399)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.hall_bath.reverse
+  OK   no Buddy warp: m1.route.hall_bath.reverse
+  OK   full route endpoint: m1.route.hall_master.forward
+[FULL-PLAYER] m1.route.hall_master.forward {"endpoint_gap":0.144930839538574,"frames":127,"max_horizontal_step":0.0599996857345104,"passed":true,"points":20,"points_completed":20,"position":"(-3.890089, 3.400313, -0.394469)"}
+  OK   real Player: m1.route.hall_master.forward
+  OK   no Player warp: m1.route.hall_master.forward
+[FULL-BUDDY] m1.route.hall_master.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.989447057247162,"frames":113,"max_horizontal_step":0.0566670969128609,"motor_recoveries":0,"passed":true,"position":"(-3.231241, 3.400812, -0.922908)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.hall_master.forward
+  OK   no Buddy warp: m1.route.hall_master.forward
+  OK   full route endpoint: m1.route.hall_master.reverse
+[FULL-PLAYER] m1.route.hall_master.reverse {"endpoint_gap":0.14459028840065,"frames":127,"max_horizontal_step":0.0600000098347664,"passed":true,"points":20,"points_completed":20,"position":"(-1.110021, 3.400313, -6.355758)"}
+  OK   real Player: m1.route.hall_master.reverse
+  OK   no Player warp: m1.route.hall_master.reverse
+[FULL-BUDDY] m1.route.hall_master.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.98561418056488,"frames":115,"max_horizontal_step":0.0566800870001316,"motor_recoveries":0,"passed":true,"position":"(-1.167902, 3.400819, -5.516728)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.hall_master.reverse
+  OK   no Buddy warp: m1.route.hall_master.reverse
+  OK   full route endpoint: m1.route.master_closet.forward
+[FULL-PLAYER] m1.route.master_closet.forward {"endpoint_gap":0.14377823472023,"frames":78,"max_horizontal_step":0.0599945113062859,"passed":true,"points":9,"points_completed":9,"position":"(-5.973783, 3.400313, 3.458632)"}
+  OK   real Player: m1.route.master_closet.forward
+  OK   no Player warp: m1.route.master_closet.forward
+[FULL-BUDDY] m1.route.master_closet.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.967003345489502,"frames":64,"max_horizontal_step":0.0566717423498631,"motor_recoveries":0,"passed":true,"position":"(-5.825067, 3.400821, 2.648952)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.master_closet.forward
+  OK   no Buddy warp: m1.route.master_closet.forward
+  OK   full route endpoint: m1.route.master_closet.reverse
+[FULL-PLAYER] m1.route.master_closet.reverse {"endpoint_gap":0.150137469172478,"frames":78,"max_horizontal_step":0.0599965676665306,"passed":true,"points":9,"points_completed":9,"position":"(-4.090077, 3.400313, -0.179886)"}
+  OK   real Player: m1.route.master_closet.reverse
+  OK   no Player warp: m1.route.master_closet.reverse
+[FULL-BUDDY] m1.route.master_closet.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.97441440820694,"frames":64,"max_horizontal_step":0.0566906705498695,"motor_recoveries":0,"passed":true,"position":"(-4.584346, 3.400816, 0.479758)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.master_closet.reverse
+  OK   no Buddy warp: m1.route.master_closet.reverse
+  OK   full route endpoint: m1.route.master_bath.forward
+[FULL-PLAYER] m1.route.master_bath.forward {"endpoint_gap":0.210806459188461,"frames":79,"max_horizontal_step":0.0599945411086082,"passed":true,"points":8,"points_completed":8,"position":"(-2.007383, 3.400313, 3.389323)"}
+  OK   real Player: m1.route.master_bath.forward
+  OK   no Player warp: m1.route.master_bath.forward
+[FULL-BUDDY] m1.route.master_bath.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.970717668533325,"frames":65,"max_horizontal_step":0.0566668473184109,"motor_recoveries":0,"passed":true,"position":"(-2.064828, 3.400811, 2.63145)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.master_bath.forward
+  OK   no Buddy warp: m1.route.master_bath.forward
+  OK   full route endpoint: m1.route.master_bath.reverse
+[FULL-PLAYER] m1.route.master_bath.reverse {"endpoint_gap":0.143004074692726,"frames":80,"max_horizontal_step":0.0599978789687157,"passed":true,"points":8,"points_completed":8,"position":"(-3.901769, 3.400313, -0.196073)"}
+  OK   real Player: m1.route.master_bath.reverse
+  OK   no Player warp: m1.route.master_bath.reverse
+[FULL-BUDDY] m1.route.master_bath.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01613438129425,"frames":65,"max_horizontal_step":0.0566668808460236,"motor_recoveries":0,"passed":true,"position":"(-3.337724, 3.40082, 0.470661)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.master_bath.reverse
+  OK   no Buddy warp: m1.route.master_bath.reverse
+  OK   full route endpoint: m1.route.gallery_lounge.forward
+[FULL-PLAYER] m1.route.gallery_lounge.forward {"endpoint_gap":0.136059746146202,"frames":120,"max_horizontal_step":0.05999955534935,"passed":true,"points":12,"points_completed":12,"position":"(2.923387, 3.400313, 1.487561)"}
+  OK   real Player: m1.route.gallery_lounge.forward
+  OK   no Player warp: m1.route.gallery_lounge.forward
+[FULL-BUDDY] m1.route.gallery_lounge.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00136268138885,"frames":103,"max_horizontal_step":0.0566669069230556,"motor_recoveries":0,"passed":true,"position":"(2.628573, 3.400825, 0.670071)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.gallery_lounge.forward
+  OK   no Buddy warp: m1.route.gallery_lounge.forward
+  OK   full route endpoint: m1.route.gallery_lounge.reverse
+[FULL-PLAYER] m1.route.gallery_lounge.reverse {"endpoint_gap":0.13923941552639,"frames":120,"max_horizontal_step":0.0599998943507671,"passed":true,"points":11,"points_completed":11,"position":"(3.360765, 3.400313, -3.69897)"}
+  OK   real Player: m1.route.gallery_lounge.reverse
+  OK   no Player warp: m1.route.gallery_lounge.reverse
+[FULL-BUDDY] m1.route.gallery_lounge.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01434659957886,"frames":104,"max_horizontal_step":0.0566668324172497,"motor_recoveries":0,"passed":true,"position":"(2.51941, 3.400823, -3.440496)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.gallery_lounge.reverse
+  OK   no Buddy warp: m1.route.gallery_lounge.reverse
+  OK   full route endpoint: m1.route.lounge_terrace.forward
+[FULL-PLAYER] m1.route.lounge_terrace.forward {"endpoint_gap":0.159999668598175,"frames":79,"max_horizontal_step":0.059999942779541,"passed":true,"points":8,"points_completed":8,"position":"(3.0, 3.400313, 6.04)"}
+  OK   real Player: m1.route.lounge_terrace.forward
+  OK   no Player warp: m1.route.lounge_terrace.forward
+[FULL-BUDDY] m1.route.lounge_terrace.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.990446448326111,"frames":65,"max_horizontal_step":0.056666936725378,"motor_recoveries":0,"passed":true,"position":"(3.000009, 3.400828, 5.209554)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.lounge_terrace.forward
+  OK   no Buddy warp: m1.route.lounge_terrace.forward
+  OK   full route endpoint: m1.route.lounge_terrace.reverse
+[FULL-PLAYER] m1.route.lounge_terrace.reverse {"endpoint_gap":0.15999835729599,"frames":79,"max_horizontal_step":0.059999942779541,"passed":true,"points":8,"points_completed":8,"position":"(3.0, 3.400313, 1.759998)"}
+  OK   real Player: m1.route.lounge_terrace.reverse
+  OK   no Player warp: m1.route.lounge_terrace.reverse
+[FULL-BUDDY] m1.route.lounge_terrace.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.973326683044434,"frames":66,"max_horizontal_step":0.0566742420196533,"motor_recoveries":0,"passed":true,"position":"(3.0, 3.400827, 2.573326)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.lounge_terrace.reverse
+  OK   no Buddy warp: m1.route.lounge_terrace.reverse
+  OK   full route endpoint: m1.route.gallery_north_bedroom.forward
+[FULL-PLAYER] m1.route.gallery_north_bedroom.forward {"endpoint_gap":0.105988048017025,"frames":72,"max_horizontal_step":0.0599916726350784,"passed":true,"points":10,"points_completed":10,"position":"(5.186886, 3.399922, -6.644826)"}
+  OK   real Player: m1.route.gallery_north_bedroom.forward
+  OK   no Player warp: m1.route.gallery_north_bedroom.forward
+[FULL-BUDDY] m1.route.gallery_north_bedroom.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.986943066120148,"frames":54,"max_horizontal_step":0.0566672831773758,"motor_recoveries":0,"passed":true,"position":"(5.088765, 3.400792, -5.769346)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.gallery_north_bedroom.forward
+  OK   no Buddy warp: m1.route.gallery_north_bedroom.forward
+  OK   full route endpoint: m1.route.gallery_north_bedroom.reverse
+[FULL-PLAYER] m1.route.gallery_north_bedroom.reverse {"endpoint_gap":0.116295620799065,"frames":72,"max_horizontal_step":0.0597470551729202,"passed":true,"points":9,"points_completed":9,"position":"(3.616293, 3.400817, -3.70009)"}
+  OK   real Player: m1.route.gallery_north_bedroom.reverse
+  OK   no Player warp: m1.route.gallery_north_bedroom.reverse
+[FULL-BUDDY] m1.route.gallery_north_bedroom.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.980983853340149,"frames":55,"max_horizontal_step":0.0566670969128609,"motor_recoveries":0,"passed":true,"position":"(4.452741, 3.400833, -3.933694)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.gallery_north_bedroom.reverse
+  OK   no Buddy warp: m1.route.gallery_north_bedroom.reverse
+  OK   full route endpoint: m1.route.north_bedroom_window.forward
+[FULL-PLAYER] m1.route.north_bedroom_window.forward {"endpoint_gap":0.154511839151382,"frames":57,"max_horizontal_step":0.0599976927042007,"passed":true,"points":3,"points_completed":3,"position":"(4.818875, 3.399922, -9.846645)"}
+  OK   real Player: m1.route.north_bedroom_window.forward
+  OK   no Player warp: m1.route.north_bedroom_window.forward
+[FULL-BUDDY] m1.route.north_bedroom_window.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01712393760681,"frames":41,"max_horizontal_step":0.0566677078604698,"motor_recoveries":0,"passed":true,"position":"(4.914416, 3.400813, -8.989332)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.north_bedroom_window.forward
+  OK   no Buddy warp: m1.route.north_bedroom_window.forward
+  OK   full route endpoint: m1.route.north_bedroom_window.reverse
+[FULL-PLAYER] m1.route.north_bedroom_window.reverse {"endpoint_gap":0.154513731598854,"frames":57,"max_horizontal_step":0.0599981695413589,"passed":true,"points":3,"points_completed":3,"position":"(5.181125, 3.399922, -6.903357)"}
+  OK   real Player: m1.route.north_bedroom_window.reverse
+  OK   no Player warp: m1.route.north_bedroom_window.reverse
+[FULL-BUDDY] m1.route.north_bedroom_window.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.0078432559967,"frames":42,"max_horizontal_step":0.0566678084433079,"motor_recoveries":0,"passed":true,"position":"(5.076956, 3.400831, -7.750304)","yield_side":-1.0}
+  OK   real Buddy motor: m1.route.north_bedroom_window.reverse
+  OK   no Buddy warp: m1.route.north_bedroom_window.reverse
+  OK   full route endpoint: m1.mission.front_to_master.forward
+[FULL-PLAYER] m1.mission.front_to_master.forward {"endpoint_gap":0.152774482965469,"frames":552,"max_horizontal_step":0.0600002482533455,"passed":true,"points":43,"points_completed":43,"position":"(-3.882634, 3.400164, -0.397802)"}
+  OK   real Player: m1.mission.front_to_master.forward
+  OK   no Player warp: m1.mission.front_to_master.forward
+[FULL-BUDDY] m1.mission.front_to_master.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.963889181613922,"frames":563,"max_horizontal_step":0.0566864646971226,"motor_recoveries":0,"passed":true,"position":"(-3.25099, 3.400813, -0.906685)","yield_side":-1.0}
+  OK   real Buddy motor: m1.mission.front_to_master.forward
+  OK   no Buddy warp: m1.mission.front_to_master.forward
+  OK   full route endpoint: m1.mission.front_to_master.reverse
+[FULL-PLAYER] m1.mission.front_to_master.reverse {"endpoint_gap":0.138315200805664,"frames":523,"max_horizontal_step":0.0607470087707043,"passed":true,"points":40,"points_completed":40,"position":"(-1.964095, 0.00088, 9.266429)"}
+  OK   real Player: m1.mission.front_to_master.reverse
+  OK   no Player warp: m1.mission.front_to_master.reverse
+[FULL-BUDDY] m1.mission.front_to_master.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00369608402252,"frames":525,"max_horizontal_step":0.0572942830622196,"motor_recoveries":0,"passed":true,"position":"(-1.832087, 0.000817, 8.410449)","yield_side":-1.0}
+  OK   real Buddy motor: m1.mission.front_to_master.reverse
+  OK   no Buddy warp: m1.mission.front_to_master.reverse
+  OK   full route endpoint: m1.mission.rear_to_north_bedroom.forward
+[FULL-PLAYER] m1.mission.rear_to_north_bedroom.forward {"endpoint_gap":0.145355209708214,"frames":690,"max_horizontal_step":0.0600056871771812,"passed":true,"points":47,"points_completed":47,"position":"(4.819569, 3.400827, -9.85597)"}
+  OK   real Player: m1.mission.rear_to_north_bedroom.forward
+  OK   no Player warp: m1.mission.rear_to_north_bedroom.forward
+[FULL-BUDDY] m1.mission.rear_to_north_bedroom.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00426745414734,"frames":709,"max_horizontal_step":0.0566764138638973,"motor_recoveries":0,"passed":true,"position":"(4.922359, 3.400813, -9.003215)","yield_side":-1.0}
+  OK   real Buddy motor: m1.mission.rear_to_north_bedroom.forward
+  OK   no Buddy warp: m1.mission.rear_to_north_bedroom.forward
+  OK   full route endpoint: m1.mission.rear_to_north_bedroom.reverse
+[FULL-PLAYER] m1.mission.rear_to_north_bedroom.reverse {"endpoint_gap":0.143295705318451,"frames":662,"max_horizontal_step":0.0606964789330959,"passed":true,"points":44,"points_completed":44,"position":"(1.500112, 0.000328, -15.3567)"}
+  OK   real Player: m1.mission.rear_to_north_bedroom.reverse
+  OK   no Player warp: m1.mission.rear_to_north_bedroom.reverse
+[FULL-BUDDY] m1.mission.rear_to_north_bedroom.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.976494550704956,"frames":674,"max_horizontal_step":0.057258352637291,"motor_recoveries":0,"passed":true,"position":"(1.500842, 0.00084, -14.52351)","yield_side":-1.0}
+  OK   real Buddy motor: m1.mission.rear_to_north_bedroom.reverse
+  OK   no Buddy warp: m1.mission.rear_to_north_bedroom.reverse
+  OK   full route endpoint: m1.mission.west_to_terrace.forward
+[FULL-PLAYER] m1.mission.west_to_terrace.forward {"endpoint_gap":0.129166260361671,"frames":825,"max_horizontal_step":0.0600048042833805,"passed":true,"points":54,"points_completed":54,"position":"(2.984715, 3.40092, 6.071744)"}
+  OK   real Player: m1.mission.west_to_terrace.forward
+  OK   no Player warp: m1.mission.west_to_terrace.forward
+[FULL-BUDDY] m1.mission.west_to_terrace.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.0092271566391,"frames":843,"max_horizontal_step":0.0566801205277443,"motor_recoveries":0,"passed":true,"position":"(2.884442, 3.400823, 5.197411)","yield_side":-1.0}
+  OK   real Buddy motor: m1.mission.west_to_terrace.forward
+  OK   no Buddy warp: m1.mission.west_to_terrace.forward
+  OK   full route endpoint: m1.mission.west_to_terrace.reverse
+[FULL-PLAYER] m1.mission.west_to_terrace.reverse {"endpoint_gap":0.172049954533577,"frames":795,"max_horizontal_step":0.0607219450175762,"passed":true,"points":50,"points_completed":50,"position":"(-8.378033, 0.000829, -8.49474)"}
+  OK   real Player: m1.mission.west_to_terrace.reverse
+  OK   no Player warp: m1.mission.west_to_terrace.reverse
+[FULL-BUDDY] m1.mission.west_to_terrace.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01506114006042,"frames":806,"max_horizontal_step":0.0571802295744419,"motor_recoveries":0,"passed":true,"position":"(-7.535668, 0.0008, -8.461537)","yield_side":-1.0}
+  OK   real Buddy motor: m1.mission.west_to_terrace.reverse
+  OK   no Buddy warp: m1.mission.west_to_terrace.reverse
+  OK   full route endpoint: m1.mission.side_to_bath.forward
+[FULL-PLAYER] m1.mission.side_to_bath.forward {"endpoint_gap":0.158114850521088,"frames":777,"max_horizontal_step":0.0600000731647015,"passed":true,"points":61,"points_completed":61,"position":"(-4.842321, 3.400238, -8.688265)"}
+  OK   real Player: m1.mission.side_to_bath.forward
+  OK   no Player warp: m1.mission.side_to_bath.forward
+[FULL-BUDDY] m1.mission.side_to_bath.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01240205764771,"frames":788,"max_horizontal_step":0.0566801615059376,"motor_recoveries":0,"passed":true,"position":"(-3.990036, 3.400832, -8.629779)","yield_side":-1.0}
+  OK   real Buddy motor: m1.mission.side_to_bath.forward
+  OK   no Buddy warp: m1.mission.side_to_bath.forward
+  OK   full route endpoint: m1.mission.side_to_bath.reverse
+[FULL-PLAYER] m1.mission.side_to_bath.reverse {"endpoint_gap":0.146078258752823,"frames":755,"max_horizontal_step":0.0607702620327473,"passed":true,"points":56,"points_completed":56,"position":"(10.35755, 0.000943, -5.967643)"}
+  OK   real Player: m1.mission.side_to_bath.reverse
+  OK   no Player warp: m1.mission.side_to_bath.reverse
+[FULL-BUDDY] m1.mission.side_to_bath.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.990665674209595,"frames":757,"max_horizontal_step":0.0572414956986904,"motor_recoveries":0,"passed":true,"position":"(9.531098, 0.000828, -5.793488)","yield_side":-1.0}
+  OK   real Buddy motor: m1.mission.side_to_bath.reverse
+  OK   no Buddy warp: m1.mission.side_to_bath.reverse
+  OK   full route endpoint: b1.route.internal_descent.forward
+[FULL-PLAYER] b1.route.internal_descent.forward {"endpoint_gap":0.107425905764103,"frames":96,"max_horizontal_step":0.0607147216796875,"passed":true,"points":9,"points_completed":9,"position":"(-8.292574, -3.199785, -7.0)"}
+  OK   real Player: b1.route.internal_descent.forward
+  OK   no Player warp: b1.route.internal_descent.forward
+[FULL-BUDDY] b1.route.internal_descent.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.757461130619049,"frames":88,"max_horizontal_step":0.0573018305003643,"motor_recoveries":0,"passed":true,"position":"(-7.662095, -3.028991, -7.000001)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.internal_descent.forward
+  OK   no Buddy warp: b1.route.internal_descent.forward
+  OK   full route endpoint: b1.route.internal_descent.reverse
+[FULL-PLAYER] b1.route.internal_descent.reverse {"endpoint_gap":0.123841650784016,"frames":134,"max_horizontal_step":0.059999942779541,"passed":true,"points":9,"points_completed":9,"position":"(-2.92384, 0.000667, -7.0)"}
+  OK   real Player: b1.route.internal_descent.reverse
+  OK   no Player warp: b1.route.internal_descent.reverse
+[FULL-BUDDY] b1.route.internal_descent.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.858383357524872,"frames":130,"max_horizontal_step":0.056666374206543,"motor_recoveries":0,"passed":true,"position":"(-3.641542, -0.169199, -7.0)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.internal_descent.reverse
+  OK   no Buddy warp: b1.route.internal_descent.reverse
+  OK   full route endpoint: b1.route.external_descent.forward
+[FULL-PLAYER] b1.route.external_descent.forward {"endpoint_gap":0.126121580600739,"frames":129,"max_horizontal_step":0.0609226785600185,"passed":true,"points":8,"points_completed":8,"position":"(-9.939686, -3.199833, -13.1743)"}
+  OK   real Player: b1.route.external_descent.forward
+  OK   no Player warp: b1.route.external_descent.forward
+[FULL-BUDDY] b1.route.external_descent.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.996581971645355,"frames":116,"max_horizontal_step":0.0613108165562153,"motor_recoveries":0,"passed":true,"position":"(-9.940886, -3.153991, -12.30452)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.external_descent.forward
+  OK   no Buddy warp: b1.route.external_descent.forward
+  OK   full route endpoint: b1.route.external_descent.reverse
+[FULL-PLAYER] b1.route.external_descent.reverse {"endpoint_gap":0.123112395405769,"frames":160,"max_horizontal_step":0.0600000023841858,"passed":true,"points":8,"points_completed":8,"position":"(-9.949819, 0.000123, -5.823112)"}
+  OK   real Player: b1.route.external_descent.reverse
+  OK   no Player warp: b1.route.external_descent.reverse
+[FULL-BUDDY] b1.route.external_descent.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.977732837200165,"frames":158,"max_horizontal_step":0.0566674284636974,"motor_recoveries":0,"passed":true,"position":"(-9.948946, 0.001426, -6.677731)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.external_descent.reverse
+  OK   no Buddy warp: b1.route.external_descent.reverse
+  OK   full route endpoint: b1.route.arrival_wine.forward
+[FULL-PLAYER] b1.route.arrival_wine.forward {"endpoint_gap":0.109539650380611,"frames":132,"max_horizontal_step":0.0599998496472836,"passed":true,"points":8,"points_completed":8,"position":"(-1.609393, -3.199687, -5.505655)"}
+  OK   real Player: b1.route.arrival_wine.forward
+  OK   no Player warp: b1.route.arrival_wine.forward
+[FULL-BUDDY] b1.route.arrival_wine.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.997128844261169,"frames":116,"max_horizontal_step":0.0566672272980213,"motor_recoveries":0,"passed":true,"position":"(-2.495534, -3.199186, -5.556364)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.arrival_wine.forward
+  OK   no Buddy warp: b1.route.arrival_wine.forward
+  OK   full route endpoint: b1.route.arrival_wine.reverse
+[FULL-PLAYER] b1.route.arrival_wine.reverse {"endpoint_gap":0.11988303810358,"frames":132,"max_horizontal_step":0.0599999874830246,"passed":true,"points":8,"points_completed":8,"position":"(-8.358281, -3.199687, -6.88761)"}
+  OK   real Player: b1.route.arrival_wine.reverse
+  OK   no Player warp: b1.route.arrival_wine.reverse
+[FULL-BUDDY] b1.route.arrival_wine.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01912808418274,"frames":118,"max_horizontal_step":0.0566672943532467,"motor_recoveries":0,"passed":true,"position":"(-7.929522, -3.199172, -6.095969)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.arrival_wine.reverse
+  OK   no Buddy warp: b1.route.arrival_wine.reverse
+  OK   full route endpoint: b1.route.arrival_store.forward
+[FULL-PLAYER] b1.route.arrival_store.forward {"endpoint_gap":0.114847399294376,"frames":75,"max_horizontal_step":0.059971634298563,"passed":true,"points":10,"points_completed":10,"position":"(-6.208802, -3.199687, -10.13677)"}
+  OK   real Player: b1.route.arrival_store.forward
+  OK   no Player warp: b1.route.arrival_store.forward
+[FULL-BUDDY] b1.route.arrival_store.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.993761718273163,"frames":57,"max_horizontal_step":0.0566676445305347,"motor_recoveries":0,"passed":true,"position":"(-7.069529, -3.199169, -9.881882)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.arrival_store.forward
+  OK   no Buddy warp: b1.route.arrival_store.forward
+  OK   full route endpoint: b1.route.arrival_store.reverse
+[FULL-PLAYER] b1.route.arrival_store.reverse {"endpoint_gap":0.155689164996147,"frames":74,"max_horizontal_step":0.0599921531975269,"passed":true,"points":11,"points_completed":11,"position":"(-8.347395, -3.200469, -7.146532)"}
+  OK   real Player: b1.route.arrival_store.reverse
+  OK   no Player warp: b1.route.arrival_store.reverse
+[FULL-BUDDY] b1.route.arrival_store.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.980903148651123,"frames":59,"max_horizontal_step":0.0566673204302788,"motor_recoveries":0,"passed":true,"position":"(-8.072895, -3.199175, -7.924756)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.arrival_store.reverse
+  OK   no Buddy warp: b1.route.arrival_store.reverse
+  OK   full route endpoint: b1.route.store_hall.forward
+[FULL-PLAYER] b1.route.store_hall.forward {"endpoint_gap":0.141218528151512,"frames":71,"max_horizontal_step":0.0599998980760574,"passed":true,"points":9,"points_completed":9,"position":"(-2.141176, -3.199687, -10.00344)"}
+  OK   real Player: b1.route.store_hall.forward
+  OK   no Player warp: b1.route.store_hall.forward
+[FULL-BUDDY] b1.route.store_hall.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00581848621368,"frames":56,"max_horizontal_step":0.0566672086715698,"motor_recoveries":0,"passed":true,"position":"(-3.005519, -3.199197, -10.02453)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.store_hall.forward
+  OK   no Buddy warp: b1.route.store_hall.forward
+  OK   full route endpoint: b1.route.store_hall.reverse
+[FULL-PLAYER] b1.route.store_hall.reverse {"endpoint_gap":0.14121900498867,"frames":71,"max_horizontal_step":0.0599996596574783,"passed":true,"points":9,"points_completed":9,"position":"(-5.958823, -3.199687, -10.09656)"}
+  OK   real Player: b1.route.store_hall.reverse
+  OK   no Player warp: b1.route.store_hall.reverse
+[FULL-BUDDY] b1.route.store_hall.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.984555006027222,"frames":57,"max_horizontal_step":0.056666798889637,"motor_recoveries":0,"passed":true,"position":"(-5.115738, -3.199169, -10.07599)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.store_hall.reverse
+  OK   no Buddy warp: b1.route.store_hall.reverse
+  OK   full route endpoint: b1.route.hall_wine.forward
+[FULL-PLAYER] b1.route.hall_wine.forward {"endpoint_gap":0.105136327445507,"frames":84,"max_horizontal_step":0.0599869787693024,"passed":true,"points":7,"points_completed":7,"position":"(-1.457265, -3.199687, -5.596059)"}
+  OK   real Player: b1.route.hall_wine.forward
+  OK   no Player warp: b1.route.hall_wine.forward
+[FULL-BUDDY] b1.route.hall_wine.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.966169238090515,"frames":69,"max_horizontal_step":0.0566672869026661,"motor_recoveries":0,"passed":true,"position":"(-1.274187, -3.199175, -6.43941)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.hall_wine.forward
+  OK   no Buddy warp: b1.route.hall_wine.forward
+  OK   full route endpoint: b1.route.hall_wine.reverse
+[FULL-PLAYER] b1.route.hall_wine.reverse {"endpoint_gap":0.113652378320694,"frames":84,"max_horizontal_step":0.0599910952150822,"passed":true,"points":8,"points_completed":8,"position":"(-1.896823, -3.199687, -9.952342)"}
+  OK   real Player: b1.route.hall_wine.reverse
+  OK   no Player warp: b1.route.hall_wine.reverse
+[FULL-BUDDY] b1.route.hall_wine.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.970095932483673,"frames":69,"max_horizontal_step":0.0566671714186668,"motor_recoveries":0,"passed":true,"position":"(-1.399816, -3.199172, -9.237855)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.hall_wine.reverse
+  OK   no Buddy warp: b1.route.hall_wine.reverse
+  OK   full route endpoint: b1.route.wine_lounge.forward
+[FULL-PLAYER] b1.route.wine_lounge.forward {"endpoint_gap":0.142757028341293,"frames":121,"max_horizontal_step":0.0599964074790478,"passed":true,"points":12,"points_completed":12,"position":"(-7.701271, -3.199687, -3.503112)"}
+  OK   real Player: b1.route.wine_lounge.forward
+  OK   no Player warp: b1.route.wine_lounge.forward
+[FULL-BUDDY] b1.route.wine_lounge.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.973237931728363,"frames":106,"max_horizontal_step":0.0566671639680862,"motor_recoveries":0,"passed":true,"position":"(-7.000029, -3.199175, -3.95429)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.wine_lounge.forward
+  OK   no Buddy warp: b1.route.wine_lounge.forward
+  OK   full route endpoint: b1.route.wine_lounge.reverse
+[FULL-PLAYER] b1.route.wine_lounge.reverse {"endpoint_gap":0.128559470176697,"frames":121,"max_horizontal_step":0.0599635876715183,"passed":true,"points":11,"points_completed":11,"position":"(-1.628193, -3.199687, -5.490304)"}
+  OK   real Player: b1.route.wine_lounge.reverse
+  OK   no Player warp: b1.route.wine_lounge.reverse
+[FULL-BUDDY] b1.route.wine_lounge.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.994766116142273,"frames":107,"max_horizontal_step":0.0566726103425026,"motor_recoveries":0,"passed":true,"position":"(-2.494747, -3.199175, -5.49384)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.wine_lounge.reverse
+  OK   no Buddy warp: b1.route.wine_lounge.reverse
+  OK   full route endpoint: b1.route.outside_utility.forward
+[FULL-PLAYER] b1.route.outside_utility.forward {"endpoint_gap":0.130479156970978,"frames":70,"max_horizontal_step":0.059999905526638,"passed":true,"points":12,"points_completed":12,"position":"(-6.127773, -3.199687, -12.52643)"}
+  OK   real Player: b1.route.outside_utility.forward
+  OK   no Player warp: b1.route.outside_utility.forward
+[FULL-BUDDY] b1.route.outside_utility.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.971421241760254,"frames":54,"max_horizontal_step":0.0566772744059563,"motor_recoveries":0,"passed":true,"position":"(-6.951425, -3.199172, -12.69609)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.outside_utility.forward
+  OK   no Buddy warp: b1.route.outside_utility.forward
+  OK   full route endpoint: b1.route.outside_utility.reverse
+[FULL-PLAYER] b1.route.outside_utility.reverse {"endpoint_gap":0.131340131163597,"frames":70,"max_horizontal_step":0.059999406337738,"passed":true,"points":12,"points_completed":12,"position":"(-9.818982, -3.199687, -13.29081)"}
+  OK   real Player: b1.route.outside_utility.reverse
+  OK   no Player warp: b1.route.outside_utility.reverse
+[FULL-BUDDY] b1.route.outside_utility.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.970315039157867,"frames":56,"max_horizontal_step":0.0566675551235676,"motor_recoveries":0,"passed":true,"position":"(-8.996436, -3.199181, -13.12048)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.outside_utility.reverse
+  OK   no Buddy warp: b1.route.outside_utility.reverse
+  OK   full route endpoint: b1.route.utility_store.forward
+[FULL-PLAYER] b1.route.utility_store.forward {"endpoint_gap":0.14555062353611,"frames":53,"max_horizontal_step":0.0592759028077126,"passed":true,"points":6,"points_completed":6,"position":"(-6.225982, -3.199065, -10.17289)"}
+  OK   real Player: b1.route.utility_store.forward
+  OK   no Player warp: b1.route.utility_store.forward
+[FULL-BUDDY] b1.route.utility_store.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.987391293048859,"frames":32,"max_horizontal_step":0.0566675141453743,"motor_recoveries":0,"passed":true,"position":"(-6.693616, -3.199174, -10.88903)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.utility_store.forward
+  OK   no Buddy warp: b1.route.utility_store.forward
+  OK   full route endpoint: b1.route.utility_store.reverse
+[FULL-PLAYER] b1.route.utility_store.reverse {"endpoint_gap":0.123089283704758,"frames":52,"max_horizontal_step":0.059874527156353,"passed":true,"points":5,"points_completed":5,"position":"(-6.054155, -3.199687, -12.38946)"}
+  OK   real Player: b1.route.utility_store.reverse
+  OK   no Player warp: b1.route.utility_store.reverse
+[FULL-BUDDY] b1.route.utility_store.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.99855500459671,"frames":33,"max_horizontal_step":0.0566675178706646,"motor_recoveries":0,"passed":true,"position":"(-6.429113, -3.199172, -11.59835)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.utility_store.reverse
+  OK   no Buddy warp: b1.route.utility_store.reverse
+  OK   full route endpoint: b1.route.hall_target.forward
+[FULL-PLAYER] b1.route.hall_target.forward {"endpoint_gap":0.139929160475731,"frames":46,"max_horizontal_step":0.0599861145019531,"passed":true,"points":8,"points_completed":8,"position":"(-2.0, -3.199687, -12.46007)"}
+  OK   real Player: b1.route.hall_target.forward
+  OK   no Player warp: b1.route.hall_target.forward
+[FULL-BUDDY] b1.route.hall_target.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01947915554047,"frames":28,"max_horizontal_step":0.056667722761631,"motor_recoveries":0,"passed":true,"position":"(-1.999945, -3.199197, -11.58052)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.hall_target.forward
+  OK   no Buddy warp: b1.route.hall_target.forward
+  OK   full route endpoint: b1.route.hall_target.reverse
+[FULL-PLAYER] b1.route.hall_target.reverse {"endpoint_gap":0.139929160475731,"frames":46,"max_horizontal_step":0.0599861145019531,"passed":true,"points":8,"points_completed":8,"position":"(-2.0, -3.199687, -10.13993)"}
+  OK   real Player: b1.route.hall_target.reverse
+  OK   no Player warp: b1.route.hall_target.reverse
+[FULL-BUDDY] b1.route.hall_target.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.01333558559418,"frames":30,"max_horizontal_step":0.0566673278808594,"motor_recoveries":0,"passed":true,"position":"(-2.0, -3.199172, -11.01334)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.hall_target.reverse
+  OK   no Buddy warp: b1.route.hall_target.reverse
+  OK   full route endpoint: b1.route.inside_to_target.forward
+[FULL-PLAYER] b1.route.inside_to_target.forward {"endpoint_gap":0.100718624889851,"frames":250,"max_horizontal_step":0.0606908611953259,"passed":true,"points":21,"points_completed":21,"position":"(-2.0254, -3.199178, -12.50254)"}
+  OK   real Player: b1.route.inside_to_target.forward
+  OK   no Player warp: b1.route.inside_to_target.forward
+[FULL-BUDDY] b1.route.inside_to_target.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.971629917621613,"frames":235,"max_horizontal_step":0.0572223179042339,"motor_recoveries":0,"passed":true,"position":"(-2.170177, -3.199177, -11.64339)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.inside_to_target.forward
+  OK   no Buddy warp: b1.route.inside_to_target.forward
+  OK   full route endpoint: b1.route.inside_to_target.reverse
+[FULL-PLAYER] b1.route.inside_to_target.reverse {"endpoint_gap":0.139595299959183,"frames":296,"max_horizontal_step":0.0599998310208321,"passed":true,"points":21,"points_completed":21,"position":"(-2.93905, 0.000217, -7.012322)"}
+  OK   real Player: b1.route.inside_to_target.reverse
+  OK   no Player warp: b1.route.inside_to_target.reverse
+[FULL-BUDDY] b1.route.inside_to_target.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.86280357837677,"frames":295,"max_horizontal_step":0.0566675551235676,"motor_recoveries":0,"passed":true,"position":"(-3.642213, -0.169707, -7.079419)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.inside_to_target.reverse
+  OK   no Buddy warp: b1.route.inside_to_target.reverse
+  OK   full route endpoint: b1.route.outside_to_target.forward
+[FULL-PLAYER] b1.route.outside_to_target.forward {"endpoint_gap":0.152199849486351,"frames":304,"max_horizontal_step":0.061475396156311,"passed":true,"points":23,"points_completed":23,"position":"(-2.035025, -3.199125, -12.45189)"}
+  OK   real Player: b1.route.outside_to_target.forward
+  OK   no Player warp: b1.route.outside_to_target.forward
+[FULL-BUDDY] b1.route.outside_to_target.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.97697389125824,"frames":290,"max_horizontal_step":0.0571732595562935,"motor_recoveries":0,"passed":true,"position":"(-2.171611, -3.199335, -11.63822)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.outside_to_target.forward
+  OK   no Buddy warp: b1.route.outside_to_target.forward
+  OK   full route endpoint: b1.route.outside_to_target.reverse
+[FULL-PLAYER] b1.route.outside_to_target.reverse {"endpoint_gap":0.142873123288155,"frames":334,"max_horizontal_step":0.0599998012185097,"passed":true,"points":23,"points_completed":23,"position":"(-9.941275, 0.000572, -5.842605)"}
+  OK   real Player: b1.route.outside_to_target.reverse
+  OK   no Player warp: b1.route.outside_to_target.reverse
+[FULL-BUDDY] b1.route.outside_to_target.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.995141923427582,"frames":331,"max_horizontal_step":0.0566676110029221,"motor_recoveries":0,"passed":true,"position":"(-9.896037, 0.002791, -6.693674)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.outside_to_target.reverse
+  OK   no Buddy warp: b1.route.outside_to_target.reverse
+  OK   full route endpoint: b1.route.entry_to_entry.forward
+[FULL-PLAYER] b1.route.entry_to_entry.forward {"endpoint_gap":0.15356856584549,"frames":360,"max_horizontal_step":0.0605474263429642,"passed":true,"points":24,"points_completed":24,"position":"(-9.940557, 0.0002, -5.853278)"}
+  OK   real Player: b1.route.entry_to_entry.forward
+  OK   no Player warp: b1.route.entry_to_entry.forward
+[FULL-BUDDY] b1.route.entry_to_entry.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00799202919006,"frames":357,"max_horizontal_step":0.0577931255102158,"motor_recoveries":0,"passed":true,"position":"(-9.89551, 0.003182, -6.706513)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.entry_to_entry.forward
+  OK   no Buddy warp: b1.route.entry_to_entry.forward
+  OK   full route endpoint: b1.route.entry_to_entry.reverse
+[FULL-PLAYER] b1.route.entry_to_entry.reverse {"endpoint_gap":0.142740622162819,"frames":377,"max_horizontal_step":0.060923844575882,"passed":true,"points":22,"points_completed":22,"position":"(-2.942191, -0.000325, -7.012511)"}
+  OK   real Player: b1.route.entry_to_entry.reverse
+  OK   no Player warp: b1.route.entry_to_entry.reverse
+[FULL-BUDDY] b1.route.entry_to_entry.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.862988531589508,"frames":379,"max_horizontal_step":0.0573676154017448,"motor_recoveries":0,"passed":true,"position":"(-3.6424, -0.169816, -7.079205)","yield_side":-1.0}
+  OK   real Buddy motor: b1.route.entry_to_entry.reverse
+  OK   no Buddy warp: b1.route.entry_to_entry.reverse
+[FULL-ROUTE-COVERAGE] player=92 buddy=92
+[FULL-ROUTES-DONE] checks=462 failures=0
