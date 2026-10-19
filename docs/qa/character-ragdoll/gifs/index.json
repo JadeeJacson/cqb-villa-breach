@@ -1,0 +1,28 @@
+[
+  {
+    "name": "v2-ragdoll-standing-WIP.gif",
+    "bytes": 427762,
+    "sha256": "6c316378febf668f872c97817994d8e33a24e4943028901c00b86dfd6639a23c",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 frames, 60Hz physics, every fourth step, 15fps GIF; no generated/interpolated motion",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-walking-WIP.gif",
+    "bytes": 387416,
+    "sha256": "1a1c92b409a28e12052a9125cbd5350b5883ab572383231782dfebc125bc1dd3",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 frames, 60Hz physics, every fourth step, 15fps GIF; no generated/interpolated motion",
+    "WIP": true
+  }
+]

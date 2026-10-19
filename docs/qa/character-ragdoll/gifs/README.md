@@ -1,0 +1,11 @@
+# V2 布娃娃实际效果 GIF · WIP
+
+对应物理逻辑检查点76dfa49，不改变生产代码或验收状态。运行python restore.py还原两张GIF并验证SHA256。每张768×512、84帧、约5.6秒、循环播放，15fps。
+
+真实Godot4.7.2、60Hz物理、每4步采样一帧；前0.5秒保留原姿态，然后施加与原实验室相同冲击。不补帧、不生成动作、不拿首尾截图插值。录制使用Xvfb/Mesa Compatibility、Dummy音频，不是目标机性能录像。
+
+站立最后timeout_forced（4.0167秒），行走natural（2.5833秒）。保留状态文字；仍有上一检查点已知碰撞穿入和静止失败，GIF仅为进度演示，不代表验收通过。
+
+取样视觉检查见review.txt，未宣称逐帧物理质量验收。连续原始帧与完整录制日志在工作目录/data/cqb-qa/ragdoll/gif-frames；本目录GIF、校验信息与录制方法已持久化。
+
+复录：python prepare_capture.py <独立验证项目根目录>，运行Godot场景res://scenes/labs/ragdoll_gif_capture.tscn，设RAGDOLL_CAPTURE_DIR绝对输出目录、RAGDOLL_GIF_SAMPLE=0或2，--resolution 960x640 --fixed-fps 60 --disable-render-loop。PNG序列按15fps缩放768宽，palettegen=max_colors=128，paletteuse=dither=bayer:bayer_scale=3，GIF loop=0。此脚本仅创建验证录制夹具，不改物理实现。
