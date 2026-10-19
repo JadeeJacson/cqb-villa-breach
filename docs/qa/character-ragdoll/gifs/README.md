@@ -33,3 +33,6 @@ python restore.py会恢复索引中的全部历史和本阶段动图并校验SHA
 
 ## 阶段12：完整死亡收尾观感版
 新增右移、背向楼梯、面向楼梯三份完整8.6秒实机GIF，包含预演到血泊生长，当前共20份。源码7903780；restore.py按索引恢复并校验。观察与残余问题见stage12-review.txt，完整方案见../OPTIMIZATION-12.md。presentation_settled不是natural，未接正式游戏。
+
+## 阶段13：左右腿互穿修复
+新增右移、背向楼梯、面向楼梯三份完整8.6秒实际GIF，当前共23份。源码65f8894；restore.py恢复并校验。观察见stage13-review.txt、实现见../OPTIMIZATION-13.md。保留阶段12原录像便于比较，台阶抬腿/小幅穿入仍为WIP。

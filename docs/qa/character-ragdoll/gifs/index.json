@@ -298,5 +298,53 @@
     "stop_reason": "timeout_forced",
     "stop_time": 4.01666666666666,
     "WIP": true
+  },
+  {
+    "name": "v2-complete-death-right-stage13-WIP.gif",
+    "bytes": 612198,
+    "sha256": "ae092337c6d12eb1da1e3722b5b24579949c7c3c7a6c9c94ce2f98bbae2d28d9",
+    "frames": 129,
+    "duration_ms": 8600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "65f889426dc83704f31a3de1401d3564cca75278",
+    "source": "Actual Godot4.7.2 60Hz physics frames0..512 sampled every4, 15fps. Includes preroll, impact, dropped weapon, freeze and pool growth. No generated/interpolated motion.",
+    "stop_reason": "presentation_settled",
+    "stop_time": 3.73333333333332,
+    "WIP": true
+  },
+  {
+    "name": "v2-complete-death-stairs-back-stage13-WIP.gif",
+    "bytes": 354243,
+    "sha256": "27e4099fd9317a1a61ddcdaf9978c0dbdba1d97ef39448cfd739dabb05a9a407",
+    "frames": 129,
+    "duration_ms": 8600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "65f889426dc83704f31a3de1401d3564cca75278",
+    "source": "Actual Godot4.7.2 60Hz physics frames0..512 sampled every4, 15fps. Includes preroll, impact, dropped weapon, freeze and pool growth. No generated/interpolated motion.",
+    "stop_reason": "presentation_settled",
+    "stop_time": 3.06666666666666,
+    "WIP": true
+  },
+  {
+    "name": "v2-complete-death-stairs-down-stage13-WIP.gif",
+    "bytes": 432709,
+    "sha256": "7a708a1529c75129f36a9101330de3ecb8ddf02f31fe580477bb57a74a2f6fae",
+    "frames": 129,
+    "duration_ms": 8600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "65f889426dc83704f31a3de1401d3564cca75278",
+    "source": "Actual Godot4.7.2 60Hz physics frames0..512 sampled every4, 15fps. Includes preroll, impact, dropped weapon, freeze and pool growth. No generated/interpolated motion.",
+    "stop_reason": "presentation_settled",
+    "stop_time": 3.18333333333333,
+    "WIP": true
   }
 ]
