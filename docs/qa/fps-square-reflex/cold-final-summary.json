@@ -1,0 +1,80 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "cold isolated baked FPS/contact, square optical CPU, motion and near-plane only; graphical/production separate",
+  "input_sha256": {
+    "assets/models/weapons/realism_v1/ak/foreend.gltf": "010f6e7056f1cc96b20e1dd97d55583eff860a2f3ea8c9a2cd2ed8fd049acaf4",
+    "assets/models/weapons/realism_v1/ak/furniture.gltf": "1c6086f1e838eeb7ded569002388d84628c195f3297230d3d9c98e554702c5d2",
+    "assets/models/weapons/realism_v1/ak/magazine.gltf": "75571a2ca18d1b79b9bdf32763297c51eb4dda31de1387aa28bd5e86c95f8590",
+    "assets/models/weapons/realism_v1/ak/optic.gltf": "e7ae99a41adf0bb4883bd30b5151f24211f6788eb9ec855fa3e65ec3be89a583",
+    "assets/models/weapons/realism_v1/ak/interface.json": "111cbf850ba132e22264cb96d26792ec8b83b7c6df68a6bf2614d1d6e267cad1",
+    "assets/models/weapons/realism_v1/ak/core.gltf": "258dd5a4aedcb3f63aad4c57821187d3df494fd71b463d7ac530eabf0cae81f7",
+    "assets/models/optics/square_reflex_v1/sq01_frameless.gltf": "d546fdccb7b34d6d238fa2934438d13bf688273011faf60fca445e9960d78702",
+    "assets/models/optics/square_reflex_v1/sq02_thinframe.gltf": "2f97fb617b862b14b6cc3463d64e7177f059095d110ef5e5447323a693ec2b64",
+    "assets/models/optics/square_reflex_v1/ak_dustcover_toprail.gltf": "37c5a8e8440888fcb4052982564bdc966ac67836f39cd7dd6429bed2a1722865",
+    "assets/models/optics/square_reflex_v1/sq01_frameless.tscn": "a86036a252d2ea144a96c83d34489dcee7db66d7f61281467c6ac0fa2e711d21",
+    "assets/models/optics/square_reflex_v1/sq02_thinframe.tscn": "4fd3f50808bee2a39ae1b474ff51fcd6eacb4852066dc45bb07ec1975001fca6",
+    "assets/models/optics/square_reflex_v1/build-report.json": "26e5534e25ffdb4a3f4f22dccedb5e0a553f0ad856a6a93cb23bc2b3d47d6f5c",
+    "assets/models/optics/square_reflex_v1/interface.json": "f5b6d9e2e610ad2713cfb8441bc729a2b97926e5e86b6a07f29de4bdb5fff845",
+    "assets/fps/ak/arms_ads.gltf.import": "bffa7eceac988993f1ee3f8451c016b6341b3065e3949efa61961a2ee9407dec",
+    "assets/fps/ak/authoring-report.json": "dff9734a4736a73d09d48fc50a583a68f4e7a6dd9a629f0594e73d4636b4b8c9",
+    "assets/fps/ak/bake-reference.json": "2a915f6da7ac9b183abc3234eec3c3b7a35f5f3e3076967e8c9abd58f138bbf0",
+    "assets/fps/ak/reddot_body.gltf": "846a98aefb68ba0af4b28adc885455d22e5f817cb74bd4713d11239939ddf89d",
+    "assets/fps/ak/arms_ads.gltf": "d5d373cded36f9647d83612e6e7ba0d4e57f16bf5c29cce1c7e988b7c32c63a4",
+    "assets/fps/ak/reddot_body.gltf.import": "320be256f366d7bcb38834b5ea276f582df9027ce4febeb6c6fd75157dec9a48",
+    "assets/fps/ak/square_ads/arms_ads.gltf.import": "4adc678b627770e4eaebde1e8e8845b4f6c83904c1809a09bf6be97951b65206",
+    "assets/fps/ak/square_ads/bake-reference.json": "2e7fb0dd37c6e6be173104ca08838dedf6a5b44270f612e5e95825fb5f0c36b6",
+    "assets/fps/ak/square_ads/arms_ads.gltf": "274c232e486ef87a7d12bec5b18cfd4a3b7535aef1a8d70d67680fee4963d311",
+    "assets/fps/ak/square_ads/authoring-report.json": "e06f25d3ddc333cecbc8f2e3e03d74041c5857e27a66733f69983c66051a8495",
+    "scripts/fps/ak/fps_ak_lab.gd": "40e15a087327136983452151363c3230cadf255e4886bea37863097d49b546be",
+    "scripts/fps/ak/fps_ak_view.gd": "867caa058201e2c1125c7035ded659b82939cdf35e254b93df62ef8c332e9aa2",
+    "scripts/fps/ak/fps_reddot.gdshader": "7be477144304da974d4a2a4b4f88b612109cac61a6fc7c6f701921676ec306b2",
+    "scripts/optics/square_reflex_optic.gd": "7d3429017edc10cfa2587d1931c00939fbd90c2e6e84d5e105e4c0603f8722fc",
+    "scripts/optics/square_reflex.gdshader": "6c439659a74454a6d29bafe8a5ea9990f8ee0c3f8d16523ae17777afd0728219",
+    "scripts/optics/square_reflex_library_lab.gd": "67563d74db44699b21d23e04ab98e3bac4dcf39695af92facd2fa018466915fe",
+    "tests/verify_fps_ak.gd": "fa64bf6de983c597d62c529827fcd9987b2fb22ce5e18ae9ca8681820dc4fc81",
+    "tests/verify_fps_ak.tscn": "ce39de94a1bf58aa5e70bf492dbf20f29ec321fc82920aec00b1d72bc5388b26",
+    "tests/verify_fps_square.gd": "17cceedde733f2d33f86c39add8a890b41d291409e75367dbaadeecea570d0d0",
+    "scenes/labs/fps_ak_reddot_lab.tscn": "4fa91964e983d1d9b82b66fe1e38b71d168471cdcb7052085960ef3ed1b1700f",
+    "scripts/weapons/labs/realistic_weapon_asset.gd": "f620b38b5c31da8d10f1f50dbebbf8ab91cac42f547b25ae15aad33477109e12",
+    "scripts/characters/ak_integration/ak_contact_ik.gd": "24c3f71a5a32b6d2a9b53f364be086ddc462b7dafc7714be0d3151e0f9aec2e5"
+  },
+  "runs": [
+    {
+      "name": "import",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "log_sha256": "91e5ced0143d09b411b11603b8d12355acc1fe2d6db5985cc7143ced2313a6e2",
+      "passed": true
+    },
+    {
+      "name": "behavior",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "log_sha256": "9fe0446fc3fe3086172cfd164d449f501897e8a244ab04743ad46aeeb5308846",
+      "passed": true,
+      "checks": 81127
+    },
+    {
+      "name": "square",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "log_sha256": "189be615a6418b2c7b83f6e7a40037cf91499867d15a41302b5432878bd2bd30",
+      "passed": true,
+      "checks": 1915
+    }
+  ],
+  "passed": true,
+  "negative_distance": {
+    "exit": 1,
+    "failed_checks": 2,
+    "ads_eye_distances_m": [
+      0.150000004097819,
+      0.150000004097819
+    ],
+    "rejected_for_expected_reason": true,
+    "log_sha256": "5c1773fa1c93ba4eb90952da522ef583a41af59ce0dca18fea7fd5ae40364b59"
+  }
+}

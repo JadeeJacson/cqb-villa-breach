@@ -1,0 +1,18 @@
+{
+  "AK_Square_Close_ADS_Stage2.gif": {
+    "sha256": "1b00f870c9d8d996e8f06e1165981219cb9ecdc6319e4016a36cc510adaf2983",
+    "bytes": 3510233
+  },
+  "AK_Square_Close_ADS_Stage2.mp4": {
+    "sha256": "733ace20bcc7a212a5cecc6a4433e376380c15572007a8b2113b08428557b7ae",
+    "bytes": 856248
+  },
+  "ADS_254_to_127mm_SameFOV.png": {
+    "sha256": "456ed6a1b3dd31adc86be4a48183c5d2f75c2777727845b0c6ded02ccaa75a36",
+    "bytes": 250734
+  },
+  "FPS_AK_Square_ADS_Editable.blend": {
+    "sha256": "0d3f1e1d2b65bbb45af4645b6bc4521b57910544a0132356ae0344273e8e4d09",
+    "bytes": 950467
+  }
+}

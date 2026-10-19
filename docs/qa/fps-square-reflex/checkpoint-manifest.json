@@ -1,0 +1,252 @@
+{
+  "assets/fps/ak/square_ads/arms_ads.gltf": {
+    "bytes": 765677,
+    "sha256": "274c232e486ef87a7d12bec5b18cfd4a3b7535aef1a8d70d67680fee4963d311",
+    "git_blob_sha1": "07ed6c48b0f1a7363d48c667d5faaa9097d3195a"
+  },
+  "assets/fps/ak/square_ads/arms_ads.gltf.import": {
+    "bytes": 1167,
+    "sha256": "4adc678b627770e4eaebde1e8e8845b4f6c83904c1809a09bf6be97951b65206",
+    "git_blob_sha1": "5bdd56daec6df94a592a50e124585b78e4320e0c"
+  },
+  "assets/fps/ak/square_ads/bake-reference.json": {
+    "bytes": 29179,
+    "sha256": "2e7fb0dd37c6e6be173104ca08838dedf6a5b44270f612e5e95825fb5f0c36b6",
+    "git_blob_sha1": "0d38522d35981e3b6b73ee0e9964ec8072de13b1"
+  },
+  "assets/fps/ak/square_ads/authoring-report.json": {
+    "bytes": 652,
+    "sha256": "e06f25d3ddc333cecbc8f2e3e03d74041c5857e27a66733f69983c66051a8495",
+    "git_blob_sha1": "4e638fea671a30da8cb42268581e6de1c6d0b929"
+  },
+  "scripts/fps/ak/fps_ak_view.gd": {
+    "bytes": 5786,
+    "sha256": "867caa058201e2c1125c7035ded659b82939cdf35e254b93df62ef8c332e9aa2",
+    "git_blob_sha1": "cce5edccbb860c8544755280688dd43a6b333ccd"
+  },
+  "scripts/fps/ak/fps_ak_lab.gd": {
+    "bytes": 9134,
+    "sha256": "40e15a087327136983452151363c3230cadf255e4886bea37863097d49b546be",
+    "git_blob_sha1": "c9ba8480d05b667a17db1def0e88fb181afaecf3"
+  },
+  "scripts/optics/square_reflex.gdshader": {
+    "bytes": 1136,
+    "sha256": "6c439659a74454a6d29bafe8a5ea9990f8ee0c3f8d16523ae17777afd0728219",
+    "git_blob_sha1": "2e526521710a31907b57dd00b497dfc26396c958"
+  },
+  "tests/verify_fps_ak.gd": {
+    "bytes": 5794,
+    "sha256": "fa64bf6de983c597d62c529827fcd9987b2fb22ce5e18ae9ca8681820dc4fc81",
+    "git_blob_sha1": "cc440147d77b4c70a2cfff6c8c7c8244cd217050"
+  },
+  "tests/verify_fps_square.gd": {
+    "bytes": 5079,
+    "sha256": "17cceedde733f2d33f86c39add8a890b41d291409e75367dbaadeecea570d0d0",
+    "git_blob_sha1": "7db9075b92524920e84518c52a1c06cb6f22ea84"
+  },
+  "tools/fps/accept_fps_ak.py": {
+    "bytes": 5547,
+    "sha256": "9d2e4f5f49fe1277b9d6a0258e67e0b10531df8b77cadd8ed0ca6350fd51ce73",
+    "git_blob_sha1": "fb96a7ef4eab76fb334f2f909594906ad1d895e6"
+  },
+  "tools/fps/audit_square_fps_recording.py": {
+    "bytes": 3311,
+    "sha256": "45a00edff0852d3be59b8fba08f9af94a242ec060d9cb9e7047820789c1b9b63",
+    "git_blob_sha1": "df6433e93fe43064eee80ca8b57bdc9180c21548"
+  },
+  "tools/fps/build_square_ads.py": {
+    "bytes": 4647,
+    "sha256": "aaf6d8dfbc257a50d1cd82b82ed1b95c8a568579f9af6365b83bc543169d01cc",
+    "git_blob_sha1": "458ce4422ade0120726d58dfe43ecd2fbe9e041e"
+  },
+  "tools/fps/export_square_ads_poses.gd": {
+    "bytes": 2663,
+    "sha256": "a0c654a4c4534caebaf454ad9e4f368db15686ba2a484427ca523fdcbf3ac02f",
+    "git_blob_sha1": "65b5ca04e420dc7d2e655faa9843be71abcf55e4"
+  },
+  "tools/fps/make_square_fps_gif.py": {
+    "bytes": 2222,
+    "sha256": "3ae11f5517f5ae79f76341c0ec706aeab2bd01d52f4902aecbe84ab5a1cd2fac",
+    "git_blob_sha1": "a9349e60ca09829ab3b9fe0978b4f83332750015"
+  },
+  "tools/fps/render_square_probe.gd": {
+    "bytes": 883,
+    "sha256": "ebf11446b09fd5d6bba9a6ce2ad1cbb7e51fbfad8e7e72c9a31d8ec46e2a3176",
+    "git_blob_sha1": "bb83b3015c4afe6051ee3db48acbf15b8c055983"
+  },
+  "start-fps-square-reflex-lab.bat": {
+    "bytes": 182,
+    "sha256": "a143f2e81a21ce97bbba1e34fce2e04a206d574ba61d6068130f5ddf5ea8f397",
+    "git_blob_sha1": "2f78649a90f74bb10cbb83f5fde2d65e1292194c"
+  },
+  "docs/FPS-SQUARE-REFLEX-STAGE2.md": {
+    "bytes": 7515,
+    "sha256": "6d82021a42d8dcd3c7a85612bdfe623a412b48fa4af017901e9cad2bb8f6066c",
+    "git_blob_sha1": "ba6e52d40983b5b956b9a9fc4b8ff337394dfa77"
+  },
+  "art_sources/fps/square_ads/README.md": {
+    "bytes": 1528,
+    "sha256": "4d365a6b78e4667f2cfcebf24b3a7aea7628b6c853124029c89148ac5a9ef3bf",
+    "git_blob_sha1": "6edf2893c31dd138f6651554f83e1153197c1ab0"
+  },
+  "docs/qa/fps-square-reflex/README.md": {
+    "bytes": 3187,
+    "sha256": "edf89ed9120fa8a9c13a3c48fdbe7f5b7db3b1bc40c275070ed39c060563867f",
+    "git_blob_sha1": "f154e2a1bb3d0fb4a05e10d5a829fa4554b717a1"
+  },
+  "docs/qa/fps-square-reflex/behavior-final.json": {
+    "bytes": 344,
+    "sha256": "a8f5a528d228b35f371e1d0351155ad9ebcb91978c48905c3227b2320aae1e1e",
+    "git_blob_sha1": "d7b5d6e485ed007aaa3063872995ceccaafffac9"
+  },
+  "docs/qa/fps-square-reflex/behavior-final.log": {
+    "bytes": 430,
+    "sha256": "9fe0446fc3fe3086172cfd164d449f501897e8a244ab04743ad46aeeb5308846",
+    "git_blob_sha1": "cf0145c959916b7a79f4af2009eefea016ef9283"
+  },
+  "docs/qa/fps-square-reflex/blender-bake.log": {
+    "bytes": 1404,
+    "sha256": "3e06608f1299ca1f43bf6980bb76b7c7f18ae0d096bf2abe466681e563601db9",
+    "git_blob_sha1": "980c120adda45b8cce7546a86a804633b8b6ae8f"
+  },
+  "docs/qa/fps-square-reflex/capture-final.json": {
+    "bytes": 176704,
+    "sha256": "aa7a2f24c42fc042db78a45796af794a390893fdec24031769722f783eaca521",
+    "git_blob_sha1": "6700fcca76ddc71cb2fcfbc5c117394b69fb8a1b"
+  },
+  "docs/qa/fps-square-reflex/capture-final.log": {
+    "bytes": 404,
+    "sha256": "e40a80b90bfaf5da18a15016f01e99bc1dbb27ba6b44ee86bf0034f2e1626491",
+    "git_blob_sha1": "fb4ed8e0ccfe6765f88f3ad172cdf6fc24779520"
+  },
+  "docs/qa/fps-square-reflex/cold-final-summary.json": {
+    "bytes": 5294,
+    "sha256": "9e5925a554dca83e6213b4e5c156e32a92809e75069b5bcc045991553ed56271",
+    "git_blob_sha1": "2dba65f62a8e2e6fc4d5943183cce5e02134e9b0"
+  },
+  "docs/qa/fps-square-reflex/cold-import-final.log": {
+    "bytes": 8039,
+    "sha256": "91e5ced0143d09b411b11603b8d12355acc1fe2d6db5985cc7143ced2313a6e2",
+    "git_blob_sha1": "889f2f3ac6cc7e15fc66a45e236fa8e5c649a2f5"
+  },
+  "docs/qa/fps-square-reflex/delivery-sha256.json": {
+    "bytes": 583,
+    "sha256": "6feb485a5c060b62873825561bde6191f1b3786eab7fc97c2a5b170b0d1c2312",
+    "git_blob_sha1": "80a383d191ac9da71f612fc932498e0c3b702925"
+  },
+  "docs/qa/fps-square-reflex/first-failed-capture.json": {
+    "bytes": 176704,
+    "sha256": "aa7a2f24c42fc042db78a45796af794a390893fdec24031769722f783eaca521",
+    "git_blob_sha1": "6700fcca76ddc71cb2fcfbc5c117394b69fb8a1b"
+  },
+  "docs/qa/fps-square-reflex/first-failed-capture.log": {
+    "bytes": 404,
+    "sha256": "e40a80b90bfaf5da18a15016f01e99bc1dbb27ba6b44ee86bf0034f2e1626491",
+    "git_blob_sha1": "fb4ed8e0ccfe6765f88f3ad172cdf6fc24779520"
+  },
+  "docs/qa/fps-square-reflex/first-failed-rendered.json": {
+    "bytes": 83896,
+    "sha256": "9829de798f79c9559b8d019da9021409e22e1434826059900b1a3460950a85cc",
+    "git_blob_sha1": "3983c29cd877039aea184bea66a260f35197c69f"
+  },
+  "docs/qa/fps-square-reflex/first-failed-shader.gdshader.txt": {
+    "bytes": 1055,
+    "sha256": "4ce602132c6aef7840da65c034db670bf5373ed64b5ab7c9e7ba23e90f06aaf1",
+    "git_blob_sha1": "3d94eadf877bb7a8c6b88f278ad0a8478c2c2d9c"
+  },
+  "docs/qa/fps-square-reflex/gates.json": {
+    "bytes": 434,
+    "sha256": "3315c4ec63550cfaa1da457100b6ec3b856fb69b5b14a46d30883b55ad12eb82",
+    "git_blob_sha1": "bb53d1f7171e399520ec8e4242a04e22a618f68f"
+  },
+  "docs/qa/fps-square-reflex/gif-encode.json": {
+    "bytes": 830,
+    "sha256": "320c32f42b870f699c3a7bab047c2b3eabefea47910e16d7ada0cd4563a88798",
+    "git_blob_sha1": "d45f667e08668f5c0edc30cc4c53f506e5d632a1"
+  },
+  "docs/qa/fps-square-reflex/library-regression.log": {
+    "bytes": 247,
+    "sha256": "9883f68be9a6fe49d5a7ed76638bd57806b0c7b41754175d55cc0cde3b91def0",
+    "git_blob_sha1": "6a00601ca622143125eb8d875c4ed404d7d395e8"
+  },
+  "docs/qa/fps-square-reflex/native-source.json": {
+    "bytes": 541,
+    "sha256": "c1870160db9f75b37fe463c0c5fb62f60571a1b85ae61aafc25a181fe90ec309",
+    "git_blob_sha1": "3c2830786dc7ecae9aefe67f4dc2d37c0bad1e70"
+  },
+  "docs/qa/fps-square-reflex/native-source.log": {
+    "bytes": 582,
+    "sha256": "6e0a369e778ad3fda30f93b278d9e38849dc926725c12713bf64b8bb01219835",
+    "git_blob_sha1": "9434ada1192b8618725e44cac3f6d69d0fa2d831"
+  },
+  "docs/qa/fps-square-reflex/negative-distance.log": {
+    "bytes": 524,
+    "sha256": "5c1773fa1c93ba4eb90952da522ef583a41af59ce0dca18fea7fd5ae40364b59",
+    "git_blob_sha1": "74520515f8b074c34bfa0fe72da5789c398c45f2"
+  },
+  "docs/qa/fps-square-reflex/rendered-final.json": {
+    "bytes": 81509,
+    "sha256": "ec9082ed674b542f07d1e668461f28db669c93528f0f795b4b760ad7995a9c8b",
+    "git_blob_sha1": "0f3fd35245af5f9932c029b620b17b56b1582b77"
+  },
+  "docs/qa/fps-square-reflex/square-final.json": {
+    "bytes": 404,
+    "sha256": "0b4341e53be6ed004a1e9578ab58607981a4aab335b7bdcec6f8c9036e61de67",
+    "git_blob_sha1": "aee631ee8433cacc3e413b9791ef9851ec454773"
+  },
+  "docs/qa/fps-square-reflex/square-final.log": {
+    "bytes": 448,
+    "sha256": "189be615a6418b2c7b83f6e7a40037cf91499867d15a41302b5432878bd2bd30",
+    "git_blob_sha1": "4900006995d25c59aabda3661e33530f5231e973"
+  },
+  "docs/qa/fps-square-reflex/visual-review.json": {
+    "bytes": 1785,
+    "sha256": "b48a5ea21c04be7ebb3e957b567ef3f8cdea4b771d65c27c68197713b8926066",
+    "git_blob_sha1": "1cd49e7a83e50b06e648ed899928edfaa7cc6bac"
+  },
+  "docs/CHARACTER-V2-STUDY.md": {
+    "bytes": 11577,
+    "sha256": "4a1899ef72bd7f4ea7ef3e2106caa2ed5ed4474b9e05f5456b70d4a5de8a9847",
+    "git_blob_sha1": "035e90414d04b2486315ba3e21520fcde623ab0e"
+  },
+  "docs/WEAPON-REALISM-V1-INTERFACE.md": {
+    "bytes": 6345,
+    "sha256": "9cf33b8d7cc9146f82e3a87dcd693d76dafc37d09b55bf2ce8bb035e599227b7",
+    "git_blob_sha1": "e6870f0b91abe572c5483a104c11d55f457d0e0a"
+  },
+  "docs/REFACTOR-2026-10.md": {
+    "bytes": 57980,
+    "sha256": "c82efa2e53262a6820869d4e68c7f728cf2c0f13cd11dfb9d266fb09b9c9318a",
+    "git_blob_sha1": "cf3068e701e06e9edacf4292224fc81cd53321b2"
+  },
+  "docs/DEVELOPMENT-PLAN-2026-10-14.md": {
+    "bytes": 37377,
+    "sha256": "ffe12364f5cf277e0b26db2ca0b4358769fe06ac4dbb71ddbdb56f3847b91063",
+    "git_blob_sha1": "7fbcaa1347b64c83a93d98113a5cbc92df6b4bb3"
+  },
+  "docs/qa/fps-square-reflex/before-after-same-fov.svg": {
+    "bytes": 334571,
+    "sha256": "e757ff54854bf2ebc6ec5b9acf84b576ec6299c02edd049835f4bdca7a22618e",
+    "git_blob_sha1": "6d074d65f81d12f6514cd0fda3327c936f42ad17"
+  },
+  "docs/qa/fps-square-reflex/first-failed-vertical-0142.svg": {
+    "bytes": 203897,
+    "sha256": "457065f8f7c91b31ab4ba47362bccf7fe07c5ddd62a05bd275c4c8b357a36051",
+    "git_blob_sha1": "e71325647e11fda2251d57ab07c5ad496a092771"
+  },
+  "docs/qa/fps-square-reflex/fixed-vertical-0142.svg": {
+    "bytes": 203929,
+    "sha256": "4f35bfcb35cbc731fb80054ef01ed7a16574efce22783580117aadfe98b6fc96",
+    "git_blob_sha1": "3a18dd4296aa391c7004f15a7333606a991a2124"
+  },
+  "docs/qa/fps-square-reflex/frameless-ads.svg": {
+    "bytes": 195925,
+    "sha256": "b05f6e60fe39e2c03cccc3be2e617a7b625b98e56726b8b6edee2a343a0d102a",
+    "git_blob_sha1": "4e535dbd85a5c92d27d366c059e29f6732c59b2f"
+  },
+  "docs/qa/fps-square-reflex/thinframe-ads.svg": {
+    "bytes": 200181,
+    "sha256": "0db7549b9f16d4a67a28af75c0e269caba4c2351d20505b89e4114cd2f0ef8c4",
+    "git_blob_sha1": "855447f7cd280180034506b7fb95855ae68db971"
+  }
+}

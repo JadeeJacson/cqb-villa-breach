@@ -1,0 +1,1252 @@
+{
+  "scope": "Audit actual 240-frame ADS lab capture. No illustrated or synthetic frames.\nPixel gate covers clearly aligned and clearly outside-eye-box frames only.\nIt does not certify skin contact, optical physics, motion taste or production gameplay.\n",
+  "frames": 240,
+  "pixel_tested_frames": 143,
+  "issues": [],
+  "records": [
+    {
+      "frame": 36,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 37,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 38,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 39,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 40,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 41,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 42,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 43,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 44,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 45,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 46,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 47,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 48,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 49,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 50,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 51,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 52,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 53,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 54,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 55,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 56,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 57,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 58,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 59,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 60,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 61,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 62,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 63,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 64,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 65,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 66,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 67,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 68,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 69,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 70,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 71,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 72,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 73,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 74,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 75,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 76,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 77,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 78,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 79,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 80,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 81,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 87,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 88,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 89,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 90,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 91,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 92,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 93,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 94,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 95,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 96,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 97,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 98,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 99,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 100,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 101,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 104,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 105,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 106,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 107,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 108,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 156,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 157,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 158,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 159,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 160,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 161,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 162,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 163,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 164,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 165,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 166,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 167,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 168,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 169,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 170,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 171,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 172,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 173,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 174,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 175,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 176,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 177,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 178,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 179,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 180,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 186,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 187,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 188,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 189,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 190,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 191,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 192,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 193,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 194,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 195,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 196,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 197,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 198,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 199,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 200,
+      "case": "outside",
+      "red_pixels": 0,
+      "centroid_error_px": null,
+      "passed": true
+    },
+    {
+      "frame": 203,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 204,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 205,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 206,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 207,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 208,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 209,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 210,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 211,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 212,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 213,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 214,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 215,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 216,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 217,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 218,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 219,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 220,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 221,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 222,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 223,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 224,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 225,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 226,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 227,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 228,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 229,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 230,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 231,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 232,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 233,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 234,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 235,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 236,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 237,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 238,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 239,
+      "case": "aligned",
+      "red_pixels": 12,
+      "centroid_error_px": 0.0,
+      "passed": true
+    }
+  ],
+  "frame_sha256": {
+    "frame-0000.png": "5a1a890d18588064e340d617c8dd734ef7941e9763d3d4be653df4b658b2757d",
+    "frame-0001.png": "9015c7067164b4b41fb62a4e470ab78122a532bd01fb2721d19d5374507a9cb3",
+    "frame-0002.png": "5dd8099322b8016105cb116d1e524c1bdab824d4539bc2bae357c68cca242c5e",
+    "frame-0003.png": "eda98ee9a81fb318783954678c8382128e7f39adeba8376a556731efd9418751",
+    "frame-0004.png": "200e808e2255be0595ac675d36dc684544e51cc76543aca235b7255770da5425",
+    "frame-0005.png": "93abc5e391f00e18f7d527cdec39cbd5e9d3a78b73026c8b23e3365e51285120",
+    "frame-0006.png": "c82eccd12c97a00948930d4f30f93226afcc899ca57e674b107a6e6357c05b95",
+    "frame-0007.png": "bbb2e29d1d1e7e6b6393d4397b388db8230ce35c84786d9ba4d9c70c5170dd8a",
+    "frame-0008.png": "ef0c72a03658a1290753748978d28cd302dd5893f1a4f6bcd357dc41451c6d04",
+    "frame-0009.png": "4e66958513d115810384529d263a61bc701aea58bfd44d6d0701763753bf0533",
+    "frame-0010.png": "b4ffc92d5e8cd4ea72b02cc2b6d72b31fd3e0b676b0c0fa036b8c9ca2c0b1faf",
+    "frame-0011.png": "3d07fa661ccfb6b183da39ed6f5fada5d177c7925432f6e332f0efe4c68fa54a",
+    "frame-0012.png": "6e040b5e8f65e59a25d12ff3b49083575e043d32561a17eb7bcde5bfbe19a365",
+    "frame-0013.png": "6375cc62d3a1dd346ff370417269656dc431d52e2e8317044cb7e726bd30148d",
+    "frame-0014.png": "0f7c8646ed52146f387c3094d2d03a69a106c62f6be1149aa39c64379c4095f8",
+    "frame-0015.png": "2c047c9084a9d71b4d7bd36a856b48162648b33460d9d31b4526b413400dde05",
+    "frame-0016.png": "53cdfdd8662b721d75dea901b4781fe524ccaf68c177f8bc5f555210ba914bc8",
+    "frame-0017.png": "253a07d70bb6ea51178b56c67d520b088c6c01a725976b971bd44ed32ffe3088",
+    "frame-0018.png": "1692ade75464af0f2a168bfdfffe1cfea165e853b972c380edcd05ce5fed74d1",
+    "frame-0019.png": "7b3e3973edf8d4e0ace4c11b0e94461c2e787d832d89364b4be7461ce8cf3f67",
+    "frame-0020.png": "5821712de24e9fcbff93fa868c4c48454edc34bb115d6b2d9215adcda24c1fef",
+    "frame-0021.png": "1b0e1420c0bb3577d7a39de641a5377e0d7208bfb82098acdbf1d8d3989f8ae6",
+    "frame-0022.png": "2fc353560a3fb38494bd30b44bffc8d4e17aad97786c46e124ee13869dc628ec",
+    "frame-0023.png": "8c8af21bbb8a2365030844d7f7d706c1da9bd71287d1071ce8b19eff65ce81ed",
+    "frame-0024.png": "353a8b70868fe628f82ba31b9685d754a3a033b895eb2cff94401c21cf9a2fb6",
+    "frame-0025.png": "8fc16e8510d8287b36f6a021947c7a1e04c90b2b9186a38555892e56a3c3630f",
+    "frame-0026.png": "0bac726f395c11a1c459eb1aa84dac13ce3f2ac4868b9dd9f5f348fc80ef6e0c",
+    "frame-0027.png": "75865b13a0302aa495c4aff98a25e5b21332e7d74be88868494fb02d29d212d5",
+    "frame-0028.png": "f12135a2e2d008500af30da746007448c9b657c140054cc3c8e813d6474f11ae",
+    "frame-0029.png": "6713d38fc7797abaf00d7aabc5182d7ce99e126e0274d5ebcc76f87289ce1dce",
+    "frame-0030.png": "a97b1c5fc183c0e372542e3a50dc95c0822bf8e63e0c5ca386e2e245a0744153",
+    "frame-0031.png": "99bc979bf8bc3dc37500d82a69c7db15b9dbe59de3e875d01ffc1df256db3eb6",
+    "frame-0032.png": "2e20058cfbc5630377cbeb9baf4679a660754a8fe92bfb0192bddebe116d8a70",
+    "frame-0033.png": "a4e4f7a0124f832b18e97f92434ae6405e083dcabea06ba5abe680ccaf00302e",
+    "frame-0034.png": "8f1ac44f7329ea4ba40e65839edd51baaea86f9c63357283ebb54de2bcea1662",
+    "frame-0035.png": "0604eb3be0b9c501ef8c1bde829cc9d533ed06a81445252fb7c7be7a776e25cd",
+    "frame-0036.png": "cd853470d4273b486ce152fc0bd570b636c035c99e59dc30172ae8c116bc7370",
+    "frame-0037.png": "ed85a97df5fb37fb6fb4f19439389e5de55a569c027e69d253749d0aa6d6fe28",
+    "frame-0038.png": "633edc0e71052fa57d6b3f69a0ab557dd1ed3967f47bbd5cd4982156cf0bbd92",
+    "frame-0039.png": "08a1f4ab95502bef7f8d2f4269e26b08317f50ef9a258e52fa24cdf8586f1961",
+    "frame-0040.png": "b1ff01a50dfe14c8df066af51b8643038b18575337077cb3913d74aa78ad5bb7",
+    "frame-0041.png": "896800ae71c85a129b56458b9da688bc4ff853e19aced7b7c267bdf8913c0f37",
+    "frame-0042.png": "96ebb028e921bd0f2ffeb1670442549dd66440f71658f790541b49ff2feb08d4",
+    "frame-0043.png": "e228f21ac46d754d92a20585cb7e11b011e301737e165e87fc5e4f16d91a9f3c",
+    "frame-0044.png": "0e3f82d96f523bd8c188dd3c5f167034af0a0fce3ee6b479d10b89cb142dcd4d",
+    "frame-0045.png": "8a44e5598744cb752048a184c64759dd296b15d00080d074c9a377901e78be95",
+    "frame-0046.png": "d4de83b331e026f7cd46e14b1fbc0c5b9619fd438e0edc94b8d196943a908c85",
+    "frame-0047.png": "24346f082e199ab28f46fb31adbdd13a6ec9a5fa0657b874bb3f9142fb175f48",
+    "frame-0048.png": "05d8aed7343226345a9ed02611d0618ec9acf93eed140a2a275e1c9ab528ff46",
+    "frame-0049.png": "1a297622a8ecaeab1ff2905c7fcd0b17b27de4aa2ce2333cfe2372b1ed7dce5a",
+    "frame-0050.png": "056e69c14d3a935fe0d4dcc3616aefb41dc285e52b25085c6a37f57b0d871354",
+    "frame-0051.png": "63b2d284cfecece37986848ebc3a715035c73b06194d2879e1ac164cc4dab96c",
+    "frame-0052.png": "52e69b02ebf7a574f29062115083e0afd0f35e6e101634d3698846421e72f3d3",
+    "frame-0053.png": "8a8d7d5099a8863e68ddfa4ea55afe76b2658e19a4fd7065a8c68676d9fd0d8d",
+    "frame-0054.png": "1cacd1e7455416afb396f656212ed65003f46395677f1c49f755b734095112c0",
+    "frame-0055.png": "f69e808700d63f8eed4e254496783c607557da53a6bbed0905035dcc0364684d",
+    "frame-0056.png": "33d4a4f03ac00fff7d3327e94e9180caca763376f6ae8cdcc3b6d13a90fa9375",
+    "frame-0057.png": "fbe849c65bcec0e989b89fc5a0e7954f12649e3dfe624178959b92a30635a78f",
+    "frame-0058.png": "7353fe5ff58c70c886fbb65eb72a7676cb7027fb8f73c03661a122ad2452e1ab",
+    "frame-0059.png": "0e7cdeadaf6c1fa12e5f72848471b098bb7c446bb9ef1e7db821320c65407955",
+    "frame-0060.png": "07ac8a3e1f4e4d4e6064b56af28d6feefb1339935fd257effe2fe34f2caa389a",
+    "frame-0061.png": "57c3aa9f32033f412e827c5cb432d7add03809a286129751661956d360701a30",
+    "frame-0062.png": "b94fa353816af8b52ed546113ed78e24a6007d60dca81a99430892c3ccc655b0",
+    "frame-0063.png": "bea0ca68707b09e1e3be6ee7f6a524408c918b3c44ebca5a76a911c11562b068",
+    "frame-0064.png": "cf7382d67c83caad6e91205b21d8ec7cba0f02bee8935b521b7e60831744be1b",
+    "frame-0065.png": "50ee90df0929cf5548b996252e25e7d8b0c24b9458ed5a2c461e48dffa770871",
+    "frame-0066.png": "9d9748c95178afacbf673ed49d9aeb1f90ed386c4ae28dbc64c1691d2188a585",
+    "frame-0067.png": "8170a0dc916a55b506eee3b53696a68b1a132e2b728bc2f9ff2fbe0a549df82b",
+    "frame-0068.png": "a08d3344bb1f75077951d25082dcd43d79d7ed1170584a44f7f568ef6f9afcd9",
+    "frame-0069.png": "ef4b69550ae27e2ee297430753be1f09f4feb295c96ea29899a8bfd8bc4ca089",
+    "frame-0070.png": "72629d6f18064f7d6b7284d037c1d530ec5b3b9c2e0802ead98d252f0b41abfe",
+    "frame-0071.png": "020300b4f0f8753485a364f56c3116e7b69832bf8fd535fe3b9176e8a66bca33",
+    "frame-0072.png": "c2dc344c7f6b22613a419381eb8357a719d10a4c3a7d70aa40d915857ab16ca9",
+    "frame-0073.png": "346183eb359507fd09aa018d4bb8cd4ba11b310f3c47611413eb5a726eb4e0f4",
+    "frame-0074.png": "a7b9a5354b9463e96c4fb00dfe63b7a45ef45bc16c0df4b1431aab3d24a72d68",
+    "frame-0075.png": "2d76f9b100612043d17d482a4636e026eb9aa9adae41f654057475628ad8af03",
+    "frame-0076.png": "e68d1943682d4556c6d0d135ec2711fe194598a4f4543833fd80d4d6eaeb395d",
+    "frame-0077.png": "ca1c4d95d8c0416d5c11682c6509b07e2b7ae234b7e7b11febd5bc4934502448",
+    "frame-0078.png": "28121ccdc7586c9d1c00dd083ced8228b4150a916296cfe38291c5ffdbddd1d0",
+    "frame-0079.png": "fa6861baccd5f03e22faba9d2d9d026d31c09444a2b0883d9c40f91853e1f10e",
+    "frame-0080.png": "c451d49096ee0d4a362150a862107214f415d27f0faec9fc523fb0d3707fcf51",
+    "frame-0081.png": "bee132a634e5e58cc5522423b4e2f85b1cb07476861137833d3905d60d3cc42e",
+    "frame-0082.png": "6dbf1c789bd6ce109fd9c06223e598737e6898e98607a6194e222d0ca91f76ad",
+    "frame-0083.png": "ae1ffac79a5d4bdcb2b428ec217ffb8ea3a2cf9e67f6a62e4d850316190d34fb",
+    "frame-0084.png": "db13f73bb035da8e3e020133181b5080c43e9a77ac682971c5210207bd4f21f5",
+    "frame-0085.png": "dd4085f596f883fda4771e58392299c9cdf17e1a053897f09ab355bf16cc6b1a",
+    "frame-0086.png": "2500b6b8186ed3e0247d4d10e4f7b20d5697361a201859aab19139fcf149ed13",
+    "frame-0087.png": "29e36f5ad92a8cd49167b77c6b029c9c16f326757822af42be9721a70f70f894",
+    "frame-0088.png": "83e418c8e59522fcb5698502ec01e0f52f56e25bda4fb3921d63dfff6b5d839c",
+    "frame-0089.png": "8d2d699fd5d69595dabc63e6668f0a566045e805aae84df00cc19e60ed05d3c1",
+    "frame-0090.png": "313f52b408754ea5ea6db8760c63d9bb6ce7f0d7d6bd4b40b91c8756901f23cf",
+    "frame-0091.png": "556be0cd17c7288a88292baf52a070d4e63e3bb54506c855802add804b598328",
+    "frame-0092.png": "6bd3fece32df12a94b7300e4a5d791f3919125c2d3fddfaa0941ea8b8d6078fe",
+    "frame-0093.png": "f2724a577a77570ae10e0d6cdbd322af47cdf211a517dc0885896cf7d0eff660",
+    "frame-0094.png": "6c2a985e14be4a90713598d0e29647d4befcf2674f338eccf8f13e4113728410",
+    "frame-0095.png": "e081fda9cd2f8d53af29108f3a0588f74ea54620275e5012b9cc18406b90daca",
+    "frame-0096.png": "42f1e297ea7144c3fbbe480c64cd1b9c10e0f8af27a086a9556d3fe5cb7a7ad9",
+    "frame-0097.png": "f9d732c464734b8d70200db4206e11509fd553907b9c71ce6a8920f503039ccd",
+    "frame-0098.png": "8b830397adce22d2625b376cb0bde6a4038c73f6b4014138d9a1d3665a1b9f94",
+    "frame-0099.png": "775987392bcb7f920a9f24fb7f1edaa72b395c44a54dbd0b6c8fe40098c8134f",
+    "frame-0100.png": "78ae3e34ff7ab787c19dd7547d60d49915a597e3b06c34414d222379d842f1b6",
+    "frame-0101.png": "04fc0286257bb1363997b62917fb4c86e6c2373d407b1be9bf304b9c3c75d5b7",
+    "frame-0102.png": "def8f417ff2c9d5e0866afaf96abb43d98f04ad1b28c2f36d92e2c21092d1060",
+    "frame-0103.png": "6d1dbe6907bc81e97b4945f5ff1a9de9b1d3c574271ac30a58670602d8b893e1",
+    "frame-0104.png": "591d9bfb7ef874c861dac1d4d64a31ab101d05d122ed0c5752221add406874e1",
+    "frame-0105.png": "7da20dd530390c58932955688ba1da36dcf0a10acbb5aa7b2643d8ec40f6f9b8",
+    "frame-0106.png": "b4a96c93d26f315cc340ca7c5a58819045027e21fbf106863a20eba442829630",
+    "frame-0107.png": "f703a44a0548d335a561eeae172463ea393ee347bb359e768d8f73ae928dda7e",
+    "frame-0108.png": "e4eec5e56abd91078cd1b293c522befce095188a58a8438f1b24877d708c02d5",
+    "frame-0109.png": "7c7a045f297eb20958a381936f2d340593804c6e2164f31c54a5116794899cf7",
+    "frame-0110.png": "a3442c5f8990674436de41d5ed3fde92d4ba0088a246763a5c97e18d82cd1d26",
+    "frame-0111.png": "89767b1189be2d4ae6c3c0bb26b308dc12f8ffad02d280b0b1cda3135d8753ff",
+    "frame-0112.png": "728b0d674eb3c4982dd6c0015100da02476422590713eb6d29b88d6e50716956",
+    "frame-0113.png": "f95969ed10150db42936ef2ee12e82186a493c203579647fec380e5bf0ecca43",
+    "frame-0114.png": "6c07ef0e6a47d9a440ddf058635c8a2b63f29f21b6a235461913d8f1e57f881c",
+    "frame-0115.png": "735f70f6b9ce785eed6685d80e195f10df2d60d0b4f55f67d7e37e8950c1be0d",
+    "frame-0116.png": "de6e4037604cc155d4c76867474fb352d6b5b07da99ccf997dd2d728b71eec07",
+    "frame-0117.png": "520f6dadfc6c0e6985cf2944bc2e56bed93d8c34204ebb77fb3242d2df6a4f57",
+    "frame-0118.png": "9d697169b4cd023f60d60b2a992ae7dfc0677950be39876f8d6837f589d52296",
+    "frame-0119.png": "f95a0169c2c769482b3108a8d1b64514bfe77f5531b646b0a7ea2c29fe15894e",
+    "frame-0120.png": "f07039946cb3ec90b12a2676cfe30c4535c8630bb2cd95099334509add73d351",
+    "frame-0121.png": "6ffb5737b192a308e7be4196e26d345df56009e73e060e94bafeaff32f4fa0c1",
+    "frame-0122.png": "528319f4a0a1d72cc993e3965d501e4cc4c2c4db02d87c03959582e0cf2967f8",
+    "frame-0123.png": "ac5120096a7f23f370adbc6fceb84d6bb7c8a2bef0ad4524fbc075e17d4be50b",
+    "frame-0124.png": "824b6a9ba9e8ad9204001dd038ca1fd8a3c3890a361ee66319fe54752d884f25",
+    "frame-0125.png": "c40c4104bc0eee0d5d0f8ba467922081fb62c8c034d7af7936f519784492fe84",
+    "frame-0126.png": "f7d6a86dde42fcc8af4f9bbb739b178bad4edc459fc2a108a156eed40cb7b2fc",
+    "frame-0127.png": "7db780e48e259efa9fb7cc9578bcc8af9f283b19a5ad75aa3cf17e58ba22e17f",
+    "frame-0128.png": "a58289ffa3d4ee0e99bbb944a4cc01af3956bc2bb39db216123796d749268c42",
+    "frame-0129.png": "0a2d26bbf8e72f9d85892204a27d8f545eec3200de3db6c74946e0294d228de4",
+    "frame-0130.png": "c9964d397ce102d533d6698e257c101740a39892884fe5866b850f3deac2c377",
+    "frame-0131.png": "8214cc0762deacbb819c214543faf6236f96980c62223fec2c4e62ba8966f24f",
+    "frame-0132.png": "b17d016dac0d1410e91f1bef8fc77c4b3bc1da29e7506d8b1d4453170afd545c",
+    "frame-0133.png": "7d19a64c3f2abe0828837877a82771a477e8e819704aacd7cf4e617622e1e97c",
+    "frame-0134.png": "afa44ff94952f5c87f827bd6b98056e36448d4aa9951bbc22cbc08fc0ff5c582",
+    "frame-0135.png": "7809b4c35971d71614188e762ae7c93e938084456fdf0b81b9d9048496723bee",
+    "frame-0136.png": "c2185a09992c9ab352d41609f70118480f1945241bbe618f9f6875f2a0692be4",
+    "frame-0137.png": "3a32ac08d9cd2bfb4bdf95ce1ece35e8e53ecfa4535c4e7c482c36774d0c5146",
+    "frame-0138.png": "63cf38dcae1316ed1cfdbb68e4e979c4f76815976c5e8ce3984f5b92680f4588",
+    "frame-0139.png": "7adcfaea259493d1c25c2fdee79291f490596376896fb1cb81c5936d90bfab43",
+    "frame-0140.png": "622aad49a3340ced5796c7581f29d2316a0b6d100ac22e92297e924869561143",
+    "frame-0141.png": "b539263a02ab31e40a7d7efa9ab9429823bbb08f62763502bf6a3f219ee2c22a",
+    "frame-0142.png": "317827b7c21ac82661b865b3fc908ce31e686e669c1d6f414166804788a79a2e",
+    "frame-0143.png": "c702dd878628ee7c49974d8f8102be14e12d080deffcec5fc3712b8aa00cd2dd",
+    "frame-0144.png": "1da7cd34172e46f3f5aa3c0f3bfff9363034e5565b494a2ce98840be508f0b15",
+    "frame-0145.png": "2a3ecc9afc199b59aafa89a2b9d88fc91fde25e882d278e2ba5cea89c5f64df4",
+    "frame-0146.png": "1d2b4720501faea0a56130d40e6415a7b95110f4e148fe878344938f89714522",
+    "frame-0147.png": "79db8c4b80a2076a0d34a41537a0b4cbfe15a08ba2b53105251b97c59963c6c8",
+    "frame-0148.png": "b56ab16e0f93671379c1dc8bb79ac496e8cab32a9ac5147f90a70c6b1a50c929",
+    "frame-0149.png": "24d81c7da12d82efc0c336b9c15e3c586cb01820985e63b27234d76609f020b4",
+    "frame-0150.png": "129921a02f7b59e79a0d9ebf0eb6fe461c8c14754aed6b464b9b82902ad00c19",
+    "frame-0151.png": "a6d344a3da4692eaa22f1f81f46917b301413319070f19e5dc919a24718d6225",
+    "frame-0152.png": "9168786a5ed765b20324037a17e13895a46d6a134bd53f35b11474b9e9f8b304",
+    "frame-0153.png": "50d3c33ba778cb6d2289d2cbaec04b24e427d5d5b1d94d077fb9149e9335fc48",
+    "frame-0154.png": "86f66bb5da8ed7554b3e787ae5a2a9dc7d1a9124ac8c9ddfb0b04e2780e846c2",
+    "frame-0155.png": "cc3273a771a5ea46430745bc457c9c8d3ab11f8d5342235c22b0b53ab96ef87a",
+    "frame-0156.png": "0b01728a412a6b6311837646cf0bec95079c92ecb9e1edaff85ea68bc47be685",
+    "frame-0157.png": "078cdc10edc78344d9a9adb3daad779c0dbe3be2e6c1608f92c43b6482ea4dfa",
+    "frame-0158.png": "6295e2be30a7f39080a8af1191ef2373309b7f9a1c0b4b4f1682d58d33315345",
+    "frame-0159.png": "94df72bdb6b809c4f5b7dd9897e296952691f2f36708a88f4fc5270a9c036515",
+    "frame-0160.png": "205ee363d20ddfb60e515267664b9a8ce9e963737c2b35be0e2780e918d9084c",
+    "frame-0161.png": "7fc62e343c1a19ebb9e5239f43e16162a0a5d85bfa52f8d2d3e91c86e02b60c9",
+    "frame-0162.png": "d806dccbe1cab710e5489e316dc6a2ab3fa4faacc5ed9bf4ff2a4530b68bd2da",
+    "frame-0163.png": "9990c84ce300655e7503c7e8ac4bb8628762bda89b70fd89993a40d053083740",
+    "frame-0164.png": "23cdc2f7e5b2c5336d5a826d69b842f4282b15dc8e315cf8a14d56dbb712ab63",
+    "frame-0165.png": "2d153c04cf1acb6c7215858e6508d0d9b1677f101920b09945ac8369f929617e",
+    "frame-0166.png": "086e6dd76e9585d5885a5f68235e8bb9e7e4f1d17a0ecaddbc87c16ad8f23037",
+    "frame-0167.png": "d7ad2d092355e92da061d7abaf7224e94aba2e53e4a3f1ac6c975911e6caeb9b",
+    "frame-0168.png": "f2dc0e4f658f0b463a1701d764ae1c2e0c320b0f2eb67ec057b6759fe9e68be8",
+    "frame-0169.png": "c43121134c61292ae751810cde44769a7a3ed9f00302340bb9f41242b9631bdd",
+    "frame-0170.png": "9b1a35486d91207d8eaabcc04fe43abeddd3018dae6b89b1d3030244f15c86e8",
+    "frame-0171.png": "3867f2c6ec68694680afec7bd707ba22747bac386bab39ba98f8c627e5392b97",
+    "frame-0172.png": "61b35ab1bf58c9a1bc8f652d4e7a42f8f067f49e6b199af153a20bd55f8a248f",
+    "frame-0173.png": "850d7452c7e3dbc538cfd3bf3d39d8899bf3e2d072903b75c67670f2e13ffc34",
+    "frame-0174.png": "7cc927b311b9a1dd44dcaf2761dbd9abec85eec3437cf892f90d6a35b0d8d04c",
+    "frame-0175.png": "2383557e67158fb2c2e6457fff3aa6344de41df8b854d0ba5be1a793075a858f",
+    "frame-0176.png": "795e630dec5680dd42ca4b3d25c8b03ba159e9bec4001c27c36443e0aa261092",
+    "frame-0177.png": "26b8ac0689a26f8a7742857adad9d178b9a00c05f5ac593d9adc0fb4aed21186",
+    "frame-0178.png": "74a1713644ceb11433b92b0b5d87a92184aa68504125f7405c4a2230fece40d7",
+    "frame-0179.png": "cbf38263013840740fb4dd3cccb1b109fc1d34606c9d8ace2ee3a178acee366e",
+    "frame-0180.png": "d261f1b7a88928a3d853af575358d22784d76ce36c826041360fe9a172db779a",
+    "frame-0181.png": "5e2ce1636d8eda169c298cbe0e86986b162553cde00f375baaa16d8c38b2166b",
+    "frame-0182.png": "abeb0ffadf182bdf93a8f7da8c6ca6c5ad141e8fcc34dcc7af6f6def3f3a2b9e",
+    "frame-0183.png": "e64ae0d03ba3a1b717d02712c4e0d213cc09cdf97ac6f6428d72cd114f67226e",
+    "frame-0184.png": "f322d3fcde6e6824d2c57e73f1d65a5bcc9f5bcdac3d3177259ba17d39023c49",
+    "frame-0185.png": "a6d0bb707aeca2667c2a2f4a9eb762700048896eb960f1adfc2a10523299f9df",
+    "frame-0186.png": "931517717ea8a9838bbb6c167bf6aa314e72795fd936e9e571b7c8656ade5b80",
+    "frame-0187.png": "2004c6200710630c940f3406927707ac9a0206f6775e1b005d5ef699884f10e3",
+    "frame-0188.png": "849b809fee9a7276a24d969fd03865fce64eb7ee8c08eb63f034ec4d77f4e8a4",
+    "frame-0189.png": "a044897c94875e24e0771c8007eff4c2c52237aac579348e48b47067a8d339c8",
+    "frame-0190.png": "7601feacff3ded7aafaff8d7de43c5076dd77261711668600b4bd86c45bb094e",
+    "frame-0191.png": "af6ea9ae74586e5b3b4fec350742e9202928a710e73d808d97ec6866c5d6344b",
+    "frame-0192.png": "7fc91ef02a62facc554dc7a5155f57284383c238da793f6c8f5478f5fdfcfb4d",
+    "frame-0193.png": "559cd157585b96e0a64d754d490f2919d14cbb09082edb75e5bf41163326b568",
+    "frame-0194.png": "c5893fa5ec680058afd098f7babcf0e6011be37529c6b4b260f6801e1c8263dd",
+    "frame-0195.png": "d4671e98ee34733d379cd0fbc08a6d5548770943a6ca92b871231cb7249b5390",
+    "frame-0196.png": "5ce6de9bf922a2caa2734b462e9c0d847f0caea2988d60c6189ede181f544b42",
+    "frame-0197.png": "969fd8c16bf18a66f921af607c4ed0e527270a80775e4139cec304130545dbbb",
+    "frame-0198.png": "b5f6236ec2e8e0a2f66ecbe77c98a077d459415418c1715124537d9e3a962d6d",
+    "frame-0199.png": "d3558440f84c5935d524eab6d4e750139388cce6f1456eee8c6a3a786edefa39",
+    "frame-0200.png": "9c637984963dd5b5a7bafa83ae00e887dfa65b12db937a8c4a71889730ed02c7",
+    "frame-0201.png": "868c9c8122fa5570c08acc427305c371f0657a05e5b47bea7e14b19d24fffc4f",
+    "frame-0202.png": "8a1da0f45501e19510286504d9d84a20f8c90cfe6e1a1fe26fce9e4b637b72b0",
+    "frame-0203.png": "fc560a41b2e9745108adcade74dfd686741565f644b503561b2b5cedcf4d1607",
+    "frame-0204.png": "571c5688fb42796c4d9f85a9eaa31b5368b15475993c0eb3fd2da623151a9f7e",
+    "frame-0205.png": "750abf5b90b3097c55f2481b9726ab0aa972d0f96f52902f726753e508d73814",
+    "frame-0206.png": "4ce92bf90f3a1bbaf7f81c84709ed98ceb728c5d722498d38b00c6f2fd7179b3",
+    "frame-0207.png": "4ec6518b202230e6ae9feea77a8de963693059200d0abfb305fb1f5dd10e25d7",
+    "frame-0208.png": "f7eb00cc4f95f91a0fb70eca980848ff4d2006cb641c964ef3ff84a5ec8f67b8",
+    "frame-0209.png": "becb5216ef1027ad93589c2665d6aac3635c1e3533fed7cc7a19726110bbdbbc",
+    "frame-0210.png": "c142c32fca48a892ca77e5490f87adeb3bf73b4d0e355134b46a22a13d53a9a9",
+    "frame-0211.png": "a87445a1f5aa11633390b2137d9eaab443293cb76833648f6bfe65f96d274c44",
+    "frame-0212.png": "66045f3e24882c7d35af44750a49fa634226db1ac40c5b6d70a7cf8503600032",
+    "frame-0213.png": "c0f4224da00f349edb432ba3b071fbdbec1d0ee2d3047f47fec44ce82b265ecc",
+    "frame-0214.png": "46f1802a4b2252bfd7ca0ed78210f3c11d102846cee760dee3fe4fb7059565e9",
+    "frame-0215.png": "0487ab48206f0e554a25d0ccd0e002399afcf853fa59827d6ea7e8ce5e2fc01b",
+    "frame-0216.png": "cb75099c4980982f16c0ef034c0d865c8a8d5f06f3de0ed4f3bb5203c091e31b",
+    "frame-0217.png": "e821fcc1fa5c5c30e70405ffffb3027b8c538af064baf516a3623d3556531755",
+    "frame-0218.png": "8f37a79ce666b2be361d52b39b848d69cef536956e38decb11675955af978fcd",
+    "frame-0219.png": "99fc5e5d6b6fa26c9f83e23006ce50b697475bb96053b997fc61a061374eea36",
+    "frame-0220.png": "9fd38b5be9c3d49cdc95ceab9705aadb54ac8f99598ae52caabc26e6a2a74373",
+    "frame-0221.png": "a6a0917a7f65e9b4ebf821297574b462e877ab8d63d0352c6c448dfe852b82e0",
+    "frame-0222.png": "d7c5b552b182a673d067c5a28cf5e96082b1bd82ad2cc07e063e86ff94ac38f0",
+    "frame-0223.png": "bdf6cb6776651001bf0b356e0f6241eb80824f28fe605418b6adfa39a0238706",
+    "frame-0224.png": "9c01e88af7cfa7c02971bb801158fb5ee0c2a7a1d7c05fbc53d29bcd6333759d",
+    "frame-0225.png": "ff41cf4b42b799c2627f90e0b7bddf45ee628eea0f6442753c72ed4ee3c7f343",
+    "frame-0226.png": "6407ddcd3c254dfd55c43e2e4eaf5ade4394ef66a38d0bb1746ac913ab1e3565",
+    "frame-0227.png": "d359a4801dc60d5b81c0453aa7fd0788e0642731d36664e7252943ff9eb23653",
+    "frame-0228.png": "cf60fd7f494ab8f4801fa8b2fd8962eaebdcbfd11d0ed370c23efe393624d8f2",
+    "frame-0229.png": "23efaa93229075eb8ee4c6de9d131d2aa00b764de5cb1b61300f17453492fcfd",
+    "frame-0230.png": "a9a18d7c70322b9397414ea70f626242ea3ec8289e4c88bf108be04d69a8187c",
+    "frame-0231.png": "0601cc56b4f7c03576022dc4ada051f2e4690f3f63e7bd35896ec145a0986502",
+    "frame-0232.png": "1e9da22f69586e9783ee0c1752560ea37a95cc8278f69d4fb29a57b1560929bc",
+    "frame-0233.png": "01a7fd3c3db3f6c52c7ff270a4014333f3848934fc7e5200602e727c54a1dd7c",
+    "frame-0234.png": "14c4a9c541e9ae4463c2a077cfb40f803070a698aac55db6c24ffb76c523cc62",
+    "frame-0235.png": "5844227121a1a8fa7f158d2526575e2953e5dfc8f3e5ddbddfc9929b82d9ef8b",
+    "frame-0236.png": "cc405535d6b10ee63a2d6cc3745d0ccbc720f66ad27b253de870ec4fee041372",
+    "frame-0237.png": "65eda40bf325b1bc37e9cd3a155294471746193097de5f6c5707b1eb7d527db6",
+    "frame-0238.png": "55f372c579c7a64b76a411d29bab8fa5b3078c5bb79674320ba4917914973bca",
+    "frame-0239.png": "0801bfe964388676575025aca7f1cea30ef7c957f248e92754ea4e81d6f888f4"
+  },
+  "passed": true
+}
