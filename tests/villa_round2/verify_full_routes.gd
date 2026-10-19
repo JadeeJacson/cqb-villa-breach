@@ -1,5 +1,7 @@
 extends "res://tests/verify_villa_service.gd"
 ## Isolated actual Player/Buddy-motor samples, NOT autonomous full mission play.
+class TrafficMovingBuddy extends "res://scripts/ai/villa_mission_buddy.gd":
+    func _tick_behavior(delta: float) -> void:_move_nav(FOLLOW_SPEED,delta)
 const Full=preload("res://scripts/world/villa_exterior_builder.gd")
 func _run() -> void:
     var sample: Dictionary=Full.create(self)
@@ -8,13 +10,18 @@ func _run() -> void:
     var nav: Dictionary=await Full.bake(sample.root)
     _ok(nav.ready,"full furnished navigation is ready")
     if not nav.ready:_finish();return
+    if OS.get_environment("ROUND2_DOOR_TRAFFIC")=="1":
+        var traffic:=preload("res://scripts/world/villa_door_traffic.gd").new()
+        sample.root.add_child(traffic)
     for id in sample.doors:
         var door: Door=sample.doors[id]
         door.locked=false
-        door.swing_open(Definition.vec3(sample.definition.portals[id].start))
+        if OS.get_environment("ROUND2_DOOR_TRAFFIC")=="1":door.set_meta("ai_open_from",Definition.vec3(sample.definition.portals[id].start))
+        if OS.get_environment("ROUND2_DEFAULT_SWING")=="1":door.swing_open()
+        else:door.swing_open(Definition.vec3(sample.definition.portals[id].start))
     for frame in 60:await get_tree().physics_frame
     actor=Player.new();add_child(actor);actor.set_physics_process(false);actor.set_process(false)
-    var buddy:=MovingBuddy.new();add_child(buddy)
+    var buddy:=TrafficMovingBuddy.new();add_child(buddy)
     buddy.set_physics_process(false);buddy.set_process(false);buddy._player=actor
     walk_frame_limit=3600
     for route in sample.definition.data.routes:

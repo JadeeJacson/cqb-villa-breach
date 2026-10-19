@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-DOOR] service_front angle=0.0 player=(-2.0, 0.015, 9.4)
+[PLAY-DOOR] @Node3D@120 angle=0.0 player=(-2.062892, -0.0, 6.890752)
+[PLAY-DOOR] service_dining_kitchen angle=0.0 player=(0.673183, 0.000807, -1.277428)
+[PLAY-APPROACH] Villa_6 at=(4.275032, 0.000814, -11.57391) state=2 hp=100.0
+[PLAY-DOOR] service_kitchen_garage angle=0.0 player=(1.552654, 0.000807, -5.053627)
+[PLAY-APPROACH] Villa_7 at=(4.164741, 3.400837, -5.437696) state=2 hp=100.0
+[PLAY-DOOR] m1_gallery_north_bedroom angle=0.0 player=(6.543169, 3.399999, -3.58465)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=1.0 player=(4.921427, 3.400827, -5.360344)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=0.0 player=(5.481141, 3.40094, -4.62997)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=1.0 player=(4.913136, 3.40094, -5.360968)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=0.11111111111111 player=(5.481141, 3.40094, -4.62997)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=1.0 player=(4.913136, 3.40094, -5.360968)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=0.11111111111111 player=(5.481141, 3.40094, -4.62997)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=1.0 player=(4.913136, 3.40094, -5.360968)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=0.11111111111111 player=(5.481141, 3.40094, -4.62997)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=1.0 player=(4.913136, 3.40094, -5.360968)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=0.11111111111111 player=(5.481141, 3.40094, -4.62997)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=1.0 player=(4.913136, 3.40094, -5.360968)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=0.11111111111111 player=(5.481141, 3.40094, -4.62997)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=1.0 player=(4.913136, 3.40094, -5.360968)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=0.11111111111111 player=(5.480974, 3.40094, -4.62997)
+[PLAY-DOOR] m1_gallery_north_bedroom angle=1.0 player=(4.913046, 3.40094, -5.361035)
+[PLAY-BLOCKER] @StaticBody3D@503:<StaticBody3D#165708566762> position=(5.480978, 4.86094, -4.97)
+[PLAY-MOVE-FAIL] (5.480978, 3.40094, -4.62997) -> (4.157046, 3.400812, -5.496275) hp=100.0 frames=1905
+[PLAY-FAIL] active-AI operator handled all enemies cycle 0
+[PLAY-STATE] hp=100.0 dead=false kills=2 handled=3 shots=11 result={  }
+[PLAY-FULL-DONE] checks=1 failures=1

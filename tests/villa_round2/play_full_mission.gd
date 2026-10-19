@@ -46,7 +46,11 @@ func tick() -> void:
     await get_tree().physics_frame
     frames+=1
     var step:=actor.global_position-previous
-    max_step=maxf(max_step,Vector2(step.x,step.z).length())
+    var horizontal:=Vector2(step.x,step.z).length()
+    max_step=maxf(max_step,horizontal)
+    if horizontal>.12:
+        print("[PLAY-STEP] frame=",frames," horizontal=",horizontal," from=",previous," to=",actor.global_position," velocity=",actor.velocity," timescale=",Engine.time_scale)
+
     previous=actor.global_position
     visited[preload("res://scripts/world/floors.gd").floor_of(0,actor.global_position.y)]=true
 func visible_enemy() -> Enemy:
@@ -61,6 +65,12 @@ func visible_enemy() -> Enemy:
         var hit:=scene.get_world_3d().direct_space_state.intersect_ray(q)
         if not hit.is_empty() and hit.collider==enemy:best=enemy;near=d
     return best
+func close_to(enemy: Enemy) -> bool:
+    if actor.global_position.distance_to(enemy.global_position)>1.5:return false
+    var q:=PhysicsRayQueryParameters3D.create(actor.eye_position(),enemy.global_position+Vector3.UP*.9,1|4|8|64)
+    q.exclude=[actor.get_rid()]
+    var hit:=scene.get_world_3d().direct_space_state.intersect_ray(q)
+    return not hit.is_empty() and hit.collider==enemy
 func combat() -> bool:
     var enemy:=visible_enemy()
     if enemy==null:Input.action_release("fire");return false
@@ -72,18 +82,49 @@ func combat() -> bool:
     Input.action_press("fire")
     await tick()
     return true
-func clear_door() -> bool:
+func clear_door(towards: Vector3=Vector3.INF) -> bool:
     var best: Door=null;var near:=2.0
+    var contact: Door=null
+    for i in actor.get_slide_collision_count():
+        var collider: Object=actor.get_slide_collision(i).get_collider()
+        if collider!=null and collider.has_meta("door"):contact=collider.get_meta("door") as Door
     for node in get_tree().get_nodes_in_group("doors"):
         var d:=node as Door
         var v:=d.opening_center()-actor.global_position-Vector3.UP
         if absf(v.y)>.5:continue
         var gap:=Vector2(v.x,v.z).length()
-        if gap<near and (not d.is_open or actor.is_on_wall()):best=d;near=gap
+        if d.is_open and d!=contact:continue
+        if not d.is_open and towards!=Vector3.INF:
+            var direction:=towards-actor.global_position;direction.y=0
+            if direction.length()>.01 and v.normalized().dot(direction.normalized())<.5:continue
+        if gap<near:best=d;near=gap
     if best==null:return false
-    stop();look(best.opening_center())
-    await tick()
-    event("melee");door_actions+=1
+    stop()
+    if best.is_open:
+        # An actor inside may have opened the leaf towards this approach.
+        # F on the actual moving panel closes it; kicking a fully open leaf
+        # is deliberately a no-op in production and cannot be our path fix.
+        look(best._body.to_global(Vector3(best._width*.5,1,0)))
+        await tick()
+        event("interact")
+        actor._on_interact_released()
+    else:
+        look(best.opening_center())
+        await tick()
+        # Use the existing pull interaction when the authored safe leaf side
+        # is opposite the operator's approach. Never rewrite Door state.
+        var preferred: Variant=best.get_meta("ai_open_from",actor.global_position)
+        var pull: bool=best.push_dir(actor.global_position)!=best.push_dir(preferred)
+        if best.locked:event("melee")
+        else:
+            if pull:Input.action_press("move_back")
+            event("interact")
+            Input.action_release("move_back")
+            Input.action_press("interact")
+            var hold_until:=Time.get_ticks_msec()+260
+            while Time.get_ticks_msec()<hold_until:await tick()
+            Input.action_release("interact");actor._on_interact_released()
+    door_actions+=1
     print("[PLAY-DOOR] ",best.name," angle=",best.open_frac," player=",actor.global_position)
     for frame in 30:
         if actor.is_dead or not result.is_empty():break
@@ -93,21 +134,24 @@ func move_to(goal: Vector3, reach: float=.2, suspect: Enemy=null) -> bool:
     var deadline:=Time.get_ticks_msec()+60000
     var attempts:=0
     while Time.get_ticks_msec()<deadline and frames<72000 and not actor.is_dead and result.is_empty():
-        if suspect!=null and (suspect.out_of_fight() or (suspect.state==Enemy.State.SURRENDER and actor.global_position.distance_to(suspect.global_position)<1.8)):stop();return true
+        if suspect!=null and ((suspect.is_dead or suspect.state==Enemy.State.ARRESTED) or close_to(suspect)):stop();return true
         var flat:=Vector2(goal.x-actor.global_position.x,goal.z-actor.global_position.z).length()
         if flat<=reach and absf(goal.y-actor.global_position.y)<.22:stop();return true
+        if suspect!=null:goal=suspect.global_position
         var path:=NavigationServer3D.map_get_path(scene.get_world_3d().navigation_map,actor.global_position,goal,true)
         if path.size()<2:return false
         var index:=1
         var moved_from:=actor.global_position
         var stuck:=0
         while index<path.size() and not actor.is_dead and result.is_empty():
-            if suspect!=null and (suspect.out_of_fight() or (suspect.state==Enemy.State.SURRENDER and actor.global_position.distance_to(suspect.global_position)<1.8)):stop();return true
+            if suspect!=null and ((suspect.is_dead or suspect.state==Enemy.State.ARRESTED) or close_to(suspect)):stop();return true
             if await combat():continue
+            if await clear_door(path[index]):break
+            if suspect!=null and suspect.global_position.distance_to(goal)>.5:break
             var delta:=path[index]-actor.global_position
             if Vector2(delta.x,delta.z).length()<.16 and absf(delta.y)<.26:index+=1;continue
             if actor.is_on_wall() and stuck>20:
-                if await clear_door():stuck=0;break
+                if await clear_door(path[index]):stuck=0;break
             look(actor.eye_position()+Vector3(delta.x,0,delta.z))
             Input.action_release("fire");Input.action_press("move_forward")
             await tick()
@@ -117,6 +161,8 @@ func move_to(goal: Vector3, reach: float=.2, suspect: Enemy=null) -> bool:
         attempts+=1
         if attempts>20:break
     stop()
+    if result.get("won",false) and goal.distance_to(B.point(scene,"service.front"))<.01 and preload("res://scripts/world/objectives.gd").inside_zone(actor.global_position,goal,1.8,0):
+        stop();return true
     for i in actor.get_slide_collision_count():
         var hit:=actor.get_slide_collision(i)
         print("[PLAY-BLOCKER] ",hit.get_collider()," position=",hit.get_position())
@@ -128,7 +174,7 @@ func handle_enemies() -> bool:
         var closest: Enemy=null;var length:=INF
         for node in get_tree().get_nodes_in_group("enemies"):
             var e:=node as Enemy
-            if e.out_of_fight():continue
+            if (e.is_dead or e.state==Enemy.State.ARRESTED):continue
             var path:=NavigationServer3D.map_get_path(scene.get_world_3d().navigation_map,actor.global_position,e.global_position,true)
             var n:=0.0
             for i in range(1,path.size()):n+=path[i].distance_to(path[i-1])
@@ -138,17 +184,23 @@ func handle_enemies() -> bool:
         print("[PLAY-APPROACH] ",closest.name," at=",closest.position," state=",closest.state," hp=",actor.hp)
         if not await move_to(target,.2,closest):return false
         for frame in 360:
-            if closest.out_of_fight():break
+            if (closest.is_dead or closest.state==Enemy.State.ARRESTED):break
             if closest.state==Enemy.State.SURRENDER:
-                stop();look(closest.global_position+Vector3.UP*.6)
+                stop();look(closest.global_position+Vector3.UP*.9)
                 await tick()
                 if actor._cuff_target==null:event("interact")
                 Input.action_press("interact")
+            elif closest.state==Enemy.State.HESITATE:
+                stop();look(closest.global_position+Vector3.UP*1.2)
+                event("shout")
             else:
                 await combat()
             await tick()
         Input.action_release("interact");actor._on_interact_released()
-        if not closest.out_of_fight():return false
+        if not (closest.is_dead or closest.state==Enemy.State.ARRESTED):
+            print("[PLAY-UNHANDLED] state=",closest.state," hp=",closest.hp," playerhp=",actor.hp," shots=",scene.gm.shots_fired," aim=",actor._suspect_aimed()," position=",actor.position)
+            if not actor.is_dead:continue
+            return false
     return false
 func _run() -> void:
     GameState.mission=0;GameState.op=0;GameState.difficulty=0;GameState.with_buddy=true
@@ -158,7 +210,9 @@ func _run() -> void:
     for cycle in 3:
         result={};frames=0;max_step=0;previous=actor.global_position;visited={};door_actions=0
         check(await handle_enemies(),"active-AI operator handled all enemies cycle "+str(cycle))
-        if actor.is_dead or failures>0:break
+        if actor.is_dead or failures>0:
+            print("[PLAY-STATE] hp=",actor.hp," dead=",actor.is_dead," kills=",scene.gm.kills," handled=",scene.gm._handled.size()," shots=",scene.gm.shots_fired," result=",result)
+            break
         for row in B.read().evidence:
             if not await move_to(B.point(scene,row.approach),.2):check(false,"reach evidence "+row.label);break
             var target: Evidence=null

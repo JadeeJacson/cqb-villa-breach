@@ -463,6 +463,11 @@ func locked_refuse() -> void:
 ## AI 自己推门（玩家听得见 —— 隔壁房间有人出来的紧张感）。
 ## 遇到上锁的门就一脚一脚踹：踹门声比推门响得多，玩家隔着两间房都知道有人要出来。
 func ai_open(from: Vector3 = Vector3.INF) -> void:
+    # Optional authored pull/push side in furnished narrow corridors. Only AI;
+    # Player still controls both directions. Legacy doors have no such policy.
+    var approach: Variant = get_meta("ai_open_from", from)
+    if approach is Vector3:
+        from = approach
     if locked:
         _dir = _dir_from(from)
         _kicks += 1

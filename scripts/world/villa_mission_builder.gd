@@ -37,6 +37,11 @@ static func initialize(root: Node3D) -> Dictionary:
         if not s.definition.anchors.has(id):return {"ok":false,"error":"missing_anchor: "+str(id)}
         var problem:=fit_error(root,s,D.vec3(s.definition.anchors[id].position))
         if not problem.is_empty():return {"ok":false,"error":problem+": "+str(id)}
+    for id in s.doors:
+        s.doors[id].set_meta("ai_open_from",D.vec3(s.definition.portals[id].start))
+    var traffic:=preload("res://scripts/world/villa_door_traffic.gd").new()
+    traffic.name="VillaDoorTraffic"
+    s.root.add_child(traffic)
     root.set_meta("villa_mission",s)
     root.set_meta("villa_mission_spec",spec)
     return {"ok":true}
@@ -48,7 +53,7 @@ static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary={}) -> int:
     var rng:=RandomNumberGenerator.new();rng.seed=sd
     for i in amount:
         var row: Dictionary=spec.enemies[i]
-        var e:=Enemy.new()
+        var e:=preload("res://scripts/ai/villa_mission_enemy.gd").new()
         e.name="Villa_"+str(i)
         e.position=point(root,row.anchor)+Vector3.UP*.03
         e.kind=Enemy.Kind.MARKSMAN if i<int(plan.get("marksmen",2)) else (Enemy.Kind.RUSH if i<int(plan.get("marksmen",2))+int(plan.get("rush",3)) else Enemy.Kind.RIFLE)
@@ -93,3 +98,6 @@ static func configure_scenario(row: Dictionary, root: Node3D) -> Dictionary:
         out.brief_head="引信结束前收齐三份物证，拆除二层起居室装置"
         out.story=["物证位于书房、主卧和地下休息室；装置在二层起居室。"]
     return out
+
+static func make_buddy() -> Buddy:
+    return preload("res://scripts/ai/villa_mission_buddy.gd").new()
