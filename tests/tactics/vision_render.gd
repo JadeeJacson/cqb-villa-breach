@@ -107,12 +107,16 @@ func _ready() -> void:
     await sample("06-settings")
     pause.visible = false
     player.night_vision_on = false
+    player.flashlight_on = true
+    player.flashlight.visible = true
+    # Deterministic visual samples of the actual action state; not a realtime benchmark.
+    player.weapon_mgr.set_process(false)
     player.weapon_mgr.call("_throw", "flash")
-    await get_tree().create_timer(0.21).timeout
+    player.weapon_mgr.call("_tick_throw", 0.21)
     await sample("07-throw-pin")
-    await get_tree().create_timer(0.24).timeout
+    player.weapon_mgr.call("_tick_throw", 0.24)
     await sample("08-throw-release")
-    await get_tree().create_timer(0.5).timeout
+    player.weapon_mgr.call("_tick_throw", 0.5)
     await sample("09-throw-recovered")
     check(player.weapon_mgr.throw_phase == "completed" and player.weapon_mgr.current().visible,
         "rendered throw recovers visible weapon")

@@ -140,6 +140,18 @@ func _ready() -> void:
     grenade.call("_frag_damage", source)
     var open_damage := 95.0 * (1.0 - enemy.global_position.distance_to(source) / 6.5) + 12.0
     check(enemy.hp < 1000.0 and enemy.hp > 1000.0 - open_damage, "low cover attenuates actual enemy damage")
+    # Actual low player camera/capsule pose, not a synthetic standing-height sample.
+    shield.position = Vector3(0, 0.6, -3.6)
+    (shield.get_child(0).shape as BoxShape3D).size = Vector3(12, 1.2, 0.2)
+    player.rig.position.y = 0.9
+    var capsule: CapsuleShape3D = player.get("_capsule_shape")
+    capsule.height = 0.9
+    var capsule_node: CollisionShape3D = player.get("_capsule")
+    capsule_node.position.y = 0.45
+    await sync()
+    reset_actors()
+    grenade.call("_frag_damage", source)
+    check(player.hp == 100.0, "low player pose has no phantom standing-head exposure")
     Effects.level_root = null
     print("[TACTICAL-E-PRODUCTION-DONE] checks=%d failures=%d" % [checks, failures])
     # Let real viewmodel viewport/physics resources detach before exit.

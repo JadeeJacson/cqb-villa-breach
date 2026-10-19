@@ -125,7 +125,7 @@ func _ready() -> void:
     nvg_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     nvg_panel.add_child(nvg_bg)
     _mk_title(nvg_panel, "夜 视 镜", Ui.S_TITLE, Vector2(640, 180))
-    _mk_title(nvg_panel, "I 切换 · 键位可重绑 · 被动夜视", Ui.S_BODY, Vector2(640, 235))
+    _mk_title(nvg_panel, "切换键可重绑 · 夜视不向敌人发光", Ui.S_BODY, Vector2(640, 235))
     for index in 2:
         var is_gain := index == 0
         var y := 310.0 + index * 100.0

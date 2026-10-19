@@ -78,7 +78,7 @@ func _frag_damage(pos: Vector3) -> void:
         var d := enemy.global_position.distance_to(pos)
         if d >= 11.0:
             continue
-        var exposure := _body_exposure(pos, enemy.global_position)
+        var exposure := _body_exposure(pos, enemy)
         if exposure <= 0.0:
             continue
         if d < 6.5:
@@ -91,17 +91,19 @@ func _frag_damage(pos: Vector3) -> void:
     if p != null and not p.is_dead:
         var d := p.global_position.distance_to(pos)
         if d < 5.0:
-            var exposure := _body_exposure(pos, p.global_position)
+            var exposure := _body_exposure(pos, p)
             if exposure > 0.0:
                 p.damage((42.0 * (1.0 - d / 5.0) + 4.0) * exposure, pos)
 
 
-func _body_exposure(source: Vector3, feet: Vector3) -> float:
-    # Three real rays: low cover attenuates instead of an all-or-nothing feet ray.
-    # Preserve legacy radii, base damage and attacker attribution.
+func _body_exposure(source: Vector3, actor: Node3D) -> float:
+    # Sample the ACTUAL current pose. A fixed standing-head ray would damage a
+    # crouching/low-peeking player or kneeling suspect through cover above their head.
+    # Preserve legacy feet-based radius/falloff and attacker attribution.
+    var feet := actor.global_position
+    var head: Vector3 = (actor as Player).eye_position() if actor is Player else (actor as Enemy)._eye_pos()
     var result := EffectCover.sample(get_world_3d().direct_space_state, source,
-        PackedVector3Array([feet + Vector3.UP * 0.25, feet + Vector3.UP,
-            feet + Vector3.UP * 1.55]))
+        PackedVector3Array([feet.lerp(head, 0.15), feet.lerp(head, 0.6), head]))
     if not result.ok:
         push_error("Invalid grenade cover query: %s" % str(result.error))
         return 0.0

@@ -7517,4 +7517,4 @@ func _finish() -> void:
         GameState.enemy_tactics = int(_mission_backup[4])
     GameState.save_settings()
     print("[TEST] 断言 %d 项，失败 %d 项" % [_checks, _errors])
-    get_tree().quit(_errors)
+    AudioManager.request_quit(_errors) # retire native playback while the tree is still alive
