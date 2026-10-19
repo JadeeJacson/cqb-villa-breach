@@ -1,0 +1,101 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   complete original scene constructs
+  OK   all eight B1 utility doors have rear hardware
+  OK   no new collider, production latch not replaced
+  OK   non-B1 doors unchanged: p.entry
+  OK   non-B1 doors unchanged: service.front
+  OK   non-B1 doors unchanged: service.dining_kitchen
+  OK   non-B1 doors unchanged: service.kitchen_hall
+  OK   non-B1 doors unchanged: service.kitchen_garage
+  OK   non-B1 doors unchanged: service.side
+  OK   non-B1 doors unchanged: service.hall_utility
+  OK   non-B1 doors unchanged: service.rear
+  OK   non-B1 doors unchanged: m1.living_hall
+  OK   non-B1 doors unchanged: m1.hall_courtyard
+  OK   non-B1 doors unchanged: m1.hall_study
+  OK   non-B1 doors unchanged: m1.hall_storage
+  OK   non-B1 doors unchanged: m1.study_yard
+  OK   non-B1 doors unchanged: m1.storage_yard
+  OK   non-B1 doors unchanged: m1.hall_bedroom_b
+  OK   non-B1 doors unchanged: m1.hall_bath
+  OK   non-B1 doors unchanged: m1.hall_master
+  OK   non-B1 doors unchanged: m1.master_closet
+  OK   non-B1 doors unchanged: m1.master_bath
+  OK   non-B1 doors unchanged: m1.gallery_lounge
+  OK   non-B1 doors unchanged: m1.lounge_terrace
+  OK   non-B1 doors unchanged: m1.gallery_north_bedroom
+  OK   hardware attached to moving body: b1.p.arrival_wine
+  OK   one rear knob, one rose, three hinge barrels: b1.p.arrival_wine
+  OK   same original knob mesh/material, original latch retained: b1.p.arrival_wine
+  OK   rear knob mirrored on actual back face: b1.p.arrival_wine
+  OK   original latch position unchanged: b1.p.arrival_wine
+  OK   original collision child and layer unchanged: b1.p.arrival_wine
+  OK   purely visual, no hidden physical relaxation: b1.p.arrival_wine
+  OK   hardware follows actual full-open body: b1.p.arrival_wine/-1
+  OK   hardware follows actual full-open body: b1.p.arrival_wine/1
+  OK   hardware attached to moving body: b1.p.arrival_lounge
+  OK   one rear knob, one rose, three hinge barrels: b1.p.arrival_lounge
+  OK   same original knob mesh/material, original latch retained: b1.p.arrival_lounge
+  OK   rear knob mirrored on actual back face: b1.p.arrival_lounge
+  OK   original latch position unchanged: b1.p.arrival_lounge
+  OK   original collision child and layer unchanged: b1.p.arrival_lounge
+  OK   purely visual, no hidden physical relaxation: b1.p.arrival_lounge
+  OK   hardware follows actual full-open body: b1.p.arrival_lounge/-1
+  OK   hardware follows actual full-open body: b1.p.arrival_lounge/1
+  OK   hardware attached to moving body: b1.p.arrival_store
+  OK   one rear knob, one rose, three hinge barrels: b1.p.arrival_store
+  OK   same original knob mesh/material, original latch retained: b1.p.arrival_store
+  OK   rear knob mirrored on actual back face: b1.p.arrival_store
+  OK   original latch position unchanged: b1.p.arrival_store
+  OK   original collision child and layer unchanged: b1.p.arrival_store
+  OK   purely visual, no hidden physical relaxation: b1.p.arrival_store
+  OK   hardware follows actual full-open body: b1.p.arrival_store/-1
+  OK   hardware follows actual full-open body: b1.p.arrival_store/1
+  OK   hardware attached to moving body: b1.p.store_hall
+  OK   one rear knob, one rose, three hinge barrels: b1.p.store_hall
+  OK   same original knob mesh/material, original latch retained: b1.p.store_hall
+  OK   rear knob mirrored on actual back face: b1.p.store_hall
+  OK   original latch position unchanged: b1.p.store_hall
+  OK   original collision child and layer unchanged: b1.p.store_hall
+  OK   purely visual, no hidden physical relaxation: b1.p.store_hall
+  OK   hardware follows actual full-open body: b1.p.store_hall/-1
+  OK   hardware follows actual full-open body: b1.p.store_hall/1
+  OK   hardware attached to moving body: b1.p.hall_wine
+  OK   one rear knob, one rose, three hinge barrels: b1.p.hall_wine
+  OK   same original knob mesh/material, original latch retained: b1.p.hall_wine
+  OK   rear knob mirrored on actual back face: b1.p.hall_wine
+  OK   original latch position unchanged: b1.p.hall_wine
+  OK   original collision child and layer unchanged: b1.p.hall_wine
+  OK   purely visual, no hidden physical relaxation: b1.p.hall_wine
+  OK   hardware follows actual full-open body: b1.p.hall_wine/-1
+  OK   hardware follows actual full-open body: b1.p.hall_wine/1
+  OK   hardware attached to moving body: b1.p.store_utility
+  OK   one rear knob, one rose, three hinge barrels: b1.p.store_utility
+  OK   same original knob mesh/material, original latch retained: b1.p.store_utility
+  OK   rear knob mirrored on actual back face: b1.p.store_utility
+  OK   original latch position unchanged: b1.p.store_utility
+  OK   original collision child and layer unchanged: b1.p.store_utility
+  OK   purely visual, no hidden physical relaxation: b1.p.store_utility
+  OK   hardware follows actual full-open body: b1.p.store_utility/-1
+  OK   hardware follows actual full-open body: b1.p.store_utility/1
+  OK   hardware attached to moving body: b1.p.hall_target
+  OK   one rear knob, one rose, three hinge barrels: b1.p.hall_target
+  OK   same original knob mesh/material, original latch retained: b1.p.hall_target
+  OK   rear knob mirrored on actual back face: b1.p.hall_target
+  OK   original latch position unchanged: b1.p.hall_target
+  OK   original collision child and layer unchanged: b1.p.hall_target
+  OK   purely visual, no hidden physical relaxation: b1.p.hall_target
+  OK   hardware follows actual full-open body: b1.p.hall_target/-1
+  OK   hardware follows actual full-open body: b1.p.hall_target/1
+  OK   hardware attached to moving body: b1.p.outside_utility
+  OK   one rear knob, one rose, three hinge barrels: b1.p.outside_utility
+  OK   same original knob mesh/material, original latch retained: b1.p.outside_utility
+  OK   rear knob mirrored on actual back face: b1.p.outside_utility
+  OK   original latch position unchanged: b1.p.outside_utility
+  OK   original collision child and layer unchanged: b1.p.outside_utility
+  OK   purely visual, no hidden physical relaxation: b1.p.outside_utility
+  OK   hardware follows actual full-open body: b1.p.outside_utility/-1
+  OK   hardware follows actual full-open body: b1.p.outside_utility/1
+  OK   original identities 37/30/46
+[DOOR-HARDWARE] checks=98 failed=0

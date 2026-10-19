@@ -1,0 +1,122 @@
+[
+  {
+    "id": "toilet-public-stand",
+    "region": "upper.bath",
+    "view": "stand",
+    "position": [
+      -6.35,
+      5.02,
+      -8.2
+    ],
+    "target": [
+      -7.25,
+      3.86,
+      -7.45
+    ]
+  },
+  {
+    "id": "toilet-public-crouch",
+    "region": "upper.bath",
+    "view": "crouch",
+    "position": [
+      -6.35,
+      4.38,
+      -8.2
+    ],
+    "target": [
+      -7.25,
+      3.86,
+      -7.45
+    ]
+  },
+  {
+    "id": "toilet-public-close",
+    "region": "upper.bath",
+    "view": "close",
+    "position": [
+      -6.8,
+      5.02,
+      -7.824999999999999
+    ],
+    "target": [
+      -7.25,
+      3.86,
+      -7.45
+    ]
+  },
+  {
+    "id": "toilet-public-reverse",
+    "region": "upper.bath",
+    "view": "reverse",
+    "position": [
+      -6.4,
+      5.02,
+      -8.3
+    ],
+    "target": [
+      -7.25,
+      3.86,
+      -7.45
+    ]
+  },
+  {
+    "id": "toilet-master-stand",
+    "region": "upper.master_bath",
+    "view": "stand",
+    "position": [
+      -2.4,
+      5.02,
+      3.65
+    ],
+    "target": [
+      -3.45,
+      3.86,
+      2.95
+    ]
+  },
+  {
+    "id": "toilet-master-crouch",
+    "region": "upper.master_bath",
+    "view": "crouch",
+    "position": [
+      -2.4,
+      4.38,
+      3.65
+    ],
+    "target": [
+      -3.45,
+      3.86,
+      2.95
+    ]
+  },
+  {
+    "id": "toilet-master-close",
+    "region": "upper.master_bath",
+    "view": "close",
+    "position": [
+      -2.925,
+      5.02,
+      3.3
+    ],
+    "target": [
+      -3.45,
+      3.86,
+      2.95
+    ]
+  },
+  {
+    "id": "toilet-master-reverse",
+    "region": "upper.master_bath",
+    "view": "reverse",
+    "position": [
+      -2.6,
+      5.02,
+      2.1
+    ],
+    "target": [
+      -3.45,
+      3.86,
+      2.95
+    ]
+  }
+]

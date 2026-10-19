@@ -1,0 +1,59 @@
+--- baseline/scripts/world/villa_furniture_kit.gd
++++ production/scripts/world/villa_furniture_kit.gd
+@@ -67,11 +67,55 @@
+     var mesh:=st.commit()
+     cache[key]=mesh
+     return mesh
++static func soft_box(size: Vector3, radius: float=.06) -> ArrayMesh:
++    # Rounded-box surface for pillows/mattresses only. Same exterior AABB and solids.
++    # Six 8x8 patches:768 triangles, smooth analytic normals, no displaced corners.
++    var key: String="soft:"+str(size)+":"+str(radius)
++    if cache.has(key):return cache[key]
++    var half:=size*.5
++    var r: float=minf(radius,minf(half.x,minf(half.y,half.z))*.85)
++    var core:=half-Vector3.ONE*r
++    var st:=SurfaceTool.new()
++    st.begin(Mesh.PRIMITIVE_TRIANGLES)
++    for axis in 3:
++        var a: int=(axis+1)%3
++        var b: int=(axis+2)%3
++        for sign in [-1.0,1.0]:
++            for u in 8:
++                for v in 8:
++                    var points: Array=[]
++                    var normals: Array=[]
++                    var uvs: Array=[]
++                    for cell in [Vector2(u,v),Vector2(u+1,v),Vector2(u+1,v+1),Vector2(u,v+1)]:
++                        var outer:=Vector3.ZERO
++                        outer[axis]=half[axis]*sign
++                        # Concentrate samples on the fillet, not the broad flat face.
++                        var ca: Array=[-half[a],-core[a]-r*.75,-core[a]-r*.35,-core[a],0.0,core[a],core[a]+r*.35,core[a]+r*.75,half[a]]
++                        var cb: Array=[-half[b],-core[b]-r*.75,-core[b]-r*.35,-core[b],0.0,core[b],core[b]+r*.35,core[b]+r*.75,half[b]]
++                        outer[a]=ca[int(cell.x)]
++                        outer[b]=cb[int(cell.y)]
++                        var center:=outer.clamp(-core,core)
++                        var normal: Vector3=(outer-center).normalized()
++                        points.append(center+normal*r)
++                        normals.append(normal)
++                        uvs.append(Vector2(cell.x/8.0,cell.y/8.0))
++                    for tri in [[0,1,2],[0,2,3]]:
++                        var ids: Array=tri.duplicate()
++                        if (points[ids[1]]-points[ids[0]]).cross(points[ids[2]]-points[ids[0]]).dot(normals[ids[0]])>0:
++                            ids.reverse()
++                        for id in ids:
++                            st.set_normal(normals[id])
++                            st.set_uv(uvs[id])
++                            st.add_vertex(points[id])
++    st.index()
++    var mesh:=st.commit()
++    cache[key]=mesh
++    return mesh
+ static func part(visual: Node3D, body: StaticBody3D,id: String,at: Vector3,size: Vector3,material: Material,solid: bool=true) -> MeshInstance3D:
+     var mesh:=MeshInstance3D.new()
+     mesh.name=id+"_%03d" % visual.get_child_count()
+     mesh.position=at
+-    mesh.mesh=bevel(size,.035 if id in ["Pillow","Mattress","Seat","Arm"] else .008)
++    mesh.mesh=soft_box(size) if id in ["Pillow","Mattress"] else bevel(size,.035 if id in ["Seat","Arm"] else .008)
+     mesh.material_override=material
+     visual.add_child(mesh)
+     mesh.set_meta("part_size",size)

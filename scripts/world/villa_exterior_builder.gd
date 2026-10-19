@@ -99,6 +99,9 @@ static func create(parent: Node3D) -> Dictionary:
         light.spot_angle=65.0
         light.spot_attenuation=1.0
         light.shadow_enabled=true
+        # R1-VIS-001: courtyard-only depth bias, isolated against normal/MSAA/shadow controls.
+        # Retain occlusion, normal bias, intensity, geometry and every other light unchanged.
+        if f[0]=="Courtyard":light.shadow_bias=.14
         light.set_meta("base_shadow",true)
         light.set_meta("art_light_group","practical")
         s.root.add_child(light)
@@ -108,5 +111,12 @@ static func create(parent: Node3D) -> Dictionary:
     s["exterior_spec"]=spec
     s["exterior_visual"]=root
     s["exterior_materials"]=m
+    s["b1_stair_finish"]=preload("res://scripts/world/villa_stair_finish.gd").apply(s)
+    s["platform_finish"]=preload("res://scripts/world/villa_platform_finish.gd").apply(s)
+    s["portal_visual_finish"]=preload("res://scripts/world/villa_portal_visual_finish.gd").apply(s)
+    s["door_hardware_finish"]=preload("res://scripts/world/villa_door_hardware_finish.gd").apply(s)
+    s["luminaire_finish"]=preload("res://scripts/world/villa_luminaire_finish.gd").apply(s)
+    s["site_context"]=preload("res://scripts/world/villa_site_context.gd").apply(s)
+    s["visual_quality_lease"]=preload("res://scripts/world/villa_visual_quality.gd").apply(s.root)
     return s
 static func bake(root: Node3D) -> Dictionary:return await Upper.bake(root)
