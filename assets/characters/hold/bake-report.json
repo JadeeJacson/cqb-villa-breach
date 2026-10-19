@@ -1,0 +1,87 @@
+{
+  "clips": [
+    {
+      "max_arm_target_error_m": 0.000000247556670274207,
+      "max_eye_axis_error_m": 0.0,
+      "max_wrist_turn_deg": 76.4377739828257,
+      "name": "ready_idle",
+      "passed": true,
+      "samples": 62
+    },
+    {
+      "max_arm_target_error_m": 0.000000120137002568299,
+      "max_eye_axis_error_m": 0.00000728738389758011,
+      "max_wrist_turn_deg": 69.1786147819903,
+      "name": "aim_idle",
+      "passed": true,
+      "samples": 62
+    },
+    {
+      "max_arm_target_error_m": 0.000000168751952855928,
+      "max_eye_axis_error_m": 0.0,
+      "max_wrist_turn_deg": 76.4377330016907,
+      "name": "walk_ready",
+      "passed": true,
+      "samples": 32
+    },
+    {
+      "max_arm_target_error_m": 0.000000163403996111811,
+      "max_eye_axis_error_m": 0.0,
+      "max_wrist_turn_deg": 77.6955464882944,
+      "name": "crouch_ready",
+      "passed": true,
+      "samples": 32
+    },
+    {
+      "max_arm_target_error_m": 0.000000163403996111811,
+      "max_eye_axis_error_m": 0.0,
+      "max_wrist_turn_deg": 77.6955464882944,
+      "name": "crouch_walk",
+      "passed": true,
+      "samples": 39
+    },
+    {
+      "max_arm_target_error_m": 0.000000247556670274207,
+      "max_eye_axis_error_m": 0.0,
+      "max_wrist_turn_deg": 76.4377739828257,
+      "name": "look_scan",
+      "passed": true,
+      "samples": 62
+    },
+    {
+      "max_arm_target_error_m": 0.000000159100864038919,
+      "max_eye_axis_error_m": 0.0000071302328799314,
+      "max_wrist_turn_deg": 69.8797746814272,
+      "name": "crouch_aim",
+      "passed": true,
+      "samples": 32
+    },
+    {
+      "max_arm_target_error_m": 0.0,
+      "max_eye_axis_error_m": 0.0,
+      "max_wrist_turn_deg": 0.0,
+      "name": "kneel_hands_up",
+      "passed": true,
+      "samples": 0
+    },
+    {
+      "max_arm_target_error_m": 0.0,
+      "max_eye_axis_error_m": 0.0,
+      "max_wrist_turn_deg": 0.0,
+      "name": "cuffed_idle",
+      "passed": true,
+      "samples": 0
+    },
+    {
+      "max_arm_target_error_m": 0.0,
+      "max_eye_axis_error_m": 0.0,
+      "max_wrist_turn_deg": 0.0,
+      "name": "finger_articulation",
+      "passed": true,
+      "samples": 0
+    }
+  ],
+  "failures": 0,
+  "fps": 30,
+  "production_actor_replaced": false
+}
