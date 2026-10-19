@@ -43,32 +43,6 @@
 细节、失败/警告、逐图记录及重建方式见 `docs/qa/character-v2-animation-authoring/README.md`（从制作目录回到仓库根路径）。
 
 
-## 2026-10-15：站定脚接触小片（PR #6）
-
-在远端 main b4889297e2d3ecf9ac008feb6901c4999ddc9f1f 上新增独立 standing_weight_shift：4秒、97个控件/变形骨关键姿态，骨盆左右各25mm、轻屈膝下沉45mm，双脚支撑保持；原 v2、v2_authoring_probes 资产与入口不改，生产 Enemy/Buddy/Hitboxes、地图、枪械、规则不改。164骨顺序/层级/rest/inverse-bind 与原交付精确一致。原生制作源308个驱动与四链IK保留；只另存 foot_contact.authoring.generated.blend 和 foot_contact.generated.blend，不声称完整LFS二进制源链。
-
-本轮实测：旧练习97姿态鞋顶点基线穿地58.12mm/支撑漂移42.24mm，保留失败；新源193姿态接触门禁通过，另开原生源8/0；干净Godot1111/0及缺模块/缺动作/错inverse-bind反例拒绝；另跑60Hz两循环481姿态2263/0，支撑最大漂移1.80mm、最大离地1.03mm、无穿地、循环骨骼位置误差0。Godot导入插值误差比Blender源大，仍在实现前冻结的2mm支撑漂移/离地门槛内，不扩大门槛。
-
-12张实际关键帧＋1张背景诊断＋8张连续播放时间序列联系表已逐张检查并记录；全身/脚近景各录制481帧两循环（60Hz离线时间推进），目检使用15Hz抽帧联系表，不宣称人类实时窗口观看或软件渲染达到60FPS。录像以标准自包含HTML嵌入压缩MP4入仓，完整PNG帧仅本地保留、逐帧SHA索引入仓。图形为Linux llvmpipe Compatibility、Dummy音频，每次V-Sync警告保留。
-
-观察入口 start-character-v2-foot-contact-lab.bat，或 scenes/labs/character_v2_foot_contact_lab.tscn；详细门槛、命令、失败与证据见 docs/qa/character-v2-foot-contact/README.md。本片仅站定重心/轻屈膝支撑，非通用接地、heel/toe roll、步态或站蹲转换；鞋服接缝仍粗糙，未作最终美术验收。站↔蹲、举手↔跪下依次另做一组可验收转换，枪械接口稳定后再做真正换弹；并行枪械PR #5已出现，不接管/重做模型。整栋别墅、入口、任务行为与服务翼PR #3优先级和历史保留。
-
-主游戏verify/ops/UI/Buddy全量、Windows4060、真实音频、真实瞄准、事件/换弹、命中区/布娃娃/LOD/生产整合未验收；旧原入口本轮没有重新跑59项，不借用旧计数。GitHub Checks读取本轮403，不能称平台CI通过；仍仅正常merge，不绕保护。
-
-
-## 2026-10-15：人物站立↔蹲下独立转换（PR #8）
-
-从 main eb34bcca 出发，先冻结门槛/基线再制作 stand_to_crouch、crouch_to_stand 各2秒；骨盆下移28cm/后移12cm、低点两膝约90.8度，双脚支撑。164变形骨rest/inverse-bind不变，308驱动/四链原生IK保留；双手随上体路径，不接武器、不替换生产Enemy/Buddy/Hitboxes或游戏规则。
-
-环境切换丢失未提交缓存后，从真实PR #8完整文本补丁和既有原生源缓存恢复；重建九模块SHA-256均与远端b5a1ce41精确一致，加载器Git blob亦一致。不是空源目录重建或完整Git克隆，未推本地合成历史。恢复后重新执行原生/烘焙门禁18/0、干净Godot4846/0及缺模块/缺clip/错inverse-bind反例拒绝；真实自动回调双循环3/0。Godot实际1008鞋顶点/20支撑顶点×481姿态：最深无穿地、最大支撑漂移0.646mm/离地0.825mm，骨盆降28cm，端点位置误差0、近衔接最大骨点移动0.319mm/1/60秒。原始2mm接触门槛未放宽。
-
-11张实际关键帧与8张时间序列联系表逐张复核；全身/脚各481帧真实渲染双循环，录像HTML及逐帧SHA入仓。目检为15Hz抽帧联系表，不冒称人类实时窗口观看或软件渲染60FPS。图形为Linux llvmpipe Compatibility、Dummy音频，V-Sync警告与恢复依赖失败均保留。
-
-入口start-character-v2-stand-crouch-lab.bat；门槛、命令、失败和证据见docs/qa/character-v2-stand-crouch/README.md。鞋服袖领裤脚仍粗糙，非最终美术/通用接地/生产状态机。举手↔跪下与真正换弹尚未制作验收；不接管并行服务翼#3或枪械模型，保留PR #5及原起居翼历史，整栋别墅/入口/任务行为优先级不变。
-
-主游戏verify/ops/UI/Buddy全量、Windows4060、真实音频、瞄准/换弹/游戏事件、命中区/布娃娃/LOD/生产整合与完整二进制LFS链未验收。GitHub Checks本轮403、commit status为零结果pending，不称平台CI成功、不绕保护，仅普通merge。人体CC0与插件代码许可沿用既有分离声明。
-
-
 ## 2026-10-15 追加：Character V2 × AK 动作联调（Draft）
 
 制作人已指定使用 AK；别墅由另一 agent 并行推进，本支线不修改其地图/任务/分支。工作分支 `feat/character-v2-ak-action-integration` 基于 PR #7 `4dca0e4`，以 PR #7 分支为 stacked Draft base；未合并 main，武器/人物原资源与生产 Enemy/Buddy/Hitboxes 未改。
@@ -104,3 +78,16 @@ GIF20fps/240帧与MP4原30fps/360帧均由同一真实帧序列生成，原生�
 - 结果：verify 4172/0；冷隔离验收通过且早 seat 变异体按预期失败；阶段二 81127/1915 原样通过、150mm 负例失败；手部 H1/H2/H4/H5 通过，**H3 ADS 袖口未达标（右0.568／左0.679，门槛0.70）**；真实 Godot 连续录制 330 帧审计通过（llvmpipe 软件渲染，唯一 warning 为 V-Sync）。
 - 换弹为 GDScript 标定时间轴 + IK，不是 Blender 烘焙；未借用旧第三人称换弹。详见 `docs/FPS-HANDS-RELOAD-STAGE3.md` 与 `docs/qa/fps-hands-reload/`。
 - 角色侧影响：仅第一人称手臂在既有骨架上加局部旋转 delta 与前臂扭转分配，未改骨架与蒙皮权重。
+
+
+## 2026-10-15：站定脚接触小片（PR #6）
+
+在远端 main b4889297e2d3ecf9ac008feb6901c4999ddc9f1f 上新增独立 standing_weight_shift：4秒、97个控件/变形骨关键姿态，骨盆左右各25mm、轻屈膝下沉45mm，双脚支撑保持；原 v2、v2_authoring_probes 资产与入口不改，生产 Enemy/Buddy/Hitboxes、地图、枪械、规则不改。164骨顺序/层级/rest/inverse-bind 与原交付精确一致。原生制作源308个驱动与四链IK保留；只另存 foot_contact.authoring.generated.blend 和 foot_contact.generated.blend，不声称完整LFS二进制源链。
+
+本轮实测：旧练习97姿态鞋顶点基线穿地58.12mm/支撑漂移42.24mm，保留失败；新源193姿态接触门禁通过，另开原生源8/0；干净Godot1111/0及缺模块/缺动作/错inverse-bind反例拒绝；另跑60Hz两循环481姿态2263/0，支撑最大漂移1.80mm、最大离地1.03mm、无穿地、循环骨骼位置误差0。Godot导入插值误差比Blender源大，仍在实现前冻结的2mm支撑漂移/离地门槛内，不扩大门槛。
+
+12张实际关键帧＋1张背景诊断＋8张连续播放时间序列联系表已逐张检查并记录；全身/脚近景各录制481帧两循环（60Hz离线时间推进），目检使用15Hz抽帧联系表，不宣称人类实时窗口观看或软件渲染达到60FPS。录像以标准自包含HTML嵌入压缩MP4入仓，完整PNG帧仅本地保留、逐帧SHA索引入仓。图形为Linux llvmpipe Compatibility、Dummy音频，每次V-Sync警告保留。
+
+观察入口 start-character-v2-foot-contact-lab.bat，或 scenes/labs/character_v2_foot_contact_lab.tscn；详细门槛、命令、失败与证据见 docs/qa/character-v2-foot-contact/README.md。本片仅站定重心/轻屈膝支撑，非通用接地、heel/toe roll、步态或站蹲转换；鞋服接缝仍粗糙，未作最终美术验收。站↔蹲、举手↔跪下依次另做一组可验收转换，枪械接口稳定后再做真正换弹；并行枪械PR #5已出现，不接管/重做模型。整栋别墅、入口、任务行为与服务翼PR #3优先级和历史保留。
+
+主游戏verify/ops/UI/Buddy全量、Windows4060、真实音频、真实瞄准、事件/换弹、命中区/布娃娃/LOD/生产整合未验收；旧原入口本轮没有重新跑59项，不借用旧计数。GitHub Checks读取本轮403，不能称平台CI通过；仍仅正常merge，不绕保护。
