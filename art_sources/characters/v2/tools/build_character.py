@@ -9,6 +9,18 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 HOLD_FORWARD_M=.05
 HOLD_TORSO_YAW_DEG=-14
 READY_PITCH_DEG=12
+import os
+# Skeleton V3 stage 1 (plan items 1+2): forearm twist redistribution and the
+# previously frozen joint channels. Off by default so the committed V2 output
+# stays reproducible; CQB_V3_STAGE1=1 writes a separate *_twist_channels build.
+V3_STAGE1=os.environ.get('CQB_V3_STAGE1')=='1'
+TWIST_SHARES={'lowerarm01':.35,'lowerarm02':.55,'wrist':.10}
+SPINE_SHARES=[('spine05',.10),('spine04',.15),('spine03',.30),('spine02',.25),('spine01',.20)]
+# Lean pivots at/above spine03 (V2's single lean joint) so the chest never
+# moves forward into the shouldered stock; yaw uses the full chain.
+LEAN_SHARES={'spine03':.35,'spine02':.35,'spine01':.30}
+NECK_SHARES=[('neck01',.25),('neck02',.25),('neck03',.15),('head',.35)]
+OUT_STEM='buddy_v2_twist_channels' if V3_STAGE1 else 'buddy_v2'
 bpy.ops.wm.open_mainfile(filepath=str(ROOT/'source/foundation.generated.blend'))
 arm=next(o for o in bpy.data.objects if o.type=='ARMATURE'); human=next(o for o in bpy.data.objects if o.type=='MESH')
 arm.name='CQB_CharacterRig'; human.name='AnatomyReference'
@@ -499,6 +511,74 @@ def safe_index(q_hand,weapon_q):
   wanted=weapon_q@Vector((-.015,-1,.035 if segment==1 else .005)).normalized()
   pose_bone_orientation(name,pb.head.copy(),current.rotation_difference(wanted)@q_hand)
 
+# ---- Skeleton V3 stage 1 helpers -------------------------------------------
+def world_rotate(name,axis,angle):
+ # Rotate a pose bone about a world (armature-space) axis through its own head.
+ if abs(angle)<1e-9:return
+ p=arm.pose.bones[name];m=p.matrix.copy()
+ p.matrix=Matrix.Translation(m.translation)@Quaternion(Vector(axis).normalized(),angle).to_matrix().to_4x4()@m.to_3x3().to_4x4()
+ bpy.context.view_layer.update()
+
+def axial_twist(name):
+ q=arm.pose.bones[name].matrix_basis.to_quaternion()
+ a=2*math.atan2(q.y,q.w)
+ return (a+pi)%(2*pi)-pi
+
+WRIST_TWIST_CLEARANCE_LIMIT=math.radians(22)
+def distribute_forearm_twist(side,target,q,clearance_limited=False):
+ # The analytical IK uses minimal-rotation bones, so most pronation /
+ # supination lands on wrist.* (up to ~174 deg). Take the signed forearm
+ # total T = twist(lowerarm01)+twist(lowerarm02)+twist(wrist) and re-split it
+ # 35/55/10 by rotating both forearm segments about the forearm line (their
+ # heads stay on it), then re-impose the identical wrist world frame: the hand
+ # does not move; only the roll is spread along the forearm.
+ w='wrist.'+side;l1='lowerarm01.'+side;l2='lowerarm02.'+side
+ t1,t2,tw=axial_twist(l1),axial_twist(l2),axial_twist(w);T=t1+t2+tw
+ d1=TWIST_SHARES['lowerarm01']*T-t1;d2=TWIST_SHARES['lowerarm02']*T-t2;want_w=TWIST_SHARES['wrist']*T
+ if clearance_limited:
+  # Right (trigger) forearm sits millimetres under the shouldered stock: a full
+  # 35/55/10 re-split rolls the sleeve/cuff into it (clearance run 2/3). Move
+  # only the excess above the wrist limit, into lowerarm02 alone.
+  d1=0;want_w=max(-WRIST_TWIST_CLEARANCE_LIMIT,min(WRIST_TWIST_CLEARANCE_LIMIT,tw));d2=tw-want_w
+ if abs(d1)+abs(d2)<1e-5:return
+ axis=(arm.pose.bones[l2].tail-arm.pose.bones[l1].head).normalized()
+ saved={n:arm.pose.bones[n].matrix.copy() for n in (l1,l2)}
+ def apply(sign):
+  for n,m in saved.items():arm.pose.bones[n].matrix=m
+  bpy.context.view_layer.update()
+  world_rotate(l1,axis,sign*d1)
+  arm.pose.bones[l2].matrix=Matrix.Translation(saved[l2].translation)@Quaternion(axis,sign*(d1+d2)).to_matrix().to_4x4()@saved[l2].to_3x3().to_4x4()
+  bpy.context.view_layer.update()
+  pose_bone_orientation(w,target,q)
+  return abs(axial_twist(w)-want_w)
+ if apply(1)>apply(-1):pass
+ else:apply(1)
+
+FORWARD=Vector((0,-1,0));UP=Vector((0,0,1))
+def girdle(side,elevate_deg,protract_deg):
+ # Absolute per-frame LOCAL targets (reset() zeroes every bone first): no
+ # drift, and identical values across clips share one glTF accessor.
+ for name,share in (('clavicle.'+side,1.0),('shoulder01.'+side,.35)):
+  bone=arm.data.bones[name];d=(bone.tail_local-bone.head_local).normalized();inv=bone.matrix_local.to_3x3().inverted()
+  q=Quaternion()
+  ax=d.cross(UP)
+  if ax.length>.05:q=Quaternion(inv@ax.normalized(),math.radians(elevate_deg*share))@q
+  ax=d.cross(FORWARD)
+  if ax.length>.05:q=Quaternion(inv@ax.normalized(),math.radians(protract_deg*share))@q
+  arm.pose.bones[name].rotation_quaternion=q
+ bpy.context.view_layer.update()
+
+def metacarpal_arch(side,degs):
+ # Palm cupping: ring/little metacarpals fold toward the palm more than the
+ # index; applied before the phalanges so finger contact solvers see it.
+ dorsal=handframes[side][1]
+ for i,deg in enumerate(degs,1):
+  pb=arm.pose.bones['metacarpal%d.%s'%(i,side)]
+  fwd=(pb.bone.tail_local-pb.bone.head_local).normalized();ax=fwd.cross(-dorsal)
+  if ax.length<.01:continue
+  pb.rotation_quaternion=Quaternion(pb.bone.matrix_local.to_3x3().inverted()@ax.normalized(),math.radians(deg))
+ bpy.context.view_layer.update()
+
 def pose(kind,t=0):
  reset();phase=t*2*pi
  drop=.025 if kind=='walk' else 0;back=0
@@ -509,19 +589,39 @@ def pose(kind,t=0):
  arm.pose.bones['pelvis'].matrix=m
  lean=10 if drop>.1 else 3
  if kind in ['kneel','cuffed']:lean=0
- arm.pose.bones['spine03'].rotation_quaternion=Quaternion((1,0,0),math.radians(lean))
+ if V3_STAGE1:
+  breath=0  # static: keeps the animation module under the 880 KB delivery cap
+  if kind=='kneel':lean=3  # same as finger_articulation: shared static tracks
+  if kind=='cuffed':lean=5
+  for n,_ in SPINE_SHARES:arm.pose.bones[n].rotation_quaternion=Quaternion((1,0,0),math.radians((lean+breath)*LEAN_SHARES.get(n,0)))
+ else:arm.pose.bones['spine03'].rotation_quaternion=Quaternion((1,0,0),math.radians(lean))
  bpy.context.view_layer.update()
  armed=kind not in ['kneel','cuffed','finger']
  body_yaw=math.radians(HOLD_TORSO_YAW_DEG) if armed else 0
  # World-up yaw, around the upper spine's own pivot; never translate the
  # complete mesh to fake a shoulder pocket. Counter-yaw the head separately.
- p=arm.pose.bones['spine03'];m=p.matrix.copy()
- p.matrix=Matrix.Translation(m.translation)@Quaternion((0,0,1),body_yaw).to_matrix().to_4x4()@m.to_3x3().to_4x4()
- bpy.context.view_layer.update()
- p=arm.pose.bones['neck02'];m=p.matrix.copy()
  scan=.18*sin(phase) if kind=='look' else 0
- p.matrix=Matrix.Translation(m.translation)@Quaternion((0,0,1),-body_yaw+scan).to_matrix().to_4x4()@m.to_3x3().to_4x4()
- bpy.context.view_layer.update()
+ if V3_STAGE1:
+  # Yaw and head counter-yaw spread root->tip; each share is incremental in
+  # world space, so the chain total equals the original single-joint value.
+  for n,share in SPINE_SHARES:world_rotate(n,(0,0,1),body_yaw*share)
+  nod=-math.radians(.55*lean)
+  for n,share in NECK_SHARES:
+   # Local (rest-axis) yaw/nod so static shares stay static; the animated
+   # scan stays on neck02 only, as in V2 (keeps the module under 880 KB).
+   inv=arm.data.bones[n].matrix_local.to_3x3().inverted()
+   arm.pose.bones[n].rotation_quaternion=Quaternion(inv@Vector((0,0,1)),-body_yaw*share+(scan if n=='neck02' else 0))@Quaternion(inv@Vector((1,0,0)),nod*share)
+  bpy.context.view_layer.update()
+  for s_ in ['L','R']:
+   el,pr={'kneel':(16,4),'cuffed':(-5,-9),'finger':(4,2)}.get(kind,((3,9) if s_=='L' else (2,-2)) if armed else (1,1))  # R: slight retraction keeps the stock pocket clear
+   girdle(s_,el,pr)
+ else:
+  p=arm.pose.bones['spine03'];m=p.matrix.copy()
+  p.matrix=Matrix.Translation(m.translation)@Quaternion((0,0,1),body_yaw).to_matrix().to_4x4()@m.to_3x3().to_4x4()
+  bpy.context.view_layer.update()
+  p=arm.pose.bones['neck02'];m=p.matrix.copy()
+  p.matrix=Matrix.Translation(m.translation)@Quaternion((0,0,1),-body_yaw+scan).to_matrix().to_4x4()@m.to_3x3().to_4x4()
+  bpy.context.view_layer.update()
  pitch=READY_PITCH_DEG if kind in ['ready','look','walk'] else 7 if kind in ['crouch','crouch_walk'] else 0
  weapon_q=Quaternion((1,0,0),math.radians(pitch))
  # Keep low-ready away from the carrier/radio rather than translating back
@@ -553,6 +653,14 @@ def pose(kind,t=0):
   q=hand_orientation(s,kind)
   if armed:q=weapon_q@q
   pose_bone_orientation('wrist.'+s,target,q)
+  if V3_STAGE1:
+   # aim/crouch right forearm: ANY roll of lowerarm02 puts the cuff into the
+   # stock (clearance run 4, 17 deg already fails), so it keeps V2's wrist
+   # twist (38-39 deg) and is reported as an open gate failure, not hidden.
+   if not (s=='R' and kind in ['aim','crouch','crouch_walk']):
+    distribute_forearm_twist(s,target,q,clearance_limited=(s=='R' and armed))
+   arch={'kneel':(2,3,5,7),'cuffed':(2,3,5,7),'finger':(2,3,5,7)}.get(kind,((2,3,6,9) if s=='R' else (2,3,5,8)))
+   metacarpal_arch(s,arch)
   fingers(s,.0 if kind=='kneel' else .22 if kind=='cuffed' else 1.4*(.5-.5*cos(phase)) if kind=='finger' else (.85 if s=='R' else .48),trigger_mode=kind not in ['finger','kneel','cuffed'])
   if s=='L' and armed:support_fingers(q,weapon_q)
   if s=='R' and armed:
@@ -645,18 +753,18 @@ arm.animation_data.action=bpy.data.actions['ready_idle'];bpy.context.scene.frame
 cuffobj.hide_render=True
 # Source and import metadata are factual, not a completion claim for game integration.
 meta={'schema_version':1,'name':'CQB tactical buddy V2 study','anatomical_height_m':1.8,'source':'MPFB2 v2.0.18 CC0 assets','source_commit':'d0a32e57a7f915cb2f2b95410e2117648c7bbb7e','deformation_bones':[b.name for b in arm.data.bones if b.use_deform],'authoring_handles':[b.name for b in arm.data.bones if not b.use_deform],'clips':[{ 'name':a,'intent':k,'seconds':s} for a,k,s in clips],'semantic_bones':{'motion_root':'root','pelvis':'pelvis','head':'head','right_hand':'wrist.R','left_hand':'wrist.L','right_foot':'foot.R','left_foot':'foot.L'},'weapon_visibility':{'kneel_hands_up':False,'cuffed_idle':False,'finger_articulation':False},'limits':['Standalone character study, not integrated with Enemy/Buddy/Hitboxes','Generate the separate native limb-authoring source with add_authoring_rig.py; the baked base contains bare handles','No facial rig, ragdoll, full reload/interaction library or target GPU performance acceptance','Gameplay transitions, events and exact eye/optic alignment remain unaccepted']}
-(ROOT/'runtime/character_definition.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2))
+(ROOT/('runtime/character_definition.json' if not V3_STAGE1 else 'runtime/character_definition_twist_channels.json')).write_text(json.dumps(meta,ensure_ascii=False,indent=2))
 meta['hold_fit']={'weapon_forward_m':HOLD_FORWARD_M,'upper_body_yaw_deg':HOLD_TORSO_YAW_DEG,'low_ready_pitch_deg':READY_PITCH_DEG,'index_finger':'extended outside trigger guard','grip_solver':'anatomical MCP contact with shared rigid weapon frame'}
 arm.rotation_euler.z=pi
 meta['coordinate_system']={'unit':'metre','blender_up':'Z','blender_forward':'+Y','godot_up':'Y','godot_forward':'-Z'}
-(ROOT/'runtime/character_definition.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2))
+(ROOT/('runtime/character_definition.json' if not V3_STAGE1 else 'runtime/character_definition_twist_channels.json')).write_text(json.dumps(meta,ensure_ascii=False,indent=2))
 # All output images are embedded for the transport GLB; the source packs its own textures.
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'source/buddy_v2.generated.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/('source/'+OUT_STEM+'.generated.blend')),compress=True)
 bpy.ops.object.select_all(action='DESELECT');arm.select_set(True)
 for o in export_objs:o.select_set(True)
 bpy.context.view_layer.objects.active=arm
-bpy.ops.export_scene.gltf(filepath=str(ROOT/'runtime/buddy_v2.glb'),export_format='GLB',use_selection=True,export_yup=True,export_skins=True,export_animations=True,export_def_bones=True,export_animation_mode='ACTIONS',export_optimize_animation_size=True)
-summary={'objects':len(export_objs),'vertices':sum(len(o.data.vertices) for o in export_objs),'triangles':sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in export_objs),'deformation_bones':len(meta['deformation_bones']),'authoring_handles':len(meta['authoring_handles']),'clips':len(clips),'glb_bytes':(ROOT/'runtime/buddy_v2.glb').stat().st_size}
-(ROOT/'runtime/build_summary.json').write_text(json.dumps(summary,indent=2))
+bpy.ops.export_scene.gltf(filepath=str(ROOT/('runtime/'+OUT_STEM+'.glb')),export_format='GLB',use_selection=True,export_yup=True,export_skins=True,export_animations=True,export_def_bones=True,export_animation_mode='ACTIONS',export_optimize_animation_size=True)
+summary={'objects':len(export_objs),'vertices':sum(len(o.data.vertices) for o in export_objs),'triangles':sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in export_objs),'deformation_bones':len(meta['deformation_bones']),'authoring_handles':len(meta['authoring_handles']),'clips':len(clips),'glb_bytes':(ROOT/('runtime/'+OUT_STEM+'.glb')).stat().st_size}
+(ROOT/('runtime/build_summary.json' if not V3_STAGE1 else 'runtime/build_summary_twist_channels.json')).write_text(json.dumps(summary,indent=2))
 print('CHARACTER_V2_BUILD_DONE',json.dumps(summary))

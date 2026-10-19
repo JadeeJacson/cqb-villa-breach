@@ -1,0 +1,289 @@
+{
+ "clips": {
+  "aim_idle": {
+   "max_axial_twist_deg": {
+    "lowerarm01.L": 49.49,
+    "baseline_lowerarm01.L": 23.48,
+    "lowerarm02.L": 77.77,
+    "baseline_lowerarm02.L": 2.82,
+    "wrist.L": 9.35,
+    "baseline_wrist.L": 159.73,
+    "lowerarm01.R": 64.2,
+    "baseline_lowerarm01.R": 70.1,
+    "lowerarm02.R": 3.73,
+    "baseline_lowerarm02.R": 3.74,
+    "wrist.R": 40.26,
+    "baseline_wrist.R": 38.77
+   },
+   "hand_delta_mm": 0.0009,
+   "hand_delta_deg": 0,
+   "missing_channels": [],
+   "spine_max_share": 0.3,
+   "head_share": 0.35,
+   "clavicle_deg": {
+    "L": 9.5,
+    "R": 2.82
+   },
+   "metacarpal_deg": {
+    "metacarpal3.L": 5.0,
+    "metacarpal4.L": 8.0,
+    "metacarpal3.R": 6.0,
+    "metacarpal4.R": 9.0
+   }
+  },
+  "crouch_ready": {
+   "max_axial_twist_deg": {
+    "lowerarm01.L": 51.88,
+    "baseline_lowerarm01.L": 29.64,
+    "lowerarm02.L": 81.53,
+    "baseline_lowerarm02.L": 3.26,
+    "wrist.L": 8.53,
+    "baseline_wrist.L": 173.85,
+    "lowerarm01.R": 75.24,
+    "baseline_lowerarm01.R": 85.7,
+    "lowerarm02.R": 3.84,
+    "baseline_lowerarm02.R": 3.81,
+    "wrist.R": 41.31,
+    "baseline_wrist.R": 38.43
+   },
+   "hand_delta_mm": 0.0005,
+   "hand_delta_deg": 0,
+   "missing_channels": [],
+   "spine_max_share": 0.303,
+   "head_share": 0.35,
+   "clavicle_deg": {
+    "L": 9.5,
+    "R": 2.82
+   },
+   "metacarpal_deg": {
+    "metacarpal3.L": 5.0,
+    "metacarpal4.L": 8.0,
+    "metacarpal3.R": 6.0,
+    "metacarpal4.R": 9.0
+   }
+  },
+  "crouch_walk": {
+   "max_axial_twist_deg": {
+    "lowerarm01.L": 51.88,
+    "baseline_lowerarm01.L": 29.64,
+    "lowerarm02.L": 81.53,
+    "baseline_lowerarm02.L": 3.26,
+    "wrist.L": 8.53,
+    "baseline_wrist.L": 173.85,
+    "lowerarm01.R": 75.24,
+    "baseline_lowerarm01.R": 85.7,
+    "lowerarm02.R": 3.84,
+    "baseline_lowerarm02.R": 3.81,
+    "wrist.R": 41.31,
+    "baseline_wrist.R": 38.43
+   },
+   "hand_delta_mm": 0.0005,
+   "hand_delta_deg": 0,
+   "missing_channels": [],
+   "spine_max_share": 0.303,
+   "head_share": 0.35,
+   "clavicle_deg": {
+    "L": 9.5,
+    "R": 2.82
+   },
+   "metacarpal_deg": {
+    "metacarpal3.L": 5.0,
+    "metacarpal4.L": 8.0,
+    "metacarpal3.R": 6.0,
+    "metacarpal4.R": 9.0
+   }
+  },
+  "cuffed_idle": {
+   "max_axial_twist_deg": {
+    "lowerarm01.L": 31.51,
+    "baseline_lowerarm01.L": 61.12,
+    "lowerarm02.L": 49.52,
+    "baseline_lowerarm02.L": 2.43,
+    "wrist.L": 11.03,
+    "baseline_wrist.L": 145.52,
+    "lowerarm01.R": 31.51,
+    "baseline_lowerarm01.R": 61.12,
+    "lowerarm02.R": 49.52,
+    "baseline_lowerarm02.R": 2.43,
+    "wrist.R": 11.03,
+    "baseline_wrist.R": 145.52
+   },
+   "hand_delta_mm": 0.0008,
+   "hand_delta_deg": 0,
+   "missing_channels": [],
+   "spine_max_share": 0.35,
+   "head_share": 0.35,
+   "clavicle_deg": {
+    "L": 10.32,
+    "R": 10.32
+   },
+   "metacarpal_deg": {
+    "metacarpal3.L": 5.0,
+    "metacarpal4.L": 7.0,
+    "metacarpal3.R": 5.0,
+    "metacarpal4.R": 7.0
+   }
+  },
+  "finger_articulation": {
+   "max_axial_twist_deg": {
+    "lowerarm01.L": 7.99,
+    "baseline_lowerarm01.L": 20.77,
+    "lowerarm02.L": 12.56,
+    "baseline_lowerarm02.L": 1.56,
+    "wrist.L": 2.02,
+    "baseline_wrist.L": 43.04,
+    "lowerarm01.R": 7.99,
+    "baseline_lowerarm01.R": 20.77,
+    "lowerarm02.R": 12.56,
+    "baseline_lowerarm02.R": 1.56,
+    "wrist.R": 2.02,
+    "baseline_wrist.R": 43.04
+   },
+   "hand_delta_mm": 0.0039,
+   "hand_delta_deg": 0,
+   "missing_channels": [],
+   "spine_max_share": 0.35,
+   "head_share": 0.35,
+   "clavicle_deg": {
+    "L": 4.48,
+    "R": 4.48
+   },
+   "metacarpal_deg": {
+    "metacarpal3.L": 5.0,
+    "metacarpal4.L": 7.0,
+    "metacarpal3.R": 5.0,
+    "metacarpal4.R": 7.0
+   }
+  },
+  "kneel_hands_up": {
+   "max_axial_twist_deg": {
+    "lowerarm01.L": 4.29,
+    "baseline_lowerarm01.L": 45.51,
+    "lowerarm02.L": 6.74,
+    "baseline_lowerarm02.L": 2.62,
+    "wrist.L": 2.29,
+    "baseline_wrist.L": 28.37,
+    "lowerarm01.R": 4.29,
+    "baseline_lowerarm01.R": 45.51,
+    "lowerarm02.R": 6.74,
+    "baseline_lowerarm02.R": 2.62,
+    "wrist.R": 2.29,
+    "baseline_wrist.R": 28.37
+   },
+   "hand_delta_mm": 0.001,
+   "hand_delta_deg": 0,
+   "missing_channels": [],
+   "spine_max_share": 0.35,
+   "head_share": 0.35,
+   "clavicle_deg": {
+    "L": 16.51,
+    "R": 16.51
+   },
+   "metacarpal_deg": {
+    "metacarpal3.L": 5.0,
+    "metacarpal4.L": 7.0,
+    "metacarpal3.R": 5.0,
+    "metacarpal4.R": 7.0
+   }
+  },
+  "look_scan": {
+   "max_axial_twist_deg": {
+    "lowerarm01.L": 46.16,
+    "baseline_lowerarm01.L": 25.34,
+    "lowerarm02.L": 72.54,
+    "baseline_lowerarm02.L": 2.42,
+    "wrist.L": 9.58,
+    "baseline_wrist.L": 152.29,
+    "lowerarm01.R": 21.96,
+    "baseline_lowerarm01.R": 25.12,
+    "lowerarm02.R": 38.0,
+    "baseline_lowerarm02.R": 3.69,
+    "wrist.R": 17.52,
+    "baseline_wrist.R": 56.0
+   },
+   "hand_delta_mm": 0.0006,
+   "hand_delta_deg": 0,
+   "missing_channels": [],
+   "spine_max_share": 0.3,
+   "head_share": 0.35,
+   "clavicle_deg": {
+    "L": 9.5,
+    "R": 2.82
+   },
+   "metacarpal_deg": {
+    "metacarpal3.L": 5.0,
+    "metacarpal4.L": 8.0,
+    "metacarpal3.R": 6.0,
+    "metacarpal4.R": 9.0
+   }
+  },
+  "ready_idle": {
+   "max_axial_twist_deg": {
+    "lowerarm01.L": 46.16,
+    "baseline_lowerarm01.L": 25.34,
+    "lowerarm02.L": 72.54,
+    "baseline_lowerarm02.L": 2.42,
+    "wrist.L": 9.58,
+    "baseline_wrist.L": 152.29,
+    "lowerarm01.R": 21.96,
+    "baseline_lowerarm01.R": 25.12,
+    "lowerarm02.R": 38.0,
+    "baseline_lowerarm02.R": 3.69,
+    "wrist.R": 17.52,
+    "baseline_wrist.R": 56.0
+   },
+   "hand_delta_mm": 0.0006,
+   "hand_delta_deg": 0,
+   "missing_channels": [],
+   "spine_max_share": 0.3,
+   "head_share": 0.35,
+   "clavicle_deg": {
+    "L": 9.5,
+    "R": 2.82
+   },
+   "metacarpal_deg": {
+    "metacarpal3.L": 5.0,
+    "metacarpal4.L": 8.0,
+    "metacarpal3.R": 6.0,
+    "metacarpal4.R": 9.0
+   }
+  },
+  "walk_ready": {
+   "max_axial_twist_deg": {
+    "lowerarm01.L": 46.16,
+    "baseline_lowerarm01.L": 25.34,
+    "lowerarm02.L": 72.54,
+    "baseline_lowerarm02.L": 2.42,
+    "wrist.L": 9.58,
+    "baseline_wrist.L": 152.29,
+    "lowerarm01.R": 21.96,
+    "baseline_lowerarm01.R": 25.12,
+    "lowerarm02.R": 38.0,
+    "baseline_lowerarm02.R": 3.69,
+    "wrist.R": 17.52,
+    "baseline_wrist.R": 56.0
+   },
+   "hand_delta_mm": 0.0007,
+   "hand_delta_deg": 0,
+   "missing_channels": [],
+   "spine_max_share": 0.3,
+   "head_share": 0.35,
+   "clavicle_deg": {
+    "L": 9.5,
+    "R": 2.82
+   },
+   "metacarpal_deg": {
+    "metacarpal3.L": 5.0,
+    "metacarpal4.L": 8.0,
+    "metacarpal3.R": 6.0,
+    "metacarpal4.R": 9.0
+   }
+  }
+ },
+ "failures": [
+  "aim_idle: wrist.R twist 40.26",
+  "crouch_ready: wrist.R twist 41.31",
+  "crouch_walk: wrist.R twist 41.31"
+ ],
+ "pass": false
+}
