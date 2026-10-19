@@ -37,5 +37,73 @@
     ],
     "source": "Actual Godot4.7.2 death weapon release. 60Hz physics, every 4 steps, no interpolated/generated motion.",
     "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-standing-damping-ON-stage06-WIP.gif",
+    "bytes": 470339,
+    "sha256": "85771d7757e8126633c17cba12fcea7f0877f92e6a1ff8d4b6184175386e9a96",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 60Hz; every4 physics steps; 15fps; no generated/interpolated motion",
+    "logic_commit": "d0152a93353181f76fc5b31dc1afc2f09a5128f9",
+    "sample": 0,
+    "damping": true,
+    "final_stop": "timeout_forced",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-standing-damping-OFF-stage06-WIP.gif",
+    "bytes": 451020,
+    "sha256": "6af8186a3dcdfe886e746401d993f765ded4aeaee19958330f913c047e9c679b",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 60Hz; every4 physics steps; 15fps; no generated/interpolated motion",
+    "logic_commit": "d0152a93353181f76fc5b31dc1afc2f09a5128f9",
+    "sample": 0,
+    "damping": false,
+    "final_stop": "timeout_forced",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-walking-damping-ON-stage06-WIP.gif",
+    "bytes": 565696,
+    "sha256": "384ac481bfe8a66525499f3343ac0f1ee610b519f51e7984a30327e8ccafbfa9",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 60Hz; every4 physics steps; 15fps; no generated/interpolated motion",
+    "logic_commit": "d0152a93353181f76fc5b31dc1afc2f09a5128f9",
+    "sample": 2,
+    "damping": true,
+    "final_stop": "timeout_forced",
+    "WIP": true
+  },
+  {
+    "name": "v2-ragdoll-stairs-damping-ON-stage06-WIP.gif",
+    "bytes": 444875,
+    "sha256": "253224d7dd4c976170b03b4b8502ad21cb95174fb534b1849116b97c0fd84429",
+    "frames": 84,
+    "duration_ms": 5600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot4.7.2 60Hz; every4 physics steps; 15fps; no generated/interpolated motion",
+    "logic_commit": "d0152a93353181f76fc5b31dc1afc2f09a5128f9",
+    "sample": 4,
+    "damping": true,
+    "final_stop": "timeout_forced",
+    "WIP": true
   }
 ]
