@@ -169,11 +169,11 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
         PhysicsServer3D.body_set_enable_continuous_collision_detection(body.get_rid(), true)
         bodies[String(entry.part)] = body
     _bind_joints_current_pose()
-    # Only non-adjacent arm/torso pairs collide. Adjacent joints deliberately
+    # Only non-adjacent arm/torso and opposite-leg pairs collide. Adjacent joints deliberately
     # overlap and must remain excluded; enabling the full skeleton explodes it.
     for part in bodies:
         for other_part in bodies:
-            if part != other_part and not arm_torso_pair(part, other_part):
+            if part != other_part and not self_collision_pair(part, other_part):
                 bodies[part].add_collision_exception_with(bodies[other_part])
     # This private layer must not turn different corpses into colliding piles.
     # Configure-time cross-controller exclusions keep the original isolation.
@@ -213,6 +213,15 @@ static func arm_torso_pair(a: String, b: String) -> bool:
     if not b in ["pelvis", "abdomen", "chest"]:return false
     if a.begins_with("forearm_") or a.begins_with("hand_"):return true
     return a.begins_with("upperarm_") and b != "chest"
+
+static func leg_pair(a: String, b: String) -> bool:
+    # Keep each hip/knee/ankle chain excluded. Only opposite legs must separate.
+    var left := ["thigh_L", "shin_L", "foot_L"]
+    var right := ["thigh_R", "shin_R", "foot_R"]
+    return (a in left and b in right) or (b in left and a in right)
+
+static func self_collision_pair(a: String, b: String) -> bool:
+    return arm_torso_pair(a, b) or leg_pair(a, b)
 
 func _bind_joints_current_pose() -> void:
     # PhysicalBone stores parent-local joint frames at construction time.
