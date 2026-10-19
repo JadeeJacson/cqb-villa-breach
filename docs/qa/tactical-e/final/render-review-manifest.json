@@ -1,0 +1,29 @@
+{
+  "description": "Lossy JPEG review copies at native 1280x720; NOT original PNG bytes. Original PNG hashes retained in render summary; rerun the graphical fixture to recreate native captures.",
+  "source_commit": "a0f2dad4ad51497b21885d19717911adfd21b117",
+  "jpeg_sha256": {
+    "01-dark-normal.jpg": "8f3e68f4f1cd561ce516d3d73b9a9c0ddf222afb8afb37dafc933ed78eb8e562",
+    "02-dark-nvg.jpg": "44704965ecc60095d0850c745fc7c785cf4ae06159c23f9fe46c11e559390158",
+    "03-bright-nvg.jpg": "4b4fef16b97685de367449ee8b2c55c8c392142e8da3c34b64035948c4eecb50",
+    "04-flash-nvg.jpg": "89d825665a238c00be6ac539723c744342ccf8d69afaaa843db49c4fb251868a",
+    "05-recovered-nvg.jpg": "3b4067bd169d594f415c0ca1a08590d3135ae1b234054fdf6021c8e7d0bcb0c3",
+    "06-settings.jpg": "58d66fec54d7c680c6a2c5d7643afd16e19b59cb79474a55899209ff2638f470",
+    "07-throw-pin.jpg": "c0ba51e6270e7045cf94036e5f2aa72640a36c29f3ee12c7aa56a709a58b30fa",
+    "08-throw-release.jpg": "93ad6fc88964f25a65ced181441110258f043e49294e51dd872229e35fc13e83",
+    "09-throw-recovered.jpg": "4d3558c7fb2923247b8b195ad58a2e11dbff1472d12542dac46a0f57be84700b"
+  },
+  "original_png_sha256": {
+    "01-dark-normal.png": "6d40665950cfd2c4ea188c5dd43aa5a2ec540e889627891615e733ff46c5482a",
+    "02-dark-nvg.png": "92f8040888098e6e3db848509b09108c090218d17e8025113ff618214843d6d7",
+    "03-bright-nvg.png": "bee1114eb9b4177141896d57e5aae8adccdef31704895d7379d61252c4574fdd",
+    "04-flash-nvg.png": "2bc3d73ddb6c8533a84a8bef0efda771b73be66f48a5c8a229c07bd916b2f5c6",
+    "05-recovered-nvg.png": "4934de41bc4c7623680da866413c420d8629e0357d54ea8c356ab0123e2b5536",
+    "06-settings.png": "41134010e6dc078e6cae132d7deb474b575514c8349e4c6b6b47f005c37f56b8",
+    "07-throw-pin.png": "609f03c88c0138c71d97ab0c2dff744a4c1007eeb1d5e7c1175fce8b571e7e68",
+    "08-throw-release.png": "c879c95744558e28aea1d934a76cb6bbf30a1691c1d34c92006b8e7814560ebb",
+    "09-throw-recovered.png": "e8857c281ca47dd0e1e28547baa5b4bf35e473a49f8548f92e40fa56709a3516"
+  },
+  "zip_sha256": "08fa85bcd112283c76f5354869959576e7a51e7ebe04ebdb6be00e6c3a9e6dfd",
+  "archive": "render-review.zip.base64",
+  "zip_bytes": 659117
+}
