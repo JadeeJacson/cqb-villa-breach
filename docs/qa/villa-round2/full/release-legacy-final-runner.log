@@ -1,0 +1,7 @@
+{"suite": "import", "passed": true, "exit_code": 0, "engine_errors": 0, "warnings": 0, "timeout": false, "seconds": 6.0, "log": "import.log", "sha256": "d3c6393f0832aacc37c45ced2a433e4318e8c507007c149419cc3b21cb9c739e"}
+{"suite": "compile", "passed": true, "checks": 61, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 4.73, "log": "compile.log", "sha256": "7f13d27007d7d60bb724a6b5eb7e636d63c5157aa721f5c876e3b68941201617"}
+{"suite": "verify", "passed": false, "checks": 802, "failed": 17, "exit_code": 17, "engine_errors": 0, "warnings": 0, "problems": ["exit=17", "failure_line", "assertions_failed=17"], "seconds": 63.27, "log": "verify.log", "sha256": "a74a5d5393505351dfc5c37bf1708f55c5329986da884c491c82c044243af4b2"}
+{"suite": "ops", "passed": true, "checks": 230, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 161.74, "log": "ops.log", "sha256": "50a3cf5940d5e64e8cf9473563f5b99788ba015cab91476d34eb340b0ea228c7"}
+{"suite": "ui", "passed": true, "checks": 21, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 1.77, "log": "ui.log", "sha256": "36470324434ca79ddb9d06271e31bfdf19ec08f3b9afdde849c61135b0a4e5ef"}
+{"suite": "buddy", "passed": true, "checks": 72, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 1, "problems": [], "seconds": 7.48, "log": "buddy.log", "sha256": "6fe221345cf92a74801c150579c760162daf47dfafd939710dfba4bea0c4e1cf"}
+FAIL /vercel/sandbox/data/cqb-qa/round2/full/release-legacy-final

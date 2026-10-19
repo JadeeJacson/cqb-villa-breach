@@ -19,6 +19,7 @@ SPECS = [
     ("verify_door_side_lock", "SIDE-DONE", 6, 40),
     ("verify_door_sweep", "SWEEP-DONE", 4, 40),
     ("verify_initial_flash", "FLASH-DONE", 4, 40),
+    ("verify_viewmodel_stall", "VM-DONE", 4, 40),
     ("verify_autonomous_ai", "AUTO-DONE", 13, 150),
     ("verify_formal_flow", "FORMAL-FLOW-DONE", 12, 100),
     ("play_full_mission", "PLAY-FULL-DONE", 27, 260),

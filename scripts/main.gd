@@ -200,7 +200,7 @@ func _start_run() -> void:
 
     # AI 队友
     if GameState.with_buddy:
-        var buddy := Buddy.new()
+        var buddy: Buddy = map.make_buddy() if map.has_method("make_buddy") else Buddy.new()
         add_child(buddy)
         if map.has_method("get_buddy_entry_for"):
             buddy.position = map.get_buddy_entry_for(self)

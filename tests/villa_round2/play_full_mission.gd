@@ -117,6 +117,21 @@ func clear_door(towards: Vector3=Vector3.INF, allow_open: bool=true) -> bool:
             if not best.is_busy:break
             await tick()
     elif best.is_open:
+        # A baked static path may graze the real fully-open hinge-side leaf.
+        # Walk laterally to the actual doorway center before approaching again;
+        # repeatedly closing/reopening the same safe leaf just makes a loop.
+        var tangent:=best._closed_world_basis().x.normalized()
+        var offset: float=(best.opening_center()-actor.global_position).dot(tangent)
+        if absf(offset)>.15:
+            var lateral:=actor.global_position+tangent*offset
+            for sidestep in 60:
+                var gap:=lateral-actor.global_position;gap.y=0
+                if gap.length()<.1:break
+                look(actor.eye_position()+gap)
+                Input.action_press("move_forward")
+                await tick()
+            stop()
+            return true
         # An actor inside may have opened the leaf towards this approach.
         # F on the actual moving panel closes it; kicking a fully open leaf
         # is deliberately a no-op in production and cannot be our path fix.
