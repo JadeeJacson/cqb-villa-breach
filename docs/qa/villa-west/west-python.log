@@ -1,0 +1,11 @@
+test_all_six_entry_connections_kept (test_west_spec.WestSpecTests.test_all_six_entry_connections_kept) ... ok
+test_dependencies_are_exact (test_west_spec.WestSpecTests.test_dependencies_are_exact) ... ok
+test_generated_spec_is_exact (test_west_spec.WestSpecTests.test_generated_spec_is_exact) ... ok
+test_real_room_footprints (test_west_spec.WestSpecTests.test_real_room_footprints) ... ok
+test_stair_void_not_furnished (test_west_spec.WestSpecTests.test_stair_void_not_furnished) ... ok
+test_unique_solid_envelopes (test_west_spec.WestSpecTests.test_unique_solid_envelopes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.010s
+
+OK

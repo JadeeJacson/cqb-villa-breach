@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   actual F6 preview builds navigation and production Player
+  OK   preview uses real Player not camera proxy
+  OK   initial study spawn preserves B1 stair opening
+  OK   dev inspection key works: m1.storage
+  OK   dev inspection key works: m1.west_hall
+  OK   dev inspection key works: b1.a.arrival
+  OK   dev inspection key works: m1.study
+[WEST-PREVIEW] checks=7 failed=0

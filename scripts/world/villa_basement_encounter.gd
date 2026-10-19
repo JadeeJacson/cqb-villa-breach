@@ -70,6 +70,10 @@ func build(entry: String = "inside") -> Dictionary:
         return {"ok":false,"error":error if not error.is_empty() else "unknown_slice_entry"}
     for row in spec.props:
         Builder.Geometry.box(sample.nav_region,sample.b1_visual,row,sample.materials.shared)
+    var art: Script = load("res://scripts/world/villa_basement_dressing.gd")
+    var art_mats: Dictionary = sample.b1_art_materials
+    for row in spec.props:
+        art.dress_prop(sample.b1_visual,row,art_mats)
     var nav: Dictionary = await Builder.bake(sample.root)
     if not nav.ready:
         return {"ok":false,"error":nav}

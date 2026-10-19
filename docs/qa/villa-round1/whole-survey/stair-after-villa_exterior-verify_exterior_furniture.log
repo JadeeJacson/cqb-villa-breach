@@ -1,0 +1,604 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   actual full villa+B1+west+exterior constructs
+  OK   changed base rejected
+  OK   same actual furniture collision transform: CourtyardBench
+  OK   each solid part matches visible size and local transform: CourtyardBench
+  OK   no furniture solid overlaps ANY existing world collider: CourtyardBench
+  OK   four footprint corners supported on real floor: CourtyardBench
+  OK   rotated footprint inside original declared room: CourtyardBench
+  OK   same actual furniture collision transform: CourtyardPlanter
+  OK   each solid part matches visible size and local transform: CourtyardPlanter
+  OK   no furniture solid overlaps ANY existing world collider: CourtyardPlanter
+  OK   four footprint corners supported on real floor: CourtyardPlanter
+  OK   rotated footprint inside original declared room: CourtyardPlanter
+  OK   same actual furniture collision transform: WestPlanter
+  OK   each solid part matches visible size and local transform: WestPlanter
+  OK   no furniture solid overlaps ANY existing world collider: WestPlanter
+  OK   four footprint corners supported on real floor: WestPlanter
+  OK   rotated footprint inside original declared room: WestPlanter
+  OK   same actual furniture collision transform: RearWestPlanter
+  OK   each solid part matches visible size and local transform: RearWestPlanter
+  OK   no furniture solid overlaps ANY existing world collider: RearWestPlanter
+  OK   four footprint corners supported on real floor: RearWestPlanter
+  OK   rotated footprint inside original declared room: RearWestPlanter
+  OK   same actual furniture collision transform: RearPlanter
+  OK   each solid part matches visible size and local transform: RearPlanter
+  OK   no furniture solid overlaps ANY existing world collider: RearPlanter
+  OK   four footprint corners supported on real floor: RearPlanter
+  OK   rotated footprint inside original declared room: RearPlanter
+  OK   same actual furniture collision transform: FrontPlanter
+  OK   each solid part matches visible size and local transform: FrontPlanter
+  OK   no furniture solid overlaps ANY existing world collider: FrontPlanter
+  OK   four footprint corners supported on real floor: FrontPlanter
+  OK   rotated footprint inside original declared room: FrontPlanter
+  OK   same actual furniture collision transform: SidePlanter
+  OK   each solid part matches visible size and local transform: SidePlanter
+  OK   no furniture solid overlaps ANY existing world collider: SidePlanter
+  OK   four footprint corners supported on real floor: SidePlanter
+  OK   rotated footprint inside original declared room: SidePlanter
+  OK   same actual furniture collision transform: TerraceBench
+  OK   each solid part matches visible size and local transform: TerraceBench
+  OK   no furniture solid overlaps ANY existing world collider: TerraceBench
+  OK   four footprint corners supported on real floor: TerraceBench
+  OK   rotated footprint inside original declared room: TerraceBench
+  OK   same actual furniture collision transform: TerraceTable
+  OK   each solid part matches visible size and local transform: TerraceTable
+  OK   no furniture solid overlaps ANY existing world collider: TerraceTable
+  OK   four footprint corners supported on real floor: TerraceTable
+  OK   rotated footprint inside original declared room: TerraceTable
+  OK   same actual furniture collision transform: TerracePlanter
+  OK   each solid part matches visible size and local transform: TerracePlanter
+  OK   no furniture solid overlaps ANY existing world collider: TerracePlanter
+  OK   four footprint corners supported on real floor: TerracePlanter
+  OK   rotated footprint inside original declared room: TerracePlanter
+[EXTERIOR-COMPONENTS] 101
+  OK   all101 actual solid exterior components checked
+[GARDEN-FIT] { "removed_decorative_components": 48, "kept_components": 78, "altered_material_meshes": 3, "platform_zones": 6 }
+  OK   trim only invading disconnected garden components; retain rest
+  OK   legacy visual triangles no longer wall off playable courtyard furniture
+  OK   foliage explicitly soft/non-cover: CourtyardPlanter/SoftLeaf_00
+  OK   foliage explicitly soft/non-cover: CourtyardPlanter/SoftLeaf_01
+  OK   foliage explicitly soft/non-cover: CourtyardPlanter/SoftLeaf_02
+  OK   foliage explicitly soft/non-cover: CourtyardPlanter/SoftLeaf_03
+  OK   foliage explicitly soft/non-cover: CourtyardPlanter/SoftLeaf_04
+  OK   foliage explicitly soft/non-cover: CourtyardPlanter/SoftLeaf_05
+  OK   foliage explicitly soft/non-cover: CourtyardPlanter/SoftLeaf_06
+  OK   foliage explicitly soft/non-cover: CourtyardPlanter/SoftLeaf_07
+  OK   foliage explicitly soft/non-cover: CourtyardPlanter/SoftLeaf_08
+  OK   foliage explicitly soft/non-cover: CourtyardPlanter/SoftLeaf_09
+  OK   foliage explicitly soft/non-cover: CourtyardPlanter/SoftLeaf_10
+  OK   foliage explicitly soft/non-cover: CourtyardPlanter/SoftLeaf_11
+  OK   foliage explicitly soft/non-cover: WestPlanter/SoftLeaf_00
+  OK   foliage explicitly soft/non-cover: WestPlanter/SoftLeaf_01
+  OK   foliage explicitly soft/non-cover: WestPlanter/SoftLeaf_02
+  OK   foliage explicitly soft/non-cover: WestPlanter/SoftLeaf_03
+  OK   foliage explicitly soft/non-cover: WestPlanter/SoftLeaf_04
+  OK   foliage explicitly soft/non-cover: WestPlanter/SoftLeaf_05
+  OK   foliage explicitly soft/non-cover: WestPlanter/SoftLeaf_06
+  OK   foliage explicitly soft/non-cover: WestPlanter/SoftLeaf_07
+  OK   foliage explicitly soft/non-cover: WestPlanter/SoftLeaf_08
+  OK   foliage explicitly soft/non-cover: WestPlanter/SoftLeaf_09
+  OK   foliage explicitly soft/non-cover: WestPlanter/SoftLeaf_10
+  OK   foliage explicitly soft/non-cover: WestPlanter/SoftLeaf_11
+  OK   foliage explicitly soft/non-cover: RearWestPlanter/SoftLeaf_00
+  OK   foliage explicitly soft/non-cover: RearWestPlanter/SoftLeaf_01
+  OK   foliage explicitly soft/non-cover: RearWestPlanter/SoftLeaf_02
+  OK   foliage explicitly soft/non-cover: RearWestPlanter/SoftLeaf_03
+  OK   foliage explicitly soft/non-cover: RearWestPlanter/SoftLeaf_04
+  OK   foliage explicitly soft/non-cover: RearWestPlanter/SoftLeaf_05
+  OK   foliage explicitly soft/non-cover: RearWestPlanter/SoftLeaf_06
+  OK   foliage explicitly soft/non-cover: RearWestPlanter/SoftLeaf_07
+  OK   foliage explicitly soft/non-cover: RearWestPlanter/SoftLeaf_08
+  OK   foliage explicitly soft/non-cover: RearWestPlanter/SoftLeaf_09
+  OK   foliage explicitly soft/non-cover: RearWestPlanter/SoftLeaf_10
+  OK   foliage explicitly soft/non-cover: RearWestPlanter/SoftLeaf_11
+  OK   foliage explicitly soft/non-cover: RearPlanter/SoftLeaf_00
+  OK   foliage explicitly soft/non-cover: RearPlanter/SoftLeaf_01
+  OK   foliage explicitly soft/non-cover: RearPlanter/SoftLeaf_02
+  OK   foliage explicitly soft/non-cover: RearPlanter/SoftLeaf_03
+  OK   foliage explicitly soft/non-cover: RearPlanter/SoftLeaf_04
+  OK   foliage explicitly soft/non-cover: RearPlanter/SoftLeaf_05
+  OK   foliage explicitly soft/non-cover: RearPlanter/SoftLeaf_06
+  OK   foliage explicitly soft/non-cover: RearPlanter/SoftLeaf_07
+  OK   foliage explicitly soft/non-cover: RearPlanter/SoftLeaf_08
+  OK   foliage explicitly soft/non-cover: RearPlanter/SoftLeaf_09
+  OK   foliage explicitly soft/non-cover: RearPlanter/SoftLeaf_10
+  OK   foliage explicitly soft/non-cover: RearPlanter/SoftLeaf_11
+  OK   foliage explicitly soft/non-cover: FrontPlanter/SoftLeaf_00
+  OK   foliage explicitly soft/non-cover: FrontPlanter/SoftLeaf_01
+  OK   foliage explicitly soft/non-cover: FrontPlanter/SoftLeaf_02
+  OK   foliage explicitly soft/non-cover: FrontPlanter/SoftLeaf_03
+  OK   foliage explicitly soft/non-cover: FrontPlanter/SoftLeaf_04
+  OK   foliage explicitly soft/non-cover: FrontPlanter/SoftLeaf_05
+  OK   foliage explicitly soft/non-cover: FrontPlanter/SoftLeaf_06
+  OK   foliage explicitly soft/non-cover: FrontPlanter/SoftLeaf_07
+  OK   foliage explicitly soft/non-cover: FrontPlanter/SoftLeaf_08
+  OK   foliage explicitly soft/non-cover: FrontPlanter/SoftLeaf_09
+  OK   foliage explicitly soft/non-cover: FrontPlanter/SoftLeaf_10
+  OK   foliage explicitly soft/non-cover: FrontPlanter/SoftLeaf_11
+  OK   foliage explicitly soft/non-cover: SidePlanter/SoftLeaf_00
+  OK   foliage explicitly soft/non-cover: SidePlanter/SoftLeaf_01
+  OK   foliage explicitly soft/non-cover: SidePlanter/SoftLeaf_02
+  OK   foliage explicitly soft/non-cover: SidePlanter/SoftLeaf_03
+  OK   foliage explicitly soft/non-cover: SidePlanter/SoftLeaf_04
+  OK   foliage explicitly soft/non-cover: SidePlanter/SoftLeaf_05
+  OK   foliage explicitly soft/non-cover: SidePlanter/SoftLeaf_06
+  OK   foliage explicitly soft/non-cover: SidePlanter/SoftLeaf_07
+  OK   foliage explicitly soft/non-cover: SidePlanter/SoftLeaf_08
+  OK   foliage explicitly soft/non-cover: SidePlanter/SoftLeaf_09
+  OK   foliage explicitly soft/non-cover: SidePlanter/SoftLeaf_10
+  OK   foliage explicitly soft/non-cover: SidePlanter/SoftLeaf_11
+  OK   foliage explicitly soft/non-cover: TerracePlanter/SoftLeaf_00
+  OK   foliage explicitly soft/non-cover: TerracePlanter/SoftLeaf_01
+  OK   foliage explicitly soft/non-cover: TerracePlanter/SoftLeaf_02
+  OK   foliage explicitly soft/non-cover: TerracePlanter/SoftLeaf_03
+  OK   foliage explicitly soft/non-cover: TerracePlanter/SoftLeaf_04
+  OK   foliage explicitly soft/non-cover: TerracePlanter/SoftLeaf_05
+  OK   foliage explicitly soft/non-cover: TerracePlanter/SoftLeaf_06
+  OK   foliage explicitly soft/non-cover: TerracePlanter/SoftLeaf_07
+  OK   foliage explicitly soft/non-cover: TerracePlanter/SoftLeaf_08
+  OK   foliage explicitly soft/non-cover: TerracePlanter/SoftLeaf_09
+  OK   foliage explicitly soft/non-cover: TerracePlanter/SoftLeaf_10
+  OK   foliage explicitly soft/non-cover: TerracePlanter/SoftLeaf_11
+  OK   seven planters contain84 soft leaf meshes
+  OK   original whole-villa anchor remains supported/clear: start.player
+  OK   original whole-villa anchor remains supported/clear: start.buddy
+  OK   original whole-villa anchor remains supported/clear: probe.entry
+  OK   original whole-villa anchor remains supported/clear: probe.living
+  OK   original whole-villa anchor remains supported/clear: probe.living_north
+  OK   original whole-villa anchor remains supported/clear: probe.dining_west
+  OK   original whole-villa anchor remains supported/clear: probe.dining_east
+  OK   original whole-villa anchor remains supported/clear: probe.gallery
+  OK   original whole-villa anchor remains supported/clear: probe.lower
+  OK   original whole-villa anchor remains supported/clear: probe.upper
+  OK   original whole-villa anchor remains supported/clear: probe.upper_gallery
+  OK   original whole-villa anchor remains supported/clear: cover.sofa
+  OK   original whole-villa anchor remains supported/clear: hold.junction
+  OK   original whole-villa anchor remains supported/clear: service.front
+  OK   original whole-villa anchor remains supported/clear: service.rear
+  OK   original whole-villa anchor remains supported/clear: service.side
+  OK   original whole-villa anchor remains supported/clear: service.kitchen
+  OK   original whole-villa anchor remains supported/clear: service.utility
+  OK   original whole-villa anchor remains supported/clear: service.bench
+  OK   original whole-villa anchor remains supported/clear: m1.west_hall
+  OK   original whole-villa anchor remains supported/clear: m1.study
+  OK   original whole-villa anchor remains supported/clear: m1.storage
+  OK   original whole-villa anchor remains supported/clear: m1.courtyard
+  OK   original whole-villa anchor remains supported/clear: m1.west_yard
+  OK   original whole-villa anchor remains supported/clear: m1.rear_west
+  OK   original whole-villa anchor remains supported/clear: m1.upper_hall
+  OK   original whole-villa anchor remains supported/clear: m1.bedroom_b
+  OK   original whole-villa anchor remains supported/clear: m1.bath
+  OK   original whole-villa anchor remains supported/clear: m1.master
+  OK   original whole-villa anchor remains supported/clear: m1.closet
+  OK   original whole-villa anchor remains supported/clear: m1.master_bath
+  OK   original whole-villa anchor remains supported/clear: m1.lounge
+  OK   original whole-villa anchor remains supported/clear: m1.terrace
+  OK   original whole-villa anchor remains supported/clear: m1.north_bedroom
+  OK   original whole-villa anchor remains supported/clear: m1.north_bedroom_window
+  OK   original whole-villa anchor remains supported/clear: b1.a.inside_top
+  OK   original whole-villa anchor remains supported/clear: b1.a.outside_top
+  OK   original whole-villa anchor remains supported/clear: b1.a.arrival
+  OK   original whole-villa anchor remains supported/clear: b1.a.wine
+  OK   original whole-villa anchor remains supported/clear: b1.a.lounge
+  OK   original whole-villa anchor remains supported/clear: b1.a.store
+  OK   original whole-villa anchor remains supported/clear: b1.a.utility
+  OK   original whole-villa anchor remains supported/clear: b1.a.hall
+  OK   original whole-villa anchor remains supported/clear: b1.a.target
+  OK   original whole-villa anchor remains supported/clear: b1.a.outside_bottom
+  OK   door both swing arcs0..100deg preserve furniture clearance: p.entry
+  OK   door both swing arcs0..100deg preserve furniture clearance: service.front
+  OK   door both swing arcs0..100deg preserve furniture clearance: service.dining_kitchen
+  OK   door both swing arcs0..100deg preserve furniture clearance: service.kitchen_hall
+  OK   door both swing arcs0..100deg preserve furniture clearance: service.kitchen_garage
+  OK   door both swing arcs0..100deg preserve furniture clearance: service.side
+  OK   door both swing arcs0..100deg preserve furniture clearance: service.hall_utility
+  OK   door both swing arcs0..100deg preserve furniture clearance: service.rear
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.living_hall
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.hall_courtyard
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.hall_study
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.hall_storage
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.study_yard
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.storage_yard
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.hall_bedroom_b
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.hall_bath
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.hall_master
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.master_closet
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.master_bath
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.gallery_lounge
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.lounge_terrace
+  OK   door both swing arcs0..100deg preserve furniture clearance: m1.gallery_north_bedroom
+  OK   door both swing arcs0..100deg preserve furniture clearance: b1.p.arrival_wine
+  OK   door both swing arcs0..100deg preserve furniture clearance: b1.p.arrival_lounge
+  OK   door both swing arcs0..100deg preserve furniture clearance: b1.p.arrival_store
+  OK   door both swing arcs0..100deg preserve furniture clearance: b1.p.store_hall
+  OK   door both swing arcs0..100deg preserve furniture clearance: b1.p.hall_wine
+  OK   door both swing arcs0..100deg preserve furniture clearance: b1.p.store_utility
+  OK   door both swing arcs0..100deg preserve furniture clearance: b1.p.hall_target
+  OK   door both swing arcs0..100deg preserve furniture clearance: b1.p.outside_utility
+  OK   all four rainpipe clamps fixed to actual opaque wall: RainPipe_-10_1
+  OK   all four rainpipe clamps fixed to actual opaque wall: RainPipe_-2_4
+  OK   exterior stone course backed by original wall: FacadeCourse_West
+  OK   exterior stone course backed by original wall: FacadeCourse_North
+  OK   exterior stone course backed by original wall: FacadeCourse_South
+  OK   only four declared new exterior practical lights
+  OK   downward exterior spot retains wall shadows: ExteriorPractical_Courtyard
+  OK   exterior lamp mounted on real opaque wall: ExteriorPractical_Courtyard
+  OK   downward exterior spot retains wall shadows: ExteriorPractical_Front
+  OK   exterior lamp mounted on real opaque wall: ExteriorPractical_Front
+  OK   downward exterior spot retains wall shadows: ExteriorPractical_Rear
+  OK   exterior lamp mounted on real opaque wall: ExteriorPractical_Rear
+  OK   downward exterior spot retains wall shadows: ExteriorPractical_Terrace
+  OK   exterior lamp mounted on real opaque wall: ExteriorPractical_Terrace
+  OK   whole-villa navigation baked after furniture solids
+  OK   all authored via points reached: route.entry.forward
+  OK   nav points have nearby physical support: route.entry.forward
+[EXTERIOR-WALK] route.entry.forward { "passed": true, "frames": 50, "max_horizontal_step": 0.0599901676178, "position": (-2.3, 0.000785, 3.869757), "endpoint_gap": 0.11975951492786, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: route.entry.forward
+  OK   all authored via points reached: route.entry.reverse
+  OK   nav points have nearby physical support: route.entry.reverse
+[EXTERIOR-WALK] route.entry.reverse { "passed": true, "frames": 48, "max_horizontal_step": 0.05999040603638, "position": (-2.3, 0.000312, 6.33005), "endpoint_gap": 0.11994975060225, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: route.entry.reverse
+  OK   all authored via points reached: route.living_dining.forward
+  OK   nav points have nearby physical support: route.living_dining.forward
+[EXTERIOR-WALK] route.living_dining.forward { "passed": true, "frames": 41, "max_horizontal_step": 0.05996595695615, "position": (0.905598, 0.000312, -0.340583), "endpoint_gap": 0.14470918476582, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: route.living_dining.forward
+  OK   all authored via points reached: route.living_dining.reverse
+  OK   nav points have nearby physical support: route.living_dining.reverse
+[EXTERIOR-WALK] route.living_dining.reverse { "passed": true, "frames": 41, "max_horizontal_step": 0.0599660128355, "position": (-1.105591, 0.000312, -0.209418), "endpoint_gap": 0.14471618831158, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: route.living_dining.reverse
+  OK   all authored via points reached: route.table_flank.forward
+  OK   nav points have nearby physical support: route.table_flank.forward
+[EXTERIOR-WALK] route.table_flank.forward { "passed": true, "frames": 104, "max_horizontal_step": 0.05998135730624, "position": (4.97332, -0.000078, 2.57721), "endpoint_gap": 0.12871357798576, "points_completed": 10, "points": 10 }
+  OK   production Player continuous/no in-route teleport: route.table_flank.forward
+  OK   all authored via points reached: route.table_flank.reverse
+  OK   nav points have nearby physical support: route.table_flank.reverse
+[EXTERIOR-WALK] route.table_flank.reverse { "passed": true, "frames": 104, "max_horizontal_step": 0.05999867990613, "position": (1.074922, 0.000312, -0.20759), "endpoint_gap": 0.14457474648952, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: route.table_flank.reverse
+  OK   all authored via points reached: route.gallery.forward
+  OK   nav points have nearby physical support: route.gallery.forward
+[EXTERIOR-WALK] route.gallery.forward { "passed": true, "frames": 72, "max_horizontal_step": 0.05999157205224, "position": (3.452008, 0.000817, 6.177746), "endpoint_gap": 0.13285878300667, "points_completed": 7, "points": 7 }
+  OK   production Player continuous/no in-route teleport: route.gallery.forward
+  OK   all authored via points reached: route.gallery.reverse
+  OK   nav points have nearby physical support: route.gallery.reverse
+[EXTERIOR-WALK] route.gallery.reverse { "passed": true, "frames": 72, "max_horizontal_step": 0.05998011678457, "position": (5.03397, 0.000867, 2.692064), "endpoint_gap": 0.11329837888479, "points_completed": 7, "points": 7 }
+  OK   production Player continuous/no in-route teleport: route.gallery.reverse
+  OK   all authored via points reached: route.stair.forward
+  OK   nav points have nearby physical support: route.stair.forward
+[EXTERIOR-WALK] route.stair.forward { "passed": true, "frames": 204, "max_horizontal_step": 0.05999994277954, "position": (7.5, 3.400055, -3.943239), "endpoint_gap": 0.15676118433475, "points_completed": 14, "points": 14 }
+  OK   production Player continuous/no in-route teleport: route.stair.forward
+  OK   all authored via points reached: route.stair.reverse
+  OK   nav points have nearby physical support: route.stair.reverse
+[EXTERIOR-WALK] route.stair.reverse { "passed": true, "frames": 176, "max_horizontal_step": 0.06055331230164, "position": (7.5, 0.000311, 6.195377), "endpoint_gap": 0.10462330281734, "points_completed": 14, "points": 14 }
+  OK   production Player continuous/no in-route teleport: route.stair.reverse
+  OK   all authored via points reached: route.full.forward
+  OK   nav points have nearby physical support: route.full.forward
+[EXTERIOR-WALK] route.full.forward { "passed": true, "frames": 380, "max_horizontal_step": 0.06000021472573, "position": (3.656598, 3.400864, -3.679447), "endpoint_gap": 0.15794296562672, "points_completed": 30, "points": 30 }
+  OK   production Player continuous/no in-route teleport: route.full.forward
+  OK   all authored via points reached: route.full.reverse
+  OK   nav points have nearby physical support: route.full.reverse
+[EXTERIOR-WALK] route.full.reverse { "passed": true, "frames": 351, "max_horizontal_step": 0.06077321618795, "position": (-2.145034, 0.000117, 6.426298), "endpoint_gap": 0.15676806867123, "points_completed": 27, "points": 27 }
+  OK   production Player continuous/no in-route teleport: route.full.reverse
+  OK   all authored via points reached: service.front_to_kitchen.forward
+  OK   nav points have nearby physical support: service.front_to_kitchen.forward
+[EXTERIOR-WALK] service.front_to_kitchen.forward { "passed": true, "frames": 250, "max_horizontal_step": 0.05999986827374, "position": (1.492823, 0.000867, -4.497218), "endpoint_gap": 0.10303565859795, "points_completed": 26, "points": 26 }
+  OK   production Player continuous/no in-route teleport: service.front_to_kitchen.forward
+  OK   all authored via points reached: service.front_to_kitchen.reverse
+  OK   nav points have nearby physical support: service.front_to_kitchen.reverse
+[EXTERIOR-WALK] service.front_to_kitchen.reverse { "passed": true, "frames": 250, "max_horizontal_step": 0.06000017002225, "position": (-2.003451, 0.000867, 9.253894), "endpoint_gap": 0.14614908397198, "points_completed": 26, "points": 26 }
+  OK   production Player continuous/no in-route teleport: service.front_to_kitchen.reverse
+  OK   all authored via points reached: service.rear_to_kitchen.forward
+  OK   nav points have nearby physical support: service.rear_to_kitchen.forward
+[EXTERIOR-WALK] service.rear_to_kitchen.forward { "passed": true, "frames": 184, "max_horizontal_step": 0.0600004196167, "position": (1.5, 0.000312, -4.759979), "endpoint_gap": 0.15997916460037, "points_completed": 17, "points": 17 }
+  OK   production Player continuous/no in-route teleport: service.rear_to_kitchen.forward
+  OK   all authored via points reached: service.rear_to_kitchen.reverse
+  OK   nav points have nearby physical support: service.rear_to_kitchen.reverse
+[EXTERIOR-WALK] service.rear_to_kitchen.reverse { "passed": true, "frames": 184, "max_horizontal_step": 0.06000137329102, "position": (1.5, 0.000312, -15.34004), "endpoint_gap": 0.15995629131794, "points_completed": 17, "points": 17 }
+  OK   production Player continuous/no in-route teleport: service.rear_to_kitchen.reverse
+  OK   all authored via points reached: service.side_to_kitchen.forward
+  OK   nav points have nearby physical support: service.side_to_kitchen.forward
+[EXTERIOR-WALK] service.side_to_kitchen.forward { "passed": true, "frames": 166, "max_horizontal_step": 0.05998232588172, "position": (1.593223, 0.000944, -4.492805), "endpoint_gap": 0.1420638859272, "points_completed": 21, "points": 21 }
+  OK   production Player continuous/no in-route teleport: service.side_to_kitchen.forward
+  OK   all authored via points reached: service.side_to_kitchen.reverse
+  OK   nav points have nearby physical support: service.side_to_kitchen.reverse
+[EXTERIOR-WALK] service.side_to_kitchen.reverse { "passed": true, "frames": 173, "max_horizontal_step": 0.05999947339296, "position": (10.34627, 0.000944, -5.964156), "endpoint_gap": 0.15785764157772, "points_completed": 22, "points": 22 }
+  OK   production Player continuous/no in-route teleport: service.side_to_kitchen.reverse
+  OK   all authored via points reached: service.kitchen_to_utility.forward
+  OK   nav points have nearby physical support: service.kitchen_to_utility.forward
+[EXTERIOR-WALK] service.kitchen_to_utility.forward { "passed": true, "frames": 158, "max_horizontal_step": 0.05999545380473, "position": (7.390307, -0.000078, -8.695546), "endpoint_gap": 0.10490281879902, "points_completed": 23, "points": 23 }
+  OK   production Player continuous/no in-route teleport: service.kitchen_to_utility.forward
+  OK   all authored via points reached: service.kitchen_to_utility.reverse
+  OK   nav points have nearby physical support: service.kitchen_to_utility.reverse
+[EXTERIOR-WALK] service.kitchen_to_utility.reverse { "passed": true, "frames": 158, "max_horizontal_step": 0.05999605730176, "position": (1.57644, 0.000312, -4.51965), "endpoint_gap": 0.11090244352818, "points_completed": 21, "points": 21 }
+  OK   production Player continuous/no in-route teleport: service.kitchen_to_utility.reverse
+  OK   all authored via points reached: service.kitchen_to_garage_bench.forward
+  OK   nav points have nearby physical support: service.kitchen_to_garage_bench.forward
+[EXTERIOR-WALK] service.kitchen_to_garage_bench.forward { "passed": true, "frames": 135, "max_horizontal_step": 0.06000021845102, "position": (4.349417, -0.000078, -11.70876), "endpoint_gap": 0.10432250797749, "points_completed": 7, "points": 7 }
+  OK   production Player continuous/no in-route teleport: service.kitchen_to_garage_bench.forward
+  OK   all authored via points reached: service.kitchen_to_garage_bench.reverse
+  OK   nav points have nearby physical support: service.kitchen_to_garage_bench.reverse
+[EXTERIOR-WALK] service.kitchen_to_garage_bench.reverse { "passed": true, "frames": 135, "max_horizontal_step": 0.06000015884638, "position": (1.514986, 0.000817, -4.724129), "endpoint_gap": 0.12503288686275, "points_completed": 7, "points": 7 }
+  OK   production Player continuous/no in-route teleport: service.kitchen_to_garage_bench.reverse
+  OK   all authored via points reached: m1.route.living_hall.forward
+  OK   nav points have nearby physical support: m1.route.living_hall.forward
+[EXTERIOR-WALK] m1.route.living_hall.forward { "passed": true, "frames": 108, "max_horizontal_step": 0.06000001356006, "position": (-1.102899, 0.000312, -6.378243), "endpoint_gap": 0.12179146707058, "points_completed": 13, "points": 13 }
+  OK   production Player continuous/no in-route teleport: m1.route.living_hall.forward
+  OK   all authored via points reached: m1.route.living_hall.reverse
+  OK   nav points have nearby physical support: m1.route.living_hall.reverse
+[EXTERIOR-WALK] m1.route.living_hall.reverse { "passed": true, "frames": 108, "max_horizontal_step": 0.06000001728535, "position": (-1.247101, 0.000312, -0.321748), "endpoint_gap": 0.12178324908018, "points_completed": 13, "points": 13 }
+  OK   production Player continuous/no in-route teleport: m1.route.living_hall.reverse
+  OK   all authored via points reached: m1.route.hall_study.forward
+  OK   nav points have nearby physical support: m1.route.hall_study.forward
+[EXTERIOR-WALK] m1.route.hall_study.forward { "passed": true, "frames": 89, "max_horizontal_step": 0.05999885499477, "position": (-4.856347, 0.000312, -8.497216), "endpoint_gap": 0.1436802148819, "points_completed": 6, "points": 6 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_study.forward
+  OK   all authored via points reached: m1.route.hall_study.reverse
+  OK   nav points have nearby physical support: m1.route.hall_study.reverse
+[EXTERIOR-WALK] m1.route.hall_study.reverse { "passed": true, "frames": 89, "max_horizontal_step": 0.06000291183591, "position": (-1.120323, -0.000078, -6.643592), "endpoint_gap": 0.14502340555191, "points_completed": 6, "points": 6 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_study.reverse
+  OK   all authored via points reached: m1.route.hall_courtyard.forward
+  OK   nav points have nearby physical support: m1.route.hall_courtyard.forward
+[EXTERIOR-WALK] m1.route.hall_courtyard.forward { "passed": true, "frames": 88, "max_horizontal_step": 0.05999283492565, "position": (-4.859125, 0.000312, -4.516747), "endpoint_gap": 0.14186708629131, "points_completed": 6, "points": 6 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_courtyard.forward
+  OK   all authored via points reached: m1.route.hall_courtyard.reverse
+  OK   nav points have nearby physical support: m1.route.hall_courtyard.reverse
+[EXTERIOR-WALK] m1.route.hall_courtyard.reverse { "passed": true, "frames": 88, "max_horizontal_step": 0.059988707304, "position": (-1.118932, 0.000312, -6.357605), "endpoint_gap": 0.14364890754223, "points_completed": 6, "points": 6 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_courtyard.reverse
+  OK   all authored via points reached: m1.route.hall_storage.forward
+  OK   nav points have nearby physical support: m1.route.hall_storage.forward
+[EXTERIOR-WALK] m1.route.hall_storage.forward { "passed": true, "frames": 132, "max_horizontal_step": 0.06000025197864, "position": (-3.870235, 0.000312, -12.43175), "endpoint_gap": 0.14661663770676, "points_completed": 14, "points": 14 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_storage.forward
+  OK   all authored via points reached: m1.route.hall_storage.reverse
+  OK   nav points have nearby physical support: m1.route.hall_storage.reverse
+[EXTERIOR-WALK] m1.route.hall_storage.reverse { "passed": true, "frames": 132, "max_horizontal_step": 0.06000020727515, "position": (-1.108795, 0.000312, -6.655115), "endpoint_gap": 0.15536454319954, "points_completed": 13, "points": 13 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_storage.reverse
+  OK   all authored via points reached: m1.route.study_yard.forward
+  OK   nav points have nearby physical support: m1.route.study_yard.forward
+[EXTERIOR-WALK] m1.route.study_yard.forward { "passed": true, "frames": 61, "max_horizontal_step": 0.05999946594238, "position": (-8.360005, -0.000078, -8.5), "endpoint_gap": 0.18999482691288, "points_completed": 5, "points": 5 }
+  OK   production Player continuous/no in-route teleport: m1.route.study_yard.forward
+  OK   all authored via points reached: m1.route.study_yard.reverse
+  OK   nav points have nearby physical support: m1.route.study_yard.reverse
+[EXTERIOR-WALK] m1.route.study_yard.reverse { "passed": true, "frames": 62, "max_horizontal_step": 0.05999946594238, "position": (-5.129995, 0.000817, -8.5), "endpoint_gap": 0.1299974322319, "points_completed": 5, "points": 5 }
+  OK   production Player continuous/no in-route teleport: m1.route.study_yard.reverse
+  OK   all authored via points reached: m1.route.storage_yard.forward
+  OK   nav points have nearby physical support: m1.route.storage_yard.forward
+[EXTERIOR-WALK] m1.route.storage_yard.forward { "passed": true, "frames": 211, "max_horizontal_step": 0.06000021472573, "position": (-8.363298, 0.000312, -8.504321), "endpoint_gap": 0.18675203621387, "points_completed": 16, "points": 16 }
+  OK   production Player continuous/no in-route teleport: m1.route.storage_yard.forward
+  OK   all authored via points reached: m1.route.storage_yard.reverse
+  OK   nav points have nearby physical support: m1.route.storage_yard.reverse
+[EXTERIOR-WALK] m1.route.storage_yard.reverse { "passed": true, "frames": 211, "max_horizontal_step": 0.06000000983477, "position": (-3.869751, 0.000766, -12.43119), "endpoint_gap": 0.14730900526047, "points_completed": 18, "points": 18 }
+  OK   production Player continuous/no in-route teleport: m1.route.storage_yard.reverse
+  OK   all authored via points reached: m1.route.courtyard_yard.forward
+  OK   nav points have nearby physical support: m1.route.courtyard_yard.forward
+[EXTERIOR-WALK] m1.route.courtyard_yard.forward { "passed": true, "frames": 231, "max_horizontal_step": 0.06000020354986, "position": (-8.335197, 0.000312, -8.492404), "endpoint_gap": 0.21493723988533, "points_completed": 13, "points": 13 }
+  OK   production Player continuous/no in-route teleport: m1.route.courtyard_yard.forward
+  OK   all authored via points reached: m1.route.courtyard_yard.reverse
+  OK   nav points have nearby physical support: m1.route.courtyard_yard.reverse
+[EXTERIOR-WALK] m1.route.courtyard_yard.reverse { "passed": true, "frames": 233, "max_horizontal_step": 0.06000009551644, "position": (-4.88914, 0.000766, -4.513172), "endpoint_gap": 0.11164271831512, "points_completed": 13, "points": 13 }
+  OK   production Player continuous/no in-route teleport: m1.route.courtyard_yard.reverse
+  OK   all authored via points reached: m1.route.yard_rear.forward
+  OK   nav points have nearby physical support: m1.route.yard_rear.forward
+[EXTERIOR-WALK] m1.route.yard_rear.forward { "passed": true, "frames": 521, "max_horizontal_step": 0.06000034511089, "position": (1.497158, 0.000766, -15.3456), "endpoint_gap": 0.15442316234112, "points_completed": 41, "points": 41 }
+  OK   production Player continuous/no in-route teleport: m1.route.yard_rear.forward
+  OK   all authored via points reached: m1.route.yard_rear.reverse
+  OK   nav points have nearby physical support: m1.route.yard_rear.reverse
+[EXTERIOR-WALK] m1.route.yard_rear.reverse { "passed": true, "frames": 522, "max_horizontal_step": 0.06000017002225, "position": (-8.37013, 0.000939, -8.494318), "endpoint_gap": 0.1799627840519, "points_completed": 38, "points": 38 }
+  OK   production Player continuous/no in-route teleport: m1.route.yard_rear.reverse
+  OK   all authored via points reached: m1.route.gallery_hall.forward
+  OK   nav points have nearby physical support: m1.route.gallery_hall.forward
+[EXTERIOR-WALK] m1.route.gallery_hall.forward { "passed": true, "frames": 109, "max_horizontal_step": 0.05999470502138, "position": (-1.095788, 3.399922, -6.385356), "endpoint_gap": 0.11472143232822, "points_completed": 12, "points": 12 }
+  OK   production Player continuous/no in-route teleport: m1.route.gallery_hall.forward
+  OK   all authored via points reached: m1.route.gallery_hall.reverse
+  OK   nav points have nearby physical support: m1.route.gallery_hall.reverse
+[EXTERIOR-WALK] m1.route.gallery_hall.reverse { "passed": true, "frames": 109, "max_horizontal_step": 0.05999763682485, "position": (3.393444, 3.400313, -3.708609), "endpoint_gap": 0.10690408200026, "points_completed": 12, "points": 12 }
+  OK   production Player continuous/no in-route teleport: m1.route.gallery_hall.reverse
+  OK   all authored via points reached: m1.route.hall_bedroom_b.forward
+  OK   nav points have nearby physical support: m1.route.hall_bedroom_b.forward
+[EXTERIOR-WALK] m1.route.hall_bedroom_b.forward { "passed": true, "frames": 84, "max_horizontal_step": 0.05997847765684, "position": (-4.844708, 3.400313, -4.815619), "endpoint_gap": 0.15607586503029, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_bedroom_b.forward
+  OK   all authored via points reached: m1.route.hall_bedroom_b.reverse
+  OK   nav points have nearby physical support: m1.route.hall_bedroom_b.reverse
+[EXTERIOR-WALK] m1.route.hall_bedroom_b.reverse { "passed": true, "frames": 84, "max_horizontal_step": 0.05999717488885, "position": (-1.164644, 3.400313, -6.364586), "endpoint_gap": 0.15005302429199, "points_completed": 10, "points": 10 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_bedroom_b.reverse
+  OK   all authored via points reached: m1.route.hall_bath.forward
+  OK   nav points have nearby physical support: m1.route.hall_bath.forward
+[EXTERIOR-WALK] m1.route.hall_bath.forward { "passed": true, "frames": 93, "max_horizontal_step": 0.05997540056705, "position": (-4.842694, 3.400313, -8.688312), "endpoint_gap": 0.15773965418339, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_bath.forward
+  OK   all authored via points reached: m1.route.hall_bath.reverse
+  OK   nav points have nearby physical support: m1.route.hall_bath.reverse
+[EXTERIOR-WALK] m1.route.hall_bath.reverse { "passed": true, "frames": 93, "max_horizontal_step": 0.05999730527401, "position": (-1.145319, 3.400313, -6.644561), "endpoint_gap": 0.15149885416031, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_bath.reverse
+  OK   all authored via points reached: m1.route.hall_master.forward
+  OK   nav points have nearby physical support: m1.route.hall_master.forward
+[EXTERIOR-WALK] m1.route.hall_master.forward { "passed": true, "frames": 127, "max_horizontal_step": 0.05999968573451, "position": (-3.890089, 3.400313, -0.394469), "endpoint_gap": 0.14493082463741, "points_completed": 20, "points": 20 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_master.forward
+  OK   all authored via points reached: m1.route.hall_master.reverse
+  OK   nav points have nearby physical support: m1.route.hall_master.reverse
+[EXTERIOR-WALK] m1.route.hall_master.reverse { "passed": true, "frames": 127, "max_horizontal_step": 0.06000000983477, "position": (-1.110021, 3.400313, -6.355758), "endpoint_gap": 0.14459028840065, "points_completed": 20, "points": 20 }
+  OK   production Player continuous/no in-route teleport: m1.route.hall_master.reverse
+  OK   all authored via points reached: m1.route.master_closet.forward
+  OK   nav points have nearby physical support: m1.route.master_closet.forward
+[EXTERIOR-WALK] m1.route.master_closet.forward { "passed": true, "frames": 78, "max_horizontal_step": 0.05999451130629, "position": (-5.973783, 3.400313, 3.458632), "endpoint_gap": 0.14377823472023, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: m1.route.master_closet.forward
+  OK   all authored via points reached: m1.route.master_closet.reverse
+  OK   nav points have nearby physical support: m1.route.master_closet.reverse
+[EXTERIOR-WALK] m1.route.master_closet.reverse { "passed": true, "frames": 78, "max_horizontal_step": 0.05999655276537, "position": (-4.090077, 3.399922, -0.179886), "endpoint_gap": 0.1501377671957, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: m1.route.master_closet.reverse
+  OK   all authored via points reached: m1.route.master_bath.forward
+  OK   nav points have nearby physical support: m1.route.master_bath.forward
+[EXTERIOR-WALK] m1.route.master_bath.forward { "passed": true, "frames": 79, "max_horizontal_step": 0.05999454110861, "position": (-2.007383, 3.400313, 3.389326), "endpoint_gap": 0.21080313622952, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: m1.route.master_bath.forward
+  OK   all authored via points reached: m1.route.master_bath.reverse
+  OK   nav points have nearby physical support: m1.route.master_bath.reverse
+[EXTERIOR-WALK] m1.route.master_bath.reverse { "passed": true, "frames": 80, "max_horizontal_step": 0.05999787896872, "position": (-3.901769, 3.400313, -0.196073), "endpoint_gap": 0.14300407469273, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: m1.route.master_bath.reverse
+  OK   all authored via points reached: m1.route.gallery_lounge.forward
+  OK   nav points have nearby physical support: m1.route.gallery_lounge.forward
+[EXTERIOR-WALK] m1.route.gallery_lounge.forward { "passed": true, "frames": 120, "max_horizontal_step": 0.05999955534935, "position": (2.923387, 3.400313, 1.487561), "endpoint_gap": 0.1360597461462, "points_completed": 12, "points": 12 }
+  OK   production Player continuous/no in-route teleport: m1.route.gallery_lounge.forward
+  OK   all authored via points reached: m1.route.gallery_lounge.reverse
+  OK   nav points have nearby physical support: m1.route.gallery_lounge.reverse
+[EXTERIOR-WALK] m1.route.gallery_lounge.reverse { "passed": true, "frames": 120, "max_horizontal_step": 0.05999989435077, "position": (3.360765, 3.400313, -3.69897), "endpoint_gap": 0.13923941552639, "points_completed": 11, "points": 11 }
+  OK   production Player continuous/no in-route teleport: m1.route.gallery_lounge.reverse
+  OK   all authored via points reached: m1.route.lounge_terrace.forward
+  OK   nav points have nearby physical support: m1.route.lounge_terrace.forward
+[EXTERIOR-WALK] m1.route.lounge_terrace.forward { "passed": true, "frames": 79, "max_horizontal_step": 0.05999994277954, "position": (3.0, 3.400313, 6.04), "endpoint_gap": 0.15999966859818, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: m1.route.lounge_terrace.forward
+  OK   all authored via points reached: m1.route.lounge_terrace.reverse
+  OK   nav points have nearby physical support: m1.route.lounge_terrace.reverse
+[EXTERIOR-WALK] m1.route.lounge_terrace.reverse { "passed": true, "frames": 79, "max_horizontal_step": 0.05999994277954, "position": (3.0, 3.400313, 1.759998), "endpoint_gap": 0.15999835729599, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: m1.route.lounge_terrace.reverse
+  OK   all authored via points reached: m1.route.gallery_north_bedroom.forward
+  OK   nav points have nearby physical support: m1.route.gallery_north_bedroom.forward
+[EXTERIOR-WALK] m1.route.gallery_north_bedroom.forward { "passed": true, "frames": 72, "max_horizontal_step": 0.05999167263508, "position": (5.186885, 3.399922, -6.644825), "endpoint_gap": 0.10598905384541, "points_completed": 10, "points": 10 }
+  OK   production Player continuous/no in-route teleport: m1.route.gallery_north_bedroom.forward
+  OK   all authored via points reached: m1.route.gallery_north_bedroom.reverse
+  OK   nav points have nearby physical support: m1.route.gallery_north_bedroom.reverse
+[EXTERIOR-WALK] m1.route.gallery_north_bedroom.reverse { "passed": true, "frames": 72, "max_horizontal_step": 0.05974705517292, "position": (3.616292, 3.400817, -3.70009), "endpoint_gap": 0.11629514396191, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: m1.route.gallery_north_bedroom.reverse
+  OK   all authored via points reached: m1.route.north_bedroom_window.forward
+  OK   nav points have nearby physical support: m1.route.north_bedroom_window.forward
+[EXTERIOR-WALK] m1.route.north_bedroom_window.forward { "passed": true, "frames": 57, "max_horizontal_step": 0.0599976927042, "position": (4.818875, 3.399922, -9.846645), "endpoint_gap": 0.15451183915138, "points_completed": 3, "points": 3 }
+  OK   production Player continuous/no in-route teleport: m1.route.north_bedroom_window.forward
+  OK   all authored via points reached: m1.route.north_bedroom_window.reverse
+  OK   nav points have nearby physical support: m1.route.north_bedroom_window.reverse
+[EXTERIOR-WALK] m1.route.north_bedroom_window.reverse { "passed": true, "frames": 57, "max_horizontal_step": 0.05999816954136, "position": (5.181125, 3.399922, -6.903357), "endpoint_gap": 0.15451373159885, "points_completed": 3, "points": 3 }
+  OK   production Player continuous/no in-route teleport: m1.route.north_bedroom_window.reverse
+  OK   all authored via points reached: m1.mission.front_to_master.forward
+  OK   nav points have nearby physical support: m1.mission.front_to_master.forward
+[EXTERIOR-WALK] m1.mission.front_to_master.forward { "passed": true, "frames": 552, "max_horizontal_step": 0.06000015512109, "position": (-3.882882, 3.400172, -0.397606), "endpoint_gap": 0.15245835483074, "points_completed": 44, "points": 44 }
+  OK   production Player continuous/no in-route teleport: m1.mission.front_to_master.forward
+  OK   all authored via points reached: m1.mission.front_to_master.reverse
+  OK   nav points have nearby physical support: m1.mission.front_to_master.reverse
+[EXTERIOR-WALK] m1.mission.front_to_master.reverse { "passed": true, "frames": 523, "max_horizontal_step": 0.06068537011743, "position": (-1.96062, 0.000867, 9.263205), "endpoint_gap": 0.14235310256481, "points_completed": 41, "points": 41 }
+  OK   production Player continuous/no in-route teleport: m1.mission.front_to_master.reverse
+  OK   all authored via points reached: m1.mission.rear_to_north_bedroom.forward
+  OK   nav points have nearby physical support: m1.mission.rear_to_north_bedroom.forward
+[EXTERIOR-WALK] m1.mission.rear_to_north_bedroom.forward { "passed": true, "frames": 690, "max_horizontal_step": 0.06000044196844, "position": (4.819397, 3.400825, -9.857398), "endpoint_gap": 0.14391753077507, "points_completed": 47, "points": 47 }
+  OK   production Player continuous/no in-route teleport: m1.mission.rear_to_north_bedroom.forward
+  OK   all authored via points reached: m1.mission.rear_to_north_bedroom.reverse
+  OK   nav points have nearby physical support: m1.mission.rear_to_north_bedroom.reverse
+[EXTERIOR-WALK] m1.mission.rear_to_north_bedroom.reverse { "passed": true, "frames": 662, "max_horizontal_step": 0.06067157164216, "position": (1.50014, 0.000133, -15.34013), "endpoint_gap": 0.15987122058868, "points_completed": 44, "points": 44 }
+  OK   production Player continuous/no in-route teleport: m1.mission.rear_to_north_bedroom.reverse
+  OK   all authored via points reached: m1.mission.west_to_terrace.forward
+  OK   nav points have nearby physical support: m1.mission.west_to_terrace.forward
+[EXTERIOR-WALK] m1.mission.west_to_terrace.forward { "passed": true, "frames": 825, "max_horizontal_step": 0.06000852957368, "position": (2.984723, 3.400097, 6.071822), "endpoint_gap": 0.12908488512039, "points_completed": 54, "points": 54 }
+  OK   production Player continuous/no in-route teleport: m1.mission.west_to_terrace.forward
+  OK   all authored via points reached: m1.mission.west_to_terrace.reverse
+  OK   nav points have nearby physical support: m1.mission.west_to_terrace.reverse
+[EXTERIOR-WALK] m1.mission.west_to_terrace.reverse { "passed": true, "frames": 795, "max_horizontal_step": 0.06074364483356, "position": (-8.377996, 0.000817, -8.494737), "endpoint_gap": 0.1720861941576, "points_completed": 50, "points": 50 }
+  OK   production Player continuous/no in-route teleport: m1.mission.west_to_terrace.reverse
+  OK   all authored via points reached: m1.mission.side_to_bath.forward
+  OK   nav points have nearby physical support: m1.mission.side_to_bath.forward
+[EXTERIOR-WALK] m1.mission.side_to_bath.forward { "passed": true, "frames": 777, "max_horizontal_step": 0.0600000731647, "position": (-4.842425, 3.400144, -8.688279), "endpoint_gap": 0.15801049768925, "points_completed": 63, "points": 63 }
+  OK   production Player continuous/no in-route teleport: m1.mission.side_to_bath.forward
+  OK   all authored via points reached: m1.mission.side_to_bath.reverse
+  OK   nav points have nearby physical support: m1.mission.side_to_bath.reverse
+[EXTERIOR-WALK] m1.mission.side_to_bath.reverse { "passed": true, "frames": 755, "max_horizontal_step": 0.06072140112519, "position": (10.34868, 0.000942, -5.964731), "endpoint_gap": 0.15538091957569, "points_completed": 58, "points": 58 }
+  OK   production Player continuous/no in-route teleport: m1.mission.side_to_bath.reverse
+  OK   all authored via points reached: b1.route.internal_descent.forward
+  OK   nav points have nearby physical support: b1.route.internal_descent.forward
+[EXTERIOR-WALK] b1.route.internal_descent.forward { "passed": true, "frames": 96, "max_horizontal_step": 0.06074571609497, "position": (-8.292026, -3.199785, -7.0), "endpoint_gap": 0.10797426849604, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: b1.route.internal_descent.forward
+  OK   all authored via points reached: b1.route.internal_descent.reverse
+  OK   nav points have nearby physical support: b1.route.internal_descent.reverse
+[EXTERIOR-WALK] b1.route.internal_descent.reverse { "passed": true, "frames": 134, "max_horizontal_step": 0.05999994277954, "position": (-2.923739, 0.00068, -7.0), "endpoint_gap": 0.12374111264944, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: b1.route.internal_descent.reverse
+  OK   all authored via points reached: b1.route.external_descent.forward
+  OK   nav points have nearby physical support: b1.route.external_descent.forward
+[EXTERIOR-WALK] b1.route.external_descent.forward { "passed": true, "frames": 129, "max_horizontal_step": 0.06060224398971, "position": (-9.939689, -3.199833, -13.1717), "endpoint_gap": 0.12871824204922, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: b1.route.external_descent.forward
+  OK   all authored via points reached: b1.route.external_descent.reverse
+  OK   nav points have nearby physical support: b1.route.external_descent.reverse
+[EXTERIOR-WALK] b1.route.external_descent.reverse { "passed": true, "frames": 160, "max_horizontal_step": 0.06000000238419, "position": (-9.949819, 0.000153, -5.822965), "endpoint_gap": 0.12296555936337, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: b1.route.external_descent.reverse
+  OK   all authored via points reached: b1.route.arrival_wine.forward
+  OK   nav points have nearby physical support: b1.route.arrival_wine.forward
+[EXTERIOR-WALK] b1.route.arrival_wine.forward { "passed": true, "frames": 132, "max_horizontal_step": 0.05999984964728, "position": (-1.609393, -3.199687, -5.505655), "endpoint_gap": 0.10953965038061, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: b1.route.arrival_wine.forward
+  OK   all authored via points reached: b1.route.arrival_wine.reverse
+  OK   nav points have nearby physical support: b1.route.arrival_wine.reverse
+[EXTERIOR-WALK] b1.route.arrival_wine.reverse { "passed": true, "frames": 132, "max_horizontal_step": 0.05999998748302, "position": (-8.358281, -3.199687, -6.88761), "endpoint_gap": 0.11988303810358, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: b1.route.arrival_wine.reverse
+  OK   all authored via points reached: b1.route.arrival_store.forward
+  OK   nav points have nearby physical support: b1.route.arrival_store.forward
+[EXTERIOR-WALK] b1.route.arrival_store.forward { "passed": true, "frames": 75, "max_horizontal_step": 0.05997163429856, "position": (-6.208802, -3.199687, -10.13677), "endpoint_gap": 0.11484739929438, "points_completed": 10, "points": 10 }
+  OK   production Player continuous/no in-route teleport: b1.route.arrival_store.forward
+  OK   all authored via points reached: b1.route.arrival_store.reverse
+  OK   nav points have nearby physical support: b1.route.arrival_store.reverse
+[EXTERIOR-WALK] b1.route.arrival_store.reverse { "passed": true, "frames": 74, "max_horizontal_step": 0.05999215319753, "position": (-8.347395, -3.200469, -7.146532), "endpoint_gap": 0.15568916499615, "points_completed": 11, "points": 11 }
+  OK   production Player continuous/no in-route teleport: b1.route.arrival_store.reverse
+  OK   all authored via points reached: b1.route.store_hall.forward
+  OK   nav points have nearby physical support: b1.route.store_hall.forward
+[EXTERIOR-WALK] b1.route.store_hall.forward { "passed": true, "frames": 71, "max_horizontal_step": 0.05999989807606, "position": (-2.141176, -3.199687, -10.00344), "endpoint_gap": 0.14121852815151, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: b1.route.store_hall.forward
+  OK   all authored via points reached: b1.route.store_hall.reverse
+  OK   nav points have nearby physical support: b1.route.store_hall.reverse
+[EXTERIOR-WALK] b1.route.store_hall.reverse { "passed": true, "frames": 71, "max_horizontal_step": 0.05999965965748, "position": (-5.958823, -3.199687, -10.09656), "endpoint_gap": 0.14121900498867, "points_completed": 9, "points": 9 }
+  OK   production Player continuous/no in-route teleport: b1.route.store_hall.reverse
+  OK   all authored via points reached: b1.route.hall_wine.forward
+  OK   nav points have nearby physical support: b1.route.hall_wine.forward
+[EXTERIOR-WALK] b1.route.hall_wine.forward { "passed": true, "frames": 84, "max_horizontal_step": 0.0599869787693, "position": (-1.457265, -3.199687, -5.596059), "endpoint_gap": 0.10513632744551, "points_completed": 7, "points": 7 }
+  OK   production Player continuous/no in-route teleport: b1.route.hall_wine.forward
+  OK   all authored via points reached: b1.route.hall_wine.reverse
+  OK   nav points have nearby physical support: b1.route.hall_wine.reverse
+[EXTERIOR-WALK] b1.route.hall_wine.reverse { "passed": true, "frames": 84, "max_horizontal_step": 0.05999109521508, "position": (-1.896823, -3.199687, -9.952342), "endpoint_gap": 0.11365237832069, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: b1.route.hall_wine.reverse
+  OK   all authored via points reached: b1.route.wine_lounge.forward
+  OK   nav points have nearby physical support: b1.route.wine_lounge.forward
+[EXTERIOR-WALK] b1.route.wine_lounge.forward { "passed": true, "frames": 121, "max_horizontal_step": 0.05999640747905, "position": (-7.701272, -3.199687, -3.503112), "endpoint_gap": 0.14275653660297, "points_completed": 12, "points": 12 }
+  OK   production Player continuous/no in-route teleport: b1.route.wine_lounge.forward
+  OK   all authored via points reached: b1.route.wine_lounge.reverse
+  OK   nav points have nearby physical support: b1.route.wine_lounge.reverse
+[EXTERIOR-WALK] b1.route.wine_lounge.reverse { "passed": true, "frames": 121, "max_horizontal_step": 0.05996358767152, "position": (-1.628193, -3.200078, -5.490304), "endpoint_gap": 0.12855912744999, "points_completed": 11, "points": 11 }
+  OK   production Player continuous/no in-route teleport: b1.route.wine_lounge.reverse
+  OK   all authored via points reached: b1.route.outside_utility.forward
+  OK   nav points have nearby physical support: b1.route.outside_utility.forward
+[EXTERIOR-WALK] b1.route.outside_utility.forward { "passed": true, "frames": 70, "max_horizontal_step": 0.05999990552664, "position": (-6.127773, -3.200469, -12.52643), "endpoint_gap": 0.13047963380814, "points_completed": 12, "points": 12 }
+  OK   production Player continuous/no in-route teleport: b1.route.outside_utility.forward
+  OK   all authored via points reached: b1.route.outside_utility.reverse
+  OK   nav points have nearby physical support: b1.route.outside_utility.reverse
+[EXTERIOR-WALK] b1.route.outside_utility.reverse { "passed": true, "frames": 70, "max_horizontal_step": 0.05999940633774, "position": (-9.818982, -3.199687, -13.29081), "endpoint_gap": 0.1313401311636, "points_completed": 12, "points": 12 }
+  OK   production Player continuous/no in-route teleport: b1.route.outside_utility.reverse
+  OK   all authored via points reached: b1.route.utility_store.forward
+  OK   nav points have nearby physical support: b1.route.utility_store.forward
+[EXTERIOR-WALK] b1.route.utility_store.forward { "passed": true, "frames": 53, "max_horizontal_step": 0.05927590280771, "position": (-6.225851, -3.199061, -10.17283), "endpoint_gap": 0.14541041851044, "points_completed": 6, "points": 6 }
+  OK   production Player continuous/no in-route teleport: b1.route.utility_store.forward
+  OK   all authored via points reached: b1.route.utility_store.reverse
+  OK   nav points have nearby physical support: b1.route.utility_store.reverse
+[EXTERIOR-WALK] b1.route.utility_store.reverse { "passed": true, "frames": 52, "max_horizontal_step": 0.05987452715635, "position": (-6.054155, -3.200078, -12.38946), "endpoint_gap": 0.12308891117573, "points_completed": 5, "points": 5 }
+  OK   production Player continuous/no in-route teleport: b1.route.utility_store.reverse
+  OK   all authored via points reached: b1.route.hall_target.forward
+  OK   nav points have nearby physical support: b1.route.hall_target.forward
+[EXTERIOR-WALK] b1.route.hall_target.forward { "passed": true, "frames": 46, "max_horizontal_step": 0.05998611450195, "position": (-2.0, -3.199687, -12.46007), "endpoint_gap": 0.13992916047573, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: b1.route.hall_target.forward
+  OK   all authored via points reached: b1.route.hall_target.reverse
+  OK   nav points have nearby physical support: b1.route.hall_target.reverse
+[EXTERIOR-WALK] b1.route.hall_target.reverse { "passed": true, "frames": 46, "max_horizontal_step": 0.05998611450195, "position": (-2.0, -3.199687, -10.13993), "endpoint_gap": 0.13992916047573, "points_completed": 8, "points": 8 }
+  OK   production Player continuous/no in-route teleport: b1.route.hall_target.reverse
+  OK   all authored via points reached: b1.route.inside_to_target.forward
+  OK   nav points have nearby physical support: b1.route.inside_to_target.forward
+[EXTERIOR-WALK] b1.route.inside_to_target.forward { "passed": true, "frames": 271, "max_horizontal_step": 0.06073760986328, "position": (-2.036109, -3.19998, -12.44592), "endpoint_gap": 0.15825024247169, "points_completed": 29, "points": 29 }
+  OK   production Player continuous/no in-route teleport: b1.route.inside_to_target.forward
+  OK   all authored via points reached: b1.route.inside_to_target.reverse
+  OK   nav points have nearby physical support: b1.route.inside_to_target.reverse
+[EXTERIOR-WALK] b1.route.inside_to_target.reverse { "passed": true, "frames": 310, "max_horizontal_step": 0.05999994650483, "position": (-2.94217, 0.000321, -7.000059), "endpoint_gap": 0.14217056334019, "points_completed": 29, "points": 29 }
+  OK   production Player continuous/no in-route teleport: b1.route.inside_to_target.reverse
+  OK   all authored via points reached: b1.route.outside_to_target.forward
+  OK   nav points have nearby physical support: b1.route.outside_to_target.forward
+[EXTERIOR-WALK] b1.route.outside_to_target.forward { "passed": true, "frames": 323, "max_horizontal_step": 0.06062132120132, "position": (-2.035852, -3.199202, -12.44741), "endpoint_gap": 0.15674713253975, "points_completed": 30, "points": 30 }
+  OK   production Player continuous/no in-route teleport: b1.route.outside_to_target.forward
+  OK   all authored via points reached: b1.route.outside_to_target.reverse
+  OK   nav points have nearby physical support: b1.route.outside_to_target.reverse
+[EXTERIOR-WALK] b1.route.outside_to_target.reverse { "passed": true, "frames": 354, "max_horizontal_step": 0.06000001356006, "position": (-9.949722, 0.000638, -5.848217), "endpoint_gap": 0.14821884036064, "points_completed": 29, "points": 29 }
+  OK   production Player continuous/no in-route teleport: b1.route.outside_to_target.reverse
+  OK   all authored via points reached: b1.route.entry_to_entry.forward
+  OK   nav points have nearby physical support: b1.route.entry_to_entry.forward
+[EXTERIOR-WALK] b1.route.entry_to_entry.forward { "passed": true, "frames": 433, "max_horizontal_step": 0.06074571609497, "position": (-9.949718, 0.000438, -5.842901), "endpoint_gap": 0.14290235936642, "points_completed": 46, "points": 46 }
+  OK   production Player continuous/no in-route teleport: b1.route.entry_to_entry.forward
+  OK   all authored via points reached: b1.route.entry_to_entry.reverse
+  OK   nav points have nearby physical support: b1.route.entry_to_entry.reverse
+[EXTERIOR-WALK] b1.route.entry_to_entry.reverse { "passed": true, "frames": 440, "max_horizontal_step": 0.06064515933394, "position": (-2.938532, 0.000196, -7.00005), "endpoint_gap": 0.13853231072426, "points_completed": 46, "points": 46 }
+  OK   production Player continuous/no in-route teleport: b1.route.entry_to_entry.reverse
+  OK   all original whole-villa routes execute both directions
+[EXTERIOR-FURNITURE] walks=92 checks=507 failed=0

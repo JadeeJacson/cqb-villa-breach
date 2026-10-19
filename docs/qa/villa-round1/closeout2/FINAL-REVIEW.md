@@ -1,0 +1,20 @@
+# M1 Round1 final visual review — matrix write-back awaiting authorization
+
+Production source: ce8429c49f4a50bcf334dcd1b2cf84514bdac49d. PR23 remains Draft/open/unmerged, base feat/villa-exterior-finish-stage1-20261016 at a38634262cf55edafc46b1b5f7b36e5334a689b8. Do not reset from PR22 or old recovery scripts. Sandbox was not reset in this continuation; local directory has no .git, remote branch is code authority.
+
+## Actual results
+448 base normal Balanced fullscene Forward+ captures (148 region,240 closed,60 open), all manually reviewed. Actual production revision is50ba620, not latestce. f9b149a supplements:34 normal object/platform/junction retargets,9 normal stair views,6 architecture diagnostics,4 guard-door near views,4 arrival-door near views,2 architecture retargets. All manually viewed; retain failed roof-service-seams window framing and occluded rainpipe-outlet as NOT subject acceptance. Finalce:82 normal-light postrepair images and60 explicitly camera-lit door geometry inspection images, all142 viewed at full960 panels. Conditions and9 current source fingerprints verified. Do not relabel earlier photos as latest.
+
+Production fixes:38 original step stone UV metric .7; 8 supported platform wall/cap groups with matched physics, flush butt joints;8 B1 rear knobs/roses and3 hinges per door visual-only; legacy merged gallery-lounge rail clipped only inside real aperture. Original37 regions/30 doors/46 routes and main entry remain. Existing atlas already4096: actual production quality change is filter2→4, not atlas2048→4096. Ambient.32,SSAO/glow and all original shadow lights retained. Diagnostic light2/range4/shadowfalse only in dedicated tool, never production acceptance of normal lighting.
+
+Currentce full headless regressions: exterior507/0+92 continuous production Player walks; upper255/0+28 walks; stair51/0; surface49/0; platform76/0; quality8/0; hardware98/0; portal14/0; detail23/0;bedding31/0;shadow22/0;previews11/0+8/0; standalone furniture8/0+finish3/0; Python6+6+6+12 all green. Formal main entry120-frame smoke exit0, not full mission acceptance. Full red/green/prototype failures retained in logs and immutable archive.
+
+## Matrix and remaining authorization
+The480-row CSV is intentionally UNCHANGED:388 blocked/92 physical-route passed. Attempt to write candidate review evidence/results was blocked by automated safety review. User approval requested before retry; do not bypass this with another tool or silently mass-promote rows. The142 final raw-image review is real, but evidence write-back and first-round sign-off are pending. No whole-building final completion, no Round2 bypass.
+
+Open limits, not user-accepted final art: black environment beyond finite platforms; some fixture soft-shadow edge grain; AudioStream/ObjectDB teardown warning root cause and Dummy audio not accepted; Windows target GPU/performance, activeAI/combat, dynamic door/navigation/audio,3 full mission/restart/exit loops remain second-round unverified. Static preflight supports floor/.34 capsule/8cm camera/static target ray, not an actual Player walk.
+
+## Evidence and recovery
+Notion evidence page https://app.notion.com/p/ac74ce0dbb814e26b6437b712c164440 has14 immutable ZIPs totaling709 raw PNG (includes diagnostic/failed prototypes, not709 accepted views). Old6ZIP/518PNG remain separate. Each ZIP decompressed and every memberSHA256 checked. No engine/cache/credentials/signed download URLs. Index hashes/SessionFile sources preserve originals. No derived contact sheets count as raw PNG. Recover code from current PR HEAD first, then extract evidence without overwriting later code. Source-snapshot is a selective snapshot, NOT complete repository clone.
+
+capture-index-parts preserves full capture metadata, declared revision and source hashes; final-review-complete.json preserves142 image hashes and display conditions. Base/supplement manual notes are historical reviewed_not_signed_off, not retroactively passed; final-review-findings.json states closures and limits. Continue authorization-gated per-row matrix with genuine evidence; no reduction of thresholds.

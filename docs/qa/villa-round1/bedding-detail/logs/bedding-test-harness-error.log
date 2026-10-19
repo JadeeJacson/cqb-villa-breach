@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   unchanged ten bed solids; no collision deletion
+  OK   original solid envelope and transform retained: Foot_000
+  OK   original solid envelope and transform retained: Foot_001
+  OK   original solid envelope and transform retained: Foot_002
+  OK   original solid envelope and transform retained: Foot_003
+  OK   original solid envelope and transform retained: Frame_004
+  OK   original solid envelope and transform retained: Mattress_005
+SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'PackedInt32Array'.
+          at: _ready (res://tests/villa_round1/verify_bedding_mesh.gd:29)
+          GDScript backtrace (most recent call first):
+              [0] _ready (res://tests/villa_round1/verify_bedding_mesh.gd:29)

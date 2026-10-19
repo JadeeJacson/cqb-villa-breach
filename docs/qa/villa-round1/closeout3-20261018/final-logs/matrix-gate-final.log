@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/data/cqb-villa-breach/tools/villa_m1/inspection_matrix.py", line 146, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/data/cqb-villa-breach/tools/villa_m1/inspection_matrix.py", line 136, in main
+    counts = validate_rows(rows, expected)
+  File "/data/cqb-villa-breach/tools/villa_m1/inspection_matrix.py", line 110, in validate_rows
+    raise ValueError('unresolved issue/retest on passed row: ' + row['check_id'])
+ValueError: unresolved issue/retest on passed row: route/b1.route.arrival_store/forward
