@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--godot", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--render", action="store_true")
-    parser.add_argument("--renderer", choices=["gl_compatibility", "forward_plus"], default="gl_compatibility")
+    parser.add_argument("--renderer", choices=["gl_compatibility", "forward_plus"], default="forward_plus")
     args = parser.parse_args()
     output = Path(args.output).resolve()
     if output == ROOT or ROOT in output.parents:
