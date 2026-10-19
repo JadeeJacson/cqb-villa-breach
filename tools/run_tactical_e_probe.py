@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -42,7 +43,8 @@ def main():
         results = []
         for name, command in zip(["import", "physics"], commands):
             try:
-                run = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=90)
+                env = dict(os.environ, XDG_DATA_HOME=str(output / "user"), XDG_CONFIG_HOME=str(output / "config"))
+                run = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=90)
                 text, code = run.stdout, run.returncode
             except subprocess.TimeoutExpired as exc:
                 text = (exc.stdout or b"").decode(errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")

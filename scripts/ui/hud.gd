@@ -1,5 +1,6 @@
 class_name HUD
 extends CanvasLayer
+const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 ## 战斗 HUD：准星（动态散布）、血量、弹药、目标、计时、击杀反馈、
 ## 受击/致盲/低血全屏效果、交互提示、开局简报。全部代码构建。
 ##
@@ -147,7 +148,11 @@ func _on_explosion(pos: Vector3, is_flash: bool) -> void:
         return
     if d < 3.0 or (d < 7.0 and player.eye_forward().dot((pos - player.eye_position()).normalized()) > 0.15):
         # 峰值刻意不到 1.0：整屏纯白会把后处理的过曝+拖影整个盖掉，糊成一块白板
-        _flash_white.modulate.a = 0.72
+        var cover := EffectCover.sample(player.get_world_3d().direct_space_state, pos,
+            PackedVector3Array([player.eye_position()]), [], EffectCover.SOLID_MASK, true)
+        if not cover.ok or float(cover.exposure) <= 0.0:
+            return
+        _flash_white.modulate.a = maxf(_flash_white.modulate.a, 0.72)
         AudioManager.play_2d("flash_ring", -4.0)
 
 

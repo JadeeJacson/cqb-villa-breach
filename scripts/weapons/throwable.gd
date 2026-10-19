@@ -1,5 +1,6 @@
 class_name Throwable
 extends RigidBody3D
+const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 ## 投掷物：闪光弹（1.7s 起爆，致盲视野内敌人+玩家）/ 破片雷（2.1s，范围伤害）。
 
 var instigator: Node3D = null   # 出手时绑定；敌人/搭档的破片不能记在玩家账上
@@ -76,14 +77,33 @@ func _frag_damage(pos: Vector3) -> void:
         if enemy == null or enemy.state == enemy.State.DEAD:
             continue
         var d := enemy.global_position.distance_to(pos)
+        if d >= 11.0:
+            continue
+        var exposure := _body_exposure(pos, enemy.global_position)
+        if exposure <= 0.0:
+            continue
         if d < 6.5:
-            enemy.take_damage(95.0 * (1.0 - d / 6.5) + 12.0, false, pos, instigator if is_instance_valid(instigator) else null, "grenade")
-        elif d < 11.0:
-            # 近失弹震撼：压制但无伤害
-            enemy.add_suppression(0.7, pos)
+            enemy.take_damage((95.0 * (1.0 - d / 6.5) + 12.0) * exposure, false, pos, instigator if is_instance_valid(instigator) else null, "grenade")
+        else:
+            # Solid cover blocks fragments and near-miss suppression, not the sound event.
+            enemy.add_suppression(0.7 * exposure, pos)
     # 玩家
     var p := get_tree().get_first_node_in_group("player") as Player
     if p != null and not p.is_dead:
         var d := p.global_position.distance_to(pos)
         if d < 5.0:
-            p.damage(42.0 * (1.0 - d / 5.0) + 4.0, pos)
+            var exposure := _body_exposure(pos, p.global_position)
+            if exposure > 0.0:
+                p.damage((42.0 * (1.0 - d / 5.0) + 4.0) * exposure, pos)
+
+
+func _body_exposure(source: Vector3, feet: Vector3) -> float:
+    # Three real rays: low cover attenuates instead of an all-or-nothing feet ray.
+    # Preserve legacy radii, base damage and attacker attribution.
+    var result := EffectCover.sample(get_world_3d().direct_space_state, source,
+        PackedVector3Array([feet + Vector3.UP * 0.25, feet + Vector3.UP,
+            feet + Vector3.UP * 1.55]))
+    if not result.ok:
+        push_error("Invalid grenade cover query: %s" % str(result.error))
+        return 0.0
+    return float(result.exposure)

@@ -1,5 +1,6 @@
 class_name Enemy
 extends CharacterBody3D
+const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 ## L2 敌人 AI：状态机（巡逻/警觉/交战/搜索/投降/逮捕/死亡）+ 视觉/听觉感知 +
 ## NavMesh 寻路 + 掩体 + 小队喊话 + 闪光致盲 + 遇门自动开门。
 ## 碰撞：layer=8（敌人），mask=1|2|4|8。
@@ -919,7 +920,11 @@ func _on_explosion(pos: Vector3, is_flash: bool) -> void:
         var facing := -global_transform.basis.z
         var dir := (pos - global_position).normalized()
         if d < 3.0 or facing.dot(dir) > 0.05:
-            _blind_timer = randf_range(3.8, 4.8)
+            var cover := EffectCover.sample(get_world_3d().direct_space_state, pos,
+                PackedVector3Array([_eye_pos()]), [], EffectCover.SOLID_MASK, true)
+            if not cover.ok or float(cover.exposure) <= 0.0:
+                return
+            _blind_timer = maxf(_blind_timer, randf_range(3.8, 4.8))
             morale -= float(MORALE["flashbang"])
             alertness = clampf(alertness + 40.0, 0.0, 100.0)
             _maybe_hesitate(false)          # 4B：闪得睁不开眼 = 遭遇评估（B 场景 ~70% 的来源）
