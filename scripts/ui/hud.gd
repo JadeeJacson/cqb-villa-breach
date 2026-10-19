@@ -78,6 +78,7 @@ func _ready() -> void:
     EventBus.hostage_rescued.connect(_on_hostage_rescued)
     EventBus.evidence_taken.connect(_on_evidence_taken)
     EventBus.explosion.connect(_on_explosion)
+    EventBus.buddy_command_changed.connect(_on_buddy_command)
     EventBus.run_started.connect(func() -> void:
         _start_ticks = Time.get_ticks_msec()
         _briefing_time = 5.5
@@ -517,7 +518,10 @@ func _process(delta: float) -> void:
             tag += " · 3 倍镜"
         _weapon_name.text = w.data.display_name + tag
     _throwables.text = "闪光 ×%d　破片 ×%d" % [player.weapon_mgr.flash_count, player.weapon_mgr.frag_count]
-    _flashlight_hint.text = "手电 %s（T）" % ("开" if player.flashlight_on else "关")
+    var light_key := GameState.bound_key_text("flashlight")
+    var nvg_key := GameState.bound_key_text("night_vision")
+    _flashlight_hint.text = "手电 %s（%s） · 夜视 %s（%s）" % ["开" if player.flashlight_on else "关",
+        light_key, "开" if player.night_vision_on else "关", nvg_key]
 
     # 目标：主目标一行、子目标一行。原来四段串成 630px 一句话画出 420px 的框，
     # 玩家扫一眼抓不到"现在该干嘛"，只知道"信息很多"。
@@ -624,6 +628,9 @@ func _process(delta: float) -> void:
     for r in _ch:
         r.color.a = clampf(0.9 - ads * 1.8, 0.0, 0.9)
     var dot_a := clampf((ads - 0.85) / 0.15, 0.0, 1.0)
+    # Sensor-compatible reticle, without amplifying HUD into a bright bloom.
+    _ch_dot.color = Color(0.65, 1.0, 0.72, 0.9) if player.night_vision_on else Color(1.0, 0.12, 0.12, 0.95)
+    _ch_glow.modulate = Color(0.3, 0.55, 0.35, dot_a * 0.3) if player.night_vision_on else Color(1, 1, 1, dot_a)
     _ch_dot.visible = dot_a > 0.01
     _ch_glow.visible = _ch_dot.visible
     _ch_dot.modulate.a = dot_a
@@ -719,3 +726,21 @@ func _briefing_bbcode(text: String) -> String:
 func _update_hp(hp: float) -> void:
     _hp_fill.size.x = (HP_W - 2.0) * clampf(hp / 100.0, 0.0, 1.0)
     _hp_text.text = str(int(round(hp)))
+
+
+func _on_buddy_command(buddy: Node, _id: int, action: int, phase: String, reason: String) -> void:
+    var actions := ["跟随", "待命", "破门", "开缝闪光", "开缝破片", "占区", "收俘"]
+    var phases := {"accepted": "已接令", "executing": "执行中", "completed": "完成",
+        "failed": "失败", "cancelled": "已取消", "rejected": "拒绝"}
+    var reasons := {"reassigned": "改派", "no_ammo": "弹药不足", "invalid_door": "门目标失效",
+        "hostage_nearby": "落点附近有人质", "no_prisoner": "没有可收俘目标",
+        "prisoner_unreachable": "部分俘虏无法到达", "sweep_timeout": "收俘超时",
+        "navigation_or_door_timeout": "未能及时抵达或打开门", "buddy_downed": "队友倒地",
+        "buddy_dead": "队友牺牲", "missing_effect_root": "场景未就绪", "no_player": "玩家不在场",
+        "use_dedicated_command": "无效指令"}
+    if phase == "executing":
+        return # Accepted + persistent status below are enough; do not spam the feed twice.
+    var name_text: String = actions[action] if action >= 0 and action < actions.size() else "指令"
+    var detail := " · " + String(reasons.get(reason, reason)) if reason != "" else ""
+    notify("%s · %s%s%s" % [buddy.get("call_sign"), name_text, phases.get(phase, phase), detail],
+        phase in ["failed", "rejected"])

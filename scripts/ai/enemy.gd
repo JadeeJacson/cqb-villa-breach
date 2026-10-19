@@ -666,8 +666,7 @@ func _can_see_node(n: Node3D) -> bool:
     var crouched := false
     if n is Player:
         var p := n as Player
-        var fwd := -p.cam.global_transform.basis.z
-        lit = p.flashlight_on and fwd.dot(-dir) > 0.55
+        lit = p.flashlight_exposure_at(eye) > 0.02
         crouched = p.is_crouched()
     var max_dist := sight_range(lit, crouched, _player_fired_timer > 0.0, float(_perc()["see"]))
     if dist > max_dist:

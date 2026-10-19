@@ -11,6 +11,14 @@ const GRAIN := 0.03
 
 var hud: HUD = null
 var _mat: ShaderMaterial
+const NightState = preload("res://scripts/tactics/night_vision_state.gd")
+var _night := NightState.new()
+var _sensor: SubViewport
+var _sensor_camera: Camera3D
+var _sensor_time := 0.0
+var _sensor_pending := false
+var _luminance := 0.24
+var _was_nvg := false
 
 
 func _ready() -> void:
@@ -24,11 +32,27 @@ func _ready() -> void:
     add_child(rect)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
     # 致盲强度只有 HUD 那一份衰减，这里跟着它走，不再算第二套时间轴
     var blind := 0.0
     if hud != null and is_instance_valid(hud):
         blind = clampf(hud.flash_amount(), 0.0, 1.0)
+    var player: Player = hud.player if is_instance_valid(hud) else null
+    var enabled := is_instance_valid(player) and not player.is_dead and player.night_vision_on
+    if enabled != _was_nvg:
+        _night.reset()
+        _luminance = 0.24
+        _sensor_time = 0.0
+        _sensor_pending = false
+        _was_nvg = enabled
+    if enabled:
+        _update_sensor(player, delta)
+        _night.update(_luminance, blind, delta, GameState.nvg_strength)
+    elif is_instance_valid(_sensor):
+        _sensor.render_target_update_mode = SubViewport.UPDATE_DISABLED
+    _mat.set_shader_parameter("nvg", 1.0 if enabled else 0.0)
+    _mat.set_shader_parameter("nvg_gain", _night.gain)
+    _mat.set_shader_parameter("nvg_noise", clampf(GameState.nvg_noise, 0.0, 1.0))
     _mat.set_shader_parameter("blind", blind)
     _mat.set_shader_parameter("vignette", VIGNETTE)
     _mat.set_shader_parameter("grain", GRAIN)
@@ -46,6 +70,9 @@ uniform float vignette = 0.34;
 uniform float grain = 0.03;
 uniform float blind = 0.0;
 uniform float time = 0.0;
+uniform float nvg = 0.0;
+uniform float nvg_gain = 1.0;
+uniform float nvg_noise = 0.35;
 
 float hash(vec2 p) {
     return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -54,6 +81,20 @@ float hash(vec2 p) {
 void fragment() {
     vec2 uv = SCREEN_UV;
     vec3 col = texture(screen, uv).rgb;
+
+    if (nvg > 0.5) {
+        float lum = max(dot(col, vec3(0.2126, 0.7152, 0.0722)), 0.0);
+        // Highlight compression protects detail, not immunity to flash or bright light.
+        float sensor = 1.0 - exp(-lum * nvg_gain * 1.6);
+        float sparkle = (hash(FRAGCOORD.xy + vec2(mod(time * 71.0, 991.0))) - 0.5);
+        sensor = clamp(sensor + sparkle * nvg_noise * 0.12, 0.0, 1.0);
+        col = vec3(0.32, 1.0, 0.49) * sensor;
+        float aspect = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
+        vec2 lens = (uv - vec2(0.5)) * vec2(aspect, 1.0);
+        float tube = 1.0 - smoothstep(0.46, 0.54, length(lens));
+        // Keep peripheral orientation faintly visible rather than a solid black cutout.
+        col *= mix(0.08, 1.0, tube);
+    }
 
     if (blind > 0.001) {
         // 径向多采样往屏幕中心收：越靠边拖得越远，就是闪光弹之后那种糊成一片的拖影
@@ -73,3 +114,44 @@ void fragment() {
 }
 """
     return s
+
+
+func _update_sensor(player: Player, delta: float) -> void:
+    # A separate 16x16 world-only meter, 4Hz while enabled. Never reads the amplified
+    # screen/HUD or recursively measures its own gain. No continuous full-frame readback.
+    if DisplayServer.get_name() == "headless":
+        return # Headless is not a visual/sensor acceptance run.
+    if not is_instance_valid(_sensor):
+        _sensor = SubViewport.new()
+        _sensor.name = "NightVisionMeter"
+        _sensor.size = Vector2i(16, 16)
+        _sensor.world_3d = player.get_world_3d()
+        _sensor.render_target_update_mode = SubViewport.UPDATE_DISABLED
+        _sensor.msaa_3d = Viewport.MSAA_DISABLED
+        _sensor.gui_disable_input = true
+        add_child(_sensor)
+        _sensor_camera = Camera3D.new()
+        _sensor.add_child(_sensor_camera)
+        _sensor_camera.current = true
+    _sensor_time -= delta
+    if _sensor_time > 0.0:
+        return
+    if _sensor_pending:
+        var image := _sensor.get_texture().get_image()
+        if image != null and not image.is_empty():
+            var sum := 0.0
+            for y in image.get_height():
+                for x in image.get_width():
+                    var pixel := image.get_pixel(x, y)
+                    sum += pixel.r * 0.2126 + pixel.g * 0.7152 + pixel.b * 0.0722
+            _luminance = sum / float(image.get_width() * image.get_height())
+    _sensor_camera.transform = player.cam.global_transform
+    _sensor_camera.fov = player.cam.fov
+    _sensor_camera.near = player.cam.near
+    _sensor_camera.far = player.cam.far
+    _sensor_camera.cull_mask = player.cam.cull_mask
+    _sensor_camera.environment = player.cam.environment
+    _sensor_camera.attributes = player.cam.attributes
+    _sensor.render_target_update_mode = SubViewport.UPDATE_ONCE
+    _sensor_pending = true
+    _sensor_time = 0.25

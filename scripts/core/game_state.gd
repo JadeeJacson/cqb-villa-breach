@@ -21,6 +21,8 @@ var best_scores := {}            # "2026-10-01" -> "S"
 var sensitivity := 0.0022        # 鼠标灵敏度（rad / pixel）
 var volume_db := 0.0             # 主音量
 var fov := 75.0                  # 基础视场角
+var nvg_strength := 1.0         # temporal gain multiplier, not a world light
+var nvg_noise := 0.35           # adjustable sensor noise
 var fullscreen := false          # F11 切换，持久化
 
 # ---- 出发前的装备（也是持久化的：这一局的打法由这几项决定）----
@@ -286,6 +288,7 @@ func _register_input() -> void:
     _action("interact", [KEY_F])
     _action("reload", [KEY_R])
     _action("flashlight", [KEY_T])
+    _action("night_vision", [KEY_I])
     _action("throw_flash", [KEY_G])
     _action("throw_frag", [KEY_B])
     _action("weapon_1", [KEY_1])
@@ -422,6 +425,8 @@ func _load_settings() -> void:
         volume_db = cfg.get_value("audio", "volume_db", volume_db)
         fov = cfg.get_value("video", "fov", fov)
         fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
+        nvg_strength = _finite_setting(cfg.get_value("video", "nvg_strength", nvg_strength), 0.6, 1.4, 1.0)
+        nvg_noise = _finite_setting(cfg.get_value("video", "nvg_noise", nvg_noise), 0.0, 1.0, 0.35)
         blood_level = clampi(int(cfg.get_value("video", "blood_level", blood_level)), 0, 2)
         best_scores = cfg.get_value("progress", "best_scores", {})
         records = cfg.get_value("progress", "records", [])
@@ -491,6 +496,8 @@ func save_settings() -> void:
     cfg.set_value("input", "lean_toggle", lean_toggle)
     cfg.set_value("audio", "volume_db", volume_db)
     cfg.set_value("video", "fov", fov)
+    cfg.set_value("video", "nvg_strength", _finite_setting(nvg_strength, 0.6, 1.4, 1.0))
+    cfg.set_value("video", "nvg_noise", _finite_setting(nvg_noise, 0.0, 1.0, 0.35))
     cfg.set_value("video", "fullscreen", fullscreen)
     cfg.set_value("video", "blood_level", clampi(blood_level, 0, 2))
     cfg.set_value("loadout", "suppressor", suppressor)
@@ -633,3 +640,16 @@ func records_text(n: int = 5) -> String:
             r.get("acc", 0.0) * 100.0, r.get("kills", 0), r.get("date", ""),
         ])
     return "\n".join(lines)
+
+
+func _finite_setting(value: Variant, low: float, high: float, fallback: float) -> float:
+    if not (value is float or value is int) or not is_finite(float(value)):
+        return fallback
+    return clampf(float(value), low, high)
+
+
+func bound_key_text(action: String) -> String:
+    for event in InputMap.action_get_events(action):
+        if event is InputEventKey:
+            return OS.get_keycode_string(event.physical_keycode)
+    return "—"
