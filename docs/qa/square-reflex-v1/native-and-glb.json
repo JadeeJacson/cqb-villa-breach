@@ -1,0 +1,48 @@
+{
+  "blender": "4.5.3 LTS",
+  "glb_imports": [
+    {
+      "file": "sq01_frameless.glb",
+      "real_blender_import": true,
+      "meshes": 34
+    },
+    {
+      "file": "sq02_thinframe.glb",
+      "real_blender_import": true,
+      "meshes": 35
+    },
+    {
+      "file": "ak_dustcover_toprail.glb",
+      "real_blender_import": true,
+      "meshes": 21
+    }
+  ],
+  "asset_collections": [
+    {
+      "name": "SQ01_Frameless",
+      "custom_preview_size": [
+        256,
+        192
+      ],
+      "tag_count": 4
+    },
+    {
+      "name": "SQ02_ThinFrame",
+      "custom_preview_size": [
+        256,
+        192
+      ],
+      "tag_count": 4
+    },
+    {
+      "name": "AK_DustCover_TopRail",
+      "custom_preview_size": [
+        256,
+        192
+      ],
+      "tag_count": 1
+    }
+  ],
+  "root_transforms_identity": true,
+  "source_contains_no_ak_reference": true
+}
