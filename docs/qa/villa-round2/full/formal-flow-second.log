@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[FULL-OK] formal active mission ready
+[FULL-OK] production damage reaches actual failure results
+[FULL-FAIL] failure stops running mode
+[FULL-OK] failure retry creates a fresh scene
+[FULL-OK] retry restores a fresh live mission without stale handled actors
+[FULL-OK] retry has exactly one enemy set
+[FULL-OK] actual pause before menu exit
+[FULL-OK] menu exit clears pause and reloads scene
+[FULL-OK] actual menu restored
+[FULL-OK] menu starts another actual mission
+[FULL-OK] no duplicate Buddy after retry/menu/reentry
+[FULL-OK] lifecycle teardown frees all actors
+[FORMAL-FLOW-DONE] checks=12 failures=1

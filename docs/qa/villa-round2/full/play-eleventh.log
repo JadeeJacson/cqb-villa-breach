@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-DOOR] service_front angle=0.28 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.0 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.28 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.0 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.28 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.0 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.28 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.0 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.28 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.0 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.28 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.0 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.28 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.0 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.28 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.0 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.28 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.0 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.28 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.0 player=(-2.0, -0.0, 9.4)
+[PLAY-DOOR] service_front angle=0.28 player=(-2.0, -0.0, 9.4)
+[PLAY-BLOCKER] FrontApron_Collision:<StaticBody3D#141616483352> position=(-2.0, 0.0, 9.4)
+[PLAY-MOVE-FAIL] (-2.0, -0.0, 9.4) -> (1.5, -0.0, -4.6) hp=100.0 frames=1386
+[PLAY-FAIL] active-AI operator handled all enemies cycle 0
+[PLAY-STATE] hp=100.0 dead=false kills=0 handled=0 shots=0 result={  }
+[PLAY-FULL-DONE] checks=1 failures=1
