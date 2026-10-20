@@ -1,0 +1,222 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, false, 0.0, -1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, false, 0.0, 0.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, false, 0.0, 1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, false, 1.5707963267949, -1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, false, 1.5707963267949, 0.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, false, 1.5707963267949, 1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, false, 3.14159265358979, -1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, false, 3.14159265358979, 0.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, false, 3.14159265358979, 1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, true, 0.0, -1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, true, 0.0, 0.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, true, 0.0, 1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, true, 1.5707963267949, -1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, true, 1.5707963267949, 0.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, true, 1.5707963267949, 1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, true, 3.14159265358979, -1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, true, 3.14159265358979, 0.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [false, true, 3.14159265358979, 1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK zero aim weight leaves ready pose untouched: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, false, 0.0, -1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, false, 0.0, 0.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, false, 0.0, 1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, false, 1.5707963267949, -1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, false, 1.5707963267949, 0.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, false, 1.5707963267949, 1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, false, 3.14159265358979, -1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, false, 3.14159265358979, 0.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, false, 3.14159265358979, 1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, true, 0.0, -1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, true, 0.0, 0.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, true, 0.0, 1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, true, 1.5707963267949, -1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, true, 1.5707963267949, 0.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, true, 1.5707963267949, 1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, true, 3.14159265358979, -1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, true, 3.14159265358979, 0.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK production aim head tilts to primary gun side [true, true, 3.14159265358979, 1.0]: true
+FEEDBACK_CHECK cant preserves gaze ray: true
+FEEDBACK_CHECK cant preserves supported feet: true
+FEEDBACK_CHECK zero aim weight leaves ready pose untouched: true
+FEEDBACK_HEAD cant_min_deg=7.99998749388866 cant_max_deg=8.00001317317252
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK toss does not consume gameplay RNG: true
+FEEDBACK_CHECK nonvertical bounded actor-relative toss: true
+FEEDBACK_CHECK casual toss has visible horizontal travel: true
+FEEDBACK_CHECK bounded varied spin without aggressive tumbling: true
+FEEDBACK_CHECK repeated tosses vary in arc and spin: true
+FEEDBACK_CHECK production surrender acknowledges actual physical release: true
+FEEDBACK_CHECK production adapter forwards right-forward impulse: true
+FEEDBACK_FLIGHT displacement_0_3s=(0.517361, -0.205472, -0.448311) local_initial_velocity=(2.166304, 0.887539, -1.896144)
+FEEDBACK_CHECK real physics moves the rifle outward, not vertically downward: true
+FEEDBACK_CHECK surrender still creates exactly one prop: true
+FEEDBACK_SETTLE y=0.02280907705426 linear=0.0 angular=0.0
+FEEDBACK_CHECK real tossed rifle settles on floor without prolonged spinning: true
+[STAGE6-FEEDBACK] checks=212 failed=0
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
