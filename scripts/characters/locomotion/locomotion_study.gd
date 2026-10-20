@@ -49,8 +49,8 @@ func move_global(sk:Skeleton3D,bone:int,delta:Vector3) -> void:
     var basis:=sk.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY
     sk.set_bone_pose_position(bone,sk.get_bone_pose_position(bone)+basis.inverse()*delta)
     sk.force_update_all_bone_transforms()
-func author_motion(name:String,sk:Skeleton3D) -> Animation:
-    var spec:Dictionary=MOTIONS[name]
+func author_motion(name:String,sk:Skeleton3D,spec_override:Dictionary={}) -> Animation:
+    var spec:Dictionary=MOTIONS[name] if spec_override.is_empty() else spec_override
     var source:Array[Transform3D]=pose_cache[spec.posture]
     PoseSolver.apply(sk,source)
     var feet:Dictionary={}
@@ -137,7 +137,7 @@ func author_motion(name:String,sk:Skeleton3D) -> Animation:
             animation.rotation_track_insert_key(channels[i].y,time,sk.get_bone_pose_rotation(i))
     return animation
 static func lower_right_elbow(sk:Skeleton3D) -> void:
-    # Change the bend plane, not the primary grip or rifle transform.
+    # Lower the primary grip and bend plane together; keep rifle orientation.
     var hand:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
     var shoulder:=PoseSolver.point(sk,"upperarm01.R")
     # The old wrist was above shoulder height; bend-plane change alone cannot
