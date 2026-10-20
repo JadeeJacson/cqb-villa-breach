@@ -6077,18 +6077,17 @@ func _check_preaim() -> void:
         facing.y = 0.0
         var dotf := facing.normalized().dot(to.normalized())
         var ang := rad_to_deg(acos(clampf(dotf, -1.0, 1.0)))     # 4.7 没有 acosf()，写 acos()
-        if e.stance == "loose":
+        if e.behavior == "patrol" or e.behavior == "rush":
+            # A mobile patrol must face its actual route, even if initially loose.
+            # It cannot simultaneously be pinned to a stationary sentry's door.
+            roam_ids += 1
+            roam_angles.append("%s %.0f°" % [e.name, ang])
+        elif e.stance == "loose":
             loose_ids += 1
             if dotf < 0.0:
                 loose_back += 1
             else:
-                print("       松懈却没背对门：%s 夹角 %.0f°" % [e.name, ang])
-        elif e.behavior == "patrol" or e.behavior == "rush":
-            # 反证的一半：巡逻兵与反应小组**不该**被门钉住 —— 他们在走线，朝向随位置变。
-            # 实测这两个就是 153° 与 174°。他们不进 ≤25° 那本账，但必须被数出来，
-            # 否则"全部人都对门"这种假绿（= 闸门把腿也废了）就看不出来。
-            roam_ids += 1
-            roam_angles.append("%s %.0f°" % [e.name, ang])
+                print("       松懈据守者却没背对门：%s 夹角 %.0f°" % [e.name, ang])
         else:
             if ang <= 25.0:
                 aim_ok += 1
@@ -6103,7 +6102,7 @@ func _check_preaim() -> void:
     _ok(roam_ids >= 1, "场上有 %d 名巡逻兵/反应小组不参与预瞄账（朝向：%s）—— 他们该走线，不该被门钉住" % [
         roam_ids, ", ".join(roam_angles)])
     _ok(loose_ids >= 1 and loose_back == loose_ids,
-        "开局松懈的人都背对本房间的门（%d 人，全部点积 <0）" % loose_ids)
+        "开局松懈的据守者都背对本房间的门（%d 人，全部点积 <0）" % loose_ids)
     _ok(float(loose_ids) <= float(maxi(1, total - no_door)) * 0.45,
         "松懈比例没超过设计上限（%d/%d，设计值 %d%%）" % [loose_ids, total - no_door, Enemy.LOOSE_PCT])
 

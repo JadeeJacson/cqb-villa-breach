@@ -1,0 +1,46 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/cqb-phase1-snapshot",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "import",
+      "passed": true,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "timeout": false,
+      "seconds": 10.26,
+      "log": "import.log",
+      "sha256": "0ce7f15b789bf9a60441a1db5ad2cb13bb3f8016f3f19b53127f066a6d9b1159"
+    },
+    {
+      "suite": "compile",
+      "passed": true,
+      "checks": 66,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 7.3,
+      "log": "compile.log",
+      "sha256": "c4973f4dd2136dae7f426fe849caf3b835b487bd228178da4952888ee30d1f9f",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "art_entry",
+      "passed": true,
+      "checks": 21,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 23.27,
+      "log": "art_entry.log",
+      "sha256": "4f13072a81d54e5ccc760e671559b676e2ab341f741d195a929561d4c1f58482",
+      "villa_mode": "runtime"
+    }
+  ]
+}

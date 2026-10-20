@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   authoring definition loaded
+  OK   all authoring geometry supported
+  OK   duplicate geometry cannot silently overwrite collider
+  OK   zero size rejected
+  OK   boolean coordinate rejected
+  OK   unknown collision policy rejected
+  OK   unsupported shape is not a placeholder pass
+  OK   empty stair flight rejected
+  OK   unwalkable stair slope rejected at authoring boundary
+  OK   door visual/physical width must match portal
+  OK   missing lighting is explicit failure
+  OK   invalid light range rejected
+  OK   string is not a shadow flag
+  OK   empty visual scene fails, no procedural fallback
+  OK   missing import fails before constructing placeholder
+ERROR: Resource file not found: res://assets/environment/m0/room_stair.gltf (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/verify_level_sample.gd:154)
+[FAIL] actual exported glTF imported as PackedScene
+[LEVEL-SAMPLE-COVERAGE] []
+[LEVEL-SAMPLE-AI-COVERAGE] []
+[LEVEL-SAMPLE] checks=16 failed=1

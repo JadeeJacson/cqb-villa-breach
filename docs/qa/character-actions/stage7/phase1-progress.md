@@ -1,20 +1,21 @@
-# Phase 1 — frozen baseline / regression profiles (in progress)
+# Phase 1 — regression checkpoint, not yet accepted
 
-Frozen production baseline: `ae3ce4ab1eb54f69bf864b6e2e6639eef8dd68cc`.
-Accepted Stage 6 motion remains unchanged while the independent snapshot runs.
+- Automatic legacy-vs-runtime profiles submitted in `f11e918` (5 unit tests pass).
+- Frozen accepted character gates: **631 checks, 0 failures**; original thresholds.
+- All default 18 suites have completed. Initial failures: two missing local
+  dependencies restored exactly from baseline, plus one preaim classification.
+- The preaim fixture now categorizes mobile patrol/rush before stationary loose
+  sentries; fixed-yaw thresholds remain unchanged. The corrected preaim check
+  passes, but the loaded rerun exposed **17 mall-navigation failures** (initial
+  run had passed those checks). Isolation rerun is required; do not erase red.
+- Preview return-to-menu exposed a genuine stale `Effects.level_root` reference.
+  Three builder guards and explicit preview teardown repair it. Real menu /
+  preview / return / reentry now **21/0**, compile **66/0**, engine errors 0.
+- Restored m0 traversal **94/0** (6 actual Player and 12 actual AI traversals).
+- Formal runtime-villa 11-gate run is in progress; full routes currently has a
+  real Player `service.side_to_kitchen.reverse` failure. No route tolerance is
+  weakened, no map geometry silently replaced by the legacy fixture.
 
-- Regression runner defaults to explicit per-suite profiles: `verify`, `ops`,
-  `buddy`, `intimidation` use their historical geometry fixture; current-map
-  gates use the shipped runtime villa. No production map selection changed.
-- `--villa-mode auto|legacy|runtime` makes overrides visible in reports;
-  `--legacy-villa` remains a compatible explicit override.
-- Five profile/report unit tests pass. Assertion thresholds are not relaxed.
-- Full default 18-suite regression is still running. Initial local checkout
-  lacked `assets/environment/m0/room_stair.gltf` and the furnished preview
-  scene/script. Restored exact files from the frozen commit; preserve initial
-  failure logs and rerun affected suites after asset import.
-- The formal current-map 11-gate test sources were also restored locally from
-  the same commit, not replaced with legacy fixtures.
-
-This is a progress checkpoint, **not** a full-green claim, human gameplay
-acceptance, or target-hardware performance sign-off. PR stays Draft.
+Raw failing/passing logs, report hashes and source fingerprints are in `phase1/`.
+This is a staged diagnostic checkpoint, not full-project green, human gameplay
+acceptance, or hardware performance sign-off. PR remains Draft.

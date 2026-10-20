@@ -27,6 +27,8 @@ func _ready() -> void:
     _start.call_deferred()
 
 func _exit_tree() -> void:
+    if is_instance_valid(Effects.level_root) and is_ancestor_of(Effects.level_root):
+        Effects.level_root = null
     if is_instance_valid(get_viewport()):
         get_viewport().use_occlusion_culling = old_occlusion
     Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)

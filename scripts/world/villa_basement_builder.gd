@@ -18,7 +18,7 @@ static func create(parent: Node3D) -> Dictionary:
         return {"ok": false, "error": "b1_full_baseline_changed_regenerate_spec"}
     var full: Script = load("res://scripts/world/villa_full_builder.gd")
     var effects: Script = load("res://scripts/world/effects.gd")
-    var previous: Node3D = effects.level_root
+    var previous: Node3D = effects.level_root if is_instance_valid(effects.level_root) else null
     var sample: Dictionary = full.create(parent)
     if not sample.ok:
         return sample
