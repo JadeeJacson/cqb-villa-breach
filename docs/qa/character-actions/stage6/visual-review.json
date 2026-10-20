@@ -1,0 +1,13 @@
+{
+  "mode": "sampled keyframes, not every frame",
+  "source": "feedback-delivery.mp4",
+  "states": [
+    "stand",
+    "aim front",
+    "aim profile",
+    "toss",
+    "kneel",
+    "shiver"
+  ],
+  "review": "Selected images visually checked for layout, clear gun-side head cant, forward waist, and visible off-body physical toss. Not user acceptance or full gameplay."
+}
