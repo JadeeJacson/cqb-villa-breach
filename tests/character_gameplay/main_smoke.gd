@@ -5,6 +5,8 @@ var active:=false
 var camera:Camera3D
 var buddy:Buddy
 var label:Label
+var buddy_start:=Vector3.ZERO
+var player_start:=Vector3.ZERO
 func _ready() -> void:
     start.call_deferred()
 func start() -> void:
@@ -27,6 +29,13 @@ func start() -> void:
             if child is Buddy:buddy=child
     if buddy==null:push_error("Missing main Buddy");get_tree().quit(1);return
     if buddy._rig.actor==null:push_error("Main Buddy is not skinned");get_tree().quit(1);return
+    buddy_start=buddy.global_position;player_start=main.player.global_position
+    var enemies:=get_tree().get_nodes_in_group("enemies")
+    if enemies.is_empty():push_error("Main has no active enemies");get_tree().quit(1);return
+    for enemy:Node in enemies:
+        if enemy is Enemy and (enemy._rig.actor==null or not enemy._rig.actor.movement_ready):
+            push_error("Non-native production enemy");get_tree().quit(1);return
+    print("[M3-MAIN] native_enemy_count=",enemies.size())
     print("[M3-MAIN] ready enemies=",main.enemy_count," player=",main.player.position," buddy=",buddy.position)
     if OS.get_environment("M3_MAIN_RECORD")=="1":
         get_viewport().disable_3d=false
@@ -46,5 +55,7 @@ func _physics_process(delta:float) -> void:
         label.text="M3 / LIVE MAIN MISSION\nFurnished villa + real Player + autonomous Buddy\nBuddy movement: "+buddy._rig.movement
     if time>6.0:
         Input.action_release("move_forward");Input.action_release("move_right")
+        if buddy.global_position.distance_to(buddy_start)<.25 or main.player.global_position.distance_to(player_start)<.25:
+            push_error("Live Player/Buddy did not move");get_tree().quit(1);return
         print("[M3-MAIN] complete buddy_pos=",buddy.position," native=",buddy._rig.actor.movement_ready)
         get_tree().quit()

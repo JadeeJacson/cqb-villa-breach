@@ -38,6 +38,30 @@ func run() -> void:
         var sk:Skeleton3D=rig.actor.skeleton
         var point:=sk.to_global(sk.get_bone_global_pose(sk.find_bone("wrist.R"))*rig._muzzle_in_hand)
         ok(rig._muzzle.global_position.distance_to(point)<.001,"muzzle matches authored prop")
+    # Each bearing is exercised on both actual production character types.
+    var rows:Array=[[Vector3(0,0,-1),"forward"],[Vector3(1,0,-1),"forward_right"],[Vector3(1,0,0),"right"],[Vector3(1,0,1),"backward_right"],[Vector3(0,0,1),"backward"],[Vector3(-1,0,1),"backward_left"],[Vector3(-1,0,0),"left"],[Vector3(-1,0,-1),"forward_left"]]
+    for body:CharacterBody3D in [enemy,buddy]:
+        var rig=body._rig
+        for row:Array in rows:
+            for low:bool in [false,true]:
+                body.velocity=(row[0] as Vector3).normalized()*(.43 if low else 1.1)
+                var before:=body.global_transform;var velocity:=body.velocity
+                rig.crouch=1.0 if low else 0.0;rig.update(.2,velocity.length())
+                var expected:=str("crouch_" if low else "walk_")+str(row[1])
+                if not low and row[1] in ["left","right"]:expected="strafe_"+str(row[1])
+                ok(rig.movement==expected,"eight bearings "+expected)
+                ok(body.global_transform==before and body.velocity==velocity,"visual does not drive world motion")
+    var floor_body:=StaticBody3D.new();floor_body.collision_layer=1
+    var floor_shape:=CollisionShape3D.new();var box:=BoxShape3D.new();box.size=Vector3(20,.2,20)
+    floor_shape.shape=box;floor_shape.position.y=-.1;floor_body.add_child(floor_shape);add_child(floor_body)
+    for i in 8:
+        for body:CharacterBody3D in [enemy,buddy]:
+            body.velocity=Vector3(0,-1,0);body.move_and_slide();body._rig.crouch=0;body._rig.update(1.0/60,0)
+        await get_tree().physics_frame
+    for body:CharacterBody3D in [enemy,buddy]:
+        ok(body.is_on_floor(),"real collision-supported body")
+        ok(body._rig.ground_contacts==2,"both native feet query physical support")
+    floor_body.free()
     ok(enemy._rig.actor.animation_player.get_animation_library("move")==buddy._rig.actor.animation_player.get_animation_library("move"),"shared animation cache")
 
     var dropped:=enemy._drop_weapon_visual()
