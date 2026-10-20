@@ -14,6 +14,7 @@ const REST_SECONDS := 0.5
 const TIMEOUT_SECONDS := 4.0
 var skeleton: Skeleton3D
 var animation_player: AnimationPlayer
+var animation_tree: AnimationTree
 var simulator: PhysicalBoneSimulator3D
 var bodies: Dictionary = {}
 var profile: Dictionary = {}
@@ -281,6 +282,16 @@ func _is_physical_bone(bone_name: String) -> bool:
             return true
     return false
 
+func bind_animation_tree(source: AnimationTree) -> String:
+    if state != "animated": return "not_animated"
+    if source == null:
+        animation_tree = null
+        return ""
+    if not source.is_inside_tree() or source.get_node_or_null(source.anim_player) != animation_player:
+        return "animation_tree_player_mismatch"
+    animation_tree = source
+    return ""
+
 func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: Vector3, bone_motion: Dictionary = {}) -> String:
     if state != "animated":
         return "not_animated"
@@ -295,6 +306,11 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
             if not row is Dictionary:return "invalid_motion"
             if not row.get("linear") is Vector3 or not row.get("angular") is Vector3:return "invalid_motion"
             if not row.linear.is_finite() or not row.angular.is_finite():return "invalid_motion"
+    # Validate before touching either animation writer; failed hits preserve locomotion.
+    if animation_tree != null:
+        if not is_instance_valid(animation_tree) or not animation_tree.is_inside_tree() or animation_tree.get_node_or_null(animation_tree.anim_player) != animation_player:
+            return "animation_tree_player_mismatch"
+        animation_tree.active = false
     animation_player.pause()
     animation_player.active = false
     skeleton.force_update_all_bone_transforms()

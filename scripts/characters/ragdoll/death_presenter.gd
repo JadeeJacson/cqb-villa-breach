@@ -16,6 +16,11 @@ var configured:=false
 var dropped_weapon:RigidBody3D
 var _pool_requested:=false
 var _context:Dictionary={}
+var weapon_releaser:=Callable()
+func bind_weapon_releaser(callback:Callable)->String:
+ if started:return 'already_presented'
+ if not callback.is_valid():return 'invalid_weapon_callback'
+ weapon_releaser=callback;return ''
 static func make_context(velocity:Vector3,is_head:bool,part:String,impact:Dictionary,strength:float=0.0)->Dictionary:
  if not velocity.is_finite() or not is_finite(strength) or strength<0:return {}
  var result:={'velocity':velocity,'part':'head' if is_head else part,'impulse':Vector3.ZERO}
@@ -73,8 +78,13 @@ func present(context:Dictionary)->String:
  if not failure.is_empty():return failure
  started=true;_context=context.duplicate(true);_context['resolved_part']=part
  budget.admit(rag)
- dropped_weapon=Weapon.release(actor,world,velocity,int(context.get('seed',1)))
- if dropped_weapon==null:push_warning('Death presenter: no detachable visible weapon (unarmed or unsupported asset)')
+ if weapon_releaser.is_valid():
+  var released=weapon_releaser.call(actor,world,velocity,int(context.get('seed',1)))
+  if released is RigidBody3D and is_instance_valid(released) and released.is_inside_tree() and world.is_ancestor_of(released):dropped_weapon=released
+  elif released!=null:push_warning('Death presenter: custom weapon callback must return world-owned RigidBody3D or null')
+ else:
+  dropped_weapon=Weapon.release(actor,world,velocity,int(context.get('seed',1)))
+  if dropped_weapon==null:push_warning('Death presenter: no detachable visible weapon (unarmed or unsupported asset)')
  death_presented.emit(_context.duplicate(true));return ''
 func _on_frozen(reason:String)->void:
  if not started:return

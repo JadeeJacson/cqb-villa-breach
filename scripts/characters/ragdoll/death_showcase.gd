@@ -143,7 +143,7 @@ func _physics_process(dt:float)->void:
  update_label()
 func update_label()->void:
  if not is_instance_valid(label):return
- var names:=['','ENVIRONMENT: wall / furniture / stairs','MULTI: 6 active target | 12 hard burst cap','STATE REPLAY: left live | right visual-only','HIT REACTION: supported upper body > lethal']
+ var names:=['','ENVIRONMENT: wall / furniture / stairs','MULTI: 6 active target | 12 hard burst cap','STATE REPLAY: left visual-only | right live','HIT REACTION: supported upper body > lethal']
  label.text='V2 DEATH SYSTEM | INTEGRATION LAB
 1 Environment  2 Multi  3 Replay  4 Reaction   R Restart
 '+names[mode]+'
