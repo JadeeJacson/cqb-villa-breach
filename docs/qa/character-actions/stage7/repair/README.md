@@ -1,3 +1,5 @@
+> Historical checkpoint. Current handoff and unresolved acceptance gate: [STATUS.md](../STATUS.md).
+
 # Long-run repair checkpoint
 
 The first full Stage 2 run was not green: main 803/17 (server navigation graph),

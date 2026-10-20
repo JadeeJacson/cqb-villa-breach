@@ -1,3 +1,5 @@
+> Historical checkpoint. Current handoff and unresolved acceptance gate: [STATUS.md](../STATUS.md).
+
 # Phase 2 — physical betrayal pickup (source checkpoint)
 
 ## Implemented

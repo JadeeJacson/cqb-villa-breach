@@ -4830,17 +4830,23 @@ func _check_flush_density() -> void:
         "冲锋兵一个都不投（%d 人 × %d 站位，命中 %d 次）" % [rush_n, spots.size(), rush_hit])
 
     # 新秒表得真的在数：造一个"看不见、距离在带内、目标不动"的现场推 20 物理帧（远不满 2.6s）
-    var probe: Enemy = null
-    for e in foes:
-        var cand := e as Enemy
-        if cand.kind != Enemy.Kind.RUSH:
-            probe = cand
-            break
-    if probe == null:
-        return
     var p := _player()
     if p == null:
         return
+    var probe: Enemy = null
+    for e in foes:
+        var cand := e as Enemy
+        # The timer truth-table requires the existing real actor to be IN the
+        # throw band. The first non-rusher may have been left only 2.05m away
+        # by the earlier doorway fixture; that correctly closes the gate.
+        if cand.kind != Enemy.Kind.RUSH and Enemy.flush_gate(false,
+                cand.global_position.distance_to(p.global_position), 0.0):
+            probe = cand
+            break
+    _ok(probe != null, "秒表夹具有真实站在投掷距离带内的非冲锋敌人")
+    if probe == null:
+        return
+    var keep_windup := probe._flush_windup
     var keep_cd := probe._flush_cd
     var keep_still := probe._flush_still
     var keep_los := probe._has_los
@@ -4848,6 +4854,7 @@ func _check_flush_density() -> void:
     var keep_vel: Vector3 = p.velocity
     var throws0 := Enemy.flush_throws
     var gate0 := Enemy.flush_gate_s
+    probe._flush_windup = 0.0
     probe._flush_cd = 0.0
     probe._flush_still = 0.0
     probe._has_los = false
@@ -4859,6 +4866,7 @@ func _check_flush_density() -> void:
     _ok(grew > 0.30 and grew < 0.40, "触发门秒表在走：门开着累计了 %.2fs（推 20 帧＝0.33s）" % grew)
     _ok(Enemy.flush_throws == throws0,
         "0.33s 还不够撒手（要满 %.1fs），这段时间一枚雷都不该出手" % Enemy.FLUSH_STILL)
+    probe._flush_windup = keep_windup
     probe._flush_cd = keep_cd
     probe._flush_still = keep_still
     probe._has_los = keep_los
@@ -6813,7 +6821,7 @@ func _tick_arrest() -> void:
             # 4B 后举手是过程：跌破底线 → HESITATE（枪口下垂 0.5~1s）→ 才 SURRENDER。
             # 旧预算 20 帧（0.33s）等不到犹豫窗口走完（实测状态 8 卡满 20 帧）。
             if _cuff_frames > 150:
-                _ok(false, "士气见底却没举手（状态 %d）" % int(_dmg_enemy.get("state")))
+                _ok(false, "士气见底却没举手（状态 %d hesitate=%.3f stun=%.3f physics=%s can=%s pickup=%s paused=%s）" % [int(_dmg_enemy.state), _dmg_enemy._hesitate_t, _dmg_enemy._stun_timer, str(_dmg_enemy.is_physics_processing()), str(_dmg_enemy.can_process()), _dmg_enemy._rig.pickup.phase, str(get_tree().paused)])
                 _cuff_stage = 0
             return
         _ok(true, "士气跌破底线 → 自己丢枪举手（不必挨子弹）")

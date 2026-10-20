@@ -1,3 +1,5 @@
+> Historical checkpoint. Current handoff and unresolved acceptance gate: [STATUS.md](STATUS.md).
+
 # Phase 1 — regression checkpoint, not yet accepted
 
 - Automatic legacy-vs-runtime profiles submitted in `f11e918` (5 unit tests pass).
