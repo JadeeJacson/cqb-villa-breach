@@ -5020,6 +5020,7 @@ func _check_flinch() -> void:
     _ok(e._flinch < f0 and rig != null and absf(rig.flinch) > 0.0,
         "逐帧回正，而且软直量传进了关节树（%.3f → %.3f，rig.flinch=%.3f）"
             % [f0, e._flinch, rig.flinch if rig != null else 0.0])
+    rig.update(1.0 / 60.0, 0.0) # Evaluate the visual correction layer, not only the intent.
     _ok(chest != null and absf(chest.rotation.x) > 0.0,
         "挨打的是上半身：胸骨真的后仰了（%.1f°），而不是整个人连腿一起翻过去"
             % (rad_to_deg(chest.rotation.x) if chest != null else 0.0))
@@ -5478,6 +5479,9 @@ func _check_gunhold() -> void:
         _ok(false, "场上要有一个站着的、端着枪的活敌人来量握点（带枪 %d 人，合格的 0 人）" % with_gun)
         return
     var rig: HumanoidRig = live.get("_rig")
+    if rig.has_method("drop_visual_weapon"):
+        _check_native_gunhold(live)
+        return
     var gun: Node3D = live.get("_gun")
     var fwd_at := func() -> Vector3: return -gun.global_transform.basis.z
     print("      量的是 %s（姿势 %s、state %d、枪口世界俯角 %.1f°；场上带枪 %d 人、合格 %d 人）"
@@ -6499,6 +6503,17 @@ func _shot_part(w: Weapon, from: Vector3, target: Vector3) -> float:
 
 ## 部位的当前世界中心。四肢左右各一块，取离枪更近的那块 —— 它不会被躯干挡住
 func _part_point(part: String, from: Vector3) -> Vector3:
+    if part==Hitboxes.ARM and _dmg_enemy._rig.has_method("drop_visual_weapon"):
+        # Native upper arms overlap the chest silhouette. Test an exposed arm
+        # centre, not a torso-occluding shoulder (the torso-priority rule is unchanged).
+        var exposed:=Vector3.ZERO;var lateral:=-1.0
+        for area:Area3D in _dmg_enemy.get_meta("hitboxes",[]):
+            if area.get_meta("body_part","")!=Hitboxes.ARM:continue
+            var cs:=area.get_child(0) as CollisionShape3D
+            var centre:=cs.global_position
+            var x:=absf(_dmg_enemy.to_local(centre).x)
+            if x>lateral:lateral=x;exposed=centre
+        if lateral>=0.0:return exposed
     var a := Hitboxes.point_at(_dmg_enemy, part, 1)
     var b := Hitboxes.point_at(_dmg_enemy, part, -1)
     return a if a.distance_squared_to(from) <= b.distance_squared_to(from) else b
@@ -7518,3 +7533,30 @@ func _finish() -> void:
     GameState.save_settings()
     print("[TEST] 断言 %d 项，失败 %d 项" % [_checks, _errors])
     get_tree().quit(_errors)
+
+
+func _check_native_gunhold(live:Enemy) -> void:
+    var rig=live._rig
+    var sk:Skeleton3D=rig.actor.skeleton
+    var support_error:=func() -> float:
+        var right:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
+        var left:=sk.get_bone_global_pose(sk.find_bone("wrist.L"))
+        return left.origin.distance_to((right*rig.actor.support_grip).origin)
+    rig.set_pose_named("relaxed")
+    for i in 30:rig.update(1.0/60.0,0.0)
+    _ok(rig.actor.weapon_meshes[0].visible,"native held prop is visible")
+    _ok(rig.point_of("Hand_R").distance_to(sk.to_global(sk.get_bone_global_pose(sk.find_bone("wrist.R")).origin))<.01,"native primary hand port matches rendered skeleton")
+    _ok(support_error.call()<.03,"native left hand on authored support grip <=3cm")
+    var before:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
+    rig.aim_pitch=-25.0
+    for i in 30:rig.update(1.0/60.0,0.0)
+    var after:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
+    _ok(before.basis.get_rotation_quaternion().angle_to(after.basis.get_rotation_quaternion())>deg_to_rad(15),"native pitch changes the actual armed skeleton")
+    _ok(support_error.call()<.03,"native pitch keeps support contact <=3cm")
+    var index:=sk.find_bone("wrist.L")
+    sk.set_bone_pose_position(index,sk.get_bone_pose_position(index)+Vector3(.12,0,0));sk.force_update_all_bone_transforms()
+    _ok(support_error.call()>.03,"native negative: displacing left hand breaks contact")
+    rig.aim_pitch=0
+    for i in 30:rig.update(1.0/60.0,0.0)
+    _ok(support_error.call()<.03,"native hand contact recovers after animation evaluation")
+    _ok(rig._muzzle.global_position.distance_to(sk.to_global(sk.get_bone_global_pose(sk.find_bone("wrist.R"))*rig._muzzle_in_hand))<.01,"native muzzle follows authored prop contract")

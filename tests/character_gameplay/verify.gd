@@ -8,7 +8,7 @@ func ok(value:bool,label:String) -> void:
 func _ready() -> void:
     run.call_deferred()
 func run() -> void:
-    seed(20261020)
+    seed(20261020);Effects.level_root=self
     var enemy:=Enemy.new();add_child(enemy);enemy.set_process(false);enemy.set_physics_process(false)
     var buddy:=Buddy.new();buddy.position.x=3;add_child(buddy);buddy.set_process(false);buddy.set_physics_process(false)
     for body:CharacterBody3D in [enemy,buddy]:
@@ -33,12 +33,19 @@ func run() -> void:
         ok(rig.actor.current_clip=="cuffed_idle","arrest pose")
         rig.set_pose_named("aim");rig.crouch=0;rig.lean=.8;rig.aim_pitch=-20;rig.update(.2,0)
         ok(rig.actor.weapon_meshes[0].visible,"rearmed native gun")
+        ok(rig.actor.animation_player.current_animation=="hold/ready_idle","rearm exits diagnostic animation")
         ok(rig._muzzle!=null,"muzzle recovered")
         var sk:Skeleton3D=rig.actor.skeleton
         var point:=sk.to_global(sk.get_bone_global_pose(sk.find_bone("wrist.R"))*rig._muzzle_in_hand)
         ok(rig._muzzle.global_position.distance_to(point)<.001,"muzzle matches authored prop")
     ok(enemy._rig.actor.animation_player.get_animation_library("move")==buddy._rig.actor.animation_player.get_animation_library("move"),"shared animation cache")
-    print("[CHARACTER-GAMEPLAY] checks=%d failed=%d"%[checks,failed])
-    enemy.free();buddy.free()
+
+    var dropped:=enemy._drop_weapon_visual()
+    ok(dropped!=null,"native dropped weapon exists without renderer")
+    ok(dropped.get_child_count()>1,"native drop has mesh and collision")
+    ok(not enemy._gun.visible,"drop preserves gameplay gun flag")
+    dropped.free()
+    enemy.free();buddy.free();Effects.level_root=null
     await get_tree().process_frame
+    print("[CHARACTER-GAMEPLAY] checks=%d failed=%d"%[checks,failed])
     get_tree().quit(failed)
