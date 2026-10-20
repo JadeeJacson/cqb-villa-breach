@@ -1,0 +1,10 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "frames": 217,
+  "fps": 12,
+  "seconds": 18.083333333333332,
+  "fixture": "actual production Enemy/Buddy with controlled inputs, AI disabled in preview only",
+  "gif_sha256": "277ec4450fc805e81ed73aa2294ada0df135bb6e1f895f16e40c2523aedc6a13",
+  "mp4_sha256": "d30c30a1b658a2d579e963b241224310b66b494326c39af03ee05aa920ac0eec",
+  "visual_qa": "10 named state keyframes inspected individually; see visual-review.md"
+}
