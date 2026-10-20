@@ -1,3 +1,16 @@
+# 最新接续：阶段27已完成并推送
+
+用户发现楼梯手臂似乎消失，要求弹挂具备对手臂的碰撞厚度。本阶段已补三叶胸前袋体复合胶囊，扩大袖子/手套包络，并沿肩袖端延伸4cm。16刚体/80kg不变，无姿态硬拉或强行前景渲染。前臂/手掌有真实chest自碰撞；上臂/chest肩相邻对仍解算排除，只对装备形状施加耗能保护。
+
+代码569bbe8，最终限定18套4887项0失败；HUD构图调整后68项复验0失败。采样必须使用rag._resolved_pose实际物理姿态，不可直接把活动中的get_bone_global_pose当作物理姿态。两个楼梯样本均142个袖子/手套顶点稀疏采样，开关探针入阶峰值约3.49/4.33cm→1.98/1.37cm，仍有轻微穿模，不是全蒙皮证明。部分手臂确实只是被身体/装备/台阶遮住，不应该强行把它们始终画到前面。
+
+先读OPTIMIZATION-27.md；新入口character_death_stair_arm_showcase.tscn，capture_stair_arms.py可加--diagnostic（左橙右青显式透视）、--baseline（旧包络）。两条完整14s真实GIF和37条索引已归档。PR29仍draft/未合并，生产与并行移动资源继续不动。历史主ragdoll/动态arm_clearance失败未清账，目标GPU未验。
+
+/data/cqb-stage27为本次独立副本；根project.godot临时精简配置绝不可推送。下一步等用户实际观感，不擅自合并。
+
+---
+## 阶段26及更早交接（以下非最新）
+
 # 最新接续：阶段24–26已完成并推送（长任务前三步）
 
 PR29仍draft，不合并，不改main。先读OPTIMIZATION-24.md、OPTIMIZATION-25.md、OPTIMIZATION-26.md和TUNING-24-26.md。

@@ -1020,5 +1020,35 @@
     "logic_commit": "33da07626be1427b939de4b98a38b0b01f30c4fa",
     "description": "settle damping OFF/ON; eight deaths, guns/blood, complete demo TTL9s cleanup",
     "WIP": true
+  },
+  {
+    "name": "v2-stair-arms-normal-stage27-WIP.gif",
+    "bytes": 312719,
+    "sha256": "70bcc8fe085d51a794e81a6d464e6128b161f5de83dfd7259ee2efdce465c140",
+    "frames": 140,
+    "duration_ms": 14000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "logic_commit": "569bbe8f6945ab8ebe7d1bcf780ee6929587b226",
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps, 10fps; no generated/interpolated motion",
+    "description": "Two full stair cases; normal actual render",
+    "WIP": true
+  },
+  {
+    "name": "v2-stair-arms-diagnostic-stage27-WIP.gif",
+    "bytes": 291889,
+    "sha256": "1a21dadfcd54e3c6d57091b9e9a07e54e25916b53fc18388a36e8447cd609048",
+    "frames": 140,
+    "duration_ms": 14000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "logic_commit": "569bbe8f6945ab8ebe7d1bcf780ee6929587b226",
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps, 10fps; no generated/interpolated motion",
+    "description": "Two full stair cases; EXPLICIT X-RAY diagnostic proxies: orange LEFT arm / cyan RIGHT, NOT production appearance",
+    "WIP": true
   }
 ]
