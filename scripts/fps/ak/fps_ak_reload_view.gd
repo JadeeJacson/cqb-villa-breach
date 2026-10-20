@@ -5,6 +5,8 @@ extends "res://scripts/fps/ak/fps_ak_view.gd"
 const Rules=preload("res://scripts/fps/ak/fps_reload_rules.gd")
 const Timeline=preload("res://scripts/fps/ak/fps_reload_timeline.gd")
 const ReloadMotion=preload("res://scripts/fps/ak/fps_ak_reload_motion.gd")
+const Presentation=preload("res://scripts/fps/ak/fps_ak_presentation.gd")
+const SUPPORT_PATH:="res://assets/fps/ak/hands_v3/support_grip.json"
 const HandPose=preload("res://scripts/fps/ak/fps_hand_pose.gd")
 const SHAPES_PATH:="res://assets/fps/ak/hands_v3/grip_shapes.json"
 ## Pouch slots (view space, below/left of the frame like a belt/chest pouch row).
@@ -21,6 +23,8 @@ const PALM_OUT_X:=-0.046
 var motion_clock:=0.0
 var rules:=Rules.new()
 var shapes:Dictionary={}
+var support_profile:Dictionary={}
+var support_reference_pose:Dictionary={} # authored closed grip, independent of ADS transition
 var standoff:={"R":Vector3.ZERO,"L":Vector3.ZERO}
 var refine_hands:=true
 var distribute:=true
@@ -49,11 +53,20 @@ func _get_arms_asset() -> String:
 func _ready() -> void:
     super._ready()
     if not failure.is_empty():return
+    # Manual ADS sampling plus custom grip layers must start from a clean authored
+    # reference, not the previously modified bone pose. Only off-gun blend releases it.
+    animation.seek(ADS_SECONDS,true)
+    for i in skeleton.get_bone_count():
+        var bone:=skeleton.get_bone_name(i)
+        if bone.ends_with(".L") and (bone.begins_with("finger") or bone.begins_with("metacarpal")):
+            support_reference_pose[i]=skeleton.get_bone_pose_rotation(i)
+    animation.seek(amount*ADS_SECONDS,true)
     shapes=HandPose.load_shapes(SHAPES_PATH)
     for side in ["R","L"]:
         var key="grip_"+side
         var s:Array=shapes.get("standoff_wrist_local_m",{}).get(key,[0,0,0])
         standoff[side]=Vector3(s[0],s[1],s[2])
+    if FileAccess.file_exists(SUPPORT_PATH):support_profile=JSON.parse_string(FileAccess.get_file_as_string(SUPPORT_PATH))
     _build_hold()
     _build_magazines()
     rules.ownership_changed.connect(_on_ownership)
@@ -235,14 +248,24 @@ func _pose(ads:float,t:float) -> void:
     animation.seek(amount*ADS_SECONDS,true)
     skeleton.force_update_all_bone_transforms()
     if refine_hands:
+        var on_gun:=1.0-_support_off_weight(t)
+        for i in support_reference_pose:
+            skeleton.set_bone_pose_rotation(i,skeleton.get_bone_pose_rotation(i).slerp(support_reference_pose[i],on_gun))
+        skeleton.force_update_all_bone_transforms()
         var weights:={"grip_R":1.0}
         weights.merge(support_shape_weights(t))
         HandPose.apply_shapes(skeleton,shapes.get("shapes",{}),weights)
-    weapon.transform=weapon_pose(amount)*Timeline.weapon_offset(t)*ReloadMotion.sample(t,motion_strength)*ReloadMotion.hold(motion_clock,ads,t,motion_strength)
+    weapon.transform=Presentation.pose(amount)*Timeline.weapon_offset(t)*ReloadMotion.sample(t,motion_strength)*ReloadMotion.hold(motion_clock,ads,t,motion_strength)
     for side in ["R","L"]:
         var target=Asset.find_named(weapon,"WPN_Grip_R" if side=="R" else "WPN_Support_L").global_position
         var basis: Basis=weapon.global_basis*reference[side]
         var c:Vector3=contact[side]-(standoff[side] if refine_hands else Vector3.ZERO)
+        if side=="L" and refine_hands and not support_profile.is_empty():
+            var q:Array=support_profile.wrist_weapon_quaternion_xyzw
+            basis=weapon.global_basis*Basis(Quaternion(q[0],q[1],q[2],q[3]))
+            var p:Array=support_profile.wrist_weapon_origin_m
+            var local_wrist:=Vector3(p[0],p[1],p[2])
+            c=basis.inverse()*(target-weapon.to_global(local_wrist))
         var goal=Transform3D(basis,target-basis*c)
         if side=="L":goal=_support_goal(goal,t)
         var pole=to_global(Vector3(0.48 if side=="R" else -0.48,-0.47,-0.20))

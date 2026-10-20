@@ -40,7 +40,7 @@ func _ready() -> void:
     var hud=CanvasLayer.new();hud.layer=10;add_child(hud)
     var header_bg=ColorRect.new();header_bg.position=Vector2.ZERO;header_bg.size=Vector2(1280,100);header_bg.color=Color(.025,.045,.055,.84);header_bg.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.add_child(header_bg)
     var footer_bg=ColorRect.new();footer_bg.position=Vector2(0,676);footer_bg.size=Vector2(1280,44);footer_bg.color=Color(.025,.045,.055,.90);footer_bg.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.add_child(footer_bg)
-    var title=Label.new();title.position=Vector2(28,20);title.text="AK / LEFT GRIP + SMOOTH MOTION PREVIEW";title.add_theme_font_size_override("font_size",24);hud.add_child(title)
+    var title=Label.new();title.position=Vector2(28,20);title.text="AK / PALM HEEL CONTACT + REFERENCE FRAMING";title.add_theme_font_size_override("font_size",24);hud.add_child(title)
     state_label=Label.new();state_label.position=Vector2(28,57);state_label.add_theme_font_size_override("font_size",18);hud.add_child(state_label)
     var footer=Label.new();footer.position=Vector2(28,684);footer.text="Stage 03 isolated lab (demo inventory only)  |  RMB ADS  R reload  X cancel  P pause  Backspace reset  F -1 round  |  [ / ] intensity  0 off  9 preview";footer.add_theme_font_size_override("font_size",16);hud.add_child(footer)
     get_viewport().size_changed.connect(func(): vp.size=Vector2i(get_viewport().get_visible_rect().size))
