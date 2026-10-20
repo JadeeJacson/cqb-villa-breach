@@ -260,7 +260,7 @@ func _build_body() -> void:
 
     # 和敌人共用同一套关节树，只换配色 —— 队友和敌人必须是同一个人形，
     # 不然玩家分不清哪个是人、哪个是块板子。
-    _visual = HumanoidRig.new()
+    _visual = preload("res://scripts/characters/locomotion/gameplay_rig.gd").new()
     _visual.name = "Rig"
     add_child(_visual)
     _rig = _visual

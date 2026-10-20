@@ -456,7 +456,7 @@ func _build_body() -> void:
         eye_em = Color(4.5, 1.6, 0.3)
 
     # --- 关节树：20 个关节，躯干/四肢都是真正的关节，原地旋转的整块方框没有了
-    _visual = HumanoidRig.new()
+    _visual = preload("res://scripts/characters/locomotion/gameplay_rig.gd").new()
     _visual.name = "Rig"
     add_child(_visual)
     _rig = _visual
@@ -2236,7 +2236,7 @@ func arrest() -> void:
     # 收枪：投降时他还举着枪（跟着手一起举高），到这一步才被收走并交给物理。
     # 交给物理而不是直接藏掉，是为了「缴获的枪在地上」这件事看得见。
     if _gun != null and _gun.visible:
-        _gun_world = Effects.drop_prop(_gun)
+        _gun_world = _drop_weapon_visual()
         _gun.visible = false
 
     # 双手背后 + 双膝跪地。
@@ -2404,7 +2404,7 @@ func _die(is_head: bool) -> void:
     # 于是它停在离地约 0.4m 的持枪姿态上 —— 看着像尸体旁边悬着一把枪。
     # 注意要在倒地补间开始**之前**取变换，否则复制出来的是已经躺平的姿势。
     if _gun != null and _gun.visible:
-        Effects.drop_prop(_gun)
+        _drop_weapon_visual()
         _gun.visible = false
 
     # 倒地。先摆姿势再转根节点：手足收拢，转躺平时才不会像一根棍子砸下去。
@@ -2684,3 +2684,9 @@ func _sync_pose() -> void:
             want = "downed"
     if _rig.pose_name() != want:
         _rig.set_pose_named(want)
+
+
+func _drop_weapon_visual() -> RigidBody3D:
+    if _rig.has_method("drop_visual_weapon"):
+        return _rig.call("drop_visual_weapon",_gun) as RigidBody3D
+    return Effects.drop_prop(_gun)

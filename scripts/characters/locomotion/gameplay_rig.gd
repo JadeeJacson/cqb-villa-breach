@@ -1,0 +1,236 @@
+extends HumanoidRig
+## Production visual adapter: gameplay keeps its joint ports and state ownership.
+## Ordered writers: manual AnimationPlayer, then contact/aim correction, then ports.
+const Actor=preload("res://scripts/characters/locomotion/locomotion_study.gd")
+const Solver=preload("res://scripts/characters/hold/pose_solver.gd")
+const PORTS={"Hips":"pelvis","Spine":"spine01","Chest":"spine02","Neck":"neck01","Head":"head", "Shoulder_L":"clavicle.L","Shoulder_R":"clavicle.R", "UpperArm_L":"upperarm01.L","UpperArm_R":"upperarm01.R", "LowerArm_L":"lowerarm01.L","LowerArm_R":"lowerarm01.R", "Hand_L":"wrist.L","Hand_R":"wrist.R", "Thigh_L":"upperleg01.L","Thigh_R":"upperleg01.R", "Shin_L":"lowerleg01.L","Shin_R":"lowerleg01.R", "Foot_L":"foot.L","Foot_R":"foot.R"}
+const ENDS={"UpperArm_L":"lowerarm01.L","UpperArm_R":"lowerarm01.R","LowerArm_L":"wrist.L","LowerArm_R":"wrist.R","Thigh_L":"lowerleg01.L","Thigh_R":"lowerleg01.R","Shin_L":"foot.L","Shin_R":"foot.R"}
+static var _material_cache:Dictionary={}
+var _legacy_meshes:Array[MeshInstance3D]=[]
+var actor:Node3D
+var movement:="idle"
+var _last_clip:=""
+var _step_clock:=0.0
+var _muzzle:Node3D
+var _gun:Node3D
+var _muzzle_in_hand:=Vector3.ZERO
+var _ready_pose:Array[Transform3D]=[]
+var _aim_pose:Array[Transform3D]=[]
+var _aim_mix:=0.0
+var _lean_mix:=0.0
+var _pitch_mix:=0.0
+var _configured_boxes:=false
+var _port_basis_offsets:Dictionary={}
+var ground_contacts:=0
+func build(materials:Dictionary) -> void:
+    super.build(materials)
+    joint("Root").visible=false
+    # Flatten compatibility ports; their new transforms come from the visible skin.
+    for key:String in joints:
+        if key!="Root":(joints[key] as Node3D).reparent(self,true)
+    for port:String in joints:
+        for child:Node in (joints[port] as Node3D).get_children():
+            if child is MeshInstance3D:_legacy_meshes.append(child);child.visible=false
+    actor=Actor.new();actor.name="SkinnedCharacter";add_child(actor)
+    if not actor.movement_ready:
+        push_error("Gameplay character could not load: "+actor.load_failure);return
+    actor.animation_player.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+    var contract:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/hold/prop-contract.json"))
+    var m:Array=contract.muzzle;_muzzle_in_hand=Vector3(m[0],m[1],m[2])
+    _ready_pose=actor.pose_cache.ready_idle;_aim_pose=actor.pose_cache.aim_idle
+    _tint(materials)
+    _sync_ports()
+func _tint(materials:Dictionary) -> void:
+    var friendly:=get_parent() is Buddy
+    for mesh:MeshInstance3D in actor.meshes:
+        for i in mesh.mesh.get_surface_count():
+            var source:=mesh.get_active_material(i) as StandardMaterial3D
+            if source==null:continue
+            var cache_key:=str(friendly)+str((materials.cloth as StandardMaterial3D).albedo_color)+String(mesh.name)+str(i)+OS.get_environment("M3_GAME_SOFTWARE_SAFE")
+            if _material_cache.has(cache_key):
+                mesh.set_surface_override_material(i,_material_cache[cache_key]);continue
+            var mat:=source.duplicate() as StandardMaterial3D
+            if source.resource_name in ["Uniform_Slate","Pants_Charcoal"]:
+                mat.albedo_color=Color.WHITE if friendly else (materials.cloth as StandardMaterial3D).albedo_color.lightened(.17)
+                if not friendly:
+                    mat.albedo_texture=null
+                    mat.albedo_color=Color(.29,.19,.13) if source.resource_name=="Uniform_Slate" else Color(.17,.14,.115)
+            if not friendly and source.resource_name=="Patch_Offwhite":
+                # Enemy equipment must not carry the police lettering baked in the sample.
+                mat.albedo_color=Color(.07,.065,.06)
+            if OS.get_environment("M3_GAME_SOFTWARE_SAFE")=="1":
+                mat.normal_enabled=false;mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+            _material_cache[cache_key]=mat
+            mesh.set_surface_override_material(i,mat)
+func support_hand_on(_weapon:Node3D) -> void:
+    # Native skin already shares the authored primary/support grip. No legacy IK writer.
+    pass
+func update(delta:float,speed:float) -> void:
+    if actor==null or not actor.movement_ready:return
+    if _gun==null:
+        _gun=joint("Hand_R").get_node_or_null("WeaponMount")
+        if _gun!=null:
+            for child:Node in _gun.get_children():
+                if child is Node3D and not child is MeshInstance3D:_muzzle=child
+                elif child is MeshInstance3D:child.visible=false
+    var body:=get_parent() as CharacterBody3D
+    var local_velocity:=body.global_basis.inverse()*body.velocity if body!=null else Vector3.ZERO
+    var crouched:=crouch>.45
+    var wanted:=Actor.resolve_direction(Vector2(local_velocity.x,local_velocity.z),crouched,speed>1.85)
+    if speed<.08:wanted="crouch_idle" if crouched else "idle"
+    # Resolve direction by bearing, not by rounding slow movement metres/second.
+    elif Vector2(local_velocity.x,local_velocity.z).length()>.01:
+        var d:=Vector2(local_velocity.x,local_velocity.z).normalized()
+        wanted=Actor.resolve_direction(d*1.01,crouched,speed>1.85)
+    movement=wanted
+    var special:=""
+    if pose_name()=="kneel":special="kneel_hands_up"
+    elif pose_name()=="cuffed":special="cuffed_idle"
+    elif pose_name()=="downed":special="crouch_ready"
+    if special!="":
+        if _last_clip!=special:actor.play_study_clip(special,0.0);_last_clip=special
+        actor.movement_state="__special__"
+        actor.animation_player.speed_scale=1.0
+    else:
+        if _last_clip!=wanted:actor.set_movement(wanted,.16);_last_clip=wanted
+        var native_speed:float=Actor.MOTIONS.get(wanted,{}).get("speed",0.0)
+        actor.animation_player.speed_scale=speed/native_speed if native_speed>.01 else 1.0
+    actor.animation_player.advance(delta)
+    recoil=move_toward(recoil,0.0,delta*9.0)
+    flinch=move_toward(flinch,0.0,delta*6.0)
+    var sk:Skeleton3D=actor.skeleton
+    _aim_mix=move_toward(_aim_mix,1.0 if pose_name()=="aim" else 0.0,delta*6.0)
+    _lean_mix=move_toward(_lean_mix,clampf(lean,-1.0,1.0),delta*5.0)
+    _pitch_mix=lerpf(_pitch_mix,deg_to_rad(clampf(aim_pitch,-45.0,45.0)),1.0-exp(-delta*10.0))
+    if special=="":
+        # Add ready->aim upper-body local deltas after locomotion, preserving legs.
+        var rest_ready:Array=actor.pose_cache.crouch_ready if crouched else _ready_pose
+        var rest_aim:Array=actor.pose_cache.crouch_aim if crouched else _aim_pose
+        for i in sk.get_bone_count():
+            var name:=String(sk.get_bone_name(i))
+            if name.begins_with("upperarm") or name.begins_with("lowerarm") or name.begins_with("wrist") or name.begins_with("clavicle") or name=="head":
+                var a:Quaternion=rest_ready[i].basis.get_rotation_quaternion()
+                var b:Quaternion=rest_aim[i].basis.get_rotation_quaternion()
+                var q:=a.inverse()*b
+                sk.set_bone_pose_rotation(i,sk.get_bone_pose_rotation(i)*Quaternion.IDENTITY.slerp(q,_aim_mix))
+        var chest:=sk.find_bone("spine02")
+        sk.set_bone_pose_rotation(chest,sk.get_bone_pose_rotation(chest)*Quaternion(Vector3.RIGHT,_pitch_mix-recoil*.055-flinch*.10)*Quaternion(Vector3.BACK,-_lean_mix*.18+flinch_roll*flinch*.08))
+        sk.force_update_all_bone_transforms()
+        var right:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
+        Solver.arm(sk,"L",right*actor.support_grip,Solver.point(sk,"lowerarm01.L"))
+        actor.move_global(sk,chest,Vector3(-_lean_mix*.10,0,0))
+        _contact_feet(body,sk)
+    if _gun!=null:
+        for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=_gun.visible and special==""
+    _sync_ports()
+    if _muzzle!=null:
+        var wrist:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
+        _muzzle.global_position=sk.to_global(wrist*_muzzle_in_hand)
+        var forward:Vector3=(sk.global_basis*wrist.basis*Vector3.UP).normalized()
+        if absf(forward.dot(Vector3.UP))<.98:_muzzle.global_basis=Basis.looking_at(forward,Vector3.UP)
+    if speed>.08 and special=="":
+        var duration:float=Actor.MOTIONS[wanted].cycle
+        _step_clock+=delta*actor.animation_player.speed_scale/(duration*.5)
+        if _step_clock>=1.0:step_serial+=int(_step_clock);_step_clock=fmod(_step_clock,1.0)
+    else:_step_clock=0.0
+func _contact_feet(body:CharacterBody3D,sk:Skeleton3D) -> void:
+    ground_contacts=0
+    if body==null or not body.is_on_floor():return
+    var space:=body.get_world_3d().direct_space_state
+    for side:String in ["L","R"]:
+        var index:=sk.find_bone("foot."+side)
+        var foot:=sk.get_bone_global_pose(index)
+        var world:=sk.to_global(foot.origin)
+        var ray:=PhysicsRayQueryParameters3D.create(world+Vector3.UP*.35,world-Vector3.UP*.55,1,[body.get_rid()])
+        var hit:=space.intersect_ray(ray)
+        if hit.is_empty():continue
+        var ground_y:float=hit.position.y
+        var correction:=ground_y-body.global_position.y
+        if absf(correction)>.35:continue
+        foot.origin=sk.to_local(world+Vector3.UP*correction)
+        var knee:=Solver.point(sk,"lowerleg01."+side)+Vector3(0,0,.3)
+        Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,foot,knee)
+        ground_contacts+=1
+func _sync_ports() -> void:
+    var sk:Skeleton3D=actor.skeleton
+    sk.force_update_all_bone_transforms()
+    for port:String in PORTS:
+        var index:=sk.find_bone(PORTS[port])
+        if index<0:continue
+        var frame:=sk.global_transform*sk.get_bone_global_pose(index)
+        if ENDS.has(port):
+            var endpoint:=sk.to_global(Solver.point(sk,ENDS[port]))
+            var y:Vector3=(frame.origin-endpoint).normalized()
+            var z:=global_basis.z;var x:=y.cross(z).normalized();z=x.cross(y).normalized()
+            frame.basis=Basis(x,y,z)
+        else:
+            if not _port_basis_offsets.has(port):_port_basis_offsets[port]=frame.basis.inverse()*global_basis
+            frame.basis=frame.basis*_port_basis_offsets[port]
+        (joints[port] as Node3D).global_transform=frame
+        # Hide old glowing eye boxes, but preserve later white flags/cuffs.
+        for child:Node in (joints[port] as Node3D).get_children():
+            if child is MeshInstance3D and String(child.name).begins_with("Eye_"):child.visible=false
+    if not _configured_boxes and get_parent().has_meta("hitboxes"):
+        for area:Area3D in get_parent().get_meta("hitboxes"):
+            var port:=String(area.get_parent().name)
+            var cs:=area.get_child(0) as CollisionShape3D
+            if cs==null:continue
+            if ENDS.has(port):
+                var a:=sk.to_global(Solver.point(sk,PORTS[port]));var b:=sk.to_global(Solver.point(sk,ENDS[port]))
+                cs.position.y=-a.distance_to(b)*.5
+                var shape:=cs.shape.duplicate() as BoxShape3D;shape.size.y=a.distance_to(b)+.035;cs.shape=shape
+            elif port=="Head":cs.position.y=.04
+        _configured_boxes=true
+func _exit_tree() -> void:
+    if actor!=null and actor.animation_player!=null:
+        # The primary head's imported RESET tracks must release their targets
+        # before native MeshInstance3D materials are disposed (Dummy renderer too).
+        actor.animation_player.stop()
+        actor.animation_player.clear_caches()
+
+func drop_visual_weapon(legacy:Node3D) -> RigidBody3D:
+    # Snapshot the actual skinned prop, so discarded weapons match the held one.
+    var source:=Node3D.new();add_child(source)
+    # Bound the snapshot in barrel-aligned coordinates, not compatibility-hand
+    # coordinates: the imported rifle points along native wrist +Y.
+    var hand:Transform3D=actor.skeleton.global_transform*actor.skeleton.get_bone_global_pose(actor.skeleton.find_bone("wrist.R"))
+    source.global_transform=Transform3D(Basis.looking_at(hand.basis.y.normalized(),hand.basis.z.normalized()),legacy.global_position)
+    for mesh:MeshInstance3D in actor.weapon_meshes:
+        var baked:=_bake_prop_cpu(mesh)
+        var copy:=MeshInstance3D.new();copy.mesh=baked;source.add_child(copy)
+        copy.global_transform=actor.skeleton.global_transform
+        for i in mesh.mesh.get_surface_count():copy.set_surface_override_material(i,mesh.get_active_material(i))
+    var result:=Effects.drop_prop(source)
+    source.free()
+    legacy.visible=false
+    for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=false
+    return result
+
+func _bake_prop_cpu(mesh:MeshInstance3D) -> ArrayMesh:
+    # CPU skinning also works before rendering / on headless servers.
+    var sk:Skeleton3D=actor.skeleton
+    var result:=ArrayMesh.new()
+    for surface in mesh.mesh.get_surface_count():
+        var arrays:=mesh.mesh.surface_get_arrays(surface)
+        var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+        var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
+        var bones:PackedInt32Array=arrays[Mesh.ARRAY_BONES]
+        var weights:PackedFloat32Array=arrays[Mesh.ARRAY_WEIGHTS]
+        var influences:=bones.size()/vertices.size()
+        for v in vertices.size():
+            var point:=Vector3.ZERO;var normal:=Vector3.ZERO
+            for k in int(influences):
+                var index:int=v*int(influences)+k;var weight:=weights[index]
+                if weight<=0.0:continue
+                var bind:=bones[index]
+                var bone:=mesh.skin.get_bind_bone(bind)
+                if bone<0:bone=sk.find_bone(mesh.skin.get_bind_name(bind))
+                var transform:=sk.get_bone_global_pose(bone)*mesh.skin.get_bind_pose(bind)
+                point+=(transform*vertices[v])*weight
+                if not normals.is_empty():normal+=transform.basis*normals[v]*weight
+            vertices[v]=point
+            if not normals.is_empty():normals[v]=normal.normalized()
+        arrays[Mesh.ARRAY_VERTEX]=vertices;arrays[Mesh.ARRAY_NORMAL]=normals
+        arrays[Mesh.ARRAY_BONES]=null;arrays[Mesh.ARRAY_WEIGHTS]=null;arrays[Mesh.ARRAY_TANGENT]=null
+        result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+    return result

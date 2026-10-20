@@ -1,0 +1,2587 @@
+un_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid call. Nonexistent function 'set_pose_named' in base 'Nil'.
+          at: Enemy._surrender (res://scripts/ai/enemy.gd:2131)
+          GDScript backtrace (most recent call first):
+              [0] _surrender (res://scripts/ai/enemy.gd:2131)
+              [1] _tick_hesitate (res://scripts/ai/enemy.gd:2029)
+              [2] _update_state (res://scripts/ai/enemy.gd:1071)
+              [3] _physics_process (res://scripts/ai/enemy.gd:587)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+  OK   士气跌破底线 → 自己丢枪举手（不必挨子弹）
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _physics_process (res://scripts/ai/buddy.gd:350)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/ai/enemy.gd:2608)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/enemy.gd:2608)
+              [1] _process (res://scripts/ai/enemy.gd:533)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Enemy._update_gun_aim (res://scripts/

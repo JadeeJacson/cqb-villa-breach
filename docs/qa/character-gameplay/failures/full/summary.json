@@ -1,0 +1,88 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/vercel/sandbox/data/cqb-villa-breach",
+  "villa_mode": "furnished-runtime",
+  "suites": [
+    {
+      "suite": "foundation",
+      "passed": true,
+      "checks": 108,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 1,
+      "problems": [],
+      "seconds": 3.52,
+      "log": "foundation.log",
+      "sha256": "e7d5c13c6248d8c40a7a1ccc48a98657be227ef18eedd08ac30fb8ca16055cb2"
+    },
+    {
+      "suite": "verify",
+      "passed": false,
+      "checks": 615,
+      "failed": 47,
+      "exit_code": 47,
+      "engine_errors": 1,
+      "warnings": 1,
+      "problems": [
+        "exit=47",
+        "engine_errors=1",
+        "failure_line",
+        "assertions_failed=47",
+        "checks=615/minimum=802"
+      ],
+      "seconds": 125.88,
+      "log": "verify.log",
+      "sha256": "6e87989e555a89e3118cb0803af5141dcbabb1b393dcb03473a11412bc1d4fc6"
+    },
+    {
+      "suite": "ops",
+      "passed": false,
+      "checks": 2,
+      "failed": 2,
+      "exit_code": 2,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [
+        "exit=2",
+        "failure_line",
+        "assertions_failed=2",
+        "checks=2/minimum=230"
+      ],
+      "seconds": 41.49,
+      "log": "ops.log",
+      "sha256": "a708a2f150fc7d281533153004e8a23804ff6ab5a0b8ff15d48256f873cf31a9"
+    },
+    {
+      "suite": "ui",
+      "passed": true,
+      "checks": 21,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 1.93,
+      "log": "ui.log",
+      "sha256": "36470324434ca79ddb9d06271e31bfdf19ec08f3b9afdde849c61135b0a4e5ef"
+    },
+    {
+      "suite": "buddy",
+      "passed": false,
+      "checks": 72,
+      "failed": 3,
+      "exit_code": 3,
+      "engine_errors": 8,
+      "warnings": 1,
+      "problems": [
+        "exit=3",
+        "engine_errors=8",
+        "failure_line",
+        "assertions_failed=3"
+      ],
+      "seconds": 14.62,
+      "log": "buddy.log",
+      "sha256": "f1d41c592b266a580be3618eb88b4e9c6d567f52ced26fd2efc762660290a824"
+    }
+  ]
+}

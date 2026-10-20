@@ -1,0 +1,37 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/vercel/sandbox/data/cqb-villa-breach",
+  "villa_mode": "legacy",
+  "suites": [
+    {
+      "suite": "verify",
+      "passed": false,
+      "checks": 803,
+      "failed": 1,
+      "exit_code": 1,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [
+        "exit=1",
+        "failure_line",
+        "assertions_failed=1"
+      ],
+      "seconds": 66.19,
+      "log": "verify.log",
+      "sha256": "00222d4bc4010b771a4ba3d59f17ad49bc69e8db7f44d2bc15b148a0dc03bed4"
+    },
+    {
+      "suite": "buddy",
+      "passed": true,
+      "checks": 72,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 9.7,
+      "log": "buddy.log",
+      "sha256": "bfad52b8fb32d44659168676920a1b962ec45704bb0ce8e8cef362271bc5215f"
+    }
+  ]
+}
