@@ -2659,6 +2659,10 @@ func _update_rig(delta: float) -> void:
     # 每帧写同一个值是免费的：rig 的静止早退会把"还在往目标走"算进在动的条件里。
     _rig.crouch = _crouch_amt
     _rig.lean = _lean_amt
+    if _rig.has_method("set_gaze_target"):
+        var visible_target := _tgt()
+        var live_visible: bool = _has_los and visible_target != null and is_instance_valid(visible_target) and not visible_target.is_dead and state == State.COMBAT
+        _rig.call("set_gaze_target", _tgt_eye() if live_visible else Vector3.ZERO, live_visible)
     var steps_before := _rig.step_serial
     _rig.update(delta, speed)
     # 脚步：rig 每跨过半步 step_serial 加 1，步频跟着速度变也不会连响或漏响

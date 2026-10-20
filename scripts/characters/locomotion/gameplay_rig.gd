@@ -3,6 +3,7 @@ extends HumanoidRig
 ## Ordered writers: manual AnimationPlayer, then contact/aim correction, then ports.
 const Actor=preload("res://scripts/characters/locomotion/locomotion_study.gd")
 const Solver=preload("res://scripts/characters/hold/pose_solver.gd")
+const UpperBody=preload("res://scripts/characters/locomotion/tactical_upper_body.gd")
 const PORTS={"Hips":"pelvis","Spine":"spine01","Chest":"spine02","Neck":"neck01","Head":"head", "Shoulder_L":"clavicle.L","Shoulder_R":"clavicle.R", "UpperArm_L":"upperarm01.L","UpperArm_R":"upperarm01.R", "LowerArm_L":"lowerarm01.L","LowerArm_R":"lowerarm01.R", "Hand_L":"wrist.L","Hand_R":"wrist.R", "Thigh_L":"upperleg01.L","Thigh_R":"upperleg01.R", "Shin_L":"lowerleg01.L","Shin_R":"lowerleg01.R", "Foot_L":"foot.L","Foot_R":"foot.R"}
 const ENDS={"UpperArm_L":"lowerarm01.L","UpperArm_R":"lowerarm01.R","LowerArm_L":"wrist.L","LowerArm_R":"wrist.R","Thigh_L":"lowerleg01.L","Thigh_R":"lowerleg01.R","Shin_L":"foot.L","Shin_R":"foot.R"}
 static var _material_cache:Dictionary={}
@@ -14,6 +15,7 @@ var _step_clock:=0.0
 var _muzzle:Node3D
 var _gun:Node3D
 var _muzzle_in_hand:=Vector3.ZERO
+var _butt_in_hand:=Vector3.ZERO
 var _ready_pose:Array[Transform3D]=[]
 var _aim_pose:Array[Transform3D]=[]
 var _aim_mix:=0.0
@@ -23,6 +25,35 @@ var _pitch_mix:=0.0
 var _configured_boxes:=false
 var _port_basis_offsets:Dictionary={}
 var ground_contacts:=0
+var _gaze_target:=Vector3.ZERO
+var _gaze_valid:=false
+var _gaze_yaw:=0.0
+var _gaze_pitch:=0.0
+var _carry_ready:=0.0
+var _run_carry:=0.0
+func set_gaze_target(point:Vector3,enabled:bool=true) -> void:
+    _gaze_valid=enabled and point.is_finite()
+    _gaze_target=point
+func gaze_forward() -> Vector3:
+    if actor==null:return -global_basis.z
+    var sk:Skeleton3D=actor.skeleton
+    return (sk.global_basis*sk.get_bone_global_pose(sk.find_bone("head")).basis.z).normalized()
+func gaze_origin() -> Vector3:
+    if actor==null:return global_position+Vector3.UP*1.55
+    var sk:Skeleton3D=actor.skeleton
+    var head:=sk.to_global(Solver.point(sk,"head"))
+    var eyes:=sk.to_global((Solver.point(sk,"eye.L")+Solver.point(sk,"eye.R"))*.5)
+    # Preserve skull-axis X/Z: do not start a ray inside a closed door when
+    # the face protrudes beyond the collision capsule. Height is actual skin.
+    return Vector3(head.x,eyes.y,head.z)
+func _apply_gaze(delta:float) -> void:
+    var direction:Vector3=global_basis.inverse()*(_gaze_target-gaze_origin()) if _gaze_valid else Vector3.FORWARD
+    var yaw:=clampf(atan2(-direction.x,-direction.z),-deg_to_rad(65),deg_to_rad(65))
+    var pitch:=clampf(atan2(direction.y,Vector2(direction.x,direction.z).length()),-deg_to_rad(40),deg_to_rad(40))
+    var blend:=1.0-exp(-delta*12.0)
+    _gaze_yaw=lerp_angle(_gaze_yaw,yaw,blend);_gaze_pitch=lerpf(_gaze_pitch,pitch,blend)
+    var facing:=global_basis*Basis(Vector3.UP,_gaze_yaw)*Basis(Vector3.RIGHT,_gaze_pitch)*Vector3.FORWARD
+    UpperBody.orient_head(actor.skeleton,facing)
 func build(materials:Dictionary) -> void:
     super.build(materials)
     joint("Root").visible=false
@@ -38,6 +69,7 @@ func build(materials:Dictionary) -> void:
     actor.animation_player.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
     var contract:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/hold/prop-contract.json"))
     var m:Array=contract.muzzle;_muzzle_in_hand=Vector3(m[0],m[1],m[2])
+    var butt:Array=contract.butt;_butt_in_hand=Vector3(butt[0],butt[1],butt[2])
     _ready_pose=actor.pose_cache.ready_idle;_aim_pose=actor.pose_cache.aim_idle
     _tint(materials)
     _sync_ports()
@@ -127,8 +159,14 @@ func update(delta:float,speed:float) -> void:
         Actor.lower_right_elbow(sk)
         var right:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
         Solver.arm(sk,"L",right*actor.support_grip,Solver.point(sk,"lowerarm01.L"))
+        _carry_ready=lerpf(_carry_ready,1.0-_aim_mix,1.0-exp(-delta*10.0))
+        var run_target:float=(1.0-_aim_mix)*clampf((speed-1.85)/.70,0.0,1.0) if wanted=="run_forward" else 0.0
+        _run_carry=lerpf(_run_carry,run_target,1.0-exp(-delta*10.0))
+        var phase:float=actor.animation_player.current_animation_position/maxf(actor.animation_player.current_animation_length,.001)
+        UpperBody.weapon_carry(sk,actor.support_grip,_carry_ready,_run_carry,phase,-_pitch_mix,_butt_in_hand)
         Actor.lean_from_waist(sk,-_lean_mix*deg_to_rad(35.0))
         _contact_feet(body,sk)
+        _apply_gaze(delta)
     if _gun!=null:
         for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=_gun.visible and special==""
     _sync_ports()

@@ -1249,4 +1249,7 @@ func _update_rig(delta: float) -> void:
     var speed := Vector2(velocity.x, velocity.z).length()
     if is_dead:
         speed = 0.0
+    if _rig.has_method("set_gaze_target"):
+        var live_visible := _target != null and is_instance_valid(_target) and not _target.is_dead and _has_los and not is_dead and not is_downed
+        _rig.call("set_gaze_target", _target.global_position + Vector3.UP * 1.2 if live_visible else Vector3.ZERO, live_visible)
     _rig.update(delta, speed)

@@ -1,0 +1,53 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+ACTION_RELAXED friendly=false muzzle_elevation=-30.1993073343476
+ACTION_CHECK relaxed rifle points diagonally down: true
+ACTION_CHECK relaxed two hand contact: true
+ERROR: actual gaze interface
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] ok (res://tests/character_gameplay/actions_stage1.gd:7)
+       [1] run (res://tests/character_gameplay/actions_stage1.gd:24)
+ACTION_CHECK actual gaze interface: false
+ERROR: aim restores raised rifle
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] ok (res://tests/character_gameplay/actions_stage1.gd:7)
+       [1] run (res://tests/character_gameplay/actions_stage1.gd:40)
+ACTION_CHECK aim restores raised rifle: false
+ACTION_RUN friendly=false relative_hand_vertical_span=0.00002670288086 grip_error=0.00000017265424
+ERROR: running arms absorb gait relative to chest
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] ok (res://tests/character_gameplay/actions_stage1.gd:7)
+       [1] run (res://tests/character_gameplay/actions_stage1.gd:51)
+ACTION_CHECK running arms absorb gait relative to chest: false
+ACTION_CHECK running two hand contact throughout: true
+ACTION_CHECK upper action never moves gameplay body: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+ACTION_RELAXED friendly=true muzzle_elevation=-30.1993073343476
+ACTION_CHECK relaxed rifle points diagonally down: true
+ACTION_CHECK relaxed two hand contact: true
+ERROR: actual gaze interface
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] ok (res://tests/character_gameplay/actions_stage1.gd:7)
+       [1] run (res://tests/character_gameplay/actions_stage1.gd:24)
+ACTION_CHECK actual gaze interface: false
+ERROR: aim restores raised rifle
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] ok (res://tests/character_gameplay/actions_stage1.gd:7)
+       [1] run (res://tests/character_gameplay/actions_stage1.gd:40)
+ACTION_CHECK aim restores raised rifle: false
+ACTION_RUN friendly=true relative_hand_vertical_span=0.00002670288086 grip_error=0.00000017265424
+ERROR: running arms absorb gait relative to chest
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] ok (res://tests/character_gameplay/actions_stage1.gd:7)
+       [1] run (res://tests/character_gameplay/actions_stage1.gd:51)
+ACTION_CHECK running arms absorb gait relative to chest: false
+ACTION_CHECK running two hand contact throughout: true
+ACTION_CHECK upper action never moves gameplay body: true
+[ACTIONS-STAGE1] checks=14 failed=6
