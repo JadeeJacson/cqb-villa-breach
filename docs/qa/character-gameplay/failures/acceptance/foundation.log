@@ -1,0 +1,386 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "hand" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/characters/locomotion/gameplay_rig.gd:196)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ai/enemy.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/core/game_manager.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/core/game_state.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/world/effects.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/weapons/gun_kit.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/weapons/weapon.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/weapons/weapon_manager.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/player/player.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/core/audio_manager.gd:0)
+ERROR: Failed to load script "res://scripts/core/audio_manager.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+  OK   任务 0 显式绑定地图键 villa，不把菜单位置当地图身份
+  OK   villa 层数正确
+  OK   villa 标高 -2.5 归第 0 层
+  OK   villa 第 0 层地面与角色脚点同层
+  OK   villa 第 0/1 层互不混淆
+  OK   villa 第 0/2 层互不混淆
+  OK   villa 第 0/3 层互不混淆
+  OK   villa 标高 0.1 归第 1 层
+  OK   villa 第 1 层地面与角色脚点同层
+  OK   villa 第 1/0 层互不混淆
+  OK   villa 第 1/2 层互不混淆
+  OK   villa 第 1/3 层互不混淆
+  OK   villa 标高 3.3 归第 2 层
+  OK   villa 第 2 层地面与角色脚点同层
+  OK   villa 第 2/0 层互不混淆
+  OK   villa 第 2/1 层互不混淆
+  OK   villa 第 2/3 层互不混淆
+  OK   villa 标高 6.3 归第 3 层
+  OK   villa 第 3 层地面与角色脚点同层
+  OK   villa 第 3/0 层互不混淆
+  OK   villa 第 3/1 层互不混淆
+  OK   villa 第 3/2 层互不混淆
+  OK   villa 楼层边界遵循 [lo, hi)
+  OK   villa 楼层边界遵循 [lo, hi)
+  OK   villa 楼层边界遵循 [lo, hi)
+  OK   任务 1 显式绑定地图键 depot，不把菜单位置当地图身份
+  OK   depot 层数正确
+  OK   depot 标高 -2.1 归第 0 层
+  OK   depot 第 0 层地面与角色脚点同层
+  OK   depot 第 0/1 层互不混淆
+  OK   depot 标高 0.1 归第 1 层
+  OK   depot 第 1 层地面与角色脚点同层
+  OK   depot 第 1/0 层互不混淆
+  OK   depot 楼层边界遵循 [lo, hi)
+  OK   任务 2 显式绑定地图键 motel，不把菜单位置当地图身份
+  OK   motel 层数正确
+  OK   motel 标高 0.1 归第 0 层
+  OK   motel 第 0 层地面与角色脚点同层
+  OK   motel 第 0/1 层互不混淆
+  OK   motel 标高 3.3 归第 1 层
+  OK   motel 第 1 层地面与角色脚点同层
+  OK   motel 第 1/0 层互不混淆
+  OK   motel 楼层边界遵循 [lo, hi)
+  OK   任务 3 显式绑定地图键 mall，不把菜单位置当地图身份
+  OK   mall 层数正确
+  OK   mall 标高 -3.1 归第 0 层
+  OK   mall 第 0 层地面与角色脚点同层
+  OK   mall 第 0/1 层互不混淆
+  OK   mall 第 0/2 层互不混淆
+  OK   mall 第 0/3 层互不混淆
+  OK   mall 标高 0.1 归第 1 层
+  OK   mall 第 1 层地面与角色脚点同层
+  OK   mall 第 1/0 层互不混淆
+  OK   mall 第 1/2 层互不混淆
+  OK   mall 第 1/3 层互不混淆
+  OK   mall 标高 4.3 归第 2 层
+  OK   mall 第 2 层地面与角色脚点同层
+  OK   mall 第 2/0 层互不混淆
+  OK   mall 第 2/1 层互不混淆
+  OK   mall 第 2/3 层互不混淆
+  OK   mall 标高 8.5 归第 3 层
+  OK   mall 第 3 层地面与角色脚点同层
+  OK   mall 第 3/0 层互不混淆
+  OK   mall 第 3/1 层互不混淆
+  OK   mall 第 3/2 层互不混淆
+  OK   mall 楼层边界遵循 [lo, hi)
+  OK   mall 楼层边界遵循 [lo, hi)
+  OK   mall 楼层边界遵循 [lo, hi)
+  OK   未知地图不借用最后一个任务的楼层表
+  OK   未知探针保留显式旧近似
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Buddy._build_body (res://scripts/ai/buddy.gd:263)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/buddy.gd:263)
+              [1] _ready (res://scripts/ai/buddy.gd:250)
+              [2] _run (res://tests/verify_foundation.gd:40)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _damage_case (res://tests/verify_foundation.gd:106)
+              [4] _check_damage (res://tests/verify_foundation.gd:119)
+              [5] _run (res://tests/verify_foundation.gd:45)
+  OK   玩家打犹豫者记违规（违规 1 / 处决 0）
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _damage_case (res://tests/verify_foundation.gd:106)
+              [4] _check_damage (res://tests/verify_foundation.gd:120)
+              [5] _run (res://tests/verify_foundation.gd:45)
+  OK   搭档伤害不归罪玩家（违规 0 / 处决 0）
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _damage_case (res://tests/verify_foundation.gd:106)
+              [4] _check_damage (res://tests/verify_foundation.gd:121)
+              [5] _run (res://tests/verify_foundation.gd:45)
+  OK   敌方误伤不归罪玩家（违规 0 / 处决 0）
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _damage_case (res://tests/verify_foundation.gd:106)
+              [4] _check_damage (res://tests/verify_foundation.gd:122)
+              [5] _run (res://tests/verify_foundation.gd:45)
+  OK   未知/机关伤害不猜成玩家（违规 0 / 处决 0）
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _damage_case (res://tests/verify_foundation.gd:106)
+              [4] _check_damage (res://tests/verify_foundation.gd:123)
+              [5] _run (res://tests/verify_foundation.gd:45)
+  OK   零伤害不触发违规（违规 0 / 处决 0）
+  OK   无效伤害不回血、不唤醒、不改状态
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _damage_case (res://tests/verify_foundation.gd:106)
+              [4] _check_damage (res://tests/verify_foundation.gd:124)
+              [5] _run (res://tests/verify_foundation.gd:45)
+  OK   负伤害不触发违规（违规 0 / 处决 0）
+  OK   无效伤害不回血、不唤醒、不改状态
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _damage_case (res://tests/verify_foundation.gd:106)
+              [4] _check_damage (res://tests/verify_foundation.gd:125)
+              [5] _run (res://tests/verify_foundation.gd:45)
+SCRIPT ERROR: Invalid call. Nonexistent function 'set_pose_named' in base 'Nil'.
+          at: Enemy._die (res://scripts/ai/enemy.gd:2411)
+          GDScript backtrace (most recent call first):
+              [0] _die (res://scripts/ai/enemy.gd:2411)
+              [1] take_damage (res://scripts/ai/enemy.gd:2354)
+              [2] _damage_case (res://tests/verify_foundation.gd:107)
+              [3] _check_damage (res://tests/verify_foundation.gd:125)
+              [4] _run (res://tests/verify_foundation.gd:45)
+  OK   致命命中犹豫者只记一次违规（违规 1 / 处决 0）
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _damage_case (res://tests/verify_foundation.gd:106)
+              [4] _check_damage (res://tests/verify_foundation.gd:126)
+              [5] _run (res://tests/verify_foundation.gd:45)
+  OK   非致命射击举手者也违规（违规 1 / 处决 0）
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _damage_case (res://tests/verify_foundation.gd:106)
+              [4] _check_damage (res://tests/verify_foundation.gd:127)
+              [5] _run (res://tests/verify_foundation.gd:45)
+SCRIPT ERROR: Invalid call. Nonexistent function 'set_pose_named' in base 'Nil'.
+          at: Enemy._die (res://scripts/ai/enemy.gd:2411)
+          GDScript backtrace (most recent call first):
+              [0] _die (res://scripts/ai/enemy.gd:2411)
+              [1] take_damage (res://scripts/ai/enemy.gd:2354)
+              [2] _damage_case (res://tests/verify_foundation.gd:107)
+              [3] _check_damage (res://tests/verify_foundation.gd:127)
+              [4] _run (res://tests/verify_foundation.gd:45)
+[FAIL] 致命射击举手者记处决、不重复记同一枪（违规 0 / 处决 0）
+  OK   重复死亡事件不重复累计处决
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _damage_case (res://tests/verify_foundation.gd:106)
+              [4] _check_damage (res://tests/verify_foundation.gd:128)
+              [5] _run (res://tests/verify_foundation.gd:45)
+SCRIPT ERROR: Invalid call. Nonexistent function 'set_pose_named' in base 'Nil'.
+          at: Enemy._die (res://scripts/ai/enemy.gd:2411)
+          GDScript backtrace (most recent call first):
+              [0] _die (res://scripts/ai/enemy.gd:2411)
+              [1] take_damage (res://scripts/ai/enemy.gd:2354)
+              [2] _damage_case (res://tests/verify_foundation.gd:107)
+              [3] _check_damage (res://tests/verify_foundation.gd:128)
+              [4] _run (res://tests/verify_foundation.gd:45)
+[FAIL] 致命射击上铐者仍是处决（违规 0 / 处决 0）
+  OK   重复死亡事件不重复累计处决
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _damage_case (res://tests/verify_foundation.gd:106)
+              [4] _check_damage (res://tests/verify_foundation.gd:129)
+              [5] _run (res://tests/verify_foundation.gd:45)
+SCRIPT ERROR: Invalid call. Nonexistent function 'set_pose_named' in base 'Nil'.
+          at: Enemy._die (res://scripts/ai/enemy.gd:2411)
+          GDScript backtrace (most recent call first):
+              [0] _die (res://scripts/ai/enemy.gd:2411)
+              [1] take_damage (res://scripts/ai/enemy.gd:2354)
+              [2] _damage_case (res://tests/verify_foundation.gd:107)
+              [3] _check_damage (res://tests/verify_foundation.gd:129)
+              [4] _run (res://tests/verify_foundation.gd:45)
+  OK   敌方杀死举手者不算玩家处决（违规 0 / 处决 0）
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _damage_case (res://tests/verify_foundation.gd:106)
+              [4] _check_damage (res://tests/verify_foundation.gd:130)
+              [5] _run (res://tests/verify_foundation.gd:45)
+  OK   正常交战不违规（违规 0 / 处决 0）
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _check_damage (res://tests/verify_foundation.gd:132)
+              [4] _run (res://tests/verify_foundation.gd:45)
+SCRIPT ERROR: Invalid call. Nonexistent function 'set_pose_named' in base 'Nil'.
+          at: Enemy._surrender (res://scripts/ai/enemy.gd:2131)
+          GDScript backtrace (most recent call first):
+              [0] _surrender (res://scripts/ai/enemy.gd:2131)
+              [1] _check_damage (res://tests/verify_foundation.gd:133)
+              [2] _run (res://tests/verify_foundation.gd:45)
+[FAIL] 反水反证确实先走真实投降事件
+SCRIPT ERROR: Invalid call. Nonexistent function 'set_pose_named' in base 'Nil'.
+          at: Enemy._rebel (res://scripts/ai/enemy.gd:2194)
+          GDScript backtrace (most recent call first):
+              [0] _rebel (res://scripts/ai/enemy.gd:2194)
+              [1] _check_damage (res://tests/verify_foundation.gd:135)
+              [2] _run (res://tests/verify_foundation.gd:45)
+[FAIL] 反水恢复真实交战态
+SCRIPT ERROR: Invalid call. Nonexistent function 'set_pose_named' in base 'Nil'.
+          at: Enemy._die (res://scripts/ai/enemy.gd:2411)
+          GDScript backtrace (most recent call first):
+              [0] _die (res://scripts/ai/enemy.gd:2411)
+              [1] take_damage (res://scripts/ai/enemy.gd:2354)
+              [2] _check_damage (res://tests/verify_foundation.gd:137)
+              [3] _run (res://tests/verify_foundation.gd:45)
+  OK   曾投降后重新持枪交战，击毙不算处决
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _check_damage (res://tests/verify_foundation.gd:140)
+              [4] _run (res://tests/verify_foundation.gd:45)
+  OK   犹豫不改成 out_of_fight，保留再次喊话入口
+SCRIPT ERROR: Invalid call. Nonexistent function 'set_pose_named' in base 'Nil'.
+          at: Enemy._surrender (res://scripts/ai/enemy.gd:2131)
+          GDScript backtrace (most recent call first):
+              [0] _surrender (res://scripts/ai/enemy.gd:2131)
+              [1] _maybe_hesitate (res://scripts/ai/enemy.gd:2008)
+              [2] _check_damage (res://tests/verify_foundation.gd:142)
+              [3] _run (res://tests/verify_foundation.gd:45)
+  OK   犹豫中再次喊话仍能立即举手
+  OK   无执法违规仍可得干净行动
+  OK   有执法违规不能同时发干净行动徽章
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _check_door_floor (res://tests/verify_foundation.gd:199)
+              [4] _run (res://tests/verify_foundation.gd:47)
+  OK   北仓地下门按门脚点归层，不能拿抬高 1m 的洞中心归层
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _check_grenades (res://tests/verify_foundation.gd:227)
+              [4] _run (res://tests/verify_foundation.gd:48)
+  OK   真实破片范围伤害按出手人归责（玩家=true，违规=1）
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _check_grenades (res://tests/verify_foundation.gd:227)
+              [4] _run (res://tests/verify_foundation.gd:48)
+  OK   真实破片范围伤害按出手人归责（玩家=false，违规=0）
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _check_grenades (res://tests/verify_foundation.gd:227)
+              [4] _run (res://tests/verify_foundation.gd:48)
+  OK   真实破片范围伤害按出手人归责（玩家=false，违规=0）
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _check_grenades (res://tests/verify_foundation.gd:227)
+              [4] _run (res://tests/verify_foundation.gd:48)
+  OK   真实破片范围伤害按出手人归责（玩家=false，违规=0）
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _check_buddy (res://tests/verify_foundation.gd:148)
+              [4] _run (res://tests/verify_foundation.gd:49)
+  OK   可见性正对照：搭档确实看见并选中同位置武装目标
+  OK   搭档扫描不选择犹豫者
+  OK   两次扫描间变成犹豫态：续射前撤销目标，不消耗子弹
+  OK   直接开火入口也不能绕过犹豫保护
+  OK   保护态 8 不可被自动攻击
+  OK   保护态 5 不可被自动攻击
+  OK   保护态 6 不可被自动攻击
+  OK   武装交战恢复可攻击
+  OK   死亡不再是可攻击目标
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] _fixture (res://tests/verify_foundation.gd:96)
+              [3] _check_buddy (res://tests/verify_foundation.gd:180)
+SCRIPT ERROR: Invalid call. Nonexistent function 'set_pose_named' in base 'Nil'.
+          at: Enemy._surrender (res://scripts/ai/enemy.gd:2131)
+          GDScript backtrace (most recent call first):
+              [0] _surrender (res://scripts/ai/enemy.gd:2131)
+              [1] _check_buddy (res://tests/verify_foundation.gd:181)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._tick_firing (res://scripts/ai/buddy.gd:1010)
+          GDScript backtrace (most recent call first):
+              [0] _tick_firing (res://scripts/ai/buddy.gd:1010)
+              [1] _check_buddy (res://tests/verify_foundation.gd:188)
+  OK   举手者挡在武装目标之前：不隔人扫射、不消耗子弹
+[FOUNDATION] checks=108 failed=4
