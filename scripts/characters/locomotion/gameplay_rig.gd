@@ -41,6 +41,7 @@ var gesture_safe:=false
 var turn=TurnInPlace.new()
 var restraint=Restraint.new()
 var restraint_pose=RestraintPose.new()
+var _toss_rng:=RandomNumberGenerator.new()
 var _restraint_entry:Array[Transform3D]=[]
 var _restraint_feet:Dictionary={}
 var _restraint_hands:Dictionary={}
@@ -104,6 +105,7 @@ func _apply_gaze(delta:float) -> void:
     UpperBody.orient_head(actor.skeleton,facing)
 func build(materials:Dictionary) -> void:
     super.build(materials)
+    _toss_rng.seed=hash(str(get_parent().get_path()))
     joint("Root").visible=false
     # Flatten compatibility ports; their new transforms come from the visible skin.
     for key:String in joints:
@@ -225,6 +227,7 @@ func update(delta:float,speed:float) -> void:
         turn.apply(sk,body.global_transform if body!=null else global_transform,delta,speed,crouched)
         _contact_feet(body,sk)
         _apply_gaze(delta)
+        UpperBody.aim_head_toward_weapon(sk,_aim_mix)
         cue.apply_arm(sk)
     if special!="":turn.reset()
     if restraint.mode=="standing_bound" and speed>.08:
@@ -317,7 +320,7 @@ func drop_visual_weapon(legacy:Node3D) -> RigidBody3D:
         for i in mesh.mesh.get_surface_count():copy.set_surface_override_material(i,mesh.get_active_material(i))
     var result:=Effects.drop_prop(source)
     source.free()
-    if restraint.mode=="surrender":RestraintPose.toss_released_weapon(result,global_basis)
+    if restraint.mode=="surrender":RestraintPose.toss_released_weapon(result,global_basis,_toss_rng)
     legacy.visible=false
     for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=false
     return result

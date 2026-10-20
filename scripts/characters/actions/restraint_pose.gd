@@ -113,8 +113,19 @@ func bind_hands(sk:Skeleton3D) -> void:
         var hand:Transform3D=hands.behind[side];hand.origin+=hip
         S.arm(sk,side,hand,hip+Vector3(.42 if side=="L" else -.42,.30,-.12))
 
-static func toss_released_weapon(prop:RigidBody3D,actor_basis:Basis) -> void:
+static func toss_released_weapon(prop:RigidBody3D,actor_basis:Basis,rng:RandomNumberGenerator=null) -> void:
     if prop==null:return
-    # Gameplay local +X right / -Z forward. Preserve real prop for future pickup.
-    prop.linear_velocity=actor_basis.orthonormalized()*Vector3(1.35,0,-1.10)+Vector3.UP*.70
-    prop.angular_velocity=actor_basis.orthonormalized()*Vector3(.30,.65,-.45)
+    # Private presentation randomness, never advance the combat/global stream.
+    if rng==null:
+        rng=RandomNumberGenerator.new()
+        rng.seed=prop.get_instance_id()
+    # A casual outward toss, always right-forward, with a different arc/spin.
+    # Keep the existing ground damping/settle policy: no ground pinwheel jitter.
+    var angle:=deg_to_rad(rng.randf_range(28.0,58.0))
+    var speed:=rng.randf_range(2.8,3.5)
+    var local_velocity:=Vector3(sin(angle)*speed,rng.randf_range(.50,1.05),-cos(angle)*speed)
+    var spin:=Vector3(rng.randf_range(-.85,.85),rng.randf_range(-1.25,1.25),rng.randf_range(-1.0,1.0))
+    if spin.length()<.65:spin=Vector3(.55,-.45,.40)
+    prop.linear_velocity=actor_basis.orthonormalized()*local_velocity
+    prop.angular_velocity=actor_basis.orthonormalized()*spin
+    prop.sleeping=false

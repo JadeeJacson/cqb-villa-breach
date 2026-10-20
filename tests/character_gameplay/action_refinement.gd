@@ -17,13 +17,15 @@ func bend(sk:Skeleton3D,side:String) -> float:
 func _ready() -> void:run.call_deferred()
 func run() -> void:
     var f:=F.make(self);var sk:Skeleton3D=f.sk;var contract:=F.contract()
-    var old_head:=S.point(sk,"head");var old_knee:=bend(sk,"L");var old_feet:Dictionary={}
+    var old_knee:=bend(sk,"L");var old_feet:Dictionary={}
     for side:String in ["L","R"]:old_feet[side]=sk.get_bone_global_pose(sk.find_bone("foot."+side))
     U.natural_stand(sk,1)
     print("POSTURE_PRE_GAZE ",S.point(sk,"head")," spine01 ",S.point(sk,"spine01")," neck ",S.point(sk,"neck01"))
     U.orient_head(sk,sk.global_basis*Vector3.BACK)
     print("POSTURE_AFTER head=",S.point(sk,"head")," knee=",bend(sk,"L")," old_knee=",old_knee)
-    ok(S.point(sk,"head").z<old_head.z-.015,"neutral head no longer projects as far forward")
+    var lumbar:=S.point(sk,"spine01")-S.point(sk,"spine05")
+    var upper:=S.point(sk,"neck01")-S.point(sk,"spine01")
+    ok(rad_to_deg(atan2(lumbar.z,lumbar.y))>1 and rad_to_deg(atan2(lumbar.z,lumbar.y))<6 and rad_to_deg(atan2(upper.z,upper.y))>10 and rad_to_deg(atan2(upper.z,upper.y))<18,"soft forward waist and rounded upper back, not reverse arch")
     for side:String in ["L","R"]:
         ok(bend(sk,side)>12 and bend(sk,side)<28,"natural standing knee has mild flex "+side)
         ok(S.point(sk,"foot."+side).distance_to(old_feet[side].origin)<.001,"neutral stance preserves planted boot "+side)

@@ -25,7 +25,7 @@ func _ready() -> void:
     var floor_mesh:=MeshInstance3D.new();var mesh:=BoxMesh.new();mesh.size=box.size;floor_mesh.mesh=mesh;floor_mesh.position.y=-.1;floor_mesh.material_override=mat(Color(.21,.25,.29));floor_body.add_child(floor_mesh)
     contract=F.contract()
     for i in 2:
-        var f:=F.make(self);f.body.position.x=-.88 if i==0 else .88
+        var f:=F.make(self);f.body.position.x=.88 if i==0 else -.88
         f["turn"]=OldT.new() if i==0 else T.new();f["timeline"]=OldR.new() if i==0 else R.new();f["pose"]=OldP.new() if i==0 else P.new();f.pose.build(f.sk,f.cache)
         f["entry"]=[];f["entry_feet"]={};f["entry_hands"]={};f["dropped"]=false
         for m:MeshInstance3D in f.meshes:
