@@ -42,6 +42,7 @@ static func orient_head(sk:Skeleton3D,world_direction:Vector3) -> void:
 static func natural_stand(sk:Skeleton3D,weight:float) -> void:
     weight=clampf(weight,0,1)
     if weight<.00001:return
+    var head_forward:=sk.global_basis*sk.get_bone_global_pose(sk.find_bone("head")).basis.z
     var feet:Dictionary={}
     for side:String in ["L","R"]:feet[side]=sk.get_bone_global_pose(sk.find_bone("foot."+side))
     # Stand over the boots, not locked into the imported straight-knee pose.
@@ -62,3 +63,6 @@ static func natural_stand(sk:Skeleton3D,weight:float) -> void:
     for side:String in ["L","R"]:
         var pole:=Solver.point(sk,"upperleg01."+side)+Vector3(0,-.3,.5)
         Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,feet[side],pole)
+    # The correction changes torso balance, not gaze intent. Bound standing has
+    # no later gaze pass, so preserve head direction here too.
+    orient_head(sk,head_forward)

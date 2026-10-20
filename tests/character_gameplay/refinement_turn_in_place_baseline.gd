@@ -1,0 +1,89 @@
+extends RefCounted
+## Presentation-only planted step turns. Gameplay owns root yaw/position. One
+## support foot stays in world space while the other takes <=35-degree steps.
+const S=preload("res://scripts/characters/hold/pose_solver.gd")
+var initialized:=false
+var anchors:Dictionary={}
+var neutral:Dictionary={}
+var foot_yaw:Dictionary={}
+var swing:=""
+var next_side:="R"
+var swing_time:=0.0
+var swing_from:=Transform3D.IDENTITY
+var swing_to:=Transform3D.IDENTITY
+var target_yaw:=0.0
+var hip_yaw:=0.0
+var upper_yaw:=0.0
+var root_position:=Vector3.ZERO
+var completed_steps:=0
+var active:=false
+func reset() -> void:
+    initialized=false;active=false;swing=""
+static func yaw_of(basis:Basis) -> float:return atan2(basis.z.x,basis.z.z)
+func apply(sk:Skeleton3D,root:Transform3D,delta:float,speed:float,crouched:bool) -> void:
+    var root_yaw:=yaw_of(root.basis)
+    if speed>.12:
+        reset();return
+    if initialized and root.origin.distance_to(root_position)>.15:reset()
+    if not initialized:
+        for side:String in ["L","R"]:
+            var f:=sk.global_transform*sk.get_bone_global_pose(sk.find_bone("foot."+side))
+            anchors[side]=f;neutral[side]=root.affine_inverse()*f;foot_yaw[side]=root_yaw
+        root_position=root.origin;hip_yaw=root_yaw;upper_yaw=root_yaw;initialized=true
+    if swing=="":
+        var error:float=angle_difference(foot_yaw[next_side],root_yaw)
+        var other:="L" if next_side=="R" else "R"
+        if absf(error)<deg_to_rad(8) and absf(angle_difference(foot_yaw[other],root_yaw))>deg_to_rad(8):next_side=other;error=angle_difference(foot_yaw[next_side],root_yaw)
+        if absf(error)>deg_to_rad(8):
+            swing=next_side;swing_time=0.0;swing_from=anchors[swing]
+            target_yaw=foot_yaw[swing]+clampf(error,-deg_to_rad(35),deg_to_rad(35))
+            var n:Transform3D=neutral[swing]
+            swing_to=Transform3D(Basis(Vector3.UP,target_yaw)*n.basis,root.origin+Basis(Vector3.UP,target_yaw)*n.origin)
+    active=swing!="" or absf(angle_difference(hip_yaw,root_yaw))>deg_to_rad(1)
+    if not active:
+        # Do not lock ordinary idle/breathing when no turn was ever requested.
+        return
+    if swing!="":
+        var duration:=.30 if crouched else .26
+        swing_time=minf(swing_time+delta,duration)
+        var fraction:=swing_time/duration;var ease:=fraction*fraction*(3.0-2.0*fraction)
+        var f:=swing_from.interpolate_with(swing_to,ease)
+        f.origin.y+=sin(PI*fraction)*(.035 if crouched else .05)
+        anchors[swing]=f
+        if swing_time>=duration:
+            anchors[swing]=swing_to;foot_yaw[swing]=target_yaw
+            next_side="L" if swing=="R" else "R";swing="";completed_steps+=1
+    var stance:float=foot_yaw.L+angle_difference(foot_yaw.L,foot_yaw.R)*.5
+    var hip_target:=stance+clampf(angle_difference(stance,root_yaw),-deg_to_rad(16),deg_to_rad(16))
+    hip_yaw=lerp_angle(hip_yaw,hip_target,1.0-exp(-delta*10.0))
+    var pelvis:=sk.find_bone("pelvis")
+    var relative:=angle_difference(root_yaw,hip_yaw)
+    S.set_global_basis(sk,pelvis,Basis(Vector3.UP,relative)*sk.get_bone_global_pose(pelvis).basis)
+    # Weight is supported over the planted leg, not a rigid rotating mannequin.
+    if swing!="":
+        var p:=sk.get_bone_pose_position(pelvis)
+        p.x+=(.012 if swing=="R" else -.012)*sin(PI*swing_time/(.30 if crouched else .26))
+        sk.set_bone_pose_position(pelvis,p);sk.force_update_all_bone_transforms()
+    var chest_lead:=clampf(angle_difference(hip_yaw,root_yaw),-deg_to_rad(10),deg_to_rad(10))
+    var chest:=sk.find_bone("spine02")
+    S.set_global_basis(sk,chest,Basis(Vector3.UP,chest_lead)*sk.get_bone_global_pose(chest).basis)
+    upper_yaw=hip_yaw+chest_lead
+    # Keep a small bend reserve. A straight idle knee cannot reach a planted
+    # ankle after hip yaw/weight transfer without skating several millimetres.
+    var lower:=0.0
+    for side:String in ["L","R"]:
+        var ankle:Vector3=sk.to_local(anchors[side].origin)
+        var hip:=S.point(sk,"upperleg01."+side)
+        var knee:=S.point(sk,"lowerleg01."+side)
+        var foot:=S.point(sk,"foot."+side)
+        var reach:=hip.distance_to(knee)+knee.distance_to(foot)-.012
+        var horizontal:=Vector2(hip.x-ankle.x,hip.z-ankle.z).length_squared()
+        var allowed:=sqrt(maxf(.001,reach*reach-horizontal))
+        lower=maxf(lower,hip.y-ankle.y-allowed)
+    if lower>0:
+        var p:=sk.get_bone_pose_position(pelvis);p.y-=minf(lower,.08)
+        sk.set_bone_pose_position(pelvis,p);sk.force_update_all_bone_transforms()
+    for side:String in ["L","R"]:
+        var goal:Transform3D=sk.global_transform.affine_inverse()*anchors[side]
+        var pole:=S.point(sk,"upperleg01."+side)+Basis(Vector3.UP,relative)*Vector3(0,-.15,.70)
+        S.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,goal,pole)

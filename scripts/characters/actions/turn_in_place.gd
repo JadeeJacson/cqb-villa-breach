@@ -66,7 +66,7 @@ func apply(sk:Skeleton3D,root:Transform3D,delta:float,speed:float,crouched:bool)
         swing_time=minf(swing_time+delta,duration)
         var fraction:=swing_time/duration;var ease:=fraction*fraction*(3.0-2.0*fraction)
         var f:=swing_from.interpolate_with(swing_to,ease)
-        f.origin.y+=sin(PI*fraction)*(.055 if crouched else .070)
+        f.origin.y+=pow(sin(PI*fraction),2.0)*(.055 if crouched else .070) # zero vertical speed at takeoff/landing
         anchors[swing]=f
         if swing_time>=duration:
             anchors[swing]=swing_to;foot_yaw[swing]=target_yaw
