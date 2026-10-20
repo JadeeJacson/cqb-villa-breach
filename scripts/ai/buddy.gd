@@ -125,6 +125,9 @@ var _avoid_stall := 0.0
 var _unstuck := 0.0
 var _unstuck_dir := Vector3.ZERO
 var _stuck_total := 0.0
+var _door_retreat_left := 0.0
+var _door_retreat_dir := Vector3.ZERO
+var _door_retreat_origin := Vector3.ZERO
 ## 让路还剩多少秒（>0 就继续侧着走）、这一轮固定往哪一侧
 var _avoid_give := 0.0
 var _avoid_side_now := 1.0
@@ -889,6 +892,12 @@ func _yield_side(dir: Vector3) -> float:
 
 
 func _move_nav(speed: float, delta: float) -> void:
+    if _door_retreat_left > 0.0:
+        _door_retreat_left = maxf(0.0,_door_retreat_left-delta)
+        if not Ai.step_door_retreat(self,_door_retreat_dir,_door_retreat_origin,speed,delta):
+            _door_retreat_left = 0.0
+        return
+
     if _nav.is_navigation_finished():
         _decelerate(delta)
         return
@@ -976,8 +985,10 @@ func _try_open_door(walk_dir: Vector3 = Vector3.ZERO) -> void:
         _hand_side = door.side_of(global_position)
     var retreat: Vector3 = result.retreat
     if retreat.length_squared() > .01:
-        _unstuck_dir = retreat
-        _unstuck = .18
+        if _door_retreat_left <= 0.0:
+            _door_retreat_dir = retreat
+            _door_retreat_origin = global_position
+            _door_retreat_left = 1.2
 
 
 ## 穿过门口把门带上：他跟在你身后时顺手清掉你们进过的那间房的视线。
@@ -1184,6 +1195,7 @@ func _fall() -> void:
 
 
 func set_order(o: int) -> void:
+    _door_retreat_left = 0.0 # new human command wins over an old local recovery
     _acknowledge_player(o == Order.HOLD)
     order = o as Order
     if order == Order.FOLLOW or order == Order.HOLD:

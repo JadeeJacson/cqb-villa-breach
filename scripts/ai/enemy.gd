@@ -248,6 +248,9 @@ var _avoid_side_now := 1.0
 var _unstuck := 0.0
 var _unstuck_dir := Vector3.ZERO
 var _stuck_total := 0.0
+var _door_retreat_left := 0.0
+var _door_retreat_dir := Vector3.ZERO
+var _door_retreat_origin := Vector3.ZERO
 ## 逼掩体：目标静止了多久、冷却还剩多久、前摇还剩多久（>0 就是已经喊过"手雷"了）
 var _flush_still := 0.0
 var _flush_cd := 4.0
@@ -2112,6 +2115,7 @@ func _surrender() -> void:
     if state == State.SURRENDER:
         return
     state = State.SURRENDER
+    _door_retreat_left = 0.0
     surrendered = true
     # 举手的人换到 SURRENDER_LAYER：玩家的"上铐射线"和枪托近战照样找他（他仍可被打、可被处决），
     # 但没有任何移动 mask 包含这一层 —— 跪在门口的人不该把整条通路堵死（制作人的第 1 条）。
@@ -2228,6 +2232,7 @@ func arrest() -> void:
     if state != State.SURRENDER:
         return
     state = State.ARRESTED
+    _door_retreat_left = 0.0
     velocity = Vector3.ZERO
     _nav_active = false
     _stun_timer = 0.0
@@ -2470,6 +2475,12 @@ func _hold(delta: float) -> void:
 
 
 func _move(speed: float, delta: float) -> void:
+    if _door_retreat_left > 0.0:
+        _door_retreat_left = maxf(0.0,_door_retreat_left-delta)
+        if not Ai.step_door_retreat(self,_door_retreat_dir,_door_retreat_origin,speed,delta):
+            _door_retreat_left = 0.0
+        return
+
     if not _nav_active:
         _hold(delta)
         return
@@ -2565,8 +2576,10 @@ func _try_open_door_ahead(dir: Vector3) -> void:
         _hand_side = door.side_of(global_position)
     var retreat: Vector3 = result.retreat
     if retreat.length_squared() > .01:
-        _unstuck_dir = retreat
-        _unstuck = .18
+        if _door_retreat_left <= 0.0:
+            _door_retreat_dir = retreat
+            _door_retreat_origin = global_position
+            _door_retreat_left = 1.2
 
 
 ## 穿过门口之后把门带上：他不再暴露在你的视线里，你也更难判断他刚才进了哪间房。

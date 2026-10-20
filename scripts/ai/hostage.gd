@@ -74,6 +74,7 @@ func _ready() -> void:
 func order_evac(to: Vector3, radius: float = EVAC_ARRIVE) -> void:
     if state != State.RESCUED or evacuated:
         return
+    _door_retreat_left = 0.0
     exfil = to
     exfil_r = maxf(EVAC_ARRIVE, radius)
     evacuating = true
@@ -111,7 +112,8 @@ func _physics_process(delta: float) -> void:
     _nav.target_position = exfil
     var want := _desired_step()
     _door_retry = maxf(0.0, _door_retry - delta)
-    if _door_retreat_left > 0.0:
+    var retreating := _door_retreat_left > 0.0
+    if retreating:
         _door_retreat_left -= delta
         want = _door_retreat_dir * EVAC_SPEED
     elif _door_retry <= 0.0 and want.length_squared() > .01:
@@ -122,6 +124,8 @@ func _physics_process(delta: float) -> void:
         return
     velocity.x = want.x
     velocity.z = want.z
+    if not retreating:
+        rotation.y = lerp_angle(rotation.y, atan2(want.x, want.z) + PI, minf(1.0,delta*8.0))
     var before := global_position
     move_and_slide()
     var got := Vector3(global_position.x - before.x, 0.0, global_position.z - before.z)
@@ -141,7 +145,9 @@ func _physics_process(delta: float) -> void:
 func _desired_step() -> Vector3:
     var next := _nav.get_next_path_position()
     var to := Vector3(next.x, 0.0, next.z) - Vector3(global_position.x, 0.0, global_position.z)
-    if to.length() < 0.35:
+    # A nearby waypoint may still be an essential door/corner. Only steer
+    # directly to exfil after the path is finished; never cut a live corner.
+    if _nav.is_navigation_finished():
         to = Vector3(exfil.x, 0.0, exfil.z) - Vector3(global_position.x, 0.0, global_position.z)
     if to.length() < 0.05:
         return Vector3.ZERO
@@ -170,7 +176,7 @@ func _push_a_door(walk_dir: Vector3 = Vector3.ZERO) -> bool:
     var retreat: Vector3 = result.retreat
     if retreat.length_squared() > .01:
         _door_retreat_dir = retreat
-        _door_retreat_left = .4
+        _door_retreat_left = .6
     return true
 
 
@@ -206,6 +212,9 @@ func _ensure_nav() -> void:
     _nav.radius = 0.34
     _nav.height = 1.7
     _nav.max_speed = EVAC_SPEED
+    _nav.path_desired_distance = .2
+    _nav.target_desired_distance = .2
+    _nav.path_height_offset = NavigationServer3D.map_get_cell_height(get_world_3d().navigation_map) * 1.5
     # 人质不进避让图：他不该推开别人，也不该因为别人的安全速度而站住 ——
     # 避让那套阈值（V2.8）是在两个会主动让路的战术人员之间量出来的，平民不在那个模型里
     _nav.avoidance_enabled = false

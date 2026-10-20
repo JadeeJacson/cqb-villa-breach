@@ -184,11 +184,25 @@ static func door_retreat(body: CharacterBody3D, door: Door) -> Vector3:
     away = away.normalized()
     var space := body.get_world_3d().direct_space_state
     for side: Vector3 in [away, Vector3(away.z,0,-away.x), Vector3(-away.z,0,away.x)]:
-        if body.test_move(body.global_transform, side * .8): continue
-        var end := body.global_position + side * .8
+        if body.test_move(body.global_transform, side * 1.0): continue
+        var end := body.global_position + side * 1.0
         var ray := PhysicsRayQueryParameters3D.create(end + Vector3.UP * .35, end + Vector3.DOWN * .6, 1)
         var floor_hit := space.intersect_ray(ray)
         if floor_hit.is_empty(): continue
         if (floor_hit.normal as Vector3).y < .7: continue
         return side
     return Vector3.ZERO
+
+
+## Advance the deliberate door back-step independently of ordinary RVO free-flow
+## cancellation. A single successful centimetre must not cancel the retreat.
+## Stop after 0.9m actual displacement; collision/gravity remain authoritative.
+static func step_door_retreat(body: CharacterBody3D, direction: Vector3, origin: Vector3, speed: float, delta: float) -> bool:
+    var remaining := .9 - maxf(0.0,(body.global_position-origin).dot(direction))
+    if remaining <= .025: return false
+    var want := direction * minf(maxf(speed,1.5),remaining/maxf(delta,.001))
+    if body.get("_nav") != null: body.get("_nav").velocity = want
+    body.velocity.x = want.x;body.velocity.z = want.z
+    body.velocity.y -= 18.0 * delta
+    body.move_and_slide()
+    return (body.global_position-origin).dot(direction) < .875

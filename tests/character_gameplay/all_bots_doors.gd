@@ -59,8 +59,25 @@ func run()->void:
         ok(recovery.action==&"wait_clear" and not d.is_busy,kind+" refuses closing an open panel on an occupied doorway")
         ok((recovery.retreat as Vector3).length()>.9 and body.global_position==before_retreat,kind+" selects supported clear retreat without teleporting")
         operate(body,toward_leaf)
-        var retry:float=body._door_retreat_left if body is Hostage else body._unstuck
+        var retry:float=body._door_retreat_left if body is Hostage else body._door_retreat_left
         ok(retry>0,kind+" schedules bounded physical back-step while keeping original task")
+        if body is Hostage:body._ensure_nav()
+        var nav:NavigationAgent3D=body._nav
+        nav.target_position=Vector3(0,0,-4)
+        var goal:=nav.target_position
+        var saved_order:int=body.order if body is Buddy else -1
+        var retreat_start:=body.global_position
+        var player_stub:=Node3D.new();add_child(player_stub);player_stub.add_to_group("player");player_stub.position=Vector3(0,0,2)
+        for frame in 90:
+            if body is Buddy:body._move_nav(3.4,1.0/60)
+            elif body is Enemy:body._move(3.4,1.0/60)
+            else:body._physics_process(1.0/60)
+            await get_tree().physics_frame
+            if body.global_position.distance_to(retreat_start)>.82:break
+        ok(body.global_position.distance_to(retreat_start)>.8 and body.global_position.distance_to(retreat_start)<1.1,kind+" actual movement completes safe back-step, not one-frame RVO cancellation")
+        ok(nav.target_position==goal and (not body is Buddy or body.order==saved_order),kind+" physical recovery preserves original navigation goal and order")
+        player_stub.free()
+        ok(not d.doorway_occupied(),kind+" physical retreat really clears the anti-pinch volume")
         d.restore_to(Vector3(-.7,0,0),0,1);d.locked=true;body.position=Vector3(0,0,1)
         await wait_space()
         var kicks:int=d._kicks
@@ -92,5 +109,10 @@ func run()->void:
         await wait_space()
         var before:=body.global_position
         ok(Ai.door_retreat(body,d)==Vector3.ZERO and body.global_position==before,kind+" refuses unsupported retreat and never teleports")
+        body._door_retreat_left=1.2
+        if body is Buddy:body.set_order(Buddy.Order.HOLD)
+        elif body is Enemy:body._surrender()
+        else:body.order_evac(Vector3(0,0,-5))
+        ok(body._door_retreat_left==0,kind+" new command or protected surrender cancels stale local retreat")
         body.free();d.free();await wait_space()
     print("[ALL-BOTS-DOORS] checks=%d failed=%d"%[checks,failed]);get_tree().quit(failed)
