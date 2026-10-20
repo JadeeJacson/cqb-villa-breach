@@ -96,7 +96,7 @@ func shoot(index:int,lethal:bool=true)->bool:
  row.zones.sync_pose()
  # Real short world-space weapon ray; world geometry can occlude it. No synthetic damage hit.
  var target:Vector3=row.zones.zones.chest.global_position
- var direction:=Vector3.BACK if not (mode==1 and index==2) else Vector3.FORWARD
+ var direction:Vector3=row.get('hit_direction',Vector3.BACK if not (mode==1 and index==2) else Vector3.FORWARD)
  var query:=PhysicsRayQueryParameters3D.create(target-direction*1.3,target+direction*.25,1|32);query.collide_with_areas=true
  var hit:Dictionary=get_world_3d().direct_space_state.intersect_ray(query)
  if hit.is_empty() or not hit.collider is Area3D:return false

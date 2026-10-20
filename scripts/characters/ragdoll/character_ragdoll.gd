@@ -11,6 +11,8 @@ var direction_strength:float=Release.DEFAULT_DIRECTION_STRENGTH
 var staged_support_enabled:=true
 var _secondary_release_pending:=false
 var _release_pending := false
+var contact_guard_enabled:=true
+const ContactGuard=preload('res://scripts/characters/ragdoll/self_contact_guard.gd')
 const JointDamping=preload("res://scripts/characters/ragdoll/joint_damping.gd")
 var _damping_pairs:Array=[]
 # Private bit for the isolated death laboratory, not a production layer migration.
@@ -358,6 +360,7 @@ func _physics_process(delta: float) -> void:
         var coefficient:float=pair[2]
         if pair[0] in [bodies.chest,bodies.abdomen]:coefficient*=Release.waist_damping(release_choice,elapsed)
         if coefficient>0.0:JointDamping.apply_pair(pair[0],pair[1],coefficient,delta)
+    if contact_guard_enabled:ContactGuard.apply(self)
     elapsed += delta
     # PhysicalBone inertia is populated after its first server step.
     if _release_pending and elapsed >= float(release_choice.delay):
