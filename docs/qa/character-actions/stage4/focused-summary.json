@@ -1,0 +1,67 @@
+{
+  "source_commit": "67b1636c79af4bbfb828c73819b528dc136aa373",
+  "checks": 498,
+  "failed": 0,
+  "suites": [
+    {
+      "suite": "actions_stage1",
+      "checks": 50,
+      "failed": 0,
+      "raw_log_sha256": "79625612068edd228c2cea248c53538fe649ff127d883c2fd818fb83682b5fdf"
+    },
+    {
+      "suite": "restraint_integration",
+      "checks": 36,
+      "failed": 0,
+      "raw_log_sha256": "e9af4ba50e7ce284ce1fa46ddc1f68c496cdaccf36c71dde69b646c9df585693"
+    },
+    {
+      "suite": "turn_in_place",
+      "checks": 48,
+      "failed": 0,
+      "raw_log_sha256": "145f6a80039b05ea59b3d3f15a1898bd59201fc11207a08b00eeeef4282ec003"
+    },
+    {
+      "suite": "cues_vision",
+      "checks": 17,
+      "failed": 0,
+      "raw_log_sha256": "ac82ca69930c0a2c7574cd55423f7475d02a99f970882999c918fc4613c9ab64"
+    },
+    {
+      "suite": "restraint_timeline",
+      "checks": 37,
+      "failed": 0,
+      "raw_log_sha256": "e4a21697af5801cac545e85eab04e632b99889ba4b4676480c509b23ed866814"
+    },
+    {
+      "suite": "pose_feedback",
+      "checks": 68,
+      "failed": 0,
+      "raw_log_sha256": "1d0fd04670a1768e52cf44ebfffcffb7520d89d1b7172b7b7fddbcba002db147"
+    },
+    {
+      "suite": "lean_linkage",
+      "checks": 50,
+      "failed": 0,
+      "raw_log_sha256": "119e5b040fcd58958423321a6fc08d9a655707ca84e06deef2a02313066f3026"
+    },
+    {
+      "suite": "verify",
+      "checks": 124,
+      "failed": 0,
+      "raw_log_sha256": "af236f9a3945897788ac00eddb60bb67a963a98efebd2de88279e6c78899a846"
+    },
+    {
+      "suite": "door_turn_recovery",
+      "checks": 11,
+      "failed": 0,
+      "raw_log_sha256": "78d6e6704f833780d3d7348f6c4c5ada44b6e879e12d340ea3af27823192abb0"
+    },
+    {
+      "suite": "all_bots_doors",
+      "checks": 57,
+      "failed": 0,
+      "raw_log_sha256": "8c49e44caa0c4f45a56f5f9873bbc812ebb07319cd90f12769edd53e930e4150"
+    }
+  ]
+}

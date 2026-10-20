@@ -1,0 +1,8 @@
+{
+  "source_commit": "67b1636c79af4bbfb828c73819b528dc136aa373",
+  "all_listed_suites_passed": true,
+  "failures": [],
+  "known_unfixed": "Existing empty GetawayTruck rigid body can fall below world; even a green nav query is not a vehicle-body acceptance. Unchanged baseline source.",
+  "focused_checks": 498,
+  "focused_failed": 0
+}

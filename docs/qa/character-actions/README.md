@@ -1,3 +1,7 @@
+## 最新交付：人物与全bot门能力
+
+完整范围、冻结源码、最终测试与恢复见 [stage4/RELEASE.md](stage4/RELEASE.md)。所有bot开关门、物理退让、人质实体碰撞门/保铐护送已经接入；人物与门专项498/0，完整套件本次结果以stage4/release-regression/summary.json为准。旧货车下坠与部分ObjectDB退出警告仍保留记录；Draft不自动合main。stage3的“门口阻塞未关”是历史阶段状态，已被stage4新结果覆盖，不代表删除历史红。
+
 # M3 人物动作扩充 · 长任务恢复入口
 
 ## 基线与分支
