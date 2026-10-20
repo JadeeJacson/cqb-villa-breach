@@ -18,7 +18,9 @@ static func valid_frame(value:Dictionary)->bool:
  var pose=value.get('pose',{})
  if not pose is Dictionary or pose.get('version',-1)!=1:return false
  var names=pose.get('names',[]);var rows=pose.get('poses',[])
- if not names is Array or not rows is Array or names.is_empty() or names.size()!=rows.size():return false
+ if not names is Array or not rows is Array or names.is_empty() or names.size()!=rows.size() or not pose.get('rig_signature') is String:return false
+ for name_value in names:
+  if not name_value is String or name_value.is_empty():return false
  for row in rows:
   if not row is Array or row.size()!=7:return false
   for n in row:

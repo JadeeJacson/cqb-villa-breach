@@ -79,7 +79,7 @@ func present(context:Dictionary)->String:
 func _on_frozen(reason:String)->void:
  if not started:return
  var origin:=_part_center('pelvis')
- if pool_owner=='external' and not _pool_requested and reason in ['natural','presentation_settled','timeout_forced']:
+ if pool_owner=='external' and not _pool_requested and reason in ['natural','presentation_settled','budget_grounded','timeout_forced']:
   _pool_requested=true
   if pool_callback.is_valid():pool_callback.call(origin)
  death_completed.emit({'version':1,'reason':reason,'origin':origin,'pose':rag.capture_pose(),'aftermath':aftermath.snapshot(),'pool_owner':pool_owner})

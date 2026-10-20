@@ -4,12 +4,27 @@ var failures:=0
 func check(ok:bool,label:String)->void:
  checks+=1
  if not ok:failures+=1;print('FAIL ',label)
+class StubRag extends Node:
+ var state:='simulating'
+ var elapsed:=0.0
+ var reason:=''
+ func freeze(value:String)->bool:
+  state='frozen';reason=value;return true
 func _initialize()->void:call_deferred('run')
 func run()->void:
  var path:='res://scripts/characters/ragdoll/death_registry.gd'
  check(FileAccess.file_exists(path),'scene resource registry exists')
  if not FileAccess.file_exists(path):finish();return
  var Registry=load(path)
+ var Burst=load('res://scripts/characters/ragdoll/graceful_ragdoll_budget.gd')
+ var burst=Burst.new();var stubs:Array=[]
+ for i in 13:
+  var stub=StubRag.new();root.add_child(stub);stubs.append(stub)
+  check(burst.admit(stub),'burst admission '+str(i))
+  check(burst.active_count()<=12,'hard burst cap '+str(i))
+ check(stubs[0].reason=='budget_forced' and burst.active_count()==12,'extreme overload explicit hard fallback')
+ for stub in stubs:stub.free()
+ check(burst.active_count()==0,'weak refs purge freed actors')
  var Character=load('res://scripts/characters/v2/character_v2.gd')
  var Rag=load('res://scripts/characters/ragdoll/character_ragdoll.gd')
  var Tail=load('res://scripts/characters/ragdoll/death_aftermath.gd')
@@ -31,10 +46,10 @@ func run()->void:
   var id:int=registry.adopt(actor,presenter,tail)
   check(id>0 and registry.adopt(actor,presenter,tail)==id,'idempotent adoption '+str(i))
   actors.append(actor);tails.append(tail);guns.append(presenter.dropped_weapon);ids.append(id)
-  check(registry.budget.active_count()<=6,'active ceiling '+str(i))
+  check(registry.budget.active_count()<=12,'hard active ceiling '+str(i))
   if i==6:
-   check(actors[0].get_child(1).state=='frozen','oldest frozen at seventh admission')
-   check(not tails[0].pool_created,'budget freeze has no fake pool')
+   check(actors[0].get_child(1).state=='simulating','seventh death does not freeze early corpse upright')
+   check(not tails[0].pool_created,'no premature pool during burst')
  check(registry.entries.size()==7,'corpse capacity enforced')
  await process_frame
  check(not is_instance_valid(actors[0]) and not is_instance_valid(tails[0]) and not is_instance_valid(guns[0]),'oldest actor gun tail freed together')

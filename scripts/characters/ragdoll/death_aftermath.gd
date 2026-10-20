@@ -49,7 +49,7 @@ func _ray(a:Vector3,b:Vector3)->Dictionary:
  return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(a,b,1))
 func _on_frozen(reason:String)->void:
  freeze_reason=reason
- if not local_pool_enabled or reason not in ['natural','presentation_settled','timeout_forced']:return
+ if not local_pool_enabled or reason not in ['natural','presentation_settled','budget_grounded','timeout_forced']:return
  # Server body transforms are no longer authoritative after stop; use final skeleton pose.
  var body:PhysicalBone3D=rag.bodies['pelvis']
  var anchor:Vector3=(rag.skeleton.global_transform*rag.skeleton.get_bone_global_pose(body.get_bone_id())*body.body_offset).origin
