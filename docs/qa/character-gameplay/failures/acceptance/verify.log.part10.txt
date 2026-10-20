@@ -1,0 +1,960 @@
+/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/mall_builder.gd:1120)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/mall_builder.gd:1120)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/mall_builder.gd:1120)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/mall_builder.gd:1120)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/mall_builder.gd:1120)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/mall_builder.gd:1120)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/mall_builder.gd:1120)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/mall_builder.gd:1120)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/mall_builder.gd:1120)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/mall_builder.gd:1120)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/mall_builder.gd:1120)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/mall_builder.gd:1120)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/mall_builder.gd:1120)
+              [3] _ready (res://scripts/main.gd:69)
+  OK   切图后 level_ready 在预算内完成
+[TEST] 第三张图（商场）
+  OK   切到任务 3 之后 main 建的确实是商场（res://scripts/world/mall_builder.gd）
+  OK   商场有 54 扇门
+  OK   商场按标准档摆了 26 名嫌犯 + 1 名司机 = 27（实际 27）
+  OK   商场绑着 4 名人质
+  OK   商场收工账把卡车司机也算进去（enemy_count=27，场上 27）——不会打死司机就提前判胜
+  OK   商场有 6 处物证
+  OK   商场 navmesh 烘焙出 2637 个多边形
+  OK   商场每扇门都对得上墙洞（0 扇错位）
+  OK   商场 152 件家具/装饰都从套件表摆出来（未登记 0 件）
+  OK   商场现场尺寸与表一致（0 件不符），且没有一件家具薄到能被步枪穿（0 件被标薄墙）
+  OK   商场 42 格掩体点全部贴得住同层的 cover 家具（贴不住 0 格，场上 95 件 cover）
+  OK   从商场出生点走得到四层每一个目标（37 个里 0 个不可达，无区域豁免）
+  OK   商场主动出击的人只站在表里明写的 3 个反应位上（场上 1 名，跑偏 0 名）
+  OK   商场反应小组只有表里明写的那 3 格（40 个种子里凭空多出的 0 次）
+  OK   商场 RUSH 兵种只落在 behavior==rush 的岗上（40 个种子共 45 次，错位 0 次）
+  OK   商场三档人数 20/26/32 随难度走（2026-10-13 四层重构后上调）
+  OK   后仓/影院深处 8 名敌人中至少 1 名是 hold（实际 7 名）
+  OK   商场北主梯 x=-11.5 上行：起/终贴网 0.10/0.15m，末点差 0.00m，经过本梯=true
+  OK   商场北主梯 x=-11.5 下行：起/终贴网 0.15/0.10m，末点差 0.00m，经过本梯=true
+  OK   商场北主梯 x=11.5 上行：起/终贴网 0.32/0.15m，末点差 0.00m，经过本梯=true
+  OK   商场北主梯 x=11.5 下行：起/终贴网 0.15/0.32m，末点差 0.00m，经过本梯=true
+  OK   商场消防梯 x=-17.5 第0段 上行：起/终贴网 0.05/0.10m，末点差 0.00m，经过本梯=true
+  OK   商场消防梯 x=-17.5 第0段 下行：起/终贴网 0.10/0.05m，末点差 0.00m，经过本梯=true
+  OK   商场消防梯 x=-17.5 第1段 上行：起/终贴网 0.21/0.15m，末点差 0.00m，经过本梯=true
+  OK   商场消防梯 x=-17.5 第1段 下行：起/终贴网 0.15/0.21m，末点差 0.00m，经过本梯=true
+  OK   商场消防梯 x=-17.5 第2段 上行：起/终贴网 0.15/0.08m，末点差 0.00m，经过本梯=true
+  OK   商场消防梯 x=-17.5 第2段 下行：起/终贴网 0.08/0.15m，末点差 0.00m，经过本梯=true
+  OK   商场消防梯 x=17.5 第0段 上行：起/终贴网 0.07/0.10m，末点差 0.00m，经过本梯=true
+  OK   商场消防梯 x=17.5 第0段 下行：起/终贴网 0.10/0.07m，末点差 0.00m，经过本梯=true
+  OK   商场消防梯 x=17.5 第1段 上行：起/终贴网 0.10/0.15m，末点差 0.00m，经过本梯=true
+  OK   商场消防梯 x=17.5 第1段 下行：起/终贴网 0.15/0.10m，末点差 0.00m，经过本梯=true
+  OK   商场消防梯 x=17.5 第2段 上行：起/终贴网 0.15/0.08m，末点差 0.00m，经过本梯=true
+  OK   商场消防梯 x=17.5 第2段 下行：起/终贴网 0.08/0.15m，末点差 0.00m，经过本梯=true
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Buddy._build_body (res://scripts/ai/buddy.gd:263)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/buddy.gd:263)
+              [1] _ready (res://scripts/ai/buddy.gd:250)
+              [2] _start_run (res://scripts/main.gd:204)
+              [3] _on_menu_start (res://scripts/main.gd:179)
+              [4] _check_mall (res://tests/verify.gd:2502)
+              [5] _process (res://tests/verify.gd:275)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+[TRUCK] 开一局之后：state=1 time_left=599.5 总额=600.0
+  OK   GetawayTruck 节点存在（RigidBody3D）
+  OK   GetawayTruck 停在装卸月台（偏移 0.00m）
+  OK   卡车司机在出生点 9m 着陆圈外（实测 41.48m，与四张图所有哨位同一条尺子）
+  OK   场上真有一名狙击手守着司机那个位（1 人命中，常量没骗人）
+  OK   EscapeMarker 装在 z=+28 路面外侧（实际 z=28.00）
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+  OK   truck 移到装卸月台后 navmesh 仍可达中庭（末点差 0.00m）
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+  OK   truck 倒计时在 tick（599.5 → 599.0）
+  OK   司机作为额外 Enemy 节点（enemies 组 27 + 司机 0）
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'.
+          at: Buddy._update_gun_aim (res://scripts/ai/buddy.gd:1211)
+          GDScript backtrace (most recent call first):
+              [0] _update_gun_aim (res://scripts/ai/buddy.gd:1211)
+              [1] _process (res://scripts/ai/buddy.gd:323)
+[TRUCK] 搬过线之后：state=3（3=ESCAPED）位置=(-15.0, 0.290435, 29.00398) 信号=true
+  OK   truck 越过 marker → EventBus.truck_escaped 被发出
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/motel_builder.gd:840)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/motel_builder.gd:840)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/motel_builder.gd:840)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/motel_builder.gd:840)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/motel_builder.gd:840)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/motel_builder.gd:840)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/motel_builder.gd:840)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/motel_builder.gd:840)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/motel_builder.gd:840)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/motel_builder.gd:840)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/motel_builder.gd:840)
+              [3] _ready (res://scripts/main.gd:69)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Enemy._build_body (res://scripts/ai/enemy.gd:459)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/enemy.gd:459)
+              [1] _ready (res://scripts/ai/enemy.gd:424)
+              [2] spawn_enemies (res://scripts/world/motel_builder.gd:840)
+              [3] _ready (res://scripts/main.gd:69)
+  OK   切图后 level_ready 在预算内完成
+[TEST] 第四张图（夜栖旅舍）
+  OK   切到任务 2 之后 main 建的确实是旅舍（res://scripts/world/motel_builder.gd）
+  OK   旅舍有 18 扇门（别墅 13、北仓 10）
+  OK   其中上锁 7 扇（别墅 2、北仓 1）—— 破锁从例外变成常规
+  OK   标准档摆了 12 名嫌犯
+  OK   屋里绑着 2 名人质
+  OK   台面上有 3 处物证
+  OK   旅舍的 navmesh 烘焙出 696 个多边形
+  OK   旅舍每扇门都对得上墙洞（0 扇错位）
+  OK   旅舍的掩体点没被墙体/家具吞掉（0 个被埋）
+  OK   旅舍 123 件家具都从套件表摆出来（未登记 0 件）
+  OK   旅舍现场尺寸与表一致（0 件不符），且没有一件家具薄到能被步枪穿（0 件被标薄墙）
+  OK   旅舍 24 格掩体点全贴得住同层的 cover 家具（贴不住 0 格，场上 46 件 cover）
+  OK   旅舍 74 个哨位/巡逻点全在可行走上且走得到出生点（逐点比终点，0 不在网上 / 0 孤悬）
+  OK   46 条巡逻腿没有一条短到走不起来（0 条 <1.8m），另有 5 个明写的固定哨
+  OK   从旅舍的出生点走得到每个目标（逐点比终点，17 个里 0 个走不通）
+  OK   出生点经外楼梯走得到二层外廊（路径 44 点，末点差 0.00m，终点落在 3.2 那一层）
+  OK   出生点走得到主楼北墙窗根——后巷破窗那条路线（末点差 0.00m）
+  OK   出生点走得到锁着的储物棚那格（门不参与导航，洞口是开口，末点差 0.00m）
+  OK   两间房之间那面隔墙存在、且带着 thin_wall 标记（挡得住视线，留给步枪穿）
+  OK   表里 drywall 的门槛仍是 26 —— 这张图的命题挂在这个数上
+       实测 _penetrates：步枪 true ／ 手枪 false ／ 鹿弹 false（穿透 34 / 16 / 6，门槛 26）
+  OK   步枪对旅舍这面真实隔墙打得穿——隔墙抄近路是带步枪才有的选项
+  OK   手枪与鹿弹对同一面墙都穿不过（false / false）
+  OK   法线沿 Y 一律不穿（二楼一枪打掉楼下那条防线还在）
+  OK   同一支步枪打北外墙（0.3m、无薄墙标记）穿不过——「能穿」只发生在石膏板上
+  OK   旅舍薄到能被步枪穿的墙块共 16 段（别墅整栋 6 面；一段＝一面墙挖洞后的块数）
+  OK   KICK_ODDS 共 6 档、末档 = 1.0（踹到尽头必开，不赌运气）
+  OK   7 扇锁门全部走得到门前（逐点比终点，0 扇走不通）
+  OK   11 个取样点的脚下材质全部读对（0 处不对；grass 0.60 / concrete 1.15 / metal 1.45）
+  OK   外楼梯坡度 38.0° ≤ AI 的 45°（动线角度按被测者选，不是玩家的 50°）
+  OK   两道外楼梯的梯口与外廊地面齐平（0 处高出 6cm 以内还有东西）
+  OK   同位置往下 18cm 必撞到梯段（2/2——上一条的「空」不是探针打空）
+  OK   旅舍的 S 线（265s）比别墅（170s）宽——实测路程 446.6m 对当日重测的 388.2m
+  OK   别墅的 S 线仍是 170s——加一张图不等于顺手重调第一张的分数线
+  OK   存档读到越界编号夹回表尾（表共 4 条），与难度/时段同一约定
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: Buddy._build_body (res://scripts/ai/buddy.gd:263)
+          GDScript backtrace (most recent call first):
+              [0] _build_body (res://scripts/ai/buddy.gd:263)
+              [1] _ready (res://scripts/ai/buddy.gd:250)
+              [2] _start_run (res://scripts/main.gd:204)
+              [3] _on_menu_start (res://scripts/main.gd:179)
+              [4] _begin_motel_live (res://tests/verify.gd:2107)
+              [5] _process (res://tests/verify.gd:282)
+[TEST] 旅舍真局动线账（独立累加器）
+      跑了 960 物理帧（含暖机 60），活动嫌犯 12 名，「想走」共 29.7s，里程合计 33.9m
+        @CharacterBody3D@6852 里程 16.9m 净位移 1.2m ｜ 姿态 patrol｜状态 0｜_nav_active=true｜巡逻点 2 个｜离当前目标 1.97m｜走完了=false｜静默余量 0.0s｜警觉 0｜区院
+        @CharacterBody3D@6855 里程 0.0m 净位移 0.0m ｜ 姿态 hold｜状态 0｜_nav_active=false｜巡逻点 2 个｜离当前目标 0.37m｜走完了=true｜静默余量 0.0s｜警觉 0｜区二层
+        @CharacterBody3D@6858 里程 0.0m 净位移 0.0m ｜ 姿态 hold｜状态 0｜_nav_active=false｜巡逻点 2 个｜离当前目标 0.22m｜走完了=true｜静默余量 0.0s｜警觉 0｜区附楼
+        @CharacterBody3D@6861 里程 0.0m 净位移 0.0m ｜ 姿态 hold｜状态 0｜_nav_active=false｜巡逻点 0 个｜离当前目标 -1.00m｜走完了=true｜静默余量 0.0s｜警觉 0｜区一层前廊与客房
+        @CharacterBody3D@6864 里程 0.0m 净位移 0.0m ｜ 姿态 hold｜状态 0｜_nav_active=false｜巡逻点 2 个｜离当前目标 0.24m｜走完了=true｜静默余量 0.0s｜警觉 0｜区二层
+        @CharacterBody3D@6867 里程 0.0m 净位移 0.0m ｜ 姿态 hold｜状态 0｜_nav_active=false｜巡逻点 2 个｜离当前目标 0.54m｜走完了=true｜静默余量 0.0s｜警觉 0｜区一层前廊与客房
+        @CharacterBody3D@6870 里程 17.0m 净位移 0.7m ｜ 姿态 patrol｜状态 0｜_nav_active=true｜巡逻点 2 个｜离当前目标 2.29m｜走完了=false｜静默余量 0.0s｜警觉 0｜区院
+        @CharacterBody3D@6873 里程 0.0m 净位移 0.0m ｜ 姿态 hold｜状态 0｜_nav_active=false｜巡逻点 2 个｜离当前目标 0.43m｜走完了=true｜静默余量 0.0s｜警觉 0｜区后巷
+        @CharacterBody3D@6876 里程 0.0m 净位移 0.0m ｜ 姿态 hold｜状态 0｜_nav_active=false｜巡逻点 2 个｜离当前目标 0.64m｜走完了=true｜静默余量 0.0s｜警觉 0｜区附楼
+        @CharacterBody3D@6879 里程 0.0m 净位移 0.0m ｜ 姿态 hold｜状态 0｜_nav_active=false｜巡逻点 2 个｜离当前目标 0.45m｜走完了=true｜静默余量 0.0s｜警觉 0｜区院
+        @CharacterBody3D@6882 里程 0.0m 净位移 0.0m ｜ 姿态 hold｜状态 0｜_nav_active=false｜巡逻点 2 个｜离当前目标 0.17m｜走完了=true｜静默余量 0.0s｜警觉 0｜区二层
+        @CharacterBody3D@6885 里程 0.0m 净位移 0.0m ｜ 姿态 hold｜状态 0｜_nav_active=false｜巡逻点 2 个｜离当前目标 0.31m｜走完了=true｜静默余量 0.0s｜警觉 0｜区二层
+  OK   这一局 AI 真的在走：有活要干的人累计想走 29.7s、2 名嫌犯自己挪过 2m 以上
+  OK   明写的巡逻兵与反应小组在走（2 人里 2 人净位移 ≥2m）—— 腿没被闸门误伤
+  OK   据守者整局主动离房的占比 ≤25%（10 人里 0 人挪出 2m 以上）
+      最长一次「想走却走不动」0.00s（）；攒够 1 秒的冻住 0 次；分区：
+  OK   旅舍最长一次「想走却走不动」0.00s（）：自救与别墅同一套（0.75s 探位侧移、2.2s 换路），外廊、两道外楼梯、18 扇门的洞口不该有人顶到本局结束
+      攒够 1 秒的冻住 0 次（只记账不设阈，理由见代码注释）；分区最长：
+[TEST] 断言 745 项，失败 29 项
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
