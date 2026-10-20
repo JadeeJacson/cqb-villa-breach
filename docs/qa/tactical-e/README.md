@@ -1,3 +1,5 @@
+> 最新画面修订：[全屏淡灰绿夜视](fullscreen/README.md)；以下完整E交付报告保留为上一轮记录。
+
 # E 战术整合验收入口
 
 **当前结论与全部范围边界：[final/README.md](final/README.md)。** E1–E5本轮制作与Linux工程验收完成；Windows目标硬件和真人手感未测，未自动合并main。

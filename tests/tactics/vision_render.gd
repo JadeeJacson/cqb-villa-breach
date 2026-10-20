@@ -48,7 +48,7 @@ func _ready() -> void:
     add_child(environment)
     var wall := MeshInstance3D.new()
     var box := BoxMesh.new()
-    box.size = Vector3(8, 5, 0.2)
+    box.size = Vector3(24, 14, 0.2) # Full-field backdrop reveals any unwanted NVG edge mask.
     wall.mesh = box
     wall.material_override = Effects.mat(Color(0.42,0.43,0.45))
     add_child(wall)
@@ -85,7 +85,7 @@ func _ready() -> void:
     check(get_viewport().use_debanding or RenderingServer.get_current_rendering_method() == "gl_compatibility", "actual supported renderer dithers before night gain")
     var green := average(night)
     var plain := average(normal)
-    check(green.g > plain.g * 1.4 and green.g > green.r * 1.5, "NVG raises actual dark-world luminance with green response")
+    check(green.g > plain.g * 1.4 and green.g > green.r * 1.1, "NVG raises actual dark-world luminance with green response")
     var dark_gain: float = fx.get("_night").gain
     var dark_meter: float = fx.get("_luminance")
     lamp.light_energy = 12.0
@@ -122,6 +122,7 @@ func _ready() -> void:
     check(not get_viewport().use_debanding, "actual NVG off restores original non-debanded viewport")
     check(player.weapon_mgr.throw_phase == "completed" and player.weapon_mgr.current().visible,
         "rendered throw recovers visible weapon")
+    await _verify_full_field()
     var report := {"renderer": RenderingServer.get_video_adapter_name(), "meter": meter_rows,
         "checks": checks, "failures": failures, "scope": "software GL fixture, not Windows or target GPU"}
     var file := FileAccess.open(output.path_join("render-summary.json"), FileAccess.WRITE)
@@ -130,3 +131,40 @@ func _ready() -> void:
     print("[TACTICAL-E-RENDER-DONE] checks=%d failures=%d" % [checks, failures])
     Effects.level_root = null
     await AudioManager.request_quit(1 if failures else 0)
+
+
+func _verify_full_field() -> void:
+    # Real compositor pixels from a uniform field isolate mask/tint from geometry.
+    # No mocked render result and no change to production lighting or metering.
+    hud.visible = false
+    fx.set_process(false)
+    var field := CanvasLayer.new()
+    field.layer = 6
+    add_child(field)
+    var rect := ColorRect.new()
+    rect.color = Color(0.08, 0.08, 0.08)
+    rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    field.add_child(rect)
+    var material: ShaderMaterial = fx.get("_mat")
+    material.set_shader_parameter("nvg", 1.0)
+    material.set_shader_parameter("nvg_gain", 6.0)
+    material.set_shader_parameter("nvg_noise", 0.0)
+    material.set_shader_parameter("grain", 0.0)
+    material.set_shader_parameter("blind", 0.0)
+    material.set_shader_parameter("vignette", 1.0)
+    await RenderingServer.frame_post_draw
+    var image := get_viewport().get_texture().get_image()
+    var center := image.get_pixel(640, 360)
+    var edge_gap := 0.0
+    for at in [Vector2i(100,180), Vector2i(1180,180), Vector2i(100,540), Vector2i(1180,540)]:
+        edge_gap = maxf(edge_gap, absf(image.get_pixelv(at).g - center.g))
+    check(center.g > 0.2 and edge_gap < 0.02, "actual NVG full field has no tube mask or vignette attenuation at all four edges")
+    check(center.g > center.r * 1.1 and center.g < center.r * 1.5 and center.b > center.g * 0.75,
+        "actual NVG tint is pale green rather than saturated green")
+    material.set_shader_parameter("nvg", 0.0)
+    await RenderingServer.frame_post_draw
+    image = get_viewport().get_texture().get_image()
+    check(image.get_pixel(100,180).g < image.get_pixel(640,360).g * 0.8,
+        "NVG off retains ordinary-vision vignette")
+    print("[NVG-FULLSCREEN] center=", center, " max_edge_green_delta=", edge_gap)
+    field.queue_free()

@@ -1,0 +1,53 @@
+{
+  "checks": 29,
+  "failures": 0,
+  "meter": [
+    {
+      "case": "01-dark-normal",
+      "gain": 1.0,
+      "luminance": 0.24
+    },
+    {
+      "case": "02-dark-nvg",
+      "gain": 11.813129969382,
+      "luminance": 0.0129318938650293
+    },
+    {
+      "case": "03-bright-nvg",
+      "gain": 0.650237509626769,
+      "luminance": 0.613268355279683
+    },
+    {
+      "case": "04-flash-nvg",
+      "gain": 0.650063215413532,
+      "luminance": 0.613268355279683
+    },
+    {
+      "case": "05-recovered-nvg",
+      "gain": 11.961356724259,
+      "luminance": 0.0129318938650293
+    },
+    {
+      "case": "06-settings",
+      "gain": 11.969697652594,
+      "luminance": 0.0129318938650293
+    },
+    {
+      "case": "07-throw-pin",
+      "gain": 1.0,
+      "luminance": 0.24
+    },
+    {
+      "case": "08-throw-release",
+      "gain": 1.0,
+      "luminance": 0.24
+    },
+    {
+      "case": "09-throw-recovered",
+      "gain": 1.0,
+      "luminance": 0.24
+    }
+  ],
+  "renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+  "scope": "software GL fixture, not Windows or target GPU"
+}

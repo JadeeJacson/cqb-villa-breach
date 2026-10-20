@@ -25,7 +25,7 @@ def main():
    if code or errors:break
  text=(out/'render.log').read_text() if (out/'render.log').exists() else ''
  markers=re.findall(r'\[TACTICAL-E-RENDER-DONE\] checks=(\d+) failures=(\d+)',text)
- report['completion']=markers;report['passed']=len(report['phases'])==2 and all(x['exit_code']==x['errors']==x['warnings']==0 for x in report['phases']) and markers==[('26','0')]
+ report['completion']=markers;report['passed']=len(report['phases'])==2 and all(x['exit_code']==x['errors']==x['warnings']==0 for x in report['phases']) and markers==[('29','0')]
  report['captures']={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in out.glob('*.png')};report['passed'] &= len(report['captures'])==9
  (out/'summary.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items() if k not in ['sha256','captures']}));return 0 if report['passed'] else 1
 if __name__=='__main__':raise SystemExit(main())

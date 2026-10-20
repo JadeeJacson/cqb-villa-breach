@@ -91,12 +91,9 @@ void fragment() {
         float sensor = 1.0 - exp(-lum * nvg_gain * 1.6);
         float sparkle = (hash(FRAGCOORD.xy + vec2(mod(time * 71.0, 991.0))) - 0.5);
         sensor = clamp(sensor + sparkle * nvg_noise * 0.12, 0.0, 1.0);
-        col = vec3(0.32, 1.0, 0.49) * sensor;
-        float aspect = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
-        vec2 lens = (uv - vec2(0.5)) * vec2(aspect, 1.0);
-        float tube = 1.0 - smoothstep(0.46, 0.54, length(lens));
-        // Keep peripheral orientation faintly visible rather than a solid black cutout.
-        col *= mix(0.08, 1.0, tube);
+        // Full-screen pale green, not a circular tube or saturated green wash.
+        // Keep luminance response/gain unchanged; reduce chroma, not visibility.
+        col = vec3(0.74, 1.0, 0.82) * sensor;
     }
 
     if (blind > 0.001) {
@@ -111,7 +108,8 @@ void fragment() {
     }
 
     float d = distance(uv, vec2(0.5, 0.5)) * 1.42;
-    col *= 1.0 - vignette * smoothstep(0.42, 1.08, d);
+    // NVG covers the entire viewport. Ordinary vision keeps its original vignette.
+    col *= 1.0 - vignette * (1.0 - step(0.5, nvg)) * smoothstep(0.42, 1.08, d);
     col += (hash(FRAGCOORD.xy + vec2(mod(time * 53.0, 997.0))) - 0.5) * grain;
     COLOR = vec4(max(col, vec3(0.0)), 1.0);
 }
