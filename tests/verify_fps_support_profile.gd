@@ -35,8 +35,17 @@ func run() -> void:
     check("no IK failures",view.solver_failures.is_empty())
     var p:=Presentation.pose(0.0)*Vector3(0,.09,-.4965)
     var y:=.5-p.y/(-p.z)*.5/tan(deg_to_rad(75.0)*.5)
-    check("reference muzzle height range",y>.50 and y<.65)
-    var result:={"checks":checks,"failed":failures.size(),"failures":failures,"muzzle_normalized_y":y,"ads_preserved":true}
+    check("front sight height range",y>.50 and y<.65)
+    var rear:=Presentation.pose(0.0)*Vector3(0,.1021,.048)
+    var rear_y:=.5-rear.y/(-rear.z)*.5/tan(deg_to_rad(75.0)*.5)
+    var rear_x:=.5+rear.x/(-rear.z)*.5/tan(deg_to_rad(75.0)*.5)/(1280.0/720.0)
+    var forward:Vector3=-Presentation.pose(0.0).basis.z
+    var forward_y:=.5-forward.y/(-forward.z)*.5/tan(deg_to_rad(75.0)*.5)
+    check("rear rail inside lower frame",rear_y>.90 and rear_y<.97)
+    check("rear rail horizontally visible",rear_x>.5 and rear_x<.9)
+    check("barrel direction slightly below centre",forward_y>.505 and forward_y<.54)
+    check("front sight just below centre",y>.53 and y<.59)
+    var result:={"checks":checks,"failed":failures.size(),"failures":failures,"front_sight_normalized_y":y,"ads_preserved":true,"rear_rail_normalized":[rear_x,rear_y],"barrel_direction_normalized_y":forward_y}
     var path:=OS.get_environment("CQB_SUPPORT_PROFILE_REPORT")
     if not path.is_empty():FileAccess.open(path,FileAccess.WRITE).store_string(JSON.stringify(result,"  "))
     print("SUPPORT_PROFILE_DONE ",JSON.stringify(result));quit(0 if failures.is_empty() else 1)

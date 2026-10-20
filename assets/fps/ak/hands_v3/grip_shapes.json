@@ -47,10 +47,10 @@
   },
   "grip_L": {
    "finger1-1.L": [
-    0.006042766978397042,
-    0.8569268564726396,
-    -0.1558089174341673,
-    0.491287521591133
+    -0.3849518509798988,
+    0.23303322962862943,
+    -0.05605336120163461,
+    0.8912719040865136
    ],
    "finger2-1.L": [
     0.6564886066078085,
@@ -89,16 +89,16 @@
     0.5521503174254312
    ],
    "finger1-2.L": [
-    0.0750942411828349,
-    0.013110663016415185,
-    0.1399829661073511,
-    0.9872151410185281
+    0.8809647551428894,
+    -0.2304712507243652,
+    -0.3763789913740691,
+    0.17065449785403933
    ],
    "finger1-3.L": [
-    -0.1927653601104171,
-    -0.009691102707271582,
-    -0.0492665696531767,
-    0.9799593887424249
+    -0.1636189570041312,
+    -0.061240633952443356,
+    -0.1133615563880102,
+    0.9780734017420529
    ],
    "finger5-1.L": [
     0.4214272655345004,
@@ -580,7 +580,7 @@
   }
  },
  "support_preview": {
-  "status": "WIP: numerical contact passes, close-up anatomy/skin not visually accepted",
+  "status": "WIP: thumb edge/contact numerically screened; close-up anatomy/skin not accepted as final",
   "constant_grip_reference": true,
   "method": "absolute authored target rotations rebased to the clean runtime reference, never a previously layered ADS pose",
   "ring_local_repair_degrees": [
@@ -591,5 +591,16 @@
    -3.3232262843307194,
    11.454676812766692
   ]
+ },
+ "thumb_edge_preview": {
+  "intent": "thumb rests on near upper handguard edge, no full-width wrap",
+  "target_weapon_m": [
+   -0.031,
+   0.09400000000000008,
+   -0.273
+  ],
+  "status": "static preview; full-hand numerical audit and visual review required",
+  "authored_target": "docs/qa/fps-hands-feel/thumb-edge-authoring.json",
+  "root_roll_compensation_degrees": 30.0
  }
 }
