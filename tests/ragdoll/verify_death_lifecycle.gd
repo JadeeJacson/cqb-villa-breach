@@ -33,8 +33,8 @@ func run()->void:
  actor.animation_player.pause()
  var rag=Rag.new();actor.add_child(rag);check(rag.configure(actor.skeleton,actor.animation_player)=='','airborne rig')
  var shape:CollisionShape3D=rag.bodies.pelvis.get_child(0);var original=shape.shape
- check(Contacts.extent_points(rag.bodies.pelvis).size()==12,'capsule extent samples')
- shape.shape=BoxShape3D.new();check(Contacts.extent_points(rag.bodies.pelvis).size()==8,'box extent samples');shape.shape=original
+ check(Contacts.shape_extent_points(shape).size()==12,'capsule extent samples')
+ shape.shape=BoxShape3D.new();check(Contacts.shape_extent_points(shape).size()==8,'box extent samples');shape.shape=original
  var air_tail=Tail.new();world.add_child(air_tail);air_tail.bind(rag)
  check(rag.support_aware_timeout,'presented death opts into support-aware timeout')
  check(rag.begin_death(Vector3.ZERO,'chest',Vector3.ZERO,actor.global_position)=='','start airborne death')

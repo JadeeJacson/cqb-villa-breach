@@ -14,6 +14,8 @@ var _release_pending := false
 var support_aware_timeout:=false
 const HARD_TIMEOUT_SECONDS:=6.0
 var contact_guard_enabled:=true
+var equipment_collision_enabled:=true
+const Equipment=preload("res://scripts/characters/ragdoll/equipment_collision.gd")
 const ContactGuard=preload('res://scripts/characters/ragdoll/self_contact_guard.gd')
 const JointDamping=preload("res://scripts/characters/ragdoll/joint_damping.gd")
 var _damping_pairs:Array=[]
@@ -175,13 +177,18 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
         else:
             var shape := CapsuleShape3D.new()
             shape.margin = 0.005
-            shape.radius = float(entry.radius)
+            shape.radius = float(entry.radius)+(Equipment.sleeve_padding(String(entry.part)) if equipment_collision_enabled else 0.0)
             shape.height = maxf(axis.length(), shape.radius * 2.0)
             collision.shape = shape
+        collision.set_meta("sleeve_base_height",collision.shape.height if collision.shape is CapsuleShape3D else 0.0)
+        if equipment_collision_enabled and String(entry.part).begins_with("upperarm_"):
+            collision.shape.height+=.04
+            collision.position.y=-.02
         body.add_child(collision)
         simulator.add_child(body)
         PhysicsServer3D.body_set_enable_continuous_collision_detection(body.get_rid(), true)
         bodies[String(entry.part)] = body
+        if String(entry.part)=="chest" and equipment_collision_enabled:Equipment.attach(body,frame,rest)
     _bind_joints_current_pose()
     # Only non-adjacent arm/torso and opposite-leg pairs collide. Adjacent joints deliberately
     # overlap and must remain excluded; enabling the full skeleton explodes it.

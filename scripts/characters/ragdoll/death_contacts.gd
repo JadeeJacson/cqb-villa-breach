@@ -1,8 +1,9 @@
 extends RefCounted
 ## Proxy diagnostics / support queries, not skinned-mesh penetration proof.
 static func capsule(body:PhysicalBone3D)->Array:
- var c:CollisionShape3D=body.get_child(0)
- if not c.shape is CapsuleShape3D:return []
+ return shape_capsule(body.get_child(0))
+static func shape_capsule(c:CollisionShape3D)->Array:
+ if c.disabled or not c.shape is CapsuleShape3D:return []
  var s:CapsuleShape3D=c.shape
  var axis:Vector3=c.global_basis.y.normalized()*maxf(0,s.height*.5-s.radius)
  return [c.global_position-axis,c.global_position+axis,s.radius]
@@ -28,10 +29,14 @@ static func measure(rag:Node)->Dictionary:
  return result
 
 static func extent_points(body:PhysicalBone3D)->Array[Vector3]:
- var c:CollisionShape3D=body.get_child(0)
+ var points:Array[Vector3]=[]
+ for c in body.get_children():
+  if c is CollisionShape3D and not c.disabled:points.append_array(shape_extent_points(c))
+ return points
+static func shape_extent_points(c:CollisionShape3D)->Array[Vector3]:
  var points:Array[Vector3]=[]
  if c.shape is CapsuleShape3D:
-  var cap:=capsule(body)
+  var cap:=shape_capsule(c)
   for center:Vector3 in [cap[0],cap[1]]:
    for axis in [Vector3.RIGHT,Vector3.UP,Vector3.BACK]:
     points.append(center+axis*float(cap[2]));points.append(center-axis*float(cap[2]))
