@@ -190,7 +190,11 @@ func _exit_tree() -> void:
 
 func drop_visual_weapon(legacy:Node3D) -> RigidBody3D:
     # Snapshot the actual skinned prop, so discarded weapons match the held one.
-    var source:=Node3D.new();add_child(source);source.global_transform=legacy.global_transform
+    var source:=Node3D.new();add_child(source)
+    # Bound the snapshot in barrel-aligned coordinates, not compatibility-hand
+    # coordinates: the imported rifle points along native wrist +Y.
+    var hand:Transform3D=actor.skeleton.global_transform*actor.skeleton.get_bone_global_pose(actor.skeleton.find_bone("wrist.R"))
+    source.global_transform=Transform3D(Basis.looking_at(hand.basis.y.normalized(),hand.basis.z.normalized()),legacy.global_position)
     for mesh:MeshInstance3D in actor.weapon_meshes:
         var baked:=_bake_prop_cpu(mesh)
         var copy:=MeshInstance3D.new();copy.mesh=baked;source.add_child(copy)

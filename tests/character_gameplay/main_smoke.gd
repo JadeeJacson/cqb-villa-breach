@@ -8,6 +8,12 @@ var label:Label
 func _ready() -> void:
     start.call_deferred()
 func start() -> void:
+    if OS.get_environment("M3_MAIN_RECORD")=="1":
+        # Capture-only reduction: don't rasterize the entire villa during loading.
+        get_tree().root.size=Vector2i(640,360)
+        get_tree().root.content_scale_size=Vector2i(640,360)
+        get_viewport().msaa_3d=Viewport.MSAA_DISABLED
+        get_viewport().disable_3d=true
     GameState.fullscreen=false;GameState.with_buddy=true;GameState.mission=0;GameState.pending_seed=20261020
     main=load("res://scenes/main.tscn").instantiate();add_child(main)
     var deadline:=Time.get_ticks_msec()+45000
@@ -23,6 +29,7 @@ func start() -> void:
     if buddy._rig.actor==null:push_error("Main Buddy is not skinned");get_tree().quit(1);return
     print("[M3-MAIN] ready enemies=",main.enemy_count," player=",main.player.position," buddy=",buddy.position)
     if OS.get_environment("M3_MAIN_RECORD")=="1":
+        get_viewport().disable_3d=false
         camera=Camera3D.new();camera.fov=60;add_child(camera);camera.make_current()
         var canvas:=CanvasLayer.new();add_child(canvas);label=Label.new();label.position=Vector2(22,18);label.add_theme_font_size_override("font_size",18);canvas.add_child(label)
     active=true
