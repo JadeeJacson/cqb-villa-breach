@@ -3,6 +3,7 @@ extends Node
 ## Capture velocity BEFORE existing Enemy._die() clears it. No production singleton.
 signal death_presented(context:Dictionary)
 signal death_completed(snapshot:Dictionary)
+const Impact=preload('res://scripts/characters/ragdoll/death_impact.gd')
 const Weapon=preload('res://scripts/characters/ragdoll/death_weapon.gd')
 var rag:Node
 var actor:Node3D
@@ -82,9 +83,19 @@ func present(context:Dictionary)->String:
   else:
    # Independent per-death fallback; production callers should supply a recorded event seed.
    var rng:=RandomNumberGenerator.new();rng.randomize();release_seed=rng.randi()
- var failure:String=rag.begin_death(velocity,part,impulse,hit,motion,release_seed)
+ var effect:Dictionary={}
+ if context.has('death_effect'):
+  if not context.death_effect is Dictionary:return 'invalid_death_effect'
+  var effect_seed=context.get('seed',release_seed if release_seed!=null else 1)
+  if not effect_seed is int:return 'invalid_effect_seed'
+  effect=Impact.plan(rag,part,impulse,hit,context.death_effect,effect_seed)
+  if not effect.get('error','').is_empty():return effect.error
+  impulse=effect.impulse;hit=effect.position
+  if effect.suppress_release:release_seed=null
+ var failure:String=rag.begin_death(velocity,part,impulse,hit,motion,release_seed,effect)
  if not failure.is_empty():return failure
  started=true;_context=context.duplicate(true);_context['resolved_part']=part;_context['release_seed']=release_seed
+ if not effect.is_empty():_context['impact_audit']=effect.audit
  budget.admit(rag)
  if weapon_releaser.is_valid():
   var released=weapon_releaser.call(actor,world,velocity,int(context.get('seed',1)))

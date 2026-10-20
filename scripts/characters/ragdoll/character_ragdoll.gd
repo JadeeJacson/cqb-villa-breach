@@ -312,7 +312,7 @@ func bind_animation_tree(source: AnimationTree) -> String:
     animation_tree = source
     return ""
 
-func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: Vector3, bone_motion: Dictionary = {}, release_seed: Variant = null) -> String:
+func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: Vector3, bone_motion: Dictionary = {}, release_seed: Variant = null, impact_options: Dictionary = {}) -> String:
     if state != "animated":
         return "not_animated"
     if not bodies.has(part) or not velocity.is_finite() or not impulse.is_finite() or not world_hit.is_finite():
@@ -329,6 +329,13 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
     if release_seed != null and not release_seed is int:return "invalid_release_seed"
     if release_seed != null and (not is_finite(release_strength) or release_strength < 0.5 or release_strength > 1.6):return "invalid_release_strength"
     if release_seed != null and (not is_finite(direction_strength) or direction_strength<0 or direction_strength>4):return "invalid_direction_strength"
+    var extra=impact_options.get("additional_impacts",[])
+    if not extra is Array or extra.size()>16:return "invalid_additional_impacts"
+    if not impact_options.get("direction_bias",true) is bool:return "invalid_direction_bias"
+    for entry in extra:
+        if not entry is Dictionary or not entry.get("part") is String or not bodies.has(entry.part):return "invalid_additional_part"
+        if not entry.get("impulse") is Vector3 or not entry.impulse.is_finite() or entry.impulse.length()>800:return "invalid_additional_impulse"
+        if not entry.get("position") is Vector3 or not entry.position.is_finite():return "invalid_additional_position"
     # Validate before touching either animation writer; failed hits preserve locomotion.
     if animation_tree != null:
         if not is_instance_valid(animation_tree) or not animation_tree.is_inside_tree() or animation_tree.get_node_or_null(animation_tree.anim_player) != animation_player:
@@ -338,7 +345,7 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
     animation_player.active = false
     skeleton.force_update_all_bone_transforms()
     _bind_joints_current_pose()
-    release_choice = {} if release_seed == null else Release.plan(release_seed,velocity,impulse,release_strength,direction_bias_enabled,direction_strength,staged_support_enabled)
+    release_choice = {} if release_seed == null else Release.plan(release_seed,velocity,impulse,release_strength,direction_bias_enabled and bool(impact_options.get("direction_bias",true)),direction_strength,staged_support_enabled)
     Release.apply_limits(self,release_choice)
     _base_pose.clear()
     for i in skeleton.get_bone_count():
@@ -353,6 +360,9 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
         body.angular_velocity = row.get("angular", Vector3.ZERO)
     var hit: PhysicalBone3D = bodies[part]
     hit.apply_impulse(impulse, world_hit - hit.global_position)
+    for entry in extra:
+        var target:PhysicalBone3D=bodies[entry.part]
+        target.apply_impulse(entry.impulse,entry.position-target.global_position)
     _release_pending = not release_choice.is_empty()
     _secondary_release_pending = _release_pending and staged_support_enabled
     elapsed = 0.0
