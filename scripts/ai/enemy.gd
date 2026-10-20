@@ -63,7 +63,7 @@ var _cfg: Dictionary = {}
 const SIGHT_FOV_COS := cos(deg_to_rad(55.0))
 ## 起疑/戒备/搜索时视野放宽到 ±75°（端着枪四处扫），但**不是**全向。
 ## 以前只有 PATROL 限视角，其它状态都是 360° 透视 —— 背对玩家在搜房的人照样"看见"身后的你，
-## 绕后/背刺的玩法因此不成立。COMBAT 仍不限（他正盯着目标转身）。
+## 绕后/背刺的玩法因此不成立。COMBAT也以可见头向为中心±75°，不再有脑后视觉。
 const SIGHT_FOV_ALERT_COS := cos(deg_to_rad(75.0))
 ## 贴身感知：这么近的人哪怕在背后也会察觉（脚步、呼吸、衣服摩擦）。蹲着走只算一半。
 const SIGHT_NEAR_SENSE := 1.6
@@ -74,7 +74,7 @@ static func fov_cos_for(st: int) -> float:
     match st:
         State.PATROL:
             return SIGHT_FOV_COS
-        State.SUSPICIOUS, State.ALERT, State.SEARCH:
+        State.SUSPICIOUS, State.ALERT, State.SEARCH, State.COMBAT:
             return SIGHT_FOV_ALERT_COS
         _:
             return -2.0
@@ -525,8 +525,6 @@ func _part(mat: StandardMaterial3D, size: Vector3, pos: Vector3) -> MeshInstance
 ## 画面层（每渲染帧）：关节树、受击后仰、枪口朝向 —— 只管"看起来"，不动逻辑。
 func _process(delta: float) -> void:
     # 关节树每帧都要走，所以放在**所有提前返回之前**。
-    _apply_flinch(delta)
-    _update_rig(delta)
     if state == State.DEAD or state == State.ARRESTED:
         return
     if _player != null and is_instance_valid(_player):
@@ -537,6 +535,8 @@ func _process(delta: float) -> void:
 ## 以前整套 AI 都跑在 _process 里：move_and_slide 在渲染帧里调用（帧率越高越抖、
 ## 物理与导航避让回调对不上拍），144Hz 显示器上每秒的射线/寻路请求还是 60Hz 的 2.4 倍。
 func _physics_process(delta: float) -> void:
+    _apply_flinch(delta)
+    _update_rig(delta) # fixed-step source for visible head/LOS and hitbox poses
     if state == State.DEAD or state == State.ARRESTED:
         return
     if not _post_set:
@@ -639,10 +639,7 @@ func _pick_visible_target() -> Node3D:
 func _eye_pos() -> Vector3:
     if _rig == null:
         return global_position + EYE_OFFSET
-    var head: Node3D = _rig.joint("Head")
-    if head == null:
-        return global_position + EYE_OFFSET
-    return head.to_global(Vector3(0, HumanoidRig.EYE_LOCAL_Y, 0))
+    return _rig.gaze_origin()
 
 
 func _can_see_node(n: Node3D) -> bool:
@@ -652,8 +649,8 @@ func _can_see_node(n: Node3D) -> bool:
     var dist := to_p.length()
     var dir := to_p / dist
 
-    # 朝向限制：巡逻 ±55°、起疑/戒备/搜索 ±75°、交战不限；贴身 1.6m 内不看朝向（蹲行减半）
-    var facing := -global_transform.basis.z
+    # 朝向限制：巡逻 ±55°、起疑/戒备/搜索/交战 ±75°（中心跟实际头向）；贴身 1.6m 内不看朝向（蹲行减半）
+    var facing: Vector3 = _rig.gaze_forward() if _rig != null else -global_transform.basis.z
     var near_r := SIGHT_NEAR_SENSE
     if n is Player and (n as Player).is_crouched():
         near_r *= 0.5

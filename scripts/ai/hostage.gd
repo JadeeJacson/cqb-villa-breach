@@ -60,12 +60,6 @@ func _ready() -> void:
     Hitboxes.attach(self, _rig)
 
 
-func _process(delta: float) -> void:
-    # 关节树每帧都要走，放在状态判断之前 —— 死了/救回了姿势也得平滑到位
-    if _rig != null:
-        _rig.tremble = 1.0 if state == State.TIED else 0.0
-        var sp := Vector2(velocity.x, velocity.z).length()
-        _rig.update(delta, sp)
 
 
 # ============================================================
@@ -90,6 +84,8 @@ func order_evac(to: Vector3, radius: float = EVAC_ARRIVE) -> void:
 
 
 func _physics_process(delta: float) -> void:
+    if _rig != null:
+        _rig.update(delta, Vector2(velocity.x, velocity.z).length())
     if not evacuating or evacuated or state != State.RESCUED:
         return
     if _rig.restraint.mode == "rise":

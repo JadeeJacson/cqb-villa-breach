@@ -205,6 +205,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _ready() -> void:
+    EventBus.enemy_arrested.connect(_acknowledge_success)
+    EventBus.hostage_rescued.connect(_acknowledge_success)
     # 小队命令的键位注册在这里，而不是 `game_state.gd:_register_input()`：
     # 那张表现在有另外几路在改（在制品），往同一个函数里插行属于"谁后写谁覆盖"。
     # 语义逐字照 `GameState._action()`：已存在就跳过、用 physical_keycode（避开 project.godot
@@ -309,7 +311,6 @@ func _process(delta: float) -> void:
     # 关节树每帧都要走，放在**所有提前返回之前**（与 enemy.gd 同一口径）：
     # 倒地之后 `_fall()` 设的 downed 姿势原本永远平滑不进去 —— 下面两个 return
     # 会跳过 `_update_rig`，人直挺挺地躺着，手脚没收拢。
-    _update_rig(delta)
     if is_dead:
         return
     if is_downed:
@@ -327,6 +328,7 @@ func _process(delta: float) -> void:
 ## 逻辑层（固定物理帧）：扫敌、命令、走位、开火 —— move_and_slide 只该在这里调。
 ## 倒地流血仍在 _process（那是计时器，不涉及移动；回归也是直接驱动它的）。
 func _physics_process(delta: float) -> void:
+    _update_rig(delta) # fixed-step skin, hitboxes and actual visual sight direction
     if is_dead or is_downed or _player == null or not is_instance_valid(_player):
         return
     if not _stocked and _player.weapon_mgr != null:
@@ -419,13 +421,13 @@ func _friend_points() -> Array:
 
 
 func _can_see(e: Enemy) -> bool:
-    var eye := global_position + EYE_OFFSET
+    var eye: Vector3 = _rig.gaze_origin() if _rig != null else global_position + EYE_OFFSET
     var to := e.global_position + Vector3.UP * 1.2 - eye
     var dist := to.length()
     if dist > 26.0:
         return false
     var dir := to / dist
-    var facing := -global_transform.basis.z
+    var facing: Vector3 = _rig.gaze_forward() if _rig != null else -global_transform.basis.z
     if facing.dot(dir) < SIGHT_FOV_COS:
         return false
     var q := PhysicsRayQueryParameters3D.create(eye, eye + dir * dist, SIGHT_MASK)
@@ -514,6 +516,7 @@ func command_cuff_sweep() -> void:
     _cuff_left = CUFF_TRIP_TIMEOUT
     _cuff_hold = 0.0
     order = Order.CUFF
+    _acknowledge_player(false)
     AudioManager.play_2d("buddy_ack", -8.0, 1.15)
 
 
@@ -621,6 +624,7 @@ func command_hold_area() -> void:
     _end_trip()
     cmd_door = null
     order = Order.SECTOR
+    _acknowledge_player(false)
     _hold_phase = 0.0
     AudioManager.play_2d("buddy_hold", -6.0)
 
@@ -757,6 +761,7 @@ func command_breach(d: Door) -> void:
     _cmd_left = CMD_TIMEOUT
     _kick_cd = 0.0
     order = Order.BREACH
+    _acknowledge_player(false)
     AudioManager.play_2d("buddy_ack", -8.0, 1.1)
 
 
@@ -769,6 +774,7 @@ func command_crack_flash(d: Door) -> void:
     _cmd_left = CMD_TIMEOUT
     _cmd_wait = CMD_WAIT_FLASH
     order = Order.CRACK_FLASH
+    _acknowledge_player(false)
     AudioManager.play_2d("buddy_ack", -8.0, 1.2)
 
 
@@ -782,6 +788,7 @@ func command_frag(d: Door) -> void:
     _cmd_left = CMD_TIMEOUT
     _cmd_wait = CMD_WAIT_FLASH
     order = Order.THROW_FRAG
+    _acknowledge_player(false)
     AudioManager.play_2d("buddy_ack", -8.0, 1.0)
 
 
@@ -1178,6 +1185,7 @@ func _fall() -> void:
 
 
 func set_order(o: int) -> void:
+    _acknowledge_player(o == Order.HOLD)
     order = o as Order
     if order == Order.FOLLOW or order == Order.HOLD:
         cmd_door = null          # F1/F2 是"取消命令"，别让他守着一扇已经不算数的门
@@ -1252,4 +1260,25 @@ func _update_rig(delta: float) -> void:
     if _rig.has_method("set_gaze_target"):
         var live_visible := _target != null and is_instance_valid(_target) and not _target.is_dead and _has_los and not is_dead and not is_downed
         _rig.call("set_gaze_target", _target.global_position + Vector3.UP * 1.2 if live_visible else Vector3.ZERO, live_visible)
+    _rig.ack_safe = not is_dead and not is_downed and not _engaged and not _has_los
+    _rig.gesture_safe = _rig.ack_safe and _reload_timer <= 0 and order not in [Order.CUFF, Order.BREACH, Order.CRACK_FLASH, Order.THROW_FRAG]
     _rig.update(delta, speed)
+
+
+func _acknowledge_player(with_gesture: bool = true) -> void:
+    if _rig == null or is_dead or is_downed or _engaged or _has_los:
+        return
+    var p := get_tree().get_first_node_in_group("player") as Node3D
+    if p == null or p.global_position.distance_to(global_position) > 8.0:
+        return
+    var eye: Vector3 = _rig.gaze_origin()
+    var at := p.global_position + Vector3.UP * 1.5
+    var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(eye, at, 1 | 2 | 4))
+    if not hit.is_empty() and hit.collider != p:
+        return # no acknowledgement aimed through a wall at an unseen player
+    _rig.cue.request(at, with_gesture)
+
+func _acknowledge_success(subject: Node3D) -> void:
+    if subject == null or subject.global_position.distance_to(global_position) > 8.0:
+        return
+    _acknowledge_player(true)

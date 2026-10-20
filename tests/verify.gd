@@ -5084,8 +5084,8 @@ func _check_tactics() -> void:
     _ok(Enemy.fov_cos_for(Enemy.State.PATROL) > Enemy.fov_cos_for(Enemy.State.SEARCH)
         and Enemy.fov_cos_for(Enemy.State.SEARCH) > -1.0
         and Enemy.fov_cos_for(Enemy.State.SUSPICIOUS) > -1.0
-        and Enemy.fov_cos_for(Enemy.State.COMBAT) < -1.0,
-        "视野：巡逻 ±55° < 起疑/搜索 ±75°（不再 360° 透视）< 交战不限")
+        and Enemy.fov_cos_for(Enemy.State.COMBAT) == Enemy.fov_cos_for(Enemy.State.SEARCH),
+        "视野：巡逻 ±55° < 起疑/搜索/交战 ±75°；实际头向为中心，不再脑后视觉")
     _ok(Enemy.shout_morale_hit(true, 15.0) == 20.0 and Enemy.shout_morale_hit(false, 4.0) == 20.0
         and Enemy.shout_morale_hit(false, 15.0) < 10.0
         and Enemy.shout_morale_hit(true, 5.0, true) > Enemy.shout_morale_hit(true, 5.0, false)
@@ -5391,6 +5391,12 @@ func _check_rig_poses() -> void:
         live.call("_update_rig", 1.0 / 60.0)
     _ok(rig.pose_name() == "aim",
         "进入交战 → 姿势切到举枪瞄准（读到 %s；改前 aim 全项目没人调用过）" % rig.pose_name())
+    # A planted180-degree turn takes several small steps. Do not confuse its
+    # intentionally lagging hips/weapon with a permanently sideways rifle.
+    for settle in 240:
+        if not rig.turn.active:
+            break
+        live.call("_update_rig", 1.0 / 60.0)
     var muzzle_combat := mz.global_position.y
     var fwd_g := -mz.global_transform.basis.z
     var fwd_b := -live.global_transform.basis.z
@@ -5440,12 +5446,12 @@ func _check_rig_poses() -> void:
     var gap := hrig.point_of("Hand_L").distance_to(hrig.point_of("Hand_R"))
     _ok(gap < 0.35,
         "两只手是**并**在身后的（间距 %.2fm；摊在身前那一版是 0.85m，比肩还宽）" % gap)
-    var strap := hrig.joint("Hips").get_node_or_null("Strap") as Node3D
+    var strap := hrig.joint("Hand_R").get_node_or_null("Strap") as Node3D
     var strap_behind := 99.0
     if strap != null:
         strap_behind = -(strap.global_position - hips).dot(hf)
     _ok(strap != null and strap_behind > 0.10,
-        "「割开背后束带」的束带真的在身后（改前它浮在小腹上 %.2fm）" % strap_behind)
+        "保留背铐的拘束道具跟随手腕且真的在身后（改前它浮在小腹上 %.2fm）" % strap_behind)
 
 
 ## 3C 那套「枪俯仰 → 手跟着走」在**关卡里那个活人**身上的账。
@@ -6915,8 +6921,8 @@ func _tick_hostage() -> void:
             return
         _ok(_player().call("_hostage_aimed") == _hos, "准心里的可救对象就是他（%.1f m）"
             % [_player().global_position.distance_to(_hos.global_position)])
-        _ok(str(_player().get("current_interact_text")).find("割") >= 0,
-            "HUD 提示「割断束带」（实际：%s）" % str(_player().get("current_interact_text")))
+        _ok(str(_player().get("current_interact_text")).find("保留背铐") >= 0,
+            "HUD 提示「扶起人质并保留背铐」（实际：%s）" % str(_player().get("current_interact_text")))
         _act(&"interact", true)
         _hos_stage = 3
         _hos_frames = 0
@@ -6924,7 +6930,7 @@ func _tick_hostage() -> void:
     if _hos_stage == 3:
         if _hos_frames < 6:
             return
-        _ok(str(_player().get("current_interact_text")).find("割带中") >= 0,
+        _ok(str(_player().get("current_interact_text")).find("扶起中") >= 0,
             "按住时在计进度（实际：%s）" % str(_player().get("current_interact_text")))
         _act(&"interact", false)
         _hos_stage = 4
@@ -7381,17 +7387,16 @@ func _check_corpse_drop() -> void:
         var sub_rig: HumanoidRig = sub.get("_rig")
         for i in 90:
             sub.call("_update_rig", 1.0 / 60.0)
-        # 投降时**不收枪**：枪挂在右手上，双手举起来时那把枪跟着手一起举高。
-        # 反水机制（玩家背身时按秒掷骰重新交战）需要他手上真的有枪，
-        # 所以收缴必须等到上铐那一步。
-        _ok(sub_gun != null and sub_gun.visible,
-            "投降时枪还握在手里（等着被上铐时才收走）—— 没有凭空消失")
-        _ok(Effects.props_alive() == p0,
-            "投降不丢枪（%d → %d，和举手的动作一致）" % [p0, Effects.props_alive()])
-        var raised := sub_gun.global_position.y if sub_gun != null else 0.0
+        # User action contract changed: real drop before hands rise, not a
+        # rifle waved overhead. Tighten ownership to exactly one physical prop.
+        _ok(sub_gun != null and not sub_gun.visible,
+            "举手前已真实弃枪，原握枪网格隐藏")
+        _ok(Effects.props_alive() == p0 + 1,
+            "投降只生成一把真实掉枪（%d → %d）" % [p0, Effects.props_alive()])
+        var raised := sub_rig.point_of("Hand_R").y if sub_rig != null else 0.0
         var head_y := sub_rig.point_of("Head").y if sub_rig != null else 0.0
         _ok(raised > head_y,
-            "枪跟着手举过了头顶（%.2fm vs 头 %.2fm），不是还扶在胸口" % [raised, head_y])
+            "空手举过头顶（%.2fm vs 头 %.2fm），不是举枪投降" % [raised, head_y])
         # 第 1 条：跪在门口的人不该把通路堵死，但仍要能被击中（否则"处决有代价"就没了）
         _ok(int(sub.collision_layer) == 64,
             "举手的人换到 SURRENDER_LAYER＝64：任何移动 mask 都不包含它")
@@ -7405,11 +7410,11 @@ func _check_corpse_drop() -> void:
         _ok(not cuff_hit.is_empty() and cuff_hit.get("collider") == sub,
             "按上铐／近战用的 mask（含 64）打过去：照样点得到他，处决与逮捕都还有代价")
 
-        # 上铐才收枪：这时那把枪才从手里交到地上，缴获的枪是看得见的
+        # Already dropped: arrest must not manufacture another physical prop.
         var p1 := Effects.props_alive()
         sub.arrest()
-        _ok(Effects.props_alive() == p1 + 1,
-            "上铐时枪才被收走并交给物理（%d → %d，地上能看见缴获的那把）" % [p1, Effects.props_alive()])
+        _ok(Effects.props_alive() == p1,
+            "上铐不重复掉枪（%d → %d，地上仍只有原先那把）" % [p1, Effects.props_alive()])
         _ok(sub_gun == null or not sub_gun.visible, "被铐的人手上已经没有枪了")
         # 反水只发生在 SURRENDER 态；一旦上铐就切到 ARRESTED，这条必须钉死，
         # 否则将来给 ARRESTED 开反水路径会出现「地上一把 + 手上又一把」

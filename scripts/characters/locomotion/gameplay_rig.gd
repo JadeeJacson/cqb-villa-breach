@@ -3,6 +3,7 @@ extends HumanoidRig
 ## Ordered writers: manual AnimationPlayer, then contact/aim correction, then ports.
 const Actor=preload("res://scripts/characters/locomotion/locomotion_study.gd")
 const Solver=preload("res://scripts/characters/hold/pose_solver.gd")
+const TeammateCue=preload("res://scripts/characters/actions/teammate_cue.gd")
 const TurnInPlace=preload("res://scripts/characters/actions/turn_in_place.gd")
 const Restraint=preload("res://scripts/characters/actions/restraint_timeline.gd")
 const RestraintPose=preload("res://scripts/characters/actions/restraint_pose.gd")
@@ -34,6 +35,9 @@ var _gaze_yaw:=0.0
 var _gaze_pitch:=0.0
 var _carry_ready:=0.0
 var _run_carry:=0.0
+var cue=TeammateCue.new()
+var ack_safe:=false
+var gesture_safe:=false
 var turn=TurnInPlace.new()
 var restraint=Restraint.new()
 var restraint_pose=RestraintPose.new()
@@ -80,12 +84,14 @@ func _apply_gaze(delta:float) -> void:
     var root_yaw:=TurnInPlace.yaw_of(global_basis)
     var upper_yaw:float=turn.upper_yaw if turn.initialized and turn.active else root_yaw
     var upper_basis:=Basis(Vector3.UP,upper_yaw)
-    var direction:Vector3=upper_basis.inverse()*(_gaze_target-gaze_origin()) if _gaze_valid else upper_basis.inverse()*global_basis*Vector3.FORWARD
+    var cue_active:bool=cue.kind!="none" and ack_safe and not _gaze_valid
+    var gaze_point:Vector3=cue.point if cue_active else _gaze_target
+    var direction:Vector3=upper_basis.inverse()*(gaze_point-gaze_origin()) if _gaze_valid or cue_active else upper_basis.inverse()*global_basis*Vector3.FORWARD
     var yaw:=clampf(atan2(-direction.x,-direction.z),-deg_to_rad(65),deg_to_rad(65))
     var pitch:=clampf(atan2(direction.y,Vector2(direction.x,direction.z).length()),-deg_to_rad(40),deg_to_rad(40))
     var blend:=1.0-exp(-delta*12.0)
     _gaze_yaw=lerp_angle(_gaze_yaw,yaw,blend);_gaze_pitch=lerpf(_gaze_pitch,pitch,blend)
-    var facing:=upper_basis*Basis(Vector3.UP,_gaze_yaw)*Basis(Vector3.RIGHT,_gaze_pitch)*Vector3.FORWARD
+    var facing:=upper_basis*Basis(Vector3.UP,_gaze_yaw)*Basis(Vector3.RIGHT,_gaze_pitch-cue.nod_pitch())*Vector3.FORWARD
     UpperBody.orient_head(actor.skeleton,facing)
 func build(materials:Dictionary) -> void:
     super.build(materials)
@@ -105,6 +111,7 @@ func build(materials:Dictionary) -> void:
     var butt:Array=contract.butt;_butt_in_hand=Vector3(butt[0],butt[1],butt[2])
     _ready_pose=actor.pose_cache.ready_idle;_aim_pose=actor.pose_cache.aim_idle
     restraint_pose.build(actor.skeleton,actor.pose_cache)
+    cue.build(actor.skeleton,actor.pose_cache)
     _tint(materials)
     _sync_ports()
 func _tint(materials:Dictionary) -> void:
@@ -166,6 +173,7 @@ func update(delta:float,speed:float) -> void:
         var native_speed:float=Actor.MOTIONS.get(wanted,{}).get("speed",0.0)
         actor.animation_player.speed_scale=speed/native_speed if native_speed>.01 else 1.0
     actor.animation_player.advance(delta)
+    cue.advance(delta,ack_safe and special=="",gesture_safe and speed<.30)
     recoil=move_toward(recoil,0.0,delta*9.0)
     flinch=move_toward(flinch,0.0,delta*6.0)
     var sk:Skeleton3D=actor.skeleton
@@ -205,6 +213,7 @@ func update(delta:float,speed:float) -> void:
         turn.apply(sk,body.global_transform if body!=null else global_transform,delta,speed,crouched)
         _contact_feet(body,sk)
         _apply_gaze(delta)
+        cue.apply_arm(sk)
     if special!="":turn.reset()
     if restraint.mode=="standing_bound" and speed>.08:
         restraint_pose.bind_hands(sk)
