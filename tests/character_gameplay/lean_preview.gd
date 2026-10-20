@@ -39,4 +39,4 @@ func _physics_process(delta:float) -> void:
         body._rig.update(delta,Vector2(body.velocity.x,body.velocity.z).length())
     var center:Vector3=(actors[0].position+actors[1].position)*.5+Vector3(0,1,0)
     camera.position=center+Vector3(1.6,1.05,-3.7);camera.look_at(center)
-    label.text="M3 / WAIST LEAN - LARGER AMPLITUDE\n"+str(row[0])+"\nBuddy + Enemy / actual bodies, controlled inputs\nAnimation does not drive AI or world velocity"
+    label.text="M3 / HIP PIVOT LEAN - 35 DEG\n"+str(row[0])+"\nBuddy + Enemy / actual bodies, controlled inputs\nAnimation does not drive AI or world velocity"

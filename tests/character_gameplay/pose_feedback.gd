@@ -38,14 +38,14 @@ func run():
     var source:=Solver.snapshot(sk)
     for amount:float in [-deg_to_rad(35.0),deg_to_rad(35.0)]:
         Solver.apply(sk,source)
-        var pivot:=Solver.point(sk,"spine01");var head:=Solver.point(sk,"head")
+        var pivot:=Solver.point(sk,"pelvis");var waist:=Solver.point(sk,"spine01");var head:=Solver.point(sk,"head")
         var pelvis:=Solver.point(sk,"pelvis");var left:=Solver.point(sk,"foot.L");var right:=Solver.point(sk,"foot.R")
         var shoulder:=Solver.point(sk,"upperarm01.R");var hand:=Solver.point(sk,"wrist.R")
         Actor.lean_from_waist(sk,amount)
         var expected:=Basis(Vector3.BACK,amount)
         check(Solver.point(sk,"pelvis").distance_to(pelvis)<.00001,"lean does not move pelvis")
         check(Solver.point(sk,"foot.L").distance_to(left)<.00001 and Solver.point(sk,"foot.R").distance_to(right)<.00001,"lean keeps both feet")
-        check(Solver.point(sk,"spine01").distance_to(pivot)<.00001,"lean pivots at waist, no translation")
+        check(Solver.point(sk,"spine01").distance_to(pivot+expected*(waist-pivot))<.0001,"upper root orbits hip pivot")
         for point:Array in [["head",head],["upperarm01.R",shoulder],["wrist.R",hand]]:
             var target:Vector3=pivot+expected*((point[1] as Vector3)-pivot)
             check(Solver.point(sk,point[0]).distance_to(target)<.0001,"upper subtree rotates together "+point[0])

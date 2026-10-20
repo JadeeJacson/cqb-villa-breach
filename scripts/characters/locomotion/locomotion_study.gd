@@ -145,10 +145,17 @@ static func lower_right_elbow(sk:Skeleton3D) -> void:
     hand.origin+=Vector3(0,-.08,-.025)
     PoseSolver.arm(sk,"R",hand,shoulder+Vector3(-.16,-.40,-.05))
 static func lean_from_waist(sk:Skeleton3D,roll:float) -> void:
-    # A single anatomical waist pivot carries ALL descendants (including arms,
-    # head and rifle). Pelvis/legs are outside this subtree and stay planted.
+    # Orbit the whole upper-body subtree about HIP HEIGHT, not the high
+    # spine01 origin. Do not rotate pelvis itself (its leg children stay planted).
     var waist:=sk.find_bone("spine01")
-    PoseSolver.set_global_basis(sk,waist,Basis(Vector3.BACK,roll)*sk.get_bone_global_pose(waist).basis)
+    var frame:=sk.get_bone_global_pose(waist)
+    var pivot:=PoseSolver.point(sk,"pelvis")
+    var rotation:=Basis(Vector3.BACK,roll)
+    var target_origin:=pivot+rotation*(frame.origin-pivot)
+    var parent:=sk.get_bone_parent(waist)
+    var parent_basis:=sk.get_bone_global_pose(parent).basis
+    sk.set_bone_pose_position(waist,sk.get_bone_pose_position(waist)+parent_basis.inverse()*(target_origin-frame.origin))
+    PoseSolver.set_global_basis(sk,waist,rotation*frame.basis)
 func set_movement(name:String,blend:=.18) -> bool:
     if not movement_ready or (name!="idle" and not MOTIONS.has(name)):return false
     if name==movement_state and animation_player.is_playing():return true
