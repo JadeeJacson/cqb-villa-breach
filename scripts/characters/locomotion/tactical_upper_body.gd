@@ -38,3 +38,27 @@ static func orient_head(sk:Skeleton3D,world_direction:Vector3) -> void:
         var bone:=sk.find_bone(names[i])
         var partial:=Basis(Quaternion.IDENTITY.slerp(delta,shares[i]))
         Solver.set_global_basis(sk,bone,partial*sk.get_bone_global_pose(bone).basis)
+
+static func natural_stand(sk:Skeleton3D,weight:float) -> void:
+    weight=clampf(weight,0,1)
+    if weight<.00001:return
+    var feet:Dictionary={}
+    for side:String in ["L","R"]:feet[side]=sk.get_bone_global_pose(sk.find_bone("foot."+side))
+    # Stand over the boots, not locked into the imported straight-knee pose.
+    # Only pelvis translation; no scaling or changes to any spine rest offsets.
+    var pelvis:=sk.find_bone("pelvis")
+    var parent:=sk.get_bone_parent(pelvis)
+    var parent_basis:=sk.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY
+    var p:=sk.get_bone_pose_position(pelvis)
+    sk.set_bone_pose_position(pelvis,p+parent_basis.inverse()*Vector3(0,-.012*weight,0))
+    sk.force_update_all_bone_transforms()
+    # Remove the opposing lumbar lean/upper-back slouch, retaining a slight
+    # natural forward inclination rather than a rigid military attention pose.
+    for segment:Array in [["spine05","spine01",-5.0,6.0],["spine01","neck01",3.0,20.0]]:
+        var bone:=sk.find_bone(segment[0])
+        var line:=Solver.point(sk,segment[1])-Solver.point(sk,segment[0])
+        var correction:=clampf(deg_to_rad(segment[2])-atan2(line.z,line.y),-deg_to_rad(segment[3]),deg_to_rad(segment[3]))*weight
+        Solver.set_global_basis(sk,bone,Basis(Vector3.RIGHT,correction)*sk.get_bone_global_pose(bone).basis)
+    for side:String in ["L","R"]:
+        var pole:=Solver.point(sk,"upperleg01."+side)+Vector3(0,-.3,.5)
+        Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,feet[side],pole)

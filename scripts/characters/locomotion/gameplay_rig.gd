@@ -210,6 +210,9 @@ func update(delta:float,speed:float) -> void:
         var chest:=sk.find_bone("spine02")
         sk.set_bone_pose_rotation(chest,sk.get_bone_pose_rotation(chest)*Quaternion(Vector3.RIGHT,_pitch_mix-recoil*.055-flinch*.10)*Quaternion(Vector3.BACK,flinch_roll*flinch*.08))
         sk.force_update_all_bone_transforms()
+        # Neutral correction is faded out while moving; crouch/lean/restraint
+        # keep their authored paths. Apply BEFORE contact/weapon/turn solvers.
+        UpperBody.natural_stand(sk,(1.0-smoothstep(.04,.35,speed))*(1.0-clampf(crouch,0,1)) if not crouched else 0.0)
         Actor.lower_right_elbow(sk)
         var right:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
         Solver.arm(sk,"L",right*actor.support_grip,Solver.point(sk,"lowerarm01.L"))
@@ -314,6 +317,7 @@ func drop_visual_weapon(legacy:Node3D) -> RigidBody3D:
         for i in mesh.mesh.get_surface_count():copy.set_surface_override_material(i,mesh.get_active_material(i))
     var result:=Effects.drop_prop(source)
     source.free()
+    if restraint.mode=="surrender":RestraintPose.toss_released_weapon(result,global_basis)
     legacy.visible=false
     for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=false
     return result

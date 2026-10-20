@@ -10,6 +10,7 @@ func build(sk:Skeleton3D,cache:Dictionary) -> void:
     var saved:=S.snapshot(sk)
     for key:String in ["stand","one","both"]:
         S.apply(sk,cache.ready_idle if key!="both" else cache.kneel_hands_up)
+        if key=="stand":U.natural_stand(sk,1.0)
         var hip:=sk.find_bone("pelvis")
         if key=="one":
             var p:=sk.get_bone_pose_position(hip);p.y-=.425;p.z-=.045
@@ -38,6 +39,8 @@ func lower_weapon(sk:Skeleton3D,support:Transform3D,butt:Vector3,entry:Array[Tra
     var desired:=flat*cos(deg_to_rad(-58))+Vector3.UP*sin(deg_to_rad(-58))
     var turn:=Basis(Quaternion.IDENTITY.slerp(Quaternion(actual,desired),amount))
     var anchor:=hand*butt;hand=Transform3D(turn*hand.basis,anchor+turn*(hand.origin-anchor))
+    # Native skeleton +Z forward/-X right: modest right-forward release sweep.
+    hand.origin+=Vector3(-.10,0,.06)*smoothstep(.35,1.0,amount)
     for side:String in ["R","L"]:S.arm(sk,side,hand if side=="R" else hand*support,S.point(sk,"upperarm01."+side)+Vector3(-.12 if side=="R" else .12,-.45,.15))
 func apply(sk:Skeleton3D,sample:Dictionary,entry:Array[Transform3D],entry_feet:Dictionary,entry_hands:Dictionary) -> void:
     var mode:String=sample.mode
@@ -45,6 +48,7 @@ func apply(sk:Skeleton3D,sample:Dictionary,entry:Array[Transform3D],entry_feet:D
     if mode=="surrender":
         if sample.both_knees>0:a="one";b="both";mix=sample.both_knees
         else:b="one";mix=sample.one_knee
+        if sample.one_knee==0.0:a="entry";b="stand";mix=sample.raise
     elif mode in ["tied","cuffed"]:a="both";b="both"
     elif mode=="cuff":a="entry";b="both";mix=sample.cuff_body
     elif mode in ["rise","standing_bound"]:
@@ -108,3 +112,9 @@ func bind_hands(sk:Skeleton3D) -> void:
     for side:String in ["L","R"]:
         var hand:Transform3D=hands.behind[side];hand.origin+=hip
         S.arm(sk,side,hand,hip+Vector3(.42 if side=="L" else -.42,.30,-.12))
+
+static func toss_released_weapon(prop:RigidBody3D,actor_basis:Basis) -> void:
+    if prop==null:return
+    # Gameplay local +X right / -Z forward. Preserve real prop for future pickup.
+    prop.linear_velocity=actor_basis.orthonormalized()*Vector3(1.35,0,-1.10)+Vector3.UP*.70
+    prop.angular_velocity=actor_basis.orthonormalized()*Vector3(.30,.65,-.45)

@@ -88,7 +88,7 @@ func phase() -> String:
     return "none"
 func progress(from_time:float,to_time:float) -> float:
     var t:=clampf((clock-from_time)/(to_time-from_time),0.0,1.0)
-    return t*t*(3.0-2.0*t)
+    return t*t*t*(t*(t*6.0-15.0)+10.0)
 func glance_yaw() -> float:
     var t:=clampf((_decor_clock-_glance_began)/.50,0.0,1.0)
     return lerpf(_glance_from,_glance_to,t*t*(3.0-2.0*t))
@@ -104,4 +104,5 @@ func sample() -> Dictionary:
         "hands_behind":progress(CUFF_HANDS_DOWN_TIME,CUFF_COMPLETE_TIME) if mode in ["cuff","cuffed"] else 0.0,
         "stand_up":progress(0,RISE_COMPLETE_TIME) if mode in ["rise","standing_bound"] else 0.0,
         "glance_yaw":glance_yaw() if phase()=="surrender_hold" else 0.0,
-        "tremble_roll":deg_to_rad(.65)*sin(_decor_clock*19.0)*sin(_decor_clock*7.3) if phase()=="surrender_hold" else 0.0}
+        # Soft band-limited shiver, faded in only after both knees settle.
+        "tremble_roll":deg_to_rad(.50)*smoothstep(0,.80,_decor_clock)*(.72*sin(_decor_clock*9.0)+.28*sin(_decor_clock*13.0)) if phase()=="surrender_hold" else 0.0}
