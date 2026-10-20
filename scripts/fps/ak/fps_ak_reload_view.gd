@@ -4,6 +4,7 @@ extends "res://scripts/fps/ak/fps_ak_view.gd"
 ## Not wired to production Player / ammo / Enemy / Buddy / Hitboxes.
 const Rules=preload("res://scripts/fps/ak/fps_reload_rules.gd")
 const Timeline=preload("res://scripts/fps/ak/fps_reload_timeline.gd")
+const ReloadMotion=preload("res://scripts/fps/ak/fps_ak_reload_motion.gd")
 const HandPose=preload("res://scripts/fps/ak/fps_hand_pose.gd")
 const SHAPES_PATH:="res://assets/fps/ak/hands_v2/grip_shapes.json"
 ## Pouch slots (view space, below/left of the frame like a belt/chest pouch row).
@@ -40,7 +41,7 @@ var last_phase:="ready"
 var magazine_node:Node3D      # held magazine (surface-audit hook)
 
 func _get_arms_asset() -> String:
-    return "res://assets/fps/ak/square_ads/arms_ads.gltf"
+    return "res://assets/fps/ak/hands_v3/arms_ads.gltf"
 
 func _ready() -> void:
     super._ready()
@@ -227,7 +228,7 @@ func _pose(ads:float,t:float) -> void:
         var weights:={"grip_R":1.0}
         weights.merge(support_shape_weights(t))
         HandPose.apply_shapes(skeleton,shapes.get("shapes",{}),weights)
-    weapon.transform=weapon_pose(amount)*Timeline.weapon_offset(t)
+    weapon.transform=weapon_pose(amount)*Timeline.weapon_offset(t)*ReloadMotion.sample(t)
     for side in ["R","L"]:
         var target=Asset.find_named(weapon,"WPN_Grip_R" if side=="R" else "WPN_Support_L").global_position
         var basis: Basis=weapon.global_basis*reference[side]

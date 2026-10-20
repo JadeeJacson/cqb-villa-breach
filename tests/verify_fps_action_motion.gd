@@ -22,6 +22,15 @@ func _initialize() -> void:
             var left:=Motion.pulse(t-.00001,p.at,p.duration,p.attack,p.rebound)
             var right:=Motion.pulse(t+.00001,p.at,p.duration,p.attack,p.rebound)
             check("pulse C1 boundary",absf(left-right)<0.00001)
+    for drive in [0.55,0.8,1.0,1.35,1.65,3.0]:
+        check("stroke endpoints",Motion.progress(-1,drive)==0.0 and Motion.progress(2,drive)==1.0)
+        var previous:=0.0
+        for i in 1001:
+            var value:=Motion.progress(float(i)/1000.0,drive)
+            check("stroke bounded monotonic",value>=previous and value>=0.0 and value<=1.0)
+            previous=value
+    check("seat delayed drive",Motion.progress(.5,1.65)<Motion.progress(.5,1.0))
+    check("clear early drive",Motion.progress(.5,.8)>Motion.progress(.5,1.0))
     var max_move:=0.0
     var max_angle:=0.0
     for i in 2801:

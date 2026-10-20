@@ -4,6 +4,12 @@ extends RefCounted
 ## Profile entries: at, duration, attack (0..1), rebound (0..1), move (m), turn (rad).
 ## `at` is the positive force peak. Both lobes have zero value and slope at their ends.
 ## Evaluate BEFORE contact IK; never add this transform to hands independently.
+## Time-warped smoothstep for authored mechanism strokes, not semantic event timing.
+## drive>1: hold/prepare then accelerate; drive<1: move early then settle. C1 for drive>0.5.
+static func progress(u:float, drive:float=1.0) -> float:
+    var x:=pow(clampf(u,0.0,1.0),clampf(drive,0.55,3.0))
+    return x*x*(3.0-2.0*x)
+
 static func pulse(t:float, at:float, duration:float, attack:float, rebound:float) -> float:
     if duration<=0.0:return 0.0
     var a:=clampf(attack,0.05,0.95)

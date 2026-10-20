@@ -3,6 +3,12 @@ extends RefCounted
 ## it never touches inventory. Event markers are *requests* that the view forwards to
 ## fps_reload_rules.gd with the attempt token. All poses are relative to the weapon root
 ## (magazine path) or the view (weapon offset / pouch), so targets follow the real slots.
+const Motion=preload("res://scripts/fps/motion/fps_action_motion.gd")
+## Per-AK timing character; marker seconds and hook/inventory semantics stay unchanged.
+const ROCK_OUT_DRIVE:=1.35
+const CLEAR_DRIVE:=0.80
+const HOOK_DRIVE:=0.85
+const SEAT_DRIVE:=1.65
 const MARKERS:=[["mag_release",0.34],["mag_stow",1.30],["mag_draw",1.46],["mag_seat",2.42],["reload_end",2.80]]
 const T_REACH:=0.34      # support hand leaves the handguard and closes on the seated magazine
 const T_ROCKED:=0.64     # magazine rocked forward about its front hook
@@ -42,6 +48,9 @@ static func rocked(angle:float, drop:float) -> Transform3D:
 static func sease(a:float,b:float,t:float) -> float:
     return smoothstep(a,b,t)
 
+static func stroke(a:float,b:float,t:float,drive:float) -> float:
+    return Motion.progress((t-a)/(b-a),drive)
+
 ## Weapon presentation weight (cant/lift toward the support hand) during the reload.
 static func present_weight(t:float) -> float:
     if t<=0.0 or t>=T_END:return 0.0
@@ -59,10 +68,10 @@ static func weapon_offset(t:float) -> Transform3D:
 ## Magazine pose relative to the weapon while it is in the rock/insert window, else null-like flag.
 static func mag_weapon_path(t:float) -> Dictionary:
     if t<T_REACH:return {"valid":true,"xf":seated(),"phase":"seated"}
-    if t<T_ROCKED:return {"valid":true,"xf":rocked(ROCK*sease(T_REACH,T_ROCKED,t),0),"phase":"rock_out"}
-    if t<T_CLEAR:return {"valid":true,"xf":rocked(ROCK,CLEAR_DROP*sease(T_ROCKED,T_CLEAR,t)),"phase":"clear"}
-    if t>=T_APPROACH and t<T_HOOK:return {"valid":true,"xf":rocked(ROCK,CLEAR_DROP*(1.0-sease(T_APPROACH,T_HOOK,t))),"phase":"hook_in"}
-    if t>=T_HOOK and t<T_SEAT:return {"valid":true,"xf":rocked(ROCK*(1.0-sease(T_HOOK,T_SEAT,t)),0),"phase":"rock_in"}
+    if t<T_ROCKED:return {"valid":true,"xf":rocked(ROCK*stroke(T_REACH,T_ROCKED,t,ROCK_OUT_DRIVE),0),"phase":"rock_out"}
+    if t<T_CLEAR:return {"valid":true,"xf":rocked(ROCK,CLEAR_DROP*stroke(T_ROCKED,T_CLEAR,t,CLEAR_DRIVE)),"phase":"clear"}
+    if t>=T_APPROACH and t<T_HOOK:return {"valid":true,"xf":rocked(ROCK,CLEAR_DROP*(1.0-stroke(T_APPROACH,T_HOOK,t,HOOK_DRIVE))),"phase":"hook_in"}
+    if t>=T_HOOK and t<T_SEAT:return {"valid":true,"xf":rocked(ROCK*(1.0-stroke(T_HOOK,T_SEAT,t,SEAT_DRIVE)),0),"phase":"rock_in"}
     if t>=T_SEAT:return {"valid":true,"xf":seated(),"phase":"seated"}
     return {"valid":false,"phase":"carry"}
 
