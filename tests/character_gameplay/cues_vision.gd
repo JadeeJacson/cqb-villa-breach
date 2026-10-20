@@ -58,5 +58,11 @@ func run() -> void:
             for j in render_count:subject._process(1.0/float(60*maxi(1,render_count)))
         samples.append(subject._rig.gaze_forward());subject.free()
     ok(samples[0].distance_to(samples[1])<.00001 and samples[0].distance_to(samples[2])<.00001,"same fixed steps yield same head/sight across render cadences")
+    buddy._has_los=true;buddy._target=e;buddy._mag=30;buddy._burst_left=1;buddy._fire_cooldown=0
+    buddy._rig.set_pose_named("relaxed")
+    for i in 60:buddy._rig.update(1.0/60,0)
+    var ammo:=buddy._mag
+    buddy._tick_firing(.1)
+    ok(buddy._mag==ammo,"muzzle not aligned during carry/turn cannot spend a sideways shot")
     e.free();buddy.free()
     print("[CUES-VISION] checks=%d failed=%d"%[checks,failed]);get_tree().quit(failed)

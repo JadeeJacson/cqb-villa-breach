@@ -13,7 +13,7 @@ func _ready() -> void:
     var floor_body:=StaticBody3D.new();add_child(floor_body)
     var cs:=CollisionShape3D.new();var box:=BoxShape3D.new();box.size=Vector3(80,.2,80);cs.shape=box;cs.position.y=-.1;floor_body.add_child(cs)
     var fm:=MeshInstance3D.new();var mesh:=BoxMesh.new();mesh.size=box.size;fm.mesh=mesh;fm.position.y=-.1;fm.material_override=Effects.mat(Color(.21,.27,.32));floor_body.add_child(fm)
-    bodies=[Buddy.new(),Buddy.new()] if turning else [Enemy.new(),Hostage.new()]
+    bodies.assign([Buddy.new(),Buddy.new()] if turning else [Enemy.new(),Hostage.new()])
     for i in bodies.size():
         bodies[i].position.x=-1.05 if i==0 else 1.05;add_child(bodies[i]);bodies[i].set_process(false);bodies[i].set_physics_process(false)
         bodies[i].velocity=Vector3(0,-1,0);bodies[i].move_and_slide()
@@ -28,7 +28,7 @@ func _restraint(delta:float) -> void:
     var enemy:Enemy=bodies[0];var hostage:Hostage=bodies[1]
     if elapsed>=1.0 and previous<1:enemy._surrender();previous=1
     if elapsed>=8.0 and previous<2:enemy.arrest();hostage.rescue();previous=2
-    enemy._update_rig(delta);hostage._rig.update(delta,0)
+    enemy._update_rig(delta);hostage._rig.update(delta,0);hostage._sync_blindfold()
     var phase:String=enemy._rig.restraint.phase()
     label.text="M3 / SURRENDER > RESTRAINT / HOSTAGE STAYS BOUND\nEnemy: "+phase+" / Hostage: "+hostage._rig.restraint.phase()+"\nActual production actors + real physical weapon drop / controlled inputs\nRule protection is immediate; visible pose completes separately"
     var center:=Vector3(0,.85,0)

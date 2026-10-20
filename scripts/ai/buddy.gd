@@ -321,13 +321,14 @@ func _process(delta: float) -> void:
         _player = get_tree().get_first_node_in_group("player") as Player
         if _player == null:
             return
-    _update_gun_aim(delta)
     _update_order_label()
 
 
 ## 逻辑层（固定物理帧）：扫敌、命令、走位、开火 —— move_and_slide 只该在这里调。
 ## 倒地流血仍在 _process（那是计时器，不涉及移动；回归也是直接驱动它的）。
 func _physics_process(delta: float) -> void:
+    if not is_dead and not is_downed:
+        _update_gun_aim(delta)
     _update_rig(delta) # fixed-step skin, hitboxes and actual visual sight direction
     if is_dead or is_downed or _player == null or not is_instance_valid(_player):
         return
@@ -1010,6 +1011,8 @@ func _tick_firing(_delta: float) -> void:
     if not is_instance_valid(_target) or not _target.can_be_engaged():
         _drop_target()
         return
+    if _rig != null and not _rig.weapon_aligned(_target.global_position + Vector3.UP * 1.15):
+        return # finish visible raise/turn before spending a shot
     _fire_cooldown -= _delta
     if _fire_cooldown > 0.0:
         return
@@ -1212,7 +1215,7 @@ func _update_order_label() -> void:
 # ============================================================
 
 func _update_gun_aim(delta: float) -> void:
-    var engaged := _target != null and not _target.is_dead and _has_los
+    var engaged := _target != null and is_instance_valid(_target) and not _target.is_dead and _has_los
     _engaged = engaged
     var pitch := 0.0
     if engaged:

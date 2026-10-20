@@ -522,13 +522,9 @@ func _part(mat: StandardMaterial3D, size: Vector3, pos: Vector3) -> MeshInstance
 #  感知
 # ============================================================
 
-## 画面层（每渲染帧）：关节树、受击后仰、枪口朝向 —— 只管"看起来"，不动逻辑。
-func _process(delta: float) -> void:
-    # 关节树每帧都要走，所以放在**所有提前返回之前**。
-    if state == State.DEAD or state == State.ARRESTED:
-        return
-    if _player != null and is_instance_valid(_player):
-        _update_gun_aim(delta)
+## Rendering does not advance root facing, aim inputs or the visible skeleton.
+func _process(_delta: float) -> void:
+    pass
 
 
 ## 逻辑层（固定 60Hz 物理帧）：感知、状态机、寻路与 move_and_slide。
@@ -536,6 +532,8 @@ func _process(delta: float) -> void:
 ## 物理与导航避让回调对不上拍），144Hz 显示器上每秒的射线/寻路请求还是 60Hz 的 2.4 倍。
 func _physics_process(delta: float) -> void:
     _apply_flinch(delta)
+    if state not in [State.DEAD, State.ARRESTED]:
+        _update_gun_aim(delta)
     _update_rig(delta) # fixed-step source for visible head/LOS and hitbox poses
     if state == State.DEAD or state == State.ARRESTED:
         return
@@ -1323,6 +1321,8 @@ func _tick_firing(delta: float) -> void:
         return
     if not _has_los:
         return
+    if _rig != null and not _rig.weapon_aligned(_tgt_eye()):
+        return # no sideways shots while feet/hips/weapon are still turning
     _fire_one_shot()
     _mag -= 1
     _burst_left -= 1
@@ -2601,7 +2601,7 @@ func _update_gun_aim(delta: float) -> void:
         _aim_pitch = rad_to_deg(-0.18)
         _set_gun_pitch(deg_to_rad(-0.18), delta * 6.0)
         return
-    if state == State.COMBAT:
+    if state == State.COMBAT and _has_los:
         var t := _tgt()
         if t != null and is_instance_valid(t) and not t.is_dead:
             var to_p := _tgt_eye() - _muzzle.global_position
@@ -2686,6 +2686,11 @@ func _update_rig(delta: float) -> void:
 ## 只在名字真的变了时才 set_pose：那函数会 bump 版本号并重启平滑，每帧无脑调
 ## 会把关节树的「静止即跳过」早退废掉（十几个角色 × 20 个关节）。
 func _sync_pose() -> void:
+    # Gameplay state is authoritative even when a save/fixture/system restores
+    # it directly rather than going through _rebel/_die. Never let an old
+    # surrender timeline keep overriding an armed combat pose.
+    if state not in [State.SURRENDER, State.ARRESTED] and _rig.restraint.mode != "none":
+        _rig.cancel_restraint()
     var want := "relaxed"
     match state:
         State.COMBAT:

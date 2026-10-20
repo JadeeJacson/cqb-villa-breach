@@ -72,6 +72,15 @@ func gaze_forward() -> Vector3:
     if actor==null:return -global_basis.z
     var sk:Skeleton3D=actor.skeleton
     return (sk.global_basis*sk.get_bone_global_pose(sk.find_bone("head")).basis.z).normalized()
+func weapon_aligned(point:Vector3,tolerance_degrees:float=12.0) -> bool:
+    if actor==null or restraint.mode!="none":return false
+    var sk:Skeleton3D=actor.skeleton
+    var hand:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
+    var muzzle:=sk.to_global(hand*_muzzle_in_hand)
+    var to:=point-muzzle
+    if to.length_squared()<.0001:return false
+    var barrel:Vector3=(sk.global_basis*hand.basis.y).normalized()
+    return barrel.dot(to.normalized())>=cos(deg_to_rad(tolerance_degrees))
 func gaze_origin() -> Vector3:
     if actor==null:return global_position+Vector3.UP*1.55
     var sk:Skeleton3D=actor.skeleton

@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+RESTRAINT_INTEGRATION rule protection immediate before animation: true
+RESTRAINT_INTEGRATION weapon still held only while lowering: true
+RESTRAINT_INTEGRATION no premature physical drop: true
+RESTRAINT_INTEGRATION actual drop confirmed before raising hands: true
+RESTRAINT_ONE_METRIC hip=(0.0, 0.639229, -0.11156) knees=(-0.177018, 0.227248, 0.047037) / (0.135575, 0.499235, 0.360244)
+RESTRAINT_INTEGRATION single knee visibly precedes second knee: true
+RESTRAINT_INTEGRATION full kneel reaches hold: true
+RESTRAINT_INTEGRATION drop generated exactly once: true
+RESTRAINT_INTEGRATION both knees near ground not through floor: true
+RESTRAINT_INTEGRATION hands visibly raised in kneeling surrender: true
+RESTRAINT_INTEGRATION both knees near ground not through floor: true
+RESTRAINT_INTEGRATION hands visibly raised in kneeling surrender: true
+RESTRAINT_INTEGRATION arrest rule protection immediate: true
+RESTRAINT_INTEGRATION cuff wrists move continuously without teleport: true
+RESTRAINT_INTEGRATION wrists together behind: true
+RESTRAINT_INTEGRATION cuffed hands actually behind native torso: true
+RESTRAINT_INTEGRATION presentation does not move gameplay body: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+RESTRAINT_INTEGRATION early arrest completes without gun behind back 0.0: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+RESTRAINT_INTEGRATION early arrest completes without gun behind back 0.25: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+RESTRAINT_INTEGRATION early arrest completes without gun behind back 1.5: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+RESTRAINT_INTEGRATION authoritative combat restore cancels stale surrender writer: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+RESTRAINT_INTEGRATION blindfold follows actual native eyes, not legacy above-head offset: true
+RESTRAINT_INTEGRATION hostage uses native skinned kneeling-bound rig: true
+RESTRAINT_INTEGRATION hostage starts actually kneeling: true
+RESTRAINT_INTEGRATION rescue starts rise once: true
+RESTRAINT_INTEGRATION rescued hostage stands without uncuff: true
+RESTRAINT_INTEGRATION standing bound visible body and wrist position: true
+RESTRAINT_INTEGRATION rescued target protection preserved: true
+RESTRAINT_INTEGRATION escort locomotion keeps hands behind together: true
+[RESTRAINT-INTEGRATION] checks=28 failed=0

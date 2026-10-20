@@ -24,6 +24,7 @@ func run() -> void:
     for i in 114:body._update_rig(1.0/60)
     print("RESTRAINT_ONE_METRIC hip=",S.point(sk,"pelvis")," knees=",S.point(sk,"lowerleg01.R")," / ",S.point(sk,"lowerleg01.L"))
     ok(S.point(sk,"lowerleg01.R").y+.08<S.point(sk,"lowerleg01.L").y,"single knee visibly precedes second knee")
+    ok(S.point(sk,"lowerleg01.R").y<.16,"single kneeling knee actually near floor, not hovering above it")
     for i in 90:body._update_rig(1.0/60)
     ok(rig.restraint.phase()=="surrender_hold","full kneel reaches hold")
     ok(body._gun_world==gun,"drop generated exactly once")
@@ -49,14 +50,32 @@ func run() -> void:
         ok(e.state==Enemy.State.ARRESTED and not e._gun.visible and e._rig.restraint.mode=="cuffed","early arrest completes without gun behind back "+str(early))
         var drop=e._gun_world;e.free()
         if is_instance_valid(drop):drop.free()
+    var restored:=Enemy.new();add_child(restored);restored.set_process(false);restored.set_physics_process(false)
+    restored._update_rig(.016);restored._surrender()
+    for i in 180:restored._update_rig(1.0/60)
+    restored.state=Enemy.State.COMBAT
+    for i in 90:restored._update_rig(1.0/60)
+    ok(restored._rig.restraint.mode=="none" and restored._rig.pose_name()=="aim","authoritative combat restore cancels stale surrender writer")
+    restored.free()
     var h:=Hostage.new();add_child(h);h.set_process(false);h.set_physics_process(false)
-    h._rig.update(.016,0)
+    h._rig.update(.016,0);h._sync_blindfold()
+    var eyes:Vector3=(S.point(h._rig.actor.skeleton,"eye.L")+S.point(h._rig.actor.skeleton,"eye.R"))*.5
+    ok(h._band.global_position.distance_to(h._rig.actor.skeleton.to_global(eyes))<.001,"blindfold follows actual native eyes, not legacy above-head offset")
     ok(h._rig.actor!=null and h._rig.restraint.mode=="tied","hostage uses native skinned kneeling-bound rig")
     var hsk:Skeleton3D=h._rig.actor.skeleton
     ok(S.point(hsk,"pelvis").y<.5,"hostage starts actually kneeling")
     var hp:=h.hp;h.rescue();h.rescue()
     ok(h.state==Hostage.State.RESCUED and h._rig.restraint.mode=="rise","rescue starts rise once")
-    for i in 135:h._rig.update(1.0/60,0)
+    var worst_support:=0.0
+    for i in 135:
+        h._rig.update(1.0/60,0)
+        var minimum:=INF
+        for side:String in ["L","R"]:
+            minimum=minf(minimum,minf(S.point(hsk,"lowerleg01."+side).y-.15,S.point(hsk,"foot."+side).y-.085))
+        if minimum>worst_support:
+            print("RISE_SUPPORT_BAD frame=",i," progress=",h._rig.restraint.sample().stand_up," minimum=",minimum," knees=",S.point(hsk,"lowerleg01.R"),S.point(hsk,"lowerleg01.L")," feet=",S.point(hsk,"foot.R"),S.point(hsk,"foot.L"))
+        worst_support=maxf(worst_support,minimum)
+    ok(worst_support<.003,"bound rise always has planted foot or grounded knee, never both boots floating")
     ok(h._rig.restraint.mode=="standing_bound" and h._rig.restraint.bound,"rescued hostage stands without uncuff")
     ok(S.point(hsk,"pelvis").y>.9 and S.point(hsk,"wrist.R").z<S.point(hsk,"pelvis").z-.08,"standing bound visible body and wrist position")
     h.take_damage(999,true,Vector3.ZERO)

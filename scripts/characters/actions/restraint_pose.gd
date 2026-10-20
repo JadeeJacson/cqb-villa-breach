@@ -12,7 +12,7 @@ func build(sk:Skeleton3D,cache:Dictionary) -> void:
         S.apply(sk,cache.ready_idle if key!="both" else cache.kneel_hands_up)
         var hip:=sk.find_bone("pelvis")
         if key=="one":
-            var p:=sk.get_bone_pose_position(hip);p.y-=.305;p.z-=.045
+            var p:=sk.get_bone_pose_position(hip);p.y-=.425;p.z-=.045
             sk.set_bone_pose_position(hip,p);sk.force_update_all_bone_transforms()
             for side:String in ["R","L"]:
                 var f:=sk.get_bone_global_pose(sk.find_bone("foot."+side))
@@ -47,20 +47,42 @@ func apply(sk:Skeleton3D,sample:Dictionary,entry:Array[Transform3D],entry_feet:D
         else:b="one";mix=sample.one_knee
     elif mode in ["tied","cuffed"]:a="both";b="both"
     elif mode=="cuff":a="entry";b="both";mix=sample.cuff_body
-    elif mode in ["rise","standing_bound"]:a="both";b="stand";mix=sample.stand_up
+    elif mode in ["rise","standing_bound"]:
+        var rise:float=sample.stand_up
+        if rise<.40:a="both";b="one";mix=smoothstep(0,.40,rise)
+        elif rise<.85:a="one";b="stand";mix=smoothstep(.40,.85,rise)
+        else:a="stand";b="stand";mix=smoothstep(.85,1.0,rise)
     var pa:Array=entry if a=="entry" else poses[a]
     var pb:Array=poses[b]
     for i in sk.get_bone_count():
         sk.set_bone_pose_rotation(i,pa[i].basis.get_rotation_quaternion().slerp(pb[i].basis.get_rotation_quaternion(),mix))
         sk.set_bone_pose_position(i,pa[i].origin.lerp(pb[i].origin,mix))
     sk.force_update_all_bone_transforms()
+    var goals:Dictionary={}
     for side:String in ["L","R"]:
         var fa:Transform3D=entry_feet[side] if a=="entry" else feet[a][side]
         var fb:Transform3D=feet[b][side]
+        # Supported rise: first plant the forward foot while the other knee
+        # stays down, rise over that foot, then bring it back only AFTER the
+        # rear foot has landed. Never levitate both boots together.
+        if mode in ["rise","standing_bound"] and sample.stand_up>=.40:
+            if sample.stand_up<.85 and side=="L":fa=feet.one.L;fb=fa
+            elif sample.stand_up>=.85 and side=="L":fa=feet.one.L;fb=feet.stand.L
         var goal:=fa.interpolate_with(fb,mix)
-        # The lifting foot clears the ground before moving; support foot stays
-        # planted. Endpoint changes are explicit and no bone is stretched.
         if fa.origin.distance_to(fb.origin)>.06:goal.origin.y+=sin(PI*mix)*.055
+        goals[side]=goal
+    var lower:=0.0
+    for side:String in ["L","R"]:
+        var goal:Transform3D=goals[side]
+        var upper:=S.point(sk,"upperleg01."+side);var knee:=S.point(sk,"lowerleg01."+side);var ankle:=S.point(sk,"foot."+side)
+        var reach:=upper.distance_to(knee)+knee.distance_to(ankle)-.003
+        var flat:=Vector2(upper.x-goal.origin.x,upper.z-goal.origin.z).length_squared()
+        lower=maxf(lower,upper.y-goal.origin.y-sqrt(maxf(.001,reach*reach-flat)))
+    if lower>0:
+        var i:=sk.find_bone("pelvis");var p:=sk.get_bone_pose_position(i);p.y-=minf(.08,lower)
+        sk.set_bone_pose_position(i,p);sk.force_update_all_bone_transforms()
+    for side:String in ["L","R"]:
+        var goal:Transform3D=goals[side]
         S.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,goal,Vector3(goal.origin.x,.08,.85))
     var hip:=S.point(sk,"pelvis")
     for side:String in ["L","R"]:

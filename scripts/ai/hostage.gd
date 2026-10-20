@@ -86,6 +86,7 @@ func order_evac(to: Vector3, radius: float = EVAC_ARRIVE) -> void:
 func _physics_process(delta: float) -> void:
     if _rig != null:
         _rig.update(delta, Vector2(velocity.x, velocity.z).length())
+        _sync_blindfold()
     if not evacuating or evacuated or state != State.RESCUED:
         return
     if _rig.restraint.mode == "rise":
@@ -230,7 +231,7 @@ func _build_body() -> void:
     # 蒙眼布：一眼看出他不是持枪的人
     _band = MeshInstance3D.new()
     var bm := BoxMesh.new()
-    bm.size = Vector3(0.30, 0.07, 0.30)
+    bm.size = Vector3(0.22, 0.045, 0.18)
     _band.mesh = bm
     _band.material_override = tape
     _band.name = "Blindfold"
@@ -307,3 +308,12 @@ func take_damage(amount: float, is_head: bool, _from: Vector3,
         _die()
 
 
+
+
+func _sync_blindfold() -> void:
+    if _band == null or not _band.visible:
+        return
+    var sk: Skeleton3D = _rig.actor.skeleton
+    var left := sk.get_bone_global_pose(sk.find_bone("eye.L")).origin
+    var right := sk.get_bone_global_pose(sk.find_bone("eye.R")).origin
+    _band.global_position = sk.to_global((left + right) * .5)
