@@ -43,7 +43,10 @@ func run()->void:
  check(bridge.resolve_part('limb_leg',near)=='shin_L','legacy limb side/segment resolved by current world hit')
  check(bridge.resolve_part('torso',Vector3.ZERO)=='chest','legacy torso maps chest')
  var context:Dictionary=Presenter.make_context(Vector3(1,0,0),false,'torso',{},0.0)
+ check(bridge.present({'velocity':Vector3.ZERO,'seed':'bad'})=='invalid_release_seed' and rag.state=='animated','bad variation seed preserves animated state')
  check(bridge.present(context)=='','death starts once')
+ check(starts[0].release_seed is int,'fallback seed published with event')
+ var first_seed:int=starts[0].release_seed
  check(bridge.present(context)=='already_presented','duplicate lethal callback ignored')
  var guns:=0
  for child in world.get_children():
@@ -60,6 +63,7 @@ func run()->void:
  aft=Aftermath.new();world.add_child(aft);aft.bind(rag);bridge=Presenter.new();actor.add_child(bridge)
  check(bridge.set_up(rag,actor,world,Budget.new(),aft,'external',func(origin):pools.append(origin))=='','second setup')
  check(bridge.present(context)=='','second death')
+ check(bridge._context.release_seed is int and bridge._context.release_seed!=first_seed,'separate deaths do not all use constant fallback seed')
  rag.freeze('presentation_settled');check(pools.size()==1 and not aft.pool_created,'external pool requested exactly once, local pool suppressed')
  check(not rag.freeze('natural') and pools.size()==1,'repeated freeze cannot duplicate pool')
  world.free();finish()

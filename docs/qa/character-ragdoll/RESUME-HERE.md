@@ -1,3 +1,16 @@
+# 最新接续：阶段21低速倒地变化
+
+PR #29继续保持draft，不合并、不改main或并行动作资源。
+- 新入口 `scenes/labs/character_death_release_showcase.tscn`：原版/新版本同站姿同正面射线，三种seed完整倒地、掉枪与血泊；R换下一seed重来。
+- 先读 `OPTIMIZATION-21.md` 与接线契约新增低速变化段落；13套限定回归日志见 `logs/stage21/`。
+- 本轮收窄低速髋侧向张开，给膝/腰微量非对称松弛和时差，保留移动/强命中主导权。不要宣称每次随机前后倒或无穿模。
+- 六参begin_death默认null兼容旧调用；Presenter默认启用，可variation=false回退。事件要给不同整数seed，缺省会生成并发布release_seed。
+- PhysicalBone3D的6DOF angular_limit属性是**度**，不是PhysicsServer的弧度。不要再次把deg_to_rad结果直接写入这些属性。
+- 不修改生产Enemy/Buddy/Hitboxes/project.godot/移动动作/模型资产；原先所有依赖后排规则不变。
+
+---
+## 以下为阶段20交接记录
+
 # 最新接续：阶段15–20已完成（新角色独立模块）
 
 当前后续PR #29，main未改；原PR26历史已合并。不要按下方历史快照误认为阶段14是最新。

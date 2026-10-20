@@ -109,7 +109,7 @@ func shoot(index:int,lethal:bool=true)->bool:
   if row.reaction.hit(part,direction,4.0)=='':stats.hit_reactions+=1
   return true
  var context:Dictionary=Presenter.make_context(row.velocity,info.is_head,info.ragdoll_part,{'position':hit.position,'direction':direction},2.4)
- context['bone_motion']=row.motion;context['seed']=20261020+index
+ context['bone_motion']=row.motion;context['seed']=row.get('seed',20261020+index);context['variation']=row.get('variation',true)
  row.zones.set_active(false)
  var failure:String=row.presenter.present(context)
  if not failure.is_empty():row.zones.set_active(true);push_error('SHOWCASE_HIT '+failure);return false

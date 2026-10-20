@@ -2,6 +2,9 @@ extends Node
 ## Standalone death-only adapter. No gameplay damage, navigation or SoundBus calls.
 ## Configuration is versioned separately from the MPFB mesh / future V3 mapping.
 signal frozen(reason: String)
+const Release=preload("res://scripts/characters/ragdoll/death_release.gd")
+var release_choice:Dictionary={}
+var _release_pending := false
 const JointDamping=preload("res://scripts/characters/ragdoll/joint_damping.gd")
 var _damping_pairs:Array=[]
 # Private bit for the isolated death laboratory, not a production layer migration.
@@ -292,7 +295,7 @@ func bind_animation_tree(source: AnimationTree) -> String:
     animation_tree = source
     return ""
 
-func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: Vector3, bone_motion: Dictionary = {}) -> String:
+func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: Vector3, bone_motion: Dictionary = {}, release_seed: Variant = null) -> String:
     if state != "animated":
         return "not_animated"
     if not bodies.has(part) or not velocity.is_finite() or not impulse.is_finite() or not world_hit.is_finite():
@@ -306,6 +309,7 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
             if not row is Dictionary:return "invalid_motion"
             if not row.get("linear") is Vector3 or not row.get("angular") is Vector3:return "invalid_motion"
             if not row.linear.is_finite() or not row.angular.is_finite():return "invalid_motion"
+    if release_seed != null and not release_seed is int:return "invalid_release_seed"
     # Validate before touching either animation writer; failed hits preserve locomotion.
     if animation_tree != null:
         if not is_instance_valid(animation_tree) or not animation_tree.is_inside_tree() or animation_tree.get_node_or_null(animation_tree.anim_player) != animation_player:
@@ -315,6 +319,8 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
     animation_player.active = false
     skeleton.force_update_all_bone_transforms()
     _bind_joints_current_pose()
+    release_choice = {} if release_seed == null else Release.plan(release_seed,velocity,impulse)
+    Release.apply_limits(self,release_choice)
     _base_pose.clear()
     for i in skeleton.get_bone_count():
         _base_pose.append(skeleton.get_bone_pose(i))
@@ -328,6 +334,7 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
         body.angular_velocity = row.get("angular", Vector3.ZERO)
     var hit: PhysicalBone3D = bodies[part]
     hit.apply_impulse(impulse, world_hit - hit.global_position)
+    _release_pending = not release_choice.is_empty()
     elapsed = 0.0
     rest_elapsed = 0.0
     stop_reason = ""
@@ -341,6 +348,10 @@ func _physics_process(delta: float) -> void:
     for pair in _damping_pairs:
         if pair[2]>0.0:JointDamping.apply_pair(pair[0],pair[1],pair[2],delta)
     elapsed += delta
+    # PhysicalBone inertia is populated after its first server step.
+    if _release_pending and elapsed >= float(release_choice.delay):
+        Release.apply_release(self,release_choice)
+        _release_pending = false
     var resting := true
     for body: PhysicalBone3D in bodies.values():
         if body.linear_velocity.length() >= REST_LINEAR or body.angular_velocity.length() >= REST_ANGULAR:
@@ -373,6 +384,7 @@ func _resolved_pose() -> Array[Transform3D]:
 func freeze(reason: String = "manual") -> bool:
     if state != "simulating":
         return false
+    _release_pending = false
     var poses := _resolved_pose()
     simulator.active = false
     simulator.physical_bones_stop_simulation()

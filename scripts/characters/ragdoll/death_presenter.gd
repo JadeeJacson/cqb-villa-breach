@@ -74,9 +74,17 @@ func present(context:Dictionary)->String:
  if not context.has('position'):hit=_part_center(part)
  var motion=context.get('bone_motion',{})
  if not motion is Dictionary:return 'invalid_bone_motion'
- var failure:String=rag.begin_death(velocity,part,impulse,hit,motion)
+ var release_seed:Variant=null
+ if bool(context.get('variation',true)):
+  if context.has('seed'):
+   if not context.seed is int:return 'invalid_release_seed'
+   release_seed=context.seed
+  else:
+   # Independent per-death fallback; production callers should supply a recorded event seed.
+   var rng:=RandomNumberGenerator.new();rng.randomize();release_seed=rng.randi()
+ var failure:String=rag.begin_death(velocity,part,impulse,hit,motion,release_seed)
  if not failure.is_empty():return failure
- started=true;_context=context.duplicate(true);_context['resolved_part']=part
+ started=true;_context=context.duplicate(true);_context['resolved_part']=part;_context['release_seed']=release_seed
  budget.admit(rag)
  if weapon_releaser.is_valid():
   var released=weapon_releaser.call(actor,world,velocity,int(context.get('seed',1)))

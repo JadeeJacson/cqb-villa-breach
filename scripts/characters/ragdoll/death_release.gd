@@ -1,0 +1,60 @@
+extends RefCounted
+## Optional low-speed presentation release. Own RNG, no root impulse / pose warp.
+## Small equal/opposite joint torque impulses model asymmetric residual support release.
+static func plan(seed_value:int,velocity:Vector3,impact:Vector3)->Dictionary:
+ var speed:=Vector2(velocity.x,velocity.z).length()
+ var gain:=clampf(1.0-speed/.55,0,1)*clampf(1.0-absf(velocity.y)/.5,0,1)
+ if gain<=.001:return {}
+ gain*=1.0/(1.0+impact.length()/8.0)
+ var rng:=RandomNumberGenerator.new();rng.seed=seed_value
+ return {'seed':seed_value,'gain':gain,'support_left':rng.randf()<.5,'lean':rng.randf_range(-1.0,1.0),'roll':rng.randf_range(-1.0,1.0),'knee':rng.randf_range(.035,.075),'waist':rng.randf_range(.055,.11),'lateral_deg':rng.randf_range(11.0,18.0),'delay':rng.randf_range(.035,.12)}
+static func apply_limits(controller:Node,choice:Dictionary)->void:
+ if choice.is_empty():return
+ # A standing hip is not a spherical shoulder: limit ADDITIONAL lateral splay,
+ # preserving the existing stance and sagittal flexion. Derive axes from actual joint frame.
+ var side_axis:Vector3=controller.skeleton.global_basis.z.normalized()
+ for part in ['thigh_L','thigh_R']:
+  var body:PhysicalBone3D=controller.bodies[part]
+  var frame:Basis=body.global_basis*Basis.from_euler(body.joint_rotation)
+  var dots:=[absf(frame.x.dot(side_axis)),absf(frame.y.dot(side_axis)),absf(frame.z.dot(side_axis))]
+  var index:int=dots.find(dots.max())
+  # Do not clamp the twist axis if the rig is already in a non-standing pose.
+  if index==1 or dots[index]<.75:continue
+  var axis:String=['x','y','z'][index]
+  # PhysicalBone3D inspector properties are DEGREES (server API uses radians).
+  var prefix:='joint_constraints/'+axis+'/'
+  var lower:float=body.get(prefix+'angular_limit_lower')
+  var upper:float=body.get(prefix+'angular_limit_upper')
+  var target:float=choice.lateral_deg
+  body.set(prefix+'angular_limit_lower',lerpf(lower,maxf(lower,-target),choice.gain))
+  body.set(prefix+'angular_limit_upper',lerpf(upper,minf(upper,target),choice.gain))
+static func bounded_impulse(torque:Vector3,relative:Vector3,inverse:Basis)->Vector3:
+ # For scale k<=1: positive deltaE <= k*linear + k^2*quadratic <= .15 J.
+ var linear:=maxf(0.0,relative.dot(torque))
+ var quadratic:=maxf(0.0,.5*torque.dot(inverse*torque))
+ var energy_bound:=linear+quadratic
+ return torque*(.15/energy_bound) if energy_bound>.15 else torque
+static func couple(child:PhysicalBone3D,parent:PhysicalBone3D,torque:Vector3)->void:
+ # Presentation assist, not passive damping. Bound added angular energy per couple.
+ var a:=PhysicsServer3D.body_get_direct_state(child.get_rid())
+ var b:=PhysicsServer3D.body_get_direct_state(parent.get_rid())
+ if a==null or b==null or torque.is_zero_approx():return
+ var ia:Basis=a.inverse_inertia_tensor
+ var ib:Basis=b.inverse_inertia_tensor
+ var inverse:=Basis(ia.x+ib.x,ia.y+ib.y,ia.z+ib.z)
+ torque=bounded_impulse(torque,a.angular_velocity-b.angular_velocity,inverse)
+ # Equal/opposite impulses: no external linear or angular impulse from this couple.
+ PhysicsServer3D.body_apply_torque_impulse(child.get_rid(),torque)
+ PhysicsServer3D.body_apply_torque_impulse(parent.get_rid(),-torque)
+static func apply_release(controller:Node,choice:Dictionary)->void:
+ if choice.is_empty():return
+ var basis:Basis=controller.skeleton.global_basis.orthonormalized()
+ var lean:Vector3=basis.x*float(choice.lean)+basis.z*float(choice.roll)*.6
+ couple(controller.bodies.chest,controller.bodies.pelvis,lean*float(choice.waist)*float(choice.gain))
+ for side in ['L','R']:
+  var shin:PhysicalBone3D=controller.bodies['shin_'+side]
+  var thigh:PhysicalBone3D=controller.bodies['thigh_'+side]
+  var hinge_axis:Vector3=(shin.global_basis*Basis.from_euler(shin.joint_rotation)).z.normalized()
+  var preferred:bool=(side=='L')==bool(choice.support_left)
+  var magnitude:float=choice.knee*choice.gain*(1.0 if preferred else .25)
+  couple(shin,thigh,-hinge_axis*magnitude)

@@ -1,0 +1,72 @@
+extends SceneTree
+const Release=preload('res://scripts/characters/ragdoll/death_release.gd')
+const Character=preload('res://scripts/characters/v2/character_v2.gd')
+const Rag=preload('res://scripts/characters/ragdoll/character_ragdoll.gd')
+var checks:=0
+var failures:=0
+func check(ok:bool,label:String)->void:
+ checks+=1
+ if not ok:failures+=1;print('FAIL ',label)
+func _initialize()->void:call_deferred('run')
+func run()->void:
+ seed(9182);var before:=randf();var after_expected:=randf();seed(9182);check(randf()==before,'global RNG baseline')
+ var sample:Dictionary=Release.plan(100,Vector3.ZERO,Vector3(0,0,2.4))
+ check(randf()==after_expected,'own RNG does not consume global sequence')
+ check(sample==Release.plan(100,Vector3.ZERO,Vector3(0,0,2.4)),'same seed reproduces input parameters')
+ check(sample!=Release.plan(101,Vector3.ZERO,Vector3(0,0,2.4)),'different seeds vary input parameters')
+ for velocity in [Vector3(.55,0,0),Vector3(-1.8,0,0),Vector3(0,0,1.4),Vector3(0,0,-1),Vector3(0,.5,0)]:
+  check(Release.plan(1,velocity,Vector3.ZERO).is_empty(),'moving / falling path unchanged '+str(velocity))
+ check(Release.plan(1,Vector3.ZERO,Vector3(0,0,40)).gain<sample.gain,'strong impact dominates release')
+ for value in 64:
+  var choice:Dictionary=Release.plan(value,Vector3.ZERO,Vector3(0,0,2.4))
+  check(choice.gain>0 and choice.gain<=1,'gain bounded')
+  check(absf(choice.lean)<=1 and absf(choice.roll)<=1,'lean bounded')
+  check(choice.knee>=.035 and choice.knee<=.075 and choice.waist>=.055 and choice.waist<=.11,'small impulse parameters')
+  check(choice.lateral_deg>=11 and choice.lateral_deg<=18,'hip range bounded')
+  check(choice.delay>=.035 and choice.delay<=.12,'release timing bounded')
+ for inertia in [.1,1.0,10.0,100.0]:
+  var inv:=Basis.IDENTITY.scaled(Vector3.ONE*inertia)
+  for velocity in [Vector3.ZERO,Vector3(3,1,-2),Vector3(-7,4,8)]:
+   for request in [Vector3.ZERO,Vector3(.1,.05,-.02),Vector3(20,-10,8)]:
+    var impulse:=Release.bounded_impulse(request,velocity,inv)
+    var energy:float=velocity.dot(impulse)+.5*impulse.dot(inv*impulse)
+    check(impulse.is_finite() and impulse.length()<=request.length()+.00001,'couple never amplifies request')
+    check(energy<=.15001,'added energy <= .15 J per couple')
+ var world:=Node3D.new();root.add_child(world)
+ var ground:=StaticBody3D.new();var cs:=CollisionShape3D.new();var shape:=BoxShape3D.new();shape.size=Vector3(30,.3,30);cs.shape=shape;ground.add_child(cs);ground.position.y=-.15;world.add_child(ground)
+ var finals:=[]
+ for value in [-1,100,101,102]:
+  var actor=Character.new();world.add_child(actor);actor.position.y=.015;await process_frame
+  actor.animation_player.pause();actor.animation_player.seek(.37,true)
+  var rag=Rag.new();actor.add_child(rag);check(rag.configure(actor.skeleton,actor.animation_player)=='','configure rig')
+  var hit:Vector3=(actor.skeleton.global_transform*actor.skeleton.get_bone_global_pose(rag.bodies.chest.get_bone_id())*rag.bodies.chest.body_offset).origin
+  check(rag.begin_death(Vector3.ZERO,'chest',Vector3.BACK*2.4,hit,{},'bad')=='invalid_release_seed' and rag.state=='animated' and actor.animation_player.active,'invalid seed preserves animation')
+  var expected:Vector3=rag.bodies.pelvis.global_position
+  check(rag.begin_death(Vector3.ZERO,'chest',Vector3.BACK*2.4,hit,{},null if value==-1 else value)=='','begin death')
+  check(rag.bodies.pelvis.global_position.distance_to(expected)<.001,'release does not teleport root / pose')
+  check(rag.release_choice.is_empty()==(value==-1),'legacy opt-out exact path')
+  if value!=-1:
+   for part in ['thigh_L','thigh_R']:
+    var body:PhysicalBone3D=rag.bodies[part]
+    var frame:Basis=body.global_basis*Basis.from_euler(body.joint_rotation)
+    var index:int=0 if absf(frame.x.dot(actor.skeleton.global_basis.z))>absf(frame.z.dot(actor.skeleton.global_basis.z)) else 2
+    var axis:String=['x','y','z'][index]
+    var upper:float=body.get('joint_constraints/'+axis+'/angular_limit_upper')
+    check(upper>11 and upper<25,'narrowed lateral limit on actual hip frame')
+  for frame in 245:
+   await physics_frame
+   if frame%30==0:
+    for body:PhysicalBone3D in rag.bodies.values():
+     check(body.global_position.is_finite() and body.linear_velocity.length()<20 and body.angular_velocity.length()<100,'bounded simulation '+str(value))
+  check(not rag._release_pending,'one-shot release consumed')
+  check(rag.state=='frozen','bounded final simulation time')
+  var pelvis:Vector3=(actor.skeleton.global_transform*actor.skeleton.get_bone_global_pose(rag.bodies.pelvis.get_bone_id())*rag.bodies.pelvis.body_offset).origin
+  var head:Vector3=(actor.skeleton.global_transform*actor.skeleton.get_bone_global_pose(rag.bodies.head.get_bone_id())*rag.bodies.head.body_offset).origin
+  check(pelvis.y<.5 and head.y<.5,'body finishes grounded')
+  finals.append(pelvis);print('RELEASE_FINAL seed=',value,' pelvis=',pelvis,' head=',head,' reason=',rag.stop_reason)
+  actor.free();await process_frame
+ var spread:float=finals[1].distance_to(finals[2])
+ check(spread>.01,'different seeds alter physical output; visual quality reviewed separately')
+ print('RELEASE_SPREAD ',spread)
+ world.free();await process_frame
+ print('DEATH_RELEASE ',checks,' checks / ',failures,' failures');quit(1 if failures else 0)
