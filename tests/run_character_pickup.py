@@ -4,6 +4,11 @@ import argparse, hashlib, json, os, re, shutil, subprocess, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SPECS=[('compile',66),('action_refinement',87),('stage6_feedback',212),('restraint_timeline',37),('restraint_integration',36),('cues_vision',17),('lean_linkage',50),('pose_feedback',68),('verify',124),('weapon_pickup',47),('foundation',109),('real_toss',0)]
+def real_toss_completed(text: str) -> bool:
+    # Completion is one exact log line, not necessarily the last line: Godot
+    # may print an ObjectDB warning afterward. Warnings remain counted/reported.
+    return bool(re.search(r"(?m)^\[PICKUP-PREVIEW\] complete state=3 reason=[ \t]*$", text))
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--godot',default=os.getenv('GODOT','godot'));p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     godot=shutil.which(a.godot)
@@ -24,7 +29,7 @@ def main():
             except subprocess.TimeoutExpired:pass
         text=log.read_text();errors=len(re.findall(r'(?m)^(?:SCRIPT ERROR:|ERROR:)',text));warnings=len(re.findall(r'(?m)^WARNING:',text));checks=failed=0
         if name=='compile':checks=len(re.findall(r'(?m)^PROBE res://[^\n]+ -> OK$',text));marker=checks>=minimum
-        elif name=='real_toss':marker=bool(re.search(r'\[PICKUP-PREVIEW\] complete state=3 reason=\s*$',text))
+        elif name=='real_toss':marker=real_toss_completed(text)
         else:
             matches=re.findall(r'\[[A-Z0-9_-]+\] checks=(\d+) failed=(\d+)',text)
             checks,failed=map(int,matches[-1]) if matches else (0,-1);marker=checks>=minimum and failed==0
