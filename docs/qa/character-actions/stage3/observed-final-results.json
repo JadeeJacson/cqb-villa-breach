@@ -1,0 +1,105 @@
+{
+  "provenance": "Observed tool outputs before workspace reset; transcription, NOT recovered raw logs and NOT a fresh run.",
+  "production_checkpoint": "0c8e73ec9c619957171726a65c71570458bb7741",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "focused": [
+    {
+      "suite": "actions_stage1",
+      "checks": 50,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "restraint_integration",
+      "checks": 36,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "turn_in_place",
+      "checks": 48,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "cues_vision",
+      "checks": 17,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "restraint_timeline",
+      "checks": 37,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "pose_feedback",
+      "checks": 68,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "lean_linkage",
+      "checks": 50,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "character_gameplay/verify",
+      "checks": 124,
+      "failed": 0,
+      "exit_code": 0
+    }
+  ],
+  "regression": [
+    {
+      "suite": "verify",
+      "checks": 803,
+      "failed": 1,
+      "exit_code": 1,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 76.26,
+      "observed_raw_log_sha256": "57dca211a21fcf86a1d2ce7c845df5e728a9cab8f902a21fdc6ce611548f734b"
+    },
+    {
+      "suite": "ops",
+      "checks": 230,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 1,
+      "seconds": 171.21,
+      "observed_raw_log_sha256": "31a7b5e3fca2b02a5add87923c609f8276afc4fccc6e1c55479d722cb5da1383"
+    },
+    {
+      "suite": "ui",
+      "checks": 21,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 1.97,
+      "observed_raw_log_sha256": "36470324434ca79ddb9d06271e31bfdf19ec08f3b9afdde849c61135b0a4e5ef"
+    },
+    {
+      "suite": "buddy",
+      "checks": 72,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 9.88,
+      "observed_raw_log_sha256": "4c470ad47f654082f4669d3924b4205534cab29b7b94abf3be7779040c6b6adf"
+    }
+  ],
+  "remaining_failure": "Door blockage 11.03s at (0.4,0,6.0), door distance0.34m; unresolved.",
+  "warning": "ops: 6 ObjectDB instances leaked at exit.",
+  "lost_uncommitted_items": [
+    "Final strengthened restraint_integration 36-check and cues_vision17-check test sources; remote checkpoint contains earlier variants (integration30/vision16 observed)",
+    "Final raw regression-release and focused release logs",
+    "Final restraint/turn-cues AVI, MP4, GIF and selected PNG files",
+    "Final comment-only edits and unpushed archive payload"
+  ]
+}
