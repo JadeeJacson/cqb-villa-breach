@@ -242,10 +242,13 @@ func drop_visual_weapon(legacy:Node3D) -> RigidBody3D:
     # coordinates: the imported rifle points along native wrist +Y.
     var hand:Transform3D=actor.skeleton.global_transform*actor.skeleton.get_bone_global_pose(actor.skeleton.find_bone("wrist.R"))
     source.global_transform=Transform3D(Basis.looking_at(hand.basis.y.normalized(),hand.basis.z.normalized()),legacy.global_position)
+    var to_source:Transform3D=source.global_transform.affine_inverse()*actor.skeleton.global_transform
     for mesh:MeshInstance3D in actor.weapon_meshes:
-        var baked:=_bake_prop_cpu(mesh)
+        var baked:=_bake_prop_cpu(mesh,to_source)
         var copy:=MeshInstance3D.new();copy.mesh=baked;source.add_child(copy)
-        copy.global_transform=actor.skeleton.global_transform
+        # Vertices are already in the barrel-aligned source frame. Bounding
+        # a tilted skeleton-space AABB first would enlarge the dropped collider.
+        copy.transform=Transform3D.IDENTITY
         for i in mesh.mesh.get_surface_count():copy.set_surface_override_material(i,mesh.get_active_material(i))
     var result:=Effects.drop_prop(source)
     source.free()
@@ -253,7 +256,7 @@ func drop_visual_weapon(legacy:Node3D) -> RigidBody3D:
     for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=false
     return result
 
-func _bake_prop_cpu(mesh:MeshInstance3D) -> ArrayMesh:
+func _bake_prop_cpu(mesh:MeshInstance3D,bake_space:Transform3D=Transform3D.IDENTITY) -> ArrayMesh:
     # CPU skinning also works before rendering / on headless servers.
     var sk:Skeleton3D=actor.skeleton
     var result:=ArrayMesh.new()
@@ -275,8 +278,8 @@ func _bake_prop_cpu(mesh:MeshInstance3D) -> ArrayMesh:
                 var transform:=sk.get_bone_global_pose(bone)*mesh.skin.get_bind_pose(bind)
                 point+=(transform*vertices[v])*weight
                 if not normals.is_empty():normal+=transform.basis*normals[v]*weight
-            vertices[v]=point
-            if not normals.is_empty():normals[v]=normal.normalized()
+            vertices[v]=bake_space*point
+            if not normals.is_empty():normals[v]=(bake_space.basis*normal).normalized()
         arrays[Mesh.ARRAY_VERTEX]=vertices;arrays[Mesh.ARRAY_NORMAL]=normals
         arrays[Mesh.ARRAY_BONES]=null;arrays[Mesh.ARRAY_WEIGHTS]=null;arrays[Mesh.ARRAY_TANGENT]=null
         result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)

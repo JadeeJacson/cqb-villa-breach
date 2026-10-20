@@ -15,7 +15,7 @@ static func weapon_carry(sk:Skeleton3D,support:Transform3D,ready:float,run:float
     # Rotate complete grip/prop, then solve both arms: never tilt only the gun.
     var butt:=hand*butt_local
     var actual:=hand.basis.y.normalized()
-    var elevation:=lerpf(aim_elevation,deg_to_rad(-35.0),ready)-deg_to_rad(8.0)*run+twice*.025*run
+    var elevation:=aim_elevation+deg_to_rad(-35.0)*ready-deg_to_rad(8.0)*run+twice*.025*run
     var flat:=Vector3(actual.x,0,actual.z).normalized()
     var desired:=flat*cos(elevation)+Vector3.UP*sin(elevation)
     var rotation:=Basis(Quaternion(actual,desired.normalized()))

@@ -57,6 +57,22 @@ func run() -> void:
         ok(high-low>.015,"running arms absorb gait relative to chest")
         ok(grip_error<.03,"running two hand contact throughout")
         ok(body.global_position==Vector3.ZERO,"upper action never moves gameplay body")
+        body.velocity=Vector3.ZERO;rig.set_pose_named("relaxed");rig.aim_pitch=0
+        for i in 60:rig.update(1.0/60,0)
+        var before_pitch:=sk.get_bone_global_pose(sk.find_bone("wrist.R")).basis.get_rotation_quaternion()
+        rig.aim_pitch=-25
+        for i in 60:rig.update(1.0/60,0)
+        ok(before_pitch.angle_to(sk.get_bone_global_pose(sk.find_bone("wrist.R")).basis.get_rotation_quaternion())>deg_to_rad(15),"explicit pitch still affects relaxed armed skeleton")
+        for pitch:float in [-35.0,0.0,35.0]:
+            rig.aim_pitch=pitch;body._gun.visible=true
+            for i in 60:rig.update(1.0/60,0)
+            var drop:RigidBody3D=rig.drop_visual_weapon(body._gun)
+            var collision:=drop.get_child(0) as CollisionShape3D
+            var box:=collision.shape as BoxShape3D
+            ok(box.size.x<=.15 and box.size.z>=.5,"drop collider remains barrel-aligned at pitch"+str(pitch))
+            print("ACTION_DROP pitch=",pitch," collider=",box.size)
+            drop.free()
+        body._gun.visible=true;rig.aim_pitch=0
         if rig.has_method("set_gaze_target"):
             var subject:CharacterBody3D=Enemy.new() if friendly else Buddy.new()
             subject.position=Vector3(3,0,-5);add_child(subject);subject.set_process(false);subject.set_physics_process(false)
