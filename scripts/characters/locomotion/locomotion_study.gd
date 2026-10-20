@@ -2,11 +2,11 @@ extends "res://scripts/characters/hold/hold_study.gd"
 ## Directional movement preview. Generated clips, not a production Enemy/Buddy adapter.
 ## One AnimationPlayer remains the only visible skeleton writer.
 const MOTIONS={
-    "walk_forward":{"dir":Vector3(0,0,1),"speed":1.10,"cycle":1.04,"stance":.62,"lift":.105,"posture":"ready_idle","width_scale":.78,"knee_out":.02},
-    "run_forward":{"dir":Vector3(0,0,1),"speed":2.55,"cycle":.72,"stance":.43,"lift":.18,"posture":"ready_idle"},
+    "walk_forward":{"dir":Vector3(0,0,1),"speed":1.10,"cycle":.88,"stance":.62,"lift":.09,"posture":"ready_idle","width_scale":.58,"knee_out":.005},
+    "run_forward":{"dir":Vector3(0,0,1),"speed":2.55,"cycle":.62,"stance":.43,"lift":.15,"posture":"ready_idle","width_scale":.62,"knee_out":.008},
     "strafe_left":{"dir":Vector3(1,0,0),"speed":.85,"cycle":1.00,"stance":.62,"lift":.075,"posture":"ready_idle"},
     "strafe_right":{"dir":Vector3(-1,0,0),"speed":.85,"cycle":1.00,"stance":.62,"lift":.075,"posture":"ready_idle"},
-    "walk_backward":{"dir":Vector3(0,0,-1),"speed":.75,"cycle":1.02,"stance":.66,"lift":.075,"posture":"ready_idle"},
+    "walk_backward":{"dir":Vector3(0,0,-1),"speed":.75,"cycle":.88,"stance":.66,"lift":.065,"posture":"ready_idle","width_scale":.58,"knee_out":.005},
     "crouch_forward":{"dir":Vector3(0,0,1),"speed":.55,"cycle":1.16,"stance":.72,"lift":.075,"posture":"crouch_ready"},
     "walk_forward_left":{"dir":Vector3(.70710678,0,.70710678),"speed":1.10,"cycle":1.04,"stance":.62,"lift":.095,"posture":"ready_idle","width_scale":.88,"knee_out":.025},
     "walk_forward_right":{"dir":Vector3(-.70710678,0,.70710678),"speed":1.10,"cycle":1.04,"stance":.62,"lift":.095,"posture":"ready_idle","width_scale":.88,"knee_out":.025},
@@ -84,25 +84,26 @@ func author_motion(name:String,sk:Skeleton3D) -> Animation:
         var stationary:bool=spec.get("stationary",false)
         PoseSolver.apply(sk,source)
         var envelope:=phase*phase*(3.0-2.0*phase) if leaning else 0.0
-        var roll:float=spec.get("lean",0.0)*envelope*.21
+        var roll:float=spec.get("lean",0.0)*envelope*.32
         var sway:=.012*wave
         var bob:=-.014*cos(phase*TAU*2.0)
         if running:bob=-.035*cos(phase*TAU*2.0)
         if crouched:bob=-.009*cos(phase*TAU*2.0)
         if stationary:bob=-.003*cos(phase*TAU*2.0);sway=0.0
-        if leaning:bob=0.0;sway=-spec.lean*envelope*.035
+        if leaning:bob=0.0;sway=0.0
         move_global(sk,pelvis,Vector3(sway,bob-(.06 if not crouched and not leaning else 0.0),0))
         var hip_yaw:=wave*(.065 if not crouched else .035)
         if leaning:hip_yaw=0.0
         PoseSolver.set_global_basis(sk,pelvis,Basis(Vector3.UP,hip_yaw)*sk.get_bone_global_pose(pelvis).basis)
         var chest_basis:=sk.get_bone_global_pose(chest).basis
-        chest_basis=Basis(Vector3.BACK,roll)*Basis(Vector3.RIGHT,.12 if running else .025)*Basis(Vector3.UP,-hip_yaw*.6)*chest_basis
+        chest_basis=Basis(Vector3.RIGHT,.12 if running else .025)*Basis(Vector3.UP,-hip_yaw*.6)*chest_basis
         PoseSolver.set_global_basis(sk,chest,chest_basis)
+        if leaning:lean_from_waist(sk,roll)
         var right:=sk.get_bone_global_pose(chest)*right_local
         # Shared grip follows torso, rather than independent swinging gun hands.
         for side:String in ["R","L"]:
             var goal:Transform3D=right if side=="R" else right*support_grip
-            var pole:=PoseSolver.point(sk,"upperarm01."+side)+Vector3(-.35,-.045,-.05) if side=="R" else PoseSolver.point(sk,"upperarm01."+side)+Vector3(.15,-.25,.12)
+            var pole:=PoseSolver.point(sk,"upperarm01."+side)+Vector3(-.30,-.40,-.05) if side=="R" else PoseSolver.point(sk,"upperarm01."+side)+Vector3(.15,-.25,.12)
             PoseSolver.arm(sk,side,goal,pole)
         for side:String in ["L","R"]:
             var foot:Transform3D=feet[side]
@@ -135,6 +136,19 @@ func author_motion(name:String,sk:Skeleton3D) -> Animation:
             animation.position_track_insert_key(channels[i].x,time,sk.get_bone_pose_position(i))
             animation.rotation_track_insert_key(channels[i].y,time,sk.get_bone_pose_rotation(i))
     return animation
+static func lower_right_elbow(sk:Skeleton3D) -> void:
+    # Change the bend plane, not the primary grip or rifle transform.
+    var hand:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
+    var shoulder:=PoseSolver.point(sk,"upperarm01.R")
+    # The old wrist was above shoulder height; bend-plane change alone cannot
+    # reach a low elbow. Bring the entire grip slightly down/back, keeping basis.
+    hand.origin+=Vector3(0,-.08,-.025)
+    PoseSolver.arm(sk,"R",hand,shoulder+Vector3(-.16,-.40,-.05))
+static func lean_from_waist(sk:Skeleton3D,roll:float) -> void:
+    # A single anatomical waist pivot carries ALL descendants (including arms,
+    # head and rifle). Pelvis/legs are outside this subtree and stay planted.
+    var waist:=sk.find_bone("spine01")
+    PoseSolver.set_global_basis(sk,waist,Basis(Vector3.BACK,roll)*sk.get_bone_global_pose(waist).basis)
 func set_movement(name:String,blend:=.18) -> bool:
     if not movement_ready or (name!="idle" and not MOTIONS.has(name)):return false
     if name==movement_state and animation_player.is_playing():return true

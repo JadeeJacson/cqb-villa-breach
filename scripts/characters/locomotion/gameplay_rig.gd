@@ -114,11 +114,12 @@ func update(delta:float,speed:float) -> void:
                 var q:=a.inverse()*b
                 sk.set_bone_pose_rotation(i,sk.get_bone_pose_rotation(i)*Quaternion.IDENTITY.slerp(q,_aim_mix))
         var chest:=sk.find_bone("spine02")
-        sk.set_bone_pose_rotation(chest,sk.get_bone_pose_rotation(chest)*Quaternion(Vector3.RIGHT,_pitch_mix-recoil*.055-flinch*.10)*Quaternion(Vector3.BACK,-_lean_mix*.18+flinch_roll*flinch*.08))
+        sk.set_bone_pose_rotation(chest,sk.get_bone_pose_rotation(chest)*Quaternion(Vector3.RIGHT,_pitch_mix-recoil*.055-flinch*.10)*Quaternion(Vector3.BACK,flinch_roll*flinch*.08))
         sk.force_update_all_bone_transforms()
+        Actor.lower_right_elbow(sk)
         var right:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
         Solver.arm(sk,"L",right*actor.support_grip,Solver.point(sk,"lowerarm01.L"))
-        actor.move_global(sk,chest,Vector3(-_lean_mix*.10,0,0))
+        Actor.lean_from_waist(sk,-_lean_mix*.32)
         _contact_feet(body,sk)
     if _gun!=null:
         for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=_gun.visible and special==""
