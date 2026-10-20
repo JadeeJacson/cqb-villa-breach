@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+RESTRAINT_CHECK start armed surrender: true
+RESTRAINT_CHECK lower gun first: true
+RESTRAINT_CHECK repeated intent never restarts: true
+RESTRAINT_CHECK slow frame cannot skip actual drop: true
+RESTRAINT_CHECK hands and knees wait for real weapon release: true
+RESTRAINT_CHECK waiting is not silently acknowledged: true
+RESTRAINT_CHECK physical release acknowledged once: true
+RESTRAINT_CHECK duplicate drop acknowledgement rejected: true
+RESTRAINT_CHECK hands rise after gun release: true
+RESTRAINT_CHECK one knee precedes double kneel: true
+RESTRAINT_CHECK second knee only after first settles: true
+RESTRAINT_CHECK stable full kneel: true
+RESTRAINT_CHECK decorative RNG never consumes global gameplay RNG: true
+RESTRAINT_CHECK independent bounded left-right observation: true
+RESTRAINT_CHECK small rotational tremble without body translation: true
+RESTRAINT_CHECK arrest begins from surrender: true
+RESTRAINT_CHECK drop hands before moving behind: true
+RESTRAINT_CHECK hands join behind during cuffing: true
+RESTRAINT_CHECK cuff sequence reaches restrained hold: true
+RESTRAINT_CHECK bound prisoner cannot restart armed surrender: true
+RESTRAINT_CHECK duplicate cuff does not restart: true
+RESTRAINT_CHECK early arrest cannot hide held rifle behind back: true
+RESTRAINT_CHECK early arrest completes after physical drop: true
+RESTRAINT_CHECK death/rearm interruption cancels pending release at0.1: true
+RESTRAINT_CHECK death/rearm interruption cancels pending release at0.6: true
+RESTRAINT_CHECK death/rearm interruption cancels pending release at1.5: true
+RESTRAINT_CHECK death/rearm interruption cancels pending release at2.8: true
+RESTRAINT_CHECK death/rearm interruption cancels pending release at5.0: true
+RESTRAINT_CHECK hostage starts kneeling rear-bound: true
+RESTRAINT_CHECK rescue preserves cuffs: true
+RESTRAINT_CHECK hostage rises while hands remain bound: true
+RESTRAINT_CHECK rescued hostage stands without uncuffing: true
+RESTRAINT_CHECK duplicate rescue does not replay rise: true
+RESTRAINT_CHECK invalid delta rejected without changing pose time: true
+RESTRAINT_CHECK nonfinite time rejected: true
+RESTRAINT_CHECK fixed local RNG glance agrees30/60Hz: true
+[RESTRAINT-TIMELINE] checks=36 failed=0
