@@ -99,6 +99,7 @@ func sample() -> Dictionary:
         "raise":progress(RELEASE_TIME,HANDS_UP_TIME) if mode=="surrender" else 0.0,
         "one_knee":progress(HANDS_UP_TIME,ONE_KNEE_TIME) if mode=="surrender" else 0.0,
         "both_knees":progress(ONE_KNEE_TIME,BOTH_KNEES_TIME) if mode=="surrender" else 0.0,
+        "cuff_body":progress(0,CUFF_COMPLETE_TIME) if mode=="cuff" else 1.0,
         "hands_down":progress(0,CUFF_HANDS_DOWN_TIME) if mode=="cuff" else 0.0,
         "hands_behind":progress(CUFF_HANDS_DOWN_TIME,CUFF_COMPLETE_TIME) if mode in ["cuff","cuffed"] else 0.0,
         "stand_up":progress(0,RISE_COMPLETE_TIME) if mode in ["rise","standing_bound"] else 0.0,

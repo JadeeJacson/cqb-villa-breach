@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+PALM [X: (-0.098005, -0.037556, 0.994477), Y: (-0.107492, 0.993841, 0.026939), Z: (-0.989364, -0.104258, -0.101439), O: (0.31, 1.289999, 0.11)]
+finger1-1.L wristpoint=(-0.000629, 0.044483, 0.022732) localpos=(-0.000629, 0.044483, 0.022732)
+finger1-2.L wristpoint=(0.020443, 0.060038, 0.044855) localpos=(-0.0, 0.034285, -0.0)
+finger1-3.L wristpoint=(0.037364, 0.090947, 0.064637) localpos=(0.0, 0.04041, 0.0)
+finger2-1.L wristpoint=(-0.001913, 0.116943, 0.017011) localpos=(-0.0, 0.082348, -0.0)
+finger2-2.L wristpoint=(0.004437, 0.144895, 0.018854) localpos=(0.0, 0.028724, 0.0)
+finger2-3.L wristpoint=(0.015294, 0.168218, 0.019762) localpos=(0.0, 0.025742, 0.0)
+finger3-1.L wristpoint=(-0.004273, 0.113062, -0.011861) localpos=(0.0, 0.077698, -0.0)
+finger3-2.L wristpoint=(0.006944, 0.147883, -0.019486) localpos=(0.0, 0.037369, 0.0)
+finger3-3.L wristpoint=(0.019112, 0.175458, -0.023435) localpos=(0.0, 0.030398, -0.0)
+finger4-1.L wristpoint=(-0.002751, 0.104295, -0.032563) localpos=(0.0, 0.065747, -0.0)
+finger4-2.L wristpoint=(0.006589, 0.133459, -0.044794) localpos=(-0.0, 0.032974, 0.0)
+finger4-3.L wristpoint=(0.017577, 0.157522, -0.052334) localpos=(0.0, 0.027507, -0.0)
+finger5-1.L wristpoint=(0.004832, 0.091888, -0.051317) localpos=(-0.0, 0.059273, -0.0)
+finger5-2.L wristpoint=(0.013558, 0.111136, -0.062049) localpos=(0.0, 0.023702, -0.0)
+finger5-3.L wristpoint=(0.022477, 0.124466, -0.068326) localpos=(-0.0, 0.017224, 0.0)

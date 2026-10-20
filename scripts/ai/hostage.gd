@@ -1,7 +1,7 @@
 class_name Hostage
 extends CharacterBody3D
 ## 被绑在屋里的平民。不走、不打，但和嫌犯一样有分部位判定体积 ——
-## 一枪落在他身上就是误伤，这一局当场砸掉。靠近按住交互键才解得开。
+## 一枪落在他身上就是误伤，这一局当场砸掉。靠近按住交互键才能扶起并带离。
 ## 他是"清房"和"救人"互相拉扯的地方：踹门冲进去最可能先打死他。
 ##
 ## 解开之后他会走（解救玩法的基本单位）：只在你 8m 内才迈步，你走远了他就停在原地 ——
@@ -12,7 +12,7 @@ const Objectives = preload("res://scripts/world/objectives.gd")
 enum State { TIED, RESCUED, DEAD }
 
 const HP := 55.0
-## 割开背后束带要按住的时间：比给嫌犯上铐宽松些，他不会反水，没必要惩罚手抖
+## 扶起带铐人质要按住的时间：比给嫌犯上铐宽松些，他不会反水，没必要惩罚手抖
 const CUT_HOLD := 0.7
 
 ## 撤离速度：平民跑不动战术人员那档（嫌犯 3.1~4.1），他是一瘸一拐走的
@@ -92,6 +92,9 @@ func order_evac(to: Vector3, radius: float = EVAC_ARRIVE) -> void:
 func _physics_process(delta: float) -> void:
     if not evacuating or evacuated or state != State.RESCUED:
         return
+    if _rig.restraint.mode == "rise":
+        velocity = Vector3.ZERO
+        return # finish supported rise before starting escort locomotion
     var player := get_tree().get_first_node_in_group("player") as Node3D
     if player == null:
         return
@@ -188,7 +191,7 @@ func _arrive() -> void:
         _nav.velocity = Vector3.ZERO
         _nav.target_position = global_position
     if _rig != null:
-        _rig.set_pose_named("kneel")      # 到点了，蹲下等上车
+        _rig.set_pose_named("relaxed")    # remain standing and back-cuffed at exfil
     # 借用队友那一声确认音：到场要有反馈，不给 audio_manager 的声音表添条目（并行 agent 正在改那张表）
     AudioManager.play_3d("buddy_ack", global_position, -14.0, 1.15)
     EventBus.hostage_evacuated.emit(self)
@@ -214,7 +217,7 @@ func _build_body() -> void:
     var skin := Effects.mat(Color(0.58, 0.45, 0.36), Color.BLACK, 0.8)
     var tape := CharacterMaterials.fabric(Color(0.75, 0.72, 0.62))
 
-    _visual = HumanoidRig.new()
+    _visual = preload("res://scripts/characters/locomotion/gameplay_rig.gd").new()
     _visual.name = "Rig"
     add_child(_visual)
     _rig = _visual
@@ -225,6 +228,7 @@ func _build_body() -> void:
     # 被绑着：双手绕到背后。这里用 cuffed 姿势（原来是把两条手臂各转 24°，
     # 人其实还是站着的，只是胳膊别在身后）
     _rig.set_pose_named("cuffed")
+    _rig.initialize_hostage()
 
     var head := _rig.joint("Head")
     # 蒙眼布：一眼看出他不是持枪的人
@@ -239,17 +243,18 @@ func _build_body() -> void:
     # 原来写 y=0.02，落在头颅方块的下沿，看着像嘴上贴了条布。
     _band.position = Vector3(0, HumanoidRig.EYE_LOCAL_Y, 0)
 
-    # 背后的束带：玩家割的就是这个
+    # 背后的拘束：解救不移除手铐
     var strap := MeshInstance3D.new()
     var sm := BoxMesh.new()
     sm.size = Vector3(0.30, 0.06, 0.10)
     strap.mesh = sm
     strap.material_override = tape
     strap.name = "Strap"
-    _rig.joint("Hips").add_child(strap)
+    _rig.joint("Hand_R").add_child(strap)
     # 束带在**身后**腰窝，与嫌犯的手铐同一个常量 —— 玩法文案一直是「割开背后束带」，
     # 前一轮重构把它挪到了小腹上（z 的符号读反），现在两处一起回到身后。
-    strap.position = HumanoidRig.BIND_LOCAL
+    strap.position = Vector3.ZERO
+    strap.scale = Vector3(.42,1,1)
 
 
 func _die() -> void:
@@ -258,6 +263,7 @@ func _die() -> void:
     collision_layer = 0
     collision_mask = 0
     Hitboxes.set_active(self, false)
+    _rig.cancel_restraint()
     _rig.set_pose_named("downed")
     var tw := create_tween()
     tw.set_parallel(true)
@@ -277,9 +283,10 @@ func rescue() -> void:
     Hitboxes.set_active(self, false)
     collision_layer = 0
     collision_mask = 0
-    # 获救后跪下。原来是「两腿对称下蹲」—— 玩家反馈既不像蹲也不像跪。
-    # 现在和敌人投降共用同一个双膝跪姿势，靠蒙眼布/束带区分敌我。
-    _rig.set_pose_named("kneel")
+    # Rescue authorizes a supported rise, not uncuffing. Hands stay behind
+    # throughout standing/escort; gameplay protection already took effect above.
+    _rig.rescue_hostage()
+    _rig.set_pose_named("relaxed")
     AudioManager.play_3d("reload_click", global_position, -6.0, randf_range(0.9, 1.1))
     EventBus.hostage_rescued.emit(self)
 

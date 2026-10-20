@@ -2123,11 +2123,9 @@ func _surrender() -> void:
     velocity = Vector3.ZERO
     _nav_active = false
 
-    # 投降时**不收枪**：枪挂在右手上，双手举起来时那把枪跟着手一起举高，
-    # 看着就是「举着枪投降」，比胸口凭空挂一把枪自然得多。枪在上铐时才被收走。
-    # 注意这一枪打死举手的敌人时 _die() 照样会把枪交给物理掉在地上。
-
-    # 双手高举 + 双膝跪地。
+    # Rule protection is immediate; presentation lowers the real rifle before
+    # handing it to physics. Hands cannot rise until that drop is acknowledged.
+    _rig.begin_surrender(_gun != null and _gun.visible)
     _rig.set_pose_named("kneel")
 
     # 头顶白旗（反水时要摘掉，故命名）。挂在头关节上，跪着的时候旗也跟着低下来。
@@ -2166,6 +2164,8 @@ func _surrender() -> void:
 
 ## 举手不等于安全：玩家背对且靠近时，按秒掷骰决定反水重新交战
 func _tick_surrender(delta: float) -> void:
+    if _rig.restraint.phase() != "surrender_hold":
+        return # no mid-kneel snap back into armed combat
     _rebel_cd -= delta
     if _rebel_cd > 0.0:
         return
@@ -2184,6 +2184,11 @@ func _tick_surrender(delta: float) -> void:
 
 
 func _rebel() -> void:
+    if state != State.SURRENDER:
+        return
+    if is_instance_valid(_gun_world) and _gun_world.global_position.distance_to(global_position) > 1.4:
+        return # cannot retrieve a distant discarded prop by magic
+    _rig.cancel_restraint()
     surrendered = false
     collision_mask = 1 | 2 | 4 | 8
     # 举手时他被挪到 SURRENDER_LAYER(64) 让开通路，反水就必须把 8 层穿回去：
@@ -2193,9 +2198,8 @@ func _rebel() -> void:
     collision_layer = 8
     _rig.set_pose_named("relaxed")
     _remove_flag()
-    # 只有「还没被上铐」才谈得上把枪拿回手上。反水只在 State.SURRENDER 下触发，
-    # 而 arrest() 会立刻切到 ARRESTED，所以这里 _gun_world 一定是空的。
-    # 顺序依赖写在明面上：将来若给 ARRESTED 也开反水路径，下面这两行会造出第二把枪。
+    # Recover the one nearby discarded prop; remove its physics body before
+    # showing the held mesh, never leave a duplicate weapon behind.
     if _gun != null and state != State.ARRESTED:
         _gun.visible = true
     if _gun_world != null and is_instance_valid(_gun_world):
@@ -2233,13 +2237,9 @@ func arrest() -> void:
 
     _remove_flag()
 
-    # 收枪：投降时他还举着枪（跟着手一起举高），到这一步才被收走并交给物理。
-    # 交给物理而不是直接藏掉，是为了「缴获的枪在地上」这件事看得见。
-    if _gun != null and _gun.visible:
-        _gun_world = _drop_weapon_visual()
-        _gun.visible = false
-
-    # 双手背后 + 双膝跪地。
+    # Early arrest remains immediately protected, but hands finish their safe
+    # drop/down/behind path rather than teleporting behind a still-held rifle.
+    _rig.begin_cuff(_gun != null and _gun.visible)
     _rig.set_pose_named("cuffed")
 
     var cuffs := MeshInstance3D.new()
@@ -2247,6 +2247,7 @@ func arrest() -> void:
     cm.size = Vector3(0.30, 0.07, 0.09)
     cuffs.mesh = cm
     cuffs.name = "Cuffs"
+    cuffs.visible = false
     cuffs.material_override = Effects.mat(Color(0.35, 0.32, 0.28))
     _rig.joint("Hips").add_child(cuffs)
     # 挂在**身后**的腰窝（与人质束带共用 HumanoidRig.BIND_LOCAL）—— 手就并在那儿。
@@ -2391,6 +2392,7 @@ func apply_stun(t: float) -> void:
 
 
 func _die(is_head: bool) -> void:
+    _rig.cancel_restraint()
     state = State.DEAD
     collision_layer = 0
     collision_mask = 0
@@ -2665,6 +2667,17 @@ func _update_rig(delta: float) -> void:
         _rig.call("set_gaze_target", _tgt_eye() if live_visible else Vector3.ZERO, live_visible)
     var steps_before := _rig.step_serial
     _rig.update(delta, speed)
+    if _rig.restraint.release_pending:
+        if _gun != null and _gun.visible:
+            _gun_world = _drop_weapon_visual()
+            _gun.visible = false
+        if _gun == null or not _gun.visible:
+            _rig.restraint.acknowledge_weapon_release()
+    var cuffs := _rig.joint("Hips").get_node_or_null("Cuffs") as Node3D
+    if cuffs != null:
+        cuffs.visible = state == State.ARRESTED and _rig.restraint.phase() == "cuffed_hold"
+        if cuffs.visible:
+            cuffs.global_position = (_rig.point_of("Hand_L") + _rig.point_of("Hand_R")) * .5
     # 脚步：rig 每跨过半步 step_serial 加 1，步频跟着速度变也不会连响或漏响
     if speed > 0.3 and is_on_floor() and _rig.step_serial != steps_before:
         AudioManager.play_3d("enemy_footstep", global_position, -14.0, randf_range(0.9, 1.1), 14.0)

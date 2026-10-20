@@ -3,6 +3,9 @@ extends HumanoidRig
 ## Ordered writers: manual AnimationPlayer, then contact/aim correction, then ports.
 const Actor=preload("res://scripts/characters/locomotion/locomotion_study.gd")
 const Solver=preload("res://scripts/characters/hold/pose_solver.gd")
+const TurnInPlace=preload("res://scripts/characters/actions/turn_in_place.gd")
+const Restraint=preload("res://scripts/characters/actions/restraint_timeline.gd")
+const RestraintPose=preload("res://scripts/characters/actions/restraint_pose.gd")
 const UpperBody=preload("res://scripts/characters/locomotion/tactical_upper_body.gd")
 const PORTS={"Hips":"pelvis","Spine":"spine01","Chest":"spine02","Neck":"neck01","Head":"head", "Shoulder_L":"clavicle.L","Shoulder_R":"clavicle.R", "UpperArm_L":"upperarm01.L","UpperArm_R":"upperarm01.R", "LowerArm_L":"lowerarm01.L","LowerArm_R":"lowerarm01.R", "Hand_L":"wrist.L","Hand_R":"wrist.R", "Thigh_L":"upperleg01.L","Thigh_R":"upperleg01.R", "Shin_L":"lowerleg01.L","Shin_R":"lowerleg01.R", "Foot_L":"foot.L","Foot_R":"foot.R"}
 const ENDS={"UpperArm_L":"lowerarm01.L","UpperArm_R":"lowerarm01.R","LowerArm_L":"wrist.L","LowerArm_R":"wrist.R","Thigh_L":"lowerleg01.L","Thigh_R":"lowerleg01.R","Shin_L":"foot.L","Shin_R":"foot.R"}
@@ -31,6 +34,33 @@ var _gaze_yaw:=0.0
 var _gaze_pitch:=0.0
 var _carry_ready:=0.0
 var _run_carry:=0.0
+var turn=TurnInPlace.new()
+var restraint=Restraint.new()
+var restraint_pose=RestraintPose.new()
+var _restraint_entry:Array[Transform3D]=[]
+var _restraint_feet:Dictionary={}
+var _restraint_hands:Dictionary={}
+func _capture_restraint() -> void:
+    _restraint_entry=Solver.snapshot(actor.skeleton)
+    for side:String in ["L","R"]:
+        _restraint_feet[side]=actor.skeleton.get_bone_global_pose(actor.skeleton.find_bone("foot."+side))
+        _restraint_hands[side]=actor.skeleton.get_bone_global_pose(actor.skeleton.find_bone("wrist."+side))
+func begin_surrender(armed:bool) -> void:
+    if restraint.begin_surrender(armed):_capture_restraint()
+func begin_cuff(armed:bool) -> void:
+    if restraint.begin_cuff(armed):_capture_restraint()
+func initialize_hostage() -> void:
+    restraint.initialize_hostage();_capture_restraint()
+func rescue_hostage() -> void:restraint.rescue_hostage()
+func cancel_restraint() -> void:restraint.interrupt()
+func _apply_restraint(delta:float) -> void:
+    restraint.advance(delta)
+    if restraint.mode=="surrender" and restraint.clock<=Restraint.RELEASE_TIME:
+        restraint_pose.lower_weapon(actor.skeleton,actor.support_grip,_butt_in_hand,_restraint_entry,restraint.sample().lower)
+        # Cache the actual release hands so the next frame cannot pop to the
+        # original raised/armed grip after the physical prop has detached.
+        for side:String in ["L","R"]:_restraint_hands[side]=actor.skeleton.get_bone_global_pose(actor.skeleton.find_bone("wrist."+side))
+    else:restraint_pose.apply(actor.skeleton,restraint.sample(),_restraint_entry,_restraint_feet,_restraint_hands)
 func set_gaze_target(point:Vector3,enabled:bool=true) -> void:
     _gaze_valid=enabled and point.is_finite()
     _gaze_target=point
@@ -47,12 +77,15 @@ func gaze_origin() -> Vector3:
     # the face protrudes beyond the collision capsule. Height is actual skin.
     return Vector3(head.x,eyes.y,head.z)
 func _apply_gaze(delta:float) -> void:
-    var direction:Vector3=global_basis.inverse()*(_gaze_target-gaze_origin()) if _gaze_valid else Vector3.FORWARD
+    var root_yaw:=TurnInPlace.yaw_of(global_basis)
+    var upper_yaw:float=turn.upper_yaw if turn.initialized and turn.active else root_yaw
+    var upper_basis:=Basis(Vector3.UP,upper_yaw)
+    var direction:Vector3=upper_basis.inverse()*(_gaze_target-gaze_origin()) if _gaze_valid else upper_basis.inverse()*global_basis*Vector3.FORWARD
     var yaw:=clampf(atan2(-direction.x,-direction.z),-deg_to_rad(65),deg_to_rad(65))
     var pitch:=clampf(atan2(direction.y,Vector2(direction.x,direction.z).length()),-deg_to_rad(40),deg_to_rad(40))
     var blend:=1.0-exp(-delta*12.0)
     _gaze_yaw=lerp_angle(_gaze_yaw,yaw,blend);_gaze_pitch=lerpf(_gaze_pitch,pitch,blend)
-    var facing:=global_basis*Basis(Vector3.UP,_gaze_yaw)*Basis(Vector3.RIGHT,_gaze_pitch)*Vector3.FORWARD
+    var facing:=upper_basis*Basis(Vector3.UP,_gaze_yaw)*Basis(Vector3.RIGHT,_gaze_pitch)*Vector3.FORWARD
     UpperBody.orient_head(actor.skeleton,facing)
 func build(materials:Dictionary) -> void:
     super.build(materials)
@@ -71,6 +104,7 @@ func build(materials:Dictionary) -> void:
     var m:Array=contract.muzzle;_muzzle_in_hand=Vector3(m[0],m[1],m[2])
     var butt:Array=contract.butt;_butt_in_hand=Vector3(butt[0],butt[1],butt[2])
     _ready_pose=actor.pose_cache.ready_idle;_aim_pose=actor.pose_cache.aim_idle
+    restraint_pose.build(actor.skeleton,actor.pose_cache)
     _tint(materials)
     _sync_ports()
 func _tint(materials:Dictionary) -> void:
@@ -117,11 +151,14 @@ func update(delta:float,speed:float) -> void:
         wanted=Actor.resolve_direction(d*1.01,crouched,speed>1.85)
     movement=wanted
     var special:=""
-    if pose_name()=="kneel":special="kneel_hands_up"
+    if restraint.mode!="none" and not (restraint.mode=="standing_bound" and speed>.08):special="__restraint__"
+    elif pose_name()=="kneel":special="kneel_hands_up"
     elif pose_name()=="cuffed":special="cuffed_idle"
     elif pose_name()=="downed":special="crouch_ready"
     if special!="":
-        if _last_clip!=special:actor.play_study_clip(special,0.0);_last_clip=special
+        if special=="__restraint__":
+            actor.animation_player.stop();_last_clip=special
+        elif _last_clip!=special:actor.play_study_clip(special,0.0);_last_clip=special
         actor.movement_state="__special__"
         actor.animation_player.speed_scale=1.0
     else:
@@ -165,10 +202,17 @@ func update(delta:float,speed:float) -> void:
         var phase:float=actor.animation_player.current_animation_position/maxf(actor.animation_player.current_animation_length,.001)
         UpperBody.weapon_carry(sk,actor.support_grip,_carry_ready,_run_carry,phase,-_pitch_mix,_butt_in_hand)
         Actor.lean_from_waist(sk,-_lean_mix*deg_to_rad(35.0))
+        turn.apply(sk,body.global_transform if body!=null else global_transform,delta,speed,crouched)
         _contact_feet(body,sk)
         _apply_gaze(delta)
+    if special!="":turn.reset()
+    if restraint.mode=="standing_bound" and speed>.08:
+        restraint_pose.bind_hands(sk)
+    elif restraint.mode!="none":_apply_restraint(delta)
     if _gun!=null:
-        for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=_gun.visible and special==""
+        for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=_gun.visible and (special=="" or (restraint.mode=="surrender" and not restraint.weapon_released) or (restraint.mode=="cuff" and not restraint.weapon_released))
+    if get_parent() is Hostage:
+        for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=false
     _sync_ports()
     if _muzzle!=null:
         var wrist:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
