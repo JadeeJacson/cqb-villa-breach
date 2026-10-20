@@ -36,7 +36,7 @@ func run():
         var support:Transform3D=hand*actor.support_grip
         check(support.origin.distance_to(Solver.point(sk,"wrist.L"))<.03,"support grip retained "+pose)
     var source:=Solver.snapshot(sk)
-    for amount:float in [-.32,.32]:
+    for amount:float in [-.48,.48]:
         Solver.apply(sk,source)
         var pivot:=Solver.point(sk,"spine01");var head:=Solver.point(sk,"head")
         var pelvis:=Solver.point(sk,"pelvis");var left:=Solver.point(sk,"foot.L");var right:=Solver.point(sk,"foot.R")

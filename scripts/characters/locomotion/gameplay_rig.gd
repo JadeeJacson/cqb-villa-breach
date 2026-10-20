@@ -119,7 +119,7 @@ func update(delta:float,speed:float) -> void:
         Actor.lower_right_elbow(sk)
         var right:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
         Solver.arm(sk,"L",right*actor.support_grip,Solver.point(sk,"lowerarm01.L"))
-        Actor.lean_from_waist(sk,-_lean_mix*.32)
+        Actor.lean_from_waist(sk,-_lean_mix*.48)
         _contact_feet(body,sk)
     if _gun!=null:
         for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=_gun.visible and special==""
