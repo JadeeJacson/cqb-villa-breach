@@ -1,15 +1,19 @@
-# 最新接续：阶段21低速倒地变化
+# 最新接续：阶段24–26已完成并推送（长任务前三步）
 
-PR #29继续保持draft，不合并、不改main或并行动作资源。
-- 新入口 `scenes/labs/character_death_release_showcase.tscn`：原版/新版本同站姿同正面射线，三种seed完整倒地、掉枪与血泊；R换下一seed重来。
-- 先读 `OPTIMIZATION-21.md` 与接线契约新增低速变化段落；13套限定回归日志见 `logs/stage21/`。
-- 本轮收窄低速髋侧向张开，给膝/腰微量非对称松弛和时差，保留移动/强命中主导权。不要宣称每次随机前后倒或无穿模。
-- 六参begin_death默认null兼容旧调用；Presenter默认启用，可variation=false回退。事件要给不同整数seed，缺省会生成并发布release_seed。
-- PhysicalBone3D的6DOF angular_limit属性是**度**，不是PhysicsServer的弧度。不要再次把deg_to_rad结果直接写入这些属性。
-- 不修改生产Enemy/Buddy/Hitboxes/project.godot/移动动作/模型资产；原先所有依赖后排规则不变。
+PR29仍draft，不合并，不改main。先读OPTIMIZATION-24.md、OPTIMIZATION-25.md、OPTIMIZATION-26.md和TUNING-24-26.md。
+
+1. 原地随机加强与分时松弛：direction_strength=2.8，第二膝延迟，腰渐释放；真实惯性优先，水平/角能量受限。代码27676e0。
+2. 接触前耗能和7种完整环境/移动案例：代理碰撞保护减少而非清零穿模。代码8adcddd。
+3. 支撑感知渐稳与超时、尸体/枪/血泊统一所有权/TTL、6软目标12硬上限、完整8人回收演示。代码33da076。
+
+最终限定17套4819项0失败；不是生产全仓全绿。仍有timeout_forced和短暂轻微穿模，历史主ragdoll与动态arm_clearance失败未清账，目标GPU未验。35条GIF索引保留全部历史，使用gifs/restore.py校验还原；最新4条完整序列均有源提交/日志/sha256。
+
+下一步等用户实际观感：是否倒下方向变化够不够、楼梯腿臂接触是否可接受、最后停稳是否突兀。新移动动作制作并行：正式动画姿态/逐骨惯性/Enemy命中接线等依赖继续后排，不再适配旧方块人，不动动作资产/root motion/Enemy/Buddy/Hitboxes。不要把9s演示TTL当生产值，默认120s。不要擅自合并。
+
+沙箱当前/data/cqb-stage26是局部验证副本；/data/cqb-stage25、/data/cqb-ragdoll分别保存历史25/24源码。根project.godot是临时精简Compatibility配置，绝不可推送。
 
 ---
-## 以下为阶段20交接记录
+## 较早交接（历史保留，以下非最新状态）
 
 # 最新接续：阶段15–20已完成（新角色独立模块）
 

@@ -960,5 +960,65 @@
         ]
       }
     ]
+  },
+  {
+    "name": "v2-staged-release-stage24-WIP.gif",
+    "bytes": 682724,
+    "sha256": "65f915760d8fd11347f029476a9c3d1fb50c9306ae972b01cdeec4d99d29f1f2",
+    "frames": 180,
+    "duration_ms": 18000,
+    "dimensions": [
+      640,
+      426
+    ],
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps, 10fps; no generated/interpolated motion",
+    "logic_commit": "27676e00206db115170033591ebffedb8242796b",
+    "description": "three matched seeds; stage23 vs stronger staged release",
+    "WIP": true
+  },
+  {
+    "name": "v2-environment-gallery-stage25-WIP.gif",
+    "bytes": 431539,
+    "sha256": "a373266891a7f554d61f891c8df70a87774c64b1aa8eef38ad8eac16f0595e5b",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps, 10fps; no generated/interpolated motion",
+    "logic_commit": "8adcddd59c66b57f31dce99442321549c28e042e",
+    "description": "wall, furniture, facing/back stairs; four complete cases",
+    "WIP": true
+  },
+  {
+    "name": "v2-motion-gallery-stage25-WIP.gif",
+    "bytes": 368950,
+    "sha256": "b4a93b00b0b0b96c8412ae651260701c25fcb09b2360b7162f62a1d9d764c118",
+    "frames": 180,
+    "duration_ms": 18000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps, 10fps; no generated/interpolated motion",
+    "logic_commit": "8adcddd59c66b57f31dce99442321549c28e042e",
+    "description": "backpedal, strafe left/right; three complete cases",
+    "WIP": true
+  },
+  {
+    "name": "v2-settle-lifecycle-stage26-WIP.gif",
+    "bytes": 467414,
+    "sha256": "e9fbbf66f0927e60e5d304ca81440f709b061a7fbc0b04307c23362b6420b327",
+    "frames": 200,
+    "duration_ms": 20000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps, 10fps; no generated/interpolated motion",
+    "logic_commit": "33da07626be1427b939de4b98a38b0b01f30c4fa",
+    "description": "settle damping OFF/ON; eight deaths, guns/blood, complete demo TTL9s cleanup",
+    "WIP": true
   }
 ]

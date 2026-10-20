@@ -1,3 +1,21 @@
+# 最新：阶段24–26，长任务前三步完成
+
+| 完整GIF | 内容 | 源码 |
+|---|---|---|
+| v2-staged-release-stage24-WIP.gif | 三轮seed100/101/102；左stage23，右加强水平偏向+分时膝/腰松弛 | 27676e0 |
+| v2-environment-gallery-stage25-WIP.gif | 墙/家具/面向与背向楼梯；24秒 | 8adcddd |
+| v2-motion-gallery-stage25-WIP.gif | 后退/左右横移中弹；18秒 | 8adcddd |
+| v2-settle-lifecycle-stage26-WIP.gif | 同seed渐稳开关7秒 + 八人完整死亡/血泊/TTL整组清理13秒 | 33da076 |
+
+均真实引擎固定60Hz，每6步取一帧，10fps完整序列。阶段24仓库640x426/32色，其余608x404/28色；聊天版768x512/96色，同步同帧数，无生成/插帧。`python restore.py`按index大小与SHA256恢复全部35条，旧31条不改。
+
+阶段24限定14套4540项0失败；阶段25限定16套4780项0失败；最终阶段26限定17套4819项0失败。复杂环境接触保护减少而非清零瞬时穿模。视觉定姿不是自然睡眠；仍有timeout_forced。阶段26双人渐稳开关在本例同为2.783s结束，不宣称巨大终姿差异；多人峰值active8，6秒时尸体/枪/血泊各8，最终各0。演示TTL9s，正常Registry默认120s。历史动态蒙皮净距失败未清账，不是生产全仓全绿/目标GPU性能证明。
+
+入口、回退和参数见OPTIMIZATION-24/25/26.md及TUNING-24-26.md。新移动动画依赖仍后排，不改生产Enemy/Buddy/Hitboxes、人物动作资产或根project.godot，PR29保持draft未合并。
+
+---
+## 阶段23及更早归档说明（历史保留）
+
 # 最新：阶段22/23 完整原地死亡 A/B
 
 - `v2-standing-release-amplified-stage22-WIP.gif`：左关节强度1.0，右1.4；同seed放大腿/腰松弛差异，未加方向线冲量。源码3eabd04，限定13套3324项0失败。
