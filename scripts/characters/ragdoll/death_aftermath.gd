@@ -1,7 +1,9 @@
 extends Node3D
 ## Opt-in lab presentation policy. Never reports physical natural sleep.
 ## No damage/AI/EventBus integration; budget-forced corpses do not get fake blood.
+const Contacts=preload('res://scripts/characters/ragdoll/death_contacts.gd')
 const QUIET_WINDOW:=0.65
+var settle_damping_enabled:=true
 const MIN_SETTLE_TIME:=1.6
 const MAX_POSE_DRIFT:=0.025
 var rag:Node
@@ -18,11 +20,15 @@ var freeze_reason:=''
 var local_pool_enabled:=true
 func bind(controller:Node)->void:
  rag=controller
+ if rag.get('support_aware_timeout')!=null:rag.support_aware_timeout=true
  rag.frozen.connect(_on_frozen)
  process_physics_priority=20
 func reset_quiet()->void:
  quiet_time=0;ready_to_settle=false;_reference.clear()
 func observe_quiet(points:Array,elapsed:float,dt:float,supported:bool)->bool:
+ if not is_finite(elapsed) or not is_finite(dt) or dt<=0:reset_quiet();return false
+ for point in points:
+  if not point is Vector3 or not point.is_finite():reset_quiet();return false
  if elapsed<MIN_SETTLE_TIME or not supported or points.is_empty():reset_quiet();return false
  if _reference.size()!=points.size():
   _reference.assign(points);quiet_time=0
@@ -35,16 +41,16 @@ func observe_quiet(points:Array,elapsed:float,dt:float,supported:bool)->bool:
 func _physics_process(dt:float)->void:
  if not is_instance_valid(rag) or rag.state!='simulating':return
  var points:Array[Vector3]=[]
- var supported:=false
- for body:PhysicalBone3D in rag.bodies.values():
-  var collision:CollisionShape3D=body.get_child(0)
-  var shape:CapsuleShape3D=collision.shape
-  var axis:Vector3=collision.global_basis.y.normalized()*maxf(0,shape.height*.5-shape.radius)
-  points.append(collision.global_position+axis);points.append(collision.global_position-axis)
-  var bottom:Vector3=collision.global_position-Vector3.UP*(shape.radius+absf(axis.y))
-  if not supported:
-   supported=not _ray(bottom+Vector3.UP*.06,bottom-Vector3.UP*.10).is_empty()
- if observe_quiet(points,rag.elapsed,dt,supported):rag.freeze('presentation_settled')
+ for body:PhysicalBone3D in rag.bodies.values():points.append_array(Contacts.extent_points(body))
+ # A finger/foot touching the ground cannot certify a supported torso.
+ var supported:bool=Contacts.core_supported(rag)
+ var settled:bool=observe_quiet(points,rag.elapsed,dt,supported)
+ if settle_damping_enabled:
+  var weight:=clampf(quiet_time/QUIET_WINDOW,0,1) if supported and Contacts.core_speed(rag)<.55 else 0.0
+  for body:PhysicalBone3D in rag.bodies.values():
+   body.linear_damp=lerpf(.35,1.40,weight);body.angular_damp=lerpf(3.0,5.5,weight)
+ if settled:rag.freeze('presentation_settled')
+
 func _ray(a:Vector3,b:Vector3)->Dictionary:
  return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(a,b,1))
 func _on_frozen(reason:String)->void:
@@ -56,7 +62,7 @@ func _on_frozen(reason:String)->void:
  create_pool(anchor)
  print('AFTERMATH_STOP reason=',reason,' pool=',pool_created,' center=',pool_center)
 func create_pool(anchor:Vector3)->bool:
- if pool_created:return false
+ if pool_created or not anchor.is_finite() or not is_inside_tree():return false
  var hit:=_ray(anchor+Vector3.UP*.08,anchor-Vector3.UP*2.0)
  if hit.is_empty() or hit.normal.dot(Vector3.UP)<.97:return false
  pool_center=hit.position+Vector3.UP*.004
@@ -84,7 +90,7 @@ func create_pool(anchor:Vector3)->bool:
  add_child(pool);pool.global_position=pool_center;pool.scale=Vector3(.1,1,.1)
  pool_vertex_count=vertices.size();pool_created=true;return true
 func _process(dt:float)->void:
- if not pool_created:return
+ if not pool_created or not is_finite(dt) or dt<=0:return
  pool_age+=dt
  var t:=clampf(pool_age/2.0,0,1);t=t*t*(3.0-2.0*t)
  pool.scale=Vector3(lerpf(.1,1,t),1,lerpf(.1,1,t))

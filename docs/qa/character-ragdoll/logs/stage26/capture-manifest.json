@@ -1,0 +1,35 @@
+{
+  "engine": "Godot 4.7.2",
+  "renderer": "Mesa llvmpipe Compatibility",
+  "physics_hz": 60,
+  "gif_fps": 10,
+  "frames": 200,
+  "duration_ms": 20000,
+  "demo_ttl_seconds": 9,
+  "default_registry_ttl_seconds": 120,
+  "source_sha256": {
+    "scripts/characters/ragdoll/character_ragdoll.gd": "ac40d55955b836b9dacae3e703aec1c396bdcd0a48cef5f22eecd96d252e645a",
+    "scripts/characters/ragdoll/death_aftermath.gd": "af0e151e0995ad9dc1d8043e29a2fc249e4e27c261e633672d10ed3263408872",
+    "scripts/characters/ragdoll/death_contacts.gd": "82efd8d824fdcaaeeee10821a01679dc0312efe5545ebd4af780452b8edafbfd",
+    "scripts/characters/ragdoll/death_environment_showcase.gd": "7bf4df4347746ae8b5343a7ca9b51fa75d0e14293cc6350bb576f15458391574",
+    "scripts/characters/ragdoll/death_lifecycle_showcase.gd": "de285b72a5303052c7b6ed3e79f4389c0d6bd43223a1df68120ee9036de9114c",
+    "scripts/characters/ragdoll/death_registry.gd": "d6ab7772c4ec7b511407d037798b428834ed0774dff0e94c620ce63e42d29106",
+    "scripts/characters/ragdoll/death_weapon.gd": "fcb7fcac7ae4e8e5839e4399b18873f892f8e3355a8fadb92a9ae4edc17f0535",
+    "scripts/characters/ragdoll/graceful_ragdoll_budget.gd": "59dadac7814a7a0876a72503d2da4ed6d295a62435b042ed82efac8a8c677694",
+    "scenes/labs/character_death_lifecycle_showcase.tscn": "15002ab3097697d94b2454deb85b2d38127b3a0d86ce83e1fc71711b3815d7f1",
+    "tests/ragdoll/verify_death_lifecycle.gd": "5f8cd6bbd02a7140e956fd68faf6a42e20224c152b3e5a741b2308f4846a36ed",
+    "tools/qa/capture_death_lifecycle.py": "dc0d73ba70460e50f22fbdd71c8e6a9c3d41134d2000ded60e7ff43448121e37",
+    "tools/qa/run_death_systems.py": "92b14bd70e75fceae26fb2e48e83b5debfcda02f46e841518f6ece042e3283d6"
+  },
+  "reviewed_raw_frames": [
+    15,
+    45,
+    85,
+    135,
+    185
+  ],
+  "reviewed_encoded_comparison_frames": [
+    135
+  ],
+  "notes": "Not all natural sleep. Left/right settle damping example has same 2.783s hold time; no large improvement claim. No target GPU performance certification."
+}

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Soft target with bounded burst capacity; avoid freezing a newly dying actor upright.
 ## Old strict ragdoll_budget.gd remains available; this scene policy is explicitly opt-in.
+const Contacts=preload('res://scripts/characters/ragdoll/death_contacts.gd')
 var limit:=6
 var hard_limit:=12
 var _entries:Array[WeakRef]=[]
@@ -21,9 +22,8 @@ func _grounded(rag:Node)->bool:
  if rag.elapsed<1.6 or not rag.is_inside_tree():return false
  var pelvis:PhysicalBone3D=rag.bodies.pelvis;var head:PhysicalBone3D=rag.bodies.head
  if absf(head.global_position.y-pelvis.global_position.y)>.38:return false
- var at:Vector3=pelvis.global_position
- var query:=PhysicsRayQueryParameters3D.create(at+Vector3.UP*.05,at-Vector3.UP*.48,1)
- return not rag.skeleton.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+ if Contacts.core_speed(rag)>.55:return false
+ return Contacts.core_supported(rag)
 func reconcile()->void:
  var live:=_prune()
  if live.size()<=limit:return

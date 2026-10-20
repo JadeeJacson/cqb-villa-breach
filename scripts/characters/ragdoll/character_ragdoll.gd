@@ -11,6 +11,8 @@ var direction_strength:float=Release.DEFAULT_DIRECTION_STRENGTH
 var staged_support_enabled:=true
 var _secondary_release_pending:=false
 var _release_pending := false
+var support_aware_timeout:=false
+const HARD_TIMEOUT_SECONDS:=6.0
 var contact_guard_enabled:=true
 const ContactGuard=preload('res://scripts/characters/ragdoll/self_contact_guard.gd')
 const JointDamping=preload("res://scripts/characters/ragdoll/joint_damping.gd")
@@ -377,7 +379,9 @@ func _physics_process(delta: float) -> void:
     if rest_elapsed >= REST_SECONDS:
         freeze("natural")
     elif elapsed >= TIMEOUT_SECONDS:
-        freeze("timeout_forced")
+        # Opt-in complete-death policy: do not cut a still falling/tumbling torso at 4s.
+        var moving_tail:bool=support_aware_timeout and (not ContactGuard.Contacts.core_supported(self) or ContactGuard.Contacts.core_speed(self)>.60)
+        if not moving_tail or elapsed>=HARD_TIMEOUT_SECONDS:freeze("timeout_forced")
 
 func _resolved_pose() -> Array[Transform3D]:
     var result: Array[Transform3D] = []

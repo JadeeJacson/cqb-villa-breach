@@ -42,7 +42,7 @@ func update_label()->void:
 func run_case(value:int,capture_dir:String='',start_frame:int=0)->Dictionary:
  await reset_suite(value)
  var peak_arm:=0.0;var peak_leg:=0.0;var end:={};var max_speed:=0.0
- for frame in 360:
+ for frame in 420:
   await get_tree().physics_frame
   var row:Dictionary=rows[0]
   if row.rag.state=='simulating':
@@ -58,7 +58,7 @@ func capture_run()->void:
  var group:=OS.get_environment('RAGDOLL_GALLERY_GROUP');var indices:Array=[4,5,6] if group=='motion' else [0,1,2,3]
  var index:=0;gallery_result=[]
  for value in indices:
-  gallery_result.append(await run_case(value,out,index));index+=60
+  gallery_result.append(await run_case(value,out,index));index+=70
  var f:=FileAccess.open(out+'/result.json',FileAccess.WRITE);f.store_string(JSON.stringify(gallery_result,'  '));f.close()
  print('ENVIRONMENT_RESULT ',JSON.stringify(gallery_result));get_tree().quit()
 func _unhandled_key_input(event:InputEvent)->void:
