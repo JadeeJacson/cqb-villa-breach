@@ -73,6 +73,12 @@ func run() -> void:
     c._cancel_weapon_pickup("test");p.remove_meta("pickup_grip");c._rebel()
     ok(not c._rig.pickup.active(),"unidentified props cannot create a rifle")
     clear(c)
+    var missing:=make_enemy();missing._gun_world.free();missing._rebel()
+    ok(not missing._rig.pickup.active() and missing.state==Enemy.State.SURRENDER,"freed prop rejected before typed begin call")
+    clear(missing)
+    var queued:=make_enemy();queued._gun_world.queue_free();queued._rebel()
+    ok(not queued._rig.pickup.active() and queued.state==Enemy.State.SURRENDER,"queued-for-deletion prop rejected before begin")
+    clear(queued);await get_tree().physics_frame
     for interrupt:String in ["arrest","damage","death"]:
         var actor:=make_enemy();var rifle:RigidBody3D=actor._gun_world;actor._rebel()
         for i in 600:

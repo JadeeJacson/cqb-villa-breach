@@ -115,7 +115,7 @@ func apply(rig) -> void:
         sk.set_bone_pose_position(hip,p);sk.force_update_all_bone_transforms()
         for bone:String in ["spine05","spine04","spine03","spine02","spine01"]:
             var i:=sk.find_bone(bone)
-            S.set_global_basis(sk,i,Basis(Vector3.RIGHT,deg_to_rad(65.0 if bone=="spine05" else 3.0)*bend_weight)*sk.get_bone_global_pose(i).basis)
+            S.set_global_basis(sk,i,Basis(Vector3.RIGHT,deg_to_rad(70.0 if bone=="spine05" else 3.0)*bend_weight)*sk.get_bone_global_pose(i).basis)
         for side:String in ["L","R"]:
             var foot:Transform3D=pose.feet.stand[side].interpolate_with(pose.feet.one[side],mix)
             if phase=="kneel":

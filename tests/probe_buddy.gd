@@ -39,6 +39,7 @@ var _seen_cuffing := false
 var _sector_anchor := Vector3.INF
 var _max_in_sector := 0.0
 var _rebel_ref: Enemy = null
+var _rebel_stage := 0
 ## 一轮清扫的三个俘虏：leash 内该铐的 / 玩家自己在铐的（应让位）/ leash 外不该带走的
 var _mid: Enemy = null
 var _near: Enemy = null
@@ -460,17 +461,42 @@ func _rebel_case() -> void:
     var reb: Enemy = foes[3] as Enemy
     reb.process_mode = Node.PROCESS_MODE_INHERIT      # ②：先解冻，让他把状态推给物理服务器
     _rebel_ref = reb
+    reb.set_physics_process(false)
+    _rebel_stage = 0
     _phase = Phase.REBEL_SYNC
     _t = 0
 
 
 func _tick_rebel_sync() -> void:
-    if _t < 5:
-        return
+    if _rebel_stage == 4:
+        return # asynchronous physics-commit wait is already in progress
     var reb := _rebel_ref
-    reb._surrender()
-    reb._rebel()
-    _ok(not reb.out_of_fight(), "他反水了（举手 → 重新交战），这正是队友走过去那几秒里会发生的事")
+    if _rebel_stage == 0:
+        if _t < 5:return
+        reb._surrender()
+        _rebel_stage = 1
+        _t = 0
+    if _rebel_stage == 1:
+        reb._update_rig(1.0 / 60.0)
+        if reb._rig.restraint.phase() != "surrender_hold":return
+        var rifle: RigidBody3D = reb._gun_world
+        if is_instance_valid(rifle):
+            rifle.freeze = true;rifle.linear_velocity = Vector3.ZERO;rifle.angular_velocity = Vector3.ZERO
+            # Deterministic nearby prop setup before traversal, never moving the
+            # actor or prop while the actual pickup action is in progress.
+            rifle.global_transform = Transform3D(Basis(Vector3.UP, reb.rotation.y), reb.global_position - reb.global_basis.z * .5 + Vector3.UP * .12)
+        reb._rebel()
+        _rebel_stage = 2
+        _t = 0
+    if _rebel_stage == 2:
+        reb._update_rig(1.0 / 60.0)
+        if reb._rig.pickup.active():reb._tick_weapon_pickup(1.0 / 60.0)
+        if reb.state != Enemy.State.COMBAT and _t < 1000 and reb._rig.pickup.active():return
+        print("[BUDDY-REAL-PICKUP] state=",reb.state," reason=",reb._rig.pickup.reason)
+        _rebel_stage = 4
+        await get_tree().physics_frame
+        await get_tree().physics_frame
+    _ok(not reb.out_of_fight(), "他完成真实捡枪后反水（举手 → 抓枪提起站稳 → 交战）")
     _ok(reb.collision_layer == 8,
         "enemy 那侧的 #1 确实修了：反水之后他回到角色层 8（`enemy.gd:1265`）")
     var chest := reb.global_position + Vector3.UP * 1.2

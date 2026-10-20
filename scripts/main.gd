@@ -6,6 +6,7 @@ const Scenarios = preload("res://scripts/world/scenarios.gd")
 const Director = preload("res://scripts/world/objective_director.gd")
 const PerfProbe = preload("res://scripts/ui/perf_probe.gd")
 ## 图外兜底：掉出地图的人（含 AI）捞回最后一次踩实的位置，见该文件头注明所以
+const LegacyNavigationReady = preload("res://scripts/world/legacy_navigation_ready.gd")
 const WorldNet = preload("res://scripts/world/world_net.gd")
 
 enum Mode { MENU, RUNNING, PAUSED, OVER }
@@ -63,7 +64,10 @@ func _ready() -> void:
             if nav_region.navigation_mesh.get_polygon_count() == 0:
                 push_warning("navmesh 异步烘焙产出空网，同步重烤一次")
                 nav_region.bake_navigation_mesh(false)
-            NavigationServer3D.map_force_update(get_world_3d().navigation_map)
+            var ready: Dictionary = await LegacyNavigationReady.wait_queryable(nav_region)
+            if not ready.ready:
+                _show_build_failure("legacy_navigation: " + str(ready.reason))
+                return
     # 布点只问行动表要一张「这一局开局留几个人」的排布：守点局只留一半（另一半靠增援送进来），
     # 突袭局留四分之三（对手是时间不是人数），清剿行返回的就是 GameState.diff_cfg() 本身
     enemy_count = map.spawn_enemies(self, GameState.pending_seed,

@@ -22,7 +22,7 @@ func _ready() -> void:
     var region:=NavigationRegion3D.new();var navmesh:=NavigationMesh.new()
     navmesh.vertices=PackedVector3Array([Vector3(-10,0,-10),Vector3(-10,0,10),Vector3(10,0,10),Vector3(10,0,-10)])
     navmesh.add_polygon(PackedInt32Array([0,1,2,3]));region.navigation_mesh=navmesh;add_child(region)
-    enemy=Enemy.new();add_child(enemy);enemy.set_physics_process(false);enemy.set_process(false);enemy._post_set=true
+    enemy=Enemy.new();enemy.name="PickupSubject";add_child(enemy);enemy.set_physics_process(false);enemy.set_process(false);enemy._post_set=true
     camera=Camera3D.new();camera.fov=46;camera.position=Vector3(5.2,2.65,-5.4);add_child(camera);camera.look_at(Vector3(.9,.8,-.9));camera.make_current()
     var canvas:=CanvasLayer.new();add_child(canvas)
     text(canvas,"PHASE 02 / PHYSICAL WEAPON PICKUP",Vector2(28,20),22)

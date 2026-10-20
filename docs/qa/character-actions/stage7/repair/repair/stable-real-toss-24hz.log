@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Preload file "res://fonts/NotoSansSC-Regular.ttf" does not exist.
+          at: GDScript::reload (res://scripts/ui/ui_kit.gd:12)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "FONT_REG" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui/ui_kit.gd:12)
+SCRIPT ERROR: Parse Error: Preload file "res://fonts/NotoSansSC-Bold.ttf" does not exist.
+          at: GDScript::reload (res://scripts/ui/ui_kit.gd:13)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "FONT_BOLD" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui/ui_kit.gd:13)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/core/achievements.gd:0)
+ERROR: Failed to load script "res://scripts/core/achievements.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Invalid call. Nonexistent function 'ink' in base 'GDScript'.
+          at: _build_toast (res://scripts/core/achievements.gd:445)
+          GDScript backtrace (most recent call first):
+              [0] _build_toast (res://scripts/core/achievements.gd:445)
+              [1] _ready (res://scripts/core/achievements.gd:328)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+[PICKUP-PREVIEW] complete state=5 reason=
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
+WARNING: 18 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

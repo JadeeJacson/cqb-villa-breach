@@ -2200,6 +2200,10 @@ func _tick_surrender(delta: float) -> void:
 func _rebel() -> void:
     if state != State.SURRENDER or _rig.restraint.phase() != "surrender_hold":
         return
+    # Validate before crossing the typed RigidBody API: a freed instance cannot
+    # be passed to begin(), even though begin itself validates null/live props.
+    if not is_instance_valid(_gun_world) or _gun_world.is_queued_for_deletion():
+        return
     if not _rig.pickup.begin(self, _gun_world, _rig):
         return
     _rig.cancel_restraint()

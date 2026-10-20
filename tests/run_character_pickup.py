@@ -3,7 +3,7 @@
 import argparse, hashlib, json, os, re, shutil, subprocess, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-SPECS=[('compile',66),('action_refinement',87),('stage6_feedback',212),('restraint_timeline',37),('restraint_integration',36),('cues_vision',17),('lean_linkage',50),('pose_feedback',68),('verify',124),('weapon_pickup',45),('foundation',109),('real_toss',0)]
+SPECS=[('compile',66),('action_refinement',87),('stage6_feedback',212),('restraint_timeline',37),('restraint_integration',36),('cues_vision',17),('lean_linkage',50),('pose_feedback',68),('verify',124),('weapon_pickup',47),('foundation',109),('real_toss',0)]
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--godot',default=os.getenv('GODOT','godot'));p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     godot=shutil.which(a.godot)
