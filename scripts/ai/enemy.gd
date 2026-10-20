@@ -2557,24 +2557,16 @@ func _clear_at(from: Vector3, side: Vector3) -> float:
 ## （要举枪指人），脚却往门口踩 —— 按面向找门就永远瞄偏，人一直顶在关着的门板上磨。
 ## 归因账实测「顶在门板上」最长连续 0.85~1.05s，现场都是身体贴门、想去方向与面向差得远。
 func _try_open_door_ahead(dir: Vector3) -> void:
-    var fwd := Vector3(dir.x, 0.0, dir.z)
-    if fwd.length_squared() < 0.01:
-        fwd = -global_transform.basis.z
-    fwd = fwd.normalized()
-    var hit := _ray(global_position + Vector3.UP * 1.0, fwd, 1.5, 4)
-    if not hit.is_empty():
-        var c: Object = hit.collider
-        if c != null and c.has_meta("door"):
-            var d: Door = c.get_meta("door")
-            # NavMesh 把门口当地面，所以 AI 撞上挡路的门就自己处理掉 ——
-            # 开、关、还是踹（锁着的）由门自己按当前开度决定，见 Door.ai_clear_way。
-            # 以前这里只认 is_closed()，玩家留的那条缝就把人钉死了。
-            match d.ai_clear_way(global_position):
-                &"open", &"kick":
-                    _door_in_hand = d
-                    _hand_side = d.side_of(global_position)
-                _:
-                    pass
+    var result := Ai.resolve_blocking_door(self, dir)
+    var door: Door = result.door
+    if door == null: return
+    if result.action == &"open" or result.action == &"kick":
+        _door_in_hand = door
+        _hand_side = door.side_of(global_position)
+    var retreat: Vector3 = result.retreat
+    if retreat.length_squared() > .01:
+        _unstuck_dir = retreat
+        _unstuck = .18
 
 
 ## 穿过门口之后把门带上：他不再暴露在你的视线里，你也更难判断他刚才进了哪间房。

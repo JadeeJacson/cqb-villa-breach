@@ -133,3 +133,62 @@ static func yield_side(dir: Vector3, avoid_vel: Vector3, fallback: float) -> flo
     if lateral.length() < 0.05:
         return fallback
     return 1.0 if lateral.dot(dir.cross(Vector3.UP)) > 0.0 else -1.0
+
+
+## Shared blocked-door lookup. Never use decorative/aim yaw when travel is known.
+static func blocking_door(body: CharacterBody3D, walk_dir: Vector3, reach: float = 1.5) -> Door:
+    for i in body.get_slide_collision_count():
+        var collider := body.get_slide_collision(i).get_collider()
+        if collider != null and collider.has_meta("door"):
+            var contact := collider.get_meta("door") as Door
+            if contact != null: return contact
+    var forward := Vector3(walk_dir.x, 0.0, walk_dir.z)
+    if forward.length_squared() < .001: forward = -body.global_transform.basis.z
+    var origin := body.global_position + Vector3.UP
+    var query := PhysicsRayQueryParameters3D.create(origin, origin + forward.normalized() * reach, 1 | 4)
+    var hit := body.get_world_3d().direct_space_state.intersect_ray(query)
+    if not hit.is_empty() and hit.collider.has_meta("door"):
+        return hit.collider.get_meta("door") as Door
+    return null
+
+
+## Open a closed/narrow blocker; close a fully open leaf obstructing another path.
+## A civilian can operate a handle but never receives tactical lock-breaching power.
+static func resolve_blocking_door(body: CharacterBody3D, walk_dir: Vector3, can_breach: bool = true) -> Dictionary:
+    var door := blocking_door(body, walk_dir)
+    if door == null: return {"door": null, "action": &"none", "retreat": Vector3.ZERO}
+    if door.locked and not can_breach:
+        return {"door": door, "action": &"locked", "retreat": Vector3.ZERO}
+    var action := door.ai_clear_way(body.global_position)
+    if action == &"close" and not door.is_busy and door.doorway_occupied():
+        # Closing a narrow leaf was refused by the occupancy guard. Continue
+        # pushing the existing leaf, instead of repeatedly requesting that close.
+        door.ai_open(body.global_position)
+        action = &"open"
+    elif action == &"none" and door.is_open:
+        # A fully-open leaf can obstruct a different corridor than its portal.
+        door.ai_close()
+        action = &"close" if door.is_busy else &"wait_clear"
+    var retreat := Vector3.ZERO
+    if action == &"wait_clear" or (door.is_busy and door.has_meta("ai_open_from") and door._panel_pose_occupied(move_toward(door._a, door._target, door._rate / 60.0), body)):
+        retreat = door_retreat(body, door)
+    return {"door": door, "action": action, "retreat": retreat}
+
+
+## Physical back/side-step only: check real capsule sweep and floor support.
+## No teleports, collision toggles, nav target deletion, or fake reached flag.
+static func door_retreat(body: CharacterBody3D, door: Door) -> Vector3:
+    var away := body.global_position - door.opening_center()
+    away.y = 0
+    if away.length_squared() < .001: away = body.global_transform.basis.z
+    away = away.normalized()
+    var space := body.get_world_3d().direct_space_state
+    for side: Vector3 in [away, Vector3(away.z,0,-away.x), Vector3(-away.z,0,away.x)]:
+        if body.test_move(body.global_transform, side * .8): continue
+        var end := body.global_position + side * .8
+        var ray := PhysicsRayQueryParameters3D.create(end + Vector3.UP * .35, end + Vector3.DOWN * .6, 1)
+        var floor_hit := space.intersect_ray(ray)
+        if floor_hit.is_empty(): continue
+        if (floor_hit.normal as Vector3).y < .7: continue
+        return side
+    return Vector3.ZERO

@@ -968,36 +968,16 @@ func _decelerate(delta: float) -> void:
 
 
 func _try_open_door(walk_dir: Vector3 = Vector3.ZERO) -> void:
-    # Presentation/aim yaw can lag the desired path or face a combat target.
-    # First ask the real contact, then cast along travel rather than the head.
-    var door: Door = null
-    for i in get_slide_collision_count():
-        var collider := get_slide_collision(i).get_collider()
-        if collider != null and collider.has_meta("door"):
-            door = collider.get_meta("door") as Door
-            if door != null:
-                break
-    if door == null:
-        var forward := Vector3(walk_dir.x, 0.0, walk_dir.z)
-        if forward.length_squared() < 0.001:
-            forward = -global_transform.basis.z
-        var origin := global_position + Vector3.UP
-        var query := PhysicsRayQueryParameters3D.create(origin, origin + forward.normalized() * 1.5, 4)
-        var hit := get_world_3d().direct_space_state.intersect_ray(query)
-        if not hit.is_empty() and hit.collider.has_meta("door"):
-            door = hit.collider.get_meta("door") as Door
-    if door == null:
-        return
-    var action := door.ai_clear_way(global_position)
-    # A narrow leaf normally closes before reopening. If this capsule is in
-    # the opening, ai_close deliberately refuses: retrying it forever deadlocks.
-    # Push the existing leaf outward instead; keep all collision checks intact.
-    if action == &"close" and not door.is_busy and door.doorway_occupied():
-        door.ai_open(global_position)
-        action = &"open"
-    if action == &"open" or action == &"kick":
+    var result := Ai.resolve_blocking_door(self, walk_dir)
+    var door: Door = result.door
+    if door == null: return
+    if result.action == &"open" or result.action == &"kick":
         _door_in_hand = door
         _hand_side = door.side_of(global_position)
+    var retreat: Vector3 = result.retreat
+    if retreat.length_squared() > .01:
+        _unstuck_dir = retreat
+        _unstuck = .18
 
 
 ## 穿过门口把门带上：他跟在你身后时顺手清掉你们进过的那间房的视线。

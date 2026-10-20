@@ -7,6 +7,7 @@ extends CharacterBody3D
 ## 解救扶起之后他会走（解救玩法的基本单位）：只在你 8m 内才迈步，你走远了他就停在原地 ——
 ## 这样"护送"这件事是真的要你护，而不是解救后他自顾自跑出画面外。
 
+const Ai = preload("res://scripts/ai/ai_common.gd")
 const Objectives = preload("res://scripts/world/objectives.gd")
 
 enum State { TIED, RESCUED, DEAD }
@@ -39,6 +40,9 @@ var _rig: HumanoidRig
 var _band: MeshInstance3D
 var _nav: NavigationAgent3D = null
 var _stall := 0.0
+var _door_retry := 0.0
+var _door_retreat_left := 0.0
+var _door_retreat_dir := Vector3.ZERO
 
 
 func _ready() -> void:
@@ -73,12 +77,10 @@ func order_evac(to: Vector3, radius: float = EVAC_ARRIVE) -> void:
     exfil = to
     exfil_r = maxf(EVAC_ARRIVE, radius)
     evacuating = true
-    # 走路要撞得到墙：rescue() 把 mask 关成 0 是为了让他不再挡枪口，
-    # 但一个会挪位置的人如果连墙都不挡，他会直接从客厅"渗"到院子里去。
-    # mask 里**故意不加门板那一层（4）**：他要是把门撞在身上，门板是静态盒，
-    # 一个正在摆的门能把走路的平民钉在门框里（v4.1 给倒地队友"关碰撞层"就是把「洞口有人就不关门」弄坏过的那件事）。
-    # 让他穿过门板难看一点，但不会卡死；真要过得去，前面的 _push_a_door() 会把门开到底。
-    collision_mask = 1
+    # A moving civilian must meet real walls AND door leaves. Only the door
+    # presence sensor bit remains enabled for others; weapon/AI masks omit it.
+    collision_layer = Door.SAFE_ACTOR_LAYER
+    collision_mask = 1 | 4
     if _rig != null:
         _rig.set_pose_named("relaxed")     # 站起来：跪着的姿势走不出画面可信度
 
@@ -108,6 +110,13 @@ func _physics_process(delta: float) -> void:
     _ensure_nav()
     _nav.target_position = exfil
     var want := _desired_step()
+    _door_retry = maxf(0.0, _door_retry - delta)
+    if _door_retreat_left > 0.0:
+        _door_retreat_left -= delta
+        want = _door_retreat_dir * EVAC_SPEED
+    elif _door_retry <= 0.0 and want.length_squared() > .01:
+        _door_retry = .4
+        _push_a_door(want) # proactive handle use; no walking through a closed leaf
     if want.length_squared() < 0.01:
         _decelerate()
         return
@@ -149,23 +158,19 @@ func _decelerate() -> void:
         _nav.velocity = Vector3.ZERO
 
 
-## 顶住的第一个解释是"面前有扇关着的门"：平民过门不会推，撞两下就给他开到底。
-## 上锁的门他开不了 —— 那是玩家的事（先踹开再带人走，任务目标之一）
-func _push_a_door() -> bool:
-    var best: Door = null
-    var best_d := 1.7
-    for n in get_tree().get_nodes_in_group("doors"):
-        var d := n as Door
-        if d == null or d.locked or not d.is_closed():
-            continue
-        var dd := d.global_position.distance_to(global_position)
-        if dd < best_d:
-            best_d = dd
-            best = d
-    if best == null:
-        return false
-    best.swing_open(global_position)
-    door_pushes += 1
+## All bots share real-contact/travel-direction door handling. Bound rescued
+## civilians can use handles, but never kick locked doors or shed their cuffs.
+func _push_a_door(walk_dir: Vector3 = Vector3.ZERO) -> bool:
+    if walk_dir.length_squared() < .01:
+        walk_dir = Vector3(velocity.x,0,velocity.z)
+        if walk_dir.length_squared() < .01 and _nav != null: walk_dir = _desired_step()
+    var result := Ai.resolve_blocking_door(self, walk_dir, false)
+    if result.door == null or result.action in [&"none", &"locked"]: return false
+    if result.action in [&"open", &"close"]: door_pushes += 1
+    var retreat: Vector3 = result.retreat
+    if retreat.length_squared() > .01:
+        _door_retreat_dir = retreat
+        _door_retreat_left = .4
     return true
 
 
@@ -278,7 +283,7 @@ func rescue() -> void:
     if _band != null:
         _band.visible = false
     Hitboxes.set_active(self, false)
-    collision_layer = 0
+    collision_layer = Door.SAFE_ACTOR_LAYER
     collision_mask = 0
     # Rescue authorizes a supported rise, not uncuffing. Hands stay behind
     # throughout standing/escort; gameplay protection already took effect above.

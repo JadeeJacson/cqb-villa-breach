@@ -1099,6 +1099,9 @@ func _act(action: StringName, down: bool) -> void:
     ev.action = action
     ev.pressed = down
     Input.parse_input_event(ev)
+    # Headless can batch several fixed ticks before dispatching queued input.
+    # Flush the actual event pipeline, never call player interaction directly.
+    Input.flush_buffered_events()
 
 
 # ============================================================
@@ -2537,6 +2540,7 @@ func _check_mall() -> void:
         await get_tree().physics_frame
         await get_tree().physics_frame
         var court := Vector3(0.0, 0.1, -12.0)   # 新图中庭在 1F 是采光井（无地板），改北环廊中点
+        print("[TRUCK-NAV] old=", old_pos, " snap=", NavigationServer3D.map_get_closest_point(nm, old_pos), " goal=", court)
         _ok(_nav_walks_to(nm, old_pos, court),
             "truck 移到装卸月台后 navmesh 仍可达中庭（末点差 %.2fm）" % _nav_gap(nm, old_pos, court))
         truck.global_position = old_pos
@@ -5299,9 +5303,11 @@ func _check_tactics() -> void:
     other.set("_role", Enemy.Role.SUPPRESS)
     e.set("_role", Enemy.Role.MOVE)
     e.set("_tack", Enemy.Tack.TO_COVER)
-    _ok(e._squad_combat_ranking().size() <= 1,
-        "夹具前提：这一对的小队里不该有第三个人在交战（实际 %d 人）"
-        % e._squad_combat_ranking().size())
+    var pair_ranking: Array = e._squad_combat_ranking()
+    _ok(pair_ranking.size() == (2 if e.state == Enemy.State.COMBAT else 1)
+            and pair_ranking.all(func(member: Enemy) -> bool: return member == e or member == other),
+        "夹具前提：排名包含所有交战成员（含自己），且不存在这一对以外的第三人（实际 %d 人）"
+        % pair_ranking.size())
     GameState.enemy_tactics = 1
     _ok(not bool(e._covered_by_mate()),
         "1 档不做协同：正在挪的人照常还手（交替掩护是 2 档才给的东西）")
