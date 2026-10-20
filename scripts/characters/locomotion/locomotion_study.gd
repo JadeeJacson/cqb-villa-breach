@@ -145,17 +145,36 @@ static func lower_right_elbow(sk:Skeleton3D) -> void:
     hand.origin+=Vector3(0,-.08,-.025)
     PoseSolver.arm(sk,"R",hand,shoulder+Vector3(-.16,-.40,-.05))
 static func lean_from_waist(sk:Skeleton3D,roll:float) -> void:
-    # Orbit the whole upper-body subtree about HIP HEIGHT, not the high
-    # spine01 origin. Do not rotate pelvis itself (its leg children stay planted).
-    var waist:=sk.find_bone("spine01")
-    var frame:=sk.get_bone_global_pose(waist)
-    var pivot:=PoseSolver.point(sk,"pelvis")
-    var rotation:=Basis(Vector3.BACK,roll)
-    var target_origin:=pivot+rotation*(frame.origin-pivot)
-    var parent:=sk.get_bone_parent(waist)
+    # Compatibility entry point: this is now a whole-body supported lean.
+    # Imported anatomical order is pelvis -> spine05 -> ... -> spine01.
+    # NEVER orbit/translate spine01: it is upper chest, not the waist root.
+    if absf(roll)<.000001:return
+    var feet:Dictionary={}
+    var knees:Dictionary={}
+    for side:String in ["L","R"]:
+        feet[side]=sk.get_bone_global_pose(sk.find_bone("foot."+side))
+        knees[side]=PoseSolver.point(sk,"lowerleg01."+side)+Vector3(0,0,.30)
+    var pelvis:=sk.find_bone("pelvis")
+    var weight:=clampf(roll/deg_to_rad(35.0),-1.0,1.0)
+    # Small counterbalance and soft knees keep mass over the support area.
+    # Only the pelvis translates. Every spine local offset/scale is untouched.
+    var parent:=sk.get_bone_parent(pelvis)
     var parent_basis:=sk.get_bone_global_pose(parent).basis
-    sk.set_bone_pose_position(waist,sk.get_bone_pose_position(waist)+parent_basis.inverse()*(target_origin-frame.origin))
-    PoseSolver.set_global_basis(sk,waist,rotation*frame.basis)
+    var settle:=Vector3(.025*weight,-.025*absf(weight),-.012*absf(weight))
+    sk.set_bone_pose_position(pelvis,sk.get_bone_pose_position(pelvis)+parent_basis.inverse()*settle)
+    sk.force_update_all_bone_transforms()
+    # 7 degrees at hips, then 5/6/6/6/5 through lumbar/thoracic chain = 35.
+    # Incremental global-space rotations preserve bone lengths and continuous
+    # skin deformation rather than separating chest from abdomen.
+    var chain:=["pelvis","spine05","spine04","spine03","spine02","spine01"]
+    var shares:=[7.0,5.0,6.0,6.0,6.0,5.0]
+    for i in chain.size():
+        var bone:=sk.find_bone(chain[i])
+        PoseSolver.set_global_basis(sk,bone,Basis(Vector3.BACK,roll*shares[i]/35.0)*sk.get_bone_global_pose(bone).basis)
+    # Re-articulate hips/knees/ankles under the shifted pelvis, preserving
+    # both complete foot frames. No root-motion/world-velocity side effects.
+    for side:String in ["L","R"]:
+        PoseSolver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,feet[side],knees[side])
 func set_movement(name:String,blend:=.18) -> bool:
     if not movement_ready or (name!="idle" and not MOTIONS.has(name)):return false
     if name==movement_state and animation_player.is_playing():return true

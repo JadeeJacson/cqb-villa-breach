@@ -1,9 +1,10 @@
 extends Node3D
 const SEQUENCE=[
-    ["LEAN LEFT / 35 DEG",Vector3.ZERO,0.0,-1.0],
-    ["LEAN RIGHT / 35 DEG",Vector3.ZERO,0.0,1.0],
-    ["CROUCH LEAN LEFT / 35 DEG",Vector3.ZERO,1.0,-1.0],
-    ["CROUCH LEAN RIGHT / 35 DEG",Vector3.ZERO,1.0,1.0]]
+    ["STAND LEFT",0.0,-1.0,0], ["STAND RIGHT",0.0,1.0,0],
+    ["CROUCH LEFT",1.0,-1.0,0], ["CROUCH RIGHT",1.0,1.0,0],
+    ["STAND LEFT",0.0,-1.0,1], ["STAND RIGHT",0.0,1.0,1],
+    ["CROUCH LEFT",1.0,-1.0,1], ["CROUCH RIGHT",1.0,1.0,1]]
+const STATE_SECONDS:=2.7
 var actors:Array[CharacterBody3D]=[]
 var camera:Camera3D
 var label:Label
@@ -24,7 +25,8 @@ func _ready() -> void:
 func _physics_process(delta:float) -> void:
     if actors.is_empty():return
     tick+=delta
-    var index:=int(tick/1.8)
+    var index:=int(tick/STATE_SECONDS)
+    var local_time:=fmod(tick,STATE_SECONDS)
     if index>=SEQUENCE.size():
         print("[CHARACTER-GAMEPLAY-RECORD] complete states=",SEQUENCE.size());get_tree().quit();return
     var row:Array=SEQUENCE[index]
@@ -32,11 +34,12 @@ func _physics_process(delta:float) -> void:
         for i in actors.size():actors[i].position=Vector3(-1.05 if i==0 else 1.05,0,0)
         previous=index
     for body in actors:
-        body.velocity=row[1];body.velocity.y=-1
+        body.velocity=Vector3.DOWN
         # Exercise collision-resolved movement, never animation root translation.
         body.move_and_slide()
-        body._rig.crouch=row[2];body._rig.lean=row[3];body._rig.set_pose_named("aim")
+        body._rig.crouch=row[1];body._rig.lean=row[2] if local_time>.30 and local_time<1.65 else 0.0;body._rig.set_pose_named("aim")
         body._rig.update(delta,Vector2(body.velocity.x,body.velocity.z).length())
     var center:Vector3=(actors[0].position+actors[1].position)*.5+Vector3(0,1,0)
-    camera.position=center+Vector3(1.6,1.05,-3.7);camera.look_at(center)
-    label.text="M3 / HIP PIVOT LEAN - 35 DEG\n"+str(row[0])+"\nBuddy + Enemy / actual bodies, controlled inputs\nAnimation does not drive AI or world velocity"
+    camera.position=center+(Vector3(.4,.65,-4.9) if row[3]==0 else Vector3(3.8,.75,-3.8));camera.look_at(center)
+    var stage:="NEUTRAL" if local_time<.30 else ("ENTER / HOLD" if local_time<1.65 else "RETURN")
+    label.text="M3 / SUPPORTED FULL-BODY LEAN\n"+str(row[0])+" / "+("FRONT" if row[3]==0 else "OBLIQUE")+" / "+stage+"\nPelvis + five spine joints / 35 deg total / planted feet\nActual Buddy + Enemy, controlled inputs; no AI or world-motion changes"
