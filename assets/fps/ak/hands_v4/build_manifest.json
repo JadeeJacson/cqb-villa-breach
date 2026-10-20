@@ -1,0 +1,90 @@
+{
+  "gloves": [
+    {
+      "side": "L",
+      "vertices": 2002,
+      "triangles": 4000,
+      "watertight": true,
+      "components": 1,
+      "euler_number": 2,
+      "source": "new analytic palm/thenar/wrist volumes + 15 tapered phalanges, smooth union, new topology and fresh weights",
+      "frame": {
+        "wrist": [
+          -0.49815611160771517,
+          1.1020016781446293,
+          -0.2117340450208399
+        ],
+        "across": [
+          0.3861889660502256,
+          0.44300649943107445,
+          -0.8090755984225967
+        ],
+        "forward": [
+          -0.521091898056639,
+          -0.618977965451748,
+          -0.5876474385760088
+        ],
+        "palm_normal": [
+          0.7611316024714695,
+          -0.6485456959590744,
+          0.008195362845716871
+        ]
+      }
+    },
+    {
+      "side": "R",
+      "vertices": 2002,
+      "triangles": 4000,
+      "watertight": true,
+      "components": 1,
+      "euler_number": 2,
+      "source": "new analytic palm/thenar/wrist volumes + 15 tapered phalanges, smooth union, new topology and fresh weights",
+      "frame": {
+        "wrist": [
+          0.49815555899777564,
+          1.102001476007982,
+          -0.2117342192018286
+        ],
+        "across": [
+          -0.3861880318742277,
+          0.4430104310983879,
+          -0.8090738915421329
+        ],
+        "forward": [
+          0.5210921688940956,
+          -0.6189754571678918,
+          -0.587649840416082
+        ],
+        "palm_normal": [
+          -0.7611318910375244,
+          -0.648545404240767,
+          0.00819164719835122
+        ]
+      }
+    }
+  ],
+  "sleeves": [
+    {
+      "side": "L",
+      "vertices": 1513,
+      "triangles": 3000,
+      "cuff": "3-ring inward/back folded annulus; last55mm forearm-owned; glove gauntlet blends forearm to wrist underneath",
+      "hem_boundary_edges": 24
+    },
+    {
+      "side": "R",
+      "vertices": 1513,
+      "triangles": 3000,
+      "cuff": "3-ring inward/back folded annulus; last55mm forearm-owned; glove gauntlet blends forearm to wrist underneath",
+      "hem_boundary_edges": 24
+    }
+  ],
+  "input_rig_sha256": "52495edbc7be8a3bfd75e50e492f3ef8df5ac3b57ebd47d0a1ddf41f70d6e470",
+  "output_sha256": "db9ab427a780cd066c66eb499e93a83db057e627b88616dfa14be62ffcd9996e",
+  "gltf_bytes": 857625,
+  "voxel_spacing_m": 0.00165,
+  "hand_target_faces_each": 4000,
+  "third_person_modified": false,
+  "preserved": "all original skeleton nodes, inverse binds and animation accessor bytes; original mesh vertices/indices/weights are NOT reused",
+  "status": "geometry draft; actual engine visual, self-intersection, prop contact and cuff movement audits required"
+}

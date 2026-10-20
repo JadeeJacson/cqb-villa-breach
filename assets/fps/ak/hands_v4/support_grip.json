@@ -1,0 +1,15 @@
+{
+ "format": "cqb-support-grip-v1",
+ "wrist_weapon_origin_m": [
+  -0.051210701409833026,
+  0.016084067139121555,
+  -0.20757845988021564
+ ],
+ "wrist_weapon_quaternion_xyzw": [
+  -0.42899405721576556,
+  -0.012539282714875376,
+  0.005144348385640926,
+  0.9032056148568902
+ ],
+ "status": "v4 draft: inherited wrist frame only; old mesh vertex cohorts are not valid for remodeled topology"
+}

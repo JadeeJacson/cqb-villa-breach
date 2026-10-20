@@ -1,0 +1,27 @@
+{
+  "checks": 4172,
+  "duration_s": 2.8,
+  "failed": 0,
+  "failures": [],
+  "metrics": {
+    "R_contact_mm": 0.000607850495271123,
+    "ads_wrist_residual_twist_deg_L": 7.65381377474192,
+    "ads_wrist_residual_twist_deg_R": 4.92799193400618,
+    "cancel_mag_step_mm": 19.52950283885,
+    "hook_point_mm": 0.00084023469071326,
+    "mag_step_mm": 19.5651296526194,
+    "measured_frames_60hz": 168,
+    "reload_wrist_residual_twist_deg_L": 35.4247933255521,
+    "reload_wrist_residual_twist_deg_R": 5.36048683190896,
+    "reparent_residual_deg": 0.0,
+    "reparent_residual_mm": 0.00205787137019797,
+    "reparent_world_jump_deg": 0.0395646811852521,
+    "reparent_world_jump_mm": 0.000238883785641519,
+    "rock_peak_deg": 18.0000619112872,
+    "support_goal_mm": 0.00230539785661676,
+    "twist_wrist_shift_mm": 0.00235739958043268,
+    "wrist_step_mm": 12.2975064441562
+  },
+  "request_failures": [],
+  "solver_failures": []
+}

@@ -1,0 +1,122 @@
+{
+ "status": "draft v4 asset/pose/material checkpoint; not final art approval",
+ "python_tests": 29,
+ "reload_functional": {
+  "checks": 4172,
+  "failed": 0
+ },
+ "action_motion": {
+  "checks": 14646,
+  "failed": 0
+ },
+ "hold_self_samples": 3,
+ "reload_self_samples": 14,
+ "self_crossings_detected": 0,
+ "reload_cuff_radius_min_ratio": 0.9927838793553183,
+ "hand_gates": {
+  "gates": {
+   "H1_hip_R": true,
+   "H1_hip_L": true,
+   "H1_mid_R": true,
+   "H1_mid_L": true,
+   "H1_ads_R": true,
+   "H1_ads_L": true,
+   "H2_L": true,
+   "H2_R": true,
+   "H3_hip_R": true,
+   "H3_hip_L": true,
+   "H3_ads_R": true,
+   "H3_ads_L": true
+  },
+  "values": {
+   "H1_hip_R": [
+    1.12,
+    1
+   ],
+   "H1_hip_L": [
+    2.92,
+    10
+   ],
+   "H1_mid_R": [
+    1.12,
+    1
+   ],
+   "H1_mid_L": [
+    2.92,
+    10
+   ],
+   "H1_ads_R": [
+    1.12,
+    1
+   ],
+   "H1_ads_L": [
+    2.92,
+    10
+   ],
+   "H2_L_palm_gap_mm": 2.26,
+   "H2_L_distal_contact": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "H2_R_contact": [
+    3,
+    4
+   ],
+   "H3_hip_R": 1.014,
+   "H3_hip_L": 0.993,
+   "H3_ads_R": 0.993,
+   "H3_ads_L": 0.993
+  },
+  "passed": true,
+  "failed": []
+ },
+ "asset_sha256": "db9ab427a780cd066c66eb499e93a83db057e627b88616dfa14be62ffcd9996e",
+ "files": {
+  "delivery-static/first-person.png": {
+   "bytes": 161780,
+   "sha256": "15f1e2555de20f3b7e4438ac1c251941ac81f79e156d06bc4384e04203b5d80b"
+  },
+  "delivery-close/v4-ads-L-out.png": {
+   "bytes": 392819,
+   "sha256": "dc418a184f084779f57b2b29735b2217136a21d43b692f9b0d5fb1ab076834be"
+  },
+  "delivery-close/v4-ads-R-out.png": {
+   "bytes": 562159,
+   "sha256": "4fac259165c818d2d858e29c3681fe09c039b24f5fc2d7d855fac9a80a516953"
+  },
+  "delivery-reload.mp4": {
+   "bytes": 619945,
+   "sha256": "b1dbea835c3f300baa5a2dc9c56419057e4d96e095864f0a228bab35e7567d7a"
+  }
+ },
+ "cold_acceptance": {
+  "passed": true,
+  "runs": [
+   {
+    "name": "import",
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "log_sha256": "2db71c58fac5cc4fba2013ff13ba076acdded41aa826989c470f9482309fe55e",
+    "passed": true
+   },
+   {
+    "name": "reload",
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "log_sha256": "c2fa82e89668a5427c935092ececf3c19550c506d3b728d2c97539d966fa4fb7",
+    "passed": true,
+    "checks": 4172
+   }
+  ],
+  "negative_seat_early": {
+   "exit": 1,
+   "failed": 5,
+   "must_fail": true,
+   "passed": true
+  }
+ }
+}

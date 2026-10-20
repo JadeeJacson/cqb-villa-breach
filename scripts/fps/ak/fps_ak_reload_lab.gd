@@ -1,5 +1,5 @@
 extends Node3D
-const View=preload("res://scripts/fps/ak/fps_ak_reload_view.gd")
+const View=preload("res://scripts/fps/ak/fps_ak_v4_view.gd")
 ## Stage 03 isolated lab: refined hands + tactical reload. Isolated demo inventory only.
 var camera: Camera3D
 var vm_camera: Camera3D
@@ -39,7 +39,7 @@ func _ready() -> void:
     var rect=TextureRect.new();rect.set_anchors_preset(Control.PRESET_FULL_RECT);rect.texture=vp.get_texture();rect.stretch_mode=TextureRect.STRETCH_SCALE;rect.mouse_filter=Control.MOUSE_FILTER_IGNORE;layer.add_child(rect)
     var hud=CanvasLayer.new();hud.layer=10;add_child(hud)
     var header_bg=ColorRect.new();header_bg.position=Vector2.ZERO;header_bg.size=Vector2(1280,112);header_bg.color=Color(.025,.045,.055,.84);header_bg.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.add_child(header_bg)
-    var title=Label.new();title.position=Vector2(28,20);title.text="AK / THUMB EDGE + LOWER RAIL FRAMING";title.add_theme_font_size_override("font_size",24);hud.add_child(title)
+    var title=Label.new();title.position=Vector2(28,20);title.text="AK / FPS V4 REMODEL / RIGHT-SHIFT PREVIEW";title.add_theme_font_size_override("font_size",24);hud.add_child(title)
     state_label=Label.new();state_label.position=Vector2(28,57);state_label.add_theme_font_size_override("font_size",18);hud.add_child(state_label)
     var footer=Label.new();footer.position=Vector2(28,86);footer.text="Stage 03 isolated lab (demo inventory only)  |  RMB ADS  R reload  X cancel  P pause  Backspace reset  F -1 round  |  [ / ] intensity  0 off  9 preview";footer.add_theme_font_size_override("font_size",12);hud.add_child(footer)
     get_viewport().size_changed.connect(func(): vp.size=Vector2i(get_viewport().get_visible_rect().size))
