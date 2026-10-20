@@ -1,5 +1,5 @@
 extends 'res://scripts/characters/ragdoll/death_showcase.gd'
-## Same standing pose and frontal ray, stage22 versus stage23, three matched seeds.
+## Same standing pose and frontal ray, stage23 versus stage24, three matched seeds.
 var release_seed:=100
 func reset_suite(_value:int)->void:
  busy=true
@@ -13,12 +13,13 @@ func reset_suite(_value:int)->void:
  await spawn(Vector3(-1.15,.015,0),Vector3.ZERO,.8,'seeded release')
  rows[0]['variation']=true;rows[0]['seed']=release_seed;rows[1]['seed']=release_seed
  rows[0].rag.release_strength=1.4;rows[1].rag.release_strength=1.4
- rows[0].rag.direction_bias_enabled=false;rows[1].rag.direction_bias_enabled=true
+ rows[0].rag.direction_strength=1.0;rows[0].rag.staged_support_enabled=false
+ rows[1].rag.direction_strength=2.8;rows[1].rag.staged_support_enabled=true
  camera.position=Vector3(0,2.5,-5.4);camera.look_at(Vector3(0,.68,0))
  busy=false;update_label()
 func update_label()->void:
  if not is_instance_valid(label):return
- label.text='STANDING DEATH | SAME POSE / SAME FRONT HIT\nLEFT: no direction bias       RIGHT: small horizontal bias | seed %d\nSame joint variation | 1-2 N.s request | no upward impulse\nReal physics / weapon drop / final-position blood'%release_seed
+ label.text='STANDING DEATH | SAME POSE / SAME FRONT HIT\nLEFT: stage23       RIGHT: stronger / staged release | seed %d\nAsymmetric knees / relaxing waist | horizontal bias only\nReal physics / weapon drop / final-position blood'%release_seed
 func capture_run()->void:
  var out:=OS.get_environment('RAGDOLL_CAPTURE_DIR');DirAccess.make_dir_recursive_absolute(out)
  var index:=0;var result:=[]

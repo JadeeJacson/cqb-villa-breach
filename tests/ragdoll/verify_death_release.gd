@@ -25,7 +25,7 @@ func run()->void:
   check(choice.strength==1.4 and choice.delay>=old.delay and old.delay<=.12,'bounded wider timing and strength')
   var off:Dictionary=Release.plan(value,Vector3.ZERO,Vector3(0,0,2.4),1.4,false)
   check(off.push_local==Vector3.ZERO,'direction-only rollback')
-  check(choice.push_local.y==0 and choice.push_local.length()>=.9999 and choice.push_local.length()<=2.0001,'horizontal small request bounded')
+  check(choice.push_local.y==0 and choice.push_local.length()>=2.7999 and choice.push_local.length()<=5.6001,'horizontal increased request bounded')
   check(off.lean==choice.lean and off.knee==choice.knee and off.delay==choice.delay,'bias draws do not alter joint random sequence')
   check(choice.gain>0 and choice.gain<=1,'gain bounded')
   check(absf(choice.lean)<=1 and absf(choice.roll)<=1,'lean bounded')
@@ -82,10 +82,10 @@ func run()->void:
    if frame%30==0:
     for body:PhysicalBone3D in rag.bodies.values():
      check(body.global_position.is_finite() and body.linear_velocity.length()<20 and body.angular_velocity.length()<100,'bounded simulation '+str(value))
-  check(not rag._release_pending,'one-shot release consumed')
+  check(not rag._release_pending and not rag._secondary_release_pending,'both one-shot releases consumed')
   if value!=-1:
    var applied:Vector3=rag.release_choice.applied_push
-   check(applied.y==0 and applied.length()>0 and applied.length()<=2.0001,'actual direction impulse is finite small and horizontal')
+   check(applied.y==0 and applied.length()>0 and applied.length()<=5.6001,'actual direction impulse is finite small and horizontal')
   check(rag.state=='frozen','bounded final simulation time')
   var pelvis:Vector3=(actor.skeleton.global_transform*actor.skeleton.get_bone_global_pose(rag.bodies.pelvis.get_bone_id())*rag.bodies.pelvis.body_offset).origin
   var head:Vector3=(actor.skeleton.global_transform*actor.skeleton.get_bone_global_pose(rag.bodies.head.get_bone_id())*rag.bodies.head.body_offset).origin

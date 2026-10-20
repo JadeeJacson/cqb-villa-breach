@@ -3,7 +3,9 @@ extends RefCounted
 ## Stage23 adds a bounded horizontal chest impulse, separately switchable.
 ## Small equal/opposite joint torque impulses model asymmetric residual support release.
 const DEFAULT_STRENGTH:=1.4
-static func plan(seed_value:int,velocity:Vector3,impact:Vector3,strength:float=DEFAULT_STRENGTH,direction_enabled:bool=true)->Dictionary:
+const DEFAULT_DIRECTION_STRENGTH:=2.8
+static func plan(seed_value:int,velocity:Vector3,impact:Vector3,strength:float=DEFAULT_STRENGTH,direction_enabled:bool=true,direction_strength:float=DEFAULT_DIRECTION_STRENGTH,staged_support:bool=true)->Dictionary:
+ if not is_finite(direction_strength) or direction_strength<0.0 or direction_strength>4.0:return {}
  if not is_finite(strength) or strength<.5 or strength>1.6:return {}
  var speed:=Vector2(velocity.x,velocity.z).length()
  var gain:=clampf(1.0-speed/.55,0,1)*clampf(1.0-absf(velocity.y)/.5,0,1)
@@ -15,8 +17,16 @@ static func plan(seed_value:int,velocity:Vector3,impact:Vector3,strength:float=D
  if strength!=1.0:result.delay=.035+(float(result.delay)-.035)*strength
  # Additional private draws only AFTER all stage21/22 joint draws.
  var angle:=rng.randf_range(0.0,TAU)
- result['push_local']=Vector3(cos(angle),0,sin(angle))*rng.randf_range(1.0,2.0) if direction_enabled else Vector3.ZERO
+ result['push_local']=Vector3(cos(angle),0,sin(angle))*rng.randf_range(1.0,2.0)*direction_strength if direction_enabled else Vector3.ZERO
+ result['direction_strength']=direction_strength
+ result['linear_energy_cap']=.20*maxf(1.0,direction_strength)
+ result['staged_support']=staged_support
+ result['second_delay']=float(result.delay)+rng.randf_range(.055,.14)
  return result
+static func waist_damping(choice:Dictionary,elapsed:float)->float:
+ if choice.is_empty() or not choice.get('staged_support',false):return 1.0
+ # Brief residual resistance, then release; never target an upright pose.
+ return lerpf(1.15,.50,smoothstep(.14,.65,elapsed))
 static func apply_limits(controller:Node,choice:Dictionary)->void:
  if choice.is_empty():return
  # A standing hip is not a spherical shoulder: limit ADDITIONAL lateral splay,
@@ -43,11 +53,11 @@ static func bounded_impulse(torque:Vector3,relative:Vector3,inverse:Basis)->Vect
  var quadratic:=maxf(0.0,.5*torque.dot(inverse*torque))
  var energy_bound:=linear+quadratic
  return torque*(.15/energy_bound) if energy_bound>.15 else torque
-static func bounded_push(impulse:Vector3,velocity:Vector3,inverse_mass:float)->Vector3:
+static func bounded_push(impulse:Vector3,velocity:Vector3,inverse_mass:float,energy_cap:float=.20)->Vector3:
  # Central impulse deltaE = v dot J + .5*inverse_mass*J^2. Max +0.20 J.
- if not impulse.is_finite() or not velocity.is_finite() or not is_finite(inverse_mass) or inverse_mass<=0:return Vector3.ZERO
+ if not impulse.is_finite() or not velocity.is_finite() or not is_finite(inverse_mass) or inverse_mass<=0 or not is_finite(energy_cap) or energy_cap<=0:return Vector3.ZERO
  var bound:=maxf(0.0,velocity.dot(impulse))+.5*inverse_mass*impulse.length_squared()
- return impulse*(.20/bound) if bound>.20 else impulse
+ return impulse*(energy_cap/bound) if bound>energy_cap else impulse
 static func apply_direction(controller:Node,choice:Dictionary)->void:
  var local_push:Vector3=choice.get('push_local',Vector3.ZERO)
  choice['applied_push']=Vector3.ZERO
@@ -59,7 +69,7 @@ static func apply_direction(controller:Node,choice:Dictionary)->void:
  request.y=0.0
  if request.is_zero_approx():return
  request=request.normalized()*local_push.length()*float(choice.gain)
- var impulse:=bounded_push(request,direct.linear_velocity,direct.inverse_mass)
+ var impulse:=bounded_push(request,direct.linear_velocity,direct.inverse_mass,float(choice.linear_energy_cap))
  # Deliberate external horizontal presentation bias, NOT bullet momentum.
  PhysicsServer3D.body_apply_central_impulse(body.get_rid(),impulse)
  choice.applied_push=impulse
@@ -75,19 +85,23 @@ static func couple(child:PhysicalBone3D,parent:PhysicalBone3D,torque:Vector3)->v
  # Equal/opposite impulses: no external linear or angular impulse from this couple.
  PhysicsServer3D.body_apply_torque_impulse(child.get_rid(),torque)
  PhysicsServer3D.body_apply_torque_impulse(parent.get_rid(),-torque)
+static func apply_knee(controller:Node,choice:Dictionary,preferred:bool)->void:
+ var side:String=('L' if bool(choice.support_left) else 'R') if preferred else ('R' if bool(choice.support_left) else 'L')
+ var shin:PhysicalBone3D=controller.bodies['shin_'+side]
+ var thigh:PhysicalBone3D=controller.bodies['thigh_'+side]
+ var hinge_axis:Vector3=(shin.global_basis*Basis.from_euler(shin.joint_rotation)).z.normalized()
+ var magnitude:float=choice.knee*choice.gain*(float(choice.strength) if preferred else .25/float(choice.strength))
+ couple(shin,thigh,-hinge_axis*magnitude)
 static func apply_release(controller:Node,choice:Dictionary)->void:
  if choice.is_empty():return
  var strength:float=choice.get('strength',1.0)
  var basis:Basis=controller.skeleton.global_basis.orthonormalized()
  var lean:Vector3=basis.x*float(choice.lean)+basis.z*float(choice.roll)*.6*sqrt(strength)
+ if choice.get('staged_support',false) and not choice.push_local.is_zero_approx():
+  var desired:Vector3=basis*choice.push_local.normalized();desired.y=0
+  # Small relative chest/pelvis rotation coherent with the horizontal tipping bias.
+  lean=lean*.35+Vector3.UP.cross(desired)*1.4
  couple(controller.bodies.chest,controller.bodies.pelvis,lean*float(choice.waist)*float(choice.gain)*strength)
- for side in ['L','R']:
-  var shin:PhysicalBone3D=controller.bodies['shin_'+side]
-  var thigh:PhysicalBone3D=controller.bodies['thigh_'+side]
-  var hinge_axis:Vector3=(shin.global_basis*Basis.from_euler(shin.joint_rotation)).z.normalized()
-  var preferred:bool=(side=='L')==bool(choice.support_left)
-  var magnitude:float=choice.knee*choice.gain*(strength if preferred else .25/strength)
-  couple(shin,thigh,-hinge_axis*magnitude)
-
- # A tiny horizontal chest bias can tip the unsupported body; no vertical launch.
+ apply_knee(controller,choice,true)
+ if not choice.get('staged_support',false):apply_knee(controller,choice,false)
  apply_direction(controller,choice)

@@ -7,6 +7,9 @@ var release_choice:Dictionary={}
 # 1.0 = stage21, 1.4 = current subtle-plus tuning. Do not change during death.
 var release_strength:float=Release.DEFAULT_STRENGTH
 var direction_bias_enabled:=true
+var direction_strength:float=Release.DEFAULT_DIRECTION_STRENGTH
+var staged_support_enabled:=true
+var _secondary_release_pending:=false
 var _release_pending := false
 const JointDamping=preload("res://scripts/characters/ragdoll/joint_damping.gd")
 var _damping_pairs:Array=[]
@@ -314,6 +317,7 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
             if not row.linear.is_finite() or not row.angular.is_finite():return "invalid_motion"
     if release_seed != null and not release_seed is int:return "invalid_release_seed"
     if release_seed != null and (not is_finite(release_strength) or release_strength < 0.5 or release_strength > 1.6):return "invalid_release_strength"
+    if release_seed != null and (not is_finite(direction_strength) or direction_strength<0 or direction_strength>4):return "invalid_direction_strength"
     # Validate before touching either animation writer; failed hits preserve locomotion.
     if animation_tree != null:
         if not is_instance_valid(animation_tree) or not animation_tree.is_inside_tree() or animation_tree.get_node_or_null(animation_tree.anim_player) != animation_player:
@@ -323,7 +327,7 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
     animation_player.active = false
     skeleton.force_update_all_bone_transforms()
     _bind_joints_current_pose()
-    release_choice = {} if release_seed == null else Release.plan(release_seed,velocity,impulse,release_strength,direction_bias_enabled)
+    release_choice = {} if release_seed == null else Release.plan(release_seed,velocity,impulse,release_strength,direction_bias_enabled,direction_strength,staged_support_enabled)
     Release.apply_limits(self,release_choice)
     _base_pose.clear()
     for i in skeleton.get_bone_count():
@@ -339,6 +343,7 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
     var hit: PhysicalBone3D = bodies[part]
     hit.apply_impulse(impulse, world_hit - hit.global_position)
     _release_pending = not release_choice.is_empty()
+    _secondary_release_pending = _release_pending and staged_support_enabled
     elapsed = 0.0
     rest_elapsed = 0.0
     stop_reason = ""
@@ -350,12 +355,17 @@ func _physics_process(delta: float) -> void:
     if state != "simulating":
         return
     for pair in _damping_pairs:
-        if pair[2]>0.0:JointDamping.apply_pair(pair[0],pair[1],pair[2],delta)
+        var coefficient:float=pair[2]
+        if pair[0] in [bodies.chest,bodies.abdomen]:coefficient*=Release.waist_damping(release_choice,elapsed)
+        if coefficient>0.0:JointDamping.apply_pair(pair[0],pair[1],coefficient,delta)
     elapsed += delta
     # PhysicalBone inertia is populated after its first server step.
     if _release_pending and elapsed >= float(release_choice.delay):
         Release.apply_release(self,release_choice)
         _release_pending = false
+    if _secondary_release_pending and elapsed >= float(release_choice.second_delay):
+        Release.apply_knee(self,release_choice,false)
+        _secondary_release_pending=false
     var resting := true
     for body: PhysicalBone3D in bodies.values():
         if body.linear_velocity.length() >= REST_LINEAR or body.angular_velocity.length() >= REST_ANGULAR:
@@ -389,6 +399,7 @@ func freeze(reason: String = "manual") -> bool:
     if state != "simulating":
         return false
     _release_pending = false
+    _secondary_release_pending=false
     var poses := _resolved_pose()
     simulator.active = false
     simulator.physical_bones_stop_simulation()
