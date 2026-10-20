@@ -71,12 +71,14 @@ func run() -> void:
     rebel._update_rig(.016);rebel._surrender()
     for i in 250:rebel._update_rig(1.0/60)
     var rebel_drop:RigidBody3D=rebel._gun_world
-    rebel_drop.global_position=rebel.global_position+Vector3(4,.1,0)
+    rebel_drop.freeze=true;rebel_drop.linear_velocity=Vector3.ZERO;rebel_drop.angular_velocity=Vector3.ZERO
+    rebel_drop.global_position=rebel.global_position+Vector3(5.5,.1,0)
     rebel._rebel()
-    ok(rebel.state==Enemy.State.SURRENDER and not rebel._gun.visible,"rebellion cannot retrieve a distant weapon by teleport")
+    ok(rebel.state==Enemy.State.SURRENDER and not rebel._gun.visible and not rebel._rig.pickup.active(),"rebellion cannot retrieve an out-of-range weapon by teleport")
     rebel_drop.global_position=rebel.global_position+Vector3(.3,.1,0)
     rebel._rebel();rebel._update_rig(.016)
-    ok(rebel.state==Enemy.State.COMBAT and rebel._rig.restraint.mode=="none" and rebel._gun.visible and rebel_drop.is_queued_for_deletion(),"nearby rebellion removes physical duplicate before restoring held mesh")
+    ok(rebel.state==Enemy.State.SURRENDER and rebel._rig.pickup.phase=="observe" and not rebel._gun.visible and not rebel_drop.is_queued_for_deletion(),"nearby rebellion starts physical intent instead of instant armed combat")
+    rebel._cancel_weapon_pickup("test_cleanup")
     rebel.free()
     var h:=Hostage.new();add_child(h);h.set_process(false);h.set_physics_process(false)
     h._rig.update(.016,0);h._sync_blindfold()

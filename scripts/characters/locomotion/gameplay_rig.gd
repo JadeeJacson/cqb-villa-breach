@@ -5,6 +5,7 @@ const Actor=preload("res://scripts/characters/locomotion/locomotion_study.gd")
 const Solver=preload("res://scripts/characters/hold/pose_solver.gd")
 const TeammateCue=preload("res://scripts/characters/actions/teammate_cue.gd")
 const TurnInPlace=preload("res://scripts/characters/actions/turn_in_place.gd")
+const WeaponPickup=preload("res://scripts/characters/actions/weapon_pickup.gd")
 const Restraint=preload("res://scripts/characters/actions/restraint_timeline.gd")
 const RestraintPose=preload("res://scripts/characters/actions/restraint_pose.gd")
 const UpperBody=preload("res://scripts/characters/locomotion/tactical_upper_body.gd")
@@ -40,6 +41,7 @@ var ack_safe:=false
 var gesture_safe:=false
 var turn=TurnInPlace.new()
 var restraint=Restraint.new()
+var pickup=WeaponPickup.new()
 var restraint_pose=RestraintPose.new()
 var _toss_rng:=RandomNumberGenerator.new()
 var _restraint_entry:Array[Transform3D]=[]
@@ -74,7 +76,7 @@ func gaze_forward() -> Vector3:
     var sk:Skeleton3D=actor.skeleton
     return (sk.global_basis*sk.get_bone_global_pose(sk.find_bone("head")).basis.z).normalized()
 func weapon_aligned(point:Vector3,tolerance_degrees:float=12.0) -> bool:
-    if actor==null or restraint.mode!="none":return false
+    if actor==null or restraint.mode!="none" or pickup.active():return false
     var sk:Skeleton3D=actor.skeleton
     var hand:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
     var muzzle:=sk.to_global(hand*_muzzle_in_hand)
@@ -169,12 +171,13 @@ func update(delta:float,speed:float) -> void:
         wanted=Actor.resolve_direction(d*1.01,crouched,speed>1.85)
     movement=wanted
     var special:=""
-    if restraint.mode!="none" and not (restraint.mode=="standing_bound" and speed>.08):special="__restraint__"
+    if pickup.active() and pickup.phase!="approach":special="__pickup__"
+    elif restraint.mode!="none" and not (restraint.mode=="standing_bound" and speed>.08):special="__restraint__"
     elif pose_name()=="kneel":special="kneel_hands_up"
     elif pose_name()=="cuffed":special="cuffed_idle"
     elif pose_name()=="downed":special="crouch_ready"
     if special!="":
-        if special=="__restraint__":
+        if special in ["__restraint__","__pickup__"]:
             actor.animation_player.stop();_last_clip=special
         elif _last_clip!=special:actor.play_study_clip(special,0.0);_last_clip=special
         actor.movement_state="__special__"
@@ -233,8 +236,9 @@ func update(delta:float,speed:float) -> void:
     if restraint.mode=="standing_bound" and speed>.08:
         restraint_pose.bind_hands(sk)
     elif restraint.mode!="none":_apply_restraint(delta)
+    if pickup.active():pickup.apply(self)
     if _gun!=null:
-        for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=_gun.visible and (special=="" or (restraint.mode=="surrender" and not restraint.weapon_released) or (restraint.mode=="cuff" and not restraint.weapon_released))
+        for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=not pickup.active() and _gun.visible and (special=="" or (restraint.mode=="surrender" and not restraint.weapon_released) or (restraint.mode=="cuff" and not restraint.weapon_released))
     if get_parent() is Hostage:
         for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=false
     _sync_ports()
@@ -297,6 +301,7 @@ func _sync_ports() -> void:
             elif port=="Head":cs.position.y=.04
         _configured_boxes=true
 func _exit_tree() -> void:
+    if pickup.active():pickup.abort("owner_removed")
     if actor!=null and actor.animation_player!=null:
         # The primary head's imported RESET tracks must release their targets
         # before native MeshInstance3D materials are disposed (Dummy renderer too).
@@ -319,6 +324,16 @@ func drop_visual_weapon(legacy:Node3D) -> RigidBody3D:
         copy.transform=Transform3D.IDENTITY
         for i in mesh.mesh.get_surface_count():copy.set_surface_override_material(i,mesh.get_active_material(i))
     var result:=Effects.drop_prop(source)
+    result.set_meta("pickup_grip",result.global_transform.affine_inverse()*hand)
+    # Surrender rifles are gameplay objects, not a nine-second cosmetic effect.
+    # Keep their normal ground physics; only pause cosmetic expiry while owned.
+    if get_parent() is Enemy and restraint.mode=="surrender":
+        for child:Node in result.get_children():
+            if child is Timer and is_equal_approx(child.wait_time,Effects.PROP_LIFE):child.stop()
+        var prop_weak:WeakRef=weakref(result)
+        get_parent().tree_exiting.connect(func():
+            var remaining=prop_weak.get_ref()
+            if is_instance_valid(remaining):remaining.queue_free(), CONNECT_ONE_SHOT)
     source.free()
     if restraint.mode=="surrender":RestraintPose.toss_released_weapon(result,global_basis,_toss_rng)
     legacy.visible=false

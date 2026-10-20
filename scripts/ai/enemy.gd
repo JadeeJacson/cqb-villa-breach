@@ -554,6 +554,13 @@ func _physics_process(delta: float) -> void:
     if _stun_timer > 0.0:
         _stun_timer -= delta
 
+    if _rig.pickup.active():
+        if state != State.SURRENDER:
+            _cancel_weapon_pickup("state_changed")
+        else:
+            _tick_weapon_pickup(delta)
+            return
+
     if _player == null or not is_instance_valid(_player):
         _player = get_tree().get_first_node_in_group("player") as Player
         if _player == null:
@@ -1147,6 +1154,9 @@ func _tick_alert(delta: float) -> void:
 
 
 func _tick_combat(delta: float) -> void:
+    if _rig.pickup.active():
+        _cancel_weapon_pickup("state_changed")
+        return
     _update_morale(delta)
     # 4B：举手不再是"磨到底线瞬间跪"，改成**过程** —— 底线磨穿只触发遭遇评估，
     # 走 HESITATE（枪口下垂 0.5~1s）再跪。血条开关（D 场景 0.3s 举手 → ≤5%）由此消失。
@@ -2165,6 +2175,9 @@ func _surrender() -> void:
 
 ## 举手不等于安全：玩家背对且靠近时，按秒掷骰决定反水重新交战
 func _tick_surrender(delta: float) -> void:
+    if _rig.pickup.active():
+        _tick_weapon_pickup(delta)
+        return
     if _rig.restraint.phase() != "surrender_hold":
         return # no mid-kneel snap back into armed combat
     _rebel_cd -= delta
@@ -2185,31 +2198,116 @@ func _tick_surrender(delta: float) -> void:
 
 
 func _rebel() -> void:
-    if state != State.SURRENDER:
+    if state != State.SURRENDER or _rig.restraint.phase() != "surrender_hold":
         return
-    if is_instance_valid(_gun_world) and _gun_world.global_position.distance_to(global_position) > 1.4:
-        return # cannot retrieve a distant discarded prop by magic
+    if not _rig.pickup.begin(self, _gun_world, _rig):
+        return
     _rig.cancel_restraint()
-    surrendered = false
     collision_mask = 1 | 2 | 4 | 8
-    # 举手时他被挪到 SURRENDER_LAYER(64) 让开通路，反水就必须把 8 层穿回去：
-    # 只恢复 mask 的话他留在 64 层，所有人照穿、队友与子弹的射线(mask 1|4|8)打不到他、
-    # Door.doorway_occupied() 也看不见他 —— 一个"存在但没人能碰"的幽灵。
-    # （2026-10-07 代码审查清单 #1）
-    collision_layer = 8
-    _rig.set_pose_named("relaxed")
-    _remove_flag()
-    # Recover the one nearby discarded prop; remove its physics body before
-    # showing the held mesh, never leave a duplicate weapon behind.
-    if _gun != null and state != State.ARRESTED:
-        _gun.visible = true
-    if _gun_world != null and is_instance_valid(_gun_world):
-        _gun_world.queue_free()
-        _gun_world = null
-    AudioManager.play_3d("voice_contact", global_position, -5.0, randf_range(0.95, 1.05), 26.0)
-    # 敢捡枪反击就是把胆量重新攒起来：不然下一帧士气又把他推回举手
-    morale = _morale_floor + float(MORALE["rebel_bonus"])
-    _enter_combat(false)
+    _nav.target_desired_distance = .12
+    _nav.path_desired_distance = .18
+    # Remain surrender-protected and cuffable until the complete physical action.
+    # Gun stays hidden; only the actual discarded prop is visible.
+
+
+func _cancel_weapon_pickup(reason: String) -> void:
+    if not _rig.pickup.active():
+        return
+    _rig.pickup.abort(reason)
+    _rig.pickup.restore_nav(self)
+    collision_mask = _rig.pickup.old_mask
+    if state == State.SURRENDER:
+        _rig.begin_surrender(false)
+    _rebel_cd = 3.0
+
+
+func _tick_weapon_pickup(delta: float) -> void:
+    var action = _rig.pickup
+    if not action.valid():
+        _cancel_weapon_pickup("missing_or_claim_lost")
+        return
+    if not action.held and (action.prop.global_position.distance_to(action.target_origin) > .24 or action.prop.linear_velocity.length() > .65):
+        _cancel_weapon_pickup("prop_moved")
+        return
+    if action.elapsed > 16.0:
+        _cancel_weapon_pickup("timeout")
+        return
+    action.advance(delta)
+    if action.phase == "approach":
+        var flat: Vector3 = action.prop.global_position - global_position
+        flat.y = 0.0
+        if flat.length() <= .57:
+            _nav_active = false
+            action.enter("settle")
+        else:
+            var desired: Vector3 = action.prop.global_position - flat.normalized() * .42
+            desired.y = global_position.y
+            if not _nav_active:
+                var snapped := _nav_snap(desired)
+                if not snapped.is_finite() or snapped.distance_to(desired) > .45:
+                    _cancel_weapon_pickup("unreachable")
+                    return
+                action.target_goal = snapped
+                _nav_to(snapped)
+            _move(1.05, delta)
+            if global_position.distance_to(action.last_position) < .002:
+                action.stuck_time += delta
+            else:
+                action.stuck_time = 0.0
+            action.last_position = global_position
+            if action.stuck_time > 1.6 or action.expired():
+                _cancel_weapon_pickup("blocked")
+            return
+    _hold(delta)
+    if action.phase in ["settle", "kneel", "reach"]:
+        var toward: Vector3 = action.prop.global_position - global_position
+        toward.y = 0.0
+        if toward.length() > .02:
+            rotation.y = rotate_toward(rotation.y, atan2(-toward.x, -toward.z), delta * 3.8)
+    if not action.expired():
+        return
+    match action.phase:
+        "observe": action.enter("rise")
+        "rise": action.enter("approach")
+        "settle":
+            var origin := global_position + Vector3.UP * .60
+            var ray := PhysicsRayQueryParameters3D.create(origin, action.grip_world().origin, 1 | 4, [get_rid(), action.prop.get_rid()])
+            if not get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+                _cancel_weapon_pickup("occluded")
+            else: action.enter("kneel")
+        "kneel": action.enter("reach")
+        "reach":
+            var shoulder: Vector3 = _rig.actor.skeleton.to_global(_rig.actor.skeleton.get_bone_global_pose(_rig.actor.skeleton.find_bone("upperarm01.R")).origin)
+            var contact_ray := PhysicsRayQueryParameters3D.create(shoulder, action.grip_world().origin, 1 | 4, [get_rid(), action.prop.get_rid()])
+            if not get_world_3d().direct_space_state.intersect_ray(contact_ray).is_empty():
+                _cancel_weapon_pickup("grip_occluded")
+            elif action.contact_error <= .035:
+                action.grab(_rig.actor.skeleton)
+            elif action.clock > 1.15:
+                _cancel_weapon_pickup("out_of_reach")
+        "grasp": action.enter("lift")
+        "lift": action.enter("support")
+        "support": action.enter("stand")
+        "stand": action.enter("ready")
+        "ready":
+            # Reclaim only after grip, lift, support and stand. Aim alignment
+            # remains the existing combat firing gate on subsequent frames.
+            action.restore_nav(self)
+            action.prop.remove_meta("pickup_owner")
+            action.prop.queue_free()
+            action.prop = null
+            action.phase = "none"
+            action.held = false
+            _gun_world = null
+            _gun.visible = true
+            surrendered = false
+            collision_layer = 8
+            collision_mask = 1 | 2 | 4 | 8
+            _remove_flag()
+            _rig.set_pose_named("relaxed")
+            morale = _morale_floor + float(MORALE["rebel_bonus"])
+            AudioManager.play_3d("voice_contact", global_position, -5.0, 1.0, 26.0)
+            _enter_combat(false)
 
 
 # ============================================================
@@ -2231,6 +2329,7 @@ func _remove_flag() -> void:
 func arrest() -> void:
     if state != State.SURRENDER:
         return
+    _cancel_weapon_pickup("arrested")
     state = State.ARRESTED
     _door_retreat_left = 0.0
     velocity = Vector3.ZERO
@@ -2316,6 +2415,7 @@ const LIMB_BREAK_CHANCE := 0.24
 func take_damage(amount: float, is_head: bool, from_pos: Vector3, attacker: Node3D = null, part: String = "", impact: Dictionary = {}) -> void:
     if state == State.DEAD or amount <= 0.0 or not is_finite(amount):
         return
+    _cancel_weapon_pickup("damaged")
     # 仅有真实枪弹命中上下文才喷血；近战/爆炸保留原五参数行为。
     if impact.get("position") is Vector3 and impact.get("direction") is Vector3:
         var hit_pos: Vector3 = impact.position
@@ -2394,6 +2494,7 @@ func apply_stun(t: float) -> void:
 
 
 func _die(is_head: bool) -> void:
+    _cancel_weapon_pickup("dead")
     _rig.cancel_restraint()
     state = State.DEAD
     collision_layer = 0
@@ -2701,7 +2802,7 @@ func _sync_pose() -> void:
         State.COMBAT:
             want = "aim"
         State.SURRENDER:
-            want = "kneel"
+            want = "relaxed" if _rig.pickup.active() else "kneel"
         State.ARRESTED:
             want = "cuffed"
         State.DEAD:
