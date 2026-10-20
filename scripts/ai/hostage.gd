@@ -4,8 +4,8 @@ extends CharacterBody3D
 ## 一枪落在他身上就是误伤，这一局当场砸掉。靠近按住交互键才能扶起并带离。
 ## 他是"清房"和"救人"互相拉扯的地方：踹门冲进去最可能先打死他。
 ##
-## 解开之后他会走（解救玩法的基本单位）：只在你 8m 内才迈步，你走远了他就停在原地 ——
-## 这样"护送"这件事是真的要你护，而不是割完带子他自顾自跑出画面外。
+## 解救扶起之后他会走（解救玩法的基本单位）：只在你 8m 内才迈步，你走远了他就停在原地 ——
+## 这样"护送"这件事是真的要你护，而不是解救后他自顾自跑出画面外。
 
 const Objectives = preload("res://scripts/world/objectives.gd")
 
@@ -63,10 +63,10 @@ func _ready() -> void:
 
 
 # ============================================================
-#  撤离：割开带子之后，他只在你身边才走
+#  撤离：扶起且保留背铐之后，他只在你身边才走
 # ============================================================
 
-## 导演在「割带」那一刻派他去撤离点。radius 是撤离圈半径，走进圈里就算送到。
+## 导演在「解救」那一刻派他去撤离点。radius 是撤离圈半径，走进圈里就算送到。
 func order_evac(to: Vector3, radius: float = EVAC_ARRIVE) -> void:
     if state != State.RESCUED or evacuated:
         return
@@ -101,7 +101,7 @@ func _physics_process(delta: float) -> void:
         _arrive()
         return
     # 牵引：你不在 8m 内他就停下等你 —— "护送"的护字就在这条 if 上。
-    # 没有这条，割完带子他自顾自跑出画面，玩家学到的是"不用管他"
+    # 没有这条，解救后他自顾自跑出画面，玩家学到的是"不用管他"
     if not Objectives.leash_ok(global_position, player.global_position, LEASH_R):
         _decelerate()
         return
@@ -269,7 +269,7 @@ func _die() -> void:
     EventBus.hostage_died.emit(self)
 
 
-## 玩家割断束带。之后他蹲在原地等撤离，判定体积撤掉：
+## 玩家扶起带铐人质。保留背铐，判定体积撤掉：
 ## 救回来的人不该再被下一梭子算成误伤
 func rescue() -> void:
     if state != State.TIED:

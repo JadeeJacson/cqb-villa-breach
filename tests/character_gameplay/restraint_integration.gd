@@ -57,6 +57,27 @@ func run() -> void:
     for i in 90:restored._update_rig(1.0/60)
     ok(restored._rig.restraint.mode=="none" and restored._rig.pose_name()=="aim","authoritative combat restore cancels stale surrender writer")
     restored.free()
+    for elapsed:float in [.20,.80]:
+        var dying:=Enemy.new();add_child(dying);dying.set_process(false);dying.set_physics_process(false)
+        dying._update_rig(.016);dying._surrender()
+        for i in int(elapsed*60):dying._update_rig(1.0/60)
+        var before_props:=Effects.props_alive();var was_held:bool=dying._gun.visible
+        dying._die(false)
+        for i in 20:dying._update_rig(1.0/60)
+        ok(dying._rig.restraint.mode=="none" and not dying._gun.visible,"death cancels lowering/raising timeline "+str(elapsed))
+        ok(Effects.props_alive()==before_props+(1 if was_held else 0),"death never duplicates an already released weapon")
+        dying.free()
+    var rebel:=Enemy.new();add_child(rebel);rebel.set_process(false);rebel.set_physics_process(false)
+    rebel._update_rig(.016);rebel._surrender()
+    for i in 250:rebel._update_rig(1.0/60)
+    var rebel_drop:RigidBody3D=rebel._gun_world
+    rebel_drop.global_position=rebel.global_position+Vector3(4,.1,0)
+    rebel._rebel()
+    ok(rebel.state==Enemy.State.SURRENDER and not rebel._gun.visible,"rebellion cannot retrieve a distant weapon by teleport")
+    rebel_drop.global_position=rebel.global_position+Vector3(.3,.1,0)
+    rebel._rebel();rebel._update_rig(.016)
+    ok(rebel.state==Enemy.State.COMBAT and rebel._rig.restraint.mode=="none" and rebel._gun.visible and rebel_drop.is_queued_for_deletion(),"nearby rebellion removes physical duplicate before restoring held mesh")
+    rebel.free()
     var h:=Hostage.new();add_child(h);h.set_process(false);h.set_physics_process(false)
     h._rig.update(.016,0);h._sync_blindfold()
     var eyes:Vector3=(S.point(h._rig.actor.skeleton,"eye.L")+S.point(h._rig.actor.skeleton,"eye.R"))*.5
@@ -72,8 +93,6 @@ func run() -> void:
         var minimum:=INF
         for side:String in ["L","R"]:
             minimum=minf(minimum,minf(S.point(hsk,"lowerleg01."+side).y-.15,S.point(hsk,"foot."+side).y-.085))
-        if minimum>worst_support:
-            print("RISE_SUPPORT_BAD frame=",i," progress=",h._rig.restraint.sample().stand_up," minimum=",minimum," knees=",S.point(hsk,"lowerleg01.R"),S.point(hsk,"lowerleg01.L")," feet=",S.point(hsk,"foot.R"),S.point(hsk,"foot.L"))
         worst_support=maxf(worst_support,minimum)
     ok(worst_support<.003,"bound rise always has planted foot or grounded knee, never both boots floating")
     ok(h._rig.restraint.mode=="standing_bound" and h._rig.restraint.bound,"rescued hostage stands without uncuff")

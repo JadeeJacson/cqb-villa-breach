@@ -22,6 +22,10 @@ func run() -> void:
     buddy.position=Vector3(-4,0,4)
     await get_tree().physics_frame
     ok(not e._can_see_node(buddy),"combat no longer sees behind actual head")
+    var old_yaw:=e.rotation.y;e._has_los=false;buddy.position=Vector3(-6,0,5)
+    e._update_gun_aim(.1)
+    ok(is_equal_approx(e.rotation.y,old_yaw),"lost LOS gun aim cannot rotate root toward live hidden target")
+    e._has_los=true
     buddy.position=Vector3(4,0,-2)
     var wall:=StaticBody3D.new();var cs:=CollisionShape3D.new();var box:=BoxShape3D.new();box.size=Vector3(1.2,3,1.2);cs.shape=box;wall.add_child(cs);wall.position=Vector3(2,1,-1);add_child(wall)
     await get_tree().physics_frame;await get_tree().physics_frame

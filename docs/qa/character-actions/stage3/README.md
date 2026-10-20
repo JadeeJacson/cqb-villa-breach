@@ -1,3 +1,60 @@
+# 最终候选验收 · B/C/D、固定步视线、支撑步转向
+
+本页后面的检查点是制作历史；最终状态以本节为准。动作已接入生产角色，不再只是时序基础。PR37继续Draft，叠在PR36分支上，未合main。
+
+## 已实现
+- 保留已认可的35度全身探头；低准备斜下枪口、双手跑步持枪与手肘联动。
+- 实际头/颈方向参与视锥，墙体LOS仍生效；失去LOS不实时跟踪隐藏目标。COMBAT由360度视觉收紧为头向±75度，贴身非视觉感知例外保留。根朝向、瞄准输入、蒙皮在固定物理步同步；普通AI枪口未对准12度内不发射。
+- 敌人降枪→实际物理弃枪一次→空手举起→单膝→双膝→轻颤/局部随机观察；上铐落手→背并。规则保护立即生效，演出单独完成。早上铐、死亡、近/远反水、直接恢复COMBAT均有反例。附近反水回收仍沿用已有持枪恢复，并非新增拾枪演出。
+- 人质初始双膝背铐；救援经前脚落地、单膝承重站起，再收脚；不解铐，护送仍背并。蒙眼布跟真实眼骨，背铐跟腕部；配件为现有简化几何，非最终角色美术。
+- 站立/蹲姿原地左右转向、快速180度：世界支撑脚锁定，左右交替抬脚，每步最多35度，髋/胸/头有限领先，必要时按真实腿长下沉骨盆；无骨长缩放、无规则根平移。开始移动会释放原地脚锚并回到已有移动混合，不宣称新增复杂地形步态。
+- 队友OK原生手指成环（三指展开，拇指/食指尖约1mm）、短暂看玩家/点头，指令和救援/逮捕成功反馈；距离、墙遮挡、冷却检查，交战/关键任务打断时0.22秒回握枪，不使用全局玩法RNG。
+
+## 最终专项（全部退出0，合计430项）
+| 场景 | 检查 | 失败 |
+| --- | --- | --- |
+| actions_stage1 | 50 | 0 |
+| restraint_integration | 36 | 0 |
+| turn_in_place | 48 | 0 |
+| cues_vision | 17 | 0 |
+| restraint_timeline | 37 | 0 |
+| pose_feedback | 68 | 0 |
+| lean_linkage | 50 | 0 |
+| character_gameplay/verify | 124 | 0 |
+
+日志为本目录 `*-release.log`，非借用先前计数。起立逐帧至少有一脚或一膝支撑；转向30/60/120物理步采样，3mm支撑滑移阈值未放宽。
+
+## 完整主回归：尚未通过
+停止Godot录制后复跑 `regression-release/summary.json`：verify803项/1失败；ops230/0（退出时6个ObjectDB实例泄漏警告）；UI21/0；buddy72/0。全部0引擎错误。唯一最终失败是门口 `(0.4,0,6.0)` 阻塞11.03秒，门距0.34m。根因未关闭，不能宣称导航或整体性能无回归，不能合main。
+历史首轮verify803/8保留：旧投降/掉枪/割带/挂点规格已按新要求更换；75.9度枪偏航是旧投降层残留的真实生产缺陷，已修并加反例，不是单纯放宽等待。中间回归还出现过物证/交互/导航失败，日志一并保留；最终结果不抹掉历史红。
+
+## 实录与逐图观感检查
+真实生产角色、真实物理掉枪、受控输入，不是自主AI遭遇验收。Godot4.7.2 / Linux / llvmpipe / OpenGL兼容，12fps离线录制；不能据此宣称Windows或硬件性能。
+- restraint：175帧，14.583秒，1280×720；投降、观察、上铐、保铐起立、背面腕部。
+- turn-cues：205帧，17.083秒，1280×720；站/蹲左右/180度、OK/点头及打断回瞄。
+- 最终支撑动作11张、转向/手势12张选帧逐张检查（其中4张支撑帧与先前已检查帧字节相同）；另分别检查交付GIF解码帧。未声称看完每帧或完成真人操作整局。
+- 被否决的悬空单膝、双脚腾空起立、头顶蒙眼布版本只留诊断，不作为最终交付。首版类型错误录像也不是可用证据。
+- 最终MP4可从 `restraint-recording.json` / `turn-cues-recording.json` 的base64恢复，并校验SHA256；原始AVI/PNG/GIF只在制作机及会话交付，不声称全部在GitHub存档。`visual-review.json`记录选帧哈希及检查范围。
+
+## 恢复
+源码检查点：215ad57（原生链/转向）、9c68a59（手势/固定步）、0c8e73e（支撑起立/眼挂点/固定步输入/开火方向）。最终归档提交只补增强测试、注释、证据和文档，不改变这些已录制动作逻辑。文件指纹见 `source-fingerprints.json`。
+
+```sh
+GODOT=/path/to/Godot_v4.7.2-stable_linux.x86_64
+$GODOT --headless --path . --editor --import
+for s in actions_stage1 restraint_integration turn_in_place cues_vision restraint_timeline pose_feedback lean_linkage verify; do
+  $GODOT --headless --path . res://tests/character_gameplay/$s.tscn
+done
+python tests/run_regression.py --godot "$GODOT" --suites verify ops ui buddy --legacy-villa --no-import --output /tmp/actions-regression
+# 真实画面（需要显示服务）
+$GODOT --path . --rendering-method gl_compatibility --fixed-fps 12 --write-movie /tmp/restraint.avi res://tests/character_gameplay/actions_complete_preview.tscn
+# 追加 -- --turn-cues 录另一段
+# 恢复归档MP4：
+python -c 'import json,base64,hashlib; j=json.load(open("docs/qa/character-actions/stage3/restraint-recording.json")); b=base64.b64decode(j["base64"]); assert hashlib.sha256(b).hexdigest()==j["sha256"]; open("restraint.mp4","wb").write(b)'
+```
+
+## 历史检查点（保留原始观察，不作为当前完成状态）
+
 # B/C原生演出 + 原地转向 · 首个源码检查点
 
 投降：实际降枪58度→.45s释放点交真实物理→确认后举手→原生单膝→双膝。立即改变规则保护，演出不拥有事件。上铐：落手→背并，早上铐仍先真实弃枪。人质改用现有原生蒙皮，初始双膝背铐，解救只起立，撤离仍双手背并、不解铐；起立阶段不滑行。绑定道具跟手，交互文案更新。

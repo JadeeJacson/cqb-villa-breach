@@ -1,0 +1,5 @@
+{"suite": "verify", "passed": false, "checks": 803, "failed": 3, "exit_code": 3, "engine_errors": 0, "warnings": 1, "problems": ["exit=3", "failure_line", "assertions_failed=3"], "seconds": 76.45, "log": "verify.log", "sha256": "1a9fd904ea0aa0e70406dfe7ef8b4586d6f9080a5831db3b45858119d11738b8"}
+{"suite": "ops", "passed": true, "checks": 230, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 174.03, "log": "ops.log", "sha256": "bce81c0e6c39721d376dfe480eafe051e197c98dfce739a2bfad7a744b5de64d"}
+{"suite": "ui", "passed": true, "checks": 21, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 1.97, "log": "ui.log", "sha256": "36470324434ca79ddb9d06271e31bfdf19ec08f3b9afdde849c61135b0a4e5ef"}
+{"suite": "buddy", "passed": true, "checks": 72, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 1, "problems": [], "seconds": 9.8, "log": "buddy.log", "sha256": "c2fbca33ddfa443dd5f4ded254aa0f237eaf2e46cb40ff33e30baec79b74da56"}
+FAIL /data/cqb-qa/actions/stage3/regression-revised
