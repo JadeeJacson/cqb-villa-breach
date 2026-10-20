@@ -1050,5 +1050,35 @@
     "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps, 10fps; no generated/interpolated motion",
     "description": "Two full stair cases; EXPLICIT X-RAY diagnostic proxies: orange LEFT arm / cyan RIGHT, NOT production appearance",
     "WIP": true
+  },
+  {
+    "name": "v2-grenade-range-stage28-WIP.gif",
+    "bytes": 117380,
+    "sha256": "763ea6972fffb55371518e99d123074a788284c9526dcdc780aaebd50177cbc0",
+    "frames": 80,
+    "duration_ms": 8000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "logic_commit": "260f6c4654f5b5ad33fa65ac488319e37bcfa9c5",
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps,10fps; no generated/interpolated motion",
+    "description": "One grenade: near1.2m / mid3m / edge5.2m, same blast origin; simplified lab flash/ring.",
+    "WIP": true
+  },
+  {
+    "name": "v2-last-bullet-stage29-WIP.gif",
+    "bytes": 565573,
+    "sha256": "0b668af3aaf5a150dcde390a169d020672948001ac720bcc94674f51ec2cd57a",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "logic_commit": "260f6c4654f5b5ad33fa65ac488319e37bcfa9c5",
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps,10fps; no generated/interpolated motion",
+    "description": "Three8s pages: exact shin rays x1/x5 both sides; head x4 three seeds; unchanged torso/thigh + head x1. Full death/drop/settle/blood.",
+    "WIP": true
   }
 ]

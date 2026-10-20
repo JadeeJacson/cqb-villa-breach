@@ -1,3 +1,18 @@
+# 最新接续：阶段28–29已完成
+
+用户要求手榴弹不同距离炸死效果，以及最后枪击小腿/头部对死亡布娃娃更明显，倍率看效果定。已完成独立实验场，源代码260f6c4，19套5073项0失败。
+
+先看OPTIMIZATION-28-29.md。新增death_impact.gd，由Presenter context.death_effect显式启用；缺省完全旧路径。gun小腿x5沿枪线只打该段；headx4有种子后/左右偏向；torso/thigh保持原冲量和旧松弛。倍数0–12，小腿/头部局部delta-v限7/6m/s。blast默认radius6m,max260N.s,falloff1.25,lift0.4；总预算按80kg分配16段，真实solid-layer1遮挡，越界/全挡事务拒绝。保留原运动；爆炸不另加站立随机胸推。武器只是既有世界脱手，不额外模拟爆风。
+
+入口character_death_impact_showcase.tscn，环境RAGDOLL_IMPACT_GROUP=blast或gun；+/-调gain，R重播，]换枪击页。Inspector暴露gain/shin/head倍率。完整8秒爆炸和24秒枪击GIF已入39条索引，原37保留。用户尚未验收当前强度，不能把5倍/4倍当最终定稿。
+
+当前/data/cqb-stage28包含本轮最终源代码（两阶段合并开发）。有效媒体/日志只用/data/cqb-qa/ragdoll/stage28/verified-blast、verified-gun、final-verified；preview/final/publish等是迭代，有一次HUD不支持%g已修为%.1f且整套重跑，不能交付旧失败录制。根project.godot是本地临时精简工程，不可推送。
+
+新模块不扣HP/不遍历敌人，只做致死表现；生产Enemy/Buddy/Hitboxes、角色/移动资源不改，PR29继续draft不合并。不要适配旧方块人。仍有视觉定姿和timeout_forced，不冒充自然sleep；历史主ragdoll与arm_clearance失败未清零，目标GPU与新效果全复杂场景未验。下一步听用户对近距离爆炸力度、头腿倍数/侧向幅度的实际观感。
+
+---
+## 阶段27及更早交接（历史保留）
+
 # 最新接续：阶段27已完成并推送
 
 用户发现楼梯手臂似乎消失，要求弹挂具备对手臂的碰撞厚度。本阶段已补三叶胸前袋体复合胶囊，扩大袖子/手套包络，并沿肩袖端延伸4cm。16刚体/80kg不变，无姿态硬拉或强行前景渲染。前臂/手掌有真实chest自碰撞；上臂/chest肩相邻对仍解算排除，只对装备形状施加耗能保护。
