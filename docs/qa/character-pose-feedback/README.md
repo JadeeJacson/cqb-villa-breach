@@ -9,9 +9,13 @@
 
 ## 验证与取舍
 - 专项pose_feedback22/0：前后走跑各49姿态的新旧腿幅对比、右肘角度、左手3cm接触门槛、正反腰部旋转的骨盆/脚固定与上体刚性随动。
-- 原角色专项124/0。Buddy72/0。主回归首轮803/1，为已有门口阻塞家族，最长4.70s；没有降低门槛或修改AI，原失败日志保留。独立复测仍803/1（同门口阻塞家族），未解决；见repeat/summary.json。故本轮保留Draft，不合入main，不将其称为全回归通过。
+- 原角色专项124/0。Buddy72/0。主回归首轮803/1，为已有门口阻塞家族，最长4.70s；没有降低门槛或修改AI，原失败日志保留。独立复测结果见repeat/summary.json（不以一次绿证明根治）。
 - pose_feedback首轮误写只读const字典报错，完整日志保留；现用显式spec_override纯作者参数，不改const或共享动作库。
 - 实际Godot4.7.2软件渲染217帧/12fps，非AI生成动作。前进、跑步、后退、站姿侧倾、蹲姿侧倾5张关键帧分别打开查看：腿道收窄、右肘下降、上体从腰部倾斜，无HUD覆盖。完整录像在preview.html；交付GIF从同源录像抽取这5个相关状态，非自主AI任务录像。
 - 录制初轮缺少Xvfb/显示环境失败，依赖恢复后record3退出0；VSync warning保留。不宣称Windows性能、全任务或最终服装精修完成。暂不改main，供制作人确认姿势效果。
 
 复现：godot --headless --path . res://tests/character_gameplay/pose_feedback.tscn；其他测试见上批character-gameplay说明。临时pose_probe诊断脚本不入仓。
+
+
+## 最新幅度覆盖
+制作人随后指定35°，取代本页上文18.3°和中间27.5°。站/蹲左右探头统一35°；本轮结果和可恢复录像见[35°记录](lean-35/README.md)。主回归未通过状态不变，仍不合main。
