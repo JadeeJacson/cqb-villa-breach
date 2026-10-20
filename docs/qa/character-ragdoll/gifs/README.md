@@ -1,3 +1,14 @@
+# 最新：阶段21原地倒地变化完整A/B
+
+`v2-standing-release-comparison-stage21-WIP.gif`：左旧路径，右低速松弛变化；三轮seed100/101/102，各6秒，从相同站姿正面实际射线到倒地、掉枪和血泊。两侧每轮武器seed匹配。不是随机前后倒动画，也不是彻底清零后仰/穿模的证明。
+
+源码入口 `scenes/labs/character_death_release_showcase.tscn`，R换seed。脚本 `tools/qa/capture_death_release.py` 可重录。完整180帧/18秒，640x426/10fps/40色归档，聊天交付768x512/96色；运动与时序完全相同。恢复仍用 `python restore.py`，index.json核验大小与SHA256。
+
+新代码093d65f，最终限定13套3124项0失败。继续保持PR29 draft，正式移动动作接线后排。详见OPTIMIZATION-21.md、stage21-review.txt和logs/stage21。
+
+---
+## 阶段20及更早媒体说明
+
 # 最新完整演示：新角色死亡系统（阶段15–20）
 
 入口 `scenes/labs/character_death_showcase.tscn`；按1环境/2多人/3状态回放/4局部受击，R重启，Space射击。

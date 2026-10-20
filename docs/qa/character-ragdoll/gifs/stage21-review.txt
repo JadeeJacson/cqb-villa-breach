@@ -1,0 +1,7 @@
+Stage21 final real-engine visual review (after degree-unit and release-timing corrections):
+- Same full ready_idle pre-hit pose on both sides; actual chest ray, same root velocity zero, same 2.4 N.s front hit. Per-round gun seed matched to avoid intentionally different RNG spin inputs. Physics paths are not expected bitwise identical.
+- Final source raw frames0015 and0045 inspected individually for round100, 0105 for101,0165 for102. Earlier iterations were rejected/replaced; no pre-correction image used in final animation.
+- Lateral knee separation is restrained versus baseline; asymmetric knee / waist release and slight roll vary. Changes are deliberately subtle; all three may still follow broadly backward/side-rolled outcomes. This is NOT a showcase of completely different forward/left/right death families.
+- Both sides and weapons stay in frame; HUD readable with no clipping. Full drop / settle / blood chain retained in all six deaths. Source result confirms all frozen with presentation_settled and pools, not natural physical sleep.
+- Delivery768x512 previews0015/0165 and archive640x426 previews0045/0105 inspected separately. 40-color archive has expected dithering but readable labels and recognizable limbs. Source180frames /10fps /18seconds in both exports; no synthesized motion, no retiming.
+- Small gear/skin contacts remain acceptable WIP. No claim of zero limb penetration or validated new production movement integration.
