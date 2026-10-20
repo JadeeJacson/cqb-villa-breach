@@ -1,0 +1,23 @@
+{
+  "scope": "ADS actual skin vs named upper/lower wood handguards only",
+  "palm_min_gap_mm": 0.0,
+  "palm_max_pen_mm": 0.7605308380560131,
+  "long_fingers": {
+    "2": {
+      "distal_min_gap_mm": 0.3557031511369622,
+      "distal_max_pen_mm": 0.0
+    },
+    "3": {
+      "distal_min_gap_mm": 0.0,
+      "distal_max_pen_mm": 0.44605118580694075
+    },
+    "4": {
+      "distal_min_gap_mm": 0.0,
+      "distal_max_pen_mm": 0.19432500544091397
+    },
+    "5": {
+      "distal_min_gap_mm": 2.5772920161152384,
+      "distal_max_pen_mm": 0.0
+    }
+  }
+}

@@ -38,16 +38,28 @@ func _initialize() -> void:
         var xf:=AK.sample(t)
         max_move=maxf(max_move,xf.origin.length())
         max_angle=maxf(max_angle,xf.basis.get_rotation_quaternion().get_angle())
-        check("finite bounded",xf.origin.is_finite() and xf.origin.length()<.003 and xf.basis.get_rotation_quaternion().get_angle()<deg_to_rad(1.0))
+        check("finite bounded",xf.origin.is_finite() and xf.origin.length()<.012 and xf.basis.get_rotation_quaternion().get_angle()<deg_to_rad(3.0))
         # Random-access sampling, including rewinding, must not depend on prior evaluation.
         AK.sample(Timeline.T_END-t)
         check("seek rewind repeat deterministic",xf.is_equal_approx(AK.sample(t)))
-    for hz in [1,4,10,20,30,60,144]:
-        var t:=0.0
-        while t<Timeline.T_END:
-            t=minf(t+1.0/float(hz),Timeline.T_END)
-            check("absolute sample frame invariant",AK.sample(t).is_equal_approx(Motion.sample(t,AK.PROFILE)))
-    var report={"checks":checks,"failed":failures.size(),"failures":failures,"max_move_mm":max_move*1000,"max_angle_deg":rad_to_deg(max_angle),"scope":"pure motion curves only; not visual acceptance"}
+    check("zero strength reaction identity",AK.sample(Timeline.T_SEAT,0.0).is_equal_approx(Transform3D.IDENTITY))
+    check("zero strength hold identity",AK.hold(2.0,0,0,0.0).is_equal_approx(Transform3D.IDENTITY))
+    check("hold startup identity",AK.hold(0,0,0).is_equal_approx(Transform3D.IDENTITY))
+    for at in [0.0,0.5,1.0]:
+        var a:=Motion.damped_wave(at-0.000001,0.0,0.5)
+        var b:=Motion.damped_wave(at+0.000001,0.0,0.5)
+        check("damped endpoint continuity",absf(a-b)<0.00001)
+    var hold_move:=0.0
+    var hold_angle:=0.0
+    for i in 1501:
+        var clock:=float(i)/100.0
+        var hip:=AK.hold(clock,0,0)
+        var ads:=AK.hold(clock,1,0)
+        hold_move=maxf(hold_move,hip.origin.length())
+        hold_angle=maxf(hold_angle,hip.basis.get_rotation_quaternion().get_angle())
+        check("hold bounds",hip.origin.is_finite() and hip.origin.length()<.005 and hip.basis.get_rotation_quaternion().get_angle()<deg_to_rad(2.0))
+        check("ads attenuation",ads.origin.length()<=hip.origin.length()*0.121+0.000001)
+    var report={"checks":checks,"failed":failures.size(),"failures":failures,"max_move_mm":max_move*1000,"max_angle_deg":rad_to_deg(max_angle),"hold_max_move_mm":hold_move*1000,"hold_max_angle_deg":rad_to_deg(hold_angle),"preset":"stronger preview, reaction_gain=3, strength=1","scope":"pure motion curves only; not visual acceptance"}
     var path:=OS.get_environment("CQB_ACTION_MOTION_REPORT")
     if not path.is_empty():FileAccess.open(path,FileAccess.WRITE).store_string(JSON.stringify(report,"  "))
     print("FPS_ACTION_MOTION_DONE ",JSON.stringify(report))

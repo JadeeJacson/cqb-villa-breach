@@ -6,7 +6,7 @@ const Rules=preload("res://scripts/fps/ak/fps_reload_rules.gd")
 const Timeline=preload("res://scripts/fps/ak/fps_reload_timeline.gd")
 const ReloadMotion=preload("res://scripts/fps/ak/fps_ak_reload_motion.gd")
 const HandPose=preload("res://scripts/fps/ak/fps_hand_pose.gd")
-const SHAPES_PATH:="res://assets/fps/ak/hands_v2/grip_shapes.json"
+const SHAPES_PATH:="res://assets/fps/ak/hands_v3/grip_shapes.json"
 ## Pouch slots (view space, below/left of the frame like a belt/chest pouch row).
 ## Magazines ride top-down (floor plate up, front toward the body) so the hand comes from above.
 const POUCH_ORIGIN:=Vector3(-0.13,-0.40,-0.26)
@@ -16,6 +16,9 @@ const CONVERGE_SECONDS:=0.10
 ## Palm-centre offset from the magazine centreline (left face at x=-0.0185); solved against the
 ## shell so the glove does not sink into the held magazine (stage-3 surface audit).
 const PALM_OUT_X:=-0.046
+## 0 disables the preview, 0.55 is restrained, 1.0 is the stronger review preset.
+@export_range(0.0,2.0,0.05) var motion_strength:=1.0
+var motion_clock:=0.0
 var rules:=Rules.new()
 var shapes:Dictionary={}
 var standoff:={"R":Vector3.ZERO,"L":Vector3.ZERO}
@@ -152,6 +155,7 @@ func cancel_reload() -> Dictionary:
     return r
 
 func reset_demo() -> void:
+    motion_clock=0.0
     rate=0.0;reload_t=0.0;paused=false;pending_begin=false;attempt={};settle.clear()
     rules.reset()
     sample(amount)
@@ -164,15 +168,19 @@ func advance(delta:float) -> void:
     if paused:sample(amount);return
     if pending_begin and rate==0.0:
         if amount>0.0:
+            motion_clock+=delta
             sample(move_toward(amount,0.0,delta/ADS_SECONDS));return
         var b:=rules.begin()
         pending_begin=false
         if b.ok:attempt=b;rate=1.0;reload_t=0.0
     if rate==0.0:
+        motion_clock+=delta
         sample(move_toward(amount,1.0 if wants_ads else 0.0,delta/ADS_SECONDS));return
     _step_timeline(delta)
 
 func _step_timeline(delta:float) -> void:
+    var clock_start:=motion_clock
+    var time_start:=reload_t
     var target:=reload_t+delta*rate
     if rate>0:target=minf(target,Timeline.T_END)
     else:target=maxf(target,0.0)
@@ -180,11 +188,13 @@ func _step_timeline(delta:float) -> void:
     # transfers happen at the authored pose regardless of frame rate.
     for m in Timeline.crossed(reload_t,target):
         _settle_tick(maxf(0.0,absf(float(m[1])-reload_t)/maxf(absf(rate),0.0001)))
+        motion_clock=clock_start+absf(float(m[1])-time_start)/maxf(absf(rate),0.0001)
         reload_t=m[1];_pose(0.0,reload_t)
         var event:String=m[0] if rate>0 else Rules.INVERSE.get(m[0],"")
         if event!="":_request(event)
     _settle_tick(absf(target-reload_t)/maxf(absf(rate),0.0001))
     reload_t=target
+    motion_clock=clock_start+delta
     if rate<0 and reload_t<=0.0:
         _request("reload_abort");rate=0.0;reload_t=0.0
     elif rate>0 and reload_t>=Timeline.T_END:
@@ -193,7 +203,7 @@ func _step_timeline(delta:float) -> void:
 
 func _request(event:String) -> void:
     var r:=rules.request(attempt.get("token",-1),event)
-    event_log.append({"event":event,"t":reload_t,"ok":r.ok,"reason":r.get("reason","")})
+    event_log.append({"event":event,"t":reload_t,"motion_clock":motion_clock,"ok":r.ok,"reason":r.get("reason","")})
     if not r.ok:request_failures.append("%s@%.3f:%s"%[event,reload_t,r.reason])
 
 func _settle_tick(dt:float) -> void:
@@ -228,7 +238,7 @@ func _pose(ads:float,t:float) -> void:
         var weights:={"grip_R":1.0}
         weights.merge(support_shape_weights(t))
         HandPose.apply_shapes(skeleton,shapes.get("shapes",{}),weights)
-    weapon.transform=weapon_pose(amount)*Timeline.weapon_offset(t)*ReloadMotion.sample(t)
+    weapon.transform=weapon_pose(amount)*Timeline.weapon_offset(t)*ReloadMotion.sample(t,motion_strength)*ReloadMotion.hold(motion_clock,ads,t,motion_strength)
     for side in ["R","L"]:
         var target=Asset.find_named(weapon,"WPN_Grip_R" if side=="R" else "WPN_Support_L").global_position
         var basis: Basis=weapon.global_basis*reference[side]

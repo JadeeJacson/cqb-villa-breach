@@ -40,9 +40,9 @@ func _ready() -> void:
     var hud=CanvasLayer.new();hud.layer=10;add_child(hud)
     var header_bg=ColorRect.new();header_bg.position=Vector2.ZERO;header_bg.size=Vector2(1280,100);header_bg.color=Color(.025,.045,.055,.84);header_bg.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.add_child(header_bg)
     var footer_bg=ColorRect.new();footer_bg.position=Vector2(0,676);footer_bg.size=Vector2(1280,44);footer_bg.color=Color(.025,.045,.055,.90);footer_bg.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.add_child(footer_bg)
-    var title=Label.new();title.position=Vector2(28,20);title.text="AK / SQUARE REFLEX — HANDS V2 + TACTICAL RELOAD";title.add_theme_font_size_override("font_size",24);hud.add_child(title)
+    var title=Label.new();title.position=Vector2(28,20);title.text="AK / LEFT GRIP + SMOOTH MOTION PREVIEW";title.add_theme_font_size_override("font_size",24);hud.add_child(title)
     state_label=Label.new();state_label.position=Vector2(28,57);state_label.add_theme_font_size_override("font_size",18);hud.add_child(state_label)
-    var footer=Label.new();footer.position=Vector2(28,684);footer.text="Stage 03 isolated lab (demo inventory only)  |  RMB ADS  R reload  X cancel  P pause  Backspace reset  F -1 round";footer.add_theme_font_size_override("font_size",16);hud.add_child(footer)
+    var footer=Label.new();footer.position=Vector2(28,684);footer.text="Stage 03 isolated lab (demo inventory only)  |  RMB ADS  R reload  X cancel  P pause  Backspace reset  F -1 round  |  [ / ] intensity  0 off  9 preview";footer.add_theme_font_size_override("font_size",16);hud.add_child(footer)
     get_viewport().size_changed.connect(func(): vp.size=Vector2i(get_viewport().get_visible_rect().size))
     if capture_mode:call_deferred("capture")
     else:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
@@ -58,6 +58,10 @@ func _unhandled_input(event: InputEvent) -> void:
         elif event.keycode==KEY_P:view.paused=not view.paused
         elif event.keycode==KEY_BACKSPACE:view.reset_demo()
         elif event.keycode==KEY_F:view.rules.debug_consume_round()
+        elif event.keycode==KEY_BRACKETLEFT:view.motion_strength=maxf(0.0,view.motion_strength-0.1)
+        elif event.keycode==KEY_BRACKETRIGHT:view.motion_strength=minf(2.0,view.motion_strength+0.1)
+        elif event.keycode==KEY_0:view.motion_strength=0.0
+        elif event.keycode==KEY_9:view.motion_strength=1.0
     if event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
         yaw-=event.relative.x*.002;pitch=clampf(pitch-event.relative.y*.002,-1.1,1.1)
 func _process(delta: float) -> void:
@@ -76,7 +80,8 @@ func status_text() -> String:
     for id in ["A","B","C"]:where.append("%s:%d@%s"%[id,int(r.rounds[id]),str(r.location[id])])
     var note=""
     var h=r.history.back() if not r.history.is_empty() else {}
-    if not h.is_empty() and (not h.ok or h.event in ["cancel","reload_abort"]):note="  |  rules: %s %s"%[h.event,"REFUSED "+str(h.detail) if not h.ok else "ok"]
+    note="  |  motion %.1fx"%view.motion_strength
+    if not h.is_empty() and (not h.ok or h.event in ["cancel","reload_abort"]):note+="  |  rules: %s %s"%[h.event,"REFUSED "+str(h.detail) if not h.ok else "ok"]
     return "%s | t=%.2fs | chamber %d | %s | total %d%s"%[view.last_phase.to_upper(),view.reload_t,r.chamber,"  ".join(where),r.total_rounds(),note]
 ## Deterministic continuous capture: every frame is a real Godot render at a fixed 1/30 s step.
 ## Script: ready -> tactical reload -> ADS check -> second request rejected (full) -> demo -1 round
@@ -84,13 +89,15 @@ func status_text() -> String:
 func capture() -> void:
     var directory=OS.get_environment("CQB_RELOAD_CAPTURE_DIR");DirAccess.make_dir_recursive_absolute(directory)
     var fps=int(OS.get_environment("CQB_RELOAD_CAPTURE_FPS")) if not OS.get_environment("CQB_RELOAD_CAPTURE_FPS").is_empty() else 30
+    var feel_preview=OS.get_environment("CQB_RELOAD_CAPTURE_SCRIPT")=="feel"
     var only_reload=OS.get_environment("CQB_RELOAD_CAPTURE_SCRIPT")=="reload"
     await get_tree().process_frame
     var dt=1.0/fps
     var actions={}
     if only_reload:actions={int(0.3*fps):"reload"}
     else:actions={int(0.5*fps):"reload",int(4.2*fps):"ads_on",int(5.4*fps):"ads_off",int(6.2*fps):"reload",int(6.6*fps):"consume",int(7.0*fps):"reload",int(8.2*fps):"cancel",int(10.4*fps):"reset"}
-    var total=int((3.6 if only_reload else 11.0)*fps)
+    if feel_preview:actions={int(3.0*fps):"reload",int(7.0*fps):"ads_on",int(8.5*fps):"ads_off",int(10.0*fps):"consume",int(10.4*fps):"reload",int(11.6*fps):"cancel"}
+    var total=int((15.0 if feel_preview else (3.6 if only_reload else 11.0))*fps)
     var report={"fps":fps,"frames":total,"scope":"continuous actual Godot render at fixed step; isolated lab, not production gameplay or target-hardware fps","frame_states":[],"actions":{}}
     for i in range(total):
         if actions.has(i):
@@ -114,7 +121,7 @@ func capture() -> void:
         if error!=OK:push_error("frame save failed");get_tree().quit(1);return
         var mags={}
         for id in view.mags:mags[id]=[view.mags[id].global_position.x,view.mags[id].global_position.y,view.mags[id].global_position.z]
-        report.frame_states.append({"frame":i,"time":float(i)/fps,"reload_t":view.reload_t,"phase":view.last_phase,"amount":view.amount,"rules":view.rules.snapshot(),"mag_world":mags,"support_goal_error_m":view.support_goal_error,"contact_error":view.contact_error.duplicate()})
+        report.frame_states.append({"frame":i,"time":float(i)/fps,"reload_t":view.reload_t,"motion_clock":view.motion_clock,"motion_strength":view.motion_strength,"phase":view.last_phase,"amount":view.amount,"rules":view.rules.snapshot(),"mag_world":mags,"support_goal_error_m":view.support_goal_error,"contact_error":view.contact_error.duplicate()})
     report.solver_failures=view.solver_failures;report.request_failures=view.request_failures;report.events=view.event_log;report.reparent=view.reparent_log;report.rules_history=view.rules.history
     var file=FileAccess.open(directory+"/capture.json",FileAccess.WRITE);file.store_string(JSON.stringify(report))
     print("FPS_RELOAD_CAPTURE_DONE frames=",total," solver_failures=",view.solver_failures.size()," request_failures=",view.request_failures.size())

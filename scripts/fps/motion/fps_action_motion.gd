@@ -18,11 +18,21 @@ static func pulse(t:float, at:float, duration:float, attack:float, rebound:float
     if u<a:return pow(sin(PI*u/a),2.0)
     return -clampf(rebound,0.0,1.0)*pow(sin(PI*(u-a)/(1.0-a)),2.0)
 
-static func sample(t:float, profile:Array) -> Transform3D:
+static func sample(t:float, profile:Array, strength:float=1.0) -> Transform3D:
     var move:=Vector3.ZERO
     var turn:=Vector3.ZERO
     for entry in profile:
         var w:=pulse(t,float(entry.at),float(entry.duration),float(entry.attack),float(entry.rebound))
         move+=(entry.move as Vector3)*w
         turn+=(entry.turn as Vector3)*w
-    return Transform3D(Basis.from_euler(turn),move)
+    return Transform3D(Basis.from_euler(turn*strength),move*strength)
+
+## Windowed analytic damped oscillation: deterministic and C1 at both ends.
+## Smooth attack prevents a velocity jump; finite tail avoids a pop when an action finishes.
+static func damped_wave(t:float, at:float, duration:float, cycles:float=2.5, damping:float=5.0) -> float:
+    if duration<=0.0:return 0.0
+    var u:float=(t-at)/duration
+    if u<=0.0 or u>=1.0:return 0.0
+    var attack:=1.0-exp(-40.0*u)
+    var tail:=1.0-smoothstep(0.65,1.0,u)
+    return attack*exp(-maxf(0.0,damping)*u)*sin(TAU*cycles*u)*tail
