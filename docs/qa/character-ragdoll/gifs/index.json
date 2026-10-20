@@ -362,5 +362,219 @@
     "stop_reason": "presentation_settled",
     "stop_time": 3.18333333333333,
     "WIP": true
+  },
+  {
+    "name": "v2-death-system-environment-stage20-WIP.gif",
+    "bytes": 646898,
+    "sha256": "b215e5f28f61c8fdb77d178a775efe57855121eef62661f68b6900d0b52ce3c7",
+    "frames": 151,
+    "duration_ms": 10070,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot 4.7.2 / Compatibility / 60Hz physics, every fourth step captured, GIF15fps. No generated motion.",
+    "source_commit": "8d7c150e650b3f52b49c8cd724afdd9f0ca2e414",
+    "WIP": true,
+    "result": {
+      "deaths": 3,
+      "engine": "4.7.2-stable (official)",
+      "hit_reactions": 0,
+      "max_active": 3,
+      "mode": 1,
+      "playback_errors": 0,
+      "ray_hits": 3,
+      "record_errors": 0,
+      "registry": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 12,
+        "corpses": 3,
+        "version": 1
+      },
+      "states": [
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "wall / chest"
+        },
+        {
+          "pool": true,
+          "reason": "timeout_forced",
+          "state": "frozen",
+          "title": "furniture / side"
+        },
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "stairs / rear"
+        }
+      ]
+    }
+  },
+  {
+    "name": "v2-death-system-multi-stage20-WIP.gif",
+    "bytes": 591764,
+    "sha256": "d3434dbaac70f41723fd60a45afb9be47aeb6277a01302758176d73f3728fee3",
+    "frames": 151,
+    "duration_ms": 10070,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot 4.7.2 / Compatibility / 60Hz physics, every fourth step captured, GIF15fps. No generated motion.",
+    "source_commit": "8d7c150e650b3f52b49c8cd724afdd9f0ca2e414",
+    "WIP": true,
+    "result": {
+      "deaths": 8,
+      "engine": "4.7.2-stable (official)",
+      "hit_reactions": 0,
+      "max_active": 8,
+      "mode": 2,
+      "playback_errors": 0,
+      "ray_hits": 8,
+      "record_errors": 0,
+      "registry": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 12,
+        "corpses": 8,
+        "version": 1
+      },
+      "states": [
+        {
+          "pool": true,
+          "reason": "budget_grounded",
+          "state": "frozen",
+          "title": "unit 1"
+        },
+        {
+          "pool": true,
+          "reason": "budget_grounded",
+          "state": "frozen",
+          "title": "unit 2"
+        },
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "unit 3"
+        },
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "unit 4"
+        },
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "unit 5"
+        },
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "unit 6"
+        },
+        {
+          "pool": true,
+          "reason": "timeout_forced",
+          "state": "frozen",
+          "title": "unit 7"
+        },
+        {
+          "pool": true,
+          "reason": "timeout_forced",
+          "state": "frozen",
+          "title": "unit 8"
+        }
+      ]
+    }
+  },
+  {
+    "name": "v2-death-system-replay-stage20-WIP.gif",
+    "bytes": 581714,
+    "sha256": "cffd067a3cbdcd3249b5a24855b16aa00da5b900a7ec4feb502261a4e58c3565",
+    "frames": 196,
+    "duration_ms": 13070,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot 4.7.2 / Compatibility / 60Hz physics, every fourth step captured, GIF15fps. No generated motion.",
+    "source_commit": "7789eb42c3abbd234e7cc23772e427eb5b2357f1",
+    "WIP": true,
+    "result": {
+      "deaths": 1,
+      "engine": "4.7.2-stable (official)",
+      "hit_reactions": 0,
+      "max_active": 1,
+      "mode": 3,
+      "playback_errors": 0,
+      "ray_hits": 1,
+      "record_errors": 0,
+      "registry": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 12,
+        "corpses": 1,
+        "version": 1
+      },
+      "states": [
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "recorded source"
+        }
+      ]
+    }
+  },
+  {
+    "name": "v2-death-system-reaction-stage20-WIP.gif",
+    "bytes": 747306,
+    "sha256": "739691198c44068f279b6fd8a1219e73a11caa65f23337824c1919d27657efd8",
+    "frames": 151,
+    "duration_ms": 10070,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot 4.7.2 / Compatibility / 60Hz physics, every fourth step captured, GIF15fps. No generated motion.",
+    "source_commit": "8d7c150e650b3f52b49c8cd724afdd9f0ca2e414",
+    "WIP": true,
+    "result": {
+      "deaths": 1,
+      "engine": "4.7.2-stable (official)",
+      "hit_reactions": 3,
+      "max_active": 1,
+      "mode": 4,
+      "playback_errors": 0,
+      "ray_hits": 4,
+      "record_errors": 0,
+      "registry": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 12,
+        "corpses": 1,
+        "version": 1
+      },
+      "states": [
+        {
+          "pool": true,
+          "reason": "timeout_forced",
+          "state": "frozen",
+          "title": "local reaction then lethal"
+        }
+      ]
+    }
   }
 ]

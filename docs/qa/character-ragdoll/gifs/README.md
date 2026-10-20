@@ -1,3 +1,21 @@
+# 最新完整演示：新角色死亡系统（阶段15–20）
+
+入口 `scenes/labs/character_death_showcase.tscn`；按1环境/2多人/3状态回放/4局部受击，R重启，Space射击。
+
+| 新GIF | 内容 |
+|---|---|
+| v2-death-system-environment-stage20-WIP.gif | 墙/家具边/楼梯三人完整死亡链 |
+| v2-death-system-multi-stage20-WIP.gif | 八人突发，活动峰值8，落地后再收紧，不在半空截断前两人 |
+| v2-death-system-replay-stage20-WIP.gif | 左视觉木偶、右真实物理，倒拖再播放；血泊按状态出现/消失 |
+| v2-death-system-reaction-stage20-WIP.gif | 三次支持式非致命受击后致命倒地/掉枪/血泊 |
+
+GIF位于同目录 `.gif.gz.b64`（gzip后base64），沿用restore.py恢复。`index.json`含完整SHA256、帧数、时长、代码基准与结果。新四条为真实引擎录制，不是概念动画；不是正式游戏实战已接入的证明。
+
+活动预算为目标6/突发硬限12，非始终硬限6。阶段19测试中确实发现并修复了早期冻结直立尸体的问题。
+
+---
+## 以下为阶段14时的历史媒体说明
+
 # 最新阶段07/08动图（WIP）
 
 新增首次接触修复站立动图（逻辑aa21f6a）与有效靠墙动图（逻辑e610469）。两张均84帧/768×512/5.6秒，实际Godot4.7.2，60Hz每4步采样，15fps输出。均以timeout_forced结束，主套件最新389/9失败，不是完成验收。新靠墙场景初始无重叠、头部/躯干朝后方墙受冲击；与历史靠墙坐标/冲量不同。查看stage07-review.txt和stage08-wall-review.txt。python restore.py校验并恢复索引中的全部9张历史/新图。
