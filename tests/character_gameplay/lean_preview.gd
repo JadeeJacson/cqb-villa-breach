@@ -1,9 +1,9 @@
 extends Node3D
 const SEQUENCE=[
-    ["LEAN LEFT / 27.5 DEG",Vector3.ZERO,0.0,-1.0],
-    ["LEAN RIGHT / 27.5 DEG",Vector3.ZERO,0.0,1.0],
-    ["CROUCH LEAN LEFT / 27.5 DEG",Vector3.ZERO,1.0,-1.0],
-    ["CROUCH LEAN RIGHT / 27.5 DEG",Vector3.ZERO,1.0,1.0]]
+    ["LEAN LEFT / 35 DEG",Vector3.ZERO,0.0,-1.0],
+    ["LEAN RIGHT / 35 DEG",Vector3.ZERO,0.0,1.0],
+    ["CROUCH LEAN LEFT / 35 DEG",Vector3.ZERO,1.0,-1.0],
+    ["CROUCH LEAN RIGHT / 35 DEG",Vector3.ZERO,1.0,1.0]]
 var actors:Array[CharacterBody3D]=[]
 var camera:Camera3D
 var label:Label

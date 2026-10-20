@@ -84,7 +84,7 @@ func author_motion(name:String,sk:Skeleton3D,spec_override:Dictionary={}) -> Ani
         var stationary:bool=spec.get("stationary",false)
         PoseSolver.apply(sk,source)
         var envelope:=phase*phase*(3.0-2.0*phase) if leaning else 0.0
-        var roll:float=spec.get("lean",0.0)*envelope*.48
+        var roll:float=spec.get("lean",0.0)*envelope*deg_to_rad(35.0)
         var sway:=.012*wave
         var bob:=-.014*cos(phase*TAU*2.0)
         if running:bob=-.035*cos(phase*TAU*2.0)
