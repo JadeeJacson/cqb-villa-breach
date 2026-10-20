@@ -1,6 +1,6 @@
 # A1 头颈/武器姿态/跑步上肢 · 可恢复源码检查点
 
-尚未视觉验收，后续动作B/C/D未实现，不合main。
+状态更新：A1完成本轮实录逐图检查，仍为阶段候选；A2及B/C/D未完成，不合main。以下早期记录按检查点保留，以末尾最新结果为准。
 
 - 新分支从PR36633de640开始；继承认可的全身联动探头。tactical_upper_body是显式顺序层：基础动作/瞄准→主握持双手修正→骨盆探头/脚接触→头颈注视→端口/枪口。无独立_process骨骼写入者。
 - 实际骨架头部+Z面向，沿neck01/02/03/head分摊最小旋转；yaw限65°/pitch40°，平滑跟随传入的真实可见目标，失LOS撤销实时目标后回到身体前向。Enemy仅COMBAT且_has_los消费_tgt_eye，Buddy仅有效目标且_has_los；不追踪不可见目标。不引入全局随机数。
@@ -19,3 +19,15 @@
 修正1：低准备35°作为显式pitch的相对偏移，不覆盖调用者的俯仰请求；维持原armed-skeleton俯仰与双手接触契约。修正2：CPU蒙皮顶点直接烘到枪管对齐的掉落frame，再计算AABB；旧实现先对倾斜枪求Skeleton空间AABB，再变换AABB角点，产生膨胀碰撞盒。没有手写尺寸或放宽旧阈值。新增低准备显式俯仰与三种角度掉枪反例后专项50/0，实际碰撞盒约(.0929,.2696,.7641)m，三角度一致；原角色124/0。第二次类型推断编译失败也保留，修显式Transform3D后通过。完整历史回归正在重新执行，尚不能称全绿。
 
 初轮实录的目标球遮脸，已判视觉失败并缩小/移开，初轮记录保留；修正后最终源码录像仍需逐图检查。
+
+
+## 最终A1验证与交付检查点
+实录源码基于1cb472c037346535042f0e8f609fd5693ac102ef。动作专项50/0、原角色124/0；最终姿态反馈68/0、连续探头50/0复跑日志单独保存。没有放宽握持/碰撞盒阈值。
+
+修正后完整历史回归：verify803项/1失败（exit1，门口阻塞6.63s）；ops230/0、UI21/0、Buddy72/0，均exit0。所有套件无引擎错误；ops与Buddy各1条退出清理warning。初轮两项新增失败已经修复，不把它们冒充旧红；本次剩余门阻塞与历史同类，根因未关闭，整体回归仍FAIL，保持Draft。
+
+实际Enemy/Buddy受控场景：231帧、12fps、19.25s、1280×720，Godot4.7.2软件GL实录；不是自主感知实战验证，不宣称Windows显卡性能。8状态及相反步态共10张源截图逐张检查；最终GIF抽帧检查HUD与人物裁切。通过：双手接触、紧凑肘部、低枪口、左右头颈、移动/抬枪衔接、原认可骨盆脊柱探头保留。未逐帧检查全部231帧。第一轮目标标记遮脸判失败，缩小移开后重新录制；失败录制日志保留。
+
+recording.json内base64为完整MP4，解码后须核对SHA256；GIF为该实录转码，非合成演示。原始AVI和旧失败AVI仅保存在工作区，未声称已远端归档。visual-review.json记录检查项及截图指纹。完整视线政策与头朝向一致的固定物理步感知契约仍待A2；不要把渲染骨骼读回用于帧率相关的AI决策。
+
+恢复：引擎4.7.2，先正常导入项目。运行res://tests/character_gameplay/actions_stage1.tscn；姿态pose_feedback.tscn、探头lean_linkage.tscn；预览actions_preview.tscn。主回归：python tests/run_regression.py --godot <Godot4.7.2> --suites verify ops ui buddy --legacy-villa --no-import --output <output-dir>。录像：M3_GAME_SOFTWARE_SAFE=1 Godot --display-driver x11 --path . --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 12 --write-movie <actions.avi> res://tests/character_gameplay/actions_preview.tscn（需要可用X显示）。

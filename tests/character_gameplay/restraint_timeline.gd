@@ -22,6 +22,7 @@ func _ready() -> void:
     t.advance(.50);ok(t.phase()=="one_knee" and t.sample().both_knees==0.0,"one knee precedes double kneel")
     t.advance(1.20);ok(t.phase()=="both_knees" and t.sample().one_knee==1.0,"second knee only after first settles")
     t.advance(1.5);ok(t.phase()=="surrender_hold","stable full kneel")
+    ok(absf(t.glance_yaw())<.00001,"first full kneel does not snap to an overdue random glance")
     var max_yaw:=0.0;var max_tremble:=0.0;var changes:=0;var previous:float=t.glance_yaw()
     seed(3939);var expected:=randf();seed(3939)
     for i in 1200:

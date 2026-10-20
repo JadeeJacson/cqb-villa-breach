@@ -27,6 +27,8 @@ func begin_surrender(weapon_in_hand:bool) -> bool:
     if mode=="surrender":return false
     if bound:return false
     mode="surrender";clock=0.0;release_pending=false
+    _decor_clock=0.0;_glance_from=0.0;_glance_to=0.0;_glance_began=0.0
+    _next_glance=_rng.randf_range(1.1,2.3)
     weapon_released=not weapon_in_hand
     return true
 func begin_cuff(weapon_in_hand:bool) -> bool:
@@ -51,7 +53,8 @@ func acknowledge_weapon_release() -> bool:
 func advance(delta:float) -> bool:
     if not is_finite(delta) or delta<0:return false
     if mode=="none":return true
-    clock+=delta;_decor_clock+=delta
+    var old_clock:=clock
+    clock+=delta
     if mode=="surrender" and not weapon_released and clock>=RELEASE_TIME:
         release_pending=true;clock=RELEASE_TIME
     if mode=="cuff" and not weapon_released:
@@ -59,6 +62,9 @@ func advance(delta:float) -> bool:
     if mode=="cuff" and clock>=CUFF_COMPLETE_TIME:mode="cuffed"
     if mode=="rise" and clock>=RISE_COMPLETE_TIME:mode="standing_bound"
     if mode=="surrender" and clock>=BOTH_KNEES_TIME:
+        # Only hold time drives observation: arriving on both knees must not
+        # inherit several seconds of pre-kneel glance time and snap the head.
+        _decor_clock+=maxf(0.0,clock-BOTH_KNEES_TIME)-maxf(0.0,old_clock-BOTH_KNEES_TIME)
         var budget:=0
         while _decor_clock>=_next_glance and budget<8:
             _glance_from=glance_yaw();_glance_to=_rng.randf_range(-deg_to_rad(32),deg_to_rad(32))
