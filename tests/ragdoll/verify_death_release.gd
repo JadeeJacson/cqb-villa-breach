@@ -19,11 +19,15 @@ func run()->void:
  check(Release.plan(1,Vector3.ZERO,Vector3(0,0,40)).gain<sample.gain,'strong impact dominates release')
  for value in 64:
   var choice:Dictionary=Release.plan(value,Vector3.ZERO,Vector3(0,0,2.4))
+  var old:Dictionary=Release.plan(value,Vector3.ZERO,Vector3(0,0,2.4),1.0)
+  check(choice.lateral_deg==old.lateral_deg and choice.gain==old.gain,'same hip bounds and motion gate')
+  check(choice.lean==old.lean and choice.roll==old.roll and choice.knee==old.knee and choice.waist==old.waist,'same seed draws, stronger application not cherry-picked directions')
+  check(choice.strength==1.4 and choice.delay>=old.delay and old.delay<=.12,'bounded wider timing and strength')
   check(choice.gain>0 and choice.gain<=1,'gain bounded')
   check(absf(choice.lean)<=1 and absf(choice.roll)<=1,'lean bounded')
   check(choice.knee>=.035 and choice.knee<=.075 and choice.waist>=.055 and choice.waist<=.11,'small impulse parameters')
   check(choice.lateral_deg>=11 and choice.lateral_deg<=18,'hip range bounded')
-  check(choice.delay>=.035 and choice.delay<=.12,'release timing bounded')
+  check(choice.delay>=.035 and choice.delay<=.1541,'release timing bounded')
  for inertia in [.1,1.0,10.0,100.0]:
   var inv:=Basis.IDENTITY.scaled(Vector3.ONE*inertia)
   for velocity in [Vector3.ZERO,Vector3(3,1,-2),Vector3(-7,4,8)]:
@@ -32,6 +36,7 @@ func run()->void:
     var energy:float=velocity.dot(impulse)+.5*impulse.dot(inv*impulse)
     check(impulse.is_finite() and impulse.length()<=request.length()+.00001,'couple never amplifies request')
     check(energy<=.15001,'added energy <= .15 J per couple')
+ for bad in [NAN,INF,0.0,1.61]:check(Release.plan(100,Vector3.ZERO,Vector3.ZERO,bad).is_empty(),'reject invalid strength')
  var world:=Node3D.new();root.add_child(world)
  var ground:=StaticBody3D.new();var cs:=CollisionShape3D.new();var shape:=BoxShape3D.new();shape.size=Vector3(30,.3,30);cs.shape=shape;ground.add_child(cs);ground.position.y=-.15;world.add_child(ground)
  var finals:=[]
@@ -41,6 +46,9 @@ func run()->void:
   var rag=Rag.new();actor.add_child(rag);check(rag.configure(actor.skeleton,actor.animation_player)=='','configure rig')
   var hit:Vector3=(actor.skeleton.global_transform*actor.skeleton.get_bone_global_pose(rag.bodies.chest.get_bone_id())*rag.bodies.chest.body_offset).origin
   check(rag.begin_death(Vector3.ZERO,'chest',Vector3.BACK*2.4,hit,{},'bad')=='invalid_release_seed' and rag.state=='animated' and actor.animation_player.active,'invalid seed preserves animation')
+  rag.release_strength=NAN
+  check(rag.begin_death(Vector3.ZERO,'chest',Vector3.BACK*2.4,hit,{},100)=='invalid_release_strength' and rag.state=='animated' and actor.animation_player.active,'invalid strength preserves animation')
+  rag.release_strength=1.4
   var expected:Vector3=rag.bodies.pelvis.global_position
   check(rag.begin_death(Vector3.ZERO,'chest',Vector3.BACK*2.4,hit,{},null if value==-1 else value)=='','begin death')
   check(rag.bodies.pelvis.global_position.distance_to(expected)<.001,'release does not teleport root / pose')

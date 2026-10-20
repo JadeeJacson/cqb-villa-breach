@@ -13,7 +13,7 @@ with (a.out/'render.log').open('w') as f:
  subprocess.run([a.godot,'--path',str(a.project.resolve()),'--resolution','960x640','--fixed-fps','60','--disable-render-loop','--audio-driver','Dummy','res://scenes/labs/character_death_release_showcase.tscn'],env=env,stdout=f,stderr=subprocess.STDOUT,timeout=420,check=True)
 text=(a.out/'render.log').read_text()
 if 'SCRIPT ERROR:' in text or '\nERROR:' in text:raise SystemExit('Godot reported a runtime error; inspect render.log.')
-for name,size,colors in [('comparison','768:512',96),('archive','640:426',40)]:
+for name,size,colors in [('comparison','768:512',96),('archive','640:426',32)]:
  graph=f'[0:v]scale={size}:flags=lanczos,split[a][b];[a]palettegen=max_colors={colors}:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3'
  subprocess.run(['ffmpeg','-v','error','-y','-framerate','10','-pattern_type','glob','-i',str(frames/'frame-*.png'),'-filter_complex',graph,'-loop','0',str(a.out/(name+'.gif'))],check=True)
 print('Full 18-second A/B comparison encoded; raw result.json remains in frames/.')

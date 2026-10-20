@@ -4,6 +4,8 @@ extends Node
 signal frozen(reason: String)
 const Release=preload("res://scripts/characters/ragdoll/death_release.gd")
 var release_choice:Dictionary={}
+# 1.0 = stage21, 1.4 = current subtle-plus tuning. Do not change during death.
+var release_strength:float=Release.DEFAULT_STRENGTH
 var _release_pending := false
 const JointDamping=preload("res://scripts/characters/ragdoll/joint_damping.gd")
 var _damping_pairs:Array=[]
@@ -310,6 +312,7 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
             if not row.get("linear") is Vector3 or not row.get("angular") is Vector3:return "invalid_motion"
             if not row.linear.is_finite() or not row.angular.is_finite():return "invalid_motion"
     if release_seed != null and not release_seed is int:return "invalid_release_seed"
+    if release_seed != null and (not is_finite(release_strength) or release_strength < 0.5 or release_strength > 1.6):return "invalid_release_strength"
     # Validate before touching either animation writer; failed hits preserve locomotion.
     if animation_tree != null:
         if not is_instance_valid(animation_tree) or not animation_tree.is_inside_tree() or animation_tree.get_node_or_null(animation_tree.anim_player) != animation_player:
@@ -319,7 +322,7 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
     animation_player.active = false
     skeleton.force_update_all_bone_transforms()
     _bind_joints_current_pose()
-    release_choice = {} if release_seed == null else Release.plan(release_seed,velocity,impulse)
+    release_choice = {} if release_seed == null else Release.plan(release_seed,velocity,impulse,release_strength)
     Release.apply_limits(self,release_choice)
     _base_pose.clear()
     for i in skeleton.get_bone_count():

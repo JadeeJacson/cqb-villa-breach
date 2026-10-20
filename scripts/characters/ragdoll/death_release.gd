@@ -1,13 +1,18 @@
 extends RefCounted
 ## Optional low-speed presentation release. Own RNG, no root impulse / pose warp.
 ## Small equal/opposite joint torque impulses model asymmetric residual support release.
-static func plan(seed_value:int,velocity:Vector3,impact:Vector3)->Dictionary:
+const DEFAULT_STRENGTH:=1.4
+static func plan(seed_value:int,velocity:Vector3,impact:Vector3,strength:float=DEFAULT_STRENGTH)->Dictionary:
+ if not is_finite(strength) or strength<.5 or strength>1.6:return {}
  var speed:=Vector2(velocity.x,velocity.z).length()
  var gain:=clampf(1.0-speed/.55,0,1)*clampf(1.0-absf(velocity.y)/.5,0,1)
  if gain<=.001:return {}
  gain*=1.0/(1.0+impact.length()/8.0)
  var rng:=RandomNumberGenerator.new();rng.seed=seed_value
- return {'seed':seed_value,'gain':gain,'support_left':rng.randf()<.5,'lean':rng.randf_range(-1.0,1.0),'roll':rng.randf_range(-1.0,1.0),'knee':rng.randf_range(.035,.075),'waist':rng.randf_range(.055,.11),'lateral_deg':rng.randf_range(11.0,18.0),'delay':rng.randf_range(.035,.12)}
+ var result:={'seed':seed_value,'gain':gain,'support_left':rng.randf()<.5,'lean':rng.randf_range(-1.0,1.0),'roll':rng.randf_range(-1.0,1.0),'knee':rng.randf_range(.035,.075),'waist':rng.randf_range(.055,.11),'lateral_deg':rng.randf_range(11.0,18.0),'delay':rng.randf_range(.035,.12),'strength':strength}
+ # 1.0 reproduces stage21 inputs, without consuming any additional RNG values.
+ if strength!=1.0:result.delay=.035+(float(result.delay)-.035)*strength
+ return result
 static func apply_limits(controller:Node,choice:Dictionary)->void:
  if choice.is_empty():return
  # A standing hip is not a spherical shoulder: limit ADDITIONAL lateral splay,
@@ -48,13 +53,14 @@ static func couple(child:PhysicalBone3D,parent:PhysicalBone3D,torque:Vector3)->v
  PhysicsServer3D.body_apply_torque_impulse(parent.get_rid(),-torque)
 static func apply_release(controller:Node,choice:Dictionary)->void:
  if choice.is_empty():return
+ var strength:float=choice.get('strength',1.0)
  var basis:Basis=controller.skeleton.global_basis.orthonormalized()
- var lean:Vector3=basis.x*float(choice.lean)+basis.z*float(choice.roll)*.6
- couple(controller.bodies.chest,controller.bodies.pelvis,lean*float(choice.waist)*float(choice.gain))
+ var lean:Vector3=basis.x*float(choice.lean)+basis.z*float(choice.roll)*.6*sqrt(strength)
+ couple(controller.bodies.chest,controller.bodies.pelvis,lean*float(choice.waist)*float(choice.gain)*strength)
  for side in ['L','R']:
   var shin:PhysicalBone3D=controller.bodies['shin_'+side]
   var thigh:PhysicalBone3D=controller.bodies['thigh_'+side]
   var hinge_axis:Vector3=(shin.global_basis*Basis.from_euler(shin.joint_rotation)).z.normalized()
   var preferred:bool=(side=='L')==bool(choice.support_left)
-  var magnitude:float=choice.knee*choice.gain*(1.0 if preferred else .25)
+  var magnitude:float=choice.knee*choice.gain*(strength if preferred else .25/strength)
   couple(shin,thigh,-hinge_axis*magnitude)
