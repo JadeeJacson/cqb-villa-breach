@@ -1,0 +1,58 @@
+{
+  "status": "candidate_not_acceptance",
+  "side": "L",
+  "sample": "ads",
+  "seed": 20261020,
+  "calls": 1632,
+  "degrees": [
+    26.660549107085846,
+    41.14107692342917,
+    68.68149743299176,
+    85.65822713634563,
+    -2.7556762508983503,
+    11.827442739205981
+  ],
+  "objective": 114.02800800646843,
+  "pad_target_distances_mm": [
+    -0.4580761069497901,
+    1.8187586898813128,
+    7.033090752820556,
+    16.735136088821157
+  ],
+  "local_rotations": {
+    "finger1-1.L": [
+      0.642788472641895,
+      0.6662883683327459,
+      0.2034236601763361,
+      -0.318593008113551
+    ],
+    "finger1-2.L": [
+      0.29123730500608896,
+      0.06273751924929755,
+      0.07480885668986839,
+      0.9516556679889469
+    ],
+    "finger1-3.L": [
+      0.043743778575909456,
+      0.017721732241973393,
+      0.010854895397774183,
+      0.9988265708811415
+    ]
+  },
+  "target_names": [
+    "WoodLowerHandguard",
+    "WoodUpperHandguard"
+  ],
+  "collision_solids": [
+    "CurvedMagazineShell",
+    "DustCover",
+    "RoundedTriggerGuard",
+    "StampedReceiver",
+    "BarrelOutside",
+    "GasTubeOutside",
+    "WoodLowerHandguard",
+    "WoodUpperHandguard",
+    "BakeliteGrip",
+    "WoodFixedStock"
+  ]
+}
