@@ -6,6 +6,7 @@ const Release=preload("res://scripts/characters/ragdoll/death_release.gd")
 var release_choice:Dictionary={}
 # 1.0 = stage21, 1.4 = current subtle-plus tuning. Do not change during death.
 var release_strength:float=Release.DEFAULT_STRENGTH
+var direction_bias_enabled:=true
 var _release_pending := false
 const JointDamping=preload("res://scripts/characters/ragdoll/joint_damping.gd")
 var _damping_pairs:Array=[]
@@ -322,7 +323,7 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
     animation_player.active = false
     skeleton.force_update_all_bone_transforms()
     _bind_joints_current_pose()
-    release_choice = {} if release_seed == null else Release.plan(release_seed,velocity,impulse,release_strength)
+    release_choice = {} if release_seed == null else Release.plan(release_seed,velocity,impulse,release_strength,direction_bias_enabled)
     Release.apply_limits(self,release_choice)
     _base_pose.clear()
     for i in skeleton.get_bone_count():

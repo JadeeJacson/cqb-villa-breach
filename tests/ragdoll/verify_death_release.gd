@@ -23,6 +23,10 @@ func run()->void:
   check(choice.lateral_deg==old.lateral_deg and choice.gain==old.gain,'same hip bounds and motion gate')
   check(choice.lean==old.lean and choice.roll==old.roll and choice.knee==old.knee and choice.waist==old.waist,'same seed draws, stronger application not cherry-picked directions')
   check(choice.strength==1.4 and choice.delay>=old.delay and old.delay<=.12,'bounded wider timing and strength')
+  var off:Dictionary=Release.plan(value,Vector3.ZERO,Vector3(0,0,2.4),1.4,false)
+  check(off.push_local==Vector3.ZERO,'direction-only rollback')
+  check(choice.push_local.y==0 and choice.push_local.length()>=.9999 and choice.push_local.length()<=2.0001,'horizontal small request bounded')
+  check(off.lean==choice.lean and off.knee==choice.knee and off.delay==choice.delay,'bias draws do not alter joint random sequence')
   check(choice.gain>0 and choice.gain<=1,'gain bounded')
   check(absf(choice.lean)<=1 and absf(choice.roll)<=1,'lean bounded')
   check(choice.knee>=.035 and choice.knee<=.075 and choice.waist>=.055 and choice.waist<=.11,'small impulse parameters')
@@ -36,6 +40,18 @@ func run()->void:
     var energy:float=velocity.dot(impulse)+.5*impulse.dot(inv*impulse)
     check(impulse.is_finite() and impulse.length()<=request.length()+.00001,'couple never amplifies request')
     check(energy<=.15001,'added energy <= .15 J per couple')
+ var quadrants:={}
+ for value in 128:
+  var direction:Vector3=Release.plan(value,Vector3.ZERO,Vector3.ZERO).push_local
+  quadrants[str(signf(direction.x))+','+str(signf(direction.z))]=true
+ check(quadrants.size()==4,'direction sampler covers forward/back/left/right quadrants')
+ for inverse_mass in [.01,.1,1.0]:
+  for velocity in [Vector3.ZERO,Vector3(2,0,-3),Vector3(-2,4,3)]:
+   var request:=Vector3(2,0,-1)
+   var impulse:=Release.bounded_push(request,velocity,inverse_mass)
+   check(velocity.dot(impulse)+.5*inverse_mass*impulse.length_squared()<=.20001,'bias added energy <= .20 J')
+   check(impulse.y==0 and impulse.length()<=request.length()+.00001,'bias does not launch upward or amplify request')
+ check(Release.bounded_push(Vector3.INF,Vector3.ZERO,.1)==Vector3.ZERO,'nonfinite bias rejected')
  for bad in [NAN,INF,0.0,1.61]:check(Release.plan(100,Vector3.ZERO,Vector3.ZERO,bad).is_empty(),'reject invalid strength')
  var world:=Node3D.new();root.add_child(world)
  var ground:=StaticBody3D.new();var cs:=CollisionShape3D.new();var shape:=BoxShape3D.new();shape.size=Vector3(30,.3,30);cs.shape=shape;ground.add_child(cs);ground.position.y=-.15;world.add_child(ground)
@@ -67,6 +83,9 @@ func run()->void:
     for body:PhysicalBone3D in rag.bodies.values():
      check(body.global_position.is_finite() and body.linear_velocity.length()<20 and body.angular_velocity.length()<100,'bounded simulation '+str(value))
   check(not rag._release_pending,'one-shot release consumed')
+  if value!=-1:
+   var applied:Vector3=rag.release_choice.applied_push
+   check(applied.y==0 and applied.length()>0 and applied.length()<=2.0001,'actual direction impulse is finite small and horizontal')
   check(rag.state=='frozen','bounded final simulation time')
   var pelvis:Vector3=(actor.skeleton.global_transform*actor.skeleton.get_bone_global_pose(rag.bodies.pelvis.get_bone_id())*rag.bodies.pelvis.body_offset).origin
   var head:Vector3=(actor.skeleton.global_transform*actor.skeleton.get_bone_global_pose(rag.bodies.head.get_bone_id())*rag.bodies.head.body_offset).origin

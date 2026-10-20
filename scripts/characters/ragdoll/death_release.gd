@@ -1,8 +1,9 @@
 extends RefCounted
-## Optional low-speed presentation release. Own RNG, no root impulse / pose warp.
+## Optional low-speed presentation release. Own RNG; no root warp.
+## Stage23 adds a bounded horizontal chest impulse, separately switchable.
 ## Small equal/opposite joint torque impulses model asymmetric residual support release.
 const DEFAULT_STRENGTH:=1.4
-static func plan(seed_value:int,velocity:Vector3,impact:Vector3,strength:float=DEFAULT_STRENGTH)->Dictionary:
+static func plan(seed_value:int,velocity:Vector3,impact:Vector3,strength:float=DEFAULT_STRENGTH,direction_enabled:bool=true)->Dictionary:
  if not is_finite(strength) or strength<.5 or strength>1.6:return {}
  var speed:=Vector2(velocity.x,velocity.z).length()
  var gain:=clampf(1.0-speed/.55,0,1)*clampf(1.0-absf(velocity.y)/.5,0,1)
@@ -10,8 +11,11 @@ static func plan(seed_value:int,velocity:Vector3,impact:Vector3,strength:float=D
  gain*=1.0/(1.0+impact.length()/8.0)
  var rng:=RandomNumberGenerator.new();rng.seed=seed_value
  var result:={'seed':seed_value,'gain':gain,'support_left':rng.randf()<.5,'lean':rng.randf_range(-1.0,1.0),'roll':rng.randf_range(-1.0,1.0),'knee':rng.randf_range(.035,.075),'waist':rng.randf_range(.055,.11),'lateral_deg':rng.randf_range(11.0,18.0),'delay':rng.randf_range(.035,.12),'strength':strength}
- # 1.0 reproduces stage21 inputs, without consuming any additional RNG values.
+ # 1.0 reproduces stage21 joint inputs; extra direction draws are appended below.
  if strength!=1.0:result.delay=.035+(float(result.delay)-.035)*strength
+ # Additional private draws only AFTER all stage21/22 joint draws.
+ var angle:=rng.randf_range(0.0,TAU)
+ result['push_local']=Vector3(cos(angle),0,sin(angle))*rng.randf_range(1.0,2.0) if direction_enabled else Vector3.ZERO
  return result
 static func apply_limits(controller:Node,choice:Dictionary)->void:
  if choice.is_empty():return
@@ -39,6 +43,26 @@ static func bounded_impulse(torque:Vector3,relative:Vector3,inverse:Basis)->Vect
  var quadratic:=maxf(0.0,.5*torque.dot(inverse*torque))
  var energy_bound:=linear+quadratic
  return torque*(.15/energy_bound) if energy_bound>.15 else torque
+static func bounded_push(impulse:Vector3,velocity:Vector3,inverse_mass:float)->Vector3:
+ # Central impulse deltaE = v dot J + .5*inverse_mass*J^2. Max +0.20 J.
+ if not impulse.is_finite() or not velocity.is_finite() or not is_finite(inverse_mass) or inverse_mass<=0:return Vector3.ZERO
+ var bound:=maxf(0.0,velocity.dot(impulse))+.5*inverse_mass*impulse.length_squared()
+ return impulse*(.20/bound) if bound>.20 else impulse
+static func apply_direction(controller:Node,choice:Dictionary)->void:
+ var local_push:Vector3=choice.get('push_local',Vector3.ZERO)
+ choice['applied_push']=Vector3.ZERO
+ if local_push.is_zero_approx():return
+ var body:PhysicalBone3D=controller.bodies.chest
+ var direct:=PhysicsServer3D.body_get_direct_state(body.get_rid())
+ if direct==null:return
+ var request:Vector3=controller.skeleton.global_basis.orthonormalized()*local_push
+ request.y=0.0
+ if request.is_zero_approx():return
+ request=request.normalized()*local_push.length()*float(choice.gain)
+ var impulse:=bounded_push(request,direct.linear_velocity,direct.inverse_mass)
+ # Deliberate external horizontal presentation bias, NOT bullet momentum.
+ PhysicsServer3D.body_apply_central_impulse(body.get_rid(),impulse)
+ choice.applied_push=impulse
 static func couple(child:PhysicalBone3D,parent:PhysicalBone3D,torque:Vector3)->void:
  # Presentation assist, not passive damping. Bound added angular energy per couple.
  var a:=PhysicsServer3D.body_get_direct_state(child.get_rid())
@@ -64,3 +88,6 @@ static func apply_release(controller:Node,choice:Dictionary)->void:
   var preferred:bool=(side=='L')==bool(choice.support_left)
   var magnitude:float=choice.knee*choice.gain*(strength if preferred else .25/strength)
   couple(shin,thigh,-hinge_axis*magnitude)
+
+ # A tiny horizontal chest bias can tip the unsupported body; no vertical launch.
+ apply_direction(controller,choice)
