@@ -456,7 +456,7 @@ func _build_body() -> void:
         eye_em = Color(4.5, 1.6, 0.3)
 
     # --- 关节树：20 个关节，躯干/四肢都是真正的关节，原地旋转的整块方框没有了
-    _visual = HumanoidRig.new()
+    _visual = preload("res://scripts/characters/locomotion/gameplay_rig.gd").new()
     _visual.name = "Rig"
     add_child(_visual)
     _rig = _visual
