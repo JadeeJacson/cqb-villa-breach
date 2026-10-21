@@ -126,8 +126,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable()) -> bool:
     _build_hurt()
     _build_hit_marker()
     _build_profile()
-    if OS.get_environment(GDQ_ENV) != "0":
-        set_gdq(true)
+    _sync_settings(true)
     if player != null and "hp" in player:
         _last_hp = float(player.hp)
     _connect_bus()
@@ -289,6 +288,33 @@ func set_gdq(on: bool) -> void:
     print("FpsDirector: GDQuest 参照层 ", "开" if on else "关")
 
 
+## 设置项（GameState.fps_feel / hurt_fx：0 关 / 1 减弱 / 2 标准）→ 增强层开关与强度、受击画面强度。
+## 只在设置值变化时动作（F9 / 环境变量不被每帧覆盖）；没有 GameState（测试桩）时保持默认。
+const LEVEL_GAIN := [0.0, 0.5, 1.0]
+var _seen_feel := -1
+var _seen_hurt := -1
+func _sync_settings(first: bool = false) -> void:
+    var gs := get_node_or_null("/root/GameState") if is_inside_tree() else null
+    var fl := int(gs.fps_feel) if gs != null and "fps_feel" in gs else 2
+    var hl := int(gs.hurt_fx) if gs != null and "hurt_fx" in gs else 2
+    apply_levels(fl, hl, first and OS.get_environment(GDQ_ENV) == "0")
+
+
+## 把设置档位落到管线：fl 手感 0/1/2、hl 受击画面 0/1/2；env_off = 环境变量要求启动即关。
+func apply_levels(fl: int, hl: int, env_off: bool = false) -> void:
+    fl = clampi(fl, 0, 2)
+    hl = clampi(hl, 0, 2)
+    if fl != _seen_feel:
+        _seen_feel = fl
+        pipe.gdq_gain = float(LEVEL_GAIN[fl])
+        var want := fl > 0 and not env_off
+        if want != gdq_on or _gdq == null:
+            set_gdq(want)
+    if hl != _seen_hurt:
+        _seen_hurt = hl
+        hurt_intensity = float(LEVEL_GAIN[hl])
+
+
 func _apply_gdq_profile() -> void:
     if _profile.is_empty() or weapon == null:
         return
@@ -444,6 +470,7 @@ func _new_machine() -> void:
 func tick(delta: float) -> void:
     if not is_managed():
         return
+    _sync_settings()
     var vel: Vector3 = player.velocity
     var inp := {
         "on_floor": player.is_on_floor(),

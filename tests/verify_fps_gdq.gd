@@ -83,6 +83,28 @@ func t_off_identical() -> void:
         if not (c.step(1.0 / 60.0, _snap(), m2, []) as Transform3D).origin.is_equal_approx((d.step(1.0 / 60.0, _snap(), m2, []) as Transform3D).origin):
             diff = true
     check(diff, "开启后确实改变了输出")
+    # 强度：gain=0 ≡ 关；gain=0.5 的偏移约为 gain=1 的一半
+    var o1: Vector3 = Vector3.ZERO
+    var o5: Vector3 = Vector3.ZERO
+    var o0: Vector3 = Vector3.ZERO
+    var base: Vector3 = Vector3.ZERO
+    var pp: Array = []
+    for gk in [1.0, 0.5, 0.0, -1.0]:
+        var q := Pipe.new()
+        q.reset(false)
+        if gk >= 0.0:
+            q.gdq = Layers.new()
+            q.gdq_gain = gk
+        var last := Transform3D.IDENTITY
+        for i in 90:
+            last = q.step(1.0 / 60.0, _snap(), {"speed": 4.0, "yaw_rate": 150.0}, [])
+        pp.append(last.origin)
+    base = pp[3]
+    o1 = (pp[0] as Vector3) - base
+    o5 = (pp[1] as Vector3) - base
+    o0 = (pp[2] as Vector3) - base
+    check(o0.length() < 1.0e-6, "gain=0：与关闭一致")
+    check(o1.length() > 1.0e-4 and absf(o5.length() / o1.length() - 0.5) < 0.12, "gain=0.5：偏移约为标准的一半（%.3f）" % (o5.length() / maxf(o1.length(), 1.0e-9)))
 
 
 func t_idle_identity() -> void:
@@ -266,7 +288,7 @@ func t_determinism() -> void:
 func t_director_switch() -> void:
     var d = Director.new()
     d.pipe.reset(false)
-    check(d.pipe.gdq == null and not d.gdq_on, "导演默认：实验层关闭")
+    check(d.pipe.gdq == null and not d.gdq_on, "导演未进树（未跑 _ready）时：增强层未挂")
     d.set_gdq(true)
     check(d.pipe.gdq != null and d.gdq_on, "set_gdq(true) 挂上实验层")
     d.set_gdq(false)
@@ -288,4 +310,19 @@ func t_director_switch() -> void:
     var m2: Dictionary = d._motion(1.0 / 60.0, {"speed": 0.0})
     check(absf(float(m2["yaw_rate"])) <= 900.0, "跨 ±180° 回绕不产生尖峰")
     pl.free()
+    # ---- P8 设置档位：0 关 / 1 减弱 / 2 标准 ----
+    var e = Director.new()
+    e.apply_levels(2, 2)
+    check(e.gdq_on and e.pipe.gdq != null and is_equal_approx(e.pipe.gdq_gain, 1.0) and is_equal_approx(e.hurt_intensity, 1.0), "标准：增强层开、强度 1、受击画面 1")
+    e.apply_levels(1, 1)
+    check(e.gdq_on and is_equal_approx(e.pipe.gdq_gain, 0.5) and is_equal_approx(e.hurt_intensity, 0.5), "减弱：强度 0.5")
+    e.apply_levels(0, 0)
+    check(not e.gdq_on and e.pipe.gdq == null and is_equal_approx(e.hurt_intensity, 0.0), "关：增强层摘掉、受击画面 0")
+    e.apply_levels(0, 0)
+    check(not e.gdq_on, "同档位重复应用无副作用")
+    e.free()
+    var f = Director.new()
+    f.apply_levels(2, 2, true)
+    check(not f.gdq_on and f.pipe.gdq == null, "环境变量 CQB_FPS_GDQ=0：启动即关（设置为标准也不开）")
+    f.free()
     d.free()

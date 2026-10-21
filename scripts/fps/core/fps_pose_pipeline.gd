@@ -71,6 +71,7 @@ const ENV_RATE := 1.0 / 0.08
 var xf := Transform3D.IDENTITY
 ## 【实验】GDQuest 参照层（scripts/fps/exp/fps_gdq_layers.gd）；null = 关闭，输出与原来逐位一致
 var gdq = null
+var gdq_gain := 1.0          # 手感增强层强度 0..1（设置项“减弱”= 0.5）：位移线性缩放、旋转对单位四元数插值
 ## 调试/测试用：各层最后一次的贡献
 var parts := {}
 
@@ -168,7 +169,11 @@ func step(dt: float, snap: Dictionary, motion: Dictionary, events: Array = []) -
         _tick(a, speed)
     _compose(snap)
     if gdq != null:
-        xf = xf * (gdq.step(dt, snap, motion, events) as Transform3D)
+        var g := gdq.step(dt, snap, motion, events) as Transform3D
+        if gdq_gain < 0.999:
+            var k := clampf(gdq_gain, 0.0, 1.0)
+            g = Transform3D(Basis(Quaternion.IDENTITY.slerp(g.basis.get_rotation_quaternion(), k)), g.origin * k)
+        xf = xf * g
     return xf
 
 

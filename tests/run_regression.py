@@ -35,8 +35,19 @@ SPECS = {
     "blood": ("verify_blood.tscn", 90, 67, r"\[BLOOD\] checks=(\d+) failed=(\d+)"),
     "blood_baseline": ("verify_blood_baseline.tscn", 90, 4, r"\[BLOOD-BASELINE\] checks=(\d+) failed=(\d+)"),
     "fps_state": ("verify_fps_state.tscn", 90, 218, r"\[FPS-STATE\] checks=(\d+) failed=(\d+)"),
-    "fps_pose": ("verify_fps_pose.tscn", 90, 48, r"\[FPS-POSE\] checks=(\d+) failed=(\d+)"),
+    "fps_pose": ("verify_fps_pose.tscn", 90, 62, r"\[FPS-POSE\] checks=(\d+) failed=(\d+)"),
     "fps_director": ("verify_fps_director.tscn", 90, 103, r"\[FPS-DIRECTOR\] checks=(\d+) failed=(\d+)"),
+    "fps_hand_action": ("verify_fps_hand_action.tscn", 120, 849, r"\[FPS-HAND\] checks=(\d+) failed=(\d+)"),
+    "fps_fx": ("verify_fps_fx.tscn", 90, 76, r"\[FPS-FX\] checks=(\d+) failed=(\d+)"),
+    "fps_hurt": ("verify_fps_hurt.tscn", 90, 54, r"\[FPS-HURT\] checks=(\d+) failed=(\d+)"),
+    "fps_refiner": ("verify_fps_refiner.tscn", 120, 30, r"\[FPS-REFINER\] checks=(\d+) failed=(\d+)"),
+    "fps_ak": ("verify_fps_ak.tscn", 600, 81127, r'FPS_AK_DONE \{"checks":(\d+),"failed":(\d+)'),
+    "fps_reload": ("verify_fps_reload.gd", 300, 4172, r'FPS_RELOAD_DONE \{"checks":(\d+),"failed":(\d+)'),
+    "fps_reload_v4": ("verify_fps_reload_v4.gd", 300, 4172, r'FPS_RELOAD_DONE \{"checks":(\d+),"failed":(\d+)'),
+    "fps_action_motion": ("verify_fps_action_motion.gd", 300, 14646, r'FPS_ACTION_MOTION_DONE \{"checks":(\d+),"failed":(\d+)'),
+    "fps_motion_clock": ("verify_fps_motion_clock.gd", 90, 83, r'FPS_MOTION_CLOCK_DONE \{"checks":(\d+),"failed":(\d+)'),
+    "fps_feel": ("verify_fps_feel.gd", 90, 200, r'FPS_FEEL_DONE \{"checks":(\d+),"failed":(\d+)'),
+    "fps_gdq": ("verify_fps_gdq.gd", 90, 47, r"FPS_GDQ_DONE (\d+)/(\d+)"),
     "verify": ("verify.tscn", 900, 802, r"\[TEST\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ops": ("verify_ops.tscn", 600, 230, r"\[OPS\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ui": ("verify_ui.tscn", 90, 21, r"\[UI-TEST\] 通过 \d+ / 共 (\d+)，失败 (\d+)"),
@@ -237,7 +248,7 @@ def main() -> int:
             return 1
     for name in args.suites:
         target, budget, _, _ = SPECS[name]
-        switches = ["--script"] if name == "compile" else []
+        switches = ["--script"] if target.endswith(".gd") else []
         suite_args = [*switches, f"res://tests/{target}"]
         expected_maps = None
         if name == "map_audit":

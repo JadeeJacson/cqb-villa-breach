@@ -30,6 +30,8 @@ var _fs_btn: Button
 var _crouch_btn: Button
 var _lean_btn: Button
 var _blood_btn: Button
+var _feel_btn: Button
+var _hurt_btn: Button
 
 
 func _ready() -> void:
@@ -101,6 +103,16 @@ func _ready() -> void:
         refresh_toggle_labels()
     )
 
+    # 第一人称手感 / 受击画面强度（关 / 减弱 / 标准），右侧空位，不挪原有控件
+    _feel_btn = _mk_btn(root, "", Vector2(1120, 545), func() -> void:
+        GameState.cycle_fps_feel()
+        refresh_toggle_labels()
+    )
+    _hurt_btn = _mk_btn(root, "", Vector2(1120, 615), func() -> void:
+        GameState.cycle_hurt_fx()
+        refresh_toggle_labels()
+    )
+
     # 蹲 / 侧倾 的触发方式
     _crouch_btn = _mk_btn(root, "", Vector2(430, 615), func() -> void:
         GameState.crouch_toggle = not GameState.crouch_toggle
@@ -140,6 +152,10 @@ func refresh_fullscreen_label() -> void:
 func refresh_toggle_labels() -> void:
     if _blood_btn != null:
         _blood_btn.text = "血迹：" + GameState.BLOOD_NAMES[clampi(GameState.blood_level, 0, 2)]
+    if _feel_btn != null:
+        _feel_btn.text = "枪械手感：" + GameState.FEEL_NAMES[clampi(GameState.fps_feel, 0, 2)]
+    if _hurt_btn != null:
+        _hurt_btn.text = "受击画面：" + GameState.FEEL_NAMES[clampi(GameState.hurt_fx, 0, 2)]
     if _crouch_btn != null:
         _crouch_btn.text = "蹲下：切换" if GameState.crouch_toggle else "蹲下：长按"
     if _lean_btn != null:
