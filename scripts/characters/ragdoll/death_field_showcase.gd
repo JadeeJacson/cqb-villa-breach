@@ -6,6 +6,7 @@ const Diagnostics=preload('res://scripts/characters/ragdoll/equipment_arm_diagno
 var group:='gun'
 var page:=0
 var results:Array=[]
+var tuning:Resource
 func specs()->Array:
  if group=='gun':return [
   {'name':'Wall / front head','fixture':'wall','part':'head','dir':Vector3.BACK},
@@ -47,6 +48,9 @@ func reset_suite(value:int)->void:
   row.actor.play_study_clip('ready_idle' if velocity.is_zero_approx() else 'walk_ready',.05)
   row.actor.animation_player.pause();row.actor.animation_player.seek(.05,true);row.actor.skeleton.force_update_all_bone_transforms()
   row.previous=Motion.capture(row.actor.skeleton,row.rag.bodies)
+  if tuning!=null:
+   var policy_error:String=tuning.apply(row.rag,row.tail,registry)
+   if policy_error!='':row['error']=policy_error
   row['arm_samples']=Diagnostics.collect(row.actor);row['max_arm_world']=0.0;row['peak_speed']=0.0;row['max_core_depth']=0.0;row['attempts']=0
   var tag:=Label3D.new();tag.text=spec.name;tag.font_size=36;tag.pixel_size=.003;tag.position=at+Vector3(0,2.1,0);tag.billboard=BaseMaterial3D.BILLBOARD_ENABLED;fixtures.add_child(tag)
   if group=='blast':
@@ -73,13 +77,15 @@ func shoot(index:int,lethal:bool=true)->bool:
  else:
   context=Presenter.make_context(row.velocity,false,'chest',{},0)
   context['death_effect']={'kind':'blast','origin':row.offset+row.spec.origin}
+ if tuning!=null:context['death_effect']=tuning.effect(group,row.offset+row.spec.get('origin',Vector3.ZERO))
  context['seed']=row.seed;context['bone_motion']=row.motion
  var error:String=row.presenter.present(context)
  if not error.is_empty():row['error']=error;return false
  row.zones.set_active(false);row.reaction.stop();registry.adopt(row.actor,row.presenter,row.tail);stats.deaths+=1
  row['audit']=row.presenter._context.get('impact_audit',{});row['weapon_audit']=row.presenter._context.get('weapon_blast_audit',{})
- var feedback:=Feedback.new();row.tail.add_child(feedback);feedback.rag=row.rag;feedback.weapon=row.presenter.dropped_weapon;row['feedback']=feedback
- if group=='blast':feedback.blast(row.offset+row.spec.origin)
+ if tuning==null or tuning.values.feedback:
+  var feedback:=Feedback.new();row.tail.add_child(feedback);feedback.rag=row.rag;feedback.weapon=row.presenter.dropped_weapon;row['feedback']=feedback
+  if group=='blast':feedback.blast(row.offset+row.spec.origin)
  return true
 func update_label()->void:
  if not is_instance_valid(label):return
