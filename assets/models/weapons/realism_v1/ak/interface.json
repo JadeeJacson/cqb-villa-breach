@@ -28,7 +28,7 @@
       "position": [
         -0.027,
         0.018,
-        -0.225
+        -0.255
       ],
       "rotation_quaternion_xyzw": [
         0,
@@ -111,7 +111,7 @@
       "parent": "WPN_Body",
       "position": [
         0,
-        0.176,
+        0.15,
         -0.046
       ],
       "rotation_quaternion_xyzw": [
@@ -125,7 +125,7 @@
       "parent": "WPN_Body",
       "position": [
         0,
-        0.176,
+        0.15,
         -0.447
       ],
       "rotation_quaternion_xyzw": [
@@ -172,12 +172,12 @@
       "max": [
         0.05900000035762787,
         0.5109999775886536,
-        0.19600000977516174
+        0.17000000178813934
       ],
       "size": [
         0.08999999985098839,
         0.8612499833106995,
-        0.3010000064969063
+        0.2749999985098839
       ]
     },
     "magazine_seated": {
@@ -198,8 +198,8 @@
       ]
     }
   },
-  "mesh_count": 109,
-  "triangles": 27228,
+  "mesh_count": 102,
+  "triangles": 25576,
   "modules": [
     "core.gltf",
     "foreend.gltf",
@@ -207,5 +207,5 @@
     "magazine.gltf",
     "optic.gltf"
   ],
-  "appearance_notes": "reference-driven wood rifle exterior with side-clamp rail and open reflex; original artistic proportions"
+  "appearance_notes": "reference-driven wood rifle exterior with extended handguard, receiver-mounted rail and open reflex; original artistic proportions"
 }

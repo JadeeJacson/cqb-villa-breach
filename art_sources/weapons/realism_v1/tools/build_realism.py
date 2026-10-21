@@ -252,11 +252,9 @@ def ak():
   for y,z in [(-.055,.036),(-.038,.036),(.121,.035),(.140,.034),(.127,.056)]:
    cylinder('VisibleRivet',(x,y,z),.003,.0023,'Steel','X',16,.0005)
   box('ReceiverStampedDimple',(x,.09,.030),(.003,.035,.012),'Graphite',.0006)
- # external selector and charging handle separate for animation authors
+ # Keep the semantic selector node for interface compatibility, but producer
+ # feedback removes the long exposed selector plate on the charging-handle side.
  sel=empty('WPN_Selector',body)
- o=profile('SelectorExterior',[(-.013,.051),(.097,.063),(.113,.057),(.099,.051),(.006,.035)],.003,'Steel',.0006)
- for v in o.data.vertices:v.co.x+=.025
- o.parent=sel
  screw('SelectorPivot',.028,-.009,.045,.005)
  ch=empty('WPN_ChargeHandle',body)
  o=cylinder('ChargeStem',(.037,.056,.075),.004,.031,'Steel','X',16);o.parent=ch
@@ -285,14 +283,14 @@ def ak():
  # Grip microtexture stays in the surface maps, no floating decorative wires.
  active='foreend'
  # Distinct lower palm swell and upper gas-tube cover.
- lower=loft('WoodLowerHandguard',[(.168,.020,.041,.020),(.181,.027,.039,.025),(.216,.029,.038,.024),(.263,.028,.040,.023),(.286,.023,.044,.019),(.293,.021,.045,.018)],'Walnut',24,3,.0012)
- loft('WoodUpperHandguard',[(.182,.018,.083,.014),(.198,.022,.084,.017),(.258,.020,.083,.016),(.276,.017,.082,.013)],'Walnut',24,2,.0009)
+ lower=loft('WoodLowerHandguard',[(.168,.020,.041,.020),(.181,.027,.039,.025),(.220,.029,.038,.024),(.278,.029,.040,.023),(.321,.026,.042,.021),(.340,.022,.045,.018)],'Walnut',24,3,.0012)
+ loft('WoodUpperHandguard',[(.182,.018,.083,.014),(.198,.022,.084,.017),(.272,.022,.083,.016),(.316,.020,.083,.015),(.333,.017,.082,.013)],'Walnut',24,2,.0009)
  # Long side reliefs echo the reference handguard without copying texture art.
  for x in (-.0287,.0287):
-  line('LowerHandguardRelief',[(x,.196,.038),(x,.222,.036),(x,.255,.038),(x,.274,.042)],.0013,'DarkWalnut',10)
+  line('LowerHandguardRelief',[(x,.196,.038),(x,.232,.036),(x,.282,.038),(x,.323,.042)],.0013,'DarkWalnut',10)
  for x in (-.0215,.0215):
-  line('UpperHandguardRelief',[(x,.202,.085),(x,.252,.085)],.0010,'DarkWalnut',8)
- for y in (.174,.285):loft('HandguardFerrule',[(y-.003,.024,.045,.025),(y+.003,.024,.045,.025)],'Steel',16,3,.0005)
+  line('UpperHandguardRelief',[(x,.202,.085),(x,.316,.085)],.0010,'DarkWalnut',8)
+ for y in (.174,.340):loft('HandguardFerrule',[(y-.003,.024,.045,.025),(y+.003,.024,.045,.025)],'Steel',16,3,.0005)
  cylinder('BarrelOutside',(0,.373,.054),.009,.205,'Steel','Y',32)
  cylinder('GasTubeOutside',(0,.315,.087),.008,.085,'Steel','Y',24)
  profile('GasBlock',[(.335,.046),(.351,.046),(.351,.088),(.338,.099),(.330,.092)],.026,'Steel',.001)
@@ -308,27 +306,20 @@ def ak():
  box('RearSightBlock',(0,.157,.094),(.026,.037,.014),'Steel',.001)
  box('RearSightLeaf',(0,.154,.105),(.018,.056,.004),'Steel',.0005)
  for x in (-.006,.006):box('RearNotch',(x,.132,.110),(.006,.005,.008),'Steel',.0005)
- # External side-clamp optic bridge and continuous top rail, matching the
- # reference composition while staying brand-neutral.
- side=box('OpticSidePlate',(.027,.020,.067),(.007,.155,.064),'Graphite',.0012)
- cut(side,(.027,-.014,.069),(.020,.045,.027),'Side mount forward opening')
- cut(side,(.027,.053,.069),(.020,.045,.027),'Side mount rear opening')
- for y in (-.041,.017,.075):
-  screw('SidePlateRivet',.031,y,.060,.0037)
- profile('OpticBridgeRight',[(-.054,.067),(-.042,.116),(.117,.126),(.127,.115),(.117,.105),(-.020,.101)],.008,'Graphite',.0010)
- for x in (-.015,.015):
-  box('OpticRailSpine',(x,.052,.129),(.012,.211,.008),'Graphite',.0005)
+ # Producer feedback: no tall side plate or bridge beam. The rail now sits
+ # directly on the dust-cover/receiver line.
+ box('OpticRailSpine',(0,.052,.103),(.036,.211,.007),'Graphite',.0005)
  for j in range(18):
-  box('OpticRailLug',(0,-.047+j*.0115,.135),(.037,.0062,.004),'Graphite',.00035)
+  box('OpticRailLug',(0,-.047+j*.0115,.109),(.040,.0062,.004),'Graphite',.00035)
  # Compact open-window reflex sight.  Separate frame pieces preserve the
  # opening and keep the silhouette readable in first person.
- box('ReflexMount',(0,.025,.145),(.031,.050,.015),'Graphite',.0010)
- box('ReflexWindowBase',(0,.040,.158),(.040,.027,.008),'Graphite',.0010)
+ box('ReflexMount',(0,.025,.119),(.031,.050,.015),'Graphite',.0010)
+ box('ReflexWindowBase',(0,.040,.132),(.040,.027,.008),'Graphite',.0010)
  for x in (-.020,.020):
-  box('ReflexWindowSide',(x,.045,.176),(.004,.013,.037),'Graphite',.0010)
- box('ReflexWindowTop',(0,.045,.194),(.042,.013,.004),'Graphite',.0010)
- cylinder('ReflexLens',(0,.046,.176),.016,.0007,'Lens','Y',32,0)
- cylinder('ReflexEmitter',(0,.030,.163),.004,.008,'Reticle','Y',16,.0003)
+  box('ReflexWindowSide',(x,.045,.150),(.004,.013,.037),'Graphite',.0010)
+ box('ReflexWindowTop',(0,.045,.168),(.042,.013,.004),'Graphite',.0010)
+ cylinder('ReflexLens',(0,.046,.150),.016,.0007,'Lens','Y',32,0)
+ cylinder('ReflexEmitter',(0,.030,.137),.004,.008,'Reticle','Y',16,.0003)
  # Longer slotted muzzle device and reinforced front assembly.
  tube('MuzzleExterior',.493,.036,.0125,.005,.054,'Steel',32)
  for j in range(3):
@@ -338,7 +329,7 @@ def ak():
  magazine(.085,'Steel')
  # Preserve a non-degenerate optical axis: rear is the reflex lens plane,
  # front is a virtual point farther down the same line of sight.
- return {'support':(-.027,.225,.018),'muzzle':(0,.511,.054),'stock':(0,-.347,.013),'sight_back':(0,.046,.176),'sight_front':(0,.447,.176),'length_note':'reference-driven wood rifle exterior with side-clamp rail and open reflex; original artistic proportions'}
+ return {'support':(-.027,.255,.018),'muzzle':(0,.511,.054),'stock':(0,-.347,.013),'sight_back':(0,.046,.150),'sight_front':(0,.447,.150),'length_note':'reference-driven wood rifle exterior with extended handguard, receiver-mounted rail and open reflex; original artistic proportions'}
 
 info=ar() if FAMILY=='ar' else ak()
 # Explicit source triangulation is authoritative, not exporter-dependent n-gon tessellation.

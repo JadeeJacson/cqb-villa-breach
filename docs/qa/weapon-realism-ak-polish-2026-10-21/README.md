@@ -28,3 +28,13 @@ Rendered with Blender 4.5.4 using Mesa llvmpipe at 1280×720. Side, opposite-sid
 ## Boundaries
 
 This is still exterior game art, not manufacturing/assembly data. Production first-person hand contact, reload intersection, ADS optical behavior, Godot 4.7.2 import, Windows/RTX 4060 frame time, authored LODs, baked normal maps and unique wear textures remain separate acceptance work.
+
+## Producer feedback revision
+
+Applied the three marked changes from the producer's annotated render:
+
+1. Extended both wooden handguard halves forward and moved the support-hand anchor from 225 mm to 255 mm along the source forward axis.
+2. Removed the elevated bridge beam and tall side mounting plate; the fine rail now sits directly on the receiver/dust-cover line, with the reflex sight and optical axis lowered by 26 mm.
+3. Removed the long external selector plate on the charging-handle side while preserving the empty `WPN_Selector` semantic node for interface compatibility.
+
+Final rebuild: 102 mesh objects / 25,576 triangles. Side and three-quarter hero renders were opened after the revision. The extended furniture reaches the gas-block area without covering the front sight; the rail has no visible bridge gap; the receiver side is clear of the long selector plate. No frame clipping or missing model section was observed.
