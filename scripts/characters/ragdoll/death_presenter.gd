@@ -104,7 +104,12 @@ func present(context:Dictionary)->String:
  else:
   dropped_weapon=Weapon.release(actor,world,velocity,int(context.get('seed',1)))
   if dropped_weapon==null:push_warning('Death presenter: no detachable visible weapon (unarmed or unsupported asset)')
- death_presented.emit(_context.duplicate(true));return ''
+ if is_instance_valid(dropped_weapon) and context.get('death_effect',{}).get('kind','')=='blast':
+  var weapon_effect:=Impact.weapon_blast(world,dropped_weapon.global_position,dropped_weapon.mass,context.death_effect,int(context.get('seed',1)))
+  if weapon_effect.get('error','')=='':
+   dropped_weapon.apply_central_impulse(weapon_effect.impulse)
+   _context['weapon_blast_audit']=weapon_effect
+ death_presented.emit(_context.duplicate(true));return '' 
 func _on_frozen(reason:String)->void:
  if not started:return
  var origin:=_part_center('pelvis')

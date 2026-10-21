@@ -67,20 +67,33 @@ func create_pool(anchor:Vector3)->bool:
  if hit.is_empty() or hit.normal.dot(Vector3.UP)<.97:return false
  pool_center=hit.position+Vector3.UP*.004
  var vertices:=PackedVector3Array()
- # Irregular but deterministic silhouette; skip wedges crossing stair edges.
- for i in 48:
-  var corners:Array[Vector3]=[pool_center]
-  var valid:=true
-  for k in [i,i+1]:
-   var angle:=TAU*float(k)/48.0
-   var radius:=.46*(1.0+.07*sin(angle*5.0)+.04*cos(angle*9.0))
-   var p:=pool_center+Vector3(cos(angle)*radius,0,sin(angle)*radius*.78)
-   var ground:=_ray(p+Vector3.UP*.08,p-Vector3.UP*.08)
-   if ground.is_empty() or absf(ground.position.y-hit.position.y)>.018 or ground.normal.dot(hit.normal)<.98:
-    valid=false;break
-   corners.append(ground.position+Vector3.UP*.004)
-  if valid:
-   for j in [0,2,1]:vertices.append(corners[j]-pool_center)
+ # Radial cells, not long center-to-edge fans: inner support is retained on
+ # narrow treads. All corners, midpoints and centroid must share one plane;
+ # horizontal edge rays reject thin intervening walls. No pose correction.
+ for ring in 6:
+  for i in 48:
+   var corners:Array[Vector3]=[]
+   for pair in [[ring,i],[ring+1,i],[ring+1,i+1],[ring,i+1]]:
+    var angle:=TAU*float(pair[1])/48.0
+    var radius:=.46*(1.0+.07*sin(angle*5.0)+.04*cos(angle*9.0))*float(pair[0])/6.0
+    corners.append(pool_center+Vector3(cos(angle)*radius,0,sin(angle)*radius*.78))
+   for indices in [[0,2,1],[0,3,2]]:
+    var tri:Array[Vector3]=[corners[indices[0]],corners[indices[1]],corners[indices[2]]]
+    var probes:Array[Vector3]=tri.duplicate()
+    probes.append((tri[0]+tri[1]+tri[2])/3)
+    for j in 3:probes.append((tri[j]+tri[(j+1)%3])*.5)
+    var valid:=true
+    for point in probes:
+     var ground:=_ray(point+Vector3.UP*.03,point-Vector3.UP*.03)
+     if ground.is_empty() or absf(ground.position.y-hit.position.y)>.008 or ground.normal.dot(hit.normal)<.98:valid=false;break
+    if valid:
+     for point in tri:
+      if point.distance_to(pool_center)>.0001 and not _ray(pool_center+Vector3.UP*.01,point+Vector3.UP*.01).is_empty():valid=false;break
+    if valid:
+     for j in 3:
+      if tri[j].distance_to(tri[(j+1)%3])>.0001 and not _ray(tri[j]+Vector3.UP*.01,tri[(j+1)%3]+Vector3.UP*.01).is_empty():valid=false;break
+    if valid:
+     for point in tri:vertices.append(point-pool_center)
  if vertices.is_empty():return false
  var arrays:=[];arrays.resize(Mesh.ARRAY_MAX);arrays[Mesh.ARRAY_VERTEX]=vertices
  var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)

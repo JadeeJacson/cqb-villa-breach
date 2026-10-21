@@ -82,3 +82,20 @@ static func plan(rag:Node,part:String,impulse:Vector3,hit:Vector3,options:Dictio
  result.impulse=Vector3.ZERO;result.suppress_release=true;result.direction_bias=false
  result.audit.merge({'distance':distance,'radius':radius,'falloff':falloff,'requested_total':total,'net_impulse':actual,'blocked_parts':blocked,'affected_parts':result.additional_impacts.size(),'occlusion':occlusion})
  return result
+
+# Detached weapon receives the same bounded radial DELTA VELOCITY envelope,
+# sampled at its own release position. World cover is tested independently.
+static func weapon_blast(world:Node3D,at:Vector3,mass:float,options:Dictionary,seed_value:int)->Dictionary:
+ if not is_instance_valid(world) or not world.is_inside_tree() or not at.is_finite() or not is_finite(mass) or mass<=0:return {'error':'invalid_weapon_input'}
+ for entry in [['radius',BLAST_RADIUS,.1,50.0],['max_impulse',BLAST_IMPULSE,0,800.0],['multiplier',DEFAULT_RESPONSE_SCALE,0,4.0],['falloff',1.25,.1,4.0],['lift',.40,0,.8]]:
+  if not number(options,entry[0],entry[1],entry[2],entry[3]):return {'error':'invalid_weapon_setting'}
+ var origin=options.get('origin')
+ if not origin is Vector3 or not origin.is_finite() or not options.get('occlusion',true) is bool:return {'error':'invalid_weapon_origin'}
+ var distance:=at.distance_to(origin);var radius:=float(options.get('radius',BLAST_RADIUS))
+ if distance>=radius:return {'error':'','impulse':Vector3.ZERO,'blocked':false}
+ if options.get('occlusion',true) and not world.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(origin,at,1)).is_empty():return {'error':'','impulse':Vector3.ZERO,'blocked':true}
+ var delta:Vector3=at-origin;delta.y=0
+ if delta.length_squared()<.000001:
+  var rng:=RandomNumberGenerator.new();rng.seed=seed_value;var a:=rng.randf_range(0,TAU);delta=Vector3(cos(a),0,sin(a))
+ var speed:=minf(10.0,float(options.get('max_impulse',BLAST_IMPULSE))*float(options.get('multiplier',DEFAULT_RESPONSE_SCALE))*pow(1-distance/radius,float(options.get('falloff',1.25)))/80.0)
+ return {'error':'','impulse':(delta.normalized()+Vector3.UP*float(options.get('lift',.4))).normalized()*speed*mass,'blocked':false}

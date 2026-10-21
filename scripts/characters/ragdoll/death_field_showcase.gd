@@ -1,6 +1,7 @@
 extends 'res://scripts/characters/ragdoll/death_showcase.gd'
 ## Stage31 real hit/explosion matrix. No production movement controller is used.
 const Impact=preload('res://scripts/characters/ragdoll/death_impact.gd')
+const Feedback=preload('res://scripts/characters/ragdoll/death_feedback.gd')
 const Diagnostics=preload('res://scripts/characters/ragdoll/equipment_arm_diagnostics.gd')
 var group:='gun'
 var page:=0
@@ -76,10 +77,13 @@ func shoot(index:int,lethal:bool=true)->bool:
  var error:String=row.presenter.present(context)
  if not error.is_empty():row['error']=error;return false
  row.zones.set_active(false);row.reaction.stop();registry.adopt(row.actor,row.presenter,row.tail);stats.deaths+=1
- row['audit']=row.presenter._context.get('impact_audit',{});return true
+ row['audit']=row.presenter._context.get('impact_audit',{});row['weapon_audit']=row.presenter._context.get('weapon_blast_audit',{})
+ var feedback:=Feedback.new();row.tail.add_child(feedback);feedback.rag=row.rag;feedback.weapon=row.presenter.dropped_weapon;row['feedback']=feedback
+ if group=='blast':feedback.blast(row.offset+row.spec.origin)
+ return true
 func update_label()->void:
  if not is_instance_valid(label):return
- label.text='FIELD MATRIX | STAGE31 | '+group.to_upper()+' / DOUBLE\n'+('Wall / furniture' if page==0 else 'Stairs / both directions' if page==1 else 'Inherited motion / foot-side')+'\nActual rays / wall occlusion / full fall > drop > settle > blood'
+ label.text='FEEDBACK / FIELD | STAGE32 | '+group.to_upper()+' / DOUBLE\n'+('Wall / furniture' if page==0 else 'Stairs / both directions' if page==1 else 'Inherited motion / foot-side')+'\nBlast weapon impulse / contact dust / support-clipped blood'
 func run_field(value:int,out:String='',first:int=0)->Dictionary:
  await reset_suite(value)
  var times:Array=[]
@@ -93,7 +97,7 @@ func run_field(value:int,out:String='',first:int=0)->Dictionary:
    if _capture and row.tail.pool_created:row.tail._process(1.0/60.0)
   if not out.is_empty() and frame%6==0:RenderingServer.force_draw(false);get_viewport().get_texture().get_image().save_png(out+'/frame-%04d.png'%(first+frame/6))
  var result:={'group':group,'page':page,'deaths':stats.deaths,'ray_hits':ray_hits,'rows':[]}
- for row in rows:result.rows.append({'name':row.title,'state':row.rag.state,'reason':row.rag.stop_reason,'pool':row.tail.pool_created,'error':row.get('error',''),'peak_speed':row.peak_speed,'sampled_arm_world_depth':row.max_arm_world,'audit':row.get('audit',{})})
+ for row in rows:result.rows.append({'name':row.title,'state':row.rag.state,'reason':row.rag.stop_reason,'pool':row.tail.pool_created,'error':row.get('error',''),'peak_speed':row.peak_speed,'sampled_arm_world_depth':row.max_arm_world,'audit':row.get('audit',{}),'weapon_audit':row.get('weapon_audit',{}),'contacts':row.feedback.events.size() if row.has('feedback') else 0})
  return result
 func capture_run()->void:
  var out:=OS.get_environment('RAGDOLL_CAPTURE_DIR');DirAccess.make_dir_recursive_absolute(out);results=[]
