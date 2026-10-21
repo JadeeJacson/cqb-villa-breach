@@ -10,6 +10,7 @@ const Restraint=preload("res://scripts/characters/actions/restraint_timeline.gd"
 const RestraintPose=preload("res://scripts/characters/actions/restraint_pose.gd")
 const UpperBody=preload("res://scripts/characters/locomotion/tactical_upper_body.gd")
 const TacticalAction=preload("res://scripts/characters/actions/tactical_action.gd")
+const DeathHandoff=preload("res://scripts/characters/actions/death_handoff.gd")
 const PORTS={"Hips":"pelvis","Spine":"spine01","Chest":"spine02","Neck":"neck01","Head":"head", "Shoulder_L":"clavicle.L","Shoulder_R":"clavicle.R", "UpperArm_L":"upperarm01.L","UpperArm_R":"upperarm01.R", "LowerArm_L":"lowerarm01.L","LowerArm_R":"lowerarm01.R", "Hand_L":"wrist.L","Hand_R":"wrist.R", "Thigh_L":"upperleg01.L","Thigh_R":"upperleg01.R", "Shin_L":"lowerleg01.L","Shin_R":"lowerleg01.R", "Foot_L":"foot.L","Foot_R":"foot.R"}
 const ENDS={"UpperArm_L":"lowerarm01.L","UpperArm_R":"lowerarm01.R","LowerArm_L":"wrist.L","LowerArm_R":"wrist.R","Thigh_L":"lowerleg01.L","Thigh_R":"lowerleg01.R","Shin_L":"foot.L","Shin_R":"foot.R"}
 static var _material_cache:Dictionary={}
@@ -44,6 +45,7 @@ var turn=TurnInPlace.new()
 var restraint=Restraint.new()
 var pickup=WeaponPickup.new()
 var tactical=TacticalAction.new()
+var death_handoff=DeathHandoff.new()
 var restraint_pose=RestraintPose.new()
 var _toss_rng:=RandomNumberGenerator.new()
 var _restraint_entry:Array[Transform3D]=[]
@@ -66,6 +68,14 @@ func begin_door_transition(side:float) -> bool:return tactical.begin_threshold(s
 func begin_supported_yield(side:float,amount:float=1.0) -> bool:return tactical.begin_yield(side,amount)
 func react_to_pressure(side:float,amount:float) -> bool:return tactical.react_to_pressure(side,amount)
 func cancel_tactical_action() -> void:tactical.cancel()
+func make_death_handoff(hit_position:Vector3,hit_direction:Vector3,impulse_ns:float,part:String,head:bool,seed:int) -> Dictionary:
+    var body:=get_parent() as CharacterBody3D
+    var velocity:=body.velocity if body!=null else Vector3.ZERO
+    return death_handoff.make_context(velocity,hit_position,hit_direction,impulse_ns,part,head,seed)
+func mark_death_handoff_presented(serial:int) -> bool:
+    var accepted:=death_handoff.mark_presented(serial)
+    if accepted:tactical.cancel();cue.kind="none";cue.has_hand=false;turn.reset()
+    return accepted
 func _apply_restraint(delta:float) -> void:
     restraint.advance(delta)
     if restraint.mode=="surrender" and restraint.clock<=Restraint.RELEASE_TIME:
@@ -250,6 +260,7 @@ func update(delta:float,speed:float) -> void:
     if get_parent() is Hostage:
         for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=false
     _sync_ports()
+    death_handoff.capture(sk,body.velocity if body!=null else Vector3.ZERO,delta)
     if _muzzle!=null:
         var wrist:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
         _muzzle.global_position=sk.to_global(wrist*_muzzle_in_hand)
@@ -318,7 +329,7 @@ func _sync_ports() -> void:
             for child:Node in area.get_children():
                 if child is CollisionShape3D:child.force_update_transform()
 func _exit_tree() -> void:
-    tactical.cancel()
+    tactical.cancel();death_handoff.reset()
     if pickup.active():pickup.abort("owner_removed")
     if actor!=null and actor.animation_player!=null:
         # The primary head's imported RESET tracks must release their targets
