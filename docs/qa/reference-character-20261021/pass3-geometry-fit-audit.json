@@ -1,0 +1,14 @@
+{
+  "collar_boundary_samples": 236,
+  "collar_to_shirt_gap_max_m": 9.313225746154785e-10,
+  "mask_front_samples": 300,
+  "mask_front_clearance_min_m": 0.003679916262626648,
+  "shoulder_samples": 728,
+  "shoulder_nearest_gap_p95_m": 0.007779060420580209,
+  "shoulder_nearest_gap_max_m": 0.007851115427911282,
+  "passed": true,
+  "limits": [
+    "Rest-pose geometric clearance only",
+    "Not self-intersection or Godot gameplay acceptance"
+  ]
+}

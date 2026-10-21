@@ -1,0 +1,16 @@
+{
+  "stage": "pass3 visible-fit correction",
+  "bones": 164,
+  "neck_boundary_vertices": 236,
+  "authoring_bone_matrices_unchanged": true,
+  "unweighted_vertices": 0,
+  "collar_continuous_with_shirt_boundary": true,
+  "mask_smooth_support_profile": true,
+  "shoulder_pads_surface_conforming": true,
+  "not_verified": [
+    "Godot gameplay actions and clipping",
+    "portrait identity match",
+    "target hardware performance"
+  ],
+  "visible_triangles": 313458
+}
