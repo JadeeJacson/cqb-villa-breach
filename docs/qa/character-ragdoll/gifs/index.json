@@ -1155,5 +1155,35 @@
     "description": "Phase2 / final-blast",
     "WIP": true,
     "logic_commit": "daa76d2288ff124fb2ee574302f06240a8c91ebc"
+  },
+  {
+    "name": "v2-stage33-blast.gif",
+    "bytes": 225859,
+    "sha256": "070f4725b10ca9b93f7cafa0df9949cc353c013bc166ca79994cd1df642ee69f",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      560,
+      374
+    ],
+    "source": "Actual Godot 4.7.2 Compatibility, 60Hz physics, 10fps recording; no synthetic motion",
+    "description": "Phase3 / blast",
+    "WIP": true,
+    "logic_commit": "f3ca2908907a90bf5c00a5addf852d951c013dfc"
+  },
+  {
+    "name": "v2-stage33-gun.gif",
+    "bytes": 200979,
+    "sha256": "6105705a07de92c50dab28ece1d9487fc925c220abe96ec576c013fd4f5417ba",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      560,
+      374
+    ],
+    "source": "Actual Godot 4.7.2 Compatibility, 60Hz physics, 10fps recording; no synthetic motion",
+    "description": "Phase3 / gun",
+    "WIP": true,
+    "logic_commit": "f3ca2908907a90bf5c00a5addf852d951c013dfc"
   }
 ]
