@@ -300,6 +300,15 @@ func _sync_ports() -> void:
                 var shape:=cs.shape.duplicate() as BoxShape3D;shape.size.y=a.distance_to(b)+.035;cs.shape=shape
             elif port=="Head":cs.position.y=.04
         _configured_boxes=true
+    # Node3D notifications are deferred; hitscan can run later in THIS physics
+    # step. Commit native joint/Area/shape transforms before exposing the pose.
+    # Do not wait for a render frame or ask PhysicsServer to move the actor.
+    if get_parent().has_meta("hitboxes"):
+        for area:Area3D in get_parent().get_meta("hitboxes"):
+            if not is_instance_valid(area):continue
+            area.force_update_transform()
+            for child:Node in area.get_children():
+                if child is CollisionShape3D:child.force_update_transform()
 func _exit_tree() -> void:
     if pickup.active():pickup.abort("owner_removed")
     if actor!=null and actor.animation_player!=null:

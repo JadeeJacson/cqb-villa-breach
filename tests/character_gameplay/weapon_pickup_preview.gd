@@ -8,6 +8,7 @@ var elapsed:=0.0
 var surrender_started:=false
 var pickup_started:=false
 var old_phase:=""
+var finished:=false
 func text(canvas:CanvasLayer,value:String,pos:Vector2,size:int,color:Color=Color(.90,.93,.96)) -> Label:
     var l:=Label.new();l.text=value;l.position=pos;l.add_theme_font_size_override("font_size",size);l.add_theme_color_override("font_color",color);canvas.add_child(l);return l
 func _ready() -> void:
@@ -29,11 +30,11 @@ func _ready() -> void:
     stage=text(canvas,"READY",Vector2(28,64),19,Color(.48,.77,1))
     text(canvas,"Real Enemy + discarded rifle + nav motor / controlled inputs, not a mission playthrough",Vector2(28,610),14,Color(.68,.74,.80))
 func _physics_process(delta:float) -> void:
-    if enemy==null:return
+    if enemy==null or finished:return
     elapsed+=delta
     if elapsed>18.0:
         print("[PICKUP-PREVIEW] complete state=",enemy.state," reason=",enemy._rig.pickup.reason)
-        Effects.level_root=null;get_tree().quit(0 if enemy.state==Enemy.State.COMBAT else 1);return
+        finished=true;Effects.level_root=null;AudioManager.request_quit(0 if enemy.state==Enemy.State.COMBAT else 1);return
     enemy._update_rig(delta)
     if not surrender_started and elapsed>1.0:
         enemy._surrender();surrender_started=true
