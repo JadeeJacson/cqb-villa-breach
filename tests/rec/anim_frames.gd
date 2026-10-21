@@ -18,6 +18,7 @@ var sm
 var pipe
 var fx
 var hurt
+var hitmark
 var label: Label
 var bolt: Node3D
 var bolt_rest := Vector3.ZERO
@@ -60,6 +61,7 @@ func _ready() -> void:
     bolt = view.weapon.find_child("WPN_ChargeHandle", true, false) as Node3D
     bolt_rest = bolt.position
     hurt = HurtFx.new(); hurt.audio_enabled = false; add_child(hurt)
+    hitmark = load("res://scripts/fps/fx/fps_hit_marker.gd").new(); add_child(hitmark)
     var cl := CanvasLayer.new(); cl.layer = 60; add_child(cl)
     label = Label.new(); label.position = Vector2(8, 6)
     var sf := SystemFont.new(); sf.font_names = PackedStringArray(["Noto Sans CJK SC", "Noto Sans SC", "sans-serif"])
@@ -103,6 +105,7 @@ func _ready() -> void:
 
 # ---------------- 每帧 ----------------
 func _tick(dt: float) -> void:
+    hitmark.tick(dt)
     fx.tick(dt)      # 先推进旧焰光再处理新开火：保证开火那一帧画到焰光峰值（GIF 只有 30 帧/秒，实机 60 帧/秒下焰光更连续）
     var inp := {"on_floor": true, "speed": 0.0, "vy": 0.0, "sprint": false, "crouch": false, "ads": held_ads, "fire": held_fire}
     sm.step(dt, inp)
@@ -191,6 +194,33 @@ func _script_hurt() -> Array:
         [11.2, func(): hp = 0.0; hurt.set_dead(true); return "死亡"],
         [12.6, func(): return "死亡"],
     ]
+
+## 本轮展示：手掌前推互动 + 装消音器开火（无火光）+ 命中标记（命中/连中/击杀/爆头）
+func _script_show() -> Array:
+    return [
+        [0.0, func(): return "待机"],
+        [0.5, func(): sm.request(&"interact"); return "互动：手掌立起前推"],
+        [1.6, func(): sm.request(&"interact"); return "互动（再来一次）"],
+        [2.8, func(): _suppress(); return "装消音器"],
+        [3.3, func(): held_fire = true; return "消音器 腰射连发：无火光，只冒淡烟"],
+        [3.45, func(): hitmark.on_hit(false); return "命中"],
+        [3.6, func(): hitmark.on_hit(false); return "连续命中（叠加变粗）"],
+        [3.75, func(): hitmark.on_hit(true); return "击杀（红、更大、更久）"],
+        [4.3, func(): held_fire = false; return "松开"],
+        [4.8, func(): held_ads = true; return "举镜"],
+        [5.3, func(): held_fire = true; return "ADS 连发 + 爆头"],
+        [5.45, func(): hitmark.on_hit(false, true); return "爆头命中"],
+        [5.9, func(): hitmark.on_hit(true, true); return "爆头击杀"],
+        [6.3, func(): held_fire = false; return "松开"],
+        [7.0, func(): return ""],
+    ]
+
+func _suppress() -> void:
+    var muzzle := view.weapon.find_child("WPN_Muzzle", true, false) as Node3D
+    var Dir = load("res://scripts/fps/fps_director.gd")
+    muzzle.add_child(Dir.make_suppressor(1))
+    fx.suppressed = true
+    fx.position = Vector3(0, 0, -Dir.SUPPRESSOR_LEN)
 
 func _script_action() -> Array:
     return [
