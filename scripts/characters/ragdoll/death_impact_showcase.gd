@@ -1,7 +1,7 @@
 extends 'res://scripts/characters/ragdoll/death_showcase.gd'
 ## Standalone real-physics blast/last-bullet gallery, not production damage integration.
 const Impact=preload('res://scripts/characters/ragdoll/death_impact.gd')
-@export_range(0,4,.1) var effect_gain:=1.0
+@export_range(0,4,.1) var effect_gain:=2.0
 @export_range(0,12,.1) var shin_multiplier:=5.0
 @export_range(0,12,.1) var head_multiplier:=4.0
 var flash:MeshInstance3D
@@ -30,7 +30,7 @@ func reset_suite(value:int)->void:
  for i in entries.size():
   var spec:Dictionary=entries[i]
   if group=='gun' and spec.mult>1.0:
-   spec.title=spec.title.replace('x5','x%.1f'%minf(12.0,shin_multiplier*effect_gain)).replace('x4','x%.1f'%minf(12.0,head_multiplier*effect_gain))
+   spec.title=spec.title.replace('x5','x%.1f'%(shin_multiplier*effect_gain)).replace('x4','x%.1f'%(head_multiplier*effect_gain))
   var at:Vector3=spec.get('at',Vector3((i-1)*2.6,.015,0))
   await spawn(at,Vector3.ZERO,1.0,spec.title)
   var row:Dictionary=rows[-1];row['spec']=spec;row['seed']=spec.get('seed',101)
@@ -73,7 +73,7 @@ func shoot(index:int,lethal:bool=true)->bool:
   marker(position,.055,Color(.98,.62,.12))
  var context:Dictionary=Presenter.make_context(Vector3.ZERO,part=='head',part,{'position':position,'direction':direction},2.4)
  context['seed']=row.seed;context['bone_motion']=row.motion
- context['death_effect']={'kind':'blast','origin':row.origin,'multiplier':effect_gain} if group=='blast' else {'kind':'gun','shin_multiplier':minf(12.0,(shin_multiplier if spec.mult>1 else 1.0)*(effect_gain if spec.mult>1 else 1.0)),'head_multiplier':minf(12.0,(head_multiplier if spec.mult>1 else 1.0)*(effect_gain if spec.mult>1 else 1.0))}
+ context['death_effect']={'kind':'blast','origin':row.origin,'multiplier':effect_gain} if group=='blast' else {'kind':'gun','shin_multiplier':shin_multiplier if spec.mult>1 else 1.0,'head_multiplier':head_multiplier if spec.mult>1 else 1.0,'response_scale':effect_gain if spec.mult>1 else 1.0}
  var failure:String=row.presenter.present(context)
  if not failure.is_empty():push_error('IMPACT_PRESENT '+failure);return false
  row.zones.set_active(false);row.reaction.stop();registry.adopt(row.actor,row.presenter,row.tail);stats.deaths+=1
@@ -96,7 +96,7 @@ func _physics_process(dt:float)->void:
  if smoke.visible:smoke.scale=Vector3.ONE*(.25+age*.6);smoke.position=blast_origin+Vector3.UP*age*.45;smoke.material_override.albedo_color.a=.28*(1.0-age/1.6)
 func update_label()->void:
  if not is_instance_valid(label):return
- label.text=('GRENADE RANGE | STAGE28 | WIP\nONE grenade / 1.2m near / 3.0m mid / 5.2m edge\nRange falloff / radial body impulses / world occlusion' if group=='blast' else 'LAST BULLET | STAGE29 | WIP\n'+['Shin: baseline x1 vs local x%.1f / both sides'%minf(12.0,shin_multiplier*effect_gain),'Head x%.1f: seeded back / side lean'%minf(12.0,head_multiplier*effect_gain),'Stable chest + thigh unchanged / head baseline'][clampi(page,0,2)])+'\nGain %.1f | +/- tune & restart | Real physics > drop > settle > blood'%effect_gain
+ label.text=('GRENADE RANGE | STAGE30 | DOUBLE\nONE grenade / 1.2m near / 3.0m mid / 5.2m edge\nRange falloff / radial body impulses / world occlusion' if group=='blast' else 'LAST BULLET | STAGE30 | DOUBLE\n'+['Shin: baseline x1 vs local x%.1f / both sides'%(shin_multiplier*effect_gain),'Head x%.1f: seeded back / side lean'%(head_multiplier*effect_gain),'Stable chest + thigh unchanged / head baseline'][clampi(page,0,2)])+'\nGain %.1f | +/- tune & restart | Real physics > drop > settle > blood'%effect_gain
 func run_impact(value:int,out:String='',start_frame:int=0)->Dictionary:
  await reset_suite(value)
  var initial:Array=[];var max_shift:Array=[];var peak_speed:Array=[]

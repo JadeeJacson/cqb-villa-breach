@@ -1,6 +1,7 @@
 extends RefCounted
 ## Opt-in PRESENTATION response. Caller still decides damage/lethality.
 ## Shot direction is muzzle -> target, world space. Impulses are N.s, not forces.
+const DEFAULT_RESPONSE_SCALE:=2.0
 const SHIN_MULTIPLIER:=5.0
 const HEAD_MULTIPLIER:=4.0
 const BLAST_RADIUS:=6.0
@@ -19,6 +20,8 @@ static func plan(rag:Node,part:String,impulse:Vector3,hit:Vector3,options:Dictio
  if kind=='gun':
   for entry in [['shin_multiplier',SHIN_MULTIPLIER],['head_multiplier',HEAD_MULTIPLIER]]:
    if not number(options,entry[0],entry[1],0,12):return {'error':'invalid_'+str(entry[0])}
+  if not number(options,'response_scale',DEFAULT_RESPONSE_SCALE,0,4):return {'error':'invalid_response_scale'}
+  var response_scale:=float(options.get('response_scale',DEFAULT_RESPONSE_SCALE))
   var multiplier:=1.0
   if part.begins_with('shin_'):multiplier=float(options.get('shin_multiplier',SHIN_MULTIPLIER))
   elif part=='head':multiplier=float(options.get('head_multiplier',HEAD_MULTIPLIER))
@@ -35,14 +38,17 @@ static func plan(rag:Node,part:String,impulse:Vector3,hit:Vector3,options:Dictio
    style=['side_positive_axis','back','side_negative_axis'][side+1]
   # Safety cap bounds added LOCAL linear velocity, not inherited motion or final pose.
   var cap:float=body.mass*(6.0 if part=='head' else 7.0)
-  result.impulse=request.limit_length(cap)
+  # Scale the ENTIRE previous capped response, including seeded lateral head bias.
+  # Thus scale2 really doubles each vector component, not just the forward term.
+  var base_response:=request.limit_length(cap)
+  result.impulse=(base_response*response_scale).limit_length(cap*2.0)
   # Head impulses must not use a long skin/camera lever arm; keep real local hit placement.
   var offset:=hit-center(rag,part)
   result.position=center(rag,part)+offset.limit_length(.07 if part=='head' else .22)
   result.direction_bias=false
-  result.audit.merge({'multiplier':multiplier,'style':style,'requested_impulse':request,'applied_impulse':result.impulse,'local_delta_speed':result.impulse.length()/body.mass,'capped':request.length()>cap})
+  result.audit.merge({'multiplier':multiplier,'style':style,'base_response':base_response,'response_scale':response_scale,'effective_multiplier':multiplier*response_scale,'requested_impulse':base_response*response_scale,'applied_impulse':result.impulse,'local_delta_speed':result.impulse.length()/body.mass,'capped':request.length()>cap or response_scale>2.0})
   return result
- for entry in [['radius',BLAST_RADIUS,.1,50.0],['max_impulse',BLAST_IMPULSE,0,800.0],['multiplier',1.0,0,4.0],['falloff',1.25,.1,4.0],['lift',.40,0,.8]]:
+ for entry in [['radius',BLAST_RADIUS,.1,50.0],['max_impulse',BLAST_IMPULSE,0,800.0],['multiplier',DEFAULT_RESPONSE_SCALE,0,4.0],['falloff',1.25,.1,4.0],['lift',.40,0,.8]]:
   if not number(options,entry[0],entry[1],entry[2],entry[3]):return {'error':'invalid_blast_'+str(entry[0])}
  var origin=options.get('origin')
  if not origin is Vector3 or not origin.is_finite():return {'error':'invalid_blast_origin'}
@@ -51,7 +57,7 @@ static func plan(rag:Node,part:String,impulse:Vector3,hit:Vector3,options:Dictio
  var distance:float=rag.skeleton.global_position.distance_to(origin)
  if distance>=radius:return {'error':'outside_blast_radius'}
  var falloff:=pow(1.0-distance/radius,float(options.get('falloff',1.25)))
- var total:=minf(800.0,float(options.get('max_impulse',BLAST_IMPULSE))*float(options.get('multiplier',1.0))*falloff)
+ var total:=minf(800.0,float(options.get('max_impulse',BLAST_IMPULSE))*float(options.get('multiplier',DEFAULT_RESPONSE_SCALE))*falloff)
  var mass:=0.0
  for body:PhysicalBone3D in rag.bodies.values():mass+=body.mass
  var occlusion=options.get('occlusion',true)
