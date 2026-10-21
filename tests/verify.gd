@@ -392,6 +392,9 @@ func _tick_avoidance(delta: float) -> void:
             # 再按原因分账：射线只问得到「前面有什么」，问不到楼梯坡面在脚下
             # 把水平分量吃掉、也问不到身体正被谁顶着 —— 那两个由身体自己回答。
             var cause := _stuck_cause(body, want, cand, what)
+            if cause=="未明" and not a.has_meta("polish_unknown_trace"):
+                a.set_meta("polish_unknown_trace",true)
+                print("[POLISH-UNKNOWN] ",a.name," want=",want," actual=",body.velocity," avoid=",a.get("_avoid_vel")," fresh=",a.get("_avoid_fresh")," unstuck=",a.get("_unstuck")," give=",a.get("_avoid_give")," neighbor_distance=",nav.neighbor_distance," at=",body.global_position," next=",nav.get_next_path_position())
             _cz_secs[cause] = float(_cz_secs.get(cause, 0.0)) + delta
             var ck := "%d|%s" % [id, cause]
             var run := float(_cz_run.get(ck, 0.0)) + delta
@@ -6029,7 +6032,13 @@ func _check_sound_anchoring() -> void:
     far.set("alertness", 5.0)
     far.set("state", Enemy.State.ALERT)
     far.set("_nav_active", true)
-    far.call("_physics_process", 0.02)   # 2026-10：AI 逻辑整体挪到固定物理帧，回落与回巡逻在 _physics_process 里
+    # This checks quiet alert decay, not a NEW visual contact in the same tick.
+    # A due vision timer can correctly re-enter COMBAT immediately after PATROL.
+    # Defer only this fixture's 20ms vision sample; restore its exact timer below.
+    var previous_vision_timer:float=far._vision_timer
+    far._vision_timer=maxf(previous_vision_timer,.12)
+    far.call("_physics_process", 0.02)
+    far._vision_timer=previous_vision_timer
     _ok(int(far.state) == int(Enemy.State.PATROL),
         "安静下来之后走动着的人也能回巡逻（以前这条要 not _nav_active，永远卡住）")
 

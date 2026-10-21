@@ -438,4 +438,4 @@ func _finish() -> void:
     print("")
     print("=========================================")
     print("断言 %d 项，失败 %d 项" % [_checks, _errors])
-    get_tree().quit(_errors)
+    AudioManager.request_quit(_errors)
