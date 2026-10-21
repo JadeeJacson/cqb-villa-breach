@@ -16,6 +16,9 @@ const Machine := preload("res://scripts/fps/core/fps_state_machine.gd")
 const Profiles := preload("res://scripts/fps/core/fps_weapon_profile.gd")
 const Pipe := preload("res://scripts/fps/core/fps_pose_pipeline.gd")
 const HandAction := preload("res://scripts/fps/ak/fps_hand_action.gd")
+const Recoil := preload("res://scripts/fps/core/fps_recoil.gd")
+const BoltCycle := preload("res://scripts/fps/motion/fps_bolt_cycle.gd")
+const MuzzleFx := preload("res://scripts/fps/fx/fps_muzzle_fx.gd")
 
 const VIEW_PATH := "res://scripts/fps/ak/fps_ak_v4_view.gd"
 const VIEW_FOV := 75.0               # V4 手臂是按 75° 标定的；旧视图相机固定 50°
@@ -24,6 +27,8 @@ const SEED := 20261021
 const MOTION_STRENGTH := 0.7         # 视图自带的待机/换弹手部微动强度（COD 基调：收敛一点）
 const RELOAD_REWIND := 2.2           # 提交前取消换弹：视图倒放速度 = 换弹倍速 × 2.2
 const PORT_POS := Vector3(0.03, 0.05, -0.09)   # 抛壳口在视图枪上的位置（估值，实机校准）
+const LEGACY_FLASH_SIZE := Vector3(0.06, 0.06, 0.12)   # Effects.muzzle_flash 的世界侧方块；视图侧焰光接管后把它藏掉
+const EFFECTS_PATH := "res://scripts/world/effects.gd"
 const BASE_RELOAD_TIME := 2.15       # AR 的 data.reload_time 基准；抑制器等惩罚按比例拉长动画
 
 var wm                # WeaponManager（或测试假对象）
@@ -51,6 +56,11 @@ var _hud: Node = null
 var _hud_t := 0.0
 var _bus_connected := false
 var _view_end_pending := false     # 状态机已结束换弹，等视图把最后一帧（reload_end）播完
+var fx                              # 视图侧枪口效果（fps_muzzle_fx.gd）
+var hide_legacy_flash := true       # 藏掉旧的世界侧枪口焰方块（旧灯光保留）
+var _bolt: Node3D                   # 视图枪上的拉机柄
+var _bolt_rest := Vector3.ZERO
+var _bolt_t := 1.0e9
 
 
 func _init() -> void:
@@ -94,6 +104,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable()) -> bool:
     v.visible = false
     view = v
     _rebase_weapon_anchors()
+    _build_fx()
     _build_profile()
     if player != null and "hp" in player:
         _last_hp = float(player.hp)
@@ -113,6 +124,27 @@ func _rebase_weapon_anchors() -> void:
     gun.add_child(port)
     port.position = PORT_POS
     weapon._port = port
+
+
+## 视图侧开火表现：枪口焰/暖光/余烟挂在视图枪的 WPN_Muzzle 上（与手枪同层），拉机柄找到就随开火往复
+func _build_fx() -> void:
+    var gun: Node3D = view.weapon
+    var muzzle := gun.find_child("WPN_Muzzle", true, false) as Node3D
+    if muzzle != null:
+        fx = MuzzleFx.new()
+        fx.name = "FpsMuzzleFx"
+        muzzle.add_child(fx)
+        fx.setup(_vm_layers(gun))
+    _bolt = gun.find_child("WPN_ChargeHandle", true, false) as Node3D
+    if _bolt != null:
+        _bolt_rest = _bolt.position
+
+
+## 视图枪网格所在的渲染层（取第一个网格；找不到用 1）
+func _vm_layers(root: Node) -> int:
+    for n in root.find_children("*", "VisualInstance3D", true, false):
+        return int((n as VisualInstance3D).layers)
+    return 1
 
 
 func _build_profile() -> void:
@@ -232,6 +264,11 @@ func _leave() -> void:
     if not _managed:
         return
     _managed = false
+    if fx != null:
+        fx.reset()
+    _bolt_t = 1.0e9
+    if _bolt != null and is_instance_valid(_bolt):
+        _bolt.position = _bolt_rest
     if view != null:
         view.visible = false
     if rig != null and rig.vm_cam != null:
@@ -270,6 +307,7 @@ func tick(delta: float) -> void:
         return                       # 本帧状态机切枪生效，已释放
     var snap: Dictionary = sm.snapshot()
     _drive_hand_action(snap)
+    _tick_fx(delta)
     view.transform = pipe.step(delta, snap, {"speed": float(inp["speed"])}, evs)
     var ads := float(sm.ads)
     if float(view.rate) != 0.0:
@@ -340,8 +378,7 @@ func _is_reload(a: int) -> bool:
 func _on_event(event_name: StringName, data: Dictionary) -> void:
     match event_name:
         &"shot":
-            weapon._fire_cd = 0.0
-            wm._try_shoot()
+            _on_shot(data)
         &"dry_fire":
             _sfx("dry_fire", -10.0, 1.0)
         &"action_started":
@@ -362,6 +399,83 @@ func _on_event(event_name: StringName, data: Dictionary) -> void:
             _on_marker(int(data.get("action", 0)), String(data.get("marker", "")))
         &"swap":
             wm._commit_switch(int(data.get("slot", slot)))
+
+
+## 开火：照旧让 Weapon 打出这一发（弹道/弹药/枪声/弹着点），然后在视图侧补上这一发的“手感”：
+##   相机后坐换成固定图案（Weapon 已经加进去的随机量先扣掉，再补图案值）、视图焰光/余烟、拉机柄往复。
+##   只有真的打出子弹（弹匣数减少）才触发，空仓/换弹中不闪。
+func _on_shot(data: Dictionary) -> void:
+    weapon._fire_cd = 0.0
+    var ammo0 = weapon.get("ammo_in_mag")
+    var r0: Variant = _recoil_read()
+    var root := _fx_root()
+    var n0 := root.get_child_count() if root != null else 0
+    wm._try_shoot()
+    var ammo1 = weapon.get("ammo_in_mag")
+    if ammo0 != null and ammo1 != null and int(ammo1) >= int(ammo0):
+        return
+    var jitter: Vector2 = data.get("jitter", Vector2.ZERO)
+    _retarget_recoil(int(data.get("index", 0)), jitter, r0)
+    if fx != null:
+        fx.fire(jitter, float(sm.ads))
+    _bolt_t = 0.0
+    if hide_legacy_flash and root != null:
+        _hide_legacy_flash(root, n0)
+
+
+## 玩家当前的后坐累积（度）；不是真玩家（缺字段）返回 null 值标记
+func _recoil_read() -> Variant:
+    if player == null:
+        return null
+    var p = player.get("_recoil_pitch")
+    var y = player.get("_recoil_yaw")
+    if p == null or y == null:
+        return null
+    return Vector2(rad_to_deg(float(p)), rad_to_deg(float(y)))
+
+
+func _retarget_recoil(index: int, jitter: Vector2, before: Variant) -> void:
+    if before == null or not player.has_method("add_recoil"):
+        return
+    var d = weapon.data
+    var vert = d.get("recoil_vert")
+    var horiz = d.get("recoil_horiz")
+    if vert == null or horiz == null:
+        return
+    var after = _recoil_read()
+    if after == null:
+        return
+    var applied: Vector2 = (after as Vector2) - (before as Vector2)
+    var want := Recoil.kick(index, jitter, float(vert), float(horiz))
+    var fix := Recoil.correction(want, applied)
+    player.add_recoil(fix.x, fix.y)
+
+
+func _fx_root() -> Node:
+    if not is_inside_tree():
+        return null
+    if not ResourceLoader.exists(EFFECTS_PATH):
+        return null                  # 没有旧特效脚本（测试/精简工程）：不做清理
+    var scr = load(EFFECTS_PATH)
+    return scr.root() if scr != null else null
+
+
+func _hide_legacy_flash(root: Node, from_child: int) -> void:
+    for i in range(from_child, root.get_child_count()):
+        var n := root.get_child(i) as MeshInstance3D
+        if n != null and n.mesh is BoxMesh and ((n.mesh as BoxMesh).size - LEGACY_FLASH_SIZE).length() < 0.001:
+            n.visible = false
+
+
+func _tick_fx(delta: float) -> void:
+    if fx != null:
+        fx.tick(delta)
+    if _bolt != null and is_instance_valid(_bolt):
+        if _bolt_t < BoltCycle.TOTAL:
+            _bolt_t += delta
+            _bolt.position = _bolt_rest + Vector3(0, 0, BoltCycle.offset(_bolt_t))
+        elif _bolt.position != _bolt_rest:
+            _bolt.position = _bolt_rest
 
 
 func _on_marker(a: int, marker: String) -> void:
