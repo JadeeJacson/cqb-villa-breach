@@ -33,6 +33,20 @@ var _flipped := false
 
 
 func _ready() -> void:
+	# The mall instantiates this script directly, not a scene with a chassis.
+	# Without a shape even an IDLE truck falls through the loading-dock floor.
+	# Keep the collider on the truck layer, outside navmesh source geometry.
+	var has_chassis := false
+	for child in get_children():
+		if child is CollisionShape3D and child.shape != null and not child.disabled:
+			has_chassis = true
+	if not has_chassis:
+		var chassis := CollisionShape3D.new()
+		chassis.name = "ChassisCollision"
+		var box := BoxShape3D.new()
+		box.size = Vector3(2.2, 1.0, 4.0)
+		chassis.shape = box
+		add_child(chassis)
 	# 碰撞层 16（不进 navmesh 解析）
 	collision_layer = 16
 	collision_mask = 16 | 1 | 2   # 与静态体 / 玩家胶囊不互撞 → 这里允许静态体以保证它落在月台地面上

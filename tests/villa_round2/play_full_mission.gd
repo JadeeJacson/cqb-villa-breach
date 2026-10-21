@@ -154,8 +154,13 @@ func clear_door(towards: Vector3=Vector3.INF, allow_open: bool=true) -> bool:
             Input.action_press("move_back")
             for backing in 18:await tick()
             Input.action_release("move_back")
-            var hold_until:=Time.get_ticks_msec()+260
-            while Time.get_ticks_msec()<hold_until:await tick()
+            # Input duration belongs to simulated physics time, NOT the outer
+            # wall-clock watchdog. In --fixed-fps60 a 260ms wall sleep can hold
+            # F for variable seconds when the machine runs faster/slower.
+            var held_seconds:=0.0
+            while held_seconds<.260:
+                await tick()
+                held_seconds+=actor.get_physics_process_delta_time()
             Input.action_release("interact");actor._on_interact_released()
     door_actions+=1
     print("[PLAY-DOOR] ",best.name," angle=",best.open_frac," side=",best._dir," preferred=",best.push_dir(best.get_meta("ai_open_from",actor.global_position))," mode=",best.mode," player=",actor.global_position)

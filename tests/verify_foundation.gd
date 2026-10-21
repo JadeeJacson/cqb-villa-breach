@@ -49,8 +49,8 @@ func _run() -> void:
     await _check_buddy()
     _enemy_source.free()
     Effects.level_root = null
-    _stop_test_audio(get_tree().root)
-    await get_tree().create_timer(0.1).timeout
+    var drained:bool=await AudioManager.drain_playbacks()
+    _ok(drained and AudioManager.pending_playback_count()==0, "native audio playback retired before test shutdown")
     print("[FOUNDATION] checks=%d failed=%d" % [_checks, _errors])
     get_tree().quit(_errors)
 

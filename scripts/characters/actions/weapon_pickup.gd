@@ -18,6 +18,7 @@ var lift_start:=Transform3D.IDENTITY
 var prop_in_hand:=Transform3D.IDENTITY
 var attachment_start:=Transform3D.IDENTITY
 var grip_floor_y:=-INF
+var support_separation:=INF
 var entry_right:=Transform3D.IDENTITY
 var entry_left:=Transform3D.IDENTITY
 var entry_gaze:=Vector3.FORWARD
@@ -29,6 +30,8 @@ var path_distance:=.7
 var old_mask:=0
 var last_position:=Vector3.ZERO
 var stuck_time:=0.0
+var gaze:=Vector3.FORWARD
+var frame_delta:=1.0/60.0
 func active() -> bool:return phase!="none"
 func enter(next:String) -> void:phase=next;clock=0.0
 func amount() -> float:
@@ -39,9 +42,30 @@ func begin(body:CharacterBody3D,item:RigidBody3D,rig) -> bool:
     if not item.has_meta("pickup_grip") or item.has_meta("pickup_owner"):return false
     if body.global_position.distance_to(item.global_position)>5.0:return false
     if item.linear_velocity.length()>.35 or item.angular_velocity.length()>1.0:return false
-    var ground_ray:=PhysicsRayQueryParameters3D.create(item.global_position+Vector3.UP*.45,item.global_position-Vector3.UP*.75,1|4,[body.get_rid(),item.get_rid()])
+    var collider:CollisionShape3D
+    for child:Node in item.get_children():
+        if child is CollisionShape3D and child.shape is BoxShape3D and not child.disabled:
+            collider=child;break
+    if collider==null:reason="unsupported_shape";return false
+    # Drop mesh origins are authored wrist/barrel frames, NOT rigid-body centers.
+    # Test the real oriented collider's support distance to the real ground plane.
+    var frame:=item.global_transform*collider.transform
+    var ground_ray:=PhysicsRayQueryParameters3D.create(frame.origin+Vector3.UP*.45,frame.origin-Vector3.UP*.75,1|4,[body.get_rid(),item.get_rid()])
     var ground:=body.get_world_3d().direct_space_state.intersect_ray(ground_ray)
-    grip_floor_y=float(ground.position.y) if not ground.is_empty() and ground.normal.y>.6 else -INF
+    if ground.is_empty() or ground.normal.y<cos(deg_to_rad(35.0)):
+        reason="unsupported";return false
+    var half:Vector3=(collider.shape as BoxShape3D).size*.5
+    var normal:Vector3=ground.normal
+    var extent:float=absf(normal.dot(frame.basis.x))*half.x+absf(normal.dot(frame.basis.y))*half.y+absf(normal.dot(frame.basis.z))*half.z
+    var center_height:float=normal.dot(frame.origin-ground.position)
+    var separation:float=center_height-extent
+    support_separation=separation
+    # Native PhysicsServer contact skin can overlap a thin nominal box (real
+    # toss measured -5.47cm) while its collider CENTER remains above support.
+    # Reject buried centers, not a valid physical resting contact's padded AABB.
+    if center_height<.005 or separation>.18:
+        reason="unsupported_height";return false
+    grip_floor_y=float(ground.position.y)
     owner_id=body.get_instance_id();prop=item;prop.set_meta("pickup_owner",owner_id)
     target_origin=prop.global_position;last_position=body.global_position;stuck_time=0.0
     path_target_distance=body._nav.target_desired_distance;path_distance=body._nav.path_desired_distance
@@ -49,7 +73,7 @@ func begin(body:CharacterBody3D,item:RigidBody3D,rig) -> bool:
     entry=S.snapshot(rig.actor.skeleton)
     entry_right=rig.actor.skeleton.get_bone_global_pose(rig.actor.skeleton.find_bone("wrist.R"))
     entry_left=rig.actor.skeleton.get_bone_global_pose(rig.actor.skeleton.find_bone("wrist.L"))
-    entry_gaze=rig.gaze_forward()
+    entry_gaze=rig.gaze_forward();gaze=entry_gaze;frame_delta=1.0/60.0
     enter("observe")
     return true
 func valid() -> bool:
@@ -60,7 +84,14 @@ func grip_world() -> Transform3D:
     # its grip. Reach the accessible upper side instead, never through terrain.
     goal.origin.y=maxf(goal.origin.y,grip_floor_y+.055)
     return goal
-func advance(delta:float) -> void:clock+=maxf(delta,0.0);elapsed+=maxf(delta,0.0)
+func advance(delta:float) -> void:
+    frame_delta=maxf(delta,0.0);clock+=frame_delta;elapsed+=frame_delta
+func look_at_prop(rig,weight:float=1.0) -> void:
+    var desired:Vector3=(prop.global_position-rig.gaze_origin()).normalized()
+    desired=rig.gaze_forward().slerp(desired,weight).normalized()
+    var angle:=gaze.angle_to(desired)
+    gaze=gaze.slerp(desired,minf(1.0,frame_delta*2.8/maxf(angle,.0001))).normalized()
+    U.orient_head(rig.actor.skeleton,gaze)
 func expired() -> bool:return clock>=float(DURATIONS.get(phase,1.0))
 func abort(why:String) -> void:
     reason=why
@@ -81,6 +112,22 @@ func grab(sk:Skeleton3D) -> bool:
     prop.freeze=true;prop.linear_velocity=Vector3.ZERO;prop.angular_velocity=Vector3.ZERO
     held=true;lift_start=sk.get_bone_global_pose(sk.find_bone("wrist.R"));enter("grasp")
     return true
+func fit_support_foot(rig,foot:Transform3D) -> Transform3D:
+    var sk:Skeleton3D=rig.actor.skeleton
+    var body:=rig.get_parent() as CharacterBody3D
+    var world:=sk.global_transform*foot
+    var excluded:Array[RID]=[body.get_rid()]
+    if is_instance_valid(prop):excluded.append(prop.get_rid())
+    var ray:=PhysicsRayQueryParameters3D.create(world.origin+Vector3.UP*.35,world.origin-Vector3.UP*.65,1|4,excluded)
+    var hit:=body.get_world_3d().direct_space_state.intersect_ray(ray)
+    if hit.is_empty() or hit.normal.y<cos(deg_to_rad(35.0)):return foot
+    var offset:float=hit.position.y-body.global_position.y
+    if absf(offset)>.30:return foot
+    world.origin.y+=offset
+    # Rotate native boot/toe pitch onto the actual support plane, preserving
+    # its kneeling contact shape, not forcing every boot flat to world UP.
+    world.basis=Basis(Quaternion(Vector3.UP,hit.normal))*world.basis
+    return sk.global_transform.affine_inverse()*world
 func apply(rig) -> void:
     if not active() or not valid():return
     var sk:Skeleton3D=rig.actor.skeleton
@@ -90,6 +137,7 @@ func apply(rig) -> void:
             var wrist:=sk.get_bone_global_pose(sk.find_bone("wrist."+side))
             wrist.origin=S.point(sk,"pelvis")+Vector3(.27 if side=="L" else -.27,.18,.20)
             S.arm(sk,side,wrist,S.point(sk,"pelvis")+Vector3(.42 if side=="L" else -.42,.1,.2))
+        look_at_prop(rig,.65)
         return
     var pose=rig.restraint_pose
     var t:=amount()
@@ -111,11 +159,11 @@ func apply(rig) -> void:
     # Lower a little over the planted forward foot and round through the back.
     var bend_weight:=mix if phase in ["kneel","reach","grasp","lift","support","stand"] else 0.0
     if bend_weight>0:
-        var hip:=sk.find_bone("pelvis");var p:=sk.get_bone_pose_position(hip);p.y-=.11*bend_weight
+        var hip:=sk.find_bone("pelvis");var p:=sk.get_bone_pose_position(hip);p.y-=.21*bend_weight
         sk.set_bone_pose_position(hip,p);sk.force_update_all_bone_transforms()
         for bone:String in ["spine05","spine04","spine03","spine02","spine01"]:
             var i:=sk.find_bone(bone)
-            S.set_global_basis(sk,i,Basis(Vector3.RIGHT,deg_to_rad(70.0 if bone=="spine05" else 3.0)*bend_weight)*sk.get_bone_global_pose(i).basis)
+            S.set_global_basis(sk,i,Basis(Vector3.RIGHT,deg_to_rad({"spine05":38.0,"spine04":14.0,"spine03":12.0,"spine02":10.0,"spine01":8.0}[bone])*bend_weight)*sk.get_bone_global_pose(i).basis)
         for side:String in ["L","R"]:
             var foot:Transform3D=pose.feet.stand[side].interpolate_with(pose.feet.one[side],mix)
             if phase=="kneel":
@@ -126,11 +174,12 @@ func apply(rig) -> void:
                 var step:=smoothstep(.75,1.0,t) if side=="L" else smoothstep(0,.75,t)
                 foot=pose.feet.one[side].interpolate_with(pose.feet.stand[side],step)
                 if side=="L":foot.origin.y+=sin(PI*step)*.045
+            foot=fit_support_foot(rig,foot)
             S.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,foot,Vector3(foot.origin.x,.08,.85))
     var hand:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
     if phase=="observe":
         # Gaze, rather than whole-root snap, signals intent before rising.
-        U.orient_head(sk,entry_gaze.lerp((prop.global_position-rig.gaze_origin()).normalized(),t).normalized())
+        look_at_prop(rig,t)
         return
     if phase in ["rise","approach","settle","kneel"]:
         # Empty hands lower from surrender, then remain near chest while moving.
@@ -166,4 +215,4 @@ func apply(rig) -> void:
         if phase=="rise":left=entry_left.interpolate_with(left,t)
         S.arm(sk,"L",left,S.point(sk,"pelvis")+Vector3(.42,.15,.2))
         support_start=sk.get_bone_global_pose(sk.find_bone("wrist.L"))
-    U.orient_head(sk,(prop.global_position-rig.gaze_origin()).normalized())
+    look_at_prop(rig,1.0-t if phase=="stand" else (0.0 if phase=="ready" else 1.0))
