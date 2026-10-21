@@ -35,6 +35,10 @@ func _init() -> void:
     var m := Node3D.new()
     m.name = "WPN_Muzzle"
     weapon.add_child(m)
+    var port := Node3D.new()
+    port.name = "WPN_EjectionPort"
+    port.position = Vector3(0.029, 0.078, -0.045)
+    weapon.add_child(port)
 
 
 func request_reload() -> Dictionary:

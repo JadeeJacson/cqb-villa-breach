@@ -6,7 +6,7 @@
 
 - **SQ01 Frameless**：裸露方窗，仅底部固定，无上沿／两侧金属框。
 - **SQ02 ThinFrame**：相同镜片、低矮夹座和接口，增加细边保护框；没有圆筒或长遮光罩。
-- **AK DustCover TopRail**：独立防尘盖顶导轨；不是旧侧轨夹具、增高立柱或悬臂桥。
+- **AK DustCover TopRail**：历史独立配合资产，供旧实验场景/对照使用；当前精修 AK 已自带贴合机匣的导轨，运行时不可再叠加第二条。
 
 这是原创脚本建模的游戏附件素材，不是从其他游戏提取的资产，也不是品牌复刻。没有外部贴图依赖或第三方商标；材质使用可编辑 PBR 参数。未新增未知第三方素材许可。参考的开放式反射瞄具结构不等于可制造图纸或真实光学／抗冲击认证。
 
@@ -37,17 +37,17 @@
 
 Blender 原始轴是 +Z 上、+Y 前，由标准 glTF 导出器转换。原生 `.blend` 的三个 Collection 已标记为 Asset，带自定义预览和标签；展示使用分开的 Collection Instance，不改变源资产的 identity 根节点。将文件所在目录加入 Blender Asset Libraries，或从 `.blend` Append 对应 Collection；手改请另存为独立文件，不覆盖 generated 版本。
 
-## AK 防尘盖配合候选
+## 当前共享安装规则
 
-以候选 AK `core.gltf` 的现有防尘盖实际几何／装饰凸筋边界为依据制作独立顶轨：
+当前运行时不再由 AK 适配器写两组专用偏移。武器在导轨顶面提供 `WPN_OpticSocket`，共享附件根以 identity 安装到该节点：
 
 ```gdscript
-# Both are children of the unmodified AK root (metres).
-rail.position = Vector3(0, 0.0991, -0.015)
-optic.position = Vector3(0, 0.1066, -0.015)
+var socket := weapon.find_child("WPN_OpticSocket", true, false)
+socket.add_child(optic)
+optic.transform = Transform3D.IDENTITY
 ```
 
-这两个位置用于所附 **AK core 单体配合预览**，不是完整枪械、所有机件运动或玩家持枪已经验收。原防尘盖没有被修改；底部接触垫和导轨作为新增模块。没有声称槽位／螺钉是某项军标或真实制造装配。
+`ak_dustcover_toprail.gltf` 保留给旧预览和历史对照；精修 AK 的导轨已属于枪身，不能与它叠加。其他枪可以复用 SQ01/SQ02，但必须先按自身几何放置并验收同名插槽；共享不代表无条件兼容所有枪族。通用规则见 `WEAPON-ASSET-CONTRACT-V1.md`。
 
 ## 红点实现与眼距
 

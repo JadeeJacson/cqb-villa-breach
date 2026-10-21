@@ -28,7 +28,7 @@ const LEGACY_FOV := 50.0
 const SEED := 20261021
 const MOTION_STRENGTH := 0.7         # 视图自带的待机/换弹手部微动强度（COD 基调：收敛一点）
 const RELOAD_REWIND := 2.2           # 提交前取消换弹：视图倒放速度 = 换弹倍速 × 2.2
-const PORT_POS := Vector3(0.03, 0.05, -0.09)   # 抛壳口在视图枪上的位置（估值，实机校准）
+const FALLBACK_PORT_POS := Vector3(0.03, 0.05, -0.09)   # 仅旧视图缺 WPN_EjectionPort 时使用；正式新枪不得依赖
 const LEGACY_FLASH_SIZE := Vector3(0.06, 0.06, 0.12)   # Effects.muzzle_flash 的世界侧方块；视图侧焰光接管后把它藏掉
 const EFFECTS_PATH := "res://scripts/world/effects.gd"
 const SUPPRESSOR_LEN := 0.16         # 视图枪上的消音器长度（米）；火光/曳光起点前移到它的口上
@@ -140,10 +140,13 @@ func _rebase_weapon_anchors() -> void:
     if muzzle != null and weapon._muzzle != null:
         weapon._muzzle.reparent(muzzle, false)
         weapon._muzzle.transform = Transform3D.IDENTITY
-    var port := Node3D.new()
-    port.name = "FpsEjectPort"
-    gun.add_child(port)
-    port.position = PORT_POS
+    var port := gun.find_child("WPN_EjectionPort", true, false) as Node3D
+    if port == null:
+        port = Node3D.new()
+        port.name = "FpsEjectPortFallback"
+        gun.add_child(port)
+        port.position = FALLBACK_PORT_POS
+        push_warning("FpsDirector: view weapon has no WPN_EjectionPort; using legacy fallback")
     weapon._port = port
 
 
