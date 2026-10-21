@@ -1110,5 +1110,35 @@
     "source": "Actual Godot4.7.2 Compatibility;60Hz physics/every6steps10fps; no generated/interpolated motion",
     "description": "Stage30 entire response vector x2; shin effective10x/head8x,unchanged torso/thigh and x1 baselines,24s",
     "WIP": true
+  },
+  {
+    "name": "v2-stage31-blast.gif",
+    "bytes": 253385,
+    "sha256": "1e8754989d6b6cd007a57c63a9a78401c02541da2d8dddcfacb57ee1b7f34076",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      560,
+      374
+    ],
+    "source": "Actual Godot 4.7.2 Compatibility, 60Hz physics, 10fps recording; no synthetic motion",
+    "description": "Phase1 / blast",
+    "WIP": true,
+    "logic_commit": "630ea2620fef249251c68c6b0646934317a55c58"
+  },
+  {
+    "name": "v2-stage31-gun.gif",
+    "bytes": 249954,
+    "sha256": "62a37bc5e496c27ae230d18d5f71822ed5748a50a6ef3e7283ec028ad70591ec",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      560,
+      374
+    ],
+    "source": "Actual Godot 4.7.2 Compatibility, 60Hz physics, 10fps recording; no synthetic motion",
+    "description": "Phase1 / gun",
+    "WIP": true,
+    "logic_commit": "630ea2620fef249251c68c6b0646934317a55c58"
   }
 ]
