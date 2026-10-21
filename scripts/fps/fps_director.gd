@@ -34,7 +34,7 @@ const EFFECTS_PATH := "res://scripts/world/effects.gd"
 const SUPPRESSOR_LEN := 0.16         # 视图枪上的消音器长度（米）；火光/曳光起点前移到它的口上
 const SUPPRESSOR_R := 0.019
 const GdqLayers := preload("res://scripts/fps/exp/fps_gdq_layers.gd")
-const GDQ_ENV := "CQB_FPS_GDQ"        # 【实验】环境变量 CQB_FPS_GDQ=1 → 启动即开；游戏里按 F9 随时开关做 A/B 对比
+const GDQ_ENV := "CQB_FPS_GDQ"        # 手感增强层（GDQuest 参照，用户验收通过）默认开启；环境变量 CQB_FPS_GDQ=0 → 启动即关；游戏里按 F9 随时开关做 A/B 对比
 const GDQ_RELOAD_MULT := 1.10          # 【实验】开启时换弹倍速再 ×1.10（战术换弹约 1.93s → 1.75s）；GDQuest 手枪换弹整段 1.0s，快出慢收
 const BASE_RELOAD_TIME := 2.15       # AR 的 data.reload_time 基准；抑制器等惩罚按比例拉长动画
 
@@ -68,7 +68,7 @@ var hurt                            # 受击画面层（fps_hurt_fx.gd）；不�
 var hitmark                         # 命中标记（fps_hit_marker.gd）；接管期间替换 HUD 的旧 X
 var hurt_intensity := 1.0           # 设置项：受击画面强度 0..1（0 = 全关）
 var _was_dead := false
-var gdq_on := false                 # 【实验】GDQuest 参照层是否开启（见 fps_gdq_layers.gd）
+var gdq_on := false                 # 手感增强层（GDQuest 参照）是否开启（默认开，_ready 里按环境变量决定）（见 fps_gdq_layers.gd）
 var _gdq                            # 实验层实例（关闭时仍保留，避免反复分配）
 var _gdq_pending := false           # 开关切换时正在做动作 → 等动作结束再改换弹节奏
 var _look_yaw := 0.0
@@ -126,7 +126,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable()) -> bool:
     _build_hurt()
     _build_hit_marker()
     _build_profile()
-    if OS.get_environment(GDQ_ENV) == "1":
+    if OS.get_environment(GDQ_ENV) != "0":
         set_gdq(true)
     if player != null and "hp" in player:
         _last_hp = float(player.hp)
@@ -282,7 +282,7 @@ func set_gdq(on: bool) -> void:
     _gdq.reset()
     if pipe != null:
         pipe.gdq = _gdq if on else null
-    if view != null and not on:
+    if view != null and not on and "trigger_pull" in view:
         view.trigger_pull = 0.0
     _gdq_pending = true
     _apply_gdq_profile()
@@ -464,7 +464,7 @@ func tick(delta: float) -> void:
     if _gdq_pending:
         _apply_gdq_profile()
     view.transform = pipe.step(delta, snap, _motion(delta, inp), evs)
-    if gdq_on and _gdq != null:
+    if gdq_on and _gdq != null and "trigger_pull" in view:
         view.trigger_pull = float(_gdq.trigger)
     var ads := float(sm.ads)
     if float(view.rate) != 0.0:

@@ -35,7 +35,7 @@ const CANCEL_RATE:=1.0 # reverse at authored speed so R7 continuity also holds w
 static var ROLL:=0.40
 static var PITCH:=0.0
 static var YAW:=0.35
-static var LIFT:=Vector3(-0.04,0.04,-0.22)
+static var LIFT:=Vector3(-0.04,0.04,-0.08)
 
 static func seated() -> Transform3D:
     return Transform3D(Basis.IDENTITY,MAG_INSTALLED)

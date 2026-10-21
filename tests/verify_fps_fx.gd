@@ -211,6 +211,7 @@ func make() -> Rg:
     r.d.input_source = func(a: String) -> bool: return bool(r.input.get(a, false))
     var ok: bool = r.d.setup(r.wm, r.player, r.rig, func(): return FxView.new())
     check(ok, "director setup with fx view")
+    r.d.set_gdq(false)   # 本测试验证特效；手感增强层另见 verify_fps_gdq.gd
     r.view = r.rig.holder.get_child(0)
     r.wm.director = r.d
     r.d.on_weapon_changed()

@@ -187,6 +187,7 @@ func make(with_rifle := true, bad_view := false) -> Rig:
             v.failure = "boom"
         return v
     var ok: bool = r.d.setup(r.wm, r.player, r.rig, factory)
+    r.d.set_gdq(false)   # 本测试验证基础管线；手感增强层另见 verify_fps_gdq.gd
     r.view = r.rig.holder.get_child(0) if r.rig.holder.get_child_count() > 0 else null
     if ok:
         r.wm.director = r.d
