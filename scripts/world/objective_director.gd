@@ -332,7 +332,7 @@ func objective_line() -> String:
             var tot: int = _gi("hostage_total")
             var s := "撤离 %d / %d" % [evacuated, tot]
             if tied > 0:
-                s += "　·　%d 人待割带" % tied
+                s += "　·　%d 人待解救" % tied
             return s + "　·　跟紧他们，8m 外他会停下等你"
         Objectives.HOLD:
             var need := float(row.get("hold_seconds", 0.0))

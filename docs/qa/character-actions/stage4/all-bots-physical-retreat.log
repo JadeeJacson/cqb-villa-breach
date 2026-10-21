@@ -1,0 +1,60 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+  OK   Enemy opens closed blocker using travel direction despite sideways body
+  OK   Enemy handle action reaches real full opening
+  OK   Enemy real body participates in anti-pinch occupancy, even rescued
+  OK   Enemy occupied narrow leaf opens rather than deadlocking on refused close
+  OK   Enemy full-leaf close fixture is outside doorway safety volume
+  OK   Enemy closes a fully-open leaf that blocks another corridor
+  OK   Enemy blocking open leaf physically closes, collider preserved
+  OK   Enemy refuses closing an open panel on an occupied doorway
+  OK   Enemy selects supported clear retreat without teleporting
+  OK   Enemy schedules bounded physical back-step while keeping original task
+  OK   Enemy actual movement completes safe back-step, not one-frame RVO cancellation
+  OK   Enemy physical recovery preserves original navigation goal and order
+  OK   Enemy physical retreat really clears the anti-pinch volume
+  OK   Enemy retains existing tactical locked-door breach policy
+  OK   Enemy cannot operate a door through an intervening real wall
+  OK   Enemy ignores unrelated doors when no real blocker lies on travel
+  OK   Enemy refuses unsupported retreat and never teleports
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+  OK   Buddy opens closed blocker using travel direction despite sideways body
+  OK   Buddy handle action reaches real full opening
+  OK   Buddy real body participates in anti-pinch occupancy, even rescued
+  OK   Buddy occupied narrow leaf opens rather than deadlocking on refused close
+  OK   Buddy full-leaf close fixture is outside doorway safety volume
+  OK   Buddy closes a fully-open leaf that blocks another corridor
+  OK   Buddy blocking open leaf physically closes, collider preserved
+  OK   Buddy refuses closing an open panel on an occupied doorway
+  OK   Buddy selects supported clear retreat without teleporting
+  OK   Buddy schedules bounded physical back-step while keeping original task
+  OK   Buddy actual movement completes safe back-step, not one-frame RVO cancellation
+  OK   Buddy physical recovery preserves original navigation goal and order
+  OK   Buddy physical retreat really clears the anti-pinch volume
+  OK   Buddy retains existing tactical locked-door breach policy
+  OK   Buddy cannot operate a door through an intervening real wall
+  OK   Buddy ignores unrelated doors when no real blocker lies on travel
+  OK   Buddy refuses unsupported retreat and never teleports
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+  OK   Hostage opens closed blocker using travel direction despite sideways body
+  OK   Hostage handle action reaches real full opening
+  OK   Hostage real body participates in anti-pinch occupancy, even rescued
+  OK   Hostage occupied narrow leaf opens rather than deadlocking on refused close
+  OK   Hostage full-leaf close fixture is outside doorway safety volume
+  OK   Hostage closes a fully-open leaf that blocks another corridor
+  OK   Hostage blocking open leaf physically closes, collider preserved
+  OK   Hostage refuses closing an open panel on an occupied doorway
+  OK   Hostage selects supported clear retreat without teleporting
+  OK   Hostage schedules bounded physical back-step while keeping original task
+  OK   Hostage actual movement completes safe back-step, not one-frame RVO cancellation
+  OK   Hostage physical recovery preserves original navigation goal and order
+  OK   Hostage physical retreat really clears the anti-pinch volume
+  OK   Hostage cannot unlock or kick; player must clear locked route
+  OK   Hostage door handling preserves back cuffs and rescued protection
+  OK   Hostage meets physical walls/doors without rejoining damage or navigation collision layers
+  OK   Rescued hostage remains damage-protected after handle interactions
+  OK   Hostage cannot operate a door through an intervening real wall
+  OK   Hostage ignores unrelated doors when no real blocker lies on travel
+  OK   Hostage refuses unsupported retreat and never teleports
+[ALL-BOTS-DOORS] checks=54 failed=0

@@ -42,7 +42,7 @@ func _run() -> void:
     _buddy.set_physics_process(false)
     _enemy_source = Enemy.new()  # 只作攻击方身份；不入树、不造另一名场上嫌犯
     await get_tree().physics_frame
-    _check_damage()
+    await _check_damage()
     _check_achievements()
     _check_door_floor()
     _check_grenades()
@@ -133,7 +133,24 @@ func _check_damage() -> void:
     rebel._surrender()
     _ok(_gm.surrenders == 1, "反水反证确实先走真实投降事件")
     rebel._rebel()
-    _ok(rebel.state == Enemy.State.COMBAT, "反水恢复真实交战态")
+    _ok(rebel.state == Enemy.State.SURRENDER and not rebel._rig.pickup.active(), "投降动作未完成时不能瞬间反水")
+    for frame in 250:rebel._update_rig(1.0 / 60.0)
+    var floor_body := StaticBody3D.new()
+    var shape := CollisionShape3D.new()
+    var box := BoxShape3D.new();box.size = Vector3(4, .2, 4);shape.shape = box
+    floor_body.add_child(shape);add_child(floor_body)
+    floor_body.global_position = rebel.global_position + Vector3(0, -.1, 0)
+    await get_tree().physics_frame
+    var rifle: RigidBody3D = rebel._gun_world
+    rifle.freeze = true;rifle.linear_velocity = Vector3.ZERO;rifle.angular_velocity = Vector3.ZERO
+    rifle.global_transform = Transform3D(Basis.IDENTITY, rebel.global_position + Vector3(0, .12, -.5))
+    rebel._rebel()
+    for frame in 600:
+        rebel._update_rig(1.0 / 60.0)
+        if rebel._rig.pickup.active():rebel._tick_weapon_pickup(1.0 / 60.0)
+        if rebel.state == Enemy.State.COMBAT:break
+    _ok(rebel.state == Enemy.State.COMBAT and rebel._gun.visible, "真实抓握、提枪与站稳后恢复交战态")
+    floor_body.queue_free()
     rebel.take_damage(999, false, Vector3.ZERO, _player)
     _ok(_gm.executed == 0 and _gm.roe_violations == 0, "曾投降后重新持枪交战，击毙不算处决")
     rebel.free()

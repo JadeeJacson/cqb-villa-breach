@@ -90,8 +90,8 @@ static func configure_scenario(row: Dictionary, root: Node3D) -> Dictionary:
         out.rule="制服全部嫌犯 + 三份物证 + 前院撤离"
         out.story=["书房桌、二层主卧柜面、地下休息室桌面各有一份物证。", "B1、1F、2F 均有嫌犯；搭档协助，不会自动清楼。"]
     elif int(out.op)==O.RESCUE:
-        out.brief_head="解开二层浴室与地下档案室的人质，护送到前院绿色撤离圈"
-        out.story=["解开后跟紧他们；8m外会停下等你。"]
+        out.brief_head="扶起二层浴室与地下档案室的人质（保留背铐），护送到前院绿色撤离圈"
+        out.story=["解救后跟紧他们；8m外会停下等你。"]
     elif int(out.op)==O.HOLD:
         out.brief_head="守住一层客厅黄色区域，增援从外围进入"
     elif int(out.op)==O.RAID:

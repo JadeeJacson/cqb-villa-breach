@@ -1,0 +1,21 @@
+import importlib.util
+from pathlib import Path
+import unittest
+spec=importlib.util.spec_from_file_location("regression",Path(__file__).with_name("run_regression.py"))
+runner=importlib.util.module_from_spec(spec);spec.loader.exec_module(runner)
+class Profiles(unittest.TestCase):
+    def test_historical_geometry_fixtures(self):
+        for name in ["verify","ops","buddy","intimidation"]:
+            self.assertEqual(runner.villa_mode_for(name),"legacy")
+    def test_runtime_keeps_shipped_map(self):
+        for name in ["art_entry","level_definition","villa_art","nav_ready","compile","ui"]:
+            self.assertEqual(runner.villa_mode_for(name),"runtime")
+    def test_overrides_are_explicit(self):
+        self.assertEqual(runner.villa_mode_for("verify","runtime"),"runtime")
+        self.assertEqual(runner.villa_mode_for("art_entry","legacy"),"legacy")
+    def test_invalid_mode_rejected(self):
+        with self.assertRaises(ValueError):runner.villa_mode_for("verify","typo")
+    def test_incomplete_log_is_never_green(self):
+        result=runner.assess("verify",0,"Godot Engine v4.7.2\n")
+        self.assertFalse(result["passed"])
+if __name__=="__main__":unittest.main()

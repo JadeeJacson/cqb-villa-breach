@@ -1,0 +1,24 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/cqb-villa-breach",
+  "villa_mode": "legacy",
+  "suites": [
+    {
+      "suite": "verify",
+      "passed": false,
+      "checks": 803,
+      "failed": 1,
+      "exit_code": 1,
+      "engine_errors": 0,
+      "warnings": 1,
+      "problems": [
+        "exit=1",
+        "failure_line",
+        "assertions_failed=1"
+      ],
+      "seconds": 78.54,
+      "log": "verify.log",
+      "sha256": "e2a688455218acf2aedfbc902cd5baf1ff883f5986e2058de926da2f19ea1cde"
+    }
+  ]
+}

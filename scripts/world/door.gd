@@ -1,5 +1,8 @@
 class_name Door
 extends Node3D
+# Dedicated presence bit: rescued civilians stay damage-protected and do not
+# obstruct tactical bodies, but still participate in door anti-pinch queries.
+const SAFE_ACTOR_LAYER := 512
 ## CQB 门系统 —— 脚本控制的铰链门（不用物理铰链：物理门会被 AI 卡住、被玩家推得乱晃）。
 ## 开法（对应制作人要的手感）：
 ##   点按 F  → 只推开一条小缝（几乎无声）
@@ -208,7 +211,7 @@ func _panel_pose_occupied(angle: float, actor: Node = null) -> bool:
     var local:=Transform3D(Basis(Vector3.UP,_base_rot+angle*_open_sign*_dir),position)
     var parent:=get_parent_node_3d()
     q.transform=(parent.global_transform*local if parent!=null else local)*shape.transform
-    q.collision_mask=2|8
+    q.collision_mask=2|8|SAFE_ACTOR_LAYER
     var hits:=get_world_3d().direct_space_state.intersect_shape(q,32)
     if actor==null:return not hits.is_empty()
     for hit in hits:
@@ -379,7 +382,7 @@ func doorway_occupied() -> bool:
     var q := PhysicsShapeQueryParameters3D.new()
     q.shape = shp
     q.transform = Transform3D(Basis(), opening_center())
-    q.collision_mask = 2 | 8
+    q.collision_mask = 2 | 8 | SAFE_ACTOR_LAYER
     q.collide_with_bodies = true
     q.collide_with_areas = true
     return not space.intersect_shape(q, 2).is_empty()
@@ -744,7 +747,7 @@ func _check_trap_detonate() -> void:
             shp.radius = radius
             q.shape = shp
             q.transform = Transform3D(Basis(), pos)
-            q.collision_mask = 2 | 8
+            q.collision_mask = 2 | 8 | SAFE_ACTOR_LAYER
             var hits := space.intersect_shape(q, 32)
             for h in hits:
                 var coll: Object = h.get("collider")

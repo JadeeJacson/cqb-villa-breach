@@ -1,0 +1,50 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/cqb-villa-breach",
+  "villa_mode": "legacy",
+  "suites": [
+    {
+      "suite": "compile",
+      "passed": true,
+      "checks": 66,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 7.0,
+      "log": "compile.log",
+      "sha256": "c4973f4dd2136dae7f426fe849caf3b835b487bd228178da4952888ee30d1f9f"
+    },
+    {
+      "suite": "door_space",
+      "passed": true,
+      "checks": 64,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 2.99,
+      "log": "door_space.log",
+      "sha256": "1007b2788c35887cc785e530c5b1dbb86fd6363e14b11fe069a88cd7a531d9f9"
+    },
+    {
+      "suite": "verify",
+      "passed": false,
+      "checks": 803,
+      "failed": 18,
+      "exit_code": 18,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [
+        "exit=18",
+        "failure_line",
+        "assertions_failed=18"
+      ],
+      "seconds": 436.63,
+      "log": "verify.log",
+      "sha256": "fa8e7b7d0ab3a2c0fd8185eb8ffb530b6ba8b0b195aba4350cd598ad611b5825"
+    }
+  ]
+}

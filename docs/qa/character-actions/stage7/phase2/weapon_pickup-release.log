@@ -1,0 +1,78 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+PICKUP OK rebel begins intent, never immediate combat
+PICKUP OK original physical weapon is sole visible weapon
+PICKUP_PHASE observe error=inf reason=
+PICKUP_PHASE rise error=inf reason=
+PICKUP_PHASE approach error=inf reason=
+PICKUP_PHASE settle error=inf reason=
+PICKUP_PHASE kneel error=inf reason=
+PICKUP_PHASE reach error=inf reason=
+REACH_METRIC goal=(-0.045921, 0.070174, 0.44846) shoulder=(-0.197771, 0.585928, 0.392687) wrist=(-0.255542, 0.555601, 0.111647) body=(0.0, 0.0, 0.0)
+REACH_METRIC goal=(-0.045921, 0.070174, 0.44846) shoulder=(-0.197771, 0.585928, 0.392687) wrist=(-0.049274, 0.079401, 0.445016) body=(0.0, 0.0, 0.0)
+PICKUP_PHASE grasp error=0.01009595301002 reason=
+PICKUP_PHASE lift error=0.01009595301002 reason=
+PICKUP_PHASE support error=0.01009595301002 reason=
+PICKUP_PHASE stand error=0.01009595301002 reason=
+PICKUP_PHASE ready error=0.01009595301002 reason=
+PICKUP_PHASE none error=0.01009595301002 reason=
+PICKUP OK full pickup eventually enters combat: 
+PICKUP OK every contact/lift/support/stand phase executed
+PICKUP OK grip ownership transfer has no prop teleport
+PICKUP OK single physical prop removed only after complete handoff
+PICKUP OK combat collision restored
+PICKUP OK normal nav tolerances restored
+PICKUP OK no shooting alignment permitted throughout pickup
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PICKUP OK interrupt arrest leaves no phantom armed mesh
+PICKUP OK interrupt arrest cannot resume combat
+PICKUP OK interrupt arrest releases claim
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PICKUP OK interrupt damage leaves no phantom armed mesh
+PICKUP OK interrupt damage cannot resume combat
+PICKUP OK interrupt damage releases claim
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PICKUP OK interrupt death leaves no phantom armed mesh
+PICKUP OK interrupt death cannot resume combat
+PICKUP OK interrupt death releases claim
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PICKUP OK interrupt moved leaves no phantom armed mesh
+PICKUP OK interrupt moved cannot resume combat
+PICKUP OK interrupt moved releases claim
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PICKUP OK interrupt removed leaves no phantom armed mesh
+PICKUP OK interrupt removed cannot resume combat
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PICKUP OK interrupt claim_lost leaves no phantom armed mesh
+PICKUP OK interrupt claim_lost cannot resume combat
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PICKUP OK duplicate pickup cannot claim twice
+PICKUP OK unidentified props cannot create a rifle
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PICKUP OK late interruption occurs after real grab arrest
+PICKUP OK post-grab interrupt arrest remains unarmed
+PICKUP OK post-grab interrupt arrest releases same physical rifle
+PICKUP OK post-grab interrupt arrest creates no duplicate
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PICKUP OK late interruption occurs after real grab damage
+PICKUP OK post-grab interrupt damage remains unarmed
+PICKUP OK post-grab interrupt damage releases same physical rifle
+PICKUP OK post-grab interrupt damage creates no duplicate
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PICKUP OK late interruption occurs after real grab death
+PICKUP OK post-grab interrupt death remains unarmed
+PICKUP OK post-grab interrupt death releases same physical rifle
+PICKUP OK post-grab interrupt death creates no duplicate
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PICKUP OK distant rifle reached using actual nav/motor: 
+PICKUP OK approach travels physically without root teleport
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PICKUP OK solid barrier prevents grab through wall
+PICKUP OK barrier rejection is explicit LOS failure: occluded
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PICKUP OK unreachable weapon cannot rearm actor
+PICKUP OK unreachable path exits bounded action
+[WEAPON-PICKUP] checks=45 failed=0
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

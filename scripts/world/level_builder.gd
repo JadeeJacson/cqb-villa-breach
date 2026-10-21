@@ -79,6 +79,8 @@ static func build(root: Node3D) -> void:
     _environment(root)
 
     var nav := NavigationRegion3D.new()
+    # Configure before the initial empty iteration can race the geometry bake.
+    NavigationServer3D.region_set_use_async_iterations(nav.get_rid(), false)
     nav.name = "NavRegion"
     var nm := NavigationMesh.new()
     nm.set("source_geometry_mode", NavigationMesh.SOURCE_GEOMETRY_ROOT_NODE_CHILDREN)

@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+TURN_YAW root=2.40000009536743 hip=0.34287039243603 active=true skpelvis=(1.393126, -2.05713, 0.0) barrel=(-0.490339, -0.004766, -0.871519) rootfwd=(-0.675463, 0.0, 0.737394) yawerr=108.146640336665
+TURN_YAW root=2.40000009536743 hip=1.46372042142286 active=true skpelvis=(1.393126, -0.93628, 0.0) barrel=(-0.998045, -0.0, 0.062498) rootfwd=(-0.675463, 0.0, 0.737394) yawerr=43.9266916656849
+TURN_YAW root=2.40000009536743 hip=2.39584784773776 active=true skpelvis=(1.393126, -0.004152, 0.0) barrel=(-0.679082, -0.0, 0.734062) rootfwd=(-0.675463, 0.0, 0.737394) yawerr=0.28181654000164
+TURN_YAW root=2.40000009536743 hip=2.39870706461399 active=false skpelvis=(1.393126, 0.0, 0.0) barrel=(-0.679081, -0.0, 0.734062) rootfwd=(-0.675463, 0.0, 0.737394) yawerr=0.28181147072061
+TURN_YAW root=2.40000009536743 hip=2.39870706461399 active=false skpelvis=(1.393126, 0.0, 0.0) barrel=(-0.679081, 0.0, 0.734062) rootfwd=(-0.675463, 0.0, 0.737394) yawerr=0.28179781034227
+TURN_YAW root=2.40000009536743 hip=2.39870706461399 active=false skpelvis=(1.393126, 0.0, 0.0) barrel=(-0.679081, 0.0, 0.734062) rootfwd=(-0.675463, 0.0, 0.737394) yawerr=0.28179781034227
+TURN_YAW root=2.40000009536743 hip=2.39870706461399 active=false skpelvis=(1.393126, 0.0, 0.0) barrel=(-0.679081, 0.0, 0.734062) rootfwd=(-0.675463, 0.0, 0.737394) yawerr=0.28179781034227

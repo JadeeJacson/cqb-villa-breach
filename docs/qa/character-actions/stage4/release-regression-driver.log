@@ -1,0 +1,7 @@
+{"suite": "compile", "passed": true, "checks": 66, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 3.07, "log": "compile.log", "sha256": "c4973f4dd2136dae7f426fe849caf3b835b487bd228178da4952888ee30d1f9f"}
+{"suite": "door_space", "passed": true, "checks": 64, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 1.22, "log": "door_space.log", "sha256": "1007b2788c35887cc785e530c5b1dbb86fd6363e14b11fe069a88cd7a531d9f9"}
+{"suite": "verify", "passed": true, "checks": 803, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 70.46, "log": "verify.log", "sha256": "5a9b8501c67016af7b44aeb6bdd81d10281cfa87845119da1d73922fd9d91474"}
+{"suite": "ops", "passed": true, "checks": 230, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 171.61, "log": "ops.log", "sha256": "1e4cf142aa746c040354ee63d6cf2d63f82fd0e6488630dd8ad8aedabd2ed9a5"}
+{"suite": "ui", "passed": true, "checks": 21, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 2.07, "log": "ui.log", "sha256": "36470324434ca79ddb9d06271e31bfdf19ec08f3b9afdde849c61135b0a4e5ef"}
+{"suite": "buddy", "passed": true, "checks": 72, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 1, "problems": [], "seconds": 9.83, "log": "buddy.log", "sha256": "0da6589f819f24d6d0bdd67384604d4e033648a4bcd2f5c7112b07d8a7312d79"}
+PASS /data/cqb-qa/actions/stage4/release-regression

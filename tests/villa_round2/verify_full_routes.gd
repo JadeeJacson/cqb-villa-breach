@@ -1,9 +1,14 @@
 extends "res://tests/verify_villa_service.gd"
-## Isolated actual Player/Buddy-motor samples, NOT autonomous full mission play.
+## Input-driven Player/Buddy route samples; Player may use normal door controls.
+## Blind wrong-leaf counterexamples remain in verify_dynamic_doors.
 class TrafficMovingBuddy extends "res://scripts/ai/villa_mission_buddy.gd":
     func _tick_behavior(delta: float) -> void:_move_nav(FOLLOW_SPEED,delta)
+class RouteOperator extends "res://tests/villa_round2/play_full_mission.gd":
+    func _ready() -> void:pass # only reuse physical look/F/move operations
+var route_operator_enabled:=false
 const Full=preload("res://scripts/world/villa_exterior_builder.gd")
 func _run() -> void:
+    route_operator_enabled=true
     var sample: Dictionary=Full.create(self)
     _ok(sample.ok,"full runtime geometry builds")
     if not sample.ok:_finish();return
@@ -52,6 +57,43 @@ func _run() -> void:
             _ok(ai.max_horizontal_step<=.18,"no Buddy warp: "+id)
     actor.free();buddy.free();sample.root.free()
     _finish()
+func _walk(path:PackedVector3Array,origin:Vector3,goal:Vector3) -> Dictionary:
+    if not route_operator_enabled:return await super._walk(path,origin,goal)
+    actor.set_physics_process(false)
+    actor.global_position=origin+Vector3.UP*.03 # fixture setup, before movement
+    actor.velocity=Vector3.ZERO
+    for settle in 2:await get_tree().physics_frame
+    var operator:=RouteOperator.new();operator.actor=actor;operator.scene=self
+    operator.previous=actor.global_position;add_child(operator)
+    var next:=0;var frames:=0;var max_step:=0.0;var previous:=actor.global_position
+    var deadline:=Time.get_ticks_msec()+15000
+    var interaction_cooldown:=0
+    Input.action_press("move_forward");actor.set_physics_process(true)
+    while next<path.size() and frames<walk_frame_limit and Time.get_ticks_msec()<deadline:
+        var delta:=path[next]-actor.global_position
+        if Vector2(delta.x,delta.z).length()<=.16 and absf(delta.y)<=.26:next+=1;continue
+        var leaf_contact:=false
+        for index in actor.get_slide_collision_count():
+            var hit:Object=actor.get_slide_collision(index).get_collider()
+            if hit!=null and hit.has_meta("door"):leaf_contact=true
+        if leaf_contact and frames>=interaction_cooldown:
+            var before:=operator.frames;operator.previous=actor.global_position
+            await operator.clear_door(path[next])
+            frames+=operator.frames-before;max_step=maxf(max_step,operator.max_step)
+            previous=actor.global_position;interaction_cooldown=frames+12
+            Input.action_press("move_forward")
+        actor._yaw=atan2(-delta.x,-delta.z);actor.rotation.y=actor._yaw
+        await get_tree().physics_frame
+        frames+=1
+        var step:=actor.global_position-previous
+        max_step=maxf(max_step,Vector2(step.x,step.z).length());previous=actor.global_position
+    Input.action_release("move_forward");Input.action_release("move_back");Input.action_release("interact")
+    actor.set_physics_process(false);actor.velocity=Vector3.ZERO
+    var diff:=actor.global_position-goal;var actions:=operator.door_actions;operator.queue_free()
+    return {"passed":not path.is_empty() and next==path.size() and Vector2(diff.x,diff.z).length()<.22 and absf(diff.y)<.18,
+        "frames":frames,"position":actor.global_position,"endpoint_gap":diff.length(),"points_completed":next,"points":path.size(),
+        "max_horizontal_step":max_step,"normal_door_actions":actions,"policy":"real movement and F; no collider/door-state rewrite"}
+
 func _walk_buddy(buddy: Buddy, origin: Vector3, goal: Vector3) -> Dictionary:
     buddy.set_physics_process(false)
     buddy.global_position = origin + Vector3.UP * .03

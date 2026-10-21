@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   real main scene opens
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+  OK   actual main menu/navigation completes
+ERROR: Cannot open file 'res://scenes/dev/villa_art_slice.tscn'.
+   at: load (scene/resources/resource_format_text.cpp:1442)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://scripts/main.gd:121)
+       [1] _run (res://tests/verify_art_entry.gd:47)
+       [2] _wait_main (res://tests/verify_art_entry.gd:21)
+ERROR: Failed loading resource: res://scenes/dev/villa_art_slice.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://scripts/main.gd:121)
+       [1] _run (res://tests/verify_art_entry.gd:47)
+       [2] _wait_main (res://tests/verify_art_entry.gd:21)
+ERROR: Cannot open furnished villa preview
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://scripts/main.gd:123)
+       [1] _run (res://tests/verify_art_entry.gd:47)
+       [2] _wait_main (res://tests/verify_art_entry.gd:21)
+[FAIL] real menu signal enters furnished preview
+[ART-ENTRY] checks=3 failed=1

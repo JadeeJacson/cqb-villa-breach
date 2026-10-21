@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   full runtime geometry builds
+  OK   full furnished navigation is ready
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+  OK   full route endpoint: service.side_to_kitchen.forward
+[FULL-PLAYER] service.side_to_kitchen.forward {"endpoint_gap":0.142371118068695,"frames":260,"max_horizontal_step":0.0599578842520714,"normal_door_actions":0,"passed":true,"points":19,"points_completed":19,"policy":"real movement and F; no collider/door-state rewrite","position":"(1.593252, 0.000931, -4.492424)"}
+  OK   real Player: service.side_to_kitchen.forward
+  OK   no Player warp: service.side_to_kitchen.forward
+[FULL-BUDDY] service.side_to_kitchen.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00885665416718,"frames":152,"max_horizontal_step":0.0756271332502365,"motor_recoveries":0,"passed":true,"position":"(2.319841, 0.000841, -4.012078)","yield_side":1.0}
+  OK   real Buddy motor: service.side_to_kitchen.forward
+  OK   no Buddy warp: service.side_to_kitchen.forward
+  OK   full route endpoint: service.side_to_kitchen.reverse
+[PLAY-DOOR] service_side angle=1.0 side=-1.0 preferred=-1.0 mode=0 player=(7.945735, 0.000821, -4.798056)
+[FULL-PLAYER] service.side_to_kitchen.reverse {"endpoint_gap":0.118738070130348,"frames":1149,"max_horizontal_step":0.0600004605948925,"normal_door_actions":1,"passed":true,"points":20,"points_completed":20,"policy":"real movement and F; no collider/door-state rewrite","position":"(10.38526, 0.000944, -5.969449)"}
+  OK   real Player: service.side_to_kitchen.reverse
+  OK   no Player warp: service.side_to_kitchen.reverse
+[FULL-BUDDY] service.side_to_kitchen.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":1.00731754302979,"frames":152,"max_horizontal_step":0.0566916689276695,"motor_recoveries":0,"passed":true,"position":"(9.515118, 0.000829, -5.788589)","yield_side":1.0}
+  OK   real Buddy motor: service.side_to_kitchen.reverse
+  OK   no Buddy warp: service.side_to_kitchen.reverse
+[FULL-ROUTE-COVERAGE] player=2 buddy=2
+[FULL-ROUTES-DONE] checks=12 failures=0
