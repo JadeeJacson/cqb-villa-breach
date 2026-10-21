@@ -38,5 +38,5 @@ func _physics_process(delta:float)->void:
     elif view=="profile":camera.position=center+Vector3(5.8,.55,0)
     else:camera.position=center+Vector3(4.5,1.25,-4.5)
     camera.look_at(center)
-    var phase:="RECOVER TO AIM" if stage>=3 else ["DOOR / THRESHOLD COMPRESSION","SUPPORTED YIELD / RETREAT","CONTACT PRESSURE RESPONSE"][stage]
+    var phase:String="RECOVER TO AIM" if stage>=3 else String(["DOOR / THRESHOLD COMPRESSION","SUPPORTED YIELD / RETREAT","CONTACT PRESSURE RESPONSE"][stage])
     label.text="P4–P6 TACTICAL ACTIONS / "+view.to_upper()+"\n"+phase+"\nEnemy • Buddy • Hostage / production rigs / presentation-only root-safe layer"
