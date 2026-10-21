@@ -243,7 +243,7 @@ func update(delta:float,speed:float) -> void:
         _run_carry=lerpf(_run_carry,run_target,1.0-exp(-delta*10.0))
         var phase:float=actor.animation_player.current_animation_position/maxf(actor.animation_player.current_animation_length,.001)
         UpperBody.weapon_carry(sk,actor.support_grip,_carry_ready,_run_carry,phase,-_pitch_mix,_butt_in_hand)
-        TacticalAction.apply(sk,tactical.sample(),actor.support_grip)
+        tactical.apply_current(sk,actor.support_grip)
         Actor.lean_from_waist(sk,-_lean_mix*deg_to_rad(35.0))
         turn.apply(sk,body.global_transform if body!=null else global_transform,delta,speed,crouched)
         _contact_feet(body,sk)

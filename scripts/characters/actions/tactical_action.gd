@@ -12,6 +12,11 @@ var clock:=0.0
 var side:=0.0
 var strength:=0.0
 var serial:=0
+var weight:=0.0
+var chest_pitch:=0.0
+var chest_roll:=0.0
+var weapon_compress:=0.0
+var pelvis_shift:=0.0
 func active() -> bool:return mode!=NONE
 func begin_threshold(direction:float) -> bool:
     return _begin(THRESHOLD,signf(direction),1.0)
@@ -28,40 +33,37 @@ func _begin(next:String,direction:float,amount:float) -> bool:
     return true
 func cancel() -> void:
     mode=NONE;clock=0.0;side=0.0;strength=0.0
+    weight=0.0;chest_pitch=0.0;chest_roll=0.0;weapon_compress=0.0;pelvis_shift=0.0
 func advance(delta:float,protected:bool=false) -> void:
     if protected:cancel();return
     if not active() or not is_finite(delta) or delta<=0.0:return
     clock+=minf(delta,.1)
     if clock>=float(DURATIONS[mode]):cancel()
-func sample() -> Dictionary:
-    if not active():return {"mode":NONE,"weight":0.0,"side":0.0,"chest_pitch":0.0,"chest_roll":0.0,"weapon_compress":0.0,"pelvis_shift":0.0}
+    else:_recompute()
+func _recompute() -> void:
     var t:=clampf(clock/float(DURATIONS[mode]),0.0,1.0)
     var envelope:=sin(t*PI)
-    var result={"mode":mode,"weight":envelope*strength,"side":side,"chest_pitch":0.0,"chest_roll":0.0,"weapon_compress":0.0,"pelvis_shift":0.0}
+    weight=envelope*strength;chest_pitch=0.0;chest_roll=0.0;weapon_compress=0.0;pelvis_shift=0.0
     if mode==THRESHOLD:
-        result.chest_roll=deg_to_rad(4.0)*side*envelope
-        result.weapon_compress=.045*envelope
-        result.pelvis_shift=.028*side*envelope
+        chest_roll=deg_to_rad(4.0)*side*envelope;weapon_compress=.045*envelope;pelvis_shift=.028*side*envelope
     elif mode==YIELD:
-        result.chest_roll=deg_to_rad(6.0)*side*envelope
-        result.chest_pitch=deg_to_rad(3.0)*envelope
-        result.weapon_compress=.065*envelope
-        result.pelvis_shift=.040*side*envelope
+        chest_roll=deg_to_rad(6.0)*side*envelope;chest_pitch=deg_to_rad(3.0)*envelope;weapon_compress=.065*envelope;pelvis_shift=.040*side*envelope
     elif mode==PRESSURE:
-        result.chest_roll=deg_to_rad(5.0)*side*envelope*strength
-        result.chest_pitch=-deg_to_rad(5.0)*envelope*strength
-        result.weapon_compress=.055*envelope*strength
-    return result
+        chest_roll=deg_to_rad(5.0)*side*envelope*strength;chest_pitch=-deg_to_rad(5.0)*envelope*strength;weapon_compress=.055*envelope*strength
+func sample() -> Dictionary:
+    return {"mode":mode,"weight":weight,"side":side,"chest_pitch":chest_pitch,"chest_roll":chest_roll,"weapon_compress":weapon_compress,"pelvis_shift":pelvis_shift}
+func apply_current(sk:Skeleton3D,support:Transform3D) -> void:
+    _apply_pose(sk,support,weight,chest_pitch,chest_roll,weapon_compress)
 static func apply(sk:Skeleton3D,value:Dictionary,support:Transform3D) -> void:
-    var weight:float=float(value.get("weight",0.0))
-    if weight<=.00001:return
+    _apply_pose(sk,support,float(value.get("weight",0.0)),float(value.get("chest_pitch",0.0)),float(value.get("chest_roll",0.0)),float(value.get("weapon_compress",0.0)))
+static func _apply_pose(sk:Skeleton3D,support:Transform3D,pose_weight:float,pitch:float,roll:float,compress:float) -> void:
+    if pose_weight<=.00001:return
     var chest:=sk.find_bone("spine02")
     var basis:=sk.get_bone_global_pose(chest).basis
-    basis=Basis(Vector3.RIGHT,float(value.get("chest_pitch",0.0)))*Basis(Vector3.BACK,float(value.get("chest_roll",0.0)))*basis
+    basis=Basis(Vector3.RIGHT,pitch)*Basis(Vector3.BACK,roll)*basis
     Solver.set_global_basis(sk,chest,basis)
     # Compress the complete shared grip; both arms move together and the motor/root never moves.
     var right:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
-    var compress:float=float(value.get("weapon_compress",0.0))
     right.origin+=right.basis.z*compress
     Solver.arm(sk,"R",right,Solver.point(sk,"lowerarm01.R"))
     Solver.arm(sk,"L",right*support,Solver.point(sk,"lowerarm01.L"))
