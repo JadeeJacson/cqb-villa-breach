@@ -18,6 +18,7 @@ var lift_start:=Transform3D.IDENTITY
 var prop_in_hand:=Transform3D.IDENTITY
 var attachment_start:=Transform3D.IDENTITY
 var grip_floor_y:=-INF
+var support_separation:=INF
 var entry_right:=Transform3D.IDENTITY
 var entry_left:=Transform3D.IDENTITY
 var entry_gaze:=Vector3.FORWARD
@@ -56,8 +57,13 @@ func begin(body:CharacterBody3D,item:RigidBody3D,rig) -> bool:
     var half:Vector3=(collider.shape as BoxShape3D).size*.5
     var normal:Vector3=ground.normal
     var extent:float=absf(normal.dot(frame.basis.x))*half.x+absf(normal.dot(frame.basis.y))*half.y+absf(normal.dot(frame.basis.z))*half.z
-    var separation:float=normal.dot(frame.origin-ground.position)-extent
-    if separation<-.035 or separation>.18:
+    var center_height:float=normal.dot(frame.origin-ground.position)
+    var separation:float=center_height-extent
+    support_separation=separation
+    # Native PhysicsServer contact skin can overlap a thin nominal box (real
+    # toss measured -5.47cm) while its collider CENTER remains above support.
+    # Reject buried centers, not a valid physical resting contact's padded AABB.
+    if center_height<.005 or separation>.18:
         reason="unsupported_height";return false
     grip_floor_y=float(ground.position.y)
     owner_id=body.get_instance_id();prop=item;prop.set_meta("pickup_owner",owner_id)

@@ -33,6 +33,7 @@ func _physics_process(delta:float) -> void:
     if enemy==null or finished:return
     elapsed+=delta
     if elapsed>18.0:
+        print("[PICKUP-SUPPORT] separation=",enemy._rig.pickup.support_separation," prop=",enemy._gun_world.global_transform if is_instance_valid(enemy._gun_world) else Transform3D.IDENTITY)
         print("[PICKUP-PREVIEW] complete state=",enemy.state," reason=",enemy._rig.pickup.reason)
         finished=true;Effects.level_root=null;AudioManager.request_quit(0 if enemy.state==Enemy.State.COMBAT else 1);return
     enemy._update_rig(delta)
