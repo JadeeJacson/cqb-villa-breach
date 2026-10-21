@@ -51,6 +51,7 @@ var _restraint_hands:Dictionary={}
 const VIS_HALFLIFE:=.08      ## visual velocity spring (s); hides AI velocity jitter
 const MIN_CADENCE:=.22       ## below this playback rate the stride shrinks toward idle instead
 const RUN_BLEND:=Vector2(1.55,2.15)
+const SPRINT_BLEND:=Vector2(2.75,3.75)
 const CROUCH_BLEND_TIME:=.30
 const STEP_TIME:=.30
 const STEP_LIFT:=.065
@@ -61,6 +62,17 @@ const INERTIA_LIMIT:=.06
 static var _blend_bones:PackedInt32Array=PackedInt32Array()
 static var _clip_tracks:Dictionary={}
 static var _sector_clips:Array=[]
+var _smooth_w:Dictionary={}
+var _planted:Dictionary={}
+var _planted_ref:=Transform3D.IDENTITY
+const REPIN_FADE:=.07
+const WEIGHT_TAU:=.09
+const CADENCE_COMP_MAX:=1.6
+const CADENCE_TAU:=.12
+const REVERSAL_DOT:=-.5
+const REVERSAL_MIN_SPEED:=.35
+var _prev_vel:=Vector2.ZERO
+var _cad_vel:=Vector2.ZERO
 var blend_weights:Dictionary={}   ## exposed for probes: animation path -> weight
 var visual_phase:=0.0
 var _phase_total:=0.0
@@ -82,7 +94,9 @@ static var _sole_local:Dictionary={}
 static var _leg_length:=0.0
 var _stance:Dictionary={}
 const STANCE_HEIGHT:=.02     ## sole point closer than this to the floor counts as planted
-const STANCE_MAX_OFFSET:=.16
+const STANCE_MAX_OFFSET:=.28
+const REPLANT_RATE:=16.0
+const REPLANT_LIFT:=.05
 func _capture_restraint() -> void:
     _restraint_entry=Solver.snapshot(actor.skeleton)
     for side:String in ["L","R"]:
@@ -190,6 +204,7 @@ func support_hand_on(_weapon:Node3D) -> void:
     pass
 func update(delta:float,speed:float) -> void:
     if actor==null or not actor.movement_ready:return
+    _planted.clear()
     if _gun==null:
         _gun=joint("Hand_R").get_node_or_null("WeaponMount")
         if _gun!=null:
@@ -266,7 +281,7 @@ func update(delta:float,speed:float) -> void:
         var right:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
         Solver.arm(sk,"L",right*actor.support_grip,Solver.point(sk,"lowerarm01.L"))
         _carry_ready=lerpf(_carry_ready,1.0-_aim_mix,1.0-exp(-delta*10.0))
-        var run_target:float=(1.0-_aim_mix)*float(blend_weights.get("move/run_forward",0.0))
+        var run_target:float=(1.0-_aim_mix)*(float(blend_weights.get("move/run_forward",0.0))+float(blend_weights.get("move/sprint_forward",0.0)))
         _run_carry=lerpf(_run_carry,run_target,1.0-exp(-delta*10.0))
         var phase:float=visual_phase
         UpperBody.weapon_carry(sk,actor.support_grip,_carry_ready,_run_carry,phase,-_pitch_mix,_butt_in_hand)
@@ -276,6 +291,7 @@ func update(delta:float,speed:float) -> void:
         _idle_feet(sk,delta)
         turn.apply(sk,body.global_transform if body!=null else global_transform,delta,speed,crouched)
         _contact_feet(body,sk)
+        _record_planted(body,sk)
         _apply_gaze(delta)
         UpperBody.aim_head_toward_weapon(sk,_aim_mix)
         cue.apply_arm(sk)
@@ -332,6 +348,10 @@ func _posture_weights(local:Vector2,s:float,crouch_i:int,out:Dictionary,scale:fl
         var r:=Actor.smooth01((s-RUN_BLEND.x)/(RUN_BLEND.y-RUN_BLEND.x))
         var wf:float=local_w["move/walk_forward"]
         local_w["move/walk_forward"]=wf*(1.0-r);local_w["move/run_forward"]=wf*r
+        # Above the run clip's speed the stride lengthens (sprint clip) instead
+        # of the legs spinning ever faster.
+        var q:=Actor.smooth01((s-SPRINT_BLEND.x)/(SPRINT_BLEND.y-SPRINT_BLEND.x))
+        if q>0.0:local_w["move/run_forward"]=wf*r*(1.0-q);local_w["move/sprint_forward"]=wf*r*q
     var stride:=0.0;var native:=0.0;var wsum:=0.0
     for path:String in local_w:
         var spec:Dictionary=Actor.MOTIONS[path.trim_prefix("move/")]
@@ -347,6 +367,19 @@ func _posture_weights(local:Vector2,s:float,crouch_i:int,out:Dictionary,scale:fl
     rate[0]+=scale*travel/stride;rate[1]+=scale
 func _advance_locomotion(body:CharacterBody3D,delta:float,from_special:bool) -> void:
     var ap:AnimationPlayer=actor.animation_player
+    # Hard reversal (AI flips velocity in one tick): the visual spring would pass
+    # through a cancelling mirrored blend. Instead jump straight to the opposite
+    # clip at the time-mirrored phase (stance - p), where both feet are exactly
+    # where they already are, so nothing slides or pops.
+    var reversed:=false
+    if body!=null:
+        var now_v:=Vector2(body.velocity.x,body.velocity.z)
+        if _prev_vel.length()>REVERSAL_MIN_SPEED and now_v.length()>REVERSAL_MIN_SPEED and _prev_vel.normalized().dot(now_v.normalized())<REVERSAL_DOT and _is_gait(_primary):
+            _vis_vel=Vector3(now_v.x,0,now_v.y);_vis_acc=Vector3.ZERO
+            var lv:=body.global_basis.inverse()*_vis_vel
+            _cad_vel=Vector2(lv.x,lv.z)
+            reversed=true
+        _prev_vel=now_v
     var local3:=body.global_basis.inverse()*_vis_vel if body!=null else Vector3.ZERO
     var local:=Vector2(local3.x,local3.z)
     var s:=local.length()
@@ -355,7 +388,59 @@ func _advance_locomotion(body:CharacterBody3D,delta:float,from_special:bool) -> 
     var cm:=Actor.smooth01(_crouch_mix)
     if cm<1.0:_posture_weights(local,s,0,weights,1.0-cm,rate)
     if cm>0.0:_posture_weights(local,s,1,weights,cm,rate)
-    var dphase:float=rate[0]/maxf(rate[1],.0001)
+    # Cadence follows the body's actual (unsmoothed) velocity, so the stance
+    # foot travels exactly with the body during starts/stops/reversals; only the
+    # clip choice is smoothed. Otherwise the lag (v x halflife) piles up in the
+    # foot lock and is released as a visible slide.
+    var raw3:=body.global_basis.inverse()*Vector3(body.velocity.x,0,body.velocity.z) if body!=null else Vector3.ZERO
+    if body!=null and raw3.length()<.001 and _raw_speed>.08:raw3=Vector3(0,0,-_raw_speed)
+    var raw_now:=Vector2(raw3.x,raw3.z)
+    # Noise-gated filter: genuine velocity changes (starts, stops, reversals)
+    # pass almost at once; small per-tick AI jitter is low-passed so it does
+    # not modulate cadence (that reads as leg shake at run speeds).
+    var jump:=(raw_now-_cad_vel).length()
+    var gate:=smoothstep(.06+.05*raw_now.length(),.25+.12*raw_now.length(),jump)
+    _cad_vel=_cad_vel.lerp(raw_now,lerpf(1.0-exp(-delta/CADENCE_TAU),.7,gate))
+    var raw:=_cad_vel
+    var raw_rate:=[0.0,0.0]
+    var scratch_w:={}
+    if cm<1.0:_posture_weights(raw,raw.length(),0,scratch_w,1.0-cm,raw_rate)
+    if cm>0.0:_posture_weights(raw,raw.length(),1,scratch_w,cm,raw_rate)
+    var dphase:float=raw_rate[0]/maxf(raw_rate[1],.0001)
+    # AI writes velocity instantly (reversals, nav corners). Clip weights follow
+    # their targets with a short exponential response so the pose never jumps
+    # between mirrored clips in one frame.
+    var k:=1.0-exp(-delta/WEIGHT_TAU)
+    if reversed:
+        var tb:="";var tw:=-1.0
+        for path:String in weights:if weights[path]>tw:tb=path;tw=weights[path]
+        if _is_gait(tb):
+            visual_phase=fposmod(float(Actor.MOTIONS[tb.trim_prefix("move/")].stance)-visual_phase,1.0)
+            _smooth_w={};k=1.0;_primary=""
+    for path:String in weights:if not _smooth_w.has(path):_smooth_w[path]=0.0
+    var total:=0.0
+    for path:String in _smooth_w.keys():
+        var w:float=lerpf(_smooth_w[path],weights.get(path,0.0),k)
+        if w<.002 and not weights.has(path):_smooth_w.erase(path);continue
+        _smooth_w[path]=w;total+=w
+    weights={}
+    for path:String in _smooth_w:weights[path]=_smooth_w[path]/maxf(total,.0001)
+    # The smoothed blend (still part idle / a different stride while weights
+    # settle) moves the stance foot by sum(w*stride) per cycle; scale cadence so
+    # that matches the body's real ground speed (bounded), otherwise starts and
+    # speed changes leave the planted foot slower than the body -> slide.
+    # Measured along the real travel direction: mirrored clips mid-blend
+    # (reversals) cancel, so cadence rises and the feet re-plant quickly.
+    var stride_vec:=Vector2.ZERO
+    for path:String in weights:
+        if _is_gait(path):
+            var spec:Dictionary=Actor.MOTIONS[path.trim_prefix("move/")]
+            var dir:Vector3=spec.dir
+            stride_vec+=Vector2(-dir.x,-dir.z)*(weights[path]*spec.speed*spec.cycle)
+    if raw.length()>.02:
+        var eff_stride:=stride_vec.dot(raw.normalized())
+        if eff_stride>.0001:dphase=minf(raw.length()/eff_stride,maxf(dphase,.0001)*CADENCE_COMP_MAX)
+        else:dphase=maxf(dphase,.0001)*CADENCE_COMP_MAX
     # Start from rest at left mid-stance (phase .30): the left foot is
     # already planted under the body and takes the weight, the right one steps.
     var gait_w:=0.0
@@ -478,12 +563,21 @@ func _stance_lock(body:CharacterBody3D,sk:Skeleton3D,delta:float) -> void:
     for side:String in ["L","R"]:
         var bone:=sk.find_bone("foot."+side)
         var anim:=sk.global_transform*sk.get_bone_global_pose(bone)
-        var st:Dictionary=_stance.get(side,{"locked":false,"anchor":Vector3.ZERO,"pivot":-1,"offset":Vector3.ZERO})
+        var st:Dictionary=_stance.get(side,{"locked":false,"anchor":Vector3.ZERO,"pivot":-1,"offset":Vector3.ZERO,"hop":0.0})
         var pts:=[anim*(_sole_local[side][0] as Vector3),anim*(_sole_local[side][1] as Vector3)]
         var pivot:=0 if pts[0].y<=pts[1].y else 1
         var pw:Vector3=pts[pivot]
         var offset:Vector3=st.offset
-        if weight>0.0 and pw.y-floor_y<STANCE_HEIGHT:
+        var lift:=0.0
+        if float(st.get("hop",0.0))>0.0:
+            # Over-stretched plant: the foot is re-placed with a quick low step
+            # (offset decays while it lifts) instead of skating along the floor.
+            offset=offset*exp(-delta*REPLANT_RATE)
+            var u:=1.0-clampf(offset.length()/float(st.hop),0.0,1.0)
+            lift=REPLANT_LIFT*sin(PI*u)*clampf(float(st.hop)/.08,0.0,1.0)
+            if offset.length()<.012:st.hop=0.0;offset=Vector3.ZERO
+            st.locked=false
+        elif weight>0.0 and pw.y-floor_y<STANCE_HEIGHT:
             if not st.locked and _locks.has(side):
                 # Hand-off from the idle plant: keep the foot exactly where it stands.
                 offset=(_locks[side] as Transform3D).origin-anim.origin;offset.y=0.0
@@ -492,13 +586,13 @@ func _stance_lock(body:CharacterBody3D,sk:Skeleton3D,delta:float) -> void:
                 st.anchor=pw+offset;st.locked=true;st.pivot=pivot
             var want:Vector3=st.anchor-pw;want.y=0.0
             if want.length()>STANCE_MAX_OFFSET:
-                st.locked=false;offset=offset*exp(-delta*14.0)
+                st.locked=false;st.hop=offset.length();offset=offset*exp(-delta*REPLANT_RATE)
             else:offset=want
         else:
             st.locked=false;offset=offset*exp(-delta*14.0)
         st.offset=offset
         _stance[side]=st
-        if offset.length()*weight<.0005:continue
+        if offset.length()*weight<.0005 and lift<.0005:continue
         # Never pin a foot beyond the leg's reach: a straight knee makes the
         # two-bone solve degenerate (shin roll flips frame to frame).
         var hip:=sk.to_global(Solver.point(sk,"upperleg01."+side))
@@ -512,7 +606,7 @@ func _stance_lock(body:CharacterBody3D,sk:Skeleton3D,delta:float) -> void:
             o*=clampf((-bb+sqrt(maxf(0.0,bb*bb-4.0*aa*cc)))/(2.0*aa),0.0,1.0)
         if o.length()<offset.length()*weight-.0001 and st.locked:
             st.anchor-=offset*weight-o;st.offset=o/maxf(weight,.001);_stance[side]=st
-        anim.origin+=o
+        anim.origin+=o+Vector3.UP*lift
         var local:=sk.global_transform.affine_inverse()*anim
         var knee:=Solver.point(sk,"lowerleg01."+side)+Vector3(0,0,.3)
         Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,local,knee)
@@ -565,6 +659,37 @@ func _foot_error(lock:Transform3D,anim:Transform3D,settling:bool) -> float:
     var lim:=STEP_SETTLE if settling else STEP_TRIGGER
     # Yaw is handled by turn_in_place; only a large residual triggers a settle.
     return maxf(d/lim.x,yaw/(lim.y*2.5))
+## Gameplay moves/turns the body AFTER the rig update in the same physics tick
+## (Enemy/Buddy: _update_rig, then velocity/yaw, then move_and_slide). A foot
+## that is on the floor would therefore be drawn displaced by that tick's body
+## motion. Record the grounded feet in world space and re-pin them right before
+## drawing, so planted feet stay put regardless of caller order or velocity noise.
+func _record_planted(body:CharacterBody3D,sk:Skeleton3D) -> void:
+    if _sole_local.is_empty():return
+    var floor_y:=body.global_position.y if body!=null else sk.global_position.y
+    for side:String in ["L","R"]:
+        var foot:=sk.global_transform*sk.get_bone_global_pose(sk.find_bone("foot."+side))
+        var low:=minf((foot*(_sole_local[side][0] as Vector3)).y,(foot*(_sole_local[side][1] as Vector3)).y)
+        # Full pin on the floor, fading out over the first centimetres of
+        # lift so contact changes never pop the leg by a whole tick of motion.
+        var w:=1.0-smoothstep(STANCE_HEIGHT*.5,REPIN_FADE,low-floor_y)
+        if w>.001:_planted[side]=[foot,w]
+    _planted_ref=sk.global_transform
+func _process(_delta:float) -> void:
+    if _planted.is_empty() or actor==null:return
+    var sk:Skeleton3D=actor.skeleton
+    var now:=sk.global_transform
+    if now.is_equal_approx(_planted_ref):return
+    for side:String in _planted:
+        var entry:Array=_planted[side]
+        var current:=now*sk.get_bone_global_pose(sk.find_bone("foot."+side))
+        var local:=now.affine_inverse()*current.interpolate_with(entry[0] as Transform3D,entry[1])
+        var hip:=Solver.point(sk,"upperleg01."+side)
+        # Same reach guard as the stance lock: never over-extend a straight knee.
+        if local.origin.distance_to(hip)>_leg_length*.998:continue
+        var knee:=Solver.point(sk,"lowerleg01."+side)+Vector3(0,0,.3)
+        Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,local,knee)
+    _planted_ref=now
 func _contact_feet(body:CharacterBody3D,sk:Skeleton3D) -> void:
     ground_contacts=0
     if body==null or not body.is_on_floor():return

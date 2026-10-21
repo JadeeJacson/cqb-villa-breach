@@ -4,6 +4,7 @@ extends "res://scripts/characters/hold/hold_study.gd"
 const MOTIONS={
     "walk_forward":{"dir":Vector3(0,0,1),"speed":1.10,"cycle":.88,"stance":.62,"lift":.09,"posture":"ready_idle","width_scale":.58,"knee_out":.005},
     "run_forward":{"dir":Vector3(0,0,1),"speed":2.55,"cycle":.62,"stance":.43,"lift":.15,"posture":"ready_idle","width_scale":.62,"knee_out":.008},
+    "sprint_forward":{"dir":Vector3(0,0,1),"speed":3.90,"cycle":.60,"stance":.32,"lift":.17,"posture":"ready_idle","width_scale":.62,"knee_out":.008},
     "strafe_left":{"dir":Vector3(1,0,0),"speed":.85,"cycle":1.00,"stance":.62,"lift":.075,"posture":"ready_idle"},
     "strafe_right":{"dir":Vector3(-1,0,0),"speed":.85,"cycle":1.00,"stance":.62,"lift":.075,"posture":"ready_idle"},
     "walk_backward":{"dir":Vector3(0,0,-1),"speed":.75,"cycle":.88,"stance":.66,"lift":.065,"posture":"ready_idle","width_scale":.58,"knee_out":.005},
@@ -78,7 +79,7 @@ func author_motion_legacy(name:String,sk:Skeleton3D,spec_override:Dictionary={})
     for j in samples:
         var phase:=float(j)/float(samples-1)
         var wave:=sin(phase*TAU)
-        var running:bool=name=="run_forward"
+        var running:bool=name in ["run_forward","sprint_forward"]
         var crouched:bool=spec.posture=="crouch_ready"
         var leaning:bool=spec.has("lean")
         var stationary:bool=spec.get("stationary",false)
