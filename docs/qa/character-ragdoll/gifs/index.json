@@ -1185,5 +1185,20 @@
     "description": "Phase3 / gun",
     "WIP": true,
     "logic_commit": "f3ca2908907a90bf5c00a5addf852d951c013dfc"
+  },
+  {
+    "name": "v2-stage34-stress.gif",
+    "bytes": 404895,
+    "sha256": "6757fc1520fc022b281437bc08d6d7827af18ed0de1dcd6987e9fd977df91bd6",
+    "frames": 360,
+    "duration_ms": 36000,
+    "dimensions": [
+      560,
+      374
+    ],
+    "source": "Actual Godot 4.7.2 Compatibility, 60Hz physics, 10fps recording; no synthetic motion",
+    "description": "Phase4 / stress",
+    "WIP": true,
+    "logic_commit": "f418df70e0ad41e586622dc255d75110f252a0bc"
   }
 ]
