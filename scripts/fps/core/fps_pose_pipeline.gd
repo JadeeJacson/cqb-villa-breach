@@ -33,7 +33,7 @@ const A_INSPECT := 9
 const PIVOT := Vector3(0.14, -0.28, -0.24)
 
 ## 姿态 = {pos: 米, rot: 度(俯仰 x / 偏航 y / 滚转 z；+x 枪口抬、+y 枪口向左)}
-const SPRINT := {"pos": Vector3(0.050, -0.060, 0.030), "rot": Vector3(-8.0, 15.0, 9.0)}
+const SPRINT := {"pos": Vector3(0.090, -0.050, 0.050), "rot": Vector3(-12.0, 34.0, 8.0)}  # 枪口明显偏左(COD式低持)，枪身仍在视野内
 const LOW := {"pos": Vector3(0.030, -0.190, 0.040), "rot": Vector3(-30.0, 6.0, 12.0)}
 const MELEE_WIND := {"pos": Vector3(0.035, 0.012, 0.045), "rot": Vector3(-4.0, -7.0, 6.0)}
 const MELEE_STRIKE := {"pos": Vector3(-0.050, 0.025, -0.170), "rot": Vector3(6.0, 14.0, -8.0)}

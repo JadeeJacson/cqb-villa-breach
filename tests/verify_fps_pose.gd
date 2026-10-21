@@ -203,8 +203,8 @@ func t_sprint_ads() -> void:
     p.reset(false)
     var sp := run(m, p, 1.0, 1.0 / 60.0, {"sprint": true, "speed": 6.5})
     var e := max_extent(sp)
-    check(e.y > 5.0 and e.y < 22.0, "sprint pose cant %.1f deg" % e.y)
-    check(e.x < 0.12, "sprint offset bounded %.3f m" % e.x)
+    check(e.y > 20.0 and e.y < 45.0, "sprint pose cant %.1f deg" % e.y)  # 2026-10-21 枪口左偏加大(COD式低持)
+    check(e.x < 0.25, "sprint offset bounded %.3f m" % e.x)
     var stop := run(m, p, 0.6, 1.0 / 60.0, {})
     var sl: Transform3D = stop[stop.size() - 1]
     check(sl.origin.length() < 2e-3, "sprint pose released")
