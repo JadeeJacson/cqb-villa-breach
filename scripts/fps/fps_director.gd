@@ -538,6 +538,10 @@ func _on_shot(data: Dictionary) -> void:
     _bolt_t = 0.0
     if hide_legacy_flash and root != null:
         _hide_legacy_flash(root, n0)
+    var mz := weapon.get("_muzzle") as Node3D
+    if is_inside_tree() and mz != null and mz.is_inside_tree():
+        isolate_flash_lights(get_tree().get_nodes_in_group("flash_lights"), mz.global_position,
+                _vm_layers(view.weapon))
 
 
 ## 玩家当前的后坐累积（度）；不是真玩家（缺字段）返回 null 值标记
@@ -575,6 +579,25 @@ func _fx_root() -> Node:
         return null                  # 没有旧特效脚本（测试/精简工程）：不做清理
     var scr = load(EFFECTS_PATH)
     return scr.root() if scr != null else null
+
+
+## S6-3「每发只有一个枪口光源」：世界侧焰光灯（Effects 池里那盏，照房间）与视图层暖光（照枪和手）
+## 本来会在视图枪上叠两份 —— ViewModelRig 会把所有世界灯的可见层补上视图层。
+## 这里把“这一发”的世界灯从视图层摘掉（只照世界），池里其它灯（AI 开火用）把视图层还回去。
+## 返回摘掉的盏数。纯节点操作，测试直接喂灯。
+static func isolate_flash_lights(lights: Array, muzzle: Vector3, vm_mask: int) -> int:
+    var n := 0
+    for l in lights:
+        var light := l as Light3D
+        if light == null or not is_instance_valid(light):
+            continue
+        var mine := light.visible and light.global_position.distance_to(muzzle) < 0.05
+        if mine:
+            light.light_cull_mask = light.light_cull_mask & ~vm_mask
+            n += 1
+        else:
+            light.light_cull_mask = light.light_cull_mask | vm_mask
+    return n
 
 
 func _hide_legacy_flash(root: Node, from_child: int) -> void:
