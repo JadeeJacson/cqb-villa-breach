@@ -1,0 +1,61 @@
+{
+  "scope": "Individual extracted actual-engine keyframes; not every video frame or realtime interactive acceptance. Stylized source face/clothing remain non-final.",
+  "frames": {
+    "hold-0.png": {
+      "sha256": "552a28f03b3ad6c199e7f206247ee3f253c15b262fc23466de0d1c6ddeb9fa82",
+      "observation": "PASS - front left: continuous waist line; pelvic tilt/soft knees visible; feet planted. Same frame15 as early.png individually inspected."
+    },
+    "hold-1.png": {
+      "sha256": "81689ba93ffc238ed1def61b39fe7627405844ee2b76053d52dac645c1fce853",
+      "observation": "PASS - front right: opposite torso arc without separated chest or elongated abdomen; HUD clear."
+    },
+    "hold-2.png": {
+      "sha256": "14d5230e1c5898ab07ca9b0efe2c49d8388282469169ef192c645d717374004e",
+      "observation": "PASS - crouch left: compact abdomen and flexed knees, no foot roll."
+    },
+    "hold-3.png": {
+      "sha256": "78d24fcb85a68a0d1e77dd0b0d0e50c2e509a3c619d3fcd7f20a83c4b97cf7ba",
+      "observation": "PASS - crouch right: continuous waist/hip connection, rifle follows shoulders."
+    },
+    "hold-4.png": {
+      "sha256": "a52084493e70b24d3dcb21272395fffeb9e2e70adaaab09306173bbe6f66fe34",
+      "observation": "PASS - oblique stand left: hip/spine arc visible, no stretched shirt column."
+    },
+    "hold-5.png": {
+      "sha256": "43b1459938e413a92ad673cd60a8e2c88de2b83fd5d4787c16d78aca617556a7",
+      "observation": "PASS - oblique stand right: continuous torso, hands and rifle remain together."
+    },
+    "hold-6.png": {
+      "sha256": "e005b6405c77c11b42ff52168826e280b7d5637c68111ba3acfbaeb5f2e8c094",
+      "observation": "PASS - oblique crouch left: squat support and continuous waist, no detached joints."
+    },
+    "hold-7.png": {
+      "sha256": "95c74b1f9bfa9d08305caa934c4a927f83b9cc240a219b65e565508dd4efdf70",
+      "observation": "PASS - oblique crouch right: flexed hips/knees support torso, no stretched waist."
+    },
+    "neutral.png": {
+      "sha256": "a1360fa3eca26ff2ad02b1283d4f819c048b0ddc5c5fa45b53f82c4f16491b54",
+      "observation": "PASS - starting neutral: upright stance and intact shirt/belt seam."
+    },
+    "return.png": {
+      "sha256": "7ca3acc2b35301786a45dd66eccf555b6f468dd205c8061161059bfc5c02783b",
+      "observation": "PASS - standing return: upright torso restored, no residual waist offset."
+    },
+    "crouch-return.png": {
+      "sha256": "c01946b20901b0ef93dc7666e48b9e81d76ffd2e04608a26468c48f70ecdea3d",
+      "observation": "PASS - crouched return: centered torso and stable feet."
+    },
+    "oblique-return.png": {
+      "sha256": "12fdc792cc767e8da5d9f321e59aba8bd072b21fe79563f55b447b6b197d54ac",
+      "observation": "PASS - oblique return: spine/hips restored, intact torso silhouette."
+    },
+    "delivery-optimized.png": {
+      "sha256": "f43217e6d3ceafddc2311a3caacc44eebb1d3167929b7b7e512d6ae897f76ad7",
+      "observation": "PASS - 960x540 cropped GIF: enlarged bodies, readable header, no body/HUD overlap or clipping."
+    },
+    "delivery-oblique.png": {
+      "sha256": "3b039b591c50a944b0cf4e6f5f969c28ce1bd06c5a2e103f3b085e3c01d64b8b",
+      "observation": "PASS - delivered oblique crop: complete bodies/feet, text separated, no visible waist elongation."
+    }
+  }
+}

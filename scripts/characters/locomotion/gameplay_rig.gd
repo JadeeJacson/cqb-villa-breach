@@ -18,6 +18,7 @@ var _ready_pose:Array[Transform3D]=[]
 var _aim_pose:Array[Transform3D]=[]
 var _aim_mix:=0.0
 var _lean_mix:=0.0
+var _lean_velocity:=0.0
 var _pitch_mix:=0.0
 var _configured_boxes:=false
 var _port_basis_offsets:Dictionary={}
@@ -100,7 +101,14 @@ func update(delta:float,speed:float) -> void:
     flinch=move_toward(flinch,0.0,delta*6.0)
     var sk:Skeleton3D=actor.skeleton
     _aim_mix=move_toward(_aim_mix,1.0 if pose_name()=="aim" else 0.0,delta*6.0)
-    _lean_mix=move_toward(_lean_mix,clampf(lean,-1.0,1.0),delta*5.0)
+    # Exact critically damped response: zero velocity at rest, soft entry/exit,
+    # frame-rate-independent and continuous through left/right reversals.
+    var lean_target:=clampf(lean,-1.0,1.0)
+    var lean_error:=_lean_mix-lean_target
+    var lean_step:=(_lean_velocity+18.0*lean_error)*delta
+    var lean_decay:=exp(-18.0*delta)
+    _lean_velocity=(_lean_velocity-18.0*lean_step)*lean_decay
+    _lean_mix=lean_target+(lean_error+lean_step)*lean_decay
     _pitch_mix=lerpf(_pitch_mix,deg_to_rad(clampf(aim_pitch,-45.0,45.0)),1.0-exp(-delta*10.0))
     if special=="":
         # Add ready->aim upper-body local deltas after locomotion, preserving legs.
@@ -114,11 +122,12 @@ func update(delta:float,speed:float) -> void:
                 var q:=a.inverse()*b
                 sk.set_bone_pose_rotation(i,sk.get_bone_pose_rotation(i)*Quaternion.IDENTITY.slerp(q,_aim_mix))
         var chest:=sk.find_bone("spine02")
-        sk.set_bone_pose_rotation(chest,sk.get_bone_pose_rotation(chest)*Quaternion(Vector3.RIGHT,_pitch_mix-recoil*.055-flinch*.10)*Quaternion(Vector3.BACK,-_lean_mix*.18+flinch_roll*flinch*.08))
+        sk.set_bone_pose_rotation(chest,sk.get_bone_pose_rotation(chest)*Quaternion(Vector3.RIGHT,_pitch_mix-recoil*.055-flinch*.10)*Quaternion(Vector3.BACK,flinch_roll*flinch*.08))
         sk.force_update_all_bone_transforms()
+        Actor.lower_right_elbow(sk)
         var right:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
         Solver.arm(sk,"L",right*actor.support_grip,Solver.point(sk,"lowerarm01.L"))
-        actor.move_global(sk,chest,Vector3(-_lean_mix*.10,0,0))
+        Actor.lean_from_waist(sk,-_lean_mix*deg_to_rad(35.0))
         _contact_feet(body,sk)
     if _gun!=null:
         for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=_gun.visible and special==""
