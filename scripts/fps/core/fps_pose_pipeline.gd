@@ -57,6 +57,8 @@ const LAND_DIP_V := 0.5             # 米/秒（强度 0 ~ 1 → ×1.0 ~ ×2.0�
 const LAND_PITCH_V := 35.0
 const JUMP_LIFT_V := 0.25
 const JUMP_PITCH_V := 20.0
+const HIT_KICK_POS := Vector3(0.018, 0.020, 0.030)   # 受击：横向(随来袭方向) / 下沉 / 后撤（米，hit=1）
+const HIT_KICK_ROT := Vector3(4.5, 0.0, 4.5)          # 受击：枪口下点 / 滚转（度，hit=1）
 const AIR := {"pos": Vector3(0.0, 0.010, 0.015), "rot": Vector3(2.0, 0.0, -1.5)}
 const CROUCH := {"pos": Vector3(0.0, 0.006, 0.012), "rot": Vector3(1.0, 0.0, 0.0)}
 const STEP_PHASE_PER_M := 1.9       # 与 ViewModelRig 同口径：每米走多少弧度
@@ -223,9 +225,11 @@ func _compose(snap: Dictionary) -> void:
     var hd: Vector2 = snap.get("hit_dir", Vector2.ZERO)
     var calm := 1.0 - ads * 0.5
     var kpos: Vector3 = _kp + _lp * calm + (AIR["pos"] as Vector3) * air * calm + (CROUCH["pos"] as Vector3) * crouch
-    kpos += Vector3(-hd.x * 0.012, -0.014, 0.020) * hit * calm
+    # 受击后仰（W5）：用 √hit 让小伤害也看得出（10 点 ≈ 0.45 档），封顶仍是 3cm / 4.5°，不抢 P6 红血丝的戏
+    var hf := sqrt(hit)
+    kpos += Vector3(-hd.x * HIT_KICK_POS.x, -HIT_KICK_POS.y, HIT_KICK_POS.z) * hf * calm
     var krot: Vector3 = _kr + _lr * calm + (AIR["rot"] as Vector3) * air * calm + (CROUCH["rot"] as Vector3) * crouch
-    krot += Vector3(-3.0, 0.0, -hd.x * 3.0) * hit * calm
+    krot += Vector3(-HIT_KICK_ROT.x, 0.0, -hd.x * HIT_KICK_ROT.z) * hf * calm
     parts = {"sprint_pos": spos, "action_pos": apos, "spring_pos": kpos, "env": _env, "low": _low_w}
     xf = _pose_xf(spos, srot) * _pose_xf(apos, arot) * _pose_xf(kpos, krot)
 
