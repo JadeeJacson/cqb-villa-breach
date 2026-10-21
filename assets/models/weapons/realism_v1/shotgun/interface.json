@@ -1,0 +1,303 @@
+{
+  "interface_version": "realism-shotgun-v1",
+  "unit": "metre",
+  "axes": {
+    "runtime": "+X right, +Y up, -Z muzzle"
+  },
+  "root_transform": "identity / scale 1",
+  "family": "shotgun",
+  "weapon_id": "m870",
+  "reference_direction": "traditional pump shotgun silhouette; original geometry; no trademarks",
+  "capabilities": {
+    "detachable_magazine": "not_applicable: fixed tubular magazine, per-shell loading",
+    "tube_fed": true,
+    "casing_ejection": true,
+    "optic_socket": true,
+    "stock_contact": true,
+    "support_hand": true,
+    "visible_pump": true,
+    "visible_bolt": true
+  },
+  "anchors": {
+    "WPN_Grip_R": {
+      "parent": "WPN_Body",
+      "position": [
+        0.0,
+        -0.01,
+        0.105
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Support_L": {
+      "parent": "WPN_Body",
+      "position": [
+        -0.018,
+        0.045,
+        -0.345
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Muzzle": {
+      "parent": "WPN_Body",
+      "position": [
+        0.0,
+        0.091,
+        -0.742
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_EjectionPort": {
+      "parent": "WPN_Body",
+      "position": [
+        0.039,
+        0.06,
+        -0.055
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_OpticSocket": {
+      "parent": "WPN_Body",
+      "position": [
+        0.0,
+        0.127,
+        -0.025
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_StockContact": {
+      "parent": "WPN_Body",
+      "position": [
+        0.0,
+        0.03,
+        0.35
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_SightRear": {
+      "parent": "WPN_Body",
+      "position": [
+        0.0,
+        0.137,
+        0.02
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_SightFront": {
+      "parent": "WPN_Body",
+      "position": [
+        0.0,
+        0.137,
+        -0.68
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_ShellLoadPort": {
+      "parent": "WPN_Body",
+      "position": [
+        0.0,
+        -0.023,
+        -0.055
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_ShellInsert": {
+      "parent": "WPN_Body",
+      "position": [
+        0.0,
+        -0.06,
+        0.01
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_ShellGrip_L": {
+      "parent": "WPN_Body",
+      "position": [
+        -0.018,
+        -0.01,
+        0.0
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Bolt": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Pump": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "modules": [
+    {
+      "file": "core.gltf",
+      "target": "root"
+    },
+    {
+      "file": "foreend.gltf",
+      "target": "ART_foreend"
+    },
+    {
+      "file": "furniture.gltf",
+      "target": "ART_furniture"
+    },
+    {
+      "file": "sights.gltf",
+      "target": "ART_sights"
+    },
+    {
+      "file": "shell.gltf",
+      "target": "ART_shell"
+    }
+  ],
+  "mesh_count": 49,
+  "triangles": 1932,
+  "runtime_bounds_expected": {
+    "min": [
+      -0.05,
+      -0.075,
+      -0.755
+    ],
+    "max": [
+      0.05,
+      0.155,
+      0.365
+    ],
+    "length_axis_z_m": 1.12
+  },
+  "attachment_slots": {
+    "optic": {
+      "anchor": "WPN_OpticSocket",
+      "default": "none",
+      "compatible": [
+        "none",
+        "sq01_frameless",
+        "sq02_thinframe"
+      ]
+    }
+  },
+  "effects": {
+    "muzzle_anchor": "WPN_Muzzle",
+    "casing_ejection_anchor": "WPN_EjectionPort",
+    "ejection_local_direction": [
+      1,
+      0,
+      0
+    ]
+  },
+  "loading": {
+    "type": "tube_per_shell",
+    "capacity": 6,
+    "load_port": "WPN_ShellLoadPort",
+    "insert_target": "WPN_ShellInsert",
+    "shell_hand_anchor": "WPN_ShellGrip_L",
+    "commit_marker": "shell_insert",
+    "box_magazine_contract": "not_applicable"
+  },
+  "motion": {
+    "pump_node": "WPN_Pump",
+    "bolt_node": "WPN_Bolt",
+    "pump_travel_m": 0.105,
+    "pump_local_axis": [
+      0,
+      0,
+      1
+    ],
+    "cycle_markers": {
+      "unlock": 0.08,
+      "rear": 0.18,
+      "eject": 0.2,
+      "forward": 0.34,
+      "lock": 0.42
+    }
+  },
+  "first_person": {
+    "status": "adapter_ready_not_visually_accepted",
+    "candidate_fov_deg": 72,
+    "candidate_eye_relief_m": 0.145,
+    "requires_dedicated_tube_reload": true,
+    "ak_magazine_timeline_forbidden": true
+  },
+  "source_and_rights": {
+    "reference_files": [
+      "1000034750.jpg",
+      "1000034749.jpg"
+    ],
+    "reference_committed": false,
+    "statement": "User-supplied screenshots used only for visual direction. Generated geometry is original; no logos, inscriptions, third-party mesh, or texture is included."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "checks": 16,
+  "failures": 0,
+  "mesh_count": 49,
+  "triangles": 1932,
+  "modules": [
+    "core.gltf",
+    "foreend.gltf",
+    "furniture.gltf",
+    "shell.gltf",
+    "sights.gltf"
+  ],
+  "errors": [],
+  "scope": "static JSON/glTF contract validation; no Blender/Godot import or visual acceptance"
+}
