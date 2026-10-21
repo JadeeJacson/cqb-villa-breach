@@ -15,6 +15,7 @@ extends Node
 const Machine := preload("res://scripts/fps/core/fps_state_machine.gd")
 const Profiles := preload("res://scripts/fps/core/fps_weapon_profile.gd")
 const Pipe := preload("res://scripts/fps/core/fps_pose_pipeline.gd")
+const HandAction := preload("res://scripts/fps/ak/fps_hand_action.gd")
 
 const VIEW_PATH := "res://scripts/fps/ak/fps_ak_v4_view.gd"
 const VIEW_FOV := 75.0               # V4 手臂是按 75° 标定的；旧视图相机固定 50°
@@ -268,6 +269,7 @@ func tick(delta: float) -> void:
     if not _managed:
         return                       # 本帧状态机切枪生效，已释放
     var snap: Dictionary = sm.snapshot()
+    _drive_hand_action(snap)
     view.transform = pipe.step(delta, snap, {"speed": float(inp["speed"])}, evs)
     var ads := float(sm.ads)
     if float(view.rate) != 0.0:
@@ -285,6 +287,18 @@ func tick(delta: float) -> void:
     wm.ads_amount = ads
     if wm.vm != null:
         wm.vm.ads_t = ads
+
+
+## 手部动作叠加（P2.5 W4）：投掷/互动/检视时把动作与进度交给视图，由视图的 fps_hand_action.gd 改手的 IK 目标；
+## 其它状态（含换弹）写空字典 = 不介入
+func _drive_hand_action(snap: Dictionary) -> void:
+    var a := int(snap.get("action", 0))
+    if a == HandAction.A_THROW or a == HandAction.A_INTERACT or a == HandAction.A_INSPECT:
+        view.hand_action = {"a": a, "p": float(snap.get("action_p", 0.0))}
+        if a == HandAction.A_THROW:
+            view.prop_kind = _throw_kind
+    elif not view.hand_action.is_empty():
+        view.hand_action = {}
 
 
 func _pressed(action: String) -> bool:
