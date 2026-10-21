@@ -220,15 +220,20 @@ func _thumb(n_w: Vector3, f_w: Vector3) -> Dictionary:
 	var q2: Quaternion = sk.get_bone_pose_rotation(c2)
 	var q3: Quaternion = sk.get_bone_pose_rotation(c3)
 	var want := Vector3(-0.05, 0.30, -1.0).normalized()      # 指向：朝前、略上
+	# THUMB_UP：在此基础上再往上抬的角度（制作人 2026-10-21 第 4 轮：上抬约 10° 后握住护木）
+	want = want.rotated(want.cross(Vector3.UP).normalized(), deg_to_rad(_param("THUMB_UP", 0.0))).normalized()
+	var tip_max := _param("TIP_MAX", 0.012)
+	var step := _param("THUMB_STEP", 6.0)
+	var n_step := int(round(72.0 / step))
 	var best := {"score": -1e9}
 	var s0 := (_head("finger1-2.L") - _head("finger1-1.L")).normalized()
 	var ax_a := s0.cross(Vector3(0, 0, -1)).normalized()
 	if ax_a.length() < 0.1: ax_a = s0.cross(Vector3.UP).normalized()
 	var ax_b := s0.cross(ax_a).normalized()
 	var la := _axis_parent_local(c1, ax_a); var lb := _axis_parent_local(c1, ax_b)
-	for ia in range(-12, 13):
-		for ib in range(-12, 13):
-			var qa := (Quaternion(la, deg_to_rad(ia * 6.0)) * Quaternion(lb, deg_to_rad(ib * 6.0)) * q1).normalized()
+	for ia in range(-n_step, n_step + 1):
+		for ib in range(-n_step, n_step + 1):
+			var qa := (Quaternion(la, deg_to_rad(ia * step)) * Quaternion(lb, deg_to_rad(ib * step)) * q1).normalized()
 			sk.set_bone_pose_rotation(c1, qa); sk.set_bone_pose_rotation(c2, q2); sk.set_bone_pose_rotation(c3, q3)
 			var m1 := _min_sdf([c1])
 			if m1 < PAD: continue
@@ -237,13 +242,34 @@ func _thumb(n_w: Vector3, f_w: Vector3) -> Dictionary:
 			var curl := _close_thumb(c2, c3, q2, q3)
 			var tip := _tip()
 			var gap := _min_sdf([c1, c2, c3])
-			var sc := d.dot(want) * 1.0 - absf(gap - PAD) * 60.0 - maxf(0.0, sdf(tip) - 0.012) * 40.0
+			var sc := d.dot(want) * 1.0 - absf(gap - PAD) * 60.0 - maxf(0.0, sdf(tip) - tip_max) * 40.0
 			if sc > float(best.score):
-				best = {"score": sc, "ia": ia, "ib": ib, "q1": qa, "q2": sk.get_bone_pose_rotation(c2), "q3": sk.get_bone_pose_rotation(c3), "dir_dot": d.dot(want), "gap": gap, "curl": curl}
+				best = {"score": sc, "ia": ia, "ib": ib, "q1": qa, "q2": sk.get_bone_pose_rotation(c2), "q3": sk.get_bone_pose_rotation(c3), "dir_dot": d.dot(want), "gap": gap, "curl": curl, "tip": sdf(tip), "elev": rad_to_deg(asin(clampf(d.y, -1.0, 1.0)))}
 	if best.has("q1"):
 		sk.set_bone_pose_rotation(c1, best.q1); sk.set_bone_pose_rotation(c2, best.q2); sk.set_bone_pose_rotation(c3, best.q3)
 	sk.force_update_all_bone_transforms()
-	return {"ia": best.get("ia"), "ib": best.get("ib"), "dir_dot": best.get("dir_dot"), "gap": best.get("gap"), "curl": best.get("curl")}
+	# THUMB_LIFT：整根拇指绕掌指关节再往上抬 N 度（枪本地 +Y 方向），远端两节重新闭合贴住护木
+	var lift := _param("THUMB_LIFT", 0.0)
+	if absf(lift) > 0.01 and best.has("q1"):
+		var d0 := (_head("finger1-3.L") - _head("finger1-1.L")).normalized()
+		# 转轴取拇指所在处护木表面法线：拇指沿侧面往上“扫”，不往枪体里压
+		var pm := (_head("finger1-2.L") + _head("finger1-3.L")) * 0.5
+		var e := 0.0005
+		var nrm := Vector3(sdf(pm + Vector3(e, 0, 0)) - sdf(pm - Vector3(e, 0, 0)), sdf(pm + Vector3(0, e, 0)) - sdf(pm - Vector3(0, e, 0)), sdf(pm + Vector3(0, 0, e)) - sdf(pm - Vector3(0, 0, e))).normalized()
+		if nrm.cross(d0).y < 0.0: nrm = -nrm
+		best["normal"] = [snappedf(nrm.x, 0.01), snappedf(nrm.y, 0.01), snappedf(nrm.z, 0.01)]
+		var la2 := _axis_parent_local(c1, nrm)
+		sk.set_bone_pose_rotation(c1, (Quaternion(la2, deg_to_rad(lift)) * (best.q1 as Quaternion)).normalized())
+		sk.set_bone_pose_rotation(c2, q2); sk.set_bone_pose_rotation(c3, q3)
+		var curl2 := _close_thumb(c2, c3, q2, q3)
+		if _min_sdf([c2, c3]) < PAD:
+			curl2 = _open_thumb(c2, c3, q2, q3)
+		sk.force_update_all_bone_transforms()
+		var d1 := (_head("finger1-3.L") - _head("finger1-1.L")).normalized()
+		best["curl"] = curl2; best["tip"] = sdf(_tip()); best["gap"] = _min_sdf([c1, c2, c3])
+		best["elev"] = rad_to_deg(asin(clampf(d1.y, -1.0, 1.0)))
+		best["lift_m1"] = _min_sdf([c1]); best["lift_deg"] = rad_to_deg(d0.angle_to(d1))
+	return {"ia": best.get("ia"), "ib": best.get("ib"), "dir_dot": best.get("dir_dot"), "gap": best.get("gap"), "curl": best.get("curl"), "tip": best.get("tip"), "elev": best.get("elev"), "lift_m1": best.get("lift_m1"), "lift_deg": best.get("lift_deg"), "normal": best.get("normal")}
 
 func _tip() -> Vector3:
 	var pts := _pts([sk.find_bone("finger1-3.L")])
@@ -266,7 +292,7 @@ func _close_thumb(c2: int, c3: int, q2: Quaternion, q3: Quaternion) -> Array:
 		var u := float(step) / 30.0
 		var p2 := a2; var p3 := a3
 		if not lk2: a2 = u * deg_to_rad(45.0)
-		if not lk3: a3 = u * deg_to_rad(55.0)
+		if not lk3: a3 = u * deg_to_rad(_param("THUMB_C3", 55.0))
 		sk.set_bone_pose_rotation(c2, (Quaternion(l2, a2) * q2).normalized())
 		sk.set_bone_pose_rotation(c3, (Quaternion(l3, a3) * q3).normalized())
 		if not lk3 and _min_sdf([c3]) < PAD: a3 = p3; lk3 = true; lk2 = true; a2 = p2
@@ -276,13 +302,30 @@ func _close_thumb(c2: int, c3: int, q2: Quaternion, q3: Quaternion) -> Array:
 		if lk2 and lk3: break
 	return [rad_to_deg(a2), rad_to_deg(a3)]
 
+# 上抬后远端两节压进护木：反向张开（远节优先），直到离面 PAD
+func _open_thumb(c2: int, c3: int, q2: Quaternion, q3: Quaternion) -> Array:
+	var h2 := _head("finger1-2.L"); var h3 := _head("finger1-3.L")
+	var sdir := (h3 - h2).normalized()
+	var to_axis := Vector3(0, 0.05, h2.z) - h2
+	to_axis = (to_axis - sdir * to_axis.dot(sdir)).normalized()
+	var ax := sdir.cross(to_axis).normalized()
+	var l2 := _axis_parent_local(c2, ax); var l3 := _axis_parent_local(c3, ax)
+	var a2 := 0.0; var a3 := 0.0
+	for step in range(1, 61):
+		if _min_sdf([c2, c3]) >= PAD: break
+		if _min_sdf([c3]) < PAD and a3 > deg_to_rad(-25.0): a3 -= deg_to_rad(0.5)
+		else: a2 -= deg_to_rad(0.5)
+		sk.set_bone_pose_rotation(c2, (Quaternion(l2, a2) * q2).normalized())
+		sk.set_bone_pose_rotation(c3, (Quaternion(l3, a3) * q3).normalized())
+	return [rad_to_deg(a2), rad_to_deg(a3)]
+
 func _write(ref: Dictionary) -> void:
 	var q := T.basis.get_rotation_quaternion()
 	var sg := {"format": "cqb-support-grip-v1",
 		"wrist_weapon_origin_m": [T.origin.x, T.origin.y, T.origin.z],
 		"wrist_weapon_quaternion_xyzw": [q.x, q.y, q.z, q.w],
 		"status": "v4 solved (tools/fps/solve_support_grip_v4.gd): palm under-left of the lower handguard, fingers wrap to the right side, thumb along the left side",
-		"solver": {"THETA": _param("THETA", 35.0), "PHI": _param("PHI", 25.0), "ZC": _param("ZC", -0.232), "SLIDE": _param("SLIDE", 0.0), "PAD": PAD}}
+		"solver": {"THETA": _param("THETA", 35.0), "PHI": _param("PHI", 25.0), "ZC": _param("ZC", -0.232), "SLIDE": _param("SLIDE", 0.0), "FLIP": _param("FLIP", 0.0), "THUMB_UP": _param("THUMB_UP", 0.0), "TIP_MAX": _param("TIP_MAX", 0.012), "THUMB_STEP": _param("THUMB_STEP", 6.0), "THUMB_LIFT": _param("THUMB_LIFT", 0.0), "THUMB_C3": _param("THUMB_C3", 55.0), "PAD": PAD}}
 	var f := FileAccess.open("res://assets/fps/ak/hands_v4/support_grip.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(sg, " ") + "\n"); f.close()
 	var shapes = JSON.parse_string(FileAccess.get_file_as_string("res://assets/fps/ak/hands_v4/grip_shapes.json"))
