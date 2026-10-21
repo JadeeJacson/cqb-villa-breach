@@ -1080,5 +1080,35 @@
     "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps,10fps; no generated/interpolated motion",
     "description": "Three8s pages: exact shin rays x1/x5 both sides; head x4 three seeds; unchanged torso/thigh + head x1. Full death/drop/settle/blood.",
     "WIP": true
+  },
+  {
+    "name": "v2-grenade-range-stage30-DOUBLE.gif",
+    "bytes": 117191,
+    "sha256": "1e68e9b0f5dccd8245fd94595ecd58c3575dbea6c89a6abbf454c0681419f14d",
+    "frames": 80,
+    "duration_ms": 8000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "logic_commit": "b499a3c1c21890c8a03fcbf1a1bd08c773c301e6",
+    "source": "Actual Godot4.7.2 Compatibility;60Hz physics/every6steps10fps; no generated/interpolated motion",
+    "description": "Stage30 entire response vector x2; one grenade,three distances,8s",
+    "WIP": true
+  },
+  {
+    "name": "v2-last-bullet-stage30-DOUBLE.gif",
+    "bytes": 560170,
+    "sha256": "de1e766ad5524a9d137d56235a63b2b5242de0b0f35e00893fe3fc9aea20ab0f",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "logic_commit": "b499a3c1c21890c8a03fcbf1a1bd08c773c301e6",
+    "source": "Actual Godot4.7.2 Compatibility;60Hz physics/every6steps10fps; no generated/interpolated motion",
+    "description": "Stage30 entire response vector x2; shin effective10x/head8x,unchanged torso/thigh and x1 baselines,24s",
+    "WIP": true
   }
 ]

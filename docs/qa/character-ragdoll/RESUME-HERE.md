@@ -1,3 +1,14 @@
+# 最新：阶段30，已按用户反馈把枪击/爆炸再乘2
+
+源码b499a3c；当前/data/cqb-stage30，最终19套5155项0失败（新专项268）。先读OPTIMIZATION-30.md。上阶段完整gun局部冲量先旧限幅，再response_scale2，头部侧向与后向同倍增，不改随机形状；最终局部delta-v上限头12/小腿14m/s，避免旧7m/s截掉默认24N.s小腿请求。默认等效shin10/head8；稳定躯干、大腿、实验x1基准不增强。blastmultiplier默认2，原半径/衰减/遮挡/lift不变。与实测旧档比较逐分量2倍的断言已通过。
+
+有效媒体/日志在/data/cqb-qa/ragdoll/stage30/verified-blast、verified-gun、final-verified；blast/gun及final目录是失败迭代，不能交付。两条完整8秒/24秒GIF与41条索引已推送，原39条保留。gain默认2、+/-可调；传response_scale1或blastmultiplier1回到上阶段，别同时把基础shin/head5/4改10/8再乘2。
+
+用户尚未验收本档。PR29继续draft未合并，不碰新移动/角色资产/生产Enemy/Buddy/Hitboxes/根project.godot；历史ragdoll/arm_clearance失败与目标GPU未验边界不变。下一步等实际观感。
+
+---
+## 阶段28–29及更早交接（历史保留）
+
 # 最新接续：阶段28–29已完成
 
 用户要求手榴弹不同距离炸死效果，以及最后枪击小腿/头部对死亡布娃娃更明显，倍率看效果定。已完成独立实验场，源代码260f6c4，19套5073项0失败。
