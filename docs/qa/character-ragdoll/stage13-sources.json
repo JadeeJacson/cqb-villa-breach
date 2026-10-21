@@ -1,0 +1,5 @@
+{
+  "scripts/characters/ragdoll/character_ragdoll.gd": "051900d45dfd3518c91e2566d132c0ca4ba0050ca5c24584114e11be486b0dcb",
+  "tests/ragdoll/verify_arm_filters.gd": "98a6351ec196cb9d3e7d18ba1728f07641afa73b49b94ad6847ed0cff9609d44",
+  "tests/ragdoll/verify_leg_clearance.gd": "5569c34845eb66559a1253d3a4a4f334bb486c29330b33d281035bfa68fe5608"
+}

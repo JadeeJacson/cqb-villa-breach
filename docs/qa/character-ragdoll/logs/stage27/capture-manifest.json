@@ -1,0 +1,38 @@
+{
+  "engine": "Godot4.7.2",
+  "renderer": "Mesa llvmpipe Compatibility",
+  "physics_hz": 60,
+  "fps": 10,
+  "each_gif_frames": 140,
+  "each_gif_duration_ms": 14000,
+  "normal_is_actual_render": true,
+  "diagnostic_is_explicit_xray_overlay_not_production": true,
+  "reviewed_raw_frames": [
+    0,
+    16,
+    30,
+    48,
+    85,
+    100,
+    120
+  ],
+  "reviewed_encoded_frames": [
+    100
+  ],
+  "post_regression_changes": "Camera/HUD/overlay-before-animation only; equipment suite68 rerun passed. Physics code unchanged.",
+  "source_sha256": {
+    "scripts/characters/ragdoll/character_ragdoll.gd": "b33567d052663cd81775fc6ed243f5a6b4867bbcd3a089d6682f8d395153b7e1",
+    "scripts/characters/ragdoll/death_contacts.gd": "ef34eee9d6107a5f8f1fab0f8871b24c52ed8fbfaa9fcb7c9abedc0dc35999ca",
+    "scripts/characters/ragdoll/death_stair_arm_showcase.gd": "d37f91e710a17c5797014844d616a7fefb247d599696c7f17d2160aa8b583964",
+    "scripts/characters/ragdoll/equipment_arm_diagnostics.gd": "755a9202a4a18878e2b4f379106104c345110d0d7e48cab0147dd2641ef346f2",
+    "scripts/characters/ragdoll/equipment_collision.gd": "6b13a60561ec919ca6b0c9fd639f262293689263ca5267cdc3da242702d6b4cc",
+    "scripts/characters/ragdoll/self_contact_guard.gd": "f1f4fbd2ef4e05fea5c08fe0ab9d36acdc9fd18514580241331a3af5781f3f19",
+    "scenes/labs/character_death_stair_arm_showcase.tscn": "c8e1b60ffbafc37357e9dcb156431054458d56e2b29dab88b025711e56f18083",
+    "tests/ragdoll/probe_equipment.gd": "3040c40a924ef4ad1a962cea58d604c59bf694bd05d9f247e775b2c3d0f744d2",
+    "tests/ragdoll/probe_stair_arms.gd": "bae8f0a3b1db67ecfd5e2b8fcb4a8bbe2bb85ad419d2fdaee4a2d5e3ac423511",
+    "tests/ragdoll/verify_death_lifecycle.gd": "c6eddb17493c299881bdab7edf2e5d12bea6348e2aad1f0429013b7a1325a631",
+    "tests/ragdoll/verify_equipment_arms.gd": "e075d04e7941cb0b697557a2e060f77abf4f98f44121a134c2ebddde1a13c42e",
+    "tools/qa/capture_stair_arms.py": "c6b9ec7a7d6640bc960f44d0e0381e13649bb123561d2f3571682d665b7fd35a",
+    "tools/qa/run_death_systems.py": "2fc811fa842607852fe680f2fbe4b8203834d35a3d8f567aa8b0fb5594f2d432"
+  }
+}

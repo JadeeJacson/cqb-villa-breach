@@ -2,6 +2,21 @@ extends Node
 ## Standalone death-only adapter. No gameplay damage, navigation or SoundBus calls.
 ## Configuration is versioned separately from the MPFB mesh / future V3 mapping.
 signal frozen(reason: String)
+const Release=preload("res://scripts/characters/ragdoll/death_release.gd")
+var release_choice:Dictionary={}
+# 1.0 = stage21, 1.4 = current subtle-plus tuning. Do not change during death.
+var release_strength:float=Release.DEFAULT_STRENGTH
+var direction_bias_enabled:=true
+var direction_strength:float=Release.DEFAULT_DIRECTION_STRENGTH
+var staged_support_enabled:=true
+var _secondary_release_pending:=false
+var _release_pending := false
+var support_aware_timeout:=false
+const HARD_TIMEOUT_SECONDS:=6.0
+var contact_guard_enabled:=true
+var equipment_collision_enabled:=true
+const Equipment=preload("res://scripts/characters/ragdoll/equipment_collision.gd")
+const ContactGuard=preload('res://scripts/characters/ragdoll/self_contact_guard.gd')
 const JointDamping=preload("res://scripts/characters/ragdoll/joint_damping.gd")
 var _damping_pairs:Array=[]
 # Private bit for the isolated death laboratory, not a production layer migration.
@@ -14,6 +29,7 @@ const REST_SECONDS := 0.5
 const TIMEOUT_SECONDS := 4.0
 var skeleton: Skeleton3D
 var animation_player: AnimationPlayer
+var animation_tree: AnimationTree
 var simulator: PhysicalBoneSimulator3D
 var bodies: Dictionary = {}
 var profile: Dictionary = {}
@@ -161,19 +177,24 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
         else:
             var shape := CapsuleShape3D.new()
             shape.margin = 0.005
-            shape.radius = float(entry.radius)
+            shape.radius = float(entry.radius)+(Equipment.sleeve_padding(String(entry.part)) if equipment_collision_enabled else 0.0)
             shape.height = maxf(axis.length(), shape.radius * 2.0)
             collision.shape = shape
+        collision.set_meta("sleeve_base_height",collision.shape.height if collision.shape is CapsuleShape3D else 0.0)
+        if equipment_collision_enabled and String(entry.part).begins_with("upperarm_"):
+            collision.shape.height+=.04
+            collision.position.y=-.02
         body.add_child(collision)
         simulator.add_child(body)
         PhysicsServer3D.body_set_enable_continuous_collision_detection(body.get_rid(), true)
         bodies[String(entry.part)] = body
+        if String(entry.part)=="chest" and equipment_collision_enabled:Equipment.attach(body,frame,rest)
     _bind_joints_current_pose()
-    # Only non-adjacent arm/torso pairs collide. Adjacent joints deliberately
+    # Only non-adjacent arm/torso and opposite-leg pairs collide. Adjacent joints deliberately
     # overlap and must remain excluded; enabling the full skeleton explodes it.
     for part in bodies:
         for other_part in bodies:
-            if part != other_part and not arm_torso_pair(part, other_part):
+            if part != other_part and not self_collision_pair(part, other_part):
                 bodies[part].add_collision_exception_with(bodies[other_part])
     # This private layer must not turn different corpses into colliding piles.
     # Configure-time cross-controller exclusions keep the original isolation.
@@ -213,6 +234,15 @@ static func arm_torso_pair(a: String, b: String) -> bool:
     if not b in ["pelvis", "abdomen", "chest"]:return false
     if a.begins_with("forearm_") or a.begins_with("hand_"):return true
     return a.begins_with("upperarm_") and b != "chest"
+
+static func leg_pair(a: String, b: String) -> bool:
+    # Keep each hip/knee/ankle chain excluded. Only opposite legs must separate.
+    var left := ["thigh_L", "shin_L", "foot_L"]
+    var right := ["thigh_R", "shin_R", "foot_R"]
+    return (a in left and b in right) or (b in left and a in right)
+
+static func self_collision_pair(a: String, b: String) -> bool:
+    return arm_torso_pair(a, b) or leg_pair(a, b)
 
 func _bind_joints_current_pose() -> void:
     # PhysicalBone stores parent-local joint frames at construction time.
@@ -272,7 +302,17 @@ func _is_physical_bone(bone_name: String) -> bool:
             return true
     return false
 
-func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: Vector3, bone_motion: Dictionary = {}) -> String:
+func bind_animation_tree(source: AnimationTree) -> String:
+    if state != "animated": return "not_animated"
+    if source == null:
+        animation_tree = null
+        return ""
+    if not source.is_inside_tree() or source.get_node_or_null(source.anim_player) != animation_player:
+        return "animation_tree_player_mismatch"
+    animation_tree = source
+    return ""
+
+func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: Vector3, bone_motion: Dictionary = {}, release_seed: Variant = null, impact_options: Dictionary = {}) -> String:
     if state != "animated":
         return "not_animated"
     if not bodies.has(part) or not velocity.is_finite() or not impulse.is_finite() or not world_hit.is_finite():
@@ -286,10 +326,27 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
             if not row is Dictionary:return "invalid_motion"
             if not row.get("linear") is Vector3 or not row.get("angular") is Vector3:return "invalid_motion"
             if not row.linear.is_finite() or not row.angular.is_finite():return "invalid_motion"
+    if release_seed != null and not release_seed is int:return "invalid_release_seed"
+    if release_seed != null and (not is_finite(release_strength) or release_strength < 0.5 or release_strength > 1.6):return "invalid_release_strength"
+    if release_seed != null and (not is_finite(direction_strength) or direction_strength<0 or direction_strength>4):return "invalid_direction_strength"
+    var extra=impact_options.get("additional_impacts",[])
+    if not extra is Array or extra.size()>16:return "invalid_additional_impacts"
+    if not impact_options.get("direction_bias",true) is bool:return "invalid_direction_bias"
+    for entry in extra:
+        if not entry is Dictionary or not entry.get("part") is String or not bodies.has(entry.part):return "invalid_additional_part"
+        if not entry.get("impulse") is Vector3 or not entry.impulse.is_finite() or entry.impulse.length()>800:return "invalid_additional_impulse"
+        if not entry.get("position") is Vector3 or not entry.position.is_finite():return "invalid_additional_position"
+    # Validate before touching either animation writer; failed hits preserve locomotion.
+    if animation_tree != null:
+        if not is_instance_valid(animation_tree) or not animation_tree.is_inside_tree() or animation_tree.get_node_or_null(animation_tree.anim_player) != animation_player:
+            return "animation_tree_player_mismatch"
+        animation_tree.active = false
     animation_player.pause()
     animation_player.active = false
     skeleton.force_update_all_bone_transforms()
     _bind_joints_current_pose()
+    release_choice = {} if release_seed == null else Release.plan(release_seed,velocity,impulse,release_strength,direction_bias_enabled and bool(impact_options.get("direction_bias",true)),direction_strength,staged_support_enabled)
+    Release.apply_limits(self,release_choice)
     _base_pose.clear()
     for i in skeleton.get_bone_count():
         _base_pose.append(skeleton.get_bone_pose(i))
@@ -303,6 +360,11 @@ func begin_death(velocity: Vector3, part: String, impulse: Vector3, world_hit: V
         body.angular_velocity = row.get("angular", Vector3.ZERO)
     var hit: PhysicalBone3D = bodies[part]
     hit.apply_impulse(impulse, world_hit - hit.global_position)
+    for entry in extra:
+        var target:PhysicalBone3D=bodies[entry.part]
+        target.apply_impulse(entry.impulse,entry.position-target.global_position)
+    _release_pending = not release_choice.is_empty()
+    _secondary_release_pending = _release_pending and staged_support_enabled
     elapsed = 0.0
     rest_elapsed = 0.0
     stop_reason = ""
@@ -314,8 +376,18 @@ func _physics_process(delta: float) -> void:
     if state != "simulating":
         return
     for pair in _damping_pairs:
-        if pair[2]>0.0:JointDamping.apply_pair(pair[0],pair[1],pair[2],delta)
+        var coefficient:float=pair[2]
+        if pair[0] in [bodies.chest,bodies.abdomen]:coefficient*=Release.waist_damping(release_choice,elapsed)
+        if coefficient>0.0:JointDamping.apply_pair(pair[0],pair[1],coefficient,delta)
+    if contact_guard_enabled:ContactGuard.apply(self)
     elapsed += delta
+    # PhysicalBone inertia is populated after its first server step.
+    if _release_pending and elapsed >= float(release_choice.delay):
+        Release.apply_release(self,release_choice)
+        _release_pending = false
+    if _secondary_release_pending and elapsed >= float(release_choice.second_delay):
+        Release.apply_knee(self,release_choice,false)
+        _secondary_release_pending=false
     var resting := true
     for body: PhysicalBone3D in bodies.values():
         if body.linear_velocity.length() >= REST_LINEAR or body.angular_velocity.length() >= REST_ANGULAR:
@@ -324,7 +396,9 @@ func _physics_process(delta: float) -> void:
     if rest_elapsed >= REST_SECONDS:
         freeze("natural")
     elif elapsed >= TIMEOUT_SECONDS:
-        freeze("timeout_forced")
+        # Opt-in complete-death policy: do not cut a still falling/tumbling torso at 4s.
+        var moving_tail:bool=support_aware_timeout and (not ContactGuard.Contacts.core_supported(self) or ContactGuard.Contacts.core_speed(self)>.60)
+        if not moving_tail or elapsed>=HARD_TIMEOUT_SECONDS:freeze("timeout_forced")
 
 func _resolved_pose() -> Array[Transform3D]:
     var result: Array[Transform3D] = []
@@ -348,6 +422,8 @@ func _resolved_pose() -> Array[Transform3D]:
 func freeze(reason: String = "manual") -> bool:
     if state != "simulating":
         return false
+    _release_pending = false
+    _secondary_release_pending=false
     var poses := _resolved_pose()
     simulator.active = false
     simulator.physical_bones_stop_simulation()

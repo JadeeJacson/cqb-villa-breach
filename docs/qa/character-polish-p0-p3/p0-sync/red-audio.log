@@ -1,0 +1,139 @@
+WorkerThreadPool: 2 threads, 1 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://scripts/core/event_bus.gd remapped: res://scripts/core/event_bus.gd
+Completed load for: 'res://scripts/core/event_bus.gd' remapped 'res://scripts/core/event_bus.gd' at thread -1
+Loading resource: res://scripts/core/sound_bus.gd remapped: res://scripts/core/sound_bus.gd
+Completed load for: 'res://scripts/core/sound_bus.gd' remapped 'res://scripts/core/sound_bus.gd' at thread -1
+Loading resource: res://scripts/core/audio_manager.gd remapped: res://scripts/core/audio_manager.gd
+Loading resource: res://assets/vfx/blood/blood_surface.gdshader remapped: res://assets/vfx/blood/blood_surface.gdshader
+Completed load for: 'res://assets/vfx/blood/blood_surface.gdshader' remapped 'res://assets/vfx/blood/blood_surface.gdshader' at thread -1
+Completed load for: 'res://scripts/core/audio_manager.gd' remapped 'res://scripts/core/audio_manager.gd' at thread -1
+Loading resource: res://scripts/core/achievements.gd remapped: res://scripts/core/achievements.gd
+Loading resource: res://fonts/NotoSansSC-Regular.ttf remapped: res://fonts/NotoSansSC-Regular.ttf
+Loading resource: res://.godot/imported/NotoSansSC-Regular.ttf-db41a8780687c9977c3f5812be0b3493.fontdata remapped: res://.godot/imported/NotoSansSC-Regular.ttf-db41a8780687c9977c3f5812be0b3493.fontdata
+Completed load for: 'res://fonts/NotoSansSC-Regular.ttf' remapped 'res://fonts/NotoSansSC-Regular.ttf' at thread -1
+Loading resource: res://fonts/NotoSansSC-Bold.ttf remapped: res://fonts/NotoSansSC-Bold.ttf
+Loading resource: res://.godot/imported/NotoSansSC-Bold.ttf-b1c78b0076181d792bec788dc6396b2b.fontdata remapped: res://.godot/imported/NotoSansSC-Bold.ttf-b1c78b0076181d792bec788dc6396b2b.fontdata
+Completed load for: 'res://fonts/NotoSansSC-Bold.ttf' remapped 'res://fonts/NotoSansSC-Bold.ttf' at thread -1
+Completed load for: 'res://scripts/core/achievements.gd' remapped 'res://scripts/core/achievements.gd' at thread -1
+Loaded system CA certificates
+Loading resource: res://tests/character_gameplay/weapon_pickup_preview.tscn remapped: res://tests/character_gameplay/weapon_pickup_preview.tscn
+Loading resource: res://tests/character_gameplay/weapon_pickup_preview.gd remapped: res://tests/character_gameplay/weapon_pickup_preview.gd
+Completed load for: 'res://tests/character_gameplay/weapon_pickup_preview.gd' remapped 'res://tests/character_gameplay/weapon_pickup_preview.gd' at thread -1
+Completed load for: 'res://tests/character_gameplay/weapon_pickup_preview.tscn' remapped 'res://tests/character_gameplay/weapon_pickup_preview.tscn' at thread -1
+Loading resource: res://assets/characters/v2/parts/00_Skin_HeadNeck.gltf remapped: res://assets/characters/v2/parts/00_Skin_HeadNeck.gltf
+Loading resource: res://.godot/imported/00_Skin_HeadNeck.gltf-637897f4878a54340ec46d6e08c74271.scn remapped: res://.godot/imported/00_Skin_HeadNeck.gltf-637897f4878a54340ec46d6e08c74271.scn
+Loading resource: res://assets/characters/v2/parts/00_Skin_HeadNeck_skin.png remapped: res://assets/characters/v2/parts/00_Skin_HeadNeck_skin.png
+Loading resource: res://.godot/imported/00_Skin_HeadNeck_skin.png-ec3fca75bb5db46318b7a85a7adf21af.ctex remapped: res://.godot/imported/00_Skin_HeadNeck_skin.png-ec3fca75bb5db46318b7a85a7adf21af.ctex
+Completed load for: 'res://assets/characters/v2/parts/00_Skin_HeadNeck_skin.png' remapped 'res://assets/characters/v2/parts/00_Skin_HeadNeck_skin.png' at thread -1
+Completed load for: 'res://assets/characters/v2/parts/00_Skin_HeadNeck.gltf' remapped 'res://assets/characters/v2/parts/00_Skin_HeadNeck.gltf' at thread -1
+Loading resource: res://assets/characters/v2/parts/01_Articulated_Gloves.gltf remapped: res://assets/characters/v2/parts/01_Articulated_Gloves.gltf
+Loading resource: res://.godot/imported/01_Articulated_Gloves.gltf-36d136896e72396ccf0f98a5f54d54c6.scn remapped: res://.godot/imported/01_Articulated_Gloves.gltf-36d136896e72396ccf0f98a5f54d54c6.scn
+Completed load for: 'res://assets/characters/v2/parts/01_Articulated_Gloves.gltf' remapped 'res://assets/characters/v2/parts/01_Articulated_Gloves.gltf' at thread -1
+Loading resource: res://assets/characters/hold/parts/02_Combat_Shirt_Left.gltf remapped: res://assets/characters/hold/parts/02_Combat_Shirt_Left.gltf
+Loading resource: res://.godot/imported/02_Combat_Shirt_Left.gltf-f98d03b6515b6c9240635bc028a16ae3.scn remapped: res://.godot/imported/02_Combat_Shirt_Left.gltf-f98d03b6515b6c9240635bc028a16ae3.scn
+Loading resource: res://assets/characters/hold/parts/02_Combat_Shirt_Left_uniform.png remapped: res://assets/characters/hold/parts/02_Combat_Shirt_Left_uniform.png
+Loading resource: res://.godot/imported/02_Combat_Shirt_Left_uniform.png-88c9ea463cd6f4c35bd32f3842a12da8.ctex remapped: res://.godot/imported/02_Combat_Shirt_Left_uniform.png-88c9ea463cd6f4c35bd32f3842a12da8.ctex
+Completed load for: 'res://assets/characters/hold/parts/02_Combat_Shirt_Left_uniform.png' remapped 'res://assets/characters/hold/parts/02_Combat_Shirt_Left_uniform.png' at thread -1
+Completed load for: 'res://assets/characters/hold/parts/02_Combat_Shirt_Left.gltf' remapped 'res://assets/characters/hold/parts/02_Combat_Shirt_Left.gltf' at thread -1
+Loading resource: res://assets/characters/hold/parts/02_Combat_Shirt_Right.gltf remapped: res://assets/characters/hold/parts/02_Combat_Shirt_Right.gltf
+Loading resource: res://.godot/imported/02_Combat_Shirt_Right.gltf-31e4576ad3d8fa97755e76d0243acc60.scn remapped: res://.godot/imported/02_Combat_Shirt_Right.gltf-31e4576ad3d8fa97755e76d0243acc60.scn
+Loading resource: res://assets/characters/hold/parts/02_Combat_Shirt_Right_uniform.png remapped: res://assets/characters/hold/parts/02_Combat_Shirt_Right_uniform.png
+Loading resource: res://.godot/imported/02_Combat_Shirt_Right_uniform.png-c51e18cd092b5de0dd6004be8c34af9e.ctex remapped: res://.godot/imported/02_Combat_Shirt_Right_uniform.png-c51e18cd092b5de0dd6004be8c34af9e.ctex
+Completed load for: 'res://assets/characters/hold/parts/02_Combat_Shirt_Right_uniform.png' remapped 'res://assets/characters/hold/parts/02_Combat_Shirt_Right_uniform.png' at thread -1
+Completed load for: 'res://assets/characters/hold/parts/02_Combat_Shirt_Right.gltf' remapped 'res://assets/characters/hold/parts/02_Combat_Shirt_Right.gltf' at thread -1
+Loading resource: res://assets/characters/wardrobe/parts/03_Combat_Trousers.gltf remapped: res://assets/characters/wardrobe/parts/03_Combat_Trousers.gltf
+Loading resource: res://.godot/imported/03_Combat_Trousers.gltf-69e98055f4b3758ce1a7fc12fe2873a0.scn remapped: res://.godot/imported/03_Combat_Trousers.gltf-69e98055f4b3758ce1a7fc12fe2873a0.scn
+Loading resource: res://assets/characters/wardrobe/parts/03_Combat_Trousers_pants.png remapped: res://assets/characters/wardrobe/parts/03_Combat_Trousers_pants.png
+Loading resource: res://.godot/imported/03_Combat_Trousers_pants.png-0b99a7fe7e6dbb248d5db255b2f1086e.ctex remapped: res://.godot/imported/03_Combat_Trousers_pants.png-0b99a7fe7e6dbb248d5db255b2f1086e.ctex
+Completed load for: 'res://assets/characters/wardrobe/parts/03_Combat_Trousers_pants.png' remapped 'res://assets/characters/wardrobe/parts/03_Combat_Trousers_pants.png' at thread -1
+Completed load for: 'res://assets/characters/wardrobe/parts/03_Combat_Trousers.gltf' remapped 'res://assets/characters/wardrobe/parts/03_Combat_Trousers.gltf' at thread -1
+Loading resource: res://assets/characters/v2/parts/04_Cuffs.gltf remapped: res://assets/characters/v2/parts/04_Cuffs.gltf
+Loading resource: res://.godot/imported/04_Cuffs.gltf-e17e48ed20d27483951870e75959428a.scn remapped: res://.godot/imported/04_Cuffs.gltf-e17e48ed20d27483951870e75959428a.scn
+Completed load for: 'res://assets/characters/v2/parts/04_Cuffs.gltf' remapped 'res://assets/characters/v2/parts/04_Cuffs.gltf' at thread -1
+Loading resource: res://assets/characters/v2/parts/05_Equipment_BoneBound__Carrier_Charcoal.gltf remapped: res://assets/characters/v2/parts/05_Equipment_BoneBound__Carrier_Charcoal.gltf
+Loading resource: res://.godot/imported/05_Equipment_BoneBound__Carrier_Charcoal.gltf-d8d0feb9f55ae5ef8d56b62754011e84.scn remapped: res://.godot/imported/05_Equipment_BoneBound__Carrier_Charcoal.gltf-d8d0feb9f55ae5ef8d56b62754011e84.scn
+Loading resource: res://assets/characters/v2/parts/05_Equipment_BoneBound__Carrier_Charcoal_carrier.png remapped: res://assets/characters/v2/parts/05_Equipment_BoneBound__Carrier_Charcoal_carrier.png
+Loading resource: res://.godot/imported/05_Equipment_BoneBound__Carrier_Charcoal_carrier.png-9766043f6a028582a815885ae0aaf081.ctex remapped: res://.godot/imported/05_Equipment_BoneBound__Carrier_Charcoal_carrier.png-9766043f6a028582a815885ae0aaf081.ctex
+Completed load for: 'res://assets/characters/v2/parts/05_Equipment_BoneBound__Carrier_Charcoal_carrier.png' remapped 'res://assets/characters/v2/parts/05_Equipment_BoneBound__Carrier_Charcoal_carrier.png' at thread -1
+Completed load for: 'res://assets/characters/v2/parts/05_Equipment_BoneBound__Carrier_Charcoal.gltf' remapped 'res://assets/characters/v2/parts/05_Equipment_BoneBound__Carrier_Charcoal.gltf' at thread -1
+Loading resource: res://assets/characters/v2/parts/06_Equipment_BoneBound__Uniform_Slate.gltf remapped: res://assets/characters/v2/parts/06_Equipment_BoneBound__Uniform_Slate.gltf
+Loading resource: res://.godot/imported/06_Equipment_BoneBound__Uniform_Slate.gltf-4373b9bcd30df62cab5796d8603e0ecb.scn remapped: res://.godot/imported/06_Equipment_BoneBound__Uniform_Slate.gltf-4373b9bcd30df62cab5796d8603e0ecb.scn
+Loading resource: res://assets/characters/v2/parts/06_Equipment_BoneBound__Uniform_Slate_uniform.png remapped: res://assets/characters/v2/parts/06_Equipment_BoneBound__Uniform_Slate_uniform.png
+Loading resource: res://.godot/imported/06_Equipment_BoneBound__Uniform_Slate_uniform.png-83489cbff36656c635438ef9fe35a0e2.ctex remapped: res://.godot/imported/06_Equipment_BoneBound__Uniform_Slate_uniform.png-83489cbff36656c635438ef9fe35a0e2.ctex
+Completed load for: 'res://assets/characters/v2/parts/06_Equipment_BoneBound__Uniform_Slate_uniform.png' remapped 'res://assets/characters/v2/parts/06_Equipment_BoneBound__Uniform_Slate_uniform.png' at thread -1
+Completed load for: 'res://assets/characters/v2/parts/06_Equipment_BoneBound__Uniform_Slate.gltf' remapped 'res://assets/characters/v2/parts/06_Equipment_BoneBound__Uniform_Slate.gltf' at thread -1
+Loading resource: res://assets/characters/v2/parts/07_Equipment_BoneBound__Matte_Polymer.gltf remapped: res://assets/characters/v2/parts/07_Equipment_BoneBound__Matte_Polymer.gltf
+Loading resource: res://.godot/imported/07_Equipment_BoneBound__Matte_Polymer.gltf-6ee80b96fcbd25743f1f5d8bb37c0808.scn remapped: res://.godot/imported/07_Equipment_BoneBound__Matte_Polymer.gltf-6ee80b96fcbd25743f1f5d8bb37c0808.scn
+Completed load for: 'res://assets/characters/v2/parts/07_Equipment_BoneBound__Matte_Polymer.gltf' remapped 'res://assets/characters/v2/parts/07_Equipment_BoneBound__Matte_Polymer.gltf' at thread -1
+Loading resource: res://assets/characters/v2/parts/08_Equipment_BoneBound.gltf remapped: res://assets/characters/v2/parts/08_Equipment_BoneBound.gltf
+Loading resource: res://.godot/imported/08_Equipment_BoneBound.gltf-ccf7fdddf1173474be712e2de3c54fa2.scn remapped: res://.godot/imported/08_Equipment_BoneBound.gltf-ccf7fdddf1173474be712e2de3c54fa2.scn
+Completed load for: 'res://assets/characters/v2/parts/08_Equipment_BoneBound.gltf' remapped 'res://assets/characters/v2/parts/08_Equipment_BoneBound.gltf' at thread -1
+Loading resource: res://assets/characters/v2/parts/09_Equipment_BoneBound__Pants_Charcoal.gltf remapped: res://assets/characters/v2/parts/09_Equipment_BoneBound__Pants_Charcoal.gltf
+Loading resource: res://.godot/imported/09_Equipment_BoneBound__Pants_Charcoal.gltf-7b7ad7a0c37bc5749c87e85082d6cdce.scn remapped: res://.godot/imported/09_Equipment_BoneBound__Pants_Charcoal.gltf-7b7ad7a0c37bc5749c87e85082d6cdce.scn
+Loading resource: res://assets/characters/v2/parts/09_Equipment_BoneBound__Pants_Charcoal_pants.png remapped: res://assets/characters/v2/parts/09_Equipment_BoneBound__Pants_Charcoal_pants.png
+Loading resource: res://.godot/imported/09_Equipment_BoneBound__Pants_Charcoal_pants.png-bd1e8f65372779ec5b3b6bf9d2dd7e81.ctex remapped: res://.godot/imported/09_Equipment_BoneBound__Pants_Charcoal_pants.png-bd1e8f65372779ec5b3b6bf9d2dd7e81.ctex
+Completed load for: 'res://assets/characters/v2/parts/09_Equipment_BoneBound__Pants_Charcoal_pants.png' remapped 'res://assets/characters/v2/parts/09_Equipment_BoneBound__Pants_Charcoal_pants.png' at thread -1
+Completed load for: 'res://assets/characters/v2/parts/09_Equipment_BoneBound__Pants_Charcoal.gltf' remapped 'res://assets/characters/v2/parts/09_Equipment_BoneBound__Pants_Charcoal.gltf' at thread -1
+Loading resource: res://assets/characters/hold/TrainingRifle_HoldStudy.gltf remapped: res://assets/characters/hold/TrainingRifle_HoldStudy.gltf
+Loading resource: res://.godot/imported/TrainingRifle_HoldStudy.gltf-d7081ce0023cd8177c021211184a344c.scn remapped: res://.godot/imported/TrainingRifle_HoldStudy.gltf-d7081ce0023cd8177c021211184a344c.scn
+Completed load for: 'res://assets/characters/hold/TrainingRifle_HoldStudy.gltf' remapped 'res://assets/characters/hold/TrainingRifle_HoldStudy.gltf' at thread -1
+Loading resource: res://assets/characters/wardrobe/parts/11_Garment_Edge_Details.gltf remapped: res://assets/characters/wardrobe/parts/11_Garment_Edge_Details.gltf
+Loading resource: res://.godot/imported/11_Garment_Edge_Details.gltf-c87049cb8a1a691e6f8cdab0b7e9e6da.scn remapped: res://.godot/imported/11_Garment_Edge_Details.gltf-c87049cb8a1a691e6f8cdab0b7e9e6da.scn
+Loading resource: res://assets/characters/wardrobe/parts/11_Garment_Edge_Details_uniform.png remapped: res://assets/characters/wardrobe/parts/11_Garment_Edge_Details_uniform.png
+Loading resource: res://.godot/imported/11_Garment_Edge_Details_uniform.png-14e2af5dc92410830b8aa4fccf95d85a.ctex remapped: res://.godot/imported/11_Garment_Edge_Details_uniform.png-14e2af5dc92410830b8aa4fccf95d85a.ctex
+Completed load for: 'res://assets/characters/wardrobe/parts/11_Garment_Edge_Details_uniform.png' remapped 'res://assets/characters/wardrobe/parts/11_Garment_Edge_Details_uniform.png' at thread -1
+Completed load for: 'res://assets/characters/wardrobe/parts/11_Garment_Edge_Details.gltf' remapped 'res://assets/characters/wardrobe/parts/11_Garment_Edge_Details.gltf' at thread -1
+Loading resource: res://assets/characters/hold/ready_idle.tres remapped: res://assets/characters/hold/ready_idle.tres
+Completed load for: 'res://assets/characters/hold/ready_idle.tres' remapped 'res://assets/characters/hold/ready_idle.tres' at thread -1
+Loading resource: res://assets/characters/hold/aim_idle.tres remapped: res://assets/characters/hold/aim_idle.tres
+Completed load for: 'res://assets/characters/hold/aim_idle.tres' remapped 'res://assets/characters/hold/aim_idle.tres' at thread -1
+Loading resource: res://assets/characters/hold/walk_ready.tres remapped: res://assets/characters/hold/walk_ready.tres
+Completed load for: 'res://assets/characters/hold/walk_ready.tres' remapped 'res://assets/characters/hold/walk_ready.tres' at thread -1
+Loading resource: res://assets/characters/hold/crouch_ready.tres remapped: res://assets/characters/hold/crouch_ready.tres
+Completed load for: 'res://assets/characters/hold/crouch_ready.tres' remapped 'res://assets/characters/hold/crouch_ready.tres' at thread -1
+Loading resource: res://assets/characters/hold/crouch_walk.tres remapped: res://assets/characters/hold/crouch_walk.tres
+Completed load for: 'res://assets/characters/hold/crouch_walk.tres' remapped 'res://assets/characters/hold/crouch_walk.tres' at thread -1
+Loading resource: res://assets/characters/hold/look_scan.tres remapped: res://assets/characters/hold/look_scan.tres
+Completed load for: 'res://assets/characters/hold/look_scan.tres' remapped 'res://assets/characters/hold/look_scan.tres' at thread -1
+Loading resource: res://assets/characters/hold/crouch_aim.tres remapped: res://assets/characters/hold/crouch_aim.tres
+Completed load for: 'res://assets/characters/hold/crouch_aim.tres' remapped 'res://assets/characters/hold/crouch_aim.tres' at thread -1
+Loading resource: res://assets/characters/hold/kneel_hands_up.tres remapped: res://assets/characters/hold/kneel_hands_up.tres
+Completed load for: 'res://assets/characters/hold/kneel_hands_up.tres' remapped 'res://assets/characters/hold/kneel_hands_up.tres' at thread -1
+Loading resource: res://assets/characters/hold/cuffed_idle.tres remapped: res://assets/characters/hold/cuffed_idle.tres
+Completed load for: 'res://assets/characters/hold/cuffed_idle.tres' remapped 'res://assets/characters/hold/cuffed_idle.tres' at thread -1
+Loading resource: res://assets/characters/hold/finger_articulation.tres remapped: res://assets/characters/hold/finger_articulation.tres
+Completed load for: 'res://assets/characters/hold/finger_articulation.tres' remapped 'res://assets/characters/hold/finger_articulation.tres' at thread -1
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+[PICKUP-PREVIEW] time=6.01666666666665 phase=observe contact_error=inf root=(0.0, 0.0, 0.0)
+[PICKUP-PREVIEW] time=6.33333333333332 phase=rise contact_error=inf root=(0.0, 0.0, 0.0)
+[PICKUP-PREVIEW] time=7.63333333333331 phase=approach contact_error=inf root=(0.0, 0.0, 0.0)
+[PICKUP-PREVIEW] time=8.63333333333334 phase=settle contact_error=inf root=(0.864769, 0.000828, -0.581842)
+[PICKUP-PREVIEW] time=8.88333333333335 phase=kneel contact_error=inf root=(0.868163, 0.000824, -0.581842)
+[PICKUP-PREVIEW] time=9.8333333333334 phase=reach contact_error=inf root=(0.868163, 0.000824, -0.581842)
+[PICKUP-PREVIEW] time=10.5666666666668 phase=grasp contact_error=0.00000067845298 root=(0.868163, 0.000824, -0.581842)
+[PICKUP-PREVIEW] time=10.7500000000001 phase=lift contact_error=0.00000067845298 root=(0.868163, 0.000824, -0.581842)
+[PICKUP-PREVIEW] time=11.6000000000002 phase=support contact_error=0.00000067845298 root=(0.868163, 0.000824, -0.581842)
+[PICKUP-PREVIEW] time=11.9333333333335 phase=stand contact_error=0.00000067845298 root=(0.868163, 0.000824, -0.581842)
+[PICKUP-PREVIEW] time=13.1833333333336 phase=ready contact_error=0.00000067845298 root=(0.868163, 0.000824, -0.581842)
+[PICKUP-PREVIEW] time=13.4666666666669 phase=none contact_error=0.00000067845298 root=(0.868163, 0.000824, -0.581842)
+[PICKUP-PREVIEW] complete state=3 reason=
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Leaked instance: AudioStreamWAV:9223372100524312110 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372129548896191 - Reference count: 1
+Hint: Leaked instances typically happen when nodes are removed from the scene tree (with `remove_child()`) but not freed (with `free()` or `queue_free()`).
+Orphan StringName: Master (static: 0, total: 2)
+StringName: 1 unclaimed string names at exit.

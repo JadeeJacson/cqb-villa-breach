@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AFTERMATH_STOP reason=budget_grounded pool=true center=(-5.304434, 0.004, 0.15088)
+AFTERMATH_STOP reason=budget_grounded pool=true center=(-3.541097, 0.004, -0.133098)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(1.064058, 0.004, 0.159823)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(2.997144, 0.004, -0.15358)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-5.49009, 0.004, 2.673939)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-3.617978, 0.004, 2.310494)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-0.87496, 0.004, 3.293483)
+AFTERMATH_STOP reason=timeout_forced pool=true center=(5.75104, 0.004, 3.275804)
+STRESS_CASE {"deaths":8,"duplicates_ok":8,"errors":[],"final":{"active":0,"active_hard_limit":12,"active_target":6,"corpse_limit":24,"corpses":0,"pools":0,"version":1,"weapons":0},"finite_bounded":true,"live_owned_nodes":0,"max_active":8,"max_kits":8,"max_nodes":842,"measurement":"Engine monitor under isolated sandbox; wall interval includes scheduling/capture, NOT target-GPU certification","memory_after":29578386.0,"memory_before":43185396.0,"mid":{"active":0,"active_hard_limit":12,"active_target":6,"corpse_limit":24,"corpses":8,"pools":8,"version":1,"weapons":8},"nodes_after":12.0,"page":0,"physics_ms_max":88.745,"physics_ms_p50":6.61,"physics_ms_p95":43.592,"reasons":{"budget_grounded":2,"presentation_settled":5,"timeout_forced":1},"requested":8,"wall_interval_ms_p95":20.791}
+AFTERMATH_STOP reason=budget_grounded pool=true center=(3.073363, 0.004, -0.293102)
+AFTERMATH_STOP reason=budget_grounded pool=true center=(5.667375, 0.004, 3.340415)
+AFTERMATH_STOP reason=budget_grounded pool=true center=(-5.32927, 0.004, 2.637874)
+AFTERMATH_STOP reason=budget_grounded pool=true center=(-3.497239, 0.004, 2.186107)
+AFTERMATH_STOP reason=budget_grounded pool=true center=(-0.933134, 0.004, 5.837673)
+AFTERMATH_STOP reason=budget_grounded pool=true center=(1.273502, 0.004, 2.728779)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(3.129645, 0.004, 2.205632)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(5.664425, 0.004, 5.837967)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-0.93473, 0.004, 8.340377)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-5.296611, 0.004, 5.211154)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-3.492362, 0.004, 4.684647)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(1.247405, 0.004, 5.230221)
+STRESS_CASE {"deaths":16,"duplicates_ok":16,"errors":[],"final":{"active":0,"active_hard_limit":12,"active_target":6,"corpse_limit":24,"corpses":0,"pools":0,"version":1,"weapons":0},"finite_bounded":true,"live_owned_nodes":0,"max_active":12,"max_kits":16,"max_nodes":1688,"measurement":"Engine monitor under isolated sandbox; wall interval includes scheduling/capture, NOT target-GPU certification","memory_after":29999438.0,"memory_before":49074848.0,"mid":{"active":0,"active_hard_limit":12,"active_target":6,"corpse_limit":24,"corpses":16,"pools":12,"version":1,"weapons":16},"nodes_after":12.0,"page":1,"physics_ms_max":375.552,"physics_ms_p50":6.031,"physics_ms_p95":375.552,"reasons":{"budget_forced":4,"budget_grounded":6,"presentation_settled":6},"requested":16,"wall_interval_ms_p95":20.779}
+AFTERMATH_STOP reason=budget_grounded pool=true center=(-5.301825, 0.004, 5.209946)
+AFTERMATH_STOP reason=budget_grounded pool=true center=(-3.493792, 0.004, 4.681885)
+AFTERMATH_STOP reason=budget_grounded pool=true center=(-0.934639, 0.004, 8.337836)
+AFTERMATH_STOP reason=budget_grounded pool=true center=(1.256135, 0.004, 5.231497)
+AFTERMATH_STOP reason=budget_grounded pool=true center=(3.124632, 0.004, 4.682806)
+AFTERMATH_STOP reason=budget_grounded pool=true center=(5.66536, 0.004, 8.337832)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-5.338262, 0.004, 7.650159)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-3.507405, 0.004, 7.175828)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-0.934763, 0.004, 10.84044)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(1.259319, 0.004, 7.657756)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(5.665258, 0.004, 10.84041)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(3.148643, 0.004, 7.225232)
+STRESS_CASE {"deaths":24,"duplicates_ok":24,"errors":[],"final":{"active":0,"active_hard_limit":12,"active_target":6,"corpse_limit":12,"corpses":0,"pools":0,"version":1,"weapons":0},"finite_bounded":true,"live_owned_nodes":0,"max_active":12,"max_kits":12,"max_nodes":2316,"measurement":"Engine monitor under isolated sandbox; wall interval includes scheduling/capture, NOT target-GPU certification","memory_after":30482490.0,"memory_before":55219212.0,"mid":{"active":0,"active_hard_limit":12,"active_target":6,"corpse_limit":12,"corpses":12,"pools":12,"version":1,"weapons":12},"nodes_after":12.0,"page":2,"physics_ms_max":566.6,"physics_ms_p50":1.076,"physics_ms_p95":206.058,"reasons":{"budget_forced":12,"budget_grounded":6,"presentation_settled":6},"requested":24,"wall_interval_ms_p95":20.773}
+DEATH_STRESS 31 checks / 0 failures

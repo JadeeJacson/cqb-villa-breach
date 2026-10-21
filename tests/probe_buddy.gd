@@ -468,7 +468,7 @@ func _rebel_case() -> void:
 
 
 func _tick_rebel_sync() -> void:
-    if _rebel_stage == 4:
+    if _rebel_stage in [4,5]:
         return # asynchronous physics-commit wait is already in progress
     var reb := _rebel_ref
     if _rebel_stage == 0:
@@ -481,10 +481,22 @@ func _tick_rebel_sync() -> void:
         if reb._rig.restraint.phase() != "surrender_hold":return
         var rifle: RigidBody3D = reb._gun_world
         if is_instance_valid(rifle):
-            rifle.freeze = true;rifle.linear_velocity = Vector3.ZERO;rifle.angular_velocity = Vector3.ZERO
-            # Deterministic nearby prop setup before traversal, never moving the
-            # actor or prop while the actual pickup action is in progress.
-            rifle.global_transform = Transform3D(Basis(Vector3.UP, reb.rotation.y), reb.global_position - reb.global_basis.z * .5 + Vector3.UP * .12)
+            rifle.linear_velocity = Vector3.ZERO;rifle.angular_velocity = Vector3.ZERO
+            # The shipped floor may sit above the actor's authored spawn origin.
+            # Position the actual collider on real support, then let PhysicsServer
+            # settle it BEFORE claiming. Never embed an origin-based .12m fixture.
+            var point:=reb.global_position-reb.global_basis.z*.5
+            var floor_query:=PhysicsRayQueryParameters3D.create(point+Vector3.UP*.8,point-Vector3.UP*.8,1|4,[reb.get_rid(),rifle.get_rid()])
+            var support:Dictionary=_space.intersect_ray(floor_query)
+            var basis:=Basis(Vector3.UP,reb.rotation.y)
+            if not support.is_empty():
+                point.y=support.position.y+.30
+                print("[BUDDY-PICKUP-SUPPORT] real_ground=",support.position," actor=",reb.global_position)
+            else:point.y+=.6
+            rifle.global_transform=Transform3D(basis,point)
+            rifle.freeze=false;rifle.sleeping=false
+            _rebel_stage=5
+            for frame in 180:await get_tree().physics_frame
         reb._rebel()
         _rebel_stage = 2
         _t = 0
@@ -492,7 +504,7 @@ func _tick_rebel_sync() -> void:
         reb._update_rig(1.0 / 60.0)
         if reb._rig.pickup.active():reb._tick_weapon_pickup(1.0 / 60.0)
         if reb.state != Enemy.State.COMBAT and _t < 1000 and reb._rig.pickup.active():return
-        print("[BUDDY-REAL-PICKUP] state=",reb.state," reason=",reb._rig.pickup.reason)
+        print("[BUDDY-REAL-PICKUP] state=",reb.state," reason=",reb._rig.pickup.reason," separation=",reb._rig.pickup.support_separation)
         _rebel_stage = 4
         await get_tree().physics_frame
         await get_tree().physics_frame
@@ -771,4 +783,4 @@ func _finish() -> void:
     GameState.career = _career_backup
     GameState.save_settings()
     print("[PROBE] 断言 %d 项，失败 %d 项" % [_checks, _errors])
-    get_tree().quit(_errors)
+    AudioManager.request_quit(_errors)

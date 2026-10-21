@@ -4,6 +4,8 @@ const MASS_KG := 3.2
 const OUTWARD_SPEED := 1.1
 const UP_SPEED := 0.65
 var elapsed := 0.0
+var registry_owned:=false
+var standalone_lifetime_seconds:=20.0
 var source_vertex_count := 0
 var launch_velocity := Vector3.ZERO
 var launch_spin := Vector3.ZERO
@@ -80,7 +82,7 @@ static func release(actor: Node3D, world: Node3D, velocity: Vector3, seed_value:
     body.angular_damp=.8
     var material := PhysicsMaterial.new()
     material.friction=.7
-    material.bounce=.08
+    material.bounce=.025
     body.physics_material_override=material
     var visual := MeshInstance3D.new()
     visual.mesh=baked
@@ -105,6 +107,10 @@ static func release(actor: Node3D, world: Node3D, velocity: Vector3, seed_value:
     for source:MeshInstance3D in sources:source.visible=false
     return body
 
+func set_registry_owned(value:bool=true)->void:
+    registry_owned=value
 func _physics_process(delta:float)->void:
+    if not is_finite(delta) or delta<=0:return
     elapsed+=delta
-    if elapsed>=20.0:queue_free()
+    # A scene registry owns gun/corpse/pool lifetime together; legacy standalone TTL stays.
+    if not registry_owned and standalone_lifetime_seconds>0 and elapsed>=standalone_lifetime_seconds:queue_free()

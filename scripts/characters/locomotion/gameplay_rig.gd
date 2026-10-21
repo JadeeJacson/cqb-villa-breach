@@ -9,6 +9,8 @@ const WeaponPickup=preload("res://scripts/characters/actions/weapon_pickup.gd")
 const Restraint=preload("res://scripts/characters/actions/restraint_timeline.gd")
 const RestraintPose=preload("res://scripts/characters/actions/restraint_pose.gd")
 const UpperBody=preload("res://scripts/characters/locomotion/tactical_upper_body.gd")
+const TacticalAction=preload("res://scripts/characters/actions/tactical_action.gd")
+const DeathHandoff=preload("res://scripts/characters/actions/death_handoff.gd")
 const PORTS={"Hips":"pelvis","Spine":"spine01","Chest":"spine02","Neck":"neck01","Head":"head", "Shoulder_L":"clavicle.L","Shoulder_R":"clavicle.R", "UpperArm_L":"upperarm01.L","UpperArm_R":"upperarm01.R", "LowerArm_L":"lowerarm01.L","LowerArm_R":"lowerarm01.R", "Hand_L":"wrist.L","Hand_R":"wrist.R", "Thigh_L":"upperleg01.L","Thigh_R":"upperleg01.R", "Shin_L":"lowerleg01.L","Shin_R":"lowerleg01.R", "Foot_L":"foot.L","Foot_R":"foot.R"}
 const ENDS={"UpperArm_L":"lowerarm01.L","UpperArm_R":"lowerarm01.R","LowerArm_L":"wrist.L","LowerArm_R":"wrist.R","Thigh_L":"lowerleg01.L","Thigh_R":"lowerleg01.R","Shin_L":"foot.L","Shin_R":"foot.R"}
 static var _material_cache:Dictionary={}
@@ -42,6 +44,8 @@ var gesture_safe:=false
 var turn=TurnInPlace.new()
 var restraint=Restraint.new()
 var pickup=WeaponPickup.new()
+var tactical=TacticalAction.new()
+var death_handoff=DeathHandoff.new()
 var restraint_pose=RestraintPose.new()
 var _toss_rng:=RandomNumberGenerator.new()
 var _restraint_entry:Array[Transform3D]=[]
@@ -60,6 +64,18 @@ func initialize_hostage() -> void:
     restraint.initialize_hostage();_capture_restraint()
 func rescue_hostage() -> void:restraint.rescue_hostage()
 func cancel_restraint() -> void:restraint.interrupt()
+func begin_door_transition(side:float) -> bool:return tactical.begin_threshold(side)
+func begin_supported_yield(side:float,amount:float=1.0) -> bool:return tactical.begin_yield(side,amount)
+func react_to_pressure(side:float,amount:float) -> bool:return tactical.react_to_pressure(side,amount)
+func cancel_tactical_action() -> void:tactical.cancel()
+func make_death_handoff(hit_position:Vector3,hit_direction:Vector3,impulse_ns:float,part:String,head:bool,seed:int) -> Dictionary:
+    var body:=get_parent() as CharacterBody3D
+    var velocity:=body.velocity if body!=null else Vector3.ZERO
+    return death_handoff.make_context(velocity,hit_position,hit_direction,impulse_ns,part,head,seed)
+func mark_death_handoff_presented(serial:int) -> bool:
+    var accepted:=death_handoff.mark_presented(serial)
+    if accepted:tactical.cancel();cue.kind="none";cue.has_hand=false;turn.reset()
+    return accepted
 func _apply_restraint(delta:float) -> void:
     restraint.advance(delta)
     if restraint.mode=="surrender" and restraint.clock<=Restraint.RELEASE_TIME:
@@ -162,7 +178,7 @@ func update(delta:float,speed:float) -> void:
                 elif child is MeshInstance3D:child.visible=false
     var body:=get_parent() as CharacterBody3D
     var local_velocity:=body.global_basis.inverse()*body.velocity if body!=null else Vector3.ZERO
-    var crouched:=crouch>.45
+    var crouched:bool=crouch>.45 and not restraint.bound
     var wanted:=Actor.resolve_direction(Vector2(local_velocity.x,local_velocity.z),crouched,speed>1.85)
     if speed<.08:wanted="crouch_idle" if crouched else "idle"
     # Resolve direction by bearing, not by rounding slow movement metres/second.
@@ -172,7 +188,7 @@ func update(delta:float,speed:float) -> void:
     movement=wanted
     var special:=""
     if pickup.active() and pickup.phase!="approach":special="__pickup__"
-    elif restraint.mode!="none" and not (restraint.mode=="standing_bound" and speed>.08):special="__restraint__"
+    elif restraint.mode not in ["none","standing_bound"]:special="__restraint__"
     elif pose_name()=="kneel":special="kneel_hands_up"
     elif pose_name()=="cuffed":special="cuffed_idle"
     elif pose_name()=="downed":special="crouch_ready"
@@ -187,20 +203,21 @@ func update(delta:float,speed:float) -> void:
         var native_speed:float=Actor.MOTIONS.get(wanted,{}).get("speed",0.0)
         actor.animation_player.speed_scale=speed/native_speed if native_speed>.01 else 1.0
     actor.animation_player.advance(delta)
+    tactical.advance(delta,special!="" or restraint.bound or pickup.active())
     cue.advance(delta,ack_safe and special=="",gesture_safe and speed<.30)
     recoil=move_toward(recoil,0.0,delta*9.0)
     flinch=move_toward(flinch,0.0,delta*6.0)
     var sk:Skeleton3D=actor.skeleton
-    _aim_mix=move_toward(_aim_mix,1.0 if pose_name()=="aim" else 0.0,delta*6.0)
+    _aim_mix=move_toward(_aim_mix,1.0 if pose_name()=="aim" and not restraint.bound else 0.0,delta*6.0)
     # Exact critically damped response: zero velocity at rest, soft entry/exit,
     # frame-rate-independent and continuous through left/right reversals.
-    var lean_target:=clampf(lean,-1.0,1.0)
+    var lean_target:=0.0 if restraint.bound else clampf(lean,-1.0,1.0)
     var lean_error:=_lean_mix-lean_target
     var lean_step:=(_lean_velocity+18.0*lean_error)*delta
     var lean_decay:=exp(-18.0*delta)
     _lean_velocity=(_lean_velocity-18.0*lean_step)*lean_decay
     _lean_mix=lean_target+(lean_error+lean_step)*lean_decay
-    _pitch_mix=lerpf(_pitch_mix,deg_to_rad(clampf(aim_pitch,-45.0,45.0)),1.0-exp(-delta*10.0))
+    _pitch_mix=lerpf(_pitch_mix,0.0 if restraint.bound else deg_to_rad(clampf(aim_pitch,-45.0,45.0)),1.0-exp(-delta*10.0))
     if special=="":
         # Add ready->aim upper-body local deltas after locomotion, preserving legs.
         var rest_ready:Array=actor.pose_cache.crouch_ready if crouched else _ready_pose
@@ -217,7 +234,7 @@ func update(delta:float,speed:float) -> void:
         sk.force_update_all_bone_transforms()
         # Neutral correction is faded out while moving; crouch/lean/restraint
         # keep their authored paths. Apply BEFORE contact/weapon/turn solvers.
-        UpperBody.natural_stand(sk,(1.0-smoothstep(.04,.35,speed))*(1.0-clampf(crouch,0,1)) if not crouched else 0.0)
+        UpperBody.natural_stand(sk,(1.0-smoothstep(.04,.35,speed))*(1.0-(0.0 if restraint.bound else clampf(crouch,0,1))) if not crouched else 0.0)
         Actor.lower_right_elbow(sk)
         var right:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
         Solver.arm(sk,"L",right*actor.support_grip,Solver.point(sk,"lowerarm01.L"))
@@ -226,6 +243,7 @@ func update(delta:float,speed:float) -> void:
         _run_carry=lerpf(_run_carry,run_target,1.0-exp(-delta*10.0))
         var phase:float=actor.animation_player.current_animation_position/maxf(actor.animation_player.current_animation_length,.001)
         UpperBody.weapon_carry(sk,actor.support_grip,_carry_ready,_run_carry,phase,-_pitch_mix,_butt_in_hand)
+        tactical.apply_current(sk,actor.support_grip)
         Actor.lean_from_waist(sk,-_lean_mix*deg_to_rad(35.0))
         turn.apply(sk,body.global_transform if body!=null else global_transform,delta,speed,crouched)
         _contact_feet(body,sk)
@@ -233,7 +251,7 @@ func update(delta:float,speed:float) -> void:
         UpperBody.aim_head_toward_weapon(sk,_aim_mix)
         cue.apply_arm(sk)
     if special!="":turn.reset()
-    if restraint.mode=="standing_bound" and speed>.08:
+    if restraint.mode=="standing_bound":
         restraint_pose.bind_hands(sk)
     elif restraint.mode!="none":_apply_restraint(delta)
     if pickup.active():pickup.apply(self)
@@ -242,6 +260,7 @@ func update(delta:float,speed:float) -> void:
     if get_parent() is Hostage:
         for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=false
     _sync_ports()
+    death_handoff.capture(sk,body.velocity if body!=null else Vector3.ZERO,delta)
     if _muzzle!=null:
         var wrist:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
         _muzzle.global_position=sk.to_global(wrist*_muzzle_in_hand)
@@ -300,7 +319,17 @@ func _sync_ports() -> void:
                 var shape:=cs.shape.duplicate() as BoxShape3D;shape.size.y=a.distance_to(b)+.035;cs.shape=shape
             elif port=="Head":cs.position.y=.04
         _configured_boxes=true
+    # Node3D notifications are deferred; hitscan can run later in THIS physics
+    # step. Commit native joint/Area/shape transforms before exposing the pose.
+    # Do not wait for a render frame or ask PhysicsServer to move the actor.
+    if get_parent().has_meta("hitboxes"):
+        for area:Area3D in get_parent().get_meta("hitboxes"):
+            if not is_instance_valid(area):continue
+            area.force_update_transform()
+            for child:Node in area.get_children():
+                if child is CollisionShape3D:child.force_update_transform()
 func _exit_tree() -> void:
+    tactical.cancel();death_handoff.reset()
     if pickup.active():pickup.abort("owner_removed")
     if actor!=null and actor.animation_player!=null:
         # The primary head's imported RESET tracks must release their targets

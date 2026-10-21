@@ -9,6 +9,11 @@ func ok(value:bool,label:String) -> void:
 func _ready() -> void:run.call_deferred()
 func run() -> void:
     seed(20261020);Effects.level_root=self
+    # Near-pickup fixtures must have real ground support, just like production.
+    var floor_body:=StaticBody3D.new();floor_body.collision_layer=1
+    var shape:=CollisionShape3D.new();var box:=BoxShape3D.new();box.size=Vector3(30,.2,30);shape.shape=box;shape.position.y=-.1
+    floor_body.add_child(shape);add_child(floor_body)
+    await get_tree().physics_frame
     var body:=Enemy.new();add_child(body);body.set_process(false);body.set_physics_process(false)
     var rig=body._rig;var sk:Skeleton3D=rig.actor.skeleton
     for i in 60:body._update_rig(1.0/60)
@@ -75,7 +80,10 @@ func run() -> void:
     rebel_drop.global_position=rebel.global_position+Vector3(5.5,.1,0)
     rebel._rebel()
     ok(rebel.state==Enemy.State.SURRENDER and not rebel._gun.visible and not rebel._rig.pickup.active(),"rebellion cannot retrieve an out-of-range weapon by teleport")
-    rebel_drop.global_position=rebel.global_position+Vector3(.3,.1,0)
+    rebel_drop.global_position=rebel.global_position+Vector3(.3,.6,0)
+    rebel_drop.freeze=false;rebel_drop.sleeping=false
+    rebel_drop.linear_velocity=Vector3.ZERO;rebel_drop.angular_velocity=Vector3.ZERO
+    for frame in 180:await get_tree().physics_frame
     rebel._rebel();rebel._update_rig(.016)
     ok(rebel.state==Enemy.State.SURRENDER and rebel._rig.pickup.phase=="observe" and not rebel._gun.visible and not rebel_drop.is_queued_for_deletion(),"nearby rebellion starts physical intent instead of instant armed combat")
     rebel._cancel_weapon_pickup("test_cleanup")
@@ -105,4 +113,4 @@ func run() -> void:
     for i in 40:h._rig.update(1.0/60,1.55)
     ok(h._rig.restraint.bound and S.point(hsk,"wrist.R").distance_to(S.point(hsk,"wrist.L"))<.17,"escort locomotion keeps hands behind together")
     h.free()
-    print("[RESTRAINT-INTEGRATION] checks=%d failed=%d"%[checks,failed]);get_tree().quit(failed)
+    print("[RESTRAINT-INTEGRATION] checks=%d failed=%d"%[checks,failed]);AudioManager.request_quit(failed)

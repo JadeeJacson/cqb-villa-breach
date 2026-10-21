@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+RELEASE_FINAL seed=-1 pelvis=(-0.284733, 0.165636, 0.104509) head=(0.144781, 0.169549, 0.585802) reason=timeout_forced
+RELEASE_FINAL seed=100 pelvis=(-0.14153, 0.110344, 0.11313) head=(-0.026087, 0.132011, 0.74259) reason=timeout_forced
+RELEASE_FINAL seed=101 pelvis=(-0.272113, 0.108467, 0.080277) head=(-0.039082, 0.170005, 0.654326) reason=timeout_forced
+RELEASE_FINAL seed=102 pelvis=(-0.269102, 0.10936, 0.05953) head=(-0.078177, 0.121352, 0.665965) reason=timeout_forced
+RELEASE_SPREAD 0.13466501235962
+DEATH_RELEASE 1432 checks / 0 failures

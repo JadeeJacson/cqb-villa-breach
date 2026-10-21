@@ -210,7 +210,7 @@ func run() -> void:
     AudioManager.stop_all()
     await get_tree().create_timer(0.1).timeout
     print("[BLOOD] checks=%d failed=%d" % [checks, failed])
-    get_tree().quit(failed)
+    AudioManager.request_quit(failed)
 
 func integration() -> void:
     var p := Player.new()

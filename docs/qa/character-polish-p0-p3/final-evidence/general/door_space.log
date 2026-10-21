@@ -1,0 +1,67 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   closed opening center matches physical leaf, parent yaw 0.00
+  OK   authored closed center transforms with parent, yaw 0.00
+  OK   both side labels follow physical closed normal, yaw 0.00
+  OK   push direction follows world normal, yaw 0.00
+  OK   pull is opposite push in transformed world, yaw 0.00
+  OK   moving tip matches actual transformed body, yaw 0.00
+  OK   opening center stays closed-frame while leaf moves, yaw 0.00
+  OK   peek/throw slot points through physical gap, yaw 0.00
+  OK   tripwire fixture armed, yaw 0.00
+  OK   wire visual lies at authored closed-frame location, yaw 0.00
+  OK   wire visual spans physical opening, not double-rotated, yaw 0.00
+  OK   tripwire rule position uses same closed frame, yaw 0.00
+  OK   stationary wire does not swing with door leaf, yaw 0.00
+  OK   oriented trigger includes body along wire, yaw 0.00
+  OK   oriented trigger excludes off-strip body, yaw 0.00
+  OK   handle grenade rule position matches visual anchor, yaw 0.00
+  OK   closed opening center matches physical leaf, parent yaw 1.57
+  OK   authored closed center transforms with parent, yaw 1.57
+  OK   both side labels follow physical closed normal, yaw 1.57
+  OK   push direction follows world normal, yaw 1.57
+  OK   pull is opposite push in transformed world, yaw 1.57
+  OK   moving tip matches actual transformed body, yaw 1.57
+  OK   opening center stays closed-frame while leaf moves, yaw 1.57
+  OK   peek/throw slot points through physical gap, yaw 1.57
+  OK   tripwire fixture armed, yaw 1.57
+  OK   wire visual lies at authored closed-frame location, yaw 1.57
+  OK   wire visual spans physical opening, not double-rotated, yaw 1.57
+  OK   tripwire rule position uses same closed frame, yaw 1.57
+  OK   stationary wire does not swing with door leaf, yaw 1.57
+  OK   oriented trigger includes body along wire, yaw 1.57
+  OK   oriented trigger excludes off-strip body, yaw 1.57
+  OK   handle grenade rule position matches visual anchor, yaw 1.57
+  OK   closed opening center matches physical leaf, parent yaw -1.57
+  OK   authored closed center transforms with parent, yaw -1.57
+  OK   both side labels follow physical closed normal, yaw -1.57
+  OK   push direction follows world normal, yaw -1.57
+  OK   pull is opposite push in transformed world, yaw -1.57
+  OK   moving tip matches actual transformed body, yaw -1.57
+  OK   opening center stays closed-frame while leaf moves, yaw -1.57
+  OK   peek/throw slot points through physical gap, yaw -1.57
+  OK   tripwire fixture armed, yaw -1.57
+  OK   wire visual lies at authored closed-frame location, yaw -1.57
+  OK   wire visual spans physical opening, not double-rotated, yaw -1.57
+  OK   tripwire rule position uses same closed frame, yaw -1.57
+  OK   stationary wire does not swing with door leaf, yaw -1.57
+  OK   oriented trigger includes body along wire, yaw -1.57
+  OK   oriented trigger excludes off-strip body, yaw -1.57
+  OK   handle grenade rule position matches visual anchor, yaw -1.57
+  OK   closed opening center matches physical leaf, parent yaw 3.14
+  OK   authored closed center transforms with parent, yaw 3.14
+  OK   both side labels follow physical closed normal, yaw 3.14
+  OK   push direction follows world normal, yaw 3.14
+  OK   pull is opposite push in transformed world, yaw 3.14
+  OK   moving tip matches actual transformed body, yaw 3.14
+  OK   opening center stays closed-frame while leaf moves, yaw 3.14
+  OK   peek/throw slot points through physical gap, yaw 3.14
+  OK   tripwire fixture armed, yaw 3.14
+  OK   wire visual lies at authored closed-frame location, yaw 3.14
+  OK   wire visual spans physical opening, not double-rotated, yaw 3.14
+  OK   tripwire rule position uses same closed frame, yaw 3.14
+  OK   stationary wire does not swing with door leaf, yaw 3.14
+  OK   oriented trigger includes body along wire, yaw 3.14
+  OK   oriented trigger excludes off-strip body, yaw 3.14
+  OK   handle grenade rule position matches visual anchor, yaw 3.14
+[DOOR-SPACE] checks=64 failed=0

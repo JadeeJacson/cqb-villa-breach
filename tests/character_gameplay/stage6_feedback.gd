@@ -88,4 +88,4 @@ func run() -> void:
     if is_instance_valid(gun):gun.free()
     e.free();b.free();Effects.level_root=null
     await get_tree().process_frame
-    print("[STAGE6-FEEDBACK] checks=%d failed=%d"%[checks,failed]);get_tree().quit(failed)
+    print("[STAGE6-FEEDBACK] checks=%d failed=%d"%[checks,failed]);AudioManager.request_quit(failed)

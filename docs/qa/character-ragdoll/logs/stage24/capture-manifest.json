@@ -1,0 +1,21 @@
+{
+  "engine": "4.7.2",
+  "physics_hz": 60,
+  "capture_every_steps": 6,
+  "duration_ms": 18000,
+  "seeds": [
+    100,
+    101,
+    102
+  ],
+  "left": "stage23 tuning",
+  "right": "stage24 staged/2.8 bias",
+  "files": {
+    "scripts/characters/ragdoll/death_release.gd": "44e880f30c67aabe41607f27acadb962ba302dadd906eb8a33eeb68f5bd3ded5",
+    "scripts/characters/ragdoll/character_ragdoll.gd": "6c16dab246f5706c0dcd6fb6da5e402214295054bf5b3360f91dc1bf4191c7da",
+    "scripts/characters/ragdoll/death_release_showcase.gd": "1314859e8a7b224aa98f733e75d039c87c213bbf8b5c78b09990dc15e00ae3a8",
+    "tests/ragdoll/verify_death_release.gd": "a0cb9813125a27b84fe83ebbe85b5f2668726800c3e1483272e50c288804e6da",
+    "tests/ragdoll/verify_release_staging.gd": "e36d028f7ebbd29f7c4e65c2ffb49b7b0a1dc214ec853c19a85ca83f564fcf99",
+    "tools/qa/run_death_systems.py": "ccbd2e1bbe501d3b44d622d001f4c5e2fc090e502d084d39625369c4f104df33"
+  }
+}
