@@ -28,13 +28,14 @@ const MAG_INSTALLED:=Vector3(0,-0.04,-0.108)
 const HOOK_PIVOT:=Vector3(0,0.030,-0.137)
 const WELL_PIVOT:=Vector3(0,0.02,-0.108)
 const CANCEL_RATE:=1.0 # reverse at authored speed so R7 continuity also holds while unwinding
-# P2.5 W1: keep the rifle low-right during the reload so the centre of the screen stays open
-# (was ROLL 0.40 / YAW 0.50 / LIFT(-0.06,0.09,-0.12): rifle lay across the screen centre, ~44% of the
-# central 40%x40% window occluded; now ~22%, same as hip idle). Marker times and contacts unchanged.
-static var ROLL:=0.32
+# P2.5 W1: keep the rifle low-right during the reload so the centre of the screen stays open AND both hands
+# stay in frame (was ROLL 0.40 / YAW 0.50 / LIFT(-0.06,0.09,-0.12): ~44% of the central 40%x40% window
+# occluded; first attempt LIFT z -0.04 cleared the centre but pushed both wrists out of the bottom edge).
+# Now ~22% centre occlusion (hip idle ~18%), wrist screen-v <= 0.84 in the key windows. Markers/contacts unchanged.
+static var ROLL:=0.40
 static var PITCH:=0.0
-static var YAW:=0.20
-static var LIFT:=Vector3(-0.03,0.02,-0.04)
+static var YAW:=0.35
+static var LIFT:=Vector3(-0.04,0.04,-0.22)
 
 static func seated() -> Transform3D:
     return Transform3D(Basis.IDENTITY,MAG_INSTALLED)
