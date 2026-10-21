@@ -1,0 +1,35 @@
+{
+  "stage": "pass6 collar redesign",
+  "bones": 164,
+  "authoring_bone_matrices_unchanged": true,
+  "unweighted_vertices": 0,
+  "previous_collar_objects_removed": [
+    "P3_Collar_TopSeam",
+    "P3_Continuous_StandCollar",
+    "P4_Collar_ZipTape_-0.0042",
+    "P4_Collar_ZipTape_0.0042",
+    "P4_ZipPull",
+    "P4_ZipSlider",
+    "P4_ZipTooth_0",
+    "P4_ZipTooth_1",
+    "P4_ZipTooth_2",
+    "P4_ZipTooth_3",
+    "P4_ZipTooth_4",
+    "P4_ZipTooth_5",
+    "P4_ZipTooth_6",
+    "P4_ZipTooth_7",
+    "P4_ZipTooth_8",
+    "P4_ZipTooth_9",
+    "P4_ZipTopStop"
+  ],
+  "collar_style": "low open-front tactical stand collar",
+  "front_gap_angle_degrees": 44.11775022507339,
+  "collar_height_m": 0.030000000000000027,
+  "measured_clearance_m": 0.007,
+  "zipper_below_open_collar": true,
+  "not_verified": [
+    "Godot ragdoll/gameplay clipping",
+    "final visual acceptance"
+  ],
+  "visible_triangles": 316190
+}

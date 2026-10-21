@@ -1,0 +1,30 @@
+{
+  "collar_mesh_vertices": 640,
+  "collar_mesh_faces": 638,
+  "nonmanifold_edges": 0,
+  "degenerate_faces": 0,
+  "world_bounds_m": {
+    "x": [
+      -0.0877656564116478,
+      0.08776559680700302
+    ],
+    "y": [
+      -0.03623121231794357,
+      0.10317796468734741
+    ],
+    "z": [
+      1.5307446718215942,
+      1.5627132654190063
+    ]
+  },
+  "mirror_difference_mean_m": 3.350543363598321e-08,
+  "mirror_difference_max_m": 2.656474185885052e-07,
+  "render_views_checked_for_output": [
+    "front",
+    "left_threequarter",
+    "right_threequarter",
+    "full_body"
+  ],
+  "render_files_nonempty": true,
+  "passed": true
+}
