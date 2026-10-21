@@ -9,6 +9,7 @@ const WeaponPickup=preload("res://scripts/characters/actions/weapon_pickup.gd")
 const Restraint=preload("res://scripts/characters/actions/restraint_timeline.gd")
 const RestraintPose=preload("res://scripts/characters/actions/restraint_pose.gd")
 const UpperBody=preload("res://scripts/characters/locomotion/tactical_upper_body.gd")
+const TacticalAction=preload("res://scripts/characters/actions/tactical_action.gd")
 const PORTS={"Hips":"pelvis","Spine":"spine01","Chest":"spine02","Neck":"neck01","Head":"head", "Shoulder_L":"clavicle.L","Shoulder_R":"clavicle.R", "UpperArm_L":"upperarm01.L","UpperArm_R":"upperarm01.R", "LowerArm_L":"lowerarm01.L","LowerArm_R":"lowerarm01.R", "Hand_L":"wrist.L","Hand_R":"wrist.R", "Thigh_L":"upperleg01.L","Thigh_R":"upperleg01.R", "Shin_L":"lowerleg01.L","Shin_R":"lowerleg01.R", "Foot_L":"foot.L","Foot_R":"foot.R"}
 const ENDS={"UpperArm_L":"lowerarm01.L","UpperArm_R":"lowerarm01.R","LowerArm_L":"wrist.L","LowerArm_R":"wrist.R","Thigh_L":"lowerleg01.L","Thigh_R":"lowerleg01.R","Shin_L":"foot.L","Shin_R":"foot.R"}
 static var _material_cache:Dictionary={}
@@ -42,6 +43,7 @@ var gesture_safe:=false
 var turn=TurnInPlace.new()
 var restraint=Restraint.new()
 var pickup=WeaponPickup.new()
+var tactical=TacticalAction.new()
 var restraint_pose=RestraintPose.new()
 var _toss_rng:=RandomNumberGenerator.new()
 var _restraint_entry:Array[Transform3D]=[]
@@ -60,6 +62,10 @@ func initialize_hostage() -> void:
     restraint.initialize_hostage();_capture_restraint()
 func rescue_hostage() -> void:restraint.rescue_hostage()
 func cancel_restraint() -> void:restraint.interrupt()
+func begin_door_transition(side:float) -> bool:return tactical.begin_threshold(side)
+func begin_supported_yield(side:float,amount:float=1.0) -> bool:return tactical.begin_yield(side,amount)
+func react_to_pressure(side:float,amount:float) -> bool:return tactical.react_to_pressure(side,amount)
+func cancel_tactical_action() -> void:tactical.cancel()
 func _apply_restraint(delta:float) -> void:
     restraint.advance(delta)
     if restraint.mode=="surrender" and restraint.clock<=Restraint.RELEASE_TIME:
@@ -187,6 +193,7 @@ func update(delta:float,speed:float) -> void:
         var native_speed:float=Actor.MOTIONS.get(wanted,{}).get("speed",0.0)
         actor.animation_player.speed_scale=speed/native_speed if native_speed>.01 else 1.0
     actor.animation_player.advance(delta)
+    tactical.advance(delta,special!="" or restraint.bound or pickup.active())
     cue.advance(delta,ack_safe and special=="",gesture_safe and speed<.30)
     recoil=move_toward(recoil,0.0,delta*9.0)
     flinch=move_toward(flinch,0.0,delta*6.0)
@@ -226,6 +233,7 @@ func update(delta:float,speed:float) -> void:
         _run_carry=lerpf(_run_carry,run_target,1.0-exp(-delta*10.0))
         var phase:float=actor.animation_player.current_animation_position/maxf(actor.animation_player.current_animation_length,.001)
         UpperBody.weapon_carry(sk,actor.support_grip,_carry_ready,_run_carry,phase,-_pitch_mix,_butt_in_hand)
+        TacticalAction.apply(sk,tactical.sample(),actor.support_grip)
         Actor.lean_from_waist(sk,-_lean_mix*deg_to_rad(35.0))
         turn.apply(sk,body.global_transform if body!=null else global_transform,delta,speed,crouched)
         _contact_feet(body,sk)
@@ -310,6 +318,7 @@ func _sync_ports() -> void:
             for child:Node in area.get_children():
                 if child is CollisionShape3D:child.force_update_transform()
 func _exit_tree() -> void:
+    tactical.cancel()
     if pickup.active():pickup.abort("owner_removed")
     if actor!=null and actor.animation_player!=null:
         # The primary head's imported RESET tracks must release their targets
