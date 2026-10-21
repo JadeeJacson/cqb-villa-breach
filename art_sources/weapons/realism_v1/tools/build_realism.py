@@ -336,7 +336,9 @@ def ak():
  box('MuzzleLock',(0,.468,.065),(.008,.010,.005),'Steel',.0005)
  for x in (-.024,.024):screw('HandguardPin',x,.180,.044,.003)
  magazine(.085,'Steel')
- return {'support':(-.027,.225,.018),'muzzle':(0,.511,.054),'stock':(0,-.347,.013),'sight_back':(0,.046,.176),'sight_front':(0,.046,.176),'length_note':'reference-driven wood rifle exterior with side-clamp rail and open reflex; original artistic proportions'}
+ # Preserve a non-degenerate optical axis: rear is the reflex lens plane,
+ # front is a virtual point farther down the same line of sight.
+ return {'support':(-.027,.225,.018),'muzzle':(0,.511,.054),'stock':(0,-.347,.013),'sight_back':(0,.046,.176),'sight_front':(0,.447,.176),'length_note':'reference-driven wood rifle exterior with side-clamp rail and open reflex; original artistic proportions'}
 
 info=ar() if FAMILY=='ar' else ak()
 # Explicit source triangulation is authoritative, not exporter-dependent n-gon tessellation.
