@@ -8,6 +8,7 @@ const ReloadMotion=preload("res://scripts/fps/ak/fps_ak_reload_motion.gd")
 const Presentation=preload("res://scripts/fps/ak/fps_ak_presentation.gd")
 const SUPPORT_PATH:="res://assets/fps/ak/hands_v3/support_grip.json"
 const HandPose=preload("res://scripts/fps/ak/fps_hand_pose.gd")
+const HandAction=preload("res://scripts/fps/ak/fps_hand_action.gd")
 const SHAPES_PATH:="res://assets/fps/ak/hands_v3/grip_shapes.json"
 ## Pouch slots (view space, below/left of the frame like a belt/chest pouch row).
 ## Magazines ride top-down (floor plate up, front toward the body) so the hand comes from above.
@@ -46,6 +47,10 @@ var twist_report:={"R":{},"L":{}}
 var support_goal_error:=0.0
 var last_phase:="ready"
 var magazine_node:Node3D      # held magazine (surface-audit hook)
+## 手部动作叠加（投掷/互动/检视）：导演每帧写入 {"a":动作枚举,"p":进度0..1}；空字典=不介入。
+var hand_action:Dictionary={}
+var prop_kind:="frag"             # 手雷道具外观："frag" / "flash"
+var hand_prop:MeshInstance3D
 
 func _get_arms_asset() -> String:
     return "res://assets/fps/ak/hands_v3/arms_ads.gltf"
@@ -247,6 +252,9 @@ func _pose(ads:float,t:float) -> void:
     amount=ads
     animation.seek(amount*ADS_SECONDS,true)
     skeleton.force_update_all_bone_transforms()
+    var ho:=HandAction.sample(hand_action) if rate==0.0 else {}
+    var open_l:float=float((ho.get("L",{}) as Dictionary).get("open",0.0))
+    var open_r:float=float((ho.get("R",{}) as Dictionary).get("open",0.0))
     if refine_hands:
         var on_gun:=1.0-_support_off_weight(t)
         for i in support_reference_pose:
@@ -255,6 +263,8 @@ func _pose(ads:float,t:float) -> void:
         var weights:={"grip_R":1.0}
         weights.merge(support_shape_weights(t))
         HandPose.apply_shapes(skeleton,shapes.get("shapes",{}),weights)
+        HandPose.open_hand(skeleton,"R",open_r)   # 手部动作叠加：松手/平手（0 = 不介入）
+        HandPose.open_hand(skeleton,"L",open_l)
     weapon.transform=Presentation.pose(amount)*Timeline.weapon_offset(t)*ReloadMotion.sample(t,motion_strength)*ReloadMotion.hold(motion_clock,ads,t,motion_strength)
     for side in ["R","L"]:
         var target=Asset.find_named(weapon,"WPN_Grip_R" if side=="R" else "WPN_Support_L").global_position
@@ -268,6 +278,7 @@ func _pose(ads:float,t:float) -> void:
             c=basis.inverse()*(target-weapon.to_global(local_wrist))
         var goal=Transform3D(basis,target-basis*c)
         if side=="L":goal=_support_goal(goal,t)
+        if ho.has(side):goal=HandAction.apply_goal(self,goal,ho[side])
         var pole=to_global(Vector3(0.48 if side=="R" else -0.48,-0.47,-0.20))
         var result=IK.solve(skeleton,side,goal,pole)
         if not result.ok:
@@ -276,11 +287,31 @@ func _pose(ads:float,t:float) -> void:
         if distribute and refine_hands:twist_report[side]=HandPose.distribute_twist(skeleton,side,goal.basis)
         var wrist_xf:=IK.world(skeleton,skeleton.find_bone("wrist."+side))
         if side=="L":support_goal_error=wrist_xf.origin.distance_to(goal.origin)
-        contact_error[side]=(wrist_xf*c).distance_to(target) if (side=="R" or _support_off_weight(t)<=0.0) else 0.0
+        contact_error[side]=(wrist_xf*c).distance_to(target) if ((side=="R" or _support_off_weight(t)<=0.0) and not ho.has(side)) else 0.0
     if hand_socket!=null:hand_socket.global_transform=IK.world(skeleton,skeleton.find_bone("wrist.L"))
+    _update_hand_prop(bool(ho.get("prop",false)))
     magazine_node=mags.get(rules.held_magazine())
     last_phase=Timeline.phase(t) if rate!=0.0 else ("ready" if amount<1 else "ads")
     update_optic()
+
+## 投掷时右手里的手雷（占位几何：圆柱 + 保险环），只在“摸到雷 → 出手”之间可见。
+func _update_hand_prop(show:bool) -> void:
+    if hand_prop==null:
+        if not show:return
+        hand_prop=MeshInstance3D.new();hand_prop.name="HandGrenadeProp"
+        var cyl:=CylinderMesh.new();cyl.top_radius=0.026;cyl.bottom_radius=0.026;cyl.height=0.085;hand_prop.mesh=cyl
+        hand_prop.layers=1<<9
+        add_child(hand_prop)
+    if hand_prop.get_meta("kind","")!=prop_kind:
+        var mat:=StandardMaterial3D.new()
+        mat.albedo_color=Color("4a5a3a") if prop_kind=="frag" else Color("8d9199")
+        mat.roughness=0.7
+        hand_prop.material_override=mat
+        hand_prop.set_meta("kind",prop_kind)
+    hand_prop.visible=show
+    if show:
+        # 握在右手掌心：腕骨局部 +Y=指向、-X=掌心朝向（沙箱实测：指尖卷向 -X），轴线横跨手掌（Z）
+        hand_prop.global_transform=IK.world(skeleton,skeleton.find_bone("wrist.R"))*Transform3D(Basis.from_euler(Vector3(PI*0.5,0,0)),Vector3(-0.045,0.085,0.0))
 
 func _mag_world_on_path(t:float) -> Dictionary:
     var p:=Timeline.mag_weapon_path(t)

@@ -28,6 +28,18 @@ static func apply_shapes(skeleton:Skeleton3D, shapes:Dictionary, weights:Diction
         skeleton.set_bone_pose_rotation(i,(skeleton.get_bone_pose_rotation(i)*acc[bone]).normalized())
     skeleton.force_update_all_bone_transforms()
 
+## 把一只手的手指各骨骼朝“骨架 rest 姿态”（五指伸直的平手）混合 amount：松手 / 推门 / 抛雷时用。
+## 只写手指骨的局部旋转，不动骨头位置；amount=0 不改动。
+static func open_hand(skeleton:Skeleton3D, side:String, amount:float) -> void:
+    if amount<=0.0001:return
+    var a:=clampf(amount,0.0,1.0)
+    for i in skeleton.get_bone_count():
+        var nm:=skeleton.get_bone_name(i)
+        if not (nm.begins_with("finger") and nm.ends_with("."+side)):continue
+        var rest:=skeleton.get_bone_rest(i).basis.get_rotation_quaternion()
+        skeleton.set_bone_pose_rotation(i,skeleton.get_bone_pose_rotation(i).slerp(rest,a).normalized())
+    skeleton.force_update_all_bone_transforms()
+
 static func twist_angle(skeleton:Skeleton3D, side:String) -> float:
     var wrist:=skeleton.find_bone("wrist."+side)
     var rest:=skeleton.get_bone_rest(wrist)
