@@ -21,6 +21,9 @@ var best_scores := {}            # "2026-10-01" -> "S"
 var sensitivity := 0.0022        # 鼠标灵敏度（rad / pixel）
 var volume_db := 0.0             # 主音量
 var fov := 75.0                  # 基础视场角
+const FEEL_NAMES := ["关", "减弱", "标准"]
+var fps_feel := 2                # 第一人称枪械手感增强层：0 关 / 1 减弱(50%) / 2 标准
+var hurt_fx := 2                 # 第一人称受击画面（边缘血丝等）：0 关 / 1 减弱(50%) / 2 标准
 var fullscreen := false          # F11 切换，持久化
 
 # ---- 出发前的装备（也是持久化的：这一局的打法由这几项决定）----
@@ -421,6 +424,8 @@ func _load_settings() -> void:
         sensitivity = cfg.get_value("input", "sensitivity", sensitivity)
         volume_db = cfg.get_value("audio", "volume_db", volume_db)
         fov = cfg.get_value("video", "fov", fov)
+        fps_feel = clampi(int(cfg.get_value("video", "fps_feel", fps_feel)), 0, 2)
+        hurt_fx = clampi(int(cfg.get_value("video", "hurt_fx", hurt_fx)), 0, 2)
         fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
         blood_level = clampi(int(cfg.get_value("video", "blood_level", blood_level)), 0, 2)
         best_scores = cfg.get_value("progress", "best_scores", {})
@@ -483,6 +488,16 @@ func _load_settings() -> void:
     _apply_keybinds()
 
 
+func cycle_fps_feel() -> void:
+    fps_feel = (fps_feel + 1) % 3
+    save_settings()
+
+
+func cycle_hurt_fx() -> void:
+    hurt_fx = (hurt_fx + 1) % 3
+    save_settings()
+
+
 func save_settings() -> void:
     var cfg := ConfigFile.new()
     cfg.set_value("input", "sensitivity", sensitivity)
@@ -491,6 +506,8 @@ func save_settings() -> void:
     cfg.set_value("input", "lean_toggle", lean_toggle)
     cfg.set_value("audio", "volume_db", volume_db)
     cfg.set_value("video", "fov", fov)
+    cfg.set_value("video", "fps_feel", clampi(fps_feel, 0, 2))
+    cfg.set_value("video", "hurt_fx", clampi(hurt_fx, 0, 2))
     cfg.set_value("video", "fullscreen", fullscreen)
     cfg.set_value("video", "blood_level", clampi(blood_level, 0, 2))
     cfg.set_value("loadout", "suppressor", suppressor)

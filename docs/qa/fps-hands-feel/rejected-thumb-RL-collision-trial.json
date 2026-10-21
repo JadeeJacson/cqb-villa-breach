@@ -1,0 +1,67 @@
+{
+  "scope": "actual skinned thumb pad vs named contact mesh; no optical/production/hardware acceptance",
+  "samples": [
+    {
+      "label": "hip",
+      "side": "R",
+      "pad_vertices": 46,
+      "pad_min_gap_mm": 0.06721044952625488,
+      "pad_median_abs_distance_mm": 8.220034432824555,
+      "thumb_max_pen_mm": 0.5533120800086951,
+      "failures": [
+        "pad_median_abs_distance_mm"
+      ]
+    },
+    {
+      "label": "hip",
+      "side": "L",
+      "pad_vertices": 45,
+      "pad_min_gap_mm": 0.2620126687677872,
+      "pad_median_abs_distance_mm": 7.032204887830638,
+      "thumb_max_pen_mm": 0.45953087761277095,
+      "failures": []
+    },
+    {
+      "label": "mid",
+      "side": "R",
+      "pad_vertices": 46,
+      "pad_min_gap_mm": 0.06734515865580525,
+      "pad_median_abs_distance_mm": 8.220029020602924,
+      "thumb_max_pen_mm": 0.5531760821311823,
+      "failures": [
+        "pad_median_abs_distance_mm"
+      ]
+    },
+    {
+      "label": "mid",
+      "side": "L",
+      "pad_vertices": 45,
+      "pad_min_gap_mm": 0.2626857417681135,
+      "pad_median_abs_distance_mm": 7.032565492530239,
+      "thumb_max_pen_mm": 0.4589075233127168,
+      "failures": []
+    },
+    {
+      "label": "ads",
+      "side": "R",
+      "pad_vertices": 46,
+      "pad_min_gap_mm": 0.06721893304002675,
+      "pad_median_abs_distance_mm": 8.220011120277881,
+      "thumb_max_pen_mm": 0.5532877349785076,
+      "failures": [
+        "pad_median_abs_distance_mm"
+      ]
+    },
+    {
+      "label": "ads",
+      "side": "L",
+      "pad_vertices": 45,
+      "pad_min_gap_mm": 0.2637352817474692,
+      "pad_median_abs_distance_mm": 7.033233584189959,
+      "thumb_max_pen_mm": 0.4579174385401769,
+      "failures": []
+    }
+  ],
+  "failed": 3,
+  "passed": false
+}

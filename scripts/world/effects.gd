@@ -3,6 +3,8 @@ class_name Effects
 ## 所有节点挂到关卡根节点（LevelBuilder 注入），用 Tween/Timer 自动回收。
 
 const BloodSurface = preload("res://scripts/vfx/blood_surface.gd")
+## 按材质的命中声 / 弹壳落地声表（S6-5 / S6-9）
+const SurfaceFeel = preload("res://scripts/vfx/surface_feel.gd")
 static var _blood_system: Node3D = null
 static var _blood_shot_serial := 0
 
@@ -114,7 +116,20 @@ const IMPACT := {
         "spark": Color(1, 0.96, 0.75), "bits": 8, "dust": 0.0},
     "grass": {"hole": Vector3(0.042, 0.042, 0.01), "color": Color(0.09, 0.15, 0.06),
         "spark": Color(0.5, 0.7, 0.32), "bits": 4, "dust": 0.0},
+    # S6-5 补齐关卡里已经打了标、却一直落到 concrete 兜底的几种面：
+    # 瓷砖崩白瓷片、石材掉灰、玻璃溅亮渣、布面几乎没有碎屑（只有闷响）。
+    "tile": {"hole": Vector3(0.038, 0.038, 0.008), "color": Color(0.3, 0.3, 0.28),
+        "spark": Color(0.93, 0.93, 0.9), "bits": 7, "dust": 1.0, "bit": 0.014},
+    "stone": {"hole": Vector3(0.05, 0.05, 0.018), "color": Color(0.08, 0.075, 0.07),
+        "spark": Color(0.72, 0.69, 0.63), "bits": 5, "dust": 3.0},
+    "glass": {"hole": Vector3(0.032, 0.032, 0.004), "color": Color(0.7, 0.78, 0.82),
+        "spark": Color(0.85, 0.95, 1.0), "bits": 9, "dust": 0.0, "bit": 0.012},
+    "fabric": {"hole": Vector3(0.03, 0.03, 0.006), "color": Color(0.05, 0.045, 0.045),
+        "spark": Color(0.42, 0.4, 0.37), "bits": 2, "dust": 0.0},
 }
+
+## 碎屑自发光（火花）只给硬面：木屑、草屑、瓷片自己发光看着像小灯泡
+const HOT_SURF := ["concrete", "metal"]
 
 
 ## 从射线命中结果里取材质标；没打标的面（家具、门板本体）按混凝土算
@@ -128,9 +143,22 @@ static func surf_of(hit: Dictionary) -> String:
 static func impact(pos: Vector3, normal: Vector3, surf: String = "concrete") -> void:
     var spec: Dictionary = IMPACT.get(surf, IMPACT["concrete"])
     _bullet_hole(pos, normal, spec)
-    _sparks(pos, normal, spec["spark"], spec["bits"])
+    _sparks(pos, normal, spec["spark"], spec["bits"], HOT_SURF.has(surf) or not IMPACT.has(surf),
+            float(spec.get("bit", 0.02)))
     if float(spec["dust"]) > 0.0:
         _dust(pos, normal)
+    _impact_sound(pos, surf)
+
+
+## 命中声：每种面一声（木头闷、混凝土脆、金属叮、瓷砖咔、玻璃碎、布面噗），同一物理帧限流
+static func _impact_sound(pos: Vector3, surf: String) -> void:
+    if not SurfaceFeel.allow_impact_sound(Engine.get_physics_frames()):
+        return
+    var tree := Engine.get_main_loop() as SceneTree
+    if tree == null or tree.root == null or not tree.root.has_node("AudioManager"):
+        return
+    var snd: Array = SurfaceFeel.impact_sound(surf)
+    AudioManager.play_3d(String(snd[0]), pos, float(snd[1]), SurfaceFeel.pitch(), float(snd[2]))
 
 
 static func _bullet_hole(pos: Vector3, normal: Vector3, spec: Dictionary) -> void:
@@ -182,14 +210,14 @@ static func _dust(pos: Vector3, normal: Vector3) -> void:
         tw.chain().tween_callback(d.queue_free)
 
 
-static func _sparks(pos: Vector3, normal: Vector3, color: Color, count: int) -> void:
+static func _sparks(pos: Vector3, normal: Vector3, color: Color, count: int, hot: bool = true, size: float = 0.02) -> void:
     var root := _root()
     if root == null:
         return
     for i in count:
         var s := MeshInstance3D.new()
-        s.mesh = _box_mesh(Vector3(0.02, 0.02, 0.02))
-        s.material_override = mat(color, color * 1.5, 0.4)
+        s.mesh = _box_mesh(Vector3(size, size, size))
+        s.material_override = mat(color, color * 1.5, 0.4) if hot else mat(color, Color.BLACK, 0.8)
         s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         root.add_child(s)
         s.global_position = pos
@@ -611,12 +639,14 @@ static func drop_prop(src: Node3D, size := Vector3.ZERO) -> RigidBody3D:
 
 ## 只在第一次着地响一声，随后关掉接触监听：连射时不会变成一串铃铛。
 ## 监听不能在接触回调里直接关（引擎会报错），必须 deferred。
-static func _on_casing_touch(_body: Node, b: RigidBody3D) -> void:
+## S6-9：音色按落到的面选（木地板闷、瓷砖脆且多弹一下、金属带余振、地毯/草地几乎没声）。
+static func _on_casing_touch(body: Node, b: RigidBody3D) -> void:
     if not is_instance_valid(b) or bool(b.get_meta("clinked", false)):
         return
     b.set_meta("clinked", true)
     b.set_deferred("contact_monitor", false)
-    AudioManager.play_3d("casing_drop", b.global_position, -30.0, randf_range(0.85, 1.2), 10.0)
+    var snd: Array = SurfaceFeel.casing_sound(SurfaceFeel.surf_of_body(body))
+    AudioManager.play_3d(String(snd[0]), b.global_position, float(snd[1]), randf_range(0.85, 1.2), 10.0)
 
 
 # ============================================================

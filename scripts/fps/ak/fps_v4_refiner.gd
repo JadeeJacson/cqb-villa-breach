@@ -1,0 +1,284 @@
+extends RefCounted
+## V4 手套/袖子的运行时修形（P2.5 W3b/W3d）。
+## 仓库只收文本，所以不改大体积 glTF：在载入时把蒙皮网格的顶点按“骨骼轴向 + 径向”重新塑形，
+## 顶点数、索引、UV、顶点色、切线、蒙皮权重一律不动 —— 动画/IK/手指形状（grip_shapes.json）完全不受影响。
+##   手套：手指整体加粗（战术手套的手指不是裸指那么细）+ 指节微隆；根部按权重平滑过渡，不会在指根处出台阶。
+##   袖子：前臂截面压成椭圆（腕部更扁）、肘外侧垫起、袖口外翻成一圈“收口带”、袖口前的细小褶皱。
+## 全部形变都写在下面的常量里，tests/verify_fps_refiner.gd 逐项断言（顶点数不变、无 NaN、位移上界、法线不翻）。
+const GLOVE_NODE := "FPS_Gloves"
+const SLEEVE_NODE := "FPS_Sleeves"
+const META := "v4_refined"
+static var enabled := true       # A/B 对比用
+
+# ---- 手套 ----
+const FINGER_K := 1.30          # 手指径向放大（相对骨骼轴）
+const THUMB_K := 1.22
+const KNUCKLE_BUMP := 0.12      # 每节近端内额外隆起（指关节）
+const KNUCKLE_SPAN := 0.18
+const PALM_THICK := 1.06        # 掌/腕沿掌法线方向加厚
+## 手套腕口“塞进袖子”（W3c）：手套的腕部体积沿前臂往回伸了 ~6cm，截面是圆的（半径 ~29mm），
+## 而袖子在腕部被压成椭圆（掌法线方向只剩 ~26mm），手一转/一弯手套就从袖口里戳出来（画面里的黑斑）。
+## 腕关节之后的手套顶点按距离渐进收进去：掌法线方向 ×0.78、另一方向 ×0.90，始终留在袖子里面。
+const GLOVE_TUCK_F := 0.78
+const GLOVE_TUCK_G := 0.90
+const GLOVE_TUCK_SPAN := 0.012  # 从腕关节往回多远收到位（袖口在腕后 ~5mm）
+
+# ---- 袖子 ----
+const FOREARM_FLAT := 0.84      # 腕部沿掌法线方向压扁到的比例（肘部 1.0）
+const FOREARM_WIDE := 1.07      # 垂直方向微放宽，保持周长
+const ELBOW_PAD := 0.007        # 肘外侧垫起（米）
+const ELBOW_SPAN := 0.075
+const CUFF_FLARE := 0.14        # 袖口外翻放大比例
+const CUFF_START := 0.050       # 距袖端多远开始外翻
+const CUFF_BAND := 0.016        # 最末一圈“收口带”长度（更厚）
+const CUFF_BAND_BULGE := 0.0035
+const WRINKLE_AMP := 0.0012
+const WRINKLE_PERIOD := 0.019
+const WRINKLE_SPAN := 0.11
+
+## 掌法线（绑定姿态坐标，取自 build_manifest.json 的手套 frame；绑定姿态里 R 臂在 +x）
+const PALM_NORMAL := {"L": Vector3(0.7611316, -0.6485456, 0.0081954), "R": Vector3(-0.7611319, -0.6485454, 0.0081954)}
+const CHAIN := ["upperarm01", "upperarm02", "lowerarm01", "lowerarm02", "wrist"]
+
+
+static func refine(arms: Node, skeleton: Skeleton3D) -> Dictionary:
+    var report := {"gloves": {}, "sleeves": {}}
+    if not enabled:
+        return report
+    var g := _find_named(arms, GLOVE_NODE)
+    var s := _find_named(arms, SLEEVE_NODE)
+    if g is MeshInstance3D and not g.has_meta(META):
+        report["gloves"] = refine_gloves(g, skeleton)
+    if s is MeshInstance3D and not s.has_meta(META):
+        report["sleeves"] = refine_sleeves(s, skeleton)
+    return report
+
+
+# ============================ 手套 ============================
+static func refine_gloves(mi: MeshInstance3D, skeleton: Skeleton3D) -> Dictionary:
+    var skin := mi.skin
+    var arrays := (mi.mesh as ArrayMesh).surface_get_arrays(0)
+    var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+    var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+    var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+    var per := bones.size() / verts.size()
+    var names := _bind_names(skin, skeleton)
+    var heads := _bind_heads(skin)
+    var seg := {}   # bind index -> [a, b]
+    for q in names.size():
+        var nm: String = names[q]
+        if not nm.begins_with("finger"):
+            continue
+        var a: Vector3 = heads[q]
+        var b: Vector3
+        var qn := names.find(_step_phalanx(nm, 1))
+        if qn >= 0:
+            b = heads[qn]
+        else:
+            var prev := names.find(_step_phalanx(nm, -1))
+            var dir := Vector3.DOWN
+            var plen := 0.025
+            if prev >= 0:
+                dir = (a - heads[prev]).normalized()
+                plen = (a - heads[prev]).length()
+            b = a + dir * plen * 0.8
+        seg[q] = [a, b]
+    var out := verts.duplicate()
+    var max_move := 0.0
+    var moved := 0
+    var tucked := 0
+    var wrist_q := {"L": names.find("wrist.L"), "R": names.find("wrist.R")}
+    var fore_q := {"L": names.find("lowerarm02.L"), "R": names.find("lowerarm02.R")}
+    for i in verts.size():
+        var fw := 0.0
+        var best := -1
+        var bw := -1.0
+        var kk := 0.0
+        for k in per:
+            var q := bones[i * per + k]
+            var w := weights[i * per + k]
+            if w <= 0.0 or not seg.has(q):
+                continue
+            fw += w
+            kk += w * (THUMB_K if (names[q] as String).begins_with("finger1") else FINGER_K)
+            if w > bw:
+                bw = w
+                best = q
+        if best >= 0 and fw > 0.0:
+            var blend := smoothstep(0.45, 0.95, fw)
+            var a: Vector3 = seg[best][0]
+            var ab: Vector3 = (seg[best][1] as Vector3) - a
+            var t := clampf((verts[i] - a).dot(ab) / maxf(ab.length_squared(), 1e-8), 0.0, 1.0)
+            var c := a + ab * t
+            var bump := 1.0 + KNUCKLE_BUMP * (1.0 - smoothstep(0.0, KNUCKLE_SPAN, t)) * (1.0 if _is_proximal(names[best]) else 0.5)
+            var k_eff := 1.0 + ((kk / fw) * bump - 1.0) * blend
+            out[i] = c + (verts[i] - c) * k_eff
+        else:
+            var side := "R" if verts[i].x > 0.0 else "L"
+            var wq: int = wrist_q[side]
+            if wq >= 0:
+                var base: Vector3 = heads[wq]
+                var n: Vector3 = PALM_NORMAL[side]
+                var palm_w := 1.0 - smoothstep(0.03, 0.10, (verts[i] - base).length())
+                out[i] = verts[i] + n * (verts[i] - base).dot(n) * (PALM_THICK - 1.0) * palm_w
+                var fq: int = fore_q[side]
+                if fq >= 0:
+                    var ax: Vector3 = (base - (heads[fq] as Vector3)).normalized()
+                    var back := (base - out[i]).dot(ax)          # >0：在腕关节之后（朝肘）
+                    var tw := smoothstep(0.0, GLOVE_TUCK_SPAN, back)
+                    if tw > 0.0:
+                        var f := (n - ax * n.dot(ax)).normalized()
+                        var g := ax.cross(f)
+                        var rv := out[i] - (base - ax * back)
+                        out[i] = (base - ax * back) + f * rv.dot(f) * lerpf(1.0, GLOVE_TUCK_F, tw) + g * rv.dot(g) * lerpf(1.0, GLOVE_TUCK_G, tw) + ax * rv.dot(ax)
+                        tucked += 1
+        var mv := (out[i] - verts[i]).length()
+        if mv > 1e-6:
+            moved += 1
+        max_move = maxf(max_move, mv)
+    _commit(mi, arrays, out)
+    return {"verts": verts.size(), "moved": moved, "tucked": tucked, "max_move_mm": max_move * 1000.0}
+
+
+static func _is_proximal(nm: String) -> bool:
+    return nm.contains("-1.") or nm.contains("-2.")
+
+
+## "finger2-1.R" + 1 -> "finger2-2.R"
+static func _step_phalanx(nm: String, d: int) -> String:
+    var dot := nm.rfind(".")
+    var base := nm.substr(0, dot)
+    var dash := base.rfind("-")
+    return base.substr(0, dash + 1) + str(int(base.substr(dash + 1)) + d) + nm.substr(dot)
+
+
+# ============================ 袖子 ============================
+static func refine_sleeves(mi: MeshInstance3D, skeleton: Skeleton3D) -> Dictionary:
+    var skin := mi.skin
+    var arrays := (mi.mesh as ArrayMesh).surface_get_arrays(0)
+    var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+    var names := _bind_names(skin, skeleton)
+    var heads := _bind_heads(skin)
+    var chains := {}
+    for side in ["L", "R"]:
+        var pts: Array[Vector3] = []
+        for n in CHAIN:
+            var q := names.find(n + "." + side)
+            pts.append(heads[q] if q >= 0 else Vector3.ZERO)
+        chains[side] = pts
+    var out := verts.duplicate()
+    var max_move := 0.0
+    for i in verts.size():
+        var side := "R" if verts[i].x > 0.0 else "L"
+        out[i] = _sleeve_vertex(verts[i], chains[side], PALM_NORMAL[side])
+        max_move = maxf(max_move, (out[i] - verts[i]).length())
+    _commit(mi, arrays, out)
+    return {"verts": verts.size(), "max_move_mm": max_move * 1000.0}
+
+
+static func _sleeve_vertex(v: Vector3, pts: Array[Vector3], palm_n: Vector3) -> Vector3:
+    var best := 1e9
+    var s_at := 0.0
+    var c := Vector3.ZERO
+    var axis := Vector3.DOWN
+    var acc := 0.0
+    var total := 0.0
+    for k in pts.size() - 1:
+        total += (pts[k + 1] - pts[k]).length()
+    for k in pts.size() - 1:
+        var ab := pts[k + 1] - pts[k]
+        var t := clampf((v - pts[k]).dot(ab) / maxf(ab.length_squared(), 1e-8), 0.0, 1.0)
+        var cc := pts[k] + ab * t
+        var d := (v - cc).length()
+        if d < best:
+            best = d
+            s_at = acc + t * ab.length()
+            c = cc
+            axis = ab.normalized()
+        acc += ab.length()
+    var rv := v - c
+    if rv.length() < 1e-5:
+        return v
+    var s_elbow := (pts[1] - pts[0]).length() + (pts[2] - pts[1]).length()
+    var to_end := total - s_at
+    # 1) 椭圆截面：沿掌法线压扁，垂直方向放宽
+    var f := (palm_n - axis * palm_n.dot(axis)).normalized()
+    var g := axis.cross(f).normalized()
+    var along_f := rv.dot(f)
+    var along_g := rv.dot(g)
+    var fore := smoothstep(s_elbow - 0.02, total - 0.02, s_at)
+    var rv2 := f * along_f * lerpf(1.0, FOREARM_FLAT, fore) + g * along_g * lerpf(1.0, FOREARM_WIDE, fore) + (rv - f * along_f - g * along_g)
+    # 2) 肘外侧垫起
+    var inner := ((pts[0] + pts[3]) * 0.5 - pts[2]).normalized()
+    var outward := (-inner - axis * (-inner).dot(axis)).normalized()
+    var elbow_w := exp(-pow((s_at - s_elbow) / ELBOW_SPAN, 2.0))
+    var facing := maxf(0.0, rv2.normalized().dot(outward))
+    rv2 += rv2.normalized() * ELBOW_PAD * elbow_w * facing * facing
+    # 3) 袖口外翻 + 收口带
+    rv2 *= 1.0 + CUFF_FLARE * (1.0 - smoothstep(CUFF_BAND, CUFF_START, to_end))
+    rv2 += rv2.normalized() * CUFF_BAND_BULGE * (1.0 - smoothstep(CUFF_BAND * 0.5, CUFF_BAND, to_end))
+    # 4) 袖口前的细褶
+    var wr_w := 1.0 - smoothstep(CUFF_BAND, WRINKLE_SPAN, to_end)
+    var theta := atan2(along_g, along_f)
+    rv2 += rv2.normalized() * sin(TAU * to_end / WRINKLE_PERIOD + 2.0 * theta) * WRINKLE_AMP * wr_w * smoothstep(0.004, CUFF_BAND, to_end)
+    return c + rv2
+
+
+# ============================ 公共 ============================
+static func _bind_names(skin: Skin, skeleton: Skeleton3D) -> Array[String]:
+    var names: Array[String] = []
+    for q in skin.get_bind_count():
+        var nm := skin.get_bind_name(q)
+        if nm.is_empty():
+            var b := skin.get_bind_bone(q)
+            nm = skeleton.get_bone_name(b) if b >= 0 else ""
+        names.append(nm)
+    return names
+
+
+static func _bind_heads(skin: Skin) -> Array[Vector3]:
+    var heads: Array[Vector3] = []
+    for q in skin.get_bind_count():
+        heads.append(skin.get_bind_pose(q).affine_inverse().origin)
+    return heads
+
+
+## 用新顶点替换第 0 面：先按位置焊接重算法线（避免 UV 缝处着色断裂），其它数组原样保留。
+static func _commit(mi: MeshInstance3D, arrays: Array, new_verts: PackedVector3Array) -> void:
+    var old: ArrayMesh = mi.mesh
+    var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+    var acc := {}
+    for t in range(0, idx.size(), 3):
+        var a := new_verts[idx[t]]
+        var fn := (new_verts[idx[t + 2]] - a).cross(new_verts[idx[t + 1]] - a)   # Godot 正面为顺时针：外法线 = (c-a)×(b-a)
+        for k in 3:
+            var key := _qkey(new_verts[idx[t + k]])
+            acc[key] = (acc.get(key, Vector3.ZERO) as Vector3) + fn
+    var normals := PackedVector3Array()
+    normals.resize(new_verts.size())
+    for i in new_verts.size():
+        var nn: Vector3 = acc.get(_qkey(new_verts[i]), Vector3.UP)
+        normals[i] = nn.normalized() if nn.length() > 1e-12 else Vector3.UP
+    var out_arrays := arrays.duplicate()
+    out_arrays[Mesh.ARRAY_VERTEX] = new_verts
+    out_arrays[Mesh.ARRAY_NORMAL] = normals
+    var mesh := ArrayMesh.new()
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out_arrays)
+    mesh.surface_set_material(0, old.surface_get_material(0))
+    # 不设 custom_aabb：自定义 AABB 会覆盖“骨骼感知”的包围盒，绑定姿态位置与实际渲染位置不一致 → 被视锥裁掉
+    mi.mesh = mesh
+    mi.set_meta(META, true)
+
+
+static func _qkey(p: Vector3) -> Vector3i:
+    return Vector3i(roundi(p.x * 20000.0), roundi(p.y * 20000.0), roundi(p.z * 20000.0))
+
+
+static func _find_named(n: Node, nm: String) -> Node:
+    if n.name == nm:
+        return n
+    for c in n.get_children():
+        var f := _find_named(c, nm)
+        if f != null:
+            return f
+    return null

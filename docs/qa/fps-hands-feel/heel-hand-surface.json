@@ -1,0 +1,482 @@
+{
+ "scope": "CPU linear-blend skinned glove/sleeve vertices vs actual weapon+magazine triangles; per-mesh parity penetration screen",
+ "samples": [
+  {
+   "label": "hip",
+   "sides": {
+    "R": {
+     "sleeve_cuff_radius_p10_ratio": 0.9823814231082129,
+     "sleeve_cuff_radius_p50_ratio": 1.0091487740902534,
+     "penetration_max_m": 0.000997019058890156,
+     "penetration_p99_m": 0.0002865419902794691,
+     "penetrating_vertices_over_1mm": 0,
+     "vertices": 1815,
+     "penetration_by_bone_m": {},
+     "phalanges": {
+      "finger1-1": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0009434521198272705
+      },
+      "finger1-2": {
+       "min_gap_m": 0.006505000792048975,
+       "max_pen_m": 0.0
+      },
+      "finger1-3": {
+       "min_gap_m": 0.0006941304976526869,
+       "max_pen_m": 0.0
+      },
+      "finger2-1": {
+       "min_gap_m": 0.004471044817069427,
+       "max_pen_m": 0.0
+      },
+      "finger2-2": {
+       "min_gap_m": 0.0022200867533683777,
+       "max_pen_m": 0.0
+      },
+      "finger2-3": {
+       "min_gap_m": 0.004036761820316315,
+       "max_pen_m": 0.0
+      },
+      "finger3-1": {
+       "min_gap_m": 0.015285952346447902,
+       "max_pen_m": 0.0
+      },
+      "finger3-2": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0008686309248520101
+      },
+      "finger3-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.000997019058890156
+      },
+      "finger4-1": {
+       "min_gap_m": 0.016437352155707463,
+       "max_pen_m": 0.0
+      },
+      "finger4-2": {
+       "min_gap_m": 0.0031341010121681574,
+       "max_pen_m": 0.0
+      },
+      "finger4-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0009829841204415145
+      },
+      "finger5-1": {
+       "min_gap_m": 0.010499230893811301,
+       "max_pen_m": 0.0
+      },
+      "finger5-2": {
+       "min_gap_m": 0.014582682546432415,
+       "max_pen_m": 0.0
+      },
+      "finger5-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0009643072645453626
+      }
+     },
+     "palm_min_gap_m": 0.0,
+     "palm_max_pen_m": 0.0007685348391532898
+    },
+    "L": {
+     "sleeve_cuff_radius_p10_ratio": 1.005081264292836,
+     "sleeve_cuff_radius_p50_ratio": 1.0041535572698588,
+     "penetration_max_m": 0.002211870888749591,
+     "penetration_p99_m": 0.0006114349206462988,
+     "penetrating_vertices_over_1mm": 5,
+     "vertices": 1816,
+     "penetration_by_bone_m": {
+      "wrist.L": 0.00221,
+      "finger1-3.L": 0.00178,
+      "finger4-3.L": 0.00102
+     },
+     "phalanges": {
+      "finger1-1": {
+       "min_gap_m": 0.014500571850879378,
+       "max_pen_m": 0.0
+      },
+      "finger1-2": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 9.692393883203023e-05
+      },
+      "finger1-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0017751850549703372
+      },
+      "finger2-1": {
+       "min_gap_m": 0.016702306918382925,
+       "max_pen_m": 0.0
+      },
+      "finger2-2": {
+       "min_gap_m": 0.0010704577037632661,
+       "max_pen_m": 0.0
+      },
+      "finger2-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0008212370529349362
+      },
+      "finger3-1": {
+       "min_gap_m": 0.011468673131101129,
+       "max_pen_m": 0.0
+      },
+      "finger3-2": {
+       "min_gap_m": 0.0010453956352178087,
+       "max_pen_m": 0.0
+      },
+      "finger3-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0009801717408941858
+      },
+      "finger4-1": {
+       "min_gap_m": 0.004750491737195757,
+       "max_pen_m": 0.0
+      },
+      "finger4-2": {
+       "min_gap_m": 0.000900274007043201,
+       "max_pen_m": 0.0
+      },
+      "finger4-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.001021756614689632
+      },
+      "finger5-1": {
+       "min_gap_m": 0.010810350083074259,
+       "max_pen_m": 0.0
+      },
+      "finger5-2": {
+       "min_gap_m": 0.005136286879961049,
+       "max_pen_m": 0.0
+      },
+      "finger5-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0009001452881490736
+      }
+     },
+     "palm_min_gap_m": 0.0,
+     "palm_max_pen_m": 0.002211870888749591
+    }
+   },
+   "contact_error_m": {
+    "L": 2.68220901489258e-07,
+    "R": 1.27533397176194e-07
+   }
+  },
+  {
+   "label": "mid",
+   "sides": {
+    "R": {
+     "sleeve_cuff_radius_p10_ratio": 1.0125419939526838,
+     "sleeve_cuff_radius_p50_ratio": 1.0129493299075072,
+     "penetration_max_m": 0.0009969436747820865,
+     "penetration_p99_m": 0.00028645691301375887,
+     "penetrating_vertices_over_1mm": 0,
+     "vertices": 1815,
+     "penetration_by_bone_m": {},
+     "phalanges": {
+      "finger1-1": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.000943399965763092
+      },
+      "finger1-2": {
+       "min_gap_m": 0.006505156598067995,
+       "max_pen_m": 0.0
+      },
+      "finger1-3": {
+       "min_gap_m": 0.0006941169531311267,
+       "max_pen_m": 0.0
+      },
+      "finger2-1": {
+       "min_gap_m": 0.004471107302948787,
+       "max_pen_m": 0.0
+      },
+      "finger2-2": {
+       "min_gap_m": 0.0022203102707862854,
+       "max_pen_m": 0.0
+      },
+      "finger2-3": {
+       "min_gap_m": 0.00403682142496109,
+       "max_pen_m": 0.0
+      },
+      "finger3-1": {
+       "min_gap_m": 0.015286007733608827,
+       "max_pen_m": 0.0
+      },
+      "finger3-2": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.000868229204540858
+      },
+      "finger3-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0009969436747820865
+      },
+      "finger4-1": {
+       "min_gap_m": 0.016437432475221246,
+       "max_pen_m": 0.0
+      },
+      "finger4-2": {
+       "min_gap_m": 0.003134332104956287,
+       "max_pen_m": 0.0
+      },
+      "finger4-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.000982894487792883
+      },
+      "finger5-1": {
+       "min_gap_m": 0.010499362555930826,
+       "max_pen_m": 0.0
+      },
+      "finger5-2": {
+       "min_gap_m": 0.01458269758422204,
+       "max_pen_m": 0.0
+      },
+      "finger5-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0009642861390613367
+      }
+     },
+     "palm_min_gap_m": 0.0,
+     "palm_max_pen_m": 0.0007685050368309021
+    },
+    "L": {
+     "sleeve_cuff_radius_p10_ratio": 1.005077380297373,
+     "sleeve_cuff_radius_p50_ratio": 1.0041557943213388,
+     "penetration_max_m": 0.0022121466155205285,
+     "penetration_p99_m": 0.0006115364660686299,
+     "penetrating_vertices_over_1mm": 5,
+     "vertices": 1816,
+     "penetration_by_bone_m": {
+      "wrist.L": 0.00221,
+      "finger1-3.L": 0.00178,
+      "finger4-3.L": 0.00102
+     },
+     "phalanges": {
+      "finger1-1": {
+       "min_gap_m": 0.014500438443905906,
+       "max_pen_m": 0.0
+      },
+      "finger1-2": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 9.682740831007077e-05
+      },
+      "finger1-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0017750974653226491
+      },
+      "finger2-1": {
+       "min_gap_m": 0.01670214180478995,
+       "max_pen_m": 0.0
+      },
+      "finger2-2": {
+       "min_gap_m": 0.001070381838531964,
+       "max_pen_m": 0.0
+      },
+      "finger2-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0008213598561340021
+      },
+      "finger3-1": {
+       "min_gap_m": 0.011468437637042314,
+       "max_pen_m": 0.0
+      },
+      "finger3-2": {
+       "min_gap_m": 0.001045237720798274,
+       "max_pen_m": 0.0
+      },
+      "finger3-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.000980147528802852
+      },
+      "finger4-1": {
+       "min_gap_m": 0.004750587205942751,
+       "max_pen_m": 0.0
+      },
+      "finger4-2": {
+       "min_gap_m": 0.0009004281240105847,
+       "max_pen_m": 0.0
+      },
+      "finger4-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0010214173386081183
+      },
+      "finger5-1": {
+       "min_gap_m": 0.010810193729731124,
+       "max_pen_m": 0.0
+      },
+      "finger5-2": {
+       "min_gap_m": 0.005136242894050633,
+       "max_pen_m": 0.0
+      },
+      "finger5-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0009002439772374597
+      }
+     },
+     "palm_min_gap_m": 0.0,
+     "palm_max_pen_m": 0.0022121466155205285
+    }
+   },
+   "contact_error_m": {
+    "L": 3.07742567429159e-07,
+    "R": 1.2287812012346e-07
+   }
+  },
+  {
+   "label": "ads",
+   "sides": {
+    "R": {
+     "sleeve_cuff_radius_p10_ratio": 1.0078651233512734,
+     "sleeve_cuff_radius_p50_ratio": 1.007451593235504,
+     "penetration_max_m": 0.000996832319072942,
+     "penetration_p99_m": 0.00028657496632804243,
+     "penetrating_vertices_over_1mm": 0,
+     "vertices": 1815,
+     "penetration_by_bone_m": {},
+     "phalanges": {
+      "finger1-1": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0009435061365365982
+      },
+      "finger1-2": {
+       "min_gap_m": 0.006504990282659013,
+       "max_pen_m": 0.0
+      },
+      "finger1-3": {
+       "min_gap_m": 0.0006943049522712975,
+       "max_pen_m": 0.0
+      },
+      "finger2-1": {
+       "min_gap_m": 0.004471205022079127,
+       "max_pen_m": 0.0
+      },
+      "finger2-2": {
+       "min_gap_m": 0.0022202376276254654,
+       "max_pen_m": 0.0
+      },
+      "finger2-3": {
+       "min_gap_m": 0.004036771133542061,
+       "max_pen_m": 0.0
+      },
+      "finger3-1": {
+       "min_gap_m": 0.015285992236386105,
+       "max_pen_m": 0.0
+      },
+      "finger3-2": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0008681581838204966
+      },
+      "finger3-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.000996832319072942
+      },
+      "finger4-1": {
+       "min_gap_m": 0.016437275107754796,
+       "max_pen_m": 0.0
+      },
+      "finger4-2": {
+       "min_gap_m": 0.003134415345265802,
+       "max_pen_m": 0.0
+      },
+      "finger4-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0009830101052065057
+      },
+      "finger5-1": {
+       "min_gap_m": 0.010499267983687633,
+       "max_pen_m": 0.0
+      },
+      "finger5-2": {
+       "min_gap_m": 0.014582581549593882,
+       "max_pen_m": 0.0
+      },
+      "finger5-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.000964433942013266
+      }
+     },
+     "palm_min_gap_m": 0.0,
+     "palm_max_pen_m": 0.0007686112076044083
+    },
+    "L": {
+     "sleeve_cuff_radius_p10_ratio": 1.0050807114996452,
+     "sleeve_cuff_radius_p50_ratio": 1.0041523891414774,
+     "penetration_max_m": 0.00221215022373493,
+     "penetration_p99_m": 0.0006115809082984885,
+     "penetrating_vertices_over_1mm": 5,
+     "vertices": 1816,
+     "penetration_by_bone_m": {
+      "wrist.L": 0.00221,
+      "finger1-3.L": 0.00178,
+      "finger4-3.L": 0.00102
+     },
+     "phalanges": {
+      "finger1-1": {
+       "min_gap_m": 0.014500328170497859,
+       "max_pen_m": 0.0
+      },
+      "finger1-2": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 9.717652273758108e-05
+      },
+      "finger1-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0017754594484138495
+      },
+      "finger2-1": {
+       "min_gap_m": 0.01670189860567529,
+       "max_pen_m": 0.0
+      },
+      "finger2-2": {
+       "min_gap_m": 0.0010701417922973633,
+       "max_pen_m": 0.0
+      },
+      "finger2-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0008215700011999687
+      },
+      "finger3-1": {
+       "min_gap_m": 0.011468465298099455,
+       "max_pen_m": 0.0
+      },
+      "finger3-2": {
+       "min_gap_m": 0.0010451152235252854,
+       "max_pen_m": 0.0
+      },
+      "finger3-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0009803473949432373
+      },
+      "finger4-1": {
+       "min_gap_m": 0.004750431704384078,
+       "max_pen_m": 0.0
+      },
+      "finger4-2": {
+       "min_gap_m": 0.0008999600107435715,
+       "max_pen_m": 0.0
+      },
+      "finger4-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0010217645864593458
+      },
+      "finger5-1": {
+       "min_gap_m": 0.010810084861360295,
+       "max_pen_m": 0.0
+      },
+      "finger5-2": {
+       "min_gap_m": 0.005136150624977478,
+       "max_pen_m": 0.0
+      },
+      "finger5-3": {
+       "min_gap_m": 0.0,
+       "max_pen_m": 0.0009002983570098877
+      }
+     },
+     "palm_min_gap_m": 0.0,
+     "palm_max_pen_m": 0.00221215022373493
+    }
+   },
+   "contact_error_m": {
+    "L": 6.13511872415984e-07,
+    "R": 2.88102484091723e-07
+   }
+  }
+ ]
+}
