@@ -24,6 +24,7 @@ func _ready() -> void:
     t_land()
     t_actions()
     t_sprint_ads()
+    t_hit()
     t_continuity()
     t_framerate()
     t_determinism()
@@ -203,7 +204,7 @@ func t_sprint_ads() -> void:
     p.reset(false)
     var sp := run(m, p, 1.0, 1.0 / 60.0, {"sprint": true, "speed": 6.5})
     var e := max_extent(sp)
-    check(e.y > 20.0 and e.y < 45.0, "sprint pose cant %.1f deg" % e.y)  # 2026-10-21 枪口左偏加大(COD式低持)
+    check(e.y > 20.0 and e.y < 45.0, "sprint pose cant %.1f deg" % e.y)
     check(e.x < 0.25, "sprint offset bounded %.3f m" % e.x)
     var stop := run(m, p, 0.6, 1.0 / 60.0, {})
     var sl: Transform3D = stop[stop.size() - 1]
@@ -214,6 +215,40 @@ func t_sprint_ads() -> void:
     p2.reset(false)
     var ads := run(m2, p2, 0.6, 1.0 / 60.0, {"ads": true, "speed": 4.0})
     check(max_extent(ads).x < 1e-3, "ads walk leaves pipeline at rest")
+
+
+## 受击后仰（W5）：小伤害看得出、大伤害封顶、不抖成一团、结束回零；方向影响横向
+func t_hit() -> void:
+    for dmg in [10.0, 25.0, 50.0, 200.0]:
+        var m := mk_machine()
+        var p := Pipe.new()
+        p.reset(false)
+        run(m, p, 0.2, 1.0 / 60.0, {})
+        m.on_damaged(dmg, Vector2(1, 0))
+        var fr := run(m, p, 0.8, 1.0 / 60.0, {})
+        var e := max_extent(fr)
+        if dmg == 10.0:
+            check(e.x > 0.003 and e.y > 1.5, "small hit visible %.4f m / %.2f deg" % [e.x, e.y])
+        check(e.x < 0.040 and e.y < 7.0, "hit %.0f capped %.4f m / %.2f deg" % [dmg, e.x, e.y])
+        var st := max_step(fr)
+        check(st.x < 0.012 and st.y < 2.5, "hit %.0f smooth step %.4f m / %.2f deg" % [dmg, st.x, st.y])
+        var last: Transform3D = fr[fr.size() - 1]
+        check(last.origin.length() < 5e-4, "hit %.0f settles" % dmg)
+    # 方向：来自右侧与左侧横向位移符号相反
+    var xs: Array = []
+    for d in [Vector2(1, 0), Vector2(-1, 0)]:
+        var m2 := mk_machine()
+        var p2 := Pipe.new()
+        p2.reset(false)
+        m2.on_damaged(30.0, d)
+        var f2 := run(m2, p2, 0.3, 1.0 / 60.0, {})
+        var mx := 0.0
+        for f in f2:
+            var o: Vector3 = (f as Transform3D).origin
+            if absf(o.x) > absf(mx):
+                mx = o.x
+        xs.append(mx)
+    check(xs[0] * xs[1] < 0.0, "hit direction flips lateral kick (%.4f vs %.4f)" % [xs[0], xs[1]])
 
 
 ## 把一堆随机输入灌进去：每帧跳变有限、整体有界
