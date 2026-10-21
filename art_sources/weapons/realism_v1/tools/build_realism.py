@@ -41,7 +41,8 @@ material('Edge',(0.10,.11,.12),.55,.45)
 material('BlackPolymer',(.032,.034,.031),0,.7,'polymer')
 material('SandPolymer',(.22,.16,.095),0,.69,'polymer')
 material('Rubber',(.014,.016,.017),0,.9)
-material('Walnut',(.30,.105,.025),0,.40,'wood')
+material('Walnut',(.34,.082,.018),0,.31,'wood')
+material('DarkWalnut',(.115,.025,.009),0,.38,'wood')
 material('Bakelite',(.10,.033,.018),0,.46,'polymer')
 material('Lens',(.016,.095,.12),.52,.17)
 material('Reticle',(.7,.012,.008),0,.5)
@@ -110,6 +111,18 @@ def tube(name,y,length,outer,inner,z,mat='Steel',N=32,x=0):
 def cut(o,p,s,name='Exterior relief'):
  bpy.ops.mesh.primitive_cube_add(size=1,location=p);c=bpy.context.object;c.dimensions=s;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
  bpy.context.view_layer.objects.active=o;b=o.modifiers.new(name,'BOOLEAN');b.operation='DIFFERENCE';b.solver='EXACT';b.object=c;bpy.ops.object.modifier_apply(modifier=b.name);bpy.data.objects.remove(c,do_unlink=True)
+ bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(o.data);bm.free();return o
+def cut_capsule(o,p,length,height,depth=.10,name='Rounded exterior relief'):
+ # Through-cut with a rectangular middle and round ends, used for broad
+ # stock/handguard reliefs that must read correctly from either side.
+ cx,cy,cz=p
+ cut(o,p,(depth,max(.001,length-height),height),name+' middle')
+ for y in (cy-(length-height)/2,cy+(length-height)/2):
+  bpy.ops.mesh.primitive_cylinder_add(vertices=32,radius=height/2,depth=depth,location=(cx,y,cz),rotation=(0,math.pi/2,0))
+  c=bpy.context.object
+  bpy.context.view_layer.objects.active=o
+  b=o.modifiers.new(name+' round end','BOOLEAN');b.operation='DIFFERENCE';b.solver='EXACT';b.object=c
+  bpy.ops.object.modifier_apply(modifier=b.name);bpy.data.objects.remove(c,do_unlink=True)
  bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(o.data);bm.free();return o
 def line(name,points,r=.0014,mat='Steel',N=8):
  vs=[]
@@ -255,16 +268,30 @@ def ak():
  line('TriggerBlade',[(0,.033,.017),(0,.033,0),(0,.027,-.011)],.0026,'Steel')
  box('ReleasePaddle',(0,.070,-.002),(.015,.012,.025),'Steel',.0013)
  active='furniture'
- # classic wood fixed stock, smooth compound sections and slender wrist
- loft('WoodFixedStock',[(-.327,.026,.016,.049),(-.312,.029,.018,.051),(-.277,.028,.025,.047),(-.208,.023,.039,.033),(-.137,.016,.051,.020),(-.085,.015,.052,.019),(-.073,.016,.052,.021)],'Walnut',20,3,.0016)
- loft('StockButtplate',[(-.333,.027,.016,.049),(-.327,.027,.016,.049)],'Steel',20,3,.0008)
- for x in (-.027,.027):screw('StockScrew',x,-.296,.014,.0035)
- grip_loft('BakeliteGrip',[(-.100,.013,-.042,.014),(-.095,.017,-.040,.020),(-.065,.018,-.030,.021),(-.030,.017,-.017,.022),(.011,.014,-.004,.018)],'Bakelite')
+ # Reference-driven fixed stock: broad shoulder, narrow wrist and a true
+ # through-cut sling/lightening slot.  The silhouette is intentionally an
+ # original game-art interpretation, not a traced commercial mesh.
+ stock=loft('WoodFixedStock',[(-.340,.030,.013,.052),(-.326,.031,.014,.053),(-.294,.030,.020,.050),(-.250,.029,.027,.044),(-.205,.025,.038,.034),(-.155,.019,.048,.025),(-.112,.016,.052,.020),(-.074,.016,.052,.021)],'Walnut',24,3,.0018)
+ cut_capsule(stock,(0,-.267,.028),.092,.024,.075,'Stock through slot')
+ loft('StockButtplate',[(-.347,.031,.013,.052),(-.340,.031,.013,.052)],'Rubber',24,3,.0010)
+ for z in (-.023,-.004,.015,.034,.053):
+  box('ButtpadTread',(0,-.349,z),(.052,.0025,.0025),'Rubber',.0004)
+ for x in (-.027,.027):screw('StockScrew',x,-.312,.010,.0035)
+ # The supplied direction uses matching varnished wood rather than the older
+ # dark polymer/bakelite grip.
+ grip_loft('WoodPistolGrip',[(-.105,.014,-.048,.014),(-.100,.018,-.045,.021),(-.071,.020,-.034,.023),(-.037,.019,-.020,.024),(.006,.015,-.005,.019)],'Walnut')
+ for x in (-.020,.020):
+  line('GripEdgeWear',[(x,-.047,-.078),(x,-.031,-.048),(x,-.015,-.018)],.0009,'DarkWalnut',8)
  # Grip microtexture stays in the surface maps, no floating decorative wires.
  active='foreend'
  # Distinct lower palm swell and upper gas-tube cover.
- loft('WoodLowerHandguard',[(.170,.020,.041,.020),(.181,.026,.039,.024),(.214,.028,.038,.023),(.276,.025,.041,.022),(.290,.022,.044,.019)],'Walnut',20,3,.001)
- loft('WoodUpperHandguard',[(.184,.018,.083,.014),(.199,.021,.084,.016),(.261,.019,.083,.015),(.274,.017,.082,.013)],'Walnut',20,2,.0007)
+ lower=loft('WoodLowerHandguard',[(.168,.020,.041,.020),(.181,.027,.039,.025),(.216,.029,.038,.024),(.263,.028,.040,.023),(.286,.023,.044,.019),(.293,.021,.045,.018)],'Walnut',24,3,.0012)
+ loft('WoodUpperHandguard',[(.182,.018,.083,.014),(.198,.022,.084,.017),(.258,.020,.083,.016),(.276,.017,.082,.013)],'Walnut',24,2,.0009)
+ # Long side reliefs echo the reference handguard without copying texture art.
+ for x in (-.0287,.0287):
+  line('LowerHandguardRelief',[(x,.196,.038),(x,.222,.036),(x,.255,.038),(x,.274,.042)],.0013,'DarkWalnut',10)
+ for x in (-.0215,.0215):
+  line('UpperHandguardRelief',[(x,.202,.085),(x,.252,.085)],.0010,'DarkWalnut',8)
  for y in (.174,.285):loft('HandguardFerrule',[(y-.003,.024,.045,.025),(y+.003,.024,.045,.025)],'Steel',16,3,.0005)
  cylinder('BarrelOutside',(0,.373,.054),.009,.205,'Steel','Y',32)
  cylinder('GasTubeOutside',(0,.315,.087),.008,.085,'Steel','Y',24)
@@ -281,10 +308,35 @@ def ak():
  box('RearSightBlock',(0,.157,.094),(.026,.037,.014),'Steel',.001)
  box('RearSightLeaf',(0,.154,.105),(.018,.056,.004),'Steel',.0005)
  for x in (-.006,.006):box('RearNotch',(x,.132,.110),(.006,.005,.008),'Steel',.0005)
- tube('MuzzleExterior',.485,.023,.012,.005,.054,'Steel',32)
+ # External side-clamp optic bridge and continuous top rail, matching the
+ # reference composition while staying brand-neutral.
+ side=box('OpticSidePlate',(.027,.020,.067),(.007,.155,.064),'Graphite',.0012)
+ cut(side,(.027,-.014,.069),(.020,.045,.027),'Side mount forward opening')
+ cut(side,(.027,.053,.069),(.020,.045,.027),'Side mount rear opening')
+ for y in (-.041,.017,.075):
+  screw('SidePlateRivet',.031,y,.060,.0037)
+ profile('OpticBridgeRight',[(-.054,.067),(-.042,.116),(.117,.126),(.127,.115),(.117,.105),(-.020,.101)],.008,'Graphite',.0010)
+ for x in (-.015,.015):
+  box('OpticRailSpine',(x,.052,.129),(.012,.211,.008),'Graphite',.0005)
+ for j in range(18):
+  box('OpticRailLug',(0,-.047+j*.0115,.135),(.037,.0062,.004),'Graphite',.00035)
+ # Compact open-window reflex sight.  Separate frame pieces preserve the
+ # opening and keep the silhouette readable in first person.
+ box('ReflexMount',(0,.025,.145),(.031,.050,.015),'Graphite',.0010)
+ box('ReflexWindowBase',(0,.040,.158),(.040,.027,.008),'Graphite',.0010)
+ for x in (-.020,.020):
+  box('ReflexWindowSide',(x,.045,.176),(.004,.013,.037),'Graphite',.0010)
+ box('ReflexWindowTop',(0,.045,.194),(.042,.013,.004),'Graphite',.0010)
+ cylinder('ReflexLens',(0,.046,.176),.016,.0007,'Lens','Y',32,0)
+ cylinder('ReflexEmitter',(0,.030,.163),.004,.008,'Reticle','Y',16,.0003)
+ # Longer slotted muzzle device and reinforced front assembly.
+ tube('MuzzleExterior',.493,.036,.0125,.005,.054,'Steel',32)
+ for j in range(3):
+  cut(bpy.data.objects['MuzzleExterior'],(0,.486+j*.009,.065),(.009,.004,.012),'Muzzle side slot')
+ box('MuzzleLock',(0,.468,.065),(.008,.010,.005),'Steel',.0005)
  for x in (-.024,.024):screw('HandguardPin',x,.180,.044,.003)
  magazine(.085,'Steel')
- return {'support':(-.027,.225,.018),'muzzle':(0,.4965,.054),'stock':(0,-.336,.016),'sight_back':(0,.125,.112),'sight_front':(0,.447,.112),'length_note':'AK-family classic wood exterior, independent artistic proportions'}
+ return {'support':(-.027,.225,.018),'muzzle':(0,.511,.054),'stock':(0,-.347,.013),'sight_back':(0,.046,.176),'sight_front':(0,.046,.176),'length_note':'reference-driven wood rifle exterior with side-clamp rail and open reflex; original artistic proportions'}
 
 info=ar() if FAMILY=='ar' else ak()
 # Explicit source triangulation is authoritative, not exporter-dependent n-gon tessellation.
