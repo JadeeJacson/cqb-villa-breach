@@ -41,14 +41,23 @@ func begin(body:CharacterBody3D,item:RigidBody3D,rig) -> bool:
     if not item.has_meta("pickup_grip") or item.has_meta("pickup_owner"):return false
     if body.global_position.distance_to(item.global_position)>5.0:return false
     if item.linear_velocity.length()>.35 or item.angular_velocity.length()>1.0:return false
-    var ground_ray:=PhysicsRayQueryParameters3D.create(item.global_position+Vector3.UP*.45,item.global_position-Vector3.UP*.75,1|4,[body.get_rid(),item.get_rid()])
+    var collider:CollisionShape3D
+    for child:Node in item.get_children():
+        if child is CollisionShape3D and child.shape is BoxShape3D and not child.disabled:
+            collider=child;break
+    if collider==null:reason="unsupported_shape";return false
+    # Drop mesh origins are authored wrist/barrel frames, NOT rigid-body centers.
+    # Test the real oriented collider's support distance to the real ground plane.
+    var frame:=item.global_transform*collider.transform
+    var ground_ray:=PhysicsRayQueryParameters3D.create(frame.origin+Vector3.UP*.45,frame.origin-Vector3.UP*.75,1|4,[body.get_rid(),item.get_rid()])
     var ground:=body.get_world_3d().direct_space_state.intersect_ray(ground_ray)
-    # Only a supported, accessible physical prop can be claimed. A frozen
-    # airborne/buried rifle is not permission to reach through world geometry.
     if ground.is_empty() or ground.normal.y<cos(deg_to_rad(35.0)):
         reason="unsupported";return false
-    var height:float=item.global_position.y-ground.position.y
-    if height<-.035 or height>.30:
+    var half:Vector3=(collider.shape as BoxShape3D).size*.5
+    var normal:Vector3=ground.normal
+    var extent:float=absf(normal.dot(frame.basis.x))*half.x+absf(normal.dot(frame.basis.y))*half.y+absf(normal.dot(frame.basis.z))*half.z
+    var separation:float=normal.dot(frame.origin-ground.position)-extent
+    if separation<-.035 or separation>.18:
         reason="unsupported_height";return false
     grip_floor_y=float(ground.position.y)
     owner_id=body.get_instance_id();prop=item;prop.set_meta("pickup_owner",owner_id)

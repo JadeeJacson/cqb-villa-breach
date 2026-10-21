@@ -162,7 +162,7 @@ func update(delta:float,speed:float) -> void:
                 elif child is MeshInstance3D:child.visible=false
     var body:=get_parent() as CharacterBody3D
     var local_velocity:=body.global_basis.inverse()*body.velocity if body!=null else Vector3.ZERO
-    var crouched:=crouch>.45 and not restraint.bound
+    var crouched:bool=crouch>.45 and not restraint.bound
     var wanted:=Actor.resolve_direction(Vector2(local_velocity.x,local_velocity.z),crouched,speed>1.85)
     if speed<.08:wanted="crouch_idle" if crouched else "idle"
     # Resolve direction by bearing, not by rounding slow movement metres/second.

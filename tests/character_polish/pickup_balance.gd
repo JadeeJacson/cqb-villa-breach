@@ -26,6 +26,7 @@ func run() -> void:
     ok(rad_to_deg(max_single)<46,"pickup back bend distributed; largest single spine joint below 46deg (%.2f)"%rad_to_deg(max_single))
     ok(grasped and e.state==Enemy.State.COMBAT,"distributed posture still reaches original prop and completes: "+a.reason)
     ok(max_support_drift<.006,"planted forward support foot stable during reach/grasp (%.4fm)"%max_support_drift)
+    ok(rad_to_deg(max_gaze_step)<5.0,"pickup gaze continuous below 5deg per physics frame (%.3f)"%rad_to_deg(max_gaze_step))
     ok(max_bone_scale_error<.001,"no bone scaling to fake reach")
     print("[PICKUP-BALANCE] checks=%d failed=%d max_spine_deg=%.3f max_gaze_step_deg=%.3f support_drift=%.5f"%[checks,failed,rad_to_deg(max_single),rad_to_deg(max_gaze_step),max_support_drift])
     clear(e);Effects.level_root=null;AudioManager.request_quit(failed)
