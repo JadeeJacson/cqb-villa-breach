@@ -34,12 +34,23 @@ python3 tools/art/validate_realistic_shotgun.py .
 
 另用 Matplotlib 软件预览检查右、左、顶部、三分之四和近似第一人称轮廓。该图不是 Godot 运行时截图，不作为材质、光照、透明、近裁剪或第一人称接触验收证据。
 
-## 已写但未运行
+## Godot 隔离冷导入与专项测试
+
+使用官方 `Godot 4.7.2.stable.official.ed1daf0bf`，在 `/data/shotgun-isolated` 放入本枪新增文件、main 中的实际共享装配脚本、两款实际共享瞄具 glTF，以及最小无 autoload 工程：
 
 ```sh
-godot --headless --audio-driver Dummy --path . \
+godot --headless --audio-driver Dummy --path /data/shotgun-isolated \
+  --editor --import --quit
+godot --headless --audio-driver Dummy --path /data/shotgun-isolated \
   res://tests/verify_realistic_shotgun.tscn
 ```
+
+结果：
+
+- 冷导入：5 个本枪 glTF + 2 个共享瞄具 glTF；`ERROR` / `SCRIPT ERROR` / `Parse Error` 均为 0
+- 专项测试：`REALISTIC_SHOTGUN_DONE checks=387 failures=0`
+- 图形环境：headless，无实际画面
+- 这是隔离依赖测试，不冒充完整仓库回归
 
 `verify_realistic_shotgun.gd` 覆盖：
 
@@ -54,12 +65,10 @@ godot --headless --audio-driver Dummy --path . \
 - 逐发装填数量/时长
 - 泵动达到后止点并回零
 
-当前环境没有 Godot，因此不能报告检查数或通过状态。
-
 ## 未验证
 
 - Blender 4.5.3 LTS 重建、`.blend` 源文件和 Blender 法线/UV 可视检查
-- Godot 4.7.2 冷导入、资源 UID 和实际场景加载
+- 完整仓库中的 Godot 导入与回归；新增源码 `.uid` 尚未由完整工程生成
 - 真实第一人称手臂、主副手接触、IK、手指与袖口穿插
 - 腰射、ADS、开火、泵动、逐发装填、取消、切枪、死亡复位的运行时接线
 - 枪口焰、抛壳轨迹、弹壳与枪身变换跟随

@@ -1,0 +1,20 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "mode": "headless isolated project",
+  "cold_import": {
+    "shotgun_gltf_modules": 5,
+    "shared_optic_gltf_modules": 2,
+    "error_lines": 0,
+    "script_error_lines": 0,
+    "parse_error_lines": 0
+  },
+  "suite": {
+    "scene": "res://tests/verify_realistic_shotgun.tscn",
+    "completion_marker": "REALISTIC_SHOTGUN_DONE",
+    "checks": 387,
+    "failures": 0,
+    "engine_error_lines": 0
+  },
+  "graphics": "headless; no visual acceptance",
+  "scope": "new shotgun files plus main shared loader/catalog and actual shared optic glTF dependencies; not a full-repository regression"
+}
