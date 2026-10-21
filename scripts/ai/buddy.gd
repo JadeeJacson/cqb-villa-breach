@@ -125,6 +125,9 @@ var _avoid_stall := 0.0
 var _unstuck := 0.0
 var _unstuck_dir := Vector3.ZERO
 var _stuck_total := 0.0
+var _door_retreat_left := 0.0
+var _door_retreat_dir := Vector3.ZERO
+var _door_retreat_origin := Vector3.ZERO
 ## 让路还剩多少秒（>0 就继续侧着走）、这一轮固定往哪一侧
 var _avoid_give := 0.0
 var _avoid_side_now := 1.0
@@ -205,6 +208,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _ready() -> void:
+    EventBus.enemy_arrested.connect(_acknowledge_success)
+    EventBus.hostage_rescued.connect(_acknowledge_success)
     # 小队命令的键位注册在这里，而不是 `game_state.gd:_register_input()`：
     # 那张表现在有另外几路在改（在制品），往同一个函数里插行属于"谁后写谁覆盖"。
     # 语义逐字照 `GameState._action()`：已存在就跳过、用 physical_keycode（避开 project.godot
@@ -309,7 +314,6 @@ func _process(delta: float) -> void:
     # 关节树每帧都要走，放在**所有提前返回之前**（与 enemy.gd 同一口径）：
     # 倒地之后 `_fall()` 设的 downed 姿势原本永远平滑不进去 —— 下面两个 return
     # 会跳过 `_update_rig`，人直挺挺地躺着，手脚没收拢。
-    _update_rig(delta)
     if is_dead:
         return
     if is_downed:
@@ -320,13 +324,15 @@ func _process(delta: float) -> void:
         _player = get_tree().get_first_node_in_group("player") as Player
         if _player == null:
             return
-    _update_gun_aim(delta)
     _update_order_label()
 
 
 ## 逻辑层（固定物理帧）：扫敌、命令、走位、开火 —— move_and_slide 只该在这里调。
 ## 倒地流血仍在 _process（那是计时器，不涉及移动；回归也是直接驱动它的）。
 func _physics_process(delta: float) -> void:
+    if not is_dead and not is_downed:
+        _update_gun_aim(delta)
+    _update_rig(delta) # fixed-step skin, hitboxes and actual visual sight direction
     if is_dead or is_downed or _player == null or not is_instance_valid(_player):
         return
     if not _stocked and _player.weapon_mgr != null:
@@ -419,13 +425,13 @@ func _friend_points() -> Array:
 
 
 func _can_see(e: Enemy) -> bool:
-    var eye := global_position + EYE_OFFSET
+    var eye: Vector3 = _rig.gaze_origin() if _rig != null else global_position + EYE_OFFSET
     var to := e.global_position + Vector3.UP * 1.2 - eye
     var dist := to.length()
     if dist > 26.0:
         return false
     var dir := to / dist
-    var facing := -global_transform.basis.z
+    var facing: Vector3 = _rig.gaze_forward() if _rig != null else -global_transform.basis.z
     if facing.dot(dir) < SIGHT_FOV_COS:
         return false
     var q := PhysicsRayQueryParameters3D.create(eye, eye + dir * dist, SIGHT_MASK)
@@ -514,6 +520,7 @@ func command_cuff_sweep() -> void:
     _cuff_left = CUFF_TRIP_TIMEOUT
     _cuff_hold = 0.0
     order = Order.CUFF
+    _acknowledge_player(false)
     AudioManager.play_2d("buddy_ack", -8.0, 1.15)
 
 
@@ -621,6 +628,7 @@ func command_hold_area() -> void:
     _end_trip()
     cmd_door = null
     order = Order.SECTOR
+    _acknowledge_player(false)
     _hold_phase = 0.0
     AudioManager.play_2d("buddy_hold", -6.0)
 
@@ -757,6 +765,7 @@ func command_breach(d: Door) -> void:
     _cmd_left = CMD_TIMEOUT
     _kick_cd = 0.0
     order = Order.BREACH
+    _acknowledge_player(false)
     AudioManager.play_2d("buddy_ack", -8.0, 1.1)
 
 
@@ -769,6 +778,7 @@ func command_crack_flash(d: Door) -> void:
     _cmd_left = CMD_TIMEOUT
     _cmd_wait = CMD_WAIT_FLASH
     order = Order.CRACK_FLASH
+    _acknowledge_player(false)
     AudioManager.play_2d("buddy_ack", -8.0, 1.2)
 
 
@@ -782,6 +792,7 @@ func command_frag(d: Door) -> void:
     _cmd_left = CMD_TIMEOUT
     _cmd_wait = CMD_WAIT_FLASH
     order = Order.THROW_FRAG
+    _acknowledge_player(false)
     AudioManager.play_2d("buddy_ack", -8.0, 1.0)
 
 
@@ -881,6 +892,12 @@ func _yield_side(dir: Vector3) -> float:
 
 
 func _move_nav(speed: float, delta: float) -> void:
+    if _door_retreat_left > 0.0:
+        _door_retreat_left = maxf(0.0,_door_retreat_left-delta)
+        if not Ai.step_door_retreat(self,_door_retreat_dir,_door_retreat_origin,speed,delta):
+            _door_retreat_left = 0.0
+        return
+
     if _nav.is_navigation_finished():
         _decelerate(delta)
         return
@@ -928,7 +945,7 @@ func _move_nav(speed: float, delta: float) -> void:
         _stuck_time += delta
         if _stuck_time > 0.4:
             _stuck_time = 0.0
-            _try_open_door()
+            _try_open_door(dir)
     else:
         _stuck_time = 0.0
     _tick_door_in_hand()
@@ -959,21 +976,19 @@ func _decelerate(delta: float) -> void:
     move_and_slide()
 
 
-func _try_open_door() -> void:
-    var fwd := -global_transform.basis.z
-    var q := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 1.0, global_position + Vector3.UP * 1.0 + fwd * 1.5, 4)
-    var hit := get_world_3d().direct_space_state.intersect_ray(q)
-    if not hit.is_empty():
-        var c: Object = hit.collider
-        if c != null and c.has_meta("door"):
-            var d: Door = c.get_meta("door") as Door
-            # 与敌人同一个入口：挡路的是关着的、半开的还是上锁的，由门自己判断该怎么处理
-            match d.ai_clear_way(global_position):
-                &"open", &"kick":
-                    _door_in_hand = d
-                    _hand_side = d.side_of(global_position)
-                _:
-                    pass
+func _try_open_door(walk_dir: Vector3 = Vector3.ZERO) -> void:
+    var result := Ai.resolve_blocking_door(self, walk_dir)
+    var door: Door = result.door
+    if door == null: return
+    if result.action == &"open" or result.action == &"kick":
+        _door_in_hand = door
+        _hand_side = door.side_of(global_position)
+    var retreat: Vector3 = result.retreat
+    if retreat.length_squared() > .01:
+        if _door_retreat_left <= 0.0:
+            _door_retreat_dir = retreat
+            _door_retreat_origin = global_position
+            _door_retreat_left = 1.2
 
 
 ## 穿过门口把门带上：他跟在你身后时顺手清掉你们进过的那间房的视线。
@@ -1003,6 +1018,8 @@ func _tick_firing(_delta: float) -> void:
     if not is_instance_valid(_target) or not _target.can_be_engaged():
         _drop_target()
         return
+    if _rig != null and not _rig.weapon_aligned(_target.global_position + Vector3.UP * 1.15):
+        return # finish visible raise/turn before spending a shot
     _fire_cooldown -= _delta
     if _fire_cooldown > 0.0:
         return
@@ -1178,6 +1195,8 @@ func _fall() -> void:
 
 
 func set_order(o: int) -> void:
+    _door_retreat_left = 0.0 # new human command wins over an old local recovery
+    _acknowledge_player(o == Order.HOLD)
     order = o as Order
     if order == Order.FOLLOW or order == Order.HOLD:
         cmd_door = null          # F1/F2 是"取消命令"，别让他守着一扇已经不算数的门
@@ -1204,7 +1223,7 @@ func _update_order_label() -> void:
 # ============================================================
 
 func _update_gun_aim(delta: float) -> void:
-    var engaged := _target != null and not _target.is_dead and _has_los
+    var engaged := _target != null and is_instance_valid(_target) and not _target.is_dead and _has_los
     _engaged = engaged
     var pitch := 0.0
     if engaged:
@@ -1249,4 +1268,28 @@ func _update_rig(delta: float) -> void:
     var speed := Vector2(velocity.x, velocity.z).length()
     if is_dead:
         speed = 0.0
+    if _rig.has_method("set_gaze_target"):
+        var live_visible := _target != null and is_instance_valid(_target) and not _target.is_dead and _has_los and not is_dead and not is_downed
+        _rig.call("set_gaze_target", _target.global_position + Vector3.UP * 1.2 if live_visible else Vector3.ZERO, live_visible)
+    _rig.ack_safe = not is_dead and not is_downed and not _engaged and not _has_los
+    _rig.gesture_safe = _rig.ack_safe and _reload_timer <= 0 and order not in [Order.CUFF, Order.BREACH, Order.CRACK_FLASH, Order.THROW_FRAG]
     _rig.update(delta, speed)
+
+
+func _acknowledge_player(with_gesture: bool = true) -> void:
+    if _rig == null or is_dead or is_downed or _engaged or _has_los:
+        return
+    var p := get_tree().get_first_node_in_group("player") as Node3D
+    if p == null or p.global_position.distance_to(global_position) > 8.0:
+        return
+    var eye: Vector3 = _rig.gaze_origin()
+    var at := p.global_position + Vector3.UP * 1.5
+    var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(eye, at, 1 | 2 | 4))
+    if not hit.is_empty() and hit.collider != p:
+        return # no acknowledgement aimed through a wall at an unseen player
+    _rig.cue.request(at, with_gesture)
+
+func _acknowledge_success(subject: Node3D) -> void:
+    if subject == null or subject.global_position.distance_to(global_position) > 8.0:
+        return
+    _acknowledge_player(true)

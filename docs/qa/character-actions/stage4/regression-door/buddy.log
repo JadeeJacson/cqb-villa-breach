@@ -1,0 +1,95 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PROBE] 队友逻辑 · 口径账（不建关卡）
+  OK   SIGHT_MASK 含 64 层：反水的人（留在 SURRENDER_LAYER 上）在他眼里不再隐形
+  OK   MOVE_MASK 不含 64 层：跪在门口的人不把整条通路堵死（制作人的第 1 条）
+  OK   看/打 与 走位 是两个口径，不是同一个数抄两遍
+  OK   选点位的净空口径只问实心几何（墙+门板），不含任何角色层：含了 2 的话玩家站在哪儿那儿就『不净空』，占区永远选不出点位（这条是上一轮实测踩出来的）
+  OK   64 是**加**上去的，不是把 8（人）与 4（门板）换掉 —— 换掉等于他连敌人和门都看不见
+  OK   一轮清扫的预算 26s 至少够铐完两个人（单人封顶 6s）：否则一条 H 实际只能收尾一个，跟『挨个下令』没区别
+  OK   leash 12m 比占区半径 6m 宽：H 是『跑一趟』的活，不该被 F4 那块地的大小卡住
+  OK   点位净空探针 0.40m ≥ 胶囊半径 0.34m：否则『站得住』是假的
+  OK   他上一副铐 0.9s，不比玩家手工（0.8s）慢出一个量级：收俘是收尾，不是罚站
+  OK   落点离俘虏 0.85m：站进人的体积里，靠角色层找人的系统（doorway_occupied）会跟着错位
+  OK   近档 1.6m 排在远档 2.8m 之前（先试贴得住的，再试看得宽的）
+[PROBE] 队友逻辑 · 活体账（别墅 + 双人小队）
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+  OK   拿到空间查询了
+  OK   这条空间查询真的打得到楼板（命中 @StaticBody3D@12:<StaticBody3D#84271957626>）—— 拿错世界时它永远返回空，后面每一条净空账都是假的
+  OK   队友站在图上（y=0.15）
+  OK   双人小队真的起了：场上有一个队友
+  OK   开局他在避让图里（后面还要验他开火之后**仍然**在）
+  OK   F4 的键位注册在 buddy 自己身上也注册得出来（没往 game_state 的键位表里插行）
+  OK   夹具真走了 `_surrender()`：他举手、换到 64 层、姿势成跪地，不是我们手改 state 的假人
+  OK   举手的人在 64 层上（制作人自己上铐用的那条射线就是奔着这层去的）
+  OK   没有命令时 240 帧里 arrests 一动不动（0）：场上就跪着一个俘虏，他也没自己去铐
+  OK   他自己的收俘账也没 +（cuff_runs 0）
+  OK   那个举手者还跪着（既没被铐、也没被打死）
+  OK   HUD 那侧读到的也不是『上铐中』
+  OK   他还在跟随（没自己进入什么清扫状态）
+  OK   指着队友按 H，下一帧他进入了 CUFF（按键是排队生效的，不是同帧）
+  OK   他确实接了这轮活（中间 `cuffing` 为真），不是别人替他把铐上了
+  OK   队友铐走一个人，GameManager.arrests 恰好 +1（0 → 1）：这条是「计入逮捕、也认 S/A 的活口门槛」的实现依据
+  OK   他自己的账也 +1（cuff_runs 0 → 1），不是空转
+  OK   上铐之后『举过手』这个事实还在：再打死他仍算处决，不会被洗白
+  OK   他真的走到跟前才动手（全程最近 1.10m ≤ 够得着 1.90m = 落点 0.85m + 导航自身停止半径 1.0m）
+  OK   场上再没有举手的人，他自己收工回跟随（一轮清扫是有终点的，不会永远挂着）
+  OK   收工之后 HUD 不再显示『上铐中』
+  OK   玩家正按住 F 亲手铐着的那个人他让位（明明 _near 就在脚边，挑的是别人 @CharacterBody3D@1247:<CharacterBody3D#140442079247>）
+  OK   反证：玩家一松手，同一个人他立刻接得住（上面那条不是『永远跳过最近的那个』）
+  OK   第二次下令他也接住了（同一套排队生效）
+  OK   一条 H 铐走了 leash 内**两个**举手者（ARRESTED / ARRESTED）—— 这就是『一轮清扫』而不是『一个人一条命令』
+  OK   离玩家 15.0m 的举手者他**没**顺手带走（leash 12m）：不能为一个人把玩家一个人丢在屋里
+  OK   这一轮账上恰好 +2（leash 内两个都算数、leash 外那个不算）
+  OK   清完自动收工回跟随
+  OK   他反水了（举手 → 重新交战），这正是队友走过去那几秒里会发生的事
+  OK   enemy 那侧的 #1 确实修了：反水之后他回到角色层 8（`enemy.gd:1265`）
+  OK   找到一个格子：队友站上去后『眼睛→他胸口』这条射线的第一命中就是他本人（夹具自己的前置条件）
+  OK   队友看得见反水的人（离他 2.00m 站着、正面朝着他）
+  OK   而且真的挨了一枪（hp 100.0 → 85.5），看得见不等于打不到
+  OK   目标刚举手的那一帧，他不会把这一枪打出去（hp 100.0 未变）
+  OK   而且这一枪不打就算了，目标同时被清掉（不留『还有人可打』的错觉）
+  OK   重扫一次也选不到举手/已铐的人（`_scan_enemies` 那头同样拦着）
+  OK   打过一枪之后他**还在**避让图里（以前这句是 false，而重新打开只在 revive() 一处）
+  OK   血打空先倒地，不当场牺牲
+  OK   倒地的人退出避让（V2.8 口径保留，没被顺手改回去）
+  OK   拉起来就回到避让图
+  OK   救起来回到跟随
+  OK   开局他没有区域
+  OK   F4 他接住了：进入占区
+  OK   圆心就是他下令那一刻脚下那一格（差 0.000m，不是玩家站的那儿）
+  OK   点位在圈里：离圆心 0.30m（半径 6m）
+  OK   点位站得住（拿被测代码自己那份净空谓词反查，不是信他自报）
+  OK   这个点位守着某一扇**具体**的门，不是一句『他在这儿看着』
+  OK   点位和圆心在门的同一侧：他守自己这一边，不会站到对面房间里去
+  OK   他守的这扇门确实在圈内（2.69m）
+  OK   玩家走远 9m 之后他最远只到离圆心 0.00m：占区期间没有任何归队引力，这就是 F4 的全部意义
+  OK   他和玩家之间确实拉开了 9.0m（上一条不是『玩家根本没走远』凑出来的）
+  OK   F1 解掉占区（命令是一次性的，不会替他守完整局）
+  OK   他被拉起来之后不会还守着上一轮那块地（revive() 直接写 order，不经过 set_order）
+  OK   阵亡：他会被打死，但这一局不因此失败
+  OK   倒下的人退出避让（躺平的不该当障碍物）
+  OK   身体没有沉到脚底那块板以下（网格 y=0.12 / 脚 y=0.00）：遗留 #4 那个 -0.72 会让一楼的尸体从地下室天花板里露出来
+[PROBE] pick_post 整图密度账（别墅三层 × 2m 网格）
+  OK   别墅这一局挂着 13 扇门可当候选（少于 10 时下面这套账会恒真）
+  OK   197 个站位里几何不合格的 0 个（点位必须同时满足：圈内 / 同层 / 净空 / 与圆心在门的同一侧）
+  OK   整图 273 个站位里 197 个选得出点位（72%）：这套账不是空转，样本足够说话
+  OK   院子外 30m 开外的 8 个格子里造出了 0 个假点位：『拿不准就不造』这条守住了
+  OK   把圆心正好摆在门平面上（13 扇门都试了）造出了 0 个点：side_of==0 那一支确实跳过了
+[PROBE] 断言 72 项，失败 0 项
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

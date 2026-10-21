@@ -1,0 +1,5 @@
+{"suite": "verify", "passed": false, "checks": 803, "failed": 4, "exit_code": 4, "engine_errors": 0, "warnings": 0, "problems": ["exit=4", "failure_line", "assertions_failed=4"], "seconds": 83.87, "log": "verify.log", "sha256": "b57ba225fff6cda07e0fea7df720e1027d7c41a9259eb56322a93dff8b6ff60d"}
+{"suite": "ops", "passed": true, "checks": 230, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 172.18, "log": "ops.log", "sha256": "10f331b0295bfafa2213ddad1e72f2cf22f9dbcbcf9d17d39186b86a682489d8"}
+{"suite": "ui", "passed": true, "checks": 21, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 1.97, "log": "ui.log", "sha256": "36470324434ca79ddb9d06271e31bfdf19ec08f3b9afdde849c61135b0a4e5ef"}
+{"suite": "buddy", "passed": true, "checks": 72, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 1, "problems": [], "seconds": 9.78, "log": "buddy.log", "sha256": "c2fbca33ddfa443dd5f4ded254aa0f237eaf2e46cb40ff33e30baec79b74da56"}
+FAIL /data/cqb-qa/actions/stage4/regression-door

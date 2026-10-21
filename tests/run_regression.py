@@ -34,12 +34,22 @@ SPECS = {
     "foundation": ("verify_foundation.tscn", 90, 108, r"\[FOUNDATION\] checks=(\d+) failed=(\d+)"),
     "blood": ("verify_blood.tscn", 90, 67, r"\[BLOOD\] checks=(\d+) failed=(\d+)"),
     "blood_baseline": ("verify_blood_baseline.tscn", 90, 4, r"\[BLOOD-BASELINE\] checks=(\d+) failed=(\d+)"),
+    "fps_state": ("verify_fps_state.tscn", 90, 200, r"\[FPS-STATE\] checks=(\d+) failed=(\d+)"),
     "verify": ("verify.tscn", 900, 802, r"\[TEST\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ops": ("verify_ops.tscn", 600, 230, r"\[OPS\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ui": ("verify_ui.tscn", 90, 21, r"\[UI-TEST\] 通过 \d+ / 共 (\d+)，失败 (\d+)"),
     "buddy": ("probe_buddy.tscn", 300, 72, r"\[PROBE\] 断言 (\d+) 项，失败 (\d+) 项"),
     "intimidation": ("probe_intimidation.tscn", 1050, 10, r"(?m)^断言 (\d+) 项，失败 (\d+) 项$"),
 }
+# These fixtures assert the preserved legacy villa's exact geometry, routes,
+# counts and PLAYER_ENTRY API. Formal/runtime suites remain on the shipped map.
+LEGACY_FIXTURE_SUITES = frozenset({"verify", "ops", "buddy", "intimidation"})
+
+def villa_mode_for(name: str, requested: str = "auto") -> str:
+    if requested not in {"auto", "legacy", "runtime"}:
+        raise ValueError("Unknown villa mode: " + requested)
+    return ("legacy" if name in LEGACY_FIXTURE_SUITES else "runtime") if requested == "auto" else requested
+
 DEFAULT_SUITES = [name for name in SPECS if name != "map_audit"]
 AUDIT_CATEGORIES = ("doors", "threshold", "navfit", "islands", "anchors", "cover", "holes", "edges", "overlap", "swing")
 ENGINE_ERROR = re.compile(r"SCRIPT ERROR|Parse Error|Compile Error|(?:^|\n)ERROR:")
@@ -199,7 +209,9 @@ def main() -> int:
     parser.add_argument("--audit-maps", nargs="+", type=int, choices=range(4), default=[0, 1, 2, 3])
     parser.add_argument("--audit-only", nargs="+", choices=AUDIT_CATEGORIES)
     parser.add_argument("--trace-audit-paths", action="store_true")
-    parser.add_argument("--legacy-villa", action="store_true", help="Run historical geometry-specific fixtures against the preserved legacy villa")
+    parser.add_argument("--legacy-villa", action="store_true", help="Compatibility alias for --villa-mode legacy")
+    parser.add_argument("--villa-mode", choices=["auto", "legacy", "runtime"], default="auto",
+                        help="Default auto: geometry-specific fixtures use legacy; formal/runtime gates use the shipped map")
     parser.add_argument("--no-import", action="store_true", help="Only after a successful import")
     args = parser.parse_args()
     godot = shutil.which(args.godot)
@@ -212,7 +224,7 @@ def main() -> int:
     if output.is_relative_to(ROOT):
         parser.error("--output must be outside the project (logs/saves are not source)")
     output.mkdir(parents=True, exist_ok=True)
-    report = dict(engine=version, project=str(ROOT), villa_mode="legacy" if args.legacy_villa else "furnished-runtime", suites=[])
+    report = dict(engine=version, project=str(ROOT), villa_mode="legacy" if args.legacy_villa else args.villa_mode, suites=[])
     def record(result: dict) -> None:
         report["suites"].append(result)
         (output / "summary.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -233,11 +245,13 @@ def main() -> int:
                 suite_args.append("--only=" + ",".join(args.audit_only))
             if args.trace_audit_paths:
                 suite_args.append("--trace-paths")
-        if args.legacy_villa:
+        mode = villa_mode_for(name, "legacy" if args.legacy_villa else args.villa_mode)
+        if mode == "legacy":
             if "--" not in suite_args:suite_args.append("--")
             suite_args.append("--legacy-villa")
         result = execute(name, suite_args, budget, godot, output, expected_maps,
                          list(dict.fromkeys(args.audit_only)) if args.audit_only else None)
+        result["villa_mode"] = mode
         record(result)
         if name == "compile" and not result["passed"]:
             break  # Dependent scenes cannot be meaningful and may hang on a parse error.

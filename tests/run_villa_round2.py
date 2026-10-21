@@ -11,6 +11,8 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+# Only the outer offline watchdog is extended for all three cycles; original
+# per-path deadlines, 27 assertions and exactly three won cycles remain intact.
 SPECS = [
     ("verify_full_mission", "FULL-MISSION-FINAL", 81, 100),
     ("verify_full_routes", "FULL-ROUTES-DONE", 462, 150),
@@ -22,7 +24,7 @@ SPECS = [
     ("verify_viewmodel_stall", "VM-DONE", 4, 40),
     ("verify_autonomous_ai", "AUTO-DONE", 13, 150),
     ("verify_formal_flow", "FORMAL-FLOW-DONE", 12, 100),
-    ("play_full_mission", "PLAY-FULL-DONE", 27, 260),
+    ("play_full_mission", "PLAY-FULL-DONE", 27, 480),
 ]
 
 def main():

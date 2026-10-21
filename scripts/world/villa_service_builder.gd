@@ -117,7 +117,7 @@ static func create(parent: Node3D) -> Dictionary:
     var assets: Dictionary = _assets()
     if not assets.ok:
         return assets
-    var previous: Node3D = Effects.level_root
+    var previous: Node3D = Effects.level_root if is_instance_valid(Effects.level_root) else null
     var sample: Dictionary = Base.create(parent)
     if not sample.ok:
         return sample

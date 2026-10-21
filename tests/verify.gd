@@ -1099,6 +1099,9 @@ func _act(action: StringName, down: bool) -> void:
     ev.action = action
     ev.pressed = down
     Input.parse_input_event(ev)
+    # Headless can batch several fixed ticks before dispatching queued input.
+    # Flush the actual event pipeline, never call player interaction directly.
+    Input.flush_buffered_events()
 
 
 # ============================================================
@@ -2537,6 +2540,7 @@ func _check_mall() -> void:
         await get_tree().physics_frame
         await get_tree().physics_frame
         var court := Vector3(0.0, 0.1, -12.0)   # 新图中庭在 1F 是采光井（无地板），改北环廊中点
+        print("[TRUCK-NAV] old=", old_pos, " snap=", NavigationServer3D.map_get_closest_point(nm, old_pos), " goal=", court)
         _ok(_nav_walks_to(nm, old_pos, court),
             "truck 移到装卸月台后 navmesh 仍可达中庭（末点差 %.2fm）" % _nav_gap(nm, old_pos, court))
         truck.global_position = old_pos
@@ -4826,17 +4830,23 @@ func _check_flush_density() -> void:
         "冲锋兵一个都不投（%d 人 × %d 站位，命中 %d 次）" % [rush_n, spots.size(), rush_hit])
 
     # 新秒表得真的在数：造一个"看不见、距离在带内、目标不动"的现场推 20 物理帧（远不满 2.6s）
-    var probe: Enemy = null
-    for e in foes:
-        var cand := e as Enemy
-        if cand.kind != Enemy.Kind.RUSH:
-            probe = cand
-            break
-    if probe == null:
-        return
     var p := _player()
     if p == null:
         return
+    var probe: Enemy = null
+    for e in foes:
+        var cand := e as Enemy
+        # The timer truth-table requires the existing real actor to be IN the
+        # throw band. The first non-rusher may have been left only 2.05m away
+        # by the earlier doorway fixture; that correctly closes the gate.
+        if cand.kind != Enemy.Kind.RUSH and Enemy.flush_gate(false,
+                cand.global_position.distance_to(p.global_position), 0.0):
+            probe = cand
+            break
+    _ok(probe != null, "秒表夹具有真实站在投掷距离带内的非冲锋敌人")
+    if probe == null:
+        return
+    var keep_windup := probe._flush_windup
     var keep_cd := probe._flush_cd
     var keep_still := probe._flush_still
     var keep_los := probe._has_los
@@ -4844,6 +4854,7 @@ func _check_flush_density() -> void:
     var keep_vel: Vector3 = p.velocity
     var throws0 := Enemy.flush_throws
     var gate0 := Enemy.flush_gate_s
+    probe._flush_windup = 0.0
     probe._flush_cd = 0.0
     probe._flush_still = 0.0
     probe._has_los = false
@@ -4855,6 +4866,7 @@ func _check_flush_density() -> void:
     _ok(grew > 0.30 and grew < 0.40, "触发门秒表在走：门开着累计了 %.2fs（推 20 帧＝0.33s）" % grew)
     _ok(Enemy.flush_throws == throws0,
         "0.33s 还不够撒手（要满 %.1fs），这段时间一枚雷都不该出手" % Enemy.FLUSH_STILL)
+    probe._flush_windup = keep_windup
     probe._flush_cd = keep_cd
     probe._flush_still = keep_still
     probe._has_los = keep_los
@@ -5084,8 +5096,8 @@ func _check_tactics() -> void:
     _ok(Enemy.fov_cos_for(Enemy.State.PATROL) > Enemy.fov_cos_for(Enemy.State.SEARCH)
         and Enemy.fov_cos_for(Enemy.State.SEARCH) > -1.0
         and Enemy.fov_cos_for(Enemy.State.SUSPICIOUS) > -1.0
-        and Enemy.fov_cos_for(Enemy.State.COMBAT) < -1.0,
-        "视野：巡逻 ±55° < 起疑/搜索 ±75°（不再 360° 透视）< 交战不限")
+        and Enemy.fov_cos_for(Enemy.State.COMBAT) == Enemy.fov_cos_for(Enemy.State.SEARCH),
+        "视野：巡逻 ±55° < 起疑/搜索/交战 ±75°；实际头向为中心，不再脑后视觉")
     _ok(Enemy.shout_morale_hit(true, 15.0) == 20.0 and Enemy.shout_morale_hit(false, 4.0) == 20.0
         and Enemy.shout_morale_hit(false, 15.0) < 10.0
         and Enemy.shout_morale_hit(true, 5.0, true) > Enemy.shout_morale_hit(true, 5.0, false)
@@ -5299,9 +5311,11 @@ func _check_tactics() -> void:
     other.set("_role", Enemy.Role.SUPPRESS)
     e.set("_role", Enemy.Role.MOVE)
     e.set("_tack", Enemy.Tack.TO_COVER)
-    _ok(e._squad_combat_ranking().size() <= 1,
-        "夹具前提：这一对的小队里不该有第三个人在交战（实际 %d 人）"
-        % e._squad_combat_ranking().size())
+    var pair_ranking: Array = e._squad_combat_ranking()
+    _ok(pair_ranking.size() == (2 if e.state == Enemy.State.COMBAT else 1)
+            and pair_ranking.all(func(member: Enemy) -> bool: return member == e or member == other),
+        "夹具前提：排名包含所有交战成员（含自己），且不存在这一对以外的第三人（实际 %d 人）"
+        % pair_ranking.size())
     GameState.enemy_tactics = 1
     _ok(not bool(e._covered_by_mate()),
         "1 档不做协同：正在挪的人照常还手（交替掩护是 2 档才给的东西）")
@@ -5391,6 +5405,12 @@ func _check_rig_poses() -> void:
         live.call("_update_rig", 1.0 / 60.0)
     _ok(rig.pose_name() == "aim",
         "进入交战 → 姿势切到举枪瞄准（读到 %s；改前 aim 全项目没人调用过）" % rig.pose_name())
+    # A planted180-degree turn takes several small steps. Do not confuse its
+    # intentionally lagging hips/weapon with a permanently sideways rifle.
+    for settle in 240:
+        if not rig.turn.active:
+            break
+        live.call("_update_rig", 1.0 / 60.0)
     var muzzle_combat := mz.global_position.y
     var fwd_g := -mz.global_transform.basis.z
     var fwd_b := -live.global_transform.basis.z
@@ -5440,12 +5460,12 @@ func _check_rig_poses() -> void:
     var gap := hrig.point_of("Hand_L").distance_to(hrig.point_of("Hand_R"))
     _ok(gap < 0.35,
         "两只手是**并**在身后的（间距 %.2fm；摊在身前那一版是 0.85m，比肩还宽）" % gap)
-    var strap := hrig.joint("Hips").get_node_or_null("Strap") as Node3D
+    var strap := hrig.joint("Hand_R").get_node_or_null("Strap") as Node3D
     var strap_behind := 99.0
     if strap != null:
         strap_behind = -(strap.global_position - hips).dot(hf)
     _ok(strap != null and strap_behind > 0.10,
-        "「割开背后束带」的束带真的在身后（改前它浮在小腹上 %.2fm）" % strap_behind)
+        "保留背铐的拘束道具跟随手腕且真的在身后（改前它浮在小腹上 %.2fm）" % strap_behind)
 
 
 ## 3C 那套「枪俯仰 → 手跟着走」在**关卡里那个活人**身上的账。
@@ -6065,18 +6085,17 @@ func _check_preaim() -> void:
         facing.y = 0.0
         var dotf := facing.normalized().dot(to.normalized())
         var ang := rad_to_deg(acos(clampf(dotf, -1.0, 1.0)))     # 4.7 没有 acosf()，写 acos()
-        if e.stance == "loose":
+        if e.behavior == "patrol" or e.behavior == "rush":
+            # A mobile patrol must face its actual route, even if initially loose.
+            # It cannot simultaneously be pinned to a stationary sentry's door.
+            roam_ids += 1
+            roam_angles.append("%s %.0f°" % [e.name, ang])
+        elif e.stance == "loose":
             loose_ids += 1
             if dotf < 0.0:
                 loose_back += 1
             else:
-                print("       松懈却没背对门：%s 夹角 %.0f°" % [e.name, ang])
-        elif e.behavior == "patrol" or e.behavior == "rush":
-            # 反证的一半：巡逻兵与反应小组**不该**被门钉住 —— 他们在走线，朝向随位置变。
-            # 实测这两个就是 153° 与 174°。他们不进 ≤25° 那本账，但必须被数出来，
-            # 否则"全部人都对门"这种假绿（= 闸门把腿也废了）就看不出来。
-            roam_ids += 1
-            roam_angles.append("%s %.0f°" % [e.name, ang])
+                print("       松懈据守者却没背对门：%s 夹角 %.0f°" % [e.name, ang])
         else:
             if ang <= 25.0:
                 aim_ok += 1
@@ -6091,7 +6110,7 @@ func _check_preaim() -> void:
     _ok(roam_ids >= 1, "场上有 %d 名巡逻兵/反应小组不参与预瞄账（朝向：%s）—— 他们该走线，不该被门钉住" % [
         roam_ids, ", ".join(roam_angles)])
     _ok(loose_ids >= 1 and loose_back == loose_ids,
-        "开局松懈的人都背对本房间的门（%d 人，全部点积 <0）" % loose_ids)
+        "开局松懈的据守者都背对本房间的门（%d 人，全部点积 <0）" % loose_ids)
     _ok(float(loose_ids) <= float(maxi(1, total - no_door)) * 0.45,
         "松懈比例没超过设计上限（%d/%d，设计值 %d%%）" % [loose_ids, total - no_door, Enemy.LOOSE_PCT])
 
@@ -6802,7 +6821,7 @@ func _tick_arrest() -> void:
             # 4B 后举手是过程：跌破底线 → HESITATE（枪口下垂 0.5~1s）→ 才 SURRENDER。
             # 旧预算 20 帧（0.33s）等不到犹豫窗口走完（实测状态 8 卡满 20 帧）。
             if _cuff_frames > 150:
-                _ok(false, "士气见底却没举手（状态 %d）" % int(_dmg_enemy.get("state")))
+                _ok(false, "士气见底却没举手（状态 %d hesitate=%.3f stun=%.3f physics=%s can=%s pickup=%s paused=%s）" % [int(_dmg_enemy.state), _dmg_enemy._hesitate_t, _dmg_enemy._stun_timer, str(_dmg_enemy.is_physics_processing()), str(_dmg_enemy.can_process()), _dmg_enemy._rig.pickup.phase, str(get_tree().paused)])
                 _cuff_stage = 0
             return
         _ok(true, "士气跌破底线 → 自己丢枪举手（不必挨子弹）")
@@ -6915,8 +6934,8 @@ func _tick_hostage() -> void:
             return
         _ok(_player().call("_hostage_aimed") == _hos, "准心里的可救对象就是他（%.1f m）"
             % [_player().global_position.distance_to(_hos.global_position)])
-        _ok(str(_player().get("current_interact_text")).find("割") >= 0,
-            "HUD 提示「割断束带」（实际：%s）" % str(_player().get("current_interact_text")))
+        _ok(str(_player().get("current_interact_text")).find("保留背铐") >= 0,
+            "HUD 提示「扶起人质并保留背铐」（实际：%s）" % str(_player().get("current_interact_text")))
         _act(&"interact", true)
         _hos_stage = 3
         _hos_frames = 0
@@ -6924,7 +6943,7 @@ func _tick_hostage() -> void:
     if _hos_stage == 3:
         if _hos_frames < 6:
             return
-        _ok(str(_player().get("current_interact_text")).find("割带中") >= 0,
+        _ok(str(_player().get("current_interact_text")).find("扶起中") >= 0,
             "按住时在计进度（实际：%s）" % str(_player().get("current_interact_text")))
         _act(&"interact", false)
         _hos_stage = 4
@@ -7381,17 +7400,16 @@ func _check_corpse_drop() -> void:
         var sub_rig: HumanoidRig = sub.get("_rig")
         for i in 90:
             sub.call("_update_rig", 1.0 / 60.0)
-        # 投降时**不收枪**：枪挂在右手上，双手举起来时那把枪跟着手一起举高。
-        # 反水机制（玩家背身时按秒掷骰重新交战）需要他手上真的有枪，
-        # 所以收缴必须等到上铐那一步。
-        _ok(sub_gun != null and sub_gun.visible,
-            "投降时枪还握在手里（等着被上铐时才收走）—— 没有凭空消失")
-        _ok(Effects.props_alive() == p0,
-            "投降不丢枪（%d → %d，和举手的动作一致）" % [p0, Effects.props_alive()])
-        var raised := sub_gun.global_position.y if sub_gun != null else 0.0
+        # User action contract changed: real drop before hands rise, not a
+        # rifle waved overhead. Tighten ownership to exactly one physical prop.
+        _ok(sub_gun != null and not sub_gun.visible,
+            "举手前已真实弃枪，原握枪网格隐藏")
+        _ok(Effects.props_alive() == p0 + 1,
+            "投降只生成一把真实掉枪（%d → %d）" % [p0, Effects.props_alive()])
+        var raised := sub_rig.point_of("Hand_R").y if sub_rig != null else 0.0
         var head_y := sub_rig.point_of("Head").y if sub_rig != null else 0.0
         _ok(raised > head_y,
-            "枪跟着手举过了头顶（%.2fm vs 头 %.2fm），不是还扶在胸口" % [raised, head_y])
+            "空手举过头顶（%.2fm vs 头 %.2fm），不是举枪投降" % [raised, head_y])
         # 第 1 条：跪在门口的人不该把通路堵死，但仍要能被击中（否则"处决有代价"就没了）
         _ok(int(sub.collision_layer) == 64,
             "举手的人换到 SURRENDER_LAYER＝64：任何移动 mask 都不包含它")
@@ -7405,11 +7423,11 @@ func _check_corpse_drop() -> void:
         _ok(not cuff_hit.is_empty() and cuff_hit.get("collider") == sub,
             "按上铐／近战用的 mask（含 64）打过去：照样点得到他，处决与逮捕都还有代价")
 
-        # 上铐才收枪：这时那把枪才从手里交到地上，缴获的枪是看得见的
+        # Already dropped: arrest must not manufacture another physical prop.
         var p1 := Effects.props_alive()
         sub.arrest()
-        _ok(Effects.props_alive() == p1 + 1,
-            "上铐时枪才被收走并交给物理（%d → %d，地上能看见缴获的那把）" % [p1, Effects.props_alive()])
+        _ok(Effects.props_alive() == p1,
+            "上铐不重复掉枪（%d → %d，地上仍只有原先那把）" % [p1, Effects.props_alive()])
         _ok(sub_gun == null or not sub_gun.visible, "被铐的人手上已经没有枪了")
         # 反水只发生在 SURRENDER 态；一旦上铐就切到 ARRESTED，这条必须钉死，
         # 否则将来给 ARRESTED 开反水路径会出现「地上一把 + 手上又一把」

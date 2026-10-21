@@ -1,0 +1,126 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "timing": "offline fixed-fps60; not realtime",
+  "suites": [
+    {
+      "suite": "verify_full_mission",
+      "passed": true,
+      "checks": 81,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 21.18,
+      "log": "verify_full_mission.log",
+      "sha256": "70a2e6c5b29fdd28cf13b9d3682bc7d1c869b817e3cb44edb00d23ee58693f47"
+    },
+    {
+      "suite": "verify_full_routes",
+      "passed": false,
+      "checks": 462,
+      "failures": 1,
+      "exit_code": 1,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 25.93,
+      "log": "verify_full_routes.log",
+      "sha256": "4dda4ba2face0e5ce895e2c5e9b05dc9002858e34398885120219e03bb2d759c"
+    },
+    {
+      "suite": "verify_dynamic_doors",
+      "passed": true,
+      "checks": 6,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 6.18,
+      "log": "verify_dynamic_doors.log",
+      "sha256": "3b4ee88f3b58cb0b705160585d259301c52552971633b27f366920dffff18038"
+    },
+    {
+      "suite": "verify_interaction_occlusion",
+      "passed": true,
+      "checks": 7,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 4.43,
+      "log": "verify_interaction_occlusion.log",
+      "sha256": "0002bed5b117b57605c2976f4c3106370e556a5371d3347fc4911120f45b9c07"
+    },
+    {
+      "suite": "verify_door_side_lock",
+      "passed": true,
+      "checks": 6,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 1.72,
+      "log": "verify_door_side_lock.log",
+      "sha256": "a5905ea062e85d0e162e63064a7d937d4b369ed29dd7b49f7bc361a33b74eb1d"
+    },
+    {
+      "suite": "verify_door_sweep",
+      "passed": true,
+      "checks": 4,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 1.72,
+      "log": "verify_door_sweep.log",
+      "sha256": "1b7de5ca54b20e9f4c806ebe9b545b380b9d657a144b63b0a6d1518ead8565d3"
+    },
+    {
+      "suite": "verify_initial_flash",
+      "passed": true,
+      "checks": 4,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 2.27,
+      "log": "verify_initial_flash.log",
+      "sha256": "9e84e9b36d91b757d703f7979f64364a16acbe7bc8786bda65b69e7ef0c7791a"
+    },
+    {
+      "suite": "verify_viewmodel_stall",
+      "passed": true,
+      "checks": 4,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 1.72,
+      "log": "verify_viewmodel_stall.log",
+      "sha256": "831169ac16f761228a377f3aeae8b52c3f047f8b1486404d68243bb349445646"
+    },
+    {
+      "suite": "verify_autonomous_ai",
+      "passed": true,
+      "checks": 13,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 14.45,
+      "log": "verify_autonomous_ai.log",
+      "sha256": "d7fd811fec527cc768514675bc7f01f4497b14d77ed92c1887c9f39b2d66a640"
+    },
+    {
+      "suite": "verify_formal_flow",
+      "passed": true,
+      "checks": 12,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 14.1,
+      "log": "verify_formal_flow.log",
+      "sha256": "5c67c699cf40d19d1db493390d46a2b005bd1d5107379b2c96fa9487fa4d66d3"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+  OK   空入口确实通过距离、遮挡、导航与胶囊检查，真实生成第一人
+  OK   同一物理帧不能在第一人身上叠出第二人（未同步占位也算占用）
+  OK   物理同步之后仍拒绝被角色胶囊占用的入口
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+  OK   前一人让开之后恢复生成，不能把整条波次永久堵死
+  OK   两名真实生成角色在平地重力/碰撞下保持脚点稳定，不再重叠起飞
+  OK   角色不把玩家/同伴当移动地台，仍保留地面平台层
+[SPAWN] checks=6 failed=0

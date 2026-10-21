@@ -1,0 +1,94 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/cqb-villa-breach",
+  "villa_mode": "furnished-runtime",
+  "suites": [
+    {
+      "suite": "import",
+      "passed": true,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "timeout": false,
+      "seconds": 9.45,
+      "log": "import.log",
+      "sha256": "905ef4905bb6d2e18f6ffc660ccfccc3f3d525c19a2a9ab6842049ed452f2646"
+    },
+    {
+      "suite": "compile",
+      "passed": true,
+      "checks": 66,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 4.79,
+      "log": "compile.log",
+      "sha256": "c4973f4dd2136dae7f426fe849caf3b835b487bd228178da4952888ee30d1f9f"
+    },
+    {
+      "suite": "door_space",
+      "passed": true,
+      "checks": 64,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 2.03,
+      "log": "door_space.log",
+      "sha256": "1007b2788c35887cc785e530c5b1dbb86fd6363e14b11fe069a88cd7a531d9f9"
+    },
+    {
+      "suite": "verify",
+      "passed": false,
+      "checks": 596,
+      "failed": 60,
+      "exit_code": 60,
+      "engine_errors": 1,
+      "warnings": 0,
+      "problems": [
+        "exit=60",
+        "engine_errors=1",
+        "failure_line",
+        "assertions_failed=60",
+        "checks=596/minimum=802"
+      ],
+      "seconds": 439.67,
+      "log": "verify.log",
+      "sha256": "501bdb28de3d22f9f7c57fe14eb7a43051f56e54b2c6f585c53e867cd96c458b"
+    },
+    {
+      "suite": "ops",
+      "passed": false,
+      "checks": 2,
+      "failed": 2,
+      "exit_code": 2,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [
+        "exit=2",
+        "failure_line",
+        "assertions_failed=2",
+        "checks=2/minimum=230"
+      ],
+      "seconds": 49.34,
+      "log": "ops.log",
+      "sha256": "265aa00b6101873bb6677258403057a3b0ee03a9f11dfc90e2c291a8b76a6992"
+    },
+    {
+      "suite": "ui",
+      "passed": true,
+      "checks": 21,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 10.21,
+      "log": "ui.log",
+      "sha256": "36470324434ca79ddb9d06271e31bfdf19ec08f3b9afdde849c61135b0a4e5ef"
+    }
+  ]
+}

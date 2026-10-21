@@ -1,0 +1,67 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+ACTION_RELAXED friendly=false muzzle_elevation=-34.999988471832
+ACTION_CHECK relaxed rifle points diagonally down: true
+ACTION_CHECK relaxed two hand contact: true
+ACTION_CHECK actual gaze interface: true
+ACTION_CHECK head points at requested visible location: true
+ACTION_CHECK gaze readback equals visible head: true
+ACTION_CHECK gaze preserves rifle grip: true
+ACTION_CHECK head points at requested visible location: true
+ACTION_CHECK gaze readback equals visible head: true
+ACTION_CHECK gaze preserves rifle grip: true
+ACTION_CHECK head points at requested visible location: true
+ACTION_CHECK gaze readback equals visible head: true
+ACTION_CHECK gaze preserves rifle grip: true
+ACTION_CHECK neck does not turn backward through body: true
+ACTION_CHECK gaze smoothly returns to body forward: true
+ACTION_CHECK aim restores raised rifle: true
+ACTION_RUN friendly=false relative_hand_vertical_span=0.04065501689911 grip_error=0.00000034377788
+ACTION_CHECK running arms absorb gait relative to chest: true
+ACTION_CHECK running two hand contact throughout: true
+ACTION_CHECK upper action never moves gameplay body: true
+ACTION_CHECK explicit pitch still affects relaxed armed skeleton: true
+ACTION_CHECK drop collider remains barrel-aligned at pitch-35.0: true
+ACTION_DROP pitch=-35.0 collider=(0.092901, 0.269609, 0.764077)
+ACTION_CHECK drop collider remains barrel-aligned at pitch0.0: true
+ACTION_DROP pitch=0.0 collider=(0.092901, 0.269609, 0.764077)
+ACTION_CHECK drop collider remains barrel-aligned at pitch35.0: true
+ACTION_DROP pitch=35.0 collider=(0.092901, 0.269609, 0.764077)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+ACTION_CHECK production adapter consumes actual visible target: true
+ACTION_CHECK lost LOS does not track live hidden target: true
+ACTION_CHECK action layer never consumes global gameplay RNG: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+ACTION_RELAXED friendly=true muzzle_elevation=-34.999988471832
+ACTION_CHECK relaxed rifle points diagonally down: true
+ACTION_CHECK relaxed two hand contact: true
+ACTION_CHECK actual gaze interface: true
+ACTION_CHECK head points at requested visible location: true
+ACTION_CHECK gaze readback equals visible head: true
+ACTION_CHECK gaze preserves rifle grip: true
+ACTION_CHECK head points at requested visible location: true
+ACTION_CHECK gaze readback equals visible head: true
+ACTION_CHECK gaze preserves rifle grip: true
+ACTION_CHECK head points at requested visible location: true
+ACTION_CHECK gaze readback equals visible head: true
+ACTION_CHECK gaze preserves rifle grip: true
+ACTION_CHECK neck does not turn backward through body: true
+ACTION_CHECK gaze smoothly returns to body forward: true
+ACTION_CHECK aim restores raised rifle: true
+ACTION_RUN friendly=true relative_hand_vertical_span=0.04065501689911 grip_error=0.00000034377788
+ACTION_CHECK running arms absorb gait relative to chest: true
+ACTION_CHECK running two hand contact throughout: true
+ACTION_CHECK upper action never moves gameplay body: true
+ACTION_CHECK explicit pitch still affects relaxed armed skeleton: true
+ACTION_CHECK drop collider remains barrel-aligned at pitch-35.0: true
+ACTION_DROP pitch=-35.0 collider=(0.092901, 0.269609, 0.764077)
+ACTION_CHECK drop collider remains barrel-aligned at pitch0.0: true
+ACTION_DROP pitch=0.0 collider=(0.092901, 0.269609, 0.764077)
+ACTION_CHECK drop collider remains barrel-aligned at pitch35.0: true
+ACTION_DROP pitch=35.0 collider=(0.092901, 0.269609, 0.764077)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+ACTION_CHECK production adapter consumes actual visible target: true
+ACTION_CHECK lost LOS does not track live hidden target: true
+ACTION_CHECK action layer never consumes global gameplay RNG: true
+[ACTIONS-STAGE1] checks=50 failed=0

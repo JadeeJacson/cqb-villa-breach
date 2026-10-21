@@ -1,18 +1,19 @@
 class_name Hostage
 extends CharacterBody3D
 ## 被绑在屋里的平民。不走、不打，但和嫌犯一样有分部位判定体积 ——
-## 一枪落在他身上就是误伤，这一局当场砸掉。靠近按住交互键才解得开。
+## 一枪落在他身上就是误伤，这一局当场砸掉。靠近按住交互键才能扶起并带离。
 ## 他是"清房"和"救人"互相拉扯的地方：踹门冲进去最可能先打死他。
 ##
-## 解开之后他会走（解救玩法的基本单位）：只在你 8m 内才迈步，你走远了他就停在原地 ——
-## 这样"护送"这件事是真的要你护，而不是割完带子他自顾自跑出画面外。
+## 解救扶起之后他会走（解救玩法的基本单位）：只在你 8m 内才迈步，你走远了他就停在原地 ——
+## 这样"护送"这件事是真的要你护，而不是解救后他自顾自跑出画面外。
 
+const Ai = preload("res://scripts/ai/ai_common.gd")
 const Objectives = preload("res://scripts/world/objectives.gd")
 
 enum State { TIED, RESCUED, DEAD }
 
 const HP := 55.0
-## 割开背后束带要按住的时间：比给嫌犯上铐宽松些，他不会反水，没必要惩罚手抖
+## 扶起带铐人质要按住的时间：比给嫌犯上铐宽松些，他不会反水，没必要惩罚手抖
 const CUT_HOLD := 0.7
 
 ## 撤离速度：平民跑不动战术人员那档（嫌犯 3.1~4.1），他是一瘸一拐走的
@@ -39,6 +40,9 @@ var _rig: HumanoidRig
 var _band: MeshInstance3D
 var _nav: NavigationAgent3D = null
 var _stall := 0.0
+var _door_retry := 0.0
+var _door_retreat_left := 0.0
+var _door_retreat_dir := Vector3.ZERO
 
 
 func _ready() -> void:
@@ -60,38 +64,37 @@ func _ready() -> void:
     Hitboxes.attach(self, _rig)
 
 
-func _process(delta: float) -> void:
-    # 关节树每帧都要走，放在状态判断之前 —— 死了/救回了姿势也得平滑到位
-    if _rig != null:
-        _rig.tremble = 1.0 if state == State.TIED else 0.0
-        var sp := Vector2(velocity.x, velocity.z).length()
-        _rig.update(delta, sp)
 
 
 # ============================================================
-#  撤离：割开带子之后，他只在你身边才走
+#  撤离：扶起且保留背铐之后，他只在你身边才走
 # ============================================================
 
-## 导演在「割带」那一刻派他去撤离点。radius 是撤离圈半径，走进圈里就算送到。
+## 导演在「解救」那一刻派他去撤离点。radius 是撤离圈半径，走进圈里就算送到。
 func order_evac(to: Vector3, radius: float = EVAC_ARRIVE) -> void:
     if state != State.RESCUED or evacuated:
         return
+    _door_retreat_left = 0.0
     exfil = to
     exfil_r = maxf(EVAC_ARRIVE, radius)
     evacuating = true
-    # 走路要撞得到墙：rescue() 把 mask 关成 0 是为了让他不再挡枪口，
-    # 但一个会挪位置的人如果连墙都不挡，他会直接从客厅"渗"到院子里去。
-    # mask 里**故意不加门板那一层（4）**：他要是把门撞在身上，门板是静态盒，
-    # 一个正在摆的门能把走路的平民钉在门框里（v4.1 给倒地队友"关碰撞层"就是把「洞口有人就不关门」弄坏过的那件事）。
-    # 让他穿过门板难看一点，但不会卡死；真要过得去，前面的 _push_a_door() 会把门开到底。
-    collision_mask = 1
+    # A moving civilian must meet real walls AND door leaves. Only the door
+    # presence sensor bit remains enabled for others; weapon/AI masks omit it.
+    collision_layer = Door.SAFE_ACTOR_LAYER
+    collision_mask = 1 | 4
     if _rig != null:
         _rig.set_pose_named("relaxed")     # 站起来：跪着的姿势走不出画面可信度
 
 
 func _physics_process(delta: float) -> void:
+    if _rig != null:
+        _rig.update(delta, Vector2(velocity.x, velocity.z).length())
+        _sync_blindfold()
     if not evacuating or evacuated or state != State.RESCUED:
         return
+    if _rig.restraint.mode == "rise":
+        velocity = Vector3.ZERO
+        return # finish supported rise before starting escort locomotion
     var player := get_tree().get_first_node_in_group("player") as Node3D
     if player == null:
         return
@@ -101,18 +104,28 @@ func _physics_process(delta: float) -> void:
         _arrive()
         return
     # 牵引：你不在 8m 内他就停下等你 —— "护送"的护字就在这条 if 上。
-    # 没有这条，割完带子他自顾自跑出画面，玩家学到的是"不用管他"
+    # 没有这条，解救后他自顾自跑出画面，玩家学到的是"不用管他"
     if not Objectives.leash_ok(global_position, player.global_position, LEASH_R):
         _decelerate()
         return
     _ensure_nav()
     _nav.target_position = exfil
     var want := _desired_step()
+    _door_retry = maxf(0.0, _door_retry - delta)
+    var retreating := _door_retreat_left > 0.0
+    if retreating:
+        _door_retreat_left -= delta
+        want = _door_retreat_dir * EVAC_SPEED
+    elif _door_retry <= 0.0 and want.length_squared() > .01:
+        _door_retry = .4
+        _push_a_door(want) # proactive handle use; no walking through a closed leaf
     if want.length_squared() < 0.01:
         _decelerate()
         return
     velocity.x = want.x
     velocity.z = want.z
+    if not retreating:
+        rotation.y = lerp_angle(rotation.y, atan2(want.x, want.z) + PI, minf(1.0,delta*8.0))
     var before := global_position
     move_and_slide()
     var got := Vector3(global_position.x - before.x, 0.0, global_position.z - before.z)
@@ -132,7 +145,9 @@ func _physics_process(delta: float) -> void:
 func _desired_step() -> Vector3:
     var next := _nav.get_next_path_position()
     var to := Vector3(next.x, 0.0, next.z) - Vector3(global_position.x, 0.0, global_position.z)
-    if to.length() < 0.35:
+    # A nearby waypoint may still be an essential door/corner. Only steer
+    # directly to exfil after the path is finished; never cut a live corner.
+    if _nav.is_navigation_finished():
         to = Vector3(exfil.x, 0.0, exfil.z) - Vector3(global_position.x, 0.0, global_position.z)
     if to.length() < 0.05:
         return Vector3.ZERO
@@ -149,23 +164,19 @@ func _decelerate() -> void:
         _nav.velocity = Vector3.ZERO
 
 
-## 顶住的第一个解释是"面前有扇关着的门"：平民过门不会推，撞两下就给他开到底。
-## 上锁的门他开不了 —— 那是玩家的事（先踹开再带人走，任务目标之一）
-func _push_a_door() -> bool:
-    var best: Door = null
-    var best_d := 1.7
-    for n in get_tree().get_nodes_in_group("doors"):
-        var d := n as Door
-        if d == null or d.locked or not d.is_closed():
-            continue
-        var dd := d.global_position.distance_to(global_position)
-        if dd < best_d:
-            best_d = dd
-            best = d
-    if best == null:
-        return false
-    best.swing_open(global_position)
-    door_pushes += 1
+## All bots share real-contact/travel-direction door handling. Bound rescued
+## civilians can use handles, but never kick locked doors or shed their cuffs.
+func _push_a_door(walk_dir: Vector3 = Vector3.ZERO) -> bool:
+    if walk_dir.length_squared() < .01:
+        walk_dir = Vector3(velocity.x,0,velocity.z)
+        if walk_dir.length_squared() < .01 and _nav != null: walk_dir = _desired_step()
+    var result := Ai.resolve_blocking_door(self, walk_dir, false)
+    if result.door == null or result.action in [&"none", &"locked"]: return false
+    if result.action in [&"open", &"close"]: door_pushes += 1
+    var retreat: Vector3 = result.retreat
+    if retreat.length_squared() > .01:
+        _door_retreat_dir = retreat
+        _door_retreat_left = .6
     return true
 
 
@@ -188,7 +199,7 @@ func _arrive() -> void:
         _nav.velocity = Vector3.ZERO
         _nav.target_position = global_position
     if _rig != null:
-        _rig.set_pose_named("kneel")      # 到点了，蹲下等上车
+        _rig.set_pose_named("relaxed")    # remain standing and back-cuffed at exfil
     # 借用队友那一声确认音：到场要有反馈，不给 audio_manager 的声音表添条目（并行 agent 正在改那张表）
     AudioManager.play_3d("buddy_ack", global_position, -14.0, 1.15)
     EventBus.hostage_evacuated.emit(self)
@@ -201,6 +212,9 @@ func _ensure_nav() -> void:
     _nav.radius = 0.34
     _nav.height = 1.7
     _nav.max_speed = EVAC_SPEED
+    _nav.path_desired_distance = .2
+    _nav.target_desired_distance = .2
+    _nav.path_height_offset = NavigationServer3D.map_get_cell_height(get_world_3d().navigation_map) * 1.5
     # 人质不进避让图：他不该推开别人，也不该因为别人的安全速度而站住 ——
     # 避让那套阈值（V2.8）是在两个会主动让路的战术人员之间量出来的，平民不在那个模型里
     _nav.avoidance_enabled = false
@@ -214,7 +228,7 @@ func _build_body() -> void:
     var skin := Effects.mat(Color(0.58, 0.45, 0.36), Color.BLACK, 0.8)
     var tape := CharacterMaterials.fabric(Color(0.75, 0.72, 0.62))
 
-    _visual = HumanoidRig.new()
+    _visual = preload("res://scripts/characters/locomotion/gameplay_rig.gd").new()
     _visual.name = "Rig"
     add_child(_visual)
     _rig = _visual
@@ -225,12 +239,13 @@ func _build_body() -> void:
     # 被绑着：双手绕到背后。这里用 cuffed 姿势（原来是把两条手臂各转 24°，
     # 人其实还是站着的，只是胳膊别在身后）
     _rig.set_pose_named("cuffed")
+    _rig.initialize_hostage()
 
     var head := _rig.joint("Head")
     # 蒙眼布：一眼看出他不是持枪的人
     _band = MeshInstance3D.new()
     var bm := BoxMesh.new()
-    bm.size = Vector3(0.30, 0.07, 0.30)
+    bm.size = Vector3(0.22, 0.045, 0.18)
     _band.mesh = bm
     _band.material_override = tape
     _band.name = "Blindfold"
@@ -239,17 +254,18 @@ func _build_body() -> void:
     # 原来写 y=0.02，落在头颅方块的下沿，看着像嘴上贴了条布。
     _band.position = Vector3(0, HumanoidRig.EYE_LOCAL_Y, 0)
 
-    # 背后的束带：玩家割的就是这个
+    # 背后的拘束：解救不移除手铐
     var strap := MeshInstance3D.new()
     var sm := BoxMesh.new()
     sm.size = Vector3(0.30, 0.06, 0.10)
     strap.mesh = sm
     strap.material_override = tape
     strap.name = "Strap"
-    _rig.joint("Hips").add_child(strap)
+    _rig.joint("Hand_R").add_child(strap)
     # 束带在**身后**腰窝，与嫌犯的手铐同一个常量 —— 玩法文案一直是「割开背后束带」，
     # 前一轮重构把它挪到了小腹上（z 的符号读反），现在两处一起回到身后。
-    strap.position = HumanoidRig.BIND_LOCAL
+    strap.position = Vector3.ZERO
+    strap.scale = Vector3(.42,1,1)
 
 
 func _die() -> void:
@@ -258,6 +274,7 @@ func _die() -> void:
     collision_layer = 0
     collision_mask = 0
     Hitboxes.set_active(self, false)
+    _rig.cancel_restraint()
     _rig.set_pose_named("downed")
     var tw := create_tween()
     tw.set_parallel(true)
@@ -266,7 +283,7 @@ func _die() -> void:
     EventBus.hostage_died.emit(self)
 
 
-## 玩家割断束带。之后他蹲在原地等撤离，判定体积撤掉：
+## 玩家扶起带铐人质。保留背铐，判定体积撤掉：
 ## 救回来的人不该再被下一梭子算成误伤
 func rescue() -> void:
     if state != State.TIED:
@@ -275,11 +292,12 @@ func rescue() -> void:
     if _band != null:
         _band.visible = false
     Hitboxes.set_active(self, false)
-    collision_layer = 0
+    collision_layer = Door.SAFE_ACTOR_LAYER
     collision_mask = 0
-    # 获救后跪下。原来是「两腿对称下蹲」—— 玩家反馈既不像蹲也不像跪。
-    # 现在和敌人投降共用同一个双膝跪姿势，靠蒙眼布/束带区分敌我。
-    _rig.set_pose_named("kneel")
+    # Rescue authorizes a supported rise, not uncuffing. Hands stay behind
+    # throughout standing/escort; gameplay protection already took effect above.
+    _rig.rescue_hostage()
+    _rig.set_pose_named("relaxed")
     AudioManager.play_3d("reload_click", global_position, -6.0, randf_range(0.9, 1.1))
     EventBus.hostage_rescued.emit(self)
 
@@ -304,3 +322,12 @@ func take_damage(amount: float, is_head: bool, _from: Vector3,
         _die()
 
 
+
+
+func _sync_blindfold() -> void:
+    if _band == null or not _band.visible:
+        return
+    var sk: Skeleton3D = _rig.actor.skeleton
+    var left := sk.get_bone_global_pose(sk.find_bone("eye.L")).origin
+    var right := sk.get_bone_global_pose(sk.find_bone("eye.R")).origin
+    _band.global_position = sk.to_global((left + right) * .5)

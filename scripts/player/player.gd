@@ -547,7 +547,7 @@ func _update_interact_text() -> void:
         current_interact_text = "上铐中 %.0f%% · 按住别松手" % (clampf(_cuff_timer / CUFF_HOLD, 0.0, 1.0) * 100.0)
         return
     if _rescue_target != null:
-        current_interact_text = "割带中 %.0f%% · 按住别松手" % (clampf(_rescue_timer / Hostage.CUT_HOLD, 0.0, 1.0) * 100.0)
+        current_interact_text = "扶起中 %.0f%% · 按住别松手" % (clampf(_rescue_timer / Hostage.CUT_HOLD, 0.0, 1.0) * 100.0)
         return
     var fallen := _buddy_downed_aimed()
     if fallen != null:
@@ -575,7 +575,7 @@ func _update_interact_text() -> void:
         current_interact_text = "按住 F 上铐 · 打死他就是处决，S/A 别想拿"
         return
     if _hostage_aimed() != null:
-        current_interact_text = "按住 F 割带 · 他不能死，死人质 = 任务失败"
+        current_interact_text = "按住 F 扶起人质（保留背铐）· 人质死亡 = 任务失败"
         return
     var ev := _evidence_aimed()
     if ev != null:
