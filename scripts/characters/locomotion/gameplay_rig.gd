@@ -162,7 +162,7 @@ func update(delta:float,speed:float) -> void:
                 elif child is MeshInstance3D:child.visible=false
     var body:=get_parent() as CharacterBody3D
     var local_velocity:=body.global_basis.inverse()*body.velocity if body!=null else Vector3.ZERO
-    var crouched:=crouch>.45
+    var crouched:=crouch>.45 and not restraint.bound
     var wanted:=Actor.resolve_direction(Vector2(local_velocity.x,local_velocity.z),crouched,speed>1.85)
     if speed<.08:wanted="crouch_idle" if crouched else "idle"
     # Resolve direction by bearing, not by rounding slow movement metres/second.
@@ -172,7 +172,7 @@ func update(delta:float,speed:float) -> void:
     movement=wanted
     var special:=""
     if pickup.active() and pickup.phase!="approach":special="__pickup__"
-    elif restraint.mode!="none" and not (restraint.mode=="standing_bound" and speed>.08):special="__restraint__"
+    elif restraint.mode not in ["none","standing_bound"]:special="__restraint__"
     elif pose_name()=="kneel":special="kneel_hands_up"
     elif pose_name()=="cuffed":special="cuffed_idle"
     elif pose_name()=="downed":special="crouch_ready"
@@ -191,16 +191,16 @@ func update(delta:float,speed:float) -> void:
     recoil=move_toward(recoil,0.0,delta*9.0)
     flinch=move_toward(flinch,0.0,delta*6.0)
     var sk:Skeleton3D=actor.skeleton
-    _aim_mix=move_toward(_aim_mix,1.0 if pose_name()=="aim" else 0.0,delta*6.0)
+    _aim_mix=move_toward(_aim_mix,1.0 if pose_name()=="aim" and not restraint.bound else 0.0,delta*6.0)
     # Exact critically damped response: zero velocity at rest, soft entry/exit,
     # frame-rate-independent and continuous through left/right reversals.
-    var lean_target:=clampf(lean,-1.0,1.0)
+    var lean_target:=0.0 if restraint.bound else clampf(lean,-1.0,1.0)
     var lean_error:=_lean_mix-lean_target
     var lean_step:=(_lean_velocity+18.0*lean_error)*delta
     var lean_decay:=exp(-18.0*delta)
     _lean_velocity=(_lean_velocity-18.0*lean_step)*lean_decay
     _lean_mix=lean_target+(lean_error+lean_step)*lean_decay
-    _pitch_mix=lerpf(_pitch_mix,deg_to_rad(clampf(aim_pitch,-45.0,45.0)),1.0-exp(-delta*10.0))
+    _pitch_mix=lerpf(_pitch_mix,0.0 if restraint.bound else deg_to_rad(clampf(aim_pitch,-45.0,45.0)),1.0-exp(-delta*10.0))
     if special=="":
         # Add ready->aim upper-body local deltas after locomotion, preserving legs.
         var rest_ready:Array=actor.pose_cache.crouch_ready if crouched else _ready_pose
@@ -217,7 +217,7 @@ func update(delta:float,speed:float) -> void:
         sk.force_update_all_bone_transforms()
         # Neutral correction is faded out while moving; crouch/lean/restraint
         # keep their authored paths. Apply BEFORE contact/weapon/turn solvers.
-        UpperBody.natural_stand(sk,(1.0-smoothstep(.04,.35,speed))*(1.0-clampf(crouch,0,1)) if not crouched else 0.0)
+        UpperBody.natural_stand(sk,(1.0-smoothstep(.04,.35,speed))*(1.0-(0.0 if restraint.bound else clampf(crouch,0,1))) if not crouched else 0.0)
         Actor.lower_right_elbow(sk)
         var right:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
         Solver.arm(sk,"L",right*actor.support_grip,Solver.point(sk,"lowerarm01.L"))
@@ -233,7 +233,7 @@ func update(delta:float,speed:float) -> void:
         UpperBody.aim_head_toward_weapon(sk,_aim_mix)
         cue.apply_arm(sk)
     if special!="":turn.reset()
-    if restraint.mode=="standing_bound" and speed>.08:
+    if restraint.mode=="standing_bound":
         restraint_pose.bind_hands(sk)
     elif restraint.mode!="none":_apply_restraint(delta)
     if pickup.active():pickup.apply(self)
