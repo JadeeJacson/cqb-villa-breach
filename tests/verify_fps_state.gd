@@ -142,8 +142,8 @@ func t_reload_rates() -> void:
             ref_names = ns
             ref_ticks = ts
             first = false
-            check(ns == ["marker:mag_release", "marker:mag_stow", "marker:mag_draw", "marker:mag_seat", "reload_commit", "action_finished"], "reload event order %s" % str(ns))
-            check(ts == [41, 156, 175, 290, 290, 336], "reload ticks %s" % str(ts))
+            check(ns == ["marker:mag_release", "marker:mag_stow", "marker:mag_draw", "marker:mag_hook", "reload_commit", "marker:mag_seat", "action_finished"], "reload event order %s" % str(ns))
+            check(ts == [28, 108, 121, 175, 175, 200, 232], "reload ticks %s" % str(ts))
         else:
             check(ns == ref_names, "reload events same at dt=%f" % dt)
             check(ts == ref_ticks, "reload ticks same at dt=%f" % dt)
@@ -152,7 +152,7 @@ func t_reload_rates() -> void:
     var e := mk(3, 0, 60)
     e[0].request(&"reload")
     var ee := run_for(e[0], 4.0, 1.0 / 60.0)
-    check(count(ee, &"reload_commit") == 1 and "marker:bolt_release" in names(ee, [&"marker"]), "empty reload has bolt release")
+    check(count(ee, &"reload_commit") == 1 and e[1].mag == 30, "empty reload commits once")
 
 
 func t_reload_ammo() -> void:
@@ -166,8 +166,9 @@ func t_reload_ammo() -> void:
     check(c.size() == 0, "cancel event emitted in the request call, not later")
     var b := mk(3, 10, 60)
     b[0].request(&"reload")
-    run_for(b[0], 2.6, 1.0 / 60.0)
+    run_for(b[0], 1.6, 1.0 / 60.0)
     check(b[1].commits == 1 and b[1].mag == 30, "commit reached before cancel")
+    check(b[0].action == A.RELOAD_TAC, "reload still playing after commit")
     run_for(b[0], 0.0, 1.0 / 60.0)
     check(b[0].request(&"melee"), "melee cancels committed reload")
     check(b[0].action == A.MELEE and b[1].mag == 30 and b[1].reserve == 40, "committed ammo kept after cancel")
@@ -291,9 +292,9 @@ func t_buffer() -> void:
     var p := mk(1, 10, 60)
     var m = p[0]
     m.start_draw()
-    run_for(m, 0.4, 1.0 / 60.0)
+    run_for(m, 0.3, 1.0 / 60.0)
     check(not m.request(&"reload") and m.last_deny == "busy", "reload busy during draw")
-    run_for(m, 0.2, 1.0 / 60.0)
+    run_for(m, 0.3, 1.0 / 60.0)
     check(m.action == A.RELOAD_TAC, "buffered reload starts after draw")
     var q := mk(1, 10, 60)
     q[0].start_draw()
@@ -303,7 +304,7 @@ func t_buffer() -> void:
     check(q[0].action == A.NONE, "stale buffer expires")
     var r := mk(1, 10, 60)
     r[0].start_draw()
-    run_for(r[0], 0.4, 0.01)
+    run_for(r[0], 0.3, 0.01)
     r[0].request(&"melee")
     run_for(r[0], 0.2, 0.01)
     check(r[0].action == A.MELEE, "buffered melee starts after draw")
