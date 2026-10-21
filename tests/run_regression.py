@@ -34,6 +34,7 @@ SPECS = {
     "foundation": ("verify_foundation.tscn", 90, 108, r"\[FOUNDATION\] checks=(\d+) failed=(\d+)"),
     "blood": ("verify_blood.tscn", 90, 67, r"\[BLOOD\] checks=(\d+) failed=(\d+)"),
     "blood_baseline": ("verify_blood_baseline.tscn", 90, 4, r"\[BLOOD-BASELINE\] checks=(\d+) failed=(\d+)"),
+    "fps_state": ("verify_fps_state.tscn", 90, 200, r"\[FPS-STATE\] checks=(\d+) failed=(\d+)"),
     "verify": ("verify.tscn", 900, 802, r"\[TEST\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ops": ("verify_ops.tscn", 600, 230, r"\[OPS\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ui": ("verify_ui.tscn", 90, 21, r"\[UI-TEST\] 通过 \d+ / 共 (\d+)，失败 (\d+)"),
