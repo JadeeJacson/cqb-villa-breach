@@ -1,0 +1,10 @@
+{
+  "scenes/labs/character_ragdoll_bridge_capture.tscn": "e86af9e404e1fbc0c6fd7d00bfcc1fc3172ee741b38a88d65612aee0c72c7819",
+  "scenes/labs/character_ragdoll_bridge_lab.tscn": "50d72f3b722918531058d8b08f36edeb16ff703ecfbee03830829831cdd3fb85",
+  "scripts/characters/ragdoll/bridge_gif_capture.gd": "e140ec54f76f286426a28a4033b5d2168081630a75358fa5231829cdab186157",
+  "scripts/characters/ragdoll/death_aftermath.gd": "6ccda4e3f1fe52420b47527a154303037dcd2a3d5ea26c868c33d6046596426f",
+  "scripts/characters/ragdoll/death_presenter.gd": "cfa69d80ae4d8f269711b3e541a08b987a3a1c97bb71365adf6505e6f3715376",
+  "scripts/characters/ragdoll/ragdoll_bridge_lab.gd": "f46df684c68ea76270c5785419b824e332e1045ccf98453f1edc34afb6526b6c",
+  "tests/ragdoll/verify_death_bridge_integration.gd": "7d252fc2a6367e715801fc30131210ebe6d61be635ed078203d26233ce624de4",
+  "tests/ragdoll/verify_death_presenter.gd": "f82be73851150ac2a97dfab391ef00ee2b59b1de1e44d04df4b0828ddd931188"
+}

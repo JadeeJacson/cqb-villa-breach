@@ -1,0 +1,56 @@
+{
+  "engine": "Godot4.7.2",
+  "renderer": "Mesa llvmpipe Compatibility",
+  "physics_hz": 60,
+  "fps": 10,
+  "recordings": {
+    "blast": {
+      "frames": 80,
+      "duration_ms": 8000,
+      "chat_sha256": "15d6f3ae377e804c78856e7998e632a4c87c73e3bd453d48ff54e7c1e9f321c6",
+      "chat_bytes": 213544,
+      "source": "Actual Godot rendered every6 physics steps; no generated/interpolated motion",
+      "final_source_matches": true
+    },
+    "gun": {
+      "frames": 240,
+      "duration_ms": 24000,
+      "chat_sha256": "ad9fdd5aae71faabc61c5587bd57e48232533612831ecd9ea7e7eb3094a5005c",
+      "chat_bytes": 1105613,
+      "source": "Actual Godot rendered every6 physics steps; no generated/interpolated motion",
+      "final_source_matches": true
+    }
+  },
+  "reviewed_encoded_frames": {
+    "blast": [
+      20
+    ],
+    "gun": [
+      98
+    ]
+  },
+  "reviewed_raw_frames": {
+    "blast": [
+      0,
+      15,
+      20,
+      30,
+      50,
+      79
+    ],
+    "gun": [
+      0,
+      14,
+      18,
+      94,
+      98,
+      110
+    ]
+  },
+  "source_sha256": {
+    "scripts/characters/ragdoll/death_impact.gd": "bb385d104c79b1566640dd269d55f74b67c2d0a225e7e08cecfed5fc83879149",
+    "scripts/characters/ragdoll/death_impact_showcase.gd": "441a285ba0b3dd1108e481fde66d17a0a221c8bcf68e8867ed8ec18972ea9089",
+    "tests/ragdoll/verify_death_impacts.gd": "e6e25545547fcd19987a13816594c7e064dbb3019320b2f570d03d284bc534e6"
+  },
+  "production_all_game": false
+}

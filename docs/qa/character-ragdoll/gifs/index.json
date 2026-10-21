@@ -298,5 +298,907 @@
     "stop_reason": "timeout_forced",
     "stop_time": 4.01666666666666,
     "WIP": true
+  },
+  {
+    "name": "v2-complete-death-right-stage13-WIP.gif",
+    "bytes": 612198,
+    "sha256": "ae092337c6d12eb1da1e3722b5b24579949c7c3c7a6c9c94ce2f98bbae2d28d9",
+    "frames": 129,
+    "duration_ms": 8600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "65f889426dc83704f31a3de1401d3564cca75278",
+    "source": "Actual Godot4.7.2 60Hz physics frames0..512 sampled every4, 15fps. Includes preroll, impact, dropped weapon, freeze and pool growth. No generated/interpolated motion.",
+    "stop_reason": "presentation_settled",
+    "stop_time": 3.73333333333332,
+    "WIP": true
+  },
+  {
+    "name": "v2-complete-death-stairs-back-stage13-WIP.gif",
+    "bytes": 354243,
+    "sha256": "27e4099fd9317a1a61ddcdaf9978c0dbdba1d97ef39448cfd739dabb05a9a407",
+    "frames": 129,
+    "duration_ms": 8600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "65f889426dc83704f31a3de1401d3564cca75278",
+    "source": "Actual Godot4.7.2 60Hz physics frames0..512 sampled every4, 15fps. Includes preroll, impact, dropped weapon, freeze and pool growth. No generated/interpolated motion.",
+    "stop_reason": "presentation_settled",
+    "stop_time": 3.06666666666666,
+    "WIP": true
+  },
+  {
+    "name": "v2-complete-death-stairs-down-stage13-WIP.gif",
+    "bytes": 432709,
+    "sha256": "7a708a1529c75129f36a9101330de3ecb8ddf02f31fe580477bb57a74a2f6fae",
+    "frames": 129,
+    "duration_ms": 8600,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source_checkpoint": "65f889426dc83704f31a3de1401d3564cca75278",
+    "source": "Actual Godot4.7.2 60Hz physics frames0..512 sampled every4, 15fps. Includes preroll, impact, dropped weapon, freeze and pool growth. No generated/interpolated motion.",
+    "stop_reason": "presentation_settled",
+    "stop_time": 3.18333333333333,
+    "WIP": true
+  },
+  {
+    "name": "v2-unified-death-bridge-stairs-down-stage14-WIP.gif",
+    "bytes": 433306,
+    "sha256": "e76e94a64f69a4eaba1e4f757061991ee77517063d86bddddc60e4e014e526b7",
+    "frames": 129,
+    "dimensions": [
+      768,
+      512
+    ],
+    "duration_ms": 8600,
+    "source_checkpoint": "cb7a230d52745aa48593718362c4b8e6227f8d9d",
+    "source": "Actual Godot4.7.2 60Hz frames0..512/every4,15fps. Real V2 through unified death_presenter. Full preroll, impact, gun, fall, visual settle and pool. No synthetic motion or edits.",
+    "stop_reason": "presentation_settled",
+    "stop_time": 3.18333333333333,
+    "WIP": true
+  },
+  {
+    "name": "v2-death-system-environment-stage20-WIP.gif",
+    "bytes": 646898,
+    "sha256": "b215e5f28f61c8fdb77d178a775efe57855121eef62661f68b6900d0b52ce3c7",
+    "frames": 151,
+    "duration_ms": 10070,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot 4.7.2 / Compatibility / 60Hz physics, every fourth step captured, GIF15fps. No generated motion.",
+    "source_commit": "8d7c150e650b3f52b49c8cd724afdd9f0ca2e414",
+    "WIP": true,
+    "result": {
+      "deaths": 3,
+      "engine": "4.7.2-stable (official)",
+      "hit_reactions": 0,
+      "max_active": 3,
+      "mode": 1,
+      "playback_errors": 0,
+      "ray_hits": 3,
+      "record_errors": 0,
+      "registry": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 12,
+        "corpses": 3,
+        "version": 1
+      },
+      "states": [
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "wall / chest"
+        },
+        {
+          "pool": true,
+          "reason": "timeout_forced",
+          "state": "frozen",
+          "title": "furniture / side"
+        },
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "stairs / rear"
+        }
+      ]
+    }
+  },
+  {
+    "name": "v2-death-system-multi-stage20-WIP.gif",
+    "bytes": 591764,
+    "sha256": "d3434dbaac70f41723fd60a45afb9be47aeb6277a01302758176d73f3728fee3",
+    "frames": 151,
+    "duration_ms": 10070,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot 4.7.2 / Compatibility / 60Hz physics, every fourth step captured, GIF15fps. No generated motion.",
+    "source_commit": "8d7c150e650b3f52b49c8cd724afdd9f0ca2e414",
+    "WIP": true,
+    "result": {
+      "deaths": 8,
+      "engine": "4.7.2-stable (official)",
+      "hit_reactions": 0,
+      "max_active": 8,
+      "mode": 2,
+      "playback_errors": 0,
+      "ray_hits": 8,
+      "record_errors": 0,
+      "registry": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 12,
+        "corpses": 8,
+        "version": 1
+      },
+      "states": [
+        {
+          "pool": true,
+          "reason": "budget_grounded",
+          "state": "frozen",
+          "title": "unit 1"
+        },
+        {
+          "pool": true,
+          "reason": "budget_grounded",
+          "state": "frozen",
+          "title": "unit 2"
+        },
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "unit 3"
+        },
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "unit 4"
+        },
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "unit 5"
+        },
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "unit 6"
+        },
+        {
+          "pool": true,
+          "reason": "timeout_forced",
+          "state": "frozen",
+          "title": "unit 7"
+        },
+        {
+          "pool": true,
+          "reason": "timeout_forced",
+          "state": "frozen",
+          "title": "unit 8"
+        }
+      ]
+    }
+  },
+  {
+    "name": "v2-death-system-replay-stage20-WIP.gif",
+    "bytes": 581714,
+    "sha256": "cffd067a3cbdcd3249b5a24855b16aa00da5b900a7ec4feb502261a4e58c3565",
+    "frames": 196,
+    "duration_ms": 13070,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot 4.7.2 / Compatibility / 60Hz physics, every fourth step captured, GIF15fps. No generated motion.",
+    "source_commit": "7789eb42c3abbd234e7cc23772e427eb5b2357f1",
+    "WIP": true,
+    "result": {
+      "deaths": 1,
+      "engine": "4.7.2-stable (official)",
+      "hit_reactions": 0,
+      "max_active": 1,
+      "mode": 3,
+      "playback_errors": 0,
+      "ray_hits": 1,
+      "record_errors": 0,
+      "registry": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 12,
+        "corpses": 1,
+        "version": 1
+      },
+      "states": [
+        {
+          "pool": true,
+          "reason": "presentation_settled",
+          "state": "frozen",
+          "title": "recorded source"
+        }
+      ]
+    }
+  },
+  {
+    "name": "v2-death-system-reaction-stage20-WIP.gif",
+    "bytes": 747306,
+    "sha256": "739691198c44068f279b6fd8a1219e73a11caa65f23337824c1919d27657efd8",
+    "frames": 151,
+    "duration_ms": 10070,
+    "dimensions": [
+      768,
+      512
+    ],
+    "source": "Actual Godot 4.7.2 / Compatibility / 60Hz physics, every fourth step captured, GIF15fps. No generated motion.",
+    "source_commit": "8d7c150e650b3f52b49c8cd724afdd9f0ca2e414",
+    "WIP": true,
+    "result": {
+      "deaths": 1,
+      "engine": "4.7.2-stable (official)",
+      "hit_reactions": 3,
+      "max_active": 1,
+      "mode": 4,
+      "playback_errors": 0,
+      "ray_hits": 4,
+      "record_errors": 0,
+      "registry": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 12,
+        "corpses": 1,
+        "version": 1
+      },
+      "states": [
+        {
+          "pool": true,
+          "reason": "timeout_forced",
+          "state": "frozen",
+          "title": "local reaction then lethal"
+        }
+      ]
+    }
+  },
+  {
+    "name": "v2-standing-release-comparison-stage21-WIP.gif",
+    "bytes": 766008,
+    "sha256": "a09d41b464340dcd8948f1f64142dc1ecb9f5028625ca4d2a768f8dc6f706e0a",
+    "frames": 180,
+    "duration_ms": 18000,
+    "dimensions": [
+      640,
+      426
+    ],
+    "source": "Actual Godot4.7.2 / Compatibility / 60Hz physics, captured every sixth step. 3 complete 6-second rounds, same ready_idle pose and actual front hit; left variation=false, right seeds100/101/102. Gun seed matched within each round. No generated motion. Archive40colors, chat96colors.",
+    "source_commit": "093d65fe74bdb7f08d577b662d6d479231a3f2a4",
+    "WIP": true,
+    "result": [
+      {
+        "ray_hits": 2,
+        "seed": 100,
+        "states": [
+          {
+            "choice": {},
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          },
+          {
+            "choice": {
+              "delay": 0.103900238871574,
+              "gain": 0.769230762176965,
+              "knee": 0.0425880178809166,
+              "lateral_deg": 12.3680000305176,
+              "lean": 0.900970339775085,
+              "roll": -0.0934686660766602,
+              "seed": 100,
+              "support_left": false,
+              "waist": 0.0972022265195847
+            },
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          }
+        ]
+      },
+      {
+        "ray_hits": 2,
+        "seed": 101,
+        "states": [
+          {
+            "choice": {},
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          },
+          {
+            "choice": {
+              "delay": 0.108443379402161,
+              "gain": 0.769230762176965,
+              "knee": 0.035098273307085,
+              "lateral_deg": 14.2749242782593,
+              "lean": 0.166486263275146,
+              "roll": -0.216548204421997,
+              "seed": 101,
+              "support_left": true,
+              "waist": 0.0727325081825256
+            },
+            "pool": true,
+            "reason": "timeout_forced",
+            "state": "frozen"
+          }
+        ]
+      },
+      {
+        "ray_hits": 2,
+        "seed": 102,
+        "states": [
+          {
+            "choice": {},
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          },
+          {
+            "choice": {
+              "delay": 0.0862726718187332,
+              "gain": 0.769230762176965,
+              "knee": 0.0732074528932571,
+              "lateral_deg": 15.6368160247803,
+              "lean": -0.541945338249207,
+              "roll": 0.526221990585327,
+              "seed": 102,
+              "support_left": false,
+              "waist": 0.060767401009798
+            },
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "v2-standing-release-amplified-stage22-WIP.gif",
+    "bytes": 759118,
+    "sha256": "25d7cedf887245b835dddf0a39780037b7932b2d13fe06cdbf493fae3984cb83",
+    "frames": 180,
+    "duration_ms": 18000,
+    "dimensions": [
+      640,
+      426
+    ],
+    "source": "Actual Godot4.7.2 Compatibility / 60Hz, every sixth step captured. 3 complete rounds seed100/101/102, same ready_idle / actual front ray hit / matching gun seed. No generated motion. Archive32colors, chat96colors. Left stage21 strength1.0 / right stage22 strength1.4. No added directional linear impulse.",
+    "source_commit": "3eabd0431c64212646e19343bb24ce80509c6053",
+    "WIP": true,
+    "result": [
+      {
+        "ray_hits": 2,
+        "seed": 100,
+        "states": [
+          {
+            "choice": {
+              "delay": 0.103900238871574,
+              "gain": 0.769230762176965,
+              "knee": 0.0425880178809166,
+              "lateral_deg": 12.3680000305176,
+              "lean": 0.900970339775085,
+              "roll": -0.0934686660766602,
+              "seed": 100,
+              "strength": 1.0,
+              "support_left": false,
+              "waist": 0.0972022265195847
+            },
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          },
+          {
+            "choice": {
+              "delay": 0.131460334420204,
+              "gain": 0.769230762176965,
+              "knee": 0.0425880178809166,
+              "lateral_deg": 12.3680000305176,
+              "lean": 0.900970339775085,
+              "roll": -0.0934686660766602,
+              "seed": 100,
+              "strength": 1.4,
+              "support_left": false,
+              "waist": 0.0972022265195847
+            },
+            "pool": true,
+            "reason": "timeout_forced",
+            "state": "frozen"
+          }
+        ]
+      },
+      {
+        "ray_hits": 2,
+        "seed": 101,
+        "states": [
+          {
+            "choice": {
+              "delay": 0.108443379402161,
+              "gain": 0.769230762176965,
+              "knee": 0.035098273307085,
+              "lateral_deg": 14.2749242782593,
+              "lean": 0.166486263275146,
+              "roll": -0.216548204421997,
+              "seed": 101,
+              "strength": 1.0,
+              "support_left": true,
+              "waist": 0.0727325081825256
+            },
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          },
+          {
+            "choice": {
+              "delay": 0.137820731163025,
+              "gain": 0.769230762176965,
+              "knee": 0.035098273307085,
+              "lateral_deg": 14.2749242782593,
+              "lean": 0.166486263275146,
+              "roll": -0.216548204421997,
+              "seed": 101,
+              "strength": 1.4,
+              "support_left": true,
+              "waist": 0.0727325081825256
+            },
+            "pool": true,
+            "reason": "timeout_forced",
+            "state": "frozen"
+          }
+        ]
+      },
+      {
+        "ray_hits": 2,
+        "seed": 102,
+        "states": [
+          {
+            "choice": {
+              "delay": 0.0862726718187332,
+              "gain": 0.769230762176965,
+              "knee": 0.0732074528932571,
+              "lateral_deg": 15.6368160247803,
+              "lean": -0.541945338249207,
+              "roll": 0.526221990585327,
+              "seed": 102,
+              "strength": 1.0,
+              "support_left": false,
+              "waist": 0.060767401009798
+            },
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          },
+          {
+            "choice": {
+              "delay": 0.106781740546226,
+              "gain": 0.769230762176965,
+              "knee": 0.0732074528932571,
+              "lateral_deg": 15.6368160247803,
+              "lean": -0.541945338249207,
+              "roll": 0.526221990585327,
+              "seed": 102,
+              "strength": 1.4,
+              "support_left": false,
+              "waist": 0.060767401009798
+            },
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "v2-standing-direction-bias-stage23-WIP.gif",
+    "bytes": 733161,
+    "sha256": "f263fe50caa1e6a923ecd8f9fda8a8cafbb0bf2273ecab824707006f4c07b00f",
+    "frames": 180,
+    "duration_ms": 18000,
+    "dimensions": [
+      640,
+      426
+    ],
+    "source": "Actual Godot4.7.2 Compatibility / 60Hz, every sixth step captured. 3 complete rounds seed100/101/102, same ready_idle / actual front ray hit / matching gun seed. No generated motion. Archive32colors, chat96colors. Both joint strength1.4. Left no direction bias / right small bounded horizontal chest impulse. No upward impulse. Three seeds do not demonstrate all four fall families.",
+    "source_commit": "58f56f3a82aec8e27a741af3ed196cd22cb2815c",
+    "WIP": true,
+    "result": [
+      {
+        "ray_hits": 2,
+        "seed": 100,
+        "states": [
+          {
+            "choice": {
+              "applied_push": "(0.0, 0.0, 0.0)",
+              "delay": 0.131460334420204,
+              "gain": 0.769230762176965,
+              "knee": 0.0425880178809166,
+              "lateral_deg": 12.3680000305176,
+              "lean": 0.900970339775085,
+              "push_local": "(0.0, 0.0, 0.0)",
+              "roll": -0.0934686660766602,
+              "seed": 100,
+              "strength": 1.4,
+              "support_left": false,
+              "waist": 0.0972022265195847
+            },
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          },
+          {
+            "choice": {
+              "applied_push": "(0.790977, 0.0, 0.195199)",
+              "delay": 0.131460334420204,
+              "gain": 0.769230762176965,
+              "knee": 0.0425880178809166,
+              "lateral_deg": 12.3680000305176,
+              "lean": 0.900970339775085,
+              "push_local": "(-1.02827, 0.0, -0.253759)",
+              "roll": -0.0934686660766602,
+              "seed": 100,
+              "strength": 1.4,
+              "support_left": false,
+              "waist": 0.0972022265195847
+            },
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          }
+        ]
+      },
+      {
+        "ray_hits": 2,
+        "seed": 101,
+        "states": [
+          {
+            "choice": {
+              "applied_push": "(0.0, 0.0, 0.0)",
+              "delay": 0.137820731163025,
+              "gain": 0.769230762176965,
+              "knee": 0.035098273307085,
+              "lateral_deg": 14.2749242782593,
+              "lean": 0.166486263275146,
+              "push_local": "(0.0, 0.0, 0.0)",
+              "roll": -0.216548204421997,
+              "seed": 101,
+              "strength": 1.4,
+              "support_left": true,
+              "waist": 0.0727325081825256
+            },
+            "pool": true,
+            "reason": "timeout_forced",
+            "state": "frozen"
+          },
+          {
+            "choice": {
+              "applied_push": "(1.027446, 0.0, 0.353295)",
+              "delay": 0.137820731163025,
+              "gain": 0.769230762176965,
+              "knee": 0.035098273307085,
+              "lateral_deg": 14.2749242782593,
+              "lean": 0.166486263275146,
+              "push_local": "(-1.335679, 0.0, -0.459284)",
+              "roll": -0.216548204421997,
+              "seed": 101,
+              "strength": 1.4,
+              "support_left": true,
+              "waist": 0.0727325081825256
+            },
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          }
+        ]
+      },
+      {
+        "ray_hits": 2,
+        "seed": 102,
+        "states": [
+          {
+            "choice": {
+              "applied_push": "(0.0, 0.0, 0.0)",
+              "delay": 0.106781740546226,
+              "gain": 0.769230762176965,
+              "knee": 0.0732074528932571,
+              "lateral_deg": 15.6368160247803,
+              "lean": -0.541945338249207,
+              "push_local": "(0.0, 0.0, 0.0)",
+              "roll": 0.526221990585327,
+              "seed": 102,
+              "strength": 1.4,
+              "support_left": false,
+              "waist": 0.060767401009798
+            },
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          },
+          {
+            "choice": {
+              "applied_push": "(-0.264179, 0.0, -1.12477)",
+              "delay": 0.106781740546226,
+              "gain": 0.769230762176965,
+              "knee": 0.0732074528932571,
+              "lateral_deg": 15.6368160247803,
+              "lean": -0.541945338249207,
+              "push_local": "(0.343432, 0.0, 1.462201)",
+              "roll": 0.526221990585327,
+              "seed": 102,
+              "strength": 1.4,
+              "support_left": false,
+              "waist": 0.060767401009798
+            },
+            "pool": true,
+            "reason": "presentation_settled",
+            "state": "frozen"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "v2-staged-release-stage24-WIP.gif",
+    "bytes": 682724,
+    "sha256": "65f915760d8fd11347f029476a9c3d1fb50c9306ae972b01cdeec4d99d29f1f2",
+    "frames": 180,
+    "duration_ms": 18000,
+    "dimensions": [
+      640,
+      426
+    ],
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps, 10fps; no generated/interpolated motion",
+    "logic_commit": "27676e00206db115170033591ebffedb8242796b",
+    "description": "three matched seeds; stage23 vs stronger staged release",
+    "WIP": true
+  },
+  {
+    "name": "v2-environment-gallery-stage25-WIP.gif",
+    "bytes": 431539,
+    "sha256": "a373266891a7f554d61f891c8df70a87774c64b1aa8eef38ad8eac16f0595e5b",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps, 10fps; no generated/interpolated motion",
+    "logic_commit": "8adcddd59c66b57f31dce99442321549c28e042e",
+    "description": "wall, furniture, facing/back stairs; four complete cases",
+    "WIP": true
+  },
+  {
+    "name": "v2-motion-gallery-stage25-WIP.gif",
+    "bytes": 368950,
+    "sha256": "b4a93b00b0b0b96c8412ae651260701c25fcb09b2360b7162f62a1d9d764c118",
+    "frames": 180,
+    "duration_ms": 18000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps, 10fps; no generated/interpolated motion",
+    "logic_commit": "8adcddd59c66b57f31dce99442321549c28e042e",
+    "description": "backpedal, strafe left/right; three complete cases",
+    "WIP": true
+  },
+  {
+    "name": "v2-settle-lifecycle-stage26-WIP.gif",
+    "bytes": 467414,
+    "sha256": "e9fbbf66f0927e60e5d304ca81440f709b061a7fbc0b04307c23362b6420b327",
+    "frames": 200,
+    "duration_ms": 20000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps, 10fps; no generated/interpolated motion",
+    "logic_commit": "33da07626be1427b939de4b98a38b0b01f30c4fa",
+    "description": "settle damping OFF/ON; eight deaths, guns/blood, complete demo TTL9s cleanup",
+    "WIP": true
+  },
+  {
+    "name": "v2-stair-arms-normal-stage27-WIP.gif",
+    "bytes": 312719,
+    "sha256": "70bcc8fe085d51a794e81a6d464e6128b161f5de83dfd7259ee2efdce465c140",
+    "frames": 140,
+    "duration_ms": 14000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "logic_commit": "569bbe8f6945ab8ebe7d1bcf780ee6929587b226",
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps, 10fps; no generated/interpolated motion",
+    "description": "Two full stair cases; normal actual render",
+    "WIP": true
+  },
+  {
+    "name": "v2-stair-arms-diagnostic-stage27-WIP.gif",
+    "bytes": 291889,
+    "sha256": "1a21dadfcd54e3c6d57091b9e9a07e54e25916b53fc18388a36e8447cd609048",
+    "frames": 140,
+    "duration_ms": 14000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "logic_commit": "569bbe8f6945ab8ebe7d1bcf780ee6929587b226",
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps, 10fps; no generated/interpolated motion",
+    "description": "Two full stair cases; EXPLICIT X-RAY diagnostic proxies: orange LEFT arm / cyan RIGHT, NOT production appearance",
+    "WIP": true
+  },
+  {
+    "name": "v2-grenade-range-stage28-WIP.gif",
+    "bytes": 117380,
+    "sha256": "763ea6972fffb55371518e99d123074a788284c9526dcdc780aaebd50177cbc0",
+    "frames": 80,
+    "duration_ms": 8000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "logic_commit": "260f6c4654f5b5ad33fa65ac488319e37bcfa9c5",
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps,10fps; no generated/interpolated motion",
+    "description": "One grenade: near1.2m / mid3m / edge5.2m, same blast origin; simplified lab flash/ring.",
+    "WIP": true
+  },
+  {
+    "name": "v2-last-bullet-stage29-WIP.gif",
+    "bytes": 565573,
+    "sha256": "0b668af3aaf5a150dcde390a169d020672948001ac720bcc94674f51ec2cd57a",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "logic_commit": "260f6c4654f5b5ad33fa65ac488319e37bcfa9c5",
+    "source": "Actual Godot4.7.2 Compatibility; 60Hz physics; every6 steps,10fps; no generated/interpolated motion",
+    "description": "Three8s pages: exact shin rays x1/x5 both sides; head x4 three seeds; unchanged torso/thigh + head x1. Full death/drop/settle/blood.",
+    "WIP": true
+  },
+  {
+    "name": "v2-grenade-range-stage30-DOUBLE.gif",
+    "bytes": 117191,
+    "sha256": "1e68e9b0f5dccd8245fd94595ecd58c3575dbea6c89a6abbf454c0681419f14d",
+    "frames": 80,
+    "duration_ms": 8000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "logic_commit": "b499a3c1c21890c8a03fcbf1a1bd08c773c301e6",
+    "source": "Actual Godot4.7.2 Compatibility;60Hz physics/every6steps10fps; no generated/interpolated motion",
+    "description": "Stage30 entire response vector x2; one grenade,three distances,8s",
+    "WIP": true
+  },
+  {
+    "name": "v2-last-bullet-stage30-DOUBLE.gif",
+    "bytes": 560170,
+    "sha256": "de1e766ad5524a9d137d56235a63b2b5242de0b0f35e00893fe3fc9aea20ab0f",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      608,
+      404
+    ],
+    "logic_commit": "b499a3c1c21890c8a03fcbf1a1bd08c773c301e6",
+    "source": "Actual Godot4.7.2 Compatibility;60Hz physics/every6steps10fps; no generated/interpolated motion",
+    "description": "Stage30 entire response vector x2; shin effective10x/head8x,unchanged torso/thigh and x1 baselines,24s",
+    "WIP": true
+  },
+  {
+    "name": "v2-stage31-blast.gif",
+    "bytes": 253385,
+    "sha256": "1e8754989d6b6cd007a57c63a9a78401c02541da2d8dddcfacb57ee1b7f34076",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      560,
+      374
+    ],
+    "source": "Actual Godot 4.7.2 Compatibility, 60Hz physics, 10fps recording; no synthetic motion",
+    "description": "Phase1 / blast",
+    "WIP": true,
+    "logic_commit": "630ea2620fef249251c68c6b0646934317a55c58"
+  },
+  {
+    "name": "v2-stage31-gun.gif",
+    "bytes": 249954,
+    "sha256": "62a37bc5e496c27ae230d18d5f71822ed5748a50a6ef3e7283ec028ad70591ec",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      560,
+      374
+    ],
+    "source": "Actual Godot 4.7.2 Compatibility, 60Hz physics, 10fps recording; no synthetic motion",
+    "description": "Phase1 / gun",
+    "WIP": true,
+    "logic_commit": "630ea2620fef249251c68c6b0646934317a55c58"
+  },
+  {
+    "name": "v2-stage32-final-blast.gif",
+    "bytes": 276988,
+    "sha256": "bcfa9d8ae6e8d7ca094b3b4174e16ba2c600b5f0c189033ad160a3c7edb3edf9",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      560,
+      374
+    ],
+    "source": "Actual Godot 4.7.2 Compatibility, 60Hz physics, 10fps recording; no synthetic motion",
+    "description": "Phase2 / final-blast",
+    "WIP": true,
+    "logic_commit": "daa76d2288ff124fb2ee574302f06240a8c91ebc"
+  },
+  {
+    "name": "v2-stage33-blast.gif",
+    "bytes": 225859,
+    "sha256": "070f4725b10ca9b93f7cafa0df9949cc353c013bc166ca79994cd1df642ee69f",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      560,
+      374
+    ],
+    "source": "Actual Godot 4.7.2 Compatibility, 60Hz physics, 10fps recording; no synthetic motion",
+    "description": "Phase3 / blast",
+    "WIP": true,
+    "logic_commit": "f3ca2908907a90bf5c00a5addf852d951c013dfc"
+  },
+  {
+    "name": "v2-stage33-gun.gif",
+    "bytes": 200979,
+    "sha256": "6105705a07de92c50dab28ece1d9487fc925c220abe96ec576c013fd4f5417ba",
+    "frames": 240,
+    "duration_ms": 24000,
+    "dimensions": [
+      560,
+      374
+    ],
+    "source": "Actual Godot 4.7.2 Compatibility, 60Hz physics, 10fps recording; no synthetic motion",
+    "description": "Phase3 / gun",
+    "WIP": true,
+    "logic_commit": "f3ca2908907a90bf5c00a5addf852d951c013dfc"
+  },
+  {
+    "name": "v2-stage34-stress.gif",
+    "bytes": 404895,
+    "sha256": "6757fc1520fc022b281437bc08d6d7827af18ed0de1dcd6987e9fd977df91bd6",
+    "frames": 360,
+    "duration_ms": 36000,
+    "dimensions": [
+      560,
+      374
+    ],
+    "source": "Actual Godot 4.7.2 Compatibility, 60Hz physics, 10fps recording; no synthetic motion",
+    "description": "Phase4 / stress",
+    "WIP": true,
+    "logic_commit": "f418df70e0ad41e586622dc255d75110f252a0bc"
   }
 ]

@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 24.2.6 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-2.021834, 0.004, 0.37095)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-0.079158, 0.004, 2.561763)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(4.000009, 0.004, 1.992407)
+IMPACT_RESULT [{"deaths":3,"group":"blast","page":0,"ray_hits":0,"rows":[{"audit":{"affected_parts":16,"blocked_parts":0,"distance":1.20503091812134,"falloff":0.755602177810882,"kind":"blast","net_impulse":"(-129.0141, 72.96214, 127.5635)","occlusion":true,"radius":6.0,"requested_total":196.456566230829,"seed":101},"max_pelvis_horizontal_displacement":1.90112233161926,"peak_body_speed":4.975661277771,"pool":true,"reason":"presentation_settled","state":"frozen","title":"NEAR 1.2m"},{"audit":{"affected_parts":16,"blocked_parts":0,"distance":3.00201606750488,"falloff":0.420095048980288,"kind":"blast","net_impulse":"(0.600969, 40.56504, 101.3292)","occlusion":true,"radius":6.0,"requested_total":109.224712734875,"seed":101},"max_pelvis_horizontal_displacement":1.52230429649353,"peak_body_speed":4.30440282821655,"pool":true,"reason":"presentation_settled","state":"frozen","title":"MID 3.0m"},{"audit":{"affected_parts":16,"blocked_parts":0,"distance":5.20116281509399,"falloff":0.080423649664788,"kind":"blast","net_impulse":"(13.80515, 7.765834, 13.64266)","occlusion":true,"radius":6.0,"requested_total":20.9101489128449,"seed":101},"max_pelvis_horizontal_displacement":0.452122032642365,"peak_body_speed":5.96314430236816,"pool":true,"reason":"presentation_settled","state":"frozen","title":"EDGE 5.2m"}]}]

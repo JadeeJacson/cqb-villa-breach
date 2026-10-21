@@ -1,0 +1,170 @@
+[
+  {
+    "deaths": 2,
+    "group": "gun",
+    "page": 0,
+    "ray_hits": 2,
+    "rows": [
+      {
+        "audit": {
+          "applied_impulse": "(0.0, 0.0, 9.6)",
+          "base_response": "(0.0, 0.0, 9.6)",
+          "capped": false,
+          "effective_multiplier": 4.0,
+          "kind": "gun",
+          "local_delta_speed": 1.92000007629395,
+          "multiplier": 4.0,
+          "requested_impulse": "(0.0, 0.0, 9.6)",
+          "response_scale": 1.0,
+          "seed": 100,
+          "style": "back"
+        },
+        "contacts": 4,
+        "error": "",
+        "name": "Head / seed 100",
+        "peak_speed": 4.83935832977295,
+        "pool": true,
+        "reason": "presentation_settled",
+        "sampled_arm_world_depth": 0.0,
+        "state": "frozen",
+        "weapon_audit": {}
+      },
+      {
+        "audit": {
+          "applied_impulse": "(0.0, 0.0, 12.0)",
+          "base_response": "(0.0, 0.0, 12.0)",
+          "capped": false,
+          "effective_multiplier": 5.0,
+          "kind": "gun",
+          "local_delta_speed": 4.0,
+          "multiplier": 5.0,
+          "requested_impulse": "(0.0, 0.0, 12.0)",
+          "response_scale": 1.0,
+          "seed": 100,
+          "style": "local_shin"
+        },
+        "contacts": 6,
+        "error": "",
+        "name": "Left shin / seed 100",
+        "peak_speed": 4.2060489654541,
+        "pool": true,
+        "reason": "presentation_settled",
+        "sampled_arm_world_depth": 0.000570133328437805,
+        "state": "frozen",
+        "weapon_audit": {}
+      }
+    ]
+  },
+  {
+    "deaths": 2,
+    "group": "gun",
+    "page": 1,
+    "ray_hits": 2,
+    "rows": [
+      {
+        "audit": {
+          "applied_impulse": "(0.0, 0.0, 19.2)",
+          "base_response": "(0.0, 0.0, 9.6)",
+          "capped": false,
+          "effective_multiplier": 8.0,
+          "kind": "gun",
+          "local_delta_speed": 3.84000015258789,
+          "multiplier": 4.0,
+          "requested_impulse": "(0.0, 0.0, 19.2)",
+          "response_scale": 2.0,
+          "seed": 100,
+          "style": "back"
+        },
+        "contacts": 3,
+        "error": "",
+        "name": "Head / seed 100",
+        "peak_speed": 4.519118309021,
+        "pool": true,
+        "reason": "presentation_settled",
+        "sampled_arm_world_depth": 0.0,
+        "state": "frozen",
+        "weapon_audit": {}
+      },
+      {
+        "audit": {
+          "applied_impulse": "(0.0, 0.0, 24.0)",
+          "base_response": "(0.0, 0.0, 12.0)",
+          "capped": false,
+          "effective_multiplier": 10.0,
+          "kind": "gun",
+          "local_delta_speed": 8.0,
+          "multiplier": 5.0,
+          "requested_impulse": "(0.0, 0.0, 24.0)",
+          "response_scale": 2.0,
+          "seed": 100,
+          "style": "local_shin"
+        },
+        "contacts": 7,
+        "error": "",
+        "name": "Left shin / seed 100",
+        "peak_speed": 5.26590776443481,
+        "pool": true,
+        "reason": "presentation_settled",
+        "sampled_arm_world_depth": 0.0134653449058533,
+        "state": "frozen",
+        "weapon_audit": {}
+      }
+    ]
+  },
+  {
+    "deaths": 2,
+    "group": "gun",
+    "page": 2,
+    "ray_hits": 2,
+    "rows": [
+      {
+        "audit": {
+          "applied_impulse": "(0.0, 0.0, 28.8)",
+          "base_response": "(0.0, 0.0, 9.6)",
+          "capped": true,
+          "effective_multiplier": 12.0,
+          "kind": "gun",
+          "local_delta_speed": 5.76000022888184,
+          "multiplier": 4.0,
+          "requested_impulse": "(0.0, 0.0, 28.8)",
+          "response_scale": 3.0,
+          "seed": 100,
+          "style": "back"
+        },
+        "contacts": 4,
+        "error": "",
+        "name": "Head / seed 100",
+        "peak_speed": 4.62877464294434,
+        "pool": true,
+        "reason": "presentation_settled",
+        "sampled_arm_world_depth": 0.0,
+        "state": "frozen",
+        "weapon_audit": {}
+      },
+      {
+        "audit": {
+          "applied_impulse": "(0.0, 0.0, 36.0)",
+          "base_response": "(0.0, 0.0, 12.0)",
+          "capped": true,
+          "effective_multiplier": 15.0,
+          "kind": "gun",
+          "local_delta_speed": 12.0,
+          "multiplier": 5.0,
+          "requested_impulse": "(0.0, 0.0, 36.0)",
+          "response_scale": 3.0,
+          "seed": 100,
+          "style": "local_shin"
+        },
+        "contacts": 7,
+        "error": "",
+        "name": "Left shin / seed 100",
+        "peak_speed": 6.90309429168701,
+        "pool": true,
+        "reason": "presentation_settled",
+        "sampled_arm_world_depth": 0.00438913702964783,
+        "state": "frozen",
+        "weapon_audit": {}
+      }
+    ]
+  }
+]
