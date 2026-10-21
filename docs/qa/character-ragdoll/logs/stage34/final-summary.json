@@ -1,0 +1,565 @@
+{
+  "scope": "23 isolated death-system suites; final affected reruns supersede their earlier full-run entries",
+  "production_all_game": false,
+  "passed": true,
+  "checks": 7985,
+  "failures": 0,
+  "results": [
+    {
+      "suite": "verify_death_stress",
+      "passed": true,
+      "exit": 0,
+      "checks": 31,
+      "failures": 0,
+      "seconds": 40.83
+    },
+    {
+      "suite": "verify_death_tuning",
+      "passed": true,
+      "exit": 0,
+      "checks": 92,
+      "failures": 0,
+      "seconds": 1.22
+    },
+    {
+      "suite": "verify_death_feedback",
+      "passed": true,
+      "exit": 0,
+      "checks": 13,
+      "failures": 0,
+      "seconds": 0.32
+    },
+    {
+      "suite": "verify_death_field",
+      "passed": true,
+      "exit": 0,
+      "checks": 60,
+      "failures": 0,
+      "seconds": 49.41
+    },
+    {
+      "suite": "verify_death_impacts",
+      "passed": true,
+      "exit": 0,
+      "checks": 268,
+      "failures": 0,
+      "seconds": 33.21
+    },
+    {
+      "suite": "verify_equipment_arms",
+      "passed": true,
+      "exit": 0,
+      "checks": 68,
+      "failures": 0,
+      "seconds": 14.9
+    },
+    {
+      "suite": "verify_death_lifecycle",
+      "passed": true,
+      "exit": 0,
+      "checks": 39,
+      "failures": 0,
+      "seconds": 27.38
+    },
+    {
+      "suite": "verify_death_environment",
+      "passed": true,
+      "exit": 0,
+      "checks": 55,
+      "failures": 0,
+      "seconds": 49.99
+    },
+    {
+      "suite": "verify_self_contact_guard",
+      "passed": true,
+      "exit": 0,
+      "checks": 185,
+      "failures": 0,
+      "seconds": 0.32
+    },
+    {
+      "suite": "verify_release_staging",
+      "passed": true,
+      "exit": 0,
+      "checks": 1001,
+      "failures": 0,
+      "seconds": 0.32
+    },
+    {
+      "suite": "verify_death_release",
+      "passed": true,
+      "exit": 0,
+      "checks": 1432,
+      "failures": 0,
+      "seconds": 16.85
+    },
+    {
+      "suite": "verify_death_bindings",
+      "passed": true,
+      "exit": 0,
+      "checks": 14,
+      "failures": 0,
+      "seconds": 0.42
+    },
+    {
+      "suite": "verify_death_registry",
+      "passed": true,
+      "exit": 0,
+      "checks": 91,
+      "failures": 0,
+      "seconds": 0.97
+    },
+    {
+      "suite": "verify_bone_hit_zones",
+      "passed": true,
+      "exit": 0,
+      "checks": 92,
+      "failures": 0,
+      "seconds": 0.42
+    },
+    {
+      "suite": "verify_death_pose_track",
+      "passed": true,
+      "exit": 0,
+      "checks": 731,
+      "failures": 0,
+      "seconds": 0.67
+    },
+    {
+      "suite": "verify_supported_hit_reaction",
+      "passed": true,
+      "exit": 0,
+      "checks": 175,
+      "failures": 0,
+      "seconds": 0.42
+    },
+    {
+      "suite": "verify_death_showcase",
+      "passed": true,
+      "exit": 0,
+      "checks": 68,
+      "failures": 0,
+      "seconds": 40.93
+    },
+    {
+      "suite": "verify_death_presenter",
+      "passed": true,
+      "exit": 0,
+      "checks": 30,
+      "failures": 0,
+      "seconds": 0.57
+    },
+    {
+      "suite": "verify_death_bridge_integration",
+      "passed": true,
+      "exit": 0,
+      "checks": 49,
+      "failures": 0,
+      "seconds": 60.62
+    },
+    {
+      "suite": "verify_aftermath",
+      "passed": true,
+      "exit": 0,
+      "checks": 2831,
+      "failures": 0,
+      "seconds": 0.42
+    },
+    {
+      "suite": "verify_arm_filters",
+      "passed": true,
+      "exit": 0,
+      "checks": 585,
+      "failures": 0,
+      "seconds": 0.37
+    },
+    {
+      "suite": "verify_weapon_drop",
+      "passed": true,
+      "exit": 0,
+      "checks": 54,
+      "failures": 0,
+      "seconds": 15.35
+    },
+    {
+      "suite": "verify_leg_clearance",
+      "passed": true,
+      "exit": 0,
+      "checks": 21,
+      "failures": 0,
+      "seconds": 33.79
+    }
+  ],
+  "historical_not_green": [
+    {
+      "suite": "verify_arm_clearance",
+      "checks": 28,
+      "failures": 2,
+      "failed_assertions": [
+        "FAIL backpedal_front_hit arm torso proxy overlap <2.5cm",
+        "FAIL stairs_oblique_front_hit arm torso proxy overlap <2.5cm"
+      ]
+    },
+    {
+      "suite": "verify_ragdoll",
+      "checks": 389,
+      "failures": 10,
+      "failed_assertions": [
+        "FAIL standing_front shape penetration 0.04992347955704",
+        "FAIL standing_front natural settle (forced is NOT accepted)",
+        "FAIL crouched_side shape penetration 0.02240362018347",
+        "FAIL crouched_side natural settle (forced is NOT accepted)",
+        "FAIL walking shape penetration 0.02513733506203",
+        "FAIL walking natural settle (forced is NOT accepted)",
+        "FAIL wall shape penetration 0.03384155407548",
+        "FAIL wall natural settle (forced is NOT accepted)",
+        "FAIL stairs shape penetration 0.02894920110703",
+        "FAIL stairs natural settle (forced is NOT accepted)"
+      ]
+    }
+  ],
+  "rendered_stress": [
+    {
+      "deaths": 8,
+      "duplicates_ok": 8,
+      "errors": [],
+      "final": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 24,
+        "corpses": 0,
+        "pools": 0,
+        "version": 1,
+        "weapons": 0
+      },
+      "finite_bounded": true,
+      "live_owned_nodes": 0,
+      "max_active": 8,
+      "max_kits": 8,
+      "max_nodes": 842,
+      "measurement": "Engine monitor under isolated sandbox; wall interval includes scheduling/capture, NOT target-GPU certification",
+      "memory_after": 40060738.0,
+      "memory_before": 44939552.0,
+      "mid": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 24,
+        "corpses": 8,
+        "pools": 8,
+        "version": 1,
+        "weapons": 8
+      },
+      "nodes_after": 12.0,
+      "page": 0,
+      "physics_ms_max": 309.83,
+      "physics_ms_p50": 183.128,
+      "physics_ms_p95": 248.101,
+      "reasons": {
+        "budget_grounded": 2,
+        "presentation_settled": 5,
+        "timeout_forced": 1
+      },
+      "requested": 8,
+      "wall_interval_ms_p95": 190.217
+    },
+    {
+      "deaths": 16,
+      "duplicates_ok": 16,
+      "errors": [],
+      "final": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 24,
+        "corpses": 0,
+        "pools": 0,
+        "version": 1,
+        "weapons": 0
+      },
+      "finite_bounded": true,
+      "live_owned_nodes": 0,
+      "max_active": 12,
+      "max_kits": 16,
+      "max_nodes": 1688,
+      "measurement": "Engine monitor under isolated sandbox; wall interval includes scheduling/capture, NOT target-GPU certification",
+      "memory_after": 40523982.0,
+      "memory_before": 52846288.0,
+      "mid": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 24,
+        "corpses": 16,
+        "pools": 12,
+        "version": 1,
+        "weapons": 16
+      },
+      "nodes_after": 12.0,
+      "page": 1,
+      "physics_ms_max": 379.162,
+      "physics_ms_p50": 226.935,
+      "physics_ms_p95": 293.216,
+      "reasons": {
+        "budget_forced": 4,
+        "budget_grounded": 6,
+        "presentation_settled": 6
+      },
+      "requested": 16,
+      "wall_interval_ms_p95": 241.568
+    },
+    {
+      "deaths": 24,
+      "duplicates_ok": 24,
+      "errors": [],
+      "final": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 12,
+        "corpses": 0,
+        "pools": 0,
+        "version": 1,
+        "weapons": 0
+      },
+      "finite_bounded": true,
+      "live_owned_nodes": 0,
+      "max_active": 12,
+      "max_kits": 12,
+      "max_nodes": 2316,
+      "measurement": "Engine monitor under isolated sandbox; wall interval includes scheduling/capture, NOT target-GPU certification",
+      "memory_after": 41081230.0,
+      "memory_before": 59897108.0,
+      "mid": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 12,
+        "corpses": 12,
+        "pools": 12,
+        "version": 1,
+        "weapons": 12
+      },
+      "nodes_after": 12.0,
+      "page": 2,
+      "physics_ms_max": 636.756,
+      "physics_ms_p50": 191.954,
+      "physics_ms_p95": 415.627,
+      "reasons": {
+        "budget_forced": 12,
+        "budget_grounded": 6,
+        "presentation_settled": 6
+      },
+      "requested": 24,
+      "wall_interval_ms_p95": 207.597
+    }
+  ],
+  "target_hardware_certified": false,
+  "source_sha256": {
+    "scripts/characters/ragdoll/aftermath_gif_capture.gd": "b5ea51fe3cb3f2ae18ccbce23d543402b78346bcd4b35d20eaa46095461794d2",
+    "scripts/characters/ragdoll/bone_hit_zones.gd": "e29e9ab813e455d82ca9208910e6bb1a6c3e69fbeeade40f15dc37114fe8c944",
+    "scripts/characters/ragdoll/bridge_gif_capture.gd": "e140ec54f76f286426a28a4033b5d2168081630a75358fa5231829cdab186157",
+    "scripts/characters/ragdoll/character_ragdoll.gd": "ac59c72a6d0579e80bc34b58972eddeb556164f42b550bb6fa21e14b1a42c264",
+    "scripts/characters/ragdoll/death_aftermath.gd": "eaffbe3cf6d56a00d45f6ccdce382c5b17deeb60131714e4077da3b835c31787",
+    "scripts/characters/ragdoll/death_contacts.gd": "ef34eee9d6107a5f8f1fab0f8871b24c52ed8fbfaa9fcb7c9abedc0dc35999ca",
+    "scripts/characters/ragdoll/death_environment_showcase.gd": "7bf4df4347746ae8b5343a7ca9b51fa75d0e14293cc6350bb576f15458391574",
+    "scripts/characters/ragdoll/death_feedback.gd": "0a27a23eca57646238910c0199d0f4de1c376f479314aceeae068a0585387499",
+    "scripts/characters/ragdoll/death_field_showcase.gd": "36f558e515f0df5f6a794cd16162e97692662c3cb52cc0b674d30c67365e8a3e",
+    "scripts/characters/ragdoll/death_impact.gd": "9d70f128b90d23df9a98ae00dd24e741ad6a4aef3450198b7a79d82797eea103",
+    "scripts/characters/ragdoll/death_impact_showcase.gd": "441a285ba0b3dd1108e481fde66d17a0a221c8bcf68e8867ed8ec18972ea9089",
+    "scripts/characters/ragdoll/death_lifecycle_showcase.gd": "de285b72a5303052c7b6ed3e79f4389c0d6bd43223a1df68120ee9036de9114c",
+    "scripts/characters/ragdoll/death_motion.gd": "6aed8fb4bcf3e6010af0ce86f9a3a2dc4a993981f2190bf73bed165c1c2b9a3f",
+    "scripts/characters/ragdoll/death_pose_puppet.gd": "baed22776cc8d56a0312e86653212899c2f69f6ccaa6ec20918dce8fc8cfa59f",
+    "scripts/characters/ragdoll/death_pose_track.gd": "e8b498a2738470534a6a764c56c2867cef5111aaf7a5db0236b8c2db8aa61605",
+    "scripts/characters/ragdoll/death_presenter.gd": "8acabc15ff8abc48b586a2f0af9cff06794ed63dec9b2bb7af78e0ec52d4eeca",
+    "scripts/characters/ragdoll/death_registry.gd": "d6ab7772c4ec7b511407d037798b428834ed0774dff0e94c620ce63e42d29106",
+    "scripts/characters/ragdoll/death_release.gd": "44e880f30c67aabe41607f27acadb962ba302dadd906eb8a33eeb68f5bd3ded5",
+    "scripts/characters/ragdoll/death_release_showcase.gd": "1314859e8a7b224aa98f733e75d039c87c213bbf8b5c78b09990dc15e00ae3a8",
+    "scripts/characters/ragdoll/death_showcase.gd": "96ae3793d45ded70b10667dc7b99ea5a61ee752d2142ee067595ba39109e7d9e",
+    "scripts/characters/ragdoll/death_stair_arm_showcase.gd": "d37f91e710a17c5797014844d616a7fefb247d599696c7f17d2160aa8b583964",
+    "scripts/characters/ragdoll/death_stress_showcase.gd": "26d1f7455856b89c7428126afd5466a46003b2db4a4af300ef24cb813f2ee340",
+    "scripts/characters/ragdoll/death_tuning.gd": "e89048020874e51f6ce4705c11ec235dd2083c3d49b4249d6fbaefd9cbdc77b7",
+    "scripts/characters/ragdoll/death_tuning_showcase.gd": "fdba6619031dcfe6ce260a2bdad16d6bf4b53b4234995dbf19bec887f275a18c",
+    "scripts/characters/ragdoll/death_weapon.gd": "fcb7fcac7ae4e8e5839e4399b18873f892f8e3355a8fadb92a9ae4edc17f0535",
+    "scripts/characters/ragdoll/equipment_arm_diagnostics.gd": "755a9202a4a18878e2b4f379106104c345110d0d7e48cab0147dd2641ef346f2",
+    "scripts/characters/ragdoll/equipment_collision.gd": "6b13a60561ec919ca6b0c9fd639f262293689263ca5267cdc3da242702d6b4cc",
+    "scripts/characters/ragdoll/graceful_ragdoll_budget.gd": "59dadac7814a7a0876a72503d2da4ed6d295a62435b042ed82efac8a8c677694",
+    "scripts/characters/ragdoll/joint_damping.gd": "9af02a601d101dde83f2e85414b1384921abafa318b8211555246899571c68e9",
+    "scripts/characters/ragdoll/motion_cases.gd": "8a94279b492ee008b4f82dc86ee9c7f4e582644e06f419caa608881ba21e0c0b",
+    "scripts/characters/ragdoll/motion_gif_capture.gd": "824902dd1463dcfe7321fc033b837734ee305a94cf4c7d451f3ceb8ac4c41ba4",
+    "scripts/characters/ragdoll/ragdoll_aftermath_lab.gd": "28d138be7ebebb90065238f5bf6c91d3bb937d8de04be7dab1f5804822a8ea53",
+    "scripts/characters/ragdoll/ragdoll_bridge_lab.gd": "f46df684c68ea76270c5785419b824e332e1045ccf98453f1edc34afb6526b6c",
+    "scripts/characters/ragdoll/ragdoll_budget.gd": "16d8a321a948b74a7ca6d00d2f9dd11159611b730240c0090eceb699f36563c9",
+    "scripts/characters/ragdoll/ragdoll_gif_capture.gd": "1ce5432152d02603982753e4a3b75c42eb631c7a6cf95279e255c546d29e95f5",
+    "scripts/characters/ragdoll/ragdoll_lab.gd": "7a382298245f8f38b038ef1ab20835c68eb20e5950907c687b6922051f3f154e",
+    "scripts/characters/ragdoll/ragdoll_motion_lab.gd": "57b0b8cea1045677d098cc8d846e1dbd664bcf9557cb63e4410d48d0d0108d18",
+    "scripts/characters/ragdoll/self_contact_guard.gd": "f1f4fbd2ef4e05fea5c08fe0ab9d36acdc9fd18514580241331a3af5781f3f19",
+    "scripts/characters/ragdoll/supported_hit_reaction.gd": "90561b48d938f7f0634ffee637d172bd3ac40dc2d2f24ee809a1a6d03d881a80"
+  },
+  "headless_deadline_benchmark": [
+    {
+      "deadline_probe": {
+        "cycles_over_33ms": 9,
+        "includes_engine_idle_and_scheduling": true,
+        "no_screenshots": true,
+        "samples": 719,
+        "wall_cycle_max_ms": 44.681,
+        "wall_cycle_p50_ms": 13.834,
+        "wall_cycle_p95_ms": 20.784
+      },
+      "deaths": 8,
+      "duplicates_ok": 8,
+      "errors": [],
+      "final": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 24,
+        "corpses": 0,
+        "pools": 0,
+        "version": 1,
+        "weapons": 0
+      },
+      "finite_bounded": true,
+      "live_owned_nodes": 0,
+      "max_active": 8,
+      "max_kits": 8,
+      "max_nodes": 842,
+      "measurement": "Engine monitor under isolated sandbox; wall interval includes scheduling/capture, NOT target-GPU certification",
+      "memory_after": 29614864.0,
+      "memory_before": 43196282.0,
+      "mid": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 24,
+        "corpses": 8,
+        "pools": 8,
+        "version": 1,
+        "weapons": 8
+      },
+      "nodes_after": 12.0,
+      "page": 0,
+      "physics_ms_max": 70.768,
+      "physics_ms_p50": 6.143,
+      "physics_ms_p95": 70.768,
+      "reasons": {
+        "budget_grounded": 2,
+        "presentation_settled": 5,
+        "timeout_forced": 1
+      },
+      "requested": 8,
+      "wall_interval_ms_p95": 20.786
+    },
+    {
+      "deadline_probe": {
+        "cycles_over_33ms": 6,
+        "includes_engine_idle_and_scheduling": true,
+        "no_screenshots": true,
+        "samples": 719,
+        "wall_cycle_max_ms": 391.717,
+        "wall_cycle_p50_ms": 13.84,
+        "wall_cycle_p95_ms": 20.795
+      },
+      "deaths": 16,
+      "duplicates_ok": 16,
+      "errors": [],
+      "final": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 24,
+        "corpses": 0,
+        "pools": 0,
+        "version": 1,
+        "weapons": 0
+      },
+      "finite_bounded": true,
+      "live_owned_nodes": 0,
+      "max_active": 12,
+      "max_kits": 16,
+      "max_nodes": 1688,
+      "measurement": "Engine monitor under isolated sandbox; wall interval includes scheduling/capture, NOT target-GPU certification",
+      "memory_after": 30018240.0,
+      "memory_before": 49082438.0,
+      "mid": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 24,
+        "corpses": 16,
+        "pools": 12,
+        "version": 1,
+        "weapons": 16
+      },
+      "nodes_after": 12.0,
+      "page": 1,
+      "physics_ms_max": 390.683,
+      "physics_ms_p50": 6.172,
+      "physics_ms_p95": 390.683,
+      "reasons": {
+        "budget_forced": 4,
+        "budget_grounded": 6,
+        "presentation_settled": 6
+      },
+      "requested": 16,
+      "wall_interval_ms_p95": 20.795
+    },
+    {
+      "deadline_probe": {
+        "cycles_over_33ms": 4,
+        "includes_engine_idle_and_scheduling": true,
+        "no_screenshots": true,
+        "samples": 719,
+        "wall_cycle_max_ms": 580.924,
+        "wall_cycle_p50_ms": 13.828,
+        "wall_cycle_p95_ms": 20.775
+      },
+      "deaths": 24,
+      "duplicates_ok": 24,
+      "errors": [],
+      "final": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 12,
+        "corpses": 0,
+        "pools": 0,
+        "version": 1,
+        "weapons": 0
+      },
+      "finite_bounded": true,
+      "live_owned_nodes": 0,
+      "max_active": 12,
+      "max_kits": 12,
+      "max_nodes": 2316,
+      "measurement": "Engine monitor under isolated sandbox; wall interval includes scheduling/capture, NOT target-GPU certification",
+      "memory_after": 30507708.0,
+      "memory_before": 55218838.0,
+      "mid": {
+        "active": 0,
+        "active_hard_limit": 12,
+        "active_target": 6,
+        "corpse_limit": 12,
+        "corpses": 12,
+        "pools": 12,
+        "version": 1,
+        "weapons": 12
+      },
+      "nodes_after": 12.0,
+      "page": 2,
+      "physics_ms_max": 579.608,
+      "physics_ms_p50": 0.89,
+      "physics_ms_p95": 210.997,
+      "reasons": {
+        "budget_forced": 12,
+        "budget_grounded": 6,
+        "presentation_settled": 6
+      },
+      "requested": 24,
+      "wall_interval_ms_p95": 20.774
+    }
+  ],
+  "performance_caveat": "TIME_PHYSICS_PROCESS monitor samples can repeat engine aggregates and include force_draw/PNG during capture; NOT frame solver p95. Use separate headless wall-cycle probe, includes idle/scheduling, not target hardware certification."
+}

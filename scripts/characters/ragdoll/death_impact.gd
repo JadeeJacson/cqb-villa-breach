@@ -46,7 +46,7 @@ static func plan(rag:Node,part:String,impulse:Vector3,hit:Vector3,options:Dictio
   var offset:=hit-center(rag,part)
   result.position=center(rag,part)+offset.limit_length(.07 if part=='head' else .22)
   result.direction_bias=false
-  result.audit.merge({'multiplier':multiplier,'style':style,'base_response':base_response,'response_scale':response_scale,'effective_multiplier':multiplier*response_scale,'requested_impulse':base_response*response_scale,'applied_impulse':result.impulse,'local_delta_speed':result.impulse.length()/body.mass,'capped':request.length()>cap or response_scale>2.0})
+  result.audit.merge({'multiplier':multiplier,'style':style,'base_response':base_response,'response_scale':response_scale,'effective_multiplier':multiplier*response_scale,'requested_impulse':base_response*response_scale,'applied_impulse':result.impulse,'local_delta_speed':result.impulse.length()/body.mass,'capped':request.length()>cap+.00001 or (base_response*response_scale).length()>cap*2.0+.00001})
   return result
  for entry in [['radius',BLAST_RADIUS,.1,50.0],['max_impulse',BLAST_IMPULSE,0,800.0],['multiplier',DEFAULT_RESPONSE_SCALE,0,4.0],['falloff',1.25,.1,4.0],['lift',.40,0,.8]]:
   if not number(options,entry[0],entry[1],entry[2],entry[3]):return {'error':'invalid_blast_'+str(entry[0])}

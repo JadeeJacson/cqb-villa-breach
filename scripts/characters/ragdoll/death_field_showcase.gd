@@ -77,7 +77,9 @@ func shoot(index:int,lethal:bool=true)->bool:
  else:
   context=Presenter.make_context(row.velocity,false,'chest',{},0)
   context['death_effect']={'kind':'blast','origin':row.offset+row.spec.origin}
- if tuning!=null:context['death_effect']=tuning.effect(group,row.offset+row.spec.get('origin',Vector3.ZERO))
+ if tuning!=null:
+  context['death_effect']=tuning.effect(group,row.offset+row.spec.get('origin',Vector3.ZERO))
+  if context.death_effect.has('error'):row['error']=context.death_effect.error;return false
  context['seed']=row.seed;context['bone_motion']=row.motion
  var error:String=row.presenter.present(context)
  if not error.is_empty():row['error']=error;return false

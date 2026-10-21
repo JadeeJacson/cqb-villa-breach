@@ -28,7 +28,11 @@ func run():
   var b:=Impact.plan(row.rag,'head',Vector3.BACK*2.4,Impact.center(row.rag,'head'),options,100)
   check(a==b,'fixed seed response '+str(i))
   check(options.response_scale==float(i+1),'three selectable strengths')
+  check(is_equal_approx(lab.controls.gun_scale.value,float(i+1)),'UI tracks selected preset')
   check(row.rag.release_strength==1.4 and row.tail.settle_damping_enabled,'policy applied')
+ var before:Dictionary=lab.tuning.values.duplicate(true);lab.tuning.values.gun_scale=NAN
+ check(not lab.shoot(0) and lab.rows[0].rag.state=='animated','corrupt public Resource rejected before death')
+ lab.tuning.configure(before)
  check(Release.plan(100,Vector3.ZERO,Vector3.ZERO)==Release.plan(100,Vector3.ZERO,Vector3.ZERO),'seeded joint release')
  lab.free();await process_frame;DirAccess.remove_absolute(ProjectSettings.globalize_path('user://death-tuning-test.json'))
  print('DEATH_TUNING ',checks,' checks / ',failures,' failures');quit(1 if failures else 0)
