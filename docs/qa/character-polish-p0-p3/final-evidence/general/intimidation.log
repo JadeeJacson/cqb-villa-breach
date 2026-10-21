@@ -1,0 +1,251 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PROBE] 威慑度量具 · 现状基线（不改行为）
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+  ▶ 0 静置（对照：什么都不做）                 第 1 人：@CharacterBody3D@1126 id=118816247357（士气 100 / 底线 37）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] 0 id=118816247357 gave=false t=2.02 st=0 mor=100
+  ▶ 0 静置（对照：什么都不做）                 第 2 人：@CharacterBody3D@1187 id=133076881253（士气 100 / 底线 53）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] 0 id=133076881253 gave=false t=2.02 st=0 mor=100
+  ▶ 0 静置（对照：什么都不做）                 第 3 人：@CharacterBody3D@1246 id=141398380539（士气 100 / 底线 36）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] 0 id=141398380539 gave=false t=2.02 st=0 mor=100
+  ▶ 0 静置（对照：什么都不做）                 第 4 人：@CharacterBody3D@1305 id=149719879825（士气 100 / 底线 6）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@71:<StaticBody3D#87308633839>
+[REC] 0 id=149719879825 gave=false t=2.02 st=0 mor=100
+  ▶ 0 静置（对照：什么都不做）                 第 5 人：@CharacterBody3D@1365 id=158527918404（士气 100 / 底线 48）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@71:<StaticBody3D#87308633839>
+[REC] 0 id=158527918404 gave=false t=2.02 st=0 mor=100
+  ▶ 0 静置（对照：什么都不做）                 第 6 人：@CharacterBody3D@1425 id=166882972124（士气 100 / 底线 54）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@89:<StaticBody3D#87845504783>
+[REC] 0 id=166882972124 gave=false t=2.02 st=0 mor=100
+  ▶ 0 静置（对照：什么都不做）                 第 7 人：@CharacterBody3D@1484 id=175204471410（士气 100 / 底线 31）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@71:<StaticBody3D#87308633839>
+[REC] 0 id=175204471410 gave=false t=2.02 st=0 mor=100
+  ▶ 0 静置（对照：什么都不做）                 第 8 人：@CharacterBody3D@1543 id=183525970696（士气 100 / 底线 56）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@68:<StaticBody3D#87224747754>
+[REC] 0 id=183525970696 gave=false t=2.02 st=0 mor=100
+  ▶ 0 静置（对照：什么都不做）                 第 9 人：@CharacterBody3D@1602 id=191847469982（士气 100 / 底线 54）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] 0 id=191847469982 gave=false t=2.02 st=0 mor=100
+  ▶ 0 静置（对照：什么都不做）                 第 10 人：@CharacterBody3D@1661 id=200168969268（士气 100 / 底线 6）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@65:<StaticBody3D#87140861669>
+[REC] 0 id=200168969268 gave=false t=2.02 st=0 mor=100
+  ▶ 0 静置（对照：什么都不做）                 第 11 人：@CharacterBody3D@1720 id=208490468554（士气 100 / 底线 36）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@487:<StaticBody3D#99958655457>
+[REC] 0 id=208490468554 gave=false t=2.02 st=0 mor=100
+  ▶ 0 静置（对照：什么都不做）                 第 12 人：@CharacterBody3D@1779 id=216811967840（士气 100 / 底线 43）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@830:<StaticBody3D#110175980610>
+[REC] 0 id=216811967840 gave=false t=2.02 st=0 mor=100
+  ▶ A 背后清房：喊三遍 + 指着                第 1 人：@CharacterBody3D@1126 id=118816247357（士气 100 / 底线 37）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] A id=118816247357 gave=true t=1.43 st=5 mor=55
+  ▶ A 背后清房：喊三遍 + 指着                第 2 人：@CharacterBody3D@1187 id=133076881253（士气 100 / 底线 53）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] A id=133076881253 gave=true t=1.35 st=5 mor=55
+  ▶ A 背后清房：喊三遍 + 指着                第 3 人：@CharacterBody3D@1246 id=141398380539（士气 100 / 底线 36）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] A id=141398380539 gave=true t=1.47 st=5 mor=55
+  ▶ A 背后清房：喊三遍 + 指着                第 4 人：@CharacterBody3D@1305 id=149719879825（士气 100 / 底线 6）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@319:<StaticBody3D#94875158706>
+[REC] A id=149719879825 gave=false t=7.02 st=2 mor=-35
+  ▶ A 背后清房：喊三遍 + 指着                第 5 人：@CharacterBody3D@1365 id=158527918404（士气 100 / 底线 48）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@71:<StaticBody3D#87308633839>
+[REC] A id=158527918404 gave=true t=1.08 st=5 mor=55
+  ▶ A 背后清房：喊三遍 + 指着                第 6 人：@CharacterBody3D@1425 id=166882972124（士气 100 / 底线 54）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@89:<StaticBody3D#87845504783>
+[REC] A id=166882972124 gave=true t=1.10 st=5 mor=55
+  ▶ A 背后清房：喊三遍 + 指着                第 7 人：@CharacterBody3D@1484 id=175204471410（士气 100 / 底线 31）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@649:<StaticBody3D#104723385085>
+[REC] A id=175204471410 gave=true t=1.27 st=5 mor=55
+  ▶ A 背后清房：喊三遍 + 指着                第 8 人：@CharacterBody3D@1543 id=183525970696（士气 100 / 底线 56）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@62:<StaticBody3D#87056975584>
+[REC] A id=183525970696 gave=true t=1.12 st=5 mor=55
+  ▶ A 背后清房：喊三遍 + 指着                第 9 人：@CharacterBody3D@1602 id=191847469982（士气 100 / 底线 54）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] A id=191847469982 gave=true t=1.23 st=5 mor=55
+  ▶ A 背后清房：喊三遍 + 指着                第 10 人：@CharacterBody3D@1661 id=200168969268（士气 100 / 底线 6）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@418:<StaticBody3D#97978943851>
+[REC] A id=200168969268 gave=false t=7.02 st=1 mor=-35
+  ▶ A 背后清房：喊三遍 + 指着                第 11 人：@CharacterBody3D@1720 id=208490468554（士气 100 / 底线 36）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@68:<StaticBody3D#87224747754>
+[REC] A id=208490468554 gave=true t=1.32 st=5 mor=55
+  ▶ A 背后清房：喊三遍 + 指着                第 12 人：@CharacterBody3D@1779 id=216811967840（士气 100 / 底线 43）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@830:<StaticBody3D#110175980610>
+[REC] A id=216811967840 gave=true t=1.42 st=5 mor=55
+  ▶ B 闪光进门：闪一下 + 喊 + 指着            第 1 人：@CharacterBody3D@1126 id=118816247357（士气 100 / 底线 37）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] B id=118816247357 gave=true t=1.68 st=5 mor=15
+  ▶ B 闪光进门：闪一下 + 喊 + 指着            第 2 人：@CharacterBody3D@1187 id=133076881253（士气 100 / 底线 53）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] B id=133076881253 gave=true t=1.00 st=5 mor=15
+  ▶ B 闪光进门：闪一下 + 喊 + 指着            第 3 人：@CharacterBody3D@1246 id=141398380539（士气 100 / 底线 36）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] B id=141398380539 gave=true t=1.90 st=5 mor=15
+  ▶ B 闪光进门：闪一下 + 喊 + 指着            第 4 人：@CharacterBody3D@1305 id=149719879825（士气 100 / 底线 6）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@484:<StaticBody3D#99874769372>
+[REC] B id=149719879825 gave=true t=1.65 st=5 mor=15
+  ▶ B 闪光进门：闪一下 + 喊 + 指着            第 5 人：@CharacterBody3D@1365 id=158527918404（士气 100 / 底线 48）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@71:<StaticBody3D#87308633839>
+[REC] B id=158527918404 gave=true t=1.00 st=5 mor=15
+  ▶ B 闪光进门：闪一下 + 喊 + 指着            第 6 人：@CharacterBody3D@1425 id=166882972124（士气 100 / 底线 54）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@89:<StaticBody3D#87845504783>
+[REC] B id=166882972124 gave=true t=1.00 st=5 mor=15
+  ▶ B 闪光进门：闪一下 + 喊 + 指着            第 7 人：@CharacterBody3D@1484 id=175204471410（士气 100 / 底线 31）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@649:<StaticBody3D#104723385085>
+[REC] B id=175204471410 gave=true t=1.87 st=5 mor=15
+  ▶ B 闪光进门：闪一下 + 喊 + 指着            第 8 人：@CharacterBody3D@1543 id=183525970696（士气 100 / 底线 56）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@62:<StaticBody3D#87056975584>
+[REC] B id=183525970696 gave=true t=1.72 st=5 mor=15
+  ▶ B 闪光进门：闪一下 + 喊 + 指着            第 9 人：@CharacterBody3D@1602 id=191847469982（士气 100 / 底线 54）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@940:<StaticBody3D#113447537925>
+[REC] B id=191847469982 gave=true t=1.00 st=5 mor=15
+  ▶ B 闪光进门：闪一下 + 喊 + 指着            第 10 人：@CharacterBody3D@1661 id=200168969268（士气 100 / 底线 6）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@12:<StaticBody3D#85563803260>
+[REC] B id=200168969268 gave=true t=1.78 st=5 mor=15
+  ▶ B 闪光进门：闪一下 + 喊 + 指着            第 11 人：@CharacterBody3D@1720 id=208490468554（士气 100 / 底线 36）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@68:<StaticBody3D#87224747754>
+[REC] B id=208490468554 gave=true t=1.92 st=5 mor=15
+  ▶ B 闪光进门：闪一下 + 喊 + 指着            第 12 人：@CharacterBody3D@1779 id=216811967840（士气 100 / 底线 43）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@830:<StaticBody3D#110175980610>
+[REC] B id=216811967840 gave=true t=1.85 st=5 mor=15
+  ▶ C 交战中对峙：只指着不打                  第 1 人：@CharacterBody3D@1126 id=118816247357（士气 100 / 底线 37）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] C id=118816247357 gave=false t=10.00 st=0 mor=100
+  ▶ C 交战中对峙：只指着不打                  第 2 人：@CharacterBody3D@1187 id=133076881253（士气 100 / 底线 53）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] C id=133076881253 gave=true t=5.30 st=5 mor=53
+  ▶ C 交战中对峙：只指着不打                  第 3 人：@CharacterBody3D@1246 id=141398380539（士气 100 / 底线 36）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] C id=141398380539 gave=true t=6.82 st=5 mor=36
+  ▶ C 交战中对峙：只指着不打                  第 4 人：@CharacterBody3D@1305 id=149719879825（士气 100 / 底线 6）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@484:<StaticBody3D#99874769372>
+[REC] C id=149719879825 gave=false t=9.77 st=7 mor=100
+  ▶ C 交战中对峙：只指着不打                  第 5 人：@CharacterBody3D@1365 id=158527918404（士气 100 / 底线 48）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@71:<StaticBody3D#87308633839>
+[REC] C id=158527918404 gave=false t=10.00 st=0 mor=100
+  ▶ C 交战中对峙：只指着不打                  第 6 人：@CharacterBody3D@1425 id=166882972124（士气 100 / 底线 54）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@89:<StaticBody3D#87845504783>
+[REC] C id=166882972124 gave=false t=10.00 st=0 mor=100
+  ▶ C 交战中对峙：只指着不打                  第 7 人：@CharacterBody3D@1484 id=175204471410（士气 100 / 底线 31）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@71:<StaticBody3D#87308633839>
+[REC] C id=175204471410 gave=false t=10.00 st=0 mor=100
+  ▶ C 交战中对峙：只指着不打                  第 8 人：@CharacterBody3D@1543 id=183525970696（士气 100 / 底线 56）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@62:<StaticBody3D#87056975584>
+[REC] C id=183525970696 gave=false t=10.00 st=0 mor=100
+  ▶ C 交战中对峙：只指着不打                  第 9 人：@CharacterBody3D@1602 id=191847469982（士气 100 / 底线 54）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@940:<StaticBody3D#113447537925>
+[REC] C id=191847469982 gave=false t=10.00 st=0 mor=100
+  ▶ C 交战中对峙：只指着不打                  第 10 人：@CharacterBody3D@1661 id=200168969268（士气 100 / 底线 6）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@125:<StaticBody3D#88936023888>
+[REC] C id=200168969268 gave=false t=10.00 st=0 mor=100
+  ▶ C 交战中对峙：只指着不打                  第 11 人：@CharacterBody3D@1720 id=208490468554（士气 100 / 底线 36）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@68:<StaticBody3D#87224747754>
+[REC] C id=208490468554 gave=false t=10.00 st=0 mor=100
+  ▶ C 交战中对峙：只指着不打                  第 12 人：@CharacterBody3D@1779 id=216811967840（士气 100 / 底线 43）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@62:<StaticBody3D#87056975584>
+[REC] C id=216811967840 gave=false t=10.00 st=0 mor=100
+  ▶ D 重伤残 + 指着                     第 1 人：@CharacterBody3D@1126 id=118816247357（士气 100 / 底线 37）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@62:<StaticBody3D#87056975584>
+[REC] D id=118816247357 gave=true t=1.08 st=5 mor=20
+  ▶ D 重伤残 + 指着                     第 2 人：@CharacterBody3D@1187 id=133076881253（士气 100 / 底线 53）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] D id=133076881253 gave=true t=1.15 st=5 mor=20
+  ▶ D 重伤残 + 指着                     第 3 人：@CharacterBody3D@1246 id=141398380539（士气 100 / 底线 36）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] D id=141398380539 gave=true t=1.10 st=5 mor=20
+  ▶ D 重伤残 + 指着                     第 4 人：@CharacterBody3D@1365 id=158527918404（士气 100 / 底线 48）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@71:<StaticBody3D#87308633839>
+[REC] D id=158527918404 gave=false t=4.02 st=0 mor=100
+  ▶ D 重伤残 + 指着                     第 5 人：@CharacterBody3D@1425 id=166882972124（士气 100 / 底线 54）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@89:<StaticBody3D#87845504783>
+[REC] D id=166882972124 gave=false t=4.02 st=0 mor=100
+  ▶ D 重伤残 + 指着                     第 6 人：@CharacterBody3D@1484 id=175204471410（士气 100 / 底线 31）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@71:<StaticBody3D#87308633839>
+[REC] D id=175204471410 gave=true t=1.32 st=5 mor=20
+  ▶ D 重伤残 + 指着                     第 7 人：@CharacterBody3D@1543 id=183525970696（士气 100 / 底线 56）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@89:<StaticBody3D#87845504783>
+[REC] D id=183525970696 gave=false t=4.02 st=0 mor=100
+  ▶ D 重伤残 + 指着                     第 8 人：@CharacterBody3D@1602 id=191847469982（士气 100 / 底线 54）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 <null>
+[REC] D id=191847469982 gave=false t=4.02 st=4 mor=100
+  ▶ D 重伤残 + 指着                     第 9 人：@CharacterBody3D@1661 id=200168969268（士气 100 / 底线 6）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@68:<StaticBody3D#87224747754>
+[REC] D id=200168969268 gave=false t=4.02 st=0 mor=100
+  ▶ D 重伤残 + 指着                     第 10 人：@CharacterBody3D@1720 id=208490468554（士气 100 / 底线 36）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 <null>
+[REC] D id=208490468554 gave=true t=1.28 st=5 mor=20
+  ▶ D 重伤残 + 指着                     第 11 人：@CharacterBody3D@1779 id=216811967840（士气 100 / 底线 43）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@71:<StaticBody3D#87308633839>
+[REC] D id=216811967840 gave=true t=1.32 st=5 mor=20
+  ▶ E 同距离但准心朝天（反证）                 第 1 人：@CharacterBody3D@1126 id=118816247357（士气 100 / 底线 37）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@62:<StaticBody3D#87056975584>
+[REC] E id=118816247357 gave=false t=10.00 st=0 mor=100
+  ▶ E 同距离但准心朝天（反证）                 第 2 人：@CharacterBody3D@1187 id=133076881253（士气 100 / 底线 53）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] E id=133076881253 gave=false t=10.00 st=0 mor=100
+  ▶ E 同距离但准心朝天（反证）                 第 3 人：@CharacterBody3D@1246 id=141398380539（士气 100 / 底线 36）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@9:<StaticBody3D#85463139957>
+[REC] E id=141398380539 gave=false t=10.00 st=3 mor=100
+  ▶ E 同距离但准心朝天（反证）                 第 4 人：@CharacterBody3D@1365 id=158527918404（士气 100 / 底线 48）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@71:<StaticBody3D#87308633839>
+[REC] E id=158527918404 gave=false t=10.00 st=0 mor=100
+  ▶ E 同距离但准心朝天（反证）                 第 5 人：@CharacterBody3D@1425 id=166882972124（士气 100 / 底线 54）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 <null>
+[REC] E id=166882972124 gave=false t=10.00 st=0 mor=100
+  ▶ E 同距离但准心朝天（反证）                 第 6 人：@CharacterBody3D@1484 id=175204471410（士气 100 / 底线 31）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@71:<StaticBody3D#87308633839>
+[REC] E id=175204471410 gave=false t=10.00 st=0 mor=100
+  ▶ E 同距离但准心朝天（反证）                 第 7 人：@CharacterBody3D@1543 id=183525970696（士气 100 / 底线 56）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@68:<StaticBody3D#87224747754>
+[REC] E id=183525970696 gave=false t=10.00 st=0 mor=100
+  ▶ E 同距离但准心朝天（反证）                 第 8 人：@CharacterBody3D@1602 id=191847469982（士气 100 / 底线 54）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@89:<StaticBody3D#87845504783>
+[REC] E id=191847469982 gave=false t=10.00 st=0 mor=100
+  ▶ E 同距离但准心朝天（反证）                 第 9 人：@CharacterBody3D@1661 id=200168969268（士气 100 / 底线 6）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@89:<StaticBody3D#87845504783>
+[REC] E id=200168969268 gave=false t=10.00 st=0 mor=100
+  ▶ E 同距离但准心朝天（反证）                 第 10 人：@CharacterBody3D@1720 id=208490468554（士气 100 / 底线 36）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 <null>
+[REC] E id=208490468554 gave=false t=10.00 st=0 mor=100
+  ▶ E 同距离但准心朝天（反证）                 第 11 人：@CharacterBody3D@1779 id=216811967840（士气 100 / 底线 43）
+       [诊断] 离 4.3m 夹角 73.7° aiming=false｜他的 layer 8｜这条眼线打到 @StaticBody3D@71:<StaticBody3D#87308633839>
+[REC] E id=216811967840 gave=false t=10.00 st=0 mor=100
+
+=== 现状基线（每个场景最多 12 人；观察上限 10s）===
+场景                                   举手       样本       中位耗时        到线没举手       被指着%       在交战%
+0 静置（对照：什么都不做）                     0/12        0%       0.0s            0         0%         0%
+A 背后清房：喊三遍 + 指着                   10/12       83%       1.3s            2         0%         0%
+B 闪光进门：闪一下 + 喊 + 指着               12/12      100%       1.7s            0         9%         0%
+C 交战中对峙：只指着不打                      2/12       17%       6.8s            0        59%        38%
+D 重伤残 + 指着                         6/11       55%       1.3s            0        37%         5%
+E 同距离但准心朝天（反证）                     0/11        0%       0.0s            0         0%        14%
+
+=== 仪器自检 ===
+  OK   0 静置（对照：什么都不做） 样本够（12 人，下限 4）
+  OK   A 背后清房：喊三遍 + 指着 样本够（12 人，下限 4）
+  OK   B 闪光进门：闪一下 + 喊 + 指着 样本够（12 人，下限 4）
+  OK   C 交战中对峙：只指着不打 样本够（12 人，下限 4）
+  OK   D 重伤残 + 指着 样本够（11 人，下限 4）
+  OK   E 同距离但准心朝天（反证） 样本够（11 人，下限 4）
+  OK   对照组（什么都不做）举手 0 人（12 人）—— 有别的来源在掉士气就说明量具不干净
+  OK   C 场景里玩家的眼线确实钉在他身上（被指着帧占比 >50%）
+  OK   D 场景没有 0.75s 内的瞬时举手（0/6）—— 血条不再是开关，举手必过犹豫窗口
+  OK   反证：E 场景（同距离、准心朝天）被指着帧占比 ≤5% —— aim_drain 确实只来自那条眼线
+
+=========================================
+断言 10 项，失败 0 项

@@ -1,0 +1,32 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/cqb-polish-final-snapshot",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "import",
+      "passed": true,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "timeout": false,
+      "seconds": 7.58,
+      "log": "import.log",
+      "sha256": "6017d7bc69803405e012af88dd1700f1c4d923cb6bd140aac8dfed8af013c16b"
+    },
+    {
+      "suite": "blood",
+      "passed": true,
+      "checks": 67,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 6.34,
+      "log": "blood.log",
+      "sha256": "bc6756b27a727ba0d06cea098cda4c5a1761caf49a2d7ef30572d77b19b0f9d5",
+      "villa_mode": "runtime"
+    }
+  ]
+}
