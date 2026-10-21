@@ -4,14 +4,12 @@ const Asset=preload("res://scripts/weapons/labs/realistic_weapon_asset.gd")
 const IK=preload("res://scripts/characters/ak_integration/ak_contact_ik.gd")
 const EYE_HEIGHT=1.62
 const ADS_SECONDS=0.40
-const RAIL_OFFSET=Vector3(0,0.0991,-0.015)
-const OPTIC_OFFSET=Vector3(0,0.1066,-0.015)
-const LENS_CENTER=OPTIC_OFFSET+Vector3(0,0.028,-0.00856)
+const OPTIC_SOCKET=Vector3(0,0.1066,-0.015)
+const LENS_CENTER=OPTIC_SOCKET+Vector3(0,0.028,-0.00856)
 const LENS_HALF_SIZE=Vector2(0.015,0.013)
 const TARGET_EYE_DISTANCE=0.127
 const OPTIC_MODELS=["sq01_frameless","sq02_thinframe"]
 var optic_variant=1 # default thin protective frame; 1/2 switch in the isolated lab
-var rail: Node3D
 var arms: Node3D
 var skeleton: Skeleton3D
 var animation: AnimationPlayer
@@ -41,13 +39,12 @@ func _ready() -> void:
     animation.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
     animation.play("fps_ads");animation.pause();animation.seek(0,true)
     skeleton.force_update_all_bone_transforms()
-    var result=Asset.instantiate_checked("ak")
+    var result=Asset.instantiate_checked("ak",Asset.BASE,{"optic":OPTIC_MODELS[optic_variant]})
     if result.root==null:failure=str(result.failures);push_error(failure);return
-    weapon=result.root;add_child(weapon)
-    rail=load("res://assets/models/optics/square_reflex_v1/ak_dustcover_toprail.gltf").instantiate()
-    rail.position=RAIL_OFFSET
-    weapon.add_child(rail)
-    set_optic_variant(1)
+    weapon=result.root;optic=result.optic;add_child(weapon)
+    if optic==null:failure="Missing reusable optic";push_error(failure);return
+    lens=optic.lens
+    lens_material=optic.material
     weapon.transform=weapon_pose(0)
     for side in ["R","L"]:
         var wrist=IK.world(skeleton,skeleton.find_bone("wrist."+side))
@@ -63,13 +60,11 @@ func _get_arms_asset() -> String:
     return "res://assets/fps/ak/square_ads/arms_ads.gltf"
 func set_optic_variant(index: int) -> void:
     if index<0 or index>=OPTIC_MODELS.size():return
-    if optic!=null:
-        weapon.remove_child(optic)
-        optic.free()
     optic_variant=index
-    optic=load("res://assets/models/optics/square_reflex_v1/%s.tscn"%OPTIC_MODELS[index]).instantiate()
-    optic.position=OPTIC_OFFSET
-    weapon.add_child(optic)
+    var result:=Asset.set_optic(weapon,OPTIC_MODELS[index])
+    if not (result.failures as Array).is_empty():
+        failure=str(result.failures);push_error(failure);return
+    optic=result.node
     # The FPS adapter is the one camera-parameter writer for this presentation.
     optic.set_process(false)
     lens=optic.lens

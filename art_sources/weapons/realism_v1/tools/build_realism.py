@@ -301,7 +301,7 @@ def ak():
  # open sight ears and narrow post, avoids oversized rectangular aperture
  for x in (-.011,.011):box('FrontSightEar',(x,.447,.112),(.004,.014,.024),'Steel',.0008)
  cylinder('FrontSightPost',(0,.447,.111),.0016,.019,'Steel','Z',12,.0002)
- active='optic'
+ active='receiver'
  box('RearSightSupport',(0,.157,.090),(.024,.037,.028),'Steel',.001)
  box('RearSightBlock',(0,.157,.094),(.026,.037,.014),'Steel',.001)
  box('RearSightLeaf',(0,.154,.105),(.018,.056,.004),'Steel',.0005)
@@ -313,6 +313,7 @@ def ak():
   box('OpticRailLug',(0,-.047+j*.0115,.109),(.040,.0062,.004),'Graphite',.00035)
  # Compact open-window reflex sight.  Separate frame pieces preserve the
  # opening and keep the silhouette readable in first person.
+ active='optic'
  box('ReflexMount',(0,.025,.119),(.031,.050,.015),'Graphite',.0010)
  box('ReflexWindowBase',(0,.040,.132),(.040,.027,.008),'Graphite',.0010)
  for x in (-.020,.020):
@@ -321,6 +322,7 @@ def ak():
  cylinder('ReflexLens',(0,.046,.150),.016,.0007,'Lens','Y',32,0)
  cylinder('ReflexEmitter',(0,.030,.137),.004,.008,'Reticle','Y',16,.0003)
  # Longer slotted muzzle device and reinforced front assembly.
+ active='foreend'
  tube('MuzzleExterior',.493,.036,.0125,.005,.054,'Steel',32)
  for j in range(3):
   cut(bpy.data.objects['MuzzleExterior'],(0,.486+j*.009,.065),(.009,.004,.012),'Muzzle side slot')
@@ -329,7 +331,7 @@ def ak():
  magazine(.085,'Steel')
  # Preserve a non-degenerate optical axis: rear is the reflex lens plane,
  # front is a virtual point farther down the same line of sight.
- return {'support':(-.027,.255,.018),'muzzle':(0,.511,.054),'stock':(0,-.347,.013),'sight_back':(0,.046,.150),'sight_front':(0,.447,.150),'length_note':'reference-driven wood rifle exterior with extended handguard, receiver-mounted rail and open reflex; original artistic proportions'}
+ return {'support':(-.027,.255,.018),'muzzle':(0,.511,.054),'stock':(0,-.347,.013),'sight_back':(0,.046,.150),'sight_front':(0,.447,.150),'optic_socket':(0,.015,.1066),'ejection':(.029,.045,.078),'length_note':'reference-driven wood rifle exterior with extended handguard, receiver-mounted rail and optional open reflex; original artistic proportions'}
 
 info=ar() if FAMILY=='ar' else ak()
 # Explicit source triangulation is authoritative, not exporter-dependent n-gon tessellation.
@@ -362,12 +364,15 @@ if FAMILY=='ar':
  hand.data.normals_split_custom_set(normals)
 active='receiver'
 anchors={'WPN_Grip_R':((.022,-.018,-.005),body),'WPN_Support_L':(info['support'],body),'WPN_Magwell':((0,.108,.020),body),'WPN_MagazineSeated':(tuple(mag.location),body),'WPN_MagazineOut':((0,.108,-.280),body),'WPN_Muzzle':(info['muzzle'],body),'WPN_StockContact':(info['stock'],body),'WPN_SightRear':(info['sight_back'],body),'WPN_SightFront':(info['sight_front'],body),'WPN_MagazineGrip':((-.024,.025,-.040),mag)}
+if FAMILY=='ak':
+ anchors['WPN_OpticSocket']=(info['optic_socket'],body)
+ anchors['WPN_EjectionPort']=(info['ejection'],body)
 for name,(p,parent) in anchors.items():e=empty(name,parent,p);e['interface_version']='realism-'+FAMILY+'-v1'
 root['interface_version']='realism-'+FAMILY+'-v1';root['scope']='External-only game art; no production replacement';bpy.context.view_layer.update()
 def bounds(obs,local=False):
  pts=[(v.co if local else o.matrix_world@v.co) for o in obs for v in o.data.vertices];lo=[min(p[i] for p in pts) for i in range(3)];hi=[max(p[i] for p in pts) for i in range(3)];return {'min':lo,'max':hi,'size':[hi[i]-lo[i] for i in range(3)]}
 def cv(v):return [round(v[0],7),round(v[2],7),round(-v[1],7)]
-meta={'interface_version':'realism-'+FAMILY+'-v1','unit':'metre','axes':{'source':'+X right, +Y forward, +Z up','runtime':'+X right, -Z forward, +Y up'},'origin':'new grip-region origin, not carbine-v1.0 interchangeable','root_transform':'identity / scale 1','family':FAMILY,'anchors':{n:{'parent':p.name,'position':cv(v),'rotation_quaternion_xyzw':[0,0,0,1]} for n,(v,p) in anchors.items()},'magazine_installed':cv(mag.location),'display_pull_vector':[0,-1,0],'display_pull_distance':.24,'display_path_scope':'art separation only, not real assembly or character reload approval','source_bounds':{'body':bounds([o for o in objects if o.parent!=groups['magazine']]),'magazine_seated':bounds([o for o in objects if o.parent==groups['magazine']])},'mesh_count':len(objects),'triangles':sum(sum(len(f.vertices)-2 for f in o.data.polygons) for o in objects),'modules':['core.gltf','foreend.gltf','furniture.gltf','magazine.gltf','optic.gltf'],'appearance_notes':info['length_note']}
+meta={'interface_version':'realism-'+FAMILY+'-v1','unit':'metre','axes':{'source':'+X right, +Y forward, +Z up','runtime':'+X right, -Z forward, +Y up'},'origin':'new grip-region origin, not carbine-v1.0 interchangeable','root_transform':'identity / scale 1','family':FAMILY,'anchors':{n:{'parent':p.name,'position':cv(v),'rotation_quaternion_xyzw':[0,0,0,1]} for n,(v,p) in anchors.items()},'magazine_installed':cv(mag.location),'display_pull_vector':[0,-1,0],'display_pull_distance':.24,'display_path_scope':'art separation only, not real assembly or character reload approval','source_bounds':{'body':bounds([o for o in objects if o.parent!=groups['magazine']]),'magazine_seated':bounds([o for o in objects if o.parent==groups['magazine']])},'mesh_count':len(objects),'triangles':sum(sum(len(f.vertices)-2 for f in o.data.polygons) for o in objects),'modules':['core.gltf','foreend.gltf','furniture.gltf','magazine.gltf','optic.gltf'],'attachment_slots':({'optic':{'anchor':'WPN_OpticSocket','default':'embedded','compatible':['none','embedded','sq01_frameless','sq02_thinframe']}} if FAMILY=='ak' else {}),'effects':({'casing_ejection_anchor':'WPN_EjectionPort','ejection_local_direction':[1,0,0]} if FAMILY=='ak' else {}),'appearance_notes':info['length_note']}
 (DEST/'interface.json').write_text(json.dumps(meta,indent=2)+'\n')
 # Pack images in source, not dependent on a transient download folder.
 bpy.ops.wm.save_as_mainfile(filepath=str(SRC/'source'/f'{FAMILY}.generated.blend'))

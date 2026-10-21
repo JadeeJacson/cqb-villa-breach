@@ -148,6 +148,34 @@
         0,
         1
       ]
+    },
+    "WPN_OpticSocket": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.1066,
+        -0.015
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_EjectionPort": {
+      "parent": "WPN_Body",
+      "position": [
+        0.029,
+        0.078,
+        -0.045
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
     }
   },
   "magazine_installed": [
@@ -207,5 +235,25 @@
     "magazine.gltf",
     "optic.gltf"
   ],
-  "appearance_notes": "reference-driven wood rifle exterior with extended handguard, receiver-mounted rail and open reflex; original artistic proportions"
+  "appearance_notes": "reference-driven wood rifle exterior with extended handguard, receiver-mounted rail and open reflex; original artistic proportions",
+  "attachment_slots": {
+    "optic": {
+      "anchor": "WPN_OpticSocket",
+      "default": "embedded",
+      "compatible": [
+        "none",
+        "embedded",
+        "sq01_frameless",
+        "sq02_thinframe"
+      ]
+    }
+  },
+  "effects": {
+    "casing_ejection_anchor": "WPN_EjectionPort",
+    "ejection_local_direction": [
+      1,
+      0,
+      0
+    ]
+  }
 }
