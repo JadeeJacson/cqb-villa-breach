@@ -26,6 +26,7 @@ func _ready() -> void:
     t_continuity()
     t_prop()
     t_director_wiring()
+    t_interact_push()
     print("[FPS-HAND] checks=%d failed=%d" % [_checks, _failed])
     get_tree().quit(1 if _failed > 0 else 0)
 
@@ -117,3 +118,40 @@ func t_director_wiring() -> void:
         check(v.hand_action.is_empty(), "action %d clears hand_action" % a)
     v.free()
     d.free()
+
+
+## 互动 = 手掌立起向前推：用真实 V4 视图验证推到最远时掌心朝前、四指朝上、手确实往前走、IK 够得着
+func t_interact_push() -> void:
+    var IK = load("res://scripts/characters/ak_integration/ak_contact_ik.gd")
+    var cam := Camera3D.new()
+    add_child(cam)
+    var v = load("res://scripts/fps/ak/fps_ak_v4_view.gd").new()
+    v.automatic = false
+    v.camera = cam
+    add_child(v)
+    var frames := {}
+    for p in [0.0, 0.20, 0.42]:
+        v.hand_action = {} if p == 0.0 else {"a": HandAction.A_INTERACT, "p": p}
+        v.sample(0.0)
+        var sk: Skeleton3D = v.skeleton
+        var inv: Transform3D = v.global_transform.affine_inverse()
+        var wr: Vector3 = inv * IK.world(sk, sk.find_bone("wrist.L")).origin
+        var m3: Vector3 = inv * IK.world(sk, sk.find_bone("finger3-1.L")).origin
+        var i2: Vector3 = inv * IK.world(sk, sk.find_bone("finger2-1.L")).origin
+        var p5: Vector3 = inv * IK.world(sk, sk.find_bone("finger5-1.L")).origin
+        var f := (m3 - wr).normalized()
+        frames[p] = {"wr": wr, "f": f, "n": f.cross((p5 - i2).normalized()).normalized()}
+    var sign := 1.0 if (frames[0.0]["n"] as Vector3).y > 0.0 else -1.0   # 握持时掌心朝上 → 定出掌法线符号
+    var n_push: Vector3 = (frames[0.42]["n"] as Vector3) * sign
+    var f_push: Vector3 = frames[0.42]["f"]
+    check(n_push.dot(Vector3(0, 0, -1)) > 0.85, "push: palm faces forward (n=%s)" % str(n_push))
+    check(f_push.y > 0.85, "push: fingers point up (f=%s)" % str(f_push))
+    var z0: float = (frames[0.0]["wr"] as Vector3).z
+    var z1: float = (frames[0.20]["wr"] as Vector3).z
+    var z2: float = (frames[0.42]["wr"] as Vector3).z
+    check(z2 < z1 - 0.06 and z2 < z0 - 0.05, "push: hand travels forward (%.3f -> %.3f -> %.3f)" % [z0, z1, z2])
+    check(float(v.support_goal_error) < 0.01 and v.solver_failures.is_empty(), "push: arm reaches the goal (%.4f m)" % float(v.support_goal_error))
+    var h: Dictionary = HandAction.sample({"a": HandAction.A_INTERACT, "p": 0.42})
+    check(float(h["L"]["open"]) > 0.99, "push: hand fully open")
+    v.queue_free()
+    cam.queue_free()

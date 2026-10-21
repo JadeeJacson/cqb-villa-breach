@@ -51,6 +51,8 @@ var magazine_node:Node3D      # held magazine (surface-audit hook)
 var hand_action:Dictionary={}
 var prop_kind:="frag"             # 手雷道具外观："frag" / "flash"
 var hand_prop:MeshInstance3D
+## 肘部极向量（视图空间）：决定肘往哪边撑。左手握护木时肘要下沉，前臂才会从画面左下斜着伸向护木
+var pole_offset:={"R":Vector3(0.48,-0.47,-0.20),"L":Vector3(-0.48,-0.47,-0.20)}
 
 func _get_arms_asset() -> String:
     return "res://assets/fps/ak/hands_v3/arms_ads.gltf"
@@ -279,7 +281,7 @@ func _pose(ads:float,t:float) -> void:
         var goal=Transform3D(basis,target-basis*c)
         if side=="L":goal=_support_goal(goal,t)
         if ho.has(side):goal=HandAction.apply_goal(self,goal,ho[side])
-        var pole=to_global(Vector3(0.48 if side=="R" else -0.48,-0.47,-0.20))
+        var pole=to_global(pole_offset[side])
         var result=IK.solve(skeleton,side,goal,pole)
         if not result.ok:
             var label="%s at %.4f/t%.3f: %s"%[side,amount,t,str(result)]

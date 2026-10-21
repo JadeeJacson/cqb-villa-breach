@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## 受击画面层：全屏 ColorRect + fps_hurt.gdshader（读屏幕纹理，做去色/暗角/血丝/红闪）+ 主总线短暂低通（耳鸣）。
 ## 数值全来自 fps_hurt_model.gd；本节点只负责把 out 写进着色器参数和音频总线。
-## 默认 layer = 40：压在游戏画面上、低于 HUD（HUD 的血量条/弹药/准星不被染色）。
+## 默认 layer = 9：压在游戏画面与后期(7)上、低于 HUD(10)（HUD 的血量条/弹药/准星不被染色；也不盖住暂停菜单 40）。
 ## 不挂在 Player 上：导演（或任何人）create 之后 add_child 即可；退出树时一定把总线恢复原状。
 
 const Model := preload("res://scripts/fps/fx/fps_hurt_model.gd")
@@ -20,7 +20,7 @@ var _active := false
 
 
 func _init() -> void:
-    layer = 40
+    layer = 9
     name = "FpsHurtFx"
 
 

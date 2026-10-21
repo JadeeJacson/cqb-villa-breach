@@ -4,6 +4,7 @@ extends Node3D
 ## 与枪、手同一层同一相机，所以后坐/ADS/晃动都自动跟随。
 ## 由导演驱动：fire() 在每次真实开火后调一次，tick(delta) 每帧调；本节点自己不跑 _process（测试可控）。
 ## ADS 时整体缩到 ~45%：红点瞄具前面不能糊一团火，这是 COD 的做法。
+## suppressed（装消音器）：不出星芒/火舌、暖光不亮，只从消音器口冒一缕淡烟（每发都有，但更小更淡）。
 
 const FlashShader := preload("res://scripts/fps/fx/fps_flash.gdshader")
 const PuffShader := preload("res://scripts/fps/fx/fps_puff.gdshader")
@@ -16,8 +17,11 @@ const LIGHT_RANGE := 1.3
 const PUFF_N := 5
 const PUFF_T := 0.45
 const PUFF_EVERY := 2             # 连射时每 N 发出一团烟，别糊满屏
+const SUPP_PUFF_SIZE := 0.045     # 消音器口余烟（米）
+const SUPP_PUFF_A := Vector2(0.12, 0.05)   # 余烟不透明度：腰射 / ADS
 
 var shots := 0
+var suppressed := false           # 由导演按 weapon.data.suppressed 设置
 var _t := 1.0e9
 var _scale := 1.0
 var _star: MeshInstance3D
@@ -100,6 +104,15 @@ func _prep(mi: MeshInstance3D) -> void:
 ## 开一次火。seed_v 取 -1..1（状态机 jitter 即可），决定星芒旋转/大小；ads 0..1
 func fire(seed_v: Vector2, ads: float) -> void:
     shots += 1
+    if suppressed:
+        _hide_flash()
+        _t = 1.0e9
+        _spawn_puff(seed_v, ads)
+        var p: Dictionary = _puffs[(_puff_i - 1 + _puffs.size()) % _puffs.size()]
+        p["size"] = SUPP_PUFF_SIZE * (1.0 + 0.2 * seed_v.y)
+        p["a"] = lerpf(SUPP_PUFF_A.x, SUPP_PUFF_A.y, clampf(ads, 0.0, 1.0))
+        (p["n"] as MeshInstance3D).position = Vector3(0, 0, -0.02)
+        return
     _t = 0.0
     var k := lerpf(1.0, ADS_SCALE, clampf(ads, 0.0, 1.0))
     _scale = k * (1.0 + 0.18 * seed_v.y)

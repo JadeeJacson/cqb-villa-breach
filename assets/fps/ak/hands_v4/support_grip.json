@@ -1,15 +1,22 @@
 {
  "format": "cqb-support-grip-v1",
+ "solver": {
+  "PAD": 0.0015,
+  "PHI": 40.0,
+  "SLIDE": 0.0,
+  "THETA": -15.0,
+  "ZC": -0.232
+ },
+ "status": "v4 solved (tools/fps/solve_support_grip_v4.gd): palm under-left of the lower handguard, fingers wrap to the right side, thumb along the left side",
  "wrist_weapon_origin_m": [
-  -0.051210701409833026,
-  0.016084067139121555,
-  -0.20757845988021564
+  -0.0343434661626816,
+  -0.0146039156243205,
+  -0.197484239935875
  ],
  "wrist_weapon_quaternion_xyzw": [
-  -0.42899405721576556,
-  -0.012539282714875376,
-  0.005144348385640926,
-  0.9032056148568902
- ],
- "status": "v4 draft: inherited wrist frame only; old mesh vertex cohorts are not valid for remodeled topology"
+  0.555687546730042,
+  0.733049035072327,
+  -0.280670762062073,
+  -0.273997008800507
+ ]
 }

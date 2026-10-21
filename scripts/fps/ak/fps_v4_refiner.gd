@@ -16,6 +16,12 @@ const THUMB_K := 1.22
 const KNUCKLE_BUMP := 0.12      # 每节近端内额外隆起（指关节）
 const KNUCKLE_SPAN := 0.18
 const PALM_THICK := 1.06        # 掌/腕沿掌法线方向加厚
+## 手套腕口“塞进袖子”（W3c）：手套的腕部体积沿前臂往回伸了 ~6cm，截面是圆的（半径 ~29mm），
+## 而袖子在腕部被压成椭圆（掌法线方向只剩 ~26mm），手一转/一弯手套就从袖口里戳出来（画面里的黑斑）。
+## 腕关节之后的手套顶点按距离渐进收进去：掌法线方向 ×0.78、另一方向 ×0.90，始终留在袖子里面。
+const GLOVE_TUCK_F := 0.78
+const GLOVE_TUCK_G := 0.90
+const GLOVE_TUCK_SPAN := 0.012  # 从腕关节往回多远收到位（袖口在腕后 ~5mm）
 
 # ---- 袖子 ----
 const FOREARM_FLAT := 0.84      # 腕部沿掌法线方向压扁到的比例（肘部 1.0）
@@ -80,7 +86,9 @@ static func refine_gloves(mi: MeshInstance3D, skeleton: Skeleton3D) -> Dictionar
     var out := verts.duplicate()
     var max_move := 0.0
     var moved := 0
+    var tucked := 0
     var wrist_q := {"L": names.find("wrist.L"), "R": names.find("wrist.R")}
+    var fore_q := {"L": names.find("lowerarm02.L"), "R": names.find("lowerarm02.R")}
     for i in verts.size():
         var fw := 0.0
         var best := -1
@@ -113,12 +121,23 @@ static func refine_gloves(mi: MeshInstance3D, skeleton: Skeleton3D) -> Dictionar
                 var n: Vector3 = PALM_NORMAL[side]
                 var palm_w := 1.0 - smoothstep(0.03, 0.10, (verts[i] - base).length())
                 out[i] = verts[i] + n * (verts[i] - base).dot(n) * (PALM_THICK - 1.0) * palm_w
+                var fq: int = fore_q[side]
+                if fq >= 0:
+                    var ax: Vector3 = (base - (heads[fq] as Vector3)).normalized()
+                    var back := (base - out[i]).dot(ax)          # >0：在腕关节之后（朝肘）
+                    var tw := smoothstep(0.0, GLOVE_TUCK_SPAN, back)
+                    if tw > 0.0:
+                        var f := (n - ax * n.dot(ax)).normalized()
+                        var g := ax.cross(f)
+                        var rv := out[i] - (base - ax * back)
+                        out[i] = (base - ax * back) + f * rv.dot(f) * lerpf(1.0, GLOVE_TUCK_F, tw) + g * rv.dot(g) * lerpf(1.0, GLOVE_TUCK_G, tw) + ax * rv.dot(ax)
+                        tucked += 1
         var mv := (out[i] - verts[i]).length()
         if mv > 1e-6:
             moved += 1
         max_move = maxf(max_move, mv)
     _commit(mi, arrays, out)
-    return {"verts": verts.size(), "moved": moved, "max_move_mm": max_move * 1000.0}
+    return {"verts": verts.size(), "moved": moved, "tucked": tucked, "max_move_mm": max_move * 1000.0}
 
 
 static func _is_proximal(nm: String) -> bool:

@@ -20,6 +20,7 @@ var _cam: Camera3D
 var _rig: ViewModelRig
 var _model: Node3D
 var _muzzle: Node3D
+var last_hit_head := false        # 最近一次命中嫌犯是不是爆头（命中标记读；与 hit_confirmed 同帧写入）
 var _sight: Node3D                # 瞄具参考点：机瞄姿态由它反推
 var _port: Node3D                 # 抛壳口：弹壳从这里甩出去
 var _blood_shot_id := -1
@@ -180,7 +181,8 @@ func try_fire(spread_deg: float) -> bool:
         _rig.on_shot_fired(0.012 + data.recoil_vert * 0.012, data.recoil_vert * 0.5)
     _player.add_recoil(data.recoil_vert * randf_range(0.85, 1.15),
             data.recoil_horiz * (1.0 if randf() > 0.5 else -1.0) * randf_range(0.5, 1.3))
-    Effects.muzzle_flash(muzzle_world)
+    if not bool(data.suppressed):   # 消音器：不出枪口火光、不亮焰光灯
+        Effects.muzzle_flash(muzzle_world)
     Effects.eject_casing(_port.global_position, global_transform.basis.x,
             GunKit.big_casing(data.model_kind))
     return true
@@ -213,8 +215,13 @@ func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
             part = _torso_behind_limb(hit, part, dir, person)
             var context := {"position": hit.position, "direction": dir, "shot_id": _blood_shot_id,
                 "anchor": (hit.collider as Node).get_parent()}
+            var foe := person as Enemy
+            var alive_before := foe != null and not foe.is_dead
             apply_hit_on_person(person, part, dmg * _part_mult(part), muzzle, context)
             hit_any = true
+            if alive_before:          # 命中反馈：准星命中标记（击杀变红）；人质、尸体不给
+                last_hit_head = part == Hitboxes.HEAD
+                EventBus.hit_confirmed.emit(foe.is_dead)
             break
         Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
         _try_breach_lock(hit)

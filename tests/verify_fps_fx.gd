@@ -47,6 +47,11 @@ class FxWeapon:
         return ok
 
 
+class FxSuppData:
+    extends FxData
+    var suppressed := true
+
+
 class FxView:
     extends FakeView
 
@@ -73,6 +78,8 @@ func _ready() -> void:
     t_bolt()
     t_muzzle_fx()
     t_director()
+    t_suppressed()
+    t_hit_marker()
     print("[FPS-FX] checks=%d failed=%d" % [_checks, _failed])
     get_tree().quit(1 if _failed > 0 else 0)
 
@@ -301,3 +308,99 @@ func _sum_h(idxs: Array, js: Array) -> float:
     for i in idxs.size():
         s += Recoil.kick(int(idxs[i]), js[i], 1.0, 0.5).y
     return s
+
+
+## 消音器：模型套在视图枪口上、焰光/暖光不出、每发一缕淡烟；火光与曳光起点前移到消音器口
+func t_suppressed() -> void:
+    var parent := Node3D.new()
+    add_child(parent)
+    var fx := MuzzleFx.new()
+    parent.add_child(fx)
+    fx.setup(1)
+    fx.suppressed = true
+    for i in 3:
+        fx.fire(Vector2(0.2 * i, 0.1), 0.0)
+        check(not fx.is_flashing() and not fx._star.visible and not fx._light.visible, "suppressed shot %d: no flash, no light" % i)
+    check(fx.active_puffs() == 3, "suppressed: a faint puff every shot (%d)" % fx.active_puffs())
+    var a0 := 0.0
+    for p in fx._puffs:
+        if float(p["t"]) < MuzzleFx.PUFF_T:
+            a0 = maxf(a0, float(p["a"]))
+    check(a0 <= MuzzleFx.SUPP_PUFF_A.x + 1e-6, "suppressed puff stays faint (%.3f)" % a0)
+    fx.suppressed = false
+    fx.fire(Vector2.ZERO, 0.0)
+    check(fx.is_flashing() and fx._light.visible, "unsuppressed again -> flash back")
+    parent.queue_free()
+    # 导演：没装 → 不建模型；装上 → 模型可见、fx/枪口锚点前移
+    var r := make()
+    check(r.d.suppressor == null and not r.d.fx.suppressed and r.d.fx.position == Vector3.ZERO, "no suppressor by default")
+    r.weapon.data = FxSuppData.new()
+    r.d._apply_suppressor()
+    var muzzle: Node3D = r.view.weapon.get_node("WPN_Muzzle")
+    check(r.d.suppressor != null and r.d.suppressor.visible and r.d.suppressor.get_parent() == muzzle, "suppressor mounted on the view muzzle")
+    check(r.d.suppressor.get_child_count() >= 2 and (r.d.suppressor.get_child(0) as MeshInstance3D).mesh is CylinderMesh, "suppressor is round (cylinders)")
+    check(r.d.fx.suppressed and is_equal_approx(r.d.fx.position.z, -Director.SUPPRESSOR_LEN), "fx moved to the suppressor tip")
+    check(r.weapon._muzzle.get_parent() == muzzle and is_equal_approx(r.weapon._muzzle.position.z, -Director.SUPPRESSOR_LEN), "tracer origin moved to the tip")
+    run(r, 1.2)
+    r.input["fire"] = true
+    run(r, 0.02)
+    r.input["fire"] = false
+    check(r.weapon.shots == 1 and r.d.fx.shots == 1, "suppressed shot still fires")
+    check(not r.d.fx.is_flashing() and r.d.fx.active_puffs() == 1, "suppressed shot: no flash, one puff")
+    r.weapon.data = FxData.new()
+    r.d._apply_suppressor()
+    check(not r.d.suppressor.visible and not r.d.fx.suppressed and r.d.fx.position == Vector3.ZERO, "suppressor removed -> hidden, fx back")
+    r.wm.queue_free()
+    r.player.queue_free()
+    r.rig.queue_free()
+
+
+## 命中标记：弹出→回落、连续命中叠加、击杀更红更大更久、接管时才由导演画
+func t_hit_marker() -> void:
+    var HM = Director.HitMarker
+    var st: Dictionary = HM.hit({"t": 1.0e9, "life": HM.HIT_T, "stack": 0, "kill": false, "head": false}, false, false)
+    var s0: Dictionary = HM.sample(st)
+    st["t"] = HM.POP_T
+    var s1: Dictionary = HM.sample(st)
+    check(bool(s0["visible"]) and float(s0["scale"]) > 1.3 and is_equal_approx(float(s1["scale"]), 1.0), "hit pops big then settles (%.2f -> %.2f)" % [s0["scale"], s1["scale"]])
+    st["t"] = HM.HIT_T + 0.001
+    check(not bool(HM.sample(st)["visible"]), "hit marker gone after HIT_T")
+    # 连续命中：叠加变粗；间隔太久重新计数
+    var c: Dictionary = {"t": 1.0e9, "life": HM.HIT_T, "stack": 0, "kill": false, "head": false}
+    for i in 6:
+        c = HM.hit(c, false, false)
+        c["t"] = 0.08
+    check(int(c["stack"]) == HM.STACK_MAX, "rapid hits stack up to STACK_MAX")
+    var w1 := float(HM.sample({"t": 0.08, "life": HM.HIT_T, "stack": 1, "kill": false, "head": false})["width"])
+    check(float(HM.sample(c)["width"]) > w1, "stacked marker is thicker")
+    c["t"] = HM.HIT_T + 0.1
+    c = HM.hit(c, false, false)
+    check(int(c["stack"]) == 1, "stack resets after a pause")
+    # 击杀
+    var k: Dictionary = HM.hit(c, true, false)
+    var ks: Dictionary = HM.sample(k)
+    var col: Color = ks["color"]
+    check(col.r > 0.9 and col.g < 0.3 and float(k["life"]) > HM.HIT_T and float(ks["scale"]) > float(s0["scale"]), "kill: red, bigger, longer")
+    k["t"] = 0.1
+    k = HM.hit(k, false, false)
+    check(bool(k["kill"]), "kill colour holds while the marker is alive")
+    var h: Dictionary = HM.sample(HM.hit({"t": 1.0e9, "life": HM.HIT_T, "stack": 0, "kill": false, "head": false}, false, true))
+    check(float(h["scale"]) > float(s0["scale"]), "headshot pops bigger")
+    # 导演接线
+    var r := make()
+    var sounds: Array = []
+    r.d.sfx = func(key: String, db: float, pitch: float) -> void: sounds.append(key)
+    check(r.d.hitmark != null and r.d.hitmark is CanvasLayer and r.d.hitmark.layer > 10, "director builds a hit marker above the HUD")
+    r.d._on_hit_confirmed(false)
+    check(r.d.hitmark.is_showing() and r.d.hitmark.hits == 1 and sounds.has("hit_marker"), "managed: hit shows marker + tick sound")
+    r.d._on_hit_confirmed(true)
+    check(bool(r.d.hitmark.state["kill"]), "managed: kill turns the marker red")
+    for i in 40:
+        r.d._process(1.0 / 60.0)
+    check(not r.d.hitmark.is_showing(), "marker fades out")
+    r.d._leave()
+    r.d._on_hit_confirmed(false)
+    check(r.d.hitmark.hits == 2, "not managed: HUD's own marker handles it")
+    r.wm.queue_free()
+    r.player.queue_free()
+    r.rig.queue_free()

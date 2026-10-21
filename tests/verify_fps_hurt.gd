@@ -186,7 +186,7 @@ func t_layer() -> void:
     add_child(fx)
     await get_tree().process_frame
     var rect: ColorRect = fx.get_node("HurtRect")
-    check(fx.layer == 40 and not rect.visible, "layer 40, hidden at start")
+    check(fx.layer == 9 and not rect.visible, "layer 9 (below HUD 10), hidden at start")
     check(rect.mouse_filter == Control.MOUSE_FILTER_IGNORE, "never eats mouse")
     fx.tick(0.016, 100.0)
     check(not rect.visible, "full hp: stays hidden (zero cost)")
@@ -266,7 +266,7 @@ func t_director() -> void:
     r.d._build_hurt()
     var n := 0
     for c in r.d.get_children():
-        if c is CanvasLayer:
+        if c is CanvasLayer and c.get_script() == HurtFx:
             n += 1
     check(n == 1, "single hurt layer")
     r.wm.queue_free()

@@ -22,6 +22,11 @@ func _ready() -> void:
     var cam := Camera3D.new(); cam.near = 0.01; add_child(cam); cam.make_current()
     var muzzle := v.weapon.find_child("WPN_Muzzle", true, false) as Node3D
     var fx := MuzzleFx.new(); muzzle.add_child(fx); fx.setup(1)
+    if _env("SUPP", "") == "1":   # 装消音器：模型 + 无火光
+        var Dir = load("res://scripts/fps/fps_director.gd")
+        muzzle.add_child(Dir.make_suppressor(1))
+        fx.suppressed = true
+        fx.position = Vector3(0, 0, -Dir.SUPPRESSOR_LEN)
     var bolt := v.weapon.find_child("WPN_ChargeHandle", true, false) as Node3D
     var rest := bolt.position
     var tag := _env("TAG", "f")

@@ -20,6 +20,7 @@ const Recoil := preload("res://scripts/fps/core/fps_recoil.gd")
 const BoltCycle := preload("res://scripts/fps/motion/fps_bolt_cycle.gd")
 const MuzzleFx := preload("res://scripts/fps/fx/fps_muzzle_fx.gd")
 const HurtFx := preload("res://scripts/fps/fx/fps_hurt_fx.gd")
+const HitMarker := preload("res://scripts/fps/fx/fps_hit_marker.gd")
 
 const VIEW_PATH := "res://scripts/fps/ak/fps_ak_v4_view.gd"
 const VIEW_FOV := 75.0               # V4 手臂是按 75° 标定的；旧视图相机固定 50°
@@ -30,6 +31,8 @@ const RELOAD_REWIND := 2.2           # 提交前取消换弹：视图倒放速�
 const PORT_POS := Vector3(0.03, 0.05, -0.09)   # 抛壳口在视图枪上的位置（估值，实机校准）
 const LEGACY_FLASH_SIZE := Vector3(0.06, 0.06, 0.12)   # Effects.muzzle_flash 的世界侧方块；视图侧焰光接管后把它藏掉
 const EFFECTS_PATH := "res://scripts/world/effects.gd"
+const SUPPRESSOR_LEN := 0.16         # 视图枪上的消音器长度（米）；火光/曳光起点前移到它的口上
+const SUPPRESSOR_R := 0.019
 const BASE_RELOAD_TIME := 2.15       # AR 的 data.reload_time 基准；抑制器等惩罚按比例拉长动画
 
 var wm                # WeaponManager（或测试假对象）
@@ -59,9 +62,11 @@ var _bus_connected := false
 var _view_end_pending := false     # 状态机已结束换弹，等视图把最后一帧（reload_end）播完
 var fx                              # 视图侧枪口效果（fps_muzzle_fx.gd）
 var hurt                            # 受击画面层（fps_hurt_fx.gd）；不依赖是否接管，挨打就有画面
+var hitmark                         # 命中标记（fps_hit_marker.gd）；接管期间替换 HUD 的旧 X
 var hurt_intensity := 1.0           # 设置项：受击画面强度 0..1（0 = 全关）
 var _was_dead := false
 var hide_legacy_flash := true       # 藏掉旧的世界侧枪口焰方块（旧灯光保留）
+var suppressor: Node3D              # 视图枪口的消音器模型（装了才显示）
 var _bolt: Node3D                   # 视图枪上的拉机柄
 var _bolt_rest := Vector3.ZERO
 var _bolt_t := 1.0e9
@@ -110,6 +115,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable()) -> bool:
     _rebase_weapon_anchors()
     _build_fx()
     _build_hurt()
+    _build_hit_marker()
     _build_profile()
     if player != null and "hp" in player:
         _last_hp = float(player.hp)
@@ -139,6 +145,26 @@ func _build_hurt() -> void:
     add_child(hurt)
 
 
+func _build_hit_marker() -> void:
+    if hitmark != null and is_instance_valid(hitmark):
+        return
+    hitmark = HitMarker.new()
+    add_child(hitmark)
+
+
+## 命中确认（EventBus.hit_confirmed）：只在接管期间由这里画（其它武器仍走 HUD 原来的 X）。
+## 爆头读 Weapon.last_hit_head（同一帧里由弹道写入）；命中音轻、击杀音低一点更“实”。
+func _on_hit_confirmed(killed: bool) -> void:
+    if not is_managed() or hitmark == null:
+        return
+    var head := false
+    if weapon != null:
+        var h = weapon.get("last_hit_head")
+        head = h != null and bool(h)
+    hitmark.on_hit(killed, head)
+    _sfx("hit_marker", -9.0 if killed else -13.0, 0.78 if killed else 1.0)
+
+
 ## 视图侧开火表现：枪口焰/暖光/余烟挂在视图枪的 WPN_Muzzle 上（与手枪同层），拉机柄找到就随开火往复
 func _build_fx() -> void:
     var gun: Node3D = view.weapon
@@ -148,9 +174,74 @@ func _build_fx() -> void:
         fx.name = "FpsMuzzleFx"
         muzzle.add_child(fx)
         fx.setup(_vm_layers(gun))
+    _apply_suppressor()
     _bolt = gun.find_child("WPN_ChargeHandle", true, false) as Node3D
     if _bolt != null:
         _bolt_rest = _bolt.position
+
+
+## 消音器：weapon.data.suppressed 为真时在视图枪口套一根消音器（圆柱 + 端盖），
+## 视图焰光切到“无火光只冒淡烟”，火光/曳光起点（weapon._muzzle）一起前移到消音器口。
+func _apply_suppressor() -> void:
+    var gun: Node3D = view.weapon
+    var muzzle := gun.find_child("WPN_Muzzle", true, false) as Node3D
+    if muzzle == null:
+        return
+    var on := _is_suppressed()
+    if on and suppressor == null:
+        suppressor = make_suppressor(_vm_layers(gun))
+        muzzle.add_child(suppressor)
+    if suppressor != null:
+        suppressor.visible = on
+    var tip := Vector3(0, 0, -SUPPRESSOR_LEN) if on else Vector3.ZERO
+    if fx != null:
+        fx.suppressed = on
+        fx.position = tip
+    if weapon._muzzle != null and weapon._muzzle.get_parent() == muzzle:
+        weapon._muzzle.position = tip
+
+
+func _is_suppressed() -> bool:
+    var d = weapon.data if weapon != null else null
+    if d == null:
+        return false
+    var v = d.get("suppressed")
+    return v != null and bool(v)
+
+
+static func make_suppressor(layers: int) -> Node3D:
+    var root := Node3D.new()
+    root.name = "FpsSuppressor"
+    var mat := StandardMaterial3D.new()
+    mat.albedo_color = Color(0.075, 0.075, 0.08)
+    mat.metallic = 0.55
+    mat.roughness = 0.42
+    var cap_mat := StandardMaterial3D.new()
+    cap_mat.albedo_color = Color(0.02, 0.02, 0.022)
+    cap_mat.roughness = 0.8
+    # [长度, 半径, 中心 z, 材质]：主筒、后端收口（套在枪口上）、前端盖、口内黑洞
+    var parts := [
+        [SUPPRESSOR_LEN - 0.012, SUPPRESSOR_R, -(SUPPRESSOR_LEN + 0.012) * 0.5, mat],
+        [0.018, SUPPRESSOR_R * 0.72, 0.004, mat],
+        [0.006, SUPPRESSOR_R * 0.92, -SUPPRESSOR_LEN + 0.003, mat],
+        [0.002, SUPPRESSOR_R * 0.35, -SUPPRESSOR_LEN - 0.0005, cap_mat],
+    ]
+    for p in parts:
+        var c := CylinderMesh.new()
+        c.height = float(p[0])
+        c.top_radius = float(p[1])
+        c.bottom_radius = float(p[1])
+        c.radial_segments = 20
+        c.rings = 1
+        var mi := MeshInstance3D.new()
+        mi.mesh = c
+        mi.material_override = p[3]
+        mi.layers = layers
+        mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        mi.rotation.x = PI * 0.5
+        mi.position = Vector3(0, 0, float(p[2]))
+        root.add_child(mi)
+    return root
 
 
 ## 视图枪网格所在的渲染层（取第一个网格；找不到用 1）
@@ -179,6 +270,8 @@ func _connect_bus() -> void:
     var bus: Node = tree.root.get_node_or_null("EventBus") if tree != null else null
     if bus != null and bus.has_signal("player_damaged"):
         bus.connect("player_damaged", _on_player_damaged)
+        if bus.has_signal("hit_confirmed"):
+            bus.connect("hit_confirmed", _on_hit_confirmed)
         _bus_connected = true
 
 
@@ -264,6 +357,7 @@ func _enter() -> void:
     if float(view.rate) != 0.0 or bool(view.pending_begin):
         view.reset_demo()
     rig.vm_cam.fov = VIEW_FOV
+    _apply_suppressor()
     pipe.reset(true)
     _serial += 1
     _new_machine()
@@ -279,6 +373,8 @@ func _leave() -> void:
     _managed = false
     if fx != null:
         fx.reset()
+    if hitmark != null:
+        hitmark.reset()
     _bolt_t = 1.0e9
     if _bolt != null and is_instance_valid(_bolt):
         _bolt.position = _bolt_rest
@@ -361,6 +457,8 @@ func _pressed(action: String) -> bool:
 ## 准星红点：视图自带真实红点瞄具，HUD 那颗 2D 点在接管期间隐藏（临时手段，P6 重写 HUD 时换成正式接口）
 func _process(delta: float) -> void:
     _tick_hurt(delta)
+    if hitmark != null:
+        hitmark.tick(delta)
     if not is_managed() or not is_inside_tree():
         return
     _hud_t -= delta
@@ -372,6 +470,11 @@ func _process(delta: float) -> void:
             var n = _hud.get(key)
             if n != null:
                 n.visible = false
+        var hm = _hud.get("_hm")            # HUD 旧命中 X：由 FpsHitMarker 接替
+        if hm is Array:
+            for r in hm:
+                if r is CanvasItem:
+                    (r as CanvasItem).visible = false
 
 
 func _find_hud() -> Node:

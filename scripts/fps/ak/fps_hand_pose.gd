@@ -6,7 +6,11 @@ extends RefCounted
 ## * forearm twist distribution: after the wrist IK writer, a share of the wrist's twist about
 ##   the forearm axis is moved to lowerarm01/lowerarm02 (colinear chain -> wrist position is
 ##   unchanged), then the wrist world basis is restored exactly. Fixes the cuff "candy wrapper".
-const TWIST_SHARE:=[0.35,0.45] # lowerarm01, lowerarm02; wrist keeps the remainder
+const TWIST_SHARE:=[0.38,0.55] # lowerarm01, lowerarm02; wrist keeps the remainder (7%)
+## 左手托护木是掌心朝上的旋后握法（W3c），腕部相对前臂的扭转常年在 -2.3~-3.0 rad；
+## 测量值以 TWIST_CENTER 为中心展开到 ±π，避免在 ±π 附近一帧正一帧负、前臂整圈翻转。
+## 腕部只留 7%：留多了，手套腕口（圆截面）会从压扁的袖口（椭圆截面）里戳出来。
+const TWIST_CENTER:={"L":-1.6,"R":0.0}
 
 static func load_shapes(path:String) -> Dictionary:
     var data=JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -53,7 +57,8 @@ static func distribute_twist(skeleton:Skeleton3D, side:String, wrist_world:Basis
     var wrist:=skeleton.find_bone("wrist."+side)
     var l2:=skeleton.find_bone("lowerarm02."+side)
     var l1:=skeleton.find_bone("lowerarm01."+side)
-    var before:=wrapf(twist_angle(skeleton,side),-PI,PI)
+    var c:float=TWIST_CENTER.get(side,0.0)
+    var before:=wrapf(twist_angle(skeleton,side),c-PI,c+PI)
     var pos:=(skeleton.global_transform*skeleton.get_bone_global_pose(wrist)).origin
     var a1:=skeleton.get_bone_rest(l2).origin.normalized()
     var a2:=skeleton.get_bone_rest(wrist).origin.normalized()
@@ -65,4 +70,4 @@ static func distribute_twist(skeleton:Skeleton3D, side:String, wrist_world:Basis
     skeleton.set_bone_pose_rotation(wrist,(parent_basis.inverse()*wrist_world).orthonormalized().get_rotation_quaternion())
     skeleton.force_update_all_bone_transforms()
     var after_pos:=(skeleton.global_transform*skeleton.get_bone_global_pose(wrist)).origin
-    return {"before_rad":before,"after_rad":wrapf(twist_angle(skeleton,side),-PI,PI),"wrist_shift_m":pos.distance_to(after_pos)}
+    return {"before_rad":before,"after_rad":wrapf(twist_angle(skeleton,side),c-PI,c+PI),"wrist_shift_m":pos.distance_to(after_pos)}
