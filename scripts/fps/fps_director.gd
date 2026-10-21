@@ -19,6 +19,7 @@ const HandAction := preload("res://scripts/fps/ak/fps_hand_action.gd")
 const Recoil := preload("res://scripts/fps/core/fps_recoil.gd")
 const BoltCycle := preload("res://scripts/fps/motion/fps_bolt_cycle.gd")
 const MuzzleFx := preload("res://scripts/fps/fx/fps_muzzle_fx.gd")
+const HurtFx := preload("res://scripts/fps/fx/fps_hurt_fx.gd")
 
 const VIEW_PATH := "res://scripts/fps/ak/fps_ak_v4_view.gd"
 const VIEW_FOV := 75.0               # V4 手臂是按 75° 标定的；旧视图相机固定 50°
@@ -57,6 +58,9 @@ var _hud_t := 0.0
 var _bus_connected := false
 var _view_end_pending := false     # 状态机已结束换弹，等视图把最后一帧（reload_end）播完
 var fx                              # 视图侧枪口效果（fps_muzzle_fx.gd）
+var hurt                            # 受击画面层（fps_hurt_fx.gd）；不依赖是否接管，挨打就有画面
+var hurt_intensity := 1.0           # 设置项：受击画面强度 0..1（0 = 全关）
+var _was_dead := false
 var hide_legacy_flash := true       # 藏掉旧的世界侧枪口焰方块（旧灯光保留）
 var _bolt: Node3D                   # 视图枪上的拉机柄
 var _bolt_rest := Vector3.ZERO
@@ -105,6 +109,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable()) -> bool:
     view = v
     _rebase_weapon_anchors()
     _build_fx()
+    _build_hurt()
     _build_profile()
     if player != null and "hp" in player:
         _last_hp = float(player.hp)
@@ -124,6 +129,14 @@ func _rebase_weapon_anchors() -> void:
     gun.add_child(port)
     port.position = PORT_POS
     weapon._port = port
+
+
+## 受击画面层：挨打/低血量/死亡的边缘血丝与耳鸣；不依赖是否接管
+func _build_hurt() -> void:
+    if hurt != null and is_instance_valid(hurt):
+        return
+    hurt = HurtFx.new()
+    add_child(hurt)
 
 
 ## 视图侧开火表现：枪口焰/暖光/余烟挂在视图枪的 WPN_Muzzle 上（与手枪同层），拉机柄找到就随开火往复
@@ -347,6 +360,7 @@ func _pressed(action: String) -> bool:
 
 ## 准星红点：视图自带真实红点瞄具，HUD 那颗 2D 点在接管期间隐藏（临时手段，P6 重写 HUD 时换成正式接口）
 func _process(delta: float) -> void:
+    _tick_hurt(delta)
     if not is_managed() or not is_inside_tree():
         return
     _hud_t -= delta
@@ -549,10 +563,24 @@ func _view_reload_stop() -> void:
 func _on_player_damaged(hp: float, from_pos: Vector3) -> void:
     var amount := maxf(_last_hp - hp, 5.0)
     _last_hp = hp
-    if not is_managed():
-        return
     var dir := Vector2.ZERO
-    if from_pos != Vector3.ZERO and player != null and player is Node3D:
+    if from_pos != Vector3.ZERO and player != null and player is Node3D and (player as Node3D).is_inside_tree():
         var rel: Vector3 = (player as Node3D).global_transform.affine_inverse() * from_pos
         dir = Vector2(rel.x, -rel.z).normalized()
+    if hurt != null and is_instance_valid(hurt):
+        hurt.on_damage(amount, dir)   # 画面层不看是否接管：拿别的武器挨打也要红
+    if not is_managed():
+        return
     sm.on_damaged(amount, dir)
+
+
+## 受击画面每帧推进（接管与否都跑）；玩家死亡时血丝拉满
+func _tick_hurt(delta: float) -> void:
+    if hurt == null or not is_instance_valid(hurt) or player == null or not is_instance_valid(player):
+        return
+    var dead := bool(player.is_dead) if "is_dead" in player else false
+    if dead != _was_dead:
+        _was_dead = dead
+        hurt.set_dead(dead)
+    hurt.model.intensity = hurt_intensity
+    hurt.tick(delta, float(player.hp) if "hp" in player else 100.0)
