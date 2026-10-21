@@ -33,6 +33,9 @@ const LEGACY_FLASH_SIZE := Vector3(0.06, 0.06, 0.12)   # Effects.muzzle_flash �
 const EFFECTS_PATH := "res://scripts/world/effects.gd"
 const SUPPRESSOR_LEN := 0.16         # 视图枪上的消音器长度（米）；火光/曳光起点前移到它的口上
 const SUPPRESSOR_R := 0.019
+const GdqLayers := preload("res://scripts/fps/exp/fps_gdq_layers.gd")
+const GDQ_ENV := "CQB_FPS_GDQ"        # 【实验】环境变量 CQB_FPS_GDQ=1 → 启动即开；游戏里按 F9 随时开关做 A/B 对比
+const GDQ_RELOAD_MULT := 1.10          # 【实验】开启时换弹倍速再 ×1.10（战术换弹约 1.93s → 1.75s）；GDQuest 手枪换弹整段 1.0s，快出慢收
 const BASE_RELOAD_TIME := 2.15       # AR 的 data.reload_time 基准；抑制器等惩罚按比例拉长动画
 
 var wm                # WeaponManager（或测试假对象）
@@ -65,6 +68,12 @@ var hurt                            # 受击画面层（fps_hurt_fx.gd）；不�
 var hitmark                         # 命中标记（fps_hit_marker.gd）；接管期间替换 HUD 的旧 X
 var hurt_intensity := 1.0           # 设置项：受击画面强度 0..1（0 = 全关）
 var _was_dead := false
+var gdq_on := false                 # 【实验】GDQuest 参照层是否开启（见 fps_gdq_layers.gd）
+var _gdq                            # 实验层实例（关闭时仍保留，避免反复分配）
+var _gdq_pending := false           # 开关切换时正在做动作 → 等动作结束再改换弹节奏
+var _look_yaw := 0.0
+var _look_pitch := 0.0
+var _look_init := false
 var hide_legacy_flash := true       # 藏掉旧的世界侧枪口焰方块（旧灯光保留）
 var suppressor: Node3D              # 视图枪口的消音器模型（装了才显示）
 var _bolt: Node3D                   # 视图枪上的拉机柄
@@ -117,6 +126,8 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable()) -> bool:
     _build_hurt()
     _build_hit_marker()
     _build_profile()
+    if OS.get_environment(GDQ_ENV) == "1":
+        set_gdq(true)
     if player != null and "hp" in player:
         _last_hp = float(player.hp)
     _connect_bus()
@@ -263,6 +274,36 @@ func _build_profile() -> void:
     _profile["reload_empty"] = rd
 
 
+## 【实验】开/关 GDQuest 参照层。关 = 与原来逐位一致（姿态管线 gdq=null、扳机手指 0、换弹倍速还原）。
+func set_gdq(on: bool) -> void:
+    gdq_on = on
+    if _gdq == null:
+        _gdq = GdqLayers.new()
+    _gdq.reset()
+    if pipe != null:
+        pipe.gdq = _gdq if on else null
+    if view != null and not on:
+        view.trigger_pull = 0.0
+    _gdq_pending = true
+    _apply_gdq_profile()
+    print("FpsDirector: GDQuest 参照层 ", "开" if on else "关")
+
+
+func _apply_gdq_profile() -> void:
+    if _profile.is_empty() or weapon == null:
+        return
+    if sm != null and int(sm.snapshot().get("action", 0)) != 0:
+        return                           # 动作中不改节奏，动作结束后在 tick 里补上
+    _gdq_pending = false
+    var d = weapon.data
+    _reload_speed = Profiles.AK_RELOAD_SPEED * BASE_RELOAD_TIME / maxf(float(d.reload_time), 0.3)
+    if gdq_on:
+        _reload_speed *= GDQ_RELOAD_MULT
+    var rd := Profiles.reload_def(_reload_speed)
+    _profile["reload_tac"] = rd
+    _profile["reload_empty"] = rd
+
+
 func _connect_bus() -> void:
     if _bus_connected:
         return
@@ -306,6 +347,9 @@ func set_dead(v: bool) -> void:
 func handle_input(event: InputEvent) -> bool:
     if not is_managed():
         return false
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F9:
+        set_gdq(not gdq_on)
+        return true
     if event.is_action_pressed("fire"):
         _fire_latch = true
         return true
@@ -417,7 +461,11 @@ func tick(delta: float) -> void:
     var snap: Dictionary = sm.snapshot()
     _drive_hand_action(snap)
     _tick_fx(delta)
-    view.transform = pipe.step(delta, snap, {"speed": float(inp["speed"])}, evs)
+    if _gdq_pending:
+        _apply_gdq_profile()
+    view.transform = pipe.step(delta, snap, _motion(delta, inp), evs)
+    if gdq_on and _gdq != null:
+        view.trigger_pull = float(_gdq.trigger)
     var ads := float(sm.ads)
     if float(view.rate) != 0.0:
         view.advance(delta)
@@ -434,6 +482,22 @@ func tick(delta: float) -> void:
     wm.ads_amount = ads
     if wm.vm != null:
         wm.vm.ads_t = ads
+
+
+## 姿态管线的运动输入。yaw_rate/pitch_rate 取玩家“鼠标视角”的变化率（不含后坐，后坐已有自己的弹簧）；
+## 单位 °/s，夹在 ±900 防止传送/重置产生尖峰。只给实验层用，原管线忽略多余键。
+func _motion(delta: float, inp: Dictionary) -> Dictionary:
+    var m := {"speed": float(inp["speed"]), "vy": float(inp.get("vy", 0.0))}
+    if player != null and "_yaw" in player and "_pitch" in player and delta > 1.0e-5:
+        var y := rad_to_deg(float(player._yaw))
+        var p := rad_to_deg(float(player._pitch))
+        if _look_init:
+            m["yaw_rate"] = clampf(wrapf(y - _look_yaw, -180.0, 180.0) / delta, -900.0, 900.0)
+            m["pitch_rate"] = clampf((p - _look_pitch) / delta, -900.0, 900.0)
+        _look_yaw = y
+        _look_pitch = p
+        _look_init = true
+    return m
 
 
 ## 手部动作叠加（P2.5 W4）：投掷/互动/检视时把动作与进度交给视图，由视图的 fps_hand_action.gd 改手的 IK 目标；

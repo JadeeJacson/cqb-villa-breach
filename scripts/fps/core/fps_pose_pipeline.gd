@@ -69,6 +69,8 @@ const RESIDUAL_TAU := 0.06          # 动作切换时的残差衰减时间常数
 const ENV_RATE := 1.0 / 0.08
 
 var xf := Transform3D.IDENTITY
+## 【实验】GDQuest 参照层（scripts/fps/exp/fps_gdq_layers.gd）；null = 关闭，输出与原来逐位一致
+var gdq = null
 ## 调试/测试用：各层最后一次的贡献
 var parts := {}
 
@@ -165,6 +167,8 @@ func step(dt: float, snap: Dictionary, motion: Dictionary, events: Array = []) -
         _acc -= TICK
         _tick(a, speed)
     _compose(snap)
+    if gdq != null:
+        xf = xf * (gdq.step(dt, snap, motion, events) as Transform3D)
     return xf
 
 

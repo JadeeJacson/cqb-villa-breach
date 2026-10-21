@@ -35,6 +35,8 @@ var hand_socket:Node3D
 var hold:Transform3D              # wrist goal expressed in the magazine frame
 var palm_local:Vector3
 var reload_t:=0.0
+const TRIGGER_CURL_DEG:=[12.0,18.0,12.0]   # 【实验】扳机手指满扣时三节的卷曲角（度）
+var trigger_pull:=0.0                  # 【实验】0..1，导演每帧写入；0 = 不介入
 var rate:=0.0                     # 1 forward, -CANCEL_RATE reverse, 0 idle
 var paused:=false
 var pending_begin:=false
@@ -267,6 +269,7 @@ func _pose(ads:float,t:float) -> void:
         HandPose.apply_shapes(skeleton,shapes.get("shapes",{}),weights)
         HandPose.open_hand(skeleton,"R",open_r)   # 手部动作叠加：松手/平手（0 = 不介入）
         HandPose.open_hand(skeleton,"L",open_l)
+        if trigger_pull>0.0001 and open_r<=0.0:HandPose.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],TRIGGER_CURL_DEG,trigger_pull)   # 【实验】扳机手指
     weapon.transform=Presentation.pose(amount)*Timeline.weapon_offset(t)*ReloadMotion.sample(t,motion_strength)*ReloadMotion.hold(motion_clock,ads,t,motion_strength)
     for side in ["R","L"]:
         var target=Asset.find_named(weapon,"WPN_Grip_R" if side=="R" else "WPN_Support_L").global_position

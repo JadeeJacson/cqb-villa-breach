@@ -44,6 +44,16 @@ static func open_hand(skeleton:Skeleton3D, side:String, amount:float) -> void:
         skeleton.set_bone_pose_rotation(i,skeleton.get_bone_pose_rotation(i).slerp(rest,a).normalized())
     skeleton.force_update_all_bone_transforms()
 
+## 【实验】把若干指节绕本地 -X（四指向掌心卷曲的方向，与 grip_R 的 finger3/4 同向）再卷 degs[i]*w 度。
+## 只写局部旋转，不动骨头位置；w=0 不改动。扳机手指扣一下用它（食指 finger2-*，grip_R 里没有它，所以不会和握法形状冲突）。
+static func curl(skeleton:Skeleton3D, bones:Array, degs:Array, w:float) -> void:
+    if w<=0.0001:return
+    for k in bones.size():
+        var i:=skeleton.find_bone(bones[k])
+        if i<0:continue
+        skeleton.set_bone_pose_rotation(i,(skeleton.get_bone_pose_rotation(i)*Quaternion(Vector3(-1,0,0),deg_to_rad(float(degs[k])*clampf(w,0.0,1.0)))).normalized())
+    skeleton.force_update_all_bone_transforms()
+
 static func twist_angle(skeleton:Skeleton3D, side:String) -> float:
     var wrist:=skeleton.find_bone("wrist."+side)
     var rest:=skeleton.get_bone_rest(wrist)
