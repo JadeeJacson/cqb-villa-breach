@@ -49,7 +49,7 @@ func move_global(sk:Skeleton3D,bone:int,delta:Vector3) -> void:
     var basis:=sk.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY
     sk.set_bone_pose_position(bone,sk.get_bone_pose_position(bone)+basis.inverse()*delta)
     sk.force_update_all_bone_transforms()
-func author_motion(name:String,sk:Skeleton3D,spec_override:Dictionary={}) -> Animation:
+func author_motion_legacy(name:String,sk:Skeleton3D,spec_override:Dictionary={}) -> Animation:
     var spec:Dictionary=MOTIONS[name] if spec_override.is_empty() else spec_override
     var source:Array[Transform3D]=pose_cache[spec.posture]
     PoseSolver.apply(sk,source)
@@ -135,6 +135,231 @@ func author_motion(name:String,sk:Skeleton3D,spec_override:Dictionary={}) -> Ani
             var time:=animation.length*phase
             animation.position_track_insert_key(channels[i].x,time,sk.get_bone_pose_position(i))
             animation.rotation_track_insert_key(channels[i].y,time,sk.get_bone_pose_rotation(i))
+    return animation
+## Phase-based gait authoring (P2). Pure procedural, no external motion data.
+## Each foot follows: initial contact -> loading (heel roll) -> mid stance (flat,
+## locked in world space) -> heel rise (ball roll, toes stay flat) -> swing
+## (minimum-jerk in world space, so the foot leaves and lands with zero world
+## velocity). Pelvis bob / sway / list / yaw are phase-locked to those events;
+## spine distributes the counter-rotation so chest, head and weapon stay calm.
+## ---------------------------------------------------------------------------
+const GAIT_STYLE={
+    "walk":{"bob":.011,"sway":.012,"list":.055,"yaw":.075,"heel":.24,"rise":.50,"toe_off":.52,"load":.14,"counter":.85,"drop":.06,"reach":.992},
+    "run":{"bob":.021,"sway":.007,"list":.045,"yaw":.10,"heel":.10,"rise":.30,"toe_off":.62,"load":.10,"counter":.80,"drop":.075,"reach":.985,"sink_flat":.35},
+    "crouch":{"bob":.006,"sway":.014,"list":.035,"yaw":.045,"heel":.14,"rise":.55,"toe_off":.36,"load":.16,"counter":.90,"drop":0.0,"reach":.992},
+    "back":{"bob":.008,"sway":.010,"list":.040,"yaw":.055,"heel":.16,"rise":.55,"toe_off":.30,"load":.14,"counter":.85,"drop":.06,"reach":.992},
+    "side":{"bob":.007,"sway":0.0,"list":.030,"yaw":.015,"heel":.05,"rise":.55,"toe_off":.22,"load":.14,"counter":.90,"drop":.06,"reach":.992}
+}
+const MIN_ANKLE_GAP:=.15
+static func min_jerk(u:float) -> float:
+    u=clampf(u,0.0,1.0);return u*u*u*(10.0+u*(-15.0+6.0*u))
+static func smooth01(u:float) -> float:
+    u=clampf(u,0.0,1.0);return u*u*(3.0-2.0*u)
+func gait_style(name:String,spec:Dictionary) -> Dictionary:
+    var style:Dictionary
+    if spec.stance<.5:style=GAIT_STYLE.run.duplicate()
+    elif spec.posture=="crouch_ready":style=GAIT_STYLE.crouch.duplicate()
+    elif absf(spec.dir.z)<.1:style=GAIT_STYLE.side.duplicate()
+    elif spec.dir.z<0:style=GAIT_STYLE.back.duplicate()
+    else:style=GAIT_STYLE.walk.duplicate()
+    for key:String in spec.get("style",{}):style[key]=spec.style[key]
+    return style
+## Body-frame displacement of one foot along the travel direction, plus swing
+## progress (-1 while in stance).
+static func foot_track(p:float,spec:Dictionary) -> Vector2:
+    var stride:float=spec.speed*spec.cycle
+    var half:float=stride*spec.stance*.5
+    if p<spec.stance:return Vector2(half*(1.0-2.0*p/spec.stance),-1.0)
+    var u:float=(p-spec.stance)/(1.0-spec.stance)
+    return Vector2(-half+stride*min_jerk(swing_travel(u))-stride*(1.0-spec.stance)*u,u)
+## Horizontal swing progress: the foot peels off (first 6%) and settles (last 8%)
+## almost vertically, so it never skates while touching the floor.
+static func swing_travel(u:float) -> float:
+    return clampf((u-.06)/.86,0.0,1.0)
+static func pivot_about(foot:Transform3D,pivot:Vector3,angle:float) -> Transform3D:
+    # Positive angle = heel up / toes down (rotation about skeleton +X).
+    var r:=Basis(Vector3.RIGHT,angle)
+    return Transform3D(r*foot.basis,pivot+r*(foot.origin-pivot))
+func author_motion(name:String,sk:Skeleton3D,spec_override:Dictionary={}) -> Animation:
+    var spec:Dictionary=MOTIONS[name] if spec_override.is_empty() else spec_override
+    if spec.has("lean") or spec.get("stationary",false) or spec.get("legacy",false):return author_motion_legacy(name,sk,spec_override)
+    var style:=gait_style(name,spec)
+    var source:Array[Transform3D]=pose_cache[spec.posture]
+    PoseSolver.apply(sk,source)
+    var dir:Vector3=spec.dir
+    var stance:float=spec.stance
+    # Forward-ness decides heel-first (forward), ball-first (backward) or edge-ish (side).
+    var fz:=dir.z
+    var roll_sign:=1.0 if fz>-.1 else -1.0
+    var roll_scale:=lerpf(.35,1.0,absf(fz))
+    var feet:Dictionary={}
+    var heel_off:Dictionary={}
+    var ball_off:Dictionary={}
+    for side:String in ["L","R"]:
+        var foot_pose:=sk.get_bone_global_pose(sk.find_bone("foot."+side))
+        foot_pose.origin.x*=float(spec.get("width_scale",1.0))
+        feet[side]=foot_pose
+        var ball:=sk.get_bone_global_pose(sk.find_bone("toe2-1."+side)).origin
+        heel_off[side]=Vector3(0,-foot_pose.origin.y,-.06)
+        ball_off[side]=Vector3(0,-foot_pose.origin.y,ball.z-foot_pose.origin.z)
+    # Lane keeping: widen the stance until ankles never pass closer than MIN_ANKLE_GAP.
+    var gap:=INF
+    for k in 120:
+        var ph:=float(k)/120.0
+        var sep:Vector3=feet.L.origin-feet.R.origin+dir*(foot_track(ph,spec).x-foot_track(fposmod(ph+.5,1.0),spec).x)
+        gap=minf(gap,Vector2(sep.x,sep.z).length())
+    if OS.get_environment("GAIT_DEBUG")=="1":print("GAIT_GAP ",name," gap_cm=",snappedf(gap*100.0,.1))
+    var widen:=maxf(0.0,float(spec.get("min_ankle_gap",MIN_ANKLE_GAP))-gap)
+    if widen>0.0:
+        feet.L.origin.x+=widen*.5;feet.R.origin.x-=widen*.5
+    var chest:=sk.find_bone("spine02")
+    var pelvis:=sk.find_bone("pelvis")
+    var head:=sk.find_bone("head")
+    var spine_chain:=[sk.find_bone("spine04"),sk.find_bone("spine03"),chest]
+    var spine_share:=[.3,.3,.4]
+    var base_chest:=sk.get_bone_global_pose(chest)
+    var base_head_basis:=sk.get_bone_global_pose(head).basis
+    var right_local:=base_chest.affine_inverse()*sk.get_bone_global_pose(sk.find_bone("wrist.R"))
+    # Soft knee limit: a leg never reaches more than this fraction of its length,
+    # so the knee keeps a few degrees of flex instead of locking / missing the goal.
+    var leg_reach:=(PoseSolver.point(sk,"upperleg01.L").distance_to(PoseSolver.point(sk,"lowerleg01.L"))+PoseSolver.point(sk,"lowerleg01.L").distance_to(PoseSolver.point(sk,"foot.L")))*float(style.reach)
+    var toe_roots:Dictionary={"L":[],"R":[]}
+    for side:String in ["L","R"]:
+        for t in 5:toe_roots[side].append(sk.find_bone("toe%d-1.%s"%[t+1,side]))
+    var animation:=Animation.new()
+    animation.length=spec.cycle
+    animation.loop_mode=Animation.LOOP_LINEAR
+    var channels:Array[Vector3i]=[]
+    for i in sk.get_bone_count():
+        var path:=NodePath("CQB_CharacterRig/Skeleton3D:"+String(sk.get_bone_name(i)))
+        var p:=animation.add_track(Animation.TYPE_POSITION_3D);animation.track_set_path(p,path)
+        var r:=animation.add_track(Animation.TYPE_ROTATION_3D);animation.track_set_path(r,path)
+        var s:=animation.add_track(Animation.TYPE_SCALE_3D);animation.track_set_path(s,path)
+        # Cubic keys: C1-continuous joint curves instead of 30 Hz linear facets.
+        animation.track_set_interpolation_type(p,Animation.INTERPOLATION_CUBIC)
+        animation.track_set_interpolation_type(r,Animation.INTERPOLATION_CUBIC)
+        animation.scale_track_insert_key(s,0.0,source[i].basis.get_scale())
+        channels.append(Vector3i(p,r,s))
+    var running:=stance<.5
+    var samples:=maxi(15,roundi(animation.length*30.0)+1)
+    var lateral_weight:=absf(fz)
+    # Pass 0 measures how far the pelvis must sink so no leg over-reaches; the
+    # result is dilated and low-passed (periodic) so the sink reads as smooth
+    # knee softening, not a kink. Pass 1 authors the keys.
+    var sink:=PackedFloat32Array();sink.resize(samples)
+    for pass_i in 2:
+        if pass_i==1:
+            var n:=samples-1
+            var raw:=sink.duplicate()
+            for j in n:
+                var m:=0.0
+                for k in range(-2,3):m=maxf(m,raw[posmod(j+k,n)])
+                sink[j]=m
+            raw=sink.duplicate()
+            for j in n:
+                var acc:=0.0
+                var wsum:=0.0
+                for k in range(-4,5):
+                    var wk:=exp(-float(k*k)/8.0);acc+=wk*raw[posmod(j+k,n)];wsum+=wk
+                sink[j]=acc/wsum
+            sink[n]=sink[0]
+            # Flatten part of the sink into a constant crouch so over-reaching
+            # clips (diagonals) do not bob more than their straight versions.
+            var peak:=0.0
+            for j in n:peak=maxf(peak,sink[j])
+            for j in samples:sink[j]=lerpf(sink[j],peak,float(style.get("sink_flat",.6)))
+            if OS.get_environment("GAIT_DEBUG")=="1":print("GAIT_SINK ",name," peak_cm=",snappedf(peak*100.0,.01))
+        for j in samples:
+            var phase:=float(j)/float(samples-1)
+            PoseSolver.apply(sk,source)
+            # --- foot goals (world-locked in stance, independent of the upper body) ---
+            var goals:={}
+            var flexes:={}
+            for side:String in ["L","R"]:
+                var p:=fposmod(phase+(0.5 if side=="R" else 0.0),1.0)
+                var track:=foot_track(p,spec)
+                var flat:Transform3D=feet[side]
+                flat.origin+=dir*track.x
+                var heel_pt:Vector3=flat.origin+heel_off[side]
+                var ball_pt:Vector3=flat.origin+ball_off[side]
+                var first_pt:=heel_pt if roll_sign>0 else ball_pt
+                var last_pt:=ball_pt if roll_sign>0 else heel_pt
+                var strike:float=-style.heel*roll_scale*roll_sign  # toe-up at heel strike
+                var push:float=style.toe_off*roll_scale*roll_sign   # heel-up at toe-off
+                var foot:Transform3D
+                var toe_flex:=0.0
+                if track.y<0.0:
+                    var q:=p/stance
+                    if q<style.load:
+                        foot=pivot_about(flat,first_pt,strike*(1.0-smooth01(q/style.load)))
+                        if roll_sign<0:toe_flex=-strike*(1.0-smooth01(q/style.load))
+                    elif q<style.rise:
+                        foot=flat
+                    else:
+                        var a:=push*smooth01((q-style.rise)/(1.0-style.rise))
+                        foot=pivot_about(flat,last_pt,a)
+                        if roll_sign>0:toe_flex=a
+                else:
+                    var u:=track.y
+                    var w:=min_jerk(swing_travel(u))
+                    var off:=pivot_about(flat,last_pt,push)
+                    var on:=pivot_about(flat,first_pt,strike)
+                    var lift:float=spec.lift*pow(sin(PI*pow(u,.8)),2.0)
+                    foot=Transform3D(Basis(Vector3.RIGHT,lerpf(push,strike,w))*flat.basis,flat.origin+(off.origin-flat.origin).lerp(on.origin-flat.origin,w)+Vector3.UP*lift)
+                    if roll_sign>0:toe_flex=push*(1.0-smooth01(u/.35))
+                    else:toe_flex=strike*-smooth01((u-.65)/.35)
+                goals[side]=foot;flexes[side]=toe_flex
+            # --- pelvis: phase-locked to foot events (L contact at phase 0, R at .5) ---
+            var mid:=stance*.5
+            var bob:float=style.bob*cos(TAU*2.0*(phase-mid))
+            if running:bob=-bob # running: lowest at mid stance (compression), highest in flight
+            var sway:float=style.sway*lateral_weight*cos(TAU*(phase-mid))
+            var list:float=style.list*cos(TAU*(phase-stance*.25))
+            var yaw:float=-style.yaw*cos(TAU*phase)*fz
+            move_global(sk,pelvis,Vector3(sway,bob-style.drop,0))
+            PoseSolver.set_global_basis(sk,pelvis,Basis(Vector3.UP,yaw)*Basis(Vector3.BACK,list)*sk.get_bone_global_pose(pelvis).basis)
+            var extra:=0.0
+            for side:String in ["L","R"]:
+                var d:Vector3=PoseSolver.point(sk,"upperleg01."+side)-goals[side].origin
+                if d.length()>leg_reach:
+                    var h:=Vector2(d.x,d.z).length()
+                    extra=maxf(extra,d.y-sqrt(maxf(0.0,leg_reach*leg_reach-h*h)))
+            if pass_i==0:
+                sink[j]=extra
+                continue
+            if sink[j]>0.0:move_global(sk,pelvis,Vector3(0,-sink[j],0))
+            # --- spine: distribute counter-rotation over three joints ---
+            var lean:=.12 if running else .025
+            for c in spine_chain.size():
+                var bone:int=spine_chain[c]
+                if bone<0:continue
+                var f:float=spine_share[c]
+                var rot:=Basis(Vector3.UP,-yaw*style.counter*f)*Basis(Vector3.BACK,-list*.9*f)*Basis(Vector3.RIGHT,lean*f)
+                PoseSolver.set_global_basis(sk,bone,rot*sk.get_bone_global_pose(bone).basis)
+            # Head keeps the authored gaze orientation (vestibular stabilisation).
+            PoseSolver.set_global_basis(sk,head,base_head_basis)
+            # Weapon keeps its authored aim (muzzle on target) and only rides the
+            # chest translation; torso lean / counter-twist no longer tilt the gun.
+            var right:=Transform3D(base_chest.basis,sk.get_bone_global_pose(chest).origin)*right_local
+            for side:String in ["R","L"]:
+                var goal:Transform3D=right if side=="R" else right*support_grip
+                var pole:=PoseSolver.point(sk,"upperarm01."+side)+Vector3(-.30,-.40,-.05) if side=="R" else PoseSolver.point(sk,"upperarm01."+side)+Vector3(.15,-.25,.12)
+                PoseSolver.arm(sk,side,goal,pole)
+            # --- legs ---
+            for side:String in ["L","R"]:
+                var knee_out:float=spec.get("knee_out",.05)
+                var knee:=PoseSolver.point(sk,"upperleg01."+side)+Vector3(knee_out if side=="L" else -knee_out,-.35,.45)
+                var error:=PoseSolver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,goals[side],knee)
+                authoring_max_leg_error=maxf(authoring_max_leg_error,error)
+                var toe_flex:float=flexes[side]
+                if absf(toe_flex)>.0001:
+                    for bone:int in toe_roots[side]:
+                        if bone>=0:PoseSolver.set_global_basis(sk,bone,Basis(Vector3.RIGHT,-toe_flex)*sk.get_bone_global_pose(bone).basis)
+            if j==samples-1:continue # loop wraps to key 0; a duplicate end key distorts cubic tangents
+            for i in sk.get_bone_count():
+                var time:=animation.length*phase
+                animation.position_track_insert_key(channels[i].x,time,sk.get_bone_pose_position(i))
+                animation.rotation_track_insert_key(channels[i].y,time,sk.get_bone_pose_rotation(i))
     return animation
 static func lower_right_elbow(sk:Skeleton3D) -> void:
     # Lower the primary grip and bend plane together; keep rifle orientation.

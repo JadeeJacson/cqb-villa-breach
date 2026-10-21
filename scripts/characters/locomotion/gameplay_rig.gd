@@ -47,6 +47,42 @@ var _toss_rng:=RandomNumberGenerator.new()
 var _restraint_entry:Array[Transform3D]=[]
 var _restraint_feet:Dictionary={}
 var _restraint_hands:Dictionary={}
+# --- P5 continuous locomotion blending (visual only; gameplay keeps `movement`) ---
+const VIS_HALFLIFE:=.08      ## visual velocity spring (s); hides AI velocity jitter
+const MIN_CADENCE:=.22       ## below this playback rate the stride shrinks toward idle instead
+const RUN_BLEND:=Vector2(1.55,2.15)
+const CROUCH_BLEND_TIME:=.30
+const STEP_TIME:=.30
+const STEP_LIFT:=.065
+const STEP_TRIGGER:=Vector2(.13,.42)  ## metres / radians before an idle foot re-plants
+const STEP_SETTLE:=Vector2(.035,.14)
+const INERTIA_GAIN:=.016
+const INERTIA_LIMIT:=.06
+static var _blend_bones:PackedInt32Array=PackedInt32Array()
+static var _clip_tracks:Dictionary={}
+static var _sector_clips:Array=[]
+var blend_weights:Dictionary={}   ## exposed for probes: animation path -> weight
+var visual_phase:=0.0
+var _phase_total:=0.0
+var _vis_vel:=Vector3.ZERO
+var _vis_acc:=Vector3.ZERO
+var _crouch_mix:=0.0
+var _primary:=""
+var _inertia:=Vector2.ZERO
+var _lock_mix:=0.0
+var _locks:Dictionary={}
+var _step_side:=""
+var _step_u:=0.0
+var _step_from:=Transform3D.IDENTITY
+var _settle_side:=""
+var _last_half:=0
+var _gait_w_prev:=0.0
+var _raw_speed:=0.0
+static var _sole_local:Dictionary={}
+static var _leg_length:=0.0
+var _stance:Dictionary={}
+const STANCE_HEIGHT:=.02     ## sole point closer than this to the floor counts as planted
+const STANCE_MAX_OFFSET:=.16
 func _capture_restraint() -> void:
     _restraint_entry=Solver.snapshot(actor.skeleton)
     for side:String in ["L","R"]:
@@ -182,11 +218,19 @@ func update(delta:float,speed:float) -> void:
         elif _last_clip!=special:actor.play_study_clip(special,0.0);_last_clip=special
         actor.movement_state="__special__"
         actor.animation_player.speed_scale=1.0
+    var planar:=Vector3(body.velocity.x,0,body.velocity.z) if body!=null else Vector3.ZERO
+    if body!=null and planar.length()<.001 and speed>.08:planar=-body.global_basis.z*speed
+    _raw_speed=speed
+    _spring_velocity(planar,delta)
+    _crouch_mix=move_toward(_crouch_mix,1.0 if crouched else 0.0,delta/CROUCH_BLEND_TIME)
+    if special!="":
+        actor.animation_player.advance(delta)
+        blend_weights={}
     else:
-        if _last_clip!=wanted:actor.set_movement(wanted,.16);_last_clip=wanted
-        var native_speed:float=Actor.MOTIONS.get(wanted,{}).get("speed",0.0)
-        actor.animation_player.speed_scale=speed/native_speed if native_speed>.01 else 1.0
-    actor.animation_player.advance(delta)
+        # Continuous 8-bearing / walk-run / stand-crouch blend over phase-aligned
+        # clips (visual only; gameplay keeps `movement`).
+        var from_special:=_last_clip!="" and not _last_clip.begins_with("move/") and not _last_clip.begins_with("hold/") and not _last_clip in ["idle","crouch_idle"]
+        _advance_locomotion(body,delta,from_special)
     cue.advance(delta,ack_safe and special=="",gesture_safe and speed<.30)
     recoil=move_toward(recoil,0.0,delta*9.0)
     flinch=move_toward(flinch,0.0,delta*6.0)
@@ -222,11 +266,14 @@ func update(delta:float,speed:float) -> void:
         var right:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
         Solver.arm(sk,"L",right*actor.support_grip,Solver.point(sk,"lowerarm01.L"))
         _carry_ready=lerpf(_carry_ready,1.0-_aim_mix,1.0-exp(-delta*10.0))
-        var run_target:float=(1.0-_aim_mix)*clampf((speed-1.85)/.70,0.0,1.0) if wanted=="run_forward" else 0.0
+        var run_target:float=(1.0-_aim_mix)*float(blend_weights.get("move/run_forward",0.0))
         _run_carry=lerpf(_run_carry,run_target,1.0-exp(-delta*10.0))
-        var phase:float=actor.animation_player.current_animation_position/maxf(actor.animation_player.current_animation_length,.001)
+        var phase:float=visual_phase
         UpperBody.weapon_carry(sk,actor.support_grip,_carry_ready,_run_carry,phase,-_pitch_mix,_butt_in_hand)
         Actor.lean_from_waist(sk,-_lean_mix*deg_to_rad(35.0))
+        _apply_inertia(sk,delta)
+        _stance_lock(body,sk,delta)
+        _idle_feet(sk,delta)
         turn.apply(sk,body.global_transform if body!=null else global_transform,delta,speed,crouched)
         _contact_feet(body,sk)
         _apply_gaze(delta)
@@ -247,11 +294,277 @@ func update(delta:float,speed:float) -> void:
         _muzzle.global_position=sk.to_global(wrist*_muzzle_in_hand)
         var forward:Vector3=(sk.global_basis*wrist.basis*Vector3.UP).normalized()
         if absf(forward.dot(Vector3.UP))<.98:_muzzle.global_basis=Basis.looking_at(forward,Vector3.UP)
-    if speed>.08 and special=="":
-        var duration:float=Actor.MOTIONS[wanted].cycle
-        _step_clock+=delta*actor.animation_player.speed_scale/(duration*.5)
-        if _step_clock>=1.0:step_serial+=int(_step_clock);_step_clock=fmod(_step_clock,1.0)
-    else:_step_clock=0.0
+## Critically damped spring on the world planar velocity (Holden, "Spring-It-On").
+## The visual layer reads the smoothed value, so clip weights, cadence and lean
+## carry inertia while gameplay velocity stays authoritative.
+func _spring_velocity(goal:Vector3,dt:float) -> void:
+    var y:=2.0*.69314718/maxf(VIS_HALFLIFE,.0001)
+    var j0:=_vis_vel-goal
+    var j1:=_vis_acc+j0*y
+    var e:=exp(-y*dt)
+    _vis_vel=e*(j0+j1*dt)+goal
+    _vis_acc=e*(_vis_acc-j1*y*dt)
+static func _sector_table() -> Array:
+    if _sector_clips.is_empty():
+        for crouch_i in 2:
+            var row:=[]
+            for k in 8:
+                var a:=k*PI*.25
+                row.append(Actor.resolve_direction(Vector2(sin(a),-cos(a))*1.01,crouch_i==1,false))
+            _sector_clips.append(row)
+    return _sector_clips
+## Target weights per animation path for one posture (0 stand / 1 crouch).
+func _posture_weights(local:Vector2,s:float,crouch_i:int,out:Dictionary,scale:float,rate:Array) -> void:
+    var idle_path:="move/crouch_idle" if crouch_i==1 else "hold/ready_idle"
+    if s<.02:
+        out[idle_path]=out.get(idle_path,0.0)+scale;return
+    var a:=atan2(local.x,-local.y)
+    var k:=a/(PI*.25)
+    var i0:=floori(k)
+    var t:=k-float(i0)
+    # Pure clips within +-9 deg of each authored bearing; blend only in between.
+    t=Actor.smooth01((t-.2)/.6)
+    var table:Array=_sector_table()[crouch_i]
+    var local_w:={}
+    local_w["move/"+table[posmod(i0,8)]]=1.0-t
+    local_w["move/"+table[posmod(i0+1,8)]]=local_w.get("move/"+table[posmod(i0+1,8)],0.0)+t
+    if crouch_i==0 and local_w.has("move/walk_forward"):
+        var r:=Actor.smooth01((s-RUN_BLEND.x)/(RUN_BLEND.y-RUN_BLEND.x))
+        var wf:float=local_w["move/walk_forward"]
+        local_w["move/walk_forward"]=wf*(1.0-r);local_w["move/run_forward"]=wf*r
+    var stride:=0.0;var native:=0.0;var wsum:=0.0
+    for path:String in local_w:
+        var spec:Dictionary=Actor.MOTIONS[path.trim_prefix("move/")]
+        stride+=local_w[path]*spec.speed*spec.cycle;native+=local_w[path]*spec.speed;wsum+=local_w[path]
+    stride/=wsum;native/=wsum
+    var ratio:=s/native
+    var idle_w:=0.0
+    var travel:=s
+    if ratio<MIN_CADENCE:
+        idle_w=1.0-ratio/MIN_CADENCE;travel=native*MIN_CADENCE
+    for path:String in local_w:out[path]=out.get(path,0.0)+local_w[path]*(1.0-idle_w)*scale
+    if idle_w>0.0:out[idle_path]=out.get(idle_path,0.0)+idle_w*scale
+    rate[0]+=scale*travel/stride;rate[1]+=scale
+func _advance_locomotion(body:CharacterBody3D,delta:float,from_special:bool) -> void:
+    var ap:AnimationPlayer=actor.animation_player
+    var local3:=body.global_basis.inverse()*_vis_vel if body!=null else Vector3.ZERO
+    var local:=Vector2(local3.x,local3.z)
+    var s:=local.length()
+    var weights:={}
+    var rate:=[0.0,0.0]
+    var cm:=Actor.smooth01(_crouch_mix)
+    if cm<1.0:_posture_weights(local,s,0,weights,1.0-cm,rate)
+    if cm>0.0:_posture_weights(local,s,1,weights,cm,rate)
+    var dphase:float=rate[0]/maxf(rate[1],.0001)
+    # Start from rest at left mid-stance (phase .30): the left foot is
+    # already planted under the body and takes the weight, the right one steps.
+    var gait_w:=0.0
+    for path:String in weights:if _is_gait(path):gait_w+=weights[path]
+    if gait_w>.001 and _gait_w_prev<=.001:visual_phase=.30
+    _gait_w_prev=gait_w
+    var best:="";var best_w:=-1.0
+    for path:String in weights:
+        if weights[path]>best_w:best=path;best_w=weights[path]
+    if best!=_primary or from_special:
+        var clip:=best.trim_prefix("move/") if best.begins_with("move/") else "idle"
+        actor.set_movement(clip,.16 if from_special else 0.0)
+        if best.begins_with("move/") and not Actor.MOTIONS[clip].get("stationary",false):
+            ap.seek(visual_phase*ap.current_animation_length,true)
+        _primary=best;_last_clip=best
+    var primary_gait:=_is_gait(_primary)
+    if primary_gait:
+        ap.speed_scale=dphase*ap.current_animation_length
+        ap.advance(delta)
+        var new_phase:=fposmod(ap.current_animation_position/ap.current_animation_length,1.0)
+        _phase_total+=fposmod(new_phase-visual_phase,1.0)
+        visual_phase=new_phase
+    else:
+        ap.speed_scale=1.0
+        ap.advance(delta)
+        visual_phase=fposmod(visual_phase+dphase*delta,1.0);_phase_total+=dphase*delta
+    # Half-step events for footstep audio (L contact at phase 0, R at .5).
+    var half:=floori(_phase_total*2.0)
+    if half!=_last_half and s>.08:step_serial+=clampi(absi(half-_last_half),1,2)
+    _last_half=half
+    blend_weights=weights
+    _overlay(weights,best_w if _primary==best else weights.get(_primary,0.0))
+static func _is_gait(path:String) -> bool:
+    return path.begins_with("move/") and Actor.MOTIONS.has(path.trim_prefix("move/")) and not Actor.MOTIONS[path.trim_prefix("move/")].get("stationary",false)
+func _tracks_for(path:String) -> PackedInt32Array:
+    if _clip_tracks.has(path):return _clip_tracks[path]
+    var anim:Animation=actor.animation_player.get_animation(path)
+    var sk:Skeleton3D=actor.skeleton
+    var tracks:=PackedInt32Array()
+    for b:int in _blend_bones:
+        var np:=NodePath("CQB_CharacterRig/Skeleton3D:"+String(sk.get_bone_name(b)))
+        tracks.append(anim.find_track(np,Animation.TYPE_POSITION_3D) if anim!=null else -1)
+        tracks.append(anim.find_track(np,Animation.TYPE_ROTATION_3D) if anim!=null else -1)
+    _clip_tracks[path]=tracks
+    return tracks
+## Bones that differ between any locomotion clip/posture; everything else (fingers,
+## face) is identical across clips and is left to the AnimationPlayer.
+func _ensure_blend_bones() -> void:
+    if not _blend_bones.is_empty():return
+    var sk:Skeleton3D=actor.skeleton
+    var paths:=["hold/ready_idle","move/crouch_idle"]
+    for clip:String in Actor.MOTIONS:
+        if not Actor.MOTIONS[clip].has("lean"):paths.append("move/"+clip)
+    var ref:Array=actor.pose_cache.ready_idle
+    for b in sk.get_bone_count():
+        var np:=NodePath("CQB_CharacterRig/Skeleton3D:"+String(sk.get_bone_name(b)))
+        var differs:=false
+        for path:String in paths:
+            var anim:Animation=actor.animation_player.get_animation(path)
+            if anim==null:continue
+            var pt:int=anim.find_track(np,Animation.TYPE_POSITION_3D)
+            var rt:int=anim.find_track(np,Animation.TYPE_ROTATION_3D)
+            for k in 6:
+                var time:float=anim.length*float(k)/6.0
+                if rt>=0 and anim.rotation_track_interpolate(rt,time).angle_to(ref[b].basis.get_rotation_quaternion())>.003:differs=true;break
+                if pt>=0 and anim.position_track_interpolate(pt,time).distance_to(ref[b].origin)>.001:differs=true;break
+            if differs:break
+        if differs:_blend_bones.append(b)
+## Normalised incremental blend of the non-primary clips over the primary pose the
+## AnimationPlayer just wrote. All gait clips share phase (L contact at 0).
+func _overlay(weights:Dictionary,primary_w:float) -> void:
+    _ensure_blend_bones()
+    var sk:Skeleton3D=actor.skeleton
+    var acc:=maxf(primary_w,0.0)
+    for path:String in weights:
+        if path==_primary:continue
+        var w:float=weights[path]
+        if w<.002:continue
+        acc+=w
+        var alpha:=w/acc
+        var anim:Animation=actor.animation_player.get_animation(path)
+        if anim==null:continue
+        var time:float=visual_phase*anim.length if _is_gait(path) else 0.0
+        var tracks:=_tracks_for(path)
+        for n in _blend_bones.size():
+            var b:int=_blend_bones[n]
+            var pt:int=tracks[2*n];var rt:int=tracks[2*n+1]
+            if pt>=0:sk.set_bone_pose_position(b,sk.get_bone_pose_position(b).lerp(anim.position_track_interpolate(pt,time),alpha))
+            if rt>=0:sk.set_bone_pose_rotation(b,sk.get_bone_pose_rotation(b).slerp(anim.rotation_track_interpolate(rt,time),alpha))
+    sk.force_update_all_bone_transforms()
+## Upper body leans into the smoothed acceleration (start, stop, turn): a few
+## degrees, low-passed, applied at the lowest spine joint above the pelvis.
+func _apply_inertia(sk:Skeleton3D,delta:float) -> void:
+    var a:=sk.global_basis.inverse()*_vis_acc
+    var goal:=Vector2(clampf(a.z*INERTIA_GAIN,-INERTIA_LIMIT,INERTIA_LIMIT),clampf(-a.x*INERTIA_GAIN,-INERTIA_LIMIT,INERTIA_LIMIT))
+    _inertia=_inertia.lerp(goal,1.0-exp(-delta*9.0))
+    if _inertia.length()<.0005:return
+    var bone:=sk.find_bone("spine05")
+    if bone<0:return
+    Solver.set_global_basis(sk,bone,Basis(Vector3.RIGHT,_inertia.x)*Basis(Vector3.BACK,_inertia.y)*sk.get_bone_global_pose(bone).basis)
+## Moving-foot planting: while a sole point (heel or ball) of the animated foot is
+## on the floor, it is pinned where it touched down, absorbing the residual slide
+## from clip blending, cadence clamping and velocity smoothing. The correction
+## fades out in the air (swing), where it is invisible.
+func _stance_lock(body:CharacterBody3D,sk:Skeleton3D,delta:float) -> void:
+    if _sole_local.is_empty():
+        var scratch:=Solver.clone_skeleton(sk);add_child(scratch);Solver.apply(scratch,actor.pose_cache.ready_idle)
+        for side:String in ["L","R"]:
+            var ft:=scratch.get_bone_global_pose(scratch.find_bone("foot."+side))
+            var ball:=scratch.get_bone_global_pose(scratch.find_bone("toe2-1."+side)).origin
+            _sole_local[side]=[ft.affine_inverse()*Vector3(ft.origin.x,0,ft.origin.z-.06),ft.affine_inverse()*Vector3(ball.x,0,ball.z)]
+        _leg_length=Solver.point(scratch,"upperleg01.L").distance_to(Solver.point(scratch,"lowerleg01.L"))+Solver.point(scratch,"lowerleg01.L").distance_to(Solver.point(scratch,"foot.L"))
+        scratch.free()
+    # Fully idle: the idle planter owns the feet. Otherwise the stance lock applies
+    # in full so the hand-off from/to the idle plant keeps the feet in place.
+    var weight:=0.0 if _lock_mix>=1.0 else 1.0
+    if weight==0.0:
+        _stance.clear();return
+    var floor_y:=body.global_position.y if body!=null else sk.global_position.y
+    for side:String in ["L","R"]:
+        var bone:=sk.find_bone("foot."+side)
+        var anim:=sk.global_transform*sk.get_bone_global_pose(bone)
+        var st:Dictionary=_stance.get(side,{"locked":false,"anchor":Vector3.ZERO,"pivot":-1,"offset":Vector3.ZERO})
+        var pts:=[anim*(_sole_local[side][0] as Vector3),anim*(_sole_local[side][1] as Vector3)]
+        var pivot:=0 if pts[0].y<=pts[1].y else 1
+        var pw:Vector3=pts[pivot]
+        var offset:Vector3=st.offset
+        if weight>0.0 and pw.y-floor_y<STANCE_HEIGHT:
+            if not st.locked and _locks.has(side):
+                # Hand-off from the idle plant: keep the foot exactly where it stands.
+                offset=(_locks[side] as Transform3D).origin-anim.origin;offset.y=0.0
+                offset=offset.limit_length(STANCE_MAX_OFFSET)
+            if not st.locked or st.pivot!=pivot:
+                st.anchor=pw+offset;st.locked=true;st.pivot=pivot
+            var want:Vector3=st.anchor-pw;want.y=0.0
+            if want.length()>STANCE_MAX_OFFSET:
+                st.locked=false;offset=offset*exp(-delta*14.0)
+            else:offset=want
+        else:
+            st.locked=false;offset=offset*exp(-delta*14.0)
+        st.offset=offset
+        _stance[side]=st
+        if offset.length()*weight<.0005:continue
+        # Never pin a foot beyond the leg's reach: a straight knee makes the
+        # two-bone solve degenerate (shin roll flips frame to frame).
+        var hip:=sk.to_global(Solver.point(sk,"upperleg01."+side))
+        var o:=offset*weight
+        var a:=anim.origin-hip
+        var reach:=maxf(_leg_length*.998,a.length())
+        var cc:=a.length_squared()-reach*reach
+        if cc>0.0:o=Vector3.ZERO
+        elif (a+o).length()>reach:
+            var aa:=o.length_squared();var bb:=2.0*a.dot(o)
+            o*=clampf((-bb+sqrt(maxf(0.0,bb*bb-4.0*aa*cc)))/(2.0*aa),0.0,1.0)
+        if o.length()<offset.length()*weight-.0001 and st.locked:
+            st.anchor-=offset*weight-o;st.offset=o/maxf(weight,.001);_stance[side]=st
+        anim.origin+=o
+        var local:=sk.global_transform.affine_inverse()*anim
+        var knee:=Solver.point(sk,"lowerleg01."+side)+Vector3(0,0,.3)
+        Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,local,knee)
+## Idle feet stay planted in the world. When the body turns or drifts far enough,
+## one foot re-plants with a short arc (then the other settles), instead of the
+## whole stance rotating rigidly under the character.
+func _idle_feet(sk:Skeleton3D,delta:float) -> void:
+    var idle_w:float=blend_weights.get("hold/ready_idle",0.0)+blend_weights.get("move/crouch_idle",0.0)
+    # Plant as soon as gameplay has stopped (not when the smoothed visual speed
+    # finally reaches zero): the feet freeze where they are and settle by stepping.
+    var stopped:=idle_w>.9 or _raw_speed<.08
+    _lock_mix=move_toward(_lock_mix,1.0 if stopped else 0.0,delta/(.08 if stopped else .15))
+    if _lock_mix<=0.0:
+        _locks.clear();_step_side="";_settle_side="";return
+    if turn.active:
+        # Planted step turns (turn_in_place) own the feet while the root yaws.
+        _locks.clear();_step_side="";_settle_side="";return
+    var anim:={}
+    for side:String in ["L","R"]:
+        anim[side]=sk.global_transform*sk.get_bone_global_pose(sk.find_bone("foot."+side))
+        if not _locks.has(side):_locks[side]=anim[side]
+    if _step_side=="":
+        var worst:="";var worst_e:=0.0
+        for side:String in ["L","R"]:
+            var e:=_foot_error(_locks[side],anim[side],side==_settle_side)
+            if e>worst_e:worst=side;worst_e=e
+        if worst_e>=1.0:
+            _step_side=worst;_step_u=0.0;_step_from=_locks[worst];step_serial+=1
+            _settle_side="R" if worst=="L" else "L"
+    var targets:={}
+    for side:String in ["L","R"]:
+        var goal:Transform3D=_locks[side]
+        if side==_step_side:
+            _step_u=minf(1.0,_step_u+delta/STEP_TIME)
+            var u:=Actor.min_jerk(_step_u)
+            goal=_step_from.interpolate_with(anim[side],u)
+            goal.origin.y+=STEP_LIFT*pow(sin(PI*_step_u),2.0)
+            if _step_u>=1.0:
+                _locks[side]=anim[side];_step_side=""
+                turn.reset() # re-anchor future turn steps on the re-planted feet
+        targets[side]=(anim[side] as Transform3D).interpolate_with(goal,_lock_mix)
+    for side:String in ["L","R"]:
+        var local:Transform3D=sk.global_transform.affine_inverse()*targets[side]
+        var knee:=Solver.point(sk,"lowerleg01."+side)+Vector3(0,0,.3)
+        Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,local,knee)
+func _foot_error(lock:Transform3D,anim:Transform3D,settling:bool) -> float:
+    var d:=Vector2(lock.origin.x-anim.origin.x,lock.origin.z-anim.origin.z).length()
+    var fl:=Vector2(lock.basis.z.x,lock.basis.z.z);var fa:=Vector2(anim.basis.z.x,anim.basis.z.z)
+    var yaw:=absf(fl.angle_to(fa)) if fl.length()>.01 and fa.length()>.01 else 0.0
+    var lim:=STEP_SETTLE if settling else STEP_TRIGGER
+    # Yaw is handled by turn_in_place; only a large residual triggers a settle.
+    return maxf(d/lim.x,yaw/(lim.y*2.5))
 func _contact_feet(body:CharacterBody3D,sk:Skeleton3D) -> void:
     ground_contacts=0
     if body==null or not body.is_on_floor():return
