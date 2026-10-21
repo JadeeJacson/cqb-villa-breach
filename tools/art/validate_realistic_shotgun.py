@@ -66,6 +66,21 @@ def validate_gltf(path: Path, errors: list[str]) -> tuple[int, int, set[str], li
     blob = base64.b64decode(buffers[0]["uri"].split(",", 1)[1], validate=True)
     if len(blob) != buffers[0]["byteLength"]:
         fail(errors, f"{path.name}: decoded buffer length mismatch")
+    images = doc.get("images", [])
+    if not images:
+        fail(errors, f"{path.name}: no embedded PBR images")
+    for image in images:
+        uri = image.get("uri", "")
+        if not uri.startswith("data:image/") or ";base64," not in uri:
+            fail(errors, f"{path.name}: image is not embedded")
+            continue
+        try:
+            payload = base64.b64decode(uri.split(",", 1)[1], validate=True)
+        except Exception:
+            fail(errors, f"{path.name}: invalid embedded image")
+            continue
+        if len(payload) < 128:
+            fail(errors, f"{path.name}: embedded image unexpectedly small")
     names = {n.get("name", "") for n in doc.get("nodes", [])}
     triangles = 0
     bounds: list[list[float]] = []
@@ -169,7 +184,7 @@ def main() -> int:
     if contract.get("first_person", {}).get("ak_magazine_timeline_forbidden") is not True:
         fail(errors, "AK magazine timeline rejection is not explicit")
     report = {
-        "checks": 16,
+        "checks": 18,
         "failures": len(errors),
         "mesh_count": total_meshes,
         "triangles": total_triangles,

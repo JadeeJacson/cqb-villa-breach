@@ -225,7 +225,7 @@
     }
   ],
   "mesh_count": 49,
-  "triangles": 1932,
+  "triangles": 7996,
   "runtime_bounds_expected": {
     "min": [
       -0.05,
@@ -299,5 +299,11 @@
     ],
     "reference_committed": false,
     "statement": "User-supplied screenshots used only for visual direction. Generated geometry is original; no logos, inscriptions, third-party mesh, or texture is included."
+  },
+  "blender_finish": {
+    "version": "4.5.3 LTS",
+    "bevel_segments": 2,
+    "normal_policy": "smooth surfaces with 48 degree sharp-edge split",
+    "source_blend_versioned_in_git": false
   }
 }

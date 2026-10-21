@@ -11,15 +11,24 @@
 
 ```sh
 python3 tools/art/build_realistic_shotgun.py .
+blender -b --factory-startup \
+  --python tools/art/finalize_realistic_shotgun.py -- \
+  "$PWD" /data/weapon-qa/shotgun-blender-delivery
 python3 tools/art/validate_realistic_shotgun.py .
+blender -b --factory-startup \
+  --python tools/art/render_realistic_shotgun.py -- \
+  "$PWD" /data/weapon-qa/shotgun-blender-renders
 ```
 
 结果：
 
-- 静态验证：16 项，失败 0
+- Blender：`4.5.3 LTS (67807e1800cc)`
+- 两段倒角、48° 硬边拆分和原创木纹/金属微表面贴图已落到运行时 glTF
+- 可编辑源文件：`realistic-shotgun-v1.blend`，2.5 MiB，作为 PR 外二进制交付
+- 静态验证：18 项，失败 0
 - 模块：5
 - 网格：49
-- 三角形：1,932
+- 三角形：7,996
 - 所有 glTF buffer 可 base64 解码且长度匹配
 - POSITION / NORMAL / TEXCOORD_0 / indices 数量有效
 - 法线有限且单位化
@@ -32,7 +41,7 @@ python3 tools/art/validate_realistic_shotgun.py .
 - 可拆盒式弹匣明确为 `not_applicable`
 - AK 弹匣时间轴明确禁止
 
-另用 Matplotlib 软件预览检查右、左、顶部、三分之四和近似第一人称轮廓。该图不是 Godot 运行时截图，不作为材质、光照、透明、近裁剪或第一人称接触验收证据。
+使用 Blender Cycles CPU 渲染右、左、顶部、三分之四和近似第一人称五个视角，逐张检查枪托、机匣、双管线、泵动护木、顶轨与机械瞄准线。画面确认倒角和材质可读，没有用纯黑、过曝或极端景深掩盖几何；但它仍是中性 Blender 资产预览，不是 Godot 游戏内、手臂接触或目标显卡验收。
 
 ## Godot 隔离冷导入与专项测试
 
@@ -67,7 +76,6 @@ godot --headless --audio-driver Dummy --path /data/shotgun-isolated \
 
 ## 未验证
 
-- Blender 4.5.3 LTS 重建、`.blend` 源文件和 Blender 法线/UV 可视检查
 - 完整仓库中的 Godot 导入与回归；新增源码 `.uid` 尚未由完整工程生成
 - 真实第一人称手臂、主副手接触、IK、手指与袖口穿插
 - 腰射、ADS、开火、泵动、逐发装填、取消、切枪、死亡复位的运行时接线
@@ -78,14 +86,14 @@ godot --headless --audio-driver Dummy --path /data/shotgun-isolated \
 
 ## 视觉已知项
 
-- 当前为程序化低至中面数外观候选；缺少烘焙法线、木纹贴图、边缘磨损和细分 LOD。
-- 机匣和枪托轮廓已经满足传统泵动霰弹枪读形，但圆角/倒角仍需 Blender 视觉精修。
-- 第一人称近距离下顶轨、机匣顶部、泵动护木和双管线可读；实际手臂遮挡尚未验证。
+- 当前是 7,996 三角形精细游戏候选，不是电影级高模；倒角、硬边法线和原创木纹/金属贴图已完成。
+- 机匣、枪托、护木和长枪管轮廓与参考方向一致，但没有复制商标、铭文或现实内部机械。
+- Blender 五视角确认顶轨、机匣顶部、泵动护木和双管线可读；实际游戏手臂遮挡尚未验证。
+- 尚未制作独立烘焙高模法线、远距离 LOD、边缘磨损 mask 或目标平台 draw-call 优化。
 
 ## 下一门槛
 
-1. 在具备 Blender 4.5.3 LTS 的环境重建并输出可编辑 `.blend`，完成倒角、法线、UV 与原创 PBR 贴图。
-2. 在 Godot 4.7.2 冷导入并运行 `verify_realistic_shotgun.tscn`。
-3. 制作 shotgun 专用第一人称 view/adapter，将逐发装填和泵动事件接入现有状态机与唯一姿态写入链。
-4. 基础视图与 V4 视图分别跑装填、取消、切枪、死亡复位、无/有瞄具和宽高比截图。
-5. 制作人本机完成真实画面与 RTX 4060 性能验收后再考虑从 Draft 转为 Ready。
+1. 制作 shotgun 专用第一人称 view/adapter，将逐发装填和泵动事件接入现有状态机与唯一姿态写入链。
+2. 基础视图与 V4 视图分别跑装填、取消、切枪、死亡复位、无/有瞄具和宽高比截图。
+3. 在完整仓库生成 UID 并运行受影响的 FPS/武器回归。
+4. 制作人本机完成真实 Godot 画面与 RTX 4060 性能验收后再考虑从 Draft 转为 Ready。

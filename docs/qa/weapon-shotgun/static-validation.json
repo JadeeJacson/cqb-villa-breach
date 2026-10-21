@@ -1,8 +1,8 @@
 {
-  "checks": 16,
+  "checks": 18,
   "failures": 0,
   "mesh_count": 49,
-  "triangles": 1932,
+  "triangles": 7996,
   "modules": [
     "core.gltf",
     "foreend.gltf",

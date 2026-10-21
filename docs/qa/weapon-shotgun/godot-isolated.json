@@ -3,6 +3,7 @@
   "mode": "headless isolated project",
   "cold_import": {
     "shotgun_gltf_modules": 5,
+    "shotgun_triangles": 7996,
     "shared_optic_gltf_modules": 2,
     "error_lines": 0,
     "script_error_lines": 0,

@@ -10,13 +10,17 @@ manufacturing dimensions.  Runtime coordinates are Godot-native metres:
 from __future__ import annotations
 
 import base64
+import io
 import json
 import math
+import random
 import struct
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable
+
+from PIL import Image
 
 
 MATERIALS = [
@@ -30,6 +34,48 @@ MATERIALS = [
     ("Shell red", [0.36, 0.018, 0.012, 1], 0.0, 0.42),
     ("Port dark", [0.006, 0.008, 0.010, 1], 0.18, 0.72),
 ]
+TEXTURE_KINDS = [
+    "steel_blued", "steel_park", "walnut_dark", "walnut_light",
+    "rubber", "sight_black", "brass", "shell_red", "port_dark",
+]
+
+
+def texture_png(kind: str, size: int = 128) -> bytes:
+    rng = random.Random("cqb-shotgun-" + kind)
+    image = Image.new("RGB", (size, size))
+    pixels = image.load()
+    palettes = {
+        "steel_blued": (24, 30, 35),
+        "steel_park": (18, 22, 25),
+        "walnut_dark": (79, 29, 10),
+        "walnut_light": (126, 54, 18),
+        "rubber": (15, 16, 17),
+        "sight_black": (9, 11, 12),
+        "brass": (151, 91, 20),
+        "shell_red": (132, 12, 9),
+        "port_dark": (4, 6, 7),
+    }
+    base = palettes[kind]
+    phase = rng.random() * math.tau
+    for y in range(size):
+        drift = 7.0 * math.sin(y * 0.024 + phase) + 2.2 * math.sin(y * 0.071 + phase * 0.4)
+        for x in range(size):
+            noise = rng.uniform(-2.2, 2.2)
+            if kind.startswith("walnut"):
+                grain = 15.0 * math.sin(x * 0.105 + drift) + 5.0 * math.sin(x * 0.31 + y * 0.018)
+                pore = -13.0 if rng.random() < 0.004 else 0.0
+                delta = grain + noise + pore
+            elif kind.startswith("steel"):
+                brush = 3.0 * math.sin(x * 0.55) + (9.0 if rng.random() < 0.0015 else 0.0)
+                delta = brush + noise
+            elif kind == "brass":
+                delta = 6.0 * math.sin(y * 0.18) + noise
+            else:
+                delta = noise
+            pixels[x, y] = tuple(max(0, min(255, int(channel + delta))) for channel in base)
+    stream = io.BytesIO()
+    image.save(stream, format="PNG", optimize=True)
+    return stream.getvalue()
 
 
 @dataclass
@@ -340,11 +386,21 @@ def write_gltf(path: Path, meshes: list[MeshData], semantic_nodes: list[dict]) -
         nodes[0]["children"] = mesh_node_indices
 
     materials = []
-    for name, color, metallic, roughness in MATERIALS:
+    images = []
+    textures = []
+    for material_index, (name, color, metallic, roughness) in enumerate(MATERIALS):
+        png = texture_png(TEXTURE_KINDS[material_index])
+        images.append({
+            "name": TEXTURE_KINDS[material_index],
+            "mimeType": "image/png",
+            "uri": "data:image/png;base64," + base64.b64encode(png).decode("ascii"),
+        })
+        textures.append({"sampler": 0, "source": material_index})
         materials.append({
             "name": name,
             "pbrMetallicRoughness": {
-                "baseColorFactor": color,
+                "baseColorFactor": [1, 1, 1, color[3]],
+                "baseColorTexture": {"index": material_index},
                 "metallicFactor": metallic,
                 "roughnessFactor": roughness,
             },
@@ -358,6 +414,9 @@ def write_gltf(path: Path, meshes: list[MeshData], semantic_nodes: list[dict]) -
         "nodes": nodes,
         "meshes": gltf_meshes,
         "materials": materials,
+        "images": images,
+        "textures": textures,
+        "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 10497}],
         "buffers": [{"byteLength": len(blob), "uri": "data:application/octet-stream;base64," + encoded}],
         "bufferViews": views,
         "accessors": accessors,

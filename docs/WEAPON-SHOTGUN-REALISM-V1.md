@@ -4,12 +4,14 @@
 
 本资产是 `m870` 破门槽的原创外观候选，按用户提供的两张截图提取传统木质枪托、木质护木、泵动结构、长枪管与机匣顶轨的视觉方向。未复制品牌铭文、商标、第三方网格、第三方贴图、内部机械结构或制造尺寸；参考截图不进入仓库。
 
-该轮完成游戏外观、模块拆分、语义接口、共享瞄具挂载、管式逐发装填 profile 与静态 QA。官方 Godot 4.7.2 已在隔离工程完成冷导入和专项测试；当前沙箱仍没有 Blender，也没有完成手臂接触、实际动作接线、真机画面或目标 GPU 性能验收，因此状态仍是 **美术/第一人称适配候选**，不是生产可用资产。
+该轮完成游戏外观、模块拆分、语义接口、共享瞄具挂载、管式逐发装填 profile 与静态 QA。官方 Blender 4.5.3 LTS 已完成两段倒角、硬边法线、原创木纹/金属微表面与可编辑源文件；官方 Godot 4.7.2 已在隔离工程完成冷导入和专项测试。尚未完成手臂接触、实际动作接线、游戏内画面或目标 GPU 性能验收，因此状态仍是 **精细美术/第一人称适配候选**，不是生产可用资产。
 
 ## 文件
 
 - 运行时资产：`assets/models/weapons/realism_v1/shotgun/`
 - 可重建生成器：`tools/art/build_realistic_shotgun.py`
+- Blender 精修/导出：`tools/art/finalize_realistic_shotgun.py`
+- Blender 五视角渲染：`tools/art/render_realistic_shotgun.py`
 - 静态验证器：`tools/art/validate_realistic_shotgun.py`
 - 运行时装配：`scripts/weapons/labs/realistic_shotgun_asset.gd`
 - 第一人称数据：`scripts/fps/shotgun/fps_shotgun_profile.gd`
@@ -20,14 +22,14 @@
 
 | 模块 | 内容 | 网格 | 三角形 |
 | --- | --- | ---: | ---: |
-| `core.gltf` | 机匣、枪管、管式弹仓、扳机护圈、抛壳窗、装填口、顶轨 | 27 | 816 |
-| `foreend.gltf` | 可动木质泵动护木及防滑槽 | 9 | 720 |
-| `furniture.gltf` | 木质枪托、握持颈与橡胶托底 | 4 | 64 |
-| `sights.gltf` | 前珠、前准星座、后缺口 | 6 | 116 |
-| `shell.gltf` | 独立 12 号外观弹壳道具 | 3 | 216 |
-| **合计** |  | **49** | **1,932** |
+| `core.gltf` | 机匣、枪管、管式弹仓、扳机护圈、抛壳窗、装填口、顶轨 | 27 | 3,888 |
+| `foreend.gltf` | 可动木质泵动护木及防滑槽 | 9 | 2,160 |
+| `furniture.gltf` | 木质枪托、握持颈与橡胶托底 | 4 | 592 |
+| `sights.gltf` | 前珠、前准星座、后缺口 | 6 | 708 |
+| `shell.gltf` | 独立 12 号外观弹壳道具 | 3 | 648 |
+| **合计** |  | **49** | **7,996** |
 
-所有 glTF 使用内嵌 buffer、米制、根缩放 1；运行时轴为 `+X` 右、`+Y` 上、`-Z` 枪口。PBR 材质为参数化原创材质，不依赖外部贴图。
+所有 glTF 使用内嵌 buffer 与内嵌原创 PBR 微表面贴图、米制、根缩放 1；运行时轴为 `+X` 右、`+Y` 上、`-Z` 枪口。Blender 4.5.3 LTS 收口脚本会焊接生成器的面边界、应用两段游戏倒角、按 48° 拆分硬边并重新导出；可编辑 `.blend` 作为 PR 外二进制交付，避免用文本 API 伪装 Git/LFS 版本管理。
 
 ## 接口
 
