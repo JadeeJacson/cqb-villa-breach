@@ -2,6 +2,14 @@ class_name WeaponManager
 extends Node
 ## 武器管理器：三件套切换、开火输入、ADS、后坐散布、投掷物（闪光/破片）。
 ## 挂在 Player 下；viewmodel 挂相机下。
+##
+## 第一人称管线（2026-10-21）：步枪槽由 `FpsDirector` 接管（状态机 + 姿态管线 + V4 手臂视图），
+## 弹道/弹药/音效仍在 Weapon 里；其它槽暂走旧路径。`USE_FPS_PIPELINE = false` 即完整回退。
+
+## 不写 class_name：跨文件一律 preload
+const FpsDirector = preload("res://scripts/fps/fps_director.gd")
+## 第一人称管线总开关（回退用）
+const USE_FPS_PIPELINE := true
 
 var flash_count := 4
 var frag_count := 3
@@ -11,6 +19,7 @@ var current_index := 0
 var ads_amount := 0.0            # 0 腰射 .. 1 瞄准（平滑过渡）
 var switching := false
 var vm: ViewModelRig             # 视图模型骨架：枪由它下面那台同步相机画
+var director = null              # FpsDirector（USE_FPS_PIPELINE 且有步枪槽时才有）
 
 var _player: Player
 var _cam: Camera3D
@@ -40,6 +49,25 @@ func setup(p: Player, cam: Camera3D) -> void:
         w.setup(p, cam, d, vm)
         weapons.append(w)
     weapons[0].visible = true
+    _attach_director()
+
+
+## 装配第一人称导演；失败（没有步枪槽/视图资源缺失）就丢掉，旧路径照常工作
+func _attach_director() -> void:
+    if not USE_FPS_PIPELINE:
+        return
+    var d = FpsDirector.new()
+    add_child(d)
+    d.sfx = Callable(self, "_fps_sfx")
+    if d.setup(self, _player, vm):
+        director = d
+        d.on_weapon_changed()
+    else:
+        d.queue_free()
+
+
+func _fps_sfx(key: String, db: float, pitch: float) -> void:
+    AudioManager.play_2d(key, db, pitch)
 
 
 func current() -> Weapon:
@@ -78,6 +106,8 @@ var ads_active: bool:
 func melee_jab() -> void:
     if weapons.is_empty():
         return
+    if director != null and director.on_melee():
+        return                    # 接管期间近战动作由状态机/姿态管线演（伤害仍由 Player 结算）
     var w := weapons[current_index]
     if switching or _swap_target >= 0:
         return
@@ -93,6 +123,8 @@ func melee_jab() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
     if _player.is_dead:
+        return
+    if director != null and director.handle_input(event):
         return
     if event.is_action_pressed("fire"):
         _try_shoot()
@@ -114,18 +146,27 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
     if _player.is_dead:
+        if director != null:
+            director.set_dead(true)
         return
+    if director != null:
+        director.set_dead(false)
+    var managed: bool = director != null and director.is_managed()
 
-    # ADS 平滑
-    var want_ads := Input.is_action_pressed("aim") and not weapons[current_index].is_reloading
-    ads_amount = move_toward(ads_amount, 1.0 if want_ads else 0.0, delta * 7.0)
-    vm.ads_t = ads_amount         # 视图模型的摆动随机压低
+    if managed:
+        # 接管：状态机给出 ADS/动作/开火，写回 ads_amount 与 vm.ads_t
+        director.tick(delta)
+    else:
+        # ADS 平滑
+        var want_ads := Input.is_action_pressed("aim") and not weapons[current_index].is_reloading
+        ads_amount = move_toward(ads_amount, 1.0 if want_ads else 0.0, delta * 7.0)
+        vm.ads_t = ads_amount         # 视图模型的摆动随机压低
 
     # FOV 过渡
     var target_fov := lerpf(GameState.fov, weapons[current_index].data.ads_fov, ads_amount)
     _cam.fov = lerpf(_cam.fov, target_fov, delta * 12.0)
 
-    # 换枪动画（下收上抬）
+    # 换枪动画（下收上抬；旧路径）
     if _swap_target >= 0:
         _swap_timer -= delta
         if _swap_timer <= 0.0:
@@ -133,8 +174,8 @@ func _process(delta: float) -> void:
     elif switching:
         pass
 
-    # 连发
-    if Input.is_action_pressed("fire") and weapons[current_index].data.auto_fire:
+    # 连发（旧路径；接管期间由状态机的开火节奏驱动）
+    if not managed and Input.is_action_pressed("fire") and weapons[current_index].data.auto_fire:
         _try_shoot()
 
     # 更新所有武器动画（只有当前的做位置动画）
@@ -162,6 +203,8 @@ func _try_shoot() -> void:
 func _switch_to(index: int) -> void:
     if index == current_index or index < 0 or index >= weapons.size():
         return
+    if director != null and director.try_switch(index):
+        return                    # 接管期间：状态机管收枪→生效→拔枪，生效那一刻回调 _commit_switch
     _swap_target = index
     _swap_timer = 0.18
     var w := weapons[current_index]
@@ -171,14 +214,21 @@ func _switch_to(index: int) -> void:
 
 
 func _apply_switch() -> void:
+    _commit_switch(_swap_target)
+
+
+## 切枪生效：旧路径在下收计时到点时调；接管期间由状态机的 swap 事件调
+func _commit_switch(index: int) -> void:
     weapons[current_index].visible = false
-    current_index = _swap_target
+    current_index = index
     _swap_target = -1
     var w := weapons[current_index]
     w.visible = true
     w.position = w.data.hip_pos + Vector3(0, -0.2, 0)
     var tw := _player.create_tween()
     tw.tween_property(w, "position", w.data.hip_pos, 0.14)
+    if director != null:
+        director.on_weapon_changed()
 
 
 # ============================================================
