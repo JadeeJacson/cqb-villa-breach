@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse,json,os,re,subprocess,time
 p=argparse.ArgumentParser();p.add_argument('--godot',default=os.environ.get('GODOT','godot'));p.add_argument('--project',type=Path,default=Path(__file__).resolve().parents[2]);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
-suites=['verify_death_impacts','verify_equipment_arms','verify_death_lifecycle','verify_death_environment','verify_self_contact_guard','verify_release_staging','verify_death_release','verify_death_bindings','verify_death_registry','verify_bone_hit_zones','verify_death_pose_track','verify_supported_hit_reaction','verify_death_showcase','verify_death_presenter','verify_death_bridge_integration','verify_aftermath','verify_arm_filters','verify_weapon_drop','verify_leg_clearance']
+suites=['verify_death_field','verify_death_impacts','verify_equipment_arms','verify_death_lifecycle','verify_death_environment','verify_self_contact_guard','verify_release_staging','verify_death_release','verify_death_bindings','verify_death_registry','verify_bone_hit_zones','verify_death_pose_track','verify_supported_hit_reaction','verify_death_showcase','verify_death_presenter','verify_death_bridge_integration','verify_aftermath','verify_arm_filters','verify_weapon_drop','verify_leg_clearance']
 results=[]
 for suite in suites:
  start=time.monotonic();file=a.out/(suite+'.log')

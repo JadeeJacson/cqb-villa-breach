@@ -1,0 +1,41 @@
+{
+  "stage": 31,
+  "source_sha256": {
+    "scripts/characters/ragdoll/death_field_showcase.gd": "e71bd6b311de819d7a93df39f88d4046b28650702d9f18d67b05c9128cdac5bf",
+    "scenes/labs/character_death_field_showcase.tscn": "21eb6fa06ea50e38013d4fafa8fc8c1592bd838bb5d5e081badae3ebc2215443",
+    "tests/ragdoll/verify_death_field.gd": "ba849606b41ddecc72934f05eabb1c4423bfdc2e18a87378505367a4d4120f3e",
+    "tools/qa/capture_death_phase.py": "37a37bedfed99bfe349cfa09a738cfad854205a0ca2055d046efd98787283365",
+    "tools/qa/run_death_systems.py": "848f3be257c9af864ca4fab37c8f7fe6b5c7777ee1af88a38d522e49bbd4b375"
+  },
+  "recordings": {
+    "blast": {
+      "name": "v2-stage31-blast.gif",
+      "bytes": 253385,
+      "sha256": "1e8754989d6b6cd007a57c63a9a78401c02541da2d8dddcfacb57ee1b7f34076",
+      "frames": 240,
+      "duration_ms": 24000,
+      "dimensions": [
+        560,
+        374
+      ],
+      "source": "Actual Godot 4.7.2 Compatibility, 60Hz physics, 10fps recording; no synthetic motion",
+      "description": "Phase1 / blast",
+      "WIP": true
+    },
+    "gun": {
+      "name": "v2-stage31-gun.gif",
+      "bytes": 249954,
+      "sha256": "62a37bc5e496c27ae230d18d5f71822ed5748a50a6ef3e7283ec028ad70591ec",
+      "frames": 240,
+      "duration_ms": 24000,
+      "dimensions": [
+        560,
+        374
+      ],
+      "source": "Actual Godot 4.7.2 Compatibility, 60Hz physics, 10fps recording; no synthetic motion",
+      "description": "Phase1 / gun",
+      "WIP": true
+    }
+  },
+  "production_all_game": false
+}
