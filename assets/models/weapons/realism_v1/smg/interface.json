@@ -1,0 +1,241 @@
+{
+  "interface_version": "realism-smg-v1",
+  "unit": "metre",
+  "axes": {
+    "source": "+X right, +Y forward, +Z up",
+    "runtime": "+X right, -Z forward, +Y up"
+  },
+  "origin": "original compact-SMG grip-region origin; not interchangeable with AK/AR",
+  "root_transform": "identity / scale 1",
+  "family": "smg",
+  "anchors": {
+    "WPN_Grip_R": {
+      "parent": "WPN_Body",
+      "position": [
+        0.018,
+        -0.01,
+        0.058
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Support_L": {
+      "parent": "WPN_Body",
+      "position": [
+        -0.022,
+        0.045,
+        -0.245
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Magwell": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.01,
+        -0.075
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_MagazineSeated": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        -0.045,
+        -0.075
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_MagazineOut": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        -0.295,
+        -0.075
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Muzzle": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.1,
+        -0.405
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_StockContact": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.055,
+        0.305
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_SightRear": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.172,
+        0.045
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_SightFront": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.172,
+        -0.34
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_OpticSocket": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.158,
+        -0.025
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_EjectionPort": {
+      "parent": "WPN_Body",
+      "position": [
+        0.031,
+        0.112,
+        -0.06
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_MagazineGrip": {
+      "parent": "WPN_Magazine",
+      "position": [
+        -0.023,
+        -0.065,
+        -0.01
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "magazine_installed": [
+    0,
+    -0.045,
+    -0.075
+  ],
+  "display_pull_vector": [
+    0,
+    -1,
+    0
+  ],
+  "display_pull_distance": 0.25,
+  "display_path_scope": "art separation only; not assembly or real-world operating instruction",
+  "mesh_count": 77,
+  "triangles": 14552,
+  "modules": [
+    "core.gltf",
+    "foreend.gltf",
+    "furniture.gltf",
+    "magazine.gltf",
+    "optic.gltf"
+  ],
+  "appearance_notes": "original realistic compact SMG exterior: stamped receiver, fixed polymer stock, short ribbed fore-end, curved detachable magazine; no trademarks",
+  "capabilities": {
+    "detachable_magazine": "supported",
+    "casing_ejection": "supported",
+    "optic_mount": "supported",
+    "visible_charge_handle": "supported",
+    "stock_contact": "supported",
+    "support_hand": "supported",
+    "iron_sights": "supported"
+  },
+  "attachment_slots": {
+    "optic": {
+      "anchor": "WPN_OpticSocket",
+      "default": "none",
+      "compatible": [
+        "none",
+        "sq01_frameless",
+        "sq02_thinframe"
+      ]
+    }
+  },
+  "effects": {
+    "casing_ejection_anchor": "WPN_EjectionPort",
+    "ejection_local_direction": [
+      1,
+      0,
+      0
+    ]
+  },
+  "fps_candidate": {
+    "fov_deg": 72.0,
+    "ads_time_s": 0.145,
+    "eye_relief_m": 0.12,
+    "reload_type": "detachable_box_straight_insert",
+    "reload_commit_marker": "mag_seat",
+    "empty_action": "charge_handle",
+    "status": "adapter-preparation; visual hand fit pending"
+  },
+  "reference_rights": "user-provided third-party game screenshots used only as visual direction; screenshots, logos, markings and extracted assets are not redistributed"
+}
