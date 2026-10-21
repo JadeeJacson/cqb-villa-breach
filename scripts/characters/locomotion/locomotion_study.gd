@@ -3,7 +3,7 @@ extends "res://scripts/characters/hold/hold_study.gd"
 ## One AnimationPlayer remains the only visible skeleton writer.
 const MOTIONS={
     "walk_forward":{"dir":Vector3(0,0,1),"speed":1.10,"cycle":1.04,"stance":.62,"lift":.105,"posture":"ready_idle","width_scale":.78,"knee_out":.02},
-    "run_forward":{"dir":Vector3(0,0,1),"speed":2.55,"cycle":.72,"stance":.43,"lift":.18,"posture":"ready_idle"},
+    "run_forward":{"dir":Vector3(0,0,1),"speed":2.55,"cycle":.66,"stance":.40,"lift":.18,"posture":"ready_idle"},
     "strafe_left":{"dir":Vector3(1,0,0),"speed":.85,"cycle":.80,"stance":.62,"lift":.075,"posture":"ready_idle"},
     "strafe_right":{"dir":Vector3(-1,0,0),"speed":.85,"cycle":.80,"stance":.62,"lift":.075,"posture":"ready_idle"},
     "walk_backward":{"dir":Vector3(0,0,-1),"speed":.75,"cycle":1.02,"stance":.66,"lift":.075,"posture":"ready_idle"},
@@ -144,7 +144,7 @@ func author_motion_legacy(name:String,sk:Skeleton3D) -> Animation:
 ## ---------------------------------------------------------------------------
 const GAIT_STYLE={
     "walk":{"bob":.011,"sway":.012,"list":.055,"yaw":.075,"heel":.24,"rise":.50,"toe_off":.52,"load":.14,"counter":.85,"drop":.06,"reach":.992},
-    "run":{"bob":.021,"sway":.007,"list":.045,"yaw":.10,"heel":.10,"rise":.30,"toe_off":.62,"load":.10,"counter":.80,"drop":.075,"reach":.992},
+    "run":{"bob":.021,"sway":.007,"list":.045,"yaw":.10,"heel":.10,"rise":.30,"toe_off":.62,"load":.10,"counter":.80,"drop":.075,"reach":.985,"sink_flat":.35},
     "crouch":{"bob":.006,"sway":.014,"list":.035,"yaw":.045,"heel":.14,"rise":.55,"toe_off":.36,"load":.16,"counter":.90,"drop":0.0,"reach":.992},
     "back":{"bob":.008,"sway":.010,"list":.040,"yaw":.055,"heel":.16,"rise":.55,"toe_off":.30,"load":.14,"counter":.85,"drop":.06,"reach":.992},
     "side":{"bob":.007,"sway":0.0,"list":.030,"yaw":.015,"heel":.05,"rise":.55,"toe_off":.22,"load":.14,"counter":.90,"drop":.06,"reach":.992}
@@ -261,6 +261,12 @@ func author_motion(name:String,sk:Skeleton3D) -> Animation:
                     var wk:=exp(-float(k*k)/8.0);acc+=wk*raw[posmod(j+k,n)];wsum+=wk
                 sink[j]=acc/wsum
             sink[n]=sink[0]
+            # Flatten part of the sink into a constant crouch so over-reaching
+            # clips (diagonals) do not bob more than their straight versions.
+            var peak:=0.0
+            for j in n:peak=maxf(peak,sink[j])
+            for j in samples:sink[j]=lerpf(sink[j],peak,float(style.get("sink_flat",.6)))
+            if OS.get_environment("GAIT_DEBUG")=="1":print("GAIT_SINK ",name," peak_cm=",snappedf(peak*100.0,.01))
         for j in samples:
             var phase:=float(j)/float(samples-1)
             PoseSolver.apply(sk,source)
