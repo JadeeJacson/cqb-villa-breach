@@ -40,3 +40,37 @@ static func ak() -> Dictionary:
         "reload_tac": reload_def(),
         "reload_empty": reload_def(),
     }
+
+
+## Compact SMG: straight detachable-box insertion. Tactical reload commits when the
+## replacement magazine seats; empty reload continues to a visible charge-handle stroke.
+const SMG_RELOAD_TAC := {
+    "dur": 1.72,
+    "markers": {"mag_release": 0.20, "mag_stow": 0.64, "mag_draw": 0.76, "mag_seat": 1.38},
+    "commit": "mag_seat",
+}
+const SMG_RELOAD_EMPTY := {
+    "dur": 2.08,
+    "markers": {"mag_release": 0.18, "mag_stow": 0.62, "mag_draw": 0.75, "mag_seat": 1.36, "charge_handle": 1.82},
+    "commit": "mag_seat",
+}
+
+
+static func smg() -> Dictionary:
+    return {
+        "id": "smg",
+        "capacity": 30,
+        "auto": true,
+        "fire_interval": 0.075,
+        "ads_time": 0.145,
+        "view_fov": 72.0,
+        "eye_relief_m": 0.120,
+        "draw": {"dur": 0.34},
+        "holster": {"dur": 0.20},
+        "melee": {"dur": 0.42, "markers": {"hit": 0.14}},
+        "throw": {"dur": 0.82, "markers": {"release": 0.29}},
+        "interact": {"dur": 0.48, "markers": {"use": 0.24}},
+        "inspect": {"dur": 2.8},
+        "reload_tac": SMG_RELOAD_TAC.duplicate(true),
+        "reload_empty": SMG_RELOAD_EMPTY.duplicate(true),
+    }
