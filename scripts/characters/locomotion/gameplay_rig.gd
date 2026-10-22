@@ -130,13 +130,14 @@ func _ensure_death_presenter() -> String:
         death_presenter.queue_free();death_aftermath.queue_free();death_ragdoll.queue_free()
         death_presenter=null;death_aftermath=null;death_ragdoll=null
     return failure
-func _ragdoll_motion(source:Dictionary,root_velocity:Vector3) -> Dictionary:
+func _ragdoll_motion(source:Dictionary,root_velocity:Vector3,angular_source:Dictionary={}) -> Dictionary:
     var result:Dictionary={}
     # The configured physics profile is the sole part->bone authority.
     # In V2 abdomen is spine03, not the compatibility Chest port (spine02).
     for segment:Dictionary in death_ragdoll.profile.segments:
         var linear:Vector3=source.get(String(segment.bone),root_velocity)
-        result[String(segment.part)]={"linear":linear if linear.is_finite() else root_velocity,"angular":Vector3.ZERO}
+        var angular:Vector3=angular_source.get(String(segment.bone),Vector3.ZERO)
+        result[String(segment.part)]={"linear":linear if linear.is_finite() else root_velocity,"angular":angular if angular.is_finite() else Vector3.ZERO}
     return result
 func present_death(hit_position:Vector3,hit_direction:Vector3,part:String,is_head:bool,seed:int,blast_origin:Variant=null) -> bool:
     if is_instance_valid(death_presenter) and death_presenter.started:return true
@@ -153,7 +154,7 @@ func present_death(hit_position:Vector3,hit_direction:Vector3,part:String,is_hea
     var context:Dictionary={
         "velocity":root_velocity,"position":hit_position,"impulse":direction*2.4,
         "part":"head" if is_head else part,"seed":seed,"variation":true,
-        "bone_motion":_ragdoll_motion(handoff.get("bone_motion",{}),root_velocity)}
+        "bone_motion":_ragdoll_motion(handoff.get("bone_motion",{}),root_velocity,handoff.get("bone_angular_motion",{}))}
     if blast_origin is Vector3 and blast_origin.is_finite():
         context.death_effect={"kind":"blast","origin":blast_origin}
         context.part="torso";context.impulse=Vector3.ZERO

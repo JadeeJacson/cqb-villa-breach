@@ -168,4 +168,4 @@ python3 tests/run_regression.py --godot /path/to/godot \
 
 完整工程已实际通过编译72项、正式角色死亡29项、真实弹道投降受击180项（旧逻辑负对照34失败）、捡枪47项；这取代“仅最小物理夹具”的验证范围，但不等于完整任务验收。手臂自接触改进通过严格28项和受控死亡23套7985项；严格自然落地仍389项/10失败，个别世界碰撞代理峰值仍有风险。身体/武器接触音效接入正式死亡路径，57项通过，音色/Windows实听未验。多人同步死亡仍有激活尖峰，性能不达标。
 
-本轮旧综合verify786项/15失败，含过时FPS/搭档契约与测试释放后访问；正式别墅早前路线卡点保留；修正自动测试驱动的真实长按确认/邻门接触过滤后，正式三轮27/0（不是人工试玩/目标GPU验收）。PR63另修腹部初速度采样覆盖，18/0。后续诊断与全次数记录见[长任务计划](docs/qa/character-production-closeout/PLAN.md)、[接触修订](docs/qa/character-production-closeout/CP2-CONTACT-WIP.md)与[正式接触音效](docs/qa/character-production-closeout/CP4-PRODUCTION-AUDIO.md)。默认入口和存档未改，合入不等于全部验收。
+本轮旧综合verify786项/15失败，含过时FPS/搭档契约与测试释放后访问；正式别墅早前路线卡点保留；修正自动测试驱动的真实长按确认/邻门接触过滤后，正式三轮27/0（不是人工试玩/目标GPU验收）。PR63另修腹部初速度采样覆盖，18/0。旋转惯性交接现已补齐有界世界角速度，实际骨骼夹具22/0，改后再跑受控23套7985/0与正式三轮27/0；全姿态目检仍未完。后续诊断与全次数记录见[长任务计划](docs/qa/character-production-closeout/PLAN.md)、[接触修订](docs/qa/character-production-closeout/CP2-CONTACT-WIP.md)与[正式接触音效](docs/qa/character-production-closeout/CP4-PRODUCTION-AUDIO.md)。默认入口和存档未改，合入不等于全部验收。

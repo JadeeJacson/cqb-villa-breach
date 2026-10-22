@@ -48,4 +48,4 @@
 
 ### 正式自动游玩新增证据
 
-正式别墅三轮任务在测试驱动真实长按确认与邻门接触过滤修正后27/0，三轮实际处置、取证和步行撤离；生产Player/Door/地图未因此改动。不是人工键鼠或Windows4060验收；旧综合verify786/15、严格自然落地389/10仍开放。PR63独立修复腹部spine03初速度采样，18/0；角速度衔接仍待做。详见`qa/character-production-closeout/CP1-NEIGHBOR-DOOR-FORMAL-PASS.md`与`CP-D0-PROFILE-COVERAGE.md`。
+正式别墅三轮任务在测试驱动真实长按确认与邻门接触过滤修正后27/0，三轮实际处置、取证和步行撤离；生产Player/Door/地图未因此改动。不是人工键鼠或Windows4060验收；旧综合verify786/15、严格自然落地389/10仍开放。PR63独立修复腹部spine03初速度采样，18/0；有界世界角速度衔接已加入实际物理骨骼并通过22/0，改后复跑23套7985/0和正式三轮27/0；全姿态/近墙目检仍未完成。详见`qa/character-production-closeout/CP1-NEIGHBOR-DOOR-FORMAL-PASS.md`与`CP-D0-PROFILE-COVERAGE.md`。
