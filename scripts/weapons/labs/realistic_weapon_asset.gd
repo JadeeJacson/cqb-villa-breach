@@ -108,7 +108,7 @@ static func validate(root: Node3D, contract: Dictionary) -> Array[String]:
 
 static func instantiate_checked(family: String, base_path: String = BASE, options: Dictionary = {}) -> Dictionary:
     var errors: Array[String] = []
-    if family not in ["ar","ak","smg"]:
+    if family not in ["ar","ak","smg","br01"]:
         return {"root":null,"failures":["unknown family"],"contract":{},"optic":null}
     var folder := base_path.path_join(family)
     var contract_path := folder.path_join("interface.json")
