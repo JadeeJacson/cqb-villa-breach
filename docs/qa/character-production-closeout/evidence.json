@@ -1,0 +1,111 @@
+{
+  "scope": "checkpoint snapshot, running logs may grow; not complete acceptance",
+  "project_sha256": "d6eab05b9c4982d75fda9e4f54d90120202f1c8a4075d36e873c8befc0f1c1d0",
+  "logs": [
+    {
+      "path": "import-attempt1.log",
+      "bytes": 33647,
+      "sha256": "20e23f91e1f108feecca49f2d11ff0df404adef1bad29b6f787c217ad1cbc00e"
+    },
+    {
+      "path": "import-attempt2.log",
+      "bytes": 7976,
+      "sha256": "6ccd534429a12aab483de5d62eb9504e6867b99fc22dcf886ece797ee88155dd"
+    },
+    {
+      "path": "import-attempt3.log",
+      "bytes": 1497,
+      "sha256": "b9ae82c34560039c642998e151729c87bcc0f8be7c0c841df15a4df26feaacb0"
+    },
+    {
+      "path": "production-attempt1.log",
+      "bytes": 345,
+      "sha256": "cdb870a3c333503075a2ab4e818a36f218dc86e47a509213e88809ba028c5925"
+    },
+    {
+      "path": "compile-first-run.log",
+      "bytes": 517,
+      "sha256": "c3ef12415d0428388bc9f7f755799e6c9341a11a2e300047b2aa8fdfca370fb2"
+    },
+    {
+      "path": "surrender-hitscan-attempt1.log",
+      "bytes": 20847,
+      "sha256": "f03fe60df49f83695932f5a08fa8ac8b1b921e5dab1764705f8486952a7a58fd"
+    },
+    {
+      "path": "production-regression-first-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "import-attempt4.log",
+      "bytes": 11596,
+      "sha256": "d0f758d4ab086eaa6c892580736288bcfbd0a9c823508e96f9877fe752837633"
+    },
+    {
+      "path": "surrender-hitscan-attempt2.log",
+      "bytes": 1667,
+      "sha256": "99e371ac0b94192be104984efad2f785e388b5a8b5220ecdfb752f979d70e4df"
+    },
+    {
+      "path": "import-attempt5.log",
+      "bytes": 6423,
+      "sha256": "6b70fa1a40f07db2f3f2b3ba08fd652556fcf5548f73bb63a9103d0896a89d03"
+    },
+    {
+      "path": "surrender-hitscan-attempt3.log",
+      "bytes": 537,
+      "sha256": "7edc609d431480ce69d75a1f86f9c3558f01ed5c379a1d3ebb52b36fe92c9a42"
+    },
+    {
+      "path": "surrender-hitscan-negative-control.log",
+      "bytes": 13526,
+      "sha256": "88c10e84dde2d332b3190abb4e559402981a8d32a0baf5886fd3cc3ea0ad50af"
+    },
+    {
+      "path": "compile-first/import.log",
+      "bytes": 23863,
+      "sha256": "d8179b4c8b383c6f4f38587eef52c8554ae970855be7a0149e28e51d5fd33532"
+    },
+    {
+      "path": "compile-first/summary.json",
+      "bytes": 780,
+      "sha256": "bcdfad5183a31379c87405effc48953e01d7f1ff437de1c5d455e1d997c2e08f"
+    },
+    {
+      "path": "compile-first/compile.log",
+      "bytes": 3255,
+      "sha256": "95511e47f0166501a16488ad4f7afb3bb915d925ee3985503c9a8c11ae805b09"
+    },
+    {
+      "path": "strict-baseline/verify_ragdoll.log",
+      "bytes": 1859,
+      "sha256": "ec64d0e2b8a581b13b17348bd9e8638405a8fcc7e7b1f9d4e7e579de30fd4cff"
+    },
+    {
+      "path": "strict-baseline/verify_arm_clearance.log",
+      "bytes": 2612,
+      "sha256": "9ace17a58d43fd8e2d748ac932e5d06f3562b54fd4c55413d97b6a298551e8eb"
+    },
+    {
+      "path": "production-regression-first/verify.log",
+      "bytes": 694755,
+      "sha256": "f40303cabb83c41a0b0b982f2cb1a461ff076a94d0b8f94a08e5a7398cab3010"
+    },
+    {
+      "path": "mission-first/play_full_mission.log",
+      "bytes": 388,
+      "sha256": "bec801058deb4c77de2407926bfab97daf9a8221b674755bbf0cd45e2574189f"
+    },
+    {
+      "path": "production-regression-first/user/verify/godot/app_userdata/Villa Breach/logs/godot.log",
+      "bytes": 643208,
+      "sha256": "f4f47b5353eb6eed47f9dbe194b4042fc85a51de5985c408b1db5e2bc1c4102c"
+    },
+    {
+      "path": "compile-first/user/compile/godot/app_userdata/Villa Breach/logs/godot.log",
+      "bytes": 3255,
+      "sha256": "95511e47f0166501a16488ad4f7afb3bb915d925ee3985503c9a8c11ae805b09"
+    }
+  ]
+}
