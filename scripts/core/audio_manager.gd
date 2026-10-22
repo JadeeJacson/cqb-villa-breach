@@ -8,6 +8,11 @@ const SAMPLE_RATE := 44100
 ## 超过这个距离就改用同一条枪声的「闷版」（合成时顺手多切一版，见 _put_shot）。
 const FAR_SHOT_MIN_M := 16.0
 
+## S6-2 房间混响：世界音效走这条总线（RoomReverb 建总线、按听者所在空间调参数）；UI/2D 仍走 Master
+const RoomReverb = preload("res://scripts/core/room_reverb.gd")
+const WORLD_BUS := "World"
+var reverb: Node = null
+
 var _bank: Dictionary = {}
 var _ui_player: AudioStreamPlayer
 var _wind_player: AudioStreamPlayer
@@ -26,6 +31,9 @@ func _ready() -> void:
     _ui_player = AudioStreamPlayer.new()
     _ui_player.bus = "Master"
     add_child(_ui_player)
+    reverb = RoomReverb.new()
+    reverb.name = "RoomReverb"
+    add_child(reverb)
 
 
 # ============================================================
@@ -48,6 +56,8 @@ func play_3d(key: String, pos: Vector3, vol_db: float = 0.0, pitch: float = 1.0,
     p.pitch_scale = pitch
     p.max_distance = max_dist
     p.unit_size = 10.0
+    if AudioServer.get_bus_index(WORLD_BUS) >= 0:
+        p.bus = WORLD_BUS
     p.add_to_group("sfx_players")
     scene.add_child(p)
     p.play()
@@ -428,6 +438,64 @@ func _build_bank() -> void:
     _bank["casing_drop"] = _make_stream(_mix([
         _tone(0.05, 1180.0, 60.0, 0.3, 980.0),
         _noise(0.02, 5200.0, 220.0, 0.2),
+    ]))
+    # S6-9 弹壳按地面材质（硬地/混凝土沿用上面那条 casing_drop；键表见 scripts/vfx/surface_feel.gd）
+    # 木地板：更闷、尾巴短，再轻轻弹一下
+    _bank["casing_wood"] = _make_stream(_mix([
+        _tone(0.04, 920.0, 80.0, 0.22, 820.0),
+        _noise(0.03, 2400.0, 150.0, 0.22, 200.0),
+        _delayed(_tone(0.03, 960.0, 95.0, 0.1), 0.07),
+    ]))
+    # 瓷砖/玻璃面：脆、亮，连弹两下
+    _bank["casing_tile"] = _make_stream(_mix([
+        _tone(0.05, 1500.0, 55.0, 0.3, 1320.0),
+        _noise(0.02, 7000.0, 230.0, 0.2, 1500.0),
+        _delayed(_tone(0.04, 1560.0, 65.0, 0.16, 1400.0), 0.085),
+        _delayed(_tone(0.03, 1600.0, 80.0, 0.08), 0.15),
+    ]))
+    # 金属面：带余振
+    _bank["casing_metal"] = _make_stream(_mix([
+        _tone(0.14, 2100.0, 24.0, 0.24),
+        _tone(0.1, 3300.0, 30.0, 0.12),
+        _noise(0.02, 7000.0, 200.0, 0.18, 2000.0),
+    ]))
+    # 地毯/草地：几乎只有一声闷“噗”
+    _bank["casing_soft"] = _make_stream(_mix([
+        _brown(0.04, 900.0, 90.0, 0.7),
+        _tone(0.02, 700.0, 140.0, 0.06),
+    ]))
+    # S6-5 弹着点命中声（按表面材质；以前子弹打墙是无声的）
+    _bank["impact_wood"] = _make_stream(_mix([
+        _noise(0.07, 1400.0, 55.0, 0.5, 120.0),
+        _tone(0.06, 210.0, 70.0, 0.35, 150.0),
+    ]))
+    _bank["impact_concrete"] = _make_stream(_mix([
+        _noise(0.05, 5200.0, 90.0, 0.55, 900.0),
+        _delayed(_noise(0.12, 1800.0, 30.0, 0.16, 300.0), 0.012),
+    ]))
+    _bank["impact_metal"] = _make_stream(_mix([
+        _tone(0.22, 2350.0, 18.0, 0.3, 2280.0),
+        _tone(0.18, 3720.0, 24.0, 0.15),
+        _noise(0.02, 7000.0, 200.0, 0.35, 2000.0),
+    ]))
+    _bank["impact_tile"] = _make_stream(_mix([
+        _noise(0.03, 7800.0, 160.0, 0.5, 2400.0),
+        _tone(0.05, 1650.0, 80.0, 0.22, 1400.0),
+        _delayed(_noise(0.05, 6000.0, 70.0, 0.12, 2500.0), 0.02),
+    ]))
+    _bank["impact_glass"] = _make_stream(_mix([
+        _noise(0.02, 9000.0, 200.0, 0.45, 3000.0),
+        _tone(0.12, 4200.0, 35.0, 0.12),
+        _delayed(_tone(0.08, 5300.0, 45.0, 0.08), 0.03),
+        _delayed(_noise(0.1, 8000.0, 40.0, 0.1, 3500.0), 0.02),
+    ]))
+    _bank["impact_fabric"] = _make_stream(_mix([
+        _brown(0.08, 500.0, 45.0, 1.3),
+        _noise(0.03, 1200.0, 120.0, 0.1),
+    ]))
+    _bank["impact_soft"] = _make_stream(_mix([
+        _brown(0.09, 700.0, 40.0, 1.3),
+        _noise(0.05, 2200.0, 70.0, 0.12, 200.0),
     ]))
     # --- 门 ---
     _bank["door_creak"] = _make_stream(_mix([

@@ -1,4 +1,5 @@
 extends SceneTree
+const Catalog=preload("res://scripts/weapons/weapon_attachment_catalog.gd")
 var checks := 0
 var failures: Array[String] = []
 func check(value: bool, text: String) -> void:
@@ -30,7 +31,10 @@ func run() -> void:
             check(hit.visible,model+" rotated axis")
             check((hit.point as Vector3).distance_to(node.to_global(Vector3(0,0.028,-0.00856)))<0.000001,model+" projection")
         node.queue_free()
-    var rail = load("res://assets/models/optics/square_reflex_v1/ak_dustcover_toprail.gltf")
-    check(rail is PackedScene,"rail resource")
+    for id in ["sq01_frameless","sq02_thinframe"]:
+        check(not Catalog.optic_definition(id).is_empty(),id+" registry")
+        var optic:=Catalog.instantiate_optic(id)
+        check(optic!=null,id+" registry instantiate")
+        if optic!=null: optic.free()
     print("SQUARE_REFLEX_TEST_DONE ",JSON.stringify({"checks":checks,"failed":failures.size(),"failures":failures,"engine":Engine.get_version_info().string,"scope":"isolated imported meshes, named interfaces and CPU optical points"}))
     quit(0 if failures.is_empty() else 1)

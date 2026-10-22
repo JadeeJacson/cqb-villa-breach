@@ -1,0 +1,86 @@
+{
+  "scope": "fixed heel/centre vertex patches vs WoodLowerHandguard; engineering screen not visual approval",
+  "fixture": {
+    "heel_ids": [
+      1805,
+      1809,
+      794
+    ],
+    "centre_ids": [
+      455,
+      458,
+      864,
+      867,
+      869,
+      1586,
+      1590,
+      1591,
+      1649
+    ]
+  },
+  "samples": [
+    {
+      "label": "hip",
+      "heel": {
+        "vertices": 3,
+        "min_gap_mm": 52.51487354698108,
+        "median_abs_mm": 58.640526483967044,
+        "p90_abs_mm": 64.34426998724537,
+        "max_abs_mm": 65.77020586306494,
+        "max_pen_mm": 0.0
+      },
+      "centre": {
+        "vertices": 9,
+        "min_gap_mm": 9.69927946119004,
+        "median_abs_mm": 22.247161682634257,
+        "p90_abs_mm": 33.77860740004075,
+        "max_abs_mm": 35.257585351014534,
+        "max_pen_mm": 0.0
+      },
+      "palm_pen_mm": 0.7611556679199544,
+      "contact_pass": false
+    },
+    {
+      "label": "mid",
+      "heel": {
+        "vertices": 3,
+        "min_gap_mm": 52.515719753412974,
+        "median_abs_mm": 58.64130911345316,
+        "p90_abs_mm": 64.34500821890757,
+        "max_abs_mm": 65.77093299527117,
+        "max_pen_mm": 0.0
+      },
+      "centre": {
+        "vertices": 9,
+        "min_gap_mm": 9.699783118709675,
+        "median_abs_mm": 22.24771801168439,
+        "p90_abs_mm": 33.779305729696794,
+        "max_abs_mm": 35.258175795003865,
+        "max_pen_mm": 0.0
+      },
+      "palm_pen_mm": 0.760792520893575,
+      "contact_pass": false
+    },
+    {
+      "label": "ads",
+      "heel": {
+        "vertices": 3,
+        "min_gap_mm": 52.51656120867876,
+        "median_abs_mm": 58.64219771687223,
+        "p90_abs_mm": 64.34584273110414,
+        "max_abs_mm": 65.77175398466211,
+        "max_pen_mm": 0.0
+      },
+      "centre": {
+        "vertices": 9,
+        "min_gap_mm": 9.700549281512098,
+        "median_abs_mm": 22.248369118235114,
+        "p90_abs_mm": 33.780242942382316,
+        "max_abs_mm": 35.25911581377945,
+        "max_pen_mm": 0.0
+      },
+      "palm_pen_mm": 0.7605308380560131,
+      "contact_pass": false
+    }
+  ]
+}

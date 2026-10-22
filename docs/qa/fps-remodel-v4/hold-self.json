@@ -1,0 +1,75 @@
+{
+  "scope": "Actual skinned-triangle thumb self-intersection screen, NOT prop clearance.\nReports thumb vs other digits and non-adjacent palm, excluding shared topology.\nOpen/near-coplanar grazing contacts are not an exhaustive anatomical/collision proof.",
+  "samples": [
+    {
+      "label": "hip",
+      "sides": {
+        "L": {
+          "thumb_vs_other_digits_crossings": 0,
+          "thumb_vs_nonadjacent_palm_crossings": 0,
+          "pairs_first20": {
+            "digits": [],
+            "palm": []
+          },
+          "passed": true
+        },
+        "R": {
+          "thumb_vs_other_digits_crossings": 0,
+          "thumb_vs_nonadjacent_palm_crossings": 0,
+          "pairs_first20": {
+            "digits": [],
+            "palm": []
+          },
+          "passed": true
+        }
+      }
+    },
+    {
+      "label": "mid",
+      "sides": {
+        "L": {
+          "thumb_vs_other_digits_crossings": 0,
+          "thumb_vs_nonadjacent_palm_crossings": 0,
+          "pairs_first20": {
+            "digits": [],
+            "palm": []
+          },
+          "passed": true
+        },
+        "R": {
+          "thumb_vs_other_digits_crossings": 0,
+          "thumb_vs_nonadjacent_palm_crossings": 0,
+          "pairs_first20": {
+            "digits": [],
+            "palm": []
+          },
+          "passed": true
+        }
+      }
+    },
+    {
+      "label": "ads",
+      "sides": {
+        "L": {
+          "thumb_vs_other_digits_crossings": 0,
+          "thumb_vs_nonadjacent_palm_crossings": 0,
+          "pairs_first20": {
+            "digits": [],
+            "palm": []
+          },
+          "passed": true
+        },
+        "R": {
+          "thumb_vs_other_digits_crossings": 0,
+          "thumb_vs_nonadjacent_palm_crossings": 0,
+          "pairs_first20": {
+            "digits": [],
+            "palm": []
+          },
+          "passed": true
+        }
+      }
+    }
+  ],
+  "passed": true
+}

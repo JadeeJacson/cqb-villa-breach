@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-21",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "branch": "feat/character-tactical-p4-20261021",
+  "validated_head": "61276c28a4b91ea37971eb309dbe22458c62d03c",
+  "scoped_status": "PASS",
+  "scoped": {
+    "p4": {
+      "checks": 20,
+      "failures": 0
+    },
+    "p5": {
+      "checks": 14,
+      "failures": 0
+    },
+    "p6": {
+      "checks": 1008,
+      "failures": 0
+    },
+    "character_regression": {
+      "checks": 854,
+      "failures": 0
+    },
+    "polish": {
+      "checks": 108,
+      "failures": 0
+    },
+    "legacy_repeat_1": {
+      "checks": 804,
+      "failures": 0
+    },
+    "legacy_repeat_2": {
+      "checks": 804,
+      "failures": 0
+    }
+  },
+  "formal_villa_matrix": {
+    "checks": 626,
+    "failures": 1,
+    "suites_passed": 10,
+    "suites_total": 11,
+    "play_full_mission": {
+      "checks": 27,
+      "failures": 0,
+      "won_cycles": 3
+    },
+    "route_rerun": {
+      "checks": 462,
+      "failures": 0,
+      "sha256": "2ba7ff27ec5c95bd728a7893c37399f59c0a274832c4ef4836a28415e3b31e27"
+    },
+    "classification": "pre-existing static world/navigation nondeterminism; retained red"
+  },
+  "merged": false
+}

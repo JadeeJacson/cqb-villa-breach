@@ -1,0 +1,164 @@
+{
+  "fps": 30,
+  "frames": 108,
+  "scope": "continuous actual Godot render at fixed step; isolated lab, not production gameplay or target-hardware fps",
+  "actions": {
+    "9": {
+      "action": "reload",
+      "result": {
+        "ok": true,
+        "pending": false
+      }
+    }
+  },
+  "solver_failures": [],
+  "request_failures": [],
+  "case": "actual rendered tactical reload, default smooth motion 1.0x; new thumb and hip framing",
+  "duration_seconds": 3.6,
+  "final_state": {
+    "amount": 0.0,
+    "contact_error": {
+      "L": 2.67495551042884e-07,
+      "R": 2.47668765496201e-07
+    },
+    "frame": 107,
+    "mag_world": {
+      "A": [
+        -0.129999995231628,
+        1.22000002861023,
+        2.74000000953674
+      ],
+      "B": [
+        0.0453786626458168,
+        1.42869257926941,
+        2.77133059501648
+      ],
+      "C": [
+        -0.0299999937415123,
+        1.22000002861023,
+        2.74799990653992
+      ]
+    },
+    "motion_clock": 3.56666666666666,
+    "motion_strength": 1.0,
+    "phase": "ready",
+    "reload_t": 0.0,
+    "rules": {
+      "chamber": 1,
+      "location": {
+        "A": "pouch:0",
+        "B": "weapon",
+        "C": "pouch:2"
+      },
+      "plan": [],
+      "rounds": {
+        "A": 12,
+        "B": 30,
+        "C": 30
+      },
+      "slots": [
+        "A",
+        "",
+        "C"
+      ],
+      "state": "idle",
+      "token": 3,
+      "total": 73
+    },
+    "support_goal_error_m": 2.67419352439902e-07,
+    "time": 3.56666666666667
+  },
+  "phase_samples": [
+    {
+      "frame": 0,
+      "time": 0.0,
+      "phase": "ready",
+      "support_goal_error_m": 5.05543482631765e-07,
+      "contact_error": {
+        "L": 5.04474314766412e-07,
+        "R": 2.52111618692652e-07
+      }
+    },
+    {
+      "frame": 12,
+      "time": 0.4,
+      "phase": "reach_magazine",
+      "support_goal_error_m": 2.69150604026436e-07,
+      "contact_error": {
+        "L": 0.0,
+        "R": 2.3853496600168e-07
+      }
+    },
+    {
+      "frame": 24,
+      "time": 0.8,
+      "phase": "rock_out",
+      "support_goal_error_m": 2.83122062683105e-07,
+      "contact_error": {
+        "L": 0.0,
+        "R": 2.46686227001192e-07
+      }
+    },
+    {
+      "frame": 36,
+      "time": 1.2,
+      "phase": "stow_old",
+      "support_goal_error_m": 4.60009260905281e-07,
+      "contact_error": {
+        "L": 0.0,
+        "R": 3.39226488677014e-07
+      }
+    },
+    {
+      "frame": 48,
+      "time": 1.6,
+      "phase": "reach_pouch",
+      "support_goal_error_m": 1.8797328493747e-06,
+      "contact_error": {
+        "L": 0.0,
+        "R": 3.4012532523775e-07
+      }
+    },
+    {
+      "frame": 60,
+      "time": 2.0,
+      "phase": "bring_new",
+      "support_goal_error_m": 9.3021924385539e-07,
+      "contact_error": {
+        "L": 0.0,
+        "R": 5.36441802978516e-07
+      }
+    },
+    {
+      "frame": 72,
+      "time": 2.4,
+      "phase": "rock_in",
+      "support_goal_error_m": 2.89328227154328e-07,
+      "contact_error": {
+        "L": 0.0,
+        "R": 2.38883785641519e-07
+      }
+    },
+    {
+      "frame": 84,
+      "time": 2.8,
+      "phase": "return_support",
+      "support_goal_error_m": 7.45058059692383e-08,
+      "contact_error": {
+        "L": 0.0,
+        "R": 2.63312415427208e-07
+      }
+    },
+    {
+      "frame": 96,
+      "time": 3.2,
+      "phase": "ready",
+      "support_goal_error_m": 3.39330028964469e-07,
+      "contact_error": {
+        "L": 3.38489314799517e-07,
+        "R": 8.19563865661621e-08
+      }
+    }
+  ],
+  "visual_status": "framing/return path reviewed on selected actual frames; not complete self-collision/anatomy or production approval"
+}

@@ -24,7 +24,9 @@ func run() -> void:
     var g:Dictionary=gates.get("reload",{})
     rules_unit()
     var cam=Camera3D.new();root.add_child(cam);cam.position=Vector3(0,1.62,3)
-    view=load("res://scripts/fps/ak/fps_ak_reload_view.gd").new();view.automatic=false;cam.add_child(view)
+    var view_path=OS.get_environment("CQB_FPS_RELOAD_VIEW")
+    if view_path.is_empty():view_path="res://scripts/fps/ak/fps_ak_reload_view.gd"
+    view=load(view_path).new();view.automatic=false;cam.add_child(view)
     await process_frame
     check("view ready",view.failure.is_empty(),view.failure)
     hands_static()

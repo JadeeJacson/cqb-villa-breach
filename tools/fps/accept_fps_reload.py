@@ -7,7 +7,7 @@ Graphics (real continuous capture) and the surface audit are separate steps; the
 import argparse,pathlib,shutil,json,os,subprocess,re,hashlib
 ERROR=re.compile(r'SCRIPT ERROR|Parse Error|Compile Error|^ERROR:',re.M)
 FILES=['scripts/weapons/labs/realistic_weapon_asset.gd','scripts/characters/ak_integration/ak_contact_ik.gd','tests/verify_fps_reload.gd','docs/qa/fps-hands-reload/gates.json','scenes/labs/fps_ak_reload_lab.tscn']
-GROUPS=[('assets/models/weapons/realism_v1/ak',('.gltf','.json')),('assets/models/optics/square_reflex_v1',('.gltf','.json','.tscn')),('assets/fps/ak',('.gltf','.json','.gltf.import')),('scripts/fps/ak',('.gd','.gdshader')),('scripts/optics',('.gd','.gdshader'))]
+GROUPS=[('assets/models/weapons/realism_v1/ak',('.gltf','.json')),('assets/models/optics/square_reflex_v1',('.gltf','.json','.tscn')),('assets/fps/ak',('.gltf','.json','.gltf.import')),('scripts/fps/ak',('.gd','.gdshader')),('scripts/fps/motion',('.gd',)),('scripts/optics',('.gd','.gdshader'))]
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--project',type=pathlib.Path,default=pathlib.Path('.'));p.add_argument('--godot',required=True);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
     src=a.project.resolve();out=a.output.resolve()

@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 24.2.6 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-1.366333, 0.004, 0.056441)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(1.031862, 0.004, 0.060466)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(1.031862, 0.004, 0.060466)
+AFTERMATH_STOP reason=timeout_forced pool=true center=(-1.458336, 0.004, 0.120221)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(-1.424917, 0.004, 0.08221)
+AFTERMATH_STOP reason=presentation_settled pool=true center=(1.031862, 0.004, 0.060466)
+RELEASE_SHOWCASE_RESULT [{"ray_hits":2,"seed":100,"states":[{"choice":{},"pool":true,"reason":"presentation_settled","state":"frozen"},{"choice":{"delay":0.103900238871574,"gain":0.769230762176965,"knee":0.0425880178809166,"lateral_deg":12.3680000305176,"lean":0.900970339775085,"roll":-0.0934686660766602,"seed":100,"support_left":false,"waist":0.0972022265195847},"pool":true,"reason":"presentation_settled","state":"frozen"}]},{"ray_hits":2,"seed":101,"states":[{"choice":{},"pool":true,"reason":"presentation_settled","state":"frozen"},{"choice":{"delay":0.108443379402161,"gain":0.769230762176965,"knee":0.035098273307085,"lateral_deg":14.2749242782593,"lean":0.166486263275146,"roll":-0.216548204421997,"seed":101,"support_left":true,"waist":0.0727325081825256},"pool":true,"reason":"timeout_forced","state":"frozen"}]},{"ray_hits":2,"seed":102,"states":[{"choice":{},"pool":true,"reason":"presentation_settled","state":"frozen"},{"choice":{"delay":0.0862726718187332,"gain":0.769230762176965,"knee":0.0732074528932571,"lateral_deg":15.6368160247803,"lean":-0.541945338249207,"roll":0.526221990585327,"seed":102,"support_left":false,"waist":0.060767401009798},"pool":true,"reason":"presentation_settled","state":"frozen"}]}]

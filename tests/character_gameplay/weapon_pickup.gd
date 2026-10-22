@@ -137,7 +137,7 @@ func run() -> void:
     clear(stranded)
     Effects.level_root=null
     for i in 4:await get_tree().process_frame
-    print("[WEAPON-PICKUP] checks=%d failed=%d"%[checks,failed]);get_tree().quit(failed)
+    print("[WEAPON-PICKUP] checks=%d failed=%d"%[checks,failed]);AudioManager.request_quit(failed)
 var shot_violation:=false
 func ok_not_shoot(e:Enemy) -> void:
     if e._rig.weapon_aligned(Vector3(0,1,-5)):shot_violation=true

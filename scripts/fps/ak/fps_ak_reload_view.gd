@@ -4,8 +4,12 @@ extends "res://scripts/fps/ak/fps_ak_view.gd"
 ## Not wired to production Player / ammo / Enemy / Buddy / Hitboxes.
 const Rules=preload("res://scripts/fps/ak/fps_reload_rules.gd")
 const Timeline=preload("res://scripts/fps/ak/fps_reload_timeline.gd")
+const ReloadMotion=preload("res://scripts/fps/ak/fps_ak_reload_motion.gd")
+const Presentation=preload("res://scripts/fps/ak/fps_ak_presentation.gd")
+const SUPPORT_PATH:="res://assets/fps/ak/hands_v3/support_grip.json"
 const HandPose=preload("res://scripts/fps/ak/fps_hand_pose.gd")
-const SHAPES_PATH:="res://assets/fps/ak/hands_v2/grip_shapes.json"
+const HandAction=preload("res://scripts/fps/ak/fps_hand_action.gd")
+const SHAPES_PATH:="res://assets/fps/ak/hands_v3/grip_shapes.json"
 ## Pouch slots (view space, below/left of the frame like a belt/chest pouch row).
 ## Magazines ride top-down (floor plate up, front toward the body) so the hand comes from above.
 const POUCH_ORIGIN:=Vector3(-0.13,-0.40,-0.26)
@@ -15,8 +19,13 @@ const CONVERGE_SECONDS:=0.10
 ## Palm-centre offset from the magazine centreline (left face at x=-0.0185); solved against the
 ## shell so the glove does not sink into the held magazine (stage-3 surface audit).
 const PALM_OUT_X:=-0.046
+## 0 disables the preview, 0.55 is restrained, 1.0 is the stronger review preset.
+@export_range(0.0,2.0,0.05) var motion_strength:=1.0
+var motion_clock:=0.0
 var rules:=Rules.new()
 var shapes:Dictionary={}
+var support_profile:Dictionary={}
+var support_reference_pose:Dictionary={} # authored closed grip, independent of ADS transition
 var standoff:={"R":Vector3.ZERO,"L":Vector3.ZERO}
 var refine_hands:=true
 var distribute:=true
@@ -26,6 +35,8 @@ var hand_socket:Node3D
 var hold:Transform3D              # wrist goal expressed in the magazine frame
 var palm_local:Vector3
 var reload_t:=0.0
+const TRIGGER_CURL_DEG:=[12.0,18.0,12.0]   # 【实验】扳机手指满扣时三节的卷曲角（度）
+var trigger_pull:=0.0                  # 【实验】0..1，导演每帧写入；0 = 不介入
 var rate:=0.0                     # 1 forward, -CANCEL_RATE reverse, 0 idle
 var paused:=false
 var pending_begin:=false
@@ -38,18 +49,33 @@ var twist_report:={"R":{},"L":{}}
 var support_goal_error:=0.0
 var last_phase:="ready"
 var magazine_node:Node3D      # held magazine (surface-audit hook)
+## 手部动作叠加（投掷/互动/检视）：导演每帧写入 {"a":动作枚举,"p":进度0..1}；空字典=不介入。
+var hand_action:Dictionary={}
+var prop_kind:="frag"             # 手雷道具外观："frag" / "flash"
+var hand_prop:MeshInstance3D
+## 肘部极向量（视图空间）：决定肘往哪边撑。左手握护木时肘要下沉，前臂才会从画面左下斜着伸向护木
+var pole_offset:={"R":Vector3(0.48,-0.47,-0.20),"L":Vector3(-0.48,-0.47,-0.20)}
 
 func _get_arms_asset() -> String:
-    return "res://assets/fps/ak/square_ads/arms_ads.gltf"
+    return "res://assets/fps/ak/hands_v3/arms_ads.gltf"
 
 func _ready() -> void:
     super._ready()
     if not failure.is_empty():return
+    # Manual ADS sampling plus custom grip layers must start from a clean authored
+    # reference, not the previously modified bone pose. Only off-gun blend releases it.
+    animation.seek(ADS_SECONDS,true)
+    for i in skeleton.get_bone_count():
+        var bone:=skeleton.get_bone_name(i)
+        if bone.ends_with(".L") and (bone.begins_with("finger") or bone.begins_with("metacarpal")):
+            support_reference_pose[i]=skeleton.get_bone_pose_rotation(i)
+    animation.seek(amount*ADS_SECONDS,true)
     shapes=HandPose.load_shapes(SHAPES_PATH)
     for side in ["R","L"]:
         var key="grip_"+side
         var s:Array=shapes.get("standoff_wrist_local_m",{}).get(key,[0,0,0])
         standoff[side]=Vector3(s[0],s[1],s[2])
+    if FileAccess.file_exists(SUPPORT_PATH):support_profile=JSON.parse_string(FileAccess.get_file_as_string(SUPPORT_PATH))
     _build_hold()
     _build_magazines()
     rules.ownership_changed.connect(_on_ownership)
@@ -151,6 +177,7 @@ func cancel_reload() -> Dictionary:
     return r
 
 func reset_demo() -> void:
+    motion_clock=0.0
     rate=0.0;reload_t=0.0;paused=false;pending_begin=false;attempt={};settle.clear()
     rules.reset()
     sample(amount)
@@ -163,15 +190,19 @@ func advance(delta:float) -> void:
     if paused:sample(amount);return
     if pending_begin and rate==0.0:
         if amount>0.0:
+            motion_clock+=delta
             sample(move_toward(amount,0.0,delta/ADS_SECONDS));return
         var b:=rules.begin()
         pending_begin=false
         if b.ok:attempt=b;rate=1.0;reload_t=0.0
     if rate==0.0:
+        motion_clock+=delta
         sample(move_toward(amount,1.0 if wants_ads else 0.0,delta/ADS_SECONDS));return
     _step_timeline(delta)
 
 func _step_timeline(delta:float) -> void:
+    var clock_start:=motion_clock
+    var time_start:=reload_t
     var target:=reload_t+delta*rate
     if rate>0:target=minf(target,Timeline.T_END)
     else:target=maxf(target,0.0)
@@ -179,11 +210,13 @@ func _step_timeline(delta:float) -> void:
     # transfers happen at the authored pose regardless of frame rate.
     for m in Timeline.crossed(reload_t,target):
         _settle_tick(maxf(0.0,absf(float(m[1])-reload_t)/maxf(absf(rate),0.0001)))
+        motion_clock=clock_start+absf(float(m[1])-time_start)/maxf(absf(rate),0.0001)
         reload_t=m[1];_pose(0.0,reload_t)
         var event:String=m[0] if rate>0 else Rules.INVERSE.get(m[0],"")
         if event!="":_request(event)
     _settle_tick(absf(target-reload_t)/maxf(absf(rate),0.0001))
     reload_t=target
+    motion_clock=clock_start+delta
     if rate<0 and reload_t<=0.0:
         _request("reload_abort");rate=0.0;reload_t=0.0
     elif rate>0 and reload_t>=Timeline.T_END:
@@ -192,7 +225,7 @@ func _step_timeline(delta:float) -> void:
 
 func _request(event:String) -> void:
     var r:=rules.request(attempt.get("token",-1),event)
-    event_log.append({"event":event,"t":reload_t,"ok":r.ok,"reason":r.get("reason","")})
+    event_log.append({"event":event,"t":reload_t,"motion_clock":motion_clock,"ok":r.ok,"reason":r.get("reason","")})
     if not r.ok:request_failures.append("%s@%.3f:%s"%[event,reload_t,r.reason])
 
 func _settle_tick(dt:float) -> void:
@@ -223,18 +256,35 @@ func _pose(ads:float,t:float) -> void:
     amount=ads
     animation.seek(amount*ADS_SECONDS,true)
     skeleton.force_update_all_bone_transforms()
+    var ho:=HandAction.sample(hand_action) if rate==0.0 else {}
+    var open_l:float=float((ho.get("L",{}) as Dictionary).get("open",0.0))
+    var open_r:float=float((ho.get("R",{}) as Dictionary).get("open",0.0))
     if refine_hands:
+        var on_gun:=1.0-_support_off_weight(t)
+        for i in support_reference_pose:
+            skeleton.set_bone_pose_rotation(i,skeleton.get_bone_pose_rotation(i).slerp(support_reference_pose[i],on_gun))
+        skeleton.force_update_all_bone_transforms()
         var weights:={"grip_R":1.0}
         weights.merge(support_shape_weights(t))
         HandPose.apply_shapes(skeleton,shapes.get("shapes",{}),weights)
-    weapon.transform=weapon_pose(amount)*Timeline.weapon_offset(t)
+        HandPose.open_hand(skeleton,"R",open_r)   # 手部动作叠加：松手/平手（0 = 不介入）
+        HandPose.open_hand(skeleton,"L",open_l)
+        if trigger_pull>0.0001 and open_r<=0.0:HandPose.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],TRIGGER_CURL_DEG,trigger_pull)   # 【实验】扳机手指
+    weapon.transform=Presentation.pose(amount)*Timeline.weapon_offset(t)*ReloadMotion.sample(t,motion_strength)*ReloadMotion.hold(motion_clock,ads,t,motion_strength)
     for side in ["R","L"]:
         var target=Asset.find_named(weapon,"WPN_Grip_R" if side=="R" else "WPN_Support_L").global_position
         var basis: Basis=weapon.global_basis*reference[side]
         var c:Vector3=contact[side]-(standoff[side] if refine_hands else Vector3.ZERO)
+        if side=="L" and refine_hands and not support_profile.is_empty():
+            var q:Array=support_profile.wrist_weapon_quaternion_xyzw
+            basis=weapon.global_basis*Basis(Quaternion(q[0],q[1],q[2],q[3]))
+            var p:Array=support_profile.wrist_weapon_origin_m
+            var local_wrist:=Vector3(p[0],p[1],p[2])
+            c=basis.inverse()*(target-weapon.to_global(local_wrist))
         var goal=Transform3D(basis,target-basis*c)
         if side=="L":goal=_support_goal(goal,t)
-        var pole=to_global(Vector3(0.48 if side=="R" else -0.48,-0.47,-0.20))
+        if ho.has(side):goal=HandAction.apply_goal(self,goal,ho[side])
+        var pole=to_global(pole_offset[side])
         var result=IK.solve(skeleton,side,goal,pole)
         if not result.ok:
             var label="%s at %.4f/t%.3f: %s"%[side,amount,t,str(result)]
@@ -242,11 +292,31 @@ func _pose(ads:float,t:float) -> void:
         if distribute and refine_hands:twist_report[side]=HandPose.distribute_twist(skeleton,side,goal.basis)
         var wrist_xf:=IK.world(skeleton,skeleton.find_bone("wrist."+side))
         if side=="L":support_goal_error=wrist_xf.origin.distance_to(goal.origin)
-        contact_error[side]=(wrist_xf*c).distance_to(target) if (side=="R" or _support_off_weight(t)<=0.0) else 0.0
+        contact_error[side]=(wrist_xf*c).distance_to(target) if ((side=="R" or _support_off_weight(t)<=0.0) and not ho.has(side)) else 0.0
     if hand_socket!=null:hand_socket.global_transform=IK.world(skeleton,skeleton.find_bone("wrist.L"))
+    _update_hand_prop(bool(ho.get("prop",false)))
     magazine_node=mags.get(rules.held_magazine())
     last_phase=Timeline.phase(t) if rate!=0.0 else ("ready" if amount<1 else "ads")
     update_optic()
+
+## 投掷时右手里的手雷（占位几何：圆柱 + 保险环），只在“摸到雷 → 出手”之间可见。
+func _update_hand_prop(show:bool) -> void:
+    if hand_prop==null:
+        if not show:return
+        hand_prop=MeshInstance3D.new();hand_prop.name="HandGrenadeProp"
+        var cyl:=CylinderMesh.new();cyl.top_radius=0.026;cyl.bottom_radius=0.026;cyl.height=0.085;hand_prop.mesh=cyl
+        hand_prop.layers=1<<9
+        add_child(hand_prop)
+    if hand_prop.get_meta("kind","")!=prop_kind:
+        var mat:=StandardMaterial3D.new()
+        mat.albedo_color=Color("4a5a3a") if prop_kind=="frag" else Color("8d9199")
+        mat.roughness=0.7
+        hand_prop.material_override=mat
+        hand_prop.set_meta("kind",prop_kind)
+    hand_prop.visible=show
+    if show:
+        # 握在右手掌心：腕骨局部 +Y=指向、-X=掌心朝向（沙箱实测：指尖卷向 -X），轴线横跨手掌（Z）
+        hand_prop.global_transform=IK.world(skeleton,skeleton.find_bone("wrist.R"))*Transform3D(Basis.from_euler(Vector3(PI*0.5,0,0)),Vector3(-0.045,0.085,0.0))
 
 func _mag_world_on_path(t:float) -> Dictionary:
     var p:=Timeline.mag_weapon_path(t)

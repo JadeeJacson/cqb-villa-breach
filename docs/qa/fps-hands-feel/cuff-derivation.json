@@ -1,0 +1,25 @@
+{
+  "format": "cqb-cuff-weight-derivation-v1",
+  "source": "assets/fps/ak/square_ads/arms_ads.gltf",
+  "source_sha256": "274c232e486ef87a7d12bec5b18cfd4a3b7535aef1a8d70d67680fee4963d311",
+  "output_sha256": "52495edbc7be8a3bfd75e50e492f3ef8df5ac3b57ebd47d0a1ddf41f70d6e470",
+  "counts": {
+    "R": {
+      "changed_vertices": 169,
+      "rigid_cuff_vertices": 120
+    },
+    "L": {
+      "changed_vertices": 167,
+      "rigid_cuff_vertices": 118
+    }
+  },
+  "rigid_anchor": "lowerarm02",
+  "rigid_last_mm": 55,
+  "transition_mm": 65,
+  "changed_binary_channels": [
+    "FPS_Sleeves.JOINTS_0",
+    "FPS_Sleeves.WEIGHTS_0"
+  ],
+  "all_other_binary_bytes_unchanged": true,
+  "rest_nodes_animations_unchanged": true
+}

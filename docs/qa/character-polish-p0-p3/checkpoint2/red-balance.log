@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+PICKUP FAIL pickup back bend distributed; largest single spine joint below 46deg (70.00)
+PICKUP OK distributed posture still reaches original prop and completes: 
+PICKUP OK planted forward support foot stable during reach/grasp (0.0000m)
+PICKUP OK no bone scaling to fake reach
+[PICKUP-BALANCE] checks=4 failed=1 max_spine_deg=70.000 max_gaze_step_deg=76.163 support_drift=0.00000

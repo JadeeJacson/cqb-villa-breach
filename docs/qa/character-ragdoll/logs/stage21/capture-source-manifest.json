@@ -1,0 +1,21 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "physics_hz": 60,
+  "capture_every_steps": 6,
+  "gif_fps": 10,
+  "round_seeds": [
+    100,
+    101,
+    102
+  ],
+  "same_standing_pose_and_frontal_ray": true,
+  "weapon_seed_matched_per_round": true,
+  "files": {
+    "scripts/characters/ragdoll/death_release.gd": "e01e1f5fe584ca4bcc8158da338bd30e0029e5f865ca157d9f1ba18d058ab9c9",
+    "scripts/characters/ragdoll/death_release_showcase.gd": "0ebc540cfb675ccbdc535a78bbb5fb12808b3e03f88c1e3194232f712c430b9a",
+    "scripts/characters/ragdoll/death_showcase.gd": "514e537e1487a4c5bfbb2ea876d9115d45e05ffe0d748ac7cb343593693f6b74",
+    "scripts/characters/ragdoll/character_ragdoll.gd": "5866141bd9fa49cefb9c6858f658aa2e51bc3a86c80edbcdb6b0fb02a639f189",
+    "scripts/characters/ragdoll/death_presenter.gd": "5aa216fb015288d8f63285c7d10b6cfb50f2d2c3650ba7d68f56d8c64cd98c1c",
+    "data/characters/ragdoll_v2.json": "c3edc60f30e7ba2246330f979cc9cd0a6c5ce6be5e01d90c32bc39a6d7ce3561"
+  }
+}

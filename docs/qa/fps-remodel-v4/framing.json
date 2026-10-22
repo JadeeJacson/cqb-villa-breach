@@ -1,0 +1,40 @@
+{
+ "fov_degrees": 75.0,
+ "projected_normalized": {
+  "barrel_direction_vanishing": [
+   0.482912242412567,
+   0.513048112392426
+  ],
+  "front_sight": [
+   0.526680588722229,
+   0.574486792087555
+  ],
+  "muzzle": [
+   0.526731610298157,
+   0.612589180469513
+  ],
+  "rail_last_tooth": [
+   0.815507054328918,
+   0.846815645694733
+  ],
+  "rail_rear": [
+   0.847736716270447,
+   0.918737769126892
+  ]
+ },
+ "scope": "actual lab Camera3D projection; visibility separately inspected in screenshot",
+ "viewport": [
+  1280,
+  720
+ ],
+ "comparison": {
+  "reference": "rail_rear; yaw changes other projected points by different amounts",
+  "before_normalized_x": 0.7227362611681506,
+  "after_normalized_x": 0.847736716270447,
+  "delta_screen_width": 0.1250004551022964,
+  "delta_pixels_at_1280": 160.0005825309394,
+  "hip_yaw_rad": 0.046586296,
+  "world_or_vm_fov_changed": false,
+  "ADS_endpoint_changed": false
+ }
+}

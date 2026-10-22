@@ -1,0 +1,72 @@
+{
+  "algorithm": "rotation-only analytic two-link reach; restrained source thumb; distal along guard; root axial roll counter-rotated at child to preserve distal pose",
+  "reference_local_rotations": {
+    "finger1-1.L": [
+      0.3132931207005182,
+      0.9305277649569357,
+      0.10816989130655275,
+      0.15577170054232964
+    ],
+    "finger1-2.L": [
+      -0.43090541817434125,
+      -0.025536047109843373,
+      0.10950666411623951,
+      0.8953640240701263
+    ],
+    "finger1-3.L": [
+      -0.059398918491646885,
+      0.016509034097561884,
+      0.012622999275951133,
+      0.9980179430832384
+    ]
+  },
+  "target_local_rotations": {
+    "finger1-1.L": [
+      0.14189837228232363,
+      0.8415742186237873,
+      0.5188933821033503,
+      0.048657105451227374
+    ],
+    "finger1-2.L": [
+      0.7500977114891372,
+      -0.2764257950629668,
+      -0.196500772430637,
+      0.5677411743277399
+    ],
+    "finger1-3.L": [
+      -0.22248966267083833,
+      -0.053771133787895886,
+      -0.0944518529661714,
+      0.9688582466206268
+    ]
+  },
+  "target_tip_weapon_m": [
+    -0.031,
+    0.09400000000000008,
+    -0.273
+  ],
+  "predicted_tip_centroid_weapon_m": [
+    -0.03090961085015539,
+    0.09384613816946245,
+    -0.2728156251585769
+  ],
+  "tip_x_max_m": -0.017076952181561158,
+  "tip_y_max_m": 0.10728865101151808,
+  "tip_z_bounds_m": [
+    -0.2903806983095517,
+    -0.2574127760880288
+  ],
+  "joint_reach_error_m": 3.2102016686755276e-07,
+  "root_roll_degrees": 30.0,
+  "pole_weapon_m": [
+    -0.04,
+    0.095,
+    -0.235
+  ],
+  "weapon_origin_world_m": [
+    0,
+    1.4854,
+    -0.10344
+  ],
+  "scope": "three thumb rotations only; actual mixed-weight wrist/palm skin must be audited as well as the thumb; visual acceptance is separate"
+}

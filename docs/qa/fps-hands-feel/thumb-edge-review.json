@@ -1,0 +1,62 @@
+{
+  "baseline_commit": "7f545c78aed3f94b33fd78254f6a6cdf1c57621e",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "runtime_scope": "isolated Stage03 lab only; no main merge",
+  "visual_status": "USER_REVIEW_PREVIEW_NOT_FINAL_ANATOMY_APPROVAL",
+  "checks": {
+    "python_tests": 22,
+    "support_profile": 1755,
+    "reload": 4172,
+    "motion_clock": 83,
+    "action_motion": 14646,
+    "all_failed": 0,
+    "frozen_hand_H1_H2_H3_passed": true,
+    "fixed_heel_and_centre_passed": true,
+    "thumb_edge_passed": true
+  },
+  "runtime_file_sha256": {
+    "assets/fps/ak/hands_v3/grip_shapes.json": "c3be33ffab0a748c6271d5f715d037af59633e1cf9f2aa9cf01ae6a49ad15a5a",
+    "scripts/fps/ak/fps_ak_presentation.gd": "fb782c9a7871f4f88ba02f5bb242658c07c6443ce81e08cb7198a78a5c9d49b5",
+    "scripts/fps/ak/fps_ak_reload_lab.gd": "637ab5fd2cacf6359d50827d83c7ad07b293267e4d72dc15759b78e59560eae7",
+    "tools/fps/pose_thumb_to_edge.py": "367fca368b138259069c297b0fa7b0e326b12863b1b79ef895400c0a076d1ac7",
+    "tools/fps/audit_thumb_edge.py": "925563bc9268790cc89a2e04a45ab4d74689805096f6bdd106d7b865d1ddff35",
+    "tools/fps/render_support_review.gd": "810afcf4732455cefae53e9613fd0bd91880f2092d2ec7152fdadc7a2f6b430a",
+    "tests/verify_fps_support_profile.gd": "c94368648d9755499f5627a2dc1f9f98f32e37db913a30583dd02b3f03ffdfc6",
+    "tests/tools/test_thumb_edge_preview.py": "9c274efb06d838095bc66f16b9cf23d73f38e7ab74005c58af2130663a147ed9"
+  },
+  "artifacts_session_only": {
+    "roll-static/first-person.png": {
+      "sha256": "854e9da0d1ddbd5a297e64c68504cbafd11b09a2fb93acd525e38930113ca55c",
+      "bytes": 139932
+    },
+    "roll-close/edge-ads-L-out.png": {
+      "sha256": "e0b93fd5b08bd40fb53a8942212d20147f7fe6b7d7aa2bea7666d5326f66a019",
+      "bytes": 235357
+    },
+    "thumb-edge-final-reload.mp4": {
+      "sha256": "7bf02afb46f122be4213e34faacde492dacad58178e1b2cf0e8c2f25899c0c70",
+      "bytes": 633237
+    }
+  },
+  "known_limits": [
+    "remaining low-poly glove/palm skin folds and original open cuff seams",
+    "existing non-thumb grip/finger self-intersection not redesigned in this checkpoint",
+    "near-edge screen and real-triangle parity do not prove anatomical or complete hand self-collision correctness",
+    "short video covers tactical reload only; cancellation/ADS invariants covered by functional tests, not a new full gameplay film",
+    "no Windows/target-hardware/production full-scene validation"
+  ],
+  "rejected_candidates": [
+    {
+      "case": "near pole without axial compensation",
+      "reason": "thumb-only clear but mixed-weight wrist skin penetrated 3.53mm; frozen 3mm full-hand/palm gate rejected, not relaxed"
+    },
+    {
+      "case": "further-out pole",
+      "reason": "passed full-hand screen but visible sharp root fold; rejected in favour of controlled root axial compensation"
+    },
+    {
+      "case": "thumb-only check is not enough",
+      "reason": "all mixed-weight wrist/palm vertices must also be audited"
+    }
+  ]
+}

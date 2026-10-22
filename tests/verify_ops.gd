@@ -821,4 +821,4 @@ func _finish() -> void:
     # 于是主回归读到 9 名嫌犯，红的全是别人那几条老断言）。与主回归收尾那次 save 同一条纪律。
     GameState.save_settings()
     print("[OPS] 断言 %d 项，失败 %d 项" % [_checks, _errors])
-    get_tree().quit(_errors)
+    AudioManager.request_quit(_errors)

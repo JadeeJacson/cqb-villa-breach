@@ -66,6 +66,12 @@ func _ready() -> void:
         check(textured > 10,"textured surfaces " + family)
         check(triangle_count == int(result["contract"]["triangles"]),"triangle count " + family)
         check(bounds.size.z > .75 and bounds.size.z < 1.05,"game exterior length " + family)
+        if family == "ak":
+            var socket := Asset.find_named(root,"WPN_OpticSocket")
+            var port := Asset.find_named(root,"WPN_EjectionPort")
+            check(socket != null,"AK reusable optic socket")
+            check(port != null,"AK casing ejection anchor")
+            check(port != null and port.basis.x.is_equal_approx(Vector3.RIGHT),"AK casing direction")
         var mag := Asset.find_named(root,"WPN_Magazine")
         var body := Asset.find_named(root,"WPN_Body")
         var grip := Asset.find_named(root,"WPN_MagazineGrip")
@@ -94,6 +100,21 @@ func _ready() -> void:
         check(Asset.validate(root,result["contract"]).is_empty(),"restore real hierarchy " + family)
         summary[family] = {"mesh_count":all.size(),"triangles":triangle_count,"textured_surfaces":textured,"bounds_min":[bounds.position.x,bounds.position.y,bounds.position.z],"bounds_size":[bounds.size.x,bounds.size.y,bounds.size.z]}
         root.free()
+    for optic_id in ["none","sq01_frameless","sq02_thinframe"]:
+        var configured := Asset.instantiate_checked("ak",Asset.BASE,{"optic":optic_id})
+        check(configured.root != null,"AK optic option " + optic_id)
+        if configured.root == null:
+            failures.append_array(configured.failures)
+            continue
+        var socket := Asset.find_named(configured.root,"WPN_OpticSocket")
+        check(socket != null,"socket retained " + optic_id)
+        if optic_id == "none":
+            check(configured.optic == null,"no optic selected")
+            var embedded := Asset.find_named(configured.root,"ReflexWindowTop")
+            check(embedded != null and not embedded.visible,"embedded optic hidden")
+        else:
+            check(configured.optic != null and configured.optic.get_parent() == socket,"shared optic mounted at socket " + optic_id)
+        configured.root.free()
     check(Asset.instantiate_checked("unknown")["root"] == null,"reject unknown family")
     check(Asset.instantiate_checked("ar","res://missing_art")["root"] == null,"reject missing assets without fallback")
     # Actual UI scene and real Input propagation. No character or production state.

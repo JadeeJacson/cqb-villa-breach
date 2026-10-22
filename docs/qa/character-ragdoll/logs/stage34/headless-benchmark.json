@@ -1,0 +1,164 @@
+[
+  {
+    "deadline_probe": {
+      "cycles_over_33ms": 9,
+      "includes_engine_idle_and_scheduling": true,
+      "no_screenshots": true,
+      "samples": 719,
+      "wall_cycle_max_ms": 44.681,
+      "wall_cycle_p50_ms": 13.834,
+      "wall_cycle_p95_ms": 20.784
+    },
+    "deaths": 8,
+    "duplicates_ok": 8,
+    "errors": [],
+    "final": {
+      "active": 0,
+      "active_hard_limit": 12,
+      "active_target": 6,
+      "corpse_limit": 24,
+      "corpses": 0,
+      "pools": 0,
+      "version": 1,
+      "weapons": 0
+    },
+    "finite_bounded": true,
+    "live_owned_nodes": 0,
+    "max_active": 8,
+    "max_kits": 8,
+    "max_nodes": 842,
+    "measurement": "Engine monitor under isolated sandbox; wall interval includes scheduling/capture, NOT target-GPU certification",
+    "memory_after": 29614864.0,
+    "memory_before": 43196282.0,
+    "mid": {
+      "active": 0,
+      "active_hard_limit": 12,
+      "active_target": 6,
+      "corpse_limit": 24,
+      "corpses": 8,
+      "pools": 8,
+      "version": 1,
+      "weapons": 8
+    },
+    "nodes_after": 12.0,
+    "page": 0,
+    "physics_ms_max": 70.768,
+    "physics_ms_p50": 6.143,
+    "physics_ms_p95": 70.768,
+    "reasons": {
+      "budget_grounded": 2,
+      "presentation_settled": 5,
+      "timeout_forced": 1
+    },
+    "requested": 8,
+    "wall_interval_ms_p95": 20.786
+  },
+  {
+    "deadline_probe": {
+      "cycles_over_33ms": 6,
+      "includes_engine_idle_and_scheduling": true,
+      "no_screenshots": true,
+      "samples": 719,
+      "wall_cycle_max_ms": 391.717,
+      "wall_cycle_p50_ms": 13.84,
+      "wall_cycle_p95_ms": 20.795
+    },
+    "deaths": 16,
+    "duplicates_ok": 16,
+    "errors": [],
+    "final": {
+      "active": 0,
+      "active_hard_limit": 12,
+      "active_target": 6,
+      "corpse_limit": 24,
+      "corpses": 0,
+      "pools": 0,
+      "version": 1,
+      "weapons": 0
+    },
+    "finite_bounded": true,
+    "live_owned_nodes": 0,
+    "max_active": 12,
+    "max_kits": 16,
+    "max_nodes": 1688,
+    "measurement": "Engine monitor under isolated sandbox; wall interval includes scheduling/capture, NOT target-GPU certification",
+    "memory_after": 30018240.0,
+    "memory_before": 49082438.0,
+    "mid": {
+      "active": 0,
+      "active_hard_limit": 12,
+      "active_target": 6,
+      "corpse_limit": 24,
+      "corpses": 16,
+      "pools": 12,
+      "version": 1,
+      "weapons": 16
+    },
+    "nodes_after": 12.0,
+    "page": 1,
+    "physics_ms_max": 390.683,
+    "physics_ms_p50": 6.172,
+    "physics_ms_p95": 390.683,
+    "reasons": {
+      "budget_forced": 4,
+      "budget_grounded": 6,
+      "presentation_settled": 6
+    },
+    "requested": 16,
+    "wall_interval_ms_p95": 20.795
+  },
+  {
+    "deadline_probe": {
+      "cycles_over_33ms": 4,
+      "includes_engine_idle_and_scheduling": true,
+      "no_screenshots": true,
+      "samples": 719,
+      "wall_cycle_max_ms": 580.924,
+      "wall_cycle_p50_ms": 13.828,
+      "wall_cycle_p95_ms": 20.775
+    },
+    "deaths": 24,
+    "duplicates_ok": 24,
+    "errors": [],
+    "final": {
+      "active": 0,
+      "active_hard_limit": 12,
+      "active_target": 6,
+      "corpse_limit": 12,
+      "corpses": 0,
+      "pools": 0,
+      "version": 1,
+      "weapons": 0
+    },
+    "finite_bounded": true,
+    "live_owned_nodes": 0,
+    "max_active": 12,
+    "max_kits": 12,
+    "max_nodes": 2316,
+    "measurement": "Engine monitor under isolated sandbox; wall interval includes scheduling/capture, NOT target-GPU certification",
+    "memory_after": 30507708.0,
+    "memory_before": 55218838.0,
+    "mid": {
+      "active": 0,
+      "active_hard_limit": 12,
+      "active_target": 6,
+      "corpse_limit": 12,
+      "corpses": 12,
+      "pools": 12,
+      "version": 1,
+      "weapons": 12
+    },
+    "nodes_after": 12.0,
+    "page": 2,
+    "physics_ms_max": 579.608,
+    "physics_ms_p50": 0.89,
+    "physics_ms_p95": 210.997,
+    "reasons": {
+      "budget_forced": 12,
+      "budget_grounded": 6,
+      "presentation_settled": 6
+    },
+    "requested": 24,
+    "wall_interval_ms_p95": 20.774
+  }
+]

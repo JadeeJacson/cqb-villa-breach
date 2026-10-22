@@ -1,0 +1,14 @@
+{
+  "age": 4.31666666666666,
+  "case": "strafe_right_front_hit",
+  "center": [
+    0.89153778553009,
+    0.00400000018998981,
+    0.349354565143585
+  ],
+  "engine": "4.7.2-stable (official)",
+  "freeze_reason": "presentation_settled",
+  "pool_created": true,
+  "stop_time": 3.73333333333332,
+  "version": 1
+}

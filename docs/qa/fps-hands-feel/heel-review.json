@@ -1,0 +1,41 @@
+{
+  "status": "NOT_VISUALLY_ACCEPTED",
+  "reason": "close-up finger self intersection / harsh skin folds remain; numerical contact passing is not natural-grip acceptance",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "renderer": "Linux Compatibility / Mesa llvmpipe / Xvfb",
+  "motion_disabled_for_static_review": true,
+  "manual_review": [
+    "first-person.png",
+    "canonical-ads-L-out.png",
+    "canonical-ads-L-in.png",
+    "canonical-ads-L-under.png (occluded; not useful contact proof)"
+  ],
+  "protected_unchanged": {
+    "assets/fps/ak/hands_v3/arms_ads.gltf": "52495edbc7be8a3bfd75e50e492f3ef8df5ac3b57ebd47d0a1ddf41f70d6e470",
+    "scripts/fps/ak/fps_ak_view.gd": "867caa058201e2c1125c7035ded659b82939cdf35e254b93df62ef8c332e9aa2",
+    "assets/fps/ak/hands_v2/grip_shapes.json": "a9401d8ec87cf5d3c5e784a3108933c2ccfe50abff89eb90dff7d3f2ef224451",
+    "assets/fps/ak/square_ads/arms_ads.gltf": "274c232e486ef87a7d12bec5b18cfd4a3b7535aef1a8d70d67680fee4963d311"
+  },
+  "images": {
+    "first-person.png": {
+      "bytes": 159407,
+      "sha256": "4fdbed74f1769c08460517558b5ec94cb5b3888ef0dc55b787298b439212927a"
+    },
+    "canonical-ads-L-out.png": {
+      "bytes": 242221,
+      "sha256": "2633c077305f5899645e45917b74362c5c15ff2965d9cbf6a61f7aec2b5af017"
+    },
+    "canonical-ads-L-in.png": {
+      "bytes": 269501,
+      "sha256": "4e98a9dce894d1e24f2b6c6a96447fae7839d461736b1e9bc4357db939941118"
+    }
+  },
+  "tests": {
+    "python": 17,
+    "profile": 1751,
+    "reload": 4172,
+    "motion_clock": 83,
+    "action_motion": 14646,
+    "failures": 0
+  }
+}

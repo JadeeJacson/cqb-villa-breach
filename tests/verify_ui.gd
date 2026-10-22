@@ -42,7 +42,7 @@ func _run() -> void:
     await _screen_results()
     _restore_save()
     print("[UI-TEST] 通过 %d / 共 %d，失败 %d" % [_checks - _errors, _checks, _errors])
-    get_tree().quit(_errors)
+    AudioManager.request_quit(_errors)
 
 
 # ============================================================

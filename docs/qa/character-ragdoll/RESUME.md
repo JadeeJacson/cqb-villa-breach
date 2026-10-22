@@ -1,3 +1,17 @@
+> 当前协作状态核对：2026-10-19T16:43Z，main@93aa2da，PR26已于10:43Z由制作人合并，范围截至阶段12。阶段13/14在Draft PR29继续：https://github.com/JadeeJacson/cqb-villa-breach/pull/29 。历史下文“PR26仍Draft”为当时记录，不是当前状态。后续不要把新提交误当成已合入main，也不要再次尝试转换已合并PR为Draft。
+
+# 最新续接：阶段14统一死亡桥接 / 正式接入准备
+
+先读OPTIMIZATION-14.md。death_presenter集中惯性→掉枪→收尾，仅本地信号，不判HP/投降、不发EventBus；去重死亡请求，lab/external血泊单一所有权。legacy head/torso/limb映射；必须在Enemy清零velocity前保存context。单位27/0，七场景bridge集成49/0，aftermath197/0。新bridge实验室和第三例完整8.6秒GIF实际运行新接口，保留阶段13腿部修复。尚未替换正式方块人/Hitboxes/Effects，需先做HumanoidRig兼容角色适配；正式接线前重读main。后续Draft PR29（PR26已合并至阶段12），数据/data，源码/失败日志/媒体阶段推送。
+
+---
+
+# 最新续接：阶段13左右腿互穿修复
+
+先读OPTIMIZATION-13.md。仅新增左右腿9组自碰撞（含原16组arm共25），同侧关节/跨尸体排除不变，阻尼/质量/限位/profile不变。七例腿代理21/4fail→21/0；第三例最终9.03cm→1.04cm。过滤585/0、收尾35/0、live15/0、掉枪54/0。三份完整8.6秒实际录像，仍有台阶抬腿和轻微穿入。继续统一死亡桥接，正式Enemy等暂不改，后续Draft PR29（PR26已合并至阶段12），数据/data。
+
+---
+
 # 最新续接：阶段12完整死亡收尾 / 观感评审版
 
 制作人要求按大阶段推进，不再让毫米穿插阻塞进度。先读OPTIMIZATION-12.md。新增独立aftermath实验室，保留原physics/profile与原lab；画面静稳0.65秒且有地面支撑可presentation_settled，不冒充natural，4秒timeout安全网不变。最终骨盆位置生成贴地血泊并2秒渐长。新单位197/0、七例集成35/0；回归live15/0、weapon54/0、filters571/0。三份8.6秒真实完整动图：右移2.65秒视觉定格，背向楼梯3.38秒视觉定格，面向下楼4.02秒仍超时。仍有台阶卡腿/抬腿、局部穿插；历史主/arm失败没重跑不声称修复。尚未接生产Effects/Enemy/回放；snapshot仅元数据。代码、日志和媒体推PR26，重要文件/data。阶段收尾展示整体观感后再向正式角色适配推进。

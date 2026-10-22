@@ -1,0 +1,31 @@
+{
+  "blender": "4.5.3 LTS",
+  "modules": [
+    {
+      "file": "core.gltf",
+      "meshes": 27,
+      "triangles": 3888
+    },
+    {
+      "file": "foreend.gltf",
+      "meshes": 9,
+      "triangles": 2160
+    },
+    {
+      "file": "furniture.gltf",
+      "meshes": 4,
+      "triangles": 592
+    },
+    {
+      "file": "sights.gltf",
+      "meshes": 6,
+      "triangles": 708
+    },
+    {
+      "file": "shell.gltf",
+      "meshes": 3,
+      "triangles": 648
+    }
+  ],
+  "editable_source": "external delivery: realistic-shotgun-v1.blend (not committed; no Git LFS path in this environment)"
+}

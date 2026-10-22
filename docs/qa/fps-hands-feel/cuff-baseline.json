@@ -1,0 +1,43 @@
+{
+  "scope": "H3 cuff radial screen only, not a visual/seam/collision acceptance",
+  "threshold": 0.7,
+  "samples": [
+    {
+      "label": "hip",
+      "side": "R",
+      "p10_ratio": 0.7852024065389656,
+      "passed": true
+    },
+    {
+      "label": "hip",
+      "side": "L",
+      "p10_ratio": 0.7360937673747852,
+      "passed": true
+    },
+    {
+      "label": "mid",
+      "side": "R",
+      "p10_ratio": 0.6744831843765142,
+      "passed": false
+    },
+    {
+      "label": "mid",
+      "side": "L",
+      "p10_ratio": 0.7501787807485869,
+      "passed": true
+    },
+    {
+      "label": "ads",
+      "side": "R",
+      "p10_ratio": 0.5680134550870861,
+      "passed": false
+    },
+    {
+      "label": "ads",
+      "side": "L",
+      "p10_ratio": 0.6792792128746222,
+      "passed": false
+    }
+  ],
+  "passed": false
+}
