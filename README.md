@@ -21,7 +21,7 @@ Godot **4.7.2** / GDScript 的 Windows 单机近距离战术游戏。目标是�
 - #53 实验室三层分级 + 实验室 Hub + 白盒启动器 + 武器 roster 实验室。
 - #54 UI 风格重做（夜间机位 / 行动档案）+ 冲突点修复，**未在引擎里跑过**，合并前按 `docs/UI-STYLE-2026-10-22.md` 的“本地验证”走一遍。
 
-**已知未闭环**：历史综合 verify 曾为 804 项 / 3 失败；本轮资源恢复后实际重跑为 786 项 / 15 失败，含旧 FPS/搭档契约及测试释放后访问。严格自然落地与正式任务卡点也未收口，见文末本轮人物记录；不以局部套件通过宣称全游戏通过。
+**已知未闭环**：历史综合 verify 曾为 804 项 / 3 失败；本轮资源恢复后实际重跑为 786 项 / 15 失败，含旧 FPS/搭档契约及测试释放后访问。严格自然落地仍未收口；正式任务测试驱动修正后已连续三轮27/0，见文末本轮人物记录；不以局部套件通过宣称全游戏通过。
 
 制作人要求按新参考图重制人物：保留头盔本体，可省略头盔复杂附件及眼镜；适配当前 164 骨，不换骨架，不直接覆盖生产角色。当前事实、失败证据与兼容门槛见[人物当前状态与重制基准](docs/CHARACTER-CURRENT-STATUS-2026-10-21.md)；其他功能的入口见[功能入口表](docs/FEATURE-MAP.md)。
 
@@ -168,4 +168,4 @@ python3 tests/run_regression.py --godot /path/to/godot \
 
 完整工程已实际通过编译72项、正式角色死亡29项、真实弹道投降受击180项（旧逻辑负对照34失败）、捡枪47项；这取代“仅最小物理夹具”的验证范围，但不等于完整任务验收。手臂自接触改进通过严格28项和受控死亡23套7985项；严格自然落地仍389项/10失败，个别世界碰撞代理峰值仍有风险。身体/武器接触音效接入正式死亡路径，57项通过，音色/Windows实听未验。多人同步死亡仍有激活尖峰，性能不达标。
 
-本轮旧综合verify786项/15失败，含过时FPS/搭档契约与测试释放后访问；正式别墅曾第二轮地下室路线卡住。后续诊断与全次数记录见[长任务计划](docs/qa/character-production-closeout/PLAN.md)、[接触修订](docs/qa/character-production-closeout/CP2-CONTACT-WIP.md)与[正式接触音效](docs/qa/character-production-closeout/CP4-PRODUCTION-AUDIO.md)。默认入口和存档未改，合入不等于全部验收。
+本轮旧综合verify786项/15失败，含过时FPS/搭档契约与测试释放后访问；正式别墅早前路线卡点保留；修正自动测试驱动的真实长按确认/邻门接触过滤后，正式三轮27/0（不是人工试玩/目标GPU验收）。PR63另修腹部初速度采样覆盖，18/0。后续诊断与全次数记录见[长任务计划](docs/qa/character-production-closeout/PLAN.md)、[接触修订](docs/qa/character-production-closeout/CP2-CONTACT-WIP.md)与[正式接触音效](docs/qa/character-production-closeout/CP4-PRODUCTION-AUDIO.md)。默认入口和存档未改，合入不等于全部验收。

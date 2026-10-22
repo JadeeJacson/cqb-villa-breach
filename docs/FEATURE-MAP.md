@@ -45,3 +45,7 @@
 | 真实弹道投降受击与正式尸体压力回归 | `tests/character_gameplay/surrender_hitscan.tscn` / `production_death_stress.tscn` | 下沉反例和修复验证；多人激活尖峰尚在优化，不能称60FPS达标 |
 
 执行计划与所有失败边界：`qa/character-production-closeout/PLAN.md`。人物片段已通过实际Godot软件渲染取帧，非全游戏人工试玩或Windows4060验收。
+
+### 正式自动游玩新增证据
+
+正式别墅三轮任务在测试驱动真实长按确认与邻门接触过滤修正后27/0，三轮实际处置、取证和步行撤离；生产Player/Door/地图未因此改动。不是人工键鼠或Windows4060验收；旧综合verify786/15、严格自然落地389/10仍开放。PR63独立修复腹部spine03初速度采样，18/0；角速度衔接仍待做。详见`qa/character-production-closeout/CP1-NEIGHBOR-DOOR-FORMAL-PASS.md`与`CP-D0-PROFILE-COVERAGE.md`。

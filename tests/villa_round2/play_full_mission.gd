@@ -93,6 +93,10 @@ func clear_door(towards: Vector3=Vector3.INF, allow_open: bool=true) -> bool:
         var v:=d.opening_center()-actor.global_position-Vector3.UP
         if absf(v.y)>.5:continue
         var gap:=Vector2(v.x,v.z).length()
+        # A moving neighbor can be close in XZ (even behind a wall) without
+        # obstructing this path. Do not stop/back away from it preemptively.
+        # Keep handling a genuinely colliding moving leaf via actual contact.
+        if d.is_busy and d!=contact:continue
         if d.is_open and (not allow_open or d!=contact):continue
         if not d.is_open and towards!=Vector3.INF:
             var direction:=towards-actor.global_position;direction.y=0
