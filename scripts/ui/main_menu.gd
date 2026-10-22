@@ -17,6 +17,7 @@ const Ui := preload("res://scripts/ui/ui_kit.gd")
 signal start_requested(daily: bool)
 signal quit_requested
 signal environment_requested
+signal labs_requested
 
 const CX := Ui.FRAME.x * 0.5        # 屏幕中线：所有居中的东西对齐到这一根
 const COL_W := 420.0                # 按钮列宽
@@ -56,6 +57,7 @@ func _ready() -> void:
     _build_title()
     _build_menu()
     _build_environment_entry()
+    _build_labs_entry()
     _build_status()
     _build_help()
     _build_loadout()
@@ -199,6 +201,21 @@ func _build_environment_entry() -> void:
     button.pressed.connect(func() -> void: environment_requested.emit())
     var note := Label.new()
     note.text = "制作中 · 起居翼 · 无完整任务"
+    note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    note.set_meta("cx", 1123.0)
+    Ui.ink(note, Ui.S_TINY, Ui.MUTED, false, 0)
+    box.add_child(note)
+
+
+func _build_labs_entry() -> void:
+    # 第二个侧边入口，叠在「新别墅 · 环境预览」上方：接入中的实验室（见 scripts/lab/lab_registry.gd）。
+    # 不动 environment_requested：art_entry 回归仍用它进入起居翼切片。
+    var box := _col("实验室入口", Vector2(990, 483), Vector2(266, 72), 5)
+    var button := Ui.button(box, "实验室 · 接入中", Ui.S_BODY)
+    button.custom_minimum_size = Vector2(0, 42)
+    button.pressed.connect(func() -> void: labs_requested.emit())
+    var note := Label.new()
+    note.text = "武器候选 · 八方向移动"
     note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     note.set_meta("cx", 1123.0)
     Ui.ink(note, Ui.S_TINY, Ui.MUTED, false, 0)
