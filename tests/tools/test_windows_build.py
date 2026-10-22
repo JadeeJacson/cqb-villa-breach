@@ -35,6 +35,22 @@ class WindowsBuildTests(unittest.TestCase):
         for value in [src.replace('name="Windows Desktop"','name="Other"'),src.replace('binary_format/embed_pck=true','binary_format/embed_pck=false'),src.replace('architecture="x86_64"','architecture="x86_32"')]:
             p=self.root/'bad.cfg';p.write_text(value)
             with self.assertRaises(B.BuildError):B.check_preset(p)
+    def test_template_isolation_copies_both_and_hashes(self):
+        templates=self.root/'templates';templates.mkdir()
+        for name in ['windows_release_x86_64.exe','windows_debug_x86_64.exe']:(templates/name).write_bytes(b'synthetic template')
+        out=self.root/'out';r=B.stage_templates(out,templates)
+        self.assertEqual(len(r),2)
+        for item in r:
+            self.assertEqual(len(item['sha256']),64)
+            self.assertEqual((out/'user/godot/export_templates/4.7.2.stable'/item['file']).read_bytes(),b'synthetic template')
+    def test_missing_templates_fail_before_staging(self):
+        with self.assertRaises(B.BuildError):B.stage_templates(self.root/'out',self.root/'absent')
+        self.assertFalse((self.root/'out').exists())
+    def test_symlink_template_rejected(self):
+        templates=self.root/'templates';templates.mkdir();real=self.root/'real';real.write_bytes(b'template')
+        (templates/'windows_release_x86_64.exe').symlink_to(real)
+        (templates/'windows_debug_x86_64.exe').write_bytes(b'template')
+        with self.assertRaises(B.BuildError):B.stage_templates(self.root/'out',templates)
     def test_output_inside_project_rejected(self):
         with self.assertRaises(B.BuildError):B.build(self.root,self.root/'out','missing')
         self.assertFalse((self.root/'out').exists())

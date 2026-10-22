@@ -9,7 +9,7 @@
 使用官方 Godot 4.7.2 stable 和完全匹配的 Windows 导出模板。先在完整工程跑项目规定的 compile/UI/verify/ops/buddy 等影响面回归并解决失败；本脚本不替代这些游戏测试。模板通过官方来源安装，脚本不自动下载、不索取凭据。
 
 ```bash
-python tools/release/build_windows.py --godot /path/to/Godot_v4.7.2-stable_linux.x86_64 --project /path/to/clean/cqb-villa-breach --output /outside/project/fresh-attempt
+python tools/release/build_windows.py --godot /path/to/Godot_v4.7.2-stable_linux.x86_64 --project /path/to/clean/cqb-villa-breach --templates /path/to/4.7.2.stable --output /outside/project/fresh-attempt
 python -m unittest discover -s tests/tools -p 'test_windows_build.py' -v
 ```
 
@@ -25,3 +25,5 @@ python -m unittest discover -s tests/tools -p 'test_windows_build.py' -v
 - 原生配置测试初次夹具因Variant类型推断失败，改成显式bool后重跑通过；不隐瞒初次错误，也不归因游戏源代码。
 
 原始输出见`docs/qa/cqb-execution-20261023/windows-*`。下一关是恢复完整工程和模板，而不是宣称Windows完成。
+
+模板路径说明：Linux默认查找原XDG_DATA_HOME（或~/.local/share）下godot/export_templates/4.7.2.stable，也可显式--templates。因日志/存档隔离改变XDG_DATA_HOME，脚本会预检并复制官方Windows debug/release x86_64模板到隔离目录、记录SHA256，避免模板被隔离后找不到。新增3个模板隔离门禁单测，本轮工具单测总计46通过。模板单测使用合成文件，不是实际Windows导出。

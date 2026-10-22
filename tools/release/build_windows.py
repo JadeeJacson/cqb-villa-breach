@@ -84,7 +84,22 @@ def run_step(name: str, command: list[str], output: Path, budget: int, env: dict
     if code!=0 or timed_out or errors:raise BuildError(name+' failed; see '+log.name)
     return result
 
-def build(project: Path, output: Path, godot: str) -> dict:
+def stage_templates(output: Path, source: Path | None = None) -> list[dict]:
+    # Isolating XDG_DATA_HOME for saves must not hide installed export templates.
+    source = (source or Path(os.environ.get('XDG_DATA_HOME', str(Path.home()/'.local/share')))/'godot/export_templates/4.7.2.stable').resolve()
+    target=output/'user/godot/export_templates/4.7.2.stable'
+    files=['windows_release_x86_64.exe','windows_debug_x86_64.exe']
+    for name in files:
+        if not (source/name).is_file() or (source/name).is_symlink():
+            raise BuildError('Official Windows template missing: '+str(source/name)+'; use --templates DIR')
+    target.mkdir(parents=True,exist_ok=True)
+    result=[]
+    for name in files:
+        shutil.copyfile(source/name,target/name)
+        result.append(dict(file=name,sha256=hashlib.sha256((target/name).read_bytes()).hexdigest()))
+    return result
+
+def build(project: Path, output: Path, godot: str, templates: Path | None = None) -> dict:
     project=project.resolve();output=output.resolve()
     if output.is_relative_to(project):raise BuildError('Output/logs/saves must be outside the project')
     if output.exists() and any(output.iterdir()):raise BuildError('Use a fresh output directory; old artifacts are not evidence')
@@ -99,6 +114,7 @@ def build(project: Path, output: Path, godot: str) -> dict:
         version=subprocess.check_output([executable,'--version'],text=True,timeout=15).strip()
         if not version.startswith('4.7.2.stable.official.'):raise BuildError('Official Godot 4.7.2 stable required, got '+version)
         report['engine']=version
+        report['templates']=stage_templates(output, templates)
         env=dict(os.environ,GODOT_SILENCE_ROOT_WARNING='1',XDG_DATA_HOME=str(output/'user'))
         report['steps'].append(run_step('import',[executable,'--headless','--path',str(project),'--editor','--import','--quit'],output,600,env))
         if revision(project)!=report['source_revision']:raise BuildError('Source changed during import')
@@ -124,8 +140,8 @@ def build(project: Path, output: Path, godot: str) -> dict:
     return report
 
 def main() -> int:
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--godot',default='godot');p.add_argument('--project',type=Path,default=ROOT);p.add_argument('--output',required=True,type=Path);a=p.parse_args()
-    try:report=build(a.project,a.output,a.godot)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--godot',default='godot');p.add_argument('--project',type=Path,default=ROOT);p.add_argument('--output',required=True,type=Path);p.add_argument('--templates',type=Path,help='Directory containing official 4.7.2 Windows templates (Linux default: XDG_DATA_HOME/godot/export_templates/4.7.2.stable)');a=p.parse_args()
+    try:report=build(a.project,a.output,a.godot,a.templates)
     except BuildError as ex:p.error(str(ex))
     print(json.dumps(report,ensure_ascii=False,indent=2))
     return int(report['status']!='exported_not_runtime_tested')
