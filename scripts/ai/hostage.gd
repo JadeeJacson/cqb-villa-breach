@@ -333,7 +333,7 @@ func take_damage(amount: float, is_head: bool, _from: Vector3,
 
 
 func _sync_blindfold() -> void:
-    if _band == null or not _band.visible:
+    if not is_instance_valid(_band) or not _band.is_visible_in_tree() or not is_instance_valid(_rig.actor):
         return
     var sk: Skeleton3D = _rig.actor.skeleton
     var left := sk.get_bone_global_pose(sk.find_bone("eye.L")).origin

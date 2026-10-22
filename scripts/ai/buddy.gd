@@ -142,6 +142,7 @@ func _can_command(action: int) -> bool:
 var order := Order.FOLLOW
 const REJOIN_DIST := 3.5            # 跟随模式下最多离开玩家多远还允许停下开火
 var is_dead := false
+var _body_pose_tween: Tween
 var hp := 120.0
 var is_downed := false            # 血打空了先躺在地上，来得及救就还活着
 var bleed_left := 0.0             # 倒地之后还剩多少时间
@@ -1259,7 +1260,9 @@ func revive() -> void:
     collision_mask = 1 | 4 | 8
     AudioManager.play_2d("buddy_ack", -6.0)
     _rig.set_pose_named("relaxed")
+    if is_instance_valid(_body_pose_tween):_body_pose_tween.kill()
     var tw := create_tween()
+    _body_pose_tween=tw
     tw.set_parallel(true)
     tw.tween_property(_visual, "rotation:x", 0.0, 0.35)
     tw.tween_property(_visual, "position:y", 0.0, 0.35)
@@ -1268,6 +1271,7 @@ func revive() -> void:
 func _die() -> void:
     if is_dead:return
     _command_end("failed", "buddy_dead")
+    if is_instance_valid(_body_pose_tween):_body_pose_tween.kill()
     var hit_position:=_rig.point_of("Chest")
     var presented:bool=_rig.present_death(hit_position,-global_basis.z,"torso",false,hash(str(get_path())+":bleedout"))
     is_dead = true
@@ -1283,7 +1287,9 @@ func _die() -> void:
 func _fall() -> void:
     # 先摆姿势再转根节点：手足收拢，倒下时不像一根棍子
     _rig.set_pose_named("downed")
+    if is_instance_valid(_body_pose_tween):_body_pose_tween.kill()
     var tw := create_tween()
+    _body_pose_tween=tw
     tw.set_parallel(true)
     tw.tween_property(_visual, "rotation:x", deg_to_rad(-90), 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
     # 与 `enemy.gd._die()` 同口径抬半个身位（审查遗留 #4）：这里原来写 -0.72 往下压，
