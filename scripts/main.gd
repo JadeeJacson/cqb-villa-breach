@@ -125,6 +125,12 @@ func _ready() -> void:
         var error: Error = get_tree().change_scene_to_file("res://scenes/dev/villa_art_slice.tscn")
         if error != OK:
             push_error("Cannot open furnished villa preview"))
+    menu.labs_requested.connect(func() -> void:
+        get_tree().paused = false
+        Engine.set_meta("lab_hub_from_game", true)
+        var error: Error = get_tree().change_scene_to_file("res://scenes/labs/lab_hub.tscn")
+        if error != OK:
+            push_error("Cannot open lab hub"))
 
     results.restart_requested.connect(_restart_run)
     results.menu_requested.connect(_back_to_menu)
