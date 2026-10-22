@@ -39,6 +39,9 @@ var _notes_rt: RichTextLabel
 var _gun_btns: Array[Button] = []
 var _loadout_line: Label
 var _career_line: Label
+## 左侧「行动速记」卡：定时换一条战术小贴士
+var _tip_label: Label
+var _tip_idx := 0
 
 
 func _ready() -> void:
@@ -54,10 +57,18 @@ func _ready() -> void:
     dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _root.add_child(dim)
 
+    # 风格层（2026-10-22）：暗角 + 扫描线 + 慢扫光带 + 取景器边框/刻度/机位栏。
+    # 全是纯绘制，压在内容下面，不参与 audit，也不吞鼠标。
+    Ui.vignette(_root, 0.62)
+    Ui.scanlines(_root, 0.10)
+    Ui.sweep(_root)
+    _build_viewfinder()
+
     _build_title()
     _build_menu()
     _build_environment_entry()
     _build_labs_entry()
+    _build_tips()
     _build_status()
     _build_help()
     _build_loadout()
@@ -133,15 +144,19 @@ func _pbtn(parent: Control, text: String, cb: Callable) -> Button:
 
 
 ## 一块居中的面板：PanelContainer 只装一个子节点（那个子节点才是 VBox）
-func _panel(name: String, w: float, h: float) -> VBoxContainer:
+func _panel(name: String, w: float, h: float, tag := "", tag2 := "") -> VBoxContainer:
     var p := PanelContainer.new()
     p.name = name
     p.add_theme_stylebox_override("panel", Ui.panel_style(
-        Color(0.04, 0.05, 0.08, 1.0), Color(0.40, 0.42, 0.45), 6, 26.0))
+        Color(Ui.PANEL_BG, 1.0), Ui.PANEL_EDGE, 3, 26.0))
     p.position = Vector2(CX - w * 0.5, (Ui.FRAME.y - h) * 0.5 - 8)
     p.size = Vector2(w, h)
     p.visible = false
     _root.add_child(p)
+    # 档案卡装饰：PanelContainer 会把它拉成「内容区」大小，所以 pad 取面板的内边距，
+    # 它向外画回整块面板（顶部琥珀条 / 外角括号 / 框外抬头）。必须第一个加，垫在 VBox 下面。
+    Ui.deco(p, Ui.Deco.K_DOSSIER, Vector2.ZERO, Vector2.ZERO,
+        {"pad": Vector2(26.0, 15.6), "tag": tag, "tag2": tag2})
     var v := VBoxContainer.new()
     v.name = name + "/内容"
     v.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -156,8 +171,13 @@ func _panel(name: String, w: float, h: float) -> VBoxContainer:
 
 func _build_title() -> void:
     var box := _col("标题区", Vector2(CX - 320, 70), Vector2(640, 150), 6)
-    _row(box, "VILLA BREACH", Ui.S_HERO, Color(0.96, 0.93, 0.85), true)
-    _row(box, "夜间战术清房", Ui.S_TITLE, Ui.MUTED)
+    var hero := _row(box, "VILLA BREACH", Ui.S_HERO, Color(0.96, 0.93, 0.85), true)
+    hero.add_theme_font_override("font", Ui.font_spaced(true, 6))
+    var sub := _row(box, "夜间战术清房", Ui.S_TITLE, Ui.MUTED)
+    sub.add_theme_font_override("font", Ui.font_spaced(false, 8))
+    # 副标题两侧的细线：挂在这个 Label 自己名下，宽度跟它走，文字宽度由 text_width 量
+    Ui.deco(sub, Ui.Deco.K_SIDE_RULES, Vector2.ZERO, Vector2.ZERO,
+        {"text_w": Ui.text_width(sub, sub.text)}, true)
     # 日期与今日最佳从按钮文案里挪出来：旧版「每日挑战   2026-10-10」让那颗按钮
     # 比别的宽 45px，整列中心从 640 漂到 663。
     var d := Time.get_date_string_from_system()
@@ -222,6 +242,70 @@ func _build_labs_entry() -> void:
     box.add_child(note)
 
 
+# ============================================================
+#  风格层：取景器 + 行动速记
+# ============================================================
+
+## 战术小贴士：每一条都是游戏里真有的机制（键位表 / 装备说明 / 队友指令里能查到），
+## 不写空话。≤ 48 字，S_BODY 在 268px 宽里最多折 4 行，装得进 112px 的框。
+const TIPS := [
+    "门缝先开，闪光再进：点按 F 推开一条缝，再按 G 把闪光弹丢进去。",
+    "举手的人别开枪：铐走比击毙值钱，过半才够格 S / A。",
+    "手电是双刃剑：你照亮了路，也照亮了自己。",
+    "抑制器把枪声压到「隔壁只当是关门」，代价是换弹慢 0.25 秒。",
+    "F4 让队友就地占区，F1 召回跟随，H 让他去收俘。",
+    "Q / E 侧倾探头：墙角后只露半个身子。",
+    "落点附近有人质时，队友会拒绝投掷破片雷。",
+    "队友倒地后按住 F 救起，流血倒计时就在左上角。",
+    "夜视镜（I）不向敌人发光，手电会。",
+    "蹲着按 F（C + F）可以低姿观察门缝。",
+    "V 对着门是踹门，对着人是枪托。",
+    "喊话招降（X）：先喊，再决定要不要开枪。",
+]
+
+
+## 取景器：四角括号 + 两侧刻度 + 顶部机位栏（REC 红点每秒闪、时钟走真实时间）
+func _build_viewfinder() -> void:
+    Ui.deco(_root, Ui.Deco.K_BRACKETS, Vector2.ZERO, Vector2.ZERO,
+        {"pad": Vector2(14.0, 14.0), "arm": 30.0, "col": Color(Ui.AMBER, 0.55)}, true)
+    Ui.deco(_root, Ui.Deco.K_RULER, Vector2.ZERO, Vector2.ZERO,
+        {"col": Color(Ui.AMBER, 0.9)}, true)
+    Ui.deco(_root, Ui.Deco.K_TOPBAR, Vector2(28.0, 14.0), Vector2(1224.0, 28.0),
+        {"tag": "CAM-03", "tag2": "NVG READY", "col": Ui.AMBER})
+
+
+## 左侧「行动速记」卡：按钮列（x 430~850）左边那块空地，不压任何字。
+func _build_tips() -> void:
+    var card := Control.new()
+    card.name = "速记卡"
+    card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    card.position = Vector2(48.0, 308.0)
+    card.size = Vector2(300.0, 150.0)
+    _root.add_child(card)
+    Ui.deco(card, Ui.Deco.K_DOSSIER, Vector2.ZERO, card.size,
+        {"fill": Color(0.03, 0.04, 0.06, 0.72), "tag": "FIELD NOTE", "tag2": "行动速记",
+        "col": Color(Ui.AMBER, 0.9)})
+    _tip_idx = randi() % TIPS.size()
+    _tip_label = Ui.label(card, String(TIPS[_tip_idx]), Ui.S_BODY, Ui.INK,
+        Vector2(16.0, 18.0), Vector2(268.0, 112.0))
+    _tip_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    var timer := Timer.new()
+    timer.wait_time = 7.5
+    timer.autostart = true
+    timer.timeout.connect(_next_tip)
+    add_child(timer)
+
+
+func _next_tip() -> void:
+    if _tip_label == null or not is_instance_valid(_tip_label):
+        return
+    _tip_idx = (_tip_idx + 1) % TIPS.size()
+    var tw := create_tween()
+    tw.tween_property(_tip_label, "modulate:a", 0.0, 0.25)
+    tw.tween_callback(func() -> void: _tip_label.text = String(TIPS[_tip_idx]))
+    tw.tween_property(_tip_label, "modulate:a", 1.0, 0.35)
+
+
 func _build_status() -> void:
     var box := _col("状态行", Vector2(CX - 460, 654), Vector2(920, 44), 2)
     _loadout_line = _row(box, "", Ui.S_TINY, Color(0.50, 0.52, 0.42))
@@ -259,7 +343,7 @@ const RULES := [
 
 
 func _build_help() -> void:
-    var v := _panel("操作说明面板", 740, 660)
+    var v := _panel("操作说明面板", 740, 660, "OPERATIONS MANUAL", "SEC-01 · 操作")
     _help_panel = v.get_parent()
     _row(v, "操 作 说 明", Ui.S_TITLE, Ui.INK, true)
     _spacer(v, 6)
@@ -311,7 +395,7 @@ func _grid_note(v: VBoxContainer, text: String) -> Label:
 # ============================================================
 
 func _build_loadout() -> void:
-    var v := _panel("装备面板", 760, 620)
+    var v := _panel("装备面板", 760, 620, "LOADOUT", "SEC-02 · 装备")
     _loadout_panel = v.get_parent()
     _row(v, "装 备 与 配 件", Ui.S_TITLE, Ui.INK, true)
     _grid_note(v, "点「开始行动」就落到枪上；配件都有代价，枪要一局一局挣出来")
@@ -383,7 +467,7 @@ func _build_loadout() -> void:
 # 未达成的条目也把判据原话写在牌位上：让玩家不用先猜有个隐藏条件、再在菜单里纳闷。
 
 func _build_achievements() -> void:
-    var v := _panel("战功面板", 760, 620)
+    var v := _panel("战功面板", 760, 620, "SERVICE RECORD", "SEC-03 · 战功")
     _ach_panel = v.get_parent()
     _row(v, "战 功 与 称 号", Ui.S_TITLE, Ui.INK, true)
     _ach_head = _grid_note(v, "")

@@ -34,6 +34,12 @@ const TARGETS := [
     "res://scripts/ui/hud.gd",
     "res://scripts/ui/perf_probe.gd",
     "res://scripts/ui/main_menu.gd",
+    "res://scripts/ui/ui_kit.gd",
+    "res://scripts/ui/ui_deco.gd",
+    "res://scripts/ui/pause_menu.gd",
+    "res://scripts/ui/results.gd",
+    "res://scripts/lab/lab_registry.gd",
+    "res://scripts/lab/lab_hub.gd",
     "res://scripts/main.gd",
     "res://tests/verify.gd",
     # 自建探针也常驻：它们和被测代码一样会腐烂，放进清单才不会等到某天跑挂了才发现。

@@ -31,6 +31,7 @@ var _honor: VBoxContainer
 var _best: VBoxContainer
 var _body: VBoxContainer
 var _left: VBoxContainer
+var _rank_frame: Control      # 评级「印章框」（纯装饰，随评级换色）
 
 
 func _ready() -> void:
@@ -47,7 +48,19 @@ func _ready() -> void:
     dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _root.add_child(dim)
 
+    # 风格层（2026-10-22）：暗角 + 扫描线 + 取景括号 + 「DEBRIEF」机位栏（PLAYBACK 模式）。纯装饰。
+    Ui.vignette(_root, 0.55)
+    Ui.scanlines(_root, 0.10)
+    Ui.deco(_root, Ui.Deco.K_BRACKETS, Vector2.ZERO, Vector2.ZERO,
+        {"pad": Vector2(14, 14), "arm": 30.0}, true)
+    Ui.deco(_root, Ui.Deco.K_TOPBAR, Vector2(28, 14), Vector2(1224, 28),
+        {"mode": Ui.Deco.M_PLAY, "tag": "DEBRIEF", "tag2": "MISSION REPORT", "col": Ui.AMBER})
+
     _title = Ui.label_c(_root, "", Ui.S_TITLE, Ui.INK, CX, 34, 900, 36, true)
+
+    # 评级印章框：先于左列加入 → 画在评级字母后面
+    _rank_frame = Ui.deco(_root, Ui.Deco.K_DOSSIER, Vector2(RANK_X - 120.0, 98.0),
+        Vector2(240.0, 172.0), {"tag": "GRADE", "tag2": "评级"})
 
     # 左列：评级 + 本地排行。旧版所有东西挤在一列居中，统计块 17 行装进 240px 的框
     # （竖溢 270px），尾巴直接盖在两颗按钮上 —— 分成两列之后各自都装得下。
@@ -160,11 +173,15 @@ func show_result(result: Dictionary) -> void:
         "F": Color(0.85, 0.3, 0.25),
     }
     _tint(_rank, rank_colors[rk])
+    _rank_frame.set("col", Color(rank_colors[rk], 0.60))
+    _rank_frame.queue_redraw()
+    _stamp_rank()
     _rank_note.text = "本图 S 线 %ds" % int(result.get("par_s", 0)) \
         if float(result.get("par_s", 0.0)) > 0.0 else ""
 
     for c in _stats.get_children():
         c.queue_free()
+    var s0 := _stats.get_child_count()      # 之后新加的才做进场动画（queue_free 的旧行这一帧还在树里）
     var acc: float = result["accuracy"]
     Ui.grid_row(_stats, "用时", GameManager.fmt_time(result["time"]), Ui.S_BODY, Ui.MUTED)
     Ui.grid_row(_stats, "击杀", "%d · 爆头 %d" % [result["kills"], result["headshots"]],
@@ -199,6 +216,7 @@ func show_result(result: Dictionary) -> void:
     # 荣誉 / 解锁 / 收尾台词 / 生涯：右列下面这一段，一行一件事
     for c in _honor.get_children():
         c.queue_free()
+    var h0 := _honor.get_child_count()
     var badges: Array = result.get("badges", [])
     if not badges.is_empty():
         _line(_honor, "★ " + " · ".join(badges), Ui.S_BODY, Ui.GOLD)
@@ -224,6 +242,7 @@ func show_result(result: Dictionary) -> void:
 
     for c in _best.get_children():
         c.queue_free()
+    var b0 := _best.get_child_count()
     var date_str := Time.get_date_string_from_system()
     if result["daily"] and GameState.best_scores.has(date_str):
         _line(_best, "每日挑战 · 今日最佳 %s" % GameState.best_scores[date_str], Ui.S_TINY, Ui.GOLD)
@@ -242,6 +261,39 @@ func show_result(result: Dictionary) -> void:
                 # 省下的宽度刚好让一行不折成两行
                 var cols := PackedStringArray(String(rline).split("  ", false))
                 _line(_best, " · ".join(cols), Ui.S_TINY, Ui.MUTED)
+
+    _reveal(_stats.get_children().slice(s0), 0.0)
+    _reveal(_honor.get_children().slice(h0), 0.12)
+    _reveal(_best.get_children().slice(b0), 0.20)
+
+
+## 评级「盖章」：印章框从略大缩回原位 + 字母淡入。动的是装饰框与 modulate，
+## 不碰评级 Label 的 scale / position —— audit 量的几何一格不变。
+## Tween 设成「暂停也走」：结算时树若处于暂停，不能让字母卡在透明里。
+func _stamp_rank() -> void:
+    _rank.modulate.a = 0.0
+    _rank_frame.pivot_offset = _rank_frame.size * 0.5
+    _rank_frame.scale = Vector2(1.14, 1.14)
+    var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+    tw.tween_property(_rank_frame, "scale", Vector2.ONE, 0.28) \
+        .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+    tw.tween_property(_rank, "modulate:a", 1.0, 0.22)
+
+
+## 账目逐行淡入：整段 ≤ 0.3s 排完，不拖玩家手速（按 R 随时重开）。
+func _reveal(items: Array, base_delay: float) -> void:
+    var n := items.size()
+    if n == 0:
+        return
+    var step := minf(0.04, 0.18 / float(n))
+    for i in n:
+        var c: Control = items[i] as Control
+        if c == null:
+            continue
+        c.modulate.a = 0.0
+        var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+        tw.tween_interval(base_delay + step * float(i))
+        tw.tween_property(c, "modulate:a", 1.0, 0.12)
 
 
 ## 收尾台词的取法与判档：与 objective_director.debrief() 同一套 key，

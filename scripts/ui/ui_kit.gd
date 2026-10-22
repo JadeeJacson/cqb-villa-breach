@@ -11,6 +11,8 @@ extends RefCounted
 
 const FONT_REG := preload("res://fonts/NotoSansSC-Regular.ttf")
 const FONT_BOLD := preload("res://fonts/NotoSansSC-Bold.ttf")
+## 装饰层（边角括号 / 档案卡抬头 / 机位栏…）。纯绘制，不进 audit，见该文件头注释
+const Deco := preload("res://scripts/ui/ui_deco.gd")
 
 ## 设计帧：所有绝对坐标都按这一帧摆，窗口拉伸走 project.godot 的 canvas_items + keep
 const FRAME := Vector2(1280, 720)
@@ -40,6 +42,15 @@ const DANGER := Color(0.85, 0.33, 0.29)     # 要出事
 const GOLD := Color(0.85, 0.76, 0.55)       # 荣誉：成就、解锁、评级
 
 const SHADOW := Color(0.0, 0.0, 0.0, 0.78)  # 描边色：HUD 压在 3D 场景上靠它
+
+# ---- 风格化（2026-10-22）：「夜间机位 / 行动档案」----
+# 一个强调色（琥珀）+ 一个状态色（REC 红），其余全是冷灰黑。琥珀只给「当前焦点」与框线，
+# 不拿它表达任何战术语义（战术语义仍只走上面的 OK / WARN / DANGER / GOLD）。
+const AMBER := Color(0.95, 0.78, 0.36)
+const AMBER_DIM := Color(0.95, 0.78, 0.36, 0.55)
+const REC_RED := Color(0.88, 0.20, 0.18)
+const PANEL_BG := Color(0.035, 0.045, 0.065, 0.97)
+const PANEL_EDGE := Color(0.26, 0.29, 0.34)
 
 # ============================================================
 #  控件工厂
@@ -91,8 +102,8 @@ static func panel_style(bg := Color(0.04, 0.05, 0.08, 0.97),
     var sb := StyleBoxFlat.new()
     sb.bg_color = bg
     sb.border_color = border
-    sb.set_border_width_all(2)
-    sb.set_corner_radius_all(radius)
+    sb.set_border_width_all(1)
+    sb.set_corner_radius_all(mini(radius, 3))
     sb.content_margin_left = pad
     sb.content_margin_right = pad
     sb.content_margin_top = pad * 0.6
@@ -100,7 +111,7 @@ static func panel_style(bg := Color(0.04, 0.05, 0.08, 0.97),
     return sb
 
 
-const BTN_BG := Color(0.08, 0.10, 0.14, 0.80)
+const BTN_BG := Color(0.06, 0.075, 0.10, 0.78)
 const BTN_EDGE := Color(0.35, 0.38, 0.42)
 const BTN_EDGE_HI := Color(0.95, 0.80, 0.40)
 
@@ -122,24 +133,27 @@ static func button(parent: Node, text: String, sz := S_LEAD, pad := 8.0) -> Butt
     sb.bg_color = BTN_BG
     sb.border_color = BTN_EDGE
     sb.set_border_width_all(1)
-    sb.set_corner_radius_all(3)
+    sb.border_width_left = 3          # 左侧强调条：悬停时变宽变琥珀，是这套按钮唯一的动效
+    sb.set_corner_radius_all(2)
     sb.content_margin_left = 22.0
     sb.content_margin_right = 22.0
     sb.content_margin_top = pad
     sb.content_margin_bottom = pad
     b.add_theme_stylebox_override("normal", sb)
-    b.add_theme_stylebox_override("hover", _btn_state(sb, BTN_EDGE_HI))
-    b.add_theme_stylebox_override("pressed", _btn_state(sb, BTN_EDGE_HI, Color(0.14, 0.13, 0.10, 0.85)))
+    b.add_theme_stylebox_override("hover", _btn_state(sb, BTN_EDGE_HI, Color(0.15, 0.13, 0.08, 0.88), 6))
+    b.add_theme_stylebox_override("pressed", _btn_state(sb, BTN_EDGE_HI, Color(0.22, 0.17, 0.08, 0.92), 8))
     b.add_theme_stylebox_override("disabled", _btn_state(sb, Color(0.22, 0.24, 0.27)))
     parent.add_child(b)
     return b
 
 
-static func _btn_state(base: StyleBoxFlat, edge: Color, bg := Color()) -> StyleBoxFlat:
+static func _btn_state(base: StyleBoxFlat, edge: Color, bg := Color(), left := -1) -> StyleBoxFlat:
     var s := base.duplicate()
     s.border_color = edge
     if bg.a > 0.0:
         s.bg_color = bg
+    if left >= 0:
+        s.border_width_left = left       # 只改边线粗细；content_margin 是显式给的，排版不动
     return s
 
 
@@ -318,3 +332,148 @@ static func grid_row(g: GridContainer, key: String, val: String,
     ink(b, sz, val_col)
     g.add_child(a)
     g.add_child(b)
+
+
+# ============================================================
+#  风格化工厂（2026-10-22）
+#  这一段全是「画」，不产生任何要读的字：audit 的四条判据一条都不受影响。
+# ============================================================
+
+## 字距。Label 本身没有字距，只能靠 FontVariation；量宽度时（text_width）会一并算进去。
+static func font_spaced(bold: bool, spacing: int) -> FontVariation:
+    var fv := FontVariation.new()
+    fv.base_font = FONT_BOLD if bold else FONT_REG
+    fv.spacing_glyph = spacing
+    return fv
+
+
+## 装饰节点工厂。opts 里的键必须是 ui_deco.gd 里的成员（kind 以外的：col / arm / thick /
+## pad / tag / tag2 / fill / text_w / mode）。full=true 时铺满父节点（锚点 FULL_RECT）。
+## 返回 Control（成员请用 `d.set("tag", ...)` 改，别直接点属性 —— 静态类型上它只是 Control）。
+static func deco(parent: Node, kind: int, pos := Vector2.ZERO, sz := Vector2.ZERO,
+        opts := {}, full := false) -> Control:
+    var d = Deco.new()
+    d.set("kind", kind)
+    d.set("col", AMBER_DIM)
+    for k in opts:
+        d.set(String(k), opts[k])
+    d.name = "装饰"
+    d.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    if full:
+        d.set_anchors_preset(Control.PRESET_FULL_RECT)
+    else:
+        d.position = pos
+        d.size = sz
+    parent.add_child(d)
+    return d
+
+
+static var _scan_tex: ImageTexture
+static var _grab_tex: ImageTexture
+static var _grab_tex_hi: ImageTexture
+
+
+## 扫描线：1×4 的贴图平铺，每 4 行一条暗线。alpha 要压低，0.10 左右只是「有」。
+static func scanlines(parent: Node, alpha := 0.12) -> TextureRect:
+    if _scan_tex == null:
+        var img := Image.create(1, 4, false, Image.FORMAT_RGBA8)
+        img.fill(Color(0, 0, 0, 0))
+        img.set_pixel(0, 0, Color(0, 0, 0, 1))
+        _scan_tex = ImageTexture.create_from_image(img)
+    var t := TextureRect.new()
+    t.name = "扫描线"
+    t.texture = _scan_tex
+    t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    t.stretch_mode = TextureRect.STRETCH_TILE
+    t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    t.set_anchors_preset(Control.PRESET_FULL_RECT)
+    t.modulate = Color(1, 1, 1, alpha)
+    parent.add_child(t)
+    return t
+
+
+## 暗角：径向渐变，中心透明、四角压暗。
+static func vignette(parent: Node, strength := 0.5) -> TextureRect:
+    var g := Gradient.new()
+    g.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+    g.colors = PackedColorArray([
+        Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0.0, 0.0, 0.02, strength)])
+    var gt := GradientTexture2D.new()
+    gt.gradient = g
+    gt.fill = GradientTexture2D.FILL_RADIAL
+    gt.fill_from = Vector2(0.5, 0.5)
+    gt.fill_to = Vector2(1.0, 1.0)
+    gt.width = 256
+    gt.height = 144
+    var t := TextureRect.new()
+    t.name = "暗角"
+    t.texture = gt
+    t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    t.stretch_mode = TextureRect.STRETCH_SCALE
+    t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    t.set_anchors_preset(Control.PRESET_FULL_RECT)
+    parent.add_child(t)
+    return t
+
+
+## 扫描光带：一条很淡的琥珀色横带自上而下慢慢划过（取景器的「刷新」感）。
+## 动画挂在 parent 的 Tween 上：parent 被暂停（暂停菜单以外的场景）它就停，不会泄漏。
+static func sweep(parent: Control, period := 9.0) -> TextureRect:
+    var g := Gradient.new()
+    g.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+    g.colors = PackedColorArray([
+        Color(AMBER, 0.0), Color(AMBER, 0.06), Color(AMBER, 0.0)])
+    var gt := GradientTexture2D.new()
+    gt.gradient = g
+    gt.fill_from = Vector2(0.0, 0.0)
+    gt.fill_to = Vector2(0.0, 1.0)
+    gt.width = 4
+    gt.height = 128
+    var t := TextureRect.new()
+    t.name = "扫描光带"
+    t.texture = gt
+    t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    t.stretch_mode = TextureRect.STRETCH_SCALE
+    t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    t.position = Vector2(0.0, -160.0)
+    t.size = Vector2(FRAME.x, 160.0)
+    parent.add_child(t)
+    var tw := parent.create_tween()
+    tw.set_loops()
+    tw.tween_property(t, "position:y", FRAME.y + 20.0, period).from(-160.0)
+    return t
+
+
+## 滑条：细槽 + 琥珀已填段 + 菱形滑块（默认主题那根灰条跟整套风格对不上）。
+static func style_slider(s: HSlider) -> void:
+    var groove := StyleBoxFlat.new()
+    groove.bg_color = Color(0.12, 0.14, 0.18, 0.95)
+    groove.set_corner_radius_all(1)
+    groove.content_margin_top = 2.0
+    groove.content_margin_bottom = 2.0
+    var filled := groove.duplicate() as StyleBoxFlat
+    filled.bg_color = Color(AMBER, 0.80)
+    var filled_hi := groove.duplicate() as StyleBoxFlat
+    filled_hi.bg_color = AMBER
+    s.add_theme_stylebox_override("slider", groove)
+    s.add_theme_stylebox_override("grabber_area", filled)
+    s.add_theme_stylebox_override("grabber_area_highlight", filled_hi)
+    if _grab_tex == null:
+        _grab_tex = _diamond(Color(0.92, 0.90, 0.87))
+        _grab_tex_hi = _diamond(AMBER)
+    s.add_theme_icon_override("grabber", _grab_tex)
+    s.add_theme_icon_override("grabber_highlight", _grab_tex_hi)
+    s.add_theme_icon_override("grabber_disabled", _grab_tex)
+
+
+static func _diamond(c: Color) -> ImageTexture:
+    var n := 13
+    var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+    img.fill(Color(0, 0, 0, 0))
+    var mid := n >> 1
+    for y in n:
+        for x in n:
+            if absi(x - mid) + absi(y - mid) <= mid:
+                img.set_pixel(x, y, c)
+    return ImageTexture.create_from_image(img)
