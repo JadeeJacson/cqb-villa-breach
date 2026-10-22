@@ -163,83 +163,106 @@ def magazine(curve=.04,material_='Graphite'):
 def ar():
  global active
  active='receiver'
- loft('ForgedUpper',[( -.069,.021,.062,.024),(-.055,.027,.066,.028),(.045,.028,.066,.028),(.135,.025,.066,.028),(.153,.022,.062,.024)],n=12,shape=3.5)
- profile('LowerReceiver',[(-.062,.041),(.150,.041),(.150,.008),(.065,.003),(.051,.022),(.010,.016),(-.029,.014),(-.062,.020)],.049,bev=.0016)
- cut(bpy.data.objects['LowerReceiver'],(0,.108,.010),(.041,.072,.070),'Open magazine well')
- # Recessed visible side port, dust cover sits below it rather than black rectangle alone.
- o=bpy.data.objects['ForgedUpper'];cut(o,(.028,.073,.069),(.020,.073,.020))
- box('PortInterior',(.021,.073,.069),(.002,.068,.017),'BlackPolymer',.0003)
- box('DustCover',(.029,.073,.054),(.004,.072,.012),'Graphite',.0007)
- cylinder('DustCoverHinge',(.031,.073,.047),.002,.073,'Steel')
- profile('BrassDeflector',[(.111,.056),(.133,.060),(.128,.079),(.114,.077)],.066,bev=.0012)
- # Small external controls, no mechanism under them.
+ def rail_box(name,p,s,mat='Graphite',bev=.0003):
+  bpy.ops.mesh.primitive_cube_add(size=1,location=p);o=bpy.context.object;o.name=name;o.dimensions=s
+  bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+  return finalize(o,mat,bev,N=1)
+ # Original, non-branded AR-family exterior. Proportions follow the supplied
+ # long-rail carbine direction without copying markings or proprietary meshes.
+ loft('ForgedUpper',[(-.074,.021,.063,.024),(-.060,.027,.067,.029),(.050,.028,.067,.029),(.142,.025,.064,.026),(.158,.021,.061,.022)],n=16,shape=3.4)
+ profile('LowerReceiver',[(-.068,.041),(.154,.041),(.154,.008),(.070,.003),(.053,.022),(.010,.016),(-.031,.014),(-.068,.020)],.050,bev=.0017)
+ cut(bpy.data.objects['LowerReceiver'],(0,.111,.010),(.041,.076,.072),'Open magazine well')
+ # Right-side ejection opening, visible bolt face and separate dust cover.
+ upper=bpy.data.objects['ForgedUpper'];cut(upper,(.028,.076,.071),(.021,.078,.022),'Ejection port opening')
+ box('PortInterior',(.0205,.076,.071),(.002,.073,.018),'BlackPolymer',.00025)
+ bolt=empty('WPN_Bolt',body)
+ o=box('VisibleBoltFace',(.022,.076,.071),(.0025,.061,.014),'Steel',.00035);o.parent=bolt
+ o=box('BoltLugStrip',(.024,.055,.071),(.003,.012,.010),'Graphite',.00025);o.parent=bolt
+ box('DustCover',(.030,.076,.054),(.004,.076,.012),'Graphite',.0007)
+ cylinder('DustCoverHinge',(.032,.076,.047),.002,.078,'Steel')
+ deflector=profile('BrassDeflector',[(.116,.057),(.139,.061),(.133,.081),(.119,.079)],.010,bev=.0012)
+ for v in deflector.data.vertices:v.co.x+=.032
+ # Exterior controls are authored as reusable animation-ready pieces.
+ selector=empty('WPN_Selector',body)
  for x in (-.027,.027):
-  for y,z in [(-.044,.031),(.136,.027)]:screw('ReceiverPin',x,y,z,.0038)
-  screw('SelectorHub',x,-.012,.028,.0048)
-  box('SelectorLever',(x,-.023,.027),(.004,.020,.006),'Steel',.001)
- box('BoltControl',(-.030,.043,.032),(.006,.017,.020),'Graphite',.0016)
- box('MagazineRelease',(.029,.102,.022),(.004,.018,.009),'Steel',.0014)
- cylinder('ForwardAssist',(.030,-.043,.073),.007,.021,'Graphite','Y',20)
- # Four separate walls around actual open well, no welded mag.
- for x in (-.026,.026):box('MagazineWellSide',(x,.108,.012),(.008,.071,.041),bev=.0015)
- for y in (.068,.148):box('MagazineWellEnd',(0,y,.012),(.060,.008,.041),bev=.0015)
- # T-shaped separate authoring motion part; no gameplay operation.
- ch=empty('WPN_ChargeHandle',body);o=box('ChargeHandleLatch',(0,-.066,.090),(.068,.012,.009),'Steel',.001);o.parent=ch
- # Rounded open guard line.
- line('OpenTriggerGuard',[(0,.012,.010),(0,.018,-.018),(0,.026,-.024),(0,.048,-.024),(0,.060,-.016),(0,.062,.010)],.003,'Graphite',12)
- line('TriggerExterior',[(0,.037,.015),(0,.036,.003),(0,.031,-.009)],.0027,'Steel',10)
+  for y,z in [(-.047,.031),(.141,.027)]:screw('ReceiverPin',x,y,z,.0037)
+  screw('SelectorHub',x,-.014,.029,.0047)
+  o=box('SelectorLever',(x,-.026,.029),(.004,.023,.006),'Steel',.001);o.parent=selector
+ box('BoltCatch',(-.030,.044,.034),(.006,.020,.022),'Graphite',.0015)
+ box('MagazineRelease',(.030,.105,.023),(.004,.019,.010),'Steel',.0012)
+ cylinder('ForwardAssist',(.031,-.047,.074),.007,.022,'Graphite','Y',20)
+ for x in (-.026,.026):box('MagazineWellSide',(x,.111,.012),(.008,.075,.043),bev=.0015)
+ for y in (.070,.152):box('MagazineWellEnd',(0,y,.012),(.060,.008,.043),bev=.0015)
+ ch=empty('WPN_ChargeHandle',body)
+ o=box('ChargeHandleLatch',(0,-.070,.092),(.070,.013,.010),'Steel',.001);o.parent=ch
+ o=box('ChargeHandleStem',(0,-.057,.092),(.022,.032,.007),'Graphite',.0008);o.parent=ch
+ line('OpenTriggerGuard',[(0,.010,.010),(0,.017,-.019),(0,.027,-.026),(0,.050,-.026),(0,.063,-.017),(0,.065,.010)],.003,'Graphite',12)
+ line('TriggerExterior',[(0,.039,.016),(0,.038,.002),(0,.032,-.011)],.0027,'Steel',10)
+ # Receiver rail remains on the weapon when optics are removed.
+ rail_box('ReceiverRailSpine',(0,.044,.102),(.024,.222,.008),'Graphite',.0005)
+ for j in range(20):rail_box('ReceiverRailLug',(0,-.060+j*.011,.108),(.030,.006,.004),'Graphite',.0003)
+ # Low-profile folding rear sight, independent of the optional optic module.
+ box('RearSightBase',(0,-.046,.117),(.030,.025,.010),'Steel',.001)
+ for x in (-.011,.011):box('RearSightEar',(x,-.041,.138),(.004,.012,.032),'Graphite',.0006)
+ box('RearSightBridge',(0,-.041,.156),(.026,.012,.004),'Graphite',.0006)
  active='furniture'
- cylinder('BufferTube',(0,-.137,.066),.014,.162,'Graphite','Y',32)
- for y in (-.071,-.076):tube('BufferCollar',y,.004,.018,.013,.066)
- # Broad sculpted stock with cheek, open brace and adjustment lever.
- stock=profile('AdjustableStock',[(-.277,.008),(-.278,.102),(-.252,.108),(-.134,.087),(-.121,.068),(-.165,.054),(-.218,.041),(-.250,.006)],.051,'SandPolymer',.004)
- cut(stock,(0,-.234,.055),(.080,.040,.018))
- loft('StockCheek',[(-.267,.026,.094,.010),(-.24,.030,.096,.013),(-.17,.026,.084,.013),(-.145,.021,.080,.008)],'SandPolymer',16,4,.001)
- loft('Buttpad',[(-.285,.028,.053,.051),(-.277,.029,.053,.051)],'Rubber',16,4,.0015)
- for z in (.018,.031,.044,.057,.070,.083):box('ButtpadTread',(0,-.287,z),(.049,.002,.002),'Rubber',.0004)
- profile('StockLatch',[(-.230,.012),(-.165,.034),(-.158,.041),(-.216,.028)],.017,'BlackPolymer',.0015)
- box('StockLatchMount',(0,-.205,.038),(.014,.025,.020),'BlackPolymer',.001)
- # Contoured rear-swept grip with inset textured side panels, not a trapezoid slab.
- grip_loft('PistolGrip',[(-.095,.014,-.039,.016),(-.089,.018,-.037,.021),(-.068,.019,-.030,.022),(-.038,.018,-.019,.023),(-.012,.016,-.008,.023),(.014,.015,-.003,.019)],'SandPolymer')
- for x in (-.018,.018):
-  panel=profile('GripInset',[(-.049,-.082),(-.027,-.082),(.000,-.023),(.000,-.007),(-.018,-.014),(-.045,-.060)],.002,'BlackPolymer',.0003)
-  # profile vertices are baked in part coordinates: move only sideways.
+ cylinder('BufferTube',(0,-.145,.067),.014,.170,'Graphite','Y',32)
+ for y in (-.074,-.080):tube('BufferCollar',y,.004,.019,.013,.067)
+ # Black telescoping stock: cheek ribs, two broad slots, triangular brace and pad.
+ stock=profile('AdjustableStock',[(-.302,.005),(-.304,.104),(-.286,.112),(-.166,.100),(-.132,.082),(-.139,.064),(-.184,.055),(-.224,.034),(-.270,.004)],.052,'BlackPolymer',.003)
+ cut_capsule(stock,(0,-.242,.073),.079,.018,.080,'Stock upper slot')
+ cut_capsule(stock,(0,-.241,.045),.071,.015,.080,'Stock lower slot')
+ loft('StockCheek',[(-.290,.027,.103,.010),(-.252,.031,.106,.014),(-.178,.028,.096,.014),(-.148,.022,.086,.008)],'BlackPolymer',16,4,.001)
+ loft('Buttpad',[(-.312,.028,.054,.054),(-.303,.029,.055,.054)],'Rubber',16,4,.0015)
+ for z in (.015,.030,.045,.060,.075,.090):box('ButtpadTread',(0,-.314,z),(.049,.002,.002),'Rubber',.0004)
+ profile('StockLatch',[(-.255,.014),(-.215,.028),(-.205,.034),(-.246,.022)],.018,'BlackPolymer',.0015)
+ box('StockLatchMount',(0,-.218,.042),(.015,.027,.021),'BlackPolymer',.001)
+ grip_loft('PistolGrip',[(-.101,.014,-.041,.016),(-.095,.019,-.039,.022),(-.071,.020,-.032,.023),(-.040,.019,-.021,.024),(-.010,.017,-.010,.023),(.014,.015,-.004,.019)],'BlackPolymer')
+ for x in (-.019,.019):
+  panel=profile('GripInset',[(-.054,-.088),(-.030,-.088),(.000,-.026),(.000,-.008),(-.020,-.015),(-.049,-.064)],.002,'Rubber',.0003)
   for v in panel.data.vertices:v.co.x+=x
- for j in range(5):line('GripFrontTexture',[(x,-.013+j*.0004,-.020-j*.008) for x in (-.013,0,.013)],.0011,'SandPolymer')
+ for j in range(6):line('GripFrontTexture',[(x,-.015+j*.00035,-.024-j*.008) for x in (-.013,0,.013)],.0010,'Rubber')
  active='foreend'
- hand=loft('OctagonalFreefloat',[(.155,.028,.064,.031),(.170,.030,.064,.031),(.366,.030,.064,.031),(.375,.026,.064,.028)],n=8,shape=2.5,bev=.001)
- cut(hand,(0,.265,.064),(.038,.250,.040),'Hollow exterior foreend')
- # Repeated through slots along both side faces.
- for y in [ .191+j*.033 for j in range(5) ]:
-  cut(hand,(0,y,.057),(.10,.022,.010))
- for y in [.203+j*.040 for j in range(4)]:cut(hand,(0,y,.081),(.10,.020,.006))
- # Hollow forward aperture, visible barrel through end. No internal mechanism.
- cut(hand,(0,.380,.064),(.036,.040,.039))
- cylinder('BarrelOutside',(0,.427,.064),.009,.130,'Steel','Y',32)
- tube('FrontBarrelCollar',.378,.012,.013,.006,.064)
- tube('MuzzleDevice',.506,.030,.013,.005,.064)
- for j in range(3):cut(bpy.data.objects['MuzzleDevice'],(0,.496+j*.008,.075),(.008,.004,.012))
- # Rail is continuous across upper and foreend; fine not oversized slab teeth.
- box('RailSpine',(0,.155,.099),(.022,.434,.008),'Graphite',.0006)
- for j in range(40):box('RailLug',(0,-.055+j*.0108,.105),(.027,.0057,.004),'Graphite',.00035)
- for x in (-.030,.030):
-  for y in (.169,.356):screw('HandguardFastener',x,y,.055,.003)
+ # Long free-float body with a reusable full quad-rail treatment.
+ hand=loft('LongFreefloatBody',[(.157,.029,.064,.032),(.173,.034,.064,.034),(.389,.034,.064,.034),(.404,.029,.064,.030)],n=8,shape=2.6,bev=.001)
+ cut(hand,(0,.283,.064),(.042,.265,.042),'Hollow foreend')
+ # Large ventilation windows and smaller upper vents keep first-person readability.
+ for y in [.194+j*.036 for j in range(6)]:cut(hand,(0,y,.059),(.105,.023,.013),'Side vent')
+ for y in [.205+j*.041 for j in range(5)]:cut(hand,(0,y,.082),(.105,.022,.007),'Upper vent')
+ cut(hand,(0,.405,.064),(.040,.040,.041),'Open foreend aperture')
+ cylinder('BarrelOutside',(0,.457,.064),.009,.150,'Steel','Y',32)
+ tube('FrontBarrelCollar',.405,.013,.013,.006,.064)
+ tube('MuzzleDevice',.532,.036,.013,.005,.064)
+ for j in range(3):cut(bpy.data.objects['MuzzleDevice'],(0,.522+j*.009,.075),(.009,.004,.013),'Muzzle port')
+ # Top rail continuation.
+ rail_box('HandguardTopRailSpine',(0,.285,.103),(.024,.258,.008),'Graphite',.0005)
+ for j in range(24):rail_box('HandguardTopRailLug',(0,.161+j*.0105,.109),(.030,.006,.004),'Graphite',.0003)
+ # Side and bottom rail spines/lugs: pronounced but kept below oversized toy scale.
+ for x in (-.038,.038):
+  rail_box('SideRailSpine',(x,.285,.064),(.006,.244,.026),'Graphite',.0005)
+  for j in range(17):rail_box('SideRailLug',(x,.184+j*.013,.064),(.010,.007,.033),'Graphite',.0003)
+ rail_box('BottomRailSpine',(0,.285,.024),(.027,.244,.006),'Graphite',.0005)
+ for j in range(17):rail_box('BottomRailLug',(0,.184+j*.013,.020),(.034,.007,.010),'Graphite',.0003)
+ for x in (-.034,.034):
+  for y in (.174,.388):screw('HandguardFastener',x,y,.053,.003)
+ # Folding front sight remains with the weapon and aligns to the rear sight.
+ box('FrontSightBase',(0,.372,.118),(.030,.026,.010),'Steel',.001)
+ profile('FrontSightLeaf',[(.361,.120),(.363,.149),(.371,.162),(.379,.149),(.381,.120)],.026,'Graphite',.0008)
+ cut(bpy.data.objects['FrontSightLeaf'],(0,.371,.149),(.016,.050,.026),'Open front sight aperture')
+ for x in (-.010,.010):box('FrontSightEar',(x,.371,.151),(.004,.012,.023),'Steel',.0006)
+ cylinder('FrontSightPost',(0,.371,.142),.0015,.018,'Steel','Z',12,.0002)
  active='optic'
- # Compact tube sight with open aperture and thin tinted surface.
- box('OpticFoot',(0,-.004,.116),(.032,.045,.018),'Graphite',.001)
- tube('OpticHousing',-.004,.046,.024,.018,.148,'Graphite',40)
- tube('OpticFrontRim',.020,.005,.025,.018,.148,'Steel',40)
- tube('OpticRearRim',-.029,.005,.025,.018,.148,'Steel',40)
- cylinder('OpticTurret',(.025,-.003,.148),.009,.013,'Graphite','X',24)
- cylinder('OpticTopDial',(0,-.003,.175),.008,.009,'Graphite','Z',24)
- # opaque tinted lens inset, clearly a display lens not ADS validation
- cylinder('CoatedOpticLens',(0,.012,.148),.0175,.0006,'Lens','Y',40,0)
- # folded backup silhouettes
- for y in (-.047,.347):
-  box('FoldedSightBase',(0,y,.113),(.025,.018,.010),'Steel',.001)
-  box('FoldedSightLeaf',(0,y+.005,.120),(.018,.030,.005),'Graphite',.0007)
- magazine(.027,'BlackPolymer')
- return {'support':(-.029,.245,.027),'muzzle':(0,.521,.064),'stock':(0,-.289,.053),'sight_back':(0,-.075,.148),'sight_front':(0,.10,.148),'length_note':'modern flat-top exterior, not exact reference-photo copy'}
+ # Optional compact open reflex; the shared catalog can replace this module.
+ box('ReflexMount',(0,.022,.121),(.033,.050,.014),'Graphite',.001)
+ box('ReflexWindowBase',(0,.032,.134),(.041,.028,.008),'Graphite',.001)
+ for x in (-.020,.020):box('ReflexWindowSide',(x,.037,.151),(.004,.014,.035),'Graphite',.001)
+ box('ReflexWindowTop',(0,.037,.169),(.042,.014,.004),'Graphite',.001)
+ box('ReflexLens',(0,.038,.151),(.036,.0007,.030),'Lens',.0003)
+ # A translucent display lens, not a functional ADS shader. AR only.
+ lens=mats['Lens'];lp=lens.node_tree.nodes.get('Principled BSDF');lp.inputs['Alpha'].default_value=.18
+ lens.surface_render_method='DITHERED'
+ magazine(.032,'Steel')
+ return {'support':(-.035,.270,.025),'muzzle':(0,.550,.064),'stock':(0,-.312,.054),'sight_back':(0,-.041,.151),'sight_front':(0,.371,.151),'optic_socket':(0,.018,.112),'ejection':(.031,.076,.071),'length_note':'original black long-rail AR-family carbine with modular reflex, steel magazine and first-person-ready external controls'}
 
 def ak():
  global active
@@ -357,14 +380,14 @@ for o in objects:
  bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(o.data);bm.free()
 
 if FAMILY=='ar':
- hand=bpy.data.objects['OctagonalFreefloat'];normals=[(0,0,0)]*len(hand.data.loops)
+ hand=bpy.data.objects['LongFreefloatBody'];normals=[(0,0,0)]*len(hand.data.loops)
  for face in hand.data.polygons:
   face.use_smooth=False
   for li in face.loop_indices:normals[li]=tuple(face.normal)
  hand.data.normals_split_custom_set(normals)
 active='receiver'
 anchors={'WPN_Grip_R':((.022,-.018,-.005),body),'WPN_Support_L':(info['support'],body),'WPN_Magwell':((0,.108,.020),body),'WPN_MagazineSeated':(tuple(mag.location),body),'WPN_MagazineOut':((0,.108,-.280),body),'WPN_Muzzle':(info['muzzle'],body),'WPN_StockContact':(info['stock'],body),'WPN_SightRear':(info['sight_back'],body),'WPN_SightFront':(info['sight_front'],body),'WPN_MagazineGrip':((-.024,.025,-.040),mag)}
-if FAMILY=='ak':
+if FAMILY in ('ar','ak'):
  anchors['WPN_OpticSocket']=(info['optic_socket'],body)
  anchors['WPN_EjectionPort']=(info['ejection'],body)
 for name,(p,parent) in anchors.items():e=empty(name,parent,p);e['interface_version']='realism-'+FAMILY+'-v1'
@@ -372,7 +395,7 @@ root['interface_version']='realism-'+FAMILY+'-v1';root['scope']='External-only g
 def bounds(obs,local=False):
  pts=[(v.co if local else o.matrix_world@v.co) for o in obs for v in o.data.vertices];lo=[min(p[i] for p in pts) for i in range(3)];hi=[max(p[i] for p in pts) for i in range(3)];return {'min':lo,'max':hi,'size':[hi[i]-lo[i] for i in range(3)]}
 def cv(v):return [round(v[0],7),round(v[2],7),round(-v[1],7)]
-meta={'interface_version':'realism-'+FAMILY+'-v1','unit':'metre','axes':{'source':'+X right, +Y forward, +Z up','runtime':'+X right, -Z forward, +Y up'},'origin':'new grip-region origin, not carbine-v1.0 interchangeable','root_transform':'identity / scale 1','family':FAMILY,'anchors':{n:{'parent':p.name,'position':cv(v),'rotation_quaternion_xyzw':[0,0,0,1]} for n,(v,p) in anchors.items()},'magazine_installed':cv(mag.location),'display_pull_vector':[0,-1,0],'display_pull_distance':.24,'display_path_scope':'art separation only, not real assembly or character reload approval','source_bounds':{'body':bounds([o for o in objects if o.parent!=groups['magazine']]),'magazine_seated':bounds([o for o in objects if o.parent==groups['magazine']])},'mesh_count':len(objects),'triangles':sum(sum(len(f.vertices)-2 for f in o.data.polygons) for o in objects),'modules':['core.gltf','foreend.gltf','furniture.gltf','magazine.gltf','optic.gltf'],'attachment_slots':({'optic':{'anchor':'WPN_OpticSocket','default':'embedded','compatible':['none','embedded','sq01_frameless','sq02_thinframe']}} if FAMILY=='ak' else {}),'effects':({'casing_ejection_anchor':'WPN_EjectionPort','ejection_local_direction':[1,0,0]} if FAMILY=='ak' else {}),'appearance_notes':info['length_note']}
+meta={'interface_version':'realism-'+FAMILY+'-v1','unit':'metre','axes':{'source':'+X right, +Y forward, +Z up','runtime':'+X right, -Z forward, +Y up'},'origin':'new grip-region origin, not carbine-v1.0 interchangeable','root_transform':'identity / scale 1','family':FAMILY,'anchors':{n:{'parent':p.name,'position':cv(v),'rotation_quaternion_xyzw':[0,0,0,1]} for n,(v,p) in anchors.items()},'magazine_installed':cv(mag.location),'display_pull_vector':[0,-1,0],'display_pull_distance':.24,'display_path_scope':'art separation only, not real assembly or character reload approval','source_bounds':{'body':bounds([o for o in objects if o.parent!=groups['magazine']]),'magazine_seated':bounds([o for o in objects if o.parent==groups['magazine']])},'mesh_count':len(objects),'triangles':sum(sum(len(f.vertices)-2 for f in o.data.polygons) for o in objects),'modules':['core.gltf','foreend.gltf','furniture.gltf','magazine.gltf','optic.gltf'],'attachment_slots':({'optic':{'anchor':'WPN_OpticSocket','default':'embedded','compatible':['none','embedded','sq01_frameless','sq02_thinframe']}} if FAMILY in ('ar','ak') else {}),'effects':({'casing_ejection_anchor':'WPN_EjectionPort','ejection_local_direction':[1,0,0]} if FAMILY in ('ar','ak') else {}),'appearance_notes':info['length_note']}
 (DEST/'interface.json').write_text(json.dumps(meta,indent=2)+'\n')
 # Pack images in source, not dependent on a transient download folder.
 bpy.ops.wm.save_as_mainfile(filepath=str(SRC/'source'/f'{FAMILY}.generated.blend'))

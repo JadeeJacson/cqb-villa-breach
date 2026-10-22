@@ -1,0 +1,58 @@
+{
+  "core": {
+    "meshes": 52,
+    "triangles": 7912,
+    "bytes": 803820,
+    "sha256": "7465f6e324aa7e60476597f545e24ef7703e427aa72c7ed935c086e740b08187"
+  },
+  "foreend": {
+    "meshes": 92,
+    "triangles": 9632,
+    "bytes": 974303,
+    "sha256": "8e12bbdfd0dc2418b77ed813a6e08d5a880d285e401bd6f2274f9b4e5fb38efa"
+  },
+  "furniture": {
+    "meshes": 23,
+    "triangles": 6826,
+    "bytes": 688245,
+    "sha256": "192e3d510c31329f08a10a7cce9f77e89461220bd47925bdad22bfc76b4025e0"
+  },
+  "magazine": {
+    "meshes": 11,
+    "triangles": 2996,
+    "bytes": 343373,
+    "sha256": "1e244dea2a2fc2f5fa5b1bd4eafac4753ca63bf09214ccaaba10b09efc7e49b4"
+  },
+  "optic": {
+    "meshes": 6,
+    "triangles": 1128,
+    "bytes": 180201,
+    "sha256": "98dae4b4e94150f807c627558b6a913a8c6595cf796bfa252b84c48643ad781e"
+  },
+  "body_assembled_bounds": {
+    "min": [
+      -0.0429999977350235,
+      -0.10100000351667404,
+      -0.550000011920929
+    ],
+    "max": [
+      0.0429999977350235,
+      0.17100000381469727,
+      0.3149999976158142
+    ]
+  },
+  "magazine_seated_assembled_bounds": {
+    "min": [
+      -0.02019999921321869,
+      -0.15450000017881393,
+      -0.17150000482797623
+    ],
+    "max": [
+      0.02019999921321869,
+      0.03700000047683716,
+      -0.07900931686162949
+    ]
+  },
+  "total_triangles": 28494,
+  "result": "PASS: static checks only"
+}
