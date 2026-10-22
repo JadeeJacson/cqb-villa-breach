@@ -1,0 +1,13 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "source": "/vercel/sandbox/data/cqb-surrender-fix/scripts/ai/enemy.gd",
+  "exit_code": 0,
+  "markers": [
+    [
+      "69",
+      "0"
+    ]
+  ],
+  "passed": true,
+  "scope": "exact Enemy dispatch/hold bodies, narrowed inactive-nav native physics harness"
+}
