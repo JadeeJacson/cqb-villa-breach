@@ -48,7 +48,10 @@ static func validate_profile(rig: Skeleton3D, config: Dictionary) -> String:
         return "profile_version"
     if rig.get_bone_count() != int(config.get("expected_skeleton_bones", -1)):
         return "bone_count"
-    if not rig.global_basis.get_scale().is_equal_approx(Vector3.ONE):
+    # CharacterBody yaw interpolation accumulates tiny basis drift over long missions.
+    # Accept at most 0.1% numerical drift, while rejecting authored/imported scale.
+    var world_scale := rig.global_basis.get_scale()
+    if not world_scale.is_finite() or absf(world_scale.x-1.0)>0.001 or absf(world_scale.y-1.0)>0.001 or absf(world_scale.z-1.0)>0.001:
         return "scaled_skeleton"
     var rows = config.get("segments", [])
     if not rows is Array or rows.is_empty():

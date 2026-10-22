@@ -252,7 +252,7 @@ func apply_hit_on_person(person: Node, part: String, dmg: float, muzzle: Vector3
     if civ != null:
         if data.less_lethal:
             return                # 人质吃低致命弹：不掉血、不判死，误伤失败那条硬约束也就不会被触发
-        civ.take_damage(dmg, is_head, muzzle, _player, part)
+        civ.take_damage(dmg, is_head, muzzle, _player, part, impact)
 
 
 ## 上锁的门：霰弹打在门锁位（±Door.BREACH_RANGE）一发就开。

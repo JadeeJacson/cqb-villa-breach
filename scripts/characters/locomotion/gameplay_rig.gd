@@ -11,6 +11,10 @@ const RestraintPose=preload("res://scripts/characters/actions/restraint_pose.gd"
 const UpperBody=preload("res://scripts/characters/locomotion/tactical_upper_body.gd")
 const TacticalAction=preload("res://scripts/characters/actions/tactical_action.gd")
 const DeathHandoff=preload("res://scripts/characters/actions/death_handoff.gd")
+const DeathRagdoll=preload("res://scripts/characters/ragdoll/character_ragdoll.gd")
+const DeathPresenter=preload("res://scripts/characters/ragdoll/death_presenter.gd")
+const DeathAftermath=preload("res://scripts/characters/ragdoll/death_aftermath.gd")
+const DeathRegistry=preload("res://scripts/characters/ragdoll/death_registry.gd")
 const PORTS={"Hips":"pelvis","Spine":"spine01","Chest":"spine02","Neck":"neck01","Head":"head", "Shoulder_L":"clavicle.L","Shoulder_R":"clavicle.R", "UpperArm_L":"upperarm01.L","UpperArm_R":"upperarm01.R", "LowerArm_L":"lowerarm01.L","LowerArm_R":"lowerarm01.R", "Hand_L":"wrist.L","Hand_R":"wrist.R", "Thigh_L":"upperleg01.L","Thigh_R":"upperleg01.R", "Shin_L":"lowerleg01.L","Shin_R":"lowerleg01.R", "Foot_L":"foot.L","Foot_R":"foot.R"}
 const ENDS={"UpperArm_L":"lowerarm01.L","UpperArm_R":"lowerarm01.R","LowerArm_L":"wrist.L","LowerArm_R":"wrist.R","Thigh_L":"lowerleg01.L","Thigh_R":"lowerleg01.R","Shin_L":"foot.L","Shin_R":"foot.R"}
 static var _material_cache:Dictionary={}
@@ -46,6 +50,11 @@ var restraint=Restraint.new()
 var pickup=WeaponPickup.new()
 var tactical=TacticalAction.new()
 var death_handoff=DeathHandoff.new()
+var death_ragdoll:Node
+var death_presenter:Node
+var death_aftermath:Node3D
+var death_registry:Node
+var death_registry_id:=-1
 var restraint_pose=RestraintPose.new()
 var _toss_rng:=RandomNumberGenerator.new()
 var _restraint_entry:Array[Transform3D]=[]
@@ -76,6 +85,85 @@ func mark_death_handoff_presented(serial:int) -> bool:
     var accepted:=death_handoff.mark_presented(serial)
     if accepted:tactical.cancel();cue.kind="none";cue.has_hand=false;turn.reset()
     return accepted
+func _death_world() -> Node3D:
+    var scene:=get_tree().current_scene as Node3D
+    if scene!=null:return scene
+    var cursor:Node=get_parent()
+    var highest:Node3D=self
+    while cursor!=null:
+        if cursor is Node3D:highest=cursor
+        cursor=cursor.get_parent()
+    return highest
+func _ensure_death_registry(world:Node3D) -> Node:
+    var existing:=world.get_node_or_null("CharacterDeathRegistry")
+    if existing!=null and existing.get_script()==DeathRegistry:return existing
+    var registry=DeathRegistry.new()
+    registry.name="CharacterDeathRegistry"
+    world.add_child(registry)
+    registry.configure_policy(12,120.0,6,12)
+    return registry
+func _death_pool(origin:Vector3) -> void:
+    if origin.is_finite():Effects.death_blood(origin)
+func _release_death_weapon(_visual:Node3D,_world:Node3D,inherited_velocity:Vector3,_seed:int):
+    # Death can arrive on the spawn frame, before update() caches WeaponMount.
+    if not is_instance_valid(_gun):_gun=joint("Hand_R").get_node_or_null("WeaponMount")
+    if _gun==null or not is_instance_valid(_gun) or not _gun.visible or actor==null or actor.weapon_meshes.is_empty():return null
+    var result:=drop_visual_weapon(_gun)
+    if is_instance_valid(result):result.linear_velocity+=inherited_velocity
+    return result
+func _ensure_death_presenter() -> String:
+    if is_instance_valid(death_presenter):return ""
+    if actor==null or actor.skeleton==null or actor.animation_player==null:return "production_actor_missing"
+    var world:=_death_world()
+    if world==null:return "production_world_missing"
+    death_registry=_ensure_death_registry(world)
+    death_ragdoll=DeathRagdoll.new();actor.add_child(death_ragdoll)
+    var failure:String=death_ragdoll.configure(actor.skeleton,actor.animation_player)
+    if not failure.is_empty():death_ragdoll.queue_free();death_ragdoll=null;return failure
+    death_aftermath=DeathAftermath.new();death_aftermath.name="DeathAftermath";world.add_child(death_aftermath);death_aftermath.bind(death_ragdoll)
+    death_presenter=DeathPresenter.new();death_presenter.name="DeathPresenter";actor.add_child(death_presenter)
+    failure=death_presenter.set_up(death_ragdoll,actor,world,death_registry.budget,death_aftermath,"external",_death_pool)
+    if failure.is_empty():failure=death_presenter.bind_weapon_releaser(_release_death_weapon)
+    if not failure.is_empty():
+        death_presenter.queue_free();death_aftermath.queue_free();death_ragdoll.queue_free()
+        death_presenter=null;death_aftermath=null;death_ragdoll=null
+    return failure
+func _ragdoll_motion(source:Dictionary,root_velocity:Vector3) -> Dictionary:
+    var result:Dictionary={}
+    # The configured physics profile is the sole part->bone authority.
+    # In V2 abdomen is spine03, not the compatibility Chest port (spine02).
+    for segment:Dictionary in death_ragdoll.profile.segments:
+        var linear:Vector3=source.get(String(segment.bone),root_velocity)
+        result[String(segment.part)]={"linear":linear if linear.is_finite() else root_velocity,"angular":Vector3.ZERO}
+    return result
+func present_death(hit_position:Vector3,hit_direction:Vector3,part:String,is_head:bool,seed:int,blast_origin:Variant=null) -> bool:
+    if is_instance_valid(death_presenter) and death_presenter.started:return true
+    if not hit_position.is_finite() or not hit_direction.is_finite():return false
+    var direction:=hit_direction.normalized() if hit_direction.length_squared()>.000001 else -global_basis.z
+    var handoff:=make_death_handoff(hit_position,direction,2.4,part,is_head,seed)
+    var body:=get_parent() as CharacterBody3D
+    var root_velocity:Vector3=body.velocity if body!=null else Vector3.ZERO
+    var failure:=_ensure_death_presenter()
+    if not failure.is_empty():
+        var scale_detail:=str(actor.skeleton.global_basis.get_scale()) if is_instance_valid(actor) and is_instance_valid(actor.skeleton) else "unavailable"
+        push_warning("Production ragdoll setup rejected: "+failure+" scale="+scale_detail)
+        return false
+    var context:Dictionary={
+        "velocity":root_velocity,"position":hit_position,"impulse":direction*2.4,
+        "part":"head" if is_head else part,"seed":seed,"variation":true,
+        "bone_motion":_ragdoll_motion(handoff.get("bone_motion",{}),root_velocity)}
+    if blast_origin is Vector3 and blast_origin.is_finite():
+        context.death_effect={"kind":"blast","origin":blast_origin}
+        context.part="torso";context.impulse=Vector3.ZERO
+    else:
+        context.death_effect={"kind":"gun"}
+    failure=death_presenter.present(context)
+    if not failure.is_empty():push_warning("Production ragdoll presentation rejected: "+failure);return false
+    if not handoff.is_empty():mark_death_handoff_presented(int(handoff.handoff_serial))
+    death_registry_id=death_registry.adopt(actor,death_presenter,death_aftermath)
+    tactical.cancel();cue.kind="none";cue.has_hand=false;turn.reset()
+    if death_registry_id<0:push_warning("Production corpse was presented but registry adoption failed")
+    return true # Physics already started: never stack a legacy fallback now.
 func _apply_restraint(delta:float) -> void:
     restraint.advance(delta)
     if restraint.mode=="surrender" and restraint.clock<=Restraint.RELEASE_TIME:
@@ -132,6 +220,7 @@ func build(materials:Dictionary) -> void:
         for child:Node in (joints[port] as Node3D).get_children():
             if child is MeshInstance3D:_legacy_meshes.append(child);child.visible=false
     actor=Actor.new();actor.name="SkinnedCharacter";add_child(actor)
+    actor.tree_exiting.connect(_on_death_visual_removed,CONNECT_ONE_SHOT)
     if not actor.movement_ready:
         push_error("Gameplay character could not load: "+actor.load_failure);return
     actor.animation_player.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
@@ -169,7 +258,10 @@ func support_hand_on(_weapon:Node3D) -> void:
     # Native skin already shares the authored primary/support grip. No legacy IK writer.
     pass
 func update(delta:float,speed:float) -> void:
-    if actor==null or not actor.movement_ready:return
+    if not is_instance_valid(actor) or not actor.movement_ready:return
+    if is_instance_valid(death_presenter) and death_presenter.started:
+        _sync_ports() # Follow the physics pose; never advance animation/IK after death.
+        return
     if _gun==null:
         _gun=joint("Hand_R").get_node_or_null("WeaponMount")
         if _gun!=null:
@@ -328,10 +420,18 @@ func _sync_ports() -> void:
             area.force_update_transform()
             for child:Node in area.get_children():
                 if child is CollisionShape3D:child.force_update_transform()
+func _on_death_visual_removed() -> void:
+    # Registry owns the disposable skin, not the gameplay CharacterBody.
+    # Keep dead actors available to mission accounting, but hide legacy attachments.
+    if is_instance_valid(actor) and is_instance_valid(actor.animation_player):
+        actor.animation_player.stop()
+        actor.animation_player.clear_caches()
+    actor=null
+    visible=false
 func _exit_tree() -> void:
     tactical.cancel();death_handoff.reset()
     if pickup.active():pickup.abort("owner_removed")
-    if actor!=null and actor.animation_player!=null:
+    if is_instance_valid(actor) and is_instance_valid(actor.animation_player):
         # The primary head's imported RESET tracks must release their targets
         # before native MeshInstance3D materials are disposed (Dummy renderer too).
         actor.animation_player.stop()
