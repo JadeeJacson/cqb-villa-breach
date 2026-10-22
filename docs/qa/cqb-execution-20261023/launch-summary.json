@@ -1,0 +1,27 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "pure policy + exact main routing methods with mocked scene effects; not full game",
+  "main_source_sha256": "89004a828597ff303b01b634323e4631cbb7f39627a30fb23a0f474ba26a1f41",
+  "suites": [
+    {
+      "suite": "policy",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 57,
+      "failed": 0,
+      "engine_errors": 0,
+      "completion_markers": 1,
+      "sha256": "9c8a2b30f07091f2cd3036fc70abac9b613c6f7639334e76b26ac16817706ff2"
+    },
+    {
+      "suite": "routing",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 28,
+      "failed": 0,
+      "engine_errors": 0,
+      "completion_markers": 1,
+      "sha256": "6835121d8c73a8b6554b1f3a2c0107f9f27ee7d383747220f6f52b1fd51c0e97"
+    }
+  ]
+}

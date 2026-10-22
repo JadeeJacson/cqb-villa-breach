@@ -1,0 +1,11 @@
+test_fixture_uses_actual_method_body (test_mission_launch_gate.LaunchGateTests.test_fixture_uses_actual_method_body) ... ok
+test_partial_fixture_never_green (test_mission_launch_gate.LaunchGateTests.test_partial_fixture_never_green) ... ok
+test_ready_snapshot_precedes_world_build (test_mission_launch_gate.LaunchGateTests.test_ready_snapshot_precedes_world_build) ... ok
+test_reject_partial_duplicate_error_nonzero_timeout (test_mission_launch_gate.LaunchGateTests.test_reject_partial_duplicate_error_nonzero_timeout) ... ok
+test_suite_registered (test_mission_launch_gate.LaunchGateTests.test_suite_registered) ... ok
+test_valid_suite (test_mission_launch_gate.LaunchGateTests.test_valid_suite) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

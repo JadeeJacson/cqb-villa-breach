@@ -8,6 +8,7 @@ const PerfProbe = preload("res://scripts/ui/perf_probe.gd")
 ## 图外兜底：掉出地图的人（含 AI）捞回最后一次踩实的位置，见该文件头注明所以
 const LegacyNavigationReady = preload("res://scripts/world/legacy_navigation_ready.gd")
 const WorldNet = preload("res://scripts/world/world_net.gd")
+const MissionLaunch = preload("res://scripts/flow/mission_launch.gd")
 
 enum Mode { MENU, RUNNING, PAUSED, OVER }
 
@@ -31,10 +32,13 @@ var hostage_count := 0
 var evidence_count := 0
 var level_ready := false         # bake+spawn 全部走完（verify 等它，别数半建成场景）
 var _menu_time := 0.0
+var _prepared_config: Dictionary = {}
+var _launch_pending := false
 
 
 func _ready() -> void:
     level_ready = false
+    _prepared_config = _mission_config()
     # 不设置 PROCESS_MODE_ALWAYS：暂停必须真的冻住敌人、玩家与计时
     if GameState.fullscreen:
         get_window().mode = Window.MODE_FULLSCREEN
@@ -169,7 +173,8 @@ func _process(delta: float) -> void:
 func _enter_menu() -> void:
     mode = Mode.MENU
     GameState.daily_mode = false
-    GameState.pending_seed = randi()
+    # Keep the seed that actually built/spawned this world. Retry/menu entry
+    # already choose a new seed before reloading; rerolling here breaks identity.
     menu_cam = Camera3D.new()
     menu_cam.fov = 62.0
     add_child(menu_cam)
@@ -177,19 +182,46 @@ func _enter_menu() -> void:
     Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 
+func _mission_config() -> Dictionary:
+    return MissionLaunch.capture(GameState.mission, GameState.op, GameState.difficulty,
+        GameState.level_variant, GameState.pending_seed)
+
+
+func _reload_for_launch() -> void:
+    GameState.auto_start = true
+    var error: Error = get_tree().reload_current_scene()
+    if error != OK:
+        GameState.auto_start = false
+        _launch_pending = false
+        menu.visible = false
+        _show_build_failure("launch_reload: " + str(error))
+
+
 func _on_menu_start(daily: bool) -> void:
+    var route: String = MissionLaunch.decide(_prepared_config, _mission_config(),
+        level_ready, mode == Mode.MENU, _launch_pending, daily)
+    if route == MissionLaunch.REJECT:
+        return
+    _launch_pending = true
     AudioManager.play_2d("ui_click")
+    GameState.daily_mode = daily
     if daily:
-        GameState.daily_mode = true
         GameState.daily_seed = int(Time.get_date_string_from_system().replace("-", ""))
         GameState.pending_seed = GameState.daily_seed
-        GameState.auto_start = true
-        get_tree().reload_current_scene()
+    if route == MissionLaunch.REBUILD:
+        _reload_for_launch()
     else:
         _start_run()
 
 
 func _start_run() -> void:
+    if not level_ready or mode != Mode.MENU:
+        return
+    # Also protect direct/automation callers; a menu selection is not a rebuild.
+    if MissionLaunch.requires_rebuild(_prepared_config, _mission_config()):
+        _launch_pending = true
+        _reload_for_launch()
+        return
     mode = Mode.RUNNING
     if menu_cam != null:
         menu_cam.queue_free()
