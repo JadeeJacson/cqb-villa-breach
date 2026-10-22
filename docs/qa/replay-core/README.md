@@ -59,3 +59,30 @@ if viewer.load_tape(tape):
 ## 回退/下一步
 
 独立新增文件可整片移除；未修改生产入口。下一小片可制作可操作回放实验室/场景UI验证，仍不冒签完整H5；之后完整工程恢复时才做真实生产采样/死亡回放挂接。所有后续仍追加PR56。
+
+## P07 可操作实验室：完成独立场景，未接生产
+
+后续已制作`scenes/labs/replay_core_lab.tscn`、Windows显式启动器和`docs/REPLAY-CORE-LAB.md`。实际UI播放/暂停/逐采样/拖动/变速/保存/读取，非法加载保留当前播放。纯视觉六胶囊＋持久红marker，未伪装正式人物/真实战斗。
+
+最终全新工程统一runner：核心10153/0，headless场景39/0，真实图形41/0；0引擎错误，图形保留1个V-Sync warning。工具门禁58通过，新增回放门禁共12（本片比P06再加3）。源指纹、指标、退出码见`summary-with-lab-final.json`。本次核心均值259.96μs/峰值1854μs、压缩环形57542B；仍不通过每帧0.3ms/目标硬件验收，不把合成数据当生产骨架采样性能。
+
+实际图形工具来自Amazon Linux官方仓库：xorg-x11-server-Xvfb21.1.13-5.amzn2023.0.11，libXcursor1.2.1-7.amzn2023.0.1；Mesa24.2.6/llvmpipe LLVM15.0.7。没有用其他Godot版本、静态网页或AI生成图冒充游戏渲染。
+
+### 原生图像逐张检查
+
+- 早期`replay-lab-render2/native-lab.png`已目检：六个胶囊、4个marker、标题/时间轴/七项操作区可见；控件未出屏，非生产美术验收。
+- 最终`native-lab.png`为960×640原生Viewport实拍，已独立目检：PLAY处于鼠标悬停、1x选择、10/12s、6actor/4persistent/0crossed标签正确，无可见文字裁切或按钮重叠；地面边线有软件渲染锯齿，不声称最终美术、抗锯齿或FPS达标。
+- 图片通过文本MCP保存为`native-lab.png.base64`，不是直接可显示PNG；SHA见`native-lab.png.sha256`。还原到工程外：
+
+```bash
+python -c "import base64,pathlib; pathlib.Path('/outside/source/native-lab.png').write_bytes(base64.b64decode(pathlib.Path('docs/qa/replay-core/native-lab.png.base64').read_bytes()))"
+```
+
+### P07失败与差异（均保留）
+
+- 首次实验室夹具Variant推断Parse Error，进程到60秒外部超时exit124；修显式Vector2i后信号版37/0。
+- 首次图形启动缺libXcursor，fallback Wayland亦缺依赖并报错/退出泄漏；装官方libXcursor后X11真实渲染39/0（早期检查数，非当前41）。不把环境失败当代码通过。
+- 加GUI鼠标测试两次37检查/2失败；诊断发现独立headless项目默认viewport64×64导致按钮坐标在屏外。不是靠重跑冒绿：夹具显式1280×720后37/0，随后另验最小960×640。首两次按钮通过原生Viewport鼠标事件分发，其余控件真实信号；场景显示最小窗口也已显式设定。
+- 加固定12字节marker载荷与拒绝异种adapter的2个检查后，最终场景39/0、图形41/0。全部日志命名见本目录，新增检查没删旧反例。
+
+主游戏compile/verify/ops/UI/buddy、真实人物动作、生产SoundBus/AI前后状态、Windows4060/音频/朋友测试依旧未跑；本片只动独立回放目录/入口与测试。回退可移除P07新增lab文件，P06核心仍独立可用；所有成果继续同一PR56。
