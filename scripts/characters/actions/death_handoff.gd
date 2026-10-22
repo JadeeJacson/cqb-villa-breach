@@ -1,7 +1,7 @@
 extends RefCounted
 ## Allocation-bounded one-shot bridge from the final production pose to an external death presenter.
 ## It owns no HP, weapon, corpse, physics, scoring or lifecycle resources.
-const SEGMENTS=["pelvis","spine01","spine02","head","upperarm01.L","lowerarm01.L","upperarm01.R","lowerarm01.R","upperleg01.L","lowerleg01.L","foot.L","upperleg01.R","lowerleg01.R","foot.R","wrist.L","wrist.R"]
+const SEGMENTS=["pelvis","spine01","spine03","head","upperarm01.L","lowerarm01.L","upperarm01.R","lowerarm01.R","upperleg01.L","lowerleg01.L","foot.L","upperleg01.R","lowerleg01.R","foot.R","wrist.L","wrist.R"]
 var previous:Array[Transform3D]=[]
 var current:Array[Transform3D]=[]
 var velocities:Array[Vector3]=[]
