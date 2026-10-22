@@ -1,0 +1,15 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "isolated native components; NOT production import/game/FPS acceptance",
+  "inputs_sha256": {
+    "scripts/characters/hold/pose_solver.gd": "280a6a0cbd45bcf0a29daac7fd3b603a4f63923d483f61debdc8f765add62b52",
+    "tests/fixtures/character_pose_solver_reference.gd": "280a6a0cbd45bcf0a29daac7fd3b603a4f63923d483f61debdc8f765add62b52"
+  },
+  "results": [
+    {
+      "test": "solver_checks",
+      "exit": 1,
+      "passed": false
+    }
+  ]
+}

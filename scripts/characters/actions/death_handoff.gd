@@ -5,34 +5,47 @@ const SEGMENTS=["pelvis","spine01","spine02","head","upperarm01.L","lowerarm01.L
 var previous:Array[Transform3D]=[]
 var current:Array[Transform3D]=[]
 var velocities:Array[Vector3]=[]
+var _scratch:Array[Transform3D]=[]
+var _bone_indices:Array[int]=[]
+var _skeleton_id:=0
+var _bone_count:=0
 var ready:=false
 var serial:=0
 var presented_serial:=-1
 var capture_count:=0
 var context_count:=0
 func _init()->void:
-    previous.resize(SEGMENTS.size());current.resize(SEGMENTS.size());velocities.resize(SEGMENTS.size())
+    previous.resize(SEGMENTS.size());current.resize(SEGMENTS.size());velocities.resize(SEGMENTS.size());_scratch.resize(SEGMENTS.size())
 func reset() -> void:
     for i in SEGMENTS.size():previous[i]=Transform3D.IDENTITY;current[i]=Transform3D.IDENTITY;velocities[i]=Vector3.ZERO
     ready=false;presented_serial=-1;capture_count=0;context_count=0
+    _bone_indices.clear();_skeleton_id=0;_bone_count=0
 func capture(sk:Skeleton3D,root_velocity:Vector3,delta:float) -> bool:
     if sk==null or not root_velocity.is_finite() or not is_finite(delta) or delta<=0.0:return false
+    if _skeleton_id!=sk.get_instance_id() or _bone_count!=sk.get_bone_count():
+        _bone_indices.clear()
+        for name:String in SEGMENTS:
+            var index:=sk.find_bone(name)
+            if index<0:return false
+            _bone_indices.append(index)
+        _skeleton_id=sk.get_instance_id();_bone_count=sk.get_bone_count()
+        # A replacement skeleton is a new motion stream, not a teleport impulse.
+        capture_count=0;ready=false
     var root:Transform3D=sk.global_transform if sk.is_inside_tree() else sk.transform
-    var next:Array[Transform3D]=[];next.resize(SEGMENTS.size())
     for i in SEGMENTS.size():
-        var bone:=sk.find_bone(SEGMENTS[i])
-        if bone<0:return false
-        var frame:=root*sk.get_bone_global_pose(bone)
+        var frame:=root*sk.get_bone_global_pose(_bone_indices[i])
         if not frame.is_finite():return false
-        next[i]=frame
+        _scratch[i]=frame
     if capture_count>0:
-        previous=current
         for i in SEGMENTS.size():
-            var linear:Vector3=(next[i].origin-previous[i].origin)/delta
+            var linear:Vector3=(_scratch[i].origin-current[i].origin)/delta
             if linear.length_squared()<.000001:linear=root_velocity
             velocities[i]=linear
         ready=true
-    current=next;capture_count+=1
+    # Three owned buffers rotate only after ALL samples validated. No per-tick array.
+    var recycled:Array[Transform3D]=previous
+    previous=current;current=_scratch;_scratch=recycled
+    capture_count+=1
     return true
 func make_context(root_velocity:Vector3,hit_position:Vector3,hit_direction:Vector3,impulse_ns:float,part:String,head:bool,seed:int) -> Dictionary:
     if not ready or not root_velocity.is_finite() or not hit_position.is_finite() or not hit_direction.is_finite():return {}

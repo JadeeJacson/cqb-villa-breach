@@ -1,6 +1,8 @@
 extends HumanoidRig
 ## Production visual adapter: gameplay keeps its joint ports and state ownership.
 ## Ordered writers: manual AnimationPlayer, then contact/aim correction, then ports.
+const UpdateBudget=preload("res://scripts/characters/locomotion/character_update_budget.gd")
+const GroundCache=preload("res://scripts/characters/locomotion/character_ground_cache.gd")
 const Perf=preload("res://scripts/characters/locomotion/character_perf.gd")
 const Actor=preload("res://scripts/characters/locomotion/locomotion_study.gd")
 const Solver=preload("res://scripts/characters/hold/pose_solver.gd")
@@ -36,6 +38,18 @@ var _lean_velocity:=0.0
 var _pitch_mix:=0.0
 var _configured_boxes:=false
 var _port_basis_offsets:Dictionary={}
+var _bone_indices:Dictionary={}
+var _upper_bones:Array[int]=[]
+var _upper_ready_deltas:Array[Quaternion]=[]
+var _upper_crouch_deltas:Array[Quaternion]=[]
+var _hit_areas:Array[Area3D]=[]
+var _hit_shapes:Array[CollisionShape3D]=[]
+var _update_budget:=UpdateBudget.new()
+var _ground_cache:=GroundCache.new()
+var _pose_clock:=0.0
+var _probe_ttl:=.10
+var _probe_stationary:=false
+var _probe_exclude:Array[RID]=[]
 var ground_contacts:=0
 var _gaze_target:=Vector3.ZERO
 var _gaze_valid:=false
@@ -64,8 +78,8 @@ var _restraint_hands:Dictionary={}
 func _capture_restraint() -> void:
     _restraint_entry=Solver.snapshot(actor.skeleton)
     for side:String in ["L","R"]:
-        _restraint_feet[side]=actor.skeleton.get_bone_global_pose(actor.skeleton.find_bone("foot."+side))
-        _restraint_hands[side]=actor.skeleton.get_bone_global_pose(actor.skeleton.find_bone("wrist."+side))
+        _restraint_feet[side]=actor.skeleton.get_bone_global_pose(_bone("foot."+side))
+        _restraint_hands[side]=actor.skeleton.get_bone_global_pose(_bone("wrist."+side))
 func begin_surrender(armed:bool) -> void:
     if restraint.begin_surrender(armed):_capture_restraint()
 func begin_cuff(armed:bool) -> void:
@@ -171,7 +185,7 @@ func _apply_restraint(delta:float) -> void:
         restraint_pose.lower_weapon(actor.skeleton,actor.support_grip,_butt_in_hand,_restraint_entry,restraint.sample().lower)
         # Cache the actual release hands so the next frame cannot pop to the
         # original raised/armed grip after the physical prop has detached.
-        for side:String in ["L","R"]:_restraint_hands[side]=actor.skeleton.get_bone_global_pose(actor.skeleton.find_bone("wrist."+side))
+        for side:String in ["L","R"]:_restraint_hands[side]=actor.skeleton.get_bone_global_pose(_bone("wrist."+side))
     else:restraint_pose.apply(actor.skeleton,restraint.sample(),_restraint_entry,_restraint_feet,_restraint_hands)
 func set_gaze_target(point:Vector3,enabled:bool=true) -> void:
     _gaze_valid=enabled and point.is_finite()
@@ -179,11 +193,11 @@ func set_gaze_target(point:Vector3,enabled:bool=true) -> void:
 func gaze_forward() -> Vector3:
     if actor==null:return -global_basis.z
     var sk:Skeleton3D=actor.skeleton
-    return (sk.global_basis*sk.get_bone_global_pose(sk.find_bone("head")).basis.z).normalized()
+    return (sk.global_basis*sk.get_bone_global_pose(_bone("head")).basis.z).normalized()
 func weapon_aligned(point:Vector3,tolerance_degrees:float=12.0) -> bool:
     if actor==null or restraint.mode!="none" or pickup.active():return false
     var sk:Skeleton3D=actor.skeleton
-    var hand:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
+    var hand:=sk.get_bone_global_pose(_bone("wrist.R"))
     var muzzle:=sk.to_global(hand*_muzzle_in_hand)
     var to:=point-muzzle
     if to.length_squared()<.0001:return false
@@ -192,8 +206,8 @@ func weapon_aligned(point:Vector3,tolerance_degrees:float=12.0) -> bool:
 func gaze_origin() -> Vector3:
     if actor==null:return global_position+Vector3.UP*1.55
     var sk:Skeleton3D=actor.skeleton
-    var head:=sk.to_global(Solver.point(sk,"head"))
-    var eyes:=sk.to_global((Solver.point(sk,"eye.L")+Solver.point(sk,"eye.R"))*.5)
+    var head:=sk.to_global(_bone_point("head"))
+    var eyes:=sk.to_global((_bone_point("eye.L")+_bone_point("eye.R"))*.5)
     # Preserve skull-axis X/Z: do not start a ray inside a closed door when
     # the face protrudes beyond the collision capsule. Height is actual skin.
     return Vector3(head.x,eyes.y,head.z)
@@ -229,10 +243,25 @@ func build(materials:Dictionary) -> void:
     var m:Array=contract.muzzle;_muzzle_in_hand=Vector3(m[0],m[1],m[2])
     var butt:Array=contract.butt;_butt_in_hand=Vector3(butt[0],butt[1],butt[2])
     _ready_pose=actor.pose_cache.ready_idle;_aim_pose=actor.pose_cache.aim_idle
+    _cache_skeleton()
     restraint_pose.build(actor.skeleton,actor.pose_cache)
     cue.build(actor.skeleton,actor.pose_cache)
     _tint(materials)
     _sync_ports()
+func _bone(name:String) -> int:
+    return int(_bone_indices.get(name,-1))
+func _bone_point(name:String) -> Vector3:
+    return actor.skeleton.get_bone_global_pose(_bone(name)).origin
+func _cache_skeleton() -> void:
+    var sk:Skeleton3D=actor.skeleton
+    _bone_indices.clear();_upper_bones.clear();_upper_ready_deltas.clear();_upper_crouch_deltas.clear()
+    for i in sk.get_bone_count():
+        var name:=String(sk.get_bone_name(i))
+        _bone_indices[name]=i
+        if name.begins_with("upperarm") or name.begins_with("lowerarm") or name.begins_with("wrist") or name.begins_with("clavicle") or name=="head":
+            _upper_bones.append(i)
+            _upper_ready_deltas.append(_ready_pose[i].basis.get_rotation_quaternion().inverse()*_aim_pose[i].basis.get_rotation_quaternion())
+            _upper_crouch_deltas.append(actor.pose_cache.crouch_ready[i].basis.get_rotation_quaternion().inverse()*actor.pose_cache.crouch_aim[i].basis.get_rotation_quaternion())
 func _tint(materials:Dictionary) -> void:
     var friendly:=get_parent() is Buddy
     for mesh:MeshInstance3D in actor.meshes:
@@ -272,6 +301,30 @@ func update(delta:float,speed:float) -> void:
                 if child is Node3D and not child is MeshInstance3D:_muzzle=child
                 elif child is MeshInstance3D:child.visible=false
     var body:=get_parent() as CharacterBody3D
+    var tick_delta:=delta
+    _pose_clock+=tick_delta
+    var special_active:bool=(pickup.active() and pickup.phase!="approach") or restraint.mode not in ["none","standing_bound"] or pose_name() in ["kneel","cuffed","downed"]
+    tactical.advance(tick_delta,special_active or restraint.bound or pickup.active())
+    cue.advance(tick_delta,ack_safe and not special_active,gesture_safe and speed<.30)
+    var tier:=_presentation_tier(body,speed)
+    var signature:=hash([pose_name(),restraint.mode,restraint.phase(),pickup.phase,tactical.mode,cue.kind,
+        aim_pitch,aim_yaw,aim_weight,crouch,lean,recoil,flinch,flinch_roll,tremble,_gaze_valid,_gaze_target,ack_safe,gesture_safe])
+    var eligible:bool=body!=null and body.is_on_floor() and speed<.02 and absf(body.velocity.y)<.02 \
+        and not _gaze_valid and recoil<=.001 and flinch<=.001 and tremble<=.001 \
+        and absf(lean)<.001 and not pickup.active() and not tactical.active() and cue.kind=="none" and not turn.active \
+        and restraint.mode in ["none","cuffed","tied"] and not restraint.release_pending
+    var evaluate_delta:=_update_budget.step(tick_delta,signature,global_transform,eligible,tier)
+    if evaluate_delta<=0.0:
+        # No skeleton writer ran; existing ports remain the visible pose. Physics
+        # commits are retained so hitscan does not depend on rendering a frame.
+        if restraint.mode!="none":restraint.advance(tick_delta)
+        _commit_hitboxes()
+        Perf.count("skipped_pose_ticks")
+        Perf.report_if_due()
+        return
+    delta=evaluate_delta
+    _probe_stationary=speed<.02 and body!=null and absf(body.velocity.y)<.02
+    if _probe_exclude.is_empty() and body!=null:_probe_exclude.append(body.get_rid())
     var local_velocity:=body.global_basis.inverse()*body.velocity if body!=null else Vector3.ZERO
     var crouched:bool=crouch>.45 and not restraint.bound
     var wanted:=Actor.resolve_direction(Vector2(local_velocity.x,local_velocity.z),crouched,speed>1.85)
@@ -299,8 +352,6 @@ func update(delta:float,speed:float) -> void:
         actor.animation_player.speed_scale=speed/native_speed if native_speed>.01 else 1.0
     actor.animation_player.advance(delta)
     _perf_phase=Perf.phase("animation",_perf_phase)
-    tactical.advance(delta,special!="" or restraint.bound or pickup.active())
-    cue.advance(delta,ack_safe and special=="",gesture_safe and speed<.30)
     recoil=move_toward(recoil,0.0,delta*9.0)
     flinch=move_toward(flinch,0.0,delta*6.0)
     var sk:Skeleton3D=actor.skeleton
@@ -316,24 +367,19 @@ func update(delta:float,speed:float) -> void:
     _pitch_mix=lerpf(_pitch_mix,0.0 if restraint.bound else deg_to_rad(clampf(aim_pitch,-45.0,45.0)),1.0-exp(-delta*10.0))
     if special=="":
         # Add ready->aim upper-body local deltas after locomotion, preserving legs.
-        var rest_ready:Array=actor.pose_cache.crouch_ready if crouched else _ready_pose
-        var rest_aim:Array=actor.pose_cache.crouch_aim if crouched else _aim_pose
-        for i in sk.get_bone_count():
-            var name:=String(sk.get_bone_name(i))
-            if name.begins_with("upperarm") or name.begins_with("lowerarm") or name.begins_with("wrist") or name.begins_with("clavicle") or name=="head":
-                var a:Quaternion=rest_ready[i].basis.get_rotation_quaternion()
-                var b:Quaternion=rest_aim[i].basis.get_rotation_quaternion()
-                var q:=a.inverse()*b
-                sk.set_bone_pose_rotation(i,sk.get_bone_pose_rotation(i)*Quaternion.IDENTITY.slerp(q,_aim_mix))
-        var chest:=sk.find_bone("spine02")
+        var deltas:Array[Quaternion]=_upper_crouch_deltas if crouched else _upper_ready_deltas
+        for n in _upper_bones.size():
+            var i:int=_upper_bones[n]
+            sk.set_bone_pose_rotation(i,sk.get_bone_pose_rotation(i)*Quaternion.IDENTITY.slerp(deltas[n],_aim_mix))
+        var chest:=_bone("spine02")
         sk.set_bone_pose_rotation(chest,sk.get_bone_pose_rotation(chest)*Quaternion(Vector3.RIGHT,_pitch_mix-recoil*.055-flinch*.10)*Quaternion(Vector3.BACK,flinch_roll*flinch*.08))
         sk.force_update_all_bone_transforms()
         # Neutral correction is faded out while moving; crouch/lean/restraint
         # keep their authored paths. Apply BEFORE contact/weapon/turn solvers.
         UpperBody.natural_stand(sk,(1.0-smoothstep(.04,.35,speed))*(1.0-(0.0 if restraint.bound else clampf(crouch,0,1))) if not crouched else 0.0)
         Actor.lower_right_elbow(sk)
-        var right:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
-        Solver.arm(sk,"L",right*actor.support_grip,Solver.point(sk,"lowerarm01.L"))
+        var right:=sk.get_bone_global_pose(_bone("wrist.R"))
+        Solver.arm(sk,"L",right*actor.support_grip,_bone_point("lowerarm01.L"))
         _carry_ready=lerpf(_carry_ready,1.0-_aim_mix,1.0-exp(-delta*10.0))
         var run_target:float=(1.0-_aim_mix)*clampf((speed-1.85)/.70,0.0,1.0) if wanted=="run_forward" else 0.0
         _run_carry=lerpf(_run_carry,run_target,1.0-exp(-delta*10.0))
@@ -351,7 +397,7 @@ func update(delta:float,speed:float) -> void:
     if special!="":turn.reset()
     if restraint.mode=="standing_bound":
         restraint_pose.bind_hands(sk)
-    elif restraint.mode!="none":_apply_restraint(delta)
+    elif restraint.mode!="none":_apply_restraint(tick_delta)
     if pickup.active():pickup.apply(self)
     if _gun!=null:
         for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=not pickup.active() and _gun.visible and (special=="" or (restraint.mode=="surrender" and not restraint.weapon_released) or (restraint.mode=="cuff" and not restraint.weapon_released))
@@ -363,7 +409,7 @@ func update(delta:float,speed:float) -> void:
     death_handoff.capture(sk,body.velocity if body!=null else Vector3.ZERO,delta)
     _perf_phase=Perf.phase("death_capture",_perf_phase)
     if _muzzle!=null:
-        var wrist:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
+        var wrist:=sk.get_bone_global_pose(_bone("wrist.R"))
         _muzzle.global_position=sk.to_global(wrist*_muzzle_in_hand)
         var forward:Vector3=(sk.global_basis*wrist.basis*Vector3.UP).normalized()
         if absf(forward.dot(Vector3.UP))<.98:_muzzle.global_basis=Basis.looking_at(forward,Vector3.UP)
@@ -375,33 +421,56 @@ func update(delta:float,speed:float) -> void:
     Perf.phase("attachments_steps",_perf_phase)
     if Perf.enabled:Perf.note("total",Time.get_ticks_usec()-_perf_total)
     Perf.report_if_due()
+func _presentation_tier(body:CharacterBody3D,speed:float) -> int:
+    _probe_ttl=.10
+    if body==null:return 0
+    # Full-rate for all moving actors, transitions and any actor with a live aim.
+    if speed>=.02 or _gaze_valid:return 0
+    if restraint.mode in ["cuffed","tied"]:return 2
+    if not UpdateBudget.lod_enabled:return 0
+    var camera:=get_viewport().get_camera_3d()
+    if camera==null:return 0
+    var center:=global_position+Vector3.UP*.9
+    if camera.global_position.distance_squared_to(center)<900.0:return 0
+    _probe_ttl=.20
+    # Conservative sphere samples: a visible edge of the character forces full-rate.
+    for offset:Vector3 in [Vector3.ZERO,Vector3.LEFT*1.5,Vector3.RIGHT*1.5,Vector3.UP*1.5,Vector3.DOWN*1.5,Vector3.FORWARD*1.5,Vector3.BACK*1.5]:
+        if camera.is_position_in_frustum(center+offset):return 0
+    return 1
 func _contact_feet(body:CharacterBody3D,sk:Skeleton3D) -> void:
     ground_contacts=0
     if body==null or not body.is_on_floor():return
     var space:=body.get_world_3d().direct_space_state
     for side:String in ["L","R"]:
-        var index:=sk.find_bone("foot."+side)
+        var index:=_bone("foot."+side)
         var foot:=sk.get_bone_global_pose(index)
         var world:=sk.to_global(foot.origin)
-        var ray:=PhysicsRayQueryParameters3D.create(world+Vector3.UP*.35,world-Vector3.UP*.55,1,[body.get_rid()])
-        var hit:=space.intersect_ray(ray)
+        var hit:Dictionary={}
+        if UpdateBudget.enabled:hit=_ground_cache.read(side,world,body.global_transform,_pose_clock,_probe_stationary)
+        if hit.is_empty():
+            var ray:=PhysicsRayQueryParameters3D.create(world+Vector3.UP*.35,world-Vector3.UP*.55,1,_probe_exclude)
+            hit=space.intersect_ray(ray)
+            Perf.count("foot_rays")
+            if UpdateBudget.enabled and _probe_stationary:
+                _ground_cache.store(side,hit,world,body.global_transform,_pose_clock,_probe_ttl)
+        else:Perf.count("cached_foot_rays")
         if hit.is_empty():continue
         var ground_y:float=hit.position.y
         var correction:=ground_y-body.global_position.y
         if absf(correction)>.35:continue
         foot.origin=sk.to_local(world+Vector3.UP*correction)
-        var knee:=Solver.point(sk,"lowerleg01."+side)+Vector3(0,0,.3)
+        var knee:=_bone_point("lowerleg01."+side)+Vector3(0,0,.3)
         Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,foot,knee)
         ground_contacts+=1
 func _sync_ports() -> void:
     var sk:Skeleton3D=actor.skeleton
     sk.force_update_all_bone_transforms()
     for port:String in PORTS:
-        var index:=sk.find_bone(PORTS[port])
+        var index:=_bone(PORTS[port])
         if index<0:continue
         var frame:=sk.global_transform*sk.get_bone_global_pose(index)
         if ENDS.has(port):
-            var endpoint:=sk.to_global(Solver.point(sk,ENDS[port]))
+            var endpoint:=sk.to_global(_bone_point(ENDS[port]))
             var y:Vector3=(frame.origin-endpoint).normalized()
             var z:=global_basis.z;var x:=y.cross(z).normalized();z=x.cross(y).normalized()
             frame.basis=Basis(x,y,z)
@@ -409,29 +478,31 @@ func _sync_ports() -> void:
             if not _port_basis_offsets.has(port):_port_basis_offsets[port]=frame.basis.inverse()*global_basis
             frame.basis=frame.basis*_port_basis_offsets[port]
         (joints[port] as Node3D).global_transform=frame
-        # Hide old glowing eye boxes, but preserve later white flags/cuffs.
-        for child:Node in (joints[port] as Node3D).get_children():
-            if child is MeshInstance3D and String(child.name).begins_with("Eye_"):child.visible=false
     if not _configured_boxes and get_parent().has_meta("hitboxes"):
         for area:Area3D in get_parent().get_meta("hitboxes"):
             var port:=String(area.get_parent().name)
             var cs:=area.get_child(0) as CollisionShape3D
             if cs==null:continue
             if ENDS.has(port):
-                var a:=sk.to_global(Solver.point(sk,PORTS[port]));var b:=sk.to_global(Solver.point(sk,ENDS[port]))
+                var a:=sk.to_global(_bone_point(PORTS[port]));var b:=sk.to_global(_bone_point(ENDS[port]))
                 cs.position.y=-a.distance_to(b)*.5
                 var shape:=cs.shape.duplicate() as BoxShape3D;shape.size.y=a.distance_to(b)+.035;cs.shape=shape
             elif port=="Head":cs.position.y=.04
+            _hit_areas.append(area)
+            _hit_shapes.append(cs)
+        for port:String in PORTS:
+            for child:Node in (joints[port] as Node3D).get_children():
+                if child is MeshInstance3D and String(child.name).begins_with("Eye_"):child.visible=false
         _configured_boxes=true
+    _commit_hitboxes()
+func _commit_hitboxes() -> void:
     # Node3D notifications are deferred; hitscan can run later in THIS physics
     # step. Commit native joint/Area/shape transforms before exposing the pose.
     # Do not wait for a render frame or ask PhysicsServer to move the actor.
-    if get_parent().has_meta("hitboxes"):
-        for area:Area3D in get_parent().get_meta("hitboxes"):
-            if not is_instance_valid(area):continue
-            area.force_update_transform()
-            for child:Node in area.get_children():
-                if child is CollisionShape3D:child.force_update_transform()
+    for area:Area3D in _hit_areas:
+        if is_instance_valid(area):area.force_update_transform()
+    for shape:CollisionShape3D in _hit_shapes:
+        if is_instance_valid(shape):shape.force_update_transform()
 func _on_death_visual_removed() -> void:
     # Registry owns the disposable skin, not the gameplay CharacterBody.
     # Keep dead actors available to mission accounting, but hide legacy attachments.
@@ -454,7 +525,7 @@ func drop_visual_weapon(legacy:Node3D) -> RigidBody3D:
     var source:=Node3D.new();add_child(source)
     # Bound the snapshot in barrel-aligned coordinates, not compatibility-hand
     # coordinates: the imported rifle points along native wrist +Y.
-    var hand:Transform3D=actor.skeleton.global_transform*actor.skeleton.get_bone_global_pose(actor.skeleton.find_bone("wrist.R"))
+    var hand:Transform3D=actor.skeleton.global_transform*actor.skeleton.get_bone_global_pose(_bone("wrist.R"))
     source.global_transform=Transform3D(Basis.looking_at(hand.basis.y.normalized(),hand.basis.z.normalized()),legacy.global_position)
     var to_source:Transform3D=source.global_transform.affine_inverse()*actor.skeleton.global_transform
     for mesh:MeshInstance3D in actor.weapon_meshes:
