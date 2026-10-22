@@ -154,13 +154,15 @@ func clear_door(towards: Vector3=Vector3.INF, allow_open: bool=true) -> bool:
             Input.action_press("move_back")
             for backing in 18:await tick()
             Input.action_release("move_back")
-            # Input duration belongs to simulated physics time, NOT the outer
-            # wall-clock watchdog. In --fixed-fps60 a 260ms wall sleep can hold
-            # F for variable seconds when the machine runs faster/slower.
-            var held_seconds:=0.0
-            while held_seconds<.260:
+            # Production Player._tick_door_hold uses its real monotonic clock,
+            # not delta. At accelerated --fixed-fps60, 260ms of SIMULATED input
+            # could be <220ms wall time: F only cracked the door to .28, then
+            # the next interaction closed it again. Wait for the real handler
+            # to acknowledge the long press; never rewrite its clock or door.
+            var hold_deadline:=Time.get_ticks_msec()+2000
+            while actor._hold_door==best and not actor._hold_fired and Time.get_ticks_msec()<hold_deadline and not actor.is_dead:
                 await tick()
-                held_seconds+=actor.get_physics_process_delta_time()
+            print("[PLAY-HOLD] ",best.name," acknowledged=",actor._hold_fired," wall_age_ms=",float(Time.get_ticks_msec())-actor._hold_started*1000.0)
             Input.action_release("interact");actor._on_interact_released()
     door_actions+=1
     print("[PLAY-DOOR] ",best.name," angle=",best.open_frac," side=",best._dir," preferred=",best.push_dir(best.get_meta("ai_open_from",actor.global_position))," mode=",best.mode," player=",actor.global_position)
