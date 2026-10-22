@@ -12,7 +12,7 @@ static func impulse(normal:Vector3,relative_velocity:Vector3,inverse_effective_m
  if not normal.is_finite() or not relative_velocity.is_finite() or not is_finite(inverse_effective_mass) or inverse_effective_mass<=.000001:return Vector3.ZERO
  var closing:=relative_velocity.dot(normal)
  if closing>=-.05:return Vector3.ZERO
- return normal*minf(MAX_IMPULSE,-closing*.85/inverse_effective_mass)
+ return normal*minf(MAX_IMPULSE,-closing*1.0/inverse_effective_mass)
 static func apply_pair(a:PhysicalBone3D,b:PhysicalBone3D,equipment_only:bool=false)->void:
  var aa:=Contacts.capsule(a)
  if aa.is_empty():return
