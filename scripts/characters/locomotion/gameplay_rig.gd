@@ -483,6 +483,13 @@ func _bake_prop_cpu(mesh:MeshInstance3D,bake_space:Transform3D=Transform3D.IDENT
     # CPU skinning also works before rendering / on headless servers.
     var sk:Skeleton3D=actor.skeleton
     var result:=ArrayMesh.new()
+    # Snapshot once per bind, not once per weighted vertex. This cache is local
+    # to this bake: no stale pose can leak across surrender/death/other actors.
+    var bind_frames:Array[Transform3D]=[]
+    for bind in mesh.skin.get_bind_count():
+        var bone:=mesh.skin.get_bind_bone(bind)
+        if bone<0:bone=sk.find_bone(mesh.skin.get_bind_name(bind))
+        bind_frames.append(sk.get_bone_global_pose(bone)*mesh.skin.get_bind_pose(bind))
     for surface in mesh.mesh.get_surface_count():
         var arrays:=mesh.mesh.surface_get_arrays(surface)
         var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
@@ -496,9 +503,7 @@ func _bake_prop_cpu(mesh:MeshInstance3D,bake_space:Transform3D=Transform3D.IDENT
                 var index:int=v*int(influences)+k;var weight:=weights[index]
                 if weight<=0.0:continue
                 var bind:=bones[index]
-                var bone:=mesh.skin.get_bind_bone(bind)
-                if bone<0:bone=sk.find_bone(mesh.skin.get_bind_name(bind))
-                var transform:=sk.get_bone_global_pose(bone)*mesh.skin.get_bind_pose(bind)
+                var transform:Transform3D=bind_frames[bind]
                 point+=(transform*vertices[v])*weight
                 if not normals.is_empty():normal+=transform.basis*normals[v]*weight
             vertices[v]=bake_space*point

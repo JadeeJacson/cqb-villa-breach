@@ -35,3 +35,13 @@
 | #54（Draft） | UI 风格重做；主页「行动选择卡」（地图+玩法 / 难度 / 时段） | 主菜单、暂停、结算、HUD | `start-game.bat` |
 
 另有 `start-lab.bat`（通用实验室入口，用途未核对）。
+
+## 人物/死亡本轮增量（WIP，非完整验收）
+
+| 增量 | 正式入口与观察 | 当前验证 / 未完成 |
+|---|---|---|
+| 手臂/身体被动预接触与局部solver bias | 原`start-game.bat`死亡；楼梯观察场保持原入口 | 手臂28/0、受控23套7985/0；严格落地389/10仍红，世界代理取舍见CP2 |
+| 身体/原实际掉落武器接触声 | 原正式Enemy/Buddy/Hostage死亡自动启用，无实验室开关 | 真实接触57/0，地面/二层/清理；声音资产复用，Windows耳机听感未验 |
+| 真实弹道投降受击与正式尸体压力回归 | `tests/character_gameplay/surrender_hitscan.tscn` / `production_death_stress.tscn` | 下沉反例和修复验证；多人激活尖峰尚在优化，不能称60FPS达标 |
+
+执行计划与所有失败边界：`qa/character-production-closeout/PLAN.md`。人物片段已通过实际Godot软件渲染取帧，非全游戏人工试玩或Windows4060验收。
