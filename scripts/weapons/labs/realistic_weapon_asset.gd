@@ -83,7 +83,9 @@ static func validate(root: Node3D, contract: Dictionary) -> Array[String]:
     var installed: Array = contract.get("magazine_installed",[])
     if installed.size() != 3 or not magazine.position.is_equal_approx(_vector3(installed)):
         errors.append("magazine installed transform changed")
-    var labels: Array[String] = REQUIRED_ANCHORS.duplicate()
+    var labels: Array[String] = []
+    for required in REQUIRED_ANCHORS:
+        labels.append(String(required))
     for key in (contract.get("anchors",{}) as Dictionary).keys():
         var label := String(key)
         if not labels.has(label): labels.append(label)
@@ -106,7 +108,7 @@ static func validate(root: Node3D, contract: Dictionary) -> Array[String]:
 
 static func instantiate_checked(family: String, base_path: String = BASE, options: Dictionary = {}) -> Dictionary:
     var errors: Array[String] = []
-    if family not in ["ar","ak"]:
+    if family not in ["ar","ak","smg"]:
         return {"root":null,"failures":["unknown family"],"contract":{},"optic":null}
     var folder := base_path.path_join(family)
     var contract_path := folder.path_join("interface.json")
@@ -135,7 +137,8 @@ static func instantiate_checked(family: String, base_path: String = BASE, option
     errors.append_array(validate(root,data))
     var optic_result := {"node":null,"failures":[]}
     if errors.is_empty():
-        optic_result = set_optic(root,String(options.get("optic","embedded")))
+        var optic_default := String((data.get("attachment_slots",{}).get("optic",{}) as Dictionary).get("default","embedded"))
+        optic_result = set_optic(root,String(options.get("optic",optic_default)))
         errors.append_array(optic_result["failures"])
     if not errors.is_empty():
         root.free()

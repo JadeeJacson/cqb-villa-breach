@@ -14,7 +14,7 @@ func meshes(node: Node) -> Array[MeshInstance3D]:
     return result
 
 func _ready() -> void:
-    for family in ["ar","ak"]:
+    for family in ["ar","ak","smg"]:
         var result := Asset.instantiate_checked(family)
         check(result["root"] != null,"load " + family)
         if result["root"] == null:
@@ -65,13 +65,21 @@ func _ready() -> void:
                     check(material.albedo_texture.get_width() >= 128,"real albedo texture " + str(instance.name))
         check(textured > 10,"textured surfaces " + family)
         check(triangle_count == int(result["contract"]["triangles"]),"triangle count " + family)
-        check(bounds.size.z > .75 and bounds.size.z < 1.05,"game exterior length " + family)
+        var length_ok := bounds.size.z > .60 and bounds.size.z < .85 if family == "smg" else bounds.size.z > .75 and bounds.size.z < 1.05
+        check(length_ok,"game exterior length " + family)
         if family == "ak":
             var socket := Asset.find_named(root,"WPN_OpticSocket")
             var port := Asset.find_named(root,"WPN_EjectionPort")
             check(socket != null,"AK reusable optic socket")
             check(port != null,"AK casing ejection anchor")
             check(port != null and port.basis.x.is_equal_approx(Vector3.RIGHT),"AK casing direction")
+        if family == "smg":
+            var socket := Asset.find_named(root,"WPN_OpticSocket")
+            var port := Asset.find_named(root,"WPN_EjectionPort")
+            var charge := Asset.find_named(root,"WPN_ChargeHandle")
+            check(socket != null,"SMG reusable optic socket")
+            check(port != null and port.basis.x.is_equal_approx(Vector3.RIGHT),"SMG casing anchor/direction")
+            check(charge != null,"SMG visible charge handle")
         var mag := Asset.find_named(root,"WPN_Magazine")
         var body := Asset.find_named(root,"WPN_Body")
         var grip := Asset.find_named(root,"WPN_MagazineGrip")
@@ -114,6 +122,19 @@ func _ready() -> void:
             check(embedded != null and not embedded.visible,"embedded optic hidden")
         else:
             check(configured.optic != null and configured.optic.get_parent() == socket,"shared optic mounted at socket " + optic_id)
+        configured.root.free()
+    for optic_id in ["none","sq01_frameless","sq02_thinframe"]:
+        var configured := Asset.instantiate_checked("smg",Asset.BASE,{"optic":optic_id})
+        check(configured.root != null,"SMG optic option " + optic_id)
+        if configured.root == null:
+            failures.append_array(configured.failures)
+            continue
+        var socket := Asset.find_named(configured.root,"WPN_OpticSocket")
+        check(socket != null,"SMG socket retained " + optic_id)
+        if optic_id == "none":
+            check(configured.optic == null,"SMG no optic selected")
+        else:
+            check(configured.optic != null and configured.optic.get_parent() == socket,"SMG shared optic mounted at socket " + optic_id)
         configured.root.free()
     check(Asset.instantiate_checked("unknown")["root"] == null,"reject unknown family")
     check(Asset.instantiate_checked("ar","res://missing_art")["root"] == null,"reject missing assets without fallback")
