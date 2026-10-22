@@ -15,6 +15,7 @@ const DeathRagdoll=preload("res://scripts/characters/ragdoll/character_ragdoll.g
 const DeathPresenter=preload("res://scripts/characters/ragdoll/death_presenter.gd")
 const DeathAftermath=preload("res://scripts/characters/ragdoll/death_aftermath.gd")
 const DeathRegistry=preload("res://scripts/characters/ragdoll/death_registry.gd")
+const DeathAudio=preload("res://scripts/characters/ragdoll/production_death_audio.gd")
 const PORTS={"Hips":"pelvis","Spine":"spine01","Chest":"spine02","Neck":"neck01","Head":"head", "Shoulder_L":"clavicle.L","Shoulder_R":"clavicle.R", "UpperArm_L":"upperarm01.L","UpperArm_R":"upperarm01.R", "LowerArm_L":"lowerarm01.L","LowerArm_R":"lowerarm01.R", "Hand_L":"wrist.L","Hand_R":"wrist.R", "Thigh_L":"upperleg01.L","Thigh_R":"upperleg01.R", "Shin_L":"lowerleg01.L","Shin_R":"lowerleg01.R", "Foot_L":"foot.L","Foot_R":"foot.R"}
 const ENDS={"UpperArm_L":"lowerarm01.L","UpperArm_R":"lowerarm01.R","LowerArm_L":"wrist.L","LowerArm_R":"wrist.R","Thigh_L":"lowerleg01.L","Thigh_R":"lowerleg01.R","Shin_L":"foot.L","Shin_R":"foot.R"}
 static var _material_cache:Dictionary={}
@@ -54,6 +55,7 @@ var death_ragdoll:Node
 var death_presenter:Node
 var death_aftermath:Node3D
 var death_registry:Node
+var death_audio:Node
 var death_registry_id:=-1
 var restraint_pose=RestraintPose.new()
 var _toss_rng:=RandomNumberGenerator.new()
@@ -159,6 +161,14 @@ func present_death(hit_position:Vector3,hit_direction:Vector3,part:String,is_hea
         context.death_effect={"kind":"gun"}
     failure=death_presenter.present(context)
     if not failure.is_empty():push_warning("Production ragdoll presentation rejected: "+failure);return false
+    # The observer belongs to the registry-owned kit, not the surviving gameplay
+    # root. Audio failure must never stack a legacy death over live physics.
+    death_audio=DeathAudio.new();death_audio.name="DeathContactAudio"
+    death_aftermath.add_child(death_audio)
+    var audio_failure:String=death_audio.bind(death_ragdoll,death_presenter.dropped_weapon)
+    if not audio_failure.is_empty():
+        push_warning("Production death audio unavailable: "+audio_failure)
+        death_audio.queue_free();death_audio=null
     if not handoff.is_empty():mark_death_handoff_presented(int(handoff.handoff_serial))
     death_registry_id=death_registry.adopt(actor,death_presenter,death_aftermath)
     tactical.cancel();cue.kind="none";cue.has_hand=false;turn.reset()
@@ -473,6 +483,13 @@ func _bake_prop_cpu(mesh:MeshInstance3D,bake_space:Transform3D=Transform3D.IDENT
     # CPU skinning also works before rendering / on headless servers.
     var sk:Skeleton3D=actor.skeleton
     var result:=ArrayMesh.new()
+    # Snapshot once per bind, not once per weighted vertex. This cache is local
+    # to this bake: no stale pose can leak across surrender/death/other actors.
+    var bind_frames:Array[Transform3D]=[]
+    for bind in mesh.skin.get_bind_count():
+        var bone:=mesh.skin.get_bind_bone(bind)
+        if bone<0:bone=sk.find_bone(mesh.skin.get_bind_name(bind))
+        bind_frames.append(sk.get_bone_global_pose(bone)*mesh.skin.get_bind_pose(bind))
     for surface in mesh.mesh.get_surface_count():
         var arrays:=mesh.mesh.surface_get_arrays(surface)
         var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
@@ -486,9 +503,7 @@ func _bake_prop_cpu(mesh:MeshInstance3D,bake_space:Transform3D=Transform3D.IDENT
                 var index:int=v*int(influences)+k;var weight:=weights[index]
                 if weight<=0.0:continue
                 var bind:=bones[index]
-                var bone:=mesh.skin.get_bind_bone(bind)
-                if bone<0:bone=sk.find_bone(mesh.skin.get_bind_name(bind))
-                var transform:=sk.get_bone_global_pose(bone)*mesh.skin.get_bind_pose(bind)
+                var transform:Transform3D=bind_frames[bind]
                 point+=(transform*vertices[v])*weight
                 if not normals.is_empty():normal+=transform.basis*normals[v]*weight
             vertices[v]=bake_space*point
