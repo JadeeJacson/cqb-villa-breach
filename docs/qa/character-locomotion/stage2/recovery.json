@@ -1,0 +1,290 @@
+{
+  "source_commit": "9e01b4035a838e264361e500c44afc726648c700",
+  "files": [
+    {
+      "path": "tests/character_locomotion/preview.gd",
+      "bytes": 5434,
+      "sha256": "d7bc86b4f1ebaca24d2249f8ade70da1568294b9a6a8b73d81a7f798d70601cc"
+    },
+    {
+      "path": "tests/character_locomotion/preview.tscn",
+      "bytes": 190,
+      "sha256": "a52707378fc6a98c3c88dec985d90f728923dd7595ab78a4e310b91ab3ff4051"
+    },
+    {
+      "path": "scripts/characters/wardrobe/character_wardrobe_study.gd",
+      "bytes": 217,
+      "sha256": "a47082cc0fe5198300717f0cff20685eef7889e87e58bb0cfbdddac560f11450"
+    },
+    {
+      "path": "scripts/characters/wardrobe/character_wardrobe_study.gd.uid",
+      "bytes": 20,
+      "sha256": "4d7dba4d22abeeaafd4264fe48acb5a9b7722645f8957f2da8c86ffea6021605"
+    },
+    {
+      "path": "assets/characters/wardrobe/.gitignore",
+      "bytes": 129,
+      "sha256": "1a594e951981806a6d806a09a0c34040db444db8396a518629f24fc3a783720f"
+    },
+    {
+      "path": "assets/characters/wardrobe/build_report.json",
+      "bytes": 2014,
+      "sha256": "fc401d99cc4a20ac0009446740d3c4533d121963a8ecbd09413366d8a321e2c0"
+    },
+    {
+      "path": "assets/characters/wardrobe/manifest.json",
+      "bytes": 4773,
+      "sha256": "ca969f12c938ec1a45e802ec2252344e7cbb35a17ccf1e62ef2632614c598872"
+    },
+    {
+      "path": "scripts/characters/character_materials.gd",
+      "bytes": 4154,
+      "sha256": "43bdd9b6608da8f6076ca960da5f5b7d354349a2c18f5fe0ca3fa089362d0cb1"
+    },
+    {
+      "path": "scripts/characters/character_materials.gd.uid",
+      "bytes": 19,
+      "sha256": "195818119ecf3151913edc3fb6fca22b636a5a0876e8f1dd89e565a5d517a583"
+    },
+    {
+      "path": "scripts/characters/locomotion/locomotion_study.gd",
+      "bytes": 7856,
+      "sha256": "3d548f788cf2b81378cbe5b025f0bee74e0e0a61dbd95da692b9d61ef8d0e97d"
+    },
+    {
+      "path": "scripts/characters/hold/hold_input.gd",
+      "bytes": 225,
+      "sha256": "a270469a4b47563d420da9ef4cb650b5e77a02d3beb49f3e47359bfdf908aa8b"
+    },
+    {
+      "path": "scripts/characters/hold/hold_input.gd.uid",
+      "bytes": 20,
+      "sha256": "f0a09acead030ab9035dd92df85c1f77e8ce150546209c57d13d2f25bd69e8b0"
+    },
+    {
+      "path": "scripts/characters/hold/hold_study.gd",
+      "bytes": 7946,
+      "sha256": "060b7876bd20afb419701761cef57b4834cd04f3e53e84c7db33fc9457b89898"
+    },
+    {
+      "path": "scripts/characters/hold/hold_study.gd.uid",
+      "bytes": 19,
+      "sha256": "1dd41622b84749ebf3d3f5d3f62ef8f92d92d478572cda1941a3d72fb0531146"
+    },
+    {
+      "path": "scripts/characters/hold/pose_solver.gd",
+      "bytes": 4821,
+      "sha256": "280a6a0cbd45bcf0a29daac7fd3b603a4f63923d483f61debdc8f765add62b52"
+    },
+    {
+      "path": "scripts/characters/hold/pose_solver.gd.uid",
+      "bytes": 19,
+      "sha256": "57dc57ff3e70d01e639a55cb5cb16cbe27860b8feb7256ebe792f1eebed21900"
+    },
+    {
+      "path": "assets/characters/v2/.gitignore",
+      "bytes": 129,
+      "sha256": "1a594e951981806a6d806a09a0c34040db444db8396a518629f24fc3a783720f"
+    },
+    {
+      "path": "assets/characters/v2/build_summary.json",
+      "bytes": 153,
+      "sha256": "3a88a08c52f3518a63c40b5cbe8980482fe1e320ae23e0fe441ad81b49d2124d"
+    },
+    {
+      "path": "assets/characters/v2/character_definition.json",
+      "bytes": 5626,
+      "sha256": "974da57878dfc34e63efdb1d6fa973dd0585f8b529021b1b43ef0462a76976ac"
+    },
+    {
+      "path": "assets/characters/v2/manifest.json",
+      "bytes": 3496,
+      "sha256": "6a17d9f7f54f39221d95e90b3631fef111a1092acda38fa25e021477a53e0519"
+    },
+    {
+      "path": "assets/characters/hold/TrainingRifle_HoldStudy.gltf",
+      "bytes": 289262,
+      "sha256": "dca75bd85dac13e4cc480545f20ce699dba5153c04ea0dd72b269e22940767ad"
+    },
+    {
+      "path": "assets/characters/hold/aim_idle.tres",
+      "bytes": 180167,
+      "sha256": "e221bef728bbb8027b2906980f5ebbda9d2b5c52ef9b853a46ad7de426241fe0"
+    },
+    {
+      "path": "assets/characters/hold/animations.json",
+      "bytes": 2031,
+      "sha256": "1b2b60947b735305260bdc6af2cdebdce7ece42fa5bd16182b5782ccda98c8e0"
+    },
+    {
+      "path": "assets/characters/hold/bake-report.json",
+      "bytes": 2247,
+      "sha256": "b3aab63d8f91caad194851e4c4c26adb2091eee92622cc0da776d528728a0abe"
+    },
+    {
+      "path": "assets/characters/hold/crouch_aim.tres",
+      "bytes": 157997,
+      "sha256": "66e0dc466198779b82401fe7de0f813c294dc8f5625c7f2086a0e00350777969"
+    },
+    {
+      "path": "assets/characters/hold/crouch_ready.tres",
+      "bytes": 158338,
+      "sha256": "c9e238f97d9436efe7ea65a1b6591b583969fefc8875dff066b41032d6f197bd"
+    },
+    {
+      "path": "assets/characters/hold/crouch_walk.tres",
+      "bytes": 172421,
+      "sha256": "a24d0a03bd86dbf09dad0261a805d217390b6fa7b63420d68aa56ebdc95286d3"
+    },
+    {
+      "path": "assets/characters/hold/cuffed_idle.tres",
+      "bytes": 147785,
+      "sha256": "96dda5b94946042204d369bbcfd1e1ea44364466a09479114880dd4bfa2c36ec"
+    },
+    {
+      "path": "assets/characters/hold/finger_articulation.tres",
+      "bytes": 258782,
+      "sha256": "b8075052176f71b580cae497388bf9fba853b1af80e62ec901cd2161ca314e70"
+    },
+    {
+      "path": "assets/characters/hold/kneel_hands_up.tres",
+      "bytes": 147997,
+      "sha256": "0388d1eab8049b44852db71086fa3b8bbff8d860a5b63eddb83abdc5c6f78e91"
+    },
+    {
+      "path": "assets/characters/hold/look_scan.tres",
+      "bytes": 191281,
+      "sha256": "509994cdb87988883d6d400aa32c033449cea27a9d4aa458e6d0bfc5ff7149b6"
+    },
+    {
+      "path": "assets/characters/hold/manifest.json",
+      "bytes": 4804,
+      "sha256": "029a493966b4198625d16611d3b12fdabf6a26b84b9e1ca3c0275cbd1d0f8611"
+    },
+    {
+      "path": "assets/characters/hold/prop-contract.json",
+      "bytes": 6504,
+      "sha256": "39c92da1fe68e89314ebc3519c4575232c6c97684e82d079e109d84fb6e264e3"
+    },
+    {
+      "path": "assets/characters/hold/ready_idle.tres",
+      "bytes": 180769,
+      "sha256": "e376c5ba21ed1f9547c03baa78eb52b1b4d7c500a3f0f5c5c5462013050a7b9a"
+    },
+    {
+      "path": "assets/characters/hold/skin-refinement.json",
+      "bytes": 474,
+      "sha256": "ffb19007ea58e1b84191dd35deb565ac7f923cf4172e30e7af7a70ef1072b269"
+    },
+    {
+      "path": "assets/characters/hold/walk_ready.tres",
+      "bytes": 167729,
+      "sha256": "0ebb92c774b28e989227b4d5222a08512982eb16e067762bfbf6cbc3a24ca121"
+    },
+    {
+      "path": "scripts/characters/v2/character_v2.gd",
+      "bytes": 6095,
+      "sha256": "d5f7a1031a07ea5d088837951193d86ff59109ef8d645ff1aad410c4bd479d8c"
+    },
+    {
+      "path": "scripts/characters/v2/character_v2.gd.uid",
+      "bytes": 20,
+      "sha256": "e086f40abdc7f5ad0fcc94309a67e904ea962617f6ab5b93d4f28af7f499945e"
+    },
+    {
+      "path": "scripts/characters/v2/character_v2_lab.gd",
+      "bytes": 7763,
+      "sha256": "be66a6584c113a2d715bae62368b1f0f6643d58d83ac004c15795aac21cf2080"
+    },
+    {
+      "path": "scripts/characters/v2/character_v2_lab.gd.uid",
+      "bytes": 20,
+      "sha256": "cf98993f3280d11f90c89ff789256259e445dcd3865ec432b578112fa25d2441"
+    },
+    {
+      "path": "assets/characters/v2/parts/00_Skin_HeadNeck.gltf",
+      "bytes": 847096,
+      "sha256": "54efe189baf70268b0c6f6603a71d88a7cf892f11944ab7c704f9b9e446be81e"
+    },
+    {
+      "path": "assets/characters/v2/parts/01_Articulated_Gloves.gltf",
+      "bytes": 359566,
+      "sha256": "38a31601131f977e7ec36a9ea4173f2a4aa860fa2ce93a7293ca9cc89d9d5a79"
+    },
+    {
+      "path": "assets/characters/v2/parts/02_Combat_Shirt.gltf",
+      "bytes": 463800,
+      "sha256": "1e25829e19007d15c3f02e56e5193c1d5cbc0ced7ed1c8c12dad6c08b0089e40"
+    },
+    {
+      "path": "assets/characters/v2/parts/03_Combat_Trousers.gltf",
+      "bytes": 363943,
+      "sha256": "5084507af5a6b072d62615d5a6fb74f17d9ac3bd88cb22c96210949278b7271e"
+    },
+    {
+      "path": "assets/characters/v2/parts/04_Cuffs.gltf",
+      "bytes": 126434,
+      "sha256": "6dc40a9ec4bdfa766a554db0c2b41e827debc2b6a9c541a45a33eb2cd0c7220a"
+    },
+    {
+      "path": "assets/characters/v2/parts/05_Equipment_BoneBound__Carrier_Charcoal.gltf",
+      "bytes": 395143,
+      "sha256": "b502b8f6761db6705d322c32f21d6c19b6bf339110aee627fe62424dce6976c9"
+    },
+    {
+      "path": "assets/characters/v2/parts/06_Equipment_BoneBound__Uniform_Slate.gltf",
+      "bytes": 262527,
+      "sha256": "51e24e8150c445064e563094069e1ab3efd1015bbf15ce8c1657649a74386164"
+    },
+    {
+      "path": "assets/characters/v2/parts/07_Equipment_BoneBound__Matte_Polymer.gltf",
+      "bytes": 757137,
+      "sha256": "7ed87a804f3f8098f21567f6e2fc124aff8e87a54966330eb6dc6959d982640c"
+    },
+    {
+      "path": "assets/characters/v2/parts/08_Equipment_BoneBound.gltf",
+      "bytes": 517257,
+      "sha256": "34d7fc3a6a4d3b0e42e29c8783f08b2d7cc2ae6d4d06eee7075d6cd0a5b63147"
+    },
+    {
+      "path": "assets/characters/v2/parts/09_Equipment_BoneBound__Pants_Charcoal.gltf",
+      "bytes": 283431,
+      "sha256": "b1f8107688378e939abe2b4784dd7dca63a28adc363e69c41f2cba23997e738c"
+    },
+    {
+      "path": "assets/characters/v2/parts/10_TrainingRifle.gltf",
+      "bytes": 266559,
+      "sha256": "57614de82badbdb7b08606e2e0c907f7e139310fed9c30c9c095834a12ce2cbc"
+    },
+    {
+      "path": "assets/characters/wardrobe/parts/02_Combat_Shirt_Left.gltf",
+      "bytes": 857138,
+      "sha256": "9f43a12c2a5f673fdc067e2f402eb05b8cdbee1fd4a7988bddbfb671de29753f"
+    },
+    {
+      "path": "assets/characters/wardrobe/parts/02_Combat_Shirt_Right.gltf",
+      "bytes": 857844,
+      "sha256": "dff24f7681fa8788332e614692079ed7504ccebdedc4d862a75ac5c6ccc70fd0"
+    },
+    {
+      "path": "assets/characters/wardrobe/parts/03_Combat_Trousers.gltf",
+      "bytes": 907463,
+      "sha256": "76534e7b2c7cd4f64a55ff97b6bd238750a5607d83afc10fcc7f008760167a3e"
+    },
+    {
+      "path": "assets/characters/wardrobe/parts/11_Garment_Edge_Details.gltf",
+      "bytes": 313621,
+      "sha256": "72a5940a1bff7d730ffc788eafacd3a89328f3c5f5b089304d9d3da602a2f9d5"
+    },
+    {
+      "path": "assets/characters/hold/parts/02_Combat_Shirt_Left.gltf",
+      "bytes": 857138,
+      "sha256": "9f43a12c2a5f673fdc067e2f402eb05b8cdbee1fd4a7988bddbfb671de29753f"
+    },
+    {
+      "path": "assets/characters/hold/parts/02_Combat_Shirt_Right.gltf",
+      "bytes": 857844,
+      "sha256": "b742731125ebd2f1066ad6789a95bd1c58c02253958075c9c05541bf4730726b"
+    }
+  ]
+}

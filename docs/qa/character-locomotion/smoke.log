@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=8 max_leg_target_error_m=0.00614928314462
+MOVE_STATE idle
+LOCOMOTION_SMOKE_PASS states=8 samples=24 bones=164

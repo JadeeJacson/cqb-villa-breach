@@ -29,8 +29,10 @@ func skin_vertices(mesh: MeshInstance3D, sk: Skeleton3D, arrays: Array) -> Packe
     return result
 func position_key(point: Vector3) -> Vector3i:
     return Vector3i(roundi(point.x * 100000), roundi(point.y * 100000), roundi(point.z * 100000))
+func create_actor() -> Node3D:
+    return Actor.new()
 func probe() -> void:
-    var actor := Actor.new()
+    var actor := create_actor()
     add_child(actor)
     check("isolated garment actor loads", actor.load_failure.is_empty())
     if not actor.load_failure.is_empty():

@@ -1,0 +1,15 @@
+{
+  "filename": "m3-locomotion-stage1.gif",
+  "sha256": "cf18a2907c7541b8aedc20e391aff4afb4d1790f392caf92a0642f777c4c2646",
+  "width": 400,
+  "height": 225,
+  "fps": 8,
+  "frames": 122,
+  "duration_seconds": 15.25,
+  "parts": [
+    "preview.gif.b64.part01",
+    "preview.gif.b64.part02",
+    "preview.gif.b64.part03",
+    "preview.gif.b64.part04"
+  ]
+}

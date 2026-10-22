@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+SOFTWARE_SAFE_CAPTURE normals=off anisotropy=off shadows=off
+MOVE_STATE idle
+LOCOMOTION_SMOKE_PASS states=22 samples=66 bones=164 input_cases=15 retained_walk_width=0.78
