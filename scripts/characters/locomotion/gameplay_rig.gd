@@ -1,6 +1,7 @@
 extends HumanoidRig
 ## Production visual adapter: gameplay keeps its joint ports and state ownership.
 ## Ordered writers: manual AnimationPlayer, then contact/aim correction, then ports.
+const Perf=preload("res://scripts/characters/locomotion/character_perf.gd")
 const Actor=preload("res://scripts/characters/locomotion/locomotion_study.gd")
 const Solver=preload("res://scripts/characters/hold/pose_solver.gd")
 const TeammateCue=preload("res://scripts/characters/actions/teammate_cue.gd")
@@ -262,6 +263,8 @@ func update(delta:float,speed:float) -> void:
     if is_instance_valid(death_presenter) and death_presenter.started:
         _sync_ports() # Follow the physics pose; never advance animation/IK after death.
         return
+    var _perf_total:=Perf.start()
+    var _perf_phase:=_perf_total
     if _gun==null:
         _gun=joint("Hand_R").get_node_or_null("WeaponMount")
         if _gun!=null:
@@ -295,6 +298,7 @@ func update(delta:float,speed:float) -> void:
         var native_speed:float=Actor.MOTIONS.get(wanted,{}).get("speed",0.0)
         actor.animation_player.speed_scale=speed/native_speed if native_speed>.01 else 1.0
     actor.animation_player.advance(delta)
+    _perf_phase=Perf.phase("animation",_perf_phase)
     tactical.advance(delta,special!="" or restraint.bound or pickup.active())
     cue.advance(delta,ack_safe and special=="",gesture_safe and speed<.30)
     recoil=move_toward(recoil,0.0,delta*9.0)
@@ -338,7 +342,9 @@ func update(delta:float,speed:float) -> void:
         tactical.apply_current(sk,actor.support_grip)
         Actor.lean_from_waist(sk,-_lean_mix*deg_to_rad(35.0))
         turn.apply(sk,body.global_transform if body!=null else global_transform,delta,speed,crouched)
+        _perf_phase=Perf.phase("upper_body",_perf_phase)
         _contact_feet(body,sk)
+        _perf_phase=Perf.phase("feet",_perf_phase)
         _apply_gaze(delta)
         UpperBody.aim_head_toward_weapon(sk,_aim_mix)
         cue.apply_arm(sk)
@@ -351,8 +357,11 @@ func update(delta:float,speed:float) -> void:
         for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=not pickup.active() and _gun.visible and (special=="" or (restraint.mode=="surrender" and not restraint.weapon_released) or (restraint.mode=="cuff" and not restraint.weapon_released))
     if get_parent() is Hostage:
         for mesh:MeshInstance3D in actor.weapon_meshes:mesh.visible=false
+    _perf_phase=Perf.phase("actions_head",_perf_phase)
     _sync_ports()
+    _perf_phase=Perf.phase("ports_hitboxes",_perf_phase)
     death_handoff.capture(sk,body.velocity if body!=null else Vector3.ZERO,delta)
+    _perf_phase=Perf.phase("death_capture",_perf_phase)
     if _muzzle!=null:
         var wrist:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
         _muzzle.global_position=sk.to_global(wrist*_muzzle_in_hand)
@@ -363,6 +372,9 @@ func update(delta:float,speed:float) -> void:
         _step_clock+=delta*actor.animation_player.speed_scale/(duration*.5)
         if _step_clock>=1.0:step_serial+=int(_step_clock);_step_clock=fmod(_step_clock,1.0)
     else:_step_clock=0.0
+    Perf.phase("attachments_steps",_perf_phase)
+    if Perf.enabled:Perf.note("total",Time.get_ticks_usec()-_perf_total)
+    Perf.report_if_due()
 func _contact_feet(body:CharacterBody3D,sk:Skeleton3D) -> void:
     ground_contacts=0
     if body==null or not body.is_on_floor():return
