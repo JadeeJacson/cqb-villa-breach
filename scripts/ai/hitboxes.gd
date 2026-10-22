@@ -110,13 +110,22 @@ static func _attach_flat(owner: Node3D, out: Array[Area3D]) -> void:
 static func set_active(owner: Node, on: bool) -> void:
     var list: Array = owner.get_meta("hitboxes", [])
     for a in list:
-        if is_instance_valid(a):
-            (a as Area3D).set_deferred("monitorable", on)
+        if is_instance_valid(a) and a is Area3D:
+            _set_area_active(a as Area3D, on)
     # 老布局（框挂在 Hitboxes 节点下）也扫一遍，兼容尚未接入关节树的调用方
     var root := owner.get_node_or_null("Hitboxes")
     if root != null:
         for a in root.get_children():
-            (a as Area3D).set_deferred("monitorable", on)
+            if a is Area3D:
+                _set_area_active(a as Area3D, on)
+
+
+static func _set_area_active(area: Area3D, on: bool) -> void:
+    # monitorable only controls Area overlap detection; direct physics rays still
+    # intersect the layer. Remove our dedicated hitbox layer as well, deferred
+    # so death callbacks during a physics query cannot mutate the space mid-step.
+    area.set_deferred("collision_layer", LAYER if on else 0)
+    area.set_deferred("monitorable", on)
 
 
 static func _box_area(parent: Node, part: String, at: Vector3,

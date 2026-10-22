@@ -38,3 +38,18 @@ python3 -m unittest discover -s tests/tools -p 'test_mission_launch_gate.py'
 ## P03 Windows交付工具
 
 详见`docs/release/WINDOWS-PLAYTEST.md`。13个Python单测通过；原生ConfigFile验证通过；部分工程导出预检明确失败（project.godot missing）。无真实Windows包、游戏运行或硬件验收声明。
+
+## P04 A1 命中框生命周期：原生物理负例→修复
+
+完整生产`Hitboxes`脚本加载到官方Godot4.7.2，使用真实Area3D/CollisionShape3D/PhysicsRayQueryParameters3D。HumanoidRig/姿势为测试替身：覆盖无骨架6框、合成骨架12框、活体命中、禁用后射线穿到后方、武器层mask、全部框层/重叠状态、重复关闭、重新开启、旧节点布局无meta、已释放meta。修复前75检查/21失败/退出1；修复后75/0/退出0；两次引擎错误0。
+
+原因：monitorable不阻止直接物理射线。set_active现在延迟关闭专用碰撞层，开启时还原32，不改变普通胶囊/墙/门的层。没有重排生产碰撞层。测试对象是完整生产Hitboxes文件，不是手抄待测方法；仅骨架替身，无模型/动画对齐、Enemy胶囊、伤害链、主游戏/Windows验收。不能据此关闭历史804/3三个红项，也不保证尸体所有物理几何均不挡枪。
+
+复现：
+```bash
+python tests/hitbox_lifecycle/run_isolated.py --godot /path/to/godot4.7.2 --output /outside/project/fresh-hitbox
+# --source /path/to/old/hitboxes.gd 可复现修复前负例
+python -m unittest discover -s tests/tools -v
+```
+
+8个证据解析器负例/正例单测加入后，本轮工具单测合计43通过（16原runner＋6启动门禁＋13Windows工具＋8命中框门禁）；不是43个游戏场景。
