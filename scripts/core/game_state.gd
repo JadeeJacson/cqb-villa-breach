@@ -24,6 +24,8 @@ var fov := 75.0                  # 基础视场角
 const FEEL_NAMES := ["关", "减弱", "标准"]
 var fps_feel := 2                # 第一人称枪械手感增强层：0 关 / 1 减弱(50%) / 2 标准
 var hurt_fx := 2                 # 第一人称受击画面（边缘血丝等）：0 关 / 1 减弱(50%) / 2 标准
+var nvg_strength := 1.0         # temporal gain multiplier, not a world light
+var nvg_noise := 0.35           # adjustable sensor noise
 var fullscreen := false          # F11 切换，持久化
 
 # ---- 出发前的装备（也是持久化的：这一局的打法由这几项决定）----
@@ -289,6 +291,7 @@ func _register_input() -> void:
     _action("interact", [KEY_F])
     _action("reload", [KEY_R])
     _action("flashlight", [KEY_T])
+    _action("night_vision", [KEY_I])
     _action("throw_flash", [KEY_G])
     _action("throw_frag", [KEY_B])
     _action("weapon_1", [KEY_1])
@@ -427,6 +430,8 @@ func _load_settings() -> void:
         fps_feel = clampi(int(cfg.get_value("video", "fps_feel", fps_feel)), 0, 2)
         hurt_fx = clampi(int(cfg.get_value("video", "hurt_fx", hurt_fx)), 0, 2)
         fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
+        nvg_strength = _finite_setting(cfg.get_value("video", "nvg_strength", nvg_strength), 0.6, 1.4, 1.0)
+        nvg_noise = _finite_setting(cfg.get_value("video", "nvg_noise", nvg_noise), 0.0, 1.0, 0.35)
         blood_level = clampi(int(cfg.get_value("video", "blood_level", blood_level)), 0, 2)
         best_scores = cfg.get_value("progress", "best_scores", {})
         records = cfg.get_value("progress", "records", [])
@@ -508,6 +513,8 @@ func save_settings() -> void:
     cfg.set_value("video", "fov", fov)
     cfg.set_value("video", "fps_feel", clampi(fps_feel, 0, 2))
     cfg.set_value("video", "hurt_fx", clampi(hurt_fx, 0, 2))
+    cfg.set_value("video", "nvg_strength", _finite_setting(nvg_strength, 0.6, 1.4, 1.0))
+    cfg.set_value("video", "nvg_noise", _finite_setting(nvg_noise, 0.0, 1.0, 0.35))
     cfg.set_value("video", "fullscreen", fullscreen)
     cfg.set_value("video", "blood_level", clampi(blood_level, 0, 2))
     cfg.set_value("loadout", "suppressor", suppressor)
@@ -650,3 +657,16 @@ func records_text(n: int = 5) -> String:
             r.get("acc", 0.0) * 100.0, r.get("kills", 0), r.get("date", ""),
         ])
     return "\n".join(lines)
+
+
+func _finite_setting(value: Variant, low: float, high: float, fallback: float) -> float:
+    if not (value is float or value is int) or not is_finite(float(value)):
+        return fallback
+    return clampf(float(value), low, high)
+
+
+func bound_key_text(action: String) -> String:
+    for event in InputMap.action_get_events(action):
+        if event is InputEventKey:
+            return OS.get_keycode_string(event.physical_keycode)
+    return "—"

@@ -25,6 +25,16 @@ var _player: Player
 var _cam: Camera3D
 var _swap_timer := 0.0
 var _swap_target := -1
+const ThrowView = preload("res://scripts/tactics/throw_view.gd")
+var throw_phase := "idle"
+var throw_failure := ""
+var _throw_kind := ""
+var _throw_clock := 0.0
+var _throw_view: Node3D
+var _throw_released := false
+signal throw_changed(kind: String, phase: String, reason: String)
+var throwing: bool:
+    get: return throw_phase in ["prepare", "release", "recover"]
 
 
 func setup(p: Player, cam: Camera3D) -> void:
@@ -109,7 +119,7 @@ func melee_jab() -> void:
     if director != null and director.on_melee():
         return                    # 接管期间近战动作由状态机/姿态管线演（伤害仍由 Player 结算）
     var w := weapons[current_index]
-    if switching or _swap_target >= 0:
+    if throwing or switching or _swap_target >= 0:
         return
     var base: Vector3 = w.data.hip_pos.lerp(w.ads_pose(), ads_amount)
     var tw := _player.create_tween()
@@ -122,7 +132,7 @@ func melee_jab() -> void:
 # ============================================================
 
 func _unhandled_input(event: InputEvent) -> void:
-    if _player.is_dead:
+    if _player.is_dead or throwing:
         return
     if director != null and director.handle_input(event):
         return
@@ -146,9 +156,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
     if _player.is_dead:
+        if throwing: _end_throw("cancelled", "player_dead")
         if director != null:
             director.set_dead(true)
         return
+    _tick_throw(delta)
     if director != null:
         director.set_dead(false)
     var managed: bool = director != null and director.is_managed()
@@ -158,7 +170,7 @@ func _process(delta: float) -> void:
         director.tick(delta)
     else:
         # ADS 平滑
-        var want_ads := Input.is_action_pressed("aim") and not weapons[current_index].is_reloading
+        var want_ads := not throwing and Input.is_action_pressed("aim") and not weapons[current_index].is_reloading
         ads_amount = move_toward(ads_amount, 1.0 if want_ads else 0.0, delta * 7.0)
         vm.ads_t = ads_amount         # 视图模型的摆动随机压低
 
@@ -185,7 +197,7 @@ func _process(delta: float) -> void:
 
 func _try_shoot() -> void:
     var w := weapons[current_index]
-    if switching or _swap_target >= 0:
+    if throwing or switching or _swap_target >= 0:
         return
     var spread := lerpf(w.data.spread_hip_deg, w.data.spread_ads_deg, ads_amount)
     # 移动惩罚
@@ -201,7 +213,7 @@ func _try_shoot() -> void:
 # ============================================================
 
 func _switch_to(index: int) -> void:
-    if index == current_index or index < 0 or index >= weapons.size():
+    if throwing or index == current_index or index < 0 or index >= weapons.size():
         return
     if director != null and director.try_switch(index):
         return                    # 接管期间：状态机管收枪→生效→拔枪，生效那一刻回调 _commit_switch
@@ -236,15 +248,34 @@ func _commit_switch(index: int) -> void:
 # ============================================================
 
 func _throw(kind: String) -> void:
-    if kind == "flash" and flash_count <= 0:
+    if kind not in ["flash", "frag"] or throwing or _player.is_dead:
         return
-    if kind == "frag" and frag_count <= 0:
+    if switching or _swap_target >= 0 or current().is_reloading:
+        throw_changed.emit(kind, "rejected", "weapon_busy")
         return
-    if kind == "flash":
-        flash_count -= 1
-    else:
-        frag_count -= 1
+    if (kind == "flash" and flash_count <= 0) or (kind == "frag" and frag_count <= 0):
+        throw_changed.emit(kind, "rejected", "no_ammo")
+        return
+    if not is_instance_valid(Effects.root()):
+        throw_changed.emit(kind, "rejected", "scene_not_ready")
+        return
+    _throw_kind = kind
+    _throw_clock = 0.0
+    _throw_released = false
+    throw_failure = ""
+    throw_phase = "prepare"
+    _throw_view = ThrowView.new()
+    vm.holder.add_child(_throw_view)
+    _throw_view.setup(kind)
+    current().visible = false
+    AudioManager.play_2d("throw_pin", -12.0)
+    throw_changed.emit(kind, throw_phase, "")
 
+
+func _release_throw(kind: String) -> bool:
+    if not is_instance_valid(Effects.root()):
+        throw_failure = "scene_not_ready"
+        return false
     var from := _player.eye_position()
     var dir := _player.eye_forward()
     var t := Throwable.new()
@@ -265,6 +296,55 @@ func _throw(kind: String) -> void:
                 through_crack = true
     t.launch_dir = dir.normalized() * (4.5 if through_crack else 9.0) \
         + Vector3.UP * (1.1 if through_crack else 2.4)
+    var spawn := from + (Vector3.DOWN * 0.25 if through_crack else dir * 0.35 + Vector3.DOWN * 0.05)
+    var space := _player.get_world_3d().direct_space_state
+    if not through_crack:
+        var ray := PhysicsRayQueryParameters3D.create(from, spawn, 1 | 4)
+        ray.hit_from_inside = true
+        var hit := space.intersect_ray(ray)
+        if not hit.is_empty():
+            spawn = hit.position + hit.normal * 0.085
+    var shape := SphereShape3D.new()
+    shape.radius = 0.075
+    var clearance := PhysicsShapeQueryParameters3D.new()
+    clearance.shape = shape
+    clearance.collision_mask = 1 | 4
+    clearance.transform.origin = spawn
+    if not space.intersect_shape(clearance, 1).is_empty():
+        t.free()
+        throw_failure = "no_release_clearance"
+        return false
     Effects.root().add_child(t)
-    t.global_position = from + (Vector3.DOWN * 0.25 if through_crack else dir * 0.35 + Vector3.DOWN * 0.05)
+    t.global_position = spawn
+    if kind == "flash": flash_count -= 1
+    else: frag_count -= 1
     AudioManager.play_2d("reload_click", -14.0, 1.4)
+    return true
+
+
+func _tick_throw(delta: float) -> void:
+    if not throwing:
+        return
+    _throw_clock += maxf(delta, 0.0)
+    if is_instance_valid(_throw_view): _throw_view.pose(_throw_clock)
+    if _throw_clock >= 0.42 and not _throw_released:
+        _throw_released = true
+        if not _release_throw(_throw_kind):
+            _end_throw("failed", throw_failure)
+            return
+        throw_phase = "release"
+        throw_changed.emit(_throw_kind, throw_phase, "")
+    if _throw_clock >= 0.48 and throw_phase != "recover":
+        throw_phase = "recover"
+        throw_changed.emit(_throw_kind, throw_phase, "")
+    if _throw_clock >= 0.85:
+        _end_throw("completed")
+
+
+func _end_throw(phase: String, reason := "") -> void:
+    if is_instance_valid(_throw_view): _throw_view.queue_free()
+    _throw_view = null
+    current().visible = true
+    throw_phase = phase
+    throw_failure = reason
+    throw_changed.emit(_throw_kind, phase, reason)
