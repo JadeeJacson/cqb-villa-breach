@@ -45,7 +45,7 @@ func _initialize() -> void:
         var goal:=Transform3D(Basis.IDENTITY,Vector3(.15,.6,.2));var pole:=Vector3(-.4,.5,.3)
         Candidate.limb(a,"upper","lower","end",goal,pole);Reference.limb(b,"upper","lower","end",goal,pole)
         for i in 7:
-            check(a.get_bone_global_pose(i).is_equal_approx(b.get_bone_global_pose(i)),"nonuniform scale fallback "+str(sample)+"/"+str(i))
+            check(a.get_bone_global_pose(i).is_equal_approx(b.get_bone_global_pose(i)),"nonuniform scale equivalence "+str(sample)+"/"+str(i))
         a.free();b.free()
     print("barriers candidate=",fast_flushes," reference=",reference_flushes," samples=80")
     print("CHARACTER_SOLVER_CHECKS_DONE checks=",checks," failures=",failures)

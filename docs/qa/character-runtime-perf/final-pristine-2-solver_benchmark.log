@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SYNTHETIC_SOLVER_CPU bones=164 solves_per_round=2000 reference_us=[9293, 9188, 9119, 9199, 9172] candidate_us=[7798, 7808, 7914, 7947, 7915]
+CHARACTER_SOLVER_BENCHMARK_DONE checks=1 failures=0 scope=synthetic_CPU_only

@@ -307,9 +307,15 @@ func update(delta:float,speed:float) -> void:
     tactical.advance(tick_delta,special_active or restraint.bound or pickup.active())
     cue.advance(tick_delta,ack_safe and not special_active,gesture_safe and speed<.30)
     var tier:=_presentation_tier(body,speed)
-    var signature:=hash([pose_name(),restraint.mode,restraint.phase(),pickup.phase,tactical.mode,cue.kind,
+    var gameplay_key:=-1
+    var gameplay_full:=false
+    if body is Enemy:
+        gameplay_key=int(body.state)
+        gameplay_full=body.state!=Enemy.State.PATROL and restraint.mode not in ["cuffed","tied"]
+    elif body is Buddy:gameplay_full=true # Keep teammate responsiveness; never infer its AI state.
+    var signature:=hash([gameplay_key,is_instance_valid(_gun) and _gun.visible,pose_name(),restraint.mode,restraint.phase(),pickup.phase,tactical.mode,cue.kind,
         aim_pitch,aim_yaw,aim_weight,crouch,lean,recoil,flinch,flinch_roll,tremble,_gaze_valid,_gaze_target,ack_safe,gesture_safe])
-    var eligible:bool=body!=null and body.is_on_floor() and speed<.02 and absf(body.velocity.y)<.02 \
+    var eligible:bool=not gameplay_full and pose_name()!="aim" and body!=null and body.is_on_floor() and speed<.02 and absf(body.velocity.y)<.02 \
         and not _gaze_valid and recoil<=.001 and flinch<=.001 and tremble<=.001 \
         and absf(lean)<.001 and not pickup.active() and not tactical.active() and cue.kind=="none" and not turn.active \
         and restraint.mode in ["none","cuffed","tied"] and not restraint.release_pending
@@ -425,7 +431,7 @@ func _presentation_tier(body:CharacterBody3D,speed:float) -> int:
     _probe_ttl=.10
     if body==null:return 0
     # Full-rate for all moving actors, transitions and any actor with a live aim.
-    if speed>=.02 or _gaze_valid:return 0
+    if speed>=.02 or _gaze_valid or pose_name()=="aim":return 0
     if restraint.mode in ["cuffed","tied"]:return 2
     if not UpdateBudget.lod_enabled:return 0
     var camera:=get_viewport().get_camera_3d()
@@ -433,10 +439,11 @@ func _presentation_tier(body:CharacterBody3D,speed:float) -> int:
     var center:=global_position+Vector3.UP*.9
     if camera.global_position.distance_squared_to(center)<900.0:return 0
     _probe_ttl=.20
-    # Conservative sphere samples: a visible edge of the character forces full-rate.
-    for offset:Vector3 in [Vector3.ZERO,Vector3.LEFT*1.5,Vector3.RIGHT*1.5,Vector3.UP*1.5,Vector3.DOWN*1.5,Vector3.FORWARD*1.5,Vector3.BACK*1.5]:
-        if camera.is_position_in_frustum(center+offset):return 0
-    return 1
+    # A complete bounding sphere must be outside at least one frustum plane.
+    # Axis/point samples can misclassify partially visible actors at screen corners.
+    for plane:Plane in camera.get_frustum():
+        if plane.distance_to(center)>1.5:return 1
+    return 0
 func _contact_feet(body:CharacterBody3D,sk:Skeleton3D) -> void:
     ground_contacts=0
     if body==null or not body.is_on_floor():return
