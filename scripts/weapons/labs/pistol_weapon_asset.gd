@@ -8,10 +8,17 @@ static func load_checked(optic_id: String = "none") -> Dictionary:
     var data = JSON.parse_string(FileAccess.get_file_as_string(BASE + "interface.json"))
     if not data is Dictionary or data.get("interface_version", "") != "realism-pistol-v1":
         return {"root": null, "failures": ["invalid pistol interface"]}
-    var resource = load(BASE + "pistol.gltf")
+    var resource = load(BASE + "core.gltf")
     if not resource is PackedScene:
         return {"root": null, "failures": ["missing pistol scene"]}
     var root := (resource as PackedScene).instantiate() as Node3D
+    for stem in ["slide", "barrel", "magazine"]:
+        var parent := Shared.find_named(root, "WPN_" + stem.capitalize())
+        var part = load(BASE + stem + ".gltf")
+        if parent == null or not part is PackedScene:
+            root.free()
+            return {"root": null, "failures": ["missing pistol module " + stem]}
+        parent.add_child((part as PackedScene).instantiate())
     var errors := validate(root, data)
     if errors.is_empty():
         errors.append_array(set_optic(root, optic_id)["failures"])
@@ -22,6 +29,10 @@ static func load_checked(optic_id: String = "none") -> Dictionary:
 
 static func validate(root: Node3D, contract: Dictionary) -> Array[String]:
     var errors: Array[String] = []
+    var required := ["WPN_Grip_R", "WPN_Support_L", "WPN_Magwell", "WPN_MagazineSeated", "WPN_MagazineOut", "WPN_MagazineGrip", "WPN_Muzzle", "WPN_EjectionPort", "WPN_OpticSocket", "WPN_ChargeHandle", "WPN_SightRear", "WPN_SightFront"]
+    for label in required:
+        if not contract.get("anchors", {}).has(label):
+            errors.append("missing contract entry " + label)
     if not root.transform.is_equal_approx(Transform3D.IDENTITY):
         errors.append("pistol root not identity")
     for label in ["WPN_Body", "WPN_Slide", "WPN_Barrel", "WPN_Magazine", "WPN_Trigger", "WPN_SlideRelease"]:

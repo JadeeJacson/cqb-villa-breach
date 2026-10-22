@@ -1,0 +1,35 @@
+{
+  "blender": "4.5.3 LTS",
+  "meshes": 56,
+  "triangles": 9686,
+  "semantic_modules": 5,
+  "removed_zero_area_faces": 0,
+  "files": {
+    "core": {
+      "meshes": 23,
+      "triangles": 4652,
+      "bytes": 526615,
+      "sha256": "dba846e1738caf9acc58875e9c4402c8d382caf5f31d5c30eebc077a6d8dcfc4"
+    },
+    "slide": {
+      "meshes": 18,
+      "triangles": 2346,
+      "bytes": 283632,
+      "sha256": "90f6fa05ab1eefd206d5b594a3c4d3a13c27bc660779f03337415906deb3d419"
+    },
+    "barrel": {
+      "meshes": 3,
+      "triangles": 1060,
+      "bytes": 111562,
+      "sha256": "56769d6e0b657fdaec17b6f5200fd7d7c8eae8e76d10e306c104d6adbad71a7c"
+    },
+    "magazine": {
+      "meshes": 12,
+      "triangles": 1628,
+      "bytes": 173106,
+      "sha256": "726b91c683289c44d805fcaf7cf103cf6099308b61fb1d50ee4ac438f1b0a7bd"
+    }
+  },
+  "engine_import": "pending",
+  "visual_acceptance": "pending"
+}

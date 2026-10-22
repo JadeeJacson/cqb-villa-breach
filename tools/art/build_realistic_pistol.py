@@ -49,12 +49,12 @@ def mat(name, color, metal=0, rough=.45, grain=.025):
     node=m.node_tree.nodes.new('ShaderNodeTexImage'); node.image=img
     m.node_tree.links.new(node.outputs['Color'], p.inputs['Base Color'])
     return m
-STAMPED=mat('Stamped phosphate steel',(.075,.082,.086),.78,.34,.028)
-EDGE=mat('Machined steel edges',(.19,.205,.215),.88,.25,.022)
-POLY=mat('Moulded charcoal polymer',(.042,.048,.050),.08,.57,.033)
-RUBBER=mat('Rubber butt and grip inlay',(.018,.021,.021),.0,.78,.026)
-BLACK=mat('Deep mechanical recess',(.008,.010,.011),.2,.83,.016)
-PIN=mat('Pins and controls',(.12,.13,.135),.82,.29,.018)
+STAMPED=mat('Stamped phosphate steel',(.22,.235,.25),.78,.34,.028)
+EDGE=mat('Machined steel edges',(.34,.36,.38),.88,.25,.022)
+POLY=mat('Moulded charcoal polymer',(.14,.155,.16),.08,.57,.033)
+RUBBER=mat('Rubber butt and grip inlay',(.075,.08,.08),.0,.78,.026)
+BLACK=mat('Deep mechanical recess',(.025,.03,.035),.2,.83,.016)
+PIN=mat('Pins and controls',(.22,.24,.25),.82,.29,.018)
 
 COLL=None; PARENT=None
 
@@ -161,10 +161,10 @@ def guard(name, outer, inner, width, material):
 begin_collection('Pistol')
 root=empty('Pistol_Realistic_v1'); body=empty('WPN_Body',parent=root)
 frame=empty('ART_frame',parent=body); PARENT=frame
-prism('PolymerFrame',[(.022,.042),(.028,.023),(.025,-.142),(.008,-.150),(-.009,-.144),(-.015,-.073),(-.030,-.036),(-.025,.041)],.031,POLY,.0022)
+prism('PolymerFrame',[(.021,.042),(.021,-.140),(.006,-.146),(-.005,-.140),(-.006,-.076),(-.015,-.030),(-.036,-.015),(-.038,.019),(-.020,.033)],.031,POLY,.0022)
 grip=prism('SculptedGrip',[(-.010,.034),(-.041,.029),(-.111,.061),(-.121,.050),(-.117,.014),(-.047,-.010),(-.012,-.008)],.030,POLY,.003)
 # Visible hollow grip mouth; no internal operating geometry.
-cut(grip,box('CUT_Magwell',(0,-.094,.033),(.022,.102,.027),BLACK,0))
+cut(grip,prism('CUT_Magwell',[(-.025,.010),(-.130,.057),(-.132,.025),(-.030,-.008)],.021,BLACK,0))
 prism('Beavertail',[(.018,.040),(.017,.054),(.011,.059),(.005,.045),(.000,.027),(.009,.022)],.034,POLY,.001)
 guard('OpenTriggerGuard',[(.007,-.076),(-.028,-.080),(-.041,-.064),(-.037,-.029),(-.008,-.021),(.006,-.030)],[(.000,-.068),(-.025,-.071),(-.032,-.060),(-.029,-.036),(-.009,-.030),(-.001,-.036)],.025,POLY)
 # Bilateral thumb recess accent and grip pads, clean unbranded surfaces.
@@ -174,15 +174,13 @@ for side in [-1,1]:
     p.rotation_euler.x=math.radians(-18)
     # Recessed micro checkering represented by low-relief geometric rows.
     dots=[]
-    for r in range(15):
-        for c in range(6):
-            y=-.043-r*.0043; z=.013+r*.00155+c*.0036
-            o=box('GripStipple',(side*.01635,y,z),(.0007,.0013,.0014),POLY,.00012); dots.append(o)
+    for r in range(12):
+        for c in range(5):
+            y=-.043-r*.0052; z=.013+r*.00155+c*.0042
+            o=box('GripStipple',(side*.01635,y,z),(.0007,.0013,.0014),POLY,0); dots.append(o)
     bpy.ops.object.select_all(action='DESELECT')
     for o in dots:o.select_set(True)
     bpy.context.view_layer.objects.active=dots[0];bpy.ops.object.convert(target='MESH');bpy.ops.object.join();bpy.context.object.name='GripCheckering_'+str(side)
-    for i in range(9):
-        box('BackstrapRib_'+str(side)+'_'+str(i),(side*.008,-.055-i*.005,.043+i*.002),(.012,.0015,.0015),RUBBER,.00025)
     for z,y in [(-.012,.003),(.024,-.018)]:cylinder('FramePin_'+str(side)+'_'+str(z),(side*.0162,y,z),.002,.001,'X',PIN,16,.0001)
 # Integral underbarrel rail, not an optic rail duplicated by an attachment.
 box('DustCoverRail',(0,-.002,-.116),(.029,.007,.055),POLY,.0005)
@@ -256,24 +254,56 @@ anchors={
 for n,(par,p) in anchors.items():
     if n not in bpy.data.objects:empty(n,p,parent=bpy.data.objects[par])
 
-# Five authored semantic modules; one self-contained runtime glTF with preserved tree.
+# Apply export modifiers to editable generated meshes and clean Boolean/bevel
+# degeneracies before triangulation. No change to the validation tolerance.
+cleanup_faces = 0
+for o in list(COLL.all_objects):
+    if o.type != 'MESH':continue
+    bpy.context.view_layer.objects.active=o
+    for modifier in list(o.modifiers):bpy.ops.object.modifier_apply(modifier=modifier.name)
+    bm=bmesh.new();bm.from_mesh(o.data)
+    bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-7)
+    bmesh.ops.dissolve_degenerate(bm,edges=list(bm.edges),dist=1e-7)
+    bmesh.ops.triangulate(bm,faces=list(bm.faces))
+    tiny=[f for f in bm.faces if f.calc_area()<=1e-12]
+    cleanup_faces+=len(tiny)
+    bmesh.ops.delete(bm,geom=tiny,context='FACES')
+    bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+    bm.to_mesh(o.data);bm.free();o.data.update()
+# Five semantic modules in four self-contained glTF resources; core owns anchors.
 # All geometry and named empties exported; no fallback-generated anchors.
-path=OUT/'pistol.gltf'
-bpy.ops.object.select_all(action='DESELECT')
-for o in COLL.all_objects:o.select_set(True)
-bpy.context.view_layer.objects.active=root
-bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLTF_SEPARATE',use_selection=True,export_yup=True,export_animations=False,export_extras=True,export_apply=True,export_cameras=False,export_lights=False)
-doc=json.loads(path.read_text())
-for kind in ['buffers','images']:
-    for item in doc.get(kind,[]):
-        uri=item.get('uri','')
-        if uri and not uri.startswith('data:'):
-            p=OUT/uri; mime='application/octet-stream' if kind=='buffers' else 'image/png'
-            item['uri']='data:'+mime+';base64,'+base64.b64encode(p.read_bytes()).decode();p.unlink()
-for node in doc.get('nodes',[]):
-    if 'name' in node:node['name']=clean(node['name'])
-path.write_text(json.dumps(doc,separators=(',',':')))
-triangles=sum(doc['accessors'][p['indices']]['count']//3 for m in doc['meshes'] for p in m['primitives'])
+module_roots={'slide':slide,'barrel':barrel,'magazine':mag}
+moving_meshes={o for r in module_roots.values() for o in r.children_recursive if o.type=='MESH'}
+report_modules={}
+def export_subset(stem, objects):
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in objects:o.select_set(True)
+    bpy.context.view_layer.objects.active=objects[0]
+    path=OUT/(stem+'.gltf')
+    bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLTF_SEPARATE',use_selection=True,export_yup=True,export_animations=False,export_extras=True,export_apply=True,export_cameras=False,export_lights=False)
+    doc=json.loads(path.read_text())
+    for kind in ['buffers','images']:
+        for item in doc.get(kind,[]):
+            uri=item.get('uri','')
+            if uri and not uri.startswith('data:'):
+                p=OUT/uri;mime='application/octet-stream' if kind=='buffers' else 'image/png'
+                item['uri']='data:'+mime+';base64,'+base64.b64encode(p.read_bytes()).decode();p.unlink()
+    for node in doc.get('nodes',[]):
+        if 'name' in node:node['name']=clean(node['name'])
+    path.write_text(json.dumps(doc,separators=(',',':')))
+    tris=sum(doc['accessors'][p['indices']]['count']//3 for m in doc.get('meshes',[]) for p in m['primitives'])
+    report_modules[stem]={'meshes':len(doc.get('meshes',[])),'triangles':tris,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+export_subset('core',[o for o in COLL.all_objects if o not in moving_meshes])
+for stem,r in module_roots.items():
+    # Selected mesh local transforms are already relative to semantic root.
+    # Temporarily detach from nonselected semantic parent without changing locals.
+    objects=[o for o in r.children_recursive if o.type=='MESH']
+    parents={o:o.parent for o in objects}
+    for o in objects:o.parent=None
+    export_subset(stem,objects)
+    for o in objects:o.parent=parents[o]
+triangles=sum(m['triangles'] for m in report_modules.values())
+mesh_count=sum(m['meshes'] for m in report_modules.values())
 interface={
 'interface_version':'realism-pistol-v1','unit':'metre','family':'pistol','root_transform':'identity / scale 1',
 'axes':{'source':'+X right, +Y forward, +Z up','runtime':'+X right, +Y up, -Z muzzle'},
@@ -285,10 +315,10 @@ interface={
 'effects':{'muzzle':'WPN_Muzzle','ejection':'WPN_EjectionPort','ejection_local_direction':[1,0,0]},
 'motion':{'slide_axis':[0,0,1],'slide_travel_m':.032,'cycle_s':.105,'barrel_visual_retraction_m':.004,'barrel_visual_drop_m':.0015,'scope':'exterior game animation only, no functional internals'},
 'fps_candidate':{'status':'asset and component-motion preparation, not production integration','fov_deg':68,'ads_time_s':.13,'eye_relief_m':.30,'hand_pose':'pistol two-hand; V4 hand fitting pending','reload_type':'detachable_magazine_pistol','reload_commit':'mag_seat by authoritative Weapon','empty_action':'explicit slide_release after committed reload','whole_body_writer':'existing pose pipeline only'},
-'mesh_count':len(doc['meshes']),'triangles':triangles,
+'mesh_count':mesh_count,'triangles':triangles,
 'reference_rights':'user-provided game screenshots for visual direction only; not redistributed; no third-party mesh, texture, trademark or inscription copied'}
 (OUT/'interface.json').write_text(json.dumps(interface,indent=2)+'\n')
-report={'blender':bpy.app.version_string,'meshes':len(doc['meshes']),'triangles':triangles,'semantic_modules':5,'gltf_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'gltf_bytes':path.stat().st_size,'engine_import':'not yet run','visual_acceptance':'pending'}
+report={'blender':bpy.app.version_string,'meshes':mesh_count,'triangles':triangles,'semantic_modules':5,'removed_zero_area_faces':cleanup_faces,'files':report_modules,'engine_import':'pending','visual_acceptance':'pending'}
 (OUT/'build-report.json').write_text(json.dumps(report,indent=2)+'\n')
 bpy.ops.wm.save_as_mainfile(filepath=str(DELIVERY/'CQB_Pistol_v1.generated.blend'))
 print('PISTOL_BUILD_DONE',json.dumps(report))
