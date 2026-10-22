@@ -10,7 +10,7 @@
 - 基线main：`251ab161a22d90067a42e77ee4f45f38293beb73`。
 - 分支：`feat/cqb-complete-execution-20261023`；普通增量提交，不强推、不覆盖并行修改。
 - A 整合正确性；B 别墅；C 人物；D FPS武器；E 战术；F 流程/UI；G Windows试玩；H 交互/门候选/物理/布娃娃增量/回放/导演/体验/推广复用。逐条范围、依赖、验收均在总规划。
-- 规划已完整落页不等于A–H全部实施。B/C/D/E/H尚未新增生产交付；历史已有功能不重做、不冒领本轮成果。
+- 规划已完整落页不等于A–H全部实施。B/C/D/E与其余H生产整合尚未新增交付（H5独立模块/实验室进度见下方P06/P07）；历史已有功能不重做、不冒领本轮成果。
 
 ## 已推送检查点
 
@@ -53,3 +53,33 @@ Windows构建入口和未做条件：`docs/release/WINDOWS-PLAYTEST.md`；CI惰�
 - 本轮没有完整游戏compile/UI/verify/ops/buddy结果；GitHub普通代码写入可用≠本地git认证≠workflow写入权限。
 - 下一关：提供含资产的完整已认证检出（或完整工程包用于运行测试），或通过批准的GitHub授权补齐workflow写权限，使同一PR取得完整工程影响面证据；不要把凭据贴进聊天。参考源、目标机和朋友验收仍按总规划独立补齐。
 - PR保持Draft，不声称任务全部完成、不自动合并。无后台代理继续执行A–H的承诺。
+
+
+## 制作人后续指示：先完成不依赖阻断的可交付切片
+
+按“你有完整权限，或先做你能制作完的”继续，不再把完整检出/CI权限作为所有制作的前置。没有开新PR、没有反复重试403、没有改默认游戏入口。
+
+### P06 H5 快照回放核心：完成独立模块
+
+- 普通增量提交`53c76fbc0e50d39e66ac0c511638777eae44493e`，远端recorder blob`47ac91a0b46d9285a441bc11c7093c0d9400a5f9`与实际测试源码一致。
+- 五个真实GDScript模块：严格格式/量化、8秒环形＋前置关键帧、数据播放器、有界压缩存取、视觉木偶；没有autoload/AI/伤害/评分/声音单例依赖。
+- 实测最终核心10153/0，60秒30对象1800采样、50次随机seek独立对照、文件往返/损坏、预算/身份/拷贝隔离等；之前Parse Error和2281失败红样本原始日志保留。
+
+### P07 H5 可操作回放实验室：完成独立入口
+
+- 普通增量提交`823e57ae254e70e7b406d0f072c913fe6ac202e1`；新增`start-replay-core-lab.bat`、`scenes/labs/replay_core_lab.tscn`和`docs/REPLAY-CORE-LAB.md`。
+- 六个合成胶囊，支持播放/暂停、0.25–4倍速、真实采样前后逐帧、时间轴拖动、压缩保存/加载；错误加载保留当前播放；marker按固定bytes恢复，不执行对象/游戏事件。
+- 全新隔离工程统一runner：核心10153/0，实际场景39/0，原生图形41/0，0引擎错误；工具单测58通过。最初信号版、鼠标测试屏外失败、图形缺依赖失败全部保留。
+- 原生Viewport鼠标事件验证前两次play/pause，其余控件信号接实际回调；960×640最小窗口布局检查；最终截图已经目检并以base64＋SHA256文本存仓，不混淆PNG/网页/AI图。
+- 图形来自官方Godot4.7.2、Amazon官方Xvfb/libXcursor、Mesa llvmpipe软件GL；保留一个V-Sync warning，Dummy音频。不是Windows/4060/真实听感。
+- 核心采样本机均值259.96μs/峰值1854μs（不含调用方采集），环形编码841980B/压缩57542B；峰值仍不满足每帧0.3ms，未验15分钟整局文件与生产骨架payload。
+- .bat未在Windows执行；完整主游戏compile/verify/ops/UI/buddy本片未跑、不冒签。主游戏采样/死亡入口、生产骨架/声画适配、自由镜头/整局回放仍是H5后续，不把模块完成等同整线完成。
+
+### 恢复与回退
+
+```bash
+python tests/replay/run_isolated.py --godot /path/to/godot4.7.2 --output /outside/source/fresh-replay --render
+python -m unittest discover -s tests/tools -v
+```
+
+不需要主游戏assets/autoload的独立测试路径已真实验证；图形需Xvfb/libXcursor/Mesa。证据入口`docs/qa/replay-core/README.md`，源码指纹/退出码`summary-with-lab-final.json`，无需借用历史结果。P07可正常revert移除实验室，P06核心仍可用；P06也为独立新增文件可回退。当前PR保持Draft，后续仍只追加PR56。
