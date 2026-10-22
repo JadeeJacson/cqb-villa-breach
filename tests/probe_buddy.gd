@@ -39,6 +39,7 @@ var _seen_cuffing := false
 var _sector_anchor := Vector3.INF
 var _max_in_sector := 0.0
 var _rebel_ref: Enemy = null
+var _rebel_stage := 0
 ## 一轮清扫的三个俘虏：leash 内该铐的 / 玩家自己在铐的（应让位）/ leash 外不该带走的
 var _mid: Enemy = null
 var _near: Enemy = null
@@ -460,17 +461,54 @@ func _rebel_case() -> void:
     var reb: Enemy = foes[3] as Enemy
     reb.process_mode = Node.PROCESS_MODE_INHERIT      # ②：先解冻，让他把状态推给物理服务器
     _rebel_ref = reb
+    reb.set_physics_process(false)
+    _rebel_stage = 0
     _phase = Phase.REBEL_SYNC
     _t = 0
 
 
 func _tick_rebel_sync() -> void:
-    if _t < 5:
-        return
+    if _rebel_stage in [4,5]:
+        return # asynchronous physics-commit wait is already in progress
     var reb := _rebel_ref
-    reb._surrender()
-    reb._rebel()
-    _ok(not reb.out_of_fight(), "他反水了（举手 → 重新交战），这正是队友走过去那几秒里会发生的事")
+    if _rebel_stage == 0:
+        if _t < 5:return
+        reb._surrender()
+        _rebel_stage = 1
+        _t = 0
+    if _rebel_stage == 1:
+        reb._update_rig(1.0 / 60.0)
+        if reb._rig.restraint.phase() != "surrender_hold":return
+        var rifle: RigidBody3D = reb._gun_world
+        if is_instance_valid(rifle):
+            rifle.linear_velocity = Vector3.ZERO;rifle.angular_velocity = Vector3.ZERO
+            # The shipped floor may sit above the actor's authored spawn origin.
+            # Position the actual collider on real support, then let PhysicsServer
+            # settle it BEFORE claiming. Never embed an origin-based .12m fixture.
+            var point:=reb.global_position-reb.global_basis.z*.5
+            var floor_query:=PhysicsRayQueryParameters3D.create(point+Vector3.UP*.8,point-Vector3.UP*.8,1|4,[reb.get_rid(),rifle.get_rid()])
+            var support:Dictionary=_space.intersect_ray(floor_query)
+            var basis:=Basis(Vector3.UP,reb.rotation.y)
+            if not support.is_empty():
+                point.y=support.position.y+.30
+                print("[BUDDY-PICKUP-SUPPORT] real_ground=",support.position," actor=",reb.global_position)
+            else:point.y+=.6
+            rifle.global_transform=Transform3D(basis,point)
+            rifle.freeze=false;rifle.sleeping=false
+            _rebel_stage=5
+            for frame in 180:await get_tree().physics_frame
+        reb._rebel()
+        _rebel_stage = 2
+        _t = 0
+    if _rebel_stage == 2:
+        reb._update_rig(1.0 / 60.0)
+        if reb._rig.pickup.active():reb._tick_weapon_pickup(1.0 / 60.0)
+        if reb.state != Enemy.State.COMBAT and _t < 1000 and reb._rig.pickup.active():return
+        print("[BUDDY-REAL-PICKUP] state=",reb.state," reason=",reb._rig.pickup.reason," separation=",reb._rig.pickup.support_separation)
+        _rebel_stage = 4
+        await get_tree().physics_frame
+        await get_tree().physics_frame
+    _ok(not reb.out_of_fight(), "他完成真实捡枪后反水（举手 → 抓枪提起站稳 → 交战）")
     _ok(reb.collision_layer == 8,
         "enemy 那侧的 #1 确实修了：反水之后他回到角色层 8（`enemy.gd:1265`）")
     var chest := reb.global_position + Vector3.UP * 1.2
@@ -745,4 +783,4 @@ func _finish() -> void:
     GameState.career = _career_backup
     GameState.save_settings()
     print("[PROBE] 断言 %d 项，失败 %d 项" % [_checks, _errors])
-    AudioManager.request_quit(_errors) # retire native playback while the tree is still alive
+    AudioManager.request_quit(_errors)

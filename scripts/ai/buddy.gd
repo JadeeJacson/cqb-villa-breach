@@ -95,50 +95,6 @@ var _sector_post := SECTOR_NONE  # 当前选出来的观察点
 var _sector_door: Door = null    # 那个点位看着的是哪扇门（诊断与断言用）
 var _sector_scan := 0.0
 
-# Observable command lifecycle; movement and collision remain in the existing controllers.
-var command_id := 0
-var _command_sequence := 0
-var command_action := Order.FOLLOW
-var command_phase := "idle"
-var command_reason := ""
-var _toss_reason := ""
-var _cuff_skipped: Array[int] = []
-
-func _command_active() -> bool:
-    return command_phase in ["accepted", "executing"]
-
-func _command_event(phase: String, reason := "") -> void:
-    command_phase = phase
-    command_reason = reason
-    EventBus.buddy_command_changed.emit(self, command_id, int(command_action), phase, reason)
-
-func _begin_command(action: int) -> void:
-    if _command_active():
-        _command_event("cancelled", "reassigned")
-    _command_sequence += 1
-    command_id = _command_sequence
-    command_action = action as Order
-    _command_event("accepted")
-
-func _reject_command(action: int, reason: String) -> void:
-    # A rejected request never cancels an already valid running order.
-    _command_sequence += 1
-    EventBus.buddy_command_changed.emit(self, _command_sequence, action, "rejected", reason)
-
-func _execute_command() -> void:
-    if command_phase == "accepted":
-        _command_event("executing")
-
-func _command_end(phase: String, reason := "") -> void:
-    if _command_active():
-        _command_event(phase, reason)
-
-func _can_command(action: int) -> bool:
-    if is_dead or is_downed:
-        _reject_command(action, "buddy_dead" if is_dead else "buddy_downed")
-        return false
-    return true
-
 var order := Order.FOLLOW
 const REJOIN_DIST := 3.5            # 跟随模式下最多离开玩家多远还允许停下开火
 var is_dead := false
@@ -169,6 +125,9 @@ var _avoid_stall := 0.0
 var _unstuck := 0.0
 var _unstuck_dir := Vector3.ZERO
 var _stuck_total := 0.0
+var _door_retreat_left := 0.0
+var _door_retreat_dir := Vector3.ZERO
+var _door_retreat_origin := Vector3.ZERO
 ## 让路还剩多少秒（>0 就继续侧着走）、这一轮固定往哪一侧
 var _avoid_give := 0.0
 var _avoid_side_now := 1.0
@@ -249,6 +208,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _ready() -> void:
+    EventBus.enemy_arrested.connect(_acknowledge_success)
+    EventBus.hostage_rescued.connect(_acknowledge_success)
     # 小队命令的键位注册在这里，而不是 `game_state.gd:_register_input()`：
     # 那张表现在有另外几路在改（在制品），往同一个函数里插行属于"谁后写谁覆盖"。
     # 语义逐字照 `GameState._action()`：已存在就跳过、用 physical_keycode（避开 project.godot
@@ -304,7 +265,7 @@ func _build_body() -> void:
 
     # 和敌人共用同一套关节树，只换配色 —— 队友和敌人必须是同一个人形，
     # 不然玩家分不清哪个是人、哪个是块板子。
-    _visual = HumanoidRig.new()
+    _visual = preload("res://scripts/characters/locomotion/gameplay_rig.gd").new()
     _visual.name = "Rig"
     add_child(_visual)
     _rig = _visual
@@ -353,7 +314,6 @@ func _process(delta: float) -> void:
     # 关节树每帧都要走，放在**所有提前返回之前**（与 enemy.gd 同一口径）：
     # 倒地之后 `_fall()` 设的 downed 姿势原本永远平滑不进去 —— 下面两个 return
     # 会跳过 `_update_rig`，人直挺挺地躺着，手脚没收拢。
-    _update_rig(delta)
     if is_dead:
         return
     if is_downed:
@@ -364,13 +324,15 @@ func _process(delta: float) -> void:
         _player = get_tree().get_first_node_in_group("player") as Player
         if _player == null:
             return
-    _update_gun_aim(delta)
     _update_order_label()
 
 
 ## 逻辑层（固定物理帧）：扫敌、命令、走位、开火 —— move_and_slide 只该在这里调。
 ## 倒地流血仍在 _process（那是计时器，不涉及移动；回归也是直接驱动它的）。
 func _physics_process(delta: float) -> void:
+    if not is_dead and not is_downed:
+        _update_gun_aim(delta)
+    _update_rig(delta) # fixed-step skin, hitboxes and actual visual sight direction
     if is_dead or is_downed or _player == null or not is_instance_valid(_player):
         return
     if not _stocked and _player.weapon_mgr != null:
@@ -463,13 +425,13 @@ func _friend_points() -> Array:
 
 
 func _can_see(e: Enemy) -> bool:
-    var eye := global_position + EYE_OFFSET
+    var eye: Vector3 = _rig.gaze_origin() if _rig != null else global_position + EYE_OFFSET
     var to := e.global_position + Vector3.UP * 1.2 - eye
     var dist := to.length()
     if dist > 26.0:
         return false
     var dir := to / dist
-    var facing := -global_transform.basis.z
+    var facing: Vector3 = _rig.gaze_forward() if _rig != null else -global_transform.basis.z
     if facing.dot(dir) < SIGHT_FOV_COS:
         return false
     var q := PhysicsRayQueryParameters3D.create(eye, eye + dir * dist, SIGHT_MASK)
@@ -547,23 +509,10 @@ func _tick_behavior(delta: float) -> void:
 ## 所以下令时不需要指着俘虏 —— 挑谁由他按"离我最近"决定，铐完一个接着挑下一个。
 ## 但**没有这条命令他就一个都不碰**（探针里有一条专门钉这个）。
 func command_cuff_sweep() -> void:
-    if not _can_command(Order.CUFF):
-        return
-    if not is_instance_valid(_player):
-        _player = get_tree().get_first_node_in_group("player") as Player
-    if not is_instance_valid(_player):
-        _reject_command(Order.CUFF, "no_player")
-        return
-    _cuff_skipped.clear()
-    var candidate := _next_prisoner()
-    if candidate == null:
-        _reject_command(Order.CUFF, "no_prisoner")
-        return
-    _begin_command(Order.CUFF)
     _end_trip()               # 上一轮没扫完也算作废（F1/F2 之外，玩家重新下令就是"按现在场上的情况再来一轮"）
     cmd_door = null
     _sweep_left = CUFF_SWEEP_BUDGET
-    _cuffee = candidate
+    _cuffee = _next_prisoner()
     if _cuffee == null:
         # 场上没有可铐的人：命令不成立，别让他"接了一个空活"站在原地显得坏了
         AudioManager.play_2d("buddy_hold", -10.0)
@@ -571,6 +520,7 @@ func command_cuff_sweep() -> void:
     _cuff_left = CUFF_TRIP_TIMEOUT
     _cuff_hold = 0.0
     order = Order.CUFF
+    _acknowledge_player(false)
     AudioManager.play_2d("buddy_ack", -8.0, 1.15)
 
 
@@ -582,7 +532,7 @@ func _next_prisoner(skip: Enemy = null) -> Enemy:
     var best_d := INF
     for n in get_tree().get_nodes_in_group("enemies"):
         var e := n as Enemy
-        if e == null or e == skip or e.get_instance_id() in _cuff_skipped or e.state != Enemy.State.SURRENDER:
+        if e == null or e == skip or e.state != Enemy.State.SURRENDER:
             continue
         if e == busy:
             continue            # 两个人围着同一个跪着的人各按各的 0.8s，很难看也不省时间
@@ -597,10 +547,8 @@ func _next_prisoner(skip: Enemy = null) -> Enemy:
 
 ## 真正的每帧账：先验目标，再走路或按铐；铐完一个就接着挑下一个，整轮预算用完或没人了就收工。
 func _tick_cuff_sweep(delta: float) -> void:
-    _execute_command()
     _sweep_left -= delta
     if _sweep_left <= 0.0:
-        _command_end("failed", "sweep_timeout")
         _end_trip()             # 整轮的顶：他不能替玩家把这一局活成收尸队
         return
     # 三种失效收在同一处：被玩家铐走了 / 死了 / 反水了（`_rebel()` 就发生在他走过来的这几秒里，
@@ -613,20 +561,16 @@ func _tick_cuff_sweep(delta: float) -> void:
         _cuff_left = CUFF_TRIP_TIMEOUT
         _cuff_hold = 0.0
         if _cuffee == null:
-            _command_end("completed" if _cuff_skipped.is_empty() else "failed",
-                "" if _cuff_skipped.is_empty() else "prisoner_unreachable")
             _end_trip()         # 清干净了：回跟随，等下一条命令
             return
     _cuff_left -= delta
     if _cuff_left <= 0.0:
         # 这一个走不通（被家具/门板/导航钉住），跳过他换下一个 —— 别在一个人身上磨完整轮
         var skipped := _cuffee
-        _cuff_skipped.append(skipped.get_instance_id())
         _cuffee = _next_prisoner(skipped)
         _cuff_left = CUFF_TRIP_TIMEOUT
         _cuff_hold = 0.0
         if _cuffee == null:
-            _command_end("failed", "prisoner_unreachable")
             _end_trip()
         return
     var at := _cuffee.global_position
@@ -675,10 +619,8 @@ func _end_trip() -> void:
 
 ## 下令那一刻他站在哪儿，哪儿就是圆心。
 func command_hold_area() -> void:
-    if not _can_command(Order.SECTOR):
+    if is_dead or is_downed:
         return
-    _begin_command(Order.SECTOR)
-    _execute_command()
     sector_at = global_position
     _sector_scan = 0.0
     _sector_post = SECTOR_NONE
@@ -686,6 +628,7 @@ func command_hold_area() -> void:
     _end_trip()
     cmd_door = null
     order = Order.SECTOR
+    _acknowledge_player(false)
     _hold_phase = 0.0
     AudioManager.play_2d("buddy_hold", -6.0)
 
@@ -815,61 +758,45 @@ static func _sees(space: PhysicsDirectSpaceState3D, from: Vector3, to: Vector3) 
 
 ## 破开那扇门：锁着就一脚一脚踹，没锁就推开。完事回到跟随。
 func command_breach(d: Door) -> void:
-    if not _can_command(Order.BREACH):
+    if d == null:
         return
-    if not is_instance_valid(d):
-        _reject_command(Order.BREACH, "invalid_door")
-        return
-    _begin_command(Order.BREACH)
     cmd_door = d
     _end_trip()               # 玩家改派他干别的了：先前那副铐不能挂着，等他回来接着按
     _cmd_left = CMD_TIMEOUT
     _kick_cd = 0.0
     order = Order.BREACH
+    _acknowledge_player(false)
     AudioManager.play_2d("buddy_ack", -8.0, 1.1)
 
 
 ## 标准程序：先开一条缝，等缝到位再把闪光弹从缝里丢进去，然后才进人。
 func command_crack_flash(d: Door) -> void:
-    if not _can_command(Order.CRACK_FLASH):
+    if d == null or flash_count <= 0:
         return
-    if not is_instance_valid(d):
-        _reject_command(Order.CRACK_FLASH, "invalid_door")
-        return
-    if flash_count <= 0:
-        _reject_command(Order.CRACK_FLASH, "no_ammo")
-        return
-    _begin_command(Order.CRACK_FLASH)
     cmd_door = d
     _end_trip()               # 玩家改派他干别的了：先前那副铐不能挂着，等他回来接着按
     _cmd_left = CMD_TIMEOUT
     _cmd_wait = CMD_WAIT_FLASH
     order = Order.CRACK_FLASH
+    _acknowledge_player(false)
     AudioManager.play_2d("buddy_ack", -8.0, 1.2)
 
 
 ## 朝门后扔手雷：同样先开缝，丢的是破片弹。破片弹会杀人，所以人质离落点太近就拒绝
 ## （宁可不做这一下，也不能让玩家因为一条命令而任务失败）。
 func command_frag(d: Door) -> void:
-    if not _can_command(Order.THROW_FRAG):
+    if d == null or frag_count <= 0:
         return
-    if not is_instance_valid(d):
-        _reject_command(Order.THROW_FRAG, "invalid_door")
-        return
-    if frag_count <= 0:
-        _reject_command(Order.THROW_FRAG, "no_ammo")
-        return
-    _begin_command(Order.THROW_FRAG)
     cmd_door = d
     _end_trip()               # 玩家改派他干别的了：先前那副铐不能挂着，等他回来接着按
     _cmd_left = CMD_TIMEOUT
     _cmd_wait = CMD_WAIT_FLASH
     order = Order.THROW_FRAG
+    _acknowledge_player(false)
     AudioManager.play_2d("buddy_ack", -8.0, 1.0)
 
 
-func _finish_cmd(phase := "completed", reason := "") -> void:
-    _command_end(phase, reason)
+func _finish_cmd() -> void:
     cmd_door = null
     order = Order.FOLLOW
 
@@ -877,18 +804,17 @@ func _finish_cmd(phase := "completed", reason := "") -> void:
 ## 命令的执行者：没有这一段，「给了命令」就只是改了个枚举 ——
 ## 这正是 v3.1 那条「给了目标不等于有人在走」的同一个坑。
 func _tick_cmd(delta: float) -> void:
-    _execute_command()
     if cmd_door == null or not is_instance_valid(cmd_door):
-        _finish_cmd("failed", "invalid_door")
+        _finish_cmd()
         return
     _cmd_left -= delta
     _kick_cd -= delta
     if _cmd_left <= 0.0:
-        _finish_cmd("failed", "navigation_or_door_timeout") # 超时放弃：别为了踹不开的门杵在门口一整局
+        _finish_cmd()                    # 超时放弃：别为了踹不开的门杵在门口一整局
         return
     var at := cmd_door.opening_center()
     if global_position.distance_to(at) > CMD_STANDOFF:
-        _nav.target_position = at
+        _nav.target_position = cmd_door.global_position
         _move_nav(FOLLOW_SPEED, delta)
         return
     _decelerate(delta)
@@ -911,32 +837,23 @@ func _tick_cmd(delta: float) -> void:
     if _cmd_wait <= 0.0:
         if _toss_through(cmd_door, "frag" if order == Order.THROW_FRAG else "flash"):
             _finish_cmd()
-        elif _toss_reason in ["no_ammo", "hostage_nearby", "missing_effect_root"]:
-            _finish_cmd("failed", _toss_reason)
         else:
             _cmd_wait = 0.4
 
 
 ## 把投掷物从门缝里丢进去：复用玩家那套 Throwable 与门自己的 gap_slot，不写第二套弹道。
 func _toss_through(d: Door, kind: String) -> bool:
-    _toss_reason = ""
-    if not is_instance_valid(Effects.root()):
-        _toss_reason = "missing_effect_root"
-        return false
     var left := flash_count if kind == "flash" else frag_count
     if left <= 0:
-        _toss_reason = "no_ammo"
         return false
     var gap := d.gap_slot(global_position)
     if gap.is_empty():
-        _toss_reason = "door_not_ready"
         return false
     var at: Vector3 = gap["at"]
     var into: Vector3 = gap["dir"]
     # 破片弹会杀人：落点附近有人质就不丢。宁可不执行这条命令，
     # 也不能让玩家因为一次顺手的指挥而背上「误伤人质＝任务失败」
     if kind == "frag" and _hostage_near(at, FRAG_HOSTAGE_R):
-        _toss_reason = "hostage_nearby"
         return false
     if kind == "flash":
         flash_count -= 1
@@ -975,6 +892,12 @@ func _yield_side(dir: Vector3) -> float:
 
 
 func _move_nav(speed: float, delta: float) -> void:
+    if _door_retreat_left > 0.0:
+        _door_retreat_left = maxf(0.0,_door_retreat_left-delta)
+        if not Ai.step_door_retreat(self,_door_retreat_dir,_door_retreat_origin,speed,delta):
+            _door_retreat_left = 0.0
+        return
+
     if _nav.is_navigation_finished():
         _decelerate(delta)
         return
@@ -1022,7 +945,7 @@ func _move_nav(speed: float, delta: float) -> void:
         _stuck_time += delta
         if _stuck_time > 0.4:
             _stuck_time = 0.0
-            _try_open_door()
+            _try_open_door(dir)
     else:
         _stuck_time = 0.0
     _tick_door_in_hand()
@@ -1053,21 +976,19 @@ func _decelerate(delta: float) -> void:
     move_and_slide()
 
 
-func _try_open_door() -> void:
-    var fwd := -global_transform.basis.z
-    var q := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 1.0, global_position + Vector3.UP * 1.0 + fwd * 1.5, 4)
-    var hit := get_world_3d().direct_space_state.intersect_ray(q)
-    if not hit.is_empty():
-        var c: Object = hit.collider
-        if c != null and c.has_meta("door"):
-            var d: Door = c.get_meta("door") as Door
-            # 与敌人同一个入口：挡路的是关着的、半开的还是上锁的，由门自己判断该怎么处理
-            match d.ai_clear_way(global_position):
-                &"open", &"kick":
-                    _door_in_hand = d
-                    _hand_side = d.side_of(global_position)
-                _:
-                    pass
+func _try_open_door(walk_dir: Vector3 = Vector3.ZERO) -> void:
+    var result := Ai.resolve_blocking_door(self, walk_dir)
+    var door: Door = result.door
+    if door == null: return
+    if result.action == &"open" or result.action == &"kick":
+        _door_in_hand = door
+        _hand_side = door.side_of(global_position)
+    var retreat: Vector3 = result.retreat
+    if retreat.length_squared() > .01:
+        if _door_retreat_left <= 0.0:
+            _door_retreat_dir = retreat
+            _door_retreat_origin = global_position
+            _door_retreat_left = 1.2
 
 
 ## 穿过门口把门带上：他跟在你身后时顺手清掉你们进过的那间房的视线。
@@ -1097,6 +1018,8 @@ func _tick_firing(_delta: float) -> void:
     if not is_instance_valid(_target) or not _target.can_be_engaged():
         _drop_target()
         return
+    if _rig != null and not _rig.weapon_aligned(_target.global_position + Vector3.UP * 1.15):
+        return # finish visible raise/turn before spending a shot
     _fire_cooldown -= _delta
     if _fire_cooldown > 0.0:
         return
@@ -1187,7 +1110,6 @@ func damage(amount: float, from_pos: Vector3) -> void:
 
 ## 血打空不是当场牺牲：先躺在地上呼救，来不来得及救看玩家
 func _go_down() -> void:
-    _command_end("failed", "buddy_downed")
     is_downed = true
     hp = 0.0
     bleed_left = DOWNED_BLEED
@@ -1249,7 +1171,6 @@ func revive() -> void:
 
 
 func _die() -> void:
-    _command_end("failed", "buddy_dead")
     is_dead = true
     is_downed = false
     _nav.avoidance_enabled = false
@@ -1274,13 +1195,8 @@ func _fall() -> void:
 
 
 func set_order(o: int) -> void:
-    if o not in [Order.FOLLOW, Order.HOLD]:
-        _reject_command(o, "use_dedicated_command")
-        return
-    if not _can_command(o):
-        return
-    _begin_command(o)
-    _execute_command()
+    _door_retreat_left = 0.0 # new human command wins over an old local recovery
+    _acknowledge_player(o == Order.HOLD)
     order = o as Order
     if order == Order.FOLLOW or order == Order.HOLD:
         cmd_door = null          # F1/F2 是"取消命令"，别让他守着一扇已经不算数的门
@@ -1307,7 +1223,7 @@ func _update_order_label() -> void:
 # ============================================================
 
 func _update_gun_aim(delta: float) -> void:
-    var engaged := _target != null and not _target.is_dead and _has_los
+    var engaged := _target != null and is_instance_valid(_target) and not _target.is_dead and _has_los
     _engaged = engaged
     var pitch := 0.0
     if engaged:
@@ -1352,4 +1268,28 @@ func _update_rig(delta: float) -> void:
     var speed := Vector2(velocity.x, velocity.z).length()
     if is_dead:
         speed = 0.0
+    if _rig.has_method("set_gaze_target"):
+        var live_visible := _target != null and is_instance_valid(_target) and not _target.is_dead and _has_los and not is_dead and not is_downed
+        _rig.call("set_gaze_target", _target.global_position + Vector3.UP * 1.2 if live_visible else Vector3.ZERO, live_visible)
+    _rig.ack_safe = not is_dead and not is_downed and not _engaged and not _has_los
+    _rig.gesture_safe = _rig.ack_safe and _reload_timer <= 0 and order not in [Order.CUFF, Order.BREACH, Order.CRACK_FLASH, Order.THROW_FRAG]
     _rig.update(delta, speed)
+
+
+func _acknowledge_player(with_gesture: bool = true) -> void:
+    if _rig == null or is_dead or is_downed or _engaged or _has_los:
+        return
+    var p := get_tree().get_first_node_in_group("player") as Node3D
+    if p == null or p.global_position.distance_to(global_position) > 8.0:
+        return
+    var eye: Vector3 = _rig.gaze_origin()
+    var at := p.global_position + Vector3.UP * 1.5
+    var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(eye, at, 1 | 2 | 4))
+    if not hit.is_empty() and hit.collider != p:
+        return # no acknowledgement aimed through a wall at an unseen player
+    _rig.cue.request(at, with_gesture)
+
+func _acknowledge_success(subject: Node3D) -> void:
+    if subject == null or subject.global_position.distance_to(global_position) > 8.0:
+        return
+    _acknowledge_player(true)
