@@ -48,7 +48,16 @@ func _ready() -> void:
     dim.set_anchors_preset(Control.PRESET_FULL_RECT)
     root.add_child(dim)
 
-    _mk_title(root, "已 暂 停", Ui.S_NUM, Vector2(640, 90))
+    # 风格层（2026-10-22）：暗角 + 扫描线 + 取景括号 + 「HOLD」机位栏。纯装饰，不进 audit。
+    Ui.vignette(root, 0.6)
+    Ui.scanlines(root, 0.10)
+    Ui.deco(root, Ui.Deco.K_BRACKETS, Vector2.ZERO, Vector2.ZERO,
+        {"pad": Vector2(14, 14), "arm": 30.0}, true)
+    Ui.deco(root, Ui.Deco.K_TOPBAR, Vector2(28, 14), Vector2(1224, 28),
+        {"mode": Ui.Deco.M_PAUSE, "tag": "HOLD", "tag2": "SYSTEM STANDBY", "col": Ui.AMBER})
+
+    var pause_title := _mk_title(root, "已 暂 停", Ui.S_NUM, Vector2(640, 90))
+    Ui.ink(pause_title, Ui.S_NUM, Ui.INK, true, 0)
     _mk_btn(root, "继 续", Vector2(640, 190), func() -> void: resume_requested.emit())
     _mk_btn(root, "重 开 本 局", Vector2(640, 255), func() -> void: restart_requested.emit())
     _mk_btn(root, "返 回 主 菜 单", Vector2(640, 320), func() -> void: menu_requested.emit())
@@ -66,6 +75,7 @@ func _ready() -> void:
     sens.value = GameState.sensitivity
     sens.position = Vector2(430, 470)
     sens.size = Vector2(180, 20)
+    Ui.style_slider(sens)
     root.add_child(sens)
     sens.value_changed.connect(func(v: float) -> void: GameState.sensitivity = v)
 
@@ -78,6 +88,7 @@ func _ready() -> void:
     vol.value = GameState.volume_db
     vol.position = Vector2(660, 470)
     vol.size = Vector2(180, 20)
+    Ui.style_slider(vol)
     root.add_child(vol)
     vol.value_changed.connect(func(v: float) -> void:
         GameState.volume_db = v
@@ -93,6 +104,7 @@ func _ready() -> void:
     fov_s.value = GameState.fov
     fov_s.position = Vector2(890, 470)
     fov_s.size = Vector2(180, 20)
+    Ui.style_slider(fov_s)
     root.add_child(fov_s)
     fov_s.value_changed.connect(func(v: float) -> void: GameState.fov = v)
 
@@ -136,6 +148,8 @@ func _ready() -> void:
     nvg_bg.color = Color(0.02, 0.03, 0.025, 0.98)
     nvg_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     nvg_panel.add_child(nvg_bg)
+    Ui.deco(nvg_panel, Ui.Deco.K_BRACKETS, Vector2.ZERO, Vector2.ZERO,
+        {"pad": Vector2(40, 40), "arm": 44.0, "col": Color(Ui.OK, 0.55)}, true)
     _mk_title(nvg_panel, "夜 视 镜", Ui.S_TITLE, Vector2(640, 180))
     _mk_title(nvg_panel, "切换键可重绑 · 夜视不向敌人发光", Ui.S_BODY, Vector2(640, 235))
     for index in 2:
@@ -150,6 +164,7 @@ func _ready() -> void:
         slider.value = GameState.nvg_strength if is_gain else GameState.nvg_noise
         slider.position = Vector2(460, y + 32)
         slider.size = Vector2(360, 24)
+        Ui.style_slider(slider)
         nvg_panel.add_child(slider)
         slider.value_changed.connect(func(v: float) -> void:
             if is_gain: GameState.nvg_strength = v
@@ -213,11 +228,13 @@ func _build_bind_panel() -> void:
     frame.size = Vector2(800, 640)
     _bind_panel.add_child(frame)
     var border := ColorRect.new()
-    border.color = Color(0.4, 0.42, 0.46)
+    border.color = Color(0.30, 0.33, 0.38)
     border.position = Vector2(238, 38)
     border.size = Vector2(804, 644)
     _bind_panel.add_child(border)
     _bind_panel.move_child(border, 1)
+    Ui.deco(_bind_panel, Ui.Deco.K_DOSSIER, Vector2(240, 40), Vector2(800, 640),
+        {"tag": "KEY BINDINGS", "tag2": "SEC-04 · 键位"})
 
     _mk_title(_bind_panel, "键 位 设 置", Ui.S_TITLE, Vector2(640, 78))
     _mk_title(_bind_panel, "点击按键位 → 按新键 · Esc 取消", Ui.S_TINY, Vector2(640, 112))
@@ -275,7 +292,7 @@ const _DEFAULT_KEYS := {
     "jump": KEY_SPACE, "sprint": KEY_SHIFT, "crouch": KEY_C,
     "lean_left": KEY_Q, "lean_right": KEY_E, "interact": KEY_F,
     "night_vision": KEY_I, "reload": KEY_R, "flashlight": KEY_T, "throw_flash": KEY_G, "throw_frag": KEY_B,
-    "melee": KEY_V, "weapon_1": KEY_1, "weapon_2": KEY_2, "weapon_3": KEY_3,
+    "melee": KEY_V, "shout": KEY_X, "weapon_1": KEY_1, "weapon_2": KEY_2, "weapon_3": KEY_3,
 }
 
 

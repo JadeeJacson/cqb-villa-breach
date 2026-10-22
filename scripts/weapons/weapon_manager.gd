@@ -32,6 +32,9 @@ var _throw_kind := ""
 var _throw_clock := 0.0
 var _throw_view: Node3D
 var _throw_released := false
+## 投掷前旧枪是否可见：FPS 导演接管时旧枪是藏着的（可见的是 V4 视图），
+## 投完不能无条件 `visible = true`，否则旧枪会叠到 V4 手臂上。
+var _throw_prev_visible := true
 signal throw_changed(kind: String, phase: String, reason: String)
 var throwing: bool:
     get: return throw_phase in ["prepare", "release", "recover"]
@@ -267,6 +270,7 @@ func _throw(kind: String) -> void:
     _throw_view = ThrowView.new()
     vm.holder.add_child(_throw_view)
     _throw_view.setup(kind)
+    _throw_prev_visible = current().visible
     current().visible = false
     AudioManager.play_2d("throw_pin", -12.0)
     throw_changed.emit(kind, throw_phase, "")
@@ -344,7 +348,7 @@ func _tick_throw(delta: float) -> void:
 func _end_throw(phase: String, reason := "") -> void:
     if is_instance_valid(_throw_view): _throw_view.queue_free()
     _throw_view = null
-    current().visible = true
+    current().visible = _throw_prev_visible
     throw_phase = phase
     throw_failure = reason
     throw_changed.emit(_throw_kind, phase, reason)

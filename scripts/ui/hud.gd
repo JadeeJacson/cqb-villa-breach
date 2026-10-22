@@ -63,6 +63,13 @@ var _hm_time := 0.0
 var _task_box: VBoxContainer
 var _time_box: VBoxContainer
 var _ammo_box: VBoxContainer
+# 风格层（2026-10-22）：下面这些全是装饰/反馈件，不承载必读信息，也不进 audit
+var _task_bar: ColorRect               # 任务区左侧的琥珀竖标
+var _feed_pips: Array[ColorRect] = []  # 消息栈右侧的分级色标（跟 TIER_COLOR 同色）
+var _interact_plate: Panel             # 交互提示底板（琥珀左右边）
+var _interact_shown := false
+var _interact_tween: Tween
+var _brief_tween: Tween
 
 
 func _ready() -> void:
@@ -175,6 +182,7 @@ func _build() -> void:
     _root.set_anchors_preset(Control.PRESET_FULL_RECT)
     _root.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(_root)
+    Ui.vignette(_root, 0.30)      # 取景器暗角：压在所有 HUD 件的最底下
 
     _build_briefing()
     _build_task()
@@ -188,6 +196,18 @@ func _build() -> void:
     # 和简报那一屏是同一个坑，简报已经改过，这两行是漏网的。
     # 框给两行高 + 折行：门那一行有五种按法（点按开缝 / 按住开到底 / 后退着按 / V 踹 / C+F 观察），
     # 折成两行读，比删掉其中一种诚实。
+    # 底板先于文字加入 → 画在字后面；位置/尺寸每帧跟着文字走（_update_interact_plate）
+    _interact_plate = Panel.new()
+    _interact_plate.name = "交互底板"
+    _interact_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    var plate_sb := StyleBoxFlat.new()
+    plate_sb.bg_color = Color(0.02, 0.03, 0.05, 0.58)
+    plate_sb.border_color = Ui.AMBER
+    plate_sb.border_width_left = 3
+    plate_sb.border_width_right = 3
+    _interact_plate.add_theme_stylebox_override("panel", plate_sb)
+    _interact_plate.visible = false
+    _root.add_child(_interact_plate)
     _interact = Ui.label_c(_root, "", Ui.S_LEAD, Ui.INK, Ui.FRAME.x * 0.5, 538.0, 640.0, 58.0, true, 3)
     _interact.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     _interact.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
@@ -236,6 +256,9 @@ func _build_briefing() -> void:
     _briefing_card.position = Vector2(Ui.FRAME.x * 0.5 - 390.0, 56.0)
     _briefing_card.size = Vector2(780, 60)
     _root.add_child(_briefing_card)
+    # 档案卡抬头：铺满整张卡（锚点），在文字之下；抬头字画在卡片外沿的留白里
+    Ui.deco(_briefing_card, Ui.Deco.K_DOSSIER, Vector2.ZERO, Vector2.ZERO,
+        {"tag": "MISSION BRIEFING", "tag2": "行动简报", "col": Ui.AMBER}, true)
 
     _briefing = RichTextLabel.new()
     _briefing.name = "L:简报"
@@ -261,6 +284,13 @@ func _build_task() -> void:
     _buddy_lbl = _zone_label(_task_box, "", Ui.S_BODY, Ui.OK)
     _buddy_lbl.visible = false
     _flashlight_hint = _zone_label(_task_box, "", Ui.S_TINY, Ui.MUTED)
+    _task_bar = ColorRect.new()
+    _task_bar.name = "任务竖标"
+    _task_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _task_bar.color = Ui.AMBER
+    _task_bar.position = Vector2(M - 11.0, 19.0)
+    _task_bar.size = Vector2(3.0, 24.0)
+    _root.add_child(_task_bar)
 
 
 # ---- 右上：时间。倒计时归这一区管，不再占"屏幕正中"那个假居中位 ----
@@ -269,6 +299,9 @@ func _build_time() -> void:
     _timer = _zone_label(_time_box, "00:00", Ui.S_LEAD, Ui.INK, true, true)
     _truck_timer = _zone_label(_time_box, "", Ui.S_BODY, Ui.WARN, false, true)
     _truck_timer.visible = false
+    # REC 红点：钉在计时数字左边的留白里（数字右对齐，最宽也不过 60px）
+    Ui.deco(_root, Ui.Deco.K_REC_DOT, Vector2(RIGHT_X - 88.0, 26.0), Vector2(10.0, 10.0),
+        {"col": Ui.REC_RED})
 
 
 # ---- 右侧：消息栈。一行一个 Label 才能分级上色（原来一整块琥珀色，击毙和电台词一个样）----
@@ -278,6 +311,13 @@ func _build_feed() -> void:
         var l := _zone_label(_feed_box, "", Ui.S_BODY, Ui.INK, false, true)
         l.visible = false
         _feed_rows.append(l)
+        var pip := ColorRect.new()
+        pip.name = "分级色标"
+        pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        pip.size = Vector2(3.0, 16.0)
+        pip.visible = false
+        _root.add_child(pip)
+        _feed_pips.append(pip)
 
 
 # ---- 左下：生命 ----
@@ -295,10 +335,14 @@ func _build_vitals() -> void:
     _hp_fill = ColorRect.new()
     _hp_fill.name = "血条"
     _hp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    _hp_fill.color = Color(0.85, 0.2, 0.2)
+    _hp_fill.color = Color(0.90, 0.91, 0.90)      # 满血是白，掉血才变色（_update_hp）
     _hp_fill.position = Vector2(M + 1, top + 33)
     _hp_fill.size = Vector2(HP_W - 2, 8)
     _root.add_child(_hp_fill)
+    # 血条 10% 刻度 + 「HP」小标：数字右侧的留白里（三位数最宽 ~40px，标签从 +44 起）
+    Ui.deco(_root, Ui.Deco.K_TICKS, Vector2(M, top + 32.0), Vector2(HP_W, 10.0))
+    Ui.deco(_root, Ui.Deco.K_TEXT, Vector2(M + 44.0, top + 8.0), Vector2(30.0, 14.0),
+        {"tag": "HP", "col": Color(Ui.MUTED, 0.9)})
 
 
 # ---- 右下：弹药。武器名 / 弹匣+备弹 / 投掷物，整列贴右边界 ----
@@ -401,14 +445,22 @@ func _render_feed() -> void:
     var n := mini(_feed_lines.size(), FEED_MAX)
     for i in FEED_MAX:
         var l := _feed_rows[i]
+        var pip := _feed_pips[i]
         if i >= n or _briefing_active():
             l.visible = false
+            pip.visible = false
             continue
         var e: Dictionary = _feed_lines[_feed_lines.size() - 1 - i]
         var tier := int(e["tier"])
         l.text = _tier_prefix(tier) + String(e["text"])
         l.add_theme_color_override("font_color", TIER_COLOR[tier])
         l.visible = true
+        # 色标：VBox 里可见行从顶往下连排，第 i 行的 y 可直接算出来（不等布局回填）
+        var rh := l.get_combined_minimum_size().y
+        pip.position = Vector2(RIGHT_X + 8.0,
+            _feed_box.position.y + float(i) * (rh + 3.0) + (rh - 16.0) * 0.5)
+        pip.color = Color(TIER_COLOR[tier], 0.85)
+        pip.visible = true
 
 
 static func _tier_prefix(tier: int) -> String:
@@ -511,7 +563,9 @@ func _process(delta: float) -> void:
     var w := player.weapon_mgr.current()
     if w != null:
         _ammo_big.text = str(w.ammo_in_mag)
-        _ammo_reserve.text = "/ " + str(w.call("reserve_rounds"))
+        var reserve := int(w.call("reserve_rounds"))
+        _ammo_reserve.text = "/ " + str(reserve)
+        _tint_ammo(w.ammo_in_mag, w.data, reserve)
         # 配件写进名字里：抑制器与倍镜都有代价，玩家得知道自己今天多吵
         var tag := ""
         if w.data.suppressed:
@@ -611,6 +665,7 @@ func _process(delta: float) -> void:
 
     # 交互提示：简报期间让位（那 5.5 秒屏上只有简报，读字的时候不需要提示按键）
     _interact.text = "" if _briefing_active() else player.current_interact_text
+    _update_interact_plate()
 
     # 准星
     var spread := 8.0
@@ -701,6 +756,7 @@ func _show_briefing(on: bool) -> void:
     _briefing_card.visible = on
     _briefing_card.modulate.a = clampf(_briefing_time / 1.2, 0.0, 1.0) if on else 0.0
     _task_box.visible = not on
+    _task_bar.visible = not on
     _feed_box.visible = not on
 
 
@@ -711,6 +767,14 @@ func show_briefing(text: String) -> void:
     _briefing.size = Vector2(BRIEF_W, h)
     _briefing_card.size = Vector2(BRIEF_W + 52.0, h + 40.0)
     _briefing_time = 5.5
+    # 打字机：只在真有玩家（正式一局）时做；高度已在上面按整段文字量好，几何不受影响
+    if _brief_tween != null and _brief_tween.is_valid():
+        _brief_tween.kill()
+    _briefing.visible_ratio = 1.0
+    if player != null:
+        _briefing.visible_ratio = 0.0
+        _brief_tween = create_tween()
+        _brief_tween.tween_property(_briefing, "visible_ratio", 1.0, 1.1)
 
 
 ## 第一行是抬头（行动名），其余是正文与规则。抬头 26 加粗、正文 17，
@@ -728,6 +792,62 @@ func _briefing_bbcode(text: String) -> String:
 func _update_hp(hp: float) -> void:
     _hp_fill.size.x = (HP_W - 2.0) * clampf(hp / 100.0, 0.0, 1.0)
     _hp_text.text = str(int(round(hp)))
+    # 白 → 琥珀（<60）→ 红（<35）：低血时数字跟着变，余光里也读得出
+    var hp_col := Color(0.90, 0.91, 0.90)
+    if hp < 35.0:
+        hp_col = Ui.DANGER
+    elif hp < 60.0:
+        hp_col = Ui.WARN
+    _hp_fill.color = hp_col
+    _tint(_hp_text, hp_col if hp < 60.0 else Ui.INK)
+
+
+## 弹匣见底的色阶：≤ 1/4 弹匣（至少 1 发；双管那把容量 2，满匣不该亮）变琥珀，打空变红并闪；备弹为 0 时「/ 0」也变红。
+## 弹匣容量从武器资料里取（字段缺了就按 30 算，不报错）。
+func _tint_ammo(mag: int, data: Resource, reserve: int) -> void:
+    var cap := 30
+    var cap_v = data.get("mag_size") if data != null else null
+    if cap_v != null:
+        cap = maxi(int(cap_v), 1)
+    var low := maxi(1, int(ceil(float(cap) * 0.25)))
+    var col := Ui.INK
+    var alpha := 1.0
+    if mag <= 0:
+        col = Ui.DANGER
+        alpha = 1.0 if int(Time.get_ticks_msec() / 250.0) % 2 == 0 else 0.55
+    elif mag <= low:
+        col = Ui.WARN
+    _tint(_ammo_big, col)
+    _ammo_big.modulate.a = alpha
+    _tint(_ammo_reserve, Ui.DANGER if reserve <= 0 else Ui.MUTED)
+
+
+## 交互提示底板：跟着文字的宽/行数走；只在「从无到有」那一下弹出（文字逐帧变，如进度百分比，不重放）。
+func _update_interact_plate() -> void:
+    var txt := _interact.text
+    if txt == "":
+        _interact_plate.visible = false
+        _interact_shown = false
+        return
+    var w := minf(Ui.text_width(_interact, txt), _interact.size.x) + 40.0
+    var lines := maxi(_interact.get_line_count(), 1)
+    var h := float(lines) * float(_interact.get_line_height()) + 14.0
+    var cx := _interact.position.x + _interact.size.x * 0.5
+    var bottom := _interact.position.y + _interact.size.y + 2.0
+    _interact_plate.size = Vector2(w, h)
+    _interact_plate.position = Vector2(cx - w * 0.5, bottom - h)
+    _interact_plate.pivot_offset = Vector2(w * 0.5, h * 0.5)
+    _interact_plate.visible = true
+    if not _interact_shown:
+        _interact_shown = true
+        if _interact_tween != null and _interact_tween.is_valid():
+            _interact_tween.kill()
+        _interact_plate.scale = Vector2(0.9, 0.9)
+        _interact_plate.modulate.a = 0.0
+        _interact_tween = create_tween().set_parallel(true)
+        _interact_tween.tween_property(_interact_plate, "scale", Vector2.ONE, 0.16) \
+            .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+        _interact_tween.tween_property(_interact_plate, "modulate:a", 1.0, 0.12)
 
 
 func _on_buddy_command(buddy: Node, _id: int, action: int, phase: String, reason: String) -> void:
