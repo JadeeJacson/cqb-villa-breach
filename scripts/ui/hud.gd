@@ -1,5 +1,6 @@
 class_name HUD
 extends CanvasLayer
+const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 ## 战斗 HUD：准星（动态散布）、血量、弹药、目标、计时、击杀反馈、
 ## 受击/致盲/低血全屏效果、交互提示、开局简报。全部代码构建。
 ##
@@ -77,6 +78,7 @@ func _ready() -> void:
     EventBus.hostage_rescued.connect(_on_hostage_rescued)
     EventBus.evidence_taken.connect(_on_evidence_taken)
     EventBus.explosion.connect(_on_explosion)
+    EventBus.buddy_command_changed.connect(_on_buddy_command)
     EventBus.run_started.connect(func() -> void:
         _start_ticks = Time.get_ticks_msec()
         _briefing_time = 5.5
@@ -147,7 +149,11 @@ func _on_explosion(pos: Vector3, is_flash: bool) -> void:
         return
     if d < 3.0 or (d < 7.0 and player.eye_forward().dot((pos - player.eye_position()).normalized()) > 0.15):
         # 峰值刻意不到 1.0：整屏纯白会把后处理的过曝+拖影整个盖掉，糊成一块白板
-        _flash_white.modulate.a = 0.72
+        var cover := EffectCover.sample(player.get_world_3d().direct_space_state, pos,
+            PackedVector3Array([player.eye_position()]), [], EffectCover.SOLID_MASK, true)
+        if not cover.ok or float(cover.exposure) <= 0.0:
+            return
+        _flash_white.modulate.a = maxf(_flash_white.modulate.a, 0.72)
         AudioManager.play_2d("flash_ring", -4.0)
 
 
@@ -473,6 +479,8 @@ func _process(delta: float) -> void:
     if not visible or player == null:
         return
 
+    if not player.weapon_mgr.throw_changed.is_connected(_on_throw_changed):
+        player.weapon_mgr.throw_changed.connect(_on_throw_changed)
     # 计时
     _timer.text = GameManager.fmt_time(float(Time.get_ticks_msec() - _start_ticks) / 1000.0)
     # 卡车倒计时（仅商场图）
@@ -512,7 +520,10 @@ func _process(delta: float) -> void:
             tag += " · 3 倍镜"
         _weapon_name.text = w.data.display_name + tag
     _throwables.text = "闪光 ×%d　破片 ×%d" % [player.weapon_mgr.flash_count, player.weapon_mgr.frag_count]
-    _flashlight_hint.text = "手电 %s（T）" % ("开" if player.flashlight_on else "关")
+    var light_key := GameState.bound_key_text("flashlight")
+    var nvg_key := GameState.bound_key_text("night_vision")
+    _flashlight_hint.text = "手电 %s（%s） · 夜视 %s（%s）" % ["开" if player.flashlight_on else "关",
+        light_key, "开" if player.night_vision_on else "关", nvg_key]
 
     # 目标：主目标一行、子目标一行。原来四段串成 630px 一句话画出 420px 的框，
     # 玩家扫一眼抓不到"现在该干嘛"，只知道"信息很多"。
@@ -619,6 +630,9 @@ func _process(delta: float) -> void:
     for r in _ch:
         r.color.a = clampf(0.9 - ads * 1.8, 0.0, 0.9)
     var dot_a := clampf((ads - 0.85) / 0.15, 0.0, 1.0)
+    # Sensor-compatible reticle, without amplifying HUD into a bright bloom.
+    _ch_dot.color = Color(0.65, 1.0, 0.72, 0.9) if player.night_vision_on else Color(1.0, 0.12, 0.12, 0.95)
+    _ch_glow.modulate = Color(0.3, 0.55, 0.35, dot_a * 0.3) if player.night_vision_on else Color(1, 1, 1, dot_a)
     _ch_dot.visible = dot_a > 0.01
     _ch_glow.visible = _ch_dot.visible
     _ch_dot.modulate.a = dot_a
@@ -714,3 +728,30 @@ func _briefing_bbcode(text: String) -> String:
 func _update_hp(hp: float) -> void:
     _hp_fill.size.x = (HP_W - 2.0) * clampf(hp / 100.0, 0.0, 1.0)
     _hp_text.text = str(int(round(hp)))
+
+
+func _on_buddy_command(buddy: Node, _id: int, action: int, phase: String, reason: String) -> void:
+    var actions := ["跟随", "待命", "破门", "开缝闪光", "开缝破片", "占区", "收俘"]
+    var phases := {"accepted": "已接令", "executing": "执行中", "completed": "完成",
+        "failed": "失败", "cancelled": "已取消", "rejected": "拒绝"}
+    var reasons := {"reassigned": "改派", "no_ammo": "弹药不足", "invalid_door": "门目标失效",
+        "hostage_nearby": "落点附近有人质", "no_prisoner": "没有可收俘目标",
+        "prisoner_unreachable": "部分俘虏无法到达", "sweep_timeout": "收俘超时",
+        "navigation_or_door_timeout": "未能及时抵达或打开门", "buddy_downed": "队友倒地",
+        "buddy_dead": "队友牺牲", "missing_effect_root": "场景未就绪", "no_player": "玩家不在场",
+        "use_dedicated_command": "无效指令"}
+    if phase == "executing":
+        return # Accepted + persistent status below are enough; do not spam the feed twice.
+    var name_text: String = actions[action] if action >= 0 and action < actions.size() else "指令"
+    var detail := " · " + String(reasons.get(reason, reason)) if reason != "" else ""
+    notify("%s · %s%s%s" % [buddy.get("call_sign"), name_text, phases.get(phase, phase), detail],
+        phase in ["failed", "rejected"])
+
+
+func _on_throw_changed(kind: String, phase: String, reason: String) -> void:
+    var label := "闪光弹" if kind == "flash" else "破片雷"
+    var reasons := {"no_ammo": "弹药不足", "weapon_busy": "武器操作中", "scene_not_ready": "场景未就绪",
+        "no_release_clearance": "出手空间不足", "player_dead": "玩家倒地"}
+    if phase == "prepare": notify(label + " · 拔销")
+    elif phase in ["failed", "rejected"]:
+        notify(label + " · " + String(reasons.get(reason, reason)), true)

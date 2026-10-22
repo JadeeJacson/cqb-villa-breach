@@ -1,5 +1,6 @@
 class_name Throwable
 extends RigidBody3D
+const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 ## 投掷物：闪光弹（1.7s 起爆，致盲视野内敌人+玩家）/ 破片雷（2.1s，范围伤害）。
 
 var instigator: Node3D = null   # 出手时绑定；敌人/搭档的破片不能记在玩家账上
@@ -8,6 +9,8 @@ var launch_dir := Vector3.ZERO
 
 var _fuse := 1.7
 var _done := false
+var _bounce_cd := 0.0
+const GrenadeVisual = preload("res://scripts/tactics/grenade_visual.gd")
 
 
 func _ready() -> void:
@@ -15,7 +18,8 @@ func _ready() -> void:
     collision_mask = 1 | 4 | 8
     mass = 0.4
     continuous_cd = true
-    contact_monitor = false
+    contact_monitor = true
+    max_contacts_reported = 4
 
     var shape := CollisionShape3D.new()
     var s := SphereShape3D.new()
@@ -23,18 +27,8 @@ func _ready() -> void:
     shape.shape = s
     add_child(shape)
 
-    var m := MeshInstance3D.new()
-    var mesh := SphereMesh.new()
-    mesh.radius = 0.07
-    mesh.height = 0.14
-    m.mesh = mesh
-    if kind == "flash":
-        _fuse = 1.7
-        m.material_override = Effects.mat(Color(0.75, 0.78, 0.85), Color(2.2, 2.4, 3.0), 0.4, 0.3)
-    else:
-        _fuse = 2.1
-        m.material_override = Effects.mat(Color(0.2, 0.26, 0.16), Color(0.05, 0.08, 0.03), 0.6, 0.4)
-    add_child(m)
+    _fuse = 1.7 if kind == "flash" else 2.1
+    GrenadeVisual.build(self, kind)
 
     var pm := PhysicsMaterial.new()
     pm.bounce = 0.38
@@ -49,6 +43,10 @@ func _ready() -> void:
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
     if _done:
         return
+    _bounce_cd = maxf(0.0, _bounce_cd - state.get_step())
+    if state.get_contact_count() > 0 and state.linear_velocity.length() > 0.8 and _bounce_cd <= 0.0:
+        AudioManager.play_3d("bounce", global_position, -12.0, 1.15 if kind == "flash" else 0.9, 16.0)
+        _bounce_cd = 0.12
     _fuse -= state.get_step()
     if _fuse <= 0.0:
         _done = true
@@ -57,6 +55,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 
 func _detonate() -> void:
     var pos := global_position
+    SoundBus.ping(pos, SoundBus.FLASHBANG if kind == "flash" else SoundBus.EXPLOSION,
+        1.0, instigator if is_instance_valid(instigator) else null)
     if kind == "flash":
         EventBus.explosion.emit(pos, true)
         AudioManager.play_3d("flash_bang", pos, 2.0, 1.0, 55.0)
@@ -76,14 +76,35 @@ func _frag_damage(pos: Vector3) -> void:
         if enemy == null or enemy.state == enemy.State.DEAD:
             continue
         var d := enemy.global_position.distance_to(pos)
+        if d >= 11.0:
+            continue
+        var exposure := _body_exposure(pos, enemy)
+        if exposure <= 0.0:
+            continue
         if d < 6.5:
-            enemy.take_damage(95.0 * (1.0 - d / 6.5) + 12.0, false, pos, instigator if is_instance_valid(instigator) else null, "grenade")
-        elif d < 11.0:
-            # 近失弹震撼：压制但无伤害
-            enemy.add_suppression(0.7, pos)
+            enemy.take_damage((95.0 * (1.0 - d / 6.5) + 12.0) * exposure, false, pos, instigator if is_instance_valid(instigator) else null, "grenade")
+        else:
+            # Solid cover blocks fragments and near-miss suppression, not the sound event.
+            enemy.add_suppression(0.7 * exposure, pos)
     # 玩家
     var p := get_tree().get_first_node_in_group("player") as Player
     if p != null and not p.is_dead:
         var d := p.global_position.distance_to(pos)
         if d < 5.0:
-            p.damage(42.0 * (1.0 - d / 5.0) + 4.0, pos)
+            var exposure := _body_exposure(pos, p)
+            if exposure > 0.0:
+                p.damage((42.0 * (1.0 - d / 5.0) + 4.0) * exposure, pos)
+
+
+func _body_exposure(source: Vector3, actor: Node3D) -> float:
+    # Sample the ACTUAL current pose. A fixed standing-head ray would damage a
+    # crouching/low-peeking player or kneeling suspect through cover above their head.
+    # Preserve legacy feet-based radius/falloff and attacker attribution.
+    var feet := actor.global_position
+    var head: Vector3 = (actor as Player).eye_position() if actor is Player else (actor as Enemy)._eye_pos()
+    var result := EffectCover.sample(get_world_3d().direct_space_state, source,
+        PackedVector3Array([feet.lerp(head, 0.15), feet.lerp(head, 0.6), head]))
+    if not result.ok:
+        push_error("Invalid grenade cover query: %s" % str(result.error))
+        return 0.0
+    return float(result.exposure)

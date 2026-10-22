@@ -41,3 +41,6 @@ signal charge_detonated(pos: Vector3)                    # 装置起爆 → 当�
 ## 场上剧情节点：指挥台／队友的一句无线电台词，按事件触发（第一波抵达、只剩三十秒、人齐了…）
 ## 每个 key 一局只播一次，由导演那边守着；清剿局一条都不发（那一局的播报与接系统前相同）。
 signal objective_beat(text: String, urgent: bool)
+
+# ---- Tactical buddy request lifecycle (continuous follow/hold/sector remain executing) ----
+signal buddy_command_changed(buddy: Node, command_id: int, action: int, phase: String, reason: String)

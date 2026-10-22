@@ -25,6 +25,8 @@ const CUFF_HOLD := 0.8           # 对着投降者按住交互键这么久 = 上
 var hp := 100.0
 var is_dead := false
 var flashlight_on := true
+var night_vision_on := false
+const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 var current_interact_text := ""
 
 ## 本帧鼠标位移，由视图模型弹簧消费后清零（枪口滞后于视线的来源）
@@ -135,6 +137,9 @@ func _unhandled_input(event: InputEvent) -> void:
         _on_interact_pressed()
     elif event.is_action_released("interact"):
         _on_interact_released()
+    elif event.is_action_pressed("night_vision"):
+        night_vision_on = not night_vision_on
+        AudioManager.play_2d("reload_click", -18.0, 1.15 if night_vision_on else 0.85)
     elif event.is_action_pressed("flashlight"):
         flashlight_on = not flashlight_on
         flashlight.visible = flashlight_on
@@ -771,6 +776,7 @@ func shake(amount: float) -> void:
 
 func _die() -> void:
     is_dead = true
+    night_vision_on = false
     hp = 0.0
     EventBus.player_died.emit()
     flashlight.visible = false
@@ -874,3 +880,27 @@ func lean_amount() -> float:
 
 func eye_forward() -> Vector3:
     return -cam.global_transform.basis.z
+
+
+func flashlight_exposure_at(point: Vector3) -> float:
+    # The same actual SpotLight origin/cone/range as rendered light, with real solid cover.
+    # Night vision is passive: enabling it is not an AI-visible illuminator.
+    if is_dead or not flashlight_on or not is_instance_valid(flashlight) or not flashlight.is_visible_in_tree():
+        return 0.0
+    if not point.is_finite() or flashlight.light_energy <= 0.0:
+        return 0.0
+    var origin := flashlight.global_position
+    var to := point - origin
+    var distance := to.length()
+    if distance < 0.01 or distance >= flashlight.spot_range:
+        return 0.0
+    var cosine := (-flashlight.global_basis.z).dot(to / distance)
+    var outer := cos(deg_to_rad(flashlight.spot_angle))
+    if cosine <= outer:
+        return 0.0
+    var query := EffectCover.sample(get_world_3d().direct_space_state, origin,
+        PackedVector3Array([point]), [], EffectCover.SOLID_MASK, true)
+    if not query.ok or float(query.exposure) <= 0.0:
+        return 0.0
+    var cone := smoothstep(outer, lerpf(outer, 1.0, 0.35), cosine)
+    return cone * clampf(flashlight.light_energy / 2.4, 0.0, 1.0) * (1.0 - distance / flashlight.spot_range)

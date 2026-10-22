@@ -18,7 +18,7 @@ const BINDINGS := [
     ["crouch", "蹲下"], ["lean_left", "左倾"], ["lean_right", "右倾"],
     ["interact", "开门/交互"], ["reload", "换弹"], ["flashlight", "手电"],
     ["throw_flash", "闪光弹"], ["throw_frag", "破片雷"], ["melee", "枪托近战"],
-    ["shout", "喊话招降"],
+    ["shout", "喊话招降"], ["night_vision", "夜视镜"],
     ["weapon_1", "主武器"], ["weapon_2", "霰弹枪"], ["weapon_3", "手枪"],
 ]
 
@@ -126,7 +126,37 @@ func _ready() -> void:
     )
     refresh_toggle_labels()
 
-    _mk_title(root, "设置自动保存 · Esc 继续 · F11 全屏", Ui.S_TINY, Vector2(640, 690))
+    var nvg_panel := Control.new()
+    nvg_panel.name = "NightVisionSettings"
+    nvg_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    nvg_panel.visible = false
+    add_child(nvg_panel)
+    _mk_btn(root, "夜视设置", Vector2(640, 660), func() -> void: nvg_panel.visible = true)
+    var nvg_bg := ColorRect.new()
+    nvg_bg.color = Color(0.02, 0.03, 0.025, 0.98)
+    nvg_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    nvg_panel.add_child(nvg_bg)
+    _mk_title(nvg_panel, "夜 视 镜", Ui.S_TITLE, Vector2(640, 180))
+    _mk_title(nvg_panel, "切换键可重绑 · 夜视不向敌人发光", Ui.S_BODY, Vector2(640, 235))
+    for index in 2:
+        var is_gain := index == 0
+        var y := 310.0 + index * 100.0
+        _mk_title(nvg_panel, "增益强度" if is_gain else "传感器颗粒", Ui.S_BODY, Vector2(640, y))
+        var slider := HSlider.new()
+        slider.name = "NightVisionGain" if is_gain else "NightVisionNoise"
+        slider.min_value = 0.6 if is_gain else 0.0
+        slider.max_value = 1.4 if is_gain else 1.0
+        slider.step = 0.05
+        slider.value = GameState.nvg_strength if is_gain else GameState.nvg_noise
+        slider.position = Vector2(460, y + 32)
+        slider.size = Vector2(360, 24)
+        nvg_panel.add_child(slider)
+        slider.value_changed.connect(func(v: float) -> void:
+            if is_gain: GameState.nvg_strength = v
+            else: GameState.nvg_noise = v
+            GameState.save_settings()
+        )
+    _mk_btn(nvg_panel, "关 闭", Vector2(640, 540), func() -> void: nvg_panel.visible = false)
 
     _build_bind_panel()
 
@@ -244,7 +274,7 @@ const _DEFAULT_KEYS := {
     "move_forward": KEY_W, "move_back": KEY_S, "move_left": KEY_A, "move_right": KEY_D,
     "jump": KEY_SPACE, "sprint": KEY_SHIFT, "crouch": KEY_C,
     "lean_left": KEY_Q, "lean_right": KEY_E, "interact": KEY_F,
-    "reload": KEY_R, "flashlight": KEY_T, "throw_flash": KEY_G, "throw_frag": KEY_B,
+    "night_vision": KEY_I, "reload": KEY_R, "flashlight": KEY_T, "throw_flash": KEY_G, "throw_frag": KEY_B,
     "melee": KEY_V, "weapon_1": KEY_1, "weapon_2": KEY_2, "weapon_3": KEY_3,
 }
 

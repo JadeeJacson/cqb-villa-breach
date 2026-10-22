@@ -1,0 +1,11 @@
+{
+  "production_source_commit": "a0f2dad4ad51497b21885d19717911adfd21b117",
+  "targeted": "targeted-release/summary.json",
+  "helper": "helper/summary.json",
+  "villa": "villa/summary.json",
+  "compatibility": "compatibility/summary.json",
+  "ops_clean_retest": "ops-cleanup/summary.json",
+  "render": "render/summary.json",
+  "hardware_acceptance": "NOT_RUN",
+  "human_feel_acceptance": "NOT_RUN"
+}

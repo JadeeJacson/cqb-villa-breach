@@ -1,0 +1,30 @@
+{
+  "scope": "isolated physics helper only; NOT production actors or full game",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "results": [
+    {
+      "phase": "import",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "phase": "physics",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "completion": [
+    [
+      "47",
+      "0"
+    ]
+  ],
+  "sha256": {
+    "scripts/tactics/effect_occlusion.gd": "760fda4861d33aa8bb03f42c8088e5f73f36d5ce22f371098b063dc1bd84ffde",
+    "tests/tactics/effect_occlusion_probe.gd": "10686c3ad5d6d69eef643594b3b078f4c1cc0a38f01728ce5e978178f318777c",
+    "tests/tactics/effect_occlusion_probe.tscn": "8a9349e6d23f38a7d2abf5d10ad76586c4e816969b975dfe33582e2a19c1aab1"
+  },
+  "passed": true
+}
