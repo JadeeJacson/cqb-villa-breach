@@ -43,6 +43,12 @@ func run() -> void:
     gun.position = Vector3(1,2,3)
     gun.rotation = Vector3(0.2,0.4,0.1)
     check(muzzle.global_position.distance_to(muzzle.get_parent().to_global(local)) < 0.00001,"muzzle follows root")
+    var corrupt: Dictionary = r["contract"].duplicate(true)
+    corrupt["anchors"].erase("WPN_Muzzle")
+    check(not Asset.validate(gun,corrupt).is_empty(),"missing contract anchor entry rejected")
+    var bad_port := Shared.find_named(gun,"WPN_EjectionPort")
+    bad_port.position.x += 0.01
+    check(not Asset.validate(gun,r["contract"]).is_empty(),"wrong port transform rejected")
     gun.free()
     var v = View.new()
     root.add_child(v)
@@ -91,6 +97,21 @@ func run() -> void:
         m.shot(0)
         for i in range(hz):m.advance(1.0/hz)
         check(m.locked and absf(m.sample()["slide"].z-0.032)<0.00001,"lock fps "+str(hz))
+    # Projection invariance only: does not prove hand fit or optical occlusion.
+    var viewport := SubViewport.new()
+    root.add_child(viewport)
+    var camera := Camera3D.new()
+    viewport.add_child(camera)
+    camera.position = Vector3(0,0.057,0.31)
+    camera.near = 0.005
+    for size in [Vector2i(1280,720),Vector2i(1920,1080),Vector2i(1024,768)]:
+        viewport.size = size
+        for fov in [60.0,68.0,80.0]:
+            camera.fov = fov
+            var rear := camera.unproject_position(Vector3(0,0.057,0.027))
+            var front := camera.unproject_position(Vector3(0,0.057,-0.128))
+            check(rear.distance_to(Vector2(size)*0.5)<0.1 and front.distance_to(rear)<0.1,"iron line projection FOV/aspect")
+    viewport.free()
     var invalid := Motion.new()
     check(not invalid.shot(-1),"invalid ammo rejected")
     invalid.advance(-1)

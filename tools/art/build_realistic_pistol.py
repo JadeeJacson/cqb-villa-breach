@@ -161,7 +161,9 @@ def guard(name, outer, inner, width, material):
 begin_collection('Pistol')
 root=empty('Pistol_Realistic_v1'); body=empty('WPN_Body',parent=root)
 frame=empty('ART_frame',parent=body); PARENT=frame
-prism('PolymerFrame',[(.021,.042),(.021,-.140),(.006,-.146),(-.005,-.140),(-.006,-.076),(-.015,-.030),(-.036,-.015),(-.038,.019),(-.020,.033)],.031,POLY,.0022)
+frame_shell=prism('PolymerFrame',[(.021,.042),(.021,-.140),(.006,-.146),(-.005,-.140),(-.006,-.076),(-.015,-.030),(-.036,-.015),(-.038,.019),(-.020,.033)],.031,POLY,.0022)
+for side in [-1,1]:
+    cut(frame_shell,cylinder('CUT_ThumbRest',(side*.020,-.017,.010),.013,.012,'X',BLACK,32,0))
 grip=prism('SculptedGrip',[(-.010,.034),(-.041,.029),(-.111,.061),(-.121,.050),(-.117,.014),(-.047,-.010),(-.012,-.008)],.030,POLY,.003)
 # Visible hollow grip mouth; no internal operating geometry.
 cut(grip,prism('CUT_Magwell',[(-.025,.010),(-.130,.057),(-.132,.025),(-.030,-.008)],.021,BLACK,0))
@@ -205,7 +207,7 @@ cut(s,box('CUT_SlideUnderside',(0,.019,-.049),(.021,.012,.186),BLACK,0))
 # Real shallow rear serrations cut into the steel, not floating stripes.
 for side in [-1,1]:
     for i in range(8):
-        cut(s,box('CUT_Serration',(side*.014,.034,.012-i*.0043),(.0018,.024,.0017),BLACK,0))
+        cut(s,box('CUT_Serration',(side*.014,.034,.037-i*.0038),(.0018,.024,.0017),BLACK,0))
 cut(s,cylinder('CUT_Muzzle',(0,.035,-.144),.009,.012,'Z',BLACK,40,0))
 box('RearSlidePlate',(0,.035,.0456),(.020,.020,.001),BLACK,.001)
 for i in range(5):box('RearPlateGroove_'+str(i),(0,.031+i*.002,.0463),(.015,.0007,.0005),PIN,.0001)
@@ -270,6 +272,10 @@ for o in list(COLL.all_objects):
     bmesh.ops.delete(bm,geom=tiny,context='FACES')
     bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
     bm.to_mesh(o.data);bm.free();o.data.update()
+    # Boolean topology must not smear normals across broad machined planes.
+    # Flat triangle normals keep planar panels planar; bevel geometry is retained.
+    for polygon in o.data.polygons:polygon.use_smooth=False
+    o.data.normals_split_custom_set([(0,0,0)] * len(o.data.loops))
 # Five semantic modules in four self-contained glTF resources; core owns anchors.
 # All geometry and named empties exported; no fallback-generated anchors.
 module_roots={'slide':slide,'barrel':barrel,'magazine':mag}

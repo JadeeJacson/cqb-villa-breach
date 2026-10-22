@@ -34,6 +34,8 @@ func run() -> void:
     lab.set_view("threequarter")
     await frame(output.path_join("locked.png"))
     lab.view.sample_magazine(1)
+    lab.camera.size = 0.48
+    lab.camera.look_at(Vector3(0,-0.10,-0.01))
     await frame(output.path_join("mag_out.png"))
     lab.view.reset_from_weapon(3)
     lab.set_view("right")

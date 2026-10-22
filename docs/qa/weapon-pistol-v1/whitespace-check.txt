@@ -1,0 +1,4 @@
+New files only; no local full clone or synthesized git history.
+git diff --no-index --check /dev/null <each new text file>
+files=39
+PASS: no whitespace errors
