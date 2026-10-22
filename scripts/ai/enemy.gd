@@ -1063,7 +1063,14 @@ func _alert_to(pos: Vector3) -> void:
 
 func _update_state(delta: float) -> void:
     if _stun_timer > 0.0:
-        _move(0.0, delta)      # 硬直：原地停住
+        if state == State.SURRENDER:
+            # Surrender disables body collisions. A hit must not route this
+            # stationary body through _hold() gravity and move it through floors.
+            # Clear residual fall speed too, so repeated hits cannot accumulate it.
+            velocity = Vector3.ZERO
+            _nav.velocity = Vector3.ZERO
+        else:
+            _move(0.0, delta)      # Active actors still resolve gravity/contacts.
         return
     match state:
         State.PATROL:

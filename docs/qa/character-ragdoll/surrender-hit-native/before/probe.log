@@ -1,0 +1,194 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[SURRENDER-HIT-SAMPLE] floor=0.000 shot=1 y=-0.455000 vy=-3.900000
+ERROR: FAIL repeated surrendered hit keeps height 0.0 shot 0
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=0.000 shot=2 y=-1.755000 vy=-7.800002
+ERROR: FAIL repeated surrendered hit keeps height 0.0 shot 1
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=0.000 shot=3 y=-3.900001 vy=-11.700005
+ERROR: FAIL repeated surrendered hit keeps height 0.0 shot 2
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=0.000 shot=4 y=-6.890002 vy=-15.600007
+ERROR: FAIL repeated surrendered hit keeps height 0.0 shot 3
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=0.000 shot=5 y=-10.725003 vy=-19.499998
+ERROR: FAIL repeated surrendered hit keeps height 0.0 shot 4
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=0.000 shot=6 y=-15.405003 vy=-23.399988
+ERROR: FAIL repeated surrendered hit keeps height 0.0 shot 5
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=0.000 shot=7 y=-20.930000 vy=-27.299978
+ERROR: FAIL repeated surrendered hit keeps height 0.0 shot 6
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=0.000 shot=8 y=-27.299995 vy=-31.199968
+ERROR: FAIL repeated surrendered hit keeps height 0.0 shot 7
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+ERROR: FAIL stale velocity cleared without root displacement
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:40)
+[SURRENDER-HIT-SAMPLE] floor=3.600 shot=1 y=3.145000 vy=-3.900000
+ERROR: FAIL repeated surrendered hit keeps height 3.6 shot 0
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=3.600 shot=2 y=1.844999 vy=-7.800002
+ERROR: FAIL repeated surrendered hit keeps height 3.6 shot 1
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=3.600 shot=3 y=-0.300002 vy=-11.700005
+ERROR: FAIL repeated surrendered hit keeps height 3.6 shot 2
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=3.600 shot=4 y=-3.290003 vy=-15.600007
+ERROR: FAIL repeated surrendered hit keeps height 3.6 shot 3
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=3.600 shot=5 y=-7.125004 vy=-19.499998
+ERROR: FAIL repeated surrendered hit keeps height 3.6 shot 4
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=3.600 shot=6 y=-11.805003 vy=-23.399988
+ERROR: FAIL repeated surrendered hit keeps height 3.6 shot 5
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=3.600 shot=7 y=-17.329998 vy=-27.299978
+ERROR: FAIL repeated surrendered hit keeps height 3.6 shot 6
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+[SURRENDER-HIT-SAMPLE] floor=3.600 shot=8 y=-23.699993 vy=-31.199968
+ERROR: FAIL repeated surrendered hit keeps height 3.6 shot 7
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:33)
+ERROR: FAIL surrendered stun clears accumulated fall velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:34)
+ERROR: FAIL stale velocity cleared without root displacement
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:40)
+ERROR: FAIL combat-to-surrender cancels residual fall
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:8)
+       [1] run (res://probe.gd:49)
+[SURRENDER-HIT-MOTION] checks=69 failed=35
