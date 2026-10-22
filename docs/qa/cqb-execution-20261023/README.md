@@ -34,3 +34,7 @@ python3 -m unittest discover -s tests/tools -p 'test_mission_launch_gate.py'
 ## 回退与下一步
 
 本片独立普通提交可revert；保留规划和唯一PR。下一阶段补Windows可重复导出入口，再接完整流程；全工程测试必须在恢复全部依赖后执行，不让隔离绿灯冒充全游戏绿灯。
+
+## P03 Windows交付工具
+
+详见`docs/release/WINDOWS-PLAYTEST.md`。13个Python单测通过；原生ConfigFile验证通过；部分工程导出预检明确失败（project.godot missing）。无真实Windows包、游戏运行或硬件验收声明。
