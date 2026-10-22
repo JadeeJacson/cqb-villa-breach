@@ -1,0 +1,16 @@
+{
+  "collar_authored_vertices": 320,
+  "collar_z_min_m": 1.531999945640564,
+  "collar_z_max_m": 1.562000036239624,
+  "collar_radial_clearance_min_m": 0.006512939304024218,
+  "collar_radial_clearance_p05_m": 0.00679593964078681,
+  "collar_radial_clearance_max_m": 0.007314146811051789,
+  "collar_radius_min_m": 0.0524816515981924,
+  "collar_radius_max_m": 0.09044665137356613,
+  "max_adjacent_radius_step_m": 0.002079235879080696,
+  "front_gap_bottom_m": 0.05324386908883653,
+  "front_gap_top_m": 0.06335876979657099,
+  "zipper_head_clearance_min_m": 0.02135080099105835,
+  "old_collar_objects": [],
+  "passed": true
+}

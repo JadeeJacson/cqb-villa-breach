@@ -1,0 +1,17 @@
+{
+  "stage": "pass5 requested visible defect corrections",
+  "bones": 164,
+  "authoring_bone_matrices_unchanged": true,
+  "unweighted_vertices": 0,
+  "horizontal_brow_pad_removed": true,
+  "collar_vertices_flared": 1282,
+  "zipper_moved_with_collar": true,
+  "ankle_transition_cuffs_added": 2,
+  "not_verified": [
+    "Godot ragdoll clipping",
+    "gameplay actions and weapon alignment",
+    "target hardware performance",
+    "final visual acceptance"
+  ],
+  "visible_triangles": 319510
+}
