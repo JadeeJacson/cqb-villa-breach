@@ -182,7 +182,9 @@ static func _audit_walk(n: Node, out: Array[String], boxes: Array, frame: Vector
     for c in n.get_children():
         # 藏起来的子树整个跳过：没打开的面板不该跟当前屏幕上的字算压叠。
         # 每块面板由调用方在**它显示出来的那一刻**单独量一次（见 tests/shot_ui.gd）。
-        if not c.visible:
+        # Timers and other non-visual Nodes have no visible property. Still
+        # traverse them: a plain Node may contain visible Control descendants.
+        if c is CanvasItem and not c.visible:
             continue
         if c is Label or c is Button or c is RichTextLabel:
             _audit_one(c, out, boxes, frame)
