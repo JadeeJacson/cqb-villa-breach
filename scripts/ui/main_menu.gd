@@ -19,6 +19,10 @@ signal quit_requested
 signal environment_requested
 signal labs_requested
 
+## 主页「行动选择卡」要直接走行动表（与 GameState.cycle_scenario 同一张表、同一套回落规则）
+const Scenarios = preload("res://scripts/world/scenarios.gd")
+const Missions = preload("res://scripts/world/missions.gd")
+
 const CX := Ui.FRAME.x * 0.5        # 屏幕中线：所有居中的东西对齐到这一根
 const COL_W := 420.0                # 按钮列宽
 const BTN_W := 330.0                # 面板里那颗按钮的宽
@@ -42,6 +46,10 @@ var _career_line: Label
 ## 左侧「行动速记」卡：定时换一条战术小贴士
 var _tip_label: Label
 var _tip_idx := 0
+var _tips_card: Control
+## 右侧「行动选择卡」：地图 + 玩法 / 难度 / 时段，直接在主页点，不用先钻进装备面板
+var _select_card: Control
+var _sel_values: Array[Label] = []      # 0 行动 1 难度 2 时段
 
 
 func _ready() -> void:
@@ -69,11 +77,15 @@ func _ready() -> void:
     _build_environment_entry()
     _build_labs_entry()
     _build_tips()
+    _build_select()
     _build_status()
     _build_help()
     _build_loadout()
     _build_achievements()
     _refresh_loadout()
+    # 任一面板打开时两张侧卡让位：面板（760 宽，居中）盖不住它们的外缘，不让位就会半露在面板旁边、还点得到
+    for panel in [_help_panel, _loadout_panel, _ach_panel]:
+        (panel as Control).visibility_changed.connect(_sync_cards)
 
 
 # ============================================================
@@ -282,6 +294,7 @@ func _build_tips() -> void:
     card.position = Vector2(48.0, 308.0)
     card.size = Vector2(300.0, 150.0)
     _root.add_child(card)
+    _tips_card = card
     Ui.deco(card, Ui.Deco.K_DOSSIER, Vector2.ZERO, card.size,
         {"fill": Color(0.03, 0.04, 0.06, 0.72), "tag": "FIELD NOTE", "tag2": "行动速记",
         "col": Color(Ui.AMBER, 0.9)})
@@ -294,6 +307,90 @@ func _build_tips() -> void:
     timer.autostart = true
     timer.timeout.connect(_next_tip)
     add_child(timer)
+
+
+## 行动选择卡：x 900~1232 / y 232~468，夹在按钮列（~850）与右侧实验室入口（y≥483）之间。
+## 三行：行动（地图 · 玩法）/ 难度 / 时段，每行 ‹ 值 ›，左右都能翻。
+func _build_select() -> void:
+    var card := Control.new()
+    card.name = "行动选择卡"
+    card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    card.position = Vector2(900.0, 232.0)
+    card.size = Vector2(332.0, 236.0)
+    _root.add_child(card)
+    _select_card = card
+    Ui.deco(card, Ui.Deco.K_DOSSIER, Vector2.ZERO, card.size,
+        {"fill": Color(0.03, 0.04, 0.06, 0.72), "tag": "MISSION SELECT", "tag2": "出击配置",
+        "col": Color(Ui.AMBER, 0.9)})
+    var titles := ["行动 · 地图与玩法", "难度", "时段"]
+    for i in 3:
+        var which := i
+        var y := 14.0 + float(i) * 72.0
+        var cap := Ui.label(card, String(titles[i]), Ui.S_TINY, Ui.MUTED,
+            Vector2(16.0, y), Vector2(300.0, 20.0))
+        cap.name = "L:选择标题%d" % i
+        var row := HBoxContainer.new()
+        row.name = "选择行%d" % i
+        row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        row.position = Vector2(16.0, y + 22.0)
+        row.size = Vector2(300.0, 52.0)
+        row.add_theme_constant_override("separation", 6)
+        card.add_child(row)
+        _sel_arrow(row, "‹", func() -> void: _step_select(which, -1))
+        var val := Label.new()
+        val.name = "L:选择值%d" % i
+        val.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        val.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+        val.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        val.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        val.custom_minimum_size = Vector2(180.0, 52.0)
+        val.set_meta("cx", 900.0 + 16.0 + 150.0)    # 两侧箭头同宽 → 值的中心 = 行的中心
+        Ui.ink(val, Ui.S_BODY, Ui.INK, true, 0)
+        row.add_child(val)
+        _sel_values.append(val)
+        _sel_arrow(row, "›", func() -> void: _step_select(which, 1))
+
+
+func _sel_arrow(parent: Control, text: String, cb: Callable) -> void:
+    var b := Ui.button(parent, text, Ui.S_LEAD)
+    b.custom_minimum_size = Vector2(36.0, 52.0)
+    b.pressed.connect(cb)
+
+
+## which: 0 行动（沿行动表平铺列表走，图与玩法一起定）/ 1 难度 / 2 时段。step: ±1。
+func _step_select(which: int, step: int) -> void:
+    match which:
+        0:
+            var n: int = Scenarios.menu_count()
+            if n > 0:
+                var cur: int = Scenarios.menu_index(GameState.mission, GameState.op)
+                var nxt: Dictionary = Scenarios.menu_at(posmod(cur + step, n))
+                GameState.mission = clampi(int(nxt["mission"]), 0, Missions.count() - 1)
+                GameState.op = int(nxt["op"])
+        1:
+            GameState.difficulty = posmod(GameState.difficulty + step, GameState.DIFF_NAMES.size())
+        2:
+            GameState.level_variant = posmod(GameState.level_variant + step, GameState.VARIANT_NAMES.size())
+    GameState.save_settings()
+    _refresh_loadout()
+
+
+func _refresh_select() -> void:
+    if _sel_values.size() < 3:
+        return
+    _sel_values[0].text = GameState.scenario_name()
+    _sel_values[1].text = GameState.diff_name()
+    _sel_values[2].text = GameState.variant_name()
+
+
+func _sync_cards() -> void:
+    var modal: bool = (_help_panel != null and _help_panel.visible) \
+        or (_loadout_panel != null and _loadout_panel.visible) \
+        or (_ach_panel != null and _ach_panel.visible)
+    for c in [_tips_card, _select_card]:
+        if c != null:
+            (c as Control).visible = not modal
 
 
 func _next_tip() -> void:
@@ -601,6 +698,7 @@ func _refresh_loadout() -> void:
     _diff_btn.text = "难度　%s（点击切换）" % GameState.diff_name()
     _variant_btn.text = "时段　%s（点击切换）" % GameState.variant_name()
     _mission_btn.text = "行动　%s（点击切换）" % GameState.scenario_name()
+    _refresh_select()
     _notes_rt.text = _loadout_notes_text()
     _loadout_line.text = "装备：%s · %s · %s · %s" % [
         "抑制器" if GameState.suppressor else "无抑制器",

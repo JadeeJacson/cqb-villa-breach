@@ -1,4 +1,4 @@
-# 功能入口表（2026-10-19，全部 PR 合并后）
+# 功能入口表（2026-10-22 更新；10-19 之前的行保持原样）
 
 入口依据：仓库根目录 `start-*.bat`、`scenes/labs/*.tscn`、PR 标题。**操作键位与实际画面未在沙箱验证**，以各 docs 为准。
 
@@ -20,5 +20,16 @@
 | #26 | 死亡布娃娃、武器脱手、腰部阻尼 | 实验室 | `start-character-ragdoll-lab.bat`；另有 `character_ragdoll_motion_lab.tscn`、`character_ragdoll_aftermath_lab.tscn` |
 | #24 | Skeleton V3 第 1 阶段候选资产 | 无可玩场景，仅候选资产与报告 | `docs/CHARACTER-SKELETON-V3-PLAN.md`、`docs/qa/character-skeleton-v3` |
 | #16/#18 | 基线声明、并行工作包索引 | 仅文档 | `docs/` |
+| #29 | 死亡表现：布娃娃、武器脱手、余波 | **主游戏** | `start-game.bat` |
+| #30 | 战术 E1–E5：搭档指令、夜视设置（I 键，暂停菜单里调增益/颗粒）、独立投掷物 | **主游戏** | `start-game.bat`（G/B 投掷，F1/F2/F4/H 指挥搭档） |
+| #34/#35 | 八方向蒙皮步态并入敌人与搭档 | **主游戏** | `start-game.bat` |
+| #36/#37 | 姿态反馈；投降/上铐、人质起立、队友反馈、转身 | **主游戏** | `start-game.bat` |
+| #41/#48 | 第一人称状态机 + V4 手臂 + 手感增强层 | **主游戏**（F9 开关手感层） | `start-game.bat` |
+| #44/#49 | 人物抛光；战术动作 P4–P6 | **主游戏** | `start-game.bat` |
+| #46 | 参考人物 authoring（视觉门槛未通过） | 仅资产/文档，未接入 | `docs/` |
+| #50 | AK 外观与可复用光学件、抛壳契约 | 实验室 | 见 PR 正文 |
+| #51/#52 | 管式霰弹枪、紧凑冲锋枪写实模型与 FPS profile（WIP，接入程度见 PR 正文） | 实验室 / 枪表 | 见 PR 正文 |
+| #53（Draft） | 三层实验室分级、实验室 Hub、白盒启动器、武器 roster 实验室 | 主菜单「实验室 · 接入中」 | 主菜单 |
+| #54（Draft） | UI 风格重做；主页「行动选择卡」（地图+玩法 / 难度 / 时段） | 主菜单、暂停、结算、HUD | `start-game.bat` |
 
 另有 `start-lab.bat`（通用实验室入口，用途未核对）。
