@@ -1266,7 +1266,10 @@ func revive() -> void:
 
 
 func _die() -> void:
+    if is_dead:return
     _command_end("failed", "buddy_dead")
+    var hit_position:=_rig.point_of("Chest")
+    var presented:bool=_rig.present_death(hit_position,-global_basis.z,"torso",false,hash(str(get_path())+":bleedout"))
     is_dead = true
     is_downed = false
     _nav.avoidance_enabled = false
@@ -1274,7 +1277,7 @@ func _die() -> void:
     collision_mask = 0
     velocity = Vector3.ZERO
     AudioManager.play_2d("buddy_down", -4.0)
-    _fall()
+    if not presented:_fall()
 
 
 func _fall() -> void:
