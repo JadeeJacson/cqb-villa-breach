@@ -38,3 +38,5 @@ Godot `4.7.2.stable.official.ed1daf0bf`，Linux llvmpipe/Dummy，非 Windows/RTX
 ## 未验收 / 保持 Draft
 
 肘部暗褶与部分检视指尖仍粗糙；持雷材质在近距离灯光下偏白、细节不足，握持并非最终精修；精确皮肤接触/穿插未自动证明。F仍是通用推手，未分别完成门、上铐、救援动作。没有新增Blender烘焙clip库。音效/真实键鼠手感、Windows硬件/导出包、第三人称/AI/掉落枪未验收。不把数字通过或离线录图称为全部动作最终美术完成。
+
+最终代码/测试/日志提交：`22fa7d6e5ca89a671edce2497804ef3f203f808d`。关键18个shotgun文件与Player/UID远端blob已逐字节摘要对照；媒体另一个正常增量提交，见PR head。
