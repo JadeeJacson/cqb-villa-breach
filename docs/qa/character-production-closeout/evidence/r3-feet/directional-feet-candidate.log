@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.000250452547334135,"max_support_error_m":0.000000403777477231415,"min_foot_proxy_gap_m":0.163021687269211,"movement":"walk_forward","samples":142}
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.00130027870181948,"max_support_error_m":0.000000543483963610925,"min_foot_proxy_gap_m":0.134039033055305,"movement":"walk_forward_right","samples":141}
+ERROR: strafe_right existing foot proxies overlap <=5mm
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/directional_foot_quality.gd:8)
+       [1] run (res://tests/character_gameplay/directional_foot_quality.gd:53)
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.000213463863474317,"max_support_error_m":0.000000443043376208152,"min_foot_proxy_gap_m":-0.0829653583094478,"movement":"strafe_right","samples":141}
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.000446628459030762,"max_support_error_m":0.000000417299020227802,"min_foot_proxy_gap_m":0.159437510967255,"movement":"walk_backward_right","samples":153}
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.000157933187438175,"max_support_error_m":0.000000436034042650135,"min_foot_proxy_gap_m":0.153142887949944,"movement":"walk_backward","samples":153}
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.000409047352150083,"max_support_error_m":0.000000443106017655737,"min_foot_proxy_gap_m":0.159439403414726,"movement":"walk_backward_left","samples":153}
+ERROR: strafe_left existing foot proxies overlap <=5mm
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/directional_foot_quality.gd:8)
+       [1] run (res://tests/character_gameplay/directional_foot_quality.gd:53)
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.000179697395651601,"max_support_error_m":0.000000399840104137184,"min_foot_proxy_gap_m":-0.0827899301983416,"movement":"strafe_left","samples":141}
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.000323299202136695,"max_support_error_m":0.000000408153113085064,"min_foot_proxy_gap_m":0.133709091544151,"movement":"walk_forward_left","samples":141}
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.0000428158091381192,"max_support_error_m":0.000000425923047941978,"min_foot_proxy_gap_m":0.326846483945847,"movement":"crouch_forward","samples":172}
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.000102896126918495,"max_support_error_m":0.000000388860343036868,"min_foot_proxy_gap_m":0.159552875757217,"movement":"crouch_forward_right","samples":171}
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.0000687456340529025,"max_support_error_m":0.00000040542386159359,"min_foot_proxy_gap_m":0.0622932052612305,"movement":"crouch_right","samples":172}
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.0000859382416820154,"max_support_error_m":0.000000293613368285151,"min_foot_proxy_gap_m":0.174301717281342,"movement":"crouch_backward_right","samples":175}
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.0000254221322393278,"max_support_error_m":0.000000293613368285151,"min_foot_proxy_gap_m":0.322964940071106,"movement":"crouch_backward","samples":175}
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.0000522441441717092,"max_support_error_m":0.000000293613368285151,"min_foot_proxy_gap_m":0.17430156826973,"movement":"crouch_backward_left","samples":175}
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.0000833443482406437,"max_support_error_m":0.000000439268433183315,"min_foot_proxy_gap_m":0.0622929668426514,"movement":"crouch_left","samples":172}
+DIRECTIONAL_FOOT_CASE {"frames":180,"max_stance_drift_m":0.000126092389109544,"max_support_error_m":0.000000370511912706206,"min_foot_proxy_gap_m":0.15955378472805,"movement":"crouch_forward_left","samples":169}
+DIRECTIONAL_FOOT_QUALITY_DONE checks=48 failures=2
