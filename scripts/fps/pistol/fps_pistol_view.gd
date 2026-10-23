@@ -33,6 +33,7 @@ var magazine:Node3D
 var spare:Node3D
 var slide:Node3D
 var barrel:Node3D
+var grip_profile={}
 var references={}
 var palms={}
 var shapes={}
@@ -64,6 +65,7 @@ func _ready() -> void:
     animation.play("fps_ads");animation.pause();animation.seek(0.4,true)
     skeleton.force_update_all_bone_transforms()
     Materials.apply(arms);Refiner.refine(arms,skeleton)
+    grip_profile=JSON.parse_string(FileAccess.get_file_as_string("res://assets/fps/pistol/grip_profile.json"))
     shapes=Hands.load_shapes("res://assets/fps/ak/hands_v4/grip_shapes.json").get("shapes",{})
     var result=Asset.load_checked(optic_id)
     if result.root==null:failure=str(result.failures);return
@@ -156,19 +158,21 @@ func sample(value:float) -> void:
     amount=clampf(value,0,1)
     animation.seek(0.4,true);skeleton.force_update_all_bone_transforms()
     Hands.apply_shapes(skeleton,shapes,{"grip_R":1.0})
+    Hands.apply_shapes(skeleton,{"pistol_thumb":grip_profile.thumb_delta_xyzw},{"pistol_thumb":1.0})
     var pull=maxf(trigger_pull,1.0-smoothstep(0.035,0.105,_trigger_t))
     # Two-hand pistol wrap, left fingers curl around the firing hand (not a fore-end).
     for side in ["L"]:
         Hands.open_hand(skeleton,side,1.0)
         for f in [2,3,4,5]:Hands.curl(skeleton,["finger%d-1.L"%f,"finger%d-2.L"%f,"finger%d-3.L"%f],[58,65,32],1.0)
         Hands.curl(skeleton,["finger1-1.L","finger1-2.L","finger1-3.L"],[25,35,15],1.0)
+    Hands.apply_shapes(skeleton,{"pistol_support_thumb":grip_profile.support_thumb_delta_xyzw},{"pistol_support_thumb":1.0})
     Hands.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],[35+12*pull,45+18*pull,15+12*pull],1.0)
     var sight=Shared.find_named(weapon,"WPN_SightRear").position
     var lens=Vector3(0,sight.y,0.027)
     if optic!=null:
         var socket=Shared.find_named(weapon,"WPN_OpticSocket")
         lens=socket.position+optic.lens_center
-    var hip=Transform3D(Basis.from_euler(Vector3(-0.07,-0.06,0)),Vector3(0.10,-0.09,-0.34))
+    var hip=Transform3D(Basis.from_euler(Vector3(-0.07,-0.06,0)),Profile.HIP_POSITION)
     var ads=Transform3D(Basis.IDENTITY,Vector3(-lens.x,-lens.y,-Profile.EYE_RELIEF_M-lens.z))
     weapon.transform=hip.interpolate_with(ads,smoothstep(0,1,amount))
     var a=int(snapshot.get("action",0));var t=float(snapshot.get("action_t",0));var p=float(snapshot.get("action_p",0))
@@ -183,8 +187,10 @@ func sample(value:float) -> void:
     var goals={}
     for side in ["R","L"]:
         var anchor=Shared.find_named(weapon,"WPN_Grip_R" if side=="R" else "WPN_Support_L")
-        # Left palm lies outside the firing hand, not inside the pistol grip shell.
-        var target=anchor.global_position+weapon.global_basis*(Vector3(0.012,0,0) if side=="R" else Vector3(-0.025,-0.008,0.008))
+        # Dedicated pistol contact: right palm wraps the rear strap; left wraps the firing hand.
+        var rp:Array=grip_profile.palm_offset_from_grip_R_m
+        var lp:Array=grip_profile.support_offset_from_anchor_m
+        var target=anchor.global_position+weapon.global_basis*(Vector3(rp[0],rp[1],rp[2]) if side=="R" else Vector3(lp[0],lp[1],lp[2]))
         var basis=weapon.global_basis*(references[side] as Basis)
         goals[side]=Transform3D(basis,target-basis*(palms[side] as Vector3))
     if reload:_reload_pose(goals,t,a==5)

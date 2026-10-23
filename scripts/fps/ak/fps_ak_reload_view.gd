@@ -252,6 +252,9 @@ func _support_off_weight(t:float) -> float:
     if rate==0.0 and t<=0.0:return 0.0
     return Timeline.sease(0.0,Timeline.T_REACH,t)*(1.0-Timeline.sease(Timeline.T_SEAT,Timeline.T_END-0.05,t))
 
+func _presentation_pose(ads:float) -> Transform3D:
+    return Presentation.pose(ads)
+
 func _pose(ads:float,t:float) -> void:
     amount=ads
     animation.seek(amount*ADS_SECONDS,true)
@@ -270,7 +273,7 @@ func _pose(ads:float,t:float) -> void:
         HandPose.open_hand(skeleton,"R",open_r)   # 手部动作叠加：松手/平手（0 = 不介入）
         HandPose.open_hand(skeleton,"L",open_l)
         if trigger_pull>0.0001 and open_r<=0.0:HandPose.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],TRIGGER_CURL_DEG,trigger_pull)   # 【实验】扳机手指
-    weapon.transform=Presentation.pose(amount)*Timeline.weapon_offset(t)*ReloadMotion.sample(t,motion_strength)*ReloadMotion.hold(motion_clock,ads,t,motion_strength)
+    weapon.transform=_presentation_pose(amount)*Timeline.weapon_offset(t)*ReloadMotion.sample(t,motion_strength)*ReloadMotion.hold(motion_clock,ads,t,motion_strength)
     for side in ["R","L"]:
         var target=Asset.find_named(weapon,"WPN_Grip_R" if side=="R" else "WPN_Support_L").global_position
         var basis: Basis=weapon.global_basis*reference[side]

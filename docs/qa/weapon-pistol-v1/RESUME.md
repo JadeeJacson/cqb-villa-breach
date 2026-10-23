@@ -9,3 +9,5 @@
 - 当前入口：`docs/WEAPON-PISTOL-FPS-V1.md`、`docs/qa/weapon-pistol-fps-v1/README.md`。下一步逐指贴合、越顶放套遮挡/动作衔接精修，再做完整游戏与目标平台联测；不要宣称所有手部最终完成。枪身外层仍只有 pose pipeline 写入。
 - Windows/4060、完整游戏、最终美术、二进制LFS仍未验收；重建UV浮点差异已披露。
 - 不自行合并PR，保持Draft；不force-push、不合并其他agent功能分支。
+
+- Revision 2：用户要求手枪右下、右虎口握持、AK比例/位置修正。编辑基线527daa5；已普通同步main5879a22，实际提交父b1e928c。手枪hip(+50,-35,-30)mm，手枪专属拇指/掌部数据；AK V4整体前60mm、无缩放。受影响六套件全过，新增构图878/0。当前QA入口 `docs/qa/weapon-pistol-fps-v1/revision2/README.md`；保持Draft，完整游戏/最终皮肤接触仍未验收。

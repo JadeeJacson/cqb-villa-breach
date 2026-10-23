@@ -1,0 +1,57 @@
+{
+  "format": "cqb-pistol-grip-v1",
+  "rig": "hands_v4/arms_ads.gltf",
+  "reference": "fps_ads at 0.4s, then existing grip_R shape",
+  "palm_offset_from_grip_R_m": [
+    0.008,
+    0,
+    0.04
+  ],
+  "thumb_delta_xyzw": {
+    "finger1-1.R": [
+      0.412051737308502,
+      -3.29641625285149e-06,
+      -0.639876008033752,
+      0.648669600486755
+    ],
+    "finger1-2.R": [
+      -0.310783416032791,
+      -5.48362731933594e-06,
+      0.432145982980728,
+      0.846559762954712
+    ],
+    "finger1-3.R": [
+      0.435766160488129,
+      -1.71363353729248e-07,
+      -0.151847168803215,
+      0.887158632278442
+    ]
+  },
+  "authoring": "Rotation-only two-link solve: thumb distal base (-.024,-.018,.018)m, elbow pole (-.010,-.005,.09)m in weapon space. No bone translations/scales. Thumb wraps rear, not AK receiver-side pose.",
+  "status": "draft, inspect actual glove skin as well as bone targets",
+  "support_thumb_delta_xyzw": {
+    "finger1-1.L": [
+      -0.131282180547714,
+      -4.86522912979126e-06,
+      -0.415469259023666,
+      0.900083482265472
+    ],
+    "finger1-2.L": [
+      0.218489289283752,
+      -3.3155083656311e-07,
+      0.0704470127820969,
+      0.973293304443359
+    ],
+    "finger1-3.L": [
+      -0.525104999542236,
+      -4.65661287307739e-08,
+      -0.0534836016595364,
+      0.849355280399323
+    ]
+  },
+  "support_offset_from_anchor_m": [
+    -0.025,
+    -0.008,
+    0.03
+  ]
+}

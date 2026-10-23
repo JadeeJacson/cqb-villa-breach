@@ -1,6 +1,7 @@
 extends RefCounted
 ## Seconds; the state machine dispatches every marker, including skipped render frames.
 const EYE_RELIEF_M=0.30
+const HIP_POSITION=Vector3(0.15,-0.125,-0.37) # Lower-right only; ADS has its own centered pose.
 static func make() -> Dictionary:
     return {"id":"pistol", "capacity":17, "auto":false, "fire_interval":0.16,
         "ads_time":0.13, "view_fov":68.0, "eye_relief_m":EYE_RELIEF_M,
