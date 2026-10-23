@@ -9,6 +9,8 @@ extends Node3D
 @export var materials: Dictionary = {}  # 键：wall_ext / wall_int / slab / roof / rail / stair / door / glass / frame，值：Material
 @export var build_on_ready := true
 
+@export var create_preview_doors := true
+
 const LAYER_STATIC := 1
 const LAYER_DOOR := 4
 
@@ -46,7 +48,7 @@ func build() -> Dictionary:
 	var doors := Node3D.new()
 	doors.name = "Doors"
 	add_child(doors)
-	for d in g.get("doors", []):
+	for d in g.get("doors", []) if create_preview_doors else []:
 		var door := MotelRingSiteDoor.from_spec(d, materials.get("door"))
 		doors.add_child(door)
 		counts.doors += 1

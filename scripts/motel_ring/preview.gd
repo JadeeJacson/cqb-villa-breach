@@ -14,6 +14,23 @@ var level: Dictionary
 var floor_tags: Dictionary = {}
 
 func _ready() -> void:
+	build_world()
+	make_explorer()
+	overview = Camera3D.new()
+	overview.far = 160
+	add_child(overview)
+	var canvas := CanvasLayer.new()
+	add_child(canvas)
+	hud = Label.new()
+	hud.position = Vector2(22,18)
+	hud.add_theme_font_size_override("font_size",20)
+	hud.add_theme_color_override("font_shadow_color",Color.BLACK)
+	hud.add_theme_constant_override("shadow_offset_x",2)
+	hud.add_theme_constant_override("shadow_offset_y",2)
+	canvas.add_child(hud)
+	update_view(1)
+
+func build_world(with_preview_doors: bool = true) -> void:
 	level = JSON.parse_string(FileAccess.get_file_as_string(LEVEL))
 	geo = JSON.parse_string(FileAccess.get_file_as_string("res://data/levels/motel_ring/motel.geometry.json"))
 	var env := WorldEnvironment.new()
@@ -36,6 +53,7 @@ func _ready() -> void:
 	structure.build_on_ready = false
 	structure.geometry_path = "res://data/levels/motel_ring/motel.geometry.json"
 	structure.materials = {"wall_ext":mat("d3c6ab"),"wall_int":mat("dcd9ca"),"slab":mat("787f7b"),"roof":mat("5b6468"),"rail":mat("57706c"),"stair":mat("a1a69e"),"door":mat("72523c"),"glass":glass_mat(),"frame":mat("344d4f")}
+	structure.create_preview_doors = with_preview_doors
 	add_child(structure)
 	build_counts = structure.build()
 	props = MotelRingSiteProps.new()
@@ -44,20 +62,6 @@ func _ready() -> void:
 	add_child(props)
 	build_counts["props"] = props.build()
 	decorate()
-	make_explorer()
-	overview = Camera3D.new()
-	overview.far = 160
-	add_child(overview)
-	var canvas := CanvasLayer.new()
-	add_child(canvas)
-	hud = Label.new()
-	hud.position = Vector2(22,18)
-	hud.add_theme_font_size_override("font_size",20)
-	hud.add_theme_color_override("font_shadow_color",Color.BLACK)
-	hud.add_theme_constant_override("shadow_offset_x",2)
-	hud.add_theme_constant_override("shadow_offset_y",2)
-	canvas.add_child(hud)
-	update_view(1)
 
 static func mat(hex: String) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()

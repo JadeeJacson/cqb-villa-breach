@@ -40,7 +40,7 @@ func _ready() -> void:
         get_window().mode = Window.MODE_FULLSCREEN
 
     # 1. 世界
-    map = Missions.runtime_builder(GameState.mission)
+    map = get_meta("mission_builder", Missions.runtime_builder(GameState.mission))
     if map.has_method("initialize"):
         var built: Dictionary = await map.initialize(self)
         if not built.ok:
