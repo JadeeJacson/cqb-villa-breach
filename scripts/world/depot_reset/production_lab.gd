@@ -53,6 +53,8 @@ func _ready() -> void:
     player = player_script.new()
     player.position = Builder.PLAYER_ENTRY
     add_child(player)
+    if not _check_weapon_startup():
+        return
     var buddy = buddy_script.new()
     buddy.position = Builder.BUDDY_ENTRY
     add_child(buddy)
@@ -84,6 +86,15 @@ func _reject(reason: String) -> void:
         get_tree().quit(2)
     else:
         get_tree().paused = true
+
+func _check_weapon_startup() -> bool:
+    var manager = player.get("weapon_mgr")
+    var director = manager.get("director") if manager!=null else null
+    var view = director.get("view") if director!=null else null
+    if director==null or view==null or not str(view.get("failure")).is_empty() or view.get("weapon")==null:
+        _reject("Production FPS weapon assembly failed; legacy fallback not accepted")
+        return false
+    return true
 
 func _collect_actor_startup(node: Node, report: Dictionary) -> void:
     if node.name=="SkinnedCharacter":
