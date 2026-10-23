@@ -196,3 +196,8 @@ python3 tests/run_regression.py --godot /path/to/godot \
 ### 人物组合验收：正式操作员防夹反例（2026-10-23，WIP）
 
 新增实际B1半开门+墙体固定反例：原9/3→选门单修9/2→实际受阻侧退9/0；只改自动游玩测试输入策略，不改玩家/门/地图碰撞/导航。组合compile72/0，未改转身的同地图对照三轮27/0；最终转身+修复后的完整三轮27/0、exit0、三次won且各3证据，无引擎错误/警告；这仍不称人物模块最终验收。原始失败和具体边界见`docs/qa/character-production-closeout/OPERATOR-DOOR-RECOVERY.md`。
+
+
+### 人物快速转身连续性（2026-10-23，限定切片通过 / 模块WIP）
+
+#75修复骨盆水平偏移和重心随root瞬间翻转而脚仍分步的空间错配；基线54/6→最终54/0，平移+90°夹具54/0，原48项合同不变。最终输入18套角色专项全绿、组合compile72/0；结合#78实际主入口三轮27/0。默认材质及降级材质在Linux Compatibility/llvmpipe各完整170帧，VSync警告保留；不是默认forward_plus或Windows/GPU人工验收。原正式4/1、超时、中间失败不删。严格物理389/10、综合804/5、同步死亡尖峰和完整设备/环境声画仍开放，见`docs/qa/character-production-closeout/TURN-PELVIS-SPACE.md`与REPLAN。

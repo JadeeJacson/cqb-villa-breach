@@ -198,16 +198,19 @@
   {
     "name": "directional_foot_quality",
     "exit": 0,
-    "seconds": 6.24,
+    "seconds": null,
     "engine_errors_or_warnings": [],
     "completion_counts": [
       [
-        "48",
+        "64",
         "0"
       ]
     ],
     "expected_checks": 64,
-    "pass": false
+    "pass": true,
+    "log": "../turnfix-role-matrix-restored/directional_foot_quality-main64.log",
+    "fixture_git_blob": "e7d34531f08bbcbbddc7180d798e847ecb1d1488",
+    "disposition": "Initial local stale fixture produced48/0 against64 expected: valid gate failure, not initial all-green. Exact main64 fixture restored without changing runtime/gates, rerun passed; original summary and48 log preserved."
   },
   {
     "name": "turn_pelvis_continuity",
