@@ -11,16 +11,19 @@ func run() -> void:
     Effects.level_root=self
     for crouched:bool in [false,true]:
         for hz:int in [30,60,120]:
-            var e:=Buddy.new();add_child(e);e.set_process(false);e.set_physics_process(false)
+            var spawn_yaw:=PI/2 if "--translated-turn-fixture" in OS.get_cmdline_user_args() else 0.0
+            var e:=Buddy.new()
+            if spawn_yaw!=0.0:e.position=Vector3(3,0,-4);e.rotation.y=spawn_yaw
+            add_child(e);e.set_process(false);e.set_physics_process(false)
             var r=e._rig;var sk:Skeleton3D=r.actor.skeleton;r.crouch=1.0 if crouched else 0.0
             for i in hz:r.update(1.0/hz,0)
             var origin:=e.global_position;var drift:=0.0;var lift:=0.0;var error:=0.0;var last:Dictionary={};var last_swing:="";var max_head:=0.0
             var previous_pelvis:Vector3=sk.to_global(S.point(sk,"pelvis"));var max_pelvis_step:=0.0;var worst_frame:=-1;var worst_delta:=Vector3.ZERO
             for i in hz*6:
                 # Smooth turn, reverse, then fast180-degree command.
-                if i<hz*2:e.rotation.y=deg_to_rad(70)*float(i)/float(hz*2)
-                elif i<hz*4:e.rotation.y=deg_to_rad(70)-deg_to_rad(125)*float(i-hz*2)/float(hz*2)
-                else:e.rotation.y=deg_to_rad(125)
+                if i<hz*2:e.rotation.y=spawn_yaw+deg_to_rad(70)*float(i)/float(hz*2)
+                elif i<hz*4:e.rotation.y=spawn_yaw+deg_to_rad(70)-deg_to_rad(125)*float(i-hz*2)/float(hz*2)
+                else:e.rotation.y=spawn_yaw+deg_to_rad(125)
                 r.update(1.0/hz,0)
                 var current_pelvis:Vector3=sk.to_global(S.point(sk,"pelvis"))
                 if current_pelvis.distance_to(previous_pelvis)>max_pelvis_step:
