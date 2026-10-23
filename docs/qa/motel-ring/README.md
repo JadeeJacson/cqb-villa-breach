@@ -1,3 +1,5 @@
+> 最新进度：已新增整图家具与 Godot 4.7.2 原生预览。见 `../../maps/MOTEL-RING-FURNISHED-WIP.md` 和 `native-preview.json`。下文保留结构检查点的历史记录，不代表当前仍未使用引擎。
+
 # 旅馆结构首版：本轮 QA / 2026-10-23
 
 ## 实际结果

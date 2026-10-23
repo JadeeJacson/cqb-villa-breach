@@ -57,17 +57,17 @@
       "f1": {
         "resolution_m": 0.1,
         "components": 1,
-        "walkable_cells": 102117
+        "walkable_cells": 102205
       },
       "f2": {
         "resolution_m": 0.1,
         "components": 1,
-        "walkable_cells": 56079
+        "walkable_cells": 56227
       }
     },
     "scope": "unfurnished 2D structural grid, doors open; not 3D navigation, stairs traversal or combat"
   },
-  "not_run": [
+  "not_run_by_this_structural_suite": [
     "Godot 4.7.2 compile/import",
     "native LevelDefinition parser",
     "3D navigation",

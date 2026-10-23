@@ -19,6 +19,16 @@ func run() -> void:
 	for i in 5:await physics_frame
 	test("all_props_instantiated",scene.build_counts.get("props",{}).get("total",0)==JSON.parse_string(FileAccess.get_file_as_string(scene.props.props_path)).props.size() and scene.build_counts.get("props",{}).get("failed",1)==0,scene.build_counts)
 	test("no_missing_model_fallbacks",MotelRingPropFactory.failures.is_empty(),MotelRingPropFactory.failures)
+	var facility_failures: Array = []
+	var records: Array = JSON.parse_string(FileAccess.get_file_as_string(scene.props.props_path)).props
+	for room in scene.level.rooms:
+		if room.purpose=="guest_room":
+			var beds := records.filter(func(x):return x.room==room.id and x.kind in ["bed_frame_oak_real","bed_single"])
+			if beds.size()!=1:facility_failures.append(room.id+": bed count")
+		if room.purpose=="bathroom":
+			for kind in ["toilet","washbasin","motel_shower","mirror_bath"]:
+				if records.filter(func(x):return x.room==room.id and x.kind==kind).size()!=1:facility_failures.append(room.id+": "+kind)
+	test("each_guest_unit_has_bed_and_complete_wetroom",facility_failures.is_empty(),facility_failures)
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = .34
 	capsule.height = 1.8
@@ -73,6 +83,47 @@ func run() -> void:
 		var ok := ca.distance_to(a)<=.26 and cb.distance_to(b)<=.26 and path.size()>1 and path[-1].distance_to(b)<=.26
 		route_results.append({"id":p.id,"ok":ok,"start_snap_m":ca.distance_to(a),"end_snap_m":cb.distance_to(b),"path_points":path.size()})
 	test("native_stair_paths_bounded_snap",route_results.all(func(x):return x.ok),route_results)
+	# Every semantic zone needs a native reachable standing point on its own floor.
+	# Search only inside the room and cap both horizontal and vertical snapping.
+	var standing: Array = []
+	var origin := Vector3(-2,0,18)
+	for room in scene.level.rooms:
+		var bounds: Array = room.bounds
+		var y := 0.0 if room.floor=="f1" else 3.3
+		var found := false
+		var found_point := Vector3.ZERO
+		var x: float = bounds[0]+.5
+		while x < bounds[1]-.45 and not found:
+			var z: float = bounds[2]+.5
+			while z < bounds[3]-.45 and not found:
+				var query_point := Vector3(x,y,z)
+				var candidate := NavigationServer3D.map_get_closest_point(nav_map,query_point)
+				var horizontal := Vector2(candidate.x-x,candidate.z-z).length()
+				if horizontal <= .2 and abs(candidate.y-y)<=.26 and candidate.x>bounds[0]+.375 and candidate.x<bounds[1]-.375 and candidate.z>bounds[2]+.375 and candidate.z<bounds[3]-.375:
+					var query := PhysicsShapeQueryParameters3D.new()
+					query.shape = capsule
+					query.transform.origin = Vector3(candidate.x,y+.915,candidate.z)
+					query.collision_mask = 1
+					if scene.get_world_3d().direct_space_state.intersect_shape(query).is_empty():
+						var room_path := NavigationServer3D.map_get_path(nav_map,origin,candidate,true)
+						found = room_path.size()>1 and room_path[-1].distance_to(candidate)<.05
+						if found:found_point = candidate
+				z += .3
+			x += .3
+		standing.append({"room":room.id,"ok":found,"point":arr(found_point)})
+	test("all_82_zones_native_standing_path_from_entry",standing.size()==82 and standing.all(func(x):return x.ok),standing)
+	var endpoint_checks: Array = []
+	for portal in scene.level.portals:
+		for key in ["start","end"]:
+			var point := v(portal[key])
+			var closest := NavigationServer3D.map_get_closest_point(nav_map,point)
+			var query := PhysicsShapeQueryParameters3D.new()
+			query.shape = capsule
+			query.transform.origin = point+Vector3.UP*.915
+			query.collision_mask = 1
+			var clear := scene.get_world_3d().direct_space_state.intersect_shape(query).is_empty()
+			endpoint_checks.append({"portal":portal.id,"endpoint":key,"ok":clear and closest.distance_to(point)<=.26,"snap_m":closest.distance_to(point),"static_clear":clear})
+	test("all_published_portal_feet_bounded_native_and_capsule",endpoint_checks.all(func(x):return x.ok),endpoint_checks)
 	# Native kinematic ascent/descent of both authored slopes, not production Player.
 	var traversals: Array = []
 	for st in scene.geo.stairs:
@@ -119,6 +170,28 @@ func run() -> void:
 	var door_checks: Array = []
 	for door in doors:door_checks.append({"id":door.door_id,"ok":abs(door._angle-door.open_degrees)<.1,"angle":door._angle})
 	test("all_doors_open_without_obstruction",door_checks.all(func(x):return x.ok),door_checks)
+	# Negative control: a real layer-2 body in a leaf sweep must stop that leaf.
+	var guarded: MotelRingSiteDoor = doors[0]
+	guarded.set_open(false)
+	for i in 70:await physics_frame
+	var blocker := StaticBody3D.new()
+	blocker.collision_layer = 2
+	var blocker_shape := CollisionShape3D.new()
+	var blocker_box := BoxShape3D.new()
+	blocker_box.size = Vector3(.28,1.6,.28)
+	blocker_shape.shape = blocker_box
+	blocker.add_child(blocker_shape)
+	scene.add_child(blocker)
+	var half_leaf := (guarded._leaf.get_child(1) as CollisionShape3D).position
+	blocker.global_position = guarded.global_transform * (Basis(Vector3.UP,deg_to_rad(45)*guarded._swing_sign)*half_leaf)
+	for i in 3:await physics_frame
+	guarded.set_open(true)
+	for i in 70:await physics_frame
+	test("door_sweep_body_blocker_negative_control",guarded._angle<70,{"stopped_angle":guarded._angle})
+	blocker.queue_free()
+	for i in 3:await physics_frame
+	for i in 70:await physics_frame
+	test("door_resumes_after_blocker_removed",abs(guarded._angle-guarded.open_degrees)<.1,{"angle":guarded._angle})
 	report.checks = results
 	report["failures"] = results.filter(func(x):return not x.ok).size()
 	report["engine"] = Engine.get_version_info().string

@@ -34,8 +34,46 @@
     }
   ],
   "adaptations": [
-    "Selected catalog only; res paths relocated; LOD references removed (performance not accepted).",
+    "Selected catalog only; res paths relocated; dedicated upstream LOD model refs removed. Godot default mesh LOD import may still apply; performance not accepted.",
     "Static preview factory: no push/break/pickup/container gameplay.",
     "Primitive material palette from PropMaterials, primitive mesh merge and collision routines from PropCatalog."
+  ],
+  "runtime_sources": [
+    {
+      "local": "scripts/motel_ring/site_builder.gd",
+      "repo": "JadeeJacson/procedural-city",
+      "commit": "e0e5b588f82730b696636ecded61b9e8675bf446",
+      "path": "godot/site/site_builder.gd",
+      "git_blob": "f0316e2b9af13ebd963830c8280a1f4e3c7d3d97",
+      "adaptation": "Scoped class names only; original step visuals and ramp collider retained."
+    },
+    {
+      "local": "scripts/motel_ring/site_door.gd",
+      "repo": "JadeeJacson/procedural-city",
+      "path": "godot/site/site_door.gd",
+      "git_blob": "8a8de687313224b816176c78982125d13b6e8170",
+      "adaptation": "Scoped class names, .125m hinge offset into swing room for .2m walls, <=1 degree sampled overlap guard."
+    },
+    {
+      "local": "scripts/motel_ring/site_props.gd",
+      "repo": "JadeeJacson/procedural-city",
+      "path": "godot/site/site_props.gd",
+      "git_blob": "ab28c5d0addb353bca2f3393417c4541a53a6aad",
+      "adaptation": "Scoped class and default limited static factory."
+    },
+    {
+      "local": "scripts/motel_ring/prop_materials.gd",
+      "repo": "JadeeJacson/asset-library",
+      "path": "addons/asset_library/props/prop_materials.gd",
+      "git_blob": "be3f14927e81beda07247d28b81af0f7f3bf8712",
+      "adaptation": "Scoped class and material_defs provider."
+    },
+    {
+      "local": "scripts/motel_ring/prop_factory.gd",
+      "repo": "JadeeJacson/asset-library",
+      "path": "addons/asset_library/props/prop_catalog.gd",
+      "git_blob": "e45d1b694a031fd8f56a7937fc9bb8ff7a55f6dd",
+      "adaptation": "Reuses _merged_mesh and _add_collision; limited new static creation adapter with frozen fronts and fail-closed missing glTF. No full gameplay capabilities."
+    }
   ]
 }

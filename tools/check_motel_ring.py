@@ -68,6 +68,6 @@ def main():
  # Rebuilding must reproduce checked-in data byte-for-byte in semantic JSON.
  test('source_matches_published_level',level==json.loads((ROOT/'data/levels/motel_ring/motel.level.json').read_text()))
  test('source_matches_published_geometry',geometry==json.loads((ROOT/'data/levels/motel_ring/motel.geometry.json').read_text()))
- result={'checks':checks,'check_count':len(checks),'failures':sum(not c['ok'] for c in checks),'grid':grid,'not_run':['Godot 4.7.2 compile/import','native LevelDefinition parser','3D navigation','real Player/Buddy','door open/closed/sweep physics','furnished clearance','sightline exposure analysis','rendering','Windows/RTX4060','complete task extraction']}
+ result={'checks':checks,'check_count':len(checks),'failures':sum(not c['ok'] for c in checks),'grid':grid,'not_run_by_this_structural_suite':['Godot 4.7.2 compile/import','native LevelDefinition parser','3D navigation','real Player/Buddy','door open/closed/sweep physics','furnished clearance','sightline exposure analysis','rendering','Windows/RTX4060','complete task extraction']}
  path=ROOT/'docs/qa/motel-ring/python-checks.json';path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(json.dumps(result,ensure_ascii=False));return result['failures']>0
 if __name__=='__main__':raise SystemExit(main())

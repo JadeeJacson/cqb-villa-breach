@@ -2,7 +2,7 @@
 """Whole-map initial furnishing, pinned procedural-city layout + asset-library catalog.
 Requires the two source checkouts; no random whole-map retries. Does not change the game entry.
 """
-import argparse,collections,hashlib,json,pathlib,sys
+import argparse,collections,hashlib,json,pathlib,sys,tempfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 from build_motel_ring import upstream,landing_endpoints,blob
 PINS={'layout.py':'9c8228e030d55d8302ce4d7e5964644ce8b09df3','navcheck.py':'c5751c35905e20d3418a0603d99b6fb0c7e170b4'}
@@ -18,7 +18,14 @@ def build(city,catalog):
  cat=Catalog(str(catalog))
  authored=json.loads((folder/'motel.authored-props.json').read_text())
  cat.kinds.update(authored['kinds'])
- lay=Layout(site,cat,rules,0).run()
+ class MotelLayout(Layout):
+  def ctx_for(self,room):
+   # Local clearance override; no seed retries or edits to upstream generator.
+   previous=self.door_clear
+   self.door_clear=rules['defaults'].get('door_clear_by_room',{}).get(room['id'],previous)
+   try:return super().ctx_for(room)
+   finally:self.door_clear=previous
+ lay=MotelLayout(site,cat,rules,0).run()
  from layout import rect_of
  for record in authored['props']:
   item=record.copy();item['tier']=cat.tier(item['kind'])
@@ -41,5 +48,19 @@ def build(city,catalog):
     part['model']='res://assets/motel_ring/'+part['model'].split('/')[-1];part.pop('lods',None)
  (ROOT/'assets/motel_ring/catalog.json').write_text(json.dumps(subset,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(report,ensure_ascii=False))
+def merge_catalog(asset_root,target):
+ folder=pathlib.Path(asset_root)/'addons/asset_library/catalog'
+ pins={'catalog.json':'120317aeb6475ac290312d594bb1b5ae6fe1aa46','packs/residential.json':'c5e79cdf64faea6a8f559b9d808e8741d9187b8b','packs/realism.json':'175b3d6f872a04ba9cd1038a0467c49ecae96f47','packs/realism_living.json':'2c65326dcb34c288c9f8ba9564f39d97e801108c'}
+ out={'version':1,'kinds':{},'material_defs':{}}
+ for name,sha in pins.items():
+  if blob(folder/name)!=sha:raise ValueError('unreviewed asset catalog '+name)
+  pack=json.loads((folder/name).read_text());out['kinds'].update(pack['kinds']);out['material_defs'].update(pack.get('material_defs',{}))
+ target.write_text(json.dumps(out,ensure_ascii=False))
 if __name__=='__main__':
- ap=argparse.ArgumentParser();ap.add_argument('--city-root',required=True);ap.add_argument('--catalog',required=True,help='merged base + residential + realism + realism_living catalogs');a=ap.parse_args();build(a.city_root,a.catalog)
+ ap=argparse.ArgumentParser();ap.add_argument('--city-root',required=True)
+ group=ap.add_mutually_exclusive_group(required=True);group.add_argument('--asset-root',help='asset-library checkout at pinned commit');group.add_argument('--catalog',type=pathlib.Path,help='advanced: premerged catalog; recorded output is not upstream-pin acceptance')
+ a=ap.parse_args()
+ if a.asset_root:
+  with tempfile.TemporaryDirectory(prefix='motel-catalog-') as folder:
+   path=pathlib.Path(folder)/'catalog.json';merge_catalog(a.asset_root,path);build(a.city_root,path)
+ else:build(a.city_root,a.catalog)
