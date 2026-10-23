@@ -1,3 +1,7 @@
+## 当前最新：手臂 Revision 3（Draft PR58）
+
+输入50c0f9e，main普通同步67987a9→父849b72e。低肘+前臂分支+V4匣袋供弹口向上+袖子体积。八组最终实际专项通过；新arms6089/0、原refiner30/0。详见 `../weapon-pistol-fps-v1/revision3/README.md`。完整游戏/Windows/目标GPU未验收，仍Draft不合并。此处新增概述，以下为历史记录。
+
 # Pistol V1 恢复入口
 
 - Draft PR #58；分支 `feat/weapon-pistol-model-20261022`。

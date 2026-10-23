@@ -45,6 +45,7 @@ var event_log:Array[Dictionary]=[]
 var request_failures:Array[String]=[]
 var reparent_log:Array[Dictionary]=[]
 var settle:Dictionary={}         # id -> {from:Transform3D, to:Transform3D, left:float}
+var twist_center_override:Dictionary={} # Empty preserves legacy V3 palm-up branch.
 var twist_report:={"R":{},"L":{}}
 var support_goal_error:=0.0
 var last_phase:="ready"
@@ -292,7 +293,7 @@ func _pose(ads:float,t:float) -> void:
         if not result.ok:
             var label="%s at %.4f/t%.3f: %s"%[side,amount,t,str(result)]
             if not solver_failures.has(label):solver_failures.append(label)
-        if distribute and refine_hands:twist_report[side]=HandPose.distribute_twist(skeleton,side,goal.basis)
+        if distribute and refine_hands:twist_report[side]=HandPose.distribute_twist(skeleton,side,goal.basis,twist_center_override.get(side,null))
         var wrist_xf:=IK.world(skeleton,skeleton.find_bone("wrist."+side))
         if side=="L":support_goal_error=wrist_xf.origin.distance_to(goal.origin)
         contact_error[side]=(wrist_xf*c).distance_to(target) if ((side=="R" or _support_off_weight(t)<=0.0) and not ho.has(side)) else 0.0

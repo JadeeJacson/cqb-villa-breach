@@ -37,6 +37,7 @@ var grip_profile={}
 var references={}
 var palms={}
 var shapes={}
+var twist_report:Dictionary={"L":{},"R":{}}
 var contact_error={"R":0.0,"L":0.0}
 var solver_failures:Array[String]=[]
 var baseline_positions:Array[Vector3]=[]
@@ -217,12 +218,14 @@ func sample(value:float) -> void:
     for side in ["R","L"]:
         var goal:Transform3D=goals[side]
         if _cancel_t<0.12 and _cancel_goals.has(side):goal=(_cancel_goals[side] as Transform3D).interpolate_with(goal,smoothstep(0,0.12,_cancel_t))
-        var r=IK.solve(skeleton,side,goal,to_global(Vector3(0.5 if side=="R" else -0.65,-0.5,0.05)))
+        # Lower/outside elbow plane. Keep the wrist contact, bone origins and lengths fixed.
+        var pole:=Vector3(0.45,-0.85,-0.05) if side=="R" else Vector3(-0.65,-0.85,-0.20)
+        var r=IK.solve(skeleton,side,goal,to_global(pole))
         if not r.ok:
             var label=side+":"+str(r)
             if not solver_failures.has(label):solver_failures.append(label)
         contact_error[side]=IK.world(skeleton,skeleton.find_bone("wrist."+side)).origin.distance_to(goal.origin)
-        Hands.distribute_twist(skeleton,side,goal.basis)
+        twist_report[side]=Hands.distribute_twist(skeleton,side,goal.basis,0.0)
         _last_goals[side]=goal
     _update_prop(a==7 and p>=0.20 and p<0.30/0.85)
     if optic!=null:optic.camera=camera;optic.update_optic()

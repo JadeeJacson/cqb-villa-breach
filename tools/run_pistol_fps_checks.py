@@ -16,6 +16,8 @@ suites=[('pose',['res://tests/verify_fps_pose.tscn'],r'\[FPS-POSE\] checks=(\d+)
 ('director',['res://tests/verify_fps_director.tscn'],r'\[FPS-DIRECTOR\] checks=(\d+) failed=(\d+)'),
 ('pistol',['-s','res://tests/verify_fps_pistol.gd'],r'\[PISTOL\] checks=(\d+) failed=(\d+)'),
 ('framing',['-s','res://tests/verify_fps_framing.gd'],r'\[FPS-FRAMING\] checks=(\d+) failed=(\d+)'),
+('arms',['-s','res://tests/verify_fps_arms.gd'],r'\[FPS-ARMS\] checks=(\d+) failed=(\d+)'),
+('refiner',['res://tests/verify_fps_refiner.tscn'],r'\[FPS-REFINER\] checks=(\d+) failed=(\d+)'),
 ('reload-base',['-s','res://tests/verify_fps_reload.gd'],r'FPS_RELOAD_DONE (\{[^\n]+\})'),
 ('reload-v4',['-s','res://tests/verify_fps_reload_v4.gd'],r'FPS_RELOAD_DONE (\{[^\n]+\})')]
 results=[]
