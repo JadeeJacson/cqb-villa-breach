@@ -110,18 +110,32 @@ func decorate() -> void:
 			fixture.position = center
 			add_child(fixture)
 			floor_tags[fixture] = r.floor
-	# Labels inside guest-room walls rather than floating exterior debug markers.
-	for r in level.rooms:
-		if r.purpose != "guest_room":continue
-		var label := Label3D.new()
-		label.text = String(r.label)
-		label.font_size = 42
-		label.pixel_size = .006
-		label.modulate = Color("e8debd")
-		label.position = Vector3((r.bounds[0]+r.bounds[1])*.5,(0 if r.floor=="f1" else 3.3)+2.3,r.bounds[2]+.13)
-		label.no_depth_test = false
-		add_child(label)
-		floor_tags[label] = r.floor
+	# Room number belongs over the actual corridor entry, not an arbitrary room wall.
+	for door in geo.doors:
+		if not String(door.id).ends_with(".entry"):continue
+		var room:Dictionary=room_map.get(door.rooms[0],{})
+		if room.get("purpose","")!="guest_room":continue
+		var along:=Vector3(door.along,0,0) if door.axis=="z" else Vector3(0,0,door.along)
+		var inward:=Vector3(0,0,door.swing_side) if door.axis=="z" else Vector3(door.swing_side,0,0)
+		var label:=Label3D.new();label.text=String(room.label)
+		label.font_size=44;label.pixel_size=.004;label.outline_size=0
+		label.modulate=Color("263f43")
+		label.position=Vector3(door.hinge[0],door.hinge[1]+2.43,door.hinge[2])+along*door.width*.5-inward*.115
+		label.rotation.y=atan2(-inward.x,-inward.z)
+		add_child(label);floor_tags[label]=room.floor
+	# Paint/trim only: flush to existing opaque wall lintels, never fake collision cover.
+	for floor in ["f1","f2"]:
+		var y:float=2.58+(0 if floor=="f1" else 3.3)
+		var accent:=mat("526f69" if floor=="f1" else "9a7555")
+		for row in [[Vector3(0,y,13.105),Vector3(32,.15,.018)], [Vector3(0,y,-13.105),Vector3(32,.15,.018)], [Vector3(-16.105,y,0),Vector3(.018,.15,26)], [Vector3(16.105,y,0),Vector3(.018,.15,26)]]:
+			var trim:=MeshInstance3D.new();var box:=BoxMesh.new();box.size=row[1];trim.mesh=box
+			trim.position=row[0];trim.material_override=accent;add_child(trim);floor_tags[trim]=floor
+	var sign:=MeshInstance3D.new();var sign_box:=BoxMesh.new();sign_box.size=Vector3(4.8,.52,.08)
+	sign.mesh=sign_box;sign.material_override=mat("263f43");sign.position=Vector3(-1.8,2.64,13.13)
+	add_child(sign);floor_tags[sign]="f1"
+	var title:=Label3D.new();title.text="NIGHTFALL LODGE";title.font_size=44;title.pixel_size=.009
+	title.outline_size=0;title.modulate=Color("efe3c6");title.position=Vector3(-1.8,2.64,13.18)
+	add_child(title);floor_tags[title]="f1"
 
 func make_explorer() -> void:
 	explorer = CharacterBody3D.new()

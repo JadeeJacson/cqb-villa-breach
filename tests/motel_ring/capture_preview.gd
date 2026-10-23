@@ -2,6 +2,8 @@ extends SceneTree
 var scene: Node3D
 func _initialize() -> void:call_deferred("run")
 func run() -> void:
+	root.size = Vector2i(1440,1000)
+	root.content_scale_size = Vector2i(1440,1000)
 	scene = load("res://scenes/dev/motel_ring_preview.tscn").instantiate()
 	root.add_child(scene)
 	for i in 8:await process_frame
