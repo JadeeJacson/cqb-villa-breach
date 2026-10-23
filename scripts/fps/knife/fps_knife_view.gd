@@ -4,6 +4,12 @@ const IK=preload("res://scripts/characters/ak_integration/ak_contact_ik.gd")
 const Hands=preload("res://scripts/fps/ak/fps_hand_pose.gd")
 const Materials=preload("res://scripts/fps/ak/fps_v4_materials.gd")
 const Refiner=preload("res://scripts/fps/ak/fps_v4_refiner.gd")
+## Authored V4 local thumb pose; all other fingers retain the existing knife grip.
+const THUMB_GRIP={
+    "finger1-1.R":Quaternion(0.176357135,0.939835846,-0.112965316,-0.269899309),
+    "finger1-2.R":Quaternion(0.663148224,0.385870785,-0.304541409,0.564440191),
+    "finger1-3.R":Quaternion(-0.065759279,0.027127136,0.323220223,0.943646431),
+}
 var automatic=false
 var camera:Camera3D
 var motion_strength=0.7
@@ -126,7 +132,11 @@ func sample(_ads:float) -> void:
     animation.seek(.4,true);skeleton.force_update_all_bone_transforms()
     Hands.apply_shapes(skeleton,shapes,{"grip_R":1.0})
     Hands.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],[58,65,35],1.0)
-    Hands.curl(skeleton,["finger1-1.R","finger1-2.R","finger1-3.R"],[24,32,18],1.0)
+    # Knife-only thumb opposition: low proximal joint, diagonal pad over upper grip.
+    # Absolute local rotations replace AK thumb + additive curl; resets cannot accumulate.
+    for bone in THUMB_GRIP:
+        skeleton.set_bone_pose_rotation(skeleton.find_bone(bone),THUMB_GRIP[bone])
+    skeleton.force_update_all_bone_transforms()
     # Free support hand remains in a relaxed protective curl, below the sightline.
     Hands.open_hand(skeleton,"L",1.0)
     for f in [2,3,4,5]:Hands.curl(skeleton,["finger%d-1.L"%f,"finger%d-2.L"%f,"finger%d-3.L"%f],[58,68,35],1.0)
