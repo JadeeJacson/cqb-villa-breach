@@ -3,7 +3,7 @@ extends RefCounted
 signal event_emitted(kind: String, payload: Dictionary)
 const STEP := 1.0/120.0
 const DUR := {"draw":0.46,"holster":0.25,"fire":0.8833333333,"pump":0.70,
-    "load_begin":0.36,"shell":0.62,"load_end":0.36,"melee":0.52,
+    "load_begin":0.36,"shell":0.62,"load_end":0.36,"melee":0.64,
     "throw":0.85,"interact":0.50,"inspect":3.40}
 var phase := "idle"
 var ticks := 0
@@ -94,7 +94,7 @@ func _tick() -> void:
             _marker("eject",0.34,t)
             _marker("lock",0.70,t)
         "shell":_marker("shell_insert",0.48,t)
-        "melee":_marker("hit",0.18,t)
+        "melee":_marker("hit",0.30,t)
         "throw":_marker("release",0.30,t)
         "interact":_marker("use",0.25,t)
     if t+1e-9<float(DUR[phase]):return

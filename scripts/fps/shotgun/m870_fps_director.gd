@@ -13,6 +13,7 @@ var slot:=-1
 var active:=false
 var input_source:=Callable()
 var _throw_kind:="flash"
+var _throw_notified:=false
 var _session:=0
 var _fire_latch:=false
 var fx
@@ -71,7 +72,13 @@ func handle_input(event:InputEvent) -> bool:
     for kind in ["flash","frag"]:
         if event.is_action_pressed("throw_"+kind):
             var count:int=wm.flash_count if kind=="flash" else wm.frag_count
-            if count>0 and sm.request("throw"):_throw_kind=kind;view.prop_kind=kind
+            if count<=0:wm.throw_changed.emit(kind,"rejected","no_ammo")
+            elif not is_instance_valid(Effects.root()):wm.throw_changed.emit(kind,"rejected","scene_not_ready")
+            elif sm.request("throw"):
+                _throw_kind=kind;view.prop_kind=kind;_throw_notified=true
+                AudioManager.play_2d("throw_pin",-12.0)
+                wm.throw_changed.emit(kind,"prepare","")
+            else:wm.throw_changed.emit(kind,"rejected","weapon_busy")
             return true
     if event is InputEventKey and event.pressed and not event.echo:
         if event.keycode==KEY_J:sm.request("inspect");return true
@@ -123,9 +130,19 @@ func _event(kind:String,payload:Dictionary) -> void:
         "hit":
             if is_managed():player._commit_melee_hit()
         "swap":wm._commit_switch(int(payload.slot))
-        "release":wm._release_throw(_throw_kind)
+        "release":
+            var released:bool=wm._release_throw(_throw_kind)
+            if _throw_notified:
+                wm.throw_changed.emit(_throw_kind,"release" if released else "failed","" if released else wm.throw_failure)
+                if not released:_throw_notified=false
         "dry":AudioManager.play_2d("dry_fire",-10.0)
         "begin":
+            if _throw_notified and sm.phase!="throw":
+                wm.throw_changed.emit(_throw_kind,"completed","");_throw_notified=false
             weapon.is_reloading=sm.phase in ["load_begin","shell","load_end"]
             if sm.phase not in ["shell","load_end"]:view.cancel()
-        "cancel":view.cancel()
+        "cancel":
+            if _throw_notified:
+                wm.throw_changed.emit(_throw_kind,"cancelled","player_dead" if sm.dead else "")
+                _throw_notified=false
+            view.cancel()

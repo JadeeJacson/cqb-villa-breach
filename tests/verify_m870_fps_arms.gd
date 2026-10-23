@@ -130,6 +130,11 @@ func _run() -> void:
     print("M870_FINAL_METRICS contact_m=",max_contact," forearm_step_deg=",rad_to_deg(max_forearm_step))
     _rate_contract()
     await _polish_contract()
+    _throw_contract()
+    await _matrix_contract()
+    print("M870_ALL_CASES_METRICS contact_m=",max_contact," forearm_step_deg=",rad_to_deg(max_forearm_step))
+    check(max_forearm_step<deg_to_rad(45.0),"all round2 cases retain original 45-degree continuity gate: "+str(rad_to_deg(max_forearm_step)))
+    check(d.view.solver_failures.is_empty(),"all round2 cases reachable without changing bone origins")
     _finish()
 func _advance(seconds:float) -> void:
     var left:=seconds
@@ -160,7 +165,7 @@ func _advance(seconds:float) -> void:
                     var step_angle:=2.0*acos(clampf(absf(q.dot(bone_rotations[name])),0.0,1.0))
                     if step_angle>max_forearm_step:
                         max_forearm_step=step_angle
-                        if step_angle>deg_to_rad(45):print("TWIST_JUMP ",d.sm.phase," t=",d.sm.ticks/120.0," bone=",name," deg=",rad_to_deg(step_angle))
+                        if step_angle>deg_to_rad(45):print("TWIST_JUMP ",d.sm.phase," t=",d.sm.ticks/120.0," bone=",name," deg=",rad_to_deg(step_angle)," twist=",d.view.twist_report," goals=",d.view.goals)
                 bone_rotations[name]=q
         last_phase=d.sm.phase
         var intact:=true
@@ -241,7 +246,7 @@ func _polish_contract() -> void:
     d.sm.cancel();actor._melee_cd=0.0
     actor._melee()
     check(target.damage_events==0,"M870 melee cannot damage at button press")
-    _advance(0.17)
+    _advance(0.29)
     check(target.damage_events==0,"melee damage waits for hit marker")
     _advance(0.04)
     check(target.damage_events==1,"melee hit marker commits actual Player ray once")
@@ -253,10 +258,74 @@ func _polish_contract() -> void:
     actor.weapon_mgr._commit_switch(1);_advance(1.0)
     d.sm.request("throw");actor._melee_cd=0.0;actor._melee()
     check(target.damage_events==1,"rejected melee during throw deals no hidden damage")
+    d.sm.cancel();actor._melee_cd=0;actor._melee();_advance(0.08)
+    d.set_dead(true);_advance(0.3)
+    check(target.damage_events==1,"death cancels uncommitted melee damage")
+    d.set_dead(false);_advance(1.0)
     d.sm.cancel();target.queue_free()
     print("M870_PINCH ",d.view.load_shape.report)
     check(d.view.load_shape.report.pad_gap_m<0.022,"load pinch pads within 22mm")
     check(d.view.load_shape.report.pad_gap_m<d.view.load_shape.report.before_pad_gap_m,"pinch improves actual finger-pad separation")
+    await get_tree().process_frame
+
+func _throw_contract() -> void:
+    var manager:=actor.weapon_mgr
+    var signals:Array[String]=[]
+    var recorder:=func(kind,phase,_reason):signals.append(String(kind)+":"+String(phase))
+    manager.throw_changed.connect(recorder)
+    manager.flash_count=2;manager.frag_count=2
+    d.sm.cancel();d.sm.dead=false
+    var input:=InputEventAction.new();input.action="throw_frag";input.pressed=true
+    d.handle_input(input)
+    check(signals.has("frag:prepare"),"managed grenade emits existing HUD prepare feedback")
+    _advance(0.20)
+    check(d.view.grenade.visible and d.view.grenades.frag.visible and not d.view.grenades.flash.visible,"held prop matches requested frag")
+    check(manager.frag_count==2,"grenade inventory waits for release")
+    _advance(0.11)
+    check(manager.frag_count==1 and manager.flash_count==2,"actual frag release consumes only requested kind")
+    check(not d.view.grenade.visible,"held prop hides exactly after release marker")
+    _advance(0.60)
+    check(manager.frag_count==1,"throw cannot debit twice after action completes")
+    check(signals.has("frag:completed"),"managed grenade emits completion feedback")
+    input.action="throw_flash";d.handle_input(input);_advance(0.10)
+    d.sm.cancel(true)
+    check(manager.flash_count==2 and not d.view.grenade.visible,"pre-release death cancels held grenade without debit")
+    check(signals.has("flash:cancelled"),"cancelled managed throw emits existing notification contract")
+    d.sm.dead=false;d.sm.cancel()
+    manager.throw_changed.disconnect(recorder)
+
+func _matrix_contract() -> void:
+    var previous_optic:=GameState.optic
+    var previous_size:Vector2i=d.rig.vm_viewport.size
+    for optic in [WeaponData.OPTIC_DOT,WeaponData.OPTIC_SCOPE]:
+        GameState.optic=optic
+        var fixture:=Player.new();add_child(fixture)
+        fixture.set_process(false);fixture.set_physics_process(false);fixture.set_process_unhandled_input(false)
+        var manager:=fixture.weapon_mgr
+        manager.set_process(false);manager.set_process_unhandled_input(false);manager.vm.set_process(false)
+        for director in [manager.rifle_director,manager.m870_director]:
+            if director!=null:director.set_process(false)
+        manager._commit_switch(1)
+        for tween in get_tree().get_processed_tweens():tween.kill()
+        manager.vm.vm_cam.global_transform=fixture.cam.global_transform
+        var director=manager.m870_director
+        director.input_source=func(a):return a=="aim"
+        for i in 100:director.tick(1.0/60.0);director.weapon.update(1.0/60.0,director.sm.ads,true)
+        var snap:Dictionary=director.sm.snapshot();snap["air"]=0.0
+        director.view.sample(0.0,snap)
+        for size in [Vector2i(1024,768),Vector2i(1280,720),Vector2i(1920,1080)]:
+            manager.vm.vm_viewport.size=size
+            var optical_point:Vector3=director.view.model.to_global(director.weapon._sight.position)
+            var pixel:Vector2=manager.vm.vm_cam.unproject_position(optical_point)
+            var midpoint:Vector2=Vector2(size)*0.5
+            check(pixel.distance_to(midpoint)<0.5,"optic %d center at %s"%[optic,str(size)])
+            check(not Geometry.source_blocks_optical_axis(director.weapon._m870,optical_point),"source optical clearance %d/%s"%[optic,str(size)])
+            check(Geometry.muzzle_gap(director.weapon._m870,director.weapon._muzzle)<0.001,"actual barrel/effect muzzle %d/%s"%[optic,str(size)])
+            check(director.view.solver_failures.is_empty(),"matrix rig reachable %d/%s"%[optic,str(size)])
+        fixture.queue_free()
+        await get_tree().process_frame
+    GameState.optic=previous_optic
+    d.rig.vm_viewport.size=previous_size
 
 func _finish() -> void:
     print("M870_FPS_ARMS_DONE checks=%d failed=%d"%[checks,failed])

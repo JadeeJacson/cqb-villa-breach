@@ -33,3 +33,8 @@ Actual capture2/3 generated from real Player+Weapon software rendering. capture2
 - 全游戏verify804/5仍红，ops230/UI24/buddy72/fps_state218绿；原模型262/0有9个ObjectDB泄漏警告。不合并main。
 - PR80仍stacked在PR76；最后既有远端检查点4c9c3e56d4fe2eac4886cd492a2ce7cc810d1eca，最终普通增量提交SHA以PR记录为准。不要force push本地分叉的d9b854e。
 - 逐字节读取UTF-8上传，恢复先前payload误规范化的CRLF；关键远端blob应与source-manifest核对。
+
+
+## 第二轮最终恢复指针（覆盖此前状态）
+
+详见 round2/README.md / round2/logs/final-checks/summary.json。当前1732/0、compile85/0；近战0.64s/hit0.30s；M870独立DQ袖子、18.27mm捏弹、80ms扭转响应、共享轮廓持雷与真实HUD信号已接线。所有新增样本后前臂最大43.1087°，门槛45°不变。完整verify仍804/5；其余ops/UI/buddy/fps_state绿。10动作图+1张scope ADS逐张审阅，330帧22秒离线静音视频在round2/evidence.html自包含保存；非硬件或最终美术验收。远端前序检查点d318523f5836ca38929bb97917b5e8712f18e32a，正常MCP增量上传，不force本地分叉历史，不合并。

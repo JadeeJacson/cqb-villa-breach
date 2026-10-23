@@ -209,3 +209,5 @@ python3 tests/run_regression.py --godot /path/to/godot \
 ### M870 × PR58 改进手臂（Draft PR80 / WIP）
 
 `start-m870-fps-arms-lab.bat` 试用真实 Player/Weapon 的 V4 手臂、逐发装填、泵动与取消恢复；普通游戏需 `CQB_M870_FPS=1`，默认入口和存档不变。依赖 PR76，未合并 main。数值门槛不代表最终手指/袖口美术或 Windows 手感；全游戏 verify 仍有遗留失败。见 [手臂动作 QA](docs/qa/m870-fps-arms/README.md)。
+
+第二轮完善：M870专用保体积袖子蒙皮、旋转捏弹、近战命中marker、投掷真实库存/HUD反馈与取消保护；最终专项1732/0、编译85/0，全部新增过渡样本最大43.1087°（门槛45°）。完整verify仍804/5，非全绿/最终美术验收。最新说明与持久化实机演示见 `docs/qa/m870-fps-arms/round2/README.md`。

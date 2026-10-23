@@ -1,6 +1,7 @@
 extends Node3D
 ## PR58 V4 hands, low poles, principal twist branch, unchanged rest/bone lengths.
 ## This is the single final gun-pose writer. Weapon owns ammo, machine owns time.
+const Twist=preload("res://scripts/fps/shotgun/m870_twist.gd")
 const ShotgunHands=preload("res://scripts/fps/shotgun/m870_hand_shapes.gd")
 const SleeveSkin=preload("res://scripts/fps/shotgun/m870_sleeve_skin.gd")
 const GrenadeVisual=preload("res://scripts/tactics/grenade_visual.gd")
@@ -22,6 +23,7 @@ var references:Dictionary={}
 var hand_frames:Dictionary={}
 var palms:Dictionary={}
 var twist_report:Dictionary={}
+var twist=Twist.new()
 var _ik_seed:Dictionary={}
 var _twist_center:={"L":0.0,"R":0.0}
 var contact_error:={"R":0.0,"L":0.0}
@@ -88,6 +90,13 @@ func setup(actual_model:Node3D, adapter:Node3D, cam:Camera3D) -> bool:
     for kind in ["flash","frag"]:
         grenades[kind]=GrenadeVisual.build(grenade,kind)
         grenades[kind].visible=false
+        # A separate matte view presentation, never mutate Effects' shared world cache.
+        for part in grenades[kind].get_children():
+            if part is MeshInstance3D and part.material_override is StandardMaterial3D:
+                part.material_override=part.material_override.duplicate()
+                part.material_override.albedo_color=part.material_override.albedo_color.darkened(0.45)
+                part.material_override.roughness=0.85
+                part.material_override.metallic=0.05
     grenade.visible=false
     pipe.action_gains={6:float(profile.melee_overlay_gain),7:float(profile.throw_overlay_gain)}
     _layers(self);pipe.reset(false)
@@ -107,6 +116,7 @@ func begin_draw() -> void:
     # View was hidden during switch/death; start a fresh low-ready contact branch.
     _recover.clear();_last_goals.clear();_ik_seed.clear()
     _recover_t=1.0;_load_weight=0.0;_twist_center={"L":0.0,"R":0.0}
+    twist.reset()
     pipe.reset(true)
 
 func cancel() -> void:
@@ -178,7 +188,7 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
                 opening=opening*0.15 if t<0.30 else opening
             Hands.open_hand(skeleton,side,opening)
             if phase=="throw" and side=="R":
-                goal.origin+=global_basis*Vector3(0.14,0.10,0.04)*sin(PI*p)
+                goal.origin+=global_basis*Vector3(0.16,0.09,-0.14)*sin(PI*p)
         if phase=="fire" and side=="R":Hands.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],[12.0,18.0,12.0],1.0-smoothstep(0.08,0.16,t))
         if _recover_t<0.24 and _recover.has(side):goal=_blend(_recover[side],goal,smoothstep(0,0.24,_recover_t))
         goals[side]=goal;_last_goals[side]=goal
@@ -192,7 +202,7 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
             _ik_seed[bone_index]=skeleton.get_bone_pose_rotation(bone_index)
         # Start from PR58 principal branch, then transport it continuously through
         # this shotgun's rolled loading pose. q/-q must not add a full forearm turn.
-        twist_report[side]=Hands.distribute_twist(skeleton,side,goal.basis,float(_twist_center[side]))
+        twist_report[side]=twist.distribute(skeleton,side,goal.basis,float(_twist_center[side]),dt)
         _twist_center[side]=float(twist_report[side].before_rad)
         contact_error[side]=IK.world(skeleton,skeleton.find_bone("wrist."+side)).origin.distance_to(goal.origin)
     if shell!=null:
