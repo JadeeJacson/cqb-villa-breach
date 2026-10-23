@@ -34,7 +34,9 @@ def main():
     report = {'engine':VERSION, 'scope':__doc__, 'stages':[]}
     stages = [('import',['--editor','--import'],120,''),
         ('smoke',[scene,'--','--depot-mission-smoke'],120,'DEPOT_MISSION_SMOKE_END'),
-        ('contract',[scene,'--','--depot-mission-contract'],260,'DEPOT_MISSION_CONTRACT checks=')]
+        ('contract',[scene,'--','--depot-mission-contract'],260,'DEPOT_MISSION_CONTRACT checks='),
+        ('flow',[scene,'--','--depot-flow-contract'],120,'DEPOT_FLOW_CONTRACT checks='),
+        ('player',['--fixed-fps','60',scene,'--','--depot-player-contract'],360,'DEPOT_PLAYER_CONTRACT checks=')]
     for name, suffix, timeout, marker in stages:
         code, seconds, log = run_stage(base + suffix, out / (name + '.log'), timeout, env)
         failures = evaluate(code, log)

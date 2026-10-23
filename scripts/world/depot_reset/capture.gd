@@ -3,11 +3,16 @@ extends Node
 func run(host) -> void:
     for group in ["enemies","buddies","hostages"]:
         for actor in get_tree().get_nodes_in_group(group):
-            actor.set_physics_process(false)
-    host.player.set_physics_process(false)
+            actor.process_mode = Node.PROCESS_MODE_DISABLED
+    host.player.process_mode = Node.PROCESS_MODE_DISABLED
     host.gm.set_process(false)
     host.director.set_process(false)
     host.hud.visible = false
+    var canvas_states: Dictionary = {}
+    for canvas in get_tree().root.find_children("*","CanvasLayer",true,false):
+        canvas_states[canvas] = canvas.visible
+        canvas.visible = false
+    get_window().size = Vector2i(960,540)
     var camera := Camera3D.new()
     camera.fov = 75
     host.add_child(camera)
@@ -21,7 +26,7 @@ func run(host) -> void:
     for view in views:
         camera.position = view[1]
         camera.look_at(view[2])
-        for frame in range(6):
+        for frame in range(2):
             await get_tree().process_frame
         await RenderingServer.frame_post_draw
         var path := "user://depot_"+str(view[0])+".png"
@@ -29,8 +34,12 @@ func run(host) -> void:
         print("DEPOT_CAPTURE ",ProjectSettings.globalize_path(path))
     camera.queue_free()
     host.player.cam.make_current()
+    host.player.process_mode = Node.PROCESS_MODE_INHERIT
+    host.player.set_physics_process(false)
+    for canvas in canvas_states:
+        canvas.visible = bool(canvas_states[canvas])
     host.hud.visible = true
-    for frame in range(6):
+    for frame in range(2):
         await get_tree().process_frame
     await RenderingServer.frame_post_draw
     get_viewport().get_texture().get_image().save_png("user://depot_fps.png")

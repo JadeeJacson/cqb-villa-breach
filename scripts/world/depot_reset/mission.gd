@@ -51,6 +51,14 @@ func _session_started() -> void:
     if "--depot-mission-contract" in OS.get_cmdline_user_args():
         call_deferred("_contract")
 
+    if "--depot-player-contract" in OS.get_cmdline_user_args():
+        var route_test = load("res://scripts/world/depot_reset/player_contract.gd").new()
+        add_child(route_test)
+        route_test.run(self)
+    if "--depot-flow-contract" in OS.get_cmdline_user_args():
+        var flow = load("res://scripts/world/depot_reset/flow_contract.gd").new()
+        add_child(flow)
+        flow.run(self)
     if "--depot-capture" in OS.get_cmdline_user_args():
         var capture = load("res://scripts/world/depot_reset/capture.gd").new()
         add_child(capture)

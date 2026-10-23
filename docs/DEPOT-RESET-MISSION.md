@@ -23,7 +23,11 @@ python tools/depot_reset/launch_mission.py --godot /path/to/Godot
 
 ## 验证边界
 
-R17 已通过官方 Godot 4.7.2 导入与十秒完整任务启动。自动合同另测联合目标的缺项不判胜、真实证据/上铐事件及原版平民导航护送。脚本化动作不等于玩家手动操作或战斗平衡验收。GPU 与最终美术验收不能由 headless 结果替代。
+R17 已通过官方 Godot 4.7.2 导入与十秒完整任务启动。R20 的 38 项联合目标/真实平民护送检查、R21 的 13 项阵亡/人质死亡/暂停/恢复/重开/菜单检查、R26 的 269 项原版玩家/真实门碰撞与通行检查全部通过。
+
+R26 将出货侧门由 Z=8.4 北移至 Z=7.4，消除与员工入口门全开时对门槛的干涉；生成器和蓝图同步。28 条路线、往返两向、门扇两种全开摆向均使用原版 Player 的输入与物理通过；另检查单扇门关闭阻挡、两侧全开净空和相邻门四种摆向组合。
+
+自动合同另测联合目标的缺项不判胜、真实证据/上铐事件及原版平民导航护送。脚本化动作不等于玩家手动操作或战斗平衡验收。GPU 与最终美术验收不能由 headless 结果替代。
 
 ```sh
 python tools/depot_reset/run_mission_check.py --project /isolated/fixture --godot /path/to/Godot --output /new/report

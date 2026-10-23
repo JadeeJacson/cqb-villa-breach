@@ -35,7 +35,8 @@ def make():
  portal('returns_dispatch','returns','dispatch',[5.5,3],'x',3.6,height=3.4)
  portal('pack_returns','packing','returns',[0,0],'z',1.6,'door')
  portal('receive_dispatch','receiving','dispatch',[-4,6.5],'z',1.6,'door')
- portal('dispatch_corridor','dispatch','corridor',[10,8.4],'z',1.6,'door')
+ # Keep this threshold clear of the adjacent south staff-door swing.
+ portal('dispatch_corridor','dispatch','corridor',[10,7.4],'z',1.6,'door')
  portal('storage_corridor','storage','corridor',[10,-7.5],'z',1.6,'door')
  for i,z in [('office',-11),('records',-5),('break',1),('utility',5.5)]:portal('corridor_'+i,'corridor',i,[13.2,z],'z',1.6,'door',locked=i=='records')
  # exterior graph joints have no physical partitions
