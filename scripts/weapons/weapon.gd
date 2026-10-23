@@ -183,7 +183,7 @@ func try_fire(spread_deg: float) -> bool:
             data.recoil_horiz * (1.0 if randf() > 0.5 else -1.0) * randf_range(0.5, 1.3))
     if not bool(data.suppressed):   # 消音器：不出枪口火光、不亮焰光灯
         Effects.muzzle_flash(muzzle_world)
-    Effects.eject_casing(_port.global_position, global_transform.basis.x,
+    Effects.eject_casing(_port.global_position, _port.global_basis.x,
             GunKit.big_casing(data.model_kind))
     return true
 

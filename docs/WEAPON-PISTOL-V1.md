@@ -2,7 +2,7 @@
 
 ## 范围与状态
 
-原创黑色聚合物服务手枪游戏外观。模型、分件、语义接口、滑套往复/空仓挂机的独立表现与专项测试已制作；这是 **美术/活动件候选，不是正式 V4 第一人称或生产可用验收**。不替换当前 P-17，不修改弹药、弹道、伤害、地图、存档或默认入口。
+原创黑色聚合物服务手枪游戏外观。模型、分件、语义接口、滑套往复/空仓挂机的独立表现已制作。后续按用户要求，已接既有第一人称导演与 V4 双手动作首版，详见 `WEAPON-PISTOL-FPS-V1.md`；**生产代码已接线，但完整游戏、最终手指贴合和实机验收未完成**。接管时使用本 PR 手枪外观；不改弹药/弹道/伤害数据、地图、存档或默认入口。
 
 分支 `feat/weapon-pistol-model-20261022`，Draft PR #58。实际起始父提交 `251ab161a22d90067a42e77ee4f45f38293beb73`；制作期间 main 前进到 `f97cc07af8884dd13e36e7654250d251531307de`，通过普通 merge 同步，合并提交 `03300f4e3160599f628d82190658a892e2a65ed1`。没有 force-push、合入其他 agent 功能分支或合并本 PR。
 
@@ -21,7 +21,7 @@
 
 | 接口 | 所属 | 用途 |
 | --- | --- | --- |
-| WPN_Grip_R / WPN_Support_L | WPN_Body | 手枪双手接触参考，尚不是解算后的 V4 手掌姿态 |
+| WPN_Grip_R / WPN_Support_L | WPN_Body | 手枪双手接触参考；FPS 适配器已用于 V4 目标解算，最终皮肤贴合未验收 |
 | WPN_Magwell / MagazineSeated / MagazineOut | WPN_Body | 可拆弹匣接口；Out 为美术展示位，不是已验收换弹路径 |
 | WPN_MagazineGrip | WPN_Magazine | 副手抓匣参考 |
 | WPN_Muzzle | WPN_Barrel | 枪口权威位置，随外观枪管运动 |
@@ -40,7 +40,7 @@
 - `confirmed_shot(ammo_after)` **只能在 Weapon 确认打出一发后调用**；正常射击往复复位，末发到后位后保持挂机。没有定时自动解锁。
 - 装入弹匣本身不会解锁；在真实换弹提交之后，由对应时间轴的滑套释放标记调用 `release_after_commit(ammo_now, true)`。空匣/未提交释放被拒绝。
 - `sample_magazine(p)` 由调用方时间轴驱动，不另跑换弹结算计时器。
-- 切枪、死亡、取消时调用 `reset_from_weapon(ammo_now)`；清除瞬态、弹匣复位，并依实际弹量保留空仓姿态。
+- 独立模型 lab 可用 `reset_from_weapon(ammo_now)` 复位。正式 FPS 适配器额外保存已提交未放套状态；切枪、死亡、取消不能仅因 ammo>0 就清除该锁，见后续 FPS 契约。
 - `pistol_model_view.gd` 只写滑套/外观枪管/弹匣局部变换。枪身最终姿态仍留给既有 pose pipeline，不能与旧导演同时抢写节点。
 - 独立 lab 有明确的 3 发 **演示弹量**，不代表生产 Weapon 已接入。`R` 仅演示提交后的释放，不是完整手部换弹动画。
 
@@ -64,6 +64,6 @@ PISTOL_CAPTURE_DIR=/data/weapon-qa/pistol-frames godot --audio-driver Dummy --pa
 
 已提供实际相机的机械瞄具和 SQ02 光学视角、68° FOV 候选、300mm 眼距候选、双手/弹匣锚点与活动件表现接口；投影测试覆盖 60/68/80° 与 16:9/4:3。这里只证明瞄准线投影不漂移，不证明手部接触、遮挡或完整 ADS 已通过。
 
-下一步是专属手枪 profile/时间轴与现有状态机接线、V4 双手握持/换弹释放、空仓与战术换弹差异、动作取消/切枪/死亡的真实事件联测。未修改手臂偏移或 AK 换弹构图；基础/V4 手臂套件本轮未运行。新枪正式接入时必须零锚点 fallback。
+上述为模型阶段准备。后续 FPS 阶段已制作专属 profile/空仓与战术时间轴、V4 双手和既有导演事件接线，并运行受影响基础/V4 套件；详见 `WEAPON-PISTOL-FPS-V1.md` 和 `qa/weapon-pistol-fps-v1/README.md`。真实库存/弹道仍需完整游戏联测，不能用替身测试替代。新枪加载必须零锚点 fallback。
 
 专项结果、失败记录、工具来源与边界见 `docs/qa/weapon-pistol-v1/README.md`。Windows/RTX 4060、性能、完整游戏、第三人称/世界掉落均未验收。
