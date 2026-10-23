@@ -1,0 +1,61 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "renderer": "headless dummy; NOT a GPU benchmark",
+  "suites": [
+    {
+      "suite": "runtime_integration",
+      "ok": true,
+      "returncode": 0,
+      "passed": 464,
+      "failed": 0,
+      "engine_errors": 0
+    },
+    {
+      "suite": "actors_integration",
+      "ok": true,
+      "returncode": 0,
+      "passed": 12,
+      "failed": 0,
+      "engine_errors": 0
+    },
+    {
+      "suite": "player_stairs",
+      "ok": true,
+      "returncode": 0,
+      "passed": 12,
+      "failed": 0,
+      "engine_errors": 0
+    },
+    {
+      "suite": "buddy_stairs",
+      "ok": true,
+      "returncode": 0,
+      "passed": 12,
+      "failed": 0,
+      "engine_errors": 0
+    },
+    {
+      "suite": "combat_integration",
+      "ok": true,
+      "returncode": 0,
+      "passed": 8,
+      "failed": 0,
+      "engine_errors": 0
+    },
+    {
+      "suite": "menu_entry",
+      "ok": true,
+      "returncode": 0,
+      "passed": 6,
+      "failed": 0,
+      "engine_errors": 0
+    }
+  ],
+  "sources": {
+    "scripts/world/mall_reset/mall_reset_runtime.gd": "bc16a0967aab9b4325c0c7c9f013a896cd5465d687ea2e6a908d6fa4cbf380f4",
+    "scripts/world/mall_reset/mall_reset_dressing.gd": "90db5f150d8dfa9b040860b5530f4a55887aa2541983120c84e8112cc2771961",
+    "data/levels/mall_reset/mall_reset.level.json": "e1e1ee18b4de5e0afa47df3f1de8c8fba080936365f05a0a76a1b3d87fc10426",
+    "data/levels/mall_reset/mall_reset.geometry.json": "67c3f630e1d97bade15e2792e669bf9688bb0de379e30c526c4fa46796b79fe2"
+  },
+  "ok": true
+}

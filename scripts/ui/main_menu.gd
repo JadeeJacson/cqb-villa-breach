@@ -27,6 +27,7 @@ const CX := Ui.FRAME.x * 0.5        # 屏幕中线：所有居中的东西对齐
 const COL_W := 420.0                # 按钮列宽
 const BTN_W := 330.0                # 面板里那颗按钮的宽
 
+var _mall_entry: Control
 var _root: Control
 var _help_panel: Control
 var _loadout_panel: Control
@@ -76,6 +77,7 @@ func _ready() -> void:
     _build_menu()
     _build_environment_entry()
     _build_labs_entry()
+    _build_mall_entry()
     _build_tips()
     _build_select()
     _build_status()
@@ -388,7 +390,7 @@ func _sync_cards() -> void:
     var modal: bool = (_help_panel != null and _help_panel.visible) \
         or (_loadout_panel != null and _loadout_panel.visible) \
         or (_ach_panel != null and _ach_panel.visible)
-    for c in [_tips_card, _select_card]:
+    for c in [_tips_card, _select_card, _mall_entry]:
         if c != null:
             (c as Control).visible = not modal
 
@@ -706,3 +708,20 @@ func _refresh_loadout() -> void:
         GameState.gun_display_name(0),
         GameState.diff_name()]
     _career_line.text = GameState.career_text()
+
+
+func _build_mall_entry() -> void:
+    var box := _col("商场重制入口", Vector2(24, 563), Vector2(266, 72), 5)
+    _mall_entry = box
+    var button := Ui.button(box, "新商场 · 重制行动", Ui.S_BODY)
+    button.custom_minimum_size = Vector2(0, 42)
+    button.pressed.connect(func() -> void:
+        get_tree().paused = false
+        var error := get_tree().change_scene_to_file("res://scenes/dev/mall_reset.tscn")
+        if error != OK: push_error("Cannot open mall reset scene"))
+    var note := Label.new()
+    note.text = "四层 · 队友 · 证物撤离（测试版）"
+    note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    note.set_meta("cx", 157.0)
+    Ui.ink(note, Ui.S_TINY, Ui.MUTED, false, 0)
+    box.add_child(note)
