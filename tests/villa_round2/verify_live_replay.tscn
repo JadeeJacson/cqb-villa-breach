@@ -1,0 +1,4 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://tests/villa_round2/verify_live_replay.gd" id="1"]
+[node name="VerifyLiveReplay" type="Node"]
+script = ExtResource("1")

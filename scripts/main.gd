@@ -34,6 +34,7 @@ var level_ready := false         # bake+spawn 全部走完（verify 等它，别
 var _menu_time := 0.0
 var _prepared_config: Dictionary = {}
 var _launch_pending := false
+var live_replay: Node
 
 
 func _ready() -> void:
@@ -123,6 +124,10 @@ func _ready() -> void:
     add_child(menu)
 
     menu.start_requested.connect(_on_menu_start)
+    menu.training_requested.connect(func() -> void:
+        get_tree().paused = false
+        if get_tree().change_scene_to_file("res://scenes/flow/training.tscn") != OK:
+            push_error("Cannot open production training"))
     menu.quit_requested.connect(AudioManager.request_quit)
     menu.environment_requested.connect(func() -> void:
         get_tree().paused = false
@@ -223,6 +228,13 @@ func _start_run() -> void:
         _reload_for_launch()
         return
     mode = Mode.RUNNING
+    # Actual pose collection currently costs milliseconds on CPU. Explicit
+    # opt-in until the production budget is met; never tax every normal mission.
+    if Engine.get_meta("cqb_live_replay_enabled", false):
+        live_replay = preload("res://scripts/replay/live_replay.gd").new()
+        live_replay.name = "LiveReplay"
+        add_child(live_replay)
+        results.replay_requested.connect(live_replay.open)
     if menu_cam != null:
         menu_cam.queue_free()
         menu_cam = null

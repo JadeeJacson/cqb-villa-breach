@@ -18,6 +18,7 @@ signal start_requested(daily: bool)
 signal quit_requested
 signal environment_requested
 signal labs_requested
+signal training_requested
 
 ## 主页「行动选择卡」要直接走行动表（与 GameState.cycle_scenario 同一张表、同一套回落规则）
 const Scenarios = preload("res://scripts/world/scenarios.gd")
@@ -76,6 +77,7 @@ func _ready() -> void:
     _build_menu()
     _build_environment_entry()
     _build_labs_entry()
+    _build_training_entry()
     _build_tips()
     _build_select()
     _build_status()
@@ -254,6 +256,28 @@ func _build_labs_entry() -> void:
     box.add_child(note)
 
 
+func _build_training_entry() -> void:
+    var box := _col("训练入口", Vector2(48, 490), Vector2(300, 90), 5)
+    var button := Ui.button(box, "行动前训练 / 自由靶场", Ui.S_BODY)
+    button.custom_minimum_size = Vector2(0, 44)
+    button.pressed.connect(func() -> void: training_requested.emit())
+    var note := Label.new()
+    note.text = "可跳过 · 可重进 · 不计生涯"
+    note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    note.set_meta("cx",198.0)
+    Ui.ink(note, Ui.S_TINY, Ui.MUTED)
+    box.add_child(note)
+    var replay := CheckButton.new()
+    replay.text = "战局回放（实验性，高开销）"
+    replay.position = Vector2(48,590)
+    replay.size = Vector2(300,44)
+    Ui.ink(replay,Ui.S_TINY,Ui.MUTED)
+    replay.button_pressed = Engine.get_meta("cqb_live_replay_enabled",false)
+    replay.toggled.connect(func(enabled: bool) -> void: Engine.set_meta("cqb_live_replay_enabled",enabled))
+    replay.name = "战局回放开关"
+    _root.add_child(replay)
+
+
 # ============================================================
 #  风格层：取景器 + 行动速记
 # ============================================================
@@ -388,7 +412,7 @@ func _sync_cards() -> void:
     var modal: bool = (_help_panel != null and _help_panel.visible) \
         or (_loadout_panel != null and _loadout_panel.visible) \
         or (_ach_panel != null and _ach_panel.visible)
-    for c in [_tips_card, _select_card]:
+    for c in [_tips_card, _select_card, _root.get_node_or_null("训练入口"), _root.get_node_or_null("战局回放开关"), _root.get_node_or_null("环境预览"), _root.get_node_or_null("实验室入口")]:
         if c != null:
             (c as Control).visible = not modal
 

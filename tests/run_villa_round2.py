@@ -25,12 +25,15 @@ SPECS = [
     ("verify_autonomous_ai", "AUTO-DONE", 13, 150),
     ("verify_formal_flow", "FORMAL-FLOW-DONE", 12, 100),
     ("play_full_mission", "PLAY-FULL-DONE", 27, 480),
+    ("verify_live_replay", "LIVE-REPLAY-DONE", 255, 180),
+    ("verify_training_flow", "TRAINING-FLOW-DONE", 27, 150),
 ]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", default=os.getenv("GODOT", "godot"))
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--suites", nargs="+", choices=[s[0] for s in SPECS], help="Explicit subset; default is all gates")
     args = parser.parse_args()
     godot = shutil.which(args.godot)
     if not godot:
@@ -42,8 +45,9 @@ def main():
     if out.is_relative_to(ROOT):
         parser.error("--output must be outside project")
     out.mkdir(parents=True, exist_ok=True)
-    report = {"engine": version, "timing": "offline fixed-fps60; not realtime", "suites": []}
-    for name, marker, minimum, budget in SPECS:
+    specs = [s for s in SPECS if args.suites is None or s[0] in args.suites]
+    report = {"engine": version, "timing": "offline fixed-fps60; not realtime", "requested": [s[0] for s in specs], "suites": []}
+    for name, marker, minimum, budget in specs:
         env = os.environ.copy()
         env["XDG_DATA_HOME"] = str(out / "profiles" / name)
         began = time.monotonic()
@@ -63,16 +67,17 @@ def main():
         warnings = len(re.findall(r"(?m)^WARNING:", text))
         cycles = re.findall(r"(?m)^\[PLAY-CYCLE\] (.+)$", text)
         cycle_ok = name != "play_full_mission" or (len(cycles) == 3 and all(json.loads(c)["won"] for c in cycles))
-        passed = code == 0 and checks >= minimum and failed == 0 and errors == 0 and warnings == 0 and cycle_ok
+        failure_lines = len(re.findall(r"(?m)^\[(?:FULL|PLAY)-FAIL\]", text))
+        passed = code == 0 and len(matches) == 1 and checks >= minimum and failed == 0 and errors == 0 and warnings == 0 and failure_lines == 0 and cycle_ok
         row = dict(suite=name, passed=passed, checks=checks, failures=failed, exit_code=code,
-                   engine_errors=errors, warnings=warnings, seconds=round(time.monotonic()-began, 2),
+                   engine_errors=errors, warnings=warnings, completion_markers=len(matches), failure_lines=failure_lines, seconds=round(time.monotonic()-began, 2),
                    log=log.name, sha256=hashlib.sha256(log.read_bytes()).hexdigest())
         report["suites"].append(row)
         (out / "summary.json").write_text(json.dumps(report, indent=2))
         print(("PASS" if passed else "FAIL"), name, checks, failed, flush=True)
         if errors:
             break
-    complete = len(report["suites"]) == len(SPECS) and all(s["passed"] for s in report["suites"])
+    complete = len(report["suites"]) == len(specs) and all(s["passed"] for s in report["suites"])
     print("PASS" if complete else "FAIL", out)
     return 0 if complete else 1
 
