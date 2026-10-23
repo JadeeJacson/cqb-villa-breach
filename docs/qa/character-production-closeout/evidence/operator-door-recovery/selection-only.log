@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.03221666812897
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+OPERATOR-DOOR-OK actual main loaded
+OPERATOR-DOOR-OK actual basement utility door found
+[PLAY-STEP] frame=1 horizontal=0.34085464477539 from=(-11.0, -3.199, -13.1) to=(-11.34085, -3.204, -13.1) velocity=(0.0, -0.3, 0.0) timescale=1.0
+OPERATOR-DOOR-OK actual door setup reached cracked pose
+OPERATOR-DOOR-FIXTURE dir=1.0 angle=0.28 pos=(-9.0, -3.2, -13.78)
+OPERATOR-DOOR-OK actual anti-pinch pending close plus motor wall contact established
+OPERATOR-DOOR-CONTACT /root/Main/VillaFullM1WithBasement/b1_p_outside_utility/@StaticBody3D@621 point=(-8.647075, -1.73906, -12.87558) meta=true
+OPERATOR-DOOR-CONTACT /root/Main/VillaFullM1WithBasement/NavigationSource/B1Wall_west_end_Collision point=(-8.960852, -1.73906, -12.4) meta=false
+OPERATOR-DOOR-POS (-8.961789, -3.19906, -12.74224) opening=(-9.0, -2.2, -13.1)
+[PLAY-DOOR] b1_p_outside_utility angle=0.21859649122807 side=1.0 preferred=1.0 mode=3 player=(-8.987161, -3.19906, -12.74224)
+OPERATOR-DOOR-RESULT handled=true moved=0.02537155151367 angle_before=0.23087719298246 angle_after=0.21859649122807 mode=3
+OPERATOR-DOOR-OK contact door recognized
+OPERATOR-DOOR-FAIL bounded sidestep either progresses or actually requests closing
+OPERATOR_DOOR_DONE checks=6 failures=1
