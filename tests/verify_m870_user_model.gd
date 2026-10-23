@@ -196,6 +196,19 @@ func _run() -> void:
                 var depth: float = -cam.to_local(mesh.to_global(local)).z
                 closest_depth = minf(closest_depth, depth)
         check(closest_depth > 0.01 + 0.05, "full-size stock clears 10mm near plane plus 50mm recoil")
+        var before_reset := w.ammo_in_mag + w.reserve_rounds()
+        w._m870.begin_cycle()
+        w._m870.tick(0.2)
+        w.visible = false
+        check(not w._m870._pending_eject and absf(w._m870.source.find_child("M870_FRM_PumpForend", true, false).position.x - 0.453) < 0.0001,
+            "production switch visibility cancels pending pump and spent shell")
+        w.visible = true
+        w._m870.begin_cycle()
+        w._m870.tick(0.2)
+        EventBus.player_died.emit()
+        check(not w._m870._pending_eject and absf(w._m870.source.find_child("M870_FRM_PumpForend", true, false).position.x - 0.453) < 0.0001,
+            "production death event restores rigid-part rest")
+        check(w.ammo_in_mag + w.reserve_rounds() == before_reset, "cosmetic cancellation never changes ammunition")
         w.queue_free()
     model.queue_free()
     actor.queue_free()

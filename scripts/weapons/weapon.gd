@@ -99,6 +99,9 @@ func _build_model() -> void:
             push_error("M870 model setup failed: " + _m870.failure)
             return
         _m870.eject_requested.connect(_eject_m870_casing)
+        var reset_motion := Callable(_m870, "reset_motion")
+        _m870.visibility_changed.connect(reset_motion)
+        EventBus.player_died.connect(reset_motion)
         _muzzle = _m870.anchor("WPN_Muzzle")
         _port = _m870.anchor("WPN_EjectionPort")
         _sight = Node3D.new()

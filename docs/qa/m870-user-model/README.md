@@ -31,3 +31,34 @@ Godot 已从官方 godotengine/godot-builds `4.7.2-stable` 获取，实际版本
 - Godot导入自动提取4张嵌入纹理，为干净克隆保留PNG及导入副文件；原GLB/Blender字节未改。
 - 编译（含新lab/几何探针）76脚本通过。ops230、UI24、buddy72、基础换弹4172、V4换弹4172通过（这批开始于scope/几何反例最后一轮前，最终补跑快门禁）。主verify第一次738检查/9失败、0引擎错误，低于运行器802最小计数，不通过；适配后重跑尚在进行。
 - 未改动基线FPS导演夹具可独立复现第235行类型推断错误。首次全量基线副目录因缺少Godot自动生成导入副文件而无效（25162条引擎错误）；已保留失败摘要并补齐副文件重新运行，不能用无效基线证明“原来就失败”。
+
+## 检查点 4：最终动作复位 / 独立冷导入
+
+- 切枪（真实父级可见性变更）和 `EventBus.player_died` 均接到适配器reset_motion，清掉待抛壳并恢复护木/环/扳机，不改变弹药。最终隔离user数据专项262/0；仍保留5个ObjectDB退出泄漏警告，未声称修复该警告。
+- 最终补跑compile76、render_layers11、基础换弹4172、V4换弹4172，均0失败/0引擎错误/0警告。ops230/UI24/buddy72上一批已通过。基础和V4相同日志hash如实保留，两种入口确实分别执行。
+- 真正空项目、无.godot缓存，只复制声明M870/共享瞄具依赖后导入：0错误/0警告，66检查/0失败，4张PBR纹理解码/45网格/共享红点/枪口均通过。运行器 `tools/weapons/verify_m870_clean.py` 拒绝复用已有输出项目，输入hash与日志入仓。仅证明资产冷导入，不冒充全游戏新克隆或Blender源文件重开验收。
+- 官方引擎下载zip的SHA256与GitHub发行资产官方digest逐字匹配，来源与指纹见logs/engine-provenance.json。
+- 首轮全量738/9；适配后的完整主verify804/6、0引擎错误/0警告。有效原始基线738/8且未达到最少802覆盖，不通过；适配后6条明示失败均在此基线上出现（FOV、后处理、准星、旧步枪枪口、旧换弹驱动、目击夹具环境），但计数/时序样本不同，不能解释为本轮修复了原有2项。最终复位代码后主verify另跑中，结果再追加。
+- 初次无效基线（缺导入副文件）完整日志压缩保留。主回归不是绿色，FPS导演原有夹具Parse Error也未关闭，PR保持Draft，不合并，不称全游戏通过。
+
+### 运行
+
+```text
+# 本分支正式游戏（原入口），按2选择M870
+start-game.bat
+# 快速观察，仍是真实Player/Weapon路径
+start-m870-model-lab.bat
+# 专项（测试存档需设置XDG_DATA_HOME到工程外）
+godot --headless --path . res://tests/verify_m870_user_model.tscn
+# 无缓存资产门禁（output必须是新的工程外目录）
+python tools/weapons/verify_m870_clean.py --godot /path/to/godot --output /path/to/new-output
+# 实际离屏截图（需可用X11/OpenGL；这里为Xvfb+Mesa/llvmpipe）
+godot --path . --rendering-method gl_compatibility --audio-driver Dummy res://scenes/labs/m870_user_model_lab.tscn -- --m870-capture=/path/to/captures
+# 可加 --m870-scope 检查原倍镜选项
+```
+
+### 实际图像与未完成边界
+
+`images/hip.png`、`ads.png`、`pump-rear.png`、`reload.png`、`scope-ads.png`为真实Godot4.7.2的1280×720画面；逐张观察见logs/visual-review.md。初始近裁剪/不可见倍镜失败截图另存。不是Blender/网页假图。Linux Compatibility/llvmpipe、Dummy音频、房间灯与玩家手电；每轮V-Sync驱动warning保留。没有Windows/4060、耳机或真实键鼠手感验收。
+
+本片不包含蒙皮双手/逐发管式装填/新抛壳红色外观/第三人称/掉落枪替换。沿用旧通用黄铜弹壳与旧弹匣结算，原上游拆帽动画保留但不用于装填。护木/扳机为基于源规格的程序化刚体动作，不冒称新手工烘焙clip。上游Blender/GLB本体字节保留，未用本轮无Blender环境冒称已重开原生编辑源或跑通完整LFS链。
