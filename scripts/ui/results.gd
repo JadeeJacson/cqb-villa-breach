@@ -229,7 +229,8 @@ func show_result(result: Dictionary) -> void:
         _line(_honor, "★ 新成就 · %s（在「战功与称号」里看全）" % " · ".join(anew),
             Ui.S_BODY, Ui.GOLD)
     # 记进生涯档案：这一局打出来的解锁当场生效，下一局出发前就能选
-    var fresh: Array[String] = GameState.apply_career(result)
+    var fresh: Array[String] = []
+    if not bool(result.get("development_run",false)):fresh=GameState.apply_career(result)
     for u in fresh:
         _line(_honor, "解锁 · %s（主菜单「装备」里现在能选了）" % u, Ui.S_TINY, Ui.OK)
 
@@ -244,7 +245,9 @@ func show_result(result: Dictionary) -> void:
         c.queue_free()
     var b0 := _best.get_child_count()
     var date_str := Time.get_date_string_from_system()
-    if result["daily"] and GameState.best_scores.has(date_str):
+    if bool(result.get("development_run",false)):
+        _line(_best, "重制试运行 · 不记生涯 / 排行 / 解锁", Ui.S_BODY, Ui.GOLD)
+    elif result["daily"] and GameState.best_scores.has(date_str):
         _line(_best, "每日挑战 · 今日最佳 %s" % GameState.best_scores[date_str], Ui.S_TINY, Ui.GOLD)
     elif result["daily"]:
         _line(_best, "每日挑战 · 今日首次成绩", Ui.S_TINY, Ui.MUTED)

@@ -307,8 +307,9 @@ func _finish(won: bool) -> void:
     # 为什么不在这里直接调用它：game_manager ←→ achievements 互相 preload 会成环，
     # 而成就判据本来就该能脱离结算流程单独问 —— 目录里每条都是纯函数，测试喂一份结算字典就能验。
     # 这条先后顺序靠 autoload 先连接保证（EventBus 按连接顺序派发）；回归里「铁证如山」那条断言就是它的哨兵。
+    result["development_run"]=bool(get_parent().get_meta("development_run",false))
     EventBus.run_finished.emit(result)
-    GameState.record_rank(result.rank)
+    if not result.development_run:GameState.record_rank(result.rank)
 
 
 ## 失败原因（外部 setter 写入：truck_escaped 等机制）

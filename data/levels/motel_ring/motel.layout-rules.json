@@ -279,5 +279,22 @@
     "f2.linen": "linen",
     "f1.laundry": "laundry",
     "f2.staff": "staff"
+  },
+  "production_adjustments": {
+    "f2.s4.alcove.chair_dining1": {
+      "position": [
+        5.135,
+        3.3,
+        12.37
+      ]
+    },
+    "f2.s4.wardrobe1": {
+      "room": "f2.s4.alcove",
+      "position": [
+        6.765,
+        3.3,
+        11.15
+      ]
+    }
   }
 }

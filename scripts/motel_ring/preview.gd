@@ -62,6 +62,7 @@ func build_world(with_preview_doors: bool = true) -> void:
 	add_child(props)
 	build_counts["props"] = props.build()
 	decorate()
+	build_counts["tactical"] = preload("res://scripts/motel_ring/tactical_fitout.gd").build(self)
 
 static func mat(hex: String) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()

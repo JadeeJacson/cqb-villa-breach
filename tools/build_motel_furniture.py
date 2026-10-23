@@ -31,6 +31,13 @@ def build(city,catalog):
   item=record.copy();item['tier']=cat.tier(item['kind'])
   w,h,d=cat.size(item['kind']);item['body']=rect_of(item['position'][0],item['position'][2],w,d,item['yaw_deg']);item['clear']=[]
   lay.props.append(item)
+ # Native 4.7.2 production door sweeps / 5cm capsule gates drive these
+ # explicit placements; keep generated JSON reproducible, never move test anchors.
+ for item in lay.props:
+  change=rules.get('production_adjustments',{}).get(item['id'])
+  if change:
+   item.update(change)
+   w,h,d=cat.size(item['kind']);item['body']=rect_of(item['position'][0],item['position'][2],w,d,item['yaw_deg'])
  nav=check_nav(site,lay.props,cat,rules['defaults']);nav={k:v for k,v in nav.items() if not k.startswith('_')}
  props=lay.export();counts=collections.Counter(p['kind'] for p in props['props'])
  required={'beds':sum(counts[k] for k in ['bed_frame_oak_real','bed_single']),'toilets':counts['toilet'],'washbasins':counts['washbasin'],'showers':counts['motel_shower']}

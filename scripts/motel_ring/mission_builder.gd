@@ -49,12 +49,12 @@ static func initialize(root:Node3D) -> Dictionary:
     for row in world.geo.doors:
         var along:=Vector3(row.along,0,0) if row.axis=="z" else Vector3(0,0,row.along)
         var normal:=Vector3(0,0,row.swing_side) if row.axis=="z" else Vector3(row.swing_side,0,0)
-        var hinge:=D.vec3(row.hinge)+normal*.14
-        var door:=Door.create(doors,hinge,row.width-.01,atan2(-along.z,along.x),signf(along.cross(normal).y),false,.02,row.height-.03)
+        var hinge:=D.vec3(row.hinge)+along*.02+normal*.125
+        var door:=Door.create(doors,hinge,row.width-.04,atan2(-along.z,along.x),signf(along.cross(normal).y),false,.02,row.height-.03)
         door.name=row.id
         door.set_meta("motel_portal",row.id)
         var portal:Dictionary=parsed.definition.portals[row.id]
-        door.set_meta("ai_open_from",D.vec3(portal.start))
+        door.set_meta("ai_open_from",D.vec3(portal.end if portal["from"]==row.swing_into else portal.start))
         s.doors[row.id]=door
     nav.set_meta("nav_region",nav)
     var baked:Dictionary=await Nav.bake(nav,20000)
@@ -73,7 +73,9 @@ static func initialize(root:Node3D) -> Dictionary:
     return {"ok":true}
 static func spawn_enemies(root:Node3D,sd:int,plan:Dictionary={}) -> int:
     var spec:Dictionary=state(root).spec
-    var amount:=mini(int(plan.get("enemies",12)),spec.enemies.size())
+    var operation:=int(root.get_meta("motel_operation",0))
+    var mult:=.5 if operation==O.HOLD else (.75 if operation==O.RAID else 1.0)
+    var amount:=mini(maxi(1,roundi(float(plan.get("enemies",12))*mult)),spec.enemies.size())
     var rng:=RandomNumberGenerator.new();rng.seed=sd
     for i in amount:
         var row:Dictionary=spec.enemies[i]
@@ -98,7 +100,15 @@ static func spawn_evidence(root:Node3D,_sd:int) -> int:
     return spec.evidence.size()
 static func make_buddy() -> Buddy:return preload("res://scripts/ai/villa_mission_buddy.gd").new()
 static func configure_scenario(row:Dictionary,root:Node3D) -> Dictionary:
-    var out:=row.duplicate(true);var spec:Dictionary=state(root).spec
+    var operation:=clampi(int(root.get_meta("motel_operation",row.op)),0,3)
+    # The legacy motel intentionally has only SWEEP. Choose an existing ruleset
+    # before replacing every location/text; do not let lookup silently clamp the dev op.
+    var out:Dictionary=preload("res://scripts/world/scenarios.gd").lookup(0,operation).duplicate(true)
+    out.mission=2;out.op=operation;out.op_name=O.name_of(operation)
+    out.name="双环旅馆 WIP · "+out.op_name
+    out.debrief={"win":"行动结束。此重制试运行不计入生涯或排行榜。","lose":"行动失败。此重制试运行不计入生涯或排行榜。","hostage":"旅客伤亡，行动失败。","detonated":"装置起爆，行动失败。"}
+    out.beats={}
+    var spec:Dictionary=state(root).spec
     out.exfil={"center":point(root,spec.exit),"radius":1.8,"name":"前场撤离点"}
     out.hold={"center":point(root,spec.hold),"radius":2.2,"name":"前台办公室"}
     out.hold_name="前台办公室"

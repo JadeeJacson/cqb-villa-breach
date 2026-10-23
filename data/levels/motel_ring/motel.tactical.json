@@ -1,0 +1,666 @@
+{
+  "version": 1,
+  "note": "Authored collision-backed sightline breaks. Nominal corridor gap 1.05m; native radius and route gates unchanged.",
+  "boxes": [
+    {
+      "id": "f1.in.n.pier0",
+      "floor": "f1",
+      "min": [
+        -3.64,
+        0,
+        -7.4
+      ],
+      "max": [
+        -3.36,
+        2.55,
+        -6.050000000000001
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f1.in.n.pier1",
+      "floor": "f1",
+      "min": [
+        3.26,
+        0,
+        -6.3500000000000005
+      ],
+      "max": [
+        3.54,
+        2.55,
+        -5.0
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f1.in.s.pier0",
+      "floor": "f1",
+      "min": [
+        -3.64,
+        0,
+        5
+      ],
+      "max": [
+        -3.36,
+        2.55,
+        6.35
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f1.in.s.pier1",
+      "floor": "f1",
+      "min": [
+        3.26,
+        0,
+        6.05
+      ],
+      "max": [
+        3.54,
+        2.55,
+        7.4
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f1.in.w.pier0",
+      "floor": "f1",
+      "min": [
+        -10.4,
+        0,
+        -1.8399999999999999
+      ],
+      "max": [
+        -9.05,
+        2.55,
+        -1.56
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f1.in.w.pier1",
+      "floor": "f1",
+      "min": [
+        -9.35,
+        0,
+        0.86
+      ],
+      "max": [
+        -8.0,
+        2.55,
+        1.1400000000000001
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f1.in.e.pier0",
+      "floor": "f1",
+      "min": [
+        8,
+        0,
+        -1.8399999999999999
+      ],
+      "max": [
+        9.35,
+        2.55,
+        -1.56
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f1.in.e.pier1",
+      "floor": "f1",
+      "min": [
+        9.05,
+        0,
+        0.86
+      ],
+      "max": [
+        10.4,
+        2.55,
+        1.1400000000000001
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f1.out.n.pier0",
+      "floor": "f1",
+      "min": [
+        -7.9399999999999995,
+        0,
+        -15.4
+      ],
+      "max": [
+        -7.66,
+        2.55,
+        -14.05
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f1.out.n.pier1",
+      "floor": "f1",
+      "min": [
+        7.66,
+        0,
+        -14.35
+      ],
+      "max": [
+        7.9399999999999995,
+        2.55,
+        -13.0
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f1.out.s.pier0",
+      "floor": "f1",
+      "min": [
+        -7.9399999999999995,
+        0,
+        13
+      ],
+      "max": [
+        -7.66,
+        2.55,
+        14.35
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f1.out.s.pier1",
+      "floor": "f1",
+      "min": [
+        7.66,
+        0,
+        14.05
+      ],
+      "max": [
+        7.9399999999999995,
+        2.55,
+        15.4
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f1.out.w.pier0",
+      "floor": "f1",
+      "min": [
+        -18.4,
+        0,
+        -7.9399999999999995
+      ],
+      "max": [
+        -17.049999999999997,
+        2.55,
+        -7.66
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f1.out.w.pier1",
+      "floor": "f1",
+      "min": [
+        -17.349999999999998,
+        0,
+        7.66
+      ],
+      "max": [
+        -15.999999999999998,
+        2.55,
+        7.9399999999999995
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f1.out.e.pier0",
+      "floor": "f1",
+      "min": [
+        16,
+        0,
+        -7.9399999999999995
+      ],
+      "max": [
+        17.35,
+        2.55,
+        -7.66
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f1.out.e.pier1",
+      "floor": "f1",
+      "min": [
+        17.05,
+        0,
+        7.66
+      ],
+      "max": [
+        18.400000000000002,
+        2.55,
+        7.9399999999999995
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f2.in.n.pier0",
+      "floor": "f2",
+      "min": [
+        -3.64,
+        3.3,
+        -7.4
+      ],
+      "max": [
+        -3.36,
+        5.85,
+        -6.050000000000001
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f2.in.n.pier1",
+      "floor": "f2",
+      "min": [
+        3.26,
+        3.3,
+        -6.3500000000000005
+      ],
+      "max": [
+        3.54,
+        5.85,
+        -5.0
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f2.in.s.pier0",
+      "floor": "f2",
+      "min": [
+        -3.64,
+        3.3,
+        5
+      ],
+      "max": [
+        -3.36,
+        5.85,
+        6.35
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f2.in.s.pier1",
+      "floor": "f2",
+      "min": [
+        3.26,
+        3.3,
+        6.05
+      ],
+      "max": [
+        3.54,
+        5.85,
+        7.4
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f2.in.w.pier0",
+      "floor": "f2",
+      "min": [
+        -10.4,
+        3.3,
+        -1.8399999999999999
+      ],
+      "max": [
+        -9.05,
+        5.85,
+        -1.56
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f2.in.w.pier1",
+      "floor": "f2",
+      "min": [
+        -9.35,
+        3.3,
+        0.86
+      ],
+      "max": [
+        -8.0,
+        5.85,
+        1.1400000000000001
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f2.in.e.pier0",
+      "floor": "f2",
+      "min": [
+        8,
+        3.3,
+        -1.8399999999999999
+      ],
+      "max": [
+        9.35,
+        5.85,
+        -1.56
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f2.in.e.pier1",
+      "floor": "f2",
+      "min": [
+        9.05,
+        3.3,
+        0.86
+      ],
+      "max": [
+        10.4,
+        5.85,
+        1.1400000000000001
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "f2.out.n.pier0",
+      "floor": "f2",
+      "min": [
+        -7.9399999999999995,
+        3.3,
+        -15.4
+      ],
+      "max": [
+        -7.66,
+        5.85,
+        -14.05
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f2.out.n.pier1",
+      "floor": "f2",
+      "min": [
+        7.66,
+        3.3,
+        -14.35
+      ],
+      "max": [
+        7.9399999999999995,
+        5.85,
+        -13.0
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f2.out.s.pier0",
+      "floor": "f2",
+      "min": [
+        -7.9399999999999995,
+        3.3,
+        13
+      ],
+      "max": [
+        -7.66,
+        5.85,
+        14.35
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f2.out.s.pier1",
+      "floor": "f2",
+      "min": [
+        7.66,
+        3.3,
+        14.05
+      ],
+      "max": [
+        7.9399999999999995,
+        5.85,
+        15.4
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f2.out.w.pier0",
+      "floor": "f2",
+      "min": [
+        -18.4,
+        3.3,
+        -7.9399999999999995
+      ],
+      "max": [
+        -17.049999999999997,
+        5.85,
+        -7.66
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f2.out.w.pier1",
+      "floor": "f2",
+      "min": [
+        -17.349999999999998,
+        3.3,
+        7.66
+      ],
+      "max": [
+        -15.999999999999998,
+        5.85,
+        7.9399999999999995
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f2.out.e.pier0",
+      "floor": "f2",
+      "min": [
+        16,
+        3.3,
+        -7.9399999999999995
+      ],
+      "max": [
+        17.35,
+        5.85,
+        -7.66
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "f2.out.e.pier1",
+      "floor": "f2",
+      "min": [
+        17.05,
+        3.3,
+        7.66
+      ],
+      "max": [
+        18.400000000000002,
+        5.85,
+        7.9399999999999995
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "court.screen.w",
+      "floor": "f1",
+      "min": [
+        -1.8,
+        0,
+        -4
+      ],
+      "max": [
+        -1.5,
+        2.1,
+        -1.1
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "court.screen.e",
+      "floor": "f1",
+      "min": [
+        1.5,
+        0,
+        1.15
+      ],
+      "max": [
+        1.8,
+        2.1,
+        4
+      ],
+      "material": "masonry"
+    },
+    {
+      "id": "court.shelter0.roof",
+      "floor": "f1",
+      "min": [
+        -6.2,
+        2.75,
+        -4.2
+      ],
+      "max": [
+        -2.5,
+        2.92,
+        -0.8
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "court.shelter0.post0",
+      "floor": "f1",
+      "min": [
+        -6.2,
+        0,
+        -4.2
+      ],
+      "max": [
+        -6.04,
+        2.75,
+        -4.04
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "court.shelter0.post1",
+      "floor": "f1",
+      "min": [
+        -2.66,
+        0,
+        -4.2
+      ],
+      "max": [
+        -2.5,
+        2.75,
+        -4.04
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "court.shelter0.post2",
+      "floor": "f1",
+      "min": [
+        -6.2,
+        0,
+        -0.9600000000000001
+      ],
+      "max": [
+        -6.04,
+        2.75,
+        -0.8
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "court.shelter0.post3",
+      "floor": "f1",
+      "min": [
+        -2.66,
+        0,
+        -0.9600000000000001
+      ],
+      "max": [
+        -2.5,
+        2.75,
+        -0.8
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "court.shelter1.roof",
+      "floor": "f1",
+      "min": [
+        2.3,
+        2.75,
+        1.7
+      ],
+      "max": [
+        6.0,
+        2.92,
+        4.3
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "court.shelter1.post0",
+      "floor": "f1",
+      "min": [
+        2.3,
+        0,
+        1.7
+      ],
+      "max": [
+        2.46,
+        2.75,
+        1.8599999999999999
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "court.shelter1.post1",
+      "floor": "f1",
+      "min": [
+        5.84,
+        0,
+        1.7
+      ],
+      "max": [
+        6.0,
+        2.75,
+        1.8599999999999999
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "court.shelter1.post2",
+      "floor": "f1",
+      "min": [
+        2.3,
+        0,
+        4.14
+      ],
+      "max": [
+        2.46,
+        2.75,
+        4.3
+      ],
+      "material": "sage"
+    },
+    {
+      "id": "court.shelter1.post3",
+      "floor": "f1",
+      "min": [
+        5.84,
+        0,
+        4.14
+      ],
+      "max": [
+        6.0,
+        2.75,
+        4.3
+      ],
+      "material": "sage"
+    }
+  ]
+}

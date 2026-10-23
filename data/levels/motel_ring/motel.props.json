@@ -3122,13 +3122,13 @@
     {
       "id": "f2.s4.wardrobe1",
       "kind": "wardrobe",
-      "room": "f2.s4",
+      "room": "f2.s4.alcove",
       "floor": "f2",
       "tier": "fixed",
       "position": [
         6.765,
         3.3,
-        8.21
+        11.15
       ],
       "yaw_deg": 270,
       "params": {}
@@ -3225,9 +3225,9 @@
       "floor": "f2",
       "tier": "pushable",
       "position": [
-        4.785,
+        5.135,
         3.3,
-        12.22
+        12.37
       ],
       "yaw_deg": 90,
       "params": {}
