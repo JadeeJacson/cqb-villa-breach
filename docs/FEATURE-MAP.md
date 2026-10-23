@@ -88,3 +88,8 @@
 ### 人物快速转身连续性（2026-10-23，限定切片通过 / 模块WIP）
 
 #75修复骨盆水平偏移和重心随root瞬间翻转而脚仍分步的空间错配；基线54/6→最终54/0，平移+90°夹具54/0，原48项合同不变。最终输入18套角色专项全绿、组合compile72/0；结合#78实际主入口三轮27/0。默认材质及降级材质在Linux Compatibility/llvmpipe各完整170帧，VSync警告保留；不是默认forward_plus或Windows/GPU人工验收。原正式4/1、超时、中间失败不删。严格物理389/10、综合804/5、同步死亡尖峰和完整设备/环境声画仍开放，见`docs/qa/character-production-closeout/TURN-PELVIS-SPACE.md`与REPLAN。
+
+
+### 死亡激活精确指纹复用（限定优化通过，模块WIP）
+
+单槽精确值复用避免相同骨架重复字符串格式化；同步核对骨名/父索引/local rest，不依赖延迟通知或角色ID，不改签名字节/存档/死亡时序/物理。等价负向230/0、compile72/0、23套7985/0、生产死亡矩阵624/0、手臂28/0、实际主入口三轮27/0；原严格389/10的SAMPLE/FAIL逐字未变，仍红。串行8/16/24角色各66/0，候选耗时低于两侧基线但24角色仍约151ms CPU尖峰；仅受控Linux CPU，非GPU/60FPS认证。详见`docs/qa/character-production-closeout/REST-FINGERPRINT-CACHE.md`及原始对照。严格物理、旧综合804/5、完整环境声画和设备人工验收仍OPEN。
