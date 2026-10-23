@@ -1,0 +1,80 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/fps/ak/fps_ak_reload_view.gd".
+          at: GDScript::reload (res://scripts/fps/ak/fps_ak_v4_view.gd:1)
+          GDScript backtrace (most recent call first):
+              [0] setup (res://scripts/fps/fps_director.gd:106)
+              [1] _attach_director (res://scripts/weapons/weapon_manager.gd:75)
+              [2] setup (res://scripts/weapons/weapon_manager.gd:65)
+              [3] _ready (res://scripts/player/player.gd:107)
+              [4] _ready (res://tests/villa_context/verify_formal_context.gd:31)
+              [5] initialize (res://scripts/world/villa_mission_builder.gd:50)
+              [6] bake (res://scripts/world/villa_exterior_builder.gd:125)
+              [7] bake (res://scripts/world/villa_upper_builder.gd:153)
+              [8] bake (res://scripts/world/villa_west_builder.gd:161)
+              [9] bake (res://scripts/world/villa_basement_builder.gd:46)
+              [10] bake (res://scripts/world/villa_full_builder.gd:298)
+              [11] bake (res://scripts/world/villa_living_builder.gd:434)
+              [12] bake (res://scripts/world/level_sample_builder.gd:313)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/fps/ak/fps_ak_reload_view.gd".
+          at: GDScript::reload (res://scripts/fps/ak/fps_ak_v4_view.gd:1)
+          GDScript backtrace (most recent call first):
+              [0] setup (res://scripts/fps/fps_director.gd:106)
+              [1] _attach_director (res://scripts/weapons/weapon_manager.gd:75)
+              [2] setup (res://scripts/weapons/weapon_manager.gd:65)
+              [3] _ready (res://scripts/player/player.gd:107)
+              [4] _ready (res://tests/villa_context/verify_formal_context.gd:31)
+              [5] initialize (res://scripts/world/villa_mission_builder.gd:50)
+              [6] bake (res://scripts/world/villa_exterior_builder.gd:125)
+              [7] bake (res://scripts/world/villa_upper_builder.gd:153)
+              [8] bake (res://scripts/world/villa_west_builder.gd:161)
+              [9] bake (res://scripts/world/villa_basement_builder.gd:46)
+              [10] bake (res://scripts/world/villa_full_builder.gd:298)
+              [11] bake (res://scripts/world/villa_living_builder.gd:434)
+              [12] bake (res://scripts/world/level_sample_builder.gd:313)
+ERROR: Failed to load script "res://scripts/fps/ak/fps_ak_v4_view.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] setup (res://scripts/fps/fps_director.gd:106)
+       [1] _attach_director (res://scripts/weapons/weapon_manager.gd:75)
+       [2] setup (res://scripts/weapons/weapon_manager.gd:65)
+       [3] _ready (res://scripts/player/player.gd:107)
+       [4] _ready (res://tests/villa_context/verify_formal_context.gd:31)
+       [5] initialize (res://scripts/world/villa_mission_builder.gd:50)
+       [6] bake (res://scripts/world/villa_exterior_builder.gd:125)
+       [7] bake (res://scripts/world/villa_upper_builder.gd:153)
+       [8] bake (res://scripts/world/villa_west_builder.gd:161)
+       [9] bake (res://scripts/world/villa_basement_builder.gd:46)
+       [10] bake (res://scripts/world/villa_full_builder.gd:298)
+       [11] bake (res://scripts/world/villa_living_builder.gd:434)
+       [12] bake (res://scripts/world/level_sample_builder.gd:313)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: setup (res://scripts/fps/fps_director.gd:109)
+          GDScript backtrace (most recent call first):
+              [0] setup (res://scripts/fps/fps_director.gd:109)
+              [1] _attach_director (res://scripts/weapons/weapon_manager.gd:75)
+              [2] setup (res://scripts/weapons/weapon_manager.gd:65)
+              [3] _ready (res://scripts/player/player.gd:107)
+              [4] _ready (res://tests/villa_context/verify_formal_context.gd:31)
+              [5] initialize (res://scripts/world/villa_mission_builder.gd:50)
+              [6] bake (res://scripts/world/villa_exterior_builder.gd:125)
+              [7] bake (res://scripts/world/villa_upper_builder.gd:153)
+              [8] bake (res://scripts/world/villa_west_builder.gd:161)
+              [9] bake (res://scripts/world/villa_basement_builder.gd:46)
+              [10] bake (res://scripts/world/villa_full_builder.gd:298)
+              [11] bake (res://scripts/world/villa_living_builder.gd:434)
+              [12] bake (res://scripts/world/level_sample_builder.gd:313)
+[FORMAL MOVE] move_back walk end=(-2.0, -0.0, 9.758453) escaped=false
+[FORMAL MOVE] move_back sprint end=(-2.0, 0.000312, 9.758453) escaped=false
+[FORMAL MOVE] move_back jump end=(-2.0, 0.000169, 9.759064) escaped=false
+[FORMAL MOVE] move_back crouch_jump end=(-2.0, 0.000312, 9.788975) escaped=false
+[FORMAL MOVE] move_left walk end=(-2.775755, -0.000078, 9.4) escaped=false
+[FORMAL MOVE] move_left sprint end=(-2.775755, 0.000312, 9.4) escaped=false
+[FORMAL MOVE] move_left jump end=(-3.459895, 0.585047, 9.4) escaped=false
+[FORMAL FAIL] real Player move_left crouch_jump cannot reach street or fall
+[FORMAL MOVE] move_left crouch_jump end=(-4.322481, 2.40844, 9.4) escaped=true
+[FORMAL MOVE] move_right walk end=(-0.548484, 0.000312, 9.4) escaped=false
+[FORMAL MOVE] move_right sprint end=(-0.548484, 0.000312, 9.4) escaped=false
+[FORMAL MOVE] move_right jump end=(-0.540936, -0.000117, 9.4) escaped=false
+[FORMAL MOVE] move_right crouch_jump end=(-0.514988, 0.000312, 9.4) escaped=false
+[FORMAL COMPLETE] checks=20 failures=1 nav_polygons=565

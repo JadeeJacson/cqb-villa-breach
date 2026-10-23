@@ -198,6 +198,9 @@ func _start_run() -> void:
 
     player = Player.new()
     add_child(player)
+    # Map-owned camera settings: legacy maps retain Player defaults.
+    if map.has_method("configure_player"):
+        map.configure_player(player)
     # 入口点：别墅 / 北仓直接读 const 字段；商场图走 get_player_entry()
     # 暴露两入口随机（plan §2.2.1）—— 其他两张图没有这两个方法也不会出问题，
     # 因为 Object 资源查 get_player_entry() 不存在时返回 null，map.get() 兜底。

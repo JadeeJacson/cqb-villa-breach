@@ -1,5 +1,12 @@
 # 功能入口表（2026-10-22 更新；10-19 之前的行保持原样）
 
+## 别墅门前街区与天际线首版（2026-10-23）
+
+已接正式主游戏别墅，门前转身看街道与远楼；不可进入的环境，不扩任务区域。复用 procedural-city 与 asset-library；新增6464面/27表面/2无阴影灯，25栋建筑基部局部地基。别墅相机900m、三面护栏与可选blocks_mantle守闸，其他地图默认不变。
+
+本轮组件103/0、地形97/0、正式任务与真实Player21/0、导出/来源141/0；正式建筑原灯光三图逐张观察。仅为外景首版，非最终写实美术、完整任务或Windows4060验收。观察场景 `scenes/dev/villa_city_context_preview.tscn` 需 `VILLA_CONTEXT_FORMAL=1`；默认是组件夹具。详细见 `docs/qa/villa-context/README.md`。
+
+
 入口依据：仓库根目录 `start-*.bat`、`scenes/labs/*.tscn`、PR 标题。**操作键位与实际画面未在沙箱验证**，以各 docs 为准。
 
 | PR | 功能 | 在哪看 | 入口 |
