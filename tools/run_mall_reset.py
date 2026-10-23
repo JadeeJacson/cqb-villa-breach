@@ -12,6 +12,7 @@ SUITES = {
     'menu_entry': 'MALL_MENU_ENTRY',
     'release_flow': 'MALL_RELEASE_FLOW',
     'production_entry': 'MALL_PRODUCTION_ENTRY',
+    'walkthrough': 'MALL_WALKTHROUGH',
 }
 def run(command, log, timeout=180, env=None):
     try:
@@ -49,7 +50,8 @@ def main():
                 'sources':{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in [
                     'scripts/world/mall_reset/mall_reset_runtime.gd','scripts/world/mall_reset/mall_reset_dressing.gd',
                     'scripts/world/mall_reset/mall_reset_interface.gd','scripts/world/mall_reset/mall_reset_records.gd',
-                    'scripts/world/mall_reset/mall_reset_floorplan.gd','scripts/world/mall_reset/terrazzo.gdshader',
+                    'scripts/world/mall_reset/mall_reset_floorplan.gd','scripts/world/mall_reset/terrazzo.gdshader','scripts/world/mall_reset/wall_finish.gdshader',
+                    'tests/mall_reset/walkthrough.gd',
                     'scripts/main.gd','scripts/ui/main_menu.gd',
                     'data/levels/mall_reset/mall_reset.level.json','data/levels/mall_reset/mall_reset.geometry.json']}}
     env = dict(os.environ)
@@ -57,7 +59,9 @@ def main():
         env[key] = str((args.logs/'isolated-user-data').resolve())
     all_ok = True
     for name,label in SUITES.items():
-        code, output = run([engine,'--headless','--fixed-fps','60','--path',str(ROOT),'--scene',f'res://tests/mall_reset/{name}.tscn'],args.logs/(name+'.log'),env=env)
+        command = [engine,'--headless','--fixed-fps','60','--path',str(ROOT),'--scene',f'res://tests/mall_reset/{name}.tscn']
+        if name=='production_entry':command += ['--','--mall']
+        code, output = run(command,args.logs/(name+'.log'),env=env)
         match = re.search(re.escape(label)+r' passed=(\d+) failed=(\d+)',output)
         errors = re.findall(r'(^|\n)(SCRIPT ERROR:|ERROR:)',output)
         warnings = re.findall(r'(^|\n)WARNING:',output)

@@ -199,6 +199,7 @@ func build(root: Node3D, level: Dictionary) -> Dictionary:
             box(props,Vector3(minf(3.0,(b[1]-b[0])*.5),.04,.18),center+Vector3(0,3.05,0),"led_warm",false)
 
     _identity(root,level,elevations)
+    _finish_interiors(root,level,elevations)
     var batches := batch_primitives(root)
     return {"compound_body_savings":compound_savings,"collision_shapes_preserved":true,"primitive_batches":batches,"instances":instances,"real_model_instances":real_instances,"collision_bodies":bodies-compound_savings,"primitive_meshes":meshes}
 
@@ -289,3 +290,93 @@ func _identity(root: Node3D, level: Dictionary, elevations: Dictionary) -> void:
             board.modulate = Color("f0eee1")
         if id in ["service_w","service_e"]:
             sign_at(root,"疏散梯 ↑   "+room.floor.to_upper()+"\n后勤区域 · 非营业通道",Vector3(x,y+2.3,b[2]+.15))
+
+## Final visual layer is deliberately collision-free and above/against existing fixtures.
+## Room/door geometry and the navigation source remain owned by the city export.
+func _finish_interiors(root: Node3D, level: Dictionary, elevations: Dictionary) -> void:
+    var brands := {
+        "1f.shop_wn":["衣 序 / THREAD","服饰 · 新季陈列","red"],
+        "1f.shop_ws":["日 常 / DAILY","便利零售 · 食品饮料","identity_1f"],
+        "1f.shop_en":["像 素 / PIXEL","数码体验 · 移动设备","screen_blue"],
+        "1f.shop_es":["栖 居 / NEST","家居陈设 · 日用生活","wood_light"],
+        "2f.shop_wn":["纸 间 / PAPER","阅读空间 · 文学艺术","identity_2f"],
+        "2f.shop_ws":["字 里 / READ","书店阅读区 · 安静阅览","identity_2f"],
+        "2f.shop_en":["步 履 / STRIDE","运动装备 · 城市户外","red"],
+        "2f.shop_es":["光 年 / LUMEN","文创礼品 · 设计收藏","screen_blue"],
+        "3f.shop_wn":["焙 时 / BAKE","面包烘焙 · 现制饮品","wood_light"],
+        "3f.shop_ws":["茶 叙 / TEA","茶饮 · 休憩空间","identity_2f"],
+        "3f.shop_en":["食 集 / TABLE","简餐 · 开放厨房","red"],
+        "3f.shop_es":["午 后 / NOON","咖啡 · 轻食","identity_1f"]}
+    for room: Dictionary in level.rooms:
+        var b: Array = room.bounds
+        var y: float = elevations[room.floor]
+        var x: float = (b[0]+b[1])*.5
+        var z: float = (b[2]+b[3])*.5
+        var id: String = room.id.get_slice(".",1)
+        var detail := Node3D.new()
+        detail.name = "Finish_"+room.id.replace(".","_")
+        detail.set_meta("mall_finish",true)
+        root.add_child(detail)
+        if id.begins_with("shop_"):
+            var west: bool = id in ["shop_wn","shop_ws"]
+            var wall_x: float = b[0]+.16 if west else b[1]-.16
+            var yaw: float = PI*.5 if west else -PI*.5
+            var inward: float = 1.0 if west else -1.0
+            var brand: Array = brands.get(room.id,[room.label,"仓储物流 · 内部作业","identity_b1"])
+            # Wall-mounted feature panels avoid the rear-door centreline.
+            for dz in [-3.6,3.6]:
+                box(detail,Vector3(.07,1.85,1.6),Vector3(wall_x,y+1.45,z+dz),brand[2],false)
+                var poster := sign_at(detail,brand[0]+"\n"+brand[1],Vector3(wall_x+inward*.055,y+1.5,z+dz),yaw)
+                poster.font_size = 30
+                poster.pixel_size = .004
+                poster.modulate = Color("f0eee1")
+            # Individual ceiling rafts and recessed-looking track lights, above 2.6m.
+            box(detail,Vector3(5.8,.12,6.6),Vector3(x,y+3.17,z),"metal_dark",false)
+            for dx in [-2.1,2.1]:
+                box(detail,Vector3(.11,.08,5.4),Vector3(x+dx,y+3.06,z),"black",false)
+                for dz in [-2.0,0.0,2.0]:
+                    box(detail,Vector3(.3,.12,.38),Vector3(x+dx,y+2.97,z+dz),"led_warm",false)
+            # Merchandise on existing wall fixtures, never a new floor obstruction.
+            if room.floor in ["1f","2f"]:
+                for dz in [-2.4,2.4]:
+                    for row in 3:
+                        for column in 4:
+                            var pos := Vector3(wall_x+inward*.46,y+.52+row*.4,z+dz-.6+column*.4)
+                            if room.id in ["1f.shop_en","2f.shop_es"]:
+                                box(detail,Vector3(.06,.22,.26),pos,"screen_blue",false)
+                            elif room.id in ["1f.shop_wn","2f.shop_en"]:
+                                box(detail,Vector3(.10,.28,.25),pos,"red" if column%2==0 else "beige",false)
+                            else:
+                                box(detail,Vector3(.12,.26,.19),pos,"wood_light" if column%2==0 else "white",false)
+        if id in ["gallery_n","gallery_s"]:
+            # A suspended architectural rhythm frames, rather than fills, the atrium.
+            for dx in [-9.0,-6.0,-3.0,0.0,3.0,6.0,9.0]:
+                box(detail,Vector3(.10,.20,4.8),Vector3(x+dx,y+3.10,z),"wood_light",false)
+            for dx in [-8.0,8.0]:
+                for leaf in 5:
+                    var foliage := MeshInstance3D.new()
+                    var mesh := SphereMesh.new()
+                    mesh.radius = .29
+                    mesh.height = .75
+                    mesh.radial_segments = 6
+                    mesh.rings = 3
+                    foliage.mesh = mesh
+                    foliage.material_override = material("identity_2f")
+                    detail.add_child(foliage)
+                    foliage.position = Vector3(x+dx+(leaf-2)*.24,y+1.64,z+1.65)
+                    foliage.rotation.z = (leaf-2)*.17
+                    meshes += 1
+        if id=="lobby":
+            # Directory high on the north fascia, leaving every doorway untouched.
+            var board := sign_at(detail,"南 门 / SOUTH GATE    "+room.floor.to_upper()+"\n3F 餐饮 · 管理室    2F 阅读 · 生活\n1F 零售 · 服务    B1 仓储 · 收货",Vector3(x,y+2.75,b[3]-.18),PI)
+            board.font_size = 28
+            board.pixel_size = .005
+        if id in ["service_w","service_e","service_turn"] or room.purpose=="stairwell":
+            var sign := sign_at(detail,"安 全 出 口 / EXIT  →\n"+room.floor.to_upper()+"  疏散楼梯 · 保持畅通",Vector3(x,y+2.4,b[2]+.18))
+            sign.font_size = 28
+            sign.pixel_size = .005
+            sign.modulate = Color("8bd8ab")
+        if room.id in ["3f.security","b1.shop_ws"]:
+            var task := sign_at(detail,"管理办公室 · 行动目标" if room.floor=="3f" else "收货仓储 · 行动目标",Vector3(x,y+2.6,b[3]-.2))
+            task.font_size = 32
+            task.pixel_size = .005

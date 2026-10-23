@@ -8,7 +8,7 @@ func check(ok: bool,label: String) -> void:
 func _ready() -> void:call_deferred("run",get_tree())
 func run(tree: SceneTree) -> void:
     reparent(tree.root)
-    GameState.mission = 3
+    GameState.mission = 0
     GameState.auto_start = true
     GameState.with_buddy = true
     GameState.difficulty = 2
@@ -20,6 +20,7 @@ func run(tree: SceneTree) -> void:
     while not tree.current_scene is Runtime:await tree.process_frame
     var runtime: Node3D = tree.current_scene
     if not runtime.build_finished:await runtime.built
+    check(Engine.has_meta("mall_cli_consumed") and GameState.mission==3,"native --mall flag selects mall from default settings exactly once")
     check(runtime.nav_ready and runtime.use_game_settings,"normal mall selection routes to reset not old builder")
     check(runtime.enemies.size()==14 and runtime.buddy!=null,"hard mode and buddy settings honored")
     check(not runtime.daily_key.is_empty() and runtime.encounter_seed==77889,"daily identity and seed preserved")
@@ -33,5 +34,15 @@ func run(tree: SceneTree) -> void:
     check(runtime.in_menu and runtime.player==null and runtime.interface.menu!=null,"return to menu has no live player or combat")
     check(not tree.paused,"menu scene is not stranded paused")
     check(runtime.interface.menu._sel_values[0].text.contains("商场"),"normal action selector remains on mall")
+    GameState.mission = 0
+    GameState.auto_start = false
+    check(tree.change_scene_to_file("res://scenes/main.tscn")==OK,"mall launcher allows selecting another map")
+    await tree.scene_changed
+    var main: Node3D = tree.current_scene
+    if main is Runtime:
+        check(false,"consumed --mall flag must not force another mall load")
+    else:
+        while not main.level_ready:await tree.process_frame
+        check(main.menu!=null and GameState.mission==0,"consumed launcher flag does not trap user in mall")
     print("MALL_PRODUCTION_ENTRY passed=%d failed=%d" % [passed,failed])
     AudioManager.request_quit(0 if failed==0 else 1)

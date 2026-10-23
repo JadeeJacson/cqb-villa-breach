@@ -36,14 +36,15 @@ func _draw() -> void:
         var height: float = elevations[floor_index].elevation
         if absf(a.y-height)>.5:continue
         draw_line(point(a.x,a.z),point(b.x,b.z),Color("87c6ba"),3)
-    for id in ["mall.a.office","mall.a.evidence","mall.a.exit"]:
-        var at: Vector3 = runtime.anchor(id)
+    for objective: Dictionary in objectives():
+        var at: Vector3 = runtime.anchor(objective.id)
         var y: float = runtime.level.floors[floor_index].elevation
         if absf(at.y-y)>.5:continue
         var pos := point(at.x,at.z)
-        draw_circle(pos,6,Color("efd18b"))
-        var caption := "任务：南广场撤离" if id=="mall.a.exit" else ("任务：管理室记录" if id=="mall.a.office" else "任务：仓储账本")
-        draw_string(font,Vector2(22,60),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("efd18b"))
+        var tone := Color("83b8a8") if objective.done else Color("efd18b")
+        draw_circle(pos,6,tone)
+        draw_arc(pos,10,0,TAU,24,tone,1.5)
+        draw_string(font,Vector2(22,60),objective.caption,HORIZONTAL_ALIGNMENT_LEFT,-1,16,tone)
     if runtime.player!=null:
         var p: Vector3 = runtime.player.position
         var height: float = runtime.level.floors[floor_index].elevation
@@ -53,4 +54,15 @@ func _draw() -> void:
             var forward := Vector2(-sin(runtime.player.rotation.y),-cos(runtime.player.rotation.y))
             draw_line(pos,pos+forward*18,Color.WHITE,3)
     draw_string(font,Vector2(22,20),ORDER[floor_index].to_upper()+"  楼层示意 · 非施工图",HORIZONTAL_ALIGNMENT_LEFT,-1,20,ACCENT[floor_index])
-    draw_string(font,Vector2(22,460),"白点：你的位置   金点：任务点   青线：连接口   蓝区：东西疏散梯",HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("dbe2df"))
+    draw_string(font,Vector2(22,460),"白点：你的位置   金点：待办 / 绿点：已完成   青线：连接口   蓝区：东西疏散梯",HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("dbe2df"))
+
+## Shared by rendering and regression: collected evidence must not look outstanding.
+func objectives() -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    for id in ["mall.a.office","mall.a.evidence","mall.a.exit"]:
+        var exit: bool = id=="mall.a.exit"
+        var done: bool = runtime.collected==2 and runtime.hostiles_remaining()==0 if exit else runtime._taken.has(id)
+        var caption: String = "南广场撤离" if exit else ("管理室记录" if id=="mall.a.office" else "仓储账本")
+        caption += (" · 可撤离" if done else " · 尚未解锁") if exit else (" · 已收集" if done else " · 待收集")
+        result.append({"id":id,"done":done,"caption":caption})
+    return result

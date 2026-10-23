@@ -28,6 +28,7 @@ var stats: Dictionary = {}
 var collected := 0
 var mission_over := false
 var mission_won := false
+var ammo_hud: Label
 var hud: Label
 var world: Node3D
 var _start_ms := 0
@@ -70,6 +71,9 @@ static func vec(a: Array) -> Vector3:
     return Vector3(a[0],a[1],a[2])
 
 func _build() -> void:
+    # Present the loading HUD before synchronous structure/import work.
+    await get_tree().process_frame
+    await get_tree().process_frame
     var sources: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/environment/mall_reset/reused/source-manifest.json"))
     if not sources is Dictionary or not sources.has("files"):
         _fail("Missing source asset manifest")
@@ -115,6 +119,10 @@ func _build() -> void:
         m.albedo_color = Color("d5d0bf") if key.begins_with("wall") else Color("768087")
         m.roughness = .85
         builder.materials[key] = m
+    var wall_material := ShaderMaterial.new()
+    wall_material.shader = preload("res://scripts/world/mall_reset/wall_finish.gdshader")
+    builder.materials.wall_ext = wall_material
+    builder.materials.wall_int = wall_material
     var floor_material := ShaderMaterial.new()
     floor_material.shader = preload("res://scripts/world/mall_reset/terrazzo.gdshader")
     builder.materials.slab = floor_material
@@ -240,6 +248,7 @@ func _spawn_actors() -> void:
     for id in ["mall.a.office","mall.a.evidence"]:
         var item := Evidence.new()
         item.setup("管理办公室记录" if id=="mall.a.office" else "地下仓储账本",anchor(id)+Vector3.UP*.25)
+        item.set_meta("mall_objective_id",id)
         add_child(item)
         evidence.append(item)
     EventBus.evidence_taken.connect(_on_evidence_taken)
@@ -266,6 +275,7 @@ func _spawn_actors() -> void:
 func _on_evidence_taken(item: Evidence) -> void:
     if mission_over or not evidence.has(item) or _taken.has(item.get_instance_id()):return
     _taken[item.get_instance_id()] = true
+    _taken[item.get_meta("mall_objective_id","")] = true
     collected += 1
 
 func hostiles_remaining() -> int:
@@ -293,10 +303,17 @@ func _process(delta: float) -> void:
         if player.is_dead: finish(false)
         elif can_extract(player.global_position): finish(true)
     var floor_label := "B1" if player.position.y < -1.6 else ("1F" if player.position.y<2.1 else ("2F" if player.position.y<6.3 else "3F"))
-    hud.text = "商场重制 · "+floor_label+"  HP %d\n" % player.hp
-    hud.text += "管理室 3F / 仓储 B1：证物 %d/2  待处理嫌犯 %d\n" % [collected,hostiles_remaining()]
-    hud.text += "击毙或上铐全部嫌犯、收集两份证物后，返回南广场东侧撤离\n"
-    hud.text += "WASD 移动 · F 交互 · F1/F2 队友跟随/待命 · M 楼层图 · Esc 暂停 · F3 性能 · F5 战术 · F6 重试 · F9 菜单\n"+player.current_interact_text
+    if player.weapon_mgr!=null:
+        var weapon = player.weapon_mgr.current()
+        ammo_hud.text = "%02d  /  %d 匣\n%s" % [weapon.ammo_in_mag,weapon.mags_remaining(),"换弹中…" if weapon.is_reloading else "R 换弹 · 滚轮切换"]
+    hud.text = "南门商场  /  %s   HP %d   %02d:%02d\n" % [floor_label,player.hp,int(elapsed)/60,int(elapsed)%60]
+    hud.text += "证物 %d/2  ·  待处理嫌犯 %d\n" % [collected,hostiles_remaining()]
+    if collected==2 and hostiles_remaining()==0:
+        hud.text += "区域已控制 → 返回 1F 南广场东侧撤离\n"
+    else:
+        hud.text += "目标：3F 管理室记录 / B1 仓储账本 · 控制全部嫌犯\n"
+    hud.text += "F 交互  ·  F1/F2 队友  ·  M 楼层图  ·  Esc 帮助/暂停"
+    if not player.current_interact_text.is_empty():hud.text += "\n"+player.current_interact_text
     if mission_over: hud.text += "\n"+("任务完成" if mission_won else "任务失败")+" · F6 重新开始"
 
 func finish(won: bool) -> void:
@@ -330,8 +347,9 @@ func _make_hud() -> void:
     add_child(canvas)
     hud = Label.new()
     hud.position = Vector2(18,18)
+    hud.text = "正在构建商场与四层导航，请稍候…"
     hud.add_theme_font_override("font",load("res://fonts/NotoSansSC-Regular.ttf"))
-    hud.add_theme_font_size_override("font_size",19)
+    hud.add_theme_font_size_override("font_size",17)
     hud.add_theme_color_override("font_shadow_color",Color.BLACK)
     hud.add_theme_constant_override("shadow_offset_x",2)
     hud.add_theme_constant_override("shadow_offset_y",2)
@@ -339,6 +357,13 @@ func _make_hud() -> void:
     hud.add_theme_color_override("font_outline_color",Color("101820"))
     hud.add_theme_constant_override("outline_size",6)
     canvas.add_child(hud)
+    ammo_hud = Label.new()
+    hud.add_child(ammo_hud)
+    ammo_hud.position = Vector2(1010,620)
+    ammo_hud.add_theme_font_size_override("font_size",20)
+    ammo_hud.add_theme_font_override("font",load("res://fonts/NotoSansSC-Regular.ttf"))
+    ammo_hud.add_theme_color_override("font_outline_color",Color("101820"))
+    ammo_hud.add_theme_constant_override("outline_size",6)
 func _lighting() -> void:
     var env := WorldEnvironment.new()
     env.name = "MallEnvironment"

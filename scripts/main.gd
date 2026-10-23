@@ -35,6 +35,10 @@ var _menu_time := 0.0
 
 func _ready() -> void:
     level_ready = false
+    # Opt-in native mall launcher; default villa selection and saved settings stay untouched.
+    if "--mall" in OS.get_cmdline_user_args() and not Engine.has_meta("mall_cli_consumed"):
+        Engine.set_meta("mall_cli_consumed",true)
+        GameState.mission = 3
     if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args():
         Engine.set_meta("mall_reset_launch",true)
         Engine.set_meta("mall_reset_show_menu",not GameState.auto_start and not "--auto" in OS.get_cmdline_user_args())

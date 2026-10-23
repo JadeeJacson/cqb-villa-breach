@@ -40,4 +40,4 @@ func _ready() -> void:
         var err := get_viewport().get_texture().get_image().save_png(output+"/"+view[0]+".png")
         if err!=OK: push_error("Capture failed");get_tree().quit(1);return
         print("CAPTURED ",view[0])
-    get_tree().quit()
+    AudioManager.request_quit()
