@@ -36,6 +36,7 @@ const SIGHT_MASK := 1 | 4 | 8 | 64
 ## `_clear_at()`（自救探位）用这一条 —— 挡在他前面的人形确实是要侧身让开的对象。
 const MOVE_MASK := 1 | 2 | 4 | 8
 const Ai = preload("res://scripts/ai/ai_common.gd")
+var _stair_hop := preload("res://scripts/ai/stair_stall_hop.gd").new()
 ## 净空口径又和这两个不同：选点位问的是"这块地有没有墙/家具/门板"，**不含任何角色层**。
 ## 含了 2 的话，玩家站在哪儿哪儿就"不净空"——实测过这条：占区永远选不出点位，只会退回到站圆心。
 ## （1 = 墙/楼板/家具，4 = 门板；见 `level_builder.gd:209` 与 `door.gd:104`）
@@ -988,6 +989,7 @@ func _yield_side(dir: Vector3) -> float:
 
 func _move_nav(speed: float, delta: float) -> void:
     if _door_retreat_left > 0.0:
+        _stair_hop.pause()
         _door_retreat_left = maxf(0.0,_door_retreat_left-delta)
         if not Ai.step_door_retreat(self,_door_retreat_dir,_door_retreat_origin,speed,delta):
             _door_retreat_left = 0.0
@@ -1029,6 +1031,15 @@ func _move_nav(speed: float, delta: float) -> void:
     if us["has_override"]:
         want = us["want_override"]
 
+    var hop: Dictionary = _stair_hop.step(self, dir, speed, delta, not is_dead and not is_downed)
+    if hop.active:
+        want = hop.want
+    if hop.launch:
+        velocity.y = _stair_hop.JUMP_SPEED
+        _unstuck = 0.0
+        _stuck_total = 0.0
+        _avoid_stall = 0.0
+
     velocity.x = want.x
     velocity.z = want.z
     velocity.y -= GRAVITY * delta
@@ -1062,6 +1073,7 @@ func _clear_at(from: Vector3, side: Vector3) -> float:
 
 
 func _decelerate(delta: float) -> void:
+    _stair_hop.pause()
     # 不往哪走了就把「想去」一起清掉：nav.velocity 留着上一帧的方向，
     # 站着等玩家的队友会在观察账里被读成「想走却走不动」的冻住（实测 2.63s 就是这么来的）
     _nav.velocity = Vector3.ZERO
