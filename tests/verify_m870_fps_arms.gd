@@ -1,4 +1,5 @@
 extends Node3D
+const Geometry=preload("res://tests/support/m870_geometry.gd")
 const Machine=preload("res://scripts/fps/shotgun/m870_action_machine.gd")
 var checks:=0
 var failed:=0
@@ -7,6 +8,8 @@ var d
 var max_contact:=0.0
 var max_step:=0.0
 var _previous:Dictionary={}
+var min_depth:=100.0
+var phase_steps:Dictionary={}
 func check(ok:bool,label:String) -> void:
     checks+=1
     if not ok:failed+=1;print("[FAIL] ",label)
@@ -18,6 +21,7 @@ func _run() -> void:
     actor.set_process(false);actor.set_physics_process(false);actor.set_process_unhandled_input(false)
     var wm:=actor.weapon_mgr
     wm.set_process(false);wm.set_process_unhandled_input(false);wm.vm.set_process(false)
+    wm.vm.vm_cam.global_transform=actor.cam.global_transform
     for director in [wm.rifle_director,wm.m870_director]:
         if director!=null:director.set_process(false)
     wm._commit_switch(1)
@@ -81,6 +85,17 @@ func _run() -> void:
     d.input_source=func(a):return a=="aim"
     _advance(0.5)
     check(d.sm.ads>0.999,"ADS reaches optical pose")
+    var aperture:Node3D=d.weapon._m870.optic.find_child("OPTIC_Aperture",true,false)
+    var screen:Vector2=d.rig.vm_cam.unproject_position(aperture.global_position)
+    var center:Vector2=d.rig.vm_cam.get_viewport().get_visible_rect().size*0.5
+    print("OPTIC_SCREEN ",screen," center=",center," aperture=",d.rig.vm_cam.to_local(aperture.global_position))
+    check(screen.distance_to(center)<0.5,"actual optic center within half pixel")
+    check(not Geometry.source_blocks_optical_axis(d.weapon._m870,aperture.global_position),"actual source triangles clear optical axis")
+    check(Geometry.muzzle_gap(d.weapon._m870,d.weapon._muzzle)<0.001,"effect muzzle on real barrel end")
+    check(d.sm.request("fire"),"ADS fire starts")
+    _advance(0.4)
+    check(d.sm.ads>0.999,"pump preserves ADS while aim held")
+    _advance(0.6)
     d.input_source=func(_a):return false
     actor._sprinting=true;_advance(0.5)
     check(d.sm.sprint_w>0.99 and d.sm.ads<0.001,"sprint lowers ADS")
@@ -88,6 +103,9 @@ func _run() -> void:
     check(d.view.solver_failures.is_empty(),"reachable rotation-only IK: "+str(d.view.solver_failures.slice(0,4)))
     check(max_contact<0.002,"wrist contact under 2mm: "+str(max_contact))
     print("M870_METRICS contact_m=",max_contact," wrist_step_m=",max_step)
+    check(min_depth>d.rig.vm_cam.near,"full stock clears near plane across sampled actions: "+str(min_depth))
+    print("M870_PHASE_STEPS ",phase_steps)
+    _interrupt_contract()
     _rate_contract()
     _finish()
 func _advance(seconds:float) -> void:
@@ -98,13 +116,42 @@ func _advance(seconds:float) -> void:
         for side in ["L","R"]:
             max_contact=maxf(max_contact,float(d.view.contact_error[side]))
             var w:Vector3=d.view.goals[side].origin
-            if _previous.has(side):max_step=maxf(max_step,w.distance_to(_previous[side]))
+            if _previous.has(side):
+                var distance:float=w.distance_to(_previous[side])
+                max_step=maxf(max_step,distance)
+                var phase:String=d.sm.phase
+                if distance>float(phase_steps.get(phase,0)):phase_steps[phase]=distance
             _previous[side]=w
+        for mesh in d.weapon._m870.source.find_children("*","MeshInstance3D",true,false):
+            if not mesh.visible:continue
+            var bounds:AABB=mesh.get_aabb()
+            for corner in 8:
+                var point:=bounds.position+Vector3(bounds.size.x if corner&1 else 0.0,bounds.size.y if corner&2 else 0.0,bounds.size.z if corner&4 else 0.0)
+                min_depth=minf(min_depth,-d.rig.vm_cam.to_local(mesh.to_global(point)).z)
         var sk:Skeleton3D=d.view.skeleton
         var intact:=true
         for b in sk.get_bone_count():
             intact=intact and sk.get_bone_pose_position(b).is_equal_approx(d.view.baseline_positions[b]) and sk.get_bone_pose_scale(b).is_equal_approx(d.view.baseline_scales[b])
         check(intact,"unchanged bone positions/scales")
+func _interrupt_contract() -> void:
+    for at in [0.1,0.28,0.50,0.75,0.77,0.96,1.40]:
+        d.sm.cancel();d._session+=1
+        d.weapon.ammo_in_mag=1;d.weapon.mags.assign([2]);d.weapon.m870_needs_pump=false
+        d.weapon.start_reload() # Public Weapon API must delegate; no legacy timer commit.
+        _advance(at)
+        var committed:int=d.weapon.ammo_in_mag
+        check(d.weapon.ammo_in_mag+d.weapon.reserve_rounds()==3,"conservation before cancel at "+str(at))
+        d.sm.cancel(true);d.weapon.is_reloading=false
+        d.weapon._finish_reload() # Counterexample: old whole-mag entry may not transfer rounds.
+        d.weapon.update(10.0,0.0,true)
+        check(d.weapon.ammo_in_mag==committed,"no deferred timer/legacy commit after cancellation at "+str(at))
+        check(d.view.shell==null or not d.view.shell.visible,"cancel hides held shell")
+        d.sm.dead=false
+    d.sm.cancel();d.weapon.ammo_in_mag=6;d.weapon.mags.assign([1])
+    check(not d.sm.request("reload"),"full tube rejects loading")
+    d.weapon.ammo_in_mag=1;d.weapon.mags.clear()
+    check(not d.sm.request("reload"),"no reserve rejects loading")
+
 func _rate_contract() -> void:
     for hz in [4,30,60,144,240]:
         var m=Machine.new();var state:={"ammo":0,"reserve":3,"ready":false,"commits":0,"locks":0}

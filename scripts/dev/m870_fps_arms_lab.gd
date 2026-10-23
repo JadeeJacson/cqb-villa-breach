@@ -41,8 +41,10 @@ func _capture() -> void:
     for i in 60:_step(1.0/60.0)
     d.input_source=func(_a):return false
     d.sm.request("reload")
-    for i in 37:_step(1.0/60.0)
+    for i in 25:_step(1.0/60.0)
     actor.cam.fov=GameState.fov
+    await _save("shell-draw")
+    for i in 13:_step(1.0/60.0)
     await _save("shell-port")
     for i in 150:_step(1.0/60.0)
     for action in ["inspect","interact","throw","melee"]:

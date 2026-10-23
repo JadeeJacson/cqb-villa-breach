@@ -108,7 +108,9 @@ func _event(kind:String,payload:Dictionary) -> void:
             var spread:float=lerpf(weapon.data.spread_hip_deg,weapon.data.spread_ads_deg,sm.ads)
             spread+=clampf(player.velocity.length()*0.25,0,2.2)
             if not player.is_on_floor():spread+=2.5
-            if weapon.try_fire(spread):fx.fire(Vector2.ZERO,sm.ads)
+            if weapon.try_fire(spread):
+                fx.fire(Vector2.ZERO,sm.ads)
+                view.pipe.on_shot(Vector2.ZERO,sm.ads)
         "load_started":
             if weapon.ammo_in_mag==0:weapon.m870_needs_pump=true
         "shell_insert":

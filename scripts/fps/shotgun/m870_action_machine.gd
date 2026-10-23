@@ -81,7 +81,7 @@ func step(dt: float, inp: Dictionary) -> void:
 func _tick() -> void:
     var sprint:=bool(inputs.get("sprint",false)) and not bool(inputs.get("ads",false))
     sprint_w=move_toward(sprint_w,1.0 if sprint and phase=="idle" else 0.0,STEP*8)
-    ads=move_toward(ads,1.0 if phase=="idle" and bool(inputs.get("ads",false)) and not sprint else 0.0,STEP/0.19)
+    ads=move_toward(ads,1.0 if phase in ["idle","fire","pump"] and bool(inputs.get("ads",false)) and not sprint else 0.0,STEP/0.19)
     if phase=="idle":return
     ticks+=1
     var t:=ticks*STEP

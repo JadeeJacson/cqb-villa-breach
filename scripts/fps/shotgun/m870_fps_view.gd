@@ -108,6 +108,9 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
     if phase=="melee":
         overlay.origin*=float(profile.melee_overlay_gain)
         overlay.basis=Basis.IDENTITY.slerp(overlay.basis,float(profile.melee_overlay_gain))
+    if phase=="throw":
+        overlay.origin*=0.25
+        overlay.basis=Basis.IDENTITY.slerp(overlay.basis,0.25)
     var load_weight:=0.0
     if phase=="load_begin":load_weight=smoothstep(0,1,p)
     elif phase=="shell":load_weight=1.0
@@ -117,6 +120,10 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
     var load_xf:=Transform3D(roll,pivot-roll*pivot+Vector3(0,0.015,0)*load_weight)
     model.transform=overlay*base*load_xf
     var actions:=Actions.sample({"a":snap.get("action",0),"p":p})
+    var load_contact:=Vector3.ZERO
+    if phase in ["load_begin","shell","load_end"]:
+        Hands.open_hand(skeleton,"L",0.30)
+        load_contact=_pinch_local()
     for side in ["R","L"]:
         var anchor:Node3D=weapon.anchor("WPN_Grip_R" if side=="R" else "WPN_Support_L")
         var target:Vector3=anchor.global_position
@@ -127,15 +134,18 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
         if side=="L" and phase in ["load_begin","shell","load_end"]:
             var pouch:=Transform3D(goal.basis,to_global(_vec(profile.shell_pouch_wrist_m)))
             var port:Vector3=weapon.anchor("WPN_ShellLoadPort").global_position
-            var insert:=Transform3D(goal.basis,port-weapon.global_basis*Vector3(0.018,0.045,0.008)-basis*(palms[side] as Vector3))
+            var insertion:=smoothstep(0.34,0.48,t) if phase=="shell" else 0.0
+            var load_palm:=port+weapon.global_basis*Vector3(-0.012,-0.022,lerpf(0.02,-0.035,insertion))
+            var insert:=Transform3D(goal.basis,load_palm-basis*load_contact)
             if phase=="load_begin":goal=_blend(goal,pouch,smoothstep(0,1,p))
             elif phase=="load_end":goal=_blend(pouch,goal,smoothstep(0,1,p))
             elif t<0.34:goal=_blend(pouch,insert,smoothstep(0.08,0.34,t))
             elif t<0.48:goal=insert
             else:goal=_blend(insert,pouch,smoothstep(0.48,0.62,t))
-            Hands.open_hand(skeleton,"L",0.30)
         elif actions.has(side):
             goal=Actions.apply_goal(self,goal,actions[side]);Hands.open_hand(skeleton,side,float(actions[side].get("open",0)))
+            if phase=="throw" and side=="R":
+                goal.origin+=global_basis*Vector3(0.14,0.10,0.04)*sin(PI*p)
         if phase=="fire" and side=="R":Hands.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],[12.0,18.0,12.0],1.0-smoothstep(0.08,0.16,t))
         if _recover_t<0.12 and _recover.has(side):goal=_blend(_recover[side],goal,smoothstep(0,0.12,_recover_t))
         goals[side]=goal;_last_goals[side]=goal
@@ -151,7 +161,8 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
         if shell.visible:
             var wrist:=IK.world(skeleton,skeleton.find_bone("wrist.L"))
             var shell_basis:Basis=weapon.global_basis*Basis(Vector3.UP,PI/2)
-            shell.global_transform=Transform3D(shell_basis,wrist*(palms["L"] as Vector3)-shell_basis*Vector3(0.031,0,0))
+            shell.global_transform=Transform3D(shell_basis,wrist*_pinch_local()-shell_basis*Vector3(0.031,0,0))
+    grenade.material_override.albedo_color=Color("70765b") if prop_kind=="frag" else Color("9da1a6")
     grenade.visible=bool(actions.get("prop",false))
     if grenade.visible:grenade.global_transform=IK.world(skeleton,skeleton.find_bone("wrist.R"))*Transform3D(Basis.IDENTITY,palms["R"])
     if weapon.optic!=null:weapon.optic.camera=camera;weapon.optic.update_optic()
@@ -161,3 +172,10 @@ static func _blend(a:Transform3D,b:Transform3D,k:float) -> Transform3D:
 
 static func _vec(a:Array) -> Vector3:
     return Vector3(float(a[0]),float(a[1]),float(a[2]))
+
+## Socket derived from current thumb/index distal bones, not the metacarpal centroid.
+func _pinch_local() -> Vector3:
+    var w:=IK.world(skeleton,skeleton.find_bone("wrist.L"))
+    var thumb:=IK.world(skeleton,skeleton.find_bone("finger1-3.L")).origin
+    var index:=IK.world(skeleton,skeleton.find_bone("finger2-3.L")).origin
+    return w.affine_inverse()*((thumb+index)*0.5)
