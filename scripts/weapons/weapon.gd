@@ -9,6 +9,8 @@ extends Node3D
 
 ## 不写 class_name（headless 的全局类表可能没更新），跨文件一律 preload
 const GunKit = preload("res://scripts/weapons/gun_kit.gd")
+const M870Model = preload("res://scripts/weapons/m870_model.gd")
+var _m870: Node3D
 
 var data: WeaponData
 var ammo_in_mag := 0
@@ -85,6 +87,34 @@ func _build_model() -> void:
     add_child(_model)
 
     # 零件 / 材质 / 挂点全在 gun_kit 的表里；本文件只管把三个锚点节点放上去。
+    if data.id == "m870":
+        _m870 = M870Model.new()
+        _m870.name = "M870_UserModel"
+        _model.add_child(_m870)
+        if not _m870.build():
+            # Missing production assets must fail visibly, never masquerade as a placeholder.
+            push_error("M870 model setup failed: " + _m870.failure)
+            return
+        _m870.eject_requested.connect(_eject_m870_casing)
+        _muzzle = _m870.anchor("WPN_Muzzle")
+        _port = _m870.anchor("WPN_EjectionPort")
+        _sight = Node3D.new()
+        _sight.name = "M870_AimReference"
+        _model.add_child(_sight)
+        if data.optic == WeaponData.OPTIC_DOT:
+            if not _m870.install_dot():
+                push_error("M870 optic setup failed: " + _m870.failure)
+                return
+            _m870.optic.camera = _rig.vm_cam if _rig != null else _cam
+            var aperture: Node3D = _m870.optic.find_child("OPTIC_Aperture", true, false)
+            _sight.position = _model.to_local(aperture.global_position)
+        else:
+            # Preserve the shipped scope choice; no shared magnified optic exists yet.
+            _sight.position = _model.to_local(_m870.anchor("WPN_LegacyScopeCenter").global_position)
+            _build_optic()
+        GunKit.adopt(_m870)
+        visible = false
+        return
     GunKit.build(data.model_kind, _model)
     # 配件件在锚点之前挂：装了抑制器之后，"看得见的那截前端"就是抑制器口
     GunKit.build_accessories(bool(data.suppressed), _model, data.model_kind)
@@ -137,6 +167,10 @@ func _update_optic(ads_amount: float) -> void:
 #  开火
 # ============================================================
 
+func _eject_m870_casing() -> void:
+    Effects.eject_casing(_port.global_position, _port.global_basis.x, true)
+
+
 func can_fire() -> bool:
     return not is_reloading and _fire_cd <= 0.0 and ammo_in_mag > 0
 
@@ -183,8 +217,11 @@ func try_fire(spread_deg: float) -> bool:
             data.recoil_horiz * (1.0 if randf() > 0.5 else -1.0) * randf_range(0.5, 1.3))
     if not bool(data.suppressed):   # 消音器：不出枪口火光、不亮焰光灯
         Effects.muzzle_flash(muzzle_world)
-    Effects.eject_casing(_port.global_position, global_transform.basis.x,
-            GunKit.big_casing(data.model_kind))
+    if _m870 != null:
+        _m870.begin_cycle()
+    else:
+        Effects.eject_casing(_port.global_position, global_transform.basis.x,
+                GunKit.big_casing(data.model_kind))
     return true
 
 
@@ -412,6 +449,8 @@ func _pick_mag() -> int:
 # ============================================================
 
 func update(delta: float, ads_amount: float, is_current: bool) -> void:
+    if _m870 != null:
+        _m870.tick(delta)
     if _fire_cd > 0.0:
         _fire_cd -= delta
     _kick = lerpf(_kick, 0.0, delta * 12.0)

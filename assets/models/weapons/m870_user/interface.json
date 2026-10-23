@@ -1,0 +1,111 @@
+{
+  "interface_version": "m870-user-v1",
+  "unit": "meter",
+  "forward": "-Z",
+  "source_scene": "m870.glb",
+  "source_rotation_y_degrees": 90,
+  "anchors": {
+    "WPN_Grip_R": {
+      "parent": "WPN_Body",
+      "position": [
+        -0.0,
+        -0.06,
+        0.025
+      ]
+    },
+    "WPN_Support_L": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        -0.04,
+        -0.35
+      ]
+    },
+    "WPN_Muzzle": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0,
+        -0.742
+      ]
+    },
+    "WPN_EjectionPort": {
+      "parent": "WPN_Body",
+      "position": [
+        0.021,
+        -0.018,
+        -0.14
+      ]
+    },
+    "WPN_OpticSocket": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.019,
+        -0.135
+      ]
+    },
+    "WPN_StockContact": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        -0.1,
+        0.302
+      ]
+    },
+    "WPN_SightRear": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.0248,
+        -0.092
+      ]
+    },
+    "WPN_SightFront": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.0248,
+        -0.72
+      ]
+    },
+    "WPN_ShellLoadPort": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        -0.044,
+        -0.09
+      ]
+    },
+    "WPN_LegacyScopeCenter": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.054,
+        -0.09
+      ]
+    }
+  },
+  "capabilities": {
+    "detachable_magazine": "not_applicable: tube-fed; existing Weapon reserve contract preserved",
+    "pump": "rigid_forend_and_rings",
+    "bolt": "not_applicable: no separate visible bolt mesh in supplied source",
+    "optic": "shared sq02_thinframe; legacy scope remains explicitly supported",
+    "hands": "not_integrated: legacy shotgun view has no skinned hands",
+    "reload": "legacy Weapon magazine settlement preserved; no tube shell animation claim"
+  },
+  "motion": {
+    "pump_travel_m": 0.055,
+    "pump_duration_s": 0.7,
+    "pump_start_s": 0.1,
+    "pump_rear_s": 0.34,
+    "pump_end_s": 0.64,
+    "eject_s": 0.34,
+    "trigger_radians": 0.38
+  },
+  "source_rest_repairs": [
+    "MagazineCap initial X .496 -> .466 (source exported in cap-off pose)",
+    "Trigger initial Z rotation -.38 -> 0 (source exported pulled)",
+    "Hide four ammunition demo meshes; not part of carried gun"
+  ]
+}
