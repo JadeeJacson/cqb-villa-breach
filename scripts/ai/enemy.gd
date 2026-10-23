@@ -2469,7 +2469,7 @@ func take_damage(amount: float, is_head: bool, from_pos: Vector3, attacker: Node
             if not out_of_fight():
                 _surrender()
             return
-        _die(is_head)
+        _die(is_head, part, impact, from_pos)
         return
 
     # 腿／胳膊中弹：伤不致命，但人会站不住直接举手
@@ -2508,9 +2508,16 @@ func apply_stun(t: float) -> void:
     _stun_timer = maxf(_stun_timer, t)
 
 
-func _die(is_head: bool) -> void:
+func _die(is_head: bool, part: String = "", impact: Dictionary = {}, from_pos: Vector3 = Vector3.ZERO) -> void:
+    if state==State.DEAD:return
     _cancel_weapon_pickup("dead")
     _rig.cancel_restraint()
+    var hit_position:Vector3=impact.get("position",_rig.point_of("Head" if is_head else "Chest"))
+    if not hit_position.is_finite():hit_position=_rig.point_of("Chest")
+    var hit_direction:Vector3=impact.get("direction",global_position-from_pos)
+    if not hit_direction.is_finite() or hit_direction.length_squared()<.000001:hit_direction=-global_basis.z
+    var death_seed:=int(impact.get("shot_id",hash(str(get_path())+":"+str(part)+":"+str(is_head))))
+    var presented:bool=_rig.present_death(hit_position,hit_direction,part,is_head,death_seed,from_pos if part=="grenade" else null)
     state = State.DEAD
     collision_layer = 0
     collision_mask = 0
@@ -2523,22 +2530,19 @@ func _die(is_head: bool) -> void:
     # 手里的枪要掉在地上（制作人的第 6 条）：枪挂在 _visual 下面，以前只把身体按倒，
     # 于是它停在离地约 0.4m 的持枪姿态上 —— 看着像尸体旁边悬着一把枪。
     # 注意要在倒地补间开始**之前**取变换，否则复制出来的是已经躺平的姿势。
-    if _gun != null and _gun.visible:
+    if not presented and _gun != null and _gun.visible:
         _drop_weapon_visual()
         _gun.visible = false
 
-    # 倒地。先摆姿势再转根节点：手足收拢，转躺平时才不会像一根棍子砸下去。
-    _rig.set_pose_named("downed")
-    var dir_sign := 1.0 if randf() > 0.5 else -1.0
-    var tw := create_tween()
-    tw.set_parallel(true)
-    tw.tween_property(_visual, "rotation:x", deg_to_rad(-90) * dir_sign, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-    # 躺平后身体是绕脚底这个原点转的，横截面正好压在楼板中间：抬半个身位让它躺在板面上。
-    # 原来这里是 -0.72（往下压），一层楼板才 0.2 厚 —— 一楼的尸体会从地下室天花板里露出来。
-    tw.tween_property(_visual, "position:y", 0.12, 0.35)
-
-    # 等倒地过渡完成后读取骨骼挂点，不用站立脚底原点，也不依赖未来布娃娃。
-    tw.chain().tween_callback(_finish_blood_pool)
+    if not presented:
+        # Legacy fallback remains available if a production presenter rejects setup.
+        _rig.set_pose_named("downed")
+        var dir_sign := 1.0 if randf() > 0.5 else -1.0
+        var tw := create_tween()
+        tw.set_parallel(true)
+        tw.tween_property(_visual, "rotation:x", deg_to_rad(-90) * dir_sign, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+        tw.tween_property(_visual, "position:y", 0.12, 0.35)
+        tw.chain().tween_callback(_finish_blood_pool)
 
     if is_head:
         AudioManager.play_2d("kill_confirm", -6.0)

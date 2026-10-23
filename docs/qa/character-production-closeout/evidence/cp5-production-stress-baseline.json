@@ -1,0 +1,101 @@
+[
+  {
+    "default_ttl_seconds": 120,
+    "handoff": {
+      "max_ms": 11.693,
+      "p50_ms": 10.165,
+      "p95_ms": 11.01,
+      "samples": 8
+    },
+    "memory_after_world_free": 88265304,
+    "memory_before": 103599538,
+    "memory_peak": 109240902,
+    "nodes_after_world_free": 13,
+    "nodes_before": 759,
+    "nodes_peak": 1159,
+    "peak_active": 8,
+    "peak_kits": 8,
+    "physics_engine_monitor": {
+      "max_ms": 2431.0,
+      "p50_ms": 4.875,
+      "p95_ms": 90.148,
+      "samples": 600
+    },
+    "profile": "Linux headless sandbox; no rendering, not Windows/4060 certification",
+    "remaining_owned": 0,
+    "requested": 8,
+    "same_tick_handoff_total_ms": 83.185,
+    "wall_interval_including_scheduling": {
+      "max_ms": 27.694,
+      "p50_ms": 13.852,
+      "p95_ms": 20.775,
+      "samples": 600
+    }
+  },
+  {
+    "default_ttl_seconds": 120,
+    "handoff": {
+      "max_ms": 11.922,
+      "p50_ms": 10.134,
+      "p95_ms": 10.974,
+      "samples": 16
+    },
+    "memory_after_world_free": 89895676,
+    "memory_before": 112290034,
+    "memory_peak": 117319418,
+    "nodes_after_world_free": 13,
+    "nodes_before": 1504,
+    "nodes_peak": 2009,
+    "peak_active": 12,
+    "peak_kits": 12,
+    "physics_engine_monitor": {
+      "max_ms": 493.896,
+      "p50_ms": 0.464,
+      "p95_ms": 35.652,
+      "samples": 600
+    },
+    "profile": "Linux headless sandbox; no rendering, not Windows/4060 certification",
+    "remaining_owned": 0,
+    "requested": 16,
+    "same_tick_handoff_total_ms": 166.236,
+    "wall_interval_including_scheduling": {
+      "max_ms": 36.157,
+      "p50_ms": 13.855,
+      "p95_ms": 20.772,
+      "samples": 600
+    }
+  },
+  {
+    "default_ttl_seconds": 120,
+    "handoff": {
+      "max_ms": 14.317,
+      "p50_ms": 11.3,
+      "p95_ms": 12.866,
+      "samples": 24
+    },
+    "memory_after_world_free": 91151968,
+    "memory_before": 119129886,
+    "memory_peak": 121906418,
+    "nodes_after_world_free": 13,
+    "nodes_before": 2248,
+    "nodes_peak": 2597,
+    "peak_active": 12,
+    "peak_kits": 12,
+    "physics_engine_monitor": {
+      "max_ms": 472.272,
+      "p50_ms": 13.012,
+      "p95_ms": 297.268,
+      "samples": 600
+    },
+    "profile": "Linux headless sandbox; no rendering, not Windows/4060 certification",
+    "remaining_owned": 0,
+    "requested": 24,
+    "same_tick_handoff_total_ms": 275.226,
+    "wall_interval_including_scheduling": {
+      "max_ms": 38.562,
+      "p50_ms": 13.861,
+      "p95_ms": 20.787,
+      "samples": 600
+    }
+  }
+]

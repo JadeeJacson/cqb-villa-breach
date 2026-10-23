@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+[STAIR-FIXTURE] open=false start=(-10.24648, -2.477344, -11.12748) portal=(-9.0, -2.2, -13.1) leaf=0.0
+[PLAY-HOLD] b1_p_outside_utility acknowledged=true wall_age_ms=222.0
+[PLAY-DOOR] b1_p_outside_utility angle=0.28 side=1.0 preferred=1.0 mode=2 player=(-10.24906, -2.400115, -10.99235)
+[PLAY-HOLD] b1_p_store_utility acknowledged=true wall_age_ms=223.0
+[PLAY-DOOR] b1_p_store_utility angle=0.2362174203652 side=1.0 preferred=1.0 mode=2 player=(-8.062437, -3.199064, -13.54131)
+[PLAY-HOLD] b1_p_arrival_store acknowledged=true wall_age_ms=222.0
+[PLAY-DOOR] b1_p_arrival_store angle=0.28 side=1.0 preferred=1.0 mode=2 player=(-6.862267, -3.199064, -11.55386)
+[PLAY-HOLD] b1_p_arrival_lounge acknowledged=true wall_age_ms=225.0
+[PLAY-DOOR] b1_p_arrival_lounge angle=0.28 side=1.0 preferred=1.0 mode=2 player=(-7.649548, -3.199606, -5.832984)
+[PLAY-OK] isolated external staircase path open=false
+[STAIR-FIXTURE] open=true start=(-10.24648, -2.477344, -11.12748) portal=(-9.0, -2.2, -13.1) leaf=1.0
+[PLAY-OK] isolated external staircase path open=true
+STAIR_ROUTE_DIAGNOSTIC_DONE checks=2 failures=0

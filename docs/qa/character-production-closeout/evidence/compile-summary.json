@@ -1,0 +1,32 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/vercel/sandbox/data/cqb-full",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "import",
+      "passed": true,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "timeout": false,
+      "seconds": 17.11,
+      "log": "import.log",
+      "sha256": "d8179b4c8b383c6f4f38587eef52c8554ae970855be7a0149e28e51d5fd33532"
+    },
+    {
+      "suite": "compile",
+      "passed": true,
+      "checks": 72,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 4.59,
+      "log": "compile.log",
+      "sha256": "95511e47f0166501a16488ad4f7afb3bb915d925ee3985503c9a8c11ae805b09",
+      "villa_mode": "runtime"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "suite": "compile",
+    "entry": "tests/compile_probe.gd",
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "completion": [
+      "PROBE res://scripts/dev/level_sample_lab.gd -> OK",
+      "PROBE res://tests/verify_level_definition.gd -> OK",
+      "PROBE res://tests/verify_level_sample.gd -> OK",
+      "PROBE res://tests/verify_door_space.gd -> OK"
+    ]
+  },
+  {
+    "suite": "production",
+    "entry": "tests/character_gameplay/production_death_presenter.tscn",
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "completion": [
+      "LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0",
+      "LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0",
+      "LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0",
+      "[PRODUCTION-DEATH-PRESENTER] checks=29 failed=0"
+    ]
+  },
+  {
+    "suite": "contact_audio",
+    "entry": "tests/character_gameplay/production_death_audio.tscn",
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "completion": [
+      "",
+      "LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007",
+      "LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0",
+      "PRODUCTION_DEATH_AUDIO_DONE checks=57 failures=0"
+    ]
+  },
+  {
+    "suite": "surrender_hitscan",
+    "entry": "tests/character_gameplay/surrender_hitscan.tscn",
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "completion": [
+      "SURRENDER_HITSCAN_CASE scenario=1 height=3.6 root_y=3.600000 hp=-10.00",
+      "LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0",
+      "SURRENDER_HITSCAN_CASE scenario=2 height=0.0 root_y=0.000000 hp=-10.00",
+      "SURRENDER_HITSCAN_DONE checks=180 failures=0"
+    ]
+  },
+  {
+    "suite": "arm_clearance",
+    "entry": "tests/ragdoll/verify_arm_clearance.gd",
+    "exit": 124,
+    "errors": 0,
+    "warnings": 0,
+    "completion": [
+      "LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0",
+      "LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0",
+      "LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0",
+      "LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0"
+    ]
+  },
+  {
+    "suite": "restraint",
+    "entry": "tests/character_gameplay/restraint_integration.tscn",
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "completion": [
+      "RESTRAINT_INTEGRATION standing bound visible body and wrist position: true",
+      "RESTRAINT_INTEGRATION rescued target protection preserved: true",
+      "RESTRAINT_INTEGRATION escort locomotion keeps hands behind together: true",
+      "[RESTRAINT-INTEGRATION] checks=36 failed=0"
+    ]
+  }
+]

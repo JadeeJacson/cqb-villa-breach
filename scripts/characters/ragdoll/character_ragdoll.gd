@@ -48,7 +48,10 @@ static func validate_profile(rig: Skeleton3D, config: Dictionary) -> String:
         return "profile_version"
     if rig.get_bone_count() != int(config.get("expected_skeleton_bones", -1)):
         return "bone_count"
-    if not rig.global_basis.get_scale().is_equal_approx(Vector3.ONE):
+    # CharacterBody yaw interpolation accumulates tiny basis drift over long missions.
+    # Accept at most 0.1% numerical drift, while rejecting authored/imported scale.
+    var world_scale := rig.global_basis.get_scale()
+    if not world_scale.is_finite() or absf(world_scale.x-1.0)>0.001 or absf(world_scale.y-1.0)>0.001 or absf(world_scale.z-1.0)>0.001:
         return "scaled_skeleton"
     var rows = config.get("segments", [])
     if not rows is Array or rows.is_empty():
@@ -171,12 +174,18 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
             var shape := BoxShape3D.new()
             shape.size = Vector3(float(entry.box_size[0]),float(entry.box_size[1]),float(entry.box_size[2]))
             shape.margin = 0.005
+            # Moderate per-shape contact correction avoids the late arm/torso
+            # chatter; never change the project's global solver or gate slop.
+            shape.custom_solver_bias = 0.4
             var center := Vector3(float(entry.box_center_offset[0]),float(entry.box_center_offset[1]),float(entry.box_center_offset[2]))
             collision.shape = shape
             collision.transform = frame.affine_inverse() * Transform3D(Basis.IDENTITY,rest.origin + center)
         else:
             var shape := CapsuleShape3D.new()
             shape.margin = 0.005
+            # Moderate per-shape contact correction avoids the late arm/torso
+            # chatter; never change the project's global solver or gate slop.
+            shape.custom_solver_bias = 0.4
             shape.radius = float(entry.radius)+(Equipment.sleeve_padding(String(entry.part)) if equipment_collision_enabled else 0.0)
             shape.height = maxf(axis.length(), shape.radius * 2.0)
             collision.shape = shape

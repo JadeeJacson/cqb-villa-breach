@@ -1,0 +1,50 @@
+[
+  {
+    "suite": "production_death_audio",
+    "checks": 57,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "b4cf3fc2d0bba7e89b10abf3a7c3bae3eedfd74c5720a7084e144b1a3bc4f54e"
+  },
+  {
+    "suite": "production_death_presenter",
+    "checks": 29,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "cdb870a3c333503075a2ab4e818a36f218dc86e47a509213e88809ba028c5925"
+  },
+  {
+    "suite": "production_prop_bake",
+    "checks": 52,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "7c8538c2f995b6e9d1bf83cd907a4c67d4425f067c2f47b3fd80d7e631f44616"
+  },
+  {
+    "suite": "stage6_feedback",
+    "checks": 212,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "9947681bb6c131f504296dbfa7d4f745279e9b28d79659243c7390708812a5c5"
+  },
+  {
+    "suite": "surrender_hitscan",
+    "checks": 180,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "7edc609d431480ce69d75a1f86f9c3558f01ed5c379a1d3ebb52b36fe92c9a42"
+  },
+  {
+    "suite": "weapon_pickup",
+    "checks": 47,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "2feddf346dc40776bb341c5c34898d7c6c410b55f53ba26145bf32ba6abb49b4"
+  }
+]
