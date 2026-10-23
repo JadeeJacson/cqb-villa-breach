@@ -83,3 +83,13 @@ python -m unittest discover -s tests/tools -v
 ```
 
 不需要主游戏assets/autoload的独立测试路径已真实验证；图形需Xvfb/libXcursor/Mesa。证据入口`docs/qa/replay-core/README.md`，源码指纹/退出码`summary-with-lab-final.json`，无需借用历史结果。P07可正常revert移除实验室，P06核心仍可用；P06也为独立新增文件可回退。当前PR保持Draft，后续仍只追加PR56。
+
+
+## P08–P10 制作人“继续优化完善，打磨”
+
+- P08 `622c469732148c06cefc91f2c8eeff1be1337f95`：真实旧实现39检查/17失败→39/0，修正慢速分割时间漂移、使用64位边界；没有改变文件schema或放宽容差。
+- P09 `4b137b5839cb5127e5b4365a76d500596f6b95fe`：按真实关键帧到期调度清理，身份native正则。5组AB/BA交替原生A/B，全部36000样本、10进程与源码/快照SHA保留；compact/pose_2k优化后中位172/178μs、最大1534/1757μs。仍未达0.3ms峰值目标；只测record_frame、不含生产骨架采集，云端共享CPU。
+- P10 `d5be238c2610bef0234ec8b14750cd0308b0191c`：场景局部快捷键，真实按键分发10/5→10/0；显式中断保存恢复17/0，拒绝覆盖有效目标，损坏原件保留.corrupt。受信任单进程目录，不保证并发锁/掉电耐久。rename失败回滚只审阅未动态注入。
+- 最终同源码全新隔离Godot4.7.2：核心10153/0、契约289/0、精度39/0、恢复17/0、快捷10/0、实际场景46/0、原生图形48/0；均exit0、引擎错误0，图形1个V-Sync警告。Python工具59通过。960×640真实原生截图已目检，按钮/快捷提示/时间轴和6木偶可见。
+- 首次契约Unicode parsing error、快捷fixture Parse Error/超时124与有效红样本均保留，不算通过；runner现在明确拒绝Unicode解析错误。重置后缺Xvfb的预检也留账，经官方系统包安装再实际渲染，没有拿headless冒充图形。
+- 本轮没有新PR、没有重试既有403、没有改默认游戏入口；仍Draft，不自动合并。最新完整证据入口`docs/qa/replay-polish/README.md`，原始截图/基准以明确base64＋sha保存。主游戏/真实死亡和骨架/Windows/4060/盲测未完成，旧红不销账。

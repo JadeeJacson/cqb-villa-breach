@@ -274,6 +274,9 @@ Weapon/Attachment定义与实例配置；首批瞄具、枪口、战术侧挂；
 | P05 完整工程CI | 403权限阻断，未运行 | GitHub连接拒绝workflow写入；仅保存惰性示例；工具门禁累计46通过 | 经批准补齐workflow权限或完整已认证检出 |
 | P06 H5快照回放核心 | 独立模块已完成并提交 | 53c76fb；8秒环形＋前置关键帧、量化/事件/压缩往返/seek；原生10153检查0失败 | 真实Player/Enemy/骨架与死亡流程适配另验 |
 | P07 H5可操作实验室 | 独立入口已完成并提交 | 823e57a；播放/暂停/逐帧/拖动/变速/保存读取；场景39/0、真实图形41/0；工具门禁58通过 | 入口start-replay-core-lab.bat；软件渲染1个V-Sync警告，非Windows4060验收 |
+| P08 H5时间精度与长局 | 独立修复已提交 | 622c469；慢速累积误差/32位边界；原生专项39检查从17失败到0 | 生产调用方使用64位start_us/end_us字典 |
+| P09 H5采样热路径 | 优化已提交，性能目标未验收 | 4b137b5；原数据不删、30Hz不降；289契约通过；配对36000样本/全部峰值保留 | 云端合成峰值仍超0.3ms；真实骨架/目标机另验 |
+| P10 H5操作与恢复 | 独立实验室打磨已提交 | d5be238；快捷键10/5失败→10/0；中断恢复17/0；场景46/0、原生图形48/0；工具59通过 | 不覆盖有效文件，保留.corrupt；无生产接入/Windows验收 |
 | 其余生产实施与H5整局接入 | 未完成 | B/C/D/E、其他H及真实死亡回放继续按规划；核心/实验室不等于整线完成 | 按各条依赖、参考源、实际画面和游戏验收推进 |
 | 最终 Windows/朋友验收 | 未执行 | 无真实Windows游戏包、4060测试或陌生玩家结果 | 构建后目标机与盲测 |
 
@@ -285,3 +288,8 @@ Weapon/Attachment定义与实例配置；首批瞄具、枪口、战术侧挂；
 - [人物现状与参考要求](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/CHARACTER-CURRENT-STATUS-2026-10-21.md)
 - [FPS收口](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/FPS-PIPELINE-CLOSEOUT-2026-10-21.md) · [UI验证](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/UI-STYLE-2026-10-22.md)
 - [扩展系统规划](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/GAMEPLAY-SYSTEMS-PLAN-2026-10-19.md) · [门与碰撞候选决策](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/producer-decisions-2026-10-19.md)
+
+
+## P08–P10 后续打磨记录
+
+**最新打磨（P08–P10）**：已追加同一PR56，提交`622c469`、`4b137b5`、`d5be238`。修复慢速逐帧时间漂移与约35.8分钟后的32位边界溢出；优化清理调度/身份校验而不删数据或降30Hz；新增Space/方向/Home/保存读取快捷键及显式中断保存恢复，有效目标不被覆盖、损坏原件保留.corrupt。最终同源码：核心10153、契约289、精度39、恢复17、快捷10、场景46、原生软件图形48项均0失败/0引擎错误；工具59通过，图形1个V-Sync警告。真实配对基准保留全部36000样本，优化后两个合成case中位172/178μs、峰值1534/1757μs，仍未达到0.3ms目标；不含生产骨架采集。截图与所有红绿证据见[最新回放QA](https://github.com/JadeeJacson/cqb-villa-breach/blob/feat/cqb-complete-execution-20261023/docs/qa/replay-polish/README.md)。这些仍是独立模块/实验室，不是A–H或真实死亡回放完成。
