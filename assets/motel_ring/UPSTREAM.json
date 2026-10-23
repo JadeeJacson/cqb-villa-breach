@@ -1,0 +1,41 @@
+{
+  "repo": "JadeeJacson/asset-library",
+  "commit": "e61c82914f739c2e0833f6f9e248d89e26468c10",
+  "models": [
+    {
+      "path": "assets/motel_ring/sofa_two_seat_real.gltf",
+      "upstream": "repo://JadeeJacson/asset-library/sha/e61c82914f739c2e0833f6f9e248d89e26468c10/contents/addons/asset_library/models/realism_living/sofa_two_seat_real.gltf",
+      "git_blob": "2f57cbf967c0435969311ffb967af37cf924088d"
+    },
+    {
+      "path": "assets/motel_ring/pillow_cotton_real.gltf",
+      "upstream": "repo://JadeeJacson/asset-library/sha/e61c82914f739c2e0833f6f9e248d89e26468c10/contents/addons/asset_library/models/realism_domestic/pillow_cotton_real.gltf",
+      "git_blob": "668f0eabf1688b3726a6e057f1120cf44aee953c"
+    },
+    {
+      "path": "assets/motel_ring/bed_frame_oak_real.gltf",
+      "upstream": "repo://JadeeJacson/asset-library/sha/e61c82914f739c2e0833f6f9e248d89e26468c10/contents/addons/asset_library/models/realism_domestic/bed_frame_oak_real.gltf",
+      "git_blob": "8d3ed5719e8c03d0b012c96f65fa0ab1dfce72c7"
+    },
+    {
+      "path": "assets/motel_ring/mattress_quilt_real.gltf",
+      "upstream": "repo://JadeeJacson/asset-library/sha/e61c82914f739c2e0833f6f9e248d89e26468c10/contents/addons/asset_library/models/realism_domestic/mattress_quilt_real.gltf",
+      "git_blob": "2cc2ee98b6176c2f1731c802b80566006ee62e91"
+    },
+    {
+      "path": "assets/motel_ring/duvet_linen_real.gltf",
+      "upstream": "repo://JadeeJacson/asset-library/sha/e61c82914f739c2e0833f6f9e248d89e26468c10/contents/addons/asset_library/models/realism_domestic/duvet_linen_real.gltf",
+      "git_blob": "3651a9845f48b03ecccecb8edb1603f5cbbf84fe"
+    },
+    {
+      "path": "assets/motel_ring/pillow_cotton_used_real.gltf",
+      "upstream": "repo://JadeeJacson/asset-library/sha/e61c82914f739c2e0833f6f9e248d89e26468c10/contents/addons/asset_library/models/realism_domestic/pillow_cotton_used_real.gltf",
+      "git_blob": "0271fb64ceec2044e2300d63739d8fd22d68e20e"
+    }
+  ],
+  "adaptations": [
+    "Selected catalog only; res paths relocated; LOD references removed (performance not accepted).",
+    "Static preview factory: no push/break/pickup/container gameplay.",
+    "Primitive material palette from PropMaterials, primitive mesh merge and collision routines from PropCatalog."
+  ]
+}

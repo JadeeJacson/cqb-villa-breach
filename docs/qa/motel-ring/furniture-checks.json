@@ -1,0 +1,90 @@
+{
+  "stage": "furnished-preview-WIP",
+  "attempt": 0,
+  "scope": "Python layout and 2D clearance; not native Player/AI/combat acceptance",
+  "props": 200,
+  "kinds": {
+    "shelf": 10,
+    "laundry_basket": 4,
+    "bed_frame_oak_real": 14,
+    "nightstand": 16,
+    "wardrobe": 9,
+    "book": 26,
+    "toilet": 16,
+    "washbasin": 16,
+    "desk": 16,
+    "chair_dining": 27,
+    "lamp_desk": 16,
+    "phone": 5,
+    "bed_single": 2,
+    "sofa_two_seat_real": 3,
+    "armchair": 2,
+    "tv_cabinet": 2,
+    "kitchen_counter": 2,
+    "dining_table": 4,
+    "bowl": 3,
+    "counter_reception": 1,
+    "monitor": 1,
+    "washing_machine": 3,
+    "sink_counter": 1,
+    "fridge": 1
+  },
+  "required_facilities": {
+    "beds": 16,
+    "toilets": 16,
+    "washbasins": 16
+  },
+  "errors": [],
+  "warnings": [
+    "nav: 房间可走面积仅 0.82m² f1.n1.bath",
+    "nav: 房间可走面积仅 0.73m² f1.n2.bath",
+    "nav: 房间可走面积仅 0.65m² f1.n3.bath",
+    "nav: 房间可走面积仅 0.70m² f1.w1.bath",
+    "nav: 房间可走面积仅 0.62m² f1.e1.bath",
+    "nav: 房间可走面积仅 0.74m² f1.e2.bath",
+    "nav: 房间可走面积仅 0.71m² f2.n1.bath",
+    "nav: 房间可走面积仅 0.82m² f2.n2.bath",
+    "nav: 房间可走面积仅 0.59m² f2.n3.bath",
+    "nav: 房间可走面积仅 0.67m² f2.w1.bath",
+    "nav: 房间可走面积仅 0.65m² f2.e1.bath",
+    "nav: 房间可走面积仅 0.55m² f2.e2.bath",
+    "nav: 房间可走面积仅 0.67m² f2.s1.bath",
+    "nav: 房间可走面积仅 0.79m² f2.s2.bath",
+    "nav: 房间可走面积仅 0.61m² f2.s3.bath",
+    "nav: 房间可走面积仅 0.83m² f2.s4.bath"
+  ],
+  "navigation": {
+    "errors": [],
+    "warnings": [
+      "nav: 房间可走面积仅 0.82m² f1.n1.bath",
+      "nav: 房间可走面积仅 0.73m² f1.n2.bath",
+      "nav: 房间可走面积仅 0.65m² f1.n3.bath",
+      "nav: 房间可走面积仅 0.70m² f1.w1.bath",
+      "nav: 房间可走面积仅 0.62m² f1.e1.bath",
+      "nav: 房间可走面积仅 0.74m² f1.e2.bath",
+      "nav: 房间可走面积仅 0.71m² f2.n1.bath",
+      "nav: 房间可走面积仅 0.82m² f2.n2.bath",
+      "nav: 房间可走面积仅 0.59m² f2.n3.bath",
+      "nav: 房间可走面积仅 0.67m² f2.w1.bath",
+      "nav: 房间可走面积仅 0.65m² f2.e1.bath",
+      "nav: 房间可走面积仅 0.55m² f2.e2.bath",
+      "nav: 房间可走面积仅 0.67m² f2.s1.bath",
+      "nav: 房间可走面积仅 0.79m² f2.s2.bath",
+      "nav: 房间可走面积仅 0.61m² f2.s3.bath",
+      "nav: 房间可走面积仅 0.83m² f2.s4.bath"
+    ],
+    "summary": {
+      "floors": {
+        "f1": {
+          "walkable_m2": 966.6,
+          "islands": []
+        },
+        "f2": {
+          "walkable_m2": 554.7,
+          "islands": []
+        }
+      },
+      "props_checked": 5
+    }
+  }
+}

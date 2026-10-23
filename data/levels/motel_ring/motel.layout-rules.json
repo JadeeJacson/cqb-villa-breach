@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "defaults": {
+    "wall_gap": 0.05,
+    "door_clear": 1.1,
+    "anchor_clear": 0.9,
+    "stair_clear": 0.9,
+    "window_zone": 0.5,
+    "clear_default_fixed": 0.4
+  },
+  "purposes": {
+    "guest_room": [
+      {
+        "kind": "bed_frame_oak_real",
+        "place": "wall",
+        "required": true
+      },
+      {
+        "kind": "nightstand",
+        "place": "wall",
+        "required": false
+      },
+      {
+        "kind": "wardrobe",
+        "place": "wall",
+        "required": false
+      },
+      {
+        "kind": [
+          "book",
+          "phone"
+        ],
+        "place": "surface",
+        "target": "nightstand",
+        "count": 1
+      }
+    ],
+    "bathroom": [
+      {
+        "kind": "toilet",
+        "place": "wall",
+        "required": true,
+        "clear_front": 0.45
+      },
+      {
+        "kind": "washbasin",
+        "place": "wall",
+        "required": true,
+        "clear_front": 0.4
+      }
+    ],
+    "guest_alcove": [
+      {
+        "kind": "desk",
+        "place": "wall",
+        "required": false
+      },
+      {
+        "kind": "chair_dining",
+        "place": "wall",
+        "required": false
+      },
+      {
+        "kind": "lamp_desk",
+        "place": "surface",
+        "target": "desk",
+        "align": "back"
+      },
+      {
+        "kind": "book",
+        "place": "surface",
+        "target": "desk"
+      }
+    ],
+    "corridor": [],
+    "hall": [],
+    "stairwell": [],
+    "lounge": [
+      {
+        "kind": "sofa_two_seat_real",
+        "place": "wall",
+        "required": true
+      },
+      {
+        "kind": "armchair",
+        "place": "wall",
+        "required": false
+      },
+      {
+        "kind": "tv_cabinet",
+        "place": "wall",
+        "required": false
+      }
+    ],
+    "lobby": [
+      {
+        "kind": "counter_reception",
+        "place": "wall",
+        "required": true
+      },
+      {
+        "kind": "sofa_two_seat_real",
+        "place": "wall",
+        "required": false
+      },
+      {
+        "kind": "shelf",
+        "place": "wall",
+        "required": false
+      },
+      {
+        "kind": "monitor",
+        "place": "surface",
+        "target": "counter_reception"
+      },
+      {
+        "kind": "lamp_desk",
+        "place": "surface",
+        "target": "counter_reception"
+      }
+    ],
+    "dining": [
+      {
+        "kind": "kitchen_counter",
+        "place": "wall",
+        "required": true
+      },
+      {
+        "kind": "dining_table",
+        "place": "free",
+        "count": 3,
+        "clear_all": 0.85,
+        "with": [
+          {
+            "kind": "chair_dining",
+            "side": "front",
+            "n": 2,
+            "pull": 0.15
+          },
+          {
+            "kind": "chair_dining",
+            "side": "back",
+            "n": 2,
+            "pull": 0.15
+          }
+        ]
+      },
+      {
+        "kind": "bowl",
+        "place": "surface",
+        "target": "dining_table",
+        "per_parent": true
+      }
+    ],
+    "office": [
+      {
+        "kind": "desk",
+        "place": "wall",
+        "required": true
+      },
+      {
+        "kind": "chair_dining",
+        "place": "wall",
+        "required": false
+      },
+      {
+        "kind": "shelf",
+        "place": "wall",
+        "required": false
+      }
+    ],
+    "service": [
+      {
+        "kind": "shelf",
+        "place": "wall",
+        "required": true,
+        "count": 2
+      },
+      {
+        "kind": "washing_machine",
+        "place": "wall",
+        "required": false
+      }
+    ],
+    "courtyard": [],
+    "street": [],
+    "compact_guest": [
+      {
+        "kind": "bed_single",
+        "place": "wall",
+        "required": true
+      },
+      {
+        "kind": "nightstand",
+        "place": "wall",
+        "required": false
+      },
+      {
+        "kind": "wardrobe",
+        "place": "wall",
+        "required": false
+      },
+      {
+        "kind": [
+          "book",
+          "phone"
+        ],
+        "place": "surface",
+        "target": "nightstand",
+        "count": 1
+      }
+    ],
+    "linen": [
+      {
+        "kind": "shelf",
+        "place": "wall",
+        "required": true,
+        "count": 3
+      },
+      {
+        "kind": "laundry_basket",
+        "place": "corner",
+        "count": 2
+      }
+    ],
+    "laundry": [
+      {
+        "kind": "washing_machine",
+        "place": "wall",
+        "count": 3,
+        "required": true
+      },
+      {
+        "kind": "sink_counter",
+        "place": "wall"
+      },
+      {
+        "kind": "shelf",
+        "place": "wall",
+        "count": 2
+      }
+    ],
+    "staff": [
+      {
+        "kind": "kitchen_counter",
+        "place": "wall",
+        "required": true
+      },
+      {
+        "kind": "fridge",
+        "place": "corner"
+      },
+      {
+        "kind": "dining_table",
+        "place": "free",
+        "clear_all": 0.8
+      }
+    ]
+  },
+  "room_overrides": {
+    "f1.e2": "compact_guest",
+    "f2.e2": "compact_guest",
+    "f1.linen": "linen",
+    "f2.linen": "linen",
+    "f1.laundry": "laundry",
+    "f2.staff": "staff"
+  }
+}
