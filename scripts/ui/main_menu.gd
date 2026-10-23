@@ -381,7 +381,7 @@ func _step_select(which: int, step: int) -> void:
 func _refresh_select() -> void:
     if _sel_values.size() < 3:
         return
-    _sel_values[0].text = GameState.scenario_name()
+    _sel_values[0].text = "商场重制 · 证物撤离" if GameState.mission==3 and not "--legacy-mall" in OS.get_cmdline_user_args() else GameState.scenario_name()
     _sel_values[1].text = GameState.diff_name()
     _sel_values[2].text = GameState.variant_name()
 
@@ -656,6 +656,9 @@ func _loadout_notes_text() -> String:
 ## 难度那行的数字全部从 DIFF_PLAN 读，绝不在 UI 里再抄一份数值表
 func _diff_notes_text() -> String:
     var d := GameState.diff_cfg()
+    if GameState.mission==3 and not "--legacy-mall" in OS.get_cmdline_user_args():
+        return "%d 名嫌犯 · 四层证物撤离 · 敌方血量 ×%.2f、伤害 ×%.2f、散布 ×%.2f、开火间隔 ×%.2f" % [
+            int(d.enemies),float(d.hp),float(d.dmg),float(d.spread),float(d.rate)]
     return "%d 名嫌犯（%d 狙击 + %d 冲锋）· 敌方血量 ×%.2f、伤害 ×%.2f、散布 ×%.2f、开火间隔 ×%.2f" % [
         int(d["enemies"]), int(d["marksmen"]), int(d["rush"]),
         float(d["hp"]), float(d["dmg"]), float(d["spread"]), float(d["rate"])]
@@ -717,10 +720,15 @@ func _build_mall_entry() -> void:
     button.custom_minimum_size = Vector2(0, 42)
     button.pressed.connect(func() -> void:
         get_tree().paused = false
+        GameState.mission = 3
+        GameState.op = 0
+        GameState.daily_mode = false
+        GameState.pending_seed = randi()
+        Engine.set_meta("mall_reset_launch",true)
         var error := get_tree().change_scene_to_file("res://scenes/dev/mall_reset.tscn")
         if error != OK: push_error("Cannot open mall reset scene"))
     var note := Label.new()
-    note.text = "四层 · 队友 · 证物撤离（测试版）"
+    note.text = "四层新图 · 沿用所选装备与难度"
     note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     note.set_meta("cx", 157.0)
     Ui.ink(note, Ui.S_TINY, Ui.MUTED, false, 0)

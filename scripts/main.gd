@@ -35,6 +35,12 @@ var _menu_time := 0.0
 
 func _ready() -> void:
     level_ready = false
+    if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args():
+        Engine.set_meta("mall_reset_launch",true)
+        Engine.set_meta("mall_reset_show_menu",not GameState.auto_start and not "--auto" in OS.get_cmdline_user_args())
+        GameState.auto_start = false
+        get_tree().change_scene_to_file.call_deferred("res://scenes/dev/mall_reset.tscn")
+        return
     # 不设置 PROCESS_MODE_ALWAYS：暂停必须真的冻住敌人、玩家与计时
     if GameState.fullscreen:
         get_window().mode = Window.MODE_FULLSCREEN
@@ -179,6 +185,14 @@ func _enter_menu() -> void:
 
 func _on_menu_start(daily: bool) -> void:
     AudioManager.play_2d("ui_click")
+    if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args():
+        GameState.daily_mode = daily
+        GameState.daily_seed = int(Time.get_date_string_from_system().replace("-","")) if daily else 0
+        GameState.pending_seed = GameState.daily_seed if daily else randi()
+        Engine.set_meta("mall_reset_launch",true)
+        Engine.set_meta("mall_reset_daily",Time.get_date_string_from_system() if daily else "")
+        get_tree().change_scene_to_file("res://scenes/dev/mall_reset.tscn")
+        return
     if daily:
         GameState.daily_mode = true
         GameState.daily_seed = int(Time.get_date_string_from_system().replace("-", ""))

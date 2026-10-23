@@ -10,8 +10,10 @@ SUITES = {
     'buddy_stairs': 'MALL_BUDDY_STAIRS',
     'combat_integration': 'MALL_COMBAT',
     'menu_entry': 'MALL_MENU_ENTRY',
+    'release_flow': 'MALL_RELEASE_FLOW',
+    'production_entry': 'MALL_PRODUCTION_ENTRY',
 }
-def run(command, log, timeout=120, env=None):
+def run(command, log, timeout=180, env=None):
     try:
         result = subprocess.run(command,cwd=ROOT,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout)
         output = result.stdout.decode('utf-8',errors='replace')
@@ -46,6 +48,9 @@ def main():
     manifest = {'engine':version,'renderer':'headless dummy; NOT a GPU benchmark','suites':[],
                 'sources':{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in [
                     'scripts/world/mall_reset/mall_reset_runtime.gd','scripts/world/mall_reset/mall_reset_dressing.gd',
+                    'scripts/world/mall_reset/mall_reset_interface.gd','scripts/world/mall_reset/mall_reset_records.gd',
+                    'scripts/world/mall_reset/mall_reset_floorplan.gd','scripts/world/mall_reset/terrazzo.gdshader',
+                    'scripts/main.gd','scripts/ui/main_menu.gd',
                     'data/levels/mall_reset/mall_reset.level.json','data/levels/mall_reset/mall_reset.geometry.json']}}
     env = dict(os.environ)
     for key in ('XDG_DATA_HOME','APPDATA','LOCALAPPDATA'):

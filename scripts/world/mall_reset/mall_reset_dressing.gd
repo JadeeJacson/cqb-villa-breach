@@ -8,6 +8,7 @@ var bodies := 0
 var meshes := 0
 var real_instances := 0
 var catalog: Dictionary = {}
+var compound_savings := 0
 
 func material(key: String) -> StandardMaterial3D:
     if materials.has(key): return materials[key]
@@ -70,6 +71,7 @@ func retail(parent: Node3D, kind: String, at: Vector3, yaw: float = 0.0) -> Node
             item.add_child(mi)
             mi.position = pos
             meshes += 1
+    compound_savings += _compound(item)
     instances += 1
     return item
 
@@ -101,7 +103,7 @@ func _mesh_collisions(node: Node) -> void:
     for child in node.get_children():
         if not child is StaticBody3D: _mesh_collisions(child)
 
-func sign_at(parent: Node3D, text: String, at: Vector3, yaw: float = 0.0) -> void:
+func sign_at(parent: Node3D, text: String, at: Vector3, yaw: float = 0.0) -> Label3D:
     var label := Label3D.new()
     label.text = text
     label.font = load("res://fonts/NotoSansSC-Regular.ttf")
@@ -113,6 +115,7 @@ func sign_at(parent: Node3D, text: String, at: Vector3, yaw: float = 0.0) -> voi
     parent.add_child(label)
     label.position = at
     label.rotation.y = yaw
+    return label
 
 func build(root: Node3D, level: Dictionary) -> Dictionary:
     catalog = JSON.parse_string(FileAccess.get_file_as_string(ROOT + "retail.json")).kinds
@@ -192,10 +195,10 @@ func build(root: Node3D, level: Dictionary) -> Dictionary:
                 box(props,Vector3(1.35,.4,.5),center+Vector3(dx,1.4,1.65),"fabric_dark",false)
         if room.purpose not in ["stairwell", "courtyard", "atrium"]:
             box(props,Vector3(minf(3.0,(b[1]-b[0])*.5),.04,.18),center+Vector3(0,3.05,0),"led_warm",false)
-        if local_id in ["lobby", "service_w", "service_e"]:
-            sign_at(props,room.floor.to_upper()+"  "+room.label+"  ← 西梯 / 东梯 →",center+Vector3(0,2.5,-1))
+
+    _identity(root,level,elevations)
     var batches := batch_primitives(root)
-    return {"primitive_batches":batches,"instances":instances,"real_model_instances":real_instances,"collision_bodies":bodies,"primitive_meshes":meshes}
+    return {"compound_body_savings":compound_savings,"collision_shapes_preserved":true,"primitive_batches":batches,"instances":instances,"real_model_instances":real_instances,"collision_bodies":bodies-compound_savings,"primitive_meshes":meshes}
 
 func batch_primitives(root: Node3D) -> int:
     var groups: Dictionary = {}
@@ -220,7 +223,67 @@ func batch_primitives(root: Node3D) -> int:
 func _collect_batches(node: Node, groups: Dictionary) -> void:
     if node is MeshInstance3D and node.get_meta("mall_primitive",false):
         var size: Vector3 = node.mesh.size
-        var key := str(size)+str(node.material_override.get_instance_id())
+        # Spatially bounded batches: avoid one store drawing every identical shelf on all floors.
+        var p: Vector3 = node.global_position
+        var cell := Vector3i(floori(p.x/16),floori((p.y+3.6)/4.2),floori(p.z/16))
+        var key := str(cell)+str(size)+str(node.material_override.get_instance_id())
         if not groups.has(key): groups[key] = []
         groups[key].append(node)
     for child in node.get_children(): _collect_batches(child,groups)
+
+## Group only non-cover bodies within one fixture and penetration material.
+## Every CollisionShape3D/world transform is preserved: not an inflated AABB proxy.
+func _compound(item: Node3D) -> int:
+    var groups: Dictionary = {}
+    var removed := 0
+    for node in item.find_children("*","StaticBody3D",true,false):
+        var body := node as StaticBody3D
+        if body.has_meta("mall_cover_box"):continue
+        var key: String = body.get_meta("pen_mat","metal")
+        if not groups.has(key):
+            var merged := StaticBody3D.new()
+            merged.collision_layer = 1
+            merged.collision_mask = 0
+            merged.set_meta("pen_mat",key)
+            merged.name = "FixtureCollision_"+key
+            item.add_child(merged)
+            groups[key] = merged
+        for shape in body.get_children():shape.reparent(groups[key],true)
+        body.free()
+        removed += 1
+    return removed-groups.size()
+
+func _identity(root: Node3D, level: Dictionary, elevations: Dictionary) -> void:
+    var names := {"b1":"B1  后勤 / 收货", "1f":"1F  零售 / 服务", "2f":"2F  阅读 / 生活", "3f":"3F  餐饮 / 管理"}
+    var tones := {"b1":Color("5b7981"),"1f":Color("8b704b"),"2f":Color("536c68"),"3f":Color("975c48")}
+    for id: String in tones:
+        var m := StandardMaterial3D.new()
+        m.albedo_color = tones[id]
+        m.roughness = .8
+        materials["identity_"+id] = m
+    for room: Dictionary in level.rooms:
+        var b: Array = room.bounds
+        var y: float = elevations[room.floor]
+        var x: float = (b[0]+b[1])*.5
+        var z: float = (b[2]+b[3])*.5
+        var id: String = room.id.get_slice(".",1)
+        if id.begins_with("shop_"):
+            var west: bool = id in ["shop_wn","shop_ws"]
+            var edge: float = b[1]+.14 if west else b[0]-.14
+            var facing := PI*.5 if west else -PI*.5
+            # Above eye-line, wholly above the exported door lintel: never changes portal clearance.
+            box(root,Vector3(.10,.55,(b[3]-b[2])-.45),Vector3(edge,y+2.9,z),"identity_"+room.floor,false)
+            box(root,Vector3(.12,.045,(b[3]-b[2])-.45),Vector3(edge,y+2.59,z),"led_warm",false)
+            sign_at(root,room.floor.to_upper()+"   "+room.label,Vector3(edge+(.08 if west else -.08),y+2.9,z),facing)
+        if id in ["gallery_n","gallery_s"]:
+            # Low profile terrazzo border, no collision lip. Keep the center path legible.
+            for side in [-1.0,1.0]:
+                box(root,Vector3(b[1]-b[0]-.3,.006,.11),Vector3(x,y+.005,z+side*2.65),"identity_"+room.floor,false)
+        if id=="lobby":
+            box(root,Vector3(5.8,.85,.10),Vector3(x,y+2.7,b[2]+.1),"metal_dark",false)
+            var board := sign_at(root,names[room.floor]+"\n← 西梯  /  东梯 →    北侧：后勤通道",Vector3(x,y+2.7,b[2]+.18))
+            board.font_size = 36
+            board.pixel_size = .006
+            board.modulate = Color("f0eee1")
+        if id in ["service_w","service_e"]:
+            sign_at(root,"疏散梯 ↑   "+room.floor.to_upper()+"\n后勤区域 · 非营业通道",Vector3(x,y+2.3,b[2]+.15))

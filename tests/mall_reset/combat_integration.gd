@@ -41,6 +41,8 @@ func _ready() -> void:
     check(runtime.hostiles_remaining()==5,"dead defender excluded from remaining count")
     target.is_dead = false
     target.state = Enemy.State.SURRENDER
-    check(runtime.hostiles_remaining()==5,"surrendered defender excluded from remaining count")
+    check(runtime.hostiles_remaining()==6,"unrestrained surrender cannot bypass collection and arrest")
+    target.state = Enemy.State.ARRESTED
+    check(runtime.hostiles_remaining()==5,"only actual arrested state is counted as controlled")
     print("MALL_COMBAT passed=%d failed=%d" % [passed,failed])
     get_tree().quit(0 if failed==0 else 1)
