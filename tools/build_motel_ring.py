@@ -22,6 +22,7 @@ def landing_endpoints(site):
   if p["kind"]!="stairs":continue
   st=next(x for x in site.stairs if x["id"]==p["id"])
   axis=0 if st["ascend"].endswith("x") else 2
+  p["start"][axis]=round(p["start"][axis]+(.2 if st["ascend"].startswith("-") else -.2),4)
   p["end"][axis]=round(p["end"][axis]+(-.3 if st["ascend"].startswith("-") else .3),4)
 
 def guardrails(s,g):

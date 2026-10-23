@@ -161,6 +161,34 @@
       "params": {}
     },
     {
+      "id": "f1.n1.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f1.n1.bath",
+      "floor": "f1",
+      "tier": "decor",
+      "position": [
+        -8.7,
+        0.9,
+        -12.765
+      ],
+      "yaw_deg": 270,
+      "params": {}
+    },
+    {
+      "id": "f1.n1.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f1.n1.bath",
+      "floor": "f1",
+      "tier": "decor",
+      "position": [
+        -10.225,
+        1.2,
+        -12.39
+      ],
+      "yaw_deg": 90,
+      "params": {}
+    },
+    {
       "id": "f1.n1.alcove.desk1",
       "kind": "desk",
       "room": "f1.n1.alcove",
@@ -304,6 +332,34 @@
       "params": {}
     },
     {
+      "id": "f1.n2.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f1.n2.bath",
+      "floor": "f1",
+      "tier": "decor",
+      "position": [
+        -4.9,
+        0.9,
+        -12.365
+      ],
+      "yaw_deg": 90,
+      "params": {}
+    },
+    {
+      "id": "f1.n2.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f1.n2.bath",
+      "floor": "f1",
+      "tier": "decor",
+      "position": [
+        -4.39,
+        1.2,
+        -12.825
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
       "id": "f1.n2.alcove.desk1",
       "kind": "desk",
       "room": "f1.n2.alcove",
@@ -430,6 +486,34 @@
         -12.215
       ],
       "yaw_deg": 90,
+      "params": {}
+    },
+    {
+      "id": "f1.n3.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f1.n3.bath",
+      "floor": "f1",
+      "tier": "decor",
+      "position": [
+        4.1,
+        0.9,
+        -12.465
+      ],
+      "yaw_deg": 270,
+      "params": {}
+    },
+    {
+      "id": "f1.n3.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f1.n3.bath",
+      "floor": "f1",
+      "tier": "decor",
+      "position": [
+        4.225,
+        1.2,
+        -11.89
+      ],
+      "yaw_deg": 270,
       "params": {}
     },
     {
@@ -576,6 +660,34 @@
       "params": {}
     },
     {
+      "id": "f1.w1.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f1.w1.bath",
+      "floor": "f1",
+      "tier": "decor",
+      "position": [
+        -15.7,
+        0.9,
+        2.435
+      ],
+      "yaw_deg": 90,
+      "params": {}
+    },
+    {
+      "id": "f1.w1.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f1.w1.bath",
+      "floor": "f1",
+      "tier": "decor",
+      "position": [
+        -15.825,
+        1.2,
+        1.91
+      ],
+      "yaw_deg": 90,
+      "params": {}
+    },
+    {
       "id": "f1.w1.alcove.desk1",
       "kind": "desk",
       "room": "f1.w1.alcove",
@@ -700,6 +812,34 @@
         15.185,
         0.0,
         -7.015
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
+      "id": "f1.e1.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f1.e1.bath",
+      "floor": "f1",
+      "tier": "decor",
+      "position": [
+        15.735,
+        0.9,
+        -7.1
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
+      "id": "f1.e1.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f1.e1.bath",
+      "floor": "f1",
+      "tier": "decor",
+      "position": [
+        14.31,
+        1.2,
+        -7.225
       ],
       "yaw_deg": 0,
       "params": {}
@@ -831,6 +971,34 @@
         4.115
       ],
       "yaw_deg": 180,
+      "params": {}
+    },
+    {
+      "id": "f1.e2.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f1.e2.bath",
+      "floor": "f1",
+      "tier": "decor",
+      "position": [
+        15.7,
+        0.9,
+        3.435
+      ],
+      "yaw_deg": 270,
+      "params": {}
+    },
+    {
+      "id": "f1.e2.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f1.e2.bath",
+      "floor": "f1",
+      "tier": "decor",
+      "position": [
+        15.21,
+        1.2,
+        2.675
+      ],
+      "yaw_deg": 0,
       "params": {}
     },
     {
@@ -1514,6 +1682,34 @@
       "params": {}
     },
     {
+      "id": "f2.n1.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f2.n1.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        -9.465,
+        4.2,
+        -12.7
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
+      "id": "f2.n1.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f2.n1.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        -10.225,
+        4.5,
+        -11.49
+      ],
+      "yaw_deg": 90,
+      "params": {}
+    },
+    {
       "id": "f2.n1.alcove.desk1",
       "kind": "desk",
       "room": "f2.n1.alcove",
@@ -1657,6 +1853,34 @@
       "params": {}
     },
     {
+      "id": "f2.n2.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f2.n2.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        -4.9,
+        4.2,
+        -12.565
+      ],
+      "yaw_deg": 90,
+      "params": {}
+    },
+    {
+      "id": "f2.n2.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f2.n2.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        -3.375,
+        4.5,
+        -12.49
+      ],
+      "yaw_deg": 270,
+      "params": {}
+    },
+    {
       "id": "f2.n2.alcove.desk1",
       "kind": "desk",
       "room": "f2.n2.alcove",
@@ -1783,6 +2007,34 @@
         -12.315
       ],
       "yaw_deg": 90,
+      "params": {}
+    },
+    {
+      "id": "f2.n3.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f2.n3.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        3.535,
+        4.2,
+        -12.7
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
+      "id": "f2.n3.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f2.n3.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        4.225,
+        4.5,
+        -12.49
+      ],
+      "yaw_deg": 270,
       "params": {}
     },
     {
@@ -1929,6 +2181,34 @@
       "params": {}
     },
     {
+      "id": "f2.w1.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f2.w1.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        -15.765,
+        4.2,
+        1.7
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
+      "id": "f2.w1.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f2.w1.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        -15.59,
+        4.5,
+        3.225
+      ],
+      "yaw_deg": 180,
+      "params": {}
+    },
+    {
       "id": "f2.w1.alcove.desk1",
       "kind": "desk",
       "room": "f2.w1.alcove",
@@ -2053,6 +2333,34 @@
         15.585,
         3.3,
         -7.015
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
+      "id": "f2.e1.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f2.e1.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        15.135,
+        4.2,
+        -7.1
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
+      "id": "f2.e1.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f2.e1.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        14.51,
+        4.5,
+        -7.225
       ],
       "yaw_deg": 0,
       "params": {}
@@ -2196,6 +2504,34 @@
         15.485,
         3.3,
         2.885
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
+      "id": "f2.e2.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f2.e2.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        15.7,
+        4.2,
+        3.235
+      ],
+      "yaw_deg": 270,
+      "params": {}
+    },
+    {
+      "id": "f2.e2.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f2.e2.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        14.81,
+        4.5,
+        2.675
       ],
       "yaw_deg": 0,
       "params": {}
@@ -2386,6 +2722,34 @@
       "params": {}
     },
     {
+      "id": "f2.s1.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f2.s1.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        -14.3,
+        4.2,
+        12.135
+      ],
+      "yaw_deg": 270,
+      "params": {}
+    },
+    {
+      "id": "f2.s1.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f2.s1.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        -15.825,
+        4.5,
+        11.51
+      ],
+      "yaw_deg": 90,
+      "params": {}
+    },
+    {
       "id": "f2.s1.alcove.chair_dining1",
       "kind": "chair_dining",
       "room": "f2.s1.alcove",
@@ -2482,6 +2846,34 @@
         12.615
       ],
       "yaw_deg": 180,
+      "params": {}
+    },
+    {
+      "id": "f2.s2.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f2.s2.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        -8.7,
+        4.2,
+        12.035
+      ],
+      "yaw_deg": 270,
+      "params": {}
+    },
+    {
+      "id": "f2.s2.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f2.s2.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        -10.225,
+        4.5,
+        11.91
+      ],
+      "yaw_deg": 90,
       "params": {}
     },
     {
@@ -2611,6 +3003,34 @@
         12.185
       ],
       "yaw_deg": 270,
+      "params": {}
+    },
+    {
+      "id": "f2.s3.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f2.s3.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        -4.9,
+        4.2,
+        12.135
+      ],
+      "yaw_deg": 90,
+      "params": {}
+    },
+    {
+      "id": "f2.s3.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f2.s3.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        -3.99,
+        4.5,
+        12.825
+      ],
+      "yaw_deg": 180,
       "params": {}
     },
     {
@@ -2757,6 +3177,34 @@
       "params": {}
     },
     {
+      "id": "f2.s4.bath.motel_shower1",
+      "kind": "motel_shower",
+      "room": "f2.s4.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        4.035,
+        4.2,
+        12.7
+      ],
+      "yaw_deg": 180,
+      "params": {}
+    },
+    {
+      "id": "f2.s4.bath.mirror_bath1",
+      "kind": "mirror_bath",
+      "room": "f2.s4.bath",
+      "floor": "f2",
+      "tier": "decor",
+      "position": [
+        3.21,
+        4.5,
+        12.825
+      ],
+      "yaw_deg": 180,
+      "params": {}
+    },
+    {
       "id": "f2.s4.alcove.desk1",
       "kind": "desk",
       "room": "f2.s4.alcove",
@@ -2854,6 +3302,118 @@
         10.587
       ],
       "yaw_deg": 180,
+      "params": {}
+    },
+    {
+      "id": "court.planter1",
+      "kind": "motel_planter",
+      "room": "f1.court",
+      "floor": "f1",
+      "tier": "fixed",
+      "position": [
+        -5,
+        0,
+        -2.8
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
+      "id": "court.planter2",
+      "kind": "motel_planter",
+      "room": "f1.court",
+      "floor": "f1",
+      "tier": "fixed",
+      "position": [
+        3,
+        0,
+        1
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
+      "id": "court.planter3",
+      "kind": "motel_planter",
+      "room": "f1.court",
+      "floor": "f1",
+      "tier": "fixed",
+      "position": [
+        -2,
+        0,
+        3.5
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
+      "id": "court.planter4",
+      "kind": "motel_planter",
+      "room": "f1.court",
+      "floor": "f1",
+      "tier": "fixed",
+      "position": [
+        4,
+        0,
+        -3.5
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
+      "id": "court.bench1",
+      "kind": "motel_bench",
+      "room": "f1.court",
+      "floor": "f1",
+      "tier": "fixed",
+      "position": [
+        -6.7,
+        0,
+        2
+      ],
+      "yaw_deg": 90,
+      "params": {}
+    },
+    {
+      "id": "court.bench2",
+      "kind": "motel_bench",
+      "room": "f1.court",
+      "floor": "f1",
+      "tier": "fixed",
+      "position": [
+        6.7,
+        0,
+        -1
+      ],
+      "yaw_deg": 90,
+      "params": {}
+    },
+    {
+      "id": "apron.barrier1",
+      "kind": "motel_barrier",
+      "room": "f1.apron",
+      "floor": "f1",
+      "tier": "fixed",
+      "position": [
+        -9,
+        0,
+        18.5
+      ],
+      "yaw_deg": 0,
+      "params": {}
+    },
+    {
+      "id": "apron.barrier2",
+      "kind": "motel_barrier",
+      "room": "f1.apron",
+      "floor": "f1",
+      "tier": "fixed",
+      "position": [
+        8,
+        0,
+        18.5
+      ],
+      "yaw_deg": 0,
       "params": {}
     }
   ]

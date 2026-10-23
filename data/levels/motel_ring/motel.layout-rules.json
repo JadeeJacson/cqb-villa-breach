@@ -47,6 +47,16 @@
         "place": "wall",
         "required": true,
         "clear_front": 0.4
+      },
+      {
+        "kind": "motel_shower",
+        "place": "wall_mount",
+        "required": true
+      },
+      {
+        "kind": "mirror_bath",
+        "place": "wall_mount",
+        "mount_y": 1.2
       }
     ],
     "guest_alcove": [

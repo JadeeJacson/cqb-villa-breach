@@ -15,10 +15,18 @@ def build(city,catalog):
  folder=ROOT/'data/levels/motel_ring';site=Site(json.loads((folder/'motel.site.json').read_text())).run();landing_endpoints(site)
  rules=json.loads((folder/'motel.layout-rules.json').read_text())
  for rid,layout in rules['room_overrides'].items():site.rooms[rid]['layout']=layout
- cat=Catalog(str(catalog));lay=Layout(site,cat,rules,0).run()
+ cat=Catalog(str(catalog))
+ authored=json.loads((folder/'motel.authored-props.json').read_text())
+ cat.kinds.update(authored['kinds'])
+ lay=Layout(site,cat,rules,0).run()
+ from layout import rect_of
+ for record in authored['props']:
+  item=record.copy();item['tier']=cat.tier(item['kind'])
+  w,h,d=cat.size(item['kind']);item['body']=rect_of(item['position'][0],item['position'][2],w,d,item['yaw_deg']);item['clear']=[]
+  lay.props.append(item)
  nav=check_nav(site,lay.props,cat,rules['defaults']);nav={k:v for k,v in nav.items() if not k.startswith('_')}
  props=lay.export();counts=collections.Counter(p['kind'] for p in props['props'])
- required={'beds':sum(counts[k] for k in ['bed_frame_oak_real','bed_single']),'toilets':counts['toilet'],'washbasins':counts['washbasin']}
+ required={'beds':sum(counts[k] for k in ['bed_frame_oak_real','bed_single']),'toilets':counts['toilet'],'washbasins':counts['washbasin'],'showers':counts['motel_shower']}
  errors=lay.errors+nav['errors']
  for k,v in required.items():
   if v!=16:errors.append('required facility count '+k+': '+str(v))

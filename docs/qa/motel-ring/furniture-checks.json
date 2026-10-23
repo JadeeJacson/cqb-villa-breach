@@ -2,7 +2,7 @@
   "stage": "furnished-preview-WIP",
   "attempt": 0,
   "scope": "Python layout and 2D clearance; not native Player/AI/combat acceptance",
-  "props": 200,
+  "props": 240,
   "kinds": {
     "shelf": 10,
     "laundry_basket": 4,
@@ -12,6 +12,8 @@
     "book": 26,
     "toilet": 16,
     "washbasin": 16,
+    "motel_shower": 16,
+    "mirror_bath": 16,
     "desk": 16,
     "chair_dining": 27,
     "lamp_desk": 16,
@@ -27,12 +29,16 @@
     "monitor": 1,
     "washing_machine": 3,
     "sink_counter": 1,
-    "fridge": 1
+    "fridge": 1,
+    "motel_planter": 4,
+    "motel_bench": 2,
+    "motel_barrier": 2
   },
   "required_facilities": {
     "beds": 16,
     "toilets": 16,
-    "washbasins": 16
+    "washbasins": 16,
+    "showers": 16
   },
   "errors": [],
   "warnings": [
@@ -76,7 +82,7 @@
     "summary": {
       "floors": {
         "f1": {
-          "walkable_m2": 966.6,
+          "walkable_m2": 929.5,
           "islands": []
         },
         "f2": {
