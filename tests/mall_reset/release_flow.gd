@@ -36,6 +36,7 @@ func _ready() -> void:
     check(not get_tree().paused and not ui.pause_menu.visible,"resume returns to action")
     ui.show_map()
     check(ui.map_panel.visible and get_tree().paused and ui.floorplan.floor_index==1,"floorplan opens on actual current floor and pauses")
+    check(ui.floorplan.point(-28,-18).y>=30 and ui.floorplan.point(28,26).y<=440,"whole plaza and all floors stay above floorplan legend")
     ui.floorplan.floor_index = 3
     ui.floorplan.queue_redraw()
     for i in 2:await get_tree().process_frame

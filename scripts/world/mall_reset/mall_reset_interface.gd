@@ -77,10 +77,12 @@ func _start(daily: bool) -> void:
     menu.queue_free()
     menu = null
     runtime.start_action(true)
+    runtime._process(0.0)
     runtime.hud.show()
     cross.show()
 
 func show_result(result: Dictionary, saved: bool) -> void:
+    runtime.hud.hide()
     cross.hide()
     result_label.text = ("行动完成 · 已安全撤离" if result.won else "行动失败 · 队员阵亡")
     result_label.text += "\n用时 %.1f 秒 · 证物 %d/2 · 上铐 %d · 击毙 %d" % [result.elapsed,result.evidence,result.arrests,result.kills]
@@ -93,6 +95,7 @@ func pause() -> void:
     GameState.save_settings()
     get_tree().paused = true
     pause_menu.visible = true
+    runtime.hud.hide()
     cross.hide()
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
@@ -101,6 +104,7 @@ func resume() -> void:
     pause_menu.visible = false
     map_panel.hide()
     cross.visible = not runtime.in_menu and not runtime.mission_over
+    runtime.hud.visible = cross.visible
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if cross.visible else Input.MOUSE_MODE_VISIBLE
 
 func retry() -> void:
@@ -179,5 +183,6 @@ func show_map() -> void:
     floorplan.queue_redraw()
     get_tree().paused = true
     map_panel.show()
+    runtime.hud.hide()
     cross.hide()
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

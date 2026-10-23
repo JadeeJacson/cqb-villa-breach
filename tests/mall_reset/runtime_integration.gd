@@ -47,6 +47,23 @@ func _ready() -> void:
             params.from = Transform3D(Basis(),a)
             params.motion = b-a
             check(not PhysicsServer3D.body_test_motion(capsule_body.get_rid(),params),"dressed threshold capsule-clear "+portal.id+" reverse="+str(reverse))
+    # Threshold-only tests miss a fixture 1.15m behind a door. Check the 2m approach
+    # on each side of every shop/service door, with the real standing capsule.
+    for portal: Dictionary in runtime.level.portals:
+        if portal.kind!="door" or not "shop_" in portal.from:continue
+        var a: Vector3 = Runtime.vec(portal.start)
+        var b: Vector3 = Runtime.vec(portal.end)
+        var center := (a+b)*.5
+        var along := (b-a).normalized()
+        var inside := center-along*2.0
+        var outside := center+along*.6
+        for reverse in [false,true]:
+            var origin := outside if reverse else inside
+            var target := inside if reverse else outside
+            var params := PhysicsTestMotionParameters3D.new()
+            params.from = Transform3D(Basis(),origin+Vector3.UP*.02)
+            params.motion = target-origin
+            check(not PhysicsServer3D.body_test_motion(capsule_body.get_rid(),params),"shop back-door full approach "+portal.id+" reverse="+str(reverse))
     capsule_body.collision_mask = 5
     for i in 3: await get_tree().physics_frame
     for portal: Dictionary in runtime.level.portals:

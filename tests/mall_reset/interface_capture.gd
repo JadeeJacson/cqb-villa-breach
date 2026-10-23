@@ -25,6 +25,7 @@ func _ready() -> void:
     var ui: CanvasLayer = runtime.interface
     await shot("07-menu")
     ui._start(false)
+    for i in 8:await get_tree().process_frame
     # Layout capture: enemies deliberately absent; not a combat or clearance claim.
     runtime.player.set_physics_process(false)
     runtime.player.set_process(false)

@@ -140,7 +140,6 @@ func build(root: Node3D, level: Dictionary) -> Dictionary:
                     model(props,"warehouse_pallet_real",Vector3(wall_x,y,center.z+dz),yaw,true)
                     model(props,"carton_open_real",Vector3(wall_x,y+.15,center.z+dz))
                     model(props,"storage_tote_empty_real",Vector3(wall_x+(1.4 if west else -1.4),y,center.z+dz))
-                retail(props,"shop_shelf_wall",Vector3(wall_x,y,center.z),yaw)
                 model(props,"warehouse_handtruck_real",center+Vector3(2,0,2.7))
             elif room.floor == "3f":
                 if local_id.ends_with("n"):
@@ -154,7 +153,7 @@ func build(root: Node3D, level: Dictionary) -> Dictionary:
                             box(props,Vector3(1.2,.78,.8),center+Vector3(dx,.39,dz),"wood_light")
                             box(props,Vector3(1.2,.45,.5),center+Vector3(dx,.225,dz+.9),"fabric_dark")
             else:
-                for dz in [-2.4,0.0,2.4]:
+                for dz in [-2.4,2.4]:
                     retail(props,"shop_shelf_wall",Vector3(wall_x,y,center.z+dz),yaw)
                 for dz in [-2.3,2.3]:
                     retail(props,"gondola_shelf" if room.floor=="1f" else "display_case",center+Vector3(0,0,dz))
@@ -162,6 +161,9 @@ func build(root: Node3D, level: Dictionary) -> Dictionary:
                 model(props,"checkout_terminal_real",center+Vector3(2.0 if west else -2.0,1.0,2.7))
                 model(props,"shopping_basket_real",center+Vector3(2.6 if west else -2.6,0,2.0))
                 model(props,"medicine_bottle_real" if local_id=="shop_en" else "storage_tote_empty_real",Vector3(wall_x,y+.15,center.z-2.4))
+            var back_sign := sign_at(props,"员工通道",Vector3(b[0]+.15 if west else b[1]-.15,y+2.72,center.z),yaw)
+            back_sign.font_size = 28
+            back_sign.pixel_size = .006
             box(props,Vector3((b[1]-b[0])-.4,.25,.12),Vector3(center.x,y+2.6,b[3]-.15),colors[room.floor],false)
             sign_at(props,room.label,Vector3(center.x,y+2.8,b[3]-.3))
         elif local_id in ["south_w","south_e"]:
