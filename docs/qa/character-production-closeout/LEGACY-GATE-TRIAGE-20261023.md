@@ -26,3 +26,11 @@ The legacy command fixture now creates a temporary live teammate, uses the produ
 Fresh official full `compile verify` run is still in progress at this checkpoint: compile72/0; old eight command assertions now all pass and rescue section passes. Remaining FPS/lifecycle failures are not hidden and still prevent global acceptance. Complete raw result will follow.
 
 Diagnostic harness correction retained: first command omitted official legacy-map flag and therefore exercised legacy routes on the new formal villa, causing unrelated route failures; stopped and marked incomparable. An old controller shell was rewritten while running and emitted a shell syntax error on shutdown; corrected diagnostic process completed the required prefix independently. Neither failure is counted as acceptance evidence.
+
+## Completed official run / updated open list
+
+Full official runner `compile verify` on the combined #69 clip candidate and this fixture repair completed: import clean, compile72/0, **verify804/5**, exit5, zero engine errors/warnings,176.25 real seconds. No suite timeout in this run. The old eight command failures are gone; fresh subject rescue assertions also pass. Full raw result remains FAILED; no claim that all lifecycle timing issues are permanently solved by one run. The previously intermittent camera projection assertion happened to pass and is not declared repaired.
+
+Remaining five assertions are exactly: viewmodel narrow-FOV expectation (75vs75), post-effect layer choosing hitmarker11 instead of real viewmodel compositor5, legacy ADS center-dot visibility, old primitive-barrel muzzle distance(.460m), manually driven old reload path(0px). They need current FPS ownership/geometry/instrumentation work, not relaxing character death or incapacitated-command guards. FPS feature production changes are outside this test-only character fixture repair.
+
+The combined production runtime (now identical to #69 merged main797b65f) was recompiled72/0 with the additive Buddy/door fixture present, then its real execution/dead+downed rejection gate reran20/0, no engine errors/warnings. Full verify source and production runtime are identical to the completed804/5 run. R5b incremental merge blockers are cleared; final legacy suite remains explicitly red on the five listed FPS expectations.
