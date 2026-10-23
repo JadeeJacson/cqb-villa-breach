@@ -10,6 +10,7 @@ const HandAction = preload("res://scripts/fps/ak/fps_hand_action.gd")
 const Profile = preload("res://scripts/fps/cs01/fps_cs01_profile.gd")
 const A = preload("res://scripts/fps/core/fps_state_machine.gd").Action
 var arms: Node3D
+var arms_rest: Vector3
 var skeleton: Skeleton3D
 var animation: AnimationPlayer
 var weapon: Node3D
@@ -82,6 +83,7 @@ func _ready() -> void:
     animation.seek(0,true)
     _build_mag_palm()
     arms.position += Vector3(0,-0.03,0.02)
+    arms_rest = arms.position
     shapes = Hands.load_shapes(folder+"grip_shapes.json")
     if use_v4:
         Materials.apply(arms)
@@ -95,9 +97,7 @@ func _ready() -> void:
     handle = Asset.find_named(weapon,"WPN_ChargeHandle")
     if magazine == null or bolt == null or handle == null:
         failure = "Missing CS01 moving modules"; push_error(failure); return
-    # A shoulder stock lives behind the eye in FPS; cull only the FPS copy.
-    # The asset/world copy and all semantic sockets are untouched.
-    _hide_stock(weapon)
+    # Keep the authored stock and hardware visible in every FPS action.
     var support_doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(folder+"support_grip.json"))
     var q: Array = support_doc.wrist_weapon_quaternion_xyzw
     var support_basis := Basis(Quaternion(q[0],q[1],q[2],q[3]))
@@ -112,11 +112,6 @@ func _ready() -> void:
     _layer(self)
     sample(0)
 
-func _hide_stock(node: Node) -> void:
-    var label := String(node.name)
-    if node is MeshInstance3D and (label.begins_with("FixedSolidStock") or label.begins_with("StockButtpad") or label.begins_with("ButtpadTread") or label.begins_with("Sling") or label.begins_with("StockLeftPin") or label.begins_with("StockInterfacePin")):
-        node.visible = false
-    for child in node.get_children(): _hide_stock(child)
 func _build_mag_palm() -> void:
     var wrist := IK.world(skeleton,skeleton.find_bone("wrist.L"))
     var center := Vector3.ZERO
@@ -184,8 +179,10 @@ func sample(value: float) -> void:
     if bool(snapshot.get("charge_only",false)):
         t = lerpf(seat,dur,p)
     var tuck := sin(p*PI) if reload_on else 0.0
-    weapon.position += Vector3(-0.06,0.11,-0.10)*tuck
-    weapon.basis *= Basis(Vector3.UP,0.40*tuck)*Basis(Vector3.FORWARD,0.65*tuck)
+    # Move the shoulder group with the forward presentation; never stretch bones.
+    arms.position = arms_rest + Vector3(-0.03,0,-0.07)*tuck
+    weapon.position += Vector3(-0.20,0.06,-0.24)*tuck
+    weapon.basis *= Basis(Vector3.UP,0.65*tuck)*Basis(Vector3.FORWARD,0.55*tuck)
     magazine.transform = mag_rest
     magazine.visible = true
     var support := anchor("WPN_Support_L").global_position
