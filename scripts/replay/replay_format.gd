@@ -15,13 +15,12 @@ const MAX_EFFECT_BYTES := 60000
 const MAX_FILE_BYTES := 67108864
 const MAX_EVENT_PAYLOAD := 2048
 
+# Compiled once in native PCRE, not a Variant-heavy per-character GDScript loop.
+# \z is a true end anchor: trailing newlines must NOT be accepted.
+static var _identifier_pattern: RegEx = RegEx.create_from_string("\\A[A-Za-z0-9_.:-]{1,64}\\z")
+
 static func identifier(value: Variant) -> bool:
-    if typeof(value) != TYPE_STRING or value.is_empty() or value.length() > 64:
-        return false
-    for c in value:
-        if not (c >= "a" and c <= "z" or c >= "A" and c <= "Z" or c >= "0" and c <= "9" or c in "_.:-"):
-            return false
-    return true
+    return typeof(value) == TYPE_STRING and value.length() >= 1 and value.length() <= 64 and _identifier_pattern.search(value) != null
 
 static func integer(value: Variant, lo: int, hi: int) -> bool:
     return typeof(value) == TYPE_INT and value >= lo and value <= hi

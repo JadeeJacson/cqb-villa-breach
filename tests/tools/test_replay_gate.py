@@ -12,7 +12,7 @@ class ReplayGateTests(unittest.TestCase):
     def test_incomplete_coverage(self):self.assertFalse(R.assess(0,self.marker.replace(str(R.EXPECTED_CHECKS),str(R.EXPECTED_CHECKS-1)))['passed'])
     def test_failed_check(self):self.assertFalse(R.assess(0,self.marker.replace('failed=0','failed=1'))['passed'])
     def test_engine_errors(self):
-        for error in ['SCRIPT ERROR: bad','Parse Error: bad','Compile Error: bad','ERROR: bad']:
+        for error in ['SCRIPT ERROR: bad','Parse Error: bad','Compile Error: bad','Unicode parsing error: bad','ERROR: bad']:
             with self.subTest(error=error):self.assertFalse(R.assess(0,error+'\n'+self.marker)['passed'])
     def test_failure_line_not_hidden_by_marker(self):self.assertFalse(R.assess(0,'[FAIL] broken\n'+self.marker)['passed'])
     def test_lab_completion_separate_from_core(self):

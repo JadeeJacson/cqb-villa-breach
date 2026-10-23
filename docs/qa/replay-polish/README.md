@@ -9,3 +9,38 @@
 - 本片尚未优化Recorder、未改UI外观、未接生产人物/死亡/AI；完整主游戏compile/verify/ops/UI/buddy和Windows4060未跑。独立切片可正常revert，其他已通过基线不为接手全量重跑。
 
 复现：`python tests/replay/run_isolated.py --godot /path/to/4.7.2 --output /outside/source/fresh --render`。修复前反例可用真实25b1a24的Player及原.x调用恢复，不降低检查数或容差。所有后续继续PR56。
+
+
+## P09 采样热路径优化（不牺牲数据/校验）
+
+- 原先每帧扫描整个已保留帧数组查清理锚点；现在按真实下一关键帧到期时间排清理，仅在确有锚点可替换时扫描/切片。begin重置调度，文件中保留的帧/事件不变。
+- 身份校验从GDScript逐字符Variant比较改为一次编译的native PCRE，使用\A与\z真首尾锚点，仍严格ASCII集合/1..64长度/类型。没跳过验证、没降低30Hz、没删actor/payload/事件或放宽误差。
+- 289项独立契约覆盖1..255码点、类型/长短/换行/Unicode和连续三次录制生命周期含1/2小时偏移。核心10153/0、precision39/0、契约289/0、场景39/0、原生图形41/0；0引擎错误，图形原有一个V-Sync警告。工具单测59通过。
+- 首次契约显示290/0但String.chr(0)本身产生Unicode parsing error，因此判为失败，保留capture-contract-initial-unicode-error.log，不算绿。非法NUL构造不再伪装合法String：删除该错误夹具项，空串/null另有覆盖；最终明确是289，不沿用290。外部门禁新增Unicode parsing error检测，Python负例验证会拒绝该类日志。
+
+### 同机配对原生基准（真实旧实现，不是模拟baseline）
+
+源baseline为25b1a24的原始Format/Recorder；5组AB/BA交替、10个全新Godot进程，每种case先热身600次、再测1800次。每variant/case共9000次，全部36000个测量样本和所有运行均保留，没有删峰值/失败。只计record_frame调用，不含30actor状态构造、真实骨架采集、渲染或写盘；pose_2k是每actor2KiB合成opaque bytes，不是生产骨骼。云端共享CPU调度未受控。
+
+| case | variant | calls | median μs | P95 μs | P99 μs | max μs |
+| --- | --- | --- | --- | --- | --- | --- |
+| compact | after | 9000 | 172 | 195 | 471 | 1534 |
+| compact | before | 9000 | 241 | 276 | 554 | 8486 |
+| pose_2k | after | 9000 | 178 | 201 | 298 | 1757 |
+| pose_2k | before | 9000 | 244 | 276 | 334 | 4127 |
+
+
+两个case的最后整份snapshot逐字节SHA256在全部10次运行完全一致；独立CSV/排序路径复核了pandas的数量、均值、中位、P95、P99与峰值。五组的单独结果另存per-run，不只报一轮最好成绩。每个原CSV均跑数据profile：0重复、0缺失；variant/repeat为每文件常量是实验标签，复合键variant+repeat+case+sample全局唯一。峰值依旧超过300μs，因此没有签每帧0.3ms或Windows4060性能通过。
+
+证据：capture-benchmark-evidence.json（含真实源SHA256、逐文件指纹与完整运行结果）、summary/per-run CSV。原始10次CSV/engine.log/capture.json和manifest以capture-raw.tar.gz.base64保存，SHA见同名sha256文件；这是明确的编码文本，不冒称直接二进制。还原到源码外后可复核全部样本，不需要相信摘要。
+
+```bash
+# 完整Git检出中，从真实旧commit恢复基准到工程外
+mkdir -p /outside/baseline
+git archive 25b1a24 scripts/replay | tar -x -C /outside/baseline
+python tests/replay/run_capture_benchmark.py --godot /path/to/4.7.2 --before /outside/baseline/scripts/replay --output /outside/fresh-raw --repeats 5
+# 只分析需要pandas；游戏模块/基准入口不依赖pandas
+python tests/replay/analyze_capture_benchmark.py --raw /outside/fresh-raw --output /outside/analysis
+```
+
+本片未改文件schema、帧量化、生产入口/AI/存档。优化前代码和全部raw来自真实历史，性能改动可独立正常revert。主游戏/目标机/生产死亡回放仍未验，权限403没有再重试。

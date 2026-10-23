@@ -10,6 +10,7 @@ var _metadata: Dictionary = {}
 var _clock := -1
 var _key_time := -1
 var _sequence := 0
+var _next_trim_us := -1
 
 func begin(metadata: Dictionary = {}) -> bool:
     if metadata.size() > 16:
@@ -24,6 +25,7 @@ func begin(metadata: Dictionary = {}) -> bool:
     _clock = -1
     _key_time = -1
     _sequence = 0
+    _next_trim_us = -1
     last_error = ""
     return true
 
@@ -58,6 +60,10 @@ func record_frame(time_us: int, actors: Array) -> bool:
     _frames.append(frame)
     _clock = time_us
     if key:
+        # The next recorded keyframe only becomes the retention anchor 8 s later.
+        # Do not scan hundreds of old frames every 30-Hz sample before then.
+        if _key_time >= 0 and _next_trim_us < 0:
+            _next_trim_us = time_us + Format.WINDOW_US
         _key_time = time_us
     _trim()
     last_error = ""
@@ -91,6 +97,8 @@ func record_event(time_us: int, kind: String, target: String, payload: PackedByt
     return true
 
 func _trim() -> void:
+    if _next_trim_us < 0 or int(_frames[-1][0]) < _next_trim_us:
+        return
     var cutoff := int(_frames[-1][0]) - Format.WINDOW_US
     var anchor := 0
     for i in range(_frames.size()):
@@ -102,6 +110,11 @@ func _trim() -> void:
         while keep < _events.size() and _events[keep][0] < _frames[0][0]:
             keep += 1
         _events = _events.slice(keep)
+    _next_trim_us = -1
+    for i in range(1, _frames.size()):
+        if _frames[i][2] != null:
+            _next_trim_us = int(_frames[i][0]) + Format.WINDOW_US
+            break
 
 func snapshot() -> Dictionary:
     if _frames.is_empty():
