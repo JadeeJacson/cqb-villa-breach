@@ -24,5 +24,8 @@ class ReplayGateTests(unittest.TestCase):
     def test_warning_retained_not_claimed_error(self):
         r=R.assess(0,'WARNING: V-Sync unsupported\n'+self.marker)
         self.assertTrue(r['passed']);self.assertEqual(r['warnings'],1)
+    def test_precision_marker_cannot_certify_core(self):
+        self.assertTrue(R.assess(0,'REPLAY-PRECISION checks=39 failed=0','REPLAY-PRECISION',39)['passed'])
+        self.assertFalse(R.assess(0,'REPLAY-PRECISION checks=39 failed=0')['passed'])
     def test_timeout(self):self.assertFalse(R.assess(124,'TIMEOUT\n')['passed'])
 if __name__=='__main__':unittest.main()

@@ -234,7 +234,7 @@ func _toggle() -> void:
         player.pause()
     else:
         if timeline.value >= timeline.max_value:
-            _present(player.seek_us(player.bounds().x))
+            _present(player.seek_us(player.bounds()["start_us"]))
         player.play()
     _present(player.advance_us(0))
 
@@ -242,7 +242,7 @@ func _restart() -> void:
     if ready_ok:
         transient_count = 0
         player.pause()
-        _present(player.seek_us(player.bounds().x))
+        _present(player.seek_us(player.bounds()["start_us"]))
 
 func _scrub(value: float) -> void:
     if ready_ok:
@@ -297,5 +297,5 @@ func _load_saved() -> void:
     speed_menu.select(2)
     transient_count = 0
     ready_ok = true
-    _present(player.seek_us(player.bounds().x))
+    _present(player.seek_us(player.bounds()["start_us"]))
     status_label.text = "Loaded synthetic replay. Seeking restores persistent markers without gameplay side effects."

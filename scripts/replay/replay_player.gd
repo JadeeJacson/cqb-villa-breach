@@ -6,6 +6,8 @@ var playing := false
 var speed := 1.0
 var _tape: Dictionary = {}
 var _cursor := 0
+# Fixed-point millionths of a microsecond, retained across rendered frames.
+var _remainder_units := 0
 
 func load_tape(tape: Dictionary) -> bool:
     var error := Format.validate(tape)
@@ -14,6 +16,7 @@ func load_tape(tape: Dictionary) -> bool:
         return false # Invalid input cannot replace an already loaded replay.
     _tape = tape.duplicate(true)
     _cursor = _tape["start_us"]
+    _remainder_units = 0
     playing = false
     speed = 1.0
     last_error = ""
@@ -23,12 +26,14 @@ func set_speed(value: float) -> bool:
     if not is_finite(value) or value < 0.25 or value > 4.0:
         last_error = "speed outside 0.25..4"
         return false
-    speed = value
+    # Explicit 1-ppm rate precision; integer accumulation avoids frame-partition drift.
+    speed = float(roundi(value * 1000000.0)) / 1000000.0
     last_error = ""
     return true
 
-func bounds() -> Vector2i:
-    return Vector2i(_tape.get("start_us", 0), _tape.get("end_us", 0))
+func bounds() -> Dictionary:
+    # Vector2i components are int32: session timestamps wrap after ~35.8 minutes.
+    return {"start_us": int(_tape.get("start_us", 0)), "end_us": int(_tape.get("end_us", 0))}
 
 func play() -> void:
     playing = not _tape.is_empty() and _cursor < int(_tape["end_us"])
@@ -41,18 +46,24 @@ func seek_us(time_us: int) -> Dictionary:
         last_error = "no replay loaded"
         return {}
     _cursor = clampi(time_us, _tape["start_us"], _tape["end_us"])
+    _remainder_units = 0
     last_error = ""
     return _sample(_cursor) # Seek never replays transient sound/shot events.
 
 func advance_us(real_delta_us: int) -> Dictionary:
-    if _tape.is_empty() or real_delta_us < 0 or real_delta_us > 10000000:
+    if _tape.is_empty() or real_delta_us < 0 or real_delta_us > 10000000 or not is_finite(speed) or speed < 0.25 or speed > 4.0:
         last_error = "no replay or invalid delta"
         return {}
     var previous := _cursor
     if playing:
-        _cursor = mini(_tape["end_us"], _cursor + roundi(real_delta_us * speed))
+        var scaled := real_delta_us * roundi(speed * 1000000.0) + _remainder_units
+        @warning_ignore("integer_division")
+        var elapsed_us: int = scaled / 1000000
+        _remainder_units = scaled % 1000000
+        _cursor = mini(_tape["end_us"], _cursor + elapsed_us)
         if _cursor == _tape["end_us"]:
             playing = false
+            _remainder_units = 0
     var result := _sample(_cursor)
     for event in _tape["events"]:
         if event[0] > previous and event[0] <= _cursor:
