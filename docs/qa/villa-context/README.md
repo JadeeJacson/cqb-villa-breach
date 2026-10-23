@@ -44,6 +44,8 @@ Linux llvmpipe 软件渲染非常慢；此前1280×720正式捕获180秒超时�
 
 ## 版本安全
 
-分支源基线e482cf62；发布前主线5879a225的 main/player/villa_mission_builder/villa_exterior_builder/villa_site_context 五个原文件Git blob与本批修改前原件一致，未覆盖并行修改。FEATURE-MAP从5879a225最新内容仅追加，REFACTOR仅追加。普通分支提交/普通PR合并，不推本地合成历史、不强推。
+分支源基线e482cf62；发布前主线5879a225的 main/player/villa_mission_builder/villa_exterior_builder/villa_site_context 五个原文件Git blob与本批修改前原件一致，未覆盖并行修改。FEATURE-MAP在共同祖先正文顶部新增本批条目（避免与并行R2/R3末尾追加冲突），已用三方合并验证两边内容都保留，REFACTOR仅追加。普通分支提交/普通PR合并，不推本地合成历史、不强推。
 
 回退：撤销本批普通合并，或先还原 site_context/exterior 接入，再单独还原 main/mission 相机钩子与 Player 标签守闸；原任务数据、存档与其他地图不需迁移。
+
+发布检查：GitHub Checks接口403不可读，commit status为0项pending，不称CI通过。并行#69于发布时进入main，仅改人物步态/另有文档追加；本批未覆盖。

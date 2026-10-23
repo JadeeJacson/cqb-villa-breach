@@ -1,5 +1,12 @@
 # 功能入口表（2026-10-22 更新；10-19 之前的行保持原样）
 
+## 别墅门前街区与天际线首版（2026-10-23）
+
+已接正式主游戏别墅，门前转身看街道与远楼；不可进入的环境，不扩任务区域。复用 procedural-city 与 asset-library；新增6464面/27表面/2无阴影灯，25栋建筑基部局部地基。别墅相机900m、三面护栏与可选blocks_mantle守闸，其他地图默认不变。
+
+本轮组件103/0、地形97/0、正式任务与真实Player21/0、导出/来源141/0；正式建筑原灯光三图逐张观察。仅为外景首版，非最终写实美术、完整任务或Windows4060验收。观察场景 `scenes/dev/villa_city_context_preview.tscn` 需 `VILLA_CONTEXT_FORMAL=1`；默认是组件夹具。详细见 `docs/qa/villa-context/README.md`。
+
+
 入口依据：仓库根目录 `start-*.bat`、`scenes/labs/*.tscn`、PR 标题。**操作键位与实际画面未在沙箱验证**，以各 docs 为准。
 
 | PR | 功能 | 在哪看 | 入口 |
@@ -49,19 +56,3 @@
 ### 正式自动游玩新增证据
 
 正式别墅三轮任务在测试驱动真实长按确认与邻门接触过滤修正后27/0，三轮实际处置、取证和步行撤离；生产Player/Door/地图未因此改动。不是人工键鼠或Windows4060验收；旧综合verify786/15、严格自然落地389/10仍开放。PR63独立修复腹部spine03初速度采样，18/0；有界世界角速度衔接已加入实际物理骨骼并通过22/0，改后复跑23套7985/0和正式三轮27/0；全姿态/近墙目检仍未完成。详见`qa/character-production-closeout/CP1-NEIGHBOR-DOOR-FORMAL-PASS.md`与`CP-D0-PROFILE-COVERAGE.md`。
-
-
-## 人物收尾 R2 运行时预算（2026-10-23，#65，WIP）
-
-已在当前正式角色适配器加入依赖链 IK、骨索引/P5 缓冲复用、保守表现调度和静态地面探测缓存；保留最新角速度交接、死亡音频、掉枪缓存和尸体管理。默认主入口、项目设置、存档格式未改。`--character-perf` 仅 CPU 阶段计数；`--character-reference` 不是完整历史版本 FPS 对照。
-
-本轮同一运行时代码实测：compile72/0；ops230/ui24/buddy72/blood67 均0失败；真实角色唤醒27/0；21组动作对照63/0、945帧；受控布娃娃23套7985/0；正式别墅三轮27/0；默认120秒真实角色清理15/0；8/16/24人同帧死亡候选与参考各66/0。均保留原始日志，不以断言数量冒充独立功能数。Linux headless CPU 与软件渲染不是 Windows/GPU/FPS 或人工实玩验收。
-
-**仍未收尾**：严格布娃娃389/10；遗留综合786/15及生命周期错误；新增持续步态诊断暴露的斜向滑步/侧移脚部交叠（R3独立修正中）；目标设备/耳机/键鼠实玩。完整边界、失败尝试与回退见 `docs/qa/character-production-closeout/PERF-ADAPTATION-20261023.md`，遗留分类见同目录 `LEGACY-GATE-TRIAGE-20261023.md`。本条 WIP 进 main 不代表人物模块最终验收。
-
-
-## 别墅门前街区与天际线首版（2026-10-23）
-
-已接正式主游戏别墅，门前转身看街道与远楼；不可进入的环境，不扩任务区域。复用 procedural-city 与 asset-library；新增6464面/27表面/2无阴影灯，25栋建筑基部局部地基。别墅相机900m、三面护栏与可选blocks_mantle守闸，其他地图默认不变。
-
-本轮组件103/0、地形97/0、正式任务与真实Player21/0、导出/来源141/0；正式建筑原灯光三图逐张观察。仅为外景首版，非最终写实美术、完整任务或Windows4060验收。观察场景 `scenes/dev/villa_city_context_preview.tscn` 需 `VILLA_CONTEXT_FORMAL=1`；默认是组件夹具。详细见 `docs/qa/villa-context/README.md`。
