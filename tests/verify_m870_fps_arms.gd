@@ -1,4 +1,5 @@
 extends Node3D
+const SleeveSkin=preload("res://scripts/fps/shotgun/m870_sleeve_skin.gd")
 const Geometry=preload("res://tests/support/m870_geometry.gd")
 const Machine=preload("res://scripts/fps/shotgun/m870_action_machine.gd")
 var checks:=0
@@ -128,6 +129,7 @@ func _run() -> void:
     check(max_contact<0.002,"ALL samples wrist contact under 2mm")
     print("M870_FINAL_METRICS contact_m=",max_contact," forearm_step_deg=",rad_to_deg(max_forearm_step))
     _rate_contract()
+    await _polish_contract()
     _finish()
 func _advance(seconds:float) -> void:
     var left:=seconds
@@ -198,6 +200,64 @@ func _rate_contract() -> void:
         check(state.ammo==3 and state.reserve==0 and state.commits==3 and state.locks==1 and m.phase=="idle","fixed-clock per-shell at %dHz"%hz)
         m.cancel(true);check(not m.request("fire"),"dead rejects fire")
         m.step(NAN,{});check(m.phase=="idle","nonfinite delta rejected")
+class MeleeProbe extends Enemy:
+    var damage_events:=0
+    func _ready() -> void:
+        collision_layer=8;collision_mask=0
+        var c:=CollisionShape3D.new();var shape:=SphereShape3D.new();shape.radius=0.25;c.shape=shape;add_child(c)
+        set_physics_process(false);set_process(false)
+    func take_damage(_amount:float,_head:bool,_from:Vector3,_attacker:Node3D=null,_part:String="",_impact:Dictionary={}) -> void:damage_events+=1
+    func add_suppression(_amount:float,_from:Vector3) -> void:pass
+    func apply_stun(_t:float) -> void:pass
+
+func _polish_contract() -> void:
+    var sleeve:MeshInstance3D=d.view.arms.find_child("FPS_Sleeves",true,false)
+    check(sleeve.has_meta("m870_dq_skin"),"M870 sleeve uses volume-preserving skin, not collapsing linear twist")
+    check(d.view.grenade is Node3D and not d.view.grenade is MeshInstance3D,"held grenade uses shared live silhouette, not cylinder placeholder")
+    d.sm.cancel();d.sm._begin("fire")
+    d._throw_kind="flash";d.view.prop_kind="flash"
+    var key:=InputEventAction.new();key.action="throw_frag";key.pressed=true
+    d.handle_input(key)
+    check(d._throw_kind=="flash" and d.view.prop_kind=="flash","rejected throw cannot change pending grenade kind")
+    for i in 600:d._event("diagnostic",{})
+    check(d.event_log.size()<=512,"diagnostic event buffer bounded at 512")
+    d.sm.cancel()
+    var rigid: Array[Transform3D]=[Transform3D.IDENTITY,Transform3D(Basis(Vector3.UP,PI),Vector3.ZERO)]
+    var weights:Array[float]=[0.5,0.5]
+    var point:=Vector3(0.04,0,0)
+    var linear:Vector3=(rigid[0]*point+rigid[1]*point)*0.5
+    var volume:=SleeveSkin.deform(point,rigid,weights)
+    check(linear.length()<0.00001,"counterexample: linear 180-degree forearm blend collapses radius")
+    check(absf(volume.length()-point.length())<0.00001,"DQ half-turn preserves radial volume")
+    rigid.assign([Transform3D(Basis(Vector3.UP,0.4),Vector3(0.1,-0.2,0.3))])
+    weights.assign([1.0])
+    check(SleeveSkin.deform(point,rigid,weights).distance_to(rigid[0]*point)<0.000001,"DQ single rigid influence matches actual transform")
+    check(d.view.sleeve_skin.report.topology_unchanged and d.view.sleeve_skin.report.uv_unchanged,"DQ keeps sleeve source topology and UVs")
+    check(sleeve.skin==null and sleeve.skeleton.is_empty(),"DQ sleeve detached from LBS: never double-skinned")
+    var target:=MeleeProbe.new();add_child(target)
+    target.global_position=actor.cam.global_position-actor.cam.global_basis.z*1.3
+    await get_tree().physics_frame
+    await get_tree().physics_frame
+    d.sm.cancel();actor._melee_cd=0.0
+    actor._melee()
+    check(target.damage_events==0,"M870 melee cannot damage at button press")
+    _advance(0.17)
+    check(target.damage_events==0,"melee damage waits for hit marker")
+    _advance(0.04)
+    check(target.damage_events==1,"melee hit marker commits actual Player ray once")
+    _advance(0.5)
+    check(target.damage_events==1,"finished melee cannot double-hit")
+    actor._melee_cd=0.0;actor._melee();_advance(0.08)
+    actor.weapon_mgr._commit_switch(0);_advance(0.3)
+    check(target.damage_events==1,"switch cancels uncommitted melee damage")
+    actor.weapon_mgr._commit_switch(1);_advance(1.0)
+    d.sm.request("throw");actor._melee_cd=0.0;actor._melee()
+    check(target.damage_events==1,"rejected melee during throw deals no hidden damage")
+    d.sm.cancel();target.queue_free()
+    print("M870_PINCH ",d.view.load_shape.report)
+    check(d.view.load_shape.report.pad_gap_m<0.022,"load pinch pads within 22mm")
+    check(d.view.load_shape.report.pad_gap_m<d.view.load_shape.report.before_pad_gap_m,"pinch improves actual finger-pad separation")
+
 func _finish() -> void:
     print("M870_FPS_ARMS_DONE checks=%d failed=%d"%[checks,failed])
     get_tree().quit(1 if failed>0 else 0)

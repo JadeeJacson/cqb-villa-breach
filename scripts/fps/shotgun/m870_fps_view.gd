@@ -1,6 +1,9 @@
 extends Node3D
 ## PR58 V4 hands, low poles, principal twist branch, unchanged rest/bone lengths.
 ## This is the single final gun-pose writer. Weapon owns ammo, machine owns time.
+const ShotgunHands=preload("res://scripts/fps/shotgun/m870_hand_shapes.gd")
+const SleeveSkin=preload("res://scripts/fps/shotgun/m870_sleeve_skin.gd")
+const GrenadeVisual=preload("res://scripts/tactics/grenade_visual.gd")
 const IK=preload("res://scripts/characters/ak_integration/ak_contact_ik.gd")
 const Hands=preload("res://scripts/fps/ak/fps_hand_pose.gd")
 const Materials=preload("res://scripts/fps/ak/fps_v4_materials.gd")
@@ -16,6 +19,7 @@ var camera:Camera3D
 var failure:=""
 var profile:Dictionary={}
 var references:Dictionary={}
+var hand_frames:Dictionary={}
 var palms:Dictionary={}
 var twist_report:Dictionary={}
 var _ik_seed:Dictionary={}
@@ -29,13 +33,16 @@ var shapes:Dictionary={}
 var refine_report:Dictionary={}
 var pipe=Pipe.new()
 var shell:Node3D
-var grenade:MeshInstance3D
+var grenade:Node3D
+var grenades:Dictionary={}
+var sleeve_skin=SleeveSkin.new()
 var clock:=0.0
 var _load_weight:=0.0
 var snapshot:Dictionary={}
 var _last_goals:Dictionary={}
 var _recover:Dictionary={}
 var _recover_t:=1.0
+var load_shape=ShotgunHands.new()
 var prop_kind:="flash"
 
 func setup(actual_model:Node3D, adapter:Node3D, cam:Camera3D) -> bool:
@@ -52,7 +59,11 @@ func setup(actual_model:Node3D, adapter:Node3D, cam:Camera3D) -> bool:
     animation.play("fps_ads");animation.pause();animation.seek(0.4,true)
     skeleton.force_update_all_bone_transforms()
     Materials.apply(arms);refine_report=Refiner.refine(arms,skeleton)
+    if not sleeve_skin.setup(arms.find_child("FPS_Sleeves",true,false),skeleton):failure="M870 sleeve skin setup failed";return false
     shapes=Hands.load_shapes("res://assets/fps/ak/hands_v4/grip_shapes.json").get("shapes",{})
+    Hands.apply_shapes(skeleton,shapes,{"grip_R":1.0,"grip_L":1.0})
+    load_shape.build(skeleton)
+    animation.seek(0.4,true);skeleton.force_update_all_bone_transforms()
     for side in ["R","L"]:
         var w:=IK.world(skeleton,skeleton.find_bone("wrist."+side))
         var palm:=Vector3.ZERO
@@ -62,6 +73,7 @@ func setup(actual_model:Node3D, adapter:Node3D, cam:Camera3D) -> bool:
         var across:=(w.affine_inverse()*IK.world(skeleton,skeleton.find_bone("finger5-1."+side)).origin-w.affine_inverse()*IK.world(skeleton,skeleton.find_bone("finger2-1."+side)).origin).normalized()
         var n:=forward.cross(across).normalized()
         if side=="L":n=-n
+        hand_frames[side]=Basis(forward,n.cross(forward),n).orthonormalized()
         var fwd:=_vec(profile[side].forward).normalized()
         var normal:=_vec(profile[side].normal)
         fwd=(fwd-normal*fwd.dot(normal)).normalized()
@@ -72,9 +84,11 @@ func setup(actual_model:Node3D, adapter:Node3D, cam:Camera3D) -> bool:
     for candidate in weapon.source.find_children("M870_AMMO_*","MeshInstance3D",true,false):
         var part:Node3D=candidate.duplicate();shell.add_child(part);part.visible=true
     shell.visible=false
-    grenade=MeshInstance3D.new();var cyl:=CylinderMesh.new();cyl.top_radius=0.025;cyl.bottom_radius=0.025;cyl.height=0.085
-    grenade.mesh=cyl;var mat:=StandardMaterial3D.new();mat.albedo_color=Color("70765b");grenade.material_override=mat
-    add_child(grenade);grenade.visible=false
+    grenade=Node3D.new();grenade.name="M870_HeldGrenade";add_child(grenade)
+    for kind in ["flash","frag"]:
+        grenades[kind]=GrenadeVisual.build(grenade,kind)
+        grenades[kind].visible=false
+    grenade.visible=false
     pipe.action_gains={6:float(profile.melee_overlay_gain),7:float(profile.throw_overlay_gain)}
     _layers(self);pipe.reset(false)
     return true
@@ -131,9 +145,13 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
     var load_xf:=Transform3D(roll,pivot-roll*pivot+Vector3(0,0.015,0)*load_weight)
     model.transform=overlay*base*load_xf
     var actions:=Actions.sample({"a":snap.get("action",0),"p":p})
+    if phase=="inspect":actions={} # inspect rotates the gun, support grip stays on forend
     var load_contact:=Vector3.ZERO
     if phase in ["load_begin","shell","load_end"]:
-        Hands.open_hand(skeleton,"L",0.30)
+        var pinch_weight:=1.0
+        if phase=="load_begin":pinch_weight=smoothstep(0,1,p)
+        elif phase=="load_end":pinch_weight=1.0-smoothstep(0,1,p)
+        load_shape.apply(skeleton,pinch_weight)
         load_contact=_pinch_local()
     for side in ["R","L"]:
         var anchor:Node3D=weapon.anchor("WPN_Grip_R" if side=="R" else "WPN_Support_L")
@@ -154,7 +172,11 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
             elif t<0.48:goal=insert
             else:goal=_blend(insert,pouch,smoothstep(0.48,0.62,t))
         elif actions.has(side):
-            goal=Actions.apply_goal(self,goal,actions[side]);Hands.open_hand(skeleton,side,float(actions[side].get("open",0)))
+            goal=Actions.apply_goal(self,goal,actions[side])
+            var opening:=float(actions[side].get("open",0))
+            if phase=="throw" and side=="R":
+                opening=opening*0.15 if t<0.30 else opening
+            Hands.open_hand(skeleton,side,opening)
             if phase=="throw" and side=="R":
                 goal.origin+=global_basis*Vector3(0.14,0.10,0.04)*sin(PI*p)
         if phase=="fire" and side=="R":Hands.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],[12.0,18.0,12.0],1.0-smoothstep(0.08,0.16,t))
@@ -179,9 +201,13 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
             var wrist:=IK.world(skeleton,skeleton.find_bone("wrist.L"))
             var shell_basis:Basis=weapon.global_basis*Basis(Vector3.UP,PI/2)
             shell.global_transform=Transform3D(shell_basis,wrist*_pinch_local()-shell_basis*Vector3(0.031,0,0))
-    grenade.material_override.albedo_color=Color("70765b") if prop_kind=="frag" else Color("9da1a6")
-    grenade.visible=bool(actions.get("prop",false))
-    if grenade.visible:grenade.global_transform=IK.world(skeleton,skeleton.find_bone("wrist.R"))*Transform3D(Basis.IDENTITY,palms["R"])
+    sleeve_skin.update()
+    for kind in grenades:grenades[kind].visible=kind==prop_kind
+    grenade.visible=phase=="throw" and t>=0.17 and t<0.30
+    if grenade.visible:
+        var wrist:=IK.world(skeleton,skeleton.find_bone("wrist.R"))
+        var frame:Basis=hand_frames["R"]
+        grenade.global_transform=wrist*Transform3D(frame,(palms["R"] as Vector3)+frame.z*0.045)
     if weapon.optic!=null:weapon.optic.camera=camera;weapon.optic.update_optic()
 
 static func _blend(a:Transform3D,b:Transform3D,k:float) -> Transform3D:
@@ -193,6 +219,6 @@ static func _vec(a:Array) -> Vector3:
 ## Socket derived from current thumb/index distal bones, not the metacarpal centroid.
 func _pinch_local() -> Vector3:
     var w:=IK.world(skeleton,skeleton.find_bone("wrist.L"))
-    var thumb:=IK.world(skeleton,skeleton.find_bone("finger1-3.L")).origin
-    var index:=IK.world(skeleton,skeleton.find_bone("finger2-3.L")).origin
+    var thumb:=ShotgunHands.tip(skeleton,1,"L")
+    var index:=ShotgunHands.tip(skeleton,2,"L")
     return w.affine_inverse()*((thumb+index)*0.5)

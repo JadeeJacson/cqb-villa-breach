@@ -71,7 +71,7 @@ func handle_input(event:InputEvent) -> bool:
     for kind in ["flash","frag"]:
         if event.is_action_pressed("throw_"+kind):
             var count:int=wm.flash_count if kind=="flash" else wm.frag_count
-            if count>0:_throw_kind=kind;view.prop_kind=kind;sm.request("throw")
+            if count>0 and sm.request("throw"):_throw_kind=kind;view.prop_kind=kind
             return true
     if event is InputEventKey and event.pressed and not event.echo:
         if event.keycode==KEY_J:sm.request("inspect");return true
@@ -84,7 +84,7 @@ func on_interact() -> bool:
     return is_managed() and sm.request("interact")
 func on_melee() -> bool:
     if not is_managed():return false
-    sm.request("melee");return true
+    return sm.request("melee")
 func tick(dt:float) -> void:
     if not is_managed():return
     var velocity:Vector3=player.velocity
@@ -103,6 +103,7 @@ func tick(dt:float) -> void:
 
 func _event(kind:String,payload:Dictionary) -> void:
     event_log.append({"event":kind,"phase":sm.phase,"serial":sm.serial})
+    if event_log.size()>512:event_log.pop_front()
     match kind:
         "shot":
             var spread:float=lerpf(weapon.data.spread_hip_deg,weapon.data.spread_ads_deg,sm.ads)
@@ -119,6 +120,8 @@ func _event(kind:String,payload:Dictionary) -> void:
             weapon.m870_eject_once()
             AudioManager.play_2d("reload_slide",-15.0)
         "lock":weapon.m870_finish_pump()
+        "hit":
+            if is_managed():player._commit_melee_hit()
         "swap":wm._commit_switch(int(payload.slot))
         "release":wm._release_throw(_throw_kind)
         "dry":AudioManager.play_2d("dry_fire",-10.0)
