@@ -10,6 +10,9 @@ var max_step:=0.0
 var _previous:Dictionary={}
 var min_depth:=100.0
 var phase_steps:Dictionary={}
+var bone_rotations:Dictionary={}
+var last_phase:=""
+var max_forearm_step:=0.0
 func check(ok:bool,label:String) -> void:
     checks+=1
     if not ok:failed+=1;print("[FAIL] ",label)
@@ -50,7 +53,7 @@ func _run() -> void:
     check(d.weapon.ammo_in_mag+d.weapon.reserve_rounds()==total-1,"shot conservation")
     d.weapon.ammo_in_mag=2;d.weapon.mags.assign([3])
     check(d.sm.request("reload"),"per-shell reload starts")
-    _advance(0.28+0.47)
+    _advance(0.36+0.47)
     check(d.weapon.ammo_in_mag==2,"no early shell commit")
     _advance(0.02)
     check(d.weapon.ammo_in_mag==3 and d.weapon.reserve_rounds()==2,"insert marker transfers exactly one shell")
@@ -66,11 +69,13 @@ func _run() -> void:
     wm._commit_switch(0)
     check(d.weapon.ammo_in_mag==count,"switch before insert transfers no round")
     check(not d.view.visible,"hands hidden off-slot")
+    check(absf(wm.vm.vm_cam.fov-75.0)<0.001,"rifle 75deg restored after shotgun leave")
     wm._commit_switch(1);_advance(1.0)
     check(d.is_managed(),"switch back re-enters M870")
+    check(absf(wm.vm.vm_cam.fov-72.0)<0.001,"shotgun 72deg restored on re-entry")
     d.weapon.ammo_in_mag=0;d.weapon.mags.assign([2]);d.weapon.m870_needs_pump=false
     check(d.sm.request("reload"),"empty load starts")
-    _advance(0.28+0.62*2+0.36+0.35)
+    _advance(0.36+0.62*2+0.36+0.35)
     check(d.weapon.ammo_in_mag==2 and d.weapon.reserve_rounds()==0,"empty load uses two loose shells")
     check(d.weapon.m870_needs_pump,"empty load awaits pump lock")
     d.set_dead(true)
@@ -79,12 +84,21 @@ func _run() -> void:
     d.set_dead(false);_advance(1.3)
     check(not d.weapon.m870_needs_pump,"re-entry visibly recovers pump")
     for action in ["inspect","interact","throw","melee"]:
-        check(d.sm.request(action),"request "+action)
+        if action=="inspect":
+            var key:=InputEventKey.new();key.keycode=KEY_J;key.pressed=true
+            check(d.handle_input(key),"J inspect input reaches director")
+        else:check(d.sm.request(action),"request "+action)
         _advance(float(Machine.DUR[action])+0.1)
         check(d.sm.phase=="idle","finish "+action)
+    var night_key:=InputEventKey.new();night_key.keycode=KEY_I;night_key.pressed=true
+    check(not d.handle_input(night_key),"I night vision is not consumed by inspect")
     d.input_source=func(a):return a=="aim"
     _advance(0.5)
     check(d.sm.ads>0.999,"ADS reaches optical pose")
+    # Actor physics is intentionally frozen for deterministic action sampling.
+    # Optical calibration is measured in grounded neutral pose, not airborne offsets.
+    var neutral:Dictionary=d.sm.snapshot();neutral["air"]=0.0
+    d.view.sample(0.0,neutral)
     var aperture:Node3D=d.weapon._m870.optic.find_child("OPTIC_Aperture",true,false)
     var screen:Vector2=d.rig.vm_cam.unproject_position(aperture.global_position)
     var center:Vector2=d.rig.vm_cam.get_viewport().get_visible_rect().size*0.5
@@ -99,13 +113,20 @@ func _run() -> void:
     d.input_source=func(_a):return false
     actor._sprinting=true;_advance(0.5)
     check(d.sm.sprint_w>0.99 and d.sm.ads<0.001,"sprint lowers ADS")
+    check((d.view.pipe.parts.sprint_pos as Vector3).length()>0.01,"sprint weight actually reaches pose pipeline")
     actor._sprinting=false;_advance(0.5)
     check(d.view.solver_failures.is_empty(),"reachable rotation-only IK: "+str(d.view.solver_failures.slice(0,4)))
+    check(max_forearm_step<deg_to_rad(45.0),"forearm rotation step under 45deg at 60Hz within actions: "+str(rad_to_deg(max_forearm_step)))
     check(max_contact<0.002,"wrist contact under 2mm: "+str(max_contact))
-    print("M870_METRICS contact_m=",max_contact," wrist_step_m=",max_step)
-    check(min_depth>d.rig.vm_cam.near,"full stock clears near plane across sampled actions: "+str(min_depth))
+    print("M870_METRICS contact_m=",max_contact," wrist_step_m=",max_step," forearm_step_deg=",rad_to_deg(max_forearm_step)," nearest_source_depth_m=",min_depth)
+    check(min_depth>d.rig.vm_cam.near+0.05,"full stock clears near plane plus 50mm recoil reserve: "+str(min_depth))
     print("M870_PHASE_STEPS ",phase_steps)
     _interrupt_contract()
+    # Final checks include EVERY cancellation fixture, not just the initial loop.
+    check(max_forearm_step<deg_to_rad(45.0),"ALL samples forearm continuity under 45deg: "+str(rad_to_deg(max_forearm_step)))
+    check(d.view.solver_failures.is_empty(),"ALL samples reachable IK")
+    check(max_contact<0.002,"ALL samples wrist contact under 2mm")
+    print("M870_FINAL_METRICS contact_m=",max_contact," forearm_step_deg=",rad_to_deg(max_forearm_step))
     _rate_contract()
     _finish()
 func _advance(seconds:float) -> void:
@@ -129,6 +150,17 @@ func _advance(seconds:float) -> void:
                 var point:=bounds.position+Vector3(bounds.size.x if corner&1 else 0.0,bounds.size.y if corner&2 else 0.0,bounds.size.z if corner&4 else 0.0)
                 min_depth=minf(min_depth,-d.rig.vm_cam.to_local(mesh.to_global(point)).z)
         var sk:Skeleton3D=d.view.skeleton
+        for side in ["L","R"]:
+            for segment in ["lowerarm01.","lowerarm02."]:
+                var name:String=segment+side
+                var q:Quaternion=sk.get_bone_pose_rotation(sk.find_bone(name))
+                if last_phase==d.sm.phase and bone_rotations.has(name):
+                    var step_angle:=2.0*acos(clampf(absf(q.dot(bone_rotations[name])),0.0,1.0))
+                    if step_angle>max_forearm_step:
+                        max_forearm_step=step_angle
+                        if step_angle>deg_to_rad(45):print("TWIST_JUMP ",d.sm.phase," t=",d.sm.ticks/120.0," bone=",name," deg=",rad_to_deg(step_angle))
+                bone_rotations[name]=q
+        last_phase=d.sm.phase
         var intact:=true
         for b in sk.get_bone_count():
             intact=intact and sk.get_bone_pose_position(b).is_equal_approx(d.view.baseline_positions[b]) and sk.get_bone_pose_scale(b).is_equal_approx(d.view.baseline_scales[b])

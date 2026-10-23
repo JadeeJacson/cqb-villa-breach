@@ -21,3 +21,15 @@ New actual tests: arms attempt1 1000/3; attempts2/3 1000/2 (melee reach); attemp
 Shared regression actual pass: compile81, base reload4172, V4 reload4172, refiner30, pose62, render_layers11; all zero failures/errors/warnings. Cold import 1 warning (nested tests/light_isolation project). Full verify in progress: 804 checks /5 failures, no engine errors (legacy known failures; no full green claim). ops/UI/buddy and FPS state/director still running.
 
 Actual capture2/3 generated from real Player+Weapon software rendering. capture2 hip/ADS/shell-port reviewed with draft issues in visual-review.md. Numerical wrist target contact does not prove skin fit. Remaining: review all corrected frames, continuous action capture, expand interruption/camera/marker counterexamples, full regression final, current PR body and remote file integrity check. Windows/GPU/audio/interactive acceptance still not done.
+
+
+## 最终交付检查点（覆盖上文未完成状态）
+
+- 最新测试 hotkey-checks：1394/0，compile82/0，均exit0/0引擎错误/0警告；导入1个嵌套工程警告。检视J，不占用I夜视。
+- delivery-checks：M8701393/0，compile82/0，director104/0，基础/V4换弹各4172/0，refiner30/0，pose62/0，render_layers11/0。
+- 所有取消样本后断言：动作内前臂最大37.42度/60Hz，门槛45度未放宽。fix5早期绿色覆盖不足，fix6红、fix7/8绿的历史保留。
+- 真实Godot最终10张PNG逐张查看且记录，330帧/22秒静音视频已生成，软件渲染/离线推进，不是Windows/GPU/音频/真实键鼠验收。
+- 最终代码包含新增m870_pose_pipeline.gd及UID；逐发装填/泵动/ADS/取消/再入已接线；完整动作仍是程序IK第一版，握持/肘袖/专属交互未最终验收。
+- 全游戏verify804/5仍红，ops230/UI24/buddy72/fps_state218绿；原模型262/0有9个ObjectDB泄漏警告。不合并main。
+- PR80仍stacked在PR76；最后既有远端检查点4c9c3e56d4fe2eac4886cd492a2ce7cc810d1eca，最终普通增量提交SHA以PR记录为准。不要force push本地分叉的d9b854e。
+- 逐字节读取UTF-8上传，恢复先前payload误规范化的CRLF；关键远端blob应与source-manifest核对。

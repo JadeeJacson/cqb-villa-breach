@@ -3,7 +3,7 @@ extends "res://scripts/dev/m870_user_model_lab.gd"
 func _ready() -> void:
     OS.set_environment("CQB_M870_FPS","1")
     super._ready()
-    status.text="M870 / PR58 V4 ARMS — WIP\nLMB fire / RMB aim / R per-shell load / I inspect / Shift sprint / V melee / F interact\nActual Player + Weapon / 120Hz action clock / not final art acceptance"
+    status.text="M870 / PR58 V4 ARMS — WIP\nLMB fire / RMB aim / R per-shell load / J inspect / Shift sprint / V melee / F interact\nActual Player + Weapon / 120Hz action clock / not final art acceptance"
 
 func _save(label:String) -> void:
     status.text="M870 / "+label.to_upper()+" / "+String(actor.weapon_mgr.m870_director.sm.phase).to_upper()+" / PR58 V4 ARMS\nActual Player + Weapon + overlay / Godot 4.7.2\nLinux software rendering; not Windows/GPU performance acceptance"
@@ -41,10 +41,10 @@ func _capture() -> void:
     for i in 60:_step(1.0/60.0)
     d.input_source=func(_a):return false
     d.sm.request("reload")
-    for i in 25:_step(1.0/60.0)
+    for i in 31:_step(1.0/60.0)
     actor.cam.fov=GameState.fov
     await _save("shell-draw")
-    for i in 13:_step(1.0/60.0)
+    for i in 12:_step(1.0/60.0)
     await _save("shell-port")
     for i in 150:_step(1.0/60.0)
     for action in ["inspect","interact","throw","melee"]:

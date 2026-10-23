@@ -205,3 +205,7 @@ python3 tests/run_regression.py --godot /path/to/godot \
 观察：本PR分支运行原游戏按2，或 `start-m870-model-lab.bat`。专项262/0、空项目冷导入66/0、compile76/0、基础与V4换弹各4172/0；实际Godot截图及所有失败尝试见 `docs/qa/m870-user-model/README.md`。主综合与FPS导演既有红门槛未关闭，PR不合并；专项ObjectDB退出泄漏warning仍保留。
 
 没有完成蒙皮双手、逐发管式装填、新红色弹壳外观、第三人称/掉落模型或Windows4060验收；不以模型接入冒称最终枪械精品。原文件字节与官方Godot4.7.2下载digest已校验。
+
+### M870 × PR58 改进手臂（Draft PR80 / WIP）
+
+`start-m870-fps-arms-lab.bat` 试用真实 Player/Weapon 的 V4 手臂、逐发装填、泵动与取消恢复；普通游戏需 `CQB_M870_FPS=1`，默认入口和存档不变。依赖 PR76，未合并 main。数值门槛不代表最终手指/袖口美术或 Windows 手感；全游戏 verify 仍有遗留失败。见 [手臂动作 QA](docs/qa/m870-fps-arms/README.md)。

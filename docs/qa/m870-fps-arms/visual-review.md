@@ -24,3 +24,27 @@
 - capture5/shell-port: offset experiment rejected: tiny brass patch appears against sleeve rather than a readable held shell. Stop palm-centroid offsets; use actual thumb/index distal socket and drive it to loading port.
 
 - capture6/throw: reduced dip keeps gun and hand on screen, but right hand/grenade still overlaps stock at pickup; placeholder grenade not clearly readable. Need outward/upward M870 hand trajectory, not more gun movement.
+
+- capture7/shell-port: actual four-part shell now visible between distal thumb/index rather than sleeve centroid; red hull/brass base readable next to loading port. Grip/cuff folds still coarse and exact skin/port penetration not accepted. Improvement, not final art.
+
+- final-stills/sprint: corrected snapshot reaches pose pipeline; gun lowers and turns left rather than remaining hip pose. Hands/gun partly below frame as sprint staging; no shoulder caps visible. Detailed skin fit remains draft.
+
+- delivery/hip: shoulders remain outside frame; both hands attached and full-size M870 readable. Right fingers and cuff/stock contact remain coarse; WIP, not skin-fit acceptance.
+
+- delivery/ads: red dot centered on target; gun and hands maintain aim. Visible angular left elbow/sleeve crease and bulky right forearm remain art blockers.
+
+- delivery/pump-rear: ADS preserved while support arm retracts with forend; impact effects visible. Angular elbow seam still visible; frame alone does not prove full cycle timing.
+
+- delivery/shell-draw: red/brass held shell readable at left pinch; generic golden ejected casing visible right. Fingers appear too open around shell and wrist/cuff are coarse. No physical belt pouch choreography claimed.
+
+- delivery/shell-port: shell visible beside receiver loading area between thumb/index; no longer hidden at sleeve centroid. Oversized bent cuff, loose pinch and possible skin/receiver overlap remain WIP blockers.
+
+- delivery/inspect: receiver/stock rotate into view, hands attached; left fingertips protrude above forend. Draft choreography only, needs authored finger polish.
+
+- delivery/interact: forward open palm readable, right hand retains gun; left sleeve pinches/twists noticeably. Generic cosmetic push, not target-specific interaction acceptance.
+
+- delivery/throw: right hand now moves outward and is readable rather than below frame; white cylinder placeholder grenade is visible. Pinch/grenade model and release choreography are not final art.
+
+- delivery/melee: both arms reach thrust pose with long gun on screen; elbow/cuff seam remains angular. Prior throw projectile persists in world. This is pose evidence, not melee hit-time gameplay synchronization acceptance.
+
+- delivery/sprint: gun lowered and yawed left with partial hands at bottom; shoulder cut caps stay out of frame. Low-ready silhouette readable, finger polish still WIP. All ten final stills individually inspected; no real-time video/performance acceptance claimed.

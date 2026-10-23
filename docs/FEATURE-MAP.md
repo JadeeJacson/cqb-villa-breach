@@ -92,3 +92,7 @@
 观察：本PR分支运行原游戏按2，或 `start-m870-model-lab.bat`。专项262/0、空项目冷导入66/0、compile76/0、基础与V4换弹各4172/0；实际Godot截图及所有失败尝试见 `docs/qa/m870-user-model/README.md`。主综合与FPS导演既有红门槛未关闭，PR不合并；专项ObjectDB退出泄漏warning仍保留。
 
 没有完成蒙皮双手、逐发管式装填、新红色弹壳外观、第三人称/掉落模型或Windows4060验收；不以模型接入冒称最终枪械精品。原文件字节与官方Godot4.7.2下载digest已校验。
+
+## M870 × PR58 V4 手臂（PR80 WIP，依赖 PR76）
+
+新增 `start-m870-fps-arms-lab.bat` / `CQB_M870_FPS=1`：真实 M870 + V4 双手、固定时钟逐发装填/空仓恢复、ADS 泵动、拔收枪/冲刺/检视/通用交互/投掷表现。默认入口/存档不变；精确蒙皮/手指、针对交互动作、Windows/目标设备未验收，全游戏 verify 遗留红。详见 `docs/qa/m870-fps-arms/README.md`，不是全动作最终美术完成。

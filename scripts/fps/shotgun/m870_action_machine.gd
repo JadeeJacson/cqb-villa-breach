@@ -3,7 +3,7 @@ extends RefCounted
 signal event_emitted(kind: String, payload: Dictionary)
 const STEP := 1.0/120.0
 const DUR := {"draw":0.46,"holster":0.25,"fire":0.8833333333,"pump":0.70,
-    "load_begin":0.28,"shell":0.62,"load_end":0.36,"melee":0.52,
+    "load_begin":0.36,"shell":0.62,"load_end":0.36,"melee":0.52,
     "throw":0.85,"interact":0.50,"inspect":3.40}
 var phase := "idle"
 var ticks := 0
@@ -11,6 +11,8 @@ var serial := 0
 var acc := 0.0
 var ads := 0.0
 var sprint_w := 0.0
+var crouch_w := 0.0
+var air_w := 0.0
 var dead := false
 var stop_load := false
 var target_slot := -1
@@ -82,6 +84,8 @@ func _tick() -> void:
     var sprint:=bool(inputs.get("sprint",false)) and not bool(inputs.get("ads",false))
     sprint_w=move_toward(sprint_w,1.0 if sprint and phase=="idle" else 0.0,STEP*8)
     ads=move_toward(ads,1.0 if phase in ["idle","fire","pump"] and bool(inputs.get("ads",false)) and not sprint else 0.0,STEP/0.19)
+    crouch_w=move_toward(crouch_w,1.0 if inputs.get("crouch",false) else 0.0,STEP*8)
+    air_w=move_toward(air_w,0.0 if inputs.get("on_floor",true) else 1.0,STEP*8)
     if phase=="idle":return
     ticks+=1
     var t:=ticks*STEP
@@ -117,5 +121,5 @@ func snapshot() -> Dictionary:
         "pump":3,"melee":6,"throw":7,"interact":8,"inspect":9}.get(phase,0))
     var duration:=float(DUR.get(phase,1.0))
     return {"action":action,"action_t":ticks*STEP,"action_p":clampf(ticks*STEP/duration,0,1),
-        "phase":phase,"ads":ads,"sprint_w":sprint_w,"crouch_w":1.0 if inputs.get("crouch",false) else 0.0,
-        "air_w":0.0 if inputs.get("on_floor",true) else 1.0,"land_w":0.0,"hit":0.0}
+        "phase":phase,"ads":ads,"sprint":sprint_w,"crouch":crouch_w,
+        "air":air_w,"land":0.0,"hit":0.0}

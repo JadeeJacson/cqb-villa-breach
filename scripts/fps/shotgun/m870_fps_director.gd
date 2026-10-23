@@ -48,7 +48,7 @@ func on_weapon_changed() -> void:
         _session+=1
         rig.vm_cam.fov=float(view.profile.view_fov_deg)
         sm._begin("draw")
-        view.pipe.reset(false)
+        view.begin_draw()
         view.sample(0.0,sm.snapshot())
     else:
         weapon.is_reloading=false
@@ -74,7 +74,7 @@ func handle_input(event:InputEvent) -> bool:
             if count>0:_throw_kind=kind;view.prop_kind=kind;sm.request("throw")
             return true
     if event is InputEventKey and event.pressed and not event.echo:
-        if event.keycode==KEY_I:sm.request("inspect");return true
+        if event.keycode==KEY_J:sm.request("inspect");return true
     return false
 func try_switch(index:int) -> bool:
     if not is_managed():return false

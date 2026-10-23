@@ -6,7 +6,7 @@ const Hands=preload("res://scripts/fps/ak/fps_hand_pose.gd")
 const Materials=preload("res://scripts/fps/ak/fps_v4_materials.gd")
 const Refiner=preload("res://scripts/fps/ak/fps_v4_refiner.gd")
 const Actions=preload("res://scripts/fps/ak/fps_hand_action.gd")
-const Pipe=preload("res://scripts/fps/core/fps_pose_pipeline.gd")
+const Pipe=preload("res://scripts/fps/shotgun/m870_pose_pipeline.gd")
 var arms:Node3D
 var skeleton:Skeleton3D
 var animation:AnimationPlayer
@@ -17,6 +17,9 @@ var failure:=""
 var profile:Dictionary={}
 var references:Dictionary={}
 var palms:Dictionary={}
+var twist_report:Dictionary={}
+var _ik_seed:Dictionary={}
+var _twist_center:={"L":0.0,"R":0.0}
 var contact_error:={"R":0.0,"L":0.0}
 var solver_failures:Array[String]=[]
 var baseline_positions:Array[Vector3]=[]
@@ -28,6 +31,7 @@ var pipe=Pipe.new()
 var shell:Node3D
 var grenade:MeshInstance3D
 var clock:=0.0
+var _load_weight:=0.0
 var snapshot:Dictionary={}
 var _last_goals:Dictionary={}
 var _recover:Dictionary={}
@@ -71,6 +75,7 @@ func setup(actual_model:Node3D, adapter:Node3D, cam:Camera3D) -> bool:
     grenade=MeshInstance3D.new();var cyl:=CylinderMesh.new();cyl.top_radius=0.025;cyl.bottom_radius=0.025;cyl.height=0.085
     grenade.mesh=cyl;var mat:=StandardMaterial3D.new();mat.albedo_color=Color("70765b");grenade.material_override=mat
     add_child(grenade);grenade.visible=false
+    pipe.action_gains={6:float(profile.melee_overlay_gain),7:float(profile.throw_overlay_gain)}
     _layers(self);pipe.reset(false)
     return true
 
@@ -84,6 +89,12 @@ func _layers(n:Node) -> void:
     if n is VisualInstance3D:n.layers=1<<9
     if n is GeometryInstance3D:n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     for c in n.get_children():_layers(c)
+func begin_draw() -> void:
+    # View was hidden during switch/death; start a fresh low-ready contact branch.
+    _recover.clear();_last_goals.clear();_ik_seed.clear()
+    _recover_t=1.0;_load_weight=0.0;_twist_center={"L":0.0,"R":0.0}
+    pipe.reset(true)
+
 func cancel() -> void:
     _recover=_last_goals.duplicate();_recover_t=0.0
     if shell!=null:shell.visible=false
@@ -96,6 +107,10 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
     var phase:=String(snap.get("phase","idle"));var t:=float(snap.get("action_t",0))
     var p:=float(snap.get("action_p",0))
     animation.seek(0.4,true);skeleton.force_update_all_bone_transforms()
+    # Previous analytic solution before twist distribution is the rotation seed.
+    # Never feed the distributed forearm roll back into the next solve.
+    for bone in _ik_seed:skeleton.set_bone_pose_rotation(int(bone),_ik_seed[bone])
+    skeleton.force_update_all_bone_transforms()
     Hands.apply_shapes(skeleton,shapes,{"grip_R":1.0,"grip_L":1.0})
     weapon.sample_external_cycle(t if phase in ["fire","pump"] else 1.0e9)
     var hip:=Transform3D(Basis.from_euler(_vec(profile.hip_euler_rad)),_vec(profile.hip_origin_m))
@@ -104,17 +119,13 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
     if sight!=null:aim.origin.y=-sight.position.y
     var base:=_blend(hip,aim,smoothstep(0,1,ads))
     var overlay:Transform3D=pipe.step(dt,snap,{"speed":float(snap.get("speed",0.0)),"vy":0.0},events)
-    # Long fixed-stock M870 uses a shorter butt-strike than the AK forward stab.
-    if phase=="melee":
-        overlay.origin*=float(profile.melee_overlay_gain)
-        overlay.basis=Basis.IDENTITY.slerp(overlay.basis,float(profile.melee_overlay_gain))
-    if phase=="throw":
-        overlay.origin*=0.25
-        overlay.basis=Basis.IDENTITY.slerp(overlay.basis,0.25)
     var load_weight:=0.0
     if phase=="load_begin":load_weight=smoothstep(0,1,p)
     elif phase=="shell":load_weight=1.0
     elif phase=="load_end":load_weight=1.0-smoothstep(0,1,p)
+    # Cancellation must unwind the gun roll too, not only blend the detached hand.
+    _load_weight=move_toward(_load_weight,load_weight,maxf(dt,0.0)/0.20)
+    load_weight=_load_weight
     var roll:=Basis(Vector3.FORWARD,deg_to_rad(float(profile.load_roll_deg))*load_weight)
     var pivot:=Vector3(0,-0.06,0.025)
     var load_xf:=Transform3D(roll,pivot-roll*pivot+Vector3(0,0.015,0)*load_weight)
@@ -147,14 +158,20 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
             if phase=="throw" and side=="R":
                 goal.origin+=global_basis*Vector3(0.14,0.10,0.04)*sin(PI*p)
         if phase=="fire" and side=="R":Hands.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],[12.0,18.0,12.0],1.0-smoothstep(0.08,0.16,t))
-        if _recover_t<0.12 and _recover.has(side):goal=_blend(_recover[side],goal,smoothstep(0,0.12,_recover_t))
+        if _recover_t<0.24 and _recover.has(side):goal=_blend(_recover[side],goal,smoothstep(0,0.24,_recover_t))
         goals[side]=goal;_last_goals[side]=goal
         var pole:=to_global(_vec(profile[side].pole_m))
         var result:=IK.solve(skeleton,side,goal,pole)
         if not result.ok:
             var label:="%s:%s:%.3f:%s"%[phase,side,t,str(result)]
             if not solver_failures.has(label):solver_failures.append(label)
-        Hands.distribute_twist(skeleton,side,goal.basis,0.0)
+        for segment in ["upperarm01.","upperarm02.","lowerarm01.","lowerarm02.","wrist."]:
+            var bone_index:=skeleton.find_bone(segment+side)
+            _ik_seed[bone_index]=skeleton.get_bone_pose_rotation(bone_index)
+        # Start from PR58 principal branch, then transport it continuously through
+        # this shotgun's rolled loading pose. q/-q must not add a full forearm turn.
+        twist_report[side]=Hands.distribute_twist(skeleton,side,goal.basis,float(_twist_center[side]))
+        _twist_center[side]=float(twist_report[side].before_rad)
         contact_error[side]=IK.world(skeleton,skeleton.find_bone("wrist."+side)).origin.distance_to(goal.origin)
     if shell!=null:
         shell.visible=phase=="shell" and t>=0.08 and t<0.48

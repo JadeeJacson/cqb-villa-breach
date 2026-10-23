@@ -65,11 +65,13 @@
     ]
   },
   "shell_pouch_wrist_m": [
-    -0.18,
-    -0.35,
-    -0.3
+    -0.22,
+    -0.3,
+    -0.58
   ],
   "load_roll_deg": 65.0,
   "melee_overlay_gain": 0.55,
-  "capacity_policy": "six total rounds; no independent 6+1 chamber simulation"
+  "capacity_policy": "six total rounds; no independent 6+1 chamber simulation",
+  "throw_overlay_gain": 0.25,
+  "shell_pouch_note": "Presentation pickup kept forward of calibrated shoulder to avoid folding through elbow pole; not a world-space belt pouch simulation."
 }
