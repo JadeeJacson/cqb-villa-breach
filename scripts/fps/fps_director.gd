@@ -22,6 +22,10 @@ const MuzzleFx := preload("res://scripts/fps/fx/fps_muzzle_fx.gd")
 const HurtFx := preload("res://scripts/fps/fx/fps_hurt_fx.gd")
 const HitMarker := preload("res://scripts/fps/fx/fps_hit_marker.gd")
 
+const Cs01Profile = preload("res://scripts/fps/cs01/fps_cs01_profile.gd")
+const CS01_VIEW_PATH := "res://scripts/fps/cs01/fps_cs01_view.gd"
+var _cs01 := false
+
 const VIEW_PATH := "res://scripts/fps/ak/fps_ak_v4_view.gd"
 const VIEW_FOV := 75.0               # V4 手臂是按 75° 标定的；旧视图相机固定 50°
 const LEGACY_FOV := 50.0
@@ -93,20 +97,23 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable()) -> bool:
     slot = -1
     for i in wm.weapons.size():
         var d = wm.weapons[i].data
-        if String(d.model_kind) == "rifle":
+        if String(d.model_kind) == "rifle" or ("id" in d and String(d.id) == "cs01"):
             slot = i
             break
     if slot < 0:
         return false
     weapon = wm.weapons[slot]
+    _cs01 = "id" in weapon.data and String(weapon.data.id) == "cs01"
     var v
     if view_factory.is_valid():
         v = view_factory.call()
     else:
-        var script = load(VIEW_PATH)
+        var script = load(CS01_VIEW_PATH if _cs01 else VIEW_PATH)
         if script == null:
             return false
         v = script.new()
+        if _cs01 and OS.get_environment("CQB_CS01_OPTIC") != "":
+            v.optic_id = OS.get_environment("CQB_CS01_OPTIC")
     if v == null:
         return false
     v.automatic = false              # 视图自己的“按键换弹/ADS”演示输入关掉，全部由导演驱动
@@ -188,7 +195,7 @@ func _build_fx() -> void:
         muzzle.add_child(fx)
         fx.setup(_vm_layers(gun))
     _apply_suppressor()
-    _bolt = gun.find_child("WPN_ChargeHandle", true, false) as Node3D
+    _bolt = null if _cs01 else gun.find_child("WPN_ChargeHandle", true, false) as Node3D
     if _bolt != null:
         _bolt_rest = _bolt.position
 
@@ -265,6 +272,10 @@ func _vm_layers(root: Node) -> int:
 
 
 func _build_profile() -> void:
+    if _cs01:
+        _profile = Cs01Profile.make(weapon.data)
+        view.profile = _profile
+        return
     var d = weapon.data
     _profile = Profiles.ak()
     _profile["capacity"] = int(d.mag_size)
@@ -324,6 +335,13 @@ func _apply_gdq_profile() -> void:
     if sm != null and int(sm.snapshot().get("action", 0)) != 0:
         return                           # 动作中不改节奏，动作结束后在 tick 里补上
     _gdq_pending = false
+    if _cs01:
+        var fresh := Cs01Profile.make(weapon.data, GDQ_RELOAD_MULT if gdq_on else 1.0)
+        _profile["reload_tac"] = fresh.reload_tac
+        _profile["reload_empty"] = fresh.reload_empty
+        _profile["reload_charge"] = fresh.reload_charge
+        view.profile = _profile
+        return
     var d = weapon.data
     _reload_speed = Profiles.AK_RELOAD_SPEED * BASE_RELOAD_TIME / maxf(float(d.reload_time), 0.3)
     if gdq_on:
@@ -429,7 +447,7 @@ func _enter() -> void:
     view.visible = true
     if float(view.rate) != 0.0 or bool(view.pending_begin):
         view.reset_demo()
-    rig.vm_cam.fov = VIEW_FOV
+    rig.vm_cam.fov = float(_profile.get("view_fov", VIEW_FOV))
     _apply_suppressor()
     pipe.reset(true)
     _serial += 1
@@ -452,6 +470,9 @@ func _leave() -> void:
     if _bolt != null and is_instance_valid(_bolt):
         _bolt.position = _bolt_rest
     if view != null:
+        if _cs01:
+            weapon.is_reloading = false
+            view.reset_demo()
         view.visible = false
     if rig != null and rig.vm_cam != null:
         rig.vm_cam.fov = LEGACY_FOV
@@ -463,6 +484,8 @@ func _new_machine() -> void:
     sm = Machine.new(_profile, SEED + _serial)
     sm.mag_query = func() -> int: return int(weapon.ammo_in_mag)
     sm.reserve_query = func() -> int: return int(weapon.reserve_rounds())
+    if _cs01:
+        sm.charge_query = func() -> bool: return bool(weapon.get_meta("cs01_needs_charge", false))
     sm.event_emitted.connect(_on_event)
 
 
@@ -497,7 +520,9 @@ func tick(delta: float) -> void:
     if gdq_on and _gdq != null and "trigger_pull" in view:
         view.trigger_pull = float(_gdq.trigger)
     var ads := float(sm.ads)
-    if float(view.rate) != 0.0:
+    if _cs01:
+        view.sync_fps_snapshot(snap, delta)
+    elif float(view.rate) != 0.0:
         view.advance(delta)
         if _view_end_pending:
             _view_end_pending = false
@@ -630,6 +655,9 @@ func _on_shot(data: Dictionary) -> void:
     if fx != null:
         fx.fire(jitter, float(sm.ads))
     _bolt_t = 0.0
+    if _cs01:
+        if int(ammo1) == 0: weapon.set_meta("cs01_needs_charge", true)
+        view.on_fire_event()
     if hide_legacy_flash and root != null:
         _hide_legacy_flash(root, n0)
     var mz := weapon.get("_muzzle") as Node3D
@@ -714,6 +742,9 @@ func _tick_fx(delta: float) -> void:
 
 func _on_marker(a: int, marker: String) -> void:
     if _is_reload(a):
+        if _cs01 and marker == "charge_handle":
+            weapon.set_meta("cs01_needs_charge", false)
+            _sfx("reload_slide", -12.0, 1.05)
         if marker == "mag_release":
             _sfx("reload_click", -14.0, 1.0)
         elif marker == "mag_seat":
@@ -734,6 +765,9 @@ func _begin_view_reload() -> void:
     weapon.is_reloading = true
     weapon._reload_timer = 1.0e6
     weapon._slide_sound_done = true
+    if _cs01:
+        if int(weapon.ammo_in_mag) == 0: weapon.set_meta("cs01_needs_charge", true)
+        return
     _view_reload_stop()
     var rules = view.rules
     rules.reset()                    # 视图的演示库存每次回到固定初始布局（弹匣外观一致），真实弹药只看 Weapon
@@ -748,6 +782,10 @@ func _begin_view_reload() -> void:
 
 
 func _cancel_view_reload(committed: bool) -> void:
+    if _cs01:
+        weapon.is_reloading = false
+        view.reset_demo()
+        return
     if committed:
         _view_reload_stop()          # 已提交：弹匣已经换好，视图直接收尾
         return
@@ -763,12 +801,18 @@ func _cancel_view_reload(committed: bool) -> void:
 
 
 func _end_view_reload() -> void:
+    if _cs01:
+        weapon.is_reloading = false
+        return
     # 状态机按 120Hz 量化，可能比视图早结束不到一帧：不当场掐断，让视图在本帧 advance 里走完 reload_end
     if float(view.rate) != 0.0:
         _view_end_pending = true
 
 
 func _view_reload_stop() -> void:
+    if _cs01:
+        view.reset_demo()
+        return
     _view_end_pending = false
     view.rate = 0.0
     view.reload_t = 0.0

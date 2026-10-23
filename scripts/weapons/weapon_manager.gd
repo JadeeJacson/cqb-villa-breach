@@ -53,9 +53,12 @@ func setup(p: Player, cam: Camera3D) -> void:
     ## 也就是制作人两轮实机验过的那三把，回归里有契约断言钉着。
     for slot in WeaponData.SLOT_COUNT:
         kinds.append(WeaponData.make(GameState.gun_id(slot)))
+    # Draft candidate only: opt in without modifying saved loadout/unlocks.
+    if USE_FPS_PIPELINE and OS.get_environment("CQB_CS01_FPS") == "1":
+        kinds[0] = WeaponData.make_cs01()
     # 出发前选的配件在这里落到枪上（能装抑制器的才装得上）
     for d in kinds:
-        WeaponData.apply_loadout(d, GameState.suppressor, GameState.optic)
+        WeaponData.apply_loadout(d, GameState.suppressor, WeaponData.OPTIC_DOT if d.id == "cs01" else GameState.optic)
     for d in kinds:
         var w := Weapon.new()
         vm.holder.add_child(w)

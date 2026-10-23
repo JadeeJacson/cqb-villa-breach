@@ -46,6 +46,9 @@ const SPRINT_ENTRY_BLOCKED := [Action.MELEE, Action.THROW, Action.INTERACT]
 var profile: Dictionary = {}
 var mag_query: Callable = Callable()
 var reserve_query: Callable = Callable()
+## Optional per-weapon chamber latch (absent = original behavior).
+var charge_query: Callable = Callable()
+var _charge_only := false
 var rng := RandomNumberGenerator.new()
 
 var move: int = Move.IDLE
@@ -129,9 +132,9 @@ func can_request(kind: StringName, arg: Variant = null) -> String:
         return "dead"
     match kind:
         &"reload":
-            if _mag() >= int(profile.get("capacity", 30)):
+            if _mag() >= int(profile.get("capacity", 30)) and not _needs_charge():
                 return "full"
-            if _reserve() <= 0:
+            if _reserve() <= 0 and not (_needs_charge() and _mag() > 0):
                 return "no_reserve"
         &"inspect":
             if move == Move.AIR or move == Move.SPRINT or move == Move.LAND or ads > INSPECT_ADS_MAX or sprint_w > 0.05:
@@ -188,6 +191,7 @@ func snapshot() -> Dictionary:
         "move": move, "action": action, "action_t": action_time(), "action_p": action_progress(),
         "ads": ads, "sprint": sprint_w, "crouch": crouch_w, "air": air_w, "land": land_w,
         "hit": hit, "hit_dir": hit_dir, "dead": dead, "slot": slot,
+        "charge_only": _charge_only,
     }
 
 
@@ -203,6 +207,10 @@ func _is_reload(a: int) -> bool:
 
 func _mag() -> int:
     return int(mag_query.call()) if mag_query.is_valid() else 0
+
+
+func _needs_charge() -> bool:
+    return charge_query.is_valid() and bool(charge_query.call())
 
 
 func _reserve() -> int:
@@ -366,6 +374,9 @@ func _update_fire() -> void:
         return
     if _tick_n < _next_fire_tick:
         return
+    if _needs_charge() and _mag() > 0:
+        request(&"reload")
+        return
     if _mag() <= 0:
         if not _dry_latched:
             _dry_latched = true
@@ -389,6 +400,9 @@ func _update_fire() -> void:
 func _execute(kind: StringName, arg: Variant) -> void:
     match kind:
         &"reload":
+            if _needs_charge() and _mag() > 0 and profile.has("reload_charge"):
+                _begin(Action.RELOAD_EMPTY, &"reload_charge", "reload")
+                return
             var empty := _mag() <= 0
             _begin(Action.RELOAD_EMPTY if empty else Action.RELOAD_TAC, &"reload_empty" if empty else &"reload_tac", "reload")
         &"melee":
@@ -425,6 +439,7 @@ func _begin(a: int, def_key: StringName, reason: String) -> void:
     _act_tick = 0
     _act_dur = _ticks(float(def.get("dur", 0.1)))
     _committed = false
+    _charge_only = def_key == &"reload_charge"
     _commit_name = String(def.get("commit", ""))
     _markers = []
     _marker_i = 0
