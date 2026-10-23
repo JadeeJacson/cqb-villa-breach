@@ -13,7 +13,7 @@ var evidence := 0
 var total := 0
 
 func _ready() -> void:
-    if OS.get_user_data_dir().get_file()!="VillaBreachDepotResetLab":
+    if not bool(ProjectSettings.get_setting("application/config/use_custom_user_dir",false)) or ProjectSettings.get_setting("application/config/custom_user_dir_name","")!="VillaBreachDepotResetLab" or OS.get_user_data_dir().get_file()!="VillaBreachDepotResetLab":
         push_error("Use tools/depot_reset/production_fixture.py; refusing shared career data")
         get_tree().quit(2)
         return
@@ -33,18 +33,22 @@ func _ready() -> void:
             seed_value = int(arg.split("=")[1])
     var result: Dictionary = await Builder.initialize(self)
     if not result.ok:
-        display.text = str(result.error)
+        _reject(str(result.error))
         return
     # Both production dependencies are mandatory. Never silently substitute capsules.
     var player_script = load("res://scripts/player/player.gd")
     var buddy_script = load("res://scripts/ai/buddy.gd")
     if player_script==null or buddy_script==null or not player_script.can_instantiate() or not buddy_script.can_instantiate():
-        display.text = "Production player/buddy unavailable — STOPPED"
+        _reject("Production player/buddy unavailable — STOPPED")
         return
     total = Builder.spawn_enemies(self,seed_value,game_state.diff_cfg())
-    if total<1 or Builder.spawn_hostages(self,seed_value)<0 or Builder.spawn_evidence(self,seed_value)<0:
-        display.text = "Production actor dependency failed — STOPPED"
-        get_tree().paused = true
+    var hostage_count := Builder.spawn_hostages(self,seed_value)
+    var evidence_count := Builder.spawn_evidence(self,seed_value)
+    if total<1 or hostage_count!=2 or evidence_count!=3:
+        _reject("Production spawn count failed — STOPPED")
+        return
+    # Resource loading can fail inside _ready even when script.new() succeeds.
+    if not _check_actor_startup(total+hostage_count):
         return
     player = player_script.new()
     player.position = Builder.PLAYER_ENTRY
@@ -52,6 +56,8 @@ func _ready() -> void:
     var buddy = buddy_script.new()
     buddy.position = Builder.BUDDY_ENTRY
     add_child(buddy)
+    if not _check_actor_startup(total+hostage_count+1):
+        return
     var bus := get_node("/root/EventBus")
     bus.enemy_died.connect(_enemy_handled)
     bus.enemy_arrested.connect(_enemy_handled)
@@ -68,6 +74,38 @@ func _ready() -> void:
         await get_tree().create_timer(10).timeout
         print("DEPOT_PRODUCTION_LAB_SMOKE_END (not a mission acceptance)")
         get_tree().quit()
+
+func _reject(reason: String) -> void:
+    started = false
+    terminal = reason
+    display.text = "DEPOT STARTUP FAILED / " + reason
+    push_error(display.text)
+    if "--depot-smoke" in OS.get_cmdline_user_args():
+        get_tree().quit(2)
+    else:
+        get_tree().paused = true
+
+func _collect_actor_startup(node: Node, report: Dictionary) -> void:
+    if node.name=="SkinnedCharacter":
+        report.count += 1
+        var properties: Dictionary = {}
+        for property in node.get_property_list():
+            properties[String(property.name)] = true
+        if not properties.has("movement_ready") or not bool(node.get("movement_ready")):
+            var reason := str(node.get("load_failure")) if properties.has("load_failure") else "missing readiness contract"
+            report.failures.append(str(node.get_path())+": "+reason)
+    for child in node.get_children():
+        _collect_actor_startup(child,report)
+
+func _check_actor_startup(expected: int) -> bool:
+    var report := {"count":0,"failures":[]}
+    _collect_actor_startup(self,report)
+    if int(report.count)!=expected:
+        report.failures.append("SkinnedCharacter count %d, expected %d" % [int(report.count),expected])
+    if not report.failures.is_empty():
+        _reject("; ".join(PackedStringArray(report.failures)))
+        return false
+    return true
 
 func _enemy_handled(enemy: Node) -> void:
     _handled[enemy.get_instance_id()] = true

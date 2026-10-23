@@ -43,3 +43,31 @@
 - 详见 `DEPOT-RESET-DESIGN.md` 与 `qa/depot-reset/README.md`；逐项未完成必须保留，不得把本检查点称为最终游戏交付。
 
 恢复：继续本分支；重生蓝图后重跑Python和同源夹具。完整库恢复后先跑生产复制品，不先切默认。生产门尺寸、AI真实驾驶、交火盲玩、任务/评级桥接、PBR美术、全回归与目标GPU都完成后，才另作默认入口切换提交。回退只需不使用新增场景/丢弃本分支，无存档迁移。
+
+
+## R13：真实运行阻塞与隔离工具修复（仍未验收）
+
+本轮连续两次沙箱重置，已恢复的大量正式角色/武器依赖与第一次真实启动原始日志未能跨重置保留。一次启动曾观测到角色初始化失败后继续进入视觉骨骼查询、产生 `bone=-1` 错误；不能根据丢失的日志判定首因已定位或已修复。完整正式工程运行目前仍未通过，不能用本节替代 R3/R4 验收。
+
+已确认并修复的独立问题：`production_fixture.py` 原来写入 `application/config/custom_user_dir`，Godot 实际使用 `application/config/custom_user_dir_name`。旧键被忽略，场景中的目录保护因而拒绝启动。新复制器替换 application 段中的相关键（避免旧值/重复键），保留 autoload 配置；禁止源/目标重叠，复制前检查已知角色清单及其资源校验和。检查已知资源不等于证明整库完整。
+
+`production_lab.gd` 现在在启动信号前检查所有预期 `SkinnedCharacter` 数量与 `movement_ready`/`load_failure`。已知初始化失败时不再输出 STARTED；smoke 模式以非零码退出，交互模式暂停并显示原因。不修改共享角色骨骼/AI代码，也没有用代理角色修补正式依赖。新增 guard 仅通过语法检查，完整角色路径仍待重新实测。
+
+新增 `run_production_check.py`：要求官方 `4.7.2.stable.official.ed1daf0bf`、复制器配置的工程；按顺序运行 import 与 10 秒 idle smoke。使用额外的独立系统数据根目录。完整保留日志，拒绝进程超时/非零退出、任何引擎错误，以及缺失 STARTED/SMOKE_END 标记的结果。即使进程返回 0、有 STARTED 字样，只要有引擎错误仍判失败。这个工具本轮没有对完整正式工程跑通，idle smoke 本身也不证明任务/交火/护送/重开完成。
+
+### 本轮实际证据
+
+- `python -m unittest -v test_production_tools`：11 项通过。是复制器/日志判定器的单元测试，临时文件不是真实角色。
+- 官方引擎最小项目隔离正例：实际目录 `VillaBreachDepotResetLab`，退出 0；旧键负例：实际目录仍为应用名，退出 2。负例日志中的 ERROR 是有意触发，不能当作生产工程错误已消失。
+- 新版 lab 在原同源空间夹具中执行 `--check-only` 无语法错误；未实例化真实 Player/Buddy/Enemy。
+- 原空间夹具本轮重跑 685 项、0 失败（headless、固定帧率加速）；仍只覆盖原先的代理胶囊/预览门空间契约，不覆盖正式门和 AI。
+- 原始日志：`docs/qa/depot-reset/production-tools-unittest.log`、`production-lab-parse.log`、`isolation-positive.log`、`isolation-negative.log`、`space-recheck.log/json`。
+
+### 恢复与继续
+
+1. 优先取得此工作分支的完整工程 ZIP（GitHub Code → Download ZIP），不要再次用数百次逐文件恢复消耗沙箱寿命。MCP 可读写私库不等于终端已有整库认证；设备授权尝试未返回可用授权码，已停止。
+2. 在完整源工程中运行 `python tools/depot_reset/production_fixture.py --output /outside/project/lab`。
+3. 运行 `python tools/depot_reset/run_production_check.py --project /outside/project/lab --godot /path/to/Godot_v4.7.2-stable_linux.x86_64 --output /outside/project/report`。先保存首个失败和完整日志；不要从最后的骨骼错误倒推根因。
+4. 补齐并修复真实角色首因，再测正式门、AI通行与掩体、武器/交火、护送撤离/证据、任务和评分闭环、重开与回归，最后做精修材质/模型及目标GPU测试。
+
+本检查点没有改默认入口、旧仓库、共享AI/枪械或存档格式；PR继续 Draft/WIP。完整重制未完成，也未合并main。

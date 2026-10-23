@@ -1,23 +1,106 @@
-"""Copy a COMPLETE repository to an isolated real-actor lab. No stubs or downloads.
-Not executed/accepted in the partial-source build environment. Requires disk space.
+"""Make a non-overlapping real-actor lab copy; never mutate the source project.
+Preflight checks known runtime resources, not a substitute for engine import/smoke.
 Usage: python tools/depot_reset/production_fixture.py --output /outside/project/lab
-Then: godot --path /outside/project/lab --editor --headless --quit
-      godot --path /outside/project/lab
-The source project, its default scene and career directory are never modified.
+Then: python tools/depot_reset/run_production_check.py --project /outside/project/lab --godot /path/to/godot --output /outside/project/report
 """
 from pathlib import Path
-import argparse,shutil,re
-p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args()
-root=Path(__file__).resolve().parents[2];out=Path(a.output).resolve()
-if out==root or root in out.parents or out in root.parents:raise SystemExit('output must not overlap source tree')
-if out.exists():raise SystemExit('output must be a new directory')
-required=['project.godot','assets','scripts/player/player.gd','scripts/ai/buddy.gd','scripts/fps/fps_director.gd']
-for rel in required:
- if not (root/rel).exists():raise SystemExit('full repository required: missing '+rel)
-shutil.copytree(root,out,ignore=shutil.ignore_patterns('.git','.godot','__pycache__','builds','exports','*.pyc'))
-path=out/'project.godot';text=path.read_text()
-text=re.sub(r'^run/main_scene=.*$', 'run/main_scene="res://scenes/dev/depot_reset_production_lab.tscn"',text,flags=re.M)
-text=text.replace('[application]','[application]\nconfig/use_custom_user_dir=true\nconfig/custom_user_dir="VillaBreachDepotResetLab"',1)
-path.write_text(text)
-print('Experimental full-repository copy:',out)
-print('NOT ACCEPTED: import, production doors/AI/player, scoring bridge and GPU tests remain required.')
+import argparse
+import hashlib
+import json
+import re
+import shutil
+
+LAB_DIR = 'VillaBreachDepotResetLab'
+SCENE = 'res://scenes/dev/depot_reset_production_lab.tscn'
+REQUIRED = (
+    'project.godot', 'scenes/dev/depot_reset_production_lab.tscn',
+    'scripts/world/depot_reset/production_builder.gd',
+    'scripts/world/depot_reset/geometry.gd', 'scripts/world/door.gd',
+    'scripts/player/player.gd', 'scripts/ai/enemy.gd', 'scripts/ai/buddy.gd',
+    'scripts/ai/hostage.gd', 'scripts/world/evidence.gd',
+    'scripts/fps/fps_director.gd', 'scripts/fps/ak/fps_ak_v4_view.gd',
+    'scripts/characters/locomotion/gameplay_rig.gd',
+    'assets/fps/ak/hands_v4/arms_ads.gltf',
+    'assets/fps/ak/hands_v4/grip_shapes.json',
+    'assets/fps/ak/hands_v4/support_grip.json',
+    'data/levels/depot_reset.json', 'data/art/depot_reset_recipes.json',
+    'fonts/NotoSansSC-Regular.ttf', 'fonts/NotoSansSC-Bold.ttf',
+)
+
+
+def configure(text):
+    """Edit application section only, replacing keys rather than duplicating them."""
+    sections = list(re.finditer(r'^\[([^\]\r\n]+)\][ \t]*\r?$', text, re.M))
+    current = next((x for x in sections if x[1] == 'application'), None)
+    if current is None:
+        raise ValueError('project.godot has no [application] section')
+    following = next((x.start() for x in sections if x.start() > current.start()), len(text))
+    body = text[current.end():following]
+    keys = ('run/main_scene', 'config/use_custom_user_dir',
+            'config/custom_user_dir_name', 'config/custom_user_dir')
+    for key in keys:
+        body = re.sub(r'^' + re.escape(key) + r'[ \t]*=.*(?:\n|$)', '', body, flags=re.M)
+    settings = ('\nrun/main_scene="' + SCENE + '"\n'
+                'config/use_custom_user_dir=true\n'
+                'config/custom_user_dir_name="' + LAB_DIR + '"\n')
+    return text[:current.end()] + settings + body.lstrip("\r\n") + text[following:]
+
+
+def preflight(root):
+    """Check known resources + authored hold manifests before copying anything."""
+    root = Path(root).resolve()
+    failures = ['missing ' + rel for rel in REQUIRED if not (root / rel).is_file()]
+    manifests = [('assets/characters/hold/manifest.json', 'modules'),
+                 ('assets/characters/hold/animations.json', 'clips')]
+    for rel, key in manifests:
+        path = root / rel
+        try:
+            data = json.loads(path.read_text())
+            entries = data[key]
+            entries = list(entries.values()) if isinstance(entries, dict) else entries
+            if not isinstance(entries, list) or not entries:
+                raise ValueError('empty/invalid ' + key)
+            for entry in entries:
+                resource = (path.parent / entry['path']).resolve()
+                if not resource.is_relative_to(root):
+                    failures.append('outside source tree: ' + rel)
+                    continue
+                if not resource.is_file():
+                    failures.append('missing ' + str(resource.relative_to(root)))
+                elif entry.get('sha256') and hashlib.sha256(resource.read_bytes()).hexdigest() != entry['sha256']:
+                    failures.append('changed authored resource: ' + str(resource.relative_to(root)))
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            failures.append('invalid ' + rel + ': ' + str(exc))
+    return failures
+
+
+def make_fixture(root, out):
+    root, out = Path(root).resolve(), Path(out).resolve()
+    if out == root or root in out.parents or out in root.parents:
+        raise ValueError('output must not overlap source tree')
+    if out.exists():
+        raise ValueError('output must be a new directory')
+    failures = preflight(root)
+    if failures:
+        raise ValueError('runtime resource preflight failed:\n' + '\n'.join(failures))
+    configured = configure((root / 'project.godot').read_text())
+    shutil.copytree(root, out, ignore=shutil.ignore_patterns(
+        '.git', '.godot', '__pycache__', 'builds', 'exports', '*.pyc'))
+    (out / 'project.godot').write_text(configured)
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', required=True)
+    args = parser.parse_args()
+    try:
+        out = make_fixture(Path(__file__).resolve().parents[2], args.output)
+    except (OSError, ValueError) as exc:
+        parser.exit(2, str(exc) + '\n')
+    print('Experimental lab copy:', out)
+    print('Preflight is NOT engine acceptance. Original project and career are unchanged.')
+
+
+if __name__ == '__main__':
+    main()
