@@ -163,6 +163,11 @@ func _unhandled_input(event: InputEvent) -> void:
 var _melee_cd := 0.0
 
 func _melee() -> void:
+    if is_dead:
+        return
+    if weapon_mgr != null and weapon_mgr.is_knife_equipped():
+        weapon_mgr.knife_attack()
+        return # Contact comes from the knife marker; do not also apply instant gun-jab damage.
     if _melee_cd > 0.0 or is_dead:
         return
     _melee_cd = 0.62

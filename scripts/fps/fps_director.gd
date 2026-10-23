@@ -83,6 +83,15 @@ var _bolt_rest := Vector3.ZERO
 var _bolt_t := 1.0e9
 var _slots := {} # Per-slot presentation cache; one active machine, pipe and feedback owner.
 var _view_fov := VIEW_FOV
+const KNIFE_VIEW_PATH := "res://scripts/fps/knife/fps_knife_view.gd"
+const KnifeProfile = preload("res://scripts/fps/knife/fps_knife_profile.gd")
+
+func has_slot(index: int) -> bool:
+    return _slots.has(index)
+
+func _is_knife() -> bool:
+    return weapon != null and String(weapon.data.model_kind) == "knife"
+
 
 
 func _init() -> void:
@@ -103,7 +112,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     if slot < 0:
         if not view_factory.is_valid():
             for i in wm.weapons.size():
-                if String(wm.weapons[i].data.model_kind) == "pistol":
+                if String(wm.weapons[i].data.model_kind) in ["pistol", "knife"]:
                     slot = i
                     break
         if slot < 0:
@@ -113,7 +122,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     if view_factory.is_valid():
         v = view_factory.call()
     else:
-        var script = load(PISTOL_VIEW_PATH if String(weapon.data.model_kind) == "pistol" else VIEW_PATH)
+        var script = load(KNIFE_VIEW_PATH if _is_knife() else (PISTOL_VIEW_PATH if String(weapon.data.model_kind) == "pistol" else VIEW_PATH))
         if script == null:
             return false
         v = script.new()
@@ -138,9 +147,9 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     if not view_factory.is_valid() or pistol_factory.is_valid():
         var primary := slot
         for i in wm.weapons.size():
-            if i == primary or String(wm.weapons[i].data.model_kind) != "pistol":
+            if i == primary or String(wm.weapons[i].data.model_kind) not in ["pistol", "knife"]:
                 continue
-            var pv = pistol_factory.call() if pistol_factory.is_valid() else load(PISTOL_VIEW_PATH).new()
+            var pv = load(KNIFE_VIEW_PATH).new() if String(wm.weapons[i].data.model_kind) == "knife" else (pistol_factory.call() if pistol_factory.is_valid() else load(PISTOL_VIEW_PATH).new())
             pv.automatic = false
             pv.camera = rig.vm_cam
             rig.holder.add_child(pv)
@@ -166,6 +175,8 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
 
 ## 枪口火光/曳光起点挂到视图枪的枪口锚点上，抛壳口放到机匣右侧 —— 特效从看得见的那把枪上出来
 func _rebase_weapon_anchors() -> void:
+    if _is_knife():
+        return
     var gun: Node3D = view.weapon
     var muzzle := gun.find_child("WPN_Muzzle", true, false) as Node3D
     if muzzle != null and weapon._muzzle != null:
@@ -211,6 +222,8 @@ func _on_hit_confirmed(killed: bool) -> void:
 
 ## 视图侧开火表现：枪口焰/暖光/余烟挂在视图枪的 WPN_Muzzle 上（与手枪同层），拉机柄找到就随开火往复
 func _build_fx() -> void:
+    if _is_knife():
+        return
     var gun: Node3D = view.weapon
     var muzzle := gun.find_child("WPN_Muzzle", true, false) as Node3D
     if muzzle != null:
@@ -227,6 +240,8 @@ func _build_fx() -> void:
 ## 消音器：weapon.data.suppressed 为真时在视图枪口套一根消音器（圆柱 + 端盖），
 ## 视图焰光切到“无火光只冒淡烟”，火光/曳光起点（weapon._muzzle）一起前移到消音器口。
 func _apply_suppressor() -> void:
+    if _is_knife():
+        return
     var gun: Node3D = view.weapon
     var muzzle := gun.find_child("WPN_Muzzle", true, false) as Node3D
     if muzzle == null:
@@ -298,6 +313,12 @@ func _vm_layers(root: Node) -> int:
 func _build_profile() -> void:
     var d = weapon.data
     pipe.presentation_poses = {}
+    if _is_knife():
+        _profile = KnifeProfile.make()
+        pipe.presentation_poses = _profile.presentation_poses
+        _reload_speed = 1.0
+        _view_fov = float(_profile.view_fov)
+        return
     if view.has_method("sync_state"):
         _profile = PistolProfile.make()
         _profile["capacity"] = int(d.mag_size)
@@ -427,6 +448,9 @@ func handle_input(event: InputEvent) -> bool:
         return false
     if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F9:
         set_gdq(not gdq_on)
+        return true
+    if _is_knife() and InputMap.has_action("inspect_weapon") and event.is_action_pressed("inspect_weapon"):
+        sm.request(&"inspect")
         return true
     if event.is_action_pressed("fire"):
         _fire_latch = true
@@ -658,6 +682,8 @@ func _on_event(event_name: StringName, data: Dictionary) -> void:
                 _begin_view_reload()
             elif a == Machine.Action.THROW and view.has_method("sync_state"):
                 _sfx("throw_pin", -12.0, 1.0)
+            elif a == Machine.Action.MELEE and _is_knife():
+                _sfx("melee_swing", -12.0, 0.95 + 0.07 * int(sm.snapshot().combo_stage))
             elif a == Machine.Action.HOLSTER:
                 _sfx("reload_click", -18.0, 1.0)
         &"reload_commit":
@@ -671,7 +697,11 @@ func _on_event(event_name: StringName, data: Dictionary) -> void:
             if _is_reload(int(data.get("action", 0))):
                 _end_view_reload()
         &"marker":
-            _on_marker(int(data.get("action", 0)), String(data.get("marker", "")))
+            if _is_knife() and String(data.get("marker", "")) == "knife_hit":
+                if weapon.has_method("commit_knife_hit"):
+                    weapon.commit_knife_hit(int(data.stage), "%s:%s" % [_serial, int(data.attack_id)])
+            else:
+                _on_marker(int(data.get("action", 0)), String(data.get("marker", "")))
         &"swap":
             wm._commit_switch(int(data.get("slot", slot)))
 

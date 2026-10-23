@@ -274,6 +274,8 @@ func _action_target(a: int, p: float) -> Dictionary:
             env = lerpf(_low_start, 1.0, _ease_in_quad(p))
             r = _lerp_pose(zero, LOW, env)
         A_MELEE:
+            if presentation_poses.get("melee_internal", false):
+                return {"pos":Vector3.ZERO,"rot":Vector3.ZERO,"env":1.0}
             # 0..0.18 小幅前摇；0.18..0.34 出击（0.333 = 状态机 hit 标记）；之后快速收回
             if p < 0.18:
                 r = _lerp_pose(zero, MELEE_WIND, smoothstep(0.0, 0.18, p))
