@@ -1,0 +1,368 @@
+{
+  "provenance": {
+    "raw_sha256": "5071f6ffb7bc6a008df1f816b8e5c1c7ffdb72b3cd4b8faa1b9ccab5a2d72513",
+    "grain": "one controlled diagnostic cohort per row; nested phase CPU counters overlap",
+    "rows": 3,
+    "scope": "isolated Linux headless production-actor diagnostic copy, not GPU/device/FPS acceptance",
+    "profile_disposition": "scope constant expected; nested counters/arrays parsed explicitly rather than numeric-text inferred; no rows excluded"
+  },
+  "cohorts": [
+    {
+      "count": 8,
+      "lethal_total_us": 102397,
+      "stages": {
+        "death.adopt": {
+          "max_us": 54,
+          "samples": 8,
+          "total_us": 371
+        },
+        "death.audio": {
+          "max_us": 72,
+          "samples": 8,
+          "total_us": 450
+        },
+        "death.configure": {
+          "max_us": 8146,
+          "samples": 8,
+          "total_us": 61422
+        },
+        "death.configure.bodies": {
+          "max_us": 976,
+          "samples": 8,
+          "total_us": 6849
+        },
+        "death.configure.cross_exclusions": {
+          "max_us": 1114,
+          "samples": 8,
+          "total_us": 4677
+        },
+        "death.configure.joints": {
+          "max_us": 804,
+          "samples": 8,
+          "total_us": 5949
+        },
+        "death.configure.own_exclusions": {
+          "max_us": 1030,
+          "samples": 8,
+          "total_us": 8146
+        },
+        "death.configure.profile_load": {
+          "max_us": 432,
+          "samples": 8,
+          "total_us": 2760
+        },
+        "death.configure.profile_validate": {
+          "max_us": 207,
+          "samples": 8,
+          "total_us": 1583
+        },
+        "death.configure.rest_fingerprint": {
+          "max_us": 3560,
+          "samples": 8,
+          "total_us": 27907
+        },
+        "death.configure.simulator_attach": {
+          "max_us": 148,
+          "samples": 8,
+          "total_us": 1018
+        },
+        "death.configure.tail": {
+          "max_us": 245,
+          "samples": 8,
+          "total_us": 1750
+        },
+        "death.context": {
+          "max_us": 74,
+          "samples": 8,
+          "total_us": 577
+        },
+        "death.ensure": {
+          "max_us": 8285,
+          "samples": 8,
+          "total_us": 62277
+        },
+        "death.handoff": {
+          "max_us": 38,
+          "samples": 8,
+          "total_us": 291
+        },
+        "death.present": {
+          "max_us": 7054,
+          "samples": 8,
+          "total_us": 36900
+        },
+        "death.present.begin_death": {
+          "max_us": 1423,
+          "samples": 8,
+          "total_us": 10776
+        },
+        "death.present.budget": {
+          "max_us": 105,
+          "samples": 8,
+          "total_us": 597
+        },
+        "death.present.validate_impact": {
+          "max_us": 63,
+          "samples": 8,
+          "total_us": 453
+        },
+        "death.present.weapon": {
+          "max_us": 5485,
+          "samples": 8,
+          "total_us": 24573
+        },
+        "death.weapon.bake": {
+          "max_us": 4472,
+          "samples": 5,
+          "total_us": 21699
+        },
+        "death.weapon.spawn": {
+          "max_us": 886,
+          "samples": 5,
+          "total_us": 2332
+        }
+      }
+    },
+    {
+      "count": 16,
+      "lethal_total_us": 133157,
+      "stages": {
+        "death.adopt": {
+          "max_us": 131,
+          "samples": 16,
+          "total_us": 778
+        },
+        "death.audio": {
+          "max_us": 84,
+          "samples": 16,
+          "total_us": 650
+        },
+        "death.configure": {
+          "max_us": 5773,
+          "samples": 16,
+          "total_us": 77575
+        },
+        "death.configure.bodies": {
+          "max_us": 592,
+          "samples": 16,
+          "total_us": 8712
+        },
+        "death.configure.cross_exclusions": {
+          "max_us": 1406,
+          "samples": 16,
+          "total_us": 11248
+        },
+        "death.configure.joints": {
+          "max_us": 438,
+          "samples": 16,
+          "total_us": 6677
+        },
+        "death.configure.own_exclusions": {
+          "max_us": 697,
+          "samples": 16,
+          "total_us": 9307
+        },
+        "death.configure.profile_load": {
+          "max_us": 282,
+          "samples": 16,
+          "total_us": 3342
+        },
+        "death.configure.profile_validate": {
+          "max_us": 149,
+          "samples": 16,
+          "total_us": 1957
+        },
+        "death.configure.rest_fingerprint": {
+          "max_us": 2177,
+          "samples": 16,
+          "total_us": 32351
+        },
+        "death.configure.simulator_attach": {
+          "max_us": 73,
+          "samples": 16,
+          "total_us": 1016
+        },
+        "death.configure.tail": {
+          "max_us": 159,
+          "samples": 16,
+          "total_us": 2000
+        },
+        "death.context": {
+          "max_us": 53,
+          "samples": 16,
+          "total_us": 698
+        },
+        "death.ensure": {
+          "max_us": 5863,
+          "samples": 16,
+          "total_us": 78716
+        },
+        "death.handoff": {
+          "max_us": 27,
+          "samples": 16,
+          "total_us": 404
+        },
+        "death.present": {
+          "max_us": 6044,
+          "samples": 16,
+          "total_us": 49323
+        },
+        "death.present.begin_death": {
+          "max_us": 1000,
+          "samples": 16,
+          "total_us": 13475
+        },
+        "death.present.budget": {
+          "max_us": 779,
+          "samples": 16,
+          "total_us": 3557
+        },
+        "death.present.validate_impact": {
+          "max_us": 50,
+          "samples": 16,
+          "total_us": 651
+        },
+        "death.present.weapon": {
+          "max_us": 4177,
+          "samples": 16,
+          "total_us": 30918
+        },
+        "death.weapon.bake": {
+          "max_us": 3623,
+          "samples": 11,
+          "total_us": 26760
+        },
+        "death.weapon.spawn": {
+          "max_us": 701,
+          "samples": 11,
+          "total_us": 3407
+        }
+      }
+    },
+    {
+      "count": 24,
+      "lethal_total_us": 207809,
+      "stages": {
+        "death.adopt": {
+          "max_us": 72,
+          "samples": 24,
+          "total_us": 1250
+        },
+        "death.audio": {
+          "max_us": 48,
+          "samples": 24,
+          "total_us": 911
+        },
+        "death.configure": {
+          "max_us": 6322,
+          "samples": 24,
+          "total_us": 124283
+        },
+        "death.configure.bodies": {
+          "max_us": 563,
+          "samples": 24,
+          "total_us": 12789
+        },
+        "death.configure.cross_exclusions": {
+          "max_us": 2113,
+          "samples": 24,
+          "total_us": 25549
+        },
+        "death.configure.joints": {
+          "max_us": 575,
+          "samples": 24,
+          "total_us": 10158
+        },
+        "death.configure.own_exclusions": {
+          "max_us": 647,
+          "samples": 24,
+          "total_us": 13724
+        },
+        "death.configure.profile_load": {
+          "max_us": 246,
+          "samples": 24,
+          "total_us": 5053
+        },
+        "death.configure.profile_validate": {
+          "max_us": 229,
+          "samples": 24,
+          "total_us": 3026
+        },
+        "death.configure.rest_fingerprint": {
+          "max_us": 2194,
+          "samples": 24,
+          "total_us": 47959
+        },
+        "death.configure.simulator_attach": {
+          "max_us": 78,
+          "samples": 24,
+          "total_us": 1475
+        },
+        "death.configure.tail": {
+          "max_us": 156,
+          "samples": 24,
+          "total_us": 3019
+        },
+        "death.context": {
+          "max_us": 58,
+          "samples": 24,
+          "total_us": 1066
+        },
+        "death.ensure": {
+          "max_us": 6404,
+          "samples": 24,
+          "total_us": 125982
+        },
+        "death.handoff": {
+          "max_us": 37,
+          "samples": 24,
+          "total_us": 641
+        },
+        "death.present": {
+          "max_us": 4358,
+          "samples": 24,
+          "total_us": 73789
+        },
+        "death.present.begin_death": {
+          "max_us": 977,
+          "samples": 24,
+          "total_us": 20061
+        },
+        "death.present.budget": {
+          "max_us": 735,
+          "samples": 24,
+          "total_us": 8975
+        },
+        "death.present.validate_impact": {
+          "max_us": 57,
+          "samples": 24,
+          "total_us": 983
+        },
+        "death.present.weapon": {
+          "max_us": 3312,
+          "samples": 24,
+          "total_us": 42806
+        },
+        "death.weapon.bake": {
+          "max_us": 2411,
+          "samples": 16,
+          "total_us": 36810
+        },
+        "death.weapon.spawn": {
+          "max_us": 974,
+          "samples": 16,
+          "total_us": 4914
+        }
+      }
+    }
+  ],
+  "independent_check": "Python direct sums match pandas explode/groupby raw-data sums/counts for every cohort",
+  "delivery": {
+    "disposition": "prose",
+    "reason": "Engineering checkpoint records three selected timings, not a performance comparison or trend; nested counters are not additive",
+    "cohort": 24,
+    "lethal_total_ms": 207.809,
+    "rest_fingerprint_ms": 47.959,
+    "weapon_bake_ms": 36.81
+  }
+}
