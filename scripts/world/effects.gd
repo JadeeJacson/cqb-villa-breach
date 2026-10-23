@@ -638,14 +638,14 @@ static func drop_prop(src: Node3D, size := Vector3.ZERO) -> RigidBody3D:
     return b
 
 
-## 只在第一次着地响一声，随后关掉接触监听：连射时不会变成一串铃铛。
-## 监听不能在接触回调里直接关（引擎会报错），必须 deferred。
+## 只在第一次着地响一声；clinked 门禁阻止后续接触重复发声。
+## 保留接触监听直到刚体销毁：软件渲染慢帧中途停监听会触发 Godot
+## Structure.tree_entered 重复断连诊断。原有寿命和数量上限仍约束开销。
 ## S6-9：音色按落到的面选（木地板闷、瓷砖脆且多弹一下、金属带余振、地毯/草地几乎没声）。
 static func _on_casing_touch(body: Node, b: RigidBody3D) -> void:
     if not is_instance_valid(b) or bool(b.get_meta("clinked", false)):
         return
     b.set_meta("clinked", true)
-    b.set_deferred("contact_monitor", false)
     var snd: Array = SurfaceFeel.casing_sound(SurfaceFeel.surf_of_body(body))
     AudioManager.play_3d(String(snd[0]), b.global_position, float(snd[1]), randf_range(0.85, 1.2), 10.0)
 

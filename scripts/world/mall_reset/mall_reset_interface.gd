@@ -9,6 +9,7 @@ var result_label: Label
 var cross: Label
 var map_panel: PanelContainer
 var floorplan: Control
+var _starting := false
 var _root: Control
 
 func _ready() -> void:
@@ -67,6 +68,8 @@ func show_menu() -> void:
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _start(daily: bool) -> void:
+    if _starting:return
+    _starting = true
     GameState.daily_mode = daily
     GameState.daily_seed = int(Time.get_date_string_from_system().replace("-","")) if daily else 0
     GameState.pending_seed = GameState.daily_seed if daily else randi()
@@ -74,6 +77,11 @@ func _start(daily: bool) -> void:
         GameState.auto_start = true
         _scene("res://scenes/main.tscn")
         return
+    # Do not let the menu activation click become a shot or a large look delta.
+    while Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+        await get_tree().process_frame
+    await get_tree().process_frame
+    Input.flush_buffered_events()
     menu.queue_free()
     menu = null
     runtime.start_action(true)

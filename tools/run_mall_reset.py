@@ -13,6 +13,8 @@ SUITES = {
     'release_flow': 'MALL_RELEASE_FLOW',
     'production_entry': 'MALL_PRODUCTION_ENTRY',
     'walkthrough': 'MALL_WALKTHROUGH',
+    'start_input': 'MALL_START_INPUT',
+    'casing_contacts': 'MALL_CASING_CONTACTS',
 }
 def run(command, log, timeout=180, env=None):
     try:
@@ -51,7 +53,7 @@ def main():
                     'scripts/world/mall_reset/mall_reset_runtime.gd','scripts/world/mall_reset/mall_reset_dressing.gd',
                     'scripts/world/mall_reset/mall_reset_interface.gd','scripts/world/mall_reset/mall_reset_records.gd',
                     'scripts/world/mall_reset/mall_reset_floorplan.gd','scripts/world/mall_reset/terrazzo.gdshader','scripts/world/mall_reset/wall_finish.gdshader',
-                    'tests/mall_reset/walkthrough.gd',
+                    'tests/mall_reset/walkthrough.gd','tests/mall_reset/start_input.gd','tests/mall_reset/casing_contacts.gd','scripts/world/effects.gd',
                     'scripts/main.gd','scripts/ui/main_menu.gd',
                     'data/levels/mall_reset/mall_reset.level.json','data/levels/mall_reset/mall_reset.geometry.json']}}
     env = dict(os.environ)

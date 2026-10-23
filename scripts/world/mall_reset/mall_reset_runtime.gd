@@ -344,6 +344,7 @@ func finish(won: bool) -> void:
 
 func _make_hud() -> void:
     var canvas := CanvasLayer.new()
+    canvas.layer = 10 # Above production viewmodel (5), below modal interface (30).
     add_child(canvas)
     hud = Label.new()
     hud.position = Vector2(18,18)

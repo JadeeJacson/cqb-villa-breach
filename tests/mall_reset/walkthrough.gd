@@ -28,6 +28,7 @@ func _ready() -> void:
     check(finishes==runtime.level.rooms.size(),"every exported room has an audited finish layer")
     runtime._process(0.0)
     check(runtime.ammo_hud.text.begins_with(str(runtime.player.weapon_mgr.current().ammo_in_mag)),"HUD uses actual weapon magazine count")
+    check(runtime.hud.get_parent().layer>5 and runtime.hud.get_parent().layer<runtime.interface.layer,"HUD renders above weapon texture and below modal panels")
     var ammo_rect: Rect2 = runtime.ammo_hud.get_global_rect()
     check(ammo_rect.position.x>=0 and ammo_rect.end.x<=1280 and ammo_rect.position.y>=0 and ammo_rect.end.y<=720,"ammo HUD fits 1280x720 viewport")
     var plan: Control = runtime.interface.floorplan
