@@ -71,27 +71,42 @@ static func initialize(root:Node3D) -> Dictionary:
     traffic.name="MotelDoorTraffic";world.add_child(traffic)
     s["navigation"]=baked
     return {"ok":true}
+static func make_enemy() -> Enemy:return preload("res://scripts/ai/villa_mission_enemy.gd").new()
+static func reinforcement_fits(root:Node3D,at:Vector3) -> bool:
+    return fit_error(root,state(root),at).is_empty()
+static func initial_plan_for(root:Node3D,diff:Dictionary) -> Dictionary:
+    var operation:=clampi(int(root.get_meta("motel_operation",0)),0,3)
+    var cfg:Dictionary=state(root).spec.operations[operation]
+    var out:=diff.duplicate(true)
+    var mult:=float(cfg.initial_mult)
+    var count:=mini(state(root).spec.enemies.size(),maxi(1,roundi(float(diff.get("enemies",12))*mult)))
+    out.enemies=count
+    out.marksmen=mini(count,maxi(0,roundi(float(diff.get("marksmen",2))*mult)))
+    out.rush=mini(count-int(out.marksmen),maxi(0,roundi(float(diff.get("rush",3))*mult)))
+    return out
 static func spawn_enemies(root:Node3D,sd:int,plan:Dictionary={}) -> int:
     var spec:Dictionary=state(root).spec
-    var operation:=int(root.get_meta("motel_operation",0))
-    var mult:=.5 if operation==O.HOLD else (.75 if operation==O.RAID else 1.0)
-    var amount:=mini(maxi(1,roundi(float(plan.get("enemies",12))*mult)),spec.enemies.size())
+    # main has the legacy map's plan; obtain all role counts from one new-map plan.
+    # Small explicit fixture plans still work without changing the difficulty config.
+    var tuned:=initial_plan_for(root,plan)
+    var amount:=int(tuned.enemies)
     var rng:=RandomNumberGenerator.new();rng.seed=sd
     for i in amount:
         var row:Dictionary=spec.enemies[i]
         # Existing production subclass only adds furnished-world path/door handling.
-        var e:=preload("res://scripts/ai/villa_mission_enemy.gd").new()
+        var e:=make_enemy()
         e.name="MotelSuspect_"+str(i)
         e.position=point(root,row.anchor)+Vector3.UP*.03
-        e.kind=Enemy.Kind.MARKSMAN if i<int(plan.get("marksmen",2)) else (Enemy.Kind.RUSH if i<int(plan.get("marksmen",2))+int(plan.get("rush",3)) else Enemy.Kind.RIFLE)
+        e.kind=Enemy.Kind.MARKSMAN if i<int(tuned.marksmen) else (Enemy.Kind.RUSH if i<int(tuned.marksmen)+int(tuned.rush) else Enemy.Kind.RIFLE)
         e.behavior=row.behavior;e.patrol_points=[e.position];e.squad_id=i%3
         e.home_yaw=rng.randf_range(-PI,PI);e.rotation.y=e.home_yaw
         root.add_child(e)
     return amount
+static func make_hostage() -> Hostage:return preload("res://scripts/motel_ring/mission_hostage.gd").new()
 static func spawn_hostages(root:Node3D,_sd:int) -> int:
     var spec:Dictionary=state(root).spec
     for id in spec.hostages:
-        var h:=Hostage.new();h.position=point(root,id)+Vector3.UP*.03;root.add_child(h)
+        var h:=make_hostage();h.position=point(root,id)+Vector3.UP*.03;root.add_child(h)
     return spec.hostages.size()
 static func spawn_evidence(root:Node3D,_sd:int) -> int:
     var spec:Dictionary=state(root).spec
@@ -105,10 +120,13 @@ static func configure_scenario(row:Dictionary,root:Node3D) -> Dictionary:
     # before replacing every location/text; do not let lookup silently clamp the dev op.
     var out:Dictionary=preload("res://scripts/world/scenarios.gd").lookup(0,operation).duplicate(true)
     out.mission=2;out.op=operation;out.op_name=O.name_of(operation)
-    out.name="双环旅馆 WIP · "+out.op_name
+    out.name="夜栖旅馆 · "+out.op_name
     out.debrief={"win":"行动结束。此重制试运行不计入生涯或排行榜。","lose":"行动失败。此重制试运行不计入生涯或排行榜。","hostage":"旅客伤亡，行动失败。","detonated":"装置起爆，行动失败。"}
     out.beats={}
     var spec:Dictionary=state(root).spec
+    var cfg:Dictionary=spec.operations[operation]
+    for key in ["par","hold_seconds","waves","fuse","defuse_hold"]:
+        if cfg.has(key):out[key]=cfg[key]
     out.exfil={"center":point(root,spec.exit),"radius":1.8,"name":"前场撤离点"}
     out.hold={"center":point(root,spec.hold),"radius":2.2,"name":"前台办公室"}
     out.hold_name="前台办公室"
@@ -116,7 +134,8 @@ static func configure_scenario(row:Dictionary,root:Node3D) -> Dictionary:
     out.ingress=[]
     for id in spec.ingress:out.ingress.append(point(root,id))
     out.span_note="双环围合旅馆 · 1F / 2F · 双楼梯"
-    out.story=["内环连接客房，公共节点通向外廊；两处楼梯连接上下层。","本入口为重制 WIP，评分时限与战斗平衡尚待实玩校准。"]
+    out.story=["内环连接客房，公共节点通向外廊；两处楼梯连接上下层。","园墙、风屏与遮棚可阻断视线，但旅客可能仍在客房内；辨认目标后再开火。"]
+    out.beats={"cut_first":"旅客已扶起，保持八米内护送；撤离点在南侧前场。","evac_one":"一名旅客安全撤离，继续寻找另一名。","wave1":"外廊发现增援，注意公共区的侧门。","half":"守点过半，离开办公室圈不会累计时间。","wavelast":"末批增援接近，守住办公室。","last30":"守点最后三十秒。","defused":"装置已拆除，确认三份物证全部收齐。","fuse60":"装置还剩一分钟。","fuse30":"装置还剩三十秒。"}
     if int(out.op)==O.SWEEP:
         out.villa_extraction=true # Existing director flag; no new save/mission ID.
         out.brief_head="肃清两层旅馆、收齐三份物证，返回前场撤离圈"

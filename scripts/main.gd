@@ -70,8 +70,8 @@ func _ready() -> void:
                 return
     # 布点只问行动表要一张「这一局开局留几个人」的排布：守点局只留一半（另一半靠增援送进来），
     # 突袭局留四分之三（对手是时间不是人数），清剿行返回的就是 GameState.diff_cfg() 本身
-    enemy_count = map.spawn_enemies(self, GameState.pending_seed,
-            Scenarios.initial_plan(GameState.diff_cfg(), GameState.mission, GameState.op))
+    var initial_plan:Dictionary=GameState.diff_cfg() if map.has_method("initial_plan_for") else Scenarios.initial_plan(GameState.diff_cfg(), GameState.mission, GameState.op)
+    enemy_count = map.spawn_enemies(self, GameState.pending_seed,initial_plan)
     # 收工账按「场上实际有几名嫌犯」记，而不是 builder 的返回值：商场的卡车司机是 build() 时
     # 另挂的第 19 个 Enemy，不在 spawn_enemies 的返回数里 —— 于是打死司机也计入"已处理"，
     # 18 个名额满了就提前判胜，场上还站着一个活人（清剿局实测可复现）。

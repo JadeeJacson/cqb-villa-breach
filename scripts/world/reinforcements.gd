@@ -113,9 +113,11 @@ func _spawn_one(kind: int) -> bool:
             skipped_view += 1
             continue
         var at := _snap(raw)
+        if _map_script != null and _map_script.has_method("reinforcement_fits") and not _map_script.reinforcement_fits(_host,at):
+            continue
         if not _spawn_fits(at):
             continue                     # 入口被活人占着就换口／顺延，不能把胶囊叠在一起
-        var e := Enemy.new()
+        var e:Enemy = _map_script.make_enemy() if _map_script != null and _map_script.has_method("make_enemy") else Enemy.new()
         e.kind = kind                 # Enemy.Kind 就是 int，别再 as 一遍绕自己
         # 增援就是"反应小组"，不是据守者：2026-10-11 据守改造之后 behavior 默认是 hold，
         # 而 `_may_leave_post()` 会拦住据守者的一切离岗 —— 不显式标 rush，这支援军会

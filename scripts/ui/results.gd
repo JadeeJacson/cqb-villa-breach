@@ -302,6 +302,7 @@ func _reveal(items: Array, base_delay: float) -> void:
 ## 收尾台词的取法与判档：与 objective_director.debrief() 同一套 key，
 ## 但这里不碰导演（结算屏只读字典与表）。
 func _debrief_line(result: Dictionary, won: bool, reason: String) -> String:
+    if result.has("debrief_text"):return String(result.debrief_text)
     var row: Dictionary = Scenarios.lookup(GameState.mission, GameState.op)
     if typeof(row.get("debrief", "")) != TYPE_DICTIONARY:
         return ""
