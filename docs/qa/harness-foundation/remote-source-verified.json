@@ -1,0 +1,40 @@
+{
+  "commit": "ba438360d3ccfb7d5cc5a1e5a424e4d09405501d",
+  "files": [
+    {
+      "path": "tests/verify.gd",
+      "remote_git_blob": "5377d789f614ea58f84771495ba8eb8d0ca5b576",
+      "sha256": "fbd3c4de16556c28b5b91242b12ed31af6da9773c4bd42e99377ddf94ea8a0e7"
+    },
+    {
+      "path": "tests/verify_harness_contract.gd",
+      "remote_git_blob": "791871409f11e43498d77d1aa0d127e0d1771a49",
+      "sha256": "806d7ba779724da5e4f62b78bb6c63693752b82e226c8d1607fe60f41b73869d"
+    },
+    {
+      "path": "tests/verify_harness_contract.gd.uid",
+      "remote_git_blob": "d9c9cfade09259189c347dd1977d94bc61c8a658",
+      "sha256": "55003bb2727a6afb08b776a47c16af7c07f4846f59e513320de6e97078e09a06"
+    },
+    {
+      "path": "tests/verify_harness_contract.tscn",
+      "remote_git_blob": "e425d230a75cfb3ba2407f7db62d12f3c087890e",
+      "sha256": "e6e8165fc492835ed3c28be57ab12679904d840b240bc376642bd18fdea2a94d"
+    },
+    {
+      "path": "tests/test_harness_gate.py",
+      "remote_git_blob": "29562e48c19abf00906c249731717fa06b499127",
+      "sha256": "c9dfcf5d559f68122cd3abe63195f0ec3f7e46a30a4c2721867d3d665b531972"
+    },
+    {
+      "path": "tests/run_regression.py",
+      "remote_git_blob": "8423366147b67d128370b610697d8aab3c172426",
+      "sha256": "eefdb4dcaf21e5dafc99ac4c8816f540f2ea3955bbc7edc40b3bc57ff0eb541f"
+    },
+    {
+      "path": "tests/compile_probe.gd",
+      "remote_git_blob": "6d30588d4dcaa7686052406e73c68dbba017b78a",
+      "sha256": "4f2092d450c648f2c12f037782fe76bd68d64097d354b4af439a6e68abcf46de"
+    }
+  ]
+}
