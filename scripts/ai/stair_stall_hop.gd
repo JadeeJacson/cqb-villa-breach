@@ -104,7 +104,11 @@ func can_hop(body: CharacterBody3D, forward: Vector3, jump_speed: float = JUMP_S
         return false
     var raised := body.global_transform
     raised.origin += Vector3.UP * lift
-    if body.test_move(raised, dir * 1.15):
+    # A continuous uphill run has more risers beyond the receiving tread.
+    # Sweeping 1.15m at apex wrongly rejects safe uphill hops (six-riser red).
+    # Check the supported receiving tread plus the full capsule radius; actual
+    # move_and_slide still owns the entire flight and any later obstruction.
+    if body.test_move(raised, dir * .85):
         return false
     # Both sides of the receiving tread need support (no narrow ledge hop).
     var side := dir.cross(Vector3.UP)

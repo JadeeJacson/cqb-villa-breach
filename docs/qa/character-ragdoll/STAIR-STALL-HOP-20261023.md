@@ -31,3 +31,18 @@ Intermediate11/1 was a fixture misclassification: a capsule slides BACK5.1cm off
 Door-turn fixture11/0 initially leaked4 native audio references (WAV/playbacks); original main baseline had no warning in the sampled run. Only its premature get_tree().quit was switched to the already-established AudioManager.request_quit drain. Final11/0 with no warning; no Door/ai_common/audio production logic changed.
 
 These are checkpoint results. Final same-source full regressions, baseline legacy comparison, and merged-input fingerprint verification still pending. DraftPR81 remains WIP.
+
+## Checkpoint 4 — continuous uphill profile
+
+Six real0.18m risers at0.25m tread depth (not only a short three-step isolated obstacle): candidate14/4, both AI unable to launch. Full-capsule apex sweep at1.15m incorrectly includes higher subsequent risers beyond the receiving tread. Corrected receiving sweep0.85m, still full capsule and two-sided support, all actual flight governed by collision. Same six-riser fixture14/0, both AI physically reach1.08m platform; horizontal per-frame maxima below0.048m. Normal Player again walks, no forced jump. The retry cap remains per one-metre anchor, not a global two-hop limit for an entire staircase.
+
+Mixed-source v2 validation was intentionally terminated after this new source correction; its partial804/5 legacy result is retained, not a completed final combination. Final frozen v3 restarted from import/compile and will own the release result. Original main79 legacy control804/6 is independently recorded. No claim that the old aggregate is green.
+
+A scoped executable runner tests exact counts/one completion marker, nonzero exits, timeouts, engine errors/warnings and source immutability;10 pure verdict negative tests pass. Reproduce with:
+
+```sh
+python3 tests/run_stair_stall_hop.py --godot /path/to/Godot_v4.7.2-stable --output /outside/project/stair-hop-qa
+python3 tests/test_stair_recovery_runner.py
+```
+
+Visual boundary: this slice implements motor/input recovery, not an authored takeoff/airborne/landing animation. Existing character appearance/locomotion is retained. Full production-renderer multi-angle stair visuals, hardware/manual input/audio and strict natural ragdoll stability remain unaccepted.
