@@ -41,6 +41,34 @@
 <rect x="495.20" y="468.40" width="140.80" height="89.60" fill="#faf9f6" stroke="#dedbd5" stroke-width="0.5"/>
 <rect x="252.00" y="270.00" width="256.00" height="160.00" fill="#eef4e9" stroke="#dedbd5" stroke-width="0.5"/>
 <rect x="85.60" y="596.40" width="588.80" height="89.60" fill="#faf9f6" stroke="#dedbd5" stroke-width="0.5"/>
+<rect x="321.76" y="231.60" width="4.48" height="21.60" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="432.16" y="248.40" width="4.48" height="21.60" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="321.76" y="430.00" width="4.48" height="21.60" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="432.16" y="446.80" width="4.48" height="21.60" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="213.60" y="320.56" width="21.60" height="4.48" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="230.40" y="363.76" width="21.60" height="4.48" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="508.00" y="320.56" width="21.60" height="4.48" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="524.80" y="363.76" width="21.60" height="4.48" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="252.96" y="103.60" width="4.48" height="21.60" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="502.56" y="120.40" width="4.48" height="21.60" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="252.96" y="558.00" width="4.48" height="21.60" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="502.56" y="574.80" width="4.48" height="21.60" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="85.60" y="222.96" width="21.60" height="4.48" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="102.40" y="472.56" width="21.60" height="4.48" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="636.00" y="222.96" width="21.60" height="4.48" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="652.80" y="472.56" width="21.60" height="4.48" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="351.20" y="286.00" width="4.80" height="46.40" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="404.00" y="368.40" width="4.80" height="45.60" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="280.80" y="282.80" width="59.20" height="54.40" fill="none" stroke="#526f69" stroke-width="1.5"/>
+<rect x="280.80" y="282.80" width="2.56" height="2.56" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="337.44" y="282.80" width="2.56" height="2.56" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="280.80" y="334.64" width="2.56" height="2.56" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="337.44" y="334.64" width="2.56" height="2.56" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="416.80" y="377.20" width="59.20" height="41.60" fill="none" stroke="#526f69" stroke-width="1.5"/>
+<rect x="416.80" y="377.20" width="2.56" height="2.56" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="473.44" y="377.20" width="2.56" height="2.56" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="416.80" y="416.24" width="2.56" height="2.56" fill="#526f69" stroke="none" stroke-width="0.5"/>
+<rect x="473.44" y="416.24" width="2.56" height="2.56" fill="#526f69" stroke="none" stroke-width="0.5"/>
 <rect x="122.40" y="140.40" width="3.20" height="207.20" fill="#353b3e" stroke="none" stroke-width="0.5"/>
 <rect x="122.40" y="368.40" width="3.20" height="56.80" fill="#353b3e" stroke="none" stroke-width="0.5"/>
 <rect x="122.40" y="425.20" width="3.20" height="22.40" fill="#353b3e" stroke="none" stroke-width="0.5"/>
@@ -213,8 +241,8 @@
 <path d="M 612.0,159.6 V 183.6" stroke="#bd8f58" stroke-width=".7"/>
 <text x="380.00" y="250.80" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#286391">北内廊</text>
 <text x="380.00" y="449.20" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#286391">南内廊</text>
-<text x="232.80" y="350.00" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#286391" transform="rotate(90,232.8,350.0)">西内廊</text>
-<text x="527.20" y="350.00" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#286391" transform="rotate(90,527.2,350.0)">东内廊</text>
+<text x="232.80" y="295.60" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#286391" transform="rotate(90,232.8,295.6)">西内廊</text>
+<text x="527.20" y="295.60" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#286391" transform="rotate(90,527.2,295.6)">东内廊</text>
 <text x="380.00" y="122.80" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#5b6e78">北外廊</text>
 <text x="380.00" y="577.20" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#5b6e78">南外廊</text>
 <text x="104.80" y="350.00" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#5b6e78" transform="rotate(90,104.80000000000001,350.0)">西外廊</text>
@@ -240,8 +268,8 @@
 <text x="351.20" y="513.20" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2c2c2b">前台门厅</text>
 <text x="456.80" y="513.20" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2c2c2b">办公室</text>
 <text x="565.60" y="513.20" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2c2c2b">洗衣后勤</text>
-<text x="380.00" y="342.00" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#637958">开放中庭</text>
-<text x="380.00" y="366.00" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#637958">16 × 10 m</text>
+<text x="408.80" y="342.00" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#637958">开放中庭</text>
+<text x="380.00" y="360.40" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#637958">16 × 10 m</text>
 <text x="380.00" y="633.20" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2c2c2b">前场 / 起点 / 撤离候选</text>
 <path d="M 85.60000000000002,78 H 674.4 M 85.60000000000002,74 v 8 M 674.4,74 v 8" stroke="#9e9b95"/>
 <text x="380.00" y="65.20" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#73716b">36.8 m</text>
@@ -249,5 +277,5 @@
 <path d="M 700,146.8 V 126 l -4,7 m 4,-7 l 4,7" fill="none" stroke="#353b3e" stroke-width="1.5"/>
 <path d="M 85.60000000000002,718 h 80" stroke="#353b3e" stroke-width="3"/>
 <text x="125.60" y="705.20" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2c2c2b">5 m</text>
-<text x="508.00" y="711.60" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#7d7a75">结构设计图 · 非游戏截图 · 不含家具层</text>
+<text x="508.00" y="711.60" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#7d7a75">结构与遮挡投影 · 家具详见引擎</text>
 </g></svg>

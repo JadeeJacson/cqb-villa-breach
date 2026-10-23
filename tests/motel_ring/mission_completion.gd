@@ -45,7 +45,10 @@ func _ready()->void:
                 check("rescue_ordered_real_civilian_"+str(h.get_instance_id()),h.evacuating)
                 # Endpoint fixture only; continuous movement is mission_escort.tscn.
                 h.position=h.exfil
-                for frame in 100:h._physics_process(1.0/60)
+                for frame in 300:
+                    await get_tree().physics_frame
+                    h._physics_process(1.0/60)
+                    if h.evacuated:break
             check("rescue_arrival_count",d.evacuated==gm.hostage_total,d.evacuated)
             d._process(1.0/60)
         elif operation==2:

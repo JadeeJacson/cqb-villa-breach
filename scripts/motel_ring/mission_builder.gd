@@ -71,7 +71,7 @@ static func initialize(root:Node3D) -> Dictionary:
     traffic.name="MotelDoorTraffic";world.add_child(traffic)
     s["navigation"]=baked
     return {"ok":true}
-static func make_enemy() -> Enemy:return preload("res://scripts/ai/villa_mission_enemy.gd").new()
+static func make_enemy() -> Enemy:return preload("res://scripts/motel_ring/mission_enemy.gd").new()
 static func reinforcement_fits(root:Node3D,at:Vector3) -> bool:
     return fit_error(root,state(root),at).is_empty()
 static func initial_plan_for(root:Node3D,diff:Dictionary) -> Dictionary:

@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "details": {
+        "ok": true
+      },
+      "name": "world_ready",
+      "ok": true
+    },
+    {
+      "details": {
+        "end": "(-14.15, 3.300195, -6.629343)",
+        "frames": 154,
+        "ok": true,
+        "target": "(-14.15, 3.3, -6.8)"
+      },
+      "name": "Player_p.stairs.w_up",
+      "ok": true
+    },
+    {
+      "details": {
+        "end": "(-14.15041, 3.300831, -6.556702)",
+        "frames": 226,
+        "ok": true,
+        "target": "(-14.15, 3.3, -6.8)"
+      },
+      "name": "Buddy_p.stairs.w_up",
+      "ok": true
+    },
+    {
+      "details": {
+        "end": "(-14.15, 0.000459, 0.375407)",
+        "frames": 124,
+        "ok": true,
+        "target": "(-14.15, 0.0, 0.5)"
+      },
+      "name": "Player_p.stairs.w_down",
+      "ok": true
+    },
+    {
+      "details": {
+        "end": "(-14.16434, 0.00082, 0.273046)",
+        "frames": 169,
+        "ok": true,
+        "target": "(-14.15, 0.0, 0.5)"
+      },
+      "name": "Buddy_p.stairs.w_down",
+      "ok": true
+    },
+    {
+      "details": {
+        "end": "(7.970675, 3.300323, -11.15)",
+        "frames": 154,
+        "ok": true,
+        "target": "(7.8, 3.3, -11.15)"
+      },
+      "name": "Player_p.stairs.ne_up",
+      "ok": true
+    },
+    {
+      "details": {
+        "end": "(8.043215, 3.300843, -11.15)",
+        "frames": 226,
+        "ok": true,
+        "target": "(7.8, 3.3, -11.15)"
+      },
+      "name": "Buddy_p.stairs.ne_up",
+      "ok": true
+    },
+    {
+      "details": {
+        "end": "(14.97692, 0.000215, -11.15)",
+        "frames": 124,
+        "ok": true,
+        "target": "(15.1, 0.0, -11.15)"
+      },
+      "name": "Player_p.stairs.ne_down",
+      "ok": true
+    },
+    {
+      "details": {
+        "end": "(14.87244, 0.00082, -11.15)",
+        "frames": 169,
+        "ok": true,
+        "target": "(15.1, 0.0, -11.15)"
+      },
+      "name": "Buddy_p.stairs.ne_down",
+      "ok": true
+    }
+  ],
+  "engine": "4.7.2-stable (official)",
+  "failures": 0,
+  "scope": "production Player input + Buddy _move_nav; fixture resets only at route starts, no teleport during traversal"
+}

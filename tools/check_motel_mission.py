@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """Selected motel production gates, with original project/autoloads and isolated saves.
-Not repository compile, full combat, escort completion, art approval or Windows performance.
+Scripted runtime/rules/escort/reinforcement gates; not human combat balance, final art or Windows performance approval.
 """
 import argparse,hashlib,json,os,pathlib,re,subprocess,time
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 ERROR=re.compile(r'SCRIPT ERROR|Parse Error|Compile Error|(?:^|\n)ERROR:')
 LEAK=re.compile(r'ObjectDB instances were leaked|resources still in use')
-CASES=[('runtime',12,'MOTEL-MISSION',180),('flow',26,'MOTEL-FLOW',300),('traversal',9,'MOTEL-TRAVERSAL',180)]
+CASES=[('runtime',12,'MOTEL-MISSION',180),('flow',26,'MOTEL-FLOW',300),('traversal',9,'MOTEL-TRAVERSAL',180),('escort',5,'MOTEL-ESCORT',240),('completion',45,'MOTEL-COMPLETION',240),('pressure',11,'MOTEL-PRESSURE',180)]
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--godot',required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--with-ui',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--godot',required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--with-ui',action='store_true');p.add_argument('--with-regression',action='store_true',help='Run original compile/foundation/ops/ui suites, not whole repository regression');a=p.parse_args()
  out=a.output.resolve()
  if out==ROOT or ROOT in out.parents:raise SystemExit('Reports/user data must be outside project')
  out.mkdir(parents=True,exist_ok=True)
  engine=str(pathlib.Path(a.godot).resolve());version=subprocess.check_output([engine,'--version'],text=True).strip()
  if not version.startswith('4.7.2.stable.official.ed1daf0bf'):raise SystemExit('Expected pinned official Godot 4.7.2, got '+version)
- report={'engine':version,'scope':__doc__.strip(),'suites':[],'not_run':['repository compile','full combat and mission victory','long-range civilian escort','Windows RTX4060','final art/performance approval']}
+ report={'engine':version,'scope':__doc__.strip(),'suites':[],'not_run':['human full-combat playthrough and balance','all repository suites','Windows RTX4060','final art/performance approval']}
  def run(name,args,budget,marker=None,minimum=0):
   log=out/(name+'.log');env=os.environ.copy();env['XDG_DATA_HOME']=str(out/'user'/name);started=time.monotonic();timeout=False
   with log.open('w') as f:
@@ -27,9 +27,10 @@ def main():
   report['suites'].append(row);(out/'summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps(row),flush=True);return passed
  if run('import',['--editor','--import'],180):
   for name,minimum,marker,budget in CASES:run(name,['res://tests/motel_ring/mission_'+name+'.tscn'],budget,marker,minimum)
- if a.with_ui:
-  code=subprocess.run(['python3',str(ROOT/'tests/run_regression.py'),'--godot',engine,'--suites','ui','--no-import','--output',str(out/'official-ui')]).returncode
-  ui=json.loads((out/'official-ui/summary.json').read_text());report['official_ui']=ui;report['official_ui_passed']=code==0
- passed=all(r['passed'] for r in report['suites']) and len(report['suites'])==4 and (not a.with_ui or report.get('official_ui_passed',False))
+ if a.with_ui or a.with_regression:
+  suites=['compile','foundation','ops','ui'] if a.with_regression else ['ui']
+  code=subprocess.run(['python3',str(ROOT/'tests/run_regression.py'),'--godot',engine,'--suites',*suites,'--no-import','--output',str(out/'official-regression')],timeout=1500).returncode
+  official=json.loads((out/'official-regression/summary.json').read_text());report['official_regression']=official;report['official_regression_passed']=code==0
+ passed=all(r['passed'] for r in report['suites']) and len(report['suites'])==1+len(CASES) and (not (a.with_ui or a.with_regression) or report.get('official_regression_passed',False))
  report['passed']=passed;(out/'summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print('MOTEL SELECTED GATES: '+('PASS' if passed else 'FAIL'));return 0 if passed else 1
 if __name__=='__main__':raise SystemExit(main())

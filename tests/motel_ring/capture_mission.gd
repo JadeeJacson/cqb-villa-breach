@@ -18,7 +18,7 @@ func _ready()->void:
     for i in 4:await get_tree().process_frame
     await RenderingServer.frame_post_draw
     win.get_texture().get_image().save_png(output+"/motel-production-entry.png")
-    mission.player.position=Vector3(-5.9,.03,-6.2);mission.player.rotation.y=-PI/2;mission.player._yaw=-PI/2
+    mission.player.position=Vector3(-1.8,.03,-6.9);mission.player.rotation.y=-PI/2;mission.player._yaw=-PI/2
     for i in 4:await get_tree().process_frame
     await RenderingServer.frame_post_draw
     win.get_texture().get_image().save_png(output+"/motel-production-corridor.png")

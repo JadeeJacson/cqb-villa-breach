@@ -114,6 +114,7 @@ func decorate() -> void:
 	for door in geo.doors:
 		if not String(door.id).ends_with(".entry"):continue
 		var room:Dictionary=room_map.get(door.rooms[0],{})
+		if room.get("purpose","")=="guest_alcove":room=room_map.get(String(room.id).trim_suffix(".alcove"),{})
 		if room.get("purpose","")!="guest_room":continue
 		var along:=Vector3(door.along,0,0) if door.axis=="z" else Vector3(0,0,door.along)
 		var inward:=Vector3(0,0,door.swing_side) if door.axis=="z" else Vector3(door.swing_side,0,0)

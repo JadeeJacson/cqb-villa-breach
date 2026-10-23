@@ -1778,7 +1778,8 @@
       ],
       "kind": "door",
       "width": 1.05,
-      "offset": 1.7
+      "offset": 1.7,
+      "hinge": "hi"
     },
     {
       "id": "p.f2.s2.bath",

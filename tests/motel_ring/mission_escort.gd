@@ -55,7 +55,7 @@ func escort(h:Hostage,target:Vector3)->Dictionary:
     var max_leash:=0.0
     var frames:=0
     var stall:=0
-    for i in 18000:
+    for i in 7200:
         await get_tree().physics_frame
         frames=i+1
         var ahead:=Vector2(player.position.x-h.position.x,player.position.z-h.position.z).length()

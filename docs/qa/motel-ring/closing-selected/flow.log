@@ -1,0 +1,84 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[MOTEL-FLOW] op0_main_ready: true <null>
+[MOTEL-FLOW] op0_real_player_buddy_hud: true <null>
+[MOTEL-FLOW] op0_not_silently_clamped: true 夜栖旅馆 · 清剿
+[MOTEL-FLOW] op0_result_shown: true <null>
+[MOTEL-FLOW] op0_no_progress_write: true { "career": true, "records": true, "scores": true, "file": true }
+[MOTEL-FLOW] op0_effects_owner_cleared: true <null>
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[MOTEL-FLOW] op1_main_ready: true <null>
+[MOTEL-FLOW] op1_real_player_buddy_hud: true <null>
+[MOTEL-FLOW] op1_not_silently_clamped: true 夜栖旅馆 · 解救
+[MOTEL-FLOW] op1_result_shown: true <null>
+[MOTEL-FLOW] op1_no_progress_write: true { "career": true, "records": true, "scores": true, "file": true }
+[MOTEL-FLOW] op1_effects_owner_cleared: true <null>
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[MOTEL-FLOW] op2_main_ready: true <null>
+[MOTEL-FLOW] op2_real_player_buddy_hud: true <null>
+[MOTEL-FLOW] op2_not_silently_clamped: true 夜栖旅馆 · 守点
+[MOTEL-FLOW] hold_has_timer_and_waves: true 90.0
+[MOTEL-FLOW] op2_result_shown: true <null>
+[MOTEL-FLOW] op2_no_progress_write: true { "career": true, "records": true, "scores": true, "file": true }
+[MOTEL-FLOW] op2_effects_owner_cleared: true <null>
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[MOTEL-FLOW] op3_main_ready: true <null>
+[MOTEL-FLOW] op3_real_player_buddy_hud: true <null>
+[MOTEL-FLOW] op3_not_silently_clamped: true 夜栖旅馆 · 突袭
+[MOTEL-FLOW] raid_has_live_charge: true 480.0
+[MOTEL-FLOW] op3_result_shown: true <null>
+[MOTEL-FLOW] op3_no_progress_write: true { "career": true, "records": true, "scores": true, "file": true }
+[MOTEL-FLOW] op3_effects_owner_cleared: true <null>
+[MOTEL-FLOW-COMPLETE] checks=26 failures=0

@@ -475,6 +475,21 @@
       -17.9,
       0.0,
       15.9
+    ],
+    "ingress.north": [
+      4.0,
+      0.0,
+      -14.2
+    ],
+    "ingress.east": [
+      17.2,
+      0.0,
+      0.0
+    ],
+    "ingress.west": [
+      -17.2,
+      0.0,
+      0.0
     ]
   },
   "enemies": [
@@ -548,9 +563,9 @@
     "room.f2.s1.alcove"
   ],
   "ingress": [
-    "room.f1.out.n",
-    "room.f1.out.e",
-    "room.f1.out.w"
+    "ingress.north",
+    "ingress.east",
+    "ingress.west"
   ],
   "evidence": [
     {
