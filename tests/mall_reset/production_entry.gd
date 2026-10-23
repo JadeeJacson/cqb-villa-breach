@@ -34,4 +34,4 @@ func run(tree: SceneTree) -> void:
     check(not tree.paused,"menu scene is not stranded paused")
     check(runtime.interface.menu._sel_values[0].text.contains("商场"),"normal action selector remains on mall")
     print("MALL_PRODUCTION_ENTRY passed=%d failed=%d" % [passed,failed])
-    tree.quit(0 if failed==0 else 1)
+    AudioManager.request_quit(0 if failed==0 else 1)

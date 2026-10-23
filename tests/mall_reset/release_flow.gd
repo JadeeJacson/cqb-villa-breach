@@ -18,7 +18,7 @@ func _ready() -> void:
     add_child(runtime)
     await runtime.built
     check(runtime.nav_ready and runtime.failure.is_empty(),"release world builds")
-    if not runtime.nav_ready:get_tree().quit(1);return
+    if not runtime.nav_ready:AudioManager.request_quit(1);return
     check(runtime.enemies.size()==9,"relaxed action honors production nine-defender plan")
     check(runtime.buddy==null,"solo entry does not secretly spawn a buddy")
     check(runtime.encounter_seed==90123,"action seed passed to production encounter")
@@ -85,4 +85,4 @@ func _ready() -> void:
     check(runtime.stats.dressing.compound_body_savings>1000,"fixture collision grouping removes redundant bodies")
     check(runtime.stats.cover_points>=16,"grouping preserves measured AI cover")
     print("MALL_RELEASE_FLOW passed=%d failed=%d" % [passed,failed])
-    get_tree().quit(0 if failed==0 else 1)
+    AudioManager.request_quit(0 if failed==0 else 1)

@@ -29,4 +29,4 @@ func run(tree: SceneTree) -> void:
     if not runtime.build_finished:await runtime.built
     check(runtime.nav_ready and runtime.failure.is_empty(),"clicking real main-menu entry starts playable reset scene")
     print("MALL_MENU_ENTRY passed=%d failed=%d" % [passed,failed])
-    tree.quit(0 if failed==0 else 1)
+    AudioManager.request_quit(0 if failed==0 else 1)

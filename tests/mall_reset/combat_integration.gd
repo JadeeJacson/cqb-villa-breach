@@ -45,4 +45,4 @@ func _ready() -> void:
     target.state = Enemy.State.ARRESTED
     check(runtime.hostiles_remaining()==5,"only actual arrested state is counted as controlled")
     print("MALL_COMBAT passed=%d failed=%d" % [passed,failed])
-    get_tree().quit(0 if failed==0 else 1)
+    AudioManager.request_quit(0 if failed==0 else 1)

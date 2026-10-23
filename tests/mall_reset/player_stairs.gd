@@ -7,7 +7,7 @@ func _ready() -> void:
     runtime.spawn_hostiles = false
     add_child(runtime)
     await runtime.built
-    if not runtime.nav_ready: get_tree().quit(1);return
+    if not runtime.nav_ready: AudioManager.request_quit(1);return
     runtime.buddy.process_mode = Node.PROCESS_MODE_DISABLED
     var player: Player = runtime.player
     for stair: Dictionary in runtime.geometry.stairs:
@@ -38,4 +38,4 @@ func _ready() -> void:
             if reached:passed+=1
             else:failed+=1;push_error("Actual Player failed "+stair.id)
     print("MALL_PLAYER_STAIRS passed=%d failed=%d" % [passed,failed])
-    get_tree().quit(0 if failed==0 else 1)
+    AudioManager.request_quit(0 if failed==0 else 1)

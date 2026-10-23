@@ -16,7 +16,7 @@ func _ready() -> void:
     check(runtime.doors.size()==78,"78 real CQB Door instances")
     check(runtime.stats.get("dressing",{}).get("real_model_instances",0)>50,"source glTF models instantiated across four floors")
     if not runtime.nav_ready:
-        print("MALL_INTEGRATION passed=%d failed=%d" % [passed,failed]);get_tree().quit(1);return
+        print("MALL_INTEGRATION passed=%d failed=%d" % [passed,failed]);AudioManager.request_quit(1);return
     for row: Dictionary in runtime.level.anchors:
         var p: Vector3 = Runtime.vec(row.position)
         check(runtime.route_report(runtime.anchor("mall.a.entry"),p).ok,"3D nav route to "+row.id)
@@ -87,4 +87,4 @@ func _ready() -> void:
     runtime.nav_ready = false
     check(not runtime.can_extract(runtime.anchor("mall.a.exit")),"navigation failure closes completion gate")
     print("MALL_INTEGRATION passed=%d failed=%d" % [passed,failed])
-    get_tree().quit(0 if failed==0 else 1)
+    AudioManager.request_quit(0 if failed==0 else 1)

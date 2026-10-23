@@ -11,7 +11,7 @@ func _ready() -> void:
     add_child(runtime)
     await runtime.built
     check(runtime.nav_ready,"actors spawn after nav readiness")
-    if not runtime.nav_ready:get_tree().quit(1);return
+    if not runtime.nav_ready:AudioManager.request_quit(1);return
     var player: Player = runtime.player
     var buddy: Buddy = runtime.buddy
     buddy.set_order(Buddy.Order.HOLD)
@@ -52,4 +52,4 @@ func _ready() -> void:
     for i in 2:await get_tree().process_frame
     check(runtime.mission_over and runtime.mission_won,"collection and physical exit completes mission")
     print("MALL_ACTORS passed=%d failed=%d" % [passed,failed])
-    get_tree().quit(0 if failed==0 else 1)
+    AudioManager.request_quit(0 if failed==0 else 1)

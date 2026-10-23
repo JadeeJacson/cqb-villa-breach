@@ -60,8 +60,9 @@ def main():
         code, output = run([engine,'--headless','--fixed-fps','60','--path',str(ROOT),'--scene',f'res://tests/mall_reset/{name}.tscn'],args.logs/(name+'.log'),env=env)
         match = re.search(re.escape(label)+r' passed=(\d+) failed=(\d+)',output)
         errors = re.findall(r'(^|\n)(SCRIPT ERROR:|ERROR:)',output)
-        ok = code==0 and match is not None and match[2]=='0' and not errors
-        manifest['suites'].append({'suite':name,'ok':ok,'returncode':code,'passed':int(match[1]) if match else None,'failed':int(match[2]) if match else None,'engine_errors':len(errors)})
+        warnings = re.findall(r'(^|\n)WARNING:',output)
+        ok = code==0 and match is not None and match[2]=='0' and not errors and not warnings
+        manifest['suites'].append({'suite':name,'ok':ok,'returncode':code,'passed':int(match[1]) if match else None,'failed':int(match[2]) if match else None,'engine_errors':len(errors),'warnings':len(warnings)})
         print(('PASS ' if ok else 'FAIL ')+name,flush=True)
         all_ok &= ok
     manifest['ok'] = all_ok
