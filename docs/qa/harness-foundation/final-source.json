@@ -1,0 +1,12 @@
+{
+  "base_commit": "02a053f6f3f7c2f084157ceb0ffce44f14fcec04",
+  "sha256": {
+    "tests/verify.gd": "fbd3c4de16556c28b5b91242b12ed31af6da9773c4bd42e99377ddf94ea8a0e7",
+    "tests/verify_harness_contract.gd": "806d7ba779724da5e4f62b78bb6c63693752b82e226c8d1607fe60f41b73869d",
+    "tests/verify_harness_contract.gd.uid": "55003bb2727a6afb08b776a47c16af7c07f4846f59e513320de6e97078e09a06",
+    "tests/verify_harness_contract.tscn": "e6e8165fc492835ed3c28be57ab12679904d840b240bc376642bd18fdea2a94d",
+    "tests/test_harness_gate.py": "c9dfcf5d559f68122cd3abe63195f0ec3f7e46a30a4c2721867d3d665b531972",
+    "tests/run_regression.py": "eefdb4dcaf21e5dafc99ac4c8816f540f2ea3955bbc7edc40b3bc57ff0eb541f",
+    "tests/compile_probe.gd": "4f2092d450c648f2c12f037782fe76bd68d64097d354b4af439a6e68abcf46de"
+  }
+}
