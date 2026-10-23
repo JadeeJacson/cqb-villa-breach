@@ -72,3 +72,16 @@ Godot 4.7.2；实际 Compatibility/X11 渲染器、Mesa llvmpipe。GPU 性能不
 - 手部沿用现有 rig 握形并做 CS01 手腕/掌部适配，是动作候选，不是最终解剖/写实手套美术验收。
 
 下一道门：在完整工程开启候选开关，完成真实玩家射击、整匣打空、两种换弹与中断、切副武器、死亡重开、关卡重置和配件组合实机回归，再讨论合并。
+
+
+## Revision 2 — 后照门移除 / CS01 专属构图收小
+
+- 从生成源和 core.gltf 真实删除 RearSightBase、RearSightDrum 和两枚 RearSightPivot；保留前准星。不是遮挡或截图隐藏。
+- WPN_SightRear 仅保留为无瞄具模式的虚拟对齐基准，不代表仍有后孔；none 模式现在是仅前准星的开放视野，不再是完整机械照门。
+- CS01 hip 镜头空间 Z 从 -0.16 改为 -0.24 m（枪前移 8 cm）；ADS eye relief 从 0.25 改为 0.32 m（前移 7 cm）。整副手臂 Z 偏移从 +0.10 改为 +0.02 m，随枪前移。
+- 不缩放枪的米制网格，不缩放/平移骨骼，不改 75° FOV。换弹动作仍由原状态机快照驱动。
+- 已核对并行 PR #58：AK 专属视图也在前移。这次增量不写 scripts/fps/ak、共享双手资源、fps_director、fps_pose_pipeline、状态机、WeaponManager 或 WeaponData；不覆盖另一 AI 的调整。此前 Draft #70 的共享接入差异仍需日后与 #58 人工整合。
+- 重建其他模块只出现 Blender 内部 mesh datablock 名字变化；比较 primitives/accessors/buffers/materials/images 全部相等后保留其原文件，只提交真实变化的 core 与 interface。
+- 更新专项：97 checks / 0 failed（V3/V4 × none/SQ01，瞄准、弹药边界、动作可达、骨骼姿态约束及后孔真实移除）。既有 State 218/0、Director 104/0、Pose 62/0、FX 76/0、HandAction 849/0、Hurt 54/0。
+- 实际 Godot 4.7.2 / Compatibility / llvmpipe，1280×800；hip、ADS、reach、mag_out、draw、seat、charge 逐帧渲染无 IK 求解失败。人工检查 hip/ADS/charge：枪画面占比收小，后照门无残留，红点中心通畅，拉机柄阶段仍可达。
+- 仍是专项动作与弹药 fixture 验证，不是完整任务/真弹道/目标 GPU 验收。
