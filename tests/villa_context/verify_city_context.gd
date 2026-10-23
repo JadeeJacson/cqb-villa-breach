@@ -35,6 +35,20 @@ func _ready() -> void:
     bad=spec.duplicate(true)
     bad.limits.max_new_lights=3
     check(not City.error(bad).is_empty(),"cannot inflate lighting budget")
+    var footing_count:=0
+    var footings_safe:=true
+    var footings_cover:=true
+    for row in spec.buildings:
+        var footing:=City._foundation(row)
+        if not footing.has_volume(): continue
+        footing_count+=1
+        footings_safe=footings_safe and not footing.intersects(AABB(Vector3(-30,-8,-30),Vector3(60,10,60)))
+        footings_cover=footings_cover and footing.position.y<=-6.5 and footing.end.y>=-.22
+        for point in row.ring:
+            footings_cover=footings_cover and footing.has_point(Vector3(point[0],-.22,point[1]))
+    check(footing_count==25,"one local footing for each residential/tower base, not upper parts")
+    check(footings_safe,"no foundation intersects villa or basement footprint")
+    check(footings_cover,"all side/rear/front building bases have terrain-reaching skirts")
     # Snapshot the global RNG around city construction: no seed/randf consumption.
     seed(9483)
     var expected:=randf()

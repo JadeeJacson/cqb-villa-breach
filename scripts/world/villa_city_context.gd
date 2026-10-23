@@ -104,6 +104,15 @@ static func _box(st: SurfaceTool,center: Vector3,size: Vector3) -> void:
     var x: float = size.x*.5
     var z: float = size.z*.5
     _prism(st,[[center.x-x,center.z-z],[center.x+x,center.z-z],[center.x+x,center.z+z],[center.x-x,center.z+z]],center.y-size.y*.5,center.y+size.y*.5)
+static func _foundation(row: Dictionary) -> AABB:
+    # Only grounded building bases; upper tower segments/rooftop machinery get no pad.
+    if not is_zero_approx(float(row.bottom)): return AABB()
+    var low:=Vector2(INF,INF)
+    var high:=Vector2(-INF,-INF)
+    for point in row.ring:
+        low=low.min(Vector2(point[0],point[1]))
+        high=high.max(Vector2(point[0],point[1]))
+    return AABB(Vector3(low.x-1,-7,low.y-1),Vector3(high.x-low.x+2,6.79,high.y-low.y+2))
 static func _material(key: String,row: Dictionary) -> ShaderMaterial:
     var m := ShaderMaterial.new()
     m.resource_name = "VillaCity_"+key
@@ -224,7 +233,13 @@ static func apply(parent: Node3D) -> Dictionary:
         st.begin(Mesh.PRIMITIVE_TRIANGLES)
         groups[key]=st
         materials[key]=_material(key,spec.materials[key])
-    for row in spec.buildings: _prism(groups[row.material],row.ring,float(row.bottom),float(row.top))
+    for row in spec.buildings:
+        _prism(groups[row.material],row.ring,float(row.bottom),float(row.top))
+        var footing:=_foundation(row)
+        if footing.has_volume():
+            # Local visual-only ground skirts meet the existing valley, including side/rear blocks.
+            # Never a slab under the villa/B1; all source building sites are outside the play area.
+            _box(groups.grass,footing.get_center(),footing.size)
     for row in spec.roads: _box(groups.asphalt,_vec(row.center),_vec(row.size))
     for row in spec.sidewalks: _box(groups.sidewalk,_vec(row.center),_vec(row.size))
     # Background ground begins beyond the original 10.30m apron, never beneath B1.

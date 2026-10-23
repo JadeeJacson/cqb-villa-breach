@@ -3,7 +3,7 @@ import argparse, json, pathlib, re, subprocess, sys
 p=argparse.ArgumentParser();p.add_argument('--godot',default='godot');p.add_argument('--output',type=pathlib.Path,default=pathlib.Path('docs/qa/villa-context/latest'));a=p.parse_args()
 root=pathlib.Path(__file__).resolve().parents[2];a.output.mkdir(parents=True,exist_ok=True)
 results=[]
-for scene,tag,minimum in [('verify_city_context','CITY',100),('verify_site_context','SITE',97),('verify_formal_context','FORMAL',21)]:
+for scene,tag,minimum in [('verify_city_context','CITY',103),('verify_site_context','SITE',97),('verify_formal_context','FORMAL',21)]:
     command=[a.godot,'--headless','--path',str(root),'res://tests/villa_context/'+scene+'.tscn']
     try:
         run=subprocess.run(command,capture_output=True,text=True,timeout=120)
