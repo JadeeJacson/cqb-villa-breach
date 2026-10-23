@@ -182,7 +182,7 @@ static func _audit_walk(n: Node, out: Array[String], boxes: Array, frame: Vector
     for c in n.get_children():
         # 藏起来的子树整个跳过：没打开的面板不该跟当前屏幕上的字算压叠。
         # 每块面板由调用方在**它显示出来的那一刻**单独量一次（见 tests/shot_ui.gd）。
-        if not c.visible:
+        if (c is CanvasItem or c is CanvasLayer or c is Node3D) and not c.visible:
             continue
         if c is Label or c is Button or c is RichTextLabel:
             _audit_one(c, out, boxes, frame)

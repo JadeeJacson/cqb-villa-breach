@@ -36,6 +36,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
+    await _audit_nonvisual_nodes()
     await _screen_menu()
     await _screen_hud()
     await _screen_pause()
@@ -43,6 +44,25 @@ func _run() -> void:
     _restore_save()
     print("[UI-TEST] 通过 %d / 共 %d，失败 %d" % [_checks - _errors, _checks, _errors])
     AudioManager.request_quit(_errors)
+
+
+# Audit traverses ordinary Nodes/Timers without assuming a visible property.
+func _audit_nonvisual_nodes() -> void:
+    var root := Node.new()
+    add_child(root)
+    root.add_child(Timer.new())
+    var branch := Node.new()
+    root.add_child(branch)
+    Ui.label(branch, "visible through Node", 16, Ui.INK, Vector2(10, 10), Vector2(300, 40))
+    var hidden := Control.new()
+    hidden.visible = false
+    root.add_child(hidden)
+    Ui.label(hidden, "hidden overflow", 16, Ui.INK, Vector2(-2000, -2000), Vector2(5, 5))
+    await _settle()
+    var violations := Ui.audit(root)
+    _ok(violations.is_empty(), "非可视节点安全遍历；隐藏子树不参与审计")
+    root.queue_free()
+    await get_tree().process_frame
 
 
 # ============================================================
