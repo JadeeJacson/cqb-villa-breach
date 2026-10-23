@@ -1,0 +1,119 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.03221666812897
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-HOLD] service_front acknowledged=true wall_age_ms=298.0
+[PLAY-DOOR] service_front angle=0.47901229132294 side=1.0 preferred=1.0 mode=4 player=(-2.0, 0.000785, 9.75996)
+[PLAY-HOLD] @Node3D@120 acknowledged=true wall_age_ms=240.0
+[PLAY-DOOR] @Node3D@120 angle=0.25263157894737 side=1.0 preferred=1.0 mode=2 player=(-1.97569, 0.000929, 7.435675)
+[PLAY-HOLD] service_dining_kitchen acknowledged=true wall_age_ms=249.0
+[PLAY-DOOR] service_dining_kitchen angle=0.32992289825424 side=-1.0 preferred=-1.0 mode=2 player=(0.450941, 0.000936, -0.781253)
+[PLAY-APPROACH] Villa_3 at=(-4.871292, 0.000811, -8.489138) state=2 hp=100.0
+[PLAY-HOLD] m1_living_hall acknowledged=true wall_age_ms=298.0
+[PLAY-DOOR] m1_living_hall angle=0.24457825803966 side=1.0 preferred=1.0 mode=2 player=(-0.556268, 0.000936, -0.71386)
+[PLAY-HOLD] m1_hall_courtyard acknowledged=true wall_age_ms=284.0
+[PLAY-DOOR] m1_hall_courtyard angle=0.34736842105263 side=-1.0 preferred=-1.0 mode=2 player=(-0.771058, 0.000942, -2.850895)
+[PLAY-APPROACH] Villa_6 at=(-0.059861, 0.000826, -0.478615) state=2 hp=100.0
+[PLAY-APPROACH] Villa_5 at=(-7.811415, -3.19918, -12.74087) state=2 hp=100.0
+[PLAY-APPROACH] Villa_2 at=(-7.407969, -3.199181, -12.16624) state=2 hp=100.0
+[PLAY-HOLD] m1_study_yard acknowledged=true wall_age_ms=245.0
+[PLAY-DOOR] m1_study_yard angle=0.27366786510929 side=-1.0 preferred=-1.0 mode=2 player=(-10.13721, -0.308651, -7.332117)
+[PLAY-APPROACH] Villa_8 at=(-7.342758, -3.199175, -10.73091) state=3 hp=100.0
+[PLAY-APPROACH] Villa_1 at=(7.068412, 1.653117, 0.767216) state=2 hp=100.0
+[PLAY-APPROACH] Villa_4 at=(1.779067, 3.400905, -2.819546) state=2 hp=100.0
+[PLAY-OK] active-AI operator handled all enemies cycle 0
+[PLAY-OK] physical ray reaches evidence 书房交易名单
+[PLAY-OK] physical ray reaches evidence 主卧通联记录
+[PLAY-HOLD] b1_p_arrival_store acknowledged=true wall_age_ms=226.0
+[PLAY-DOOR] b1_p_arrival_store angle=0.28 side=1.0 preferred=1.0 mode=2 player=(-6.987533, -3.199129, -11.32316)
+[PLAY-HOLD] b1_p_arrival_lounge acknowledged=true wall_age_ms=231.0
+[PLAY-DOOR] b1_p_arrival_lounge angle=0.28 side=1.0 preferred=1.0 mode=2 player=(-7.37043, -3.199962, -5.834313)
+[PLAY-OK] physical ray reaches evidence 地下休息室账本
+[PLAY-OK] real F interactions collected all evidence
+[PLAY-OK] return on foot to extraction
+[PLAY-OK] real complete sweep cycle 0
+[PLAY-OK] operator physically visited B1/1F/2F
+[PLAY-OK] no hidden horizontal teleport
+[PLAY-CYCLE] {"arrests":1,"cycle":0,"doors":8,"evidence":3,"frames":7296,"hp":100.0,"kills":8,"max_step":0.059999618679285,"shots":29,"won":true}
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-HOLD] service_front acknowledged=true wall_age_ms=285.0
+[PLAY-DOOR] service_front angle=0.47901229132294 side=1.0 preferred=1.0 mode=4 player=(-2.0, 0.000785, 9.75996)
+[PLAY-HOLD] @Node3D@3380 acknowledged=true wall_age_ms=269.0
+[PLAY-DOOR] @Node3D@3380 angle=0.28421052631579 side=1.0 preferred=1.0 mode=2 player=(-2.000505, 0.000929, 7.309116)
+[PLAY-HOLD] service_dining_kitchen acknowledged=true wall_age_ms=269.0
+[PLAY-DOOR] service_dining_kitchen angle=0.33056501150131 side=-1.0 preferred=-1.0 mode=2 player=(0.480504, 0.000822, -0.89369)
+[PLAY-APPROACH] Villa_6 at=(4.337516, 0.000829, -11.68695) state=2 hp=100.0
+[PLAY-HOLD] service_kitchen_garage acknowledged=true wall_age_ms=694.0
+[PLAY-DOOR] service_kitchen_garage angle=0.56842105263158 side=1.0 preferred=1.0 mode=2 player=(1.587397, 0.000933, -4.664948)
+[PLAY-APPROACH] Villa_3 at=(-3.053403, 0.000834, -9.215434) state=2 hp=100.0
+[PLAY-HOLD] m1_living_hall acknowledged=true wall_age_ms=258.0
+[PLAY-DOOR] m1_living_hall angle=0.17595297154039 side=1.0 preferred=1.0 mode=2 player=(-0.559688, 0.00094, -0.730904)
+[PLAY-HOLD] m1_hall_courtyard acknowledged=true wall_age_ms=271.0
+[PLAY-DOOR] m1_hall_courtyard angle=0.31578947368421 side=-1.0 preferred=-1.0 mode=2 player=(-0.763434, 0.00094, -2.806141)
+[PLAY-APPROACH] Villa_1 at=(6.903334, 1.987626, 0.100893) state=2 hp=100.0
+[PLAY-APPROACH] Villa_4 at=(7.002236, 2.706986, -1.337873) state=2 hp=100.0
+[PLAY-APPROACH] Villa_7 at=(4.899477, 3.400819, -5.365268) state=2 hp=100.0
+[PLAY-DOOR] m1_gallery_north_bedroom angle=0.77777777777778 side=1.0 preferred=1.0 mode=2 player=(5.254317, 3.40094, -6.335436)
+[PLAY-APPROACH] Villa_2 at=(-7.179236, -3.199173, -12.02705) state=2 hp=100.0
+[PLAY-APPROACH] Villa_5 at=(-8.272379, -3.19925, -12.75904) state=2 hp=100.0
+[PLAY-HOLD] m1_study_yard acknowledged=true wall_age_ms=227.0
+[PLAY-DOOR] m1_study_yard angle=0.23306993637561 side=-1.0 preferred=-1.0 mode=2 player=(-10.21586, -0.33302, -7.374747)
+[PLAY-OK] active-AI operator handled all enemies cycle 1
+[PLAY-OK] physical ray reaches evidence 书房交易名单
+[PLAY-HOLD] m1_gallery_lounge acknowledged=true wall_age_ms=224.0
+[PLAY-DOOR] m1_gallery_lounge angle=0.28 side=-1.0 preferred=-1.0 mode=2 player=(3.767305, 3.39998, -3.640306)
+[PLAY-OK] physical ray reaches evidence 主卧通联记录
+[PLAY-HOLD] b1_p_arrival_store acknowledged=true wall_age_ms=233.0
+[PLAY-DOOR] b1_p_arrival_store angle=0.28 side=1.0 preferred=1.0 mode=2 player=(-6.994683, -3.199156, -11.30297)
+[PLAY-HOLD] b1_p_arrival_lounge acknowledged=true wall_age_ms=230.0
+[PLAY-DOOR] b1_p_arrival_lounge angle=0.28 side=1.0 preferred=1.0 mode=2 player=(-7.377232, -3.199579, -5.83635)
+[PLAY-OK] physical ray reaches evidence 地下休息室账本
+[PLAY-OK] real F interactions collected all evidence
+[PLAY-OK] return on foot to extraction
+[PLAY-OK] real complete sweep cycle 1
+[PLAY-OK] operator physically visited B1/1F/2F
+[PLAY-OK] no hidden horizontal teleport
+[PLAY-CYCLE] {"arrests":2,"cycle":1,"doors":11,"evidence":3,"frames":7312,"hp":100.0,"kills":7,"max_step":0.0489530563354492,"shots":30,"won":true}
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-HOLD] service_front acknowledged=true wall_age_ms=317.0
+[PLAY-DOOR] service_front angle=0.47901229132294 side=1.0 preferred=1.0 mode=4 player=(-2.0, 0.000785, 9.75996)
+[PLAY-HOLD] @Node3D@6624 acknowledged=true wall_age_ms=290.0
+[PLAY-DOOR] @Node3D@6624 angle=0.31578947368421 side=1.0 preferred=1.0 mode=2 player=(-2.000505, 0.000929, 7.309116)

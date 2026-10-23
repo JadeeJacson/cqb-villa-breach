@@ -98,7 +98,9 @@ func clear_door(towards: Vector3=Vector3.INF, allow_open: bool=true) -> bool:
         # Keep handling a genuinely colliding moving leaf via actual contact.
         if d.is_busy and d!=contact:continue
         if d.is_open and (not allow_open or d!=contact):continue
-        if not d.is_open and towards!=Vector3.INF:
+        # Actual contact outranks the baked path direction, including a busy
+        # partially-closed leaf that cannot finish until the capsule moves.
+        if not d.is_open and d!=contact and towards!=Vector3.INF:
             var direction:=towards-actor.global_position;direction.y=0
             if direction.length()>.01 and v.normalized().dot(direction.normalized())<.5:continue
         # Being close in XZ is not enough: a neighboring closed door can
@@ -114,9 +116,28 @@ func clear_door(towards: Vector3=Vector3.INF, allow_open: bool=true) -> bool:
     stop()
     if best.is_busy:
         look(best.opening_center())
+        var retreat_from:=actor.global_position
         Input.action_press("move_back")
         for backing in 18:await tick()
         Input.action_release("move_back")
+        # A pending anti-pinch leaf can touch the operator while a wall blocks
+        # the usual straight retreat (B1 utility corner). Free the sweep by
+        # walking away from the ACTUAL leaf center along the doorway normal.
+        # This is bounded real input, not a door-state/position rewrite.
+        var retreat:=actor.global_position-retreat_from;retreat.y=0.0
+        if retreat.length()<.06:
+            var normal:=best._closed_world_basis().z;normal.y=0.0;normal=normal.normalized()
+            var leaf:=best._body.to_global(Vector3(best._width*.5,1,0))
+            var side:=signf((actor.global_position-leaf).dot(normal))
+            if side==0.0:side=1.0
+            var escape:=actor.global_position+normal*side*.65
+            for sidestep in 60:
+                var delta:=escape-actor.global_position;delta.y=0.0
+                if delta.length()<.1:break
+                look(actor.eye_position()+delta)
+                Input.action_press("move_forward")
+                await tick()
+            stop()
         for waiting in 60:
             if not best.is_busy:break
             await tick()
