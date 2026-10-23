@@ -19,3 +19,15 @@ Guard fixture31/0: walls, single crate, ceiling, door metadata, narrow tread, fl
 Operator input fixture explicitly pre-ages only the helper stall clock while holding real grounded stair contact; it is not evidence that the naturally traversable Player route gets stuck. It exposed a genuine candidate bug: `_wants_crouch` is a method, not a bool field.10/3 failed twice; corrected invocation `_wants_crouch()` gives10/0, one real jump Input pulse, Player motor velocity5.5m/s, grounded landing, maximum horizontal step0.060m and released input. Combat cancels old recovery intent. No actor position/velocity is changed by the operator recovery code.
 
 Full compile72/0; current broad legacy verify failed738/9 (also below the runner802 minimum), without engine errors. Existing FPS/morale/surrender timing issues must be compared and retained; NOT accepted as green or yet called unchanged. Remaining tests running; draftPR81 only, not merged.
+
+## Checkpoint 3 — airborne downed/revive boundary
+
+Actual jump→death test22/0 for Enemy/Buddy, forward/upward root velocity preserved through P5, idempotent release/retirement and no dead motor restart. An initial navigation-readiness timeout22/1 is retained. Setup now waits bounded real wall time (10seconds/6000physicsframes), not just90 unthrottled simulation frames; movement/natural-stability deadlines are not extended.
+
+Actual jump→Buddy downed→landing→revive→death exposed a real new integration risk11/4: the old downed early-return stopped gravity in air and retained stale hop intent. Recovery is cancelled on downing/revive/death. Living downed capsules retain vertical momentum and normal gravity/collision without navigation or forward drive. The real presenter remains the sole owner after death.
+
+Intermediate11/1 was a fixture misclassification: a capsule slides BACK5.1cm off the riser under gravity, with final velocity zero. The corrected directional assertion still rejects forward motion over3cm and nonzero horizontal drive; it does not demand artificial static contact. Original failed log and actual displacement retained. Final11/0.
+
+Door-turn fixture11/0 initially leaked4 native audio references (WAV/playbacks); original main baseline had no warning in the sampled run. Only its premature get_tree().quit was switched to the already-established AudioManager.request_quit drain. Final11/0 with no warning; no Door/ai_common/audio production logic changed.
+
+These are checkpoint results. Final same-source full regressions, baseline legacy comparison, and merged-input fingerprint verification still pending. DraftPR81 remains WIP.

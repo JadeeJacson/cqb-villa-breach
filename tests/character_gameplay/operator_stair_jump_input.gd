@@ -22,7 +22,9 @@ func run()->void:
     preload("res://scripts/world/level_sample_builder.gd").configure_navigation_region(region)
     var mesh:=NavigationMesh.new();mesh.set_vertices(PackedVector3Array([Vector3(-1.5,.01,-.5),Vector3(-1.5,.01,.5),Vector3(2.3,.55,.5),Vector3(2.3,.55,-.5)]));mesh.add_polygon(PackedInt32Array([0,1,2,3]));region.navigation_mesh=mesh;add_child(region)
     var ready:=false
-    for frame in 90:
+    var nav_deadline:=Time.get_ticks_msec()+10000
+    for frame in 6000:
+        if Time.get_ticks_msec()>nav_deadline:break
         await get_tree().physics_frame
         if NavigationServer3D.map_get_iteration_id(get_world_3d().navigation_map)>0 and NavigationServer3D.region_get_iteration_id(region.get_rid())>0:ready=true;break
     ok(ready,"navigation synchronized")

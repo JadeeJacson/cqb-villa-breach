@@ -379,7 +379,18 @@ func _physics_process(delta: float) -> void:
     if not is_dead and not is_downed:
         _update_gun_aim(delta)
     _update_rig(delta) # fixed-step skin, hitboxes and actual visual sight direction
-    if is_dead or is_downed or _player == null or not is_instance_valid(_player):
+    if is_dead:
+        return
+    if is_downed:
+        # A hit during stair recovery must not pin the living capsule in air.
+        # No navigation/forward drive while downed; keep real gravity/contact.
+        if not is_on_floor():
+            velocity.x = 0.0
+            velocity.z = 0.0
+            velocity.y -= GRAVITY * delta
+            move_and_slide()
+        return
+    if _player == null or not is_instance_valid(_player):
         return
     if not _stocked and _player.weapon_mgr != null:
         # 投掷物按玩家携带量的两倍配（制作人的第 8 条）：他是前锋，闪光是主要工具。
@@ -1217,6 +1228,8 @@ func damage(amount: float, from_pos: Vector3) -> void:
 
 ## 血打空不是当场牺牲：先躺在地上呼救，来不来得及救看玩家
 func _go_down() -> void:
+    _stair_hop.pause()
+    var falling_y := velocity.y if not is_on_floor() else 0.0
     _command_end("failed", "buddy_downed")
     is_downed = true
     hp = 0.0
@@ -1232,7 +1245,7 @@ func _go_down() -> void:
     _nav.velocity = Vector3.ZERO
     # 判定层**留着**：躺在地上的他也得挡住门板（Door.doorway_occupied 靠这一层拒绝关门），
     # 不再被敌人当目标由 enemy.gd 的 _is_downed 负责；玩家打到他按流血加速惩罚
-    velocity = Vector3.ZERO
+    velocity = Vector3(0.0, falling_y, 0.0)
     AudioManager.play_2d("buddy_down", -4.0)
     _fall()
 
@@ -1251,6 +1264,7 @@ func _tick_downed(delta: float) -> void:
 func revive() -> void:
     if is_dead:
         return
+    _stair_hop.pause()
     is_downed = false
     bleed_left = 0.0
     hp = REVIVE_HP
@@ -1282,6 +1296,7 @@ func revive() -> void:
 
 func _die() -> void:
     if is_dead:return
+    _stair_hop.pause()
     _command_end("failed", "buddy_dead")
     if is_instance_valid(_body_pose_tween):_body_pose_tween.kill()
     var hit_position:=_rig.point_of("Chest")

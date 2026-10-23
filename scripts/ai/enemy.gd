@@ -2511,6 +2511,7 @@ func apply_stun(t: float) -> void:
 
 func _die(is_head: bool, part: String = "", impact: Dictionary = {}, from_pos: Vector3 = Vector3.ZERO) -> void:
     if state==State.DEAD:return
+    _stair_hop.pause()
     _cancel_weapon_pickup("dead")
     _rig.cancel_restraint()
     var hit_position:Vector3=impact.get("position",_rig.point_of("Head" if is_head else "Chest"))
