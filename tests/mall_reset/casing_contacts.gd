@@ -18,8 +18,8 @@ func _ready() -> void:
     for body in runtime.world.get_children():
         if body is RigidBody3D and body.get_meta("clinked",false):
             clinked+=1
-            if body.contact_monitor:monitoring+=1
-    check(monitoring==4,"contact monitor stays valid until normal rigid-body destruction")
+            if not body.contact_monitor:monitoring+=1
+    check(monitoring==4,"one-shot raw contact sampling avoids scene-signal contact monitor")
     check(clinked==4,"all four casings contact real mall structure and clink")
     for i in 180:await get_tree().physics_frame
     check(alive(runtime)==0,"casing lifetime removes all live physics bodies")

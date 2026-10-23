@@ -53,7 +53,7 @@ def main():
                     'scripts/world/mall_reset/mall_reset_runtime.gd','scripts/world/mall_reset/mall_reset_dressing.gd',
                     'scripts/world/mall_reset/mall_reset_interface.gd','scripts/world/mall_reset/mall_reset_records.gd',
                     'scripts/world/mall_reset/mall_reset_floorplan.gd','scripts/world/mall_reset/terrazzo.gdshader','scripts/world/mall_reset/wall_finish.gdshader',
-                    'tests/mall_reset/walkthrough.gd','tests/mall_reset/start_input.gd','tests/mall_reset/casing_contacts.gd','scripts/world/effects.gd',
+                    'tests/mall_reset/walkthrough.gd','tests/mall_reset/start_input.gd','tests/mall_reset/casing_contacts.gd','scripts/world/effects.gd','scripts/world/casing_body.gd',
                     'scripts/main.gd','scripts/ui/main_menu.gd',
                     'data/levels/mall_reset/mall_reset.level.json','data/levels/mall_reset/mall_reset.geometry.json']}}
     env = dict(os.environ)
