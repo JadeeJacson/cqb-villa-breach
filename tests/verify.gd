@@ -1,4 +1,5 @@
 extends Node
+const M870Geometry := preload("res://tests/support/m870_geometry.gd")
 ## 自动化冒烟测试：以场景方式启动（这样 autoload 才会注册），
 ## 走完 菜单 → 开局 → 命中 → AI 感知 → 全歼结算 → 重开 全链路。
 ##
@@ -2882,10 +2883,12 @@ func _check_gun_kit(p) -> void:
                 continue
             if nm == "optic_tube" or nm == "optic_ring_a" or nm == "optic_ring_b" or nm == "optic_lens":
                 continue
+            if w._m870 != null and M870Geometry.registered_mesh(w._m870, m2 as MeshInstance3D):
+                continue
             name_bad += " %s" % nm
         w.queue_free()
     _ok(mag_bad == "", "每把枪的 reserve 拆成整匣后一颗不丢（上膛匣 + 池内 = 规格总数）" + mag_bad)
-    _ok(name_bad == "", "视图模型上每个件都能按零件表的名字点名（认不出的：" + name_bad + "）")
+    _ok(name_bad == "", "视图模型上每个件都能按程序零件表或导入资产契约点名（认不出的：" + name_bad + "）")
 
     var bare := WeaponData.make("ar15")
     var sup_data := WeaponData.make("ar15")
@@ -4003,6 +4006,12 @@ func _check_optic(p: Node3D) -> void:
         var model: Node3D = w.get("_model")
         var sight: Node3D = w.get("_sight")
         var muzzle: Node3D = w.get("_muzzle")
+        if w._m870 != null:
+            # Imported ArrayMesh and square optics must not be tested as BoxMesh/cylinder placeholders.
+            if M870Geometry.optical_window_clear(w._m870): hollow += 1
+            if M870Geometry.source_blocks_optical_axis(w._m870, sight.global_position): on_axis += 1
+            tip_gap_max = maxf(tip_gap_max, M870Geometry.muzzle_gap(w._m870, muzzle))
+            continue
         var front := 0.0                         # 看得见的枪管最前端（局部 z 最小）
         # 深度收网格，并把位置换算到「枪身局部坐标」——外部模型件是嵌套的，
         # 直接读 `m.position` 量的是它相对父节点的偏移，跟瞄具不在同一个参考系里
@@ -4023,7 +4032,7 @@ func _check_optic(p: Node3D) -> void:
                     on_axis += 1
         tip_gap_max = maxf(tip_gap_max, absf(muzzle.position.z - front))
     _ok(hollow == wm.weapons.size(),
-        "每把枪都装了一根两端开口的镜筒（%d/%d）—— 开镜看出去是房间，不是枪"
+        "每把枪都有可透视瞄具（开口镜筒或共享光学窗口：%d/%d）—— 开镜看出去是房间，不是枪"
         % [hollow, wm.weapons.size()])
     _ok(on_axis == 0, "没有任何实心部件压在视轴上（挡中心的是机瞄立柱，已拆掉：%d）" % on_axis)
     _ok(tip_gap_max < 0.03, "枪口节点贴在各支枪的枪管末端（最大偏差 %.3fm）" % tip_gap_max)

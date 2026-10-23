@@ -75,7 +75,10 @@ func reserve_rounds() -> int:
 ## 机瞄该把枪放在哪：x/y 由瞄具位置反推，瞄具就正好压在屏幕中心准心上，
 ## 不用拿肉眼一点点挪 ads_pos。z 仍用数据里那支枪的贴脸距离。
 func ads_pose() -> Vector3:
-    return Vector3(-_sight.position.x, -_sight.position.y, data.ads_pos.z)
+    var depth := data.ads_pos.z
+    if _m870 != null:
+        depth = float(_m870.contract["view"]["ads_origin_z"])
+    return Vector3(-_sight.position.x, -_sight.position.y, depth)
 
 
 # ============================================================
@@ -112,6 +115,14 @@ func _build_model() -> void:
             # Preserve the shipped scope choice; no shared magnified optic exists yet.
             _sight.position = _model.to_local(_m870.anchor("WPN_LegacyScopeCenter").global_position)
             _build_optic()
+            _m870.add_legacy_scope_mount()
+            # Legacy zero-thickness tubes otherwise disappear when viewed from inside.
+            # Duplicate only this gun's material; do not modify GunKit's shared cache.
+            for label in ["optic_tube", "optic_ring_a", "optic_ring_b"]:
+                var tube := _model.get_node(String(label)) as MeshInstance3D
+                var material := tube.material_override.duplicate() as StandardMaterial3D
+                material.cull_mode = BaseMaterial3D.CULL_DISABLED
+                tube.material_override = material
         GunKit.adopt(_m870)
         visible = false
         return

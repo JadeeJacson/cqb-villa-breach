@@ -13,6 +13,7 @@ var failure := ""
 var source: Node3D
 var body: Node3D
 var optic: Node3D
+var scope_mount: MeshInstance3D
 var _parts: Array[Node3D] = []
 var _rest: Array[Vector3] = []
 var _trigger: Node3D
@@ -58,6 +59,15 @@ func build(asset_path: String = BASE) -> bool:
         var p: Array = row["position"]
         anchor.position = Vector3(float(p[0]), float(p[1]), float(p[2]))
         body.add_child(anchor)
+    var expected: Array = contract.get("mesh_parts", [])
+    var actual: Array = []
+    for mesh in source.find_children("*", "MeshInstance3D", true, false):
+        actual.append(String(mesh.name))
+    actual.sort()
+    expected.sort()
+    if expected.size() != 45 or actual != expected:
+        failure = "M870 mesh-part inventory mismatch"
+        return false
     for label in MOVING:
         var part := source.find_child(label, true, false) as Node3D
         if part == null:
@@ -95,6 +105,24 @@ func install_dot() -> bool:
     anchor("WPN_OpticSocket").add_child(optic)
     optic.transform = Transform3D.IDENTITY
     return optic.find_child("OPTIC_Aperture", true, false) != null
+
+func add_legacy_scope_mount() -> void:
+    var spec: Dictionary = contract["legacy_scope_mount"]
+    var p: Array = spec["position"]
+    var s: Array = spec["size"]
+    scope_mount = MeshInstance3D.new()
+    scope_mount.name = "WPN_LegacyScopeMount"
+    var mesh := BoxMesh.new()
+    mesh.size = Vector3(float(s[0]), float(s[1]), float(s[2]))
+    scope_mount.mesh = mesh
+    scope_mount.position = Vector3(float(p[0]), float(p[1]), float(p[2]))
+    var material := StandardMaterial3D.new()
+    material.albedo_color = Color(0.10, 0.11, 0.12)
+    material.metallic = 0.7
+    material.roughness = 0.45
+    scope_mount.material_override = material
+    body.add_child(scope_mount)
+
 
 func begin_cycle(eject := true) -> void:
     _clock = 0.0

@@ -107,5 +107,71 @@
     "MagazineCap initial X .496 -> .466 (source exported in cap-off pose)",
     "Trigger initial Z rotation -.38 -> 0 (source exported pulled)",
     "Hide four ammunition demo meshes; not part of carried gun"
-  ]
+  ],
+  "view": {
+    "ads_origin_z": -0.42,
+    "camera_fov_degrees": 50,
+    "camera_near_m": 0.01,
+    "note": "Legacy real overlay camera; deeper ADS origin keeps full-size stock in front of near plane, including 50mm visual recoil. Not AK 127mm eye relief."
+  },
+  "mesh_parts": [
+    "M870_AMMO_Shell12ga_Brass",
+    "M870_AMMO_Shell12ga_Crimp",
+    "M870_AMMO_Shell12ga_Hull",
+    "M870_AMMO_Shell12ga_Rim",
+    "M870_BAR_Barrel",
+    "M870_BAR_Bore",
+    "M870_BAR_MagazineCap",
+    "M870_BAR_MagazinePlug",
+    "M870_BAR_MagazineTube",
+    "M870_BAR_MuzzleCrown",
+    "M870_FRM_ForendRingFront",
+    "M870_FRM_ForendRingRear",
+    "M870_FRM_PumpForend",
+    "M870_RCV_ActionScrewFront",
+    "M870_RCV_ActionScrewRear",
+    "M870_RCV_Body",
+    "M870_RCV_EjectionPortBezel",
+    "M870_RCV_LoadingGate",
+    "M870_RCV_NamePlate",
+    "M870_RCV_Safety",
+    "M870_RCV_TopRailBase",
+    "M870_RCV_TopRailTooth_01",
+    "M870_RCV_TopRailTooth_02",
+    "M870_RCV_TopRailTooth_03",
+    "M870_RCV_TopRailTooth_04",
+    "M870_RCV_TopRailTooth_05",
+    "M870_RCV_TopRailTooth_06",
+    "M870_RCV_TopRailTooth_07",
+    "M870_RCV_TopRailTooth_08",
+    "M870_SGT_FrontSight",
+    "M870_SGT_RearSightBase",
+    "M870_SGT_RearSightEar_L",
+    "M870_SGT_RearSightEar_R",
+    "M870_STK_ButtPad",
+    "M870_STK_ButtPadRib_1",
+    "M870_STK_ButtPadRib_2",
+    "M870_STK_ButtPadRib_3",
+    "M870_STK_ButtPadRib_4",
+    "M870_STK_ButtPadScrewBottom",
+    "M870_STK_ButtPadScrewTop",
+    "M870_STK_Stock",
+    "M870_TRG_Guard",
+    "M870_TRG_GuardPinFront",
+    "M870_TRG_GuardPinRear",
+    "M870_TRG_Trigger"
+  ],
+  "legacy_scope_mount": {
+    "position": [
+      0,
+      0.0245,
+      -0.14
+    ],
+    "size": [
+      0.024,
+      0.011,
+      0.04
+    ],
+    "note": "Explicit legacy scope compatibility bridge: rail y=.019 to tube underside y=.030; no copied scope asset."
+  }
 }

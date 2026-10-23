@@ -1,5 +1,6 @@
 extends Node3D
 ## Actual imported model + production Weapon. No synthetic engine pass claims.
+const Geometry := preload("res://tests/support/m870_geometry.gd")
 const Adapter := preload("res://scripts/weapons/m870_model.gd")
 var checks := 0
 var failed := 0
@@ -97,6 +98,31 @@ func _run() -> void:
     check(model.install_dot() and model.optic == optic_ref, "no duplicate optic installation")
     check(model.optic.transform.is_equal_approx(Transform3D.IDENTITY), "shared optic mounts at identity")
     check(model.optic.get_parent() == model.anchor("WPN_OpticSocket"), "optic uses actual rail socket")
+    check(Geometry.optical_window_clear(model), "actual optical window accepts center and rejects outside")
+    var eye_line: Vector3 = model.optic.find_child("OPTIC_Aperture", true, false).global_position
+    check(not Geometry.source_blocks_optical_axis(model, eye_line), "actual source triangles do not block optical axis")
+    var original_barrel := barrel.position
+    barrel.position.y += eye_line.y
+    check(not Geometry.source_blocks_optical_axis(model, eye_line), "open barrel bore is not falsely treated as solid AABB")
+    barrel.position = original_barrel
+    var blocker := MeshInstance3D.new()
+    blocker.mesh = BoxMesh.new()
+    blocker.mesh.size = Vector3(0.02, 0.02, 0.02)
+    model.source.add_child(blocker)
+    blocker.position = Vector3(0.3, eye_line.y, 0)
+    check(Geometry.source_blocks_optical_axis(model, eye_line), "counterexample solid mesh across sight line detected")
+    blocker.free()
+    var rogue := MeshInstance3D.new()
+    rogue.name = "UnregisteredPart"
+    rogue.mesh = BoxMesh.new()
+    model.source.add_child(rogue)
+    check(not Geometry.registered_mesh(model, rogue), "counterexample unknown source mesh rejected")
+    rogue.free()
+    check(Geometry.muzzle_gap(model, model.anchor("WPN_Muzzle")) < 0.0001, "triangle asset muzzle witness agrees")
+    var original_tip: Vector3 = model.anchor("WPN_Muzzle").position
+    model.anchor("WPN_Muzzle").position.z += 0.1
+    check(Geometry.muzzle_gap(model, model.anchor("WPN_Muzzle")) > 0.09, "counterexample 100mm fake muzzle detected")
+    model.anchor("WPN_Muzzle").position = original_tip
     # Pure negative contract cases must be rejected without engine errors/fallback.
     for mode in ["missing", "version", "anchor"]:
         var invalid := Adapter.new()
@@ -133,6 +159,14 @@ func _run() -> void:
         check(w._sight.global_position.distance_to(aiming_point.global_position) < 0.00001, "ADS derives from selected optic optic=%d" % optic_kind)
         if optic_kind == 0:
             check(w._m870.optic.camera == cam, "red dot uses actual selected camera")
+        else:
+            var tube := w._model.get_node("optic_tube") as MeshInstance3D
+            check(tube.material_override.cull_mode == BaseMaterial3D.CULL_DISABLED, "legacy scope inner tube is visible in ADS")
+            var mount: MeshInstance3D = w._m870.scope_mount
+            check(mount != null and absf(mount.position.y - mount.mesh.size.y * 0.5 - 0.019) < 0.0001,
+                "scope mount contacts actual rail")
+            check(absf(mount.position.y + mount.mesh.size.y * 0.5 - (w._sight.position.y - tube.mesh.top_radius)) < 0.0001,
+                "scope mount contacts actual tube underside")
         for mesh in w._m870.find_children("*", "MeshInstance3D", true, false):
             check(mesh.layers == ViewModelRig.VM_LAYER, "adopted VM layer " + String(mesh.name))
         check(w.ammo_in_mag == 6 and w.reserve_rounds() == 24, "existing six + twenty-four loadout")
@@ -151,6 +185,17 @@ func _run() -> void:
         check(absf(w._m870.source.find_child("M870_BAR_MagazineCap", true, false).position.x - 0.466) < 0.0001, "gameplay reload never unscrews magazine cap")
         for i in 90: w.update(1.0 / 60.0, 1.0, true)
         check(absf(w._sight.global_position.x) < 0.0001 and absf(w._sight.global_position.y) < 0.0001, "ADS optic centered by actual profile")
+        var closest_depth := 100.0
+        w.visible = true
+        for mesh in w._m870.find_children("*", "MeshInstance3D", true, false):
+            if not mesh.is_visible_in_tree(): continue
+            var bounds: AABB = mesh.get_aabb()
+            for corner in 8:
+                var local := bounds.position + Vector3(bounds.size.x if corner & 1 else 0.0,
+                    bounds.size.y if corner & 2 else 0.0, bounds.size.z if corner & 4 else 0.0)
+                var depth: float = -cam.to_local(mesh.to_global(local)).z
+                closest_depth = minf(closest_depth, depth)
+        check(closest_depth > 0.01 + 0.05, "full-size stock clears 10mm near plane plus 50mm recoil")
         w.queue_free()
     model.queue_free()
     actor.queue_free()
