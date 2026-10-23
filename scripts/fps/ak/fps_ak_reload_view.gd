@@ -45,6 +45,7 @@ var event_log:Array[Dictionary]=[]
 var request_failures:Array[String]=[]
 var reparent_log:Array[Dictionary]=[]
 var settle:Dictionary={}         # id -> {from:Transform3D, to:Transform3D, left:float}
+var twist_center_override:Dictionary={} # Empty preserves legacy V3 palm-up branch.
 var twist_report:={"R":{},"L":{}}
 var support_goal_error:=0.0
 var last_phase:="ready"
@@ -252,6 +253,9 @@ func _support_off_weight(t:float) -> float:
     if rate==0.0 and t<=0.0:return 0.0
     return Timeline.sease(0.0,Timeline.T_REACH,t)*(1.0-Timeline.sease(Timeline.T_SEAT,Timeline.T_END-0.05,t))
 
+func _presentation_pose(ads:float) -> Transform3D:
+    return Presentation.pose(ads)
+
 func _pose(ads:float,t:float) -> void:
     amount=ads
     animation.seek(amount*ADS_SECONDS,true)
@@ -270,7 +274,7 @@ func _pose(ads:float,t:float) -> void:
         HandPose.open_hand(skeleton,"R",open_r)   # 手部动作叠加：松手/平手（0 = 不介入）
         HandPose.open_hand(skeleton,"L",open_l)
         if trigger_pull>0.0001 and open_r<=0.0:HandPose.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],TRIGGER_CURL_DEG,trigger_pull)   # 【实验】扳机手指
-    weapon.transform=Presentation.pose(amount)*Timeline.weapon_offset(t)*ReloadMotion.sample(t,motion_strength)*ReloadMotion.hold(motion_clock,ads,t,motion_strength)
+    weapon.transform=_presentation_pose(amount)*Timeline.weapon_offset(t)*ReloadMotion.sample(t,motion_strength)*ReloadMotion.hold(motion_clock,ads,t,motion_strength)
     for side in ["R","L"]:
         var target=Asset.find_named(weapon,"WPN_Grip_R" if side=="R" else "WPN_Support_L").global_position
         var basis: Basis=weapon.global_basis*reference[side]
@@ -289,7 +293,7 @@ func _pose(ads:float,t:float) -> void:
         if not result.ok:
             var label="%s at %.4f/t%.3f: %s"%[side,amount,t,str(result)]
             if not solver_failures.has(label):solver_failures.append(label)
-        if distribute and refine_hands:twist_report[side]=HandPose.distribute_twist(skeleton,side,goal.basis)
+        if distribute and refine_hands:twist_report[side]=HandPose.distribute_twist(skeleton,side,goal.basis,twist_center_override.get(side,null))
         var wrist_xf:=IK.world(skeleton,skeleton.find_bone("wrist."+side))
         if side=="L":support_goal_error=wrist_xf.origin.distance_to(goal.origin)
         contact_error[side]=(wrist_xf*c).distance_to(target) if ((side=="R" or _support_off_weight(t)<=0.0) and not ho.has(side)) else 0.0

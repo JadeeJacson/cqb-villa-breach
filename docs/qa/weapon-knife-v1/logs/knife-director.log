@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FpsDirector: GDQuest 参照层 开
+KNIFE_DIRECTOR_CHECKS=21 FAILED=0 HITS=[{ "stage": 1, "token": "1:4" }, { "stage": 2, "token": "1:5" }, { "stage": 3, "token": "1:6" }, { "stage": 1, "token": "3:2" }, { "stage": 1, "token": "4:2" }]

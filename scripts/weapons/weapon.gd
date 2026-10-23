@@ -10,6 +10,9 @@ extends Node3D
 ## 不写 class_name（headless 的全局类表可能没更新），跨文件一律 preload
 const GunKit = preload("res://scripts/weapons/gun_kit.gd")
 
+const KnifeStrike = preload("res://scripts/weapons/knife_strike.gd")
+var knife_strike = KnifeStrike.new()
+
 var data: WeaponData
 var ammo_in_mag := 0
 var mags: Array[int] = []      # 备用弹匣：每个元素是这一匣现有的子弹数（满匣优先取）
@@ -42,6 +45,10 @@ func setup(p: Player, cam: Camera3D, d: WeaponData, rig: ViewModelRig) -> void:
     _cam = cam
     _rig = rig
     data = d
+    if d.model_kind == "knife":
+        ammo_in_mag = 0
+        # No gun kit, bullets, optic, muzzle/port or zero-capacity magazine loop.
+        return
     ammo_in_mag = d.mag_size
     _build_mags(d)
     _build_model()
@@ -73,6 +80,8 @@ func reserve_rounds() -> int:
 ## 机瞄该把枪放在哪：x/y 由瞄具位置反推，瞄具就正好压在屏幕中心准心上，
 ## 不用拿肉眼一点点挪 ads_pos。z 仍用数据里那支枪的贴脸距离。
 func ads_pose() -> Vector3:
+    if data.model_kind == "knife":
+        return data.hip_pos
     return Vector3(-_sight.position.x, -_sight.position.y, data.ads_pos.z)
 
 
@@ -142,6 +151,8 @@ func can_fire() -> bool:
 
 
 func try_fire(spread_deg: float) -> bool:
+    if data.model_kind == "knife":
+        return false
     if not can_fire():
         if ammo_in_mag <= 0 and not is_reloading and _fire_cd <= 0.0:
             AudioManager.play_2d("dry_fire", -10.0)
@@ -183,7 +194,7 @@ func try_fire(spread_deg: float) -> bool:
             data.recoil_horiz * (1.0 if randf() > 0.5 else -1.0) * randf_range(0.5, 1.3))
     if not bool(data.suppressed):   # 消音器：不出枪口火光、不亮焰光灯
         Effects.muzzle_flash(muzzle_world)
-    Effects.eject_casing(_port.global_position, global_transform.basis.x,
+    Effects.eject_casing(_port.global_position, _port.global_basis.x,
             GunKit.big_casing(data.model_kind))
     return true
 
@@ -375,6 +386,8 @@ func _cone_dir(base: Vector3, deg: float) -> Vector3:
 # ============================================================
 
 func start_reload() -> void:
+    if data.model_kind == "knife":
+        return
     if is_reloading or ammo_in_mag >= data.mag_size or mags.is_empty():
         return
     is_reloading = true
@@ -412,6 +425,8 @@ func _pick_mag() -> int:
 # ============================================================
 
 func update(delta: float, ads_amount: float, is_current: bool) -> void:
+    if data.model_kind == "knife":
+        return
     if _fire_cd > 0.0:
         _fire_cd -= delta
     _kick = lerpf(_kick, 0.0, delta * 12.0)
@@ -441,3 +456,21 @@ func update(delta: float, ads_amount: float, is_current: bool) -> void:
     rotation.x = lerpf(rotation.x, _kick_rot * 0.15 + (-0.16 if is_reloading else 0.0), delta * 12.0)
     _model.position.z = _kick * 0.05
     _update_optic(ads_amount)
+
+
+## Called only by the director's knife_hit marker, never by Player's instant gun jab.
+func commit_knife_hit(stage: int, token: String) -> bool:
+    if data.model_kind != "knife" or not is_instance_valid(_player) or _player.is_dead:
+        return false
+    var hit: Dictionary = knife_strike.resolve(_player.get_world_3d().direct_space_state,
+        _cam.global_transform, [_player.get_rid()], stage, token)
+    if hit.is_empty():
+        return false
+    var person: Node = hit.target
+    # Keep the existing shared Enemy/Hostage policy; no headshot multiplier for a slash.
+    apply_hit_on_person(person, "torso", float(hit.damage), _cam.global_position)
+    AudioManager.play_2d("melee_hit", -8.0)
+    if person is Enemy:
+        last_hit_head = false
+        EventBus.hit_confirmed.emit((person as Enemy).is_dead)
+    return true

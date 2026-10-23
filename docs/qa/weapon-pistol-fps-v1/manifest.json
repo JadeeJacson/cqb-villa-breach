@@ -1,0 +1,34 @@
+{
+  "phase": "pistol-fps-v1-draft",
+  "parent": "9fad43db6effea6ffdd8fbd44487ac4bb88e3985",
+  "main": "e482cf62a4b650019571d5e2a146c75b42ee831c",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "inventory_ballistics": "test doubles, not full game",
+  "source_sha256": {
+    "scripts/fps/pistol/fps_pistol_profile.gd": "d18f4f2f116695cf276ea48251a8d23dd5afa55f802ad4370a8a3139c45a58c0",
+    "scripts/fps/pistol/fps_pistol_profile.gd.uid": "c9e22e19677751c5f8ea834c723ef8fd908707ff4bdad02caa0b3927ac2ea7ef",
+    "scripts/fps/pistol/fps_pistol_view.gd": "6585a195b0a6fe5c82d57fd70f1534b95d2a8b56200b0f1c6ffb8b7479a5aa06",
+    "scripts/fps/pistol/fps_pistol_view.gd.uid": "e0ae5d91e7974d62a3bebae3661bb4df69e6bd0de8bad509a07ac9cc053d40a3",
+    "scripts/fps/fps_director.gd": "85d0517c96c9e1ede8ecfe8de497957ce6e7a170c0d24cba1aa8eed7fdaa3188",
+    "scripts/fps/core/fps_pose_pipeline.gd": "559c567a848bff21df8b67888c4ad5bc228d277a29338f848199b47b2c12dd01",
+    "scripts/weapons/weapon.gd": "907bc6961ec83e72be2ec01ca154286415fee5860d4a0829ff84bafb4667a9ef",
+    "tests/verify_fps_pistol.gd": "0abddcb5eb857365d6f741d47ce50b1465455446c6afe930cfd5636bed9c3404",
+    "tests/verify_fps_pistol.gd.uid": "2ce6c36b90881cf7d56b403c5bc60c2b5ef2387a94dca4c59ac61707ea141831",
+    "tests/capture_fps_pistol.gd": "129f4b362c9ca7e2a1ec140cd68f716da703463b4cbf84af058ce2d1f1502f66",
+    "tests/capture_fps_pistol.gd.uid": "bd18528b1dee80976fa7f181c1270a38f88be787df6a8139e68aef934f5ffc38",
+    "tests/verify_fps_director.gd": "e18f732e5e1cfa80b3e1ef3a5257f119c0a8508daa8757460055c9ff2fa3ff40",
+    "tools/run_pistol_fps_checks.py": "d29a1396d115a2a4c29b603b9c764788d5bcd35a9bdd728736a711a8862d8e22"
+  },
+  "video": {
+    "filename": "pistol-fps-integration-qa.mp4",
+    "duration_seconds": 16,
+    "frames": 240,
+    "fps": 15,
+    "width": 1280,
+    "height": 720,
+    "sha256": "ffb7226394281cacb51298b962125556c2ca80faa11af51e85f5a79aa7833fa3",
+    "renderer": "Mesa llvmpipe software, not target GPU",
+    "audio": false
+  },
+  "acceptance": "component suites green; fine finger contact and full game/platform NOT accepted"
+}

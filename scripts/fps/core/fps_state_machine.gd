@@ -85,6 +85,34 @@ var _prev_fire := false
 var _semi_until := -1
 var _dry_latched := false
 var _buffer: Dictionary = {}
+# Opt-in knife combo; guns retain their original fire/reload/melee path.
+var _combo_stage := 0
+var _combo_queued := false
+
+func _knife() -> bool:
+    return bool(profile.get("melee_weapon", false))
+
+func _knife_attack() -> bool:
+    if dead or sprinting or _fire_lock > 0:
+        return false
+    if action == Action.MELEE:
+        var definition: Dictionary = profile.combo[_combo_stage - 1]
+        if _combo_stage < 3 and action_time() >= float(definition.queue_open):
+            _combo_queued = true # One buffered next stage; never queue multiple swings.
+            return true
+        return false
+    if action not in [Action.NONE, Action.INSPECT]:
+        return false
+    _begin_combo(1)
+    return true
+
+func _begin_combo(stage: int) -> void:
+    if action != Action.NONE:
+        _cancel(&"knife_attack")
+    _combo_stage = stage
+    _combo_queued = false
+    _begin(Action.MELEE, &"melee", "knife_attack")
+
 
 
 func _init(p_profile: Dictionary = {}, seed_value: int = 1) -> void:
@@ -112,6 +140,10 @@ func start_draw() -> bool:
 
 
 func request(kind: StringName, arg: Variant = null) -> bool:
+    if _knife() and kind == &"melee":
+        var accepted := _knife_attack()
+        last_deny = "" if accepted else ("dead" if dead else "busy")
+        return accepted
     var reason := can_request(kind, arg)
     if reason == "":
         _execute(kind, arg)
@@ -129,6 +161,8 @@ func can_request(kind: StringName, arg: Variant = null) -> String:
         return "dead"
     match kind:
         &"reload":
+            if _knife():
+                return "no_reload"
             if _mag() >= int(profile.get("capacity", 30)):
                 return "full"
             if _reserve() <= 0:
@@ -139,6 +173,8 @@ func can_request(kind: StringName, arg: Variant = null) -> String:
         &"switch":
             if int(arg) == slot and action != Action.HOLSTER:
                 return "same"
+    if _knife() and kind == &"switch" and action == Action.MELEE:
+        return ""
     if action == Action.NONE:
         return ""
     if action in INTERRUPTS.get(kind, []):
@@ -188,6 +224,7 @@ func snapshot() -> Dictionary:
         "move": move, "action": action, "action_t": action_time(), "action_p": action_progress(),
         "ads": ads, "sprint": sprint_w, "crouch": crouch_w, "air": air_w, "land": land_w,
         "hit": hit, "hit_dir": hit_dir, "dead": dead, "slot": slot,
+        "combo_stage": _combo_stage, "attack_id": _act_id,
     }
 
 
@@ -289,10 +326,10 @@ func _update_move() -> void:
 
 
 func _update_ads() -> void:
-    var want: bool = _inp.get("ads", false)
+    var want: bool = _inp.get("ads", false) and not bool(profile.get("ads_disabled", false))
     if want and action == Action.INSPECT:
         _cancel(&"ads")
-    var allowed := not sprinting and not (action in ADS_BLOCKED)
+    var allowed := not bool(profile.get("ads_disabled", false)) and not sprinting and not (action in ADS_BLOCKED)
     ads = move_toward(ads, 1.0 if (want and allowed) else 0.0, TICK / maxf(float(profile.get("ads_time", 0.16)), 0.01))
 
 
@@ -304,7 +341,7 @@ func _update_action() -> void:
     while _marker_i < _markers.size() and int(_markers[_marker_i][0]) <= _act_tick:
         var m: Array = _markers[_marker_i]
         _marker_i += 1
-        _emit(&"marker", {"action": action, "marker": StringName(m[2])})
+        _emit(&"marker", {"action": action, "marker": StringName(m[2]), "stage":_combo_stage, "attack_id":_act_id})
         if id != _act_id:
             return
         if not _committed and _commit_name != "" and String(m[2]) == _commit_name:
@@ -325,6 +362,12 @@ func _finish() -> void:
     action = Action.NONE
     _act_dur = 0
     _markers = []
+    if _knife() and done == Action.MELEE:
+        var next := _combo_stage + 1 if _combo_queued and _combo_stage < 3 else 0
+        _combo_stage = 0
+        _combo_queued = false
+        if next > 0 and not dead:
+            _begin_combo(next)
     if done == Action.HOLSTER:
         slot = _pending_slot
         _emit(&"swap", {"slot": slot})
@@ -351,6 +394,10 @@ func _update_fire() -> void:
     var fire_in: bool = _inp.get("fire", false)
     var pressed := fire_in and not _prev_fire
     _prev_fire = fire_in
+    if _knife():
+        if pressed:
+            _knife_attack()
+        return
     if not fire_in:
         _dry_latched = false
     if pressed:
@@ -406,6 +453,8 @@ func _execute(kind: StringName, arg: Variant) -> void:
 
 
 func _cancel(reason: StringName) -> void:
+    _combo_stage = 0
+    _combo_queued = false
     if action == Action.NONE:
         return
     var was := action
@@ -420,6 +469,8 @@ func _begin(a: int, def_key: StringName, reason: String) -> void:
     if action != Action.NONE:
         _cancel(StringName(reason))
     var def: Dictionary = profile.get(String(def_key), {}) if def_key != &"fire" else {}
+    if _knife() and a == Action.MELEE:
+        def = profile.combo[_combo_stage - 1]
     _act_id += 1
     action = a
     _act_tick = 0
