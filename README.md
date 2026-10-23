@@ -196,3 +196,12 @@ python3 tests/run_regression.py --godot /path/to/godot \
 ### 人物组合验收：正式操作员防夹反例（2026-10-23，WIP）
 
 新增实际B1半开门+墙体固定反例：原9/3→选门单修9/2→实际受阻侧退9/0；只改自动游玩测试输入策略，不改玩家/门/地图碰撞/导航。组合compile72/0，未改转身的同地图对照三轮27/0；最终转身+修复后的完整三轮27/0、exit0、三次won且各3证据，无引擎错误/警告；这仍不称人物模块最终验收。原始失败和具体边界见`docs/qa/character-production-closeout/OPERATOR-DOOR-RECOVERY.md`。
+
+
+## 制作人 M870 模型接入（2026-10-23，Draft #76，WIP）
+
+用户原始GLB/Blender源已保留；M870正式Weapon路径替换为实际导入模型，语义枪口/抛壳口、共享SQ02红点、55mm护木/环泵动、扳机与射后抛壳已接线，切枪/死亡复位不改弹药。原伤害、射速、散布与旧换弹结算保留。
+
+观察：本PR分支运行原游戏按2，或 `start-m870-model-lab.bat`。专项262/0、空项目冷导入66/0、compile76/0、基础与V4换弹各4172/0；实际Godot截图及所有失败尝试见 `docs/qa/m870-user-model/README.md`。主综合与FPS导演既有红门槛未关闭，PR不合并；专项ObjectDB退出泄漏warning仍保留。
+
+没有完成蒙皮双手、逐发管式装填、新红色弹壳外观、第三人称/掉落模型或Windows4060验收；不以模型接入冒称最终枪械精品。原文件字节与官方Godot4.7.2下载digest已校验。
