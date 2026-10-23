@@ -11,6 +11,32 @@ extends Node3D
 const GunKit = preload("res://scripts/weapons/gun_kit.gd")
 const M870Model = preload("res://scripts/weapons/m870_model.gd")
 var _m870: Node3D
+## Dedicated M870 director owns action time only. Inventory/readiness stay here.
+var m870_managed := false
+var m870_needs_pump := false
+var m870_spent_pending := false
+var _shell_commits: Dictionary = {}
+
+func m870_insert_shell(token: String) -> bool:
+    if not m870_managed or _shell_commits.has(token) or ammo_in_mag>=data.mag_size or reserve_rounds()<=0:
+        return false
+    _shell_commits[token]=true
+    for i in mags.size():
+        if mags[i]<=0:continue
+        mags[i]-=1
+        if mags[i]==0:mags.remove_at(i)
+        ammo_in_mag+=1
+        return true
+    return false
+
+func m870_finish_pump() -> void:
+    m870_needs_pump=false
+
+func m870_eject_once() -> void:
+    if not m870_spent_pending:return
+    m870_spent_pending=false
+    _eject_m870_casing()
+
 
 var data: WeaponData
 var ammo_in_mag := 0
@@ -186,7 +212,7 @@ func _eject_m870_casing() -> void:
 
 
 func can_fire() -> bool:
-    return not is_reloading and _fire_cd <= 0.0 and ammo_in_mag > 0
+    return not is_reloading and _fire_cd <= 0.0 and ammo_in_mag > 0 and not (m870_managed and m870_needs_pump)
 
 
 func try_fire(spread_deg: float) -> bool:
@@ -198,6 +224,9 @@ func try_fire(spread_deg: float) -> bool:
 
     _fire_cd = 60.0 / data.rpm
     ammo_in_mag -= 1
+    if m870_managed:
+        m870_needs_pump=true
+        m870_spent_pending=true
 
     var from := _player.eye_position()
     var base_dir := _player.eye_forward()
@@ -232,7 +261,7 @@ func try_fire(spread_deg: float) -> bool:
     if not bool(data.suppressed):   # 消音器：不出枪口火光、不亮焰光灯
         Effects.muzzle_flash(muzzle_world)
     if _m870 != null:
-        _m870.begin_cycle()
+        if not m870_managed:_m870.begin_cycle()
     else:
         Effects.eject_casing(_port.global_position, global_transform.basis.x,
                 GunKit.big_casing(data.model_kind))
@@ -463,7 +492,7 @@ func _pick_mag() -> int:
 # ============================================================
 
 func update(delta: float, ads_amount: float, is_current: bool) -> void:
-    if _m870 != null:
+    if _m870 != null and not m870_managed:
         _m870.tick(delta)
     if _fire_cd > 0.0:
         _fire_cd -= delta
@@ -471,7 +500,7 @@ func update(delta: float, ads_amount: float, is_current: bool) -> void:
     _kick_rot = lerpf(_kick_rot, 0.0, delta * 10.0)
 
     # 换弹推进（状态机，避免 await 悬挂在场景重载时）
-    if is_reloading:
+    if is_reloading and not m870_managed:
         _reload_timer -= delta
         if not _slide_sound_done and _reload_timer < data.reload_time * 0.45:
             _slide_sound_done = true
@@ -479,7 +508,7 @@ func update(delta: float, ads_amount: float, is_current: bool) -> void:
         if _reload_timer <= 0.0:
             _finish_reload()
 
-    if not is_current:
+    if not is_current or m870_managed:
         return
 
     var target_pos: Vector3 = data.hip_pos.lerp(ads_pose(), ads_amount)

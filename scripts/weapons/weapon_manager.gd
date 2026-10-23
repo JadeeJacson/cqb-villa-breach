@@ -10,6 +10,9 @@ extends Node
 const FpsDirector = preload("res://scripts/fps/fps_director.gd")
 ## 第一人称管线总开关（回退用）
 const USE_FPS_PIPELINE := true
+const M870Director = preload("res://scripts/fps/shotgun/m870_fps_director.gd")
+var rifle_director
+var m870_director
 
 var flash_count := 4
 var frag_count := 3
@@ -74,10 +77,24 @@ func _attach_director() -> void:
     d.sfx = Callable(self, "_fps_sfx")
     if d.setup(self, _player, vm):
         director = d
+        rifle_director = d
         d.on_weapon_changed()
     else:
         d.queue_free()
+    # Keep old model-only lab reproducible. New hand pipeline is opt-in while WIP.
+    if OS.get_environment("CQB_M870_FPS") == "1":
+        var shotgun = M870Director.new()
+        add_child(shotgun)
+        if shotgun.setup(self,_player,vm):
+            m870_director=shotgun
+            m870_director.on_weapon_changed()
+            _select_director()
+        else:shotgun.queue_free()
 
+func _select_director() -> void:
+    director=m870_director if m870_director!=null and current_index==m870_director.slot else rifle_director
+    # Active shotgun restores 72 only after rifle leaves (which restores legacy 50).
+    if director==m870_director and m870_director!=null:vm.vm_cam.fov=72.0
 
 func _fps_sfx(key: String, db: float, pitch: float) -> void:
     AudioManager.play_2d(key, db, pitch)
@@ -160,8 +177,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
     if _player.is_dead:
         if throwing: _end_throw("cancelled", "player_dead")
-        if director != null:
-            director.set_dead(true)
+        if rifle_director != null:rifle_director.set_dead(true)
+        if m870_director != null:m870_director.set_dead(true)
         return
     _tick_throw(delta)
     if director != null:
@@ -242,8 +259,9 @@ func _commit_switch(index: int) -> void:
     w.position = w.data.hip_pos + Vector3(0, -0.2, 0)
     var tw := _player.create_tween()
     tw.tween_property(w, "position", w.data.hip_pos, 0.14)
-    if director != null:
-        director.on_weapon_changed()
+    if rifle_director != null:rifle_director.on_weapon_changed()
+    if m870_director != null:m870_director.on_weapon_changed()
+    _select_director()
 
 
 # ============================================================

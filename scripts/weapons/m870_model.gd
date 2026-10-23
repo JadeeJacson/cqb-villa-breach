@@ -164,3 +164,12 @@ func _sample() -> void:
     elif _clock < 0.16:
         trigger_amount = 1.0 - smoothstep(0.08, 0.16, _clock)
     _trigger.rotation.z = -float(m["trigger_radians"]) * trigger_amount
+
+## External action-clock sampling: no event/time advancement in the visual adapter.
+func sample_external_cycle(seconds: float) -> void:
+    _clock=seconds
+    _pending_eject=false
+    _sample()
+
+func pump_displacement() -> float:
+    return _rest[0].x-_parts[0].position.x if not _parts.is_empty() else 0.0

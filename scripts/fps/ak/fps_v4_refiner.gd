@@ -24,8 +24,9 @@ const GLOVE_TUCK_G := 0.90
 const GLOVE_TUCK_SPAN := 0.012  # 从腕关节往回多远收到位（袖口在腕后 ~5mm）
 
 # ---- 袖子 ----
-const FOREARM_FLAT := 0.84      # 腕部沿掌法线方向压扁到的比例（肘部 1.0）
-const FOREARM_WIDE := 1.07      # 垂直方向微放宽，保持周长
+const FOREARM_FLAT := 0.96      # 只轻微压扁，避免前臂像细带（肘部 1.0）
+const FOREARM_WIDE := 1.12      # 与掌法线垂直方向放宽，恢复布料截面
+const SLEEVE_BODY_GAIN := 1.10 # Cloth radial volume only; unchanged bone scale/length and cuff opening.
 const ELBOW_PAD := 0.007        # 肘外侧垫起（米）
 const ELBOW_SPAN := 0.075
 const CUFF_FLARE := 0.14        # 袖口外翻放大比例
@@ -208,6 +209,8 @@ static func _sleeve_vertex(v: Vector3, pts: Array[Vector3], palm_n: Vector3) -> 
     var along_g := rv.dot(g)
     var fore := smoothstep(s_elbow - 0.02, total - 0.02, s_at)
     var rv2 := f * along_f * lerpf(1.0, FOREARM_FLAT, fore) + g * along_g * lerpf(1.0, FOREARM_WIDE, fore) + (rv - f * along_f - g * along_g)
+    # Restore sleeve body volume, fading to the existing cuff over the last 70mm.
+    rv2 *= lerpf(1.0,SLEEVE_BODY_GAIN,smoothstep(0.025,0.070,to_end))
     # 2) 肘外侧垫起
     var inner := ((pts[0] + pts[3]) * 0.5 - pts[2]).normalized()
     var outward := (-inner - axis * (-inner).dot(axis)).normalized()
