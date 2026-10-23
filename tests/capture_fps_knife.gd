@@ -36,6 +36,7 @@ func run() -> void:
     d.sm.event_emitted.connect(func(n,data):
         if n==&"marker" and data.marker==&"knife_hit":contacts.append(data.stage))
     var short=OS.get_environment("CQB_KNIFE_STILL")=="1"
+    var stride=2 if OS.get_environment("CQB_KNIFE_SLOW")=="1" else 4
     var count=0
     for frame in (90 if short else 660):
         if frame==90:inputs.fire=true
@@ -56,8 +57,8 @@ func run() -> void:
         var snap=d.sm.snapshot()
         if int(snap.action)==6 and not stages.has(int(snap.combo_stage)):stages.append(int(snap.combo_stage))
         if short and frame!=80:continue
-        if not short and frame%4!=0:continue
-        title.text="DAGGER / "+("COMBO %d / 3"%snap.combo_stage if int(snap.action)==6 else {0:"READY",1:"DRAW",2:"HOLSTER",8:"INTERACT",9:"INSPECT"}.get(int(snap.action),"MOVEMENT"))
+        if not short and frame%stride!=0:continue
+        title.text="DAGGER / "+({1:"WIDE LEFT SLASH",2:"WIDE RIGHT SLASH",3:"FORWARD THRUST"}.get(int(snap.combo_stage),"COMBO") if int(snap.action)==6 else {0:"READY",1:"DRAW",2:"HOLSTER",8:"INTERACT",9:"INSPECT"}.get(int(snap.action),"MOVEMENT"))
         if player._sprinting:title.text="DAGGER / SPRINT"
         if bool(snap.get("dead",false)):title.text="DAGGER / DEATH / CANCEL"
         for warmup in 3:await process_frame;await RenderingServer.frame_post_draw

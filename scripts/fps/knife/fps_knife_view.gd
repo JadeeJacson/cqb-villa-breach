@@ -79,24 +79,47 @@ func cancel_action(_committed:bool) -> void:enter(0)
 func sync_state(delta:float,snap:Dictionary,_ammo:int) -> void:
     snapshot=snap;motion_clock+=maxf(delta,0.0);sample(0)
 
-## Authored three-part cuts: diagonal inward, reverse cut, forward thrust.
-## Sampled directly from action progress; no Tween or independent combat timer.
+## Wide left slash, wide right slash, then forward thrust.
+## All presentation keys use the Director action clock. Combat markers are unchanged.
+static func idle_pose() -> Transform3D:
+    # +Y is blade direction; +Z is the outward broad face presented to the camera.
+    return Transform3D(Basis.from_euler(Vector3(-.12,-.20,.58)),Vector3(.19,-.18,-.40))
+
+static func _key(rot:Vector3,pos:Vector3) -> Transform3D:
+    return Transform3D(Basis.from_euler(rot),pos)
+
 static func attack_pose(stage:int,p:float) -> Transform3D:
-    var wind=Transform3D.IDENTITY
-    var strike=Transform3D.IDENTITY
+    var times=[0.0,.18,.20/.48,.58,.78,1.0]
+    var poses=[Transform3D.IDENTITY]
     if stage==1:
-        wind=Transform3D(Basis.from_euler(Vector3(-.15,-.18,-.48)),Vector3(.065,.045,.02))
-        strike=Transform3D(Basis.from_euler(Vector3(.12,.25,.75)),Vector3(-.23,-.03,-.09))
+        poses.append(_key(Vector3(-.08,-.25,-.80),Vector3(.085,.035,.045)))
+        poses.append(_key(Vector3(.12,.15,.60),Vector3(-.15,.015,-.035)))
+        poses.append(_key(Vector3(.1,.3,1.12),Vector3(-.37,-.02,-.02)))
+        poses.append(_key(Vector3(-.1,.05,.40),Vector3(-.12,-.10,.045)))
     elif stage==2:
-        wind=Transform3D(Basis.from_euler(Vector3(-.1,.25,.50)),Vector3(-.12,.015,.02))
-        strike=Transform3D(Basis.from_euler(Vector3(.15,-.25,-.70)),Vector3(.04,-.035,-.12))
+        times[2]=.22/.50
+        poses.append(_key(Vector3(-.08,.20,.95),Vector3(-.31,.01,.03)))
+        poses.append(_key(Vector3(.10,-.12,-.45),Vector3(-.16,.025,-.04)))
+        poses.append(_key(Vector3(.10,-.25,-1.35),Vector3(.19,-.025,.02)))
+        poses.append(_key(Vector3(-.08,-.10,-.40),Vector3(.05,-.10,.045)))
     elif stage==3:
-        wind=Transform3D(Basis.from_euler(Vector3(-.25,0,-.1)),Vector3(.01,-.025,.045))
-        strike=Transform3D(Basis.from_euler(Vector3(-.95,.05,.10)),Vector3(-.08,.025,-.12))
-    var hit_p=.425
-    if p<.22:return Transform3D.IDENTITY.interpolate_with(wind,smoothstep(0,.22,p))
-    if p<hit_p:return wind.interpolate_with(strike,smoothstep(.22,hit_p,p))
-    return strike.interpolate_with(Transform3D.IDENTITY,smoothstep(hit_p,1.0,p))
+        times[2]=.28/.66;times[3]=.52
+        poses.append(_key(Vector3(-.28,0,-.25),Vector3(-.02,-.03,.065)))
+        poses.append(_key(Vector3(-1.32,.10,-.58),Vector3(-.15,.045,-.23)))
+        poses.append(_key(Vector3(-1.32,.10,-.58),Vector3(-.15,.045,-.23)))
+        poses.append(_key(Vector3(-.35,0,-.20),Vector3(-.045,-.065,.015)))
+    else:return Transform3D.IDENTITY
+    poses.append(Transform3D.IDENTITY)
+    p=clampf(p,0,1)
+    for i in range(times.size()-1):
+        if p<=times[i+1]:
+            return (poses[i] as Transform3D).interpolate_with(poses[i+1],smoothstep(times[i],times[i+1],p))
+    return Transform3D.IDENTITY
+
+static func shoulder_offset(stage:int,p:float) -> Vector3:
+    var offset=attack_pose(stage,p).origin
+    # Small upper-body lean, not bone stretching or gameplay/player displacement.
+    return Vector3(offset.x*.13,0,minf(offset.z,0)*(.68 if stage==3 else .34))
 
 func sample(_ads:float) -> void:
     if skeleton==null or not failure.is_empty():return
@@ -109,7 +132,10 @@ func sample(_ads:float) -> void:
     for f in [2,3,4,5]:Hands.curl(skeleton,["finger%d-1.L"%f,"finger%d-2.L"%f,"finger%d-3.L"%f],[58,68,35],1.0)
     Hands.curl(skeleton,["finger1-1.L","finger1-2.L","finger1-3.L"],[32,38,20],1.0)
     var a=int(snapshot.get("action",0));var p=float(snapshot.get("action_p",0.0))
-    var base=Transform3D(Basis.from_euler(Vector3(-.12,-.45,-.23)),Vector3(.19,-.18,-.40))
+    var base=idle_pose()
+    var stage=int(snapshot.get("combo_stage",1))
+    arms.position=Vector3(0,-1.65,-.01)+(shoulder_offset(stage,p) if a==6 else Vector3.ZERO)
+    skeleton.force_update_all_bone_transforms()
     var offset=attack_pose(int(snapshot.get("combo_stage",1)),p) if a==6 else Transform3D.IDENTITY
     weapon.transform=Transform3D(offset.basis*base.basis,base.origin+offset.origin)
     if a==9:
@@ -121,7 +147,10 @@ func sample(_ads:float) -> void:
     goals.R=Transform3D(rb,rp-rb*(palms.R as Vector3))
     var lb=global_basis*Basis.from_euler(Vector3(.1,-.2,-.35))*(references.L as Basis)
     var lp=to_global(Vector3(-.17,-.22,-.39))
-    if a==8:
+    if a==6:
+        # Keep the free hand low and outside the cut rather than lifting its elbow.
+        lp+=global_basis*(Vector3(-.055,-.075,.045)*sin(PI*p)+shoulder_offset(stage,p)*.7)
+    elif a==8:
         var reach=sin(PI*p)
         lp+=global_basis*Vector3(.03,.04,-.15)*reach
         Hands.open_hand(skeleton,"L",reach)
