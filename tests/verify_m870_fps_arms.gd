@@ -38,7 +38,7 @@ func _run() -> void:
     check(d.weapon.ammo_in_mag==before-1,"successful shot consumes one round")
     check(d.weapon.m870_needs_pump,"firing latches pump requirement")
     check(not d.weapon.can_fire(),"cannot bypass pump through Weapon")
-    _advance(0.34)
+    _advance(41.0/120.0)
     check(not d.weapon.m870_spent_pending,"one casing at pump rear")
     check(d.weapon.m870_needs_pump,"rear does not clear chamber latch")
     _advance(0.60)

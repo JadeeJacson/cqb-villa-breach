@@ -3,10 +3,10 @@ extends "res://scripts/dev/m870_user_model_lab.gd"
 func _ready() -> void:
     OS.set_environment("CQB_M870_FPS","1")
     super._ready()
-    status.text="M870 / PR58 V4 ARMS — WIP\nLMB fire / RMB aim / R per-shell load / I inspect / Shift sprint / V melee / E interact\nActual Player + Weapon / 120Hz action clock / not final art acceptance"
+    status.text="M870 / PR58 V4 ARMS — WIP\nLMB fire / RMB aim / R per-shell load / I inspect / Shift sprint / V melee / F interact\nActual Player + Weapon / 120Hz action clock / not final art acceptance"
 
 func _save(label:String) -> void:
-    status.text="M870 / "+label.to_upper()+" / PR58 V4 ARMS\nActual Player + Weapon + overlay / Godot 4.7.2\nLinux software rendering; not Windows/GPU performance acceptance"
+    status.text="M870 / "+label.to_upper()+" / "+String(actor.weapon_mgr.m870_director.sm.phase).to_upper()+" / PR58 V4 ARMS\nActual Player + Weapon + overlay / Godot 4.7.2\nLinux software rendering; not Windows/GPU performance acceptance"
     for i in 3:
         await get_tree().process_frame
         await RenderingServer.frame_post_draw
@@ -26,6 +26,9 @@ func _capture() -> void:
     d.input_source=func(_a):return false
     wm.vm.transform=Transform3D.IDENTITY
     wm.vm.vm_cam.global_transform=actor.cam.global_transform
+    if "--m870-sequence" in OS.get_cmdline_user_args():
+        await _sequence()
+        return
     for i in 90:_step(1.0/60.0)
     await _save("hip")
     d.input_source=func(a):return a=="aim"
@@ -57,3 +60,34 @@ func _step(dt:float) -> void:
     var d=actor.weapon_mgr.m870_director
     d.tick(dt)
     d.weapon.update(dt,d.sm.ads,true)
+
+## 15 Hz captures, deterministic four 60 Hz production steps per frame.
+## Ammo presets only establish tactical/empty fixture starts; no separate firing logic.
+func _sequence() -> void:
+    var wm:=actor.weapon_mgr
+    var d=wm.m870_director
+    for frame in 330:
+        match frame:
+            15:d.input_source=func(a):return a=="aim"
+            30:d.sm.request("fire")
+            45:
+                d.input_source=func(_a):return false
+                d.weapon.ammo_in_mag=3;d.weapon.mags.assign([7])
+            48:d.sm.request("reload")
+            85:d.sm.request("fire")
+            105:d.sm.request("inspect")
+            145:d.sm.request("interact")
+            160:d.sm.request("throw")
+            180:d.sm.request("melee")
+            195:actor._sprinting=true
+            215:actor._sprinting=false
+            225:d.try_switch(0)
+            240:wm._commit_switch(1)
+            260:
+                d.weapon.ammo_in_mag=0;d.weapon.mags.assign([2])
+                d.sm.request("reload")
+        for i in 4:_step(1.0/60.0)
+        actor.cam.fov=lerpf(GameState.fov,d.weapon.data.ads_fov,d.sm.ads)
+        await _save("frame-%04d"%frame)
+    print("M870_ARMS_SEQUENCE_DONE frames=330 failures=",d.view.solver_failures.size())
+    get_tree().quit(1 if not d.view.solver_failures.is_empty() else 0)

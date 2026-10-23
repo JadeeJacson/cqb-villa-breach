@@ -219,6 +219,7 @@ func _shout() -> void:
 # ============================================================
 
 func _on_interact_pressed() -> void:
+    if weapon_mgr!=null:weapon_mgr.notify_interact()
     # 倒地呼救的队友优先级最高：他就在这脚边，晚一秒就多一分救不回来的风险
     var fallen := _buddy_downed_aimed()
     if fallen != null:

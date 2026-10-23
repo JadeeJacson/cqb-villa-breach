@@ -28,6 +28,7 @@ func setup(manager,actor,vm) -> bool:
     if not view.setup(weapon._model,weapon._m870,rig.vm_cam):
         push_error(view.failure);return false
     weapon.m870_managed=true
+    weapon.m870_reload_request=func():sm.request("reload")
     view.visible=false
     sm.ammo_query=func():return weapon.ammo_in_mag
     sm.reserve_query=func():return weapon.reserve_rounds()
@@ -45,7 +46,7 @@ func on_weapon_changed() -> void:
     view.cancel();view.visible=active;weapon.visible=false
     if active:
         _session+=1
-        rig.vm_cam.fov=72.0
+        rig.vm_cam.fov=float(view.profile.view_fov_deg)
         sm._begin("draw")
         view.pipe.reset(false)
         view.sample(0.0,sm.snapshot())
@@ -79,6 +80,8 @@ func try_switch(index:int) -> bool:
     if not is_managed():return false
     if index>=0 and index<wm.weapons.size() and index!=slot:sm.request("switch",index)
     return true
+func on_interact() -> bool:
+    return is_managed() and sm.request("interact")
 func on_melee() -> bool:
     if not is_managed():return false
     sm.request("melee");return true
@@ -95,6 +98,7 @@ func tick(dt:float) -> void:
     var snap:Dictionary=sm.snapshot();snap["speed"]=Vector2(velocity.x,velocity.z).length()
     view.sample(dt,snap)
     fx.tick(dt)
+    weapon._update_optic(sm.ads)
     wm.ads_amount=sm.ads;rig.ads_t=sm.ads
 
 func _event(kind:String,payload:Dictionary) -> void:
@@ -108,8 +112,10 @@ func _event(kind:String,payload:Dictionary) -> void:
         "load_started":
             if weapon.ammo_in_mag==0:weapon.m870_needs_pump=true
         "shell_insert":
-            weapon.m870_insert_shell("%d:%d"%[_session,int(payload.serial)])
-        "eject":weapon.m870_eject_once()
+            if weapon.m870_insert_shell("%d:%d"%[_session,int(payload.serial)]):AudioManager.play_2d("reload_click",-14.0)
+        "eject":
+            weapon.m870_eject_once()
+            AudioManager.play_2d("reload_slide",-15.0)
         "lock":weapon.m870_finish_pump()
         "swap":wm._commit_switch(int(payload.slot))
         "release":wm._release_throw(_throw_kind)

@@ -14,6 +14,7 @@ var model:Node3D
 var weapon:Node3D
 var camera:Camera3D
 var failure:=""
+var profile:Dictionary={}
 var references:Dictionary={}
 var palms:Dictionary={}
 var contact_error:={"R":0.0,"L":0.0}
@@ -35,9 +36,11 @@ var prop_kind:="flash"
 
 func setup(actual_model:Node3D, adapter:Node3D, cam:Camera3D) -> bool:
     model=actual_model;weapon=adapter;camera=cam
+    profile=JSON.parse_string(FileAccess.get_file_as_string("res://assets/fps/m870/grip_profile.json"))
+    if profile.get("format","")!="cqb-m870-fps-grip-v1":failure="invalid M870 hand profile";return false
     model.reparent(self,false);model.transform=Transform3D.IDENTITY
     arms=load("res://assets/fps/ak/hands_v4/arms_ads.gltf").instantiate()
-    arms.position=Vector3(0,-1.65,0.02)
+    arms.position=_vec(profile.arms_origin_m)
     add_child(arms)
     skeleton=_find(arms,"Skeleton3D");animation=_find(arms,"AnimationPlayer")
     if skeleton==null or animation==null:failure="missing PR58 V4 rig";return false
@@ -55,17 +58,16 @@ func setup(actual_model:Node3D, adapter:Node3D, cam:Camera3D) -> bool:
         var across:=(w.affine_inverse()*IK.world(skeleton,skeleton.find_bone("finger5-1."+side)).origin-w.affine_inverse()*IK.world(skeleton,skeleton.find_bone("finger2-1."+side)).origin).normalized()
         var n:=forward.cross(across).normalized()
         if side=="L":n=-n
-        var fwd:=Vector3(0,0.94,-0.34).normalized() if side=="R" else Vector3(0.82,0.2,-0.54).normalized()
-        var normal:=Vector3(-1,0,0) if side=="R" else Vector3(0,1,0)
+        var fwd:=_vec(profile[side].forward).normalized()
+        var normal:=_vec(profile[side].normal)
         fwd=(fwd-normal*fwd.dot(normal)).normalized()
         references[side]=Basis(normal,fwd,normal.cross(fwd)).orthonormalized()*Basis(n,forward,n.cross(forward)).orthonormalized().inverse()
     for b in skeleton.get_bone_count():
         baseline_positions.append(skeleton.get_bone_pose_position(b));baseline_scales.append(skeleton.get_bone_pose_scale(b))
-    var source_shell:Node
+    shell=Node3D.new();shell.name="M870_HeldShell";add_child(shell)
     for candidate in weapon.source.find_children("M870_AMMO_*","MeshInstance3D",true,false):
-        source_shell=candidate;break
-    if source_shell!=null:
-        shell=source_shell.duplicate();shell.name="M870_HeldShell";add_child(shell);shell.visible=false
+        var part:Node3D=candidate.duplicate();shell.add_child(part);part.visible=true
+    shell.visible=false
     grenade=MeshInstance3D.new();var cyl:=CylinderMesh.new();cyl.top_radius=0.025;cyl.bottom_radius=0.025;cyl.height=0.085
     grenade.mesh=cyl;var mat:=StandardMaterial3D.new();mat.albedo_color=Color("70765b");grenade.material_override=mat
     add_child(grenade);grenade.visible=false
@@ -96,17 +98,21 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
     animation.seek(0.4,true);skeleton.force_update_all_bone_transforms()
     Hands.apply_shapes(skeleton,shapes,{"grip_R":1.0,"grip_L":1.0})
     weapon.sample_external_cycle(t if phase in ["fire","pump"] else 1.0e9)
-    var hip:=Transform3D(Basis.from_euler(Vector3(-0.04,-0.08,0)),Vector3(0.17,-0.19,-0.46))
-    var aim:=Transform3D(Basis.IDENTITY,Vector3(0,-0.047,-0.46))
+    var hip:=Transform3D(Basis.from_euler(_vec(profile.hip_euler_rad)),_vec(profile.hip_origin_m))
+    var aim:=Transform3D(Basis.IDENTITY,Vector3(0,-0.047,float(profile.ads_origin_z_m)))
     var sight:=model.find_child("M870_AimReference",true,false) as Node3D
     if sight!=null:aim.origin.y=-sight.position.y
     var base:=_blend(hip,aim,smoothstep(0,1,ads))
     var overlay:Transform3D=pipe.step(dt,snap,{"speed":float(snap.get("speed",0.0)),"vy":0.0},events)
+    # Long fixed-stock M870 uses a shorter butt-strike than the AK forward stab.
+    if phase=="melee":
+        overlay.origin*=float(profile.melee_overlay_gain)
+        overlay.basis=Basis.IDENTITY.slerp(overlay.basis,float(profile.melee_overlay_gain))
     var load_weight:=0.0
     if phase=="load_begin":load_weight=smoothstep(0,1,p)
     elif phase=="shell":load_weight=1.0
     elif phase=="load_end":load_weight=1.0-smoothstep(0,1,p)
-    var roll:=Basis(Vector3.FORWARD,deg_to_rad(20)*load_weight)
+    var roll:=Basis(Vector3.FORWARD,deg_to_rad(float(profile.load_roll_deg))*load_weight)
     var pivot:=Vector3(0,-0.06,0.025)
     var load_xf:=Transform3D(roll,pivot-roll*pivot+Vector3(0,0.015,0)*load_weight)
     model.transform=overlay*base*load_xf
@@ -114,12 +120,12 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
     for side in ["R","L"]:
         var anchor:Node3D=weapon.anchor("WPN_Grip_R" if side=="R" else "WPN_Support_L")
         var target:Vector3=anchor.global_position
-        target+=weapon.global_basis*(Vector3(0.022,0,0) if side=="R" else Vector3(-0.008,-0.006,0))
+        target+=weapon.global_basis*_vec(profile[side].palm_offset_m)
         if side=="L":target+=weapon.global_basis*Vector3(0,0,weapon.pump_displacement())
         var basis:Basis=weapon.global_basis*references[side]
         var goal:=Transform3D(basis,target-basis*(palms[side] as Vector3))
         if side=="L" and phase in ["load_begin","shell","load_end"]:
-            var pouch:=Transform3D(goal.basis,to_global(Vector3(-0.18,-0.35,-0.30)))
+            var pouch:=Transform3D(goal.basis,to_global(_vec(profile.shell_pouch_wrist_m)))
             var port:Vector3=weapon.anchor("WPN_ShellLoadPort").global_position
             var insert:=Transform3D(goal.basis,port-weapon.global_basis*Vector3(0.018,0.045,0.008)-basis*(palms[side] as Vector3))
             if phase=="load_begin":goal=_blend(goal,pouch,smoothstep(0,1,p))
@@ -133,7 +139,7 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
         if phase=="fire" and side=="R":Hands.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],[12.0,18.0,12.0],1.0-smoothstep(0.08,0.16,t))
         if _recover_t<0.12 and _recover.has(side):goal=_blend(_recover[side],goal,smoothstep(0,0.12,_recover_t))
         goals[side]=goal;_last_goals[side]=goal
-        var pole:=to_global(Vector3(-0.65,-0.85,-0.20) if side=="L" else Vector3(0.45,-0.85,-0.05))
+        var pole:=to_global(_vec(profile[side].pole_m))
         var result:=IK.solve(skeleton,side,goal,pole)
         if not result.ok:
             var label:="%s:%s:%.3f:%s"%[phase,side,t,str(result)]
@@ -144,10 +150,14 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
         shell.visible=phase=="shell" and t>=0.08 and t<0.48
         if shell.visible:
             var wrist:=IK.world(skeleton,skeleton.find_bone("wrist.L"))
-            shell.global_transform=wrist*Transform3D(Basis(Vector3.UP,PI/2),palms["L"])
+            var shell_basis:Basis=weapon.global_basis*Basis(Vector3.UP,PI/2)
+            shell.global_transform=Transform3D(shell_basis,wrist*(palms["L"] as Vector3)-shell_basis*Vector3(0.031,0,0))
     grenade.visible=bool(actions.get("prop",false))
     if grenade.visible:grenade.global_transform=IK.world(skeleton,skeleton.find_bone("wrist.R"))*Transform3D(Basis.IDENTITY,palms["R"])
     if weapon.optic!=null:weapon.optic.camera=camera;weapon.optic.update_optic()
 
 static func _blend(a:Transform3D,b:Transform3D,k:float) -> Transform3D:
     return Transform3D(a.basis.slerp(b.basis,k),a.origin.lerp(b.origin,k))
+
+static func _vec(a:Array) -> Vector3:
+    return Vector3(float(a[0]),float(a[1]),float(a[2]))

@@ -13,6 +13,7 @@ const M870Model = preload("res://scripts/weapons/m870_model.gd")
 var _m870: Node3D
 ## Dedicated M870 director owns action time only. Inventory/readiness stay here.
 var m870_managed := false
+var m870_reload_request := Callable()
 var m870_needs_pump := false
 var m870_spent_pending := false
 var _shell_commits: Dictionary = {}
@@ -455,6 +456,9 @@ func _cone_dir(base: Vector3, deg: float) -> Vector3:
 # ============================================================
 
 func start_reload() -> void:
+    if m870_managed:
+        if m870_reload_request.is_valid():m870_reload_request.call()
+        return
     if is_reloading or ammo_in_mag >= data.mag_size or mags.is_empty():
         return
     is_reloading = true
@@ -467,6 +471,7 @@ func start_reload() -> void:
 ## 取的时候满匣优先、其次挑最满的那一匣 —— 急着换弹不该摸到空匣。
 ## 所以「打了几发就换」不会凭空多出子弹，也不会把那半匣扔掉。
 func _finish_reload() -> void:
+    if m870_managed:return # Tube rounds can only commit at shell_insert.
     if ammo_in_mag < data.mag_size and not mags.is_empty():
         var i := _pick_mag()
         var fresh := int(mags[i])

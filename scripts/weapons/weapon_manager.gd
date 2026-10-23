@@ -95,6 +95,7 @@ func _select_director() -> void:
     director=m870_director if m870_director!=null and current_index==m870_director.slot else rifle_director
     # Active shotgun restores 72 only after rifle leaves (which restores legacy 50).
     if director==m870_director and m870_director!=null:vm.vm_cam.fov=72.0
+    elif rifle_director!=null and rifle_director.is_managed():vm.vm_cam.fov=75.0
 
 func _fps_sfx(key: String, db: float, pitch: float) -> void:
     AudioManager.play_2d(key, db, pitch)
@@ -133,6 +134,10 @@ var ads_active: bool:
 
 
 ## 近战：当前武器快速前捅动画
+func notify_interact() -> void:
+    # Cosmetic bridge only; existing Player door/cuff/evidence rules remain authoritative.
+    if m870_director!=null:m870_director.on_interact()
+
 func melee_jab() -> void:
     if weapons.is_empty():
         return
