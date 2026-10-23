@@ -811,6 +811,11 @@ func _try_mantle(was_on_floor: bool, before: Vector3, wanted: Vector3, jumping: 
         return
     if not was_on_floor and not jumping:
         return
+    # Opt-in map-boundary fences are not climbable surfaces; existing props unchanged.
+    for i in get_slide_collision_count():
+        var obstacle := get_slide_collision(i).get_collider()
+        if obstacle != null and bool(obstacle.get_meta("blocks_mantle", false)):
+            return
     var gained := global_position - before
     gained.y = 0.0
     if gained.length() > wanted.length() * 0.6:
