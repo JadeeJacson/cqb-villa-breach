@@ -60,6 +60,8 @@ CQB 既有 LevelDefinition v1（地图键 motel、floors/rooms/portals/anchors/r
 - `tools/build_motel_ring.py`：调用已有生成器＋两项显式适配。
 - `tools/check_motel_ring.py`：图连通、反例与 0.1 m 二维结构格检查。
 - `docs/qa/motel-ring/`：本轮实际结果与失败历史。
+- `docs/maps/motel-ring/index.html`：自包含双楼层审阅页（可切层/放大）；f1.svg、f2.svg是矢量图。
+- `tools/render_motel_ring_plans.py`：从发布的level/geometry重建审阅页，不依赖外部图片/网络。
 
 在两个仓库相邻检出的环境执行（本轮沙箱只有确切源码子集）：
 
