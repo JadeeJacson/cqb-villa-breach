@@ -10,20 +10,59 @@ const MODELS := {
 static func read() -> Dictionary:
     var value: Variant = JSON.parse_string(FileAccess.get_file_as_string(SPEC))
     return value if value is Dictionary else {}
+static func _number(value: Variant) -> bool:
+    return (value is float or value is int) and is_finite(float(value))
+static func _array(value: Variant, length: int) -> bool:
+    if not value is Array or value.size()!=length:return false
+    for part in value:
+        if not _number(part):return false
+    return true
 static func error(data: Dictionary) -> String:
     if data.get("version") != 1 or data.get("non_playable") != true: return "invalid_context_version"
     if data.get("axis") != "Y-up,-Z-north" or not data.get("buildings") is Array: return "invalid_context_axes"
+    for key in ["materials","boundary","limits"]:
+        if not data.get(key) is Dictionary:return "missing_context_"+key
+    for key in ["roads","sidewalks","lamps","asset_instances"]:
+        if not data.get(key) is Array:return "missing_context_"+key
+    for key in ["asphalt","sidewalk","grass","curb","marking_white","marking_yellow"]:
+        if not data.materials.has(key):return "missing_context_material"
+    for key in data.materials:
+        var m: Variant=data.materials[key]
+        if not m is Dictionary or not m.get("color") is String or not Color.html_is_valid(m.color):return "invalid_context_material"
+        if m.has("win"):
+            if not m.win is Dictionary or not m.win.get("color") is String or not Color.html_is_valid(m.win.color):return "invalid_context_windows"
+            for field in ["floor_h","spacing","ratio"]:
+                if not _number(m.win.get(field)) or m.win[field]<=0:return "invalid_context_windows"
+    for key in ["roads","sidewalks"]:
+        for row in data[key]:
+            if not row is Dictionary or not _array(row.get("center"),3) or not _array(row.get("size"),3):return "invalid_context_surface"
+            for dimension in row.size:
+                if dimension<=0:return "invalid_context_surface"
+    if data.lamps.size()!=6:return "invalid_context_lamps"
+    for at in data.lamps:
+        if not _array(at,3):return "invalid_context_lamps"
+    for prop in data.asset_instances:
+        if not prop is Dictionary or not MODELS.has(prop.get("kind")) or not _array(prop.get("position"),3):return "invalid_context_asset"
+    for key in ["front_z","x_min","x_max","height"]:
+        if not _number(data.boundary.get(key)):return "invalid_context_boundary"
+    if not is_equal_approx(float(data.boundary.front_z),10.3) or not is_equal_approx(float(data.boundary.x_min),-4.05) or not is_equal_approx(float(data.boundary.x_max),.05) or not is_equal_approx(float(data.boundary.height),2.5):return "unsafe_context_boundary"
+    for key in ["max_new_lights","max_background_triangles","max_background_batches"]:
+        if not _number(data.limits.get(key)) or data.limits[key]<=0:return "invalid_context_budget"
+    if data.limits.max_new_lights>2 or data.limits.max_background_triangles>45000 or data.limits.max_background_batches>50:return "unsafe_context_budget"
     var seen: Dictionary = {}
     for row in data.buildings:
-        if not row is Dictionary or seen.has(row.get("id")): return "invalid_context_id"
+        if not row is Dictionary or not row.get("id") is String or str(row.id).is_empty() or seen.has(row.get("id")): return "invalid_context_id"
         if not row.get("ring") is Array or row.ring.size() < 3: return "invalid_context_polygon"
         if not row.get("material") is String or not data.materials.has(row.material): return "missing_context_material"
-        if not row.get("bottom") is float and not row.get("bottom") is int: return "invalid_context_height"
-        if not row.get("top") is float and not row.get("top") is int: return "invalid_context_height"
+        if not _number(row.get("bottom")): return "invalid_context_height"
+        if not _number(row.get("top")): return "invalid_context_height"
         if row.top <= row.bottom: return "invalid_context_height"
         for p in row.ring:
             if not p is Array or p.size() != 2: return "invalid_context_point"
-            if not (p[0] is float or p[0] is int) or not (p[1] is float or p[1] is int): return "invalid_context_point"
+            if not _array(p,2): return "invalid_context_point"
+        var polygon:=PackedVector2Array()
+        for point in row.ring:polygon.append(Vector2(point[0],point[1]))
+        if Geometry2D.triangulate_polygon(polygon).size()!=(polygon.size()-2)*3:return "invalid_context_polygon"
         seen[row.id] = true
     return "" if seen.size() >= 20 else "empty_context"
 static func _vec(a: Array) -> Vector3: return Vector3(a[0],a[1],a[2])
@@ -93,6 +132,7 @@ static func _simple(color: Color, emission: bool=false) -> StandardMaterial3D:
 static func _visual_box(parent: Node3D,id: String,at: Vector3,size: Vector3,mat: Material) -> MeshInstance3D:
     var mesh := MeshInstance3D.new()
     mesh.name=id
+    mesh.set_meta("city_detail",true)
     var box := BoxMesh.new()
     box.size=size
     mesh.mesh=box
@@ -103,9 +143,9 @@ static func _visual_box(parent: Node3D,id: String,at: Vector3,size: Vector3,mat:
     return mesh
 static func _boundary(parent: Node3D,spec: Dictionary) -> Array:
     var rows: Array = [
-        [Vector3(-2,.525,spec.front_z),Vector3(4.2,1.05,.08)],
-        [Vector3(spec.x_min,.525,9.2),Vector3(.08,1.05,2.2)],
-        [Vector3(spec.x_max,.525,9.2),Vector3(.08,1.05,2.2)]]
+        [Vector3(-2,spec.height*.5,spec.front_z),Vector3(4.2,spec.height,.08)],
+        [Vector3(spec.x_min,spec.height*.5,9.2),Vector3(.08,spec.height,2.2)],
+        [Vector3(spec.x_max,spec.height*.5,9.2),Vector3(.08,spec.height,2.2)]]
     var metal := _simple(Color("424a4d"))
     for i in rows.size():
         var at: Vector3=rows[i][0]
@@ -113,6 +153,7 @@ static func _boundary(parent: Node3D,spec: Dictionary) -> Array:
         var body := StaticBody3D.new()
         body.name="FrontageSafetyRail_%d"%i
         body.position=at
+        body.set_meta("blocks_mantle",true)
         body.collision_layer=1
         body.collision_mask=0
         parent.add_child(body)
@@ -122,14 +163,52 @@ static func _boundary(parent: Node3D,spec: Dictionary) -> Array:
         shape.shape=box
         body.add_child(shape)
         # Three rails have matching visible posts and bars; not invisible map walls.
-        for y in [-.35,.0,.46]:
-            _visual_box(body,"HorizontalRail",Vector3(0,y,0),Vector3(size.x,.045,size.z),metal)
+        # 2.5m open metal fence: above jump + mantle reach, with a truthful visible envelope.
+        # Bars avoid the 0.98/1.62m eye heights so both stances retain street sightlines.
+        for y in [.18,1.12,spec.height-.05]:
+            _visual_box(body,"HorizontalRail",Vector3(0,y-spec.height*.5,0),Vector3(size.x,.012,size.z),metal)
         var span: float=maxf(size.x,size.z)
-        for post in range(int(ceil(span/.5))+1):
-            var t: float=float(post)/ceil(span/.5)-.5
+        for post in range(int(ceil(span/1.0))+1):
+            var t: float=float(post)/ceil(span/1.0)-.5
             var pos:=Vector3(size.x*t,0,0) if size.x>size.z else Vector3(0,0,size.z*t)
-            _visual_box(body,"Upright",pos,Vector3(.04,1.05,.04),metal)
+            _visual_box(body,"Upright",pos,Vector3(.014,spec.height,.014),metal)
     return rows
+static func _compact_details(root: Node3D) -> void:
+    # Batch fixture rails and six lamps by material, retaining physical rail bodies.
+    # Imported source assets keep their own meshes and original materials.
+    var groups: Dictionary={}
+    var remove: Array=[]
+    for mesh in root.find_children("*","MeshInstance3D",true,false):
+        if not mesh.has_meta("city_detail"): continue
+        var material: Material=mesh.material_override
+        if not groups.has(material):
+            var surface:=SurfaceTool.new()
+            surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+            groups[material]=surface
+        var transform: Transform3D=mesh.transform
+        if mesh.get_parent()!=root: transform=mesh.get_parent().transform*transform
+        groups[material].append_from(mesh.mesh,0,transform)
+        remove.append(mesh)
+    for mesh in remove: mesh.free()
+    var index:=0
+    for material in groups:
+        var mesh:=MeshInstance3D.new()
+        mesh.name="StreetDetailBatch_%d"%index
+        mesh.mesh=groups[material].commit()
+        mesh.material_override=material
+        mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        root.add_child(mesh)
+        index+=1
+static func metrics(root: Node3D) -> Dictionary:
+    var result: Dictionary={"triangles":0,"batches":0}
+    for mesh in root.find_children("*","MeshInstance3D",true,false):
+        for surface in mesh.mesh.get_surface_count():
+            var arrays: Array=mesh.mesh.surface_get_arrays(surface)
+            var indices: Variant=arrays[Mesh.ARRAY_INDEX]
+            var count: int=indices.size() if indices!=null and not indices.is_empty() else arrays[Mesh.ARRAY_VERTEX].size()
+            result.triangles+=count/3
+            result.batches+=1
+    return result
 static func apply(parent: Node3D) -> Dictionary:
     var spec := read()
     var problem := error(spec)
@@ -207,9 +286,13 @@ static func apply(parent: Node3D) -> Dictionary:
             root.add_child(light)
             lights.append(light)
     var boundary := _boundary(root,spec.boundary)
-    if triangles>int(spec.limits.max_background_triangles) or batches>int(spec.limits.max_background_batches):
+    _compact_details(root)
+    var measured:=metrics(root)
+    triangles=measured.triangles
+    batches=measured.batches
+    if lights.size()>int(spec.limits.max_new_lights) or triangles>int(spec.limits.max_background_triangles) or batches>int(spec.limits.max_background_batches):
         root.free()
-        return {"ok":false,"error":"context_budget_exceeded"}
+        return {"ok":false,"error":"context_budget_exceeded: triangles=%d batches=%d"%[triangles,batches]}
     parent.add_child(root)
     return {"ok":true,"root":root,"triangles":triangles,"batches":batches,"lights":lights,"materials":materials,
         "boundary":boundary,"new_collision":3,"new_navigation":0,"playable_area_delta":0.0,"source_seed":int(spec.seed)}

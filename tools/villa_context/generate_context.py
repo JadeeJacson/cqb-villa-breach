@@ -60,7 +60,7 @@ def generate(city_repo, seed=SEED):
             'lamps':[[-55,0,13],[-26,0,25],[-9,0,13],[16,0,25],[43,0,13],[70,0,25]],
             'asset_instances':[{'kind':'bollard','position':[x,0,12.1]} for x in [-18,-12,-6,2,8,14,20]]+
                               [{'kind':'planter','position':[x,0,12.8]} for x in [-10,6,22]],
-            'boundary':{'front_z':10.30,'x_min':-4.05,'x_max':.05,'height':1.05},
+            'boundary':{'front_z':10.30,'x_min':-4.05,'x_max':.05,'height':2.5},
             'limits':{'max_new_lights':2,'max_background_triangles':45000,'max_background_batches':50}}
 
 def main():

@@ -19,13 +19,29 @@ func _ready() -> void:
     bad=spec.duplicate(true)
     bad.buildings[0].top=bad.buildings[0].bottom
     check(not City.error(bad).is_empty(),"reject zero-height geometry")
+    for key in ["materials","roads","sidewalks","lamps","asset_instances","boundary","limits"]:
+        bad=spec.duplicate(true)
+        bad.erase(key)
+        check(not City.error(bad).is_empty(),"reject missing "+key)
+    bad=spec.duplicate(true)
+    bad.buildings[0].top=NAN
+    check(not City.error(bad).is_empty(),"reject nonfinite height")
+    bad=spec.duplicate(true)
+    bad.boundary.front_z=15
+    check(not City.error(bad).is_empty(),"reject boundary outside supported apron")
+    bad=spec.duplicate(true)
+    bad.asset_instances[0].kind="unknown"
+    check(not City.error(bad).is_empty(),"reject missing reusable model")
+    bad=spec.duplicate(true)
+    bad.limits.max_new_lights=3
+    check(not City.error(bad).is_empty(),"cannot inflate lighting budget")
     # Snapshot the global RNG around city construction: no seed/randf consumption.
     seed(9483)
     var expected:=randf()
     seed(9483)
     var result:=City.apply(self)
     check(is_equal_approx(randf(),expected),"gameplay RNG unchanged")
-    check(result.get("ok",false),"runtime construction succeeded")
+    check(result.get("ok",false),"runtime construction succeeded: "+str(result.get("error","ok")))
     if result.get("ok",false):
         var city: Node3D=result.root
         check(city.get_parent()==self,"scene-local city ownership")
@@ -55,6 +71,8 @@ func _ready() -> void:
                         check(false,"unit mesh normals")
                         break
         check(triangles<=45000,"complete new context triangle budget")
+        check(triangles==result.triangles,"reported metrics include poles and rail detail")
+        check(result.batches<=50,"all surfaces, not only building batches, bounded")
         # Sample physical boundary from the actual spawn, not from construction constants.
         await get_tree().physics_frame
         await get_tree().physics_frame

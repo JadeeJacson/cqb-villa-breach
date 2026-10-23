@@ -1,15 +1,21 @@
-# 别墅外街与高楼背景 · WIP 检查点 1
+# 别墅门前街区与天际线 · 接手状态
 
-基准 main: e482cf62a4b650019571d5e2a146c75b42ee831c。独立分支 feat/villa-street-context-20261023；不改室内、任务、人物、存档和其他地图。
+检查点2：已接入正式别墅构建链，不是仅预览。源基线 e482cf62a4b650019571d5e2a146c75b42ee831c；工作分支 feat/villa-street-context-20261023。
 
-已制作：procedural-city 离线适配生成器（61个建筑分件，独立种子20261023）；写实窗格着色；前街/人行道/标线、邻居楼群与15栋远景塔楼；asset-library 原始glTF防撞柱和花槽；入口平台三段可见护栏和匹配世界碰撞，不增加可走街道。
+城市仓库 e0e5b588f82730b696636ecded61b9e8675bf446 的 ctx_tower/PrimSink 与 realistic palette 离线复用；素材库 e61c82914f739c2e0833f6f9e248d89e26468c10 的防撞柱/花槽原 glTF 直接复用。详见 asset-provenance.json 和数据源哈希。运行游戏不依赖另两个仓库或 Python。
 
-实测：官方 Godot 4.7.2.stable.official.ed1daf0bf 的隔离项目导入、专项179检查0失败，实际网格6310三角形。此结果仅覆盖新模块（包括真实导入、胶囊移动、射线、无新增导航/环境改写、全局RNG不消费、重复构建）。不是完整工程compile或正式任务验收。
+10 栋街沿住宅 / 15 组远塔（共61个建筑分件）；道路/人行道/标线/6根灯杆，2盏无阴影灯。新增6214三角面、27材质表面批次；原有地形树木+新增合计13036三角面、21棵保留树。街道不加碰撞/导航；原入口三面可透视高护栏有3个碰撞体。
 
-当前尚未接入 villa_site_context.gd。下一步：实际引擎构图/法线目检，确认城市与既有地形/树木不穿插，再接入现有外围钩子，测试实际别墅入口和相关任务。
+实际发现并修正：Player 远裁剪90m看不到城市，main增加可选地图配置钩子，仅别墅设900m；原1.05m栏杆可翻越，高栏也可能借旧栏杆翻上，新增 blocks_mantle 可选属性，只有新增护栏启用，不改普通道具跳跃/翻越数值。
 
-环境：/data/cqb-villa-breach 是按远端逐文件恢复的工作目录，不是完整clone，没有Git远端凭据；通过GitHub MCP提交真实增量，不推本地合成历史。引擎位于/data/tools；官方版本已核对。完整工程资源仍在恢复。截图及原日志待归档，不假称Windows/RTX4060性能或人工试玩通过。
+组件100/0、原地形接入97/0、离线生成141/0已通过；正式任务初始化/565多边形导航/全部既有任务锚点胶囊贴网检查/真实Player三方向四种移动20/0，但当时恢复不完整的FPS资源引发加载错误，不能算干净门禁通过。现补恢复既有资源，严格run_checks.py（引擎错误即失败）继续运行；另加普通道具可翻越正对照，预计formal为21项，以最终日志为准。
 
-恢复：运行 tools/villa_context/generate_context.py --city-repo <procedural-city> --output data/levels/villa_city_context.json；numpy+shapely依赖。城市生成器保持在其原仓库；游戏只读取数据。不在游戏内拉取外部仓库。资产原始来源和指纹见asset-provenance.json。
+正式别墅 Compatibility/llvmpipe 已取得门口站立/蹲姿图；护栏首图过粗已收细，最终图继续捕获。软件渲染很慢，不能当Windows/RTX4060帧率。完整任务清关、活跃AI通关、目标硬件、最终美术均未验收。原灯光/天空/曝光与存档不改。
 
-回退：此检查点仅新增文件，可删除新增目录及data/levels/villa_city_context.json；没有替换默认入口。
+重建：python tools/villa_context/generate_context.py --city-repo /path/to/procedural-city --output data/levels/villa_city_context.json
+
+验证：python tools/villa_context/verify_export.py --city-repo /path/to/procedural-city；python tools/villa_context/run_checks.py --godot /path/to/godot
+
+观察：scenes/dev/villa_city_context_preview.tscn，1–6固定机位。VILLA_CONTEXT_FORMAL=1为正式别墅原灯光（不生AI、不跑任务）；VILLA_CONTEXT_SITE=1仅真实地形+街区；默认仅街区/入口支撑夹具（不是正式别墅）。VILLA_CONTEXT_CAPTURE指定截图目录，VILLA_CONTEXT_VIEWS=0,2,4可筛选机位，VILLA_CONTEXT_SETTLE=1缩短软件渲染等待。
+
+回退新增外景：还原 villa_site_context.gd / villa_exterior_builder.gd；相机接线在 main.gd 与 villa_mission_builder.gd，翻越守闸在 player.gd，均为小段可单独回退的增量。原任务、数据、旧家具和其他地图未删除。
