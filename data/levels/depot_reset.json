@@ -9,8 +9,8 @@
   },
   "profile": {
     "radius": 0.34,
-    "height": 1.75,
-    "nav_radius": 0.375,
+    "height": 1.8,
+    "nav_radius": 0.5,
     "nav_height": 1.875,
     "cell_size": 0.125,
     "cell_height": 0.125,
@@ -137,7 +137,7 @@
       "label": "员工内廊",
       "bounds": [
         10,
-        12.4,
+        13.2,
         -14,
         10
       ],
@@ -148,7 +148,7 @@
       "id": "office",
       "label": "调度办公室",
       "bounds": [
-        12.4,
+        13.2,
         18,
         -14,
         -8
@@ -160,7 +160,7 @@
       "id": "records",
       "label": "货物留置间",
       "bounds": [
-        12.4,
+        13.2,
         18,
         -8,
         -2
@@ -172,7 +172,7 @@
       "id": "break",
       "label": "员工休息室",
       "bounds": [
-        12.4,
+        13.2,
         18,
         -2,
         4
@@ -184,7 +184,7 @@
       "id": "utility",
       "label": "维修充电间",
       "bounds": [
-        12.4,
+        13.2,
         18,
         4,
         10
@@ -224,11 +224,11 @@
       "id": "entry_staff",
       "kind": "door",
       "bidirectional": true,
-      "width": 1.3,
+      "width": 1.6,
       "height": 2.25,
       "axis": "x",
       "center": [
-        11.2,
+        11.6,
         0,
         10
       ],
@@ -236,12 +236,12 @@
       "from": "yard",
       "to": "corridor",
       "start": [
-        11.2,
+        11.6,
         0,
         10.8
       ],
       "end": [
-        11.2,
+        11.6,
         0,
         9.2
       ]
@@ -250,7 +250,7 @@
       "id": "entry_service",
       "kind": "door",
       "bidirectional": true,
-      "width": 1.3,
+      "width": 1.6,
       "height": 2.25,
       "axis": "z",
       "center": [
@@ -380,7 +380,7 @@
       "id": "pack_returns",
       "kind": "door",
       "bidirectional": true,
-      "width": 1.3,
+      "width": 1.6,
       "height": 2.25,
       "axis": "z",
       "center": [
@@ -406,7 +406,7 @@
       "id": "receive_dispatch",
       "kind": "door",
       "bidirectional": true,
-      "width": 1.3,
+      "width": 1.6,
       "height": 2.25,
       "axis": "z",
       "center": [
@@ -432,13 +432,13 @@
       "id": "dispatch_corridor",
       "kind": "door",
       "bidirectional": true,
-      "width": 1.3,
+      "width": 1.6,
       "height": 2.25,
       "axis": "z",
       "center": [
         10,
         0,
-        6.5
+        8.4
       ],
       "locked": false,
       "from": "dispatch",
@@ -446,25 +446,25 @@
       "start": [
         9.2,
         0,
-        6.5
+        8.4
       ],
       "end": [
         10.8,
         0,
-        6.5
+        8.4
       ]
     },
     {
       "id": "storage_corridor",
       "kind": "door",
       "bidirectional": true,
-      "width": 1.3,
+      "width": 1.6,
       "height": 2.25,
       "axis": "z",
       "center": [
         10,
         0,
-        -10.5
+        -7.5
       ],
       "locked": false,
       "from": "storage",
@@ -472,23 +472,23 @@
       "start": [
         9.2,
         0,
-        -10.5
+        -7.5
       ],
       "end": [
         10.8,
         0,
-        -10.5
+        -7.5
       ]
     },
     {
       "id": "corridor_office",
       "kind": "door",
       "bidirectional": true,
-      "width": 1.3,
+      "width": 1.6,
       "height": 2.25,
       "axis": "z",
       "center": [
-        12.4,
+        13.2,
         0,
         -11
       ],
@@ -496,12 +496,12 @@
       "from": "corridor",
       "to": "office",
       "start": [
-        11.6,
+        12.399999999999999,
         0,
         -11
       ],
       "end": [
-        13.200000000000001,
+        14.0,
         0,
         -11
       ]
@@ -510,11 +510,11 @@
       "id": "corridor_records",
       "kind": "door",
       "bidirectional": true,
-      "width": 1.3,
+      "width": 1.6,
       "height": 2.25,
       "axis": "z",
       "center": [
-        12.4,
+        13.2,
         0,
         -5
       ],
@@ -522,12 +522,12 @@
       "from": "corridor",
       "to": "records",
       "start": [
-        11.6,
+        12.399999999999999,
         0,
         -5
       ],
       "end": [
-        13.200000000000001,
+        14.0,
         0,
         -5
       ]
@@ -536,11 +536,11 @@
       "id": "corridor_break",
       "kind": "door",
       "bidirectional": true,
-      "width": 1.3,
+      "width": 1.6,
       "height": 2.25,
       "axis": "z",
       "center": [
-        12.4,
+        13.2,
         0,
         1
       ],
@@ -548,12 +548,12 @@
       "from": "corridor",
       "to": "break",
       "start": [
-        11.6,
+        12.399999999999999,
         0,
         1
       ],
       "end": [
-        13.200000000000001,
+        14.0,
         0,
         1
       ]
@@ -562,26 +562,26 @@
       "id": "corridor_utility",
       "kind": "door",
       "bidirectional": true,
-      "width": 1.3,
+      "width": 1.6,
       "height": 2.25,
       "axis": "z",
       "center": [
-        12.4,
+        13.2,
         0,
-        7
+        5.5
       ],
       "locked": false,
       "from": "corridor",
       "to": "utility",
       "start": [
-        11.6,
+        12.399999999999999,
         0,
-        7
+        5.5
       ],
       "end": [
-        13.200000000000001,
+        14.0,
         0,
-        7
+        5.5
       ]
     },
     {
@@ -742,7 +742,7 @@
       "id": "entry_staff",
       "room": "yard",
       "position": [
-        11.2,
+        11.6,
         0,
         11.5
       ],
@@ -1063,9 +1063,9 @@
       "id": "enemy_h",
       "room": "records",
       "position": [
-        14,
+        14.6,
         0,
-        -6.5
+        -3.3
       ],
       "role": "hold",
       "facing": [
@@ -1112,7 +1112,7 @@
       "id": "evidence_office",
       "room": "office",
       "position": [
-        14.2,
+        15.2,
         0,
         -10
       ],
@@ -1122,7 +1122,12 @@
         0,
         1
       ],
-      "purpose": "物证接近点，盒子放专用台面"
+      "purpose": "物证接近点，盒子放专用台面",
+      "stand_position": [
+        16.8,
+        0,
+        -10.2
+      ]
     },
     {
       "id": "evidence_returns",
@@ -1400,7 +1405,7 @@
     {
       "id": "annex_corridor",
       "axis": "z",
-      "fixed": 12.4,
+      "fixed": 13.2,
       "lo": -14,
       "hi": 10,
       "height": 3.25,
@@ -1410,7 +1415,7 @@
       "id": "annex_-8",
       "axis": "x",
       "fixed": -8,
-      "lo": 12.4,
+      "lo": 13.2,
       "hi": 18,
       "height": 3.25,
       "thickness": 0.24
@@ -1419,7 +1424,7 @@
       "id": "annex_-2",
       "axis": "x",
       "fixed": -2,
-      "lo": 12.4,
+      "lo": 13.2,
       "hi": 18,
       "height": 3.25,
       "thickness": 0.24
@@ -1428,7 +1433,7 @@
       "id": "annex_4",
       "axis": "x",
       "fixed": 4,
-      "lo": 12.4,
+      "lo": 13.2,
       "hi": 18,
       "height": 3.25,
       "thickness": 0.24
@@ -1879,34 +1884,24 @@
       "id": "prop_044",
       "kind": "desk",
       "position": [
-        16,
+        16.8,
         0,
-        -12.7
+        -13.1
       ],
       "yaw": 0
     },
     {
       "id": "prop_045",
-      "kind": "desk",
-      "position": [
-        14.2,
-        0,
-        -9.1
-      ],
-      "yaw": 0
-    },
-    {
-      "id": "prop_046",
       "kind": "chair_office",
       "position": [
-        16,
+        16.8,
         0,
-        -11.8
+        -12
       ],
       "yaw": 3.141592653589793
     },
     {
-      "id": "prop_047",
+      "id": "prop_046",
       "kind": "filing_cabinet",
       "position": [
         17,
@@ -1916,12 +1911,22 @@
       "yaw": 0
     },
     {
-      "id": "prop_048",
+      "id": "prop_047",
       "kind": "monitor",
       "position": [
-        16,
+        16.8,
         0.76,
-        -12.7
+        -13.1
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_048",
+      "kind": "crate_big",
+      "position": [
+        16.5,
+        0,
+        -6.8
       ],
       "yaw": 0
     },
@@ -1931,22 +1936,12 @@
       "position": [
         16.5,
         0,
-        -6.8
-      ],
-      "yaw": 0
-    },
-    {
-      "id": "prop_050",
-      "kind": "crate_big",
-      "position": [
-        16.5,
-        0,
         -3.2
       ],
       "yaw": 0
     },
     {
-      "id": "prop_051",
+      "id": "prop_050",
       "kind": "tool_cabinet",
       "position": [
         17,
@@ -1956,7 +1951,7 @@
       "yaw": 0
     },
     {
-      "id": "prop_052",
+      "id": "prop_051",
       "kind": "workbench",
       "position": [
         15.4,
@@ -1966,27 +1961,27 @@
       "yaw": 0
     },
     {
-      "id": "prop_053",
+      "id": "prop_052",
       "kind": "sofa",
       "position": [
-        16.5,
+        17.1,
         0,
         1
       ],
       "yaw": -1.5707963267948966
     },
     {
-      "id": "prop_054",
+      "id": "prop_053",
       "kind": "water_cooler",
       "position": [
-        13.4,
+        14,
         0,
         3
       ],
       "yaw": 0
     },
     {
-      "id": "prop_055",
+      "id": "prop_054",
       "kind": "hand_truck",
       "position": [
         -16.2,
@@ -1996,10 +1991,20 @@
       "yaw": 0
     },
     {
-      "id": "prop_056",
+      "id": "prop_055",
       "kind": "hand_truck",
       "position": [
         -8,
+        0,
+        8.5
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_056",
+      "kind": "hand_truck",
+      "position": [
+        8,
         0,
         8.5
       ],
@@ -2009,19 +2014,19 @@
       "id": "prop_057",
       "kind": "hand_truck",
       "position": [
-        8,
+        14,
         0,
-        8.5
+        -6.8
       ],
       "yaw": 0
     },
     {
       "id": "prop_058",
-      "kind": "hand_truck",
+      "kind": "column",
       "position": [
-        14,
+        -16,
         0,
-        -6.8
+        -12
       ],
       "yaw": 0
     },
@@ -2031,7 +2036,7 @@
       "position": [
         -16,
         0,
-        -12
+        -2
       ],
       "yaw": 0
     },
@@ -2041,7 +2046,7 @@
       "position": [
         -16,
         0,
-        -2
+        8
       ],
       "yaw": 0
     },
@@ -2049,9 +2054,9 @@
       "id": "prop_061",
       "kind": "column",
       "position": [
-        -16,
+        -8,
         0,
-        8
+        -12
       ],
       "yaw": 0
     },
@@ -2061,7 +2066,7 @@
       "position": [
         -8,
         0,
-        -12
+        -2
       ],
       "yaw": 0
     },
@@ -2071,7 +2076,7 @@
       "position": [
         -8,
         0,
-        -2
+        8
       ],
       "yaw": 0
     },
@@ -2079,9 +2084,9 @@
       "id": "prop_064",
       "kind": "column",
       "position": [
-        -8,
         0,
-        8
+        0,
+        -12
       ],
       "yaw": 0
     },
@@ -2091,7 +2096,7 @@
       "position": [
         0,
         0,
-        -12
+        -2
       ],
       "yaw": 0
     },
@@ -2101,22 +2106,12 @@
       "position": [
         0,
         0,
-        -2
-      ],
-      "yaw": 0
-    },
-    {
-      "id": "prop_067",
-      "kind": "column",
-      "position": [
-        0,
-        0,
         8
       ],
       "yaw": 0
     },
     {
-      "id": "prop_068",
+      "id": "prop_067",
       "kind": "column",
       "position": [
         8,
@@ -2126,7 +2121,7 @@
       "yaw": 0
     },
     {
-      "id": "prop_069",
+      "id": "prop_068",
       "kind": "column",
       "position": [
         8,
@@ -2136,7 +2131,7 @@
       "yaw": 0
     },
     {
-      "id": "prop_070",
+      "id": "prop_069",
       "kind": "column",
       "position": [
         8,
@@ -2191,12 +2186,12 @@
     {
       "id": "south_2",
       "size": [
-        21.75,
+        22.0,
         6.6,
         0.24
       ],
       "position": [
-        -0.3250000000000002,
+        -0.20000000000000018,
         3.3,
         10
       ],
@@ -2206,12 +2201,12 @@
     {
       "id": "south_3",
       "size": [
-        1.3000000000000007,
+        1.6000000000000014,
         4.35,
         0.24
       ],
       "position": [
-        11.2,
+        11.6,
         4.425,
         10
       ],
@@ -2221,12 +2216,12 @@
     {
       "id": "south_4",
       "size": [
-        6.15,
+        5.6,
         6.6,
         0.24
       ],
       "position": [
-        14.925,
+        15.2,
         3.3,
         10
       ],
@@ -2253,12 +2248,12 @@
       "size": [
         0.24,
         6.6,
-        2.8499999999999996
+        2.6999999999999993
       ],
       "position": [
         -18,
         3.3,
-        -12.575
+        -12.65
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2268,7 +2263,7 @@
       "size": [
         0.24,
         4.35,
-        1.3000000000000007
+        1.6000000000000014
       ],
       "position": [
         -18,
@@ -2283,12 +2278,12 @@
       "size": [
         0.24,
         6.6,
-        19.85
+        19.7
       ],
       "position": [
         -18,
         3.3,
-        0.07500000000000018
+        0.15000000000000036
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2463,12 +2458,12 @@
       "size": [
         0.24,
         3.6,
-        2.35
+        2.2
       ],
       "position": [
         0,
         1.8,
-        -1.825
+        -1.9
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2478,7 +2473,7 @@
       "size": [
         0.24,
         1.35,
-        1.3
+        1.6
       ],
       "position": [
         0,
@@ -2493,12 +2488,12 @@
       "size": [
         0.24,
         3.6,
-        2.35
+        2.2
       ],
       "position": [
         0,
         1.8,
-        1.825
+        1.9
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2508,12 +2503,12 @@
       "size": [
         0.24,
         3.6,
-        2.8499999999999996
+        2.7
       ],
       "position": [
         -4,
         1.8,
-        4.425
+        4.35
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2523,7 +2518,7 @@
       "size": [
         0.24,
         1.35,
-        1.3000000000000007
+        1.5999999999999996
       ],
       "position": [
         -4,
@@ -2538,12 +2533,12 @@
       "size": [
         0.24,
         3.6,
-        2.8499999999999996
+        2.7
       ],
       "position": [
         -4,
         1.8,
-        8.575
+        8.65
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2553,12 +2548,12 @@
       "size": [
         0.24,
         6.6,
-        2.8499999999999996
+        5.699999999999999
       ],
       "position": [
         10,
         3.3,
-        -12.575
+        -11.15
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2568,12 +2563,12 @@
       "size": [
         0.24,
         4.35,
-        1.3000000000000007
+        1.6000000000000005
       ],
       "position": [
         10,
         4.425,
-        -10.5
+        -7.5
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2583,12 +2578,12 @@
       "size": [
         0.24,
         6.6,
-        15.7
+        14.3
       ],
       "position": [
         10,
         3.3,
-        -2.0
+        0.4500000000000002
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2598,12 +2593,12 @@
       "size": [
         0.24,
         4.35,
-        1.3000000000000007
+        1.6000000000000005
       ],
       "position": [
         10,
         4.425,
-        6.5
+        8.4
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2613,12 +2608,12 @@
       "size": [
         0.24,
         6.6,
-        2.8499999999999996
+        0.7999999999999989
       ],
       "position": [
         10,
         3.3,
-        8.575
+        9.600000000000001
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2628,12 +2623,12 @@
       "size": [
         0.24,
         3.25,
-        2.3499999999999996
+        2.1999999999999993
       ],
       "position": [
-        12.4,
+        13.2,
         1.625,
-        -12.825
+        -12.9
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2643,10 +2638,10 @@
       "size": [
         0.24,
         1.0,
-        1.3000000000000007
+        1.6000000000000014
       ],
       "position": [
-        12.4,
+        13.2,
         2.75,
         -11.0
       ],
@@ -2658,10 +2653,10 @@
       "size": [
         0.24,
         3.25,
-        4.699999999999999
+        4.3999999999999995
       ],
       "position": [
-        12.4,
+        13.2,
         1.625,
         -8.0
       ],
@@ -2673,10 +2668,10 @@
       "size": [
         0.24,
         1.0,
-        1.3000000000000007
+        1.5999999999999996
       ],
       "position": [
-        12.4,
+        13.2,
         2.75,
         -5.0
       ],
@@ -2688,12 +2683,12 @@
       "size": [
         0.24,
         3.25,
-        4.699999999999999
+        4.4
       ],
       "position": [
-        12.4,
+        13.2,
         1.625,
-        -1.9999999999999998
+        -2.0
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2703,10 +2698,10 @@
       "size": [
         0.24,
         1.0,
-        1.2999999999999998
+        1.6
       ],
       "position": [
-        12.4,
+        13.2,
         2.75,
         1.0
       ],
@@ -2718,12 +2713,12 @@
       "size": [
         0.24,
         3.25,
-        4.699999999999999
+        2.9000000000000004
       ],
       "position": [
-        12.4,
+        13.2,
         1.625,
-        4.0
+        3.25
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2733,12 +2728,12 @@
       "size": [
         0.24,
         1.0,
-        1.3000000000000007
+        1.5999999999999996
       ],
       "position": [
-        12.4,
+        13.2,
         2.75,
-        7.0
+        5.5
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2748,12 +2743,12 @@
       "size": [
         0.24,
         3.25,
-        2.3499999999999996
+        3.7
       ],
       "position": [
-        12.4,
+        13.2,
         1.625,
-        8.825
+        8.15
       ],
       "material": "wall",
       "surface": "concrete"
@@ -2761,12 +2756,12 @@
     {
       "id": "annex_-8_40",
       "size": [
-        5.6,
+        4.800000000000001,
         3.25,
         0.24
       ],
       "position": [
-        15.2,
+        15.6,
         1.625,
         -8
       ],
@@ -2776,12 +2771,12 @@
     {
       "id": "annex_-2_41",
       "size": [
-        5.6,
+        4.800000000000001,
         3.25,
         0.24
       ],
       "position": [
-        15.2,
+        15.6,
         1.625,
         -2
       ],
@@ -2791,12 +2786,12 @@
     {
       "id": "annex_4_42",
       "size": [
-        5.6,
+        4.800000000000001,
         3.25,
         0.24
       ],
       "position": [
-        15.2,
+        15.6,
         1.625,
         4
       ],

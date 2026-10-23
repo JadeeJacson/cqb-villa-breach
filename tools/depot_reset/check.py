@@ -22,6 +22,10 @@ def obstacles(d):
    else:continue
    if sz[1]<=.03 or p['kind']=='monitor':continue
    q=part['pos'];pos=[p['position'][0]+c*q[0]+s*q[2],p['position'][1]+q[1],p['position'][2]-s*q[0]+c*q[2]];add(sz,pos,theta)
+ for a in d['anchors']:
+  if a['id'].startswith('evidence_'):
+   pos=a.get('stand_position',[a['position'][0],0,a['position'][2]-1.05])
+   add([.8,.9,.65],[pos[0],.45,pos[2]])
  return out
 
 def blocked(pt,obs,r=.375):
@@ -51,7 +55,7 @@ class Tests(unittest.TestCase):
  def test_negative_blocked_start(self):
   d=copy.deepcopy(D);d['wall_boxes'].append(dict(size=[3,3,3],position=[-13,1.5,21]));self.assertIn('player',grid(d)['unreachable'])
  def test_negative_sealed_office(self):
-  d=copy.deepcopy(D);d['wall_boxes'].append(dict(size=[.5,3,6],position=[12.4,1.5,-11]));self.assertIn('enemy_o',grid(d)['unreachable'])
+  d=copy.deepcopy(D);d['wall_boxes'].append(dict(size=[.5,3,6],position=[13.2,1.5,-11]));self.assertIn('enemy_o',grid(d)['unreachable'])
  def test_stable_ids(self):
   for key in ['rooms','portals','anchors','props']:self.assertEqual(len(D[key]),len({x['id'] for x in D[key]}))
  def test_independent_rng(self):

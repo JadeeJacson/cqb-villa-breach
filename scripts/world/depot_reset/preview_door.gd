@@ -20,6 +20,6 @@ func toggle() -> void:
     open = not open
     var tween := create_tween()
     tween.tween_property(pivot,"rotation:y",(deg_to_rad(-100) if portal.axis == "x" else deg_to_rad(100)) if open else 0.0,.35)
-func force_open() -> void:
+func force_open(reverse: bool = false) -> void:
     open = true
-    pivot.rotation.y = deg_to_rad(-100) if portal.axis == "x" else deg_to_rad(100)
+    pivot.rotation.y = (deg_to_rad(-100) if portal.axis == "x" else deg_to_rad(100)) * (-1 if reverse else 1)

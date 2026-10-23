@@ -61,6 +61,7 @@ static func shape_box(parent: Node3D, size: Vector3, pos: Vector3, key: String, 
 static func label(parent: Node3D, text: String, pos: Vector3, yaw: float = 0.0, size: int = 45) -> void:
     var l := Label3D.new()
     l.text = text
+    l.double_sided = false
     l.font_size = size
     l.pixel_size = 0.012
     l.modulate = Color("e9e4cd")
@@ -84,7 +85,7 @@ static func build(root: Node3D, door_factory: Callable = Callable()) -> Dictiona
     nm.geometry_collision_mask = 1025
     nm.cell_size = 0.125
     nm.cell_height = 0.125
-    nm.agent_radius = 0.375
+    nm.agent_radius = 0.5
     nm.agent_height = 1.875
     nm.agent_max_climb = 0.25
     nm.agent_max_slope = 45.0
@@ -106,7 +107,7 @@ static func build(root: Node3D, door_factory: Callable = Callable()) -> Dictiona
     roof.name = "Roof"
     root.add_child(roof)
     shape_box(roof,Vector3(36,.18,24),Vector3(0,6.7,-2),"metal_dark")
-    shape_box(roof,Vector3(5.6,.16,24),Vector3(15.2,3.33,-2),"wall")
+    shape_box(roof,Vector3(8,.16,24),Vector3(14,3.33,-2),"wall")
     for z in [-12.0,-6.0,0.0,6.0]:
         shape_box(roof,Vector3(28,.24,.18),Vector3(-4,6.4,z),"metal_dark",false)
     var recipes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RECIPE_PATH)).kinds
@@ -118,7 +119,7 @@ static func build(root: Node3D, door_factory: Callable = Callable()) -> Dictiona
     # Dedicated evidence stands: evidence height is derived from their actual top.
     for a in d.anchors:
         if String(a.id).begins_with("evidence_"):
-            shape_box(furniture,Vector3(.8,.9,.65),v(a.position)+Vector3(0,.45,-1.05),"metal_dark",true,"metal")
+            shape_box(furniture,Vector3(.8,.9,.65),(v(a.stand_position)+Vector3(0,.45,0)) if a.has("stand_position") else v(a.position)+Vector3(0,.45,-1.05),"metal_dark",true,"metal")
     var doors := Node3D.new()
     doors.name = "Doors"
     root.add_child(doors)
@@ -174,6 +175,7 @@ static func build(root: Node3D, door_factory: Callable = Callable()) -> Dictiona
         cp.position = pair[0]
         cp.set_meta("normal",pair[1])
         cp.add_to_group("cover_points")
+    root.set_meta("depot_visual_batch",batch_static_visuals(root))
     return d
 
 static func _prop(parent: Node3D, p: Dictionary, recipe: Dictionary) -> void:
@@ -209,6 +211,7 @@ static func _prop(parent: Node3D, p: Dictionary, recipe: Dictionary) -> void:
             body.collision_layer = 1
             body.collision_mask = 0
             body.set_meta("material",surface)
+            body.set_meta("pen_mat",surface)
             n.add_child(body)
             body.position = pos
             var cs := CollisionShape3D.new()
@@ -233,7 +236,7 @@ static func _dressing(root: Node3D) -> void:
     for row in [["01  RECEIVING",Vector3(-13,3.85,9.8),PI],["03  PALLET STORAGE",Vector3(-4,4.4,-13.8),0.0],["04  PICK & PACK",Vector3(-9,2.8,2.85),PI],["05  RETURNS",Vector3(5,2.8,2.85),PI],["06  DISPATCH",Vector3(5.5,4.6,9.8),PI]]:
         label(root,row[0],row[1],row[2],45)
     for z in range(-12,10,2):
-        shape_box(root,Vector3(.07,.008,1),Vector3(11.2,.006,z),"cable_yellow",false)
+        shape_box(root,Vector3(.07,.008,1),Vector3(11.6,.006,z),"cable_yellow",false)
     for x in range(-17,10,2):
         shape_box(root,Vector3(1,.008,.08),Vector3(x,.006,11.2),"cable_yellow",false)
     for i in range(6):
@@ -264,7 +267,7 @@ static func _lighting(root: Node3D) -> void:
             light.light_color = Color("e3dec1") if z>0 else Color("c6dade")
             light.light_energy = 1.5
             light.omni_range = 10
-            # Three world shadow lights; other points restricted range.
+            # Three omni shadow lights, plus one sun; other points restricted range.
             light.shadow_enabled = x == -4.0
             root.add_child(light)
     for z in [-11.0,-5.0,1.0,7.0]:
@@ -275,6 +278,16 @@ static func _lighting(root: Node3D) -> void:
         light.omni_range = 4.5
         root.add_child(light)
         shape_box(root,Vector3(.9,.05,.25),Vector3(15.3,3.1,z),"light_panel",false)
+    for z in [-11.0,-5.0,1.0,7.0]:
+        shape_box(root,Vector3(.3,.05,1.2),Vector3(11.6,3.1,z),"light_panel",false)
+        var corridor_light := OmniLight3D.new()
+        corridor_light.position = Vector3(11.6,2.8,z)
+        corridor_light.light_energy = .85
+        corridor_light.light_color = Color("c7d6d1")
+        corridor_light.omni_range = 4.5
+        root.add_child(corridor_light)
+    for door_sign in [["OFFICE",-11.0],["RECORDS",-5.0],["BREAK",1.0],["UTILITY",5.5]]:
+        label(root,door_sign[0],Vector3(13.04,2.65,float(door_sign[1])),-PI*.5,20)
     label(root,"NORTH DEPOT / 02",Vector3(-5,5.2,10.18),0,65)
 
 static func bake(root: Node3D) -> void:
@@ -293,3 +306,70 @@ static func wait_ready(root: Node3D, timeout_seconds: float = 30.0) -> bool:
                 return true
     push_error("DEPOT navigation readiness timeout")
     return false
+
+static func audit_structural_cover(root: Node3D) -> Dictionary:
+    # Existing Cover.ensure_surveyed accepts measured per-point metadata first.
+    # Measure our actual column collider; never forge a FurnitureKit spec/dimension.
+    var result := {"points":0,"usable":0}
+    var space := root.get_world_3d().direct_space_state
+    for cp in root.get_tree().get_nodes_in_group("cover_points"):
+        if not root.is_ancestor_of(cp):
+            continue
+        result.points += 1
+        var normal: Vector3 = cp.get_meta("normal")
+        var origin: Vector3 = cp.global_position+Vector3(0,1.4,0)
+        var query := PhysicsRayQueryParameters3D.create(origin,origin+normal*2.0,1)
+        var hit := space.intersect_ray(query)
+        var usable := false
+        var height := 0.0
+        var blocker := 0
+        if not hit.is_empty() and hit.collider is StaticBody3D:
+            var body := hit.collider as StaticBody3D
+            if body.get_parent().get_meta("asset_kind","")=="column":
+                for child in body.get_children():
+                    if child is CollisionShape3D and child.shape is BoxShape3D:
+                        height = child.global_position.y+child.shape.size.y*.5-cp.global_position.y
+                        usable = height>=1.47 and body.get_meta("pen_mat","")=="concrete"
+                        blocker = body.get_instance_id()
+        cp.set_meta("usable",usable)
+        cp.set_meta("block_h",height)
+        cp.set_meta("blocker",blocker)
+        cp.set_meta("block_key","depot_concrete_column" if usable else "")
+        cp.set_meta("depot_cover_measurement","physical column ray + collision top; not kit spec")
+        if usable:
+            result.usable += 1
+    return result
+
+
+static func batch_static_visuals(root: Node3D) -> Dictionary:
+    # Chunked material batching: static visuals only, separate colliders unchanged.
+    # Doors/characters/Label3D stay independent. 12m chunks preserve local culling.
+    var groups: Dictionary = {}
+    var originals: Array = []
+    var doors := root.get_node("Doors")
+    for node in root.find_children("*","MeshInstance3D",true,false):
+        var mi := node as MeshInstance3D
+        if doors.is_ancestor_of(mi) or mi.mesh==null or mi.material_override==null:
+            continue
+        var local := root.global_transform.affine_inverse()*mi.global_transform
+        var pos := local.origin
+        var key := "%d:%d:%d" % [floori(pos.x/12.0),floori(pos.z/12.0),mi.material_override.get_instance_id()]
+        if not groups.has(key):
+            var tool := SurfaceTool.new()
+            tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+            groups[key] = {"tool":tool,"material":mi.material_override}
+        var tool: SurfaceTool = groups[key].tool
+        for surface in mi.mesh.get_surface_count():
+            tool.append_from(mi.mesh,surface,local)
+        originals.append(mi)
+    var holder := Node3D.new()
+    holder.name = "StaticVisualBatches"
+    root.add_child(holder)
+    for key in groups:
+        var mi := MeshInstance3D.new()
+        mi.mesh = groups[key].tool.commit()
+        mi.material_override = groups[key].material
+        holder.add_child(mi)
+    for mi in originals:
+        mi.free()
+    return {"before":originals.size(),"after":groups.size(),"chunk_metres":12,"collision_changed":false}

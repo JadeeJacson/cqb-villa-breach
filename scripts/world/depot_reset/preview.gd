@@ -18,9 +18,9 @@ func _ready() -> void:
     var shape := CollisionShape3D.new()
     var cap := CapsuleShape3D.new()
     cap.radius = .34
-    cap.height = 1.75
+    cap.height = 1.8
     shape.shape = cap
-    shape.position.y = .875
+    shape.position.y = .9
     actor.add_child(shape)
     add_child(actor)
     actor.position = Vector3(-13,.05,21)
@@ -77,7 +77,8 @@ func _physics_process(delta: float) -> void:
 func _shots() -> void:
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
     set_physics_process(false)
-    var shots := [["dock",Vector3(-15,1.65,19),Vector3(-11,2,6)],["receiving",Vector3(-15,1.65,8),Vector3(-7,2,4)],["storage",Vector3(-16,1.65,-8),Vector3(2,1.8,-9)],["packing",Vector3(-12,1.65,1.5),Vector3(-4,1.5,-2)],["corridor",Vector3(11.2,1.65,8),Vector3(11.2,1.65,-12)],["office",Vector3(13.5,1.65,-9.5),Vector3(16,1.4,-12.5)]]
+    var shots := [["dock",Vector3(-15,1.65,19),Vector3(-11,2,6)],["receiving",Vector3(-15,1.65,8),Vector3(-7,2,4)],["storage",Vector3(-16,1.65,-8),Vector3(2,1.8,-9)],["packing",Vector3(-12,1.65,1.5),Vector3(-4,1.5,-2)],["corridor",Vector3(11.6,1.65,8),Vector3(11.6,1.65,-12)],["office",Vector3(13.5,1.65,-9.5),Vector3(16,1.4,-12.5)]]
+    var counters: Array = []
     for s in shots:
         actor.rotation = Vector3.ZERO
         actor.position = Vector3.ZERO
@@ -90,4 +91,8 @@ func _shots() -> void:
         var path := OS.get_environment("DEPOT_SHOT_DIR").path_join(s[0]+".png")
         var err := img.save_png(path)
         print("DEPOT_SHOT ",s[0]," ",err)
+        counters.append({"view":s[0],"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"objects":Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)})
+    var report := {"scope":"proxy_fixture_linux_llvmpipe_compatibility_not_target_gpu", "cameras":counters,"static_bodies_including_nav_only":find_children("*","StaticBody3D",true,false).size(),"mesh_instances":find_children("*","MeshInstance3D",true,false).size()}
+    var file := FileAccess.open(OS.get_environment("DEPOT_SHOT_DIR").path_join("render-counters.json"),FileAccess.WRITE)
+    file.store_string(JSON.stringify(report,"  "))
     get_tree().quit()

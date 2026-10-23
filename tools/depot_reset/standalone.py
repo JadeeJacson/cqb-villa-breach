@@ -11,10 +11,10 @@ for d in ['scripts/world/depot_reset','data/levels','data/art']:
  src=root/d
  if d.startswith('data/'):
   paths=[src/('depot_reset.json' if d.endswith('levels') else 'depot_reset_recipes.json')]
- else:paths=list(src.glob('*.gd'))
+ else:paths=[src/n for n in ['geometry.gd','preview_door.gd','preview.gd','verify.gd','production_builder.gd']]
  for src in paths:
   dst=out/src.relative_to(root);dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
-for rel in ['scripts/world/level_definition.gd','scenes/dev/depot_reset_preview.tscn']:
+for rel in ['scripts/world/level_definition.gd','scenes/dev/depot_reset_preview.tscn','scenes/dev/depot_reset_verify.tscn']:
  src=root/rel;dst=out/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
 (out/'project.godot').write_text('''config_version=5
 [application]

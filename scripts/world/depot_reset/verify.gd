@@ -1,4 +1,5 @@
 extends Node3D
+const Builder = preload("res://scripts/world/depot_reset/production_builder.gd")
 const Geometry = preload("res://scripts/world/depot_reset/geometry.gd")
 var checks := 0
 var failures := 0
@@ -31,6 +32,16 @@ func _run() -> void:
     check(nav_ok,"navigation_ready")
     if not nav_ok:
         return
+    var cover := Geometry.audit_structural_cover(self)
+    check(cover.points==4 and cover.usable==4,"four_structural_cover_points_measured")
+    for sd in [0,1,20261023,2147483647]:
+        for count in [9,12,14]:
+            var plan := {"enemies":count,"marksmen":2}
+            var one := Builder.enemy_layout(sd,plan)
+            check(one.size()==count,"production_layout_count_"+str(sd)+"_"+str(count))
+            check(one==Builder.enemy_layout(sd,plan),"production_layout_repeatable_"+str(sd)+"_"+str(count))
+            for a in one:
+                check(Geometry.v(a.position).distance_to(Builder.PLAYER_ENTRY)>9,"production_layout_landing_safety_"+a.id)
     var map := get_world_3d().navigation_map
     var anchor_by_id := {}
     for a in data.anchors:
@@ -40,39 +51,42 @@ func _run() -> void:
         check(error<.3,"anchor_nav_"+a.id+" error="+str(error))
         samples.append({"anchor":a.id,"nav_error":error})
     # Proxy capsules: player radius and conservative buddy/navigation envelope.
-    for radius in [.34,.375]:
-        var actor := CharacterBody3D.new()
-        actor.collision_layer = 2
-        actor.collision_mask = 5
-        var col := CollisionShape3D.new()
-        var cap := CapsuleShape3D.new()
-        cap.radius = radius
-        cap.height = 1.75
-        col.shape = cap
-        col.position.y = .875
-        actor.add_child(col)
-        add_child(actor)
-        for route in data.routes:
-            var a := Geometry.v(anchor_by_id[route.from].position)
-            var b := Geometry.v(anchor_by_id[route.to].position)
-            # Both directions, not graph-only connectivity.
-            for reverse in [false,true]:
-                var from := b if reverse else a
-                var to := a if reverse else b
-                var path := NavigationServer3D.map_get_path(map,from,to,true)
-                var valid := not path.is_empty() and path[-1].distance_to(to)<.35
-                check(valid,"route_nav_"+route.id+str(reverse))
-                if not valid:
-                    continue
-                actor.position = from+Vector3(0,.06,0)
-                actor.velocity = Vector3.ZERO
-                await get_tree().physics_frame
-                var reached: bool = await _walk(actor,path,to)
-                check(reached,"route_body_"+route.id+" reverse="+str(reverse)+" r="+str(radius))
-        actor.queue_free()
+    for reverse_leaf in [false,true]:
+        for door in get_tree().get_nodes_in_group("depot_preview_doors"):
+            door.force_open(reverse_leaf)
         await get_tree().physics_frame
-    # Door closed MUST physically obstruct a straight capsule crossing.
-    # Open door MUST allow it. Sweep is geometric; walking above tested dynamics.
+        for radius in [.34,.375]:
+            var actor := CharacterBody3D.new()
+            actor.collision_layer = 2
+            actor.collision_mask = 5
+            var col := CollisionShape3D.new()
+            var cap := CapsuleShape3D.new()
+            cap.radius = radius
+            cap.height = 1.8
+            col.shape = cap
+            col.position.y = .9
+            actor.add_child(col)
+            add_child(actor)
+            for route in data.routes:
+                var a := Geometry.v(anchor_by_id[route.from].position)
+                var b := Geometry.v(anchor_by_id[route.to].position)
+                # Both directions, not graph-only connectivity.
+                for reverse in [false,true]:
+                    var from := b if reverse else a
+                    var to := a if reverse else b
+                    var path := NavigationServer3D.map_get_path(map,from,to,true)
+                    var valid := not path.is_empty() and path[-1].distance_to(to)<.35
+                    check(valid,"route_nav_"+route.id+str(reverse))
+                    if not valid:
+                        continue
+                    actor.position = from+Vector3(0,.06,0)
+                    actor.velocity = Vector3.ZERO
+                    await get_tree().physics_frame
+                    var reached: bool = await _walk(actor,path,to)
+                    check(reached,"route_body_"+route.id+" reverse="+str(reverse)+" r="+str(radius))
+            actor.queue_free()
+            await get_tree().physics_frame
+    # Ray and actual capsule sweep are separate checks, never equated.
     var space := get_world_3d().direct_space_state
     for p in data.portals:
         if p.kind != "door":
@@ -82,9 +96,19 @@ func _run() -> void:
         await get_tree().physics_frame
         var q := PhysicsRayQueryParameters3D.create(Geometry.v(p.start)+Vector3(0,1,0),Geometry.v(p.end)+Vector3(0,1,0),1)
         check(not space.intersect_ray(q).is_empty(),"closed_door_blocks_"+p.id)
+        var sweep := PhysicsShapeQueryParameters3D.new()
+        var capsule := CapsuleShape3D.new()
+        capsule.radius = .375
+        capsule.height = 1.8
+        sweep.shape = capsule
+        sweep.transform = Transform3D(Basis.IDENTITY,Geometry.v(p.start)+Vector3(0,.96,0))
+        sweep.motion = Geometry.v(p.end)-Geometry.v(p.start)
+        sweep.collision_mask = 1
+        check(space.cast_motion(sweep)[0]<1.0,"closed_door_capsule_"+p.id)
         door.force_open()
         await get_tree().physics_frame
         check(space.intersect_ray(q).is_empty(),"open_door_clear_"+p.id)
+        check(space.cast_motion(sweep)[0]==1.0,"open_door_capsule_"+p.id)
 func _walk(actor: CharacterBody3D, path: PackedVector3Array, target: Vector3) -> bool:
     var idx := 0
     var distance := 0.0
