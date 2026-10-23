@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "scope": "five self-contained glTF modules byte-identical across two Blender 4.5.4 builds; not a cross-platform or blend-byte reproducibility claim",
+  "modules": {
+    "core.gltf": "6b9764fb2f4195227c446aa3087d901bbf581da7419a16848d52e7ba203e0d29",
+    "foreend.gltf": "967500c471aacb10498a07e7eef17dfb24dedc686fec7b951f7472ac6d2a79cb",
+    "furniture.gltf": "6921565325a46ee099af56c547955d634c66bbc06e4c4b92ea04fb491a1a7e42",
+    "magazine.gltf": "4dbbbddf7b5545c0325e82eb67d5cbd0345f3aa90c4ab98bb312a6851c963a42",
+    "optic.gltf": "9173d33f0a485737ba2adf910c86568066abc19f16be128cba4f966c74da1b9f"
+  }
+}

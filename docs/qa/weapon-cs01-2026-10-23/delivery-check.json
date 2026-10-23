@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "zip": "CS01-compact-smg-candidate.zip",
+  "zip_bytes": 6275163,
+  "zip_sha256": "e7e4e8bf4022563e3c758086664dcf1d883cc96fde03c387ed9d8499f425c524",
+  "manifest_files_verified": 77,
+  "clean_extract_static_audit": "pass",
+  "clean_extract_godot_checks": 68,
+  "clean_extract_failures": [],
+  "remote_model_files_verified": 6,
+  "branch_base": "e482cf62a4b650019571d5e2a146c75b42ee831c",
+  "note": "External delivery receipt, not embedded inside the ZIP whose hash it records."
+}
