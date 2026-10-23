@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK   full runtime geometry builds
+  OK   full furnished navigation is ready
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+  OK   full route endpoint: m1.mission.side_to_bath.forward
+[FULL-PLAYER] m1.mission.side_to_bath.forward {"endpoint_gap":0.100599445402622,"frames":798,"max_horizontal_step":0.0600000470876694,"normal_door_actions":0,"passed":true,"points":62,"points_completed":62,"policy":"real movement and F; no collider/door-state rewrite","position":"(-4.899654, 3.400158, -8.69286)"}
+  OK   real Player: m1.mission.side_to_bath.forward
+  OK   no Player warp: m1.mission.side_to_bath.forward
+[FULL-BUDDY] m1.mission.side_to_bath.forward {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.969528317451477,"frames":789,"max_horizontal_step":0.0756402537226677,"motor_recoveries":0,"passed":true,"position":"(-4.032828, 3.400817, -8.632446)","yield_side":1.0}
+  OK   real Buddy motor: m1.mission.side_to_bath.forward
+  OK   no Buddy warp: m1.mission.side_to_bath.forward
+  OK   full route endpoint: m1.mission.side_to_bath.reverse
+[PLAY-DOOR] service_side angle=0.88797007510602 side=-1.0 preferred=-1.0 mode=0 player=(7.955559, 0.00084, -4.810012)
+[FULL-PLAYER] m1.mission.side_to_bath.reverse {"endpoint_gap":0.129081174731255,"frames":833,"max_horizontal_step":0.0607351064682007,"normal_door_actions":1,"passed":true,"points":5,"points_completed":5,"policy":"real movement and F; no collider/door-state rewrite","position":"(10.37555, 0.000936, -5.965732)"}
+  OK   real Player: m1.mission.side_to_bath.reverse
+  OK   no Player warp: m1.mission.side_to_bath.reverse
+[FULL-BUDDY] m1.mission.side_to_bath.reverse {"arrival_policy":"existing Buddy target_desired_distance","endpoint_gap":0.964326500892639,"frames":752,"max_horizontal_step":0.0572567544877529,"motor_recoveries":0,"passed":true,"position":"(9.557073, 0.000831, -5.797978)","yield_side":1.0}
+  OK   real Buddy motor: m1.mission.side_to_bath.reverse
+  OK   no Buddy warp: m1.mission.side_to_bath.reverse
+[FULL-ROUTE-COVERAGE] player=2 buddy=2
+[FULL-ROUTES-DONE] checks=12 failures=0
