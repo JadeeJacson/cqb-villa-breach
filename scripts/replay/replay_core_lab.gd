@@ -19,6 +19,7 @@ var previous_button: Button
 var next_button: Button
 var save_button: Button
 var load_button: Button
+var recover_button: Button
 var speed_menu: OptionButton
 var status_label: Label
 var time_label: Label
@@ -110,6 +111,16 @@ func _ui() -> void:
     status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     status_label.add_theme_color_override("font_color", Color("8fddc0"))
     top.add_child(status_label)
+    var shortcuts := Label.new()
+    shortcuts.text = "Space: play/pause | Left/Right: frame | Home: restart | Ctrl+S/O: save/load"
+    shortcuts.add_theme_font_size_override("font_size", 14)
+    top.add_child(shortcuts)
+    var utilities := HBoxContainer.new()
+    top.add_child(utilities)
+    recover_button = _button(utilities, "RECOVER INTERRUPTED SAVE")
+    recover_button.custom_minimum_size.x = 250
+    recover_button.tooltip_text = "Explicitly validate .tmp; never replace a valid recording. Corrupt originals are preserved."
+    recover_button.pressed.connect(_recover)
     var panel := PanelContainer.new()
     panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
     panel.offset_left = 24
@@ -132,12 +143,14 @@ func _ui() -> void:
     timeline = HSlider.new()
     timeline.custom_minimum_size.y = 24
     timeline.value_changed.connect(_scrub)
+    timeline.tooltip_text = "Drag to seek and pause. Persistent markers are restored; sounds/shots are not replayed while scrubbing."
     controls.add_child(timeline)
     var row := HBoxContainer.new()
     row.add_theme_constant_override("separation", 8)
     controls.add_child(row)
     play_button = _button(row, "PLAY")
     play_button.pressed.connect(_toggle)
+    play_button.tooltip_text = "Space: play/pause. At the end, play restarts the visible eight-second window."
     restart_button = _button(row, "RESTART")
     restart_button.pressed.connect(_restart)
     previous_button = _button(row, "- FRAME")
@@ -181,6 +194,31 @@ func _make_tape() -> bool:
             return false
     tape = recorder.snapshot()
     return not tape.is_empty()
+
+func _input(event: InputEvent) -> void:
+    # Scene-local shortcuts run before focused buttons can treat Space as Save.
+    # This scene has no text-entry controls and never edits the game's InputMap.
+    if not ready_ok or not event is InputEventKey or not event.pressed or event.echo:
+        return
+    var handled := true
+    if event.ctrl_pressed or event.meta_pressed:
+        if event.keycode == KEY_S:
+            _save()
+        elif event.keycode == KEY_O:
+            _load_saved()
+        else:
+            handled = false
+    elif not event.alt_pressed:
+        match event.keycode:
+            KEY_SPACE: _toggle()
+            KEY_LEFT: _step(-1)
+            KEY_RIGHT: _step(1)
+            KEY_HOME: _restart()
+            _: handled = false
+    else:
+        handled = false
+    if handled:
+        get_viewport().set_input_as_handled()
 
 func _process(delta: float) -> void:
     if ready_ok:
@@ -283,14 +321,14 @@ func _save() -> void:
     var path := storage_dir.path_join("lab.vbreplay")
     status_label.text = "Saved synthetic lab replay." if store.save_tape(path, tape) else "Save failed: " + store.last_error
 
-func _load_saved() -> void:
+func _load_saved() -> bool:
     var loaded := store.load_tape(storage_dir.path_join("lab.vbreplay"))
     if not loaded.is_empty() and loaded["metadata"].get("map") != "replay-lab":
         status_label.text = "Load refused; this viewer accepts synthetic replay-lab recordings only."
-        return
+        return false
     if loaded.is_empty() or not player.load_tape(loaded):
         status_label.text = "Load refused; current replay retained: " + store.last_error + " " + player.last_error
-        return
+        return false
     tape = loaded
     timeline.min_value = float(tape["start_us"]) / 1000000
     timeline.max_value = float(tape["end_us"]) / 1000000
@@ -299,3 +337,11 @@ func _load_saved() -> void:
     ready_ok = true
     _present(player.seek_us(player.bounds()["start_us"]))
     status_label.text = "Loaded synthetic replay. Seeking restores persistent markers without gameplay side effects."
+    return true
+
+func _recover() -> void:
+    if not store.recover_tape(storage_dir.path_join("lab.vbreplay")):
+        status_label.text = "Recovery refused: " + store.last_error
+        return
+    if _load_saved():
+        status_label.text = "Recovered interrupted save. Any corrupt original was preserved as .corrupt."

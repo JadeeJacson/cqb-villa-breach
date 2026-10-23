@@ -44,3 +44,14 @@ python tests/replay/analyze_capture_benchmark.py --raw /outside/fresh-raw --outp
 ```
 
 本片未改文件schema、帧量化、生产入口/AI/存档。优化前代码和全部raw来自真实历史，性能改动可独立正常revert。主游戏/目标机/生产死亡回放仍未验，权限403没有再重试。
+
+
+## P10 操作与中断恢复收口
+
+- 场景局部键盘：Space播放/暂停、Left/Right真实采样逐帧、Home重启、Ctrl/Meta+S保存、Ctrl/Meta+O读取；忽略按键echo，先于GUI消费已处理事件。按钮仍可正常鼠标操作，不改全局InputMap。尤其Save聚焦时按Space不能误触保存。
+- 真实Viewport键盘分发专项：使用真实P08实验室作基线，10检查/5失败/exit1 → 当前10/0/exit0，均0引擎错误。首次专项fixture的类型推断Parse Error导致外部超时124，前后两份失败日志单列保留；修正为显式float后才取得有效红绿证据，不把超时算通过。
+- 新增显式RECOVER INTERRUPTED SAVE：完整验证.tmp后才允许提升；已有有效目标一律拒绝覆盖；损坏原件先移到.corrupt；备份冲突/非法临时文件/目录目标均拒绝且保留现场。提升失败尝试回滚并报告两个返回码；不自动恢复、不删除文件。17项真实文件系统测试全通过；实际按钮恢复、重置、原件保留、临时文件消失与重复拒绝又有5项场景检查。
+- 恢复只适用于受信任、单进程目录；不是跨进程加锁协议或掉电耐久性保证。本次未注入操作系统rename失败，失败回滚分支只做代码审阅，不宣称已动态覆盖。恢复格式合法不等于适配器可播放：实验室仍独立拒绝非replay-lab内容。
+- 最终同一源码完整原生回归：core10153/0、capture_contract289/0、precision39/0、recovery17/0、shortcuts10/0、lab46/0、真实软件图形48/0；所有退出码0、引擎错误0，图形保留1个V-Sync warning；Python工具59单测通过。final-summary.json包含实际测试源码SHA256，日志不在项目内运行后直接复制留证。
+- 960×640原生截图已目检：快捷提示、显式恢复入口与下方时间轴/操作区不重叠，6个胶囊和marker可见。截图是Godot原生Viewport软件渲染，不是概念图。还原：`base64 -d native-lab-polished.png.base64 > native-lab-polished.png && sha256sum -c native-lab-polished.png.sha256`。
+- 此次只交付独立回放模块和开发实验室打磨；没有主游戏compile/verify/ops/UI/buddy、真实死亡/骨架接入、Windows/4060或朋友测试。默认游戏入口未改，仍仅PR56，未重试403或新建PR。

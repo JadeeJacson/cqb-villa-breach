@@ -95,13 +95,28 @@ func run() -> void:
     lab.load_button.pressed.emit()
     check(lab.status_label.text.begins_with("Load refused") and lab.timeline.value == 7.0, "lab refuses unrelated adapter payloads without replacing current tape")
     lab.save_button.pressed.emit()
+    var valid_bytes := FileAccess.get_file_as_bytes(path)
+    var staging := FileAccess.open(path + ".tmp", FileAccess.WRITE)
+    staging.store_buffer(valid_bytes)
+    staging.close()
+    file = FileAccess.open(path, FileAccess.WRITE)
+    file.store_buffer(PackedByteArray([1, 2, 3]))
+    file.close()
+    lab.recover_button.pressed.emit()
+    check(lab.status_label.text.begins_with("Recovered interrupted save"), "recovery control promotes validated staging")
+    check(lab.timeline.value == 4.0 and lab.player.speed == 1.0, "recovery loads tape and resets playback")
+    check(FileAccess.get_file_as_bytes(path + ".corrupt") == PackedByteArray([1, 2, 3]), "recovery preserves original corrupt bytes")
+    check(not FileAccess.file_exists(path + ".tmp"), "recovery consumes staging only after promotion")
+    lab.recover_button.pressed.emit()
+    check(lab.status_label.text.begins_with("Recovery refused") and lab.ready_ok, "repeated recovery refuses without damaging loaded replay")
+    lab.load_button.pressed.emit()
     # Longest runtime status text at the supported minimum viewport.
     var original_size: Vector2i = get_viewport().size
     get_viewport().size = Vector2i(960, 640)
     lab.timeline.value = 10.0
     await get_tree().process_frame
     await get_tree().process_frame
-    var buttons: Array = [lab.play_button, lab.restart_button, lab.previous_button, lab.next_button, lab.speed_menu, lab.save_button, lab.load_button]
+    var buttons: Array = [lab.play_button, lab.restart_button, lab.previous_button, lab.next_button, lab.speed_menu, lab.save_button, lab.load_button, lab.recover_button]
     for i in range(buttons.size()):
         var control: Control = buttons[i]
         var rect := control.get_global_rect()

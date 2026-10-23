@@ -36,8 +36,8 @@ def main():
             rel=source.relative_to(ROOT);(root/rel).parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,root/rel);report['source_sha256'][str(rel)]=hashlib.sha256(source.read_bytes()).hexdigest()
             uid=source.with_suffix(source.suffix+'.uid')
             if uid.is_file():shutil.copyfile(uid,root/uid.relative_to(ROOT))
-        steps=[('import',['--headless','--editor','--import','--quit'],None,0),('core',['--headless','--script','res://tests/replay/verify_core.gd'],'REPLAY-CORE',EXPECTED_CHECKS),('capture_contract',['--headless','--script','res://tests/replay/verify_capture_contract.gd'],'REPLAY-CAPTURE-CONTRACT',289),('precision',['--headless','--script','res://tests/replay/verify_precision.gd'],'REPLAY-PRECISION',39),('lab',['--headless','res://tests/replay/verify_lab.tscn'],'REPLAY-LAB',39)]
-        if a.render:steps.append(('render',['--display-driver','x11','--audio-driver','Dummy','--rendering-method','gl_compatibility','res://tests/replay/verify_lab.tscn'],'REPLAY-LAB',41))
+        steps=[('import',['--headless','--editor','--import','--quit'],None,0),('core',['--headless','--script','res://tests/replay/verify_core.gd'],'REPLAY-CORE',EXPECTED_CHECKS),('capture_contract',['--headless','--script','res://tests/replay/verify_capture_contract.gd'],'REPLAY-CAPTURE-CONTRACT',289),('precision',['--headless','--script','res://tests/replay/verify_precision.gd'],'REPLAY-PRECISION',39),('recovery',['--headless','--script','res://tests/replay/verify_recovery.gd'],'REPLAY-RECOVERY',17),('shortcuts',['--headless','res://tests/replay/verify_shortcuts.tscn'],'REPLAY-SHORTCUTS',10),('lab',['--headless','res://tests/replay/verify_lab.tscn'],'REPLAY-LAB',46)]
+        if a.render:steps.append(('render',['--display-driver','x11','--audio-driver','Dummy','--rendering-method','gl_compatibility','res://tests/replay/verify_lab.tscn'],'REPLAY-LAB',48))
         for step,args,marker,expected in steps:
             step_env=dict(env)
             if step in ('lab','render'):

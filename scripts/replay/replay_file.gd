@@ -88,3 +88,37 @@ func load_tape(path: String) -> Dictionary:
         return {}
     last_error = Format.validate(decoded)
     return decoded if last_error.is_empty() else {}
+
+func recover_tape(path: String) -> bool:
+    # Explicit operator action only. Never auto-promote staging during load/save.
+    # A successful target always wins; a corrupt target is kept for inspection.
+    var temporary := path + ".tmp"
+    var backup := path + ".corrupt"
+    if DirAccess.dir_exists_absolute(path):
+        last_error = "target is a directory; staging preserved"
+        return false
+    if load_tape(temporary).is_empty():
+        last_error = "staging invalid; preserved: " + last_error
+        return false
+    var moved_corrupt := false
+    if FileAccess.file_exists(path):
+        if not load_tape(path).is_empty():
+            last_error = "successful target already exists; staging preserved"
+            return false
+        if FileAccess.file_exists(backup) or DirAccess.dir_exists_absolute(backup):
+            last_error = "corrupt backup already exists; all files preserved"
+            return false
+        var move_error := DirAccess.rename_absolute(path, backup)
+        if move_error != OK:
+            last_error = "could not preserve corrupt target: " + str(move_error)
+            return false
+        moved_corrupt = true
+    var error := DirAccess.rename_absolute(temporary, path)
+    if error != OK:
+        var rollback_error := OK
+        if moved_corrupt and not FileAccess.file_exists(path):
+            rollback_error = DirAccess.rename_absolute(backup, path)
+        last_error = "recovery rename failed: " + str(error) + "; rollback=" + str(rollback_error) + "; staging retained"
+        return false
+    last_error = ""
+    return true
