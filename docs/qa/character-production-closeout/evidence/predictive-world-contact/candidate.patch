@@ -1,0 +1,41 @@
+--- main/character_ragdoll.gd
++++ probe/character_ragdoll.gd
+@@ -384,6 +384,7 @@
+ func _physics_process(delta: float) -> void:
+     if state != "simulating":
+         return
++    _predictive_world_contact(delta)
+     for pair in _damping_pairs:
+         var coefficient:float=pair[2]
+         if pair[0] in [bodies.chest,bodies.abdomen]:coefficient*=Release.waist_damping(release_choice,elapsed)
+@@ -501,3 +502,30 @@
+         simulator.active = false
+         simulator.physical_bones_stop_simulation()
+         simulator.queue_free()
++
++func _predictive_world_contact(dt:float)->void:
++    # ISOLATED mechanism probe. Native impulses only, zero restitution; no pose
++    # target/translation projection/frozen-state changes. Query includes rotation.
++    var space:=skeleton.get_world_3d().direct_space_state
++    for body:PhysicalBone3D in bodies.values():
++        var direct:=PhysicsServer3D.body_get_direct_state(body.get_rid())
++        if direct==null:continue
++        var predicted:=body.global_transform
++        predicted.origin+=direct.linear_velocity*dt
++        var spin:Vector3=direct.angular_velocity
++        if spin.length()>.00001:predicted.basis=Basis(spin.normalized(),spin.length()*dt)*predicted.basis
++        var collision:CollisionShape3D=body.get_child(0)
++        var query:=PhysicsShapeQueryParameters3D.new();query.shape=collision.shape
++        query.transform=predicted*collision.transform;query.collision_mask=1|4
++        var points:=space.collide_shape(query,16)
++        for i in range(0,points.size(),2):
++            var depth:float=points[i].distance_to(points[i+1])
++            if depth<.001:continue
++            var normal:Vector3=(points[i+1]-points[i])/depth
++            var arm:Vector3=points[i]-predicted.origin
++            var closing:float=(direct.linear_velocity+direct.angular_velocity.cross(arm)).dot(normal)
++            if closing>=-.02:continue
++            var inverse_effective:float=direct.inverse_mass+normal.dot((direct.inverse_inertia_tensor*arm.cross(normal)).cross(arm))
++            if inverse_effective<=.000001:continue
++            var impulse:Vector3=normal*(-closing/inverse_effective)
++            PhysicsServer3D.body_apply_impulse(body.get_rid(),impulse,arm)
