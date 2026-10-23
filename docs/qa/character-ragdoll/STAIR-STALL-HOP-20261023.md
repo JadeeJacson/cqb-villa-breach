@@ -1,5 +1,28 @@
 # Stair-stall forward hop — WIP
 
+## 最终楼梯脱困切片（PR #81，限定通过；整个模块仍 WIP）
+
+实际 Enemy/Buddy 移动入口与自动正式任务操作员都已接入：持续卡住且前方真实上升踏面、左右支撑和完整胶囊净空满足时，尝试向前小跳；1.4 秒冷却，同一 1 米锚点最多两次。失败仍走既有侧移／开门／换路。不是穿墙、越门或瞬移；默认主入口、生产 Player motor、地图、存档和任务计数未改。另修复搭档跳起后倒地会在空中停止重力的问题，保留真实垂直动量并正常落地，救援／死亡取消旧脱困意图。
+
+### 冻结输入与实测结果
+
+生产输入为 main79 `e56caa1170485c77b11878c7f43495b1aff7ae97` 加本分支运行代码 `1e8b25ec142a508f811ba894ab6eef2ca60eec95`；之后只改门测试退出清理和本证据文档，生产代码未变。24 项最终源码／测试指纹见 `stair-hop-evidence/release-final-fingerprints.json`。
+
+- 冻结 v3：27 套／2003 checks／0 failures，均唯一完成标记、exact count、exit0、无引擎错误或警告；其中实际正式三轮任务27/0，每轮 won=true 且各3份证据，最大单帧水平位移约0.049米。该数字包含重复覆盖，不是2003种独立功能。
+- 编译72/0；ops230/0、ui24/0、buddy72/0、blood67/0，导入无错误／警告。
+- **全项目旧综合 verify 仍为804/5、exit5；整个综合 runner 为红。** 未改 main79 对照804/6；候选首轮738/9（低于预期数量）和中间 v2 主动中止记录保留。五项遗留分别为第一人称 FOV、后处理层、ADS准星、枪口几何、旧换弹驱动；不能据本轮声称士气／时序波动永久解决。
+- 最终专项入口8套／165 checks／0 failures、exit0，源指纹前后不变；独立判定器10项负向单元测试通过。专项8套与上方27套有重叠，不叠加为额外独立覆盖。
+- 专项第一次复验虽57/0，但 all_bots_doors 退出出现3个 ObjectDB 引用泄漏警告，严格判红；随后的未改 verbose 复现没有警告，因此不能断言这3个对象的具体类型。只将该夹具直接quit改用已有 AudioManager.request_quit标准清理，未改生产音频／门／AI规则、未屏蔽警告。修正后专项整体165/0；额外三次 verbose 门夹具结果另存，不把首红擦掉。
+
+### 已验证反例及边界
+
+真实三阶12/2→12/0；扩展负向及状态门禁31/0；连续六阶（每级高0.18米／深0.25米）14/4→14/0。操作员真实跳键10/3→10/0，其夹具只预热 helper 的停滞计时，明确不冒称正常可走 Player 路线自然卡住。实际起跳→死亡22/0；实际起跳→倒地→落地→救援→死亡11/4→11/0。原导航准备失败、一次错误绝对位移判据、音频退出警告及中间源切换主动中止均保留。
+
+本切片没有制作专门起跳／腾空／落地动画；是 motor/input 功能恢复，不是完整动作美术验收。严格布娃娃389/10是历史已知红，本次未重跑、不冒用23套7985/0覆盖；同帧死亡剩余CPU尖峰、完整楼梯／近墙／门槛声画、旧FPS合同、Windows4060／真实键鼠／耳机验收仍开放。当前环境无Xvfb，未生成新的小跳渲染录像。下阶段按R1约束／接触能量联合诊断→R2c剩余激活成本→R3/R4全环境声画（含小跳动画）→R5旧FPS合同→R6目标设备推进，不能宣布整个人物模块完成。
+
+日志与逐套结果见本目录 `stair-hop-evidence/final-v3-summary.json`、`final-v3-regression-summary.json`、`scoped-final-drain-summary.json`、`legacy-comparison.json`。完整原始大日志另存恢复归档；以下检查点保留历史原文。
+
+
 Scope: real Enemy/Buddy navigation motors and the automated main-game Player operator. Player production movement is unchanged. This is not a general wall vault or a completed character-module certification.
 
 Shared query-only guard requires sustained grounded forward blockage, two ascending static treads, full capsule overhead/forward clearance and both sides of tread support. Doors and blocks_mantle contacts are rejected. The motor owns actual velocity/gravity/move_and_slide; the operator sends the existing jump action for one physics frame. No teleport, collision bypass, door-state rewrite, navigation-target rewrite, or mission counter rewrite.

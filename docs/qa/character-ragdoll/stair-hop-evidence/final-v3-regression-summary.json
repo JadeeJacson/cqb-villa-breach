@@ -1,0 +1,106 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/cqb-stairhop",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "import",
+      "passed": true,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "timeout": false,
+      "seconds": 6.74,
+      "log": "import.log",
+      "sha256": "1f6afb48483d4997cd847c536fbb5ab3c08008392a93a71193c35c4da347bca3"
+    },
+    {
+      "suite": "compile",
+      "passed": true,
+      "checks": 72,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 4.23,
+      "log": "compile.log",
+      "sha256": "95511e47f0166501a16488ad4f7afb3bb915d925ee3985503c9a8c11ae805b09",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "verify",
+      "passed": false,
+      "checks": 804,
+      "failed": 5,
+      "exit_code": 5,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [
+        "exit=5",
+        "failure_line",
+        "assertions_failed=5"
+      ],
+      "seconds": 187.65,
+      "log": "verify.log",
+      "sha256": "1c9024c145a0cbe30bd1a66d535a2d604329d77cacd281c72b4b57102611e533",
+      "villa_mode": "legacy"
+    },
+    {
+      "suite": "ops",
+      "passed": true,
+      "checks": 230,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 181.64,
+      "log": "ops.log",
+      "sha256": "b92f6f10e454425170f6cca37b67b1377da8e8e138c9bd56ea3efd038093ded6",
+      "villa_mode": "legacy"
+    },
+    {
+      "suite": "ui",
+      "passed": true,
+      "checks": 24,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 3.28,
+      "log": "ui.log",
+      "sha256": "651e50b5c3dda1c1c31bd8933cabbd722f92238b1bcb3648bf7741b87c07ef3c",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "buddy",
+      "passed": true,
+      "checks": 72,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 21.79,
+      "log": "buddy.log",
+      "sha256": "5a16a8e0c94bdc62f17641f501d9a594248f2a3aac0baf51b9b915dd5927c7b9",
+      "villa_mode": "legacy"
+    },
+    {
+      "suite": "blood",
+      "passed": true,
+      "checks": 67,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 5.9,
+      "log": "blood.log",
+      "sha256": "162ccd11ae853010a529b052d2131fa47a639731c1c5f9f2953ab04dd77ef7c7",
+      "villa_mode": "runtime"
+    }
+  ]
+}
