@@ -5,6 +5,7 @@ const DATA_PATH := "res://data/levels/depot_reset.json"
 const RECIPE_PATH := "res://data/art/depot_reset_recipes.json"
 const Definition = preload("res://scripts/world/level_definition.gd")
 static var _materials: Dictionary = {}
+const SurfaceDetail = preload("res://scripts/world/depot_reset/surface.gdshader")
 
 static func v(a: Array) -> Vector3:
     return Vector3(float(a[0]),float(a[1]),float(a[2]))
@@ -16,7 +17,7 @@ static func read_data() -> Dictionary:
         return {}
     return result.definition.data
 
-static func material(key: String) -> StandardMaterial3D:
+static func material(key: String) -> Material:
     if _materials.has(key):
         return _materials[key]
     var palette := {"wall":Color("b9b9aa"),"concrete":Color("727771"),"asphalt":Color("343b3f"),"wood":Color("785438"),"wood_light":Color("af8b60"),"wood_dark":Color("4b3729"),"metal":Color("8d9699"),"metal_dark":Color("353c43"),"fabric":Color("6c756b"),"fabric_dark":Color("333d43"),"plastic":Color("5d6567"),"glass":Color("576b74"),"paper":Color("ddd5bd"),"ceramic":Color("c6cec7"),"screen":Color("183c48"),"cardboard":Color("a58b65"),"black":Color("20272a"),"white":Color("d3d8d1"),"red":Color("9b3932"),"gold":Color("ba9a51"),"cable_blue":Color("365d72"),"cable_orange":Color("b66031"),"cable_yellow":Color("c3a94a"),"grey_steel":Color("788385"),"light_panel":Color("e0e5d0"),"led":Color("88c6b5")}
@@ -30,6 +31,26 @@ static func material(key: String) -> StandardMaterial3D:
         m.emission_enabled = true
         m.emission = m.albedo_color
         m.emission_energy_multiplier = 1.4
+    var kind := -1
+    if key=="concrete":
+        kind = 0
+    elif key=="wall":
+        kind = 1
+    elif key=="cardboard":
+        kind = 2
+    elif key in ["metal","metal_dark","grey_steel"]:
+        kind = 3
+    elif key in ["wood","wood_light","wood_dark"]:
+        kind = 4
+    if kind>=0:
+        var detailed := ShaderMaterial.new()
+        detailed.shader = SurfaceDetail
+        detailed.set_shader_parameter("tint",m.albedo_color)
+        detailed.set_shader_parameter("surface_kind",kind)
+        detailed.set_shader_parameter("base_roughness",.78 if key=="metal_dark" else m.roughness)
+        detailed.set_shader_parameter("base_metallic",m.metallic)
+        _materials[key] = detailed
+        return detailed
     _materials[key] = m
     return m
 

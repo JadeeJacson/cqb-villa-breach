@@ -1,6 +1,7 @@
 extends "res://scripts/world/depot_reset/production_lab.gd"
 ## Playable combined-objective mission. Opt-in, isolated career; no default map change.
 const DepotManager = preload("res://scripts/world/depot_reset/mission_manager.gd")
+const DepotHUD = preload("res://scripts/world/depot_reset/mission_hud.gd")
 const DepotDirector = preload("res://scripts/world/depot_reset/mission_director.gd")
 var gm: GameManager
 var director: Node
@@ -18,7 +19,8 @@ func _start_session(hostages: int,evidences: int) -> void:
     add_child(director)
     director.setup_depot(self,gm)
     gm.director = director
-    hud = HUD.new()
+    hud = DepotHUD.new()
+    hud.manager = gm
     add_child(hud)
     hud.bind_player(player)
     hud.visible = true
@@ -51,6 +53,14 @@ func _session_started() -> void:
     if "--depot-mission-contract" in OS.get_cmdline_user_args():
         call_deferred("_contract")
 
+    if "--depot-combat-contract" in OS.get_cmdline_user_args():
+        var combat_test = load("res://scripts/world/depot_reset/combat_contract.gd").new()
+        add_child(combat_test)
+        combat_test.run(self)
+    if "--depot-buddy-contract" in OS.get_cmdline_user_args():
+        var buddy_test = load("res://scripts/world/depot_reset/buddy_contract.gd").new()
+        add_child(buddy_test)
+        buddy_test.run(self)
     if "--depot-player-contract" in OS.get_cmdline_user_args():
         var route_test = load("res://scripts/world/depot_reset/player_contract.gd").new()
         add_child(route_test)
@@ -127,6 +137,9 @@ func _fullscreen() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
     if not started or over:
+        return
+    if event is InputEventKey and event.pressed and event.keycode==KEY_F11:
+        _fullscreen()
         return
     if event.is_action_pressed("ui_cancel"):
         pause_menu.visible = true

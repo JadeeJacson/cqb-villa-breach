@@ -20,10 +20,12 @@ func run(host) -> void:
         host._unhandled_input(pause_event)
         var elapsed: float = host.gm.elapsed
         check(get_tree().paused and host.pause_menu.visible,"pause opens and stops tree")
-        await get_tree().create_timer(.3,true,false,true).timeout
+        await get_tree().create_timer(1.2,true,false,true).timeout
         check(is_equal_approx(elapsed,host.gm.elapsed),"pause freezes mission timer")
         host.pause_menu.resume_requested.emit()
         check(not get_tree().paused and not host.pause_menu.visible,"resume restores world")
+        await get_tree().process_frame
+        check(host.hud._timer.text==GameManager.fmt_time(host.gm.elapsed),"HUD clock excludes paused wall time")
     var results: Array = []
     EventBus.run_finished.connect(func(result: Dictionary) -> void: results.append(result))
     if phase==0:

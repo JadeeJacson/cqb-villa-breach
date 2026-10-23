@@ -69,7 +69,7 @@ static func spawn_enemies(root: Node3D,sd: int,plan: Dictionary = {}) -> int:
         var actor = script.new()
         actor.name = a.id
         actor.position = Geometry.v(a.position)+Vector3(0,.06,0)
-        actor.rotation.y = atan2(float(a.facing[0]),float(a.facing[2]))
+        actor.rotation.y = atan2(-float(a.facing[0]),-float(a.facing[2]))
         actor.kind = int(a.kind)
         actor.behavior = "hold"
         if not room_ids.has(a.room):

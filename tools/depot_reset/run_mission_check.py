@@ -1,6 +1,6 @@
-"""Official-engine mission smoke + scripted combined-objective/escort contract.
-The contract uses real civilian navigation/physics but scripted rescue/custody,
-not mouse interaction, player locomotion, combat balance or GPU performance.
+"""Official-engine clean import, startup, objectives/escort, flow, Player routes,
+Buddy follow and combat-chain contracts, plus the separate proxy geometry suite.
+Scripted actions are not human blind-play, balance or target-GPU acceptance.
 """
 from pathlib import Path
 import argparse
@@ -36,7 +36,11 @@ def main():
         ('smoke',[scene,'--','--depot-mission-smoke'],120,'DEPOT_MISSION_SMOKE_END'),
         ('contract',[scene,'--','--depot-mission-contract'],260,'DEPOT_MISSION_CONTRACT checks='),
         ('flow',[scene,'--','--depot-flow-contract'],120,'DEPOT_FLOW_CONTRACT checks='),
-        ('player',['--fixed-fps','60',scene,'--','--depot-player-contract'],360,'DEPOT_PLAYER_CONTRACT checks=')]
+        ('player',['--fixed-fps','60',scene,'--','--depot-player-contract'],360,'DEPOT_PLAYER_CONTRACT checks='),
+        ('buddy',['--fixed-fps','60',scene,'--','--depot-buddy-contract'],360,'DEPOT_BUDDY_CONTRACT checks='),
+        ('combat',['--fixed-fps','60',scene,'--','--depot-combat-contract'],120,'DEPOT_COMBAT_CONTRACT checks='),
+        ('space',['--fixed-fps','60','res://scenes/dev/depot_reset_verify.tscn'],120,'DEPOT_RESET_VERIFY checks=')]
+
     for name, suffix, timeout, marker in stages:
         code, seconds, log = run_stage(base + suffix, out / (name + '.log'), timeout, env)
         failures = evaluate(code, log)
