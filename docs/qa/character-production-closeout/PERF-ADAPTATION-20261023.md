@@ -41,3 +41,16 @@ New21-case moving equivalence fixture is NOT accepted yet. Initial separated Cha
 Independent R3 diagnostic found ~10cm mid-stance forward-diagonal slip on the existing animation, target3cm. This is separate from R2 optimization equivalence. Suspected x-only authoring lane clamp; isolated candidate and sustained16-direction foot/proxy test are prepared, not accepted. No R3 source change in this branch.8/16/24 actual-role same-frame death stress and CPU-stage samples are also prepared, not yet passed.
 
 Actual-engine software-rendered movement preview completed18s/180 frames. The environment emits an unsupported VSync-mode warning; this is not a script error, but the warning is retained. Missing-render-library attempts failed and were rerun only after installing required system libraries. Remaining restraint/turn renders still running. No Windows4060, manual-play, headphone/audio-quality or final visual acceptance claim. PR remains Draft with moving equivalence / burst profiling blockers.
+
+
+## R2 integration gates completed / independent quality work remains
+
+Corrected same-contact real-role equivalence:63/0 over21 cases/945 frames, no engine errors/warnings; max local position and angular discrepancies both0. Each CharacterBody uses the same real flat-floor contact and ignores the other's layer. Original .1mm/.001rad tolerances unchanged. A/A controls and invalid prior fixture retained. This validates optimization equivalence, not the quality of inherited clips.
+
+Actual-role8/16/24 same-physics-frame death stress: candidate66/0 and reference66/0, no engine errors/warnings. Mixed Enemy/Hostage/Buddy; default corpse12/active-hard12 policy retained; all poses finite, complete kit references cleared and dead authoritative actors continue safely after visual retirement. CPU stage and all30 live-update samples/cohort retained. These are one Linux headless CPU run per path, with stable tied-role scheduling, NOT target-hardware FPS or a statistically controlled speedup claim.
+
+R2's newly added equivalence/burst gates are now cleared. Prior compile72/0, official ops230/ui24/buddy72/blood67 (all0fail), role/action matrix, death23 and full mission remain against identical runtime38b9fc0. Only additive test/measurement fixes followed. No stricter-physics code adopted: contact-triggered native passive drag also389/10 and was rejected/restored.
+
+The movement preview completed; restraint and turn first renders timed out at240 real seconds under software llvmpipe (encoded partial videos are NOT complete acceptance), with only known unsupported VSync warning. Longer-timeout rerenders are in progress, actual screenshots inspected for visible surrender/cuff/hostage-bound states. No Windows/GPU/manual/headphone acceptance.
+
+R3's new sustained16-direction fixture is separately red: baseline48/4, removing diagonal x-clamp48/2. Forward-diagonal drift falls from~10cm to<=1.4mm without proxy collision there; two inherited pure-strafe foot-proxy overlaps remain. These are NOT caused by R2 runtime optimization and are not declared fixed. R3 candidate is isolated, not part of PR65. Strict389/10, legacy786/15 and target-device acceptance remain explicitly open.

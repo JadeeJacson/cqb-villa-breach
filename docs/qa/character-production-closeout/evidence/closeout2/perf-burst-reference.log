@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PRODUCTION_BURST_CASE {"build_cpu_us":2759523,"count":8,"lethal_call_cpu_us":[12432,9233,9766,11912,6406,11227,14408,6753],"live_stage_cpu":{"actions_head":{"max_us":373,"samples":240,"total_us":32380},"animation":{"max_us":2730,"samples":240,"total_us":225520},"attachments_steps":{"max_us":8,"samples":240,"total_us":1062},"death_capture":{"max_us":70,"samples":240,"total_us":7495},"feet":{"max_us":100,"samples":150,"total_us":10373},"foot_rays":{"max_us":1,"samples":300,"total_us":300},"ports_hitboxes":{"max_us":117,"samples":240,"total_us":20543},"total":{"max_us":3195,"samples":240,"total_us":332234},"upper_body":{"max_us":286,"samples":150,"total_us":34284}},"live_update_cpu_us":[9853,9754,9581,9906,12281,11658,11230,12312,11317,11178,11833,11520,11326,10925,11681,11918,11446,11040,10466,11242,11202,10978,11082,11338,11471,11054,11138,11300,11116,10878],"max_active_observed":8,"scope":"headless Linux CPU, actual roles, not target GPU/FPS"}
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PRODUCTION_BURST_CASE {"build_cpu_us":1329897,"count":16,"lethal_call_cpu_us":[9282,5368,8060,8626,5625,8175,8596,5952,8600,8915,6228,9064,9893,7361,9830,10128],"live_stage_cpu":{"actions_head":{"max_us":627,"samples":480,"total_us":61774},"animation":{"max_us":5436,"samples":480,"total_us":484728},"attachments_steps":{"max_us":19,"samples":480,"total_us":2540},"death_capture":{"max_us":69,"samples":480,"total_us":15499},"feet":{"max_us":155,"samples":330,"total_us":23665},"foot_rays":{"max_us":1,"samples":660,"total_us":660},"ports_hitboxes":{"max_us":251,"samples":480,"total_us":43241},"total":{"max_us":6260,"samples":480,"total_us":710517},"upper_body":{"max_us":500,"samples":330,"total_us":77655}},"live_update_cpu_us":[17666,17884,20519,23207,20339,23692,28208,24923,23454,23203,25047,23493,27569,36721,31218,24781,23270,23746,24291,23112,22902,23158,24722,23463,23333,23642,24712,23714,19347,19015],"max_active_observed":12,"scope":"headless Linux CPU, actual roles, not target GPU/FPS"}
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PRODUCTION_BURST_CASE {"build_cpu_us":1688114,"count":24,"lethal_call_cpu_us":[11205,5661,8138,8833,5671,8762,9046,6039,8689,9163,6198,9230,9890,7676,9910,10304,7383,10070,13514,8474,11082,10948,8219,11085],"live_stage_cpu":{"actions_head":{"max_us":511,"samples":720,"total_us":89321},"animation":{"max_us":5173,"samples":720,"total_us":586374},"attachments_steps":{"max_us":18,"samples":720,"total_us":3346},"death_capture":{"max_us":60,"samples":720,"total_us":22284},"feet":{"max_us":208,"samples":480,"total_us":32378},"foot_rays":{"max_us":1,"samples":960,"total_us":960},"ports_hitboxes":{"max_us":715,"samples":720,"total_us":61630},"total":{"max_us":5838,"samples":720,"total_us":904650},"upper_body":{"max_us":401,"samples":480,"total_us":107553}},"live_update_cpu_us":[42781,31878,33229,29225,30000,28836,28369,30714,29497,28570,27739,26411,26840,27670,26711,26587,29275,30322,32937,30829,36844,29006,28383,30016,31198,32000,30332,31224,31550,30907],"max_active_observed":12,"scope":"headless Linux CPU, actual roles, not target GPU/FPS"}
+PRODUCTION_BURST_DONE checks=66 failures=0
