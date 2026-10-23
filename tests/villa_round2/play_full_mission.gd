@@ -76,6 +76,8 @@ func close_to(enemy: Enemy) -> bool:
 func combat() -> bool:
     var enemy:=visible_enemy()
     if enemy==null:Input.action_release("fire");return false
+    stair_hop.pause()
+    Input.action_release("jump")
     Input.action_release("move_forward")
     look(enemy.global_position+Vector3.UP*1.2)
     Input.action_press("aim")
@@ -222,7 +224,7 @@ func move_to(goal: Vector3, reach: float=.2, suspect: Enemy=null) -> bool:
             look(actor.eye_position()+Vector3(delta.x,0,delta.z))
             Input.action_release("fire");Input.action_press("move_forward")
             var hop: Dictionary=stair_hop.step(actor,Vector3(delta.x,0,delta.z),2.8,1.0/60.0,
-                    not actor.is_dead and not actor._wants_crouch,actor.JUMP_SPEED)
+                    not actor.is_dead and not actor._wants_crouch(),actor.JUMP_SPEED)
             if hop.launch:Input.action_press("jump")
             await tick()
             Input.action_release("jump")

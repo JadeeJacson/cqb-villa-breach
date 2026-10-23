@@ -70,7 +70,12 @@ func run()->void:
 func guards()->void:
     for kind in ["stairs", "wall", "crate", "ceiling", "door", "narrow", "flat", "descending", "actor"]:
         var z:=40.0+checks*4.0
-        box(Vector3(0,-.1,z),Vector3(8,.2,3))
+        box(Vector3(0,-.64 if kind=="descending" else -.1,z),Vector3(8,.2,3))
+        if kind=="descending":
+            box(Vector3(-.8,-.27,z),Vector3(1.6,.54,1.2))
+            for index in 3:
+                var top:float=-.18*(index+1)
+                if top>-.54:box(Vector3(.16+.32*index,(-.54+top)*.5,z),Vector3(.32,top+.54,1.2))
         var obstacle:StaticBody3D
         if kind not in ["flat","descending"]:
             for index in (1 if kind in ["wall","crate"] else 3):
