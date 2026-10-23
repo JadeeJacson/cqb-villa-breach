@@ -1,0 +1,32 @@
+{
+  "after": {
+    "reference_us": {
+      "samples": 80,
+      "median_us": 4165.0,
+      "p95_nearest_rank_us": 4386,
+      "peak_us": 4445
+    },
+    "current_us": {
+      "samples": 80,
+      "median_us": 4011.0,
+      "p95_nearest_rank_us": 4204,
+      "peak_us": 4600
+    },
+    "paired_current_faster": 76
+  },
+  "final": {
+    "reference_us": {
+      "samples": 80,
+      "median_us": 4203.0,
+      "p95_nearest_rank_us": 4323,
+      "peak_us": 4368
+    },
+    "current_us": {
+      "samples": 80,
+      "median_us": 4040.0,
+      "p95_nearest_rank_us": 4173,
+      "peak_us": 4259
+    },
+    "paired_current_faster": 77
+  }
+}

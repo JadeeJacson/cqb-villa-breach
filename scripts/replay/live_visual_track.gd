@@ -9,15 +9,18 @@ var nodes: Array[Node3D] = []
 var copies: Array[Node3D] = []
 var skeletons: Array[Skeleton3D] = []
 var skeleton_copies: Array[Skeleton3D] = []
+var bone_counts := PackedInt32Array()
 var float_count := 0
 var last_error := ""
 
 func build(actor: Node3D) -> void:
+    dispose()
     source = actor
     puppet = _clone(actor, true)
     puppet.transform = Transform3D.IDENTITY
     float_count = nodes.size() * 13
     for sk in skeletons:
+        bone_counts.append(sk.get_bone_count())
         float_count += sk.get_bone_count() * 10
 
 func _clone(n: Node, track: bool) -> Node3D:
@@ -67,30 +70,63 @@ func capture() -> PackedByteArray:
     if float_count * 4 > MAX_RAW or not is_instance_valid(source):
         last_error = "visual layout/raw budget"
         return PackedByteArray()
+    # Allocate one contiguous float buffer, not a temporary packed array per node/bone.
+    # Keep Float32 rounding before fixed-point conversion for wire compatibility.
     var values := PackedFloat32Array()
+    values.resize(float_count)
+    var offset := 0
     for n in nodes:
         if not is_instance_valid(n):
             last_error = "visual topology changed"
             return PackedByteArray()
         var t := n.transform if n != source else Transform3D.IDENTITY
-        values.append_array(PackedFloat32Array([t.basis.x.x,t.basis.x.y,t.basis.x.z,t.basis.y.x,t.basis.y.y,t.basis.y.z,t.basis.z.x,t.basis.z.y,t.basis.z.z,t.origin.x,t.origin.y,t.origin.z,1.0 if n.visible else 0.0]))
-    for sk in skeletons:
+        values[offset] = t.basis.x.x
+        values[offset+1] = t.basis.x.y
+        values[offset+2] = t.basis.x.z
+        values[offset+3] = t.basis.y.x
+        values[offset+4] = t.basis.y.y
+        values[offset+5] = t.basis.y.z
+        values[offset+6] = t.basis.z.x
+        values[offset+7] = t.basis.z.y
+        values[offset+8] = t.basis.z.z
+        values[offset+9] = t.origin.x
+        values[offset+10] = t.origin.y
+        values[offset+11] = t.origin.z
+        values[offset+12] = 1.0 if n.visible else 0.0
+        offset += 13
+    for j in skeletons.size():
+        var sk := skeletons[j]
         if not is_instance_valid(sk):
             last_error = "skeleton removed"
             return PackedByteArray()
-        for i in sk.get_bone_count():
+        if sk.get_bone_count() != bone_counts[j]:
+            last_error = "skeleton topology changed"
+            return PackedByteArray()
+        for i in bone_counts[j]:
             var p := sk.get_bone_pose_position(i)
             var q := sk.get_bone_pose_rotation(i)
             var s := sk.get_bone_pose_scale(i)
-            values.append_array(PackedFloat32Array([p.x,p.y,p.z,q.x,q.y,q.z,q.w,s.x,s.y,s.z]))
+            values[offset] = p.x
+            values[offset+1] = p.y
+            values[offset+2] = p.z
+            values[offset+3] = q.x
+            values[offset+4] = q.y
+            values[offset+5] = q.z
+            values[offset+6] = q.w
+            values[offset+7] = s.x
+            values[offset+8] = s.y
+            values[offset+9] = s.z
+            offset += 10
     # 1e-4 local-space precision (0.1 mm); fixed-point integers compress actual
     # 164-bone rigs without relaxing the existing 8 KiB/64 KiB format budgets.
     var quantized := PackedInt32Array()
-    for value in values:
+    quantized.resize(float_count)
+    for i in float_count:
+        var value := values[i]
         if not is_finite(value) or absf(value) > 214748.0:
             last_error = "nonfinite/out-of-range visual pose"
             return PackedByteArray()
-        quantized.append(roundi(value * 10000.0))
+        quantized[i] = roundi(value * 10000.0)
     var raw := quantized.to_byte_array()
     var payload := PackedByteArray()
     payload.resize(4)
@@ -108,9 +144,11 @@ func apply(payload: PackedByteArray) -> bool:
     var raw := payload.slice(4).decompress(float_count * 4, FileAccess.COMPRESSION_GZIP)
     if raw.size() != float_count * 4:
         return false
+    var integers := raw.to_int32_array()
     var values := PackedFloat32Array()
-    for value in raw.to_int32_array():
-        values.append(float(value) / 10000.0)
+    values.resize(float_count)
+    for i in float_count:
+        values[i] = float(integers[i]) / 10000.0
     for value in values:
         if not is_finite(value) or absf(value) > 2000000.0:
             return false
@@ -145,3 +183,7 @@ func dispose() -> void:
     copies.clear()
     skeletons.clear()
     skeleton_copies.clear()
+    bone_counts.clear()
+    float_count = 0
+    source = null
+    puppet = null

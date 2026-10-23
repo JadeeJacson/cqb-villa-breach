@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[VISUAL-FAIL] growing skeleton rejected instead of recording mismatched layout
+[VISUAL-FAIL] topology rejection has explicit reason
+[VISUAL-FAIL] rebuild frees obsolete prototype
+[VISUAL-FAIL] rebuild resets node/skeleton layout
+[VISUAL-FAIL] rebuild recalculates exact float count
+[VISUAL-FAIL] shrinking skeleton rejected
+VISUAL-METRICS {"current_us":[4135,4234,4127,4192,4118,4411,4132,4196,4157,4207,4112,4221,4104,4167,4109,4370,4095,4221,4299,4159,4098,4160,4083,4116,4069,4295,4125,4148,4081,4139,4086,4179,4101,4205,7359,4248,4141,4193,4127,4184,4187,4242,4160,4278,4186,4295,4136,4240,4179,4270,4178,4265,4290,4250,4130,4217,4133,4233,4170,4224,4136,4239,4153,4226,4159,4261,4269,4239,4172,4275,4205,4259,4206,4256,4174,4296,4176,4297,4234,4236],"reference_us":[4264,4261,4344,4266,4371,4197,4384,4323,4350,4308,4385,4166,4304,4306,4210,4170,4222,4180,4235,4309,4226,4179,4331,4150,4232,5115,4291,4106,4273,4100,4247,4144,4234,4230,7632,4126,4387,4619,4319,4086,4189,4105,4258,4121,4214,4135,4225,4271,4284,4142,4250,4214,4258,4159,4219,4144,4207,4141,4335,4168,4256,4153,4230,4266,4249,4176,4242,4170,4234,4160,4243,4174,4227,4181,4243,4206,4210,4242,4711,4180],"samples":80,"scope":"isolated production serializer; synthetic 12x164 bones +20 meshes each; NOT mission/render/4060","warmup":10}
+VISUAL-TRACK checks=4350 failed=6
+ERROR: 2 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 2 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N20RasterizerSceneDummy21GeometryInstanceDummyE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
