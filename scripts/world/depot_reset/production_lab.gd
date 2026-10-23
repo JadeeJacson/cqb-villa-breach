@@ -67,15 +67,23 @@ func _ready() -> void:
     bus.evidence_taken.connect(func(_e: Node) -> void: evidence+=1)
     bus.hostage_died.connect(func(_h: Node) -> void: terminal="FAILED / civilian casualty")
     bus.player_died.connect(func() -> void: terminal="FAILED / player down")
+    _start_session(hostage_count,evidence_count)
     bus.level_ready.emit(total)
     bus.run_started.emit()
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
     started = true
     print("DEPOT_PRODUCTION_LAB_STARTED seed=",seed_value," enemies=",total)
+    _session_started()
     if "--depot-smoke" in OS.get_cmdline_user_args():
         await get_tree().create_timer(10).timeout
         print("DEPOT_PRODUCTION_LAB_SMOKE_END (not a mission acceptance)")
         get_tree().quit()
+
+func _start_session(_hostages: int,_evidences: int) -> void:
+    pass
+
+func _session_started() -> void:
+    pass
 
 func _reject(reason: String) -> void:
     started = false
