@@ -22,3 +22,12 @@ Original gates unchanged: five cases, four seconds, 2cm shape penetration, natur
 ## Next gates / rollback
 
 Actual-role hitscan, surrender/arrest/pickup/rescue/wakeup/death, action timeline regressions; official ops/ui/buddy/blood; controlled death23; formal mission and profiling. Strict physics and target-device acceptance stay independently open. Do not merge this candidate merely because component counts are large. Revert this checkpoint's runtime files to e482cf6 to roll back; tests/tools are additive. Do not revert unrelated main commits.
+
+
+## Actual-role and official gate checkpoint
+
+Same runtime source as38b9fc0. The13 actual-role/action scenes all passed with no engine errors/warnings; individual counts/raw logs are in perf-role-matrix/summary.json, not summed as independent features. Actual Enemy/Hostage/Buddy scheduling fixture27/0: offscreen patrol throttle, visible/combat/escort/Buddy full rate, same-tick root/state wake, surrender/drop/cuffs, protected damage/root stability, real rescue, hit collider commits, death ownership.
+
+The new fixture first failed26/2: it incorrectly demanded a cuffed target apply a second damage-pose writer (production intentionally suppresses it), and incorrectly treated Buddy as an Enemy-style Area hitbox actor (Buddy uses the body collider). Its corrected-contract attempt27/1 still replayed stale flinch because its manual tick omitted the production _apply_flinch stage. Final fixture uses actual production flinch-before-rig order every tick,27/0, no errors. These were test-model defects, not hidden production fixes; all attempts retained.
+
+Fresh official gates: ops230/0, ui24/0, buddy72/0, blood67/0, import zero errors/warnings. Default settings/saves restored by official isolated user directories. Controlled death23/full formal mission still in progress here. Additive default120s expiry and full eight-direction motion-equivalence fixtures are prepared, NOT yet passed at this checkpoint. R5a triage separates14 explicit legacy assertion failures plus1 watchdog timeout; it does not turn legacy gate green.
