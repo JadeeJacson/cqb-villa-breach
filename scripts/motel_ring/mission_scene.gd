@@ -12,8 +12,8 @@ func _enter_tree() -> void:
     set_meta("motel_operation",GameState.op)
 
 func _back_to_menu() -> void:
-    # Return to the original menu, rather than re-triggering this opt-in auto-start.
+    # Return to the motel selection; its Back button opens the original menu.
     GameState.daily_mode=false
     GameState.auto_start=false
     get_tree().paused=false
-    get_tree().change_scene_to_file("res://scenes/main.tscn")
+    get_tree().change_scene_to_file("res://scenes/dev/motel_ring_select.tscn")

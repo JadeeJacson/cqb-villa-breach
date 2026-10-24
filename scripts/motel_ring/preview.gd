@@ -33,20 +33,25 @@ func _ready() -> void:
 func build_world(with_preview_doors: bool = true) -> void:
 	level = JSON.parse_string(FileAccess.get_file_as_string(LEVEL))
 	geo = JSON.parse_string(FileAccess.get_file_as_string("res://data/levels/motel_ring/motel.geometry.json"))
+	var settings:=get_tree().root.get_node_or_null("GameState")
+	var lighting_variant:int=int(settings.get("level_variant")) if settings!=null else 1
 	var env := WorldEnvironment.new()
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_COLOR
-	environment.background_color = Color("9caeba")
+	environment.background_color = [Color("192c40"),Color("8196a1"),Color("515f66")][lighting_variant]
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color("b7cad3")
-	environment.ambient_light_energy = .38
+	environment.ambient_light_energy = [.32,.48,.38][lighting_variant]
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	environment.fog_enabled=lighting_variant==2
+	environment.fog_light_color=Color("64757a")
+	environment.fog_density=.004
 	env.environment = environment
 	add_child(env)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55,-32,0)
 	sun.light_color = Color("ffe9cd")
-	sun.light_energy = .8
+	sun.light_energy = [.22,.72,.32][lighting_variant]
 	sun.shadow_enabled = true
 	add_child(sun)
 	structure = MotelRingSiteBuilder.new()
@@ -63,6 +68,7 @@ func build_world(with_preview_doors: bool = true) -> void:
 	build_counts["props"] = props.build()
 	decorate()
 	build_counts["tactical"] = preload("res://scripts/motel_ring/tactical_fitout.gd").build(self)
+	build_counts["finish"] = preload("res://scripts/motel_ring/art_finish.gd").apply(self)
 
 static func mat(hex: String) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -97,7 +103,7 @@ func decorate() -> void:
 			light.position = center
 			light.omni_range = 4.5 if r.purpose == "bathroom" else 7.0
 			light.light_color = Color("ffe8bf")
-			light.light_energy = .22
+			light.light_energy = .42
 			add_child(light)
 			var fixture := MeshInstance3D.new()
 			var box := BoxMesh.new()
@@ -188,7 +194,7 @@ func update_view(which: int) -> void:
 		overview.look_at(Vector3(0,1,0) if mode in [1,2] else Vector3(0,2,-8))
 		overview.projection = Camera3D.PROJECTION_ORTHOGONAL if mode in [1,2] else Camera3D.PROJECTION_PERSPECTIVE
 		overview.size = 47
-	hud.text = "MOTEL / COURTYARD RING — FURNISHED WIP\nF1 Walk   F2 1F cutaway   F3 2F cutaway   F4 Courtyard\nWASD + mouse · Shift sprint · E door · R reset · Esc release\nPreview explorer, NOT production Player / AI / combat acceptance"
+	hud.text = "NIGHTFALL LODGE / COURTYARD RING\nF1 Walk   F2 1F cutaway   F3 2F cutaway   F4 Courtyard\nWASD + mouse · Shift sprint · E door · R reset · Esc release\nPreview explorer, NOT production Player / AI / combat acceptance"
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:

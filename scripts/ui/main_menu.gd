@@ -17,6 +17,7 @@ const Ui := preload("res://scripts/ui/ui_kit.gd")
 signal start_requested(daily: bool)
 signal quit_requested
 signal environment_requested
+signal motel_requested
 signal labs_requested
 
 ## 主页「行动选择卡」要直接走行动表（与 GameState.cycle_scenario 同一张表、同一套回落规则）
@@ -27,6 +28,7 @@ const CX := Ui.FRAME.x * 0.5        # 屏幕中线：所有居中的东西对齐
 const COL_W := 420.0                # 按钮列宽
 const BTN_W := 330.0                # 面板里那颗按钮的宽
 
+var _motel_entry: Control
 var _root: Control
 var _help_panel: Control
 var _loadout_panel: Control
@@ -76,6 +78,7 @@ func _ready() -> void:
     _build_menu()
     _build_environment_entry()
     _build_labs_entry()
+    _build_motel_entry()
     _build_tips()
     _build_select()
     _build_status()
@@ -239,6 +242,20 @@ func _build_environment_entry() -> void:
     box.add_child(note)
 
 
+func _build_motel_entry() -> void:
+    # Below the tips card; outside the established center/right menu columns.
+    var box := _col("双环旅馆入口", Vector2(48, 483), Vector2(300, 72), 5)
+    _motel_entry = box
+    var b := Ui.button(box, "夜栖旅馆 · 双环行动", Ui.S_BODY)
+    b.custom_minimum_size = Vector2(0, 44)
+    b.pressed.connect(func() -> void: motel_requested.emit())
+    var note := Label.new()
+    note.text = "完整地图 · 四玩法 · 独立试运行"
+    note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    note.set_meta("cx", 198.0)
+    Ui.ink(note, Ui.S_TINY, Ui.MUTED, false, 0)
+    box.add_child(note)
+
 func _build_labs_entry() -> void:
     # 第二个侧边入口，叠在「新别墅 · 环境预览」上方：接入中的实验室（见 scripts/lab/lab_registry.gd）。
     # 不动 environment_requested：art_entry 回归仍用它进入起居翼切片。
@@ -388,7 +405,7 @@ func _sync_cards() -> void:
     var modal: bool = (_help_panel != null and _help_panel.visible) \
         or (_loadout_panel != null and _loadout_panel.visible) \
         or (_ach_panel != null and _ach_panel.visible)
-    for c in [_tips_card, _select_card]:
+    for c in [_tips_card, _select_card, _motel_entry]:
         if c != null:
             (c as Control).visible = not modal
 

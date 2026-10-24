@@ -6,7 +6,7 @@ import argparse,hashlib,json,os,pathlib,re,subprocess,time
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 ERROR=re.compile(r'SCRIPT ERROR|Parse Error|Compile Error|(?:^|\n)ERROR:')
 LEAK=re.compile(r'ObjectDB instances were leaked|resources still in use')
-CASES=[('runtime',12,'MOTEL-MISSION',180),('flow',26,'MOTEL-FLOW',300),('traversal',9,'MOTEL-TRAVERSAL',180),('escort',5,'MOTEL-ESCORT',240),('completion',45,'MOTEL-COMPLETION',240),('pressure',11,'MOTEL-PRESSURE',180)]
+CASES=[('runtime',12,'MOTEL-MISSION',180),('flow',26,'MOTEL-FLOW',300),('traversal',9,'MOTEL-TRAVERSAL',180),('escort',5,'MOTEL-ESCORT',240),('completion',45,'MOTEL-COMPLETION',240),('pressure',11,'MOTEL-PRESSURE',180),('release',30,'MOTEL-RELEASE',240),('combat',13,'MOTEL-COMBAT',180)]
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--godot',required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--with-ui',action='store_true');p.add_argument('--with-regression',action='store_true',help='Run original compile/foundation/ops/ui suites, not whole repository regression');a=p.parse_args()
  out=a.output.resolve()
