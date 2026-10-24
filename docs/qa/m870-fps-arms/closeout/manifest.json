@@ -24,12 +24,12 @@
       "sha256": "156b02e2b32a35fc8e50aba5a4a2e87fce601628882ef3ddd1469a9373d336c7"
     },
     "README.md": {
-      "git_blob": "042536004510449df049db05a4e82aa2ca4cfbd9",
-      "sha256": "85d5fe3f559daab9d157347f7009c3bead3bb66fa7525702b22ea7da76c40457"
+      "git_blob": "c7db88361596f559a26451d334922b78d669963b",
+      "sha256": "13d98cf10c0640f0053df282154aaf96b834ff53478be483f32ab4c30e0c293c"
     },
     "docs/FEATURE-MAP.md": {
-      "git_blob": "8a512325538db96f3553f9b8df176a1195d032b2",
-      "sha256": "23ee46d67f8acf02e0308da9393753e65dfd13ea643b51e94a8341859917c970"
+      "git_blob": "0149fbef96a3f6dba72f6d57a7a9695cb65cbfce",
+      "sha256": "a47ba1457099752eab8b8f717e59da11681e13a45f703c7d6b528c7e4867b89e"
     },
     "docs/REFACTOR-2026-10.md": {
       "git_blob": "6c337052b3319b5aefd0e15882f7db8ae3a680d4",
@@ -40,8 +40,8 @@
       "sha256": "775c7e6a2d6248fe1ddbde7a8a751c1268b2b9221bd0bd2029471f6f5662d594"
     },
     "tests/compile_probe.gd": {
-      "git_blob": "a57edfaf4df293490fbd09608869f53c13d16307",
-      "sha256": "38cdf7dcb11d2bc66384a00d715ac49409ccad24c39cf4ef08e99034318f7dac"
+      "git_blob": "414d23531577874f4bb91ec72c73c2044cf9d7b8",
+      "sha256": "e150e5a89d3f22c5d8503db5a56897aa548d6bed294ca9fc8c7cf86981fbbdf2"
     },
     "tests/test_m870_action_gate.py": {
       "git_blob": "92b6407dc6edaf8c9d8764fec707fb5b89dd5856",
@@ -75,5 +75,6 @@
       "git_blob": "e579ecf5deb2c925178df9bb1f1ab402477b273f",
       "sha256": "cf7c973eb9a1fbeb427d7ff608b7c8aaeefc9b7d4d71eb07b386fccd1e3f2acf"
     }
-  }
+  },
+  "documentation_base": "1e107095f0deba758487c6511c2e630b0669b7c4; exact README/FEATURE-MAP preserved including PR83"
 }

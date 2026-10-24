@@ -194,6 +194,12 @@ python3 tests/run_regression.py --godot /path/to/godot \
 
 新增16方向持续运动门禁：含全腿3D代理检测的基线64/6 → 候选64/0；相关15个角色/动作场景通过，compile72/0；实际引擎侧移/斜向录像完整72帧，已检查画面。该结论不等于楼梯/所有环境/键鼠实玩/Windows GPU验收；严格布娃娃与遗留综合门禁仍另行追踪。完整失败链和原始证据见 `docs/qa/character-production-closeout/DIRECTIONAL-FOOT-CONTACT-20261023.md`。最终正式任务复跑结果以该文末更新为准。
 
+## 北仓素材库美术收尾（2026-10-24，#83，WIP／平台验收待完成）
+
+制作人确认当前画面效果可接受并授权收尾并入main。15种原始素材库模型已接入北仓独立封存行动，包含PBR材质、货架层位适配、叉车/结构细节及灯光修正；原586个碰撞形状不变。沿用 `python tools/depot_reset/launch_mission.py --godot /path/to/Godot`，不替换默认入口，不改共享存档。
+
+本轮八阶段回归全通过；合并前补跑art_contract57/0、Python24/0。证据限恢复R38依赖的隔离工程，非最新main全仓compile/ui验证；Windows、RTX4060、声音和完整人工战斗未验收，GitHub checks读取403，不宣称CI通过。普通merge保留并行成果，合并不等于整款发布验收。详见[本轮主线收尾](docs/DEPOT-ART-MAIN-CLOSEOUT-20261024.md)，最终是否已合并及准确SHA以PR #83为准。
+
 ## 人物收尾 R5b 搭档测试夹具修正（2026-10-23，#71，WIP）
 
 旧综合测试把已倒地搭档当成能执行命令的人，直接诊断已确认三种指令被正确拒绝为 `buddy_downed`。改用独立存活测试主体，实际破门/闪光/手雷指令通过；救援测试不再通过改死亡标志强行复活旧布娃娃。生产保护规则未改，真实角色独立指令与失能拒绝20/0，组合源码compile72/0。
