@@ -1,0 +1,82 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/vercel/sandbox/data/cqb",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "compile",
+      "passed": true,
+      "checks": 78,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 2.67,
+      "log": "compile.log",
+      "sha256": "2cef4a58d0e4a1b2bba2910aa41bf9d250fd6b7ee59c052d5603ede7c048c63c",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "ui",
+      "passed": true,
+      "checks": 22,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 2.22,
+      "log": "ui.log",
+      "sha256": "9f8d5feb0438a4866476b222b148afdfe1620e93cbd4bad5c2829505851a10ae",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "harness_contract",
+      "passed": false,
+      "checks": 31,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 1,
+      "warnings": 0,
+      "problems": [
+        "engine_errors=1"
+      ],
+      "seconds": 2.42,
+      "log": "harness_contract.log",
+      "sha256": "20d46862e36129ca3030e5dfd5e74659846fa42fd952eaca3e456ee915e3f5fe",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "foundation",
+      "passed": false,
+      "checks": 106,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 44,
+      "warnings": 0,
+      "problems": [
+        "engine_errors=44",
+        "checks=106/minimum=108"
+      ],
+      "seconds": 2.87,
+      "log": "foundation.log",
+      "sha256": "bcad832066aedd84bea102d9e4d90dd1969a9c91fdc079871f09c2c204286c8a",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "mission_launch",
+      "passed": true,
+      "checks": 57,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 1.32,
+      "log": "mission_launch.log",
+      "sha256": "9c8a2b30f07091f2cd3036fc70abac9b613c6f7639334e76b26ac16817706ff2",
+      "villa_mode": "runtime"
+    }
+  ]
+}

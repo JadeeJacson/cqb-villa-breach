@@ -1,0 +1,26 @@
+{
+  "source_commit": "28f7215e7e3b7c4296b03ca7c6a6f7d0a4461f15",
+  "runtime": "Godot4.7.2 OpenGLCompatibility Mesa llvmpipe X11 software-rendered",
+  "exit_code": 0,
+  "images": {
+    "intro.png": {
+      "bytes": 93359,
+      "sha256": "c077aa01613d8e39f00ec8149f798816f8e7c0c85551343c3efddced34e43fe1",
+      "width": 960,
+      "height": 540
+    },
+    "paused.png": {
+      "bytes": 159038,
+      "sha256": "fc86acfd4de20c05278b21ff3ee82d774eb67f05463ee8da008333cee3e2c725",
+      "width": 960,
+      "height": 540
+    },
+    "tactics.png": {
+      "bytes": 198332,
+      "sha256": "3317daf62d24a053848d3319fce1fbbbb2155932b9eec55d0c452745c10fa35b",
+      "width": 960,
+      "height": 540
+    }
+  },
+  "status": "before P21: actual prompt/HUD overlap found; not visual acceptance"
+}
