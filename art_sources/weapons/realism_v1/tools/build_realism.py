@@ -357,6 +357,14 @@ def ak():
  return {'support':(-.027,.255,.018),'muzzle':(0,.511,.054),'stock':(0,-.347,.013),'sight_back':(0,.046,.150),'sight_front':(0,.447,.150),'optic_socket':(0,.015,.1066),'ejection':(.029,.045,.078),'length_note':'reference-driven wood rifle exterior with extended handguard, receiver-mounted rail and optional open reflex; original artistic proportions'}
 
 info=ar() if FAMILY=='ar' else ak()
+if FAMILY=='ar':
+ # Rebase semantic motion pivots; child mesh coordinates preserve rest geometry.
+ for name,p in [('WPN_Bolt',(.022,.076,.071)),('WPN_ChargeHandle',(0,-.070,.092)),('WPN_Selector',(0,-.014,.029))]:
+  node=bpy.data.objects[name];node.location=p
+  for child in node.children:
+   if child.type=='MESH':
+    for v in child.data.vertices:v.co-=Vector(p)
+
 # Explicit source triangulation is authoritative, not exporter-dependent n-gon tessellation.
 # Boolean cuts can leave collinear polygons with nonzero face area but zero-area exported triangles.
 for o in objects:
