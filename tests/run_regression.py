@@ -216,6 +216,25 @@ def execute(name: str, args: list[str], budget: int, godot: str, output: Path, e
     return result
 
 
+
+def duplicate_global_classes(root: Path) -> dict[str, list[str]]:
+    """Mirror Godot's ignored-directory boundary before any engine process runs."""
+    classes: dict[str, list[str]] = {}
+    for directory, children, files in os.walk(root):
+        children[:] = sorted(d for d in children if not d.startswith("."))
+        if ".gdignore" in files:
+            children[:] = []
+            continue
+        for filename in sorted(files):
+            if not filename.endswith(".gd"):
+                continue
+            path = Path(directory) / filename
+            text = path.read_text(encoding="utf-8-sig")
+            for name in re.findall(r"(?m)^\s*class_name\s+([A-Za-z_][A-Za-z_0-9]*)\b", text):
+                classes.setdefault(name, []).append(path.relative_to(root).as_posix())
+    return {name: sorted(paths) for name, paths in sorted(classes.items()) if len(paths) > 1}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
@@ -229,6 +248,9 @@ def main() -> int:
                         help="Default auto: geometry-specific fixtures use legacy; formal/runtime gates use the shipped map")
     parser.add_argument("--no-import", action="store_true", help="Only after a successful import")
     args = parser.parse_args()
+    duplicates = duplicate_global_classes(ROOT)
+    if duplicates:
+        parser.error("Duplicate imported class_name declarations: " + json.dumps(duplicates, ensure_ascii=False))
     godot = shutil.which(args.godot)
     if not godot:
         parser.error("Godot executable not found; use --godot or GODOT")

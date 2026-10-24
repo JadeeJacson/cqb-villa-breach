@@ -27,6 +27,7 @@ SPECS = [
     ("play_full_mission", "PLAY-FULL-DONE", 27, 480),
     ("verify_live_replay", "LIVE-REPLAY-DONE", 255, 180),
     ("verify_training_flow", "TRAINING-FLOW-DONE", 27, 150),
+    ("verify_training_tactics_live", "TRAINING-TACTICS-LIVE-DONE", 33, 90),
 ]
 
 def main():

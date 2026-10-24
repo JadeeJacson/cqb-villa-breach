@@ -5,6 +5,8 @@ extends SceneTree
 ## 是探针本身的假阳性；真正的目标是自己写的语法/函数名错误（parse error）。
 
 const TARGETS := [
+    "res://tests/verify_fps_director.gd",
+    "res://tests/villa_round2/verify_training_tactics_live.gd",
     "res://tests/verify_harness_contract.gd",
     "res://scripts/flow/training_flow.gd",
     "res://scripts/replay/live_replay.gd",
