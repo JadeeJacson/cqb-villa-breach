@@ -1,0 +1,60 @@
+## /data/raw/cqb-restcache/burst-baseline-a.jsonl
+
+- Shape: 3 rows x 7 columns
+- Duplicate rows: 0
+- Candidate key columns (distinct == rows): build_cpu_us, count, lethal_call_cpu_us, live_stage_cpu, live_update_cpu_us
+
+| column | type | non-null | distinct | values |
+| --- | --- | --- | --- | --- |
+| build_cpu_us | number | 100% | 3 | 1,181,956 → 2,588,147, mean 1.775e+06 |
+| count | number | 100% | 3 | 8 → 24, mean 16 |
+| lethal_call_cpu_us | text | 100% | 3 | top: [8601, 4981, 7548, 7588, 5176, 7938, 800 (1), [8453, 5188, 7479, 7839, 5116, 7538, 791 (1), [9625, 5065, 7421, 7983, 5132, 7736, 830 (1) |
+| live_stage_cpu | text | 100% | 3 | top: {"actions_head": {"max_us": 277, "sample (1), {"actions_head": {"max_us": 294, "sample (1), {"actions_head": {"max_us": 390, "sample (1) |
+| live_update_cpu_us | text | 100% | 3 | top: [7640, 7962, 7567, 7654, 7747, 7843, 752 (1), [15653, 15714, 14460, 14430, 14312, 1555 (1), [25449, 24664, 23807, 23781, 23901, 2411 (1) |
+| max_active_observed | number | 100% | 2 | 8 → 12, mean 10.67 |
+| scope | text | 100% | 1 | top: headless Linux CPU, actual roles, not ta (3) |
+
+**Warnings:**
+
+- ⚠️ `scope` is constant
+
+## /data/raw/cqb-restcache/burst-baseline-b.jsonl
+
+- Shape: 3 rows x 7 columns
+- Duplicate rows: 0
+- Candidate key columns (distinct == rows): build_cpu_us, count, lethal_call_cpu_us, live_stage_cpu, live_update_cpu_us
+
+| column | type | non-null | distinct | values |
+| --- | --- | --- | --- | --- |
+| build_cpu_us | number | 100% | 3 | 1,158,040 → 2,566,793, mean 1.766e+06 |
+| count | number | 100% | 3 | 8 → 24, mean 16 |
+| lethal_call_cpu_us | text | 100% | 3 | top: [8648, 5187, 7849, 8288, 5532, 8020, 799 (1), [8574, 5058, 7497, 7829, 5165, 7748, 797 (1), [8954, 5092, 7541, 7930, 5359, 7897, 851 (1) |
+| live_stage_cpu | text | 100% | 3 | top: {"actions_head": {"max_us": 454, "sample (1), {"actions_head": {"max_us": 355, "sample (1), {"actions_head": {"max_us": 416, "sample (1) |
+| live_update_cpu_us | text | 100% | 3 | top: [8027, 8237, 7898, 7747, 7943, 8060, 791 (1), [14785, 15613, 15101, 14911, 14680, 1484 (1), [37842, 28550, 25788, 25054, 26795, 2809 (1) |
+| max_active_observed | number | 100% | 2 | 8 → 12, mean 10.67 |
+| scope | text | 100% | 1 | top: headless Linux CPU, actual roles, not ta (3) |
+
+**Warnings:**
+
+- ⚠️ `scope` is constant
+
+## /data/raw/cqb-restcache/burst-candidate.jsonl
+
+- Shape: 3 rows x 7 columns
+- Duplicate rows: 0
+- Candidate key columns (distinct == rows): build_cpu_us, count, lethal_call_cpu_us, live_stage_cpu, live_update_cpu_us
+
+| column | type | non-null | distinct | values |
+| --- | --- | --- | --- | --- |
+| build_cpu_us | number | 100% | 3 | 1,177,593 → 2,574,360, mean 1,773,994 |
+| count | number | 100% | 3 | 8 → 24, mean 16 |
+| lethal_call_cpu_us | text | 100% | 3 | top: [8534, 3254, 5795, 5998, 3551, 5955, 608 (1), [6577, 3247, 5686, 5932, 3440, 6046, 626 (1), [6783, 3376, 5730, 6558, 3399, 5848, 622 (1) |
+| live_stage_cpu | text | 100% | 3 | top: {"actions_head": {"max_us": 285, "sample (1), {"actions_head": {"max_us": 326, "sample (1), {"actions_head": {"max_us": 420, "sample (1) |
+| live_update_cpu_us | text | 100% | 3 | top: [9934, 9260, 8406, 9220, 8698, 9416, 859 (1), [15281, 15762, 15118, 15092, 15528, 1624 (1), [23397, 24200, 22990, 23125, 23614, 2436 (1) |
+| max_active_observed | number | 100% | 2 | 8 → 12, mean 10.67 |
+| scope | text | 100% | 1 | top: headless Linux CPU, actual roles, not ta (3) |
+
+**Warnings:**
+
+- ⚠️ `scope` is constant
+

@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.03221666812897
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-HOLD] service_front acknowledged=true wall_age_ms=255.0
+[PLAY-DOOR] service_front angle=0.46781874578773 side=1.0 preferred=1.0 mode=4 player=(-2.0, 0.000785, 9.75996)
+[PLAY-HOLD] @Node3D@120 acknowledged=true wall_age_ms=227.0
+[PLAY-DOOR] @Node3D@120 angle=0.22105263157895 side=1.0 preferred=1.0 mode=2 player=(-1.97569, 0.000929, 7.435675)
+[PLAY-HOLD] service_dining_kitchen acknowledged=true wall_age_ms=236.0
+[PLAY-DOOR] service_dining_kitchen angle=0.28606324913144 side=-1.0 preferred=-1.0 mode=2 player=(0.450941, 0.000936, -0.781253)
+[PLAY-APPROACH] Villa_3 at=(-4.768324, 0.00083, -8.480446) state=2 hp=100.0
+[PLAY-HOLD] m1_living_hall acknowledged=true wall_age_ms=286.0
+[PLAY-DOOR] m1_living_hall angle=0.20071840383962 side=1.0 preferred=1.0 mode=2 player=(-0.556307, 0.000936, -0.71388)
+[PLAY-HOLD] m1_hall_courtyard acknowledged=true wall_age_ms=260.0
+[PLAY-DOOR] m1_hall_courtyard angle=0.28421052631579 side=-1.0 preferred=-1.0 mode=2 player=(-0.770388, 0.00094, -2.850994)
+[PLAY-APPROACH] Villa_6 at=(-0.247932, 0.000823, -0.509352) state=2 hp=100.0
+[PLAY-APPROACH] Villa_5 at=(-7.950734, -3.199172, -13.53991) state=2 hp=100.0
+[PLAY-HOLD] m1_study_yard acknowledged=true wall_age_ms=238.0
+[PLAY-DOOR] m1_study_yard angle=0.27648503729387 side=-1.0 preferred=-1.0 mode=2 player=(-10.15526, -0.343571, -7.393155)
+[PLAY-DOOR] b1_p_outside_utility angle=0.61111111111111 side=1.0 preferred=1.0 mode=2 player=(-7.384315, -3.200326, -12.60419)
+[PLAY-APPROACH] Villa_8 at=(-6.797005, -3.199169, -11.19476) state=5 hp=100.0
+[PLAY-APPROACH] Villa_1 at=(-0.912429, 0.000819, -3.743827) state=2 hp=100.0
+[PLAY-HOLD] b1_p_outside_utility acknowledged=true wall_age_ms=285.0
+[PLAY-DOOR] b1_p_outside_utility angle=0.3166390131244 side=1.0 preferred=1.0 mode=4 player=(-7.825892, -3.199215, -12.68514)
+[PLAY-APPROACH] Villa_4 at=(2.370759, 0.000828, 2.640238) state=2 hp=100.0
+[PLAY-APPROACH] Villa_7 at=(-0.864227, 3.400797, -2.014785) state=2 hp=100.0
+[PLAY-OK] active-AI operator handled all enemies cycle 0
+[PLAY-OK] physical ray reaches evidence 书房交易名单
+[PLAY-OK] physical ray reaches evidence 主卧通联记录
+[PLAY-HOLD] b1_p_outside_utility acknowledged=true wall_age_ms=228.0
+[PLAY-DOOR] b1_p_outside_utility angle=0.28 side=1.0 preferred=1.0 mode=2 player=(-9.833934, -2.529807, -11.2191)
+[PLAY-BLOCKER] @StaticBody3D@620:<StaticBody3D#208926675749> position=(-8.660421, -1.739059, -12.86948)
+[PLAY-BLOCKER] B1Wall_west_end_Collision:<StaticBody3D#202115125655> position=(-8.975789, -1.739059, -12.4)
+[PLAY-BLOCKER] @StaticBody3D@620:<StaticBody3D#208926675749> position=(-8.660459, -1.739059, -12.86958)
+[PLAY-MOVE-FAIL] (-8.975475, -3.199059, -12.74088) -> (-7.8, -3.2, -3.4) hp=100.0 frames=11446
+[PLAY-FAIL] reach evidence 地下休息室账本
+[PLAY-FULL-DONE] checks=4 failures=1

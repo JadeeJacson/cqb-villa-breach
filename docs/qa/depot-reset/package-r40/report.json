@@ -1,0 +1,19 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "Cold ZIP extraction, effective packaged project settings, Linux engine only; Windows exe not executed.",
+  "stages": [
+    {
+      "name": "import",
+      "exit": 0,
+      "seconds": 7.434,
+      "failures": []
+    },
+    {
+      "name": "smoke",
+      "exit": 0,
+      "seconds": 14.204,
+      "failures": []
+    }
+  ],
+  "ok": true
+}

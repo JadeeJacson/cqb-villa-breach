@@ -1,0 +1,97 @@
+{
+  "baseline": "d9eda99de49dd7f4cc0e9f9bb0771a6cafbb66ce",
+  "main": "cbc94084f88716e9aa2484630441e8abf6f18012",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "source_sha256": {
+    "scripts/fps/core/fps_state_machine.gd": "f35c0a6ca17ab9941155ce5931fc265a7e56138f115e83f5a356a9ea3ac27618",
+    "scripts/fps/core/fps_pose_pipeline.gd": "19de2a1cbc94a096a7140ebf6e23896889a034f4e722b033deb15de17355ae7f",
+    "scripts/fps/fps_director.gd": "f6c1ec262f36d6e20c10b2820dac68559730876c24a2baf2066ba015e2fd2e2d",
+    "scripts/weapons/weapon_data.gd": "06260fda263151b6ee520226a9db837a0aaf8c2631e0a5ee913157306067c893",
+    "scripts/weapons/weapon.gd": "c9e178a5fa4239cdf7900ee0a96b54889e7f99fa22403d48bc1296356546d0e3",
+    "scripts/weapons/weapon_manager.gd": "120268324f8fc54fc654c3412ba373e97ca1c608153d6c85e8e13986896c4f18",
+    "scripts/weapons/knife_strike.gd": "2b8693dd6e7aea5864e471cb76b167319a4741696f17ab98f5eaef94e1b49057",
+    "scripts/player/player.gd": "c181f650fdda9a14f653dbe53bf62ddbc714f78cb97fdb2e7c369fd0d842bd09",
+    "scripts/ui/hud.gd": "122cc38afbe1482856bd3f6dfd2a54f6f312dbdd3ee50200f24277b29da8ffc6",
+    "scripts/fps/knife/fps_knife_profile.gd": "0b68358714df26c244becceb74d02c101f3edf4165bd43e9a6c3f127597c5d9e",
+    "scripts/fps/knife/fps_knife_view.gd": "da668340c861be0464814ff7361417f3d78a34340ab16b12014039a290630c28",
+    "assets/fps/knife/dagger.gltf": "a0830f48ff11aac6e67c841476c27be6cb08b649e848951b795de25ac1b9b80a",
+    "assets/fps/knife/build_manifest.json": "9a5a2926d6fbd00af27c124e0dab3f05d37a67dafc1cb44d57a2da360979ca2e",
+    "tools/weapons/build_dagger.py": "77d6df252b7e4e57e8aece5d47c765ab7573eee62edf90c8be0b28406360abe2",
+    "tests/verify_fps_knife.gd": "de64c6406309e377b7a0d138df76462eef00f2055cc2b1adc08e1043b20c33d3",
+    "tests/verify_fps_knife_director.gd": "b7896c2c0341b6613bb66d9cf34b6b6b48671dd809e8b25afdec7c0d0aefa062",
+    "tests/verify_knife_wiring.py": "45bcb69d48cd14586a64fe6d3b373e3dd9814ef704cacae9a6b1f60e5682074f",
+    "tests/capture_fps_knife.gd": "86778022c7db2e344cf19f8a6b0d676008b4b28a47768c3632400c0237dd33c6",
+    "tests/capture_dagger_asset.gd": "e636209f7c586bdf5e3889af4e13107f42f8eec327d66bb035a5a640818e86e0",
+    "docs/WEAPON-KNIFE-V1.md": "e9eb5bff66cf4f831bb60bb4d5690240fa728439a12dbea4da1855e180d2501b",
+    "docs/qa/weapon-knife-v1/README.md": "4b6d84a0ac1603ea27482b5c0845a55b50fd188630d88dff79ea12b8413fdb04",
+    "scripts/weapons/knife_strike.gd.uid": "ec78d38fb41f04a3e0af739d81ae446ba2eeb47462ad01049072791dab6f8c3c",
+    "scripts/fps/knife/fps_knife_profile.gd.uid": "5dfdd785c35424ab6bc46c01d2016a9b34cf2923f79b03427d6dd03cbdea5ee1",
+    "scripts/fps/knife/fps_knife_view.gd.uid": "d54ec4c6a0523b05b39341e3f00e10dc13195430ae72fc2e682c07224f771b65",
+    "docs/qa/weapon-knife-v1/logs/capture.log": "211dedaa03723b66b6c9568ceac553303494c3c277e7d844641fa25ab6143ab1",
+    "docs/qa/weapon-knife-v1/logs/director.log": "62e24c40a9d713fa57aacd7835c97633c1bdfcfb874643b7356cc0ca73f15ab8",
+    "docs/qa/weapon-knife-v1/logs/framing.log": "dbe9ab69e55da095416035084c8e2dae104c212bcc7782db5f1571b88ea93656",
+    "docs/qa/weapon-knife-v1/logs/knife-director.log": "29fe70b731831dc16cb9d42a0e2f33f69af9aafde616fce5d6fd1c1f5c0fc18c",
+    "docs/qa/weapon-knife-v1/logs/knife.log": "d716a3def1e87d590c2788a13c11c0a8bbbf4b4f665dd6b135dfd9052527615c",
+    "docs/qa/weapon-knife-v1/logs/pistol.log": "88701ce9cd61f09b1b111501a7b39c84fd04d8ad9514696d7741039af52d9aa3",
+    "docs/qa/weapon-knife-v1/logs/pose.log": "0b12f3279734036dbf6d66ca540f914c603e85a7bded4007b71915b2ea78cd77",
+    "docs/qa/weapon-knife-v1/logs/reload.log": "c2fa82e89668a5427c935092ececf3c19550c506d3b728d2c97539d966fa4fb7",
+    "docs/qa/weapon-knife-v1/logs/reload_v4.log": "c2fa82e89668a5427c935092ececf3c19550c506d3b728d2c97539d966fa4fb7",
+    "docs/qa/weapon-knife-v1/logs/wiring.log": "48e6a86aab66b0e2f0b984488703085452f9921f3a5f1789cd2c81933a6f86da"
+  },
+  "media_sha256": {
+    "dagger-fps-actions.mp4": "2b500a33d7ddf0f611bf5b336f4b5f92d516512d7878f76a1b42a7eda1b9293d",
+    "dagger-actions-sheet.png": "a46b3251f4d08091aad602112c965dfeecd83d45d8f4a2110f77ff24c846422f",
+    "dagger-model-final.png": "399eaa50fc3214cf0f56a56855620afaa65911ab07636b1da8b4fd8f08371e24"
+  },
+  "local_results": {
+    "pose": [
+      62,
+      0
+    ],
+    "director": [
+      104,
+      0
+    ],
+    "pistol": [
+      721,
+      0
+    ],
+    "framing": [
+      878,
+      0
+    ],
+    "reload": [
+      4172,
+      0
+    ],
+    "reload_v4": [
+      4172,
+      0
+    ],
+    "knife": [
+      60069,
+      0
+    ],
+    "knife_director": [
+      21,
+      0
+    ],
+    "source_contracts": [
+      15,
+      0
+    ]
+  },
+  "capture": {
+    "frames": 165,
+    "seconds": 11,
+    "fps": 15,
+    "size": [
+      1280,
+      720
+    ],
+    "backend": "fake inventory and contacts; real director/FSM/V4",
+    "renderer": "Mesa llvmpipe/Xvfb, software",
+    "audio": false
+  },
+  "acceptance": "targeted only; not full-game compile/health/target-GPU or CI acceptance"
+}

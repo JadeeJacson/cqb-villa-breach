@@ -14,6 +14,7 @@ var max_step:=0.0
 var previous:=Vector3.ZERO
 var visited: Dictionary={}
 var door_actions:=0
+var stair_hop:=preload("res://scripts/ai/stair_stall_hop.gd").new()
 func _ready() -> void:
     if not controller:
         var driver: Node=get_script().new();driver.controller=true
@@ -41,7 +42,8 @@ func event(action: String) -> void:
     var e:=InputEventAction.new();e.action=action;e.pressed=true
     actor._unhandled_input(e)
 func stop() -> void:
-    Input.action_release("move_forward");Input.action_release("fire")
+    Input.action_release("move_forward");Input.action_release("fire");Input.action_release("jump")
+    stair_hop.pause()
 func tick() -> void:
     await get_tree().physics_frame
     frames+=1
@@ -74,6 +76,8 @@ func close_to(enemy: Enemy) -> bool:
 func combat() -> bool:
     var enemy:=visible_enemy()
     if enemy==null:Input.action_release("fire");return false
+    stair_hop.pause()
+    Input.action_release("jump")
     Input.action_release("move_forward")
     look(enemy.global_position+Vector3.UP*1.2)
     Input.action_press("aim")
@@ -219,7 +223,11 @@ func move_to(goal: Vector3, reach: float=.2, suspect: Enemy=null) -> bool:
                 if await clear_door(path[index]):stuck=0;break
             look(actor.eye_position()+Vector3(delta.x,0,delta.z))
             Input.action_release("fire");Input.action_press("move_forward")
+            var hop: Dictionary=stair_hop.step(actor,Vector3(delta.x,0,delta.z),2.8,1.0/60.0,
+                    not actor.is_dead and not actor._wants_crouch(),actor.JUMP_SPEED)
+            if hop.launch:Input.action_press("jump")
             await tick()
+            Input.action_release("jump")
             if actor.global_position.distance_to(moved_from)<.06:stuck+=1
             else:moved_from=actor.global_position;stuck=0
             if stuck>180 or frames>=72000:break

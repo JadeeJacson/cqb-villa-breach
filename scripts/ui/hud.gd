@@ -562,10 +562,16 @@ func _process(delta: float) -> void:
     # 弹药 / 投掷物 / 武器
     var w := player.weapon_mgr.current()
     if w != null:
-        _ammo_big.text = str(w.ammo_in_mag)
-        var reserve := int(w.call("reserve_rounds"))
-        _ammo_reserve.text = "/ " + str(reserve)
-        _tint_ammo(w.ammo_in_mag, w.data, reserve)
+        if w.data.model_kind == "knife":
+            _ammo_big.text = "—"
+            _ammo_reserve.text = ""
+            _tint(_ammo_big, Ui.INK)
+            _ammo_big.modulate.a = 1.0
+        else:
+            _ammo_big.text = str(w.ammo_in_mag)
+            var reserve := int(w.call("reserve_rounds"))
+            _ammo_reserve.text = "/ " + str(reserve)
+            _tint_ammo(w.ammo_in_mag, w.data, reserve)
         # 配件写进名字里：抑制器与倍镜都有代价，玩家得知道自己今天多吵
         var tag := ""
         if w.data.suppressed:

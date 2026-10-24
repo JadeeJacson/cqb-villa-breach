@@ -1,0 +1,129 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.03221666812897
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+CHECK native loader: true
+CHECK 164 deform bones: true
+CHECK actual local velocity walk_forward: true
+CHECK head port matches skin: true
+CHECK actual local velocity run_forward: true
+CHECK head port matches skin: true
+CHECK actual local velocity strafe_right: true
+CHECK head port matches skin: true
+CHECK actual local velocity strafe_left: true
+CHECK head port matches skin: true
+CHECK actual local velocity walk_backward: true
+CHECK head port matches skin: true
+CHECK actual local velocity walk_forward_right: true
+CHECK head port matches skin: true
+CHECK actual local velocity walk_backward_left: true
+CHECK head port matches skin: true
+CHECK rotated local direction: true
+CHECK crouch direction: true
+CHECK stop settles crouch: true
+CHECK surrender pose: true
+CHECK surrender hides native gun: true
+CHECK arrest pose: true
+CHECK rearmed native gun: true
+CHECK rearm exits diagnostic animation: true
+CHECK muzzle recovered: true
+CHECK muzzle matches authored prop: true
+CHECK native loader: true
+CHECK 164 deform bones: true
+CHECK actual local velocity walk_forward: true
+CHECK head port matches skin: true
+CHECK actual local velocity run_forward: true
+CHECK head port matches skin: true
+CHECK actual local velocity strafe_right: true
+CHECK head port matches skin: true
+CHECK actual local velocity strafe_left: true
+CHECK head port matches skin: true
+CHECK actual local velocity walk_backward: true
+CHECK head port matches skin: true
+CHECK actual local velocity walk_forward_right: true
+CHECK head port matches skin: true
+CHECK actual local velocity walk_backward_left: true
+CHECK head port matches skin: true
+CHECK rotated local direction: true
+CHECK crouch direction: true
+CHECK stop settles crouch: true
+CHECK surrender pose: true
+CHECK surrender hides native gun: true
+CHECK arrest pose: true
+CHECK rearmed native gun: true
+CHECK rearm exits diagnostic animation: true
+CHECK muzzle recovered: true
+CHECK muzzle matches authored prop: true
+CHECK eight bearings walk_forward: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_forward: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings walk_forward_right: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_forward_right: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings strafe_right: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_right: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings walk_backward_right: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_backward_right: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings walk_backward: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_backward: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings walk_backward_left: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_backward_left: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings strafe_left: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_left: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings walk_forward_left: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_forward_left: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings walk_forward: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_forward: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings walk_forward_right: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_forward_right: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings strafe_right: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_right: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings walk_backward_right: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_backward_right: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings walk_backward: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_backward: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings walk_backward_left: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_backward_left: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings strafe_left: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_left: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings walk_forward_left: true
+CHECK visual does not drive world motion: true
+CHECK eight bearings crouch_forward_left: true
+CHECK visual does not drive world motion: true
+CHECK real collision-supported body: true
+CHECK both native feet query physical support: true
+CHECK real collision-supported body: true
+CHECK both native feet query physical support: true
+CHECK shared animation cache: true
+CHECK native dropped weapon exists without renderer: true
+CHECK native drop has mesh and collision: true
+CHECK drop preserves gameplay gun flag: true
+[CHARACTER-GAMEPLAY] checks=124 failed=0

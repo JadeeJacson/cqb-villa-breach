@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[FPS-ARMS] metrics={"ak_ads_step_deg_L":0.133825560206619,"ak_ads_step_deg_R":0.500491271419716,"ak_ads_twist_deg_L":157.089474295939,"ak_ads_twist_deg_R":54.0687190554471,"ak_reload_step_deg_L":12.4393969473022,"ak_reload_step_deg_R":2.24518478029778,"ak_reload_twist_deg_L":156.284368698898,"ak_reload_twist_deg_R":38.0785008555633,"pistol_ads_step_deg_L":0.727010236677655,"pistol_ads_step_deg_R":0.320764667742174,"pistol_ads_twist_deg_L":29.868354582889,"pistol_ads_twist_deg_R":88.7099986744411,"pistol_reload_4_step_deg_L":11.0960995893658,"pistol_reload_4_step_deg_R":11.2486603328988,"pistol_reload_4_twist_deg_L":39.9150943031499,"pistol_reload_4_twist_deg_R":78.3954000325374,"pistol_reload_5_step_deg_L":9.17293363468165,"pistol_reload_5_step_deg_R":3.16181781888622,"pistol_reload_5_twist_deg_L":86.8331210921819,"pistol_reload_5_twist_deg_R":78.3954000325374}
+[FPS-ARMS] checks=6089 failed=0
