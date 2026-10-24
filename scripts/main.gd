@@ -123,6 +123,10 @@ func _ready() -> void:
     menu = MainMenu.new()
     add_child(menu)
 
+    menu.replay_library_requested.connect(func() -> void:
+        get_tree().paused = false
+        if get_tree().change_scene_to_file("res://scenes/replay/replay_library.tscn") != OK:
+            push_error("Cannot open replay library"))
     menu.start_requested.connect(_on_menu_start)
     menu.training_requested.connect(func() -> void:
         get_tree().paused = false

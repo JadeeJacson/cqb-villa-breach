@@ -1,10 +1,19 @@
 extends Node
 ## Actual mission observer. Never emits combat signals or writes live actor state.
-## Session-local prototypes only: no claim of standalone replay-file portability.
+## Full-session disk chunks plus validated inert prototypes; same installed build.
 const Recorder = preload("res://scripts/replay/replay_recorder.gd")
 const Playback = preload("res://scripts/replay/replay_player.gd")
 const Track = preload("res://scripts/replay/live_visual_track.gd")
 const ViewCamera = preload("res://scripts/replay/replay_camera.gd")
+const Session = preload("res://scripts/replay/replay_session.gd")
+const SessionPlayback = preload("res://scripts/replay/replay_session_player.gd")
+const Archive = preload("res://scripts/replay/replay_visual_archive.gd")
+var session = Session.new()
+var session_playback = SessionPlayback.new()
+var saved_path := ""
+var static_root: Node3D
+var session_ready := false
+var playback_is_session := false
 const Ui = preload("res://scripts/ui/ui_kit.gd")
 var recorder = Recorder.new()
 var playback = Playback.new()
@@ -15,6 +24,8 @@ var _mouse_mode_before := Input.MOUSE_MODE_VISIBLE
 var _free_look := false
 var _playback_error := ""
 var tracks: Dictionary = {}
+var _actor_tracks := {}
+var _revision := 0
 var tape: Dictionary = {}
 var last_error := ""
 var recording := false
@@ -23,6 +34,8 @@ var view: CanvasLayer
 var viewport: SubViewport
 var world: Node3D
 var camera: Camera3D
+var vm_camera: Camera3D
+var vm_overlay: TextureRect
 var slider: HSlider
 var status: Label
 var _updating := false
@@ -44,6 +57,12 @@ func begin() -> void:
     close()
     _clear_tracks()
     tape = {}
+    saved_path = ""
+    session_ready = false
+    playback_is_session = false
+    if is_instance_valid(static_root): static_root.free()
+    static_root = Node3D.new()
+    static_root.name = "Static"
     clock_us = 0
     capture_count = 0
     capture_total_us = 0
@@ -51,8 +70,15 @@ func begin() -> void:
     _time_remainder = 0.0
     last_error = ""
     recorder.begin({"source":"production.mission", "pose":"live.skeleton.v1"})
+    if not session.begin():
+        _fail(session.last_error)
+        return
     recording = true
     _capture()
+    var excluded := {}
+    for track in tracks.values():
+        if is_instance_valid(track.source): excluded[track.source.get_instance_id()] = true
+    _static_visuals(get_parent(), static_root, excluded)
 
 func _process(delta: float) -> void:
     if view != null:
@@ -74,7 +100,21 @@ func _actors() -> Array[Node3D]:
         for actor in get_tree().get_nodes_in_group(group):
             if actor is Node3D and get_parent().is_ancestor_of(actor) and not actor.is_queued_for_deletion():
                 result.append(actor)
+    var live_player: Node3D = get_parent().get("player")
+    if is_instance_valid(live_player):
+        result.append(live_player)
+        if live_player.weapon_mgr != null and live_player.weapon_mgr.vm != null:
+            result.append(live_player.weapon_mgr.vm.holder)
+    _transient_actors(get_parent(), result)
     return result
+
+func _transient_actors(node: Node, result: Array[Node3D]) -> void:
+    for child in node.get_children():
+        if child == self: continue
+        if child is Throwable or (child is RigidBody3D and child.has_meta("pickup_grip")) or child.is_in_group("charges") or child.is_in_group("blood_pool") or child.is_in_group("blood_spatter"):
+            if child is Node3D and not child.is_queued_for_deletion() and not result.has(child): result.append(child)
+        else:
+            _transient_actors(child, result)
 
 func _capture() -> void:
     var began := Time.get_ticks_usec()
@@ -87,8 +127,13 @@ func _capture() -> void:
 func _collect_frame() -> void:
     var rows: Array = []
     for actor in _actors():
-        var id := "live.%d" % actor.get_instance_id()
-        if not tracks.has(id):
+        var actor_key := actor.get_instance_id()
+        var id: String = _actor_tracks.get(actor_key, "")
+        if id.is_empty() or not tracks[id].layout_matches(actor):
+            _revision += 1
+            var role := "viewmodel" if actor == get_parent().player.weapon_mgr.vm.holder else "live"
+            id = "%s_%d_%d" % [role, actor_key, _revision]
+            _actor_tracks[actor_key] = id
             if tracks.size() >= 128:
                 _fail("session visual prototype budget")
                 return
@@ -107,11 +152,14 @@ func _collect_frame() -> void:
             rows.append({"id":"view.camera", "position":cam.global_position,"rotation":cam.global_basis.get_rotation_quaternion(),"payload":ViewCamera.pack_fov(cam.fov)})
     if not recorder.record_frame(clock_us, rows):
         _fail(recorder.last_error)
+    elif session.should_flush(clock_us) and not session.append_chunk(recorder.snapshot()):
+        _fail(session.last_error)
 
 func _fail(reason: String) -> void:
     recording = false
     tape = {}
     last_error = reason
+    session_ready = false
     # Explicit state, not a fake successful replay or silent partial frame.
     print("[LIVE-REPLAY] unavailable: ", reason)
 
@@ -124,6 +172,27 @@ func freeze() -> void:
     recording = false
     if last_error.is_empty():
         tape = recorder.snapshot()
+        if not session.append_chunk(tape, true):
+            _fail(session.last_error)
+            return
+        var composite := Node3D.new()
+        composite.name = "ReplayWorld"
+        composite.add_child(static_root)
+        for id in tracks:
+            tracks[id].puppet.name = id
+            composite.add_child(tracks[id].puppet)
+        var archive := Archive.new()
+        var graph := archive.encode(composite)
+        composite.remove_child(static_root)
+        for track in tracks.values(): composite.remove_child(track.puppet)
+        composite.free()
+        if graph.is_empty() or not session.finish({"world": graph}, {"engine": Engine.get_version_info().string, "source": "production.mission", "visual": "silent.same-build.v1"}):
+            # Preserve the v1 death buffer even when the full archive is unavailable.
+            last_error = "full session not saved: " + archive.last_error + session.last_error
+            print("[LIVE-REPLAY] ", last_error)
+            return
+        saved_path = session.directory.path_join("session.cqbs")
+        session_ready = session_playback.load_session(session)
 
 func _finished(_result: Dictionary) -> void:
     if recording:
@@ -133,8 +202,14 @@ func _finished(_result: Dictionary) -> void:
         results.set_replay_available(not tape.is_empty())
 
 func open() -> bool:
-    if tape.is_empty() or view != null or not playback.load_tape(tape):
-        return false
+    if view != null: return false
+    if session_ready:
+        playback = session_playback
+        playback_is_session = true
+    else:
+        playback = Playback.new()
+        playback_is_session = false
+        if tape.is_empty() or not playback.load_tape(tape): return false
     _was_paused = get_tree().paused
     _mouse_mode_before = Input.mouse_mode
     _free_look = false
@@ -166,21 +241,14 @@ func open() -> bool:
     container.add_child(viewport)
     world = Node3D.new()
     viewport.add_child(world)
-    # Snapshot only static visuals on opening. Dynamic characters/doors/evidence
-    # are excluded here and supplied exclusively by the recorded tracks below.
-    var excluded := {}
-    for track in tracks.values():
-        if is_instance_valid(track.source):
-            excluded[track.source.get_instance_id()] = true
-    var live_player: Node = get_parent().get("player")
-    if is_instance_valid(live_player):
-        excluded[live_player.get_instance_id()] = true
-    _static_visuals(get_parent(), world, excluded)
+    # Static world was captured at deployment, never copied from the final live state.
+    if is_instance_valid(static_root): _static_visuals_root(static_root, world)
     for track in tracks.values():
         world.add_child(track.puppet)
     var light := DirectionalLight3D.new()
     light.rotation_degrees = Vector3(-55,-25,0)
     light.light_energy = 1.5
+    light.layers |= 1 << 9
     world.add_child(light)
     var env := WorldEnvironment.new()
     env.environment = Environment.new()
@@ -191,9 +259,27 @@ func open() -> bool:
     env.environment.ambient_light_energy = 0.7
     world.add_child(env)
     camera = Camera3D.new()
+    camera.cull_mask &= ~(1 << 9)
     world.add_child(camera)
     camera.make_current()
-    Ui.label(panel,"战局死亡回放 · 真实角色骨骼快照 · 仅视觉，不重放伤害/AI/计分",20,Ui.INK,Vector2(24,20),Vector2(1200,36))
+    # Match the shipped separate 50-degree first-person layer without live scripts.
+    var vm_view := SubViewport.new()
+    vm_view.size = Vector2i(1232,520)
+    vm_view.transparent_bg = true
+    vm_view.world_3d = viewport.world_3d
+    vm_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+    viewport.add_child(vm_view)
+    vm_camera = Camera3D.new()
+    vm_camera.near = 0.01; vm_camera.far = 6.0; vm_camera.fov = 50.0
+    vm_camera.cull_mask = 1 << 9
+    vm_view.add_child(vm_camera); vm_camera.make_current()
+    vm_overlay = TextureRect.new()
+    vm_overlay.position = Vector2(24,70); vm_overlay.size = Vector2(1232,520)
+    vm_overlay.texture = vm_view.get_texture()
+    vm_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    vm_overlay.stretch_mode = TextureRect.STRETCH_SCALE
+    panel.add_child(vm_overlay)
+    Ui.label(panel,("整局回放 · 已存盘 · 视觉/中性照明/无音频 · 不重放伤害计分" if playback_is_session else "8秒死亡回放 · 整局保存失败：" + last_error),20,Ui.INK,Vector2(24,20),Vector2(1200,36))
     slider = HSlider.new()
     slider.position = Vector2(24,605)
     slider.size = Vector2(1232,24)
@@ -216,12 +302,50 @@ func open() -> bool:
     _button(controls,"从头",restart_playback)
     speed_button = _button(controls,"1× 速度",cycle_speed)
     camera_button = _button(controls,"录制视角",toggle_camera)
-    _button(controls,"返回结算",close)
+    _button(controls,"返回回放库" if tape.is_empty() else "返回结算",close)
     status = Ui.label(panel,"",15,Ui.MUTED,Vector2(24,686),Vector2(1232,26))
     _show_sample(playback.seek_us(playback.bounds().start_us))
     if _playback_error.is_empty():
         playback.play()
     return true
+
+func open_file(path: String) -> bool:
+    if view != null or recording: return false
+    var loaded := Session.new()
+    if not loaded.load_session(path):
+        last_error = loaded.last_error
+        return false
+    var archive := Archive.new()
+    var composite := archive.decode(loaded.visuals.get("world", {}))
+    if composite == null:
+        last_error = archive.last_error
+        return false
+    var new_static := composite.get_node_or_null("Static") as Node3D
+    if new_static == null:
+        composite.free(); last_error = "missing static world"; return false
+    var new_tracks := {}
+    composite.remove_child(new_static)
+    for child in composite.get_children():
+        if not child is Node3D: continue
+        composite.remove_child(child)
+        var track := Track.new()
+        track.adopt(child)
+        new_tracks[str(child.name)] = track
+    composite.free()
+    _clear_tracks()
+    if is_instance_valid(static_root): static_root.free()
+    static_root = new_static; tracks = new_tracks; session = loaded
+    session_ready = session_playback.load_session(session)
+    saved_path = path
+    if not session_ready: last_error = session_playback.last_error; return false
+    return open()
+
+func _static_visuals_root(root: Node3D, parent: Node3D) -> void:
+    var wrapper := Node3D.new()
+    wrapper.transform = root.transform
+    wrapper.visible = root.visible
+    parent.add_child(wrapper)
+    _static_visuals(root, wrapper, {})
 
 func _button(parent: Control, text: String, action: Callable) -> Button:
     var button := Ui.button(parent,text,17)
@@ -277,8 +401,13 @@ func _show_sample(sample: Dictionary) -> void:
             else:
                 _playback_failed(track.last_error)
                 return
+        else:
+            _playback_failed("missing visual prototype: " + actor.id)
+            return
     camera.transform = view_camera.pose
     camera.fov = view_camera.fov
+    vm_camera.transform = view_camera.pose
+    vm_overlay.visible = not view_camera.free_mode
     _updating = true
     slider.value = sample.time_us
     _updating = false
@@ -324,6 +453,7 @@ func toggle_camera() -> void:
     camera_button.text = "自由视角" if view_camera.free_mode else "录制视角"
     camera.transform = view_camera.pose
     camera.fov = view_camera.fov
+    vm_overlay.visible = not view_camera.free_mode
 
 func _camera_input(event: InputEvent) -> void:
     if view == null or not view_camera.free_mode or not _playback_error.is_empty(): return
@@ -372,6 +502,8 @@ func close() -> void:
     camera_button = null
     speed_button = null
     camera = null
+    vm_camera = null
+    vm_overlay = null
     slider = null
     status = null
     view.queue_free()
@@ -385,7 +517,10 @@ func _clear_tracks() -> void:
     for track in tracks.values():
         track.dispose()
     tracks.clear()
+    _actor_tracks.clear()
+    _revision = 0
 
 func _exit_tree() -> void:
     close()
     _clear_tracks()
+    if is_instance_valid(static_root): static_root.free()

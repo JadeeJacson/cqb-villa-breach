@@ -51,6 +51,9 @@ func _ready() -> void:
     _modal("队友实操 / 可随时退出","使用正式玩家、队友 AI 与真实导航，练习待命、归队和就地占区。看见他实际执行才算完成，不是只按一下键。\n这是独立安全训练场：无敌人，新场景初始化库存，不写入生涯。尚不教授破门、队友投掷或上铐。")
     _button("开始队友实操",start_practice)
     _button("破门与开缝投掷（独立场景）",start_door_training)
+    _button("队友上铐（独立场景）",func() -> void:
+        get_tree().paused = false
+        get_tree().change_scene_to_file("res://scenes/flow/training_buddy_cuff.tscn"))
     _button("返回训练选择",return_training)
 
 func _world() -> void:
@@ -111,7 +114,7 @@ func _ui() -> void:
     prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     prompt.add_theme_stylebox_override("normal",Ui.panel_style(Ui.PANEL_BG,Ui.PANEL_EDGE,2,12.0))
     panel = PanelContainer.new()
-    panel.position = Vector2(220,120)
+    panel.position = Vector2(220,90)
     panel.size = Vector2(840,470)
     panel.add_theme_stylebox_override("panel",Ui.panel_style(Ui.PANEL_BG,Ui.PANEL_EDGE,2,20.0))
     ui.add_child(panel)

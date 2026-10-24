@@ -18,6 +18,7 @@ signal start_requested(daily: bool)
 signal quit_requested
 signal environment_requested
 signal labs_requested
+signal replay_library_requested
 signal training_requested
 
 ## 主页「行动选择卡」要直接走行动表（与 GameState.cycle_scenario 同一张表、同一套回落规则）
@@ -268,7 +269,7 @@ func _build_training_entry() -> void:
     Ui.ink(note, Ui.S_TINY, Ui.MUTED)
     box.add_child(note)
     var replay := CheckButton.new()
-    replay.text = "战局回放（实验性，高开销）"
+    replay.text = "整局录制（高开销，默认关）"
     replay.position = Vector2(48,590)
     replay.size = Vector2(300,44)
     Ui.ink(replay,Ui.S_TINY,Ui.MUTED)
@@ -276,6 +277,10 @@ func _build_training_entry() -> void:
     replay.toggled.connect(func(enabled: bool) -> void: Engine.set_meta("cqb_live_replay_enabled",enabled))
     replay.name = "战局回放开关"
     _root.add_child(replay)
+    var library := Ui.button(_root,"已保存回放",Ui.S_TINY)
+    library.position = Vector2(48,642)
+    library.size = Vector2(300,36)
+    library.pressed.connect(func() -> void: replay_library_requested.emit())
 
 
 # ============================================================

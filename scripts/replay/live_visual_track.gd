@@ -28,6 +28,25 @@ func build(actor: Node3D) -> void:
         playback_bone_versions.append(skeleton_copies[j].get_version())
         float_count += sk.get_bone_count() * 10
 
+
+func adopt(root: Node3D) -> void:
+    # A validated disk prototype already is an inert graph. Preserve wire order.
+    dispose()
+    puppet = root
+    _adopt_nodes(root)
+    float_count = copies.size() * 13
+    for sk in skeleton_copies:
+        bone_counts.append(sk.get_bone_count())
+        playback_bone_versions.append(sk.get_version())
+        float_count += sk.get_bone_count() * 10
+
+func _adopt_nodes(n: Node3D) -> void:
+    nodes.append(n)
+    copies.append(n)
+    if n is Skeleton3D: skeleton_copies.append(n)
+    for child in n.get_children():
+        if child is Node3D: _adopt_nodes(child)
+
 func _clone(n: Node, track: bool) -> Node3D:
     var out: Node3D
     if n is Skeleton3D:
@@ -48,6 +67,7 @@ func _clone(n: Node, track: bool) -> Node3D:
         mesh.material_override = n.material_override
         mesh.material_overlay = n.material_overlay
         mesh.cast_shadow = n.cast_shadow
+        mesh.layers = n.layers
         for i in n.get_surface_override_material_count():
             mesh.set_surface_override_material(i, n.get_surface_override_material(i))
         out = mesh
@@ -70,6 +90,21 @@ func _clone(n: Node, track: bool) -> Node3D:
         if child is Node3D and not (child is Camera3D or child is Light3D or child is AudioStreamPlayer3D or child is GPUParticles3D or child is CPUParticles3D):
             out.add_child(_clone(child, track))
     return out
+
+func layout_matches(actor: Node3D) -> bool:
+    var current: Array[Node3D] = []
+    _layout_nodes(actor, current)
+    if current.size() != nodes.size(): return false
+    for i in current.size():
+        if current[i] != nodes[i]: return false
+    for j in skeletons.size():
+        if not is_instance_valid(skeletons[j]) or skeletons[j].get_version() != bone_versions[j]: return false
+    return true
+
+func _layout_nodes(n: Node3D, into: Array[Node3D]) -> void:
+    into.append(n)
+    for child in n.get_children():
+        if child is Node3D and not (child is Camera3D or child is Light3D or child is AudioStreamPlayer3D or child is GPUParticles3D or child is CPUParticles3D): _layout_nodes(child, into)
 
 func capture() -> PackedByteArray:
     if float_count * 4 > MAX_RAW or not is_instance_valid(source):

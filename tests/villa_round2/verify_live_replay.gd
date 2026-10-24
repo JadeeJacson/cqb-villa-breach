@@ -34,6 +34,17 @@ func _run() -> void:
     print("[LIVE-POSE] bones=%d doors=%d hostages=%d peak_payload=%d" % [skeleton_count,door_count,hostages,payload_peak])
     check(skeleton_count >= 164 * 12,"actual full skeletons, not six capsule proxies")
     check(door_count == 30 and hostages == 2,"all actual doors and hostages tracked")
+    # Lifecycle probe: explicit real damage/surrender mechanisms, not an input-only combat claim.
+    var enemies := get_tree().get_nodes_in_group("enemies")
+    var before_tracks: int = replay.tracks.size()
+    enemies[0]._surrender()
+    for frame in 90: await get_tree().physics_frame
+    check(replay.recording and replay.last_error.is_empty(), "surrender/flag/drop topology remains recordable: " + replay.last_error)
+    check(replay.tracks.size() > before_tracks, "new visual topology has a distinct historical prototype")
+    enemies[1].take_damage(1000.0, false, scene.player.global_position, scene.player)
+    for frame in 600: await get_tree().physics_frame
+    check(replay.recording and replay.last_error.is_empty(), "actual death/ragdoll remains recordable: " + replay.last_error)
+    check(replay.session.index.size() >= 1, "production scene actually flushes a full five-second chunk")
     var careers: Dictionary = GameState.career.duplicate(true)
     scene.player.damage(1000.0,scene.player.position+Vector3.FORWARD)
     var deadline:=Time.get_ticks_msec()+30000
@@ -44,6 +55,8 @@ func _run() -> void:
     check(not replay.recording and not replay.tape.is_empty(),"actual death freezes valid tape")
     check(Format.validate(replay.tape).is_empty(),"full production tape satisfies existing format budgets")
     check(not scene.results._replay_button.disabled,"result button enabled only for valid replay")
+    check(replay.session_ready and not replay.saved_path.is_empty(), "whole session saved independently: " + replay.last_error)
+    var saved: String = replay.saved_path
     var after_death: Dictionary = GameState.career.duplicate(true)
     var shot_count: int = scene.gm.shots_fired
     var damage: float = scene.gm.damage_taken
@@ -55,10 +68,18 @@ func _run() -> void:
     var transforms := {}
     var poses := {}
     for id in replay.tracks:
-        transforms[id] = replay.tracks[id].puppet.transform
-        poses[id] = _bone_poses(replay.tracks[id])
+        if replay.tracks[id].puppet.visible:
+            transforms[id] = replay.tracks[id].puppet.transform
+            poses[id] = _bone_poses(replay.tracks[id])
     replay._show_sample(replay.playback.seek_us(bounds.end_us))
     replay._show_sample(replay.playback.seek_us(bounds.start_us))
+    var expected_visible := {}
+    for actor in first.actors:
+        if actor.id != "view.camera": expected_visible[actor.id] = true
+    var actual_visible := {}
+    for id in replay.tracks:
+        if replay.tracks[id].puppet.visible: actual_visible[id] = true
+    check(expected_visible == actual_visible, "reverse seek hides all entities born later")
     var equal := true
     for id in transforms: equal = equal and replay.tracks[id].puppet.transform.is_equal_approx(transforms[id])
     check(equal,"reverse seek restores exact visual transforms")
@@ -76,6 +97,20 @@ func _run() -> void:
     scene.queue_free()
     for frame in 4:await get_tree().process_frame
     check(not get_tree().paused and get_tree().get_nodes_in_group("enemies").is_empty(),"teardown unpauses and frees live actors")
+    if not saved.is_empty():
+        var independent := preload("res://scripts/replay/live_replay.gd").new()
+        add_child(independent)
+        check(independent.open_file(saved), "saved replay opens after actual mission freed: " + independent.last_error)
+        if independent.view != null:
+            independent._show_sample(independent.playback.seek_us(0))
+            check(independent._playback_error.is_empty(), "loaded visual wire order and bone poses valid")
+            independent._show_sample(independent.playback.seek_us(independent.playback.bounds().end_us))
+            check(independent._playback_error.is_empty(), "loaded end pose valid")
+            check(independent.playback_is_session, "file viewer uses full timeline")
+            for track in independent.tracks.values(): check(_inert(track.puppet), "disk prototype is inert")
+            independent.close()
+        independent.queue_free()
+        for frame in 3: await get_tree().process_frame
     check(GameState.career != careers,"only real death, not viewer, recorded the round")
     print("[LIVE-REPLAY-DONE] checks=%d failures=%d" % [checks,failures])
     AudioManager.request_quit(0 if failures==0 else 1)
