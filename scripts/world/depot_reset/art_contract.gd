@@ -44,6 +44,20 @@ func _run() -> void:
         if n.get_script()!=null:
             scripted = true
     check(not scripted,"no imported behavior scripts")
+    var triangles := 0
+    for mi in world.get_node("StaticVisualBatches").get_children():
+        for surface in mi.mesh.get_surface_count():
+            var count: int = mi.mesh.surface_get_array_index_len(surface)
+            if count==0:
+                count = mi.mesh.surface_get_array_len(surface)
+            triangles += count/3
+    check(triangles<300000,"static environment under 300k triangles")
+    var shadows := 0
+    for light in world.find_children("*","Light3D",true,false):
+        if light.shadow_enabled:
+            shadows += 1
+    check(shadows==4,"three warehouse shadow spots plus sun")
+    print("DEPOT_ART_BUDGET static_triangles=",triangles," world_shadow_lights=",shadows)
     print("DEPOT_ART_CONTRACT checks=",checks," failures=",failures," collision_shapes=",actual.size()," unique_library_assets=",used.size()," batches=",world.get_meta("depot_visual_batch",{}))
     world.queue_free()
     await process_frame

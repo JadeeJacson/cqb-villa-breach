@@ -29,7 +29,13 @@ func run(host) -> void:
         ["forklift_detail",Vector3(-11.6,1.55,7.6),Vector3(-9,1.1,5.4)],
         ["corridor",Vector3(11.6,1.65,8),Vector3(11.6,1.65,-11)],
         ["office",Vector3(14,1.65,-9),Vector3(16,1.3,-12)]]
+    var only_views := ""
+    for arg in OS.get_cmdline_user_args():
+        if arg.begins_with("--depot-capture-views="):
+            only_views = arg.trim_prefix("--depot-capture-views=")
     for view in views:
+        if not only_views.is_empty() and not String(view[0]) in only_views.split(","):
+            continue
         camera.position = view[1]
         camera.look_at(view[2])
         for frame in range(2):

@@ -35,13 +35,13 @@ static func box(parent: Node3D, size: Vector3, at: Vector3, key: String) -> Mesh
     mi.position = at
     return mi
 
-static func cylinder(parent: Node3D, radius: float, height: float, at: Vector3, key: String, roll: float = 0.0) -> void:
+static func cylinder(parent: Node3D, radius: float, height: float, at: Vector3, key: String, roll: float = 0.0, segments: int = 20) -> void:
     var mi := MeshInstance3D.new()
     var mesh := CylinderMesh.new()
     mesh.top_radius = radius
     mesh.bottom_radius = radius
     mesh.height = height
-    mesh.radial_segments = 20
+    mesh.radial_segments = segments
     mi.mesh = mesh
     mi.material_override = mat(key)
     parent.add_child(mi)
@@ -234,8 +234,8 @@ static func refine_prop(node: Node3D, p: Dictionary, recipe: Dictionary) -> void
     elif kind=="security_bollard":
         var radius := float(recipe.parts[0].cyl[0])
         for y in [.17,.70]:
-            cylinder(node,radius+.001,.055,Vector3(0,y,0),"white")
-        cylinder(node,radius+.002,.045,Vector3(0,.023,0),"steel")
+            cylinder(node,radius+.002,.055,Vector3(0,y,0),"white",0.0,16)
+        cylinder(node,radius+.003,.045,Vector3(0,.023,0),"steel",0.0,16)
     elif kind=="column":
         for y in [.12,.36,.60]:
             box(node,Vector3(.505,.10,.505),Vector3(0,y,0),"steel")
@@ -290,7 +290,7 @@ static func dress(root: Node3D, data: Dictionary) -> void:
     for x in [-16.0,-8.0,0.0,8.0]:
         box(art,Vector3(.16,.20,23.8),Vector3(x,6.35,-2),"steel")
         for z in [-10.0,-4.0,2.0,8.0]:
-            rod(art,Vector3(x-3.9,6.30,z),Vector3(x,5.95,z),.035,"zinc")
+            rod(art,Vector3(maxf(x-3.9,-17.7),6.30,z),Vector3(x,5.95,z),.035,"zinc")
             rod(art,Vector3(x,5.95,z),Vector3(x+1.8,6.30,z),.035,"zinc")
     for x in [9.1,12.8]:
         box(art,Vector3(.20,.08,23.7),Vector3(x,3.17,-2),"zinc")
