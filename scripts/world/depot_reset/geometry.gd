@@ -44,6 +44,10 @@ static func material(key: String) -> Material:
         kind = 2
     elif key in ["metal","metal_dark","grey_steel"]:
         kind = 3
+    elif key in ["cable_blue","cable_orange","cable_yellow"]:
+        kind = 3
+        m.metallic = .22
+        m.roughness = .78
     elif key in ["wood","wood_light","wood_dark"]:
         kind = 4
     if kind>=0:
@@ -278,12 +282,15 @@ static func _lighting(root: Node3D) -> void:
     sun.rotation_degrees = Vector3(-48,-30,0)
     for x in [-13.0,-4.0,5.0]:
         for z in [-10.0,-1.0,7.0]:
-            var light := OmniLight3D.new()
+            var light := SpotLight3D.new()
             light.position = Vector3(x,5.45,z)
             light.light_color = Color("e3dec1") if z>0 else Color("c6dade")
-            light.light_energy = 1.5
-            light.omni_range = 10
-            # Three omni shadow lights, plus one sun; other points restricted range.
+            light.light_energy = 1.8
+            light.spot_range = 10
+            light.spot_angle = 65
+            light.spot_angle_attenuation = .7
+            light.rotation_degrees.x = -90
+            # Three down-facing shadow spots, plus sun; no six-face point shadows.
             light.shadow_enabled = x == -4.0
             root.add_child(light)
     for z in [-11.0,-5.0,1.0,7.0]:

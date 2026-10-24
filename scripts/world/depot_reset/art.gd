@@ -6,6 +6,7 @@ static var _scenes: Dictionary = {}
 static var _bounds: Dictionary = {}
 static var _mats: Dictionary = {}
 static var _tints: Dictionary = {}
+static var _rack_mesh: ArrayMesh
 
 static func mat(key: String) -> StandardMaterial3D:
     if _mats.has(key):
@@ -70,6 +71,11 @@ static func model(parent: Node3D, id: String, at: Vector3, size: Vector3 = Vecto
             return null
         _scenes[id] = scene
     var instance: Node3D = _scenes[id].instantiate()
+    if id=="pallet_rack_bay_fixed_real":
+        for leaf in instance.find_children("*","MeshInstance3D",true,false):
+            if _rack_mesh==null:
+                _rack_mesh = align_rack_mesh(leaf.mesh)
+            leaf.mesh = _rack_mesh
     var holder := Node3D.new()
     holder.name = id
     holder.set_meta("depot_library_asset",id)
@@ -111,6 +117,41 @@ static func model(parent: Node3D, id: String, at: Vector3, size: Vector3 = Vecto
     holder.rotation.y = yaw
     return holder
 
+static func rack_height(y: float) -> Vector2:
+    # Source beam/slat spans measured from pinned glTF accessor positions.
+    # Map the three load surfaces to .19 / 1.24 / 2.29m, retaining 3m uprights.
+    # The file is unmodified; only a shared runtime ArrayMesh is adapted.
+    var source := [0.0,.139,.248,.979,1.088,1.819,1.928,2.0]
+    var target := [0.0,.11,.19,1.16,1.24,2.21,2.29,3.0]
+    for i in range(source.size()-1):
+        if y<=source[i+1]:
+            var slope: float = (target[i+1]-target[i])/(source[i+1]-source[i])
+            return Vector2(target[i]+(y-source[i])*slope,slope)
+    return Vector2(3.0,1.0)
+
+static func align_rack_mesh(source: Mesh) -> ArrayMesh:
+    var result := ArrayMesh.new()
+    for surface in source.get_surface_count():
+        var arrays := source.surface_get_arrays(surface)
+        var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+        var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+        var tangents: PackedFloat32Array = arrays[Mesh.ARRAY_TANGENT]
+        for i in vertices.size():
+            var mapped := rack_height(vertices[i].y)
+            vertices[i].y = mapped.x
+            normals[i] = Vector3(normals[i].x,normals[i].y/mapped.y,normals[i].z).normalized()
+            if tangents.size()==vertices.size()*4:
+                var t := Vector3(tangents[i*4],tangents[i*4+1]*mapped.y,tangents[i*4+2]).normalized()
+                tangents[i*4] = t.x
+                tangents[i*4+1] = t.y
+                tangents[i*4+2] = t.z
+        arrays[Mesh.ARRAY_VERTEX] = vertices
+        arrays[Mesh.ARRAY_NORMAL] = normals
+        arrays[Mesh.ARRAY_TANGENT] = tangents
+        result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+        result.surface_set_material(surface,source.surface_get_material(surface))
+    return result
+
 static func refine_prop(node: Node3D, p: Dictionary, recipe: Dictionary) -> void:
     var kind := String(p.kind)
     var replace := kind in ["pallet_rack","loaded_pallet","pallet_boxes","desk","chair_office","monitor","hand_truck"]
@@ -122,7 +163,14 @@ static func refine_prop(node: Node3D, p: Dictionary, recipe: Dictionary) -> void
     var lot := int(String(p.id).trim_prefix("prop_"))
     if kind=="pallet_rack":
         model(node,"pallet_rack_bay_fixed_real",Vector3.ZERO,size)
-        # Real frame replaces beams/posts; retained cargo still fills the blockers.
+        # Every original cardboard blocker is visibly represented, including
+        # the upper tier, not merely the co-located loaded-pallet lower mass.
+        for part in recipe.parts:
+            if part.get("mat","")=="cardboard":
+                var dimensions := Vector3(part.box[0],part.box[1],part.box[2])
+                var base := Vector3(part.pos[0],part.pos[1],part.pos[2])-Vector3(0,dimensions.y*.5,0)
+                model(node,"parcel_small_real",base,dimensions)
+        # Real frame's runtime beam heights now match original load surfaces.
         plaque(node,"B / %02d"%(lot/2+1),Vector3(0,2.57,.535),Vector2(.65,.23),0,"blue",24)
     elif kind in ["loaded_pallet","pallet_boxes"]:
         var number := 0
@@ -172,12 +220,22 @@ static func refine_prop(node: Node3D, p: Dictionary, recipe: Dictionary) -> void
         for x in [-.38,.38]:
             box(node,Vector3(.16,.10,.08),Vector3(x,1.84,.12),"lens")
         plaque(node,"ND / 07",Vector3(0,.60,-1.306),Vector2(.55,.20),PI,"dark",22)
+        box(node,Vector3(1.08,.10,.035),Vector3(0,.32,-1.307),"rubber")
+        for y in [.77,.81,.85]:
+            box(node,Vector3(.64,.012,.018),Vector3(0,y,-1.307),"steel")
+        for x in [-.41,.41]:
+            box(node,Vector3(.10,.14,.025),Vector3(x,.64,-1.307),"red")
     elif kind=="shipping_container":
         for side in [-1.0,1.0]:
             for i in range(26):
                 box(node,Vector3(.028,2.35,.040),Vector3(side*1.267,1.3,-2.8+i*.22),"blue")
         plaque(node,"NORTH / FREIGHT",Vector3(1.285,1.8,.2),Vector2(3.2,.42),PI*.5,"dark",32)
         plaque(node,"ND 204 / 6",Vector3(0,1.75,3.03),Vector2(1.55,.32),0,"paper",30)
+    elif kind=="security_bollard":
+        var radius := float(recipe.parts[0].cyl[0])
+        for y in [.17,.70]:
+            cylinder(node,radius+.001,.055,Vector3(0,y,0),"white")
+        cylinder(node,radius+.002,.045,Vector3(0,.023,0),"steel")
     elif kind=="column":
         for y in [.12,.36,.60]:
             box(node,Vector3(.505,.10,.505),Vector3(0,y,0),"steel")

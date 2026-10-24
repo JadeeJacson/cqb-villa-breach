@@ -1,6 +1,7 @@
 extends SceneTree
 ## New art acceptance: exact pre-art collision signature, original asset hashes,
 ## baked PBR inputs and no foreign behavior scripts. Not human combat acceptance.
+const Art = preload("res://scripts/world/depot_reset/art.gd")
 const Geometry = preload("res://scripts/world/depot_reset/geometry.gd")
 var checks := 0
 var failures := 0
@@ -21,6 +22,8 @@ func _run() -> void:
             check(String(buffer.uri).begins_with("data:"),"no external buffer "+asset.file)
         if not String(asset.file).ends_with("/fluorescent.gltf"):
             check(gltf.materials[0].has("normalTexture") and gltf.materials[0].pbrMetallicRoughness.has("baseColorTexture") and gltf.materials[0].pbrMetallicRoughness.has("metallicRoughnessTexture"),"baked PBR maps "+asset.file)
+    for pair in [[.248,.19],[1.088,1.24],[1.928,2.29],[2.0,3.0]]:
+        check(absf(Art.rack_height(pair[0]).x-pair[1])<.00001,"rack surface alignment")
     var world := Node3D.new()
     root.add_child(world)
     var data := Geometry.build(world)
