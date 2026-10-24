@@ -1,8 +1,11 @@
 extends Node3D
 ## Optional production-mechanism onboarding. No GameManager, run_started or
 ## run_finished: practice cannot award ranks, achievements, daily wins or records.
+const Tactics = preload("res://scripts/flow/training_tactics.gd")
 const Ui = preload("res://scripts/ui/ui_kit.gd")
 enum Stage { INTRO, PRACTICE, BRIEFING, PAUSED }
+var tactics = Tactics.new()
+var tactics_active := false
 var stage := Stage.INTRO
 var player: Player
 var target: Enemy
@@ -141,12 +144,14 @@ func _intro() -> void:
     stage = Stage.INTRO
     _modal("行动前训练 / 可随时跳过","你将进入有武装嫌犯与被绑人质的建筑。先识别、再决定是否开火；举手者应上铐，人质误伤会导致任务失败。\n本训练使用正式玩家、武器、判定盒与交互机制；靶位角色明确关闭自主 AI。训练不计生涯。")
     _button("开始引导训练",func() -> void: start_practice(true))
+    _button("战术姿态 · 蹲伏 / 侧倾 / 夜视 / 手电",start_tactics)
     _button("自由靶场",func() -> void: start_practice(false))
     _button("跳过训练 · 查看行动简报",briefing)
     _button("返回主菜单",return_menu)
 
 func start_practice(guided: bool) -> void:
     stage = Stage.PRACTICE
+    tactics_active = false
     step = 0 if guided else -1
     panel.visible = false
     prompt.visible = true
@@ -154,11 +159,36 @@ func start_practice(guided: bool) -> void:
     get_tree().paused = false
     Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
+func start_tactics() -> void:
+    start_practice(false)
+    tactics.begin(player.night_vision_on,player.flashlight_on)
+    tactics_active = true
+    _tactics_tick()
+
+func _tactics_tick() -> void:
+    tactics.observe(player.is_crouched(),player.lean_amount(),player.night_vision_on,player.flashlight_on)
+    if tactics.done():
+        tactics_active = false
+        stage = Stage.INTRO
+        _modal("战术姿态练习完成","已实际完成蹲伏、左右侧倾、夜视切换与恢复、手电切换与恢复。姿态练习不等于交战、队友破门或投掷物教学；不计入生涯。\n可继续基础操练，或进入行动简报。")
+        _button("继续基础操练",func() -> void: start_practice(true))
+        _button("重练战术姿态",start_tactics)
+        _button("行动简报",briefing)
+        _button("返回主菜单",return_menu)
+        return
+    var keys := {}
+    for action in ["crouch","lean_left","lean_right","night_vision","flashlight"]:
+        keys[action] = GameState.bound_key_text(action)
+    prompt.text = tactics.instruction(keys) + "\nEsc：暂停 / 重置 / 简报 / 返回菜单；侧倾和蹲伏遵循你的长按/切换设置。"
+
 func _process(_delta: float) -> void:
     if stage != Stage.PRACTICE:
         return
     if is_instance_valid(hostage) and hostage.state == Hostage.State.DEAD:
         _practice_failed()
+        return
+    if tactics_active:
+        _tactics_tick()
         return
     _aim_seen = _aim_seen or player.weapon_mgr.ads_amount >= 0.9
     if step == 0 and player.global_position.distance_to(_origin) > 1.5:
