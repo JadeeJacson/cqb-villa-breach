@@ -1,0 +1,124 @@
+{
+  "checks": 685,
+  "engine": "4.7.2-stable (official)",
+  "failures": 0,
+  "samples": [
+    {
+      "anchor": "player",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "buddy",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "entry_dock",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "entry_staff",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "entry_service",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_r1",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_r2",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_d1",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_d2",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_p1",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_p2",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_p3",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_t1",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_s1",
+      "nav_error": 0.230488643050194
+    },
+    {
+      "anchor": "enemy_s2",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_s3",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_s4",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_s5",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_s6",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_o",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_u",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_b",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "enemy_h",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "hostage_records",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "hostage_break",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "evidence_office",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "evidence_returns",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "evidence_dispatch",
+      "nav_error": 0.224999994039536
+    },
+    {
+      "anchor": "extract",
+      "nav_error": 0.224999994039536
+    }
+  ],
+  "scope": "isolated_same_geometry_proxy_capsules_not_production_CQB"
+}
