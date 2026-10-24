@@ -1,0 +1,11 @@
+scripts/replay/replay_core_lab.gd: git diff --no-index --check clean
+scripts/replay/replay_core_lab.gd.uid: git diff --no-index --check clean
+scenes/labs/replay_core_lab.tscn: git diff --no-index --check clean
+start-replay-core-lab.bat: git diff --no-index --check clean
+tests/replay/run_isolated.py: git diff --no-index --check clean
+tests/replay/verify_lab.gd: git diff --no-index --check clean
+tests/replay/verify_lab.gd.uid: git diff --no-index --check clean
+tests/replay/verify_lab.tscn: git diff --no-index --check clean
+tests/tools/test_replay_gate.py: git diff --no-index --check clean
+docs/REPLAY-CORE-LAB.md: git diff --no-index --check clean
+docs/qa/replay-core/README.md: git diff --no-index --check clean
