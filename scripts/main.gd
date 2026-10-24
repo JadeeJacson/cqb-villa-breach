@@ -53,6 +53,13 @@ func _ready() -> void:
     # 不设置 PROCESS_MODE_ALWAYS：暂停必须真的冻住敌人、玩家与计时
     if GameState.fullscreen:
         get_window().mode = Window.MODE_FULLSCREEN
+    # 引擎遮挡剔除（与 art slice 同款）：墙的 BoxOccluder3D 在 builder 里早已生成
+    # （villa_living_builder / villa_full_builder），但主场景从没打开过这个开关 ——
+    # 2026-10-24 实测（RTX4060，--seed 固定 A/B）：不开时 GPU 只挂 6%，主线程被
+    # ~2100 draw 的剔除+提交占满，进图 8-14fps；打开后主线程让出 ~25-30ms/帧。
+    # 这与 occlusion.gd 那套「房间 visible=false」自研剔除是两回事（那套因闪烁
+    # 被制作人判关），引擎这套是保守的深度剔除，没有可见性伪影。
+    get_viewport().use_occlusion_culling = true
 
     # 1. 世界
     map = get_meta("mission_builder", Missions.runtime_builder(GameState.mission))
