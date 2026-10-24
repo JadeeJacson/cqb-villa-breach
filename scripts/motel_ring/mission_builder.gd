@@ -113,7 +113,7 @@ static func spawn_evidence(root:Node3D,_sd:int) -> int:
     for row in spec.evidence:
         var ev:=Evidence.new();ev.setup(row.label,D.vec3(row.position));root.add_child(ev)
     return spec.evidence.size()
-static func make_buddy() -> Buddy:return preload("res://scripts/ai/villa_mission_buddy.gd").new()
+static func make_buddy() -> Buddy:return preload("res://scripts/motel_ring/mission_buddy.gd").new()
 static func configure_scenario(row:Dictionary,root:Node3D) -> Dictionary:
     var operation:=clampi(int(root.get_meta("motel_operation",row.op)),0,3)
     # The legacy motel intentionally has only SWEEP. Choose an existing ruleset

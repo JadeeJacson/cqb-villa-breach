@@ -3290,8 +3290,24 @@ func _check_running() -> void:
     p.set("hp", 100000.0)
     p.set("is_dead", false)
     _ok(InputMap.has_action("melee") and InputMap.has_action("squad_follow"), "运行时输入动作已注册")
-    var wm = p.get("weapon_mgr")
-    _ok(wm != null and wm.weapons.size() == 3, "三把武器就绪（三槽各选一，仍然只带三把）")
+    # This suite's optics/FOV/reload geometry is the legacy compatibility contract.
+    # First assert the actual default production route, then explicitly rebuild only
+    # the weapon presentation fixture. Production V4 is exercised independently by
+    # fps_* suites and motel combat; never change its FOV/HUD to satisfy old optics.
+    var production: WeaponManager = p.weapon_mgr
+    _ok(production.weapons.size() == 4, "生产默认三枪加独立匕首槽")
+    _ok(production.director != null, "生产默认第一人称导演接管")
+    _ok(production.weapons[3].data.model_kind == "knife" and production.weapons[3]._model == null,
+        "匕首不伪造枪管、瞄具和弹匣")
+    var old_vm: ViewModelRig = production.vm
+    production.free()
+    old_vm.free()
+    p.weapon_mgr = WeaponManager.new()
+    p.add_child(p.weapon_mgr)
+    p.weapon_mgr.setup(p, p.cam, false)
+    var wm = p.weapon_mgr
+    _ok(wm.director == null, "显式旧视图兼容夹具不接管生产 V4")
+    _ok(wm != null and wm.weapons.size() == 3, "旧视图兼容：三槽三枪就绪")
     if wm != null and wm.weapons.size() == 3:
         # 装备面板选的东西必须真的落到手里这把枪上。
         # 以前这里是按下标认枪（[0] 步枪 / [1] 霰弹 / [2] 手枪）——三槽各选一之后
@@ -4065,7 +4081,7 @@ func _check_optic(p: Node3D) -> void:
     # 会当场收尾，量出来的其实是两次腰射，断言恒真（v46 就是这么"绿"过去的）。
     var rl_guns := 0
     var min_dip := 1e20                  # 枪口下垂量最小的一支：还得看得出在低头
-    var max_extra := 0.0                 # 整把枪最低点多低下去多少：不能吃掉一屏
+    var max_extra := 0.0                 # 腰射时可见的网格采样点：不能额外滑落一屏
     var min_head := 1e20                 # 枪口/瞄具离底边与右边的余量
     var head_worst := ""
     wm.set("ads_amount", 0.0)
@@ -4079,9 +4095,16 @@ func _check_optic(p: Node3D) -> void:
         w.set("is_reloading", false)
         for i in 40:
             w.update(1.0 / 60.0, 0.0, true)
-        var hip_lowest := 0.0
+        # Track the same initially on-screen mesh centres. Imported M870 stock
+        # centres already outside the frame must not dominate this measurement.
+        # A nonempty sample assertion prevents an off-screen/vacuous pass.
+        var hip_samples: Dictionary = {}
         for m in _vm_meshes(model):
-            hip_lowest = maxf(hip_lowest, vcam.unproject_position((m as Node3D).global_position).y)
+            var point := (m as Node3D).global_position
+            var screen := vcam.unproject_position(point)
+            if m.visible and not vcam.is_position_behind(point) and Rect2(Vector2.ZERO, vs).has_point(screen):
+                hip_samples[m] = screen.y
+        _ok(not hip_samples.is_empty(), "%s 换弹可见采样非空（%d）" % [wd.id, hip_samples.size()])
         var muzzle_hip_y := vcam.unproject_position(muzzle_of.global_position).y
         w.ammo_in_mag = maxi(0, wd.mag_size - 5)
         (w.get("mags") as Array).append(wd.mag_size)   # 保证这一匣有得换（弹匣制，给散弹没用）
@@ -4091,13 +4114,12 @@ func _check_optic(p: Node3D) -> void:
         rl_guns += 1
         for i in int(wd.reload_time * 0.5 * 60.0):
             w.update(1.0 / 60.0, 0.0, true)
-        var rl_lowest := 0.0
-        for m in _vm_meshes(model):
-            rl_lowest = maxf(rl_lowest, vcam.unproject_position((m as Node3D).global_position).y)
+        for m in hip_samples:
+            var reload_y := vcam.unproject_position((m as Node3D).global_position).y
+            max_extra = maxf(max_extra, minf(vs.y, reload_y) - float(hip_samples[m]))
         var muzzle_sp := vcam.unproject_position(muzzle_of.global_position)
         var sight_sp := vcam.unproject_position(sight_of.global_position)
         min_dip = minf(min_dip, muzzle_sp.y - muzzle_hip_y)
-        max_extra = maxf(max_extra, rl_lowest - hip_lowest)
         var head := minf(vs.y - maxf(muzzle_sp.y, sight_sp.y), vs.x - maxf(muzzle_sp.x, sight_sp.x))
         if head < min_head:
             min_head = head
@@ -4114,7 +4136,7 @@ func _check_optic(p: Node3D) -> void:
     _ok(min_dip > 25.0,
         "换弹时枪口确实在往下走（最低的一支也低了 %.0fpx）—— 下垂是真的，不是没动" % min_dip)
     _ok(max_extra < 120.0,
-        "整把枪额外低下去不超过一截（最多 %.0fpx，视口高 %.0f）" % [max_extra, vs.y])
+        "腰射可见采样点额外低下去不超过一截（最多 %.0fpx，视口高 %.0f）" % [max_extra, vs.y])
     _ok(min_head > 40.0,
         "换弹中枪口与瞄具没贴到屏幕边（最紧的一支还剩 %.0fpx：%s，视口 %.0f,%.0f）"
         % [min_head, head_worst, vs.x, vs.y])
@@ -6475,7 +6497,14 @@ func _setup_damage_rig() -> void:
         _ok(false, "没有可用于伤害测试的敌人")
         _enter(Step.CLEAR)
         return
-    _dmg_enemy = es[0] as Enemy
+    var previous_enemy := es[0] as Enemy
+    _dmg_enemy = Enemy.new()
+    _dmg_enemy.kind = previous_enemy.kind
+    _dmg_enemy.behavior = "hold"
+    _dmg_enemy.position = previous_enemy.position
+    # Do not emit a kill or change the mission headcount: replace the fixture body.
+    previous_enemy.free()
+    _main.add_child(_dmg_enemy)
     _aim(p, LevelBuilder.PLAYER_ENTRY, 180.0)
     var wm = p.get("weapon_mgr")
     # 按 id 认枪：三槽各选一之后下标会变，而这套伤害判据验的是「步枪/霰弹/手枪各自的分部位账」

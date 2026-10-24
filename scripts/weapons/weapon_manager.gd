@@ -21,6 +21,8 @@ var switching := false
 var vm: ViewModelRig             # 视图模型骨架：枪由它下面那台同步相机画
 var director = null              # FpsDirector（USE_FPS_PIPELINE 且有步枪槽时才有）
 
+var _use_fps_pipeline := USE_FPS_PIPELINE
+
 var _player: Player
 var _cam: Camera3D
 var _swap_timer := 0.0
@@ -40,7 +42,9 @@ var throwing: bool:
     get: return throw_phase in ["prepare", "release", "recover"]
 
 
-func setup(p: Player, cam: Camera3D) -> void:
+func setup(p: Player, cam: Camera3D, pipeline_enabled: bool = USE_FPS_PIPELINE) -> void:
+    # Explicit rollback/compatibility fixture; production callers keep the default.
+    _use_fps_pipeline = pipeline_enabled
     _player = p
     _cam = cam
     vm = ViewModelRig.new()
@@ -61,7 +65,7 @@ func setup(p: Player, cam: Camera3D) -> void:
         vm.holder.add_child(w)
         w.setup(p, cam, d, vm)
         weapons.append(w)
-    if USE_FPS_PIPELINE:
+    if _use_fps_pipeline:
         var knife := Weapon.new()
         vm.holder.add_child(knife)
         knife.setup(p, cam, WeaponData.make_knife(), vm)
@@ -82,7 +86,7 @@ func setup(p: Player, cam: Camera3D) -> void:
 
 ## 装配第一人称导演；失败（没有步枪槽/视图资源缺失）就丢掉，旧路径照常工作
 func _attach_director() -> void:
-    if not USE_FPS_PIPELINE:
+    if not _use_fps_pipeline:
         return
     var d = FpsDirector.new()
     add_child(d)

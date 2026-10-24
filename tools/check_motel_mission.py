@@ -6,7 +6,7 @@ import argparse,hashlib,json,os,pathlib,re,subprocess,time
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 ERROR=re.compile(r'SCRIPT ERROR|Parse Error|Compile Error|(?:^|\n)ERROR:')
 LEAK=re.compile(r'ObjectDB instances were leaked|resources still in use')
-CASES=[('runtime',13,'MOTEL-MISSION',180),('flow',27,'MOTEL-FLOW',300),('traversal',10,'MOTEL-TRAVERSAL',180),('escort',6,'MOTEL-ESCORT',240),('completion',46,'MOTEL-COMPLETION',240),('pressure',23,'MOTEL-PRESSURE',180),('release',35,'MOTEL-RELEASE',240),('combat',14,'MOTEL-COMBAT',180)]
+CASES=[('runtime',13,'MOTEL-MISSION',180),('flow',27,'MOTEL-FLOW',300),('traversal',10,'MOTEL-TRAVERSAL',180),('escort',6,'MOTEL-ESCORT',240),('completion',46,'MOTEL-COMPLETION',240),('pressure',23,'MOTEL-PRESSURE',180),('release',35,'MOTEL-RELEASE',240),('combat',14,'MOTEL-COMBAT',180),('selection',22,'MOTEL-SELECTION',90),('squad',10,'MOTEL-SQUAD',240),('loadout',34,'MOTEL-LOADOUT',120)]
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--godot',required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--with-ui',action='store_true');p.add_argument('--with-regression',action='store_true',help='Run original compile/foundation/ops/ui suites, not whole repository regression');a=p.parse_args()
  out=a.output.resolve()
