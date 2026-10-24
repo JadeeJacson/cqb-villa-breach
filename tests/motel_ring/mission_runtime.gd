@@ -5,6 +5,7 @@ func check(label:String,ok:bool,details:Variant=null) -> void:
     checks.append({"name":label,"ok":ok,"details":details})
     print("[MOTEL-MISSION] ",label,": ",ok," ",details)
 func _ready() -> void:
+    seed(20261023)
     var initialized:Dictionary=await Builder.initialize(self)
     check("production_world_initialized",initialized.ok,initialized)
     if initialized.ok:
@@ -84,6 +85,10 @@ func _ready() -> void:
             if door.open_frac<.99:opening_errors.append(id)
         check("production_door_full_sweeps_clear_static",door_errors.is_empty(),door_errors)
         check("all_38_ai_opened_real_panels",opening_errors.is_empty(),opening_errors)
+    # A frame-count wait does not retire native audio-thread playback. Use the
+    # production bounded drain contract; timeout is an explicit failed assertion.
+    var drained:bool=await AudioManager.drain_playbacks(1000)
+    check("native_audio_playbacks_retired",drained,{"pending":AudioManager.pending_playback_count()})
     var failures:=checks.filter(func(x):return not x.ok).size()
     var report:Dictionary={"scope":"real project/autoload scene test; not Windows or full combat acceptance","engine":Engine.get_version_info().string,"checks":checks,"failures":failures}
     FileAccess.open("user://motel-mission-runtime.json",FileAccess.WRITE).store_string(JSON.stringify(report,"  "))

@@ -61,8 +61,11 @@ static func apply(w:Node3D)->Dictionary:
         # Exterior downlights. Limit range and shadow count; do not light the entire site from each lamp.
         for side in [-1,1]:
             for x in [-10.0,0.0,10.0]:
-                var pos:=Vector3(x,y+2.5,side*13.14)
-                box(w,"Sconce",pos,Vector3(.20,.32,.12),w.mat("334a47"),fid)
+                # South ground-floor center lamp intersected the branding board.
+                # Move only this cosmetic fixture along the same solid wall.
+                var lamp_x:float=3.0 if fid=="f1" and side==1 and x==0.0 else x
+                var pos:=Vector3(lamp_x,y+2.5,side*13.14)
+                box(w,"Sconce",pos,Vector3(.20,.32,.12),w.mat("334a47"),fid).set_meta("motel_sconce",true)
                 var light:=OmniLight3D.new();light.position=pos+Vector3(0,-.12,side*.18);light.omni_range=3.4;light.light_energy=.28;light.light_color=Color("ffd5a0")
                 w.add_child(light);w.floor_tags[light]=fid
     sign_at(w,Vector3(-3.0,2.25,13.12),"RECEPTION →","f1",0,1.8)

@@ -138,7 +138,7 @@ func decorate() -> void:
 			var trim:=MeshInstance3D.new();var box:=BoxMesh.new();box.size=row[1];trim.mesh=box
 			trim.position=row[0];trim.material_override=accent;add_child(trim);floor_tags[trim]=floor
 	var sign:=MeshInstance3D.new();var sign_box:=BoxMesh.new();sign_box.size=Vector3(4.8,.52,.08)
-	sign.mesh=sign_box;sign.material_override=mat("263f43");sign.position=Vector3(-1.8,2.64,13.13)
+	sign.mesh=sign_box;sign.material_override=mat("263f43");sign.position=Vector3(-1.8,2.64,13.13);sign.set_meta("motel_branding",true)
 	add_child(sign);floor_tags[sign]="f1"
 	var title:=Label3D.new();title.text="NIGHTFALL LODGE";title.font_size=44;title.pixel_size=.009
 	title.outline_size=0;title.modulate=Color("efe3c6");title.position=Vector3(-1.8,2.64,13.18)

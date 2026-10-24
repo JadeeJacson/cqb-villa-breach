@@ -39,6 +39,9 @@ func _ready()->void:
         above._physics_process(1.0/60)
         check("no_cross_floor_arrival",not above.evacuated)
         above.queue_free()
+    # Explicitly wait for audio-thread retirement, not an arbitrary frame count.
+    var drained:bool=await AudioManager.drain_playbacks(1000)
+    check("native_audio_playbacks_retired",drained,{"pending":AudioManager.pending_playback_count()})
     var failures:=checks.filter(func(x):return not x.ok).size()
     FileAccess.open("user://motel-mission-escort.json",FileAccess.WRITE).store_string(JSON.stringify({"scope":"real civilian long-route escort; scripted Player/input and door operator, no enemy combat; no mid-route teleport","checks":checks,"failures":failures},"  "))
     print("[MOTEL-ESCORT-COMPLETE] checks=",checks.size()," failures=",failures)

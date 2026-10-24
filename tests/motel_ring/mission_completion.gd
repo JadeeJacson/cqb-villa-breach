@@ -80,6 +80,9 @@ func _ready()->void:
         check(prefix+"_results_visible",mission.results._root.visible)
         remove_child(mission);mission.free()
         for i in 4:await get_tree().physics_frame
+    # Explicitly wait for audio-thread retirement, not an arbitrary frame count.
+    var drained:bool=await AudioManager.drain_playbacks(1000)
+    check("native_audio_playbacks_retired",drained,{"pending":AudioManager.pending_playback_count()})
     var failures:=checks.filter(func(x):return not x.ok).size()
     FileAccess.open("user://motel-mission-completion.json",FileAccess.WRITE).store_string(JSON.stringify({"scope":"real objective/director/result pipeline with scripted actions and frozen enemies; separate escort motor gate, not full combat","checks":checks,"failures":failures},"  "))
     print("[MOTEL-COMPLETION-COMPLETE] checks=",checks.size()," failures=",failures)

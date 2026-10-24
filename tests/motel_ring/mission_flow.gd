@@ -35,6 +35,9 @@ func _ready()->void:
         await get_tree().physics_frame
         await get_tree().physics_frame
         check("op"+str(operation)+"_effects_owner_cleared",Effects.level_root==null)
+    # Explicitly wait for audio-thread retirement, not an arbitrary frame count.
+    var drained:bool=await AudioManager.drain_playbacks(1000)
+    check("native_audio_playbacks_retired",drained,{"pending":AudioManager.pending_playback_count()})
     var failures:=checks.filter(func(x):return not x.ok).size()
     FileAccess.open("user://motel-mission-flow.json",FileAccess.WRITE).store_string(JSON.stringify({"scope":"real main/actors/UI/director contracts; no combat or escort completion","engine":Engine.get_version_info().string,"checks":checks,"failures":failures},"  "))
     print("[MOTEL-FLOW-COMPLETE] checks=",checks.size()," failures=",failures)

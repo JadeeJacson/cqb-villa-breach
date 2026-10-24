@@ -29,6 +29,9 @@ func _ready()->void:
                 var followed:Dictionary=await walk_buddy(a,b)
                 check("Buddy_"+id+suffix,followed.ok,followed)
                 buddy.position=Builder.get_buddy_entry_for(self);buddy.velocity=Vector3.ZERO
+    # Explicitly wait for audio-thread retirement, not an arbitrary frame count.
+    var drained:bool=await AudioManager.drain_playbacks(1000)
+    check("native_audio_playbacks_retired",drained,{"pending":AudioManager.pending_playback_count()})
     var failures:=checks.filter(func(x):return not x.ok).size()
     FileAccess.open("user://motel-mission-traversal.json",FileAccess.WRITE).store_string(JSON.stringify({"scope":"production Player input + Buddy _move_nav; fixture resets only at route starts, no teleport during traversal","engine":Engine.get_version_info().string,"checks":checks,"failures":failures},"  "))
     print("[MOTEL-TRAVERSAL-COMPLETE] checks=",checks.size()," failures=",failures)

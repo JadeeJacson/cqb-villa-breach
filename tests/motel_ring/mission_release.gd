@@ -38,12 +38,22 @@ func _ready()->void:
         for node in world.get_children():
             if node.has_meta("motel_finish") and (node is CollisionObject3D or node is CollisionShape3D):bad.append(node.name)
         check("op%d_cosmetic_pass_no_new_collision"%operation,bad.is_empty(),bad)
+        var brand_overlap:Array=[]
+        for brand in world.get_children():
+            if not brand.has_meta("motel_branding"):continue
+            var bounds:AABB=brand.global_transform*brand.get_aabb()
+            for lamp in world.get_children():
+                if lamp.has_meta("motel_sconce") and bounds.intersects(lamp.global_transform*lamp.get_aabb()):brand_overlap.append(lamp.position)
+        check("op%d_branding_not_blocked_by_lights"%operation,brand_overlap.is_empty(),brand_overlap)
         check("op%d_settings_not_written"%operation,bytes==FileAccess.get_file_as_bytes(GameState.SETTINGS_PATH))
         mission._back_to_menu()
         for i in 4:await get_tree().process_frame
         check("op%d_return_to_selection"%operation,get_tree().current_scene!=null and get_tree().current_scene.scene_file_path=="res://scenes/dev/motel_ring_select.tscn")
         get_tree().current_scene.queue_free();get_tree().current_scene=null
         for i in 4:await get_tree().process_frame
+    # Explicitly wait for audio-thread retirement, not an arbitrary frame count.
+    var drained:bool=await AudioManager.drain_playbacks(1000)
+    check("native_audio_playbacks_retired",drained,{"pending":AudioManager.pending_playback_count()})
     var failures:=checks.filter(func(x):return not x.ok).size()
     FileAccess.open("user://motel-mission-release.json",FileAccess.WRITE).store_string(JSON.stringify({"scope":"actual button handlers and SceneTree transitions, not native mouse input; render shader tested separately","checks":checks,"failures":failures},"  "))
     print("[MOTEL-RELEASE-COMPLETE] checks=",checks.size()," failures=",failures)

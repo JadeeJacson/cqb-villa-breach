@@ -31,6 +31,9 @@ func _ready()->void:
             check(row.id+"_standard_health_survived",not player.is_dead and start_hp==100.0,{"start_hp":start_hp,"end_hp":player.hp})
             player.queue_free();enemy.queue_free()
             for i in 8:await get_tree().physics_frame
+    # Explicitly wait for audio-thread retirement, not an arbitrary frame count.
+    var drained:bool=await AudioManager.drain_playbacks(1000)
+    check("native_audio_playbacks_retired",drained,{"pending":AudioManager.pending_playback_count()})
     var failures:=checks.filter(func(x):return not x.ok).size()
     FileAccess.open("user://motel-mission-combat.json",FileAccess.WRITE).store_string(JSON.stringify({"scope":"three live combat samples, actual fire input/V4/ballistics/AI, standard 100 HP; scripted aim/starts, not full mission/human balance","checks":checks,"failures":failures},"  "))
     print("[MOTEL-COMBAT-COMPLETE] checks=",checks.size()," failures=",failures)
