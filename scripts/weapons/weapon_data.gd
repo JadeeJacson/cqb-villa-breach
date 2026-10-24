@@ -327,3 +327,15 @@ static func make_knife() -> WeaponData:
     d.spread_hip_deg = 0.0
     d.spread_ads_deg = 0.0
     return d
+
+
+## Opt-in CS01: existing catalog/unlocks/saves remain unchanged.
+static func make_cs01() -> WeaponData:
+    var w := make_smg()
+    w.id = "cs01"
+    w.display_name = "CS-01 COMPACT"
+    w.rpm = 800.0
+    w.mag_size = 30
+    w.reserve = 90
+    w.reload_time = 1.72
+    return w

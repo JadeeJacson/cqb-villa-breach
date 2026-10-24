@@ -1,0 +1,21 @@
+extends RefCounted
+## CS-01 has its own straight-in reload, never AK rocking-mag markers.
+const Base = preload("res://scripts/fps/core/fps_weapon_profile.gd")
+static func make(data = null, feel_mult: float = 1.0) -> Dictionary:
+    var p := Base.smg()
+    p.id = "cs01"
+    p.eye_relief_m = 0.32
+    p.view_fov = 75.0
+    p.reload_charge = {"dur":0.72,"markers":{"charge_handle":0.46}}
+    var scale_time := 1.0
+    if data != null:
+        p.capacity = int(data.mag_size)
+        p.fire_interval = 60.0 / maxf(float(data.rpm), 1.0)
+        p.auto = bool(data.auto_fire)
+        scale_time = maxf(float(data.reload_time), 0.3) / 1.72
+    scale_time /= maxf(feel_mult, 0.1)
+    for key in ["reload_tac", "reload_empty", "reload_charge"]:
+        p[key].dur *= scale_time
+        for marker in p[key].markers:
+            p[key].markers[marker] *= scale_time
+    return p

@@ -22,6 +22,9 @@ const MuzzleFx := preload("res://scripts/fps/fx/fps_muzzle_fx.gd")
 const HurtFx := preload("res://scripts/fps/fx/fps_hurt_fx.gd")
 const HitMarker := preload("res://scripts/fps/fx/fps_hit_marker.gd")
 
+const Cs01Profile = preload("res://scripts/fps/cs01/fps_cs01_profile.gd")
+const CS01_VIEW_PATH := "res://scripts/fps/cs01/fps_cs01_view.gd"
+
 const PISTOL_VIEW_PATH := "res://scripts/fps/pistol/fps_pistol_view.gd"
 const PistolProfile := preload("res://scripts/fps/pistol/fps_pistol_profile.gd")
 const VIEW_PATH := "res://scripts/fps/ak/fps_ak_v4_view.gd"
@@ -89,6 +92,9 @@ const KnifeProfile = preload("res://scripts/fps/knife/fps_knife_profile.gd")
 func has_slot(index: int) -> bool:
     return _slots.has(index)
 
+func _is_cs01() -> bool:
+    return weapon != null and "id" in weapon.data and String(weapon.data.id) == "cs01"
+
 func _is_knife() -> bool:
     return weapon != null and String(weapon.data.model_kind) == "knife"
 
@@ -106,7 +112,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     slot = -1
     for i in wm.weapons.size():
         var d = wm.weapons[i].data
-        if String(d.model_kind) == "rifle":
+        if String(d.model_kind) == "rifle" or ("id" in d and String(d.id) == "cs01"):
             slot = i
             break
     if slot < 0:
@@ -122,10 +128,12 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     if view_factory.is_valid():
         v = view_factory.call()
     else:
-        var script = load(KNIFE_VIEW_PATH if _is_knife() else (PISTOL_VIEW_PATH if String(weapon.data.model_kind) == "pistol" else VIEW_PATH))
+        var script = load(CS01_VIEW_PATH if _is_cs01() else (KNIFE_VIEW_PATH if _is_knife() else (PISTOL_VIEW_PATH if String(weapon.data.model_kind) == "pistol" else VIEW_PATH)))
         if script == null:
             return false
         v = script.new()
+        if _is_cs01() and OS.get_environment("CQB_CS01_OPTIC") != "":
+            v.optic_id = OS.get_environment("CQB_CS01_OPTIC")
     if v == null:
         return false
     v.automatic = false              # 视图自己的“按键换弹/ADS”演示输入关掉，全部由导演驱动
@@ -232,7 +240,7 @@ func _build_fx() -> void:
         muzzle.add_child(fx)
         fx.setup(_vm_layers(gun))
     _apply_suppressor()
-    _bolt = null if view.has_method("sync_state") else gun.find_child("WPN_ChargeHandle", true, false) as Node3D
+    _bolt = null if _is_cs01() or view.has_method("sync_state") else gun.find_child("WPN_ChargeHandle", true, false) as Node3D
     if _bolt != null:
         _bolt_rest = _bolt.position
 
@@ -313,6 +321,12 @@ func _vm_layers(root: Node) -> int:
 func _build_profile() -> void:
     var d = weapon.data
     pipe.presentation_poses = {}
+    if _is_cs01():
+        _profile = Cs01Profile.make(weapon.data)
+        view.profile = _profile
+        _reload_speed = 1.0
+        _view_fov = float(_profile.view_fov)
+        return
     if _is_knife():
         _profile = KnifeProfile.make()
         pipe.presentation_poses = _profile.presentation_poses
@@ -387,6 +401,13 @@ func _apply_gdq_profile() -> void:
     if sm != null and int(sm.snapshot().get("action", 0)) != 0:
         return                           # 动作中不改节奏，动作结束后在 tick 里补上
     _gdq_pending = false
+    if _is_cs01():
+        var fresh := Cs01Profile.make(weapon.data, GDQ_RELOAD_MULT if gdq_on else 1.0)
+        _profile["reload_tac"] = fresh.reload_tac
+        _profile["reload_empty"] = fresh.reload_empty
+        _profile["reload_charge"] = fresh.reload_charge
+        view.profile = _profile
+        return
     var d = weapon.data
     _reload_speed = Profiles.AK_RELOAD_SPEED * BASE_RELOAD_TIME / maxf(float(d.reload_time), 0.3)
     if gdq_on:
@@ -531,6 +552,9 @@ func _leave() -> void:
     if _bolt != null and is_instance_valid(_bolt):
         _bolt.position = _bolt_rest
     if view != null:
+        if _is_cs01():
+            weapon.is_reloading = false
+            view.reset_demo()
         view.visible = false
     if rig != null and rig.vm_cam != null:
         rig.vm_cam.fov = LEGACY_FOV
@@ -542,6 +566,8 @@ func _new_machine() -> void:
     sm = Machine.new(_profile, SEED + _serial)
     sm.mag_query = func() -> int: return int(weapon.ammo_in_mag)
     sm.reserve_query = func() -> int: return int(weapon.reserve_rounds())
+    if _is_cs01():
+        sm.charge_query = func() -> bool: return bool(weapon.get_meta("cs01_needs_charge", false))
     sm.event_emitted.connect(_on_event)
 
 
@@ -579,7 +605,9 @@ func tick(delta: float) -> void:
     if gdq_on and _gdq != null and "trigger_pull" in view:
         view.trigger_pull = float(_gdq.trigger)
     var ads := float(sm.ads)
-    if view.has_method("sync_state"):
+    if _is_cs01():
+        view.sync_fps_snapshot(snap, delta)
+    elif view.has_method("sync_state"):
         view.sync_state(delta, snap, int(weapon.ammo_in_mag))
     elif float(view.rate) != 0.0:
         view.advance(delta)
@@ -726,6 +754,9 @@ func _on_shot(data: Dictionary) -> void:
     if fx != null:
         fx.fire(jitter, float(sm.ads))
     _bolt_t = 0.0
+    if _is_cs01():
+        if int(ammo1) == 0: weapon.set_meta("cs01_needs_charge", true)
+        view.on_fire_event()
     if hide_legacy_flash and root != null:
         _hide_legacy_flash(root, n0)
     var mz := weapon.get("_muzzle") as Node3D
@@ -810,6 +841,9 @@ func _tick_fx(delta: float) -> void:
 
 func _on_marker(a: int, marker: String) -> void:
     if _is_reload(a):
+        if _is_cs01() and marker == "charge_handle":
+            weapon.set_meta("cs01_needs_charge", false)
+            _sfx("reload_slide", -12.0, 1.05)
         if view.has_method("marker"):
             view.marker(marker, int(weapon.ammo_in_mag))
         if marker == "mag_release":
@@ -840,6 +874,9 @@ func _begin_view_reload() -> void:
     weapon.is_reloading = true
     weapon._reload_timer = 1.0e6
     weapon._slide_sound_done = true
+    if _is_cs01():
+        if int(weapon.ammo_in_mag) == 0: weapon.set_meta("cs01_needs_charge", true)
+        return
     if view.has_method("begin_reload"):
         view.begin_reload(sm.action == Machine.Action.RELOAD_EMPTY)
         return
@@ -857,6 +894,10 @@ func _begin_view_reload() -> void:
 
 
 func _cancel_view_reload(committed: bool) -> void:
+    if _is_cs01():
+        weapon.is_reloading = false
+        view.reset_demo()
+        return
     if view.has_method("cancel_action"):
         weapon.is_reloading = false
         view.cancel_action(committed)
@@ -876,6 +917,9 @@ func _cancel_view_reload(committed: bool) -> void:
 
 
 func _end_view_reload() -> void:
+    if _is_cs01():
+        weapon.is_reloading = false
+        return
     if view.has_method("sync_state"):
         return
     # 状态机按 120Hz 量化，可能比视图早结束不到一帧：不当场掐断，让视图在本帧 advance 里走完 reload_end
@@ -884,6 +928,9 @@ func _end_view_reload() -> void:
 
 
 func _view_reload_stop() -> void:
+    if _is_cs01():
+        view.reset_demo()
+        return
     _view_end_pending = false
     view.rate = 0.0
     view.reload_t = 0.0
