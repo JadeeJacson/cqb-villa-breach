@@ -1,3 +1,5 @@
+> 最新main整合验收见[当前记录](../qa/motel-ring/integrated-main/README.md)；下文7458与旧视觉夹具属于历史输入，已由主线现代FPS契约替代。
+
 # 双环旅馆 · 游戏内入口与环境饰面
 
 ## 当前状态

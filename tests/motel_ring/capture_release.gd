@@ -3,11 +3,19 @@ var output:="user://"
 func snap(name:String)->void:
     for i in 5:await get_tree().process_frame
     await RenderingServer.frame_post_draw
-    get_window().get_texture().get_image().save_png(output+"/"+name+".png")
+    var save_error := get_window().get_texture().get_image().save_png(output+"/"+name+".png")
+    if save_error != OK:
+        push_error("Cannot save capture: %s" % name)
+        get_tree().quit(1)
 func _ready()->void:
     var win:=get_window();win.size=Vector2i(1280,720);win.content_scale_size=Vector2i(1280,720)
     for arg in OS.get_cmdline_user_args():
         if arg.begins_with("--out="):output=arg.substr(6)
+    var directory_error := DirAccess.make_dir_recursive_absolute(output)
+    if directory_error != OK:
+        push_error("Cannot create capture output: %s" % output)
+        get_tree().quit(1)
+        return
     var menu:=MainMenu.new();add_child(menu);await snap("release-main-menu");menu.queue_free();await get_tree().process_frame
     var selection:=preload("res://scenes/dev/motel_ring_select.tscn").instantiate();add_child(selection)
     await snap("release-selection");win.size=Vector2i(960,640);win.content_scale_size=Vector2i(960,640);await snap("release-selection-small")
