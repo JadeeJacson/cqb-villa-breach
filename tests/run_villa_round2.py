@@ -28,6 +28,7 @@ SPECS = [
     ("verify_live_replay", "LIVE-REPLAY-DONE", 255, 180),
     ("verify_training_flow", "TRAINING-FLOW-DONE", 27, 150),
     ("verify_training_tactics_live", "TRAINING-TACTICS-LIVE-DONE", 33, 90),
+    ("verify_training_buddy_door_live", "TRAINING-BUDDY-DOOR-LIVE-DONE", 72, 110),
     ("verify_training_buddy_live", "TRAINING-BUDDY-LIVE-DONE", 61, 110),
     ("verify_training_layout", "TRAINING-LAYOUT-DONE", 144, 90),
     ("verify_training_throwing_live", "TRAINING-THROWING-LIVE-DONE", 31, 90),

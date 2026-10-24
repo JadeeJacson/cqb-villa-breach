@@ -101,6 +101,8 @@ var _command_sequence := 0
 var command_action := Order.FOLLOW
 var command_phase := "idle"
 var command_reason := ""
+signal projectile_released(projectile: Throwable)
+
 var _toss_reason := ""
 var _cuff_skipped: Array[int] = []
 
@@ -959,6 +961,8 @@ func _toss_through(d: Door, kind: String) -> bool:
     t.launch_dir = into.normalized() * 4.5 + Vector3.UP * 1.1
     Effects.root().add_child(t)
     t.global_position = at + Vector3.DOWN * 0.25
+    # Identity-bearing notification after inventory and physical entity exist.
+    projectile_released.emit(t)
     AudioManager.play_3d("reload_click", global_position, -12.0, 1.3, 12.0)
     # 撒手前先喊一声：队友、玩家、敌人都该有这个反应窗
     AudioManager.play_3d("voice_contact", global_position, -6.0, randf_range(0.95, 1.05), 22.0)

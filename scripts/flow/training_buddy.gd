@@ -50,6 +50,7 @@ func _ready() -> void:
     level_ready = true
     _modal("队友实操 / 可随时退出","使用正式玩家、队友 AI 与真实导航，练习待命、归队和就地占区。看见他实际执行才算完成，不是只按一下键。\n这是独立安全训练场：无敌人，新场景初始化库存，不写入生涯。尚不教授破门、队友投掷或上铐。")
     _button("开始队友实操",start_practice)
+    _button("破门与开缝投掷（独立场景）",start_door_training)
     _button("返回训练选择",return_training)
 
 func _world() -> void:
@@ -180,10 +181,13 @@ func _unhandled_input(event: InputEvent) -> void:
         if get_tree().paused:
             resume_practice()
         else:
-            _modal("队友训练暂停","保留当前进度；暂停时不推进计时。重练仅重置观察步骤，不传送角色、不补库存。")
-            _button("继续训练",resume_practice)
-            _button("重练基础命令（当前位置）",start_practice)
-            _button("返回训练选择",return_training)
+            _pause_practice()
+
+func _pause_practice() -> void:
+    _modal("队友训练暂停","保留当前进度；暂停时不推进计时。重练仅重置观察步骤，不传送角色、不补库存。")
+    _button("继续训练",resume_practice)
+    _button("重练基础命令（当前位置）",start_practice)
+    _button("返回训练选择",return_training)
 
 func _failed() -> void:
     if failed: return
@@ -198,3 +202,7 @@ func _failed() -> void:
 func return_training() -> void:
     get_tree().paused = false
     get_tree().change_scene_to_file("res://scenes/flow/training.tscn")
+
+func start_door_training() -> void:
+    get_tree().paused = false
+    get_tree().change_scene_to_file("res://scenes/flow/training_buddy_door.tscn")

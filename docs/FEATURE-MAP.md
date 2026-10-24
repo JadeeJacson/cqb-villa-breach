@@ -38,3 +38,8 @@
 ### PR56 P25（WIP，未并入 main）
 
 训练 → 战术练习 →「队友 · 待命 / 归队 / 占区（独立场景）」；真实队友与烘焙导航，观察实际执行而非按键记账。单独入口 `scenes/flow/training_buddy.tscn`。仅三个基础命令；破门/协同投掷/上铐未在此教授。边界与原始验证见 [P25](qa/training-buddy-p25/README.md)。
+
+
+### PR56 P26（WIP，未并入 main）
+
+基础队友训练介绍页 →「破门与开缝投掷（独立场景）」；入口 `scenes/flow/training_buddy_door.tscn`。真实命令、导航、门开度、队友自身库存和实体起爆；不是按键即完成。正常训练门复位明确披露。上铐、人质安全/战斗协同未由此教学验收。见 [P26原始记录](qa/training-buddy-door-p26/README.md)。
