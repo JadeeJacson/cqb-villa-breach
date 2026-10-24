@@ -209,7 +209,9 @@ def execute(name: str, args: list[str], budget: int, godot: str, output: Path, e
         except subprocess.TimeoutExpired:
             code, timed_out = 124, True
     raw = log.read_bytes()
-    text = re.sub(r"\x1b\[[0-9;]*m", "", raw.decode("utf-8", errors="replace"))
+    # Windows 下 Godot stdout 经 CRT 文本模式是 CRLF：带 $ 行尾锚的完成标记
+    # 正则会全部失配（\r 挡在 \n 前）。统一归一化，LF 环境是 no-op。
+    text = re.sub(r"\x1b\[[0-9;]*m", "", raw.decode("utf-8", errors="replace")).replace("\r\n", "\n")
     if name == "import":
         errors = len(ENGINE_ERROR.findall(text))
         result = dict(suite=name, passed=code == 0 and not timed_out and errors == 0,
