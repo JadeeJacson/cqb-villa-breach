@@ -658,3 +658,12 @@ Compatibility 软件渲染正面曾超时，未抹除；Forward+ 复核另行记
 Linux Compatibility/llvmpipe、Dummy音频，V-Sync驱动warning保留；先前180秒软件捕获超时未掩盖，最终960×540三图完成。当前为低成本外景首版，非最终写实/完整任务/活跃AI清关/Windows4060帧率验收；历史人物/旧综合测试风险不关闭。仅跑本批影响面，不整体复核已接受基线。
 
 发布前核对主线5879a225五个受改原文件Git blob未变化，FEATURE-MAP基于最新仅追加，未覆盖并行人物工作。正常分支提交与普通merge，禁强推。细节、可重建源、指纹、门禁/失败日志与回退见docs/qa/villa-context/README.md。
+
+
+## 制作人 M870 模型接入（2026-10-23，Draft #76，WIP）
+
+用户原始GLB/Blender源已保留；M870正式Weapon路径替换为实际导入模型，语义枪口/抛壳口、共享SQ02红点、55mm护木/环泵动、扳机与射后抛壳已接线，切枪/死亡复位不改弹药。原伤害、射速、散布与旧换弹结算保留。
+
+观察：本PR分支运行原游戏按2，或 `start-m870-model-lab.bat`。专项262/0、空项目冷导入66/0、compile76/0、基础与V4换弹各4172/0；实际Godot截图及所有失败尝试见 `docs/qa/m870-user-model/README.md`。主综合与FPS导演既有红门槛未关闭，PR不合并；专项ObjectDB退出泄漏warning仍保留。
+
+没有完成蒙皮双手、逐发管式装填、新红色弹壳外观、第三人称/掉落模型或Windows4060验收；不以模型接入冒称最终枪械精品。原文件字节与官方Godot4.7.2下载digest已校验。
