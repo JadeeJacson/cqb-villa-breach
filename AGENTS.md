@@ -1,15 +1,90 @@
 # Agent 接手入口
 
-开始制作前先读 `docs/ENGINEERING-STANDARDS.md`、`docs/DEVELOPMENT-PLAN-2026-10-14.md`，以及 `docs/TAKEOVER-2026-10-18.md`。
+开始制作前先读 `docs/ENGINEERING-STANDARDS.md`、`docs/DEVELOPMENT-PLAN-2026-10-14.md`。
+`docs/TAKEOVER-2026-10-18.md`、`docs/TAKEOVER-2026-10-19.md`、`docs/HANDOFF-2026-10-11.md`
+是历史接手记录，**其中的沙箱流程条款已过时**，按本文件「工作方式」执行。
 
-## 制作人新增要求（2026-10-18）
+## 本机环境（固定，不要换）
 
-- 可按制作需要下载仓库全部内容及工具，包括 Blender、查看/渲染工具、相关官方 MCP / MCP for Blender，以及 Godot 4.7.2。先核实工具身份、来源、版本与实际可用性；授权不表示这些工具已安装或连接，不以其他 Godot 版本冒充 4.7.2 验收。
-- 沙箱约 90 分钟可能重置（制作人告知），不得依赖本地长期存活。重要工作文件、源资产、工具、日志、恢复信息一律位于 `/data`；`/data` 不是已验证能跨重置保存的替代备份。
-- 每个可恢复小阶段及时提交并推送 GitHub，不能等整项做完或会话结束才推。源码、测试、结果及下一步须能从远端恢复；推送后核实真实 SHA 和内容。未验收进度可留在工作分支，也可按下面「合并门槛」并入 main；必须明确 WIP 与失败门槛，不得冒充通过。
-- 禁止 force-push、覆盖并行修改、推送合成基线。历史 `HANDOFF-2026-10-11.md` 中强推恢复建议已过时，不执行。
-- 已经验收内容为可信基线；仅针对新增改动和影响面验证。本轮没有新实测就不得借用旧数字声称通过。
-- 开放分支各自有依赖和未完成门槛。接手具体工作前核对最新 HEAD、PR 正文和恢复文档，不把 main 当作所有最新进展；既有 Draft/WIP 满足「合并门槛」即可合并，按依赖顺序（stacked 的先合底层）。
+| 工具 | 路径 | 版本 |
+|---|---|---|
+| Godot | `F:\Dev\Projects\game-lab\engines\godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe` | 4.7.2-stable |
+| Blender | `F:\Dev\Projects\game-lab\blender\portable-5.2.2\blender.exe` | 5.2.2 |
+| Python | 系统 3.13.15（`python` / `python3` 都是它） | 3.13.15 |
+| Node | 系统 | 24.13.0 |
+
+- 引擎固定 **4.7.2**，禁止换版本，不以其他版本冒充验收。
+- 本机有独显，观感以本机实机为准；headless / 软件渲染的结果不能替代实机验收。
+- **用哪个 Python**：本机的 `python3` 是 uv 装的**全局** shim（`F:\Dev\Bin\python3.exe`），
+  不会自动用任何虚拟环境，而全局环境**没有 yaml / trimesh / matplotlib**。
+  需要这些包的脚本按各自目录的 `requirements*.txt` 建环境（`tools/fps/`、`art_sources/` 下各有一份）；
+  只用 numpy/scipy/PIL 的脚本直接 `python3` 跑即可。
+
+## 工作方式（2026-10-24 起，本机口径）
+
+早期文档里的「沙箱约 90 分钟可能重置」「重要文件一律位于 `/data`」「每个阶段必须推送
+GitHub」是**远程沙箱时期**的产物，在本机不适用，不要再照着执行：
+
+- 本机工作区长期存在，不会中途重置。`F:\Dev\Projects\game-lab` 就是唯一工作区，
+  asset-library / cqb-villa-breach / procedural-city 是其中三个独立 clone。
+- 备份靠 git + 本地目录，不需要 `/data` 那套外部存储。
+- 提交节奏不变（每个可恢复的小阶段先提交，留下检查点），但**推送改为按需**：推之前先跟用户
+  确认推哪个分支、什么时候推，不再「每阶段必推」。
+- **远端 main 是制作人已在 GitHub 合并完的成果**（2026-10-24 制作人确认）：接手时只需
+  `git fetch` + 快进，不需要再去核对/处理 open PR；远端遗留的几十条已合并 `feat/*` 分支
+  按需取回即可，不在本机常驻。
+- 2026-10-22 的本地分支 `fix/windows-crlf-and-ui-audit-20261022`（本机口径 + CRLF +
+  UTF-8 + 入库规则）已于 2026-10-24 重放进 main，该分支留作历史，**不要再次合并，不推远端**。
+
+仍然保留的纪律（与沙箱无关，靠的是工程常识）：
+
+- 禁止 force-push、覆盖并行修改、推送合成基线；只做普通、可回退的增量提交。
+  历史 `HANDOFF-2026-10-11.md` 中强推恢复建议已过时，不执行。
+- 已经验收内容为可信基线，仅针对新增改动和影响面验证；本轮没有新实测就不得借用旧数字声称通过。
+
+## 本机特有的两个坑（每次动网络或门禁都要检查）
+
+1. **`github.com` 直连不通**，必须走本地代理，而且必须用 HTTP/2：
+
+   ```
+   git config http.proxy http://127.0.0.1:7897
+   git config http.version HTTP/2
+   ```
+
+   HTTP/1.1 单次传输到 ~46MB 会被掐断（`curl 18 transfer closed with outstanding
+   read data remaining`），大仓库必挂。注意 `api.github.com` / `codeload.github.com`
+   直连正常，所以「`gh` 命令能用」不代表 `git fetch` 能用 —— 这两个是不同主机。
+   **这两项配置会被外部工具改掉**（2026-10-24 发现本仓库 `http.version` 被改回了
+   HTTP/1.1）；fetch 异常时先检查这两项还在不在。
+
+2. **Windows 文本层**：
+
+   - Godot 的 stdout 经 CRT 文本模式落盘是 CRLF。带 `$` 行尾锚的完成标记正则会**全部失配**
+     （`(?m)^...$` 的 `$` 只匹配 `\n` 前面，而 `\r` 挡在中间），看起来像回归崩了，其实是行尾问题。
+     读日志统一 `.replace("\r\n", "\n")`（LF 环境是 no-op；`tests/run_regression.py` 已内置）。
+   - Python 的 `read_text()` 不给 `encoding` 就走平台默认编码，中文 Windows 是 GBK，
+     读 UTF-8 的 JSON 会抛 `UnicodeDecodeError: 'gbk' codec can't decode byte 0xb1`。
+     读文件一律 `read_text(encoding="utf-8")`。
+   - 起子进程读它的 stdout 时，收发两端编码必须一致；不一致时 Windows 会在读取线程里抛
+     `UnicodeDecodeError`，表现是 `stdout` 直接变成 `None`（不是报错），断言信息全丢。
+     `subprocess` 一律显式 `encoding="utf-8"`。
+   - 以上三类问题已于 2026-10-24 全树清零；**新增 Python 工具必须保持显式编码**，
+     Godot 日志解析必须做 CRLF 归一化，否则远端（Linux）没事、本机必炸。
+
+## 门禁
+
+回归（`--output` 指到 `F:\Dev\Projects\game-lab\_scratch\regress\...`，不要落进工程）：
+
+```
+python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe --suites compile ui --output F:\Dev\Projects\game-lab\_scratch\regress\<名字>
+```
+
+- 首次或大量新增资源后，导入可能超出回归器内置的 180 秒 import 预算；先手动跑
+  `--headless --editor --import --quit`（不限时），成功后再给回归加 `--no-import`。
+- 门禁是**四重守门**：退出码 + 唯一完成标记 + 最低检查数 + 引擎错误数。
+  退出码 0 不等于通过；引擎错误即使退出码 0 也算失败。
+- 每套件必须有唯一完成标记和明确的检查数；外部超时、未完成、Parse/Script Error 均算失败。
+- 未验收进度可留在工作分支，也可按下面「合并门槛」并入 main；必须明确 WIP 与失败门槛，不得冒充通过。
 
 ## 合并门槛（2026-10-22 放宽）
 
@@ -22,3 +97,6 @@
 5. **阻塞项先解除**：标题或正文写着「回归阻塞 / 失败门槛未过」的，先解除再合。
 
 并入 main 不等于验收：README 与 `docs/FEATURE-MAP.md` 里照实标注 WIP / 未验收；“测试通过”仍只代表该套件的契约。制作人或用户当场授权的合并，不受上面第 2 条限制，但仍须写明未验证项。
+
+本机直改 main 时等价执行：提交信息写明 WIP / 未验证项，改动限于新增文件或可单文件回退；
+将来推送或开 PR 时，按上面 1–5 执行。
