@@ -10,6 +10,8 @@ var copies: Array[Node3D] = []
 var skeletons: Array[Skeleton3D] = []
 var skeleton_copies: Array[Skeleton3D] = []
 var bone_counts := PackedInt32Array()
+var bone_versions := PackedInt64Array()
+var playback_bone_versions := PackedInt64Array()
 var float_count := 0
 var last_error := ""
 
@@ -19,8 +21,11 @@ func build(actor: Node3D) -> void:
     puppet = _clone(actor, true)
     puppet.transform = Transform3D.IDENTITY
     float_count = nodes.size() * 13
-    for sk in skeletons:
+    for j in skeletons.size():
+        var sk := skeletons[j]
         bone_counts.append(sk.get_bone_count())
+        bone_versions.append(sk.get_version())
+        playback_bone_versions.append(skeleton_copies[j].get_version())
         float_count += sk.get_bone_count() * 10
 
 func _clone(n: Node, track: bool) -> Node3D:
@@ -99,7 +104,7 @@ func capture() -> PackedByteArray:
         if not is_instance_valid(sk):
             last_error = "skeleton removed"
             return PackedByteArray()
-        if sk.get_bone_count() != bone_counts[j]:
+        if sk.get_bone_count() != bone_counts[j] or sk.get_version() != bone_versions[j]:
             last_error = "skeleton topology changed"
             return PackedByteArray()
         for i in bone_counts[j]:
@@ -138,7 +143,28 @@ func capture() -> PackedByteArray:
     last_error = ""
     return payload
 
+# A decoded payload must not mutate any earlier node before discovering a stale
+# later copy. Validate playback independently of source: recorded visuals can
+# remain usable after the live actor has been freed. get_version catches bone
+# identity changes (including same-count clear/rebuild), NOT rest/parent edits.
+func _playback_layout_valid() -> bool:
+    if not is_instance_valid(puppet) or float_count <= 0:
+        last_error = "playback prototype removed/disposed"
+        return false
+    for n in copies:
+        if not is_instance_valid(n):
+            last_error = "playback node removed"
+            return false
+    for j in skeleton_copies.size():
+        var sk := skeleton_copies[j]
+        if not is_instance_valid(sk) or sk.get_bone_count() != bone_counts[j] or sk.get_version() != playback_bone_versions[j]:
+            last_error = "playback skeleton topology changed"
+            return false
+    return true
+
 func apply(payload: PackedByteArray) -> bool:
+    if not _playback_layout_valid():
+        return false
     if payload.size() < 5 or payload.size() > MAX_PAYLOAD or payload.decode_u32(0) != float_count * 4 or float_count * 4 > MAX_RAW:
         return false
     var raw := payload.slice(4).decompress(float_count * 4, FileAccess.COMPRESSION_GZIP)
@@ -184,6 +210,8 @@ func dispose() -> void:
     skeletons.clear()
     skeleton_copies.clear()
     bone_counts.clear()
+    bone_versions.clear()
+    playback_bone_versions.clear()
     float_count = 0
     source = null
     puppet = null
