@@ -64,6 +64,17 @@ def villa_mode_for(name: str, requested: str = "auto") -> str:
         raise ValueError("Unknown villa mode: " + requested)
     return ("legacy" if name in LEGACY_FIXTURE_SUITES else "runtime") if requested == "auto" else requested
 
+def compatibility_flags_for(name: str, requested: str = "auto") -> list[str]:
+    """Only historical geometry fixtures select legacy maps; runtime stays shipped."""
+    if villa_mode_for(name, requested) != "legacy":
+        return []
+    flags = ["--legacy-villa"]
+    # verify explicitly inspects mall_builder.gd and its legacy door/nav counts.
+    # Main's furnished mall adapter has a separate production-entry test suite.
+    if name == "verify":
+        flags.append("--legacy-mall")
+    return flags
+
 DEFAULT_SUITES = [name for name in SPECS if name != "map_audit"]
 AUDIT_CATEGORIES = ("doors", "threshold", "navfit", "islands", "anchors", "cover", "holes", "edges", "overlap", "swing")
 ENGINE_ERROR = re.compile(r"SCRIPT ERROR|Parse Error|Compile Error|(?:^|\n)ERROR:")
@@ -262,10 +273,11 @@ def main() -> int:
         mode = villa_mode_for(name, "legacy" if args.legacy_villa else args.villa_mode)
         if mode == "legacy":
             if "--" not in suite_args:suite_args.append("--")
-            suite_args.append("--legacy-villa")
+            suite_args.extend(compatibility_flags_for(name, mode))
         result = execute(name, suite_args, budget, godot, output, expected_maps,
                          list(dict.fromkeys(args.audit_only)) if args.audit_only else None)
         result["villa_mode"] = mode
+        result["mall_mode"] = "legacy" if "--legacy-mall" in suite_args else "runtime"
         record(result)
         if name == "compile" and not result["passed"]:
             break  # Dependent scenes cannot be meaningful and may hang on a parse error.

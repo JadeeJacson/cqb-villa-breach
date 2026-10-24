@@ -1,0 +1,73 @@
+[
+  {
+    "name": "verify_fps_director",
+    "exit": 0,
+    "seconds": 1.68,
+    "errors_warnings": [
+      "WARNING: FpsDirector: \u89c6\u56fe\u88c5\u914d\u5931\u8d25\uff0c\u56de\u9000\u65e7\u8def\u5f84\uff1aboom"
+    ],
+    "completion": [
+      "[FPS-DIRECTOR] checks=104 failed=0"
+    ]
+  },
+  {
+    "name": "verify_fps_framing",
+    "exit": 1,
+    "seconds": 1.67,
+    "errors_warnings": [],
+    "completion": [
+      "[FPS-FRAMING] checks=878 failed=8"
+    ]
+  },
+  {
+    "name": "verify_fps_pistol",
+    "exit": 0,
+    "seconds": 2.52,
+    "errors_warnings": [],
+    "completion": [
+      "[PISTOL] checks=721 failed=0"
+    ]
+  },
+  {
+    "name": "verify_fps_knife_director",
+    "exit": 0,
+    "seconds": 1.77,
+    "errors_warnings": [],
+    "completion": [
+      "KNIFE_DIRECTOR_CHECKS=21 FAILED=0 HITS=[{ \"stage\": 1, \"token\": \"1:4\" }, { \"stage\": 2, \"token\": \"1:5\" }, { \"stage\": 3, \"token\": \"1:6\" }, { \"stage\": 1, \"token\": \"3:2\" }, { \"stage\": 1, \"token\": \"4:2\" }]"
+    ]
+  },
+  {
+    "name": "verify_m870_user_model",
+    "exit": 0,
+    "seconds": 1.67,
+    "errors_warnings": [],
+    "completion": [
+      "[M870-USER] checks=262 failed=0"
+    ]
+  },
+  {
+    "name": "verify_fps_motion_clock",
+    "exit": 0,
+    "seconds": 1.78,
+    "errors_warnings": [],
+    "completion": [
+      "FPS_MOTION_CLOCK_DONE {\"checks\":83,\"failed\":0,\"failures\":[],\"scope\":\"view clock, marker substeps, hold contact, pause/reset/cancel at stronger default preset\"}"
+    ]
+  },
+  {
+    "name": "capture_budget_0",
+    "exit": 1,
+    "passed": true
+  },
+  {
+    "name": "capture_budget_7201",
+    "exit": 1,
+    "passed": true
+  },
+  {
+    "name": "capture_budget_text",
+    "exit": 1,
+    "passed": true
+  }
+]

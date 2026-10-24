@@ -1,0 +1,202 @@
+[
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/actors_integration.log",
+    "raw_bytes": 1958,
+    "raw_sha256": "7b3b57e58c4b9e4e04b4716522a6abeaab360086b2557c92f88c3e36e7b160ee"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/buddy_stairs.log",
+    "raw_bytes": 2663,
+    "raw_sha256": "6d22274dbee8ab85466e7339645fe708dd606fc972b0b0584b5a97706a31e468"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/casing_contacts.log",
+    "raw_bytes": 1425,
+    "raw_sha256": "a4439ddac8391ef59b9e3b9f846d798797b13037b12362af699031b86e9fef6d"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/combat_integration.log",
+    "raw_bytes": 2481,
+    "raw_sha256": "90d0bcf4dc73beb585229e519131efe2b8e796046a54116ce6c5dd6a96f36732"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/import.log",
+    "raw_bytes": 1017,
+    "raw_sha256": "f15ffd4c558b01611d562c8c257508942bdc2dc542124f423ae2a592a46edfa6"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/manifest.json",
+    "raw_bytes": 4146,
+    "raw_sha256": "d4347d409abd494ac4c5d8cc44ec7d960608b2dc1af6fc8d04d990eedaecd5b4"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/menu_entry.log",
+    "raw_bytes": 2220,
+    "raw_sha256": "c3a8a3c15a325f76fbf4874932a93b3bd051f90d49318408519b27ff486b59ea"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/player_stairs.log",
+    "raw_bytes": 2613,
+    "raw_sha256": "55d183ad03a38d0b92cca18a32c35b889de50f338e7c96f90993f6d1a4f5c71d"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/production_entry.log",
+    "raw_bytes": 4548,
+    "raw_sha256": "0ddc2484916052cca734072b627fdbebe90951494e0dc8409e9466e66cc00c50"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/release_flow.log",
+    "raw_bytes": 3064,
+    "raw_sha256": "a073d994e51135e36b67d1f7ec0c9fdcc7e52c5ce06c717cacbc19dc15242729"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/runtime_integration.log.gz.b64",
+    "raw_bytes": 32606,
+    "raw_sha256": "e7a2148f2d74cdf923903230a80031ec5b8bd58d4acd48deafce9afa3e075724"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/scene_transition.log",
+    "raw_bytes": 2971,
+    "raw_sha256": "0f49f61e066a7594dff209e107709ee3c8c8fa0a51998b3a976d336c8a1d949e"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/start_input.log",
+    "raw_bytes": 1517,
+    "raw_sha256": "0e5e7e73445f811d0176a5805ffd45071bf53722ea1d69ee8adb39959561d843"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-source/walkthrough.log",
+    "raw_bytes": 9551,
+    "raw_sha256": "25d64cfbd4a6065d181526d424f8b90ca6d5d540c1076d95693da57d2ae62ed7"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/postfix-pack/export.log.gz.b64",
+    "raw_bytes": 112738,
+    "raw_sha256": "d05a0a4f0487eb375f0b5be8f2d1e3ccf0c22fd53ca22f4bb89838baf967e06d"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/postfix-pack/import.log",
+    "raw_bytes": 5355,
+    "raw_sha256": "9ecf1efeb86a969832ee8e6ba8c22641f80a9424747022a8351e150016da6d1a"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/postfix-pack/integrity.log",
+    "raw_bytes": 136,
+    "raw_sha256": "e5971c0abc6c35489b7340003f156caf8e193b0bbff86ae716a84e671c45a880"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/postfix-pack/manifest.json",
+    "raw_bytes": 1586,
+    "raw_sha256": "9defa0bd44438c23fa7fe9aae7bdb67ed214806dd66881dfb1e12ec8580e96c4"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/postfix-pack/runtime.log",
+    "raw_bytes": 7284,
+    "raw_sha256": "13722aebacd57e104cdc52eaa961fae4940cfd56af7fbf3b7d59b8eb5fd99290"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/core/compile.log.gz.b64",
+    "raw_bytes": 14299,
+    "raw_sha256": "75c57fa5bd9c4cc18f19d00d8abb8895580bf8efd7f8d83cdb07e025464a1fbb"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/core/summary.json",
+    "raw_bytes": 591,
+    "raw_sha256": "879859d4e8b56585108bc566fcb3f2f7d85bce7c2babadb3cc26fa79352d432e"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/core-restored/compile.log.gz.b64",
+    "raw_bytes": 14299,
+    "raw_sha256": "75c57fa5bd9c4cc18f19d00d8abb8895580bf8efd7f8d83cdb07e025464a1fbb"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/core-restored/summary.json",
+    "raw_bytes": 591,
+    "raw_sha256": "6a80e0df3e87c342bbdbd91e5fa75181b79d8ab9c68f016e19861521b599d584"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/core-complete/buddy.log",
+    "raw_bytes": 8117,
+    "raw_sha256": "b9b1e98afb595721405cfc2d3c1d6a5a52f2ddfc44d1ba6b5373e69a8000057a"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/core-complete/compile.log",
+    "raw_bytes": 3255,
+    "raw_sha256": "95511e47f0166501a16488ad4f7afb3bb915d925ee3985503c9a8c11ae805b09"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/core-complete/ops.log.gz.b64",
+    "raw_bytes": 24633,
+    "raw_sha256": "86b163ebcbfdb1baff23794e981535af63770d4d0d7fe2f8350c8e7b4a584628"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/core-complete/summary.json",
+    "raw_bytes": 1544,
+    "raw_sha256": "0893f12c38310e0fc3f4647f6c9fedaf0a3be13cf8f37b7dc5722c145e2102db"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/core-complete/ui.log",
+    "raw_bytes": 1554,
+    "raw_sha256": "651e50b5c3dda1c1c31bd8933cabbd722f92238b1bcb3648bf7741b87c07ef3c"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/postfix-core/compile.log",
+    "raw_bytes": 3255,
+    "raw_sha256": "95511e47f0166501a16488ad4f7afb3bb915d925ee3985503c9a8c11ae805b09"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/postfix-core/summary.json",
+    "raw_bytes": 842,
+    "raw_sha256": "9c9f8dd9b047c64fc265a1e57c4fd3deb5a865e8b2ff9f66b2f3a3c2711cee7e"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/postfix-core/ui.log",
+    "raw_bytes": 1554,
+    "raw_sha256": "651e50b5c3dda1c1c31bd8933cabbd722f92238b1bcb3648bf7741b87c07ef3c"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-linux-export.log.gz.b64",
+    "raw_bytes": 112738,
+    "raw_sha256": "d05a0a4f0487eb375f0b5be8f2d1e3ccf0c22fd53ca22f4bb89838baf967e06d"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/final-windows-export.log.gz.b64",
+    "raw_bytes": 112738,
+    "raw_sha256": "d05a0a4f0487eb375f0b5be8f2d1e3ccf0c22fd53ca22f4bb89838baf967e06d"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/native/runtime.log",
+    "raw_bytes": 171,
+    "raw_sha256": "afb1f5fc2b66a934a3065a96218b0e267afe77f117083274512da2a3a15b1cb7"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/native/supervised.log",
+    "raw_bytes": 171,
+    "raw_sha256": "afb1f5fc2b66a934a3065a96218b0e267afe77f117083274512da2a3a15b1cb7"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/native/supervised-exit.json",
+    "raw_bytes": 35,
+    "raw_sha256": "b3be4bc5bdcbc30a69ee123b3f690c0324e479564959a7a3c1e11137db3468ed"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/native/debug.log",
+    "raw_bytes": 3578,
+    "raw_sha256": "c96ab515fd01c0a02fe0801f85fef305b60453b285c544a74238ba6050f01fad"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/native/debug-exit.json",
+    "raw_bytes": 16,
+    "raw_sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/native/fixed.log",
+    "raw_bytes": 7184,
+    "raw_sha256": "40232745e503be15f44dbf8d6fe7cf8c487b96b0335dd1ffe7f63649a931722e"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/native/fixed-exit.json",
+    "raw_bytes": 35,
+    "raw_sha256": "f6b3481e6f02de21384771471af1701bc9273d77511000b5db6f381ef110f0a9"
+  }
+]

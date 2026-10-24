@@ -38,11 +38,28 @@ void fragment() {
         if (abs(world_normal.y)>0.7) {
             color *= 1.0-seam*0.24;
         }
-        color *= 0.94+0.06*grain(p*vec3(0.25,0.3,2.0));
+        color *= 0.91+0.09*grain(p*vec3(0.25,0.3,2.0));
+        // Worn forklift wheel tracks on concrete, not physical clutter.
+        float lane = min(abs(abs(p.x+8.0)-0.47),abs(abs(p.x-1.8)-0.47));
+        float track = (1.0-smoothstep(0.10,0.22,lane))*smoothstep(-14.0,-10.0,p.z)*(1.0-smoothstep(9.0,13.0,p.z));
+        if (abs(world_normal.y)>0.7) {
+            color *= 1.0-track*(0.08+0.08*grain(p*vec3(4.0,.5,12.0)));
+            rough -= track*0.05;
+        }
     } else if (surface_kind==1) {
         // Washable lower-wall paint, upper wall remains a light navigation aid.
         float lower = 1.0-smoothstep(1.12,1.15,p.y);
-        color = mix(color,color*vec3(0.59,0.68,0.68),lower*0.65);
+        color = mix(color,color*vec3(0.47,0.57,0.59),lower*0.82);
+        // Mortar is a low-contrast material cue, omitted in plastered offices.
+        if (p.x<10.0 && p.y>1.16 && abs(world_normal.y)<0.4) {
+            float horiz = abs(fract(p.y/0.25)-0.5);
+            float axis = abs(world_normal.x)>0.6 ? p.z : p.x;
+            float offset = mod(floor(p.y/0.25),2.0)*0.5;
+            float vert = abs(fract(axis/0.60+offset)-0.5);
+            float mortar = max(smoothstep(.475,.49,horiz),smoothstep(.486,.497,vert));
+            color *= 1.0-mortar*.13;
+        }
+        color *= 0.97+0.03*grain(p*vec3(22.0,3.0,22.0));
         rough = 0.88;
     } else if (surface_kind==2) {
         // Kraft fibre variation, never glossy cardboard.

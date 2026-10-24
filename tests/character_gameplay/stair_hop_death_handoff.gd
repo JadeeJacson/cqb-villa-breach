@@ -40,6 +40,7 @@ func run()->void:
         else:actor._die()
         var rig:Node=actor._rig
         ok(actor.is_dead,"authoritative death "+str(role))
+        ok(not rig.jump_motion.active(),"death immediately cancels airborne visual writer "+str(role))
         ok(is_instance_valid(rig.death_presenter) and rig.death_presenter.started,"production presenter accepts airborne actor "+str(role))
         ok(rig.death_presenter._context.velocity.is_equal_approx(launch_velocity),"upward and forward velocity captured before clearing "+str(role))
         ok(rig.death_handoff.consumed(),"single P5 handoff "+str(role))

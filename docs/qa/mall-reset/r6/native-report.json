@@ -1,0 +1,79 @@
+{
+  "environment": "Linux X11/Xvfb 1280x720; native viewport640x360; OpenGL Compatibility Mesa llvmpipe; Dummy audio; NOT Windows/RTX4060",
+  "before_fix": {
+    "release_exit_code": -11,
+    "debug_error": "Cannot call set_input_as_handled on a null value at mall_reset_interface.gd:159 after F9 from floorplan",
+    "earlier_unsupervised_exit": "process disappeared; unknown code; NOT counted as clean exit"
+  },
+  "fix": "8b69631c1b4b4efa4107f1c872aa8525c5a49221; defer and coalesce scene change until input dispatch returns",
+  "after_fix": {
+    "status": "PASS narrow native smoke only",
+    "exit": {
+      "exit_code": 0,
+      "seconds": 116.54
+    },
+    "observed": [
+      "real release ELF --mall --auto action with ammo30",
+      "physical mouse shooting ammo30 to26",
+      "M opens 1F floorplan and pauses",
+      "F9 from paused floorplan returns real menu",
+      "single menu activation click starts action with ammo30 (no unwanted shot)",
+      "F6 restarts action with timer00:00 and ammo30",
+      "F9 from action returns real menu",
+      "click Quit exits0"
+    ],
+    "engine_errors": 0,
+    "warnings": 1,
+    "warning_scope": "Xvfb driver cannot change V-Sync mode; kept, not suppressed"
+  },
+  "not_verified": [
+    "Windows runtime",
+    "Forward+ RTX4060 performance/temperature/VRAM",
+    "audible headphones",
+    "human complete four-floor firefight and balance"
+  ],
+  "screenshots": [
+    {
+      "path": "docs/qa/mall-reset/r6/native/09-fixed-action.jpg.b64",
+      "original_png_sha256": "f2865d2d5a99e9094a6961a3d39050d4ccb1c75f1b8ecba562ad1b8a5ce982ca",
+      "decoded_jpeg_sha256": "f950aff4fa81b625cc2035bc2128cb427ba75705e67889f83c0be4527f3aea4d",
+      "crop": "640x360 native viewport; black desktop margin removed; JPEG derivative"
+    },
+    {
+      "path": "docs/qa/mall-reset/r6/native/10-fixed-shots.jpg.b64",
+      "original_png_sha256": "39a4ae6f347788c17bc4ac890cc8ab503369573c70bc2f4f7ba2529b61a5e74a",
+      "decoded_jpeg_sha256": "57addd6d902ac9f7e0dc23f3013d20c709421f9a06c0116c475212d9a7c48ea0",
+      "crop": "640x360 native viewport; black desktop margin removed; JPEG derivative"
+    },
+    {
+      "path": "docs/qa/mall-reset/r6/native/11-fixed-map.jpg.b64",
+      "original_png_sha256": "f3c013bdee5422d99d2dbb851b106f31419c17085112e7121ba30c7b3ccf3ed1",
+      "decoded_jpeg_sha256": "9c948ea87ab1f3cb181e5184ae3c3b5e83d05f8a14a748816822d169f0035235",
+      "crop": "640x360 native viewport; black desktop margin removed; JPEG derivative"
+    },
+    {
+      "path": "docs/qa/mall-reset/r6/native/12-fixed-return.jpg.b64",
+      "original_png_sha256": "afe85e3993326e5b79de7a4cefe4168e6e4de2faefdecaaa7ab4713fe74eb5d3",
+      "decoded_jpeg_sha256": "ac996157fd22b33dc52731702927462f2059eb524ef73548ecf70be6e2c4474f",
+      "crop": "640x360 native viewport; black desktop margin removed; JPEG derivative"
+    },
+    {
+      "path": "docs/qa/mall-reset/r6/native/13-fixed-menu-start.jpg.b64",
+      "original_png_sha256": "6dc681859c28bc5d94bf7d605d277358d1b0cd61bcb8686a18716b15457eb37a",
+      "decoded_jpeg_sha256": "10f17420e63c02c1152fd9e076de990f73d9899f5e6345f8557f48168f476785",
+      "crop": "640x360 native viewport; black desktop margin removed; JPEG derivative"
+    },
+    {
+      "path": "docs/qa/mall-reset/r6/native/14-fixed-retry.jpg.b64",
+      "original_png_sha256": "60e9511861b9e8f48f927c425619f8f16f735c751cfaaba4be6589c3049d09b8",
+      "decoded_jpeg_sha256": "da9d33b2db69bb4a3779e39b5c7608316d26a16e4437474d5b886ee13ebd20bc",
+      "crop": "640x360 native viewport; black desktop margin removed; JPEG derivative"
+    },
+    {
+      "path": "docs/qa/mall-reset/r6/native/15-fixed-final-menu.jpg.b64",
+      "original_png_sha256": "55599cd173df727b3fc0981806e67fa6ebf180cb96422ae7e39c633f16169f18",
+      "decoded_jpeg_sha256": "c22bc8a3bb74a767b52086673a9ab16fb5fba16981c49741b86660399dc009e9",
+      "crop": "640x360 native viewport; black desktop margin removed; JPEG derivative"
+    }
+  ]
+}

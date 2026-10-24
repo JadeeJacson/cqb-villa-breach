@@ -7,6 +7,7 @@ const Perf=preload("res://scripts/characters/locomotion/character_perf.gd")
 const Actor=preload("res://scripts/characters/locomotion/locomotion_study.gd")
 const Solver=preload("res://scripts/characters/hold/pose_solver.gd")
 const TeammateCue=preload("res://scripts/characters/actions/teammate_cue.gd")
+const JumpMotion=preload("res://scripts/characters/actions/jump_motion.gd")
 const TurnInPlace=preload("res://scripts/characters/actions/turn_in_place.gd")
 const WeaponPickup=preload("res://scripts/characters/actions/weapon_pickup.gd")
 const Restraint=preload("res://scripts/characters/actions/restraint_timeline.gd")
@@ -62,6 +63,7 @@ var cue=TeammateCue.new()
 var ack_safe:=false
 var gesture_safe:=false
 var turn=TurnInPlace.new()
+var jump_motion=JumpMotion.new()
 var restraint=Restraint.new()
 var pickup=WeaponPickup.new()
 var tactical=TacticalAction.new()
@@ -100,7 +102,7 @@ func make_death_handoff(hit_position:Vector3,hit_direction:Vector3,impulse_ns:fl
     return death_handoff.make_context(velocity,hit_position,hit_direction,impulse_ns,part,head,seed)
 func mark_death_handoff_presented(serial:int) -> bool:
     var accepted:=death_handoff.mark_presented(serial)
-    if accepted:tactical.cancel();cue.kind="none";cue.has_hand=false;turn.reset()
+    if accepted:tactical.cancel();cue.kind="none";cue.has_hand=false;turn.reset();jump_motion.cancel()
     return accepted
 func _death_world() -> Node3D:
     var scene:=get_tree().current_scene as Node3D
@@ -187,7 +189,7 @@ func present_death(hit_position:Vector3,hit_direction:Vector3,part:String,is_hea
         death_audio.queue_free();death_audio=null
     if not handoff.is_empty():mark_death_handoff_presented(int(handoff.handoff_serial))
     death_registry_id=death_registry.adopt(actor,death_presenter,death_aftermath)
-    tactical.cancel();cue.kind="none";cue.has_hand=false;turn.reset()
+    tactical.cancel();cue.kind="none";cue.has_hand=false;turn.reset();jump_motion.cancel()
     if death_registry_id<0:push_warning("Production corpse was presented but registry adoption failed")
     return true # Physics already started: never stack a legacy fallback now.
 func _apply_restraint(delta:float) -> void:
@@ -254,6 +256,7 @@ func build(materials:Dictionary) -> void:
     var m:Array=contract.muzzle;_muzzle_in_hand=Vector3(m[0],m[1],m[2])
     var butt:Array=contract.butt;_butt_in_hand=Vector3(butt[0],butt[1],butt[2])
     _ready_pose=actor.pose_cache.ready_idle;_aim_pose=actor.pose_cache.aim_idle
+    jump_motion.build(actor.skeleton,_ready_pose)
     _cache_skeleton()
     restraint_pose.build(actor.skeleton,actor.pose_cache)
     cue.build(actor.skeleton,actor.pose_cache)
@@ -301,6 +304,7 @@ func support_hand_on(_weapon:Node3D) -> void:
 func update(delta:float,speed:float) -> void:
     if not is_instance_valid(actor) or not actor.movement_ready:return
     if is_instance_valid(death_presenter) and death_presenter.started:
+        jump_motion.cancel()
         _sync_ports() # Follow the physics pose; never advance animation/IK after death.
         return
     var _perf_total:=Perf.start()
@@ -315,6 +319,7 @@ func update(delta:float,speed:float) -> void:
     var tick_delta:=delta
     _pose_clock+=tick_delta
     var special_active:bool=(pickup.active() and pickup.phase!="approach") or restraint.mode not in ["none","standing_bound"] or pose_name() in ["kneel","cuffed","downed"]
+    jump_motion.advance(tick_delta,body.is_on_floor() if body!=null else true,body.velocity.y if body!=null else 0.0,special_active or restraint.bound)
     tactical.advance(tick_delta,special_active or restraint.bound or pickup.active())
     cue.advance(tick_delta,ack_safe and not special_active,gesture_safe and speed<.30)
     var tier:=_presentation_tier(body,speed)
@@ -328,7 +333,7 @@ func update(delta:float,speed:float) -> void:
         aim_pitch,aim_yaw,aim_weight,crouch,lean,recoil,flinch,flinch_roll,tremble,_gaze_valid,_gaze_target,ack_safe,gesture_safe])
     var eligible:bool=not gameplay_full and pose_name()!="aim" and body!=null and body.is_on_floor() and speed<.02 and absf(body.velocity.y)<.02 \
         and not _gaze_valid and recoil<=.001 and flinch<=.001 and tremble<=.001 \
-        and absf(lean)<.001 and not pickup.active() and not tactical.active() and cue.kind=="none" and not turn.active \
+        and absf(lean)<.001 and not pickup.active() and not tactical.active() and cue.kind=="none" and not turn.active and not jump_motion.active() \
         and restraint.mode in ["none","cuffed","tied"] and not restraint.release_pending
     var evaluate_delta:=_update_budget.step(tick_delta,signature,global_transform,eligible,tier)
     if evaluate_delta<=0.0:
@@ -368,6 +373,7 @@ func update(delta:float,speed:float) -> void:
         var native_speed:float=Actor.MOTIONS.get(wanted,{}).get("speed",0.0)
         actor.animation_player.speed_scale=speed/native_speed if native_speed>.01 else 1.0
     actor.animation_player.advance(delta)
+    jump_motion.apply(actor.skeleton)
     _perf_phase=Perf.phase("animation",_perf_phase)
     recoil=move_toward(recoil,0.0,delta*9.0)
     flinch=move_toward(flinch,0.0,delta*6.0)
@@ -404,7 +410,8 @@ func update(delta:float,speed:float) -> void:
         UpperBody.weapon_carry(sk,actor.support_grip,_carry_ready,_run_carry,phase,-_pitch_mix,_butt_in_hand)
         tactical.apply_current(sk,actor.support_grip)
         Actor.lean_from_waist(sk,-_lean_mix*deg_to_rad(35.0))
-        turn.apply(sk,body.global_transform if body!=null else global_transform,delta,speed,crouched)
+        if jump_motion.active():turn.reset()
+        else:turn.apply(sk,body.global_transform if body!=null else global_transform,delta,speed,crouched)
         _perf_phase=Perf.phase("upper_body",_perf_phase)
         _contact_feet(body,sk)
         _perf_phase=Perf.phase("feet",_perf_phase)
@@ -430,7 +437,7 @@ func update(delta:float,speed:float) -> void:
         _muzzle.global_position=sk.to_global(wrist*_muzzle_in_hand)
         var forward:Vector3=(sk.global_basis*wrist.basis*Vector3.UP).normalized()
         if absf(forward.dot(Vector3.UP))<.98:_muzzle.global_basis=Basis.looking_at(forward,Vector3.UP)
-    if speed>.08 and special=="":
+    if speed>.08 and special=="" and (body==null or body.is_on_floor()) and not jump_motion.active():
         var duration:float=Actor.MOTIONS[wanted].cycle
         _step_clock+=delta*actor.animation_player.speed_scale/(duration*.5)
         if _step_clock>=1.0:step_serial+=int(_step_clock);_step_clock=fmod(_step_clock,1.0)

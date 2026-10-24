@@ -2751,9 +2751,36 @@ func _gun(wm, id: String) -> Weapon:
     return null
 
 
+## Firearm contracts still cover exactly the original three selected gun slots.
+## A fourth knife slot is asserted separately, never passed through gun geometry/reload.
+func _firearms(wm: Node) -> Array[Weapon]:
+    var result: Array[Weapon] = []
+    for w: Weapon in wm.get("weapons"):
+        if w.data.model_kind != "knife":
+            result.append(w)
+    return result
+
+func _cached_view(wm: Node, w: Weapon):
+    var director = wm.get("director")
+    if director != null:
+        for cache: Dictionary in director.get("_slots").values():
+            if cache.weapon == w:
+                return cache.view
+    return null
+
+## Original fallback geometry keeps its own authored muzzle; managed runtime
+## muzzle is now intentionally reparented into the visible imported weapon.
+func _fallback_muzzle(w: Weapon) -> Vector3:
+    if w._m870 != null:
+        return w._muzzle.global_position
+    var model: Node3D = w.get("_model")
+    return model.to_global(GunKit.muzzle_anchor(w.data.model_kind, bool(w.data.suppressed)))
+
 ## 视图模型上所有网格（**深度**遍历）。外部模型件是嵌套结构，只看直接子节点会漏。
 func _vm_meshes(n: Node) -> Array:
     var out: Array = []
+    if n == null:
+        return out
     if n is MeshInstance3D:
         out.append(n)
     for c in n.get_children():
@@ -2960,7 +2987,7 @@ func _check_gun_select(p) -> void:
     var ids := ""
     for w in (p.get("weapon_mgr") as Node).get("weapons") as Array:
         ids += String((w as Weapon).data.id) + " "
-    _ok(ids == "ar15 m870 p17 ",
+    _ok(ids == "ar15 m870 p17 dagger ",
         "默认装备按槽排好（场上：%s）—— 键位 1/2/3 就是主武器/破门/副武器" % ids)
     _ok(GameState.gun_id(0) == "ar15" and GameState.gun_id(1) == "m870" and GameState.gun_id(2) == "p17",
         "gun_id() 逐字回契约那三把（加枪没把默认装备改掉）")
@@ -3291,7 +3318,11 @@ func _check_running() -> void:
     p.set("is_dead", false)
     _ok(InputMap.has_action("melee") and InputMap.has_action("squad_follow"), "运行时输入动作已注册")
     var wm = p.get("weapon_mgr")
-    _ok(wm != null and wm.weapons.size() == 3, "三把武器就绪（三槽各选一，仍然只带三把）")
+    _ok(wm != null and _firearms(wm).size() == 3, "三支枪就绪（三个选枪槽，没有多给或漏给枪）")
+    _ok(wm != null and wm.weapons.size() == 4 and wm.weapons[3].data.model_kind == "knife"
+        and wm.weapons[3].data.id == "dagger", "第四槽独立配刀，不占用三个枪槽")
+    _ok(wm != null and wm.director != null and wm.director.has_slot(3)
+        and InputMap.has_action("weapon_knife"), "刀槽真实视图和输入均装配成功")
     if wm != null and wm.weapons.size() == 3:
         # 装备面板选的东西必须真的落到手里这把枪上。
         # 以前这里是按下标认枪（[0] 步枪 / [1] 霰弹 / [2] 手枪）——三槽各选一之后
@@ -3463,7 +3494,9 @@ func _check_postfx(p: Node3D) -> void:
         return
     _ok(post is CanvasLayer, "后处理是 CanvasLayer（它糊的是屏幕，不是世界）")
     var hud_layer := int(hud.layer)
-    var vm_layer := _top_canvas_layer(p)
+    var wm: Node = p.get("weapon_mgr")
+    var overlay := _find_texture_rect(wm.get("vm"))
+    var vm_layer := int(overlay.get_parent().layer) if overlay != null and overlay.get_parent() is CanvasLayer else -1
     _ok(vm_layer > 0, "先确认视图模型那层 CanvasLayer 找得到（拿到 %d）" % vm_layer)
     _ok(int(post.layer) > vm_layer and int(post.layer) < hud_layer,
         "后处理夹在视图模型(%d)与 HUD(%d)之间：枪和世界一起糊，准星和弹药数不跟着糊"
@@ -3614,12 +3647,21 @@ func _check_viewmodel(p: Node3D, wm: Node) -> void:
     _ok(vm.vm_cam.cull_mask == ViewModelRig.VM_LAYER, "同步相机只画枪这一层")
     _ok(vm.vm_viewport.world_3d == cam.get_world_3d(),
         "覆盖视口共用同一个世界（各画各的会让画面变全黑）")
-    _ok(vm.vm_cam.fov < cam.fov,
-        "枪用独立的窄视场（%.0f，主 %.0f）" % [vm.vm_cam.fov, cam.fov])
+    var director = wm.get("director")
+    var expected_fov := 50.0
+    if director != null and director.is_managed():
+        expected_fov = float(director.get("_view_fov"))
+    _ok(is_equal_approx(vm.vm_cam.fov, expected_fov),
+        "视图按当前路径标定FOV（实际 %.0f，标定 %.0f，主 %.0f）" % [vm.vm_cam.fov, expected_fov, cam.fov])
     var stray := 0
-    for w in wm.weapons:
+    for w in _firearms(wm):
         # 深度遍历：外部模型件是嵌套结构，只看 `_model` 的直接子节点会永远数不到里面那层，
         # 于是这条判据在换成 GLB 之后会「永远绿」，而画面上半把枪会漏进主相机。
+        _ok(w.get("_model") != null and not _vm_meshes(w.get("_model")).is_empty(), "每个枪槽的回退几何真实存在 " + w.data.id)
+        var view = _cached_view(wm, w)
+        if view != null:
+            _ok(String(view.failure).is_empty() and _vm_meshes(view).size() > 0, "托管视图真实装配 " + w.data.id)
+            stray += _vm_stray(view).size()
         stray += _vm_stray((w as Weapon).get("_model") as Node3D).size()
     _ok(stray == 0, "每把枪的每个网格都交给视图模型相机（%d 个漏网）" % stray)
     var rect := _find_texture_rect(vm)
@@ -3990,7 +4032,11 @@ func _do_shot() -> void:
 
 func _check_sense() -> void:
     var dot: CanvasItem = _main.get("hud").get("_ch_dot")
-    _ok(dot != null and dot.visible, "机瞄时显示中心点准心")
+    var wm: Node = _player().get("weapon_mgr")
+    var director = wm.get("director")
+    var managed: bool = director != null and director.is_managed()
+    _ok(dot != null and (not dot.visible if managed else dot.visible),
+        "机瞄准星所有权：托管三维瞄具不叠二维点；回退路径显示二维点")
     _check_viewmodel_live()
     _check_optic(_player())
 
@@ -3999,10 +4045,12 @@ func _check_sense() -> void:
 ## 和「枪焰离枪口有点远」—— 这两类只能拿几何量：有没有东西压在视轴上、火光是不是在枪管末端。
 func _check_optic(p: Node3D) -> void:
     var wm = p.get("weapon_mgr")
+    var guns := _firearms(wm)
+    _ok(guns.size() == 3, "光学和换弹严格覆盖三支枪，不含刀槽")
     var hollow := 0
     var on_axis := 0
     var tip_gap_max := 0.0
-    for w in wm.weapons:
+    for w in guns:
         var model: Node3D = w.get("_model")
         var sight: Node3D = w.get("_sight")
         var muzzle: Node3D = w.get("_muzzle")
@@ -4030,13 +4078,41 @@ func _check_optic(p: Node3D) -> void:
                 if lo.z < sight.position.z - 0.01 and absf(lo.x - sight.position.x) < 0.02 \
                         and absf(lo.y - sight.position.y) < 0.02:
                     on_axis += 1
-        tip_gap_max = maxf(tip_gap_max, absf(muzzle.position.z - front))
-    _ok(hollow == wm.weapons.size(),
-        "每把枪都有可透视瞄具（开口镜筒或共享光学窗口：%d/%d）—— 开镜看出去是房间，不是枪"
-        % [hollow, wm.weapons.size()])
+        tip_gap_max = maxf(tip_gap_max, absf(model.to_local(_fallback_muzzle(w)).z - front))
+    _ok(hollow == guns.size(),
+        "三支回退枪模都有可透视瞄具（另验托管实物；开口镜筒或共享窗口：%d/%d）—— 开镜看出去是房间，不是枪"
+        % [hollow, guns.size()])
     _ok(on_axis == 0, "没有任何实心部件压在视轴上（挡中心的是机瞄立柱，已拆掉：%d）" % on_axis)
-    _ok(tip_gap_max < 0.03, "枪口节点贴在各支枪的枪管末端（最大偏差 %.3fm）" % tip_gap_max)
+    _ok(tip_gap_max < 0.03, "三支回退枪模的原生锚点贴在枪管末端（最大偏差 %.3fm）" % tip_gap_max)
 
+    var director = wm.get("director")
+    var managed: bool = director != null and director.is_managed()
+    if managed:
+        var live = director.view
+        _ok(live != null and live.optic != null and live.optic.lens != null,
+            "当前托管步枪有真实三维瞄具和镜片，不是只隐藏HUD")
+        if live != null and live.optic != null:
+            var old_amount: float = live.amount
+            live.sample(1.0)
+            live.update_optic()
+            var hit: Dictionary = live.optic.optical_hit(wm.vm.vm_cam.global_position)
+            _ok(bool(hit.visible), "真实相机位于三维镜片有效孔径内")
+            _ok(live.optic.lens.layers == ViewModelRig.VM_LAYER, "真实镜片只由武器视口绘制")
+            _ok(live.optic.material != null and bool(live.optic.material.get_shader_parameter("eye_behind_lens")),
+                "镜片材质收到真实眼位，不是CPU代理空通过")
+            live.sample(old_amount)
+        for w: Weapon in guns:
+            var view = _cached_view(wm, w)
+            if view == null:
+                continue
+            var anchor: Node3D = view.weapon.find_child("WPN_Muzzle", true, false)
+            _ok(anchor != null and w._muzzle.get_parent() == anchor, "托管枪口接到可见武器真实锚点 " + w.data.id)
+            if anchor != null:
+                var expected_tip := anchor.global_position
+                if bool(w.data.suppressed):
+                    expected_tip = anchor.to_global(Vector3(0,0,-director.SUPPRESSOR_LEN))
+                _ok(w._muzzle.global_position.distance_to(expected_tip) < .001,
+                    "托管枪口特效与实际枪管/消音器口一致 " + w.data.id)
     var hud = _main.get("hud")
     var dr: ColorRect = hud.get("_ch_dot")
     var dot: CanvasItem = dr
@@ -4046,18 +4122,21 @@ func _check_optic(p: Node3D) -> void:
     # 三层交接：腰射只有十字、据枪过半只剩镜筒、到位那一下红点才亮
     wm.set("ads_amount", 0.0)
     hud.call("_process", 0.016)
+    if managed: director.call("_process", 0.0)
     var hip_cross: ColorRect = cross[0]
     _ok(not dot.visible and hip_cross.color.a > 0.5, "腰射：十字在、红点不亮")
     wm.set("ads_amount", 0.65)
     hud.call("_process", 0.016)
+    if managed: director.call("_process", 0.0)
     _ok(not dot.visible and hip_cross.color.a < 0.05,
         "据枪过半是空窗期：十字已收，红点还没亮（这段什么都不画才有『举起枪』那一拍）")
     wm.set("ads_amount", 1.0)
     hud.call("_process", 0.016)
+    if managed: director.call("_process", 0.0)
     var center := vs * 0.5
     var dot_c: Vector2 = dr.position + dr.size * 0.5
-    _ok(dot.visible and dot_c.distance_to(center) < 1.0,
-        "开镜到位：红点钉在屏幕正中（离 %s 偏 %.2fpx），且 2D 绘制不随枪晃" % [center, dot_c.distance_to(center)])
+    _ok((not dot.visible) if managed else (dot.visible and dot_c.distance_to(center) < 1.0),
+        "开镜到位：托管点在真实镜片；回退二维红点钉在屏幕正中（离 %s 偏 %.2fpx），且 2D 绘制不随枪晃" % [center, dot_c.distance_to(center)])
     # 换弹时枪不能整把滑出画面。腰射本来就有一半枪身在框外（握把垂在底部边缘下面），
     # 所以量的不是"绝对在框内"，而是三件事：枪口确实往下走了、走的幅度别过头、
     # 枪口与瞄具离屏幕边还得留点余量。三支枪分别量：枪管越长，同一个俯角甩得越低。
@@ -4069,7 +4148,7 @@ func _check_optic(p: Node3D) -> void:
     var min_head := 1e20                 # 枪口/瞄具离底边与右边的余量
     var head_worst := ""
     wm.set("ads_amount", 0.0)
-    for w in wm.weapons:
+    for w in guns:
         var wd = w.data
         var model: Node3D = w.get("_model")
         var muzzle_of: Node3D = w.get("_muzzle")
@@ -4082,7 +4161,7 @@ func _check_optic(p: Node3D) -> void:
         var hip_lowest := 0.0
         for m in _vm_meshes(model):
             hip_lowest = maxf(hip_lowest, vcam.unproject_position((m as Node3D).global_position).y)
-        var muzzle_hip_y := vcam.unproject_position(muzzle_of.global_position).y
+        var muzzle_hip_y := vcam.unproject_position(_fallback_muzzle(w)).y
         w.ammo_in_mag = maxi(0, wd.mag_size - 5)
         (w.get("mags") as Array).append(wd.mag_size)   # 保证这一匣有得换（弹匣制，给散弹没用）
         w.call("start_reload")
@@ -4094,7 +4173,7 @@ func _check_optic(p: Node3D) -> void:
         var rl_lowest := 0.0
         for m in _vm_meshes(model):
             rl_lowest = maxf(rl_lowest, vcam.unproject_position((m as Node3D).global_position).y)
-        var muzzle_sp := vcam.unproject_position(muzzle_of.global_position)
+        var muzzle_sp := vcam.unproject_position(_fallback_muzzle(w))
         var sight_sp := vcam.unproject_position(sight_of.global_position)
         min_dip = minf(min_dip, muzzle_sp.y - muzzle_hip_y)
         max_extra = maxf(max_extra, rl_lowest - hip_lowest)
@@ -4109,10 +4188,10 @@ func _check_optic(p: Node3D) -> void:
         pool.clear()
         for m in backup_pool:
             pool.append(int(m))
-    _ok(rl_guns == wm.weapons.size(),
-        "每把枪都进入了换弹态并量到中途姿态（%d/%d）" % [rl_guns, wm.weapons.size()])
+    _ok(rl_guns == guns.size(),
+        "三支回退枪模都进入换弹并量到中途姿态（托管状态另有专项）（%d/%d）" % [rl_guns, guns.size()])
     _ok(min_dip > 25.0,
-        "换弹时枪口确实在往下走（最低的一支也低了 %.0fpx）—— 下垂是真的，不是没动" % min_dip)
+        "回退枪模换弹时枪口确实在往下走（最低的一支也低了 %.0fpx）—— 下垂是真的，不是没动" % min_dip)
     _ok(max_extra < 120.0,
         "整把枪额外低下去不超过一截（最多 %.0fpx，视口高 %.0f）" % [max_extra, vs.y])
     _ok(min_head > 40.0,
