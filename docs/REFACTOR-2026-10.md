@@ -683,3 +683,14 @@ Linux Compatibility/llvmpipe、Dummy音频，V-Sync驱动warning保留；先前1
 **合并态重新实测**：标准商场12套718/0；compile **76/0**、UI24/0、ops230/0、buddy72/0，均退出0且无引擎错误/警告；实际PCK四阶段与36项流程通过；合并态Linux/Windows导出0错误/警告。最后真实Linux release在加载完成后实际射击30→28，M图→暂停图F9菜单→菜单开局满30→F6重试→F9→点击退出0，监督62.5秒；仅一条Xvfb V-Sync环境警告。第一次合并态冒烟加载期间的点击未射击，不算射击证据，后续延长等待后补验，均保留日志。
 
 当前证据入口：`docs/qa/mall-reset/r6/integration-final-manifest.json`、`integration-log-index.json`、`integration-native-report.json`；`integrated-source/`、`integrated-core/`、`integrated-pack/` 和 `native/integrated-final/`。早先final-manifest/native-report指向合并前历史测试，不再代表当前构建。Windows/GPU/人工完整交火与旧verify边界不变，仍是WIP平台验收状态，不宣称全部发布验收完成。
+
+## 2026-10-23 · M870 × PR58 V4 手臂第一版（PR80 / WIP）
+
+从 PR76 独立分支，只移植 PR58 四个共享手臂改进文件，不混入手枪/匕首。新增 M870 专用120Hz动作机、姿态子类、实际模型双手视图与 Weapon 逐发去重提交/待泵动权威；默认入口/存档不变。新 lab/环境开关可观察，关闭开关即回退。前臂跳变与持弹不可见的失败保留，最终所有取消样本断言后1394/0、compile82；基础/V4 换弹均4172/0。本轮 verify804/5 遗留失败，ops230/UI24/buddy72通过，不能称全回归绿。手指/袖口/皮肤接触、目标平台/音频/键鼠与正式美术仍未验收。命令/源版本/全部失败及数字口径见 `docs/qa/m870-fps-arms/README.md`。
+
+第二轮完善：M870专用保体积袖子蒙皮、旋转捏弹、近战命中marker、投掷真实库存/HUD反馈与取消保护；最终专项1732/0、编译85/0，全部新增过渡样本最大43.1087°（门槛45°）。完整verify仍804/5，非全绿/最终美术验收。最新说明与持久化实机演示见 `docs/qa/m870-fps-arms/round2/README.md`。
+
+
+## PR80 M870 第一人称接线收口（2026-10-24，WIP／未完成完整工程复验）
+
+按用户明确授权准备以普通merge并入main，保留并行人物、手枪/匕首与地图成果。恢复丢失的Player/WeaponManager/Weapon接线，修复动作marker回调取消/替换后的过期tick；新动作机契约60/0、门禁反证10/0。**部分资源快照的compile尝试失败；本轮未完成有效的完整工程compile/UI/M870 arms与主游戏回归，不沿用旧通过数字。** 默认入口/存档不改，普通游戏需`CQB_M870_FPS=1`，关闭即回旧显示；总装载6发。最终美术、Windows/GPU/真实音频键鼠未验收。详情、失败原始日志、复现与回退见[PR80收口](qa/m870-fps-arms/closeout/README.md)。

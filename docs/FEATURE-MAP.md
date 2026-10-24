@@ -1,11 +1,5 @@
 # 功能入口表（2026-10-22 更新；10-19 之前的行保持原样）
 
-## 北仓素材库美术收尾（2026-10-24，#83，WIP／平台验收待完成）
-
-制作人确认当前画面效果可接受并授权收尾并入main。15种原始素材库模型已接入北仓独立封存行动，包含PBR材质、货架层位适配、叉车/结构细节及灯光修正；原586个碰撞形状不变。沿用 `python tools/depot_reset/launch_mission.py --godot /path/to/Godot`，不替换默认入口，不改共享存档。
-
-本轮八阶段回归全通过；合并前补跑art_contract57/0、Python24/0。证据限恢复R38依赖的隔离工程，非最新main全仓compile/ui验证；Windows、RTX4060、声音和完整人工战斗未验收，GitHub checks读取403，不宣称CI通过。普通merge保留并行成果，合并不等于整款发布验收。详见[本轮主线收尾](DEPOT-ART-MAIN-CLOSEOUT-20261024.md)，最终是否已合并及准确SHA以PR #83为准。
-
 ## 北仓完整重置任务（2026-10-23，#77，WIP／未验收）
 
 全新仓库布局与独立「封存行动」已制作，接入原版玩家、搭档、敌人、人质、武器、证据与结算；**不替换主菜单默认地图，不修改共享生涯存档格式**。运行：`python tools/depot_reset/launch_mission.py --godot /path/to/Godot`，使用官方 Godot 4.7.2；隔离目录为 `VillaBreachDepotResetLab`。
@@ -131,3 +125,8 @@ Enemy/Buddy真实移动与自动正式任务操作员均增加受限楼梯前跳
 最终源码718/0、PCK流程36/0；最新main集成后compile76/UI24/ops230/buddy72和全部商场回归均通过。已修复真实F9返回菜单的原生崩溃；重建Linux发布包通过射击→楼层图→菜单→重试→正常退出0。Windows仅导出成功，Windows运行/RTX4060/人工完整交火尚未验证，旧综合verify问题仍开放；WIP合并不等于整款游戏发布验收。完整边界与原始证据见[商场R6](MALL-RESET-R6.md)。
 
 已通过真实普通merge保留最新main的人物/楼梯、手枪/匕首、M870与北仓成果，并重跑合并态718项、PCK36项及Linux原生正常退出0；当前证据以商场R6文末“最新 main 集成复验”为准。
+
+
+## PR80 M870 第一人称接线收口（2026-10-24，WIP／未完成完整工程复验）
+
+按用户明确授权准备以普通merge并入main，保留并行人物、手枪/匕首与地图成果。恢复丢失的Player/WeaponManager/Weapon接线，修复动作marker回调取消/替换后的过期tick；新动作机契约60/0、门禁反证10/0。**部分资源快照的compile尝试失败；本轮未完成有效的完整工程compile/UI/M870 arms与主游戏回归，不沿用旧通过数字。** 默认入口/存档不改，普通游戏需`CQB_M870_FPS=1`，关闭即回旧显示；总装载6发。最终美术、Windows/GPU/真实音频键鼠未验收。详情、失败原始日志、复现与回退见[PR80收口](qa/m870-fps-arms/closeout/README.md)。
