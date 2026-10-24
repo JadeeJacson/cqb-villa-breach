@@ -235,7 +235,7 @@ func _start_run() -> void:
     # Actual pose collection currently costs milliseconds on CPU. Explicit
     # opt-in until the production budget is met; never tax every normal mission.
     if Engine.get_meta("cqb_live_replay_enabled", false):
-        live_replay = preload("res://scripts/replay/live_replay.gd").new()
+        live_replay = (preload("res://scripts/replay/live_replay.gd").new() if Engine.get_meta("cqb_replay_legacy_detail", false) else preload("res://scripts/replay/tactical_replay.gd").new())
         live_replay.name = "LiveReplay"
         add_child(live_replay)
         results.replay_requested.connect(live_replay.open)

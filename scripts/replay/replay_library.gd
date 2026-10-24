@@ -15,7 +15,7 @@ func _ready() -> void:
     var backdrop := ColorRect.new(); backdrop.color = Color(0.025, 0.035, 0.05)
     backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); ui.add_child(backdrop)
     Ui.label(ui, "战局回放库", 32, Ui.GOLD, Vector2(48,32), Vector2(1184,50))
-    Ui.label(ui, "整局视觉记录 · 不运行 AI / 伤害 / 计分 · 无音频 · 需要相同游戏资产版本", 18, Ui.MUTED, Vector2(48,90), Vector2(1184,40))
+    Ui.label(ui, "整局战术复盘 · 默认第三人称自由飞行 · 不运行AI/伤害/计分 · 无音频", 18, Ui.MUTED, Vector2(48,90), Vector2(1184,40))
     var scroll := ScrollContainer.new(); scroll.position = Vector2(48,150); scroll.size = Vector2(1184,430)
     ui.add_child(scroll)
     entries = VBoxContainer.new(); entries.size_flags_horizontal = Control.SIZE_EXPAND_FILL

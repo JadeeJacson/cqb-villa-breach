@@ -20,6 +20,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = {
+    "tactical_replay": ("villa_round2/verify_tactical_replay.tscn", 180, 90, r"\[TACTICAL-REPLAY-DONE\] checks=(\d+) failures=(\d+)"),
     "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
     "mission_launch": ("verify_mission_launch.gd", 30, 57, r"\[MISSION-LAUNCH\] checks=(\d+) failed=(\d+)"),

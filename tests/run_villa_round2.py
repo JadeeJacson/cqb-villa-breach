@@ -25,6 +25,7 @@ SPECS = [
     ("verify_autonomous_ai", "AUTO-DONE", 13, 150),
     ("verify_formal_flow", "FORMAL-FLOW-DONE", 12, 100),
     ("play_full_mission", "PLAY-FULL-DONE", 27, 480),
+    ("verify_tactical_replay", "TACTICAL-REPLAY-DONE", 90, 180),
     ("verify_live_replay", "LIVE-REPLAY-DONE", 320, 240),
     ("verify_replay_session", "REPLAY-SESSION-DONE", 2036, 110),
     ("verify_training_buddy_cuff_live", "TRAINING-BUDDY-CUFF-LIVE-DONE", 44, 110),

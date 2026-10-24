@@ -3,6 +3,7 @@ const Visual = preload("res://scripts/replay/live_visual_track.gd")
 const Format = preload("res://scripts/replay/replay_format.gd")
 func _run() -> void:
     Engine.set_meta("cqb_live_replay_enabled",true)
+    Engine.set_meta("cqb_replay_legacy_detail",true) # Legacy detailed-file compatibility, not the new default.
     GameState.mission=0;GameState.op=0;GameState.difficulty=0
     GameState.auto_start=true;GameState.with_buddy=true;GameState.pending_seed=20261019
     get_tree().change_scene_to_file("res://scenes/main.tscn")

@@ -269,7 +269,7 @@ func _build_training_entry() -> void:
     Ui.ink(note, Ui.S_TINY, Ui.MUTED)
     box.add_child(note)
     var replay := CheckButton.new()
-    replay.text = "整局录制（高开销，默认关）"
+    replay.text = "战术回放录制（默认关）"
     replay.position = Vector2(48,590)
     replay.size = Vector2(300,44)
     Ui.ink(replay,Ui.S_TINY,Ui.MUTED)

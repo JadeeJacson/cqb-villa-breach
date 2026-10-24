@@ -20,6 +20,8 @@ var playback = Playback.new()
 var view_camera = ViewCamera.new()
 var camera_button: Button
 var speed_button: Button
+var xray_button: Button
+var _actor_xray := false
 var _mouse_mode_before := Input.MOUSE_MODE_VISIBLE
 var _free_look := false
 var _playback_error := ""
@@ -40,6 +42,8 @@ var slider: HSlider
 var status: Label
 var _updating := false
 var _was_paused := false
+var _main_3d_disabled := false
+var _suspended_viewports := {}
 var _time_remainder := 0.0
 var capture_count := 0
 var capture_total_us := 0
@@ -211,6 +215,9 @@ func open() -> bool:
         playback_is_session = false
         if tape.is_empty() or not playback.load_tape(tape): return false
     _was_paused = get_tree().paused
+    _main_3d_disabled = get_viewport().disable_3d
+    _pause_scene_viewports(get_parent())
+    get_viewport().disable_3d = true # Do not draw the paused mission behind the opaque replay UI.
     _mouse_mode_before = Input.mouse_mode
     _free_look = false
     _playback_error = ""
@@ -231,6 +238,7 @@ func open() -> bool:
     container.position = Vector2(24, 70)
     container.size = Vector2(1232, 520)
     container.stretch = true
+    if recorder_mode_tactical(): container.stretch_shrink = 2
     container.mouse_filter = Control.MOUSE_FILTER_STOP
     container.gui_input.connect(_camera_input)
     panel.add_child(container)
@@ -267,7 +275,7 @@ func open() -> bool:
     vm_view.size = Vector2i(1232,520)
     vm_view.transparent_bg = true
     vm_view.world_3d = viewport.world_3d
-    vm_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+    vm_view.render_target_update_mode = SubViewport.UPDATE_DISABLED if recorder_mode_tactical() else SubViewport.UPDATE_ALWAYS
     viewport.add_child(vm_view)
     vm_camera = Camera3D.new()
     vm_camera.near = 0.01; vm_camera.far = 6.0; vm_camera.fov = 50.0
@@ -279,7 +287,11 @@ func open() -> bool:
     vm_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
     vm_overlay.stretch_mode = TextureRect.STRETCH_SCALE
     panel.add_child(vm_overlay)
-    Ui.label(panel,("整局回放 · 已存盘 · 视觉/中性照明/无音频 · 不重放伤害计分" if playback_is_session else "8秒死亡回放 · 整局保存失败：" + last_error),20,Ui.INK,Vector2(24,20),Vector2(1200,36))
+    Ui.label(panel,(("整局回放 · 蓝=自己 绿=队友 红=敌人 黄=人质 · 低画质/无音频" if recorder_mode_tactical() else "整局回放 · 视觉/中性照明/无音频 · 不重放伤害计分") if playback_is_session else "8秒死亡回放 · 整局保存失败：" + last_error),20,Ui.INK,Vector2(24,20),Vector2(1200,36))
+    if recorder_mode_tactical():
+        xray_button = Ui.button(panel,"角色透视：关",17)
+        xray_button.position = Vector2(1060,20); xray_button.size = Vector2(194,36)
+        xray_button.pressed.connect(toggle_actor_xray)
     slider = HSlider.new()
     slider.position = Vector2(24,605)
     slider.size = Vector2(1232,24)
@@ -305,6 +317,13 @@ func open() -> bool:
     _button(controls,"返回回放库" if tape.is_empty() else "返回结算",close)
     status = Ui.label(panel,"",15,Ui.MUTED,Vector2(24,686),Vector2(1232,26))
     _show_sample(playback.seek_us(playback.bounds().start_us))
+    if recorder_mode_tactical():
+        view_camera.pose.origin += view_camera.pose.basis.z * 4.0 + Vector3.UP * 2.0
+        view_camera.pose = view_camera.pose.looking_at(view_camera.recorded_pose.origin, Vector3.UP)
+        view_camera.set_free(true)
+        camera_button.text = "第三人称自由视角"
+        vm_overlay.visible = false
+        _show_sample(playback.seek_us(playback.bounds().start_us))
     if _playback_error.is_empty():
         playback.play()
     return true
@@ -328,7 +347,7 @@ func open_file(path: String) -> bool:
     for child in composite.get_children():
         if not child is Node3D: continue
         composite.remove_child(child)
-        var track := Track.new()
+        var track = preload("res://scripts/replay/tactical_track.gd").new() if str(child.name).begins_with("tactical_") else Track.new()
         track.adopt(child)
         new_tracks[str(child.name)] = track
     composite.free()
@@ -407,7 +426,7 @@ func _show_sample(sample: Dictionary) -> void:
     camera.transform = view_camera.pose
     camera.fov = view_camera.fov
     vm_camera.transform = view_camera.pose
-    vm_overlay.visible = not view_camera.free_mode
+    vm_overlay.visible = not view_camera.free_mode and not recorder_mode_tactical()
     _updating = true
     slider.value = sample.time_us
     _updating = false
@@ -453,7 +472,7 @@ func toggle_camera() -> void:
     camera_button.text = "自由视角" if view_camera.free_mode else "录制视角"
     camera.transform = view_camera.pose
     camera.fov = view_camera.fov
-    vm_overlay.visible = not view_camera.free_mode
+    vm_overlay.visible = not view_camera.free_mode and not recorder_mode_tactical()
 
 func _camera_input(event: InputEvent) -> void:
     if view == null or not view_camera.free_mode or not _playback_error.is_empty(): return
@@ -494,6 +513,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func close() -> void:
     if view == null:
         return
+    if _actor_xray:
+        for track in tracks.values(): _proxy_depth(track.puppet,false)
     for track in tracks.values():
         if track.puppet.get_parent() != null:
             track.puppet.get_parent().remove_child(track.puppet)
@@ -501,6 +522,8 @@ func close() -> void:
     _free_look = false
     camera_button = null
     speed_button = null
+    xray_button = null
+    _actor_xray = false
     camera = null
     vm_camera = null
     vm_overlay = null
@@ -511,6 +534,10 @@ func close() -> void:
     viewport = null
     world = null
     get_tree().paused = _was_paused
+    get_viewport().disable_3d = _main_3d_disabled
+    for source_view in _suspended_viewports:
+        if is_instance_valid(source_view): source_view.render_target_update_mode = _suspended_viewports[source_view]
+    _suspended_viewports.clear()
     Input.set_mouse_mode(_mouse_mode_before)
 
 func _clear_tracks() -> void:
@@ -524,3 +551,28 @@ func _exit_tree() -> void:
     close()
     _clear_tracks()
     if is_instance_valid(static_root): static_root.free()
+
+func recorder_mode_tactical() -> bool:
+    for id in tracks:
+        if str(id).begins_with("tactical_"): return true
+    return false
+
+func toggle_actor_xray() -> void:
+    if view == null or not recorder_mode_tactical(): return
+    _actor_xray = not _actor_xray
+    for id in tracks:
+        var track = tracks[id]
+        if str(id).begins_with("tactical_") and track.category in ["player","buddy","enemy","hostage"]: _proxy_depth(track.puppet,_actor_xray)
+    xray_button.text = "角色透视：开" if _actor_xray else "角色透视：关"
+
+func _proxy_depth(node: Node, enabled: bool) -> void:
+    if node is MeshInstance3D and node.material_override is StandardMaterial3D:
+        node.material_override.no_depth_test = enabled
+    for child in node.get_children(): _proxy_depth(child,enabled)
+
+func _pause_scene_viewports(node: Node) -> void:
+    if node == self: return
+    if node is SubViewport:
+        _suspended_viewports[node] = node.render_target_update_mode
+        node.render_target_update_mode = SubViewport.UPDATE_DISABLED
+    for child in node.get_children(): _pause_scene_viewports(child)
