@@ -7,6 +7,7 @@ extends SceneTree
 const TARGETS := [
     "res://tests/verify_fps_director.gd",
     "res://tests/villa_round2/verify_training_tactics_live.gd",
+    "res://tests/villa_round2/verify_training_layout.gd",
     "res://tests/verify_harness_contract.gd",
     "res://scripts/flow/training_flow.gd",
     "res://scripts/replay/live_replay.gd",

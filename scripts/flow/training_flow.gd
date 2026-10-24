@@ -57,11 +57,16 @@ func _ready() -> void:
     ui.layer = 60
     ui.process_mode = Node.PROCESS_MODE_ALWAYS
     add_child(ui)
-    prompt = Ui.label(ui,"",20,Ui.INK,Vector2(28,82),Vector2(980,92),HORIZONTAL_ALIGNMENT_LEFT,false,2)
+    prompt = Ui.label(ui,"",20,Ui.INK,Vector2(24,160),Vector2(1100,104),HORIZONTAL_ALIGNMENT_LEFT,false,2)
+    # HUD owns y=16..146; training owns y=160..264 in the shared 1280x720
+    # design frame. Never overlay the objective/light hint or center interaction.
+    prompt.vertical_alignment = VERTICAL_ALIGNMENT_TOP
     prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    prompt.add_theme_stylebox_override("normal",Ui.panel_style(Ui.PANEL_BG,Ui.PANEL_EDGE,2,12.0))
     panel = PanelContainer.new()
     panel.position = Vector2(220,170)
     panel.size = Vector2(840,450)
+    panel.add_theme_stylebox_override("panel",Ui.panel_style(Ui.PANEL_BG,Ui.PANEL_EDGE,2,20.0))
     ui.add_child(panel)
     var col := VBoxContainer.new()
     col.add_theme_constant_override("separation",18)
