@@ -11,33 +11,9 @@ extends Node3D
 const GunKit = preload("res://scripts/weapons/gun_kit.gd")
 const M870Model = preload("res://scripts/weapons/m870_model.gd")
 var _m870: Node3D
-## Dedicated M870 director owns action time only. Inventory/readiness stay here.
-var m870_managed := false
-var m870_reload_request := Callable()
-var m870_needs_pump := false
-var m870_spent_pending := false
-var _shell_commits: Dictionary = {}
 
-func m870_insert_shell(token: String) -> bool:
-    if not m870_managed or _shell_commits.has(token) or ammo_in_mag>=data.mag_size or reserve_rounds()<=0:
-        return false
-    _shell_commits[token]=true
-    for i in mags.size():
-        if mags[i]<=0:continue
-        mags[i]-=1
-        if mags[i]==0:mags.remove_at(i)
-        ammo_in_mag+=1
-        return true
-    return false
-
-func m870_finish_pump() -> void:
-    m870_needs_pump=false
-
-func m870_eject_once() -> void:
-    if not m870_spent_pending:return
-    m870_spent_pending=false
-    _eject_m870_casing()
-
+const KnifeStrike = preload("res://scripts/weapons/knife_strike.gd")
+var knife_strike = KnifeStrike.new()
 
 var data: WeaponData
 var ammo_in_mag := 0
@@ -71,6 +47,10 @@ func setup(p: Player, cam: Camera3D, d: WeaponData, rig: ViewModelRig) -> void:
     _cam = cam
     _rig = rig
     data = d
+    if d.model_kind == "knife":
+        ammo_in_mag = 0
+        # No gun kit, bullets, optic, muzzle/port or zero-capacity magazine loop.
+        return
     ammo_in_mag = d.mag_size
     _build_mags(d)
     _build_model()
@@ -102,6 +82,8 @@ func reserve_rounds() -> int:
 ## 机瞄该把枪放在哪：x/y 由瞄具位置反推，瞄具就正好压在屏幕中心准心上，
 ## 不用拿肉眼一点点挪 ads_pos。z 仍用数据里那支枪的贴脸距离。
 func ads_pose() -> Vector3:
+    if data.model_kind == "knife":
+        return data.hip_pos
     var depth := data.ads_pos.z
     if _m870 != null:
         depth = float(_m870.contract["view"]["ads_origin_z"])
@@ -213,10 +195,12 @@ func _eject_m870_casing() -> void:
 
 
 func can_fire() -> bool:
-    return not is_reloading and _fire_cd <= 0.0 and ammo_in_mag > 0 and not (m870_managed and m870_needs_pump)
+    return not is_reloading and _fire_cd <= 0.0 and ammo_in_mag > 0
 
 
 func try_fire(spread_deg: float) -> bool:
+    if data.model_kind == "knife":
+        return false
     if not can_fire():
         if ammo_in_mag <= 0 and not is_reloading and _fire_cd <= 0.0:
             AudioManager.play_2d("dry_fire", -10.0)
@@ -225,9 +209,6 @@ func try_fire(spread_deg: float) -> bool:
 
     _fire_cd = 60.0 / data.rpm
     ammo_in_mag -= 1
-    if m870_managed:
-        m870_needs_pump=true
-        m870_spent_pending=true
 
     var from := _player.eye_position()
     var base_dir := _player.eye_forward()
@@ -262,9 +243,9 @@ func try_fire(spread_deg: float) -> bool:
     if not bool(data.suppressed):   # 消音器：不出枪口火光、不亮焰光灯
         Effects.muzzle_flash(muzzle_world)
     if _m870 != null:
-        if not m870_managed:_m870.begin_cycle()
+        _m870.begin_cycle()
     else:
-        Effects.eject_casing(_port.global_position, global_transform.basis.x,
+        Effects.eject_casing(_port.global_position, _port.global_basis.x,
                 GunKit.big_casing(data.model_kind))
     return true
 
@@ -456,8 +437,7 @@ func _cone_dir(base: Vector3, deg: float) -> Vector3:
 # ============================================================
 
 func start_reload() -> void:
-    if m870_managed:
-        if m870_reload_request.is_valid():m870_reload_request.call()
+    if data.model_kind == "knife":
         return
     if is_reloading or ammo_in_mag >= data.mag_size or mags.is_empty():
         return
@@ -471,7 +451,6 @@ func start_reload() -> void:
 ## 取的时候满匣优先、其次挑最满的那一匣 —— 急着换弹不该摸到空匣。
 ## 所以「打了几发就换」不会凭空多出子弹，也不会把那半匣扔掉。
 func _finish_reload() -> void:
-    if m870_managed:return # Tube rounds can only commit at shell_insert.
     if ammo_in_mag < data.mag_size and not mags.is_empty():
         var i := _pick_mag()
         var fresh := int(mags[i])
@@ -497,7 +476,9 @@ func _pick_mag() -> int:
 # ============================================================
 
 func update(delta: float, ads_amount: float, is_current: bool) -> void:
-    if _m870 != null and not m870_managed:
+    if data.model_kind == "knife":
+        return
+    if _m870 != null:
         _m870.tick(delta)
     if _fire_cd > 0.0:
         _fire_cd -= delta
@@ -505,7 +486,7 @@ func update(delta: float, ads_amount: float, is_current: bool) -> void:
     _kick_rot = lerpf(_kick_rot, 0.0, delta * 10.0)
 
     # 换弹推进（状态机，避免 await 悬挂在场景重载时）
-    if is_reloading and not m870_managed:
+    if is_reloading:
         _reload_timer -= delta
         if not _slide_sound_done and _reload_timer < data.reload_time * 0.45:
             _slide_sound_done = true
@@ -513,7 +494,7 @@ func update(delta: float, ads_amount: float, is_current: bool) -> void:
         if _reload_timer <= 0.0:
             _finish_reload()
 
-    if not is_current or m870_managed:
+    if not is_current:
         return
 
     var target_pos: Vector3 = data.hip_pos.lerp(ads_pose(), ads_amount)
@@ -528,3 +509,21 @@ func update(delta: float, ads_amount: float, is_current: bool) -> void:
     rotation.x = lerpf(rotation.x, _kick_rot * 0.15 + (-0.16 if is_reloading else 0.0), delta * 12.0)
     _model.position.z = _kick * 0.05
     _update_optic(ads_amount)
+
+
+## Called only by the director's knife_hit marker, never by Player's instant gun jab.
+func commit_knife_hit(stage: int, token: String) -> bool:
+    if data.model_kind != "knife" or not is_instance_valid(_player) or _player.is_dead:
+        return false
+    var hit: Dictionary = knife_strike.resolve(_player.get_world_3d().direct_space_state,
+        _cam.global_transform, [_player.get_rid()], stage, token)
+    if hit.is_empty():
+        return false
+    var person: Node = hit.target
+    # Keep the existing shared Enemy/Hostage policy; no headshot multiplier for a slash.
+    apply_hit_on_person(person, "torso", float(hit.damage), _cam.global_position)
+    AudioManager.play_2d("melee_hit", -8.0)
+    if person is Enemy:
+        last_hit_head = false
+        EventBus.hit_confirmed.emit((person as Enemy).is_dead)
+    return true

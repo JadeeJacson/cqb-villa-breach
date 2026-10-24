@@ -163,25 +163,18 @@ func _unhandled_input(event: InputEvent) -> void:
 var _melee_cd := 0.0
 
 func _melee() -> void:
-    if _melee_cd > 0.0 or is_dead:
+    if is_dead:
         return
-    # Managed M870 commits the existing Player ray at its action hit marker.
-    # Rejected actions may not deal invisible damage or consume the cooldown.
-    var shotgun=weapon_mgr.m870_director if weapon_mgr!=null else null
-    if shotgun!=null and shotgun.is_managed():
-        if not shotgun.on_melee():return
-        _melee_cd=0.62
-        AudioManager.play_2d("melee_swing",-8.0,randf_range(0.95,1.08))
+    if weapon_mgr != null and weapon_mgr.is_knife_equipped():
+        weapon_mgr.knife_attack()
+        return # Contact comes from the knife marker; do not also apply instant gun-jab damage.
+    if _melee_cd > 0.0 or is_dead:
         return
     _melee_cd = 0.62
     AudioManager.play_2d("melee_swing", -8.0, randf_range(0.95, 1.08))
     if weapon_mgr != null:
         weapon_mgr.melee_jab()
-    _commit_melee_hit()
 
-
-func _commit_melee_hit() -> void:
-    if is_dead:return
     var from := cam.global_position
     var fwd := -cam.global_transform.basis.z
     var query := PhysicsRayQueryParameters3D.create(from, from + fwd * 2.3, 1 | 4 | 8 | 64)
@@ -231,7 +224,6 @@ func _shout() -> void:
 # ============================================================
 
 func _on_interact_pressed() -> void:
-    if weapon_mgr!=null:weapon_mgr.notify_interact()
     # 倒地呼救的队友优先级最高：他就在这脚边，晚一秒就多一分救不回来的风险
     var fallen := _buddy_downed_aimed()
     if fallen != null:
