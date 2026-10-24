@@ -4,9 +4,16 @@ extends Node
 const Recorder = preload("res://scripts/replay/replay_recorder.gd")
 const Playback = preload("res://scripts/replay/replay_player.gd")
 const Track = preload("res://scripts/replay/live_visual_track.gd")
+const ViewCamera = preload("res://scripts/replay/replay_camera.gd")
 const Ui = preload("res://scripts/ui/ui_kit.gd")
 var recorder = Recorder.new()
 var playback = Playback.new()
+var view_camera = ViewCamera.new()
+var camera_button: Button
+var speed_button: Button
+var _mouse_mode_before := Input.MOUSE_MODE_VISIBLE
+var _free_look := false
+var _playback_error := ""
 var tracks: Dictionary = {}
 var tape: Dictionary = {}
 var last_error := ""
@@ -49,6 +56,7 @@ func begin() -> void:
 
 func _process(delta: float) -> void:
     if view != null:
+        _move_camera(delta)
         _show_sample(playback.advance_us(roundi(delta * 1000000.0)))
     if not recording or get_tree().paused:
         return
@@ -96,7 +104,7 @@ func _collect_frame() -> void:
     if is_instance_valid(p):
         var cam := p.get_viewport().get_camera_3d()
         if cam != null:
-            rows.append({"id":"view.camera", "position":cam.global_position,"rotation":cam.global_basis.get_rotation_quaternion(),"payload":PackedByteArray()})
+            rows.append({"id":"view.camera", "position":cam.global_position,"rotation":cam.global_basis.get_rotation_quaternion(),"payload":ViewCamera.pack_fov(cam.fov)})
     if not recorder.record_frame(clock_us, rows):
         _fail(recorder.last_error)
 
@@ -128,6 +136,10 @@ func open() -> bool:
     if tape.is_empty() or view != null or not playback.load_tape(tape):
         return false
     _was_paused = get_tree().paused
+    _mouse_mode_before = Input.mouse_mode
+    _free_look = false
+    _playback_error = ""
+    view_camera = ViewCamera.new()
     get_tree().paused = true
     Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
     view = CanvasLayer.new()
@@ -144,10 +156,13 @@ func open() -> bool:
     container.position = Vector2(24, 70)
     container.size = Vector2(1232, 520)
     container.stretch = true
+    container.mouse_filter = Control.MOUSE_FILTER_STOP
+    container.gui_input.connect(_camera_input)
     panel.add_child(container)
     viewport = SubViewport.new()
     viewport.size = Vector2i(1232, 520)
     viewport.own_world_3d = true
+    viewport.gui_disable_input = true
     container.add_child(viewport)
     world = Node3D.new()
     viewport.add_child(world)
@@ -182,6 +197,7 @@ func open() -> bool:
     slider = HSlider.new()
     slider.position = Vector2(24,605)
     slider.size = Vector2(1232,24)
+    slider.focus_mode = Control.FOCUS_NONE
     slider.min_value = playback.bounds().start_us
     slider.max_value = playback.bounds().end_us
     slider.step = 1
@@ -191,25 +207,27 @@ func open() -> bool:
             playback.pause()
             _show_sample(playback.seek_us(roundi(value))))
     var controls := HBoxContainer.new()
-    controls.position = Vector2(24,650)
-    controls.add_theme_constant_override("separation",12)
+    controls.position = Vector2(24,636)
+    controls.add_theme_constant_override("separation",8)
     panel.add_child(controls)
-    _button(controls,"播放/暂停",func() -> void:
-        if playback.playing: playback.pause()
-        else: playback.play())
-    _button(controls,"从头播放",func() -> void:
-        _show_sample(playback.seek_us(playback.bounds().start_us))
-        playback.play())
+    _button(controls,"播放/暂停",toggle_playback)
+    _button(controls,"上一帧",func() -> void: step_playback(-1))
+    _button(controls,"下一帧",func() -> void: step_playback(1))
+    _button(controls,"从头",restart_playback)
+    speed_button = _button(controls,"1× 速度",cycle_speed)
+    camera_button = _button(controls,"录制视角",toggle_camera)
     _button(controls,"返回结算",close)
-    status = Ui.label(panel,"",17,Ui.MUTED,Vector2(620,650),Vector2(620,36))
+    status = Ui.label(panel,"",15,Ui.MUTED,Vector2(24,686),Vector2(1232,26))
     _show_sample(playback.seek_us(playback.bounds().start_us))
-    playback.play()
+    if _playback_error.is_empty():
+        playback.play()
     return true
 
-func _button(parent: Control, text: String, action: Callable) -> void:
+func _button(parent: Control, text: String, action: Callable) -> Button:
     var button := Ui.button(parent,text,17)
-    button.custom_minimum_size = Vector2(170,44)
+    button.custom_minimum_size = Vector2(158,40)
     button.pressed.connect(action)
+    return button
 
 func _static_visuals(n: Node, parent: Node3D, excluded: Dictionary) -> void:
     for child in n.get_children():
@@ -225,8 +243,16 @@ func _static_visuals(n: Node, parent: Node3D, excluded: Dictionary) -> void:
             for i in child.get_surface_override_material_count():
                 mesh.set_surface_override_material(i, child.get_surface_override_material(i))
             copy = mesh
+        elif child is MultiMeshInstance3D:
+            var multimesh := MultiMeshInstance3D.new()
+            multimesh.multimesh = child.multimesh
+            multimesh.material_override = child.material_override
+            copy = multimesh
         else:
             copy = Node3D.new()
+        if child is GeometryInstance3D and copy is GeometryInstance3D:
+            copy.layers = child.layers
+            copy.cast_shadow = child.cast_shadow
         copy.name = child.name
         copy.transform = child.transform
         copy.visible = child.visible
@@ -234,28 +260,106 @@ func _static_visuals(n: Node, parent: Node3D, excluded: Dictionary) -> void:
         _static_visuals(child,copy,excluded)
 
 func _show_sample(sample: Dictionary) -> void:
-    if sample.is_empty() or world == null:
+    if sample.is_empty() or world == null or not _playback_error.is_empty():
         return
     for track in tracks.values():
         track.puppet.visible = false
     for actor in sample.actors:
         if actor.id == "view.camera":
-            camera.position = actor.position
-            camera.quaternion = actor.rotation
+            if not view_camera.observe(actor.position, actor.rotation, actor.payload):
+                _playback_failed(view_camera.last_error)
+                return
         elif tracks.has(actor.id):
             var track = tracks[actor.id]
             if track.apply(actor.payload):
                 track.puppet.position = actor.position
                 track.puppet.quaternion = actor.rotation
+            else:
+                _playback_failed(track.last_error)
+                return
+    camera.transform = view_camera.pose
+    camera.fov = view_camera.fov
     _updating = true
     slider.value = sample.time_us
     _updating = false
-    status.text = "%.2f / %.2f 秒 · %d 个真实实体" % [float(sample.time_us - playback.bounds().start_us)/1000000.0,float(playback.bounds().end_us - playback.bounds().start_us)/1000000.0, sample.actors.size()-1]
+    var entities := 0
+    for actor in sample.actors:
+        if actor.id != "view.camera": entities += 1
+    status.text = "%.2f / %.2f 秒 · %d 实体 · %.2f× · 空格播放 / ←→逐帧 / Tab视角 / 右键拖动+WASD/QE飞行" % [float(sample.time_us - playback.bounds().start_us)/1000000.0,float(playback.bounds().end_us - playback.bounds().start_us)/1000000.0, entities, playback.speed]
+
+func _playback_failed(reason: String) -> void:
+    playback.pause()
+    _playback_error = reason
+    _free_look = false
+    for track in tracks.values():
+        if is_instance_valid(track.puppet): track.puppet.visible = false
+    status.text = "回放不可用：" + reason + " · 返回结算后可重开"
+
+func toggle_playback() -> void:
+    if view == null or not _playback_error.is_empty(): return
+    if playback.playing: playback.pause()
+    else: playback.play()
+
+func step_playback(direction: int) -> void:
+    if view != null and _playback_error.is_empty():
+        _show_sample(playback.step_frame(direction))
+
+func restart_playback() -> void:
+    if view == null or not _playback_error.is_empty(): return
+    _show_sample(playback.seek_us(playback.bounds().start_us))
+    if _playback_error.is_empty():
+        playback.play()
+
+func cycle_speed() -> void:
+    if view == null or not _playback_error.is_empty(): return
+    var rates := [0.25,0.5,1.0,2.0,4.0]
+    var index := rates.find(playback.speed)
+    playback.set_speed(rates[(index + 1) % rates.size()])
+    speed_button.text = "%.2f× 速度" % playback.speed
+
+func toggle_camera() -> void:
+    if view == null or not _playback_error.is_empty(): return
+    view_camera.set_free(not view_camera.free_mode)
+    _free_look = false
+    camera_button.text = "自由视角" if view_camera.free_mode else "录制视角"
+    camera.transform = view_camera.pose
+    camera.fov = view_camera.fov
+
+func _camera_input(event: InputEvent) -> void:
+    if view == null or not view_camera.free_mode or not _playback_error.is_empty(): return
+    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+        _free_look = event.pressed
+    elif event is InputEventMouseMotion and _free_look:
+        view_camera.turn(event.relative)
+
+func _move_camera(delta: float) -> void:
+    if not _free_look or not view_camera.free_mode or not _playback_error.is_empty(): return
+    if not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+        _free_look = false
+        return
+    var direction := Vector3(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)), float(Input.is_physical_key_pressed(KEY_E)) - float(Input.is_physical_key_pressed(KEY_Q)), float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W)))
+    view_camera.move_local(direction, minf(delta, 1.0), Input.is_physical_key_pressed(KEY_SHIFT))
+
+func handle_shortcut(keycode: int) -> bool:
+    if view == null: return false
+    match keycode:
+        KEY_ESCAPE: close()
+        KEY_SPACE: toggle_playback()
+        KEY_LEFT: step_playback(-1)
+        KEY_RIGHT: step_playback(1)
+        KEY_HOME: restart_playback()
+        KEY_TAB: toggle_camera()
+        KEY_MINUS: cycle_speed()
+        _: return false
+    return true
 
 func _unhandled_input(event: InputEvent) -> void:
-    if view != null and event.is_action_pressed("ui_cancel"):
-        close()
-        get_viewport().set_input_as_handled()
+    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and not event.pressed:
+        _free_look = false
+    if event is InputEventKey and event.pressed and not event.echo:
+        var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+        if handle_shortcut(key):
+            get_viewport().set_input_as_handled()
 
 func close() -> void:
     if view == null:
@@ -263,11 +367,19 @@ func close() -> void:
     for track in tracks.values():
         if track.puppet.get_parent() != null:
             track.puppet.get_parent().remove_child(track.puppet)
+    playback.pause()
+    _free_look = false
+    camera_button = null
+    speed_button = null
+    camera = null
+    slider = null
+    status = null
     view.queue_free()
     view = null
     viewport = null
     world = null
     get_tree().paused = _was_paused
+    Input.set_mouse_mode(_mouse_mode_before)
 
 func _clear_tracks() -> void:
     for track in tracks.values():

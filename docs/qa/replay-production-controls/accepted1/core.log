@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REPLAY-METRICS samples=1800 actors=30 mean_capture_us=140.155555555556 max_capture_us=1806 retained_frames=301 encoded_bytes=841980
+REPLAY-FILE ring_seconds=8 bytes=57542
+REPLAY-CORE checks=10153 failed=0

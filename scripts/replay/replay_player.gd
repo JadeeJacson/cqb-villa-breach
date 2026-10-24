@@ -50,6 +50,27 @@ func seek_us(time_us: int) -> Dictionary:
     last_error = ""
     return _sample(_cursor) # Seek never replays transient sound/shot events.
 
+func step_frame(direction: int) -> Dictionary:
+    # Recorded timestamps, not an assumed 30-Hz delta: capture gaps are legal.
+    # Hidden retention anchors must never become visible during reverse stepping.
+    if _tape.is_empty() or direction not in [-1, 1]:
+        last_error = "step requires a replay and direction -1 or 1"
+        return {}
+    var target: int = _tape["end_us"] if direction > 0 else _tape["start_us"]
+    if direction > 0:
+        for frame in _tape["frames"]:
+            if frame[0] > _cursor:
+                target = frame[0]
+                break
+    else:
+        for frame in _tape["frames"]:
+            if frame[0] >= _cursor:
+                break
+            if frame[0] >= _tape["start_us"]:
+                target = frame[0]
+    pause()
+    return seek_us(target) # No transient audio/combat events when scrubbing.
+
 func advance_us(real_delta_us: int) -> Dictionary:
     if _tape.is_empty() or real_delta_us < 0 or real_delta_us > 10000000 or not is_finite(speed) or speed < 0.25 or speed > 4.0:
         last_error = "no replay or invalid delta"
