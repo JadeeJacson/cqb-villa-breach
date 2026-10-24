@@ -1,0 +1,560 @@
+[
+  {
+    "path": "import-first.log",
+    "bytes": 1352,
+    "sha256": "bd175cdf7c9db6376ff16d7e39ebc7f084e899ed5358467e834bf6e8bdbe9165",
+    "archive": "attempts/import-first.log.gz.base64"
+  },
+  {
+    "path": "session-first.log",
+    "bytes": 1211,
+    "sha256": "8bbb49e8a826a171601bb30689b379829c0d61bec4c9432088b471c641b2689d",
+    "archive": "attempts/session-first.log.gz.base64"
+  },
+  {
+    "path": "session-second.log",
+    "bytes": 1747,
+    "sha256": "aee18f13bc0fa60e89decd34bab20c29943c693bc44d8245225b0818297d4c6b",
+    "archive": "attempts/session-second.log.gz.base64"
+  },
+  {
+    "path": "session-third.log",
+    "bytes": 118,
+    "sha256": "e029df8dc48bf09b0f79b0ff3bf866b67ab38a35a0200a0788b80f4cdde7734e",
+    "archive": "attempts/session-third.log.gz.base64"
+  },
+  {
+    "path": "session-third.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/session-third.exit.gz.base64"
+  },
+  {
+    "path": "session-second.exit",
+    "bytes": 4,
+    "sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "archive": "attempts/session-second.exit.gz.base64"
+  },
+  {
+    "path": "session-first.exit",
+    "bytes": 4,
+    "sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "archive": "attempts/session-first.exit.gz.base64"
+  },
+  {
+    "path": "compile-first.log",
+    "bytes": 397,
+    "sha256": "777bfaa84bd75eee11343f3b93de75d30ff2fe80b5ad4dbf4a3f0d3ed9d5549c",
+    "archive": "attempts/compile-first.log.gz.base64"
+  },
+  {
+    "path": "compile-first.exit",
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "archive": "attempts/compile-first.exit.gz.base64"
+  },
+  {
+    "path": "root-first.log",
+    "bytes": 751,
+    "sha256": "0ef71355c58053fd9c97a8bc624776d0fc28c5cae319f22f5d7e5bf2f3848954",
+    "archive": "attempts/root-first.log.gz.base64"
+  },
+  {
+    "path": "root-first.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/root-first.exit.gz.base64"
+  },
+  {
+    "path": "live-first.log",
+    "bytes": 13652,
+    "sha256": "d4fc6dbb3f2c1d95702f3ff3886300019b426c9f8ee68f8090fd4c69960f7e2f",
+    "archive": "attempts/live-first.log.gz.base64"
+  },
+  {
+    "path": "live-first.exit",
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "archive": "attempts/live-first.exit.gz.base64"
+  },
+  {
+    "path": "live-second.log",
+    "bytes": 73808,
+    "sha256": "eb9258db93a5b4a6e0a4ac42914470a2a003833f4cd038ceb87783ecbb05d7d1",
+    "archive": "attempts/live-second.log.gz.base64"
+  },
+  {
+    "path": "live-second.exit",
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "archive": "attempts/live-second.exit.gz.base64"
+  },
+  {
+    "path": "root-second.log",
+    "bytes": 752,
+    "sha256": "031d848392c0a877b6804141364688d6cd526cec4afbf00523e31eb2e693e53d",
+    "archive": "attempts/root-second.log.gz.base64"
+  },
+  {
+    "path": "root-second.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/root-second.exit.gz.base64"
+  },
+  {
+    "path": "live-third.log",
+    "bytes": 29615,
+    "sha256": "e9acdbfed0cda8f8d5640d22cfcc52e92781f0cce112e481a2902e5a8b31da42",
+    "archive": "attempts/live-third.log.gz.base64"
+  },
+  {
+    "path": "live-third.exit",
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "archive": "attempts/live-third.exit.gz.base64"
+  },
+  {
+    "path": "session-fourth.log",
+    "bytes": 118,
+    "sha256": "e029df8dc48bf09b0f79b0ff3bf866b67ab38a35a0200a0788b80f4cdde7734e",
+    "archive": "attempts/session-fourth.log.gz.base64"
+  },
+  {
+    "path": "session-fourth.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/session-fourth.exit.gz.base64"
+  },
+  {
+    "path": "live-fourth.log",
+    "bytes": 15260,
+    "sha256": "0803faf146c5923502c70418a9ca324a0a022016fad3074bac58921e9bc40656",
+    "archive": "attempts/live-fourth.log.gz.base64"
+  },
+  {
+    "path": "live-fourth.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/live-fourth.exit.gz.base64"
+  },
+  {
+    "path": "live-fifth.log",
+    "bytes": 15649,
+    "sha256": "e87074759f24a977e79cd78231e76312309a0195d167b85560a84d0932005a28",
+    "archive": "attempts/live-fifth.log.gz.base64"
+  },
+  {
+    "path": "live-fifth.exit",
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "archive": "attempts/live-fifth.exit.gz.base64"
+  },
+  {
+    "path": "live-sixth.log",
+    "bytes": 15698,
+    "sha256": "af6db229e9d96675202b1ba018333828e0ecb24e9edb07b4661cf57c54516118",
+    "archive": "attempts/live-sixth.log.gz.base64"
+  },
+  {
+    "path": "live-sixth.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/live-sixth.exit.gz.base64"
+  },
+  {
+    "path": "cuff-first.log",
+    "bytes": 3518,
+    "sha256": "3151cb226ee1d79e554752e872384886c075f8c37962d138d685e2d0d28e3e2c",
+    "archive": "attempts/cuff-first.log.gz.base64"
+  },
+  {
+    "path": "cuff-first.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/cuff-first.exit.gz.base64"
+  },
+  {
+    "path": "root-third.log",
+    "bytes": 751,
+    "sha256": "48b6ab4f2bb665b56495d2adba2fcaf98d79e7a8e290e8c3261c94e98580790a",
+    "archive": "attempts/root-third.log.gz.base64"
+  },
+  {
+    "path": "root-third.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/root-third.exit.gz.base64"
+  },
+  {
+    "path": "library-first.log",
+    "bytes": 788,
+    "sha256": "bd47fa9e78e7342e8b289337de709b94f76e60c43fe8d594c10ff7a63ea6d6c5",
+    "archive": "attempts/library-first.log.gz.base64"
+  },
+  {
+    "path": "library-first.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/library-first.exit.gz.base64"
+  },
+  {
+    "path": "library-native.log",
+    "bytes": 1371,
+    "sha256": "4514481d3f3c192a888714375adc7757f7ac5ca64c80dbe4c7d26d2f17635f64",
+    "archive": "attempts/library-native.log.gz.base64"
+  },
+  {
+    "path": "library-native.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/library-native.exit.gz.base64"
+  },
+  {
+    "path": "final-feature.log",
+    "bytes": 412,
+    "sha256": "f7241633c371a2f6c095f9816525d9b64e98b743ee116d1e3024d385a8b57472",
+    "archive": "attempts/final-feature.log.gz.base64"
+  },
+  {
+    "path": "final-feature.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/final-feature.exit.gz.base64"
+  },
+  {
+    "path": "live-seventh.log",
+    "bytes": 15966,
+    "sha256": "c77aa14d42d94b9d678a8472bfc677b18cfbcb305f1add53f1993738e1c36f11",
+    "archive": "attempts/live-seventh.log.gz.base64"
+  },
+  {
+    "path": "map-x11.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archive": "attempts/map-x11.log.gz.base64"
+  },
+  {
+    "path": "cuff-native.log",
+    "bytes": 4108,
+    "sha256": "7a48709d669509d21a581f7fb185cbb812e07e3cbc151628fa8b5f91c86cb933",
+    "archive": "attempts/cuff-native.log.gz.base64"
+  },
+  {
+    "path": "cuff-native.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/cuff-native.exit.gz.base64"
+  },
+  {
+    "path": "live-seventh.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/live-seventh.exit.gz.base64"
+  },
+  {
+    "path": "library-native-final.log",
+    "bytes": 1371,
+    "sha256": "4514481d3f3c192a888714375adc7757f7ac5ca64c80dbe4c7d26d2f17635f64",
+    "archive": "attempts/library-native-final.log.gz.base64"
+  },
+  {
+    "path": "library-native-final.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/library-native-final.exit.gz.base64"
+  },
+  {
+    "path": "cuff-native-final.log",
+    "bytes": 4192,
+    "sha256": "cdaf7ba0fb5d5beb2f6f59d16afd0eb4fa8db2fe18afc296942677cbe1029553",
+    "archive": "attempts/cuff-native-final.log.gz.base64"
+  },
+  {
+    "path": "map-x11-final.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archive": "attempts/map-x11-final.log.gz.base64"
+  },
+  {
+    "path": "cuff-native-final.exit",
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "archive": "attempts/cuff-native-final.exit.gz.base64"
+  },
+  {
+    "path": "visual-probe.log",
+    "bytes": 19893,
+    "sha256": "40358707d9b5deab555bc161393e0e08556aad0c501ca1d5c629ccf375b51025",
+    "archive": "attempts/visual-probe.log.gz.base64"
+  },
+  {
+    "path": "root-final.log",
+    "bytes": 752,
+    "sha256": "d5869410796cf9b82b9a0834cc0acbd724ff0c83ca274c25281f2561c1125a7a",
+    "archive": "attempts/root-final.log.gz.base64"
+  },
+  {
+    "path": "root-final.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/root-final.exit.gz.base64"
+  },
+  {
+    "path": "feature-final.log",
+    "bytes": 412,
+    "sha256": "f29ea38dd968ecc6f233eeab66f73fe8ecfecfcd750ef2ac1a864f53bc405dab",
+    "archive": "attempts/feature-final.log.gz.base64"
+  },
+  {
+    "path": "feature-final.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/feature-final.exit.gz.base64"
+  },
+  {
+    "path": "library-debug.log",
+    "bytes": 1681,
+    "sha256": "0d6594c53eca4220ad85e92a758b6704789527efbdf36ee089cc8b549f1b4153",
+    "archive": "attempts/library-debug.log.gz.base64"
+  },
+  {
+    "path": "library-debug2.log",
+    "bytes": 1681,
+    "sha256": "0d6594c53eca4220ad85e92a758b6704789527efbdf36ee089cc8b549f1b4153",
+    "archive": "attempts/library-debug2.log.gz.base64"
+  },
+  {
+    "path": "map-cuff-final2.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archive": "attempts/map-cuff-final2.log.gz.base64"
+  },
+  {
+    "path": "cuff-native-final2.log",
+    "bytes": 4190,
+    "sha256": "ae14d2cef0c424bafa55c9bdf48f1569b7c5626618cb6b070760f1b140330107",
+    "archive": "attempts/cuff-native-final2.log.gz.base64"
+  },
+  {
+    "path": "cuff-native-final2.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "attempts/cuff-native-final2.exit.gz.base64"
+  },
+  {
+    "path": "visual-probe2.log",
+    "bytes": 73,
+    "sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e",
+    "archive": "attempts/visual-probe2.log.gz.base64"
+  },
+  {
+    "path": "visual-probe3.log",
+    "bytes": 19647,
+    "sha256": "c49683bd41cc11a1bc0741a701393b6a37aa02aa2e369b43d17c7cb9cb05e7f9",
+    "archive": "attempts/visual-probe3.log.gz.base64"
+  },
+  {
+    "path": "cuff-final-run.log",
+    "bytes": 86,
+    "sha256": "027c8625809b1ab8c687a50ab2205a995aaa412c67a07def87a21d4410edcbde",
+    "archive": "attempts/cuff-final-run.log.gz.base64"
+  },
+  {
+    "path": "root-first/import.log",
+    "bytes": 1584,
+    "sha256": "fdaa108c6933629fb84f91a2434bb66522050c41e916e63cabbb9f9fff460c6e",
+    "archive": "attempts/root-first/import.log.gz.base64"
+  },
+  {
+    "path": "root-first/compile.log",
+    "bytes": 4670,
+    "sha256": "7c6bdb277d7164825f05fe865f8d1db65b672df123fadf89f3e3e9365856faae",
+    "archive": "attempts/root-first/compile.log.gz.base64"
+  },
+  {
+    "path": "root-first/ui.log",
+    "bytes": 1459,
+    "sha256": "9f8d5feb0438a4866476b222b148afdfe1620e93cbd4bad5c2829505851a10ae",
+    "archive": "attempts/root-first/ui.log.gz.base64"
+  },
+  {
+    "path": "root-second/import.log",
+    "bytes": 1476,
+    "sha256": "1d1db44b02bc1f8e0c7c09dd963285b3324e98a4f7989b8edf8bea8c532e38e7",
+    "archive": "attempts/root-second/import.log.gz.base64"
+  },
+  {
+    "path": "root-second/compile.log",
+    "bytes": 4721,
+    "sha256": "2deb9a1c64f40e2bb3a65b938db78c9c44110341f183fe54bb2368dc4a7b8628",
+    "archive": "attempts/root-second/compile.log.gz.base64"
+  },
+  {
+    "path": "root-second/ui.log",
+    "bytes": 1459,
+    "sha256": "9f8d5feb0438a4866476b222b148afdfe1620e93cbd4bad5c2829505851a10ae",
+    "archive": "attempts/root-second/ui.log.gz.base64"
+  },
+  {
+    "path": "root-third/import.log",
+    "bytes": 1759,
+    "sha256": "bc2ecde9ef526c6b02c472a5bc258197897d35bf004333d5a29c9521a5b5d6e8",
+    "archive": "attempts/root-third/import.log.gz.base64"
+  },
+  {
+    "path": "root-third/compile.log",
+    "bytes": 4775,
+    "sha256": "5e33ddc83dc2dcdf81a9099b06de51c6c9f984e676182fb63c8efb6eeb05aaff",
+    "archive": "attempts/root-third/compile.log.gz.base64"
+  },
+  {
+    "path": "root-third/ui.log",
+    "bytes": 1459,
+    "sha256": "9f8d5feb0438a4866476b222b148afdfe1620e93cbd4bad5c2829505851a10ae",
+    "archive": "attempts/root-third/ui.log.gz.base64"
+  },
+  {
+    "path": "final-feature/verify_live_replay.log",
+    "bytes": 15698,
+    "sha256": "86b73e3cd750efeedd6afc30599778cb8d7180d85c9465db635c5d9431ce8071",
+    "archive": "attempts/final-feature/verify_live_replay.log.gz.base64"
+  },
+  {
+    "path": "final-feature/verify_replay_session.log",
+    "bytes": 118,
+    "sha256": "e029df8dc48bf09b0f79b0ff3bf866b67ab38a35a0200a0788b80f4cdde7734e",
+    "archive": "attempts/final-feature/verify_replay_session.log.gz.base64"
+  },
+  {
+    "path": "final-feature/verify_training_buddy_cuff_live.log",
+    "bytes": 3523,
+    "sha256": "03051f149357f0b5558eb0bce1946fe83918825c69b2f6dbfcdcf45680f2ca17",
+    "archive": "attempts/final-feature/verify_training_buddy_cuff_live.log.gz.base64"
+  },
+  {
+    "path": "final-feature/verify_training_flow.log",
+    "bytes": 3405,
+    "sha256": "82ce2b26f6e20f7ad57f78f69f4ac653bae7807ae79e28d73f9d3d56b659b4ff",
+    "archive": "attempts/final-feature/verify_training_flow.log.gz.base64"
+  },
+  {
+    "path": "final-feature/verify_training_tactics_live.log",
+    "bytes": 2079,
+    "sha256": "ff2e8d86ae77681c33a61f87d516fae74883079cc967eb12be2b9185aab21b8c",
+    "archive": "attempts/final-feature/verify_training_tactics_live.log.gz.base64"
+  },
+  {
+    "path": "final-feature/verify_training_buddy_door_live.log",
+    "bytes": 5542,
+    "sha256": "6b66e0e3d88e314c2e9e0890d3037a3bf7a54df2fb6f938e851c710f94301e94",
+    "archive": "attempts/final-feature/verify_training_buddy_door_live.log.gz.base64"
+  },
+  {
+    "path": "final-feature/verify_training_buddy_live.log",
+    "bytes": 5066,
+    "sha256": "ec30f4d823266909039bf2058d9ea72a649d5986aa94b8a71d87612e5985a764",
+    "archive": "attempts/final-feature/verify_training_buddy_live.log.gz.base64"
+  },
+  {
+    "path": "final-feature/verify_training_layout.log",
+    "bytes": 8124,
+    "sha256": "6f90df67ed8a6c7a10b67dbe23943d9d4855cee7cc3279f03a7f2cf61668a2d5",
+    "archive": "attempts/final-feature/verify_training_layout.log.gz.base64"
+  },
+  {
+    "path": "final-feature/verify_training_throwing_live.log",
+    "bytes": 1939,
+    "sha256": "ae7ff3502640b4d1406bb9ec3e00b5c1d54f92e007181e12b9fbc85eb439afd7",
+    "archive": "attempts/final-feature/verify_training_throwing_live.log.gz.base64"
+  },
+  {
+    "path": "final-feature/verify_training_briefing.log",
+    "bytes": 19356,
+    "sha256": "a77bd764550c954451078515ab82faca117324c38c4e6b769fb0182df37ae242",
+    "archive": "attempts/final-feature/verify_training_briefing.log.gz.base64"
+  },
+  {
+    "path": "root-final/import.log",
+    "bytes": 1584,
+    "sha256": "fdaa108c6933629fb84f91a2434bb66522050c41e916e63cabbb9f9fff460c6e",
+    "archive": "attempts/root-final/import.log.gz.base64"
+  },
+  {
+    "path": "root-final/compile.log",
+    "bytes": 4968,
+    "sha256": "13ead03f854cf9444e7dd4337b8c3d4e499409ea98d6961ddf974fea12c0576a",
+    "archive": "attempts/root-final/compile.log.gz.base64"
+  },
+  {
+    "path": "root-final/ui.log",
+    "bytes": 1459,
+    "sha256": "9f8d5feb0438a4866476b222b148afdfe1620e93cbd4bad5c2829505851a10ae",
+    "archive": "attempts/root-final/ui.log.gz.base64"
+  },
+  {
+    "path": "feature-final/verify_live_replay.log",
+    "bytes": 15966,
+    "sha256": "363eac8f6e2165c9ede9574490922272febc6e624c630d450b15db38c9775758",
+    "archive": "attempts/feature-final/verify_live_replay.log.gz.base64"
+  },
+  {
+    "path": "feature-final/verify_replay_session.log",
+    "bytes": 118,
+    "sha256": "e029df8dc48bf09b0f79b0ff3bf866b67ab38a35a0200a0788b80f4cdde7734e",
+    "archive": "attempts/feature-final/verify_replay_session.log.gz.base64"
+  },
+  {
+    "path": "feature-final/verify_training_buddy_cuff_live.log",
+    "bytes": 3605,
+    "sha256": "6a14a5a3fb3601ad74b1a7e5bf882ffecfcacf401a30aab6ec0bd811f2c8df6d",
+    "archive": "attempts/feature-final/verify_training_buddy_cuff_live.log.gz.base64"
+  },
+  {
+    "path": "feature-final/verify_training_flow.log",
+    "bytes": 3405,
+    "sha256": "82ce2b26f6e20f7ad57f78f69f4ac653bae7807ae79e28d73f9d3d56b659b4ff",
+    "archive": "attempts/feature-final/verify_training_flow.log.gz.base64"
+  },
+  {
+    "path": "feature-final/verify_training_tactics_live.log",
+    "bytes": 2079,
+    "sha256": "ff2e8d86ae77681c33a61f87d516fae74883079cc967eb12be2b9185aab21b8c",
+    "archive": "attempts/feature-final/verify_training_tactics_live.log.gz.base64"
+  },
+  {
+    "path": "feature-final/verify_training_buddy_door_live.log",
+    "bytes": 5542,
+    "sha256": "6b66e0e3d88e314c2e9e0890d3037a3bf7a54df2fb6f938e851c710f94301e94",
+    "archive": "attempts/feature-final/verify_training_buddy_door_live.log.gz.base64"
+  },
+  {
+    "path": "feature-final/verify_training_buddy_live.log",
+    "bytes": 5066,
+    "sha256": "ec30f4d823266909039bf2058d9ea72a649d5986aa94b8a71d87612e5985a764",
+    "archive": "attempts/feature-final/verify_training_buddy_live.log.gz.base64"
+  },
+  {
+    "path": "feature-final/verify_training_layout.log",
+    "bytes": 8124,
+    "sha256": "6f90df67ed8a6c7a10b67dbe23943d9d4855cee7cc3279f03a7f2cf61668a2d5",
+    "archive": "attempts/feature-final/verify_training_layout.log.gz.base64"
+  },
+  {
+    "path": "feature-final/verify_training_throwing_live.log",
+    "bytes": 1939,
+    "sha256": "ae7ff3502640b4d1406bb9ec3e00b5c1d54f92e007181e12b9fbc85eb439afd7",
+    "archive": "attempts/feature-final/verify_training_throwing_live.log.gz.base64"
+  },
+  {
+    "path": "feature-final/verify_training_briefing.log",
+    "bytes": 19356,
+    "sha256": "a77bd764550c954451078515ab82faca117324c38c4e6b769fb0182df37ae242",
+    "archive": "attempts/feature-final/verify_training_briefing.log.gz.base64"
+  },
+  {
+    "path": "cuff-final/verify_training_buddy_cuff_live.log",
+    "bytes": 3605,
+    "sha256": "6a14a5a3fb3601ad74b1a7e5bf882ffecfcacf401a30aab6ec0bd811f2c8df6d",
+    "archive": "attempts/cuff-final/verify_training_buddy_cuff_live.log.gz.base64"
+  }
+]
