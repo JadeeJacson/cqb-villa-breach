@@ -115,4 +115,4 @@ func run()->void:
         else:body.order_evac(Vector3(0,0,-5))
         ok(body._door_retreat_left==0,kind+" new command or protected surrender cancels stale local retreat")
         body.free();d.free();await wait_space()
-    print("[ALL-BOTS-DOORS] checks=%d failed=%d"%[checks,failed]);get_tree().quit(failed)
+    print("[ALL-BOTS-DOORS] checks=%d failed=%d"%[checks,failed]);AudioManager.request_quit(failed)

@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+STAIR_OK navigation synchronized
+FpsDirector: GDQuest 参照层 开
+STAIR_OK real grounded stair contact
+STAIR_OK Player capsule passes shared guard
+STAIR_OK timer setup does not launch or move Player
+STAIR_FAIL operator sends existing jump Input action
+STAIR_FAIL production Player motor gives real upward velocity
+STAIR_FAIL one bounded jump launch
+STAIR_OK actual input reaches and lands on platform
+STAIR_OK no horizontal teleport
+STAIR_OK jump input released after pulse and stop
+OPERATOR_STAIR_CASE {"launches":0,"max_step":0.0593305304646492,"max_vy":1.39999997615814,"position":"(1.657342, 0.540948, -0.003036)"}
+[OPERATOR-STAIR-INPUT] checks=10 failed=3

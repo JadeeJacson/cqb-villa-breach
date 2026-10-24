@@ -1,0 +1,8 @@
+{
+  "interface.json": true,
+  "build-report.json": false,
+  "core.gltf": false,
+  "slide.gltf": false,
+  "barrel.gltf": false,
+  "magazine.gltf": false
+}

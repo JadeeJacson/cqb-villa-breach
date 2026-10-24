@@ -1,0 +1,143 @@
+{
+  "scope": "bounded stair recovery, production actors/operator input",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "source_sha256": {
+    "scripts/ai/stair_stall_hop.gd": "ebab90ff2ec9adfc68c88f6f186b2c4ead5812eb2091a8a3ea09fa427821195f",
+    "scripts/ai/enemy.gd": "ff2faa18c73d70dfe65f966cbe4f5cf4fbdeb62a84b1a14c95cffafbcf0894b3",
+    "scripts/ai/buddy.gd": "9230a34c82aa2224534fa624675f0c05d1af9a511813fae2630a21262914ef1c",
+    "tests/villa_round2/play_full_mission.gd": "369967a450f234f12f8d00bd816d2aefb826810bb799bba2dbe532a54ff5b361",
+    "tests/character_gameplay/stair_stall_hop.gd": "fff9a4120f1fec0f4580030396b137cc3cb837d11c449bfed5f1ea78131e7b18",
+    "tests/character_gameplay/stair_continuous_hop.gd": "a466561730696608bb73fbf01f3fc648225307e2e61cc674925eaae860f7898c",
+    "tests/character_gameplay/operator_stair_jump_input.gd": "b61cc1dc4952fb3242f50f23b05fab5951ef9d3b3b5e4e08ef8f136e5575789c",
+    "tests/character_gameplay/stair_hop_death_handoff.gd": "89c58709ade19bc7f95885a033a4305b770ca3d41b03c1a9d71b09c890360f7b",
+    "tests/character_gameplay/stair_hop_downed.gd": "97a90a6fe95b791de10060b18a5aed8b54f9967390f069a4a06346cadffe4dbc",
+    "tests/character_gameplay/door_turn_recovery.gd": "bcd106fe97f1af84d76dcd8ee88a9fb8eefc592ef591c52fafc9d1ef3c020001",
+    "tests/character_gameplay/all_bots_doors.gd": "17eb6138e10603b4343662e245fb3ab738358548bd9b5cf0eef3a37f7cffea59",
+    "tests/villa_round2/verify_operator_door_recovery.gd": "c1b52b56d8d420550c92c96c84af9aada0bdcb4e9df213d40af1d8901ced04a3"
+  },
+  "source_unchanged": true,
+  "results": [
+    {
+      "name": "import",
+      "exit": 0,
+      "seconds": 6.69,
+      "diagnostics": [],
+      "passed": true
+    },
+    {
+      "name": "stair_stall_hop",
+      "seconds": 5.53,
+      "passed": true,
+      "exit": 0,
+      "counts": [
+        [
+          "31",
+          "0"
+        ]
+      ],
+      "expected_checks": 31,
+      "diagnostics": []
+    },
+    {
+      "name": "stair_continuous_hop",
+      "seconds": 5.73,
+      "passed": true,
+      "exit": 0,
+      "counts": [
+        [
+          "14",
+          "0"
+        ]
+      ],
+      "expected_checks": 14,
+      "diagnostics": []
+    },
+    {
+      "name": "operator_stair_jump_input",
+      "seconds": 2.92,
+      "passed": true,
+      "exit": 0,
+      "counts": [
+        [
+          "10",
+          "0"
+        ]
+      ],
+      "expected_checks": 10,
+      "diagnostics": []
+    },
+    {
+      "name": "stair_hop_death_handoff",
+      "seconds": 5.53,
+      "passed": true,
+      "exit": 0,
+      "counts": [
+        [
+          "22",
+          "0"
+        ]
+      ],
+      "expected_checks": 22,
+      "diagnostics": []
+    },
+    {
+      "name": "stair_hop_downed",
+      "seconds": 5.08,
+      "passed": true,
+      "exit": 0,
+      "counts": [
+        [
+          "11",
+          "0"
+        ]
+      ],
+      "expected_checks": 11,
+      "diagnostics": []
+    },
+    {
+      "name": "door_turn_recovery",
+      "seconds": 4.48,
+      "passed": true,
+      "exit": 0,
+      "counts": [
+        [
+          "11",
+          "0"
+        ]
+      ],
+      "expected_checks": 11,
+      "diagnostics": []
+    },
+    {
+      "name": "all_bots_doors",
+      "seconds": 5.88,
+      "passed": false,
+      "exit": 0,
+      "counts": [
+        [
+          "57",
+          "0"
+        ]
+      ],
+      "expected_checks": 57,
+      "diagnostics": [
+        "WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ]
+    },
+    {
+      "name": "verify_operator_door_recovery",
+      "seconds": 8.34,
+      "passed": true,
+      "exit": 0,
+      "counts": [
+        [
+          "9",
+          "0"
+        ]
+      ],
+      "expected_checks": 9,
+      "diagnostics": []
+    }
+  ],
+  "passed": false
+}

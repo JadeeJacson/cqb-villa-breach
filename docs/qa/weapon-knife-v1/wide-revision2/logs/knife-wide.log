@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+KNIFE_WIDE_CHECKS=239329 FAILED=0 MAX_WRIST_MM=0.00027324438179 SPANS=[{ "stage": 1, "lateral_m": 0.45497745275497, "depth_m": 0.07999711483717 }, { "stage": 2, "lateral_m": 0.49994307756424, "depth_m": 0.08497941493988 }, { "stage": 3, "lateral_m": 0.15000000596046, "depth_m": 0.29499583691359 }] SHOULDER_LEAN_M=0.15761095285416

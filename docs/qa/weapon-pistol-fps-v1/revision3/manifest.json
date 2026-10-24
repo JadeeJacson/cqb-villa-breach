@@ -1,0 +1,44 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "editing_baseline": "50c0f9efedb8ac410760352d85da971ca304952c",
+  "main_synced": "67987a958487fbe56e1354cf8a32c3dacdbb08f0",
+  "actual_parent_after_normal_sync": "849b72eef8e39991ffb76759d6d64c5286fae2a3",
+  "source_sha256": {
+    "scripts/fps/pistol/fps_pistol_view.gd": "692d61bbf7d273503f27ce094e07dd509c71d8860f0c35b6113bc62ff57240a2",
+    "scripts/fps/ak/fps_ak_v4_view.gd": "e71d00d1ae4b95f5d705de24ee032d3fa535a8c3e4d56c09a915e1160ec6c2d8",
+    "scripts/fps/ak/fps_ak_reload_view.gd": "a8d3475f96f3b4c014ac05b7e563778389df6bd566c68add163ed4da0d8e5bbd",
+    "scripts/fps/ak/fps_hand_pose.gd": "ebb5f15703a0ed0cea005c6bbed22d17ea793f40dc3f6109f1bb532bada4fd37",
+    "scripts/fps/ak/fps_v4_refiner.gd": "ee73a764c05baf5af79300888791f8e88ff6f8f1fc2e6d181a619a0c9baf940b",
+    "tests/verify_fps_arms.gd": "8b0c8be8d80a67f275b043c2ddb3faa2e56999c22ecba1c6e55b48d2e406ec06",
+    "tests/capture_fps_arms.gd": "0105d0d2aca1aaca81284a2450e05f283affd649ee8a4ced1f9e004fb546ed0b",
+    "tests/capture_fps_arms_sequence.gd": "7e6c9dea4d0a2079b71b8a8fee30df952ad1bc5fae50bf7d5f4a71c05c979a83",
+    "tools/run_pistol_fps_checks.py": "e4044f03a9b033669f36c85fe4d30d58dbe40886c781d51e1bfce02cd8134cef"
+  },
+  "media_sha256": {
+    "arms-revision3.mp4": "661a7d784efe2b7117a3103c0f62a134acdf8ab725f42ba4904191079e1e9a34",
+    "pistol-ads-comparison.jpg": "4042b2f99dec1f9efa1fde0b19c8c2155af0b76e85507a7125065dbc166f09dc",
+    "pistol-release-comparison.jpg": "934f3d75f40b0048e17d880b279d3538c033a6a78b8d8c9a6f85a23d712c399d",
+    "ak-ads-comparison.jpg": "f7f085a0c3705c1ddcc32125b0d8f461de53a7dab91739afae8dd69af2d7f8d7",
+    "sequence-contact-sheet-final.jpg": "da826f7b4a5a2117f57663b85309ade0e46049c4e513f2addd632dc05b88c6bc"
+  },
+  "evidence_sha256": {
+    "pose.log": "0b12f3279734036dbf6d66ca540f914c603e85a7bded4007b71915b2ea78cd77",
+    "director.log": "3c823d3a79ab438151decf3e68d49ab52371adee6acf5184d7d76fbe59aa7340",
+    "pistol.log": "88701ce9cd61f09b1b111501a7b39c84fd04d8ad9514696d7741039af52d9aa3",
+    "framing.log": "dbe9ab69e55da095416035084c8e2dae104c212bcc7782db5f1571b88ea93656",
+    "arms.log": "08bc815aef1b85c05499161dca3ab00258ed2864bbf4488240446f62af70c238",
+    "refiner.log": "1a7e68c5321d80e4bcd670e76efdad57bc18324abe29a25b68fd31da06ab8c6b",
+    "reload-base.log": "c2fa82e89668a5427c935092ececf3c19550c506d3b728d2c97539d966fa4fb7",
+    "reload-v4.log": "c2fa82e89668a5427c935092ececf3c19550c506d3b728d2c97539d966fa4fb7",
+    "summary.json": "ee3c1c0b4dbe5245a5eeb4f8198ea7a8f5018d3d6e6034e0b1ebd8a7577dc73e",
+    "controlled-before-after.log": "a4e81509c7eaab1ccf02b01348d35b8cbce3f94c720f39ce43dbaf507c57e4f8",
+    "capture-static.log": "30cddcf656d22c8692fbc77dd15a3b41b0abce7377986fb9dbc48d383358fe39",
+    "capture-sequence.log": "fe0c0a0caabc23193d750a20afab72c6cadc73ce177097a86e00d628cf782693",
+    "capture-states.json": "3a57debd1b64d064d9e1bfe143cfe02c0a3a7027687f409c7f9e66facf04fc04"
+  },
+  "limits": [
+    "controlled software render; not full game",
+    "real Director/FSM/V4; fake player/inventory/ballistics",
+    "selected visual frames only; not exhaustive skin collision or target GPU performance"
+  ]
+}

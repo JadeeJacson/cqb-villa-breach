@@ -1,0 +1,13 @@
+{
+  "zip": "NorthDepotReset-Windows-r38.zip",
+  "bytes": 107937967,
+  "sha256": "d1c4b2a62f1b506c99a47ba6f8aac1ab9ade3c20749616f934a95763084bd432",
+  "manifest_files": 492,
+  "archive_hash_checks_ok": true,
+  "no_import_cache_or_user_data": true,
+  "windows_engine_zip_sha256": "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953",
+  "runtime_scope": "Same packaged game directory tested with official Linux engine; Windows exe not executed on Linux.",
+  "import_log_failures": [],
+  "smoke_log_failures": [],
+  "smoke_markers": true
+}
