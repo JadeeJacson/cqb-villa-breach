@@ -1,0 +1,25 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/mall-work/cqb-villa-breach",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "compile",
+      "passed": false,
+      "checks": 52,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 48,
+      "warnings": 0,
+      "problems": [
+        "engine_errors=48",
+        "failure_line",
+        "compiled=52/expected=72"
+      ],
+      "seconds": 3.38,
+      "log": "compile.log",
+      "sha256": "75c57fa5bd9c4cc18f19d00d8abb8895580bf8efd7f8d83cdb07e025464a1fbb",
+      "villa_mode": "runtime"
+    }
+  ]
+}

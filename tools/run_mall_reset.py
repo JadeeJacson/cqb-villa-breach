@@ -15,6 +15,7 @@ SUITES = {
     'walkthrough': 'MALL_WALKTHROUGH',
     'start_input': 'MALL_START_INPUT',
     'casing_contacts': 'MALL_CASING_CONTACTS',
+    'scene_transition': 'MALL_SCENE_TRANSITION',
 }
 def run(command, log, timeout=180, env=None):
     try:
@@ -53,7 +54,7 @@ def main():
                     'scripts/world/mall_reset/mall_reset_runtime.gd','scripts/world/mall_reset/mall_reset_dressing.gd',
                     'scripts/world/mall_reset/mall_reset_interface.gd','scripts/world/mall_reset/mall_reset_records.gd',
                     'scripts/world/mall_reset/mall_reset_floorplan.gd','scripts/world/mall_reset/terrazzo.gdshader','scripts/world/mall_reset/wall_finish.gdshader',
-                    'tests/mall_reset/walkthrough.gd','tests/mall_reset/start_input.gd','tests/mall_reset/casing_contacts.gd','scripts/world/effects.gd','scripts/world/casing_body.gd',
+                    'tests/mall_reset/walkthrough.gd','tests/mall_reset/start_input.gd','tests/mall_reset/casing_contacts.gd','tests/mall_reset/scene_transition.gd','scripts/world/effects.gd','scripts/world/casing_body.gd',
                     'scripts/main.gd','scripts/ui/main_menu.gd',
                     'data/levels/mall_reset/mall_reset.level.json','data/levels/mall_reset/mall_reset.geometry.json']}}
     env = dict(os.environ)
