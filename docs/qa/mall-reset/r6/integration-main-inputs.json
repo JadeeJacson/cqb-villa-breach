@@ -1,0 +1,63 @@
+{
+  "main_sha": "462d4e5488a995d282ea1ec634d1a2e3ffa170d9",
+  "paths": [
+    "README.md",
+    "docs/FEATURE-MAP.md",
+    "docs/REFACTOR-2026-10.md",
+    "export_presets.cfg",
+    "project.godot",
+    "scripts/main.gd",
+    "scripts/ui/main_menu.gd",
+    "scripts/world/effects.gd"
+  ],
+  "entries": [
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "sha": "b2a3a6978ea8edcfd1ed2ad94ad6252083dd31c8",
+      "type": "file"
+    },
+    {
+      "name": "FEATURE-MAP.md",
+      "path": "docs/FEATURE-MAP.md",
+      "sha": "9bd1831d287548ffb8f72ebb49a846ccb57cc227",
+      "type": "file"
+    },
+    {
+      "name": "REFACTOR-2026-10.md",
+      "path": "docs/REFACTOR-2026-10.md",
+      "sha": "49e140c9dfb3fc667545c8c5ef26fc54d89e45a5",
+      "type": "file"
+    },
+    {
+      "name": "export_presets.cfg",
+      "path": "export_presets.cfg",
+      "sha": "26ba159bf911d07a9b3fd51f42bac28bd49936ea",
+      "type": "file"
+    },
+    {
+      "name": "project.godot",
+      "path": "project.godot",
+      "sha": "695e4677987b005b706bde51682940b18afe4208",
+      "type": "file"
+    },
+    {
+      "name": "main.gd",
+      "path": "scripts/main.gd",
+      "sha": "55e98ce7a310717729573f24416ca00ac06bebd2",
+      "type": "file"
+    },
+    {
+      "name": "main_menu.gd",
+      "path": "scripts/ui/main_menu.gd",
+      "sha": "13bd394b42f460d528fe968b69317636aaa12f53",
+      "type": "file"
+    },
+    {
+      "name": "effects.gd",
+      "path": "scripts/world/effects.gd",
+      "sha": "d4ac8e4cb779d23c0726a81f2334135a969d3257",
+      "type": "file"
+    }
+  ]
+}

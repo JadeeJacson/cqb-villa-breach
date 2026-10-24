@@ -1,0 +1,16 @@
+{
+ "summary": {
+  "errors": 0,
+  "warnings": 0,
+  "rooms": 99,
+  "portals": 137,
+  "doors": 78,
+  "stairs": 6,
+  "windows": 8,
+  "wall_boxes": 352,
+  "slab_boxes": 141,
+  "unique_ids": true
+ },
+ "errors": [],
+ "warnings": []
+}
