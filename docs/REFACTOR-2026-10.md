@@ -668,8 +668,18 @@ Linux Compatibility/llvmpipe、Dummy音频，V-Sync驱动warning保留；先前1
 
 没有完成蒙皮双手、逐发管式装填、新红色弹壳外观、第三人称/掉落模型或Windows4060验收；不以模型接入冒称最终枪械精品。原文件字节与官方Godot4.7.2下载digest已校验。
 
-## 2026-10-23 · M870 × PR58 V4 手臂第一版（PR80 / WIP）
 
-从 PR76 独立分支，只移植 PR58 四个共享手臂改进文件，不混入手枪/匕首。新增 M870 专用120Hz动作机、姿态子类、实际模型双手视图与 Weapon 逐发去重提交/待泵动权威；默认入口/存档不变。新 lab/环境开关可观察，关闭开关即回退。前臂跳变与持弹不可见的失败保留，最终所有取消样本断言后1394/0、compile82；基础/V4 换弹均4172/0。本轮 verify804/5 遗留失败，ops230/UI24/buddy72通过，不能称全回归绿。手指/袖口/皮肤接触、目标平台/音频/键鼠与正式美术仍未验收。命令/源版本/全部失败及数字口径见 `docs/qa/m870-fps-arms/README.md`。
+## 商场重制 R6：按用户明确授权收尾并入 main（WIP 平台验收）
 
-第二轮完善：M870专用保体积袖子蒙皮、旋转捏弹、近战命中marker、投掷真实库存/HUD反馈与取消保护；最终专项1732/0、编译85/0，全部新增过渡样本最大43.1087°（门槛45°）。完整verify仍804/5，非全绿/最终美术验收。最新说明与持久化实机演示见 `docs/qa/m870-fps-arms/round2/README.md`。
+本次范围为四层地图与生产任务闭环，不改默认别墅入口/存档格式、不覆盖并行main、不以绿化旧断言替代缺陷修复。最后定位原生发布包F9从暂停图返回菜单退出-11：输入回调立即替换场景后使用空视口；8b69631延后并合并场景切换请求，真实Input.parse_input_event五项红绿回归保留SCRIPT ERROR判红（不能只看退出0/断言）。最终标准源码718/0、PCK36/0、Linux/Windows导出0错误0警告；Linux真实发布包键鼠含菜单无误射、射击、M图、F9、F6和点击退出0。core72/UI24/ops230/buddy72全通过，界面修复后再次compile72/UI24。环境恢复缺20夹具的两次失败日志、原生前后日志、构建SHA与截图派生均在docs/qa/mall-reset/r6，不隐去失败尝试。
+
+用户要求“完整收尾，然后提交到main”，按AGENTS普通WIP合并规则；README/FEATURE-MAP显式WIP，Windows/RTX4060/人工完整交火/耳机未验，旧全局verify失败边界保留。本轮未跑全局verify、不宣称GitHubCI绿灯。详细验收/复现见docs/MALL-RESET-R6.md。main若无并行新增，以普通merge提交可回退，必要时git revert -m1该merge；临时旧图--legacy-mall。不force push、不发源码ZIP。
+
+
+## 最新 main 集成复验（当前交付状态）
+
+合并前实际核对发现 main 已推进到 `462d4e5488a995d282ea1ec634d1a2e3ffa170d9`，并非早期PR显示的e482基线。已通过集成PR #82将真实main以普通merge `ee66c0d88ae32ec5c9a1c4e49817e9596fba6a25` 合入商场分支；八个共享文件逐项三方处理，文档追加冲突保留main全文及商场增量，再提交 `b572fd66609a6edf613a435ec68f052a41a8f1d3` 恢复商场增量。人物转身/地面缓存/楼梯恢复、手枪/匕首、M870和北仓成果及其历史均保留，不以旧文件覆盖新main。
+
+**合并态重新实测**：标准商场12套718/0；compile **76/0**、UI24/0、ops230/0、buddy72/0，均退出0且无引擎错误/警告；实际PCK四阶段与36项流程通过；合并态Linux/Windows导出0错误/警告。最后真实Linux release在加载完成后实际射击30→28，M图→暂停图F9菜单→菜单开局满30→F6重试→F9→点击退出0，监督62.5秒；仅一条Xvfb V-Sync环境警告。第一次合并态冒烟加载期间的点击未射击，不算射击证据，后续延长等待后补验，均保留日志。
+
+当前证据入口：`docs/qa/mall-reset/r6/integration-final-manifest.json`、`integration-log-index.json`、`integration-native-report.json`；`integrated-source/`、`integrated-core/`、`integrated-pack/` 和 `native/integrated-final/`。早先final-manifest/native-report指向合并前历史测试，不再代表当前构建。Windows/GPU/人工完整交火与旧verify边界不变，仍是WIP平台验收状态，不宣称全部发布验收完成。
