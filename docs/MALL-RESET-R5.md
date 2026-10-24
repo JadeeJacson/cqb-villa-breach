@@ -39,7 +39,7 @@ start_input 使用实际鼠标按下/释放事件，验证按住菜单点击时�
 
 production_entry 从默认 mission=0 带实际 `--mall` 参数进入 main，检验商场路由；随后切回默认别墅，验证已消费的参数不再强制重定向。
 
-原生慢帧操作曾出现两条 Structure.tree_entered 断连诊断；保留监听到销毁的中间方案又出现原生退出 139，已保留失败记录，未算作通过。最终使用 CasingBody 的 _integrate_forces 直接采样首次接触，不启用 contact_monitor 的场景信号记账；仍由 clinked 防重复响声、2.6 秒寿命/24 个上限约束开销。新增四枚真实弹壳落地、无接触信号监听与到期回收测试。这不是关闭错误日志或取消弹壳物理。
+原生慢帧操作曾出现两条 Structure.tree_entered 断连诊断；保留监听到销毁的中间方案又出现原生退出 139，退出状态与排查经过记录于 native-report.json，原始临时日志未在环境回滚后保留，未算作通过。最终使用 CasingBody 的 _integrate_forces 直接采样首次接触，不启用 contact_monitor 的场景信号记账；仍由 clinked 防重复响声、2.6 秒寿命/24 个上限约束开销。新增四枚真实弹壳落地、无接触信号监听与到期回收测试。这不是关闭错误日志或取消弹壳物理。
 
 ## 实际打包验收
 
@@ -47,7 +47,7 @@ PCK 导入、导出、空目录完整性、空目录运行四阶段全部通过�
 
 PCK 生产测试仍以程序控制投降及最终出口位置，不代替连续走行测试或人类交火通关。九份来源字节、三份地图数据、十份原始持枪动画、生产死亡配置均验证；没有删 SHA 契约或靠源码目录回退。
 
-Linux 与 Windows x86_64 release 均用官方模板重新导出，0 导出错误/警告。原生图形的具体操作、截图/构建 SHA 与限制见 `docs/qa/mall-reset/r5/native-report.json`。Windows 导出不等于 Windows 运行验收。
+Linux 与 Windows x86_64 release 均用官方模板重新导出，0 导出错误/警告。原生图形的已观察操作及证据保留限制见 `docs/qa/mall-reset/r5/native-report.json`。本轮中断后本地构建及其 SHA 清单丢失，未将无法复核的二进制作为交付附件。Windows 导出不等于 Windows 运行验收。
 
 ## 复现
 
@@ -62,7 +62,11 @@ python tools/run_mall_pack_checks.py --godot /path/to/Godot4.7.2 --logs /tmp/mal
 
 ## 证据和剩余发布边界
 
-最终日志与源码哈希见 `docs/qa/mall-reset/r5/`。较大原始日志用 `.log.gz.b64` 无损保存，`log-index.json` 记录还原后字节数和 SHA256。可 `base64 -d file.log.gz.b64 | gzip -d > file.log`。截图随交付 QA 包提供，仓库只存哈希清单，避免向源码提交大体积二进制。
+**已持久化证据：**十一套源码回归的日志和源码哈希见 `docs/qa/mall-reset/r5/source/`，汇总见该目录 `manifest.json`。其中大日志使用 `.log.gz.b64` 无损保存，可 `base64 -d file.log.gz.b64 | gzip -d > file.log` 还原。
+
+**仅会话中观察、不可由仓库原始日志复核的结果：**本轮 PCK 四阶段/36 条流程、Linux/Windows 导出、原生慢帧冒烟。上述临时日志、构建与 SHA 清单在环境回滚前尚未推送，现已丢失；不伪造补齐、不将源码日志冒充打包日志。`native-report.json` 明确区分最终版局部观察、中间版失败与未完成步骤。本次交付是已提交的地图源码及验收记录，不含可下载的最终试玩二进制。
+
+因此维持 PR draft：地图代码及自动化路线已提交；最终原生正常退出/菜单回退、重新构建可追溯试玩包以及下列平台验收仍是发布门禁。
 
 - 本轮不宣称 RTX4060 Forward+ 帧时、显存或温度验收，也不宣称 Windows 已实机运行。
 - 旧全局 verify 的枪械/士气失败历史见 R4；本轮未重写这些模块、未改断言换绿灯，不能把本次商场门禁称为全仓库全绿。

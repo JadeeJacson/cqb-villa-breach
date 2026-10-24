@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scope": "R5 native smoke and evidence retention; NOT release acceptance",
+  "code_commit": "02b3b37ee737f608d36751bee19394f1a262d745",
+  "source_evidence_commit": "9806c923e58c5f2801677297c6c21afd2a4aa34d",
+  "environment": {
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "platform": "Linux x86_64",
+    "display": "Xvfb 1280x720; game 960x540",
+    "renderer": "OpenGL Compatibility, Mesa 24.2.6 llvmpipe LLVM 15.0.7",
+    "audio": "Dummy",
+    "hardware_acceptance": false
+  },
+  "retention": {
+    "source_logs": "persisted in source/",
+    "pack_export_native_raw_logs": "lost after workspace rollback before upload",
+    "final_binaries": "not retained or delivered",
+    "final_binary_sha256": null,
+    "statement": "Observed results below are session observations, not reconstructed raw test artifacts."
+  },
+  "source_regression": {
+    "status": "passed_with_persisted_evidence",
+    "suites": 11,
+    "passed": 713,
+    "failed": 0,
+    "engine_errors": 0,
+    "warnings": 0,
+    "manifest": "source/manifest.json"
+  },
+  "pack_flow": {
+    "status": "observed_pass_raw_evidence_not_retained",
+    "stages": [
+      "import",
+      "export",
+      "empty_directory_integrity",
+      "empty_directory_runtime"
+    ],
+    "production_checks_passed": 36,
+    "engine_errors": 0,
+    "warnings": 0,
+    "not_equivalent_to": "human native firefight completion"
+  },
+  "exports": {
+    "linux": "observed export success; artifact lost",
+    "windows": "observed export success; artifact lost; runtime untested"
+  },
+  "intermediate_failure": {
+    "commit": "7b0447e10bc6963b77a59f7cb7c950d20378a7ee",
+    "exit_code": 139,
+    "status": "failed",
+    "context": "contact_monitor kept enabled until free; replaced by direct physics contact sampling in final code",
+    "raw_log_retained": false,
+    "stacktrace_available": false
+  },
+  "final_native": {
+    "status": "partial_interrupted_not_passed",
+    "observed": [
+      "Real native release entered mall action using -- --mall --auto.",
+      "Full magazine 30 displayed above weapon viewport.",
+      "Two real shots reduced magazine from 30 to 28.",
+      "Process verified alive after more than three minutes wall time; software renderer was very slow.",
+      "No engine errors observed in available runtime log; one unsupported V-Sync warning."
+    ],
+    "not_verified": [
+      "Final floorplan keyboard action",
+      "Final native return to menu",
+      "Clean application exit",
+      "Full native mission completion"
+    ],
+    "native_environment_warnings": [
+      "V-Sync mode unsupported"
+    ],
+    "clean_exit_code": null
+  },
+  "release_gates": [
+    "Rebuild and retain final PCK/native exports with hashes and raw logs.",
+    "Complete final native map/menu/clean-exit smoke.",
+    "Windows runtime verification.",
+    "RTX4060 Forward+ frame-time/VRAM/temperature verification.",
+    "Human full firefight playthrough and balance.",
+    "Integration regression after parallel main changes.",
+    "Resolve or independently scope legacy global verify failures."
+  ],
+  "merge": "not performed",
+  "pr_draft": true
+}
