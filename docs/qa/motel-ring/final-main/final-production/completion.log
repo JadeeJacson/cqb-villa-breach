@@ -1,0 +1,117 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[MOTEL-COMPLETION] op0_ready: true <null>
+[MOTEL-COMPLETION] op0_own_par: true [300.0, 420.0, 600.0]
+[MOTEL-COMPLETION] op0_role_counts: true { "enemies": 12, "marksmen": 2, "rush": 3, "hp": 1.0, "dmg": 1.0, "spread": 1.0, "rate": 1.0, "truck_escape": 600.0 }
+[MOTEL-COMPLETION] sweep_not_without_evidence: true <null>
+[MOTEL-COMPLETION] sweep_not_without_extraction: true <null>
+[MOTEL-COMPLETION] op0_result_won: true 
+[MOTEL-COMPLETION] op0_custom_debrief: true 行动结束。此重制试运行不计入生涯或排行榜。
+[MOTEL-COMPLETION] op0_no_progress_writes: true <null>
+[MOTEL-COMPLETION] op0_results_visible: true <null>
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[MOTEL-COMPLETION] op1_ready: true <null>
+[MOTEL-COMPLETION] op1_own_par: true [210.0, 300.0, 420.0]
+[MOTEL-COMPLETION] op1_role_counts: true { "enemies": 12, "marksmen": 2, "rush": 3, "hp": 1.0, "dmg": 1.0, "spread": 1.0, "rate": 1.0, "truck_escape": 600.0 }
+[MOTEL-COMPLETION] rescue_not_when_tied: true <null>
+[MOTEL-COMPLETION] rescue_ordered_real_civilian_681607966055: true <null>
+[MOTEL-COMPLETION] rescue_ordered_real_civilian_689812020900: true <null>
+[MOTEL-COMPLETION] rescue_arrival_count: true 2
+[MOTEL-COMPLETION] op1_result_won: true 
+[MOTEL-COMPLETION] op1_custom_debrief: true 行动结束。此重制试运行不计入生涯或排行榜。
+[MOTEL-COMPLETION] op1_no_progress_writes: true <null>
+[MOTEL-COMPLETION] op1_results_visible: true <null>
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[MOTEL-COMPLETION] op2_ready: true <null>
+[MOTEL-COMPLETION] op2_own_par: true [180.0, 240.0, 330.0]
+[MOTEL-COMPLETION] op2_role_counts: true { "enemies": 6, "marksmen": 1, "rush": 2, "hp": 1.0, "dmg": 1.0, "spread": 1.0, "rate": 1.0, "truck_escape": 600.0 }
+[MOTEL-COMPLETION] hold_not_through_floor: true <null>
+[MOTEL-COMPLETION] hold_full_90_seconds: true 90.0166666666628
+[MOTEL-COMPLETION] op2_result_won: true 
+[MOTEL-COMPLETION] op2_custom_debrief: true 行动结束。此重制试运行不计入生涯或排行榜。
+[MOTEL-COMPLETION] op2_no_progress_writes: true <null>
+[MOTEL-COMPLETION] op2_results_visible: true <null>
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[MOTEL-COMPLETION] op3_ready: true <null>
+[MOTEL-COMPLETION] op3_own_par: true [240.0, 330.0, 420.0]
+[MOTEL-COMPLETION] op3_role_counts: true { "enemies": 9, "marksmen": 2, "rush": 2, "hp": 1.0, "dmg": 1.0, "spread": 1.0, "rate": 1.0, "truck_escape": 600.0 }
+[MOTEL-COMPLETION] raid_real_aim_hold_defused: true { "phase": 2, "aimed": false }
+[MOTEL-COMPLETION] raid_needs_evidence_after_defuse: true <null>
+[MOTEL-COMPLETION] op3_result_won: true 
+[MOTEL-COMPLETION] op3_custom_debrief: true 行动结束。此重制试运行不计入生涯或排行榜。
+[MOTEL-COMPLETION] op3_no_progress_writes: true <null>
+[MOTEL-COMPLETION] op3_results_visible: true <null>
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[MOTEL-COMPLETION] op3_detonation_ready: true <null>
+[MOTEL-COMPLETION] op3_detonation_own_par: true [240.0, 330.0, 420.0]
+[MOTEL-COMPLETION] op3_detonation_role_counts: true { "enemies": 9, "marksmen": 2, "rush": 2, "hp": 1.0, "dmg": 1.0, "spread": 1.0, "rate": 1.0, "truck_escape": 600.0 }
+[MOTEL-COMPLETION] op3_detonation_result_detonated: true charge_detonated
+[MOTEL-COMPLETION] op3_detonation_custom_debrief: true 装置起爆，行动失败。
+[MOTEL-COMPLETION] op3_detonation_no_progress_writes: true <null>
+[MOTEL-COMPLETION] op3_detonation_results_visible: true <null>
+[MOTEL-COMPLETION] native_audio_playbacks_retired: true { "pending": 0 }
+[MOTEL-COMPLETION-COMPLETE] checks=46 failures=0

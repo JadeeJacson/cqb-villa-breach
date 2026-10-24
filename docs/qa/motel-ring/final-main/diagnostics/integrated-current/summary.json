@@ -1,0 +1,122 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/motel-final",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "import",
+      "passed": true,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "timeout": false,
+      "seconds": 8.5,
+      "log": "import.log",
+      "sha256": "f15ffd4c558b01611d562c8c257508942bdc2dc542124f423ae2a592a46edfa6"
+    },
+    {
+      "suite": "verify",
+      "passed": false,
+      "checks": 719,
+      "failed": 7,
+      "exit_code": 7,
+      "engine_errors": 3,
+      "warnings": 0,
+      "problems": [
+        "exit=7",
+        "engine_errors=3",
+        "failure_line",
+        "assertions_failed=7",
+        "checks=719/minimum=802"
+      ],
+      "seconds": 232.61,
+      "log": "verify.log",
+      "sha256": "d10e2386bf0eb5e17c06216ca88f258c408e2d5f4938a6ea21b7f6f768bd4896",
+      "villa_mode": "legacy"
+    },
+    {
+      "suite": "buddy",
+      "passed": true,
+      "checks": 72,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 17.96,
+      "log": "buddy.log",
+      "sha256": "f1d125d6c2b2201d5eef59acd2251bfb99b16732141c23777333815bb392c371",
+      "villa_mode": "legacy"
+    },
+    {
+      "suite": "fps_state",
+      "passed": true,
+      "checks": 218,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 2.32,
+      "log": "fps_state.log",
+      "sha256": "be8e54d7266bab391fbd390c5554521cbe8870942f969007e0a6c545728fe48c",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "fps_pose",
+      "passed": true,
+      "checks": 62,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 1.88,
+      "log": "fps_pose.log",
+      "sha256": "0b12f3279734036dbf6d66ca540f914c603e85a7bded4007b71915b2ea78cd77",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "fps_director",
+      "passed": true,
+      "checks": 104,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 1,
+      "problems": [],
+      "seconds": 1.67,
+      "log": "fps_director.log",
+      "sha256": "62e24c40a9d713fa57aacd7835c97633c1bdfcfb874643b7356cc0ca73f15ab8",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "fps_fx",
+      "passed": true,
+      "checks": 76,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 1.48,
+      "log": "fps_fx.log",
+      "sha256": "ec9b91f1b96c6528af143c8efd330e725fa8b30a16ebf588031c4a5310336929",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "fps_hurt",
+      "passed": true,
+      "checks": 54,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 1.47,
+      "log": "fps_hurt.log",
+      "sha256": "f891a7b7948f6c7f5d9bf743a12d1a199bde13dc149f74d6c6423a227afeee28",
+      "villa_mode": "runtime"
+    }
+  ]
+}

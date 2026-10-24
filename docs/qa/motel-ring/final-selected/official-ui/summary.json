@@ -1,0 +1,21 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/vercel/sandbox/data/cqb-villa-breach",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "ui",
+      "passed": true,
+      "checks": 24,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 4.69,
+      "log": "ui.log",
+      "sha256": "651e50b5c3dda1c1c31bd8933cabbd722f92238b1bcb3648bf7741b87c07ef3c",
+      "villa_mode": "runtime"
+    }
+  ]
+}

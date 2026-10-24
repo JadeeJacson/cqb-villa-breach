@@ -14,16 +14,16 @@ func _physics_process(delta: float) -> void:
     for key in active.keys():
         active[key]=maxf(0.0,float(active[key])-delta*.25)
         if active[key]<.005:active.erase(key)
-    for group in ["buddies","enemies"]:
+    for group in ["buddies","enemies","motel_civilians"]:
         for body in get_tree().get_nodes_in_group(group):
-            if body is CharacterBody3D and body.is_on_wall() and not body.has_meta("villa_door_recovery"):
+            if body is CharacterBody3D and body.get("_nav")!=null and body.is_on_wall() and not body.has_meta("villa_door_recovery"):
                 var id:=body.get_instance_id()
                 stalled[id]=float(stalled.get(id,0.0))+delta
                 if stalled[id]>.6:
                     body._nav.target_position=body._nav.target_position
                     stalled[id]=0.0
             elif body is CharacterBody3D:stalled.erase(body.get_instance_id())
-            if body is CharacterBody3D and not body.has_meta("villa_door_recovery"):
+            if body is CharacterBody3D and body.get("_nav")!=null and not body.has_meta("villa_door_recovery"):
                 for candidate in get_tree().get_nodes_in_group("doors"):
                     var d:=candidate as Door
                     if not d.has_meta("ai_open_from"):continue
@@ -85,7 +85,7 @@ func recover(body: CharacterBody3D, delta: float) -> bool:
     var job: Dictionary=jobs[id]
     var door: Door=job.door if is_instance_valid(job.door) else null
     job.left-=delta
-    var unavailable: bool=body.is_dead or (body is Buddy and body.is_downed) or (body is Enemy and body.out_of_fight())
+    var unavailable: bool=(body.state==Hostage.State.DEAD or body.evacuated) if body is Hostage else (body.is_dead or (body is Buddy and body.is_downed) or (body is Enemy and body.out_of_fight()))
     if unavailable or not is_instance_valid(door) or job.left<=0 or (door!=null and not door.is_busy and ((job.opening and door.is_open) or (not job.opening and door.is_closed()))):
         if OS.get_environment("ROUND2_TRAFFIC_TRACE")=="1":print("[TRAFFIC-END] at=",body.global_position," left=",job.left)
         body._nav.target_desired_distance=job.arrival
@@ -104,7 +104,8 @@ func recover(body: CharacterBody3D, delta: float) -> bool:
             recovery_count+=1
             if OS.get_environment("ROUND2_TRAFFIC_TRACE")=="1":print("[TRAFFIC-CLOSING] ",door.name," at=",body.global_position)
     body._nav.target_position=job.retreat
-    if body is Buddy:body._move_nav(Buddy.FOLLOW_SPEED,delta)
+    if body.has_method("_move_door_recovery"):body._move_door_recovery(delta)
+    elif body is Buddy:body._move_nav(Buddy.FOLLOW_SPEED,delta)
     else:
         body._nav_active=true
         body._move(3.4,delta)

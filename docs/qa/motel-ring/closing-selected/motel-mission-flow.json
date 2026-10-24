@@ -1,0 +1,157 @@
+{
+  "checks": [
+    {
+      "details": null,
+      "name": "op0_main_ready",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op0_real_player_buddy_hud",
+      "ok": true
+    },
+    {
+      "details": "夜栖旅馆 · 清剿",
+      "name": "op0_not_silently_clamped",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op0_result_shown",
+      "ok": true
+    },
+    {
+      "details": {
+        "career": true,
+        "file": true,
+        "records": true,
+        "scores": true
+      },
+      "name": "op0_no_progress_write",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op0_effects_owner_cleared",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op1_main_ready",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op1_real_player_buddy_hud",
+      "ok": true
+    },
+    {
+      "details": "夜栖旅馆 · 解救",
+      "name": "op1_not_silently_clamped",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op1_result_shown",
+      "ok": true
+    },
+    {
+      "details": {
+        "career": true,
+        "file": true,
+        "records": true,
+        "scores": true
+      },
+      "name": "op1_no_progress_write",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op1_effects_owner_cleared",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op2_main_ready",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op2_real_player_buddy_hud",
+      "ok": true
+    },
+    {
+      "details": "夜栖旅馆 · 守点",
+      "name": "op2_not_silently_clamped",
+      "ok": true
+    },
+    {
+      "details": 90.0,
+      "name": "hold_has_timer_and_waves",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op2_result_shown",
+      "ok": true
+    },
+    {
+      "details": {
+        "career": true,
+        "file": true,
+        "records": true,
+        "scores": true
+      },
+      "name": "op2_no_progress_write",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op2_effects_owner_cleared",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op3_main_ready",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op3_real_player_buddy_hud",
+      "ok": true
+    },
+    {
+      "details": "夜栖旅馆 · 突袭",
+      "name": "op3_not_silently_clamped",
+      "ok": true
+    },
+    {
+      "details": 480.0,
+      "name": "raid_has_live_charge",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op3_result_shown",
+      "ok": true
+    },
+    {
+      "details": {
+        "career": true,
+        "file": true,
+        "records": true,
+        "scores": true
+      },
+      "name": "op3_no_progress_write",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op3_effects_owner_cleared",
+      "ok": true
+    }
+  ],
+  "engine": "4.7.2-stable (official)",
+  "failures": 0,
+  "scope": "real main/actors/UI/director contracts; no combat or escort completion"
+}

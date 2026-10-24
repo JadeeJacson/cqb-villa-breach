@@ -100,7 +100,7 @@ func _physics_process(delta: float) -> void:
         return
     velocity.y -= GRAVITY * delta
     var flat := Vector3(exfil.x, global_position.y, exfil.z)
-    if Vector2(global_position.x - flat.x, global_position.z - flat.z).length() <= exfil_r:
+    if Objectives.inside_zone(global_position, exfil, exfil_r, GameState.mission):
         _arrive()
         return
     # 牵引：你不在 8m 内他就停下等你 —— "护送"的护字就在这条 if 上。

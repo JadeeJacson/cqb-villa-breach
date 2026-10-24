@@ -1,0 +1,88 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "Selected motel production gates, with original project/autoloads and isolated saves.\nNot repository compile, full combat, escort completion, art approval or Windows performance.",
+  "suites": [
+    {
+      "suite": "import",
+      "passed": true,
+      "checks": 0,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "leaks": 0,
+      "warnings": 0,
+      "seconds": 8.35,
+      "log": "import.log",
+      "sha256": "eb25404de21ad55906dcfe3101eee66d42766766118a2510358fb618b9ba94fe"
+    },
+    {
+      "suite": "runtime",
+      "passed": true,
+      "checks": 12,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "leaks": 0,
+      "warnings": 0,
+      "seconds": 9.15,
+      "log": "runtime.log",
+      "sha256": "d026569b257a8ca9bc667e81da9c724bf481672927973a1c869610e2dffba6bd"
+    },
+    {
+      "suite": "flow",
+      "passed": true,
+      "checks": 26,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "leaks": 0,
+      "warnings": 0,
+      "seconds": 19.54,
+      "log": "flow.log",
+      "sha256": "c9b6fb6866f9b0736e7928ede6b81a590cfa29eb5e85be60316bd995b43cf9d2"
+    },
+    {
+      "suite": "traversal",
+      "passed": true,
+      "checks": 9,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "leaks": 0,
+      "warnings": 0,
+      "seconds": 30.75,
+      "log": "traversal.log",
+      "sha256": "be183b9a2fe9b1b4a0cd560a4f504e2495fbb34b8ea06b01b6568520b63f7545"
+    }
+  ],
+  "not_run": [
+    "repository compile",
+    "full combat and mission victory",
+    "long-range civilian escort",
+    "Windows RTX4060",
+    "final art/performance approval"
+  ],
+  "official_ui": {
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "project": "/vercel/sandbox/data/cqb-villa-breach",
+    "villa_mode": "auto",
+    "suites": [
+      {
+        "suite": "ui",
+        "passed": true,
+        "checks": 24,
+        "failed": 0,
+        "exit_code": 0,
+        "engine_errors": 0,
+        "warnings": 0,
+        "problems": [],
+        "seconds": 4.69,
+        "log": "ui.log",
+        "sha256": "651e50b5c3dda1c1c31bd8933cabbd722f92238b1bcb3648bf7741b87c07ef3c",
+        "villa_mode": "runtime"
+      }
+    ]
+  },
+  "official_ui_passed": true,
+  "passed": true
+}

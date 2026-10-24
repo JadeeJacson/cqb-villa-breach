@@ -237,7 +237,7 @@ func rank(won: bool) -> String:
     # 用时上限按「图 × 玩法」查表：图不一样大、人数不一样多、要办的事不一样，
     # "跑得多快算干净"本来就不该是同一个数。
     # 清剿行现场合成自 Missions —— 别墅那三个数（170/230/300）是制作人验过的，逐字留在那张表里。
-    var p: Array = Scenarios.par(GameState.mission, GameState.op)
+    var p: Array = active_par()
     # 处决过投降者封顶 B：枪法与时机再好也换不回 S/A
     # S/A 还要「带活口收工」：铐走的嫌犯过半，光靠枪法不够
     var half_in_custody := enemy_total > 0 and arrests * 2 >= enemy_total
@@ -252,6 +252,13 @@ func rank(won: bool) -> String:
     if elapsed < float(p[2]):
         return "B"
     return "C"
+
+
+func active_par() -> Array:
+    if director != null:
+        var p:Variant=director.row.get("par",null)
+        if p is Array and p.size()==3:return p
+    return Scenarios.par(GameState.mission,GameState.op)
 
 
 func _finish(won: bool) -> void:
@@ -307,8 +314,14 @@ func _finish(won: bool) -> void:
     # 为什么不在这里直接调用它：game_manager ←→ achievements 互相 preload 会成环，
     # 而成就判据本来就该能脱离结算流程单独问 —— 目录里每条都是纯函数，测试喂一份结算字典就能验。
     # 这条先后顺序靠 autoload 先连接保证（EventBus 按连接顺序派发）；回归里「铁证如山」那条断言就是它的哨兵。
+    var run_owner:=get_parent()
+    result["development_run"]=run_owner!=null and bool(run_owner.get_meta("development_run",false))
+    result["par_s"]=active_par()[0]
+    if director != null:
+        result["scenario"]=String(director.row.get("name",result.scenario))
+        result["debrief_text"]=director.debrief(result)
     EventBus.run_finished.emit(result)
-    GameState.record_rank(result.rank)
+    if not result.development_run:GameState.record_rank(result.rank)
 
 
 ## 失败原因（外部 setter 写入：truck_escaped 等机制）

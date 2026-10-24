@@ -1,0 +1,80 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/motel-main-control",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "import",
+      "passed": true,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "timeout": false,
+      "seconds": 4.13,
+      "log": "import.log",
+      "sha256": "54a117f17f1612edfa983c4a88e36f34dfaade4822ca2f38561fadf5cee2de57"
+    },
+    {
+      "suite": "verify",
+      "passed": false,
+      "checks": 785,
+      "failed": 5,
+      "exit_code": 5,
+      "engine_errors": 3,
+      "warnings": 0,
+      "problems": [
+        "exit=5",
+        "engine_errors=3",
+        "failure_line",
+        "assertions_failed=5",
+        "checks=785/minimum=802"
+      ],
+      "seconds": 79.14,
+      "log": "verify.log",
+      "sha256": "565bb0dd636299aff123aeb14f7fdd1c876cd9144814577c7846d957243cf823",
+      "villa_mode": "legacy"
+    },
+    {
+      "suite": "buddy",
+      "passed": true,
+      "checks": 72,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 18.37,
+      "log": "buddy.log",
+      "sha256": "d45694c13d634df0bb80cee2c6472335596241528bdc2f4756d256a5119fae42",
+      "villa_mode": "legacy"
+    },
+    {
+      "suite": "fps_director",
+      "passed": true,
+      "checks": 104,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 1,
+      "problems": [],
+      "seconds": 1.57,
+      "log": "fps_director.log",
+      "sha256": "62e24c40a9d713fa57aacd7835c97633c1bdfcfb874643b7356cc0ca73f15ab8",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "fps_pose",
+      "passed": true,
+      "checks": 62,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 1.87,
+      "log": "fps_pose.log",
+      "sha256": "0b12f3279734036dbf6d66ca540f914c603e85a7bded4007b71915b2ea78cd77",
+      "villa_mode": "runtime"
+    }
+  ]
+}

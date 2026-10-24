@@ -1,0 +1,79 @@
+{
+  "repo": "JadeeJacson/asset-library",
+  "commit": "e61c82914f739c2e0833f6f9e248d89e26468c10",
+  "models": [
+    {
+      "path": "assets/motel_ring/sofa_two_seat_real.gltf",
+      "upstream": "repo://JadeeJacson/asset-library/sha/e61c82914f739c2e0833f6f9e248d89e26468c10/contents/addons/asset_library/models/realism_living/sofa_two_seat_real.gltf",
+      "git_blob": "2f57cbf967c0435969311ffb967af37cf924088d"
+    },
+    {
+      "path": "assets/motel_ring/pillow_cotton_real.gltf",
+      "upstream": "repo://JadeeJacson/asset-library/sha/e61c82914f739c2e0833f6f9e248d89e26468c10/contents/addons/asset_library/models/realism_domestic/pillow_cotton_real.gltf",
+      "git_blob": "668f0eabf1688b3726a6e057f1120cf44aee953c"
+    },
+    {
+      "path": "assets/motel_ring/bed_frame_oak_real.gltf",
+      "upstream": "repo://JadeeJacson/asset-library/sha/e61c82914f739c2e0833f6f9e248d89e26468c10/contents/addons/asset_library/models/realism_domestic/bed_frame_oak_real.gltf",
+      "git_blob": "8d3ed5719e8c03d0b012c96f65fa0ab1dfce72c7"
+    },
+    {
+      "path": "assets/motel_ring/mattress_quilt_real.gltf",
+      "upstream": "repo://JadeeJacson/asset-library/sha/e61c82914f739c2e0833f6f9e248d89e26468c10/contents/addons/asset_library/models/realism_domestic/mattress_quilt_real.gltf",
+      "git_blob": "2cc2ee98b6176c2f1731c802b80566006ee62e91"
+    },
+    {
+      "path": "assets/motel_ring/duvet_linen_real.gltf",
+      "upstream": "repo://JadeeJacson/asset-library/sha/e61c82914f739c2e0833f6f9e248d89e26468c10/contents/addons/asset_library/models/realism_domestic/duvet_linen_real.gltf",
+      "git_blob": "3651a9845f48b03ecccecb8edb1603f5cbbf84fe"
+    },
+    {
+      "path": "assets/motel_ring/pillow_cotton_used_real.gltf",
+      "upstream": "repo://JadeeJacson/asset-library/sha/e61c82914f739c2e0833f6f9e248d89e26468c10/contents/addons/asset_library/models/realism_domestic/pillow_cotton_used_real.gltf",
+      "git_blob": "0271fb64ceec2044e2300d63739d8fd22d68e20e"
+    }
+  ],
+  "adaptations": [
+    "Selected catalog only; res paths relocated; dedicated upstream LOD model refs removed. Godot default mesh LOD import may still apply; performance not accepted.",
+    "Static preview factory: no push/break/pickup/container gameplay.",
+    "Primitive material palette from PropMaterials, primitive mesh merge and collision routines from PropCatalog."
+  ],
+  "runtime_sources": [
+    {
+      "local": "scripts/motel_ring/site_builder.gd",
+      "repo": "JadeeJacson/procedural-city",
+      "commit": "e0e5b588f82730b696636ecded61b9e8675bf446",
+      "path": "godot/site/site_builder.gd",
+      "git_blob": "f0316e2b9af13ebd963830c8280a1f4e3c7d3d97",
+      "adaptation": "Scoped class names only; original step visuals and ramp collider retained."
+    },
+    {
+      "local": "scripts/motel_ring/site_door.gd",
+      "repo": "JadeeJacson/procedural-city",
+      "path": "godot/site/site_door.gd",
+      "git_blob": "8a8de687313224b816176c78982125d13b6e8170",
+      "adaptation": "Scoped class names, .125m hinge offset into swing room for .2m walls, <=1 degree sampled overlap guard."
+    },
+    {
+      "local": "scripts/motel_ring/site_props.gd",
+      "repo": "JadeeJacson/procedural-city",
+      "path": "godot/site/site_props.gd",
+      "git_blob": "ab28c5d0addb353bca2f3393417c4541a53a6aad",
+      "adaptation": "Scoped class and default limited static factory."
+    },
+    {
+      "local": "scripts/motel_ring/prop_materials.gd",
+      "repo": "JadeeJacson/asset-library",
+      "path": "addons/asset_library/props/prop_materials.gd",
+      "git_blob": "be3f14927e81beda07247d28b81af0f7f3bf8712",
+      "adaptation": "Scoped class and material_defs provider."
+    },
+    {
+      "local": "scripts/motel_ring/prop_factory.gd",
+      "repo": "JadeeJacson/asset-library",
+      "path": "addons/asset_library/props/prop_catalog.gd",
+      "git_blob": "e45d1b694a031fd8f56a7937fc9bb8ff7a55f6dd",
+      "adaptation": "Reuses _merged_mesh and _add_collision; limited new static creation adapter with frozen fronts and fail-closed missing glTF. No full gameplay capabilities."
+    }
+  ]
+}

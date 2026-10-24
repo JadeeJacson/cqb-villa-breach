@@ -1,0 +1,29 @@
+{
+  "source_commit": "c9dfda2c98d6c0a26318ea531aa4f33da8cbbb76",
+  "scope": "Recovered runtime inputs, fingerprinted in source-sha256.json. Not an independently complete Git checkout.",
+  "selected_checks": 610,
+  "selected_failed": 0,
+  "selected_passed": true,
+  "buddy_checks": 72,
+  "buddy_failed": 0,
+  "extra_verify": {
+    "checks": 741,
+    "failed": 7,
+    "minimum_checks": 802,
+    "passed": false
+  },
+  "shared_entry_revert_control": {
+    "base": "5bf688a9f4d2eaac33bf313d06d659cced40d0cc",
+    "files": [
+      "scripts/main.gd",
+      "scripts/ui/main_menu.gd"
+    ],
+    "checks": 804,
+    "failed": 5,
+    "passed": false,
+    "limitations": "Only the two legacy-reachable modified shared entry files reverted in otherwise same recovered project; NOT independent full original checkout. Five weapon-view assertions also fail in control; remaining discrepancies not established as pre-existing."
+  },
+  "full_repository_passed": false,
+  "human_playthrough_passed": false,
+  "windows_performance_passed": false
+}

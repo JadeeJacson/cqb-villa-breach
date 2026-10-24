@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[MOTEL-COMBAT] world_ready: true { "ok": true }
+[MOTEL-COMBAT] office_physical_starts: true <null>
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.03221666812897
+[MOTEL-COMBAT] office_real_rounds_fired: true { "before": 30, "after": 26 }
+[MOTEL-COMBAT] office_enemy_defeated_by_gun: true { "enemy_hp": -8.0, "player_hp": 100.0 }
+[MOTEL-COMBAT] office_standard_health_survived: true { "start_hp": 100.0, "end_hp": 100.0 }
+[MOTEL-COMBAT] courtyard_physical_starts: true <null>
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[MOTEL-COMBAT] courtyard_real_rounds_fired: true { "before": 30, "after": 25 }
+[MOTEL-COMBAT] courtyard_enemy_defeated_by_gun: true { "enemy_hp": -20.15, "player_hp": 100.0 }
+[MOTEL-COMBAT] courtyard_standard_health_survived: true { "start_hp": 100.0, "end_hp": 100.0 }
+[MOTEL-COMBAT] upper_north_corridor_physical_starts: true <null>
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[MOTEL-COMBAT] upper_north_corridor_real_rounds_fired: true { "before": 30, "after": 26 }
+[MOTEL-COMBAT] upper_north_corridor_enemy_defeated_by_gun: true { "enemy_hp": -8.0, "player_hp": 100.0 }
+[MOTEL-COMBAT] upper_north_corridor_standard_health_survived: true { "start_hp": 100.0, "end_hp": 100.0 }
+[MOTEL-COMBAT] native_audio_playbacks_retired: true { "pending": 0 }
+[MOTEL-COMBAT-COMPLETE] checks=14 failures=0

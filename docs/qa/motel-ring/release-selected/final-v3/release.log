@@ -1,0 +1,89 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[MOTEL-RELEASE] main_menu_entry_signal: true <null>
+[MOTEL-RELEASE] main_menu_entry_clear_of_tip: true <null>
+[MOTEL-RELEASE] op0_four_selectable_actions: true <null>
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+[MOTEL-RELEASE] op0_real_scene_ready: true <null>
+[MOTEL-RELEASE] op0_selection_not_clamped: true <null>
+[MOTEL-RELEASE] op0_finish_and_wayfinding: true { "finish_surfaces": 12, "planters_refinished": 4, "wayfinding_signs": 10 }
+[MOTEL-RELEASE] op0_cosmetic_pass_no_new_collision: true []
+[MOTEL-RELEASE] op0_branding_not_blocked_by_lights: true []
+[MOTEL-RELEASE] op0_settings_not_written: true <null>
+[MOTEL-RELEASE] op0_return_to_selection: true <null>
+[MOTEL-RELEASE] op1_four_selectable_actions: true <null>
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+[MOTEL-RELEASE] op1_real_scene_ready: true <null>
+[MOTEL-RELEASE] op1_selection_not_clamped: true <null>
+[MOTEL-RELEASE] op1_finish_and_wayfinding: true { "finish_surfaces": 12, "planters_refinished": 4, "wayfinding_signs": 10 }
+[MOTEL-RELEASE] op1_cosmetic_pass_no_new_collision: true []
+[MOTEL-RELEASE] op1_branding_not_blocked_by_lights: true []
+[MOTEL-RELEASE] op1_settings_not_written: true <null>
+[MOTEL-RELEASE] op1_return_to_selection: true <null>
+[MOTEL-RELEASE] op2_four_selectable_actions: true <null>
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+[MOTEL-RELEASE] op2_real_scene_ready: true <null>
+[MOTEL-RELEASE] op2_selection_not_clamped: true <null>
+[MOTEL-RELEASE] op2_finish_and_wayfinding: true { "finish_surfaces": 12, "planters_refinished": 4, "wayfinding_signs": 10 }
+[MOTEL-RELEASE] op2_cosmetic_pass_no_new_collision: true []
+[MOTEL-RELEASE] op2_branding_not_blocked_by_lights: true []
+[MOTEL-RELEASE] op2_settings_not_written: true <null>
+[MOTEL-RELEASE] op2_return_to_selection: true <null>
+[MOTEL-RELEASE] op3_four_selectable_actions: true <null>
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+[MOTEL-RELEASE] op3_real_scene_ready: true <null>
+[MOTEL-RELEASE] op3_selection_not_clamped: true <null>
+[MOTEL-RELEASE] op3_finish_and_wayfinding: true { "finish_surfaces": 12, "planters_refinished": 4, "wayfinding_signs": 10 }
+[MOTEL-RELEASE] op3_cosmetic_pass_no_new_collision: true []
+[MOTEL-RELEASE] op3_branding_not_blocked_by_lights: true []
+[MOTEL-RELEASE] op3_settings_not_written: true <null>
+[MOTEL-RELEASE] op3_return_to_selection: true <null>
+[MOTEL-RELEASE] native_audio_playbacks_retired: true { "pending": 0 }
+[MOTEL-RELEASE-COMPLETE] checks=35 failures=0
