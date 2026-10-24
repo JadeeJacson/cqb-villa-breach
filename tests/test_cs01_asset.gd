@@ -85,7 +85,8 @@ func run() -> void:
     check(not Asset.validate(gun,contract).is_empty(), "missing mandatory anchor fails, no fallback")
     grip_parent.add_child(grip)
     check(Asset.validate(gun,contract).is_empty(), "restored strict contract")
-    var single = load("res://assets/models/weapons/realism_v1/cs01/CS01-no-optic.glb")
+    var glb_path := "res://assets/models/weapons/realism_v1/cs01/CS01-no-optic.glb"
+    var single = load(glb_path) if ResourceLoader.exists(glb_path) else null
     check(single is PackedScene, "convenience GLB imports")
     if single is PackedScene:
         var standalone: Node3D = single.instantiate()
@@ -98,7 +99,10 @@ func run() -> void:
     finish()
 func finish() -> void:
     var report := {"engine":Engine.get_version_info().string,"checks":checks,"failures":failures,"scope":"import/module/anchor/attachment and cosmetic transforms only; not full-game ammo, hands or animation acceptance"}
-    var file := FileAccess.open("res://docs/qa/weapon-cs01-2026-10-23/godot-checks.json",FileAccess.WRITE)
-    file.store_string(JSON.stringify(report,"  ")+"\n")
+    var file := FileAccess.open("user://cs01-asset-checks.json",FileAccess.WRITE)
+    if file == null:
+        failures.append("cannot write isolated asset report")
+    else:
+        file.store_string(JSON.stringify(report,"  ")+"\n")
     print("CS01_GODOT_CHECKS ",JSON.stringify(report))
     quit(0 if failures.is_empty() else 1)
