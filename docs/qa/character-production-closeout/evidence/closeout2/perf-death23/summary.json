@@ -1,0 +1,191 @@
+{
+  "scope": "death systems, isolated V2 laboratory",
+  "production_all_game": false,
+  "results": [
+    {
+      "suite": "verify_death_stress",
+      "passed": true,
+      "exit": 0,
+      "checks": 31,
+      "failures": 0,
+      "seconds": 45.68
+    },
+    {
+      "suite": "verify_death_tuning",
+      "passed": true,
+      "exit": 0,
+      "checks": 92,
+      "failures": 0,
+      "seconds": 4.98
+    },
+    {
+      "suite": "verify_death_feedback",
+      "passed": true,
+      "exit": 0,
+      "checks": 13,
+      "failures": 0,
+      "seconds": 2.07
+    },
+    {
+      "suite": "verify_death_field",
+      "passed": true,
+      "exit": 0,
+      "checks": 60,
+      "failures": 0,
+      "seconds": 53.5
+    },
+    {
+      "suite": "verify_death_impacts",
+      "passed": true,
+      "exit": 0,
+      "checks": 268,
+      "failures": 0,
+      "seconds": 36.71
+    },
+    {
+      "suite": "verify_equipment_arms",
+      "passed": true,
+      "exit": 0,
+      "checks": 68,
+      "failures": 0,
+      "seconds": 18.36
+    },
+    {
+      "suite": "verify_death_lifecycle",
+      "passed": true,
+      "exit": 0,
+      "checks": 39,
+      "failures": 0,
+      "seconds": 30.79
+    },
+    {
+      "suite": "verify_death_environment",
+      "passed": true,
+      "exit": 0,
+      "checks": 55,
+      "failures": 0,
+      "seconds": 53.5
+    },
+    {
+      "suite": "verify_self_contact_guard",
+      "passed": true,
+      "exit": 0,
+      "checks": 185,
+      "failures": 0,
+      "seconds": 2.02
+    },
+    {
+      "suite": "verify_release_staging",
+      "passed": true,
+      "exit": 0,
+      "checks": 1001,
+      "failures": 0,
+      "seconds": 1.97
+    },
+    {
+      "suite": "verify_death_release",
+      "passed": true,
+      "exit": 0,
+      "checks": 1432,
+      "failures": 0,
+      "seconds": 20.21
+    },
+    {
+      "suite": "verify_death_bindings",
+      "passed": true,
+      "exit": 0,
+      "checks": 14,
+      "failures": 0,
+      "seconds": 3.77
+    },
+    {
+      "suite": "verify_death_registry",
+      "passed": true,
+      "exit": 0,
+      "checks": 91,
+      "failures": 0,
+      "seconds": 4.38
+    },
+    {
+      "suite": "verify_bone_hit_zones",
+      "passed": true,
+      "exit": 0,
+      "checks": 92,
+      "failures": 0,
+      "seconds": 3.77
+    },
+    {
+      "suite": "verify_death_pose_track",
+      "passed": true,
+      "exit": 0,
+      "checks": 731,
+      "failures": 0,
+      "seconds": 4.13
+    },
+    {
+      "suite": "verify_supported_hit_reaction",
+      "passed": true,
+      "exit": 0,
+      "checks": 175,
+      "failures": 0,
+      "seconds": 4.02
+    },
+    {
+      "suite": "verify_death_showcase",
+      "passed": true,
+      "exit": 0,
+      "checks": 68,
+      "failures": 0,
+      "seconds": 44.37
+    },
+    {
+      "suite": "verify_death_presenter",
+      "passed": true,
+      "exit": 0,
+      "checks": 30,
+      "failures": 0,
+      "seconds": 4.02
+    },
+    {
+      "suite": "verify_death_bridge_integration",
+      "passed": true,
+      "exit": 0,
+      "checks": 49,
+      "failures": 0,
+      "seconds": 64.07
+    },
+    {
+      "suite": "verify_aftermath",
+      "passed": true,
+      "exit": 0,
+      "checks": 2831,
+      "failures": 0,
+      "seconds": 2.02
+    },
+    {
+      "suite": "verify_arm_filters",
+      "passed": true,
+      "exit": 0,
+      "checks": 585,
+      "failures": 0,
+      "seconds": 3.83
+    },
+    {
+      "suite": "verify_weapon_drop",
+      "passed": true,
+      "exit": 0,
+      "checks": 54,
+      "failures": 0,
+      "seconds": 18.71
+    },
+    {
+      "suite": "verify_leg_clearance",
+      "passed": true,
+      "exit": 0,
+      "checks": 21,
+      "failures": 0,
+      "seconds": 37.36
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,177 @@
+{
+  "interface_version": "m870-user-v1",
+  "unit": "meter",
+  "forward": "-Z",
+  "source_scene": "m870.glb",
+  "source_rotation_y_degrees": 90,
+  "anchors": {
+    "WPN_Grip_R": {
+      "parent": "WPN_Body",
+      "position": [
+        -0.0,
+        -0.06,
+        0.025
+      ]
+    },
+    "WPN_Support_L": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        -0.04,
+        -0.35
+      ]
+    },
+    "WPN_Muzzle": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0,
+        -0.742
+      ]
+    },
+    "WPN_EjectionPort": {
+      "parent": "WPN_Body",
+      "position": [
+        0.021,
+        -0.018,
+        -0.14
+      ]
+    },
+    "WPN_OpticSocket": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.019,
+        -0.135
+      ]
+    },
+    "WPN_StockContact": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        -0.1,
+        0.302
+      ]
+    },
+    "WPN_SightRear": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.0248,
+        -0.092
+      ]
+    },
+    "WPN_SightFront": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.0248,
+        -0.72
+      ]
+    },
+    "WPN_ShellLoadPort": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        -0.044,
+        -0.09
+      ]
+    },
+    "WPN_LegacyScopeCenter": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.054,
+        -0.09
+      ]
+    }
+  },
+  "capabilities": {
+    "detachable_magazine": "not_applicable: tube-fed; existing Weapon reserve contract preserved",
+    "pump": "rigid_forend_and_rings",
+    "bolt": "not_applicable: no separate visible bolt mesh in supplied source",
+    "optic": "shared sq02_thinframe; legacy scope remains explicitly supported",
+    "hands": "not_integrated: legacy shotgun view has no skinned hands",
+    "reload": "legacy Weapon magazine settlement preserved; no tube shell animation claim"
+  },
+  "motion": {
+    "pump_travel_m": 0.055,
+    "pump_duration_s": 0.7,
+    "pump_start_s": 0.1,
+    "pump_rear_s": 0.34,
+    "pump_end_s": 0.64,
+    "eject_s": 0.34,
+    "trigger_radians": 0.38
+  },
+  "source_rest_repairs": [
+    "MagazineCap initial X .496 -> .466 (source exported in cap-off pose)",
+    "Trigger initial Z rotation -.38 -> 0 (source exported pulled)",
+    "Hide four ammunition demo meshes; not part of carried gun"
+  ],
+  "view": {
+    "ads_origin_z": -0.42,
+    "camera_fov_degrees": 50,
+    "camera_near_m": 0.01,
+    "note": "Legacy real overlay camera; deeper ADS origin keeps full-size stock in front of near plane, including 50mm visual recoil. Not AK 127mm eye relief."
+  },
+  "mesh_parts": [
+    "M870_AMMO_Shell12ga_Brass",
+    "M870_AMMO_Shell12ga_Crimp",
+    "M870_AMMO_Shell12ga_Hull",
+    "M870_AMMO_Shell12ga_Rim",
+    "M870_BAR_Barrel",
+    "M870_BAR_Bore",
+    "M870_BAR_MagazineCap",
+    "M870_BAR_MagazinePlug",
+    "M870_BAR_MagazineTube",
+    "M870_BAR_MuzzleCrown",
+    "M870_FRM_ForendRingFront",
+    "M870_FRM_ForendRingRear",
+    "M870_FRM_PumpForend",
+    "M870_RCV_ActionScrewFront",
+    "M870_RCV_ActionScrewRear",
+    "M870_RCV_Body",
+    "M870_RCV_EjectionPortBezel",
+    "M870_RCV_LoadingGate",
+    "M870_RCV_NamePlate",
+    "M870_RCV_Safety",
+    "M870_RCV_TopRailBase",
+    "M870_RCV_TopRailTooth_01",
+    "M870_RCV_TopRailTooth_02",
+    "M870_RCV_TopRailTooth_03",
+    "M870_RCV_TopRailTooth_04",
+    "M870_RCV_TopRailTooth_05",
+    "M870_RCV_TopRailTooth_06",
+    "M870_RCV_TopRailTooth_07",
+    "M870_RCV_TopRailTooth_08",
+    "M870_SGT_FrontSight",
+    "M870_SGT_RearSightBase",
+    "M870_SGT_RearSightEar_L",
+    "M870_SGT_RearSightEar_R",
+    "M870_STK_ButtPad",
+    "M870_STK_ButtPadRib_1",
+    "M870_STK_ButtPadRib_2",
+    "M870_STK_ButtPadRib_3",
+    "M870_STK_ButtPadRib_4",
+    "M870_STK_ButtPadScrewBottom",
+    "M870_STK_ButtPadScrewTop",
+    "M870_STK_Stock",
+    "M870_TRG_Guard",
+    "M870_TRG_GuardPinFront",
+    "M870_TRG_GuardPinRear",
+    "M870_TRG_Trigger"
+  ],
+  "legacy_scope_mount": {
+    "position": [
+      0,
+      0.0245,
+      -0.14
+    ],
+    "size": [
+      0.024,
+      0.011,
+      0.04
+    ],
+    "note": "Explicit legacy scope compatibility bridge: rail y=.019 to tube underside y=.030; no copied scope asset."
+  }
+}

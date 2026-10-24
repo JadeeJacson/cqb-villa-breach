@@ -1,0 +1,11 @@
+{
+  "cases": 48,
+  "checks": 624,
+  "failed": 0,
+  "engine_errors": 0,
+  "warnings": 0,
+  "exit": 0,
+  "actual_simulation_frames": 5760,
+  "max_initial_position_error_m": 1.365714e-07,
+  "scope": "controlled production Enemy bridge; not natural/visual/device acceptance"
+}

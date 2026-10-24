@@ -232,7 +232,7 @@ func t_setup() -> void:
     check(r.view.visible and not r.weapon.visible, "view shown, weapon hidden")
     check(r.rig.vm_cam.fov == 75.0, "vm fov 75 while managed")
     check(r.weapon._muzzle.get_parent() == r.view.weapon.get_node("WPN_Muzzle"), "muzzle reparented to view anchor")
-    var authored_port := r.view.weapon.get_node("WPN_EjectionPort")
+    var authored_port: Node3D = r.view.weapon.get_node("WPN_EjectionPort")
     check(r.weapon._port == authored_port, "authored eject port reused")
     check(r.weapon._port.position.is_equal_approx(Vector3(0.029,0.078,-0.045)), "authored eject transform preserved")
     check(r.d.sm.action == r.d.Machine.Action.DRAW, "first draw plays")

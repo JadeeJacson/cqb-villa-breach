@@ -1,4 +1,5 @@
 extends Node
+const M870Geometry := preload("res://tests/support/m870_geometry.gd")
 ## 自动化冒烟测试：以场景方式启动（这样 autoload 才会注册），
 ## 走完 菜单 → 开局 → 命中 → AI 感知 → 全歼结算 → 重开 全链路。
 ##
@@ -2882,10 +2883,12 @@ func _check_gun_kit(p) -> void:
                 continue
             if nm == "optic_tube" or nm == "optic_ring_a" or nm == "optic_ring_b" or nm == "optic_lens":
                 continue
+            if w._m870 != null and M870Geometry.registered_mesh(w._m870, m2 as MeshInstance3D):
+                continue
             name_bad += " %s" % nm
         w.queue_free()
     _ok(mag_bad == "", "每把枪的 reserve 拆成整匣后一颗不丢（上膛匣 + 池内 = 规格总数）" + mag_bad)
-    _ok(name_bad == "", "视图模型上每个件都能按零件表的名字点名（认不出的：" + name_bad + "）")
+    _ok(name_bad == "", "视图模型上每个件都能按程序零件表或导入资产契约点名（认不出的：" + name_bad + "）")
 
     var bare := WeaponData.make("ar15")
     var sup_data := WeaponData.make("ar15")
@@ -4003,6 +4006,12 @@ func _check_optic(p: Node3D) -> void:
         var model: Node3D = w.get("_model")
         var sight: Node3D = w.get("_sight")
         var muzzle: Node3D = w.get("_muzzle")
+        if w._m870 != null:
+            # Imported ArrayMesh and square optics must not be tested as BoxMesh/cylinder placeholders.
+            if M870Geometry.optical_window_clear(w._m870): hollow += 1
+            if M870Geometry.source_blocks_optical_axis(w._m870, sight.global_position): on_axis += 1
+            tip_gap_max = maxf(tip_gap_max, M870Geometry.muzzle_gap(w._m870, muzzle))
+            continue
         var front := 0.0                         # 看得见的枪管最前端（局部 z 最小）
         # 深度收网格，并把位置换算到「枪身局部坐标」——外部模型件是嵌套的，
         # 直接读 `m.position` 量的是它相对父节点的偏移，跟瞄具不在同一个参考系里
@@ -4023,7 +4032,7 @@ func _check_optic(p: Node3D) -> void:
                     on_axis += 1
         tip_gap_max = maxf(tip_gap_max, absf(muzzle.position.z - front))
     _ok(hollow == wm.weapons.size(),
-        "每把枪都装了一根两端开口的镜筒（%d/%d）—— 开镜看出去是房间，不是枪"
+        "每把枪都有可透视瞄具（开口镜筒或共享光学窗口：%d/%d）—— 开镜看出去是房间，不是枪"
         % [hollow, wm.weapons.size()])
     _ok(on_axis == 0, "没有任何实心部件压在视轴上（挡中心的是机瞄立柱，已拆掉：%d）" % on_axis)
     _ok(tip_gap_max < 0.03, "枪口节点贴在各支枪的枪管末端（最大偏差 %.3fm）" % tip_gap_max)
@@ -5771,25 +5780,21 @@ func _check_buddy_rescue() -> void:
     _ok(buds.size() == 1, "这一局带着 %d 名队友出场（这套机制要有他才有对象）" % buds.size())
     if buds.is_empty():
         return
-    var b := buds[0] as Buddy
+    var original := buds[0] as Buddy
+    var original_position := original.global_position
     var p := _player() as Player
-    # 前面十几步里他可能已经被敌人打倒甚至打死，这条机制需要"站着活着的队友"当前提，
-    # 所以先把**夹具**复位（不是把被测逻辑复位）；结束时再把血量与命令还原给他。
-    var was_dead := b.is_dead
-    b.is_dead = false
-    b.is_downed = false
-    b.hp = 120.0
-    b.bleed_left = 0.0
-    b.collision_layer = 2
-    b.collision_mask = 1 | 4 | 8
-    var nav := b.get("_nav") as NavigationAgent3D
-    nav.avoidance_enabled = true
+    var b := Buddy.new()
+    _main.add_child(b)
+    b.global_position = original_position
+    b.set_process(false)
+    b.set_physics_process(false)
+    b._player = p
+    # Keep the real downed teammate out of aim-selection while the isolated
+    # fresh fixture exercises rescue, then restore his exact authoritative state.
+    original.global_position = Vector3(1000,0,1000)
     var keep_pos: Vector3 = p.global_position
     var keep_yaw: float = float(p.rotation.y)
-    var keep_hp: float = float(b.hp)
-    var keep_order := b.order
-    if was_dead:
-        print("[TEST] 　（注：这名队友在前面的步骤里已经阵亡，本次先把夹具复位再演机制）")
+    var revives_before := Buddy.revives
 
     var es := _group("enemies")
     if not es.is_empty():
@@ -5833,14 +5838,14 @@ func _check_buddy_rescue() -> void:
     _ok(absf(float(b.hp) - Buddy.REVIVE_HP) < 0.001, "拉起是带伤归队：hp %.0f，不是满血复活" % float(b.hp))
     _ok(int(b.collision_layer) == 2, "归队之后判定体积回到队友层")
     _ok(int(b.order) == int(Buddy.Order.FOLLOW), "救完他回到跟随（不会躺在那儿等第二条命令）")
-    _ok(Buddy.revives == 1, "整场救回 %d 次（这条不是空转）" % Buddy.revives)
+    _ok(Buddy.revives == revives_before + 1, "本次救援实际新增一次（累计 %d）" % Buddy.revives)
     _ok(p._buddy_downed_aimed() == null, "救起来之后再按 F 不会把他按倒（救援不重复触发）")
 
     p.global_position = keep_pos
     p.rotation.y = keep_yaw
     p._revive_target = null
-    b.hp = keep_hp
-    b.order = keep_order
+    original.global_position = original_position
+    b.queue_free()
 
 
 func _face_point(who: Node3D, at: Vector3) -> void:
@@ -5858,7 +5863,17 @@ func _check_squad_cmd() -> void:
     if buds.size() == 0:
         _ok(false, "这一局没有队友可指挥")
         return
-    var b := buds[0] as Buddy
+    # The mission teammate may already be downed. Do not mutate his authoritative
+    # state or require him to accept forbidden orders: create a fresh test subject.
+    var original := buds[0] as Buddy
+    var b := Buddy.new()
+    _main.add_child(b)
+    b.global_position = original.global_position
+    b.set_process(false)
+    b.set_physics_process(false)
+    b._player = _player() as Player
+    b._scan_timer = 1.0
+    b._physics_process(1.0 / 60.0) # Real production initial ammunition stocking.
     var bpos := b.global_position        # 这一组检查会把他搬到门口，测完放回去（观察账看的是整局）
     var wm: Object = _player().get("weapon_mgr")
     var my_flash := int(wm.get("flash_count"))
@@ -5868,6 +5883,7 @@ func _check_squad_cmd() -> void:
     var room := _free_closed_door()
     if room == null:
         _ok(false, "找不到一扇没上锁、关着的门可指派")
+        b.queue_free()
         return
     _fixture_take(room)
     var at := room.opening_center()
@@ -5884,6 +5900,7 @@ func _check_squad_cmd() -> void:
     room.close_door()
     var second := _free_closed_door()
     if second == null:
+        b.queue_free()
         return
     _fixture_take(second)
     at = second.opening_center()
@@ -5949,6 +5966,7 @@ func _check_squad_cmd() -> void:
     b.set("_door_in_hand", null)         # 别让"待会儿顺手关门"的念头带到后面的步骤里
     _sweep_test_throwables()
     second.close_door()                 # 闪光那一步用的门复原成关着
+    b.queue_free() # No extra squad member is retained in the mission.
 
 
 ## 把测试期间造出来的投掷物全部清掉。

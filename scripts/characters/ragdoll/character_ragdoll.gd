@@ -2,6 +2,7 @@ extends Node
 ## Standalone death-only adapter. No gameplay damage, navigation or SoundBus calls.
 ## Configuration is versioned separately from the MPFB mesh / future V3 mapping.
 signal frozen(reason: String)
+const RestFingerprint=preload("res://scripts/characters/ragdoll/rest_fingerprint.gd")
 const Release=preload("res://scripts/characters/ragdoll/death_release.gd")
 var release_choice:Dictionary={}
 # 1.0 = stage21, 1.4 = current subtle-plus tuning. Do not change during death.
@@ -132,11 +133,9 @@ func configure(rig: Skeleton3D, player: AnimationPlayer, config: Dictionary = {}
     skeleton = rig
     animation_player = player
     profile = source.duplicate(true)
-    var signature := ""
     for i in skeleton.get_bone_count():
         _bone_names.append(skeleton.get_bone_name(i))
-        signature += "%s|%s|%s;" % [skeleton.get_bone_name(i), skeleton.get_bone_parent(i), skeleton.get_bone_rest(i)]
-    _rest_signature = signature.sha256_text()
+    _rest_signature = RestFingerprint.signature(skeleton)
     simulator = PhysicalBoneSimulator3D.new()
     simulator.name = "DeathPhysicalSimulator"
     skeleton.add_child(simulator)

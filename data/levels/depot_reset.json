@@ -1,0 +1,2802 @@
+{
+  "version": 1,
+  "map_key": "depot",
+  "status": "blueprint",
+  "coordinate_system": {
+    "unit": "metre",
+    "up": "Y",
+    "north": "-Z"
+  },
+  "profile": {
+    "radius": 0.34,
+    "height": 1.8,
+    "nav_radius": 0.5,
+    "nav_height": 1.875,
+    "cell_size": 0.125,
+    "cell_height": 0.125,
+    "max_climb": 0.25,
+    "max_slope": 45
+  },
+  "floors": [
+    {
+      "id": "ground",
+      "elevation": 0
+    }
+  ],
+  "rooms": [
+    {
+      "id": "yard",
+      "label": "装卸前场",
+      "bounds": [
+        -24,
+        24,
+        10,
+        24
+      ],
+      "floor": "ground",
+      "purpose": "收发货人车分流及行动起点"
+    },
+    {
+      "id": "west",
+      "label": "西维护巷",
+      "bounds": [
+        -24,
+        -18,
+        -14,
+        10
+      ],
+      "floor": "ground",
+      "purpose": "维护侧路，不放战斗出生"
+    },
+    {
+      "id": "east",
+      "label": "东员工通道",
+      "bounds": [
+        18,
+        24,
+        -14,
+        10
+      ],
+      "floor": "ground",
+      "purpose": "员工通行及外围绕行"
+    },
+    {
+      "id": "north",
+      "label": "北消防通道",
+      "bounds": [
+        -24,
+        24,
+        -20,
+        -14
+      ],
+      "floor": "ground",
+      "purpose": "外围回环，无任务死角"
+    },
+    {
+      "id": "receiving",
+      "label": "01 收货验货",
+      "bounds": [
+        -18,
+        -4,
+        3,
+        10
+      ],
+      "floor": "ground",
+      "purpose": "入库暂存、验货"
+    },
+    {
+      "id": "dispatch",
+      "label": "06 出货暂存",
+      "bounds": [
+        -4,
+        10,
+        3,
+        10
+      ],
+      "floor": "ground",
+      "purpose": "成品集货、发运"
+    },
+    {
+      "id": "packing",
+      "label": "04 拣选打包",
+      "bounds": [
+        -18,
+        0,
+        -3,
+        3
+      ],
+      "floor": "ground",
+      "purpose": "拆托、拣选、打包"
+    },
+    {
+      "id": "returns",
+      "label": "05 退货隔离",
+      "bounds": [
+        0,
+        10,
+        -3,
+        3
+      ],
+      "floor": "ground",
+      "purpose": "退货、破损品隔离，非危险品仓"
+    },
+    {
+      "id": "storage",
+      "label": "03 托盘储存",
+      "bounds": [
+        -18,
+        10,
+        -14,
+        -3
+      ],
+      "floor": "ground",
+      "purpose": "有横通道的托盘货架"
+    },
+    {
+      "id": "corridor",
+      "label": "员工内廊",
+      "bounds": [
+        10,
+        13.2,
+        -14,
+        10
+      ],
+      "floor": "ground",
+      "purpose": "办公与作业人流分隔"
+    },
+    {
+      "id": "office",
+      "label": "调度办公室",
+      "bounds": [
+        13.2,
+        18,
+        -14,
+        -8
+      ],
+      "floor": "ground",
+      "purpose": "作业调度及账目"
+    },
+    {
+      "id": "records",
+      "label": "货物留置间",
+      "bounds": [
+        13.2,
+        18,
+        -8,
+        -2
+      ],
+      "floor": "ground",
+      "purpose": "待查货物与任务候选"
+    },
+    {
+      "id": "break",
+      "label": "员工休息室",
+      "bounds": [
+        13.2,
+        18,
+        -2,
+        4
+      ],
+      "floor": "ground",
+      "purpose": "休息、饮水、更衣"
+    },
+    {
+      "id": "utility",
+      "label": "维修充电间",
+      "bounds": [
+        13.2,
+        18,
+        4,
+        10
+      ],
+      "floor": "ground",
+      "purpose": "通风设备及维修，不模拟危险电池"
+    }
+  ],
+  "portals": [
+    {
+      "id": "entry_dock",
+      "kind": "opening",
+      "bidirectional": true,
+      "width": 3.6,
+      "height": 4.2,
+      "axis": "x",
+      "center": [
+        -13,
+        0,
+        10
+      ],
+      "locked": false,
+      "from": "yard",
+      "to": "receiving",
+      "start": [
+        -13,
+        0,
+        10.8
+      ],
+      "end": [
+        -13,
+        0,
+        9.2
+      ]
+    },
+    {
+      "id": "entry_staff",
+      "kind": "door",
+      "bidirectional": true,
+      "width": 1.6,
+      "height": 2.25,
+      "axis": "x",
+      "center": [
+        11.6,
+        0,
+        10
+      ],
+      "locked": false,
+      "from": "yard",
+      "to": "corridor",
+      "start": [
+        11.6,
+        0,
+        10.8
+      ],
+      "end": [
+        11.6,
+        0,
+        9.2
+      ]
+    },
+    {
+      "id": "entry_service",
+      "kind": "door",
+      "bidirectional": true,
+      "width": 1.6,
+      "height": 2.25,
+      "axis": "z",
+      "center": [
+        -18,
+        0,
+        -10.5
+      ],
+      "locked": false,
+      "from": "west",
+      "to": "storage",
+      "start": [
+        -18.8,
+        0,
+        -10.5
+      ],
+      "end": [
+        -17.2,
+        0,
+        -10.5
+      ]
+    },
+    {
+      "id": "receiving_pack",
+      "kind": "opening",
+      "bidirectional": true,
+      "width": 3.6,
+      "height": 3.4,
+      "axis": "x",
+      "center": [
+        -13,
+        0,
+        3
+      ],
+      "locked": false,
+      "from": "receiving",
+      "to": "packing",
+      "start": [
+        -13,
+        0,
+        3.8
+      ],
+      "end": [
+        -13,
+        0,
+        2.2
+      ]
+    },
+    {
+      "id": "packing_store",
+      "kind": "opening",
+      "bidirectional": true,
+      "width": 3.6,
+      "height": 3.4,
+      "axis": "x",
+      "center": [
+        -13,
+        0,
+        -3
+      ],
+      "locked": false,
+      "from": "packing",
+      "to": "storage",
+      "start": [
+        -13,
+        0,
+        -2.2
+      ],
+      "end": [
+        -13,
+        0,
+        -3.8
+      ]
+    },
+    {
+      "id": "returns_store",
+      "kind": "opening",
+      "bidirectional": true,
+      "width": 3.6,
+      "height": 3.4,
+      "axis": "x",
+      "center": [
+        5.5,
+        0,
+        -3
+      ],
+      "locked": false,
+      "from": "returns",
+      "to": "storage",
+      "start": [
+        5.5,
+        0,
+        -2.2
+      ],
+      "end": [
+        5.5,
+        0,
+        -3.8
+      ]
+    },
+    {
+      "id": "returns_dispatch",
+      "kind": "opening",
+      "bidirectional": true,
+      "width": 3.6,
+      "height": 3.4,
+      "axis": "x",
+      "center": [
+        5.5,
+        0,
+        3
+      ],
+      "locked": false,
+      "from": "returns",
+      "to": "dispatch",
+      "start": [
+        5.5,
+        0,
+        2.2
+      ],
+      "end": [
+        5.5,
+        0,
+        3.8
+      ]
+    },
+    {
+      "id": "pack_returns",
+      "kind": "door",
+      "bidirectional": true,
+      "width": 1.6,
+      "height": 2.25,
+      "axis": "z",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "locked": false,
+      "from": "packing",
+      "to": "returns",
+      "start": [
+        -0.8,
+        0,
+        0
+      ],
+      "end": [
+        0.8,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "receive_dispatch",
+      "kind": "door",
+      "bidirectional": true,
+      "width": 1.6,
+      "height": 2.25,
+      "axis": "z",
+      "center": [
+        -4,
+        0,
+        6.5
+      ],
+      "locked": false,
+      "from": "receiving",
+      "to": "dispatch",
+      "start": [
+        -4.8,
+        0,
+        6.5
+      ],
+      "end": [
+        -3.2,
+        0,
+        6.5
+      ]
+    },
+    {
+      "id": "dispatch_corridor",
+      "kind": "door",
+      "bidirectional": true,
+      "width": 1.6,
+      "height": 2.25,
+      "axis": "z",
+      "center": [
+        10,
+        0,
+        7.4
+      ],
+      "locked": false,
+      "from": "dispatch",
+      "to": "corridor",
+      "start": [
+        9.2,
+        0,
+        7.4
+      ],
+      "end": [
+        10.8,
+        0,
+        7.4
+      ]
+    },
+    {
+      "id": "storage_corridor",
+      "kind": "door",
+      "bidirectional": true,
+      "width": 1.6,
+      "height": 2.25,
+      "axis": "z",
+      "center": [
+        10,
+        0,
+        -7.5
+      ],
+      "locked": false,
+      "from": "storage",
+      "to": "corridor",
+      "start": [
+        9.2,
+        0,
+        -7.5
+      ],
+      "end": [
+        10.8,
+        0,
+        -7.5
+      ]
+    },
+    {
+      "id": "corridor_office",
+      "kind": "door",
+      "bidirectional": true,
+      "width": 1.6,
+      "height": 2.25,
+      "axis": "z",
+      "center": [
+        13.2,
+        0,
+        -11
+      ],
+      "locked": false,
+      "from": "corridor",
+      "to": "office",
+      "start": [
+        12.399999999999999,
+        0,
+        -11
+      ],
+      "end": [
+        14.0,
+        0,
+        -11
+      ]
+    },
+    {
+      "id": "corridor_records",
+      "kind": "door",
+      "bidirectional": true,
+      "width": 1.6,
+      "height": 2.25,
+      "axis": "z",
+      "center": [
+        13.2,
+        0,
+        -5
+      ],
+      "locked": true,
+      "from": "corridor",
+      "to": "records",
+      "start": [
+        12.399999999999999,
+        0,
+        -5
+      ],
+      "end": [
+        14.0,
+        0,
+        -5
+      ]
+    },
+    {
+      "id": "corridor_break",
+      "kind": "door",
+      "bidirectional": true,
+      "width": 1.6,
+      "height": 2.25,
+      "axis": "z",
+      "center": [
+        13.2,
+        0,
+        1
+      ],
+      "locked": false,
+      "from": "corridor",
+      "to": "break",
+      "start": [
+        12.399999999999999,
+        0,
+        1
+      ],
+      "end": [
+        14.0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "corridor_utility",
+      "kind": "door",
+      "bidirectional": true,
+      "width": 1.6,
+      "height": 2.25,
+      "axis": "z",
+      "center": [
+        13.2,
+        0,
+        5.5
+      ],
+      "locked": false,
+      "from": "corridor",
+      "to": "utility",
+      "start": [
+        12.399999999999999,
+        0,
+        5.5
+      ],
+      "end": [
+        14.0,
+        0,
+        5.5
+      ]
+    },
+    {
+      "id": "yard_west",
+      "kind": "opening",
+      "bidirectional": true,
+      "width": 5.8,
+      "height": 4,
+      "axis": "x",
+      "center": [
+        -21,
+        0,
+        10
+      ],
+      "locked": false,
+      "from": "yard",
+      "to": "west",
+      "start": [
+        -21,
+        0,
+        10.8
+      ],
+      "end": [
+        -21,
+        0,
+        9.2
+      ]
+    },
+    {
+      "id": "yard_east",
+      "kind": "opening",
+      "bidirectional": true,
+      "width": 5.8,
+      "height": 4,
+      "axis": "x",
+      "center": [
+        21,
+        0,
+        10
+      ],
+      "locked": false,
+      "from": "yard",
+      "to": "east",
+      "start": [
+        21,
+        0,
+        10.8
+      ],
+      "end": [
+        21,
+        0,
+        9.2
+      ]
+    },
+    {
+      "id": "north_west",
+      "kind": "opening",
+      "bidirectional": true,
+      "width": 5.8,
+      "height": 4,
+      "axis": "x",
+      "center": [
+        -21,
+        0,
+        -14
+      ],
+      "locked": false,
+      "from": "west",
+      "to": "north",
+      "start": [
+        -21,
+        0,
+        -13.2
+      ],
+      "end": [
+        -21,
+        0,
+        -14.8
+      ]
+    },
+    {
+      "id": "north_east",
+      "kind": "opening",
+      "bidirectional": true,
+      "width": 5.8,
+      "height": 4,
+      "axis": "x",
+      "center": [
+        21,
+        0,
+        -14
+      ],
+      "locked": false,
+      "from": "east",
+      "to": "north",
+      "start": [
+        21,
+        0,
+        -13.2
+      ],
+      "end": [
+        21,
+        0,
+        -14.8
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "id": "player",
+      "room": "yard",
+      "position": [
+        -13,
+        0,
+        21
+      ],
+      "role": "player_start",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "有遮挡的收货入口起点"
+    },
+    {
+      "id": "buddy",
+      "room": "yard",
+      "position": [
+        -14.5,
+        0,
+        21
+      ],
+      "role": "buddy_start",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "玩家身侧起点"
+    },
+    {
+      "id": "entry_dock",
+      "room": "yard",
+      "position": [
+        -13,
+        0,
+        11.5
+      ],
+      "role": "entry",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "可步行选择的入口"
+    },
+    {
+      "id": "entry_staff",
+      "room": "yard",
+      "position": [
+        11.6,
+        0,
+        11.5
+      ],
+      "role": "entry",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "可步行选择的入口"
+    },
+    {
+      "id": "entry_service",
+      "room": "west",
+      "position": [
+        -20,
+        0,
+        -10.5
+      ],
+      "role": "entry",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "可步行选择的入口"
+    },
+    {
+      "id": "enemy_r1",
+      "room": "receiving",
+      "position": [
+        -16.6,
+        0,
+        6.8
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_r2",
+      "room": "receiving",
+      "position": [
+        -6,
+        0,
+        7.5
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_d1",
+      "room": "dispatch",
+      "position": [
+        1,
+        0,
+        5
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_d2",
+      "room": "dispatch",
+      "position": [
+        7,
+        0,
+        8
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_p1",
+      "room": "packing",
+      "position": [
+        -14,
+        0,
+        -1.5
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_p2",
+      "room": "packing",
+      "position": [
+        -7,
+        0,
+        -1.5
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_p3",
+      "room": "packing",
+      "position": [
+        -2,
+        0,
+        1
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_t1",
+      "room": "returns",
+      "position": [
+        7,
+        0,
+        -1.7
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_s1",
+      "room": "storage",
+      "position": [
+        -16,
+        0,
+        -12.7
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_s2",
+      "room": "storage",
+      "position": [
+        -8.5,
+        0,
+        -8
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_s3",
+      "room": "storage",
+      "position": [
+        -1,
+        0,
+        -12.5
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_s4",
+      "room": "storage",
+      "position": [
+        7.5,
+        0,
+        -8
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_s5",
+      "room": "storage",
+      "position": [
+        -8.5,
+        0,
+        -4.1
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_s6",
+      "room": "storage",
+      "position": [
+        7.5,
+        0,
+        -4.1
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_o",
+      "room": "office",
+      "position": [
+        14,
+        0,
+        -12.7
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_u",
+      "room": "utility",
+      "position": [
+        14,
+        0,
+        8.4
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_b",
+      "room": "break",
+      "position": [
+        14,
+        0,
+        -0.7
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "enemy_h",
+      "room": "records",
+      "position": [
+        14.6,
+        0,
+        -3.3
+      ],
+      "role": "hold",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "固定候选，默认据守，不加全图追击",
+      "behavior": "hold"
+    },
+    {
+      "id": "hostage_records",
+      "room": "records",
+      "position": [
+        15,
+        0,
+        -5
+      ],
+      "role": "objective",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "被扣留员工候选"
+    },
+    {
+      "id": "hostage_break",
+      "room": "break",
+      "position": [
+        15,
+        0,
+        2.7
+      ],
+      "role": "objective",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "被扣留员工候选"
+    },
+    {
+      "id": "evidence_office",
+      "room": "office",
+      "position": [
+        15.2,
+        0,
+        -10
+      ],
+      "role": "objective",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "物证接近点，盒子放专用台面",
+      "stand_position": [
+        16.8,
+        0,
+        -10.2
+      ]
+    },
+    {
+      "id": "evidence_returns",
+      "room": "returns",
+      "position": [
+        3,
+        0,
+        1.7
+      ],
+      "role": "objective",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "物证接近点，盒子放专用台面"
+    },
+    {
+      "id": "evidence_dispatch",
+      "room": "dispatch",
+      "position": [
+        2,
+        0,
+        5.5
+      ],
+      "role": "objective",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "物证接近点，盒子放专用台面"
+    },
+    {
+      "id": "extract",
+      "room": "yard",
+      "position": [
+        -18,
+        0,
+        21
+      ],
+      "role": "exit",
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "返回受控前场撤离"
+    }
+  ],
+  "routes": [
+    {
+      "id": "player_to_buddy",
+      "from": "player",
+      "to": "buddy"
+    },
+    {
+      "id": "player_to_entry_dock",
+      "from": "player",
+      "to": "entry_dock"
+    },
+    {
+      "id": "player_to_entry_staff",
+      "from": "player",
+      "to": "entry_staff"
+    },
+    {
+      "id": "player_to_entry_service",
+      "from": "player",
+      "to": "entry_service"
+    },
+    {
+      "id": "player_to_enemy_r1",
+      "from": "player",
+      "to": "enemy_r1"
+    },
+    {
+      "id": "player_to_enemy_r2",
+      "from": "player",
+      "to": "enemy_r2"
+    },
+    {
+      "id": "player_to_enemy_d1",
+      "from": "player",
+      "to": "enemy_d1"
+    },
+    {
+      "id": "player_to_enemy_d2",
+      "from": "player",
+      "to": "enemy_d2"
+    },
+    {
+      "id": "player_to_enemy_p1",
+      "from": "player",
+      "to": "enemy_p1"
+    },
+    {
+      "id": "player_to_enemy_p2",
+      "from": "player",
+      "to": "enemy_p2"
+    },
+    {
+      "id": "player_to_enemy_p3",
+      "from": "player",
+      "to": "enemy_p3"
+    },
+    {
+      "id": "player_to_enemy_t1",
+      "from": "player",
+      "to": "enemy_t1"
+    },
+    {
+      "id": "player_to_enemy_s1",
+      "from": "player",
+      "to": "enemy_s1"
+    },
+    {
+      "id": "player_to_enemy_s2",
+      "from": "player",
+      "to": "enemy_s2"
+    },
+    {
+      "id": "player_to_enemy_s3",
+      "from": "player",
+      "to": "enemy_s3"
+    },
+    {
+      "id": "player_to_enemy_s4",
+      "from": "player",
+      "to": "enemy_s4"
+    },
+    {
+      "id": "player_to_enemy_s5",
+      "from": "player",
+      "to": "enemy_s5"
+    },
+    {
+      "id": "player_to_enemy_s6",
+      "from": "player",
+      "to": "enemy_s6"
+    },
+    {
+      "id": "player_to_enemy_o",
+      "from": "player",
+      "to": "enemy_o"
+    },
+    {
+      "id": "player_to_enemy_u",
+      "from": "player",
+      "to": "enemy_u"
+    },
+    {
+      "id": "player_to_enemy_b",
+      "from": "player",
+      "to": "enemy_b"
+    },
+    {
+      "id": "player_to_enemy_h",
+      "from": "player",
+      "to": "enemy_h"
+    },
+    {
+      "id": "player_to_hostage_records",
+      "from": "player",
+      "to": "hostage_records"
+    },
+    {
+      "id": "player_to_hostage_break",
+      "from": "player",
+      "to": "hostage_break"
+    },
+    {
+      "id": "player_to_evidence_office",
+      "from": "player",
+      "to": "evidence_office"
+    },
+    {
+      "id": "player_to_evidence_returns",
+      "from": "player",
+      "to": "evidence_returns"
+    },
+    {
+      "id": "player_to_evidence_dispatch",
+      "from": "player",
+      "to": "evidence_dispatch"
+    },
+    {
+      "id": "player_to_extract",
+      "from": "player",
+      "to": "extract"
+    }
+  ],
+  "walls": [
+    {
+      "id": "south",
+      "axis": "x",
+      "fixed": 10,
+      "lo": -18,
+      "hi": 18,
+      "height": 6.6,
+      "thickness": 0.24
+    },
+    {
+      "id": "north",
+      "axis": "x",
+      "fixed": -14,
+      "lo": -18,
+      "hi": 18,
+      "height": 6.6,
+      "thickness": 0.24
+    },
+    {
+      "id": "west",
+      "axis": "z",
+      "fixed": -18,
+      "lo": -14,
+      "hi": 10,
+      "height": 6.6,
+      "thickness": 0.24
+    },
+    {
+      "id": "east",
+      "axis": "z",
+      "fixed": 18,
+      "lo": -14,
+      "hi": 10,
+      "height": 6.6,
+      "thickness": 0.24
+    },
+    {
+      "id": "storage_partition",
+      "axis": "x",
+      "fixed": -3,
+      "lo": -18,
+      "hi": 10,
+      "height": 3.6,
+      "thickness": 0.24
+    },
+    {
+      "id": "staging_partition",
+      "axis": "x",
+      "fixed": 3,
+      "lo": -18,
+      "hi": 10,
+      "height": 3.6,
+      "thickness": 0.24
+    },
+    {
+      "id": "pack_returns",
+      "axis": "z",
+      "fixed": 0,
+      "lo": -3,
+      "hi": 3,
+      "height": 3.6,
+      "thickness": 0.24
+    },
+    {
+      "id": "staging_separator",
+      "axis": "z",
+      "fixed": -4,
+      "lo": 3,
+      "hi": 10,
+      "height": 3.6,
+      "thickness": 0.24
+    },
+    {
+      "id": "warehouse_annex",
+      "axis": "z",
+      "fixed": 10,
+      "lo": -14,
+      "hi": 10,
+      "height": 6.6,
+      "thickness": 0.24
+    },
+    {
+      "id": "annex_corridor",
+      "axis": "z",
+      "fixed": 13.2,
+      "lo": -14,
+      "hi": 10,
+      "height": 3.25,
+      "thickness": 0.24
+    },
+    {
+      "id": "annex_-8",
+      "axis": "x",
+      "fixed": -8,
+      "lo": 13.2,
+      "hi": 18,
+      "height": 3.25,
+      "thickness": 0.24
+    },
+    {
+      "id": "annex_-2",
+      "axis": "x",
+      "fixed": -2,
+      "lo": 13.2,
+      "hi": 18,
+      "height": 3.25,
+      "thickness": 0.24
+    },
+    {
+      "id": "annex_4",
+      "axis": "x",
+      "fixed": 4,
+      "lo": 13.2,
+      "hi": 18,
+      "height": 3.25,
+      "thickness": 0.24
+    }
+  ],
+  "props": [
+    {
+      "id": "prop_000",
+      "kind": "pallet_rack",
+      "position": [
+        -14.2,
+        0,
+        -10.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_001",
+      "kind": "loaded_pallet",
+      "position": [
+        -14.2,
+        0,
+        -10.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_002",
+      "kind": "pallet_rack",
+      "position": [
+        -11.5,
+        0,
+        -10.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_003",
+      "kind": "loaded_pallet",
+      "position": [
+        -11.5,
+        0,
+        -10.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_004",
+      "kind": "pallet_rack",
+      "position": [
+        -5.7,
+        0,
+        -10.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_005",
+      "kind": "loaded_pallet",
+      "position": [
+        -5.7,
+        0,
+        -10.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_006",
+      "kind": "pallet_rack",
+      "position": [
+        -3,
+        0,
+        -10.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_007",
+      "kind": "loaded_pallet",
+      "position": [
+        -3,
+        0,
+        -10.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_008",
+      "kind": "pallet_rack",
+      "position": [
+        2.8,
+        0,
+        -10.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_009",
+      "kind": "loaded_pallet",
+      "position": [
+        2.8,
+        0,
+        -10.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_010",
+      "kind": "pallet_rack",
+      "position": [
+        5.5,
+        0,
+        -10.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_011",
+      "kind": "loaded_pallet",
+      "position": [
+        5.5,
+        0,
+        -10.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_012",
+      "kind": "pallet_rack",
+      "position": [
+        -14.2,
+        0,
+        -5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_013",
+      "kind": "loaded_pallet",
+      "position": [
+        -14.2,
+        0,
+        -5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_014",
+      "kind": "pallet_rack",
+      "position": [
+        -11.5,
+        0,
+        -5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_015",
+      "kind": "loaded_pallet",
+      "position": [
+        -11.5,
+        0,
+        -5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_016",
+      "kind": "pallet_rack",
+      "position": [
+        -5.7,
+        0,
+        -5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_017",
+      "kind": "loaded_pallet",
+      "position": [
+        -5.7,
+        0,
+        -5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_018",
+      "kind": "pallet_rack",
+      "position": [
+        -3,
+        0,
+        -5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_019",
+      "kind": "loaded_pallet",
+      "position": [
+        -3,
+        0,
+        -5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_020",
+      "kind": "pallet_rack",
+      "position": [
+        2.8,
+        0,
+        -5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_021",
+      "kind": "loaded_pallet",
+      "position": [
+        2.8,
+        0,
+        -5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_022",
+      "kind": "pallet_rack",
+      "position": [
+        5.5,
+        0,
+        -5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_023",
+      "kind": "loaded_pallet",
+      "position": [
+        5.5,
+        0,
+        -5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_024",
+      "kind": "pallet_boxes",
+      "position": [
+        -16,
+        0,
+        5.3
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_025",
+      "kind": "pallet_boxes",
+      "position": [
+        -9,
+        0,
+        8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_026",
+      "kind": "pallet_boxes",
+      "position": [
+        -6,
+        0,
+        4.7
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_027",
+      "kind": "pallet_boxes",
+      "position": [
+        1,
+        0,
+        8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_028",
+      "kind": "pallet_boxes",
+      "position": [
+        7.8,
+        0,
+        4.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_029",
+      "kind": "pallet_boxes",
+      "position": [
+        -16,
+        0,
+        -0.5
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_030",
+      "kind": "pallet_boxes",
+      "position": [
+        -7,
+        0,
+        1.7
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_031",
+      "kind": "pallet_boxes",
+      "position": [
+        2,
+        0,
+        -0.6
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_032",
+      "kind": "pallet_boxes",
+      "position": [
+        8,
+        0,
+        1.5
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_033",
+      "kind": "workbench",
+      "position": [
+        -15,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_034",
+      "kind": "workbench",
+      "position": [
+        -7,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_035",
+      "kind": "workbench",
+      "position": [
+        5,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_036",
+      "kind": "forklift",
+      "position": [
+        -9,
+        0,
+        5.4
+      ],
+      "yaw": 1.5707963267948966
+    },
+    {
+      "id": "prop_037",
+      "kind": "shipping_container",
+      "position": [
+        -2,
+        0,
+        17
+      ],
+      "yaw": 1.5707963267948966
+    },
+    {
+      "id": "prop_038",
+      "kind": "security_bollard",
+      "position": [
+        -13.0,
+        0,
+        13.5
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_039",
+      "kind": "security_bollard",
+      "position": [
+        -13.0,
+        0,
+        18
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_040",
+      "kind": "barrel_steel",
+      "position": [
+        -20,
+        0,
+        5
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_041",
+      "kind": "barrel_steel",
+      "position": [
+        -20,
+        0,
+        -2
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_042",
+      "kind": "barrel_steel",
+      "position": [
+        20,
+        0,
+        -4
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_043",
+      "kind": "barrel_steel",
+      "position": [
+        3,
+        0,
+        13.5
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_044",
+      "kind": "desk",
+      "position": [
+        16.8,
+        0,
+        -13.1
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_045",
+      "kind": "chair_office",
+      "position": [
+        16.8,
+        0,
+        -12
+      ],
+      "yaw": 3.141592653589793
+    },
+    {
+      "id": "prop_046",
+      "kind": "filing_cabinet",
+      "position": [
+        17,
+        0,
+        -9.2
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_047",
+      "kind": "monitor",
+      "position": [
+        16.8,
+        0.76,
+        -13.1
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_048",
+      "kind": "crate_big",
+      "position": [
+        16.5,
+        0,
+        -6.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_049",
+      "kind": "crate_big",
+      "position": [
+        16.5,
+        0,
+        -3.2
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_050",
+      "kind": "tool_cabinet",
+      "position": [
+        17,
+        0,
+        8.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_051",
+      "kind": "workbench",
+      "position": [
+        15.4,
+        0,
+        4.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_052",
+      "kind": "sofa",
+      "position": [
+        17.1,
+        0,
+        1
+      ],
+      "yaw": -1.5707963267948966
+    },
+    {
+      "id": "prop_053",
+      "kind": "water_cooler",
+      "position": [
+        14,
+        0,
+        3
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_054",
+      "kind": "hand_truck",
+      "position": [
+        -16.2,
+        0,
+        8.6
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_055",
+      "kind": "hand_truck",
+      "position": [
+        -8,
+        0,
+        8.5
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_056",
+      "kind": "hand_truck",
+      "position": [
+        8,
+        0,
+        8.5
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_057",
+      "kind": "hand_truck",
+      "position": [
+        14,
+        0,
+        -6.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_058",
+      "kind": "column",
+      "position": [
+        -16,
+        0,
+        -12
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_059",
+      "kind": "column",
+      "position": [
+        -16,
+        0,
+        -2
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_060",
+      "kind": "column",
+      "position": [
+        -16,
+        0,
+        8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_061",
+      "kind": "column",
+      "position": [
+        -8,
+        0,
+        -12
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_062",
+      "kind": "column",
+      "position": [
+        -8,
+        0,
+        -2
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_063",
+      "kind": "column",
+      "position": [
+        -8,
+        0,
+        8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_064",
+      "kind": "column",
+      "position": [
+        0,
+        0,
+        -12
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_065",
+      "kind": "column",
+      "position": [
+        0,
+        0,
+        -2
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_066",
+      "kind": "column",
+      "position": [
+        0,
+        0,
+        8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_067",
+      "kind": "column",
+      "position": [
+        8,
+        0,
+        -12
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_068",
+      "kind": "column",
+      "position": [
+        8,
+        0,
+        -2
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "prop_069",
+      "kind": "column",
+      "position": [
+        8,
+        0,
+        8
+      ],
+      "yaw": 0
+    }
+  ],
+  "seed": 20261023,
+  "design": {
+    "logistics": "U-flow",
+    "default_entry": "dock",
+    "simultaneous_threat_directions_target": 2,
+    "visual_status": "prototype_not_final_art",
+    "time_target_minutes": [
+      12,
+      20
+    ]
+  },
+  "wall_boxes": [
+    {
+      "id": "south_0",
+      "size": [
+        3.1999999999999993,
+        6.6,
+        0.24
+      ],
+      "position": [
+        -16.4,
+        3.3,
+        10
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "south_1",
+      "size": [
+        3.6000000000000014,
+        2.3999999999999995,
+        0.24
+      ],
+      "position": [
+        -13.0,
+        5.4,
+        10
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "south_2",
+      "size": [
+        22.0,
+        6.6,
+        0.24
+      ],
+      "position": [
+        -0.20000000000000018,
+        3.3,
+        10
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "south_3",
+      "size": [
+        1.6000000000000014,
+        4.35,
+        0.24
+      ],
+      "position": [
+        11.6,
+        4.425,
+        10
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "south_4",
+      "size": [
+        5.6,
+        6.6,
+        0.24
+      ],
+      "position": [
+        15.2,
+        3.3,
+        10
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "north_5",
+      "size": [
+        36,
+        6.6,
+        0.24
+      ],
+      "position": [
+        0.0,
+        3.3,
+        -14
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "west_6",
+      "size": [
+        0.24,
+        6.6,
+        2.6999999999999993
+      ],
+      "position": [
+        -18,
+        3.3,
+        -12.65
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "west_7",
+      "size": [
+        0.24,
+        4.35,
+        1.6000000000000014
+      ],
+      "position": [
+        -18,
+        4.425,
+        -10.5
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "west_8",
+      "size": [
+        0.24,
+        6.6,
+        19.7
+      ],
+      "position": [
+        -18,
+        3.3,
+        0.15000000000000036
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "east_9",
+      "size": [
+        0.24,
+        6.6,
+        24
+      ],
+      "position": [
+        18,
+        3.3,
+        -2.0
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "storage_partition_10",
+      "size": [
+        3.1999999999999993,
+        3.6,
+        0.24
+      ],
+      "position": [
+        -16.4,
+        1.8,
+        -3
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "storage_partition_11",
+      "size": [
+        3.6000000000000014,
+        0.20000000000000018,
+        0.24
+      ],
+      "position": [
+        -13.0,
+        3.5,
+        -3
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "storage_partition_12",
+      "size": [
+        14.899999999999999,
+        3.6,
+        0.24
+      ],
+      "position": [
+        -3.7499999999999996,
+        1.8,
+        -3
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "storage_partition_13",
+      "size": [
+        3.5999999999999996,
+        0.20000000000000018,
+        0.24
+      ],
+      "position": [
+        5.5,
+        3.5,
+        -3
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "storage_partition_14",
+      "size": [
+        2.7,
+        3.6,
+        0.24
+      ],
+      "position": [
+        8.65,
+        1.8,
+        -3
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "staging_partition_15",
+      "size": [
+        3.1999999999999993,
+        3.6,
+        0.24
+      ],
+      "position": [
+        -16.4,
+        1.8,
+        3
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "staging_partition_16",
+      "size": [
+        3.6000000000000014,
+        0.20000000000000018,
+        0.24
+      ],
+      "position": [
+        -13.0,
+        3.5,
+        3
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "staging_partition_17",
+      "size": [
+        14.899999999999999,
+        3.6,
+        0.24
+      ],
+      "position": [
+        -3.7499999999999996,
+        1.8,
+        3
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "staging_partition_18",
+      "size": [
+        3.5999999999999996,
+        0.20000000000000018,
+        0.24
+      ],
+      "position": [
+        5.5,
+        3.5,
+        3
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "staging_partition_19",
+      "size": [
+        2.7,
+        3.6,
+        0.24
+      ],
+      "position": [
+        8.65,
+        1.8,
+        3
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "pack_returns_20",
+      "size": [
+        0.24,
+        3.6,
+        2.2
+      ],
+      "position": [
+        0,
+        1.8,
+        -1.9
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "pack_returns_21",
+      "size": [
+        0.24,
+        1.35,
+        1.6
+      ],
+      "position": [
+        0,
+        2.925,
+        0.0
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "pack_returns_22",
+      "size": [
+        0.24,
+        3.6,
+        2.2
+      ],
+      "position": [
+        0,
+        1.8,
+        1.9
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "staging_separator_23",
+      "size": [
+        0.24,
+        3.6,
+        2.7
+      ],
+      "position": [
+        -4,
+        1.8,
+        4.35
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "staging_separator_24",
+      "size": [
+        0.24,
+        1.35,
+        1.5999999999999996
+      ],
+      "position": [
+        -4,
+        2.925,
+        6.5
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "staging_separator_25",
+      "size": [
+        0.24,
+        3.6,
+        2.7
+      ],
+      "position": [
+        -4,
+        1.8,
+        8.65
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "warehouse_annex_26",
+      "size": [
+        0.24,
+        6.6,
+        5.699999999999999
+      ],
+      "position": [
+        10,
+        3.3,
+        -11.15
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "warehouse_annex_27",
+      "size": [
+        0.24,
+        4.35,
+        1.6000000000000005
+      ],
+      "position": [
+        10,
+        4.425,
+        -7.5
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "warehouse_annex_28",
+      "size": [
+        0.24,
+        6.6,
+        13.3
+      ],
+      "position": [
+        10,
+        3.3,
+        -0.04999999999999982
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "warehouse_annex_29",
+      "size": [
+        0.24,
+        4.35,
+        1.6000000000000005
+      ],
+      "position": [
+        10,
+        4.425,
+        7.4
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "warehouse_annex_30",
+      "size": [
+        0.24,
+        6.6,
+        1.799999999999999
+      ],
+      "position": [
+        10,
+        3.3,
+        9.100000000000001
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "annex_corridor_31",
+      "size": [
+        0.24,
+        3.25,
+        2.1999999999999993
+      ],
+      "position": [
+        13.2,
+        1.625,
+        -12.9
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "annex_corridor_32",
+      "size": [
+        0.24,
+        1.0,
+        1.6000000000000014
+      ],
+      "position": [
+        13.2,
+        2.75,
+        -11.0
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "annex_corridor_33",
+      "size": [
+        0.24,
+        3.25,
+        4.3999999999999995
+      ],
+      "position": [
+        13.2,
+        1.625,
+        -8.0
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "annex_corridor_34",
+      "size": [
+        0.24,
+        1.0,
+        1.5999999999999996
+      ],
+      "position": [
+        13.2,
+        2.75,
+        -5.0
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "annex_corridor_35",
+      "size": [
+        0.24,
+        3.25,
+        4.4
+      ],
+      "position": [
+        13.2,
+        1.625,
+        -2.0
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "annex_corridor_36",
+      "size": [
+        0.24,
+        1.0,
+        1.6
+      ],
+      "position": [
+        13.2,
+        2.75,
+        1.0
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "annex_corridor_37",
+      "size": [
+        0.24,
+        3.25,
+        2.9000000000000004
+      ],
+      "position": [
+        13.2,
+        1.625,
+        3.25
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "annex_corridor_38",
+      "size": [
+        0.24,
+        1.0,
+        1.5999999999999996
+      ],
+      "position": [
+        13.2,
+        2.75,
+        5.5
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "annex_corridor_39",
+      "size": [
+        0.24,
+        3.25,
+        3.7
+      ],
+      "position": [
+        13.2,
+        1.625,
+        8.15
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "annex_-8_40",
+      "size": [
+        4.800000000000001,
+        3.25,
+        0.24
+      ],
+      "position": [
+        15.6,
+        1.625,
+        -8
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "annex_-2_41",
+      "size": [
+        4.800000000000001,
+        3.25,
+        0.24
+      ],
+      "position": [
+        15.6,
+        1.625,
+        -2
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    },
+    {
+      "id": "annex_4_42",
+      "size": [
+        4.800000000000001,
+        3.25,
+        0.24
+      ],
+      "position": [
+        15.6,
+        1.625,
+        4
+      ],
+      "material": "wall",
+      "surface": "concrete"
+    }
+  ]
+}
