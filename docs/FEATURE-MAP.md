@@ -33,3 +33,8 @@
 | #54（Draft） | UI 风格重做；主页「行动选择卡」（地图+玩法 / 难度 / 时段） | 主菜单、暂停、结算、HUD | `start-game.bat` |
 
 另有 `start-lab.bat`（通用实验室入口，用途未核对）。
+
+
+### PR56 P25（WIP，未并入 main）
+
+训练 → 战术练习 →「队友 · 待命 / 归队 / 占区（独立场景）」；真实队友与烘焙导航，观察实际执行而非按键记账。单独入口 `scenes/flow/training_buddy.tscn`。仅三个基础命令；破门/协同投掷/上铐未在此教授。边界与原始验证见 [P25](qa/training-buddy-p25/README.md)。

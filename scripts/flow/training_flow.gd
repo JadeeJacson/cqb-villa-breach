@@ -198,11 +198,16 @@ func _tactics_tick() -> void:
 
 func _tactical_menu() -> void:
     stage = Stage.INTRO
-    _modal("战术练习 / 可单独选择","姿态练习使用正式玩家的真实姿态与灯光；投掷物练习使用正式库存、出手动画、实体投掷物与引信。不会补弹、免伤或写入生涯。队友命令暂不在本练习内。")
+    _modal("战术练习 / 可单独选择","姿态练习使用正式玩家的真实姿态与灯光；投掷物练习使用正式库存、出手动画、实体投掷物与引信。不会补弹、免伤或写入生涯。队友基础命令可进入独立安全训练场；新场景初始化库存，不继承靶场进度。")
     _button("蹲伏 / 侧倾 / 夜视 / 手电",start_tactics)
     _button("闪光与破片 · 实际投掷",start_throwing)
+    _button("队友 · 待命 / 归队 / 占区（独立场景）",start_buddy)
     _button("返回训练选择",_intro)
     _button("行动简报",briefing)
+
+func start_buddy() -> void:
+    get_tree().paused = false
+    get_tree().change_scene_to_file("res://scenes/flow/training_buddy.tscn")
 
 func start_throwing() -> void:
     start_practice(false)

@@ -18,7 +18,7 @@ func _run() -> void:
     var initial_flash: int = manager.flash_count
     var initial_frag: int = manager.frag_count
     scene._tactical_menu()
-    check(scene.actions.get_child_count() == 4 and get_tree().paused,"reachable tactics choice modal")
+    check(scene.actions.get_child_count() == 5 and get_tree().paused,"reachable tactics choice modal includes independent buddy entry")
     scene.start_throwing()
     await _frames(5)
     check(scene.throwing_active and scene.throwing_lesson.step == 0,"idle does not complete throw")
