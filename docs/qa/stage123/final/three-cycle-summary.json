@@ -1,0 +1,47 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "timing": "offline fixed-fps60; not realtime",
+  "requested": [
+    "play_full_mission",
+    "verify_live_replay",
+    "verify_training_flow"
+  ],
+  "suites": [
+    {
+      "suite": "play_full_mission",
+      "passed": true,
+      "checks": 27,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 409.99,
+      "log": "play_full_mission.log",
+      "sha256": "950271329417d14f8c3aada9d74f480dfc60ccc166defbe5cde712980d6d5094"
+    },
+    {
+      "suite": "verify_live_replay",
+      "passed": true,
+      "checks": 255,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 11.85,
+      "log": "verify_live_replay.log",
+      "sha256": "67072fc402b2472384e731680330b1d2db283f45d31a22a4d611fe8e7540c3b5"
+    },
+    {
+      "suite": "verify_training_flow",
+      "passed": true,
+      "checks": 27,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "seconds": 12.55,
+      "log": "verify_training_flow.log",
+      "sha256": "82ce2b26f6e20f7ad57f78f69f4ac653bae7807ae79e28d73f9d3d56b659b4ff"
+    }
+  ]
+}

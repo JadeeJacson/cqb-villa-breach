@@ -1,0 +1,113 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "timing": "offline fixed-fps60; not realtime",
+  "requested": [
+    "verify_training_flow",
+    "verify_training_tactics_live",
+    "verify_training_buddy_door_live",
+    "verify_training_buddy_live",
+    "verify_training_layout",
+    "verify_training_throwing_live",
+    "verify_training_briefing"
+  ],
+  "suites": [
+    {
+      "suite": "verify_training_flow",
+      "passed": true,
+      "checks": 27,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 8.83,
+      "log": "verify_training_flow.log",
+      "sha256": "82ce2b26f6e20f7ad57f78f69f4ac653bae7807ae79e28d73f9d3d56b659b4ff"
+    },
+    {
+      "suite": "verify_training_tactics_live",
+      "passed": true,
+      "checks": 33,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 4.57,
+      "log": "verify_training_tactics_live.log",
+      "sha256": "ff2e8d86ae77681c33a61f87d516fae74883079cc967eb12be2b9185aab21b8c"
+    },
+    {
+      "suite": "verify_training_buddy_door_live",
+      "passed": true,
+      "checks": 72,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 5.22,
+      "log": "verify_training_buddy_door_live.log",
+      "sha256": "6b66e0e3d88e314c2e9e0890d3037a3bf7a54df2fb6f938e851c710f94301e94"
+    },
+    {
+      "suite": "verify_training_buddy_live",
+      "passed": true,
+      "checks": 62,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 5.88,
+      "log": "verify_training_buddy_live.log",
+      "sha256": "2902b8e34240e484eeffff6df367fbf1c4ac9afff1056e534c6f0466cbacaed2"
+    },
+    {
+      "suite": "verify_training_layout",
+      "passed": true,
+      "checks": 146,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 3.53,
+      "log": "verify_training_layout.log",
+      "sha256": "6f90df67ed8a6c7a10b67dbe23943d9d4855cee7cc3279f03a7f2cf61668a2d5"
+    },
+    {
+      "suite": "verify_training_throwing_live",
+      "passed": true,
+      "checks": 31,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 4.93,
+      "log": "verify_training_throwing_live.log",
+      "sha256": "ae7ff3502640b4d1406bb9ec3e00b5c1d54f92e007181e12b9fbc85eb439afd7"
+    },
+    {
+      "suite": "verify_training_briefing",
+      "passed": true,
+      "checks": 291,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 3.53,
+      "log": "verify_training_briefing.log",
+      "sha256": "a77bd764550c954451078515ab82faca117324c38c4e6b769fb0182df37ae242"
+    }
+  ]
+}

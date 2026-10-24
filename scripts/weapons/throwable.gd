@@ -3,6 +3,8 @@ extends RigidBody3D
 const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 ## 投掷物：闪光弹（1.7s 起爆，致盲视野内敌人+玩家）/ 破片雷（2.1s，范围伤害）。
 
+signal detonated(projectile: Throwable)
+
 var instigator: Node3D = null   # 出手时绑定；敌人/搭档的破片不能记在玩家账上
 var kind := "flash"              # "flash" / "frag"
 var launch_dir := Vector3.ZERO
@@ -66,6 +68,8 @@ func _detonate() -> void:
         AudioManager.play_3d("explosion", pos, 3.0, 1.0, 80.0)
         Effects.explosion(pos, false)
         _frag_damage(pos)
+    # Identity-bearing notification follows actual effects/damage, not an input tap.
+    detonated.emit(self)
     queue_free()
 
 

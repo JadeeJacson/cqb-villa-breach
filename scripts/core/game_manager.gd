@@ -13,6 +13,7 @@ const Scenarios = preload("res://scripts/world/scenarios.gd")
 var director = null
 
 var is_running := false
+var _finished := true         # one result/rank per begun round, including duplicate signals
 var elapsed := 0.0
 var enemy_total := 0
 var kills := 0
@@ -52,6 +53,11 @@ func _ready() -> void:
 
 
 func begin(total: int, hostages: int = 0, evidences: int = 0) -> void:
+    # Cancel any delayed death finalizer from the previous round before reset.
+    if GameState.slowmo_done.is_connected(_on_player_died_slowmo):
+        GameState.slowmo_done.disconnect(_on_player_died_slowmo)
+    _pending_lose_cause = ""
+    _finished = false
     enemy_total = total
     kills = 0
     surrenders = 0
@@ -140,7 +146,9 @@ func _on_player_died() -> void:
 
 
 func _on_player_died_slowmo() -> void:
-    if not is_instance_valid(self):
+    if GameState.slowmo_done.is_connected(_on_player_died_slowmo):
+        GameState.slowmo_done.disconnect(_on_player_died_slowmo)
+    if _finished or is_running:
         return
     _finish(false)
 
@@ -262,7 +270,15 @@ func active_par() -> Array:
 
 
 func _finish(won: bool) -> void:
+    if _finished:
+        return
+    # Seal before dispatch: subscribers may emit another completion synchronously.
+    _finished = true
     is_running = false
+    _pending_win = false
+    _pending_lose = false
+    if GameState.slowmo_done.is_connected(_on_player_died_slowmo):
+        GameState.slowmo_done.disconnect(_on_player_died_slowmo)
     var reason := ""
     if not won:
         # 显式原因优先（装置起爆、卡车开走这类是"这局的目标砸了"），

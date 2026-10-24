@@ -1,0 +1,26 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/cqb-restored",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "verify",
+      "passed": false,
+      "checks": 738,
+      "failed": 15,
+      "exit_code": 15,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [
+        "exit=15",
+        "failure_line",
+        "assertions_failed=15",
+        "checks=738/minimum=802"
+      ],
+      "seconds": 251.0,
+      "log": "verify.log",
+      "sha256": "bf99680759e65d1163c44171dddefa39f1f034d454e04a3b7d87dd1be2df0fe5",
+      "villa_mode": "legacy"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+test_default_retains_full_compatibility_count (test_visual_lifecycle_runner.LifecycleGate.test_default_retains_full_compatibility_count) ... ok
+test_duplicate_marker (test_visual_lifecycle_runner.LifecycleGate.test_duplicate_marker) ... ok
+test_engine_errors (test_visual_lifecycle_runner.LifecycleGate.test_engine_errors) ... ok
+test_failure (test_visual_lifecycle_runner.LifecycleGate.test_failure) ... ok
+test_failure_without_nonzero_marker (test_visual_lifecycle_runner.LifecycleGate.test_failure_without_nonzero_marker) ... ok
+test_good_lifecycle (test_visual_lifecycle_runner.LifecycleGate.test_good_lifecycle) ... ok
+test_missing_marker (test_visual_lifecycle_runner.LifecycleGate.test_missing_marker) ... ok
+test_nonzero (test_visual_lifecycle_runner.LifecycleGate.test_nonzero) ... ok
+test_partial (test_visual_lifecycle_runner.LifecycleGate.test_partial) ... ok
+test_timeout (test_visual_lifecycle_runner.LifecycleGate.test_timeout) ... ok
+test_unexpected_count (test_visual_lifecycle_runner.LifecycleGate.test_unexpected_count) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK

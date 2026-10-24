@@ -1,0 +1,18 @@
+test_dirty_source_rejected (test_windows_build.WindowsBuildTests.test_dirty_source_rejected) ... ok
+test_engine_errors_override_exit_zero (test_windows_build.WindowsBuildTests.test_engine_errors_override_exit_zero) ... ok
+test_missing_project_records_failure_not_success (test_windows_build.WindowsBuildTests.test_missing_project_records_failure_not_success) ... ok
+test_output_inside_project_rejected (test_windows_build.WindowsBuildTests.test_output_inside_project_rejected) ... ok
+test_presets_keep_web_and_add_windows (test_windows_build.WindowsBuildTests.test_presets_keep_web_and_add_windows) ... ok
+test_reconstructed_directory_not_release_source (test_windows_build.WindowsBuildTests.test_reconstructed_directory_not_release_source) ... ok
+test_reject_corrupt_headers_and_missing_pack (test_windows_build.WindowsBuildTests.test_reject_corrupt_headers_and_missing_pack) ... ok
+test_reject_invalid_preset (test_windows_build.WindowsBuildTests.test_reject_invalid_preset) ... ok
+test_reject_missing_truncated_and_symlink (test_windows_build.WindowsBuildTests.test_reject_missing_truncated_and_symlink) ... ok
+test_stale_output_rejected (test_windows_build.WindowsBuildTests.test_stale_output_rejected) ... ok
+test_timeout_is_failure (test_windows_build.WindowsBuildTests.test_timeout_is_failure) ... ok
+test_valid_synthetic_header (test_windows_build.WindowsBuildTests.test_valid_synthetic_header) ... ok
+test_warnings_retained (test_windows_build.WindowsBuildTests.test_warnings_retained) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.012s
+
+OK

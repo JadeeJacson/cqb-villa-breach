@@ -879,5 +879,6 @@ func _on_throw_changed(kind: String, phase: String, reason: String) -> void:
     var reasons := {"no_ammo": "弹药不足", "weapon_busy": "武器操作中", "scene_not_ready": "场景未就绪",
         "no_release_clearance": "出手空间不足", "player_dead": "玩家倒地"}
     if phase == "prepare": notify(label + " · 拔销")
+    elif phase == "release": notify(label + " · 已出手")
     elif phase in ["failed", "rejected"]:
         notify(label + " · " + String(reasons.get(reason, reason)), true)

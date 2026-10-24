@@ -1,0 +1,74 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[BUDDY-TRAINING-OK] load existing real squad entry
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+[BUDDY-TRAINING-OK] basic squad navigation ready
+[BUDDY-TRAINING-OK] door exercise reachable through real visible button
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[BUDDY-TRAINING-OK] real door navigation finishes within budget
+[BUDDY-TRAINING-OK] production actors and hinge door, no fixture
+[BUDDY-TRAINING-OK] independent safe arena has no enemies or hostages
+[BUDDY-TRAINING-OK] intro discloses actual danger and waits for choice
+[BUDDY-TRAINING-OK] door intro: modal inside viewport design frame
+[BUDDY-TRAINING-OK] door intro: heading and wrapped body contained
+[BUDDY-TRAINING-OK] door intro: body fits actual wrapped text
+[BUDDY-TRAINING-OK] door intro: button contained without overlap 开始破门与投掷实操
+[BUDDY-TRAINING-OK] door intro: button contained without overlap 返回基础队友训练
+[BUDDY-TRAINING-OK] door intro: button contained without overlap 返回训练选择
+[BUDDY-TRAINING-OK] idle cannot complete breach
+[BUDDY-TRAINING-OK] practice prompt stays inside design frame
+[BUDDY-TRAINING-OK] practice prompt clears real HUD objectives, timer and center interaction
+[BUDDY-TRAINING-OK] full real instruction fits allocated height
+[BUDDY-TRAINING-OK] breach instruction uses actual mapped key
+[BUDDY-TRAINING-OK] wrong real HOLD cannot complete breach
+[BUDDY-TRAINING-OK] foreign actor completion cannot forge breach
+[BUDDY-TRAINING-OK] real Player key starts actual Buddy breach
+[BUDDY-TRAINING-OK] accepted/executing is not physical completion
+[BUDDY-TRAINING-OK] pause freezes real navigation, door and observer
+[BUDDY-TRAINING-OK] actual approaching and opening completes breach
+[BUDDY-TRAINING-OK] Buddy moved physically and door actually opened
+[BUDDY-TRAINING-OK] actual breach emitted completed lifecycle
+[BUDDY-TRAINING-FAIL] between-exercise reset explicitly disclosed
+[BUDDY-TRAINING-OK] door preparation: modal inside viewport design frame
+[BUDDY-TRAINING-OK] door preparation: heading and wrapped body contained
+[BUDDY-TRAINING-OK] door preparation: body fits actual wrapped text
+[BUDDY-TRAINING-OK] door preparation: button contained without overlap 关闭训练门 · 继续开缝投掷
+[BUDDY-TRAINING-OK] door preparation: button contained without overlap 返回基础队友训练
+[BUDDY-TRAINING-OK] door preparation: button contained without overlap 返回训练选择
+[BUDDY-TRAINING-OK] normal animated door close prepares throws
+[BUDDY-TRAINING-FAIL] training reset closes real leaf without resupply
+[BUDDY-TRAINING-FAIL] real early reassignment cancels unfinished flash evidence
+[BUDDY-TRAINING-OK] real Buddy releases physical flash through real gap
+[BUDDY-TRAINING-OK] actual Buddy-owned production flash identity tracked
+[BUDDY-TRAINING-FAIL] actual Buddy flash inventory decremented exactly once
+[BUDDY-TRAINING-OK] foreign entity detonation cannot skip fuse
+[BUDDY-TRAINING-OK] pause freezes actual Buddy flash fuse and progress
+[BUDDY-TRAINING-OK] same real flash detonation advances to frag
+[BUDDY-TRAINING-OK] flash freed by normal physical lifecycle
+[BUDDY-TRAINING-OK] frag instruction uses actual mapped key
+[BUDDY-TRAINING-OK] actual Buddy releases production frag through gap
+[BUDDY-TRAINING-OK] actual Buddy-owned frag identity tracked
+[BUDDY-TRAINING-FAIL] each real throw consumes its own inventory
+[BUDDY-TRAINING-OK] same real frag detonates before completion
+[BUDDY-TRAINING-OK] safe completion modal only after real detonation
+[BUDDY-TRAINING-OK] normal safe-route exercise needs no invulnerability
+[BUDDY-TRAINING-OK] completion does not claim untested hostage or cuff tactics
+[BUDDY-TRAINING-OK] door completion: modal inside viewport design frame
+[BUDDY-TRAINING-OK] door completion: heading and wrapped body contained
+[BUDDY-TRAINING-OK] door completion: body fits actual wrapped text
+[BUDDY-TRAINING-OK] door completion: button contained without overlap 重练（正常关门，不补库存）
+[BUDDY-TRAINING-OK] door completion: button contained without overlap 返回基础队友训练
+[BUDDY-TRAINING-OK] door completion: button contained without overlap 返回训练选择
+[BUDDY-TRAINING-OK] entire live exercise awards no career or records
+[BUDDY-TRAINING-FAIL] retry observer resets without inventory restoration
+[BUDDY-TRAINING-OK] retry never teleports Player
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[BUDDY-TRAINING-OK] return restores original training scene
+[BUDDY-TRAINING-OK] return releases actual Buddy and scoped signal bindings
+[BUDDY-TRAINING-OK] return still awards nothing
+[BUDDY-TRAINING-OK] teardown frees production squad
+[TRAINING-BUDDY-DOOR-LIVE-DONE] checks=64 failures=6

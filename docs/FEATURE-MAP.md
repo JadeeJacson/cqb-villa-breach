@@ -151,3 +151,17 @@ Enemy/Buddy真实移动与自动正式任务操作员均增加受限楼梯前跳
 原始日志与范围：`docs/qa/weapon-integration-2026-10-24/`；合并与回退：[武器入库记录](WEAPON-INTEGRATION-CLOSEOUT-20261024.md)。
 
 本轮模型已通过#60、#66普通合并入库；CS01动作以#86干净整合替代#70冲突路径。最新证据与未完成项见`docs/qa/weapon-integration-2026-10-24/cs01-fps/FINAL-PORT.md`；是否合并及准确SHA以PR状态为准。合并仍为WIP，不代表成品验收。
+
+### PR56 P25（WIP，未并入 main）
+
+训练 → 战术练习 →「队友 · 待命 / 归队 / 占区（独立场景）」；真实队友与烘焙导航，观察实际执行而非按键记账。单独入口 `scenes/flow/training_buddy.tscn`。仅三个基础命令；破门/协同投掷/上铐未在此教授。边界与原始验证见 [P25](qa/training-buddy-p25/README.md)。
+
+
+### PR56 P26（WIP，未并入 main）
+
+基础队友训练介绍页 →「破门与开缝投掷（独立场景）」；入口 `scenes/flow/training_buddy_door.tscn`。真实命令、导航、门开度、队友自身库存和实体起爆；不是按键即完成。正常训练门复位明确披露。上铐、人质安全/战斗协同未由此教学验收。见 [P26原始记录](qa/training-buddy-door-p26/README.md)。
+
+
+## P27 教学收尾 / 整局视觉回放
+
+队友上铐实操、整局分片存盘、独立回放库与视图模型已接入并通过影响面测试。开关默认关/高开销；视觉中性照明无音频，非全声画或目标硬件验收。详见 [P27证据](qa/teaching-replay-p27/README.md)。main整合尚待GitHub实际确认，不标作已合并。

@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[FULL-OK] load production training scene
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[FULL-OK] training constructed
+[FULL-OK] intro safely pauses real player
+[FULL-OK] training reuses real production mechanisms
+[FULL-OK] passive target explicitly has autonomous AI disabled
+[FULL-OK] no scoring manager in training
+[FULL-OK] guided practice resumes real player
+[FULL-OK] actual movement, not Next button, completes first lesson
+[FULL-OK] actual production weapon fires
+[FULL-OK] real ammo consumed and real hit registered
+[FULL-OK] real hit advances lesson
+[FULL-OK] actual reload completion advances lesson
+[FULL-OK] actual moving door opens
+[FULL-OK] actual rescue advances lesson
+[FULL-OK] actual collected evidence reaches briefing
+[FULL-OK] practice did not alter career/records/ranks
+[FULL-OK] selected mission and equipment context not overwritten
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[FULL-OK] reset returns to fresh introduction
+[FULL-OK] actual Esc handler pauses free range
+[FULL-OK] resume preserves free-range mode
+ERROR: Mission build failed: exterior_dependency_changed
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _show_build_failure (res://scripts/main.gd:385)
+       [1] _ready (res://scripts/main.gd:52)
+[FULL-FAIL] return to actual formal main menu
+SCRIPT ERROR: Invalid access to property or key 'menu' on a base object of type 'Nil'.
+          at: _run (res://tests/villa_round2/verify_training_flow.gd:82)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/villa_round2/verify_training_flow.gd:82)
+              [1] ready_scene (res://tests/villa_round2/verify_full_mission.gd:24)

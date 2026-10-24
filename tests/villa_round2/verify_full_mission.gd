@@ -42,6 +42,9 @@ func _run() -> void:
         check(floors.size()==3,"enemy placements span B1/1F/2F")
         check(scene.hostage_count==2 and scene.evidence_count==3,"two hostages and three floor evidence objects")
         var r: Dictionary=scene.director.row
+        var preparation: Dictionary=preload("res://scripts/flow/training_briefing.gd").describe(0,op,GameState.diff_name(),GameState.variant_name(),GameState.bound_key_text("interact"))
+        check(preparation.row.brief_head==r.brief_head,"preparation objective equals actual production director")
+        check(preparation.row.rule==r.rule,"preparation completion rule equals actual production director")
         check(r.exfil.center==B.point(scene,"service.front"),"exfil uses current source anchor")
         check(r.hold.center==B.point(scene,"probe.living"),"hold uses current source anchor")
         check(r.charge.center==B.point(scene,"m1.lounge"),"charge uses current source anchor")

@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Invalid access to property or key 'R4_world_jump_mm' on a base object of type 'Dictionary'.
+          at: full_reload (res://tests/verify_fps_reload.gd:167)
+          GDScript backtrace (most recent call first):
+              [0] full_reload (res://tests/verify_fps_reload.gd:167)
+              [1] run (res://tests/verify_fps_reload.gd:33)
+SCRIPT ERROR: Invalid access to property or key 'reload' on a base object of type 'Dictionary'.
+          at: cancels (res://tests/verify_fps_reload.gd:190)
+          GDScript backtrace (most recent call first):
+              [0] cancels (res://tests/verify_fps_reload.gd:190)
+              [1] run (res://tests/verify_fps_reload.gd:34)
+SCRIPT ERROR: Invalid access to property or key 'reload' on a base object of type 'Dictionary'.
+          at: pause_resume (res://tests/verify_fps_reload.gd:215)
+          GDScript backtrace (most recent call first):
+              [0] pause_resume (res://tests/verify_fps_reload.gd:215)
+              [1] run (res://tests/verify_fps_reload.gd:35)
+FPS_RELOAD_DONE {"checks":1001,"failed":7,"request_failures":0,"solver_failures":[]}
+FAIL gates file present 
+FAIL 60Hz events in order once ["mag_release", "mag_stow", "mag_draw", "mag_seat", "reload_end"]
+FAIL 30Hz events in order once ["mag_release", "mag_stow", "mag_draw", "mag_seat", "reload_end"]
+FAIL 20Hz events in order once ["mag_release", "mag_stow", "mag_draw", "mag_seat", "reload_end"]
+FAIL 10Hz events in order once ["mag_release", "mag_stow", "mag_draw", "mag_seat", "reload_end"]
+FAIL 4Hz events in order once ["mag_release", "mag_stow", "mag_draw", "mag_seat", "reload_end"]
+FAIL 1Hz events in order once ["mag_release", "mag_stow", "mag_draw", "mag_seat", "reload_end"]

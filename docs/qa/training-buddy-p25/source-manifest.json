@@ -1,0 +1,14 @@
+{
+  "scripts/flow/training_buddy.gd": "79f291b64f0e98e21b2d9990f4482b14aa31bba9c8276950165f304db7e296cd",
+  "scripts/flow/training_buddy_lesson.gd": "e6bfec1ed3a2885dc82c315b5c78e0c165adfc5461e0cdcfd54ea1acdc5026d2",
+  "scenes/flow/training_buddy.tscn": "9dd28256e6e7d4654e8cbc3f749abf5920f1df0806a9549c4df7253fb4a1e710",
+  "scripts/flow/training_flow.gd": "c7f98023fccdd9dcfcc650ba9810757399b9beeff8443689840ce2285339c74e",
+  "tests/villa_round2/verify_training_buddy_live.gd": "e69d1d95a29064c48fe86f63b08aa14e74a7c446ca9589388abd669ecdf6576c",
+  "tests/villa_round2/verify_training_buddy_live.tscn": "2279e1c706e4a4c261e49bab83a7886eb178c91bc0a7fa5dbb89c0a1ff438ec0",
+  "tests/villa_round2/verify_training_throwing_live.gd": "e2a2951e7db1d4183252c834b9bb2e241299c93a62ddb6b218e5e7c0608407b3",
+  "tests/compile_probe.gd": "7d209119c683a7377022746e4c73a37c6125bec81af8381a86ddaf642a05c541",
+  "tests/run_villa_round2.py": "639f300f8a762b4dcc9ebb168cdaf8d6d2f668f6fc650c31f7081a91133717ba",
+  "scripts/flow/training_buddy.gd.uid": "ebc1575bafb4f36a10ed99c039079b0647ad82418ee9591e97b6c3ea10a57106",
+  "scripts/flow/training_buddy_lesson.gd.uid": "d36da3c13b0db388864efe58bdacce7ddda92ab3610cfe759e499f132188d69a",
+  "tests/villa_round2/verify_training_buddy_live.gd.uid": "3fefd3769cb7c3c31682c97aa20ba9eb4f94ef022d2d3953879aa33164fdd2fc"
+}

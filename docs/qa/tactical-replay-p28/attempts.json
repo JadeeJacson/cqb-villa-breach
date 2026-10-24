@@ -1,0 +1,464 @@
+[
+  {
+    "path": "complete/compile.log",
+    "archive": "attempts/complete/compile.log.gz.base64",
+    "sha256": "06ad7ae779fd921d2a87c3f984e9327ab9bc3df57e9220d31a4f4c42e95c94af",
+    "bytes": 5185
+  },
+  {
+    "path": "complete/import.log",
+    "archive": "attempts/complete/import.log.gz.base64",
+    "sha256": "1f6afb48483d4997cd847c536fbb5ab3c08008392a93a71193c35c4da347bca3",
+    "bytes": 1294
+  },
+  {
+    "path": "complete/summary.json",
+    "archive": "attempts/complete/summary.json.gz.base64",
+    "sha256": "bb6bf7d55133a233c4642445c9ec07bcbcf93cff88a10ee80e366fd0f4dadf44",
+    "bytes": 1479
+  },
+  {
+    "path": "complete/tactical_replay.log",
+    "archive": "attempts/complete/tactical_replay.log.gz.base64",
+    "sha256": "57adcc58f30402a075a9505580504c81e2aecfe47e1d5ef019e9db358be4185c",
+    "bytes": 8492
+  },
+  {
+    "path": "complete/ui.log",
+    "archive": "attempts/complete/ui.log.gz.base64",
+    "sha256": "9f8d5feb0438a4866476b222b148afdfe1620e93cbd4bad5c2829505851a10ae",
+    "bytes": 1459
+  },
+  {
+    "path": "complete-run.log",
+    "archive": "attempts/complete-run.log.gz.base64",
+    "sha256": "47f3dcc6d4891df8901f01452a68a89c5527a67122799ad55395ac1319d6821e",
+    "bytes": 1000
+  },
+  {
+    "path": "complete-verify_live_replay.exit",
+    "archive": "attempts/complete-verify_live_replay.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "complete-verify_live_replay.log",
+    "archive": "attempts/complete-verify_live_replay.log.gz.base64",
+    "sha256": "452a02d860920463bf2e04b9584b930de6e733d54389c4ccbfa5e659dd4b0c0a",
+    "bytes": 15966
+  },
+  {
+    "path": "complete-verify_replay_session.exit",
+    "archive": "attempts/complete-verify_replay_session.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "complete-verify_replay_session.log",
+    "archive": "attempts/complete-verify_replay_session.log.gz.base64",
+    "sha256": "e029df8dc48bf09b0f79b0ff3bf866b67ab38a35a0200a0788b80f4cdde7734e",
+    "bytes": 118
+  },
+  {
+    "path": "complete.exit",
+    "archive": "attempts/complete.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "final/compile.log",
+    "archive": "attempts/final/compile.log.gz.base64",
+    "sha256": "06ad7ae779fd921d2a87c3f984e9327ab9bc3df57e9220d31a4f4c42e95c94af",
+    "bytes": 5185
+  },
+  {
+    "path": "final/import.log",
+    "archive": "attempts/final/import.log.gz.base64",
+    "sha256": "0ce7f15b789bf9a60441a1db5ad2cb13bb3f8016f3f19b53127f066a6d9b1159",
+    "bytes": 1410
+  },
+  {
+    "path": "final/summary.json",
+    "archive": "attempts/final/summary.json.gz.base64",
+    "sha256": "b9f73f15f6f6164cca0ffc1cd5b6a55846056c3657264e8b41a8f15935c73df5",
+    "bytes": 1478
+  },
+  {
+    "path": "final/tactical_replay.log",
+    "archive": "attempts/final/tactical_replay.log.gz.base64",
+    "sha256": "57cc62ea8d60f74b9392332178a05712ef74fcb19e5d41f0aeb1ecebad866443",
+    "bytes": 7483
+  },
+  {
+    "path": "final/ui.log",
+    "archive": "attempts/final/ui.log.gz.base64",
+    "sha256": "9f8d5feb0438a4866476b222b148afdfe1620e93cbd4bad5c2829505851a10ae",
+    "bytes": 1459
+  },
+  {
+    "path": "final-run.log",
+    "archive": "attempts/final-run.log.gz.base64",
+    "sha256": "49fad9737fa2480850d535d25b9c29be14507b785f01e35133c3096316a884f3",
+    "bytes": 996
+  },
+  {
+    "path": "final-verify_live_replay.exit",
+    "archive": "attempts/final-verify_live_replay.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "final-verify_live_replay.log",
+    "archive": "attempts/final-verify_live_replay.log.gz.base64",
+    "sha256": "77377cbaeb89df2c1b618a647e41fd2ce7d363df1ce35d64f6407148870bd792",
+    "bytes": 15966
+  },
+  {
+    "path": "final-verify_replay_session.exit",
+    "archive": "attempts/final-verify_replay_session.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "final-verify_replay_session.log",
+    "archive": "attempts/final-verify_replay_session.log.gz.base64",
+    "sha256": "e029df8dc48bf09b0f79b0ff3bf866b67ab38a35a0200a0788b80f4cdde7734e",
+    "bytes": 118
+  },
+  {
+    "path": "final.exit",
+    "archive": "attempts/final.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "import.log",
+    "archive": "attempts/import.log.gz.base64",
+    "sha256": "1f6798217a1e6f9674c7cb2d0edc846271f51b5878326aa92f1289dea1b90056",
+    "bytes": 1941
+  },
+  {
+    "path": "map-x11-complete.log",
+    "archive": "attempts/map-x11-complete.log.gz.base64",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "map-x11-final.log",
+    "archive": "attempts/map-x11-final.log.gz.base64",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "map-x11-verified.log",
+    "archive": "attempts/map-x11-verified.log.gz.base64",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "map-x11.log",
+    "archive": "attempts/map-x11.log.gz.base64",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "regression/root/compile.log",
+    "archive": "attempts/regression/root/compile.log.gz.base64",
+    "sha256": "06ad7ae779fd921d2a87c3f984e9327ab9bc3df57e9220d31a4f4c42e95c94af",
+    "bytes": 5185
+  },
+  {
+    "path": "regression/root/import.log",
+    "archive": "attempts/regression/root/import.log.gz.base64",
+    "sha256": "eb25404de21ad55906dcfe3101eee66d42766766118a2510358fb618b9ba94fe",
+    "bytes": 1526
+  },
+  {
+    "path": "regression/root/summary.json",
+    "archive": "attempts/regression/root/summary.json.gz.base64",
+    "sha256": "1b3ab15ada2fd6984f800bbb4e6ee7c760c8daec4af4b975f87784d4464530b6",
+    "bytes": 1106
+  },
+  {
+    "path": "regression/root/ui.log",
+    "archive": "attempts/regression/root/ui.log.gz.base64",
+    "sha256": "9f8d5feb0438a4866476b222b148afdfe1620e93cbd4bad5c2829505851a10ae",
+    "bytes": 1459
+  },
+  {
+    "path": "regression/root-run.log",
+    "archive": "attempts/regression/root-run.log.gz.base64",
+    "sha256": "5432135067bbba9c17b49610b1e8953d83add9b96697cb1fcdde6c429b906355",
+    "bytes": 742
+  },
+  {
+    "path": "regression/root.exit",
+    "archive": "attempts/regression/root.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "regression/verify_live_replay.exit",
+    "archive": "attempts/regression/verify_live_replay.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "regression/verify_live_replay.log",
+    "archive": "attempts/regression/verify_live_replay.log.gz.base64",
+    "sha256": "ad5324bf9f2eb51def4cd0087480c61a1b99b62f4549e89a5e7815bb2a33d906",
+    "bytes": 15966
+  },
+  {
+    "path": "regression/verify_replay_session.exit",
+    "archive": "attempts/regression/verify_replay_session.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "regression/verify_replay_session.log",
+    "archive": "attempts/regression/verify_replay_session.log.gz.base64",
+    "sha256": "e029df8dc48bf09b0f79b0ff3bf866b67ab38a35a0200a0788b80f4cdde7734e",
+    "bytes": 118
+  },
+  {
+    "path": "render-install.exit",
+    "archive": "attempts/render-install.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "render-install.log",
+    "archive": "attempts/render-install.log.gz.base64",
+    "sha256": "8018c8ed68742e44f267ba7c5411e55ea6c3544260b2b616bc175485fbbcb196",
+    "bytes": 6573
+  },
+  {
+    "path": "runner-unit-complete.exit",
+    "archive": "attempts/runner-unit-complete.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "runner-unit-complete.log",
+    "archive": "attempts/runner-unit-complete.log.gz.base64",
+    "sha256": "83166b089fbcb82fac63f22522fa6ae99bb5e46368cd35d756277fd463dd6346",
+    "bytes": 105
+  },
+  {
+    "path": "runner-unit-final.exit",
+    "archive": "attempts/runner-unit-final.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "runner-unit-final.log",
+    "archive": "attempts/runner-unit-final.log.gz.base64",
+    "sha256": "83166b089fbcb82fac63f22522fa6ae99bb5e46368cd35d756277fd463dd6346",
+    "bytes": 105
+  },
+  {
+    "path": "runner-unit.exit",
+    "archive": "attempts/runner-unit.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "runner-unit.log",
+    "archive": "attempts/runner-unit.log.gz.base64",
+    "sha256": "888a0c0ed615e57d32cf72be501b0c355f33b8613c81dfdaa99db33d7959487e",
+    "bytes": 103
+  },
+  {
+    "path": "tactical-first.exit",
+    "archive": "attempts/tactical-first.exit.gz.base64",
+    "sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "bytes": 4
+  },
+  {
+    "path": "tactical-first.log",
+    "archive": "attempts/tactical-first.log.gz.base64",
+    "sha256": "dda3f5b6bba80537590d83a2509a6bb1d3bda67f676bc8dd5b3e8d0c6a09c101",
+    "bytes": 4626
+  },
+  {
+    "path": "tactical-fourth.exit",
+    "archive": "attempts/tactical-fourth.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "tactical-fourth.log",
+    "archive": "attempts/tactical-fourth.log.gz.base64",
+    "sha256": "2278d4a653170477863114d022640be03e2084c188c17b0f2724b88dc5815db6",
+    "bytes": 7142
+  },
+  {
+    "path": "tactical-native-complete.exit",
+    "archive": "attempts/tactical-native-complete.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "tactical-native-complete.log",
+    "archive": "attempts/tactical-native-complete.log.gz.base64",
+    "sha256": "55bde3d10e044da2249fe98b8dff5d9e8f3843b1e7908dd9ad8fc8f549be2fba",
+    "bytes": 9135
+  },
+  {
+    "path": "tactical-native-final.exit",
+    "archive": "attempts/tactical-native-final.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "tactical-native-final.log",
+    "archive": "attempts/tactical-native-final.log.gz.base64",
+    "sha256": "0c49b0c2aa8a4cfb902bbe282f0fc989abadecca6461e8def6bfa4e4b91a16bd",
+    "bytes": 7895
+  },
+  {
+    "path": "tactical-native-verified.exit",
+    "archive": "attempts/tactical-native-verified.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "tactical-native-verified.log",
+    "archive": "attempts/tactical-native-verified.log.gz.base64",
+    "sha256": "023e93a74666b28591d3558f61da6593d3565976269a28030a78b560fd983e1f",
+    "bytes": 7894
+  },
+  {
+    "path": "tactical-native.exit",
+    "archive": "attempts/tactical-native.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "tactical-native.log",
+    "archive": "attempts/tactical-native.log.gz.base64",
+    "sha256": "b671380898d6ac802c6e51a51f3ac239f4ab8d1924cf814bb0f07d1278174490",
+    "bytes": 7724
+  },
+  {
+    "path": "tactical-second.exit",
+    "archive": "attempts/tactical-second.exit.gz.base64",
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "bytes": 2
+  },
+  {
+    "path": "tactical-second.log",
+    "archive": "attempts/tactical-second.log.gz.base64",
+    "sha256": "2b630382955c78d5d784fe7e2f2d5962552a408e64f2b6068c66e38e3fbb8c01",
+    "bytes": 6958
+  },
+  {
+    "path": "tactical-third.exit",
+    "archive": "attempts/tactical-third.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "tactical-third.log",
+    "archive": "attempts/tactical-third.log.gz.base64",
+    "sha256": "e58c549a45837707bae66a84f4990a0d909b5d4045f4187aafd3123846c6fe85",
+    "bytes": 29629
+  },
+  {
+    "path": "verified/compile.log",
+    "archive": "attempts/verified/compile.log.gz.base64",
+    "sha256": "06ad7ae779fd921d2a87c3f984e9327ab9bc3df57e9220d31a4f4c42e95c94af",
+    "bytes": 5185
+  },
+  {
+    "path": "verified/import.log",
+    "archive": "attempts/verified/import.log.gz.base64",
+    "sha256": "f15ffd4c558b01611d562c8c257508942bdc2dc542124f423ae2a592a46edfa6",
+    "bytes": 1017
+  },
+  {
+    "path": "verified/summary.json",
+    "archive": "attempts/verified/summary.json.gz.base64",
+    "sha256": "c67482f507c48b02ddc37d202da580f350569b0c46f6e61ed5001ff32d31d28a",
+    "bytes": 1479
+  },
+  {
+    "path": "verified/tactical_replay.log",
+    "archive": "attempts/verified/tactical_replay.log.gz.base64",
+    "sha256": "7df4489f709f6df54b2368ead81eb7dba0fbcb72c8c9b62f233c05c9a483918a",
+    "bytes": 8358
+  },
+  {
+    "path": "verified/ui.log",
+    "archive": "attempts/verified/ui.log.gz.base64",
+    "sha256": "9f8d5feb0438a4866476b222b148afdfe1620e93cbd4bad5c2829505851a10ae",
+    "bytes": 1459
+  },
+  {
+    "path": "verified-run.log",
+    "archive": "attempts/verified-run.log.gz.base64",
+    "sha256": "3bf6a44dc413ad74ae2bf433152f74b6a0904de0bfe64fb5461a8a23b987a1e7",
+    "bytes": 1000
+  },
+  {
+    "path": "verified.exit",
+    "archive": "attempts/verified.exit.gz.base64",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "xvfb.log",
+    "archive": "attempts/xvfb.log.gz.base64",
+    "sha256": "e2861dbf17c9cb74d57668ceaa0ec8111c014cd26d10d2d0dffdf37188dac690",
+    "bytes": 81
+  },
+  {
+    "path": "native-complete/default-third-person.png",
+    "archive": "default-third-person.png.base64",
+    "sha256": "fcc1259b04f058e26f9299dce7420aa44e427370146524b6c035335c72ac3ef3",
+    "bytes": 55768
+  },
+  {
+    "path": "native-complete/enemy-overview.png",
+    "archive": "enemy-overview.png.base64",
+    "sha256": "c3f39617267b68a13df29b2e1f8555902e7bb23a435ce718bb31cd614c32841e",
+    "bytes": 56067
+  },
+  {
+    "path": "native/default-third-person.png",
+    "archive": "attempt-images/native-default-third-person.png.base64",
+    "sha256": "dbbb65347fa05757e0f906837b95809d94aa997ccc579697b5432f3a2ae0a39c",
+    "bytes": 53645
+  },
+  {
+    "path": "native/enemy-overview.png",
+    "archive": "attempt-images/native-enemy-overview.png.base64",
+    "sha256": "51575c5b36785f5ea1170dd7944611a5ce73e95c74b5e6e770c34fd33cc13bef",
+    "bytes": 61255
+  },
+  {
+    "path": "native-final/default-third-person.png",
+    "archive": "attempt-images/native-final-default-third-person.png.base64",
+    "sha256": "fcc1259b04f058e26f9299dce7420aa44e427370146524b6c035335c72ac3ef3",
+    "bytes": 55768
+  },
+  {
+    "path": "native-final/enemy-overview.png",
+    "archive": "attempt-images/native-final-enemy-overview.png.base64",
+    "sha256": "91fdee1c1306d4b7c5f5411b509abd45fce7c4e10ef98e677a082f3b02bb9c87",
+    "bytes": 65800
+  },
+  {
+    "path": "native-verified/default-third-person.png",
+    "archive": "attempt-images/native-verified-default-third-person.png.base64",
+    "sha256": "fcc1259b04f058e26f9299dce7420aa44e427370146524b6c035335c72ac3ef3",
+    "bytes": 55768
+  },
+  {
+    "path": "native-verified/enemy-overview.png",
+    "archive": "attempt-images/native-verified-enemy-overview.png.base64",
+    "sha256": "d361f69c11dcbfc44c55119429eca09377c83d299a56db60a3d09f60a5bb75c0",
+    "bytes": 68685
+  }
+]

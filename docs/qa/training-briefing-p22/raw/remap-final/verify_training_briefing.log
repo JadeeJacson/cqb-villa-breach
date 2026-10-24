@@ -1,0 +1,297 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[FULL-OK] actual training for selected-objective briefings
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[FULL-OK] real training UI ready
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 0 requested op 0: panel within design frame
+[FULL-OK] map 0 requested op 0: prompt hidden under modal
+[FULL-OK] map 0 requested op 0: heading/body within panel
+[FULL-OK] map 0 requested op 0: opaque backing separates world labels
+[FULL-OK] map 0 requested op 0: action contained 按当前配置出发
+[FULL-OK] map 0 requested op 0: actions do not overlap body/previous action
+[FULL-OK] map 0 requested op 0: action contained 重新进入训练
+[FULL-OK] map 0 requested op 0: actions do not overlap body/previous action
+[FULL-OK] map 0 requested op 0: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 0 requested op 0: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 0 requested op 1: panel within design frame
+[FULL-OK] map 0 requested op 1: prompt hidden under modal
+[FULL-OK] map 0 requested op 1: heading/body within panel
+[FULL-OK] map 0 requested op 1: opaque backing separates world labels
+[FULL-OK] map 0 requested op 1: action contained 按当前配置出发
+[FULL-OK] map 0 requested op 1: actions do not overlap body/previous action
+[FULL-OK] map 0 requested op 1: action contained 重新进入训练
+[FULL-OK] map 0 requested op 1: actions do not overlap body/previous action
+[FULL-OK] map 0 requested op 1: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 0 requested op 1: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 0 requested op 2: panel within design frame
+[FULL-OK] map 0 requested op 2: prompt hidden under modal
+[FULL-OK] map 0 requested op 2: heading/body within panel
+[FULL-OK] map 0 requested op 2: opaque backing separates world labels
+[FULL-OK] map 0 requested op 2: action contained 按当前配置出发
+[FULL-OK] map 0 requested op 2: actions do not overlap body/previous action
+[FULL-OK] map 0 requested op 2: action contained 重新进入训练
+[FULL-OK] map 0 requested op 2: actions do not overlap body/previous action
+[FULL-OK] map 0 requested op 2: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 0 requested op 2: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 0 requested op 3: panel within design frame
+[FULL-OK] map 0 requested op 3: prompt hidden under modal
+[FULL-OK] map 0 requested op 3: heading/body within panel
+[FULL-OK] map 0 requested op 3: opaque backing separates world labels
+[FULL-OK] map 0 requested op 3: action contained 按当前配置出发
+[FULL-OK] map 0 requested op 3: actions do not overlap body/previous action
+[FULL-OK] map 0 requested op 3: action contained 重新进入训练
+[FULL-OK] map 0 requested op 3: actions do not overlap body/previous action
+[FULL-OK] map 0 requested op 3: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 0 requested op 3: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 1 requested op 0: panel within design frame
+[FULL-OK] map 1 requested op 0: prompt hidden under modal
+[FULL-OK] map 1 requested op 0: heading/body within panel
+[FULL-OK] map 1 requested op 0: opaque backing separates world labels
+[FULL-OK] map 1 requested op 0: action contained 按当前配置出发
+[FULL-OK] map 1 requested op 0: actions do not overlap body/previous action
+[FULL-OK] map 1 requested op 0: action contained 重新进入训练
+[FULL-OK] map 1 requested op 0: actions do not overlap body/previous action
+[FULL-OK] map 1 requested op 0: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 1 requested op 0: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 1 requested op 1: panel within design frame
+[FULL-OK] map 1 requested op 1: prompt hidden under modal
+[FULL-OK] map 1 requested op 1: heading/body within panel
+[FULL-OK] map 1 requested op 1: opaque backing separates world labels
+[FULL-OK] map 1 requested op 1: action contained 按当前配置出发
+[FULL-OK] map 1 requested op 1: actions do not overlap body/previous action
+[FULL-OK] map 1 requested op 1: action contained 重新进入训练
+[FULL-OK] map 1 requested op 1: actions do not overlap body/previous action
+[FULL-OK] map 1 requested op 1: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 1 requested op 1: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 1 requested op 2: panel within design frame
+[FULL-OK] map 1 requested op 2: prompt hidden under modal
+[FULL-OK] map 1 requested op 2: heading/body within panel
+[FULL-OK] map 1 requested op 2: opaque backing separates world labels
+[FULL-OK] map 1 requested op 2: action contained 按当前配置出发
+[FULL-OK] map 1 requested op 2: actions do not overlap body/previous action
+[FULL-OK] map 1 requested op 2: action contained 重新进入训练
+[FULL-OK] map 1 requested op 2: actions do not overlap body/previous action
+[FULL-OK] map 1 requested op 2: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 1 requested op 2: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 1 requested op 3: panel within design frame
+[FULL-OK] map 1 requested op 3: prompt hidden under modal
+[FULL-OK] map 1 requested op 3: heading/body within panel
+[FULL-OK] map 1 requested op 3: opaque backing separates world labels
+[FULL-OK] map 1 requested op 3: action contained 按当前配置出发
+[FULL-OK] map 1 requested op 3: actions do not overlap body/previous action
+[FULL-OK] map 1 requested op 3: action contained 重新进入训练
+[FULL-OK] map 1 requested op 3: actions do not overlap body/previous action
+[FULL-OK] map 1 requested op 3: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 1 requested op 3: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 2 requested op 0: panel within design frame
+[FULL-OK] map 2 requested op 0: prompt hidden under modal
+[FULL-OK] map 2 requested op 0: heading/body within panel
+[FULL-OK] map 2 requested op 0: opaque backing separates world labels
+[FULL-OK] map 2 requested op 0: action contained 按当前配置出发
+[FULL-OK] map 2 requested op 0: actions do not overlap body/previous action
+[FULL-OK] map 2 requested op 0: action contained 重新进入训练
+[FULL-OK] map 2 requested op 0: actions do not overlap body/previous action
+[FULL-OK] map 2 requested op 0: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 2 requested op 0: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 2 requested op 1: panel within design frame
+[FULL-OK] map 2 requested op 1: prompt hidden under modal
+[FULL-OK] map 2 requested op 1: heading/body within panel
+[FULL-OK] map 2 requested op 1: opaque backing separates world labels
+[FULL-OK] map 2 requested op 1: action contained 按当前配置出发
+[FULL-OK] map 2 requested op 1: actions do not overlap body/previous action
+[FULL-OK] map 2 requested op 1: action contained 重新进入训练
+[FULL-OK] map 2 requested op 1: actions do not overlap body/previous action
+[FULL-OK] map 2 requested op 1: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 2 requested op 1: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 2 requested op 2: panel within design frame
+[FULL-OK] map 2 requested op 2: prompt hidden under modal
+[FULL-OK] map 2 requested op 2: heading/body within panel
+[FULL-OK] map 2 requested op 2: opaque backing separates world labels
+[FULL-OK] map 2 requested op 2: action contained 按当前配置出发
+[FULL-OK] map 2 requested op 2: actions do not overlap body/previous action
+[FULL-OK] map 2 requested op 2: action contained 重新进入训练
+[FULL-OK] map 2 requested op 2: actions do not overlap body/previous action
+[FULL-OK] map 2 requested op 2: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 2 requested op 2: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 2 requested op 3: panel within design frame
+[FULL-OK] map 2 requested op 3: prompt hidden under modal
+[FULL-OK] map 2 requested op 3: heading/body within panel
+[FULL-OK] map 2 requested op 3: opaque backing separates world labels
+[FULL-OK] map 2 requested op 3: action contained 按当前配置出发
+[FULL-OK] map 2 requested op 3: actions do not overlap body/previous action
+[FULL-OK] map 2 requested op 3: action contained 重新进入训练
+[FULL-OK] map 2 requested op 3: actions do not overlap body/previous action
+[FULL-OK] map 2 requested op 3: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 2 requested op 3: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 3 requested op 0: panel within design frame
+[FULL-OK] map 3 requested op 0: prompt hidden under modal
+[FULL-OK] map 3 requested op 0: heading/body within panel
+[FULL-OK] map 3 requested op 0: opaque backing separates world labels
+[FULL-OK] map 3 requested op 0: action contained 按当前配置出发
+[FULL-OK] map 3 requested op 0: actions do not overlap body/previous action
+[FULL-OK] map 3 requested op 0: action contained 重新进入训练
+[FULL-OK] map 3 requested op 0: actions do not overlap body/previous action
+[FULL-OK] map 3 requested op 0: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 3 requested op 0: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 3 requested op 1: panel within design frame
+[FULL-OK] map 3 requested op 1: prompt hidden under modal
+[FULL-OK] map 3 requested op 1: heading/body within panel
+[FULL-OK] map 3 requested op 1: opaque backing separates world labels
+[FULL-OK] map 3 requested op 1: action contained 按当前配置出发
+[FULL-OK] map 3 requested op 1: actions do not overlap body/previous action
+[FULL-OK] map 3 requested op 1: action contained 重新进入训练
+[FULL-OK] map 3 requested op 1: actions do not overlap body/previous action
+[FULL-OK] map 3 requested op 1: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 3 requested op 1: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 3 requested op 2: panel within design frame
+[FULL-OK] map 3 requested op 2: prompt hidden under modal
+[FULL-OK] map 3 requested op 2: heading/body within panel
+[FULL-OK] map 3 requested op 2: opaque backing separates world labels
+[FULL-OK] map 3 requested op 2: action contained 按当前配置出发
+[FULL-OK] map 3 requested op 2: actions do not overlap body/previous action
+[FULL-OK] map 3 requested op 2: action contained 重新进入训练
+[FULL-OK] map 3 requested op 2: actions do not overlap body/previous action
+[FULL-OK] map 3 requested op 2: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 3 requested op 2: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] effective mode uses production lookup including unsupported fallback
+[FULL-OK] actual visible body uses selected action
+[FULL-OK] actual difficulty/time variant are visible
+[FULL-OK] actual objective and completion conditions are visible
+[FULL-OK] real remapped interaction key appears for rescue/raid
+[FULL-OK] unsupported combinations explicitly explain fallback
+[FULL-OK] preparation never rewrites requested selection or seed
+[FULL-OK] map 3 requested op 3: panel within design frame
+[FULL-OK] map 3 requested op 3: prompt hidden under modal
+[FULL-OK] map 3 requested op 3: heading/body within panel
+[FULL-OK] map 3 requested op 3: opaque backing separates world labels
+[FULL-OK] map 3 requested op 3: action contained 按当前配置出发
+[FULL-OK] map 3 requested op 3: actions do not overlap body/previous action
+[FULL-OK] map 3 requested op 3: action contained 重新进入训练
+[FULL-OK] map 3 requested op 3: actions do not overlap body/previous action
+[FULL-OK] map 3 requested op 3: action contained 返回主菜单 · 调整装备
+[FULL-OK] map 3 requested op 3: actions do not overlap body/previous action
+[FULL-OK] selected briefing wraps without clipping
+[FULL-OK] all preparation pages leave career/records unchanged
+[TRAINING-BRIEFING-DONE] checks=291 failures=0

@@ -98,7 +98,11 @@ static func par(i: int) -> Array:
 
 
 ## Runtime defaults to the furnished villa; legacy builder() stays stable for old probes.
+static func uses_furnished_villa(i: int) -> bool:
+    return map_key(i)=="villa" and not "--legacy-villa" in OS.get_cmdline_user_args()
+
+
 static func runtime_builder(i: int) -> GDScript:
-    if map_key(i)=="villa" and not "--legacy-villa" in OS.get_cmdline_user_args():
+    if uses_furnished_villa(i):
         return load("res://scripts/world/villa_mission_builder.gd")
     return builder(i)

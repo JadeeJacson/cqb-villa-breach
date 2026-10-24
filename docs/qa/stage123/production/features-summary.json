@@ -1,0 +1,38 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "timing": "offline fixed-fps60; not realtime",
+  "requested": [
+    "verify_live_replay",
+    "verify_training_flow"
+  ],
+  "suites": [
+    {
+      "suite": "verify_live_replay",
+      "passed": true,
+      "checks": 255,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 11.85,
+      "log": "verify_live_replay.log",
+      "sha256": "6bd0f0835f32bb2d3ca7b5248d1396fb8f11f64847faf9b2bed8c7d443320548"
+    },
+    {
+      "suite": "verify_training_flow",
+      "passed": true,
+      "checks": 27,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 14.11,
+      "log": "verify_training_flow.log",
+      "sha256": "82ce2b26f6e20f7ad57f78f69f4ac653bae7807ae79e28d73f9d3d56b659b4ff"
+    }
+  ]
+}
