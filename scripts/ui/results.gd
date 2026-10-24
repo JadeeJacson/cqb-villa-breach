@@ -15,6 +15,8 @@ const Scenarios = preload("res://scripts/world/scenarios.gd")
 
 signal restart_requested
 signal menu_requested
+signal replay_requested
+var _replay_button: Button
 
 const CX := Ui.FRAME.x * 0.5
 const RANK_X := 225.0           # 左列中心：评级那个大字母 + 本地排行
@@ -107,6 +109,17 @@ func _ready() -> void:
     _root.add_child(btns)
     _mk_btn(btns, "再 来 一 次（R）", func() -> void: restart_requested.emit())
     _mk_btn(btns, "返 回 主 菜 单", func() -> void: menu_requested.emit())
+
+    _replay_button = Ui.button(_root, "查看战局回放", Ui.S_BODY)
+    _replay_button.position = Vector2(930, 630)
+    _replay_button.size = Vector2(300, 44)
+    _replay_button.disabled = true
+    _replay_button.pressed.connect(func() -> void: replay_requested.emit())
+
+
+func set_replay_available(available: bool) -> void:
+    _replay_button.disabled = not available
+    _replay_button.text = "查看战局回放" if available else "本局暂无可用回放"
 
 
 func _center_row(parent: Control, text: String, sz: int, col: Color, w: float,
