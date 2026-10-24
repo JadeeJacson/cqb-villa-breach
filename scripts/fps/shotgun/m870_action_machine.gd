@@ -89,14 +89,20 @@ func _tick() -> void:
     if phase=="idle":return
     ticks+=1
     var t:=ticks*STEP
+    # Marker signals are synchronous: death, switching, or another action may
+    # cancel/replace this generation while a listener is handling the marker.
+    var action_serial:=serial
+    var action_phase:=phase
     match phase:
         "fire","pump":
             _marker("eject",0.34,t)
+            if dead or serial!=action_serial or phase!=action_phase:return
             _marker("lock",0.70,t)
         "shell":_marker("shell_insert",0.48,t)
         "melee":_marker("hit",0.30,t)
         "throw":_marker("release",0.30,t)
         "interact":_marker("use",0.25,t)
+    if dead or serial!=action_serial or phase!=action_phase:return
     if t+1e-9<float(DUR[phase]):return
     match phase:
         "load_begin":_begin("load_end" if stop_load else "shell")
