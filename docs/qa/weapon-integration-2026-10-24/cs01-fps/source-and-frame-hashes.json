@@ -1,0 +1,25 @@
+{
+  "source_sha_before_evidence": "eaceb7eefbbc48829ed5e7619de65f84f5e717b6",
+  "main_content_baseline": "6c296ae13b35400ec4cbefc36452c12fbab6bb71",
+  "sha256": {
+    "scripts/fps/fps_director.gd": "277a507a08382e26f7fb56f4812600308976e2231c2aef78d45ececd6c6436d1",
+    "scripts/fps/core/fps_state_machine.gd": "b4b2c0bfec00fb3554cca76e0791557b91e74bad70979b46f4688a5cc73e09b7",
+    "scripts/weapons/weapon_data.gd": "af610c042501788f788dae54c749354e359aedbeec46f125b590a727523dc6f6",
+    "scripts/weapons/weapon_manager.gd": "6c03c49e07d5e5086e4e162877f7137a2febc7ed70e1ba7b24baa3019f42733e",
+    "scripts/fps/cs01/fps_cs01_view.gd": "e1c4a9732db82d9f8604e137f6add2a79a64183b1cdf0449418d31bc09b80527",
+    "scripts/fps/cs01/fps_cs01_profile.gd": "f1678079dfa3d6e29d82ed7dc8bf7f4bdedd8be274fd66eaa2e839a2f26ee122",
+    "tests/verify_fps_director.gd": "ddefd240e59aac3d747ae13fc986f69b37dbbfff59cfa2d59b26c0137c355210",
+    "tests/cs01/verify_cs01_fps.gd": "5f896cd3236b3073e3916886365390833f45ed79ea1b9771929770615f783343",
+    "tests/cs01/verify_cs01_stock.gd": "b5c7fe8df688dd9e694cbe0fd3d884c1367e6e59c9e37ac7215214a468640515",
+    "tests/cs01/verify_cs01_multislot.gd": "0a7eab13631e638536a97f58de5b446107f8d5c82ad1b7c79dccff4f82da7659"
+  },
+  "frames": {
+    "hip.png": "64938e7ade4a4fb21bc86491b887e10972e3133ed3f64be7013677eac0e2f8b7",
+    "ads.png": "81982b9335b3e45db400aa7012307940d48210511b7d270a8af05a53e8aaa3ff",
+    "reach.png": "e026d4f31b560704c7cc7e1759d6da0b684e963f0edcba35917d74eb8df61d19",
+    "mag_out.png": "0ecfdac7678a9a091a3c456efdeecfaaba36db10839fbeee29df3d8c30ba3f10",
+    "draw.png": "f26766a222cd58e11784e2d4dd16790aefb570e64a74335fef98f8730990c662",
+    "seat.png": "b7bc964fa5e58dca7d8c3403f0fb2ffd3353460670db2e8dd9c61cedb007b406",
+    "charge.png": "7dc2606a2bdca7618033691a5a129833f482d944114fe8c8501375c13f63d4dc"
+  }
+}

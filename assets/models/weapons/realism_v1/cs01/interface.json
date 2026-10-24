@@ -190,8 +190,8 @@
   ],
   "display_pull_distance": 0.265,
   "display_path_scope": "game art separation preview only",
-  "mesh_count": 103,
-  "triangles": 27122,
+  "mesh_count": 99,
+  "triangles": 25102,
   "modules": [
     "core.gltf",
     "foreend.gltf",
