@@ -1,0 +1,66 @@
+{
+  "exit_code": 0,
+  "seconds": 62.5,
+  "forced": false,
+  "observations": [
+    "loaded action with ammo30",
+    "physical mouse fire ammo30 to28",
+    "M opens actual1F floorplan",
+    "F9 from paused floorplan returns real menu",
+    "single menu activation starts action without firing ammo30",
+    "F6 real retry timer00:00 ammo30",
+    "F9 from action returns real menu",
+    "click Quit exits0 without kill or timeout"
+  ],
+  "status": "narrow native smoke passed; NOT complete human firefight or hardware QA",
+  "environment": "Xvfb/X11; Mesa llvmpipe Compatibility; Dummy audio;640x360 viewport",
+  "code_commit": "b572fd66609a6edf613a435ec68f052a41a8f1d3",
+  "engine_errors": 0,
+  "warnings": 1,
+  "warning_scope": "driver cannot change V-Sync mode",
+  "initial_attempt": "integrated/ first00 capture was still loading and early fire click did not consume ammo; NOT shooting proof. It did demonstrate menu/map/retry/exit0. Final attempt waits22seconds and visually confirms30→28. Both logs retained.",
+  "screenshots": [
+    {
+      "path": "docs/qa/mall-reset/r6/native/integrated-final/00-action.jpg.b64",
+      "original_png_sha256": "6d5b9dda069a05b323ce520f3f12caa615ef5e63b1114ebca0d3041ee0d76ebe",
+      "decoded_jpeg_sha256": "583d7d4da1705b753b9ba11c89bba3688100f97fa67fa9ea3a9de96f6e8583a5",
+      "transformation": "crop 640x360 viewport from original1280x720; JPEG80 derivative"
+    },
+    {
+      "path": "docs/qa/mall-reset/r6/native/integrated-final/01-shots.jpg.b64",
+      "original_png_sha256": "9062dcb111e963b96da07ef11904a658782bf1964f8fc772f9a430e5a384c5e5",
+      "decoded_jpeg_sha256": "4fd062502d1a8f161e1f68c642e94b8a2c62c4066c3f7a18acc65ca978a15ccc",
+      "transformation": "crop 640x360 viewport from original1280x720; JPEG80 derivative"
+    },
+    {
+      "path": "docs/qa/mall-reset/r6/native/integrated-final/02-map.jpg.b64",
+      "original_png_sha256": "012652dbca07e70d4b469e245a2f2cea1200c73470be3ffa6bd415b211529b35",
+      "decoded_jpeg_sha256": "e98c1391121ced6e21c4b70cf291d8784c0795688141a27d35b7a64464aab407",
+      "transformation": "crop 640x360 viewport from original1280x720; JPEG80 derivative"
+    },
+    {
+      "path": "docs/qa/mall-reset/r6/native/integrated-final/03-menu.jpg.b64",
+      "original_png_sha256": "47ecb74130f999394d88b2774c729b95d407e0e0696fdec3cafa149276005c2b",
+      "decoded_jpeg_sha256": "8974e94bac7a9b95e75d22d592d9de3f1f417c39dc9331641f0716f2ceb50a81",
+      "transformation": "crop 640x360 viewport from original1280x720; JPEG80 derivative"
+    },
+    {
+      "path": "docs/qa/mall-reset/r6/native/integrated-final/04-menu-start.jpg.b64",
+      "original_png_sha256": "3ce4701e26e035b9aa46899fb2c9bf5aa6a0ca38d57682da447248f3463bd14e",
+      "decoded_jpeg_sha256": "1f974a67ba937c2f84f947f80bf89ab8f1f916e6c44392633a541595b64e6c3a",
+      "transformation": "crop 640x360 viewport from original1280x720; JPEG80 derivative"
+    },
+    {
+      "path": "docs/qa/mall-reset/r6/native/integrated-final/05-retry.jpg.b64",
+      "original_png_sha256": "4733c5121e59493c50e6ef9c0240fdc4f752adf08b14be3d9ceee302e154224f",
+      "decoded_jpeg_sha256": "53f3990f733b570b22db7b59aa01250805c73038fa28f66032a318200f99d7f5",
+      "transformation": "crop 640x360 viewport from original1280x720; JPEG80 derivative"
+    },
+    {
+      "path": "docs/qa/mall-reset/r6/native/integrated-final/06-menu-final.jpg.b64",
+      "original_png_sha256": "a99c64a7abfb64ea22cea849e735a0dbf888a4a61b1b596af7545794e9142e11",
+      "decoded_jpeg_sha256": "4648ede37964155e15531cf439c66488690c27ba022cb5f29a397fad48a6e034",
+      "transformation": "crop 640x360 viewport from original1280x720; JPEG80 derivative"
+    }
+  ]
+}

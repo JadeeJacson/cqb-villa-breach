@@ -44,5 +44,7 @@
   "historical_attempts": "core/ and core-restored/ compile failures caused by 20 absent fixture files in restored workspace; exact remote fixture restore yields core-complete compile72/0. Pre-fix native -11 and engine error preserved. Prior source713 and build fingerprints remain historical, NOT final builds.",
   "global_verify": "Not rerun in R6. Prior documented gun/morale failures/timeouts remain outside mall scope; no all-repo-green claim.",
   "ci": "Combined status returned pending/0 status contexts; check_runs403; local evidence is not GitHub CI",
-  "merge_scope": "Explicit user authorization to finish and submit main, ordinary WIP map integration, not whole-game/hardware release acceptance."
+  "merge_scope": "Explicit user authorization to finish and submit main, ordinary WIP map integration, not whole-game/hardware release acceptance.",
+  "superseded_by": "integration-final-manifest.json",
+  "historical_pre_main_integration": true
 }

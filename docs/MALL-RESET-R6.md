@@ -2,7 +2,7 @@
 
 ## 交付边界
 
-用户本轮明确要求“完整收尾，然后提交到main”。按 AGENTS.md 的 WIP 普通合并规则交付地图、任务闭环和可复核证据；不是整款游戏最终发行，不把未测硬件或旧全局失败写成绿灯。R0–R5 是历史记录；本页和 r6/final-manifest.json 是当前状态。
+用户本轮明确要求“完整收尾，然后提交到main”。按 AGENTS.md 的 WIP 普通合并规则交付地图、任务闭环和可复核证据；不是整款游戏最终发行，不把未测硬件或旧全局失败写成绿灯。R0–R5 是历史记录；本页末尾“最新 main 集成复验”及 r6/integration-final-manifest.json 是当前状态。
 
 - B1/1F/2F/3F：99 房间、137 连接，两套疏散梯六段，78 扇生产门、64 个有效掩体。
 - 十二个商业空间身份、货架/家具、吊顶灯、廊道绿植、入口/楼层/后勤/疏散导视、墙裙/踢脚完成；新增装饰不增加碰撞体。复用真实模型，坐标保持 procedural-city 导出，不另建结构坐标。
@@ -52,4 +52,13 @@ python tests/run_regression.py --godot /path/to/godot --suites compile ui ops bu
 
 ## 合并与回退
 
-普通PR合并，保留父提交；不得force push。合并前main基线 `e482cf62a4b650019571d5e2a146c75b42ee831c`，未观察到并行main新增。若main变化需重新检查，不能覆盖。必要时临时使用 `--legacy-mall`；整体撤回用 `git revert -m 1 <本PR实际merge SHA>`，不用reset重写main。
+普通PR合并，保留父提交；不得force push。初期PR显示e482旧基线，但最终核对main已更新；已实际合入462d4e5并重跑集成回归，详见下节。后续main再变化需重新检查，不能覆盖。必要时临时使用 `--legacy-mall`；整体撤回用 `git revert -m 1 <本PR实际merge SHA>`，不用reset重写main。
+
+
+## 最新 main 集成复验（当前交付状态）
+
+合并前实际核对发现 main 已推进到 `462d4e5488a995d282ea1ec634d1a2e3ffa170d9`，并非早期PR显示的e482基线。已通过集成PR #82将真实main以普通merge `ee66c0d88ae32ec5c9a1c4e49817e9596fba6a25` 合入商场分支；八个共享文件逐项三方处理，文档追加冲突保留main全文及商场增量，再提交 `b572fd66609a6edf613a435ec68f052a41a8f1d3` 恢复商场增量。人物转身/地面缓存/楼梯恢复、手枪/匕首、M870和北仓成果及其历史均保留，不以旧文件覆盖新main。
+
+**合并态重新实测**：标准商场12套718/0；compile **76/0**、UI24/0、ops230/0、buddy72/0，均退出0且无引擎错误/警告；实际PCK四阶段与36项流程通过；合并态Linux/Windows导出0错误/警告。最后真实Linux release在加载完成后实际射击30→28，M图→暂停图F9菜单→菜单开局满30→F6重试→F9→点击退出0，监督62.5秒；仅一条Xvfb V-Sync环境警告。第一次合并态冒烟加载期间的点击未射击，不算射击证据，后续延长等待后补验，均保留日志。
+
+当前证据入口：`qa/mall-reset/r6/integration-final-manifest.json`、`integration-log-index.json`、`integration-native-report.json`；`integrated-source/`、`integrated-core/`、`integrated-pack/` 和 `native/integrated-final/`。早先final-manifest/native-report指向合并前历史测试，不再代表当前构建。Windows/GPU/人工完整交火与旧verify边界不变，仍是WIP平台验收状态，不宣称全部发布验收完成。
