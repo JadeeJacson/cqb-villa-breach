@@ -51,3 +51,11 @@ python -m unittest discover -s tests/tools -p test_visual_lifecycle_runner.py -v
 本片**未新跑主游戏 compile/ui/verify/ops/buddy、生产回放255项、训练27项**，不借P16数字当本轮实测。完整工程恢复后先跑生产回放影响面及门禁；生产性能/文件/声画/动态拓扑、全战术教学与模式、人物精确参考重制、Windows4060和盲测继续按总规划，不删范围、不标全部完成。
 
 回退：普通 revert 本片提交即可恢复旧生产文件/runner并移除新增专项；不影响玩法/资源/存档。仍 Draft，不强推，不合并 main。
+
+## 推送后远端核对与真正的当前 main
+
+源码已提交 `ef71e63ee1eea2c17b76ffb2c7d641209e60bf5c`；5份修改/新增源文件Git blob均与实际最终测试文件相同，生产原UID不变，见 remote-source-verified.json。
+
+直接查询main得到 `543d890e98d05d990b89b7c9043fae7a64b7630f`，不是PR正文/base快照里的 `251ab161a22d90067a42e77ee4f45f38293beb73`。已读取该main的README/FEATURE-MAP；其中人物/楼梯、手枪/匕首、M870、北仓和商场后续工作必须保留，不能拿PR56旧树覆盖。其Windows导出等记录是其他工作线历史成果，本片未重跑、不冒领，也不继续声称全仓没有任何Windows产物。
+
+下一整合切片先恢复真实git检出，在本分支普通整合最新main，逐文件处理共享main/UI/测试/角色的交叉影响，再跑合并态影响面。当前本片未做该整合，GitHub mergeable_state=unknown，不擅自称dirty已解除或可合并。当前main的严格布娃娃/旧综合等记录与PR56自己的绿灯属于不同源码，不能互相销账。未修改main。

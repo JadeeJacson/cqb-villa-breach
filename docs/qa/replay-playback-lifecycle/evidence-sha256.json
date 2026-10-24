@@ -1,8 +1,8 @@
 {
   "README.md": {
-    "bytes": 4573,
-    "sha256": "4983ef1d09767db07b6269a40603db04de6694c5dd46232e4d75f876a373e159",
-    "git_blob": "c1616a2a37595acd292c55640643d434ed00f20b"
+    "bytes": 5657,
+    "sha256": "9d676768202dd2abff72cbcfbb4fd8b6660aa0c8cec21a40aa72e798e1e6f4d9",
+    "git_blob": "d3d55fac6643be8231b7a07b61f818b81fcf4354"
   },
   "before-live_visual_track.gd.txt": {
     "bytes": 7669,
@@ -128,6 +128,11 @@
     "bytes": 5434,
     "sha256": "740ae1ca8de0bcc9ca53e37fac59292178027d9706572002aeb5c5621c2d07bc",
     "git_blob": "baeff062d1391eca497c75146bdde27c83cb166d"
+  },
+  "remote-source-verified.json": {
+    "bytes": 1150,
+    "sha256": "5a8539752fa89dcae05b681591686bae1d3e8f8b5d4154b904a96f53a691c2f9",
+    "git_blob": "6a9fcb75eb4d0f951dcc2aed63f2c276d8f38fb7"
   },
   "tools.log": {
     "bytes": 1145,
