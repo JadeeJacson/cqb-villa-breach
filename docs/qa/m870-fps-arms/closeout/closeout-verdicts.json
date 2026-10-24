@@ -1,0 +1,38 @@
+{
+  "action-red.log": {
+    "suite": "m870_action_machine",
+    "passed": false,
+    "checks": 60,
+    "failed": 0,
+    "exit_code": 0,
+    "engine_errors": 7,
+    "warnings": 1,
+    "problems": [
+      "engine_errors=7"
+    ]
+  },
+  "action-green.log": {
+    "suite": "m870_action_machine",
+    "passed": true,
+    "checks": 60,
+    "failed": 0,
+    "exit_code": 0,
+    "engine_errors": 0,
+    "warnings": 0,
+    "problems": []
+  },
+  "partial_snapshot_compile_attempt": {
+    "suite": "compile",
+    "passed": false,
+    "checks": 76,
+    "failed": 0,
+    "exit_code": 0,
+    "engine_errors": 3710,
+    "warnings": 0,
+    "problems": [
+      "engine_errors=3710",
+      "failure_line",
+      "compiled=76/expected=86"
+    ]
+  }
+}

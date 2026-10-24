@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FpsDirector: GDQuest 参照层 开
+[FAIL] one casing at pump rear
+[FAIL] reachable rotation-only IK: ["draw:L:0.000:{ \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.77600651979446, \"limit\": 0.53053125739098 }", "draw:L:0.017:{ \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.77600651979446, \"limit\": 0.53053125739098 }", "draw:L:0.033:{ \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.77600651979446, \"limit\": 0.53053125739098 }", "draw:L:0.050:{ \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.77600651979446, \"limit\": 0.53053125739098 }"]
+[FAIL] wrist contact under 2mm: 0.64439642429352
+M870_METRICS contact_m=0.64439642429352 wrist_step_m=0.10322332382202
+M870_FPS_ARMS_DONE checks=1000 failed=3

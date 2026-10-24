@@ -1,0 +1,80 @@
+{
+  "integrated_input": "dbfb90e43c55c329c0c78cbb546a6b7a8cdee295",
+  "main_input": "1e107095f0deba758487c6511c2e630b0669b7c4",
+  "scope": "limited action-machine verification; complete-project acceptance unverified",
+  "files": {
+    "scripts/player/player.gd": {
+      "git_blob": "ac1734e0e9b4635c20cc5433a893211ee021fc7f",
+      "sha256": "f5f552528103a394a01ad48e0173b896273499d68bfdcebc2c5c5a69eafdcda7"
+    },
+    "scripts/weapons/weapon.gd": {
+      "git_blob": "8ca1cb3c4576f06a8af1f3758ef38b89605c9d0e",
+      "sha256": "ec1abe5a00f375907c86a41816daa1d4911d4f30188376ad2f9b90777a22f258"
+    },
+    "scripts/weapons/weapon_manager.gd": {
+      "git_blob": "3e52daca2a8814668d9a1c50ce401e75930c8547",
+      "sha256": "6e9ea8f37b22f646adf388d934562badba7d330c29166044dc2b1cac8dc2729f"
+    },
+    "scripts/fps/shotgun/m870_action_machine.gd": {
+      "git_blob": "77b46bdd53edeb6a31e6321b2f4f25d1f916f970",
+      "sha256": "c60aaf63f06fd6a8c8e56f48b2d893e4a9f041537a40bf6d6c3626842d26ab82"
+    },
+    "tests/verify_m870_action_machine.gd": {
+      "git_blob": "b5a18738c2202c9b18393b37cff8e796b6ac91c7",
+      "sha256": "156b02e2b32a35fc8e50aba5a4a2e87fce601628882ef3ddd1469a9373d336c7"
+    },
+    "README.md": {
+      "git_blob": "c7db88361596f559a26451d334922b78d669963b",
+      "sha256": "13d98cf10c0640f0053df282154aaf96b834ff53478be483f32ab4c30e0c293c"
+    },
+    "docs/FEATURE-MAP.md": {
+      "git_blob": "0149fbef96a3f6dba72f6d57a7a9695cb65cbfce",
+      "sha256": "a47ba1457099752eab8b8f717e59da11681e13a45f703c7d6b528c7e4867b89e"
+    },
+    "docs/REFACTOR-2026-10.md": {
+      "git_blob": "6c337052b3319b5aefd0e15882f7db8ae3a680d4",
+      "sha256": "d8dd062155bf142754fae804f20b49849e9ce5d970de88b09b83e182721f8ade"
+    },
+    "tests/run_regression.py": {
+      "git_blob": "70bad3e49f7f52fc6d642cfbf22af2cefb67c41b",
+      "sha256": "775c7e6a2d6248fe1ddbde7a8a751c1268b2b9221bd0bd2029471f6f5662d594"
+    },
+    "tests/compile_probe.gd": {
+      "git_blob": "414d23531577874f4bb91ec72c73c2044cf9d7b8",
+      "sha256": "e150e5a89d3f22c5d8503db5a56897aa548d6bed294ca9fc8c7cf86981fbbdf2"
+    },
+    "tests/test_m870_action_gate.py": {
+      "git_blob": "92b6407dc6edaf8c9d8764fec707fb5b89dd5856",
+      "sha256": "81c44dc7968a996c6e9b915c04cca88dfc8978069964cda449b8a037427599b6"
+    },
+    "tests/run_m870_action_isolated.py": {
+      "git_blob": "c438bc5a5b8635d7448b35b51bd153aff959137b",
+      "sha256": "13edf315b110212f0692b8a4054f34b613f01ba2e75a26f05c172bb6f26ff540"
+    },
+    "docs/qa/m870-fps-arms/closeout/README.md": {
+      "git_blob": "0c1a8d22a10de131eb32d147b4e9b430e6aec3e3",
+      "sha256": "4c79ff85c6ce69deae9325b061b817d685b7ace68798093a1063a96b1853e588"
+    },
+    "docs/qa/m870-fps-arms/closeout/action-gate.log": {
+      "git_blob": "14a5ffdee960b358ae2c06c055fffa9a6067a22d",
+      "sha256": "0fe8d5832da0e461b4ad8f9a9808f60c053da6a0689ef8bd0c469c2173235556"
+    },
+    "docs/qa/m870-fps-arms/closeout/action-isolated-repeat1.log": {
+      "git_blob": "2ab4a63b3d45d48813a63d45ac714582315ed076",
+      "sha256": "76ff5d96c9894886634cb3eeefebb9848cbba4d1c0264a0c29dee559c3cf5545"
+    },
+    "docs/qa/m870-fps-arms/closeout/action-isolated-repeat2.log": {
+      "git_blob": "2ab4a63b3d45d48813a63d45ac714582315ed076",
+      "sha256": "76ff5d96c9894886634cb3eeefebb9848cbba4d1c0264a0c29dee559c3cf5545"
+    },
+    "docs/qa/m870-fps-arms/closeout/closeout-compile-attempt.log": {
+      "git_blob": "6d8f017437acf880f1af699e764143648fd1ea09",
+      "sha256": "d4ac5e91400381db88249716b91beafadf3c2dd203880afda2747aed8f718dce"
+    },
+    "docs/qa/m870-fps-arms/closeout/closeout-verdicts.json": {
+      "git_blob": "e579ecf5deb2c925178df9bb1f1ab402477b273f",
+      "sha256": "cf7c973eb9a1fbeb427d7ff608b7c8aaeefc9b7d4d71eb07b386fccd1e3f2acf"
+    }
+  },
+  "documentation_base": "1e107095f0deba758487c6511c2e630b0669b7c4; exact README/FEATURE-MAP preserved including PR83"
+}
