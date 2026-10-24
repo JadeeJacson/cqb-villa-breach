@@ -10,6 +10,7 @@ var cross: Label
 var map_panel: PanelContainer
 var floorplan: Control
 var _starting := false
+var _scene_pending := false
 var _root: Control
 
 func _ready() -> void:
@@ -136,9 +137,20 @@ func toggle_fullscreen() -> void:
     pause_menu.refresh_fullscreen_label()
 
 func _scene(path: String) -> void:
-    get_tree().paused = false
-    var error := get_tree().change_scene_to_file(path)
-    if error!=OK:push_error("Mall scene change failed: "+str(error))
+    if _scene_pending:return
+    _scene_pending = true
+    # Keep the viewport alive until the input/button dispatch has returned.
+    # change_scene_to_file removes this interface from the tree immediately.
+    _commit_scene.call_deferred(path)
+
+func _commit_scene(path: String) -> void:
+    var tree := get_tree()
+    if tree==null:return
+    tree.paused = false
+    var error := tree.change_scene_to_file(path)
+    if error!=OK:
+        _scene_pending = false
+        push_error("Mall scene change failed: "+str(error))
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo:
