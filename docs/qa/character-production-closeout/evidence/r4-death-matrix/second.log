@@ -1,0 +1,243 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.03221666812897
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SCRIPT ERROR: Invalid access to property or key 'animation_player' on a base object of type 'Node3D'.
+          at: sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] sample (res://tests/character_gameplay/production_death_matrix.gd:60)
+[PRODUCTION-DEATH-MATRIX] cases=48 checks=96 failed=0

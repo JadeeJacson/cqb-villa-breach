@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FpsDirector: GDQuest 参照层 开
+OPTIC_SCREEN (640.0, 360.0) center=(640.0, 360.0) aperture=(-0.0, 0.0, -0.60356)
+M870_METRICS contact_m=0.00021847565949 wrist_step_m=0.49739864468575 forearm_step_deg=17.4408832969284 nearest_source_depth_m=0.06753925234079
+M870_PHASE_STEPS { "draw": 0.49739864468575, "idle": 0.0629014223814, "fire": 0.02008651010692, "load_begin": 0.04172618314624, "shell": 0.06089420244098, "load_end": 0.02970307692885, "pump": 0.00615457817912, "inspect": 0.01741679571569, "interact": 0.02020210400224, "throw": 0.07698573172092, "melee": 0.0309578012675 }
+M870_FINAL_METRICS contact_m=0.00021847565949 forearm_step_deg=17.4408832969284
+M870_PINCH { "before_pad_gap_m": 0.06542614847422, "pad_gap_m": 0.01827494055033, "bones": 6, "rotation_only": true }
+FpsDirector: GDQuest 参照层 开
+FpsDirector: GDQuest 参照层 开
+M870_ALL_CASES_METRICS contact_m=0.00021847565949 forearm_step_deg=43.1087139646445
+M870_FPS_ARMS_DONE checks=1732 failed=0

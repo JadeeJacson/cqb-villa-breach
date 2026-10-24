@@ -20,6 +20,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = {
+    "m870_action_machine": ("verify_m870_action_machine.gd", 30, 60, r"M870_ACTION_DONE checks=(\d+) failed=(\d+)"),
+    "m870_fps_arms": ("verify_m870_fps_arms.tscn", 120, 1000, r"M870_FPS_ARMS_DONE checks=(\d+) failed=(\d+)"),
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
     "audit_contract": ("verify_audit_contract.tscn", 90, 28, r"\[AUDIT-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "level_definition": ("verify_level_definition.tscn", 90, 58, r"\[LEVEL-DEFINITION\] checks=(\d+) failed=(\d+)"),
@@ -62,6 +64,17 @@ def villa_mode_for(name: str, requested: str = "auto") -> str:
     if requested not in {"auto", "legacy", "runtime"}:
         raise ValueError("Unknown villa mode: " + requested)
     return ("legacy" if name in LEGACY_FIXTURE_SUITES else "runtime") if requested == "auto" else requested
+
+def compatibility_flags_for(name: str, requested: str = "auto") -> list[str]:
+    """Only historical geometry fixtures select legacy maps; runtime stays shipped."""
+    if villa_mode_for(name, requested) != "legacy":
+        return []
+    flags = ["--legacy-villa"]
+    # verify explicitly inspects mall_builder.gd and its legacy door/nav counts.
+    # Main's furnished mall adapter has a separate production-entry test suite.
+    if name == "verify":
+        flags.append("--legacy-mall")
+    return flags
 
 DEFAULT_SUITES = [name for name in SPECS if name != "map_audit"]
 AUDIT_CATEGORIES = ("doors", "threshold", "navfit", "islands", "anchors", "cover", "holes", "edges", "overlap", "swing")
@@ -261,10 +274,11 @@ def main() -> int:
         mode = villa_mode_for(name, "legacy" if args.legacy_villa else args.villa_mode)
         if mode == "legacy":
             if "--" not in suite_args:suite_args.append("--")
-            suite_args.append("--legacy-villa")
+            suite_args.extend(compatibility_flags_for(name, mode))
         result = execute(name, suite_args, budget, godot, output, expected_maps,
                          list(dict.fromkeys(args.audit_only)) if args.audit_only else None)
         result["villa_mode"] = mode
+        result["mall_mode"] = "legacy" if "--legacy-mall" in suite_args else "runtime"
         record(result)
         if name == "compile" and not result["passed"]:
             break  # Dependent scenes cannot be meaningful and may hang on a parse error.

@@ -1,0 +1,137 @@
+[
+  {
+    "path": "assets/fps/m870/grip_profile.json",
+    "sha256": "029a2415227323f5d99108e46074012b3eb9dd3faadb676341c59f359136f60c",
+    "git_blob_sha": "512f22e83ee0b5885ca37895068b8e0040c07533"
+  },
+  {
+    "path": "scenes/labs/m870_fps_arms_lab.tscn",
+    "sha256": "80590aa228d141ba65f0feeeb6f3706f8ef1158b754b353cd76906be9b9fd833",
+    "git_blob_sha": "bff7c4a6bd19879b8e872b3411f34dc50e657d60"
+  },
+  {
+    "path": "scripts/dev/m870_fps_arms_lab.gd",
+    "sha256": "1e60ad07d2cad5afa8cafe004763c9837a5ac68189884d004c1b6a421f975b60",
+    "git_blob_sha": "ef1e35625777d21e82b354cfbdccf051ae1c1408"
+  },
+  {
+    "path": "scripts/dev/m870_fps_arms_lab.gd.uid",
+    "sha256": "a75d8eb87b2c5145abde91d6adf4eb1fba0bedefe2e82672308858d1026360d5",
+    "git_blob_sha": "8323b2c7f5d7274659693fb8eec1ea62c212e781"
+  },
+  {
+    "path": "scripts/fps/ak/fps_ak_reload_view.gd",
+    "sha256": "a8d3475f96f3b4c014ac05b7e563778389df6bd566c68add163ed4da0d8e5bbd",
+    "git_blob_sha": "573dbe7b0833ce011701f91c291b45a1d22d923f"
+  },
+  {
+    "path": "scripts/fps/ak/fps_ak_v4_view.gd",
+    "sha256": "e71d00d1ae4b95f5d705de24ee032d3fa535a8c3e4d56c09a915e1160ec6c2d8",
+    "git_blob_sha": "11735118751dabdd5e05ce95ada5f50a2318d1a9"
+  },
+  {
+    "path": "scripts/fps/ak/fps_hand_pose.gd",
+    "sha256": "ebb5f15703a0ed0cea005c6bbed22d17ea793f40dc3f6109f1bb532bada4fd37",
+    "git_blob_sha": "ba29f28419616d1491a581cfe0ed6562ad8ca5a7"
+  },
+  {
+    "path": "scripts/fps/ak/fps_v4_refiner.gd",
+    "sha256": "ee73a764c05baf5af79300888791f8e88ff6f8f1fc2e6d181a619a0c9baf940b",
+    "git_blob_sha": "2bed3ad2f91c5f30f2c766cc8c9f0bc80a2bba18"
+  },
+  {
+    "path": "scripts/fps/shotgun/m870_action_machine.gd",
+    "sha256": "91a6746324298a257ae62707b0f110890a938b7f4797508ad84b8532db1278f9",
+    "git_blob_sha": "c929b7c8dc1ca92f0e8373a49c358e31a7cd6c10"
+  },
+  {
+    "path": "scripts/fps/shotgun/m870_action_machine.gd.uid",
+    "sha256": "db04c655c332c9d3c3fe0f302345e9ef9b3afe8d0c0903839c1342b5aee4a4a8",
+    "git_blob_sha": "bb1763c039135e9a49869ad7b00b7370f04d7cd4"
+  },
+  {
+    "path": "scripts/fps/shotgun/m870_fps_director.gd",
+    "sha256": "b5f3df59160c7cd06a9aa9823078f8de437fa0c6ca270d57455af683c8eb50d2",
+    "git_blob_sha": "e2e8caeb3ea9de58b34ea3c141e6adcb58a1b1ab"
+  },
+  {
+    "path": "scripts/fps/shotgun/m870_fps_director.gd.uid",
+    "sha256": "ea7e88d792acc7f677500d18410243b94f70d71d384b3f08347326736c2b0ede",
+    "git_blob_sha": "1f98451cb67dc99f1b0266b0f7fc3936ba744df5"
+  },
+  {
+    "path": "scripts/fps/shotgun/m870_fps_view.gd",
+    "sha256": "f513da6eb550581660bec883a9112c83a8f6b2bd6a262ee04ea591d57f90c80c",
+    "git_blob_sha": "a60010ec067914a49955a7279c9ae832f674438e"
+  },
+  {
+    "path": "scripts/fps/shotgun/m870_fps_view.gd.uid",
+    "sha256": "0171492e0da4a6db1e9f3663c7e145cc15454fd8c44e4a61e37f2e0a21a2910a",
+    "git_blob_sha": "bc9e267ec93b89c8a54a12a64fd8b6b6cd4b44b8"
+  },
+  {
+    "path": "scripts/fps/shotgun/m870_pose_pipeline.gd",
+    "sha256": "9f9f6a79da1a3972f279140d0f1e9746586c5d3962a29bd9abc3d6f8ca6fe1c6",
+    "git_blob_sha": "7a3644188e08a0b763a0e47b37588af5dcf41015"
+  },
+  {
+    "path": "scripts/fps/shotgun/m870_pose_pipeline.gd.uid",
+    "sha256": "03a465117c7fd4113f7f4a39ea10d9c261b4dba96657c08b8e4880033434c7ff",
+    "git_blob_sha": "67018bb7b0ea54e1cca9451b6fe871c0a69986b2"
+  },
+  {
+    "path": "scripts/player/player.gd",
+    "sha256": "0365116a5f3d29aab416b70fa68c34f8bd078d9f61fc1f56fe77d7794d65eb27",
+    "git_blob_sha": "c8ed30628145a2dcc470a84d1b086ac75b53d5f6"
+  },
+  {
+    "path": "scripts/weapons/m870_model.gd",
+    "sha256": "28ca3180f1be386a671926121c948b2dfd21dae9304e58d6e332573056e1f799",
+    "git_blob_sha": "40209e7007b41e1724e6602a5f86ed63a4a8144a"
+  },
+  {
+    "path": "scripts/weapons/weapon.gd",
+    "sha256": "ea298d214500ab1c305f9f2eeb4990393137a20e9518ad4f9e097175dc831d72",
+    "git_blob_sha": "2b17f69704e351bb20bdf8a522c5d08badd752b9"
+  },
+  {
+    "path": "scripts/weapons/weapon_manager.gd",
+    "sha256": "b1cdefd8123f18ed11c67b5402888c41af8474e24355a684e5824b4c43c0be99",
+    "git_blob_sha": "16bfc0ce60d9cce604e94cf814f5be344e833b0c"
+  },
+  {
+    "path": "start-m870-fps-arms-lab.bat",
+    "sha256": "76b61df18f1c485049e0b7bb4ff655bbed8dce0762f4979750f114b9b260462f",
+    "git_blob_sha": "4618237b54682f181071a93b4f4fb0e90d39676e"
+  },
+  {
+    "path": "tests/compile_probe.gd",
+    "sha256": "7568c8c4d45efdbe829e0887b2fdd05b9096d3ca8ae9d5fe572fc74c85124e9e",
+    "git_blob_sha": "27f07af62b0ebdd25f51ea35322c9b73b974c083"
+  },
+  {
+    "path": "tests/run_regression.py",
+    "sha256": "fc5b250280feafd5e483c81e836aa7463d9902732679fe8d2b8717d5a2fe6faf",
+    "git_blob_sha": "e66a445bf9946fc06511266195b0f29bbb95c56b"
+  },
+  {
+    "path": "tests/verify_fps_director.gd",
+    "sha256": "e18f732e5e1cfa80b3e1ef3a5257f119c0a8508daa8757460055c9ff2fa3ff40",
+    "git_blob_sha": "b8a437e5aaf6b5864de75e3da3e4fe475cbaa0c0"
+  },
+  {
+    "path": "tests/verify_m870_fps_arms.gd",
+    "sha256": "617d1763302b66b05aa0af42831cfca35f49a6ea81e8f9d3f9f16d5035cd12b2",
+    "git_blob_sha": "fcfb06bf5f18fc9cfa7fcca9f14101c070428317"
+  },
+  {
+    "path": "tests/verify_m870_fps_arms.gd.uid",
+    "sha256": "efda57873ea08caaa9abd2140f466092288ea73289159edcf371c0050593b4a6",
+    "git_blob_sha": "790684946768a9b1964b2a03c7864fad70029492"
+  },
+  {
+    "path": "tests/verify_m870_fps_arms.tscn",
+    "sha256": "e5fb1e661beffbdc054567b3bebdf5d8d99c3edd46bc88e19d70c4ab2a2f09ec",
+    "git_blob_sha": "121a21243f50108c0e870aa7c04d54517df8bad9"
+  }
+]

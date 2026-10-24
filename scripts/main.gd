@@ -35,12 +35,22 @@ var _menu_time := 0.0
 
 func _ready() -> void:
     level_ready = false
+    # Opt-in native mall launcher; default villa selection and saved settings stay untouched.
+    if "--mall" in OS.get_cmdline_user_args() and not Engine.has_meta("mall_cli_consumed"):
+        Engine.set_meta("mall_cli_consumed",true)
+        GameState.mission = 3
+    if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args():
+        Engine.set_meta("mall_reset_launch",true)
+        Engine.set_meta("mall_reset_show_menu",not GameState.auto_start and not "--auto" in OS.get_cmdline_user_args())
+        GameState.auto_start = false
+        get_tree().change_scene_to_file.call_deferred("res://scenes/dev/mall_reset.tscn")
+        return
     # 不设置 PROCESS_MODE_ALWAYS：暂停必须真的冻住敌人、玩家与计时
     if GameState.fullscreen:
         get_window().mode = Window.MODE_FULLSCREEN
 
     # 1. 世界
-    map = Missions.runtime_builder(GameState.mission)
+    map = get_meta("mission_builder", Missions.runtime_builder(GameState.mission))
     if map.has_method("initialize"):
         var built: Dictionary = await map.initialize(self)
         if not built.ok:
@@ -70,8 +80,8 @@ func _ready() -> void:
                 return
     # 布点只问行动表要一张「这一局开局留几个人」的排布：守点局只留一半（另一半靠增援送进来），
     # 突袭局留四分之三（对手是时间不是人数），清剿行返回的就是 GameState.diff_cfg() 本身
-    enemy_count = map.spawn_enemies(self, GameState.pending_seed,
-            Scenarios.initial_plan(GameState.diff_cfg(), GameState.mission, GameState.op))
+    var initial_plan:Dictionary=GameState.diff_cfg() if map.has_method("initial_plan_for") else Scenarios.initial_plan(GameState.diff_cfg(), GameState.mission, GameState.op)
+    enemy_count = map.spawn_enemies(self, GameState.pending_seed,initial_plan)
     # 收工账按「场上实际有几名嫌犯」记，而不是 builder 的返回值：商场的卡车司机是 build() 时
     # 另挂的第 19 个 Enemy，不在 spawn_enemies 的返回数里 —— 于是打死司机也计入"已处理"，
     # 18 个名额满了就提前判胜，场上还站着一个活人（清剿局实测可复现）。
@@ -125,6 +135,11 @@ func _ready() -> void:
         var error: Error = get_tree().change_scene_to_file("res://scenes/dev/villa_art_slice.tscn")
         if error != OK:
             push_error("Cannot open furnished villa preview"))
+    menu.motel_requested.connect(func() -> void:
+        get_tree().paused = false
+        var error: Error = get_tree().change_scene_to_file("res://scenes/dev/motel_ring_select.tscn")
+        if error != OK:
+            push_error("Cannot open rebuilt motel selection"))
     menu.labs_requested.connect(func() -> void:
         get_tree().paused = false
         Engine.set_meta("lab_hub_from_game", true)
@@ -179,6 +194,14 @@ func _enter_menu() -> void:
 
 func _on_menu_start(daily: bool) -> void:
     AudioManager.play_2d("ui_click")
+    if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args():
+        GameState.daily_mode = daily
+        GameState.daily_seed = int(Time.get_date_string_from_system().replace("-","")) if daily else 0
+        GameState.pending_seed = GameState.daily_seed if daily else randi()
+        Engine.set_meta("mall_reset_launch",true)
+        Engine.set_meta("mall_reset_daily",Time.get_date_string_from_system() if daily else "")
+        get_tree().change_scene_to_file("res://scenes/dev/mall_reset.tscn")
+        return
     if daily:
         GameState.daily_mode = true
         GameState.daily_seed = int(Time.get_date_string_from_system().replace("-", ""))
@@ -198,6 +221,9 @@ func _start_run() -> void:
 
     player = Player.new()
     add_child(player)
+    # Map-owned camera settings: legacy maps retain Player defaults.
+    if map.has_method("configure_player"):
+        map.configure_player(player)
     # 入口点：别墅 / 北仓直接读 const 字段；商场图走 get_player_entry()
     # 暴露两入口随机（plan §2.2.1）—— 其他两张图没有这两个方法也不会出问题，
     # 因为 Object 资源查 get_player_entry() 不存在时返回 null，map.get() 兜底。

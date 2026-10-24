@@ -1,0 +1,75 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.03221666812897
+TURN_METRIC crouch=false hz=30 drift=0.00000119218601 lift=0.06792742166996 steps=14 grip=0.00000048748666 neck=64.9851245184126
+TURN_PELVIS_METRIC crouch=false hz=30 max_step_m=0.01932794041932 frame=138 delta=(-0.010583, 0.000094, -0.016173)
+TURN_CHECK no more than10cm/frame pelvis jump through180 30false: true
+TURN_CHECK support foot stays world-planted 30false: true
+TURN_CHECK turn has visible bounded swing-foot clearance: true
+TURN_CHECK large reversal requires multiple alternating steps: true
+TURN_CHECK hips finish facing commanded direction: true
+TURN_CHECK fast turn never twists neck beyond anatomical limit: true
+TURN_CHECK turn preserves two-hand weapon contact: true
+TURN_CHECK turn animation never translates gameplay body: true
+TURN_CHECK moving locomotion releases idle world anchors: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+TURN_METRIC crouch=false hz=60 drift=0.00000119803849 lift=0.0698869839716 steps=14 grip=0.0000005053779 neck=64.963001535691
+TURN_PELVIS_METRIC crouch=false hz=60 max_step_m=0.01115184742957 frame=271 delta=(-0.004712, -0.000072, -0.010107)
+TURN_CHECK no more than10cm/frame pelvis jump through180 60false: true
+TURN_CHECK support foot stays world-planted 60false: true
+TURN_CHECK turn has visible bounded swing-foot clearance: true
+TURN_CHECK large reversal requires multiple alternating steps: true
+TURN_CHECK hips finish facing commanded direction: true
+TURN_CHECK fast turn never twists neck beyond anatomical limit: true
+TURN_CHECK turn preserves two-hand weapon contact: true
+TURN_CHECK turn animation never translates gameplay body: true
+TURN_CHECK moving locomotion releases idle world anchors: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+TURN_METRIC crouch=false hz=120 drift=0.00009693086031 lift=0.0698780730772 steps=14 grip=0.00000050926229 neck=64.9494504403777
+TURN_PELVIS_METRIC crouch=false hz=120 max_step_m=0.00667800474912 frame=505 delta=(-0.000799, -0.006466, 0.001467)
+TURN_CHECK no more than10cm/frame pelvis jump through180 120false: true
+TURN_CHECK support foot stays world-planted 120false: true
+TURN_CHECK turn has visible bounded swing-foot clearance: true
+TURN_CHECK large reversal requires multiple alternating steps: true
+TURN_CHECK hips finish facing commanded direction: true
+TURN_CHECK fast turn never twists neck beyond anatomical limit: true
+TURN_CHECK turn preserves two-hand weapon contact: true
+TURN_CHECK turn animation never translates gameplay body: true
+TURN_CHECK moving locomotion releases idle world anchors: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+TURN_METRIC crouch=true hz=30 drift=0.00000077843413 lift=0.05501751754761 steps=16 grip=0.00000037814908 neck=64.9999391987224
+TURN_PELVIS_METRIC crouch=true hz=30 max_step_m=0.0433787740767 frame=154 delta=(-0.032351, 0.001042, 0.02888)
+TURN_CHECK no more than10cm/frame pelvis jump through180 30true: true
+TURN_CHECK support foot stays world-planted 30true: true
+TURN_CHECK turn has visible bounded swing-foot clearance: true
+TURN_CHECK large reversal requires multiple alternating steps: true
+TURN_CHECK hips finish facing commanded direction: true
+TURN_CHECK fast turn never twists neck beyond anatomical limit: true
+TURN_CHECK turn preserves two-hand weapon contact: true
+TURN_CHECK turn animation never translates gameplay body: true
+TURN_CHECK moving locomotion releases idle world anchors: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+TURN_METRIC crouch=true hz=60 drift=0.00000097029329 lift=0.05499956164837 steps=16 grip=0.00000033219899 neck=64.9997547836148
+TURN_PELVIS_METRIC crouch=true hz=60 max_step_m=0.02177181653678 frame=333 delta=(0.00503, -0.00026, -0.021181)
+TURN_CHECK no more than10cm/frame pelvis jump through180 60true: true
+TURN_CHECK support foot stays world-planted 60true: true
+TURN_CHECK turn has visible bounded swing-foot clearance: true
+TURN_CHECK large reversal requires multiple alternating steps: true
+TURN_CHECK hips finish facing commanded direction: true
+TURN_CHECK fast turn never twists neck beyond anatomical limit: true
+TURN_CHECK turn preserves two-hand weapon contact: true
+TURN_CHECK turn animation never translates gameplay body: true
+TURN_CHECK moving locomotion releases idle world anchors: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+TURN_METRIC crouch=true hz=120 drift=0.00000107876588 lift=0.05499057624817 steps=16 grip=0.0000004569217 neck=64.9988531986444
+TURN_PELVIS_METRIC crouch=true hz=120 max_step_m=0.01089931000024 frame=622 delta=(-0.010854, 0.000245, -0.000959)
+TURN_CHECK no more than10cm/frame pelvis jump through180 120true: true
+TURN_CHECK support foot stays world-planted 120true: true
+TURN_CHECK turn has visible bounded swing-foot clearance: true
+TURN_CHECK large reversal requires multiple alternating steps: true
+TURN_CHECK hips finish facing commanded direction: true
+TURN_CHECK fast turn never twists neck beyond anatomical limit: true
+TURN_CHECK turn preserves two-hand weapon contact: true
+TURN_CHECK turn animation never translates gameplay body: true
+TURN_CHECK moving locomotion releases idle world anchors: true
+[TURN-PELVIS-CONTINUITY] checks=54 failed=0

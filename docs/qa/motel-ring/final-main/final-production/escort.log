@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[MOTEL-ESCORT] world_ready: true { "ok": true }
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+[MOTEL-ESCORT] escort_room.f1.n2.alcove: true { "ok": true, "start": (-2.6, 0.03, -11.9), "end": (0.033213, 0.000832, 17.13002), "target": (0.0, 0.0, 19.32), "sim_seconds": 27.7666666666667, "travelled_m": 39.7362784910947, "max_leash_m": 7.02873468399048, "top_y": 0.02999999932945, "door_pushes": 0, "stuck_events": 0 }
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[MOTEL-ESCORT] escort_room.f2.s1.alcove: true { "ok": true, "start": (-13.475, 3.33, 11.4), "end": (0.033253, 0.000828, 17.13077), "target": (0.0, 0.0, 19.32), "sim_seconds": 39.7166666666667, "travelled_m": 58.9930285708979, "max_leash_m": 7.02086019515991, "top_y": 3.32999992370605, "door_pushes": 0, "stuck_events": 0 }
+[MOTEL-ESCORT] two_actual_arrival_events: true 2
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[MOTEL-ESCORT] no_cross_floor_arrival: true <null>
+[MOTEL-ESCORT] native_audio_playbacks_retired: true { "pending": 0 }
+[MOTEL-ESCORT-COMPLETE] checks=6 failures=0

@@ -1,0 +1,42 @@
+extends Node3D
+const Jump=preload("res://scripts/characters/actions/jump_motion.gd")
+var checks:=0
+var failed:=0
+func ok(value:bool,label:String)->void:
+    checks+=1
+    if not value:failed+=1;print("JUMP_FAIL ",label)
+func _ready()->void:
+    var j=Jump.new()
+    j.advance(.016,false,-4.0)
+    ok(not j.active(),"spawn in air does not invent a jump")
+    j.advance(.016,true,0.0)
+    j.advance(.016,false,5.0)
+    ok(j.phase=="takeoff" and j.launches==1,"observed ground to ascent launches once")
+    for frame in 8:j.advance(1.0/60.0,false,4.0-frame*.3)
+    ok(j.phase=="airborne" and j.launches==1,"flight not repeated launch")
+    j.advance(.016,false,-3.0)
+    ok(j.phase=="airborne" and j.landings==0,"descent is not landing")
+    j.advance(.016,true,0.0)
+    ok(j.phase=="landing" and j.landings==1,"actual ground triggers landing")
+    for frame in 15:j.advance(1.0/60.0,true,0.0)
+    ok(j.phase=="grounded" and j.landings==1,"bounded recovery")
+    j.advance(.016,false,-1.0)
+    ok(j.phase=="airborne" and j.launches==1,"walk off edge is fall, not takeoff")
+    for bad in [NAN,INF,-1.0,0.0]:
+        var previous:float=j.clock;j.advance(bad,false,-1.0)
+        ok(j.clock==previous,"invalid delta ignored "+str(bad))
+    var previous:float=j.clock;j.advance(.016,false,NAN)
+    ok(j.clock==previous,"nonfinite velocity ignored")
+    j.advance(.016,true,0.0)
+    j.advance(.016,false,-2.0)
+    ok(j.phase=="airborne","loss of support during landing returns to air")
+    j.advance(.016,false,3.0,true)
+    ok(not j.active(),"protected downed restraint pickup cancels")
+    j.advance(.016,false,3.0)
+    ok(not j.active(),"protected cancellation cannot relaunch in air")
+    j.advance(.016,true,0.0);j.advance(.016,false,5.0)
+    j.cancel()
+    ok(not j.active() and j.clock==0.0,"explicit death cancel")
+    j.advance(.016,true,0.0);j.advance(.016,false,5.0);j.advance(20.0,false,2.0)
+    ok(j.clock<=.100001,"large step bounded")
+    print("[JUMP-MOTION-CONTRACT] checks=%d failed=%d"%[checks,failed]);AudioManager.request_quit(failed)

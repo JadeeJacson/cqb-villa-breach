@@ -1,0 +1,26 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "isolated native components; NOT production import/game/FPS acceptance",
+  "inputs_sha256": {
+    "scripts/characters/hold/pose_solver.gd": "2eb76111e66e440ace68ffcea4fa0e3ee66b2f3a9e64fbdba2b3a25bb6e7165b",
+    "tests/fixtures/character_pose_solver_reference.gd": "280a6a0cbd45bcf0a29daac7fd3b603a4f63923d483f61debdc8f765add62b52",
+    "scripts/characters/locomotion/character_perf.gd": "cd7b1a9d767e1270179f1ea9f40d24e939d61e1cf33b201651ae3e6bf7e49763",
+    "scripts/characters/locomotion/character_update_budget.gd": "7015386c55f9929c8f0f0168d62c1b513c1e27d8b45eeb8f070424ce9e09b2f7",
+    "scripts/characters/locomotion/character_ground_cache.gd": "cbb51d3c83ee77fea01e812e154d65a04e51bcf24bab930a5e83e69659b8721c",
+    "scripts/characters/actions/death_handoff.gd": "91cc29a486f8ee6c245ec1fd970a2369b197154e00fbc9f31c216861712261a4",
+    "tests/character_runtime_perf/solver_checks.gd": "71960ced13790d99d56651136d95c762e98b48fc69606f97d9148b22b1a90610",
+    "tests/character_runtime_perf/component_checks.gd": "7854b6b481752ac7da66869249b13a2dce1d342cdf2e4c25d072d37d97286530"
+  },
+  "results": [
+    {
+      "test": "solver_checks",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "test": "component_checks",
+      "exit": 0,
+      "passed": true
+    }
+  ]
+}

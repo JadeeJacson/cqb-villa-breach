@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[MOTEL-SQUAD] world_ready: true { "ok": true }
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+[MOTEL-SQUAD] follow_observe.court: true { "ok": true, "frames": 442, "buddy_walked_m": 20.4941155801062, "peak_separation_m": 3.75859999656677, "player_end": (-2.972138, 0.0008, 0.228106), "buddy_end": (-0.574336, 0.000831, 2.882298), "target": (-3.2, 0.0, 0.0), "order": 0 }
+[SQUAD-TRACE] player=(-0.349935, 3.300099, -6.140369) buddy=(-4.926096, 3.300842, -5.708329) target=(1.575772, 3.300099, -5.55594) next=(-3.712941, 3.2375, -5.617764) script=res://scripts/motel_ring/mission_buddy.gd velocity=(3.390565, 0.0, 0.253116)
+[MOTEL-SQUAD] follow_f2.observe.n: true { "ok": true, "frames": 920, "buddy_walked_m": 39.8133240080206, "peak_separation_m": 5.43074035644531, "player_end": (-0.31676, 3.300099, -6.146039), "buddy_end": (-3.852417, 3.30084, -5.628175), "target": (0.0, 3.3, -6.2), "order": 0 }
+[MOTEL-SQUAD] follow_f2.patrol.outer: true { "ok": true, "frames": 275, "buddy_walked_m": 15.5744527205825, "peak_separation_m": 3.79350709915161, "player_end": (-7.050591, 3.300099, -14.18303), "buddy_end": (-3.472694, 3.300805, -13.93978), "target": (-7.36, 3.3, -14.2), "order": 0 }
+[MOTEL-SQUAD] follow_room.f2.n1.alcove: true { "ok": true, "frames": 782, "buddy_walked_m": 38.0988453868777, "peak_separation_m": 9.34457302093506, "player_end": (-7.427649, 3.300936, -11.59538), "buddy_end": (-4.367028, 3.300727, -13.45302), "target": (-7.85, 3.3, -11.9), "order": 0 }
+[SQUAD-TRACE] player=(-1.152606, 0.000832, 10.04385) buddy=(-4.998524, 0.000819, 10.0597) target=(0.619564, 0.000832, 10.99733) next=(-2.802228, -0.0125, 10.4262) script=res://scripts/motel_ring/mission_buddy.gd velocity=(3.352803, 0.0, 0.564547)
+[MOTEL-SQUAD] follow_objective.office: true { "ok": true, "frames": 1006, "buddy_walked_m": 54.2903113886714, "peak_separation_m": 8.41381549835205, "player_end": (4.529111, 0.000832, 10.19421), "buddy_end": (0.932676, 0.00082, 10.28422), "target": (4.8, 0.0, 10.2), "order": 0 }
+[MOTEL-SQUAD] follow_exit.front: true { "ok": true, "frames": 196, "buddy_walked_m": 6.6676234761253, "peak_separation_m": 3.54090476036072, "player_end": (0.072623, 0.000935, 18.83179), "buddy_end": (-0.316628, 0.000811, 16.31329), "target": (0.0, 0.0, 19.32), "order": 0 }
+[MOTEL-SQUAD] standard_health_no_rescue_teleport: true { "player_hp": 100.0, "buddy_hp": 120.0 }
+[MOTEL-SQUAD] avoidance_remains_enabled: true <null>
+[MOTEL-SQUAD] native_audio_playbacks_retired: true <null>
+[MOTEL-SQUAD-COMPLETE] checks=10 failures=0

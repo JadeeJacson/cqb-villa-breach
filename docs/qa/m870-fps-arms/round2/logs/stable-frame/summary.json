@@ -1,0 +1,50 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/cqb-villa-breach",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "import",
+      "passed": true,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 1,
+      "timeout": false,
+      "seconds": 4.38,
+      "log": "import.log",
+      "sha256": "862c7b3a4e7ca2ee5ed0956b79b454b20786a9e1c201d328907bab6cab099f86"
+    },
+    {
+      "suite": "m870_fps_arms",
+      "passed": false,
+      "checks": 1624,
+      "failed": 3,
+      "exit_code": 1,
+      "engine_errors": 0,
+      "warnings": 1,
+      "problems": [
+        "exit=1",
+        "failure_line",
+        "assertions_failed=3"
+      ],
+      "seconds": 2.62,
+      "log": "m870_fps_arms.log",
+      "sha256": "ca31f4cfb6b9b2cdaf0d507df37c31e3417b46e55e791800acfa232b469e3ccd",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "compile",
+      "passed": true,
+      "checks": 84,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 2.67,
+      "log": "compile.log",
+      "sha256": "e8f19d7e38cae7b32c54bc8372dba41d27eddb0d3abfd31bfa4e4c88c7eb59f7",
+      "villa_mode": "runtime"
+    }
+  ]
+}

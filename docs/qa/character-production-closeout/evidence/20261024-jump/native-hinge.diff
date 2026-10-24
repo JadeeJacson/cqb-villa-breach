@@ -1,0 +1,16 @@
+--- production
++++ rejected-native-hinge
+@@ -282,6 +282,13 @@
+             initial_bend = rad_to_deg(acos(clampf(upper.dot(lower), -1.0, 1.0)))
+             var axis_basis := Basis(Quaternion(Vector3.BACK, axis))
+             body.joint_rotation = (body.body_offset.basis.inverse() * pose.basis.inverse() * axis_basis).get_euler()
++        if joint == "hinge":
++            body.joint_type = PhysicalBone3D.JOINT_TYPE_HINGE
++            body.set("joint_constraints/angular_limit_enabled",true)
++            # Native hinge constrains its local Z axis, matching the captured frame.
++            body.set("joint_constraints/angular_limit_lower",initial_bend-float(entry.swing_deg))
++            body.set("joint_constraints/angular_limit_upper",initial_bend)
++            continue
+         body.joint_type = PhysicalBone3D.JOINT_TYPE_6DOF
+         for axis in ["x", "y", "z"]:
+             var prefix: String = "joint_constraints/" + axis + "/"

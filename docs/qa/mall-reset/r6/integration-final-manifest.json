@@ -1,0 +1,86 @@
+{
+  "integration_code_commit": "b572fd66609a6edf613a435ec68f052a41a8f1d3",
+  "latest_main_preserved": "462d4e5488a995d282ea1ec634d1a2e3ffa170d9",
+  "actual_main_into_branch_merge": "ee66c0d88ae32ec5c9a1c4e49817e9596fba6a25",
+  "integration_pr": 82,
+  "preservation": "real server-side merge, then restore only eight shared-path mall delta; doc append conflicts retain full latest main and mall additions; no force push or synthetic ancestry",
+  "source": {
+    "checks": 718,
+    "failed": 0,
+    "engine_errors": 0,
+    "warnings": 0
+  },
+  "core": {
+    "compile": {
+      "passed": true,
+      "checks": 76,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0
+    },
+    "ui": {
+      "passed": true,
+      "checks": 24,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0
+    },
+    "ops": {
+      "passed": true,
+      "checks": 230,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0
+    },
+    "buddy": {
+      "passed": true,
+      "checks": 72,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0
+    }
+  },
+  "pack": {
+    "ok": true,
+    "runtime_checks": 36,
+    "sha256": "4b4a4bdf93bfefa99e9d83746beedb6144fc83f9d9a67f46fbc4de74a0b70cff"
+  },
+  "builds": [
+    {
+      "platform": "linux",
+      "binary": "VillaBreach-integrated.x86_64",
+      "bytes": 136648160,
+      "sha256": "605b5e343b1d61d56ac441450cd4759e8f3265dc036f504adab2189297d657c3",
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0
+    },
+    {
+      "platform": "windows",
+      "binary": "VillaBreach-integrated.exe",
+      "bytes": 172274864,
+      "sha256": "67de8cd743c2e9153329be87074ae98d21e8b8aaa69efbe5653bb33719c92700",
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0
+    }
+  ],
+  "native_exit": 0,
+  "native_seconds": 62.5,
+  "native_engine_errors": 0,
+  "native_warnings": 1,
+  "workspace": "runtime snapshot rehydrated from GitHub main patch content plus SHA1-verified new weapon binaries, not complete fresh clone. Three absent unrelated historical test fixtures noted in local-patch-restore; no product source restore failed. New-main production code/assets restored; exact main history retained remotely.",
+  "unverified": [
+    "Windows runtime",
+    "RTX4060 Forward+ performance and temperatures",
+    "headphone sound",
+    "full human four-floor firefight and balancing",
+    "global verify not rerun; historical failure boundaries retained"
+  ],
+  "ci": "pending combined state with0contexts; check_runs403; local evidence not CI green",
+  "supersedes": "pre-main r6/final-manifest.json and native-report.json are retained as historical pre-integration runs; this manifest is current."
+}

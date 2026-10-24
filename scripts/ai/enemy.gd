@@ -10,6 +10,7 @@ const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 const Cover = preload("res://scripts/ai/cover_survey.gd")
 const Det = preload("res://scripts/ai/deterrence.gd")
 const Ai = preload("res://scripts/ai/ai_common.gd")
+var _stair_hop := preload("res://scripts/ai/stair_stall_hop.gd").new()
 const Floors = preload("res://scripts/world/floors.gd")
 
 enum State { PATROL, SUSPICIOUS, ALERT, COMBAT, SEARCH, SURRENDER, ARRESTED, DEAD, HESITATE }
@@ -2510,6 +2511,7 @@ func apply_stun(t: float) -> void:
 
 func _die(is_head: bool, part: String = "", impact: Dictionary = {}, from_pos: Vector3 = Vector3.ZERO) -> void:
     if state==State.DEAD:return
+    _stair_hop.pause()
     _cancel_weapon_pickup("dead")
     _rig.cancel_restraint()
     var hit_position:Vector3=impact.get("position",_rig.point_of("Head" if is_head else "Chest"))
@@ -2587,6 +2589,7 @@ func _yield_side(dir: Vector3) -> float:
 ## 在观察账里被读成「想走却走不动」（实测那次 2.13s「前面没东西」就是这么来的）；
 ## 而不调 move_and_slide 的话连重力都不积分 —— 站定的人会悬着不掉。
 func _hold(delta: float) -> void:
+    _stair_hop.pause()
     _nav.velocity = Vector3.ZERO
     velocity.x = move_toward(velocity.x, 0.0, delta * 20.0)
     velocity.z = move_toward(velocity.z, 0.0, delta * 20.0)
@@ -2596,6 +2599,7 @@ func _hold(delta: float) -> void:
 
 func _move(speed: float, delta: float) -> void:
     if _door_retreat_left > 0.0:
+        _stair_hop.pause()
         _door_retreat_left = maxf(0.0,_door_retreat_left-delta)
         if not Ai.step_door_retreat(self,_door_retreat_dir,_door_retreat_origin,speed,delta):
             _door_retreat_left = 0.0
@@ -2646,6 +2650,15 @@ func _move(speed: float, delta: float) -> void:
         nav_giveups += 1
     if us["has_override"]:
         want = us["want_override"]
+
+    var hop: Dictionary = _stair_hop.step(self, dir, speed, delta, not is_dead and state not in [State.SURRENDER, State.ARRESTED, State.DEAD, State.HESITATE])
+    if hop.active:
+        want = hop.want
+    if hop.launch:
+        velocity.y = _stair_hop.JUMP_SPEED
+        _unstuck = 0.0
+        _stuck_total = 0.0
+        _avoid_stall = 0.0
 
     velocity.x = want.x
     velocity.z = want.z

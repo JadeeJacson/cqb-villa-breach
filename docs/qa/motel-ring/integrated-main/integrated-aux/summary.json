@@ -1,0 +1,19 @@
+[
+  {
+    "suite": "jump",
+    "checks": 17,
+    "failed": 0,
+    "exit_code": 0,
+    "engine_errors": 0,
+    "passed": true
+  },
+  {
+    "suite": "mall_entry",
+    "checks": 11,
+    "failed": 0,
+    "exit_code": 0,
+    "engine_errors": 0,
+    "passed": true,
+    "scope": "Real mall runtime; --legacy-villa only for return-path control, not default furnished-villa acceptance"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "floor_safety_bollard_real.gltf": {
+    "sha256": "872a4e359613aa1c861987fda30f587125874c61b51cbf7bbe719d367f410911",
+    "source_repo": "JadeeJacson/asset-library",
+    "source_sha": "e61c82914f739c2e0833f6f9e248d89e26468c10",
+    "source_path": "addons/asset_library/models/realism_expansion_f/floor_safety_bollard_real.gltf"
+  },
+  "rectangular_planter_trough_real.gltf": {
+    "sha256": "5eb4bef565965e1344c506621818db7dd1bac4e1b423776ad9cbdf88ce363d46",
+    "source_repo": "JadeeJacson/asset-library",
+    "source_sha": "e61c82914f739c2e0833f6f9e248d89e26468c10",
+    "source_path": "addons/asset_library/models/realism_expansion_l/rectangular_planter_trough_real.gltf"
+  }
+}
