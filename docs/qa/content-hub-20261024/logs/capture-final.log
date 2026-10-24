@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 24.2.6 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+ERROR: Error opening file 'res://icon.svg'.
+   at: load_image (core/io/image_loader.cpp:91)
+CAPTURE main-menu error=0 renderer=llvmpipe (LLVM 15.0.7, 256 bits)
+CAPTURE menu-controls error=0 renderer=llvmpipe (LLVM 15.0.7, 256 bits)
+CAPTURE menu-loadout error=0 renderer=llvmpipe (LLVM 15.0.7, 256 bits)
+CAPTURE hub-featured error=0 renderer=llvmpipe (LLVM 15.0.7, 256 bits)
+CAPTURE hub-weapons error=0 renderer=llvmpipe (LLVM 15.0.7, 256 bits)
+CAPTURE hub-character error=0 renderer=llvmpipe (LLVM 15.0.7, 256 bits)
+CAPTURE hub-maps error=0 renderer=llvmpipe (LLVM 15.0.7, 256 bits)
+CAPTURE hub-systems error=0 renderer=llvmpipe (LLVM 15.0.7, 256 bits)
+CAPTURE hub-archive error=0 renderer=llvmpipe (LLVM 15.0.7, 256 bits)
+CAPTURE hub-search error=0 renderer=llvmpipe (LLVM 15.0.7, 256 bits)
+CAPTURE hub-empty error=0 renderer=llvmpipe (LLVM 15.0.7, 256 bits)
+[CONTENT-CAPTURE] done

@@ -1,0 +1,57 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Could not find type "Enemy" in the current scope.
+          at: GDScript::reload (res://scripts/core/game_manager.gd:161)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "e" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/core/game_manager.gd:161)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/core/game_state.gd:0)
+ERROR: Failed to load script "res://scripts/core/game_state.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+HUB-AUDIT 按钮「CS01 · 第一人称动作」画出屏幕：字占 [614,740]→[658,781]（帧 1280×720）
+HUB-AUDIT 文本「实验 / WIP · CS01 动作」画出屏幕：字占 [42,785]→[1230,834]（帧 1280×720）
+HUB-AUDIT 按钮「M870 · 第一人称动作」画出屏幕：字占 [614,862]→[658,903]（帧 1280×720）
+HUB-AUDIT 文本「实验 / WIP · 手臂、装填与泵」画出屏幕：字占 [42,907]→[1230,956]（帧 1280×720）
+HUB-AUDIT 文字块压叠：「实验 / WIP · 开火、」[42,663] × 「正式行动、训练、商场与已保存」[28,660]，相交 1030×20
+HUB-AUDIT 文字块压叠：「实验 / WIP · 开火、」[42,663] × 「返回主菜单」[1088,651]，相交 142×29
+FAIL hub layout audit
+PANEL-AUDIT 文字块压叠：「VILLA BREACH」[384,70] × 「操 作 说 明」[579,37]，相交 122×7
+PANEL-AUDIT 文字块压叠：「VILLA BREACH」[384,70] × 「W A S D」[363,98]，相交 38×25
+PANEL-AUDIT 文字块压叠：「VILLA BREACH」[384,70] × 「移动」[448,98]，相交 34×25
+PANEL-AUDIT 文字块压叠：「VILLA BREACH」[384,70] × 「Shift / C / Sp」[297,128]，相交 38×25
+PANEL-AUDIT 文字块压叠：「VILLA BREACH」[384,70] × 「疾跑 / 蹲下 / 跳跃」[448,128]，相交 131×25
+PANEL-AUDIT 文字块压叠：「夜间战术清房」[542,170] × 「左右侧倾（探头射击）」[448,158]，相交 76×14
+PANEL-AUDIT 文字块压叠：「每日挑战 · 2026-10」[560,215] × 「换弹 / 切枪 / 匕首 /」[448,218]，相交 66×19
+PANEL-AUDIT 文字块压叠：「开 始 行 动（单 人）」[618,232] × 「换弹 / 切枪 / 匕首 /」[448,218]，相交 9×12
+PANEL-AUDIT 文字块压叠：「双 人 小 队（AI 队友）」[618,287] × 「枪托近战（对门 = 踹门）」[448,278]，相交 18×17
+PANEL-AUDIT 文字块压叠：「双 人 小 队（AI 队友）」[618,287] × 「开门 · 上铐 · 扶起人质」[448,308]，相交 44×24
+PANEL-AUDIT 文字块压叠：「每 日 挑 战」[618,342] × 「喊话招降 / 战术手电 / 」[448,338]，相交 44×22
+PANEL-AUDIT 文字块压叠：「每 日 挑 战」[618,342] × 「队友：跟随 / 待命 / 就」[448,368]，相交 44×19
+PANEL-AUDIT 文字块压叠：「战 功 与 称 号」[618,473] × 「评分取决于 用时 · 命中率」[296,479]，相交 44×23
+PANEL-AUDIT 文字块压叠：「战 功 与 称 号」[618,473] × 「敌人会巡逻、听声、包抄、找掩」[296,510]，相交 44×8
+PANEL-AUDIT 文字块压叠：「操 作 说 明」[618,528] × 「每局的目标与规矩以开局简报为」[296,541]，相交 44×23
+PANEL-AUDIT 文字块压叠：「退 出」[618,604] × 「关 闭」[475,588]，相交 44×29
+FAIL menu panel layout 操作说明面板
+PANEL-AUDIT 文字块压叠：「VILLA BREACH」[384,70] × 「装 备 与 配 件」[563,57]，相交 154×27
+PANEL-AUDIT 文字块压叠：「VILLA BREACH」[384,70] × 「点「开始行动」就落到枪上；配」[286,104]，相交 512×23
+PANEL-AUDIT 文字块压叠：「VILLA BREACH」[384,70] × 「主武器　AR-15 CARB」[286,147]，相交 232×16
+PANEL-AUDIT 文字块压叠：「VILLA BREACH」[384,70] × 「抑制器　未解锁」[634,147]，相交 262×16
+PANEL-AUDIT 文字块压叠：「夜间战术清房」[542,170] × 「主武器　AR-15 CARB」[286,147]，相交 74×39
+PANEL-AUDIT 文字块压叠：「夜间战术清房」[542,170] × 「抑制器　未解锁」[634,147]，相交 104×22
+PANEL-AUDIT 文字块压叠：「夜间战术清房」[542,170] × 「瞄具　未解锁」[634,199]，相交 104×9
+PANEL-AUDIT 文字块压叠：「每日挑战 · 2026-10」[560,215] × 「破门　M870 BREACH」[286,221]，相交 56×16
+PANEL-AUDIT 文字块压叠：「每日挑战 · 2026-10」[560,215] × 「瞄具　未解锁」[634,199]，相交 86×23
+PANEL-AUDIT 文字块压叠：「开 始 行 动（单 人）」[618,232] × 「瞄具　未解锁」[634,199]，相交 28×12
+PANEL-AUDIT 文字块压叠：「开 始 行 动（单 人）」[618,232] × 「难度　标准（点击切换）」[634,251]，相交 28×26
+PANEL-AUDIT 文字块压叠：「双 人 小 队（AI 队友）」[618,287] × 「难度　标准（点击切换）」[634,251]，相交 28×9
+PANEL-AUDIT 文字块压叠：「双 人 小 队（AI 队友）」[618,287] × 「时段　夜间（点击切换）」[634,303]，相交 28×29
+PANEL-AUDIT 文字块压叠：「每 日 挑 战」[618,342] × 「行动　夜袭别墅 · 清剿（点」[634,355]，相交 28×32
+PANEL-AUDIT 文字块压叠：「装 备 与 配 件」[618,418] × 「抑制器　未装：步枪 / 手枪」[286,421]，相交 44×42
+PANEL-AUDIT 文字块压叠：「战 功 与 称 号」[618,473] × 「抑制器　未装：步枪 / 手枪」[286,421]，相交 44×46
+PANEL-AUDIT 文字块压叠：「操 作 说 明」[618,528] × 「抑制器　未装：步枪 / 手枪」[286,421]，相交 44×14
+PANEL-AUDIT 文字块压叠：「退 出」[618,604] × 「关 闭」[475,601]，相交 44×42
+FAIL menu panel layout 装备面板
+PANEL-AUDIT 文字块压叠：「VILLA BREACH」[384,70] × 「战 功 与 称 号」[563,57]，相交 154×27
+PANEL-AUDIT 文字块压叠：「退 出」[618,604] × 「关 闭」[475,601]，相交 44×42
+FAIL menu panel layout 战功面板
+[CONTENT-HUB] checks=137 failed=4

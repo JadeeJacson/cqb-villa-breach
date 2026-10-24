@@ -1,0 +1,12 @@
+{
+  "baseline": "57e1da8e151ebce6f419cf8a1c9822ead846fa6f",
+  "registered_entries": 45,
+  "confirmed_by_current_main_directory": 42,
+  "not_in_saved_manifests": [],
+  "note": "Directory presence only; does not prove resource dependency closure or runtime startup.",
+  "confirmed_by_direct_source_read": {
+    "tests/character_locomotion/preview.tscn": "d637feaea80c2ec27b8371e83828a168b093799d",
+    "tests/character_wardrobe/capture.tscn": "8b313a376bbc2d6b19b27c3af9b6ec42306c7b70"
+  },
+  "registered_scene_total": 44
+}

@@ -1,8 +1,10 @@
 extends "res://scripts/weapons/labs/realistic_weapon_lab.gd"
-## 武器候选陈列：在旧 realistic_weapon_lab 的基础上加 SMG（S）与霰弹枪（G）。
-## 只重写切枪 / 拆弹匣相关的几处，旧实验室一行不动（它仍只认 AR / AK）。
-## 霰弹枪是管式供弹，没有 WPN_Magazine：拆弹匣 / 运动演示对它自动失效，不造假弹匣。
-## 状态：SMG / 霰弹枪外观与锚点已合入 main；第一人称（FpsDirector / V4 手臂 / 换弹）未接。
+## Exterior browser; production FPS status belongs to the dedicated action labs.
+const Ui := preload("res://scripts/ui/ui_kit.gd")
+const CS01Asset := preload("res://scripts/weapons/labs/cs01_candidate_asset.gd")
+var _roster_note: Label
+var _roster_keys: Label
+var _roster_more: Label
 
 const ShotgunAsset := preload("res://scripts/weapons/labs/realistic_shotgun_asset.gd")
 const FAMILY_TITLES := {
@@ -10,24 +12,49 @@ const FAMILY_TITLES := {
     "ak": "02  WOOD-FURNITURE RIFLE",
     "smg": "03  COMPACT SMG",
     "shotgun": "04  PUMP SHOTGUN",
+    "br01": "05  BR01 BATTLE RIFLE",
+    "cs01": "06  CS01 COMPACT SMG",
 }
 
 
+func _ready() -> void:
+    RenderingServer.set_default_clear_color(Color(0.03, 0.04, 0.06))
+    super._ready()
+    get_viewport().size_changed.connect(_layout_studio)
+    _layout_studio()
+
+
 func build_ui() -> void:
-    super.build_ui()
     var canvas := CanvasLayer.new()
     add_child(canvas)
-    var hint := Label.new()
-    hint.position = Vector2(32, 876)
-    hint.text = "S SMG    G Shotgun（管式供弹，无弹匣）    A / K 回到 AR / AK"
-    hint.add_theme_font_size_override("font_size", 16)
-    hint.modulate = Color(.64, .72, .79)
-    canvas.add_child(hint)
+    title = Ui.label(canvas, "", Ui.S_TITLE, Ui.INK, Vector2.ZERO, Vector2.ZERO)
+    _roster_note = Ui.label(canvas, "外观与附件观察；不是第一人称动作验收。关闭窗口即可返回内容入口。", Ui.S_TINY, Ui.MUTED, Vector2.ZERO, Vector2.ZERO)
+    status = Ui.label(canvas, "", Ui.S_BODY, Ui.GOLD, Vector2.ZERO, Vector2.ZERO)
+    _roster_keys = Ui.label(canvas, "A AR · K AK · S SMG · G 管式霰弹枪 · B BR01 · C CS01", Ui.S_BODY, Ui.INK, Vector2.ZERO, Vector2.ZERO)
+    _roster_more = Ui.label(canvas, "1–6 视角 · M 拆弹匣 · Space 运动 · R 复位 · Esc 关闭", Ui.S_TINY, Ui.MUTED, Vector2.ZERO, Vector2.ZERO)
+    for label in [title, _roster_note, status, _roster_keys, _roster_more]:
+        label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+
+func _layout_studio() -> void:
+    if viewport == null:
+        return
+    var frame := get_viewport().get_visible_rect().size
+    var panel := viewport.get_parent() as SubViewportContainer
+    panel.position = Vector2(24, 104)
+    panel.size = Vector2(maxf(1, frame.x - 48), maxf(1, frame.y - 250))
+    var labels := [title, _roster_note, status, _roster_keys, _roster_more]
+    var offsets := [20.0, 60.0, frame.y - 128, frame.y - 88, frame.y - 48]
+    for i in labels.size():
+        (labels[i] as Label).position = Vector2(32, offsets[i])
+        (labels[i] as Label).size = Vector2(frame.x - 64, 36)
 
 
 func load_family(value: String) -> bool:
     var result: Dictionary
-    if value == "shotgun":
+    if value == "cs01":
+        result = CS01Asset.instantiate_checked("cs01")
+    elif value == "shotgun":
         result = ShotgunAsset.instantiate_checked()
     else:
         result = Asset.instantiate_checked(value)
@@ -62,7 +89,7 @@ func update_status() -> void:
     var mag := "NO DETACHABLE MAGAZINE (TUBE-FED)"
     if magazine != null:
         mag = "MAGAZINE SEPARATED" if out else "MAGAZINE SEATED"
-    status.text = "%s  /  %s     •     Exterior only — FPS arms / reload integration pending" % [view_name.to_upper(), mag]
+    status.text = "%s  /  %s     ·     MODEL REVIEW" % [view_name.to_upper(), mag]
 
 
 func _process(delta: float) -> void:
@@ -79,6 +106,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
         match event.keycode:
             KEY_S:
                 load_family("smg")
+                return
+            KEY_B:
+                load_family("br01")
+                return
+            KEY_C:
+                load_family("cs01")
                 return
             KEY_G:
                 load_family("shotgun")
