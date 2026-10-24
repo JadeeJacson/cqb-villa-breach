@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Godot 4.7.2 验收入口；退出码、完成标记、样本、引擎报错四重守门。
 
-python tests/run_regression.py --godot /path/to/godot --suites foundation ui
-完整回归默认包含威慑仪器（不代表平衡达标）。探索性地图审计需 --suites map_audit；
-它只检验仪器完成情况，map_acceptance 始终是 not_assessed。日志与存档均在工程外。
+默认只跑快速四件套：compile + ui + foundation + mission_launch（日常门禁）。
+完整回归用 --all（含 legacy 几何 fixtures 与威慑仪器，发布前用），
+或 --suites 挑单套件；探索性地图审计需 --suites map_audit，它只检验仪器
+完成情况，map_acceptance 始终是 not_assessed。日志与存档均在工程外。
 """
 from __future__ import annotations
 import argparse
@@ -79,7 +80,7 @@ def compatibility_flags_for(name: str, requested: str = "auto") -> list[str]:
         flags.append("--legacy-mall")
     return flags
 
-DEFAULT_SUITES = [name for name in SPECS if name != "map_audit"]
+DEFAULT_SUITES = ["compile", "ui", "foundation", "mission_launch"]
 AUDIT_CATEGORIES = ("doors", "threshold", "navfit", "islands", "anchors", "cover", "holes", "edges", "overlap", "swing")
 ENGINE_ERROR = re.compile(r"SCRIPT ERROR|Parse Error|Compile Error|(?:^|\n)ERROR:")
 
@@ -255,6 +256,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
     parser.add_argument("--suites", nargs="+", choices=SPECS, default=DEFAULT_SUITES)
+    parser.add_argument("--all", action="store_true", help="跑除 map_audit 外的全部套件（发布前用）")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--audit-maps", nargs="+", type=int, choices=range(4), default=[0, 1, 2, 3])
     parser.add_argument("--audit-only", nargs="+", choices=AUDIT_CATEGORIES)
@@ -264,6 +266,8 @@ def main() -> int:
                         help="Default auto: geometry-specific fixtures use legacy; formal/runtime gates use the shipped map")
     parser.add_argument("--no-import", action="store_true", help="Only after a successful import")
     args = parser.parse_args()
+    if args.all:
+        args.suites = [name for name in SPECS if name != "map_audit"]
     duplicates = duplicate_global_classes(ROOT)
     if duplicates:
         parser.error("Duplicate imported class_name declarations: " + json.dumps(duplicates, ensure_ascii=False))
