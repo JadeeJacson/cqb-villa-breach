@@ -75,7 +75,7 @@ static func spawn_evidence(root: Node3D, _sd: int) -> int:
         var ev:=Evidence.new();ev.setup(row.label,D.vec3(row.position));root.add_child(ev)
     return spec.evidence.size()
 static func configure_scenario(row: Dictionary, root: Node3D) -> Dictionary:
-    var out:=row.duplicate(true)
+    var out:=preload("res://scripts/world/villa_mission_brief.gd").describe(row)
     var s: Dictionary=root.get_meta("villa_mission_spec")
     out.exfil={"center":point(root,s.exit),"radius":1.8,"name":"前院撤离点"}
     out.hold={"center":point(root,s.hold),"radius":2.2,"name":"一层客厅"}
@@ -83,20 +83,6 @@ static func configure_scenario(row: Dictionary, root: Node3D) -> Dictionary:
     out.charge={"center":point(root,s.charge),"name":"二层起居室"}
     out.ingress=[]
     for id in s.ingress:out.ingress.append(point(root,id))
-    out.span_note="整栋别墅 · B1 / 1F / 2F"
-    if int(out.op)==O.SWEEP:
-        out["villa_extraction"]=true
-        out.brief_head="制服整栋嫌犯、收齐三份物证，返回前院绿色撤离圈"
-        out.rule="制服全部嫌犯 + 三份物证 + 前院撤离"
-        out.story=["书房桌、二层主卧柜面、地下休息室桌面各有一份物证。", "B1、1F、2F 均有嫌犯；搭档协助，不会自动清楼。"]
-    elif int(out.op)==O.RESCUE:
-        out.brief_head="扶起二层浴室与地下档案室的人质（保留背铐），护送到前院绿色撤离圈"
-        out.story=["解救后跟紧他们；8m外会停下等你。"]
-    elif int(out.op)==O.HOLD:
-        out.brief_head="守住一层客厅黄色区域，增援从外围进入"
-    elif int(out.op)==O.RAID:
-        out.brief_head="引信结束前收齐三份物证，拆除二层起居室装置"
-        out.story=["物证位于书房、主卧和地下休息室；装置在二层起居室。"]
     return out
 
 static func make_buddy() -> Buddy:

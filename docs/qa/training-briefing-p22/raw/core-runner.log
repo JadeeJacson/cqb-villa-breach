@@ -1,0 +1,5 @@
+{"suite": "import", "passed": true, "exit_code": 0, "engine_errors": 0, "warnings": 0, "timeout": false, "seconds": 4.48, "log": "import.log", "sha256": "bc2ecde9ef526c6b02c472a5bc258197897d35bf004333d5a29c9521a5b5d6e8"}
+{"suite": "compile", "passed": true, "checks": 84, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 2.87, "log": "compile.log", "sha256": "590a835965ed8d5fd71b3fa7c51d6162c527f05bb3e7a40167e2587495990c3a"}
+{"suite": "ui", "passed": true, "checks": 22, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 2.22, "log": "ui.log", "sha256": "9f8d5feb0438a4866476b222b148afdfe1620e93cbd4bad5c2829505851a10ae"}
+{"suite": "mission_launch", "passed": true, "checks": 57, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 1.32, "log": "mission_launch.log", "sha256": "9c8a2b30f07091f2cd3036fc70abac9b613c6f7639334e76b26ac16817706ff2"}
+PASS /vercel/sandbox/data/qa/p22-briefing/core

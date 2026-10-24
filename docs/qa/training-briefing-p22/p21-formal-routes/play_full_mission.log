@@ -1,0 +1,127 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-DOOR] service_front angle=0.97266197720902 side=1.0 preferred=1.0 mode=2 player=(-2.0, 0.000785, 9.75996)
+[PLAY-DOOR] @Node3D@120 angle=0.63087719298246 side=1.0 preferred=1.0 mode=2 player=(-1.942963, 0.000929, 7.697917)
+[PLAY-DOOR] service_dining_kitchen angle=0.72465788907649 side=-1.0 preferred=-1.0 mode=2 player=(0.450941, 0.000933, -0.543635)
+[PLAY-APPROACH] Villa_3 at=(-4.639615, 0.00082, -8.469584) state=2 hp=100.0
+[PLAY-DOOR] m1_living_hall angle=0.59545522415194 side=1.0 preferred=1.0 mode=2 player=(-0.512496, 0.000933, -0.528445)
+[PLAY-DOOR] m1_hall_courtyard angle=0.76245614035088 side=-1.0 preferred=-1.0 mode=2 player=(-0.746068, 0.00094, -2.708796)
+[PLAY-DOOR] m1_hall_study angle=0.22222222222222 side=1.0 preferred=1.0 mode=2 player=(-1.154567, 0.00094, -6.178024)
+[PLAY-DOOR] m1_hall_study angle=0.5 side=1.0 preferred=1.0 mode=2 player=(-1.005846, 0.00094, -6.233875)
+[PLAY-APPROACH] Villa_7 at=(5.519233, 0.000834, 4.994166) state=2 hp=100.0
+[PLAY-APPROACH] Villa_1 at=(7.654605, 3.324764, -2.573867) state=2 hp=100.0
+[PLAY-APPROACH] Villa_4 at=(6.515617, 3.400842, -3.21804) state=8 hp=100.0
+[PLAY-APPROACH] Villa_8 at=(-7.787494, -3.200258, -12.68354) state=0 hp=100.0
+[PLAY-DOOR] m1_study_yard angle=0.71535163255768 side=-1.0 preferred=-1.0 mode=2 player=(-10.24731, -0.302192, -7.320793)
+[PLAY-APPROACH] Villa_2 at=(-7.589686, -3.199066, -13.2869) state=8 hp=100.0
+[PLAY-OK] active-AI operator handled all enemies cycle 0
+[PLAY-OK] physical ray reaches evidence 书房交易名单
+[PLAY-DOOR] m1_gallery_lounge angle=0.63087719298246 side=-1.0 preferred=-1.0 mode=2 player=(3.810303, 3.400825, -3.654745)
+[PLAY-OK] physical ray reaches evidence 主卧通联记录
+[PLAY-DOOR] b1_p_arrival_store angle=0.79649122807018 side=1.0 preferred=1.0 mode=2 player=(-6.974958, -3.199149, -11.35687)
+[PLAY-DOOR] b1_p_arrival_lounge angle=0.67473684210526 side=1.0 preferred=1.0 mode=2 player=(-7.403798, -3.199906, -5.845371)
+[PLAY-OK] physical ray reaches evidence 地下休息室账本
+[PLAY-OK] real F interactions collected all evidence
+[PLAY-OK] return on foot to extraction
+[PLAY-OK] real complete sweep cycle 0
+[PLAY-OK] operator physically visited B1/1F/2F
+[PLAY-OK] no hidden horizontal teleport
+[PLAY-CYCLE] {"arrests":3,"cycle":0,"doors":11,"evidence":3,"frames":7239,"hp":100.0,"kills":6,"max_step":0.059999618679285,"shots":21,"won":true}
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-DOOR] service_front angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-2.0, 0.000785, 9.75996)
+[PLAY-DOOR] @Node3D@3194 angle=0.63087719298246 side=1.0 preferred=1.0 mode=2 player=(-1.977054, 0.000929, 7.497944)
+[PLAY-DOOR] service_dining_kitchen angle=0.68145417831185 side=-1.0 preferred=-1.0 mode=2 player=(0.45421, 0.000936, -0.72131)
+[PLAY-APPROACH] Villa_6 at=(4.337516, 0.000814, -11.68695) state=2 hp=100.0
+[PLAY-DOOR] service_kitchen_garage angle=0.79649122807018 side=1.0 preferred=1.0 mode=2 player=(1.592891, 0.000936, -4.474186)
+[PLAY-APPROACH] Villa_3 at=(-3.053404, 0.000834, -9.215407) state=2 hp=100.0
+[PLAY-DOOR] m1_living_hall angle=0.57068968735831 side=1.0 preferred=1.0 mode=2 player=(-0.516009, 0.000942, -0.54533)
+[PLAY-DOOR] m1_hall_courtyard angle=0.79649122807018 side=-1.0 preferred=-1.0 mode=2 player=(-0.737254, 0.000942, -2.65757)
+[PLAY-APPROACH] Villa_5 at=(-5.567307, -3.199166, -10.15173) state=2 hp=100.0
+[PLAY-DOOR] m1_study_yard angle=0.75894542671086 side=-1.0 preferred=-1.0 mode=2 player=(-10.24819, -0.297338, -7.312296)
+[PLAY-DOOR] b1_p_outside_utility angle=0.55555555555556 side=1.0 preferred=1.0 mode=2 player=(-8.015605, -3.200043, -12.66789)
+[PLAY-APPROACH] Villa_2 at=(-2.851315, -3.199169, -9.550445) state=2 hp=100.0
+[PLAY-APPROACH] Villa_8 at=(-4.236115, -3.654169, -10.20115) state=5 hp=100.0
+[PLAY-APPROACH] Villa_1 at=(-2.856152, 0.000828, -4.308361) state=2 hp=100.0
+[PLAY-APPROACH] Villa_4 at=(5.727946, 0.000816, 5.071974) state=2 hp=100.0
+[PLAY-APPROACH] Villa_7 at=(4.769486, 3.400807, -5.541723) state=2 hp=100.0
+[PLAY-DOOR] m1_gallery_north_bedroom angle=0.77777777777778 side=1.0 preferred=1.0 mode=2 player=(5.257132, 3.400941, -6.316121)
+[PLAY-OK] active-AI operator handled all enemies cycle 1
+[PLAY-OK] physical ray reaches evidence 书房交易名单
+[PLAY-DOOR] m1_gallery_lounge angle=0.76245614035088 side=-1.0 preferred=-1.0 mode=2 player=(3.787226, 3.399985, -3.657622)
+[PLAY-OK] physical ray reaches evidence 主卧通联记录
+[PLAY-DOOR] b1_p_arrival_store angle=0.79649122807018 side=1.0 preferred=1.0 mode=2 player=(-6.975029, -3.199155, -11.35779)
+[PLAY-DOOR] b1_p_arrival_lounge angle=0.92280701754386 side=1.0 preferred=1.0 mode=2 player=(-7.40473, -3.199985, -5.846145)
+[PLAY-OK] physical ray reaches evidence 地下休息室账本
+[PLAY-OK] real F interactions collected all evidence
+[PLAY-OK] return on foot to extraction
+[PLAY-OK] real complete sweep cycle 1
+[PLAY-OK] operator physically visited B1/1F/2F
+[PLAY-OK] no hidden horizontal teleport
+[PLAY-CYCLE] {"arrests":4,"cycle":1,"doors":12,"evidence":3,"frames":8195,"hp":100.0,"kills":5,"max_step":0.0489530563354492,"shots":26,"won":true}
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[PLAY-APPROACH] Villa_0 at=(1.5, 0.025, -4.6) state=0 hp=100.0
+[PLAY-DOOR] service_front angle=1.0 side=1.0 preferred=1.0 mode=0 player=(-2.0, 0.000785, 9.75996)
+[PLAY-DOOR] @Node3D@6227 angle=0.76245614035088 side=1.0 preferred=1.0 mode=2 player=(-1.977054, 0.000929, 7.497944)
+[PLAY-DOOR] service_dining_kitchen angle=0.59373488006623 side=-1.0 preferred=-1.0 mode=2 player=(0.45421, 0.000936, -0.72131)
+[PLAY-APPROACH] Villa_6 at=(4.337517, 0.000841, -11.68695) state=2 hp=100.0
+[PLAY-DOOR] service_kitchen_garage angle=0.71859649122807 side=1.0 preferred=1.0 mode=2 player=(1.592891, 0.000936, -4.474187)
+[PLAY-APPROACH] Villa_3 at=(-3.053274, 0.000834, -9.215802) state=8 hp=100.0
+[PLAY-DOOR] m1_living_hall angle=0.48296983646588 side=1.0 preferred=1.0 mode=2 player=(-0.515827, 0.000942, -0.544291)
+[PLAY-DOOR] m1_hall_courtyard angle=0.89122807017544 side=-1.0 preferred=-1.0 mode=2 player=(-0.736904, 0.000942, -2.65574)
+[PLAY-APPROACH] Villa_2 at=(-7.98274, -3.199173, -13.56707) state=2 hp=100.0
+[PLAY-DOOR] m1_study_yard angle=0.62445479840563 side=-1.0 preferred=-1.0 mode=2 player=(-10.24804, -0.259298, -7.245724)
+[PLAY-APPROACH] Villa_8 at=(-7.384035, -3.654335, -12.27957) state=5 hp=100.0
+[PLAY-APPROACH] Villa_1 at=(7.014702, 0.443009, 3.19086) state=2 hp=100.0
+[PLAY-APPROACH] Villa_4 at=(1.225893, 3.400828, -3.773793) state=2 hp=100.0
+[PLAY-APPROACH] Villa_7 at=(1.808809, 2.945813, -3.064014) state=5 hp=100.0
+[PLAY-OK] active-AI operator handled all enemies cycle 2
+[PLAY-OK] physical ray reaches evidence 书房交易名单
+[PLAY-OK] physical ray reaches evidence 主卧通联记录
+[PLAY-DOOR] b1_p_arrival_lounge angle=0.67473684210526 side=1.0 preferred=1.0 mode=2 player=(-7.408002, -3.199637, -5.849165)
+[PLAY-OK] physical ray reaches evidence 地下休息室账本
+[PLAY-OK] real F interactions collected all evidence
+[PLAY-OK] return on foot to extraction
+[PLAY-OK] real complete sweep cycle 2
+[PLAY-OK] operator physically visited B1/1F/2F
+[PLAY-OK] no hidden horizontal teleport
+[PLAY-CYCLE] {"arrests":3,"cycle":2,"doors":8,"evidence":3,"frames":7499,"hp":100.0,"kills":6,"max_step":0.0489530563354492,"shots":20,"won":true}
+[PLAY-FULL-DONE] checks=27 failures=0

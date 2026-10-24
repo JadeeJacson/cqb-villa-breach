@@ -1,6 +1,7 @@
 extends Node3D
 ## Optional production-mechanism onboarding. No GameManager, run_started or
 ## run_finished: practice cannot award ranks, achievements, daily wins or records.
+const Briefing = preload("res://scripts/flow/training_briefing.gd")
 const Tactics = preload("res://scripts/flow/training_tactics.gd")
 const Ui = preload("res://scripts/ui/ui_kit.gd")
 enum Stage { INTRO, PRACTICE, BRIEFING, PAUSED }
@@ -134,6 +135,10 @@ func _modal(head: String,body: String) -> void:
     Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
     panel.visible = true
     prompt.visible = false
+    panel.position = Vector2(220,170)
+    panel.size = Vector2(840,450)
+    text.custom_minimum_size.y = 140
+    Ui.ink(text,20,Ui.INK)
     title.text = head
     text.text = body
     for child in actions.get_children():
@@ -218,7 +223,12 @@ func _process(_delta: float) -> void:
 
 func briefing() -> void:
     stage = Stage.BRIEFING
-    _modal("训练结束 / 行动准备","训练与生涯隔离。正式任务继续使用主菜单里当前选择的地图、玩法、难度、时段与装备；不会暗中替你改成别的模式。\n下一步可返回主菜单调整装备，或直接进入所选任务的真实开局简报。")
+    var detail := Briefing.describe(GameState.mission,GameState.op,GameState.diff_name(),GameState.variant_name(),GameState.bound_key_text("interact"))
+    _modal("训练结束 / 行动准备",detail.body)
+    # Longer selected-objective text owns its own bounded modal region.
+    panel.position.y = 60
+    text.custom_minimum_size.y = 240
+    Ui.ink(text,17,Ui.INK)
     _button("按当前配置出发",launch_mission)
     _button("重新进入训练",restart_training)
     _button("返回主菜单 · 调整装备",return_menu)

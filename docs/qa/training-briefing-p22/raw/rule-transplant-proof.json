@@ -1,0 +1,7 @@
+{
+  "method": "exact UTF-8 source block comparison, no rewording or gameplay value changes",
+  "old_block_sha256": "412f80d9eb7d453e2c80150b9a1dcf6dea68bf3a9ac6f95a4cc06a58d3e1974d",
+  "new_contains_exact_block": true,
+  "bytes": 995,
+  "old_builder_git_blob": "86772603a14fb1a4fa386dbb858769dcd8b5cc92"
+}

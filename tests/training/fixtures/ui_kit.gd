@@ -34,3 +34,7 @@ static func panel_style(bg := Color(0.04,0.05,0.08,0.97),border := Color(0.4,0.4
     style.content_margin_top=pad*0.6
     style.content_margin_bottom=pad*0.6
     return style
+
+static func ink(control: Control,size: int,color: Color,_bold := false,_outline := 0) -> void:
+    control.add_theme_font_size_override("font_size",size)
+    control.add_theme_color_override("font_color",color)

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Only the outer offline watchdog is extended for all three cycles; original
 # per-path deadlines, 27 assertions and exactly three won cycles remain intact.
 SPECS = [
-    ("verify_full_mission", "FULL-MISSION-FINAL", 81, 100),
+    ("verify_full_mission", "FULL-MISSION-FINAL", 89, 100),
     ("verify_full_routes", "FULL-ROUTES-DONE", 462, 150),
     ("verify_dynamic_doors", "FULL-ROUTES-DONE", 6, 80),
     ("verify_interaction_occlusion", "INTERACT-DONE", 7, 40),
@@ -29,6 +29,7 @@ SPECS = [
     ("verify_training_flow", "TRAINING-FLOW-DONE", 27, 150),
     ("verify_training_tactics_live", "TRAINING-TACTICS-LIVE-DONE", 33, 90),
     ("verify_training_layout", "TRAINING-LAYOUT-DONE", 112, 90),
+    ("verify_training_briefing", "TRAINING-BRIEFING-DONE", 291, 90),
 ]
 
 def main():

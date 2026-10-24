@@ -1,0 +1,42 @@
+{
+  "hold.png": {
+    "sha256": "e67c5288393d9281a0454ab32aec7af11fe51f0093ce74223354d29e68701041",
+    "bytes": 96571,
+    "size": [
+      960,
+      540
+    ]
+  },
+  "raid.png": {
+    "sha256": "2198fb9d5e65cf92e46452a28dd08ddbd85361f6ce6dbdf680ad82144da72378",
+    "bytes": 94270,
+    "size": [
+      960,
+      540
+    ]
+  },
+  "rescue.png": {
+    "sha256": "11285fcd757ecdcb44facc63dfcaaab48c3750a8f02b3a82472c6788b78b9f7e",
+    "bytes": 104348,
+    "size": [
+      960,
+      540
+    ]
+  },
+  "sweep.png": {
+    "sha256": "9baac54912a6fd07a063511e661b2297cecbdd17c1de345ccdd1c56e50636730",
+    "bytes": 92780,
+    "size": [
+      960,
+      540
+    ]
+  },
+  "unsupported-fallback.png": {
+    "sha256": "3edefef80d96ba38a6cd0b73a7c49178ed3f180c8aa1e474f703af8cd4f2bb53",
+    "bytes": 109113,
+    "size": [
+      960,
+      540
+    ]
+  }
+}
