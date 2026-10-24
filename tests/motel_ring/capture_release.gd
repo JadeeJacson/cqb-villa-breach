@@ -11,6 +11,11 @@ func _ready()->void:
     var menu:=MainMenu.new();add_child(menu);await snap("release-main-menu");menu.queue_free();await get_tree().process_frame
     var selection:=preload("res://scenes/dev/motel_ring_select.tscn").instantiate();add_child(selection)
     await snap("release-selection");win.size=Vector2i(960,640);win.content_scale_size=Vector2i(960,640);await snap("release-selection-small")
+    win.size=Vector2i(390,844);win.content_scale_size=Vector2i(390,844)
+    selection.actions[0].grab_focus();await snap("release-selection-phone")
+    selection.back.grab_focus();await snap("release-selection-phone-back")
+    win.size=Vector2i(320,568);win.content_scale_size=Vector2i(320,568)
+    selection.actions[0].grab_focus();await snap("release-selection-narrow")
     selection.queue_free();await get_tree().process_frame
     win.size=Vector2i(1440,1000);win.content_scale_size=Vector2i(1440,1000)
     GameState.level_variant=1
@@ -27,5 +32,5 @@ func _ready()->void:
     world.explorer.position=Vector3(-5,0,17);world.camera.look_at(Vector3(0,2.5,13));await snap("release-exterior-night")
     world.queue_free();AudioManager.stop_all();Effects.level_root=null
     for i in 4:await get_tree().process_frame
-    print("[MOTEL-RELEASE-CAPTURE-COMPLETE] views=9; real native renderer; not combat or performance approval")
+    print("[MOTEL-RELEASE-CAPTURE-COMPLETE] views=12; real native renderer; not combat or performance approval")
     get_tree().quit()

@@ -1,5 +1,3 @@
-# Final-main checkpoint
+# 检查点已完成
 
-Source checkpoint, not final acceptance. Adds responsive selection, non-teleporting cross-floor FOLLOW target, native default four-slot integration gate, and explicit legacy visual fixture in verify. Final full selected gates and repeated verification are running; see the next evidence commit for results. Legacy reload displacement now samples the same initially on-screen mesh centres, requires nonempty samples, and preserves 120px/25px/40px limits. Production FOV contracts remain rifle75/shotgun50/pistol68/knife72.
-
-Base main: 462d4e5488a995d282ea1ec634d1a2e3ffa170d9; merged branch input: 77d9837f0f77780f3db29a6410e1256a667aab61. No force push.
+源码检查点4ff14b35c2a7746a943ba0a1ddf4c627e78dd401已完成最终选定门禁，7458/0；详见README.md、acceptance-summary.json与原始日志。该数字不是全仓库全套/人工/Windows验收；用户要求普通合并main。
