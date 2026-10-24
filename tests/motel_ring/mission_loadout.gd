@@ -1,6 +1,6 @@
 extends Node3D
 ## Default production Player/WeaponManager/director, real imported views and ammo.
-## Complements verify.gd's explicit legacy-visual fixture; no fake view factory.
+## Complements main's modern FPS contract with motel-native loadouts; no fake view factory.
 var checks: Array = []
 func check(label: String, ok: bool, detail: Variant = null) -> void:
     checks.append({"name":label,"ok":ok,"details":detail})
