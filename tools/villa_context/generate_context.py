@@ -47,7 +47,7 @@ def generate(city_repo, seed=SEED):
         sink.prism(poly,0,h,['bldg_res','bldg_res_b','bldg_res_c'][i%3],mt='roof_flat',col=False)
         buildings.append({'id':f'residential_{i}','ring':[[x-w/2,z-d/2],[x-w/2,z+d/2],[x+w/2,z+d/2],[x+w/2,z-d/2]],
                           'bottom':0,'top':h,'material':['bldg_res','bldg_res_b','bldg_res_c'][i%3],'layer':'street'})
-    palette=json.loads((city_repo/'styles/realistic/palette.json').read_text())['materials']
+    palette=json.loads((city_repo/'styles/realistic/palette.json').read_text(encoding="utf-8"))['materials']
     materials={k:palette[k] for k in sorted({b['material'] for b in buildings}|{'asphalt','sidewalk','curb','marking_white','marking_yellow','grass','roof_flat','metal','pole'})}
     source_files=['citygen/rng.py','citygen/buildings.py','citygen/prims.py','citygen/model.py','citygen/geom.py','citygen/zones.py','styles/realistic/palette.json']
     return {'version':1,'seed':seed,'units':'metres','axis':'Y-up,-Z-north','non_playable':True,

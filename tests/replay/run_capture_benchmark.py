@@ -13,7 +13,7 @@ def main():
     out=a.output.resolve()
     if out.is_relative_to(ROOT) or (out.exists() and any(out.iterdir())):p.error('Use fresh output outside project')
     if a.repeats<2 or a.repeats>10:p.error('Use 2..10 paired repeats')
-    version=subprocess.check_output([a.godot,'--version'],text=True,timeout=15).strip()
+    version=subprocess.check_output([a.godot,'--version'],text=True, encoding="utf-8",timeout=15).strip()
     if not version.startswith('4.7.2.stable.official.'):p.error('Official Godot 4.7.2 required')
     out.mkdir(parents=True,exist_ok=True)
     sources={'before':a.before,'after':ROOT/'scripts/replay'}
@@ -30,7 +30,7 @@ def main():
                 shutil.copyfile(ROOT/'tests/replay/benchmark_capture.gd',root/'tests/benchmark.gd')
                 env=dict(os.environ,GODOT_SILENCE_ROOT_WARNING='1',XDG_DATA_HOME=str(directory/'user'),CQB_BENCH_OUTPUT=str(directory),CQB_BENCH_VARIANT=variant,CQB_BENCH_REPEAT=str(repeat))
                 try:
-                    r=subprocess.run([a.godot,'--headless','--path',str(root),'--script','res://tests/benchmark.gd'],capture_output=True,text=True,timeout=60,env=env);code=r.returncode;text=r.stdout+r.stderr
+                    r=subprocess.run([a.godot,'--headless','--path',str(root),'--script','res://tests/benchmark.gd'],capture_output=True,text=True, encoding="utf-8",timeout=60,env=env);code=r.returncode;text=r.stdout+r.stderr
                 except subprocess.TimeoutExpired:code=124;text='TIMEOUT\n'
                 (directory/'engine.log').write_text(text)
                 result=dict(variant=variant,repeat=repeat,exit_code=code,engine_errors=len(ERROR.findall(text)),passed=code==0 and not ERROR.search(text) and text.count('REPLAY-CAPTURE-BENCH measured=3600 failed=0')==1)

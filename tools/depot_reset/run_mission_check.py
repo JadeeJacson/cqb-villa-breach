@@ -19,10 +19,10 @@ def main():
     root, out = args.project.resolve(), args.output.resolve()
     if out.exists() or out == root or root in out.parents or out in root.parents:
         parser.error('output must be new and non-overlapping')
-    text = (root / 'project.godot').read_text()
+    text = (root / 'project.godot').read_text(encoding="utf-8")
     if configure(text) != text:
         parser.error('requires isolated production_fixture project')
-    v = subprocess.run([args.godot, '--version'], capture_output=True, text=True, timeout=15)
+    v = subprocess.run([args.godot, '--version'], capture_output=True, text=True, encoding="utf-8", timeout=15)
     if v.returncode or v.stdout.strip() != VERSION:
         parser.error('requires official ' + VERSION)
     out.mkdir(parents=True)

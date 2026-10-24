@@ -27,7 +27,7 @@ def build(source, output, engine_zip, license_path, notices_path):
     output.mkdir(parents=True)
     game = make_fixture(source, output / 'game')
     settings = game / 'project.godot'
-    settings.write_text(settings.read_text().replace(SCENE, MISSION).replace(
+    settings.write_text(settings.read_text(encoding="utf-8").replace(SCENE, MISSION).replace(
         'renderer/rendering_method="forward_plus"','renderer/rendering_method="gl_compatibility"'))
     for old_launcher in game.glob('*.bat'):
         old_launcher.unlink()

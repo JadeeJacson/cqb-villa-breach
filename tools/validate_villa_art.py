@@ -111,16 +111,16 @@ def inspect_runtime_files(folder: Path, asset_files: set[str]) -> None:
 
 
 def validate(root: Path) -> dict:
-    spec=json.loads((root/'data/levels/villa_living_wing.json').read_text())
+    spec=json.loads((root/'data/levels/villa_living_wing.json').read_text(encoding="utf-8"))
     folder=root/'assets/environment/villa_living'
-    manifest=json.loads((folder/'manifest.json').read_text())
+    manifest=json.loads((folder/'manifest.json').read_text(encoding="utf-8"))
     sources=manifest.get('source_sha256',{})
     if set(sources)!=SOURCE_PATHS:
         raise ValueError('source fingerprint coverage mismatch')
     for path,digest in sources.items():
         if hashlib.sha256((root/path).read_bytes()).hexdigest()!=digest:
             raise ValueError('source fingerprint mismatch: '+path)
-    provenance=json.loads((root/'data/art/villa_texture_sources.json').read_text())
+    provenance=json.loads((root/'data/art/villa_texture_sources.json').read_text(encoding="utf-8"))
     if provenance.get('license_authority')!='https://polyhaven.com/license' or len(provenance.get('maps',[]))!=15:
         raise ValueError('incomplete CC0 source provenance')
     texture_roles={(r['family'],r['role']) for r in provenance['maps']}
@@ -143,7 +143,7 @@ def validate(root: Path) -> dict:
         if any(metrics[k]!=e[k] for k in ['triangles','meshes','nodes','primitives']):
             raise ValueError('claimed metrics differ from actual geometry: '+e['id'])
         if e['type']=='material_library':
-            inspect_embedded_import((folder/(e['file']+'.import')).read_text())
+            inspect_embedded_import((folder/(e['file']+'.import')).read_text(encoding="utf-8"))
             pbr[e['id']]=inspect_pbr(doc,e['id'].removeprefix('material_'))
         elif doc.get('images'):
             raise ValueError('geometry duplicates shared images')

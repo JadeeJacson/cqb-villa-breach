@@ -22,7 +22,7 @@ class LaunchGateTests(unittest.TestCase):
             with self.subTest(code=code,text=text,timeout=timeout):
                 self.assertFalse(RUNNER.assess('mission_launch',code,text,timeout)['passed'])
     def test_fixture_uses_actual_method_body(self):
-        source=(ROOT/'scripts/main.gd').read_text()
+        source=(ROOT/'scripts/main.gd').read_text(encoding="utf-8")
         fixture=ISOLATED.fixture(source)
         for name in ('_on_menu_start','_mission_config','_reload_for_launch'):
             self.assertIn(ISOLATED.method(source,name).strip(), fixture)
@@ -30,7 +30,7 @@ class LaunchGateTests(unittest.TestCase):
         for code,text in [(0,''),(0,self.GOOD*2),(1,self.GOOD),(0,'ERROR: broken\n'+self.GOOD)]:
             self.assertFalse(ISOLATED.assess(code,text,'MISSION-LAUNCH',57)['passed'])
     def test_ready_snapshot_precedes_world_build(self):
-        source=(ROOT/'scripts/main.gd').read_text()
+        source=(ROOT/'scripts/main.gd').read_text(encoding="utf-8")
         ready=ISOLATED.method(source,'_ready')
         self.assertLess(ready.index('_prepared_config = _mission_config()'),ready.index('Missions.runtime_builder'))
         self.assertNotIn('pending_seed =',ISOLATED.method(source,'_enter_menu'))

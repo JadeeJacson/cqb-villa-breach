@@ -23,7 +23,7 @@ def evaluate(metrics):
   rows.append({'light':light,'linear_luminance':m,'positive_control_increment':control,'tolerance':tol,'valid_receiver_control':valid,'current_balanced_and_low_leak_detected':original_leak,'candidate_balanced_and_low_suppressed':suppressed,'front_still_lit':front,'passed':valid and original_leak and suppressed and front})
  return rows
 def main():
- p=argparse.ArgumentParser();p.add_argument('--captures',type=Path,required=True);p.add_argument('--report',type=Path,required=True);p.add_argument('--integrated',action='store_true');a=p.parse_args();meta=json.loads((a.captures/'captures.json').read_text());metrics={};hashes={}
+ p=argparse.ArgumentParser();p.add_argument('--captures',type=Path,required=True);p.add_argument('--report',type=Path,required=True);p.add_argument('--integrated',action='store_true');a=p.parse_args();meta=json.loads((a.captures/'captures.json').read_text(encoding="utf-8"));metrics={};hashes={}
  for light in LIGHTS:
   metrics[light]={}
   for mode in MODES:

@@ -5,7 +5,7 @@ import argparse,pathlib,tempfile,subprocess,shutil,re
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 p=argparse.ArgumentParser();p.add_argument('--godot',required=True);args=p.parse_args()
 engine=str(pathlib.Path(args.godot).resolve()) if pathlib.Path(args.godot).exists() else args.godot
-version=subprocess.check_output([engine,'--version'],text=True).strip()
+version=subprocess.check_output([engine,'--version'],text=True, encoding="utf-8").strip()
 if not version.startswith('4.7.2.stable.official.'):
     raise SystemExit('Expected official Godot 4.7.2, got '+version)
 with tempfile.TemporaryDirectory(prefix='mall-reset-check-') as temp:
@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory(prefix='mall-reset-check-') as temp:
     for source,dest in copies.items():
         q=lab/dest;q.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/source,q)
     def run(extra,marker=None):
-        result=subprocess.run([engine,'--headless','--path',str(lab)]+extra,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=180)
+        result=subprocess.run([engine,'--headless','--path',str(lab)]+extra,text=True, encoding="utf-8",stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=180)
         print(result.stdout,end='')
         if result.returncode or re.search(r'(SCRIPT ERROR|^ERROR:|FAIL )',result.stdout,re.M):
             raise SystemExit('Engine check failed')

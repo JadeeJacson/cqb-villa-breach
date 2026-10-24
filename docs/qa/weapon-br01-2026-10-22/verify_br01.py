@@ -2,9 +2,9 @@
 import json,base64,struct,math,pathlib,hashlib
 import numpy as np
 P=pathlib.Path(__file__).resolve().parents[3]/'assets/models/weapons/realism_v1/br01';report={};allnames=[];tri_total=0
-meta=json.loads((P/'interface.json').read_text());core=None;frames={};world_points={'body':[],'magazine_seated':[]}
+meta=json.loads((P/'interface.json').read_text(encoding="utf-8"));core=None;frames={};world_points={'body':[],'magazine_seated':[]}
 for part in ['core','foreend','furniture','magazine','optic']:
- path=P/(part+'.gltf');d=json.loads(path.read_text());assert d['asset']['version']=='2.0'
+ path=P/(part+'.gltf');d=json.loads(path.read_text(encoding="utf-8"));assert d['asset']['version']=='2.0'
  buffers=[base64.b64decode(b['uri'].split(',',1)[1],validate=True) for b in d['buffers']]
  for b,raw in zip(d['buffers'],buffers):assert b['byteLength']==len(raw)
  for im in d.get('images',[]):assert base64.b64decode(im['uri'].split(',',1)[1],validate=True).startswith(b'\x89PNG')
@@ -66,7 +66,7 @@ assert parents['WPN_Body']==parents['WPN_Magazine'];assert all(abs(a-b)<1e-6 for
 assert tri_total==meta['triangles'];assert sum(v['meshes'] for v in report.values() if 'meshes' in v)==meta['mesh_count']
 # Rail and mechanical-sight geometry must survive optic removal.
 for part,prefixes in [('core',['ReceiverRail','RearSight']),('foreend',['HandguardTopRail','SideMountRail','FrontSight'])]:
- d=json.loads((P/(part+'.gltf')).read_text());names=[n['name'] for n in d['nodes']]
+ d=json.loads((P/(part+'.gltf')).read_text(encoding="utf-8"));names=[n['name'] for n in d['nodes']]
  for prefix in prefixes:assert any(n.startswith(prefix) for n in names)
 assert meta['effects']['ejection_local_direction']==[1,0,0]
 assert set(meta['attachment_slots']['optic']['compatible'])=={'none','embedded','sq01_frameless','sq02_thinframe'}

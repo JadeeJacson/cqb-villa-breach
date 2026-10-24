@@ -32,7 +32,7 @@ def main():
     out = args.out.resolve()
     if out.is_relative_to(ROOT): parser.error("--out must be outside the checkout")
     out.mkdir(parents=True, exist_ok=True)
-    version = subprocess.check_output([args.godot, "--version"], text=True).strip()
+    version = subprocess.check_output([args.godot, "--version"], text=True, encoding="utf-8").strip()
     if not version.startswith("4.7.2.stable"): parser.error("Expected official Godot 4.7.2 stable: " + version)
     report = {"engine": version, "checks": []}
     env = dict(os.environ, GODOT_SILENCE_ROOT_WARNING="1", XDG_DATA_HOME=str(out / "user"))

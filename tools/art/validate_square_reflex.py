@@ -7,7 +7,7 @@ OUT=Path(sys.argv[2]) if len(sys.argv)>2 else None
 F=R/'assets/models/optics/square_reflex_v1'
 records=[]
 for stem in ['sq01_frameless','sq02_thinframe','ak_dustcover_toprail']:
- p=F/(stem+'.gltf');g=json.loads(p.read_text());buffers=[]
+ p=F/(stem+'.gltf');g=json.loads(p.read_text(encoding="utf-8"));buffers=[]
  for b in g['buffers']:
   assert b['uri'].startswith('data:application/octet-stream;base64,'),'external dependency'
   raw=base64.b64decode(b['uri'].split(',',1)[1],validate=True);assert len(raw)==b['byteLength'];buffers.append(raw)

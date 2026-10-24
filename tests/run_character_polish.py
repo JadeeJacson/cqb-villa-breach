@@ -9,7 +9,7 @@ def main():
     p.add_argument('--godot',default=os.getenv('GODOT','godot'));p.add_argument('--output',required=True,type=Path);a=p.parse_args()
     godot=shutil.which(a.godot)
     if not godot:p.error('Godot executable not found')
-    version=subprocess.check_output([godot,'--version'],text=True).strip()
+    version=subprocess.check_output([godot,'--version'],text=True, encoding="utf-8").strip()
     if not version.startswith('4.7.2.stable'):p.error('Requires official Godot 4.7.2 stable')
     out=a.output.resolve()
     if out.is_relative_to(ROOT) or (out.exists() and any(out.iterdir())):p.error('Output must be empty and outside project; never erase reds')
@@ -20,7 +20,7 @@ def main():
         with log.open('w') as stream:
             try:code=subprocess.run([godot,'--headless','--fixed-fps','60','--path',str(ROOT),'res://tests/character_polish/'+name+'.tscn'],stdout=stream,stderr=subprocess.STDOUT,env=dict(os.environ,XDG_DATA_HOME=str(out/'profiles'/name)),timeout=budget).returncode
             except subprocess.TimeoutExpired:pass
-        text=log.read_text();matches=re.findall(r'\['+re.escape(marker)+r'\] checks=(\d+) failed=(\d+)',text)
+        text=log.read_text(encoding="utf-8");matches=re.findall(r'\['+re.escape(marker)+r'\] checks=(\d+) failed=(\d+)',text)
         checks,failed=map(int,matches[-1]) if matches else (0,-1)
         errors=len(re.findall(r'(?m)^(?:ERROR:|SCRIPT ERROR:)',text));warnings=len(re.findall(r'(?m)^WARNING:',text))
         row=dict(suite=name,passed=code==0 and checks>=minimum and failed==0 and errors==0 and warnings==0,checks=checks,failed=failed,engine_errors=errors,warnings=warnings,exit_code=code,seconds=round(time.monotonic()-began,2),log=log.name,sha256=hashlib.sha256(log.read_bytes()).hexdigest())

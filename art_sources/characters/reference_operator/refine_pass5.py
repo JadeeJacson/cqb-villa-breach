@@ -9,7 +9,7 @@ contract={b.name:(b.parent.name if b.parent else None,[list(r) for r in b.matrix
 ASSETS=[];groups={}
 for o in bpy.data.objects:
  if o.type=='MESH' and o.get('category'):ASSETS.append(o);groups.setdefault(o['category'],[]).append(o)
-mod=ast.parse(Path(__file__).with_name('build_reference_character.py').read_text())
+mod=ast.parse(Path(__file__).with_name('build_reference_character.py').read_text(encoding="utf-8"))
 for n in mod.body:
  if isinstance(n,ast.FunctionDef) and n.name in ['tag','apply','mesh','tube','weight_from']:
   exec(compile(ast.Module(body=[n],type_ignores=[]),'helpers','exec'))

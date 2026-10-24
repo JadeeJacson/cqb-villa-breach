@@ -35,7 +35,7 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--no-import', action='store_true', help='Only after successful editor import')
     args = parser.parse_args()
-    version = subprocess.check_output([args.godot, '--version'], text=True).strip()
+    version = subprocess.check_output([args.godot, '--version'], text=True, encoding="utf-8").strip()
     if not version.startswith('4.7.2.stable.official.'):
         raise SystemExit('Requires official Godot4.7.2.stable; got ' + version)
     out = args.output.resolve()
@@ -58,7 +58,7 @@ def main():
                                       env=env, stdout=f, stderr=subprocess.STDOUT, timeout=timeout).returncode
             except subprocess.TimeoutExpired:
                 code = 124
-        return code, path.read_text(), round(time.monotonic()-start, 2)
+        return code, path.read_text(encoding="utf-8"), round(time.monotonic()-start, 2)
     if not args.no_import:
         code, text, seconds = execute('import', ['--editor', '--import'], 120)
         diagnostics = ENGINE_DIAGNOSTIC.findall(text)

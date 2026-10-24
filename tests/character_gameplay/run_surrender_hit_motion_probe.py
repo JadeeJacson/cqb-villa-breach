@@ -82,11 +82,11 @@ def main():
     parser.add_argument('--source',type=Path,default=Path(__file__).resolve().parents[2]/'scripts/ai/enemy.gd')
     parser.add_argument('--out',required=True,type=Path)
     args=parser.parse_args()
-    version=subprocess.check_output([args.godot,'--version'],text=True).strip()
+    version=subprocess.check_output([args.godot,'--version'],text=True, encoding="utf-8").strip()
     if not version.startswith('4.7.2.stable'):parser.error('Expected Godot 4.7.2 stable')
     args.out.mkdir(parents=True,exist_ok=True)
     project=args.out/'fixture';project.mkdir(exist_ok=True)
-    source=args.source.read_text()
+    source=args.source.read_text(encoding="utf-8")
     fixture='extends CharacterBody3D\n'
     fixture+='enum State { PATROL, SUSPICIOUS, ALERT, COMBAT, SEARCH, SURRENDER, ARRESTED, DEAD, HESITATE }\n'
     fixture+='const GRAVITY:=18.0\nvar state:=State.SURRENDER\nvar _stun_timer:=0.0\nvar _nav:NavigationAgent3D\nvar surrender_ticks:=0\n'

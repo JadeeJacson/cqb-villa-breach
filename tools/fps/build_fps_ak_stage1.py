@@ -5,7 +5,7 @@ Not hand-polished/mocap. Source character/AK untouched; native .blend is reprodu
 import bpy,bmesh,json,sys,math,base64,hashlib
 from pathlib import Path
 from mathutils import Matrix,Vector
-args=sys.argv[sys.argv.index('--')+1:];root=Path(args[0]).resolve();poses=json.loads(Path(args[1]).read_text());out=root/'assets/fps/ak';out.mkdir(parents=True,exist_ok=True)
+args=sys.argv[sys.argv.index('--')+1:];root=Path(args[0]).resolve();poses=json.loads(Path(args[1]).read_text(encoding="utf-8"));out=root/'assets/fps/ak';out.mkdir(parents=True,exist_ok=True)
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 for n in ['02_Combat_Shirt','01_Articulated_Gloves']:
  bpy.ops.import_scene.gltf(filepath=str(root/'assets/characters/v2/parts'/f'{n}.gltf'))
@@ -67,7 +67,7 @@ def export_embedded(name,objects,animate):
  options=dict(filepath=str(path),export_format='GLTF_SEPARATE',use_selection=True,export_animations=animate,export_frame_range=True,export_force_sampling=True,export_anim_slide_to_zero=True,export_animation_mode='ACTIONS',export_skins=True,export_yup=True)
  valid=bpy.ops.export_scene.gltf.get_rna_type().properties.keys();options={k:v for k,v in options.items() if k in valid}
  bpy.ops.export_scene.gltf(**options)
- doc=json.loads(path.read_text())
+ doc=json.loads(path.read_text(encoding="utf-8"))
  for collection in ['buffers','images']:
   for item in doc.get(collection,[]):
    uri=item.get('uri','')

@@ -5,8 +5,8 @@ def stable(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separato
 def protected_shapes(value):return {shape:{n:q for n,q in bones.items() if not(shape=='grip_L' and n in THUMB)} for shape,bones in value['shapes'].items()}
 class ThumbEdgePreviewTests(unittest.TestCase):
  def setUp(self):
-  self.data=json.loads((ROOT/'assets/fps/ak/hands_v3/grip_shapes.json').read_text())
-  self.fixture=json.loads((ROOT/'docs/qa/fps-hands-feel/thumb-edge-boundary.json').read_text())
+  self.data=json.loads((ROOT/'assets/fps/ak/hands_v3/grip_shapes.json').read_text(encoding="utf-8"))
+  self.fixture=json.loads((ROOT/'docs/qa/fps-hands-feel/thumb-edge-boundary.json').read_text(encoding="utf-8"))
  def test_only_three_thumb_rotations_are_in_scope(self):
   self.assertEqual(stable(protected_shapes(self.data)),self.fixture['non_thumb_shapes_sha256'])
   self.assertEqual(self.data['standoff_wrist_local_m'],self.fixture['standoff_wrist_local_m'])
@@ -15,7 +15,7 @@ class ThumbEdgePreviewTests(unittest.TestCase):
  def test_clean_reference_recomposition_matches_runtime(self):
   import sys;sys.path.insert(0,str(ROOT/'tools/fps'))
   from rebase_support_grip import compose
-  author=json.loads((ROOT/'docs/qa/fps-hands-feel/thumb-edge-authoring.json').read_text())
+  author=json.loads((ROOT/'docs/qa/fps-hands-feel/thumb-edge-authoring.json').read_text(encoding="utf-8"))
   delta=compose(author['reference_local_rotations'],author['target_local_rotations'])
   self.assertEqual(set(delta),THUMB)
   for name,q in delta.items():

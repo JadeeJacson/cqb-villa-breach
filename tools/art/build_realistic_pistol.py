@@ -287,7 +287,7 @@ def export_subset(stem, objects):
     bpy.context.view_layer.objects.active=objects[0]
     path=OUT/(stem+'.gltf')
     bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLTF_SEPARATE',use_selection=True,export_yup=True,export_animations=False,export_extras=True,export_apply=True,export_cameras=False,export_lights=False)
-    doc=json.loads(path.read_text())
+    doc=json.loads(path.read_text(encoding="utf-8"))
     for kind in ['buffers','images']:
         for item in doc.get(kind,[]):
             uri=item.get('uri','')

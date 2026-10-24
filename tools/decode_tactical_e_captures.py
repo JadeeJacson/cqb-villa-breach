@@ -7,7 +7,7 @@ def main():
     parser.add_argument('--output', type=pathlib.Path, required=True)
     args = parser.parse_args()
     folder = ROOT / 'docs/qa/tactical-e/final'
-    manifest = json.loads((folder/'render-review-manifest.json').read_text())
+    manifest = json.loads((folder/'render-review-manifest.json').read_text(encoding="utf-8"))
     blob = base64.b64decode((folder/manifest['archive']).read_bytes(), validate=False)
     if hashlib.sha256(blob).hexdigest() != manifest['zip_sha256']:
         parser.error('archive hash mismatch')

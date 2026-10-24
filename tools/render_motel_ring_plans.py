@@ -1,6 +1,6 @@
 import json,pathlib,html,math
-R=pathlib.Path(__file__).resolve().parents[1];L=json.loads((R/'data/levels/motel_ring/motel.level.json').read_text());G=json.loads((R/'data/levels/motel_ring/motel.geometry.json').read_text());S=json.loads((R/'data/levels/motel_ring/motel.site.json').read_text())
-T=json.loads((R/'data/levels/motel_ring/motel.tactical.json').read_text())
+R=pathlib.Path(__file__).resolve().parents[1];L=json.loads((R/'data/levels/motel_ring/motel.level.json').read_text(encoding="utf-8"));G=json.loads((R/'data/levels/motel_ring/motel.geometry.json').read_text(encoding="utf-8"));S=json.loads((R/'data/levels/motel_ring/motel.site.json').read_text(encoding="utf-8"))
+T=json.loads((R/'data/levels/motel_ring/motel.tactical.json').read_text(encoding="utf-8"))
 folder=R/'docs/maps/motel-ring';folder.mkdir(exist_ok=True)
 def plan(fid):
  scale=16

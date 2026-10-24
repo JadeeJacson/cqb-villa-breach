@@ -9,7 +9,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--godot',required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--manager',type=Path,default=ROOT/'scripts/core/game_manager.gd');a=p.parse_args();out=a.output.resolve()
     if out.is_relative_to(ROOT) or out.exists():p.error('Output must be new and outside source')
     out.mkdir(parents=True);env=dict(os.environ,GODOT_SILENCE_ROOT_WARNING='1',XDG_DATA_HOME=str(out/'user'))
-    engine=subprocess.check_output([a.godot,'--version'],text=True,timeout=15).strip()
+    engine=subprocess.check_output([a.godot,'--version'],text=True, encoding="utf-8",timeout=15).strip()
     if not engine.startswith('4.7.2.stable.official.'):p.error('official Godot 4.7.2 required')
     report=dict(engine=engine,scope='actual_game_manager_and_event_bus_with_explicit_dependency_fixtures',passed=False,source_sha256={},suites=[])
     with tempfile.TemporaryDirectory(prefix='cqb-run-lifecycle-') as td:
@@ -26,7 +26,7 @@ def main():
         (root/'project.godot').write_text('config_version=5\n[application]\nconfig/name="Run Lifecycle Isolation"\n[autoload]\nEventBus="*res://scripts/core/event_bus.gd"\nGameState="*res://tests/run_lifecycle/game_state_fixture.gd"\nAudioManager="*res://tests/run_lifecycle/audio_fixture.gd"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n')
         for name,args in [('import',['--editor','--import','--quit']),('lifecycle',['res://tests/run_lifecycle/verify.tscn'])]:
             try:
-                proc=subprocess.run([a.godot,'--headless','--path',str(root)]+args,env=env,text=True,capture_output=True,timeout=40);code=proc.returncode;text=proc.stdout+proc.stderr
+                proc=subprocess.run([a.godot,'--headless','--path',str(root)]+args,env=env,text=True, encoding="utf-8",capture_output=True,timeout=40);code=proc.returncode;text=proc.stdout+proc.stderr
             except subprocess.TimeoutExpired as exc:
                 code=124;text='TIMEOUT\n'+str(exc.stdout or '')+str(exc.stderr or '')
             (out/(name+'.log')).write_text(text);item=dict(suite=name,exit_code=code,engine_errors=len(ERROR.findall(text)))

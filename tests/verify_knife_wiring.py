@@ -6,7 +6,7 @@ def check(ok,label):
  global checks
  checks+=1
  assert ok,label
-def source(p):return (ROOT/p).read_text()
+def source(p):return (ROOT/p).read_text(encoding="utf-8")
 w=source('scripts/weapons/weapon.gd');mgr=source('scripts/weapons/weapon_manager.gd');player=source('scripts/player/player.gd');hud=source('scripts/ui/hud.gd');d=source('scripts/fps/fps_director.gd')
 setup=w.split('func setup(',1)[1].split('\nfunc ',1)[0]
 check(setup.index('d.model_kind == "knife"')<setup.index('_build_mags(d)'),'zero-capacity knife skips magazine loop')

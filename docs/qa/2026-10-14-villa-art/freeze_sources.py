@@ -9,5 +9,5 @@ report={'algorithm':'sha256(path NUL file_sha256 LF), sorted UTF-8 paths','scope
 Path(sys.argv[1]).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print('SOURCE_FREEZE',len(files),combined)
 if len(sys.argv)>2:
- before=json.loads(Path(sys.argv[2]).read_text());changed=[p for p in sorted(files.keys()|before['files'].keys()) if files.get(p)!=before['files'].get(p)]
+ before=json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"));changed=[p for p in sorted(files.keys()|before['files'].keys()) if files.get(p)!=before['files'].get(p)]
  print('SOURCE_CHANGES',json.dumps(changed));sys.exit(bool(changed))

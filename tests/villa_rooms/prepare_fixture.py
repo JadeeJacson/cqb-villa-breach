@@ -12,7 +12,7 @@ for folder in ['scripts','assets/environment/villa_rooms','data/levels/villa_roo
   if not p.is_file() or p.suffix not in ['.gd','.gltf','.json','.tscn','.py']:continue
   if p.relative_to(root).as_posix() in ['scripts/core/achievements.gd','scripts/ui/ui_kit.gd']:continue
   dst=target/p.relative_to(root);dst.parent.mkdir(exist_ok=True,parents=True);shutil.copy2(p,dst)
-project=root.joinpath('project.godot').read_text()
+project=root.joinpath('project.godot').read_text(encoding="utf-8")
 project='\n'.join(l for l in project.splitlines() if not l.startswith(('Achievements=','config/icon=','run/main_scene=')))
 (target/'project.godot').write_text(project+'\n')
 manifest={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.joinpath('scripts').rglob('*.gd') if 'villa_rooms' not in p.parts}

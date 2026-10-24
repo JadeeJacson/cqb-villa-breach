@@ -4,7 +4,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 ROOT=pathlib.Path(__file__).resolve().parents[4];family=sys.argv[sys.argv.index('--')+1];report_path=sys.argv[-1]
 bpy.ops.wm.open_mainfile(filepath=str(ROOT/f'art_sources/weapons/realism_v1/source/{family}.generated.blend'))
-contract=json.loads((ROOT/f'assets/models/weapons/realism_v1/{family}/interface.json').read_text());checks=[];fail=[]
+contract=json.loads((ROOT/f'assets/models/weapons/realism_v1/{family}/interface.json').read_text(encoding="utf-8"));checks=[];fail=[]
 def check(ok,label):
  checks.append(label)
  if not ok:fail.append(label)

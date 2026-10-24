@@ -7,7 +7,7 @@ import argparse,pathlib,json,hashlib,sys
 import numpy as np
 from PIL import Image
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('frames',type=pathlib.Path);p.add_argument('report',type=pathlib.Path);a=p.parse_args()
-d=json.loads((a.frames/'capture.json').read_text());issues=[];rows=[];hashes={};counts={0:0,1:0};max_contact=0.;distances=[]
+d=json.loads((a.frames/'capture.json').read_text(encoding="utf-8"));issues=[];rows=[];hashes={};counts={0:0,1:0};max_contact=0.;distances=[]
 for f in d['frame_states']:
  path=a.frames/('frame-%04d.png'%f['frame']);im=Image.open(path).convert('RGB');hashes[path.name]=hashlib.sha256(path.read_bytes()).hexdigest()
  if im.size!=(1280,720):issues.append({'frame':f['frame'],'reason':'wrong dimensions'})

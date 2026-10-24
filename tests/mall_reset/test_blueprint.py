@@ -11,7 +11,7 @@ spec.loader.exec_module(m)
 
 class BlueprintTests(unittest.TestCase):
     def setUp(self):
-        self.d=json.loads((ROOT/'data/levels/mall_reset_1f_blueprint.json').read_text())
+        self.d=json.loads((ROOT/'data/levels/mall_reset_1f_blueprint.json').read_text(encoding="utf-8"))
     def test_original(self): self.assertEqual(m.check(self.d), [])
     def test_duplicate_room_rejected(self):
         self.d['rooms'].append(copy.deepcopy(self.d['rooms'][0]))

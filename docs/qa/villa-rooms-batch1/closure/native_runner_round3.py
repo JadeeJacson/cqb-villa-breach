@@ -7,7 +7,7 @@ for i in range(1,4):
  with log.open('w') as f:
   try:rc=subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,timeout=240,env=env).returncode
   except subprocess.TimeoutExpired:rc=124
- text=log.read_text();lines=[l for l in text.splitlines() if l.startswith('PREVIEW_INPUT_VERIFY ')];report=json.loads(lines[-1].split(' ',1)[1]) if lines else {}
+ text=log.read_text(encoding="utf-8");lines=[l for l in text.splitlines() if l.startswith('PREVIEW_INPUT_VERIFY ')];report=json.loads(lines[-1].split(' ',1)[1]) if lines else {}
  diagnostics=[l for l in text.splitlines() if any(k in l for k in ['ERROR:','WARNING:','Leaked instance:','SCRIPT ERROR:'])]
  rows.append({'environment':{'VK_ICD_FILENAMES':env['VK_ICD_FILENAMES']},'command':cmd,'exit_code':rc,'elapsed_seconds':round(time.time()-t,3),'report':report,'diagnostics':diagnostics,'log':log.name})
  (out/'preview-native-round3-results.json').write_text(json.dumps(rows,indent=2));print(i,rc,report,'diagnostics',len(diagnostics),flush=True)

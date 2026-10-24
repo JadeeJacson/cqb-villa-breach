@@ -11,7 +11,7 @@ if frames.exists() and any(frames.iterdir()):raise SystemExit('Use a fresh outpu
 env=os.environ|{'RAGDOLL_CAPTURE_DIR':str(frames.resolve()),'GODOT_SILENCE_ROOT_WARNING':'1'}
 with (a.out/'render.log').open('w') as f:
  subprocess.run([a.godot,'--path',str(a.project.resolve()),'--resolution','960x640','--fixed-fps','60','--disable-render-loop','--audio-driver','Dummy','res://scenes/labs/character_death_release_showcase.tscn'],env=env,stdout=f,stderr=subprocess.STDOUT,timeout=420,check=True)
-text=(a.out/'render.log').read_text()
+text=(a.out/'render.log').read_text(encoding="utf-8")
 if 'SCRIPT ERROR:' in text or '\nERROR:' in text:raise SystemExit('Godot reported a runtime error; inspect render.log.')
 for name,size,colors in [('comparison','768:512',96),('archive','640:426',32)]:
  graph=f'[0:v]scale={size}:flags=lanczos,split[a][b];[a]palettegen=max_colors={colors}:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3'

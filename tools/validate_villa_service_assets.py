@@ -29,19 +29,19 @@ def check(doc):
  return triangles
 
 def main():
- directory=ROOT/'assets/environment/villa_service';manifest=json.loads((directory/'manifest.json').read_text());rows=[]
+ directory=ROOT/'assets/environment/villa_service';manifest=json.loads((directory/'manifest.json').read_text(encoding="utf-8"));rows=[]
  for relative,sha in manifest['source_sha256'].items():assert hashlib.sha256((ROOT/relative).read_bytes()).hexdigest()==sha,relative
  for row in manifest['assets']:
   path=directory/row['file'];raw=path.read_bytes();assert len(raw)==row['bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256'];tri=check(json.loads(raw));assert tri==row['triangles'];rows.append({'asset':row['id'],'triangles':tri,'validated':True})
- spec=json.loads((ROOT/'data/levels/villa_service_wing.json').read_text());assert sum(r['triangles'] for r in rows)<=spec['budget']['service_triangles']
+ spec=json.loads((ROOT/'data/levels/villa_service_wing.json').read_text(encoding="utf-8"));assert sum(r['triangles'] for r in rows)<=spec['budget']['service_triangles']
  assert sum(r['bytes'] for r in manifest['assets'])<=spec['budget']['service_gltf_bytes']
  assert sum(r['meshes'] for r in manifest['assets'])<=spec['budget']['service_mesh_instances']
  negative=[]
- doc=json.loads((directory/manifest['assets'][0]['file']).read_text());doc['buffers'][0]['byteLength']+=1
+ doc=json.loads((directory/manifest['assets'][0]['file']).read_text(encoding="utf-8"));doc['buffers'][0]['byteLength']+=1
  try:check(doc)
  except AssertionError:negative.append({'fixture':'wrong_buffer_length','rejected':True})
  else:raise AssertionError('wrong buffer length accepted')
- doc=json.loads((directory/manifest['assets'][0]['file']).read_text());doc['accessors'][0]['count']=10**9
+ doc=json.loads((directory/manifest['assets'][0]['file']).read_text(encoding="utf-8"));doc['accessors'][0]['count']=10**9
  try:check(doc)
  except AssertionError:negative.append({'fixture':'accessor_overrun','rejected':True})
  else:raise AssertionError('accessor overrun accepted')

@@ -54,7 +54,7 @@ def main():
     p.add_argument("--godot", required=True)
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
-    version = subprocess.check_output([args.godot, "--version"], text=True).strip()
+    version = subprocess.check_output([args.godot, "--version"], text=True, encoding="utf-8").strip()
     if not version.startswith("4.7.2.stable"):
         p.error("Expected official project version 4.7.2 stable")
     output = args.output.resolve()

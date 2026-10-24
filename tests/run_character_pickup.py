@@ -13,7 +13,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--godot',default=os.getenv('GODOT','godot'));p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     godot=shutil.which(a.godot)
     if not godot:p.error('Godot executable not found')
-    version=subprocess.check_output([godot,'--version'],text=True).strip()
+    version=subprocess.check_output([godot,'--version'],text=True, encoding="utf-8").strip()
     if not version.startswith('4.7.2.stable'):p.error('Requires official Godot 4.7.2 stable')
     out=a.output.resolve()
     if out.is_relative_to(ROOT):p.error('Output must be outside project')
@@ -27,7 +27,7 @@ def main():
         with log.open('w') as f:
             try:code=subprocess.run([godot,'--headless','--fixed-fps','60','--path',str(ROOT),*target],stdout=f,stderr=subprocess.STDOUT,env=env,timeout=180).returncode
             except subprocess.TimeoutExpired:pass
-        text=log.read_text();errors=len(re.findall(r'(?m)^(?:SCRIPT ERROR:|ERROR:)',text));warnings=len(re.findall(r'(?m)^WARNING:',text));checks=failed=0
+        text=log.read_text(encoding="utf-8");errors=len(re.findall(r'(?m)^(?:SCRIPT ERROR:|ERROR:)',text));warnings=len(re.findall(r'(?m)^WARNING:',text));checks=failed=0
         if name=='compile':checks=len(re.findall(r'(?m)^PROBE res://[^\n]+ -> OK$',text));marker=checks>=minimum
         elif name=='real_toss':marker=real_toss_completed(text)
         else:

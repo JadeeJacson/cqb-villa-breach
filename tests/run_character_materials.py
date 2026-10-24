@@ -26,7 +26,7 @@ def main():
     godot = shutil.which(args.godot)
     if not godot:
         parser.error("Godot executable not found")
-    version = subprocess.check_output([godot, "--version"], text=True).strip()
+    version = subprocess.check_output([godot, "--version"], text=True, encoding="utf-8").strip()
     if not version.startswith("4.7.2.stable"):
         parser.error("Requires official Godot 4.7.2 stable")
     out = args.output.resolve()
@@ -46,7 +46,7 @@ def main():
                                       stderr=subprocess.STDOUT, env=env, timeout=timeout).returncode
             except subprocess.TimeoutExpired:
                 code = 124
-        text = log.read_text()
+        text = log.read_text(encoding="utf-8")
         row = {"name": name, "exit_code": code, "seconds": round(time.monotonic()-began, 2),
                "engine_errors": len(re.findall(r"(?m)^(?:SCRIPT ERROR:|ERROR:)", text)),
                "warnings": len(re.findall(r"(?m)^WARNING:", text)), "log": log.name,

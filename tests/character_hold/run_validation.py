@@ -27,7 +27,7 @@ def main():
         parser.error("--output must be a new directory; previous failures are preserved")
     output.mkdir(parents=True)
     godot = str(Path(args.godot).resolve())
-    version = subprocess.check_output([godot, "--version"], text=True).strip()
+    version = subprocess.check_output([godot, "--version"], text=True, encoding="utf-8").strip()
     if not version.startswith("4.7.2.stable"):
         parser.error("Godot 4.7.2 stable is required")
     study = output / "study-project"
@@ -60,7 +60,7 @@ def main():
                                       stderr=subprocess.STDOUT, timeout=timeout).returncode
             except subprocess.TimeoutExpired:
                 code = 124
-        text = log.read_text()
+        text = log.read_text(encoding="utf-8")
         ok = code == 0 and not ERROR.search(text)
         if marker:
             matches = re.findall(marker, text)

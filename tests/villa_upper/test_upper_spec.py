@@ -5,7 +5,7 @@ SPEC=ROOT/'data/levels/villa_upper_furniture_m1.json'
 spec=importlib.util.spec_from_file_location('uppergen',ROOT/'tools/villa_m1/build_upper_furniture.py')
 mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
 class UpperSpec(unittest.TestCase):
- def setUp(self):self.s=json.loads(SPEC.read_text());self.base=json.loads((ROOT/'data/levels/villa_full_m1.json').read_text())
+ def setUp(self):self.s=json.loads(SPEC.read_text(encoding="utf-8"));self.base=json.loads((ROOT/'data/levels/villa_full_m1.json').read_text(encoding="utf-8"))
  def test_reproducible(self):self.assertEqual(self.s,mod.build())
  def test_dependencies(self):
   self.assertEqual(len(self.s['base_sha256']),3)

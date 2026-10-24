@@ -38,7 +38,7 @@ def main():
         shutil.copyfile(ROOT/'tests/hitbox_lifecycle/verify.gd',root/'tests/verify.gd')
         for step,args in [('import',['--editor','--import','--quit']),('physics',['--script','res://tests/verify.gd'])]:
             try:
-                result=subprocess.run([a.godot,'--headless','--path',str(root)]+args,capture_output=True,text=True,timeout=45,env=env)
+                result=subprocess.run([a.godot,'--headless','--path',str(root)]+args,capture_output=True,text=True, encoding="utf-8",timeout=45,env=env)
                 code=result.returncode;text=result.stdout+result.stderr
             except subprocess.TimeoutExpired:
                 code=124;text='TIMEOUT\n'

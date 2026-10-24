@@ -6,7 +6,7 @@ Does not write existing game assets. Does not certify dynamic compatibility.
 import json,struct,base64,copy,hashlib
 from pathlib import Path
 import argparse
-P=argparse.ArgumentParser();P.add_argument('--project',required=True);P.add_argument('--output',required=True);A=P.parse_args();PROJECT=Path(A.project).resolve();R=Path(A.output).resolve();src=json.loads((PROJECT/'assets/characters/v2/parts/00_Skin_HeadNeck.gltf').read_text())
+P=argparse.ArgumentParser();P.add_argument('--project',required=True);P.add_argument('--output',required=True);A=P.parse_args();PROJECT=Path(A.project).resolve();R=Path(A.output).resolve();src=json.loads((PROJECT/'assets/characters/v2/parts/00_Skin_HeadNeck.gltf').read_text(encoding="utf-8"))
 b=(R/'output/pass2/reference_operator_pass4_preview.glb').read_bytes();ln,_=struct.unpack_from('<II',b,12);out=json.loads(b[20:20+ln]);pos=20+ln;sz,_=struct.unpack_from('<II',b,pos);raw=bytearray(b[pos+8:pos+8+sz]);source_raw=base64.b64decode(src['buffers'][0]['uri'].split(',')[1])
 old_by_name={n.get('name'):i for i,n in enumerate(src['nodes'])};new_by_name={n.get('name'):i for i,n in enumerate(out['nodes'])}
 assert len(out['skins'])==1 and len(out['skins'][0]['joints'])==164

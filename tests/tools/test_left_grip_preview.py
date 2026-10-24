@@ -2,7 +2,7 @@ import json,pathlib,unittest,math
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 class LeftGripPreviewTests(unittest.TestCase):
     def test_only_left_support_hand_rotations_changed(self):
-        old=json.loads((ROOT/'assets/fps/ak/hands_v2/grip_shapes.json').read_text());new=json.loads((ROOT/'assets/fps/ak/hands_v3/grip_shapes.json').read_text())
+        old=json.loads((ROOT/'assets/fps/ak/hands_v2/grip_shapes.json').read_text(encoding="utf-8"));new=json.loads((ROOT/'assets/fps/ak/hands_v3/grip_shapes.json').read_text(encoding="utf-8"))
         changed=[]
         for shape,bones in old['shapes'].items():
             allowed=({f'finger{finger}-{k}.L' for finger in range(1,6) for k in (1,2,3)}|{f'metacarpal{k}.L' for k in range(1,5)}) if shape=='grip_L' else set()

@@ -33,7 +33,7 @@ class ToolsTests(unittest.TestCase):
             (root/'project.godot').write_text(PROJECT)
             with self.assertRaisesRegex(ValueError, 'preflight failed'): make_fixture(root,out)
             self.assertFalse(out.exists())
-            self.assertEqual((root/'project.godot').read_text(), PROJECT)
+            self.assertEqual((root/'project.godot').read_text(encoding="utf-8"), PROJECT)
 
     def test_overlap_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -56,8 +56,8 @@ class ToolsTests(unittest.TestCase):
             root=Path(tmp)/'source';root.mkdir();self.populate(root)
             cache=root/'.godot';cache.mkdir();(cache/'fake').write_text('cache')
             out=Path(tmp)/'copy';make_fixture(root,out)
-            self.assertEqual((root/'project.godot').read_text(),PROJECT)
-            self.assertEqual((out/'project.godot').read_text(),configure(PROJECT))
+            self.assertEqual((root/'project.godot').read_text(encoding="utf-8"),PROJECT)
+            self.assertEqual((out/'project.godot').read_text(encoding="utf-8"),configure(PROJECT))
             self.assertFalse((out/'.godot').exists())
 
     def test_manifest_hash_mismatch_rejected(self):

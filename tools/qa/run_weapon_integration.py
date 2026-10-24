@@ -2,7 +2,7 @@
 import argparse, hashlib, json, os, pathlib, re, subprocess
 p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
 root=pathlib.Path.cwd();g=os.environ['GODOT'];b=os.environ['BLENDER'];rows=[]
-report={'source_sha':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'run_id':os.getenv('GITHUB_RUN_ID'),'scope':'Full repository checkout; Linux headless correctness, NOT target GPU or Windows performance','suites':rows,'passed':False}
+report={'source_sha':subprocess.check_output(['git','rev-parse','HEAD'],text=True, encoding="utf-8").strip(),'run_id':os.getenv('GITHUB_RUN_ID'),'scope':'Full repository checkout; Linux headless correctness, NOT target GPU or Windows performance','suites':rows,'passed':False}
 def record(): (a.output/'summary.json').write_text(json.dumps(report,indent=2))
 def run(name,cmd,limit=180,pattern=None,minimum=0,engine=True):
     log=a.output/(name+'.log');code=124

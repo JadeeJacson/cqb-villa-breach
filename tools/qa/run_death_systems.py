@@ -15,7 +15,7 @@ for suite in suites:
   scene=a.project/'tests/ragdoll'/(suite+'.tscn')
   entry=['res://tests/ragdoll/'+suite+'.tscn'] if scene.exists() else ['--script','res://tests/ragdoll/'+suite+'.gd']
   with file.open('w') as f:r=subprocess.run([a.godot,'--headless','--path',str(a.project)]+entry,env=os.environ|{'GODOT_SILENCE_ROOT_WARNING':'1'},stdout=f,stderr=subprocess.STDOUT,timeout=180)
-  text=file.read_text();matches=re.findall(r'(\d+) checks / (\d+) failures',text) or re.findall(r'checks=(\d+) failures=(\d+)',text)
+  text=file.read_text(encoding="utf-8");matches=re.findall(r'(\d+) checks / (\d+) failures',text) or re.findall(r'checks=(\d+) failures=(\d+)',text)
   passed=r.returncode==0 and bool(matches) and int(matches[-1][1])==0 and 'SCRIPT ERROR:' not in text and not re.search(r'^ERROR:',text,re.M)
   result={'suite':suite,'passed':passed,'exit':r.returncode,'checks':int(matches[-1][0]) if matches else None,'failures':int(matches[-1][1]) if matches else None,'seconds':round(time.monotonic()-start,2)}
  except subprocess.TimeoutExpired:result={'suite':suite,'passed':False,'timeout':True}

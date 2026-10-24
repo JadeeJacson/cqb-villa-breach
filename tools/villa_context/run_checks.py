@@ -6,7 +6,7 @@ results=[]
 for scene,tag,minimum in [('verify_city_context','CITY',103),('verify_site_context','SITE',97),('verify_formal_context','FORMAL',21)]:
     command=[a.godot,'--headless','--path',str(root),'res://tests/villa_context/'+scene+'.tscn']
     try:
-        run=subprocess.run(command,capture_output=True,text=True,timeout=120)
+        run=subprocess.run(command,capture_output=True,text=True, encoding="utf-8",timeout=120)
         log=run.stdout+run.stderr
         markers=re.findall(r'\['+tag+r' COMPLETE\] checks=(\d+) failures=(\d+)',log)
         errors=re.findall(r'^(?:SCRIPT ERROR:|ERROR:).*$',log,re.M)

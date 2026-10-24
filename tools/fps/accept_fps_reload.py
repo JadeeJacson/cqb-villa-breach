@@ -20,7 +20,7 @@ def main():
             if s.is_file() and s.name.endswith(suffixes):copy(s.relative_to(src).as_posix())
     for rel in FILES:copy(rel)
     (iso/'project.godot').write_text('config_version=5\n[application]\nconfig/name="FPS AK stage3 reload cold acceptance"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n')
-    version=subprocess.check_output([a.godot,'--version'],text=True,timeout=15).strip()
+    version=subprocess.check_output([a.godot,'--version'],text=True, encoding="utf-8",timeout=15).strip()
     if version!='4.7.2.stable.official.ed1daf0bf':p.error('pinned official Godot 4.7.2 required')
     report={'engine':version,'scope':'cold isolated stage-3 rules/timeline/ownership/IK/twist CPU gates; graphics and surface audit separate','input_sha256':inputs,'runs':[]}
     env=os.environ.copy();env.update(CQB_FPS_RELOAD_REPORT=str(out/'reload.json'),XDG_DATA_HOME=str(out/'user'))
@@ -43,7 +43,7 @@ def main():
     report['passed']=len(report['runs'])==2 and all(x['passed'] for x in report['runs'])
     if report['passed']:
         # Mutant: a timeline that fires mag_seat before the hook is engaged must be caught.
-        path=iso/'scripts/fps/ak/fps_reload_timeline.gd';orig=path.read_text();needle='["mag_seat",2.42]'
+        path=iso/'scripts/fps/ak/fps_reload_timeline.gd';orig=path.read_text(encoding="utf-8");needle='["mag_seat",2.42]'
         assert orig.count(needle)==1
         log=out/'negative-seat-early.log'
         try:

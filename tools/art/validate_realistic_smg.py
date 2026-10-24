@@ -3,7 +3,7 @@ import base64, json, math, struct, sys
 from pathlib import Path
 root=Path(sys.argv[1] if len(sys.argv)>1 else '.').resolve()
 folder=root/'assets/models/weapons/realism_v1/smg'
-contract=json.loads((folder/'interface.json').read_text())
+contract=json.loads((folder/'interface.json').read_text(encoding="utf-8"))
 fail=[]; modules={}; total_mesh=total_tri=0
 required=['WPN_Body','WPN_Grip_R','WPN_Muzzle','WPN_Magazine','WPN_Magwell','WPN_MagazineSeated','WPN_MagazineOut','WPN_MagazineGrip','WPN_EjectionPort','WPN_OpticSocket','WPN_ChargeHandle','WPN_StockContact','WPN_Support_L','WPN_SightRear','WPN_SightFront']
 if contract.get('interface_version')!='realism-smg-v1': fail.append('interface namespace')
@@ -12,7 +12,7 @@ for label in required:
 ctype={5121:('B',1),5123:('H',2),5125:('I',4),5126:('f',4)}
 comps={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}
 for name in contract['modules']:
-    p=folder/name; doc=json.loads(p.read_text()); blob=base64.b64decode(doc['buffers'][0]['uri'].split(',',1)[1]); nodes={n.get('name') for n in doc.get('nodes',[])}
+    p=folder/name; doc=json.loads(p.read_text(encoding="utf-8")); blob=base64.b64decode(doc['buffers'][0]['uri'].split(',',1)[1]); nodes={n.get('name') for n in doc.get('nodes',[])}
     if name=='core.gltf':
         for label in ['WPN_Body','WPN_Magazine','WPN_ChargeHandle']+list(contract['anchors']):
             if label not in nodes: fail.append('core node missing '+label)

@@ -33,7 +33,7 @@ def guardrails(s,g):
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--city-root',required=True);ap.add_argument('--out',type=pathlib.Path,default=ROOT/'data/levels/motel_ring');a=ap.parse_args()
  Site,check,_=upstream(a.city_root)
- source=ROOT/'data/levels/motel_ring/motel.site.json'; spec=json.loads(source.read_text());site=Site(spec).run();landing_endpoints(site);report=check(site)
+ source=ROOT/'data/levels/motel_ring/motel.site.json'; spec=json.loads(source.read_text(encoding="utf-8"));site=Site(spec).run();landing_endpoints(site);report=check(site)
  if report['errors']: raise SystemExit(json.dumps(report,ensure_ascii=False))
  geo=site.geometry();guardrails(spec,geo)
  a.out.mkdir(parents=True,exist_ok=True)

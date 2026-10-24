@@ -39,5 +39,5 @@ def audit(dump,fixture):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('dump');p.add_argument('fixture');p.add_argument('output');a=p.parse_args()
-    report=audit(a.dump,json.loads(pathlib.Path(a.fixture).read_text()));pathlib.Path(a.output).write_text(json.dumps(report,indent=2,allow_nan=False));print(json.dumps(report,allow_nan=False));return int(not report['passed'])
+    report=audit(a.dump,json.loads(pathlib.Path(a.fixture).read_text(encoding="utf-8")));pathlib.Path(a.output).write_text(json.dumps(report,indent=2,allow_nan=False));print(json.dumps(report,allow_nan=False));return int(not report['passed'])
 if __name__=='__main__':raise SystemExit(main())

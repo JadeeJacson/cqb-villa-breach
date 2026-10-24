@@ -6,7 +6,7 @@ p=argparse.ArgumentParser();p.add_argument('--godot',default=os.environ.get('GOD
 if frames.exists() and any(frames.iterdir()):raise SystemExit('Use a fresh capture directory.')
 env=os.environ|{'RAGDOLL_CAPTURE_DIR':str(frames.resolve()),'RAGDOLL_ARM_DIAGNOSTIC':str(int(a.diagnostic)),'RAGDOLL_GEAR_BASELINE':str(int(a.baseline)),'GODOT_SILENCE_ROOT_WARNING':'1'}
 with (a.out/'render.log').open('w') as f:subprocess.run([a.godot,'--path',str(a.project.resolve()),'--resolution','960x640','--fixed-fps','60','--disable-render-loop','--audio-driver','Dummy','res://scenes/labs/character_death_stair_arm_showcase.tscn'],env=env,stdout=f,stderr=subprocess.STDOUT,timeout=420,check=True)
-text=(a.out/'render.log').read_text()
+text=(a.out/'render.log').read_text(encoding="utf-8")
 if 'SCRIPT ERROR:' in text or '\nERROR:' in text:raise SystemExit('Runtime error; inspect render.log.')
 for name,size,colors in [('comparison','768:512',96),('archive','608:404',28)]:
  graph=f'[0:v]scale={size}:flags=lanczos,split[a][b];[a]palettegen=max_colors={colors}:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3'

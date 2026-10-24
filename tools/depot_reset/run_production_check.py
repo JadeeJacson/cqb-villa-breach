@@ -53,11 +53,11 @@ def main():
     output = Path(args.output).resolve()
     if output == root or root in output.parents or output in root.parents or output.exists():
         parser.error('output must be new and outside the project tree')
-    text = (root / 'project.godot').read_text()
+    text = (root / 'project.godot').read_text(encoding="utf-8")
     # Exact effective configuration, not merely matching a comment/string.
     if text != configure(text):
         parser.error('project must be configured by production_fixture.py')
-    version = subprocess.run([args.godot, '--version'], capture_output=True, text=True, timeout=15)
+    version = subprocess.run([args.godot, '--version'], capture_output=True, text=True, encoding="utf-8", timeout=15)
     if version.returncode != 0 or version.stdout.strip() != VERSION:
         parser.error('requires official ' + VERSION + '; got ' + version.stdout.strip())
     output.mkdir(parents=True)

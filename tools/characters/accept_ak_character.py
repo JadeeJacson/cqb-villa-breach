@@ -18,7 +18,7 @@ def main():
  for rel in paths:
   src=root/rel;dst=isol/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst);inputs[rel]=hashlib.sha256(src.read_bytes()).hexdigest()
  (isol/'project.godot').write_text('config_version=5\n[application]\nconfig/name="Cold AK joint acceptance"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n')
- version=subprocess.check_output([a.godot,'--version'],text=True,timeout=15).strip()
+ version=subprocess.check_output([a.godot,'--version'],text=True, encoding="utf-8",timeout=15).strip()
  if version!='4.7.2.stable.official.ed1daf0bf':p.error('exact pinned official engine required')
  report={'engine':version,'scope':'cold isolated contact/action and inventory demo; no production autoload, full-game/Windows/CI acceptance','input_sha256':inputs,'runs':[]}
  def run(name,args,env=None,budget=180,expected=0):

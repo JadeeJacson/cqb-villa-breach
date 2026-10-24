@@ -78,7 +78,7 @@ def preflight(root):
     for rel, key in manifests:
         path = root / rel
         try:
-            data = json.loads(path.read_text())
+            data = json.loads(path.read_text(encoding="utf-8"))
             entries = data[key]
             entries = list(entries.values()) if isinstance(entries, dict) else entries
             if not isinstance(entries, list) or not entries:
@@ -106,7 +106,7 @@ def make_fixture(root, out):
     failures = preflight(root)
     if failures:
         raise ValueError('runtime resource preflight failed:\n' + '\n'.join(failures))
-    configured = configure((root / 'project.godot').read_text())
+    configured = configure((root / 'project.godot').read_text(encoding="utf-8"))
     shutil.copytree(root, out, ignore=shutil.ignore_patterns(
         '.git', '.godot', '__pycache__', 'builds', 'exports', '*.pyc'))
     (out / 'project.godot').write_text(configured)

@@ -16,7 +16,7 @@ def main():
     if out == repo or repo in out.parents:
         ap.error('output must be outside repository')
     godot = str(pathlib.Path(a.godot).resolve())
-    version = subprocess.check_output([godot, '--version'], text=True).strip()
+    version = subprocess.check_output([godot, '--version'], text=True, encoding="utf-8").strip()
     if not version.startswith('4.7.2.stable.'):
         raise SystemExit('Requires Godot 4.7.2 stable, got ' + version)
     project = out / 'project'
@@ -28,7 +28,7 @@ def main():
     for name in ['NotoSansSC-Regular.ttf','NotoSansSC-Bold.ttf']:
         shutil.copy2(repo / 'fonts' / name, font_project / 'fonts' / name)
     (font_project / 'project.godot').write_text('config_version=5\n[application]\nconfig/name="Font import only"\n')
-    font_run = subprocess.run([godot,'--headless','--editor','--path',str(font_project),'--import'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=90)
+    font_run = subprocess.run([godot,'--headless','--editor','--path',str(font_project),'--import'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", timeout=90)
     (out / 'font-import.log').write_text(font_run.stdout)
     if font_run.returncode or re.search(r'(?m)^(SCRIPT ERROR:|ERROR:)',font_run.stdout):
         raise SystemExit('Font cold import failed; see font-import.log')
@@ -60,7 +60,7 @@ def main():
     }
     for name, code in shells.items():
         (fixture / (name + '.gd')).write_text(code)
-    config = (repo / 'project.godot').read_text().split('[editor_plugins]')[0]
+    config = (repo / 'project.godot').read_text(encoding="utf-8").split('[editor_plugins]')[0]
     config = config.replace('run/main_scene="res://scenes/main.tscn"', 'run/main_scene="res://tests/content_hub/verify.tscn"')
     (project / 'project.godot').write_text(config)
     (out / 'scope.json').write_text(json.dumps({'version':version, 'real_sources':files, 'excluded_world_types':list(shells), 'scope':'menu-only; real autoloads; absent lab scenes deliberately disabled'},indent=2))
@@ -69,7 +69,7 @@ def main():
     env['XDG_CONFIG_HOME'] = str(out / 'user-config')
     env['XDG_CACHE_HOME'] = str(out / 'user-cache')
     def run(label, args, marker=None):
-        p = subprocess.run([godot, '--path', str(project)] + args, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=90)
+        p = subprocess.run([godot, '--path', str(project)] + args, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", timeout=90)
         (out / (label + '.log')).write_text(p.stdout)
         errors = re.findall(r'(?m)^(?:SCRIPT ERROR:|ERROR:).*', p.stdout)
         if p.returncode or errors or (marker and marker not in p.stdout):
@@ -77,7 +77,7 @@ def main():
         print(label + ' passed')
     run('import', ['--headless','--editor','--import'])
     run('verify', ['--headless','--audio-driver','Dummy','--rendering-method','gl_compatibility','res://tests/content_hub/verify.tscn'], '[CONTENT-HUB]')
-    if re.search(r'failed=[1-9]', (out / 'verify.log').read_text()):
+    if re.search(r'failed=[1-9]', (out / 'verify.log').read_text(encoding="utf-8")):
         raise SystemExit('Verification contains failures')
     # Different sentinels prove real GameState selected the depot profile before ready.
     default = out / 'user-data/godot/app_userdata/Villa Breach/settings.cfg'

@@ -5,7 +5,7 @@ Core retains all semantic Empty hierarchy; decorative geometry modules carry no 
 import json,pathlib,base64,copy,sys
 ROOT=pathlib.Path(__file__).resolve().parents[4]
 def package(family):
- p=ROOT/'assets/models/weapons/realism_v1'/family;d=json.loads((p/'whole.gltf').read_text());buffers=[(p/b['uri']).read_bytes() for b in d['buffers']]
+ p=ROOT/'assets/models/weapons/realism_v1'/family;d=json.loads((p/'whole.gltf').read_text(encoding="utf-8"));buffers=[(p/b['uri']).read_bytes() for b in d['buffers']]
  names={n.get('name'):i for i,n in enumerate(d['nodes'])}
  def descendants(i):
   out=[i]

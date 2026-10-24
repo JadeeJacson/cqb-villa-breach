@@ -11,7 +11,7 @@ def main():
     p.add_argument('--logs', type=pathlib.Path, required=True)
     a = p.parse_args()
     engine = str(pathlib.Path(a.godot).resolve())
-    version = subprocess.check_output([engine, '--version'], text=True).strip()
+    version = subprocess.check_output([engine, '--version'], text=True, encoding="utf-8").strip()
     if not version.startswith('4.7.2.stable.official.'):
         p.error('Expected official Godot 4.7.2: '+version)
     out = a.logs.resolve()

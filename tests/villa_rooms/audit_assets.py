@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,base64,struct,math
 R=Path(__file__).resolve().parents[2];A=R/'assets/environment/villa_rooms/batch1'
-s=json.loads((R/'data/levels/villa_rooms/batch1.json').read_text());m=json.loads((A/'manifest.json').read_text())
+s=json.loads((R/'data/levels/villa_rooms/batch1.json').read_text(encoding="utf-8"));m=json.loads((A/'manifest.json').read_text(encoding="utf-8"))
 assert m['baseline']==s['baseline']=='8084d8e6596fd15f93524d29eb1a5b8cf2bcfea6'
 assert m['spec_sha256']==hashlib.sha256((R/'data/levels/villa_rooms/batch1.json').read_bytes()).hexdigest()
 assert m['generator_sha256']==hashlib.sha256((R/'tools/art/villa_rooms/build_batch1.py').read_bytes()).hexdigest()

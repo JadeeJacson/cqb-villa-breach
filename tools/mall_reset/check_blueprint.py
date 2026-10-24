@@ -81,7 +81,7 @@ def check(data):
 
 if __name__ == '__main__':
     import sys
-    data = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else DEFAULT).read_text())
+    data = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else DEFAULT).read_text(encoding="utf-8"))
     errors = check(data)
     print(json.dumps({'offline_errors': errors, 'rooms': len(data['rooms']), 'portals': len(data['portals']), 'physical_acceptance': 'not_assessed', 'godot_contract': 'not_run'}, ensure_ascii=False))
     raise SystemExit(bool(errors))

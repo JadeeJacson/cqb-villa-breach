@@ -224,7 +224,7 @@ arm.data.bones.active=arm.data.bones['CTRL_hand_ik.R']
 for bone in arm.data.bones:bone.select=bone.name=='CTRL_hand_ik.R'
 bpy.ops.object.mode_set(mode='POSE')
 bpy.ops.wm.save_as_mainfile(filepath=str(OUTPUT),compress=True)
-meta=json.loads((ROOT/'runtime/character_definition.json').read_text())
+meta=json.loads((ROOT/'runtime/character_definition.json').read_text(encoding="utf-8"))
 meta['authoring_rig']={'status':'functional_limb_ik_v1','source':OUTPUT.name,
     'native_two_bone_ik_chains':4,'target_and_pole_controls':8,'runtime_skeleton_unchanged':True,
     'limits':'Targets start at ready_idle frame 1; FK fingers/body; no facial or gameplay controller'}

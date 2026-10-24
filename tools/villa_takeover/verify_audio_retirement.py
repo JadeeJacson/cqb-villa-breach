@@ -12,7 +12,7 @@ for name,scene,marker,code,extra in cases:
  env=os.environ.copy();env.update(extra);start=time.monotonic();log=out/(name+'.log')
  with log.open('x') as f:
   p=subprocess.run([g,'--headless','--verbose','--path',str(root),'res://'+scene],stdout=f,stderr=subprocess.STDOUT,env=env,timeout=900)
- text=log.read_text();bad=[s for s in text.splitlines() if any(x in s for x in ['ERROR:','SCRIPT ERROR','[FAIL]','leaked at exit','Leaked instance:','timed out'])]
+ text=log.read_text(encoding="utf-8");bad=[s for s in text.splitlines() if any(x in s for x in ['ERROR:','SCRIPT ERROR','[FAIL]','leaked at exit','Leaked instance:','timed out'])]
  unchanged=all(hashlib.sha256((root/p).read_bytes()).hexdigest()==h for p,h in source.items());ok=p.returncode==code and marker in text and not bad and unchanged
  rec=dict(name=name,exit=p.returncode,expected_exit=code,marker_found=marker in text,seconds=round(time.monotonic()-start,2),source_unchanged=unchanged,bad_lines=bad,passed=ok);records.append(rec);(out/'results.json').write_text(json.dumps(records,indent=2));print(json.dumps(rec),flush=True)
 print('DONE',out,'passed',sum(x['passed'] for x in records),'total',len(records),flush=True)

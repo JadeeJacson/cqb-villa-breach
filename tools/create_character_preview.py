@@ -25,7 +25,7 @@ for path in required:
         parser.error(f"Missing checked-out directory: {path}")
 for kind in ("v2", "wardrobe", "hold"):
     root = source / "assets/characters" / kind
-    manifest = json.loads((root / "manifest.json").read_text())
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     for entry in manifest["modules"]:
         path = (root / entry["path"]).resolve()
         if not path.is_relative_to(source / "assets/characters"):

@@ -43,7 +43,7 @@ def prepare(cache: Path, offline: bool = False) -> dict:
             if offline:
                 raise ValueError(f'missing metadata: {meta_path}')
             meta_path.write_bytes(get('https://api.polyhaven.com/files/' + asset))
-        meta = json.loads(meta_path.read_text())
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
         for role, key in [('color', color_key), ('normal', 'nor_gl'), ('orm', 'arm')]:
             info = meta[key]['1k']['jpg']
             source = originals / f'{asset}-{role}.jpg'

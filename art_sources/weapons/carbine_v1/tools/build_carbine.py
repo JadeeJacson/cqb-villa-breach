@@ -125,7 +125,7 @@ bpy.ops.wm.save_as_mainfile(filepath=str(SRC/'source/carbine_v1.generated.blend'
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.export_scene.gltf(filepath=str(OUT/'carbine_v1.gltf'),export_format='GLTF_SEPARATE',use_selection=True,export_yup=True,export_extras=True,export_animations=False)
 # Standard UTF-8 glTF 2.0 with embedded base64 buffer, not a mislabeled GLB.
-p=OUT/'carbine_v1.gltf';d=json.loads(p.read_text())
+p=OUT/'carbine_v1.gltf';d=json.loads(p.read_text(encoding="utf-8"))
 for b in d['buffers']:
  fp=OUT/b['uri'];b['uri']='data:application/octet-stream;base64,'+base64.b64encode(fp.read_bytes()).decode();fp.unlink()
 p.write_text(json.dumps(d,separators=(',',':'))+'\n')

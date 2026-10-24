@@ -21,7 +21,7 @@ def softmin(a,b,k):
 
 def build(args):
  out=ROOT/'assets/fps/ak/hands_v4';out.mkdir(parents=True,exist_ok=True)
- source=ROOT/'assets/fps/ak/hands_v3/arms_ads.gltf';src=json.loads(source.read_text());R=Rig(args.dump);S=R.sample('rest');SG=m34(S['skeleton_global']);G=[SG@g for g in R.fk(R.local(S))];AD=R.sample('ads');AG=[m34(AD['skeleton_global'])@g for g in R.fk(R.local(AD))]
+ source=ROOT/'assets/fps/ak/hands_v3/arms_ads.gltf';src=json.loads(source.read_text(encoding="utf-8"));R=Rig(args.dump);S=R.sample('rest');SG=m34(S['skeleton_global']);G=[SG@g for g in R.fk(R.local(S))];AD=R.sample('ads');AG=[m34(AD['skeleton_global'])@g for g in R.fk(R.local(AD))]
  joint_names=[src['nodes'][n]['name'] for n in src['skins'][0]['joints']];J={n:i for i,n in enumerate(joint_names)}
  def pos(n):return G[R.idx[n]][:3,3]
  def make_hand(side):

@@ -6,9 +6,9 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 REPO=ROOT.parents[2]
 assets=REPO/'assets'/'characters'/'v2'
 out=ROOT/'runtime'/'textures';out.mkdir(parents=True,exist_ok=True)
-manifest=json.loads((assets/'manifest.json').read_text());images={}
+manifest=json.loads((assets/'manifest.json').read_text(encoding="utf-8"));images={}
 for entry in manifest['modules']:
-    doc=json.loads((assets/entry['path']).read_text())
+    doc=json.loads((assets/entry['path']).read_text(encoding="utf-8"))
     buffers=[base64.b64decode(b['uri'].split(',',1)[1],validate=True) for b in doc['buffers']]
     for image in doc.get('images',[]):
         if image.get('mimeType')!='image/png':raise ValueError('Only PNG textures are expected')

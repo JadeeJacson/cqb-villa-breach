@@ -14,14 +14,14 @@ def assess(code,text,marker,expected):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--godot',required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();out=a.output.resolve()
     if out.is_relative_to(ROOT) or (out.exists() and any(out.iterdir())):p.error('Fresh output outside source required')
-    version=subprocess.check_output([a.godot,'--version'],text=True,timeout=15).strip()
+    version=subprocess.check_output([a.godot,'--version'],text=True, encoding="utf-8",timeout=15).strip()
     if not version.startswith('4.7.2.stable.official.'):p.error('Official Godot 4.7.2 required')
     out.mkdir(parents=True,exist_ok=True)
     report=dict(engine=version,scope='training_progress_and_real_adapter_explicit_fixture_actors_ui_state_not_production_mechanisms',source_sha256={},suites=[],passed=False)
     env=dict(os.environ,GODOT_SILENCE_ROOT_WARNING='1',XDG_DATA_HOME=str(out/'user'))
     def run(command,log):
         try:
-            r=subprocess.run(command,env=env,text=True,capture_output=True,timeout=90);code,text=r.returncode,r.stdout+r.stderr
+            r=subprocess.run(command,env=env,text=True, encoding="utf-8",capture_output=True,timeout=90);code,text=r.returncode,r.stdout+r.stderr
         except subprocess.TimeoutExpired as error:
             def dec(v):return v.decode(errors='replace') if isinstance(v,bytes) else (v or '')
             code,text=124,dec(error.stdout)+dec(error.stderr)+'\nTIMEOUT\n'

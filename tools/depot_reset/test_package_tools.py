@@ -51,10 +51,10 @@ class PackageTests(unittest.TestCase):
         self.assertFalse((self.root/'escape.exe').exists())
     def test_manifest_and_launch_configuration(self):
         archive = self.build()
-        manifest=json.loads((self.output/'BUILD-MANIFEST.json').read_text())
+        manifest=json.loads((self.output/'BUILD-MANIFEST.json').read_text(encoding="utf-8"))
         for rel,digest in manifest['files'].items():
             self.assertEqual(package.sha(self.output/rel),digest)
-        self.assertIn(package.MISSION,(self.output/'game/project.godot').read_text())
+        self.assertIn(package.MISSION,(self.output/'game/project.godot').read_text(encoding="utf-8"))
         self.assertFalse((self.output/'game/old-start.bat').exists())
         with zipfile.ZipFile(archive) as z:
             self.assertIsNone(z.testzip())

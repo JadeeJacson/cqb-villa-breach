@@ -4,14 +4,14 @@ ERROR=re.compile(r'ERROR:|SCRIPT ERROR:|Parse Error|Traceback')
 MARK=re.compile(r'^CHARACTER_V2_AUTHORING_DONE checks=(\d+) failures=(\d+)$',re.M)
 def run(godot,project,out,args):
  try:
-  p=subprocess.run([godot,'--headless','--path',str(project),*args],capture_output=True,text=True,timeout=180);text=p.stdout+'\n'+p.stderr;code=p.returncode
+  p=subprocess.run([godot,'--headless','--path',str(project),*args],capture_output=True,text=True, encoding="utf-8",timeout=180);text=p.stdout+'\n'+p.stderr;code=p.returncode
  except subprocess.TimeoutExpired as e:
   text='ACCEPTANCE_TIMEOUT\n';code=124
  out.write_text(text);return code,text
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--godot',required=True);p.add_argument('--project',type=pathlib.Path,required=True);p.add_argument('--evidence',type=pathlib.Path,required=True);args=p.parse_args();args.evidence.mkdir(parents=True,exist_ok=True)
- assets=args.project/'assets/characters/v2_authoring_probes';m=json.loads((assets/'manifest.json').read_text())
+ assets=args.project/'assets/characters/v2_authoring_probes';m=json.loads((assets/'manifest.json').read_text(encoding="utf-8"))
  assert m['expected_bones']==164 and len(m['clips'])==3 and len(m['modules'])==9
  for entry in m['modules']:assert hashlib.sha256((assets/entry['path']).read_bytes()).hexdigest()==entry['sha256'],entry['path']
  report={'modules_sha256_verified':9,'positive_checks':0,'positive_failures':None,'negative_fixtures':[]}
@@ -26,9 +26,9 @@ def main():
    dest=pathlib.Path(temp)/kind;shutil.copytree(source,dest);a=dest/'assets/characters/v2_authoring_probes'
    if kind=='missing_module':(a/next(e['path'] for e in m['modules'] if not e['primary'])).unlink()
    elif kind=='missing_clip':
-    f=a/next(e['path'] for e in m['modules'] if e['primary']);d=json.loads(f.read_text());d['animations']=[x for x in d['animations'] if x['name']!='authoring_hand_probe'];f.write_text(json.dumps(d,separators=(',',':')))
+    f=a/next(e['path'] for e in m['modules'] if e['primary']);d=json.loads(f.read_text(encoding="utf-8"));d['animations']=[x for x in d['animations'] if x['name']!='authoring_hand_probe'];f.write_text(json.dumps(d,separators=(',',':')))
    elif kind=='mismatched_bind':
-    f=a/next(e['path'] for e in m['modules'] if not e['primary']);d=json.loads(f.read_text());ac=d['accessors'][d['skins'][0]['inverseBindMatrices']];v=d['bufferViews'][ac['bufferView']];buf=d['buffers'][0];b=bytearray(base64.b64decode(buf['uri'].split(',',1)[1]));off=v.get('byteOffset',0)+ac.get('byteOffset',0)+48;struct.pack_into('<f',b,off,struct.unpack_from('<f',b,off)[0]+.03);buf['uri']='data:application/octet-stream;base64,'+base64.b64encode(b).decode();f.write_text(json.dumps(d,separators=(',',':')))
+    f=a/next(e['path'] for e in m['modules'] if not e['primary']);d=json.loads(f.read_text(encoding="utf-8"));ac=d['accessors'][d['skins'][0]['inverseBindMatrices']];v=d['bufferViews'][ac['bufferView']];buf=d['buffers'][0];b=bytearray(base64.b64decode(buf['uri'].split(',',1)[1]));off=v.get('byteOffset',0)+ac.get('byteOffset',0)+48;struct.pack_into('<f',b,off,struct.unpack_from('<f',b,off)[0]+.03);buf['uri']='data:application/octet-stream;base64,'+base64.b64encode(b).decode();f.write_text(json.dumps(d,separators=(',',':')))
    code,text=run(args.godot,dest,args.evidence/(kind+'-import.log'),['--editor','--import']);assert code==0 and not ERROR.search(text),'Import failed: '+kind
    code,text=run(args.godot,dest,args.evidence/(kind+'-probe.log'),['res://tests/character_v2_authoring_probe.tscn']);matches=MARK.findall(text)
    if kind=='positive':

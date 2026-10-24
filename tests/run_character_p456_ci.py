@@ -55,7 +55,7 @@ def main()->int:
     godot=str(Path(a.godot).resolve()); out=a.output.resolve()
     if out.is_relative_to(ROOT):ap.error('output must be outside project')
     out.mkdir(parents=True,exist_ok=True)
-    report={'engine':subprocess.check_output([godot,'--version'],text=True).strip(),'commit':os.getenv('GITHUB_SHA','local'),'sections':{}}
+    report={'engine':subprocess.check_output([godot,'--version'],text=True, encoding="utf-8").strip(),'commit':os.getenv('GITHUB_SHA','local'),'sections':{}}
     if not report['engine'].startswith('4.7.2.stable'):ap.error('official Godot 4.7.2 stable required')
 
     imported=run_cmd('import',[godot,'--headless','--editor','--import','--quit','--path',str(ROOT)],out,240)
@@ -86,7 +86,7 @@ def main()->int:
 
     polish_out=out/'polish'; polish_out.mkdir()
     polish=run_cmd('polish-runner',[sys.executable,str(ROOT/'tests/run_character_polish.py'),'--godot',godot,'--output',str(polish_out)],out,600)
-    polish_summary=json.loads((polish_out/'summary.json').read_text()) if (polish_out/'summary.json').exists() else {'suites':[]}
+    polish_summary=json.loads((polish_out/'summary.json').read_text(encoding="utf-8")) if (polish_out/'summary.json').exists() else {'suites':[]}
     polish['checks']=sum(int(x.get('checks',0)) for x in polish_summary['suites']);polish['failed']=sum(int(x.get('failed',1)) for x in polish_summary['suites'])
     polish['passed']=polish['exit_code']==0 and len(polish_summary['suites'])==5 and all(x.get('passed') for x in polish_summary['suites'])
     report['sections']['polish_108']=[compact(polish)]
@@ -95,7 +95,7 @@ def main()->int:
     for i in (1,2):
         target=out/f'verify-repeat-{i}';target.mkdir()
         row=run_cmd(f'verify-repeat-{i}',[sys.executable,str(ROOT/'tests/run_regression.py'),'--godot',godot,'--suites','verify','--output',str(target)],out,1200)
-        summary=json.loads((target/'summary.json').read_text()) if (target/'summary.json').exists() else {'suites':[]}
+        summary=json.loads((target/'summary.json').read_text(encoding="utf-8")) if (target/'summary.json').exists() else {'suites':[]}
         verify=[x for x in summary['suites'] if x.get('suite')=='verify']
         row['checks']=verify[-1].get('checks',0) if verify else 0;row['failed']=verify[-1].get('failed',-1) if verify else -1
         row['passed']=row['exit_code']==0 and bool(verify) and verify[-1].get('passed') and row['checks']>=804
@@ -104,7 +104,7 @@ def main()->int:
 
     villa_out=out/'formal-villa';villa_out.mkdir()
     villa=run_cmd('formal-villa-runner',[sys.executable,str(ROOT/'tests/run_villa_round2.py'),'--godot',godot,'--output',str(villa_out)],out,1800)
-    villa_summary=json.loads((villa_out/'summary.json').read_text()) if (villa_out/'summary.json').exists() else {'suites':[]}
+    villa_summary=json.loads((villa_out/'summary.json').read_text(encoding="utf-8")) if (villa_out/'summary.json').exists() else {'suites':[]}
     villa['checks']=sum(int(x.get('checks',0)) for x in villa_summary['suites']);villa['failed']=sum(int(x.get('failures',1)) for x in villa_summary['suites'])
     villa['passed']=villa['exit_code']==0 and len(villa_summary['suites'])==11 and all(x.get('passed') for x in villa_summary['suites']) and villa['checks']>=626
     report['sections']['formal_villa']=[compact(villa)]

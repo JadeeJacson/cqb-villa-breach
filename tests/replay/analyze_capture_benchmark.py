@@ -13,7 +13,7 @@ parser.add_argument("--raw", type=Path, default=Path("/data/raw/replay-polish-be
 parser.add_argument("--output", type=Path, default=Path("/data/analysis/replay-polish"))
 args = parser.parse_args()
 RAW, OUT = args.raw, args.output
-manifest = json.loads((RAW / "manifest.json").read_text())
+manifest = json.loads((RAW / "manifest.json").read_text(encoding="utf-8"))
 assert len(manifest["runs"]) == 10 and all(r["passed"] for r in manifest["runs"])
 parts, independent, hashes, snapshots = [], {}, {}, {}
 for file in sorted(RAW.glob("*/samples.csv")):
@@ -28,10 +28,10 @@ for file in sorted(RAW.glob("*/samples.csv")):
     with file.open(newline="") as stream:
         for row in csv.DictReader(stream):
             independent.setdefault((row["case"], row["variant"]), []).append(int(row["duration_us"]))
-    case_report = json.loads((file.parent / "capture.json").read_text())
+    case_report = json.loads((file.parent / "capture.json").read_text(encoding="utf-8"))
     for entry in case_report["cases"]:
         snapshots.setdefault(entry["case"], set()).add(entry["snapshot_sha256"])
-    text = (file.parent / "engine.log").read_text()
+    text = (file.parent / "engine.log").read_text(encoding="utf-8")
     assert "Unicode parsing error" not in text and "[FAIL]" not in text
 assert all(len(digests) == 1 for digests in snapshots.values())
 data = pd.concat(parts, ignore_index=True)

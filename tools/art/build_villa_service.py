@@ -13,12 +13,12 @@ if skip_renders:
 # Reuse established modelling/PBR helpers without executing the base build/export.
 root=Path(argv[argv.index('--project')+1]).resolve() if '--project' in argv else Path(__file__).resolve().parents[2]
 base=root/'tools/art/build_villa_living.py';namespace={'__file__':str(base),'__name__':'villa_source_helpers'}
-base_text=base.read_text();assert '# Architectural shells retain' in base_text,'base helper boundary changed; re-audit required'
+base_text=base.read_text(encoding="utf-8");assert '# Architectural shells retain' in base_text,'base helper boundary changed; re-audit required'
 exec(compile(base_text.split('# Architectural shells retain')[0],str(base),'exec'),namespace)
 source=root/'art_sources/villa_living.generated.blend'
 if not source.is_file():raise FileNotFoundError('Rebuild the living wing first: '+str(source))
 bpy.ops.wm.open_mainfile(filepath=str(source))
-scene=bpy.context.scene;spec_path=root/'data/levels/villa_service_wing.json';spec=json.loads(spec_path.read_text())
+scene=bpy.context.scene;spec_path=root/'data/levels/villa_service_wing.json';spec=json.loads(spec_path.read_text(encoding="utf-8"))
 namespace['scene']=scene;namespace['MAT']={m.name:m for m in bpy.data.materials};namespace['PROTOTYPES']={}
 for ob in list(bpy.data.objects):
  if ob.get('source_id') in spec['remove_base_geometry']:bpy.data.objects.remove(ob,do_unlink=True)
@@ -154,7 +154,7 @@ for x,z,length in [(3.25,-5.0,1.25),(7.5,-5.85,.8),(7.5,-8.5,.8),(3,-10.5,2.4)]:
  box('FixtureHousing',[x,3.075,z],[length,.09,.19],'VL_BlackMetal',.008)
  box('OpalDiffuser',[x,3.019,z],[length-.04,.018,.15],'VL_Practical',.005)
 # Native Blender authoring illumination. No claim of Godot light/shadow acceptance.
-for row in json.loads((root/spec['base_spec']).read_text())['lighting']:
+for row in json.loads((root/spec['base_spec']).read_text(encoding="utf-8"))['lighting']:
  data=bpy.data.lights.new('Authoring_'+row['id'],'POINT');data.energy=row['energy']*95;data.color=row['color'];data.shadow_soft_size=.10
  ob=bpy.data.objects.new(data.name,data);collection.objects.link(ob);ob.location=namespace['point'](row['position'])
 for id,x,z,size,power in [('Kitchen',3.25,-5,1.3,210),('Hall',7.5,-5.8,.85,110),('Utility',7.5,-8.5,.85,95),('Garage',3,-10.5,2.4,290)]:

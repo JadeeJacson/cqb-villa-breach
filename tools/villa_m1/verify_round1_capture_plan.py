@@ -15,7 +15,7 @@ def verify(rows):
     assert all(0<float(x.get('fov',75))<150 and x['position']!=x['target'] for x in rows),'invalid camera'
     return len(expected),len(opened)
 def main():
-    rows=json.loads((ROOT/'data/qa/villa_round1_acceptance_views.json').read_text())
+    rows=json.loads((ROOT/'data/qa/villa_round1_acceptance_views.json').read_text(encoding="utf-8"))
     print('CAPTURE-PLAN original=%d open=%d; coverage only, NOT acceptance'%verify(rows))
     for label,damaged in [('missing-open',rows[:-60]),('duplicate',rows+[rows[0]]),('missing-original',rows[1:])]:
         try:verify(damaged)

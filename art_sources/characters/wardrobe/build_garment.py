@@ -291,7 +291,7 @@ def build():
             outputs.append(write_module(d,b,a,f[~left],'Combat_Shirt_Right','02_Combat_Shirt_Right.gltf'))
         else:outputs.append(write_module(d,b,a,f,'Combat_Trousers','03_Combat_Trousers.gltf'))
     d,b,a,f=shirts;detail_a,detail_f=details(d,a,f);outputs.append(write_module(d,b,detail_a,detail_f,'Garment_Edge_Details','11_Garment_Edge_Details.gltf'))
-    manifest=json.loads((SOURCE/'manifest.json').read_text());modules=[]
+    manifest=json.loads((SOURCE/'manifest.json').read_text(encoding="utf-8"));modules=[]
     for m in manifest['modules']:
         if m['node']=='Combat_Shirt':modules+=outputs[:2]
         elif m['node']=='Combat_Trousers':modules.append(outputs[2])

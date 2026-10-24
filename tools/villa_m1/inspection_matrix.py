@@ -24,7 +24,7 @@ SCENE = 'res://scenes/dev/villa_exterior_m1.tscn'
 
 def load_topology(root=ROOT):
     """Mirror the append-only definition merges, not the older blueprint."""
-    docs = [(path, json.loads((root / path).read_text())) for path in SPECS]
+    docs = [(path, json.loads((root / path).read_text(encoding="utf-8"))) for path in SPECS]
     merged = {key: [] for key in ('rooms', 'portals', 'anchors', 'routes')}
     hashes = {}
     for path, doc in docs:
@@ -131,7 +131,7 @@ def main(argv=None):
         return 0
     with args.output.open(newline='', encoding='utf-8') as f:
         rows = list(csv.DictReader(f))
-    if json.loads(args.output.with_suffix('.sources.json').read_text()) != hashes:
+    if json.loads(args.output.with_suffix('.sources.json').read_text(encoding="utf-8")) != hashes:
         raise ValueError('source specs changed; review and migrate ledger, never silently reseed')
     counts = validate_rows(rows, expected)
     print(json.dumps(dict(counts), sort_keys=True))

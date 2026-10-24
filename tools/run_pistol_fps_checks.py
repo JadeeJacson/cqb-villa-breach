@@ -23,7 +23,7 @@ suites=[('pose',['res://tests/verify_fps_pose.tscn'],r'\[FPS-POSE\] checks=(\d+)
 results=[]
 for name,args,pattern in suites:
     try:
-        r=subprocess.run([a.godot,'--headless','--path',str(root),*args],capture_output=True,text=True,timeout=180)
+        r=subprocess.run([a.godot,'--headless','--path',str(root),*args],capture_output=True,text=True, encoding="utf-8",timeout=180)
         text=r.stdout+r.stderr
         (out/(name+'.log')).write_text(text)
         m=re.search(pattern,text)

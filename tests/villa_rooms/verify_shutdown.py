@@ -5,14 +5,14 @@ Never replace an earlier run directory: failures and verbose logs are preserved.
 import argparse, hashlib, json, pathlib, subprocess, sys, time
 p=argparse.ArgumentParser();p.add_argument('--godot',required=True);p.add_argument('--project',required=True);p.add_argument('--output',required=True);a=p.parse_args()
 out=pathlib.Path(a.output).resolve();out.mkdir(parents=True,exist_ok=False)
-version=subprocess.check_output([a.godot,'--version'],text=True).strip();rows=[]
+version=subprocess.check_output([a.godot,'--version'],text=True, encoding="utf-8").strip();rows=[]
 for i,quality in enumerate(['Balanced','Low']*3,1):
  name=f'{i:02d}-{quality.lower()}';cmd=[a.godot,'--headless','--verbose','--path',str(pathlib.Path(a.project).resolve()),'--fixed-fps','60','tests/villa_rooms/verify_batch1.tscn']+(['--','--low'] if quality=='Low' else [])
  start=time.time();log=out/(name+'.log')
  with log.open('w') as f:
   try:rc=subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,timeout=180).returncode
   except subprocess.TimeoutExpired:rc=124
- text=log.read_text();summaries=[l for l in text.splitlines() if l.startswith('ROOM_VERIFY ')]
+ text=log.read_text(encoding="utf-8");summaries=[l for l in text.splitlines() if l.startswith('ROOM_VERIFY ')]
  try:report=json.loads(summaries[-1].split(' ',1)[1]) if summaries else {}
  except ValueError:report={}
  diagnostics=[l for l in text.splitlines() if any(k in l for k in ['WARNING:','ERROR:','SCRIPT ERROR:','Leaked instance:','Orphan StringName:'])]

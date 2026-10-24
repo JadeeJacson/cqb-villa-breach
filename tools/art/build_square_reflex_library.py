@@ -199,7 +199,7 @@ for coll,stem in zip(collections,['sq01_frameless','sq02_thinframe','ak_dustcove
  bpy.context.view_layer.objects.active=next(o for o in coll.objects if o.type=='EMPTY' and o.parent is None)
  options=dict(use_selection=True,export_yup=True,export_animations=False,export_extras=True,export_apply=True,export_cameras=False,export_lights=False)
  bpy.ops.export_scene.gltf(filepath=str(OUT/(stem+'.gltf')),export_format='GLTF_SEPARATE',**options)
- doc=json.loads((OUT/(stem+'.gltf')).read_text())
+ doc=json.loads((OUT/(stem+'.gltf')).read_text(encoding="utf-8"))
  for kind in ['buffers','images']:
   for item in doc.get(kind,[]):
    u=item.get('uri','')

@@ -8,11 +8,11 @@ import bpy
 from mathutils import Vector
 argv=sys.argv[sys.argv.index('--')+1:];root=Path(argv[argv.index('--project')+1]).resolve();tex=Path(argv[argv.index('--textures')+1]).resolve()
 base=root/'tools/art/build_villa_living.py'
-assert hashlib.sha256(base.read_bytes()).hexdigest()==json.loads((root/'data/levels/villa_rooms/batch1.json').read_text())['helper_sha256']
+assert hashlib.sha256(base.read_bytes()).hexdigest()==json.loads((root/'data/levels/villa_rooms/batch1.json').read_text(encoding="utf-8"))['helper_sha256']
 ns={'__file__':str(base),'__name__':'room_helpers'}
 sys.argv=[str(base),'--','--project',str(root),'--textures',str(tex)]
-exec(compile(base.read_text().split('# Architectural shells retain')[0],str(base),'exec'),ns)
-spec=json.loads((root/'data/levels/villa_rooms/batch1.json').read_text())
+exec(compile(base.read_text(encoding="utf-8").split('# Architectural shells retain')[0],str(base),'exec'),ns)
+spec=json.loads((root/'data/levels/villa_rooms/batch1.json').read_text(encoding="utf-8"))
 box=ns['box'];rounded=ns['rounded'];cushion=ns['cushion'];lathe=ns['lathe'];rod=ns['rod'];tube=ns['tube'];ball=ns['ball'];seam=ns['seam'];begin=ns['begin'];MAT=ns['MAT'];scene=ns['scene'];modules={}
 def group(name):
  begin(name);modules[name]=ns['CURRENT']

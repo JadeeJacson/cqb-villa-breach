@@ -9,7 +9,7 @@ class BasementSpecTests(unittest.TestCase):
         self.raw=(ROOT/'data/levels/villa_full_m1.json').read_bytes()
         self.s=g.generate(self.raw)
     def test_reproducible_output(self):
-        self.assertEqual(self.s,json.loads((ROOT/g.OUT).read_text()))
+        self.assertEqual(self.s,json.loads((ROOT/g.OUT).read_text(encoding="utf-8")))
     def test_two_stairs_meet_profile(self):
         self.assertEqual(len(self.s['stairs']),2)
         for r in self.s['stairs']:

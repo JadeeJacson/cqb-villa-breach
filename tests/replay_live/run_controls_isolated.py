@@ -23,14 +23,14 @@ def main():
     p.add_argument('--baseline-controller',type=Path,help='Red counterexample: substitute controller')
     a=p.parse_args();out=a.output.resolve()
     if out.is_relative_to(ROOT) or (out.exists() and any(out.iterdir())):p.error('Fresh output directory outside source required')
-    version=subprocess.check_output([a.godot,'--version'],text=True,timeout=15).strip()
+    version=subprocess.check_output([a.godot,'--version'],text=True, encoding="utf-8",timeout=15).strip()
     if not version.startswith('4.7.2.stable.official.'):p.error('Official Godot 4.7.2 required')
     out.mkdir(parents=True,exist_ok=True)
     report=dict(engine=version,scope='production_replay_controller_native_synthetic_world_with_fixture_eventbus_and_ui_not_whole_game',baseline_player=bool(a.baseline_player),source_sha256={},suites=[],passed=False)
     env=dict(os.environ,GODOT_SILENCE_ROOT_WARNING='1',XDG_DATA_HOME=str(out/'user'),CQB_REPLAY_QA=str(out))
     def run(command,log):
         try:
-            result=subprocess.run(command,env=env,capture_output=True,text=True,timeout=120)
+            result=subprocess.run(command,env=env,capture_output=True,text=True, encoding="utf-8",timeout=120)
             code,text=result.returncode,result.stdout+result.stderr
         except subprocess.TimeoutExpired as error:
             def dec(v):return v.decode(errors='replace') if isinstance(v,bytes) else (v or '')

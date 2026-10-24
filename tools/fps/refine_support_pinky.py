@@ -26,7 +26,7 @@ for step in [6,4,2]:
 A=pose(x);P=R.skin('FPS_Gloves',R.fk(A),SG,mask);sd,_=signed(P,meshes);out={'initial':initial[1],'candidate':evaluate(x)[1],'degrees':x.tolist(),'all_weapon_max_pen_mm':float(max(0,-sd.min())*1000),'local_rotations':{R.names[i]:m_to_quat(A[i][:3,:3]).tolist() for i in idx}};out['sample']='ads';out['status']='preview_candidate_requires_independent_audit';pathlib.Path(report_path).write_text(json.dumps(out,indent=2));print(json.dumps({k:v for k,v in out.items() if k!='local_rotations'}))
 
 assert out['all_weapon_max_pen_mm']<=3.0, 'pinky penetration gate failed'
-data=json.loads(pathlib.Path(shape_path).read_text())
+data=json.loads(pathlib.Path(shape_path).read_text(encoding="utf-8"))
 for bone,q in out['local_rotations'].items():
     old=quat_to_m(data['shapes']['grip_L'].get(bone,[0,0,0,1]));start=R.local(s)[R.idx[bone]][:3,:3];delta=m_to_quat(old@start.T@quat_to_m(q));delta/=np.linalg.norm(delta)
     if delta[3]<0:delta=-delta

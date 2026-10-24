@@ -47,9 +47,9 @@ def validate(doc, audit):
 
 def run(root):
     folder=root/'assets/models/weapons/realism_v1/pistol';a=Audit();tot=0
-    for stem in ['core','slide','barrel','magazine']:tot+=validate(json.loads((folder/(stem+'.gltf')).read_text()),a)
-    d=json.loads((folder/'core.gltf').read_text());nodes=d['nodes'];named={n.get('name'):i for i,n in enumerate(nodes)}
-    contract=json.loads((folder/'interface.json').read_text())
+    for stem in ['core','slide','barrel','magazine']:tot+=validate(json.loads((folder/(stem+'.gltf')).read_text(encoding="utf-8")),a)
+    d=json.loads((folder/'core.gltf').read_text(encoding="utf-8"));nodes=d['nodes'];named={n.get('name'):i for i,n in enumerate(nodes)}
+    contract=json.loads((folder/'interface.json').read_text(encoding="utf-8"))
     parents={c:i for i,n in enumerate(nodes) for c in n.get('children',[])}
     for name,row in contract['anchors'].items():
         a.check(name in named,'missing anchor '+name)

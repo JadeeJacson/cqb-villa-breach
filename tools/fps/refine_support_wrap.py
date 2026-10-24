@@ -8,7 +8,7 @@ import sys,json,pathlib,numpy as np
 from scipy.optimize import least_squares
 from scipy.spatial import ConvexHull, QhullError
 from handlib import *
-dump,shape_path,shape_out,report_path=sys.argv[1:5];local_repair="--local-repair" in sys.argv[5:];R=Rig(dump);s=R.sample('ads');L=R.local(s);SG=m34(s['skeleton_global']);dom=R.mesh['FPS_Gloves']['dominant'];meshes=tris(dump,s);wood=[m for m in meshes if m['path'].split('/')[-1] in ['WoodLowerHandguard','WoodUpperHandguard']];data=json.loads(pathlib.Path(shape_path).read_text());report={'scope':'rotation-only support fingers, named wood surface fit; independent audit required','fingers':{}}
+dump,shape_path,shape_out,report_path=sys.argv[1:5];local_repair="--local-repair" in sys.argv[5:];R=Rig(dump);s=R.sample('ads');L=R.local(s);SG=m34(s['skeleton_global']);dom=R.mesh['FPS_Gloves']['dominant'];meshes=tris(dump,s);wood=[m for m in meshes if m['path'].split('/')[-1] in ['WoodLowerHandguard','WoodUpperHandguard']];data=json.loads(pathlib.Path(shape_path).read_text(encoding="utf-8"));report={'scope':'rotation-only support fingers, named wood surface fit; independent audit required','fingers':{}}
 for n in ([2,3,4] if local_repair else [2,3,4,5,1]):
  names=[f'finger{n}-{k}.L' for k in (1,2,3)];idx=[R.idx[b] for b in names];mask=np.isin(dom,names);ds=dom[mask];tip=ds==names[-1]
  P0=R.skin('FPS_Gloves',R.fk(L),SG,mask);lo=P0.min(0)-.08;hi=P0.max(0)+.08

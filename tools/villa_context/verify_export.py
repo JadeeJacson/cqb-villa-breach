@@ -6,7 +6,7 @@ root=pathlib.Path(__file__).resolve().parents[2]
 module_path=pathlib.Path(__file__).with_name('generate_context.py')
 spec=importlib.util.spec_from_file_location('villa_export',module_path)
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-expected=json.loads((root/'data/levels/villa_city_context.json').read_text())
+expected=json.loads((root/'data/levels/villa_city_context.json').read_text(encoding="utf-8"))
 checks=0
 def check(value, message):
     global checks
@@ -24,10 +24,10 @@ check(len({b['id'].split('_')[1] for b in first['buildings'] if b['id'].startswi
 for row in first['buildings']:
     check(row['top']>row['bottom'],'Invalid height')
     check(min(x*x+z*z for x,z in row['ring'])>30*30,'Building intrudes into playable villa')
-provenance=json.loads((root/'docs/qa/villa-context/asset-provenance.json').read_text())
+provenance=json.loads((root/'docs/qa/villa-context/asset-provenance.json').read_text(encoding="utf-8"))
 # Keep provenance format intentionally transparent; report all glTF file hashes.
 for path in (root/'assets/environment/villa_context').glob('*.gltf'):
-    text=path.read_text();data=json.loads(text)
+    text=path.read_text(encoding="utf-8");data=json.loads(text)
     check(hashlib.sha256(path.read_bytes()).hexdigest()==provenance[path.name]['sha256'],'Reused source asset drift: '+path.name)
     check('data:' in text,'Expected self-contained source glTF')
     check(bool(data.get('meshes')),'Missing source meshes')

@@ -16,7 +16,7 @@ out = args.output.resolve()
 root = HERE.parents[2]
 if out.is_relative_to(root):
     parser.error("Output must be outside the project")
-index = json.loads((HERE / "evidence-index.json").read_text())
+index = json.loads((HERE / "evidence-index.json").read_text(encoding="utf-8"))
 encoded = bytearray()
 for part in index["parts"]:
     text = (HERE / part["path"]).read_bytes()

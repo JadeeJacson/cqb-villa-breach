@@ -8,7 +8,7 @@ def blob(path):
  b=path.read_bytes();return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--godot',required=True);ap.add_argument('--workdir',type=pathlib.Path,required=True);ap.add_argument('--contract-file',type=pathlib.Path,default=ROOT/'scripts/world/level_definition.gd');ap.add_argument('--report',type=pathlib.Path,default=ROOT/'docs/qa/motel-ring/native-preview.json');ap.add_argument('--render',action='store_true');a=ap.parse_args()
- engine=str(pathlib.Path(a.godot).resolve());version=subprocess.check_output([engine,'--version'],text=True).strip()
+ engine=str(pathlib.Path(a.godot).resolve());version=subprocess.check_output([engine,'--version'],text=True, encoding="utf-8").strip()
  if not version.startswith('4.7.2.stable.'):raise SystemExit('Godot 4.7.2 stable required, got '+version)
  if blob(a.contract_file)!='695dc77f334597e1dfac4b9000d88ff938c73122':raise SystemExit('LevelDefinition changed: review contract pin before accepting new results')
  work=a.workdir.resolve()
@@ -36,12 +36,12 @@ renderer/rendering_method.mobile="gl_compatibility"
  def run(name,args):
   log=work/(name+'.log')
   with log.open('w') as f:p=subprocess.run([engine,'--path',str(project),*args],stdout=f,stderr=subprocess.STDOUT,timeout=240)
-  text=log.read_text()
+  text=log.read_text(encoding="utf-8")
   if p.returncode or 'SCRIPT ERROR:' in text or '\nERROR:' in text:raise SystemExit('Failed '+name+': '+str(log))
  run('isolated-import',['--headless','--editor','--import','--quit'])
  raw=work/'native-result.json'
  run('native-preview',['--headless','--script','res://tests/motel_ring/native_preview.gd','--','--isolated-contract','--report='+str(raw)])
- report=json.loads(raw.read_text());report['engine_full_version']=version
+ report=json.loads(raw.read_text(encoding="utf-8"));report['engine_full_version']=version
  inputs=[p for f in folders for p in (ROOT/f).rglob('*') if p.is_file() and p.suffix in ['.gd','.json','.gltf']]
  inputs += [ROOT/'scenes/dev/motel_ring_preview.tscn',pathlib.Path(__file__).resolve()]
  report['inputs_git_blobs']={str(p.relative_to(ROOT)):blob(p) for p in sorted(inputs)}

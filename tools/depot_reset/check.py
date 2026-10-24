@@ -5,7 +5,7 @@ import json,math,sys,copy,unittest
 from collections import deque
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-D=json.loads((ROOT/'data/levels/depot_reset.json').read_text());K=json.loads((ROOT/'data/art/depot_reset_recipes.json').read_text())['kinds']
+D=json.loads((ROOT/'data/levels/depot_reset.json').read_text(encoding="utf-8"));K=json.loads((ROOT/'data/art/depot_reset_recipes.json').read_text(encoding="utf-8"))['kinds']
 
 def obstacles(d):
  out=[]

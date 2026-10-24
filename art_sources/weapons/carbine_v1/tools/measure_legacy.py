@@ -1,7 +1,7 @@
 import json,base64,struct,pathlib,argparse,numpy as np
 ROOT=pathlib.Path(__file__).resolve().parents[4]
 p=argparse.ArgumentParser();p.add_argument('--primary',type=pathlib.Path,default=ROOT/'assets/characters/v2/parts/00_Skin_HeadNeck.gltf');p.add_argument('--training',type=pathlib.Path,default=ROOT/'assets/characters/v2/parts/10_TrainingRifle.gltf');p.add_argument('--report',type=pathlib.Path,required=True);args=p.parse_args()
-a=json.loads(args.primary.read_text());g=json.loads(args.training.read_text())
+a=json.loads(args.primary.read_text(encoding="utf-8"));g=json.loads(args.training.read_text(encoding="utf-8"))
 def acc(d,i):
  x=d['accessors'][i]; v=d['bufferViews'][x['bufferView']]; b=base64.b64decode(d['buffers'][v['buffer']]['uri'].split(',')[1]);types={5126:'f4',5123:'u2',5125:'u4',5121:'u1'};n={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[x['type']];dt=np.dtype('<'+types[x['componentType']]);return np.ndarray((x['count'],n),dtype=dt,buffer=b,offset=v.get('byteOffset',0)+x.get('byteOffset',0),strides=(v.get('byteStride',dt.itemsize*n),dt.itemsize)).copy()
 def mat(t,q,s):

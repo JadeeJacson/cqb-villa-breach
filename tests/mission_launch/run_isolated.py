@@ -127,7 +127,7 @@ def main() -> int:
     a=p.parse_args();out=a.output.resolve()
     if out.is_relative_to(ROOT):p.error('output must be outside project')
     out.mkdir(parents=True,exist_ok=True)
-    version=subprocess.check_output([a.godot,'--version'],text=True,timeout=15).strip()
+    version=subprocess.check_output([a.godot,'--version'],text=True, encoding="utf-8",timeout=15).strip()
     if not version.startswith('4.7.2.stable.'):p.error('Godot 4.7.2 required, got '+version)
     source=a.main_source.read_text(encoding='utf-8')
     report={'engine':version,'scope':'pure policy + exact main routing methods with mocked scene effects; not full game',
@@ -143,7 +143,7 @@ def main() -> int:
         for name,target,marker,minimum in [('policy','verify_mission_launch.gd','MISSION-LAUNCH',57),('routing','integration.gd','MISSION-LAUNCH-INTEGRATION',28)]:
             try:
                 r=subprocess.run([a.godot,'--headless','--path',str(root),'--script','res://tests/'+target],
-                                 capture_output=True,text=True,timeout=30,env=env)
+                                 capture_output=True,text=True, encoding="utf-8",timeout=30,env=env)
                 text=r.stdout+r.stderr;code=r.returncode
             except subprocess.TimeoutExpired as ex:
                 text='TIMEOUT\n'+str(ex.stdout or '')+str(ex.stderr or '');code=124

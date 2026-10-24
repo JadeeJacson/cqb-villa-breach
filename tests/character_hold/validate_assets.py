@@ -13,14 +13,14 @@ g = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(g)
 
 def load(path):
-    doc = json.loads(path.read_text())
+    doc = json.loads(path.read_text(encoding="utf-8"))
     binary = base64.b64decode(doc["buffers"][0]["uri"].split(",", 1)[1])
     arrays, faces = g.source_arrays(doc, binary)
     return doc, binary, arrays, faces
 
 def main():
     hold = ROOT / "assets/characters/hold"
-    manifest = json.loads((hold / "manifest.json").read_text())
+    manifest = json.loads((hold / "manifest.json").read_text(encoding="utf-8"))
     checks = 0
     assert len(manifest["modules"]) == 13
     for row in manifest["modules"]:
@@ -46,7 +46,7 @@ def main():
         assert np.array_equal(dst["JOINTS_0"][outside], src["JOINTS_0"][used][outside])
         assert np.array_equal(w[outside], src["WEIGHTS_0"][used][outside]), "Nonlocal weight edit"
         checks += 1
-    animation_manifest = json.loads((hold / "animations.json").read_text())
+    animation_manifest = json.loads((hold / "animations.json").read_text(encoding="utf-8"))
     assert len(animation_manifest["clips"]) == 10
     for row in animation_manifest["clips"].values():
         assert hashlib.sha256((hold / row["path"]).read_bytes()).hexdigest() == row["sha256"]

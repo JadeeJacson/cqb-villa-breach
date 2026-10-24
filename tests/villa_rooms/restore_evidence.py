@@ -2,8 +2,8 @@
 from pathlib import Path
 import base64,json,hashlib,io,zipfile
 root=Path(__file__).resolve().parents[2];folder=root/'docs/qa/villa-rooms-batch1'
-m=json.loads((folder/'evidence_transport.json').read_text())
-raw=base64.b64decode(''.join((folder/p).read_text() for p in m['chunks']),validate=True)
+m=json.loads((folder/'evidence_transport.json').read_text(encoding="utf-8"))
+raw=base64.b64decode(''.join((folder/p).read_text(encoding="utf-8") for p in m['chunks']),validate=True)
 assert hashlib.sha256(raw).hexdigest()==m['sha256']
 with zipfile.ZipFile(io.BytesIO(raw)) as z:
  for n in z.namelist():

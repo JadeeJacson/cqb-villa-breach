@@ -29,19 +29,19 @@ class WindowsBuildTests(unittest.TestCase):
             with self.subTest(index=index),self.assertRaises(B.BuildError):B.check_executable(p)
     def test_presets_keep_web_and_add_windows(self):
         p=ROOT/'export_presets.cfg';B.check_preset(p)
-        self.assertIn('name="Web"',p.read_text())
+        self.assertIn('name="Web"',p.read_text(encoding="utf-8"))
     def test_accepts_main_and_historical_names_without_dropping_platforms(self):
-        src=(ROOT/'export_presets.cfg').read_text()
+        src=(ROOT/'export_presets.cfg').read_text(encoding="utf-8")
         self.assertIn('name="Linux"',src)
         self.assertEqual(B.check_preset(ROOT/'export_presets.cfg'),'Windows')
         p=self.root/'historical.cfg';p.write_text(src.replace('name="Windows"','name="Windows Desktop"'))
         self.assertEqual(B.check_preset(p),'Windows Desktop')
     def test_rejects_duplicate_windows_candidates(self):
-        src=(ROOT/'export_presets.cfg').read_text()
+        src=(ROOT/'export_presets.cfg').read_text(encoding="utf-8")
         p=self.root/'duplicate.cfg';p.write_text(src+'\n[preset.9]\nname="Windows Desktop"\nplatform="Windows Desktop"\n')
         with self.assertRaises(B.BuildError):B.check_preset(p)
     def test_reject_invalid_preset(self):
-        src=(ROOT/'export_presets.cfg').read_text()
+        src=(ROOT/'export_presets.cfg').read_text(encoding="utf-8")
         for value in [src.replace('name="Windows"','name="Other"').replace('name="Windows Desktop"','name="Other"'),src.replace('binary_format/embed_pck=true','binary_format/embed_pck=false'),src.replace('architecture="x86_64"','architecture="x86_32"')]:
             p=self.root/'bad.cfg';p.write_text(value)
             with self.assertRaises(B.BuildError):B.check_preset(p)
@@ -70,7 +70,7 @@ class WindowsBuildTests(unittest.TestCase):
     def test_missing_project_records_failure_not_success(self):
         r=B.build(self.root/'project',self.root/'out','missing')
         self.assertEqual(r['status'],'failed');self.assertEqual(r['hardware_acceptance'],'not_assessed')
-        self.assertEqual(json.loads((self.root/'out/build-manifest.json').read_text())['status'],'failed')
+        self.assertEqual(json.loads((self.root/'out/build-manifest.json').read_text(encoding="utf-8"))['status'],'failed')
     def test_reconstructed_directory_not_release_source(self):
         p=self.root/'project';p.mkdir()
         with self.assertRaises(B.BuildError):B.revision(p)
@@ -82,11 +82,11 @@ class WindowsBuildTests(unittest.TestCase):
             kwargs['stdout'].write(b'ERROR: export failed\n');return subprocess.CompletedProcess(command,0)
         with patch.object(B.subprocess,'run',side_effect=process),self.assertRaises(B.BuildError):
             B.run_step('export',['fake'],self.root,10,{})
-        self.assertEqual(json.loads((self.root/'export.json').read_text())['engine_errors'],1)
+        self.assertEqual(json.loads((self.root/'export.json').read_text(encoding="utf-8"))['engine_errors'],1)
     def test_timeout_is_failure(self):
         with patch.object(B.subprocess,'run',side_effect=subprocess.TimeoutExpired(['fake'],1)),self.assertRaises(B.BuildError):
             B.run_step('export',['fake'],self.root,1,{})
-        self.assertTrue(json.loads((self.root/'export.json').read_text())['timeout'])
+        self.assertTrue(json.loads((self.root/'export.json').read_text(encoding="utf-8"))['timeout'])
     def test_warnings_retained(self):
         def process(command,**kwargs):
             kwargs['stdout'].write(b'WARNING: retained\n');return subprocess.CompletedProcess(command,0)

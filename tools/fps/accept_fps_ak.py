@@ -16,7 +16,7 @@ def main():
  for rel in ['scripts/weapons/labs/realistic_weapon_asset.gd','scripts/characters/ak_integration/ak_contact_ik.gd']:
   source=src/rel;target=isol/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target);inputs[rel]=hashlib.sha256(source.read_bytes()).hexdigest()
  (isol/'project.godot').write_text('config_version=5\n[application]\nconfig/name="FPS AK square close ADS cold acceptance"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n')
- version=subprocess.check_output([a.godot,'--version'],text=True,timeout=15).strip()
+ version=subprocess.check_output([a.godot,'--version'],text=True, encoding="utf-8",timeout=15).strip()
  if version!='4.7.2.stable.official.ed1daf0bf':p.error('pinned official Godot4.7.2 required')
  report={'engine':version,'scope':'cold isolated baked FPS/contact, square optical CPU, motion and near-plane only; graphical/production separate','input_sha256':inputs,'runs':[]};env=os.environ.copy();env.update(CQB_FPS_REPORT=str(out/'behavior.json'),CQB_FPS_SQUARE_REPORT=str(out/'square.json'),XDG_DATA_HOME=str(out/'user'))
  for name,args,marker in [('import',['--editor','--import','--quit'],None),('behavior',['res://tests/verify_fps_ak.tscn'],'FPS_AK_DONE'),('square',['--script','res://tests/verify_fps_square.gd'],'FPS_SQUARE_DONE')]:
@@ -33,18 +33,18 @@ def main():
   if not result['passed']:break
  report['passed']=len(report['runs'])==3 and all(x['passed'] for x in report['runs'])
  if report['passed']:
-  path=isol/'scripts/fps/ak/fps_ak_view.gd';original=path.read_text();assert original.count('const TARGET_EYE_DISTANCE=0.127')==1
+  path=isol/'scripts/fps/ak/fps_ak_view.gd';original=path.read_text(encoding="utf-8");assert original.count('const TARGET_EYE_DISTANCE=0.127')==1
   log=out/'negative-distance.log'
   try:
    path.write_text(original.replace('const TARGET_EYE_DISTANCE=0.127','const TARGET_EYE_DISTANCE=0.150'))
    with log.open('wb') as f:code=subprocess.run([a.godot,'--headless','--audio-driver','Dummy','--path',str(isol),'--script','res://tests/verify_fps_square.gd'],stdout=f,stderr=subprocess.STDOUT,env=env,timeout=180).returncode
   finally:path.write_text(original)
-  text=log.read_text();lines=re.findall(r'^FPS_SQUARE_DONE (.+)$',text,re.M);payload=json.loads(lines[0]) if len(lines)==1 else {}
+  text=log.read_text(encoding="utf-8");lines=re.findall(r'^FPS_SQUARE_DONE (.+)$',text,re.M);payload=json.loads(lines[0]) if len(lines)==1 else {}
   rejected=code==1 and not ERROR.search(text) and payload.get('failed')==2 and all('frozen 127mm ADS distance' in f for f in payload.get('failures',[]))
   report['negative_distance']={'exit':code,'failed_checks':payload.get('failed'),'ads_eye_distances_m':payload.get('ads_eye_distances_m'),'rejected_for_expected_reason':rejected,'log_sha256':hashlib.sha256(log.read_bytes()).hexdigest()}
   report['passed'] &= rejected
   assert hashlib.sha256(path.read_bytes()).hexdigest()==inputs['scripts/fps/ak/fps_ak_view.gd']
   # Restore the positive report, not the expected-failure mutation's payload.
-  (out/'square.json').write_text(json.dumps(json.loads(re.search(r'^FPS_SQUARE_DONE (.+)$',(out/'square.log').read_text(),re.M)[1]),indent=2))
+  (out/'square.json').write_text(json.dumps(json.loads(re.search(r'^FPS_SQUARE_DONE (.+)$',(out/'square.log').read_text(encoding="utf-8"),re.M)[1]),indent=2))
  (out/'summary.json').write_text(json.dumps(report,indent=2));print(json.dumps({k:v for k,v in report.items() if k!='input_sha256'}));return int(not report['passed'])
 if __name__=='__main__':sys.exit(main())

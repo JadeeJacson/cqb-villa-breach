@@ -47,5 +47,5 @@ def solve(dump,fixture,side,seed=20261020):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('dump');p.add_argument('fixture');p.add_argument('side',choices=['R','L']);p.add_argument('output');p.add_argument('--seed',type=int,default=20261020);a=p.parse_args()
-    r=solve(a.dump,json.loads(pathlib.Path(a.fixture).read_text()),a.side,a.seed);pathlib.Path(a.output).write_text(json.dumps(r,indent=2));print(json.dumps({k:v for k,v in r.items() if k!='local_rotations'}))
+    r=solve(a.dump,json.loads(pathlib.Path(a.fixture).read_text(encoding="utf-8")),a.side,a.seed);pathlib.Path(a.output).write_text(json.dumps(r,indent=2));print(json.dumps({k:v for k,v in r.items() if k!='local_rotations'}))
 if __name__=='__main__':main()

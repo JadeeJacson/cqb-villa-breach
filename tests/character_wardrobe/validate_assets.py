@@ -19,7 +19,7 @@ args=parser.parse_args();results=[]
 def check(label,value):
     results.append({'check':label,'passed':bool(value)})
     print('PASS' if value else 'FAIL',label)
-base=json.loads((g.SOURCE/'manifest.json').read_text());manifest=json.loads((args.asset_root/'manifest.json').read_text())
+base=json.loads((g.SOURCE/'manifest.json').read_text(encoding="utf-8"));manifest=json.loads((args.asset_root/'manifest.json').read_text(encoding="utf-8"))
 check('explicit isolated 13-module variant',manifest.get('expected_meshes')==13 and len(manifest['modules'])==13)
 module_names={m['node']for m in manifest['modules']}
 check('separate left/right refined shirt',{'Combat_Shirt_Left','Combat_Shirt_Right'}<=module_names)

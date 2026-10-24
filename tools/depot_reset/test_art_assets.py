@@ -6,7 +6,7 @@ import base64, hashlib, json, unittest
 ROOT = Path(__file__).resolve().parents[2]
 class ArtAssets(unittest.TestCase):
     def setUp(self):
-        self.inventory=json.loads((ROOT/'data/art/depot_reset_library.json').read_text())
+        self.inventory=json.loads((ROOT/'data/art/depot_reset_library.json').read_text(encoding="utf-8"))
     def test_fifteen_unique_sources(self):
         self.assertEqual(len(self.inventory['assets']),15)
         self.assertEqual(len({a['file'] for a in self.inventory['assets']}),15)
@@ -22,7 +22,7 @@ class ArtAssets(unittest.TestCase):
                 self.assertEqual(hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),a['git_blob'])
     def test_embedded_payloads(self):
         for a in self.inventory['assets']:
-            g=json.loads((ROOT/a['file']).read_text())
+            g=json.loads((ROOT/a['file']).read_text(encoding="utf-8"))
             for b in g['buffers']:
                 self.assertTrue(b['uri'].startswith('data:application/octet-stream;base64,'))
                 raw=base64.b64decode(b['uri'].split(',',1)[1],validate=True)
@@ -32,23 +32,23 @@ class ArtAssets(unittest.TestCase):
     def test_baked_pbr_maps(self):
         for a in self.inventory['assets']:
             if a['file'].endswith('/fluorescent.gltf'): continue
-            g=json.loads((ROOT/a['file']).read_text()); material=g['materials'][0]
+            g=json.loads((ROOT/a['file']).read_text(encoding="utf-8")); material=g['materials'][0]
             self.assertIn('normalTexture',material)
             self.assertIn('baseColorTexture',material['pbrMetallicRoughness'])
             self.assertIn('metallicRoughnessTexture',material['pbrMetallicRoughness'])
             self.assertEqual(len(g['images']),3)
     def test_source_triangle_budgets(self):
         for a in self.inventory['assets']:
-            g=json.loads((ROOT/a['file']).read_text())
+            g=json.loads((ROOT/a['file']).read_text(encoding="utf-8"))
             triangles=sum(g['accessors'][p['indices']]['count']//3 for m in g['meshes'] for p in m['primitives'])
             self.assertEqual(triangles,a['triangles']); self.assertLess(triangles,6000)
     def test_reference_not_redefined(self):
-        d=json.loads((ROOT/'data/art/depot_reset_collision_baseline.json').read_text())
+        d=json.loads((ROOT/'data/art/depot_reset_collision_baseline.json').read_text(encoding="utf-8"))
         self.assertEqual(d['source_blob'],'65e66fec9cb2a2c74da648225d3899279864322e')
         self.assertEqual(len(d['shapes']),586)
     def test_no_foreign_behavior_dependencies(self):
         for a in self.inventory['assets']:
-            g=json.loads((ROOT/a['file']).read_text())
+            g=json.loads((ROOT/a['file']).read_text(encoding="utf-8"))
             self.assertNotIn('extensionsRequired',g)
             self.assertNotIn('animations',g)
 if __name__=='__main__': unittest.main()

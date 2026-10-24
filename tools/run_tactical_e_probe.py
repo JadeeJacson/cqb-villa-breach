@@ -24,7 +24,7 @@ def main():
         parser.error("output must be outside project")
     output.mkdir(parents=True, exist_ok=True)
     engine = str(pathlib.Path(args.godot).resolve())
-    version = subprocess.check_output([engine, "--version"], text=True).strip()
+    version = subprocess.check_output([engine, "--version"], text=True, encoding="utf-8").strip()
     if version != "4.7.2.stable.official.ed1daf0bf":
         raise SystemExit("Expected pinned official 4.7.2; got " + version)
     # Require all files before invocation; never fill missing game code with stubs.
@@ -44,7 +44,7 @@ def main():
         for name, command in zip(["import", "physics"], commands):
             try:
                 env = dict(os.environ, XDG_DATA_HOME=str(output / "user"), XDG_CONFIG_HOME=str(output / "config"))
-                run = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=90)
+                run = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", timeout=90)
                 text, code = run.stdout, run.returncode
             except subprocess.TimeoutExpired as exc:
                 text = (exc.stdout or b"").decode(errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
@@ -56,7 +56,7 @@ def main():
             results.append({"phase": name, "exit_code": code, "errors": errors, "warnings": warnings})
             if code or errors:
                 break
-    text = (output / "physics.log").read_text() if len(results) == 2 else ""
+    text = (output / "physics.log").read_text(encoding="utf-8") if len(results) == 2 else ""
     markers = re.findall(r"\[TACTICAL-E-OCCLUSION-DONE\] checks=(\d+) failures=(\d+)", text)
     passed = (len(results) == 2 and all(r["exit_code"] == 0 and r["errors"] == 0 and r["warnings"] == 0 for r in results)
               and len(markers) == 1 and markers[0] == ("47", "0"))

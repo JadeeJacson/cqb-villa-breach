@@ -10,14 +10,14 @@ def main():
     a = p.parse_args(); out = pathlib.Path(a.output).resolve()
     if out == ROOT or ROOT in out.parents: p.error('output must be outside project')
     out.mkdir(parents=True, exist_ok=True)
-    version = subprocess.check_output([a.godot, '--version'], text=True).strip()
+    version = subprocess.check_output([a.godot, '--version'], text=True, encoding="utf-8").strip()
     if version != '4.7.2.stable.official.ed1daf0bf': p.error('requires pinned official Godot 4.7.2')
     report = {'engine': version, 'scope': __doc__, 'suites': [], 'source_sha256': {str(f.relative_to(ROOT)): hashlib.sha256(f.read_bytes()).hexdigest() for d in ['scripts','tests/tactics'] for f in (ROOT/d).rglob('*.gd')}}
     for name in a.suites:
         scene, marker, expected = SPECS[name]; began=time.monotonic()
         env = dict(os.environ, XDG_DATA_HOME=str(out/name/'user'), XDG_CONFIG_HOME=str(out/name/'config'))
         try:
-            r = subprocess.run([a.godot,'--headless','--path',str(ROOT),'res://tests/tactics/'+scene+'.tscn'], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=100)
+            r = subprocess.run([a.godot,'--headless','--path',str(ROOT),'res://tests/tactics/'+scene+'.tscn'], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", timeout=100)
             text, code = r.stdout, r.returncode
         except subprocess.TimeoutExpired as e:
             text=(e.stdout or b'').decode(errors='replace');code=124

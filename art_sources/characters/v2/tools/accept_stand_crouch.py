@@ -5,13 +5,13 @@ ERROR=re.compile(r'ERROR:|SCRIPT ERROR:|Parse Error|Traceback')
 def run(engine,root,args,path,env=None):
  import os
  try:
-  p=subprocess.run([engine,'--headless','--path',str(root),*args],capture_output=True,text=True,timeout=180,env={**os.environ,**(env or {})});text=p.stdout+'\n'+p.stderr;code=p.returncode
+  p=subprocess.run([engine,'--headless','--path',str(root),*args],capture_output=True,text=True, encoding="utf-8",timeout=180,env={**os.environ,**(env or {})});text=p.stdout+'\n'+p.stderr;code=p.returncode
  except subprocess.TimeoutExpired:text='ACCEPTANCE_TIMEOUT';code=124
  path.write_text(text);return code,text
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--godot',required=True);p.add_argument('--project',type=pathlib.Path,required=True);p.add_argument('--evidence',type=pathlib.Path,required=True);a=p.parse_args();a.evidence.mkdir(parents=True,exist_ok=True)
- assets=a.project/'assets/characters/v2_stand_crouch';m=json.loads((assets/'manifest.json').read_text())
+ assets=a.project/'assets/characters/v2_stand_crouch';m=json.loads((assets/'manifest.json').read_text(encoding="utf-8"))
  if m['expected_bones']!=164 or sorted(m['clips'])!=['crouch_to_stand','stand_to_crouch'] or len(m['modules'])!=9:raise RuntimeError('Wrong contact manifest')
  for e in m['modules']:
   if hashlib.sha256((assets/e['path']).read_bytes()).hexdigest()!=e['sha256']:raise RuntimeError('Asset hash mismatch: '+e['path'])
@@ -28,9 +28,9 @@ def main():
    nonprimary=next(e for e in m['modules'] if not e['primary'])
    if kind=='missing_module':(dest/nonprimary['path']).unlink()
    elif kind=='missing_clip':
-    path=dest/next(e['path'] for e in m['modules'] if e['primary']);d=json.loads(path.read_text());d['animations']=[];path.write_text(json.dumps(d,separators=(',',':')))
+    path=dest/next(e['path'] for e in m['modules'] if e['primary']);d=json.loads(path.read_text(encoding="utf-8"));d['animations']=[];path.write_text(json.dumps(d,separators=(',',':')))
    elif kind=='mismatched_bind':
-    path=dest/nonprimary['path'];d=json.loads(path.read_text());ac=d['accessors'][d['skins'][0]['inverseBindMatrices']];v=d['bufferViews'][ac['bufferView']];b=bytearray(base64.b64decode(d['buffers'][0]['uri'].split(',',1)[1]));off=v.get('byteOffset',0)+ac.get('byteOffset',0)+48;struct.pack_into('<f',b,off,struct.unpack_from('<f',b,off)[0]+.03);d['buffers'][0]['uri']='data:application/octet-stream;base64,'+base64.b64encode(b).decode();path.write_text(json.dumps(d,separators=(',',':')))
+    path=dest/nonprimary['path'];d=json.loads(path.read_text(encoding="utf-8"));ac=d['accessors'][d['skins'][0]['inverseBindMatrices']];v=d['bufferViews'][ac['bufferView']];b=bytearray(base64.b64decode(d['buffers'][0]['uri'].split(',',1)[1]));off=v.get('byteOffset',0)+ac.get('byteOffset',0)+48;struct.pack_into('<f',b,off,struct.unpack_from('<f',b,off)[0]+.03);d['buffers'][0]['uri']='data:application/octet-stream;base64,'+base64.b64encode(b).decode();path.write_text(json.dumps(d,separators=(',',':')))
    code,text=run(a.godot,root,['--editor','--import'],a.evidence/(kind+'-import.log'))
    if code or ERROR.search(text):raise RuntimeError('Import failed: '+kind)
    env={'CQB_CROUCH_REPORT':str(a.evidence/'contact-metrics.json')} if kind=='positive' else None

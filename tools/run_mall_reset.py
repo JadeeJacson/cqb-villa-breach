@@ -35,7 +35,7 @@ def main():
     args = parser.parse_args()
     if not args.godot: parser.error('Provide --godot /path/to/Godot4.7.2 or set GODOT_BIN.')
     engine = str(pathlib.Path(args.godot).resolve())
-    version = subprocess.check_output([engine,'--version'],text=True).strip()
+    version = subprocess.check_output([engine,'--version'],text=True, encoding="utf-8").strip()
     if not version.startswith('4.7.2.stable.official.'):
         parser.error('This project requires official Godot 4.7.2; found '+version)
     args.logs.mkdir(parents=True,exist_ok=True)

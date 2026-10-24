@@ -16,7 +16,7 @@ def axis_angle(axis,ang):
     return np.array([[c+x*x*C,x*y*C-z*s,x*z*C+y*s],[y*x*C+z*s,c+y*y*C,y*z*C-x*s],[z*x*C-y*s,z*y*C+x*s,c+z*z*C]])
 class Rig:
     def __init__(self,d):
-        self.d=pathlib.Path(d);self.r=json.loads((self.d/'rig.json').read_text());self.H=json.loads((self.d/'header.json').read_text())
+        self.d=pathlib.Path(d);self.r=json.loads((self.d/'rig.json').read_text(encoding="utf-8"));self.H=json.loads((self.d/'header.json').read_text(encoding="utf-8"))
         self.names=[b['name'] for b in self.r['bones']];self.parent=[b['parent'] for b in self.r['bones']];self.idx={n:i for i,n in enumerate(self.names)}
         self.children={i:[] for i in range(len(self.names))}
         for i,p in enumerate(self.parent):

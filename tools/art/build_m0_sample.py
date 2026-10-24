@@ -23,7 +23,7 @@ parser.add_argument('--project', type=Path, default=Path(__file__).resolve().par
 args = parser.parse_args(ARGS)
 root = args.project.resolve()
 spec_path = root / 'data/levels/m0_room_stair.json'
-spec = json.loads(spec_path.read_text())
+spec = json.loads(spec_path.read_text(encoding="utf-8"))
 source_dir = root / 'art_sources'
 output_dir = root / 'assets/environment/m0'
 source_dir.mkdir(parents=True, exist_ok=True)

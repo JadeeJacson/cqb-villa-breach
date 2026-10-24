@@ -270,7 +270,7 @@ def main() -> int:
     godot = shutil.which(args.godot)
     if not godot:
         parser.error("Godot executable not found; use --godot or GODOT")
-    version = subprocess.check_output([godot, "--version"], text=True, timeout=15).strip()
+    version = subprocess.check_output([godot, "--version"], text=True, encoding="utf-8", timeout=15).strip()
     if not version.startswith("4.7.2.stable"):
         parser.error(f"Expected Godot 4.7.2 stable; got {version}")
     output = (args.output or Path(tempfile.mkdtemp(prefix="cqb-regression-"))).resolve()

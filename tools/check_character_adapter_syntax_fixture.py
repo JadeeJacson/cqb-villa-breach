@@ -8,7 +8,7 @@ real=['scripts/characters/locomotion/gameplay_rig.gd','scripts/characters/locomo
 for name in real:
  p=work/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,p)
 p=work/'tests/character_runtime_perf/production_checks.gd';p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/'tests/character_runtime_perf/production_checks.gd',p)
-s=(root/real[0]).read_text()
+s=(root/real[0]).read_text(encoding="utf-8")
 universal='''extends Node3D
 const MOTIONS={}
 const RELEASE_TIME:=.45
@@ -49,7 +49,7 @@ for name in ['Buddy','Hostage','Enemy']:(work/(name.lower()+'.gd')).write_text('
 exe=args.godot
 failed=False
 for stage,args in [('import',['--editor','--import','--quit']),('check',['--script','res://check.gd'])]:
- r=subprocess.run([exe,'--headless','--path',str(work)]+args,capture_output=True,text=True,timeout=90)
+ r=subprocess.run([exe,'--headless','--path',str(work)]+args,capture_output=True,text=True, encoding="utf-8",timeout=90)
  log=r.stdout+r.stderr;(work/(stage+'.log')).write_text(log)
  print(stage,'rc',r.returncode,'errors',len(re.findall(r'SCRIPT ERROR|Parse Error|Compile Error|ERROR:',log)))
  print('\n'.join(log.splitlines()[-12:]))

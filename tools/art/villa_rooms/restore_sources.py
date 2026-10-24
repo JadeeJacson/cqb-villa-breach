@@ -5,8 +5,8 @@ from pathlib import Path
 import base64,json,hashlib
 root=Path(__file__).resolve().parents[3]
 folder=root/'art_sources/villa_rooms/batch1'
-manifest=json.loads((folder/'source_transport.json').read_text())
-data=base64.b64decode(''.join((folder/p).read_text() for p in manifest['chunks']),validate=True)
+manifest=json.loads((folder/'source_transport.json').read_text(encoding="utf-8"))
+data=base64.b64decode(''.join((folder/p).read_text(encoding="utf-8") for p in manifest['chunks']),validate=True)
 assert hashlib.sha256(data).hexdigest()==manifest['sha256']
 assert len(data)==manifest['bytes']
 path=folder/manifest['filename']

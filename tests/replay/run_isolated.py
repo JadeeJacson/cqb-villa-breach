@@ -26,7 +26,7 @@ def main():
     env=dict(os.environ,GODOT_SILENCE_ROOT_WARNING='1',XDG_DATA_HOME=str(out/'user'),CQB_REPLAY_QA=str(out),LIBGL_ALWAYS_SOFTWARE='1')
     env.pop('CQB_REPLAY_CAPTURE',None)
     report=dict(scope='native_replay_core_and_lab_no_game_integration',passed=False,source_sha256={},suites=[])
-    version=subprocess.check_output([a.godot,'--version'],text=True,timeout=15).strip();report['engine']=version
+    version=subprocess.check_output([a.godot,'--version'],text=True, encoding="utf-8",timeout=15).strip();report['engine']=version
     if not version.startswith('4.7.2.stable.official.'):p.error('Official Godot 4.7.2 required')
     with tempfile.TemporaryDirectory(prefix='cqb-replay-') as tmp:
         root=Path(tmp)
@@ -46,7 +46,7 @@ def main():
             command=[a.godot,'--path',str(root)]+args
             if step=='render':command=['xvfb-run','-a','-s','-screen 0 1280x800x24']+command
             try:
-                r=subprocess.run(command,capture_output=True,text=True,timeout=90,env=step_env);code=r.returncode;text=r.stdout+r.stderr
+                r=subprocess.run(command,capture_output=True,text=True, encoding="utf-8",timeout=90,env=step_env);code=r.returncode;text=r.stdout+r.stderr
             except subprocess.TimeoutExpired:
                 code=124;text='TIMEOUT\n'
             (out/(step+'.log')).write_text(text)

@@ -76,7 +76,7 @@ new_joints = arrays["JOINTS_0"].copy()
 new_weights = arrays["WEIGHTS_0"].copy()
 new_joints[changed] = indices[inverse][changed]
 new_weights[changed] = values[inverse][changed]
-manifest = json.loads((g.TARGET / "manifest.json").read_text())
+manifest = json.loads((g.TARGET / "manifest.json").read_text(encoding="utf-8"))
 offset = 0
 for name, doc, binary, arr, face in items:
     length = len(arr["POSITION"])

@@ -27,7 +27,7 @@ args = parser.parse_args(ARGS)
 ROOT = args.project.resolve()
 TEX = args.textures.resolve()
 SPEC_PATH = ROOT / 'data/levels/villa_living_wing.json'
-SPEC = json.loads(SPEC_PATH.read_text())
+SPEC = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
 OUT = ROOT / 'assets/environment/villa_living'
 SOURCE = ROOT / 'art_sources'
 OUT.mkdir(parents=True, exist_ok=True)

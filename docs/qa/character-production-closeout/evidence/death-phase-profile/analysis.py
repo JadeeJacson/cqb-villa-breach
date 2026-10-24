@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,hashlib,pandas as pd
 raw=Path('/data/raw/cqb-death-phases/refined.jsonl')
-rows=[json.loads(s) for s in raw.read_text().splitlines() if s.strip()]
+rows=[json.loads(s) for s in raw.read_text(encoding="utf-8").splitlines() if s.strip()]
 assert len(rows)==3 and sorted(r['count'] for r in rows)==[8,16,24]
 cohorts=[]
 for r in rows:
@@ -12,7 +12,7 @@ df=pd.read_json(raw,lines=True);checks=df[['count','lethal_call_cpu_us']].explod
 for c in cohorts: assert int(checks.loc[c['count'],'sum'])==c['lethal_total_us'] and int(checks.loc[c['count'],'count'])==c['count']
 r=next(c for c in cohorts if c['count']==24)
 e={'provenance':{'raw_sha256':hashlib.sha256(raw.read_bytes()).hexdigest(),'grain':'one controlled diagnostic cohort per row; nested phase CPU counters overlap','rows':len(rows),'scope':'isolated Linux headless production-actor diagnostic copy, not GPU/device/FPS acceptance','profile_disposition':'scope constant expected; nested counters/arrays parsed explicitly rather than numeric-text inferred; no rows excluded'},'cohorts':cohorts,'independent_check':'Python direct sums match pandas explode/groupby raw-data sums/counts for every cohort','delivery':{'disposition':'prose','reason':'Engineering checkpoint records three selected timings, not a performance comparison or trend; nested counters are not additive','cohort':24,'lethal_total_ms':r['lethal_total_us']/1000,'rest_fingerprint_ms':r['stages']['death.configure.rest_fingerprint']['total_us']/1000,'weapon_bake_ms':r['stages']['death.weapon.bake']['total_us']/1000}}
-out=Path('/data/cqb-closeout2/evidence/death-phase-profile');(out/'analysis.json').write_text(json.dumps(e,ensure_ascii=False,indent=2));(out/'analysis.py').write_text(Path(__file__).read_text());(out/'refined.jsonl').write_bytes(raw.read_bytes())
+out=Path('/data/cqb-closeout2/evidence/death-phase-profile');(out/'analysis.json').write_text(json.dumps(e,ensure_ascii=False,indent=2));(out/'analysis.py').write_text(Path(__file__).read_text(encoding="utf-8"));(out/'refined.jsonl').write_bytes(raw.read_bytes())
 v=e['delivery'];report=f'''# 死亡激活阶段诊断（不是优化交付）
 
 在隔离诊断副本中，对真实Enemy/Hostage/Buddy同步死亡插入局部CPU计时，原有限性、预算和清理合同仍66/0。生产源没有加入这些计时或改变死亡时序。

@@ -9,7 +9,7 @@ class CuffSkinTests(unittest.TestCase):
             a=pathlib.Path(tmp)/'a.gltf';b=pathlib.Path(tmp)/'b.gltf';report=pathlib.Path(tmp)/'report.json'
             with contextlib.redirect_stdout(io.StringIO()):build(source,a,report);build(source,b,report)
             self.assertEqual(a.read_bytes(),b.read_bytes())
-            old=json.loads(source.read_text());new=json.loads(a.read_text())
+            old=json.loads(source.read_text(encoding="utf-8"));new=json.loads(a.read_text(encoding="utf-8"))
             for key in old:
                 if key!='buffers':self.assertEqual(old[key],new[key],key)
             ob=base64.b64decode(old['buffers'][0]['uri'].split(',')[1]);nb=base64.b64decode(new['buffers'][0]['uri'].split(',')[1]);self.assertEqual(len(ob),len(nb))
@@ -22,5 +22,5 @@ class CuffSkinTests(unittest.TestCase):
             self.assertEqual(sorted(changed),sorted(expected))
             acc=old['accessors'][attrs['WEIGHTS_0']];view=old['bufferViews'][acc['bufferView']];w=np.frombuffer(nb,dtype='<f4',count=acc['count']*4,offset=view.get('byteOffset',0)+acc.get('byteOffset',0)).reshape(-1,4)
             self.assertTrue(np.isfinite(w).all());self.assertTrue((w>=0).all());self.assertTrue(np.allclose(w.sum(1),1,atol=1e-6))
-            self.assertEqual(json.loads(report.read_text())['rigid_anchor'],'lowerarm02')
+            self.assertEqual(json.loads(report.read_text(encoding="utf-8"))['rigid_anchor'],'lowerarm02')
 if __name__=='__main__':unittest.main()

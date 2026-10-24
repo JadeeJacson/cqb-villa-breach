@@ -7,7 +7,7 @@ import argparse
 P=argparse.ArgumentParser();P.add_argument('--output',required=True);A=P.parse_args();R=Path(A.output).resolve();O=R/'output/pass2';bpy.ops.wm.open_mainfile(filepath=str(O/'reference_operator_pass3.blend'));scene=bpy.context.scene;rig=next(o for o in bpy.data.objects if o.type=='ARMATURE');ASSETS=[];groups={}
 for o in bpy.data.objects:
  if o.type=='MESH' and o.get('category'):ASSETS.append(o);groups.setdefault(o['category'],[]).append(o)
-mod=ast.parse(Path(__file__).with_name('build_reference_character.py').read_text())
+mod=ast.parse(Path(__file__).with_name('build_reference_character.py').read_text(encoding="utf-8"))
 for n in mod.body:
  if isinstance(n,ast.FunctionDef) and n.name in ['tag','apply','mesh','weight_from']:exec(compile(ast.Module(body=[n],type_ignores=[]),'helpers','exec'))
 mask=bpy.data.objects['P3_Removable_ClothFaceCover'];inv=mask.matrix_world.inverted()

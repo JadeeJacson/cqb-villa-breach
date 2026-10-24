@@ -7,9 +7,9 @@ import json,pathlib,sys,numpy as np
 from handlib import Rig,quat_to_m,m_to_quat
 
 def compose(source,dump,out,solutions):
-    data=json.loads(pathlib.Path(source).read_text());R=Rig(dump)
+    data=json.loads(pathlib.Path(source).read_text(encoding="utf-8"));R=Rig(dump)
     for file in solutions:
-        solution=json.loads(pathlib.Path(file).read_text());key='grip_'+solution['side'];s=R.sample(solution['sample'])
+        solution=json.loads(pathlib.Path(file).read_text(encoding="utf-8"));key='grip_'+solution['side'];s=R.sample(solution['sample'])
         for bone,q in solution['local_rotations'].items():
             assert bone.startswith('finger1-') and bone.endswith('.'+solution['side'])
             old=quat_to_m(data['shapes'][key].get(bone,[0,0,0,1]));start=quat_to_m(s['local_pose'][R.idx[bone]][3:7]);target=quat_to_m(q)

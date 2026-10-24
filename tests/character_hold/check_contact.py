@@ -44,7 +44,7 @@ def selftest():
 
 def main():
     selftest()
-    frames = json.loads(Path(sys.argv[1]).read_text())
+    frames = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     rows = []
     for frame in frames:
         stock = np.concatenate([triangles(s) for s in frame["stock"]])

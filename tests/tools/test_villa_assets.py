@@ -56,9 +56,9 @@ class GeometryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'bounds'):ART.inspect_geometry(self.good,{'Witness'})
 
 class PBRTests(unittest.TestCase):
-    def setUp(self):self.good=json.loads((ROOT/'assets/environment/villa_living/material_oak.gltf').read_text())
+    def setUp(self):self.good=json.loads((ROOT/'assets/environment/villa_living/material_oak.gltf').read_text(encoding="utf-8"))
     def test_glazing_is_actually_transparent_in_export(self):
-        doc=json.loads((ROOT/'assets/environment/villa_living/joinery.gltf').read_text())
+        doc=json.loads((ROOT/'assets/environment/villa_living/joinery.gltf').read_text(encoding="utf-8"))
         glass=next(m for m in doc['materials'] if m['name']=='VL_Glass')
         self.assertEqual(glass['alphaMode'],'BLEND')
         self.assertAlmostEqual(glass['pbrMetallicRoughness']['baseColorFactor'][3],.13,places=5)

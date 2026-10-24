@@ -21,12 +21,12 @@ SUITES=[
 def main():
  p=argparse.ArgumentParser();p.add_argument('--godot',required=True);p.add_argument('--output');a=p.parse_args()
  godot=str(pathlib.Path(a.godot).resolve())
- version=subprocess.check_output([godot,'--version'],text=True).strip()
+ version=subprocess.check_output([godot,'--version'],text=True, encoding="utf-8").strip()
  if not version.startswith('4.7.2.'):raise RuntimeError('Godot 4.7.2 required; got '+version)
  out=pathlib.Path(a.output or tempfile.mkdtemp(prefix='cqb-ar-qa-')).resolve();out.mkdir(parents=True,exist_ok=True)
  project=out/'project'
  if project.exists():raise RuntimeError('Use a fresh output directory: '+str(out))
- project.mkdir();paths=(ROOT/'docs/qa/ar-closeout-20261024/dependency-manifest.txt').read_text().splitlines();fingerprints={}
+ project.mkdir();paths=(ROOT/'docs/qa/ar-closeout-20261024/dependency-manifest.txt').read_text(encoding="utf-8").splitlines();fingerprints={}
  for rel in paths:
   path=pathlib.Path(rel)
   if path.is_absolute() or '..' in path.parts:raise RuntimeError('Unsafe manifest path')
@@ -42,7 +42,7 @@ def main():
  def run(name,args,marker=None):
   cmd=[godot,'--headless','--path',str(project),*args]
   try:
-   proc=subprocess.run(cmd,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=240)
+   proc=subprocess.run(cmd,text=True, encoding="utf-8",stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=240)
    text=proc.stdout;ok=proc.returncode==0 and not re.search(r'(^|\n)(SCRIPT ERROR:|ERROR:)',text)
    ok=ok and (marker is None or marker in text)
    if marker:ok=ok and ('failed=0' in text or '"failures":[]' in text)

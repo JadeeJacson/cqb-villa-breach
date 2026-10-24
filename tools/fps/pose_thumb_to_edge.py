@@ -17,7 +17,7 @@ def main():
 def author(args):
  dump,reference,shapes,out,report=args.dump,args.reference,args.shapes,args.out,args.report
 
- R=Rig(dump);S=R.sample('ads');L=R.local(S);SG=m34(S['skeleton_global']);ref=json.loads(pathlib.Path(reference).read_text())['reference_local_rotations'];data=json.loads(pathlib.Path(shapes).read_text());original=json.loads(pathlib.Path('assets/fps/ak/hands_v2/grip_shapes.json').read_text());names=[f'finger1-{k}.L' for k in (1,2,3)];ids=[R.idx[n] for n in names]
+ R=Rig(dump);S=R.sample('ads');L=R.local(S);SG=m34(S['skeleton_global']);ref=json.loads(pathlib.Path(reference).read_text(encoding="utf-8"))['reference_local_rotations'];data=json.loads(pathlib.Path(shapes).read_text(encoding="utf-8"));original=json.loads(pathlib.Path('assets/fps/ak/hands_v2/grip_shapes.json').read_text(encoding="utf-8"));names=[f'finger1-{k}.L' for k in (1,2,3)];ids=[R.idx[n] for n in names]
  # Begin from the restrained pre-preview authored thumb, not the overwrapped result.
  for n,i in zip(names,ids):L[i][:3,:3]=quat_to_m(ref[n])@quat_to_m(original['shapes']['grip_L'].get(n,[0,0,0,1]))
  def global_pose():return [SG@x for x in R.fk(L)]

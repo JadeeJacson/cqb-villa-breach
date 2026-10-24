@@ -19,9 +19,9 @@ class BuildError(Exception):
 def revision(project: Path) -> str:
     try:
         commit = subprocess.check_output(['git','-C',str(project),'rev-parse','--verify','HEAD'],
-                                         text=True,stderr=subprocess.PIPE,timeout=15).strip()
+                                         text=True, encoding="utf-8",stderr=subprocess.PIPE,timeout=15).strip()
         dirty = subprocess.check_output(['git','-C',str(project),'status','--porcelain','--untracked-files=normal'],
-                                        text=True,stderr=subprocess.PIPE,timeout=15).strip()
+                                        text=True, encoding="utf-8",stderr=subprocess.PIPE,timeout=15).strip()
     except (subprocess.SubprocessError, OSError) as ex:
         raise BuildError('A complete Git checkout is required; a text reconstruction is not a release source') from ex
     if not re.fullmatch(r'[0-9a-f]{40,64}',commit):
@@ -112,7 +112,7 @@ def build(project: Path, output: Path, godot: str, templates: Path | None = None
         preset = check_preset(project/'export_presets.cfg')
         executable=shutil.which(godot)
         if executable is None:raise BuildError('Godot executable not found')
-        version=subprocess.check_output([executable,'--version'],text=True,timeout=15).strip()
+        version=subprocess.check_output([executable,'--version'],text=True, encoding="utf-8",timeout=15).strip()
         if not version.startswith('4.7.2.stable.official.'):raise BuildError('Official Godot 4.7.2 stable required, got '+version)
         report['engine']=version
         report['templates']=stage_templates(output, templates)

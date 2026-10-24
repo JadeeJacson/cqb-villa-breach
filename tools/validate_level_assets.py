@@ -68,10 +68,10 @@ def inspect(doc: dict, expected_names: set[str]) -> dict:
 
 
 def validate(root: Path) -> dict:
-    spec=json.loads((root/'data/levels/m0_room_stair.json').read_text())
+    spec=json.loads((root/'data/levels/m0_room_stair.json').read_text(encoding="utf-8"))
     directory=root/'assets/environment/m0'
     path=directory/'room_stair.gltf'
-    manifest=json.loads((directory/'manifest.json').read_text())
+    manifest=json.loads((directory/'manifest.json').read_text(encoding="utf-8"))
     if manifest.get('sha256')!=hashlib.sha256(path.read_bytes()).hexdigest():
         raise ValueError('runtime asset fingerprint mismatch')
     sources=manifest.get('source_sha256',{})
@@ -83,7 +83,7 @@ def validate(root: Path) -> dict:
             raise ValueError('source fingerprint mismatch: '+relative)
     if len(manifest.get('source_sha256',{}))!=3:
         raise ValueError('missing reproducible source fingerprints')
-    return inspect(json.loads(path.read_text()),{r['id'] for r in spec['geometry']})
+    return inspect(json.loads(path.read_text(encoding="utf-8")),{r['id'] for r in spec['geometry']})
 
 
 if __name__=='__main__':

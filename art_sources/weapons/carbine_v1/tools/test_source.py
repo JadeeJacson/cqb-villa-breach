@@ -4,7 +4,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 ROOT=pathlib.Path(__file__).resolve().parents[4];SRC=ROOT/'art_sources/weapons/carbine_v1'
 bpy.ops.wm.open_mainfile(filepath=str(SRC/'source/carbine_v1.generated.blend'))
-contract=json.loads((ROOT/'assets/models/weapons/carbine_v1/interface.json').read_text());checks=[];failures=[]
+contract=json.loads((ROOT/'assets/models/weapons/carbine_v1/interface.json').read_text(encoding="utf-8"));checks=[];failures=[]
 def check(good,label):
  checks.append(label)
  if not good:failures.append(label)

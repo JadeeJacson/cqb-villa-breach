@@ -29,7 +29,7 @@ def crossing_pairs(P,F,left,right):
  return pairs
 
 def main():
- d=pathlib.Path(sys.argv[1]);H=json.loads((d/'header.json').read_text());dom=np.array(H['meshes']['FPS_Gloves']['dominant']);F=np.fromfile(d/'rig-FPS_Gloves-indices.i32',np.int32).reshape(-1,3);want=sys.argv[3].split(',') if len(sys.argv)>3 else [s['label'] for s in H['samples'] if s['label']!='rest'];report={'scope':__doc__.split('Usage:')[0].strip(),'samples':[]}
+ d=pathlib.Path(sys.argv[1]);H=json.loads((d/'header.json').read_text(encoding="utf-8"));dom=np.array(H['meshes']['FPS_Gloves']['dominant']);F=np.fromfile(d/'rig-FPS_Gloves-indices.i32',np.int32).reshape(-1,3);want=sys.argv[3].split(',') if len(sys.argv)>3 else [s['label'] for s in H['samples'] if s['label']!='rest'];report={'scope':__doc__.split('Usage:')[0].strip(),'samples':[]}
  for s in H['samples']:
   if s['label'] not in want:continue
   P=np.fromfile(d/f"{s['label']}-FPS_Gloves.f32",np.float32).reshape(-1,3).astype(float);entry={'label':s['label'],'sides':{}}

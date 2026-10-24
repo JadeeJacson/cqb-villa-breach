@@ -41,7 +41,7 @@ def validate(s,base,blocked=None):
  return results
 
 def run():
- s=json.loads((ROOT/'data/levels/villa_service_wing.json').read_text());base=json.loads((ROOT/s['base_spec']).read_text());results=validate(s,base)
+ s=json.loads((ROOT/'data/levels/villa_service_wing.json').read_text(encoding="utf-8"));base=json.loads((ROOT/s['base_spec']).read_text(encoding="utf-8"));results=validate(s,base)
  assert all(r['connected'] for r in results),results
  negative=[]
  for gate in ['front','rear','side']:

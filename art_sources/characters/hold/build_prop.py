@@ -12,7 +12,7 @@ SIZE={'VEC3':3,'VEC4':4,'SCALAR':1,'VEC2':2,'MAT4':16}
 def main():
  raw=SOURCE.read_bytes();assert hashlib.sha256(raw).hexdigest()==SHA,'Changed input study rifle'
  d=json.loads(raw);binary=bytearray(base64.b64decode(d['buffers'][0]['uri'].split(',')[1]))
- frame=json.loads((Path(__file__).parent/'reference-frame.json').read_text())
+ frame=json.loads((Path(__file__).parent/'reference-frame.json').read_text(encoding="utf-8"))
  M=np.array(frame['reference_skin_matrix']);inv=np.linalg.inv(M)
  def read(index):
   a=d['accessors'][index];v=d['bufferViews'][a['bufferView']]
@@ -39,7 +39,7 @@ def main():
  d['buffers'][0]={'byteLength':len(binary),'uri':'data:application/octet-stream;base64,'+base64.b64encode(binary).decode()}
  d['asset']['generator']='CQB M3 existing training prop stock-comb fit, no gameplay changes'
  OUT.mkdir(parents=True,exist_ok=True);dest=OUT/'TrainingRifle_HoldStudy.gltf';dest.write_text(json.dumps(d,separators=(',',':')))
- manifest=json.loads((ROOT/'assets/characters/wardrobe/manifest.json').read_text())
+ manifest=json.loads((ROOT/'assets/characters/wardrobe/manifest.json').read_text(encoding="utf-8"))
  for row in manifest['modules']:
   old=(ROOT/'assets/characters/wardrobe'/row['path']).resolve()
   if row['node']=='TrainingRifle':row.update(path=dest.name,bytes=dest.stat().st_size,sha256=hashlib.sha256(dest.read_bytes()).hexdigest())

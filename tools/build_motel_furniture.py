@@ -12,11 +12,11 @@ def build(city,catalog):
   if blob(pathlib.Path(city)/'site'/name)!=sha:raise ValueError('unreviewed '+name)
  from layout import Catalog,Layout
  from navcheck import check_nav
- folder=ROOT/'data/levels/motel_ring';site=Site(json.loads((folder/'motel.site.json').read_text())).run();landing_endpoints(site)
- rules=json.loads((folder/'motel.layout-rules.json').read_text())
+ folder=ROOT/'data/levels/motel_ring';site=Site(json.loads((folder/'motel.site.json').read_text(encoding="utf-8"))).run();landing_endpoints(site)
+ rules=json.loads((folder/'motel.layout-rules.json').read_text(encoding="utf-8"))
  for rid,layout in rules['room_overrides'].items():site.rooms[rid]['layout']=layout
  cat=Catalog(str(catalog))
- authored=json.loads((folder/'motel.authored-props.json').read_text())
+ authored=json.loads((folder/'motel.authored-props.json').read_text(encoding="utf-8"))
  cat.kinds.update(authored['kinds'])
  class MotelLayout(Layout):
   def ctx_for(self,room):
@@ -48,7 +48,7 @@ def build(city,catalog):
  (ROOT/'docs/qa/motel-ring/furniture-checks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
  if errors:raise SystemExit(json.dumps(report,ensure_ascii=False))
  (folder/'motel.props.json').write_text(json.dumps(props,ensure_ascii=False,indent=2)+'\n')
- allcat=json.loads(pathlib.Path(catalog).read_text());subset={'version':1,'kinds':{k:cat.spec(k) for k in sorted(counts)},'material_defs':allcat.get('material_defs',{})}
+ allcat=json.loads(pathlib.Path(catalog).read_text(encoding="utf-8"));subset={'version':1,'kinds':{k:cat.spec(k) for k in sorted(counts)},'material_defs':allcat.get('material_defs',{})}
  for sp in subset['kinds'].values():
   for part in sp.get('parts',[]):
    if 'model' in part:
@@ -61,7 +61,7 @@ def merge_catalog(asset_root,target):
  out={'version':1,'kinds':{},'material_defs':{}}
  for name,sha in pins.items():
   if blob(folder/name)!=sha:raise ValueError('unreviewed asset catalog '+name)
-  pack=json.loads((folder/name).read_text());out['kinds'].update(pack['kinds']);out['material_defs'].update(pack.get('material_defs',{}))
+  pack=json.loads((folder/name).read_text(encoding="utf-8"));out['kinds'].update(pack['kinds']);out['material_defs'].update(pack.get('material_defs',{}))
  target.write_text(json.dumps(out,ensure_ascii=False))
 if __name__=='__main__':
  ap=argparse.ArgumentParser();ap.add_argument('--city-root',required=True)

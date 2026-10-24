@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate isolated runtime spatial data; does not alter authoring models."""
 import json,pathlib,hashlib
-root=pathlib.Path(__file__).resolve().parents[2];s=json.loads((root/'data/levels/villa_service_wing.json').read_text())
+root=pathlib.Path(__file__).resolve().parents[2];s=json.loads((root/'data/levels/villa_service_wing.json').read_text(encoding="utf-8"))
 r={'version':1,'stage':'isolated_preview_integration_checkpoint','authoring_sha256':hashlib.sha256((root/'data/levels/villa_service_wing.json').read_bytes()).hexdigest(),'base_sha256':hashlib.sha256((root/'data/levels/villa_living_wing.json').read_bytes()).hexdigest(),'rooms':[],'portals':[],'anchors':[],'routes':[],'doors':[],'lighting':[]}
 labels={'kitchen':'厨房','service_hall':'服务廊道','utility':'设备间','garage':'车库'}
 for row in s['rooms']:r['rooms'].append({'id':'service.'+row['id'],'floor':'1f','bounds':row['bounds'],'label':labels[row['id']],'purpose':'独立服务翼预览的空间语义，不是已接入生产任务'})

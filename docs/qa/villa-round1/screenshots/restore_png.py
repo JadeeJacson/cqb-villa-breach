@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 root = Path(__file__).resolve().parent
-index = json.loads((root / 'index.json').read_text())
+index = json.loads((root / 'index.json').read_text(encoding="utf-8"))
 for item in index['images']:
     data = base64.b64decode((root / (item['name'] + '.base64')).read_bytes(), validate=True)
     if hashlib.sha256(data).hexdigest() != item['sha256']:

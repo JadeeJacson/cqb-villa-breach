@@ -14,7 +14,7 @@ ASSETS=[];groups={}
 for o in bpy.data.objects:
  if o.type=='MESH' and o.get('category'):ASSETS.append(o);groups.setdefault(o['category'],[]).append(o)
 # Reuse audited authoring helpers, not execute the original build.
-mod=ast.parse(Path(__file__).with_name('build_reference_character.py').read_text())
+mod=ast.parse(Path(__file__).with_name('build_reference_character.py').read_text(encoding="utf-8"))
 for n in mod.body:
  if isinstance(n,ast.FunctionDef) and n.name in ['tag','apply','mesh','box','sphere','tube','ring','weight_from']:
   exec(compile(ast.Module(body=[n],type_ignores=[]),'helpers','exec'))

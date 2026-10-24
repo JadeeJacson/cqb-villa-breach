@@ -54,7 +54,7 @@ def inspect(level,geometry,Grid):
 
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--city-root',required=True);a=ap.parse_args();Site,check,Grid=upstream(a.city_root)
- spec=json.loads((ROOT/'data/levels/motel_ring/motel.site.json').read_text());site=Site(spec).run();landing_endpoints(site);level=site.level_definition();geometry=site.geometry();guardrails(spec,geometry);report=check(site)
+ spec=json.loads((ROOT/'data/levels/motel_ring/motel.site.json').read_text(encoding="utf-8"));site=Site(spec).run();landing_endpoints(site);level=site.level_definition();geometry=site.geometry();guardrails(spec,geometry);report=check(site)
  checks=[]
  def test(name,value):checks.append({'name':name,'ok':bool(value)})
  test('upstream_structure_no_errors',not report['errors']);test('upstream_structure_no_warnings',not report['warnings'])
@@ -66,8 +66,8 @@ def main():
  small=copy.deepcopy(spec);small['portals'][0]['width']=.5;test('undersized_door_rejected_negative_control',bool(check(Site(small).run())['errors']))
  grid=inspect(level,geometry,Grid);test('unfurnished_exact_endpoints_and_standing_grid',not grid['errors'])
  # Rebuilding must reproduce checked-in data byte-for-byte in semantic JSON.
- test('source_matches_published_level',level==json.loads((ROOT/'data/levels/motel_ring/motel.level.json').read_text()))
- test('source_matches_published_geometry',geometry==json.loads((ROOT/'data/levels/motel_ring/motel.geometry.json').read_text()))
+ test('source_matches_published_level',level==json.loads((ROOT/'data/levels/motel_ring/motel.level.json').read_text(encoding="utf-8")))
+ test('source_matches_published_geometry',geometry==json.loads((ROOT/'data/levels/motel_ring/motel.geometry.json').read_text(encoding="utf-8")))
  result={'checks':checks,'check_count':len(checks),'failures':sum(not c['ok'] for c in checks),'grid':grid,'not_run_by_this_structural_suite':['Godot 4.7.2 compile/import','native LevelDefinition parser','3D navigation','real Player/Buddy','door open/closed/sweep physics','furnished clearance','sightline exposure analysis','rendering','Windows/RTX4060','complete task extraction']}
  path=ROOT/'docs/qa/motel-ring/python-checks.json';path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(json.dumps(result,ensure_ascii=False));return result['failures']>0
 if __name__=='__main__':raise SystemExit(main())

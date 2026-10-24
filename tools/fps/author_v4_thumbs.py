@@ -8,7 +8,7 @@ def align(a,b):
  a=a/np.linalg.norm(a);b=b/np.linalg.norm(b);v=np.cross(a,b);s=np.linalg.norm(v);c=np.clip(a@b,-1,1)
  return np.eye(3) if s<1e-10 and c>0 else axis_angle(v if s>1e-10 else [1,0,0],np.arctan2(s,c))
 def author(dump,shapes,output):
- R=Rig(dump);S=R.sample('ads');SG=m34(S['skeleton_global']);base=R.local(S);doc=json.loads(pathlib.Path(shapes).read_text())
+ R=Rig(dump);S=R.sample('ads');SG=m34(S['skeleton_global']);base=R.local(S);doc=json.loads(pathlib.Path(shapes).read_text(encoding="utf-8"))
  goals={'R':([.039,1.530,-.145],[.075,1.550,-.085],[0,0,-1])}
  for side,(target,pole,direction) in goals.items():
   L=[a.copy() for a in base];ids=[R.idx[f'finger1-{k}.{side}'] for k in (1,2,3)]

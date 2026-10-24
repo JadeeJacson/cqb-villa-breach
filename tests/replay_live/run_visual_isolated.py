@@ -35,7 +35,7 @@ def assess(code, text, expected_checks=EXPECTED_CHECKS):
 
 def run(command, env, log, timeout):
     try:
-        result = subprocess.run(command, env=env, text=True, capture_output=True, timeout=timeout)
+        result = subprocess.run(command, env=env, text=True, encoding="utf-8", capture_output=True, timeout=timeout)
         code, text = result.returncode, result.stdout + result.stderr
     except subprocess.TimeoutExpired as error:
         def decode(value):
@@ -56,7 +56,7 @@ def main():
         parser.error("Output must be outside source")
     if out.exists() and any(out.iterdir()):
         parser.error("Use a fresh output directory")
-    version = subprocess.check_output([args.godot, "--version"], text=True, timeout=15).strip()
+    version = subprocess.check_output([args.godot, "--version"], text=True, encoding="utf-8", timeout=15).strip()
     if not version.startswith("4.7.2.stable.official."):
         parser.error("Official Godot 4.7.2 required")
     out.mkdir(parents=True, exist_ok=True)

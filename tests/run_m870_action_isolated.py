@@ -18,7 +18,7 @@ def main():
     engine = shutil.which(args.godot)
     if not engine:
         parser.error('Godot executable not found')
-    version = subprocess.check_output([engine, '--version'], text=True, timeout=15).strip()
+    version = subprocess.check_output([engine, '--version'], text=True, encoding="utf-8", timeout=15).strip()
     if not version.startswith('4.7.2.stable'):
         parser.error('Expected Godot 4.7.2 stable; got ' + version)
     with tempfile.TemporaryDirectory(prefix='m870-action-contract-') as directory:
@@ -33,7 +33,7 @@ def main():
             run = subprocess.run([engine, '--headless', '--path', str(project), '--script',
                                   'res://tests/verify_m870_action_machine.gd'],
                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                 text=True, timeout=30, env=env)
+                                 text=True, encoding="utf-8", timeout=30, env=env)
             print(run.stdout, end='')
             result = assess('m870_action_machine', run.returncode, run.stdout)
         except subprocess.TimeoutExpired:

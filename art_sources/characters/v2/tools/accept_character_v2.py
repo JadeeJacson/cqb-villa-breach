@@ -8,7 +8,7 @@ MINIMUM_CHECKS=59
 
 def run(godot,project,log,args,timeout=180):
     try:
-        result=subprocess.run([godot,'--headless','--path',str(project),*args],capture_output=True,text=True,timeout=timeout)
+        result=subprocess.run([godot,'--headless','--path',str(project),*args],capture_output=True,text=True, encoding="utf-8",timeout=timeout)
         text=result.stdout+'\n'+result.stderr;code=result.returncode
     except subprocess.TimeoutExpired as exc:
         def decode(v):return v.decode(errors='replace') if isinstance(v,bytes) else v or ''
@@ -17,7 +17,7 @@ def run(godot,project,log,args,timeout=180):
     return code,text
 
 def inspect_manifest(project):
-    assets=project/'assets/characters/v2';manifest=json.loads((assets/'manifest.json').read_text())
+    assets=project/'assets/characters/v2';manifest=json.loads((assets/'manifest.json').read_text(encoding="utf-8"))
     if manifest['expected_bones']!=164 or len(manifest['clips'])!=9:raise ValueError('Incorrect study manifest')
     if sum(e['primary'] for e in manifest['modules'])!=1:raise ValueError('Exactly one primary module is required')
     for entry in manifest['modules']:
@@ -37,14 +37,14 @@ def fresh_fixture(source,destination):
     (destination/'project.godot').write_text('config_version=5\n[application]\nconfig/name="CQB isolated negative fixture"\nconfig/features=PackedStringArray("4.7")\n')
 
 def mutate_fixture(project,kind):
-    assets=project/'assets/characters/v2';manifest=json.loads((assets/'manifest.json').read_text())
+    assets=project/'assets/characters/v2';manifest=json.loads((assets/'manifest.json').read_text(encoding="utf-8"))
     if kind=='missing_module':
         target=next(e for e in manifest['modules'] if e['source_mesh']=='Cuffs');(assets/target['path']).unlink()
     elif kind=='missing_clip':
-        target=next(e for e in manifest['modules'] if e['primary']);path=assets/target['path'];doc=json.loads(path.read_text())
+        target=next(e for e in manifest['modules'] if e['primary']);path=assets/target['path'];doc=json.loads(path.read_text(encoding="utf-8"))
         doc['animations']=[a for a in doc['animations'] if a['name']!='ready_idle'];path.write_text(json.dumps(doc,separators=(',',':')))
     elif kind=='mismatched_bind':
-        target=next(e for e in manifest['modules'] if not e['primary']);path=assets/target['path'];doc=json.loads(path.read_text())
+        target=next(e for e in manifest['modules'] if not e['primary']);path=assets/target['path'];doc=json.loads(path.read_text(encoding="utf-8"))
         skin=doc['skins'][0];accessor=doc['accessors'][skin['inverseBindMatrices']];view=doc['bufferViews'][accessor['bufferView']]
         head=next(i for i,node_id in enumerate(skin['joints']) if doc['nodes'][node_id].get('name')=='head')
         buffer=doc['buffers'][view.get('buffer',0)];binary=bytearray(base64.b64decode(buffer['uri'].split(',',1)[1]))

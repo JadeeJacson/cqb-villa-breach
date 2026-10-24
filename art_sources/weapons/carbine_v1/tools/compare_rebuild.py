@@ -10,7 +10,7 @@ def triangles(d,p):
   t=tuple(vs[ix[i+j]]+ns[ix[i+j]] for j in range(3));out.append(min(t,t[1:]+t[:1],t[2:]+t[:2]))
  return sorted(out)
 def main():
- p=argparse.ArgumentParser();p.add_argument('delivered',type=pathlib.Path);p.add_argument('rebuilt',type=pathlib.Path);p.add_argument('--report',type=pathlib.Path,required=True);args=p.parse_args();a=json.loads((args.delivered/'carbine_v1.gltf').read_text());b=json.loads((args.rebuilt/'carbine_v1.gltf').read_text());other={m['name']:m for m in b['meshes']};diff=[];comparisons=0;surface_equal=True
+ p=argparse.ArgumentParser();p.add_argument('delivered',type=pathlib.Path);p.add_argument('rebuilt',type=pathlib.Path);p.add_argument('--report',type=pathlib.Path,required=True);args=p.parse_args();a=json.loads((args.delivered/'carbine_v1.gltf').read_text(encoding="utf-8"));b=json.loads((args.rebuilt/'carbine_v1.gltf').read_text(encoding="utf-8"));other={m['name']:m for m in b['meshes']};diff=[];comparisons=0;surface_equal=True
  for m in a['meshes']:
   assert m['name'] in other and len(m['primitives'])==len(other[m['name']]['primitives'])
   for x,y in zip(m['primitives'],other[m['name']]['primitives']):

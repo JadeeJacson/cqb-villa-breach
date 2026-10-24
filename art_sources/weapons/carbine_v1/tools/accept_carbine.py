@@ -9,7 +9,7 @@ def gate(code,text,marker,minimum):
  return code==0 and len(rows)==1 and int(rows[0][0])>=minimum and int(rows[0][1])==0 and not re.search(r'(?:SCRIPT ERROR|Parse Error|ERROR:|Traceback)',text)
 
 def audit(model,contract):
- d=json.loads(model.read_text());c=json.loads(contract.read_text());assert d['asset']['version']=='2.0'
+ d=json.loads(model.read_text(encoding="utf-8"));c=json.loads(contract.read_text(encoding="utf-8"));assert d['asset']['version']=='2.0'
  assert c['interface_version']=='carbine-v1.0' and c['unit']=='metre'
  buffers=[]
  for b in d['buffers']:
@@ -56,7 +56,7 @@ def main():
   (clean/'project.godot').write_text('config_version=5\n[application]\nconfig/name="Isolated carbine acceptance"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n')
   commands=[('import',[args.godot,'--headless','--path',str(clean),'--import'],None,0),('native',[args.godot,'--headless','--path',str(clean),'res://tests/verify_carbine_asset.tscn','--','--report='+str(args.evidence.resolve()/'native-report.json')],'CARBINE_ASSET_DONE',286),('lab',[args.godot,'--headless','--path',str(clean),'res://tests/verify_carbine_lab.tscn'],'CARBINE_LAB_DONE',25)]
   for label,command,marker,minimum in commands:
-   result=subprocess.run(command,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=180);(args.evidence/(label+'.log')).write_text(result.stdout)
+   result=subprocess.run(command,text=True, encoding="utf-8",stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=180);(args.evidence/(label+'.log')).write_text(result.stdout)
    accepted=gate(result.returncode,result.stdout,marker,minimum) if marker else result.returncode==0 and not re.search(r'ERROR:|SCRIPT ERROR|Parse Error',result.stdout)
    summary[label]={'exit_code':result.returncode,'accepted':accepted,'warning_lines':[line for line in result.stdout.splitlines() if 'WARNING:' in line]};assert accepted,label+' failed; inspect full log'
  (args.evidence/'acceptance.json').write_text(json.dumps(summary,indent=2)+'\n');print('CARBINE_ACCEPTANCE_DONE clean_import=1 native=286/0 lab=25/0')

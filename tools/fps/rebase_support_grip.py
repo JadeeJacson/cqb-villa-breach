@@ -14,4 +14,4 @@ def compose(reference,targets):
   q=m_to_quat(quat_to_m(r/np.linalg.norm(r)).T@quat_to_m(t/np.linalg.norm(t)));q/=np.linalg.norm(q);out[bone]=q.tolist()
  return out
 if __name__=='__main__':
- fixture,src,out=sys.argv[1:];f=json.loads(pathlib.Path(fixture).read_text());data=json.loads(pathlib.Path(src).read_text());data['shapes']['grip_L'].update(compose(f['reference_local_rotations'],f['target_local_rotations']));pathlib.Path(out).write_text(json.dumps(data,indent=1))
+ fixture,src,out=sys.argv[1:];f=json.loads(pathlib.Path(fixture).read_text(encoding="utf-8"));data=json.loads(pathlib.Path(src).read_text(encoding="utf-8"));data['shapes']['grip_L'].update(compose(f['reference_local_rotations'],f['target_local_rotations']));pathlib.Path(out).write_text(json.dumps(data,indent=1))
