@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "authored_port" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/verify_fps_director.gd:235)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/verify_fps_hurt.gd:0)
+ERROR: Failed to load script "res://tests/verify_fps_hurt.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: _make (res://tests/verify_fps_hurt.gd:278)
+          GDScript backtrace (most recent call first):
+              [0] _make (res://tests/verify_fps_hurt.gd:278)
+              [1] t_director (res://tests/verify_fps_hurt.gd:232)
+              [2] _ready (res://tests/verify_fps_hurt.gd:34)
+              [3] t_layer (res://tests/verify_fps_hurt.gd:228)
+SCRIPT ERROR: Invalid access to property or key 'd' on a base object of type 'Nil'.
+          at: t_director (res://tests/verify_fps_hurt.gd:233)
+          GDScript backtrace (most recent call first):
+              [0] t_director (res://tests/verify_fps_hurt.gd:233)
+              [1] _ready (res://tests/verify_fps_hurt.gd:34)
+              [2] t_layer (res://tests/verify_fps_hurt.gd:228)
+[FPS-HURT] checks=45 failed=0

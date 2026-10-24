@@ -1,0 +1,147 @@
+{
+  "checks": 5309,
+  "suites": [
+    {
+      "suite": "UI",
+      "checks": 26,
+      "log": "verify_ui.log",
+      "sha256": "e96fe2557f7b1b2543eda9d770ed84f5b56e0e05a09c92c60d0fbbdbe10bf189"
+    },
+    {
+      "suite": "Training flow",
+      "checks": 27,
+      "log": "villa_round2-verify_training_flow.log",
+      "sha256": "5ea2624f91d386e2271059124968824e2647addf774ea499d4fa3b6d82f538b5"
+    },
+    {
+      "suite": "Training layout",
+      "checks": 146,
+      "log": "villa_round2-verify_training_layout.log",
+      "sha256": "37581c8347704cf8d8193c50bd14879518e42f5233c9de0de9397ccc7ea797c4"
+    },
+    {
+      "suite": "Training briefing",
+      "checks": 291,
+      "log": "villa_round2-verify_training_briefing.log",
+      "sha256": "ee18f2f8370f6925e5481de92c1053652728615d54afa834e93005b577f623fe"
+    },
+    {
+      "suite": "Tactics live",
+      "checks": 33,
+      "log": "villa_round2-verify_training_tactics_live.log",
+      "sha256": "19cdcec78b1b93bb3535b2f42ffa84e5c77b1fb88487cc63e9705bc6a9df89ca"
+    },
+    {
+      "suite": "Throwing live",
+      "checks": 31,
+      "log": "villa_round2-verify_training_throwing_live.log",
+      "sha256": "ec0b55fdad3e309fcef7ccd2a24da6c8f3db8579228b6d1223ff7d76b27ae295"
+    },
+    {
+      "suite": "Buddy basic live",
+      "checks": 63,
+      "log": "villa_round2-verify_training_buddy_live.log",
+      "sha256": "5de31c98fe5ebf50c7c5a2abd2cbdbffcd7558ace00c8a4562e02e5d910d90be"
+    },
+    {
+      "suite": "Buddy doors live",
+      "checks": 72,
+      "log": "villa_round2-verify_training_buddy_door_live.log",
+      "sha256": "5841c90dc010b6bc1b76d22feb75519e4066eb60368a6ccf402b028fd789f970"
+    },
+    {
+      "suite": "Buddy cuff live",
+      "checks": 45,
+      "log": "villa_round2-verify_training_buddy_cuff_live.log",
+      "sha256": "18318ac255af9dc914587d48a332c077a5ec8d9afb79e73d3bcb8ef62148080c"
+    },
+    {
+      "suite": "Tactical replay",
+      "checks": 92,
+      "log": "villa_round2-verify_tactical_replay.log",
+      "sha256": "78d5c5d3398a58bc03afbc07c36413db52de2386dbdc94ceceb9f3fd981c68a3"
+    },
+    {
+      "suite": "Live replay",
+      "checks": 327,
+      "log": "villa_round2-verify_live_replay.log",
+      "sha256": "8bb89d40adefb28f9dbfaedde07c78e4c82b57b05286672eab24efdcbb8fc41b"
+    },
+    {
+      "suite": "Disk session",
+      "checks": 2036,
+      "log": "villa_round2-verify_replay_session.log",
+      "sha256": "e029df8dc48bf09b0f79b0ff3bf866b67ab38a35a0200a0788b80f4cdde7734e"
+    },
+    {
+      "suite": "Library cross-process",
+      "checks": 15,
+      "log": "library-green.log",
+      "sha256": "c0f6c37f1251508f0ad6970b4139a2ae62d003d6548c6ec01a4aaed6bf5ffd75"
+    },
+    {
+      "suite": "Mission launch",
+      "checks": 57,
+      "log": "verify_mission_launch.log",
+      "sha256": "9c8a2b30f07091f2cd3036fc70abac9b613c6f7639334e76b26ac16817706ff2"
+    },
+    {
+      "suite": "M870 action",
+      "checks": 60,
+      "log": "verify_m870_action_machine.log",
+      "sha256": "eb21b92af22a6080916f70cf4ddfc12829880043993575ba4fd8344cfc649177"
+    },
+    {
+      "suite": "FPS director",
+      "checks": 104,
+      "log": "verify_fps_director.log",
+      "sha256": "54324edf76e830506854f485d677a40f0531eec2609575df6283e0f10bd28473"
+    },
+    {
+      "suite": "FPS feel",
+      "checks": 200,
+      "log": "verify_fps_feel.log",
+      "sha256": "8939143b0c95218eac03590e687fa5e69596ada8d536ccbd693072059db34365"
+    },
+    {
+      "suite": "Formal mission",
+      "checks": 88,
+      "log": "villa_round2-verify_full_mission.log",
+      "sha256": "02cdcade17c5656444c3caa7c28d904a17675c461932644d32226eb1283f1224"
+    },
+    {
+      "suite": "Formal flow",
+      "checks": 12,
+      "log": "villa_round2-verify_formal_flow.log",
+      "sha256": "7f93b7b9446b36b4a81ac8e034a1283cdd3e662b5b337a996be5b06ada48d241"
+    },
+    {
+      "suite": "Full routes",
+      "checks": 462,
+      "log": "final-routes/verify_full_routes.log",
+      "sha256": "66e3fc760525547a0cacc3226d368091f4eefdaf28821fc0adb08229042d52dc"
+    },
+    {
+      "suite": "Legacy compatibility serial",
+      "checks": 820,
+      "log": "verify-legacy-serial.log",
+      "sha256": "69acb68401f6ffe853c3777bdcc4a3bf0296c1e7e9a9c8ff9e0739b76a35963d"
+    },
+    {
+      "suite": "Operations compatibility",
+      "checks": 230,
+      "log": "verify_ops-legacy.log",
+      "sha256": "ed1dbe1da6fff1d797d7afd0410908c3fd8cfe42f92dbc9954a6d525b26d4cc2"
+    },
+    {
+      "suite": "Buddy probe",
+      "checks": 72,
+      "log": "probe_buddy-legacy.log",
+      "sha256": "6f478b8528680b8b94d3dfae8f9dd9ed11010a5dfa2a00c1e52bb00ad5131511"
+    }
+  ],
+  "compile_targets": 120,
+  "python_tools": 93,
+  "python_profiles": 8,
+  "scope": "Selected feature/compatibility gates only. Not entire repository or Windows/GPU acceptance."
+}

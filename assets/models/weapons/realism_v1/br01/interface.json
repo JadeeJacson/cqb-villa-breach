@@ -1,0 +1,259 @@
+{
+  "interface_version": "realism-br01-v1",
+  "family": "br01",
+  "unit": "metre",
+  "axes": {
+    "source": "+X right, +Y forward, +Z up",
+    "runtime": "+X right, -Z forward, +Y up"
+  },
+  "origin": "grip-region origin; independent art candidate",
+  "root_transform": "identity / scale 1",
+  "anchors": {
+    "WPN_Grip_R": {
+      "parent": "WPN_Body",
+      "position": [
+        0.022,
+        -0.006,
+        0.018
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Support_L": {
+      "parent": "WPN_Body",
+      "position": [
+        -0.032,
+        0.026,
+        -0.275
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Magwell": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.02,
+        -0.11
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_MagazineSeated": {
+      "parent": "WPN_Body",
+      "position": [
+        0.0,
+        -0.04,
+        -0.11
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_MagazineOut": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        -0.3,
+        -0.11
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Muzzle": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.068,
+        -0.618
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_StockContact": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.033,
+        0.378
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_SightRear": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.153,
+        0.074
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_SightFront": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.153,
+        -0.402
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_MagazineGrip": {
+      "parent": "WPN_Magazine",
+      "position": [
+        -0.024,
+        -0.05,
+        -0.035
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_OpticSocket": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.115,
+        -0.025
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_EjectionPort": {
+      "parent": "WPN_Body",
+      "position": [
+        0.032,
+        0.073,
+        -0.084
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "magazine_installed": [
+    0.0,
+    -0.04,
+    -0.11
+  ],
+  "display_pull_vector": [
+    0,
+    -1,
+    0
+  ],
+  "display_pull_distance": 0.26,
+  "display_path_scope": "game art separation preview only",
+  "mesh_count": 165,
+  "triangles": 30074,
+  "modules": [
+    "core.gltf",
+    "foreend.gltf",
+    "furniture.gltf",
+    "magazine.gltf",
+    "optic.gltf"
+  ],
+  "source_bounds": {
+    "body": {
+      "min": [
+        -0.04349999874830246,
+        -0.3789999783039093,
+        -0.12600000202655792
+      ],
+      "max": [
+        0.039000000804662704,
+        0.6179999709129333,
+        0.1730000078678131
+      ],
+      "size": [
+        0.08249999955296516,
+        0.9969999492168427,
+        0.29900000989437103
+      ]
+    },
+    "magazine_seated": {
+      "min": [
+        -0.019760586321353912,
+        0.07701904326677322,
+        -0.1834999918937683
+      ],
+      "max": [
+        0.019760586321353912,
+        0.23000000417232513,
+        0.03400000184774399
+      ],
+      "size": [
+        0.039521172642707825,
+        0.1529809609055519,
+        0.2174999937415123
+      ]
+    }
+  },
+  "attachment_slots": {
+    "optic": {
+      "anchor": "WPN_OpticSocket",
+      "default": "embedded",
+      "compatible": [
+        "none",
+        "embedded",
+        "sq01_frameless",
+        "sq02_thinframe"
+      ]
+    }
+  },
+  "effects": {
+    "casing_ejection_anchor": "WPN_EjectionPort",
+    "ejection_local_direction": [
+      1,
+      0,
+      0
+    ]
+  },
+  "appearance_notes": "Original black fixed-open-stock rifle with rounded ribbed handguard, long exposed barrel and curved polymer magazine. No copied marks or source textures."
+}

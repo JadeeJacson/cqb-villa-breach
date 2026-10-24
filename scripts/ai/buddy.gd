@@ -36,6 +36,7 @@ const SIGHT_MASK := 1 | 4 | 8 | 64
 ## `_clear_at()`（自救探位）用这一条 —— 挡在他前面的人形确实是要侧身让开的对象。
 const MOVE_MASK := 1 | 2 | 4 | 8
 const Ai = preload("res://scripts/ai/ai_common.gd")
+var _stair_hop := preload("res://scripts/ai/stair_stall_hop.gd").new()
 ## 净空口径又和这两个不同：选点位问的是"这块地有没有墙/家具/门板"，**不含任何角色层**。
 ## 含了 2 的话，玩家站在哪儿哪儿就"不净空"——实测过这条：占区永远选不出点位，只会退回到站圆心。
 ## （1 = 墙/楼板/家具，4 = 门板；见 `level_builder.gd:209` 与 `door.gd:104`）
@@ -101,6 +102,8 @@ var _command_sequence := 0
 var command_action := Order.FOLLOW
 var command_phase := "idle"
 var command_reason := ""
+signal projectile_released(projectile: Throwable)
+
 var _toss_reason := ""
 var _cuff_skipped: Array[int] = []
 
@@ -142,6 +145,7 @@ func _can_command(action: int) -> bool:
 var order := Order.FOLLOW
 const REJOIN_DIST := 3.5            # 跟随模式下最多离开玩家多远还允许停下开火
 var is_dead := false
+var _body_pose_tween: Tween
 var hp := 120.0
 var is_downed := false            # 血打空了先躺在地上，来得及救就还活着
 var bleed_left := 0.0             # 倒地之后还剩多少时间
@@ -377,7 +381,18 @@ func _physics_process(delta: float) -> void:
     if not is_dead and not is_downed:
         _update_gun_aim(delta)
     _update_rig(delta) # fixed-step skin, hitboxes and actual visual sight direction
-    if is_dead or is_downed or _player == null or not is_instance_valid(_player):
+    if is_dead:
+        return
+    if is_downed:
+        # A hit during stair recovery must not pin the living capsule in air.
+        # No navigation/forward drive while downed; keep real gravity/contact.
+        if not is_on_floor():
+            velocity.x = 0.0
+            velocity.z = 0.0
+            velocity.y -= GRAVITY * delta
+            move_and_slide()
+        return
+    if _player == null or not is_instance_valid(_player):
         return
     if not _stocked and _player.weapon_mgr != null:
         # 投掷物按玩家携带量的两倍配（制作人的第 8 条）：他是前锋，闪光是主要工具。
@@ -959,6 +974,8 @@ func _toss_through(d: Door, kind: String) -> bool:
     t.launch_dir = into.normalized() * 4.5 + Vector3.UP * 1.1
     Effects.root().add_child(t)
     t.global_position = at + Vector3.DOWN * 0.25
+    # Identity-bearing notification after inventory and physical entity exist.
+    projectile_released.emit(t)
     AudioManager.play_3d("reload_click", global_position, -12.0, 1.3, 12.0)
     # 撒手前先喊一声：队友、玩家、敌人都该有这个反应窗
     AudioManager.play_3d("voice_contact", global_position, -6.0, randf_range(0.95, 1.05), 22.0)
@@ -987,6 +1004,7 @@ func _yield_side(dir: Vector3) -> float:
 
 func _move_nav(speed: float, delta: float) -> void:
     if _door_retreat_left > 0.0:
+        _stair_hop.pause()
         _door_retreat_left = maxf(0.0,_door_retreat_left-delta)
         if not Ai.step_door_retreat(self,_door_retreat_dir,_door_retreat_origin,speed,delta):
             _door_retreat_left = 0.0
@@ -1028,6 +1046,15 @@ func _move_nav(speed: float, delta: float) -> void:
     if us["has_override"]:
         want = us["want_override"]
 
+    var hop: Dictionary = _stair_hop.step(self, dir, speed, delta, not is_dead and not is_downed)
+    if hop.active:
+        want = hop.want
+    if hop.launch:
+        velocity.y = _stair_hop.JUMP_SPEED
+        _unstuck = 0.0
+        _stuck_total = 0.0
+        _avoid_stall = 0.0
+
     velocity.x = want.x
     velocity.z = want.z
     velocity.y -= GRAVITY * delta
@@ -1061,6 +1088,7 @@ func _clear_at(from: Vector3, side: Vector3) -> float:
 
 
 func _decelerate(delta: float) -> void:
+    _stair_hop.pause()
     # 不往哪走了就把「想去」一起清掉：nav.velocity 留着上一帧的方向，
     # 站着等玩家的队友会在观察账里被读成「想走却走不动」的冻住（实测 2.63s 就是这么来的）
     _nav.velocity = Vector3.ZERO
@@ -1204,6 +1232,8 @@ func damage(amount: float, from_pos: Vector3) -> void:
 
 ## 血打空不是当场牺牲：先躺在地上呼救，来不来得及救看玩家
 func _go_down() -> void:
+    _stair_hop.pause()
+    var falling_y := velocity.y if not is_on_floor() else 0.0
     _command_end("failed", "buddy_downed")
     is_downed = true
     hp = 0.0
@@ -1219,7 +1249,7 @@ func _go_down() -> void:
     _nav.velocity = Vector3.ZERO
     # 判定层**留着**：躺在地上的他也得挡住门板（Door.doorway_occupied 靠这一层拒绝关门），
     # 不再被敌人当目标由 enemy.gd 的 _is_downed 负责；玩家打到他按流血加速惩罚
-    velocity = Vector3.ZERO
+    velocity = Vector3(0.0, falling_y, 0.0)
     AudioManager.play_2d("buddy_down", -4.0)
     _fall()
 
@@ -1238,6 +1268,7 @@ func _tick_downed(delta: float) -> void:
 func revive() -> void:
     if is_dead:
         return
+    _stair_hop.pause()
     is_downed = false
     bleed_left = 0.0
     hp = REVIVE_HP
@@ -1259,14 +1290,21 @@ func revive() -> void:
     collision_mask = 1 | 4 | 8
     AudioManager.play_2d("buddy_ack", -6.0)
     _rig.set_pose_named("relaxed")
+    if is_instance_valid(_body_pose_tween):_body_pose_tween.kill()
     var tw := create_tween()
+    _body_pose_tween=tw
     tw.set_parallel(true)
     tw.tween_property(_visual, "rotation:x", 0.0, 0.35)
     tw.tween_property(_visual, "position:y", 0.0, 0.35)
 
 
 func _die() -> void:
+    if is_dead:return
+    _stair_hop.pause()
     _command_end("failed", "buddy_dead")
+    if is_instance_valid(_body_pose_tween):_body_pose_tween.kill()
+    var hit_position:=_rig.point_of("Chest")
+    var presented:bool=_rig.present_death(hit_position,-global_basis.z,"torso",false,hash(str(get_path())+":bleedout"))
     is_dead = true
     is_downed = false
     _nav.avoidance_enabled = false
@@ -1274,13 +1312,15 @@ func _die() -> void:
     collision_mask = 0
     velocity = Vector3.ZERO
     AudioManager.play_2d("buddy_down", -4.0)
-    _fall()
+    if not presented:_fall()
 
 
 func _fall() -> void:
     # 先摆姿势再转根节点：手足收拢，倒下时不像一根棍子
     _rig.set_pose_named("downed")
+    if is_instance_valid(_body_pose_tween):_body_pose_tween.kill()
     var tw := create_tween()
+    _body_pose_tween=tw
     tw.set_parallel(true)
     tw.tween_property(_visual, "rotation:x", deg_to_rad(-90), 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
     # 与 `enemy.gd._die()` 同口径抬半个身位（审查遗留 #4）：这里原来写 -0.72 往下压，

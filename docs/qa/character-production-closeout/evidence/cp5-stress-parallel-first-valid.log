@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PRODUCTION_STRESS_CASE {"default_ttl_seconds":120,"handoff":{"max_ms":22.373,"p50_ms":13.809,"p95_ms":18.042,"samples":8},"memory_after_world_free":88262708,"memory_before":103597054,"memory_peak":109238690,"nodes_after_world_free":13,"nodes_before":759,"nodes_peak":1154,"peak_active":8,"peak_kits":8,"physics_engine_monitor":{"max_ms":136.473,"p50_ms":136.473,"p95_ms":136.473,"samples":600},"profile":"Linux headless sandbox; no rendering, not Windows/4060 certification","remaining_owned":0,"requested":8,"same_tick_handoff_total_ms":118.968,"wall_interval_including_scheduling":{"max_ms":24.477,"p50_ms":0.122,"p95_ms":11.91,"samples":600}}
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PRODUCTION_STRESS_CASE {"default_ttl_seconds":120,"handoff":{"max_ms":12.554,"p50_ms":11.01,"p95_ms":12.282,"samples":16},"memory_after_world_free":89891520,"memory_before":112288202,"memory_peak":117326978,"nodes_after_world_free":13,"nodes_before":1504,"nodes_peak":1995,"peak_active":12,"peak_kits":12,"physics_engine_monitor":{"max_ms":199.42,"p50_ms":16.564,"p95_ms":199.42,"samples":600},"profile":"Linux headless sandbox; no rendering, not Windows/4060 certification","remaining_owned":0,"requested":16,"same_tick_handoff_total_ms":183.036,"wall_interval_including_scheduling":{"max_ms":36.081,"p50_ms":0.191,"p95_ms":9.294,"samples":600}}
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PRODUCTION_STRESS_CASE {"default_ttl_seconds":120,"handoff":{"max_ms":13.107,"p50_ms":11.92,"p95_ms":12.32,"samples":24},"memory_after_world_free":91149208,"memory_before":119126386,"memory_peak":121993734,"nodes_after_world_free":13,"nodes_before":2248,"nodes_peak":2591,"peak_active":12,"peak_kits":12,"physics_engine_monitor":{"max_ms":302.288,"p50_ms":36.694,"p95_ms":302.288,"samples":600},"profile":"Linux headless sandbox; no rendering, not Windows/4060 certification","remaining_owned":0,"requested":24,"same_tick_handoff_total_ms":280.657,"wall_interval_including_scheduling":{"max_ms":37.254,"p50_ms":0.209,"p95_ms":10.539,"samples":600}}
+PRODUCTION_DEATH_STRESS_DONE checks=63 failures=0

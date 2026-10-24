@@ -1,0 +1,51 @@
+test_duplicate_marker (test_hitbox_lifecycle_gate.HitboxGateTests.test_duplicate_marker) ... ok
+test_engine_error_even_with_success_marker (test_hitbox_lifecycle_gate.HitboxGateTests.test_engine_error_even_with_success_marker) ... ok
+test_exit_nonzero_even_with_success_marker (test_hitbox_lifecycle_gate.HitboxGateTests.test_exit_nonzero_even_with_success_marker) ... ok
+test_failed_check (test_hitbox_lifecycle_gate.HitboxGateTests.test_failed_check) ... ok
+test_missing_marker (test_hitbox_lifecycle_gate.HitboxGateTests.test_missing_marker) ... ok
+test_partial_completion (test_hitbox_lifecycle_gate.HitboxGateTests.test_partial_completion) ... ok
+test_real_success_format (test_hitbox_lifecycle_gate.HitboxGateTests.test_real_success_format) ... ok
+test_unexpected_coverage (test_hitbox_lifecycle_gate.HitboxGateTests.test_unexpected_coverage) ... ok
+test_fixture_uses_actual_method_body (test_mission_launch_gate.LaunchGateTests.test_fixture_uses_actual_method_body) ... ok
+test_partial_fixture_never_green (test_mission_launch_gate.LaunchGateTests.test_partial_fixture_never_green) ... ok
+test_ready_snapshot_precedes_world_build (test_mission_launch_gate.LaunchGateTests.test_ready_snapshot_precedes_world_build) ... ok
+test_reject_partial_duplicate_error_nonzero_timeout (test_mission_launch_gate.LaunchGateTests.test_reject_partial_duplicate_error_nonzero_timeout) ... ok
+test_suite_registered (test_mission_launch_gate.LaunchGateTests.test_suite_registered) ... ok
+test_valid_suite (test_mission_launch_gate.LaunchGateTests.test_valid_suite) ... ok
+test_complete_success (test_regression_runner.GateTests.test_complete_success) ... ok
+test_duplicate_completion_is_failure (test_regression_runner.GateTests.test_duplicate_completion_is_failure) ... ok
+test_failed_assertion (test_regression_runner.GateTests.test_failed_assertion) ... ok
+test_failure_line_cannot_be_erased_by_summary (test_regression_runner.GateTests.test_failure_line_cannot_be_erased_by_summary) ... ok
+test_lost_coverage_is_failure (test_regression_runner.GateTests.test_lost_coverage_is_failure) ... ok
+test_missing_completion_is_failure (test_regression_runner.GateTests.test_missing_completion_is_failure) ... ok
+test_navigation_readiness_complete_protocol (test_regression_runner.GateTests.test_navigation_readiness_complete_protocol) ... ok
+test_navigation_readiness_error_not_hidden_by_green_marker (test_regression_runner.GateTests.test_navigation_readiness_error_not_hidden_by_green_marker) ... ok
+test_navigation_readiness_missing_completion (test_regression_runner.GateTests.test_navigation_readiness_missing_completion) ... ok
+test_navigation_readiness_missing_coverage (test_regression_runner.GateTests.test_navigation_readiness_missing_coverage) ... ok
+test_nonzero_exit_even_with_green_summary (test_regression_runner.GateTests.test_nonzero_exit_even_with_green_summary) ... ok
+test_old_verify_coverage_is_not_current_coverage (test_regression_runner.GateTests.test_old_verify_coverage_is_not_current_coverage) ... ok
+test_timeout_even_with_green_summary (test_regression_runner.GateTests.test_timeout_even_with_green_summary) ... ok
+test_warnings_are_reported_separately (test_regression_runner.GateTests.test_warnings_are_reported_separately) ... ok
+test_zero_exit_parse_error_is_failure (test_regression_runner.GateTests.test_zero_exit_parse_error_is_failure) ... ok
+test_zero_exit_script_error_is_failure (test_regression_runner.GateTests.test_zero_exit_script_error_is_failure) ... ok
+test_dirty_source_rejected (test_windows_build.WindowsBuildTests.test_dirty_source_rejected) ... ok
+test_engine_errors_override_exit_zero (test_windows_build.WindowsBuildTests.test_engine_errors_override_exit_zero) ... ok
+test_missing_project_records_failure_not_success (test_windows_build.WindowsBuildTests.test_missing_project_records_failure_not_success) ... ok
+test_missing_templates_fail_before_staging (test_windows_build.WindowsBuildTests.test_missing_templates_fail_before_staging) ... ok
+test_output_inside_project_rejected (test_windows_build.WindowsBuildTests.test_output_inside_project_rejected) ... ok
+test_presets_keep_web_and_add_windows (test_windows_build.WindowsBuildTests.test_presets_keep_web_and_add_windows) ... ok
+test_reconstructed_directory_not_release_source (test_windows_build.WindowsBuildTests.test_reconstructed_directory_not_release_source) ... ok
+test_reject_corrupt_headers_and_missing_pack (test_windows_build.WindowsBuildTests.test_reject_corrupt_headers_and_missing_pack) ... ok
+test_reject_invalid_preset (test_windows_build.WindowsBuildTests.test_reject_invalid_preset) ... ok
+test_reject_missing_truncated_and_symlink (test_windows_build.WindowsBuildTests.test_reject_missing_truncated_and_symlink) ... ok
+test_stale_output_rejected (test_windows_build.WindowsBuildTests.test_stale_output_rejected) ... ok
+test_symlink_template_rejected (test_windows_build.WindowsBuildTests.test_symlink_template_rejected) ... ok
+test_template_isolation_copies_both_and_hashes (test_windows_build.WindowsBuildTests.test_template_isolation_copies_both_and_hashes) ... ok
+test_timeout_is_failure (test_windows_build.WindowsBuildTests.test_timeout_is_failure) ... ok
+test_valid_synthetic_header (test_windows_build.WindowsBuildTests.test_valid_synthetic_header) ... ok
+test_warnings_retained (test_windows_build.WindowsBuildTests.test_warnings_retained) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.017s
+
+OK

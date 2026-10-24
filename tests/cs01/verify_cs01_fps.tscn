@@ -1,0 +1,4 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://tests/cs01/verify_cs01_fps.gd" id="1"]
+[node name="CS01FpsRegression" type="Node"]
+script = ExtResource("1")

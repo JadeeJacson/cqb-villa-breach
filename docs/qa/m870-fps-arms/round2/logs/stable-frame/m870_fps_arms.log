@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FpsDirector: GDQuest 参照层 开
+TWIST_JUMP draw t=0.05 bone=lowerarm02.R deg=54.1163444817096 twist={ "R": { "before_rad": -4.18975322700419, "after_rad": -0.29328575128181, "wrist_shift_m": 0.00000132519835 }, "L": { "before_rad": -2.19822279587697, "after_rad": -0.15387513469817, "wrist_shift_m": 0.00000189707646 } } goals={ "R": [X: (0.967652, 0.212254, -0.136374), Y: (-0.104688, -0.154, -0.982509), Z: (-0.229543, 0.965004, -0.126798), O: (0.194193, 1.196487, -0.367343)], "L": [X: (-0.192607, 0.941636, -0.276087), Y: (0.818905, -0.000773, -0.573929), Z: (-0.540646, -0.336631, -0.770961), O: (0.127576, 1.040173, -0.740919)] }
+OPTIC_SCREEN (640.0, 360.0) center=(640.0, 360.0) aperture=(-0.0, 0.0, -0.60356)
+[FAIL] forearm rotation step under 45deg at 60Hz within actions: 54.1163444817096
+M870_METRICS contact_m=0.00022469801479 wrist_step_m=0.49739864468575 forearm_step_deg=54.1163444817096 nearest_source_depth_m=0.06753925234079
+M870_PHASE_STEPS { "draw": 0.49739864468575, "idle": 0.0629014223814, "fire": 0.02008651010692, "load_begin": 0.04172618314624, "shell": 0.06089421361685, "load_end": 0.02970307692885, "pump": 0.00615457817912, "inspect": 0.01741679571569, "interact": 0.02020210400224, "throw": 0.07623562216759, "melee": 0.04150635376573 }
+[FAIL] ALL samples forearm continuity under 45deg: 54.1163444817096
+M870_FINAL_METRICS contact_m=0.00022469801479 forearm_step_deg=54.1163444817096
+TWIST_JUMP melee t=0.15 bone=lowerarm01.L deg=58.7685240452924 twist={ "R": { "before_rad": -3.86798079385675, "after_rad": -6.55394493289165, "wrist_shift_m": 0.00000138356302 }, "L": { "before_rad": -3.88586997640607, "after_rad": -6.55519583699106, "wrist_shift_m": 0.0000021950782 } } goals={ "R": [X: (0.863985, -0.500864, -0.051624), Y: (0.096649, 0.265586, -0.959231), Z: (0.494155, 0.823772, 0.27787), O: (0.169293, 1.393226, -0.421395)], "L": [X: (0.546511, 0.827075, 0.131427), Y: (0.741046, -0.404501, -0.535939), Z: (-0.390099, 0.39029, -0.833964), O: (0.089339, 1.447054, -0.717872)] }
+M870_PINCH { "before_pad_gap_m": 0.06542614847422, "pad_gap_m": 0.01827494055033, "bones": 6, "rotation_only": true }
+[FAIL] all round2 cases retain original 45-degree continuity gate: 58.7685240452924
+M870_FPS_ARMS_DONE checks=1624 failed=3
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

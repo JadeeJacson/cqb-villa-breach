@@ -562,10 +562,16 @@ func _process(delta: float) -> void:
     # 弹药 / 投掷物 / 武器
     var w := player.weapon_mgr.current()
     if w != null:
-        _ammo_big.text = str(w.ammo_in_mag)
-        var reserve := int(w.call("reserve_rounds"))
-        _ammo_reserve.text = "/ " + str(reserve)
-        _tint_ammo(w.ammo_in_mag, w.data, reserve)
+        if w.data.model_kind == "knife":
+            _ammo_big.text = "—"
+            _ammo_reserve.text = ""
+            _tint(_ammo_big, Ui.INK)
+            _ammo_big.modulate.a = 1.0
+        else:
+            _ammo_big.text = str(w.ammo_in_mag)
+            var reserve := int(w.call("reserve_rounds"))
+            _ammo_reserve.text = "/ " + str(reserve)
+            _tint_ammo(w.ammo_in_mag, w.data, reserve)
         # 配件写进名字里：抑制器与倍镜都有代价，玩家得知道自己今天多吵
         var tag := ""
         if w.data.suppressed:
@@ -873,5 +879,6 @@ func _on_throw_changed(kind: String, phase: String, reason: String) -> void:
     var reasons := {"no_ammo": "弹药不足", "weapon_busy": "武器操作中", "scene_not_ready": "场景未就绪",
         "no_release_clearance": "出手空间不足", "player_dead": "玩家倒地"}
     if phase == "prepare": notify(label + " · 拔销")
+    elif phase == "release": notify(label + " · 已出手")
     elif phase in ["failed", "rejected"]:
         notify(label + " · " + String(reasons.get(reason, reason)), true)

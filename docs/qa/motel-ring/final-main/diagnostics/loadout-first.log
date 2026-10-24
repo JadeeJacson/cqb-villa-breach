@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FpsDirector: GDQuest 参照层 开
+[MOTEL-LOADOUT] default_four_slots: true <null>
+[MOTEL-LOADOUT] default_production_director: true <null>
+[MOTEL-LOADOUT] slot0_switch_committed: true <null>
+[MOTEL-LOADOUT] slot0_expected_ownership: true true
+[MOTEL-LOADOUT] slot0_calibrated_fov: true 75.0
+[MOTEL-LOADOUT] slot0_native_view_ready: true <null>
+[MOTEL-LOADOUT] slot0_legacy_model_hidden: true <null>
+[MOTEL-LOADOUT] slot0_real_ads: true 1.0
+[MOTEL-LOADOUT] slot0_real_ammunition_spent: true { "before": 30, "after": 26 }
+[MOTEL-LOADOUT] slot1_switch_committed: true <null>
+[MOTEL-LOADOUT] slot1_expected_ownership: true false
+[MOTEL-LOADOUT] slot1_calibrated_fov: true 50.0
+[MOTEL-LOADOUT] shotgun_real_imported_model: true <null>
+[MOTEL-LOADOUT] slot2_switch_committed: true <null>
+[MOTEL-LOADOUT] slot2_expected_ownership: true true
+[MOTEL-LOADOUT] slot2_calibrated_fov: false 68.0
+[MOTEL-LOADOUT] slot2_native_view_ready: true <null>
+[MOTEL-LOADOUT] slot2_legacy_model_hidden: true <null>
+[MOTEL-LOADOUT] slot2_real_ads: true 1.0
+[MOTEL-LOADOUT] slot2_real_ammunition_spent: true { "before": 17, "after": 16 }
+[MOTEL-LOADOUT] slot3_switch_committed: true <null>
+[MOTEL-LOADOUT] slot3_expected_ownership: true true
+[MOTEL-LOADOUT] slot3_calibrated_fov: false 72.0
+[MOTEL-LOADOUT] slot3_native_view_ready: true <null>
+[MOTEL-LOADOUT] slot3_legacy_model_hidden: true <null>
+[MOTEL-LOADOUT] knife_has_no_fake_ammo_or_optics: true <null>
+[MOTEL-LOADOUT] slot0_switch_committed: true <null>
+[MOTEL-LOADOUT] slot0_expected_ownership: true true
+[MOTEL-LOADOUT] slot0_calibrated_fov: true 75.0
+[MOTEL-LOADOUT] slot0_native_view_ready: true <null>
+[MOTEL-LOADOUT] slot0_legacy_model_hidden: true <null>
+[MOTEL-LOADOUT] slot0_real_ads: true 1.0
+[MOTEL-LOADOUT] slot0_real_ammunition_spent: true { "before": 26, "after": 22 }
+[MOTEL-LOADOUT] native_audio_playbacks_retired: true <null>
+[MOTEL-LOADOUT-COMPLETE] checks=34 failures=2

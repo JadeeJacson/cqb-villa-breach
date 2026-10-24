@@ -8,6 +8,7 @@ const PerfProbe = preload("res://scripts/ui/perf_probe.gd")
 ## 图外兜底：掉出地图的人（含 AI）捞回最后一次踩实的位置，见该文件头注明所以
 const LegacyNavigationReady = preload("res://scripts/world/legacy_navigation_ready.gd")
 const WorldNet = preload("res://scripts/world/world_net.gd")
+const MissionLaunch = preload("res://scripts/flow/mission_launch.gd")
 
 enum Mode { MENU, RUNNING, PAUSED, OVER }
 
@@ -31,16 +32,30 @@ var hostage_count := 0
 var evidence_count := 0
 var level_ready := false         # bake+spawn 全部走完（verify 等它，别数半建成场景）
 var _menu_time := 0.0
+var _prepared_config: Dictionary = {}
+var _launch_pending := false
+var live_replay: Node
 
 
 func _ready() -> void:
     level_ready = false
+    # Opt-in native mall launcher; default villa selection and saved settings stay untouched.
+    if "--mall" in OS.get_cmdline_user_args() and not Engine.has_meta("mall_cli_consumed"):
+        Engine.set_meta("mall_cli_consumed",true)
+        GameState.mission = 3
+    if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args():
+        Engine.set_meta("mall_reset_launch",true)
+        Engine.set_meta("mall_reset_show_menu",not GameState.auto_start and not "--auto" in OS.get_cmdline_user_args())
+        GameState.auto_start = false
+        get_tree().change_scene_to_file.call_deferred("res://scenes/dev/mall_reset.tscn")
+        return
+    _prepared_config = _mission_config()
     # 不设置 PROCESS_MODE_ALWAYS：暂停必须真的冻住敌人、玩家与计时
     if GameState.fullscreen:
         get_window().mode = Window.MODE_FULLSCREEN
 
     # 1. 世界
-    map = Missions.runtime_builder(GameState.mission)
+    map = get_meta("mission_builder", Missions.runtime_builder(GameState.mission))
     if map.has_method("initialize"):
         var built: Dictionary = await map.initialize(self)
         if not built.ok:
@@ -70,8 +85,8 @@ func _ready() -> void:
                 return
     # 布点只问行动表要一张「这一局开局留几个人」的排布：守点局只留一半（另一半靠增援送进来），
     # 突袭局留四分之三（对手是时间不是人数），清剿行返回的就是 GameState.diff_cfg() 本身
-    enemy_count = map.spawn_enemies(self, GameState.pending_seed,
-            Scenarios.initial_plan(GameState.diff_cfg(), GameState.mission, GameState.op))
+    var initial_plan:Dictionary=GameState.diff_cfg() if map.has_method("initial_plan_for") else Scenarios.initial_plan(GameState.diff_cfg(), GameState.mission, GameState.op)
+    enemy_count = map.spawn_enemies(self, GameState.pending_seed,initial_plan)
     # 收工账按「场上实际有几名嫌犯」记，而不是 builder 的返回值：商场的卡车司机是 build() 时
     # 另挂的第 19 个 Enemy，不在 spawn_enemies 的返回数里 —— 于是打死司机也计入"已处理"，
     # 18 个名额满了就提前判胜，场上还站着一个活人（清剿局实测可复现）。
@@ -118,13 +133,26 @@ func _ready() -> void:
     menu = MainMenu.new()
     add_child(menu)
 
+    menu.replay_library_requested.connect(func() -> void:
+        get_tree().paused = false
+        if get_tree().change_scene_to_file("res://scenes/replay/replay_library.tscn") != OK:
+            push_error("Cannot open replay library"))
     menu.start_requested.connect(_on_menu_start)
+    menu.training_requested.connect(func() -> void:
+        get_tree().paused = false
+        if get_tree().change_scene_to_file("res://scenes/flow/training.tscn") != OK:
+            push_error("Cannot open production training"))
     menu.quit_requested.connect(AudioManager.request_quit)
     menu.environment_requested.connect(func() -> void:
         get_tree().paused = false
         var error: Error = get_tree().change_scene_to_file("res://scenes/dev/villa_art_slice.tscn")
         if error != OK:
             push_error("Cannot open furnished villa preview"))
+    menu.motel_requested.connect(func() -> void:
+        get_tree().paused = false
+        var error: Error = get_tree().change_scene_to_file("res://scenes/dev/motel_ring_select.tscn")
+        if error != OK:
+            push_error("Cannot open rebuilt motel selection"))
     menu.labs_requested.connect(func() -> void:
         get_tree().paused = false
         Engine.set_meta("lab_hub_from_game", true)
@@ -169,7 +197,8 @@ func _process(delta: float) -> void:
 func _enter_menu() -> void:
     mode = Mode.MENU
     GameState.daily_mode = false
-    GameState.pending_seed = randi()
+    # Keep the seed that actually built/spawned this world. Retry/menu entry
+    # already choose a new seed before reloading; rerolling here breaks identity.
     menu_cam = Camera3D.new()
     menu_cam.fov = 62.0
     add_child(menu_cam)
@@ -177,20 +206,62 @@ func _enter_menu() -> void:
     Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 
+func _mission_config() -> Dictionary:
+    return MissionLaunch.capture(GameState.mission, GameState.op, GameState.difficulty,
+        GameState.level_variant, GameState.pending_seed)
+
+
+func _reload_for_launch() -> void:
+    GameState.auto_start = true
+    var error: Error = get_tree().reload_current_scene()
+    if error != OK:
+        GameState.auto_start = false
+        _launch_pending = false
+        menu.visible = false
+        _show_build_failure("launch_reload: " + str(error))
+
+
 func _on_menu_start(daily: bool) -> void:
+    var route: String = MissionLaunch.decide(_prepared_config, _mission_config(),
+        level_ready, mode == Mode.MENU, _launch_pending, daily)
+    if route == MissionLaunch.REJECT:
+        return
+    _launch_pending = true
     AudioManager.play_2d("ui_click")
+    if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args():
+        GameState.daily_mode = daily
+        GameState.daily_seed = int(Time.get_date_string_from_system().replace("-","")) if daily else 0
+        GameState.pending_seed = GameState.daily_seed if daily else randi()
+        Engine.set_meta("mall_reset_launch",true)
+        Engine.set_meta("mall_reset_daily",Time.get_date_string_from_system() if daily else "")
+        get_tree().change_scene_to_file("res://scenes/dev/mall_reset.tscn")
+        return
+    GameState.daily_mode = daily
     if daily:
-        GameState.daily_mode = true
         GameState.daily_seed = int(Time.get_date_string_from_system().replace("-", ""))
         GameState.pending_seed = GameState.daily_seed
-        GameState.auto_start = true
-        get_tree().reload_current_scene()
+    if route == MissionLaunch.REBUILD:
+        _reload_for_launch()
     else:
         _start_run()
 
 
 func _start_run() -> void:
+    if not level_ready or mode != Mode.MENU:
+        return
+    # Also protect direct/automation callers; a menu selection is not a rebuild.
+    if MissionLaunch.requires_rebuild(_prepared_config, _mission_config()):
+        _launch_pending = true
+        _reload_for_launch()
+        return
     mode = Mode.RUNNING
+    # Actual pose collection currently costs milliseconds on CPU. Explicit
+    # opt-in until the production budget is met; never tax every normal mission.
+    if Engine.get_meta("cqb_live_replay_enabled", false):
+        live_replay = (preload("res://scripts/replay/live_replay.gd").new() if Engine.get_meta("cqb_replay_legacy_detail", false) else preload("res://scripts/replay/tactical_replay.gd").new())
+        live_replay.name = "LiveReplay"
+        add_child(live_replay)
+        results.replay_requested.connect(live_replay.open)
     if menu_cam != null:
         menu_cam.queue_free()
         menu_cam = null
@@ -198,6 +269,9 @@ func _start_run() -> void:
 
     player = Player.new()
     add_child(player)
+    # Map-owned camera settings: legacy maps retain Player defaults.
+    if map.has_method("configure_player"):
+        map.configure_player(player)
     # 入口点：别墅 / 北仓直接读 const 字段；商场图走 get_player_entry()
     # 暴露两入口随机（plan §2.2.1）—— 其他两张图没有这两个方法也不会出问题，
     # 因为 Object 资源查 get_player_entry() 不存在时返回 null，map.get() 兜底。

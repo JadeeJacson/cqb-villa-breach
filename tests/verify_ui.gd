@@ -36,6 +36,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
+    await _audit_nonvisual_nodes()
     await _screen_menu()
     await _screen_hud()
     await _screen_pause()
@@ -43,6 +44,30 @@ func _run() -> void:
     _restore_save()
     print("[UI-TEST] 通过 %d / 共 %d，失败 %d" % [_checks - _errors, _checks, _errors])
     AudioManager.request_quit(_errors)
+
+
+func _audit_nonvisual_nodes() -> void:
+    var root := Node.new()
+    add_child(root)
+    var timer := Timer.new()
+    root.add_child(timer)
+    var visible_label := Ui.label(timer, "VISIBLE DESCENDANT", 20, Ui.INK,
+        Vector2(1278, 0), Vector2(8, 8))
+    var hidden := Control.new()
+    hidden.visible = false
+    root.add_child(hidden)
+    Ui.label(hidden, "HIDDEN DESCENDANT", 20, Ui.INK, Vector2(1278, 0), Vector2(8, 8))
+    await _settle()
+    var report := Ui.audit(root, Ui.FRAME, false)
+    _ok(not report.is_empty(), "Timer与普通Node不终止审计，仍量测可见后代")
+    var found_visible := false
+    var found_hidden := false
+    for row in report:
+        found_visible = found_visible or row.contains(visible_label.text.left(18))
+        found_hidden = found_hidden or row.contains("HIDDEN DESCENDANT")
+    _ok(found_visible, "非视觉节点下的文字仍参与越界检查")
+    _ok(not found_hidden, "隐藏CanvasItem子树仍跳过")
+    root.free()
 
 
 # ============================================================
@@ -64,10 +89,21 @@ func _screen_menu() -> void:
     add_child(mm)
     await _settle()
     _audit("主菜单", mm)
+    var entries: Array[Control] = []
+    for c in _controls_of(mm):
+        if c is BaseButton and c.is_visible_in_tree(): entries.append(c)
+    var overlaps := 0
+    for i in entries.size():
+        for j in range(i + 1, entries.size()):
+            if entries[i].get_global_rect().intersects(entries[j].get_global_rect()): overlaps += 1
+    _ok(overlaps == 0, "主线地图、训练与回放入口没有按钮重叠（%d）" % overlaps)
 
     mm._help_panel.visible = true
     await _settle()
     _audit("操作说明面板", mm._help_panel)
+    for entry in entries:
+        if entry is Button and entry.text == "已保存回放":
+            _ok(not entry.is_visible_in_tree(), "面板展开时回放库入口隐藏")
 
     mm._refresh_loadout()
     mm._loadout_panel.visible = true

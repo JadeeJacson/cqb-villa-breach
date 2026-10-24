@@ -1,0 +1,19 @@
+--- main/turn_in_place.gd
++++ candidate/turn_in_place.gd
+@@ -76,6 +76,16 @@
+     hip_yaw=lerp_angle(hip_yaw,hip_target,1.0-exp(-delta*10.0))
+     var pelvis:=sk.find_bone("pelvis")
+     var relative:=angle_difference(root_yaw,hip_yaw)
++    # Animation pelvis has a horizontal stance offset (especially crouched).
++    # Feet and pelvis yaw follow the stepped presentation heading, so the
++    # pelvis position must use the SAME heading, not the authoritative root's
++    # instant180 command. Otherwise the body teleports across planted feet.
++    var world_pelvis:Vector3=sk.to_global(sk.get_bone_global_pose(pelvis).origin)
++    var followed:Vector3=root.origin+Basis(Vector3.UP,relative)*(world_pelvis-root.origin)
++    var parent:=sk.get_bone_parent(pelvis)
++    var parent_pose:Transform3D=sk.get_bone_global_pose(parent) if parent>=0 else Transform3D.IDENTITY
++    sk.set_bone_pose_position(pelvis,parent_pose.affine_inverse()*sk.to_local(followed))
++    sk.force_update_all_bone_transforms()
+     S.set_global_basis(sk,pelvis,Basis(Vector3.UP,relative)*sk.get_bone_global_pose(pelvis).basis)
+     # Weight is supported over the planted leg, not a rigid rotating mannequin.
+     if swing!="":

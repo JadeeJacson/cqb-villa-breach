@@ -1,0 +1,269 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 24.2.6 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[FULL-OK] actual furnished mission ready
+[FULL-OK] live production capture active: 
+[FULL-OK] actual character skeleton recorded: Villa_0
+[FULL-OK] bounded actual actor payload: Villa_0
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] actual character skeleton recorded: Villa_1
+[FULL-OK] bounded actual actor payload: Villa_1
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] actual character skeleton recorded: Villa_2
+[FULL-OK] bounded actual actor payload: Villa_2
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] actual character skeleton recorded: Villa_3
+[FULL-OK] bounded actual actor payload: Villa_3
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] actual character skeleton recorded: Villa_4
+[FULL-OK] bounded actual actor payload: Villa_4
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] actual character skeleton recorded: Villa_5
+[FULL-OK] bounded actual actor payload: Villa_5
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] actual character skeleton recorded: Villa_6
+[FULL-OK] bounded actual actor payload: Villa_6
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] actual character skeleton recorded: Villa_7
+[FULL-OK] bounded actual actor payload: Villa_7
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] actual character skeleton recorded: Villa_8
+[FULL-OK] bounded actual actor payload: Villa_8
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] actual character skeleton recorded: @CharacterBody3D@2295
+[FULL-OK] bounded actual actor payload: @CharacterBody3D@2295
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] actual character skeleton recorded: @CharacterBody3D@2003
+[FULL-OK] bounded actual actor payload: @CharacterBody3D@2003
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] actual character skeleton recorded: @CharacterBody3D@2058
+[FULL-OK] bounded actual actor payload: @CharacterBody3D@2058
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: @Node3D@120
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: service_front
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: service_dining_kitchen
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: service_kitchen_hall
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: service_kitchen_garage
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: service_side
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: service_hall_utility
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: service_rear
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_living_hall
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_hall_courtyard
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_hall_study
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_hall_storage
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_study_yard
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_storage_yard
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_hall_bedroom_b
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_hall_bath
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_hall_master
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_master_closet
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_master_bath
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_gallery_lounge
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_lounge_terrace
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: m1_gallery_north_bedroom
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: b1_p_arrival_wine
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: b1_p_arrival_lounge
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: b1_p_arrival_store
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: b1_p_store_hall
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: b1_p_hall_wine
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: b1_p_store_utility
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: b1_p_hall_target
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: b1_p_outside_utility
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: @StaticBody3D@2113
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: @StaticBody3D@2119
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[FULL-OK] bounded actual actor payload: @StaticBody3D@2125
+[FULL-OK] actual payload accepted atomically
+[FULL-OK] malformed payload rejected
+[FULL-OK] reject did not partially mutate puppet
+[FULL-OK] puppet has no script/physics/AI/signals
+[LIVE-POSE] bones=1968 doors=30 hostages=2 peak_payload=2851
+[FULL-OK] actual full skeletons, not six capsule proxies
+[FULL-OK] all actual doors and hostages tracked
+[FULL-OK] real damage/death reaches results
+[FULL-OK] actual death freezes valid tape
+[FULL-OK] full production tape satisfies existing format budgets
+[FULL-OK] result button enabled only for valid replay
+[FULL-OK] open actual result replay
+[FULL-OK] private viewport while live mission remains paused
+[FULL-OK] reverse seek restores exact visual transforms
+[FULL-OK] reverse seek restores actual complete bone poses
+[LIVE-COST] samples=62 mean_us=33588.1 peak_us=67658; includes prototype creation; NOT 0.3ms acceptance

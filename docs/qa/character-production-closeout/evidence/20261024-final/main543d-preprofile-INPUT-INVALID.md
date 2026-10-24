@@ -1,0 +1,1 @@
+最新main #67新增商场入口，旧verify仍按legacy mall_builder结构继续断言，未选--legacy-mall而转入本地未恢复的mall_reset场景。该轮中止，不作为最终综合通过或生产回归失败。原日志保留。修正只给verify的legacy模式补已有生产兼容开关，runtime模式/默认游戏不变。

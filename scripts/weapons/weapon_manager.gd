@@ -10,6 +10,9 @@ extends Node
 const FpsDirector = preload("res://scripts/fps/fps_director.gd")
 ## 第一人称管线总开关（回退用）
 const USE_FPS_PIPELINE := true
+const M870Director = preload("res://scripts/fps/shotgun/m870_fps_director.gd")
+var rifle_director
+var m870_director
 
 var flash_count := 4
 var frag_count := 3
@@ -36,6 +39,7 @@ var _throw_released := false
 ## 投完不能无条件 `visible = true`，否则旧枪会叠到 V4 手臂上。
 var _throw_prev_visible := true
 signal throw_changed(kind: String, phase: String, reason: String)
+signal projectile_released(projectile: Throwable)
 var throwing: bool:
     get: return throw_phase in ["prepare", "release", "recover"]
 
@@ -53,14 +57,32 @@ func setup(p: Player, cam: Camera3D) -> void:
     ## 也就是制作人两轮实机验过的那三把，回归里有契约断言钉着。
     for slot in WeaponData.SLOT_COUNT:
         kinds.append(WeaponData.make(GameState.gun_id(slot)))
+    # Draft candidate only: opt in without modifying saved loadout/unlocks.
+    if USE_FPS_PIPELINE and OS.get_environment("CQB_CS01_FPS") == "1":
+        kinds[0] = WeaponData.make_cs01()
     # 出发前选的配件在这里落到枪上（能装抑制器的才装得上）
     for d in kinds:
-        WeaponData.apply_loadout(d, GameState.suppressor, GameState.optic)
+        WeaponData.apply_loadout(d, GameState.suppressor, WeaponData.OPTIC_DOT if d.id == "cs01" else GameState.optic)
     for d in kinds:
         var w := Weapon.new()
         vm.holder.add_child(w)
         w.setup(p, cam, d, vm)
         weapons.append(w)
+    if USE_FPS_PIPELINE:
+        var knife := Weapon.new()
+        vm.holder.add_child(knife)
+        knife.setup(p, cam, WeaponData.make_knife(), vm)
+        weapons.append(knife)
+        if not InputMap.has_action("weapon_knife"):
+            InputMap.add_action("weapon_knife")
+            var key := InputEventKey.new()
+            key.physical_keycode = KEY_4
+            InputMap.action_add_event("weapon_knife", key)
+        if not InputMap.has_action("inspect_weapon"):
+            InputMap.add_action("inspect_weapon")
+            var inspect_key := InputEventKey.new()
+            inspect_key.physical_keycode = KEY_I
+            InputMap.action_add_event("inspect_weapon", inspect_key)
     weapons[0].visible = true
     _attach_director()
 
@@ -74,10 +96,25 @@ func _attach_director() -> void:
     d.sfx = Callable(self, "_fps_sfx")
     if d.setup(self, _player, vm):
         director = d
+        rifle_director = d
         d.on_weapon_changed()
     else:
         d.queue_free()
+    # Keep old model-only lab reproducible. New hand pipeline is opt-in while WIP.
+    if OS.get_environment("CQB_M870_FPS") == "1":
+        var shotgun = M870Director.new()
+        add_child(shotgun)
+        if shotgun.setup(self,_player,vm):
+            m870_director=shotgun
+            m870_director.on_weapon_changed()
+            _select_director()
+        else:shotgun.queue_free()
 
+func _select_director() -> void:
+    director=m870_director if m870_director!=null and current_index==m870_director.slot else rifle_director
+    # Active shotgun restores 72 only after rifle leaves (which restores legacy 50).
+    if director==m870_director and m870_director!=null:vm.vm_cam.fov=72.0
+    elif rifle_director!=null and rifle_director.is_managed():vm.vm_cam.fov=75.0
 
 func _fps_sfx(key: String, db: float, pitch: float) -> void:
     AudioManager.play_2d(key, db, pitch)
@@ -116,6 +153,10 @@ var ads_active: bool:
 
 
 ## 近战：当前武器快速前捅动画
+func notify_interact() -> void:
+    # Cosmetic bridge only; existing Player door/cuff/evidence rules remain authoritative.
+    if m870_director!=null:m870_director.on_interact()
+
 func melee_jab() -> void:
     if weapons.is_empty():
         return
@@ -149,8 +190,14 @@ func _unhandled_input(event: InputEvent) -> void:
         _switch_to(1)
     elif event.is_action_pressed("weapon_3"):
         _switch_to(2)
+    elif InputMap.has_action("weapon_knife") and event.is_action_pressed("weapon_knife"):
+        if weapons.size() > 3 and director != null and director.has_slot(3):
+            _switch_to(3)
     elif event.is_action_pressed("weapon_next"):
-        _switch_to((current_index + 1) % weapons.size())
+        var next := (current_index + 1) % weapons.size()
+        if next == 3 and (director == null or not director.has_slot(3)):
+            next = 0
+        _switch_to(next)
     elif event.is_action_pressed("throw_flash"):
         _throw("flash")
     elif event.is_action_pressed("throw_frag"):
@@ -160,8 +207,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
     if _player.is_dead:
         if throwing: _end_throw("cancelled", "player_dead")
-        if director != null:
-            director.set_dead(true)
+        if rifle_director != null:rifle_director.set_dead(true)
+        if m870_director != null:m870_director.set_dead(true)
         return
     _tick_throw(delta)
     if director != null:
@@ -218,6 +265,8 @@ func _try_shoot() -> void:
 func _switch_to(index: int) -> void:
     if throwing or index == current_index or index < 0 or index >= weapons.size():
         return
+    if weapons[index].data.model_kind == "knife" and (director == null or not director.has_slot(index)):
+        return # Never select an invisible knife after a view import failure.
     if director != null and director.try_switch(index):
         return                    # 接管期间：状态机管收枪→生效→拔枪，生效那一刻回调 _commit_switch
     _swap_target = index
@@ -242,8 +291,9 @@ func _commit_switch(index: int) -> void:
     w.position = w.data.hip_pos + Vector3(0, -0.2, 0)
     var tw := _player.create_tween()
     tw.tween_property(w, "position", w.data.hip_pos, 0.14)
-    if director != null:
-        director.on_weapon_changed()
+    if rifle_director != null:rifle_director.on_weapon_changed()
+    if m870_director != null:m870_director.on_weapon_changed()
+    _select_director()
 
 
 # ============================================================
@@ -322,6 +372,7 @@ func _release_throw(kind: String) -> bool:
     t.global_position = spawn
     if kind == "flash": flash_count -= 1
     else: frag_count -= 1
+    projectile_released.emit(t)
     AudioManager.play_2d("reload_click", -14.0, 1.4)
     return true
 
@@ -352,3 +403,11 @@ func _end_throw(phase: String, reason := "") -> void:
     throw_phase = phase
     throw_failure = reason
     throw_changed.emit(_throw_kind, phase, reason)
+
+
+func is_knife_equipped() -> bool:
+    return not weapons.is_empty() and current().data.model_kind == "knife"
+
+func knife_attack() -> void:
+    if is_knife_equipped() and director != null and director.is_managed():
+        director.on_melee()

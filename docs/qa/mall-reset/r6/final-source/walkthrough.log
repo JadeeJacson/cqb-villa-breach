@@ -1,0 +1,135 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FpsDirector: GDQuest 参照层 开
+MALL_RESET_READY {"build_ms":1222,"cover_points":64,"dressing":{"collision_bodies":198,"collision_shapes_preserved":true,"compound_body_savings":1116,"instances":164,"primitive_batches":579,"primitive_meshes":1954,"real_model_instances":116},"encounter_seed":20261023,"enemy_count":0,"navigation":{"baking":false,"expected_owner":"RID(2035814498304)","map_active":true,"map_async_iterations":true,"map_iteration":2,"polygons":2569,"queryable":true,"region_async_iterations":false,"region_iteration":2,"sample_distance":0.0,"sample_owner":"RID(2035814498304)","server_bounds":"[P: (-27.715, -3.445, -17.715), S: (55.375, 16.5, 43.375)]"},"routes":[{"end_snap":0.155000686645508,"endpoint_error":0.0,"ok":true,"owner_ok":true,"points":66,"start_snap":0.179999828338623},{"end_snap":0.154999732971191,"endpoint_error":0.00000449847266281722,"ok":true,"owner_ok":true,"points":48,"start_snap":0.155000686645508},{"end_snap":0.179999828338623,"endpoint_error":0.0,"ok":true,"owner_ok":true,"points":53,"start_snap":0.154999732971191}],"source_assets_verified":9,"structure":{"doors":78,"slabs":141,"stairs":6,"walls":352,"windows":8}}
+PASS final dressed world builds
+PASS visual finish adds no hidden blocker Finish_b1_core_w
+PASS visual finish adds no hidden blocker Finish_b1_core_e
+PASS visual finish adds no hidden blocker Finish_b1_service_w
+PASS visual finish adds no hidden blocker Finish_b1_service_e
+PASS visual finish adds no hidden blocker Finish_b1_service_nw
+PASS visual finish adds no hidden blocker Finish_b1_service_turn
+PASS visual finish adds no hidden blocker Finish_b1_service_ne
+PASS visual finish adds no hidden blocker Finish_b1_security
+PASS visual finish adds no hidden blocker Finish_b1_wc
+PASS visual finish adds no hidden blocker Finish_b1_janitor
+PASS visual finish adds no hidden blocker Finish_b1_staff
+PASS visual finish adds no hidden blocker Finish_b1_electrical
+PASS visual finish adds no hidden blocker Finish_b1_freight
+PASS visual finish adds no hidden blocker Finish_b1_gallery_n
+PASS visual finish adds no hidden blocker Finish_b1_gallery_s
+PASS visual finish adds no hidden blocker Finish_b1_gallery_w
+PASS visual finish adds no hidden blocker Finish_b1_gallery_e
+PASS visual finish adds no hidden blocker Finish_b1_shop_wn
+PASS visual finish adds no hidden blocker Finish_b1_shop_ws
+PASS visual finish adds no hidden blocker Finish_b1_shop_en
+PASS visual finish adds no hidden blocker Finish_b1_shop_es
+PASS visual finish adds no hidden blocker Finish_b1_south_w
+PASS visual finish adds no hidden blocker Finish_b1_lobby
+PASS visual finish adds no hidden blocker Finish_b1_south_e
+PASS visual finish adds no hidden blocker Finish_b1_atrium
+PASS visual finish adds no hidden blocker Finish_1f_core_w
+PASS visual finish adds no hidden blocker Finish_1f_core_e
+PASS visual finish adds no hidden blocker Finish_1f_service_w
+PASS visual finish adds no hidden blocker Finish_1f_service_e
+PASS visual finish adds no hidden blocker Finish_1f_service_nw
+PASS visual finish adds no hidden blocker Finish_1f_service_turn
+PASS visual finish adds no hidden blocker Finish_1f_service_ne
+PASS visual finish adds no hidden blocker Finish_1f_security
+PASS visual finish adds no hidden blocker Finish_1f_wc
+PASS visual finish adds no hidden blocker Finish_1f_janitor
+PASS visual finish adds no hidden blocker Finish_1f_staff
+PASS visual finish adds no hidden blocker Finish_1f_electrical
+PASS visual finish adds no hidden blocker Finish_1f_freight
+PASS visual finish adds no hidden blocker Finish_1f_gallery_n
+PASS visual finish adds no hidden blocker Finish_1f_gallery_s
+PASS visual finish adds no hidden blocker Finish_1f_gallery_w
+PASS visual finish adds no hidden blocker Finish_1f_gallery_e
+PASS visual finish adds no hidden blocker Finish_1f_shop_wn
+PASS visual finish adds no hidden blocker Finish_1f_shop_ws
+PASS visual finish adds no hidden blocker Finish_1f_shop_en
+PASS visual finish adds no hidden blocker Finish_1f_shop_es
+PASS visual finish adds no hidden blocker Finish_1f_south_w
+PASS visual finish adds no hidden blocker Finish_1f_lobby
+PASS visual finish adds no hidden blocker Finish_1f_south_e
+PASS visual finish adds no hidden blocker Finish_1f_atrium
+PASS visual finish adds no hidden blocker Finish_2f_core_w
+PASS visual finish adds no hidden blocker Finish_2f_core_e
+PASS visual finish adds no hidden blocker Finish_2f_service_w
+PASS visual finish adds no hidden blocker Finish_2f_service_e
+PASS visual finish adds no hidden blocker Finish_2f_service_nw
+PASS visual finish adds no hidden blocker Finish_2f_service_turn
+PASS visual finish adds no hidden blocker Finish_2f_service_ne
+PASS visual finish adds no hidden blocker Finish_2f_security
+PASS visual finish adds no hidden blocker Finish_2f_wc
+PASS visual finish adds no hidden blocker Finish_2f_janitor
+PASS visual finish adds no hidden blocker Finish_2f_staff
+PASS visual finish adds no hidden blocker Finish_2f_electrical
+PASS visual finish adds no hidden blocker Finish_2f_freight
+PASS visual finish adds no hidden blocker Finish_2f_gallery_n
+PASS visual finish adds no hidden blocker Finish_2f_gallery_s
+PASS visual finish adds no hidden blocker Finish_2f_gallery_w
+PASS visual finish adds no hidden blocker Finish_2f_gallery_e
+PASS visual finish adds no hidden blocker Finish_2f_shop_wn
+PASS visual finish adds no hidden blocker Finish_2f_shop_ws
+PASS visual finish adds no hidden blocker Finish_2f_shop_en
+PASS visual finish adds no hidden blocker Finish_2f_shop_es
+PASS visual finish adds no hidden blocker Finish_2f_south_w
+PASS visual finish adds no hidden blocker Finish_2f_lobby
+PASS visual finish adds no hidden blocker Finish_2f_south_e
+PASS visual finish adds no hidden blocker Finish_3f_core_w
+PASS visual finish adds no hidden blocker Finish_3f_core_e
+PASS visual finish adds no hidden blocker Finish_3f_service_w
+PASS visual finish adds no hidden blocker Finish_3f_service_e
+PASS visual finish adds no hidden blocker Finish_3f_service_nw
+PASS visual finish adds no hidden blocker Finish_3f_service_turn
+PASS visual finish adds no hidden blocker Finish_3f_service_ne
+PASS visual finish adds no hidden blocker Finish_3f_security
+PASS visual finish adds no hidden blocker Finish_3f_wc
+PASS visual finish adds no hidden blocker Finish_3f_janitor
+PASS visual finish adds no hidden blocker Finish_3f_staff
+PASS visual finish adds no hidden blocker Finish_3f_electrical
+PASS visual finish adds no hidden blocker Finish_3f_freight
+PASS visual finish adds no hidden blocker Finish_3f_gallery_n
+PASS visual finish adds no hidden blocker Finish_3f_gallery_s
+PASS visual finish adds no hidden blocker Finish_3f_gallery_w
+PASS visual finish adds no hidden blocker Finish_3f_gallery_e
+PASS visual finish adds no hidden blocker Finish_3f_shop_wn
+PASS visual finish adds no hidden blocker Finish_3f_shop_ws
+PASS visual finish adds no hidden blocker Finish_3f_shop_en
+PASS visual finish adds no hidden blocker Finish_3f_shop_es
+PASS visual finish adds no hidden blocker Finish_3f_south_w
+PASS visual finish adds no hidden blocker Finish_3f_lobby
+PASS visual finish adds no hidden blocker Finish_3f_south_e
+PASS visual finish adds no hidden blocker Finish_1f_plaza
+PASS every exported room has an audited finish layer
+PASS HUD uses actual weapon magazine count
+PASS HUD renders above weapon texture and below modal panels
+PASS ammo HUD fits 1280x720 viewport
+PASS evidence markers initially outstanding
+PASS exit marker initially locked
+WALK frame=0 at=(-1.0, 0.000137, 23.0) target=(-1.070215, 0.18, 19.12645) point=1/64
+WALK_COLLISION /root/Walkthrough/@Node3D@5/MallNavigation/MallWorld/StructureExport/Structure at=(-18.88874, 0.0, -4.331477) normal=(0.0, 1.0, 0.0)
+WALK frame=600 at=(-18.88874, 0.000137, -4.331477) target=(-20.37412, 0.18, -4.726017) point=29/64
+WALK_COLLISION /root/Walkthrough/@Node3D@5/MallNavigation/MallWorld/StructureExport/Structure at=(-19.81789, 8.4, -12.4856) normal=(0.0, 1.0, 0.0)
+WALK frame=1200 at=(-19.81789, 8.399949, -12.4856) target=(-18.465, 8.555, -13.465) point=59/64
+PASS continuous Player movement reaches mall.a.office
+PASS actual first-person ray targets mall.a.office
+PASS actual Player F interaction collects mall.a.office
+PASS floorplan marks collected objective mall.a.office
+WALK frame=0 at=(-17.99382, 8.399949, -14.80949) target=(-18.215, 8.555, -13.965) point=3/48
+WALK_COLLISION /root/Walkthrough/@Node3D@5/MallNavigation/MallWorld/StructureExport/Structure at=(-25.0144, -3.6, -0.893985) normal=(0.0, 1.0, 0.0)
+WALK frame=600 at=(-25.0144, -3.599862, -0.893985) target=(-24.09, -3.445, -0.465) point=37/48
+PASS continuous Player movement reaches mall.a.evidence
+PASS actual first-person ray targets mall.a.evidence
+PASS actual Player F interaction collects mall.a.evidence
+PASS floorplan marks collected objective mall.a.evidence
+PASS real evidence collection unlocks exit marker
+WALK frame=0 at=(-16.09538, -3.599155, 6.078979) target=(-17.1991, -3.445, 5.835658) point=1/54
+WALK_COLLISION /root/Walkthrough/@Node3D@5/MallNavigation/MallWorld/StructureExport/Structure at=(-15.47337, 0.0, -3.424275) normal=(0.0, 1.0, 0.0)
+WALK frame=600 at=(-15.47337, 0.000828, -3.424275) target=(-14.215, 0.18, -3.09) point=32/54
+PASS continuous Player movement returns to south plaza
+PASS actual exit proximity completes mission and displays debrief
+PASS player physically travelled more than 150m without teleporting
+MALL_WALKTHROUGH distance_m=188.168157148175
+MALL_WALKTHROUGH passed=118 failed=0

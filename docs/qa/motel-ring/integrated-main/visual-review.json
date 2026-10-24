@@ -1,0 +1,102 @@
+{
+  "images": [
+    {
+      "name": "release-main-menu",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "bd2f7ad6cb1919dd3a1c22d6bf1f7d11df4ab5a940ab8e6c5b34839e3d6413b7"
+    },
+    {
+      "name": "release-selection",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "c5f1c7a0acc19acc2b6f755405a4b935ec96e7a451c174fb136ee5388eac9844"
+    },
+    {
+      "name": "release-selection-small",
+      "size": [
+        960,
+        640
+      ],
+      "sha256": "dfda292d826d2419d5c2647a0d112b6d2a6c067968b228ccf8c5e9d4cf3f8730"
+    },
+    {
+      "name": "release-selection-phone",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "1bfea10b7059e2249113149bbcab2cd56dc40aa53405df3ea58d65bb061cafdf"
+    },
+    {
+      "name": "release-selection-phone-back",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "4367da645228a68c6e0634617393933becc36d4b0babcfa892e8cf09946e0de4"
+    },
+    {
+      "name": "release-selection-narrow",
+      "size": [
+        320,
+        568
+      ],
+      "sha256": "df81f4639ea390769cbea051db7b7c487f9c136c61125bc4e8f3d8d0b19e4666"
+    },
+    {
+      "name": "release-cutaway-f1",
+      "size": [
+        1440,
+        1000
+      ],
+      "sha256": "63b2879c8a91450708ddefd77c379048fd1f287899dad6fc2925b091bd01f0c1"
+    },
+    {
+      "name": "release-cutaway-f2",
+      "size": [
+        1440,
+        1000
+      ],
+      "sha256": "8820302b4f72ac273512ec540a2af4874e538a628176e3e8dc66ae2fb9f3e991"
+    },
+    {
+      "name": "release-room101",
+      "size": [
+        1440,
+        1000
+      ],
+      "sha256": "cc24594ce68168c0a87a9e36b5b3975ab9996943d9fff8aee842ba93d0e1b1f3"
+    },
+    {
+      "name": "release-bath101",
+      "size": [
+        1440,
+        1000
+      ],
+      "sha256": "ab5570da995ea4a08be660bf615c23ce99c17a5377911e9d3c65d794ffa45fb0"
+    },
+    {
+      "name": "release-courtyard",
+      "size": [
+        1440,
+        1000
+      ],
+      "sha256": "ac09776f7a11a49c8ba7ca336578556a8728d0f438c622d27384058cd2d49c3c"
+    },
+    {
+      "name": "release-exterior-night",
+      "size": [
+        1440,
+        1000
+      ],
+      "sha256": "97febaeab9b28f954b548b10f03f81be8655cd5e62f5d75f9f591b53ec5ee178"
+    }
+  ],
+  "engine": "4.7.2 official / Compatibility / Mesa llvmpipe / Dummy",
+  "scope": "Preview only; no human full combat or target hardware approval"
+}

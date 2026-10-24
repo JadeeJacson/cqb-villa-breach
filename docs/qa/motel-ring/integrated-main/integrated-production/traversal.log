@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[MOTEL-TRAVERSAL] world_ready: true { "ok": true }
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.03221666812897
+[MOTEL-TRAVERSAL] Player_p.stairs.w_up: true { "ok": true, "frames": 154, "end": (-14.15, 3.300195, -6.629343), "target": (-14.15, 3.3, -6.8) }
+[MOTEL-TRAVERSAL] Buddy_p.stairs.w_up: true { "ok": true, "frames": 226, "end": (-14.15041, 3.300831, -6.556702), "target": (-14.15, 3.3, -6.8) }
+[MOTEL-TRAVERSAL] Player_p.stairs.w_down: true { "ok": true, "frames": 124, "end": (-14.15, 0.000459, 0.375407), "target": (-14.15, 0.0, 0.5) }
+[MOTEL-TRAVERSAL] Buddy_p.stairs.w_down: true { "ok": true, "frames": 169, "end": (-14.16434, 0.00082, 0.273046), "target": (-14.15, 0.0, 0.5) }
+[MOTEL-TRAVERSAL] Player_p.stairs.ne_up: true { "ok": true, "frames": 154, "end": (7.970675, 3.300323, -11.15), "target": (7.8, 3.3, -11.15) }
+[MOTEL-TRAVERSAL] Buddy_p.stairs.ne_up: true { "ok": true, "frames": 226, "end": (8.043215, 3.300843, -11.15), "target": (7.8, 3.3, -11.15) }
+[MOTEL-TRAVERSAL] Player_p.stairs.ne_down: true { "ok": true, "frames": 124, "end": (14.97692, 0.000215, -11.15), "target": (15.1, 0.0, -11.15) }
+[MOTEL-TRAVERSAL] Buddy_p.stairs.ne_down: true { "ok": true, "frames": 169, "end": (14.87244, 0.00082, -11.15), "target": (15.1, 0.0, -11.15) }
+[MOTEL-TRAVERSAL] native_audio_playbacks_retired: true { "pending": 0 }
+[MOTEL-TRAVERSAL-COMPLETE] checks=10 failures=0

@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 24.2.6 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+pistol ads elbow=(-0.186929, -0.300554, -0.368577) contact={ "R": 0.00000014331478, "L": 0.00000009483041 } failures=[]
+pistol mag elbow=(-0.231827, -0.450091, -0.230575) contact={ "R": 0.00000017237269, "L": 0.00000006143906 } failures=[]
+pistol release elbow=(-0.074467, -0.1502, -0.35376) contact={ "R": 0.00000017237269, "L": 0.00000005575504 } failures=[]
+ak ads elbow=(-0.188321, -0.300956, -0.198318) contact={ "R": 0.00000059577866, "L": 0.00000219411686 } failures=[]
+ak mag elbow=(-0.270566, -0.39596, -0.114585) contact={ "R": 0.00000020047462, "L": 0.0 } failures=[]
+ak release elbow=(-0.272314, -0.40499, -0.103315) contact={ "R": 0.00000029624843, "L": 0.0 } failures=[]

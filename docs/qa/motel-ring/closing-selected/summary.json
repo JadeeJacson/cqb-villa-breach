@@ -1,0 +1,168 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "Selected motel production gates, with original project/autoloads and isolated saves.\nScripted runtime/rules/escort/reinforcement gates; not human combat balance, final art or Windows performance approval.",
+  "suites": [
+    {
+      "suite": "import",
+      "passed": true,
+      "checks": 0,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "leaks": 0,
+      "warnings": 0,
+      "seconds": 6.25,
+      "log": "import.log",
+      "sha256": "f15ffd4c558b01611d562c8c257508942bdc2dc542124f423ae2a592a46edfa6"
+    },
+    {
+      "suite": "runtime",
+      "passed": true,
+      "checks": 12,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "leaks": 0,
+      "warnings": 0,
+      "seconds": 4.78,
+      "log": "runtime.log",
+      "sha256": "e7ae6442c10c232f00c4c623bda7f0392e1cf77b58cfba797038a4156897f290"
+    },
+    {
+      "suite": "flow",
+      "passed": true,
+      "checks": 26,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "leaks": 0,
+      "warnings": 0,
+      "seconds": 10.44,
+      "log": "flow.log",
+      "sha256": "f6208e59229a3011ea4623e753bd41c384ce81744625951c1844e74649d72f01"
+    },
+    {
+      "suite": "traversal",
+      "passed": true,
+      "checks": 9,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "leaks": 0,
+      "warnings": 0,
+      "seconds": 27.08,
+      "log": "traversal.log",
+      "sha256": "be183b9a2fe9b1b4a0cd560a4f504e2495fbb34b8ea06b01b6568520b63f7545"
+    },
+    {
+      "suite": "escort",
+      "passed": true,
+      "checks": 5,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "leaks": 0,
+      "warnings": 0,
+      "seconds": 21.41,
+      "log": "escort.log",
+      "sha256": "7ca83de3068add795778f7c11b4b409c6b3e0c4bab367326755bb2a5016b329d"
+    },
+    {
+      "suite": "completion",
+      "passed": true,
+      "checks": 45,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "leaks": 0,
+      "warnings": 0,
+      "seconds": 17.21,
+      "log": "completion.log",
+      "sha256": "59bc9107c6cc5e646118c8c75ff97446dd279cb67ea43a309b8ce78041a5b183"
+    },
+    {
+      "suite": "pressure",
+      "passed": true,
+      "checks": 11,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "leaks": 0,
+      "warnings": 0,
+      "seconds": 30.54,
+      "log": "pressure.log",
+      "sha256": "a69243455dd91ffa468acedf5e14bb144702c17a6551b810dd8697b9c0cc8a71"
+    }
+  ],
+  "not_run": [
+    "human full-combat playthrough and balance",
+    "all repository suites",
+    "Windows RTX4060",
+    "final art/performance approval"
+  ],
+  "official_regression": {
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "project": "/data/cqb-villa-breach",
+    "villa_mode": "auto",
+    "suites": [
+      {
+        "suite": "compile",
+        "passed": true,
+        "checks": 72,
+        "failed": 0,
+        "exit_code": 0,
+        "engine_errors": 0,
+        "warnings": 0,
+        "problems": [],
+        "seconds": 3.37,
+        "log": "compile.log",
+        "sha256": "95511e47f0166501a16488ad4f7afb3bb915d925ee3985503c9a8c11ae805b09",
+        "villa_mode": "runtime"
+      },
+      {
+        "suite": "foundation",
+        "passed": true,
+        "checks": 110,
+        "failed": 0,
+        "exit_code": 0,
+        "engine_errors": 0,
+        "warnings": 0,
+        "problems": [],
+        "seconds": 6.38,
+        "log": "foundation.log",
+        "sha256": "24411e9657af44bcde6cc5d08e949b0fc0dee64b0c233d4e9398d0e213960e48",
+        "villa_mode": "runtime"
+      },
+      {
+        "suite": "ops",
+        "passed": true,
+        "checks": 230,
+        "failed": 0,
+        "exit_code": 0,
+        "engine_errors": 0,
+        "warnings": 0,
+        "problems": [],
+        "seconds": 193.86,
+        "log": "ops.log",
+        "sha256": "0fb0ef597251b2a2fc8ea8aa0782007167cc34abc385a24b4545f13f061d7796",
+        "villa_mode": "legacy"
+      },
+      {
+        "suite": "ui",
+        "passed": true,
+        "checks": 24,
+        "failed": 0,
+        "exit_code": 0,
+        "engine_errors": 0,
+        "warnings": 0,
+        "problems": [],
+        "seconds": 2.52,
+        "log": "ui.log",
+        "sha256": "651e50b5c3dda1c1c31bd8933cabbd722f92238b1bcb3648bf7741b87c07ef3c",
+        "villa_mode": "runtime"
+      }
+    ]
+  },
+  "official_regression_passed": true,
+  "passed": true
+}

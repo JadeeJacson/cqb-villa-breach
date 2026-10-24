@@ -16,8 +16,11 @@ const Ui := preload("res://scripts/ui/ui_kit.gd")
 
 signal start_requested(daily: bool)
 signal quit_requested
+signal motel_requested
 signal environment_requested
 signal labs_requested
+signal replay_library_requested
+signal training_requested
 
 ## 主页「行动选择卡」要直接走行动表（与 GameState.cycle_scenario 同一张表、同一套回落规则）
 const Scenarios = preload("res://scripts/world/scenarios.gd")
@@ -27,6 +30,8 @@ const CX := Ui.FRAME.x * 0.5        # 屏幕中线：所有居中的东西对齐
 const COL_W := 420.0                # 按钮列宽
 const BTN_W := 330.0                # 面板里那颗按钮的宽
 
+var _motel_entry: Control
+var _mall_entry: Control
 var _root: Control
 var _help_panel: Control
 var _loadout_panel: Control
@@ -76,6 +81,9 @@ func _ready() -> void:
     _build_menu()
     _build_environment_entry()
     _build_labs_entry()
+    _build_motel_entry()
+    _build_mall_entry()
+    _build_training_entry()
     _build_tips()
     _build_select()
     _build_status()
@@ -239,6 +247,15 @@ func _build_environment_entry() -> void:
     box.add_child(note)
 
 
+func _build_motel_entry() -> void:
+    # Below the tips card; outside the established center/right menu columns.
+    var box := _col("双环旅馆入口", Vector2(48, 530), Vector2(300, 36), 5)
+    _motel_entry = box
+    var b := Ui.button(box, "夜栖旅馆 · 双环行动", Ui.S_BODY)
+    b.custom_minimum_size = Vector2(0, 36)
+    b.pressed.connect(func() -> void: motel_requested.emit())
+    b.tooltip_text = "完整地图 · 四玩法 · 独立试运行"
+
 func _build_labs_entry() -> void:
     # 第二个侧边入口，叠在「新别墅 · 环境预览」上方：接入中的实验室（见 scripts/lab/lab_registry.gd）。
     # 不动 environment_requested：art_entry 回归仍用它进入起居翼切片。
@@ -252,6 +269,33 @@ func _build_labs_entry() -> void:
     note.set_meta("cx", 1123.0)
     Ui.ink(note, Ui.S_TINY, Ui.MUTED, false, 0)
     box.add_child(note)
+
+
+func _build_training_entry() -> void:
+    var box := _col("训练入口", Vector2(48, 470), Vector2(300, 54), 5)
+    var button := Ui.button(box, "行动前训练 / 自由靶场", Ui.S_BODY, 2.0)
+    button.custom_minimum_size = Vector2(0, 32)
+    button.pressed.connect(func() -> void: training_requested.emit())
+    var note := Label.new()
+    note.text = "可跳过 · 可重进 · 不计生涯"
+    note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    note.set_meta("cx",198.0)
+    Ui.ink(note, Ui.S_TINY, Ui.MUTED)
+    box.add_child(note)
+    var replay := CheckButton.new()
+    replay.text = "战术回放录制（默认关）"
+    replay.position = Vector2(48,614)
+    replay.size = Vector2(300,30)
+    Ui.ink(replay,Ui.S_TINY,Ui.MUTED)
+    replay.button_pressed = Engine.get_meta("cqb_live_replay_enabled",false)
+    replay.toggled.connect(func(enabled: bool) -> void: Engine.set_meta("cqb_live_replay_enabled",enabled))
+    replay.name = "战局回放开关"
+    _root.add_child(replay)
+    var library := Ui.button(_root,"已保存回放",Ui.S_TINY)
+    library.name = "回放库入口"
+    library.position = Vector2(48,650)
+    library.size = Vector2(300,36)
+    library.pressed.connect(func() -> void: replay_library_requested.emit())
 
 
 # ============================================================
@@ -379,7 +423,7 @@ func _step_select(which: int, step: int) -> void:
 func _refresh_select() -> void:
     if _sel_values.size() < 3:
         return
-    _sel_values[0].text = GameState.scenario_name()
+    _sel_values[0].text = "商场重制 · 证物撤离" if GameState.mission==3 and not "--legacy-mall" in OS.get_cmdline_user_args() else GameState.scenario_name()
     _sel_values[1].text = GameState.diff_name()
     _sel_values[2].text = GameState.variant_name()
 
@@ -388,7 +432,7 @@ func _sync_cards() -> void:
     var modal: bool = (_help_panel != null and _help_panel.visible) \
         or (_loadout_panel != null and _loadout_panel.visible) \
         or (_ach_panel != null and _ach_panel.visible)
-    for c in [_tips_card, _select_card]:
+    for c in [_tips_card, _select_card, _mall_entry, _motel_entry, _root.get_node_or_null("训练入口"), _root.get_node_or_null("战局回放开关"), _root.get_node_or_null("回放库入口"), _root.get_node_or_null("环境预览"), _root.get_node_or_null("实验室入口")]:
         if c != null:
             (c as Control).visible = not modal
 
@@ -654,6 +698,9 @@ func _loadout_notes_text() -> String:
 ## 难度那行的数字全部从 DIFF_PLAN 读，绝不在 UI 里再抄一份数值表
 func _diff_notes_text() -> String:
     var d := GameState.diff_cfg()
+    if GameState.mission==3 and not "--legacy-mall" in OS.get_cmdline_user_args():
+        return "%d 名嫌犯 · 四层证物撤离 · 敌方血量 ×%.2f、伤害 ×%.2f、散布 ×%.2f、开火间隔 ×%.2f" % [
+            int(d.enemies),float(d.hp),float(d.dmg),float(d.spread),float(d.rate)]
     return "%d 名嫌犯（%d 狙击 + %d 冲锋）· 敌方血量 ×%.2f、伤害 ×%.2f、散布 ×%.2f、开火间隔 ×%.2f" % [
         int(d["enemies"]), int(d["marksmen"]), int(d["rush"]),
         float(d["hp"]), float(d["dmg"]), float(d["spread"]), float(d["rate"])]
@@ -706,3 +753,21 @@ func _refresh_loadout() -> void:
         GameState.gun_display_name(0),
         GameState.diff_name()]
     _career_line.text = GameState.career_text()
+
+
+func _build_mall_entry() -> void:
+    var box := _col("商场重制入口", Vector2(48, 572), Vector2(300, 36), 5)
+    _mall_entry = box
+    var button := Ui.button(box, "新商场 · 重制行动", Ui.S_BODY)
+    button.custom_minimum_size = Vector2(0, 36)
+    button.pressed.connect(func() -> void:
+        get_tree().paused = false
+        GameState.mission = 3
+        GameState.op = 0
+        GameState.daily_mode = false
+        GameState.pending_seed = randi()
+        Engine.set_meta("mall_reset_launch",true)
+        var error := get_tree().change_scene_to_file("res://scenes/dev/mall_reset.tscn")
+        if error != OK: push_error("Cannot open mall reset scene"))
+    button.tooltip_text = "四层新图 · 沿用所选装备与难度"
+

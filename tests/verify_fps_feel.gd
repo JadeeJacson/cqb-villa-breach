@@ -47,7 +47,13 @@ func _run() -> void:
     t_flash_isolation()
     print("FPS_FEEL_DONE ", JSON.stringify({"checks": checks, "failed": failed, "failures": failures.slice(0, 12),
         "scope": "structure/values only: sound keys synthesized, material tables, room classification, smoothing, single muzzle light; not listening/visual acceptance"}))
-    quit(1 if failed > 0 else 0)
+    # Exercise the same native audio drain as the game; immediate quit leaks
+    # active one-shot AudioStreamPlaybackWAV references at test shutdown.
+    var audio := _am()
+    if audio != null:
+        audio.request_quit(1 if failed > 0 else 0)
+    else:
+        quit(1 if failed > 0 else 0)
 
 
 func _am() -> Node:

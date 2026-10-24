@@ -49,19 +49,27 @@ static func set_optic(root: Node3D, optic_id: String) -> Dictionary:
     var definition := AttachmentCatalog.optic_definition(optic_id)
     if definition.is_empty():
         return {"node":null,"failures":["unknown optic " + optic_id]}
+    # Stage and validate the replacement before touching the currently usable sight.
+    # Failed selection must leave both geometry and ownership unchanged.
+    var socket: Node3D = null
+    var optic: Node3D = null
+    if optic_id not in ["none", "embedded"]:
+        socket = find_named(root,AttachmentCatalog.OPTIC_SLOT)
+        if socket == null:
+            return {"node":null,"failures":["missing optic socket"]}
+        var scene_path := String(definition.get("scene", ""))
+        if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
+            return {"node":null,"failures":["missing optic scene " + optic_id]}
+        optic = AttachmentCatalog.instantiate_optic(optic_id)
+        if optic == null:
+            return {"node":null,"failures":["failed to instantiate optic " + optic_id]}
     var previous := find_named(root,ATTACHED_OPTIC_NAME)
     if previous != null:
         previous.get_parent().remove_child(previous)
         previous.free()
     _set_embedded_optic_visible(root,optic_id == "embedded")
-    if optic_id in ["none","embedded"]:
-        return {"node":null,"failures":[]}
-    var socket := find_named(root,AttachmentCatalog.OPTIC_SLOT)
-    if socket == null:
-        return {"node":null,"failures":["missing optic socket"]}
-    var optic := AttachmentCatalog.instantiate_optic(optic_id)
     if optic == null:
-        return {"node":null,"failures":["failed to instantiate optic " + optic_id]}
+        return {"node":null,"failures":[]}
     optic.name = ATTACHED_OPTIC_NAME
     socket.add_child(optic)
     optic.transform = Transform3D.IDENTITY
@@ -108,7 +116,7 @@ static func validate(root: Node3D, contract: Dictionary) -> Array[String]:
 
 static func instantiate_checked(family: String, base_path: String = BASE, options: Dictionary = {}) -> Dictionary:
     var errors: Array[String] = []
-    if family not in ["ar","ak","smg"]:
+    if family not in ["ar","ak","smg","br01"]:
         return {"root":null,"failures":["unknown family"],"contract":{},"optic":null}
     var folder := base_path.path_join(family)
     var contract_path := folder.path_join("interface.json")

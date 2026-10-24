@@ -1,0 +1,1 @@
+First matrix attempt rejected: script inference parse error line73, terminated; no completion/pass. Fixed explicit int type; runtime unchanged.

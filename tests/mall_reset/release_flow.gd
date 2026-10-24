@@ -1,0 +1,88 @@
+extends Node
+const Runtime = preload("res://scripts/world/mall_reset/mall_reset_runtime.gd")
+const Records = preload("res://scripts/world/mall_reset/mall_reset_records.gd")
+var passed := 0
+var failed := 0
+func check(ok: bool,label: String) -> void:
+    if ok:passed+=1;print("PASS ",label)
+    else:failed+=1;push_error("FAIL "+label)
+func _ready() -> void:
+    process_mode = Node.PROCESS_MODE_ALWAYS
+    var runtime := Runtime.new()
+    runtime.use_game_settings = true
+    GameState.difficulty = 0
+    GameState.with_buddy = false
+    GameState.level_variant = 1
+    GameState.pending_seed = 90123
+    GameState.daily_mode = false
+    add_child(runtime)
+    await runtime.built
+    check(runtime.nav_ready and runtime.failure.is_empty(),"release world builds")
+    if not runtime.nav_ready:AudioManager.request_quit(1);return
+    check(runtime.enemies.size()==9,"relaxed action honors production nine-defender plan")
+    check(runtime.buddy==null,"solo entry does not secretly spawn a buddy")
+    check(runtime.encounter_seed==90123,"action seed passed to production encounter")
+    check(runtime.get_node("MallSun").light_energy>.7,"day selection applied to actual lighting")
+    var ui: CanvasLayer = runtime.interface
+    ui.pause()
+    check(get_tree().paused and ui.pause_menu.visible,"pause opens actual settings menu and pauses tree")
+    var position: Vector3 = runtime.player.position
+    var elapsed: float = runtime.elapsed
+    Input.action_press("move_forward")
+    for i in 12:await get_tree().process_frame
+    Input.action_release("move_forward")
+    check(runtime.player.position.is_equal_approx(position) and runtime.elapsed==elapsed,"paused player and mission timer do not advance")
+    ui.resume()
+    check(not get_tree().paused and not ui.pause_menu.visible,"resume returns to action")
+    ui.show_map()
+    check(ui.map_panel.visible and get_tree().paused and ui.floorplan.floor_index==1,"floorplan opens on actual current floor and pauses")
+    check(ui.floorplan.point(-28,-18).y>=30 and ui.floorplan.point(28,26).y<=440,"whole plaza and all floors stay above floorplan legend")
+    ui.floorplan.floor_index = 3
+    ui.floorplan.queue_redraw()
+    for i in 2:await get_tree().process_frame
+    check(ui.floorplan.floor_index==3,"four-floor plan can select third floor")
+    var escape := InputEventKey.new()
+    escape.keycode = KEY_ESCAPE
+    escape.pressed = true
+    ui._unhandled_input(escape)
+    check(not get_tree().paused and not ui.map_panel.visible,"Escape closes floorplan and resumes")
+    for enemy in runtime.enemies:
+        enemy.set_physics_process(false)
+        enemy.set_process(false)
+        enemy.state = Enemy.State.SURRENDER
+    runtime.player.set_physics_process(false)
+    runtime.player.position = runtime.anchor("mall.a.exit")
+    check(runtime.hostiles_remaining()==9,"all raised hands are still outstanding until restrained")
+    runtime.evidence[0].take()
+    runtime._on_evidence_taken(runtime.evidence[0])
+    check(runtime.collected==1,"duplicate evidence event is idempotent")
+    runtime.evidence[1].take()
+    check(not runtime.can_extract(runtime.player.position),"evidence plus unarrested surrender cannot finish")
+    # Actual Enemy.arrest invokes cuffing transition, not a fabricated state for this check.
+    for enemy in runtime.enemies:enemy.arrest()
+    check(runtime.hostiles_remaining()==0,"real Enemy.arrest controls all nine defenders")
+    check(runtime.can_extract(runtime.player.position),"real cuffing plus evidence unlocks physical exit")
+    var emissions := {"count":0}
+    runtime.mission_finished.connect(func(_won):emissions.count+=1)
+    for i in 3:await get_tree().process_frame
+    check(runtime.mission_over and runtime.mission_won,"action completes only after actual arrests and exit")
+    check(ui.result_panel.visible and runtime.result.arrests==9,"debrief displays real arrest count")
+    runtime.finish(true)
+    check(emissions.count==1,"finish event and record are committed at most once")
+    var key := Records.key_for(0,false,1,"")
+    var record := Records.read_record(key)
+    check(record.get("wins",0)>=1 and record.last.seed==90123,"independent versioned result roundtrips")
+    check(key!=Records.key_for(0,true,1,"") and key!=Records.key_for(0,false,1,"2026-10-23"),"solo/buddy/daily are distinct leaderboards")
+    var test_path := "user://mall_records_contract.cfg"
+    DirAccess.remove_absolute(ProjectSettings.globalize_path(test_path))
+    check(Records.store("test",{"won":true,"elapsed":20.0},test_path)==OK,"atomic record save succeeds")
+    Records.store("test",{"won":true,"elapsed":30.0},test_path)
+    var row := Records.read_record("test",test_path)
+    check(row.runs==2 and row.wins==2 and row.best_seconds==20.0,"slower replay cannot overwrite best time")
+    Records.store("test",{"won":false,"elapsed":1.0},test_path)
+    row = Records.read_record("test",test_path)
+    check(row.runs==3 and row.wins==2 and row.best_seconds==20.0,"failed quick run cannot replace successful best")
+    check(runtime.stats.dressing.compound_body_savings>1000,"fixture collision grouping removes redundant bodies")
+    check(runtime.stats.cover_points>=16,"grouping preserves measured AI cover")
+    print("MALL_RELEASE_FLOW passed=%d failed=%d" % [passed,failed])
+    AudioManager.request_quit(0 if failed==0 else 1)

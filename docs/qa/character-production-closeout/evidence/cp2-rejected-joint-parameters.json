@@ -1,0 +1,74 @@
+[
+  {
+    "name": "linear_rest_02",
+    "exit": 1,
+    "summary": [
+      "SAMPLE standing_front state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.08116640150547 penetration=0.02881599962711 floor_depth=0.02881599962711 max_body=Body_thigh_L frame=32",
+      "FAIL standing_front joint anchor gap 0.08116640150547",
+      "FAIL standing_front shape penetration 0.02881599962711",
+      "FAIL standing_front natural settle (forced is NOT accepted)",
+      "SAMPLE crouched_side state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.04966769739985 penetration=0.02506110072136 floor_depth=0.02506109699607 max_body=Body_forearm_L frame=29",
+      "FAIL crouched_side shape penetration 0.02506110072136",
+      "FAIL crouched_side natural settle (forced is NOT accepted)",
+      "SAMPLE walking state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.03265785425901 penetration=0.02346260100603 floor_depth=0.02346259355545 max_body=Body_thigh_R frame=32",
+      "FAIL walking shape penetration 0.02346260100603",
+      "FAIL walking natural settle (forced is NOT accepted)",
+      "SAMPLE wall state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.08380709588528 penetration=0.03145223110914 floor_depth=0.03145223110914 max_body=Body_hand_R frame=33",
+      "FAIL wall joint anchor gap 0.08380709588528",
+      "FAIL wall shape penetration 0.03145223110914",
+      "FAIL wall natural settle (forced is NOT accepted)",
+      "SAMPLE stairs state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.0700004324317 penetration=0.05886840820312 floor_depth=0.0 max_body=Body_thigh_L frame=35",
+      "FAIL stairs joint anchor gap 0.0700004324317",
+      "FAIL stairs shape penetration 0.05886840820312",
+      "FAIL stairs natural settle (forced is NOT accepted)",
+      "RAGDOLL_DONE checks=389 failures=13"
+    ]
+  },
+  {
+    "name": "linear_rest_00",
+    "exit": 1,
+    "summary": [
+      "SAMPLE standing_front state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.31663200259209 penetration=0.0477789491415 floor_depth=0.0477789491415 max_body=Body_thigh_L frame=31",
+      "FAIL standing_front joint anchor gap 0.31663200259209",
+      "FAIL standing_front shape penetration 0.0477789491415",
+      "FAIL standing_front natural settle (forced is NOT accepted)",
+      "SAMPLE crouched_side state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.2070215344429 penetration=0.02628048509359 floor_depth=0.02628047764301 max_body=Body_forearm_L frame=29",
+      "FAIL crouched_side joint anchor gap 0.2070215344429",
+      "FAIL crouched_side shape penetration 0.02628048509359",
+      "FAIL crouched_side natural settle (forced is NOT accepted)",
+      "SAMPLE walking state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.0910886451602 penetration=0.0473198145628 floor_depth=0.04731979221106 max_body=Body_thigh_R frame=24",
+      "FAIL walking joint anchor gap 0.0910886451602",
+      "FAIL walking shape penetration 0.0473198145628",
+      "FAIL walking natural settle (forced is NOT accepted)",
+      "SAMPLE wall state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.21095582842827 penetration=0.01418253779411 floor_depth=0.01418253034353 max_body=Body_pelvis frame=35",
+      "FAIL wall joint anchor gap 0.21095582842827",
+      "FAIL wall natural settle (forced is NOT accepted)",
+      "SAMPLE stairs state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.22196926176548 penetration=0.01740807294846 floor_depth=0.0 max_body=Body_thigh_L frame=34",
+      "FAIL stairs joint anchor gap 0.22196926176548",
+      "FAIL stairs natural settle (forced is NOT accepted)",
+      "RAGDOLL_DONE checks=389 failures=13"
+    ]
+  },
+  {
+    "name": "linear_rest_05",
+    "exit": 1,
+    "summary": [
+      "SAMPLE standing_front state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.0363763384521 penetration=0.04001066088676 floor_depth=0.04001065343618 max_body=Body_thigh_R frame=33",
+      "FAIL standing_front shape penetration 0.04001066088676",
+      "FAIL standing_front natural settle (forced is NOT accepted)",
+      "SAMPLE crouched_side state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.03353656083345 penetration=0.02523642405868 floor_depth=0.0252364166081 max_body=Body_forearm_L frame=29",
+      "FAIL crouched_side shape penetration 0.02523642405868",
+      "FAIL crouched_side natural settle (forced is NOT accepted)",
+      "SAMPLE walking state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.02086241915822 penetration=0.04784207046032 floor_depth=0.04784206300974 max_body=Body_thigh_R frame=25",
+      "FAIL walking shape penetration 0.04784207046032",
+      "FAIL walking natural settle (forced is NOT accepted)",
+      "SAMPLE wall state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.04704261571169 penetration=0.0322015658021 floor_depth=0.0322015658021 max_body=Body_hand_L frame=33",
+      "FAIL wall shape penetration 0.0322015658021",
+      "FAIL wall natural settle (forced is NOT accepted)",
+      "SAMPLE stairs state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.04593850299716 penetration=0.04335677623749 floor_depth=0.0 max_body=Body_thigh_R frame=36",
+      "FAIL stairs shape penetration 0.04335677623749",
+      "FAIL stairs natural settle (forced is NOT accepted)",
+      "RAGDOLL_DONE checks=389 failures=10"
+    ]
+  }
+]

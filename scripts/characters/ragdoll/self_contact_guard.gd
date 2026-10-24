@@ -2,13 +2,17 @@ extends RefCounted
 ## Near-contact dissipative guard. No positional correction or repulsion force.
 const Contacts=preload('res://scripts/characters/ragdoll/death_contacts.gd')
 const Equipment=preload('res://scripts/characters/ragdoll/equipment_collision.gd')
-const SKIN:=.055
-const MAX_IMPULSE:=.90
+# Start dissipating before a fast forearm crosses a whole contact gap in one
+# 60Hz step. This changes velocity only; there is no pose/position correction.
+const SKIN:=.10
+# Shared-point equal/opposite impulse remains energy-dissipative. The old
+# .9 N.s cap exhausted the available response on the pelvis crossing case.
+const MAX_IMPULSE:=4.0
 static func impulse(normal:Vector3,relative_velocity:Vector3,inverse_effective_mass:float)->Vector3:
  if not normal.is_finite() or not relative_velocity.is_finite() or not is_finite(inverse_effective_mass) or inverse_effective_mass<=.000001:return Vector3.ZERO
  var closing:=relative_velocity.dot(normal)
  if closing>=-.05:return Vector3.ZERO
- return normal*minf(MAX_IMPULSE,-closing*.70/inverse_effective_mass)
+ return normal*minf(MAX_IMPULSE,-closing*1.0/inverse_effective_mass)
 static func apply_pair(a:PhysicalBone3D,b:PhysicalBone3D,equipment_only:bool=false)->void:
  var aa:=Contacts.capsule(a)
  if aa.is_empty():return

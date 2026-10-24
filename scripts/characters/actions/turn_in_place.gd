@@ -73,14 +73,33 @@ func apply(sk:Skeleton3D,root:Transform3D,delta:float,speed:float,crouched:bool)
             next_side="L" if swing=="R" else "R";swing="";completed_steps+=1
     var stance:float=foot_yaw.L+angle_difference(foot_yaw.L,foot_yaw.R)*.5
     var hip_target:=stance+clampf(angle_difference(stance,root_yaw),-deg_to_rad(16),deg_to_rad(16))
-    hip_yaw=lerp_angle(hip_yaw,hip_target,1.0-exp(-delta*10.0))
+    # A circular mean can switch branches while the feet straddle180deg.
+    # A pelvis cannot follow that instantaneous target faster than the authored
+    # bounded stepping cadence. Bound presentation yaw only; gameplay yaw stays
+    # authoritative and feet retain their exact world anchors.
+    var smooth_target:=lerp_angle(hip_yaw,hip_target,1.0-exp(-delta*10.0))
+    hip_yaw=rotate_toward(hip_yaw,smooth_target,stride_limit/swing_duration*delta)
     var pelvis:=sk.find_bone("pelvis")
     var relative:=angle_difference(root_yaw,hip_yaw)
+    # Animation pelvis has a horizontal stance offset (especially crouched).
+    # Feet and pelvis yaw follow the stepped presentation heading, so the
+    # pelvis position must use the SAME heading, not the authoritative root's
+    # instant180 command. Otherwise the body teleports across planted feet.
+    var world_pelvis:Vector3=sk.to_global(sk.get_bone_global_pose(pelvis).origin)
+    var followed:Vector3=root.origin+Basis(Vector3.UP,relative)*(world_pelvis-root.origin)
+    var parent:=sk.get_bone_parent(pelvis)
+    var parent_pose:Transform3D=sk.get_bone_global_pose(parent) if parent>=0 else Transform3D.IDENTITY
+    sk.set_bone_pose_position(pelvis,parent_pose.affine_inverse()*sk.to_local(followed))
+    sk.force_update_all_bone_transforms()
     S.set_global_basis(sk,pelvis,Basis(Vector3.UP,relative)*sk.get_bone_global_pose(pelvis).basis)
     # Weight is supported over the planted leg, not a rigid rotating mannequin.
     if swing!="":
         var p:=sk.get_bone_pose_position(pelvis)
-        p.x+=(.018 if swing=="R" else -.018)*sin(PI*swing_time/swing_duration)
+        var offset:=Vector3((.018 if swing=="R" else -.018)*sin(PI*swing_time/swing_duration),0,0)
+        # Weight transfer belongs to the same stepped pelvis heading too.
+        # Root-space x flips by180 before planted feet/pelvis can follow.
+        var parent_basis:Basis=sk.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY
+        p+=parent_basis.inverse()*Basis(Vector3.UP,relative)*offset
         sk.set_bone_pose_position(pelvis,p);sk.force_update_all_bone_transforms()
     var chest_lead:=clampf(angle_difference(hip_yaw,root_yaw),-deg_to_rad(10),deg_to_rad(10))
     var chest:=sk.find_bone("spine02")

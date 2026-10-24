@@ -1,0 +1,94 @@
+{
+  "checks": {
+    "tactical": {
+      "checks": 90,
+      "failures": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "log": "complete/tactical_replay.log"
+    },
+    "native": {
+      "checks": 92,
+      "failures": 0,
+      "engine_errors": 0,
+      "warnings": 1,
+      "log": "tactical-native-complete.log"
+    },
+    "legacy_visual": {
+      "checks": 326,
+      "failures": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "log": "complete-verify_live_replay.log"
+    },
+    "session": {
+      "checks": 2036,
+      "failures": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "log": "complete-verify_replay_session.log"
+    },
+    "root": [
+      {
+        "suite": "import",
+        "passed": true,
+        "exit_code": 0,
+        "engine_errors": 0,
+        "warnings": 0,
+        "timeout": false,
+        "seconds": 6.19,
+        "log": "import.log",
+        "sha256": "1f6afb48483d4997cd847c536fbb5ab3c08008392a93a71193c35c4da347bca3"
+      },
+      {
+        "suite": "compile",
+        "passed": true,
+        "checks": 106,
+        "failed": 0,
+        "exit_code": 0,
+        "engine_errors": 0,
+        "warnings": 0,
+        "problems": [],
+        "seconds": 4.43,
+        "log": "compile.log",
+        "sha256": "06ad7ae779fd921d2a87c3f984e9327ab9bc3df57e9220d31a4f4c42e95c94af",
+        "villa_mode": "runtime"
+      },
+      {
+        "suite": "ui",
+        "passed": true,
+        "checks": 22,
+        "failed": 0,
+        "exit_code": 0,
+        "engine_errors": 0,
+        "warnings": 0,
+        "problems": [],
+        "seconds": 2.93,
+        "log": "ui.log",
+        "sha256": "9f8d5feb0438a4866476b222b148afdfe1620e93cbd4bad5c2829505851a10ae",
+        "villa_mode": "runtime"
+      },
+      {
+        "suite": "tactical_replay",
+        "passed": true,
+        "checks": 90,
+        "failed": 0,
+        "exit_code": 0,
+        "engine_errors": 0,
+        "warnings": 0,
+        "problems": [],
+        "seconds": 26.42,
+        "log": "tactical_replay.log",
+        "sha256": "57adcc58f30402a075a9505580504c81e2aecfe47e1d5ef019e9db358be4185c",
+        "villa_mode": "runtime"
+      }
+    ]
+  },
+  "python_unit_tests": 7,
+  "native": "Xvfb X11, Godot 4.7.2 official, Mesa llvmpipe Compatibility, Dummy audio, fixed-fps60 with render loop disabled and explicit viewport draws. One VSync warning; NOT realtime FPS or Windows/4060 acceptance.",
+  "branch_base": "d4c74145030d6ccd31178c2f331ca4a8d715106e",
+  "main_observed": "b94a94e07edc7680b4fc40d98921e30caf085e63",
+  "main_merged": false,
+  "raw_metrics": "metrics.json",
+  "source": "source.json"
+}

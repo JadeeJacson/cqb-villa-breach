@@ -9,6 +9,38 @@ extends Node3D
 
 ## 不写 class_name（headless 的全局类表可能没更新），跨文件一律 preload
 const GunKit = preload("res://scripts/weapons/gun_kit.gd")
+const M870Model = preload("res://scripts/weapons/m870_model.gd")
+var _m870: Node3D
+## Dedicated M870 director owns action time only. Inventory/readiness stay here.
+var m870_managed := false
+var m870_reload_request := Callable()
+var m870_needs_pump := false
+var m870_spent_pending := false
+var _shell_commits: Dictionary = {}
+
+func m870_insert_shell(token: String) -> bool:
+    if not m870_managed or _shell_commits.has(token) or ammo_in_mag>=data.mag_size or reserve_rounds()<=0:
+        return false
+    _shell_commits[token]=true
+    for i in mags.size():
+        if mags[i]<=0:continue
+        mags[i]-=1
+        if mags[i]==0:mags.remove_at(i)
+        ammo_in_mag+=1
+        return true
+    return false
+
+func m870_finish_pump() -> void:
+    m870_needs_pump=false
+
+func m870_eject_once() -> void:
+    if not m870_spent_pending:return
+    m870_spent_pending=false
+    _eject_m870_casing()
+
+
+const KnifeStrike = preload("res://scripts/weapons/knife_strike.gd")
+var knife_strike = KnifeStrike.new()
 
 var data: WeaponData
 var ammo_in_mag := 0
@@ -42,6 +74,10 @@ func setup(p: Player, cam: Camera3D, d: WeaponData, rig: ViewModelRig) -> void:
     _cam = cam
     _rig = rig
     data = d
+    if d.model_kind == "knife":
+        ammo_in_mag = 0
+        # No gun kit, bullets, optic, muzzle/port or zero-capacity magazine loop.
+        return
     ammo_in_mag = d.mag_size
     _build_mags(d)
     _build_model()
@@ -73,7 +109,12 @@ func reserve_rounds() -> int:
 ## 机瞄该把枪放在哪：x/y 由瞄具位置反推，瞄具就正好压在屏幕中心准心上，
 ## 不用拿肉眼一点点挪 ads_pos。z 仍用数据里那支枪的贴脸距离。
 func ads_pose() -> Vector3:
-    return Vector3(-_sight.position.x, -_sight.position.y, data.ads_pos.z)
+    if data.model_kind == "knife":
+        return data.hip_pos
+    var depth := data.ads_pos.z
+    if _m870 != null:
+        depth = float(_m870.contract["view"]["ads_origin_z"])
+    return Vector3(-_sight.position.x, -_sight.position.y, depth)
 
 
 # ============================================================
@@ -85,6 +126,45 @@ func _build_model() -> void:
     add_child(_model)
 
     # 零件 / 材质 / 挂点全在 gun_kit 的表里；本文件只管把三个锚点节点放上去。
+    if data.id == "m870":
+        _m870 = M870Model.new()
+        _m870.name = "M870_UserModel"
+        _model.add_child(_m870)
+        if not _m870.build():
+            # Missing production assets must fail visibly, never masquerade as a placeholder.
+            push_error("M870 model setup failed: " + _m870.failure)
+            return
+        _m870.eject_requested.connect(_eject_m870_casing)
+        var reset_motion := Callable(_m870, "reset_motion")
+        _m870.visibility_changed.connect(reset_motion)
+        EventBus.player_died.connect(reset_motion)
+        _muzzle = _m870.anchor("WPN_Muzzle")
+        _port = _m870.anchor("WPN_EjectionPort")
+        _sight = Node3D.new()
+        _sight.name = "M870_AimReference"
+        _model.add_child(_sight)
+        if data.optic == WeaponData.OPTIC_DOT:
+            if not _m870.install_dot():
+                push_error("M870 optic setup failed: " + _m870.failure)
+                return
+            _m870.optic.camera = _rig.vm_cam if _rig != null else _cam
+            var aperture: Node3D = _m870.optic.find_child("OPTIC_Aperture", true, false)
+            _sight.position = _model.to_local(aperture.global_position)
+        else:
+            # Preserve the shipped scope choice; no shared magnified optic exists yet.
+            _sight.position = _model.to_local(_m870.anchor("WPN_LegacyScopeCenter").global_position)
+            _build_optic()
+            _m870.add_legacy_scope_mount()
+            # Legacy zero-thickness tubes otherwise disappear when viewed from inside.
+            # Duplicate only this gun's material; do not modify GunKit's shared cache.
+            for label in ["optic_tube", "optic_ring_a", "optic_ring_b"]:
+                var tube := _model.get_node(String(label)) as MeshInstance3D
+                var material := tube.material_override.duplicate() as StandardMaterial3D
+                material.cull_mode = BaseMaterial3D.CULL_DISABLED
+                tube.material_override = material
+        GunKit.adopt(_m870)
+        visible = false
+        return
     GunKit.build(data.model_kind, _model)
     # 配件件在锚点之前挂：装了抑制器之后，"看得见的那截前端"就是抑制器口
     GunKit.build_accessories(bool(data.suppressed), _model, data.model_kind)
@@ -137,11 +217,17 @@ func _update_optic(ads_amount: float) -> void:
 #  开火
 # ============================================================
 
+func _eject_m870_casing() -> void:
+    Effects.eject_casing(_port.global_position, _port.global_basis.x, true)
+
+
 func can_fire() -> bool:
-    return not is_reloading and _fire_cd <= 0.0 and ammo_in_mag > 0
+    return not is_reloading and _fire_cd <= 0.0 and ammo_in_mag > 0 and not (m870_managed and m870_needs_pump)
 
 
 func try_fire(spread_deg: float) -> bool:
+    if data.model_kind == "knife":
+        return false
     if not can_fire():
         if ammo_in_mag <= 0 and not is_reloading and _fire_cd <= 0.0:
             AudioManager.play_2d("dry_fire", -10.0)
@@ -150,6 +236,9 @@ func try_fire(spread_deg: float) -> bool:
 
     _fire_cd = 60.0 / data.rpm
     ammo_in_mag -= 1
+    if m870_managed:
+        m870_needs_pump=true
+        m870_spent_pending=true
 
     var from := _player.eye_position()
     var base_dir := _player.eye_forward()
@@ -183,8 +272,11 @@ func try_fire(spread_deg: float) -> bool:
             data.recoil_horiz * (1.0 if randf() > 0.5 else -1.0) * randf_range(0.5, 1.3))
     if not bool(data.suppressed):   # 消音器：不出枪口火光、不亮焰光灯
         Effects.muzzle_flash(muzzle_world)
-    Effects.eject_casing(_port.global_position, global_transform.basis.x,
-            GunKit.big_casing(data.model_kind))
+    if _m870 != null:
+        if not m870_managed:_m870.begin_cycle()
+    else:
+        Effects.eject_casing(_port.global_position, _port.global_basis.x,
+                GunKit.big_casing(data.model_kind))
     return true
 
 
@@ -252,7 +344,7 @@ func apply_hit_on_person(person: Node, part: String, dmg: float, muzzle: Vector3
     if civ != null:
         if data.less_lethal:
             return                # 人质吃低致命弹：不掉血、不判死，误伤失败那条硬约束也就不会被触发
-        civ.take_damage(dmg, is_head, muzzle, _player, part)
+        civ.take_damage(dmg, is_head, muzzle, _player, part, impact)
 
 
 ## 上锁的门：霰弹打在门锁位（±Door.BREACH_RANGE）一发就开。
@@ -375,6 +467,11 @@ func _cone_dir(base: Vector3, deg: float) -> Vector3:
 # ============================================================
 
 func start_reload() -> void:
+    if data.model_kind == "knife":
+        return
+    if m870_managed:
+        if m870_reload_request.is_valid():m870_reload_request.call()
+        return
     if is_reloading or ammo_in_mag >= data.mag_size or mags.is_empty():
         return
     is_reloading = true
@@ -387,6 +484,7 @@ func start_reload() -> void:
 ## 取的时候满匣优先、其次挑最满的那一匣 —— 急着换弹不该摸到空匣。
 ## 所以「打了几发就换」不会凭空多出子弹，也不会把那半匣扔掉。
 func _finish_reload() -> void:
+    if m870_managed:return # Tube rounds can only commit at shell_insert.
     if ammo_in_mag < data.mag_size and not mags.is_empty():
         var i := _pick_mag()
         var fresh := int(mags[i])
@@ -412,13 +510,17 @@ func _pick_mag() -> int:
 # ============================================================
 
 func update(delta: float, ads_amount: float, is_current: bool) -> void:
+    if data.model_kind == "knife":
+        return
+    if _m870 != null and not m870_managed:
+        _m870.tick(delta)
     if _fire_cd > 0.0:
         _fire_cd -= delta
     _kick = lerpf(_kick, 0.0, delta * 12.0)
     _kick_rot = lerpf(_kick_rot, 0.0, delta * 10.0)
 
     # 换弹推进（状态机，避免 await 悬挂在场景重载时）
-    if is_reloading:
+    if is_reloading and not m870_managed:
         _reload_timer -= delta
         if not _slide_sound_done and _reload_timer < data.reload_time * 0.45:
             _slide_sound_done = true
@@ -426,7 +528,7 @@ func update(delta: float, ads_amount: float, is_current: bool) -> void:
         if _reload_timer <= 0.0:
             _finish_reload()
 
-    if not is_current:
+    if not is_current or m870_managed:
         return
 
     var target_pos: Vector3 = data.hip_pos.lerp(ads_pose(), ads_amount)
@@ -441,3 +543,21 @@ func update(delta: float, ads_amount: float, is_current: bool) -> void:
     rotation.x = lerpf(rotation.x, _kick_rot * 0.15 + (-0.16 if is_reloading else 0.0), delta * 12.0)
     _model.position.z = _kick * 0.05
     _update_optic(ads_amount)
+
+
+## Called only by the director's knife_hit marker, never by Player's instant gun jab.
+func commit_knife_hit(stage: int, token: String) -> bool:
+    if data.model_kind != "knife" or not is_instance_valid(_player) or _player.is_dead:
+        return false
+    var hit: Dictionary = knife_strike.resolve(_player.get_world_3d().direct_space_state,
+        _cam.global_transform, [_player.get_rid()], stage, token)
+    if hit.is_empty():
+        return false
+    var person: Node = hit.target
+    # Keep the existing shared Enemy/Hostage policy; no headshot multiplier for a slash.
+    apply_hit_on_person(person, "torso", float(hit.damage), _cam.global_position)
+    AudioManager.play_2d("melee_hit", -8.0)
+    if person is Enemy:
+        last_hit_head = false
+        EventBus.hit_confirmed.emit((person as Enemy).is_dead)
+    return true

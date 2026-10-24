@@ -1,0 +1,18 @@
+test_compile_error (test_training_tactics_runner.TacticsGate.test_compile_error) ... ok
+test_duplicate (test_training_tactics_runner.TacticsGate.test_duplicate) ... ok
+test_fail_text (test_training_tactics_runner.TacticsGate.test_fail_text) ... ok
+test_failed (test_training_tactics_runner.TacticsGate.test_failed) ... ok
+test_late_engine_error (test_training_tactics_runner.TacticsGate.test_late_engine_error) ... ok
+test_missing (test_training_tactics_runner.TacticsGate.test_missing) ... ok
+test_nonzero (test_training_tactics_runner.TacticsGate.test_nonzero) ... ok
+test_timeout (test_training_tactics_runner.TacticsGate.test_timeout) ... ok
+test_too_few (test_training_tactics_runner.TacticsGate.test_too_few) ... ok
+test_unexpected_coverage (test_training_tactics_runner.TacticsGate.test_unexpected_coverage) ... ok
+test_unicode_error (test_training_tactics_runner.TacticsGate.test_unicode_error) ... ok
+test_valid (test_training_tactics_runner.TacticsGate.test_valid) ... ok
+test_warning_recorded (test_training_tactics_runner.TacticsGate.test_warning_recorded) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK

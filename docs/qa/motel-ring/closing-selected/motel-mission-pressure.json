@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "details": {
+        "ok": true
+      },
+      "name": "world_ready",
+      "ok": true
+    },
+    {
+      "details": {
+        "fit": true,
+        "hidden": true
+      },
+      "name": "spawn_ingress.north",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "furnished_reinforcement_class_ingress.north",
+      "ok": true
+    },
+    {
+      "details": {
+        "aligned": true,
+        "closest_m": 0.98281592130661,
+        "cooldown": 0.11,
+        "end": "(3.074256, 0.000828, 10.18328)",
+        "eye": "(3.155281, 1.61372, 10.22547)",
+        "hit": "{ \"position\": (4.460041, 1.24585, 10.20526), \"normal\": (-0.99988, 0.0, 0.015482), \"face_index\": -1, \"collider_id\": 200940722324, \"collider\": @CharacterBody3D@817:<CharacterBody3D#200940722324>, \"shape\": 0, \"rid\": RID(16454019711300) }",
+        "mag": 25,
+        "muzzle": "(3.938909, 1.577443, 10.30971)",
+        "nav_giveups": 0,
+        "origin": "(4.0, 0.175, -14.2)",
+        "player": "(4.8, 0.0, 10.2)",
+        "player_damage": 13.3337841005196,
+        "quiet": false,
+        "sees": true,
+        "sim_seconds": 40.8,
+        "state": 3,
+        "travelled_m": 45.6595774747548
+      },
+      "name": "pressure_reaches_and_fires_ingress.north",
+      "ok": true
+    },
+    {
+      "details": {
+        "fit": true,
+        "hidden": true
+      },
+      "name": "spawn_ingress.east",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "furnished_reinforcement_class_ingress.east",
+      "ok": true
+    },
+    {
+      "details": {
+        "aligned": true,
+        "closest_m": 2.51756048202515,
+        "cooldown": 0.11,
+        "end": "(7.316507, 0.000808, 10.27284)",
+        "eye": "(7.188617, 1.660066, 10.21324)",
+        "hit": "{ \"position\": (5.139995, 1.222602, 10.20188), \"normal\": (0.999985, 0.0, 0.005541), \"face_index\": -1, \"collider_id\": 200940722324, \"collider\": @CharacterBody3D@817:<CharacterBody3D#200940722324>, \"shape\": 0, \"rid\": RID(16454019711300) }",
+        "mag": 17,
+        "muzzle": "(6.374361, 1.62696, 10.05646)",
+        "nav_giveups": 0,
+        "origin": "(17.2, 0.175, 0.0)",
+        "player": "(4.8, 0.0, 10.2)",
+        "player_damage": 10.377112259077,
+        "quiet": false,
+        "sees": true,
+        "sim_seconds": 24.7833333333333,
+        "state": 3,
+        "travelled_m": 25.9416383802309
+      },
+      "name": "pressure_reaches_and_fires_ingress.east",
+      "ok": true
+    },
+    {
+      "details": {
+        "fit": true,
+        "hidden": true
+      },
+      "name": "spawn_ingress.west",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "furnished_reinforcement_class_ingress.west",
+      "ok": true
+    },
+    {
+      "details": {
+        "aligned": false,
+        "closest_m": 3.7960205078125,
+        "cooldown": -1.35,
+        "end": "(1.102055, 0.000824, 11.05731)",
+        "eye": "(1.241036, 1.619148, 11.02887)",
+        "hit": "{ \"position\": (2.3, 1.479554, 10.78224), \"normal\": (-1.0, 0.0, 0.0), \"face_index\": -1, \"collider_id\": 97442072275, \"collider\": Structure:<StaticBody3D#97442072275>, \"shape\": 30, \"rid\": RID(154618822656) }",
+        "mag": 8,
+        "muzzle": "(1.849529, 1.521244, 10.51112)",
+        "nav_giveups": 0,
+        "origin": "(-17.2, 0.175, 0.0)",
+        "player": "(4.8, 0.0, 10.2)",
+        "player_damage": 250.876335369707,
+        "quiet": false,
+        "sees": false,
+        "sim_seconds": 37.9833333333333,
+        "state": 3,
+        "travelled_m": 34.7720242402283
+      },
+      "name": "pressure_reaches_and_fires_ingress.west",
+      "ok": true
+    },
+    {
+      "details": 274.587231729303,
+      "name": "real_enemy_damage_occurred",
+      "ok": true
+    }
+  ],
+  "failures": 0,
+  "scope": "actual spawn and full Enemy AI, one actor per ingress trial; stationary high-health operator; not full crowded combat/balance"
+}

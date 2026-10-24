@@ -15,6 +15,8 @@ const Scenarios = preload("res://scripts/world/scenarios.gd")
 
 signal restart_requested
 signal menu_requested
+signal replay_requested
+var _replay_button: Button
 
 const CX := Ui.FRAME.x * 0.5
 const RANK_X := 225.0           # 左列中心：评级那个大字母 + 本地排行
@@ -107,6 +109,17 @@ func _ready() -> void:
     _root.add_child(btns)
     _mk_btn(btns, "再 来 一 次（R）", func() -> void: restart_requested.emit())
     _mk_btn(btns, "返 回 主 菜 单", func() -> void: menu_requested.emit())
+
+    _replay_button = Ui.button(_root, "查看战局回放", Ui.S_BODY)
+    _replay_button.position = Vector2(930, 630)
+    _replay_button.size = Vector2(300, 44)
+    _replay_button.disabled = true
+    _replay_button.pressed.connect(func() -> void: replay_requested.emit())
+
+
+func set_replay_available(available: bool) -> void:
+    _replay_button.disabled = not available
+    _replay_button.text = "查看战局回放" if available else "本局暂无可用回放"
 
 
 func _center_row(parent: Control, text: String, sz: int, col: Color, w: float,
@@ -229,7 +242,8 @@ func show_result(result: Dictionary) -> void:
         _line(_honor, "★ 新成就 · %s（在「战功与称号」里看全）" % " · ".join(anew),
             Ui.S_BODY, Ui.GOLD)
     # 记进生涯档案：这一局打出来的解锁当场生效，下一局出发前就能选
-    var fresh: Array[String] = GameState.apply_career(result)
+    var fresh: Array[String] = []
+    if not bool(result.get("development_run",false)):fresh=GameState.apply_career(result)
     for u in fresh:
         _line(_honor, "解锁 · %s（主菜单「装备」里现在能选了）" % u, Ui.S_TINY, Ui.OK)
 
@@ -244,7 +258,9 @@ func show_result(result: Dictionary) -> void:
         c.queue_free()
     var b0 := _best.get_child_count()
     var date_str := Time.get_date_string_from_system()
-    if result["daily"] and GameState.best_scores.has(date_str):
+    if bool(result.get("development_run",false)):
+        _line(_best, "重制试运行 · 不记生涯 / 排行 / 解锁", Ui.S_BODY, Ui.GOLD)
+    elif result["daily"] and GameState.best_scores.has(date_str):
         _line(_best, "每日挑战 · 今日最佳 %s" % GameState.best_scores[date_str], Ui.S_TINY, Ui.GOLD)
     elif result["daily"]:
         _line(_best, "每日挑战 · 今日首次成绩", Ui.S_TINY, Ui.MUTED)
@@ -299,6 +315,7 @@ func _reveal(items: Array, base_delay: float) -> void:
 ## 收尾台词的取法与判档：与 objective_director.debrief() 同一套 key，
 ## 但这里不碰导演（结算屏只读字典与表）。
 func _debrief_line(result: Dictionary, won: bool, reason: String) -> String:
+    if result.has("debrief_text"):return String(result.debrief_text)
     var row: Dictionary = Scenarios.lookup(GameState.mission, GameState.op)
     if typeof(row.get("debrief", "")) != TYPE_DICTIONARY:
         return ""

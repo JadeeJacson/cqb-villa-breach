@@ -20,7 +20,12 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = {
+    "m870_action_machine": ("verify_m870_action_machine.gd", 30, 60, r"M870_ACTION_DONE checks=(\d+) failed=(\d+)"),
+    "m870_fps_arms": ("verify_m870_fps_arms.tscn", 120, 1000, r"M870_FPS_ARMS_DONE checks=(\d+) failed=(\d+)"),
+    "tactical_replay": ("villa_round2/verify_tactical_replay.tscn", 180, 90, r"\[TACTICAL-REPLAY-DONE\] checks=(\d+) failures=(\d+)"),
+    "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
+    "mission_launch": ("verify_mission_launch.gd", 30, 57, r"\[MISSION-LAUNCH\] checks=(\d+) failed=(\d+)"),
     "audit_contract": ("verify_audit_contract.tscn", 90, 28, r"\[AUDIT-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "level_definition": ("verify_level_definition.tscn", 90, 58, r"\[LEVEL-DEFINITION\] checks=(\d+) failed=(\d+)"),
     "door_space": ("verify_door_space.tscn", 90, 64, r"\[DOOR-SPACE\] checks=(\d+) failed=(\d+)"),
@@ -62,6 +67,17 @@ def villa_mode_for(name: str, requested: str = "auto") -> str:
     if requested not in {"auto", "legacy", "runtime"}:
         raise ValueError("Unknown villa mode: " + requested)
     return ("legacy" if name in LEGACY_FIXTURE_SUITES else "runtime") if requested == "auto" else requested
+
+def compatibility_flags_for(name: str, requested: str = "auto") -> list[str]:
+    """Only historical geometry fixtures select legacy maps; runtime stays shipped."""
+    if villa_mode_for(name, requested) != "legacy":
+        return []
+    flags = ["--legacy-villa"]
+    # verify explicitly inspects mall_builder.gd and its legacy door/nav counts.
+    # Main's furnished mall adapter has a separate production-entry test suite.
+    if name == "verify":
+        flags.append("--legacy-mall")
+    return flags
 
 DEFAULT_SUITES = [name for name in SPECS if name != "map_audit"]
 AUDIT_CATEGORIES = ("doors", "threshold", "navfit", "islands", "anchors", "cover", "holes", "edges", "overlap", "swing")
@@ -214,6 +230,25 @@ def execute(name: str, args: list[str], budget: int, godot: str, output: Path, e
     return result
 
 
+
+def duplicate_global_classes(root: Path) -> dict[str, list[str]]:
+    """Mirror Godot's ignored-directory boundary before any engine process runs."""
+    classes: dict[str, list[str]] = {}
+    for directory, children, files in os.walk(root):
+        children[:] = sorted(d for d in children if not d.startswith("."))
+        if ".gdignore" in files:
+            children[:] = []
+            continue
+        for filename in sorted(files):
+            if not filename.endswith(".gd"):
+                continue
+            path = Path(directory) / filename
+            text = path.read_text(encoding="utf-8-sig")
+            for name in re.findall(r"(?m)^\s*class_name\s+([A-Za-z_][A-Za-z_0-9]*)\b", text):
+                classes.setdefault(name, []).append(path.relative_to(root).as_posix())
+    return {name: sorted(paths) for name, paths in sorted(classes.items()) if len(paths) > 1}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
@@ -227,6 +262,9 @@ def main() -> int:
                         help="Default auto: geometry-specific fixtures use legacy; formal/runtime gates use the shipped map")
     parser.add_argument("--no-import", action="store_true", help="Only after a successful import")
     args = parser.parse_args()
+    duplicates = duplicate_global_classes(ROOT)
+    if duplicates:
+        parser.error("Duplicate imported class_name declarations: " + json.dumps(duplicates, ensure_ascii=False))
     godot = shutil.which(args.godot)
     if not godot:
         parser.error("Godot executable not found; use --godot or GODOT")
@@ -261,10 +299,11 @@ def main() -> int:
         mode = villa_mode_for(name, "legacy" if args.legacy_villa else args.villa_mode)
         if mode == "legacy":
             if "--" not in suite_args:suite_args.append("--")
-            suite_args.append("--legacy-villa")
+            suite_args.extend(compatibility_flags_for(name, mode))
         result = execute(name, suite_args, budget, godot, output, expected_maps,
                          list(dict.fromkeys(args.audit_only)) if args.audit_only else None)
         result["villa_mode"] = mode
+        result["mall_mode"] = "legacy" if "--legacy-mall" in suite_args else "runtime"
         record(result)
         if name == "compile" and not result["passed"]:
             break  # Dependent scenes cannot be meaningful and may hang on a parse error.

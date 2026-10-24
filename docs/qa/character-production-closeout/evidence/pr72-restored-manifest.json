@@ -1,0 +1,148 @@
+{
+  "source": "GitHub MCP PR72 complete file patches; git apply --check before exact local apply; no network git; first patch metadata attempt rejected without edits, new file mode header added then exact apply succeeded",
+  "files": [
+    {
+      "path": "assets/environment/villa_context/city_surface.gdshader",
+      "sha256": "d37ea2c243375448ec2792b4fb4c1031915917dde0e02473e62473141702c9a1",
+      "git_blob": "453f70b1a1e645469db1f43859d58b600cac79e5"
+    },
+    {
+      "path": "assets/environment/villa_context/city_surface.gdshader.uid",
+      "sha256": "5e42a63506f7282344c5ebdd74124d6b1eb7fff97d963b4eb298eb7421259ba8",
+      "git_blob": "b35613c5d007ea6fe1ab7749cec82da31342b263"
+    },
+    {
+      "path": "assets/environment/villa_context/floor_safety_bollard_real.gltf",
+      "sha256": "872a4e359613aa1c861987fda30f587125874c61b51cbf7bbe719d367f410911",
+      "git_blob": "bc3a64627b066805ee47c6f2b82c4c7864160275"
+    },
+    {
+      "path": "assets/environment/villa_context/rectangular_planter_trough_real.gltf",
+      "sha256": "5eb4bef565965e1344c506621818db7dd1bac4e1b423776ad9cbdf88ce363d46",
+      "git_blob": "e4778f3b4f0ce4f1e0146fc60227956184bdc076"
+    },
+    {
+      "path": "data/levels/villa_city_context.json",
+      "sha256": "7630a65aeea4aa9ee3cc7df7c8f2ffb5ac8d307c3f2e3e32ce4edcbff2f79cf7",
+      "git_blob": "d0d248ba0e268483903870edd1dcc1c0deb1edb3"
+    },
+    {
+      "path": "scenes/dev/villa_city_context_preview.tscn",
+      "sha256": "981f640de55f46999901e41f863ecdbab354486ba39f51e33027c10715335ea6",
+      "git_blob": "3f99dab2d86dda3432bc383d05fc7961f35aacdf"
+    },
+    {
+      "path": "scripts/dev/villa_city_context_preview.gd",
+      "sha256": "424dc6ff90a18694f366996319b557f4c9b603b96026c24e3bb16798eee9c531",
+      "git_blob": "47c232590d8fe66f5fe8727cc05b8616e950895f"
+    },
+    {
+      "path": "scripts/dev/villa_city_context_preview.gd.uid",
+      "sha256": "bf371c0c8cfa02db3ecd83703c35ebe7cb02f9d661a911608d2e7d2586743ec9",
+      "git_blob": "526069704089824436d7887cbce019a2f58da3a9"
+    },
+    {
+      "path": "scripts/main.gd",
+      "sha256": "0a25f58e1e2e1b11f32112ebb91df30c2fcc853de7c8a28b9a363da3a40403ef",
+      "git_blob": "55e98ce7a310717729573f24416ca00ac06bebd2"
+    },
+    {
+      "path": "scripts/player/player.gd",
+      "sha256": "26759af5b33a98ba74a39f18fc11393e9b163ccbcd952991cd2004962d27ed29",
+      "git_blob": "77eff938b683e49111b4c1d3e100f903ba735f6f"
+    },
+    {
+      "path": "scripts/world/villa_city_context.gd",
+      "sha256": "f3f890e45addf5d46239fdce8a1e581c1efc95b97cc9df62be4596edc58ef16f",
+      "git_blob": "7e3834596304570b9a13e72054d08150ce7a4eb9"
+    },
+    {
+      "path": "scripts/world/villa_city_context.gd.uid",
+      "sha256": "dff7c1288ec57f709210051729ae93fa0b526cc8ab3748a1d023f9e2a3e7ea54",
+      "git_blob": "45f1bfdc548ef4de281cdc8333ca75cb08cb740a"
+    },
+    {
+      "path": "scripts/world/villa_exterior_builder.gd",
+      "sha256": "62689c57e7c57f6e4a85af32104bf05ede2eacc226046e0a543a2640f9cdcc6d",
+      "git_blob": "cea24aa8b4a25fe748c237ee60b4d46bb8a80a66"
+    },
+    {
+      "path": "scripts/world/villa_mission_builder.gd",
+      "sha256": "adf755572c1339b6f56bbe687af335e7d6baa038a1f21b2dd71d4b5ca65ebf17",
+      "git_blob": "68ad630e3bcff632b23a46a0f4b14940872d92f9"
+    },
+    {
+      "path": "scripts/world/villa_site_context.gd",
+      "sha256": "23309a647f70202e4b0b071613dbbb4714639ff3a6e047e93fb22a9a2bc6a38c",
+      "git_blob": "e7456e2b7ad47a485f8729711a97df41f9f65a05"
+    },
+    {
+      "path": "tests/villa_context/verify_city_context.gd",
+      "sha256": "9405048bfd03c4501091aa8c979af3a9daf367ae7656e3e1eac89c0619d0f259",
+      "git_blob": "008f775f4256e56f179f336a62461622a6c04ae4"
+    },
+    {
+      "path": "tests/villa_context/verify_city_context.gd.uid",
+      "sha256": "9920a32aea44c27f93ccd4ed4530549eaa4026af6dc02add3346020bba8d6836",
+      "git_blob": "0fd9ddaa5f4befb92fddce34267c7156fb836eb1"
+    },
+    {
+      "path": "tests/villa_context/verify_city_context.tscn",
+      "sha256": "9f166a423c2c3dad7afe235d128a1ea928ee1459cbc3d56a9528c5dd58a0bb5e",
+      "git_blob": "a6423bd8abae7f21fc1cbf94623763d8779b8ab8"
+    },
+    {
+      "path": "tests/villa_context/verify_formal_context.gd",
+      "sha256": "0b4c3f1f7ba56a8f7acb2c16f29efdb03450bc52b10bf7572a27776f355de1f3",
+      "git_blob": "f4b9b7fb8c5cd204ff71f914a1d9c9b123766d56"
+    },
+    {
+      "path": "tests/villa_context/verify_formal_context.gd.uid",
+      "sha256": "bf793f5843e2d707c4e9dd449dfa3566a62a6a00cf0748b3ad9dd4c67643d9a6",
+      "git_blob": "dad5a983200b7338add84425d51a01440df6d50d"
+    },
+    {
+      "path": "tests/villa_context/verify_formal_context.tscn",
+      "sha256": "6b4f80662f2471832e5abcc3f956e95b0a5ddb7d8f886e8501d2cd9e135195e0",
+      "git_blob": "7d3c46bc43a2fe4caf51b5ede050233e77d35166"
+    },
+    {
+      "path": "tests/villa_context/verify_site_context.gd",
+      "sha256": "2e037a5c8833724808e1dc52f60df7d06ee4f7e4bf6b6922ec6253d094157c71",
+      "git_blob": "baab695043fd7fb50dc9c1676f8e9fe30a45cba8"
+    },
+    {
+      "path": "tests/villa_context/verify_site_context.gd.uid",
+      "sha256": "59420cf8815bdda7908cb92f76041b5deee46d5791c6afe84a068d3fa5a6faee",
+      "git_blob": "bd321e1b2d00cec210ebde214b256ffa8845c878"
+    },
+    {
+      "path": "tests/villa_context/verify_site_context.tscn",
+      "sha256": "c03897122226fe4539a41e8cad1bea67f0fdc8e2c88f58a66c90cccf21d70dd1",
+      "git_blob": "d95d7fa6ce06a084d1e01c0d3c277ea370df5fd7"
+    },
+    {
+      "path": "tools/villa_context/generate_context.py",
+      "sha256": "f44e04eb987360a8e56324d7f18eb5058ca1ca15a4f2a09b3191837221e8f3e2",
+      "git_blob": "d8dac984422064ac4449c56eb28c3841e0fc7214"
+    },
+    {
+      "path": "tools/villa_context/run_checks.py",
+      "sha256": "b439d6e3d968c6d11d6148353e3ec7f47b8dfa7a31fc02bcef7e39c221072349",
+      "git_blob": "8f2029c2a693d8952dde0feab2c845ebe0ff6f85"
+    },
+    {
+      "path": "tools/villa_context/verify_export.py",
+      "sha256": "89ccedfa7a6a7d6e41f32a4c630e43ef7af3d230a48387f64aead96ba8bcf9f6",
+      "git_blob": "872633ea7abfe75e5b2e5294ca52055be9489d6e"
+    }
+  ],
+  "six_current_main_source_blobs_verified": {
+    "scripts/main.gd": "55e98ce7a310717729573f24416ca00ac06bebd2",
+    "scripts/player/player.gd": "77eff938b683e49111b4c1d3e100f903ba735f6f",
+    "scripts/world/villa_mission_builder.gd": "68ad630e3bcff632b23a46a0f4b14940872d92f9",
+    "scripts/world/villa_exterior_builder.gd": "cea24aa8b4a25fe748c237ee60b4d46bb8a80a66",
+    "scripts/world/villa_site_context.gd": "e7456e2b7ad47a485f8729711a97df41f9f65a05",
+    "scripts/world/villa_city_context.gd": "7e3834596304570b9a13e72054d08150ce7a4eb9"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "formal-menu.png": {
+    "sha256": "352b05a850494f17f8ac51c577681da07d19eead9978af8e29edd9d705528b6d",
+    "bytes": 519320,
+    "interpretation": "formal-menu",
+    "archived_losslessly": false
+  },
+  "formal-briefing.png": {
+    "sha256": "7af474148daa4702134cd48499c1afb1dd88e5ea88170755a3794601de7c97e1",
+    "bytes": 728143,
+    "interpretation": "initial player view, NOT readable briefing; immediate pause freezes typewriter/weapon raise",
+    "archived_losslessly": false
+  },
+  "formal-paused.png": {
+    "sha256": "49885210472766c520df3a2721ef6e3e135bc63951cf058c73a1c3f059a14856",
+    "bytes": 444856,
+    "interpretation": "formal-paused",
+    "archived_losslessly": true
+  }
+}

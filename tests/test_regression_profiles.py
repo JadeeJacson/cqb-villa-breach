@@ -13,8 +13,19 @@ class Profiles(unittest.TestCase):
     def test_overrides_are_explicit(self):
         self.assertEqual(runner.villa_mode_for("verify","runtime"),"runtime")
         self.assertEqual(runner.villa_mode_for("art_entry","legacy"),"legacy")
+    def test_tactical_replay_requires_full_new_coverage(self):
+        self.assertTrue(runner.assess("tactical_replay",0,"[TACTICAL-REPLAY-DONE] checks=90 failures=0\n")["passed"])
+        self.assertFalse(runner.assess("tactical_replay",0,"[TACTICAL-REPLAY-DONE] checks=83 failures=0\n")["passed"])
+    def test_tactical_replay_rejects_engine_errors_despite_green_marker(self):
+        text="[TACTICAL-REPLAY-DONE] checks=90 failures=0\nERROR: leaked render resources\n"
+        self.assertFalse(runner.assess("tactical_replay",0,text)["passed"])
     def test_invalid_mode_rejected(self):
         with self.assertRaises(ValueError):runner.villa_mode_for("verify","typo")
+    def test_mall_geometry_fixture_is_explicit(self):
+        self.assertEqual(runner.compatibility_flags_for("verify"),["--legacy-villa","--legacy-mall"])
+        self.assertEqual(runner.compatibility_flags_for("verify","runtime"),[])
+        self.assertEqual(runner.compatibility_flags_for("ops"),["--legacy-villa"])
+        self.assertEqual(runner.compatibility_flags_for("art_entry"),[])
     def test_incomplete_log_is_never_green(self):
         result=runner.assess("verify",0,"Godot Engine v4.7.2\n")
         self.assertFalse(result["passed"])

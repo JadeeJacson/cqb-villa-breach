@@ -1,0 +1,299 @@
+{
+  "checks": [
+    {
+      "details": null,
+      "name": "op0_ready",
+      "ok": true
+    },
+    {
+      "details": [
+        300.0,
+        420.0,
+        600.0
+      ],
+      "name": "op0_own_par",
+      "ok": true
+    },
+    {
+      "details": {
+        "dmg": 1.0,
+        "enemies": 12,
+        "hp": 1.0,
+        "marksmen": 2,
+        "rate": 1.0,
+        "rush": 3,
+        "spread": 1.0,
+        "truck_escape": 600.0
+      },
+      "name": "op0_role_counts",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "sweep_not_without_evidence",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "sweep_not_without_extraction",
+      "ok": true
+    },
+    {
+      "details": "",
+      "name": "op0_result_won",
+      "ok": true
+    },
+    {
+      "details": "行动结束。此重制试运行不计入生涯或排行榜。",
+      "name": "op0_custom_debrief",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op0_no_progress_writes",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op0_results_visible",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op1_ready",
+      "ok": true
+    },
+    {
+      "details": [
+        210.0,
+        300.0,
+        420.0
+      ],
+      "name": "op1_own_par",
+      "ok": true
+    },
+    {
+      "details": {
+        "dmg": 1.0,
+        "enemies": 12,
+        "hp": 1.0,
+        "marksmen": 2,
+        "rate": 1.0,
+        "rush": 3,
+        "spread": 1.0,
+        "truck_escape": 600.0
+      },
+      "name": "op1_role_counts",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "rescue_not_when_tied",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "rescue_ordered_real_civilian_647231450630",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "rescue_ordered_real_civilian_655435505134",
+      "ok": true
+    },
+    {
+      "details": 2,
+      "name": "rescue_arrival_count",
+      "ok": true
+    },
+    {
+      "details": "",
+      "name": "op1_result_won",
+      "ok": true
+    },
+    {
+      "details": "行动结束。此重制试运行不计入生涯或排行榜。",
+      "name": "op1_custom_debrief",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op1_no_progress_writes",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op1_results_visible",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op2_ready",
+      "ok": true
+    },
+    {
+      "details": [
+        180.0,
+        240.0,
+        330.0
+      ],
+      "name": "op2_own_par",
+      "ok": true
+    },
+    {
+      "details": {
+        "dmg": 1.0,
+        "enemies": 6,
+        "hp": 1.0,
+        "marksmen": 1,
+        "rate": 1.0,
+        "rush": 2,
+        "spread": 1.0,
+        "truck_escape": 600.0
+      },
+      "name": "op2_role_counts",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "hold_not_through_floor",
+      "ok": true
+    },
+    {
+      "details": 90.0166666666628,
+      "name": "hold_full_90_seconds",
+      "ok": true
+    },
+    {
+      "details": "",
+      "name": "op2_result_won",
+      "ok": true
+    },
+    {
+      "details": "行动结束。此重制试运行不计入生涯或排行榜。",
+      "name": "op2_custom_debrief",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op2_no_progress_writes",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op2_results_visible",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op3_ready",
+      "ok": true
+    },
+    {
+      "details": [
+        240.0,
+        330.0,
+        420.0
+      ],
+      "name": "op3_own_par",
+      "ok": true
+    },
+    {
+      "details": {
+        "dmg": 1.0,
+        "enemies": 9,
+        "hp": 1.0,
+        "marksmen": 2,
+        "rate": 1.0,
+        "rush": 2,
+        "spread": 1.0,
+        "truck_escape": 600.0
+      },
+      "name": "op3_role_counts",
+      "ok": true
+    },
+    {
+      "details": {
+        "aimed": false,
+        "phase": 2
+      },
+      "name": "raid_real_aim_hold_defused",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "raid_needs_evidence_after_defuse",
+      "ok": true
+    },
+    {
+      "details": "",
+      "name": "op3_result_won",
+      "ok": true
+    },
+    {
+      "details": "行动结束。此重制试运行不计入生涯或排行榜。",
+      "name": "op3_custom_debrief",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op3_no_progress_writes",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op3_results_visible",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op3_detonation_ready",
+      "ok": true
+    },
+    {
+      "details": [
+        240.0,
+        330.0,
+        420.0
+      ],
+      "name": "op3_detonation_own_par",
+      "ok": true
+    },
+    {
+      "details": {
+        "dmg": 1.0,
+        "enemies": 9,
+        "hp": 1.0,
+        "marksmen": 2,
+        "rate": 1.0,
+        "rush": 2,
+        "spread": 1.0,
+        "truck_escape": 600.0
+      },
+      "name": "op3_detonation_role_counts",
+      "ok": true
+    },
+    {
+      "details": "charge_detonated",
+      "name": "op3_detonation_result_detonated",
+      "ok": true
+    },
+    {
+      "details": "装置起爆，行动失败。",
+      "name": "op3_detonation_custom_debrief",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op3_detonation_no_progress_writes",
+      "ok": true
+    },
+    {
+      "details": null,
+      "name": "op3_detonation_results_visible",
+      "ok": true
+    }
+  ],
+  "failures": 0,
+  "scope": "real objective/director/result pipeline with scripted actions and frozen enemies; separate escort motor gate, not full combat"
+}

@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+DEPOT_ART_BUDGET static_triangles=234124 world_shadow_lights=4
+DEPOT_ART_CONTRACT checks=57 failures=0 collision_shapes=586 unique_library_assets=15 batches={ "before": 1078, "after": 194, "chunk_metres": 12, "collision_changed": false }

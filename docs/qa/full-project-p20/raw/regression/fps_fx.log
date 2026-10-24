@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "authored_port" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/verify_fps_director.gd:235)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/verify_fps_fx.gd:0)
+ERROR: Failed to load script "res://tests/verify_fps_fx.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: make (res://tests/verify_fps_fx.gd:196)
+          GDScript backtrace (most recent call first):
+              [0] make (res://tests/verify_fps_fx.gd:196)
+              [1] t_director (res://tests/verify_fps_fx.gd:230)
+              [2] _ready (res://tests/verify_fps_fx.gd:80)
+SCRIPT ERROR: Invalid access to property or key 'd' on a base object of type 'Nil'.
+          at: t_director (res://tests/verify_fps_fx.gd:231)
+          GDScript backtrace (most recent call first):
+              [0] t_director (res://tests/verify_fps_fx.gd:231)
+              [1] _ready (res://tests/verify_fps_fx.gd:80)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: make (res://tests/verify_fps_fx.gd:196)
+          GDScript backtrace (most recent call first):
+              [0] make (res://tests/verify_fps_fx.gd:196)
+              [1] t_suppressed (res://tests/verify_fps_fx.gd:336)
+              [2] _ready (res://tests/verify_fps_fx.gd:81)
+SCRIPT ERROR: Invalid access to property or key 'd' on a base object of type 'Nil'.
+          at: t_suppressed (res://tests/verify_fps_fx.gd:337)
+          GDScript backtrace (most recent call first):
+              [0] t_suppressed (res://tests/verify_fps_fx.gd:337)
+              [1] _ready (res://tests/verify_fps_fx.gd:81)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: make (res://tests/verify_fps_fx.gd:196)
+          GDScript backtrace (most recent call first):
+              [0] make (res://tests/verify_fps_fx.gd:196)
+              [1] t_hit_marker (res://tests/verify_fps_fx.gd:391)
+              [2] _ready (res://tests/verify_fps_fx.gd:82)
+SCRIPT ERROR: Invalid access to property or key 'd' on a base object of type 'Nil'.
+          at: t_hit_marker (res://tests/verify_fps_fx.gd:393)
+          GDScript backtrace (most recent call first):
+              [0] t_hit_marker (res://tests/verify_fps_fx.gd:393)
+              [1] _ready (res://tests/verify_fps_fx.gd:82)
+[FPS-FX] checks=44 failed=0

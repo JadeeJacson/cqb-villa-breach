@@ -1,0 +1,98 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "timing": "offline fixed-fps60; not realtime",
+  "requested": [
+    "verify_training_flow",
+    "verify_training_tactics_live",
+    "verify_training_buddy_live",
+    "verify_training_layout",
+    "verify_training_throwing_live",
+    "verify_training_briefing"
+  ],
+  "suites": [
+    {
+      "suite": "verify_training_flow",
+      "passed": true,
+      "checks": 27,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 11.15,
+      "log": "verify_training_flow.log",
+      "sha256": "82ce2b26f6e20f7ad57f78f69f4ac653bae7807ae79e28d73f9d3d56b659b4ff"
+    },
+    {
+      "suite": "verify_training_tactics_live",
+      "passed": true,
+      "checks": 33,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 4.62,
+      "log": "verify_training_tactics_live.log",
+      "sha256": "ff2e8d86ae77681c33a61f87d516fae74883079cc967eb12be2b9185aab21b8c"
+    },
+    {
+      "suite": "verify_training_buddy_live",
+      "passed": true,
+      "checks": 61,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 5.88,
+      "log": "verify_training_buddy_live.log",
+      "sha256": "8b1413a7a70f3135661f72f702d65486ee701444ac60dfb47e12f0226d7fff59"
+    },
+    {
+      "suite": "verify_training_layout",
+      "passed": true,
+      "checks": 146,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 3.52,
+      "log": "verify_training_layout.log",
+      "sha256": "6f90df67ed8a6c7a10b67dbe23943d9d4855cee7cc3279f03a7f2cf61668a2d5"
+    },
+    {
+      "suite": "verify_training_throwing_live",
+      "passed": false,
+      "checks": 31,
+      "failures": 1,
+      "exit_code": 1,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 1,
+      "seconds": 5.02,
+      "log": "verify_training_throwing_live.log",
+      "sha256": "d0866a4accf7e60e260a62d4cdf242c77c9d742f58257e9e2eb7dda29ec7b3b2"
+    },
+    {
+      "suite": "verify_training_briefing",
+      "passed": true,
+      "checks": 291,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 3.62,
+      "log": "verify_training_briefing.log",
+      "sha256": "a77bd764550c954451078515ab82faca117324c38c4e6b769fb0182df37ae242"
+    }
+  ]
+}

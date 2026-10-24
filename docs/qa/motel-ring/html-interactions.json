@@ -1,0 +1,10 @@
+{
+  "errors": [],
+  "interaction": "floor 2 -> zoom -> fit -> floor 1 passed",
+  "layout": {
+    "pageWidth": 390,
+    "viewport": 390,
+    "planWidth": 356,
+    "planContent": 760
+  }
+}

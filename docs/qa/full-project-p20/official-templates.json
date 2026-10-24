@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable",
+  "sha512_verified": true,
+  "archive_sha512": "ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079",
+  "windows_templates": [
+    {
+      "file": "windows_release_x86_64.exe",
+      "sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+      "bytes": 109268480
+    },
+    {
+      "file": "windows_debug_x86_64.exe",
+      "sha256": "51498b72b3a237f882ebd7d1787f06a4bc1eaf0572daab93837adcfd3cfdc107",
+      "bytes": 103176704
+    }
+  ]
+}
