@@ -18,6 +18,7 @@ const FAMILY_TITLES := {
 
 
 func _ready() -> void:
+    RenderingServer.set_default_clear_color(Color(0.03, 0.04, 0.06))
     super._ready()
     get_viewport().size_changed.connect(_layout_studio)
     _layout_studio()

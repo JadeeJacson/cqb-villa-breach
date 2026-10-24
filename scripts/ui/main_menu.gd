@@ -541,7 +541,7 @@ func _build_loadout() -> void:
     var v := _panel("装备面板", 760, 620, "LOADOUT", "SEC-02 · 装备")
     _loadout_panel = v.get_parent()
     _row(v, "装 备 与 配 件", Ui.S_TITLE, Ui.INK, true)
-    _grid_note(v, "点「开始行动」就落到枪上；配件都有代价，枪要一局一局挣出来")
+    _grid_note(v, "配置在行动开始时生效；锁定装备可在下方查看解锁条件。")
 
     _spacer(v, 4)
     # 两列：左边三个枪槽、右边五个开关。
@@ -668,16 +668,16 @@ func _loadout_notes_text() -> String:
     var r := SoundBus.radius_of(SoundBus.GUNSHOT)
     var s := SoundBus.radius_of(SoundBus.GUNSHOT_SUPPRESSED)
     if GameState.suppressor:
-        l.append("抑制器　枪声半径 %dm → %dm：一枪下去隔壁只当是关门" % [r, s])
+        l.append("抑制器　枪声半径 %dm → %dm：降低枪声传播范围" % [r, s])
         l.append("　　　　代价　枪管变长：腰射散布 +0.5°，换弹 +0.25s")
     else:
-        l.append("抑制器　未装：步枪 / 手枪枪声 %dm，别墅纵深都能听见" % r)
+        l.append("抑制器　未装：步枪 / 手枪枪声 %dm，声音传播范围较大" % r)
         l.append("　　　　好处　手感不变，破门霰弹枪本来也不给装")
     if GameState.optic == WeaponData.OPTIC_SCOPE:
-        l.append("三倍镜　机瞄视场 ×0.72、瞄准散布 ×0.7：二十米外点得中脑袋")
-        l.append("　　　　代价　视场窄、腰射散布 +0.4°：贴脸基本等于闭眼")
+        l.append("三倍镜　机瞄视场 ×0.72、瞄准散布 ×0.7：提高远距离瞄准精度")
+        l.append("　　　　代价　视场变窄，腰射散布 +0.4°")
     else:
-        l.append("红点　视场宽，室内转角贴脸更利索")
+        l.append("红点　视场较宽，适合近距离观察与瞄准")
     l.append("M870 破门霰弹枪不能装抑制器 —— 它要的就是那一声响。")
     # 没解锁的东西把"怎么才给"写在这儿：按钮上只留状态，门槛原话在这块里查。
     # 只列**表里真写了门槛**的：默认就有的枪没有 need，硬打一行会留一个光秃秃的冒号。

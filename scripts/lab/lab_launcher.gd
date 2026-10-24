@@ -12,6 +12,8 @@ static func unavailable_reason(entry: Dictionary) -> String:
         return "需要源码工程；发行包不包含此测试场。"
     if not ResourceLoader.exists(String(entry["scene"])):
         return "当前安装未包含此场景。"
+    if not String(entry.get("bootstrap", "")).is_empty() and not ResourceLoader.exists(String(entry["bootstrap"])):
+        return "当前安装缺少安全启动脚本。"
     return ""
 
 static func arguments(entry: Dictionary, source_build: bool, project_path: String) -> PackedStringArray:
@@ -22,7 +24,11 @@ static func arguments(entry: Dictionary, source_build: bool, project_path: Strin
     args.append_array(["--rendering-method", RenderingServer.get_current_rendering_method()])
     if source_build:
         args.append_array(["--path", project_path])
-    args.append(String(entry["scene"]))
+    var bootstrap := String(entry.get("bootstrap", ""))
+    if bootstrap.is_empty():
+        args.append(String(entry["scene"]))
+    else:
+        args.append_array(["--script", bootstrap])
     var user_args: Array = entry.get("user_args", [])
     if not user_args.is_empty():
         args.append("--")

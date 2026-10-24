@@ -8,6 +8,7 @@ const TIER_ORDER := [TIER_INTEGRATION, TIER_WHITEBOX, TIER_ARCHIVE]
 const TIER_TITLES := {TIER_INTEGRATION: "接入样板", TIER_WHITEBOX: "独立实验", TIER_ARCHIVE: "历史对照"}
 const TIER_NOTES := {TIER_INTEGRATION: "隔离样板不代表正式任务完成。", TIER_WHITEBOX: "独立窗口观察。", TIER_ARCHIVE: "保留原入口与回归引用。"}
 const CATEGORIES := {"featured": "推荐", "weapons": "武器", "character": "人物", "maps": "地图", "systems": "表现 / 回放", "archive": "历史"}
+const FEATURED_ORDER := ["ar_fps_actions", "cs01_fps_actions", "m870_fps_arms", "weapon_roster", "depot_reset_mission", "locomotion_m3"]
 const ENTRIES := [
     {
         "id": "locomotion_m3",
@@ -140,6 +141,8 @@ const ENTRIES := [
     },
     {
         "id": "depot_reset_mission",
+        "bootstrap": "res://scripts/lab/depot_bootstrap.gd",
+        "source_only": true,
         "title": "北仓重置 · 封存行动",
         "scene": "res://scenes/dev/depot_reset_mission.tscn",
         "category": "maps",
@@ -161,10 +164,13 @@ const ENTRIES := [
     },
     {
         "id": "depot_art_library",
-        "title": "北仓 · 素材制作场",
+        "bootstrap": "res://scripts/lab/depot_bootstrap.gd",
+        "source_only": true,
+        "user_args": ["--depot-lab"],
+        "title": "北仓重置 · 实体调试场",
         "scene": "res://scenes/dev/depot_reset_production_lab.tscn",
         "category": "maps",
-        "note": "原始素材库模型与组合观察。",
+        "note": "真实玩家、队友与目标的独立调试场，不是正式评级任务。",
         "tier": "whitebox",
         "group": "地图",
         "status": "实验 / WIP"
@@ -503,7 +509,9 @@ static func browse(category: String, query: String = "") -> Array:
                 continue
         elif cat != category:
             continue
-        var text := "%s %s %s" % [entry["id"], entry["title"], entry["note"]]
-        if needle.is_empty() or text.to_lower().contains(needle):
+        var text := "%s %s" % [entry["title"], entry["note"]]
+        if needle.is_empty() or text.to_lower().contains(needle) or String(entry["id"]).to_lower().begins_with(needle):
             found.append(entry)
+    if category == "featured" and needle.is_empty():
+        found.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return FEATURED_ORDER.find(a["id"]) < FEATURED_ORDER.find(b["id"]))
     return found

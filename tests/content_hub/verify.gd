@@ -28,6 +28,7 @@ func _ready() -> void:
         unique[entry["id"]] = true
         ok(Registry.CATEGORIES.has(entry["category"]), "category " + entry["id"])
     ok("ar_fps_actions" in ids(Registry.browse("featured")), "AR discoverable from game")
+    ok(not ids(Registry.browse("featured", "AR")).any(func(value: String) -> bool: return value.begins_with("character")), "AR search does not match character implementation ids")
     ok("cs01_fps_actions" in ids(Registry.browse("weapons", "CS01")), "case insensitive search")
     ok(Registry.browse("maps", "CS01").is_empty(), "search stays in selected category")
     ok(Registry.browse("featured", "missing-content-xyz").is_empty(), "empty search result")
@@ -65,6 +66,40 @@ func _ready() -> void:
     for key in Launcher.ENV_KEYS:
         if original[key][0]: OS.set_environment(key, original[key][1])
         else: OS.unset_environment(key)
+    var handshake := OS.get_cache_dir().path_join("cqb-content-%d.json" % OS.get_process_id())
+    if FileAccess.file_exists(handshake): DirAccess.remove_absolute(handshake)
+    var real_pid := Launcher.spawn({"scene":"res://tests/content_hub/child_probe.tscn", "engine_args":["--headless", "--audio-driver", "Dummy"], "user_args":["--handshake=" + handshake], "environment":{"CQB_AR_FPS":"1"}})
+    ok(real_pid > 0, "real engine child launched")
+    var deadline := Time.get_ticks_msec() + 15000
+    while not FileAccess.file_exists(handshake) and Time.get_ticks_msec() < deadline:
+        await get_tree().create_timer(0.05).timeout
+    ok(FileAccess.file_exists(handshake), "actual child handshake received before timeout")
+    if FileAccess.file_exists(handshake):
+        var child = JSON.parse_string(FileAccess.get_file_as_string(handshake))
+        ok(child is Dictionary and child.get("ar") == "1" and not child.get("cs01_present", true), "actual child sees isolated flags")
+        ok(int(child.get("pid", 0)) == real_pid, "handshake from exact launched process")
+        DirAccess.remove_absolute(handshake)
+    if real_pid > 0:
+        while OS.is_process_running(real_pid) and Time.get_ticks_msec() < deadline:
+            await get_tree().create_timer(0.05).timeout
+        ok(not OS.is_process_running(real_pid), "child exits without closing parent")
+        if OS.is_process_running(real_pid): OS.kill(real_pid)
+    var isolated_args := Launcher.arguments({"scene":"res://scenes/dev/depot_reset_mission.tscn", "bootstrap":"res://scripts/lab/depot_bootstrap.gd"}, true, "/tmp/project")
+    ok("--script" in isolated_args and not "res://scenes/dev/depot_reset_mission.tscn" in isolated_args, "depot launches bootstrap, never unsafe direct scene")
+    for depot_id in ["depot_reset_mission", "depot_art_library"]:
+        var depot: Dictionary = Registry.ENTRIES.filter(func(e: Dictionary) -> bool: return e["id"] == depot_id)[0]
+        ok(depot.get("bootstrap", "") == "res://scripts/lab/depot_bootstrap.gd", "depot profile guard respected " + depot_id)
+    # Counterexample for old Ui.drawn_rect: fully offscreen scroll rows must draw nothing.
+    var scroll := ScrollContainer.new()
+    scroll.size = Vector2(400, 100)
+    add_child(scroll)
+    var hidden_text := Label.new()
+    hidden_text.text = "clipped text"
+    hidden_text.position = Vector2(0, 300)
+    hidden_text.size = Vector2(100, 30)
+    scroll.add_child(hidden_text)
+    ok(not Ui.drawn_rect(hidden_text, hidden_text.text).has_area(), "fully clipped row has no drawn rectangle")
+    scroll.queue_free()
     Engine.set_meta(Hub.META_FROM_GAME, true)
     var hub := Hub.new()
     add_child(hub)
@@ -102,6 +137,7 @@ func _ready() -> void:
     ok(signalled[0], "actual content button emits existing routing signal")
     ok(labs.text == "内容与实验室", "current player-facing label")
     ok(Menu.KEYS.any(func(row: Array) -> bool: return String(row[0]).contains("4")), "knife key documented")
+    menu._refresh_achievements()
     for panel in [menu._help_panel, menu._loadout_panel, menu._ach_panel]:
         panel.visible = true
         for _i in range(3): await get_tree().process_frame
@@ -110,6 +146,41 @@ func _ready() -> void:
         ok(issues.is_empty(), "menu panel layout " + panel.name)
         ok(not menu._root.get_node("实验室入口").visible, "modal hides content shortcut")
         panel.visible = false
+    # Real long states, without saving or changing unlock rules.
+    var saved_career: Dictionary = GameState.career.duplicate(true)
+    var saved_guns: Array = GameState.loadout_guns.duplicate()
+    var saved_values := [GameState.suppressor, GameState.optic, GameState.mission, GameState.difficulty, GameState.level_variant]
+    GameState.career["runs"] = 999999
+    GameState.career["wins"] = 999999
+    GameState.career["best"] = "S"
+    for unlock in GameState.UNLOCKS: GameState.career["unlocked"][unlock["id"]] = true
+    GameState.loadout_guns = ["vk9", "m490", "ir40"]
+    GameState.suppressor = true
+    GameState.optic = WeaponData.OPTIC_SCOPE
+    GameState.mission = 3
+    GameState.difficulty = 2
+    GameState.level_variant = 2
+    menu._refresh_loadout()
+    menu._refresh_achievements()
+    for panel in [menu._loadout_panel, menu._ach_panel]:
+        panel.visible = true
+        for _i in range(3): await get_tree().process_frame
+        issues = Ui.audit(menu)
+        for issue in issues: print("LONG-STATE-AUDIT ", issue)
+        ok(issues.is_empty(), "long unlocked state " + panel.name)
+        panel.visible = false
+    for tip in Menu.TIPS:
+        menu._tip_label.text = String(tip)
+        for _i in range(2): await get_tree().process_frame
+        issues = Ui.audit(menu)
+        ok(issues.is_empty(), "actual tip fits " + String(tip).left(12))
+    GameState.career = saved_career
+    GameState.loadout_guns = saved_guns
+    GameState.suppressor = saved_values[0]
+    GameState.optic = saved_values[1]
+    GameState.mission = saved_values[2]
+    GameState.difficulty = saved_values[3]
+    GameState.level_variant = saved_values[4]
     menu.queue_free()
     await get_tree().process_frame
     print("[CONTENT-HUB] checks=%d failed=%d" % [checks, failed])
