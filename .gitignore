@@ -25,3 +25,16 @@ __pycache__/
 art_sources/*.blend
 art_sources/*.blend1
 art_sources/*.glb
+
+# Godot 导入生成物的入库口径：源入库，它的 .import 才入库；源不入库的生成缓存一律不入库。
+# - .uid 是脚本身份标识，除 docs/qa（取证快照目录）外一律入库。
+# - assets 下的 png/jpg 是导入时从内嵌贴图的 .gltf/.glb 抽出的缓存，真源是
+#   .gltf/.glb 与 art_sources，重导入可再生；m870_user 的源贴图是历史特例（已跟踪）。
+# - .translation 是 csv 翻译导入的产物，重新导入即可再生。
+assets/**/*.png
+assets/**/*.jpg
+assets/**/*.png.import
+assets/**/*.jpg.import
+*.translation
+docs/qa/**/*.uid
+docs/qa/**/*.import
