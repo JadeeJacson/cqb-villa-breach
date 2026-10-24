@@ -1,0 +1,27 @@
+extends RefCounted
+## Long-rail AR: straight-in magazine, non-reciprocating rear charging handle.
+## State-machine marker time is the only action clock; no AK rocking-mag events.
+const Base = preload("res://scripts/fps/core/fps_weapon_profile.gd")
+static func make(data = null, feel_mult: float = 1.0) -> Dictionary:
+    var p := Base.smg()
+    p.id = "ar_longrail"
+    p.fire_interval = 60.0 / 780.0
+    p.ads_time = 0.18
+    p.eye_relief_m = 0.40
+    p.view_fov = 75.0
+    p.reload_tac = {"dur":2.15,"markers":{"mag_release":0.225,"mag_stow":0.775,"mag_draw":0.9375,"mag_seat":1.70},"commit":"mag_seat"}
+    p.reload_empty = {"dur":2.60,"markers":{"mag_release":0.225,"mag_stow":0.775,"mag_draw":0.9375,"mag_seat":1.70,"charge_handle":2.275},"commit":"mag_seat"}
+    p.reload_charge = {"dur":0.90,"markers":{"charge_handle":0.575}}
+    var scale_time := 1.0
+    if data != null:
+        p.capacity = int(data.mag_size)
+        p.fire_interval = 60.0 / maxf(float(data.rpm), 1.0)
+        p.auto = bool(data.auto_fire)
+        scale_time = maxf(float(data.reload_time), 0.3) / 2.15
+    scale_time /= maxf(feel_mult, 0.1)
+    for key in ["reload_tac", "reload_empty", "reload_charge"]:
+        p[key] = p[key].duplicate(true)
+        p[key].dur *= scale_time
+        for marker in p[key].markers:
+            p[key].markers[marker] *= scale_time
+    return p
