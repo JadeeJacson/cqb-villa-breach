@@ -707,3 +707,8 @@ Linux Compatibility/llvmpipe、Dummy音频，V-Sync驱动warning保留；先前1
 ## P27 教学收尾 / 整局视觉回放
 
 队友上铐实操、整局分片存盘、独立回放库与视图模型已接入并通过影响面测试。开关默认关/高开销；视觉中性照明无音频，非全声画或目标硬件验收。详见 [P27证据](qa/teaching-replay-p27/README.md)。main整合尚待GitHub实际确认，不标作已合并。
+
+
+## AR #57 运行时收尾（2026-10-24，WIP）
+
+基于main 3edf45df普通合入原分支；校正活动节点轴心，新增AR独立V3/V4快照视图、profile与opt-in生产接线，不更换旧武器和存档。冷复制依赖工程12套专项完成，无引擎错误；27张软件渲染，不冒充完整工程/Windows/整局验收。失败尝试、实际输入指纹、每套检查数、观察入口及回退见[收尾记录](qa/ar-closeout-20261024/README.md)。关闭CQB_AR_FPS即回旧路径；Git回退只普通revert，不force-push。

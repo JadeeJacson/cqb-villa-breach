@@ -1,0 +1,283 @@
+extends Node3D
+## Visual-only adapter. StateMachine snapshots are the ONLY reload clock.
+## No inventory, ammo, fire requests, bone translations or bone scaling here.
+const Asset = preload("res://scripts/weapons/labs/realistic_weapon_asset.gd")
+const IK = preload("res://scripts/characters/ak_integration/ak_contact_ik.gd")
+const Hands = preload("res://scripts/fps/ak/fps_hand_pose.gd")
+const Materials = preload("res://scripts/fps/ak/fps_v4_materials.gd")
+const Refiner = preload("res://scripts/fps/ak/fps_v4_refiner.gd")
+const HandAction = preload("res://scripts/fps/ak/fps_hand_action.gd")
+const Profile = preload("res://scripts/fps/ar/fps_ar_profile.gd")
+const A = preload("res://scripts/fps/core/fps_state_machine.gd").Action
+var arms: Node3D
+var arms_rest: Vector3
+var skeleton: Skeleton3D
+var animation: AnimationPlayer
+var weapon: Node3D
+var optic: Node3D
+var magazine: Node3D
+var bolt: Node3D
+var handle: Node3D
+var camera: Camera3D
+var use_v4 := true
+var optic_id := "sq01_frameless"
+var automatic := false
+var failure := ""
+var motion_strength := 0.7
+var trigger_pull := 0.0
+var rate := 0.0 # Compatibility only; never advanced.
+var pending_begin := false
+var hand_action := {}
+var prop_kind := ""
+var amount := 0.0
+var profile := Profile.make()
+var snapshot := {}
+var contact := {}
+var reference := {}
+var contact_error := {"R": 0.0, "L": 0.0}
+var solver_failures: Array[String] = []
+var baseline_positions: Array[Vector3] = []
+var baseline_scales: Array[Vector3] = []
+var shapes := {}
+var support_fingers := {}
+var mag_palm := Vector3.ZERO
+var mag_basis := Basis.IDENTITY
+var mag_rest: Transform3D
+var bolt_rest: Vector3
+var handle_rest: Vector3
+var shot_age := 1.0
+var magazine_visible := true
+var left_target := Vector3.ZERO
+
+func _ready() -> void:
+    if optic_id not in ["none","sq01_frameless","sq02_thinframe"]:
+        failure = "AR long-rail FPS candidate supports none/sq01_frameless/sq02_thinframe only"
+        push_error(failure); return
+    var folder := "res://assets/fps/ak/hands_v4/" if use_v4 else "res://assets/fps/ak/hands_v3/"
+    arms = load(folder + "arms_ads.gltf").instantiate()
+    arms.position.y = -1.62
+    add_child(arms)
+    skeleton = _find_class(arms, "Skeleton3D")
+    animation = _find_class(arms, "AnimationPlayer")
+    if skeleton == null or animation == null or not animation.has_animation("fps_ads"):
+        failure = "Missing baked FPS hands"; push_error(failure); return
+    animation.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+    animation.play("fps_ads"); animation.pause(); animation.seek(0, true)
+    skeleton.force_update_all_bone_transforms()
+    # Recover anatomical palm-to-wrist contact from the original rig's calibration,
+    # NOT by pretending an arbitrary new gun anchor is already inside the glove.
+    var calibration := Transform3D(Basis(Vector3.UP,-0.045)*Basis(Vector3.RIGHT,-0.10),Vector3(0.18,-0.27,-0.28))
+    var old_targets := {"R": Vector3(0.022,-0.005,0.018), "L": Vector3(-0.027,0.018,-0.255)}
+    for side in ["R", "L"]:
+        var wrist := IK.world(skeleton,skeleton.find_bone("wrist."+side))
+        contact[side] = wrist.affine_inverse() * (global_transform * calibration * old_targets[side])
+        reference[side] = (global_basis * calibration.basis).inverse() * wrist.basis
+    for b in skeleton.get_bone_count():
+        baseline_positions.append(skeleton.get_bone_pose_position(b))
+        baseline_scales.append(skeleton.get_bone_pose_scale(b))
+    animation.seek(0.4,true)
+    for b in skeleton.get_bone_count():
+        var label := skeleton.get_bone_name(b)
+        if label.ends_with(".L") and (label.begins_with("finger") or label.begins_with("metacarpal")):
+            support_fingers[b] = skeleton.get_bone_pose_rotation(b)
+    animation.seek(0,true)
+    _build_mag_palm()
+    arms.position += Vector3(0,-0.03,-0.08)
+    arms_rest = arms.position
+    shapes = Hands.load_shapes(folder+"grip_shapes.json")
+    if use_v4:
+        Materials.apply(arms)
+        Refiner.refine(arms,skeleton)
+    var result := Asset.instantiate_checked("ar",Asset.BASE,{"optic":optic_id})
+    if result.root == null:
+        failure = str(result.failures); push_error(failure); return
+    weapon = result.root; optic = result.optic; add_child(weapon)
+    magazine = Asset.find_named(weapon,"WPN_Magazine")
+    bolt = Asset.find_named(weapon,"WPN_Bolt")
+    handle = Asset.find_named(weapon,"WPN_ChargeHandle")
+    if magazine == null or bolt == null or handle == null:
+        failure = "Missing AR long-rail moving modules"; push_error(failure); return
+    # Keep the authored stock and hardware visible in every FPS action.
+    var support_doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(folder+"support_grip.json"))
+    var q: Array = support_doc.wrist_weapon_quaternion_xyzw
+    var support_basis := Basis(Quaternion(q[0],q[1],q[2],q[3]))
+    var old_w: Array = support_doc.wrist_weapon_origin_m
+    var adapted_wrist := Vector3(old_w[0],old_w[1],old_w[2])+Vector3(-0.008,0.007,-0.015)
+    reference["L"] = support_basis
+    contact["L"] = support_basis.inverse()*(Vector3(-0.035,0.025,-0.270)-adapted_wrist)
+    var pad: Array = shapes.get("standoff_wrist_local_m",{}).get("grip_R",[0,0,0])
+    contact["R"] -= Vector3(pad[0],pad[1],pad[2])
+    mag_rest = magazine.transform; bolt_rest = bolt.position; handle_rest = handle.position
+    if optic != null: optic.set_process(false)
+    _layer(self)
+    sample(0)
+
+func _build_mag_palm() -> void:
+    var wrist := IK.world(skeleton,skeleton.find_bone("wrist.L"))
+    var center := Vector3.ZERO
+    for k in range(1,5): center += IK.world(skeleton,skeleton.find_bone("metacarpal%d.L"%k)).origin
+    center /= 4.0
+    var fwd := (IK.world(skeleton,skeleton.find_bone("finger3-1.L")).origin-wrist.origin).normalized()
+    var side := IK.world(skeleton,skeleton.find_bone("finger2-1.L")).origin-IK.world(skeleton,skeleton.find_bone("finger5-1.L")).origin
+    var normal := side.cross(fwd).normalized()
+    # Original baked support palm faces up towards the handguard.
+    if normal.dot(Vector3.UP)<0: normal = -normal
+    mag_palm = wrist.affine_inverse()*center
+    var f := wrist.basis.inverse()*fwd
+    var n := wrist.basis.inverse()*normal
+    var want_n := Vector3.RIGHT
+    var want_f := Vector3(0,0.94,-0.34).normalized()
+    mag_basis = Basis(want_n,want_f,want_n.cross(want_f)).orthonormalized()*Basis(n,f,n.cross(f)).orthonormalized().inverse()
+func _find_class(node: Node, kind: String):
+    if node.is_class(kind): return node
+    for child in node.get_children():
+        var found = _find_class(child,kind)
+        if found != null: return found
+    return null
+func _layer(node: Node) -> void:
+    if node is VisualInstance3D: node.layers = 1<<9
+    for child in node.get_children(): _layer(child)
+func anchor(label: String) -> Node3D:
+    return Asset.find_named(weapon,label)
+func on_fire_event() -> void:
+    shot_age = 0.0
+func reset_demo() -> void:
+    snapshot = {}; hand_action = {}; shot_age = 1.0; trigger_pull = 0.0
+    rate = 0.0; pending_begin = false
+    if weapon != null: sample(0)
+func sync_fps_snapshot(snap: Dictionary, delta: float) -> void:
+    snapshot = snap.duplicate(true)
+    shot_age += maxf(delta,0)
+    sample(float(snap.get("ads",0)))
+func _w(a: float,b: float,x: float) -> float:
+    return smoothstep(a,b,x)
+func weapon_pose(value: float) -> Transform3D:
+    var hip := Transform3D(Basis(Vector3.UP,0.047)*Basis(Vector3.RIGHT,-0.02),Vector3(0.10,-0.17,-0.36))
+    # Actual optic aperture; without optic, retain the virtual alignment datum (no rear mesh).
+    var aperture := anchor("OPTIC_Aperture") if optic != null else anchor("WPN_SightRear")
+    var center: Vector3 = weapon.global_transform.affine_inverse()*aperture.global_position
+    var ads := Transform3D(Basis.IDENTITY,Vector3(-center.x,-center.y,-profile.eye_relief_m-center.z))
+    var w := smoothstep(0,1,clampf(value,0,1))
+    return Transform3D(hip.basis.slerp(ads.basis,w),hip.origin.lerp(ads.origin,w))
+func sample(value: float) -> void:
+    if failure != "" or weapon == null: return
+    amount = clampf(value,0,1)
+    animation.seek(amount*0.4,true)
+    skeleton.force_update_all_bone_transforms()
+    weapon.transform = weapon_pose(amount)
+    var action := int(snapshot.get("action",0))
+    var p := float(snapshot.get("action_p",0))
+    var reload_on := action in [A.RELOAD_TAC,A.RELOAD_EMPTY]
+    var key := "reload_empty" if action == A.RELOAD_EMPTY else "reload_tac"
+    var dur: float = profile[key].dur
+    var t := p*dur # Progress maps to THIS action definition, including feel/suppressor scale.
+    var markers: Dictionary = profile[key].markers
+    var release: float = markers.mag_release
+    var stow: float = markers.mag_stow
+    var draw: float = markers.mag_draw
+    var seat: float = markers.mag_seat
+    if bool(snapshot.get("charge_only",false)):
+        t = lerpf(seat,dur,p)
+    var tuck := sin(p*PI) if reload_on else 0.0
+    # Move the shoulder group with the forward presentation; never stretch bones.
+    arms.position = arms_rest + Vector3(-0.03,0,-0.07)*tuck
+    weapon.position += Vector3(-0.20,0.06,-0.24)*tuck
+    weapon.basis *= Basis(Vector3.UP,0.65*tuck)*Basis(Vector3.FORWARD,0.55*tuck)
+    magazine.transform = mag_rest
+    magazine.visible = true
+    var support := anchor("WPN_Support_L").global_position
+    left_target = support
+    var left_rot := 0.0
+    var grip_mag := 0.0
+    var open_left := 0.0
+    if reload_on:
+        var mag_hand := anchor("WPN_MagazineGrip")
+        var seated_hand := mag_hand.global_position
+        # Straight removal along local -Y, then out to the belt. No AK rocking hook.
+        var belt := Vector3(-0.16,-0.27,0.06)
+        var mag_offset := Vector3.ZERO
+        if t < release:
+            left_target = support.lerp(seated_hand,_w(0,release,t))
+            grip_mag = _w(0,release,t)
+        elif t < stow:
+            var q := _w(release,stow,t)
+            mag_offset = Vector3(0,-0.12,0).lerp(belt,_w(0.3,1,q)) * q
+            grip_mag = 1.0
+        elif t < draw:
+            mag_offset = belt
+            magazine.visible = false
+            grip_mag = 1.0
+        elif t < seat:
+            mag_offset = belt.lerp(Vector3(0,-0.10,0),_w(draw,seat*0.86,t))
+            mag_offset = mag_offset.lerp(Vector3.ZERO,_w(seat*0.86,seat,t))
+            grip_mag = 1.0
+        else:
+            var end_t := dur
+            var charge: float = float(markers.get("charge_handle",end_t))
+            if action == A.RELOAD_EMPTY:
+                var move_to := _w(seat,lerpf(seat,charge,0.6),t)
+                var return_to := _w(charge,end_t,t)
+                left_target = seated_hand.lerp(anchor("WPN_ChargeHandle").global_position,move_to)
+                left_target = left_target.lerp(support,return_to)
+                left_rot = move_to*(1.0-return_to)
+                grip_mag = 1.0-return_to
+            else:
+                var back := _w(seat,dur,t)
+                left_target = seated_hand.lerp(support,back)
+                grip_mag = 1.0-back
+        magazine.position += mag_offset
+        if t >= release and t < seat: left_target = mag_hand.global_position
+    var stroke := 0.0
+    if reload_on and action == A.RELOAD_EMPTY:
+        var charge: float = markers.charge_handle
+        var start_t := lerpf(seat,charge,0.6)
+        stroke = _w(start_t,charge,t)*(1.0-_w(charge,lerpf(charge,dur,0.65),t))
+    handle.position = handle_rest+Vector3(0,0,0.045*stroke)
+    bolt.position = bolt_rest+Vector3(0,0,0.035*maxf(stroke,sin(clampf(shot_age/0.075,0,1)*PI)))
+    # The hand follows the moving handle, not its pre-stroke position.
+    if left_rot > 0:
+        left_target += weapon.global_basis*Vector3(0,0,0.045*stroke*left_rot)
+    if reload_on and bool(snapshot.get("charge_only",false)):
+        var grip_handle := _w(0,0.28,p)*(1.0-_w(0.64,1,p))
+        left_target = support.lerp(handle.global_position,grip_handle)
+        grip_mag = grip_handle
+    magazine_visible = magazine.visible
+    for b in support_fingers:
+        skeleton.set_bone_pose_rotation(b,skeleton.get_bone_pose_rotation(b).slerp(support_fingers[b],1.0-grip_mag))
+    Hands.apply_shapes(skeleton,shapes.get("shapes",{}),{"grip_R":1.0,"grip_L":1.0-grip_mag,"mag_L":grip_mag})
+    Hands.open_hand(skeleton,"L",open_left)
+    Hands.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],[20,28,22],maxf(trigger_pull,clampf(1.0-shot_age/0.065,0,1)))
+    var extra := HandAction.sample(hand_action)
+    for side in ["R","L"]:
+        var target: Vector3 = anchor("WPN_Grip_R").global_position if side == "R" else left_target
+        var wrist_basis: Basis = weapon.global_basis*reference[side]
+        var palm: Vector3 = contact[side]
+        if side == "L":
+            wrist_basis = wrist_basis.slerp(weapon.global_basis*mag_basis,grip_mag)
+            palm = palm.lerp(mag_palm,grip_mag)
+        var goal := Transform3D(wrist_basis,target-wrist_basis*palm)
+        if extra.has(side): goal = HandAction.apply_goal(self,goal,extra[side])
+        var pole := to_global(Vector3(0.48,-0.47,-0.20) if side == "R" else Vector3(-0.8,-0.5,0))
+        var solved := IK.solve(skeleton,side,goal,pole)
+        if not solved.ok:
+            var label := "%s a%d p%.3f ads%.3f goal%s shoulder%s: %s"%[side,action,p,amount,str(to_local(goal.origin)),str(to_local(IK.world(skeleton,skeleton.find_bone("upperarm01."+side)).origin)),str(solved)]
+            if not solver_failures.has(label): solver_failures.append(label)
+        else: Hands.distribute_twist(skeleton,side,goal.basis)
+        contact_error[side] = IK.world(skeleton,skeleton.find_bone("wrist."+side)).origin.distance_to(goal.origin)
+    if optic != null and camera != null:
+        optic.camera = camera; optic.update_optic()
+
+## Transactional view-layer attachment swap. No gameplay or save-state mutation.
+func select_optic(id: String) -> bool:
+    if weapon == null or id not in ["none", "sq01_frameless", "sq02_thinframe"]:
+        return false
+    var result := Asset.set_optic(weapon,id)
+    if not result.failures.is_empty():
+        return false
+    optic = result.node
+    optic_id = id
+    if optic != null:
+        optic.set_process(false)
+    _layer(self)
+    sample(amount)
+    return true

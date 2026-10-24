@@ -339,3 +339,11 @@ static func make_cs01() -> WeaponData:
     w.reserve = 90
     w.reload_time = 1.72
     return w
+
+
+## Opt-in AR long-rail; no catalog/unlock/save migration.
+static func make_ar_longrail() -> WeaponData:
+    var w := make_rifle()
+    w.id = "ar_longrail"
+    w.display_name = "AR LONG-RAIL"
+    return w

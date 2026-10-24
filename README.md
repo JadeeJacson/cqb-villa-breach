@@ -269,3 +269,10 @@ Enemy/Buddy真实移动与自动正式任务操作员均增加受限楼梯前跳
 原始日志与范围：`docs/qa/weapon-integration-2026-10-24/`；合并与回退：[武器入库记录](docs/WEAPON-INTEGRATION-CLOSEOUT-20261024.md)。
 
 本轮模型已通过#60、#66普通合并入库；CS01动作以#86干净整合替代#70冲突路径。最新证据与未完成项见`docs/qa/weapon-integration-2026-10-24/cs01-fps/FINAL-PORT.md`；是否合并及准确SHA以PR状态为准。合并仍为WIP，不代表成品验收。
+
+
+## AR 长导轨 #57 收尾（WIP／目标平台未验收）
+
+已补Godot4.7.2真实装配、V3/V4手臂、专属快照换弹、SQ01/SQ02实际红点及原子切换、切枪/取消/死亡恢复；按当前明确授权准备普通合并。主游戏候选 `CQB_AR_FPS=1` / `start-ar-fps.bat`；动作审阅 `start-ar-fps-lab.bat`（测试库存，O切瞄具）。默认入口、枪表、解锁与存档不变，旧AK/CS01/P17/匕首/M870及地图不替换。
+
+冷复制隔离依赖工程：12套专项全部完成、无引擎错误，27张Godot软件渲染；不是完整游戏验收。完整工程compile/UI/verify/ops/buddy、真实任务、AR第三人称/掉落、Windows/GPU/真实声画未验收。复现、失败记录、精确检查数、限制与回退见[AR验收记录](docs/qa/ar-closeout-20261024/README.md)。
