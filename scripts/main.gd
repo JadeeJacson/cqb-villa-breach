@@ -35,16 +35,6 @@ var _menu_time := 0.0
 
 func _ready() -> void:
     level_ready = false
-    # Opt-in native mall launcher; default villa selection and saved settings stay untouched.
-    if "--mall" in OS.get_cmdline_user_args() and not Engine.has_meta("mall_cli_consumed"):
-        Engine.set_meta("mall_cli_consumed",true)
-        GameState.mission = 3
-    if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args():
-        Engine.set_meta("mall_reset_launch",true)
-        Engine.set_meta("mall_reset_show_menu",not GameState.auto_start and not "--auto" in OS.get_cmdline_user_args())
-        GameState.auto_start = false
-        get_tree().change_scene_to_file.call_deferred("res://scenes/dev/mall_reset.tscn")
-        return
     # 不设置 PROCESS_MODE_ALWAYS：暂停必须真的冻住敌人、玩家与计时
     if GameState.fullscreen:
         get_window().mode = Window.MODE_FULLSCREEN
@@ -189,14 +179,6 @@ func _enter_menu() -> void:
 
 func _on_menu_start(daily: bool) -> void:
     AudioManager.play_2d("ui_click")
-    if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args():
-        GameState.daily_mode = daily
-        GameState.daily_seed = int(Time.get_date_string_from_system().replace("-","")) if daily else 0
-        GameState.pending_seed = GameState.daily_seed if daily else randi()
-        Engine.set_meta("mall_reset_launch",true)
-        Engine.set_meta("mall_reset_daily",Time.get_date_string_from_system() if daily else "")
-        get_tree().change_scene_to_file("res://scenes/dev/mall_reset.tscn")
-        return
     if daily:
         GameState.daily_mode = true
         GameState.daily_seed = int(Time.get_date_string_from_system().replace("-", ""))
@@ -216,6 +198,9 @@ func _start_run() -> void:
 
     player = Player.new()
     add_child(player)
+    # Map-owned camera settings: legacy maps retain Player defaults.
+    if map.has_method("configure_player"):
+        map.configure_player(player)
     # 入口点：别墅 / 北仓直接读 const 字段；商场图走 get_player_entry()
     # 暴露两入口随机（plan §2.2.1）—— 其他两张图没有这两个方法也不会出问题，
     # 因为 Object 资源查 get_player_entry() 不存在时返回 null，map.get() 兜底。

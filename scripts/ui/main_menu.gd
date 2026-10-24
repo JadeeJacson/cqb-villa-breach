@@ -27,7 +27,6 @@ const CX := Ui.FRAME.x * 0.5        # 屏幕中线：所有居中的东西对齐
 const COL_W := 420.0                # 按钮列宽
 const BTN_W := 330.0                # 面板里那颗按钮的宽
 
-var _mall_entry: Control
 var _root: Control
 var _help_panel: Control
 var _loadout_panel: Control
@@ -77,7 +76,6 @@ func _ready() -> void:
     _build_menu()
     _build_environment_entry()
     _build_labs_entry()
-    _build_mall_entry()
     _build_tips()
     _build_select()
     _build_status()
@@ -381,7 +379,7 @@ func _step_select(which: int, step: int) -> void:
 func _refresh_select() -> void:
     if _sel_values.size() < 3:
         return
-    _sel_values[0].text = "商场重制 · 证物撤离" if GameState.mission==3 and not "--legacy-mall" in OS.get_cmdline_user_args() else GameState.scenario_name()
+    _sel_values[0].text = GameState.scenario_name()
     _sel_values[1].text = GameState.diff_name()
     _sel_values[2].text = GameState.variant_name()
 
@@ -390,7 +388,7 @@ func _sync_cards() -> void:
     var modal: bool = (_help_panel != null and _help_panel.visible) \
         or (_loadout_panel != null and _loadout_panel.visible) \
         or (_ach_panel != null and _ach_panel.visible)
-    for c in [_tips_card, _select_card, _mall_entry]:
+    for c in [_tips_card, _select_card]:
         if c != null:
             (c as Control).visible = not modal
 
@@ -656,9 +654,6 @@ func _loadout_notes_text() -> String:
 ## 难度那行的数字全部从 DIFF_PLAN 读，绝不在 UI 里再抄一份数值表
 func _diff_notes_text() -> String:
     var d := GameState.diff_cfg()
-    if GameState.mission==3 and not "--legacy-mall" in OS.get_cmdline_user_args():
-        return "%d 名嫌犯 · 四层证物撤离 · 敌方血量 ×%.2f、伤害 ×%.2f、散布 ×%.2f、开火间隔 ×%.2f" % [
-            int(d.enemies),float(d.hp),float(d.dmg),float(d.spread),float(d.rate)]
     return "%d 名嫌犯（%d 狙击 + %d 冲锋）· 敌方血量 ×%.2f、伤害 ×%.2f、散布 ×%.2f、开火间隔 ×%.2f" % [
         int(d["enemies"]), int(d["marksmen"]), int(d["rush"]),
         float(d["hp"]), float(d["dmg"]), float(d["spread"]), float(d["rate"])]
@@ -711,25 +706,3 @@ func _refresh_loadout() -> void:
         GameState.gun_display_name(0),
         GameState.diff_name()]
     _career_line.text = GameState.career_text()
-
-
-func _build_mall_entry() -> void:
-    var box := _col("商场重制入口", Vector2(24, 563), Vector2(266, 72), 5)
-    _mall_entry = box
-    var button := Ui.button(box, "新商场 · 重制行动", Ui.S_BODY)
-    button.custom_minimum_size = Vector2(0, 42)
-    button.pressed.connect(func() -> void:
-        get_tree().paused = false
-        GameState.mission = 3
-        GameState.op = 0
-        GameState.daily_mode = false
-        GameState.pending_seed = randi()
-        Engine.set_meta("mall_reset_launch",true)
-        var error := get_tree().change_scene_to_file("res://scenes/dev/mall_reset.tscn")
-        if error != OK: push_error("Cannot open mall reset scene"))
-    var note := Label.new()
-    note.text = "四层新图 · 沿用所选装备与难度"
-    note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    note.set_meta("cx", 157.0)
-    Ui.ink(note, Ui.S_TINY, Ui.MUTED, false, 0)
-    box.add_child(note)

@@ -29,7 +29,3 @@ renderer/rendering_method="forward_plus"
 anti_aliasing/quality/msaa_3d=2
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
 environment/defaults/default_clear_color=Color(0.03, 0.04, 0.06, 1)
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/mall_release/plugin.cfg")
