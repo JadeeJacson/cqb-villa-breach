@@ -1,0 +1,14 @@
+[
+  {
+    "path": "buddy-cuff-complete.png",
+    "sha256": "e2a867be49cc4f6708f3b7657a337a197426243713dc26822e17c11028ca13de",
+    "bytes": 194866,
+    "archive": "buddy-cuff-complete.png.base64"
+  },
+  {
+    "path": "buddy-replay-end.png",
+    "sha256": "11b035853df16920dd219ce76b3f71c5d490a3c2d48cc022f5433483080652a5",
+    "bytes": 336561,
+    "archive": "buddy-replay-end.png.base64"
+  }
+]
