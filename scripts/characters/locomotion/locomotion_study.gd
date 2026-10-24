@@ -59,6 +59,16 @@ func author_motion(name:String,sk:Skeleton3D,spec_override:Dictionary={}) -> Ani
         # Per-motion width: walking need not inherit the broad ready stance.
         foot_pose.origin.x*=float(spec.get("width_scale",1.0))
         feet[side]=foot_pose
+    if absf(spec.dir.x)>.9 and absf(spec.dir.z)<.1:
+        # Side-step double support must leave room for the following boot.
+        # Relative ankle excursion is speed*cycle/2; reserve the existing
+        # .09m foot-proxy diameter plus .02m clearance. Do not clamp a moving
+        # stance foot: widen only this authored lateral clip's neutral span.
+        var left:Transform3D=feet.L;var right:Transform3D=feet.R
+        var minimum_span:float=spec.speed*spec.cycle*.5+.11
+        var expand:=maxf(0.0,(minimum_span-(left.origin.x-right.origin.x))*.5)
+        left.origin.x+=expand;right.origin.x-=expand
+        feet.L=left;feet.R=right
     var chest:=sk.find_bone("spine02")
     var pelvis:=sk.find_bone("pelvis")
     var base_chest:=sk.get_bone_global_pose(chest)
@@ -123,10 +133,10 @@ func author_motion(name:String,sk:Skeleton3D,spec_override:Dictionary={}) -> Ani
                     pitch=-.17*sin(TAU*u)
                 foot.origin+=spec.dir*travel+Vector3.UP*lift
                 foot.basis=Basis(Vector3.RIGHT,pitch)*foot.basis
-                # Diagonal steps keep separate foot lanes instead of crossing
-                # at the narrowest part of the cycle. Preview clamp, not foot lock.
-                if absf(spec.dir.x)>.1 and absf(spec.dir.z)>.1:
-                    foot.origin.x=maxf(foot.origin.x,.075) if side=="L" else minf(foot.origin.x,-.075)
+                # Keep the complete diagonal stance trajectory linear. An x-only
+                # lane clamp pins a foot in body space while the body translates,
+                # producing visible world-space sliding. Foot clearance must be
+                # validated in 3D (the feet are staggered along z), not by x alone.
             var knee_out:float=spec.get("knee_out",.05)
             var knee:=PoseSolver.point(sk,"upperleg01."+side)+Vector3(knee_out if side=="L" else -knee_out,-.35,.45)
             var error:=PoseSolver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,foot,knee)

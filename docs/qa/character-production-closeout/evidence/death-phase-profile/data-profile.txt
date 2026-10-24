@@ -1,0 +1,21 @@
+## /data/raw/cqb-death-phases/refined.jsonl
+
+- Shape: 3 rows x 8 columns
+- Duplicate rows: 0
+- Candidate key columns (distinct == rows): build_cpu_us, count, death_stage_cpu, lethal_call_cpu_us, live_stage_cpu
+
+| column | type | non-null | distinct | values |
+| --- | --- | --- | --- | --- |
+| build_cpu_us | number | 100% | 3 | 1,222,451 → 2,909,736, mean 1.913e+06 |
+| count | number | 100% | 3 | 8 → 24, mean 16 |
+| death_stage_cpu | text | 100% | 3 | top: {"death.adopt": {"max_us": 54, "samples" (1), {"death.adopt": {"max_us": 131, "samples (1), {"death.adopt": {"max_us": 72, "samples" (1) |
+| lethal_call_cpu_us | text | 100% | 3 | top: [15545, 9273, 13942, 14424, 9559, 14563, (1), [9092, 5334, 7977, 8713, 5684, 8243, 870 (1), [9583, 5337, 8376, 9033, 5593, 8464, 864 (1) |
+| live_stage_cpu | text | 100% | 3 | top: {"actions_head": {"max_us": 718, "sample (1), {"actions_head": {"max_us": 293, "sample (1), {"actions_head": {"max_us": 482, "sample (1) |
+| live_update_cpu_us | text | 100% | 3 | top: [10975, 10455, 10117, 12485, 13168, 1286 (1), [15161, 16167, 14704, 14983, 14830, 1535 (1), [38119, 35923, 31355, 29104, 29376, 2723 (1) |
+| max_active_observed | number | 100% | 2 | 8 → 12, mean 10.67 |
+| scope | text | 100% | 1 | top: headless Linux CPU, actual roles, not ta (3) |
+
+**Warnings:**
+
+- ⚠️ `scope` is constant
+

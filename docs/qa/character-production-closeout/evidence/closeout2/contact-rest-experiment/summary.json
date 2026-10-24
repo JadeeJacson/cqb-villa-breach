@@ -1,0 +1,15 @@
+{
+  "exit": 1,
+  "markers": [
+    "RAGDOLL_DONE checks=389 failures=10"
+  ],
+  "errors": [],
+  "samples": [
+    "SAMPLE standing_front state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.02998897060752 penetration=0.05046513676643 floor_depth=0.05046513676643 max_body=Body_thigh_L frame=33",
+    "SAMPLE crouched_side state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.02936158515513 penetration=0.02229734510183 floor_depth=0.02229734137654 max_body=Body_forearm_L frame=29",
+    "SAMPLE walking state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.0193745251745 penetration=0.02762165665627 floor_depth=0.02762166410685 max_body=Body_thigh_R frame=25",
+    "SAMPLE wall state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.03427528962493 penetration=0.02427325770259 floor_depth=0.02427325770259 max_body=Body_foot_L frame=163",
+    "SAMPLE stairs state=frozen reason=timeout_forced elapsed=4.01666666666666 gap=0.03183276951313 penetration=0.0376101732254 floor_depth=0.0 max_body=Body_foot_L frame=40"
+  ],
+  "scope": "mechanism probe only, original gates unchanged, production not adopted"
+}

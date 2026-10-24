@@ -163,6 +163,11 @@ func _unhandled_input(event: InputEvent) -> void:
 var _melee_cd := 0.0
 
 func _melee() -> void:
+    if is_dead:
+        return
+    if weapon_mgr != null and weapon_mgr.is_knife_equipped():
+        weapon_mgr.knife_attack()
+        return # Contact comes from the knife marker; do not also apply instant gun-jab damage.
     if _melee_cd > 0.0 or is_dead:
         return
     _melee_cd = 0.62
@@ -811,6 +816,11 @@ func _try_mantle(was_on_floor: bool, before: Vector3, wanted: Vector3, jumping: 
         return
     if not was_on_floor and not jumping:
         return
+    # Opt-in map-boundary fences are not climbable surfaces; existing props unchanged.
+    for i in get_slide_collision_count():
+        var obstacle := get_slide_collision(i).get_collider()
+        if obstacle != null and bool(obstacle.get_meta("blocks_mantle", false)):
+            return
     var gained := global_position - before
     gained.y = 0.0
     if gained.length() > wanted.length() * 0.6:

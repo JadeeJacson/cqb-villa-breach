@@ -1,0 +1,24 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "asset-only cold import, not full game",
+  "stages": [
+    {
+      "stage": "import",
+      "passed": true,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "log_sha256": "c7b0adb3403cff7de1b307f97432f1b8528e8508b695aedb473cbd7b99a5459c"
+    },
+    {
+      "stage": "verify",
+      "passed": true,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "log_sha256": "1d3b53a34609f3e885faed5fd82638ad196aafd7472e673265e8e02e26bc86a4",
+      "checks": 66,
+      "failed": 0
+    }
+  ]
+}

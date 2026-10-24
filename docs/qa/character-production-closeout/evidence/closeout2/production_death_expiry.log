@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+PRODUCTION_EXPIRY real role uses presenter 0: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PRODUCTION_EXPIRY real role uses presenter 1: true
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+PRODUCTION_EXPIRY real role uses presenter 2: true
+PRODUCTION_EXPIRY all roles share unchanged default120s policy: true
+PRODUCTION_EXPIRY 119 seconds of actual fixed physics elapsed: true
+PRODUCTION_EXPIRY no premature corpse retirement before120s: true
+PRODUCTION_EXPIRY each skin survives119s: true
+PRODUCTION_EXPIRY each skin survives119s: true
+PRODUCTION_EXPIRY each skin survives119s: true
+PRODUCTION_EXPIRY all roles naturally expire after120s: true
+PRODUCTION_EXPIRY retirement reason is expired, not capacity/reset/manual: true
+PRODUCTION_EXPIRY skin weapon aftermath and observer weak references all cleared: true
+PRODUCTION_EXPIRY mission actor survives visual expiration: true
+PRODUCTION_EXPIRY mission actor survives visual expiration: true
+PRODUCTION_EXPIRY mission actor survives visual expiration: true
+PRODUCTION_DEATH_EXPIRY_DONE checks=15 failures=0 elapsed_physics_frames=7230

@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.03221666812897
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+DEPOT_PRODUCTION_LAB_STARTED seed=20261023 enemies=12
+DEPOT_MISSION_STARTED seed=20261023
+DEPOT_SHOOTER_START (-13.0, 0.06, 7.7) player=(-13.0, 0.000137, 11.5) home=(-13.0, 0.06, 7.7) eye=(-13.01485, 1.733476, 7.776612) gaze=(0.0, -0.021693, 0.999765)
+DEPOT_SHOOTER_FRAME 12 pos=(-12.47696, 0.00084, 7.909216) player=(-13.0, 0.000137, 11.5) state=3 home=(-13.0, 0.06, 7.7) los=false face=(-13.0015, 1.49398, 10.89344) grace=3.28333333333333 eye=(-12.38701, 1.59681, 7.996076) gaze=(0.84419, 0.0, 0.536044)
+DEPOT_SHOOTER_FRAME 60 pos=(-10.54572, 0.000837, 8.681702) player=(-13.0, 0.000137, 11.5) state=3 home=(-13.0, 0.06, 7.7) los=false face=(-13.0015, 1.49398, 10.89344) grace=2.48333333333334 eye=(-10.44265, 1.623297, 8.779451) gaze=(0.928403, -0.0, 0.371576)
+DEPOT_SHOOTER_FRAME 180 pos=(-6.859305, -0.000344, 8.386502) player=(-13.0, 0.000137, 11.5) state=3 home=(-13.0, 0.06, 7.7) los=false face=(-13.0015, 1.49398, 10.89344) grace=0.48333333333334 eye=(-6.726185, 1.665267, 8.36917) gaze=(0.916237, -0.0, -0.400637)
+DEPOT_SHOOTER_DIAG state=2 pos=(0.002577, 0.00084, -0.134839) target=@CharacterBody3D@2826:<CharacterBody3D#329118652585> sees=false los=false aligned=false morale=100.0
+ERROR: DEPOT_COMBAT original enemy perception/aim/fire damages Player
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/world/depot_reset/combat_contract.gd:9)
+       [1] run (res://scripts/world/depot_reset/combat_contract.gd:63)
+DEPOT_COMBAT_CONTRACT checks=6 failures=1
+{"checks":6,"failures":["original enemy perception/aim/fire damages Player"],"scope":"Scripted real input, magazine, ray/hitbox damage, enemy death, enemy return fire; no combat pacing or blind-play acceptance."}

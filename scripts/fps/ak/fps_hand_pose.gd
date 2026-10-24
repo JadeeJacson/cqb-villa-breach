@@ -63,11 +63,13 @@ static func twist_angle(skeleton:Skeleton3D, side:String) -> float:
     var p:=axis*v.dot(axis)
     return 2.0*atan2(p.dot(axis),delta.w)
 
-static func distribute_twist(skeleton:Skeleton3D, side:String, wrist_world:Basis) -> Dictionary:
+static func distribute_twist(skeleton:Skeleton3D, side:String, wrist_world:Basis, center_override:Variant=null) -> Dictionary:
     var wrist:=skeleton.find_bone("wrist."+side)
     var l2:=skeleton.find_bone("lowerarm02."+side)
     var l1:=skeleton.find_bone("lowerarm01."+side)
-    var c:float=TWIST_CENTER.get(side,0.0)
+    # Legacy V3 uses its palm-up branch. Lower-elbow V4 uses the principal branch;
+    # q and -q must not introduce a full turn into the skinned forearm.
+    var c:float=TWIST_CENTER.get(side,0.0) if center_override==null else float(center_override)
     var before:=wrapf(twist_angle(skeleton,side),c-PI,c+PI)
     var pos:=(skeleton.global_transform*skeleton.get_bone_global_pose(wrist)).origin
     var a1:=skeleton.get_bone_rest(l2).origin.normalized()

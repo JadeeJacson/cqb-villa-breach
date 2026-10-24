@@ -61,6 +61,21 @@ func setup(p: Player, cam: Camera3D) -> void:
         vm.holder.add_child(w)
         w.setup(p, cam, d, vm)
         weapons.append(w)
+    if USE_FPS_PIPELINE:
+        var knife := Weapon.new()
+        vm.holder.add_child(knife)
+        knife.setup(p, cam, WeaponData.make_knife(), vm)
+        weapons.append(knife)
+        if not InputMap.has_action("weapon_knife"):
+            InputMap.add_action("weapon_knife")
+            var key := InputEventKey.new()
+            key.physical_keycode = KEY_4
+            InputMap.action_add_event("weapon_knife", key)
+        if not InputMap.has_action("inspect_weapon"):
+            InputMap.add_action("inspect_weapon")
+            var inspect_key := InputEventKey.new()
+            inspect_key.physical_keycode = KEY_I
+            InputMap.action_add_event("inspect_weapon", inspect_key)
     weapons[0].visible = true
     _attach_director()
 
@@ -149,8 +164,14 @@ func _unhandled_input(event: InputEvent) -> void:
         _switch_to(1)
     elif event.is_action_pressed("weapon_3"):
         _switch_to(2)
+    elif InputMap.has_action("weapon_knife") and event.is_action_pressed("weapon_knife"):
+        if weapons.size() > 3 and director != null and director.has_slot(3):
+            _switch_to(3)
     elif event.is_action_pressed("weapon_next"):
-        _switch_to((current_index + 1) % weapons.size())
+        var next := (current_index + 1) % weapons.size()
+        if next == 3 and (director == null or not director.has_slot(3)):
+            next = 0
+        _switch_to(next)
     elif event.is_action_pressed("throw_flash"):
         _throw("flash")
     elif event.is_action_pressed("throw_frag"):
@@ -218,6 +239,8 @@ func _try_shoot() -> void:
 func _switch_to(index: int) -> void:
     if throwing or index == current_index or index < 0 or index >= weapons.size():
         return
+    if weapons[index].data.model_kind == "knife" and (director == null or not director.has_slot(index)):
+        return # Never select an invisible knife after a view import failure.
     if director != null and director.try_switch(index):
         return                    # 接管期间：状态机管收枪→生效→拔枪，生效那一刻回调 _commit_switch
     _swap_target = index
@@ -352,3 +375,11 @@ func _end_throw(phase: String, reason := "") -> void:
     throw_phase = phase
     throw_failure = reason
     throw_changed.emit(_throw_kind, phase, reason)
+
+
+func is_knife_equipped() -> bool:
+    return not weapons.is_empty() and current().data.model_kind == "knife"
+
+func knife_attack() -> void:
+    if is_knife_equipped() and director != null and director.is_managed():
+        director.on_melee()

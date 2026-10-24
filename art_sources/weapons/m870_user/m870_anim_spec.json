@@ -1,0 +1,142 @@
+{
+  "asset": "M870",
+  "fps": 24,
+  "note": "Rigid-part rig: every animated piece is its own mesh node under M870_Root. Drive them with an AnimationPlayer by node path; no skinning, no armature required.",
+  "nodes": {
+    "pump_forend": "M870_Root/M870_FRM_PumpForend",
+    "mag_cap": "M870_Root/M870_BAR_MagazineCap",
+    "mag_cap_nose": "M870_Root/M870_BAR_MagazineCapNose",
+    "trigger": "M870_Root/M870_TRG_Trigger",
+    "front_sight": "M870_Root/M870_SGT_FrontSight",
+    "top_rail": "M870_Root/M870_RCV_TopRailBase"
+  },
+  "pivots_world_m": {
+    "trigger": [
+      0.006,
+      0.0,
+      -0.0435
+    ],
+    "mag_cap": [
+      0.466,
+      0.0,
+      -0.0272
+    ],
+    "pump_forend": [
+      0.453,
+      0.0,
+      -0.0272
+    ],
+    "front_sight": [
+      0.742,
+      0.0,
+      0.0096
+    ],
+    "top_rail": [
+      0.078,
+      0.0,
+      0.0085
+    ]
+  },
+  "clips": {
+    "pump": {
+      "objects": [
+        "M870_FRM_PumpForend"
+      ],
+      "channel": "location.x",
+      "delta": -0.055,
+      "frames": "1-30",
+      "loop": true,
+      "note": "Rack back 55 mm (max travel before the forend hits the receiver front face) then return."
+    },
+    "cap_off": {
+      "objects": [
+        "M870_BAR_MagazineCap",
+        "M870_BAR_MagazineCapNose"
+      ],
+      "channel": "rotation_euler.x + location.x",
+      "delta": {
+        "rotation_euler.x": -12.566,
+        "location.x": 0.03
+      },
+      "frames": "1-20"
+    },
+    "cap_on": {
+      "objects": [
+        "M870_BAR_MagazineCap",
+        "M870_BAR_MagazineCapNose"
+      ],
+      "channel": "rotation_euler.x + location.x",
+      "delta": {
+        "rotation_euler.x": 12.566,
+        "location.x": -0.03
+      },
+      "frames": "1-20"
+    },
+    "trigger_pull": {
+      "objects": [
+        "M870_TRG_Trigger"
+      ],
+      "channel": "rotation_euler.y",
+      "delta": 0.38,
+      "frames": "1-5"
+    },
+    "trigger_release": {
+      "objects": [
+        "M870_TRG_Trigger"
+      ],
+      "channel": "rotation_euler.y",
+      "delta": -0.38,
+      "frames": "1-5"
+    }
+  },
+  "reload_sequence": [
+    "pump (rack back -> eject spent shell -> present receiver)",
+    "cap_off (unscrew magazine cap)",
+    "shell_insert x4 (prop animation, see props.shell_insert)",
+    "cap_on",
+    "pump (chamber a round)",
+    "trigger_pull"
+  ],
+  "props": {
+    "shell": {
+      "node": "M870_AMMO_Shell12ga_Hull",
+      "length_m": 0.0622,
+      "diameter_m": 0.0108,
+      "insert": {
+        "from_x": 0.5,
+        "to_x": 0.245,
+        "rot_z": 3.14159,
+        "note": "base first, +X points out of the muzzle direction, so rotate 180 deg about Z to push it down the tube"
+      },
+      "eject": {
+        "from": [
+          0.14,
+          -0.014,
+          -0.018
+        ],
+        "velocity": [
+          0.05,
+          -1.35,
+          0.25
+        ],
+        "spin": [
+          8.0,
+          3.0,
+          11.0
+        ],
+        "note": "870 ejects to the RIGHT (-Y in this frame)"
+      }
+    }
+  },
+  "optic_mount": {
+    "rail_node": "M870_Root/M870_RCV_TopRailBase",
+    "rail_top_z": 0.019,
+    "rail_width_m": 0.021,
+    "pitch_m": 0.0127,
+    "free_span_x": [
+      0.1,
+      0.178
+    ],
+    "note": "Rear sight occupies X 0.077..0.095; mount an optic on X 0.100..0.178. Rail top is only 10.5 mm above the receiver top, so add a riser if you want a higher sight line."
+  }
+}

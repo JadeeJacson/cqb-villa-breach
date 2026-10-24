@@ -1,0 +1,21 @@
+--- a/tests/ragdoll/verify_ragdoll.gd
++++ b/tests/ragdoll/verify_ragdoll.gd
+@@ -191,6 +191,18 @@
+                     max_frame = frame
+         for link in anchors:
+             max_gap=maxf(max_gap,(link[0].global_transform*link[0].joint_offset.origin).distance_to(link[1].global_transform*link[2]))
++        if frame in [180,210,230]:
++            var native_sleeping:=0;var slow:=0;var max_linear:=0.0;var max_angular:=0.0
++            var per_body:Array=[]
++            for part:String in rag.bodies:
++                var body:PhysicalBone3D=rag.bodies[part]
++                var direct:=PhysicsServer3D.body_get_direct_state(body.get_rid())
++                if direct==null:continue
++                if direct.sleeping:native_sleeping+=1
++                if direct.linear_velocity.length()<Ragdoll.REST_LINEAR and direct.angular_velocity.length()<Ragdoll.REST_ANGULAR:slow+=1
++                max_linear=maxf(max_linear,direct.linear_velocity.length());max_angular=maxf(max_angular,direct.angular_velocity.length())
++                per_body.append({"part":part,"native_sleeping":direct.sleeping,"direct_linear":direct.linear_velocity.length(),"direct_angular":direct.angular_velocity.length(),"node_linear":body.linear_velocity.length(),"node_angular":body.angular_velocity.length()})
++            print("NATIVE_SLEEP_DIAG ",JSON.stringify({"sample":sample.id,"frame":frame,"state":rag.state,"native_sleeping":native_sleeping,"slow_bodies":slow,"max_linear":max_linear,"max_angular":max_angular,"rest_elapsed":rag.rest_elapsed,"bodies":per_body}))
+     print("SAMPLE ",sample.id," state=",rag.state," reason=",rag.stop_reason," elapsed=",rag.elapsed," gap=",max_gap," penetration=",max_penetration," floor_depth=",max_floor_depth," max_body=",max_body," frame=",max_frame)
+     if sample.id=="wall":
+         print("WALL_CONTACT observed=",wall_contact_seen)

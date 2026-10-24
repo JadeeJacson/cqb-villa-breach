@@ -57,4 +57,4 @@ func run() -> void:
     ok(not door.is_busy, "unrelated door behind desired movement is not operated")
     buddy.free();door.free()
     print("[DOOR-TURN-RECOVERY] checks=%d failed=%d" % [checks,failed])
-    get_tree().quit(failed)
+    AudioManager.request_quit(failed)

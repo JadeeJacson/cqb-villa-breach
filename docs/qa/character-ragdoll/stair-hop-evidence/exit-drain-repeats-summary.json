@@ -1,0 +1,41 @@
+[
+  {
+    "run": 1,
+    "passed": true,
+    "exit": 0,
+    "counts": [
+      [
+        "57",
+        "0"
+      ]
+    ],
+    "expected_checks": 57,
+    "diagnostics": []
+  },
+  {
+    "run": 2,
+    "passed": true,
+    "exit": 0,
+    "counts": [
+      [
+        "57",
+        "0"
+      ]
+    ],
+    "expected_checks": 57,
+    "diagnostics": []
+  },
+  {
+    "run": 3,
+    "passed": true,
+    "exit": 0,
+    "counts": [
+      [
+        "57",
+        "0"
+      ]
+    ],
+    "expected_checks": 57,
+    "diagnostics": []
+  }
+]

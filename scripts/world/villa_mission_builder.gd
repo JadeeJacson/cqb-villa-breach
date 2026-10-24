@@ -8,6 +8,9 @@ const SPEC="res://data/levels/villa_round2_mission.json"
 static func read() -> Dictionary:return JSON.parse_string(FileAccess.get_file_as_string(SPEC))
 static func point(root: Node3D, id: String) -> Vector3:
     return D.vec3(root.get_meta("villa_mission").definition.anchors[id].position)
+static func configure_player(player: Player) -> void:
+    # Villa-only skyline: default Player far=90m would clip every distant tower.
+    player.cam.far=900.0
 static func get_player_entry_for(root: Node3D) -> Vector3:
     return point(root,root.get_meta("villa_mission_spec").entry)+Vector3.UP*.03
 static func get_buddy_entry_for(root: Node3D) -> Vector3:
