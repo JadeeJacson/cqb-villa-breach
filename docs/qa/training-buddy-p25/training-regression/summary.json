@@ -1,0 +1,28 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "timing": "offline fixed-fps60; not realtime",
+  "requested": [
+    "verify_training_flow",
+    "verify_training_tactics_live",
+    "verify_training_buddy_live",
+    "verify_training_layout",
+    "verify_training_throwing_live",
+    "verify_training_briefing"
+  ],
+  "suites": [
+    {
+      "suite": "verify_training_flow",
+      "passed": false,
+      "checks": 0,
+      "failures": -1,
+      "exit_code": 124,
+      "engine_errors": 2,
+      "warnings": 0,
+      "completion_markers": 0,
+      "failure_lines": 1,
+      "seconds": 150.01,
+      "log": "verify_training_flow.log",
+      "sha256": "52d29d4b3c4d9aef2e9bc4e7716494ffb46425c7348f86a25d189afebe5c4619"
+    }
+  ]
+}
