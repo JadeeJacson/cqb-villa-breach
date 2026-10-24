@@ -82,6 +82,13 @@ func _walk(path:PackedVector3Array,origin:Vector3,goal:Vector3) -> Dictionary:
             frames+=operator.frames-before;max_step=maxf(max_step,operator.max_step)
             previous=actor.global_position;interaction_cooldown=frames+12
             Input.action_press("move_forward")
+            # A real F/pull/sidestep changes position. Following the old next
+            # corner from that displaced point can cut through HallEastB.
+            # Query again; never warp, alter collision or skip the final goal.
+            path=NavigationServer3D.map_get_path(get_world_3d().navigation_map,actor.global_position,goal,true)
+            next=0
+            if path.size()<2:break
+            continue
         actor._yaw=atan2(-delta.x,-delta.z);actor.rotation.y=actor._yaw
         await get_tree().physics_frame
         frames+=1

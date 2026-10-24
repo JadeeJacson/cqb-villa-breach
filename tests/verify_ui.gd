@@ -89,10 +89,21 @@ func _screen_menu() -> void:
     add_child(mm)
     await _settle()
     _audit("主菜单", mm)
+    var entries: Array[Control] = []
+    for c in _controls_of(mm):
+        if c is BaseButton and c.is_visible_in_tree(): entries.append(c)
+    var overlaps := 0
+    for i in entries.size():
+        for j in range(i + 1, entries.size()):
+            if entries[i].get_global_rect().intersects(entries[j].get_global_rect()): overlaps += 1
+    _ok(overlaps == 0, "主线地图、训练与回放入口没有按钮重叠（%d）" % overlaps)
 
     mm._help_panel.visible = true
     await _settle()
     _audit("操作说明面板", mm._help_panel)
+    for entry in entries:
+        if entry is Button and entry.text == "已保存回放":
+            _ok(not entry.is_visible_in_tree(), "面板展开时回放库入口隐藏")
 
     mm._refresh_loadout()
     mm._loadout_panel.visible = true
