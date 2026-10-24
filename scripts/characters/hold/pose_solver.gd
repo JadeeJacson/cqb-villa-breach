@@ -1,6 +1,8 @@
 extends RefCounted
-## Offline/transition preparation helper. Never processes frames or writes the visible actor.
+## Shared authoring/runtime pose solver. Only callers own update order; no process callback.
 ## Uses the existing anatomical chain (including its roll joints), not a replacement rig.
+## Reference switch is process-local and never touches project/user settings.
+static var batched_limbs:bool=not "--character-reference" in OS.get_cmdline_user_args()
 static func clone_skeleton(source: Skeleton3D) -> Skeleton3D:
     var result := Skeleton3D.new()
     for i in source.get_bone_count():
@@ -29,7 +31,44 @@ static func align(sk: Skeleton3D, bone: int, from: Vector3, to: Vector3) -> void
     set_global_basis(sk,bone,Basis(delta)*sk.get_bone_global_pose(bone).basis)
 static func arm(sk: Skeleton3D, side: String, goal: Transform3D, pole: Vector3) -> float:
     return limb(sk,"upperarm01."+side,"lowerarm01."+side,"wrist."+side,goal,pole)
+## Godot 4.7.2 get_bone_global_pose() updates its dirty ancestor chain natively.
+## Keep sequential dependencies (including roll joints and scaled chains), but do
+## not traverse/notify the WHOLE skeleton after every individual rotation write.
+## A final full commit is retained for callers that consume pose_updated.
+static func _set_dependency_basis(sk:Skeleton3D,bone:int,basis:Basis) -> void:
+    var parent:=sk.get_bone_parent(bone)
+    var parent_basis:=sk.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY
+    sk.set_bone_pose_rotation(bone,(parent_basis.inverse()*basis).orthonormalized().get_rotation_quaternion())
+static func _align_dependency(sk:Skeleton3D,bone:int,from:Vector3,to:Vector3) -> void:
+    if from.length()<.00001 or to.length()<.00001:return
+    var delta:=Quaternion(from.normalized(),to.normalized())
+    _set_dependency_basis(sk,bone,Basis(delta)*sk.get_bone_global_pose(bone).basis)
 static func limb(sk: Skeleton3D, upper_name: String, lower_name: String, end_name: String, goal: Transform3D, pole: Vector3) -> float:
+    if not batched_limbs:return _limb_reference(sk,upper_name,lower_name,end_name,goal,pole)
+    var upper := sk.find_bone(upper_name)
+    var lower := sk.find_bone(lower_name)
+    var wrist := sk.find_bone(end_name)
+    var shoulder := sk.get_bone_global_pose(upper).origin
+    var elbow := sk.get_bone_global_pose(lower).origin
+    var hand := sk.get_bone_global_pose(wrist).origin
+    var a := shoulder.distance_to(elbow)
+    var b := elbow.distance_to(hand)
+    var direction := goal.origin-shoulder
+    var distance := clampf(direction.length(),absf(a-b)+0.0001,a+b-0.0001)
+    var axis := direction.normalized()
+    var across := pole-shoulder
+    across = (across-axis*across.dot(axis)).normalized()
+    var along := (a*a-b*b+distance*distance)/(2.0*distance)
+    var height := sqrt(maxf(0,a*a-along*along))
+    var target_elbow := shoulder+axis*along+across*height
+    _align_dependency(sk,upper,elbow-shoulder,target_elbow-shoulder)
+    elbow=sk.get_bone_global_pose(lower).origin
+    hand=sk.get_bone_global_pose(wrist).origin
+    _align_dependency(sk,lower,hand-elbow,goal.origin-elbow)
+    _set_dependency_basis(sk,wrist,goal.basis)
+    sk.force_update_all_bone_transforms()
+    return sk.get_bone_global_pose(wrist).origin.distance_to(goal.origin)
+static func _limb_reference(sk: Skeleton3D, upper_name: String, lower_name: String, end_name: String, goal: Transform3D, pole: Vector3) -> float:
     var upper := sk.find_bone(upper_name)
     var lower := sk.find_bone(lower_name)
     var wrist := sk.find_bone(end_name)

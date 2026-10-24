@@ -1,0 +1,62 @@
+[
+  {
+    "suite": "tactical_action",
+    "exit": 0,
+    "errors": 0,
+    "completion": [
+      "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+      "",
+      "TACTICAL_ACTION 20 checks / 0 failures"
+    ]
+  },
+  {
+    "suite": "death_handoff",
+    "exit": 0,
+    "errors": 0,
+    "completion": [
+      "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+      "",
+      "DEATH_HANDOFF 14 checks / 0 failures"
+    ]
+  },
+  {
+    "suite": "action_runtime_budget",
+    "exit": 0,
+    "errors": 0,
+    "completion": [
+      "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+      "",
+      "ACTION_RUNTIME_BUDGET 1008 checks / 0 failures"
+    ]
+  },
+  {
+    "suite": "stage6_feedback",
+    "exit": 0,
+    "errors": 0,
+    "completion": [
+      "FEEDBACK_SETTLE y=0.02280907705426 linear=0.0 angular=0.0",
+      "FEEDBACK_CHECK real tossed rifle settles on floor without prolonged spinning: true",
+      "[STAGE6-FEEDBACK] checks=212 failed=0"
+    ]
+  },
+  {
+    "suite": "action_refinement",
+    "exit": 0,
+    "errors": 0,
+    "completion": [
+      "REFINEMENT_CHECK physical toss is actor-relative right-forward 3.14159265358979: true",
+      "REFINEMENT_CHECK physical toss is actor-relative right-forward -1.5707963267949: true",
+      "[ACTION-REFINEMENT] checks=87 failed=0"
+    ]
+  },
+  {
+    "suite": "verify",
+    "exit": 0,
+    "errors": 0,
+    "completion": [
+      "CHECK native drop has mesh and collision: true",
+      "CHECK drop preserves gameplay gun flag: true",
+      "[CHARACTER-GAMEPLAY] checks=124 failed=0"
+    ]
+  }
+]

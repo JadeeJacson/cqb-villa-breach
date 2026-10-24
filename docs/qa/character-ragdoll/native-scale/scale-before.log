@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: FAIL floating-point drift accepted: (0.99999, 1.0, 0.99999)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/ragdoll/verify_production_scale.gd:9)
+       [1] run (res://tests/ragdoll/verify_production_scale.gd:20)
+ERROR: FAIL floating-point drift accepted: (0.999972, 1.0, 0.999972)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/ragdoll/verify_production_scale.gd:9)
+       [1] run (res://tests/ragdoll/verify_production_scale.gd:20)
+ERROR: FAIL floating-point drift accepted: (1.0005, 1.0, 0.9995)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/ragdoll/verify_production_scale.gd:9)
+       [1] run (res://tests/ragdoll/verify_production_scale.gd:20)
+[PRODUCTION-SCALE] checks=10 failed=3

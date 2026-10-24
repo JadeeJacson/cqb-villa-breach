@@ -1,0 +1,18 @@
+{
+ "summary": {
+  "errors": 1,
+  "warnings": 0,
+  "rooms": 82,
+  "portals": 96,
+  "doors": 38,
+  "stairs": 2,
+  "windows": 28,
+  "wall_boxes": 340,
+  "slab_boxes": 129,
+  "unique_ids": true
+ },
+ "errors": [
+  "window: 洞口重叠 w.f2.s1/p.f2.s1.entry"
+ ],
+ "warnings": []
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "name": "jump_motion_contract",
+    "exit": 0,
+    "completion": [
+      [
+        "JUMP-MOTION-CONTRACT",
+        "17",
+        "0"
+      ]
+    ],
+    "errors": [],
+    "seconds": 1.47,
+    "pass": true
+  },
+  {
+    "name": "stair_hop_visual",
+    "exit": 0,
+    "completion": [
+      [
+        "STAIR-HOP-VISUAL",
+        "20",
+        "0"
+      ]
+    ],
+    "errors": [],
+    "seconds": 3.62,
+    "pass": true
+  },
+  {
+    "name": "stair_stall_hop",
+    "exit": 0,
+    "completion": [
+      [
+        "STAIR-STALL-HOP",
+        "31",
+        "0"
+      ]
+    ],
+    "errors": [],
+    "seconds": 3.82,
+    "pass": true
+  },
+  {
+    "name": "stair_hop_death_handoff",
+    "exit": 0,
+    "completion": [
+      [
+        "STAIR-HOP-DEATH",
+        "22",
+        "0"
+      ]
+    ],
+    "errors": [],
+    "seconds": 3.82,
+    "pass": true
+  },
+  {
+    "name": "stair_hop_downed",
+    "exit": 0,
+    "completion": [
+      [
+        "STAIR-HOP-DOWNED",
+        "11",
+        "0"
+      ]
+    ],
+    "errors": [],
+    "seconds": 3.37,
+    "pass": true
+  },
+  {
+    "name": "stair_continuous_hop",
+    "exit": 0,
+    "completion": [
+      [
+        "STAIR-CONTINUOUS-HOP",
+        "14",
+        "0"
+      ]
+    ],
+    "errors": [],
+    "seconds": 3.92,
+    "pass": true
+  },
+  {
+    "name": "operator_stair_jump_input",
+    "exit": 0,
+    "completion": [
+      [
+        "OPERATOR-STAIR-INPUT",
+        "10",
+        "0"
+      ]
+    ],
+    "errors": [],
+    "seconds": 1.87,
+    "pass": false
+  }
+]

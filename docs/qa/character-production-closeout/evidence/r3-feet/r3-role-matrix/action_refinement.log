@@ -1,0 +1,105 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POSTURE_PRE_GAZE (-0.014851, 1.631886, 0.117736) spine01 (0.005849, 1.3228, 0.02461) neck (-0.012695, 1.532062, 0.076785)
+POSTURE_AFTER head=(-0.014851, 1.632538, 0.116202) knee=20.5080869452593 old_knee=8.15063549130547
+REFINEMENT_CHECK soft forward waist and rounded upper back, not reverse arch: true
+REFINEMENT_CHECK natural standing knee has mild flex L: true
+REFINEMENT_CHECK neutral stance preserves planted boot L: true
+REFINEMENT_CHECK natural standing knee has mild flex R: true
+REFINEMENT_CHECK neutral stance preserves planted boot R: true
+REFINEMENT_CHECK zero weight leaves moving/crouched poses unchanged: true
+TURN_REFINEMENT crouch=false hz=30 sign=-1.0 steps=4 settle_s=1.26666666666667 stride_m=0.29081547260284 planted_drift_m=0.00000019655981 lift_m=0.06789149497032
+REFINEMENT_CHECK 180 degree turn uses 4-6 purposeful steps: true
+REFINEMENT_CHECK both feet and hips finish 180 within 2.35 seconds: true
+REFINEMENT_CHECK large turn makes substantial spatial stride: true
+REFINEMENT_CHECK larger stride retains <=3mm support-foot drift: true
+REFINEMENT_CHECK larger stride has bounded visible clearance: true
+REFINEMENT_CHECK presentation never translates gameplay root: true
+TURN_REFINEMENT crouch=false hz=30 sign=1.0 steps=4 settle_s=1.26666666666667 stride_m=0.29081547260284 planted_drift_m=0.00000019599418 lift_m=0.06789152477264
+REFINEMENT_CHECK 180 degree turn uses 4-6 purposeful steps: true
+REFINEMENT_CHECK both feet and hips finish 180 within 2.35 seconds: true
+REFINEMENT_CHECK large turn makes substantial spatial stride: true
+REFINEMENT_CHECK larger stride retains <=3mm support-foot drift: true
+REFINEMENT_CHECK larger stride has bounded visible clearance: true
+REFINEMENT_CHECK presentation never translates gameplay root: true
+TURN_REFINEMENT crouch=false hz=60 sign=-1.0 steps=4 settle_s=1.2 stride_m=0.29081547260284 planted_drift_m=0.00000030848014 lift_m=0.06986922178745
+REFINEMENT_CHECK 180 degree turn uses 4-6 purposeful steps: true
+REFINEMENT_CHECK both feet and hips finish 180 within 2.35 seconds: true
+REFINEMENT_CHECK large turn makes substantial spatial stride: true
+REFINEMENT_CHECK larger stride retains <=3mm support-foot drift: true
+REFINEMENT_CHECK larger stride has bounded visible clearance: true
+REFINEMENT_CHECK presentation never translates gameplay root: true
+TURN_REFINEMENT crouch=false hz=60 sign=1.0 steps=4 settle_s=1.2 stride_m=0.29081547260284 planted_drift_m=0.00000028125325 lift_m=0.06986917708397
+REFINEMENT_CHECK 180 degree turn uses 4-6 purposeful steps: true
+REFINEMENT_CHECK both feet and hips finish 180 within 2.35 seconds: true
+REFINEMENT_CHECK large turn makes substantial spatial stride: true
+REFINEMENT_CHECK larger stride retains <=3mm support-foot drift: true
+REFINEMENT_CHECK larger stride has bounded visible clearance: true
+REFINEMENT_CHECK presentation never translates gameplay root: true
+TURN_REFINEMENT crouch=false hz=120 sign=-1.0 steps=4 settle_s=1.175 stride_m=0.29081547260284 planted_drift_m=0.00000030944585 lift_m=0.06986911747932
+REFINEMENT_CHECK 180 degree turn uses 4-6 purposeful steps: true
+REFINEMENT_CHECK both feet and hips finish 180 within 2.35 seconds: true
+REFINEMENT_CHECK large turn makes substantial spatial stride: true
+REFINEMENT_CHECK larger stride retains <=3mm support-foot drift: true
+REFINEMENT_CHECK larger stride has bounded visible clearance: true
+REFINEMENT_CHECK presentation never translates gameplay root: true
+TURN_REFINEMENT crouch=false hz=120 sign=1.0 steps=4 settle_s=1.175 stride_m=0.29081547260284 planted_drift_m=0.00000027397985 lift_m=0.06986916218281
+REFINEMENT_CHECK 180 degree turn uses 4-6 purposeful steps: true
+REFINEMENT_CHECK both feet and hips finish 180 within 2.35 seconds: true
+REFINEMENT_CHECK large turn makes substantial spatial stride: true
+REFINEMENT_CHECK larger stride retains <=3mm support-foot drift: true
+REFINEMENT_CHECK larger stride has bounded visible clearance: true
+REFINEMENT_CHECK presentation never translates gameplay root: true
+TURN_REFINEMENT crouch=true hz=30 sign=-1.0 steps=6 settle_s=1.8 stride_m=0.25036829710007 planted_drift_m=0.00000017958835 lift_m=0.05498166535378
+REFINEMENT_CHECK 180 degree turn uses 4-6 purposeful steps: true
+REFINEMENT_CHECK both feet and hips finish 180 within 2.35 seconds: true
+REFINEMENT_CHECK large turn makes substantial spatial stride: true
+REFINEMENT_CHECK larger stride retains <=3mm support-foot drift: true
+REFINEMENT_CHECK larger stride has bounded visible clearance: true
+REFINEMENT_CHECK presentation never translates gameplay root: true
+TURN_REFINEMENT crouch=true hz=30 sign=1.0 steps=6 settle_s=1.8 stride_m=0.25036829710007 planted_drift_m=0.00000026530762 lift_m=0.05498163555145
+REFINEMENT_CHECK 180 degree turn uses 4-6 purposeful steps: true
+REFINEMENT_CHECK both feet and hips finish 180 within 2.35 seconds: true
+REFINEMENT_CHECK large turn makes substantial spatial stride: true
+REFINEMENT_CHECK larger stride retains <=3mm support-foot drift: true
+REFINEMENT_CHECK larger stride has bounded visible clearance: true
+REFINEMENT_CHECK presentation never translates gameplay root: true
+TURN_REFINEMENT crouch=true hz=60 sign=-1.0 steps=6 settle_s=1.7 stride_m=0.25036829710007 planted_drift_m=0.00000025865964 lift_m=0.05498166535378
+REFINEMENT_CHECK 180 degree turn uses 4-6 purposeful steps: true
+REFINEMENT_CHECK both feet and hips finish 180 within 2.35 seconds: true
+REFINEMENT_CHECK large turn makes substantial spatial stride: true
+REFINEMENT_CHECK larger stride retains <=3mm support-foot drift: true
+REFINEMENT_CHECK larger stride has bounded visible clearance: true
+REFINEMENT_CHECK presentation never translates gameplay root: true
+TURN_REFINEMENT crouch=true hz=60 sign=1.0 steps=6 settle_s=1.7 stride_m=0.25036829710007 planted_drift_m=0.00000026499359 lift_m=0.05498163555145
+REFINEMENT_CHECK 180 degree turn uses 4-6 purposeful steps: true
+REFINEMENT_CHECK both feet and hips finish 180 within 2.35 seconds: true
+REFINEMENT_CHECK large turn makes substantial spatial stride: true
+REFINEMENT_CHECK larger stride retains <=3mm support-foot drift: true
+REFINEMENT_CHECK larger stride has bounded visible clearance: true
+REFINEMENT_CHECK presentation never translates gameplay root: true
+TURN_REFINEMENT crouch=true hz=120 sign=-1.0 steps=6 settle_s=1.65 stride_m=0.25036829710007 planted_drift_m=0.00000034177381 lift_m=0.05498166535378
+REFINEMENT_CHECK 180 degree turn uses 4-6 purposeful steps: true
+REFINEMENT_CHECK both feet and hips finish 180 within 2.35 seconds: true
+REFINEMENT_CHECK large turn makes substantial spatial stride: true
+REFINEMENT_CHECK larger stride retains <=3mm support-foot drift: true
+REFINEMENT_CHECK larger stride has bounded visible clearance: true
+REFINEMENT_CHECK presentation never translates gameplay root: true
+TURN_REFINEMENT crouch=true hz=120 sign=1.0 steps=6 settle_s=1.65 stride_m=0.25036829710007 planted_drift_m=0.00000024978897 lift_m=0.05498160574913
+REFINEMENT_CHECK 180 degree turn uses 4-6 purposeful steps: true
+REFINEMENT_CHECK both feet and hips finish 180 within 2.35 seconds: true
+REFINEMENT_CHECK large turn makes substantial spatial stride: true
+REFINEMENT_CHECK larger stride retains <=3mm support-foot drift: true
+REFINEMENT_CHECK larger stride has bounded visible clearance: true
+REFINEMENT_CHECK presentation never translates gameplay root: true
+RESTRAINT_REFINEMENT max_joint_step_m=0.03102711029351 tremble_rate_deg_s=5.05340392994993 release_grip_m=0.00000039340193
+REFINEMENT_CHECK lower-kneel-shiver joints remain continuous at 60Hz: true
+REFINEMENT_CHECK right-forward sweep preserves two-hand rifle contact: true
+REFINEMENT_CHECK shiver angular rate is soft and bounded: true
+REFINEMENT_CHECK both knees remain supported at floor L: true
+REFINEMENT_CHECK both knees remain supported at floor R: true
+REFINEMENT_CHECK physical toss is actor-relative right-forward 0.0: true
+REFINEMENT_CHECK physical toss is actor-relative right-forward 1.5707963267949: true
+REFINEMENT_CHECK physical toss is actor-relative right-forward 3.14159265358979: true
+REFINEMENT_CHECK physical toss is actor-relative right-forward -1.5707963267949: true
+[ACTION-REFINEMENT] checks=87 failed=0

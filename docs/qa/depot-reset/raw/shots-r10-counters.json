@@ -1,0 +1,43 @@
+{
+  "cameras": [
+    {
+      "draw_calls": 2919.0,
+      "objects": 2211.0,
+      "primitives": 34902.0,
+      "view": "dock"
+    },
+    {
+      "draw_calls": 2621.0,
+      "objects": 1955.0,
+      "primitives": 27162.0,
+      "view": "receiving"
+    },
+    {
+      "draw_calls": 2289.0,
+      "objects": 1652.0,
+      "primitives": 23318.0,
+      "view": "storage"
+    },
+    {
+      "draw_calls": 2240.0,
+      "objects": 1751.0,
+      "primitives": 24134.0,
+      "view": "packing"
+    },
+    {
+      "draw_calls": 2162.0,
+      "objects": 1737.0,
+      "primitives": 24278.0,
+      "view": "corridor"
+    },
+    {
+      "draw_calls": 127.0,
+      "objects": 251.0,
+      "primitives": 2842.0,
+      "view": "office"
+    }
+  ],
+  "mesh_instances": 656,
+  "scope": "proxy_fixture_linux_llvmpipe_compatibility_not_target_gpu",
+  "static_bodies_including_nav_only": 586
+}

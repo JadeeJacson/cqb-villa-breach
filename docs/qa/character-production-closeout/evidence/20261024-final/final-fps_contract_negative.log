@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FpsDirector: GDQuest 参照层 开
+[TEST] 视图模型接线
+[TEST] 视图模型接线
+EXPECTED_NEGATIVE wrong_fov=["视图按当前路径标定FOV（实际 76，标定 75，主 75）"]
+[TEST] 视图模型接线
+EXPECTED_NEGATIVE missing_gun_model=["每个枪槽的回退几何真实存在 m870"]
+[TEST] 视图模型接线
+EXPECTED_NEGATIVE wrong_mesh_layer=["每把枪的每个网格都交给视图模型相机（1 个漏网）"]
+[TEST] 视图模型接线
+[FPS-CONTRACT-NEGATIVE] checks=6 failed=0

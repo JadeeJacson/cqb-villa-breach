@@ -1,0 +1,22 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/motel-final",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "verify",
+      "passed": true,
+      "checks": 816,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 75.83,
+      "log": "verify.log",
+      "sha256": "3b2c235dbf0d84879d5b5ee2d66515bbf51ed05b095e31fccacd6907a68daa4d",
+      "villa_mode": "legacy",
+      "mall_mode": "legacy"
+    }
+  ]
+}

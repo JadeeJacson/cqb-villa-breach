@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 24.2.6 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+pistol-before ads elbow=(-0.306195, -0.138177, -0.320869) contact={ "R": 0.00000008728635, "L": 0.00000005475036 } failures=[]
+pistol-before mag elbow=(-0.231667, -0.450243, -0.230362) contact={ "R": 0.0000001329151, "L": 0.00000006869096 } failures=[]
+pistol-before release elbow=(-0.173332, -0.005032, -0.260533) contact={ "R": 0.0000001329151, "L": 0.00000014136482 } failures=[]
+pistol-after ads elbow=(-0.186929, -0.300554, -0.368577) contact={ "R": 0.00000014331478, "L": 0.00000009483041 } failures=[]
+pistol-after mag elbow=(-0.231827, -0.450091, -0.230575) contact={ "R": 0.00000017237269, "L": 0.00000006143906 } failures=[]
+pistol-after release elbow=(-0.074467, -0.1502, -0.35376) contact={ "R": 0.00000017237269, "L": 0.00000005575504 } failures=[]
+ak-before ads elbow=(-0.23179, -0.242672, -0.201371) contact={ "R": 0.00000004842877, "L": 0.00000231270928 } failures=[]
+ak-before mag elbow=(-0.32075, -0.323688, -0.132989) contact={ "R": 0.00000026193851, "L": 0.0 } failures=[]
+ak-before release elbow=(-0.322155, -0.331825, -0.127046) contact={ "R": 0.00000024085088, "L": 0.0 } failures=[]
+ak-after ads elbow=(-0.188321, -0.300956, -0.198318) contact={ "R": 0.00000059577866, "L": 0.00000219411686 } failures=[]
+ak-after mag elbow=(-0.270566, -0.39596, -0.114585) contact={ "R": 0.00000020047462, "L": 0.0 } failures=[]
+ak-after release elbow=(-0.272314, -0.40499, -0.103315) contact={ "R": 0.00000029624843, "L": 0.0 } failures=[]

@@ -1,0 +1,50 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: FAIL angular map covers every captured physics bone
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/death_angular_handoff.gd:8)
+       [1] run (res://tests/character_gameplay/death_angular_handoff.gd:27)
+       [2] sample_rotation (res://tests/character_gameplay/death_angular_handoff.gd:23)
+ERROR: FAIL local rotation becomes radians per second
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/death_angular_handoff.gd:8)
+       [1] run (res://tests/character_gameplay/death_angular_handoff.gd:28)
+       [2] sample_rotation (res://tests/character_gameplay/death_angular_handoff.gd:23)
+ERROR: FAIL stationary bone receives zero angular velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/death_angular_handoff.gd:8)
+       [1] run (res://tests/character_gameplay/death_angular_handoff.gd:29)
+       [2] sample_rotation (res://tests/character_gameplay/death_angular_handoff.gd:23)
+ERROR: FAIL quaternion wrap takes shortest arc, not 358 degree spin
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/death_angular_handoff.gd:8)
+       [1] run (res://tests/character_gameplay/death_angular_handoff.gd:32)
+       [2] sample_rotation (res://tests/character_gameplay/death_angular_handoff.gd:23)
+ERROR: FAIL bone angular velocity is world-space
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/death_angular_handoff.gd:8)
+       [1] run (res://tests/character_gameplay/death_angular_handoff.gd:35)
+       [2] sample_rotation (res://tests/character_gameplay/death_angular_handoff.gd:23)
+ERROR: FAIL pose discontinuity spin is bounded at 20 radians per second
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/death_angular_handoff.gd:8)
+       [1] run (res://tests/character_gameplay/death_angular_handoff.gd:39)
+       [2] sample_rotation (res://tests/character_gameplay/death_angular_handoff.gd:23)
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+ERROR: FAIL production adapter preserves sampled abdomen angular velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/death_angular_handoff.gd:8)
+       [1] run (res://tests/character_gameplay/death_angular_handoff.gd:56)
+ERROR: FAIL actual physical abdomen starts with sampled angular velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/death_angular_handoff.gd:8)
+       [1] run (res://tests/character_gameplay/death_angular_handoff.gd:57)
+DEATH_ANGULAR_HANDOFF_DONE checks=22 failures=8

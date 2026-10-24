@@ -1,0 +1,214 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+ERROR: FAIL no per-shot sinking at height 0.0 scenario 0 shot 0
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 0.0 scenario 0 shot 1
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 0.0 scenario 0 shot 2
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 0.0 scenario 0 shot 3
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 0.0 scenario 0 shot 4
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 0.0 scenario 0 shot 5
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 0.0 scenario 0 shot 6
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 0.0 scenario 0 shot 7
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL lethal handoff does not sink actor root
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:68)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+SURRENDER_HITSCAN_CASE scenario=0 height=0.0 root_y=-33.929989 hp=-10.00
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+ERROR: FAIL no per-shot sinking at height 3.6 scenario 1 shot 0
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 3.6 scenario 1 shot 1
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 3.6 scenario 1 shot 2
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 3.6 scenario 1 shot 3
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 3.6 scenario 1 shot 4
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 3.6 scenario 1 shot 5
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 3.6 scenario 1 shot 6
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no per-shot sinking at height 3.6 scenario 1 shot 7
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:55)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL no accumulated gravity velocity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:57)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+ERROR: FAIL lethal handoff does not sink actor root
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/character_gameplay/surrender_hitscan.gd:12)
+       [1] run (res://tests/character_gameplay/surrender_hitscan.gd:68)
+       [2] frames (res://tests/character_gameplay/surrender_hitscan.gd:17)
+SURRENDER_HITSCAN_CASE scenario=1 height=3.6 root_y=-30.329987 hp=-10.00
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+SURRENDER_HITSCAN_CASE scenario=2 height=0.0 root_y=0.000000 hp=-10.00
+SURRENDER_HITSCAN_DONE checks=180 failures=34

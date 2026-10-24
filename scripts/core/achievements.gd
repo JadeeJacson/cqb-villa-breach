@@ -359,6 +359,7 @@ static func project(career: Dictionary, result: Dictionary) -> Dictionary:
 
 
 func _on_run_finished(result: Dictionary) -> void:
+    if bool(result.get("development_run",false)):return
     # 队友账先落地：静态计数是跨局累计的，换算成"这一局几次"塞回结算字典，
     # 判据就还是纯函数 —— 回归测试喂一个数就能验，不需要真把队友打死三回。
     result["buddy_revives"] = maxi(0, int(Buddy.revives) - _revives_at_start)

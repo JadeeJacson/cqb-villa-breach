@@ -1,0 +1,49 @@
+{
+  "source_commit": "4ff14b35c2a7746a943ba0a1ddf4c627e78dd401",
+  "main_input": "462d4e5488a995d282ea1ec634d1a2e3ffa170d9",
+  "selected_passed": true,
+  "selected_checks_deduplicated": 7458,
+  "selected_failed": 0,
+  "motel": 240,
+  "compile_foundation_ops_ui": 440,
+  "extended": 6778,
+  "verify_repetitions": [
+    {
+      "checks": 811,
+      "failed": 0
+    },
+    {
+      "checks": 811,
+      "failed": 0
+    }
+  ],
+  "fixed_squad_repetitions": [
+    {
+      "checks": 10,
+      "failed": 0
+    },
+    {
+      "checks": 10,
+      "failed": 0
+    }
+  ],
+  "python_runner_profiles_tests": 5,
+  "engine_errors_final": 0,
+  "warnings_final": {
+    "fps_director": 1,
+    "reason": "Intentional failed fake-view assembly (boom) proves fallback; not a native-loadout failure",
+    "render": "VSync unsupported on Mesa llvmpipe"
+  },
+  "input_scope": "Recovered files, NOT an independently complete Git checkout. Modified shared files matched remote branch blob hashes; added runtime/test files compared with PR patches where untruncated. Full local input fingerprint retained. Missing original reload gates.json recovered verbatim and blob-verified.",
+  "full_repository_passed": false,
+  "human_full_combat_passed": false,
+  "windows_rtx4060_passed": false,
+  "final_art_approved": false,
+  "retained_limits": [
+    "16 compact bathroom area warnings",
+    "generic FOLLOW baseline is intermittent: initial run stuck on stair; final baseline repeat completed; two fixed final circuits passed, not proof all jams eliminated",
+    "legacy visual verify fixture is explicit; real production default V4/knife separately tested via native loadout and V4 action suites",
+    "other modules known strict ragdoll/performance gates not rerun or closed"
+  ],
+  "remote_ci": "Check-runs API returned 403 Resource not accessible by personal access token. No remote CI green claimed; local logs are the evidence."
+}

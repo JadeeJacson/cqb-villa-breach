@@ -1,0 +1,67 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/motel-final",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "compile",
+      "passed": true,
+      "checks": 76,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 2.72,
+      "log": "compile.log",
+      "sha256": "9792c5bfa2e17a1de8130e6fd7a4b66aa6a6ec3b3a6a845270bcb5c254d85d55",
+      "villa_mode": "runtime",
+      "mall_mode": "runtime"
+    },
+    {
+      "suite": "foundation",
+      "passed": true,
+      "checks": 110,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 5.44,
+      "log": "foundation.log",
+      "sha256": "07499b5bc8f98fb6d721fac9c30ee46f7ecbfa80f01ed240844762d55bbe6811",
+      "villa_mode": "runtime",
+      "mall_mode": "runtime"
+    },
+    {
+      "suite": "ops",
+      "passed": true,
+      "checks": 230,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 175.5,
+      "log": "ops.log",
+      "sha256": "dfd7c73af17606cbf5471304e196b59e763251bbd408b5312176f5b988e9ec77",
+      "villa_mode": "legacy",
+      "mall_mode": "runtime"
+    },
+    {
+      "suite": "ui",
+      "passed": true,
+      "checks": 24,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 2.42,
+      "log": "ui.log",
+      "sha256": "651e50b5c3dda1c1c31bd8933cabbd722f92238b1bcb3648bf7741b87c07ef3c",
+      "villa_mode": "runtime",
+      "mall_mode": "runtime"
+    }
+  ]
+}

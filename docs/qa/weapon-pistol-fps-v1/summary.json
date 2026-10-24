@@ -1,0 +1,56 @@
+[
+  {
+    "suite": "pose",
+    "ok": true,
+    "exit_code": 0,
+    "summary": {
+      "checks": 62,
+      "failed": 0
+    },
+    "engine_errors": false
+  },
+  {
+    "suite": "director",
+    "ok": true,
+    "exit_code": 0,
+    "summary": {
+      "checks": 104,
+      "failed": 0
+    },
+    "engine_errors": false
+  },
+  {
+    "suite": "pistol",
+    "ok": true,
+    "exit_code": 0,
+    "summary": {
+      "checks": 721,
+      "failed": 0
+    },
+    "engine_errors": false
+  },
+  {
+    "suite": "reload-base",
+    "ok": true,
+    "exit_code": 0,
+    "summary": {
+      "checks": 4172,
+      "failed": 0,
+      "request_failures": 0,
+      "solver_failures": []
+    },
+    "engine_errors": false
+  },
+  {
+    "suite": "reload-v4",
+    "ok": true,
+    "exit_code": 0,
+    "summary": {
+      "checks": 4172,
+      "failed": 0,
+      "request_failures": 0,
+      "solver_failures": []
+    },
+    "engine_errors": false
+  }
+]

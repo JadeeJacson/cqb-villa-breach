@@ -308,3 +308,22 @@ static func make(id: String) -> WeaponData:
             return make_launcher()
         _:
             return make_rifle()
+
+
+## Always-carried utility slot; not part of the three selectable gun loadout slots.
+static func make_knife() -> WeaponData:
+    var d := WeaponData.new()
+    d.id = "dagger"
+    d.display_name = "DAGGER"
+    d.slot = 3
+    d.model_kind = "knife"
+    d.mag_size = 0
+    d.reserve = 0
+    d.damage = 38.0
+    d.auto_fire = false
+    d.hip_pos = Vector3.ZERO
+    d.ads_fov = 75.0
+    d.ads_speed_factor = 1.0
+    d.spread_hip_deg = 0.0
+    d.spread_ads_deg = 0.0
+    return d

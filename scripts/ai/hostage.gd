@@ -100,7 +100,7 @@ func _physics_process(delta: float) -> void:
         return
     velocity.y -= GRAVITY * delta
     var flat := Vector3(exfil.x, global_position.y, exfil.z)
-    if Vector2(global_position.x - flat.x, global_position.z - flat.z).length() <= exfil_r:
+    if Objectives.inside_zone(global_position, exfil, exfil_r, GameState.mission):
         _arrive()
         return
     # 牵引：你不在 8m 内他就停下等你 —— "护送"的护字就在这条 if 上。
@@ -268,18 +268,26 @@ func _build_body() -> void:
     strap.scale = Vector3(.42,1,1)
 
 
-func _die() -> void:
+func _die(is_head: bool = false, part: String = "", from_pos: Vector3 = Vector3.ZERO, impact: Dictionary = {}) -> void:
+    if state==State.DEAD:return
+    var hit_position:Vector3=impact.get("position",_rig.point_of("Head" if is_head else "Chest"))
+    if not hit_position.is_finite():hit_position=_rig.point_of("Chest")
+    var hit_direction:Vector3=impact.get("direction",global_position-from_pos)
+    if not hit_direction.is_finite() or hit_direction.length_squared()<.000001:hit_direction=-global_basis.z
+    var seed_value:=int(impact.get("shot_id",hash(str(get_path())+":"+str(part)+":"+str(is_head))))
+    var presented:bool=_rig.present_death(hit_position,hit_direction,part,is_head,seed_value,from_pos if part=="grenade" else null)
     state = State.DEAD
     hp = 0.0
     collision_layer = 0
     collision_mask = 0
     Hitboxes.set_active(self, false)
     _rig.cancel_restraint()
-    _rig.set_pose_named("downed")
-    var tw := create_tween()
-    tw.set_parallel(true)
-    tw.tween_property(_visual, "rotation:x", -deg_to_rad(78), 0.5)
-    tw.tween_property(_visual, "position:y", -0.35, 0.5)
+    if not presented:
+        _rig.set_pose_named("downed")
+        var tw := create_tween()
+        tw.set_parallel(true)
+        tw.tween_property(_visual, "rotation:x", -deg_to_rad(78), 0.5)
+        tw.tween_property(_visual, "position:y", -0.35, 0.5)
     EventBus.hostage_died.emit(self)
 
 
@@ -313,19 +321,19 @@ static func would_die(hp_after: float, is_head: bool) -> bool:
 
 
 func take_damage(amount: float, is_head: bool, _from: Vector3,
-        _attacker: Node3D = null, _part: String = "") -> void:
+        _attacker: Node3D = null, _part: String = "", impact: Dictionary = {}) -> void:
     if state != State.TIED:
         return
     hp -= amount
     AudioManager.play_3d("voice_man_down", global_position, -3.0, 1.45, 24.0)
     if would_die(hp, is_head):
-        _die()
+        _die(is_head,_part,_from,impact)
 
 
 
 
 func _sync_blindfold() -> void:
-    if _band == null or not _band.visible:
+    if not is_instance_valid(_band) or not _band.is_visible_in_tree() or not is_instance_valid(_rig.actor):
         return
     var sk: Skeleton3D = _rig.actor.skeleton
     var left := sk.get_bone_global_pose(sk.find_bone("eye.L")).origin

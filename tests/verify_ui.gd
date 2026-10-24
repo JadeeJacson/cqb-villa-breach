@@ -36,6 +36,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
+    await _audit_nonvisual_nodes()
     await _screen_menu()
     await _screen_hud()
     await _screen_pause()
@@ -43,6 +44,30 @@ func _run() -> void:
     _restore_save()
     print("[UI-TEST] 通过 %d / 共 %d，失败 %d" % [_checks - _errors, _checks, _errors])
     AudioManager.request_quit(_errors)
+
+
+func _audit_nonvisual_nodes() -> void:
+    var root := Node.new()
+    add_child(root)
+    var timer := Timer.new()
+    root.add_child(timer)
+    var visible_label := Ui.label(timer, "VISIBLE DESCENDANT", 20, Ui.INK,
+        Vector2(1278, 0), Vector2(8, 8))
+    var hidden := Control.new()
+    hidden.visible = false
+    root.add_child(hidden)
+    Ui.label(hidden, "HIDDEN DESCENDANT", 20, Ui.INK, Vector2(1278, 0), Vector2(8, 8))
+    await _settle()
+    var report := Ui.audit(root, Ui.FRAME, false)
+    _ok(not report.is_empty(), "Timer与普通Node不终止审计，仍量测可见后代")
+    var found_visible := false
+    var found_hidden := false
+    for row in report:
+        found_visible = found_visible or row.contains(visible_label.text.left(18))
+        found_hidden = found_hidden or row.contains("HIDDEN DESCENDANT")
+    _ok(found_visible, "非视觉节点下的文字仍参与越界检查")
+    _ok(not found_hidden, "隐藏CanvasItem子树仍跳过")
+    root.free()
 
 
 # ============================================================

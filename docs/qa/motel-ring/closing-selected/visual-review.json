@@ -1,0 +1,29 @@
+{
+  "scope": "Actual engine and source-drawn plan captures; visual inspection not gameplay/performance certification",
+  "images": {
+    "plan-final-desktop.png": "3b8e6894370899560e2c40483b43e147b402b538c6e8754e75d018cdcd296322",
+    "plan-real-f2-desktop.png": "40fdf0cc01663edb20a0cea8c7c2abb2042381109af0c21b5fbbabc35bcf861e",
+    "plan-final-mobile-f2.png": "5ba0c4787f7c8bba08984955a94885a978ce2d0956fe4d8f31830adf182f6df9",
+    "plan-real-f2-mobile-zoom.png": "dfcdf144679b55951021b2412b7092353be63ce91de5ca7f6791dd898add73f6",
+    "render/motel-production-entry.png": "33ed3698223e71037b51c358dfe19a3c3a28fda42c36a2ce2309654c9721d5c5",
+    "render/motel-production-corridor.png": "e002a2fce9ca139722966ef141f4bf7ec2c87ca2c7595e4678e12071886d712c"
+  },
+  "observations": [
+    "1F desktop: inner-corridor labels moved clear of actual green screens; courtyard text clear of wall/roof projections.",
+    "2F desktop: changed 207 door handedness visible; two stairways and open courtyard labelled; no overlap.",
+    "390px fit: overview scales inside card; main text/cards remain readable. Original temporary filename says f2 but this capture is F1.",
+    "390px 2F zoom: actual tab and zoom button handlers invoked; diagram intentionally scrolls inside card, not page.",
+    "Production entry: actual Player/V4 gun/HUD and visible lobby furniture; actors paused/flashlight off; basic materials not final art.",
+    "Production corridor: actual narrow bypass and alternating screens visible; no longer a wall-only close-up. Not an overview or combat proof."
+  ],
+  "fixture_notes": [
+    "Initial temporary F2 capture injection missed a semicolon; corrected the capture fixture, not product JS.",
+    "Optional Playwright inspection unavailable (module absent); used provided Chromium capture helper and actual DOM button click handlers instead."
+  ],
+  "not_claimed": [
+    "all human interaction paths",
+    "WCAG certification",
+    "Windows performance",
+    "final art direction approval"
+  ]
+}

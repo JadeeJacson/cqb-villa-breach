@@ -1,0 +1,51 @@
+extends Node
+## Fixed full-world counterexample; spawn coordinates are explicit fixture setup,
+## not a claim of full-route completion. All recovery uses actual input/physics.
+class ManualOperator:
+    extends "res://tests/villa_round2/play_full_mission.gd"
+    func _ready()->void:pass
+var controller:=false
+var checks:=0
+var failures:=0
+func expect(ok:bool,label:String)->void:
+    checks+=1
+    if not ok:failures+=1
+    print("OPERATOR-DOOR-OK " if ok else "OPERATOR-DOOR-FAIL ",label)
+func _ready()->void:
+    if not controller:
+        var driver=get_script().new();driver.controller=true
+        get_tree().root.add_child.call_deferred(driver);return
+    run.call_deferred()
+func run()->void:
+    process_mode=Node.PROCESS_MODE_ALWAYS
+    GameState.mission=0;GameState.op=0;GameState.difficulty=0;GameState.with_buddy=true
+    GameState.daily_mode=false;GameState.auto_start=true;GameState.pending_seed=20261019
+    var op:=ManualOperator.new();get_tree().root.add_child(op)
+    get_tree().change_scene_to_file("res://scenes/main.tscn")
+    expect(await op.wait_scene(),"actual main loaded")
+    if op.actor==null:AudioManager.request_quit(1);return
+    for node in get_tree().get_nodes_in_group("enemies")+get_tree().get_nodes_in_group("buddies"):
+        node.set_physics_process(false);node.set_process(false)
+    var door:Door
+    for candidate:Door in get_tree().get_nodes_in_group("doors"):
+        if String(candidate.name)=="b1_p_outside_utility":door=candidate
+    expect(door!=null,"actual basement utility door found")
+    if door==null:AudioManager.request_quit(1);return
+    # Establish the real fully-open inner leaf while Player is outside sweep.
+    op.actor.global_position=Vector3(-11,-3.199, -13.1);op.actor.velocity=Vector3.ZERO
+    door.swing_open(Vector3(-10,-3.199,-13.1))
+    for frame in 90:await op.tick()
+    expect(door.is_open and not door.is_busy,"actual door setup reached open pose")
+    print("OPERATOR-DOOR-FIXTURE dir=",door._dir," angle=",door.open_frac," pos=",door.global_position)
+    op.actor.global_position=Vector3(-8.975475,-3.199059,-12.74088);op.actor.velocity=Vector3.ZERO
+    for frame in 3:await op.tick()
+    var initial:=op.actor.global_position;var initial_angle:=door.open_frac
+    op.stop()
+    var handled:=await op.clear_door(Vector3(-8.24,-3.065,-12.749))
+    var moved:=op.actor.global_position.distance_to(initial)
+    print("OPERATOR-DOOR-RESULT handled=",handled," moved=",moved," angle_before=",initial_angle," angle_after=",door.open_frac," mode=",door.mode)
+    expect(handled,"contact door recognized")
+    expect(moved>.1 or door.mode==Door.Mode.CLOSE or door.open_frac<initial_angle-.05,"bounded sidestep either progresses or actually requests closing")
+    op.stop();op.queue_free();op.scene.queue_free()
+    for frame in 3:await get_tree().process_frame
+    print("OPERATOR_DOOR_DONE checks=%d failures=%d"%[checks,failures]);AudioManager.request_quit(0 if failures==0 else 1)

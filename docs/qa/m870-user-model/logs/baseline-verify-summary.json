@@ -1,0 +1,26 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/vercel/sandbox/data/cqb-baseline",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "verify",
+      "passed": false,
+      "checks": 738,
+      "failed": 8,
+      "exit_code": 8,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [
+        "exit=8",
+        "failure_line",
+        "assertions_failed=8",
+        "checks=738/minimum=802"
+      ],
+      "seconds": 339.2,
+      "log": "verify.log",
+      "sha256": "2595da05b820fdd57443bcb0edfc18fa2291b25c7b6be2637e1edc111a974f93",
+      "villa_mode": "legacy"
+    }
+  ]
+}

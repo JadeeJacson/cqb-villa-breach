@@ -68,6 +68,9 @@ const SPRINT_BOB_YAW := 1.2
 const RESIDUAL_TAU := 0.06          # 动作切换时的残差衰减时间常数
 const ENV_RATE := 1.0 / 0.08
 
+## Optional weapon presentation data. Empty preserves the trusted rifle output.
+## This pipeline remains the sole outer rigid-transform writer.
+var presentation_poses: Dictionary = {}
 var xf := Transform3D.IDENTITY
 ## 【实验】GDQuest 参照层（scripts/fps/exp/fps_gdq_layers.gd）；null = 关闭，输出与原来逐位一致
 var gdq = null
@@ -271,6 +274,8 @@ func _action_target(a: int, p: float) -> Dictionary:
             env = lerpf(_low_start, 1.0, _ease_in_quad(p))
             r = _lerp_pose(zero, LOW, env)
         A_MELEE:
+            if presentation_poses.get("melee_internal", false):
+                return {"pos":Vector3.ZERO,"rot":Vector3.ZERO,"env":1.0}
             # 0..0.18 小幅前摇；0.18..0.34 出击（0.333 = 状态机 hit 标记）；之后快速收回
             if p < 0.18:
                 r = _lerp_pose(zero, MELEE_WIND, smoothstep(0.0, 0.18, p))
@@ -281,7 +286,7 @@ func _action_target(a: int, p: float) -> Dictionary:
             env = _bell(p, 0.08, 0.30)
         A_THROW:
             env = smoothstep(0.0, 0.25, p) * (1.0 - smoothstep(0.70, 1.0, p))
-            r = _lerp_pose(zero, THROW_DIP, env)
+            r = _lerp_pose(zero, presentation_poses.get("throw", THROW_DIP), env)
         A_INTERACT:
             env = _bell(p, 0.25, 0.25)
             r = _lerp_pose(zero, INTERACT_REACH, env)

@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FpsDirector: GDQuest 参照层 开
+[PLAY-OK] fixture has a real moving leaf without operator contact
+[PLAY-OK] unrelated busy leaf does not preempt an unobstructed route
+[PLAY-OK] operator is not backed away from a neighboring door
+NEIGHBOR_DOOR_DIAGNOSTIC_DONE checks=3 failures=0

@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FpsDirector: GDQuest 参照层 开
+[VISIBLE-RELOAD] ar15 samples=6 max_visible_drop=76.1051635742188 worst=handguard_ar
+[RELOAD-PROBE] ar15 before={ "y": 872.738952636719, "path": &"mag_ar", "behind": false, "visible": true } after={ "y": 937.424621582031, "path": &"mag_ar", "behind": false, "visible": true } extra=64.6856689453125
+[VISIBLE-RELOAD] m870 samples=65 max_visible_drop=89.6926879882812 worst=M870_SGT_FrontSight
+[RELOAD-PROBE] m870 before={ "y": 1764.35388183594, "path": &"M870_STK_ButtPadScrewBottom", "behind": false, "visible": false } after={ "y": 1941.46997070312, "path": &"M870_STK_ButtPadScrewBottom", "behind": false, "visible": false } extra=177.116088867188
+[VISIBLE-RELOAD] p17 samples=5 max_visible_drop=75.0879516601562 worst=slide_p17
+[RELOAD-PROBE] p17 before={ "y": 840.393920898438, "path": &"grip_p17", "behind": false, "visible": false } after={ "y": 916.620056152344, "path": &"grip_p17", "behind": false, "visible": false } extra=76.2261352539062

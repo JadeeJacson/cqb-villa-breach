@@ -1,0 +1,323 @@
+{
+  "checks": [
+    {
+      "details": [],
+      "name": "native_LevelDefinition_parser",
+      "ok": true
+    },
+    {
+      "details": {
+        "doors": 38,
+        "props": {
+          "breakable": 46,
+          "failed": 0,
+          "fixed": 126,
+          "pickup": 5,
+          "pushable": 31,
+          "total": 208
+        },
+        "slabs": 129,
+        "stairs": 2,
+        "walls": 345,
+        "windows": 28
+      },
+      "name": "all_props_instantiated",
+      "ok": true
+    },
+    {
+      "details": [],
+      "name": "no_missing_model_fallbacks",
+      "ok": true
+    },
+    {
+      "details": [
+        "observe.court"
+      ],
+      "name": "exact_anchor_capsules_static_clear",
+      "ok": false
+    },
+    {
+      "details": {
+        "iteration": 2,
+        "polygons": 1128
+      },
+      "name": "owned_native_region_synchronized",
+      "ok": true
+    },
+    {
+      "details": [
+        {
+          "end_snap_m": 0.125,
+          "id": "p.stairs.w",
+          "ok": true,
+          "path_points": 13,
+          "start_snap_m": 0.223939538002014
+        },
+        {
+          "end_snap_m": 0.125,
+          "id": "p.stairs.ne",
+          "ok": false,
+          "path_points": 12,
+          "start_snap_m": 0.294173896312714
+        }
+      ],
+      "name": "native_stair_paths_bounded_snap",
+      "ok": false
+    },
+    {
+      "details": [
+        {
+          "direction": "up",
+          "end": [
+            -14.1499996185303,
+            3.30083847045898,
+            -5.72165870666504
+          ],
+          "foot_error_m": 1.07834184169769,
+          "id": "p.stairs.w",
+          "ok": false
+        },
+        {
+          "direction": "down",
+          "end": [
+            -14.1499996185303,
+            0.000821463065221906,
+            0.430319130420685
+          ],
+          "foot_error_m": 0.0696857124567032,
+          "id": "p.stairs.w",
+          "ok": true
+        },
+        {
+          "direction": "up",
+          "end": [
+            8.87853622436523,
+            3.30083870887756,
+            -11.1499996185303
+          ],
+          "foot_error_m": 1.07853639125824,
+          "id": "p.stairs.ne",
+          "ok": false
+        },
+        {
+          "direction": "down",
+          "end": [
+            15.0620679855347,
+            0.000824665883556008,
+            -11.1499996185303
+          ],
+          "foot_error_m": 0.0379413589835167,
+          "id": "p.stairs.ne",
+          "ok": true
+        }
+      ],
+      "name": "preview_capsule_both_stairs_up_down",
+      "ok": false
+    },
+    {
+      "details": [
+        {
+          "angle": 95.0,
+          "id": "p.f1.linen",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f1.n1.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f1.n1.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f1.n2.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f1.n2.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f1.n3.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f1.n3.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f1.w1.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f1.w1.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f1.e1.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f1.e1.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f1.e2.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f1.e2.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.office",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.laundry.outer",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.laundry.office",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.linen",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.n1.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.n1.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.n2.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.n2.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.n3.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.n3.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.w1.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.w1.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.e1.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.e1.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.e2.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.e2.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.s1.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.s1.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.s2.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.s2.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.s3.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.s3.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.s4.bath",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.f2.s4.entry",
+          "ok": true
+        },
+        {
+          "angle": 95.0,
+          "id": "p.upper.staff",
+          "ok": true
+        }
+      ],
+      "name": "all_doors_open_without_obstruction",
+      "ok": true
+    }
+  ],
+  "engine": "4.7.2-stable (official)",
+  "failures": 3,
+  "not_run": [
+    "production Player/Buddy",
+    "combat/mission/extraction",
+    "Windows/RTX4060",
+    "full-repository compile/ui suites"
+  ],
+  "scope": "Godot 4.7.2 isolated furnished preview; not production Player, Buddy, combat, Windows or repository compile suite"
+}
