@@ -1,0 +1,18 @@
+test_adjacent_stair_flights_use_separate_lanes (test_mall_reset.MallResetTests.test_adjacent_stair_flights_use_separate_lanes) ... ok
+test_atrium_real_upper_void (test_mall_reset.MallResetTests.test_atrium_real_upper_void) ... ok
+test_bad_portal_rejected (test_mall_reset.MallResetTests.test_bad_portal_rejected) ... ok
+test_bad_slope_rejected (test_mall_reset.MallResetTests.test_bad_slope_rejected) ... ok
+test_empty_furniture_nav_grid (test_mall_reset.MallResetTests.test_empty_furniture_nav_grid) ... ok
+test_four_floors (test_mall_reset.MallResetTests.test_four_floors) ... ok
+test_offset_north_service (test_mall_reset.MallResetTests.test_offset_north_service) ... ok
+test_overlap_rejected (test_mall_reset.MallResetTests.test_overlap_rejected) ... ok
+test_reproducible_geometry (test_mall_reset.MallResetTests.test_reproducible_geometry) ... ok
+test_service_program (test_mall_reset.MallResetTests.test_service_program) ... ok
+test_stair_holes_real (test_mall_reset.MallResetTests.test_stair_holes_real) ... ok
+test_structure_gate (test_mall_reset.MallResetTests.test_structure_gate) ... ok
+test_two_stair_cores_each_transition (test_mall_reset.MallResetTests.test_two_stair_cores_each_transition) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 12.697s
+
+OK

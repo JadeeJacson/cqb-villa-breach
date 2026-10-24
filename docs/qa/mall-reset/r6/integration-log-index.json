@@ -1,0 +1,162 @@
+[
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/actors_integration.log",
+    "raw_bytes": 1959,
+    "raw_sha256": "cf55e3cafd42f3508950120b4365f7bbd92fbb57f56374839e08f3a8b548dcc2"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/buddy_stairs.log",
+    "raw_bytes": 2663,
+    "raw_sha256": "d260e469cdade432041020a70e4cf1dd01b531cc8c59284febf6d52a30f4a4c8"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/casing_contacts.log",
+    "raw_bytes": 1425,
+    "raw_sha256": "3ec7b26a344e13e193c490f138b8246a0983a42d2f4564a996fc65c170d79e0d"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/combat_integration.log",
+    "raw_bytes": 2480,
+    "raw_sha256": "6f25e3f8f1977aff4af937659126f644702833721fd85fc9ca25fec0d0e36e22"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/import.log.gz.b64",
+    "raw_bytes": 13357,
+    "raw_sha256": "6e53ec7355eb3e1a6ae4a68d0c514024025b9ce0fa67de18973345fa054c9eaf"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/manifest.json",
+    "raw_bytes": 4146,
+    "raw_sha256": "0479dd5eccc4a0eaffa23d41664aa4c54357bd3e4c7738d3182c72e84daea453"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/menu_entry.log",
+    "raw_bytes": 2221,
+    "raw_sha256": "cc00d139d990ac66f2a21febf4c092fb41b6aa05378fb8cb7a3fab74be64ba59"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/player_stairs.log",
+    "raw_bytes": 2614,
+    "raw_sha256": "0be249ebf70e6769e4561eb834131c0f5b7a9e076eac21b14cd84c205911ded3"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/production_entry.log",
+    "raw_bytes": 4549,
+    "raw_sha256": "5b1dbf9ddd9e12d18bdeee538e63291f391bb16a7a8ded41f10342addfc1fd61"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/release_flow.log",
+    "raw_bytes": 3065,
+    "raw_sha256": "92171186044513da89ded4e6a63957e779e178484e95918232c13713de1df0e3"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/runtime_integration.log.gz.b64",
+    "raw_bytes": 32605,
+    "raw_sha256": "035d6d4065b5feb83f6a96cf632d323dea0316bc8599b8e60e21dce4b55d9012"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/scene_transition.log",
+    "raw_bytes": 2973,
+    "raw_sha256": "c0624e4567b3d9a46428c2d71559658ffb0f83056eaf639c6603649a943a424a"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/start_input.log",
+    "raw_bytes": 1517,
+    "raw_sha256": "08e780ddd816a56baa4ae979591691d4dc9c15bec54d6a2fb4af1eb5d18a66cc"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-source/walkthrough.log",
+    "raw_bytes": 9554,
+    "raw_sha256": "44ba1980261b0c67115be4992fb17b4055592d2822b3f5e85fa091adb8b8a2a7"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-core/buddy.log",
+    "raw_bytes": 8118,
+    "raw_sha256": "238988d886ad19e95bd360f91a8ce76fdcaec9557020d489aed60fbe02224bc0"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-core/compile.log",
+    "raw_bytes": 3455,
+    "raw_sha256": "9792c5bfa2e17a1de8130e6fd7a4b66aa6a6ec3b3a6a845270bcb5c254d85d55"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-core/ops.log.gz.b64",
+    "raw_bytes": 24631,
+    "raw_sha256": "04f4dfc786ec59df36abe042f04e79a9d2ef5c35877df6c17bc19f89220cb2cb"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-core/summary.json",
+    "raw_bytes": 1544,
+    "raw_sha256": "9e43732b7c510ca852fc9db2f0cb3bef19369f859478df889a24b216dcc89bf3"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-core/ui.log",
+    "raw_bytes": 1554,
+    "raw_sha256": "651e50b5c3dda1c1c31bd8933cabbd722f92238b1bcb3648bf7741b87c07ef3c"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-pack/export.log.gz.b64",
+    "raw_bytes": 133249,
+    "raw_sha256": "75341019b48eb3c3bc8efed6635c16f45078ce9526f5eeebb8b09c321df58de2"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-pack/import.log",
+    "raw_bytes": 1017,
+    "raw_sha256": "f15ffd4c558b01611d562c8c257508942bdc2dc542124f423ae2a592a46edfa6"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-pack/integrity.log",
+    "raw_bytes": 136,
+    "raw_sha256": "e5971c0abc6c35489b7340003f156caf8e193b0bbff86ae716a84e671c45a880"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-pack/manifest.json",
+    "raw_bytes": 1586,
+    "raw_sha256": "d5feadb8e9059106efc60f4d6018d8869c3cd7d00c0ec68b519dab0aa734cc73"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-pack/runtime.log",
+    "raw_bytes": 7286,
+    "raw_sha256": "b03c9b77376bed0983cbb46ddb609e92d39ac7b42879ec7f320299e31b0a4f3a"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integration/local-patch-restore.json.gz.b64",
+    "raw_bytes": 39474,
+    "raw_sha256": "482a65cffe1681db323ba74002d53d702de4d42311c5dbc08de2d874a2d348fa"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integration/new-asset-hashes.json",
+    "raw_bytes": 3833,
+    "raw_sha256": "d786f3baa1b08f77bbf5d3b19fdf2c2d2153c89f42b3878becb10ab6c6089748"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/native/integrated/runtime.log",
+    "raw_bytes": 6870,
+    "raw_sha256": "87995e4ca2326d3f2e2624bc934f6fd55a08142bba8c6fa632fff598cae03a03"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/native/integrated/report.json",
+    "raw_bytes": 115,
+    "raw_sha256": "d68be9b9c19abfa8e2098c8c6c3c98f31c31a6c4be82e1da414ee2d8c253acdd"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/native/integrated-final/runtime.log",
+    "raw_bytes": 6870,
+    "raw_sha256": "2b5fb1dda64336cae85309e742bdd88e5c2a99a9d36b2fd1b7eec3ab25a78dbd"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/native/integrated-final/report.json",
+    "raw_bytes": 114,
+    "raw_sha256": "9544a25295083fd4b7ade811ce28d39652d6cbe99eb93b5365a58db8a5bc1480"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-linux-export.log.gz.b64",
+    "raw_bytes": 133249,
+    "raw_sha256": "75341019b48eb3c3bc8efed6635c16f45078ce9526f5eeebb8b09c321df58de2"
+  },
+  {
+    "path": "docs/qa/mall-reset/r6/integrated-windows-export.log.gz.b64",
+    "raw_bytes": 133249,
+    "raw_sha256": "75341019b48eb3c3bc8efed6635c16f45078ce9526f5eeebb8b09c321df58de2"
+  }
+]

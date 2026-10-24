@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 24.2.6 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+MALL_RESET_READY {"build_ms":2750,"cover_points":64,"dressing":{"collision_bodies":198,"collision_shapes_preserved":true,"compound_body_savings":1116,"instances":164,"primitive_batches":579,"primitive_meshes":1954,"real_model_instances":116},"encounter_seed":401950139,"enemy_count":12,"navigation":{"baking":false,"expected_owner":"RID(2314987372544)","map_active":true,"map_async_iterations":true,"map_iteration":2,"polygons":2569,"queryable":true,"region_async_iterations":false,"region_iteration":2,"sample_distance":0.0,"sample_owner":"RID(2314987372544)","server_bounds":"[P: (-27.715, -3.445, -17.715), S: (55.375, 16.5, 43.375)]"},"routes":[{"end_snap":0.155000686645508,"endpoint_error":0.0,"ok":true,"owner_ok":true,"points":66,"start_snap":0.179999828338623},{"end_snap":0.154999732971191,"endpoint_error":0.00000449847266281722,"ok":true,"owner_ok":true,"points":48,"start_snap":0.155000686645508},{"end_snap":0.179999828338623,"endpoint_error":0.0,"ok":true,"owner_ok":true,"points":53,"start_snap":0.154999732971191}],"source_assets_verified":9,"structure":{"doors":78,"slabs":141,"stairs":6,"walls":352,"windows":8}}
+SCRIPT ERROR: Cannot call method 'set_input_as_handled' on a null value.
+          at: _unhandled_input (res://scripts/world/mall_reset/mall_reset_interface.gd:159)
+          GDScript backtrace (most recent call first):
+              [0] _unhandled_input (res://scripts/world/mall_reset/mall_reset_interface.gd:159)
+MALL_RESET_READY {"build_ms":779,"cover_points":64,"dressing":{"collision_bodies":198,"collision_shapes_preserved":true,"compound_body_savings":1116,"instances":164,"primitive_batches":579,"primitive_meshes":1954,"real_model_instances":116},"navigation":{"baking":false,"expected_owner":"RID(65584150609920)","map_active":true,"map_async_iterations":true,"map_iteration":5,"polygons":2569,"queryable":true,"region_async_iterations":false,"region_iteration":2,"sample_distance":0.0,"sample_owner":"RID(65584150609920)","server_bounds":"[P: (-27.715, -3.445, -17.715), S: (55.375, 16.5, 43.375)]"},"routes":[{"end_snap":0.155000686645508,"endpoint_error":0.0,"ok":true,"owner_ok":true,"points":66,"start_snap":0.179999828338623},{"end_snap":0.154999732971191,"endpoint_error":0.00000449847266281722,"ok":true,"owner_ok":true,"points":48,"start_snap":0.155000686645508},{"end_snap":0.179999828338623,"endpoint_error":0.0,"ok":true,"owner_ok":true,"points":53,"start_snap":0.154999732971191}],"source_assets_verified":9,"structure":{"doors":78,"slabs":141,"stairs":6,"walls":352,"windows":8}}

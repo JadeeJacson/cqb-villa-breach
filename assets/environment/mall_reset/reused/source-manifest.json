@@ -1,0 +1,70 @@
+{
+  "repository": "JadeeJacson/asset-library",
+  "commit": "e61c82914f739c2e0833f6f9e248d89e26468c10",
+  "policy": "byte-identical self-contained glTF and retail catalog reuse; source mesh trimesh collision for counters/pallets, analytic boxes for catalog parts; no external glTF dependencies",
+  "files": [
+    {
+      "path": "assets/environment/mall_reset/reused/carton_open_real.gltf",
+      "source_path": "addons/asset_library/models/realism_specialty/carton_open_real.gltf",
+      "git_blob_sha": "b32b07c661ed03cd085145af23c8c59a4739a80e",
+      "sha256": "09658f00513cfa5435e6e5a917a4211e74face126bedddaa76f344d4adee0d7b",
+      "bytes": 141217
+    },
+    {
+      "path": "assets/environment/mall_reset/reused/checkout_terminal_real.gltf",
+      "source_path": "addons/asset_library/models/realism_specialty/checkout_terminal_real.gltf",
+      "git_blob_sha": "dbd13568d170955f507ea2c3d32ac3350c7d79fb",
+      "sha256": "cf857476d69eb765f42320273e00054b44acef743bd8d5974dd8e1ac1db83d57",
+      "bytes": 306191
+    },
+    {
+      "path": "assets/environment/mall_reset/reused/medicine_bottle_real.gltf",
+      "source_path": "addons/asset_library/models/realism_specialty/medicine_bottle_real.gltf",
+      "git_blob_sha": "ba29c720cc31deb3f0b529ce0bcc55f7a1ecd7ab",
+      "sha256": "abc21b5b9b74c18c62c9fb18144b40e640e3974b0d07a871721e1087f51627bc",
+      "bytes": 334829
+    },
+    {
+      "path": "assets/environment/mall_reset/reused/shop_counter_real.gltf",
+      "source_path": "addons/asset_library/models/realism_specialty/shop_counter_real.gltf",
+      "git_blob_sha": "cb621367b25662f4ded49ab65e8ab0fa1cd72292",
+      "sha256": "7835d31381d556cdb59a2f319175f7ecefdeb02827ff6ada9239e44b8f3447ae",
+      "bytes": 135751
+    },
+    {
+      "path": "assets/environment/mall_reset/reused/shopping_basket_real.gltf",
+      "source_path": "addons/asset_library/models/realism_specialty/shopping_basket_real.gltf",
+      "git_blob_sha": "5b7692962f9953f40fcbe4eb0be9464e6c353388",
+      "sha256": "864d308376bae1bd57d36b0acd0cdf516450ea60f91b174dad27611f8d23746a",
+      "bytes": 455178
+    },
+    {
+      "path": "assets/environment/mall_reset/reused/storage_tote_empty_real.gltf",
+      "source_path": "addons/asset_library/models/realism_specialty/storage_tote_empty_real.gltf",
+      "git_blob_sha": "fb0f322bce6d5ee5265e15d48bc47474bd3e640d",
+      "sha256": "39e92400310cf763f49ade396a85a1a1c3c74b16d76afee139538bdf4564c519",
+      "bytes": 232021
+    },
+    {
+      "path": "assets/environment/mall_reset/reused/warehouse_handtruck_real.gltf",
+      "source_path": "addons/asset_library/models/realism_specialty/warehouse_handtruck_real.gltf",
+      "git_blob_sha": "ff02f1f06f30440f00571cee8bb5b312a4838156",
+      "sha256": "d3ce3d554d7f7e0f64dd62e437c75debf50193c8d5a18581269ee513bc14db47",
+      "bytes": 199370
+    },
+    {
+      "path": "assets/environment/mall_reset/reused/warehouse_pallet_real.gltf",
+      "source_path": "addons/asset_library/models/realism_specialty/warehouse_pallet_real.gltf",
+      "git_blob_sha": "7edeca631be042384fd088e67f97cde681a98514",
+      "sha256": "b27e1c7b7d1536709512a1db2f5159f28b7540b70e6873650e48d0ab44e5fdf0",
+      "bytes": 226197
+    },
+    {
+      "path": "assets/environment/mall_reset/reused/retail.json",
+      "source_path": "addons/asset_library/catalog/packs/retail.json",
+      "git_blob_sha": "1b4c1b256c13f41beef482febaf4d10cf2466246",
+      "sha256": "3ece913d6cede366bc47af062824d4a2bc7917391bca57261298a2ab2ea96a66",
+      "bytes": 24847
+    }
+  ]
+}

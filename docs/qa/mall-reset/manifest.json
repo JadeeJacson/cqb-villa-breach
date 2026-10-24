@@ -1,0 +1,13 @@
+{
+  "scope": "R0 offline authoring only",
+  "godot_contract": "not_run",
+  "physical_acceptance": "not_assessed",
+  "files": {
+    "data/levels/mall_reset_1f_blueprint.json": "b82676dc0667084fb50430a2245fd19192724af8b3fdce4b822eecc17f165a2f",
+    "docs/MALL-RESET-2026-10-23.md": "a7c3b224fb92bb10880d952864bd3f5471338cca4d004258ad19777db2272d96",
+    "docs/qa/mall-reset/README.md": "dae29f4bfa05c4d36f72d475951c0dcf0ba754e8f3766af5950733b390015a12",
+    "docs/qa/mall-reset/offline-tests.log": "1d4161ea6451aaf3a7aae658dd51265c23b25dbab6eed722b4e677ea9bbe9af2",
+    "tests/mall_reset/test_blueprint.py": "8057e513ada4ad39043dc98eede459db4881941a2d77099b707b4a57b63020b4",
+    "tools/mall_reset/check_blueprint.py": "527f478568df0e38524436ce9d3a28adfca2602b56c6ac4f04027457463b86c7"
+  }
+}
