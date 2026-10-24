@@ -32,23 +32,27 @@ static func set_optic(root: Node3D, optic_id: String) -> Dictionary:
     var definition := AttachmentCatalog.optic_definition(optic_id)
     if definition.is_empty():
         return {"node":null,"failures":["unknown optic " + optic_id]}
-    if optic_id not in ["none", "embedded", "sq01_frameless", "sq02_thinframe"]:
-        return {"node":null,"failures":["incompatible optic"]}
-    if optic_id not in ["none", "embedded"] and find_named(root,AttachmentCatalog.OPTIC_SLOT) == null:
-        return {"node":null,"failures":["missing optic socket"]}
+    # Stage and validate the replacement before touching the currently usable sight.
+    # Failed selection must leave both geometry and ownership unchanged.
+    var socket: Node3D = null
+    var optic: Node3D = null
+    if optic_id not in ["none", "embedded"]:
+        socket = find_named(root,AttachmentCatalog.OPTIC_SLOT)
+        if socket == null:
+            return {"node":null,"failures":["missing optic socket"]}
+        var scene_path := String(definition.get("scene", ""))
+        if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
+            return {"node":null,"failures":["missing optic scene " + optic_id]}
+        optic = AttachmentCatalog.instantiate_optic(optic_id)
+        if optic == null:
+            return {"node":null,"failures":["failed to instantiate optic " + optic_id]}
     var previous := find_named(root,ATTACHED_OPTIC_NAME)
     if previous != null:
         previous.get_parent().remove_child(previous)
         previous.free()
     _set_embedded_optic_visible(root,optic_id == "embedded")
-    if optic_id in ["none","embedded"]:
-        return {"node":null,"failures":[]}
-    var socket := find_named(root,AttachmentCatalog.OPTIC_SLOT)
-    if socket == null:
-        return {"node":null,"failures":["missing optic socket"]}
-    var optic := AttachmentCatalog.instantiate_optic(optic_id)
     if optic == null:
-        return {"node":null,"failures":["failed to instantiate optic " + optic_id]}
+        return {"node":null,"failures":[]}
     optic.name = ATTACHED_OPTIC_NAME
     socket.add_child(optic)
     optic.transform = Transform3D.IDENTITY
