@@ -49,10 +49,7 @@ for y in (-.046,.127):
  box('RailCrossSeat',(0,y,.110),(.057,.022,.011),'Graphite',.0008)
 rail_box('ReceiverRailSpine',(0,.040,.115),(.029,.222,.008))
 for j in range(21):rail_box('ReceiverRailLug',(0,-.065+j*.0105,.121),(.034,.006,.004))
-# Drum-style rear aperture, deliberately distinct from the earlier tall rifle sight frames.
-box('RearSightBase',(0,-.076,.102),(.029,.028,.018),'Steel',.0008)
-tube('RearSightDrum',-.076,.017,.0125,.0060,.132,'Graphite',40)
-for x in (-.016,.016):screw('RearSightPivot',x,-.076,.104,.0025)
+# Rear sight assembly removed for CS01 FPS revision 2; front sight retained.
 
 a.active='furniture'
 loft('FixedSolidStock',[(-.330,.023,.010,.068),(-.312,.027,.011,.069),(-.238,.024,.022,.052),(-.173,.019,.040,.032),(-.130,.019,.070,.035),(-.100,.023,.070,.035),(-.088,.024,.064,.024)],'BlackPolymer',24,3.6,.0018)
