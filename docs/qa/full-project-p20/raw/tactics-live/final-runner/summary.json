@@ -1,0 +1,23 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "timing": "offline fixed-fps60; not realtime",
+  "requested": [
+    "verify_training_tactics_live"
+  ],
+  "suites": [
+    {
+      "suite": "verify_training_tactics_live",
+      "passed": true,
+      "checks": 33,
+      "failures": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "completion_markers": 1,
+      "failure_lines": 0,
+      "seconds": 4.73,
+      "log": "verify_training_tactics_live.log",
+      "sha256": "ff2e8d86ae77681c33a61f87d516fae74883079cc967eb12be2b9185aab21b8c"
+    }
+  ]
+}

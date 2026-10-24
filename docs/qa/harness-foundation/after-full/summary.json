@@ -1,0 +1,95 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "project": "/data/cqb-p16-work",
+  "villa_mode": "auto",
+  "suites": [
+    {
+      "suite": "compile",
+      "passed": true,
+      "checks": 78,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 4.13,
+      "log": "compile.log",
+      "sha256": "2cef4a58d0e4a1b2bba2910aa41bf9d250fd6b7ee59c052d5603ede7c048c63c",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "ui",
+      "passed": true,
+      "checks": 22,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 3.12,
+      "log": "ui.log",
+      "sha256": "9f8d5feb0438a4866476b222b148afdfe1620e93cbd4bad5c2829505851a10ae",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "harness_contract",
+      "passed": true,
+      "checks": 31,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 3.27,
+      "log": "harness_contract.log",
+      "sha256": "00d41b38412acb8f322701ba0a17e698860def953fc1dbfbe6cbba5121f1d4ac",
+      "villa_mode": "runtime"
+    },
+    {
+      "suite": "verify",
+      "passed": false,
+      "checks": 820,
+      "failed": 2,
+      "exit_code": 2,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [
+        "exit=2",
+        "failure_line",
+        "assertions_failed=2"
+      ],
+      "seconds": 133.53,
+      "log": "verify.log",
+      "sha256": "1cc8ccea8c17b73f157417e81bc01e3569044b6fab1af380c68d0475456abe60",
+      "villa_mode": "legacy"
+    },
+    {
+      "suite": "ops",
+      "passed": true,
+      "checks": 230,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 185.48,
+      "log": "ops.log",
+      "sha256": "f73d89d0cb2ed22270fd35e65c588463a624ec4812be4bd5309ca17b00b60ebc",
+      "villa_mode": "legacy"
+    },
+    {
+      "suite": "buddy",
+      "passed": true,
+      "checks": 72,
+      "failed": 0,
+      "exit_code": 0,
+      "engine_errors": 0,
+      "warnings": 0,
+      "problems": [],
+      "seconds": 44.85,
+      "log": "buddy.log",
+      "sha256": "0ff4bbf4d64e50ccf53477bfd8571e6b52769927316de79a0212153d278caa3d",
+      "villa_mode": "legacy"
+    }
+  ]
+}

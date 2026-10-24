@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[FULL-OK] real training scene enters; toggle=false
+FpsDirector: GDQuest 参照层 开
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
+LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0
+[FULL-OK] production training ready
+[FULL-OK] production Player, never fixture
+[FULL-OK] idle input cannot skip crouch
+[FULL-OK] actual interpolated crouch completes first lesson
+[FULL-OK] actual left lean completes second lesson
+[FULL-OK] actual right lean completes third lesson
+[FULL-OK] real night-vision input changes production state
+[FULL-OK] night vision restored before light lesson
+[FULL-OK] real light input changes physical spotlight visibility
+[FULL-OK] actual spotlight restored to entry state
+[FULL-OK] all seven real lessons finish into safe modal
+[FULL-OK] real tactics never award career/records
+SCRIPT ERROR: Invalid call. Nonexistent function 'pause_practice' in base 'Node3D (training_flow.gd)'.
+          at: _run (res://tests/villa_round2/verify_training_tactics_live.gd:69)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/villa_round2/verify_training_tactics_live.gd:69)
+              [1] _frames (res://tests/villa_round2/verify_training_tactics_live.gd:5)
