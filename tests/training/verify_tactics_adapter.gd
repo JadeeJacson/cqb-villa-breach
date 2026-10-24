@@ -18,10 +18,14 @@ func run() -> void:
     get_tree().root.add_child(training)
     training.set_process(false)
     check(training.stage == Flow.Stage.INTRO and get_tree().paused,"intro remains paused")
-    var found := false
+    var entry: Button
     for button in training.actions.get_children():
-        found = found or button.text.begins_with("战术姿态")
-    check(found,"tactics entry in actual intro UI")
+        if button.text.begins_with("战术练习"):entry = button
+    check(entry != null,"tactics entry in actual intro UI")
+    if entry != null:entry.pressed.emit()
+    check(training.title.text == "战术练习 / 可单独选择" and training.actions.get_child_count() == 4,"actual entry routes to explicit tactics/throw choice")
+    training.actions.get_child(0).pressed.emit()
+    check(training.tactics_active and not get_tree().paused,"actual choice button enters stance lesson")
     training.start_practice(true)
     check(training.step == 0 and not training.tactics_active,"original six-step guide unchanged")
     training.start_tactics()

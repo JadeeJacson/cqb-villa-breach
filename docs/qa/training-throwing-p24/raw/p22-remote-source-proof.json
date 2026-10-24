@@ -1,0 +1,48 @@
+{
+  "verified_commit": "9ed924c06e69cafce542ee97112c85233fb592b8",
+  "scope": "these directory entries vs exact saved P22 push payload; not all files and not current P24 working source",
+  "files": [
+    {
+      "path": "scripts/world/missions.gd",
+      "remote_sha": "192dd5e30faa6d8b1865aee7eba1b2d3f2e97da3",
+      "p22_pushed_source_blob": "192dd5e30faa6d8b1865aee7eba1b2d3f2e97da3",
+      "matches": true
+    },
+    {
+      "path": "scripts/world/villa_mission_brief.gd",
+      "remote_sha": "4790840e5f9533403063d4e5486ff835debcf9ac",
+      "p22_pushed_source_blob": "4790840e5f9533403063d4e5486ff835debcf9ac",
+      "matches": true
+    },
+    {
+      "path": "scripts/world/villa_mission_brief.gd.uid",
+      "remote_sha": "4455a2c9d9a3c8ad0aa019e7e0554f3328a95c25",
+      "p22_pushed_source_blob": "4455a2c9d9a3c8ad0aa019e7e0554f3328a95c25",
+      "matches": true
+    },
+    {
+      "path": "scripts/world/villa_mission_builder.gd",
+      "remote_sha": "338c82ae76810ce67cdaa01388a8497b9f233ef4",
+      "p22_pushed_source_blob": "338c82ae76810ce67cdaa01388a8497b9f233ef4",
+      "matches": true
+    },
+    {
+      "path": "scripts/flow/training_briefing.gd",
+      "remote_sha": "7f2f3089e569a9c00669e09406ebc81020acc6ec",
+      "p22_pushed_source_blob": "7f2f3089e569a9c00669e09406ebc81020acc6ec",
+      "matches": true
+    },
+    {
+      "path": "scripts/flow/training_briefing.gd.uid",
+      "remote_sha": "028d56fe6149f48e44c4ec1a53f9dafef129071d",
+      "p22_pushed_source_blob": "028d56fe6149f48e44c4ec1a53f9dafef129071d",
+      "matches": true
+    },
+    {
+      "path": "scripts/flow/training_flow.gd",
+      "remote_sha": "ea261f495cc341393c2a441833bcf219c4ec6a79",
+      "p22_pushed_source_blob": "ea261f495cc341393c2a441833bcf219c4ec6a79",
+      "matches": true
+    }
+  ]
+}

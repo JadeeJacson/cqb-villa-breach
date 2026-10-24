@@ -1,0 +1,38 @@
+{
+  "choice.png": {
+    "sha256": "06bf30783aa6e68d997739e4a9e78e956f37e0f289cf05a1b5278eb240f1032f",
+    "bytes": 64381,
+    "size": [
+      960,
+      540
+    ],
+    "archived_losslessly": false
+  },
+  "flash-instruction.png": {
+    "sha256": "6db880a424873d257309a6af74bdd9f6b36b91dfd99e610b2649f331917cf2e4",
+    "bytes": 204331,
+    "size": [
+      960,
+      540
+    ],
+    "archived_losslessly": true
+  },
+  "frag-instruction.png": {
+    "sha256": "b0c700be0b82445d56268c601c2768eb90c4b193143f68bcc137a4dc92f3ec7a",
+    "bytes": 281412,
+    "size": [
+      960,
+      540
+    ],
+    "archived_losslessly": false
+  },
+  "completed.png": {
+    "sha256": "33cea689e58b285851aeb5c7f6bcf97d0a0f4ee0b3b70ed83536c9c3314e555c",
+    "bytes": 163446,
+    "size": [
+      960,
+      540
+    ],
+    "archived_losslessly": true
+  }
+}

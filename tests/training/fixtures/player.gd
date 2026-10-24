@@ -6,6 +6,7 @@ class Ammo:
     var ammo_in_mag := 30
 class Manager:
     extends RefCounted
+    signal projectile_released(projectile: Node)
     var ads_amount := 0.0
     var weapons: Array = [Ammo.new()]
 var weapon_mgr := Manager.new()

@@ -6,7 +6,7 @@ import argparse,hashlib,json,os,re,shutil,subprocess,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 ERROR=re.compile(r'SCRIPT ERROR|Parse Error|Compile Error|Unicode parsing error|(?m:^ERROR:)')
-SUITES=[('progress',['--script','res://tests/training/verify_tactics.gd'],'TRAINING-TACTICS',78),('adapter',['res://tests/training/verify_tactics_adapter.tscn'],'TRAINING-TACTICS-ADAPTER',23)]
+SUITES=[('progress',['--script','res://tests/training/verify_tactics.gd'],'TRAINING-TACTICS',78),('adapter',['res://tests/training/verify_tactics_adapter.tscn'],'TRAINING-TACTICS-ADAPTER',25)]
 def assess(code,text,marker,expected):
     markers=re.findall(r'(?m)^'+re.escape(marker)+r' checks=(\d+) failed=(\d+)$',text)
     checks,failed=map(int,markers[-1]) if markers else (0,0)
@@ -29,7 +29,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='cqb-tactics-') as tmp:
         root=Path(tmp)
         (root/'project.godot').write_text('config_version=5\n[application]\nconfig/name="Training Tactics Isolation"\n[autoload]\nGameState="*res://tests/training/fixtures/game_state.gd"\nEventBus="*res://tests/training/fixtures/event_bus.gd"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n')
-        paths=[ROOT/x for x in ['scripts/flow/training_flow.gd','scripts/flow/training_tactics.gd','scripts/flow/training_briefing.gd','scripts/world/missions.gd','scripts/world/scenarios.gd','scripts/world/objectives.gd','scripts/world/floors.gd','scripts/world/villa_mission_brief.gd']]+list((ROOT/'tests/training').glob('*.gd'))+list((ROOT/'tests/training').glob('*.tscn'))+list((ROOT/'tests/training/fixtures').glob('*.gd'))
+        paths=[ROOT/x for x in ['scripts/flow/training_flow.gd','scripts/flow/training_tactics.gd','scripts/flow/training_throwing.gd','scripts/flow/training_briefing.gd','scripts/world/missions.gd','scripts/world/scenarios.gd','scripts/world/objectives.gd','scripts/world/floors.gd','scripts/world/villa_mission_brief.gd','tests/training/fixtures/throwable.gd']]+list((ROOT/'tests/training').glob('*.gd'))+list((ROOT/'tests/training').glob('*.tscn'))+list((ROOT/'tests/training/fixtures').glob('*.gd'))
         for source in paths:
             rel=source.relative_to(ROOT);target=root/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target);report['source_sha256'][str(rel)]=hashlib.sha256(source.read_bytes()).hexdigest()
             uid=source.with_suffix(source.suffix+'.uid')

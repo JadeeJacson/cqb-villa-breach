@@ -56,6 +56,14 @@ func _run() -> void:
     var event := InputEventAction.new();event.action="ui_cancel";event.pressed=true
     scene._unhandled_input(event)
     await _modal_fits(scene,"paused")
+    scene._tactical_menu()
+    await _modal_fits(scene,"tactical choice")
+    scene.start_throwing()
+    await _practice_fits(scene,"throwing")
+    # Geometry-only completion sampling, not a real grenade-play claim.
+    scene.throwing_lesson.step = scene.Throwing.Step.DONE
+    scene._throwing_tick()
+    await _modal_fits(scene,"throwing completion")
     scene.briefing()
     await _modal_fits(scene,"briefing")
     scene._practice_failed()

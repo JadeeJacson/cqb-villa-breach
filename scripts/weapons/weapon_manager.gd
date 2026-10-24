@@ -36,6 +36,7 @@ var _throw_released := false
 ## 投完不能无条件 `visible = true`，否则旧枪会叠到 V4 手臂上。
 var _throw_prev_visible := true
 signal throw_changed(kind: String, phase: String, reason: String)
+signal projectile_released(projectile: Throwable)
 var throwing: bool:
     get: return throw_phase in ["prepare", "release", "recover"]
 
@@ -322,6 +323,7 @@ func _release_throw(kind: String) -> bool:
     t.global_position = spawn
     if kind == "flash": flash_count -= 1
     else: frag_count -= 1
+    projectile_released.emit(t)
     AudioManager.play_2d("reload_click", -14.0, 1.4)
     return true
 
