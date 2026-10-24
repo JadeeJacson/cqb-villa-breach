@@ -1,8 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-FPS_RELOAD_DONE {"checks":3777,"failed":5,"request_failures":0,"solver_failures":[]}
-FAIL R4 residual { "ads_wrist_residual_twist_deg_R": 2.28675230706784, "twist_wrist_shift_mm": 0.00222712537834, "ads_wrist_residual_twist_deg_L": 33.4618439816396, "support_goal_mm": 0.00223462780014, "R_contact_mm": 0.00053644180298, "reload_wrist_residual_twist_deg_R": 2.43367202754245, "reload_wrist_residual_twist_deg_L": 35.3597386342521, "mag_step_mm": 24.2976527661085, "wrist_step_mm": 18.5552816838026, "hook_point_mm": 0.00047811965942, "rock_peak_deg": 18.0000398083911, "reparent_world_jump_mm": 0.00027579730499, "reparent_residual_mm": 145.785391330719, "reparent_world_jump_deg": 0.03956468118525, "reparent_residual_deg": 59.5442368067155 }
-FAIL cancel 2.05 accepted=true { "ok": false, "reason": "committed" }
-FAIL cancel 2.05 restores { "rounds": { "A": 12, "B": 30, "C": 30 }, "location": { "A": "pouch:0", "B": "weapon", "C": "pouch:2" }, "slots": ["A", "", "C"], "chamber": 1 }
-FAIL cancel 2.05 A back in weapon 
-FAIL cancel 2.05 ends with abort ["mag_release", "mag_stow", "mag_draw", "mag_seat", "reload_end"]

@@ -1,1 +1,0 @@
-{"version":1,"physical_bones":16,"mass_kg":80,"handoff_position_m":0.002,"handoff_angle_deg":0.1,"joint_gap_m":0.05,"plane_penetration_m":0.02,"rest_linear_mps":0.05,"rest_angular_radps":0.1,"rest_duration_s":0.5,"timeout_s":4.0,"active_budget":6,"freeze_position_m":0.002,"freeze_angle_deg":0.1,"replay_position_m":0.002,"replay_angle_deg":0.1}

@@ -968,7 +968,7 @@ func _group(name: String) -> Array[Node]:
 # 为什么要有这一节：原来 17 处 `map_get_path` 里有 14 处只判 `size() >= 2`，而 **optimize=true 下
 # 不可达也会回一条残段**（吸附起点 → 最近可达点，两个点），于是"路径停在起点附近"与"走到了"
 # 在断言里长得一模一样。商场 2F+屋顶 494 格从出生点一格走不到、别墅车库成孤岛，
-# 这两件事在 755 条断言里一条都没红出来（体检量出来的，见 docs/takeover-audit-2026-10-11.md）。
+# 这两件事在 755 条断言里一条都没红出来（体检量出来的，见 git 历史 docs/takeover-audit-2026-10-11.md）。
 # 口径与 tests/probe_map_audit.gd 的 `_reachable()` 一致：optimize=false 拿折线 + 逐点比终点。
 
 ## 终点吸附到导航面（吸附偏太远＝那格压根没铺导航）

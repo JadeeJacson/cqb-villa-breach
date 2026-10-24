@@ -1,8 +1,0 @@
-{
-  "scripts/characters/actions/death_handoff.gd": "8b4734cc7b2d50b6544142c869e76deedaaf2b9e9f3154f23c32e60169fc7cb3",
-  "scripts/characters/locomotion/gameplay_rig.gd": "b58b6cd0aabd501ced00f715bfcf4bbbcbb215e3ecc2b7cd5869e9ce3b36f2e5",
-  "tests/character_gameplay/action_runtime_budget.gd": "621d03fb0e9eb5830443d7959b2573e85ccf0b17c398ae3bc4dddf686fdf56db",
-  "tests/character_gameplay/death_angular_handoff.gd": "9a58b2403762049969945b4d163750327e4cca41d824937e7b4e1bfcf0c4611e",
-  "tests/character_gameplay/death_angular_handoff.gd.uid": "59ccf6176fe0f9cf23aaca5de4fde0ceb27edacbd3092138304c2e858753b5ed",
-  "tests/character_gameplay/death_angular_handoff.tscn": "93ab7dee7e8637de269cc8a5620e8ebb3bc1afddc8b4dc8641f1145af1350302"
-}

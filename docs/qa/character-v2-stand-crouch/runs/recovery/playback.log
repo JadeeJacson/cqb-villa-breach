@@ -1,3 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-STAND_CROUCH_AUTOPLAY_DONE {"checks":3,"failures":0,"max_bonepoint_step_m":0.00738130323588848,"samples":492,"scope":"actual lab automatic callback two cycles; max-fps60 headless, not human-input or hardware timing acceptance","visited":["stand_to_crouch","crouch_to_stand","stand_to_crouch","crouch_to_stand","stand_to_crouch"]}

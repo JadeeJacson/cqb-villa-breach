@@ -1,9 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
-     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
-OpenGL API 4.5 (Core Profile) Mesa 24.2.6 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
-
-AFTERMATH_STOP reason=presentation_settled pool=true center=(0.040339, 0.004, 0.739237)
-AFTERMATH_STOP reason=presentation_settled pool=true center=(-0.9785, 0.004, 0.186714)
-AFTERMATH_STOP reason=presentation_settled pool=true center=(0.898805, 0.004, 0.323476)
-ENVIRONMENT_RESULT [{"case":4,"deaths":1,"final_proxy":{"arm":0.0100124999880791,"arm_pair":"forearm_L/chest","leg":0.0,"leg_pair":""},"max_speed":6.70398330688477,"name":"Backpedal / front hit","peak_arm":0.041021928191185,"peak_leg":0.0,"pool":true,"ray_hits":1,"reason":"presentation_settled","release_empty":true,"state":"frozen"},{"case":5,"deaths":1,"final_proxy":{"arm":0.00314298272132874,"arm_pair":"forearm_R/pelvis","leg":0.00502018630504608,"leg_pair":"thigh_L/thigh_R"},"max_speed":6.43472337722778,"name":"Strafe left / front hit","peak_arm":0.00314298272132874,"peak_leg":0.0226532854139805,"pool":true,"ray_hits":1,"reason":"presentation_settled","release_empty":true,"state":"frozen"},{"case":6,"deaths":1,"final_proxy":{"arm":0.0,"arm_pair":"","leg":0.0046570897102356,"leg_pair":"thigh_L/foot_R"},"max_speed":6.17548942565918,"name":"Strafe right / front hit","peak_arm":0.00719555467367172,"peak_leg":0.0239224657416344,"pool":true,"ray_hits":1,"reason":"presentation_settled","release_empty":true,"state":"frozen"}]

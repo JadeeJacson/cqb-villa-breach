@@ -1,3 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-AK_CHARACTER_DONE {"checks":4521,"expected_events":["grasp_old","release_latch","old_clear","stow_old","grasp_new","hook_front","lock_magazine","finished"],"failed":0,"maximum_contact_error_m":0.000000281154541426076,"maximum_left_hand_step_at60Hz_m":0.0317830815911293,"maximum_link_length_drift_m":0.000000178813934326172,"scope":"isolated procedural contact and tactical magazine transaction; not full surface contact/ADS/production"}

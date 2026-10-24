@@ -1,7 +1,0 @@
-{
-  "command": "python inline runner invoking xvfb-run -a Godot --verbose --path /data/bedroom-fixture --audio-driver Dummy --resolution 640x360 tests/villa_rooms/verify_preview_input.tscn",
-  "outer_exit_code": 1,
-  "godot_started": false,
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'xvfb-run'",
-  "resolution": "Reinstalled Xvfb/xauth/Mesa/Vulkan dependencies; see render-dependencies-reinstall.log. Subsequent attempts separate."
-}

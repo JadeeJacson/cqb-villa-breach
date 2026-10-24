@@ -1,2 +1,0 @@
-{"suite": "verify", "passed": false, "checks": 803, "failed": 3, "exit_code": 3, "engine_errors": 0, "warnings": 1, "problems": ["exit=3", "failure_line", "assertions_failed=3"], "seconds": 75.72, "log": "verify.log", "sha256": "4903c1def916b9403f5666e875f8fbb8a41fc6b5ea1d1e20dbb2af6dbb9c4c26"}
-FAIL /data/cqb-qa/actions/stage3/regression-reconciled

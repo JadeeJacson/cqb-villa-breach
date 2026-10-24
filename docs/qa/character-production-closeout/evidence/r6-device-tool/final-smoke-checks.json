@@ -1,7 +1,0 @@
-{
-  "assertions": "CSV header/12 fields, exact sample count, nonnegative true wall intervals, intact source hashes, explicit not_assessed",
-  "samples": 13,
-  "elapsed_wall_s": 4.459723,
-  "backend": "headless",
-  "scope": "headless launcher smoke only; not device certification"
-}

@@ -1,9 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-FAIL forearm_L anatomical target=-10.0 engine_angle=37.5005662416864 limits=(-27.50056, 112.4994)
-FAIL shin_L anatomical target=17.6934006357035 engine_angle=-10.0000005628666 limits=(-7.6934, 132.3066)
-FAIL shin_L anatomical target=-10.0 engine_angle=17.6933984316956 limits=(-7.6934, 132.3066)
-FAIL forearm_R anatomical target=150.0 engine_angle=-41.9377713152285 limits=(-108.0622, 31.93777)
-FAIL shin_R anatomical target=17.6933751255212 engine_angle=-10.0000005628666 limits=(-7.693374, 132.3066)
-FAIL shin_R anatomical target=-10.0 engine_angle=17.6933728184862 limits=(-7.693374, 132.3066)
-JOINT_ANATOMY_DONE checks=13 failures=6

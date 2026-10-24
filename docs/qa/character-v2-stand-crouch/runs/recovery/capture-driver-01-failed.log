@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "/data/cqb-rig-stage/art_sources/characters/v2/tools/capture_stand_crouch.py", line 13, in <module>
-    if p.returncode or 'CHARACTER_V2_CAPTURE_DONE error=0' not in text or 'ERROR:' in text:raise RuntimeError(name+' failed')
-                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: front-standing failed

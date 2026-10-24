@@ -1,3 +1,0 @@
-[M1-COVERAGE] {"buddy":132,"player":66}
-[M1-FAILED-WALKS] ["m1.route.courtyard_yard.forward","m1.route.courtyard_yard.forward.right","m1.route.courtyard_yard.reverse","m1.route.courtyard_yard.reverse.left","m1.route.courtyard_yard.reverse.right","m1.route.yard_rear.forward","m1.route.yard_rear.forward.left","m1.route.yard_rear.forward.right","m1.route.yard_rear.reverse","m1.route.yard_rear.reverse.left","m1.route.yard_rear.reverse.right","m1.mission.west_to_terrace.reverse","m1.mission.west_to_terrace.reverse.right"]
-[VILLA-M1] checks=638 failed=15

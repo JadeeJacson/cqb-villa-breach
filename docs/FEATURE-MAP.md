@@ -53,15 +53,15 @@
 | --- | --- |
 | AR 第一人称 | opt-in WIP；[AR 收尾](qa/ar-closeout-20261024/README.md)；完整任务、第三人称掉落、Windows 声画与目标 GPU 未签收 |
 | BR01 / CS01 | [入库记录](WEAPON-INTEGRATION-CLOSEOUT-20261024.md)；BR01 是美术候选，CS01 动作为独立接入；各隔离套件不代表全仓验收 |
-| M870 | [模型](qa/m870-user-model/README.md)、[动作接线](qa/m870-fps-arms/closeout/README.md)；不是最终整局/平台验收 |
+| M870 | 模型、动作接线；不是最终整局/平台验收 |
 | 人物与死亡 | [人物当前状态](CHARACTER-CURRENT-STATUS-2026-10-21.md)、`qa/character-production-closeout/`；严格落地、综合回归与死亡尖峰仍有独立开放项 |
 | 北仓 | [任务](DEPOT-RESET-MAIN-CLOSEOUT.md)、[美术](DEPOT-ART-MAIN-CLOSEOUT-20261024.md)；独立任务，人工通关与平台性能另验 |
-| 双环旅馆 / 商场 | [旅馆记录](qa/motel-ring/integrated-main/README.md)、[商场 R6](MALL-RESET-R5.md)；具体集成与发行边界以各自后续记录为准 |
-| 教学 / 回放 | [使用说明](TACTICAL-REPLAY.md)、[P29 集成](qa/training-replay-p29/README.md) |
+| 双环旅馆 / 商场 | 旅馆记录、商场 R6；具体集成与发行边界以各自后续记录为准 |
+| 教学 / 回放 | [使用说明](TACTICAL-REPLAY.md)、P29 集成 |
 | 本轮入口整理 | [本轮记录](qa/content-hub-20261024/README.md)；局部 UI/启动/模型验证不冒充全工程 compile/ui/verify/ops/buddy |
 
 ## 历史与开发入口
 
-- `docs/LAB-MAP-2026-10-22.md` 为历史分类记录，不再是玩家当前入口规范。
+- 旧 `LAB-MAP-2026-10-22.md` 分类记录已瘦身入 git 历史，不再是玩家当前入口规范。
 - 旧入口表已原样冻结到 [归档](archive/FEATURE-MAP-before-content-hub-20261024.md)，旧首页见 [归档](archive/README-before-content-hub-20261024.md)。归档相对路径按原文件所在目录理解；当前导航使用本表。
 - 工程规范与新增验收纪律仍以 [AGENTS](../AGENTS.md) / [ENGINEERING-STANDARDS](ENGINEERING-STANDARDS.md) 为准。没有批量删除测试、旧场景、源资产、UID 或历史失败日志。

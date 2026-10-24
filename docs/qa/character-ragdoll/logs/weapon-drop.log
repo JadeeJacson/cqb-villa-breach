@@ -1,9 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-WEAPON_START ready_idle center=(0.145, 1.39725, -0.58478) size=(0.078, 0.275889, 0.748358) vertices=2512
-WEAPON_END ready_idle at=(1.507871, 0.035707, -1.136015) min_center_y=0.03236215561628 sleeping=true
-WEAPON_START crouch_ready center=(0.145, 1.187968, -0.411617) size=(0.078, 0.266095, 0.755988) vertices=2512
-WEAPON_END crouch_ready at=(1.514943, 0.035038, -0.985942) min_center_y=0.02995213493705 sleeping=true
-WEAPON_START walk_ready center=(0.145, 1.379082, -0.58478) size=(0.078, 0.275889, 0.748358) vertices=2512
-WEAPON_END walk_ready at=(1.515047, 0.035425, -1.129327) min_center_y=0.02746757492423 sleeping=true
-WEAPON_DROP_DONE checks=42 failures=0

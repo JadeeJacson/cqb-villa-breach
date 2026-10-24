@@ -1,9 +1,0 @@
-[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
-[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
-[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
-[INFO ] mpfb.init ..............................: MPFB initialization has finished.
-ANIMATION_AUTHORING_FAIL {"label": "shoe.L has forefoot weights", "passed": false, "measurement": 0}
-ANIMATION_AUTHORING_FAIL {"label": "shoe.R has forefoot weights", "passed": false, "measurement": 0}
-ANIMATION_AUTHORING_TEST_DONE {"checks": 208, "failures": 2}
-Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
-Read blend: "/data/cqb-rig-stage/art_sources/characters/v2/source/buddy_v2.animation-authoring.generated.blend"

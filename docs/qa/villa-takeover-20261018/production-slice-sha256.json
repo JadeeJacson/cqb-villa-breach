@@ -1,6 +1,0 @@
-{
-  "scripts/world/villa_practical_controller.gd": "86c62d73a9d0ca4686e59465f3fab9018fd374153874d51f0cbf1bc167adb16e",
-  "scripts/dev/villa_exterior_m1.gd": "ec5f9752e44d36c1b8b92dfebdb496f36fb9f4b3c3e0af7125f0f217a9dd12e0",
-  "tests/villa_exterior/verify_villa_practicals.gd": "5c7faa02e78154124f88b24ffa64543f22f58a362bf558787b37bc7027b2733b",
-  "tests/villa_exterior/verify_villa_practicals.tscn": "ccd849381777d34d5fb53adb4ca380cd84d178fc82f235e4a96bc14e9d20dd42"
-}

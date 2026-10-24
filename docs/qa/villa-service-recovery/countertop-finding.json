@@ -1,6 +1,0 @@
-{
-  "scope": "source_render_observation",
-  "finding": "sink close-up exposed longitudinal gaps between the countertop runs and basin ends; cabinet header gap too large",
-  "fix": "countertop runs end at z=-5.49/-4.71, side rails share the same 0.78m span; add front stretchers and narrow door/header gap",
-  "final_images": "must re-render and inspect; old near-view is not accepted"
-}

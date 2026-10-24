@@ -1,7 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-FAIL route_body_player_to_enemy_o reverse=false r=0.34
-FAIL route_body_player_to_enemy_b reverse=true r=0.34
-FAIL route_body_player_to_enemy_d1 reverse=true r=0.375
-FAIL route_body_player_to_evidence_dispatch reverse=true r=0.375
-DEPOT_RESET_VERIFY checks=276 failures=4

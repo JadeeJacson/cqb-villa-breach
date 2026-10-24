@@ -1,9 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-FpsDirector: GDQuest 参照层 开
-RIG L shoulder=(-0.163794, 1.395719, -0.411078) goal=[X: (-0.033756, 0.997688, 0.058986), Y: (0.876531, 0.057908, -0.47785), Z: (-0.480161, 0.035573, -0.876459), O: (0.150952, 1.36652, -0.799787)]
-RIG R shoulder=(0.197771, 1.395719, -0.286438) goal=[X: (0.988574, 0.099937, 0.112845), Y: (-0.04898, 0.920973, -0.386535), Z: (-0.142557, 0.376592, 0.915345), O: (0.191639, 1.340767, -0.405237)]
-[FAIL] reachable rotation-only IK: ["melee:L:0.100:{ \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.53362429141998, \"limit\": 0.5305312871933 }", "melee:L:0.150:{ \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.53862303495407, \"limit\": 0.5305312871933 }", "melee:L:0.167:{ \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.55500906705856, \"limit\": 0.5305312871933 }", "melee:L:0.183:{ \"ok\": false, \"reason\": \"unreachable wrist target\", \"reach\": 0.55881643295288, \"limit\": 0.5305312871933 }"]
-[FAIL] wrist contact under 2mm: 0.38631078600883
-M870_METRICS contact_m=0.38631078600883 wrist_step_m=0.1032233312726
-M870_FPS_ARMS_DONE checks=1000 failed=2

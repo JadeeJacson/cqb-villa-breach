@@ -1,4 +1,0 @@
-PASS verify_training_flow 27 0
-PASS verify_training_tactics_live 33 0
-PASS verify_training_layout 112 0
-PASS /vercel/sandbox/data/qa/p21-training-layout/final

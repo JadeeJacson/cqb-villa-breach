@@ -1,1 +1,0 @@
-未采用。基础单元为tests/ragdoll/experiments/contact_resistance.gd；在apply读取直接状态后，乘低速blend=(1-smoothstep(0.05,0.2,|v|))*(1-smoothstep(0.5,2.0,|omega|))，blend<=0不施力，length_m乘blend；调用length_m=0.02。完整383/9失败，未证明自然静止。209项通过只属于无此低速门控的基础版本。

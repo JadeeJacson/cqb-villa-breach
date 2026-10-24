@@ -1,5 +1,0 @@
-{"suite": "import", "passed": true, "exit_code": 0, "engine_errors": 0, "warnings": 0, "timeout": false, "seconds": 4.34, "log": "import.log", "sha256": "1f6afb48483d4997cd847c536fbb5ab3c08008392a93a71193c35c4da347bca3"}
-{"suite": "compile", "passed": true, "checks": 61, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 2.42, "log": "compile.log", "sha256": "7f13d27007d7d60bb724a6b5eb7e636d63c5157aa721f5c876e3b68941201617"}
-{"suite": "nav_ready", "passed": true, "checks": 29, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 1.32, "log": "nav_ready.log", "sha256": "c1d184fe382aa738e46aa28a2b51eaaa3644bf5106b9efe69d621a39ac14c43c"}
-{"suite": "art_entry", "passed": true, "checks": 21, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 2.52, "log": "art_entry.log", "sha256": "6a96e398001c894b7ed3fffa5c5fc9e421de0081ebdb71ee7ea8e4a47681cf45"}
-PASS /data/cqb-audit/villa-art-2026-10-14/nav-fix-clean-v2

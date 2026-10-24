@@ -1,1 +1,0 @@
-git diff --no-index --check against each of39explicit UTF8 files: no whitespace errors. Not a synthetic whole-repository baseline comparison.

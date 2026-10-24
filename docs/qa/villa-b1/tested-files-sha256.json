@@ -1,9 +1,0 @@
-{
-  "tools/villa_m1/build_basement_spec.py": "6d0d2a905aa784af984e111f3531047bdc9005a88120f8680563c585aec38482",
-  "data/levels/villa_basement_m1.json": "901a0767902368835b7e00f92469962ec8c1cd8ed4c45e9175a5fd797c81fbbc",
-  "scripts/world/villa_basement_geometry.gd": "ac1f63b99d0d9f2e49972ce811370a692d5a6a10fec8ff409db956fc41301540",
-  "scripts/world/villa_basement_builder.gd": "6aff5e6c60475b8afa8895d277e546e74d09cc7c12dc81c26190b04a9bf2f471",
-  "scripts/dev/villa_basement_m1.gd": "be3c5921d8fc23f35bef9612bec84ab55da525f89a28e2368d8527895f096c91",
-  "tests/villa_b1/verify_basement_structure.gd": "29784d504507c25e0254c6f78258ca5ee93f98ce497537bcb487cb05ec2bde95",
-  "tests/villa_b1/test_basement_spec.py": "793e6dd29e078c4162dd192e7b50b3a020771a8d4648f73532dbb078896a0967"
-}

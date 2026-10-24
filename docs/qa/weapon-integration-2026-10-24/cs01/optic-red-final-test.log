@@ -1,3 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-OPTIC_TRANSACTION_DONE {"checks":12,"failures":["br01 rejected change retains old optic","br01 old attachment still owned","br01 rejected change preserves transform"]}

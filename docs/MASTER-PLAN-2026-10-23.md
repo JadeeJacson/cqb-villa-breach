@@ -288,7 +288,7 @@ Weapon/Attachment定义与实例配置；首批瞄具、枪口、战术侧挂；
 
 - [当前README](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/README.md)
 - [工程规范](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/ENGINEERING-STANDARDS.md) · [协作与合并门槛](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/AGENTS.md)
-- [原完整制作计划](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/DEVELOPMENT-PLAN-2026-10-14.md) · [功能入口表](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/FEATURE-MAP.md)
+- [原完整制作计划（2026-10-14，已瘦身入 git 历史）] · [功能入口表](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/FEATURE-MAP.md)
 - [人物现状与参考要求](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/CHARACTER-CURRENT-STATUS-2026-10-21.md)
 - [FPS收口](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/FPS-PIPELINE-CLOSEOUT-2026-10-21.md) · [UI验证](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/UI-STYLE-2026-10-22.md)
 - [扩展系统规划](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/GAMEPLAY-SYSTEMS-PLAN-2026-10-19.md) · [门与碰撞候选决策](https://github.com/JadeeJacson/cqb-villa-breach/blob/main/docs/producer-decisions-2026-10-19.md)

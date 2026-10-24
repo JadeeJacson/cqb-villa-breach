@@ -1,1 +1,0 @@
-Initial clean-01 packaging failed with FileNotFoundError copying ar/interface.json because the family subdirectory did not exist. No test was counted as passed. accept.py now creates each destination parent and refuses reused clean paths.

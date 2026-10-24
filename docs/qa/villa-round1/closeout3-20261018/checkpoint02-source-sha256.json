@@ -1,7 +1,0 @@
-{
-  "scripts/world/villa_exterior_builder.gd": "2f7869c9c075281e650f8fcd98b951bbd7ef9aed56f59d5ab30b9189e3397556",
-  "scripts/world/villa_site_context.gd": "fef53f7ccf68788bf8fc4dbe6878563c51184d91046856a25643ce435c1b4e33",
-  "scripts/world/villa_luminaire_finish.gd": "9a2ecbc3e15d153b66157d6b44e352917553c7a610fd1844aacdb8908caf06b7",
-  "scripts/dev/capture_villa_round1_acceptance.gd": "ae3763fc58984dd9e85975f1dd263078d983c747bcc233a0903ea055bcd46634",
-  "scripts/dev/capture_villa_round1_fast.gd": "2f91009783d0c8ab5c48891aa3b68561b9b716f8dbc003736f1ea12ec9ed5d67"
-}

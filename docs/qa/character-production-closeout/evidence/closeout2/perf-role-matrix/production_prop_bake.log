@@ -1,5 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
-PROP_BAKE_METRICS max_point_error=0.0 max_normal_error=0.0 cached_p50_ms=2.235 reference_p50_ms=3.995
-PRODUCTION_PROP_BAKE_DONE checks=52 failures=0

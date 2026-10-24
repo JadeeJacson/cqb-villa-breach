@@ -1,1 +1,0 @@
-Second attempt invalid: Skeleton parent is Node3D, not actor. Runtime errors before cleanup, interrupted; no completion/pass. Corrected animation owner to rig.actor.

@@ -1,3 +1,0 @@
-Verified files: 431 bytes: 31881244
-Failures: {'tests/support/nav_audit_contract.gd': {'error': 'HTTPError'}, 'tests/support/nav_audit_contract.gd.uid': {'error': 'HTTPError'}, 'scripts/lab/prop_lab.gd': {'error': 'HTTPError'}, 'scripts/lab/prop_lab.gd.uid': {'error': 'HTTPError'}, 'tests/tools/draw_floorplan.py': {'error': 'HTTPError'}, 'tests/tools/test_level_assets.py': {'error': 'HTTPError'}, 'tests/tools/test_map_audit_gate.py': {'error': 'HTTPError'}, 'tests/tools/test_regression_runner.py': {'error': 'HTTPError'}, 'tests/tools/test_villa_assets.py': {'error': 'HTTPError'}}
-Child directories: []

@@ -1,6 +1,0 @@
-{
-  "scripts/core/audio_manager.gd": "0c91307c5c4160660a2c5d04a393878591a325373121211cd873cc5383d4daaa",
-  "scripts/main.gd": "55a6aad5629c14f18c1e729991a679f26a2e16b7cabaa9a5ac9f93a5db1644bf",
-  "tests/villa_exterior/verify_exterior_furniture.gd": "dbdc08ebe0248e9138f911d946abba2eb72bb38986ef4e2f6e13c42aa777c8b2",
-  "tests/villa_upper/verify_upper_furniture.gd": "367ee850afc040b744fe8a351005de53baa3e4a97ce133386ab33301465d0d00"
-}

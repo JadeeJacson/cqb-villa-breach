@@ -1,8 +1,0 @@
-{
-  "checks": 6381,
-  "failed": 0,
-  "failures": [],
-  "max_angle_deg": 0.476422183111933,
-  "max_move_mm": 2.34307488426566,
-  "scope": "pure motion curves only; not visual acceptance"
-}

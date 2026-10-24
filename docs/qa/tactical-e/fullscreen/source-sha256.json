@@ -1,5 +1,0 @@
-{
-  "scripts/ui/post_fx.gd": "127528d40de960b2c62fc9ae40e1d1e8601cb5b7b9f8f21908b5cb9b2e984894",
-  "tests/tactics/vision_render.gd": "4ab62eca6c023cef0a536f0c62e8de1ab1a53fa4bf84963cea8045e77b1aede4",
-  "tools/run_tactical_e_render.py": "cb39b5eee8169f6af327d15646d26444fde0efce316b8eb5d5a6539267888ea1"
-}

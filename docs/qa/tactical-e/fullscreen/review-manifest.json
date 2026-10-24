@@ -1,9 +1,0 @@
-{
-  "description": "Lossy JPEG review copies of actual 1280x720 fullscreen pale-green NVG renders. Original PNG SHA256 in render/summary.json.",
-  "jpeg_sha256": {
-    "02-dark-nvg.jpg": "eed46ed5e15fe58f0a9071a8aad9f544461ebd4056f68eacac059c1f7a2b99ba",
-    "03-bright-nvg.jpg": "97a047001e62764ed55c787558a2e7a062015965335699a66a879d3d043b3ac7",
-    "05-recovered-nvg.jpg": "a6d0f6e4eb76aa738a6d3207ad786df5fdc814ae49ea6f0e4b5406917df8757a"
-  },
-  "zip_sha256": "3327dc2ba91df0c80513bac743b9e76cecdfd6a788e888df254299b2fd9efc56"
-}

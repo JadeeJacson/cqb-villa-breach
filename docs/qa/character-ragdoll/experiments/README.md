@@ -1,1 +1,0 @@
-实验档案，不是默认配置或通过验收的替换实现。foot-box-profile.json仅用于verify_foot_fit尺寸测试，其完整物理回归更差。patch以阶段06采用的character_ragdoll.gd为左侧、被拒候选为右侧；禁止自动应用。native候选371/15失败，foot-box候选371/11失败，before-bias用于历史参数追踪；见OPTIMIZATION-06.md。

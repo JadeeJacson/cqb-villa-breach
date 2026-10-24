@@ -1,5 +1,0 @@
-{"suite": "import", "passed": true, "exit_code": 0, "engine_errors": 0, "warnings": 0, "timeout": false, "seconds": 5.43, "log": "import.log", "sha256": "48dc0f0f283e29ab718baca975223c03398ad062092fbe94281556b9ca6caaf8"}
-{"suite": "compile", "passed": true, "checks": 60, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 2.52, "log": "compile.log", "sha256": "dd36e66a3cb272a9d26e2bd6131561a5ab67dcc8fa92c3e2e22fde788984ed80"}
-{"suite": "villa_art", "passed": true, "checks": 188, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "physical_traversals_executed": 12, "ai_motor_traversals_executed": 24, "seconds": 80.54, "log": "villa_art.log", "sha256": "e48cb301b891d9abfa9c970f223575dcd597d247cfb55eeb75362f5f077f1d84"}
-{"suite": "art_entry", "passed": true, "checks": 10, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 2.99, "log": "art_entry.log", "sha256": "e585bb4ca39d8530021842a6adaac1d37845e2411851ac22877637ab8a2a9d33"}
-PASS /data/cqb-audit/villa-art-2026-10-14/art-tests-v4

@@ -1,7 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-[SWEEP-OK] real rotating panel never enters stationary Player capsule
-[SWEEP-OK] blocked swing remains pending, not falsely complete
-[SWEEP-OK] no position or capsule edits
-[SWEEP-OK] normal close resumes when physical obstacle clears
-[SWEEP-DONE] checks=4 failures=0

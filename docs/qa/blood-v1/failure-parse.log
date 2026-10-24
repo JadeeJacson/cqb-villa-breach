@@ -1,6 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-SCRIPT ERROR: Parse Error: Expression is of type "MeshInstance3D" so it can't be of type "CollisionObject3D".
-          at: GDScript::reload (res://tests/verify_blood.gd:62)
-ERROR: Failed to load script "res://tests/verify_blood.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript_resource_format.cpp:46)

@@ -1,6 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-FpsDirector: GDQuest 参照层 开
-[RELOAD-PROBE] ar15 before={ "y": 872.677368164062, "path": &"mag_ar", "behind": false, "visible": true } after={ "y": 937.358337402344, "path": &"mag_ar", "behind": false, "visible": true } extra=64.6809692382812
-[RELOAD-PROBE] m870 before={ "y": 1764.20202636719, "path": &"M870_STK_ButtPadScrewBottom", "behind": false, "visible": false } after={ "y": 1941.28234863281, "path": &"M870_STK_ButtPadScrewBottom", "behind": false, "visible": false } extra=177.080322265625
-[RELOAD-PROBE] p17 before={ "y": 840.326721191406, "path": &"grip_p17", "behind": false, "visible": false } after={ "y": 916.547790527344, "path": &"grip_p17", "behind": false, "visible": false } extra=76.2210693359375

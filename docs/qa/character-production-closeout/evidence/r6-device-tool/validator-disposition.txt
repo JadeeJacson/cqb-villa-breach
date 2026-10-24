@@ -1,1 +1,0 @@
-Initial external CSV validator expected13 fields erroneously; actual specified header has12. Tool smoke itself exit0, no engine errors. Validator corrected to exact12 declared columns; no runtime changes.

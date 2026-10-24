@@ -1,4 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-M870_ACTION_DONE checks=60 failed=0
-{"suite": "m870_action_machine", "passed": true, "checks": 60, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "engine": "4.7.2.stable.official.ed1daf0bf", "scope": "isolated_actual_action_machine_only"}

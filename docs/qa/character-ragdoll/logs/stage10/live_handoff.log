@@ -1,6 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-LIVE_HANDOFF crouch_ready motion=0.00000089208066 speed=0.00003520795508 spin=0.00033912996878
-LIVE_HANDOFF walk_ready motion=0.00000053312016 speed=0.00001747265196 spin=0.0002586041519
-LIVE_HANDOFF aim_idle motion=0.00000049151248 speed=0.00002190923442 spin=0.00023965215951
-LIVE_HANDOFF_DONE checks=15 failures=0

@@ -1,2 +1,0 @@
-GIF source QA standing frame0080: framing/text pass, model visible mid-fall; limbs overlap from ragdoll pose, known WIP physics defects retained. Not a quality acceptance.
-GIF source QA walking frame0080: framing/text pass, side fall and lifted torso visible; no clipping outside viewport. WIP contact/physics quality not accepted.

@@ -1,1 +1,0 @@
-{"scope":"static_2d_envelope", "failure":"side_to_kitchen disconnected", "cause":"proposed side aperture overlapped existing StairEast wall", "fix":"move side aperture to z=-6, entirely north of StairEast; keep published stair wall unchanged"}

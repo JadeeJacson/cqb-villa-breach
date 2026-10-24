@@ -1,5 +1,0 @@
-WEAPON_CLEARANCE_DONE {"source": "buddy_v2.generated.blend", "source_sha256": "a754c61e41f9e71b7dcc5a6c49f3ac519b0600c3687325ec45d9b15792ae7bca", "samples": 448, "failures": 0, "stock_vertices": 192, "instrument_tests": 3, "maximum_support_grip_error_m": 9.416385124153713e-07, "maximum_support_hand_rotation_error_deg": 0.0, "maximum_wrist_turn_deg": {"L": 58.011467224883766, "R": 68.6809262179282}, "minimum_stock_cloth_clearance_m": 0.034835584461688995, "visual_acceptance": "Not assessed by this geometric test"}
-Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
-Read blend: "/data/cqb-character-rebuild/character-v2/source/buddy_v2.generated.blend"
-
-Blender quit

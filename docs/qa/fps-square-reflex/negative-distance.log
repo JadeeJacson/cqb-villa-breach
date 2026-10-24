@@ -1,3 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-FPS_SQUARE_DONE {"ads_eye_distances_m":[0.150000004097819,0.150000004097819],"checks":1915,"closest_optic_near_depth_m":0.0784400030970573,"failed":2,"failures":["frozen 127mm ADS distance variant 1","frozen 127mm ADS distance variant 0"],"max_joint_step_60hz_m":0.0269208699464798,"scope":"isolated two-variant direct mount, actual eye distance, optical CPU and motion/near-plane gates; not full-game or skin-surface collision","solver_failures":[]}

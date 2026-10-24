@@ -1,7 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-ERROR: The source mesh must have its skin registered with a valid skeleton.
-   at: bake_mesh_from_current_skeleton_pose (scene/3d/mesh_instance_3d.cpp:719)
-   GDScript backtrace (most recent call first):
-       [0] run (res://tests/ragdoll/probe_weapon.gd:8)
-WEAPON TrainingRifle transform=[X: (-1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (-0.0, 0.0, -1.0), O: (0.0, 0.0, 0.0)] src=[P: (0.360448, 0.845348, -0.833188), S: (0.256711, 0.324906, 0.71145)] baked=NULL surfaces=0

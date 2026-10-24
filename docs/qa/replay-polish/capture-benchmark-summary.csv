@@ -1,5 +1,0 @@
-case,variant,measured_calls,mean_us,median_us,p95_us,p99_us,max_us
-compact,after,9000,182.817,172.0,195,471,1534
-compact,before,9000,252.96844444444446,241.0,276,554,8486
-pose_2k,after,9000,189.4158888888889,178.0,201,298,1757
-pose_2k,before,9000,255.96488888888888,244.0,276,334,4127

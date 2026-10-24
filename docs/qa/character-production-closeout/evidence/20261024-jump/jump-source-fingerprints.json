@@ -1,7 +1,0 @@
-{
-  "scripts/characters/actions/jump_motion.gd": "c5e515abc4dc08ec2c711779557565dddd127aafeafa66c605d4769d28874432",
-  "scripts/characters/locomotion/gameplay_rig.gd": "0b490c42d4497a3cb90715942e27706c6e9568c2a1194897ffc53a536fd73fbf",
-  "tests/character_gameplay/stair_hop_visual.gd": "3f7d7f14bcb103fc2e8df95222ff458d5761f79bb28e8bd67210119520629284",
-  "tests/character_gameplay/jump_motion_contract.gd": "03be0dfd7c159cbebd147251bd2f6f6b4ad5a4ea4e90486b65b7f68e9926df05",
-  "tests/character_gameplay/stair_hop_death_handoff.gd": "fd798823ec1f0f2e250cd548242fefecb842ef918ad3d58709c6123b0b8f164b"
-}

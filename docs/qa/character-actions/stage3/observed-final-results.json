@@ -1,8 +1,0 @@
-{
-  "provenance": "Stage3 final outputs are now preserved as raw archived logs, no longer transcription-only.",
-  "recovery_status": "Original workspace remounted; strengthened tests, release logs and both MP4 recovery packages pushed and verified. Previous loss note superseded.",
-  "stage3_regression_summary": "regression-release/summary.json",
-  "current_release": "../stage4/RELEASE.md",
-  "current_source_commit": "67b1636c79af4bbfb828c73819b528dc136aa373",
-  "lost_uncommitted_items": []
-}

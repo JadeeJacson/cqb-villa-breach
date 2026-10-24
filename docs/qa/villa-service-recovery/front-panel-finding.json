@@ -1,6 +1,0 @@
-{
-  "scope": "source_audit_not_engine_test",
-  "finding": "EntrySouth removal alone retains the decorative entry.front_leaf and falsely appears open in the 2D planning test",
-  "fix": "explicitly remove the audited instance and descendants in generated source; native reopen checker must reject its presence",
-  "runtime_status": "production unchanged; dynamic replacement pending"
-}

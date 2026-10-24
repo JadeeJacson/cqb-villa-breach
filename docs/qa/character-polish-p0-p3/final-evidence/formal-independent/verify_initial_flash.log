@@ -1,7 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-[FLASH-OK] new mission does not start flash-blinded
-[FLASH-OK] first actual post-process uniform has no fake overexposure
-[FLASH-OK] real flash effect still propagates
-[FLASH-OK] cleared flash restores normal render
-[FLASH-DONE] checks=4 failures=0

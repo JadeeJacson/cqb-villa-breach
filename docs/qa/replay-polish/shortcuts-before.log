@@ -1,8 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-[FAIL] Space toggles play with Save focused
-[FAIL] Space does not accidentally activate focused Save
-[FAIL] Right steps actual sample independent of focus
-[FAIL] Home restarts
-[FAIL] Ctrl+O loads actual replay
-REPLAY-SHORTCUTS checks=10 failed=5

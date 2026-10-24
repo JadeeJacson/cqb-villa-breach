@@ -1,6 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-SCRIPT ERROR: Invalid assignment of property or key 'use_async_iterations' with value of type 'bool' on a base object of type 'NavigationRegion3D'.
-          at: _run (res://tests/villa_b1/verify_basement_structure.gd:104)
-          GDScript backtrace (most recent call first):
-              [0] _run (res://tests/villa_b1/verify_basement_structure.gd:104)

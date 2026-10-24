@@ -1,3 +1,0 @@
-weapon frame0044 (0.23s): text/frame bounds okay, rifle still overlaps hand silhouette from this view; insufficient alone to demonstrate separation, inspect later frame. WIP ragdoll defects retained.
-weapon frame0080 (0.83s): rifle is visibly independent, rotated and lying in front/right of fallen character; no second held rifle visible. Scene framing/text okay; earlier body-contact failures remain.
-weapon frame0332: rifle remains separately on floor ahead of corpse, no held duplicate or out-of-frame geometry; body label still timeout_forced, not misrepresented as natural. GIF is WIP demonstration, not whole-ragdoll acceptance.

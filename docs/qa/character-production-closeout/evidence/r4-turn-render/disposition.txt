@@ -1,1 +1,0 @@
-Candidate full300s capture exit124 at78 frames; no-shadow180s also exit124 at78. Partial videos NOT complete acceptance. Reference120s stopped60 frames before key pose; insufficient control, no inference of reference pass/fail. Tail controls still running. Headless full17s preview reached unique done and exit0. Need inspect per-frame crouch pelvis jump independently.

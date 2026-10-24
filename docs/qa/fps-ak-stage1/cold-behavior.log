@@ -1,3 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-FPS_AK_DONE {"checks":80977,"failed":0,"failures":[],"max_bake_roundtrip_m":0.00029472354799509,"max_contact_m":0.000217901571886614,"max_link_drift_m":0.000000119209289550781,"max_optical_projection_px":0.0,"scope":"isolated baked pose/contact and CPU optical axis, rendered shader tested separately; not production ammo/ballistics","solver_failures":[]}

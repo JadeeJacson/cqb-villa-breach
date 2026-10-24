@@ -1,8 +1,0 @@
-{"suite": "import", "passed": true, "exit_code": 0, "engine_errors": 0, "warnings": 0, "timeout": false, "seconds": 4.97, "log": "import.log", "sha256": "f15ffd4c558b01611d562c8c257508942bdc2dc542124f423ae2a592a46edfa6"}
-{"suite": "compile", "passed": true, "checks": 76, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 2.62, "log": "compile.log", "sha256": "9792c5bfa2e17a1de8130e6fd7a4b66aa6a6ec3b3a6a845270bcb5c254d85d55"}
-{"suite": "verify", "passed": true, "checks": 816, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 72.93, "log": "verify.log", "sha256": "766cc6cfe797e90b20a3d39b614c15356b9c40b10308a06b4e665ab6a00655ce"}
-{"suite": "ops", "passed": true, "checks": 230, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 174.5, "log": "ops.log", "sha256": "0ec2e0dbca847b230857ce6f2f49ca4ef8f2fd15caa6cb74ec3032e2ea6815a9"}
-{"suite": "ui", "passed": true, "checks": 24, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 2.32, "log": "ui.log", "sha256": "651e50b5c3dda1c1c31bd8933cabbd722f92238b1bcb3648bf7741b87c07ef3c"}
-{"suite": "buddy", "passed": true, "checks": 72, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 18.0, "log": "buddy.log", "sha256": "e961915ec5f9c485d418585ecde53b35445b28f8e9df7467e7390fc7af933e88"}
-{"suite": "blood", "passed": true, "checks": 67, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 4.02, "log": "blood.log", "sha256": "162ccd11ae853010a529b052d2131fa47a639731c1c5f9f2953ab04dd77ef7c7"}
-PASS /data/cqb-complete-qa/final-main543d/regression

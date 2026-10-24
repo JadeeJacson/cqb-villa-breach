@@ -1,4 +1,0 @@
-{"suite": "import", "passed": true, "exit_code": 0, "engine_errors": 0, "warnings": 1, "timeout": false, "seconds": 6.04, "log": "import.log", "sha256": "f85a543949925352dda07c77453cee0fc9ad9db414607acb1f1ccc50e86f147b"}
-{"suite": "m870_fps_arms", "passed": false, "checks": 1314, "failed": 1, "exit_code": 1, "engine_errors": 0, "warnings": 0, "problems": ["exit=1", "failure_line", "assertions_failed=1"], "seconds": 2.73, "log": "m870_fps_arms.log", "sha256": "a761f3cbffe3bbaa2c607f76a680a28774e7eca76b2907a6d96109f3e8040a9e"}
-{"suite": "compile", "passed": true, "checks": 81, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 3.08, "log": "compile.log", "sha256": "cf982d2565d0b1b2dfb668bb7062ba8de4f39076236c8e841e12c874f932af76"}
-FAIL /data/cqb-qa/m870-fps/arms-expanded1

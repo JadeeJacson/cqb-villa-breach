@@ -1,8 +1,0 @@
-{
-  "protocol": 1,
-  "status": "failed",
-  "runtime_acceptance": "not_assessed",
-  "hardware_acceptance": "not_assessed",
-  "steps": [],
-  "error": "project.godot missing"
-}

@@ -1,7 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-WARNING: Adding 'WPN_Magazine' as child to 'WPN_Body' will make owner 'carbine_v1' inconsistent. Consider unsetting the owner beforehand.
-     at: add_child (scene/main/node.cpp:1728)
-     GDScript backtrace (most recent call first):
-         [0] _ready (res://tests/verify_carbine_asset.gd:88)
-CARBINE_ASSET_DONE checks=250 failures=0

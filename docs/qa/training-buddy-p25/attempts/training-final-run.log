@@ -1,7 +1,0 @@
-PASS verify_training_flow 27 0
-PASS verify_training_tactics_live 33 0
-PASS verify_training_buddy_live 61 0
-PASS verify_training_layout 146 0
-FAIL verify_training_throwing_live 31 1
-PASS verify_training_briefing 291 0
-FAIL /vercel/sandbox/data/qa/p25/training-final

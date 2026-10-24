@@ -1,7 +1,0 @@
-Visual review of final real-engine captures, stage20:
-- Environment: initial 0000, collapse0200 and final0600 inspected separately; final furniture contact path corrected and inspected again. All three actors/guns/fixtures inside frame, HUD has clear spacing, blood follows final support surfaces. Slight gear/contact penetration remains acceptable WIP, not claimed zero.
-- Multi: first strict-budget capture failed visual review (two early upright frozen corpses). Replaced by bounded graceful burst. Final0600 shows all eight on ground, no upright dead actor, separate weapons and blood. Real measured peak8, not6.
-- Replay: first visual review caught reversed screen-side HUD label. Corrected and rerecorded. Inspected final0452 (ghost past/no pool vs source pool) and0780 (ghost pool restored). Left visual-only/right live now matches camera. No layout overflow.
-- Reaction: peak0036, recovery0060 and full-death0600 inspected. Supported upper-body deviation is subtle, no root displacement while living, weapon dropped only after lethal hit. Folded final limbs remain WIP but not major merged-leg penetration.
-- All four delivery-resolution end previews also reviewed separately before handoff.
-No synthetic/AI motion, no splice of incompatible physics runs. 768x512 at15fps; replay196frames/about13.07s, other151frames/about10.07s.

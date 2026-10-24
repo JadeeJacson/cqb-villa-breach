@@ -1,7 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-LOCOMOTION_READY clips=22 max_leg_target_error_m=0.0220434051007
-POSE relaxed elbow_to_down_deg=65.1297469438985 shoulder=(-0.197771, 1.426052, -0.013562) elbow=(-0.298903, 1.316699, 0.199563)
-LEAN head_delta=(0.095762, -0.009417, -0.0) pelvis_delta=(0.0, -0.000644, 0.0) waist_delta=(0.0, -0.000644, 0.0)
-POSE aim elbow_to_down_deg=70.9448197390856 shoulder=(-0.197771, 1.426364, -0.013562) elbow=(-0.300752, 1.341475, 0.20959)
-LEAN head_delta=(0.095762, -0.01004, -0.0) pelvis_delta=(0.0, -0.001267, 0.0) waist_delta=(0.0, -0.001267, 0.0)

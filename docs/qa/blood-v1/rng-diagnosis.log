@@ -1,5 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-GPU_CONSTRUCTOR_PRESERVES_GLOBAL_RNG=false
-MESH_CONSTRUCTOR_PRESERVES_GLOBAL_RNG=true
-PARTICLE_MATERIAL_PRESERVES_GLOBAL_RNG=true

@@ -16,7 +16,7 @@
 
 ## 未关闭的验收债务
 
-最近交付见 [stage7/STATUS](qa/character-actions/stage7/STATUS.md)。
+最近交付见 stage7/STATUS。
 
 - 冻结生产源码 `83f0e8e92a94336fe6f131bb87806e35427a1f7c`：角色12/12套853项通过；正式家具别墅11/11套626项通过；商场导航专项17/17。
 - 默认完整回归18套中17套通过。投掷距离前提修正后的原场景综合 `verify` 804项 / 3失败：举枪胸口伤害、IR-40迫降事件、普通AR实弹对照。三条真实枪弹/射线命中失败的根因仍需定位。
@@ -51,6 +51,6 @@
 ## 相关入口
 
 - [角色移动接入](CHARACTER-GAMEPLAY-LOCOMOTION.md)
-- [V2历史研究](CHARACTER-V2-STUDY.md)
-- [材质历史切片](CHARACTER-MATERIALS-M3.md)
-- [V3另行计划](CHARACTER-SKELETON-V3-PLAN.md)
+- V2历史研究
+- 材质历史切片
+- V3另行计划

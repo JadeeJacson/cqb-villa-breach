@@ -1,8 +1,0 @@
-{"name": "burst-baseline-a", "exit": 0, "seconds": 14.06, "counts": [["66", "0"]], "errors_warnings": [], "expected": [66, 0], "pass": true}
-{"name": "burst-candidate", "exit": 0, "seconds": 13.85, "counts": [["66", "0"]], "errors_warnings": [], "expected": [66, 0], "pass": true}
-{"name": "burst-baseline-b", "exit": 0, "seconds": 13.75, "counts": [["66", "0"]], "errors_warnings": [], "expected": [66, 0], "pass": true}
-STANDALONE_RUNNER_EXIT 0
-{"name": "production-matrix", "exit": 0, "seconds": 39.73, "counts": [["624", "0"]], "errors_warnings": [], "expected": [624, 0], "pass": true}
-{"name": "strict-unchanged", "exit": 1, "seconds": 5.53, "counts": [["389", "10"]], "errors_warnings": [], "expected": [389, 10], "pass": false}
-{"name": "arm-clearance", "exit": 0, "seconds": 6.23, "counts": [["28", "0"]], "errors_warnings": [], "expected": [28, 0], "pass": true}
-{"name": "formal-three-cycles", "exit": 0, "seconds": 240.63, "counts": [["27", "0"]], "errors_warnings": [], "expected": [27, 0], "pass": true}

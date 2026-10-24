@@ -1,6 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-AFTERMATH_STOP reason=timeout_forced pool=true center=(0.206071, 0.514, -1.432725)
-AFTERMATH_STOP reason=presentation_settled pool=true center=(-0.26393, 0.684, -0.815833)
-EQUIPMENT_ARM_METRICS [{"case":2,"deaths":1,"gear_enabled":true,"last_sample":{"gear_depth":0.0,"gear_gt1cm":0,"left_gear":0,"right_gear":0,"samples":142,"world_depth":0.0,"world_gt1cm":0,"worst_world_bone":""},"max_gear_depth":0.0,"max_world_depth":0.0116194188594818,"peak_gear_gt1cm":0,"peak_world_gt1cm":1,"pool":true,"ray_hits":1,"reason":"timeout_forced","sampled_frames":41,"sampled_vertices":142,"state":"frozen","sum_gear_gt1cm":0,"sum_world_gt1cm":1,"worst_world":{"bone":"upperarm01.L","depth":0.0116194188594818,"frame":174}},{"case":3,"deaths":1,"gear_enabled":true,"last_sample":{"gear_depth":0.0,"gear_gt1cm":0,"left_gear":0,"right_gear":0,"samples":142,"world_depth":0.0,"world_gt1cm":0,"worst_world_bone":""},"max_gear_depth":0.0,"max_world_depth":0.013636589050293,"peak_gear_gt1cm":0,"peak_world_gt1cm":1,"pool":true,"ray_hits":1,"reason":"presentation_settled","sampled_frames":26,"sampled_vertices":142,"state":"frozen","sum_gear_gt1cm":0,"sum_world_gt1cm":1,"worst_world":{"bone":"lowerarm01.R","depth":0.013636589050293,"frame":84}}]
-EQUIPMENT_ARMS 68 checks / 0 failures

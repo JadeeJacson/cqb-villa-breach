@@ -1,4 +1,0 @@
-{"suite": "verify", "passed": true, "checks": 803, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 1, "problems": [], "seconds": 68.86, "log": "verify.log", "sha256": "652a6274a47a633f50ed4d881216b18842317c1ce793bf7b9746d28694c9f31c"}
-{"suite": "ui", "passed": true, "checks": 21, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 0, "problems": [], "seconds": 1.97, "log": "ui.log", "sha256": "36470324434ca79ddb9d06271e31bfdf19ec08f3b9afdde849c61135b0a4e5ef"}
-{"suite": "buddy", "passed": true, "checks": 72, "failed": 0, "exit_code": 0, "engine_errors": 0, "warnings": 1, "problems": [], "seconds": 9.78, "log": "buddy.log", "sha256": "0da6589f819f24d6d0bdd67384604d4e033648a4bcd2f5c7112b07d8a7312d79"}
-PASS /data/cqb-qa/actions/stage4/regression-final

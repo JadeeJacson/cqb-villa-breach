@@ -1,5 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-FOOT_FIT L vertices=384 expected=[P: (-0.270372, 0.002, -0.228908), S: (0.13041, 0.139472, 0.28)] collider=[P: (-0.270371, 0.002, -0.228908), S: (0.13041, 0.139472, 0.28)]
-FOOT_FIT R vertices=384 expected=[P: (0.139962, 0.002, -0.228908), S: (0.13041, 0.139472, 0.28)] collider=[P: (0.139961, 0.002, -0.228908), S: (0.13041, 0.139472, 0.28)]
-FOOT_FIT_DONE checks=9 failures=0

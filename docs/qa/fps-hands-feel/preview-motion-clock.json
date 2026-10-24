@@ -1,6 +1,0 @@
-{
-  "checks": 83,
-  "failed": 0,
-  "failures": [],
-  "scope": "view clock, marker substeps, hold contact, pause/reset/cancel at stronger default preset"
-}
