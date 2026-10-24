@@ -268,9 +268,19 @@ var _slowmo_lock := false
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
-    pending_seed = randi()
+    var fixed := _seed_from_cmdline()
+    pending_seed = fixed if fixed != 0 else randi()
     _register_input()
     _load_settings()
+
+
+## --seed=N：固定本局布点种子。给性能 A/B 与复现跑法用（同一种子=同一布点，
+## 对比帧率时消掉「战斗状态不同导致负载不同」的噪声）；不带参数一行不受影响。
+func _seed_from_cmdline() -> int:
+    for arg in OS.get_cmdline_user_args():
+        if arg.begins_with("--seed="):
+            return int(arg.trim_prefix("--seed="))
+    return 0
 
 
 # ============================================================

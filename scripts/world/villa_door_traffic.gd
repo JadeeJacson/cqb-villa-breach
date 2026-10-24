@@ -9,7 +9,10 @@ var jobs: Dictionary={}
 var stalled: Dictionary={}
 var recovery_count:=0
 var blocked_count:=0
+## --perf 时给本 tick 计毫秒（scripts/dev/physics_probe.gd）：全量 bodies×doors 扫描值多少钱看这里
+const PhysProbe = preload("res://scripts/dev/physics_probe.gd")
 func _physics_process(delta: float) -> void:
+    PhysProbe.enter("door_traffic")
     var active: Dictionary=contacts.duplicate()
     for key in active.keys():
         active[key]=maxf(0.0,float(active[key])-delta*.25)
@@ -55,6 +58,7 @@ func _physics_process(delta: float) -> void:
                         _retreat(body,door)
                         active.erase(key)
     contacts=active
+    PhysProbe.leave("door_traffic")
 
 func _retreat(body: CharacterBody3D, door: Door) -> void:
     var nav: NavigationAgent3D=body._nav

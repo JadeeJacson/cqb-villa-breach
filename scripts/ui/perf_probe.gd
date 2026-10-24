@@ -47,6 +47,14 @@ func _ready() -> void:
     # 读数表不能抢鼠标：菜单还要点得动
     _label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     cl.add_child(_label)
+    # 自动化采集口：--perf 等效于开局按下 F3，让无人值守跑法也能把帧数据打进日志
+    if "--perf" in OS.get_cmdline_user_args():
+        enabled = true
+        _label.visible = true
+        _label.text = line()
+    # 诊断开关：--cull 在正式任务里临时开视锥/遮挡剔除（与 art slice 同款），量"剔除=关"的真实代价
+    if "--cull" in OS.get_cmdline_user_args():
+        get_viewport().use_occlusion_culling = true
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -69,6 +77,21 @@ func _process(delta: float) -> void:
         return
     var s := line()
     print("[PERF] " + s)
+    # --perf 自动采集时补一行 CPU 归因：脚本两段耗时 + 场景规模，
+    # 用来区分「主线程被脚本吃掉」还是「被渲染提交吃掉」（两数都低 = 提交/等待侧）。
+    if enabled:
+        var proc_ms := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+        var phys_ms := Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
+        var nodes := get_tree().get_node_count()
+        var meshes := 0
+        var lights := 0
+        # find_children(owned=false)：运行时程序化生成的节点没有 editor owner，必须带这个才数得到
+        for n in get_tree().current_scene.find_children("*", "MeshInstance3D", true, false):
+            meshes += 1
+        for n in get_tree().current_scene.find_children("*", "Light3D", true, false):
+            lights += 1
+        print("[PERF-CPU] process %.2fms｜physics %.2fms｜节点 %d｜MeshInstance3D %d｜Light3D %d｜VillaDoorTraffic %d" % [proc_ms, phys_ms, nodes, meshes, lights,
+            get_tree().current_scene.find_children("VillaDoorTraffic", "*", true, false).size()])
     _label.text = s
 
 

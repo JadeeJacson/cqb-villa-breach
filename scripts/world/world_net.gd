@@ -19,8 +19,13 @@ const GROUPS := ["player", "enemies", "buddies", "hostages"]
 
 var _safe: Dictionary = {}       # instance_id -> {"pos": Vector3, "t": float}
 
+## --perf 对照打点（scripts/dev/physics_probe.gd）：本节点必然每物理帧在跑，
+## 它若在 [PHYSPROBE] 里出现而别的节点没有，就能证明那台设备上谁真的没 tick。
+const PhysProbe = preload("res://scripts/dev/physics_probe.gd")
+
 
 func _physics_process(delta: float) -> void:
+    PhysProbe.enter("world_net")
     for g in GROUPS:
         for n in get_tree().get_nodes_in_group(g):
             var b := n as CharacterBody3D
@@ -42,6 +47,7 @@ func _physics_process(delta: float) -> void:
         var rec: Dictionary = _safe[id]
         if t - float(rec["t"]) > 600.0:
             _safe.erase(id)
+    PhysProbe.leave("world_net")
 
 
 func _rescue(b: CharacterBody3D, id: int) -> void:
