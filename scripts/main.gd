@@ -8,6 +8,7 @@ const PerfProbe = preload("res://scripts/ui/perf_probe.gd")
 ## 图外兜底：掉出地图的人（含 AI）捞回最后一次踩实的位置，见该文件头注明所以
 const LegacyNavigationReady = preload("res://scripts/world/legacy_navigation_ready.gd")
 const WorldNet = preload("res://scripts/world/world_net.gd")
+const MissionLaunch = preload("res://scripts/flow/mission_launch.gd")
 
 enum Mode { MENU, RUNNING, PAUSED, OVER }
 
@@ -31,6 +32,9 @@ var hostage_count := 0
 var evidence_count := 0
 var level_ready := false         # bake+spawn 全部走完（verify 等它，别数半建成场景）
 var _menu_time := 0.0
+var _prepared_config: Dictionary = {}
+var _launch_pending := false
+var live_replay: Node
 
 
 func _ready() -> void:
@@ -45,6 +49,7 @@ func _ready() -> void:
         GameState.auto_start = false
         get_tree().change_scene_to_file.call_deferred("res://scenes/dev/mall_reset.tscn")
         return
+    _prepared_config = _mission_config()
     # 不设置 PROCESS_MODE_ALWAYS：暂停必须真的冻住敌人、玩家与计时
     if GameState.fullscreen:
         get_window().mode = Window.MODE_FULLSCREEN
@@ -128,7 +133,15 @@ func _ready() -> void:
     menu = MainMenu.new()
     add_child(menu)
 
+    menu.replay_library_requested.connect(func() -> void:
+        get_tree().paused = false
+        if get_tree().change_scene_to_file("res://scenes/replay/replay_library.tscn") != OK:
+            push_error("Cannot open replay library"))
     menu.start_requested.connect(_on_menu_start)
+    menu.training_requested.connect(func() -> void:
+        get_tree().paused = false
+        if get_tree().change_scene_to_file("res://scenes/flow/training.tscn") != OK:
+            push_error("Cannot open production training"))
     menu.quit_requested.connect(AudioManager.request_quit)
     menu.environment_requested.connect(func() -> void:
         get_tree().paused = false
@@ -184,7 +197,8 @@ func _process(delta: float) -> void:
 func _enter_menu() -> void:
     mode = Mode.MENU
     GameState.daily_mode = false
-    GameState.pending_seed = randi()
+    # Keep the seed that actually built/spawned this world. Retry/menu entry
+    # already choose a new seed before reloading; rerolling here breaks identity.
     menu_cam = Camera3D.new()
     menu_cam.fov = 62.0
     add_child(menu_cam)
@@ -192,7 +206,27 @@ func _enter_menu() -> void:
     Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 
+func _mission_config() -> Dictionary:
+    return MissionLaunch.capture(GameState.mission, GameState.op, GameState.difficulty,
+        GameState.level_variant, GameState.pending_seed)
+
+
+func _reload_for_launch() -> void:
+    GameState.auto_start = true
+    var error: Error = get_tree().reload_current_scene()
+    if error != OK:
+        GameState.auto_start = false
+        _launch_pending = false
+        menu.visible = false
+        _show_build_failure("launch_reload: " + str(error))
+
+
 func _on_menu_start(daily: bool) -> void:
+    var route: String = MissionLaunch.decide(_prepared_config, _mission_config(),
+        level_ready, mode == Mode.MENU, _launch_pending, daily)
+    if route == MissionLaunch.REJECT:
+        return
+    _launch_pending = true
     AudioManager.play_2d("ui_click")
     if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args():
         GameState.daily_mode = daily
@@ -202,18 +236,32 @@ func _on_menu_start(daily: bool) -> void:
         Engine.set_meta("mall_reset_daily",Time.get_date_string_from_system() if daily else "")
         get_tree().change_scene_to_file("res://scenes/dev/mall_reset.tscn")
         return
+    GameState.daily_mode = daily
     if daily:
-        GameState.daily_mode = true
         GameState.daily_seed = int(Time.get_date_string_from_system().replace("-", ""))
         GameState.pending_seed = GameState.daily_seed
-        GameState.auto_start = true
-        get_tree().reload_current_scene()
+    if route == MissionLaunch.REBUILD:
+        _reload_for_launch()
     else:
         _start_run()
 
 
 func _start_run() -> void:
+    if not level_ready or mode != Mode.MENU:
+        return
+    # Also protect direct/automation callers; a menu selection is not a rebuild.
+    if MissionLaunch.requires_rebuild(_prepared_config, _mission_config()):
+        _launch_pending = true
+        _reload_for_launch()
+        return
     mode = Mode.RUNNING
+    # Actual pose collection currently costs milliseconds on CPU. Explicit
+    # opt-in until the production budget is met; never tax every normal mission.
+    if Engine.get_meta("cqb_live_replay_enabled", false):
+        live_replay = (preload("res://scripts/replay/live_replay.gd").new() if Engine.get_meta("cqb_replay_legacy_detail", false) else preload("res://scripts/replay/tactical_replay.gd").new())
+        live_replay.name = "LiveReplay"
+        add_child(live_replay)
+        results.replay_requested.connect(live_replay.open)
     if menu_cam != null:
         menu_cam.queue_free()
         menu_cam = null
