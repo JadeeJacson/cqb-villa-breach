@@ -410,6 +410,8 @@ static var _casing_pm: PhysicsMaterial = null
 ## 抛壳：从抛壳口往枪身右侧甩一枚会自由落体的黄铜壳，弹一下地、叮一声，然后消失。
 ## 碰撞 layer 0 / mask 1 —— 它会被地面和家具接住，但没有任何东西（包括 AI 和玩家）
 ## 会撞上它，所以壳堆永远不会变成路障。
+const CasingBody = preload("res://scripts/world/casing_body.gd")
+
 static func eject_casing(from: Vector3, right: Vector3, big: bool = false) -> void:
     var root := _root()
     if root == null:
@@ -428,13 +430,13 @@ static func eject_casing(from: Vector3, right: Vector3, big: bool = false) -> vo
 
     var r := 0.0075 if not big else 0.011
     var h := 0.024 if not big else 0.058
-    var b := RigidBody3D.new()
+    var b := CasingBody.new()
     b.collision_layer = 0
     # 1 = 世界几何，4 = 门板。以前只碰 1：弹壳会直接穿过关着的门与门板落下去，
     # 看着像掉进了门里。layer 仍留 0 —— 谁也不会被一枚壳挡住，它永远不成路障。
     b.collision_mask = 1 | DOOR_LAYER
     b.mass = 0.015
-    b.contact_monitor = true
+    b.contact_callback = _on_casing_touch
     b.max_contacts_reported = 1
     b.physics_material_override = _casing_pm
     var mi := MeshInstance3D.new()
@@ -463,7 +465,6 @@ static func eject_casing(from: Vector3, right: Vector3, big: bool = false) -> vo
     b.linear_velocity = right * randf_range(1.7, 2.6) + Vector3(0, randf_range(0.9, 1.6), 0)
     b.angular_velocity = Vector3(randf_range(-16, 16), randf_range(-16, 16), randf_range(-16, 16))
     b.set_meta("clinked", false)
-    b.body_entered.connect(_on_casing_touch.bind(b))
     _casings.append(b)
 
 
@@ -638,14 +639,14 @@ static func drop_prop(src: Node3D, size := Vector3.ZERO) -> RigidBody3D:
     return b
 
 
-## 只在第一次着地响一声，随后关掉接触监听：连射时不会变成一串铃铛。
-## 监听不能在接触回调里直接关（引擎会报错），必须 deferred。
+## 只在第一次着地响一声；clinked 门禁阻止后续接触重复发声。
+## CasingBody 直接采样首次物理接触，不启用 contact_monitor 的场景信号记账。
+## 原有刚体运动、寿命和数量上限不变。
 ## S6-9：音色按落到的面选（木地板闷、瓷砖脆且多弹一下、金属带余振、地毯/草地几乎没声）。
 static func _on_casing_touch(body: Node, b: RigidBody3D) -> void:
     if not is_instance_valid(b) or bool(b.get_meta("clinked", false)):
         return
     b.set_meta("clinked", true)
-    b.set_deferred("contact_monitor", false)
     var snd: Array = SurfaceFeel.casing_sound(SurfaceFeel.surf_of_body(body))
     AudioManager.play_3d(String(snd[0]), b.global_position, float(snd[1]), randf_range(0.85, 1.2), 10.0)
 

@@ -1,0 +1,17 @@
+{
+  "export-linux.log": {
+    "original_sha256": "1f876f18c3c82f80d9afa9b2ca1b4e108241b56b4163c86c41dfec6a8211db2d",
+    "bytes": 111495,
+    "encoding": "base64(gzip(original UTF-8 log))"
+  },
+  "export-windows.log": {
+    "original_sha256": "1f876f18c3c82f80d9afa9b2ca1b4e108241b56b4163c86c41dfec6a8211db2d",
+    "bytes": 111495,
+    "encoding": "base64(gzip(original UTF-8 log))"
+  },
+  "pack/export.log": {
+    "original_sha256": "1f876f18c3c82f80d9afa9b2ca1b4e108241b56b4163c86c41dfec6a8211db2d",
+    "bytes": 111495,
+    "encoding": "base64(gzip(original UTF-8 log))"
+  }
+}

@@ -5,6 +5,7 @@ const DATA_PATH := "res://data/levels/depot_reset.json"
 const RECIPE_PATH := "res://data/art/depot_reset_recipes.json"
 const Definition = preload("res://scripts/world/level_definition.gd")
 static var _materials: Dictionary = {}
+const Art = preload("res://scripts/world/depot_reset/art.gd")
 const SurfaceDetail = preload("res://scripts/world/depot_reset/surface.gdshader")
 
 static func v(a: Array) -> Vector3:
@@ -20,13 +21,16 @@ static func read_data() -> Dictionary:
 static func material(key: String) -> Material:
     if _materials.has(key):
         return _materials[key]
-    var palette := {"wall":Color("b9b9aa"),"concrete":Color("727771"),"asphalt":Color("343b3f"),"wood":Color("785438"),"wood_light":Color("af8b60"),"wood_dark":Color("4b3729"),"metal":Color("8d9699"),"metal_dark":Color("353c43"),"fabric":Color("6c756b"),"fabric_dark":Color("333d43"),"plastic":Color("5d6567"),"glass":Color("576b74"),"paper":Color("ddd5bd"),"ceramic":Color("c6cec7"),"screen":Color("183c48"),"cardboard":Color("a58b65"),"black":Color("20272a"),"white":Color("d3d8d1"),"red":Color("9b3932"),"gold":Color("ba9a51"),"cable_blue":Color("365d72"),"cable_orange":Color("b66031"),"cable_yellow":Color("c3a94a"),"grey_steel":Color("788385"),"light_panel":Color("e0e5d0"),"led":Color("88c6b5")}
+    var palette := {"wall":Color("c8c4b6"),"concrete":Color("85847c"),"asphalt":Color("343b3f"),"wood":Color("785438"),"wood_light":Color("af8b60"),"wood_dark":Color("4b3729"),"metal":Color("8d9699"),"metal_dark":Color("353c43"),"fabric":Color("6c756b"),"fabric_dark":Color("333d43"),"plastic":Color("5d6567"),"glass":Color("576b74"),"paper":Color("ddd5bd"),"ceramic":Color("c6cec7"),"screen":Color("183c48"),"cardboard":Color("a58b65"),"black":Color("20272a"),"white":Color("d3d8d1"),"red":Color("9b3932"),"gold":Color("ba9a51"),"cable_blue":Color("365d72"),"cable_orange":Color("b66031"),"cable_yellow":Color("c3a94a"),"grey_steel":Color("788385"),"light_panel":Color("e0e5d0"),"led":Color("88c6b5")}
     var m := StandardMaterial3D.new()
     m.albedo_color = palette.get(key,Color("a1aaa3"))
     m.roughness = 0.83
     if key in ["metal","metal_dark","grey_steel"]:
         m.metallic = 0.65
-        m.roughness = 0.47
+        m.roughness = 0.67
+        if key=="metal_dark":
+            m.metallic = .12
+            m.roughness = .90
     if key in ["light_panel","led","screen"]:
         m.emission_enabled = true
         m.emission = m.albedo_color
@@ -40,6 +44,10 @@ static func material(key: String) -> Material:
         kind = 2
     elif key in ["metal","metal_dark","grey_steel"]:
         kind = 3
+    elif key in ["cable_blue","cable_orange","cable_yellow"]:
+        kind = 3
+        m.metallic = .22
+        m.roughness = .78
     elif key in ["wood","wood_light","wood_dark"]:
         kind = 4
     if kind>=0:
@@ -247,48 +255,42 @@ static func _prop(parent: Node3D, p: Dictionary, recipe: Dictionary) -> void:
         var hp := v(door.hinge)
         var sign_x := 1.0 if hp.x < 0 else -1.0
         shape_box(n,sz,hp+Vector3(sign_x*sz.x*.5,sz.y*.5,0),String(door.mat),true,"metal")
+    Art.refine_prop(n,p,recipe)
 
 static func _entry_mark(root: Node3D,p: Dictionary) -> void:
-    var pos := v(p.center)
-    var yaw := 0.0 if p.axis=="x" else -PI*.5
-    label(root,String(p.id).trim_prefix("entry_").to_upper(),pos+Vector3(0,2.6,.22),yaw,42)
+    Art.entry(root,p)
 
 static func _dressing(root: Node3D) -> void:
-    for row in [["01  RECEIVING",Vector3(-13,3.85,9.8),PI],["03  PALLET STORAGE",Vector3(-4,4.4,-13.8),0.0],["04  PICK & PACK",Vector3(-9,2.8,2.85),PI],["05  RETURNS",Vector3(5,2.8,2.85),PI],["06  DISPATCH",Vector3(5.5,4.6,9.8),PI]]:
-        label(root,row[0],row[1],row[2],45)
-    for z in range(-12,10,2):
-        shape_box(root,Vector3(.07,.008,1),Vector3(11.6,.006,z),"cable_yellow",false)
-    for x in range(-17,10,2):
-        shape_box(root,Vector3(1,.008,.08),Vector3(x,.006,11.2),"cable_yellow",false)
-    for i in range(6):
-        label(root,"B-%02d"%(i+1),Vector3([-14.2,-11.5,-5.7,-3,2.8,5.5][i],2.9,-10.25),0,24)
+    Art.dress(root,read_data())
 
 static func _lighting(root: Node3D) -> void:
     var world := WorldEnvironment.new()
     var env := Environment.new()
     env.background_mode = Environment.BG_COLOR
-    env.background_color = Color("192c3a")
+    env.background_color = Color("202c36")
     env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-    env.ambient_light_color = Color("8b9ea5")
-    env.ambient_light_energy = .48
+    env.ambient_light_color = Color("a6b1b7")
+    env.ambient_light_energy = .30
     env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
     world.environment = env
     root.add_child(world)
     var sun := DirectionalLight3D.new()
     sun.light_color = Color("b7c9d3")
-    sun.light_energy = .35
+    sun.light_energy = .48
     sun.shadow_enabled = true
     root.add_child(sun)
     sun.rotation_degrees = Vector3(-48,-30,0)
     for x in [-13.0,-4.0,5.0]:
         for z in [-10.0,-1.0,7.0]:
-            shape_box(root,Vector3(1.5,.08,.35),Vector3(x,5.7,z),"light_panel",false)
-            var light := OmniLight3D.new()
+            var light := SpotLight3D.new()
             light.position = Vector3(x,5.45,z)
             light.light_color = Color("e3dec1") if z>0 else Color("c6dade")
-            light.light_energy = 1.5
-            light.omni_range = 10
-            # Three omni shadow lights, plus one sun; other points restricted range.
+            light.light_energy = 1.8
+            light.spot_range = 10
+            light.spot_angle = 65
+            light.spot_angle_attenuation = .7
+            light.rotation_degrees.x = -90
+            # Three down-facing shadow spots, plus sun; no six-face point shadows.
             light.shadow_enabled = x == -4.0
             root.add_child(light)
     for z in [-11.0,-5.0,1.0,7.0]:
@@ -298,18 +300,20 @@ static func _lighting(root: Node3D) -> void:
         light.light_energy = 1.1
         light.omni_range = 4.5
         root.add_child(light)
-        shape_box(root,Vector3(.9,.05,.25),Vector3(15.3,3.1,z),"light_panel",false)
     for z in [-11.0,-5.0,1.0,7.0]:
-        shape_box(root,Vector3(.3,.05,1.2),Vector3(11.6,3.1,z),"light_panel",false)
         var corridor_light := OmniLight3D.new()
         corridor_light.position = Vector3(11.6,2.8,z)
         corridor_light.light_energy = .85
         corridor_light.light_color = Color("c7d6d1")
         corridor_light.omni_range = 4.5
         root.add_child(corridor_light)
-    for door_sign in [["OFFICE",-11.0],["RECORDS",-5.0],["BREAK",1.0],["UTILITY",5.5]]:
-        label(root,door_sign[0],Vector3(13.04,2.65,float(door_sign[1])),-PI*.5,20)
-    label(root,"NORTH DEPOT / 02",Vector3(-5,5.2,10.18),0,65)
+    # The receiving canopy has a practical warm work light; no new shadow caster.
+    var dock := OmniLight3D.new()
+    dock.position = Vector3(-13,3.1,11.0)
+    dock.light_color = Color("ecd3a4")
+    dock.light_energy = 1.0
+    dock.omni_range = 6.0
+    root.add_child(dock)
 
 static func bake(root: Node3D) -> void:
     var nav := root.get_meta("nav_region") as NavigationRegion3D
@@ -370,17 +374,26 @@ static func batch_static_visuals(root: Node3D) -> Dictionary:
     var doors := root.get_node("Doors")
     for node in root.find_children("*","MeshInstance3D",true,false):
         var mi := node as MeshInstance3D
-        if doors.is_ancestor_of(mi) or mi.mesh==null or mi.material_override==null:
+        if doors.is_ancestor_of(mi) or mi.mesh==null:
             continue
         var local := root.global_transform.affine_inverse()*mi.global_transform
         var pos := local.origin
-        var key := "%d:%d:%d" % [floori(pos.x/12.0),floori(pos.z/12.0),mi.material_override.get_instance_id()]
-        if not groups.has(key):
-            var tool := SurfaceTool.new()
-            tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-            groups[key] = {"tool":tool,"material":mi.material_override}
-        var tool: SurfaceTool = groups[key].tool
+        var all_valid := true
         for surface in mi.mesh.get_surface_count():
+            var active := mi.get_active_material(surface)
+            if active == null:
+                all_valid = false
+                break
+        if not all_valid:
+            continue
+        for surface in mi.mesh.get_surface_count():
+            var active := mi.get_active_material(surface)
+            var key := "%d:%d:%d" % [floori(pos.x/12.0),floori(pos.z/12.0),active.get_instance_id()]
+            if not groups.has(key):
+                var tool := SurfaceTool.new()
+                tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+                groups[key] = {"tool":tool,"material":active}
+            var tool: SurfaceTool = groups[key].tool
             tool.append_from(mi.mesh,surface,local)
         originals.append(mi)
     var holder := Node3D.new()

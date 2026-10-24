@@ -1,0 +1,218 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "integrated_main": "543d890e98d05d990b89b7c9043fae7a64b7630f",
+  "work_branch_main_merge": "64d3970db96678395b37c69fe9aac960e3877c30",
+  "scope": "character production functionality; strict laboratory and target-device certification excluded per user confirmation",
+  "base_checks": 1285,
+  "base_all_passed": true,
+  "character_suites": 31,
+  "character_checks": 2128,
+  "character_all_passed": true,
+  "death_controlled_suites": 23,
+  "death_controlled_checks": 7985,
+  "death_controlled_failures": 0,
+  "death_lab_input": "462d closure with same unchanged production ragdoll; not a rerun of all 23 after mall main integration",
+  "ragdoll_source_sha256": "f0016e9426eacc5f7ceb74d650255311b8ad267389ce982eddafbaee8ff67d16",
+  "render": {
+    "frames": 868,
+    "cases": 10,
+    "checks": 80,
+    "failed": 0,
+    "backend": "Compatibility / Mesa llvmpipe",
+    "audio": "Dummy, not listening acceptance",
+    "warning": "VSync switching unsupported"
+  },
+  "extra_final": {
+    "director": [
+      104,
+      0
+    ],
+    "framing": [
+      881,
+      0
+    ],
+    "pistol": [
+      721,
+      0
+    ],
+    "knife_director": [
+      21,
+      0
+    ],
+    "M870": [
+      262,
+      0
+    ],
+    "motion_clock": [
+      83,
+      0
+    ],
+    "framing_original": [
+      878,
+      8
+    ],
+    "negative_capture_budget_cases": 3,
+    "profile_unit_tests": 6,
+    "director_warning": "intentional boom fallback fixture"
+  },
+  "ci": "GitHub check-runs read returned 403; no claim of GitHub CI passing",
+  "known_boundaries": [
+    "strict ragdoll 389 checks / 10 failures retained, not a release blocker per user",
+    "visual frozen states are presentation_settled/timeout_forced, not natural sleep",
+    "historical ~151ms 24-actor synchronous CPU activation spike unresolved",
+    "Windows RTX4060 / real keyboard mouse / headphones not certified",
+    "not a full repository asset archive or all-map acceptance"
+  ],
+  "changed_source_files": [
+    {
+      "path": "scripts/characters/actions/jump_motion.gd",
+      "git_blob": "72bd0bed8455274ebb8390c965b15c3aeaeb88af",
+      "sha256": "c5e515abc4dc08ec2c711779557565dddd127aafeafa66c605d4769d28874432"
+    },
+    {
+      "path": "scripts/characters/actions/jump_motion.gd.uid",
+      "git_blob": "cfab1b9caf30139681b7e5222f0d7957003ceb74",
+      "sha256": "91fad30aedc91373cd16c54c2ca1f171ffea241c0ee12064bb3e13d81558ce2e"
+    },
+    {
+      "path": "scripts/characters/locomotion/gameplay_rig.gd",
+      "git_blob": "11604e3687322c9bcf9271675429137df454d6ab",
+      "sha256": "0b490c42d4497a3cb90715942e27706c6e9568c2a1194897ffc53a536fd73fbf"
+    },
+    {
+      "path": "tests/character_gameplay/fps_contract_negative.gd",
+      "git_blob": "f2619d735c070e1bcc30698959ba6b8099bf4e85",
+      "sha256": "9aa25f5b0f1439ed5d7612a458fc0f404e2743decd4c8358520c0b53fa0270e1"
+    },
+    {
+      "path": "tests/character_gameplay/fps_contract_negative.gd.uid",
+      "git_blob": "366c90e80d9374ebf64ba7773e9a16ec48057312",
+      "sha256": "ebc8c2bffdefe1048339995f7048780af03bd789fb96fc97bb1236ee6ae98d1b"
+    },
+    {
+      "path": "tests/character_gameplay/fps_contract_negative.tscn",
+      "git_blob": "a2ef65763bd539590b04308264dfc2ceb36abcda",
+      "sha256": "01b04dd61159b764fd98768ddaf22b936632d8ce5f65cfd87df57d42e30ad68a"
+    },
+    {
+      "path": "tests/character_gameplay/jump_motion_contract.gd",
+      "git_blob": "1cdeee4993d612761e269eb20670cc151509f4d0",
+      "sha256": "03be0dfd7c159cbebd147251bd2f6f6b4ad5a4ea4e90486b65b7f68e9926df05"
+    },
+    {
+      "path": "tests/character_gameplay/jump_motion_contract.gd.uid",
+      "git_blob": "6c8085b36701092f0132c60da7b5163f6fa8e085",
+      "sha256": "e8cc580c13a2b10b68a43e4b5160c2db67586e50bfd46d4a646c62b743d8cf8e"
+    },
+    {
+      "path": "tests/character_gameplay/jump_motion_contract.tscn",
+      "git_blob": "9ca237f78d34df8aa4faa2baee0ff06c0412e3a2",
+      "sha256": "598509f64b6749504778d3f3692e7eec30972121662d684ed60f0fe326381036"
+    },
+    {
+      "path": "tests/character_gameplay/production_death_visual_preview.gd",
+      "git_blob": "14ca8ed7593a1e2b005089bd87ea1b20a723e925",
+      "sha256": "b38e9d05ba78204de8b2b8fa6deeb9eb111e74725bcbfb1f139bb98edd3db986"
+    },
+    {
+      "path": "tests/character_gameplay/production_death_visual_preview.gd.uid",
+      "git_blob": "5f7e41bf3f2617d8d5701f50190d8009ad2533ea",
+      "sha256": "af56d5169b7e244572367522af26e78786da9e121bb5d47b6e40c61b084b049e"
+    },
+    {
+      "path": "tests/character_gameplay/production_death_visual_preview.tscn",
+      "git_blob": "b3bdd9bbad8db596c01e5360e8c3bf091c2bcb8f",
+      "sha256": "05cef2d3b5ce3174cb03095e54a6ee880ffcc90baa86caa722f1ab022cd59b16"
+    },
+    {
+      "path": "tests/character_gameplay/stair_hop_death_handoff.gd",
+      "git_blob": "131c9a37b6f58381d4a5b3d69f79dd2b8d09ea90",
+      "sha256": "fd798823ec1f0f2e250cd548242fefecb842ef918ad3d58709c6123b0b8f164b"
+    },
+    {
+      "path": "tests/character_gameplay/stair_hop_visual.gd",
+      "git_blob": "b88b1d0543ca53e86db69555cd64feab5b6919d5",
+      "sha256": "3f7d7f14bcb103fc2e8df95222ff458d5761f79bb28e8bd67210119520629284"
+    },
+    {
+      "path": "tests/character_gameplay/stair_hop_visual.gd.uid",
+      "git_blob": "b926c9b69c4ca29bdd24e35e42dbf7af7177ba1b",
+      "sha256": "a68f17f1f76d1fc0e964aba8394eb19eb41c618d20767926eec7e89b21cce621"
+    },
+    {
+      "path": "tests/character_gameplay/stair_hop_visual.tscn",
+      "git_blob": "42cf602506fea3e5643ea209eb7843e2aadfbe92",
+      "sha256": "7f031e3912aca07b5127fbf5420d1253db02170fb06dfdab37d7325966869b03"
+    },
+    {
+      "path": "tests/character_gameplay/stair_hop_visual_preview.gd",
+      "git_blob": "7c7c3fdddee34228a07c5e88393cdcaec115d0b4",
+      "sha256": "92f3125339e1d8e7374d3f3110ce134d597422f77c962373d6c7625d8ca6ec8b"
+    },
+    {
+      "path": "tests/character_gameplay/stair_hop_visual_preview.gd.uid",
+      "git_blob": "de015d2f6449a9d0cdb44c3c54e9550563a03553",
+      "sha256": "531afbb4b7f686cd6fdefdacfc32b29fb40347d45143cfb0c1d6b639dd7b100f"
+    },
+    {
+      "path": "tests/character_gameplay/stair_hop_visual_preview.tscn",
+      "git_blob": "68a21c647efc1471e50314627ba7633c4fe93a52",
+      "sha256": "af4558528ae14b0e9dd28e6a806f3857ad5b8df59ba8f740ef896045f0f8c1f0"
+    },
+    {
+      "path": "tests/ragdoll/diagnose_constraint_energy.gd",
+      "git_blob": "69ff2043cf1ea9b392c36a1877699744d78cc960",
+      "sha256": "3e38e657f671dd9f7562cc13b701efdd5d962b5766f6750a8db5379e24bb6c8c"
+    },
+    {
+      "path": "tests/ragdoll/diagnose_constraint_energy.gd.uid",
+      "git_blob": "df4e9d9a0338f3b4dba8a305151da409335e7395",
+      "sha256": "b168307ad636891764639f4dea2a39635a34c18bd1200f9d9e5a48366884bbf6"
+    },
+    {
+      "path": "tests/ragdoll/diagnose_constraint_energy.tscn",
+      "git_blob": "6d26fa57e56865c980e4e2d95e79442bb7481df8",
+      "sha256": "afde0088f0666f05f74125508c558f33b0cce58da560125c8b395f013476d807"
+    },
+    {
+      "path": "tests/ragdoll/diagnose_floor_contact.gd",
+      "git_blob": "93605b0f796b5249875ddf56a9863c63388f089b",
+      "sha256": "498ea14a6b7c72abbbd7b3f1c9582a1bf70e08b414bb3f0469a45af14f5d6c40"
+    },
+    {
+      "path": "tests/ragdoll/diagnose_floor_contact.gd.uid",
+      "git_blob": "5f19c7575c1d69352f1d35af97ebe90036089cca",
+      "sha256": "fa256c27c868ac3facfde41ddf41102fd7e0948e309ddb1caa72d65db2cf586e"
+    },
+    {
+      "path": "tests/ragdoll/diagnose_floor_contact.tscn",
+      "git_blob": "bba16cffa4461e9e4c436d99fa9dae2376e9c6e7",
+      "sha256": "acefa1b7910a6d4ae9660cf79ea7a2757629063d46d6e970c284b45c1f6ac87c"
+    },
+    {
+      "path": "tests/run_regression.py",
+      "git_blob": "dc44be4368270b14a276fc6e7e41f15a77d5b441",
+      "sha256": "9cadeebe515f71e9b0e6de871d2202911bcbf2f2921b1b7ff3960d06f589dbf0"
+    },
+    {
+      "path": "tests/test_regression_profiles.py",
+      "git_blob": "3a722bc1178d80d396e3a710a583977a76cf1ee6",
+      "sha256": "80be7c01af4d73f0305aeb7a575b3dd96d6e3e70d23222009da411d808d00e60"
+    },
+    {
+      "path": "tests/verify.gd",
+      "git_blob": "3f29e0c86be3c832292f1b815e1259e20c2b1178",
+      "sha256": "48cdfdcc9ffa55ee77964a45efc42ce2b0d3a0aa018bfbf5846f90b3615b4b40"
+    },
+    {
+      "path": "tests/verify_fps_framing.gd",
+      "git_blob": "1fde45f4a4af503641be37cfd238ad683fc86256",
+      "sha256": "1a98e363220d3f4623aa3ab86dd26498d3013b5b0115924d8348c66ae271f626"
+    },
+    {
+      "path": "tools/qa/capture_character_scene.gd",
+      "git_blob": "4ccede4b3e533cb2eb92a59344fb4be1928c99ca",
+      "sha256": "d6acb6e0cdea6d2c6bdb7f19767d7f962c5459f038b297ae448250a71429d903"
+    }
+  ]
+}
