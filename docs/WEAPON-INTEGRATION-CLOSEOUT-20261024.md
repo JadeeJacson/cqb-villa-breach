@@ -21,3 +21,6 @@
 
 ## CS01 动作干净移植
 整合分支从上述最新main直接创建，不改写旧分支历史。仅移植#70的CS01专有文件/后瞄具移除与契约，外加与最新main手工核对的5处共享接线、测试、证据。原#70的旧共享代码不整份覆盖主线。旧日志内“未合并”是检查点时态，最终状态以本记录与整合PR为准。最终仍是opt-in WIP，不宣称完整任务/compile/UI/第三人称或GPU验收。
+
+## 替代PR
+CS01动作通过PR #86（`integrate/cs01-current-main-20261024`）替代原#70的冲突合并路径。新PR从最新main建立，旧PR保留来源和历史后以superseded关闭，不能误标为原PR直接merged。最终main merge SHA以#86为准。最终移植检查与未验收边界见`qa/weapon-integration-2026-10-24/cs01-fps/FINAL-PORT.md`。
