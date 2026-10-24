@@ -667,3 +667,10 @@ Linux Compatibility/llvmpipe、Dummy音频，V-Sync驱动warning保留；先前1
 观察：本PR分支运行原游戏按2，或 `start-m870-model-lab.bat`。专项262/0、空项目冷导入66/0、compile76/0、基础与V4换弹各4172/0；实际Godot截图及所有失败尝试见 `docs/qa/m870-user-model/README.md`。主综合与FPS导演既有红门槛未关闭，PR不合并；专项ObjectDB退出泄漏warning仍保留。
 
 没有完成蒙皮双手、逐发管式装填、新红色弹壳外观、第三人称/掉落模型或Windows4060验收；不以模型接入冒称最终枪械精品。原文件字节与官方Godot4.7.2下载digest已校验。
+
+
+## 商场重制 R6：按用户明确授权收尾并入 main（WIP 平台验收）
+
+本次范围为四层地图与生产任务闭环，不改默认别墅入口/存档格式、不覆盖并行main、不以绿化旧断言替代缺陷修复。最后定位原生发布包F9从暂停图返回菜单退出-11：输入回调立即替换场景后使用空视口；8b69631延后并合并场景切换请求，真实Input.parse_input_event五项红绿回归保留SCRIPT ERROR判红（不能只看退出0/断言）。最终标准源码718/0、PCK36/0、Linux/Windows导出0错误0警告；Linux真实发布包键鼠含菜单无误射、射击、M图、F9、F6和点击退出0。core72/UI24/ops230/buddy72全通过，界面修复后再次compile72/UI24。环境恢复缺20夹具的两次失败日志、原生前后日志、构建SHA与截图派生均在docs/qa/mall-reset/r6，不隐去失败尝试。
+
+用户要求“完整收尾，然后提交到main”，按AGENTS普通WIP合并规则；README/FEATURE-MAP显式WIP，Windows/RTX4060/人工完整交火/耳机未验，旧全局verify失败边界保留。本轮未跑全局verify、不宣称GitHubCI绿灯。详细验收/复现见docs/MALL-RESET-R6.md。main若无并行新增，以普通merge提交可回退，必要时git revert -m1该merge；临时旧图--legacy-mall。不force push、不发源码ZIP。
