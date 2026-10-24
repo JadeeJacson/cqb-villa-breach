@@ -1,5 +1,13 @@
 # 功能入口表（2026-10-22 更新；10-19 之前的行保持原样）
 
+## 北仓完整重置任务（2026-10-23，#77，WIP／未验收）
+
+全新仓库布局与独立「封存行动」已制作，接入原版玩家、搭档、敌人、人质、武器、证据与结算；**不替换主菜单默认地图，不修改共享生涯存档格式**。运行：`python tools/depot_reset/launch_mission.py --godot /path/to/Godot`，使用官方 Godot 4.7.2；隔离目录为 `VillaBreachDepotResetLab`。
+
+R38 干净副本八阶段引擎测试通过，R40 打包冷启动检查通过；仅证明所列夹具范围，不代表完整游戏、人工通关或最终美术验收。本次收尾未重跑合并后全仓库 compile/ui/verify/ops/buddy 套件；Windows 执行、目标 GPU 性能和完整人工战斗仍未验收。按用户明确授权，以 WIP 方式准备并入 main，保留其余并行功能。
+
+详细入口、证据、未验证项与回退方式：[收尾记录](DEPOT-RESET-MAIN-CLOSEOUT.md)、[R38 交付](DEPOT-RESET-DELIVERY-R38.md)。
+
 ## 别墅门前街区与天际线首版（2026-10-23）
 
 已接正式主游戏别墅，门前转身看街道与远楼；不可进入的环境，不扩任务区域。复用 procedural-city 与 asset-library；新增6464面/27表面/2无阴影灯，25栋建筑基部局部地基。别墅相机900m、三面护栏与可选blocks_mantle守闸，其他地图默认不变。
