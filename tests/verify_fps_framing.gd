@@ -21,7 +21,13 @@ func run():
         for i in v.skeleton.get_bone_count():pp.append(v.skeleton.get_bone_pose_position(i));ss.append(v.skeleton.get_bone_pose_scale(i))
         positions[v]=pp;scales[v]=ss
     for dims in [Vector2i(1280,720),Vector2i(960,720),Vector2i(1920,1080)]:
-        root.size=dims;await process_frame
+        # Projection uses the logical viewport, not OS window pixels. The shipped
+        # canvas_items stretch keeps 1280x720 unless changed explicitly here.
+        # Test all three actual viewport sizes; do not relax the .1px ADS gate.
+        root.content_scale_size=dims;root.size=dims
+        await process_frame
+        await process_frame
+        check(root.get_visible_rect().size.is_equal_approx(Vector2(dims)),"requested logical viewport applied "+str(dims))
         cam.fov=68;p.sample(0)
         var rear=p.Shared.find_named(p.weapon,"WPN_SightRear")
         var old=Transform3D(Basis.from_euler(Vector3(-.07,-.06,0)),Vector3(.10,-.09,-.34))
