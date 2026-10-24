@@ -1,0 +1,3 @@
+# F9 input regression
+
+Release native before fix: supervised exit -11. Debug engine and headless real Input.parse_input_event(F9) reproduce null viewport access in _unhandled_input after change_scene_to_file removes the interface immediately. Red process exits 0 and prints five passing assertions but contains SCRIPT ERROR: this is a failed run, not green. Green after deferred/coalesced scene transition: five assertions, exit 0, no engine errors or warnings. Native release rebuilt validation follows separately. Initial harness setup attempts were corrected (persistent child Driver + interface field); they were not product regressions.

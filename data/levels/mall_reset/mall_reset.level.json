@@ -1,0 +1,4157 @@
+{
+ "version": 1,
+ "map_key": "mall_reset",
+ "status": "blueprint",
+ "coordinate_system": {
+  "unit": "metre",
+  "up": "Y",
+  "north": "-Z"
+ },
+ "profile": {
+  "radius": 0.34,
+  "height": 1.8,
+  "nav_radius": 0.375,
+  "nav_height": 1.875,
+  "cell_size": 0.125,
+  "cell_height": 0.125,
+  "max_climb": 0.25,
+  "max_slope": 45
+ },
+ "floors": [
+  {
+   "id": "b1",
+   "label": "B1 后勤与局部停车",
+   "elevation": -3.6
+  },
+  {
+   "id": "1f",
+   "label": "1F 临街零售",
+   "elevation": 0
+  },
+  {
+   "id": "2f",
+   "label": "2F 书店与生活零售",
+   "elevation": 4.2
+  },
+  {
+   "id": "3f",
+   "label": "3F 餐饮与管理",
+   "elevation": 8.4
+  }
+ ],
+ "rooms": [
+  {
+   "id": "b1.core_w",
+   "floor": "b1",
+   "label": "西疏散梯",
+   "purpose": "stairwell",
+   "bounds": [
+    -28,
+    -22,
+    -18,
+    0
+   ]
+  },
+  {
+   "id": "b1.core_e",
+   "floor": "b1",
+   "label": "东疏散梯",
+   "purpose": "stairwell",
+   "bounds": [
+    22,
+    28,
+    -18,
+    0
+   ]
+  },
+  {
+   "id": "b1.service_w",
+   "floor": "b1",
+   "label": "西后勤通道",
+   "purpose": "corridor",
+   "bounds": [
+    -28,
+    -22,
+    0,
+    18
+   ]
+  },
+  {
+   "id": "b1.service_e",
+   "floor": "b1",
+   "label": "东后勤通道",
+   "purpose": "corridor",
+   "bounds": [
+    22,
+    28,
+    0,
+    18
+   ]
+  },
+  {
+   "id": "b1.service_nw",
+   "floor": "b1",
+   "label": "北西后勤",
+   "purpose": "corridor",
+   "bounds": [
+    -22,
+    -4,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "b1.service_turn",
+   "floor": "b1",
+   "label": "错位后勤前室",
+   "purpose": "hall",
+   "bounds": [
+    -4,
+    4,
+    -18,
+    -10
+   ]
+  },
+  {
+   "id": "b1.service_ne",
+   "floor": "b1",
+   "label": "北东后勤",
+   "purpose": "corridor",
+   "bounds": [
+    4,
+    22,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "b1.security",
+   "floor": "b1",
+   "label": "消防设备预留",
+   "purpose": "office",
+   "bounds": [
+    -22,
+    -14,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "b1.wc",
+   "floor": "b1",
+   "label": "卫生间与无障碍隔间预留",
+   "purpose": "bathroom",
+   "bounds": [
+    -14,
+    -8,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "b1.janitor",
+   "floor": "b1",
+   "label": "保洁间",
+   "purpose": "utility",
+   "bounds": [
+    -8,
+    -4,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "b1.staff",
+   "floor": "b1",
+   "label": "更衣休息",
+   "purpose": "office",
+   "bounds": [
+    4,
+    10,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "b1.electrical",
+   "floor": "b1",
+   "label": "配电间",
+   "purpose": "utility",
+   "bounds": [
+    10,
+    16,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "b1.freight",
+   "floor": "b1",
+   "label": "货梯前室（静态）",
+   "purpose": "storage",
+   "bounds": [
+    16,
+    22,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "b1.gallery_n",
+   "floor": "b1",
+   "label": "北购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    -12,
+    12,
+    -10,
+    -4
+   ]
+  },
+  {
+   "id": "b1.gallery_s",
+   "floor": "b1",
+   "label": "南购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    -12,
+    12,
+    4,
+    10
+   ]
+  },
+  {
+   "id": "b1.gallery_w",
+   "floor": "b1",
+   "label": "西购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    -12,
+    -6,
+    -4,
+    4
+   ]
+  },
+  {
+   "id": "b1.gallery_e",
+   "floor": "b1",
+   "label": "东购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    6,
+    12,
+    -4,
+    4
+   ]
+  },
+  {
+   "id": "b1.shop_wn",
+   "floor": "b1",
+   "label": "维修工坊",
+   "purpose": "shop",
+   "bounds": [
+    -22,
+    -12,
+    -10,
+    0
+   ]
+  },
+  {
+   "id": "b1.shop_ws",
+   "floor": "b1",
+   "label": "收货暂存",
+   "purpose": "shop",
+   "bounds": [
+    -22,
+    -12,
+    0,
+    10
+   ]
+  },
+  {
+   "id": "b1.shop_en",
+   "floor": "b1",
+   "label": "机电维护",
+   "purpose": "shop",
+   "bounds": [
+    12,
+    22,
+    -10,
+    0
+   ]
+  },
+  {
+   "id": "b1.shop_es",
+   "floor": "b1",
+   "label": "物资仓储",
+   "purpose": "shop",
+   "bounds": [
+    12,
+    22,
+    0,
+    10
+   ]
+  },
+  {
+   "id": "b1.south_w",
+   "floor": "b1",
+   "label": "局部停车西区",
+   "purpose": "cafe",
+   "bounds": [
+    -22,
+    -8,
+    10,
+    18
+   ]
+  },
+  {
+   "id": "b1.lobby",
+   "floor": "b1",
+   "label": "停车前厅",
+   "purpose": "lobby",
+   "bounds": [
+    -8,
+    8,
+    10,
+    18
+   ]
+  },
+  {
+   "id": "b1.south_e",
+   "floor": "b1",
+   "label": "局部停车东区",
+   "purpose": "shop",
+   "bounds": [
+    8,
+    22,
+    10,
+    18
+   ]
+  },
+  {
+   "id": "b1.atrium",
+   "floor": "b1",
+   "label": "停车联络区",
+   "purpose": "hall",
+   "bounds": [
+    -6,
+    6,
+    -4,
+    4
+   ]
+  },
+  {
+   "id": "1f.core_w",
+   "floor": "1f",
+   "label": "西疏散梯",
+   "purpose": "stairwell",
+   "bounds": [
+    -28,
+    -22,
+    -18,
+    0
+   ]
+  },
+  {
+   "id": "1f.core_e",
+   "floor": "1f",
+   "label": "东疏散梯",
+   "purpose": "stairwell",
+   "bounds": [
+    22,
+    28,
+    -18,
+    0
+   ]
+  },
+  {
+   "id": "1f.service_w",
+   "floor": "1f",
+   "label": "西后勤通道",
+   "purpose": "corridor",
+   "bounds": [
+    -28,
+    -22,
+    0,
+    18
+   ]
+  },
+  {
+   "id": "1f.service_e",
+   "floor": "1f",
+   "label": "东后勤通道",
+   "purpose": "corridor",
+   "bounds": [
+    22,
+    28,
+    0,
+    18
+   ]
+  },
+  {
+   "id": "1f.service_nw",
+   "floor": "1f",
+   "label": "北西后勤",
+   "purpose": "corridor",
+   "bounds": [
+    -22,
+    -4,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "1f.service_turn",
+   "floor": "1f",
+   "label": "错位后勤前室",
+   "purpose": "hall",
+   "bounds": [
+    -4,
+    4,
+    -18,
+    -10
+   ]
+  },
+  {
+   "id": "1f.service_ne",
+   "floor": "1f",
+   "label": "北东后勤",
+   "purpose": "corridor",
+   "bounds": [
+    4,
+    22,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "1f.security",
+   "floor": "1f",
+   "label": "安保值班",
+   "purpose": "office",
+   "bounds": [
+    -22,
+    -14,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "1f.wc",
+   "floor": "1f",
+   "label": "卫生间与无障碍隔间预留",
+   "purpose": "bathroom",
+   "bounds": [
+    -14,
+    -8,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "1f.janitor",
+   "floor": "1f",
+   "label": "保洁间",
+   "purpose": "utility",
+   "bounds": [
+    -8,
+    -4,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "1f.staff",
+   "floor": "1f",
+   "label": "员工休息",
+   "purpose": "office",
+   "bounds": [
+    4,
+    10,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "1f.electrical",
+   "floor": "1f",
+   "label": "配电间",
+   "purpose": "utility",
+   "bounds": [
+    10,
+    16,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "1f.freight",
+   "floor": "1f",
+   "label": "货梯前室（静态）",
+   "purpose": "storage",
+   "bounds": [
+    16,
+    22,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "1f.gallery_n",
+   "floor": "1f",
+   "label": "北购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    -12,
+    12,
+    -10,
+    -4
+   ]
+  },
+  {
+   "id": "1f.gallery_s",
+   "floor": "1f",
+   "label": "南购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    -12,
+    12,
+    4,
+    10
+   ]
+  },
+  {
+   "id": "1f.gallery_w",
+   "floor": "1f",
+   "label": "西购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    -12,
+    -6,
+    -4,
+    4
+   ]
+  },
+  {
+   "id": "1f.gallery_e",
+   "floor": "1f",
+   "label": "东购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    6,
+    12,
+    -4,
+    4
+   ]
+  },
+  {
+   "id": "1f.shop_wn",
+   "floor": "1f",
+   "label": "服装店",
+   "purpose": "shop",
+   "bounds": [
+    -22,
+    -12,
+    -10,
+    0
+   ]
+  },
+  {
+   "id": "1f.shop_ws",
+   "floor": "1f",
+   "label": "便利店",
+   "purpose": "shop",
+   "bounds": [
+    -22,
+    -12,
+    0,
+    10
+   ]
+  },
+  {
+   "id": "1f.shop_en",
+   "floor": "1f",
+   "label": "数码店",
+   "purpose": "shop",
+   "bounds": [
+    12,
+    22,
+    -10,
+    0
+   ]
+  },
+  {
+   "id": "1f.shop_es",
+   "floor": "1f",
+   "label": "家居店",
+   "purpose": "shop",
+   "bounds": [
+    12,
+    22,
+    0,
+    10
+   ]
+  },
+  {
+   "id": "1f.south_w",
+   "floor": "1f",
+   "label": "临街咖啡店",
+   "purpose": "cafe",
+   "bounds": [
+    -22,
+    -8,
+    10,
+    18
+   ]
+  },
+  {
+   "id": "1f.lobby",
+   "floor": "1f",
+   "label": "入口门厅",
+   "purpose": "lobby",
+   "bounds": [
+    -8,
+    8,
+    10,
+    18
+   ]
+  },
+  {
+   "id": "1f.south_e",
+   "floor": "1f",
+   "label": "药妆店",
+   "purpose": "shop",
+   "bounds": [
+    8,
+    22,
+    10,
+    18
+   ]
+  },
+  {
+   "id": "1f.atrium",
+   "floor": "1f",
+   "label": "首层活动中庭",
+   "purpose": "hall",
+   "bounds": [
+    -6,
+    6,
+    -4,
+    4
+   ]
+  },
+  {
+   "id": "2f.core_w",
+   "floor": "2f",
+   "label": "西疏散梯",
+   "purpose": "stairwell",
+   "bounds": [
+    -28,
+    -22,
+    -18,
+    0
+   ]
+  },
+  {
+   "id": "2f.core_e",
+   "floor": "2f",
+   "label": "东疏散梯",
+   "purpose": "stairwell",
+   "bounds": [
+    22,
+    28,
+    -18,
+    0
+   ]
+  },
+  {
+   "id": "2f.service_w",
+   "floor": "2f",
+   "label": "西后勤通道",
+   "purpose": "corridor",
+   "bounds": [
+    -28,
+    -22,
+    0,
+    18
+   ]
+  },
+  {
+   "id": "2f.service_e",
+   "floor": "2f",
+   "label": "东后勤通道",
+   "purpose": "corridor",
+   "bounds": [
+    22,
+    28,
+    0,
+    18
+   ]
+  },
+  {
+   "id": "2f.service_nw",
+   "floor": "2f",
+   "label": "北西后勤",
+   "purpose": "corridor",
+   "bounds": [
+    -22,
+    -4,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "2f.service_turn",
+   "floor": "2f",
+   "label": "错位后勤前室",
+   "purpose": "hall",
+   "bounds": [
+    -4,
+    4,
+    -18,
+    -10
+   ]
+  },
+  {
+   "id": "2f.service_ne",
+   "floor": "2f",
+   "label": "北东后勤",
+   "purpose": "corridor",
+   "bounds": [
+    4,
+    22,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "2f.security",
+   "floor": "2f",
+   "label": "管理资料",
+   "purpose": "office",
+   "bounds": [
+    -22,
+    -14,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "2f.wc",
+   "floor": "2f",
+   "label": "卫生间与无障碍隔间预留",
+   "purpose": "bathroom",
+   "bounds": [
+    -14,
+    -8,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "2f.janitor",
+   "floor": "2f",
+   "label": "保洁间",
+   "purpose": "utility",
+   "bounds": [
+    -8,
+    -4,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "2f.staff",
+   "floor": "2f",
+   "label": "员工休息",
+   "purpose": "office",
+   "bounds": [
+    4,
+    10,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "2f.electrical",
+   "floor": "2f",
+   "label": "配电间",
+   "purpose": "utility",
+   "bounds": [
+    10,
+    16,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "2f.freight",
+   "floor": "2f",
+   "label": "货梯前室（静态）",
+   "purpose": "storage",
+   "bounds": [
+    16,
+    22,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "2f.gallery_n",
+   "floor": "2f",
+   "label": "北购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    -12,
+    12,
+    -10,
+    -4
+   ]
+  },
+  {
+   "id": "2f.gallery_s",
+   "floor": "2f",
+   "label": "南购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    -12,
+    12,
+    4,
+    10
+   ]
+  },
+  {
+   "id": "2f.gallery_w",
+   "floor": "2f",
+   "label": "西购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    -12,
+    -6,
+    -4,
+    4
+   ]
+  },
+  {
+   "id": "2f.gallery_e",
+   "floor": "2f",
+   "label": "东购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    6,
+    12,
+    -4,
+    4
+   ]
+  },
+  {
+   "id": "2f.shop_wn",
+   "floor": "2f",
+   "label": "书店北区",
+   "purpose": "shop",
+   "bounds": [
+    -22,
+    -12,
+    -10,
+    0
+   ]
+  },
+  {
+   "id": "2f.shop_ws",
+   "floor": "2f",
+   "label": "书店阅读区",
+   "purpose": "shop",
+   "bounds": [
+    -22,
+    -12,
+    0,
+    10
+   ]
+  },
+  {
+   "id": "2f.shop_en",
+   "floor": "2f",
+   "label": "运动用品",
+   "purpose": "shop",
+   "bounds": [
+    12,
+    22,
+    -10,
+    0
+   ]
+  },
+  {
+   "id": "2f.shop_es",
+   "floor": "2f",
+   "label": "生活零售",
+   "purpose": "shop",
+   "bounds": [
+    12,
+    22,
+    0,
+    10
+   ]
+  },
+  {
+   "id": "2f.south_w",
+   "floor": "2f",
+   "label": "体验店",
+   "purpose": "cafe",
+   "bounds": [
+    -22,
+    -8,
+    10,
+    18
+   ]
+  },
+  {
+   "id": "2f.lobby",
+   "floor": "2f",
+   "label": "南侧休息厅",
+   "purpose": "lobby",
+   "bounds": [
+    -8,
+    8,
+    10,
+    18
+   ]
+  },
+  {
+   "id": "2f.south_e",
+   "floor": "2f",
+   "label": "家居展示",
+   "purpose": "shop",
+   "bounds": [
+    8,
+    22,
+    10,
+    18
+   ]
+  },
+  {
+   "id": "3f.core_w",
+   "floor": "3f",
+   "label": "西疏散梯",
+   "purpose": "stairwell",
+   "bounds": [
+    -28,
+    -22,
+    -18,
+    0
+   ]
+  },
+  {
+   "id": "3f.core_e",
+   "floor": "3f",
+   "label": "东疏散梯",
+   "purpose": "stairwell",
+   "bounds": [
+    22,
+    28,
+    -18,
+    0
+   ]
+  },
+  {
+   "id": "3f.service_w",
+   "floor": "3f",
+   "label": "西后勤通道",
+   "purpose": "corridor",
+   "bounds": [
+    -28,
+    -22,
+    0,
+    18
+   ]
+  },
+  {
+   "id": "3f.service_e",
+   "floor": "3f",
+   "label": "东后勤通道",
+   "purpose": "corridor",
+   "bounds": [
+    22,
+    28,
+    0,
+    18
+   ]
+  },
+  {
+   "id": "3f.service_nw",
+   "floor": "3f",
+   "label": "北西后勤",
+   "purpose": "corridor",
+   "bounds": [
+    -22,
+    -4,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "3f.service_turn",
+   "floor": "3f",
+   "label": "错位后勤前室",
+   "purpose": "hall",
+   "bounds": [
+    -4,
+    4,
+    -18,
+    -10
+   ]
+  },
+  {
+   "id": "3f.service_ne",
+   "floor": "3f",
+   "label": "北东后勤",
+   "purpose": "corridor",
+   "bounds": [
+    4,
+    22,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "3f.security",
+   "floor": "3f",
+   "label": "管理办公室",
+   "purpose": "office",
+   "bounds": [
+    -22,
+    -14,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "3f.wc",
+   "floor": "3f",
+   "label": "卫生间与无障碍隔间预留",
+   "purpose": "bathroom",
+   "bounds": [
+    -14,
+    -8,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "3f.janitor",
+   "floor": "3f",
+   "label": "保洁间",
+   "purpose": "utility",
+   "bounds": [
+    -8,
+    -4,
+    -18,
+    -14
+   ]
+  },
+  {
+   "id": "3f.staff",
+   "floor": "3f",
+   "label": "员工休息",
+   "purpose": "office",
+   "bounds": [
+    4,
+    10,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "3f.electrical",
+   "floor": "3f",
+   "label": "配电间",
+   "purpose": "utility",
+   "bounds": [
+    10,
+    16,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "3f.freight",
+   "floor": "3f",
+   "label": "货梯前室（静态）",
+   "purpose": "storage",
+   "bounds": [
+    16,
+    22,
+    -14,
+    -10
+   ]
+  },
+  {
+   "id": "3f.gallery_n",
+   "floor": "3f",
+   "label": "北购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    -12,
+    12,
+    -10,
+    -4
+   ]
+  },
+  {
+   "id": "3f.gallery_s",
+   "floor": "3f",
+   "label": "南购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    -12,
+    12,
+    4,
+    10
+   ]
+  },
+  {
+   "id": "3f.gallery_w",
+   "floor": "3f",
+   "label": "西购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    -12,
+    -6,
+    -4,
+    4
+   ]
+  },
+  {
+   "id": "3f.gallery_e",
+   "floor": "3f",
+   "label": "东购物廊",
+   "purpose": "corridor",
+   "bounds": [
+    6,
+    12,
+    -4,
+    4
+   ]
+  },
+  {
+   "id": "3f.shop_wn",
+   "floor": "3f",
+   "label": "西厨房",
+   "purpose": "shop",
+   "bounds": [
+    -22,
+    -12,
+    -10,
+    0
+   ]
+  },
+  {
+   "id": "3f.shop_ws",
+   "floor": "3f",
+   "label": "西餐饮座席",
+   "purpose": "shop",
+   "bounds": [
+    -22,
+    -12,
+    0,
+    10
+   ]
+  },
+  {
+   "id": "3f.shop_en",
+   "floor": "3f",
+   "label": "东厨房",
+   "purpose": "shop",
+   "bounds": [
+    12,
+    22,
+    -10,
+    0
+   ]
+  },
+  {
+   "id": "3f.shop_es",
+   "floor": "3f",
+   "label": "东餐饮座席",
+   "purpose": "shop",
+   "bounds": [
+    12,
+    22,
+    0,
+    10
+   ]
+  },
+  {
+   "id": "3f.south_w",
+   "floor": "3f",
+   "label": "轻娱乐厅",
+   "purpose": "cafe",
+   "bounds": [
+    -22,
+    -8,
+    10,
+    18
+   ]
+  },
+  {
+   "id": "3f.lobby",
+   "floor": "3f",
+   "label": "餐饮迎宾厅",
+   "purpose": "lobby",
+   "bounds": [
+    -8,
+    8,
+    10,
+    18
+   ]
+  },
+  {
+   "id": "3f.south_e",
+   "floor": "3f",
+   "label": "餐饮包间",
+   "purpose": "shop",
+   "bounds": [
+    8,
+    22,
+    10,
+    18
+   ]
+  },
+  {
+   "id": "1f.plaza",
+   "floor": "1f",
+   "label": "南侧公共广场",
+   "purpose": "courtyard",
+   "bounds": [
+    -28,
+    28,
+    18,
+    26
+   ],
+   "outdoor": true
+  }
+ ],
+ "portals": [
+  {
+   "id": "b1.p.gallery_n.atrium",
+   "kind": "opening",
+   "from": "b1.gallery_n",
+   "to": "b1.atrium",
+   "bidirectional": true,
+   "start": [
+    0.0,
+    -3.6,
+    -4.6
+   ],
+   "end": [
+    0.0,
+    -3.6,
+    -3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.gallery_s.atrium",
+   "kind": "opening",
+   "from": "b1.gallery_s",
+   "to": "b1.atrium",
+   "bidirectional": true,
+   "start": [
+    0.0,
+    -3.6,
+    4.6
+   ],
+   "end": [
+    0.0,
+    -3.6,
+    3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.gallery_w.atrium",
+   "kind": "opening",
+   "from": "b1.gallery_w",
+   "to": "b1.atrium",
+   "bidirectional": true,
+   "start": [
+    -6.6,
+    -3.6,
+    0.0
+   ],
+   "end": [
+    -5.4,
+    -3.6,
+    0.0
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.gallery_e.atrium",
+   "kind": "opening",
+   "from": "b1.gallery_e",
+   "to": "b1.atrium",
+   "bidirectional": true,
+   "start": [
+    6.6,
+    -3.6,
+    0.0
+   ],
+   "end": [
+    5.4,
+    -3.6,
+    0.0
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.gallery_n.gallery_w",
+   "kind": "opening",
+   "from": "b1.gallery_n",
+   "to": "b1.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -9.0,
+    -3.6,
+    -4.6
+   ],
+   "end": [
+    -9.0,
+    -3.6,
+    -3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.gallery_n.gallery_e",
+   "kind": "opening",
+   "from": "b1.gallery_n",
+   "to": "b1.gallery_e",
+   "bidirectional": true,
+   "start": [
+    9.0,
+    -3.6,
+    -4.6
+   ],
+   "end": [
+    9.0,
+    -3.6,
+    -3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.gallery_s.gallery_w",
+   "kind": "opening",
+   "from": "b1.gallery_s",
+   "to": "b1.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -9.0,
+    -3.6,
+    4.6
+   ],
+   "end": [
+    -9.0,
+    -3.6,
+    3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.gallery_s.gallery_e",
+   "kind": "opening",
+   "from": "b1.gallery_s",
+   "to": "b1.gallery_e",
+   "bidirectional": true,
+   "start": [
+    9.0,
+    -3.6,
+    4.6
+   ],
+   "end": [
+    9.0,
+    -3.6,
+    3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.lobby.gallery_s",
+   "kind": "opening",
+   "from": "b1.lobby",
+   "to": "b1.gallery_s",
+   "bidirectional": true,
+   "start": [
+    0.0,
+    -3.6,
+    10.6
+   ],
+   "end": [
+    0.0,
+    -3.6,
+    9.4
+   ],
+   "width": 5.6,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.south_w.gallery_s",
+   "kind": "opening",
+   "from": "b1.south_w",
+   "to": "b1.gallery_s",
+   "bidirectional": true,
+   "start": [
+    -10.0,
+    -3.6,
+    10.6
+   ],
+   "end": [
+    -10.0,
+    -3.6,
+    9.4
+   ],
+   "width": 2.0,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.south_e.gallery_s",
+   "kind": "opening",
+   "from": "b1.south_e",
+   "to": "b1.gallery_s",
+   "bidirectional": true,
+   "start": [
+    10.0,
+    -3.6,
+    10.6
+   ],
+   "end": [
+    10.0,
+    -3.6,
+    9.4
+   ],
+   "width": 2.0,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.south_w.service_w",
+   "kind": "door",
+   "from": "b1.south_w",
+   "to": "b1.service_w",
+   "bidirectional": true,
+   "start": [
+    -21.4,
+    -3.6,
+    14.0
+   ],
+   "end": [
+    -22.6,
+    -3.6,
+    14.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.south_e.service_e",
+   "kind": "door",
+   "from": "b1.south_e",
+   "to": "b1.service_e",
+   "bidirectional": true,
+   "start": [
+    21.4,
+    -3.6,
+    14.0
+   ],
+   "end": [
+    22.6,
+    -3.6,
+    14.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.shop_wn.gallery_w",
+   "kind": "opening",
+   "from": "b1.shop_wn",
+   "to": "b1.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -12.6,
+    -3.6,
+    -2.0
+   ],
+   "end": [
+    -11.4,
+    -3.6,
+    -2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.shop_ws.gallery_w",
+   "kind": "opening",
+   "from": "b1.shop_ws",
+   "to": "b1.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -12.6,
+    -3.6,
+    2.0
+   ],
+   "end": [
+    -11.4,
+    -3.6,
+    2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.shop_en.gallery_e",
+   "kind": "opening",
+   "from": "b1.shop_en",
+   "to": "b1.gallery_e",
+   "bidirectional": true,
+   "start": [
+    12.6,
+    -3.6,
+    -2.0
+   ],
+   "end": [
+    11.4,
+    -3.6,
+    -2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.shop_es.gallery_e",
+   "kind": "opening",
+   "from": "b1.shop_es",
+   "to": "b1.gallery_e",
+   "bidirectional": true,
+   "start": [
+    12.6,
+    -3.6,
+    2.0
+   ],
+   "end": [
+    11.4,
+    -3.6,
+    2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "b1.p.shop_wn.core_w",
+   "kind": "door",
+   "from": "b1.shop_wn",
+   "to": "b1.core_w",
+   "bidirectional": true,
+   "start": [
+    -21.4,
+    -3.6,
+    -5.0
+   ],
+   "end": [
+    -22.6,
+    -3.6,
+    -5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.shop_ws.service_w",
+   "kind": "door",
+   "from": "b1.shop_ws",
+   "to": "b1.service_w",
+   "bidirectional": true,
+   "start": [
+    -21.4,
+    -3.6,
+    5.0
+   ],
+   "end": [
+    -22.6,
+    -3.6,
+    5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.shop_en.core_e",
+   "kind": "door",
+   "from": "b1.shop_en",
+   "to": "b1.core_e",
+   "bidirectional": true,
+   "start": [
+    21.4,
+    -3.6,
+    -5.0
+   ],
+   "end": [
+    22.6,
+    -3.6,
+    -5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.shop_es.service_e",
+   "kind": "door",
+   "from": "b1.shop_es",
+   "to": "b1.service_e",
+   "bidirectional": true,
+   "start": [
+    21.4,
+    -3.6,
+    5.0
+   ],
+   "end": [
+    22.6,
+    -3.6,
+    5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.service_w.core_w",
+   "kind": "door",
+   "from": "b1.service_w",
+   "to": "b1.core_w",
+   "bidirectional": true,
+   "start": [
+    -23.6,
+    -3.6,
+    0.6
+   ],
+   "end": [
+    -23.6,
+    -3.6,
+    -0.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.service_e.core_e",
+   "kind": "door",
+   "from": "b1.service_e",
+   "to": "b1.core_e",
+   "bidirectional": true,
+   "start": [
+    23.6,
+    -3.6,
+    0.6
+   ],
+   "end": [
+    23.6,
+    -3.6,
+    -0.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.core_w.service_nw",
+   "kind": "door",
+   "from": "b1.core_w",
+   "to": "b1.service_nw",
+   "bidirectional": true,
+   "start": [
+    -22.6,
+    -3.6,
+    -10.86
+   ],
+   "end": [
+    -21.4,
+    -3.6,
+    -10.86
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.core_e.service_ne",
+   "kind": "door",
+   "from": "b1.core_e",
+   "to": "b1.service_ne",
+   "bidirectional": true,
+   "start": [
+    22.6,
+    -3.6,
+    -16.0
+   ],
+   "end": [
+    21.4,
+    -3.6,
+    -16.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.service_nw.service_turn",
+   "kind": "door",
+   "from": "b1.service_nw",
+   "to": "b1.service_turn",
+   "bidirectional": true,
+   "start": [
+    -4.6,
+    -3.6,
+    -12.0
+   ],
+   "end": [
+    -3.4,
+    -3.6,
+    -12.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.service_turn.service_ne",
+   "kind": "door",
+   "from": "b1.service_turn",
+   "to": "b1.service_ne",
+   "bidirectional": true,
+   "start": [
+    3.4,
+    -3.6,
+    -16.0
+   ],
+   "end": [
+    4.6,
+    -3.6,
+    -16.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.gallery_n.service_turn",
+   "kind": "door",
+   "from": "b1.gallery_n",
+   "to": "b1.service_turn",
+   "bidirectional": true,
+   "start": [
+    0.0,
+    -3.6,
+    -9.4
+   ],
+   "end": [
+    0.0,
+    -3.6,
+    -10.6
+   ],
+   "width": 1.6,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.security.service_nw",
+   "kind": "door",
+   "from": "b1.security",
+   "to": "b1.service_nw",
+   "bidirectional": true,
+   "start": [
+    -18.0,
+    -3.6,
+    -14.6
+   ],
+   "end": [
+    -18.0,
+    -3.6,
+    -13.4
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.wc.service_nw",
+   "kind": "door",
+   "from": "b1.wc",
+   "to": "b1.service_nw",
+   "bidirectional": true,
+   "start": [
+    -11.0,
+    -3.6,
+    -14.6
+   ],
+   "end": [
+    -11.0,
+    -3.6,
+    -13.4
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.janitor.service_nw",
+   "kind": "door",
+   "from": "b1.janitor",
+   "to": "b1.service_nw",
+   "bidirectional": true,
+   "start": [
+    -6.0,
+    -3.6,
+    -14.6
+   ],
+   "end": [
+    -6.0,
+    -3.6,
+    -13.4
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.staff.service_ne",
+   "kind": "door",
+   "from": "b1.staff",
+   "to": "b1.service_ne",
+   "bidirectional": true,
+   "start": [
+    7.0,
+    -3.6,
+    -13.4
+   ],
+   "end": [
+    7.0,
+    -3.6,
+    -14.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.electrical.service_ne",
+   "kind": "door",
+   "from": "b1.electrical",
+   "to": "b1.service_ne",
+   "bidirectional": true,
+   "start": [
+    13.0,
+    -3.6,
+    -13.4
+   ],
+   "end": [
+    13.0,
+    -3.6,
+    -14.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "b1.p.freight.service_ne",
+   "kind": "door",
+   "from": "b1.freight",
+   "to": "b1.service_ne",
+   "bidirectional": true,
+   "start": [
+    19.0,
+    -3.6,
+    -13.4
+   ],
+   "end": [
+    19.0,
+    -3.6,
+    -14.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.gallery_n.atrium",
+   "kind": "opening",
+   "from": "1f.gallery_n",
+   "to": "1f.atrium",
+   "bidirectional": true,
+   "start": [
+    0.0,
+    0.0,
+    -4.6
+   ],
+   "end": [
+    0.0,
+    0.0,
+    -3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.gallery_s.atrium",
+   "kind": "opening",
+   "from": "1f.gallery_s",
+   "to": "1f.atrium",
+   "bidirectional": true,
+   "start": [
+    0.0,
+    0.0,
+    4.6
+   ],
+   "end": [
+    0.0,
+    0.0,
+    3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.gallery_w.atrium",
+   "kind": "opening",
+   "from": "1f.gallery_w",
+   "to": "1f.atrium",
+   "bidirectional": true,
+   "start": [
+    -6.6,
+    0.0,
+    0.0
+   ],
+   "end": [
+    -5.4,
+    0.0,
+    0.0
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.gallery_e.atrium",
+   "kind": "opening",
+   "from": "1f.gallery_e",
+   "to": "1f.atrium",
+   "bidirectional": true,
+   "start": [
+    6.6,
+    0.0,
+    0.0
+   ],
+   "end": [
+    5.4,
+    0.0,
+    0.0
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.gallery_n.gallery_w",
+   "kind": "opening",
+   "from": "1f.gallery_n",
+   "to": "1f.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -9.0,
+    0.0,
+    -4.6
+   ],
+   "end": [
+    -9.0,
+    0.0,
+    -3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.gallery_n.gallery_e",
+   "kind": "opening",
+   "from": "1f.gallery_n",
+   "to": "1f.gallery_e",
+   "bidirectional": true,
+   "start": [
+    9.0,
+    0.0,
+    -4.6
+   ],
+   "end": [
+    9.0,
+    0.0,
+    -3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.gallery_s.gallery_w",
+   "kind": "opening",
+   "from": "1f.gallery_s",
+   "to": "1f.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -9.0,
+    0.0,
+    4.6
+   ],
+   "end": [
+    -9.0,
+    0.0,
+    3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.gallery_s.gallery_e",
+   "kind": "opening",
+   "from": "1f.gallery_s",
+   "to": "1f.gallery_e",
+   "bidirectional": true,
+   "start": [
+    9.0,
+    0.0,
+    4.6
+   ],
+   "end": [
+    9.0,
+    0.0,
+    3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.lobby.gallery_s",
+   "kind": "opening",
+   "from": "1f.lobby",
+   "to": "1f.gallery_s",
+   "bidirectional": true,
+   "start": [
+    0.0,
+    0.0,
+    10.6
+   ],
+   "end": [
+    0.0,
+    0.0,
+    9.4
+   ],
+   "width": 5.6,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.south_w.gallery_s",
+   "kind": "opening",
+   "from": "1f.south_w",
+   "to": "1f.gallery_s",
+   "bidirectional": true,
+   "start": [
+    -10.0,
+    0.0,
+    10.6
+   ],
+   "end": [
+    -10.0,
+    0.0,
+    9.4
+   ],
+   "width": 2.0,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.south_e.gallery_s",
+   "kind": "opening",
+   "from": "1f.south_e",
+   "to": "1f.gallery_s",
+   "bidirectional": true,
+   "start": [
+    10.0,
+    0.0,
+    10.6
+   ],
+   "end": [
+    10.0,
+    0.0,
+    9.4
+   ],
+   "width": 2.0,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.south_w.service_w",
+   "kind": "door",
+   "from": "1f.south_w",
+   "to": "1f.service_w",
+   "bidirectional": true,
+   "start": [
+    -21.4,
+    0.0,
+    14.0
+   ],
+   "end": [
+    -22.6,
+    0.0,
+    14.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.south_e.service_e",
+   "kind": "door",
+   "from": "1f.south_e",
+   "to": "1f.service_e",
+   "bidirectional": true,
+   "start": [
+    21.4,
+    0.0,
+    14.0
+   ],
+   "end": [
+    22.6,
+    0.0,
+    14.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.shop_wn.gallery_w",
+   "kind": "opening",
+   "from": "1f.shop_wn",
+   "to": "1f.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -12.6,
+    0.0,
+    -2.0
+   ],
+   "end": [
+    -11.4,
+    0.0,
+    -2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.shop_ws.gallery_w",
+   "kind": "opening",
+   "from": "1f.shop_ws",
+   "to": "1f.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -12.6,
+    0.0,
+    2.0
+   ],
+   "end": [
+    -11.4,
+    0.0,
+    2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.shop_en.gallery_e",
+   "kind": "opening",
+   "from": "1f.shop_en",
+   "to": "1f.gallery_e",
+   "bidirectional": true,
+   "start": [
+    12.6,
+    0.0,
+    -2.0
+   ],
+   "end": [
+    11.4,
+    0.0,
+    -2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.shop_es.gallery_e",
+   "kind": "opening",
+   "from": "1f.shop_es",
+   "to": "1f.gallery_e",
+   "bidirectional": true,
+   "start": [
+    12.6,
+    0.0,
+    2.0
+   ],
+   "end": [
+    11.4,
+    0.0,
+    2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.shop_wn.core_w",
+   "kind": "door",
+   "from": "1f.shop_wn",
+   "to": "1f.core_w",
+   "bidirectional": true,
+   "start": [
+    -21.4,
+    0.0,
+    -5.0
+   ],
+   "end": [
+    -22.6,
+    0.0,
+    -5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.shop_ws.service_w",
+   "kind": "door",
+   "from": "1f.shop_ws",
+   "to": "1f.service_w",
+   "bidirectional": true,
+   "start": [
+    -21.4,
+    0.0,
+    5.0
+   ],
+   "end": [
+    -22.6,
+    0.0,
+    5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.shop_en.core_e",
+   "kind": "door",
+   "from": "1f.shop_en",
+   "to": "1f.core_e",
+   "bidirectional": true,
+   "start": [
+    21.4,
+    0.0,
+    -5.0
+   ],
+   "end": [
+    22.6,
+    0.0,
+    -5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.shop_es.service_e",
+   "kind": "door",
+   "from": "1f.shop_es",
+   "to": "1f.service_e",
+   "bidirectional": true,
+   "start": [
+    21.4,
+    0.0,
+    5.0
+   ],
+   "end": [
+    22.6,
+    0.0,
+    5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.service_w.core_w",
+   "kind": "door",
+   "from": "1f.service_w",
+   "to": "1f.core_w",
+   "bidirectional": true,
+   "start": [
+    -23.6,
+    0.0,
+    0.6
+   ],
+   "end": [
+    -23.6,
+    0.0,
+    -0.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.service_e.core_e",
+   "kind": "door",
+   "from": "1f.service_e",
+   "to": "1f.core_e",
+   "bidirectional": true,
+   "start": [
+    23.6,
+    0.0,
+    0.6
+   ],
+   "end": [
+    23.6,
+    0.0,
+    -0.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.core_w.service_nw",
+   "kind": "door",
+   "from": "1f.core_w",
+   "to": "1f.service_nw",
+   "bidirectional": true,
+   "start": [
+    -22.6,
+    0.0,
+    -10.86
+   ],
+   "end": [
+    -21.4,
+    0.0,
+    -10.86
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.core_e.service_ne",
+   "kind": "door",
+   "from": "1f.core_e",
+   "to": "1f.service_ne",
+   "bidirectional": true,
+   "start": [
+    22.6,
+    0.0,
+    -16.0
+   ],
+   "end": [
+    21.4,
+    0.0,
+    -16.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.service_nw.service_turn",
+   "kind": "door",
+   "from": "1f.service_nw",
+   "to": "1f.service_turn",
+   "bidirectional": true,
+   "start": [
+    -4.6,
+    0.0,
+    -12.0
+   ],
+   "end": [
+    -3.4,
+    0.0,
+    -12.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.service_turn.service_ne",
+   "kind": "door",
+   "from": "1f.service_turn",
+   "to": "1f.service_ne",
+   "bidirectional": true,
+   "start": [
+    3.4,
+    0.0,
+    -16.0
+   ],
+   "end": [
+    4.6,
+    0.0,
+    -16.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.gallery_n.service_turn",
+   "kind": "door",
+   "from": "1f.gallery_n",
+   "to": "1f.service_turn",
+   "bidirectional": true,
+   "start": [
+    0.0,
+    0.0,
+    -9.4
+   ],
+   "end": [
+    0.0,
+    0.0,
+    -10.6
+   ],
+   "width": 1.6,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.security.service_nw",
+   "kind": "door",
+   "from": "1f.security",
+   "to": "1f.service_nw",
+   "bidirectional": true,
+   "start": [
+    -18.0,
+    0.0,
+    -14.6
+   ],
+   "end": [
+    -18.0,
+    0.0,
+    -13.4
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.wc.service_nw",
+   "kind": "door",
+   "from": "1f.wc",
+   "to": "1f.service_nw",
+   "bidirectional": true,
+   "start": [
+    -11.0,
+    0.0,
+    -14.6
+   ],
+   "end": [
+    -11.0,
+    0.0,
+    -13.4
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.janitor.service_nw",
+   "kind": "door",
+   "from": "1f.janitor",
+   "to": "1f.service_nw",
+   "bidirectional": true,
+   "start": [
+    -6.0,
+    0.0,
+    -14.6
+   ],
+   "end": [
+    -6.0,
+    0.0,
+    -13.4
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.staff.service_ne",
+   "kind": "door",
+   "from": "1f.staff",
+   "to": "1f.service_ne",
+   "bidirectional": true,
+   "start": [
+    7.0,
+    0.0,
+    -13.4
+   ],
+   "end": [
+    7.0,
+    0.0,
+    -14.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.electrical.service_ne",
+   "kind": "door",
+   "from": "1f.electrical",
+   "to": "1f.service_ne",
+   "bidirectional": true,
+   "start": [
+    13.0,
+    0.0,
+    -13.4
+   ],
+   "end": [
+    13.0,
+    0.0,
+    -14.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.freight.service_ne",
+   "kind": "door",
+   "from": "1f.freight",
+   "to": "1f.service_ne",
+   "bidirectional": true,
+   "start": [
+    19.0,
+    0.0,
+    -13.4
+   ],
+   "end": [
+    19.0,
+    0.0,
+    -14.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.gallery_n.gallery_w",
+   "kind": "opening",
+   "from": "2f.gallery_n",
+   "to": "2f.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -9.0,
+    4.2,
+    -4.6
+   ],
+   "end": [
+    -9.0,
+    4.2,
+    -3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "2f.p.gallery_n.gallery_e",
+   "kind": "opening",
+   "from": "2f.gallery_n",
+   "to": "2f.gallery_e",
+   "bidirectional": true,
+   "start": [
+    9.0,
+    4.2,
+    -4.6
+   ],
+   "end": [
+    9.0,
+    4.2,
+    -3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "2f.p.gallery_s.gallery_w",
+   "kind": "opening",
+   "from": "2f.gallery_s",
+   "to": "2f.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -9.0,
+    4.2,
+    4.6
+   ],
+   "end": [
+    -9.0,
+    4.2,
+    3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "2f.p.gallery_s.gallery_e",
+   "kind": "opening",
+   "from": "2f.gallery_s",
+   "to": "2f.gallery_e",
+   "bidirectional": true,
+   "start": [
+    9.0,
+    4.2,
+    4.6
+   ],
+   "end": [
+    9.0,
+    4.2,
+    3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "2f.p.lobby.gallery_s",
+   "kind": "opening",
+   "from": "2f.lobby",
+   "to": "2f.gallery_s",
+   "bidirectional": true,
+   "start": [
+    0.0,
+    4.2,
+    10.6
+   ],
+   "end": [
+    0.0,
+    4.2,
+    9.4
+   ],
+   "width": 5.6,
+   "height": 3.0
+  },
+  {
+   "id": "2f.p.south_w.gallery_s",
+   "kind": "opening",
+   "from": "2f.south_w",
+   "to": "2f.gallery_s",
+   "bidirectional": true,
+   "start": [
+    -10.0,
+    4.2,
+    10.6
+   ],
+   "end": [
+    -10.0,
+    4.2,
+    9.4
+   ],
+   "width": 2.0,
+   "height": 3.0
+  },
+  {
+   "id": "2f.p.south_e.gallery_s",
+   "kind": "opening",
+   "from": "2f.south_e",
+   "to": "2f.gallery_s",
+   "bidirectional": true,
+   "start": [
+    10.0,
+    4.2,
+    10.6
+   ],
+   "end": [
+    10.0,
+    4.2,
+    9.4
+   ],
+   "width": 2.0,
+   "height": 3.0
+  },
+  {
+   "id": "2f.p.south_w.service_w",
+   "kind": "door",
+   "from": "2f.south_w",
+   "to": "2f.service_w",
+   "bidirectional": true,
+   "start": [
+    -21.4,
+    4.2,
+    14.0
+   ],
+   "end": [
+    -22.6,
+    4.2,
+    14.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.south_e.service_e",
+   "kind": "door",
+   "from": "2f.south_e",
+   "to": "2f.service_e",
+   "bidirectional": true,
+   "start": [
+    21.4,
+    4.2,
+    14.0
+   ],
+   "end": [
+    22.6,
+    4.2,
+    14.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.shop_wn.gallery_w",
+   "kind": "opening",
+   "from": "2f.shop_wn",
+   "to": "2f.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -12.6,
+    4.2,
+    -2.0
+   ],
+   "end": [
+    -11.4,
+    4.2,
+    -2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "2f.p.shop_ws.gallery_w",
+   "kind": "opening",
+   "from": "2f.shop_ws",
+   "to": "2f.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -12.6,
+    4.2,
+    2.0
+   ],
+   "end": [
+    -11.4,
+    4.2,
+    2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "2f.p.shop_en.gallery_e",
+   "kind": "opening",
+   "from": "2f.shop_en",
+   "to": "2f.gallery_e",
+   "bidirectional": true,
+   "start": [
+    12.6,
+    4.2,
+    -2.0
+   ],
+   "end": [
+    11.4,
+    4.2,
+    -2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "2f.p.shop_es.gallery_e",
+   "kind": "opening",
+   "from": "2f.shop_es",
+   "to": "2f.gallery_e",
+   "bidirectional": true,
+   "start": [
+    12.6,
+    4.2,
+    2.0
+   ],
+   "end": [
+    11.4,
+    4.2,
+    2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "2f.p.shop_wn.core_w",
+   "kind": "door",
+   "from": "2f.shop_wn",
+   "to": "2f.core_w",
+   "bidirectional": true,
+   "start": [
+    -21.4,
+    4.2,
+    -5.0
+   ],
+   "end": [
+    -22.6,
+    4.2,
+    -5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.shop_ws.service_w",
+   "kind": "door",
+   "from": "2f.shop_ws",
+   "to": "2f.service_w",
+   "bidirectional": true,
+   "start": [
+    -21.4,
+    4.2,
+    5.0
+   ],
+   "end": [
+    -22.6,
+    4.2,
+    5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.shop_en.core_e",
+   "kind": "door",
+   "from": "2f.shop_en",
+   "to": "2f.core_e",
+   "bidirectional": true,
+   "start": [
+    21.4,
+    4.2,
+    -5.0
+   ],
+   "end": [
+    22.6,
+    4.2,
+    -5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.shop_es.service_e",
+   "kind": "door",
+   "from": "2f.shop_es",
+   "to": "2f.service_e",
+   "bidirectional": true,
+   "start": [
+    21.4,
+    4.2,
+    5.0
+   ],
+   "end": [
+    22.6,
+    4.2,
+    5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.service_w.core_w",
+   "kind": "door",
+   "from": "2f.service_w",
+   "to": "2f.core_w",
+   "bidirectional": true,
+   "start": [
+    -23.6,
+    4.2,
+    0.6
+   ],
+   "end": [
+    -23.6,
+    4.2,
+    -0.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.service_e.core_e",
+   "kind": "door",
+   "from": "2f.service_e",
+   "to": "2f.core_e",
+   "bidirectional": true,
+   "start": [
+    23.6,
+    4.2,
+    0.6
+   ],
+   "end": [
+    23.6,
+    4.2,
+    -0.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.core_w.service_nw",
+   "kind": "door",
+   "from": "2f.core_w",
+   "to": "2f.service_nw",
+   "bidirectional": true,
+   "start": [
+    -22.6,
+    4.2,
+    -10.86
+   ],
+   "end": [
+    -21.4,
+    4.2,
+    -10.86
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.core_e.service_ne",
+   "kind": "door",
+   "from": "2f.core_e",
+   "to": "2f.service_ne",
+   "bidirectional": true,
+   "start": [
+    22.6,
+    4.2,
+    -16.0
+   ],
+   "end": [
+    21.4,
+    4.2,
+    -16.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.service_nw.service_turn",
+   "kind": "door",
+   "from": "2f.service_nw",
+   "to": "2f.service_turn",
+   "bidirectional": true,
+   "start": [
+    -4.6,
+    4.2,
+    -12.0
+   ],
+   "end": [
+    -3.4,
+    4.2,
+    -12.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.service_turn.service_ne",
+   "kind": "door",
+   "from": "2f.service_turn",
+   "to": "2f.service_ne",
+   "bidirectional": true,
+   "start": [
+    3.4,
+    4.2,
+    -16.0
+   ],
+   "end": [
+    4.6,
+    4.2,
+    -16.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.gallery_n.service_turn",
+   "kind": "door",
+   "from": "2f.gallery_n",
+   "to": "2f.service_turn",
+   "bidirectional": true,
+   "start": [
+    0.0,
+    4.2,
+    -9.4
+   ],
+   "end": [
+    0.0,
+    4.2,
+    -10.6
+   ],
+   "width": 1.6,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.security.service_nw",
+   "kind": "door",
+   "from": "2f.security",
+   "to": "2f.service_nw",
+   "bidirectional": true,
+   "start": [
+    -18.0,
+    4.2,
+    -14.6
+   ],
+   "end": [
+    -18.0,
+    4.2,
+    -13.4
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.wc.service_nw",
+   "kind": "door",
+   "from": "2f.wc",
+   "to": "2f.service_nw",
+   "bidirectional": true,
+   "start": [
+    -11.0,
+    4.2,
+    -14.6
+   ],
+   "end": [
+    -11.0,
+    4.2,
+    -13.4
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.janitor.service_nw",
+   "kind": "door",
+   "from": "2f.janitor",
+   "to": "2f.service_nw",
+   "bidirectional": true,
+   "start": [
+    -6.0,
+    4.2,
+    -14.6
+   ],
+   "end": [
+    -6.0,
+    4.2,
+    -13.4
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.staff.service_ne",
+   "kind": "door",
+   "from": "2f.staff",
+   "to": "2f.service_ne",
+   "bidirectional": true,
+   "start": [
+    7.0,
+    4.2,
+    -13.4
+   ],
+   "end": [
+    7.0,
+    4.2,
+    -14.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.electrical.service_ne",
+   "kind": "door",
+   "from": "2f.electrical",
+   "to": "2f.service_ne",
+   "bidirectional": true,
+   "start": [
+    13.0,
+    4.2,
+    -13.4
+   ],
+   "end": [
+    13.0,
+    4.2,
+    -14.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "2f.p.freight.service_ne",
+   "kind": "door",
+   "from": "2f.freight",
+   "to": "2f.service_ne",
+   "bidirectional": true,
+   "start": [
+    19.0,
+    4.2,
+    -13.4
+   ],
+   "end": [
+    19.0,
+    4.2,
+    -14.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.gallery_n.gallery_w",
+   "kind": "opening",
+   "from": "3f.gallery_n",
+   "to": "3f.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -9.0,
+    8.4,
+    -4.6
+   ],
+   "end": [
+    -9.0,
+    8.4,
+    -3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "3f.p.gallery_n.gallery_e",
+   "kind": "opening",
+   "from": "3f.gallery_n",
+   "to": "3f.gallery_e",
+   "bidirectional": true,
+   "start": [
+    9.0,
+    8.4,
+    -4.6
+   ],
+   "end": [
+    9.0,
+    8.4,
+    -3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "3f.p.gallery_s.gallery_w",
+   "kind": "opening",
+   "from": "3f.gallery_s",
+   "to": "3f.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -9.0,
+    8.4,
+    4.6
+   ],
+   "end": [
+    -9.0,
+    8.4,
+    3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "3f.p.gallery_s.gallery_e",
+   "kind": "opening",
+   "from": "3f.gallery_s",
+   "to": "3f.gallery_e",
+   "bidirectional": true,
+   "start": [
+    9.0,
+    8.4,
+    4.6
+   ],
+   "end": [
+    9.0,
+    8.4,
+    3.4
+   ],
+   "width": 5.0,
+   "height": 3.0
+  },
+  {
+   "id": "3f.p.lobby.gallery_s",
+   "kind": "opening",
+   "from": "3f.lobby",
+   "to": "3f.gallery_s",
+   "bidirectional": true,
+   "start": [
+    0.0,
+    8.4,
+    10.6
+   ],
+   "end": [
+    0.0,
+    8.4,
+    9.4
+   ],
+   "width": 5.6,
+   "height": 3.0
+  },
+  {
+   "id": "3f.p.south_w.gallery_s",
+   "kind": "opening",
+   "from": "3f.south_w",
+   "to": "3f.gallery_s",
+   "bidirectional": true,
+   "start": [
+    -10.0,
+    8.4,
+    10.6
+   ],
+   "end": [
+    -10.0,
+    8.4,
+    9.4
+   ],
+   "width": 2.0,
+   "height": 3.0
+  },
+  {
+   "id": "3f.p.south_e.gallery_s",
+   "kind": "opening",
+   "from": "3f.south_e",
+   "to": "3f.gallery_s",
+   "bidirectional": true,
+   "start": [
+    10.0,
+    8.4,
+    10.6
+   ],
+   "end": [
+    10.0,
+    8.4,
+    9.4
+   ],
+   "width": 2.0,
+   "height": 3.0
+  },
+  {
+   "id": "3f.p.south_w.service_w",
+   "kind": "door",
+   "from": "3f.south_w",
+   "to": "3f.service_w",
+   "bidirectional": true,
+   "start": [
+    -21.4,
+    8.4,
+    14.0
+   ],
+   "end": [
+    -22.6,
+    8.4,
+    14.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.south_e.service_e",
+   "kind": "door",
+   "from": "3f.south_e",
+   "to": "3f.service_e",
+   "bidirectional": true,
+   "start": [
+    21.4,
+    8.4,
+    14.0
+   ],
+   "end": [
+    22.6,
+    8.4,
+    14.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.shop_wn.gallery_w",
+   "kind": "opening",
+   "from": "3f.shop_wn",
+   "to": "3f.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -12.6,
+    8.4,
+    -2.0
+   ],
+   "end": [
+    -11.4,
+    8.4,
+    -2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "3f.p.shop_ws.gallery_w",
+   "kind": "opening",
+   "from": "3f.shop_ws",
+   "to": "3f.gallery_w",
+   "bidirectional": true,
+   "start": [
+    -12.6,
+    8.4,
+    2.0
+   ],
+   "end": [
+    -11.4,
+    8.4,
+    2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "3f.p.shop_en.gallery_e",
+   "kind": "opening",
+   "from": "3f.shop_en",
+   "to": "3f.gallery_e",
+   "bidirectional": true,
+   "start": [
+    12.6,
+    8.4,
+    -2.0
+   ],
+   "end": [
+    11.4,
+    8.4,
+    -2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "3f.p.shop_es.gallery_e",
+   "kind": "opening",
+   "from": "3f.shop_es",
+   "to": "3f.gallery_e",
+   "bidirectional": true,
+   "start": [
+    12.6,
+    8.4,
+    2.0
+   ],
+   "end": [
+    11.4,
+    8.4,
+    2.0
+   ],
+   "width": 2.4,
+   "height": 3.0
+  },
+  {
+   "id": "3f.p.shop_wn.core_w",
+   "kind": "door",
+   "from": "3f.shop_wn",
+   "to": "3f.core_w",
+   "bidirectional": true,
+   "start": [
+    -21.4,
+    8.4,
+    -5.0
+   ],
+   "end": [
+    -22.6,
+    8.4,
+    -5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.shop_ws.service_w",
+   "kind": "door",
+   "from": "3f.shop_ws",
+   "to": "3f.service_w",
+   "bidirectional": true,
+   "start": [
+    -21.4,
+    8.4,
+    5.0
+   ],
+   "end": [
+    -22.6,
+    8.4,
+    5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.shop_en.core_e",
+   "kind": "door",
+   "from": "3f.shop_en",
+   "to": "3f.core_e",
+   "bidirectional": true,
+   "start": [
+    21.4,
+    8.4,
+    -5.0
+   ],
+   "end": [
+    22.6,
+    8.4,
+    -5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.shop_es.service_e",
+   "kind": "door",
+   "from": "3f.shop_es",
+   "to": "3f.service_e",
+   "bidirectional": true,
+   "start": [
+    21.4,
+    8.4,
+    5.0
+   ],
+   "end": [
+    22.6,
+    8.4,
+    5.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.service_w.core_w",
+   "kind": "door",
+   "from": "3f.service_w",
+   "to": "3f.core_w",
+   "bidirectional": true,
+   "start": [
+    -23.6,
+    8.4,
+    0.6
+   ],
+   "end": [
+    -23.6,
+    8.4,
+    -0.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.service_e.core_e",
+   "kind": "door",
+   "from": "3f.service_e",
+   "to": "3f.core_e",
+   "bidirectional": true,
+   "start": [
+    23.6,
+    8.4,
+    0.6
+   ],
+   "end": [
+    23.6,
+    8.4,
+    -0.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.core_w.service_nw",
+   "kind": "door",
+   "from": "3f.core_w",
+   "to": "3f.service_nw",
+   "bidirectional": true,
+   "start": [
+    -22.6,
+    8.4,
+    -10.86
+   ],
+   "end": [
+    -21.4,
+    8.4,
+    -10.86
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.core_e.service_ne",
+   "kind": "door",
+   "from": "3f.core_e",
+   "to": "3f.service_ne",
+   "bidirectional": true,
+   "start": [
+    22.6,
+    8.4,
+    -16.0
+   ],
+   "end": [
+    21.4,
+    8.4,
+    -16.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.service_nw.service_turn",
+   "kind": "door",
+   "from": "3f.service_nw",
+   "to": "3f.service_turn",
+   "bidirectional": true,
+   "start": [
+    -4.6,
+    8.4,
+    -12.0
+   ],
+   "end": [
+    -3.4,
+    8.4,
+    -12.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.service_turn.service_ne",
+   "kind": "door",
+   "from": "3f.service_turn",
+   "to": "3f.service_ne",
+   "bidirectional": true,
+   "start": [
+    3.4,
+    8.4,
+    -16.0
+   ],
+   "end": [
+    4.6,
+    8.4,
+    -16.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.gallery_n.service_turn",
+   "kind": "door",
+   "from": "3f.gallery_n",
+   "to": "3f.service_turn",
+   "bidirectional": true,
+   "start": [
+    0.0,
+    8.4,
+    -9.4
+   ],
+   "end": [
+    0.0,
+    8.4,
+    -10.6
+   ],
+   "width": 1.6,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.security.service_nw",
+   "kind": "door",
+   "from": "3f.security",
+   "to": "3f.service_nw",
+   "bidirectional": true,
+   "start": [
+    -18.0,
+    8.4,
+    -14.6
+   ],
+   "end": [
+    -18.0,
+    8.4,
+    -13.4
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.wc.service_nw",
+   "kind": "door",
+   "from": "3f.wc",
+   "to": "3f.service_nw",
+   "bidirectional": true,
+   "start": [
+    -11.0,
+    8.4,
+    -14.6
+   ],
+   "end": [
+    -11.0,
+    8.4,
+    -13.4
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.janitor.service_nw",
+   "kind": "door",
+   "from": "3f.janitor",
+   "to": "3f.service_nw",
+   "bidirectional": true,
+   "start": [
+    -6.0,
+    8.4,
+    -14.6
+   ],
+   "end": [
+    -6.0,
+    8.4,
+    -13.4
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.staff.service_ne",
+   "kind": "door",
+   "from": "3f.staff",
+   "to": "3f.service_ne",
+   "bidirectional": true,
+   "start": [
+    7.0,
+    8.4,
+    -13.4
+   ],
+   "end": [
+    7.0,
+    8.4,
+    -14.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.electrical.service_ne",
+   "kind": "door",
+   "from": "3f.electrical",
+   "to": "3f.service_ne",
+   "bidirectional": true,
+   "start": [
+    13.0,
+    8.4,
+    -13.4
+   ],
+   "end": [
+    13.0,
+    8.4,
+    -14.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "3f.p.freight.service_ne",
+   "kind": "door",
+   "from": "3f.freight",
+   "to": "3f.service_ne",
+   "bidirectional": true,
+   "start": [
+    19.0,
+    8.4,
+    -13.4
+   ],
+   "end": [
+    19.0,
+    8.4,
+    -14.6
+   ],
+   "width": 1.3,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.plaza.lobby",
+   "kind": "opening",
+   "from": "1f.plaza",
+   "to": "1f.lobby",
+   "bidirectional": true,
+   "start": [
+    0.0,
+    0.0,
+    18.6
+   ],
+   "end": [
+    0.0,
+    0.0,
+    17.4
+   ],
+   "width": 3.0,
+   "height": 3.0
+  },
+  {
+   "id": "1f.p.plaza.service_w",
+   "kind": "door",
+   "from": "1f.plaza",
+   "to": "1f.service_w",
+   "bidirectional": true,
+   "start": [
+    -25.0,
+    0.0,
+    18.6
+   ],
+   "end": [
+    -25.0,
+    0.0,
+    17.4
+   ],
+   "width": 1.4,
+   "height": 2.5
+  },
+  {
+   "id": "1f.p.plaza.service_e",
+   "kind": "door",
+   "from": "1f.plaza",
+   "to": "1f.service_e",
+   "bidirectional": true,
+   "start": [
+    25.0,
+    0.0,
+    18.6
+   ],
+   "end": [
+    25.0,
+    0.0,
+    17.4
+   ],
+   "width": 1.4,
+   "height": 2.5
+  },
+  {
+   "id": "b1.stairs_w.1f",
+   "kind": "stairs",
+   "from": "b1.core_w",
+   "to": "1f.core_w",
+   "bidirectional": true,
+   "start": [
+    -26.1,
+    -3.6,
+    -0.6
+   ],
+   "end": [
+    -26.1,
+    0.0,
+    -8.4
+   ],
+   "width": 1.5999999999999979,
+   "height": 2.5,
+   "volume": {
+    "min": [
+     -26.9,
+     -3.6,
+     -8
+    ],
+    "max": [
+     -25.3,
+     2.0,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "b1.stairs_e.1f",
+   "kind": "stairs",
+   "from": "b1.core_e",
+   "to": "1f.core_e",
+   "bidirectional": true,
+   "start": [
+    26.1,
+    -3.6,
+    -0.6
+   ],
+   "end": [
+    26.1,
+    0.0,
+    -8.4
+   ],
+   "width": 1.5999999999999979,
+   "height": 2.5,
+   "volume": {
+    "min": [
+     25.3,
+     -3.6,
+     -8
+    ],
+    "max": [
+     26.9,
+     2.0,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "1f.stairs_w.2f",
+   "kind": "stairs",
+   "from": "1f.core_w",
+   "to": "2f.core_w",
+   "bidirectional": true,
+   "start": [
+    -23.9,
+    0.0,
+    -8.4
+   ],
+   "end": [
+    -23.9,
+    4.2,
+    -0.6
+   ],
+   "width": 1.5999999999999979,
+   "height": 2.5,
+   "volume": {
+    "min": [
+     -24.7,
+     0.0,
+     -8
+    ],
+    "max": [
+     -23.1,
+     6.2,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "1f.stairs_e.2f",
+   "kind": "stairs",
+   "from": "1f.core_e",
+   "to": "2f.core_e",
+   "bidirectional": true,
+   "start": [
+    23.9,
+    0.0,
+    -8.4
+   ],
+   "end": [
+    23.9,
+    4.2,
+    -0.6
+   ],
+   "width": 1.5999999999999979,
+   "height": 2.5,
+   "volume": {
+    "min": [
+     23.1,
+     0.0,
+     -8
+    ],
+    "max": [
+     24.7,
+     6.2,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "2f.stairs_w.3f",
+   "kind": "stairs",
+   "from": "2f.core_w",
+   "to": "3f.core_w",
+   "bidirectional": true,
+   "start": [
+    -26.1,
+    4.2,
+    -0.6
+   ],
+   "end": [
+    -26.1,
+    8.4,
+    -8.4
+   ],
+   "width": 1.5999999999999979,
+   "height": 2.5,
+   "volume": {
+    "min": [
+     -26.9,
+     4.2,
+     -8
+    ],
+    "max": [
+     -25.3,
+     10.4,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "2f.stairs_e.3f",
+   "kind": "stairs",
+   "from": "2f.core_e",
+   "to": "3f.core_e",
+   "bidirectional": true,
+   "start": [
+    26.1,
+    4.2,
+    -0.6
+   ],
+   "end": [
+    26.1,
+    8.4,
+    -8.4
+   ],
+   "width": 1.5999999999999979,
+   "height": 2.5,
+   "volume": {
+    "min": [
+     25.3,
+     4.2,
+     -8
+    ],
+    "max": [
+     26.9,
+     10.4,
+     -1
+    ]
+   }
+  }
+ ],
+ "anchors": [
+  {
+   "id": "b1.a.observe.gallery_s",
+   "room": "b1.gallery_s",
+   "role": "observation",
+   "purpose": "真实引擎位置/路线样本，不表示战术可见性已验收",
+   "position": [
+    -3,
+    -3.6,
+    7
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "b1.a.observe.gallery_n",
+   "room": "b1.gallery_n",
+   "role": "observation",
+   "purpose": "真实引擎位置/路线样本，不表示战术可见性已验收",
+   "position": [
+    3,
+    -3.6,
+    -7
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "1f.a.observe.gallery_s",
+   "room": "1f.gallery_s",
+   "role": "observation",
+   "purpose": "真实引擎位置/路线样本，不表示战术可见性已验收",
+   "position": [
+    -3,
+    0,
+    7
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "1f.a.observe.gallery_n",
+   "room": "1f.gallery_n",
+   "role": "observation",
+   "purpose": "真实引擎位置/路线样本，不表示战术可见性已验收",
+   "position": [
+    3,
+    0,
+    -7
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "2f.a.observe.gallery_s",
+   "room": "2f.gallery_s",
+   "role": "observation",
+   "purpose": "真实引擎位置/路线样本，不表示战术可见性已验收",
+   "position": [
+    -3,
+    4.2,
+    7
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "2f.a.observe.gallery_n",
+   "room": "2f.gallery_n",
+   "role": "observation",
+   "purpose": "真实引擎位置/路线样本，不表示战术可见性已验收",
+   "position": [
+    3,
+    4.2,
+    -7
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "3f.a.observe.gallery_s",
+   "room": "3f.gallery_s",
+   "role": "observation",
+   "purpose": "真实引擎位置/路线样本，不表示战术可见性已验收",
+   "position": [
+    -3,
+    8.4,
+    7
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "3f.a.observe.gallery_n",
+   "room": "3f.gallery_n",
+   "role": "observation",
+   "purpose": "真实引擎位置/路线样本，不表示战术可见性已验收",
+   "position": [
+    3,
+    8.4,
+    -7
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "mall.a.entry",
+   "room": "1f.plaza",
+   "role": "entry",
+   "purpose": "候选玩法/物理验收锚点；未配置正式任务",
+   "position": [
+    0,
+    0,
+    24
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "mall.a.player",
+   "room": "1f.plaza",
+   "role": "player_start",
+   "purpose": "候选玩法/物理验收锚点；未配置正式任务",
+   "position": [
+    -1,
+    0,
+    23
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "mall.a.buddy",
+   "room": "1f.plaza",
+   "role": "buddy_start",
+   "purpose": "候选玩法/物理验收锚点；未配置正式任务",
+   "position": [
+    1,
+    0,
+    23
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "mall.a.exit",
+   "room": "1f.plaza",
+   "role": "exit",
+   "purpose": "候选玩法/物理验收锚点；未配置正式任务",
+   "position": [
+    5,
+    0,
+    24
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "mall.a.office",
+   "room": "3f.security",
+   "role": "objective",
+   "purpose": "候选玩法/物理验收锚点；未配置正式任务",
+   "position": [
+    -18,
+    8.4,
+    -16
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "mall.a.evidence",
+   "room": "b1.shop_ws",
+   "role": "objective",
+   "purpose": "候选玩法/物理验收锚点；未配置正式任务",
+   "position": [
+    -16,
+    -3.6,
+    5
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "mall.route.main",
+   "from": "mall.a.entry",
+   "to": "mall.a.office"
+  },
+  {
+   "id": "mall.route.evidence",
+   "from": "mall.a.office",
+   "to": "mall.a.evidence"
+  },
+  {
+   "id": "mall.route.return",
+   "from": "mall.a.evidence",
+   "to": "mall.a.exit"
+  }
+ ],
+ "generator": {
+  "tool": "procedural-city/site/sitegen.py",
+  "source": "Original fictional community mall. R1 spatial source; no real site/security layout copied."
+ }
+}

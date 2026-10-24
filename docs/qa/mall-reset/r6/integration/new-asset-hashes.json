@@ -1,0 +1,87 @@
+[
+  {
+    "path": "assets/models/weapons/m870_user/interface.json",
+    "git_blob_sha1": "d82e85357b81b65e8d0a6f4db9ca1edbf3824e89",
+    "sha256": "b57eb31d5bbd231d6c541163229fb28d3d8ebbc7493586e584b96fed58cc15b9"
+  },
+  {
+    "path": "assets/models/weapons/m870_user/m870.glb",
+    "git_blob_sha1": "43fb7f04feeede17a460bccf71dd1bb725d28919",
+    "sha256": "74c0d17bc0d15289e10f04959997ae086cc1ea72798368bdfd60bb874ccbe3b0"
+  },
+  {
+    "path": "assets/models/weapons/m870_user/m870.glb.import",
+    "git_blob_sha1": "5d68af59b78f2b45e3024c50d4296be97c5ed7a4",
+    "sha256": "0a57c790e4849f1d363a0f6f78d6b71c3a101200c0d97a8e1be0b554310f61f7"
+  },
+  {
+    "path": "assets/models/weapons/m870_user/m870_steel_roughness.png",
+    "git_blob_sha1": "5a5df72088511e0138c9d34c8a98440890d3539d",
+    "sha256": "0e1d6b948b32d994dd4c50d963442d5ced6b788e2a8dffe7c4d0e324ac58205d"
+  },
+  {
+    "path": "assets/models/weapons/m870_user/m870_steel_roughness.png.import",
+    "git_blob_sha1": "e06318007e374ba8b5296b1f14eb32b471324715",
+    "sha256": "47acade78a33fc16c18f3a07dd07690cd26b9efb909cb9a3e31932fed7659505"
+  },
+  {
+    "path": "assets/models/weapons/m870_user/m870_walnut_basecolor.png",
+    "git_blob_sha1": "e36e2bc5295268b42b3d9bdc3b7a3b600f3164c4",
+    "sha256": "eeef13b182f9a660cfb244ed4e9f65d2f78bba9eeaef92b898ca00c1c24c1b39"
+  },
+  {
+    "path": "assets/models/weapons/m870_user/m870_walnut_basecolor.png.import",
+    "git_blob_sha1": "a3ec9cf850b4c492c781016eb4a63ad86a760138",
+    "sha256": "32e325eb5af853f5609e409acb3b22770d4ef0cb8e1412c1cd162868ff07f8f4"
+  },
+  {
+    "path": "assets/models/weapons/m870_user/m870_walnut_normal.png",
+    "git_blob_sha1": "3a3531d169bb3a45df22619962fd004adcbd9a41",
+    "sha256": "68f845ab4f2e6566c40121f1ea6da4501537e5d25c715beef74ac4a07ace2276"
+  },
+  {
+    "path": "assets/models/weapons/m870_user/m870_walnut_normal.png.import",
+    "git_blob_sha1": "a14ad552ca2cf3242937d51a13dd4d2cf1a00439",
+    "sha256": "38bcf95f1bd25dd1abbfbbb525e4ff276c6ed8844cad57af0977f6c6dcdffe3e"
+  },
+  {
+    "path": "assets/models/weapons/m870_user/m870_walnut_roughness.png",
+    "git_blob_sha1": "ec0d337675142d1d6e29caf506a9c4b9716d2873",
+    "sha256": "aaaaddeb03e4619e5fc38051684d58978064df3b02f81f2ca6f8c90f795e0b45"
+  },
+  {
+    "path": "assets/models/weapons/m870_user/m870_walnut_roughness.png.import",
+    "git_blob_sha1": "deda11d3b7fbd95dd7aec7fec3d018153346d9c6",
+    "sha256": "ffe1546828bb6913088e49eacea20eba187e2fd940b5b3d61bea22cd54bed790"
+  },
+  {
+    "path": "assets/models/weapons/realism_v1/pistol/barrel.gltf",
+    "git_blob_sha1": "79adc9ca33bb15742377ef6143f789fb98d2ed6f",
+    "sha256": "9c90d0d59d3ed19f0368e98c21d425ce3e24c19c3f465814383e4f9cfdafd0c6"
+  },
+  {
+    "path": "assets/models/weapons/realism_v1/pistol/build-report.json",
+    "git_blob_sha1": "13754555b3b868e53ef54b5bff3779c87190ef25",
+    "sha256": "ac4f2b71cc4f487183e0b6e05f92f733d3cd41c0d1b5ea08d9109d7e8c420aa2"
+  },
+  {
+    "path": "assets/models/weapons/realism_v1/pistol/core.gltf",
+    "git_blob_sha1": "d48d18c2abdb56a1d3f3887e52ad2bf733121223",
+    "sha256": "2446a95a831b084fe9091430c67c8acf7376b17bb4a5eea64093e1b9047f7a3e"
+  },
+  {
+    "path": "assets/models/weapons/realism_v1/pistol/interface.json",
+    "git_blob_sha1": "6fea4f396fceb27529a0d6398e9f8f07a8e70351",
+    "sha256": "ae7506e5f627fe9c4733d07bdbd36b08d5a5cf91b437a61776da8ce2e4efe4e6"
+  },
+  {
+    "path": "assets/models/weapons/realism_v1/pistol/magazine.gltf",
+    "git_blob_sha1": "9f178dd75bd7aeec2c9ff9ceda86e91447a83231",
+    "sha256": "2658a743b7bea80ed73fa508b44ac8bc6c8ce6b365dc0a69d25114641cdfd25d"
+  },
+  {
+    "path": "assets/models/weapons/realism_v1/pistol/slide.gltf",
+    "git_blob_sha1": "211dc792f40fc810c0e234b9c9a560bd0f37ab71",
+    "sha256": "caf1e509e3d868faae99dc44c98924ceb0145692edc75866df6e67ec89cc5632"
+  }
+]
