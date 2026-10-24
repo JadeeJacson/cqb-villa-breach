@@ -236,11 +236,11 @@ func _build_menu() -> void:
 func _build_environment_entry() -> void:
     # Separate secondary entry; never squeeze an eighth button into the old column.
     var box := _col("环境预览", Vector2(990, 563), Vector2(266, 72), 5)
-    var button := Ui.button(box, "新别墅 · 环境预览", Ui.S_BODY)
+    var button := Ui.button(box, "别墅 · 旧切片预览", Ui.S_BODY)
     button.custom_minimum_size = Vector2(0, 42)
     button.pressed.connect(func() -> void: environment_requested.emit())
     var note := Label.new()
-    note.text = "制作中 · 起居翼 · 无完整任务"
+    note.text = "历史美术切片 · 非完整行动"
     note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     note.set_meta("cx", 1123.0)
     Ui.ink(note, Ui.S_TINY, Ui.MUTED, false, 0)
@@ -257,14 +257,14 @@ func _build_motel_entry() -> void:
     b.tooltip_text = "完整地图 · 四玩法 · 独立试运行"
 
 func _build_labs_entry() -> void:
-    # 第二个侧边入口，叠在「新别墅 · 环境预览」上方：接入中的实验室（见 scripts/lab/lab_registry.gd）。
+    # 第二个侧边入口，叠在「别墅 · 旧切片预览」上方：接入中的实验室（见 scripts/lab/lab_registry.gd）。
     # 不动 environment_requested：art_entry 回归仍用它进入起居翼切片。
     var box := _col("实验室入口", Vector2(990, 483), Vector2(266, 72), 5)
-    var button := Ui.button(box, "实验室 · 接入中", Ui.S_BODY)
+    var button := Ui.button(box, "内容与实验室", Ui.S_BODY)
     button.custom_minimum_size = Vector2(0, 42)
     button.pressed.connect(func() -> void: labs_requested.emit())
     var note := Label.new()
-    note.text = "武器候选 · 八方向移动"
+    note.text = "武器 · 人物 · 新地图 · 历史"
     note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     note.set_meta("cx", 1123.0)
     Ui.ink(note, Ui.S_TINY, Ui.MUTED, false, 0)
@@ -432,7 +432,7 @@ func _sync_cards() -> void:
     var modal: bool = (_help_panel != null and _help_panel.visible) \
         or (_loadout_panel != null and _loadout_panel.visible) \
         or (_ach_panel != null and _ach_panel.visible)
-    for c in [_tips_card, _select_card, _mall_entry, _motel_entry, _root.get_node_or_null("训练入口"), _root.get_node_or_null("战局回放开关"), _root.get_node_or_null("回放库入口"), _root.get_node_or_null("环境预览"), _root.get_node_or_null("实验室入口")]:
+    for c in [_tips_card, _select_card, _mall_entry, _motel_entry, _root.get_node_or_null("训练入口"), _root.get_node_or_null("战局回放开关"), _root.get_node_or_null("回放库入口"), _root.get_node_or_null("环境预览"), _root.get_node_or_null("实验室入口"), _root.get_node_or_null("标题区"), _root.get_node_or_null("按钮列"), _root.get_node_or_null("状态行")]:
         if c != null:
             (c as Control).visible = not modal
 
@@ -448,11 +448,13 @@ func _next_tip() -> void:
 
 
 func _build_status() -> void:
-    var box := _col("状态行", Vector2(CX - 460, 654), Vector2(920, 44), 2)
+    var box := _col("状态行", Vector2(366, 654), Vector2(890, 44), 2)
     _loadout_line = _row(box, "", Ui.S_TINY, Color(0.50, 0.52, 0.42))
+    _loadout_line.set_meta("cx", 811.0)
     _career_line = _row(box, "", Ui.S_TINY, Ui.MUTED)
+    _career_line.set_meta("cx", 811.0)
     # 版本号挪到左下角：跟"退出"按钮挤在中间那一条里，实测压叠 44×20
-    var ver := Ui.label(_root, "GODOT 4.7 · CQB PROTOTYPE · v5.1", Ui.S_TINY,
+    var ver := Ui.label(_root, "开发版本 · Godot 4.7.2", Ui.S_TINY,
         Color(0.40, 0.42, 0.45), Vector2(Ui.MARGIN, 696), Vector2(320, 20))
     ver.name = "L:版本"
 
@@ -466,7 +468,7 @@ const KEYS := [
     ["Shift / C / Space", "疾跑 / 蹲下 / 跳跃"],
     ["Q / E", "左右侧倾（探头射击）"],
     ["鼠标左键 / 右键", "开火 / 机瞄"],
-    ["R / 1 / 2 / 3 / 滚轮", "换弹 / 切换武器"],
+    ["R / 1–3 / 4 / 滚轮", "换弹 / 切枪 / 匕首 / 切换"],
     ["G / B", "投掷闪光弹 / 破片手雷"],
     ["V", "枪托近战（对门 = 踹门）"],
     ["F（按住）", "开门 · 上铐 · 扶起人质 · 救起 · 拆弹"],
@@ -689,9 +691,9 @@ func _loadout_notes_text() -> String:
             l.append("未解锁 · %s：%s" % [WeaponData.make(g).display_name,
                 GameState.unlock_hint(g)])
     l.append("难度　%s" % _diff_notes_text())
-    l.append("时段　只改氛围（环境光 / 雾 / 天光 / glow），不改任何战斗数值与灯预算")
-    l.append("行动　换的是这一局的目标与收工判据（清剿 / 解救 / 守点 / 突袭），AI、伤害、门、音效全部共用同一套")
-    l.append("枪　三个槽各带一把，键位仍是 1/2/3；没打出来的枪就算改了存档也拿不到（读的时候就要校验）")
+    l.append("时段　调整环境氛围，不改变战斗数值。")
+    l.append("行动　选择地图与任务目标：清剿、解救、守点或突袭。")
+    l.append("武器　1–3 为枪械槽，4 为匕首；枪械按战绩解锁。")
     return "\n".join(l)
 
 

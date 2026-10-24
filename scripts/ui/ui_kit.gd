@@ -246,8 +246,8 @@ static func drawn_rect(c: Control, txt: String) -> Rect2:
     var host := _scroll_host(c)
     if host != null:
         var win := Rect2(host.global_position, host.size)
-        if win.intersects(dr):
-            dr = win.intersection(dr)
+        # Fully clipped rows draw no text. Preserve the viewport origin for bounds checks.
+        dr = win.intersection(dr) if win.intersects(dr) else Rect2(win.position, Vector2.ZERO)
     return dr
 
 
