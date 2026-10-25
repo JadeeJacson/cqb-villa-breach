@@ -68,5 +68,34 @@ func run() -> void:
     GameState.set_gun_optic("vk9", WeaponData.OPTIC_SCOPE)
     ok(int(GameState.attachments_for("vk9")["optic"]) == WeaponData.OPTIC_DOT,
         "三倍镜没解锁时 per-gun 写入回落红点")
+
+    # 6. D3 战术侧挂（手电）：per-gun 写入 + 装配落地 + 枪身真的长出光体
+    GameState.set_gun_flashlight("ar15", true)
+    GameState.set_gun_flashlight("m870", false)
+    ok(bool(GameState.attachments_for("ar15")["flashlight"])
+        and not bool(GameState.attachments_for("m870")["flashlight"]),
+        "手电侧挂 per-gune 写入（ar15 装、m870 不装）")
+    var flash_gun := WeaponData.make("ar15")
+    var flash_att: Dictionary = GameState.attachments_for("ar15")
+    WeaponData.apply_loadout(flash_gun, bool(flash_att["suppressor"]), int(flash_att["optic"]), bool(flash_att["flashlight"]))
+    ok(bool(flash_gun.flash_mounted), "apply_loadout 第四参落位（flash_mounted=true）")
+    var flash_off := WeaponData.make("m870")
+    WeaponData.apply_loadout(flash_off, false, WeaponData.OPTIC_DOT, false)
+    ok(not bool(flash_off.flash_mounted), "未装侧挂的枪 flash_mounted 保持 false")
+
+    # 7. 枪身实物：装侧挂的枪建出来有光体（SpotLight3D 挂 _muzzle 下、阴影关）
+    var cam2 := Camera3D.new()
+    add_child(cam2)
+    var w2 := Weapon.new()
+    add_child(w2)
+    w2.setup(null, cam2, flash_gun, null)
+    var light := w2.get("_weapon_light") as SpotLight3D
+    ok(light != null and light.get_parent() == w2.get("_muzzle"),
+        "装侧挂的枪真的长出光体（SpotLight3D 挂 _muzzle 下）")
+    ok(light != null and not light.shadow_enabled, "枪灯阴影关闭（影子预算纪律）")
+    var bare := Weapon.new()
+    add_child(bare)
+    bare.setup(null, cam2, flash_off, null)
+    ok(bare.get("_weapon_light") == null, "未装侧挂的枪没有光体（不凭空给几何）")
     print("[D3-ATTACH] checks=%d failed=%d" % [checks, failed])
     get_tree().quit(failed)

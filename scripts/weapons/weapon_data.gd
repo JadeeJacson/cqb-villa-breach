@@ -43,11 +43,15 @@ const OPTIC_DOT := 0
 const OPTIC_SCOPE := 1
 ## 瞄具：0 红点、1 三倍镜
 var optic := OPTIC_DOT
+## D3 战术侧挂（手电）：装了的光束从枪口出（SpotLight3D 挂 _muzzle 下），
+## 开关镜像玩家的 flashlight_on（T 键心智模型不变）；阴影关（影子预算纪律）
+var flash_mounted := false
 
 ## 装配件。抑制器换来的是安静：代价是枪更长（腰射飘）、换弹要连它一起拆。
 ## 倍镜换来的是远距离稳：代价是视场窄、贴脸腰射基本没法看。
-static func apply_loadout(d: WeaponData, sup: bool, optic_kind: int) -> void:
+static func apply_loadout(d: WeaponData, sup: bool, optic_kind: int, flash := false) -> void:
     d.optic = optic_kind
+    d.flash_mounted = flash
     if sup and d.sup_avail:
         d.suppressed = true
         d.spread_hip_deg += 0.5

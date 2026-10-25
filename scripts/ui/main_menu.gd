@@ -48,6 +48,7 @@ var _notes_rt: RichTextLabel
 var _gun_btns: Array[Button] = []
 ## 配件开关当前配到哪一格（D3 每枪配件）：默认 0 号槽，点枪槽即切换目标
 var _gear_slot := 0
+var _flash_btn: Button
 var _loadout_line: Label
 var _career_line: Label
 ## 左侧「行动速记」卡：定时换一条战术小贴士
@@ -566,6 +567,15 @@ func _build_loadout() -> void:
             _refresh_loadout())
         _gun_btns.append(b)
 
+    # D3 战术侧挂（手电）：per-gun，无解锁门槛（照明工具不是奖励）。
+    # 放左列枪槽下面——右列五个开关的 620 高度预算塞不下第六个。
+    _flash_btn = _pbtn(left, "", func() -> void:
+        var gid: String = GameState.gun_id(_gear_slot)
+        var att: Dictionary = GameState.attachments_for(gid)
+        GameState.set_gun_flashlight(gid, not bool(att["flashlight"]))
+        GameState.save_settings()
+        _refresh_loadout())
+
     _sup_btn = _pbtn(right, "", func() -> void:
         if not GameState.is_unlocked("suppressor"):
             return
@@ -752,6 +762,7 @@ func _refresh_loadout() -> void:
         if sup_ok else "抑制器　未解锁"
     _optic_btn.text = ("瞄具·%s　三倍镜" % gear_gun if int(gear_att["optic"]) == WeaponData.OPTIC_SCOPE else "瞄具·%s　红点" % gear_gun) \
         if scope_ok else "瞄具　未解锁"
+    _flash_btn.text = "战术手电·%s　已装" % gear_gun if bool(gear_att["flashlight"]) else "战术手电·%s　未装" % gear_gun
     # 三个槽：当前这把 + 下一把没打出来时提示去说明块看门槛。
     # 只有一把可用时按钮置灰 —— 按了没反应比按得动却转不动诚实。
     _refresh_gun_buttons()

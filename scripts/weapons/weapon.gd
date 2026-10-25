@@ -17,6 +17,8 @@ var _m870: Node3D
 var _break_pivot: Node3D
 var _break_spent := 0          ## 换弹开始时已击发的壳数（开铰时一次抛出）
 var _break_ejected := false
+## D3 战术手电侧挂的光体（挂 _muzzle 下，光束跟枪走）；阴影关（影子预算纪律）
+var _weapon_light: SpotLight3D
 ## Dedicated M870 director owns action time only. Inventory/readiness stay here.
 var m870_managed := false
 var m870_reload_request := Callable()
@@ -206,6 +208,21 @@ func _build_model() -> void:
     _port = Node3D.new()
     _port.position = GunKit.anchor(data.model_kind, "port")
     _model.add_child(_port)
+
+    # D3 战术侧挂（手电）：座是管下几何；光体挂 _muzzle 下让光束跟枪走。
+    # 开关每帧镜像玩家的 flashlight_on（update），T 键心智模型不变；阴影关。
+    # 必须在 _muzzle 创建之后（光体是它的子节点）。
+    if data.flash_mounted:
+        GunKit.build_flash_mount(_model, data.model_kind)
+        _weapon_light = SpotLight3D.new()
+        _weapon_light.name = "WeaponFlashlight"
+        _weapon_light.light_color = Color(1.0, 0.96, 0.86)
+        _weapon_light.light_energy = 1.8
+        _weapon_light.spot_range = 18.0
+        _weapon_light.spot_angle = 24.0
+        _weapon_light.shadow_enabled = false
+        _weapon_light.visible = false
+        _muzzle.add_child(_weapon_light)
 
     visible = false
 
@@ -580,6 +597,10 @@ func update(delta: float, ads_amount: float, is_current: bool) -> void:
     rotation.x = lerpf(rotation.x, _kick_rot * 0.15 + (-0.16 if is_reloading else 0.0), delta * 12.0)
     _model.position.z = _kick * 0.05
     _update_optic(ads_amount)
+    # 战术手电侧挂：光束开关镜像玩家的 flashlight_on（T 键一套心智模型）。
+    # 每帧同步免挂切枪钩子；_player 为空（呈现层测试）时保持当前态。
+    if _weapon_light != null and _player != null:
+        _weapon_light.visible = _player.flashlight_on
 
 
 ## Called only by the director's knife_hit marker, never by Player's instant gun jab.

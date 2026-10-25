@@ -87,6 +87,7 @@ const PARTS := {
     # 六把枪里只有 AR / P-17 / VK-9 装得上（`sup_avail`），两把霰弹与发射器不给装——
     # 所以这里只有一支通用尺寸就够，不必按口径分三支。
     "suppressor":    {"shape": "box", "size": Vector3(0.032, 0.032, 0.14), "mat": "steel"},
+    "flash_mount":   {"shape": "box", "size": Vector3(0.026, 0.03, 0.075), "mat": "polymer"},
 }
 
 ## 抑制器长度（米）：件挂在枪口螺纹上、往前伸，锚点跟着一起前移
@@ -292,6 +293,15 @@ static func build_accessories(suppressed: bool, model: Node3D, kind: String) -> 
     var node := _part(PARTS["suppressor"], material_for(String(PARTS["suppressor"]["mat"])))
     model.add_child(node)
     node.position = Vector3(at.x, at.y, at.z - SUPPRESSOR_LEN * 0.5)
+
+
+## D3 战术侧挂（手电）座：管下的聚合盒，挂在枪口锚点后方一点。
+## 只管几何；光体由 weapon.gd 挂在 _muzzle 下（光束跟枪走），阴影关（影子预算纪律）。
+static func build_flash_mount(model: Node3D, kind: String) -> void:
+    var at := anchor(kind, "muzzle")
+    var node := _part(PARTS["flash_mount"], material_for(String(PARTS["flash_mount"]["mat"])))
+    model.add_child(node)
+    node.position = Vector3(at.x, at.y - 0.032, at.z - 0.055)
 
 
 ## 瞄具组装：主镜筒 + 前后挡环 + 镜片。返回运行时那两件要用的东西（镜片与其材质），

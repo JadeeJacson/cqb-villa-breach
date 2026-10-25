@@ -28,8 +28,11 @@
 - **实验开关现状**：`CQB_AR_FPS`/`CQB_CS01_FPS` 只在无存档解锁时强塞候选枪（Draft 兼容），
   与生产路由并行无害；`CQB_M870_FPS=0` 是 M870 观感 A/B 逃生口。
 - **配件**：抑制器按 `apply_loadout` 能力表装配（能装的才装得上）；
-  瞄具 `cs01`/`ar_longrail` 固定红点（自带镜片光学），其余走 `GameState.optic`。
-  每枪配件保存（D3）未实现，不在本表范围。
+  瞄具 `cs01`/`ar_longrail` 固定红点（自带镜片光学），其余走 per-gun 瞄具配置；
+  **战术手电侧挂（2026-10-25）**：per-gun 装配，座=管下聚合盒（gun_kit），
+  光体=SpotLight3D 挂 `_muzzle` 下（光束跟枪走、阴影关），开关每帧镜像玩家的
+  flashlight_on——T 键心智模型不变。UI 左列「战术手电·<枪>」按钮配当前选中槽。
+  每枪配件保存（D3）已落地：[loadout] gun_attachments，未配置的枪回落旧全局字段。
 
 ## 回归锚点
 

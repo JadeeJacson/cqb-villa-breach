@@ -40,12 +40,21 @@ var gun_attachments: Dictionary = {}
 
 
 ## 读某把枪的配件配置；没配置过的枪回落旧全局字段（迁移零成本）。
+## flashlight 无旧字段：默认不装（D3 战术侧挂首件，无迁移语义）。
 func attachments_for(gun_id: String) -> Dictionary:
     var att: Dictionary = gun_attachments.get(gun_id, {})
     return {
         "suppressor": bool(att.get("suppressor", suppressor)),
         "optic": int(att.get("optic", optic)),
+        "flashlight": bool(att.get("flashlight", false)),
     }
+
+
+## 写某把枪的战术手电侧挂（无解锁门槛：它是照明工具，不是奖励）
+func set_gun_flashlight(gun_id: String, on: bool) -> void:
+    var att: Dictionary = gun_attachments.get(gun_id, {})
+    att["flashlight"] = on
+    gun_attachments[gun_id] = att
 
 
 ## 写某把枪的抑制器（解锁闸在这里收口：没解锁一律写 false）
@@ -524,7 +533,7 @@ func _load_settings() -> void:
                 var o := int(row.get("optic", WeaponData.OPTIC_DOT))
                 if o != WeaponData.OPTIC_DOT and not is_unlocked("scope"):
                     o = WeaponData.OPTIC_DOT
-                att_clean[sid] = {"suppressor": s, "optic": o}
+                att_clean[sid] = {"suppressor": s, "optic": o, "flashlight": bool(row.get("flashlight", false))}
             gun_attachments = att_clean
         difficulty = clampi(int(cfg.get_value("mission", "difficulty", difficulty)), 0, DIFF_PLAN.size() - 1)
         level_variant = clampi(int(cfg.get_value("mission", "level_variant", level_variant)), 0, VARIANT_NAMES.size() - 1)
