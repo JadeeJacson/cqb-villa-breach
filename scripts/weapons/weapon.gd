@@ -10,7 +10,13 @@ extends Node3D
 ## 不写 class_name（headless 的全局类表可能没更新），跨文件一律 preload
 const GunKit = preload("res://scripts/weapons/gun_kit.gd")
 const M870Model = preload("res://scripts/weapons/m870_model.gd")
+## m490 折转铰链的进度→角度纯函数（scripts/fps/shotgun/m490_break_present.gd）
+const M490BreakPresent = preload("res://scripts/fps/shotgun/m490_break_present.gd")
 var _m870: Node3D
+## m490 折转枢轴（_build_model 里重挂两管+护木），换弹时由 m490_break_present 驱动
+var _break_pivot: Node3D
+var _break_spent := 0          ## 换弹开始时已击发的壳数（开铰时一次抛出）
+var _break_ejected := false
 ## Dedicated M870 director owns action time only. Inventory/readiness stay here.
 var m870_managed := false
 var m870_reload_request := Callable()
@@ -168,6 +174,23 @@ func _build_model() -> void:
     GunKit.build(data.model_kind, _model)
     # 配件件在锚点之前挂：装了抑制器之后，"看得见的那截前端"就是抑制器口
     GunKit.build_accessories(bool(data.suppressed), _model, data.model_kind)
+    # D2 折转双管（m490）：把两根管与前护木重挂到铰链枢轴下（reparent 保全局变换，
+    # 位置差全保留）—— 换弹时枢轴按 m490_break_present 开合，折转语义的结构件
+    # gun_kit 早已登记（hinge_m490 / tube_m490_l / tube_m490_r / forewood_m490）。
+    # 弹药与时机权威不动（_finish_reload），机只管动作与抛壳时刻。
+    if data.id == "m490":
+        var hinge_block := _model.get_node_or_null("hinge_m490") as Node3D
+        if hinge_block != null:
+            _break_pivot = Node3D.new()
+            _break_pivot.name = "M490_HingePivot"
+            _model.add_child(_break_pivot)
+            _break_pivot.global_transform = hinge_block.global_transform
+            for part in ["tube_m490_l", "tube_m490_r", "forewood_m490"]:
+                var barrel := _model.get_node_or_null(part) as Node3D
+                if barrel != null:
+                    barrel.reparent(_break_pivot)
+        else:
+            push_warning("GunKit: m490 缺 hinge_m490 零件，折转呈现退化为通用低头")
 
     # 枪口节点（火光/曳光起点）：必须贴在看得见的那截枪管末端上，
     # 火光浮在枪口前面十几厘米，玩家一眼就觉得那是贴上去的特效而不是枪在响。
@@ -477,6 +500,9 @@ func start_reload() -> void:
     is_reloading = true
     _reload_timer = data.reload_time
     _slide_sound_done = false
+    if data.id == "m490":
+        _break_spent = data.mag_size - ammo_in_mag
+        _break_ejected = false
     AudioManager.play_2d("reload_click", -12.0)
 
 
@@ -525,8 +551,19 @@ func update(delta: float, ads_amount: float, is_current: bool) -> void:
         if not _slide_sound_done and _reload_timer < data.reload_time * 0.45:
             _slide_sound_done = true
             AudioManager.play_2d("reload_slide", -12.0)
+        if _break_pivot != null:
+            # D2 折转呈现：铰链开（25%）→ 抛空壳一次 → 保持 → 合拢（75%→100%）。
+            # 开铰时枪口上翘是折转的真实几何；弹药结算仍走下面的 _finish_reload。
+            var progress: float = 1.0 - maxf(_reload_timer, 0.0) / maxf(data.reload_time, 0.001)
+            _break_pivot.rotation.x = M490BreakPresent.angle(progress)
+            if M490BreakPresent.should_eject(progress, _break_ejected):
+                _break_ejected = true
+                for i in _break_spent:
+                    Effects.eject_casing(_port.global_position, -_port.global_basis.y, true)
         if _reload_timer <= 0.0:
             _finish_reload()
+            if _break_pivot != null:
+                _break_pivot.rotation.x = 0.0   # 合拢归位不欠帧（finish 当帧就封口）
 
     if not is_current or m870_managed:
         return

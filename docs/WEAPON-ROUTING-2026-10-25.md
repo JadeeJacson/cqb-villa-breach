@@ -12,7 +12,7 @@
 | ar_longrail | rifle | **AR 专属**：`fps_ar_profile` + snapshot 换弹 + 上膛（`ar_needs_charge`） | 上膛 ✓ | — |
 | cs01 | rifle | **CS01 专属**：`fps_cs01_profile` + snapshot 换弹 + 上膛（`cs01_needs_charge`） | 上膛 ✓ | — |
 | m870 | shotgun | **M870 专属**：`m870_fps_director`（泵动机、管式装填、72° 视图）——2026-10-25 起生产默认 | 泵动 ✓ 管式 ✓ | 不可换弹中途取消语义见 machine |
-| m490 | sawed | AK 回退（占位） | ✗ | **显式不适用**：锯短管双管语义未实现，不冒充泵动 |
+| m490 | sawed | 回退视图 + **折转双管呈现机**（2026-10-25：换弹走铰链开→抛空壳→合拢，`m490_break_present`，弹药结算仍整匣制；`m490_break` 套件 13 项） | 折转 ✓（呈现层） | **显式不适用**：专属手臂模型未做，暂用回退几何呈现 |
 | vk9 | smg | AK 回退（占位） | ✗ | **显式不适用**：SMG 手部管线未实现（`fps/smg/` 只有资产适配器） |
 | p17 | pistol | 手枪视图 + `PistolProfile` | ✓（滑套） | — |
 | ir40 | launcher | AK 回退（占位） | ✗ | **显式不适用**：肩射发射器动作未实现；低致命弹道与迫降规则不受影响 |

@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SPECS = {
     "m870_action_machine": ("verify_m870_action_machine.gd", 30, 60, r"M870_ACTION_DONE checks=(\d+) failed=(\d+)"),
     "m870_fps_arms": ("verify_m870_fps_arms.tscn", 120, 1000, r"M870_FPS_ARMS_DONE checks=(\d+) failed=(\d+)"),
+    "m490_break": ("verify_m490_break.tscn", 60, 11, r"\[M490-BREAK\] checks=(\d+) failed=(\d+)"),
     "tactical_replay": ("villa_round2/verify_tactical_replay.tscn", 180, 90, r"\[TACTICAL-REPLAY-DONE\] checks=(\d+) failures=(\d+)"),
     "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
