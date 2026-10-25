@@ -58,6 +58,17 @@ func _ready() -> void:
     # 反向诊断口：--no-cull 把 main.gd 默认开的剔除关回去，做剔除收益的 A/B
     if "--no-cull" in OS.get_cmdline_user_args():
         get_viewport().use_occlusion_culling = false
+    # --no-shadows：关掉全部阴影，量「draw call 里影子 pass 占多少」——
+    # 40764 draw ≫ 3049 个 MeshInstance，差额的嫌疑人就是逐灯阴影重渲染
+    if "--no-shadows" in OS.get_cmdline_user_args():
+        _kill_shadows.call_deferred(self)
+
+
+static func _kill_shadows(from: Node) -> void:
+    # 等一帧让关卡建完（PerfProbe 在 main._ready 里创建时关卡刚成型，灯已就位即可）
+    await from.get_tree().process_frame
+    for l in from.get_tree().current_scene.find_children("*", "Light3D", true, false):
+        (l as Light3D).shadow_enabled = false
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

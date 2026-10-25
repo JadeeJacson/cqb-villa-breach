@@ -31,4 +31,9 @@ static func apply(root: Node3D) -> Node:
     var lease:=ShadowLease.new()
     lease.name="M1ShadowQualityLease"
     root.add_child(lease)
+    # 影子预算（2026-10-25）：灯照常亮，只让最近的几盏投影 —— 38566/40764 个
+    # draw 是阴影 pass（--no-shadows 实测），这里是对它的常驻回应。
+    var budget: Node = load("res://scripts/world/shadow_budget.gd").new()
+    budget.name="ShadowBudget"
+    root.add_child(budget)
     return lease
