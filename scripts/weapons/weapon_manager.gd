@@ -102,8 +102,11 @@ func _attach_director() -> void:
         d.on_weapon_changed()
     else:
         d.queue_free()
-    # Keep old model-only lab reproducible. New hand pipeline is opt-in while WIP.
-    if OS.get_environment("CQB_M870_FPS") == "1":
+    # D2 精选武器推广（2026-10-25）：M870 泵动手部管线从「实验 opt-in」转生产默认——
+    # 模块自带 id 自寻槽、无 m870 自动放弃（setup 返回 false），双导演共存已被
+    # m870 套件与实验室流程长期验证（m870_action_machine 60/0、m870_fps_arms 1732/0）。
+    # CQB_M870_FPS=0 保留为观感 A/B 逃生口（=1 旧语义视为多余但仍兼容）。
+    if OS.get_environment("CQB_M870_FPS") != "0":
         var shotgun = M870Director.new()
         add_child(shotgun)
         if shotgun.setup(self,_player,vm):

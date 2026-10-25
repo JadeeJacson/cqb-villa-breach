@@ -1,0 +1,38 @@
+# 武器×动作×配件 生产路由检查表（D2 推广切片）
+
+更新：2026-10-25。这是 D2「精选武器推广」的现状账：每把枪在生产第一人称
+管线里走哪条视图/动作路径、哪些能力显式不适用。候选实验开关的语义一并记录。
+不替代各模块验收记录；模型实验室通过 ≠ 生产通过。
+
+## 生产路由矩阵（fps_director / weapon_manager 实际行为）
+
+| 武器 id | model_kind | 生产第一人称路径 | 泵动/管式/上膛 | 显式不适用 |
+| --- | --- | --- | --- | --- |
+| ar15 | rifle | AK V4 视图 + `Profiles.ak()`（容量/射速/换弹倍速按 data 覆盖） | 上膛语义无 | — |
+| ar_longrail | rifle | **AR 专属**：`fps_ar_profile` + snapshot 换弹 + 上膛（`ar_needs_charge`） | 上膛 ✓ | — |
+| cs01 | rifle | **CS01 专属**：`fps_cs01_profile` + snapshot 换弹 + 上膛（`cs01_needs_charge`） | 上膛 ✓ | — |
+| m870 | shotgun | **M870 专属**：`m870_fps_director`（泵动机、管式装填、72° 视图）——2026-10-25 起生产默认 | 泵动 ✓ 管式 ✓ | 不可换弹中途取消语义见 machine |
+| m490 | sawed | AK 回退（占位） | ✗ | **显式不适用**：锯短管双管语义未实现，不冒充泵动 |
+| vk9 | smg | AK 回退（占位） | ✗ | **显式不适用**：SMG 手部管线未实现（`fps/smg/` 只有资产适配器） |
+| p17 | pistol | 手枪视图 + `PistolProfile` | ✓（滑套） | — |
+| ir40 | launcher | AK 回退（占位） | ✗ | **显式不适用**：肩射发射器动作未实现；低致命弹道与迫降规则不受影响 |
+| 匕首 | knife | 刀视图 + `KnifeProfile` | — | — |
+
+## 推广状态账（D2 口径）
+
+- **已推广到生产默认**：AR 长导轨、CS01（snapshot 换弹管线，随 director 按 id 路由）；
+  **M870 泵动管线（本轮，2026-10-25）**——此前挂在 `CQB_M870_FPS=1` 实验开关后，
+  现为生产默认，模块按 `data.id=="m870"` 自寻槽、无此枪自动放弃。
+- **显式回退（AK 档案 + data 覆盖）**：ar15（制作人实机验收过的默认，契约断言钉着，不动）、
+  m490、vk9、ir40。回退不冒充专枪动作。
+- **实验开关现状**：`CQB_AR_FPS`/`CQB_CS01_FPS` 只在无存档解锁时强塞候选枪（Draft 兼容），
+  与生产路由并行无害；`CQB_M870_FPS=0` 是 M870 观感 A/B 逃生口。
+- **配件**：抑制器按 `apply_loadout` 能力表装配（能装的才装得上）；
+  瞄具 `cs01`/`ar_longrail` 固定红点（自带镜片光学），其余走 `GameState.optic`。
+  每枪配件保存（D3）未实现，不在本表范围。
+
+## 回归锚点
+
+m870_action_machine 60/0、m870_fps_arms 1732/0、fps_ak 81127/0、
+fps_reload/fps_reload_v4 4172/0、foundation 110/0、mission_launch 57/0、
+verify 820/0（全量 36 套件 0 失败，`_scratch/regress/goal-all-final`）。

@@ -4133,8 +4133,21 @@ func _check_native_reload(d, wm) -> void:
 
 func _check_optic(p: Node3D) -> void:
     var wm = p.get("weapon_mgr")
-    var guns := _firearms(wm)
-    _ok(guns.size() == 3, "光学和换弹严格覆盖三支枪，不含刀槽")
+    # D2 推广（2026-10-25）后 m870 由专属泵动导演接管（m870_managed=true，弹匣制语义
+    # 对管式装填本就不适用）——本块量的是「回退路径」的光学与换弹几何，只覆盖
+    # 未被专属导演接管的枪；m870 自己的光学/泵动/装填由 m870 套件覆盖
+    # （m870_action_machine 60/0 + m870_fps_arms 1732/0）。这里把「接管确实发生」
+    # 钉成正向断言，防止推广被静默回退。
+    var shotgun_managed := false
+    for w: Weapon in wm.get("weapons"):
+        if w.data.id == "m870":
+            shotgun_managed = bool(w.get("m870_managed"))
+    _ok(shotgun_managed, "M870 已由专属泵动导演接管（D2 推广生效，m870_managed=true）")
+    var guns: Array[Weapon] = []
+    for w: Weapon in _firearms(wm):
+        if not bool(w.get("m870_managed")):
+            guns.append(w)
+    _ok(guns.size() == 2, "回退路径严格覆盖两支枪（步枪+手枪；霰弹走专属导演），不含刀槽")
     var hollow := 0
     var on_axis := 0
     var tip_gap_max := 0.0
@@ -4227,7 +4240,7 @@ func _check_optic(p: Node3D) -> void:
         "开镜到位：托管点在真实镜片；回退二维红点钉在屏幕正中（离 %s 偏 %.2fpx），且 2D 绘制不随枪晃" % [center, dot_c.distance_to(center)])
     # 换弹时枪不能整把滑出画面。腰射本来就有一半枪身在框外（握把垂在底部边缘下面），
     # 所以量的不是"绝对在框内"，而是三件事：枪口确实往下走了、走的幅度别过头、
-    # 枪口与瞄具离屏幕边还得留点余量。三支枪分别量：枪管越长，同一个俯角甩得越低。
+    # 枪口与瞄具离屏幕边还得留点余量。每支回退枪分别量：枪管越长，同一个俯角甩得越低。
     # 必须走 start_reload 而不是直接塞 is_reloading：状态机第一帧看到 _reload_timer 还是 0
     # 会当场收尾，量出来的其实是两次腰射，断言恒真（v46 就是这么"绿"过去的）。
     var rl_guns := 0
@@ -4277,7 +4290,7 @@ func _check_optic(p: Node3D) -> void:
         for m in backup_pool:
             pool.append(int(m))
     _ok(rl_guns == guns.size(),
-        "三支回退枪模都进入换弹并量到中途姿态（托管状态另有专项）（%d/%d）" % [rl_guns, guns.size()])
+        "全部回退枪模都进入换弹并量到中途姿态（托管状态另有专项）（%d/%d）" % [rl_guns, guns.size()])
     _ok(min_dip > 25.0,
         "回退枪模换弹时枪口确实在往下走（最低的一支也低了 %.0fpx）—— 下垂是真的，不是没动" % min_dip)
     _ok(max_extra < 120.0,
