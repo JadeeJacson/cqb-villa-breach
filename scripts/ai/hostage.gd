@@ -26,6 +26,13 @@ const GRAVITY := 18.0
 
 var state := State.TIED
 var hp := HP
+## 噩梦档（vigilant）看守的人质：站立绑缚（人盾要站得住挡枪线）。
+## 必须在 add_child 之前由布点方设置 —— 姿势在 _ready→_build_body 里定型。
+var stand_bound := false
+## 绑定的看守（shield_guard）。活着且人质仍 TIED = "人盾"状态：
+## 玩家开门对视后 1.5s 内不解决看守，看守会执行处决（execute_by）。
+## 看守死亡自动解绑（_on_enemy_died），人质变回普通站立人质照常可救。
+var guard: Node = null
 ## 撤离：目标点 + 是否已被派出去 + 是否已到场
 var exfil := Vector3.ZERO
 var exfil_r := EVAC_ARRIVE
@@ -62,6 +69,25 @@ func _ready() -> void:
     _build_body()
     # 判定框挂到关节上：和敌人、队友同一套，跟姿势走
     Hitboxes.attach(self, _rig)
+    # 看守死了 → 人盾解除，变回普通站立人质（照常可救）。
+    # 挂总线上而不是看守那边回调：看守的死法有很多种（玩家/队友/自己的雷），
+    # 谁杀的不重要，死了就该松绑。
+    EventBus.enemy_died.connect(_on_enemy_died)
+
+
+func _on_enemy_died(enemy: Node) -> void:
+    if enemy == guard:
+        guard = null
+
+
+## 看守处决（噩梦档）：一枪毙命，走 _die 同一条既有判负管线（hostage_died → 任务失败）。
+## 只认绑定的看守 —— 处决是看守专属演出，别的敌人不许借这条入口顺手杀人质。
+func execute_by(g: Node) -> void:
+    if state != State.TIED or g != guard:
+        return
+    # 看守的枪顶着人质后脑开的：与敌人开火同一声（enemy_shot），近距满音量
+    AudioManager.play_3d("enemy_shot", global_position, 0.0, 0.95, 55.0)
+    _die(false, "executed", (g as Node3D).global_position if g is Node3D else global_position)
 
 
 
@@ -239,7 +265,12 @@ func _build_body() -> void:
     # 被绑着：双手绕到背后。这里用 cuffed 姿势（原来是把两条手臂各转 24°，
     # 人其实还是站着的，只是胳膊别在身后）
     _rig.set_pose_named("cuffed")
-    _rig.initialize_hostage()
+    # 跪绑（默认）或站立绑（噩梦档人盾）。蒙眼/束带/判定体积两条线完全一致，
+    # 区别只有膝盖 —— 跪着的挡不住看守，站着的才是活的盾。
+    if stand_bound:
+        _rig.initialize_hostage_standing()
+    else:
+        _rig.initialize_hostage()
 
     var head := _rig.joint("Head")
     # 蒙眼布：一眼看出他不是持枪的人

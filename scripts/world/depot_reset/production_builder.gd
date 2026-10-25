@@ -86,16 +86,21 @@ static func spawn_hostages(root: Node3D,_sd: int) -> int:
     var script = load("res://scripts/ai/hostage.gd")
     if script == null or not script.can_instantiate():
         return -1
-    var count := 0
+    var hostages: Array = []
     for a in Geometry.read_data().anchors:
         if not String(a.id).begins_with("hostage_"):
             continue
         var actor = script.new()
         actor.position = Geometry.v(a.position)+Vector3(0,.06,0)
         actor.name = a.id
+        hostages.append(actor)
+    # 噩梦档：门后站立人盾 + 看守（与别墅同一条 helper/门控）；其余档原地跪绑
+    if bool(GameState.diff_cfg().get("vigilant", false)):
+        load("res://scripts/ai/hostage_guards.gd").arrange(root, hostages,
+            func() -> Node: return load("res://scripts/ai/shield_guard.gd").new())
+    for actor in hostages:
         root.add_child(actor)
-        count += 1
-    return count
+    return hostages.size()
 
 static func spawn_evidence(root: Node3D,_sd: int) -> int:
     var script = load("res://scripts/world/evidence.gd")

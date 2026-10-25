@@ -1050,17 +1050,23 @@ static func enemy_pick(sd: int) -> Array[int]:
 	return indices
 
 
-## 商场三档（休闲 / 标准 / 硬核）：四层结构 + 约 30 个哨位，比旧版（14/18/22）上调。
+## 商场档位表：四层结构 + 约 30 个哨位。2026-10-25 难度重排（删宽松/加噩梦）后按
+## 新三档 +1 档噩梦：人数由 mall_plan 按 DIFF_PLAN.enemies + vigilant 路由。
 const MALL_PLANS := [
 	{"enemies": 20, "marksmen": 3, "rush": 3},
 	{"enemies": 26, "marksmen": 4, "rush": 3},
 	{"enemies": 32, "marksmen": 5, "rush": 4},
+	{"enemies": 38, "marksmen": 6, "rush": 5},
 ]
 
 
 static func mall_plan(plan: Dictionary) -> Dictionary:
 	if plan.is_empty() or not plan.has("enemies"):
 		return MALL_PLANS[1]
+	# 噩梦档显式路由：新表标准 12 / 硬核 14 / 噩梦 16，14 与 16 都会落进 n>=14 那条，
+	# 不加这道门噩梦就只有硬核的人数 —— vigilant 键在，这里就认。
+	if bool(plan.get("vigilant", false)):
+		return MALL_PLANS[3]
 	var n := int(plan["enemies"])
 	if n <= 10:
 		return MALL_PLANS[0]

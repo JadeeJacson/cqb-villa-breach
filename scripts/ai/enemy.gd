@@ -353,6 +353,34 @@ func _tactics_squad() -> bool:
     return _tac() >= GameState.TACTICS_SQUAD
 
 
+## ============================================================
+##  噩梦档警戒行为层（vigilant 门控，2026-10-25）
+## ============================================================
+##  与战术层（enemy_tactics 设置）是两件事：战术层是"怎么打"，这层是"这局有多硬"。
+##  只有 DIFF_PLAN 噩梦行带 vigilant=true；其余档读不到该键，下面每个分支都进不去，
+##  逐字保持老行为 —— 与「标准档 scaled_kind 逐字等价」是同一条契约。
+##  行为清单：开局全警戒（无人背对门）、开局静默减半、警觉垫底与衰减减半、
+##  声音警觉增益 ×hear、瞄住声源 12s（老 1.2s）、据守者不离岗概率归零、
+##  戒备时就近贴掩体、探头节奏加快，外加进攻性闪光（见 _tick_stun）。
+func _vigilant() -> bool:
+    return bool(GameState.diff_cfg().get("vigilant", false))
+
+
+## 本局听觉增益倍率（噩梦行 hear=1.35；其余档 1.0 = 老数值逐字不变）
+func _hear_mult() -> float:
+    return float(GameState.diff_cfg().get("hear", 1.0))
+
+
+## 噩梦档：瞄住声源的时长（秒）。老行为 1.2s 只够"回头看一眼"，
+## 制作人要的是"始终瞄着声音方向、保持谨慎" —— 12s 内没有新信息（新声/看见目标）就缓慢收回。
+const VIGIL_FACE_T := 12.0
+## 噩梦档：据守者听到动静真的离岗去查的概率归零（连巡逻兵都不被枪声引走，
+## 只有表里明写的反应小组例外 —— 见 _may_leave_post 的老语义，这里只收概率不赶人）。
+const VIGIL_HOME_R := 5.5        # 哨位活动半径收紧：7.5 → 5.5，"守在自己区域"的体感来源
+const VIGIL_GRACE := 1.5         # 开局静默减半（3.5s 是给渗透留的；噩梦档只留进门那口气）
+const VIGIL_ALERT_BASE := 25.0   # 开局警觉垫底：一声轻响（≥5 增益）就过 30 起疑线
+
+
 ## 交战内部的姿态。`HOLD` 是"蹲在掩体里不出枪"，`PEEK` 是"探出去打"。
 var _tack := Tack.OPEN
 ## 当前认领的那格掩体与它的顶面高度（米）
@@ -438,8 +466,10 @@ func _ready() -> void:
     EventBus.enemy_died.connect(_on_other_died)
     EventBus.alert_share.connect(_on_alert_share)
     EventBus.run_started.connect(func() -> void:
-        _grace = OPENING_GRACE
-        alertness = 0.0
+        _grace = VIGIL_GRACE if _vigilant() else OPENING_GRACE
+        # 噩梦档垫底警觉：不是"已被惊动"（不触发状态切换），是阈值更近 ——
+        # 任何一声轻响就跨过 30 起疑线。其余档逐字 0.0。
+        alertness = VIGIL_ALERT_BASE if _vigilant() else 0.0
         morale = MORALE["start"]
     )
 
@@ -582,8 +612,9 @@ func _physics_process(delta: float) -> void:
     if _grace > 0.0:
         _grace = maxf(0.0, _grace - delta)
 
-    # 警觉值随时间回落：没人再出声，慢慢放回巡逻
-    alertness = maxf(0.0, alertness - delta * 2.6)
+    # 警觉值随时间回落：没人再出声，慢慢放回巡逻。
+    # 噩梦档回落减半（"始终保持谨慎"）：同样一声枪响，老档 38 秒忘干净，噩梦档 77 秒还端着枪。
+    alertness = maxf(0.0, alertness - delta * (1.3 if _vigilant() else 2.6))
     if _face_timer > 0.0:
         _face_timer -= delta
         var to_f := _face_pos - global_position
@@ -739,7 +770,8 @@ func _on_heard(pos: Vector3, radius: float, kind: StringName, source: Node) -> v
     if d > radius:
         return
     var closeness := clampf(1.0 - d / maxf(radius, 0.001), 0.0, 1.0)
-    alertness = clampf(alertness + SoundBus.alert_gain(kind) * (0.45 + 0.55 * closeness), 0.0, 100.0)
+    # 噩梦档听觉灵敏：同样的声音事件按 hear 倍率放大警觉增益（其余档 ×1.0 逐字不变）
+    alertness = clampf(alertness + SoundBus.alert_gain(kind) * (0.45 + 0.55 * closeness) * _hear_mult(), 0.0, 100.0)
     if kind == SoundBus.GUNSHOT or kind == SoundBus.GUNSHOT_SUPPRESSED:
         _player_fired_timer = 5.0
     # 玩家喊「警察！放下武器！」：听得见就得掉士气，这是招降而不是暴露位置
@@ -852,7 +884,8 @@ func _setup_post() -> void:
         var to := d - h
         home_yaw = atan2(to.x, to.z) + PI     # 与 `_face_timer` 那条同一套角度约定
     # 用坐标哈希而不是 randf()：抽全局随机流会重洗整局布点（档案里那条坑）。
-    if int(hash("%s|%d" % [str(h), GameState.mission])) % 100 < LOOSE_PCT:
+    # 噩梦档无人松懈：门后做事的"意外感"是留给低难度的渗透空间，这档全员枪口对门。
+    if not _vigilant() and int(hash("%s|%d" % [str(h), GameState.mission])) % 100 < LOOSE_PCT:
         stance = "loose"
         home_yaw += PI                # 背对门
     rotation.y = home_yaw
@@ -898,7 +931,8 @@ func _react_to_sound(pos: Vector3, kind: StringName) -> void:
     # 离得远就只转身戒备，原地不动；离得近才真的过去查。
     # 而"过去查"能查多远是个体差异：少数个体会离开自家区域（小概率被枪声引走），
     # 大多数仍被夹在哨位附近 —— 制作者要的正是这个分布。
-    var reach := ROAM_R if randf() < ROAM_CHANCE else HOME_R
+    # 噩梦档：离岗概率归零（听见动静 ≠ 去找，谁都不沉不住气）、哨位半径收紧。
+    var reach := ROAM_R if (not _vigilant() and randf() < ROAM_CHANCE) else (VIGIL_HOME_R if _vigilant() else HOME_R)
     var at := _anchored(pos, reach) \
         if global_position.distance_to(pos) <= hear_move_r(float(_perc()["hear"])) else global_position
     # 破门/爆炸这种动静，直接进戒备状态并把枪口对准声源
@@ -911,7 +945,9 @@ func _react_to_sound(pos: Vector3, kind: StringName) -> void:
         elif state == State.PATROL or state == State.SUSPICIOUS:
             _alert_to(at)
         _face_pos = pos          # 枪口指向真实声源，哪怕人不走过去
-        _face_timer = 1.2
+        # 噩梦档"始终瞄着声音方向"：老 1.2s 只够回头看一眼，噩梦档钉住 12s，
+        # 直到新信息（新声源/看见目标）覆盖它
+        _face_timer = VIGIL_FACE_T if _vigilant() else 1.2
     elif alertness >= 30.0:
         _alert_to(at)
 
@@ -926,8 +962,69 @@ func _enter_alert(pos: Vector3) -> void:
     # 据守者不发导航目标：他原地举枪、朝声源方向缓步扫视（`_tick_alert` 只在 _nav_active 时才走）
     if _may_leave_post():
         _nav_to(pos)
+    elif _vigilant_cover(pos):
+        # 噩梦档"始终保持在掩体周围"：被惊动的据守者就近挑一格**挡得住声源方向**的掩体贴过去，
+        # 而不是站在原地当靶子。贴不到（附近没有格/都被人认领）就维持老的原地举枪。
+        _nav_to(pos)
     if randf() < 0.5:
         AudioManager.play_3d("voice_contact", global_position, -8.0, randf_range(0.95, 1.05), 20.0)
+
+
+## 噩梦档戒备贴掩体：以声源为威胁方向挑一格掩体（夹在哨位半径内），挑不到返回 false。
+## 单独成函数是因为 _enter_alert 的老语义（据守者绝不动窝）在其余档逐字保留。
+func _vigilant_cover(pos: Vector3) -> bool:
+    if not _vigilant() or not _tactics_cover() or kind == Kind.RUSH or behavior == "rush":
+        return false
+    var pick := _pick_cover_threat(pos)
+    if pick.is_empty():
+        return false
+    var cp: Node3D = pick["cp"]
+    var at := _anchored(cp.global_position, VIGIL_HOME_R)
+    if at.distance_to(cp.global_position) > 0.5:
+        return false          # 这格在哨位圈外，过去等于离岗 —— 不许
+    _cover_cp = cp
+    _cover_h = float(pick["h"])
+    _cover_ref_pos = pos
+    _cover_hold = 0.0
+    _tack = Tack.TO_COVER
+    _claim(cp)
+    cover_uses += 1
+    _nav_to(cp.global_position)
+    return true
+
+
+## 与 _pick_cover 同一套判据，但威胁方向用声源（不是交战目标）：戒备时人还没露面，
+## 挡得住"声音来的那个方向"就是好掩体。挑不出来回空表，调用方维持老行为。
+func _pick_cover_threat(from_pos: Vector3) -> Dictionary:
+    var best: Dictionary = {}
+    var best_score := -1e9
+    var eye := from_pos + Vector3.UP * 1.55
+    for c in get_tree().get_nodes_in_group("cover_points"):
+        var cp := c as Node3D
+        if cp == null:
+            continue
+        Cover.ensure_surveyed(cp)
+        if not bool(cp.get_meta(Cover.M_USABLE, false)):
+            continue
+        var h := float(cp.get_meta(Cover.M_BLOCK_H, 0.0))
+        if not cover_allowed(kind, behavior, h):
+            continue
+        if absf(cp.global_position.y - global_position.y) > Cover.COVER_FLOOR:
+            continue
+        var d_self := Vector2(cp.global_position.x - global_position.x,
+                cp.global_position.z - global_position.z).length()
+        if d_self > VIGIL_HOME_R:
+            continue            # 只看哨位圈内的格子：贴掩体不许变成离岗
+        var occ := _occlusion(cp.global_position, eye)
+        if occ <= 0.0:
+            continue
+        var score := occ * 2.4 - d_self * 0.12
+        if _claimed(cp):
+            score -= 0.9
+        if score > best_score:
+            best_score = score
+            best = {"cp": cp, "h": h, "score": score}
+    return best
 
 
 func _on_explosion(pos: Vector3, is_flash: bool) -> void:
@@ -1199,6 +1296,8 @@ func _tick_combat(delta: float) -> void:
         _tick_firing(delta)
     # 打不到就逼出来
     _tick_flush(delta)
+    # 噩梦档：他在掩体后蹦来蹦去咬不死 → 朝他面前扔闪光（vigilant 门控，其余档直接返回）
+    _tick_stun(delta)
     # 战术层每帧走一遍计时器与蹲/探的连续量（决策仍按下面 _reposition_cd 的拍子）
     _tick_tack(delta)
 
@@ -1272,6 +1371,93 @@ func flush_opportunity(at_p: Vector3) -> bool:
     if not flush_gate(_sees_point(at_p), global_position.distance_to(at_p), 0.0):
         return false
     return flush_clear(global_position, at_p, _friend_positions(), _hostage_positions())
+
+
+# --- 噩梦档：进攻性闪光（vigilant 门控）---
+## 与逼掩体（frag）互补的一手：frag 治"他蹲死不动"，闪光治"他在掩体间蹦、探头节奏咬不死"。
+## 扔完趁玩家白屏推进（推进本身走正常 COMBAT 移动决策，不新开逻辑）。
+## 公平性三件：前摇喊话 0.9s（听得见就来得及闭眼/反打）、全局冷却 10s（不会被连闪白屏到死局）、
+## 落点安全门（同伙 4.5m 内不扔 —— 闪光不认敌我）。全程无 randf：触发是纯条件，不扰动布点流。
+const STUN_CD := 24.0            # 单人两次进攻闪光的最小间隔
+const STUN_GLOBAL_CD := 10.0     # 全场任意两人扔闪光的最小间隔（玩家侧"约每 10s 最多一次"）
+const STUN_MIN_D := 4.5
+const STUN_MAX_D := 13.0
+const STUN_TELEGRAPH := 0.9      # 前摇喊话窗口
+const STUN_FRIEND_R := 6.0       # 落点这么近有同伙就不扔（致盲不认敌我；敌侧致盲半径 9.5，取 6 折中：贴脸必护、远端面向偶发误闪是真实战术的一部分）
+const STUN_STILL_T := 1.5        # 触发门要连续开着这么久才动手（防一帧 LOS 抖动就扔）
+const STUN_FUSE := 1.7           # 与 throwable.gd 的闪光引信一致
+## 整局统计：扔了几发进攻闪、被安全门拦几次（回归读这两个数证明这套逻辑真在跑）
+static var stun_throws := 0
+static var stun_refused := 0
+static var _stun_global_cd := 0.0     # 全场共享的冷却（Time.get_ticks_msec 口径）
+var _stun_cd := 0.0
+var _stun_open := 0.0
+var _stun_windup := 0.0
+
+## 触发门（纯函数）：看不见他（他在掩体后）+ 距离带 + 冷却好。
+## 与 flush_gate 的关键差异：**不要求他静止** —— 他正在掩体间移动/探头才是闪光的甜点区。
+static func stun_gate(has_los: bool, dist: float, cd_left: float, global_cd_left: float) -> bool:
+    return not has_los and dist >= STUN_MIN_D and dist <= STUN_MAX_D \
+        and cd_left <= 0.0 and global_cd_left <= 0.0
+
+## 落点安全门：落点附近有同伙就不扔。闪光弹炸不开墙，弹道采样省了，只看落点半径。
+static func stun_clear(at_p: Vector3, friends: Array) -> bool:
+    for f in friends:
+        if at_p.distance_to(f as Vector3) < STUN_FRIEND_R:
+            return false
+    return true
+
+func _tick_stun(delta: float) -> void:
+    if not _vigilant() or is_dead:
+        return
+    _stun_cd = maxf(0.0, _stun_cd - delta)
+    # 喊过"闪光"了：前摇走完就撒手（这段玩家可以闭眼跑位、可以反打投手）
+    if _stun_windup > 0.0:
+        _stun_windup -= delta
+        if _stun_windup <= 0.0:
+            _release_stun()
+        return
+    var t := _tgt()
+    if not (t is Player) or kind == Kind.RUSH or behavior == "rush":
+        _stun_open = 0.0
+        return
+    var d := global_position.distance_to(t.global_position)
+    var now := float(Time.get_ticks_msec()) / 1000.0
+    if not stun_gate(_has_los, d, _stun_cd, _stun_global_cd - now):
+        _stun_open = 0.0
+        return
+    _stun_open += delta
+    if _stun_open < STUN_STILL_T:
+        return
+    _stun_open = 0.0
+    # 落点=他最后露面的位置外推半秒（人看不见，扔的是"他将要探出来的地方"）
+    var at: Vector3 = _last_seen_pos + _last_seen_vel * 0.5 if _last_seen_valid else t.global_position
+    if not stun_clear(at, _friend_positions()):
+        stun_refused += 1
+        _stun_cd = STUN_CD * 0.5
+        return
+    stun_throws += 1
+    _stun_cd = STUN_CD
+    _stun_global_cd = now + STUN_GLOBAL_CD
+    _stun_windup = STUN_TELEGRAPH
+    AudioManager.play_3d("voice_contact", global_position, -6.0, float(KIND_CFG[kind]["voice_pitch"]), 26.0)
+    SoundBus.ping(global_position, SoundBus.SHOUT, 1.0, self)
+
+func _release_stun() -> void:
+    var t := _tgt()
+    if t == null or not is_instance_valid(t):
+        return
+    var at: Vector3 = _last_seen_pos + _last_seen_vel * 0.5 if _last_seen_valid else t.global_position
+    var h := Vector3(at.x - global_position.x, 0.0, at.z - global_position.z)
+    if h.length_squared() < 0.2:
+        return
+    var dir_h := h.normalized()
+    var tb := Throwable.new()
+    tb.kind = "flash"
+    tb.instigator = self
+    tb.launch_dir = dir_h * clampf(h.length() / STUN_FUSE, 3.0, 9.0) + Vector3.UP * 2.4
+    Effects.root().add_child(tb)
+    tb.global_position = global_position + Vector3(0, 1.5, 0) + dir_h * 0.45
 
 
 ## "这个点上的身体我看得见于吗"：与 _can_see_node 同一条射线，只是终点是坐标而不是节点
@@ -1696,6 +1882,10 @@ func _next_peek_cd() -> float:
             lo *= 0.7
         elif _role == Role.FLANK:
             lo *= 1.5
+    # 噩梦档"丰富的掩体动作"：探头节奏整体加快三成 —— 探得更勤、蹲得更活，
+    # 玩家读到的就是"这人一直在掩体后动"。其余档数值逐字不变。
+    if _vigilant():
+        lo *= 0.7
     return randf_range(maxf(0.15, lo * 0.6), lo)
 
 
@@ -2277,7 +2467,7 @@ func _tick_weapon_pickup(delta: float) -> void:
                     return
                 action.target_goal = snapped
                 _nav_to(snapped)
-            _move(1.05, delta)
+            _move(1.55, delta)
             if global_position.distance_to(action.last_position) < .002:
                 action.stuck_time += delta
             else:

@@ -68,6 +68,9 @@ var restraint=Restraint.new()
 var pickup=WeaponPickup.new()
 var tactical=TacticalAction.new()
 var death_handoff=DeathHandoff.new()
+## 最后一枪交给布娃娃的冲量（N·s）。躯干原样施加；头/小腿在 death_impact 里
+## 各自乘数后仍有质量帽兜底，不会失控。制作人要求从 2.4 加倍到 4.8。
+const DEATH_IMPULSE_NS:=4.8
 var death_ragdoll:Node
 var death_presenter:Node
 var death_aftermath:Node3D
@@ -90,6 +93,8 @@ func begin_cuff(armed:bool) -> void:
     if restraint.begin_cuff(armed):_capture_restraint()
 func initialize_hostage() -> void:
     restraint.initialize_hostage();_capture_restraint()
+func initialize_hostage_standing() -> void:
+    restraint.initialize_hostage_standing();_capture_restraint()
 func rescue_hostage() -> void:restraint.rescue_hostage()
 func cancel_restraint() -> void:restraint.interrupt()
 func begin_door_transition(side:float) -> bool:return tactical.begin_threshold(side)
@@ -160,7 +165,7 @@ func present_death(hit_position:Vector3,hit_direction:Vector3,part:String,is_hea
     if is_instance_valid(death_presenter) and death_presenter.started:return true
     if not hit_position.is_finite() or not hit_direction.is_finite():return false
     var direction:=hit_direction.normalized() if hit_direction.length_squared()>.000001 else -global_basis.z
-    var handoff:=make_death_handoff(hit_position,direction,2.4,part,is_head,seed)
+    var handoff:=make_death_handoff(hit_position,direction,DEATH_IMPULSE_NS,part,is_head,seed)
     var body:=get_parent() as CharacterBody3D
     var root_velocity:Vector3=body.velocity if body!=null else Vector3.ZERO
     var failure:=_ensure_death_presenter()
@@ -169,7 +174,7 @@ func present_death(hit_position:Vector3,hit_direction:Vector3,part:String,is_hea
         push_warning("Production ragdoll setup rejected: "+failure+" scale="+scale_detail)
         return false
     var context:Dictionary={
-        "velocity":root_velocity,"position":hit_position,"impulse":direction*2.4,
+        "velocity":root_velocity,"position":hit_position,"impulse":direction*DEATH_IMPULSE_NS,
         "part":"head" if is_head else part,"seed":seed,"variation":true,
         "bone_motion":_ragdoll_motion(handoff.get("bone_motion",{}),root_velocity,handoff.get("bone_angular_motion",{}))}
     if blast_origin is Vector3 and blast_origin.is_finite():
@@ -565,6 +570,11 @@ func drop_visual_weapon(legacy:Node3D) -> RigidBody3D:
         for i in mesh.mesh.get_surface_count():copy.set_surface_override_material(i,mesh.get_active_material(i))
     var result:=Effects.drop_prop(source)
     result.set_meta("pickup_grip",result.global_transform.affine_inverse()*hand)
+    # Dropped rifles live on their own layer (bit 128): nothing collides with it,
+    # only the player's bullet ray queries it — shooting a gun kicks it away.
+    # Loot scanning also uses the group; eviction by Effects frees it out cleanly.
+    result.collision_layer=128
+    result.add_to_group("dropped_weapons")
     # Surrender rifles are gameplay objects, not a nine-second cosmetic effect.
     # Keep their normal ground physics; only pause cosmetic expiry while owned.
     if get_parent() is Enemy and restraint.mode=="surrender":

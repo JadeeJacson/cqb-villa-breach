@@ -105,8 +105,15 @@ static func spawn_enemies(root:Node3D,sd:int,plan:Dictionary={}) -> int:
 static func make_hostage() -> Hostage:return preload("res://scripts/motel_ring/mission_hostage.gd").new()
 static func spawn_hostages(root:Node3D,_sd:int) -> int:
     var spec:Dictionary=state(root).spec
+    var hostages:Array=[]
     for id in spec.hostages:
-        var h:=make_hostage();h.position=point(root,id)+Vector3.UP*.03;root.add_child(h)
+        var h:=make_hostage();h.position=point(root,id)+Vector3.UP*.03;hostages.append(h)
+    # 噩梦档：门后站立人盾 + 看守（与别墅同一条 helper/门控）；其余档原地跪绑
+    if bool(GameState.diff_cfg().get("vigilant", false)):
+        preload("res://scripts/ai/hostage_guards.gd").arrange(root,hostages,
+            func()->Node:return preload("res://scripts/ai/shield_guard.gd").new())
+    for h in hostages:
+        root.add_child(h)
     return spec.hostages.size()
 static func spawn_evidence(root:Node3D,_sd:int) -> int:
     var spec:Dictionary=state(root).spec

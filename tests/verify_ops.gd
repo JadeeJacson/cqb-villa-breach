@@ -274,17 +274,17 @@ func _check_table() -> void:
         if int(std[i]["count"]) != int(w[i]["count"]) or float(std[i]["at"]) != float(w[i]["at"]):
             same = false
     _ok(same, "标准档波次表逐字等于行动表里写的那份")
-    var relax := Scenarios.scaled_waves(w, GameState.DIFF_PLAN[GameState.DIFF_RELAXED])
+    var night := Scenarios.scaled_waves(w, GameState.DIFF_PLAN[GameState.DIFF_NIGHTMARE])
     var hard := Scenarios.scaled_waves(w, GameState.DIFF_PLAN[GameState.DIFF_HARD])
-    var t_relax: int = 0
     var t_std: int = 0
     var t_hard: int = 0
+    var t_night: int = 0
     for i in w.size():
-        t_relax += int(relax[i]["count"])
         t_std += int(std[i]["count"])
         t_hard += int(hard[i]["count"])
-    _ok(t_relax < t_std and t_std < t_hard,
-            "增援总量随难度递增：宽松 %d < 标准 %d < 硬核 %d" % [t_relax, t_std, t_hard])
+        t_night += int(night[i]["count"])
+    _ok(t_std < t_hard and t_hard < t_night,
+            "增援总量随难度递增：标准 %d < 硬核 %d < 噩梦 %d" % [t_std, t_hard, t_night])
     _ok(t_std >= 10, "标准档增援总量 %d 人，守点局真的有『一直有人来』" % t_std)
 
     # —— 开局人数：清剿逐字等于难度表；守点一半；突袭四分之三

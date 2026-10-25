@@ -1272,15 +1272,15 @@ func _check_scenario_table() -> void:
         if int(std[i]["count"]) != int(w[i]["count"]) or float(std[i]["at"]) != float(w[i]["at"]):
             same = false
     _ok(same, "标准档波次表逐字等于行动表写的那份（%d 波）" % w.size())
-    var t_r := 0
+    var t_n := 0
     var t_h := 0
     for i in w.size():
-        t_r += int(Scenarios.scaled_waves(w, GameState.DIFF_PLAN[GameState.DIFF_RELAXED])[i]["count"])
+        t_n += int(Scenarios.scaled_waves(w, GameState.DIFF_PLAN[GameState.DIFF_NIGHTMARE])[i]["count"])
         t_h += int(Scenarios.scaled_waves(w, GameState.DIFF_PLAN[GameState.DIFF_HARD])[i]["count"])
     var t_s := 0
     for i in w.size():
         t_s += int(std[i]["count"])
-    _ok(t_r < t_s and t_s < t_h, "增援总量随难度递增：%d < %d < %d" % [t_r, t_s, t_h])
+    _ok(t_s < t_h and t_h < t_n, "增援总量随难度递增：%d < %d < %d" % [t_s, t_h, t_n])
     var dstd: Dictionary = GameState.diff_cfg()
     _ok(Scenarios.initial_plan(dstd, 0, Objectives.SWEEP) == dstd, "清剿行开局排布逐字等于 DIFF_PLAN[标准]")
     _ok(int(Scenarios.initial_plan(dstd, 0, Objectives.HOLD)["enemies"]) == 6, "守点局开局只留一半（6 人）")
@@ -2084,11 +2084,11 @@ func _check_mall() -> void:
     # kind_seen > 0 是环境哨兵：40 个种子一次都没抽到 rush 岗的话，下面这条是恒真的空账。
     _ok(kind_clash == 0 and kind_seen > 0,
         "商场 RUSH 兵种只落在 behavior==rush 的岗上（40 个种子共 %d 次，错位 %d 次）" % [kind_seen, kind_clash])
-    _ok(int(MallBuilder.mall_plan(GameState.DIFF_PLAN[0])["enemies"]) == 20
-        and int(MallBuilder.mall_plan(GameState.DIFF_PLAN[1])["enemies"]) == 26
-        and int(MallBuilder.mall_plan(GameState.DIFF_PLAN[2])["enemies"]) == 32
+    _ok(int(MallBuilder.mall_plan(GameState.DIFF_PLAN[0])["enemies"]) == 26
+        and int(MallBuilder.mall_plan(GameState.DIFF_PLAN[1])["enemies"]) == 32
+        and int(MallBuilder.mall_plan(GameState.DIFF_PLAN[2])["enemies"]) == 38
         and int(MallBuilder.mall_plan({})["enemies"]) == 26,
-        "商场三档人数 20/26/32 随难度走（2026-10-13 四层重构后上调）")
+        "商场人数 26/32/38 随难度走（2026-10-25 难度重排：标准 12/硬核 14/噩梦 16 + vigilant 直达第 4 档）")
     _ok(hold_total >= 3 and hold_ok >= 1, "后仓/影院深处 %d 名敌人中至少 1 名是 hold（实际 %d 名）" % [hold_total, hold_ok])
 
     # 2026-10-13 新商场没有旧扶梯：两道北主梯 + 两道三段消防梯，共 8 段逐一双向验证。
@@ -2785,10 +2785,10 @@ func _check_difficulty() -> void:
     var d2: Dictionary = GameState.DIFF_PLAN[2]
     _ok(int(d0["enemies"]) < int(d1["enemies"]) and int(d1["enemies"]) < int(d2["enemies"]),
         "人数随难度单调上升（%d / %d / %d）" % [int(d0["enemies"]), int(d1["enemies"]), int(d2["enemies"])])
-    _ok(int(d1["enemies"]) == LevelBuilder.ENEMY_COUNT and int(d1["marksmen"]) == 2 and int(d1["rush"]) == 3,
+    _ok(int(d0["enemies"]) == LevelBuilder.ENEMY_COUNT and int(d0["marksmen"]) == 2 and int(d0["rush"]) == 3,
         "标准档 == 接系统之前的默认排布（12 名 / 2 狙击 / 3 冲锋）")
     var org: Dictionary = Enemy.KIND_CFG[Enemy.Kind.RIFLE]
-    var std: Dictionary = GameState.scaled_kind(org, d1)
+    var std: Dictionary = GameState.scaled_kind(org, d0)
     var std_dmg: Array = std["dmg"]
     var org_dmg: Array = org["dmg"]
     var std_pause: Array = std["pause"]
@@ -2798,23 +2798,38 @@ func _check_difficulty() -> void:
         and is_equal_approx(float(std_dmg[0]), float(org_dmg[0])) \
         and is_equal_approx(float(std_pause[1]), float(org_pause[1])),
         "标准档缩放后逐字等于 KIND_CFG 原表")
-    var hard: Dictionary = GameState.scaled_kind(org, d2)
+    var hard: Dictionary = GameState.scaled_kind(org, d1)
+    var night: Dictionary = GameState.scaled_kind(org, d2)
     var soft: Dictionary = GameState.scaled_kind(org, d0)
     var hard_dmg: Array = hard["dmg"]
     var hard_pause: Array = hard["pause"]
+    var night_dmg: Array = night["dmg"]
+    var night_pause: Array = night["pause"]
     _ok(float(hard["hp"]) > float(org["hp"]) and float(hard_dmg[1]) > float(org_dmg[1]) \
         and float(hard["spread_base"]) < float(org["spread_base"]) \
         and float(hard_pause[0]) < float(org_pause[0]),
         "硬核档：更耐打（TTK 变长）、更疼、更准、连得更急")
-    _ok(float(soft["hp"]) < float(org["hp"]) and float(soft["dmg"][0]) < float(org_dmg[0]) \
-        and float(soft["spread_base"]) > float(org["spread_base"]),
-        "宽松档：血量与伤害双向退让")
+    _ok(float(night["hp"]) > float(hard["hp"]) and float(night_dmg[1]) > float(hard_dmg[1]) \
+        and float(night["spread_base"]) < float(hard["spread_base"]) \
+        and float(night_pause[0]) < float(hard_pause[0]),
+        "噩梦档在硬核之上再进一档（TTK/伤害/散布/节奏全维度）")
+    _ok(soft == std or (is_equal_approx(float(soft["hp"]), float(std["hp"]))),
+        "旧『宽松档退让』已删：最低档就是标准，血量不再向下让")
+    # 噩梦档的行为钥匙只许出现在第 3 行 —— 其余档读不到键才守得住「逐字不变」
+    _ok(bool(d2.get("vigilant", false)) and not d0.has("vigilant") and not d1.has("vigilant"),
+        "vigilant 门控键只在噩梦行")
+    _ok(float(d2.get("hear", 0.0)) > 1.0 and not d0.has("hear") and not d1.has("hear"),
+        "听觉倍率键只在噩梦行（其余档 1.0 = 老数值）")
+    # 存档迁移：旧三档（宽松/标准/硬核）各降一档进新表，宽松玩家并进标准
+    _ok(GameState.difficulty_migrated(0) == 0 and GameState.difficulty_migrated(1) == 0
+        and GameState.difficulty_migrated(2) == 1,
+        "难度重排的读档迁移：宽松→标准、标准→标准、硬核→硬核")
     _ok(is_equal_approx(float(org["hp"]), 100.0), "缩放只出副本，KIND_CFG 原表没被写脏")
 
     # 排布是不是真的跟着难度走：直接问纯函数，不重开一局
     var all_idx: Array = LevelBuilder.enemy_pick(4242)
-    var picked_hard: Array = all_idx.slice(0, int(d2["enemies"]))
-    var plan_hard := LevelBuilder.assign_kinds(picked_hard, d2)
+    var picked_hard: Array = all_idx.slice(0, int(d1["enemies"]))
+    var plan_hard := LevelBuilder.assign_kinds(picked_hard, d1)
     var n_sniper := 0
     var n_rush := 0
     for k in plan_hard.values():
@@ -2825,9 +2840,9 @@ func _check_difficulty() -> void:
     # 旧断言要求"硬核档必须正好 4 名冲锋"，前提同样是"难度=更多人主动冲上来"。
     # 据守改造之后反应小组只有表里那一格，所以钉的是：狙击名额照发、冲锋名额**不超过表里的格数**、
     # 且真发了的话必须发在 rush 岗上（下面那条 sniper_upstairs 与商场版 kind_clash 一起管对齐）。
-    _ok(n_sniper == int(d2["marksmen"]) and n_rush <= 1,
+    _ok(n_sniper == int(d1["marksmen"]) and n_rush <= 1,
         "硬核档多出 %d 名狙击（名额照旧）+ 反应小组至多 1 名（实际 %d 名；旧断言要求固定 %d 名）" % [
-            int(d2["marksmen"]), n_rush, int(d2["rush"])])
+            int(d1["marksmen"]), n_rush, int(d1["rush"])])
     var sniper_upstairs := true
     for idx in plan_hard.keys():
         if int(plan_hard[idx]) == int(Enemy.Kind.MARKSMAN) \
@@ -2841,6 +2856,43 @@ func _check_difficulty() -> void:
     _ok(int(GameState.diff_cfg()["enemies"]) == int(d2["enemies"]), "越界的难度编号被夹到最高档")
     GameState.difficulty = keep
     _ok(GameState.diff_name() == "标准", "本局仍按标准档进行（检查完就还原，不污染后面的步骤）")
+
+    # 噩梦档进攻闪光的触发门（纯函数真值表）：打得着就不扔（那是交火的事）、
+    # 贴脸/超远不扔、冷却没走完不扔；与逼掩体（frag）的关键差异是不要求目标静止。
+    print("[TEST] 噩梦档进攻闪光")
+    _ok(not Enemy.stun_gate(true, 8.0, 0.0, 0.0), "看得见他就不扔闪光（那是开火的事）")
+    _ok(Enemy.stun_gate(false, 8.0, 0.0, 0.0), "看不见 + 距离带内 + 冷却好 → 触发门开")
+    _ok(not Enemy.stun_gate(false, 3.0, 0.0, 0.0) and not Enemy.stun_gate(false, 14.0, 0.0, 0.0),
+        "贴脸（<4.5m）与超远（>13m）都不扔")
+    _ok(not Enemy.stun_gate(false, 8.0, 5.0, 0.0) and not Enemy.stun_gate(false, 8.0, 0.0, 3.0),
+        "个人冷却与全场冷却任一没走完都不扔")
+    _ok(not Enemy.stun_clear(Vector3.ZERO, [Vector3(3.0, 0.0, 0.0)]),
+        "落点 3m 内有同伙 → 安全门拦下")
+    _ok(Enemy.stun_clear(Vector3.ZERO, [Vector3(9.0, 0.0, 0.0)]),
+        "同伙在 9m 外 → 放行")
+
+    # 看守处决的时间轴（纯函数骨架）：前摇 0.5s → 倒计时 1.0s；
+    # 倒计时只在互相可见时推进；致盲在任何相位都整轮作废。
+    print("[TEST] 人质看守处决窗口")
+    var Guard := load("res://scripts/ai/shield_guard.gd")
+    var s1: Array = Guard.exec_step(1, 0.5, 0.25, true, false)
+    _ok(int(s1[0]) == 1 and absf(float(s1[1]) - 0.25) < 0.001 and not bool(s1[2]),
+        "前摇中：时间在走、还没到处决")
+    var s2: Array = Guard.exec_step(1, 0.2, 0.25, true, false)
+    _ok(int(s2[0]) == 2 and absf(float(s2[1]) - 1.0) < 0.001,
+        "前摇走完 → 进入 1.0s 倒计时")
+    var s3: Array = Guard.exec_step(2, 0.6, 0.5, false, false)
+    _ok(int(s3[0]) == 2 and absf(float(s3[1]) - 0.6) < 0.001,
+        "倒计时中互相不可见 → 计时冻结（缩回墙后暂时安全）")
+    var s4: Array = Guard.exec_step(2, 0.4, 0.5, true, false)
+    _ok(bool(s4[2]), "看得见他且计时走穿 → 处决")
+    var s5: Array = Guard.exec_step(2, 0.9, 0.5, true, true)
+    _ok(int(s5[0]) == 0 and float(s5[1]) == 0.0 and not bool(s5[2]),
+        "倒计时中被闪 → 整轮作废（闪光的解法就是这半秒）")
+    var s6: Array = Guard.exec_step(1, 0.3, 0.5, true, true)
+    _ok(int(s6[0]) == 0, "前摇中被闪同样作废")
+    _ok(int(Guard.EXEC_WINDUP * 1000) == 500 and int(Guard.EXEC_WINDOW * 1000) == 1000,
+        "处决窗口 = 0.5s 前摇 + 1.0s 倒计时（制作人 2026-10-25 拍板的口径）")
     # 敌人手雷的安全门：宁可少扔，也不能把人质算进爆风里
     print("[TEST] 逼掩体（敌人手雷）")
     var from_p := Vector3(0.0, 0.0, 0.0)
@@ -2971,6 +3023,7 @@ func _check_running() -> void:
     _check_gun_kit(p)
     _check_gun_select(p)
     _check_magazines()
+    _check_dropped_weapon_loot()
     _check_distant_gunshot()
     _check_avoidance()
     _check_surfaces(p)
@@ -3454,6 +3507,57 @@ func _mag_count(pool: Array, n: int) -> int:
         if int(m) == n:
             c += 1
     return c
+
+
+## 掉落枪械的两条新交互：①走过顺手摸一个散弹匣（每件道具只一次、正被反水敌人
+## 认领的不抢）；②弹道冲量把它打飞（掉落枪在专用层 128，kick 与真实弹道同一入口）。
+func _check_dropped_weapon_loot() -> void:
+    var p := _player() as Player
+    var wm = p.get("weapon_mgr") if p != null else null
+    var w: Weapon = wm.current() if wm != null else null
+    if p == null or w == null or w.data == null or w.data.model_kind == "knife":
+        _ok(false, "补弹/打飞测试要的玩家与手上这把枪不在场上")
+        return
+    var pool: Array = w.get("mags")
+    var pool_backup: Array = pool.duplicate()
+    var mag_backup := int(w.ammo_in_mag)
+    var scene := get_tree().current_scene
+    var prop := RigidBody3D.new()
+    prop.set_meta("pickup_grip", Transform3D.IDENTITY)
+    prop.collision_layer = 128
+    prop.add_to_group("dropped_weapons")
+    scene.add_child(prop)
+    prop.global_position = p.global_position + Vector3(0.4, 0.5, 0.0)
+    p._tick_ammo_loot()
+    var granted: int = int(pool[pool.size() - 1]) if pool.size() > pool_backup.size() else -1
+    _ok(bool(prop.get_meta("ammo_looted", false)) and granted == int(ceil(w.data.mag_size * 0.5)),
+        "走近掉落的枪摸到一个 %d 发散弹匣（半匣，挂到弹药池末尾）" % maxi(granted, 0))
+    p._tick_ammo_loot()
+    _ok(pool.size() == pool_backup.size() + 1,
+        "同一件掉落枪不会反复补弹（ammo_looted 一次性钉死）")
+    var claimed := RigidBody3D.new()
+    claimed.set_meta("pickup_grip", Transform3D.IDENTITY)
+    claimed.set_meta("pickup_owner", 98765)   # 正被反水敌人认领的道具
+    claimed.collision_layer = 128
+    claimed.add_to_group("dropped_weapons")
+    scene.add_child(claimed)
+    claimed.global_position = p.global_position + Vector3(-0.4, 0.5, 0.0)
+    p._tick_ammo_loot()
+    _ok(claimed.get_meta("ammo_looted", false) == false,
+        "反水敌人正要捡回去的枪不被玩家抢走弹匣（pickup_owner 挡住）")
+    var before := claimed.global_position
+    w._kick_dropped_weapon(claimed, Vector3(0, 0, -1), before + Vector3(0.08, 0, 0))
+    await get_tree().physics_frame
+    await get_tree().physics_frame
+    _ok(claimed.linear_velocity.length() > 1.5,
+        "弹道冲量把掉落枪打飞（%.1f m/s，偏心命中还带自旋）" % claimed.linear_velocity.length())
+    claimed.queue_free()
+    prop.queue_free()
+    await get_tree().physics_frame
+    pool.clear()
+    for m in pool_backup:
+        pool.append(int(m))
+    w.ammo_in_mag = mag_backup
 
 
 ## 路线图第五阶段：「枪声远近衰减差异（近处炸耳远处沉闷）」。
@@ -7198,8 +7302,10 @@ func _check_corpse_drop() -> void:
     if Effects._props.is_empty():
         return
     var prop := Effects._props[Effects._props.size() - 1] as RigidBody3D
-    _ok(prop != null and prop.collision_layer == 0 and prop.collision_mask == 1 | Effects.DOOR_LAYER,
-        "这把枪交给物理了：只与地面/墙/门板碰撞（layer 0 所以不挡人），不该留在半空")
+    # 掉落枪挂专用层 128：任何人的碰撞 mask 都不含它（照旧不挡人、照常落地），
+    # 只有玩家弹道射线查询这一层——子弹才能把地上的枪打飞。
+    _ok(prop != null and prop.collision_layer == 128 and prop.collision_mask == 1 | Effects.DOOR_LAYER,
+        "这把枪交给物理了：mask 只与地面/墙/门板碰撞（层 128 无人碰撞所以不挡人），不该留在半空")
     _ok(absf(prop.global_position.y - held_y) < 0.2,
         "脱手点就在原来的持枪高度 %.2fm（不是凭空出现在地板上）" % held_y)
     # 碰撞盒是从网格反算的，网格副本也必须坐在刚体原点上。

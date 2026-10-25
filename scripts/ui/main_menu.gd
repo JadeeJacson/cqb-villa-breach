@@ -791,9 +791,14 @@ func _diff_notes_text() -> String:
     if GameState.mission==3 and not "--legacy-mall" in OS.get_cmdline_user_args():
         return "%d 名嫌犯 · 四层证物撤离 · 敌方血量 ×%.2f、伤害 ×%.2f、散布 ×%.2f、开火间隔 ×%.2f" % [
             int(d.enemies),float(d.hp),float(d.dmg),float(d.spread),float(d.rate)]
-    return "%d 名嫌犯（%d 狙击 + %d 冲锋）· 敌方血量 ×%.2f、伤害 ×%.2f、散布 ×%.2f、开火间隔 ×%.2f" % [
+    var base := "%d 名嫌犯（%d 狙击 + %d 冲锋）· 敌方血量 ×%.2f、伤害 ×%.2f、散布 ×%.2f、开火间隔 ×%.2f" % [
         int(d["enemies"]), int(d["marksmen"]), int(d["rush"]),
         float(d["hp"]), float(d["dmg"]), float(d["spread"]), float(d["rate"])]
+    # 噩梦档的规则变化必须写在脸上：人质看守/处决是新玩法规则，不是数值，
+    # 玩家在开局前就该知道"这个难度的人质不是跪着等救的"
+    if bool(d.get("vigilant", false)):
+        base += "。全员警戒：掩体戒备、闻声锁枪口、守区成组。人质由看守挟持在门后，开门对视 1.5 秒内不解决看守人质就会被处决；他们也会朝你扔闪光"
+    return base
 
 
 ## 三个选枪按钮的文案：只报"这一槽现在是谁 + 下一把还差什么"，门槛原话在下面的说明块里

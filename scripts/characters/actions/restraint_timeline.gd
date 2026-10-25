@@ -39,6 +39,11 @@ func begin_cuff(weapon_in_hand:bool) -> bool:
 func initialize_hostage() -> void:
     mode="tied";clock=0.0;bound=true
     weapon_released=true;release_pending=false
+func initialize_hostage_standing() -> void:
+    # 噩梦档看守的人质（人盾）：绑缚但站立。直接落在 standing_bound 的完成帧，
+    # 不走 rise 时间轴 —— 开局就是这副样子，不是"正在站起来"。
+    mode="standing_bound";clock=RISE_COMPLETE_TIME;bound=true
+    weapon_released=true;release_pending=false
 func rescue_hostage() -> bool:
     if mode!="tied":return false
     mode="rise";clock=0.0

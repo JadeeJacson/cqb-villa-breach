@@ -50,15 +50,32 @@ static func initialize(root: Node3D) -> Dictionary:
     return {"ok":true}
 static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary={}) -> int:
     var spec: Dictionary=root.get_meta("villa_mission_spec")
-    var amount:=mini(int(plan.get("enemies",12)),spec.enemies.size())
+    var anchors: Array=spec.enemies
+    var requested:=int(plan.get("enemies",12))
     # Round-robin floor order guarantees all three floors on every difficulty.
     # No jitter: each authored footprint was checked, and RNG cannot move it into furniture.
+    # 噩梦档（vigilant）人数可超锚点数：同锚点的第二/第三人沿侧向分散 1.5~2.0m
+    # ——「两三人一组、组内分散」的落点；派生点过 navmesh+胶囊，站不住退回锚点原位。
+    # 其余档 amount 仍封顶锚点数，布点逐字不变。
+    var amount:=mini(requested,anchors.size())
+    var vigilant:=bool(plan.get("vigilant", false))
+    if vigilant:
+        amount=requested
     var rng:=RandomNumberGenerator.new();rng.seed=sd
+    var dropped:=0
     for i in amount:
-        var row: Dictionary=spec.enemies[i]
+        var row: Dictionary=anchors[i%anchors.size()]
         var e:=preload("res://scripts/ai/villa_mission_enemy.gd").new()
         e.name="Villa_"+str(i)
-        e.position=point(root,row.anchor)+Vector3.UP*.03
+        var pos:=point(root,row.anchor)+Vector3.UP*.03
+        if i>=anchors.size():
+            # 复用锚点的组员：多方向×多距离采样（0.7~2.0m），全失败宁可不生成也不叠在人身上
+            var spread:=_spread_from(root,pos,rng)
+            if spread==Vector3.INF:
+                dropped+=1
+                continue
+            pos=spread
+        e.position=pos
         e.kind=Enemy.Kind.MARKSMAN if i<int(plan.get("marksmen",2)) else (Enemy.Kind.RUSH if i<int(plan.get("marksmen",2))+int(plan.get("rush",3)) else Enemy.Kind.RIFLE)
         e.behavior=row.get("behavior","hold")
         e.patrol_points=[e.position]
@@ -66,11 +83,44 @@ static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary={}) -> int:
         e.home_yaw=rng.randf_range(-PI,PI)
         e.rotation.y=e.home_yaw
         root.add_child(e)
-    return amount
+    if dropped>0:
+        push_warning("VillaMission: %d 名组员无合法分散点，跳过生成（不叠人）"%dropped)
+    return amount-dropped
+
+## 组内分散的派生点（纯几何 + 局部 rng，不碰全局随机流）：
+## 锚点周围 5 个方向 × 3 档距离采样，navmesh 吸附 + 胶囊占位都过才用；
+## 全部失败返回 INF（调用方跳过生成 —— 叠在队友身上的敌人比少一个敌人更糟）。
+static func _spread_from(root: Node3D, at: Vector3, rng: RandomNumberGenerator) -> Vector3:
+    var dirs: Array[Vector3]=[]
+    for ang in [0.0,72.0,144.0,216.0,288.0]:
+        var r:=deg_to_rad(ang+rng.randf_range(-18.0,18.0))
+        dirs.append(Vector3(sin(r),0,cos(r)))
+    for dist in [1.9,1.4,0.9]:
+        for d in dirs:
+            var cand: Vector3=at+d*dist*rng.randf_range(0.9,1.1)
+            var map:=root.get_world_3d().navigation_map
+            var snap:=NavigationServer3D.map_get_closest_point(map,cand)
+            if Vector2(snap.x-cand.x,snap.z-cand.z).length()>.5 or absf(snap.y-cand.y)>.8:continue
+            var cap:=CapsuleShape3D.new();cap.radius=.34;cap.height=1.8
+            var q:=PhysicsShapeQueryParameters3D.new();q.shape=cap;q.collision_mask=1|4
+            q.transform=Transform3D(Basis.IDENTITY,snap+Vector3.UP*.93)
+            if root.get_world_3d().direct_space_state.intersect_shape(q,1).is_empty():
+                return snap+Vector3.UP*.03
+    return Vector3.INF
 static func spawn_hostages(root: Node3D, _sd: int) -> int:
     var spec: Dictionary=root.get_meta("villa_mission_spec")
+    var hostages: Array=[]
     for id in spec.hostages:
-        var h:=Hostage.new();h.position=point(root,id)+Vector3.UP*.03;root.add_child(h)
+        var h:=Hostage.new();h.position=point(root,id)+Vector3.UP*.03;hostages.append(h)
+    # 噩梦档：人质挪到门后站立成盾、配看守（见 hostage_guards.gd）；
+    # 其余档原地跪绑 —— 两条路径的差别只有这里一个 if，低难度逐字保留旧布点。
+    if bool(GameState.diff_cfg().get("vigilant", false)):
+        var made:=preload("res://scripts/ai/hostage_guards.gd").arrange(root,hostages,
+            func()->Node:return preload("res://scripts/ai/shield_guard.gd").new())
+        if made<hostages.size():
+            push_warning("VillaMission: %d/%d 人质看守未生成（回退布防）"%[made,hostages.size()])
+    for h in hostages:
+        root.add_child(h)
     return spec.hostages.size()
 static func spawn_evidence(root: Node3D, _sd: int) -> int:
     var spec: Dictionary=root.get_meta("villa_mission_spec")

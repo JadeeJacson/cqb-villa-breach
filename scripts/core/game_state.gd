@@ -124,17 +124,26 @@ func cycle_gun(slot: int) -> void:
 # ---- 难度分级：改的是「这局有多硬」，不改的是「怎么打才对」----
 # 只有四项参与缩放：人数、类型比例、敌方 hp（TTK）、伤害/散布/开火节奏。
 # 移动速度与 combat_speed 故意不在表里 —— 那是 V3.1 交火手感的既有标定，动它等于重做冲锋兵的判定。
-const DIFF_RELAXED := 0
-const DIFF_STANDARD := 1
-const DIFF_HARD := 2
-const DIFF_NAMES := ["宽松", "标准", "硬核"]
+# 2026-10-25 制片拍板重排：删「宽松」（制作人实玩确认最低档太软），原标准/硬核各降一档，
+# 新增「噩梦」为最高档 —— 行为全面警戒 + 人质看守人盾处决 + 进攻闪光（见 enemy.gd 的 vigilant 门控）。
+# 纪律不变：**标准档（现 index 0）的 hp/dmg/spread/rate 逐字等于旧表标准行**，
+# 迁移只是删行加行，不动旧数值；vigilant/hear/morale_scale 只许出现在噩梦行。
+const DIFF_STANDARD := 0
+const DIFF_HARD := 1
+const DIFF_NIGHTMARE := 2
+const DIFF_NAMES := ["标准", "硬核", "噩梦"]
 ## truck_escape 只有商场消费。2026-10-13 商场重构为四层（步行路程实测 1435.6m，
 ## 目标 27+，约为旧版两倍），倒计时按同比例放宽：240/180/120 → 720/600/480。
 ## 占位值，等制作人窗口里实机跑过再校准（probe_route_len 量路程，missions.gd 对 par）。
+## 噩梦行新增三把行为钥匙（其余档读不到即为老行为，逐字不变）：
+##   vigilant=true  打开 enemy.gd 的警戒行为层（开局全警戒/贴掩体/瞄声源/不离岗/探头拉满）
+##   hear           声音警觉增益倍率（听觉灵敏）
+##   morale_scale   士气缩放（0.55 = 明显更顽固，看守用独立钉死值）
 const DIFF_PLAN := [
-    {"enemies": 9, "marksmen": 1, "rush": 2, "hp": 0.8, "dmg": 0.7, "spread": 1.45, "rate": 1.3, "truck_escape": 720.0},
     {"enemies": 12, "marksmen": 2, "rush": 3, "hp": 1.0, "dmg": 1.0, "spread": 1.0, "rate": 1.0, "truck_escape": 600.0},
     {"enemies": 14, "marksmen": 3, "rush": 4, "hp": 1.25, "dmg": 1.35, "spread": 0.85, "rate": 0.8, "truck_escape": 480.0},
+    {"enemies": 16, "marksmen": 4, "rush": 4, "hp": 1.35, "dmg": 1.5, "spread": 0.8, "rate": 0.75, "truck_escape": 420.0,
+     "vigilant": true, "hear": 1.35, "morale_scale": 0.55},
 ]
 var difficulty := DIFF_STANDARD
 
@@ -197,6 +206,12 @@ func diff_name() -> String:
 func cycle_difficulty() -> void:
     difficulty = (clampi(difficulty, 0, DIFF_PLAN.size() - 1) + 1) % DIFF_PLAN.size()
     save_settings()
+
+
+## 旧三档（宽松/标准/硬核）→ 新三档（标准/硬核/噩梦）的一次性映射。
+## 纯函数：读档迁移与回归共用，宽松玩家并进标准（往上跳一档，因为宽松没了）。
+static func difficulty_migrated(old: int) -> int:
+    return clampi(old - 1, 0, 2)
 
 
 # ==== 敌人战术层（掩体／蹲下／探头／小队协同）====
@@ -535,7 +550,16 @@ func _load_settings() -> void:
                     o = WeaponData.OPTIC_DOT
                 att_clean[sid] = {"suppressor": s, "optic": o, "flashlight": bool(row.get("flashlight", false))}
             gun_attachments = att_clean
-        difficulty = clampi(int(cfg.get_value("mission", "difficulty", difficulty)), 0, DIFF_PLAN.size() - 1)
+        # 难度对调（2026-10-25）：删「宽松」重排为 标准/硬核/噩梦。老存档没有 diff_v2 标记，
+        # 读到旧账就各降一档（宽松 0→标准 0、标准 1→0、硬核 2→硬核 1），并写版本号防重复迁移
+        # —— 迁移是纯函数 difficulty_migrated()，回归直接喂旧值问新值。
+        var diff_ver := int(cfg.get_value("mission", "diff_v2", 0))
+        var d_raw := int(cfg.get_value("mission", "difficulty", difficulty))
+        if diff_ver < 1:
+            d_raw = difficulty_migrated(d_raw)
+            cfg.set_value("mission", "difficulty", d_raw)
+            cfg.set_value("mission", "diff_v2", 1)
+        difficulty = clampi(d_raw, 0, DIFF_PLAN.size() - 1)
         level_variant = clampi(int(cfg.get_value("mission", "level_variant", level_variant)), 0, VARIANT_NAMES.size() - 1)
         # missions 对调（2026-10-13）：商场 2↔旅舍 3 换位。老存档没有 id_version 标记，
         # 读到旧账就把 2/3 互换（0/1 不受影响），并写入新版本号防止重复迁移。
@@ -617,6 +641,7 @@ func save_settings() -> void:
     cfg.set_value("loadout", "gun_attachments", gun_attachments)
     cfg.set_value("loadout", "guns", loadout_guns)
     cfg.set_value("mission", "difficulty", difficulty)
+    cfg.set_value("mission", "diff_v2", 1)
     cfg.set_value("mission", "level_variant", level_variant)
     cfg.set_value("mission", "id", mission)
     cfg.set_value("mission", "id_version", 1)
