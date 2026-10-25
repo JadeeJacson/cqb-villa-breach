@@ -89,12 +89,14 @@ func _mission_table() -> void:
     # 只做读表与解析，不重开场景：真开一局的账要等并进 verify.gd 的图链里跑
     var idx := -1
     for i in Missions.count():
-        if String(Missions.at(i)["builder"]).ends_with("motel_builder.gd"):
+        if String(Missions.at(i)["builder"]).ends_with("motel_ring/mission_builder.gd"):
             idx = i
-    _ok(idx == 3, "旅舍在任务表里是 %d 号（表共 %d 条，前面三张图各占一号）" % [idx, Missions.count()])
-    var b: GDScript = Missions.builder(3)
+    _ok(idx == 2, "双环旅馆在任务表里是 %d 号（2026-10-25 转正；表共 %d 条）" % [idx, Missions.count()])
+    # 老夜栖旅舍（本探针的几何账）不再占正位槽：经典地图入口走
+    # legacy/legacy_motel_builder（继承 motel_builder），常量与几何逐字没动。
+    var b: GDScript = Motel
     _ok(b != null and String(b.resource_path).ends_with("motel_builder.gd"),
-        "Missions.builder(3) 解析到的确实是旅舍构建器")
+        "老旅舍构建器仍可直接解析（经典地图入口在用）")
     var consts: Dictionary = b.get_script_constant_map() if b != null else {}
     var pe: Variant = consts.get("PLAYER_ENTRY")
     var be: Variant = consts.get("BUDDY_ENTRY")

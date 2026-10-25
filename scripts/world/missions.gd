@@ -23,6 +23,13 @@ const MISSIONS := [
         "map_key": "depot",
         "name": "北仓",
         "builder": "res://scripts/world/depot_builder.gd",
+        # 2026-10-25 三新图转正（制作人指令）：北仓槽位 = 北仓重置（封存行动）。
+        # 地图行显示 menu_name，玩法行只有一条（menu_ops=[0]），op_label 是它的名字；
+        # 正局由 main.gd 重定向到 depot_reset_mission.tscn（与商场同款机制），
+        # 老北仓几何（depot_builder）保留给「经典地图」入口与回归（--legacy-depot）。
+        "menu_name": "北仓 · 重置",
+        "op_label": "封存行动",
+        "menu_ops": [0],
         "brief_head": "夜间行动 · 清除北仓内外全部敌人",
         "span_note": "库房单层，装卸口朝南开",
         # 上限按"这张图要求你走多少路"推出来的，不是拍的：
@@ -34,25 +41,29 @@ const MISSIONS := [
     {
         "id": 2,
         "map_key": "motel",
-        "name": "夜栖旅舍",
-        "builder": "res://scripts/world/motel_builder.gd",
-        "brief_head": "夜间行动 · 肃清公路旅舍两层客房与附楼，旅客可能还锁在房里",
-        "span_note": "主楼 21m 两层带外廊 + 三间附楼 + 24×15m 院子与后巷",
-        # 口径与前两张图一字不差：同一份布点种子（20261005）、标准难度、
-        # "出生点 → 每个嫌犯/人质/物证"的导航路程合计、_len 只算水平位移。
-        # 旅舍实测 446.6m（17 个目标，probe_motel 连跑两轮同数）。
-        # 分母用的是**当天重测**的别墅 388.2m：446.6 / 388.2 = 1.150
-        #   → 170/230/300 × 1.15 ≈ 196/265/345。
-        # （2026-10-13 missions 对调：叙事顺序定为 别墅→北仓→旅舍→商场终章，
-        #   制作人拍板见 docs/producer-decisions-2026-10-13.md；旅舍从 3 号位换到 2 号位。）
-        # 仍是下界（未交火、未逐间搜）。占位待制作人窗口里跑过再校准。
-        "par": [196.0, 265.0, 345.0],
+        "name": "双环旅馆",
+        # 2026-10-25 三新图转正：旅馆槽位从「夜栖旅舍」（motel_builder，老图）换成
+        # 「双环旅馆」（motel_ring/mission_builder，跑的就是 main.gd 主管线——
+        # objective_director 会调 builder.configure_scenario 把玩法行换成 spec 里的
+        # 锚点/波次/分数线）。老夜栖旅舍进「经典地图」入口。
+        "builder": "res://scripts/motel_ring/mission_builder.gd",
+        "brief_head": "夜间行动 · 肃清两层旅馆并收齐物证，返回前场撤离圈",
+        "span_note": "双环围合旅馆 · 1F / 2F · 双楼梯",
+        "menu_ops": [0, 1, 2, 3],
+        # 分数线与人数口径取自 data/levels/motel_ring/motel.mission.json（spec 是唯一事实）：
+        # 清剿 300/420/600；解救 210/300/420；守点 180/240/330；突袭 240/330/420。
+        "par": [300.0, 420.0, 600.0],
     },
     {
         "id": 3,
         "map_key": "mall",
         "name": "商场",
         "builder": "res://scripts/world/mall_builder.gd",
+        # 2026-10-25 三新图转正：商场槽位 = 商场重制（四层证物撤离，main.gd 重定向）。
+        # 老商场（mall_builder）走「经典地图」入口 / 回归 --legacy-mall。
+        "menu_name": "商场 · 重制",
+        "op_label": "证物撤离",
+        "menu_ops": [0],
         "brief_head": "夜间行动 · 在劫匪的卡车开走前拦截商场里的雷管帮交易团伙",
         "span_note": "商场 56×48 m，地下停车场 + 两层卖场 + 交易层，中庭采光井贯通四层",
         # 2026-10-13 missions 对调：商场进 3 号终章位（叙事顺序 别墅→北仓→旅舍→商场，
@@ -86,6 +97,12 @@ static func map_key(i: int) -> String:
 
 static func name_of(i: int) -> String:
     return String(at(i)["name"])
+
+
+## 菜单「地图」行显示名（2026-10-25 三新图转正后，正位地图带版本标注；默认与 name 同）
+static func menu_name_of(i: int) -> String:
+    var m := at(i)
+    return String(m.get("menu_name", m["name"]))
 
 
 static func builder(i: int) -> GDScript:

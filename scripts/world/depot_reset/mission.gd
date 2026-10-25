@@ -13,6 +13,10 @@ var over := false
 func _start_session(hostages: int,evidences: int) -> void:
     GameState.op = 1
     GameState.with_buddy = true
+    # 2026-10-25 北仓槽位转正：试运行不计生涯（与双环旅馆经 motel_ring 场景同款语义）——
+    # 封存行动的评级时间线是初始设计值未实玩校准，写进真档案就是冒充验收。
+    # 校准后摘掉这行即可归入正式生涯。
+    set_meta("development_run",true)
     gm = DepotManager.new()
     add_child(gm)
     director = DepotDirector.new()
@@ -118,13 +122,23 @@ func _return_to_game() -> void:
     box.add_theme_constant_override("separation",24)
     menu.add_child(box)
     var title := Label.new()
-    title.text = "北仓重置 · 封存行动\n独立任务入口 / 不影响原版生涯"
+    title.text = "北仓重置 · 封存行动\n试运行 · 不计生涯（评级时间线未实玩校准）"
     title.add_theme_font_size_override("font_size",28)
     box.add_child(title)
     var start_button := Button.new()
     start_button.text = "重新部署"
     start_button.pressed.connect(_restart)
     box.add_child(start_button)
+    # 2026-10-25 转正：从主菜单进来的人要能回主菜单（原先只有实验室口径的 退出游戏）
+    var menu_button := Button.new()
+    menu_button.text = "回主菜单"
+    menu_button.pressed.connect(func() -> void:
+        get_tree().paused = false
+        GameState.auto_start = false
+        GameState.pending_seed = randi()
+        if get_tree().change_scene_to_file("res://scenes/main.tscn") != OK:
+            push_error("Cannot return to main menu"))
+    box.add_child(menu_button)
     var quit_button := Button.new()
     quit_button.text = "退出游戏"
     quit_button.pressed.connect(AudioManager.request_quit)

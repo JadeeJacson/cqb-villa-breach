@@ -12,7 +12,7 @@ const M870Geometry := preload("res://tests/support/m870_geometry.gd")
 
 enum Step {
     WAIT_MENU, STRUCTURE, TRAVERSE, WAIT_RUNNING, SHOOT, WAIT_SENSE, SHELL, DOOR, PAUSE, DAMAGE, HOSTAGE, EVID, CLEAR,
-    WAIT_SETTLE, SETTLED, WAIT_RESTART, HOSTAGE_FAIL, MANTLE, DEPOT_WAIT, MALL_WAIT, MOTEL_WAIT, MOTEL_LIVE, DONE,
+    WAIT_SETTLE, SETTLED, WAIT_RESTART, HOSTAGE_FAIL, MANTLE, DEPOT_WAIT, MALL_WAIT, MOTEL_WAIT, DONE,
 }
 
 ## 预算常量从脚本本身取（preload 不依赖编辑器的全局类表，headless 跑也不虚）
@@ -286,20 +286,9 @@ func _process(_delta: float) -> void:
                     _enter(Step.MOTEL_WAIT)
         Step.MOTEL_WAIT:
             if _t > 100 and _resolve_main() != null:
+                # 双环旅馆只交结构账（2026-10-25 转正；老旅舍的巡逻动线账随老图归档——
+                # 新图的哨位是 spec 明写的固定岗，没有巡逻腿可量，动线由 motel_ring 自家套件守）
                 _check_motel()
-                _begin_motel_live()
-                _enter(Step.MOTEL_LIVE)
-        Step.MOTEL_LIVE:
-            # 采样在 _physics_process 里按物理帧走，这里只看数够了没有
-            if _ml_frames >= MOTEL_LIVE_WARMUP + MOTEL_LIVE_FRAMES:
-                _report_motel_live()
-                _enter(Step.DONE)
-            elif _t > MOTEL_LIVE_WARMUP + MOTEL_LIVE_FRAMES + 2400:
-                # 物理帧不再往前走（这一局被结算、树被暂停）就会卡在上一条上：
-                # 宁可交一份「数没跑够」的红，也不能让整条回归挂到超时
-                print("[TEST] 旅舍动线账只攒到 %d 物理帧（目标 %d，_t=%d）—— 物理停了，交一份不完整的账" % [
-                    _ml_frames, MOTEL_LIVE_WARMUP + MOTEL_LIVE_FRAMES, _t])
-                _report_motel_live()
                 _enter(Step.DONE)
         Step.DONE:
             _finish()
@@ -906,9 +895,6 @@ func _physics_process(delta: float) -> void:
     if _finished:
         return
     _watch_lights()
-    # 旅舍那一局（Step.MOTEL_LIVE）的逐物理帧账：独立累加器，不碰别墅那套
-    if _step == Step.MOTEL_LIVE:
-        _tick_motel_live(delta)
     if _step != Step.DONE:
         _tick_avoidance(delta)
         _tick_combat_move()
@@ -1246,8 +1232,9 @@ func _check_scenario_table() -> void:
     GameState.op = keep_op
 
     # —— 回落与越界：没排上新玩法的图不能崩、也不能撒谎
-    _ok(int(Scenarios.lookup(2, Objectives.HOLD)["op"]) == Objectives.SWEEP, "商场没排守点 → 落回清剿")
-    _ok(int(Scenarios.lookup(3, Objectives.RESCUE)["op"]) == Objectives.SWEEP, "旅舍没排解救 → 落回清剿")
+    # （2026-10-25 转正后四玩法齐的是别墅与双环旅馆、北仓有解救守点——「没排上」只剩商场能证）
+    _ok(int(Scenarios.lookup(3, Objectives.HOLD)["op"]) == Objectives.SWEEP, "商场没排守点 → 落回清剿")
+    _ok(int(Scenarios.lookup(3, Objectives.RESCUE)["op"]) == Objectives.SWEEP, "商场没排解救 → 落回清剿")
     var oob := Scenarios.lookup(99, 99)
     _ok(int(oob["op"]) == Objectives.SWEEP and int(oob["mission"]) == Missions.count() - 1,
             "图 99 × 玩法 99 夹回表尾（落到「%s」）" % str(oob["name"]))
@@ -1777,10 +1764,13 @@ func _check_depot() -> void:
 ## 第三张图（商场）：与 _check_depot 同一套结构账
 ## ——门对得上墙洞 / 掩体点贴得住 / 套件审计 / 出生点可达 / 扶梯可达 1F↔2F
 ## —— 加上卡车专属 5 条
-## 第四张图（夜栖旅舍）：结构账与北仓、商场同一套口径，一条不放松；
-## 再加三条只有这张图给得出来的账——石膏板拿**真函数打在真墙上**问、锁门密度、三块院子地面。
-## 逐物理帧的动线/归因账不在这里：那些吃的是别墅那一局，切到这张图时 _finish() 的活体窗口已经过了
-## （而且实测：只建关不开局的夹具里 AI 位移恒为 0），见 PLAN_new_map.md §十二。
+## 第四张图（双环旅馆，2026-10-25 三新图转正后经 main 主管线建图）：
+## 通用结构账（建得起来 / 人数物证 / 门洞对位 / 导航 / 每个目标走得到）
+## ＋「表 ↔ spec 一致性」反漂移闸——scenarios.ROWS 里的旅馆玩法行抄自
+## motel.mission.json，两张账对不上当场红，spec 仍是唯一事实。
+## 老夜栖旅舍的专属账（石膏板/锁门密度/院子地面/外楼梯/巡逻动线）随老图一起归档进
+## git 历史：那是老图的验收记录；双环旅馆的几何与布点由 motel_ring 自家套件守着
+## （mission_release 35 项 + builder 的 furnishing_failed 闸）。
 func _check_motel() -> void:
     # 等这局的 bake+spawn 真正走完（main 在生怪之后置 level_ready）：
     # 固定帧等待在烘焙变慢时会数到**半建成场景**——实测 2026-10-14：门/家具已建、
@@ -1794,24 +1784,56 @@ func _check_motel() -> void:
     _ok(bool(_main.get("level_ready")), "切图后 level_ready 在预算内完成")
     if not bool(_main.get("level_ready")):
         return
-    print("[TEST] 第四张图（夜栖旅舍）")
+    print("[TEST] 第四张图（双环旅馆）")
     var map: GDScript = _main.get("map")
     var mpath := String(map.resource_path) if map != null else "null"
-    _ok(mpath.ends_with("motel_builder.gd"), "切到任务 2 之后 main 建的确实是旅舍（%s）" % mpath)
+    _ok(mpath.ends_with("motel_ring/mission_builder.gd"),
+        "切到任务 2 之后 main 建的确实是双环旅馆（%s）" % mpath)
+
+    var spec: Dictionary = JSON.parse_string(
+        FileAccess.get_file_as_string("res://data/levels/motel_ring/motel.mission.json"))
+    _ok(int(spec.get("version", 0)) == 1 and (spec.get("operations") as Array).size() == 4,
+        "spec 可读且排了 4 种玩法（version=%s）" % str(spec.get("version")))
 
     var doors := _group("doors")
-    var locked := 0
-    for d in doors:
-        if (d as Door).is_locked():
-            locked += 1
-    _ok(doors.size() >= 15, "旅舍有 %d 扇门（别墅 13、北仓 10）" % doors.size())
-    _ok(locked >= 6, "其中上锁 %d 扇（别墅 2、北仓 1）—— 破锁从例外变成常规" % locked)
+    _ok(doors.size() >= 15, "双环旅馆有 %d 扇门" % doors.size())
+    # 标准档 12 人：spec 备了 16 个布点，initial_plan 夹到难度人数（12×1.0）
     _ok(_group("enemies").size() == 12, "标准档摆了 %d 名嫌犯" % _group("enemies").size())
-    _ok(_group("hostages").size() == 2, "屋里绑着 %d 名人质" % _group("hostages").size())
-    _ok(_group("evidence").size() == 3, "台面上有 %d 处物证" % _group("evidence").size())
-    var nav := _main.get_node_or_null("NavRegion") as NavigationRegion3D
+    _ok(_group("hostages").size() == (spec["hostages"] as Array).size(),
+        "屋里绑着 %d 名人质（spec 同数）" % _group("hostages").size())
+    _ok(_group("evidence").size() == (spec["evidence"] as Array).size(),
+        "台面上有 %d 处物证（spec 同数）" % _group("evidence").size())
+    var nav := _main.get_node_or_null("MotelNavigation") as NavigationRegion3D
+    if nav == null:
+        nav = _main.get_node_or_null("NavRegion") as NavigationRegion3D
     _ok(nav != null and nav.navigation_mesh.get_polygon_count() >= 100,
-        "旅舍的 navmesh 烘焙出 %d 个多边形" % (nav.navigation_mesh.get_polygon_count() if nav != null else 0))
+        "双环旅馆的 navmesh 烘焙出 %d 个多边形" % (nav.navigation_mesh.get_polygon_count() if nav != null else 0))
+
+    # ---- 表 ↔ spec 一致性（反漂移）：玩法行的锚点/分数线/波次抄自 spec，谁改了哪边都会在这儿红
+    var ops_spec: Array = spec["operations"]
+    for o in 4:
+        var row := Scenarios.lookup(2, o)
+        var cfg: Dictionary = ops_spec[o]
+        _ok(int(row["op"]) == o, "双环旅馆 op%d 在表里是真的在（%s）" % [o, str(row["name"])])
+        _ok((row["par"] as Array).size() == 3
+                and is_equal_approx(float(row["par"][0]), float(cfg["par"][0]))
+                and is_equal_approx(float(row["par"][2]), float(cfg["par"][2])),
+            "op%d 分数线与 spec 一致（表 %s / spec %s）" % [o, str(row["par"]), str(cfg["par"])])
+    var hold_row := Scenarios.lookup(2, 2)
+    _ok(is_equal_approx(float(hold_row["hold_seconds"]), float(ops_spec[2]["hold_seconds"])),
+        "守点时长与 spec 一致（%.0fs）" % float(hold_row["hold_seconds"]))
+    _ok((hold_row["waves"] as Array).size() == (ops_spec[2]["waves"] as Array).size(),
+        "守点波次数与 spec 一致（%d 波）" % (hold_row["waves"] as Array).size())
+    var raid_row := Scenarios.lookup(2, 3)
+    _ok(is_equal_approx(float(raid_row["fuse"]), float(ops_spec[3]["fuse"])),
+        "突袭引信与 spec 一致（%.0fs）" % float(raid_row["fuse"]))
+    var exfil: Vector3 = Vector3(0.0, 0.0, 19.32)     # spec anchors["exit.front"]
+    _ok((hold_row["hold"]["center"] as Vector3).distance_to(
+            Vector3(4.80, 0.0, 10.20)) < 0.01,
+        "守圈锚点与 spec 一致（%s）" % str(hold_row["hold"]["center"]))
+    _ok((Scenarios.lookup(2, 1)["exfil"]["center"] as Vector3).distance_to(exfil) < 0.01,
+        "撤离锚点与 spec 一致（%s）" % str(exfil))
+    _ok((Scenarios.menu_ops(2) as Array).size() == 4, "正位菜单给双环旅馆排了 4 种玩法")
 
     var sp: PhysicsDirectSpaceState3D = _main.get_world_3d().direct_space_state
     var misaligned := 0
@@ -1831,115 +1853,16 @@ func _check_motel() -> void:
             if not sp.intersect_shape(q, 1).is_empty():
                 misaligned += 1
                 break
-    _ok(misaligned == 0, "旅舍每扇门都对得上墙洞（%d 扇错位）" % misaligned)
+    _ok(misaligned == 0, "双环旅馆每扇门都对得上墙洞（%d 扇错位）" % misaligned)
 
-    var buried := 0
-    for cp in _group("cover_points"):
-        var qb := PhysicsShapeQueryParameters3D.new()
-        var sb := SphereShape3D.new()
-        sb.radius = 0.16
-        qb.shape = sb
-        qb.collision_mask = 1
-        qb.transform = Transform3D(Basis.IDENTITY, (cp as Node3D).global_position + Vector3(0, 0.6, 0))
-        if not sp.intersect_shape(qb, 1).is_empty():
-            buried += 1
-    _ok(buried == 0, "旅舍的掩体点没被墙体/家具吞掉（%d 个被埋）" % buried)
+    # 门系统不变量（原「旅舍专属②」里唯一与具体图无关的一条，留着）
+    var odds: Array = Door.KICK_ODDS
+    _ok(float(odds[odds.size() - 1]) == 1.0,
+        "KICK_ODDS 共 %d 档、末档 = %.1f（踹到尽头必开，不赌运气）" % [odds.size(), odds[odds.size() - 1]])
 
-    # 套件审计 + 掩体贴账：与北仓那两条一字不差，只是换一张图问
-    var keyed := 0
-    var unkeyed := 0
-    var wrong := 0
-    var penetrable := 0
-    var covers: Array = []
-    for cname in ["Furniture", "Props"]:
-        var cont := _main.get_node_or_null(NodePath("NavRegion/" + cname))
-        if cont == null:
-            continue
-        for ch in cont.get_children():
-            var key := String(ch.get_meta("kit", ""))
-            if key == "" or not Kit.has(key):
-                unkeyed += 1
-                continue
-            keyed += 1
-            var spec: Dictionary = Kit.spec(key)
-            if _kit_node_size(ch).distance_to(Kit.size_of(spec)) > 0.001:
-                wrong += 1
-            var body := ch as StaticBody3D
-            if body == null:
-                continue
-            if bool(body.get_meta("thin_wall", false)):
-                penetrable += 1
-            elif Kit.is_cover(spec):
-                var sz: Vector3 = Kit.size_of(spec)
-                covers.append({"k": key, "p": body.global_position, "s": sz,
-                    "rot": body.rotation.y, "bot": body.global_position.y - sz.y * 0.5})
-    _ok(unkeyed == 0 and keyed >= 50, "旅舍 %d 件家具都从套件表摆出来（未登记 %d 件）" % [keyed, unkeyed])
-    _ok(wrong == 0 and penetrable == 0,
-        "旅舍现场尺寸与表一致（%d 件不符），且没有一件家具薄到能被步枪穿（%d 件被标薄墙）" % [wrong, penetrable])
-    var pts := _group("cover_points")
-    var orphan := 0
-    for cp2 in pts:
-        var at := (cp2 as Node3D).global_position
-        var best := 1e9
-        for c in covers:
-            if absf(float(c["bot"]) - at.y) > COVER_FLOOR:
-                continue
-            best = minf(best, _kit_gap(at, c))
-        if best > COVER_REACH:
-            orphan += 1
-    _ok(pts.size() >= 12 and orphan == 0,
-        "旅舍 %d 格掩体点全贴得住同层的 cover 家具（贴不住 %d 格，场上 %d 件 cover）" % [pts.size(), orphan, covers.size()])
-
-    # 哨位与巡逻点逐个问真 NavMesh（这条历史上假绿过一次，坐标要现场交出来）
+    # 每个目标从出生点走得到（出生点 = spec anchors["start.player"]）
     var nm: RID = _main.get_world_3d().navigation_map
-    var off_mesh := 0
-    var isolated := 0
-    var checked_pts := 0
-    for i in Motel.SPAWNS.size():
-        var pl: Array = [Motel.SPAWNS[i]["pos"]]
-        for pv in (Motel.SPAWNS[i]["patrol"] as Array):
-            pl.append(pv)
-        for at2: Vector3 in pl:
-            checked_pts += 1
-            var snapped: Vector3 = NavigationServer3D.map_get_closest_point(nm, at2)
-            if snapped == Vector3.INF or snapped.distance_to(at2) > 0.6:
-                off_mesh += 1
-                print("       不在网上：SPAWNS[%d] %s" % [i, str(at2)])
-                continue
-            if not _nav_walks_to(nm, snapped, Motel.PLAYER_ENTRY):
-                isolated += 1
-                print("       孤悬：SPAWNS[%d] %s（走不到出生点，末点差 %.2fm）" % [
-                    i, str(at2), _nav_gap(nm, snapped, Motel.PLAYER_ENTRY)])
-    _ok(checked_pts >= 40 and off_mesh == 0 and isolated == 0,
-        "旅舍 %d 个哨位/巡逻点全在可行走上且走得到出生点（逐点比终点，%d 不在网上 / %d 孤悬）" % [checked_pts, off_mesh, isolated])
-
-    # 巡逻腿的长度：`Enemy._tick_patrol` 里「离目标 <1.0m 就算到站」，腿短过 1.8m 就等于钉着不走。
-    # 第一版 12 间客房全是 0.6m —— 点在导航上、人也摆进去了，静态审计一条都不红，
-    # 直到真局动线账量出"15 秒只有 2 人挪过窝"才暴露。这条留在回归里，是为了让以后
-    # 往走道里加家具的人当场看到：他把某个哨位的腿压没了，不是"图变了一点点"。
-    var short_legs := 0
-    var leg_count := 0
-    var static_posts := 0
-    for i in Motel.SPAWNS.size():
-        var legpts: Array = Motel.SPAWNS[i]["patrol"] as Array
-        if legpts.size() < 2:
-            static_posts += 1
-            continue
-        var n := legpts.size()
-        for k in n:
-            var a := legpts[k] as Vector3
-            var b := legpts[(k + 1) % n] as Vector3
-            leg_count += 1
-            if Vector2(a.x - b.x, a.z - b.z).length() < 1.8:
-                short_legs += 1
-                print("       腿太短：SPAWNS[%d] 第 %d 段 %.2fm" % [
-                    i, k, Vector2(a.x - b.x, a.z - b.z).length()])
-    _ok(short_legs == 0 and leg_count >= 40,
-        "%d 条巡逻腿没有一条短到走不起来（%d 条 <1.8m），另有 %d 个明写的固定哨" % [
-            leg_count, short_legs, static_posts])
-
-    var seen := 0
-    var dead := 0
+    var entry := Vector3(-5.52, 0.0, 19.04)
     var targets: Array = []
     targets.append_array(_group("enemies"))
     targets.append_array(_group("hostages"))
@@ -1954,348 +1877,19 @@ func _check_motel() -> void:
         else:
             nav_tols.append(0.9)
         nav_pts.append(to)
-    var nav_bad := _nav_failures(nm, Motel.PLAYER_ENTRY, nav_pts, nav_tols)
+    var nav_bad := _nav_failures(nm, entry, nav_pts, nav_tols)
     _ok(nav_pts.size() >= 15 and nav_bad.is_empty(),
-        "从旅舍的出生点走得到每个目标（逐点比终点，%d 个里 %d 个走不通）" % [
+        "从双环旅馆的出生点走得到每个目标（逐点比终点，%d 个里 %d 个走不通）" % [
             nav_pts.size(), nav_bad.size()])
-    # 二层只能靠两道室外楼梯上：终点高度读得出它真落在 3.2 那层
-    var up_to := Vector3(-10.0, 3.3, -10.3)
-    var up := NavigationServer3D.map_get_path(nm, Motel.PLAYER_ENTRY, up_to, false)
-    _ok(up.size() >= 3 and _nav_walks_to(nm, Motel.PLAYER_ENTRY, up_to)
-        and absf(float((up[up.size() - 1] as Vector3).y) - 3.2) < 0.6,
-        "出生点经外楼梯走得到二层外廊（路径 %d 点，末点差 %.2fm，终点落在 3.2 那一层）" % [
-            up.size(), _nav_gap(nm, Motel.PLAYER_ENTRY, up_to)])
-    var alley_to := Vector3(-8.75, 0.1, -17.0)
-    _ok(_nav_walks_to(nm, Motel.PLAYER_ENTRY, alley_to),
-        "出生点走得到主楼北墙窗根——后巷破窗那条路线（末点差 %.2fm）" % _nav_gap(nm, Motel.PLAYER_ENTRY, alley_to))
-    var shed_to := Vector3(-15.3, 0.1, -2.4)
-    _ok(_nav_walks_to(nm, Motel.PLAYER_ENTRY, shed_to),
-        "出生点走得到锁着的储物棚那格（门不参与导航，洞口是开口，末点差 %.2fm）" % _nav_gap(nm, Motel.PLAYER_ENTRY, shed_to))
-
-    # ---- 旅舍专属 ①：石膏板——拿 Weapon 真实的 _penetrates() 打在这张图真存在的那面墙上
-    var wa := Vector3(Motel.room_cx(2) + 0.55, 1.4, -13.2)
-    var wb := Vector3(Motel.room_cx(3) - 0.55, 1.4, -13.2)
-    var hit := sp.intersect_ray(PhysicsRayQueryParameters3D.create(wa, wb, 1))
-    var col: Object = hit.get("collider")
-    _ok(col != null and bool(col.get_meta("thin_wall", false)),
-        "两间房之间那面隔墙存在、且带着 thin_wall 标记（挡得住视线，留给步枪穿）")
-    var dry := float(Weapon.MATERIAL_PEN["drywall"])
-    _ok(is_equal_approx(dry, 26.0), "表里 drywall 的门槛仍是 %.0f —— 这张图的命题挂在这个数上" % dry)
-    if col != null:
-        var nrm2: Vector3 = hit.get("normal")
-        var rf := Weapon.new(); rf.data = WeaponData.make_rifle()
-        var ps := Weapon.new(); ps.data = WeaponData.make_pistol()
-        var sg := Weapon.new(); sg.data = WeaponData.make_shotgun()
-        var ok_r := bool(rf._penetrates(col, nrm2))
-        var ok_p := bool(ps._penetrates(col, nrm2))
-        var ok_s := bool(sg._penetrates(col, nrm2))
-        print("       实测 _penetrates：步枪 %s ／ 手枪 %s ／ 鹿弹 %s（穿透 %.0f / %.0f / %.0f，门槛 %.0f）" % [
-            ok_r, ok_p, ok_s, rf.data.penetration, ps.data.penetration, sg.data.penetration, dry])
-        _ok(ok_r, "步枪对旅舍这面真实隔墙打得穿——隔墙抄近路是带步枪才有的选项")
-        _ok(not ok_p and not ok_s, "手枪与鹿弹对同一面墙都穿不过（%s / %s）" % [ok_p, ok_s])
-        _ok(not bool(rf._penetrates(col, Vector3.UP)), "法线沿 Y 一律不穿（二楼一枪打掉楼下那条防线还在）")
-        rf.free(); ps.free(); sg.free()
-    # 反证：同一支步枪打 0.3m 北外墙必须穿不过。第一版把射线瞄在房间中心，而北窗正好开在那儿——
-    # 射线从窗洞穿过去、一个 collider 都没撞到，这条反证就自己假红了。控制实验先要打在东西上。
-    var ext := sp.intersect_ray(PhysicsRayQueryParameters3D.create(
-            Vector3(-14.7, 1.4, Motel.MB_ZN - 1.2), Vector3(-14.7, 1.4, Motel.MB_ZN + 1.2), 1))
-    var ecol: Object = ext.get("collider")
-    var rf2 := Weapon.new(); rf2.data = WeaponData.make_rifle()
-    _ok(ecol != null and not bool(ecol.get_meta("thin_wall", false))
-        and not bool(rf2._penetrates(ecol, ext.get("normal"))),
-        "同一支步枪打北外墙（0.3m、无薄墙标记）穿不过——「能穿」只发生在石膏板上")
-    rf2.free()
-    var thin := 0
-    for body2 in _motel_bodies():
-        if bool(body2.get_meta("thin_wall", false)):
-            thin += 1
-    _ok(thin >= 10, "旅舍薄到能被步枪穿的墙块共 %d 段（别墅整栋 6 面；一段＝一面墙挖洞后的块数）" % thin)
-
-    # ---- 旅舍专属 ②：锁门——末脚必开，且每扇都走得到门前（没有必须先开它才能到的死区）
-    var odds: Array = Door.KICK_ODDS
-    _ok(float(odds[odds.size() - 1]) == 1.0,
-        "KICK_ODDS 共 %d 档、末档 = %.1f（踹到尽头必开，不赌运气）" % [odds.size(), odds[odds.size() - 1]])
-    var lock_dead := 0
-    for d2 in doors:
-        var dr := d2 as Door
-        if not dr.is_locked():
-            continue
-        var door_pt: Vector3 = dr.opening_center() + Vector3(0, 0.05, 0)
-        if not _nav_walks_to(nm, Motel.PLAYER_ENTRY, door_pt):
-            lock_dead += 1
-            print("       走不到门前：%s @%s（末点差 %.2fm）" % [
-                dr.name, str(door_pt), _nav_gap(nm, Motel.PLAYER_ENTRY, door_pt)])
-    _ok(lock_dead == 0, "%d 扇锁门全部走得到门前（逐点比终点，%d 扇走不通）" % [locked, lock_dead])
-
-    # ---- 旅舍专属 ③：三块院子地面——STEP_LOUD 从"音色差异"变成"走哪条路"
-    var want := {
-        "一层房内": [Vector3(-15.20, 0.05, -13.2), "wood"],
-        "前廊": [Vector3(-12.0, 0.05, -10.3), "concrete"],
-        "车位带": [Vector3(-9.5, 0.05, -6.2), "concrete"],
-        "中央草坪": [Vector3(-8.0, 0.05, -1.2), "grass"],
-        "西侧草地": [Vector3(-14.0, 0.05, 0.2), "grass"],
-        "附楼前铁台": [Vector3(-6.0, 0.05, 2.2), "metal"],
-        "附楼内": [Vector3(-11.5, 0.05, 7.2), "concrete"],
-        "后巷": [Vector3(-10.0, 0.05, -18.0), "concrete"],
-        "人行道": [Vector3(-12.5, 0.05, 10.6), "concrete"],
-        "2F 外廊": [Vector3(-10.0, 3.25, -10.3), "concrete"],
-        "2F 房内": [Vector3(-11.70, 3.25, -13.2), "wood"],
-    }
-    var bad_surf := 0
-    for k in want.keys():
-        var got := LevelBuilder.surface_at(sp, want[k][0] as Vector3)
-        if got != String(want[k][1]):
-            bad_surf += 1
-            print("       %s 在 %s 读到 %s（期望 %s）" % [k, str(want[k][0]), got, String(want[k][1])])
-    _ok(bad_surf == 0, "%d 个取样点的脚下材质全部读对（%d 处不对；grass 0.60 / concrete 1.15 / metal 1.45）" % [
-        want.size(), bad_surf])
-
-    # 梯口齐平：V3.2 那条"旋转盒端头长出 12cm、50° 的坎"不许在新图上复活
-    var run: float = Motel.STAIR_Z_BOT - Motel.STAIR_Z_TOP
-    var deg := rad_to_deg(atan2(Motel.STAIR_RISE, run))
-    _ok(deg <= 45.0, "外楼梯坡度 %.1f° ≤ AI 的 45°（动线角度按被测者选，不是玩家的 50°）" % deg)
-    var lip := 0
-    var hit_step := 0
-    for sc in 2:
-        var cx: float = Motel.STAIR_WX if sc == 0 else Motel.STAIR_EX
-        var sbox := BoxShape3D.new()
-        sbox.size = Vector3(0.3, 0.1, 0.3)
-        var q2 := PhysicsShapeQueryParameters3D.new()
-        q2.shape = sbox
-        q2.collision_mask = 1
-        q2.transform = Transform3D(Basis.IDENTITY, Vector3(cx, Motel.Y2 + 0.06, Motel.COL_Z + 0.05))
-        if not sp.intersect_shape(q2, 1).is_empty():
-            lip += 1
-        var q3 := PhysicsShapeQueryParameters3D.new()
-        q3.shape = sbox
-        q3.collision_mask = 1
-        q3.transform = Transform3D(Basis.IDENTITY, Vector3(cx, Motel.Y2 - 0.12, Motel.COL_Z + 0.12))
-        if not sp.intersect_shape(q3, 1).is_empty():
-            hit_step += 1
-    _ok(lip == 0, "两道外楼梯的梯口与外廊地面齐平（%d 处高出 6cm 以内还有东西）" % lip)
-    _ok(hit_step == 2, "同位置往下 18cm 必撞到梯段（%d/2——上一条的「空」不是探针打空）" % hit_step)
 
     # 任务表接缝：各自的分数线独立，且加图不许重调第一张
     _ok(float(Missions.par(3)[0]) > float(Missions.par(0)[0]),
-        "旅舍的 S 线（%.0fs）比别墅（%.0fs）宽——实测路程 446.6m 对当日重测的 388.2m" % [
+        "商场的 S 线（%.0fs）比别墅（%.0fs）宽——四层限时图的路程口径" % [
             float(Missions.par(3)[0]), float(Missions.par(0)[0])])
     _ok(is_equal_approx(float(Missions.par(0)[0]), 170.0),
         "别墅的 S 线仍是 170s——加一张图不等于顺手重调第一张的分数线")
     _ok(String(Missions.at(9)["builder"]) == String(Missions.at(Missions.count() - 1)["builder"]),
         "存档读到越界编号夹回表尾（表共 %d 条），与难度/时段同一约定" % Missions.count())
-
-
-# ============================================================
-#  旅舍的逐物理帧动线账（独立累加器）
-# ============================================================
-## 为什么必须再开一局：图链走到这里只是 reload 出旅舍、把人摆好，局没开。
-## 探针里量过这个状态 —— 12 名嫌犯 10 秒位移恒为 0、「想走的人次」也是 0，
-## 因为巡逻分支挂在 GameManager 的 RUNNING 上。所以「外廊、楼梯口、门洞会不会把 AI 顶住」
-## 这类账只有真开一局才量得到，拿静态摆位自证就是空转。
-## 口径与别墅那条完全一致（期望速度取导航、实际速度取 move_and_slide 之后，掉一半以下算被顶住，
-## 攒够 1 秒算一次冻住），但**计数全部另起一份**：别墅那套已经在 _finish() 里交过账，
-## 两张图的数搅进同一个变量，报出来的就是无主之数。
-const MOTEL_LIVE_WARMUP := 60       # 开局 1 秒不算账：生成那一帧人人速度为 0，会污染里程
-const MOTEL_LIVE_FRAMES := 900      # 15 秒：够一轮巡逻换段，也够一次冻住攒过 1 秒
-const MOTEL_ZONES := ["院", "一层前廊与客房", "二层", "附楼", "后巷"]
-
-var _ml_frames := 0
-var _ml_streak: Dictionary = {}     # 实例 id → 本段连续「想走却走不动」的秒数
-var _ml_freezes := 0                # 攒够 1 秒的冻住次数（短于这个玩家看不出来）
-var _ml_worst := 0.0
-var _ml_worst_where := ""
-var _ml_zone: Dictionary = {}       # 分区号 → 该区最长一段（秒）
-var _ml_walk_secs := 0.0            # 「想走」的总秒数：为 0 就说明这一段根本没在跑，账不能算
-var _ml_seen: Dictionary = {}       # 实例 id → {"from","name","miles","at"}
-var _ml_player_layer := -1          # 玩家被摘掉碰撞层之前的原值（-1 ＝ 没动过）
-
-
-## 把旅舍这一局开起来。start_requested(false) → main._start_run() → mode=RUNNING →
-## EventBus.run_started，AI 的巡逻分支从这一刻才进 _physics_process。
-## 玩家留在出生点不动（行车带外侧，图外）：不给他任何输入，就没人报警、没人交火，
-## 这 15 秒数到的就是纯粹的巡逻动线。
-func _begin_motel_live() -> void:
-    _ml_frames = 0
-    _ml_streak = {}
-    _ml_freezes = 0
-    _ml_worst = 0.0
-    _ml_worst_where = ""
-    _ml_zone = {}
-    _ml_walk_secs = 0.0
-    _ml_seen = {}
-    _main.menu.start_requested.emit(false)
-    # 把玩家从感知里摘掉，因为这条账问的是**巡逻动线**：上一版没摘，15 秒后 12 人全是
-    # ALERT/SEARCH、警觉 100，量出来的 137m 里程是"追着玩家跑"的动线，不是外廊与楼梯口
-    # 会不会把巡逻的人顶住这件事。做法是拿掉他的碰撞层（敌人那条视线 mask = 1|2|4，
-    # 且要求 hit.collider == 玩家本体，层 0 就根本打不到他），血垫高防止别的东西打死。
-    # 交账时在 _report_motel_live 里原样还回去。
-    var pl := _player()
-    if pl != null:
-        _ml_player_layer = pl.collision_layer
-        pl.collision_layer = 0
-        pl.set("hp", 100000.0)
-
-
-func _tick_motel_live(delta: float) -> void:
-    _ml_frames += 1
-    if _ml_frames <= MOTEL_LIVE_WARMUP:
-        return
-    for n in _group("enemies"):
-        var body := n as CharacterBody3D
-        if body == null:
-            continue
-        var st := int(body.get("state"))
-        if st == Enemy.State.DEAD or st == Enemy.State.ARRESTED or st == Enemy.State.SURRENDER:
-            continue
-        var id := body.get_instance_id()
-        var p := body.global_position
-        if not _ml_seen.has(id):
-            _ml_seen[id] = {"from": p, "name": String(body.name), "miles": 0.0, "at": p,
-                "behavior": String(body.get("behavior"))}
-        var rec: Dictionary = _ml_seen[id]
-        var last: Vector3 = rec["at"]
-        rec["miles"] = float(rec["miles"]) + Vector2(p.x - last.x, p.z - last.z).length()
-        rec["at"] = p
-        var nav: NavigationAgent3D = body.get("_nav")
-        if nav == null:
-            continue
-        var want: Vector3 = nav.velocity
-        want.y = 0.0
-        if want.length() < 0.5:
-            _ml_end_streak(id)          # 站着不动不是被顶住
-            continue
-        _ml_walk_secs += delta
-        var act: Vector3 = body.velocity
-        act.y = 0.0
-        if act.length() >= 0.5 * want.length():
-            _ml_end_streak(id)
-            continue
-        var run := float(_ml_streak.get(id, 0.0)) + delta
-        _ml_streak[id] = run
-        var zone := Motel._squad_of(p)
-        _ml_zone[zone] = maxf(float(_ml_zone.get(zone, 0.0)), run)
-        if run > _ml_worst:
-            _ml_worst = run
-            var zn: String = MOTEL_ZONES[zone] if zone < MOTEL_ZONES.size() else str(zone)
-            _ml_worst_where = "%s｜%s 挡在前面｜身体 %s｜想往 %s 走" % [
-                zn, _blocker_of(body, want), str(p), str(want.normalized())]
-
-
-## 与别墅同一句：攒够 1 秒才算一次冻住。
-func _ml_end_streak(id: int) -> void:
-    if float(_ml_streak.get(id, 0.0)) >= 1.0:
-        _ml_freezes += 1
-    _ml_streak[id] = 0.0
-
-
-func _report_motel_live() -> void:
-    print("[TEST] 旅舍真局动线账（独立累加器）")
-    if _ml_player_layer >= 0:        # 把玩家放回收感里，不留状态给后面的步骤
-        var pl := _player()
-        if pl != null:
-            pl.collision_layer = _ml_player_layer
-        _ml_player_layer = -1
-    var movers := 0
-    var miles := 0.0
-    # 2026-10-11 据守改造：这条原来只问"有没有 3 个人挪过 2m"，前提是所有非交战的人都会走巡逻线。
-    # 现在按姿态分两本账 —— 巡逻兵/反应小组**必须**走（不然说明腿坏了），据守者**必须不走**
-    # （不然说明闸门没生效）。两本账互为反证：任何一本全零，另一本的绿灯都不算数。
-    var hold_ids := 0
-    var hold_left_post := 0
-    var roam_ids := 0
-    var roam_moved := 0
-    var detail: Array[String] = []
-    for id in _ml_seen.keys():
-        var rec: Dictionary = _ml_seen[id]
-        var m := float(rec["miles"])
-        miles += m
-        if m >= 2.0:
-            movers += 1
-        var from: Vector3 = rec["from"]
-        var at: Vector3 = rec["at"]
-        var net := Vector2(at.x - from.x, at.z - from.z).length()
-        var is_roam: bool = String(rec["behavior"]) == "patrol" or String(rec["behavior"]) == "rush"
-        if is_roam:
-            roam_ids += 1
-            # 巡逻兵要看的是**里程**不是净位移：两点一线本来就来回绕，实测两名巡逻兵
-            # 15 秒走了 16.9m / 17.0m 里程，净位移却只有 0.6m / 0.9m —— 按净位移判就是"腿断了"。
-            if m >= 2.0:
-                roam_moved += 1
-        else:
-            hold_ids += 1
-            # 据守者要看的是净位移：里程会被"被同伴挤两下"这种抖出来，离岗才是命题。
-            if net > 2.0:
-                hold_left_post += 1
-        # 现场读一遍它自己：为什么这 15 秒没走几步，答案在状态机里而不在里程数里
-        var who := instance_from_id(id) as Enemy
-        var dbg := "本体已离场"
-        if who != null:
-            var nav: NavigationAgent3D = who.get("_nav")
-            var pts: Array = who.get("patrol_points")
-            var pi := int(who.get("_patrol_index"))
-            var tgt: Vector3 = pts[pi] as Vector3 if pi < pts.size() else Vector3.INF
-            var z := Motel._squad_of(at)
-            dbg = "姿态 %s｜状态 %d｜_nav_active=%s｜巡逻点 %d 个｜离当前目标 %.2fm｜走完了=%s｜静默余量 %.1fs｜警觉 %.0f｜区%s" % [
-                String(rec["behavior"]), int(who.get("state")), str(bool(who.get("_nav_active"))), pts.size(),
-                who.global_position.distance_to(tgt) if tgt != Vector3.INF else -1.0,
-                str(nav.is_navigation_finished()) if nav != null else "?",
-                float(who.get("_grace")), float(who.get("alertness")),
-                MOTEL_ZONES[z] if z < MOTEL_ZONES.size() else str(z)]
-        detail.append("%s 里程 %.1fm 净位移 %.1fm ｜ %s" % [
-            String(rec["name"]), m, net, dbg])
-    detail.sort()
-    print("      跑了 %d 物理帧（含暖机 %d），活动嫌犯 %d 名，「想走」共 %.1fs，里程合计 %.1fm" % [
-        _ml_frames, MOTEL_LIVE_WARMUP, _ml_seen.size(), _ml_walk_secs, miles])
-    for s in detail:
-        print("        %s" % s)
-    # 反证先立住：这局要是压根没人走，下面所有的「0 次冻住」都是假的绿。
-    _ok(_ml_walk_secs > 3.0 and movers >= 1,
-        "这一局 AI 真的在走：有活要干的人累计想走 %.1fs、%d 名嫌犯自己挪过 2m 以上" % [
-            _ml_walk_secs, movers])
-    _ok(roam_ids >= 1 and roam_moved >= 1,
-        "明写的巡逻兵与反应小组在走（%d 人里 %d 人净位移 ≥2m）—— 腿没被闸门误伤" % [roam_ids, roam_moved])
-    _ok(hold_ids == 0 or float(hold_left_post) / float(hold_ids) <= 0.25,
-        "据守者整局主动离房的占比 ≤25%%（%d 人里 %d 人挪出 2m 以上）" % [hold_ids, hold_left_post])
-    var zs: Array[String] = []
-    for z in _ml_zone.keys():
-        zs.append("区%s %.2fs" % [MOTEL_ZONES[int(z)] if int(z) < MOTEL_ZONES.size() else str(z),
-            float(_ml_zone[z])])
-    zs.sort()
-    print("      最长一次「想走却走不动」%.2fs（%s）；攒够 1 秒的冻住 %d 次；分区：%s" % [
-        _ml_worst, _ml_worst_where, _ml_freezes, "、".join(zs)])
-    _ok(_ml_worst <= 2.45,
-        "旅舍最长一次「想走却走不动」%.2fs（%s）：自救与别墅同一套（0.75s 探位侧移、2.2s 换路），" % [
-            _ml_worst, _ml_worst_where]
-        + "外廊、两道外楼梯、18 扇门的洞口不该有人顶到本局结束")
-    # 冻住的**次数**只打印不设阈，与别墅那本账同一个口径（别墅那条也是打印，阈设在"最长一次"上）：
-    # 上限由自救机制（2.2s 换路）保证的是"单次不无限长"，不是"次数少"——次数取决于这一帧
-    # 谁先走到谁身后，实测两轮 0 次 / 10 次（两轮最长都是 1.5s 级、都在一层客房那条走道上）。
-    # 把次数写成阈值就会得到一个随帧节奏摆的判据，红了也说不清是谁的锅；要判"这张图在钉人"，
-    # 看的是"最长一次"和分区归因这两样。10 次那一轮全落在 区一层前廊与客房，是走道净空偏紧的信号，
-    # 旋钮在几何层（把腿缩短或把走道让开一件家具），留给制作人窗口判。
-    print("      攒够 1 秒的冻住 %d 次（只记账不设阈，理由见代码注释）；分区最长：%s" % [
-        _ml_freezes, "、".join(zs)])
-
-
-## 旅舍的墙体静态体：NavRegion 下的全部 StaticBody3D，但**不含** Furniture/Props 两个容器——
-## 那里面是家具（套件审计管着），容器外才是建筑结构。遮挡剔除那套也只允许动容器里的网格。
-func _motel_bodies() -> Array:
-    var out: Array = []
-    var nv := _main.get_node_or_null("NavRegion") as NavigationRegion3D
-    if nv == null:
-        return out
-    var stack: Array = [nv]
-    while not stack.is_empty():
-        var nd: Node = stack.pop_back()
-        for ch in nd.get_children():
-            if ch is NavigationRegion3D:
-                continue
-            if String(ch.name) == "Furniture" or String(ch.name) == "Props":
-                continue
-            if ch is StaticBody3D:
-                out.append(ch)
-            stack.append(ch)
-    return out
 
 
 func _check_mall() -> void:

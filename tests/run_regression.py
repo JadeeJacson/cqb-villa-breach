@@ -82,8 +82,12 @@ def compatibility_flags_for(name: str, requested: str = "auto") -> list[str]:
     flags = ["--legacy-villa"]
     # verify explicitly inspects mall_builder.gd and its legacy door/nav counts.
     # Main's furnished mall adapter has a separate production-entry test suite.
+    # 2026-10-25 三新图转正后老图旁路：北仓槽位重定向到 depot_reset，verify/ops
+    # 仍要实跑老北仓几何（depot_builder），与商场同款口径。
     if name == "verify":
         flags.append("--legacy-mall")
+    if name in ("verify", "ops"):
+        flags.append("--legacy-depot")
     return flags
 
 DEFAULT_SUITES = ["compile", "ui", "foundation", "mission_launch"]

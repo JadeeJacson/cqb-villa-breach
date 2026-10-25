@@ -86,6 +86,23 @@ const DEPOT_INGRESS := [
 
 
 # ============================================================
+#  双环旅馆锚点（2026-10-25 转正：数字逐字抄自 data/levels/motel_ring/motel.mission.json
+#  的 anchors——spec 是唯一事实，这里抄一份给「不进场景也要能查行」的菜单/回归用；
+#  进场景后 objective_director 会调 motel_ring builder 的 configure_scenario，
+#  用 spec 里的同一批点覆写，两张账对不上当场就能发现）
+# ============================================================
+
+const MOTEL_EXFIL := {"center": Vector3(0.0, 0.0, 19.32), "radius": 1.8, "name": "前场撤离点"}
+const MOTEL_HOLD := {"center": Vector3(4.80, 0.0, 10.20), "radius": 2.2, "name": "前台办公室"}
+const MOTEL_CHARGE := {"center": Vector3(12.10, 3.30, 4.95), "name": "二层东侧客房"}
+const MOTEL_INGRESS := [
+    Vector3(4.00, 0.0, -14.20),   # ingress.north
+    Vector3(17.20, 0.0, 0.0),     # ingress.east
+    Vector3(-17.20, 0.0, 0.0),    # ingress.west
+]
+
+
+# ============================================================
 #  新增行动行（只写别墅的三种玩法）
 # ============================================================
 
@@ -279,6 +296,95 @@ const ROWS := [
             "hostage": "人质死在巷口附近 —— 守住货没守住人，这局还是砸了。",
         },
     },
+    # —— 双环旅馆三种（2026-10-25 转正；锚点/波次/分数线逐字取自 motel.mission.json，
+    #    场景侧由 configure_scenario 用 spec 同一批数覆写 —— 行内容与 spec 是同一份账）
+    {
+        "mission": 2,
+        "op": Objectives.RESCUE,
+        "name": "双环旅馆 · 带人出来",
+        "brief_head": "解救两名旅客并护送到前场撤离圈",
+        "span_note": "双环围合旅馆 · 1F / 2F · 双楼梯",
+        "story": [
+            "内环连接客房，公共节点通向外廊；两处楼梯连接上下层。",
+            "园墙、风屏与遮棚可阻断视线，但旅客可能仍在客房内；辨认目标后再开火。",
+        ],
+        "rule": "把背铐人质逐个扶起、一路带到撤离点；不解铐，人必须送完",
+        "exfil": MOTEL_EXFIL,
+        "initial_mult": 1.0,
+        "beats": {
+            "cut_first": "旅客已扶起，保持八米内护送；撤离点在南侧前场。",
+            "evac_one": "一名旅客安全撤离，继续寻找另一名。",
+        },
+        "par": [210.0, 300.0, 420.0],
+        "debrief": {
+            "win": "行动结束。旅客安全撤离。",
+            "lose": "行动失败。没能把人带出来。",
+            "hostage": "旅客伤亡，行动失败。",
+        },
+    },
+    {
+        "mission": 2,
+        "op": Objectives.HOLD,
+        "name": "双环旅馆 · 守住前台",
+        "brief_head": "守住前台办公室，警戒外廊增援",
+        "span_note": "守圈：前台办公室；增援从北口与东西两翼进来",
+        "story": [
+            "外廊与公共区都通着前台，增援会从三个方向压进来。",
+            "你站在圈里表才走 —— 走出去，时间就停在那儿等你。",
+        ],
+        "rule": "守住指定区域，站满时限；敌方援军会从外面一直进来",
+        "hold": MOTEL_HOLD,
+        "hold_name": "前台办公室",
+        "hold_seconds": 90.0,
+        "initial_mult": 0.5,
+        "ingress": MOTEL_INGRESS,
+        "beats": {
+            "wave1": "外廊发现增援，注意公共区的侧门。",
+            "half": "守点过半，离开办公室圈不会累计时间。",
+            "wavelast": "末批增援接近，守住办公室。",
+            "last30": "守点最后三十秒。",
+        },
+        "waves": [
+            {"at": 16.0, "count": 2, "kind": 0},
+            {"at": 34.0, "count": 2, "kind": 1},
+            {"at": 52.0, "count": 2, "kind": 0},
+            {"at": 70.0, "count": 2, "kind": 2},
+        ],
+        "par": [180.0, 240.0, 330.0],
+        "debrief": {
+            "win": "前台还在，增援没能夺回去。",
+            "lose": "圈丢了。外廊失守。",
+            "hostage": "旅客在圈里被流矢打死 —— 这局还是砸了。",
+        },
+    },
+    {
+        "mission": 2,
+        "op": Objectives.RAID,
+        "name": "双环旅馆 · 抢在引线之前",
+        "brief_head": "收齐物证并拆除二层东侧客房装置",
+        "span_note": "装置在读秒；二层东侧客房",
+        "story": [
+            "客房里那箱东西能掀掉半层楼，物证散在同层。",
+            "按住 F 拆 —— 拆的这三秒你得站在那儿不动，他们会知道。",
+        ],
+        "rule": "在引信走完之前收齐物证并拆掉装置",
+        "charge": MOTEL_CHARGE,
+        "defuse_hold": 3.0,
+        "fuse": 480.0,
+        "beats": {
+            "defused": "装置已拆除，确认三份物证全部收齐。",
+            "fuse60": "装置还剩一分钟。",
+            "fuse30": "装置还剩三十秒。",
+        },
+        "initial_mult": 0.75,
+        "par": [240.0, 330.0, 420.0],
+        "debrief": {
+            "win": "装置已拆除，物证收齐。",
+            "lose": "东西拿到了，人没等到收工。",
+            "hostage": "旅客死了。装置拆得再干净也不算赢。",
+            "detonated": "装置起爆，行动失败。",
+        },
+    },
 ]
 
 
@@ -313,14 +419,17 @@ static func lookup(mission: int, op: int) -> Dictionary:
     return _sweep_row(m)
 
 
-## 清剿行现场合成：文案与分数线逐字取自 missions.gd，本表不复制一份
+## 清剿行现场合成：文案与分数线逐字取自 missions.gd，本表不复制一份。
+## op_label（2026-10-25 三新图转正）：北仓重置/商场重制的正局是自家运行时的整段玩法
+## （封存行动/证物撤离），不走四玩法 —— 这两张图的 0 号行名字换成 op_label，别叫「清剿」撒谎。
 static func _sweep_row(mission: int) -> Dictionary:
     var m: Dictionary = Missions.at(mission)
+    var op_name := String(m.get("op_label", Objectives.name_of(Objectives.SWEEP)))
     return {
         "mission": mission,
         "op": Objectives.SWEEP,
-        "name": "%s · 清剿" % String(m["name"]),
-        "op_name": Objectives.name_of(Objectives.SWEEP),
+        "name": "%s · %s" % [String(m["name"]), op_name],
+        "op_name": op_name,
         "brief_head": String(m["brief_head"]),
         "span_note": String(m["span_note"]),
         "story": [],
@@ -367,6 +476,42 @@ static func menu_index(mission: int, op: int) -> int:
         if int(list[i]["mission"]) == mission and int(list[i]["op"]) == op:
             return i
     return 0
+
+
+# ============================================================
+#  地图 / 玩法 分选（2026-10-25 制作人指令：选地图和选玩法分开）
+#  菜单不再走「图 × 玩法」平铺列表，而是地图一行、玩法一行各自翻。
+# ============================================================
+
+## 正位地图列表（菜单「地图」行）：带版本标注的显示名
+static func menu_maps() -> Array:
+    var out: Array = []
+    for i in Missions.count():
+        out.append({"mission": i, "label": Missions.menu_name_of(i)})
+    return out
+
+
+## 这张图在正位菜单上提供哪些玩法：任务表 menu_ops 显式给（北仓重置/商场重制只有
+## 一条自家玩法），没给就回落到 ops_for（清剿 + 行动表里排了的）。
+static func menu_ops(mission: int) -> Array[int]:
+    var m := Missions.at(clampi(mission, 0, Missions.count() - 1))
+    if m.has("menu_ops"):
+        var out: Array[int] = []
+        for o in m["menu_ops"]:
+            out.append(int(o))
+        return out
+    return ops_for(clampi(mission, 0, Missions.count() - 1))
+
+
+## 玩法行显示名：0 号行在有 op_label 的图上显示 op_label（封存行动/证物撤离），
+## 其余显示玩法本名（清剿/解救/守点/突袭）。
+static func op_display(mission: int, op: int) -> String:
+    if op == Objectives.SWEEP:
+        var m := Missions.at(clampi(mission, 0, Missions.count() - 1))
+        var l := String(m.get("op_label", ""))
+        if l != "":
+            return l
+    return Objectives.name_of(op)
 
 
 static func par(mission: int, op: int) -> Array:

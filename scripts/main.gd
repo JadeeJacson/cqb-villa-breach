@@ -43,9 +43,22 @@ func _ready() -> void:
     if "--mall" in OS.get_cmdline_user_args() and not Engine.has_meta("mall_cli_consumed"):
         Engine.set_meta("mall_cli_consumed",true)
         GameState.mission = 3
-    if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args():
+    # 2026-10-25 三新图转正（制作人指令）：北仓槽位 = 北仓重置（封存行动），与商场重制同款
+    # 重定向机制。老北仓几何（depot_builder）留给「经典地图」入口（legacy_depot_launch meta）
+    # 与回归（--legacy-depot）。
+    if Missions.map_key(GameState.mission)=="depot" \
+            and not "--legacy-depot" in OS.get_cmdline_user_args() \
+            and not Engine.get_meta("legacy_depot_launch",false):
+        Engine.set_meta("depot_reset_launch",true)
+        LoadingGate.begin("北仓 · 重置 · 封存行动", "构建关卡 …")
+        GameState.auto_start = false
+        get_tree().change_scene_to_file.call_deferred("res://scenes/dev/depot_reset_mission.tscn")
+        return
+    if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args() \
+            and not Engine.get_meta("legacy_mall_launch",false):
         Engine.set_meta("mall_reset_launch",true)
         Engine.set_meta("mall_reset_show_menu",not GameState.auto_start and not "--auto" in OS.get_cmdline_user_args())
+        LoadingGate.begin("商场 · 重制 · 证物撤离", "构建关卡 …")
         GameState.auto_start = false
         get_tree().change_scene_to_file.call_deferred("res://scenes/dev/mall_reset.tscn")
         return
@@ -167,6 +180,11 @@ func _ready() -> void:
         var error: Error = LoadingGate.transition("res://scenes/dev/motel_ring_select.tscn", "夜栖旅馆 · 双环行动")
         if error != OK:
             push_error("Cannot open rebuilt motel selection"))
+    menu.legacy_maps_requested.connect(func() -> void:
+        get_tree().paused = false
+        var error: Error = LoadingGate.transition("res://scenes/dev/legacy_maps.tscn", "经典地图")
+        if error != OK:
+            push_error("Cannot open legacy maps page"))
     menu.labs_requested.connect(func() -> void:
         get_tree().paused = false
         Engine.set_meta("lab_hub_from_game", true)

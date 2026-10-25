@@ -24,6 +24,7 @@ signal environment_requested
 signal labs_requested
 signal replay_library_requested
 signal training_requested
+signal legacy_maps_requested
 
 ## 主页「行动选择卡」要直接走行动表（与 GameState.cycle_scenario 同一张表、同一套回落规则）
 const Scenarios = preload("res://scripts/world/scenarios.gd")
@@ -39,8 +40,6 @@ const RAIL_X := 908.0               # 右栏左缘
 const RAIL_W := 324.0               # 右栏宽
 const RAIL_CX := RAIL_X + RAIL_W * 0.5   # 右栏说明行的居中中心
 
-var _motel_entry: Control
-var _mall_entry: Control
 var _root: Control
 var _help_panel: Control
 var _loadout_panel: Control
@@ -238,7 +237,7 @@ func _panel(name: String, w: float, h: float, tag := "", tag2 := "") -> VBoxCont
 # ============================================================
 
 func _build_title() -> void:
-    var box := _col("标题区", Vector2(CX - 320, 70), Vector2(640, 150), 6)
+    var box := _col("标题区", Vector2(CX - 320, 70), Vector2(640, 170), 6)
     _hide_on_modal.append(box)
     var hero := _row(box, "VILLA BREACH", Ui.S_HERO, Color(0.96, 0.93, 0.85), true)
     hero.add_theme_font_override("font", Ui.font_spaced(true, 6))
@@ -253,11 +252,15 @@ func _build_title() -> void:
     var best := String(GameState.best_scores.get(d, ""))
     _row(box, "每日挑战 · %s%s" % [d, ("　·　今日最佳 %s" % best) if best != "" else ""],
         Ui.S_TINY, Ui.GOLD)
+    # 生涯一行（原在左卡摘要里，四行选择卡装不下，挪到标题下居中）
+    _career_line = _row(box, "", Ui.S_TINY, Color(0.50, 0.52, 0.42))
+    _career_line.name = "L:生涯"
 
 
 func _build_menu() -> void:
     # 中列只留「开局」与退出：查阅类入口全在右栏，配置在左卡。
-    var box := _col("按钮列", Vector2(CX - COL_W * 0.5, 246), Vector2(COL_W, 220), 9)
+    # y 286：标题区现在多了生涯一行（y~236-260），从 246 挪下来让开。
+    var box := _col("按钮列", Vector2(CX - COL_W * 0.5, 286), Vector2(COL_W, 220), 9)
     _hide_on_modal.append(box)
     _btn(box, "开 始 行 动（单 人）", func() -> void:
         GameState.with_buddy = false
@@ -272,7 +275,8 @@ func _build_menu() -> void:
 
 
 # ============================================================
-#  左卡：出击配置（行动 / 难度 / 时段 + 装备摘要 + 回放录制开关）
+#  左卡：出击配置（地图 / 玩法 / 难度 / 时段 + 装备摘要 + 回放录制开关）
+#  2026-10-25 制作人指令：选地图和选玩法分开 —— 各占一行，各自翻。
 # ============================================================
 
 func _build_deploy_card() -> void:
@@ -288,18 +292,18 @@ func _build_deploy_card() -> void:
         {"fill": Color(0.03, 0.04, 0.06, 0.72), "tag": "MISSION SELECT", "tag2": "出击配置",
         "col": Color(Ui.AMBER, 0.9)})
 
-    var titles := ["行动 · 地图与玩法", "难度", "时段"]
-    for i in 3:
+    var titles := ["地图", "玩法", "难度", "时段"]
+    for i in 4:
         var which := i
-        var y := 12.0 + float(i) * 64.0
+        var y := 12.0 + float(i) * 58.0
         var cap := Ui.label(card, String(titles[i]), Ui.S_TINY, Ui.MUTED,
-            Vector2(16.0, y), Vector2(CARD_ROW_W, 20.0))
+            Vector2(16.0, y), Vector2(CARD_ROW_W, 18.0))
         cap.name = "L:选择标题%d" % i
         var row := HBoxContainer.new()
         row.name = "选择行%d" % i
         row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        row.position = Vector2(16.0, y + 20.0)
-        row.size = Vector2(CARD_ROW_W, 46.0)
+        row.position = Vector2(16.0, y + 18.0)
+        row.size = Vector2(CARD_ROW_W, 38.0)
         row.add_theme_constant_override("separation", 6)
         card.add_child(row)
         _sel_arrow(row, "‹", func() -> void: _step_select(which, -1))
@@ -310,7 +314,7 @@ func _build_deploy_card() -> void:
         val.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
         val.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         val.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        val.custom_minimum_size = Vector2(200.0, 46.0)
+        val.custom_minimum_size = Vector2(200.0, 38.0)
         val.set_meta("cx", CARD_X + 16.0 + CARD_ROW_W * 0.5)    # 两侧箭头同宽 → 值的中心 = 行的中心
         Ui.ink(val, Ui.S_BODY, Ui.INK, true, 0)
         row.add_child(val)
@@ -319,7 +323,7 @@ func _build_deploy_card() -> void:
 
     var rule := ColorRect.new()
     rule.color = Color(1.0, 1.0, 1.0, 0.08)
-    rule.position = Vector2(16.0, 214.0)
+    rule.position = Vector2(16.0, 250.0)
     rule.size = Vector2(CARD_ROW_W, 1.0)
     rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
     card.add_child(rule)
@@ -327,13 +331,12 @@ func _build_deploy_card() -> void:
     var low := VBoxContainer.new()
     low.name = "出击下段"
     low.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    low.position = Vector2(16.0, 224.0)
-    low.size = Vector2(CARD_ROW_W, 156.0)
+    low.position = Vector2(16.0, 258.0)
+    low.size = Vector2(CARD_ROW_W, 120.0)
     low.add_theme_constant_override("separation", 6)
     card.add_child(low)
     _deploy_low = low
     _loadout_line = _card_line(low)
-    _career_line = _card_line(low, Ui.MUTED)
     var gear := _pbtn(low, "装 备 与 配 件", func() -> void:
         _refresh_loadout()
         _loadout_panel.visible = true)
@@ -385,37 +388,20 @@ func _build_rail() -> void:
     _hide_on_modal.append(help_col)
     _rail_btn(help_col, "操 作 说 明", func() -> void: _help_panel.visible = true)
 
+    # 2026-10-25 三新图转正：旅馆/商场已进地图行，北仓重置同理；右栏不再放单图入口，
+    # 老图（夜栖旅舍/北仓/商场/旧切片）统一收进「经典地图」页。
     _rail_cap("更多地图", 300.0)
-    var motel := _rail_col("双环旅馆入口", 320.0)
-    _hide_on_modal.append(motel)
-    _motel_entry = motel
-    var motel_btn := _rail_btn(motel, "夜栖旅馆 · 双环行动", func() -> void:
-        motel_requested.emit())
-    motel_btn.tooltip_text = "完整地图 · 四玩法 · 独立试运行"
-    var mall := _rail_col("商场重制入口", 374.0)
-    _hide_on_modal.append(mall)
-    _mall_entry = mall
-    var mall_btn := _rail_btn(mall, "新商场 · 重制行动", func() -> void:
-        get_tree().paused = false
-        GameState.mission = 3
-        GameState.op = 0
-        GameState.daily_mode = false
-        GameState.pending_seed = randi()
-        Engine.set_meta("mall_reset_launch", true)
-        if LoadingGate.transition("res://scenes/dev/mall_reset.tscn", "新商场 · 重制行动") != OK:
-            push_error("Cannot open mall reset scene"))
-    mall_btn.tooltip_text = "四层新图 · 沿用所选装备与难度"
-    var env := _rail_col("环境预览", 428.0)
-    _hide_on_modal.append(env)
-    _rail_btn(env, "别墅 · 旧切片预览", func() -> void: environment_requested.emit())
-    _rail_note(env, "历史美术切片 · 非完整行动")
+    var legacy := _rail_col("经典地图入口", 320.0)
+    _hide_on_modal.append(legacy)
+    _rail_btn(legacy, "经典地图 · 老图体验", func() -> void: legacy_maps_requested.emit())
+    _rail_note(legacy, "夜栖旅舍 · 北仓 · 商场 · 旧切片")
 
-    _rail_cap("档案与工具", 502.0)
-    var labs := _rail_col("实验室入口", 522.0)
+    _rail_cap("档案与工具", 404.0)
+    var labs := _rail_col("实验室入口", 424.0)
     _hide_on_modal.append(labs)
     _rail_btn(labs, "内容与实验室", func() -> void: labs_requested.emit())
     _rail_note(labs, "武器 · 人物 · 新地图 · 历史")
-    var misc := _rail_col("查阅入口", 592.0)
+    var misc := _rail_col("查阅入口", 494.0)
     _hide_on_modal.append(misc)
     _rail_btn(misc, "战 功 与 称 号", func() -> void:
         _refresh_achievements()
@@ -484,10 +470,13 @@ func _build_tips() -> void:
 
 
 func _build_version() -> void:
-    # 中列按钮下方的空地：左下角归速记卡 + 取景框角臂，版本号别再去挤
+    # 中列按钮下方的空地：左下角归速记卡 + 取景框角臂，版本号别再去挤。
+    # 挪进中列后它落在了三块面板的开屏区里 —— 面板打开时必须让位（content_hub 的
+    # 全菜单审计当场逮住：面板文字与版本号压叠 162px）。
     var ver := Ui.label_c(_root, "开发版本 · Godot 4.7.2", Ui.S_TINY,
         Color(0.40, 0.42, 0.45), CX, 524.0, 320.0, 20.0)
     ver.name = "L:版本"
+    _hide_on_modal.append(ver)
 
 
 func _sel_arrow(parent: Control, text: String, cb: Callable) -> void:
@@ -504,30 +493,39 @@ func _sel_arrow(parent: Control, text: String, cb: Callable) -> void:
     b.pressed.connect(cb)
 
 
-## which: 0 行动（沿行动表平铺列表走，图与玩法一起定）/ 1 难度 / 2 时段。step: ±1。
+## which: 0 地图 / 1 玩法 / 2 难度 / 3 时段。step: ±1。
+## 2026-10-25 制作人指令：选地图和选玩法分开 —— 地图沿正位任务表走，
+## 玩法沿「这张图在正位菜单提供的玩法」走（北仓重置/商场重制只有自家那一条）。
 func _step_select(which: int, step: int) -> void:
     match which:
         0:
-            var n: int = Scenarios.menu_count()
-            if n > 0:
-                var cur: int = Scenarios.menu_index(GameState.mission, GameState.op)
-                var nxt: Dictionary = Scenarios.menu_at(posmod(cur + step, n))
-                GameState.mission = clampi(int(nxt["mission"]), 0, Missions.count() - 1)
-                GameState.op = int(nxt["op"])
+            GameState.mission = posmod(GameState.mission + step, Missions.count())
+            # 换图后当前玩法可能不在新图的玩法表里（如从别墅守点切到北仓重置）→ 夹回表内
+            var ops := Scenarios.menu_ops(GameState.mission)
+            if not ops.has(GameState.op):
+                GameState.op = ops[0] if not ops.is_empty() else 0
         1:
-            GameState.difficulty = posmod(GameState.difficulty + step, GameState.DIFF_NAMES.size())
+            var ops2 := Scenarios.menu_ops(GameState.mission)
+            if ops2.size() > 1:
+                var idx := ops2.find(GameState.op)
+                if idx < 0:
+                    idx = 0
+                GameState.op = ops2[posmod(idx + step, ops2.size())]
         2:
+            GameState.difficulty = posmod(GameState.difficulty + step, GameState.DIFF_NAMES.size())
+        3:
             GameState.level_variant = posmod(GameState.level_variant + step, GameState.VARIANT_NAMES.size())
     GameState.save_settings()
     _refresh_loadout()
 
 
 func _refresh_select() -> void:
-    if _sel_values.size() < 3:
+    if _sel_values.size() < 4:
         return
-    _sel_values[0].text = "商场重制 · 证物撤离" if GameState.mission==3 and not "--legacy-mall" in OS.get_cmdline_user_args() else GameState.scenario_name()
-    _sel_values[1].text = GameState.diff_name()
-    _sel_values[2].text = GameState.variant_name()
+    _sel_values[0].text = Missions.menu_name_of(GameState.mission)
+    _sel_values[1].text = Scenarios.op_display(GameState.mission, GameState.op)
+    _sel_values[2].text = GameState.diff_name()
+    _sel_values[3].text = GameState.variant_name()
 
 
 func _sync_cards() -> void:

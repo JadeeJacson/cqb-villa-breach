@@ -222,12 +222,13 @@ func _check_table() -> void:
         _ok(Objectives.rule(o) != "", "玩法「%s」有一句话规则进简报" % Objectives.name_of(o))
 
     # —— 回落：没排上新玩法的图，问到不存在的组合必须落回该图的清剿，且如实报自己的名字
-    # （北仓现在有解救与守点，所以"没排上"这条拿商场与旅舍来证 —— 它们各只有清剿）
-    var fb: Dictionary = Scenarios.lookup(2, Objectives.HOLD)
+    # （2026-10-25 三新图转正后，四玩法齐的图是别墅与双环旅馆、北仓有解救守点，
+    #   "没排上"这条只剩商场（重制）能证 —— 它只有自家那一条整段玩法）
+    var fb: Dictionary = Scenarios.lookup(3, Objectives.HOLD)
     _ok(int(fb["op"]) == Objectives.SWEEP, "商场没排守点 → 回落成清剿（实际 op=%d）" % int(fb["op"]))
-    _ok(fb["par"] == Missions.par(2), "回落之后的分数线是商场自己那条（%s）" % str(fb["par"]))
-    _ok(int(Scenarios.lookup(2, Objectives.RESCUE)["op"]) == Objectives.SWEEP, "商场没排解救 → 回落成清剿")
-    _ok(int(Scenarios.lookup(3, Objectives.RAID)["op"]) == Objectives.SWEEP, "旅舍没排突袭 → 回落成清剿")
+    _ok(fb["par"] == Missions.par(3), "回落之后的分数线是商场自己那条（%s）" % str(fb["par"]))
+    _ok(int(Scenarios.lookup(3, Objectives.RESCUE)["op"]) == Objectives.SWEEP, "商场没排解救 → 回落成清剿")
+    _ok(int(Scenarios.lookup(3, Objectives.RAID)["op"]) == Objectives.SWEEP, "商场没排突袭 → 回落成清剿")
     # 反过来：北仓这两行现在必须是真的在，不能悄悄回落（回落了 HUD 会显示清剿，玩家以为选错了）
     var dres := Scenarios.lookup(1, Objectives.RESCUE)
     var dhold := Scenarios.lookup(1, Objectives.HOLD)

@@ -13,7 +13,12 @@ var evidence := 0
 var total := 0
 
 func _ready() -> void:
-    if not bool(ProjectSettings.get_setting("application/config/use_custom_user_dir",false)) or ProjectSettings.get_setting("application/config/custom_user_dir_name","")!="VillaBreachDepotResetLab" or OS.get_user_data_dir().get_file()!="VillaBreachDepotResetLab":
+    # 2026-10-25 北仓槽位转正：主菜单选「北仓 · 重置」经 main.gd 重定向进来时
+    # （Engine meta depot_reset_launch），允许跑在共享档案 —— 前提是任务自身挂
+    # development_run（试运行不计生涯，par 未实玩校准），不会写制作人的真档案。
+    # 直接开场景 / 走实验室 bootstrap 的老入口仍要求隔离档案，口径不变。
+    var game_flow := bool(Engine.get_meta("depot_reset_launch", false))
+    if not game_flow and (not bool(ProjectSettings.get_setting("application/config/use_custom_user_dir",false)) or ProjectSettings.get_setting("application/config/custom_user_dir_name","")!="VillaBreachDepotResetLab" or OS.get_user_data_dir().get_file()!="VillaBreachDepotResetLab"):
         push_error("Use tools/depot_reset/production_fixture.py; refusing shared career data")
         get_tree().quit(2)
         return
