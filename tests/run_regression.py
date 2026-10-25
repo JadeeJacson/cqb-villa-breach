@@ -24,6 +24,7 @@ SPECS = {
     "m870_action_machine": ("verify_m870_action_machine.gd", 30, 60, r"M870_ACTION_DONE checks=(\d+) failed=(\d+)"),
     "m870_fps_arms": ("verify_m870_fps_arms.tscn", 120, 1000, r"M870_FPS_ARMS_DONE checks=(\d+) failed=(\d+)"),
     "m490_break": ("verify_m490_break.tscn", 60, 11, r"\[M490-BREAK\] checks=(\d+) failed=(\d+)"),
+    "d3_attachments": ("verify_d3_attachments.tscn", 60, 10, r"\[D3-ATTACH\] checks=(\d+) failed=(\d+)"),
     "tactical_replay": ("villa_round2/verify_tactical_replay.tscn", 180, 90, r"\[TACTICAL-REPLAY-DONE\] checks=(\d+) failures=(\d+)"),
     "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
@@ -201,6 +202,12 @@ def execute(name: str, args: list[str], budget: int, godot: str, output: Path, e
     log = output / f"{name}.log"
     env = os.environ.copy()
     env.update(GODOT_SILENCE_ROOT_WARNING="1", XDG_DATA_HOME=str(output / "user" / name))
+    # Windows 隔离：user:// 走 %APPDATA%\Godot\...，XGD_DATA_HOME 在这台机器上是
+    # 摆设 —— 2026-10-25 实测测试套件（d3_attachments 的 save_settings）把
+    # 解锁状态写进了制作人真实存档，verify 加载后才红。Linux 口径的隔离假设
+    # 在 Windows 必须补上 APPDATA 重定向，否则测试读写全是真实用户档。
+    if os.name == "nt":
+        env["APPDATA"] = str(output / "user" / name / "appdata")
     command = [godot, "--headless", "--path", str(ROOT), *args]
     start = time.monotonic()
     timed_out = False
