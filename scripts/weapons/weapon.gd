@@ -12,6 +12,8 @@ const GunKit = preload("res://scripts/weapons/gun_kit.gd")
 const M870Model = preload("res://scripts/weapons/m870_model.gd")
 ## m490 折转铰链的进度→角度纯函数（scripts/fps/shotgun/m490_break_present.gd）
 const M490BreakPresent = preload("res://scripts/fps/shotgun/m490_break_present.gd")
+## ir40 转轮推进的进度→角度纯函数（scripts/fps/launcher/ir40_drum_present.gd）
+const Ir40DrumPresent = preload("res://scripts/fps/launcher/ir40_drum_present.gd")
 var _m870: Node3D
 ## m490 折转枢轴（_build_model 里重挂两管+护木），换弹时由 m490_break_present 驱动
 var _break_pivot: Node3D
@@ -19,6 +21,10 @@ var _break_spent := 0          ## 换弹开始时已击发的壳数（开铰时�
 var _break_ejected := false
 ## D3 战术手电侧挂的光体（挂 _muzzle 下，光束跟枪走）；阴影关（影子预算纪律）
 var _weapon_light: SpotLight3D
+## ir40 转轮：drum_ir40 件引用 + 已推进巢数 + 本次推进进度（0→1）
+var _drum: Node3D
+var _drum_index := 0
+var _drum_spin := 1.0
 ## Dedicated M870 director owns action time only. Inventory/readiness stay here.
 var m870_managed := false
 var m870_reload_request := Callable()
@@ -209,6 +215,10 @@ func _build_model() -> void:
     _port.position = GunKit.anchor(data.model_kind, "port")
     _model.add_child(_port)
 
+    # ir40 转轮：击发后逐发 72° 推进（drum_ir40 件绕管轴 z），弹药结算不动。
+    if data.id == "ir40":
+        _drum = _model.get_node_or_null("drum_ir40") as Node3D
+
     # D3 战术侧挂（手电）：座是管下几何；光体挂 _muzzle 下让光束跟枪走。
     # 开关每帧镜像玩家的 flashlight_on（update），T 键心智模型不变；阴影关。
     # 必须在 _muzzle 创建之后（光体是它的子节点）。
@@ -279,6 +289,10 @@ func try_fire(spread_deg: float) -> bool:
     if m870_managed:
         m870_needs_pump=true
         m870_spent_pending=true
+    if data.id == "ir40":
+        # 转轮推进：巢数 +1，呈现层在 update 里缓出转到位（弹药结算已在此完成）
+        _drum_index += 1
+        _drum_spin = 0.0
 
     var from := _player.eye_position()
     var base_dir := _player.eye_forward()
@@ -601,6 +615,10 @@ func update(delta: float, ads_amount: float, is_current: bool) -> void:
     # 每帧同步免挂切枪钩子；_player 为空（呈现层测试）时保持当前态。
     if _weapon_light != null and _player != null:
         _weapon_light.visible = _player.flashlight_on
+    # ir40 转轮：击发后缓出推进到目标角（纯呈现，结算在 try_fire 已完成）
+    if _drum != null and _drum_spin < 1.0:
+        _drum_spin = minf(1.0, _drum_spin + delta / Ir40DrumPresent.SPIN_TIME)
+        _drum.rotation.z = Ir40DrumPresent.target_angle(_drum_index) * Ir40DrumPresent.eased(_drum_spin)
 
 
 ## Called only by the director's knife_hit marker, never by Player's instant gun jab.
