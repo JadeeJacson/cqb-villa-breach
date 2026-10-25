@@ -54,6 +54,9 @@ func _ready() -> void:
     _button("队友上铐（独立场景）",func() -> void:
         get_tree().paused = false
         get_tree().change_scene_to_file("res://scenes/flow/training_buddy_cuff.tscn"))
+    _button("护送人质实操（独立场景）",func() -> void:
+        get_tree().paused = false
+        get_tree().change_scene_to_file("res://scenes/flow/training_escort.tscn"))
     _button("返回训练选择",return_training)
 
 func _world() -> void:
