@@ -55,6 +55,9 @@ func _ready() -> void:
     # 诊断开关：--cull 在正式任务里临时开视锥/遮挡剔除（与 art slice 同款），量"剔除=关"的真实代价
     if "--cull" in OS.get_cmdline_user_args():
         get_viewport().use_occlusion_culling = true
+    # 反向诊断口：--no-cull 把 main.gd 默认开的剔除关回去，做剔除收益的 A/B
+    if "--no-cull" in OS.get_cmdline_user_args():
+        get_viewport().use_occlusion_culling = false
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -90,7 +93,13 @@ func _process(delta: float) -> void:
             meshes += 1
         for n in get_tree().current_scene.find_children("*", "Light3D", true, false):
             lights += 1
-        print("[PERF-CPU] process %.2fms｜physics %.2fms｜节点 %d｜MeshInstance3D %d｜Light3D %d｜VillaDoorTraffic %d" % [proc_ms, phys_ms, nodes, meshes, lights,
+        var top := PackedStringArray()
+        for c in get_tree().current_scene.get_children():
+            top.append("%s(%d)" % [c.name, c.get_child_count()])
+        print("[PERF-CPU] 场景 %s｜顶层 %s" % [
+            get_tree().current_scene.scene_file_path if get_tree().current_scene != null else "?", " ".join(top)])
+        print("[PERF-CPU] process %.2fms｜physics %.2fms｜节点 %d｜MeshInstance3D %d｜Light3D %d｜VillaDoorTraffic %d" % [
+            proc_ms, phys_ms, nodes, meshes, lights,
             get_tree().current_scene.find_children("VillaDoorTraffic", "*", true, false).size()])
     _label.text = s
 

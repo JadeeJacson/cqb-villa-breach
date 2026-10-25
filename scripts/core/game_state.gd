@@ -270,17 +270,43 @@ func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
     var fixed := _seed_from_cmdline()
     pending_seed = fixed if fixed != 0 else randi()
+    var forced := _mission_from_cmdline()
+    if forced >= 0:
+        mission = forced
     _register_input()
     _load_settings()
+    # --mission/--variant 要压过存档：_load_settings 会覆盖前面的赋值，所以放在它后面再来一次
+    if forced >= 0:
+        mission = forced
+    var forced_variant := _variant_from_cmdline()
+    if forced_variant >= 0:
+        level_variant = forced_variant
 
 
 ## --seed=N：固定本局布点种子。给性能 A/B 与复现跑法用（同一种子=同一布点，
 ## 对比帧率时消掉「战斗状态不同导致负载不同」的噪声）；不带参数一行不受影响。
+## --mission=N：任务表下标（0=别墅…），压过存档里的选择 —— 跑哪张图也要能钉死，
+## 否则 A/B 会撞上「存档里选了商场」这种图都换了的事故（2026-10-24 实测撞过）。
 func _seed_from_cmdline() -> int:
     for arg in OS.get_cmdline_user_args():
         if arg.begins_with("--seed="):
             return int(arg.trim_prefix("--seed="))
     return 0
+
+
+func _mission_from_cmdline() -> int:
+    for arg in OS.get_cmdline_user_args():
+        if arg.begins_with("--mission="):
+            return int(arg.trim_prefix("--mission="))
+    return -1
+
+
+## --variant=N：时段变体（0 夜间/1 白天/2 雨夜），同样用于钉死 A/B 条件。
+func _variant_from_cmdline() -> int:
+    for arg in OS.get_cmdline_user_args():
+        if arg.begins_with("--variant="):
+            return int(arg.trim_prefix("--variant="))
+    return -1
 
 
 # ============================================================
