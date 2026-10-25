@@ -28,9 +28,9 @@ func _ready() -> void:
         ["01-entry",Vector3(0,1.7,23),Vector3(0,1.7,7)],
         ["02-gallery",Vector3(-3,1.7,8),Vector3(-8,1.7,-5)],
         ["03-shop",Vector3(-13.5,1.7,7.5),Vector3(-20,1.1,1.5)],
-        ["04-upper-atrium",Vector3(-3,5.9,8),Vector3(3,5,-6)],
+        ["04-upper-atrium",Vector3(-3,5.9,8),Vector3(-14,4.7,3)],
         ["05-basement",Vector3(-13.5,-1.9,7.5),Vector3(-20,-2.5,1.5)],
-        ["06-third-floor",Vector3(-3,10.1,8),Vector3(3,9.5,-6)]]
+        ["06-third-floor",Vector3(-3,10.1,8),Vector3(14,9.2,3)]]
     for view in views:
         if actors: runtime.player.position = view[1]-Vector3.UP*1.62
         cam.global_position = view[1]

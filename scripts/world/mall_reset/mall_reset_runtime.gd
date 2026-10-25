@@ -375,6 +375,14 @@ func _lighting() -> void:
     setting.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     setting.ambient_light_color = Color("d6e2ea")
     setting.ambient_light_energy = [.25,.48,.3][variant]
+    setting.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+    setting.ssao_enabled = true
+    setting.ssao_radius = .9
+    setting.ssao_intensity = 1.5
+    setting.glow_enabled = true
+    setting.glow_intensity = .55
+    setting.glow_bloom = .04
+    setting.glow_hdr_threshold = 1.1
     env.environment = setting
     add_child(env)
     var sun := DirectionalLight3D.new()
@@ -384,15 +392,28 @@ func _lighting() -> void:
     sun.shadow_enabled = true
     sun.directional_shadow_max_distance = 65
     add_child(sun)
+    # Zoned fixture lighting per floor: warm retail palettes above, cool utility
+    # light in B1. Shadowless omnis keep the shadow-budget cost on the sun only.
+    var tones := {"b1":Color("c9dcec"),"1f":Color("ffe4bb"),"2f":Color("e9edf4"),"3f":Color("ffd9a8")}
+    var energies := {"b1":.9,"1f":1.1,"2f":1.0,"3f":1.05}
     for floor: Dictionary in level.floors:
-        for x in [-17.0,0.0,17.0]:
+        var y := float(floor.elevation)+2.9
+        for spot in [[0.0,-7.0],[0.0,7.0],[-9.0,0.0],[9.0,0.0],[0.0,0.0],[0.0,14.0],[-15.0,14.0],[15.0,14.0],[0.0,-14.0]]:
             var light := OmniLight3D.new()
-            light.position = Vector3(x,float(floor.elevation)+2.8,0)
-            light.omni_range = 20
-            light.light_energy = 1.3
-            light.light_color = Color("ffe4bb")
+            light.position = Vector3(spot[0],y,spot[1])
+            light.omni_range = 15.0
+            light.light_energy = energies[floor.id]
+            light.light_color = tones[floor.id]
             light.shadow_enabled = false
             world.add_child(light)
+        for x in [-25.0,25.0]:
+            var stair := OmniLight3D.new()
+            stair.position = Vector3(x,y-0.2,-9.0)
+            stair.omni_range = 9.0
+            stair.light_energy = .7
+            stair.light_color = tones[floor.id]
+            stair.shadow_enabled = false
+            world.add_child(stair)
     var marker := Dressing.new()
     marker.sign_at(world,"撤离集合点\n收集两份证物并控制全部嫌犯",anchor("mall.a.exit")+Vector3.UP*2.3)
     var entrance := marker.sign_at(world,"南 门 商 场",Vector3(0,3.15,18.4))

@@ -1,5 +1,8 @@
 extends RefCounted
 ## Runtime-only dressing. Structural coordinates stay in procedural-city's export.
+## Props hug walls and leave door pockets, room centres and crossing lanes clear:
+## encounter slots sit in every corner-shop centre, evidence in 3f.security and
+## b1.shop_ws, and both must stay reachable for real navigation.
 const ROOT := "res://assets/environment/mall_reset/reused/"
 var materials: Dictionary = {}
 var scenes: Dictionary = {}
@@ -12,7 +15,7 @@ var compound_savings := 0
 
 func material(key: String) -> StandardMaterial3D:
     if materials.has(key): return materials[key]
-    var palette := {"metal":Color("7d8589"),"metal_dark":Color("343b40"),"black":Color("171c22"),"white":Color("dfddd4"),"wood_light":Color("a48a65"),"beige":Color("c4bba5"),"fabric_dark":Color("38474e"),"cardboard":Color("99754e"),"red":Color("a64636"),"glass":Color("83a7ab"),"screen_blue":Color("204a64"),"led_warm":Color("f0dab0")}
+    var palette := {"metal":Color("7d8589"),"metal_dark":Color("343b40"),"black":Color("171c22"),"white":Color("dfddd4"),"wood_light":Color("a48a65"),"beige":Color("c4bba5"),"fabric_dark":Color("38474e"),"cardboard":Color("99754e"),"red":Color("a64636"),"glass":Color("83a7ab"),"screen_blue":Color("204a64"),"led_warm":Color("f0dab0"),"wood_dark":Color("5d4a33"),"green":Color("5c7a52")}
     var m := StandardMaterial3D.new()
     m.albedo_color = palette.get(key, Color("86928e"))
     m.roughness = .78
@@ -38,7 +41,7 @@ func box(parent: Node3D, size: Vector3, at: Vector3, key: String, solid: bool = 
         var body := StaticBody3D.new()
         body.collision_layer = 1
         body.collision_mask = 0
-        body.set_meta("pen_mat", "wood" if key in ["wood_light", "cardboard"] else "metal")
+        body.set_meta("pen_mat", "wood" if key in ["wood_light", "cardboard", "wood_dark"] else "metal")
         mi.add_child(body)
         if size.y >= .72 and size.x >= .8 and size.z >= .5:
             body.set_meta("mall_cover_box",size)
@@ -89,19 +92,42 @@ func model(parent: Node3D, key: String, at: Vector3, yaw: float = 0.0, solid: bo
     real_instances += 1
     return instance
 
-func _mesh_collisions(node: Node) -> void:
-    if node is MeshInstance3D and node.mesh != null:
-        var body := StaticBody3D.new()
-        body.collision_layer = 1
-        body.collision_mask = 0
-        body.set_meta("pen_mat", "wood")
-        node.add_child(body)
+## One centered body per solid instance. The body sits on the instance AABB
+## centre so cover sampling (which assumes a centered body) keeps working, and
+## every collider keeps its exact world transform: no inflated proxy boxes.
+func _mesh_collisions(instance: Node3D) -> void:
+    var stack: Array = [instance]
+    var collected: Array = []
+    while not stack.is_empty():
+        var node: Node = stack.pop_back()
+        if node is StaticBody3D: continue
+        for child in node.get_children(): stack.append(child)
+        if node is MeshInstance3D and node.mesh != null: collected.append(node)
+    if collected.is_empty(): return
+    var lo := Vector3(INF,INF,INF)
+    var hi := -lo
+    var frames: Array = []
+    for node in collected:
+        var t: Transform3D = instance.global_transform.affine_inverse()*node.global_transform
+        var aabb: AABB = t*node.mesh.get_aabb()
+        lo = lo.min(aabb.position); hi = hi.max(aabb.end)
+        frames.append([t.origin,node.mesh])
+    var size := hi-lo
+    var center := (hi+lo)*.5
+    var body := StaticBody3D.new()
+    body.collision_layer = 1
+    body.collision_mask = 0
+    body.set_meta("pen_mat","wood")
+    instance.add_child(body)
+    body.position = center
+    if size.y >= .72 and size.x >= .8 and size.z >= .5:
+        body.set_meta("mall_cover_box",size)
+    for row in frames:
         var collider := CollisionShape3D.new()
-        collider.shape = node.mesh.create_trimesh_shape()
+        collider.shape = row[1].create_trimesh_shape()
+        collider.position = row[0]-center
         body.add_child(collider)
-        bodies += 1
-    for child in node.get_children():
-        if not child is StaticBody3D: _mesh_collisions(child)
+    bodies += 1
 
 func sign_at(parent: Node3D, text: String, at: Vector3, yaw: float = 0.0) -> Label3D:
     var label := Label3D.new()
@@ -130,71 +156,28 @@ func build(root: Node3D, level: Dictionary) -> Dictionary:
         var props := Node3D.new()
         props.name = room.id.replace(".", "_")
         root.add_child(props)
-        # Keep central room anchors, portal approaches, cores and service lanes clear.
-        if local_id.begins_with("shop_"):
-            var west: bool = local_id in ["shop_wn","shop_ws"]
-            var wall_x: float = b[0]+1.15 if west else b[1]-1.15
-            var yaw: float = PI*.5 if west else -PI*.5
-            if room.floor == "b1":
-                for dz in [-2.4,2.4]:
-                    model(props,"warehouse_pallet_real",Vector3(wall_x,y,center.z+dz),yaw,true)
-                    model(props,"carton_open_real",Vector3(wall_x,y+.15,center.z+dz))
-                    model(props,"storage_tote_empty_real",Vector3(wall_x+(1.4 if west else -1.4),y,center.z+dz))
-                model(props,"warehouse_handtruck_real",center+Vector3(2,0,2.7))
-            elif room.floor == "3f":
-                if local_id.ends_with("n"):
-                    for dz in [-2.0,2.0]:
-                        retail(props,"fridge_display",Vector3(wall_x,y,center.z+dz),yaw)
-                    model(props,"shop_counter_real",center+Vector3(0,0,2.7),0,true)
-                    model(props,"checkout_terminal_real",center+Vector3(0,1,2.7))
-                else:
-                    for dx in [-2.3,2.3]:
-                        for dz in [-2.3,2.3]:
-                            box(props,Vector3(1.2,.78,.8),center+Vector3(dx,.39,dz),"wood_light")
-                            box(props,Vector3(1.2,.45,.5),center+Vector3(dx,.225,dz+.9),"fabric_dark")
-            else:
-                for dz in [-2.4,2.4]:
-                    retail(props,"shop_shelf_wall",Vector3(wall_x,y,center.z+dz),yaw)
-                for dz in [-2.3,2.3]:
-                    retail(props,"gondola_shelf" if room.floor=="1f" else "display_case",center+Vector3(0,0,dz))
-                model(props,"shop_counter_real",center+Vector3(2.0 if west else -2.0,0,2.7),0,true)
-                model(props,"checkout_terminal_real",center+Vector3(2.0 if west else -2.0,1.0,2.7))
-                model(props,"shopping_basket_real",center+Vector3(2.6 if west else -2.6,0,2.0))
-                model(props,"medicine_bottle_real" if local_id=="shop_en" else "storage_tote_empty_real",Vector3(wall_x,y+.15,center.z-2.4))
-            var back_sign := sign_at(props,"员工通道",Vector3(b[0]+.15 if west else b[1]-.15,y+2.72,center.z),yaw)
-            back_sign.font_size = 28
-            back_sign.pixel_size = .006
-            box(props,Vector3((b[1]-b[0])-.4,.25,.12),Vector3(center.x,y+2.6,b[3]-.15),colors[room.floor],false)
-            sign_at(props,room.label,Vector3(center.x,y+2.8,b[3]-.3))
-        elif local_id in ["south_w","south_e"]:
-            model(props,"shop_counter_real",center+Vector3(-3,0,-2),0,true)
-            model(props,"checkout_terminal_real",center+Vector3(-3,1,-2))
-            retail(props,"fridge_display",center+Vector3(4,0,-2))
-            for dx in [-3.0,3.0]:
-                # Low seating / tables break open floor without blocking the central passage.
-                box(props,Vector3(1.5,.78,.8),center+Vector3(dx,.39,1.5),"wood_light")
-                box(props,Vector3(1.5,.45,.55),center+Vector3(dx,.225,2.6),colors[room.floor])
-            sign_at(props,room.label,Vector3(center.x,y+2.8,b[3]-.3))
-        elif local_id == "security":
-            box(props,Vector3(2,.78,.8),center+Vector3(0,.39,-.9),"wood_light")
-            retail(props,"cash_register",center+Vector3(0,.78,-.9))
-            box(props,Vector3(.9,1.65,.45),center+Vector3(2.4,.825,0),"metal_dark")
-        elif local_id in ["freight","janitor","electrical"]:
-            model(props,"warehouse_pallet_real",center+Vector3(-.7,0,-.65),0,true)
-            model(props,"carton_open_real",center+Vector3(-.7,.15,-.65))
-            model(props,"warehouse_handtruck_real",center+Vector3(.7,0,-.65))
-        elif local_id == "wc":
-            # Placeholder sanitary fixtures, not a claim of building-code compliance.
-            for dx in [-1.6,0.0,1.6]:
-                box(props,Vector3(.6,.8,.5),center+Vector3(dx,.4,-1),"white")
-                box(props,Vector3(.06,2,1.3),center+Vector3(dx+.55,1,-.7),"beige")
-        elif local_id == "staff":
-            box(props,Vector3(1.8,.78,.8),center+Vector3(1.8,.39,.8),"wood_light")
-        elif local_id in ["gallery_n", "gallery_s"]:
-            # Two offset tall planters: bounded public sightline, no central choke.
-            for dx in [-8.0,8.0]:
-                box(props,Vector3(1.6,1.2,.7),center+Vector3(dx,.6,1.65),"beige")
-                box(props,Vector3(1.35,.4,.5),center+Vector3(dx,1.4,1.65),"fabric_dark",false)
+        match local_id:
+            "atrium":
+                # Only B1/1F have real slabs here; upper atrium floors are voids.
+                if room.floor in ["b1","1f"]: _atrium(props,center,room.floor,y)
+            "lobby": _lobby(props,center,y,room.floor)
+            "south_w": _cafe(props,center,y,room.floor)
+            "south_e": _south_shop(props,center,y,room.floor)
+            "gallery_n","gallery_s": _gallery(props,center,y,room.floor,local_id=="gallery_n")
+            "service_w","service_e": _service_aisle(props,center,y,local_id=="service_w")
+            "core_w","core_e": _core(props,center,y,local_id=="core_w")
+            "service_nw","service_ne": _service_back(props,center,y,local_id=="service_ne")
+            "service_turn": _service_hall(props,center,y)
+            "security": _security_office(props,center,y)
+            "wc": _wc(props,center,y)
+            "janitor": _janitor(props,center,y)
+            "electrical": _electrical(props,center,y)
+            "freight": _freight(props,center,y)
+            "staff": _staff(props,center,y)
+            "plaza": _plaza(props,center,y)
+            "shop_wn","shop_ws","shop_en","shop_es":
+                _shop(props,room,local_id,room.floor,center,y,b)
+            # gallery_w/e are short open connectors and stay clear.
         if room.purpose not in ["stairwell", "courtyard", "atrium"]:
             box(props,Vector3(minf(3.0,(b[1]-b[0])*.5),.04,.18),center+Vector3(0,3.05,0),"led_warm",false)
 
@@ -202,6 +185,413 @@ func build(root: Node3D, level: Dictionary) -> Dictionary:
     _finish_interiors(root,level,elevations)
     var batches := batch_primitives(root)
     return {"compound_body_savings":compound_savings,"collision_shapes_preserved":true,"primitive_batches":batches,"instances":instances,"real_model_instances":real_instances,"collision_bodies":bodies-compound_savings,"primitive_meshes":meshes}
+
+# --- Corner shops -----------------------------------------------------------
+# Outer wall (x edge) carries the single service/core door at dz=-0.7; the
+# storefront is the whole gallery-facing edge and stays walkable.
+func _shop(props: Node3D, room: Dictionary, local_id: String, floor_id: String, center: Vector3, y: float, b: Array) -> void:
+    var west: bool = local_id in ["shop_wn","shop_ws"]
+    var s_out := -1.0 if west else 1.0
+    var yaw_in := PI*.5 if west else -PI*.5
+    var wall_x: float = b[0]+1.15 if west else b[1]-1.15
+    var at := func(dx: float, dz: float, dy: float = 0.0) -> Vector3:
+        return center+Vector3(s_out*dx,dy,dz)
+    # Shared base per floor. dx>0 leans toward the outer wall, dx<0 toward the
+    # storefront; the outer door pocket at dz -0.7 stays clear.
+    if floor_id == "b1":
+        for dz in [-2.4,2.4]:
+            model(props,"warehouse_pallet_real",at.call(4.15,dz),yaw_in,true)
+            model(props,"carton_open_real",at.call(4.15,dz,.15))
+            model(props,"storage_tote_empty_real",at.call(2.75,dz))
+        model(props,"warehouse_handtruck_real",center+Vector3(2,0,2.7))
+        model(props,"warehouse_shelf_real",at.call(1.6,4.5),PI,true)
+        model(props,"warehouse_shelf_real",at.call(-0.4,4.5),PI,true)
+        model(props,"pallet_rack_bay_fixed_real",at.call(0.6,3.4),0,true)
+        model(props,"roll_cage_trolley_real",at.call(2.6,-3.5),s_out*.4,true)
+        model(props,"warehouse_safety_cone_real",at.call(3.3,.9))
+        model(props,"utility_cart_two_shelf_real",at.call(1.0,-3.9),s_out*.5,true)
+        model(props,"flat_shipping_box_real",at.call(1.6,4.5,1.92))
+        model(props,"flat_shipping_box_real",at.call(-0.4,4.5,1.92))
+        model(props,"storage_tote_empty_real",at.call(-2.2,4.4),0,true)
+        model(props,"pallet_rack_bay_fixed_real",at.call(0.6,-3.4),0,true)
+        model(props,"storage_tote_empty_real",at.call(-2.6,-4.0),.3,true)
+        model(props,"carton_open_real",at.call(-2.6,-3.55,.3))
+    elif floor_id == "3f":
+        for dz in [-2.4,2.4]:
+            retail(props,"fridge_display",Vector3(wall_x,y,center.z+dz),yaw_in)
+        model(props,"shop_counter_real",center+Vector3(-s_out*2.0,0,2.7),0,true)
+        model(props,"checkout_terminal_real",center+Vector3(-s_out*2.0,1,2.7))
+        _dining_set(props,at.call(-2.5,-2.6),2)
+        _dining_set(props,at.call(-2.5,2.6),2)
+        _dining_set(props,at.call(0.4,-2.6),2)
+        _dining_set(props,at.call(0.4,2.6),2)
+        match local_id:
+            "shop_wn":
+                model(props,"bakery_display_riser_real",at.call(-s_out*1.6,2.7,.98))
+                model(props,"bread_basket_real",at.call(-s_out*2.4,2.55,.98))
+                model(props,"bread_basket_real",at.call(-s_out*2.4,2.85,.98))
+                model(props,"menu_clip_stand_real",at.call(-s_out*1.2,2.85,.98))
+            "shop_ws":
+                model(props,"water_pitcher_enamel_real",at.call(-2.5,-2.6,.77))
+                model(props,"water_pitcher_enamel_real",at.call(0.4,2.6,.77))
+                model(props,"napkin_dispenser_counter_real",at.call(-2.3,2.75,.77))
+            "shop_en":
+                model(props,"dish_return_trolley_real",at.call(4.2,-3.9),s_out*PI*.5,true)
+                model(props,"drink_dispenser_closed_real",at.call(-s_out*2.6,2.6,.98))
+                model(props,"drink_dispenser_closed_real",at.call(-s_out*1.4,2.6,.98))
+            "shop_es":
+                model(props,"fruit_bowl_real",at.call(-2.5,2.6,.77))
+                model(props,"retail_paper_cup_stack_real",at.call(-s_out*1.5,2.6,.98))
+                model(props,"retail_paper_cup_stack_real",at.call(-s_out*1.5,2.8,.98))
+    else:
+        for dz in [-2.4,2.4]:
+            retail(props,"shop_shelf_wall",Vector3(wall_x,y,center.z+dz),yaw_in)
+        for dz in [-2.3,2.3]:
+            retail(props,"gondola_shelf" if floor_id=="1f" else "display_case",center+Vector3(0,0,dz))
+        model(props,"shop_counter_real",center+Vector3(-s_out*2.0,0,2.7),0,true)
+        model(props,"checkout_terminal_real",center+Vector3(-s_out*2.0,1,2.7))
+        model(props,"shopping_basket_real",center+Vector3(-s_out*2.6,0,2.0))
+        model(props,"medicine_bottle_real" if local_id=="shop_en" else "storage_tote_empty_real",Vector3(wall_x,y+.15,center.z-2.4))
+        # Themed layer: one distinct retail story per shop.
+        if floor_id == "1f" and local_id == "shop_wn":
+            model(props,"mobile_garment_rail_real",at.call(4.0,1.4),PI*.5,true)
+            model(props,"mobile_garment_rail_real",at.call(4.0,3.2),PI*.5,true)
+            box(props,Vector3(.9,.75,.6),at.call(2.9,-3.9),"wood_light")
+            model(props,"folded_shirt_real",at.call(2.75,-4.0,.78))
+            model(props,"folded_shirt_real",at.call(3.05,-3.8,.78))
+            model(props,"folded_denim_jeans_real",at.call(2.9,-3.9,.78))
+            box(props,Vector3(.35,.9,.35),at.call(1.4,3.9),"white")
+            model(props,"hat_fedora_real",at.call(1.4,3.9,.92))
+            retail(props,"mannequin",at.call(2.9,3.6),yaw_in+.4)
+            model(props,"price_stand_real",at.call(3.6,2.0))
+        elif floor_id == "1f" and local_id == "shop_ws":
+            retail(props,"cooler_box",at.call(3.5,1.0))
+            retail(props,"cooler_box",at.call(3.5,1.9))
+            retail(props,"snack_box",at.call(3.4,3.6))
+            retail(props,"box_stack_shop",at.call(-1.0,3.9))
+            retail(props,"drink_bottles",at.call(2.3,2.7,.99))
+            model(props,"retail_hand_basket_real",at.call(1.7,2.55,.99))
+            model(props,"floor_mat_ribbed_entry_real",at.call(3.9,-0.7,.011))
+            model(props,"waste_bin_real",at.call(4.4,4.4),0,true)
+        elif floor_id == "1f" and local_id == "shop_en":
+            model(props,"mobile_display_stand_real",at.call(2.6,1.6),yaw_in,true)
+            model(props,"flat_panel_monitor_real",at.call(-s_out*1.8,2.7,.98))
+            model(props,"laptop_open_real",at.call(-s_out*2.2,2.55,.98),s_out*1.2)
+            model(props,"price_stand_real",at.call(.9,-3.9))
+            model(props,"price_stand_real",at.call(-1.1,-3.9))
+            model(props,"paper_stack_real",at.call(-s_out*1.3,2.85,.98))
+        elif floor_id == "1f" and local_id == "shop_es":
+            model(props,"rug_woven_real",at.call(-2.5,2.6,.012))
+            model(props,"sofa_two_seat_real",at.call(-3.4,2.6),yaw_in,true)
+            model(props,"coffee_table_oak_real",at.call(-1.6,2.6),0,true)
+            model(props,"table_lamp_compact_real",at.call(-1.6,2.6,.43))
+            model(props,"floor_lamp_real",at.call(-4.2,4.2),0,true)
+            model(props,"bookcase_low_real",at.call(-1.2,4.62),PI,true)
+            model(props,"planter_ceramic_real",at.call(3.7,4.4),0,true)
+        elif floor_id == "2f" and local_id in ["shop_wn","shop_ws"]:
+            for i in 4:
+                model(props,"bookcase_low_real",at.call(2.4,-1.6+1.2*i),PI*.5,true)
+                model(props,"book_clothbound_real",at.call(2.4,-1.6+1.2*i,1.06))
+            model(props,"floor_magazine_rack_real",at.call(1.2,4.6),0,true)
+            model(props,"floor_magazine_rack_real",at.call(2.6,4.6),0,true)
+            model(props,"office_visitor_bench_real",at.call(2.4,-4.5),0,true)
+            model(props,"side_table_round_real",at.call(1.0,-4.5),0,true)
+            model(props,"magazine_stack_real",at.call(1.0,-4.5,.56))
+            model(props,"table_lamp_compact_real",at.call(1.0,-4.62,.57))
+            if local_id == "shop_ws":
+                model(props,"sofa_two_seat_real",at.call(-2.9,-3.4),yaw_in,true)
+                model(props,"coffee_table_oak_real",at.call(-1.5,-3.4),0,true)
+        elif floor_id == "2f" and local_id == "shop_en":
+            for i in 3:
+                model(props,"shoe_rack_wood_real",at.call(4.3,1.2+1.3*i),PI*.5,true)
+                model(props,"shoe_pair_real",at.call(4.3,1.2+1.3*i,.15))
+                model(props,"ankle_boot_pair_real",at.call(4.3,1.2+1.3*i,.45))
+            model(props,"retail_hook_panel_real",at.call(-0.5,-4.86,1.2),0)
+            model(props,"office_visitor_bench_real",at.call(-2.6,-4.5),0,true)
+            model(props,"backpack_canvas_real",at.call(-2.6,-4.5,.47))
+            model(props,"backpack_canvas_real",at.call(-3.4,-4.3),.7,true)
+        elif floor_id == "2f" and local_id == "shop_es":
+            for dz in [-1.5,1.5]:
+                box(props,Vector3(.35,.9,.35),at.call(-3.3,dz),"white")
+                model(props,"display_jewelry_bust_real",at.call(-3.3,dz,.92))
+                model(props,"picture_frame_standing_real",at.call(-3.3,dz-.35,.92),s_out*1.4)
+            model(props,"paper_bag_real",at.call(-s_out*1.6,2.6,.98))
+            model(props,"paper_bag_real",at.call(-s_out*2.4,2.6,.98))
+            model(props,"suggestion_box_locked_real",at.call(-s_out*1.4,2.85,.98))
+    var back_sign := sign_at(props,"员工通道",Vector3(b[0]+.15 if west else b[1]-.15,y+2.72,center.z),yaw_in)
+    back_sign.font_size = 28
+    back_sign.pixel_size = .006
+    var fascia: String = {"b1":"metal_dark","1f":"wood_light","2f":"beige","3f":"red"}[floor_id]
+    box(props,Vector3((b[1]-b[0])-.4,.25,.12),Vector3(center.x,y+2.6,b[3]-.15),fascia,false)
+    sign_at(props,room.label,Vector3(center.x,y+2.8,b[3]-.3))
+
+func _dining_set(props: Node3D, at: Vector3, chairs: int = 2) -> void:
+    model(props,"dining_table_oak_real",at,0,true)
+    if chairs >= 1:
+        model(props,"dining_chair_padded_real",at+Vector3(0,0,.62),PI,true)
+    if chairs >= 2:
+        model(props,"dining_chair_padded_real",at+Vector3(0,0,-.62),0,true)
+
+# --- Public rooms ------------------------------------------------------------
+func _lobby(props: Node3D, center: Vector3, y: float, floor_id: String) -> void:
+    # x -8..8, z 10..18. Entry lane x -2.5..2.5 z 12..18 stays clear.
+    model(props,"shop_counter_real",center+Vector3(-4.2,0,-1.4),PI,true)
+    model(props,"checkout_terminal_real",center+Vector3(-4.2,1,-1.4))
+    for i in 3:
+        model(props,"queue_belt_stanchion_real",center+Vector3(-2.6+ .0,0,-.2+1.1*i),0,true)
+    model(props,"floor_mat_ribbed_entry_real",center+Vector3(0,.011,3.3))
+    model(props,"umbrella_stand_real",center+Vector3(-7.3,0,3.3),0,true)
+    model(props,"public_waste_sorting_station_real",center+Vector3(6.8,0,3.4),PI*.5,true)
+    model(props,"planter_ceramic_real",center+Vector3(-3.0,0,3.4),0,true)
+    model(props,"planter_ceramic_real",center+Vector3(3.0,0,3.4),0,true)
+    model(props,"office_visitor_bench_real",center+Vector3(5.2,0,-3.4),PI,true)
+    model(props,"waste_bin_real",center+Vector3(7.3,0,-3.5),0,true)
+    model(props,"folding_information_easel_real",center+Vector3(2.9,0,-1.1),-.4,true)
+    model(props,"public_notice_frame_wall_real",center+Vector3(-5,1.5,-3.92))
+    model(props,"public_notice_frame_wall_real",center+Vector3(5,1.5,-3.92))
+    model(props,"wall_clock_real",center+Vector3(0,2.5,-3.92))
+
+func _cafe(props: Node3D, center: Vector3, y: float, floor_id: String) -> void:
+    # x -22..-8, z 10..18; service door pocket at (-22, 13.3).
+    model(props,"shop_counter_real",center+Vector3(-3,0,-2),0,true)
+    model(props,"checkout_terminal_real",center+Vector3(-3,1,-2))
+    retail(props,"fridge_display",center+Vector3(4,0,-2))
+    model(props,"menu_clip_stand_real",center+Vector3(-3.2,.98,-1.55))
+    model(props,"retail_paper_cup_stack_real",center+Vector3(-2.7,.98,-1.7))
+    _dining_set(props,center+Vector3(3,-0.0,1.5))
+    _dining_set(props,center+Vector3(-3,0,1.5))
+    model(props,"water_pitcher_enamel_real",center+Vector3(3,.77,1.5))
+    model(props,"napkin_dispenser_counter_real",center+Vector3(-3,.77,1.35))
+    model(props,"waste_bin_real",center+Vector3(6.4,0,3.2),0,true)
+    model(props,"planter_ceramic_real",center+Vector3(6.0,0,-3.2),0,true)
+
+func _south_shop(props: Node3D, center: Vector3, y: float, floor_id: String) -> void:
+    # x 8..22, z 10..18; service door pocket at (22, 13.3).
+    model(props,"shop_counter_real",center+Vector3(-3,0,-2),0,true)
+    model(props,"checkout_terminal_real",center+Vector3(-3,1,-2))
+    match floor_id:
+        "1f":
+            retail(props,"fridge_display",center+Vector3(4,0,-2))
+            model(props,"market_shelf_real",center+Vector3(-3.8,0,-3.1),0,true)
+            model(props,"market_shelf_real",center+Vector3(-2.0,0,-3.1),0,true)
+            model(props,"price_stand_real",center+Vector3(-0.4,0,-3.1))
+            model(props,"retail_hand_basket_real",center+Vector3(-3.4,.98,-2.0))
+            retail(props,"box_stack_shop",center+Vector3(4.8,0,-3.1))
+            model(props,"waste_bin_real",center+Vector3(6.3,0,2.5),0,true)
+        "2f":
+            model(props,"rug_woven_real",center+Vector3(-4.4,.012,.5))
+            model(props,"sofa_two_seat_real",center+Vector3(-4.4,0,-1.1),0,true)
+            model(props,"coffee_table_oak_real",center+Vector3(-4.4,0,.2),0,true)
+            model(props,"table_lamp_compact_real",center+Vector3(-4.4,.43,.2))
+            model(props,"bookcase_low_real",center+Vector3(1.2,0,-3.25),0,true)
+            model(props,"bookcase_low_real",center+Vector3(3.2,0,-3.25),0,true)
+            model(props,"book_clothbound_real",center+Vector3(1.2,1.06,-3.25))
+            model(props,"floor_magazine_rack_real",center+Vector3(5.7,0,2.3),0,true)
+            model(props,"side_table_round_real",center+Vector3(-0.6,0,-3.0),0,true)
+        "3f":
+            _dining_set(props,center+Vector3(-3,0,1.5))
+            _dining_set(props,center+Vector3(3,0,1.5))
+            model(props,"retail_paper_cup_stack_real",center+Vector3(-3.3,.98,-1.9))
+            model(props,"waste_bin_real",center+Vector3(6.3,0,2.5),0,true)
+        "b1":
+            model(props,"market_shelf_real",center+Vector3(-3.8,0,-3.1),0,true)
+            for i in 3:
+                model(props,"flat_shipping_box_real",center+Vector3(2.4+.5*i,0,2.8+.2*i))
+            model(props,"packing_paper_roll_real",center+Vector3(1.4,0,2.6))
+            model(props,"utility_cart_two_shelf_real",center+Vector3(5.0,0,-3.2),.3,true)
+            model(props,"storage_tote_empty_real",center+Vector3(-3.4,.98,-2.0))
+
+func _gallery(props: Node3D, center: Vector3, y: float, floor_id: String, north: bool) -> void:
+    # 24x6 corridors. gallery_n has a wall at dz=-5 with the service_turn door
+    # pocket x -2.2..0.6; the atrium edge is open, so props lean on the far wall
+    # and stay out of the door pocket and the central crossing lanes.
+    var edge := -2.45 if north else 2.45
+    var mid := -1.7 if north else 1.7
+    model(props,"entry_bench_wood_real",center+Vector3(-7.5,0,mid),0 if north else PI,true)
+    model(props,"planter_ceramic_real",center+Vector3(-8.3,0,mid+.05),0,true)
+    model(props,"entry_bench_wood_real",center+Vector3(7.5,0,mid),PI if north else 0,true)
+    model(props,"planter_ceramic_real",center+Vector3(8.3,0,mid-.05),0,true)
+    if north:
+        model(props,"entry_bench_wood_real",center+Vector3(10.2,0,-0.9),0,true)
+        model(props,"rectangular_planter_trough_real",center+Vector3(-10.5,0,edge),0,true)
+        model(props,"rectangular_planter_trough_real",center+Vector3(10.5,0,edge),0,true)
+        model(props,"entry_bench_wood_real",center+Vector3(-6,0,edge+.05),0,true)
+        model(props,"entry_bench_wood_real",center+Vector3(6,0,edge+.05),0,true)
+        model(props,"waste_bin_real",center+Vector3(-3.0,0,edge+.1),0,true)
+        model(props,"public_notice_frame_wall_real",center+Vector3(-6,-.02,edge-.47))
+        model(props,"public_notice_frame_wall_real",center+Vector3(6,-.02,edge-.47))
+        if floor_id == "1f":
+            for dx in [-10.2,10.2]:
+                _kiosk(props,center+Vector3(dx,0,-2.0))
+    else:
+        model(props,"waste_bin_real",center+Vector3(11.3,0,edge-.1),0,true)
+        model(props,"rectangular_planter_trough_real",center+Vector3(-11.6,0,edge),0,true)
+        model(props,"rectangular_planter_trough_real",center+Vector3(11.6,0,edge),0,true)
+        if floor_id == "1f":
+            # Kiosks clear the x=+-10 cafe thresholds and the z=9.45 troughs.
+            for dx in [-11.6,11.6]:
+                _kiosk(props,center+Vector3(dx,0,1.4))
+
+func _kiosk(props: Node3D, at: Vector3) -> void:
+    box(props,Vector3(2.0,1.05,.9),at+Vector3(0,.525,0),"wood_dark")
+    box(props,Vector3(2.3,.1,1.2),at+Vector3(0,2.35,0),"red",false)
+    for dx in [-.9,.9]:
+        box(props,Vector3(.09,1.3,.09),at+Vector3(dx,1.7,.5),"metal_dark",false)
+    retail(props,"snack_box",at+Vector3(-.45,1.05,.2))
+    retail(props,"drink_bottles",at+Vector3(.3,1.05,.15))
+    model(props,"price_stand_real",at+Vector3(.75,1.05,.25))
+    sign_at(props,"限时精选",at+Vector3(0,1.95,.62))
+
+func _atrium(props: Node3D, center: Vector3, floor_id: String, y: float) -> void:
+    # 12x8 hall with open edges to the galleries; keep the N-S crossing clear.
+    if floor_id == "1f":
+        for side in [-1.0,1.0]:
+            var island := center+Vector3(3.4*side,0,0)
+            box(props,Vector3(1.8,1.05,1.1),island+Vector3(0,.525,0),"wood_dark")
+            box(props,Vector3(2.2,.1,1.5),island+Vector3(0,2.45,0),"red",false)
+            for dx in [-.8,.8]:
+                box(props,Vector3(.09,1.35,.09),island+Vector3(dx,1.75,.6),"metal_dark",false)
+            retail(props,"snack_box",island+Vector3(-.4,1.05,.2))
+            retail(props,"drink_bottles",island+Vector3(.35,1.05,.15))
+            sign_at(props,"服务岛",island+Vector3(0,1.95,.8))
+        model(props,"rectangular_planter_trough_real",center+Vector3(-3.9,0,-3.4),0,true)
+        model(props,"rectangular_planter_trough_real",center+Vector3(3.9,0,-3.4),0,true)
+        model(props,"planter_ceramic_real",center+Vector3(-3.9,0,3.4),0,true)
+        model(props,"planter_ceramic_real",center+Vector3(3.9,0,3.4),0,true)
+        model(props,"entry_bench_wood_real",center+Vector3(-3.6,0,3.3),PI,true)
+        model(props,"entry_bench_wood_real",center+Vector3(3.6,0,3.3),PI,true)
+    else:
+        model(props,"warehouse_safety_cone_real",center+Vector3(-2.8,0,-2.6))
+        model(props,"warehouse_safety_cone_real",center+Vector3(2.8,0,2.6))
+        model(props,"waste_bin_real",center+Vector3(2.8,0,-2.8),0,true)
+
+func _plaza(props: Node3D, center: Vector3, y: float) -> void:
+    # Outdoor strip z 18..26. Entry lane x -3..3 and exit x 4..6.5 stay clear.
+    for x in [-20.0,-16.0,-12.0,-8.0,12.0,16.0,20.0,24.0]:
+        model(props,"floor_safety_bollard_real",center+Vector3(x,0,7.4),0,true)
+    for x in [-18.0,-12.0,14.0,20.0]:
+        model(props,"rectangular_planter_trough_real",center+Vector3(x,0,.8),0,true)
+    model(props,"entry_bench_wood_real",center+Vector3(-14,0,1.6),PI,true)
+    model(props,"entry_bench_wood_real",center+Vector3(14,0,1.6),PI,true)
+    model(props,"umbrella_stand_real",center+Vector3(-2.9,0,2.7),0,true)
+    model(props,"public_waste_sorting_station_real",center+Vector3(23,0,2.7),PI,true)
+    model(props,"waste_bin_real",center+Vector3(-6.9,0,7.0),0,true)
+    model(props,"planter_ceramic_real",center+Vector3(7.6,0,2.4),0,true)
+    model(props,"floor_mat_ribbed_entry_real",center+Vector3(0,.011,5.4))
+    model(props,"floor_safety_bollard_real",center+Vector3(-8,0,5.5),0,true)
+    model(props,"floor_safety_bollard_real",center+Vector3(8,0,5.5),0,true)
+    model(props,"rectangular_planter_trough_real",center+Vector3(-5,0,2.2),0,true)
+    model(props,"rectangular_planter_trough_real",center+Vector3(5,0,2.2),0,true)
+
+# --- Back of house -----------------------------------------------------------
+func _service_aisle(props: Node3D, center: Vector3, y: float, west: bool) -> void:
+    # 6x18 aisles; doors sit on the inner (x) wall and the z=18 end.
+    var s := -1.0 if west else 1.0
+    var wx := 2.75*s
+    model(props,"wall_hose_reel_real",center+Vector3(wx,1.4,-3.0),-s*PI*.5)
+    model(props,"wall_first_response_box_real",center+Vector3(wx,1.4,-.5),-s*PI*.5)
+    model(props,"wall_tool_shadowboard_real",center+Vector3(wx,1.5,1.5),-s*PI*.5)
+    model(props,"fire_extinguisher_real",center+Vector3(wx,.92,3.2),-s*PI*.5)
+    model(props,"wall_conduit_vertical_real",center+Vector3(wx,0,-5.5))
+    model(props,"wall_conduit_vertical_real",center+Vector3(wx,0,5.5))
+    model(props,"utility_cart_two_shelf_real",center+Vector3(1.5*s,0,5.5),s*.5,true)
+    model(props,"wet_floor_bucket_wringer_real",center+Vector3(1.6*s,0,-6.0),s*.4,true)
+    model(props,"warehouse_safety_cone_real",center+Vector3(.6*s,0,6.6))
+    model(props,"utility_bucket_real",center+Vector3(1.7*s,0,-4.9))
+
+func _core(props: Node3D, center: Vector3, y: float, west: bool) -> void:
+    # Stairwells: the stair run occupies |x| 3.3..4.9, z -8..-1; wall dressing only.
+    var s := -1.0 if west else 1.0
+    var wx := 2.6*s
+    model(props,"wall_conduit_vertical_real",center+Vector3(wx,0,-6.5))
+    model(props,"wall_conduit_vertical_real",center+Vector3(wx,0,-3.0))
+    model(props,"wall_conduit_vertical_real",center+Vector3(wx,0,7.5))
+    model(props,"fire_extinguisher_real",center+Vector3(wx,.92,-7.6),-s*PI*.5)
+    model(props,"public_notice_frame_wall_real",center+Vector3(wx,-.02,5.5),-s*PI*.5)
+    model(props,"wall_hand_sanitizer_station_real",center+Vector3(wx,1.3,6.4),-s*PI*.5)
+
+func _service_back(props: Node3D, center: Vector3, y: float, north_east: bool) -> void:
+    # 18x4 corridors behind the north service rooms; room doors sit on the
+    # z=-14 edge, so props lean on the opposite wall and avoid the end pockets.
+    if north_east:
+        model(props,"warehouse_shelf_real",center+Vector3(3.0,0,-1.55),0,true)
+        model(props,"flat_shipping_box_real",center+Vector3(3.0,-1.55,1.92))
+        model(props,"floor_scrubber_parked_real",center+Vector3(11.0,0,-1.2),.3,true)
+        model(props,"maintenance_a_frame_ladder_open_real",center+Vector3(14.6,0,-1.0),.2,true)
+        model(props,"hvac_pleated_filter_real",center+Vector3(6.5,0,-1.55))
+        model(props,"hvac_pleated_filter_real",center+Vector3(6.5,.06,-1.55))
+        model(props,"warehouse_safety_cone_real",center+Vector3(-7.2,0,1.3))
+        model(props,"wall_conduit_vertical_real",center+Vector3(-2.6,0,-1.9))
+    else:
+        model(props,"utility_cart_two_shelf_real",center+Vector3(-6.0,0,1.3),.2,true)
+        model(props,"warehouse_shelf_real",center+Vector3(7.0,0,1.55),0,true)
+        model(props,"packing_paper_roll_real",center+Vector3(9.2,0,1.5))
+        model(props,"flat_shipping_box_real",center+Vector3(10.0,0,1.7))
+        model(props,"hvac_pleated_filter_real",center+Vector3(-13.0,0,1.55))
+        model(props,"hvac_pleated_filter_real",center+Vector3(-13.0,.06,1.55))
+        model(props,"wall_conduit_vertical_real",center+Vector3(3.0,0,-1.9))
+
+func _service_hall(props: Node3D, center: Vector3, y: float) -> void:
+    model(props,"wall_tool_shadowboard_real",center+Vector3(1.5,-.02,3.92))
+    model(props,"wet_floor_bucket_wringer_real",center+Vector3(-2.8,0,-2.8),.4,true)
+    model(props,"warehouse_safety_cone_real",center+Vector3(2.9,0,-3.0))
+    model(props,"waste_bin_real",center+Vector3(-2.3,0,3.3),0,true)
+
+func _security_office(props: Node3D, center: Vector3, y: float) -> void:
+    # 8x4 management office; the 3F instance holds the office-record objective at
+    # room centre, so the centre stays open.
+    model(props,"desk_veneer_real",center+Vector3(-2.6,0,-.9),PI,true)
+    model(props,"chair_task_olive_real",center+Vector3(-2.6,0,.1),PI,true)
+    model(props,"flat_panel_monitor_real",center+Vector3(-2.6,.77,-1.05),PI)
+    model(props,"paper_stack_real",center+Vector3(-2.2,.77,-.75))
+    model(props,"desk_telephone_real",center+Vector3(-3.0,.77,-.8),.5)
+    model(props,"office_pedestal_fixed_real",center+Vector3(-1.2,0,-1.55),0,true)
+    model(props,"notice_board_real",center+Vector3(-0.2,-.02,-1.92))
+    model(props,"first_aid_case_real",center+Vector3(1.8,1.4,-1.92))
+    model(props,"office_visitor_bench_real",center+Vector3(2.7,0,1.2),PI*.5,true)
+    model(props,"waste_bin_real",center+Vector3(3.4,0,-1.5),0,true)
+    model(props,"paper_stack_real",center+Vector3(-1.2,.6,-1.55))
+
+func _wc(props: Node3D, center: Vector3, y: float) -> void:
+    model(props,"toilet_body_real",center+Vector3(-1.1,0,-1.5),PI,true)
+    model(props,"toilet_body_real",center+Vector3(.4,0,-1.5),PI,true)
+    model(props,"pedestal_basin_real",center+Vector3(2.0,0,-1.55),PI,true)
+    model(props,"mirror_frame_real",center+Vector3(2.0,1.55,-1.93))
+    model(props,"wall_hand_sanitizer_station_real",center+Vector3(-2.6,1.3,-1.92))
+    model(props,"floor_drain_grate_real",center+Vector3(2.0,.012,-.5))
+    model(props,"waste_bin_real",center+Vector3(2.7,0,-.9),0,true)
+
+func _janitor(props: Node3D, center: Vector3, y: float) -> void:
+    model(props,"janitorial_wringing_cart_real",center+Vector3(-1.4,0,-1.3),.3,true)
+    model(props,"wet_floor_bucket_wringer_real",center+Vector3(1.0,0,-1.4),0,true)
+    model(props,"folding_caution_floor_sign_real",center+Vector3(1.1,0,.4),.5,true)
+    model(props,"utility_bucket_real",center+Vector3(-1.5,0,.8))
+
+func _electrical(props: Node3D, center: Vector3, y: float) -> void:
+    model(props,"distribution_box_real",center+Vector3(.5,1.4,-1.92))
+    model(props,"distribution_box_real",center+Vector3(1.4,1.4,-1.92))
+    model(props,"wall_conduit_vertical_real",center+Vector3(-2.4,.5,-1.9))
+    model(props,"wall_conduit_vertical_real",center+Vector3(2.6,.5,-1.9))
+    model(props,"utility_cart_two_shelf_real",center+Vector3(1.9,0,.7),.2,true)
+    model(props,"fire_extinguisher_real",center+Vector3(-2.5,.92,-1.8))
+    model(props,"warehouse_safety_cone_real",center+Vector3(-2.0,0,.6))
+
+func _freight(props: Node3D, center: Vector3, y: float) -> void:
+    model(props,"warehouse_pallet_real",center+Vector3(-.7,0,-.65),0,true)
+    model(props,"carton_open_real",center+Vector3(-.7,.15,-.65))
+    model(props,"warehouse_handtruck_real",center+Vector3(.7,0,-.65))
+    model(props,"warehouse_shelf_real",center+Vector3(2.2,0,-1.55),PI,true)
+    model(props,"flat_shipping_box_real",center+Vector3(2.5,.0,1.3))
+    model(props,"flat_shipping_box_real",center+Vector3(2.9,.0,1.5),.4)
+    model(props,"packing_paper_roll_real",center+Vector3(2.0,1.92,-1.55))
+    model(props,"utility_bucket_real",center+Vector3(-2.4,0,1.2))
+
+func _staff(props: Node3D, center: Vector3, y: float) -> void:
+    box(props,Vector3(1.8,.78,.8),center+Vector3(1.8,.39,.8),"wood_light")
+    model(props,"office_visitor_bench_real",center+Vector3(1.6,0,1.55),PI,true)
+    model(props,"notice_board_real",center+Vector3(-2.2,-.02,1.92))
+    model(props,"waste_bin_real",center+Vector3(2.4,0,-1.6),0,true)
+    model(props,"suggestion_box_locked_real",center+Vector3(-2.5,0,-1.6))
 
 func batch_primitives(root: Node3D) -> int:
     var groups: Dictionary = {}
@@ -307,6 +697,7 @@ func _finish_interiors(root: Node3D, level: Dictionary, elevations: Dictionary) 
         "3f.shop_ws":["茶 叙 / TEA","茶饮 · 休憩空间","identity_2f"],
         "3f.shop_en":["食 集 / TABLE","简餐 · 开放厨房","red"],
         "3f.shop_es":["午 后 / NOON","咖啡 · 轻食","identity_1f"]}
+    var ads := {"gallery_n":["季末特惠 · 满 300 减 80","会员日 · 双倍积分"],"gallery_s":["新店开业 · 二层文创","周末市集 · 南广场"]}
     for room: Dictionary in level.rooms:
         var b: Array = room.bounds
         var y: float = elevations[room.floor]
@@ -366,6 +757,15 @@ func _finish_interiors(root: Node3D, level: Dictionary, elevations: Dictionary) 
                     foliage.position = Vector3(x+dx+(leaf-2)*.24,y+1.64,z+1.65)
                     foliage.rotation.z = (leaf-2)*.17
                     meshes += 1
+            for i in 2:
+                var ad := sign_at(detail,ads[id][i],Vector3(x+(6.0 if i==1 else -6.0),y+1.9,z-4.93 if id=="gallery_n" else z+4.93))
+                ad.font_size = 26
+                ad.pixel_size = .005
+                ad.modulate = Color("e8d9b0")
+        if id in ["lobby","south_w","south_e","gallery_w","gallery_e"] or (id=="atrium" and room.floor in ["b1","1f"]):
+            box(detail,Vector3(minf(7.0,b[1]-b[0]-1.0),.12,minf(5.0,b[3]-b[2]-1.0)),Vector3(x,y+3.17,z),"metal_dark",false)
+            for dx in [-1.8,1.8]:
+                box(detail,Vector3(.11,.08,minf(4.0,b[3]-b[2]-1.4)),Vector3(x+dx,y+3.06,z),"black",false)
         if id=="lobby":
             # Directory high on the north fascia, leaving every doorway untouched.
             var board := sign_at(detail,"南 门 / SOUTH GATE    "+room.floor.to_upper()+"\n3F 餐饮 · 管理室    2F 阅读 · 生活\n1F 零售 · 服务    B1 仓储 · 收货",Vector3(x,y+2.75,b[3]-.18),PI)
