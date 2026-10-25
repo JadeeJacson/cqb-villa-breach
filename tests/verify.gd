@@ -3738,9 +3738,10 @@ func _check_viewmodel_live() -> void:
     _ok(absf(float(vm.get("_kick_v"))) > 0.001, "开火时枪向后顶")
 
 
-## 侧身探头时枪该「比头慢半拍」。视图模型挂在相机下，相机滚多少枪就跟着滚多少，
-## 所以补偏移之前：探出身子时枪在屏幕上的姿态一点没变，像粘在镜头上。
-## 另一头也得守住：一开机瞄这些偏移必须归零，否则瞄具被推离视轴，红点就不在准星上。
+## 侧身探头时枪跟视图走（2026-10-25 制作人手感裁决，RoN 口径）：只留一点惯性余量与迟滞，
+## 读作"有分量"。旧版"肩只带走一半 + 反向滚 6.6°"被玩家读作方向反了，已废。
+## 两条底线仍在：不是完美粘在镜头上（留 tuck 与滚转迟滞）；
+## 一开机瞄这些偏移必须归零，否则瞄具被推离视轴，红点就不在准星上。
 func _check_lean_pose(p: Node, vm, cam: Camera3D, w: Weapon, sight: Node3D, ads_backup: float) -> void:
     var lean_backup: float = p.get("_lean")
     var lag_backup: float = vm.get("_lean_lag")
@@ -3764,13 +3765,13 @@ func _check_lean_pose(p: Node, vm, cam: Camera3D, w: Weapon, sight: Node3D, ads_
             gun_up.dot(cam.global_transform.basis.y)))
     var drift := lean_roll - flat_roll
     var slide := float(vm.position.x) - flat_x
-    # 头探到底滚 11°，世界在屏幕上就斜 11°；枪要跟着斜，但只跟一部分（肩不像头那样动）
+    # 头探到底滚 11°，枪几乎贴着相机滚，只留一点点迟滞（≥1° 且方向与头一致）
     var head_tilt := rad_to_deg(-1.0 * float(p.get("_lean")) * Player.LEAN_ANGLE)
-    _ok(absf(drift) > 2.5 and drift * head_tilt > 0.0 and absf(drift) < absf(head_tilt),
-        "探到底时枪跟着世界一起斜 %.2f°，只到头的 %.0f%%（头 %.1f°、不探时 %.2f°）：不是粘在镜头上"
-        % [drift, 100.0 * absf(drift) / absf(head_tilt), head_tilt, flat_roll])
-    _ok(slide < -0.08, "探到底时枪往门框里缩了 %.3fm（头横移 %.2fm，肩只带走一半）"
-        % [slide, Player.LEAN_OFFSET])
+    _ok(absf(drift) > 1.0 and drift * head_tilt > 0.0 and absf(drift) < absf(head_tilt),
+        "探到底时枪保留 %.2f° 迟滞（头 %.1f°、不探时 %.2f°）：有分量但方向不反"
+        % [drift, head_tilt, flat_roll])
+    _ok(slide < -0.02, "探到底时枪只滞后 %.3fm（不是 0：有一点没跟上来的分量）"
+        % [slide])
 
     # 机瞄 + 满侧倾：偏移必须全部归零
     vm.ads_t = 1.0

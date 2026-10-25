@@ -33,7 +33,12 @@ func optical_hit(eye_world: Vector3) -> Dictionary:
     var eye := to_local(eye_world)
     var point := Vector3(eye.x, eye.y, lens_center.z)
     var sd := aperture_distance(Vector2(eye.x - lens_center.x, eye.y - lens_center.y))
-    return {"visible": eye.z > lens_center.z and sd < 0.0, "point": to_global(point), "distance_m": eye.z - lens_center.z, "signed_aperture_distance_m": sd}
+    # distance_m 是给外面当**世界米**用的量度；本节点被缩放时（AK 枪身 ×0.9）本地单位
+    # 不再等于米，按本地 z 轴的世界长度换算。红点半径/光圈仍在本地空间（贴在缩放后的
+    # 镜面上，角尺寸自动正确），只有这个对外量度要换算。
+    var world_per_local_z := (global_basis * Vector3(0, 0, 1)).length()
+    return {"visible": eye.z > lens_center.z and sd < 0.0, "point": to_global(point),
+        "distance_m": (eye.z - lens_center.z) * world_per_local_z, "signed_aperture_distance_m": sd}
 func _process(_delta: float) -> void:
     update_optic()
 func update_optic() -> void:

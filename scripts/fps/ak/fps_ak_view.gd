@@ -101,6 +101,8 @@ func sample(value: float) -> void:
     # Baked pose first, then a single rotations-only contact correction writer.
     for side in ["R","L"]:
         var target=Asset.find_named(weapon,"WPN_Grip_R" if side=="R" else "WPN_Support_L").global_position
+        # basis 保留缩放（v4 整套 ×0.90 缩放壳）：手腕骨架同样带 0.9，掌心偏移按 0.9 算
+        # 才能精确落在缩小的握把上——goal.origin = target - 0.9R·c 与实际掌心自洽。
         var basis: Basis=weapon.global_basis*reference[side]
         var goal=Transform3D(basis,target-basis*contact[side])
         var pole=to_global(Vector3(0.48 if side=="R" else -0.48,-0.47,-0.20))

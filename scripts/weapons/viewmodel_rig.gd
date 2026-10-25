@@ -18,8 +18,8 @@ var spring_d := 13.0              # d≈√k 是临界阻尼：跟上来一次�
 var bob_freq := 1.7               # 步/秒
 var bob_amp := Vector2(0.012, 0.008)
 var kick_spring_k := 120.0
-var lean_tuck_m := 0.17           # 探头：头横移 0.34m，肩只把枪带走一半
-var lean_roll_deg := 6.6          # 相机滚 11°，枪只跟着倒 4.4°（补掉这 6.6°）
+var lean_tuck_m := 0.03           # 探头：枪跟视图走，只留一点没跟上的惯性余量
+var lean_roll_deg := 1.6          # 相机滚 11°，枪几乎贴着相机，只留 1.6° 肩部迟滞
 var lean_lag_rate := 6.5          # 比身体的 10 慢：枪永远晚半拍才跟上来
 
 var _sway_pos := Vector3.ZERO
@@ -146,9 +146,10 @@ func _process(delta: float) -> void:
     _kick_v += kacc * delta
     _kick_z += _kick_v * delta
 
-    # 8) 侧身探头：枪是相机的子节点，相机滚多少枪就跟着滚多少 ——
-    #    于是探出身子时枪在屏幕上的姿态一点没变，像粘在镜头上。补回肩部的滞后：
-    #    头横移 0.34m 而肩只带走一半，躯干只跟着倒一半，并且永远比身体慢半拍。
+    # 8) 侧身探头：枪基本跟着相机走（RoN 口径——枪贴着视图，人才读得懂"我在往哪边探"）。
+    #    2026-10-25 制作人手感裁决：旧版"头横移 0.34m 肩只带走一半 + 反向滚 6.6°"物理上
+    #    说得通，但玩家读作"反了"——右探头枪却明显往左偏、枪口斜出准星。现在只保留
+    #    一点惯性余量与迟滞（tuck 0.03m / 滚 1.6°），读作"有分量"而不是"方向反了"。
     _lean_lag = lerpf(_lean_lag, _player.lean_amount(), lean_lag_rate * delta)
     # 机瞄时全部归零：瞄具必须钉在屏幕中轴上，否则红点镜就偏了
     var lean := _lean_lag * (1.0 - ads_t)

@@ -277,6 +277,7 @@ func _pose(ads:float,t:float) -> void:
     weapon.transform=_presentation_pose(amount)*Timeline.weapon_offset(t)*ReloadMotion.sample(t,motion_strength)*ReloadMotion.hold(motion_clock,ads,t,motion_strength)
     for side in ["R","L"]:
         var target=Asset.find_named(weapon,"WPN_Grip_R" if side=="R" else "WPN_Support_L").global_position
+        # basis 保留缩放（v4 整套 ×0.90 缩放壳，手腕骨架同带 0.9，掌心偏移按 0.9 算才自洽）
         var basis: Basis=weapon.global_basis*reference[side]
         var c:Vector3=contact[side]-(standoff[side] if refine_hands else Vector3.ZERO)
         if side=="L" and refine_hands and not support_profile.is_empty():

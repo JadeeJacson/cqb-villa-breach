@@ -5,7 +5,8 @@ extends RefCounted
 ## and the post-shot pump cycle. It must never use the AK magazine timeline.
 
 const CAPACITY := 6
-const FOV_DEG := 72.0
+const FOV_DEG := 64.0   # 2026-10-25 制作人观感裁决：霰弹枪在视野里偏小 → 视图 FOV 72→64（≈+16% 观感）。
+                         # 不挪枪的几何距离：那样会撞「枪托留 50mm 后坐余量」与「前臂 45° 连续性」两道标定闸。
 const EYE_RELIEF_M := 0.145
 const PUMP_TRAVEL_M := 0.105
 

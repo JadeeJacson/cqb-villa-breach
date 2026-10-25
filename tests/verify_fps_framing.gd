@@ -50,9 +50,11 @@ func run():
             r.sample(ads)
             var old_pose=OldAK.pose(ads);var moved=r._presentation_pose(ads)
             check(is_equal_approx(moved.origin.z,old_pose.origin.z-.06),"AK forward exactly 6cm")
-            check(moved.basis.is_equal_approx(old_pose.basis),"AK orientation unchanged")
+            check(moved.basis.get_rotation_quaternion().is_equal_approx(old_pose.basis.get_rotation_quaternion()),"AK orientation unchanged")
             check(r.contact_error.R<.002 and r.contact_error.L<.002,"AK both hands follow")
-            check(r.weapon.scale.is_equal_approx(Vector3.ONE),"no AK mesh scaling")
+            # 2026-10-25 制作人观感裁决：整套视图模型 ×0.90（ViewModelScale 壳），表观距离由壳的 z 前移补回
+            check(r.vm_scale_node!=null and r.vm_scale_node.scale.is_equal_approx(Vector3.ONE*.90),"AK viewmodel assembly scaled 0.90 via wrapper")
+            check(r.vm_scale_node!=null and r.vm_scale_node.is_ancestor_of(r.weapon) and r.vm_scale_node.is_ancestor_of(r.arms),"scale wrapper owns both gun and arms")
             if ads==1:
                 check(cam.unproject_position(r.optic.to_global(r.optic.lens_center)).distance_to(Vector2(dims)*.5)<.1,"AK ADS optical center retained")
                 check(absf(r.eye_distance()-.187)<.002,"AK eye distance increases .127 to .187m")
