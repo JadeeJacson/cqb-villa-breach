@@ -14,7 +14,7 @@ func _ready()->void:
     for i in 3:await get_tree().process_frame
     var entry:Button=menu._motel_entry.get_child(0);entry.pressed.emit()
     check("main_menu_entry_signal",requested and entry.size.y>=44)
-    check("main_menu_entry_clear_of_tip",menu._motel_entry.position.y>=menu._tips_card.position.y+menu._tips_card.size.y+16)
+    check("main_menu_entry_clear_of_tip",not menu._motel_entry.get_global_rect().intersects(menu._tips_card.get_global_rect()))
     menu.queue_free();await get_tree().process_frame
     for operation in 4:
         var selection:=Selection.instantiate();get_tree().root.add_child(selection);get_tree().current_scene=selection

@@ -70,6 +70,11 @@ var _interact_plate: Panel             # 交互提示底板（琥珀左右边）
 var _interact_shown := false
 var _interact_tween: Tween
 var _brief_tween: Tween
+# 读数节流（2026-10-25）：目标行与倒计时每 0.2s 重算一次就够 —— 每帧扫敌人/人质/物证
+# 四组节点 + 按名字找卡车，是主线程（本来就 CPU 饱和）白缴的税；准星/受击仍逐帧。
+const SCAN_PERIOD := 0.2
+var _scan_t := 0.0
+var _truck: Node = null        # 商场卡车节点缓存：找不到时才重找，别每帧 get_node_or_null
 
 
 func _ready() -> void:
@@ -535,29 +540,11 @@ func _process(delta: float) -> void:
         player.weapon_mgr.throw_changed.connect(_on_throw_changed)
     # 计时
     _timer.text = GameManager.fmt_time(float(Time.get_ticks_msec() - _start_ticks) / 1000.0)
-    # 卡车倒计时（仅商场图）
-    if _truck_enabled and _truck_timer != null:
-        _truck_timer.visible = true
-        var t := get_tree().get_root().get_node_or_null("GetawayTruck") as Node
-        if t != null and t.has_method("get"):
-            var state := int(t.get("state"))
-            if state == 2:  # DRIVING
-                _truck_timer.text = "卡车正在开走 · 拦截"
-                _tint(_truck_timer, Ui.DANGER)
-            else:
-                _truck_timer.text = "卡车 %ds 后开走" % int(ceil(float(t.get("time_left"))))
-    elif _truck_timer != null:
-        # 这一行是"这局还剩多少时间"的共用位：守点局是收工读秒、突袭局是引信，
-        # 商场那张图才是卡车。同一位置只可能有一个主人，所以卡车优先、其余走导演。
-        var od = get_tree().get_first_node_in_group("op_director")
-        var tl := "" if od == null else String(od.call("timer_line"))
-        if tl != "":
-            _truck_timer.visible = true
-            _truck_timer.text = tl
-            _tint(_truck_timer, Ui.DANGER \
-                if tl.contains("起爆") or tl.contains("站进") else Ui.WARN)
-        else:
-            _truck_timer.visible = false
+    # 目标行 / 倒计时行：5Hz 重算（_rescan_readouts），读数滞后 0.2s 人眼读不出
+    _scan_t -= delta
+    if _scan_t <= 0.0:
+        _scan_t = SCAN_PERIOD
+        _rescan_readouts()
 
     # 弹药 / 投掷物 / 武器
     var w := player.weapon_mgr.current()
@@ -585,43 +572,7 @@ func _process(delta: float) -> void:
     _flashlight_hint.text = "手电 %s（%s） · 夜视 %s（%s）" % ["开" if player.flashlight_on else "关",
         light_key, "开" if player.night_vision_on else "关", nvg_key]
 
-    # 目标：主目标一行、子目标一行。原来四段串成 630px 一句话画出 420px 的框，
-    # 玩家扫一眼抓不到"现在该干嘛"，只知道"信息很多"。
-    var enemies := get_tree().get_nodes_in_group("enemies")
-    var alive := 0
-    var uncuffed := 0
-    for e in enemies:
-        var en := e as Enemy
-        if en != null and en.state != en.State.DEAD and en.state != en.State.ARRESTED:
-            alive += 1
-        if en != null and en.state == en.State.SURRENDER:
-            uncuffed += 1
-    var subs: Array[String] = []
-    if uncuffed > 0:
-        subs.append("%d 人待上铐" % uncuffed)
-    var hs := get_tree().get_nodes_in_group("hostages")
-    var tied := 0
-    for h in hs:
-        var ho := h as Hostage
-        if ho != null and ho.state == ho.State.TIED:
-            tied += 1
-    if not hs.is_empty():
-        subs.append("人质 %d / %d 待解缚" % [tied, hs.size()])
-    var evs := get_tree().get_nodes_in_group("evidence")
-    if not evs.is_empty():
-        subs.append("证据 %d 处待收" % evs.size())
-    _objective.text = "需制服 %d / %d" % [alive, enemies.size()]
-    _objective_sub.text = " · ".join(subs)
-    # 玩法目标行：清剿局上面那套就是全部（导演对清剿返回空串，这里一个字不改它的输出）；
-    # 解救/守点/突袭三局的目标不是"处理完所有人"，得换成导演按当前状态拼出来的那一行。
-    # 导演那行内部就用「　·　」分段：头一段当主目标，其余当子目标，切法与清剿行同一套。
-    var d = get_tree().get_first_node_in_group("op_director")
-    if d != null:
-        var line := String(d.call("objective_line"))
-        if line != "":
-            var parts := line.split("　·　")
-            _objective.text = String(parts[0]).strip_edges()
-            _objective_sub.text = " · ".join(PackedStringArray(parts.slice(1, parts.size())))
+    # 目标行 / 倒计时行见 _rescan_readouts（节流）。
 
     # 队友状态
     if _buddy == null:
@@ -753,6 +704,81 @@ func _process(delta: float) -> void:
         _briefing_time -= delta
     _show_briefing(_briefing_active())
     _render_feed()
+
+
+## 目标行 + 倒计时行（0.2s 一拍）：这一段每拍要扫敌人/人质/物证三组节点、
+## 问一遍导演、按名字找一次卡车 —— 全是主线程的活，逐帧跑纯属白缴税。
+func _rescan_readouts() -> void:
+    # 卡车倒计时（仅商场图）
+    if _truck_enabled and _truck_timer != null:
+        _truck_timer.visible = true
+        if not is_instance_valid(_truck):
+            _truck = get_tree().get_root().get_node_or_null("GetawayTruck")
+        if _truck != null and _truck.has_method("get"):
+            var state := int(_truck.get("state"))
+            if state == 2:  # DRIVING
+                _truck_timer.text = "卡车正在开走 · 拦截"
+                _tint(_truck_timer, Ui.DANGER)
+            else:
+                _truck_timer.text = "卡车 %ds 后开走" % int(ceil(float(_truck.get("time_left"))))
+    elif _truck_timer != null:
+        # 这一行是"这局还剩多少时间"的共用位：守点局是收工读秒、突袭局是引信，
+        # 商场那张图才是卡车。同一位置只可能有一个主人，所以卡车优先、其余走导演。
+        var od = get_tree().get_first_node_in_group("op_director")
+        var tl := "" if od == null else String(od.call("timer_line"))
+        if tl != "":
+            _truck_timer.visible = true
+            _truck_timer.text = tl
+            _tint(_truck_timer, Ui.DANGER \
+                if tl.contains("起爆") or tl.contains("站进") else Ui.WARN)
+        else:
+            _truck_timer.visible = false
+
+    # 目标：主目标一行、子目标一行。原来四段串成 630px 一句话画出 420px 的框，
+    # 玩家扫一眼抓不到"现在该干嘛"，只知道"信息很多"。
+    var enemies := get_tree().get_nodes_in_group("enemies")
+    var alive := 0
+    var uncuffed := 0
+    for e in enemies:
+        var en := e as Enemy
+        if en != null and en.state != en.State.DEAD and en.state != en.State.ARRESTED:
+            alive += 1
+        if en != null and en.state == en.State.SURRENDER:
+            uncuffed += 1
+    var subs: Array[String] = []
+    if uncuffed > 0:
+        subs.append("%d 人待上铐" % uncuffed)
+    var hs := get_tree().get_nodes_in_group("hostages")
+    var tied := 0
+    for h in hs:
+        var ho := h as Hostage
+        if ho != null and ho.state == ho.State.TIED:
+            tied += 1
+    if not hs.is_empty():
+        subs.append("人质 %d / %d 待解缚" % [tied, hs.size()])
+    var evs := get_tree().get_nodes_in_group("evidence")
+    if not evs.is_empty():
+        subs.append("证据 %d 处待收" % evs.size())
+    _objective.text = "需制服 %d / %d" % [alive, enemies.size()]
+    _objective_sub.text = " · ".join(subs)
+    # 玩法目标行：清剿局上面那套就是全部（导演对清剿返回空串，这里一个字不改它的输出）；
+    # 解救/守点/突袭三局的目标不是"处理完所有人"，得换成导演按当前状态拼出来的那一行。
+    # 导演那行内部就用「　·　」分段：头一段当主目标，其余当子目标，切法与清剿行同一套。
+    var d = get_tree().get_first_node_in_group("op_director")
+    if d != null:
+        var line := String(d.call("objective_line"))
+        if line != "":
+            var parts := line.split("　·　")
+            _objective.text = String(parts[0]).strip_edges()
+            _objective_sub.text = " · ".join(PackedStringArray(parts.slice(1, parts.size())))
+
+
+## 开局淡入：整层 UI 从 0 到 1 用半秒，别"啪"一下糊脸上 —— 简报卡自己有打字机，配得上这一拍。
+func appear() -> void:
+    visible = true
+    _root.modulate.a = 0.0
+    var tw := create_tween()
+    tw.tween_property(_root, "modulate:a", 1.0, 0.5)
 
 
 ## 简报期间屏上只留简报：任务区与消息栈整块让位，右上时间留着（玩家仍要知道现在几点）。

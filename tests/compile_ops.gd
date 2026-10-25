@@ -20,6 +20,7 @@ const TARGETS := [
     "res://scripts/core/game_state.gd",
     "res://scripts/main.gd",
     "res://scripts/ui/hud.gd",
+    "res://scripts/ui/loading_gate.gd",
     "res://scripts/ui/results.gd",
     "res://scripts/ui/main_menu.gd",
     "res://tests/verify_ops.gd",

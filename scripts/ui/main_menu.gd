@@ -1,13 +1,16 @@
 class_name MainMenu
 extends CanvasLayer
-## 主菜单：标题 + 开局三选 + 查阅三项 + 退出，外加装备 / 战功 / 操作三块面板。
+## 主菜单：三区分明 —— 左「出击配置」卡 / 中主按钮列 / 右「查阅」栏。
+##
+## 2026-10-25 重排版（此前七颗按钮挤中间、六个入口散在左缘各自为政）：
+##   左卡（出击配置）＝ 行动/难度/时段三行选择 + 装备摘要 + 装备面板入口 + 回放录制开关；
+##   中列（按钮列）  ＝ 开始行动 / 双人小队 / 每日挑战 / 退出；
+##   右栏（查阅）    ＝ 训练与教学 · 更多地图（旅馆/商场/旧切片）· 档案与工具（实验室/战功/回放库）。
+## 每个入口都在明面上、按性质分组；不再有挂在屏幕边角的自浮入口。
 ##
 ## 排版规矩（2026-10-10 体检后立的，判据在 ui_kit.audit）：
 ## 1. 按钮一律放进容器，宽度由容器给 —— 不再 `position = pos - (140,0)` 自己居中。
-##    旧写法被实测打脸：主菜单七颗按钮中心量出来是 642/700/663/640…，
-##    因为 Button 的最小尺寸跟着文字长，那颗「双人小队（AI 队友 VIPER-2）」宽到 400px。
-## 2. 面板用 PanelContainer 装**一个** VBox，绝不在 PanelContainer 里直接塞按钮
-##    （容器会把子节点拉满 → 旧的操作说明面板那个「关 闭」按钮就压在键位正文中间）；
+## 2. 面板用 PanelContainer 装**一个** VBox，绝不在 PanelContainer 里直接塞按钮；
 ## 3. 字号与颜色只从 ui_kit 取；
 ## 4. 键位表用两列表格对齐，不再用空格堆假表格。
 
@@ -27,8 +30,14 @@ const Scenarios = preload("res://scripts/world/scenarios.gd")
 const Missions = preload("res://scripts/world/missions.gd")
 
 const CX := Ui.FRAME.x * 0.5        # 屏幕中线：所有居中的东西对齐到这一根
-const COL_W := 420.0                # 按钮列宽
+const COL_W := 420.0                # 中列按钮列宽
 const BTN_W := 330.0                # 面板里那颗按钮的宽
+const CARD_X := 48.0                # 左卡左缘
+const CARD_W := 340.0               # 左卡宽
+const CARD_ROW_W := 308.0           # 左卡内行的宽（卡宽减两侧 16 内边距）
+const RAIL_X := 908.0               # 右栏左缘
+const RAIL_W := 324.0               # 右栏宽
+const RAIL_CX := RAIL_X + RAIL_W * 0.5   # 右栏说明行的居中中心
 
 var _motel_entry: Control
 var _mall_entry: Control
@@ -40,9 +49,6 @@ var _ach_rt: RichTextLabel
 var _ach_head: Label
 var _sup_btn: Button
 var _optic_btn: Button
-var _diff_btn: Button
-var _variant_btn: Button
-var _mission_btn: Button
 var _notes_rt: RichTextLabel
 ## 三个槽的选枪按钮（索引 = 槽位）
 var _gun_btns: Array[Button] = []
@@ -51,13 +57,16 @@ var _gear_slot := 0
 var _flash_btn: Button
 var _loadout_line: Label
 var _career_line: Label
-## 左侧「行动速记」卡：定时换一条战术小贴士
+## 左下「行动速记」卡：定时换一条战术小贴士
 var _tip_label: Label
 var _tip_idx := 0
 var _tips_card: Control
-## 右侧「行动选择卡」：地图 + 玩法 / 难度 / 时段，直接在主页点，不用先钻进装备面板
+## 左「出击配置」卡：行动 / 难度 / 时段三行，主页直接点，不用钻装备面板
 var _select_card: Control
 var _sel_values: Array[Label] = []      # 0 行动 1 难度 2 时段
+var _deploy_low: VBoxContainer          # 左卡下段（摘要+按钮+开关），结算卡高要用
+## 面板打开时整块让位的区块（标题/中列/左卡/右栏各组）
+var _hide_on_modal: Array[Control] = []
 
 
 func _ready() -> void:
@@ -82,19 +91,20 @@ func _ready() -> void:
 
     _build_title()
     _build_menu()
-    _build_environment_entry()
-    _build_labs_entry()
-    _build_motel_entry()
-    _build_mall_entry()
-    _build_training_entry()
+    _build_deploy_card()
+    _build_rail()
     _build_tips()
-    _build_select()
-    _build_status()
+    _build_version()
     _build_help()
     _build_loadout()
     _build_achievements()
     _refresh_loadout()
-    # 任一面板打开时两张侧卡让位：面板（760 宽，居中）盖不住它们的外缘，不让位就会半露在面板旁边、还点得到
+    # 左列自适应：摘要折几行、开关多高，要等容器真排完才知道（手算曾低估 12px，
+    # 回放开关一度压到速记卡抬头）。卡高按实际内容结算，速记卡跟着下移。
+    await get_tree().process_frame
+    await get_tree().process_frame
+    _fit_left_column()
+    # 任一面板打开时三区让位：面板（760 宽，居中）盖不住区块外缘，不让位就会半露在面板旁边、还点得到
     for panel in [_help_panel, _loadout_panel, _ach_panel]:
         (panel as Control).visibility_changed.connect(_sync_cards)
 
@@ -166,6 +176,41 @@ func _pbtn(parent: Control, text: String, cb: Callable) -> Button:
     return b
 
 
+## 右栏的一个入口组：竖排容器（按钮 + 可选说明行）
+func _rail_col(name: String, y: float) -> VBoxContainer:
+    return _col(name, Vector2(RAIL_X, y), Vector2(RAIL_W, 64), 4)
+
+
+## 右栏的小节标题
+func _rail_cap(text: String, y: float) -> Label:
+    var l := Ui.label(_root, text, Ui.S_TINY, Ui.MUTED, Vector2(RAIL_X, y), Vector2(RAIL_W, 16))
+    l.name = "L:栏目标-" + text
+    _hide_on_modal.append(l)
+    return l
+
+
+## 右栏入口的说明行（居中于右栏中轴）
+func _rail_note(parent: Control, text: String) -> Label:
+    var l := Label.new()
+    l.name = "L:" + text.left(10)
+    l.text = text
+    l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    Ui.ink(l, Ui.S_TINY, Ui.MUTED, false, 0)
+    l.set_meta("cx", RAIL_CX)
+    parent.add_child(l)
+    return l
+
+
+## 右栏的一颗入口按钮
+func _rail_btn(parent: Control, text: String, cb: Callable) -> Button:
+    var b := Ui.button(parent, text, Ui.S_BODY)
+    b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    b.custom_minimum_size = Vector2(0, 44)
+    b.pressed.connect(cb)
+    return b
+
+
 ## 一块居中的面板：PanelContainer 只装一个子节点（那个子节点才是 VBox）
 func _panel(name: String, w: float, h: float, tag := "", tag2 := "") -> VBoxContainer:
     var p := PanelContainer.new()
@@ -189,11 +234,12 @@ func _panel(name: String, w: float, h: float, tag := "", tag2 := "") -> VBoxCont
 
 
 # ============================================================
-#  标题 / 菜单 / 底部状态
+#  标题 / 中列主按钮
 # ============================================================
 
 func _build_title() -> void:
     var box := _col("标题区", Vector2(CX - 320, 70), Vector2(640, 150), 6)
+    _hide_on_modal.append(box)
     var hero := _row(box, "VILLA BREACH", Ui.S_HERO, Color(0.96, 0.93, 0.85), true)
     hero.add_theme_font_override("font", Ui.font_spaced(true, 6))
     var sub := _row(box, "夜间战术清房", Ui.S_TITLE, Ui.MUTED)
@@ -210,8 +256,9 @@ func _build_title() -> void:
 
 
 func _build_menu() -> void:
-    # 三组：开局 / 查阅 / 系统。旧版七颗平铺一列，三种性质混在一起。
-    var box := _col("按钮列", Vector2(CX - COL_W * 0.5, 232), Vector2(COL_W, 430), 9)
+    # 中列只留「开局」与退出：查阅类入口全在右栏，配置在左卡。
+    var box := _col("按钮列", Vector2(CX - COL_W * 0.5, 246), Vector2(COL_W, 220), 9)
+    _hide_on_modal.append(box)
     _btn(box, "开 始 行 动（单 人）", func() -> void:
         GameState.with_buddy = false
         start_requested.emit(false))
@@ -220,85 +267,164 @@ func _build_menu() -> void:
         start_requested.emit(false))
     _btn(box, "每 日 挑 战", func() -> void: start_requested.emit(true))
     _spacer(box, 12)
-    _btn(box, "装 备 与 配 件", func() -> void:
+    var quit := _btn(box, "退 出", func() -> void: quit_requested.emit())
+    quit.add_theme_font_size_override("font_size", Ui.S_BODY)
+
+
+# ============================================================
+#  左卡：出击配置（行动 / 难度 / 时段 + 装备摘要 + 回放录制开关）
+# ============================================================
+
+func _build_deploy_card() -> void:
+    var card := Control.new()
+    card.name = "出击卡"
+    card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    card.position = Vector2(CARD_X, 170.0)
+    card.size = Vector2(CARD_W, 390.0)
+    _root.add_child(card)
+    _select_card = card
+    _hide_on_modal.append(card)
+    Ui.deco(card, Ui.Deco.K_DOSSIER, Vector2.ZERO, card.size,
+        {"fill": Color(0.03, 0.04, 0.06, 0.72), "tag": "MISSION SELECT", "tag2": "出击配置",
+        "col": Color(Ui.AMBER, 0.9)})
+
+    var titles := ["行动 · 地图与玩法", "难度", "时段"]
+    for i in 3:
+        var which := i
+        var y := 12.0 + float(i) * 64.0
+        var cap := Ui.label(card, String(titles[i]), Ui.S_TINY, Ui.MUTED,
+            Vector2(16.0, y), Vector2(CARD_ROW_W, 20.0))
+        cap.name = "L:选择标题%d" % i
+        var row := HBoxContainer.new()
+        row.name = "选择行%d" % i
+        row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        row.position = Vector2(16.0, y + 20.0)
+        row.size = Vector2(CARD_ROW_W, 46.0)
+        row.add_theme_constant_override("separation", 6)
+        card.add_child(row)
+        _sel_arrow(row, "‹", func() -> void: _step_select(which, -1))
+        var val := Label.new()
+        val.name = "L:选择值%d" % i
+        val.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        val.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+        val.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        val.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        val.custom_minimum_size = Vector2(200.0, 46.0)
+        val.set_meta("cx", CARD_X + 16.0 + CARD_ROW_W * 0.5)    # 两侧箭头同宽 → 值的中心 = 行的中心
+        Ui.ink(val, Ui.S_BODY, Ui.INK, true, 0)
+        row.add_child(val)
+        _sel_values.append(val)
+        _sel_arrow(row, "›", func() -> void: _step_select(which, 1))
+
+    var rule := ColorRect.new()
+    rule.color = Color(1.0, 1.0, 1.0, 0.08)
+    rule.position = Vector2(16.0, 214.0)
+    rule.size = Vector2(CARD_ROW_W, 1.0)
+    rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    card.add_child(rule)
+
+    var low := VBoxContainer.new()
+    low.name = "出击下段"
+    low.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    low.position = Vector2(16.0, 224.0)
+    low.size = Vector2(CARD_ROW_W, 156.0)
+    low.add_theme_constant_override("separation", 6)
+    card.add_child(low)
+    _deploy_low = low
+    _loadout_line = _card_line(low)
+    _career_line = _card_line(low, Ui.MUTED)
+    var gear := _pbtn(low, "装 备 与 配 件", func() -> void:
         _refresh_loadout()
         _loadout_panel.visible = true)
-    _btn(box, "战 功 与 称 号", func() -> void:
-        _refresh_achievements()
-        _ach_panel.visible = true)
-    _btn(box, "操 作 说 明", func() -> void: _help_panel.visible = true)
-    _spacer(box, 12)
-    _btn(box, "退 出", func() -> void: quit_requested.emit())
-    # 查阅与系统那四项比"开局"轻一号：同一列里也要分得出主次
-    for i in range(3, box.get_child_count()):
-        var c := box.get_child(i) as Button
-        if c != null:
-            c.add_theme_font_size_override("font_size", Ui.S_BODY)
-
-
-func _build_environment_entry() -> void:
-    # Separate secondary entry; never squeeze an eighth button into the old column.
-    var box := _col("环境预览", Vector2(990, 563), Vector2(266, 72), 5)
-    var button := Ui.button(box, "别墅 · 旧切片预览", Ui.S_BODY)
-    button.custom_minimum_size = Vector2(0, 42)
-    button.pressed.connect(func() -> void: environment_requested.emit())
-    var note := Label.new()
-    note.text = "历史美术切片 · 非完整行动"
-    note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    note.set_meta("cx", 1123.0)
-    Ui.ink(note, Ui.S_TINY, Ui.MUTED, false, 0)
-    box.add_child(note)
-
-
-func _build_motel_entry() -> void:
-    # Below the tips card; outside the established center/right menu columns.
-    var box := _col("双环旅馆入口", Vector2(48, 530), Vector2(300, 36), 5)
-    _motel_entry = box
-    var b := Ui.button(box, "夜栖旅馆 · 双环行动", Ui.S_BODY)
-    b.custom_minimum_size = Vector2(0, 36)
-    b.pressed.connect(func() -> void: motel_requested.emit())
-    b.tooltip_text = "完整地图 · 四玩法 · 独立试运行"
-
-func _build_labs_entry() -> void:
-    # 第二个侧边入口，叠在「别墅 · 旧切片预览」上方：接入中的实验室（见 scripts/lab/lab_registry.gd）。
-    # 不动 environment_requested：art_entry 回归仍用它进入起居翼切片。
-    var box := _col("实验室入口", Vector2(990, 483), Vector2(266, 72), 5)
-    var button := Ui.button(box, "内容与实验室", Ui.S_BODY)
-    button.custom_minimum_size = Vector2(0, 42)
-    button.pressed.connect(func() -> void: labs_requested.emit())
-    var note := Label.new()
-    note.text = "武器 · 人物 · 新地图 · 历史"
-    note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    note.set_meta("cx", 1123.0)
-    Ui.ink(note, Ui.S_TINY, Ui.MUTED, false, 0)
-    box.add_child(note)
-
-
-func _build_training_entry() -> void:
-    var box := _col("训练入口", Vector2(48, 470), Vector2(300, 54), 5)
-    var button := Ui.button(box, "行动前训练 / 自由靶场", Ui.S_BODY, 2.0)
-    button.custom_minimum_size = Vector2(0, 32)
-    button.pressed.connect(func() -> void: training_requested.emit())
-    var note := Label.new()
-    note.text = "可跳过 · 可重进 · 不计生涯"
-    note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    note.set_meta("cx",198.0)
-    Ui.ink(note, Ui.S_TINY, Ui.MUTED)
-    box.add_child(note)
+    gear.size_flags_horizontal = Control.SIZE_FILL      # 卡里的按钮吃满行宽，不再是面板里的 330
     var replay := CheckButton.new()
     replay.text = "战术回放录制（默认关）"
-    replay.position = Vector2(48,614)
-    replay.size = Vector2(300,30)
-    Ui.ink(replay,Ui.S_TINY,Ui.MUTED)
-    replay.button_pressed = Engine.get_meta("cqb_live_replay_enabled",false)
-    replay.toggled.connect(func(enabled: bool) -> void: Engine.set_meta("cqb_live_replay_enabled",enabled))
     replay.name = "战局回放开关"
-    _root.add_child(replay)
-    var library := Ui.button(_root,"已保存回放",Ui.S_TINY)
-    library.name = "回放库入口"
-    library.position = Vector2(48,650)
-    library.size = Vector2(300,36)
-    library.pressed.connect(func() -> void: replay_library_requested.emit())
+    Ui.ink(replay, Ui.S_TINY, Ui.MUTED)
+    replay.button_pressed = Engine.get_meta("cqb_live_replay_enabled", false)
+    replay.toggled.connect(func(enabled: bool) -> void: Engine.set_meta("cqb_live_replay_enabled", enabled))
+    low.add_child(replay)
+
+
+## 左卡里的一行摘要（左对齐、可折行；装备与生涯两行都是"提示"性质的次级信息）
+func _card_line(parent: VBoxContainer, col := Color(0.50, 0.52, 0.42)) -> Label:
+    var l := Label.new()
+    l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    Ui.ink(l, Ui.S_TINY, col, false, 0)
+    parent.add_child(l)
+    return l
+
+
+## 排版结算（等两帧后跑）：左卡高度吃住下段实际内容（折行数说不准），
+## 速记卡顶到卡底 + 18px —— 档案卡抬头画在框外上方，这个间隙就是给它留的。
+func _fit_left_column() -> void:
+    if _select_card == null or _deploy_low == null or _tips_card == null:
+        return
+    var content_bottom := _deploy_low.position.y \
+        + _deploy_low.get_combined_minimum_size().y + 14.0
+    if content_bottom > _select_card.size.y:
+        _select_card.size.y = content_bottom
+    _tips_card.position.y = _select_card.position.y + _select_card.size.y + 18.0
+
+
+# ============================================================
+#  右栏：查阅（训练与教学 / 更多地图 / 档案与工具）
+# ============================================================
+
+func _build_rail() -> void:
+    _rail_cap("训练与教学", 142.0)
+    var train := _rail_col("训练入口", 162.0)
+    _hide_on_modal.append(train)
+    var train_btn := _rail_btn(train, "行动前训练 / 自由靶场", func() -> void:
+        training_requested.emit())
+    train_btn.tooltip_text = "可跳过 · 可重进 · 不计生涯"
+    _rail_note(train, "可跳过 · 可重进 · 不计生涯")
+    var help_col := _rail_col("操作说明入口", 232.0)
+    _hide_on_modal.append(help_col)
+    _rail_btn(help_col, "操 作 说 明", func() -> void: _help_panel.visible = true)
+
+    _rail_cap("更多地图", 300.0)
+    var motel := _rail_col("双环旅馆入口", 320.0)
+    _hide_on_modal.append(motel)
+    _motel_entry = motel
+    var motel_btn := _rail_btn(motel, "夜栖旅馆 · 双环行动", func() -> void:
+        motel_requested.emit())
+    motel_btn.tooltip_text = "完整地图 · 四玩法 · 独立试运行"
+    var mall := _rail_col("商场重制入口", 374.0)
+    _hide_on_modal.append(mall)
+    _mall_entry = mall
+    var mall_btn := _rail_btn(mall, "新商场 · 重制行动", func() -> void:
+        get_tree().paused = false
+        GameState.mission = 3
+        GameState.op = 0
+        GameState.daily_mode = false
+        GameState.pending_seed = randi()
+        Engine.set_meta("mall_reset_launch", true)
+        if LoadingGate.transition("res://scenes/dev/mall_reset.tscn", "新商场 · 重制行动") != OK:
+            push_error("Cannot open mall reset scene"))
+    mall_btn.tooltip_text = "四层新图 · 沿用所选装备与难度"
+    var env := _rail_col("环境预览", 428.0)
+    _hide_on_modal.append(env)
+    _rail_btn(env, "别墅 · 旧切片预览", func() -> void: environment_requested.emit())
+    _rail_note(env, "历史美术切片 · 非完整行动")
+
+    _rail_cap("档案与工具", 502.0)
+    var labs := _rail_col("实验室入口", 522.0)
+    _hide_on_modal.append(labs)
+    _rail_btn(labs, "内容与实验室", func() -> void: labs_requested.emit())
+    _rail_note(labs, "武器 · 人物 · 新地图 · 历史")
+    var misc := _rail_col("查阅入口", 592.0)
+    _hide_on_modal.append(misc)
+    _rail_btn(misc, "战 功 与 称 号", func() -> void:
+        _refresh_achievements()
+        _ach_panel.visible = true)
+    var lib := Ui.button(misc, "已保存回放", Ui.S_BODY)
+    lib.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    lib.custom_minimum_size = Vector2(0, 44)
+    lib.pressed.connect(func() -> void: replay_library_requested.emit())
+    lib.name = "回放库入口"
 
 
 # ============================================================
@@ -333,21 +459,22 @@ func _build_viewfinder() -> void:
         {"tag": "CAM-03", "tag2": "NVG READY", "col": Ui.AMBER})
 
 
-## 左侧「行动速记」卡：按钮列（x 430~850）左边那块空地，不压任何字。
+## 左下「行动速记」卡：出击卡（y 170~550）下面那块地。
 func _build_tips() -> void:
     var card := Control.new()
     card.name = "速记卡"
     card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    card.position = Vector2(48.0, 308.0)
-    card.size = Vector2(300.0, 150.0)
+    card.position = Vector2(CARD_X, 578.0)
+    card.size = Vector2(300.0, 112.0)
     _root.add_child(card)
     _tips_card = card
+    _hide_on_modal.append(card)
     Ui.deco(card, Ui.Deco.K_DOSSIER, Vector2.ZERO, card.size,
         {"fill": Color(0.03, 0.04, 0.06, 0.72), "tag": "FIELD NOTE", "tag2": "行动速记",
         "col": Color(Ui.AMBER, 0.9)})
     _tip_idx = randi() % TIPS.size()
     _tip_label = Ui.label(card, String(TIPS[_tip_idx]), Ui.S_BODY, Ui.INK,
-        Vector2(16.0, 18.0), Vector2(268.0, 112.0))
+        Vector2(16.0, 18.0), Vector2(268.0, 86.0))
     _tip_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     var timer := Timer.new()
     timer.wait_time = 7.5
@@ -356,52 +483,24 @@ func _build_tips() -> void:
     add_child(timer)
 
 
-## 行动选择卡：x 900~1232 / y 232~468，夹在按钮列（~850）与右侧实验室入口（y≥483）之间。
-## 三行：行动（地图 · 玩法）/ 难度 / 时段，每行 ‹ 值 ›，左右都能翻。
-func _build_select() -> void:
-    var card := Control.new()
-    card.name = "行动选择卡"
-    card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    card.position = Vector2(900.0, 232.0)
-    card.size = Vector2(332.0, 236.0)
-    _root.add_child(card)
-    _select_card = card
-    Ui.deco(card, Ui.Deco.K_DOSSIER, Vector2.ZERO, card.size,
-        {"fill": Color(0.03, 0.04, 0.06, 0.72), "tag": "MISSION SELECT", "tag2": "出击配置",
-        "col": Color(Ui.AMBER, 0.9)})
-    var titles := ["行动 · 地图与玩法", "难度", "时段"]
-    for i in 3:
-        var which := i
-        var y := 14.0 + float(i) * 72.0
-        var cap := Ui.label(card, String(titles[i]), Ui.S_TINY, Ui.MUTED,
-            Vector2(16.0, y), Vector2(300.0, 20.0))
-        cap.name = "L:选择标题%d" % i
-        var row := HBoxContainer.new()
-        row.name = "选择行%d" % i
-        row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        row.position = Vector2(16.0, y + 22.0)
-        row.size = Vector2(300.0, 52.0)
-        row.add_theme_constant_override("separation", 6)
-        card.add_child(row)
-        _sel_arrow(row, "‹", func() -> void: _step_select(which, -1))
-        var val := Label.new()
-        val.name = "L:选择值%d" % i
-        val.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        val.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-        val.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        val.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        val.custom_minimum_size = Vector2(180.0, 52.0)
-        val.set_meta("cx", 900.0 + 16.0 + 150.0)    # 两侧箭头同宽 → 值的中心 = 行的中心
-        Ui.ink(val, Ui.S_BODY, Ui.INK, true, 0)
-        row.add_child(val)
-        _sel_values.append(val)
-        _sel_arrow(row, "›", func() -> void: _step_select(which, 1))
+func _build_version() -> void:
+    # 中列按钮下方的空地：左下角归速记卡 + 取景框角臂，版本号别再去挤
+    var ver := Ui.label_c(_root, "开发版本 · Godot 4.7.2", Ui.S_TINY,
+        Color(0.40, 0.42, 0.45), CX, 524.0, 320.0, 20.0)
+    ver.name = "L:版本"
 
 
 func _sel_arrow(parent: Control, text: String, cb: Callable) -> void:
     var b := Ui.button(parent, text, Ui.S_LEAD)
-    b.custom_minimum_size = Vector2(36.0, 52.0)
+    b.custom_minimum_size = Vector2(36.0, 46.0)
+    # 箭头键不吃 Ui.button 默认的 22px 左右内边距：留着它，两颗箭头 + 值行在 308 的行宽里
+    # 放不下（总最小宽 324 > 308），HBox 溢出会把值标签挤偏 3px——audit 的偏心判据当场逮住。
+    for state in ["normal", "hover", "pressed", "disabled"]:
+        var sb := b.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+        if sb != null:
+            sb.content_margin_left = 8.0
+            sb.content_margin_right = 8.0
+            b.add_theme_stylebox_override(state, sb)
     b.pressed.connect(cb)
 
 
@@ -435,7 +534,7 @@ func _sync_cards() -> void:
     var modal: bool = (_help_panel != null and _help_panel.visible) \
         or (_loadout_panel != null and _loadout_panel.visible) \
         or (_ach_panel != null and _ach_panel.visible)
-    for c in [_tips_card, _select_card, _mall_entry, _motel_entry, _root.get_node_or_null("训练入口"), _root.get_node_or_null("战局回放开关"), _root.get_node_or_null("回放库入口"), _root.get_node_or_null("环境预览"), _root.get_node_or_null("实验室入口"), _root.get_node_or_null("标题区"), _root.get_node_or_null("按钮列"), _root.get_node_or_null("状态行")]:
+    for c in _hide_on_modal:
         if c != null:
             (c as Control).visible = not modal
 
@@ -448,18 +547,6 @@ func _next_tip() -> void:
     tw.tween_property(_tip_label, "modulate:a", 0.0, 0.25)
     tw.tween_callback(func() -> void: _tip_label.text = String(TIPS[_tip_idx]))
     tw.tween_property(_tip_label, "modulate:a", 1.0, 0.35)
-
-
-func _build_status() -> void:
-    var box := _col("状态行", Vector2(366, 654), Vector2(890, 44), 2)
-    _loadout_line = _row(box, "", Ui.S_TINY, Color(0.50, 0.52, 0.42))
-    _loadout_line.set_meta("cx", 811.0)
-    _career_line = _row(box, "", Ui.S_TINY, Ui.MUTED)
-    _career_line.set_meta("cx", 811.0)
-    # 版本号挪到左下角：跟"退出"按钮挤在中间那一条里，实测压叠 44×20
-    var ver := Ui.label(_root, "开发版本 · Godot 4.7.2", Ui.S_TINY,
-        Color(0.40, 0.42, 0.45), Vector2(Ui.MARGIN, 696), Vector2(320, 20))
-    ver.name = "L:版本"
 
 
 # ============================================================
@@ -535,9 +622,9 @@ func _grid_note(v: VBoxContainer, text: String) -> Label:
     v.add_child(l)
     return l
 
-
 # ============================================================
 #  装备与配件：两样东西都能改变这一局怎么打
+#  行动 / 难度 / 时段的切换在主页左卡（出击配置），面板里不再重复三颗按钮
 # ============================================================
 
 func _build_loadout() -> void:
@@ -547,8 +634,7 @@ func _build_loadout() -> void:
     _grid_note(v, "配置在行动开始时生效；锁定装备可在下方查看解锁条件。")
 
     _spacer(v, 4)
-    # 两列：左边三个枪槽、右边五个开关。
-    # 旧版十一个控件竖着一列排，面板 620 高装不下 → 「关 闭」按钮被顶到屏幕外。
+    # 两列：左边三个枪槽 + 手电，右边抑制器 / 瞄具两个开关。
     var cols := HBoxContainer.new()
     cols.name = "装备两列"
     cols.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -568,7 +654,6 @@ func _build_loadout() -> void:
         _gun_btns.append(b)
 
     # D3 战术侧挂（手电）：per-gun，无解锁门槛（照明工具不是奖励）。
-    # 放左列枪槽下面——右列五个开关的 620 高度预算塞不下第六个。
     _flash_btn = _pbtn(left, "", func() -> void:
         var gid: String = GameState.gun_id(_gear_slot)
         var att: Dictionary = GameState.attachments_for(gid)
@@ -592,21 +677,9 @@ func _build_loadout() -> void:
         GameState.set_gun_optic(gid, WeaponData.OPTIC_DOT if int(att["optic"]) == WeaponData.OPTIC_SCOPE else WeaponData.OPTIC_SCOPE)
         GameState.save_settings()
         _refresh_loadout())
-    # 难度不需要解锁：它是"这一局想多硬"的选择，不是"你配不配"的奖励
-    _diff_btn = _pbtn(right, "", func() -> void:
-        GameState.cycle_difficulty()
-        _refresh_loadout())
-    # 时段（夜间/白天/雨夜）：放在这里而不是做成三张地图 —— 变的是氛围参数，不是关卡几何
-    _variant_btn = _pbtn(right, "", func() -> void:
-        GameState.cycle_variant()
-        _refresh_loadout())
-    # 行动（这张图上干什么）：一个按钮沿行动表平铺列表走一格，图与玩法一起定
-    _mission_btn = _pbtn(right, "", func() -> void:
-        GameState.cycle_scenario()
-        _refresh_loadout())
 
     _spacer(v, 6)
-    # 说明块：可滚动，所以再长也不会溢出面板（旧版那块 847px 宽、8 行高，画出框 275px）
+    # 说明块：可滚动，所以再长也不会溢出面板
     _notes_rt = RichTextLabel.new()
     _notes_rt.name = "L:装备说明"
     _notes_rt.bbcode_enabled = false     # 这段是纯文本（里面有 ×0.72、+0.5°，别当标签解析）
@@ -709,8 +782,7 @@ func _loadout_notes_text() -> String:
             l.append("未解锁 · %s：%s" % [WeaponData.make(g).display_name,
                 GameState.unlock_hint(g)])
     l.append("难度　%s" % _diff_notes_text())
-    l.append("时段　调整环境氛围，不改变战斗数值。")
-    l.append("行动　选择地图与任务目标：清剿、解救、守点或突袭。")
+    l.append("行动 · 难度 · 时段　在主界面左侧「出击配置」卡上切换，开局生效。")
     l.append("武器　1–3 为枪械槽，4 为匕首；枪械按战绩解锁。")
     return "\n".join(l)
 
@@ -766,9 +838,6 @@ func _refresh_loadout() -> void:
     # 三个槽：当前这把 + 下一把没打出来时提示去说明块看门槛。
     # 只有一把可用时按钮置灰 —— 按了没反应比按得动却转不动诚实。
     _refresh_gun_buttons()
-    _diff_btn.text = "难度　%s（点击切换）" % GameState.diff_name()
-    _variant_btn.text = "时段　%s（点击切换）" % GameState.variant_name()
-    _mission_btn.text = "行动　%s（点击切换）" % GameState.scenario_name()
     _refresh_select()
     _notes_rt.text = _loadout_notes_text()
     # 装备行按 per-gun 真相说：三把都装才写「抑制器」，有人没装写「部分枪抑制器」
@@ -785,21 +854,3 @@ func _refresh_loadout() -> void:
         "三倍镜" if int(GameState.attachments_for(GameState.gun_id(0))["optic"]) == WeaponData.OPTIC_SCOPE else "红点",
         GameState.diff_name()]
     _career_line.text = GameState.career_text()
-
-
-func _build_mall_entry() -> void:
-    var box := _col("商场重制入口", Vector2(48, 572), Vector2(300, 36), 5)
-    _mall_entry = box
-    var button := Ui.button(box, "新商场 · 重制行动", Ui.S_BODY)
-    button.custom_minimum_size = Vector2(0, 36)
-    button.pressed.connect(func() -> void:
-        get_tree().paused = false
-        GameState.mission = 3
-        GameState.op = 0
-        GameState.daily_mode = false
-        GameState.pending_seed = randi()
-        Engine.set_meta("mall_reset_launch",true)
-        var error := get_tree().change_scene_to_file("res://scenes/dev/mall_reset.tscn")
-        if error != OK: push_error("Cannot open mall reset scene"))
-    button.tooltip_text = "四层新图 · 沿用所选装备与难度"
-

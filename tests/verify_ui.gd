@@ -16,6 +16,7 @@ extends Node
 
 const Ui := preload("res://scripts/ui/ui_kit.gd")
 const Objectives := preload("res://scripts/world/objectives.gd")
+const Gate := preload("res://scripts/ui/loading_gate.gd")
 
 var _checks := 0
 var _errors := 0
@@ -38,6 +39,7 @@ func _ready() -> void:
 func _run() -> void:
     await _audit_nonvisual_nodes()
     await _screen_menu()
+    await _screen_loading()
     await _screen_hud()
     await _screen_pause()
     await _screen_results()
@@ -73,6 +75,28 @@ func _audit_nonvisual_nodes() -> void:
 # ============================================================
 #  每一屏
 # ============================================================
+
+## 加载门（2026-10-25 新增）：begin 后动画真的在转、排版干净、finish 能收干净。
+## 注意这里 new 的是第二份实例（autoload 那份不经过 begin，不该被点亮）。
+func _screen_loading() -> void:
+    var gate := Gate.new()
+    add_child(gate)
+    _ok(not gate.visible, "加载门默认不显示（不 begin 就不出现）")
+    gate.begin("别墅 · 带人出来", "构建关卡几何")
+    await _settle()
+    _audit("加载门", gate)
+    _ok(gate._title.text == "别墅 · 带人出来", "标题写进加载门")
+    _ok(absf(gate._reticle.rotation_degrees) > 0.0,
+        "加载动画在转（准星已转过 %.0f°）" % absf(gate._reticle.rotation_degrees))
+    gate.finish()
+    # headless 跑帧飞快、每帧真实 delta 极小：按帧数等凑不满 0.35s 淡出，得按真实时间等
+    var waited := 0.0
+    while gate.visible and waited < 3.0:
+        await get_tree().create_timer(0.1).timeout
+        waited += 0.1
+    _ok(not gate.visible, "finish 后加载门收起")
+    gate.queue_free()
+    await get_tree().process_frame
 
 func _screen_menu() -> void:
     GameState.career["runs"] = 37

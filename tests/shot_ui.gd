@@ -29,6 +29,7 @@ func _ready() -> void:
     }
     _build_backdrop()
     await _shot_menu()
+    await _shot_loading()
     await _shot_hud()
     await _shot_pause()
     await _shot_results()
@@ -117,6 +118,22 @@ func _shot_menu() -> void:
     mm._ach_panel.visible = false
 
     mm.queue_free()
+    await get_tree().process_frame
+
+
+# ============================================================
+#  1b) 加载门（第二份实例；autoload 那份不经 begin 不点亮）
+# ============================================================
+
+func _shot_loading() -> void:
+    var gate = load("res://scripts/ui/loading_gate.gd").new()
+    add_child(gate)
+    gate.begin("别墅 · 带人出来", "烘焙导航网")
+    await _snap("ui_04b_loading.png")
+    _audit("加载门", gate)
+    gate.finish()
+    await get_tree().create_timer(0.6).timeout
+    gate.queue_free()
     await get_tree().process_frame
 
 

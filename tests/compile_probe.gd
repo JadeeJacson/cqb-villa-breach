@@ -80,6 +80,7 @@ const TARGETS := [
     "res://scripts/core/game_state.gd",
     "res://scripts/core/game_manager.gd",
     "res://scripts/ui/hud.gd",
+    "res://scripts/ui/loading_gate.gd",
     "res://scripts/ui/perf_probe.gd",
     "res://scripts/ui/main_menu.gd",
     "res://scripts/ui/ui_kit.gd",

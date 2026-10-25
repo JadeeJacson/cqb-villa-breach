@@ -50,6 +50,10 @@ func _ready() -> void:
         get_tree().change_scene_to_file.call_deferred("res://scenes/dev/mall_reset.tscn")
         return
     _prepared_config = _mission_config()
+    # 加载门：建图要好几秒（几何 + 异步导航网 + 生怪），冷启动也不能黑屏干等。
+    # 门只在有人 begin 过才显示；hold() 挡住"换景即收"，构建完（level_ready）自己 finish。
+    LoadingGate.begin(GameState.scenario_name(), "构建关卡几何")
+    LoadingGate.hold()
     # 不设置 PROCESS_MODE_ALWAYS：暂停必须真的冻住敌人、玩家与计时
     if GameState.fullscreen:
         get_window().mode = Window.MODE_FULLSCREEN
@@ -72,6 +76,7 @@ func _ready() -> void:
         map.build(self)
         await get_tree().physics_frame
         await get_tree().physics_frame
+        LoadingGate.step("烘焙导航网")
         map.bake_nav(self)
         # 等异步烘焙完成再继续（解析线程与下面的生怪并发会把烤网变成非确定性的二态——
         # 2026-10-14：同一份种子，商场 B1/1F 北带刷怪点时在网时不在，失败坐标集逐跑逐字
@@ -93,6 +98,7 @@ func _ready() -> void:
     # 布点只问行动表要一张「这一局开局留几个人」的排布：守点局只留一半（另一半靠增援送进来），
     # 突袭局留四分之三（对手是时间不是人数），清剿行返回的就是 GameState.diff_cfg() 本身
     var initial_plan:Dictionary=GameState.diff_cfg() if map.has_method("initial_plan_for") else Scenarios.initial_plan(GameState.diff_cfg(), GameState.mission, GameState.op)
+    LoadingGate.step("布置嫌犯 · 人质 · 物证")
     enemy_count = map.spawn_enemies(self, GameState.pending_seed,initial_plan)
     # 收工账按「场上实际有几名嫌犯」记，而不是 builder 的返回值：商场的卡车司机是 build() 时
     # 另挂的第 19 个 Enemy，不在 spawn_enemies 的返回数里 —— 于是打死司机也计入"已处理"，
@@ -105,6 +111,7 @@ func _ready() -> void:
     hostage_count = map.spawn_hostages(self, GameState.pending_seed)
     evidence_count = map.spawn_evidence(self, GameState.pending_seed)
     level_ready = true
+    LoadingGate.finish()
 
     # 图外兜底（掉出地图的人捞回最后踩实点）：只搬坐标、不进任何结算账
     var net := WorldNet.new()
@@ -142,28 +149,28 @@ func _ready() -> void:
 
     menu.replay_library_requested.connect(func() -> void:
         get_tree().paused = false
-        if get_tree().change_scene_to_file("res://scenes/replay/replay_library.tscn") != OK:
+        if LoadingGate.transition("res://scenes/replay/replay_library.tscn", "回放档案") != OK:
             push_error("Cannot open replay library"))
     menu.start_requested.connect(_on_menu_start)
     menu.training_requested.connect(func() -> void:
         get_tree().paused = false
-        if get_tree().change_scene_to_file("res://scenes/flow/training.tscn") != OK:
+        if LoadingGate.transition("res://scenes/flow/training.tscn", "行动前训练") != OK:
             push_error("Cannot open production training"))
     menu.quit_requested.connect(AudioManager.request_quit)
     menu.environment_requested.connect(func() -> void:
         get_tree().paused = false
-        var error: Error = get_tree().change_scene_to_file("res://scenes/dev/villa_art_slice.tscn")
+        var error: Error = LoadingGate.transition("res://scenes/dev/villa_art_slice.tscn", "别墅 · 旧切片预览")
         if error != OK:
             push_error("Cannot open furnished villa preview"))
     menu.motel_requested.connect(func() -> void:
         get_tree().paused = false
-        var error: Error = get_tree().change_scene_to_file("res://scenes/dev/motel_ring_select.tscn")
+        var error: Error = LoadingGate.transition("res://scenes/dev/motel_ring_select.tscn", "夜栖旅馆 · 双环行动")
         if error != OK:
             push_error("Cannot open rebuilt motel selection"))
     menu.labs_requested.connect(func() -> void:
         get_tree().paused = false
         Engine.set_meta("lab_hub_from_game", true)
-        var error: Error = get_tree().change_scene_to_file("res://scenes/labs/lab_hub.tscn")
+        var error: Error = LoadingGate.transition("res://scenes/labs/lab_hub.tscn", "内容与实验室")
         if error != OK:
             push_error("Cannot open lab hub"))
 
@@ -302,7 +309,7 @@ func _start_run() -> void:
         buddy.rotation.y = PI
 
     hud.bind_player(player)
-    hud.visible = true
+    hud.appear()
     # 简报要把「这一局有多吵」写在脸上，装备选择才有后果
     var m: Dictionary = Missions.at(GameState.mission)
     var gun_r := SoundBus.radius_of(SoundBus.GUNSHOT_SUPPRESSED) \
@@ -420,6 +427,7 @@ func _on_player_died() -> void:
 ## Failed geometry/nav never falls back to an unrelated map or claims level_ready.
 func _show_build_failure(reason: String) -> void:
     push_error("Mission build failed: "+reason)
+    LoadingGate.finish()
     Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
     var layer:=CanvasLayer.new()
     add_child(layer)

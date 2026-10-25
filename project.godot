@@ -15,6 +15,7 @@ SoundBus="*res://scripts/core/sound_bus.gd"
 AudioManager="*res://scripts/core/audio_manager.gd"
 GameState="*res://scripts/core/game_state.gd"
 Achievements="*res://scripts/core/achievements.gd"
+LoadingGate="*res://scripts/ui/loading_gate.gd"
 
 [display]
 
