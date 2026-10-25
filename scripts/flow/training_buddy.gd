@@ -60,6 +60,9 @@ func _ready() -> void:
     _button("驻守实操（独立场景）",func() -> void:
         get_tree().paused = false
         get_tree().change_scene_to_file("res://scenes/flow/training_hold.tscn"))
+    _button("拆弹实操（独立场景）",func() -> void:
+        get_tree().paused = false
+        get_tree().change_scene_to_file("res://scenes/flow/training_defuse.tscn"))
     _button("返回训练选择",return_training)
 
 func _world() -> void:
