@@ -568,7 +568,9 @@ func _align_bone(b: Node3D, want: Vector3, ref: Vector3) -> void:
 # ================================================================ 驱动
 
 ## 每帧调一次。speed 是水平速度（米/秒）。
-func update(delta: float, speed: float) -> void:
+func update(delta: float, speed: float, pose_full: bool = true) -> void:
+    ## pose_full 是接口位：子类 gameplay_rig 的姿态降频实验（2026-10-24）证明
+    ## 骨骼降频会经命中框陈旧破坏 hitscan/全局流确定性而回退；参数保留防再犯。
     # 静止早退：姿势到位、没在走、没有任何衰减项在跑、瞄准参数没变 → 这一帧什么都不用算。
     # 走路时 walk_phase 每帧都在变，所以 speed 一进来就必然落到重算分支。
     # 「上一帧在走、这一帧站住」这一帧也必须算：髋部要从起伏高度落回基准，

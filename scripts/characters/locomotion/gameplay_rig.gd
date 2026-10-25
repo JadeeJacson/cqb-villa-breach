@@ -301,7 +301,10 @@ func _tint(materials:Dictionary) -> void:
 func support_hand_on(_weapon:Node3D) -> void:
     # Native skin already shares the authored primary/support grip. No legacy IK writer.
     pass
-func update(delta:float,speed:float) -> void:
+func update(delta:float,speed:float,pose_full:bool=true) -> void:
+    ## pose_full 参数保留（基类签名契约）：enemy 的姿态降频实验证明骨架推进
+    ## 降频会通过命中框陈旧改变弹道判定，破坏 hitscan/全局流确定性，已回退。
+    ## 当前所有调用方都用默认 true；参数留作接口位，别再当优化杠杆。
     if not is_instance_valid(actor) or not actor.movement_ready:return
     if is_instance_valid(death_presenter) and death_presenter.started:
         jump_motion.cancel()

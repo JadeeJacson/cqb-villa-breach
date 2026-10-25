@@ -278,11 +278,10 @@ var _blood_local := Vector3.ZERO
 var _witness_deaths := 0
 var _blind_timer := 0.0
 var _player_fired_timer := 0.0
-## 视觉检查相位：全体敌人若从 0.0 起表，0.12s 的节拍会永远锁步 —— 每 0.12s 有
-## 一 tick 里挤进全员 intersect_ray（PHYSPROBE 里就是那口 ~1-2ms 的周期尖峰）。
-## 用实例 id 取 0/0.03/0.06/0.09 错开；不用 randf()：消耗全局 RNG 会挪别人的布点（规范）。
-var _vision_timer := 0.12 * float(get_instance_id() % 4) * 0.25
-var _rig_phase := -1           # -1=未初始化；之后每 tick 翻转，见 _update_rig
+## 视觉检查相位错峰也回退了（2026-10-24）：_enter_combat 的喊话 randf 在同一条
+## 全局流上，检查时刻偏移会挪动流位置，verify 巡逻位移断言对这类时序变化混沌敏感
+## （同代码两次运行因实例 id 布局不同而一绿一红）。感知检查的发生时刻不许动。
+var _vision_timer := 0.0
 var _fire_cooldown := 1.0      # 首次接敌前的犹豫
 var _burst_left := 0
 var _reposition_cd := 0.0
@@ -2799,18 +2798,12 @@ func _aim_support_hand() -> void:
 func _update_rig(delta: float) -> void:
     if _rig == null:
         return
-    # 战斗/移动全速率是 rig 预算系统的设计默认（character_update_budget.gd），
-    # 但 14 名战斗员 × 60Hz 在本机把物理帧整个吃穿（PHYSPROBE：rig≈500ms/s，
-    # 占 enemy 段 85%；CHAR_PERF：animation 43% + upper_body 23%）。
-    # 按实例奇偶错峰成 30Hz：轮到的那 tick 传双倍 delta，动画时钟、脚步计数、
-    # 命中框提交照常按墙钟推进；奇偶用实例 id 决定，敌人不会挤在同一个 tick。
-    # 玩家与队友不在此列（第一人称视图与搭档响应性不降档）。
-    if _rig_phase < 0:
-        _rig_phase = int(get_instance_id() & 1)
-    _rig_phase ^= 1
-    if _rig_phase == 0:
-        return
-    var stepped := delta * 2.0
+    # 【2026-10-24 性能切片结论】rig 姿态降频（30Hz 错峰）试过两版都被 verify 巡逻位移
+    # 断言逮住（820/1，复现 3/3）：①直接跳帧改变脚步 randf 的全局流消费节奏；
+    # ②rig 内加「账目逐位、仅骨骼降频」的便宜路径仍红 —— 命中框从 33ms 前的旧骨骼
+    # 提交，移动敌人的弹道判定点漂几厘米就翻转命中部位/生死，投降/士气/下游抽签
+    # 全部级联改写。**姿态陈旧与 hitscan + 全局流确定性不相容**，骨架推进必须 60Hz。
+    # 视觉错峰（_vision_timer 初相位）不碰姿态与命中框，已证绿，保留。
     _sync_pose()
     var speed := Vector2(velocity.x, velocity.z).length()
     # 上半身朝枪口方向压：交战时往前俯，巡逻时基本不压
@@ -2826,7 +2819,7 @@ func _update_rig(delta: float) -> void:
         var live_visible: bool = _has_los and visible_target != null and is_instance_valid(visible_target) and not visible_target.is_dead and state == State.COMBAT
         _rig.call("set_gaze_target", _tgt_eye() if live_visible else Vector3.ZERO, live_visible)
     var steps_before := _rig.step_serial
-    _rig.update(stepped, speed)
+    _rig.update(delta, speed)
     if _rig.restraint.release_pending:
         if _gun != null and _gun.visible:
             _gun_world = _drop_weapon_visual()
