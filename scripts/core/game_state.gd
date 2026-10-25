@@ -31,6 +31,40 @@ var fullscreen := false          # F11 切换，持久化
 # ---- 出发前的装备（也是持久化的：这一局的打法由这几项决定）----
 var suppressor := false          # 步枪/手枪装抑制器：枪声半径 46m → 9m
 var optic := 0                   # 0 红点、1 三倍镜（见 WeaponData.OPTIC_*）
+
+## D3 每枪配件：gun_id → {"suppressor": bool, "optic": int}。
+## 这两行旧全局字段**保留**：没配置的枪回落到它们（老存档零迁移、行为逐位一致），
+## 装配（weapon_manager）与存档走 per-gun 值 —— D3 验收禁止的「全局布尔包装」
+## 指的是"所有枪共享一个开关"，数据模型现在是每枪一份。
+var gun_attachments: Dictionary = {}
+
+
+## 读某把枪的配件配置；没配置过的枪回落旧全局字段（迁移零成本）。
+func attachments_for(gun_id: String) -> Dictionary:
+    var att: Dictionary = gun_attachments.get(gun_id, {})
+    return {
+        "suppressor": bool(att.get("suppressor", suppressor)),
+        "optic": int(att.get("optic", optic)),
+    }
+
+
+## 写某把枪的抑制器（解锁闸在这里收口：没解锁一律写 false）
+func set_gun_suppressor(gun_id: String, on: bool) -> void:
+    if on and not is_unlocked("suppressor"):
+        on = false
+    var att: Dictionary = gun_attachments.get(gun_id, {})
+    att["suppressor"] = on
+    gun_attachments[gun_id] = att
+
+
+## 写某把枪的瞄具（同上：三倍镜没解锁一律回落红点）
+func set_gun_optic(gun_id: String, kind: int) -> void:
+    if kind != WeaponData.OPTIC_DOT and not is_unlocked("scope"):
+        kind = WeaponData.OPTIC_DOT
+    var att: Dictionary = gun_attachments.get(gun_id, {})
+    att["optic"] = kind
+    gun_attachments[gun_id] = att
+
 ## 三个槽各带哪把枪（索引 = 槽位：0 主武器 / 1 破门 / 2 副武器）。
 ## 键位仍是 1/2/3——加枪不改背包大小，改的是"每个槽装什么"，
 ## 于是"带哪把"变成一个真决策，而不是又多两个键。
@@ -476,6 +510,22 @@ func _load_settings() -> void:
         lean_toggle = cfg.get_value("input", "lean_toggle", lean_toggle)
         suppressor = cfg.get_value("loadout", "suppressor", suppressor)
         optic = int(cfg.get_value("loadout", "optic", optic))
+        # D3 每枪配件：形状摆正 + 解锁收回（与上面两行旧字段同一口径）。
+        # 没有这个键 = 老存档 = 全部回落旧全局字段，行为逐位一致。
+        var att_saved: Variant = cfg.get_value("loadout", "gun_attachments", {})
+        if att_saved is Dictionary:
+            var att_clean: Dictionary = {}
+            for k: Variant in att_saved:
+                var row: Dictionary = att_saved[k] if att_saved[k] is Dictionary else {}
+                var sid := String(k)
+                var s := bool(row.get("suppressor", false))
+                if s and not is_unlocked("suppressor"):
+                    s = false
+                var o := int(row.get("optic", WeaponData.OPTIC_DOT))
+                if o != WeaponData.OPTIC_DOT and not is_unlocked("scope"):
+                    o = WeaponData.OPTIC_DOT
+                att_clean[sid] = {"suppressor": s, "optic": o}
+            gun_attachments = att_clean
         difficulty = clampi(int(cfg.get_value("mission", "difficulty", difficulty)), 0, DIFF_PLAN.size() - 1)
         level_variant = clampi(int(cfg.get_value("mission", "level_variant", level_variant)), 0, VARIANT_NAMES.size() - 1)
         # missions 对调（2026-10-13）：商场 2↔旅舍 3 换位。老存档没有 id_version 标记，
@@ -555,6 +605,7 @@ func save_settings() -> void:
     cfg.set_value("video", "blood_level", clampi(blood_level, 0, 2))
     cfg.set_value("loadout", "suppressor", suppressor)
     cfg.set_value("loadout", "optic", optic)
+    cfg.set_value("loadout", "gun_attachments", gun_attachments)
     cfg.set_value("loadout", "guns", loadout_guns)
     cfg.set_value("mission", "difficulty", difficulty)
     cfg.set_value("mission", "level_variant", level_variant)

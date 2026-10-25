@@ -62,9 +62,12 @@ func setup(p: Player, cam: Camera3D) -> void:
         kinds[0] = WeaponData.make_cs01()
     if USE_FPS_PIPELINE and OS.get_environment("CQB_AR_FPS") == "1":
         kinds[0] = WeaponData.make_ar_longrail()
-    # 出发前选的配件在这里落到枪上（能装抑制器的才装得上）
+    # 出发前选的配件在这里落到枪上：D3 每枪配置（没配置的枪回落旧全局字段）。
+    # cs01 / ar_longrail 的镜是枪身自带的嵌入光学，固定红点不吃瞄具选择。
     for d in kinds:
-        WeaponData.apply_loadout(d, GameState.suppressor, WeaponData.OPTIC_DOT if d.id in ["cs01", "ar_longrail"] else GameState.optic)
+        var att: Dictionary = GameState.attachments_for(String(d.id))
+        var optic_for: int = WeaponData.OPTIC_DOT if d.id in ["cs01", "ar_longrail"] else int(att["optic"])
+        WeaponData.apply_loadout(d, bool(att["suppressor"]), optic_for)
     for d in kinds:
         var w := Weapon.new()
         vm.holder.add_child(w)

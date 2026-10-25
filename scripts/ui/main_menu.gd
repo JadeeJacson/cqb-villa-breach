@@ -46,6 +46,8 @@ var _mission_btn: Button
 var _notes_rt: RichTextLabel
 ## 三个槽的选枪按钮（索引 = 槽位）
 var _gun_btns: Array[Button] = []
+## 配件开关当前配到哪一格（D3 每枪配件）：默认 0 号槽，点枪槽即切换目标
+var _gear_slot := 0
 var _loadout_line: Label
 var _career_line: Label
 ## 左侧「行动速记」卡：定时换一条战术小贴士
@@ -554,10 +556,12 @@ func _build_loadout() -> void:
     var left := _subcol(cols, "枪槽")
     var right := _subcol(cols, "开关")
 
-    # 三个槽各选一（键位仍是 1/2/3；加枪不改背包大小，改的是"每个槽装什么"）
+    # 三个槽各选一（键位仍是 1/2/3；加枪不改背包大小，改的是"每个槽装什么"）。
+    # 点哪一格，右边的抑制器/瞄具开关就配哪把枪（D3 每枪配件）。
     for slot in WeaponData.SLOT_COUNT:
         var s := slot
         var b := _pbtn(left, "", func() -> void:
+            _gear_slot = s
             GameState.cycle_gun(s)
             _refresh_loadout())
         _gun_btns.append(b)
@@ -565,13 +569,17 @@ func _build_loadout() -> void:
     _sup_btn = _pbtn(right, "", func() -> void:
         if not GameState.is_unlocked("suppressor"):
             return
-        GameState.suppressor = not GameState.suppressor
+        var gid: String = GameState.gun_id(_gear_slot)
+        var att: Dictionary = GameState.attachments_for(gid)
+        GameState.set_gun_suppressor(gid, not bool(att["suppressor"]))
         GameState.save_settings()
         _refresh_loadout())
     _optic_btn = _pbtn(right, "", func() -> void:
         if not GameState.is_unlocked("scope"):
             return
-        GameState.optic = WeaponData.OPTIC_DOT if GameState.optic == WeaponData.OPTIC_SCOPE else WeaponData.OPTIC_SCOPE
+        var gid: String = GameState.gun_id(_gear_slot)
+        var att: Dictionary = GameState.attachments_for(gid)
+        GameState.set_gun_optic(gid, WeaponData.OPTIC_DOT if int(att["optic"]) == WeaponData.OPTIC_SCOPE else WeaponData.OPTIC_SCOPE)
         GameState.save_settings()
         _refresh_loadout())
     # 难度不需要解锁：它是"这一局想多硬"的选择，不是"你配不配"的奖励
@@ -737,9 +745,12 @@ func _refresh_loadout() -> void:
     var scope_ok := GameState.is_unlocked("scope")
     _sup_btn.disabled = not sup_ok
     _optic_btn.disabled = not scope_ok
-    _sup_btn.text = ("抑制器　已装" if GameState.suppressor else "抑制器　未装") \
+    # 抑制器/瞄具开关是「当前选中那把枪」的（D3 每枪配件）：标签带枪名，配哪把一眼可见
+    var gear_gun: String = GameState.gun_display_name(_gear_slot)
+    var gear_att: Dictionary = GameState.attachments_for(GameState.gun_id(_gear_slot))
+    _sup_btn.text = ("抑制器·%s　已装" % gear_gun if bool(gear_att["suppressor"]) else "抑制器·%s　未装" % gear_gun) \
         if sup_ok else "抑制器　未解锁"
-    _optic_btn.text = ("瞄具　三倍镜" if GameState.optic == WeaponData.OPTIC_SCOPE else "瞄具　红点") \
+    _optic_btn.text = ("瞄具·%s　三倍镜" % gear_gun if int(gear_att["optic"]) == WeaponData.OPTIC_SCOPE else "瞄具·%s　红点" % gear_gun) \
         if scope_ok else "瞄具　未解锁"
     # 三个槽：当前这把 + 下一把没打出来时提示去说明块看门槛。
     # 只有一把可用时按钮置灰 —— 按了没反应比按得动却转不动诚实。
@@ -749,10 +760,18 @@ func _refresh_loadout() -> void:
     _mission_btn.text = "行动　%s（点击切换）" % GameState.scenario_name()
     _refresh_select()
     _notes_rt.text = _loadout_notes_text()
-    _loadout_line.text = "装备：%s · %s · %s · %s" % [
-        "抑制器" if GameState.suppressor else "无抑制器",
-        "三倍镜" if GameState.optic == WeaponData.OPTIC_SCOPE else "红点",
-        GameState.gun_display_name(0),
+    # 装备行按 per-gun 真相说：三把都装才写「抑制器」，有人没装写「部分枪抑制器」
+    var sup_all := true
+    var sup_any := false
+    for s in WeaponData.SLOT_COUNT:
+        var a: Dictionary = GameState.attachments_for(GameState.gun_id(s))
+        if bool(a["suppressor"]):
+            sup_any = true
+        else:
+            sup_all = false
+    _loadout_line.text = "装备：%s · %s · %s" % [
+        "抑制器" if sup_all else ("部分枪抑制器" if sup_any else "无抑制器"),
+        "三倍镜" if int(GameState.attachments_for(GameState.gun_id(0))["optic"]) == WeaponData.OPTIC_SCOPE else "红点",
         GameState.diff_name()]
     _career_line.text = GameState.career_text()
 
