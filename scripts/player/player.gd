@@ -67,6 +67,7 @@ var _rescue_target: Hostage = null   # 正在「按住割带」的人质
 var _rescue_timer := 0.0
 var _revive_target: Buddy = null     # 正在「按住救援」的倒地队友
 var _revive_timer := 0.0
+var _loot_cd := 0.0                  # 掉落枪械补弹的低频扫描节流
 
 
 func _ready() -> void:
@@ -698,6 +699,10 @@ func _physics_process(delta: float) -> void:
     _tick_door_hold()
     if is_on_wall() and _sprinting:
         _try_ram_door()
+    _loot_cd -= delta
+    if _loot_cd <= 0.0:
+        _loot_cd = 0.2
+        _tick_ammo_loot()
 
     # 侧倾
     var lean_input := _lean_input()
@@ -755,6 +760,29 @@ func _physics_process(delta: float) -> void:
         cam.rotation.x = clampf(cam.rotation.x + sin(t * 57.0) * _shake * 0.02, -1.5, 1.5)
 
     _update_interact_text()
+
+
+## 走过掉落的枪械顺手摸一个弹匣：每件道具只补一次（ammo_looted 钉死），
+## 给当前武器追加一匣「凑数的散弹匣」——与 _build_mags 的除不尽尾匣同一语义，
+## 弹药总量账目守恒：多出来的子弹来自敌人的枪，不是凭空刷的。
+## 正被反水敌人认领（pickup_owner）的道具不抢；扫描 0.2s 一次，道具也就几件，代价可忽略。
+func _tick_ammo_loot() -> void:
+    if weapon_mgr == null or is_dead:
+        return
+    var w := weapon_mgr.current()
+    if w == null or w.data == null or w.data.model_kind == "knife":
+        return
+    for n in get_tree().get_nodes_in_group("dropped_weapons"):
+        var prop := n as RigidBody3D
+        if prop == null or prop.has_meta("ammo_looted") or prop.has_meta("pickup_owner"):
+            continue
+        var flat: Vector3 = prop.global_position - global_position
+        if absf(flat.y) > 1.2 or Vector3(flat.x, 0.0, flat.z).length() > 1.15:
+            continue
+        prop.set_meta("ammo_looted", true)
+        w.mags.append(int(ceil(w.data.mag_size * 0.5)))
+        AudioManager.play_2d("reload_click", -8.0, 1.25)
+        return
 
 
 ## 冲刺撞门：整个人砸在关着的门板上 = 踹开（巨响，AI 全警觉）

@@ -369,6 +369,12 @@ func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
                 last_hit_head = part == Hitboxes.HEAD
                 EventBus.hit_confirmed.emit(foe.is_dead)
             break
+        var prop := hit.collider as RigidBody3D
+        if prop != null and prop.has_meta("pickup_grip"):
+            # 掉落枪械吃弹道冲量后这发即止；命中声走金属弹着（不留悬空弹孔）。
+            _kick_dropped_weapon(prop, dir, hit.position)
+            Effects.prop_impact(hit.position, hit.normal)
+            break
         Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
         _try_breach_lock(hit)
         if not _penetrates(hit.collider, hit.normal):
@@ -414,8 +420,21 @@ func _try_breach_lock(hit: Dictionary) -> void:
         door.breach()
 
 
+## 打飞掉落的枪械：冲量沿弹道方向、在命中点上施加（偏心命中自带自旋）。
+## 伤害越大的枪 kick 越狠；霰弹按丸均摊（×0.55）但一次齐射 8-9 丸叠加，总量仍然最大。
+## 枪被击中移位，会让正在捡它的反水敌人以 prop_moved 中断——两条系统天然咬合。
+func _kick_dropped_weapon(prop: RigidBody3D, dir: Vector3, point: Vector3) -> void:
+    prop.sleeping = false
+    var kick := clampf(data.damage * 0.16, 2.2, 6.5)
+    if data.pellets > 1:
+        kick *= 0.55
+    prop.apply_impulse(dir.normalized() * kick, point - prop.global_position)
+
+
 func _shoot_ray(from: Vector3, dir: Vector3) -> Dictionary:
-    var query := PhysicsRayQueryParameters3D.create(from, from + dir * 60.0, 1 | 4 | Hitboxes.LAYER)
+    # 位 128＝掉落枪械层：只有弹道射线查询它，所以子弹能打飞地上的枪，
+    # 而玩家的移动/交互射线与任何人的避让都不受它影响。
+    var query := PhysicsRayQueryParameters3D.create(from, from + dir * 60.0, 1 | 4 | Hitboxes.LAYER | 128)
     query.collide_with_areas = true       # 判定体积是 Area3D，不开这个就打不到分部位
     # 不含敌人身体胶囊（层 8）：那颗胶囊比画出来的身体粗一圈，
     # 留着它的话射线永远先撞胶囊，分部位判定形同虚设。

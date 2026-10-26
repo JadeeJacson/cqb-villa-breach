@@ -150,6 +150,14 @@ static func impact(pos: Vector3, normal: Vector3, surf: String = "concrete") -> 
     _impact_sound(pos, surf)
 
 
+## 打在掉落武器上的弹着：只有火花与金属叮。刻意不走 impact()——弹孔池以世界为父级，
+## 枪被打飞后弹孔会悬空留在原地。
+static func prop_impact(pos: Vector3, normal: Vector3) -> void:
+    var spec: Dictionary = IMPACT["metal"]
+    _sparks(pos, normal, spec["spark"], spec["bits"], true, float(spec.get("bit", 0.02)))
+    _impact_sound(pos, "metal")
+
+
 ## 命中声：每种面一声（木头闷、混凝土脆、金属叮、瓷砖咔、玻璃碎、布面噗），同一物理帧限流
 static func _impact_sound(pos: Vector3, surf: String) -> void:
     if not SurfaceFeel.allow_impact_sound(Engine.get_physics_frames()):

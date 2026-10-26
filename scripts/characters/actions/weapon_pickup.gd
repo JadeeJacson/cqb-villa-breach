@@ -3,7 +3,7 @@ extends RefCounted
 ## The real discarded prop remains the sole visible weapon until full completion.
 const S=preload("res://scripts/characters/hold/pose_solver.gd")
 const U=preload("res://scripts/characters/locomotion/tactical_upper_body.gd")
-const DURATIONS={"observe":.32,"rise":1.30,"approach":8.0,"settle":.24,"kneel":.95,"reach":.72,"grasp":.18,"lift":.85,"support":.32,"stand":1.25,"ready":.28}
+const DURATIONS={"observe":.14,"rise":.50,"approach":8.0,"settle":.12,"kneel":.38,"reach":.32,"grasp":.10,"lift":.34,"support":.15,"stand":.45,"ready":.12}
 var phase:="none"
 var clock:=0.0
 var elapsed:=0.0
