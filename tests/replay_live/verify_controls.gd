@@ -12,6 +12,17 @@ class Mission:
     extends Node3D
     var player: Node3D
     var results: Node
+class FixturePlayer:
+    # Production players always expose a weapon manager with a viewmodel holder;
+    # the recorder captures that holder as a dedicated viewmodel actor.
+    extends Node3D
+    var weapon_mgr: Node
+class FixtureWeaponManager:
+    extends Node
+    var vm: Node
+class FixtureViewModel:
+    extends Node
+    var holder: Node3D
 func check(value: bool, label: String) -> void:
     checks += 1
     if not value:
@@ -112,6 +123,31 @@ func camera_contract() -> void:
     camera.set_free(true)
     camera.move_local(Vector3(1,0,-1),1.0)
     check(is_equal_approx(camera.pose.origin.distance_to(Vector3(10,20,30)),4.0),"diagonals normalized")
+    check(camera.start_follow(Vector3(10,20,30)),"third-person follow starts from free view")
+    check(camera.free_mode and camera.follow_mode,"follow is a free-camera variant, never the recorded lens")
+    check(is_equal_approx(camera.pose.origin.distance_to(Vector3(10,20,30)),camera.follow_distance),"follow starts at orbit distance")
+    check((camera.pose.basis * Vector3.FORWARD).dot((Vector3(10,20,30)-camera.pose.origin).normalized()) > 0.99,"follow camera aims at the player")
+    camera.update_follow(Vector3(12,20,28))
+    check(is_equal_approx(camera.pose.origin.distance_to(Vector3(12,20,28)),camera.follow_distance),"follow tracks a moving player")
+    var orbited := camera.pose
+    check(camera.orbit(Vector2(400.0,700.0)) and camera.pose != orbited,"drag orbits the camera")
+    check(camera.follow_mode and camera.pose.basis.is_finite(),"orbit stays third person and clamped away from singularity")
+    var stable_follow := camera.pose
+    check(not camera.orbit(Vector2(NAN,0)) and camera.pose == stable_follow,"bad orbit delta atomic")
+    var zoomed_out := camera.follow_distance
+    check(camera.zoom(1) and camera.follow_distance < zoomed_out,"wheel zoom pulls closer")
+    var zoomed_in := camera.follow_distance
+    check(camera.zoom(-2) and camera.follow_distance > zoomed_in,"zoom out reverses")
+    check(not camera.zoom(0),"zero zoom step rejected")
+    check(not camera.start_follow(Vector3(INF,0,0)) and camera.follow_mode,"invalid follow target atomic")
+    check(camera.turn(Vector2(120.0,0.0)) and not camera.follow_mode,"mouse turn detaches follow in place")
+    check(camera.move_local(Vector3.FORWARD,0.25) and not camera.follow_mode,"WASD free-fly after detaching third person")
+    check(camera.adjust_fly_speed(1) and is_equal_approx(camera.fly_speed,5.0),"wheel steps fly speed 25 percent")
+    check(not camera.adjust_fly_speed(0),"zero speed step rejected")
+    camera.adjust_fly_speed(-1)
+    camera.start_follow(Vector3.ZERO)
+    camera.set_free(false)
+    check(not camera.follow_mode and not camera.free_mode and camera.pose.origin == Vector3(10,20,30),"leaving follow restores the recorded view")
 func controller() -> void:
     var mission := Mission.new()
     get_tree().root.add_child(mission)
@@ -131,8 +167,16 @@ func controller() -> void:
     static_instances.multimesh.set_instance_transform(0,Transform3D.IDENTITY)
     static_instances.multimesh.set_instance_transform(1,Transform3D(Basis.IDENTITY,Vector3(3,0,0)))
     mission.add_child(static_instances)
-    mission.player = Node3D.new()
+    mission.player = FixturePlayer.new()
     mission.add_child(mission.player)
+    var manager := FixtureWeaponManager.new()
+    var view_model := FixtureViewModel.new()
+    view_model.holder = Node3D.new()
+    view_model.add_child(view_model.holder)
+    manager.vm = view_model
+    manager.add_child(view_model)
+    mission.player.weapon_mgr = manager
+    mission.player.add_child(manager)
     var live_camera := Camera3D.new()
     mission.player.add_child(live_camera)
     live_camera.fov = 52
@@ -142,7 +186,7 @@ func controller() -> void:
     live.set_process(false)
     check(not live.handle_shortcut(KEY_SPACE),"closed replay does not swallow gameplay input")
     live.begin()
-    check(live.recording and live.tracks.size() == 1,"real controller captures actor")
+    check(live.recording and live.tracks.size() == 3,"real controller captures actor, player rig, and viewmodel holder")
     live.clock_us = 33333
     actor.position.x += 1
     live_camera.fov = 44
@@ -161,7 +205,7 @@ func controller() -> void:
     check(get_tree().paused,"live game paused")
     check(live.camera.fov == 52,"first camera lens reproduced")
     check(live.camera.transform != live_camera.transform or live.camera.fov != live_camera.fov,"replay not reading current live camera")
-    check(live.world.find_child("RecordedStaticMultiMesh",false,false) is MultiMeshInstance3D,"static MultiMesh preserved")
+    check(live.world.find_child("RecordedStaticMultiMesh",true,false) is MultiMeshInstance3D,"static MultiMesh preserved")
     check(not live.open(),"double-open refused")
     check(live.handle_shortcut(KEY_RIGHT),"right shortcut handled")
     check(not live.playback.playing and live.camera.fov == 44,"step pauses and updates recorded FOV")

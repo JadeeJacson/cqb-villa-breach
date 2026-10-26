@@ -6,11 +6,11 @@ import argparse, hashlib, json, os, re, shutil, subprocess, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ERROR = re.compile(r'SCRIPT ERROR|Parse Error|Compile Error|Unicode parsing error|(?m:^ERROR:)')
-SUITES = [('controls','tests/replay_live/verify_controls.gd','REPLAY-CONTROLS',87),
+SUITES = [('controls','tests/replay_live/verify_controls.gd','REPLAY-CONTROLS',104),
           ('core','tests/replay/verify_core.gd','REPLAY-CORE',10153),
           ('precision','tests/replay/verify_precision.gd','REPLAY-PRECISION',39),
           ('capture','tests/replay/verify_capture_contract.gd','REPLAY-CAPTURE-CONTRACT',289)]
-MODULES = ['live_replay','live_visual_track','replay_camera','replay_player','replay_recorder','replay_format','replay_file','replay_puppet']
+MODULES = ['live_replay','live_visual_track','replay_camera','replay_player','replay_recorder','replay_format','replay_file','replay_puppet','replay_session','replay_session_player','replay_visual_archive','tactical_track']
 def assess(code,text,marker,expected):
     found = re.findall(r'(?m)^'+re.escape(marker)+r' checks=(\d+) failed=(\d+)$',text)
     checks,failed = map(int,found[-1]) if found else (0,0)
@@ -48,6 +48,18 @@ def main():
         # Explicit seam, NOT a replacement replay implementation.
         (root/'scripts/ui').mkdir(parents=True)
         shutil.copyfile(root/'tests/replay_live/control_fixtures/ui_kit.gd',root/'scripts/ui/ui_kit.gd')
+        # The recorder type-checks global gameplay classes (and preloads the tactical
+        # proxy, which branches on them); the real ones drag the whole combat stack, so
+        # the sandbox synthesizes body-only stubs. They live here, not in fixtures/,
+        # because their class_name declarations would collide in the main tree.
+        # Enemy/Hostage also need their State enums: tactical_track references them
+        # as class constants, which must resolve at parse time.
+        (root/'scripts/weapons').mkdir(parents=True,exist_ok=True)
+        seams = {'Throwable':'', 'Player':'', 'Buddy':'', 'Door':'', 'Weapon':'',
+                 'Enemy':'enum State { DEAD, SURRENDER, ARRESTED }\n',
+                 'Hostage':'enum State { DEAD, TIED }\n'}
+        for name,extra in seams.items():
+            (root/('scripts/weapons/seam_%s.gd'%name.lower())).write_text('class_name %s\nextends Node3D\n%s# Test-only seam for the isolated replay sandbox.\n'%(name,extra))
         if a.baseline_player:
             shutil.copyfile(a.baseline_player,root/'scripts/replay/replay_player.gd')
             report['baseline_player_sha256']=hashlib.sha256(a.baseline_player.read_bytes()).hexdigest()

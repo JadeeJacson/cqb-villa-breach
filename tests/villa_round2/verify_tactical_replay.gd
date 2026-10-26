@@ -10,7 +10,7 @@ func _run() -> void:
     check(off != null,"opt-out mission ready")
     if off == null: await _finish(); return
     check(off.live_replay == null,"manual OFF allocates no recorder, track, or disk session")
-    var toggle: CheckButton = off.menu._root.get_node("战局回放开关")
+    var toggle: CheckButton = off.menu._root.find_child("战局回放开关",true,false)
     check(not toggle.button_pressed,"manual toggle reflects OFF")
     toggle.set_pressed(true)
     check(Engine.get_meta("cqb_live_replay_enabled",false),"actual menu toggle opts in")
@@ -101,7 +101,15 @@ func _run() -> void:
     for track in replay.tracks.values():
         if track.puppet.visible: visible_actors += 1
     check(visible_actors > 2,"sample actually renders player and off-camera actors")
-    check(replay.view_camera.free_mode,"third-person free camera is default, not first-person")
+    check(replay.view_camera.free_mode and replay.view_camera.follow_mode,"third-person follow camera is default, not first-person")
+    var follow_anchor: Vector3 = replay._player_anchor
+    var orbit_pose: Transform3D = replay.view_camera.pose
+    check(replay.view_camera.orbit(Vector2(220.0,60.0)),"mouse drag orbits around the followed player")
+    check(replay.view_camera.pose != orbit_pose and replay.view_camera.follow_mode,"orbit rotates without leaving third person")
+    check(is_equal_approx(replay.view_camera.pose.origin.distance_to(follow_anchor),replay.view_camera.follow_distance),"orbit keeps the player at orbit radius")
+    var before_zoom: float = replay.view_camera.follow_distance
+    check(replay.view_camera.zoom(1),"wheel zoom adjusts third-person distance")
+    check(replay.view_camera.follow_distance < before_zoom and replay.view_camera.follow_mode,"zoom pulls closer while still following")
     await capture_view("default-third-person")
     var lo: int=replay.playback.bounds().start_us;var hi: int=replay.playback.bounds().end_us
     check(lo==0 and hi>8000000,"full timeline starts at deployment and exceeds old death buffer")
@@ -134,7 +142,7 @@ func _run() -> void:
     var loaded=preload("res://scripts/replay/live_replay.gd").new();library.add_child(loaded)
     check(loaded.open_file(path),"new independent viewer reloads compact session without live scene: "+loaded.last_error)
     if loaded.view!=null:
-        check(loaded.view_camera.free_mode,"file reload also defaults to third-person free camera")
+        check(loaded.view_camera.free_mode and loaded.view_camera.follow_mode,"file reload also defaults to third-person follow camera")
         loaded._show_sample(loaded.playback.seek_us(hi))
         check(loaded._playback_error.is_empty(),"compact prototypes adopt and replay after original actors freed")
         loaded.close()

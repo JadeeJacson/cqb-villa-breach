@@ -24,6 +24,9 @@ var xray_button: Button
 var _actor_xray := false
 var _mouse_mode_before := Input.MOUSE_MODE_VISIBLE
 var _free_look := false
+var _orbit_drag := false
+var _player_anchor := Vector3.ZERO
+var _player_anchor_valid := false
 var _playback_error := ""
 var tracks: Dictionary = {}
 var _actor_tracks := {}
@@ -220,6 +223,8 @@ func open() -> bool:
     get_viewport().disable_3d = true # Do not draw the paused mission behind the opaque replay UI.
     _mouse_mode_before = Input.mouse_mode
     _free_look = false
+    _orbit_drag = false
+    _player_anchor_valid = false
     _playback_error = ""
     view_camera = ViewCamera.new()
     get_tree().paused = true
@@ -318,10 +323,7 @@ func open() -> bool:
     status = Ui.label(panel,"",15,Ui.MUTED,Vector2(24,686),Vector2(1232,26))
     _show_sample(playback.seek_us(playback.bounds().start_us))
     if recorder_mode_tactical():
-        view_camera.pose.origin += view_camera.pose.basis.z * 4.0 + Vector3.UP * 2.0
-        view_camera.pose = view_camera.pose.looking_at(view_camera.recorded_pose.origin, Vector3.UP)
-        view_camera.set_free(true)
-        camera_button.text = "第三人称自由视角"
+        _begin_third_person()
         vm_overlay.visible = false
         _show_sample(playback.seek_us(playback.bounds().start_us))
     if _playback_error.is_empty():
@@ -408,6 +410,9 @@ func _show_sample(sample: Dictionary) -> void:
     for track in tracks.values():
         track.puppet.visible = false
     for actor in sample.actors:
+        if str(actor.id).begins_with("tactical_player_"):
+            _player_anchor = actor.position + Vector3.UP * 1.5
+            _player_anchor_valid = true
         if actor.id == "view.camera":
             if not view_camera.observe(actor.position, actor.rotation, actor.payload):
                 _playback_failed(view_camera.last_error)
@@ -423,6 +428,8 @@ func _show_sample(sample: Dictionary) -> void:
         else:
             _playback_failed("missing visual prototype: " + actor.id)
             return
+    if view_camera.follow_mode and _player_anchor_valid:
+        view_camera.update_follow(_player_anchor)
     camera.transform = view_camera.pose
     camera.fov = view_camera.fov
     vm_camera.transform = view_camera.pose
@@ -433,7 +440,12 @@ func _show_sample(sample: Dictionary) -> void:
     var entities := 0
     for actor in sample.actors:
         if actor.id != "view.camera": entities += 1
-    status.text = "%.2f / %.2f 秒 · %d 实体 · %.2f× · 空格播放 / ←→逐帧 / Tab视角 / 右键拖动+WASD/QE飞行" % [float(sample.time_us - playback.bounds().start_us)/1000000.0,float(playback.bounds().end_us - playback.bounds().start_us)/1000000.0, entities, playback.speed]
+    var hint := "Tab 切换视角"
+    if view_camera.follow_mode:
+        hint = "第三人称:左键拖动旋转 滚轮缩放 WASD切自由飞行"
+    elif view_camera.free_mode:
+        hint = "自由飞行:右键拖动转向 WASD/QE移动 Shift加速 滚轮调速%.1f米/秒" % view_camera.fly_speed
+    status.text = "%.2f / %.2f 秒 · %d 实体 · %.2f× · 空格播放 / ←→逐帧 · %s" % [float(sample.time_us - playback.bounds().start_us)/1000000.0,float(playback.bounds().end_us - playback.bounds().start_us)/1000000.0, entities, playback.speed, hint]
 
 func _playback_failed(reason: String) -> void:
     playback.pause()
@@ -465,28 +477,74 @@ func cycle_speed() -> void:
     playback.set_speed(rates[(index + 1) % rates.size()])
     speed_button.text = "%.2f× 速度" % playback.speed
 
+func _begin_third_person() -> void:
+    # Third-person default: orbit around the recorded player, facing where they face.
+    var target: Vector3 = _player_anchor if _player_anchor_valid else view_camera.recorded_pose.origin
+    if not view_camera.start_follow(target):
+        view_camera.set_free(true)
+    camera_button.text = _camera_mode_label()
+
+func _camera_mode_label() -> String:
+    if view_camera.follow_mode:
+        return "第三人称跟随"
+    if view_camera.free_mode:
+        return "自由飞行"
+    return "录制视角"
+
 func toggle_camera() -> void:
     if view == null or not _playback_error.is_empty(): return
-    view_camera.set_free(not view_camera.free_mode)
+    if recorder_mode_tactical():
+        if view_camera.follow_mode:
+            view_camera.set_free(true)
+        elif view_camera.free_mode:
+            view_camera.set_free(false)
+        else:
+            _begin_third_person()
+    else:
+        view_camera.set_free(not view_camera.free_mode)
     _free_look = false
-    camera_button.text = "自由视角" if view_camera.free_mode else "录制视角"
+    _orbit_drag = false
+    camera_button.text = _camera_mode_label()
     camera.transform = view_camera.pose
     camera.fov = view_camera.fov
     vm_overlay.visible = not view_camera.free_mode and not recorder_mode_tactical()
 
 func _camera_input(event: InputEvent) -> void:
-    if view == null or not view_camera.free_mode or not _playback_error.is_empty(): return
-    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
-        _free_look = event.pressed
-    elif event is InputEventMouseMotion and _free_look:
-        view_camera.turn(event.relative)
+    if view == null or not _playback_error.is_empty(): return
+    if event is InputEventMouseButton:
+        if event.button_index == MOUSE_BUTTON_RIGHT:
+            _free_look = event.pressed and view_camera.free_mode
+        elif event.button_index == MOUSE_BUTTON_LEFT:
+            _orbit_drag = event.pressed and view_camera.follow_mode
+        elif event.pressed and (event.button_index == MOUSE_BUTTON_WHEEL_UP or event.button_index == MOUSE_BUTTON_WHEEL_DOWN):
+            var step := 1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1
+            if view_camera.follow_mode:
+                view_camera.zoom(step)
+            elif view_camera.free_mode:
+                view_camera.adjust_fly_speed(step)
+    elif event is InputEventMouseMotion:
+        if _free_look:
+            if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+                view_camera.turn(event.relative)
+            else:
+                _free_look = false
+        elif _orbit_drag:
+            if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+                view_camera.orbit(event.relative)
+            else:
+                _orbit_drag = false
 
 func _move_camera(delta: float) -> void:
-    if not _free_look or not view_camera.free_mode or not _playback_error.is_empty(): return
-    if not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-        _free_look = false
-        return
+    if view == null or not _playback_error.is_empty(): return
     var direction := Vector3(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)), float(Input.is_physical_key_pressed(KEY_E)) - float(Input.is_physical_key_pressed(KEY_Q)), float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W)))
+    if direction == Vector3.ZERO:
+        return
+    # WASD works without holding a mouse button; any movement detaches third-person follow.
+    if view_camera.follow_mode:
+        view_camera.set_free(true)
+        camera_button.text = _camera_mode_label()
+    if not view_camera.free_mode:
+        return
     view_camera.move_local(direction, minf(delta, 1.0), Input.is_physical_key_pressed(KEY_SHIFT))
 
 func handle_shortcut(keycode: int) -> bool:
@@ -520,6 +578,7 @@ func close() -> void:
             track.puppet.get_parent().remove_child(track.puppet)
     playback.pause()
     _free_look = false
+    _orbit_drag = false
     camera_button = null
     speed_button = null
     xray_button = null
