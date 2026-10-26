@@ -28,6 +28,9 @@ const AR_VIEW_PATH := "res://scripts/fps/ar/fps_ar_view.gd"
 const Cs01Profile = preload("res://scripts/fps/cs01/fps_cs01_profile.gd")
 const CS01_VIEW_PATH := "res://scripts/fps/cs01/fps_cs01_view.gd"
 
+const SmgProfile = preload("res://scripts/fps/smg/fps_smg_profile.gd")
+const SMG_VIEW_PATH := "res://scripts/fps/smg/fps_smg_view.gd"
+
 const PISTOL_VIEW_PATH := "res://scripts/fps/pistol/fps_pistol_view.gd"
 const PistolProfile := preload("res://scripts/fps/pistol/fps_pistol_profile.gd")
 const VIEW_PATH := "res://scripts/fps/ak/fps_ak_v4_view.gd"
@@ -101,13 +104,20 @@ func _is_cs01() -> bool:
 func _is_ar() -> bool:
     return weapon != null and "id" in weapon.data and String(weapon.data.id) == "ar_longrail"
 
+func _is_smg() -> bool:
+    return weapon != null and not _is_cs01() and String(weapon.data.model_kind) == "smg"
+
 func _snapshot_reload() -> bool:
-    return _is_cs01() or _is_ar()
+    return _is_cs01() or _is_ar() or _is_smg()
 
 func _snapshot_profile(feel_mult: float = 1.0) -> Dictionary:
+    if _is_smg():
+        return SmgProfile.make(weapon.data, feel_mult)
     return ArProfile.make(weapon.data, feel_mult) if _is_ar() else Cs01Profile.make(weapon.data, feel_mult)
 
 func _charge_key() -> String:
+    if _is_smg():
+        return "vk9_needs_charge"
     return "ar_needs_charge" if _is_ar() else "cs01_needs_charge"
 
 func _is_knife() -> bool:
@@ -127,7 +137,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     slot = -1
     for i in wm.weapons.size():
         var d = wm.weapons[i].data
-        if String(d.model_kind) == "rifle" or ("id" in d and String(d.id) == "cs01"):
+        if String(d.model_kind) in ["rifle", "smg"]:
             slot = i
             break
     if slot < 0:
@@ -143,7 +153,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     if view_factory.is_valid():
         v = view_factory.call()
     else:
-        var script = load(AR_VIEW_PATH if _is_ar() else (CS01_VIEW_PATH if _is_cs01() else (KNIFE_VIEW_PATH if _is_knife() else (PISTOL_VIEW_PATH if String(weapon.data.model_kind) == "pistol" else VIEW_PATH))))
+        var script = load(AR_VIEW_PATH if _is_ar() else (CS01_VIEW_PATH if _is_cs01() else (SMG_VIEW_PATH if _is_smg() else (KNIFE_VIEW_PATH if _is_knife() else (PISTOL_VIEW_PATH if String(weapon.data.model_kind) == "pistol" else VIEW_PATH)))))
         if script == null:
             return false
         v = script.new()
