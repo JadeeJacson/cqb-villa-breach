@@ -36,4 +36,39 @@ static func apply(root: Node3D) -> Node:
     var budget: Node = load("res://scripts/world/shadow_budget.gd").new()
     budget.name="ShadowBudget"
     root.add_child(budget)
+    enable_anisotropic_textures(root)
     return lease
+
+## 掠射角纹理闪纹治理（2026-10-25 制作人报楼梯附近地面/墙壁闪烁）：
+## 场景材质默认 LINEAR_WITH_MIPMAPS，掠射角 mip 采样无各向异性，走动时
+## 地板/墙面高频纹理闪纹。只把仍在默认档、带贴图的材质升到各向异性档；
+## 已显式选过 NEAREST/LINEAR 的（像素风/UI 语义）不动。角色材质
+## character_materials.gd 已同款先例。上限由 project.godot
+## anisotropic_filtering_level=8 提供；RTX4060 1080p 实测带宽余量充足。
+static func enable_anisotropic_textures(root: Node) -> int:
+    var upgraded := 0
+    var stack: Array = [root]
+    while not stack.is_empty():
+        var node: Node = stack.pop_back()
+        stack.append_array(node.get_children())
+        if not node is MeshInstance3D or node.mesh == null:
+            continue
+        var mesh: Mesh = node.mesh
+        var candidates: Array = []
+        if node.material_override != null:
+            candidates.append(node.material_override)
+        for i in mesh.get_surface_count():
+            var override: Material = node.get_surface_override_material(i)
+            if override != null:
+                candidates.append(override)
+            var builtin: Material = mesh.surface_get_material(i)
+            if builtin != null:
+                candidates.append(builtin)
+        for mat in candidates:
+            if mat is StandardMaterial3D and mat.texture_filter == BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS \
+                    and (mat.albedo_texture != null or mat.normal_texture != null \
+                        or mat.roughness_texture != null or mat.metallic_texture != null \
+                        or mat.ao_texture != null or mat.emission_texture != null):
+                mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+                upgraded += 1
+    return upgraded

@@ -9,7 +9,10 @@ const POOL_MAX := 24
 const SPRAY_MAX := 8
 const SPLASH_DISTANCE := 2.0
 const POOL_DROP := 0.65
-const OFFSET := 0.003
+# 贴花悬高必须盖过二层楼板 +3mm 的防闪烁视觉抬升（villa_upper_builder）：
+# 贴花锚在碰撞体上，抬升后的视觉楼板顶面 = 碰撞顶面 + 3mm，若贴花悬高 ≤3mm
+# 两者共面、深度打平，走动时逐像素翻转闪烁（2026-10-25 实机帧差证实）。
+const OFFSET := 0.008
 # 制作人确认：墙血/血泊线性尺寸2倍（面积约4倍）；瞬时血滴维持克制。
 const SIZE_SCALE := 2.0
 # 世界空间采样密度不因放大而变稀，保留原门边/台阶支撑精度。
