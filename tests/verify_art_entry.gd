@@ -20,6 +20,13 @@ func _wait_main() -> Node:
         if scene != null and scene.scene_file_path == "res://scenes/main.tscn" and scene.get("level_ready") == true and scene.get("menu") != null:
             return scene
     return null
+## main_menu._ready 末尾有两帧布局等待（左列自适应）；在场稳下来之前切场景，
+## 菜单的 await 回来时 get_tree() 已是 null。这是测试的时序，不是玩家的操作路径。
+func _settle_menu(main: Node) -> void:
+    if main == null or main.get("menu") == null:
+        return
+    for frame in 4:
+        await tree.process_frame
 func _key(code: Key, shift: bool = false) -> void:
     var event := InputEventKey.new()
     event.keycode = code
@@ -44,6 +51,7 @@ func _run() -> void:
     if main == null:
         _finish()
         return
+    await _settle_menu(main)
     main.menu.environment_requested.emit()
     var preview: Node
     var began := Time.get_ticks_msec()
@@ -81,6 +89,7 @@ func _run() -> void:
     _ok(main != null,"real Shift+Esc input returns to loaded main menu")
     _ok(not tree.paused,"scene transition leaves game unpaused")
     if main != null:
+        await _settle_menu(main)
         main.menu.environment_requested.emit()
         await tree.scene_changed
         var bad: Node = tree.current_scene

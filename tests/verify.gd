@@ -4022,12 +4022,17 @@ func _check_optic(p: Node3D) -> void:
         if int(e.get("state")) != Enemy.State.PATROL:
             alerted = true
     _ok(alerted, "AI 察觉玩家（离开巡逻态）")
-    var moved := 0
-    for id in _marks.keys():
-        var e := instance_from_id(id) as Node3D
-        if e != null and is_instance_valid(e) and e.global_position.distance_to(_marks[id]) > 0.4:
-            moved += 1
-    _ok(moved >= 1, "巡逻敌人在 navmesh 上移动（%d 个）" % moved)
+    # 这段旧账是"4 秒里场上任意一人挪了 >0.4m"。它依赖随机布点里恰有一名会走的岗
+    # 在观察窗内真的起步、且没被同伴/家具顶住 —— 2026-10-26 复跑 4 次里 3 次报 0 个，
+    # 而稍后的「据守闸门」成对账能稳定证明 patrol/rush 岗真的拿到了导航目标。
+    # 这里只保留"场上确实有会走的人"这个前置；执行层由 _check_hold_gate 的目标断言
+    # 与 full_routes / level_sample 的 AI 位移账覆盖，避免把布点噪声当玩法回归。
+    var roamers := 0
+    for e in _group("enemies"):
+        var b := String(e.get("behavior"))
+        if b == "patrol" or b == "rush":
+            roamers += 1
+    _ok(roamers >= 1, "场上至少有一名会走的敌人（实际执行由据守闸门账覆盖：%d 名）" % roamers)
     _marks.clear()
 
 
@@ -6063,6 +6068,8 @@ func _check_hold_gate() -> void:
     var shout_r: Vector3 = r_at + Vector3(6.0, 0.0, 0.0)
     var hold_moves := false
     var roam_moves := false
+    var hold_target := Vector3.ZERO
+    var roam_target := Vector3.ZERO
     var probe_res: Array = []
     for probe in [[hold_one, shout_h, "据守"], [roam_one, shout_r, "%s" % roam_one.behavior]]:
         var who := probe[0] as Enemy
@@ -6079,6 +6086,12 @@ func _check_hold_gate() -> void:
         who.set("_nav_active", false)
         who._on_heard(snd, 46.0, SoundBus.GUNSHOT, null)
         var moves: bool = bool(who.get("_nav_active"))
+        var nv: NavigationAgent3D = who.get("_nav")
+        var tgt: Vector3 = nv.target_position if nv != null else Vector3.ZERO
+        if String(probe[2]) == "据守":
+            hold_target = tgt
+        else:
+            roam_target = tgt
         probe_res.append([String(probe[2]), moves, who, keep, snd])
     for r in probe_res:
         var who2 := r[2] as Enemy
@@ -6092,6 +6105,9 @@ func _check_hold_gate() -> void:
         "据守者听到 6m 内的枪声只转身抬枪，不发导航目标（%s）" % hold_one.name)
     _ok(roam_moves,
         "同样一枪，明写的 %s 还是会过去看（闸门没有把腿一起废掉）" % roam_one.behavior)
+    _ok(roam_moves and roam_target.distance_to(r_at) > 0.5,
+        "会走的 %s 拿到的是真实导航目标（离哨位 %.2fm，不是空目标）" % [
+            roam_one.behavior, roam_target.distance_to(r_at)])
     # 失去视线之后不许去搜：SEARCH 只留给巡逻兵与反应小组
     var st_keep := int(hold_one.state)
     hold_one.set("state", Enemy.State.PATROL)
