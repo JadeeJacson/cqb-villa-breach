@@ -66,6 +66,8 @@ var _sel_values: Array[Label] = []      # 0 行动 1 难度 2 时段
 var _deploy_low: VBoxContainer          # 左卡下段（摘要+按钮+开关），结算卡高要用
 ## 面板打开时整块让位的区块（标题/中列/左卡/右栏各组）
 var _hide_on_modal: Array[Control] = []
+## _finish_menu_layout 的剩余等待帧数（替代两连 await 的生命周期安全版）
+var _layout_frame_waits := 0
 
 
 func _ready() -> void:
@@ -100,14 +102,22 @@ func _ready() -> void:
     _refresh_loadout()
     # 左列自适应：摘要折几行、开关多高，要等容器真排完才知道（手算曾低估 12px，
     # 回放开关一度压到速记卡抬头）。卡高按实际内容结算，速记卡跟着下移。
-    # 两步等待期间场景可能已被换走（art_entry 的生命周期夹具就踩过）：先抓住 tree，
-    # 每次回来确认自己还在树里，否则 get_tree() 会是 null 并在运行期刷引擎错误。
-    var tree := get_tree()
-    await tree.process_frame
+    # 两步等待期间场景可能已被换走（art_entry / motel flow 的生命周期夹具都会踩）。
+    # 不能用 await：实例被释放后协程恢复本身就会刷引擎错误——is_inside_tree 守卫
+    # 只挡得住"已离树"，挡不住"已释放"（motel flow 2026-10-26 实测 4 条）。
+    # 改用一次性信号回调：节点释放时引擎自动断开它名下的连接，恢复路径随之消失。
+    _layout_frame_waits = 2
+    get_tree().process_frame.connect(_finish_menu_layout, CONNECT_ONE_SHOT)
+
+
+## 左列自适应的两帧收尾（见 _ready 注释）。节点被释放时引擎自动断开它名下的
+## 连接，本方法不会再被调用——这就是不残留 resume 路径的关键；离树未释放则当场放弃。
+func _finish_menu_layout() -> void:
     if not is_inside_tree():
         return
-    await tree.process_frame
-    if not is_inside_tree():
+    _layout_frame_waits -= 1
+    if _layout_frame_waits > 0:
+        get_tree().process_frame.connect(_finish_menu_layout, CONNECT_ONE_SHOT)
         return
     _fit_left_column()
     if not is_inside_tree():
