@@ -55,9 +55,9 @@
 
 | 模块 | 当前边界 / 证据 |
 | --- | --- |
-| AR 第一人称 | opt-in WIP；[AR 收尾](qa/ar-closeout-20261024/README.md)；完整任务、第三人称掉落、Windows 声画与目标 GPU 未签收 |
-| BR01 / CS01 | [入库记录](WEAPON-INTEGRATION-CLOSEOUT-20261024.md)；BR01 是美术候选，CS01 动作为独立接入；各隔离套件不代表全仓验收 |
-| M870 | 模型、动作接线；不是最终整局/平台验收 |
+| AR 第一人称 | 生产路由已按枪 id 接入（AR 长导轨/CS01/VK9/M870 默认路径；[路由表](WEAPON-ROUTING-2026-10-25.md)）；完整任务、第三人称掉落、Windows 声画与目标 GPU 验收另记 |
+| BR01 / CS01 | [入库记录](WEAPON-INTEGRATION-CLOSEOUT-20261024.md)；BR01 是外观/模型候选，CS01 动作为独立接入；十枪统一整改 `b87106e3` 后正式枪表与解锁以 README 为准 |
+| M870 | 泵动管线已转生产默认；模型、动作接线不等于最终整局/平台验收 |
 | 停电 / 难度 | 别墅停电档 `villa_blackout` 25/0（2026-10-26）；难度为标准/硬核/噩梦，噩梦带全警戒 AI、人质看守与处决；停电可见度、噩梦公平性待制作人实机 |
 | 人物与死亡 | [人物当前状态](CHARACTER-CURRENT-STATUS-2026-10-21.md)、`qa/character-production-closeout/`；严格落地、综合回归与死亡尖峰仍有独立开放项 |
 | 北仓 | [任务](DEPOT-RESET-MAIN-CLOSEOUT.md)、[美术](DEPOT-ART-MAIN-CLOSEOUT-20261024.md)；独立任务，人工通关与平台性能另验 |

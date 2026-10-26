@@ -1,5 +1,10 @@
 # CQB完整总规划｜A–G＋扩展线
 
+> **2026-10-26 现状注记**：本页是 10-23 的产品总规划与 A–H 阶段账，10-24..26 已落地但尚未回填的增量
+> （三新图转正、标准/硬核/噩梦三档、别墅停电第 4 档、D2/D3 生产推广、E 线护送/守点/拆弹教程、G1 实测）
+> 以仓库 `README.md`、`docs/FEATURE-MAP.md`、`docs/WEAPON-ROUTING-2026-10-25.md` 与最新 `docs/qa/` 为准；
+> 下方 P 编号与阶段表的“当前”状态不要直接当 2026-10-26 的快照引用。
+
 显式总规划页面：https://app.notion.com/p/111d75c6a23d451096652e09d0b8a8d7
 唯一执行PR：https://github.com/JadeeJacson/cqb-villa-breach/pull/56
 

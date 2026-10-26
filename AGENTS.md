@@ -74,15 +74,18 @@ GitHub」是**远程沙箱时期**的产物，在本机不适用，不要再照�
 
 ## 门禁
 
-日常门禁 = 快速四件套（compile + ui + foundation + mission_launch，313 项断言约 20 秒），
+日常门禁 = 快速四件套（compile + ui + foundation + mission_launch，当前 325 项断言：127+31+110+57，约 20 秒），
 `--output` 指到 `F:\Dev\Projects\game-lab\_scratch\regress\...`，不要落进工程：
 
 ```
 python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe --output F:\Dev\Projects\game-lab\_scratch\regress\<名字>
 ```
 
-- 全量回归（38 个套件，含 legacy 几何 fixtures 与威慑仪器）只在发布前或大改动后跑：加 `--all`；
+- 全量回归（`--all`，当前 48 套；`run_regression.py` 共 49 个 SPECS，探索性的 `map_audit` 按设计只在显式点名时跑，
+  含 legacy 几何 fixtures 与威慑仪器）只在发布前或大改动后跑：加 `--all`；
   也可 `--suites <名字>...` 挑单套件。跑过的套件才代表该套件的契约，没跑的不借旧数字。
+- 生产别墅另有一套更严的 `tests/run_villa_round2.py`（22 套，含三轮完整实战）。该 runner 在 Windows 上只设
+  `XDG_DATA_HOME`，不隔离 `user://`；复跑时额外设 `APPDATA=<工程外目录>`，不要写进真实存档。
 - 首次或大量新增资源后，导入可能超出回归器内置的 180 秒 import 预算；先手动跑
   `--headless --editor --import --quit`（不限时），成功后再给回归加 `--no-import`。
 - 门禁是**四重守门**：退出码 + 唯一完成标记 + 最低检查数 + 引擎错误数。
