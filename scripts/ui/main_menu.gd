@@ -504,6 +504,8 @@ func _step_select(which: int, step: int) -> void:
             var ops := Scenarios.menu_ops(GameState.mission)
             if not ops.has(GameState.op):
                 GameState.op = ops[0] if not ops.is_empty() else 0
+            # 时段同理：停电档是别墅专属，切到别的图要夹回三档
+            GameState.level_variant = mini(GameState.level_variant, GameState.variant_count() - 1)
         1:
             var ops2 := Scenarios.menu_ops(GameState.mission)
             if ops2.size() > 1:
@@ -514,7 +516,7 @@ func _step_select(which: int, step: int) -> void:
         2:
             GameState.difficulty = posmod(GameState.difficulty + step, GameState.DIFF_NAMES.size())
         3:
-            GameState.level_variant = posmod(GameState.level_variant + step, GameState.VARIANT_NAMES.size())
+            GameState.level_variant = posmod(GameState.level_variant + step, GameState.variant_count())
     GameState.save_settings()
     _refresh_loadout()
 

@@ -21,6 +21,7 @@ const HOLD_TO_SLOW := 0.22       # 交互键按住这么久＝开到底（点按
 const PUSH_RAD_PER_M := deg_to_rad(120.0)   # 身体往门里挤 1m ≈ 门转 120°（从缝推到底约 0.7m）
 const PUSH_REACH := 1.9          # 离铰链这么远以内才算「我在推这扇门」
 const CUFF_HOLD := 0.8           # 对着投降者按住交互键这么久 = 上铐逮捕
+const BREAKER_REACH := 2.1       # 停电模式总配电箱的操作距离（黑地下室里不用精确对准）
 
 var hp := 100.0
 var is_dead := false
@@ -246,6 +247,11 @@ func _on_interact_pressed() -> void:
         return
     var door := _door_aimed()
     if door == null:
+        # 停电模式的总配电箱：门优先于闸，门射不到才轮到它（黑地下室里面板就在脚边）
+        var breaker: Variant = _breaker_in_reach()
+        if breaker != null:
+            breaker.toggle()
+            return
         var suspect := _suspect_aimed()
         if suspect != null:
             _cuff_target = suspect
@@ -549,6 +555,22 @@ func _exit_low_peek() -> void:
     _low_peek = false
 
 
+## 停电模式的总配电箱（组 villa_breaker，仅别墅停电局存在）：2.1m 内按距离取最近一台。
+## 返回 Variant——box 脚本不注册 class_name（headless 全局类表契约），动态调 toggle()/powered。
+func _breaker_in_reach() -> Variant:
+    var best: Variant = null
+    var best_d := BREAKER_REACH
+    for n in get_tree().get_nodes_in_group("villa_breaker"):
+        var b := n as Node3D
+        if b == null:
+            continue
+        var d := global_position.distance_to(b.global_position)
+        if d < best_d:
+            best_d = d
+            best = b
+    return best
+
+
 func _interact_ray() -> Dictionary:
     var from := cam.global_position
     var to := from + -cam.global_transform.basis.z * 2.4
@@ -588,6 +610,10 @@ func _update_interact_text() -> void:
             current_interact_text = "按 G 从缝里丢闪光弹 · 往前挤开更多 / 后退拉更多 · 点按 F 关上"
         else:
             current_interact_text = "点按 F 关门"
+        return
+    var breaker: Variant = _breaker_in_reach()
+    if breaker != null:
+        current_interact_text = "总配电箱 · 点按 F %s" % ["拉闸断电" if breaker.powered else "合闸送电"]
         return
     if _buddy_aimed() != null:
         # 指着队友就能派活（制作人的第 8 条）。没有门可指派时这两条键什么都不做，

@@ -15,10 +15,10 @@ extends Node
 
 const Tex = preload("res://scripts/props/props_tex.gd")
 
-enum Mode { INCANDESCENT, FLUORESCENT, LED }
+enum Mode { INCANDESCENT, FLUORESCENT, LED, FAULTY }
 
 ## 由 builder 填好
-var light: OmniLight3D = null
+var light: Light3D = null
 var filament: MeshInstance3D = null          # 灯丝/灯管本体（自发光网格）
 var envelope: MeshInstance3D = null          # 玻璃壳（点灯时透出辉光）
 var shade: MeshInstance3D = null             # 灯罩（织物透光）
@@ -27,6 +27,10 @@ var base_filament := 6.0                      # 灯丝自发光能量
 var kelvin := 2700.0
 var mode := Mode.INCANDESCENT
 var on := true
+## 额外联动的自发光面（停电模式绑定进来的透光罩/扩散板等）：
+## [{"mat": StandardMaterial3D, "base": 原 emission_energy_multiplier}]
+## _write 按 lit 同步开关与倍率——灯灭罩也灭，合闸预热时罩跟着一起爬亮。
+var extras: Array = []
 
 ## 运行时
 var _warm := 1.0          # 预热进度 0..1（白炽灯丝的热惯性）
@@ -74,6 +78,8 @@ func _process(delta: float) -> void:
         _strike = clampf(_strike, -0.1, 1.6)
         var s := _fluorescent_strike()
         _write(s, s)
+    elif mode == Mode.FAULTY:
+        _write(_faulty(), _faulty())
     else:
         var v := 1.0 if on else 0.0
         _write(v, v)
@@ -110,6 +116,30 @@ func _fluorescent_strike() -> float:
     return 0.97 + 0.03 * sin(_t * 289.0 + float(_seed_i))
 
 
+## 坏灯（接触不良的旧灯具）：亮一段 → 猛灭一段 → 复燃抽搐两下才稳住。
+## 周期与相位都由 _seed_i 派生，各灯不同步、整局确定性，不碰全局随机流。
+func _faulty() -> float:
+    if not on:
+        return 0.0
+    var period := 3.1 + float(_seed_i % 7) * 0.42          # 3.1..5.6s，各灯错开
+    var k := fposmod(_t / period + float(_seed_i % 13) * 0.077, 1.0)
+    if k < 0.62:
+        return 1.0
+    if k < 0.78:
+        return 0.0                                          # 主熄灭窗
+    # 复燃抽搐：两下闪 + 一次半亮，然后进下一周期
+    var twitch := (k - 0.78) / 0.22
+    if twitch < 0.18:
+        return 0.9
+    if twitch < 0.30:
+        return 0.0
+    if twitch < 0.46:
+        return 0.55
+    if twitch < 0.60:
+        return 0.0
+    return 0.25
+
+
 func _write(lit: float, glow: float) -> void:
     if light != null:
         light.light_energy = base_energy * lit
@@ -126,6 +156,12 @@ func _write(lit: float, glow: float) -> void:
         var sm := shade.material_override as StandardMaterial3D
         if sm.emission_enabled:
             sm.emission_energy_multiplier = maxf(0.85 * lit, 0.0)
+    for e in extras:
+        var m: StandardMaterial3D = e["mat"]
+        if not is_instance_valid(m):
+            continue
+        m.emission_enabled = lit > 0.02
+        m.emission_energy_multiplier = float(e["base"]) * maxf(lit, 0.0)
 
 
 ## 供实验场/回归读：这一盏此刻有多亮（0..1，不含颜色）

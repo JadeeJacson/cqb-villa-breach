@@ -2936,14 +2936,16 @@ func _check_difficulty() -> void:
         "雨夜：雾比夜间浓（%.3f→%.3f）、天光更弱（%.2f→%.2f）" % [
             float(nv["fog_density"]), float(rv["fog_density"]),
             float(nv["sun_energy"]), float(rv["sun_energy"])])
-    _ok(LevelBuilder.ENV_VARIANTS.size() == GameState.VARIANT_NAMES.size(),
-        "几档名字就几张环境表（%d＝%d），漏一张就是选了个不存在的档" % [
-            LevelBuilder.ENV_VARIANTS.size(), GameState.VARIANT_NAMES.size()])
+    _ok(LevelBuilder.ENV_VARIANTS.size() + 1 == GameState.VARIANT_NAMES.size()
+        and GameState.VARIANT_NAMES[3] == "停电",
+        "环境表三档 + 别墅停电特档（%d+1＝%d，第 4 档=%s）" % [
+            LevelBuilder.ENV_VARIANTS.size(), GameState.VARIANT_NAMES.size(),
+            GameState.VARIANT_NAMES[3]])
     var keepv := GameState.level_variant
     GameState.level_variant = 9
     _ok(not LevelBuilder.env_for(GameState.level_variant).is_empty() \
-        and GameState.variant_name() == "雨夜",
-        "越界的时段编号夹到最后一档（手改存档一个 9 不该让索引崩）")
+        and GameState.variant_name() == GameState.VARIANT_NAMES[GameState.variant_count() - 1],
+        "越界的时段编号夹到本图最后一档（手改存档一个 9 不该让索引崩；环境表另按雨夜兜底）")
     GameState.level_variant = keepv
     _ok(GameState.variant_name() == "夜间", "本局仍按夜间进行（检查完就还原，不污染后面的步骤）")
     var live_env: Environment = null

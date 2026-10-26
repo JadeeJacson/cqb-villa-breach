@@ -47,6 +47,11 @@ static func initialize(root: Node3D) -> Dictionary:
     s.root.add_child(traffic)
     root.set_meta("villa_mission",s)
     root.set_meta("villa_mission_spec",spec)
+    # 时段第 4 档「停电」：进图大部分灯灭、地下设备间配电箱总控（villa_blackout.gd）
+    var blackout: Dictionary=preload("res://scripts/world/villa_blackout.gd").apply(s) if preload("res://scripts/world/villa_blackout.gd").is_active() else {}
+    if not blackout.is_empty():
+        if not bool(blackout.ok):return {"ok":false,"error":String(blackout.error)}
+        root.set_meta("villa_blackout",blackout)
     return {"ok":true}
 static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary={}) -> int:
     var spec: Dictionary=root.get_meta("villa_mission_spec")

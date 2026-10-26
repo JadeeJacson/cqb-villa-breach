@@ -148,7 +148,9 @@ const DIFF_PLAN := [
 var difficulty := DIFF_STANDARD
 
 ## 关卡时段变体：0 号「夜间」是制作人已经实机验过的那一版，所以它既是默认值、也是回归钉住的契约值。
-const VARIANT_NAMES := ["夜间", "白天", "雨夜"]
+## 第 4 档「停电」是别墅专属（villa_blackout.gd 接入 villa_mission_builder）：
+## 循环与显示都走 variant_count()，其余图仍按三档走，别把停电档漏给没有停电语义的图。
+const VARIANT_NAMES := ["夜间", "白天", "雨夜", "停电"]
 var level_variant := 0
 
 ## 任务（哪张图）：0 号别墅是已验过的那版。选图与难度、时段一样是持久化偏好，
@@ -187,11 +189,15 @@ func cycle_scenario() -> void:
     op = int(nxt["op"])
     save_settings()
 
+func variant_count() -> int:
+    ## 停电档只有别墅有；其余图按时段三档循环与显示（越界值在显示层被夹回）
+    return 4 if Missions.map_key(clampi(mission, 0, Missions.count() - 1)) == "villa" else 3
+
 func variant_name() -> String:
-    return VARIANT_NAMES[clampi(level_variant, 0, VARIANT_NAMES.size() - 1)]
+    return VARIANT_NAMES[clampi(level_variant, 0, variant_count() - 1)]
 
 func cycle_variant() -> void:
-    level_variant = (clampi(level_variant, 0, VARIANT_NAMES.size() - 1) + 1) % VARIANT_NAMES.size()
+    level_variant = (clampi(level_variant, 0, variant_count() - 1) + 1) % variant_count()
     save_settings()
 
 
