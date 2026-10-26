@@ -253,10 +253,18 @@ func _spawn_actors() -> void:
         evidence.append(item)
     EventBus.evidence_taken.connect(_on_evidence_taken)
     if spawn_hostiles:
-        var spots := [Vector3(-17,0,-6),Vector3(17,0,5),Vector3(-17,-3.6,-6),Vector3(17,4.2,-6),Vector3(17,8.4,5),Vector3(-18,8.4,-15),Vector3(17,-3.6,5),Vector3(-17,4.2,5),Vector3(17,0,-5),Vector3(-17,0,5),Vector3(17,4.2,5),Vector3(-17,8.4,-5),Vector3(17,8.4,-5),Vector3(-17,-3.6,5)]
-        # Keep the production difficulty table's 9 / 12 / 14 counts, not a second UI-only plan.
+        # 角店中心布点，每层四店（B1/1F/2F/3F 各 4 个 = 16）。
+        # 2026-10-26 修正：旧表只有 14 个点，噩梦档 DIFF_PLAN 要 16 人，索引 14 越界后
+        # 刷兵中断（run_started 都不发）。新增两点追加在尾部——标准 12 / 硬核 14 取前缀，
+        # 既有难度的种子布点逐字节不动；新点与同层已验点位同构（同店型同中心），生产入口
+        # 的 route_report 会逐点从 mall.a.entry 实测可达，不通当场 fail-closed。
+        var spots := [Vector3(-17,0,-6),Vector3(17,0,5),Vector3(-17,-3.6,-6),Vector3(17,4.2,-6),Vector3(17,8.4,5),Vector3(-18,8.4,-15),Vector3(17,-3.6,5),Vector3(-17,4.2,5),Vector3(17,0,-5),Vector3(-17,0,5),Vector3(17,4.2,5),Vector3(-17,8.4,-5),Vector3(17,8.4,-5),Vector3(-17,-3.6,5),Vector3(17,-3.6,-5),Vector3(-17,4.2,-5)]
+        # Keep the production difficulty table's 12 / 14 / 16 counts, not a second UI-only plan.
         # The unconfigured engineering scene deliberately retains its six-defender baseline.
         var count: int = int(GameState.diff_cfg().enemies) if use_game_settings else 6
+        if count > spots.size():
+            _fail("Difficulty needs %d encounter slots, table has %d" % [count, spots.size()])
+            return
         for i in count:
             var at: Vector3 = spots[i]
             if not route_report(anchor("mall.a.entry"),at).ok:

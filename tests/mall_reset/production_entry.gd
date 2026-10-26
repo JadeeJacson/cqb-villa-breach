@@ -22,7 +22,7 @@ func run(tree: SceneTree) -> void:
     if not runtime.build_finished:await runtime.built
     check(Engine.has_meta("mall_cli_consumed") and GameState.mission==3,"native --mall flag selects mall from default settings exactly once")
     check(runtime.nav_ready and runtime.use_game_settings,"normal mall selection routes to reset not old builder")
-    check(runtime.enemies.size()==14 and runtime.buddy!=null,"hard mode and buddy settings honored")
+    check(runtime.enemies.size()==16 and runtime.buddy!=null,"nightmare difficulty spawns all 16 and buddy settings honored")
     check(not runtime.daily_key.is_empty() and runtime.encounter_seed==77889,"daily identity and seed preserved")
     check(runtime.get_node("MallSun").light_energy<.3,"rain-night selects dim exterior lighting")
     # Return to actual mall menu, without starting a hidden actor simulation behind UI.
