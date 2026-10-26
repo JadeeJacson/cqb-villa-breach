@@ -286,6 +286,7 @@ var _fire_cooldown := 1.0      # 首次接敌前的犹豫
 var _burst_left := 0
 var _reposition_cd := 0.0
 var _strafe_sign := 1.0
+var _strafe_flip_cd := 0.0      # 换边冷却：横移方向至少保持 3s，防止逐拍随机换边的左右横跳
 var _used_cover := false
 var _hp_max := 100.0             # 士气上限随「剩余血量占比」打折，需要知道满血是多少
 var _morale_floor: float = MORALE["floor_default"]        # 各人扛压能力不同，见 _ready 里的随机
@@ -1303,6 +1304,7 @@ func _tick_combat(delta: float) -> void:
 
     # 移动决策
     _reposition_cd -= delta
+    _strafe_flip_cd = maxf(0.0, _strafe_flip_cd - delta)
     if _reposition_cd <= 0.0:
         _reposition_cd = randf_range(1.4, 2.4)
         _decide_combat_move()
@@ -1617,6 +1619,13 @@ func _decide_combat_move() -> void:
                 return
         return                                          # 不横移、不压上
 
+    # 贴脸（<3.2m 有视线）不横移：小半径下同样步速的角速度翻好几倍，身体还会顶着
+    # 玩家胶囊触发让路/自救侧移 —— 读起来就是"面对面快速左右抽搐"。
+    # 快速后撤拉开架势（与 MARKSMAN 拉距离同一手法），朝向仍由瞄准逻辑锁着玩家。
+    if _has_los and dist < 3.2:
+        _nav_to(global_position - to_p.normalized() * 4.5)
+        return
+
     # 小队协同：同小队多人交战时，一半压制一半包抄侧翼
     if _squad_flank_turn():
         var side := Vector3(-to_p.z, 0.0, to_p.x).normalized()
@@ -1624,10 +1633,12 @@ func _decide_combat_move() -> void:
             _nav_to(tgt.global_position + side * _strafe_sign * randf_range(5.0, 7.0))
             return
 
-    # 有视线：保持中距离横移
+    # 有视线：保持中距离横移。换边带迟滞（≥3s 才准换）：决策每 1.4~2.4s 一拍、
+    # 60% 概率换边，无迟滞时连续几拍左右横跳，近距半径下就是高频抽搐。
     if _has_los and dist > 3.0 and dist < 18.0:
-        if randf() < 0.6:
+        if _strafe_flip_cd <= 0.0 and randf() < 0.6:
             _strafe_sign = -_strafe_sign
+            _strafe_flip_cd = 3.0
         var side := Vector3(-to_p.z, 0.0, to_p.x).normalized() * _strafe_sign
         _nav_to(global_position + side * randf_range(1.2, 2.2) + to_p.normalized() * (1.0 if dist > 10.0 else -1.0))
     elif not _has_los and _last_seen_valid:
@@ -2866,9 +2877,12 @@ func _move(speed: float, delta: float) -> void:
     velocity.z = want.z
     velocity.y -= GRAVITY * delta
 
-    # 面向移动方向（交战时面向玩家在瞄准逻辑处理）
-    var target_yaw := atan2(want.x, want.z) + PI
-    rotation.y = lerp_angle(rotation.y, target_yaw, delta * 8.0)
+    # 面向移动方向。交战有视线时朝向由 _update_gun_aim 独占：身体端枪指人、腿横移。
+    # 这里曾经无条件再拉一次移动朝向 —— 两个 lerp 的目标（横移方向 vs 玩家方向）
+    # 相差 90~135°，近距离面对面时又因半径小角速度放大，就是"快速左右转动抽搐"的主源。
+    if not _aim_owns_facing():
+        var target_yaw := atan2(want.x, want.z) + PI
+        rotation.y = lerp_angle(rotation.y, target_yaw, delta * 8.0)
 
     var was_on_wall := move_and_slide()
 
@@ -2957,6 +2971,15 @@ func _update_gun_aim(delta: float) -> void:
             return
     _aim_pitch = 0.0
     _set_gun_pitch(0.0, delta * 6.0)
+
+
+## 交战且有视线时，身体朝向由 _update_gun_aim 独占（判定条件与那边逐字一致）；
+## 追击/巡逻等其余场景仍面向移动方向。两处同时拉扯就是近距离抽搐的根源。
+func _aim_owns_facing() -> bool:
+    if state != State.COMBAT or not _has_los:
+        return false
+    var t := _tgt()
+    return t != null and is_instance_valid(t) and not t.is_dead
 
 
 ## 枪挂在右手上，整条手链都会被姿势和瞄准叠加带着旋转。
