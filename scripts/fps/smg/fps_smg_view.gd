@@ -83,7 +83,7 @@ func _ready() -> void:
             support_fingers[b] = skeleton.get_bone_pose_rotation(b)
     animation.seek(0,true)
     _build_mag_palm()
-    arms.position += Vector3(0,-0.03,0.02)
+    arms.position += Vector3(0,-0.04,-0.10)
     arms_rest = arms.position
     shapes = Hands.load_shapes(folder+"grip_shapes.json")
     if use_v4:
@@ -160,7 +160,7 @@ func sync_fps_snapshot(snap: Dictionary, delta: float) -> void:
 func _w(a: float,b: float,x: float) -> float:
     return smoothstep(a,b,x)
 func weapon_pose(value: float) -> Transform3D:
-    var hip := Transform3D(Basis(Vector3.UP,0.047)*Basis(Vector3.RIGHT,-0.02),Vector3(0.10,-0.17,-0.28))
+    var hip := Transform3D(Basis(Vector3.UP,0.047)*Basis(Vector3.RIGHT,-0.02),Vector3(0.10,-0.18,-0.40))
     # Actual optic aperture; without optic, retain the virtual alignment datum (no rear mesh).
     var aperture := anchor("OPTIC_Aperture") if optic != null else anchor("WPN_SightRear")
     var center: Vector3 = weapon.global_transform.affine_inverse()*aperture.global_position
@@ -189,7 +189,7 @@ func sample(value: float) -> void:
     var tuck := sin(p*PI) if reload_on else 0.0
     # Move the shoulder group with the forward presentation; never stretch bones.
     arms.position = arms_rest + Vector3(-0.03,0,-0.07)*tuck
-    weapon.position += Vector3(-0.20,0.06,-0.24)*tuck
+    weapon.position += Vector3(-0.20,0.07,-0.12)*tuck
     weapon.basis *= Basis(Vector3.UP,0.65*tuck)*Basis(Vector3.FORWARD,0.55*tuck)
     magazine.transform = mag_rest
     magazine.visible = true

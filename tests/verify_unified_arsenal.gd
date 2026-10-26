@@ -1,0 +1,156 @@
+extends Node
+
+const Data = preload("res://scripts/weapons/weapon_data.gd")
+const Fixtures = preload("res://tests/verify_fps_director.gd")
+const Director = preload("res://scripts/fps/fps_director.gd")
+const M870Model = preload("res://scripts/weapons/m870_model.gd")
+const RealismM870 = preload("res://scripts/weapons/realism_m870_model.gd")
+const M870View = preload("res://scripts/fps/shotgun/m870_fps_view.gd")
+
+var checks := 0
+var failed := 0
+
+func _ready() -> void:
+    call_deferred("run")
+
+func check(ok: bool, label: String) -> void:
+    checks += 1
+    if not ok:
+        failed += 1
+        print("[ARSENAL] FAIL ", label)
+
+func run() -> void:
+    check(Data.CATALOG.size() == 10, "ten distinct weapons")
+    check(Data.ids_for_slot(0).size() == 5 and Data.ids_for_slot(1).size() == 3 and Data.ids_for_slot(2).size() == 2, "5/3/2 slot distribution")
+    check(GameState.gun_choices(0).size() == 5 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2, "all guns available without career unlock")
+    check(GameState.gun_id(0) == "ak", "default remains the actual AK")
+    _check_migration()
+    var routes := {
+        "ak": "res://scripts/fps/ak/fps_ak_v4_view.gd",
+        "ar15": "res://scripts/fps/ar/fps_ar_view.gd",
+        "br01": "res://scripts/fps/ar/fps_ar_view.gd",
+        "cs01": "res://scripts/fps/cs01/fps_cs01_view.gd",
+        "vk9": "res://scripts/fps/smg/fps_smg_view.gd",
+        "m490": "res://scripts/fps/special/fps_special_view.gd",
+        "ir40": "res://scripts/fps/special/fps_special_view.gd",
+        "p17": "res://scripts/fps/pistol/fps_pistol_view.gd",
+    }
+    for id in routes:
+        await _check_director(id, routes[id])
+    await _check_secondary_special()
+    await _check_shotgun("m870")
+    await _check_shotgun("m870_realism")
+    print("UNIFIED_ARSENAL_DONE checks=%d failed=%d" % [checks, failed])
+    get_tree().quit(0 if failed == 0 else 1)
+
+func _check_migration() -> void:
+    var keep_guns: Array[String] = GameState.loadout_guns.duplicate()
+    var keep_attachments: Dictionary = GameState.gun_attachments.duplicate(true)
+    var cfg := ConfigFile.new()
+    cfg.set_value("loadout", "guns", ["ar15", "m870", "p17"])
+    cfg.set_value("loadout", "gun_attachments", {"ar15": {"optic": 0}, "ar_longrail": {"optic": 0}})
+    cfg.set_value("loadout", "id_version", 0)
+    cfg.save(GameState.SETTINGS_PATH)
+    GameState._load_settings()
+    check(GameState.loadout_guns[0] == "ak", "legacy ar15 save migrates to the actual AK")
+    check(GameState.gun_attachments.has("ak") and GameState.gun_attachments.has("ar15"), "legacy attachment ids migrate with weapon identity")
+    GameState.loadout_guns[0] = "ar15"
+    GameState.save_settings()
+    GameState._load_settings()
+    check(GameState.loadout_guns[0] == "ar15", "new true AR is not migrated twice")
+    GameState.loadout_guns = keep_guns
+    GameState.gun_attachments = keep_attachments
+    GameState.save_settings()
+
+
+func _check_director(id: String, expected: String) -> void:
+    var wm = Fixtures.FakeWm.new()
+    var player = Fixtures.FakePlayer.new()
+    var rig = Fixtures.FakeRig.new()
+    add_child(wm)
+    add_child(player)
+    add_child(rig)
+    var weapon = Fixtures.FakeWeapon.new()
+    var data = Data.make(id)
+    weapon.data.id = data.id
+    weapon.data.model_kind = data.model_kind
+    weapon.data.mag_size = data.mag_size
+    weapon.data.reserve = data.reserve
+    weapon.data.rpm = data.rpm
+    weapon.data.auto_fire = data.auto_fire
+    weapon.data.reload_time = data.reload_time
+    weapon.ammo_in_mag = weapon.data.mag_size
+    weapon.mags.clear()
+    weapon.mags.append(weapon.data.mag_size)
+    wm.add_child(weapon)
+    wm.weapons.append(weapon)
+    var director = Director.new()
+    wm.add_child(director)
+    var ok: bool = director.setup(wm, player, rig)
+    wm.director = director
+    director.on_weapon_changed()
+    var path := str(director.view.get_script().resource_path) if ok and director.view != null else "?"
+    check(ok and director.is_managed() and path == expected, id + " production route " + path)
+    if ok and director.view != null:
+        check(String(director.view.failure).is_empty() and director.view.weapon != null, id + " real FPS model assembled")
+        if "contact_error" in director.view:
+            var errors: Dictionary = director.view.contact_error
+            check(float(errors.get("R", 0.0)) < 0.03 and float(errors.get("L", 0.0)) < 0.03, id + " initial hand contacts " + str(errors))
+    wm.free()
+    player.free()
+    rig.free()
+    await get_tree().process_frame
+
+func _check_secondary_special() -> void:
+    var wm = Fixtures.FakeWm.new()
+    var player = Fixtures.FakePlayer.new()
+    var rig = Fixtures.FakeRig.new()
+    add_child(wm)
+    add_child(player)
+    add_child(rig)
+    for id in ["ak", "m490", "p17"]:
+        var weapon = Fixtures.FakeWeapon.new()
+        var data = Data.make(id)
+        weapon.data.id = data.id
+        weapon.data.model_kind = data.model_kind
+        weapon.data.mag_size = data.mag_size
+        weapon.data.rpm = data.rpm
+        weapon.data.reload_time = data.reload_time
+        wm.add_child(weapon)
+        wm.weapons.append(weapon)
+    var director = Director.new()
+    wm.add_child(director)
+    var ok: bool = director.setup(wm, player, rig)
+    wm.director = director
+    check(ok and director.has_slot(1), "secondary special view cached in real three-slot loadout")
+    wm.current_index = 1
+    director.on_weapon_changed()
+    check(director.is_managed() and String(director.weapon.data.id) == "m490", "AK to M490 switches production ownership")
+    check(String(director.view.get_script().resource_path) == "res://scripts/fps/special/fps_special_view.gd", "AK to M490 keeps the new model instead of legacy whitebox")
+    wm.free()
+    player.free()
+    rig.free()
+    await get_tree().process_frame
+
+
+func _check_shotgun(id: String) -> void:
+    var model := Node3D.new()
+    add_child(model)
+    var adapter = RealismM870.new() if id == "m870_realism" else M870Model.new()
+    model.add_child(adapter)
+    check(adapter.build(), id + " adapter build " + adapter.failure)
+    if not adapter.failure.is_empty():
+        model.free()
+        return
+    check(adapter.install_dot(), id + " optic install " + adapter.failure)
+    adapter.optic.camera = null
+    var sight := Node3D.new()
+    sight.name = "M870_AimReference"
+    model.add_child(sight)
+    var view := M870View.new()
+    add_child(view)
+    check(view.setup(model, adapter, null), id + " FPS arms " + view.failure)
+    view.sample(0.0, {"ads": 0.0, "phase": "idle", "action": 0, "action_t": 0.0, "action_p": 0.0, "speed": 0.0})
+    check(view.contact_error.R < 0.03 and view.contact_error.L < 0.03, id + " initial hand contacts")
+    view.free()
+    await get_tree().process_frame

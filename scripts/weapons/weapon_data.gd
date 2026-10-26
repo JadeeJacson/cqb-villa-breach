@@ -99,8 +99,8 @@ static func make_pistol() -> WeaponData:
 
 static func make_rifle() -> WeaponData:
     var w := WeaponData.new()
-    w.display_name = "AR-15 CARBINE"
-    w.id = "ar15"
+    w.display_name = "AKM"
+    w.id = "ak"
     w.slot = 0
     w.auto_fire = true
     w.rpm = 780.0
@@ -149,6 +149,13 @@ static func make_shotgun() -> WeaponData:
     w.hip_pos = Vector3(0.24, -0.22, -0.5)
     w.ads_pos = Vector3(0.0, -0.15, -0.34)
     w.model_kind = "shotgun"
+    return w
+
+
+static func make_realism_shotgun() -> WeaponData:
+    var w := make_shotgun()
+    w.id = "m870_realism"
+    w.display_name = "M870 FIELD"
     return w
 
 
@@ -265,16 +272,20 @@ const SLOT_BREACH := 1            # 键位 2
 const SLOT_SIDEARM := 2           # 键位 3
 
 const CATALOG := [
+    {"id": "ak", "slot": SLOT_PRIMARY},
     {"id": "ar15", "slot": SLOT_PRIMARY},
     {"id": "vk9", "slot": SLOT_PRIMARY},
+    {"id": "br01", "slot": SLOT_PRIMARY},
+    {"id": "cs01", "slot": SLOT_PRIMARY},
     {"id": "m870", "slot": SLOT_BREACH},
+    {"id": "m870_realism", "slot": SLOT_BREACH},
     {"id": "m490", "slot": SLOT_BREACH},
     {"id": "p17", "slot": SLOT_SIDEARM},
     {"id": "ir40", "slot": SLOT_SIDEARM},
 ]
 
 ## 默认装备＝制作人已经实机验过的那三把，一个字不改（回归里有契约断言钉着）。
-const DEFAULT_LOADOUT := ["ar15", "m870", "p17"]
+const DEFAULT_LOADOUT := ["ak", "m870", "p17"]
 ## 带几把枪 = 几个槽。三槽各选一（键位仍是 1/2/3）：加枪不改背包大小，
 ## 改的是"每个槽装什么"，于是"带哪把"才变成一个真决策。
 const SLOT_COUNT := 3
@@ -299,9 +310,19 @@ static func slot_of(id: String) -> int:
 static func make(id: String) -> WeaponData:
     match id:
         "ar15":
+            return make_ar15()
+        "ar_longrail":
+            return make_ar_longrail()
+        "ak":
             return make_rifle()
+        "br01":
+            return make_br01()
+        "cs01":
+            return make_cs01()
         "m870":
             return make_shotgun()
+        "m870_realism":
+            return make_realism_shotgun()
         "p17":
             return make_pistol()
         "vk9":
@@ -311,7 +332,7 @@ static func make(id: String) -> WeaponData:
         "ir40":
             return make_launcher()
         _:
-            return make_rifle()
+            return make_ar15()
 
 
 ## Always-carried utility slot; not part of the three selectable gun loadout slots.
@@ -345,9 +366,28 @@ static func make_cs01() -> WeaponData:
     return w
 
 
-## Opt-in AR long-rail; no catalog/unlock/save migration.
-static func make_ar_longrail() -> WeaponData:
+static func make_ar15() -> WeaponData:
     var w := make_rifle()
+    w.id = "ar15"
+    w.display_name = "AR-15 CARBINE"
+    return w
+
+
+static func make_ar_longrail() -> WeaponData:
+    var w := make_ar15()
     w.id = "ar_longrail"
     w.display_name = "AR LONG-RAIL"
+    return w
+
+
+static func make_br01() -> WeaponData:
+    var w := make_ar15()
+    w.id = "br01"
+    w.display_name = "BR-01 BATTLE RIFLE"
+    w.rpm = 650.0
+    w.damage = 32.0
+    w.mag_size = 20
+    w.reserve = 80
+    w.reload_time = 2.3
+    w.recoil_vert = 0.52
     return w

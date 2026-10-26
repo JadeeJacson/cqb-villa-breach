@@ -1,0 +1,205 @@
+extends Node3D
+
+const Asset = preload("res://scripts/weapons/labs/special_weapon_asset.gd")
+const Shared = preload("res://scripts/weapons/labs/realistic_weapon_asset.gd")
+const IK = preload("res://scripts/characters/ak_integration/ak_contact_ik.gd")
+const Hands = preload("res://scripts/fps/ak/fps_hand_pose.gd")
+const Materials = preload("res://scripts/fps/ak/fps_v4_materials.gd")
+const Refiner = preload("res://scripts/fps/ak/fps_v4_refiner.gd")
+const HandAction = preload("res://scripts/fps/ak/fps_hand_action.gd")
+const BreakPresent = preload("res://scripts/fps/shotgun/m490_break_present.gd")
+const DrumPresent = preload("res://scripts/fps/launcher/ir40_drum_present.gd")
+const A = preload("res://scripts/fps/core/fps_state_machine.gd").Action
+
+var family := "m490"
+var optic_id := "sq01_frameless"
+var camera: Camera3D
+var automatic := false
+var failure := ""
+var arms: Node3D
+var skeleton: Skeleton3D
+var animation: AnimationPlayer
+var weapon: Node3D
+var optic: Node3D
+var moving: Node3D
+var moving_rest := Transform3D.IDENTITY
+var snapshot := {}
+var profile := {}
+var palms := {}
+var reference := {}
+var hand_profile := {}
+var contact_error := {"R": 0.0, "L": 0.0}
+var solver_failures: Array[String] = []
+var baseline_positions: Array[Vector3] = []
+var baseline_scales: Array[Vector3] = []
+var shapes := {}
+var hand_action := {}
+var trigger_pull := 0.0
+var amount := 0.0
+var shot_age := 1.0
+var drum_index := 0
+
+func _ready() -> void:
+    arms = load("res://assets/fps/ak/hands_v4/arms_ads.gltf").instantiate()
+    arms.position = Vector3(0, -1.62, 0.0)
+    add_child(arms)
+    skeleton = _find(arms, "Skeleton3D")
+    animation = _find(arms, "AnimationPlayer")
+    if skeleton == null or animation == null or not animation.has_animation("fps_ads"):
+        failure = "missing V4 hands"
+        return
+    animation.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+    animation.play("fps_ads")
+    animation.pause()
+    animation.seek(0.4, true)
+    skeleton.force_update_all_bone_transforms()
+    Materials.apply(arms)
+    Refiner.refine(arms, skeleton)
+    shapes = Hands.load_shapes("res://assets/fps/ak/hands_v4/grip_shapes.json")
+    var result := Asset.instantiate_checked(family)
+    if result.root == null:
+        failure = str(result.failures)
+        return
+    weapon = result.root
+    add_child(weapon)
+    var optic_result := Shared.set_optic(weapon, optic_id)
+    if not optic_result.failures.is_empty():
+        failure = str(optic_result.failures)
+        return
+    optic = optic_result.node
+    moving = Shared.find_named(weapon, "M490_HingePivot" if family == "m490" else "IR40_Drum")
+    if moving == null:
+        failure = "missing special moving node"
+        return
+    moving_rest = moving.transform
+    hand_profile = JSON.parse_string(FileAccess.get_file_as_string("res://assets/fps/m870/grip_profile.json"))
+    arms.position = _vec(hand_profile.arms_origin_m)
+    for side in ["R", "L"]:
+        var wrist := IK.world(skeleton, skeleton.find_bone("wrist." + side))
+        var palm := Vector3.ZERO
+        for finger in [1, 2, 3, 4]:
+            palm += wrist.affine_inverse() * IK.world(skeleton, skeleton.find_bone("metacarpal%d.%s" % [finger, side])).origin
+        palm /= 4.0
+        palms[side] = palm
+        var forward := (wrist.affine_inverse() * IK.world(skeleton, skeleton.find_bone("finger3-1." + side)).origin - palm).normalized()
+        var across := (wrist.affine_inverse() * IK.world(skeleton, skeleton.find_bone("finger5-1." + side)).origin - wrist.affine_inverse() * IK.world(skeleton, skeleton.find_bone("finger2-1." + side)).origin).normalized()
+        var normal := forward.cross(across).normalized()
+        if side == "L":
+            normal = -normal
+        var hand_frame := Basis(normal, forward, normal.cross(forward)).orthonormalized()
+        var wanted_forward := _vec(hand_profile[side].forward).normalized()
+        var wanted_normal := _vec(hand_profile[side].normal)
+        wanted_forward = (wanted_forward - wanted_normal * wanted_forward.dot(wanted_normal)).normalized()
+        reference[side] = Basis(wanted_normal, wanted_forward, wanted_normal.cross(wanted_forward)).orthonormalized() * hand_frame.inverse()
+    for b in skeleton.get_bone_count():
+        baseline_positions.append(skeleton.get_bone_pose_position(b))
+        baseline_scales.append(skeleton.get_bone_pose_scale(b))
+    _layers(self)
+    if optic != null:
+        optic.set_process(false)
+    sample(0)
+
+func _find(node: Node, kind: String):
+    if node.is_class(kind):
+        return node
+    for child in node.get_children():
+        var found = _find(child, kind)
+        if found != null:
+            return found
+    return null
+
+func _vec(row: Array) -> Vector3:
+    return Vector3(float(row[0]), float(row[1]), float(row[2]))
+
+
+func _layers(node: Node) -> void:
+    if node is VisualInstance3D:
+        node.layers = 1 << 9
+    if node is GeometryInstance3D:
+        node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    for child in node.get_children():
+        _layers(child)
+
+func anchor(label: String) -> Node3D:
+    return Shared.find_named(weapon, label)
+
+func weapon_pose(value: float) -> Transform3D:
+    var hip := Transform3D(Basis(Vector3.UP, 0.045) * Basis(Vector3.RIGHT, -0.02), Vector3(0.14, -0.20, -0.50))
+    var aperture := anchor("OPTIC_Aperture") if optic != null else anchor("WPN_SightRear")
+    var center: Vector3 = weapon.global_transform.affine_inverse() * aperture.global_position
+    var relief := float(profile.get("eye_relief_m", 0.50))
+    var ads := Transform3D(Basis.IDENTITY, Vector3(-center.x, -center.y, -relief - center.z))
+    var w := smoothstep(0.0, 1.0, clampf(value, 0.0, 1.0))
+    return Transform3D(hip.basis.slerp(ads.basis, w), hip.origin.lerp(ads.origin, w))
+
+func enter(_ammo_now: int) -> void:
+    reset_demo()
+
+
+func on_fire_event() -> void:
+    shot_age = 0.0
+    if family == "ir40":
+        drum_index += 1
+
+func reset_demo() -> void:
+    snapshot = {}
+    hand_action = {}
+    shot_age = 1.0
+    trigger_pull = 0.0
+    if moving != null:
+        moving.transform = moving_rest
+    if weapon != null:
+        sample(0)
+
+func sync_fps_snapshot(snap: Dictionary, delta: float) -> void:
+    snapshot = snap.duplicate(true)
+    shot_age += maxf(delta, 0.0)
+    sample(float(snap.get("ads", 0.0)))
+
+func sample(value: float) -> void:
+    if not failure.is_empty() or weapon == null:
+        return
+    amount = clampf(value, 0.0, 1.0)
+    animation.seek(amount * 0.4, true)
+    skeleton.force_update_all_bone_transforms()
+    weapon.transform = weapon_pose(amount)
+    var action := int(snapshot.get("action", 0))
+    var progress := float(snapshot.get("action_p", 0.0))
+    var reload_on := action in [A.RELOAD_TAC, A.RELOAD_EMPTY]
+    var bell := sin(progress * PI) if reload_on else 0.0
+    weapon.transform *= Transform3D(Basis(Vector3.UP, 0.28 * bell) * Basis(Vector3.RIGHT, 0.12 * bell), Vector3(-0.06, -0.04, 0.04) * bell)
+    moving.transform = moving_rest
+    if family == "m490":
+        moving.rotation.x = BreakPresent.angle(progress) if reload_on else 0.0
+    else:
+        var eased := DrumPresent.eased(shot_age / DrumPresent.SPIN_TIME)
+        var from_angle := DrumPresent.target_angle(maxi(drum_index - 1, 0))
+        var to_angle := DrumPresent.target_angle(drum_index)
+        moving.rotation.z = lerpf(from_angle, to_angle, eased)
+        if reload_on:
+            moving.rotation.z += sin(progress * PI) * 0.35
+    Hands.apply_shapes(skeleton, shapes.get("shapes", {}), {"grip_R": 1.0, "grip_L": 1.0})
+    Hands.curl(skeleton, ["finger2-1.R", "finger2-2.R", "finger2-3.R"], [20, 28, 22], maxf(trigger_pull, clampf(1.0 - shot_age / 0.065, 0.0, 1.0)))
+    var extra := HandAction.sample(hand_action)
+    for side in ["R", "L"]:
+        var target: Vector3 = anchor("WPN_Grip_R" if side == "R" else "WPN_Support_L").global_position
+        target += weapon.global_basis * _vec(hand_profile[side].palm_offset_m)
+        if side == "L" and reload_on:
+            target += weapon.global_basis * Vector3(0.0, -0.055, 0.045) * bell
+        var wrist_basis: Basis = weapon.global_basis * reference[side]
+        var palm: Vector3 = palms[side]
+        var goal := Transform3D(wrist_basis, target - wrist_basis * palm)
+        if extra.has(side):
+            goal = HandAction.apply_goal(self, goal, extra[side])
+        var pole := to_global(_vec(hand_profile[side].pole_m))
+        var solved := IK.solve(skeleton, side, goal, pole)
+        if not solved.ok:
+            var label := "%s %s p%.3f: %s" % [family, side, progress, str(solved)]
+            if not solver_failures.has(label):
+                solver_failures.append(label)
+        else:
+            Hands.distribute_twist(skeleton, side, goal.basis)
+        contact_error[side] = IK.world(skeleton, skeleton.find_bone("wrist." + side)).origin.distance_to(goal.origin)
+    if optic != null and camera != null:
+        optic.camera = camera
+        optic.update_optic()

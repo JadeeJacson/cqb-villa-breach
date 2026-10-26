@@ -3,6 +3,7 @@ extends Node
 const Machine=preload("res://scripts/fps/shotgun/m870_action_machine.gd")
 const View=preload("res://scripts/fps/shotgun/m870_fps_view.gd")
 const Fx=preload("res://scripts/fps/fx/fps_muzzle_fx.gd")
+const GdqLayers=preload("res://scripts/fps/exp/fps_gdq_layers.gd")
 var wm
 var player
 var rig
@@ -18,14 +19,22 @@ var _session:=0
 var _fire_latch:=false
 var fx
 var event_log:Array[Dictionary]=[]
+var gdq=GdqLayers.new()
+var _look_yaw:=0.0
+var _look_pitch:=0.0
+var _look_init:=false
+var _was_on_floor:=true
+var _fall_speed:=0.0
+var _seen_feel:=-1
 
 func setup(manager,actor,vm) -> bool:
     wm=manager;player=actor;rig=vm
     for i in wm.weapons.size():
-        if wm.weapons[i].data.id=="m870":slot=i;break
+        if wm.weapons[i].data.id in ["m870", "m870_realism"]:slot=i;break
     if slot<0:return false
     weapon=wm.weapons[slot]
     view=View.new();view.name="M870_FPS_Arms";rig.holder.add_child(view)
+    view.pipe.gdq=gdq
     if not view.setup(weapon._model,weapon._m870,rig.vm_cam):
         push_error(view.failure);return false
     weapon.m870_managed=true
@@ -95,14 +104,32 @@ func on_melee() -> bool:
 func tick(dt:float) -> void:
     if not is_managed():return
     var velocity:Vector3=player.velocity
+    var grounded:bool=player.is_on_floor()
+    if not grounded and _was_on_floor and velocity.y>0.1:view.pipe.on_jump()
+    if grounded and not _was_on_floor:view.pipe.on_land(clampf(absf(_fall_speed)/8.0,0.0,1.0))
+    _was_on_floor=grounded
+    _fall_speed=velocity.y
     var inp:={"ads":_pressed("aim"),"fire":_pressed("fire") or _fire_latch,
-        "sprint":bool(player.get("_sprinting")),"on_floor":player.is_on_floor(),
+        "sprint":bool(player.get("_sprinting")),"on_floor":grounded,
         "crouch":player.is_crouched()}
     _fire_latch=false
     sm.step(dt,inp)
     if not active:return
     weapon.is_reloading=sm.phase in ["load_begin","shell","load_end"]
-    var snap:Dictionary=sm.snapshot();snap["speed"]=Vector2(velocity.x,velocity.z).length()
+    var snap:Dictionary=sm.snapshot()
+    snap["speed"]=Vector2(velocity.x,velocity.z).length()
+    snap["vy"]=velocity.y
+    if "_yaw" in player and "_pitch" in player and dt>1.0e-5:
+        var yaw:=rad_to_deg(float(player._yaw))
+        var pitch:=rad_to_deg(float(player._pitch))
+        if _look_init:
+            snap["yaw_rate"]=clampf(wrapf(yaw-_look_yaw,-180.0,180.0)/dt,-900.0,900.0)
+            snap["pitch_rate"]=clampf((pitch-_look_pitch)/dt,-900.0,900.0)
+        _look_yaw=yaw;_look_pitch=pitch;_look_init=true
+    if GameState.fps_feel!=_seen_feel:
+        _seen_feel=GameState.fps_feel
+        view.pipe.gdq=gdq if _seen_feel>0 else null
+        view.pipe.gdq_gain=float([0.0,0.5,1.0][_seen_feel])
     view.sample(dt,snap)
     fx.tick(dt)
     weapon._update_optic(sm.ads)

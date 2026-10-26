@@ -30,6 +30,8 @@ const CS01_VIEW_PATH := "res://scripts/fps/cs01/fps_cs01_view.gd"
 
 const SmgProfile = preload("res://scripts/fps/smg/fps_smg_profile.gd")
 const SMG_VIEW_PATH := "res://scripts/fps/smg/fps_smg_view.gd"
+const SpecialProfile = preload("res://scripts/fps/special/fps_special_profile.gd")
+const SPECIAL_VIEW_PATH := "res://scripts/fps/special/fps_special_view.gd"
 
 const PISTOL_VIEW_PATH := "res://scripts/fps/pistol/fps_pistol_view.gd"
 const PistolProfile := preload("res://scripts/fps/pistol/fps_pistol_profile.gd")
@@ -102,20 +104,28 @@ func _is_cs01() -> bool:
     return weapon != null and "id" in weapon.data and String(weapon.data.id) == "cs01"
 
 func _is_ar() -> bool:
-    return weapon != null and "id" in weapon.data and String(weapon.data.id) == "ar_longrail"
+    return weapon != null and "id" in weapon.data and String(weapon.data.id) in ["ar15", "ar_longrail", "br01"]
 
 func _is_smg() -> bool:
     return weapon != null and not _is_cs01() and String(weapon.data.model_kind) == "smg"
 
+func _is_special() -> bool:
+    return weapon != null and String(weapon.data.model_kind) in ["sawed", "launcher"]
+
+
 func _snapshot_reload() -> bool:
-    return _is_cs01() or _is_ar() or _is_smg()
+    return _is_cs01() or _is_ar() or _is_smg() or _is_special()
 
 func _snapshot_profile(feel_mult: float = 1.0) -> Dictionary:
+    if _is_special():
+        return SpecialProfile.make(weapon.data, feel_mult)
     if _is_smg():
         return SmgProfile.make(weapon.data, feel_mult)
     return ArProfile.make(weapon.data, feel_mult) if _is_ar() else Cs01Profile.make(weapon.data, feel_mult)
 
 func _charge_key() -> String:
+    if _is_special():
+        return "special_needs_charge"
     if _is_smg():
         return "vk9_needs_charge"
     return "ar_needs_charge" if _is_ar() else "cs01_needs_charge"
@@ -137,7 +147,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     slot = -1
     for i in wm.weapons.size():
         var d = wm.weapons[i].data
-        if String(d.model_kind) in ["rifle", "smg"]:
+        if String(d.model_kind) in ["rifle", "smg", "sawed", "launcher"]:
             slot = i
             break
     if slot < 0:
@@ -153,10 +163,14 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     if view_factory.is_valid():
         v = view_factory.call()
     else:
-        var script = load(AR_VIEW_PATH if _is_ar() else (CS01_VIEW_PATH if _is_cs01() else (SMG_VIEW_PATH if _is_smg() else (KNIFE_VIEW_PATH if _is_knife() else (PISTOL_VIEW_PATH if String(weapon.data.model_kind) == "pistol" else VIEW_PATH)))))
+        var script = load(SPECIAL_VIEW_PATH if _is_special() else (AR_VIEW_PATH if _is_ar() else (CS01_VIEW_PATH if _is_cs01() else (SMG_VIEW_PATH if _is_smg() else (KNIFE_VIEW_PATH if _is_knife() else (PISTOL_VIEW_PATH if String(weapon.data.model_kind) == "pistol" else VIEW_PATH))))))
         if script == null:
             return false
         v = script.new()
+        if _is_special() and "family" in v:
+            v.family = String(weapon.data.id)
+        if _is_ar() and "family" in v:
+            v.family = "br01" if String(weapon.data.id) == "br01" else "ar"
         if _is_ar() and OS.get_environment("CQB_AR_OPTIC") != "":
             v.optic_id = OS.get_environment("CQB_AR_OPTIC")
         if _is_cs01() and OS.get_environment("CQB_CS01_OPTIC") != "":
@@ -182,9 +196,15 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     if not view_factory.is_valid() or pistol_factory.is_valid():
         var primary := slot
         for i in wm.weapons.size():
-            if i == primary or String(wm.weapons[i].data.model_kind) not in ["pistol", "knife"]:
+            var kind := String(wm.weapons[i].data.model_kind)
+            if i == primary or kind not in ["pistol", "knife", "sawed", "launcher"]:
                 continue
-            var pv = load(KNIFE_VIEW_PATH).new() if String(wm.weapons[i].data.model_kind) == "knife" else (pistol_factory.call() if pistol_factory.is_valid() else load(PISTOL_VIEW_PATH).new())
+            var pv
+            if kind in ["sawed", "launcher"]:
+                pv = load(SPECIAL_VIEW_PATH).new()
+                pv.family = String(wm.weapons[i].data.id)
+            else:
+                pv = load(KNIFE_VIEW_PATH).new() if kind == "knife" else (pistol_factory.call() if pistol_factory.is_valid() else load(PISTOL_VIEW_PATH).new())
             pv.automatic = false
             pv.camera = rig.vm_cam
             rig.holder.add_child(pv)
@@ -782,7 +802,7 @@ func _on_shot(data: Dictionary) -> void:
         fx.fire(jitter, float(sm.ads))
     _bolt_t = 0.0
     if _snapshot_reload():
-        if int(ammo1) == 0: weapon.set_meta(_charge_key(), true)
+        if not _is_special() and int(ammo1) == 0: weapon.set_meta(_charge_key(), true)
         view.on_fire_event()
     if hide_legacy_flash and root != null:
         _hide_legacy_flash(root, n0)
@@ -902,7 +922,7 @@ func _begin_view_reload() -> void:
     weapon._reload_timer = 1.0e6
     weapon._slide_sound_done = true
     if _snapshot_reload():
-        if int(weapon.ammo_in_mag) == 0: weapon.set_meta(_charge_key(), true)
+        if not _is_special() and int(weapon.ammo_in_mag) == 0: weapon.set_meta(_charge_key(), true)
         return
     if view.has_method("begin_reload"):
         view.begin_reload(sm.action == Machine.Action.RELOAD_EMPTY)

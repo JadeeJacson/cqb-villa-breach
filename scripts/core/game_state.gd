@@ -77,7 +77,7 @@ func set_gun_optic(gun_id: String, kind: int) -> void:
 ## 三个槽各带哪把枪（索引 = 槽位：0 主武器 / 1 破门 / 2 副武器）。
 ## 键位仍是 1/2/3——加枪不改背包大小，改的是"每个槽装什么"，
 ## 于是"带哪把"变成一个真决策，而不是又多两个键。
-var loadout_guns: Array[String] = ["ar15", "m870", "p17"]
+var loadout_guns: Array[String] = ["ak", "m870", "p17"]
 
 ## 这个槽此刻真正能用哪把枪：枪表里有这一号 + 已经解锁（每槽 0 号是默认，永远算解锁）。
 ## 校验放在**读**的时候而不是只在写的时候：`user://settings.cfg` 是明文，
@@ -88,9 +88,7 @@ func gun_id(slot: int) -> String:
         return "ar15"
     var want := String(loadout_guns[slot]) if slot >= 0 and slot < loadout_guns.size() else String(list[0])
     if not list.has(want):
-        return String(list[0])            # 表里没这一号（改过的存档）→ 回落该槽默认
-    if want != String(list[0]) and not is_unlocked(want):
-        return String(list[0])            # 有这一号但没打出来 → 还是给默认那把
+        return String(list[0])
     return want
 
 
@@ -99,10 +97,8 @@ func gun_id(slot: int) -> String:
 func gun_choices(slot: int) -> Array[String]:
     var list := WeaponData.ids_for_slot(slot)
     var out: Array[String] = []
-    for i in list.size():
-        var id := String(list[i])
-        if i == 0 or is_unlocked(id):
-            out.append(id)
+    for id in list:
+        out.append(String(id))
     return out
 
 
@@ -298,24 +294,6 @@ static var UNLOCKS := [
         "has": func(r: Dictionary) -> bool:
             return bool(r.get("won", false)) and ["S", "A"].has(str(r.get("rank", "F"))) \
                 and int(r.get("hostage_killed", 0)) == 0},
-    # ---- 三把新枪：门槛只用结算里已有的字段，不为解锁再造一套计数器；三条彼此不重叠 ----
-    {"id": "vk9", "name": "VK-9 冲锋枪", "need": "一局不挨枪收工",
-        "has": func(r: Dictionary) -> bool:
-            return bool(r.get("won", false)) and int(r.get("kills", 0)) > 0 \
-                and float(r.get("damage_taken", 999.0)) <= 0.0},
-    {"id": "m490", "name": "M490 短管双管", "need": "全数救出人质且不慢于 A 线",
-        "has": func(r: Dictionary) -> bool:
-            var tot := int(r.get("hostage_total", 0))
-            if not bool(r.get("won", false)) or tot <= 0:
-                return false
-            if int(r.get("hostage_rescued", 0)) < tot or int(r.get("hostage_killed", 0)) > 0:
-                return false
-            var par: Array = Missions.par(int(r.get("mission", 0)))
-            return par.size() > 1 and float(r.get("time", 9999.0)) <= float(par[1])},
-    {"id": "ir40", "name": "IR-40 发射器", "need": "S/A 级且铐走 6 人以上",
-        "has": func(r: Dictionary) -> bool:
-            return bool(r.get("won", false)) and ["S", "A"].has(str(r.get("rank", "F"))) \
-                and int(r.get("arrests", 0)) >= 6 and int(r.get("hostage_killed", 0)) == 0},
 ]
 
 # ---- 键位重绑定 {action_name: keycode_int} ----
@@ -607,6 +585,22 @@ func _load_settings() -> void:
         var guns_saved: Array = cfg.get_value("loadout", "guns", [])
         if guns_saved.size() == WeaponData.SLOT_COUNT:
             loadout_guns = [String(guns_saved[0]), String(guns_saved[1]), String(guns_saved[2])]
+        if int(cfg.get_value("loadout", "id_version", 0)) < 1:
+            for slot in loadout_guns.size():
+                if loadout_guns[slot] == "ar15":
+                    loadout_guns[slot] = "ak"
+                elif loadout_guns[slot] == "ar_longrail":
+                    loadout_guns[slot] = "ar15"
+            var migrated_attachments: Dictionary = {}
+            for old_id in gun_attachments:
+                var new_id := String(old_id)
+                if new_id == "ar15":
+                    new_id = "ak"
+                elif new_id == "ar_longrail":
+                    new_id = "ar15"
+                migrated_attachments[new_id] = gun_attachments[old_id]
+            gun_attachments = migrated_attachments
+            cfg.set_value("loadout", "id_version", 1)
         career = cfg.get_value("progress", "career", career)
         # 存档是手改得了的（user://settings.cfg 就是个明文文件）：
         # 没解锁的配件一律收回，否则"打出来"这条规则形同虚设
@@ -646,6 +640,7 @@ func save_settings() -> void:
     cfg.set_value("loadout", "optic", optic)
     cfg.set_value("loadout", "gun_attachments", gun_attachments)
     cfg.set_value("loadout", "guns", loadout_guns)
+    cfg.set_value("loadout", "id_version", 1)
     cfg.set_value("mission", "difficulty", difficulty)
     cfg.set_value("mission", "diff_v2", 1)
     cfg.set_value("mission", "level_variant", level_variant)
@@ -719,7 +714,12 @@ func unlock_total() -> int:
 
 
 func unlock_count() -> int:
-    return (career.get("unlocked", {}) as Dictionary).size()
+    var count := 0
+    var unlocked: Dictionary = career.get("unlocked", {})
+    for entry in UNLOCKS:
+        if unlocked.has(str(entry["id"])):
+            count += 1
+    return count
 
 
 func career_text() -> String:

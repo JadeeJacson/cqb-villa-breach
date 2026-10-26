@@ -2407,7 +2407,7 @@ func _check_loadout_applied(wm) -> void:
     var ids := ""
     for w in wm.weapons:
         ids += String((w as Weapon).data.id) + " "
-    var ar := _gun(wm, "ar15")
+    var ar := _gun(wm, "ak")
     var sg := _gun(wm, "m870")
     _ok(ar != null and sg != null and _gun(wm, "p17") != null,
         "默认装备逐字是契约那三把（场上：%s）—— 回归把装备钉回默认，红的才不是偏好污染" % ids)
@@ -2423,7 +2423,7 @@ func _check_gun_kit(p) -> void:
     print("[TEST] 枪表与零件表")
     # ① 契约：加了枪表、加了三把新枪之后，默认那三把一个数都不能变
     var expect := {
-        "ar15": [27.0, 780.0, 34.0, 30, 90, 55.0, 0.72],
+        "ak": [27.0, 780.0, 34.0, 30, 90, 55.0, 0.72],
         "m870": [13.0, 68.0, 6.0, 6, 24, 62.0, 0.72],
         "p17": [34.0, 420.0, 16.0, 17, 68, 60.0, 0.72],
     }
@@ -2455,19 +2455,16 @@ func _check_gun_kit(p) -> void:
         for which in ["muzzle", "sight", "port"]:
             if not anch.has(which):
                 bad += " %s 缺锚点 %s" % [d.model_kind, which]
-    _ok(bad == "", "六把枪的零件与三个锚点都登记得到" + bad)
+    _ok(bad == "", "十把枪的基础零件与三个锚点都登记得到" + bad)
 
-    # ③ 穿透阶梯：拿运行时那份纯函数问，不在测试里另抄一张材质表
-    var ladder := ""
-    var pens: Array = []
+    # ③ 穿透阶梯：同口径的枪可以并列，不把排序稳定性误当契约。
+    var pens: Array[float] = []
     for e in WeaponData.CATALOG:
         var d := WeaponData.make(String((e as Dictionary)["id"]))
-        pens.append([String(d.id), float(d.penetration)])
-    pens.sort_custom(func(a, b) -> bool: return float(a[1]) < float(b[1]))
-    for pr in pens:
-        ladder += " %s=%.0f" % [pr[0], pr[1]]
-    _ok(ladder == " m490=4 m870=6 ir40=8 vk9=12 p17=16 ar15=34",
-        "穿透阶梯有序（从小到大）" + ladder)
+        pens.append(float(d.penetration))
+    pens.sort()
+    _ok(pens == [4.0, 6.0, 6.0, 8.0, 12.0, 12.0, 16.0, 34.0, 34.0, 34.0],
+        "十把枪的穿透多重集有序：" + str(pens))
     _ok(not Weapon.can_penetrate(12.0, "wood_door") and not Weapon.can_penetrate(16.0, "wood_door")
             and Weapon.can_penetrate(34.0, "wood_door"),
         "冲锋枪(12)与手枪(16)都穿不过松木门板(20)，步枪(34)穿得过 → 「想打门后的人就得把门打开」这句话是真的")
@@ -2479,16 +2476,13 @@ func _check_gun_kit(p) -> void:
     # ④ 声半径：顺序 + 「装了抑制器只惊动同一间房」那个门限
     var g := SoundBus.radius_of(SoundBus.GUNSHOT)
     var s := SoundBus.radius_of(SoundBus.GUNSHOT_SUPPRESSED)
-    var rows2: Array = []
+    var loudness: Array[float] = []
     for e in WeaponData.CATALOG:
         var d := WeaponData.make(String((e as Dictionary)["id"]))
-        rows2.append([String(d.id), g * float(d.loudness)])
-    rows2.sort_custom(func(a, b) -> bool: return float(a[1]) > float(b[1]))
-    var order := ""
-    for r in rows2:
-        order += " %s" % r[0]
-    _ok(order == " m490 m870 ar15 p17 vk9 ir40",
-        "裸枪声由响到闷的顺序是设计给的（短管最吵、发射器最静）" + order)
+        loudness.append(float(d.loudness))
+    loudness.sort_custom(func(a: float, b: float) -> bool: return a > b)
+    _ok(loudness == [1.45, 1.1, 1.1, 1.0, 1.0, 1.0, 0.85, 0.78, 0.78, 0.75],
+        "十把枪裸响倍率多重集（基准 %dm）：%s" % [g, str(loudness)])
     var vk := WeaponData.make("vk9")
     var supp := s * float(vk.loudness)
     _ok(supp < 18.0, "VK-9 装抑制器后 %.1fm，比 AI 主动过来查的 18m 小 → 只惊动同一间房" % supp)
@@ -2523,8 +2517,8 @@ func _check_gun_kit(p) -> void:
     _ok(mag_bad == "", "每把枪的 reserve 拆成整匣后一颗不丢（上膛匣 + 池内 = 规格总数）" + mag_bad)
     _ok(name_bad == "", "视图模型上每个件都能按程序零件表或导入资产契约点名（认不出的：" + name_bad + "）")
 
-    var bare := WeaponData.make("ar15")
-    var sup_data := WeaponData.make("ar15")
+    var bare := WeaponData.make("ak")
+    var sup_data := WeaponData.make("ak")
     WeaponData.apply_loadout(sup_data, true, WeaponData.OPTIC_DOT)
     var w0: Weapon = Weapon.new()
     host.add_child(w0)
@@ -2580,76 +2574,49 @@ func _check_gun_kit(p) -> void:
     var reported := float((wmgr as Node).call("current_ads_speed"))
     _ok(absf(reported - float(cur.data.ads_speed_factor)) < 0.0001,
         "读者接上了：管理器报的 %.2f 就是手里这把 %s 的机动倍率" % [reported, cur.data.id])
-    _ok(absf(float(WeaponData.make("ar15").ads_speed_factor) - 0.72) < 0.0001
+    _ok(absf(float(WeaponData.make("ak").ads_speed_factor) - 0.72) < 0.0001
             and absf(float(WeaponData.make("m870").ads_speed_factor) - 0.72) < 0.0001
             and absf(float(WeaponData.make("p17").ads_speed_factor) - 0.72) < 0.0001,
         "默认三把的机动倍率逐字 0.72 —— 接线没动他验过的手感")
 
 
-## 三槽各选一（V5.4 片 5）：每槽带哪把是出发前的决策，而"没打出来就拿不到"必须是真的。
-## 校验故意放在**读**的那一侧（`GameState.gun_id`），所以下面能直接改 `loadout_guns` 来模拟改存档。
+## 三槽各选一：全部枪械免解锁，目录与跨槽校验仍在读侧执行。
 func _check_gun_select(p) -> void:
-    print("[TEST] 三槽选枪与解锁")
+    print("[TEST] 十枪自由选择与槽位")
     var ids := ""
     for w in (p.get("weapon_mgr") as Node).get("weapons") as Array:
         ids += String((w as Weapon).data.id) + " "
-    _ok(ids == "ar15 m870 p17 dagger ",
+    _ok(ids == "ak m870 p17 dagger ",
         "默认装备按槽排好（场上：%s）—— 键位 1/2/3 就是主武器/破门/副武器" % ids)
-    _ok(GameState.gun_id(0) == "ar15" and GameState.gun_id(1) == "m870" and GameState.gun_id(2) == "p17",
+    _ok(GameState.gun_id(0) == "ak" and GameState.gun_id(1) == "m870" and GameState.gun_id(2) == "p17",
         "gun_id() 逐字回契约那三把（加枪没把默认装备改掉）")
 
     var keep: Array[String] = GameState.loadout_guns.duplicate()
-    # ① 存档是明文可改的：没登记的号、没解锁的号，一个都拿不到
     var tampered: Array[String] = ["nope_gun", "vk9", "p17"]
     GameState.loadout_guns = tampered
-    _ok(GameState.gun_id(0) == "ar15", "表里没这一号（篡改存档）→ 回落该槽默认，不崩也不空手")
-    _ok(GameState.gun_id(1) == "m870", "有这一号但没打出来 → 仍给默认那把")
-    # ② 打上解锁标记，同一份"存档"立刻生效：证明闸看的是解锁状态，不是把选择焊死。
-    #    两个坑都在这儿：a) `career.get("unlocked", {})` 在**没有这个键**时给的是一份新表，
-    #    改那份返回值等于改临时变量（第一次就红在这里）；b) VK-9 是**主武器槽**的枪，
-    #    拿它去断言破门槽读得到，红的是我写反的预期，不是闸（跨槽本来就不该通）。
-    var keep_unlocked: Dictionary = (GameState.career.get("unlocked", {}) as Dictionary).duplicate()
-    var had_vk9 := keep_unlocked.has("vk9")
-    GameState.career["unlocked"] = keep_unlocked
-    (GameState.career["unlocked"] as Dictionary)["vk9"] = true
+    _ok(GameState.gun_id(0) == "ak", "表里没这一号（篡改存档）→ 回落该槽默认，不崩也不空手")
+    _ok(GameState.gun_id(1) == "m870", "跨槽 id 仍被挡回该槽默认")
     GameState.loadout_guns = ["vk9", "m870", "p17"]
-    _ok(GameState.gun_id(0) == "vk9", "解锁之后主武器槽就读得到 VK-9（闸是活的，不是一句文案）")
-    _ok(GameState.gun_id(1) == "m870",
-        "跨槽不成立：VK-9 解锁了也换不进破门槽——每槽只认自己那一圈候选")
-    _ok(GameState.gun_choices(0).has("vk9") and GameState.gun_choices(0).size() == 2,
-        "候选圈跟着解锁状态变（主武器槽现在 %d 把可切）" % GameState.gun_choices(0).size())
-    if not had_vk9:
-        (GameState.career["unlocked"] as Dictionary).erase("vk9")
+    _ok(GameState.gun_id(0) == "vk9", "没有任何生涯解锁标记也能直接选 VK-9")
+    _ok(GameState.gun_choices(0).size() == 5 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2,
+        "十把枪全部进入候选圈（5/3/2）")
     GameState.loadout_guns = keep
 
-    # ③ 按钮转的是"能用的那一圈"：不会把人带到没解锁的枪上，转一圈回到原处
     var n := GameState.gun_choices(0).size()
     GameState.cycle_gun(0)
     _ok(GameState.gun_choices(0).has(GameState.gun_id(0)),
-        "切换一次：结果仍在候选圈内（可用 %d 把，现在 %s）" % [n, GameState.gun_id(0)])
-    GameState.cycle_gun(0)
-    _ok(GameState.gun_id(0) == String(keep[0]), "再切一次回到默认那把（圈只有 %d 把时不该卡在别处）" % n)
+        "切换一次：结果仍在完整候选圈内（可用 %d 把，现在 %s）" % [n, GameState.gun_id(0)])
+    for i in range(n - 1):
+        GameState.cycle_gun(0)
+    _ok(GameState.gun_id(0) == String(keep[0]), "转完整个五枪圈回到默认那把")
     GameState.loadout_guns = keep
-
-    # ④ 三条门槛各自的两头：合成一份结算直接喂给真判据，不为验解锁去打一整局
-    _ok(_unlock_has("vk9", {"won": true, "damage_taken": 0.0, "kills": 10}),
-        "VK-9：一枪不挨的全胜挣得出来")
-    _ok(not _unlock_has("vk9", {"won": true, "damage_taken": 12.0, "kills": 10}),
-        "挨过枪就不给（它奖励的是贴着清房那条路，不是通用苦劳）")
-    _ok(not _unlock_has("vk9", {"won": false, "damage_taken": 0.0, "kills": 10}), "没赢不算")
-    _ok(_unlock_has("m490", {"won": true, "hostage_total": 2, "hostage_rescued": 2,
-            "hostage_killed": 0, "time": 60.0, "mission": 0}),
-        "M490：全数救出人质且不慢于 A 线")
-    _ok(not _unlock_has("m490", {"won": true, "hostage_total": 2, "hostage_rescued": 1,
-            "time": 60.0, "mission": 0}),
-        "少救一个就不给（这把枪的身份就是第一个进房的人）")
-    _ok(not _unlock_has("m490", {"won": true, "hostage_total": 2, "hostage_rescued": 2,
-            "time": 900.0, "mission": 0}),
-        "救到了但磨太久也不给：A 线按这张图的 par 读，不在 UI 里另抄一份数")
-    _ok(_unlock_has("ir40", {"won": true, "rank": "S", "arrests": 6, "hostage_killed": 0}),
-        "IR-40：S/A 级 + 铐走 6 人")
-    _ok(not _unlock_has("ir40", {"won": true, "rank": "S", "arrests": 3, "hostage_killed": 0}),
-        "只抓 3 个不算——它是给「不杀人」这条路准备的枪，就得按那条路付账")
+    var gun_locks := ""
+    for entry in WeaponData.CATALOG:
+        if GameState.unlock_hint(String(entry["id"])) != "":
+            gun_locks += String(entry["id"]) + " "
+    _ok(gun_locks.is_empty(), "枪械不再有解锁门槛：" + gun_locks)
+    _ok(GameState.unlock_hint("suppressor") != "" and GameState.unlock_hint("scope") != "",
+        "抑制器与三倍镜的配件解锁仍保留")
 
     # ⑤ 武器名不许被裁：量的就是这个标签的真字体宽度（名字是玩家看"我这把今天多吵"的地方）
     var lbl: Label = (_main.get("hud") as Node).get("_weapon_name")
@@ -2677,14 +2644,6 @@ func _check_gun_select(p) -> void:
         _ok(widest <= col and HUD.RIGHT_X - widest >= 0.0,
             "最长的武器名「%s」%.0fpx 收在弹药区 %.0fpx 内且不出屏（右边贴 %.0f）" % [
                 wname, widest, col, HUD.RIGHT_X])
-
-
-## 直接喂一份合成结算给真门槛（UNLOCKS 里那个 Callable），不为此打一整局
-func _unlock_has(id: String, r: Dictionary) -> bool:
-    for u in GameState.UNLOCKS:
-        if String((u as Dictionary)["id"]) == id:
-            return bool(((u as Dictionary)["has"] as Callable).call(r))
-    return false
 
 
 ## 配件必须"有得有失"：选了就得真的改变枪的参数，不能只写个标记。
@@ -3443,7 +3402,7 @@ func _check_lean_pose(p: Node, vm, cam: Camera3D, w: Weapon, sight: Node3D, ads_
 func _check_magazines() -> void:
     var p := _player()
     var wm = p.get("weapon_mgr")
-    var w := _gun(wm, "ar15")
+    var w := _gun(wm, "ak")
     if w == null:
         _ok(false, "弹匣账要找的步枪不在场上（装备没被钉回默认？）")
         return
@@ -5544,7 +5503,7 @@ func _check_less_lethal() -> void:
         var d := WeaponData.make(String((e as Dictionary)["id"]))
         if bool(d.less_lethal):
             tagged += String(d.id) + " "
-    _ok(tagged == "ir40 ", "六把枪里只有 IR-40 挂低致命弹（挂上的：" + tagged + "）")
+    _ok(tagged == "ir40 ", "十把枪里只有 IR-40 挂低致命弹（挂上的：" + tagged + "）")
 
     # 人质的致死规则：普通弹该多凶还是多凶，低致命弹在分流处就不该走到这里
     _ok(Hostage.would_die(-1.0, false) and Hostage.would_die(50.0, true),
@@ -5643,7 +5602,7 @@ func _check_ir40_live() -> void:
     # 对照：普通弹走**同一个入口**必须掉血。没有这条，上面那个 0 可能只是"根本没打中"。
     var ar := Weapon.new()
     _main.add_child(ar)
-    ar.data = WeaponData.make("ar15")
+    ar.data = WeaponData.make("ak")
     ar.set("_player", _player())
     var lost2 := _shot_part(ar, from, Hitboxes.point_at(_dmg_enemy, Hitboxes.TORSO, 1))
     _ok(lost2 > 0.0,
@@ -6388,11 +6347,11 @@ func _setup_damage_rig() -> void:
     _aim(p, LevelBuilder.PLAYER_ENTRY, 180.0)
     var wm = p.get("weapon_mgr")
     # 按 id 认枪：三槽各选一之后下标会变，而这套伤害判据验的是「步枪/霰弹/手枪各自的分部位账」
-    _dmg_rifle = _gun(wm, "ar15")
+    _dmg_rifle = _gun(wm, "ak")
     _dmg_shotgun = _gun(wm, "m870")
     _dmg_pistol = _gun(wm, "p17")
     if _dmg_rifle == null or _dmg_shotgun == null or _dmg_pistol == null:
-        _ok(false, "伤害账要的三把枪（ar15/m870/p17）没在场上一回归把装备钉回默认了吗")
+        _ok(false, "伤害账要的三把枪（ak/m870/p17）没在场上一回归把装备钉回默认了吗")
         _enter(Step.CLEAR)
         return
     _dmg_base = _dmg_rifle.data.damage

@@ -182,8 +182,8 @@ for x in [-.025,.025]: box('SightBrace_'+str(x),(x,.138,-.338),(.005,.045,.010),
 # ---------- furniture ----------
 begin_collection('SMG_furniture'); PARENT=empty('SMG_furniture_module')
 # fixed polymer stock with strong top line and softened shoulder pad
-prism('FixedStock',[(.060,.115),(.112,.145),(.118,.300),(-.042,.305),(-.095,.240),(-.085,.120),(-.030,.085)],.070,POLY,.005)
-box('ButtPad',(0,.035,.309),(.074,.165,.018),RUBBER,.004)
+prism('FixedStock',[(.060,.115),(.100,.130),(.106,.300),(-.030,.305),(-.065,.255),(-.055,.130),(-.020,.085)],.052,POLY,.004)
+box('ButtPad',(0,.025,.309),(.058,.120,.016),RUBBER,.003)
 # grip, finger swell and base cap
 prism('PistolGrip',[(.005,.070),(-.150,.105),(-.188,.073),(-.172,.030),(-.020,.012)],.052,POLY,.004)
 for i in range(4): box(f'GripGroove_{i}',(0,-.040-i*.026,.060+i*.006),(.054,.005,.035),RUBBER,.001)

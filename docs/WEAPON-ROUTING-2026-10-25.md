@@ -1,49 +1,42 @@
 # 武器×动作×配件 生产路由检查表（D2 推广切片）
 
-更新：2026-10-25。这是 D2「精选武器推广」的现状账：每把枪在生产第一人称
-管线里走哪条视图/动作路径、哪些能力显式不适用。候选实验开关的语义一并记录。
-不替代各模块验收记录；模型实验室通过 ≠ 生产通过。
+更新：2026-10-26（全枪械统一整改后）。正式枪表为十把且全部免解锁；
+旧存档 `ar15→ak`、`ar_longrail→ar15` 一次性迁移（`loadout.id_version`）。
+抑制器与三倍镜仍按战绩解锁，枪械不再有任何门槛。模型实验室通过 ≠ 生产通过。
 
-## 生产路由矩阵（fps_director / weapon_manager 实际行为）
+## 生产路由矩阵（fps_director / m870_fps_director 实际行为）
 
-| 武器 id | model_kind | 生产第一人称路径 | 泵动/管式/上膛 | 显式不适用 |
+| 武器 id | model_kind | 生产第一人称路径 | 装填/枪机 | 显式不适用 |
 | --- | --- | --- | --- | --- |
-| ar15 | rifle | AK V4 视图 + `Profiles.ak()`（容量/射速/换弹倍速按 data 覆盖） | 上膛语义无 | — |
-| ar_longrail | rifle | **AR 专属**：`fps_ar_profile` + snapshot 换弹 + 上膛（`ar_needs_charge`） | 上膛 ✓ | — |
-| cs01 | rifle | **CS01 专属**：`fps_cs01_profile` + snapshot 换弹 + 上膛（`cs01_needs_charge`） | 上膛 ✓ | — |
-| m870 | shotgun | **M870 专属**：`m870_fps_director`（泵动机、管式装填、72° 视图）——2026-10-25 起生产默认 | 泵动 ✓ 管式 ✓ | 不可换弹中途取消语义见 machine |
-| m490 | sawed | 回退视图 + **折转双管呈现机**（2026-10-25：换弹走铰链开→抛空壳→合拢，`m490_break_present`，弹药结算仍整匣制；`m490_break` 套件 13 项） | 折转 ✓（呈现层） | **显式不适用**：专属手臂模型未做，暂用回退几何呈现 |
-| vk9 | smg | **VK9 专属**：`fps_smg_view`（realism_v1/smg 模型 + V4 手）+ snapshot 换弹 + 上膛（`vk9_needs_charge`）——2026-10-25 起生产默认，此前是 AK 回退占位 | 上膛 ✓ | 模型自带折叠觇孔在挂附件瞄具时由视图层隐藏 |
-| p17 | pistol | 手枪视图 + `PistolProfile` | ✓（滑套） | — |
-| ir40 | launcher | 回退视图 + **转轮推进呈现**（2026-10-25：击发后转轮 72° 缓出换巢，`ir40_drum_present`，弹药结算仍整匣制；`ir40_drum` 套件 8 项） | 转轮逐发推进 ✓（呈现层） | **显式不适用**：肩射专属手臂模型未做，暂用回退几何呈现 |
+| ak | rifle | AK V4 视图 + `Profiles.ak()`（容量/射速/换弹倍速按 data 覆盖） | 摇滚弹匣 | — |
+| ar15 | rifle | **AR 专属**：`fps_ar_view`（family=ar）+ `fps_ar_profile` + snapshot 换弹 + 上膛 | 上膛 ✓ | — |
+| br01 | rifle | **AR 专属**：`fps_ar_view`（family=br01）+ `fps_ar_profile` | 上膛 ✓ | — |
+| cs01 | smg | **CS01 专属**：`fps_cs01_profile` + snapshot 换弹 + 上膛 | 上膛 ✓ | — |
+| vk9 | smg | **VK9 专属**：`fps_smg_view`（realism_v1/smg 模型 + V4 手）+ snapshot 换弹 + 上膛 | 上膛 ✓ | 挂附件瞄具时隐藏自带觇孔 |
+| m870 | shotgun | **M870 专属**：`m870_fps_director`（泵动机、管式装填、64°→72° 视图） | 泵动 ✓ 管式 ✓ | — |
+| m870_realism | shotgun | **M870 专属**：`realism_m870_model` 适配器 + 同一导演/视图，带 hip/ads 呈现偏移 | 泵动 ✓ 管式 ✓ | 与 m870_user 为两套独立美术 |
+| m490 | sawed | **特殊视图**：`fps_special_view`（family=m490，special_v1 模型 + M870 手部参考系）+ 折转铰链 | 折转 ✓ | 无独立装填手部时间轴（复用 M870 掌心参考） |
+| ir40 | launcher | **特殊视图**：`fps_special_view`（family=ir40）+ 五巢转轮逐发推进 | 转轮 ✓ | 同上 |
+| p17 | pistol | 手枪视图 + `PistolProfile` | 滑套 ✓ | — |
 | 匕首 | knife | 刀视图 + `KnifeProfile` | — | — |
 
-## 推广状态账（D2 口径）
+## 口径与解锁
 
-- **已推广到生产默认**：AR 长导轨、CS01（snapshot 换弹管线，随 director 按 id 路由）；
-  **M870 泵动管线（本轮，2026-10-25）**——此前挂在 `CQB_M870_FPS=1` 实验开关后，
-  现为生产默认，模块按 `data.id=="m870"` 自寻槽、无此枪自动放弃；
-  **VK9 SMG 管线（2026-10-25 晚）**——导演按 `model_kind=="smg"` 路由到
-  `fps_smg_view`（模型质量盘点截图见 `_scratch/weapon-model-review/`，
-  手部动作渲染验收见 `tests/smg/render_vk9_fps.gd` 七帧）。
-- **显式回退（AK 档案 + data 覆盖）**：ar15（制作人实机验收过的默认，契约断言钉着，不动）、
-  m490、vk9、ir40。回退不冒充专枪动作。
-- **实验开关现状**：`CQB_AR_FPS`/`CQB_CS01_FPS` 只在无存档解锁时强塞候选枪（Draft 兼容），
-  与生产路由并行无害；`CQB_M870_FPS=0` 是 M870 观感 A/B 逃生口。
-- **配件**：抑制器按 `apply_loadout` 能力表装配（能装的才装得上）；
-  瞄具 `cs01`/`ar_longrail` 固定红点（自带镜片光学），其余走 per-gun 瞄具配置；
-  **战术手电侧挂（2026-10-25）**：per-gun 装配，座=管下聚合盒（gun_kit），
-  光体=SpotLight3D 挂 `_muzzle` 下（光束跟枪走、阴影关），开关每帧镜像玩家的
-  flashlight_on——T 键心智模型不变。UI 左列「战术手电·<枪>」按钮配当前选中槽。
-  每枪配件保存（D3）已落地：[loadout] gun_attachments，未配置的枪回落旧全局字段。
+- 枪械选择：`GameState.gun_choices()` 返回槽内全部 id（5/3/2），`gun_id()` 只校验目录与槽位。
+- 存档迁移：`loadout.id_version < 1` 时执行一次 id 与 per-gun 配件键迁移；新版本号写入后不再迁移。
+- `UNLOCKS` 只保留 suppressor / scope；结算不再产出枪械解锁。
+- 瞄具：ar15 / br01 / cs01 / m490 / ir40 固定红点（视图只支持 sq01 系）；ak / vk9 / p17 / m870 / m870_realism 走 per-gun 配置（红点或三倍镜）。
+- 机械瞄具：`realistic_weapon_asset.set_optic()` 在挂附件瞄具时隐藏 `*Sight*` 网格，`none`/`embedded` 时恢复；判据在 `tests/ar/verify_ar_fps.gd` 与 `tests/smg/verify_vk9_fps.gd`。
+
+## 通用运动层
+
+- 镜头滞后、走步、起跳/落地、受击等上层反馈：`fps_pose_pipeline` + `fps_gdq_layers`。
+- FpsDirector 管理的九种视图天然共享；M870 导演已补 `yaw_rate/pitch_rate/vy` 输入与 `on_jump/on_land` 事件，并跟随 `GameState.fps_feel` 开关 GDQ 层。
+- 各枪装填/枪机动作保持差异：AK 摇滚弹匣、AR/BR01/CS01/VK9 直插+上膛、M870 泵动逐发、M490 折转、IR40 转轮、P17 滑套。
 
 ## 回归锚点
 
-m870_action_machine 60/0、m870_fps_arms 1732/0、fps_ak 81127/0、
-fps_reload/fps_reload_v4 4172/0、foundation 110/0、mission_launch 57/0、
-verify 820/0（全量 36 套件 0 失败，`_scratch/regress/goal-all-final`）。
-**VK9 管线（2026-10-25 晚）**：fps_vk9 97/0（`tests/smg/verify_vk9_fps.tscn`，
-已注册进 run_regression.py）、生产路由冒烟 verify_vk9_route PASS；
-同轮复跑 compile 121/0、fps_director 104/0、fps_state 218/0、fps_pose 62/0、
-fps_hand_action 849/0、m490_break 13/0、d3_attachments 16/0、ir40_drum 8/0、
-ui 31/0、verify 810/0 全绿。
+`unified_arsenal` 42 项（十枪路由/接触/三槽切换/存档迁移）、`fps_ar` 97、`fps_cs01` 97、
+`fps_vk9` 97、`m870_fps_arms` 1732、`m870_action_machine` 60、`m490_break` 13、`ir40_drum` 8、
+`d3_attachments` 16、`verify` 824、快速四件套 319。逐枪同构图实拍：
+`tests/render_unified_arsenal.tscn`（输出在工程外 `_scratch/weapon-unified-visual-*`）。

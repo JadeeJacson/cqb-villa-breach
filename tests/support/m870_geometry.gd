@@ -4,7 +4,9 @@ static func registered_mesh(adapter: Node3D, mesh: MeshInstance3D) -> bool:
     if adapter.scope_mount == mesh:
         return mesh.name == "WPN_LegacyScopeMount" and mesh.mesh is BoxMesh
     if adapter.source.is_ancestor_of(mesh):
-        return adapter.contract["mesh_parts"].has(String(mesh.name))
+        if adapter.contract.has("mesh_parts"):
+            return adapter.contract["mesh_parts"].has(String(mesh.name))
+        return mesh.mesh != null
     if adapter.optic != null and adapter.optic.is_ancestor_of(mesh):
         return adapter.optic.scene_file_path == "res://assets/models/optics/square_reflex_v1/sq02_thinframe.tscn" and mesh.mesh != null
     return false

@@ -57,16 +57,11 @@ func setup(p: Player, cam: Camera3D) -> void:
     ## 也就是制作人两轮实机验过的那三把，回归里有契约断言钉着。
     for slot in WeaponData.SLOT_COUNT:
         kinds.append(WeaponData.make(GameState.gun_id(slot)))
-    # Draft candidate only: opt in without modifying saved loadout/unlocks.
-    if USE_FPS_PIPELINE and OS.get_environment("CQB_CS01_FPS") == "1":
-        kinds[0] = WeaponData.make_cs01()
-    if USE_FPS_PIPELINE and OS.get_environment("CQB_AR_FPS") == "1":
-        kinds[0] = WeaponData.make_ar_longrail()
     # 出发前选的配件在这里落到枪上：D3 每枪配置（没配置的枪回落旧全局字段，
     # 战术手电默认不装）。cs01 / ar_longrail 的镜是枪身自带的嵌入光学，固定红点。
     for d in kinds:
         var att: Dictionary = GameState.attachments_for(String(d.id))
-        var optic_for: int = WeaponData.OPTIC_DOT if d.id in ["cs01", "ar_longrail"] else int(att["optic"])
+        var optic_for: int = WeaponData.OPTIC_DOT if d.id in ["ar15", "br01", "cs01", "ar_longrail", "m490", "ir40"] else int(att["optic"])
         WeaponData.apply_loadout(d, bool(att["suppressor"]), optic_for, bool(att["flashlight"]))
     for d in kinds:
         var w := Weapon.new()

@@ -631,7 +631,7 @@ func _build_loadout() -> void:
     var v := _panel("装备面板", 760, 620, "LOADOUT", "SEC-02 · 装备")
     _loadout_panel = v.get_parent()
     _row(v, "装 备 与 配 件", Ui.S_TITLE, Ui.INK, true)
-    _grid_note(v, "配置在行动开始时生效；锁定装备可在下方查看解锁条件。")
+    _grid_note(v, "全部枪械可直接选用；配置在行动开始时生效，配件解锁条件见下方。")
 
     _spacer(v, 4)
     # 两列：左边三个枪槽 + 手电，右边抑制器 / 瞄具两个开关。
@@ -776,14 +776,9 @@ func _loadout_notes_text() -> String:
         if not GameState.is_unlocked(id) and GameState.unlock_hint(id) != "":
             l.append("未解锁 · %s：%s" % ["抑制器" if id == "suppressor" else "瞄具",
                 GameState.unlock_hint(id)])
-    for gid in GameState.loadout_guns:
-        var g := String(gid)
-        if not GameState.is_unlocked(g) and GameState.unlock_hint(g) != "":
-            l.append("未解锁 · %s：%s" % [WeaponData.make(g).display_name,
-                GameState.unlock_hint(g)])
     l.append("难度　%s" % _diff_notes_text())
     l.append("行动 · 难度 · 时段　在主界面左侧「出击配置」卡上切换，开局生效。")
-    l.append("武器　1–3 为枪械槽，4 为匕首；枪械按战绩解锁。")
+    l.append("武器　1–3 为枪械槽，4 为匕首；全部枪械可直接选用。")
     return "\n".join(l)
 
 
@@ -810,18 +805,7 @@ func _refresh_gun_buttons() -> void:
         var b := _gun_btns[i]
         var cur := GameState.gun_id(i)
         var choices := GameState.gun_choices(i)
-        var locked := ""
-        for cand in WeaponData.ids_for_slot(i):
-            var id := String(cand)
-            if not GameState.is_unlocked(id) and id != String(WeaponData.ids_for_slot(i)[0]):
-                if locked == "":
-                    locked = "%s（未解锁）" % WeaponData.make(id).display_name
-        var t := "%s　%s" % [labels[i], WeaponData.make(cur).display_name]
-        if locked != "":
-            t += "\n下一把：%s" % locked
-        else:
-            t += "（点击切换）"
-        b.text = t
+        b.text = "%s　%s（点击切换）" % [labels[i], WeaponData.make(cur).display_name]
         b.disabled = choices.size() <= 1
 
 

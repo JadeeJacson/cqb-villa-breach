@@ -12,6 +12,7 @@ const Refiner=preload("res://scripts/fps/ak/fps_v4_refiner.gd")
 const Actions=preload("res://scripts/fps/ak/fps_hand_action.gd")
 const Pipe=preload("res://scripts/fps/shotgun/m870_pose_pipeline.gd")
 var arms:Node3D
+var arms_rest:=Vector3.ZERO
 var skeleton:Skeleton3D
 var animation:AnimationPlayer
 var model:Node3D
@@ -54,6 +55,7 @@ func setup(actual_model:Node3D, adapter:Node3D, cam:Camera3D) -> bool:
     model.reparent(self,false);model.transform=Transform3D.IDENTITY
     arms=load("res://assets/fps/ak/hands_v4/arms_ads.gltf").instantiate()
     arms.position=_vec(profile.arms_origin_m)
+    arms_rest=arms.position
     add_child(arms)
     skeleton=_find(arms,"Skeleton3D");animation=_find(arms,"AnimationPlayer")
     if skeleton==null or animation==null:failure="missing PR58 V4 rig";return false
@@ -138,11 +140,17 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
     Hands.apply_shapes(skeleton,shapes,{"grip_R":1.0,"grip_L":1.0})
     weapon.sample_external_cycle(t if phase in ["fire","pump"] else 1.0e9)
     var hip:=Transform3D(Basis.from_euler(_vec(profile.hip_euler_rad)),_vec(profile.hip_origin_m))
+    if "hip_extra" in weapon:hip.origin+=weapon.hip_extra
     var aim:=Transform3D(Basis.IDENTITY,Vector3(0,-0.047,float(profile.ads_origin_z_m)))
+    if "ads_extra" in weapon:aim.origin+=weapon.ads_extra
     var sight:=model.find_child("M870_AimReference",true,false) as Node3D
     if sight!=null:aim.origin.y=-sight.position.y
     var base:=_blend(hip,aim,smoothstep(0,1,ads))
-    var overlay:Transform3D=pipe.step(dt,snap,{"speed":float(snap.get("speed",0.0)),"vy":0.0},events)
+    var arm_offset:=Vector3.ZERO
+    if "hip_extra" in weapon:arm_offset+=weapon.hip_extra*(1.0-ads)
+    if "ads_extra" in weapon:arm_offset+=weapon.ads_extra*ads
+    arms.position=arms_rest+arm_offset
+    var overlay:Transform3D=pipe.step(dt,snap,{"speed":float(snap.get("speed",0.0)),"vy":float(snap.get("vy",0.0)),"yaw_rate":float(snap.get("yaw_rate",0.0)),"pitch_rate":float(snap.get("pitch_rate",0.0))},events)
     var load_weight:=0.0
     if phase=="load_begin":load_weight=smoothstep(0,1,p)
     elif phase=="shell":load_weight=1.0

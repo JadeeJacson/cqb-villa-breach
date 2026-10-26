@@ -10,6 +10,7 @@ extends Node3D
 ## 不写 class_name（headless 的全局类表可能没更新），跨文件一律 preload
 const GunKit = preload("res://scripts/weapons/gun_kit.gd")
 const M870Model = preload("res://scripts/weapons/m870_model.gd")
+const RealismM870Model = preload("res://scripts/weapons/realism_m870_model.gd")
 ## m490 折转铰链的进度→角度纯函数（scripts/fps/shotgun/m490_break_present.gd）
 const M490BreakPresent = preload("res://scripts/fps/shotgun/m490_break_present.gd")
 ## ir40 转轮推进的进度→角度纯函数（scripts/fps/launcher/ir40_drum_present.gd）
@@ -140,8 +141,8 @@ func _build_model() -> void:
     add_child(_model)
 
     # 零件 / 材质 / 挂点全在 gun_kit 的表里；本文件只管把三个锚点节点放上去。
-    if data.id == "m870":
-        _m870 = M870Model.new()
+    if data.id in ["m870", "m870_realism"]:
+        _m870 = RealismM870Model.new() if data.id == "m870_realism" else M870Model.new()
         _m870.name = "M870_UserModel"
         _model.add_child(_m870)
         if not _m870.build():

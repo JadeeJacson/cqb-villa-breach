@@ -7,7 +7,7 @@ static func make(data = null, feel_mult: float = 1.0) -> Dictionary:
     p.id = "ar_longrail"
     p.fire_interval = 60.0 / 780.0
     p.ads_time = 0.18
-    p.eye_relief_m = 0.40
+    p.eye_relief_m = 0.50
     p.view_fov = 75.0
     p.reload_tac = {"dur":2.15,"markers":{"mag_release":0.225,"mag_stow":0.775,"mag_draw":0.9375,"mag_seat":1.70},"commit":"mag_seat"}
     p.reload_empty = {"dur":2.60,"markers":{"mag_release":0.225,"mag_stow":0.775,"mag_draw":0.9375,"mag_seat":1.70,"charge_handle":2.275},"commit":"mag_seat"}

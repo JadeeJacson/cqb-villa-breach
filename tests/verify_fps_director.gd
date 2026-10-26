@@ -12,7 +12,7 @@ var _failed := 0
 
 
 class FakeData:
-    var id := "ar15"
+    var id := "ak"
     var model_kind := "rifle"
     var mag_size := 30
     var reserve := 90

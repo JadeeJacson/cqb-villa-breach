@@ -48,7 +48,7 @@ func _ready() -> void:
                 check(rear_nodes.any(func(n): return n.visible),"iron config keeps embedded rear sight")
             check(r.view.weapon.scale.is_equal_approx(Vector3.ONE),"VK9 retains authored metre scale")
             var hip_pose:Transform3D = r.view.weapon_pose(0.0)
-            check(is_equal_approx(hip_pose.origin.z,-0.28),"VK9-only hip forward offset")
+            check(is_equal_approx(hip_pose.origin.z,-0.40),"VK9-only hip forward offset")
             check(is_equal_approx(r.view.profile.eye_relief_m,0.30),"VK9-only ADS relief")
             check(r.d._bolt==null,"director does not double-write VK9 handle")
             r.input.aim=true;step(r,0.4)

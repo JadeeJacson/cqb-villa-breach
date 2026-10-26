@@ -42,7 +42,7 @@ func _initialize() -> void:
     var runtime_only: Dictionary = built.duplicate()
     runtime_only["fov"] = 90.0
     runtime_only["with_buddy"] = true
-    runtime_only["loadout"] = ["ar15", "m870", "p17"]
+    runtime_only["loadout"] = ["ak", "m870", "p17"]
     check(not Launch.requires_rebuild(built, runtime_only), "player-only settings do not rebuild map")
     print("[MISSION-LAUNCH] checks=%d failed=%d" % [checks, failed])
     quit(1 if failed else 0)

@@ -17,7 +17,7 @@ func check(condition:bool,label:String)->void:
 func _ready()->void:run.call_deferred()
 func run()->void:
     var old_guns:=GameState.loadout_guns.duplicate()
-    GameState.loadout_guns=["ar15","m870","p17"]
+    GameState.loadout_guns=["ak","m870","p17"]
     var player:=Player.new();add_child(player)
     player.set_process(false);player.set_physics_process(false)
     var wm:WeaponManager=player.weapon_mgr

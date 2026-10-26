@@ -45,6 +45,17 @@ static func _set_embedded_optic_visible(node: Node, value: bool) -> void:
     for child in node.get_children():
         _set_embedded_optic_visible(child,value)
 
+static func _set_mechanical_sights_visible(node: Node, value: bool) -> void:
+    var label := String(node.name)
+    for prefix in ["RearSight", "FrontSight", "RearAperture", "FrontPost", "IronSight", "SightRear", "SightFront"]:
+        if label.contains(prefix):
+            if node is GeometryInstance3D:
+                (node as GeometryInstance3D).visible = value
+            break
+    for child in node.get_children():
+        _set_mechanical_sights_visible(child, value)
+
+
 static func set_optic(root: Node3D, optic_id: String) -> Dictionary:
     var definition := AttachmentCatalog.optic_definition(optic_id)
     if definition.is_empty():
@@ -68,6 +79,7 @@ static func set_optic(root: Node3D, optic_id: String) -> Dictionary:
         previous.get_parent().remove_child(previous)
         previous.free()
     _set_embedded_optic_visible(root,optic_id == "embedded")
+    _set_mechanical_sights_visible(root,optic_id in ["none", "embedded"])
     if optic == null:
         return {"node":null,"failures":[]}
     optic.name = ATTACHED_OPTIC_NAME
