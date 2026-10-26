@@ -100,9 +100,18 @@ func _ready() -> void:
     _refresh_loadout()
     # 左列自适应：摘要折几行、开关多高，要等容器真排完才知道（手算曾低估 12px，
     # 回放开关一度压到速记卡抬头）。卡高按实际内容结算，速记卡跟着下移。
-    await get_tree().process_frame
-    await get_tree().process_frame
+    # 两步等待期间场景可能已被换走（art_entry 的生命周期夹具就踩过）：先抓住 tree，
+    # 每次回来确认自己还在树里，否则 get_tree() 会是 null 并在运行期刷引擎错误。
+    var tree := get_tree()
+    await tree.process_frame
+    if not is_inside_tree():
+        return
+    await tree.process_frame
+    if not is_inside_tree():
+        return
     _fit_left_column()
+    if not is_inside_tree():
+        return
     # 任一面板打开时三区让位：面板（760 宽，居中）盖不住区块外缘，不让位就会半露在面板旁边、还点得到
     for panel in [_help_panel, _loadout_panel, _ach_panel]:
         (panel as Control).visibility_changed.connect(_sync_cards)
