@@ -1,8 +1,8 @@
 # 本地未推送提交清单（推送前请制作人确认）
 
-更新：2026-10-26。`origin/main` 基线 `bf1bebd2`（PR #88），本地 `main` 领先
-**43 笔**（39 笔既有 + `eac71e80` 门禁夹具修复 + `b87106e3` 并行枪械线 + `115b41b2` 主菜单守卫 + 本次文档同步），
-全部普通增量提交、可逐笔 revert。推送建议：确认后普通快进推送 `main`（不做 force、不合成分支）。
+更新：2026-10-26 收尾。`origin/main` 基线 `bf1bebd2`（PR #88）；本地 `main` 在 `d1f09f93` 时领先 **44 笔**，
+本次收尾文档提交后为 **45 笔**，全部普通增量提交、可逐笔 revert。
+推送建议：确认后普通快进推送 `main`（不做 force、不合成分支）。
 
 > 枪械并行线已在 `b87106e3` 提交十枪统一整改；若该线还有后续提交，推送时以
 > `git log --oneline --reverse origin/main..main` 的实际清单为准，本表不重复抄全量哈希。
@@ -31,9 +31,11 @@ git diff --stat origin/main..main
 - **武器（并行线）**：M870 泵动转生产、M490 折转双管呈现、IR-40 转轮推进、
   每枪配件与保存、战术手电侧挂、VK9 接管、十枪免解锁统一整改（`b87106e3`）。
 - **AI / 战斗**：交火横移换边 3s 冷却、反水捡枪提速、掉落枪可击飞/走近补弹。
+- **其它线（不在本切片）**：`b87106e3` 十枪免解锁统一整改；`d1f09f93` 商场噩梦档刷兵越界修复
+  （角店点位补足 16 个并 fail-closed 校验）。均已提交，不重复算入 A 的改动。
 - **本轮 A**：`eac71e80` 门禁夹具修复（verify 巡逻位移抖动、art_entry 首版测试等待）；
   `115b41b2` 主菜单布局等待期间被换场景的生产根因修复（art_entry 保留快速切场景压力路径）；
-  本文档同步（AGENTS/README/FEATURE-MAP/MASTER-PLAN/QA 记录）。
+  `b544db12` 文档同步；本次收尾文档提交。
 
 ## 待制作人确认
 
@@ -46,8 +48,10 @@ git diff --stat origin/main..main
 ## 当前门禁基线（2026-10-26）
 
 - 快速四件套：import 通过，**compile 127 / ui 31 / foundation 110 / mission_launch 57 = 325 项，0 失败，0 引擎错误**。
-- 全量 `--all`：当前 **48 套 / 48 绿 / 0 失败 / 0 引擎错误**（SPECS 49，探索性 `map_audit` 按设计显式跑）；
-  证据 `_scratch/regress/handover-a-final/summary.json`。
+- 全量 `--all`：**48 套 / 48 绿 / 0 失败 / 0 引擎错误**（SPECS 49，探索性 `map_audit` 按设计显式跑）；
+  证据 `_scratch/regress/handover-a-final/summary.json`（跑在 `115b41b2`）。
+- 最新 HEAD `d1f09f93` 快速四件套复跑：**325/0**（`handover-a-closeout`）；该提交只动 mall_reset 两条，
+  不在 48 套内，故未重跑全量。
 - `verify` 825/0（当前 main，含并行十枪整改；本轮夹具修复单独验时 832/0）、`art_entry` 21/0、`ui` 31/0；
   门禁红的历史与修法见 `docs/qa/gate-reds-20261026/README.md`。
 - 生产别墅 runner（不在 48 套内）**未关闭**：`verify_full_mission` 直跑 89/0（约 115s，runner 的 100s 预算在隔离冷缓存下超时）；

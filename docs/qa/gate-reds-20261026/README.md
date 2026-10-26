@@ -33,6 +33,8 @@
   0 引擎错误**（`_scratch/regress/handover-a-final/summary.json`；intimidation 551s、ops 182s）。
 - 快速四件套当前为 325 项（compile 127 / ui 31 / foundation 110 / mission_launch 57）。
 - `verify` 当前 825/0（并行十枪整改合并后；本夹具修复单独跑时为 832/0）。
+- 其后 `d1f09f93`（商场噩梦档刷兵越界修复）并入；最新 HEAD 快速四件套复跑 **325/0**。
+  该提交只动 mall_reset 两条，不在 48 套内，故全量仍以 `115b41b2` 那轮为准。
 - 生产别墅 runner（`run_villa_round2.py`，不在上面 48 套内）本轮另查：
   - `verify_full_mission` 直跑 89/0，实际约 115s；runner 的 100s 预算在隔离冷缓存下会超时，属预算过紧，不是玩法红。
   - `play_full_mission` 直跑（900s 预算）第 2 轮取证处 1 红：`[PLAY-BLOCKER] B1Floor_Collision`
