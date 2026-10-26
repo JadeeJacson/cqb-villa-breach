@@ -62,11 +62,16 @@ func walk(target: Vector3) -> Dictionary:
         if i > 0 and i % 900 == 0:
             print("[SQUAD-TRACE] player=",player.position," buddy=",buddy.position," target=",buddy._nav.target_position," next=",buddy._nav.get_next_path_position()," script=",buddy.get_script().resource_path," velocity=",buddy.velocity)
         var gap := player.position.distance_to(buddy.position)
+        # 牵引判据用水平距离：楼梯腿上垂直落差是路线本身（F2 目标 y=3.3），
+        # 3D 距离会把绳吃满——玩家爬到 y≈2.5 时即使横向只差 4.3m 也会 gap>5 松键，
+        # 玩家冻在楼梯上等搭档、搭档等玩家动，互相死锁（2026-10-26 实测 i=518）。
+        # 到达判定（gap<3.6）仍是 3D：那要求的是"真的跟到了"，不许放水。
+        var gap_flat := Vector2(player.position.x-buddy.position.x,player.position.z-buddy.position.z).length()
         peak = maxf(peak,gap)
         var player_arrived := Vector2(player.position.x-target.x,player.position.z-target.z).length()<.6 and absf(player.position.y-target.y)<.5
         var dir := leader.get_next_path_position()-player.position
         dir.y = 0
-        if not player_arrived and gap<5.0 and dir.length()>.04:
+        if not player_arrived and gap_flat<5.0 and dir.length()>.04:
             player._yaw = atan2(-dir.x,-dir.z)
             player.rotation.y = player._yaw
             Input.action_press("move_forward")
