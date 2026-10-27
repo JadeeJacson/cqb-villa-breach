@@ -182,12 +182,16 @@ func _physics_process(delta: float) -> void:
         # Furnished-villa static leaf animation must not sweep through live
         # capsules. Check the real next panel pose, never a shrunken proxy.
         # Keep the motion pending so it resumes after the doorway clears.
+        var opening := _target > _a + 0.0001
         if not has_meta("ai_open_from") or not _panel_pose_occupied(proposed):
             _a = proposed
+        elif opening and _shove_hostages_clear_of_sweep(proposed, delta):
+            pass                       # 人质被推离弧区，下一帧放行；战术人员仍挡门
         if absf(_a - _target) <= 0.0001:
             _a = _target
             _rate = 0.0
             mode = Mode.IDLE
+            _shoved_ids.clear()
         rotation.y = _base_rot + _a * _open_sign * _dir
     # 门后陷阱：先判触发（HANDLE_* 看开度，TRIPWIRE 看脚下），
     # 再判引爆（绝对时间到期）。两件事都靠 _physics_process 自然推进，
@@ -204,7 +208,15 @@ func _physics_process(delta: float) -> void:
 # ============================================================
 
 func _panel_pose_occupied(angle: float, actor: Node = null) -> bool:
-    if _body==null:return false
+    var hits:=_panel_pose_hits(angle)
+    if actor==null:return not hits.is_empty()
+    for hit in hits:
+        if hit.collider==actor:return true
+    return false
+
+
+func _panel_pose_hits(angle: float) -> Array:
+    if _body==null:return []
     var shape:=_body.get_child(0) as CollisionShape3D
     var q:=PhysicsShapeQueryParameters3D.new()
     q.shape=shape.shape
@@ -212,11 +224,47 @@ func _panel_pose_occupied(angle: float, actor: Node = null) -> bool:
     var parent:=get_parent_node_3d()
     q.transform=(parent.global_transform*local if parent!=null else local)*shape.transform
     q.collision_mask=2|8|SAFE_ACTOR_LAYER
-    var hits:=get_world_3d().direct_space_state.intersect_shape(q,32)
-    if actor==null:return not hits.is_empty()
+    return get_world_3d().direct_space_state.intersect_shape(q,32)
+
+
+## 门开被挡时的「只推人质」特例（制作人 2026-10-26 指令：人质不许把门焊死）。
+## 反夹检查命中的角色若**全部**是人质（绑着/已解救都算，组 hostages），门照常驱动
+## 动画，把他们沿「铰链→人质」的径向缓推出门板可及半径（panel 长度 + 胶囊），
+## 用 move_and_collide 硬挪：不碰 body.velocity（撤离中的人质每帧自写 velocity，
+## 外部写会被覆盖），也不穿家具。战术人员（玩家/搭档/嫌犯，layer 2/8 的非人质）
+## 仍然照旧挡门——那是真的该挡。关门方向不走这条：ai_close 本就有 doorway_occupied
+## 前置，把人往门洞里拖是错的。累计推出量有上限，推够了还挡就回到「挡门」语义。
+const SHOVE_RATE := 1.6          # 径向推出速度 m/s
+const SHOVE_MAX := 2.4           # 单次开启内累计推出上限（米）
+
+var _shoved_ids: Dictionary = {}   # instance_id -> 本次开启已累计推出的距离
+
+func _shove_hostages_clear_of_sweep(angle: float, delta: float) -> bool:
+    var hits:=_panel_pose_hits(angle)
+    if hits.is_empty():
+        return false
     for hit in hits:
-        if hit.collider==actor:return true
-    return false
+        var col: Object = hit.get("collider")
+        if col == null or not is_instance_valid(col) or not (col is Hostage):
+            return false
+    for hit in hits:
+        var h := hit.get("collider") as Hostage
+        if h == null or h.state == Hostage.State.DEAD:
+            continue
+        var id := h.get_instance_id()
+        var moved := float(_shoved_ids.get(id, 0.0))
+        if moved >= SHOVE_MAX:
+            return false
+        var dir := Vector3(h.global_position.x - global_position.x, 0.0, h.global_position.z - global_position.z)
+        if dir.length() < 0.25:
+            dir = h.global_position - opening_center()
+            dir.y = 0.0
+        if dir.length_squared() < 0.0001:
+            dir = -_closed_world_basis().z
+        var push := dir.normalized() * minf(SHOVE_RATE * delta, SHOVE_MAX - moved)
+        h.move_and_collide(push)
+        _shoved_ids[id] = moved + push.length()
+    return true
 
 
 ## 来人站在 from 这一点时门该往哪一侧摆（默认＝推）。
@@ -420,6 +468,7 @@ func hold_stop() -> void:
         return
     mode = Mode.IDLE
     _rate = 0.0
+    _shoved_ids.clear()
     if _a < deg_to_rad(4.0):
         _a = 0.0
         _target = 0.0
@@ -478,10 +527,19 @@ func breach() -> void:
 
 var unlock_how := ""      # 哪条路把这扇锁门打开的（回归用它区分「踹开」与「霰弹破锁」）
 
+## 玩家破锁计数（成就第 2 波「三脚门 / 破门专家」）：unlock_how 的两条玩家路径各计一扇。
+## AI 自己踹开（"AI 踹开…"）不计——那不是玩家的操作，口径与 stats_shot_fired 一致。
+static var kick_unlocks := 0
+static var breach_unlocks := 0
+
 
 func _unlock(how: String) -> void:
     locked = false
     unlock_how = how
+    if how.begins_with("踹开"):
+        kick_unlocks += 1
+    elif how.begins_with("霰弹破锁"):
+        breach_unlocks += 1
 
 
 ## 推不动的锁门：给一次「哐」的反馈（小声，不致整个屋子警觉），也不改变开度

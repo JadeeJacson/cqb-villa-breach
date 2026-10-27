@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # Only the outer offline watchdog is extended for all three cycles; original
 # per-path deadlines, 27 assertions and exactly three won cycles remain intact.
 SPECS = [
-    ("verify_full_mission", "FULL-MISSION-FINAL", 89, 100),
+    # 直跑实测约 115s（隔离冷缓存 + 建图 + 全路线）；原 100s 预算在冷缓存下必超时。
+    # 180s 给首跑导入缓存冷启动留余量，不改变任何断言与固定步进。
+    ("verify_full_mission", "FULL-MISSION-FINAL", 89, 180),
     ("verify_full_routes", "FULL-ROUTES-DONE", 462, 150),
     ("verify_dynamic_doors", "FULL-ROUTES-DONE", 6, 80),
     ("verify_interaction_occlusion", "INTERACT-DONE", 7, 40),
@@ -59,6 +61,9 @@ def main():
     for name, marker, minimum, budget in specs:
         env = os.environ.copy()
         env["XDG_DATA_HOME"] = str(out / "profiles" / name)
+        # Windows 上 Godot 的 user:// 走 %APPDATA%\Godot\app_userdata\，XDG 不起作用
+        # （AGENTS.md 明文的两条本机坑之一）：不隔离就会读写制作人真实存档。
+        env["APPDATA"] = str(out / "profiles" / name)
         began = time.monotonic()
         log = out / (name + ".log")
         with log.open("w") as stream:
