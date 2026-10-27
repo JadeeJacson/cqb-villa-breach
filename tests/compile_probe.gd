@@ -76,6 +76,7 @@ const TARGETS := [
     "res://scripts/ai/hitboxes.gd",
     "res://scripts/ai/hostage.gd",
     "res://scripts/ai/enemy.gd",
+    "res://scripts/ai/shield_guard.gd",
     "res://scripts/ai/buddy.gd",
     "res://scripts/ai/cover_survey.gd",
     "res://scripts/weapons/weapon.gd",
@@ -138,6 +139,8 @@ const TARGETS := [
     "res://tests/verify_level_definition.gd",
     "res://tests/verify_level_sample.gd",
     "res://tests/verify_door_space.gd",
+    # 2026-10-27 语音包接入：真人台词的契约套件也得跟着被 parse 检查。
+    "res://tests/audio_lifecycle/verify_voice_bank.gd",
 ]
 
 

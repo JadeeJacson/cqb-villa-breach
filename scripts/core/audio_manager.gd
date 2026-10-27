@@ -4,6 +4,54 @@ extends Node
 
 const SAMPLE_RATE := 44100
 
+## ------------------------------------------------------------
+##  语音包（assets/voice/*.mp3）：真人中文台词，27 组 155 条
+## ------------------------------------------------------------
+## 语音包目录。里面每条文件叫「<分组>_<两位编号>.mp3」，例如 rifle_engage_01.mp3。
+const VOICE_DIR := "res://assets/voice"
+
+## 真人台词比合成音响：TTS 峰值接近满刻度，而合成音是 0.2~0.4 振幅的小 beep。
+## 这里统一压 8dB 再叠调用点自己的音量，混音才和原来的合成音在一个量级。
+## 实机听感要改，只动这一个数。
+const VOICE_TRIM_DB := -8.0
+
+## 2D 语音播放器池大小：台词比音效长，共用一个播放器会被互相掐断，
+## 池子让「主角报点」和「队友回应」能叠着说。
+const VOICE_POOL := 4
+
+## 语音分组 → 该组条数。**表里明写**，不靠扫目录：
+## ① 导出的包里目录清单不一定还在，② 少了一条要当场看得出来。
+## 与磁盘实际文件对不上时 tests/audio_lifecycle/verify_voice_bank.gd 会红。
+const VOICE_GROUPS := {
+    "player_threat": 6,        # 主角 · 喝止
+    "player_order": 6,         # 主角 · 协同
+    "player_report": 6,        # 主角 · 报点
+    "buddy_engage": 6,         # 队友 · 发现目标
+    "buddy_hurt": 6,           # 队友 · 中弹
+    "buddy_down": 5,           # 队友 · 倒地
+    "buddy_hold": 5,           # 队友 · 据守
+    "buddy_ack": 7,            # 队友 · 回应
+    "buddy_contact": 5,        # 队友 · 接触
+    "rifle_engage": 6,         # 敌人 RIFLE · 接敌
+    "rifle_suspect": 5,        # 敌人 RIFLE · 起疑
+    "rifle_flush": 5,          # 敌人 RIFLE · 破门前摇
+    "rifle_reengage": 5,       # 敌人 RIFLE · 重新激战
+    "rifle_mandown": 6,        # 敌人 RIFLE · 队友倒地
+    "rifle_reload": 5,         # 敌人 RIFLE · 换弹
+    "rifle_flank": 6,          # 敌人 RIFLE · 搜索包抄
+    "rifle_confirmed": 5,      # 敌人 RIFLE · 命中
+    "rifle_surrender": 6,      # 敌人 RIFLE · 投降
+    "enemy_threat": 6,         # 敌人 · 威胁喝止
+    "rush_engage": 6,          # 敌人 RUSH · 接敌
+    "rush_flush": 6,           # 敌人 RUSH · 破门前摇
+    "rush_mandown": 6,         # 敌人 RUSH · 队友倒地
+    "marksman_engage": 6,      # 敌人 MARKSMAN · 接敌
+    "marksman_flush": 6,       # 敌人 MARKSMAN · 破门前摇
+    "marksman_mandown": 6,     # 敌人 MARKSMAN · 队友倒地
+    "hostage_calm": 6,         # 人质 · 被安抚
+    "hostage_hurt": 6,         # 人质 · 被误伤
+}
+
 ## 路线图「枪声远近衰减差异」的那条：远处的枪声不只变小，还要变闷。
 ## 超过这个距离就改用同一条枪声的「闷版」（合成时顺手多切一版，见 _put_shot）。
 const FAR_SHOT_MIN_M := 16.0
@@ -14,6 +62,15 @@ const WORLD_BUS := "World"
 var reverb: Node = null
 
 var _bank: Dictionary = {}
+## 语音分组 → 该组已载入的 AudioStream（懒加载：第一次播这一组才 load）。
+## 155 条一次全载进内存没必要，真正常用的也就十几组。
+var _voice_cache: Dictionary = {}
+## 语音专用的随机源：挑台词不吃游戏主循环的 randf，
+## 否则「同一 seed 同一局」会被语音顺序搅乱（回归里有断言守着随机序列）。
+var _voice_rng := RandomNumberGenerator.new()
+## 2D 语音播放器池（台词比音效长，不能只用一个）。
+var _voice_players: Array[AudioStreamPlayer] = []
+var _voice_cursor := 0
 var _ui_player: AudioStreamPlayer
 var _wind_player: AudioStreamPlayer
 ## 环境音层次（S6-x）：风只是屋外的底——屋里要有电器嗡鸣的底噪，
@@ -39,6 +96,7 @@ func _ready() -> void:
     _ui_player = AudioStreamPlayer.new()
     _ui_player.bus = "Master"
     add_child(_ui_player)
+    _build_voice_pool()
     reverb = RoomReverb.new()
     reverb.name = "RoomReverb"
     add_child(reverb)
@@ -54,11 +112,18 @@ func play_3d(key: String, pos: Vector3, vol_db: float = 0.0, pitch: float = 1.0,
     if not _bank.has(key):
         push_warning("AudioManager: missing key '%s'" % key)
         return
+    _play_3d_stream(stream_for(key, _dist_to_listener(pos)), pos, vol_db, pitch, max_dist)
+
+
+## 播一条已经在手的采样（语音包走这条：它们不是 _bank 里的合成音）。
+func _play_3d_stream(stream: AudioStream, pos: Vector3, vol_db: float, pitch: float, max_dist: float) -> void:
+    if _draining or _quit_requested:
+        return
     var scene := get_tree().current_scene
     if scene == null:
         return
     var p := AudioStreamPlayer3D.new()
-    p.stream = stream_for(key, _dist_to_listener(pos))
+    p.stream = stream
     p.position = pos
     p.volume_db = vol_db
     p.pitch_scale = pitch
@@ -115,6 +180,16 @@ func stop_all(also_ambient: bool = true) -> int:
         # stream ownership before deferred deletion / SceneTree shutdown.
         pl.stream = null
         pl.queue_free()
+    # 2D 语音池：台词是一次性播放，但播放器是常驻节点 —— 跟 3D 音效同口径回收，
+    # 否则退出时还有半句台词挂在上面，native playback 引用数清不掉。
+    for vp in _voice_players:
+        if not is_instance_valid(vp):
+            continue
+        _remember_playback(vp)
+        if vp.is_playing():
+            vp.stop()
+            n += 1
+        vp.stream = null
     if not also_ambient:
         return n
     for amb: AudioStreamPlayer in [_ui_player, _wind_player, _room_player, _rain_player]:
@@ -149,6 +224,119 @@ func play_2d(key: String, vol_db: float = 0.0, pitch: float = 1.0) -> void:
 ## 音效库里有没有这一条（调用方拼出来的 key 先问一下，别等运行时才警告）
 func has_key(key: String) -> bool:
     return _bank.has(key)
+
+
+# ============================================================
+#  语音包（真人中文台词）
+# ============================================================
+#  和 _bank 的关系：_bank 是「程序合成的哔声」，只做没有台词时的兜底；
+#  语音包是**人物真的在说话**，按分组（manifest.json 的 group）取。
+#  分组名与合成键有时同名（如 buddy_ack），但两套命名空间互不相干：
+#  play_voice_* 走语音包，play_2d/play_3d 走合成音。
+
+## 这个分组在不在语音包里（表里有 + 文件能载入）
+func has_voice_group(group: String) -> bool:
+    return voice_stream(group) != null
+
+
+## 这组分组的条数（表里写的条数，不是磁盘上实际有的）
+func voice_group_size(group: String) -> int:
+    return int(VOICE_GROUPS.get(group, 0))
+
+
+## 语音包里所有分组名（按表里的顺序）
+func voice_groups() -> Array:
+    return VOICE_GROUPS.keys()
+
+
+## 取这一组里随机一条。组不存在 / 文件没导入 → 返回 null，调用方转兜底。
+func voice_stream(group: String) -> AudioStream:
+    if group == "":
+        return null
+    if not _voice_cache.has(group):
+        _voice_cache[group] = _load_voice_group(group)
+    var arr: Array = _voice_cache[group]
+    if arr.is_empty():
+        return null
+    return arr[_voice_rng.randi_range(0, arr.size() - 1)]
+
+
+## 懒加载这一组：第一次播到才 load()，之后命中缓存。
+func _load_voice_group(group: String) -> Array:
+    var out: Array = []
+    var count := voice_group_size(group)
+    for i in range(1, count + 1):
+        var path := "%s/%s_%02d.mp3" % [VOICE_DIR, group, i]
+        var res := load(path)
+        if res is AudioStream:
+            out.append(res)
+        else:
+            push_warning("AudioManager: voice file missing '%s'" % path)
+    return out
+
+
+## 播一条 2D 台词（主角、队友的电台词）。
+## group 为空或这一组没有文件 → 播 fallback（合成音），保证没装语音包也照常有反馈。
+## **fallback 留空 = 不兜底**（这一声就没有了）。合成键与分组同名时把分组名再写一遍即可。
+func play_voice_2d(group: String, vol_db: float = 0.0, fallback: String = "") -> void:
+    if _draining or _quit_requested:
+        return
+    var s := voice_stream(group)
+    if s != null:
+        var p := _take_voice_player()
+        p.stream = s
+        p.volume_db = vol_db + VOICE_TRIM_DB
+        p.pitch_scale = 1.0
+        p.play()
+        _remember_playback(p)
+        return
+    if fallback != "" and _bank.has(fallback):
+        play_2d(fallback, vol_db)
+
+
+## 播一条 3D 台词（敌人、人质、队友在场上说的话）。
+## 兜底的 pitch 只作用于合成音：真人语音的音色/语速已经烘在 mp3 里，
+## 再叠一次音高就是二次变调（语音包自带 RUSH 高音高、MARKSMAN 低音高）。
+func play_voice_3d(group: String, pos: Vector3, vol_db: float = 0.0, max_dist: float = 60.0,
+        fallback: String = "", fallback_pitch: float = 1.0) -> void:
+    if _draining or _quit_requested:
+        return
+    var s := voice_stream(group)
+    if s != null:
+        _play_3d_stream(s, pos, vol_db + VOICE_TRIM_DB, 1.0, max_dist)
+        return
+    if fallback != "" and _bank.has(fallback):
+        play_3d(fallback, pos, vol_db, fallback_pitch, max_dist)
+
+
+## 2D 语音播放器池：优先用空闲的，全在响就用最老的那个（宁可抢话也别整句被掐断）
+func _take_voice_player() -> AudioStreamPlayer:
+    if _voice_players.is_empty():
+        _build_voice_pool()
+    var n := _voice_players.size()
+    for i in n:
+        var idx := (_voice_cursor + i) % n
+        if not _voice_players[idx].is_playing():
+            _voice_cursor = (idx + 1) % n
+            return _voice_players[idx]
+    var p := _voice_players[_voice_cursor]
+    _voice_cursor = (_voice_cursor + 1) % n
+    return p
+
+
+func _build_voice_pool() -> void:
+    # 语音挑句用独立随机源：不吃游戏主循环的 randf，
+    # 否则「同一 seed 同一局」会被台词顺序搅乱。
+    _voice_rng.seed = int(Time.get_ticks_usec()) ^ 0x5EED
+    if not _voice_players.is_empty():
+        return
+    for i in VOICE_POOL:
+        var p := AudioStreamPlayer.new()
+        p.bus = "Master"
+        add_child(p)
+        # 台词放完就把 stream 摘掉：播放器不是一次性节点，别让上一句挂在上面
+        p.finished.connect(func() -> void: p.stream = null)
+        _voice_players.append(p)
 
 
 func start_ambient() -> void:

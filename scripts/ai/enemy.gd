@@ -46,6 +46,50 @@ const KIND_CFG := {
 }
 
 var kind := Kind.RIFLE
+## 语音包分组（按兵种）：分组名与 assets/voice/manifest.json 的 group 一致。
+## **没有的键 = 这个兵种在这一语义上没有专属台词**，那一声走合成兜底，
+## 不硬套别的兵种的嗓子：RUSH 不会像 RIFLE 那样先问一句「什么动静？」，
+## MARKSMAN 更是话少到只留「瞄准了」。
+const VOICE_GROUP := {
+    Kind.RIFLE: {
+        "suspect": "rifle_suspect",      # 听到动静、还不知道是谁
+        "contact": "rifle_engage",       # 看见目标、报给同伙
+        "reengage": "rifle_reengage",    # 追丢了又咬回来
+        "threat": "enemy_threat",        # 锁定玩家、开口威胁
+        "flush": "rifle_flush",          # 破门/扔雷前摇
+        "man_down": "rifle_mandown",     # 看见同伙倒地
+        "reload": "rifle_reload",
+        "flank": "rifle_flank",
+        "confirmed": "rifle_confirmed",
+        "surrender": "rifle_surrender",
+    },
+    Kind.RUSH: {
+        "threat": "rush_engage",         # 冲锋兵不预告，开口就是冲
+        "flush": "rush_flush",
+        "man_down": "rush_mandown",
+    },
+    Kind.MARKSMAN: {
+        "threat": "marksman_engage",     # 狙击手一句「瞄准了」
+        "flush": "marksman_flush",
+        "man_down": "marksman_mandown",
+    },
+}
+
+## 语义 → 合成兜底键（语音包缺这一组时仍保留原本的无线电哔声）。
+## "threat" 留空：这一声是新增的接敌威胁，原本没有声音，
+## 没装语音包时不该凭空多出一次哔声。
+const VOICE_FALLBACK := {
+    "suspect": "voice_contact",
+    "contact": "voice_contact",
+    "reengage": "voice_contact",
+    "threat": "",
+    "flush": "voice_contact",
+    "man_down": "voice_man_down",
+    "reload": "voice_reload",
+    "flank": "voice_flank",
+    "confirmed": "voice_confirmed",
+    "surrender": "surrender",
+}
 ## 行为姿态："hold" 守掩体对射 / "patrol" 中距横移（默认）/ "rush" 冲锋贴脸。
 ## spawn 时由 depot_builder.spawn_enemies 按 kind 自动填默认（MARKSMAN→hold、RUSH→rush、RIFLE→patrol），
 ## SPAWN 字典里写了 "behavior" 字段可以显式覆盖——比如"院门口站个哨兵，但他是步枪兵"，
@@ -312,6 +356,8 @@ var _stun_timer := 0.0         # 近战硬直（无法行动）
 var _mag := 0                  # 弹匣余量
 var _reload_timer := 0.0       # 换弹剩余时间
 var _shouted_contact := false  # 接敌喊话（每人一次）
+## 本轮交火的第一枪有没有喊过威胁（每轮一次，_enter_combat 重置）
+var _threat_shouted := false
 var _grace := 0.0              # 开局静默剩余时间
 var _rebel_cd := 1.0           # 俘虏反水判定倒计时
 var _face_pos := Vector3.ZERO  # 最近一次要转头去看的位置（声音/情报）
@@ -955,6 +1001,23 @@ func _react_to_sound(pos: Vector3, kind: StringName) -> void:
         _alert_to(at)
 
 
+# ============================================================
+#  语音：这一声属于谁、在什么语义下喊
+# ============================================================
+
+## 按兵种 + 语义取一条台词播出去。
+## 组在 VOICE_GROUP 里没有 = 这个兵种在这一语义上不说话（留白，不是 bug）。
+## 合成兜底键由 VOICE_FALLBACK 给；pitch 只作用于兜底的合成音 ——
+## 真人语音的音高/语速已经烘在 mp3 里，再叠一次就是二次变调。
+## fallback 参数可覆盖表里的兜底键（留空 = 用表里的）；它不是"不要兜底"的意思，
+## 想要"这一声没有兜底"就把表里那一项改成空串。
+func _say(semantic: String, pos: Vector3, vol_db: float, max_dist: float, fallback: String = "") -> void:
+    var per: Dictionary = VOICE_GROUP.get(kind, {})
+    var key := fallback if fallback != "" else String(VOICE_FALLBACK.get(semantic, ""))
+    AudioManager.play_voice_3d(String(per.get(semantic, "")), pos, vol_db, max_dist,
+        key, float(KIND_CFG[kind]["voice_pitch"]))
+
+
 func _enter_alert(pos: Vector3) -> void:
     if state == State.HESITATE or out_of_fight() or state == State.DEAD:
         return        # 4B：不覆盖犹豫/已举手（兜底；_react_to_sound 已挡主路）
@@ -970,7 +1033,7 @@ func _enter_alert(pos: Vector3) -> void:
         # 而不是站在原地当靶子。贴不到（附近没有格/都被人认领）就维持老的原地举枪。
         _nav_to(pos)
     if randf() < 0.5:
-        AudioManager.play_3d("voice_contact", global_position, -8.0, randf_range(0.95, 1.05), 20.0)
+        _say("suspect", global_position, -8.0, 20.0)
 
 
 ## 噩梦档戒备贴掩体：以声源为威胁方向挑一格掩体（夹在哨位半径内），挑不到返回 false。
@@ -1073,7 +1136,7 @@ func _on_other_died(enemy: Node) -> void:
         _witness_deaths += 1
         alertness = clampf(alertness + 35.0, 0.0, 100.0)
         if randf() < 0.35:
-            AudioManager.play_3d("voice_man_down", global_position, -6.0, randf_range(0.92, 1.06), 24.0)
+            _say("man_down", global_position, -6.0, 24.0)
         # 目击队友死亡：立即警觉，冲向队友倒下处
         if state == State.PATROL or state == State.SUSPICIOUS:
             _alert_to(e.global_position)
@@ -1088,6 +1151,7 @@ func _on_other_died(enemy: Node) -> void:
 
 func _enter_combat(shout: bool) -> void:
     state = State.COMBAT
+    _threat_shouted = false        # 新一轮交火：威胁那句重新备着
     # 4B：接敌瞬间他背对/没在看、而且玩家就在近处 = 被打了个措手不及（8s 余温）。
     # 这是 A 场景（背后当面喊话 ~80%）里 caught_off_guard 分的另一半来源。
     if _player != null and is_instance_valid(_player):
@@ -1112,7 +1176,10 @@ func _enter_combat(shout: bool) -> void:
         EventBus.alert_share.emit(self, seen.global_position)
         if not _shouted_contact:
             _shouted_contact = true
-            AudioManager.play_3d("voice_contact", global_position, -5.0, randf_range(0.95, 1.05), 26.0)
+            _say("contact", global_position, -5.0, 26.0)
+        else:
+            # 追丢了又咬回来：换一句「还没完呢」，不重复第一声
+            _say("reengage", global_position, -6.0, 26.0)
 
 
 ## 搜索不是"走到最后看见的点转一圈就回家"：
@@ -1362,7 +1429,7 @@ func _tick_flush(delta: float) -> void:
     flush_landings.append({"from": global_position, "to": aim_pt})
     _flush_cd = FLUSH_CD
     _flush_windup = FLUSH_TELEGRAPH
-    AudioManager.play_3d("voice_contact", global_position, -6.0, float(KIND_CFG[kind]["voice_pitch"]), 26.0)
+    _say("flush", global_position, -6.0, 26.0)
     SoundBus.ping(global_position, SoundBus.SHOUT, 1.0, self)
 
 
@@ -1444,7 +1511,7 @@ func _tick_stun(delta: float) -> void:
     _stun_cd = STUN_CD
     _stun_global_cd = now + STUN_GLOBAL_CD
     _stun_windup = STUN_TELEGRAPH
-    AudioManager.play_3d("voice_contact", global_position, -6.0, float(KIND_CFG[kind]["voice_pitch"]), 26.0)
+    _say("flush", global_position, -6.0, 26.0)
     SoundBus.ping(global_position, SoundBus.SHOUT, 1.0, self)
 
 func _release_stun() -> void:
@@ -1559,7 +1626,7 @@ func _tick_firing(delta: float) -> void:
         _fire_cooldown = _reload_timer
         AudioManager.play_3d("enemy_reload", global_position, -10.0, randf_range(0.9, 1.1), 22.0)
         if randf() < 0.5:
-            AudioManager.play_3d("voice_reload", global_position, -8.0, randf_range(0.95, 1.05), 22.0)
+            _say("reload", global_position, -8.0, 22.0)
         _decide_combat_move()
     else:
         var pause: Array = cfg["pause"]
@@ -1645,7 +1712,7 @@ func _decide_combat_move() -> void:
         _nav_to(global_position + side * randf_range(1.2, 2.2) + to_p.normalized() * (1.0 if dist > 10.0 else -1.0))
     elif not _has_los and _last_seen_valid:
         if randf() < 0.3:
-            AudioManager.play_3d("voice_flank", global_position, -7.0, randf_range(0.95, 1.05), 24.0)
+            _say("flank", global_position, -7.0, 24.0)
         # 失去视线就追"最后见到的位置"是巡逻兵与反应小组的事。据守者看不见玩家时
         # 只把枪口转向那个方向等着（审查稿 2.2：被压制时往里撤，不往外压）。
         # 走到这里还不许走的人，说明上面那条 hold 分支被绕过了 —— 留着这道兜底。
@@ -2121,6 +2188,12 @@ func _covered_by_mate() -> bool:
 
 func _fire_one_shot() -> void:
     var cfg: Dictionary = _cfg
+    # 这一轮交火的第一枪：开口威胁一句（每个兵种一句自己的嗓子）。
+    # 放在开火这一刻而不是接敌那一刻：接敌喊的是「发现他们了」（报给同伙），
+    # 开火喊的是「站住！」（冲着玩家），两件事分开说，玩家才听得出局势变了。
+    if not _threat_shouted:
+        _threat_shouted = true
+        _say("threat", global_position, -6.0, 26.0)
     var t := _tgt()
     var muzzle := _muzzle.global_position
     var eye := _tgt_eye()
@@ -2166,7 +2239,7 @@ func _fire_one_shot() -> void:
                 if victim is Player:
                     (victim as Player).damage(dmg, muzzle)
                     if randf() < 0.2:
-                        AudioManager.play_3d("voice_confirmed", global_position, -8.0, randf_range(0.95, 1.05), 22.0)
+                        _say("confirmed", global_position, -8.0, 22.0)
                 else:
                     victim.call("damage", dmg, muzzle)
             else:
@@ -2385,7 +2458,7 @@ func _surrender() -> void:
     head.add_child(pole)
     pole.position = Vector3(0.11, 0.36, 0)
 
-    AudioManager.play_3d("surrender", global_position, -2.0)
+    _say("surrender", global_position, -2.0, 60.0)
     # 4B 传染（2.4）：同伴看见有人跪了，10s 内的遭遇评估带 friend_down_recent 分
     for o in get_tree().get_nodes_in_group("enemies"):
         var om := o as Node
@@ -2538,8 +2611,11 @@ func _tick_weapon_pickup(delta: float) -> void:
             _remove_flag()
             _rig.set_pose_named("relaxed")
             morale = _morale_floor + float(MORALE["rebel_bonus"])
-            AudioManager.play_3d("voice_contact", global_position, -5.0, 1.0, 26.0)
             _enter_combat(false)
+            # 反水那一下他要开口：这一轮的第一句威胁就是他喊的，
+            # 所以先把「本轮已喊过」置上，别等开第一枪时再喊一遍。
+            _threat_shouted = true
+            _say("threat", global_position, -5.0, 26.0)
 
 
 # ============================================================

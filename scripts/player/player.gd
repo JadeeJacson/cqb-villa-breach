@@ -229,12 +229,17 @@ func _commit_melee_hit() -> void:
 # ============================================================
 
 var _shout_cd := 0.0
+## 主角报点的冷却：挨一梭子 5 发不能喊 5 遍报点。
+const REPORT_CD := 4.0
+var _report_cd := 0.0
 
 func _shout() -> void:
     if _shout_cd > 0.0 or is_dead:
         return
     _shout_cd = 2.5
-    AudioManager.play_2d("voice_contact", -6.0, 0.72)
+    # 主角喝止：语音包 player_threat（"站住！手放开！""放下枪！"）。
+    # 合成兜底仍是原来的 voice_contact —— 电台哔声。
+    AudioManager.play_voice_2d("player_threat", -6.0, "voice_contact")
     SoundBus.ping(global_position, SoundBus.SHOUT, 1.0, self)
 
 
@@ -484,6 +489,8 @@ func _command_buddy(what: int) -> void:
         buddy.command_crack_flash(door)
     else:
         buddy.command_frag(door)
+    # 主角协同：语音包 player_order（"掩护我！我进去了！""跟上！三秒到位！"）
+    AudioManager.play_voice_2d("player_order", -6.0, "voice_contact")
 
 
 ## 「视线锥里最近的一个」：投掷找缝、指挥找人、指派门都是这条规则
@@ -678,6 +685,8 @@ func _physics_process(delta: float) -> void:
         _melee_cd -= delta
     if _shout_cd > 0.0:
         _shout_cd -= delta
+    if _report_cd > 0.0:
+        _report_cd -= delta
     if _cuff_target != null:
         _tick_cuff(delta)
     if _rescue_target != null:
@@ -852,6 +861,11 @@ func damage(amount: float, from_pos: Vector3) -> void:
     _shake = clampf(_shake + 0.3 + amount / 80.0, 0.0, 1.0)
     EventBus.player_damaged.emit(hp, from_pos)
     AudioManager.play_2d("player_hurt", -6.0)
+    # 主角报点：挨了打就把敌人在哪喊出来（语音包 player_report）。
+    # 带冷却：一梭子 5 发不能喊 5 遍报点。
+    if _report_cd <= 0.0:
+        _report_cd = REPORT_CD
+        AudioManager.play_voice_2d("player_report", -6.0, "voice_contact")
     if hp <= 0.0:
         _die()
 

@@ -1,0 +1,1552 @@
+[
+  {
+    "group": "player_threat",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "angry",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "站住！手放开！",
+    "file": "player_threat_01.mp3"
+  },
+  {
+    "group": "player_threat",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "angry",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "放下枪！",
+    "file": "player_threat_02.mp3"
+  },
+  {
+    "group": "player_threat",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "angry",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "出来！双手举起来！",
+    "file": "player_threat_03.mp3"
+  },
+  {
+    "group": "player_threat",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "angry",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "站住！再动我就开枪了！",
+    "file": "player_threat_04.mp3"
+  },
+  {
+    "group": "player_threat",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "angry",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "慢慢走过来，别耍花样！",
+    "file": "player_threat_05.mp3"
+  },
+  {
+    "group": "player_threat",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "angry",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "你已经被包围了！",
+    "file": "player_threat_06.mp3"
+  },
+  {
+    "group": "player_order",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "neutral",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "掩护我！我进去了！",
+    "file": "player_order_01.mp3"
+  },
+  {
+    "group": "player_order",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "neutral",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "左边清了，右边还有人！",
+    "file": "player_order_02.mp3"
+  },
+  {
+    "group": "player_order",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "neutral",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "跟上！三秒到位！",
+    "file": "player_order_03.mp3"
+  },
+  {
+    "group": "player_order",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "neutral",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "我这边有情况，需要支援！",
+    "file": "player_order_04.mp3"
+  },
+  {
+    "group": "player_order",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "neutral",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "先别进来！我在处理！",
+    "file": "player_order_05.mp3"
+  },
+  {
+    "group": "player_order",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "neutral",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "退后，往我这边靠！",
+    "file": "player_order_06.mp3"
+  },
+  {
+    "group": "player_report",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "surprised",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "注意！门口有人！",
+    "file": "player_report_01.mp3"
+  },
+  {
+    "group": "player_report",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "surprised",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "后面！有人绕过来了！",
+    "file": "player_report_02.mp3"
+  },
+  {
+    "group": "player_report",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "surprised",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "手雷！都趴下！",
+    "file": "player_report_03.mp3"
+  },
+  {
+    "group": "player_report",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "surprised",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "二楼有动静！",
+    "file": "player_report_04.mp3"
+  },
+  {
+    "group": "player_report",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "surprised",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "停！别动，那儿有陷阱！",
+    "file": "player_report_05.mp3"
+  },
+  {
+    "group": "player_report",
+    "speaker": "player",
+    "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+    "emotion": "surprised",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "那边！别露头！",
+    "file": "player_report_06.mp3"
+  },
+  {
+    "group": "buddy_engage",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "angry",
+    "speed": 1.2,
+    "pitch": 0,
+    "text": "发现目标！",
+    "file": "buddy_engage_01.mp3"
+  },
+  {
+    "group": "buddy_engage",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "angry",
+    "speed": 1.2,
+    "pitch": 0,
+    "text": "看到了！左边那个！",
+    "file": "buddy_engage_02.mp3"
+  },
+  {
+    "group": "buddy_engage",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "angry",
+    "speed": 1.2,
+    "pitch": 0,
+    "text": "交火！",
+    "file": "buddy_engage_03.mp3"
+  },
+  {
+    "group": "buddy_engage",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "angry",
+    "speed": 1.2,
+    "pitch": 0,
+    "text": "正在压制！",
+    "file": "buddy_engage_04.mp3"
+  },
+  {
+    "group": "buddy_engage",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "angry",
+    "speed": 1.2,
+    "pitch": 0,
+    "text": "打中了！",
+    "file": "buddy_engage_05.mp3"
+  },
+  {
+    "group": "buddy_engage",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "angry",
+    "speed": 1.2,
+    "pitch": 0,
+    "text": "他在动，要跑了！",
+    "file": "buddy_engage_06.mp3"
+  },
+  {
+    "group": "buddy_hurt",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "sad",
+    "speed": 1.05,
+    "pitch": 1,
+    "text": "我中弹了！",
+    "file": "buddy_hurt_01.mp3"
+  },
+  {
+    "group": "buddy_hurt",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "sad",
+    "speed": 1.05,
+    "pitch": 1,
+    "text": "被打中了！掩护我！",
+    "file": "buddy_hurt_02.mp3"
+  },
+  {
+    "group": "buddy_hurt",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "sad",
+    "speed": 1.05,
+    "pitch": 1,
+    "text": "手臂挨了一下！",
+    "file": "buddy_hurt_03.mp3"
+  },
+  {
+    "group": "buddy_hurt",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "sad",
+    "speed": 1.05,
+    "pitch": 1,
+    "text": "需要火力掩护！",
+    "file": "buddy_hurt_04.mp3"
+  },
+  {
+    "group": "buddy_hurt",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "sad",
+    "speed": 1.05,
+    "pitch": 1,
+    "text": "我快不行了！",
+    "file": "buddy_hurt_05.mp3"
+  },
+  {
+    "group": "buddy_hurt",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "sad",
+    "speed": 1.05,
+    "pitch": 1,
+    "text": "该死，疼死了！",
+    "file": "buddy_hurt_06.mp3"
+  },
+  {
+    "group": "buddy_down",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "sad",
+    "speed": 0.85,
+    "pitch": 2,
+    "text": "我倒了！",
+    "file": "buddy_down_01.mp3"
+  },
+  {
+    "group": "buddy_down",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "sad",
+    "speed": 0.85,
+    "pitch": 2,
+    "text": "别管我！继续推进！",
+    "file": "buddy_down_02.mp3"
+  },
+  {
+    "group": "buddy_down",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "sad",
+    "speed": 0.85,
+    "pitch": 2,
+    "text": "队友已倒下！",
+    "file": "buddy_down_03.mp3"
+  },
+  {
+    "group": "buddy_down",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "sad",
+    "speed": 0.85,
+    "pitch": 2,
+    "text": "快……快来扶我……",
+    "file": "buddy_down_04.mp3"
+  },
+  {
+    "group": "buddy_down",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "sad",
+    "speed": 0.85,
+    "pitch": 2,
+    "text": "别管尸体！往里进！",
+    "file": "buddy_down_05.mp3"
+  },
+  {
+    "group": "buddy_hold",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "neutral",
+    "speed": 0.95,
+    "pitch": -1,
+    "text": "我守着这个门！",
+    "file": "buddy_hold_01.mp3"
+  },
+  {
+    "group": "buddy_hold",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "neutral",
+    "speed": 0.95,
+    "pitch": -1,
+    "text": "这个位置我不动！",
+    "file": "buddy_hold_02.mp3"
+  },
+  {
+    "group": "buddy_hold",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "neutral",
+    "speed": 0.95,
+    "pitch": -1,
+    "text": "我卡住这个角了，安全！",
+    "file": "buddy_hold_03.mp3"
+  },
+  {
+    "group": "buddy_hold",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "neutral",
+    "speed": 0.95,
+    "pitch": -1,
+    "text": "守住入口，别让他们进来！",
+    "file": "buddy_hold_04.mp3"
+  },
+  {
+    "group": "buddy_hold",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "neutral",
+    "speed": 0.95,
+    "pitch": -1,
+    "text": "我这边盯着，你们过去！",
+    "file": "buddy_hold_05.mp3"
+  },
+  {
+    "group": "buddy_ack",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "neutral",
+    "speed": 1.1,
+    "pitch": 0,
+    "text": "收到！",
+    "file": "buddy_ack_01.mp3"
+  },
+  {
+    "group": "buddy_ack",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "neutral",
+    "speed": 1.1,
+    "pitch": 0,
+    "text": "明白！",
+    "file": "buddy_ack_02.mp3"
+  },
+  {
+    "group": "buddy_ack",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "neutral",
+    "speed": 1.1,
+    "pitch": 0,
+    "text": "看到了！",
+    "file": "buddy_ack_03.mp3"
+  },
+  {
+    "group": "buddy_ack",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "neutral",
+    "speed": 1.1,
+    "pitch": 0,
+    "text": "确认！",
+    "file": "buddy_ack_04.mp3"
+  },
+  {
+    "group": "buddy_ack",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "neutral",
+    "speed": 1.1,
+    "pitch": 0,
+    "text": "好的，行动！",
+    "file": "buddy_ack_05.mp3"
+  },
+  {
+    "group": "buddy_ack",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "neutral",
+    "speed": 1.1,
+    "pitch": 0,
+    "text": "收到，正在过来！",
+    "file": "buddy_ack_06.mp3"
+  },
+  {
+    "group": "buddy_ack",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "neutral",
+    "speed": 1.1,
+    "pitch": 0,
+    "text": "知道了！",
+    "file": "buddy_ack_07.mp3"
+  },
+  {
+    "group": "buddy_contact",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "surprised",
+    "speed": 1.2,
+    "pitch": 1,
+    "text": "等等！前面有人！",
+    "file": "buddy_contact_01.mp3"
+  },
+  {
+    "group": "buddy_contact",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "surprised",
+    "speed": 1.2,
+    "pitch": 1,
+    "text": "有情况！",
+    "file": "buddy_contact_02.mp3"
+  },
+  {
+    "group": "buddy_contact",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "surprised",
+    "speed": 1.2,
+    "pitch": 1,
+    "text": "停！发现目标！",
+    "file": "buddy_contact_03.mp3"
+  },
+  {
+    "group": "buddy_contact",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "surprised",
+    "speed": 1.2,
+    "pitch": 1,
+    "text": "我这边有动静！",
+    "file": "buddy_contact_04.mp3"
+  },
+  {
+    "group": "buddy_contact",
+    "speaker": "buddy",
+    "voice_id": "Chinese (Mandarin)_Radio_Host",
+    "emotion": "surprised",
+    "speed": 1.2,
+    "pitch": 1,
+    "text": "有敌人！准备接敌！",
+    "file": "buddy_contact_05.mp3"
+  },
+  {
+    "group": "rifle_engage",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.15,
+    "pitch": 1,
+    "text": "发现他们了！",
+    "file": "rifle_engage_01.mp3"
+  },
+  {
+    "group": "rifle_engage",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.15,
+    "pitch": 1,
+    "text": "有人！有人！",
+    "file": "rifle_engage_02.mp3"
+  },
+  {
+    "group": "rifle_engage",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.15,
+    "pitch": 1,
+    "text": "在那边！开火！",
+    "file": "rifle_engage_03.mp3"
+  },
+  {
+    "group": "rifle_engage",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.15,
+    "pitch": 1,
+    "text": "找到了！",
+    "file": "rifle_engage_04.mp3"
+  },
+  {
+    "group": "rifle_engage",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.15,
+    "pitch": 1,
+    "text": "他们在这儿，别让跑了！",
+    "file": "rifle_engage_05.mp3"
+  },
+  {
+    "group": "rifle_engage",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.15,
+    "pitch": 1,
+    "text": "杀！",
+    "file": "rifle_engage_06.mp3"
+  },
+  {
+    "group": "rifle_suspect",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "neutral",
+    "speed": 0.92,
+    "pitch": 0,
+    "text": "什么动静？",
+    "file": "rifle_suspect_01.mp3"
+  },
+  {
+    "group": "rifle_suspect",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "neutral",
+    "speed": 0.92,
+    "pitch": 0,
+    "text": "有人吗？",
+    "file": "rifle_suspect_02.mp3"
+  },
+  {
+    "group": "rifle_suspect",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "neutral",
+    "speed": 0.92,
+    "pitch": 0,
+    "text": "出来！",
+    "file": "rifle_suspect_03.mp3"
+  },
+  {
+    "group": "rifle_suspect",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "neutral",
+    "speed": 0.92,
+    "pitch": 0,
+    "text": "那边是谁？",
+    "file": "rifle_suspect_04.mp3"
+  },
+  {
+    "group": "rifle_suspect",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "neutral",
+    "speed": 0.92,
+    "pitch": 0,
+    "text": "别躲了，我知道你在那儿！",
+    "file": "rifle_suspect_05.mp3"
+  },
+  {
+    "group": "rifle_flush",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.25,
+    "pitch": 2,
+    "text": "破门！",
+    "file": "rifle_flush_01.mp3"
+  },
+  {
+    "group": "rifle_flush",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.25,
+    "pitch": 2,
+    "text": "准备清房！",
+    "file": "rifle_flush_02.mp3"
+  },
+  {
+    "group": "rifle_flush",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.25,
+    "pitch": 2,
+    "text": "一、二，进！",
+    "file": "rifle_flush_03.mp3"
+  },
+  {
+    "group": "rifle_flush",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.25,
+    "pitch": 2,
+    "text": "我数到三就冲！",
+    "file": "rifle_flush_04.mp3"
+  },
+  {
+    "group": "rifle_flush",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.25,
+    "pitch": 2,
+    "text": "守住门口！",
+    "file": "rifle_flush_05.mp3"
+  },
+  {
+    "group": "rifle_reengage",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.1,
+    "pitch": 1,
+    "text": "还没完呢！",
+    "file": "rifle_reengage_01.mp3"
+  },
+  {
+    "group": "rifle_reengage",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.1,
+    "pitch": 1,
+    "text": "别得意！",
+    "file": "rifle_reengage_02.mp3"
+  },
+  {
+    "group": "rifle_reengage",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.1,
+    "pitch": 1,
+    "text": "我还站着呢！",
+    "file": "rifle_reengage_03.mp3"
+  },
+  {
+    "group": "rifle_reengage",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.1,
+    "pitch": 1,
+    "text": "你打不倒我！",
+    "file": "rifle_reengage_04.mp3"
+  },
+  {
+    "group": "rifle_reengage",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.1,
+    "pitch": 1,
+    "text": "再来！",
+    "file": "rifle_reengage_05.mp3"
+  },
+  {
+    "group": "rifle_mandown",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "sad",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "老张倒了！",
+    "file": "rifle_mandown_01.mp3"
+  },
+  {
+    "group": "rifle_mandown",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "sad",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "他们打伤了我们的人！",
+    "file": "rifle_mandown_02.mp3"
+  },
+  {
+    "group": "rifle_mandown",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "sad",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "掩护我！这有人中弹了！",
+    "file": "rifle_mandown_03.mp3"
+  },
+  {
+    "group": "rifle_mandown",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "sad",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "来个人！这边撑不住了！",
+    "file": "rifle_mandown_04.mp3"
+  },
+  {
+    "group": "rifle_mandown",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "sad",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "他们下死手了！",
+    "file": "rifle_mandown_05.mp3"
+  },
+  {
+    "group": "rifle_mandown",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "sad",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "该死！我这边有人倒了！",
+    "file": "rifle_mandown_06.mp3"
+  },
+  {
+    "group": "rifle_reload",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.2,
+    "pitch": 1,
+    "text": "换弹！",
+    "file": "rifle_reload_01.mp3"
+  },
+  {
+    "group": "rifle_reload",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.2,
+    "pitch": 1,
+    "text": "没子弹了！",
+    "file": "rifle_reload_02.mp3"
+  },
+  {
+    "group": "rifle_reload",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.2,
+    "pitch": 1,
+    "text": "掩护我换弹！",
+    "file": "rifle_reload_03.mp3"
+  },
+  {
+    "group": "rifle_reload",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.2,
+    "pitch": 1,
+    "text": "弹匣空了！",
+    "file": "rifle_reload_04.mp3"
+  },
+  {
+    "group": "rifle_reload",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.2,
+    "pitch": 1,
+    "text": "等我一下，马上好！",
+    "file": "rifle_reload_05.mp3"
+  },
+  {
+    "group": "rifle_flank",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.1,
+    "pitch": 0,
+    "text": "人呢？",
+    "file": "rifle_flank_01.mp3"
+  },
+  {
+    "group": "rifle_flank",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.1,
+    "pitch": 0,
+    "text": "他跑哪去了？",
+    "file": "rifle_flank_02.mp3"
+  },
+  {
+    "group": "rifle_flank",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.1,
+    "pitch": 0,
+    "text": "出来，我知道你在附近！",
+    "file": "rifle_flank_03.mp3"
+  },
+  {
+    "group": "rifle_flank",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.1,
+    "pitch": 0,
+    "text": "搜！他肯定没跑远！",
+    "file": "rifle_flank_04.mp3"
+  },
+  {
+    "group": "rifle_flank",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.1,
+    "pitch": 0,
+    "text": "守住出口！",
+    "file": "rifle_flank_05.mp3"
+  },
+  {
+    "group": "rifle_flank",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.1,
+    "pitch": 0,
+    "text": "散开，别让他跑了！",
+    "file": "rifle_flank_06.mp3"
+  },
+  {
+    "group": "rifle_confirmed",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "打中了！",
+    "file": "rifle_confirmed_01.mp3"
+  },
+  {
+    "group": "rifle_confirmed",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "中弹了，继续火力！",
+    "file": "rifle_confirmed_02.mp3"
+  },
+  {
+    "group": "rifle_confirmed",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "他流血了！",
+    "file": "rifle_confirmed_03.mp3"
+  },
+  {
+    "group": "rifle_confirmed",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "再来一发！",
+    "file": "rifle_confirmed_04.mp3"
+  },
+  {
+    "group": "rifle_confirmed",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.15,
+    "pitch": 2,
+    "text": "别让他跑了！",
+    "file": "rifle_confirmed_05.mp3"
+  },
+  {
+    "group": "rifle_surrender",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "fearful",
+    "speed": 1.1,
+    "pitch": 3,
+    "text": "别开枪！我投降！",
+    "file": "rifle_surrender_01.mp3"
+  },
+  {
+    "group": "rifle_surrender",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "fearful",
+    "speed": 1.1,
+    "pitch": 3,
+    "text": "我投降！别杀我！",
+    "file": "rifle_surrender_02.mp3"
+  },
+  {
+    "group": "rifle_surrender",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "fearful",
+    "speed": 1.1,
+    "pitch": 3,
+    "text": "枪扔了！我投降！",
+    "file": "rifle_surrender_03.mp3"
+  },
+  {
+    "group": "rifle_surrender",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "fearful",
+    "speed": 1.1,
+    "pitch": 3,
+    "text": "够了！我投降！",
+    "file": "rifle_surrender_04.mp3"
+  },
+  {
+    "group": "rifle_surrender",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "fearful",
+    "speed": 1.1,
+    "pitch": 3,
+    "text": "别开枪！我出来！",
+    "file": "rifle_surrender_05.mp3"
+  },
+  {
+    "group": "rifle_surrender",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "fearful",
+    "speed": 1.1,
+    "pitch": 3,
+    "text": "求你了，我投降！",
+    "file": "rifle_surrender_06.mp3"
+  },
+  {
+    "group": "enemy_threat",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "站住！",
+    "file": "enemy_threat_01.mp3"
+  },
+  {
+    "group": "enemy_threat",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "放下枪！",
+    "file": "enemy_threat_02.mp3"
+  },
+  {
+    "group": "enemy_threat",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "你跑不掉了！",
+    "file": "enemy_threat_03.mp3"
+  },
+  {
+    "group": "enemy_threat",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "出来受死！",
+    "file": "enemy_threat_04.mp3"
+  },
+  {
+    "group": "enemy_threat",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "把手举起来！",
+    "file": "enemy_threat_05.mp3"
+  },
+  {
+    "group": "enemy_threat",
+    "speaker": "rifle",
+    "voice_id": "male-qn-badao",
+    "emotion": "angry",
+    "speed": 1.05,
+    "pitch": 0,
+    "text": "别动！",
+    "file": "enemy_threat_06.mp3"
+  },
+  {
+    "group": "rush_engage",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "angry",
+    "speed": 1.35,
+    "pitch": 4,
+    "text": "干掉他们！别让他们喘气！",
+    "file": "rush_engage_01.mp3"
+  },
+  {
+    "group": "rush_engage",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "angry",
+    "speed": 1.35,
+    "pitch": 4,
+    "text": "冲啊！一个都别放跑！",
+    "file": "rush_engage_02.mp3"
+  },
+  {
+    "group": "rush_engage",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "angry",
+    "speed": 1.35,
+    "pitch": 4,
+    "text": "就在那边！快！",
+    "file": "rush_engage_03.mp3"
+  },
+  {
+    "group": "rush_engage",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "angry",
+    "speed": 1.35,
+    "pitch": 4,
+    "text": "打！狠狠打！",
+    "file": "rush_engage_04.mp3"
+  },
+  {
+    "group": "rush_engage",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "angry",
+    "speed": 1.35,
+    "pitch": 4,
+    "text": "别躲了老子看见你了！",
+    "file": "rush_engage_05.mp3"
+  },
+  {
+    "group": "rush_engage",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "angry",
+    "speed": 1.35,
+    "pitch": 4,
+    "text": "兄弟们上！",
+    "file": "rush_engage_06.mp3"
+  },
+  {
+    "group": "rush_flush",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "angry",
+    "speed": 1.4,
+    "pitch": 5,
+    "text": "都跟我上！门我来踹！",
+    "file": "rush_flush_01.mp3"
+  },
+  {
+    "group": "rush_flush",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "angry",
+    "speed": 1.4,
+    "pitch": 5,
+    "text": "让开！我先进！",
+    "file": "rush_flush_02.mp3"
+  },
+  {
+    "group": "rush_flush",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "angry",
+    "speed": 1.4,
+    "pitch": 5,
+    "text": "冲进去再说！",
+    "file": "rush_flush_03.mp3"
+  },
+  {
+    "group": "rush_flush",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "angry",
+    "speed": 1.4,
+    "pitch": 5,
+    "text": "三秒破门，谁都别拦我！",
+    "file": "rush_flush_04.mp3"
+  },
+  {
+    "group": "rush_flush",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "angry",
+    "speed": 1.4,
+    "pitch": 5,
+    "text": "快快快！磨蹭什么！",
+    "file": "rush_flush_05.mp3"
+  },
+  {
+    "group": "rush_flush",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "angry",
+    "speed": 1.4,
+    "pitch": 5,
+    "text": "我第一个进去！",
+    "file": "rush_flush_06.mp3"
+  },
+  {
+    "group": "rush_mandown",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "sad",
+    "speed": 1.3,
+    "pitch": 3,
+    "text": "小李！小李你别死！",
+    "file": "rush_mandown_01.mp3"
+  },
+  {
+    "group": "rush_mandown",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "sad",
+    "speed": 1.3,
+    "pitch": 3,
+    "text": "操！谁打的！",
+    "file": "rush_mandown_02.mp3"
+  },
+  {
+    "group": "rush_mandown",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "sad",
+    "speed": 1.3,
+    "pitch": 3,
+    "text": "我他妈不管了，冲！",
+    "file": "rush_mandown_03.mp3"
+  },
+  {
+    "group": "rush_mandown",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "sad",
+    "speed": 1.3,
+    "pitch": 3,
+    "text": "他们杀了我们的人！都别想走！",
+    "file": "rush_mandown_04.mp3"
+  },
+  {
+    "group": "rush_mandown",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "sad",
+    "speed": 1.3,
+    "pitch": 3,
+    "text": "快撤！不对，冲上去！",
+    "file": "rush_mandown_05.mp3"
+  },
+  {
+    "group": "rush_mandown",
+    "speaker": "rush",
+    "voice_id": "male-qn-qingse",
+    "emotion": "sad",
+    "speed": 1.3,
+    "pitch": 3,
+    "text": "给他报仇！",
+    "file": "rush_mandown_06.mp3"
+  },
+  {
+    "group": "marksman_engage",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.9,
+    "pitch": -4,
+    "text": "目标暴露。",
+    "file": "marksman_engage_01.mp3"
+  },
+  {
+    "group": "marksman_engage",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.9,
+    "pitch": -4,
+    "text": "我这边。",
+    "file": "marksman_engage_02.mp3"
+  },
+  {
+    "group": "marksman_engage",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.9,
+    "pitch": -4,
+    "text": "别动。",
+    "file": "marksman_engage_03.mp3"
+  },
+  {
+    "group": "marksman_engage",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.9,
+    "pitch": -4,
+    "text": "瞄准了。",
+    "file": "marksman_engage_04.mp3"
+  },
+  {
+    "group": "marksman_engage",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.9,
+    "pitch": -4,
+    "text": "别出声。",
+    "file": "marksman_engage_05.mp3"
+  },
+  {
+    "group": "marksman_engage",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.9,
+    "pitch": -4,
+    "text": "就一个。",
+    "file": "marksman_engage_06.mp3"
+  },
+  {
+    "group": "marksman_flush",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.85,
+    "pitch": -4,
+    "text": "准备。",
+    "file": "marksman_flush_01.mp3"
+  },
+  {
+    "group": "marksman_flush",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.85,
+    "pitch": -4,
+    "text": "进。",
+    "file": "marksman_flush_02.mp3"
+  },
+  {
+    "group": "marksman_flush",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.85,
+    "pitch": -4,
+    "text": "守住门口。",
+    "file": "marksman_flush_03.mp3"
+  },
+  {
+    "group": "marksman_flush",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.85,
+    "pitch": -4,
+    "text": "别让他们出来。",
+    "file": "marksman_flush_04.mp3"
+  },
+  {
+    "group": "marksman_flush",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.85,
+    "pitch": -4,
+    "text": "就位。",
+    "file": "marksman_flush_05.mp3"
+  },
+  {
+    "group": "marksman_flush",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.85,
+    "pitch": -4,
+    "text": "看我的。",
+    "file": "marksman_flush_06.mp3"
+  },
+  {
+    "group": "marksman_mandown",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.88,
+    "pitch": -4,
+    "text": "他倒了。",
+    "file": "marksman_mandown_01.mp3"
+  },
+  {
+    "group": "marksman_mandown",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.88,
+    "pitch": -4,
+    "text": "冷静。继续。",
+    "file": "marksman_mandown_02.mp3"
+  },
+  {
+    "group": "marksman_mandown",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.88,
+    "pitch": -4,
+    "text": "换个位置。",
+    "file": "marksman_mandown_03.mp3"
+  },
+  {
+    "group": "marksman_mandown",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.88,
+    "pitch": -4,
+    "text": "别慌。",
+    "file": "marksman_mandown_04.mp3"
+  },
+  {
+    "group": "marksman_mandown",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.88,
+    "pitch": -4,
+    "text": "还剩几个？",
+    "file": "marksman_mandown_05.mp3"
+  },
+  {
+    "group": "marksman_mandown",
+    "speaker": "marksman",
+    "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+    "emotion": "neutral",
+    "speed": 0.88,
+    "pitch": -4,
+    "text": "听我指挥。",
+    "file": "marksman_mandown_06.mp3"
+  },
+  {
+    "group": "hostage_calm",
+    "speaker": "hostage",
+    "voice_id": "male-qn-daxuesheng",
+    "emotion": "fearful",
+    "speed": 0.9,
+    "pitch": 3,
+    "text": "我、我不动……",
+    "file": "hostage_calm_01.mp3"
+  },
+  {
+    "group": "hostage_calm",
+    "speaker": "hostage",
+    "voice_id": "male-qn-daxuesheng",
+    "emotion": "fearful",
+    "speed": 0.9,
+    "pitch": 3,
+    "text": "别杀我……",
+    "file": "hostage_calm_02.mp3"
+  },
+  {
+    "group": "hostage_calm",
+    "speaker": "hostage",
+    "voice_id": "male-qn-daxuesheng",
+    "emotion": "fearful",
+    "speed": 0.9,
+    "pitch": 3,
+    "text": "求求你们……",
+    "file": "hostage_calm_03.mp3"
+  },
+  {
+    "group": "hostage_calm",
+    "speaker": "hostage",
+    "voice_id": "male-qn-daxuesheng",
+    "emotion": "fearful",
+    "speed": 0.9,
+    "pitch": 3,
+    "text": "我趴着，我趴着呢……",
+    "file": "hostage_calm_04.mp3"
+  },
+  {
+    "group": "hostage_calm",
+    "speaker": "hostage",
+    "voice_id": "male-qn-daxuesheng",
+    "emotion": "fearful",
+    "speed": 0.9,
+    "pitch": 3,
+    "text": "我什么都不知道……",
+    "file": "hostage_calm_05.mp3"
+  },
+  {
+    "group": "hostage_calm",
+    "speaker": "hostage",
+    "voice_id": "male-qn-daxuesheng",
+    "emotion": "fearful",
+    "speed": 0.9,
+    "pitch": 3,
+    "text": "别开枪，我投降……",
+    "file": "hostage_calm_06.mp3"
+  },
+  {
+    "group": "hostage_hurt",
+    "speaker": "hostage",
+    "voice_id": "male-qn-daxuesheng",
+    "emotion": "fearful",
+    "speed": 1.25,
+    "pitch": 5,
+    "text": "啊——！",
+    "file": "hostage_hurt_01.mp3"
+  },
+  {
+    "group": "hostage_hurt",
+    "speaker": "hostage",
+    "voice_id": "male-qn-daxuesheng",
+    "emotion": "fearful",
+    "speed": 1.25,
+    "pitch": 5,
+    "text": "救命！有人打中我了！",
+    "file": "hostage_hurt_02.mp3"
+  },
+  {
+    "group": "hostage_hurt",
+    "speaker": "hostage",
+    "voice_id": "male-qn-daxuesheng",
+    "emotion": "fearful",
+    "speed": 1.25,
+    "pitch": 5,
+    "text": "别、别开枪！",
+    "file": "hostage_hurt_03.mp3"
+  },
+  {
+    "group": "hostage_hurt",
+    "speaker": "hostage",
+    "voice_id": "male-qn-daxuesheng",
+    "emotion": "fearful",
+    "speed": 1.25,
+    "pitch": 5,
+    "text": "我不想死……",
+    "file": "hostage_hurt_04.mp3"
+  },
+  {
+    "group": "hostage_hurt",
+    "speaker": "hostage",
+    "voice_id": "male-qn-daxuesheng",
+    "emotion": "fearful",
+    "speed": 1.25,
+    "pitch": 5,
+    "text": "有人吗！救救我！",
+    "file": "hostage_hurt_05.mp3"
+  },
+  {
+    "group": "hostage_hurt",
+    "speaker": "hostage",
+    "voice_id": "male-qn-daxuesheng",
+    "emotion": "fearful",
+    "speed": 1.25,
+    "pitch": 5,
+    "text": "别打了！",
+    "file": "hostage_hurt_06.mp3"
+  }
+]

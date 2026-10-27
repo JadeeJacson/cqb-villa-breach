@@ -55,6 +55,14 @@ static var unstuck_runs := 0
 const HOLD_SWEEP_DEG := 55.0
 const HOLD_SWEEP_RATE := 0.5    # 相位 rad/s：一个来回约 12.6s，比玩家换弹（2.0s）慢得多，看着是"守着"不是"张望"
 
+## 队友的台词（语音包分组，名字与 assets/voice/manifest.json 的 group 一致）。
+## 合成兜底键与分组同名，只有 buddy_contact 例外 —— 它原来的合成键是 voice_contact。
+const VOICE_CONTACT := "buddy_contact"
+
+## 队友说一句话：走语音包真人台词，没装语音包就退回合成音。
+func _say(group: String, vol_db: float, fallback: String = "") -> void:
+    AudioManager.play_voice_2d(group, vol_db, fallback if fallback != "" else group)
+
 ## 待命/占区时"看见但不打"的那条半径（原来是写在 HOLD 分支里的字面量 18.0，
 ## 现在占区要共用同一个数，就得起个名字并把口径写清楚）。
 const ENGAGE_R_STANDOFF := 18.0
@@ -587,13 +595,13 @@ func command_cuff_sweep() -> void:
     _cuffee = candidate
     if _cuffee == null:
         # 场上没有可铐的人：命令不成立，别让他"接了一个空活"站在原地显得坏了
-        AudioManager.play_2d("buddy_hold", -10.0)
+        _say("buddy_hold", -10.0)
         return
     _cuff_left = CUFF_TRIP_TIMEOUT
     _cuff_hold = 0.0
     order = Order.CUFF
     _acknowledge_player(false)
-    AudioManager.play_2d("buddy_ack", -8.0, 1.15)
+    _say("buddy_ack", -8.0)
 
 
 ## 这一轮里的下一个目标：还在举手的、离玩家 ≤ leash 的、玩家自己没在按的，按离他最近挑。
@@ -710,7 +718,7 @@ func command_hold_area() -> void:
     order = Order.SECTOR
     _acknowledge_player(false)
     _hold_phase = 0.0
-    AudioManager.play_2d("buddy_hold", -6.0)
+    _say("buddy_hold", -6.0)
 
 
 ## 每帧的时间账：到点就重评观察点。**只算不走路** —— 走路在 `_sector_hold()` 里，
@@ -850,7 +858,7 @@ func command_breach(d: Door) -> void:
     _kick_cd = 0.0
     order = Order.BREACH
     _acknowledge_player(false)
-    AudioManager.play_2d("buddy_ack", -8.0, 1.1)
+    _say("buddy_ack", -8.0)
 
 
 ## 标准程序：先开一条缝，等缝到位再把闪光弹从缝里丢进去，然后才进人。
@@ -870,7 +878,7 @@ func command_crack_flash(d: Door) -> void:
     _cmd_wait = CMD_WAIT_FLASH
     order = Order.CRACK_FLASH
     _acknowledge_player(false)
-    AudioManager.play_2d("buddy_ack", -8.0, 1.2)
+    _say("buddy_ack", -8.0)
 
 
 ## 朝门后扔手雷：同样先开缝，丢的是破片弹。破片弹会杀人，所以人质离落点太近就拒绝
@@ -891,7 +899,7 @@ func command_frag(d: Door) -> void:
     _cmd_wait = CMD_WAIT_FLASH
     order = Order.THROW_FRAG
     _acknowledge_player(false)
-    AudioManager.play_2d("buddy_ack", -8.0, 1.0)
+    _say("buddy_ack", -8.0)
 
 
 func _finish_cmd(phase := "completed", reason := "") -> void:
@@ -978,7 +986,7 @@ func _toss_through(d: Door, kind: String) -> bool:
     projectile_released.emit(t)
     AudioManager.play_3d("reload_click", global_position, -12.0, 1.3, 12.0)
     # 撒手前先喊一声：队友、玩家、敌人都该有这个反应窗
-    AudioManager.play_3d("voice_contact", global_position, -6.0, randf_range(0.95, 1.05), 22.0)
+    AudioManager.play_voice_3d(VOICE_CONTACT, global_position, -6.0, 22.0, "voice_contact")
     SoundBus.ping(global_position, SoundBus.SHOUT, 0.7, self)
     return true
 
@@ -1154,7 +1162,7 @@ func _tick_firing(_delta: float) -> void:
         _fire_cooldown = 0.0
         if not _shouted_engage:
             _shouted_engage = true
-            AudioManager.play_2d("buddy_engage", -6.0)
+            _say("buddy_engage", -6.0)
         return
     _fire_one_shot()
     _mag -= 1
@@ -1227,7 +1235,7 @@ func damage(amount: float, from_pos: Vector3) -> void:
     # 转身面向受击方向
     var to := from_pos - global_position
     rotation.y = atan2(to.x, to.z) + PI
-    AudioManager.play_2d("buddy_hurt", -8.0)
+    _say("buddy_hurt", -8.0)
 
 
 ## 血打空不是当场牺牲：先躺在地上呼救，来不来得及救看玩家
@@ -1250,7 +1258,7 @@ func _go_down() -> void:
     # 判定层**留着**：躺在地上的他也得挡住门板（Door.doorway_occupied 靠这一层拒绝关门），
     # 不再被敌人当目标由 enemy.gd 的 _is_downed 负责；玩家打到他按流血加速惩罚
     velocity = Vector3(0.0, falling_y, 0.0)
-    AudioManager.play_2d("buddy_down", -4.0)
+    _say("buddy_down", -4.0)
     _fall()
 
 
@@ -1259,7 +1267,7 @@ func _tick_downed(delta: float) -> void:
     _help_timer -= delta
     if _help_timer <= 0.0:
         _help_timer = DOWNED_SHOUT
-        AudioManager.play_2d("buddy_hurt", -5.0)
+        _say("buddy_hurt", -5.0)
     if bleed_left <= 0.0:
         _die()
 
@@ -1288,7 +1296,7 @@ func revive() -> void:
     _nav.velocity = Vector3.ZERO
     collision_layer = 2
     collision_mask = 1 | 4 | 8
-    AudioManager.play_2d("buddy_ack", -6.0)
+    _say("buddy_ack", -6.0)
     _rig.set_pose_named("relaxed")
     if is_instance_valid(_body_pose_tween):_body_pose_tween.kill()
     var tw := create_tween()
@@ -1311,7 +1319,7 @@ func _die() -> void:
     collision_layer = 0
     collision_mask = 0
     velocity = Vector3.ZERO
-    AudioManager.play_2d("buddy_down", -4.0)
+    _say("buddy_down", -4.0)
     if not presented:_fall()
 
 
@@ -1353,7 +1361,9 @@ func set_order(o: int) -> void:
         _hold_face = rotation.y
         _hold_phase = 0.0
     _shouted_engage = false
-    AudioManager.play_2d("buddy_ack" if order == Order.FOLLOW else "buddy_hold", -6.0)
+    # 跟随回一句「收到」，待命回一句「我守着」—— 合成兜底键与分组同名
+    var grp := "buddy_ack" if order == Order.FOLLOW else "buddy_hold"
+    _say(grp, -6.0)
     _update_order_label()
 
 

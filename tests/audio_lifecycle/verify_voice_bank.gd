@@ -1,0 +1,167 @@
+extends Node3D
+## 语音包（assets/voice）接入契约。
+##
+## 这套件守三件事：
+## ① **表与磁盘对得上** —— audio_manager.gd 的 VOICE_GROUPS 是明写的，
+##    磁盘上的 mp3 是真源；两边一旦漂移（改了条数没改表、或扔进来一个没登记的文件）
+##    这里必须红。语音包作者是按 manifest.json 出的 27 组 155 条，数字写死做哨兵。
+## ② **每个角色喊的每一句都喊得出来** —— enemy/buddy/player/hostage 用到的分组
+##    必须都在包里，且分组名不能拼错（拼错 → 那句台词永远静默，运行时看不出来）。
+## ③ **没有语音包也不能变哑** —— 分组缺失时走合成兜底，兜底键必须在合成音表里；
+##    而且没有兜底时要真的安静（不凭空多出一声哔）。
+##
+## 完成标记：[VOICE-BANK] checks=N failed=N
+
+const VOICE_DIR := "res://assets/voice"
+
+var checks := 0
+var failed := 0
+
+func check(ok: bool, label: String) -> void:
+    checks += 1
+    if not ok:
+        failed += 1
+        print("[FAIL] " + label)
+    else:
+        print("  OK   " + label)
+
+
+func _ready() -> void:
+    _run.call_deferred()
+
+
+func _run() -> void:
+    # ---------- ① 表 ↔ 磁盘 ----------
+    var groups: Dictionary = AudioManager.VOICE_GROUPS
+    check(groups.size() == 27, "voice pack has 27 groups (manifest.json)")
+    var declared_total := 0
+    for g: String in groups.keys():
+        declared_total += int(groups[g])
+    check(declared_total == 155, "voice pack declares 155 lines total")
+
+    var dir := DirAccess.open(VOICE_DIR)
+    check(dir != null, "voice directory is reachable at " + VOICE_DIR)
+    var on_disk := {}
+    if dir != null:
+        for f in dir.get_files():
+            if f.ends_with(".mp3"):
+                on_disk[f] = true
+    check(on_disk.size() == 155, "155 mp3 files on disk (got %d)" % on_disk.size())
+
+    for g: String in groups.keys():
+        var n := int(groups[g])
+        var missing := ""
+        for i in range(1, n + 1):
+            var f := "%s_%02d.mp3" % [g, i]
+            if not on_disk.has(f):
+                missing = f
+                break
+        check(missing == "", "group '%s' files %d..%d all present%s" % [g, 1, n, "" if missing == "" else " (missing " + missing + ")"])
+
+    # 反向：磁盘上不许有没登记的文件（登记漏了 = 那一组永远不会被播到）
+    var orphan := ""
+    for f: String in on_disk.keys():
+        var stem := f.get_basename()
+        var cut := stem.rfind("_")
+        if cut <= 0 or not stem.substr(cut + 1).is_valid_int():
+            orphan = f
+            break
+        var g2 := stem.substr(0, cut)
+        if not groups.has(g2):
+            orphan = f
+            break
+    check(orphan == "", "every mp3 on disk belongs to a declared group%s" % ("" if orphan == "" else " (orphan " + orphan + ")"))
+
+    # ---------- ② 每一组都真的能取到 ----------
+    for g: String in groups.keys():
+        check(AudioManager.has_voice_group(g), "group '%s' loads at least one line" % g)
+        var s := AudioManager.voice_stream(g)
+        check(s is AudioStreamMP3, "group '%s' resolves to an imported AudioStreamMP3" % g)
+
+    # 随机挑选：同一个组连取多次不能永远是同一条
+    var seen := {}
+    for i in 40:
+        var s := AudioManager.voice_stream("rifle_engage")
+        if s != null:
+            seen[s.get_instance_id()] = true
+    check(seen.size() > 1, "voice lines are picked at random inside a group (%d distinct in 40 draws)" % seen.size())
+
+    # ---------- ③ 角色侧接线 ----------
+    for kind: int in Enemy.VOICE_GROUP.keys():
+        var per: Dictionary = Enemy.VOICE_GROUP[kind]
+        for semantic: String in per.keys():
+            var g := String(per[semantic])
+            check(g == "" or groups.has(g), "enemy kind %d semantic '%s' -> known group '%s'" % [kind, semantic, g])
+    for semantic: String in Enemy.VOICE_FALLBACK.keys():
+        var key := String(Enemy.VOICE_FALLBACK[semantic])
+        check(key == "" or AudioManager.has_key(key), "enemy semantic '%s' fallback key '%s' exists in the synth bank" % [semantic, key])
+
+    for g in ["buddy_engage", "buddy_hurt", "buddy_down", "buddy_hold", "buddy_ack", "buddy_contact"]:
+        check(groups.has(g), "buddy uses existing group '%s'" % g)
+    for g in ["player_threat", "player_order", "player_report"]:
+        check(groups.has(g), "player uses existing group '%s'" % g)
+    for g in ["hostage_calm", "hostage_hurt"]:
+        check(groups.has(g), "hostage uses existing group '%s'" % g)
+
+    # ---------- ④ 兜底路径 ----------
+    AudioManager.play_voice_2d("no_such_group", -6.0, "voice_contact")
+    check(AudioManager._ui_player.stream != null, "missing group falls back to the synth bank line")
+    AudioManager.stop_all()
+    await get_tree().process_frame
+    AudioManager.play_voice_2d("no_such_group", -6.0, "")
+    check(AudioManager._ui_player.stream == null, "missing group without fallback stays silent")
+    AudioManager.play_voice_2d("", -6.0, "voice_contact")
+    check(AudioManager._ui_player.stream != null, "empty group still falls back")
+    AudioManager.stop_all()
+
+    # ---------- ⑤ 2D 语音池：台词不能全挤在一个播放器上 ----------
+    check(AudioManager._voice_players.size() == AudioManager.VOICE_POOL, "2D voice pool has VOICE_POOL players")
+    var ids := {}
+    for i in 3:
+        ids[AudioManager._take_voice_player().get_instance_id()] = true
+    check(ids.size() >= 2, "concurrent lines use different pool players (%d distinct of 3)" % ids.size())
+
+    # ---------- ⑥ 3D 语音走的是真人采样 ----------
+    AudioManager.play_voice_3d("rifle_engage", Vector3.ZERO, -6.0, 26.0, "voice_contact")
+    var players := get_tree().get_nodes_in_group("sfx_players")
+    var voiced := 0
+    for p in players:
+        if p is AudioStreamPlayer3D and (p as AudioStreamPlayer3D).stream is AudioStreamMP3:
+            voiced += 1
+    check(voiced == 1, "3D voice creates one spatial player carrying an mp3 (got %d)" % voiced)
+
+    # ---------- ⑦ 敌人接线端到端：真的 Enemy 喊出来就该是真人采样 ----------
+    # RIFLE 的「接敌」有专属台词 → mp3
+    var foe := Enemy.new()
+    foe.kind = Enemy.Kind.RIFLE
+    foe._say("contact", Vector3.ZERO, -6.0, 26.0)
+    await get_tree().process_frame
+    var mp3_count := 0
+    var wav_count := 0
+    for p in get_tree().get_nodes_in_group("sfx_players"):
+        if p is AudioStreamPlayer3D:
+            if (p as AudioStreamPlayer3D).stream is AudioStreamMP3:
+                mp3_count += 1
+            elif (p as AudioStreamPlayer3D).stream is AudioStreamWAV:
+                wav_count += 1
+    check(mp3_count == 2 and wav_count == 0, "RIFLE contact line is a real mp3 (mp3=%d wav=%d)" % [mp3_count, wav_count])
+
+    # RUSH 没有「接敌」这句（留白）→ 退回合成哔声，而不是硬套 RIFLE 的嗓子
+    foe.kind = Enemy.Kind.RUSH
+    foe._say("contact", Vector3.ZERO, -6.0, 26.0)
+    await get_tree().process_frame
+    mp3_count = 0
+    wav_count = 0
+    for p in get_tree().get_nodes_in_group("sfx_players"):
+        if p is AudioStreamPlayer3D:
+            if (p as AudioStreamPlayer3D).stream is AudioStreamMP3:
+                mp3_count += 1
+            elif (p as AudioStreamPlayer3D).stream is AudioStreamWAV:
+                wav_count += 1
+    check(mp3_count == 2 and wav_count == 1, "RUSH contact line stays on the synth fallback (mp3=%d wav=%d)" % [mp3_count, wav_count])
+    foe.free()
+
+    AudioManager.stop_all()
+    await get_tree().process_frame
+    print("[VOICE-BANK] checks=%d failed=%d" % [checks, failed])
+    get_tree().quit(1 if failed else 0)

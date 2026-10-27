@@ -86,7 +86,9 @@ func _tick_exec(delta: float) -> void:
                     # 前摇面向玩家（威慑演出），喊一声 —— 声音就是给玩家的公平窗口
                     _face_pos = _player.global_position
                     _face_timer = EXEC_WINDUP + 0.3
-                    AudioManager.play_3d("voice_contact", global_position, -5.0, 0.82, 30.0)
+                    # 威胁语义：RIFLE 嗓子喊的是「站住！别动！」（语音包 enemy_threat）。
+                    # 兜底必须留声音：这一声是处决前摇的公平窗口，缺了就等于偷偷处决。
+                    _say("threat", global_position, -5.0, 30.0, "voice_contact")
                     SoundBus.ping(global_position, SoundBus.SHOUT, 1.0, self)
         1, 2:
             # 前摇/倒计时共用推进骨架（纯函数），中断/走穿的处理在这里落地

@@ -338,6 +338,9 @@ func rescue() -> void:
     _rig.rescue_hostage()
     _rig.set_pose_named("relaxed")
     AudioManager.play_3d("reload_click", global_position, -6.0, randf_range(0.9, 1.1))
+    # 人质被安抚：被割开束带时的一句「别杀我……」（语音包 hostage_calm）。
+    # 合成兜底仍是队友那声确认音 —— 到场/解救都得有个反馈。
+    AudioManager.play_voice_3d("hostage_calm", global_position, -8.0, 12.0, "buddy_ack")
     EventBus.hostage_rescued.emit(self)
 
 
@@ -356,7 +359,8 @@ func take_damage(amount: float, is_head: bool, _from: Vector3,
     if state != State.TIED:
         return
     hp -= amount
-    AudioManager.play_3d("voice_man_down", global_position, -3.0, 1.45, 24.0)
+    # 人质被误伤：语音包 hostage_hurt（"啊——！""救命！有人打中我了！"）
+    AudioManager.play_voice_3d("hostage_hurt", global_position, -3.0, 24.0, "voice_man_down")
     if would_die(hp, is_head):
         _die(is_head,_part,_from,impact)
 
