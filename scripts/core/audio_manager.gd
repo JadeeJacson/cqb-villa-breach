@@ -16,6 +16,14 @@ var reverb: Node = null
 var _bank: Dictionary = {}
 var _ui_player: AudioStreamPlayer
 var _wind_player: AudioStreamPlayer
+## 环境音层次（S6-x）：风只是屋外的底——屋里要有电器嗡鸣的底噪，
+## 雨夜要有雨，黑夜里屋外要有虫鸣，黑透了的房子里要有挂钟和电流滋响。
+var _room_player: AudioStreamPlayer      # 室内底噪循环（进门淡入、出门淡出）
+var _rain_player: AudioStreamPlayer      # 雨夜循环层（室外满量、室内闷）
+var _amb_acc := 0.0                      # 0.25s 一步（与 RoomReverb 的分类节拍同拍）
+var _stinger_clock := 0.0                # 一次性环境点缀的调度钟
+var _stinger_next := 5.0
+var _tick_acc := 0.0                     # 挂钟走自己的 1Hz 拍子
 # Weak references observe native audio-thread retirement without keeping playback alive.
 var _playback_refs: Dictionary = {}
 var _draining := false
@@ -109,7 +117,7 @@ func stop_all(also_ambient: bool = true) -> int:
         pl.queue_free()
     if not also_ambient:
         return n
-    for amb: AudioStreamPlayer in [_ui_player, _wind_player]:
+    for amb: AudioStreamPlayer in [_ui_player, _wind_player, _room_player, _rain_player]:
         if is_instance_valid(amb):
             _remember_playback(amb)
             if amb.is_playing():
@@ -154,15 +162,37 @@ func start_ambient() -> void:
     add_child(_wind_player)
     _wind_player.play()
     _remember_playback(_wind_player)
+    _start_layer(_room_player, "room_tone", -60.0)
+    if GameState.level_variant == 2:      # 雨夜才有雨层
+        _start_layer(_rain_player, "rain", -60.0)
+
+
+## 循环层的公共起法：声音很轻地从 -60dB 起步，由 _ambient_tick 按室内外淡到工作音量
+func _start_layer(slot: AudioStreamPlayer, key: String, db: float) -> void:
+    if not _bank.has(key) or (slot != null and is_instance_valid(slot)):
+        return
+    var p := AudioStreamPlayer.new()
+    p.stream = _bank[key]
+    p.volume_db = db
+    add_child(p)
+    p.play()
+    _remember_playback(p)
+    if key == "room_tone":
+        _room_player = p
+    elif key == "rain":
+        _rain_player = p
 
 
 func stop_ambient() -> void:
-    if _wind_player != null and is_instance_valid(_wind_player):
-        _remember_playback(_wind_player)
-        _wind_player.stop()
-        _wind_player.stream = null
-        _wind_player.queue_free()
+    for p in [_wind_player, _room_player, _rain_player]:
+        if p != null and is_instance_valid(p):
+            _remember_playback(p)
+            p.stop()
+            p.stream = null
+            p.queue_free()
     _wind_player = null
+    _room_player = null
+    _rain_player = null
 
 
 # Godot4.7.2 stop_playback_stream schedules FADE_OUT_TO_DELETION; the
@@ -186,6 +216,81 @@ func _process(_delta: float) -> void:
     for player in get_tree().get_nodes_in_group("sfx_players"):
         _remember_playback(player)
     pending_playback_count()
+    _ambient_tick(_delta)
+
+
+# ============================================================
+#  环境音层次：循环层的室内外交替 + 一次性点缀
+# ============================================================
+#
+# 层次从外到内四层：风（屋外底）→ 雨（雨夜室外）→ 室内底噪（电器/通风）
+# → 点缀（虫鸣/犬吠/挂钟/停电电流声）。全部程序合成、音量都压在游戏音效之下，
+# 听感标定是 G2（制作人实听）的活儿，这里只负责把层次摆对。
+
+const AMB_TICK := 0.25
+
+func _indoorness() -> float:
+    if reverb == null or not is_instance_valid(reverb):
+        return 0.0
+    match String(reverb.preset_name):
+        "outdoor":
+            return 0.0
+        "corridor":
+            return 0.5
+        _:
+            return 1.0
+
+
+func _ambient_tick(delta: float) -> void:
+    if _wind_player == null or not is_instance_valid(_wind_player):
+        return
+    _amb_acc += delta
+    if _amb_acc < AMB_TICK:
+        return
+    _amb_acc = 0.0
+    var indoor := _indoorness()
+    if _room_player != null and is_instance_valid(_room_player):
+        _room_player.volume_db = lerpf(-52.0, -26.0, indoor)
+    _wind_player.volume_db = lerpf(-12.0, -22.0, indoor)   # 进门：风被墙闷下去
+    if _rain_player != null and is_instance_valid(_rain_player):
+        _rain_player.volume_db = lerpf(-13.0, -31.0, indoor)
+    _stinger_clock += AMB_TICK
+    if _stinger_clock >= _stinger_next:
+        _stinger_clock = 0.0
+        _stinger_next = randf_range(4.0, 11.0)
+        _fire_stinger(indoor)
+    _tick_acc += AMB_TICK
+    if _tick_acc >= 1.0:
+        _tick_acc = 0.0
+        if indoor > 0.65:
+            play_3d("clock_tick", _around_listener(2.5, 5.0), -30.0, randf_range(0.95, 1.05), 9.0)
+
+
+## 玩家周边随机一个水平方位的点：点缀音没有真实挂点，给个可信的方向和距离
+func _around_listener(min_r: float, max_r: float) -> Vector3:
+    var pl := get_tree().get_first_node_in_group("player") as Node3D
+    if pl == null:
+        return Vector3.ZERO
+    var ang := randf() * TAU
+    var r := randf_range(min_r, max_r)
+    return pl.global_position + Vector3(cos(ang) * r, 0.0, sin(ang) * r)
+
+
+func _fire_stinger(indoor: float) -> void:
+    if get_tree().get_first_node_in_group("player") == null:
+        return            # 主菜单/结算没有听者，不点缀
+    var v := GameState.level_variant
+    if v == 0 and indoor < 0.4:
+        # 夜里屋外：虫鸣两声一撮
+        play_3d("cricket", _around_listener(6.0, 14.0), -16.0, randf_range(0.85, 1.2), 30.0)
+        return
+    if indoor < 0.3 and randf() < 0.25:
+        # 远处的狗：稀有，只在屋外听见
+        play_3d("dog_bark", _around_listener(15.0, 28.0), -10.0, randf_range(0.85, 1.05), 45.0)
+        return
+    if v == 3 and indoor > 0.5 and randf() < 0.5:
+        # 停电模式：黑房子里偶尔一记电流滋响
+        play_3d("power_fizz", _around_listener(4.0, 10.0), -18.0, randf_range(0.9, 1.1), 18.0)
 
 
 func drain_playbacks(timeout_ms: int = 1000) -> bool:
@@ -633,3 +738,36 @@ func _build_bank() -> void:
     _bank["ui_click"] = _make_stream(_tone(0.03, 950.0, 90.0, 0.25))
     # --- 环境 ---
     _bank["wind"] = _make_stream(_brown(4.0, 320.0, 0.0, 0.35), true)
+    # --- 环境音层次（S6-x）：屋里/雨夜/黑夜得有自己的声音，不能全屋只有风 ---
+    # 室内底噪：电网 50/100Hz 哼鸣（4s 整周期截断保证循环无缝）+ 低通风噪。进门淡入。
+    _bank["room_tone"] = _make_stream(_mix([
+        _tone(4.0, 50.0, 0.0, 0.30),
+        _tone(4.0, 100.0, 0.0, 0.12),
+        _brown(4.0, 240.0, 0.0, 0.10),
+    ]), true)
+    # 雨夜雨层：持续的高频雨点群 + 远处低频隆隆。室外满量、进门闷下去（tick 里按室内外交替）。
+    _bank["rain"] = _make_stream(_mix([
+        _noise(4.0, 6000.0, 0.0, 0.20, 700.0),
+        _brown(4.0, 400.0, 0.0, 0.14),
+    ]), true)
+    # 虫鸣：夜里屋外的两声短促高频颤音
+    _bank["cricket"] = _make_stream(_mix([
+        _tone(0.09, 4200.0, 6.0, 0.20, -1.0, 260.0),
+        _delayed(_tone(0.09, 4200.0, 6.0, 0.16, -1.0, 260.0), 0.16),
+    ]))
+    # 远处的狗：两声低哑 + 一点噪声质感
+    _bank["dog_bark"] = _make_stream(_mix([
+        _tone(0.16, 240.0, 9.0, 0.7, 130.0),
+        _delayed(_tone(0.14, 210.0, 10.0, 0.55, 120.0), 0.28),
+        _noise(0.05, 1800.0, 30.0, 0.2, 300.0),
+    ]))
+    # 挂钟：屋里常客，很轻（1Hz 拍子单独调度，不跟点缀钟抢）
+    _bank["clock_tick"] = _make_stream(_mix([
+        _tone(0.03, 1250.0, 90.0, 0.5),
+        _noise(0.015, 6000.0, 160.0, 0.25, 2000.0),
+    ]))
+    # 停电的电流滋响：黑房子里偶尔一记，配坏灯闪烁那套视觉
+    _bank["power_fizz"] = _make_stream(_mix([
+        _noise(0.22, 5000.0, 9.0, 0.30, 900.0),
+        _tone(0.18, 118.0, 6.0, 0.22, -1.0, 20.0),
+    ]))

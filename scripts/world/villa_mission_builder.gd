@@ -52,6 +52,10 @@ static func initialize(root: Node3D) -> Dictionary:
     if not blackout.is_empty():
         if not bool(blackout.ok):return {"ok":false,"error":String(blackout.error)}
         root.set_meta("villa_blackout",blackout)
+    # 可破坏小件：素材库 vendored 模型摆上台面（manifest 强校验，失败即建图失败）
+    var props: Dictionary=preload("res://scripts/world/villa_breakable_props.gd").apply(root)
+    if not bool(props.ok):return {"ok":false,"error":String(props.error)}
+    root.set_meta("villa_breakable_props",props)
     return {"ok":true}
 static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary={}) -> int:
     var spec: Dictionary=root.get_meta("villa_mission_spec")
