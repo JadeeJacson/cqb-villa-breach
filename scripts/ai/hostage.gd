@@ -340,7 +340,8 @@ func rescue() -> void:
     AudioManager.play_3d("reload_click", global_position, -6.0, randf_range(0.9, 1.1))
     # 人质被安抚：被割开束带时的一句「别杀我……」（语音包 hostage_calm）。
     # 合成兜底仍是队友那声确认音 —— 到场/解救都得有个反馈。
-    AudioManager.play_voice_3d("hostage_calm", global_position, -8.0, 12.0, "buddy_ack")
+    AudioManager.play_voice_3d("hostage_calm", global_position, -8.0, 12.0, "buddy_ack",
+        {"priority": 1})
     EventBus.hostage_rescued.emit(self)
 
 
@@ -360,7 +361,9 @@ func take_damage(amount: float, is_head: bool, _from: Vector3,
         return
     hp -= amount
     # 人质被误伤：语音包 hostage_hurt（"啊——！""救命！有人打中我了！"）
-    AudioManager.play_voice_3d("hostage_hurt", global_position, -3.0, 24.0, "voice_man_down")
+    # 优先级 2：惨叫是"你打错人了"的即时反馈，不能被一串杂音埋掉。
+    AudioManager.play_voice_3d("hostage_hurt", global_position, -3.0, 24.0, "voice_man_down",
+        {"priority": 2})
     if would_die(hp, is_head):
         _die(is_head,_part,_from,impact)
 

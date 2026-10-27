@@ -60,8 +60,10 @@ const HOLD_SWEEP_RATE := 0.5    # 相位 rad/s：一个来回约 12.6s，比玩�
 const VOICE_CONTACT := "buddy_contact"
 
 ## 队友说一句话：走语音包真人台词，没装语音包就退回合成音。
+## source 传自己的 instance_id：他不会在冷却期内一句接一句地聒噪。
 func _say(group: String, vol_db: float, fallback: String = "") -> void:
-    AudioManager.play_voice_2d(group, vol_db, fallback if fallback != "" else group)
+    AudioManager.play_voice_2d(group, vol_db, fallback if fallback != "" else group,
+        {"priority": 1, "source": get_instance_id()})
 
 ## 待命/占区时"看见但不打"的那条半径（原来是写在 HOLD 分支里的字面量 18.0，
 ## 现在占区要共用同一个数，就得起个名字并把口径写清楚）。
@@ -986,7 +988,8 @@ func _toss_through(d: Door, kind: String) -> bool:
     projectile_released.emit(t)
     AudioManager.play_3d("reload_click", global_position, -12.0, 1.3, 12.0)
     # 撒手前先喊一声：队友、玩家、敌人都该有这个反应窗
-    AudioManager.play_voice_3d(VOICE_CONTACT, global_position, -6.0, 22.0, "voice_contact")
+    AudioManager.play_voice_3d(VOICE_CONTACT, global_position, -6.0, 22.0, "voice_contact",
+        {"priority": 2, "source": get_instance_id()})
     SoundBus.ping(global_position, SoundBus.SHOUT, 0.7, self)
     return true
 

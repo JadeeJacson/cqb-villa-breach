@@ -37,6 +37,39 @@ AudioManager.play_voice_2d("buddy_ack", -8.0, "buddy_ack")   # 语音包（真�
 **音高不二次叠加**：语音包自带 RUSH 高音高、MARKSMAN 低音高，语速也烘在 mp3 里，
 所以真人语音一律按 pitch 1.0 播；`KIND_CFG[kind]["voice_pitch"]` 只作用于**合成兜底**那条哔声。
 
+## 多个敌人同时说话怎么办（仲裁层）
+
+**问题**：一次交火里 8 个敌人会同时触发「发现目标」，紧接着又是「开火威胁」，
+再叠上换弹、搜索、命中 —— 十几秒里能有二十来句台词。全叠在一起谁都听不清，
+玩家只会得到「那边很吵」，而不是「那边有几个人在喊」。
+
+**做法**：`scripts/core/voice_director.gd` 是一层仲裁，只回答三件事：
+**这句要不要说、什么时候说、谁先说**。真正播出去还是 `AudioManager` 的活。
+
+| 规则 | 常量 | 作用 |
+| --- | --- | --- |
+| **一句一句来** | `MIN_GAP = 0.45s` | 八个敌人同时喊，喊成**参差**的一串，不是一坨。这就是「参差」的落点 |
+| **同时最多几句** | `MAX_CONCURRENT = 3` | 在说的台词不超过 3 条，其余排队 |
+| **队列上限** | `QUEUE_MAX = 6` | 排队的不超过 6 条，多的直接丢（不无限堆积） |
+| **同一个人不连着说** | `SOURCE_COOLDOWN = 3.0s` | 一个敌人不会在冷却期内连喊两句 |
+| **同一组不重复** | `GROUP_COOLDOWN = 2.0s` | 「换弹！换弹！换弹！」最烦人；八个敌人喊同一句也只放一句出去 |
+| **关键台词不等** | 优先级 3 | 破门前摇、投降、处决预告 —— **立即播**，不进队列、不受冷却。这类错过了就是不公平 |
+| **队列满了先丢 chatter** | 优先级 1 | 换弹/搜索/命中这类先被丢；新的那条比队列里所有都低 → 直接丢新的 |
+| **听不见的不占预算** | — | 超出 `max_dist` 的喊声直接丢：它本来也听不见，还稀释了真正该听的那些 |
+| **说话者没了就不说了** | — | 排到一半时那个敌人已经被回收 → 这句丢掉。死人不会还在喊，mission 结束后的残留台词也不该飘到结算画面 |
+
+优先级按语义配在 `enemy.gd` 的 `VOICE_PRIORITY`：
+
+- **3（关键，立即播）**：`flush`（破门前摇）、`surrender`（投降）
+- **2（重要，排队但不被挤掉）**：`threat`（开火威胁）、`contact`（接敌）、`reengage`（重新激战）、`man_down`（队友倒地）；人质的 `hostage_hurt`、队友的 `buddy_contact`、主角的 `player_threat` / `player_order` / `player_report`
+- **1（次要，满时先丢）**：`suspect`、`reload`、`flank`、`confirmed`；队友的其余电台词、人质的 `hostage_calm`
+
+**注意**：合成兜底（没装语音包时的电台哔声）**不参与仲裁** —— 接入前的行为逐字保留。
+仲裁只管真人台词。
+
+**为什么时钟是外部传进去的**：`VoiceDirector.admit(job, now)` / `take_ready(now)` 收外部时间，
+所以回归可以用合成时间驱动断言（不靠真实等待，不飘）。
+
 ## 接线表：谁、在什么事件上、喊哪一句
 
 ### 主角（`scripts/player/player.gd`）
@@ -107,6 +140,21 @@ RUSH 不会像 RIFLE 那样先问「什么动静？」，MARKSMAN 更是话少 �
    补台词要重新生成语音包，不是改代码能解决的。
 4. **`hostage_hurt_01` 是纯喊叫**（「啊——！」），没有字内容，属正常。
 5. 语音包只进了**场上的合成音位**；回放/战术复盘录制仍然只录引擎音轨，不含台词。
+6. **仲裁的数值是估的，没实机校准**。`MIN_GAP = 0.45s`、`MAX_CONCURRENT = 3`、
+   `GROUP_COOLDOWN = 2.0s` 这些数是按「一句中文台词约 1.2~1.8s」推的，
+   headless 听不出「密」和「乱」的分界。实机听一轮再定，六个数都是独立可调的。
+
+## 调音旋钮（实机听感只动这几个）
+
+| 想改什么 | 动哪儿 | 现值 |
+| --- | --- | --- |
+| 整体音量 | `audio_manager.gd` → `VOICE_TRIM_DB` | `-8.0` dB |
+| 参差程度（多密） | `voice_director.gd` → `MIN_GAP` | `0.45` s（越小越密） |
+| 同时能几句 | `voice_director.gd` → `MAX_CONCURRENT` | `3` |
+| 一个人多久能再说 | `voice_director.gd` → `SOURCE_COOLDOWN` | `3.0` s |
+| 同一句台词多久能再出现 | `voice_director.gd` → `GROUP_COOLDOWN` | `2.0` s |
+| 排队的上限 | `voice_director.gd` → `QUEUE_MAX` | `6` |
+| 哪些算关键（立即播） | `enemy.gd` → `VOICE_PRIORITY` | 见上面的优先级表 |
 
 ## 怎么加新台词
 
@@ -123,15 +171,16 @@ RUSH 不会像 RIFLE 那样先问「什么动静？」，MARKSMAN 更是话少 �
 
 | 套件 | 结果 | 证明什么 |
 | --- | --- | --- |
-| `voice_bank`（新增） | 132 项断言 / 0 失败 | 27 组 155 条表↔磁盘一致、无孤儿文件、每组都能取到 AudioStreamMP3、随机挑选不恒定、角色侧分组名无拼错、兜底路径正确、2D 池不挤在一个播放器、3D 走真人采样、**真的 Enemy 喊出来就是真人采样 / 留白兵种退回合成音** |
-| `compile` | 129 / 0 | 全部脚本能 parse（含新增套件与 `shield_guard.gd`） |
+| `voice_bank`（新增） | 133 项断言 / 0 失败 | 27 组 155 条表↔磁盘一致、无孤儿文件、每组都能取到 AudioStreamMP3、随机挑选不恒定、角色侧分组名无拼错、兜底路径正确、2D 池不挤在一个播放器、3D 走真人采样、**真的 Enemy 喊出来就是真人采样 / 留白兵种退回合成音** |
+| `voice_arbitration`（新增） | 25 项断言 / 0 失败 | 八人同喊只放一句、同源同组冷却、最小间隔（参差）、并发上限、关键台词立即播且不记账、队列上限与溢出丢弃、优先级插队、**说话者没了不播** |
+| `compile` | 131 / 0 | 全部脚本能 parse（含新增套件、`shield_guard.gd`、`voice_director.gd`） |
 | `ui` | 31 / 0 | UI 回归未受影响 |
 | `foundation` | 110 / 0 | 基础层未受影响 |
 | `mission_launch` | 57 / 0 | 任务启动链未受影响 |
 | `ambient_layers` | 24 / 0 | 音频层（`AudioManager`）未受影响 |
 | `fps_feel` | 200 / 0 | 音效表断言（`impact_tile` / 弹壳等）未受影响 |
 | `buddy` | 72 / 0 | 队友行为未受语音改接线影响 |
-| `intimidation` | 10 / 0 | 威慑 / 犹豫 / 投降链未受影响（跑了 349s） |
+| `intimidation` | 10 / 0 | 威慑 / 犹豫 / 投降链未受影响（跑了 359s） |
 | `verify_audio_cleanup`（手动） | 18 / 0 | `stop_all()` 新增的 2D 语音池回收没有破坏既有清理契约 |
 
 **没有实机跑过、因此不声称通过的部分**：真实听感（音量、混音、台词与画面的时机）、
@@ -142,5 +191,6 @@ RUSH 不会像 RIFLE 那样先问「什么动静？」，MARKSMAN 更是话少 �
 - 原始包说明：`assets/voice/PACK_README.md`
 - 机器可读清单：`assets/voice/manifest.json`
 - 语音层实现：`scripts/core/audio_manager.gd`（`VOICE_GROUPS` / `play_voice_2d` / `play_voice_3d`）
-- 敌人接线表：`scripts/ai/enemy.gd`（`VOICE_GROUP` / `VOICE_FALLBACK` / `_say`）
-- 契约套件：`tests/audio_lifecycle/verify_voice_bank.gd`
+- 仲裁层：`scripts/core/voice_director.gd`
+- 敌人接线表：`scripts/ai/enemy.gd`（`VOICE_GROUP` / `VOICE_FALLBACK` / `VOICE_PRIORITY` / `_say`）
+- 契约套件：`tests/audio_lifecycle/verify_voice_bank.gd`（接线与资源）、`tests/audio_lifecycle/verify_voice_arbitration.gd`（仲裁）

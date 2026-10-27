@@ -190,6 +190,8 @@ func stop_all(also_ambient: bool = true) -> int:
             vp.stop()
             n += 1
         vp.stream = null
+    # 排队的台词也一起清掉：退出时不该还挂着半句没说的话
+    VoiceDirector.reset()
     if not also_ambient:
         return n
     for amb: AudioStreamPlayer in [_ui_player, _wind_player, _room_player, _rain_player]:
@@ -278,35 +280,124 @@ func _load_voice_group(group: String) -> Array:
 ## 播一条 2D 台词（主角、队友的电台词）。
 ## group 为空或这一组没有文件 → 播 fallback（合成音），保证没装语音包也照常有反馈。
 ## **fallback 留空 = 不兜底**（这一声就没有了）。合成键与分组同名时把分组名再写一遍即可。
-func play_voice_2d(group: String, vol_db: float = 0.0, fallback: String = "") -> void:
+##
+## opts（可选）：
+##   "priority" int   3 = 关键（立即播，不排队不受冷却）｜2 = 重要｜1 = 次要（默认）
+##   "source"  int    说话者唯一 id（instance_id）。同一个 id 在冷却内不再开口。
+##   "pitch"   float  **只作用于合成兜底**：真人语音的音高/语速已烘在 mp3 里，
+##                      再叠一次就是二次变调（语音包自带 RUSH 高音高、MARKSMAN 低音高）。
+##
+## 多个说话者同时要说话时由 VoiceDirector 仲裁：排成参差的一串，而不是一坨。
+func play_voice_2d(group: String, vol_db: float = 0.0, fallback: String = "", opts: Dictionary = {}) -> void:
     if _draining or _quit_requested:
         return
-    var s := voice_stream(group)
-    if s != null:
-        var p := _take_voice_player()
-        p.stream = s
-        p.volume_db = vol_db + VOICE_TRIM_DB
-        p.pitch_scale = 1.0
-        p.play()
-        _remember_playback(p)
+    if group != "" and VOICE_GROUPS.has(group):
+        var job := {
+            "mode": "2d",
+            "group": group,
+            "vol_db": vol_db,
+            "priority": int(opts.get("priority", 1)),
+            "source": int(opts.get("source", 0)),
+            "fallback": fallback,
+            "fallback_pitch": float(opts.get("pitch", 1.0)),
+        }
+        match VoiceDirector.admit(job, _voice_now()):
+            VoiceDirector.ADMIT_NOW:
+                _emit_voice_2d(job)
+            _:
+                pass            # 排队等空档，或被压掉了
         return
+    # 没有这一组 → 合成兜底（不参与仲裁：接入前的行为逐字保留）
     if fallback != "" and _bank.has(fallback):
         play_2d(fallback, vol_db)
 
 
 ## 播一条 3D 台词（敌人、人质、队友在场上说的话）。
-## 兜底的 pitch 只作用于合成音：真人语音的音色/语速已经烘在 mp3 里，
-## 再叠一次音高就是二次变调（语音包自带 RUSH 高音高、MARKSMAN 低音高）。
+## opts 的含义与 play_voice_2d 相同。
 func play_voice_3d(group: String, pos: Vector3, vol_db: float = 0.0, max_dist: float = 60.0,
-        fallback: String = "", fallback_pitch: float = 1.0) -> void:
+        fallback: String = "", opts: Dictionary = {}) -> void:
     if _draining or _quit_requested:
         return
-    var s := voice_stream(group)
-    if s != null:
-        _play_3d_stream(s, pos, vol_db + VOICE_TRIM_DB, 1.0, max_dist)
+    if group != "" and VOICE_GROUPS.has(group):
+        # 听不见就别占预算：超出可闻距离的喊声白排队，还稀释了真正该听的那些
+        if _dist_to_listener(pos) > max_dist:
+            return
+        var job := {
+            "mode": "3d",
+            "group": group,
+            "pos": pos,
+            "vol_db": vol_db,
+            "max_dist": max_dist,
+            "priority": int(opts.get("priority", 1)),
+            "source": int(opts.get("source", 0)),
+            "fallback": fallback,
+            "fallback_pitch": float(opts.get("pitch", 1.0)),
+        }
+        match VoiceDirector.admit(job, _voice_now()):
+            VoiceDirector.ADMIT_NOW:
+                _emit_voice_3d(job)
+            _:
+                pass
         return
     if fallback != "" and _bank.has(fallback):
-        play_3d(fallback, pos, vol_db, fallback_pitch, max_dist)
+        play_3d(fallback, pos, vol_db, float(opts.get("pitch", 1.0)), max_dist)
+
+
+## 仲裁放行的一句：真的播出去。3D 与 2D 各走各的通路，但都记一笔「正在说话」。
+## 说话者是否还在由调用方先查（`_source_alive`）—— 这一层只管出声。
+func _emit_voice_3d(job: Dictionary) -> void:
+    var s := voice_stream(String(job["group"]))
+    if s == null:
+        return
+    _play_3d_stream(s, job["pos"], float(job["vol_db"]) + VOICE_TRIM_DB, 1.0, float(job["max_dist"]))
+    VoiceDirector.note_playing(_voice_now(), s.get_length())
+
+
+func _emit_voice_2d(job: Dictionary) -> void:
+    var s := voice_stream(String(job["group"]))
+    if s == null:
+        return
+    var p := _take_voice_player()
+    p.stream = s
+    p.volume_db = float(job["vol_db"]) + VOICE_TRIM_DB
+    p.pitch_scale = 1.0
+    p.play()
+    _remember_playback(p)
+    VoiceDirector.note_playing(_voice_now(), s.get_length())
+
+
+## 说话者已经不在了（被打死回收 / 场景切走）→ 排到一半的那句就别播了：
+## 死人不会还在喊，mission 结束后的残留台词也不该跟着飘到结算画面。
+## 只看 instance_id 的存活，不查游戏状态 —— 这一层不该知道谁死了。
+func _source_alive(job: Dictionary) -> bool:
+    var sid := int(job.get("source", 0))
+    if sid == 0:
+        return true
+    return is_instance_id_valid(sid)
+
+
+## 仲裁器用的时钟（秒）。外部传进 Director，回归就能用合成时间驱动断言。
+func _voice_now() -> float:
+    return float(Time.get_ticks_msec()) / 1000.0
+
+
+## 把排队的台词立刻全放掉（测试与调试用）：返回**真的播出去**的条数。
+## 说话者已经没了的那句不算数（出队了但没出声）。
+## 正常运行时**不会**有人调它 —— 台词要按节奏一句一句出来。
+func flush_voice_queue() -> int:
+    var n := 0
+    while true:
+        var job := VoiceDirector.take_ready(_voice_now(), true)
+        if job.is_empty():
+            break
+        if not _source_alive(job):
+            continue
+        if String(job.get("mode", "2d")) == "3d":
+            _emit_voice_3d(job)
+        else:
+            _emit_voice_2d(job)
+        n += 1
+    return n
 
 
 ## 2D 语音播放器池：优先用空闲的，全在响就用最老的那个（宁可抢话也别整句被掐断）
@@ -405,6 +496,20 @@ func _process(_delta: float) -> void:
         _remember_playback(player)
     pending_playback_count()
     _ambient_tick(_delta)
+    _tick_voice_queue()
+
+
+## 语音队列：一句一句放，参差着出来。仲裁器决定谁先说，这儿只负责真播。
+func _tick_voice_queue() -> void:
+    var job := VoiceDirector.take_ready(_voice_now())
+    if job.is_empty():
+        return
+    if not _source_alive(job):
+        return
+    if String(job.get("mode", "2d")) == "3d":
+        _emit_voice_3d(job)
+    else:
+        _emit_voice_2d(job)
 
 
 # ============================================================

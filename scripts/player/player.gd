@@ -239,7 +239,9 @@ func _shout() -> void:
     _shout_cd = 2.5
     # 主角喝止：语音包 player_threat（"站住！手放开！""放下枪！"）。
     # 合成兜底仍是原来的 voice_contact —— 电台哔声。
-    AudioManager.play_voice_2d("player_threat", -6.0, "voice_contact")
+    # 优先级 3：喊话是玩家的主动动作，键按下就得有回应，不能被别人的 chatter 挤掉。
+    AudioManager.play_voice_2d("player_threat", -6.0, "voice_contact",
+        {"priority": 3, "source": get_instance_id()})
     SoundBus.ping(global_position, SoundBus.SHOUT, 1.0, self)
 
 
@@ -490,7 +492,8 @@ func _command_buddy(what: int) -> void:
     else:
         buddy.command_frag(door)
     # 主角协同：语音包 player_order（"掩护我！我进去了！""跟上！三秒到位！"）
-    AudioManager.play_voice_2d("player_order", -6.0, "voice_contact")
+    AudioManager.play_voice_2d("player_order", -6.0, "voice_contact",
+        {"priority": 2, "source": get_instance_id()})
 
 
 ## 「视线锥里最近的一个」：投掷找缝、指挥找人、指派门都是这条规则
@@ -865,7 +868,8 @@ func damage(amount: float, from_pos: Vector3) -> void:
     # 带冷却：一梭子 5 发不能喊 5 遍报点。
     if _report_cd <= 0.0:
         _report_cd = REPORT_CD
-        AudioManager.play_voice_2d("player_report", -6.0, "voice_contact")
+        AudioManager.play_voice_2d("player_report", -6.0, "voice_contact",
+            {"priority": 2, "source": get_instance_id()})
     if hp <= 0.0:
         _die()
 

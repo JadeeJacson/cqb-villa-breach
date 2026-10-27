@@ -122,7 +122,10 @@ func _run() -> void:
     check(ids.size() >= 2, "concurrent lines use different pool players (%d distinct of 3)" % ids.size())
 
     # ---------- ⑥ 3D 语音走的是真人采样 ----------
+    VoiceDirector.reset()
     AudioManager.play_voice_3d("rifle_engage", Vector3.ZERO, -6.0, 26.0, "voice_contact")
+    # 台词进仲裁队列，不是立刻出声 —— 这里显式把队列放掉再数
+    check(AudioManager.flush_voice_queue() == 1, "one queued 3D line is released on flush")
     var players := get_tree().get_nodes_in_group("sfx_players")
     var voiced := 0
     for p in players:
@@ -131,10 +134,15 @@ func _run() -> void:
     check(voiced == 1, "3D voice creates one spatial player carrying an mp3 (got %d)" % voiced)
 
     # ---------- ⑦ 敌人接线端到端：真的 Enemy 喊出来就该是真人采样 ----------
+    # 先把上一段的播放器收干净，否则计数会叠（3D 播放器要等 finished 才释放）
+    AudioManager.stop_all()
+    await get_tree().process_frame
+
     # RIFLE 的「接敌」有专属台词 → mp3
     var foe := Enemy.new()
     foe.kind = Enemy.Kind.RIFLE
     foe._say("contact", Vector3.ZERO, -6.0, 26.0)
+    AudioManager.flush_voice_queue()
     await get_tree().process_frame
     var mp3_count := 0
     var wav_count := 0
@@ -144,9 +152,11 @@ func _run() -> void:
                 mp3_count += 1
             elif (p as AudioStreamPlayer3D).stream is AudioStreamWAV:
                 wav_count += 1
-    check(mp3_count == 2 and wav_count == 0, "RIFLE contact line is a real mp3 (mp3=%d wav=%d)" % [mp3_count, wav_count])
+    check(mp3_count == 1 and wav_count == 0, "RIFLE contact line is a real mp3 (mp3=%d wav=%d)" % [mp3_count, wav_count])
 
     # RUSH 没有「接敌」这句（留白）→ 退回合成哔声，而不是硬套 RIFLE 的嗓子
+    AudioManager.stop_all()
+    await get_tree().process_frame
     foe.kind = Enemy.Kind.RUSH
     foe._say("contact", Vector3.ZERO, -6.0, 26.0)
     await get_tree().process_frame
@@ -158,10 +168,14 @@ func _run() -> void:
                 mp3_count += 1
             elif (p as AudioStreamPlayer3D).stream is AudioStreamWAV:
                 wav_count += 1
-    check(mp3_count == 2 and wav_count == 1, "RUSH contact line stays on the synth fallback (mp3=%d wav=%d)" % [mp3_count, wav_count])
+    check(mp3_count == 0 and wav_count == 1, "RUSH contact line stays on the synth fallback (mp3=%d wav=%d)" % [mp3_count, wav_count])
     foe.free()
 
     AudioManager.stop_all()
+    await get_tree().process_frame
+    # 退出前把原生播放引用等退休：播放器被摘掉不等于 playback 已经退休，
+    # 漏了这步会在退出时留下 "N resources still in use"（引擎错误，门禁会红）。
+    await AudioManager.drain_playbacks()
     await get_tree().process_frame
     print("[VOICE-BANK] checks=%d failed=%d" % [checks, failed])
     get_tree().quit(1 if failed else 0)

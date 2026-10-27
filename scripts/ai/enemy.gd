@@ -90,6 +90,23 @@ const VOICE_FALLBACK := {
     "confirmed": "voice_confirmed",
     "surrender": "surrender",
 }
+
+## 语义 → 语音优先级（VoiceDirector 仲裁用）。
+## 3 = 关键：立即播、不进队列、不受冷却 —— 破门前摇是公平窗口（听见才来得及闭眼/反打），
+##     投降那一刻同理。2 = 重要：排队但不会被杂音挤掉。
+## 1 = 次要：换弹/搜索/命中这类 chatter，队列满时先被丢。
+const VOICE_PRIORITY := {
+    "flush": 3,
+    "surrender": 3,
+    "threat": 2,
+    "contact": 2,
+    "reengage": 2,
+    "man_down": 2,
+    "suspect": 1,
+    "reload": 1,
+    "flank": 1,
+    "confirmed": 1,
+}
 ## 行为姿态："hold" 守掩体对射 / "patrol" 中距横移（默认）/ "rush" 冲锋贴脸。
 ## spawn 时由 depot_builder.spawn_enemies 按 kind 自动填默认（MARKSMAN→hold、RUSH→rush、RIFLE→patrol），
 ## SPAWN 字典里写了 "behavior" 字段可以显式覆盖——比如"院门口站个哨兵，但他是步枪兵"，
@@ -1011,11 +1028,16 @@ func _react_to_sound(pos: Vector3, kind: StringName) -> void:
 ## 真人语音的音高/语速已经烘在 mp3 里，再叠一次就是二次变调。
 ## fallback 参数可覆盖表里的兜底键（留空 = 用表里的）；它不是"不要兜底"的意思，
 ## 想要"这一声没有兜底"就把表里那一项改成空串。
-func _say(semantic: String, pos: Vector3, vol_db: float, max_dist: float, fallback: String = "") -> void:
+## source 传自己的 instance_id：同一个敌人不会在冷却期内反复开口。
+## priority 传 0 = 用 VOICE_PRIORITY 表里的；传正数 = 这一声特别重要（立即播）。
+func _say(semantic: String, pos: Vector3, vol_db: float, max_dist: float, fallback: String = "", priority: int = 0) -> void:
     var per: Dictionary = VOICE_GROUP.get(kind, {})
     var key := fallback if fallback != "" else String(VOICE_FALLBACK.get(semantic, ""))
-    AudioManager.play_voice_3d(String(per.get(semantic, "")), pos, vol_db, max_dist,
-        key, float(KIND_CFG[kind]["voice_pitch"]))
+    AudioManager.play_voice_3d(String(per.get(semantic, "")), pos, vol_db, max_dist, key, {
+        "pitch": float(KIND_CFG[kind]["voice_pitch"]),
+        "priority": priority if priority > 0 else int(VOICE_PRIORITY.get(semantic, 1)),
+        "source": get_instance_id(),
+    })
 
 
 func _enter_alert(pos: Vector3) -> void:

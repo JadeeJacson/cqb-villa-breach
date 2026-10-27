@@ -141,6 +141,8 @@ const TARGETS := [
     "res://tests/verify_door_space.gd",
     # 2026-10-27 语音包接入：真人台词的契约套件也得跟着被 parse 检查。
     "res://tests/audio_lifecycle/verify_voice_bank.gd",
+    "res://tests/audio_lifecycle/verify_voice_arbitration.gd",
+    "res://scripts/core/voice_director.gd",
 ]
 
 

@@ -40,6 +40,7 @@ SPECS = {
     "achievements": ("probe_achievements.tscn", 900, 150, r"\[PROBE\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ambient_layers": ("verify_ambient_layers.tscn", 90, 20, r"\[AMBIENT\] checks=(\d+) failed=(\d+)"),
     "voice_bank": ("audio_lifecycle/verify_voice_bank.tscn", 120, 120, r"\[VOICE-BANK\] checks=(\d+) failed=(\d+)"),
+    "voice_arbitration": ("audio_lifecycle/verify_voice_arbitration.tscn", 120, 25, r"\[VOICE-ARBITRATION\] checks=(\d+) failed=(\d+)"),
     "breakable_props": ("verify_breakable_props.tscn", 300, 14, r"\[BREAKABLE\] checks=(\d+) failed=(\d+)"),
     "tactical_replay": ("villa_round2/verify_tactical_replay.tscn", 180, 90, r"\[TACTICAL-REPLAY-DONE\] checks=(\d+) failures=(\d+)"),
     "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),

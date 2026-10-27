@@ -88,7 +88,9 @@ func _tick_exec(delta: float) -> void:
                     _face_timer = EXEC_WINDUP + 0.3
                     # 威胁语义：RIFLE 嗓子喊的是「站住！别动！」（语音包 enemy_threat）。
                     # 兜底必须留声音：这一声是处决前摇的公平窗口，缺了就等于偷偷处决。
-                    _say("threat", global_position, -5.0, 30.0, "voice_contact")
+                    # 优先级 3（立即播）：普通敌人的「威胁」是排队的重要级，
+                    # 但看守这一声是**唯一**的处决预告 —— 别的 chatter 不许把它挤掉。
+                    _say("threat", global_position, -5.0, 30.0, "voice_contact", 3)
                     SoundBus.ping(global_position, SoundBus.SHOUT, 1.0, self)
         1, 2:
             # 前摇/倒计时共用推进骨架（纯函数），中断/走穿的处理在这里落地
