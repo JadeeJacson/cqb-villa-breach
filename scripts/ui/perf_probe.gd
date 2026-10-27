@@ -109,10 +109,20 @@ func _process(delta: float) -> void:
             top.append("%s(%d)" % [c.name, c.get_child_count()])
         print("[PERF-CPU] 场景 %s｜顶层 %s" % [
             get_tree().current_scene.scene_file_path if get_tree().current_scene != null else "?", " ".join(top)])
-        print("[PERF-CPU] process %.2fms｜physics %.2fms｜节点 %d｜MeshInstance3D %d｜Light3D %d｜VillaDoorTraffic %d" % [
-            proc_ms, phys_ms, nodes, meshes, lights,
-            get_tree().current_scene.find_children("VillaDoorTraffic", "*", true, false).size()])
+        print("[PERF-CPU] process %.2fms｜physics %.2fms｜节点 %d｜MeshInstance3D %d｜Light3D %d｜VillaDoorTraffic ticks/s" % [
+            proc_ms, phys_ms, nodes, meshes, lights, _door_traffic_ticks()])
     _label.text = s
+
+
+## 门流量节点每秒物理 tick 数（0 = 节点不在或没在跑）。
+## 别用 find_children(pattern, "*")——4.7.2 里该通配类型匹配不到任何东西
+## （2026-10-26 探针实证：全新同名 dummy 也打不中，type="" 才行），
+## 旧写法把「一直在跑的门流量」误报成不在树上。这里按路径找 + 读生产脚本自带的 ticks 计数。
+func _door_traffic_ticks() -> int:
+    var traffic: Node = get_tree().current_scene.find_child("VillaDoorTraffic", true, false)
+    if traffic == null or not traffic.is_inside_tree():
+        return 0
+    return int(traffic.get("ticks"))
 
 
 ## 记一帧。公开是为了让回归能喂进确定的帧长、验"分桶这件事本身是对的"

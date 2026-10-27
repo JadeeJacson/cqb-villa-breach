@@ -9,9 +9,14 @@ var jobs: Dictionary={}
 var stalled: Dictionary={}
 var recovery_count:=0
 var blocked_count:=0
+## 生产挂载验证用的可观测计数：节点进树且未暂停时每物理帧 +1。
+## tests/villa_round2/verify_door_traffic_node.gd 直接断言它 >0；
+## 别用 find_children(...,"*") 找本节点——4.7.2 该通配类型匹配不到任何东西（探针实证）。
+var ticks:=0
 ## --perf 时给本 tick 计毫秒（scripts/dev/physics_probe.gd）：全量 bodies×doors 扫描值多少钱看这里
 const PhysProbe = preload("res://scripts/dev/physics_probe.gd")
 func _physics_process(delta: float) -> void:
+    ticks+=1
     PhysProbe.enter("door_traffic")
     var active: Dictionary=contacts.duplicate()
     for key in active.keys():
