@@ -90,6 +90,7 @@ func _ready() -> void:
     EventBus.hostage_rescued.connect(_on_hostage_rescued)
     EventBus.evidence_taken.connect(_on_evidence_taken)
     EventBus.explosion.connect(_on_explosion)
+    EventBus.throwable_detonated.connect(_on_throwable_detonated)
     EventBus.buddy_command_changed.connect(_on_buddy_command)
     EventBus.run_started.connect(func() -> void:
         _start_ticks = Time.get_ticks_msec()
@@ -153,9 +154,21 @@ func _on_enemy_arrested(_enemy: Node) -> void:
     _add_feed("已逮捕 · 嫌犯入列")
 
 
+## 成就「亮瞎我自己」：刚起爆的这颗闪光弹是不是玩家自己扔的。
+## throwable 在实际演出之前先发 throwable_detonated，这里记旗标；_on_explosion 读完即清——
+## 门后陷阱那类不带身份的 explosion 也走同一入口，旗标不会误记到它们头上。
+var _flash_mine_next := false
+
+func _on_throwable_detonated(projectile: Node) -> void:
+    _flash_mine_next = projectile != null and is_instance_valid(projectile) \
+        and projectile.get("kind") == "flash" and projectile.get("instigator") == player
+
+
 func _on_explosion(pos: Vector3, is_flash: bool) -> void:
     if player == null:
         return
+    var mine := _flash_mine_next
+    _flash_mine_next = false
     var d := player.global_position.distance_to(pos)
     if not is_flash:
         return
@@ -166,6 +179,8 @@ func _on_explosion(pos: Vector3, is_flash: bool) -> void:
         if not cover.ok or float(cover.exposure) <= 0.0:
             return
         _flash_white.modulate.a = maxf(_flash_white.modulate.a, 0.72)
+        if mine:
+            preload("res://scripts/core/achievements.gd").note_self_flash()
         AudioManager.play_2d("flash_ring", -4.0)
 
 

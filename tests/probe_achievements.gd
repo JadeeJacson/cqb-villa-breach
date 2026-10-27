@@ -20,7 +20,7 @@ const Missions = preload("res://scripts/world/missions.gd")
 enum Phase { PURE, BOOT_LIVE, WAIT_LEVEL, ARREST, WAIT_SETTLE, DONE }
 
 var _phase := Phase.PURE
-var _t := 0
+var _phase_t0 := 0    # 当前阶段的墙钟起点（见 _phase_expired）
 var _checks := 0
 var _errors := 0
 var _finished := false
@@ -125,8 +125,8 @@ func _check_catalog_shape() -> void:
             _ok(false, "%s 的判据不是 Callable" % id)
     _ok(bad_fields == 0, "目录里每条七个字段都在（缺 %d 处）" % bad_fields)
     _ok(bad_scope == 0, "scope 只有 run / career 两种（越界 %d 条）" % bad_scope)
-    _ok(Ach.total_count() == 29, "第 1 波目录共 %d 条（计划 29：原 8 枚里有 7 枚并入 A/B 组，"
-        + "「拳拳到肉」改名「一枪未开」单列，真近战那条留到第 2 波）" % Ach.total_count())
+    _ok(Ach.total_count() == 42, "目录共 %d 条（第 1 波 29 + 第 2 波 13：bpm/full_mag + 战术六条 + 队友五条）"
+        % Ach.total_count())
     # 灰牌要写得出"怎么才给"：一句话都没有等于让玩家去猜
     var thin := 0
     var thin_ids := ""
@@ -175,8 +175,22 @@ func _check_run_cases() -> void:
         ["tribunal", _r({"executed": 3}), _r({"executed": 2}), "处决两个还不够"],
         ["collateral", _r({"hostage_killed": 1, "won": false}), _r({"hostage_killed": 0}), "人质没伤就不该有这块黑牌"],
         ["trigger_discipline", _r({"shots_fired": 40, "accuracy": 0.09}), _r({"shots_fired": 40, "accuracy": 0.10}), "10% 正好在线上，不该算走火大王"],
+        # ---- 第 2 波（L1 埋点：门/投掷/手电/近战/反水/断腿）----
+        ["bpm", _r({"best_hit_streak": 6}), _r({"best_hit_streak": 5}), "连续命中 5 次还差一枪"],
+        ["full_mag", _r({"dry_reloads": 0, "shots_fired": 30}), _r({"dry_reloads": 1, "shots_fired": 30}), "空匣换过一次弹就不给"],
+        ["door_kicker", _r({"door_kicks": 3}), _r({"door_kicks": 2}), "踹开两扇还差一扇"],
+        ["breacher", _r({"door_breaches": 3}), _r({"door_breaches": 2}), "霰弹破锁两扇不够"],
+        ["gap_shot", _r({"gap_throws": 1}), _r({"gap_throws": 0}), "没从门缝塞过就不算缝里塞惊喜"],
+        ["pierce", _r({"pierce_hits": 3}), _r({"pierce_hits": 2}), "穿透后命中两次不够"],
+        ["dark_hands", _r({"flash_on_frames": 0}), _r({"flash_on_frames": 1}), "手电亮过一帧就不是夜行者"],
+        ["trucker", _r({"truck_time_left": 9.4}), _r({"truck_time_left": 10.2}), "倒计时还剩 10 秒以上不算压哨"],
+        ["bad_deal", _r({"rebel_events": 1}), _r({"rebel_events": 0}), "没人反水就谈不上上过当"],
+        ["negotiator", _r({"limb_submits": 4}), _r({"limb_submits": 3}), "断腿逼降三个还不够"],
+        ["flash_victim", _r({"self_flashes": 1}), _r({"self_flashes": 0}), "没被自己的雷晃到就不给"],
+        ["one_boom", _r({"multi_frag_booms": 1}), _r({"multi_frag_booms": 0}), "单发雷没同时放过两个人就不算一锅端"],
+        ["melee_only", _r({"melee_kills": 1, "shots_fired": 0}), _r({"melee_kills": 1, "shots_fired": 1}), "开过枪的局不算纯近战"],
     ]
-    _ok(cases.size() >= 23, "单局类用例覆盖到 %d 条（目录单局类共 %d 条）"
+    _ok(cases.size() >= 36, "单局类用例覆盖到 %d 条（目录单局类共 %d 条）"
         % [cases.size(), _count_scope(Ach.SCOPE_RUN)])
     for c in cases:
         # 用 str() 不用 String()：数组里取出来的本来就是 String，构造函数反而报
@@ -204,9 +218,9 @@ func _check_career_cases() -> void:
         ["veteran_50", _c({"runs": 50}), _c({"runs": 49}), "老兵"],
         ["handcuffs", _c({"arrests_total": 100}), _c({"arrests_total": 99}), "铐不停手"],
         ["flawless_season", _c({"win_streak": 5}), _c({"win_streak": 4}), "全胜赛季"],
-        ["trifecta", _c({"s_missions": {0: true, 1: true, 2: true}}),
-            _c({"s_missions": {0: true, 1: true}}), "三图各拿 S"],
-        ["collector_half", _c({"ach": _ach_n(15)}), _c({"ach": _ach_n(14)}), "收藏家（过半）"],
+        ["trifecta", _c({"s_missions": {0: true, 1: true, 2: true, 3: true}}),
+            _c({"s_missions": {0: true, 1: true, 2: true}}), "三图各拿 S"],
+        ["collector_half", _c({"ach": _ach_n(21)}), _c({"ach": _ach_n(20)}), "收藏家（过半）"],
     ]
     _ok(cases.size() == _count_scope(Ach.SCOPE_CAREER),
         "生涯类用例覆盖齐了（用例 %d 条 / 目录 %d 条）" % [cases.size(), _count_scope(Ach.SCOPE_CAREER)])
@@ -239,13 +253,14 @@ func _check_blitz_per_map() -> void:
     _ok(absf(float(villa_p[0]) * Ach.BLITZ_OF_PAR - 150.0) < 1.0,
         "别墅这条逐字回到原来那 150 秒（S 线 %s × %.3f = %.1f）"
         % [str(villa_p[0]), Ach.BLITZ_OF_PAR, float(villa_p[0]) * Ach.BLITZ_OF_PAR])
-    # 修前的行为：商场 S 线只有 80s，写死的 150s 让"100 秒通关"白拿闪电战
-    _ok(100.0 < 150.0, "（对照）旧判据 150s 会放过商场的 100 秒通关 —— 那比 B 线还松")
-    _ok(not _has("blitz", _r({"mission": 2, "par_s": float(mall_p[0]), "time": 100.0})),
-        "修后：商场 100 秒通关拿不到闪电战（本图 S 线 %s → 门槛 %.1f）"
-        % [str(mall_p[0]), float(mall_p[0]) * Ach.BLITZ_OF_PAR])
-    _ok(_has("blitz", _r({"mission": 2, "par_s": float(mall_p[0]), "time": 68.0})),
-        "修后：商场 68 秒通关该拿到（比本图 S 线还紧 12 成）")
+    # 门槛必须跟着本图 S 线缩放（三新图转正后商场 S 线是 300s → 门槛 264.6s；
+    # 数值随任务表走，这条断言只锁「比例」与「读不到 par 不发牌」两件事）
+    var mall_gate := float(mall_p[0]) * Ach.BLITZ_OF_PAR
+    _ok(not _has("blitz", _r({"mission": 2, "par_s": float(mall_p[0]), "time": mall_gate + 1.0})),
+        "修后：商场比门槛慢 1 秒拿不到闪电战（本图 S 线 %s → 门槛 %.1f）"
+        % [str(mall_p[0]), mall_gate])
+    _ok(_has("blitz", _r({"mission": 2, "par_s": float(mall_p[0]), "time": mall_gate - 1.0})),
+        "修后：商场比门槛快 1 秒该拿到（门槛跟着本图 S 线走）")
     _ok(not _has("blitz", _r({"par_s": 0.0, "time": 1.0})),
         "par 读不到（=0）时不发牌，而不是变成「秒过一切」")
 
@@ -377,11 +392,14 @@ func _bootstrap_live() -> void:
     _career_backup = GameState.career.duplicate(true)
     _records_backup = GameState.records.duplicate(true)
     _mission_backup = [GameState.difficulty, GameState.level_variant, GameState.mission,
-        GameState.with_buddy, GameState.daily_mode]
+        GameState.with_buddy, GameState.daily_mode, GameState.op]
     _unlocked_before = (GameState.career.get("unlocked", {}) as Dictionary).duplicate(true)
     GameState.difficulty = GameState.DIFF_STANDARD
     GameState.level_variant = 0
     GameState.mission = 0
+    GameState.op = 0                  # 清剿： GameManager 自己那条全处理判胜才生效；
+                                      # 玩法行不夹住，导演接管判据、这一局永远不会结算
+                                      # （「全铐之后没结算」的另一半旧账，wave-1 后某轮起 op 不再默认 0）
     GameState.with_buddy = false      # 「单枪匹马」也在这一局里顺手验掉
     GameState.daily_mode = false
     GameState.pending_seed = 20261009
@@ -395,32 +413,47 @@ func _bootstrap_live() -> void:
     _phase = Phase.WAIT_LEVEL
 
 
+## 阶段超时用**墙钟**不用帧计数：headless 的 process 帧率没有上限，
+## 3600 帧不到一秒真实时间就烧完了，而建图/结算都在 physics 帧节拍上走
+## （「全铐之后没结算」的旧账就是它——基线复跑证实与成就无关）。
+func _phase_expired(limit_s: float) -> bool:
+    return float(Time.get_ticks_msec() - _phase_t0) / 1000.0 > limit_s
+
+
 func _process(_delta: float) -> void:
     match _phase:
         Phase.WAIT_LEVEL:
-            _t += 1
             var foes := get_tree().get_nodes_in_group("enemies")
             var total := _gm_enemy_total()
             if foes.size() >= 12 and total >= 12:
                 _phase = Phase.ARREST
-                _t = 0
-            elif _t > 3600:
+                _phase_t0 = Time.get_ticks_msec()
+            elif _phase_expired(150.0):
                 print("[PROBE] 关卡没建起来（敌人 %d 人 / GameManager 记 %d 人）" % [foes.size(), total])
                 _errors += 1
                 _finish()
         Phase.ARREST:
             _arrest_all()
             _phase = Phase.WAIT_SETTLE
-            _t = 0
+            _phase_t0 = Time.get_ticks_msec()
         Phase.WAIT_SETTLE:
-            _t += 1
             if not _result.is_empty():
                 _check_live()
                 _finish()
-            elif _t > 3600:
+            elif _phase_expired(90.0):
                 print("[PROBE] 全铐之后没结算")
                 _errors += 1
                 _finish()
+            elif int(Time.get_ticks_msec() - _phase_t0) % 10000 < 50:
+                # 周期状态行：结算不来的时候，能当场看出是哪本账没合上
+                var gm: Object = get_tree().current_scene.get("gm")
+                if gm != null:
+                    print("[PROBE] settle-wait handled=%d/%d running=%s slowmo=%s paused=%s elapsed=%.1f dir_clear=%s mode=%s" % [
+                        int(gm.get("_handled").size()), int(gm.get("enemy_total")),
+                        str(gm.get("is_running")), str(Engine.time_scale),
+                        str(get_tree().paused), float(gm.get("elapsed")),
+                        str(gm.get("director").takes_over_clear_rule() if gm.get("director") != null else "?"),
+                        str(get_tree().current_scene.get("mode"))])
         _:
             pass
 
@@ -440,6 +473,8 @@ func _gm_enemy_total() -> int:
 ## 一发子弹不打，把屋里每个人铐走：`arrest()` 只认 SURRENDER 态，所以先把他举手，再当场戴铐。
 ## 这里不追求"玩家真做得到"的操作过程（那是 verify.gd 走位那段的活儿），只证明
 ## **结算账本上这条路存在** —— 也就是这三块牌不是永远拿不到的死牌。
+## 当前别墅任务行带 villa_extraction：清剿收工=全处理 + 物证全收 + 玩家站进撤离圈，
+## 所以这里把三件事一起做掉（都走生产入口：arrest() / take() / 真实位移）。
 func _arrest_all() -> void:
     var n := 0
     for e in get_tree().get_nodes_in_group("enemies"):
@@ -449,6 +484,17 @@ func _arrest_all() -> void:
         foe.state = Enemy.State.SURRENDER
         foe.arrest()
         n += 1
+    for ev in get_tree().get_nodes_in_group("evidence"):
+        var item := ev as Evidence
+        if item != null:
+            item.take()
+    var director: Object = get_tree().current_scene.get("director")
+    var row: Dictionary = director.get("row") if director != null else {}
+    var player: Node3D = get_tree().get_first_node_in_group("player") as Node3D
+    var zone: Dictionary = row.get("exfil", {})
+    if player != null and not zone.is_empty():
+        var center: Vector3 = zone["center"] if zone["center"] is Vector3 else Vector3(zone["center"][0], zone["center"][1], zone["center"][2])
+        player.global_position = center
     _ok(n >= 12, "全部 %d 名嫌犯都戴上了铐（标准档 12 人）" % n)
 
 
@@ -499,17 +545,24 @@ func _check_live() -> void:
     _ok(err == OK and (saved.get("ach", {}) as Dictionary).has("no_kill"),
         "成就进度真写进了 user://settings.cfg（不是只在内存里）")
 
-    # 两条"没越界"。装备解锁在结算里确实可能变（本局 S 级 + 人质零伤亡 = UNLOCKS 里三倍镜的原文门槛），
-    # 所以正确的问法不是"unlocked 一个字节没动"，而是"变化只可能来自那两条既有门槛"。
+    # 两条"没越界"。装备解锁在结算里确实可能变（本局 S 级 + 人质零伤亡 = UNLOCKS 里三倍镜的原文门槛；
+    # 收齐全部物证 = 抑制器的原文门槛 —— 实机可达性场景把两件事都做满了，两条一起亮是**合法**结果），
+    # 所以正确的问法不是"unlocked 一个字节没动"，而是"变化只可能来自那两条既有门槛，且各自的条件真的满足"。
     var after: Dictionary = (GameState.career.get("unlocked", {}) as Dictionary).duplicate(true)
     var gained: Array[String] = []
     for k in after:
         if not _unlocked_before.has(str(k)):
             gained.append(str(k))
-    _ok(gained.is_empty() or gained == ["scope"],
-        "装备解锁的变动只可能是 UNLOCKS 那两条带来的（本局多出：%s）" % str(gained))
+    var legal := true
+    for k in gained:
+        if k != "scope" and k != "suppressor":
+            legal = false
+    _ok(legal, "装备解锁的变动只可能是 UNLOCKS 那两条带来的（本局多出：%s）" % str(gained))
     _ok(not gained.has("suppressor") or int(r.get("evidence_taken", 0)) >= int(r.get("evidence_total", 0)),
         "抑制器不是成就会发出去的东西 —— 它只认「收齐全部物证」那条原文门槛")
+    _ok(not gained.has("scope") or (bool(r.get("won", false)) and int(r.get("hostage_killed", 0)) == 0
+        and ["S", "A"].has(str(r.get("rank", "F")))),
+        "三倍镜不是成就会发出去的东西 —— 它只认「A 级以上且人质零伤亡」那条原文门槛")
 
 
 func _finish() -> void:
@@ -520,12 +573,13 @@ func _finish() -> void:
     # 把制作人自己的存档还原：探针吃的是 user://settings.cfg，不能留下测试成就与测试偏好
     GameState.career = _career_backup if not _career_backup.is_empty() else GameState.career
     GameState.records = _records_backup
-    if _mission_backup.size() == 5:
+    if _mission_backup.size() == 6:
         GameState.difficulty = int(_mission_backup[0])
         GameState.level_variant = int(_mission_backup[1])
         GameState.mission = int(_mission_backup[2])
         GameState.with_buddy = bool(_mission_backup[3])
         GameState.daily_mode = bool(_mission_backup[4])
+        GameState.op = int(_mission_backup[5])
     GameState.save_settings()
     print("[PROBE] 断言 %d 项，失败 %d 项" % [_checks, _errors])
     get_tree().quit(_errors)

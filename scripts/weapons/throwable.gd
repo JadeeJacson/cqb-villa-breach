@@ -9,6 +9,9 @@ var instigator: Node3D = null   # 出手时绑定；敌人/搭档的破片不能
 var kind := "flash"              # "flash" / "frag"
 var launch_dir := Vector3.ZERO
 
+## 成就「一锅端」：单发破片雷同时击中 ≥2 名敌人的起爆次数（跨局累计，结算取快照差值）
+static var multi_frag_booms := 0
+
 var _fuse := 1.7
 var _done := false
 var _bounce_cd := 0.0
@@ -60,20 +63,26 @@ func _detonate() -> void:
     SoundBus.ping(pos, SoundBus.FLASHBANG if kind == "flash" else SoundBus.EXPLOSION,
         1.0, instigator if is_instance_valid(instigator) else null)
     if kind == "flash":
+        # 带身份的通知走在实际演出之前：HUD 下一行收到 EventBus.explosion 时，
+        # 要知道"刚才这颗是不是玩家自己的"（成就「亮瞎我自己」）。
+        EventBus.throwable_detonated.emit(self)
         EventBus.explosion.emit(pos, true)
         AudioManager.play_3d("flash_bang", pos, 2.0, 1.0, 55.0)
         Effects.explosion(pos, true)
     else:
+        EventBus.throwable_detonated.emit(self)
         EventBus.explosion.emit(pos, false)
         AudioManager.play_3d("explosion", pos, 3.0, 1.0, 80.0)
         Effects.explosion(pos, false)
-        _frag_damage(pos)
+        if _frag_damage(pos) >= 2:
+            multi_frag_booms += 1
     # Identity-bearing notification follows actual effects/damage, not an input tap.
     detonated.emit(self)
     queue_free()
 
 
-func _frag_damage(pos: Vector3) -> void:
+func _frag_damage(pos: Vector3) -> int:
+    var damaged := 0
     # 敌人
     for e in get_tree().get_nodes_in_group("enemies"):
         var enemy := e as Enemy
@@ -87,6 +96,7 @@ func _frag_damage(pos: Vector3) -> void:
             continue
         if d < 6.5:
             enemy.take_damage((95.0 * (1.0 - d / 6.5) + 12.0) * exposure, false, pos, instigator if is_instance_valid(instigator) else null, "grenade")
+            damaged += 1
         else:
             # Solid cover blocks fragments and near-miss suppression, not the sound event.
             enemy.add_suppression(0.7 * exposure, pos)
@@ -98,6 +108,7 @@ func _frag_damage(pos: Vector3) -> void:
             var exposure := _body_exposure(pos, p)
             if exposure > 0.0:
                 p.damage((42.0 * (1.0 - d / 5.0) + 4.0) * exposure, pos)
+    return damaged
 
 
 func _body_exposure(source: Vector3, actor: Node3D) -> float:

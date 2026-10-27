@@ -118,9 +118,52 @@ static var CATALOG := [
         "need": "一发子弹都没打出去，屋里的人却全被收拾了（枪托、手雷，或者铐走）",
         # 这一条的前身是徽章「拳拳到肉」，判据一模一样（shots_fired==0 且 kills>0），
         # 但那个名字在撒谎：扔破片雷清全场同样满足它。这里把名字改成判据的字面意思。
-        # 真·近战那条（近战击杀 ≥1 且零开火）等 player.gd 的近战击杀计数落地再开。
+        # 真·近战那条（melee_only）已随第 2 波的近战击杀计数落地。
         "test": func(r: Dictionary, _c: Dictionary) -> bool:
             return bool(r.get("won", false)) and int(r.get("shots_fired", 0)) == 0 and int(r.get("kills", 0)) > 0},
+    {
+        "id": "bpm", "name": "一枪一个", "group": "枪法", "scope": SCOPE_RUN, "dark": false,
+        "need": "连续 6 次扣扳机次次都命中（中间空一枪就重新数）",
+        "test": func(r: Dictionary, _c: Dictionary) -> bool:
+            return bool(r.get("won", false)) and int(r.get("best_hit_streak", 0)) >= 6},
+    {
+        "id": "full_mag", "name": "永远留一手", "group": "枪法", "scope": SCOPE_RUN, "dark": false,
+        "need": "整局一次都没有打空弹匣再换弹（这一局至少开过一枪才算数）",
+        "test": func(r: Dictionary, _c: Dictionary) -> bool:
+            return bool(r.get("won", false)) and int(r.get("dry_reloads", 0)) == 0 and int(r.get("shots_fired", 0)) > 0},
+
+
+    # ---------------- 战术与门（第 2 波：门/投掷/手电/卡车这几处系统耦合出来的巧思）----------------
+    {
+        "id": "door_kicker", "name": "三脚门", "group": "战术", "scope": SCOPE_RUN, "dark": false,
+        "need": "一局里亲手踹开 3 扇上锁的门（AI 自己踹的不算）",
+        "test": func(r: Dictionary, _c: Dictionary) -> bool:
+            return bool(r.get("won", false)) and int(r.get("door_kicks", 0)) >= 3},
+    {
+        "id": "breacher", "name": "破门专家", "group": "战术", "scope": SCOPE_RUN, "dark": false,
+        "need": "一局里用霰弹打锁 3 扇门，一响一开",
+        "test": func(r: Dictionary, _c: Dictionary) -> bool:
+            return bool(r.get("won", false)) and int(r.get("door_breaches", 0)) >= 3},
+    {
+        "id": "gap_shot", "name": "缝里塞惊喜", "group": "战术", "scope": SCOPE_RUN, "dark": false,
+        "need": "对着开了一条缝的门按 G，让闪光弹从缝里滑进去（不必赌那颗球能不能穿过空档）",
+        "test": func(r: Dictionary, _c: Dictionary) -> bool:
+            return bool(r.get("won", false)) and int(r.get("gap_throws", 0)) >= 1},
+    {
+        "id": "pierce", "name": "隔山打牛", "group": "战术", "scope": SCOPE_RUN, "dark": false,
+        "need": "穿透门板或薄隔墙之后仍命中人体，一局里 3 次",
+        "test": func(r: Dictionary, _c: Dictionary) -> bool:
+            return bool(r.get("won", false)) and int(r.get("pierce_hits", 0)) >= 3},
+    {
+        "id": "dark_hands", "name": "夜行者", "group": "战术", "scope": SCOPE_RUN, "dark": false,
+        "need": "全胜，且手电从头到尾没亮过（出生它是开着的——先关掉，再摸黑）",
+        "test": func(r: Dictionary, _c: Dictionary) -> bool:
+            return bool(r.get("won", false)) and int(r.get("flash_on_frames", 0)) == 0},
+    {
+        "id": "trucker", "name": "压哨拦车", "group": "战术", "scope": SCOPE_RUN, "dark": false,
+        "need": "商场行动里，卡车倒计时剩下不到 10 秒时仍把这局打赢了",
+        "test": func(r: Dictionary, _c: Dictionary) -> bool:
+            return bool(r.get("won", false)) and float(r.get("truck_time_left", -1.0)) >= 0.0 and float(r["truck_time_left"]) < 10.0},
 
 
     # ---------------- 这一局是怎么选的（时段 / 难度）----------------
@@ -152,6 +195,31 @@ static var CATALOG := [
         "need": "队友在同一局里倒下 3 次，你仍然把这间屋子干完了",
         "test": func(r: Dictionary, _c: Dictionary) -> bool:
             return bool(r.get("won", false)) and int(r.get("buddy_downs", 0)) >= 3},
+    {
+        "id": "bad_deal", "name": "上过当", "group": "队友", "scope": SCOPE_RUN, "dark": false,
+        "need": "放过一个举手的人，他重新拿起枪，而你还是把这局打赢了",
+        "test": func(r: Dictionary, _c: Dictionary) -> bool:
+            return bool(r.get("won", false)) and int(r.get("rebel_events", 0)) >= 1},
+    {
+        "id": "negotiator", "name": "断腿谈判术", "group": "队友", "scope": SCOPE_RUN, "dark": false,
+        "need": "不打躯干不打头，专打腿和胳膊，靠这个逼降 4 个人",
+        "test": func(r: Dictionary, _c: Dictionary) -> bool:
+            return int(r.get("limb_submits", 0)) >= 4},
+    {
+        "id": "flash_victim", "name": "亮瞎我自己", "group": "队友", "scope": SCOPE_RUN, "dark": false,
+        "need": "被自己扔出去的闪光弹晃个正着（隔墙、转身、手滑都算——它认的是白屏那一刻）",
+        "test": func(r: Dictionary, _c: Dictionary) -> bool:
+            return int(r.get("self_flashes", 0)) >= 1},
+    {
+        "id": "one_boom", "name": "一锅端", "group": "队友", "scope": SCOPE_RUN, "dark": false,
+        "need": "一发破片雷同时放倒至少 2 个还能打的人",
+        "test": func(r: Dictionary, _c: Dictionary) -> bool:
+            return int(r.get("multi_frag_booms", 0)) >= 1},
+    {
+        "id": "melee_only", "name": "拳拳到肉", "group": "队友", "scope": SCOPE_RUN, "dark": false,
+        "need": "一发子弹不打，用枪托或匕首放倒至少一个人，还把这局打赢了",
+        "test": func(r: Dictionary, _c: Dictionary) -> bool:
+            return bool(r.get("won", false)) and int(r.get("melee_kills", 0)) >= 1 and int(r.get("shots_fired", 0)) == 0},
 
 
     # ---------------- 生涯累计 ----------------
@@ -313,8 +381,23 @@ static func title_of(career: Dictionary) -> String:
 #  运行时：订阅流程事件、写生涯档案、弹提示
 # ============================================================
 
+## 成就「亮瞎我自己」的账：HUD 在白屏那一刻回调（玩家的闪光弹真的晃到了自己）。
+## 放本脚本而不是 HUD——源侧只报事件，计数与快照口径都留在结算这边。
+static var self_flashes := 0
+static func note_self_flash() -> void:
+    self_flashes += 1
+
 var _revives_at_start := 0    # Buddy.revives 是跨重开累计的静态数：开局取快照，结算取增量
 var _downs_at_start := 0
+## 第 2 波源侧静态计数的开局快照（door/weapon/weapon_manager/player/enemy/throwable 六处）
+var _snap := {}
+## 本局内的事件账（不用静态：run_started 清零、run_finished 读走）
+var _run_active := false
+var _streak := 0              # 当前连续命中（stats_shot_fired 置疑、stats_shot_hit 结账）
+var _streak_best := 0
+var _awaiting_hit := false
+var _rebels := 0
+var _last_truck_time := -1.0  # 商场卡车倒计时的最后读数（没收到过 = -1，判据就永远不亮）
 var _pending: Array[String] = []
 var _toast_panel: Panel
 var _toast_label: Label
@@ -325,13 +408,57 @@ func _ready() -> void:
     migrate_legacy(GameState.career)
     EventBus.run_started.connect(_on_run_started)
     EventBus.run_finished.connect(_on_run_finished)
+    EventBus.stats_shot_fired.connect(_on_shot_fired)
+    EventBus.stats_shot_hit.connect(_on_shot_hit)
+    EventBus.enemy_rebelled.connect(_on_enemy_rebelled)
+    EventBus.truck_timer.connect(_on_truck_timer)
     _build_toast()
 
 
 func _on_run_started() -> void:
     _revives_at_start = int(Buddy.revives)
     _downs_at_start = int(Buddy.down_events)
+    _snap = {
+        "kick": int(Door.kick_unlocks), "breach": int(Door.breach_unlocks),
+        "dry": int(Weapon.dry_reloads), "pierce": int(Weapon.pierce_hits),
+        "gap": int(WeaponManager.gap_throws), "flash": int(Player.flash_on_frames),
+        "melee_w": int(Weapon.melee_kills), "melee_p": int(Player.melee_kills),
+        "limb": int(Enemy.limb_submits), "boom": int(Throwable.multi_frag_booms),
+        "self": int(self_flashes),
+    }
+    _run_active = true
+    _streak = 0
+    _streak_best = 0
+    _awaiting_hit = false
+    _rebels = 0
+    _last_truck_time = -1.0
     _pending.clear()
+
+
+func _on_shot_fired() -> void:
+    if not _run_active:
+        return
+    if _awaiting_hit:
+        _streak = 0              # 上一枪没等到命中事件：连击断了
+    _awaiting_hit = true
+
+
+func _on_shot_hit() -> void:
+    if not _run_active or not _awaiting_hit:
+        return
+    _awaiting_hit = false
+    _streak += 1
+    _streak_best = maxi(_streak_best, _streak)
+
+
+func _on_enemy_rebelled(_enemy: Node) -> void:
+    if _run_active:
+        _rebels += 1
+
+
+func _on_truck_timer(time_left: float) -> void:
+    if _run_active:
+        _last_truck_time = time_left
 
 
 ## 把"这一局"叠进档案副本里再判 —— 于是「出动十次」真的在第 10 局点亮，
@@ -365,6 +492,22 @@ func _on_run_finished(result: Dictionary) -> void:
     result["buddy_revives"] = maxi(0, int(Buddy.revives) - _revives_at_start)
     result["buddy_downs"] = maxi(0, int(Buddy.down_events) - _downs_at_start)
     result["par_s"] = float(Missions.par(int(result.get("mission", 0)))[0])
+    # 第 2 波账：源侧静态计数取差值，事件账直接交出。判据继续只读这份字典。
+    result["best_hit_streak"] = _streak_best
+    result["door_kicks"] = maxi(0, int(Door.kick_unlocks) - int(_snap.get("kick", 0)))
+    result["door_breaches"] = maxi(0, int(Door.breach_unlocks) - int(_snap.get("breach", 0)))
+    result["dry_reloads"] = maxi(0, int(Weapon.dry_reloads) - int(_snap.get("dry", 0)))
+    result["pierce_hits"] = maxi(0, int(Weapon.pierce_hits) - int(_snap.get("pierce", 0)))
+    result["gap_throws"] = maxi(0, int(WeaponManager.gap_throws) - int(_snap.get("gap", 0)))
+    result["flash_on_frames"] = maxi(0, int(Player.flash_on_frames) - int(_snap.get("flash", 0)))
+    result["melee_kills"] = maxi(0, int(Weapon.melee_kills) - int(_snap.get("melee_w", 0))) \
+        + maxi(0, int(Player.melee_kills) - int(_snap.get("melee_p", 0)))
+    result["limb_submits"] = maxi(0, int(Enemy.limb_submits) - int(_snap.get("limb", 0)))
+    result["multi_frag_booms"] = maxi(0, int(Throwable.multi_frag_booms) - int(_snap.get("boom", 0)))
+    result["self_flashes"] = maxi(0, int(self_flashes) - int(_snap.get("self", 0)))
+    result["rebel_events"] = _rebels
+    result["truck_time_left"] = _last_truck_time
+    _run_active = false
 
     # 回填结算屏那行 ⚡（原 `GameManager.badges()` 的活儿）。这一步要排在前面：
     # main.gd 的 run_finished 处理器接在我们之后，它读的就是这两个键。

@@ -57,6 +57,14 @@ func m870_eject_once() -> void:
 const KnifeStrike = preload("res://scripts/weapons/knife_strike.gd")
 var knife_strike = KnifeStrike.new()
 
+## 成就第 2 波的三本玩家账（跨局累计，结算时由 achievements.gd 取快照差值）：
+## dry_reloads  空匣才换弹的次数（「永远留一手」= 0 次）
+## pierce_hits  穿透门/薄墙之后仍命中人体的次数（「隔山打牛」）
+## melee_kills  近战击杀（枪托 jab 与匕首 commit_knife_hit 两条路径共用一本账）
+static var dry_reloads := 0
+static var pierce_hits := 0
+static var melee_kills := 0
+
 var data: WeaponData
 var ammo_in_mag := 0
 var mags: Array[int] = []      # 备用弹匣：每个元素是这一匣现有的子弹数（满匣优先取）
@@ -348,12 +356,15 @@ func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
     var pos := from
     var dmg := data.damage
     var rest := from + dir * 60.0
+    var rest_normal := -dir        # 脱靶/命中人体时没有面法线：用射向反向量贴层
     var hit_any := false
+    var penetrated := false        # 这发在此之前穿透过门/薄墙（成就「隔山打牛」只认穿透后的命中）
     for seg in 2:
         var hit := _shoot_ray(pos, dir)
         if hit.is_empty():
             break
         rest = hit.position
+        rest_normal = hit.normal
         var part := String(hit.collider.get_meta("body_part", "")) if (hit.collider as Object) != null else ""
         var person := _hit_target(hit.collider)
         if person != null:
@@ -366,6 +377,9 @@ func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
             var alive_before := foe != null and not foe.is_dead
             apply_hit_on_person(person, part, dmg * _part_mult(part), muzzle, context)
             hit_any = true
+            rest_normal = -dir
+            if penetrated:
+                pierce_hits += 1
             if alive_before:          # 命中反馈：准星命中标记（击杀变红）；人质、尸体不给
                 last_hit_head = part == Hitboxes.HEAD
                 EventBus.hit_confirmed.emit(foe.is_dead)
@@ -376,13 +390,22 @@ func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
             _kick_dropped_weapon(prop, dir, hit.position)
             Effects.prop_impact(hit.position, hit.normal)
             break
+        if prop != null and prop.has_meta("breakable"):
+            # 桌上的碗碟水壶：冲量打转 + 扣血，见底整件碎（不留弹孔——它已经没了）
+            (prop as BreakableProp).hit_by_bullet(dmg, dir, hit.position)
+            Effects.prop_impact(hit.position, hit.normal)
+            break
         Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
         _try_breach_lock(hit)
         if not _penetrates(hit.collider, hit.normal):
             break
+        penetrated = true
         dmg *= 0.5
         pos = hit.position + dir * 0.08
     Effects.tracer(muzzle, rest)
+    # 最终落点广播：训练靶场的幽灵弹着层（上一轮弹着重放）订阅这条。
+    # 只在玩家武器这条路径发；敌人/搭档的开火走各自实现，不进训练账。
+    EventBus.shot_landed.emit(rest, rest_normal)
     return hit_any
 
 
@@ -548,6 +571,9 @@ func start_reload() -> void:
         return
     if is_reloading or ammo_in_mag >= data.mag_size or mags.is_empty():
         return
+    # 成就「永远留一手」：空着匣子才换弹的次数（打空匣再换 = 暴露空档的坏习惯）
+    if ammo_in_mag <= 0:
+        dry_reloads += 1
     is_reloading = true
     _reload_timer = data.reload_time
     _slide_sound_done = false
@@ -655,5 +681,7 @@ func commit_knife_hit(stage: int, token: String) -> bool:
     AudioManager.play_2d("melee_hit", -8.0)
     if person is Enemy:
         last_hit_head = false
+        if (person as Enemy).is_dead:
+            melee_kills += 1        # 近战击杀账（与玩家枪托 jab 共用一本，见 statics 注释）
         EventBus.hit_confirmed.emit((person as Enemy).is_dead)
     return true

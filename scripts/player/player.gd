@@ -27,6 +27,13 @@ var hp := 100.0
 var is_dead := false
 var flashlight_on := true
 var night_vision_on := false
+
+## 成就第 2 波的两本玩家账（跨局累计，achievements.gd 结算时取快照差值）：
+## flash_on_frames 手电亮着的物理帧数（出生默认开着，所以「夜行者」要求真的把它关掉）
+## melee_kills     枪托 jab 近战击杀（匕首那本在 weapon.gd，结算并成同一条）
+static var flash_on_frames := 0
+static var melee_kills := 0
+
 const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 var current_interact_text := ""
 
@@ -191,7 +198,8 @@ func _commit_melee_hit() -> void:
     if is_dead:return
     var from := cam.global_position
     var fwd := -cam.global_transform.basis.z
-    var query := PhysicsRayQueryParameters3D.create(from, from + fwd * 2.3, 1 | 4 | 8 | 64)
+    # 128 = 掉落枪与可破坏小件（弹道互认那一层）：枪托也该能把桌上的碗扫下去
+    var query := PhysicsRayQueryParameters3D.create(from, from + fwd * 2.3, 1 | 4 | 8 | 64 | 128)
     var hit := get_world_3d().direct_space_state.intersect_ray(query)
     if hit.is_empty():
         return
@@ -201,8 +209,13 @@ func _commit_melee_hit() -> void:
         enemy.add_suppression(0.8, from)
         enemy.apply_stun(0.9)
         enemy.take_damage(55.0, false, from, self)
+        if enemy.is_dead:
+            melee_kills += 1        # 近战击杀账（与匕首 commit_knife_hit 共用一本，见 statics 注释）
         AudioManager.play_2d("melee_hit", -4.0)
         EventBus.hit_confirmed.emit(false)
+    elif collider is BreakableProp:
+        # 一枪托砸碎（近战 55 伤害，脆件直接见底；结实件先飞再碎）
+        (collider as BreakableProp).hit_by_bullet(55.0, fwd, hit.position)
     elif collider != null and collider.has_meta("door"):
         # 枪托砸门 = 踹门（上锁的门靠这个一脚一脚开）
         var door: Door = collider.get_meta("door")
@@ -659,6 +672,8 @@ static func locomotion_speed(want_crouch: bool, sprinting: bool, ads: bool,
 
 
 func _physics_process(delta: float) -> void:
+    if flashlight_on:
+        flash_on_frames += 1
     if _melee_cd > 0.0:
         _melee_cd -= delta
     if _shout_cd > 0.0:

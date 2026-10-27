@@ -11,6 +11,8 @@ const FpsDirector = preload("res://scripts/fps/fps_director.gd")
 ## 第一人称管线总开关（回退用）
 const USE_FPS_PIPELINE := true
 const M870Director = preload("res://scripts/fps/shotgun/m870_fps_director.gd")
+## 成就「缝里塞惊喜」的账：玩家从门缝塞进闪光弹的次数（跨局累计，结算取快照差值）
+static var gap_throws := 0
 var rifle_director
 var m870_director
 
@@ -351,6 +353,8 @@ func _release_throw(kind: String) -> bool:
                 from = at
                 dir = into
                 through_crack = true
+    if through_crack:
+        gap_throws += 1          # 成就「缝里塞惊喜」：从门缝塞进去一次（跨局累计，结算取差值）
     t.launch_dir = dir.normalized() * (4.5 if through_crack else 9.0) \
         + Vector3.UP * (1.1 if through_crack else 2.4)
     var spawn := from + (Vector3.DOWN * 0.25 if through_crack else dir * 0.35 + Vector3.DOWN * 0.05)
