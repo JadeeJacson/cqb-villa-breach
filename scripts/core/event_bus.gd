@@ -21,6 +21,9 @@ signal evidence_taken(evidence: Node)                     # 一件物证被封�
 signal hit_confirmed(killed: bool)                       # 玩家命中反馈（HUD 准星）
 signal stats_shot_fired                                  # 玩家扣一次扳机
 signal stats_shot_hit                                    # 该次扣扳机命中了敌人
+signal shot_landed(pos: Vector3, normal: Vector3)         # 玩家每发弹丸的最终落点+贴面法线（训练幽灵弹着层用）
+signal throwable_detonated(projectile: Node)              # 投掷物起爆带出手者身份（走在 explosion 前；成就「亮瞎我自己」用）
+signal enemy_rebelled(enemy: Node)                        # 投降嫌犯反水重新拿起枪（成就「上过当」用）
 
 # ---- 流程 ----
 signal run_started

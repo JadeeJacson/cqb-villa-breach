@@ -4,6 +4,7 @@ extends Node3D
 const Briefing = preload("res://scripts/flow/training_briefing.gd")
 const Throwing = preload("res://scripts/flow/training_throwing.gd")
 const Tactics = preload("res://scripts/flow/training_tactics.gd")
+const GhostShots = preload("res://scripts/flow/training_ghost_shots.gd")
 const Ui = preload("res://scripts/ui/ui_kit.gd")
 enum Stage { INTRO, PRACTICE, BRIEFING, PAUSED }
 var tactics = Tactics.new()
@@ -32,6 +33,9 @@ var _return_stage := Stage.PRACTICE
 var _released := false
 var _failure := false
 var career_at_entry: Dictionary
+# 幽灵弹着层：ghost_layer 只挂上一轮弹着的青色点；ghost_count 给自由靶场提示行用
+var ghost_layer: Node3D
+var ghost_count := 0
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -85,6 +89,7 @@ func _ready() -> void:
     col.add_child(actions)
     EventBus.stats_shot_fired.connect(func() -> void: shots += 1)
     EventBus.stats_shot_hit.connect(func() -> void: hits += 1)
+    EventBus.shot_landed.connect(_on_shot_landed)
     EventBus.player_died.connect(_practice_failed)
     for child in get_children():
         if child != ui:
@@ -173,6 +178,23 @@ func start_practice(guided: bool) -> void:
     hud.visible = true
     get_tree().paused = false
     Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+    _respawn_ghost_layer()
+
+## 幽灵弹着（RANGE ghostShots）：每次开练读出上一轮弹着重放成青色点，
+## 然后清账从头记——本轮的弹着边打边落盘，下一轮 start_practice 时重放。
+## 同一场景内多次进入练习（战术/投掷完成后回来）也是一轮新账。
+func _respawn_ghost_layer() -> void:
+    if ghost_layer != null and is_instance_valid(ghost_layer):
+        ghost_layer.queue_free()
+    ghost_layer = Node3D.new()
+    ghost_layer.name = "GhostShotLayer"
+    add_child(ghost_layer)
+    ghost_count = GhostShots.spawn_layer(ghost_layer, GhostShots.take_prev_session(GhostShots.LESSON_RANGE))
+
+func _on_shot_landed(pos: Vector3, normal: Vector3) -> void:
+    if stage != Stage.PRACTICE:
+        return
+    GhostShots.append(GhostShots.LESSON_RANGE, pos, normal)
 
 func start_tactics() -> void:
     start_practice(false)
@@ -267,7 +289,10 @@ func _process(_delta: float) -> void:
         return
     var interact := GameState.bound_key_text("interact")
     var lines := ["1/6 移动至少 1.5 米：%s / %s / %s / %s" % [GameState.bound_key_text("move_forward"),GameState.bound_key_text("move_back"),GameState.bound_key_text("move_left"),GameState.bound_key_text("move_right")],"2/6 对准正前方被动训练靶：瞄准并命中一次（使用真实弹药与命中判定）","3/6 按 %s 完成换弹；等待弹匣实际补充" % GameState.bound_key_text("reload"),"4/6 走到右侧门，按住 %s 把门推开" % interact,"5/6 走到左侧人质，按住 %s 扶起（保留背铐）" % interact,"6/6 到左后方桌边，按 %s 收取训练证物" % interact]
-    prompt.text = (lines[step] if step >= 0 and step < lines.size() else "自由靶场 / 正式武器与交互 · 被动靶不会自主还击") + "\nEsc：暂停 / 重置 / 简报 / 返回菜单"
+    var range_line := "自由靶场 / 正式武器与交互 · 被动靶不会自主还击"
+    if ghost_count > 0:
+        range_line += "\n青色幽灵点 = 上一轮的 %d 处弹着，对照本轮散布" % ghost_count
+    prompt.text = (lines[step] if step >= 0 and step < lines.size() else range_line) + "\nEsc：暂停 / 重置 / 简报 / 返回菜单"
 
 func briefing() -> void:
     stage = Stage.BRIEFING
