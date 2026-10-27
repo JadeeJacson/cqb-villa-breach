@@ -272,6 +272,11 @@ func _on_interact_pressed() -> void:
         if breaker != null:
             breaker.toggle()
             return
+        # 可交互家具（抽屉/柜门/暗格 stash）：与门同一条交互射线，门语义优先于家具
+        var furniture: Variant = _interactive_aimed()
+        if furniture != null:
+            furniture.interact(self)
+            return
         var suspect := _suspect_aimed()
         if suspect != null:
             _cuff_target = suspect
@@ -601,6 +606,28 @@ func _interact_ray() -> Dictionary:
     return get_world_3d().direct_space_state.intersect_ray(query)
 
 
+## 可交互家具（抽屉/柜门）：与门同一条交互射线命中层 1——识别标记见 interactive_prop.gd
+func _interactive_aimed() -> Variant:
+    var hit := _interact_ray()
+    if hit.is_empty():
+        return null
+    var c: Object = hit.collider
+    if c != null and c.has_meta("interactive_prop"):
+        return c
+    return null
+
+
+## 抽屉/暗格 stash：当前武器补一整匣备用（与掉落枪补弹同一条 mags 账；声音由交互件那边放）
+func grant_stash_ammo(mags_n: int = 1) -> void:
+    if weapon_mgr == null or is_dead:
+        return
+    var w := weapon_mgr.current()
+    if w == null or w.data == null or w.data.model_kind == "knife":
+        return
+    for i in maxi(1, mags_n):
+        w.mags.append(int(w.data.mag_size))
+
+
 ## 交互提示文本（HUD 直接用）
 func _update_interact_text() -> void:
     if _low_peek:
@@ -637,6 +664,10 @@ func _update_interact_text() -> void:
     var breaker: Variant = _breaker_in_reach()
     if breaker != null:
         current_interact_text = "总配电箱 · 点按 F %s" % ["拉闸断电" if breaker.powered else "合闸送电"]
+        return
+    var furniture: Variant = _interactive_aimed()
+    if furniture != null:
+        current_interact_text = furniture.prompt()
         return
     if _buddy_aimed() != null:
         # 指着队友就能派活（制作人的第 8 条）。没有门可指派时这两条键什么都不做，

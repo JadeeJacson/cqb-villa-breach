@@ -56,6 +56,10 @@ static func initialize(root: Node3D) -> Dictionary:
     var props: Dictionary=preload("res://scripts/world/villa_breakable_props.gd").apply(root)
     if not bool(props.ok):return {"ok":false,"error":String(props.error)}
     root.set_meta("villa_breakable_props",props)
+    # 二期：可交互家具（贴墙、烘焙后进树）+ 表面扫描扩量的 box 可碎件
+    var props2: Dictionary=preload("res://scripts/world/villa_interactive_props.gd").apply(root)
+    if not bool(props2.ok):return {"ok":false,"error":String(props2.error)}
+    root.set_meta("villa_interactive_props",props2)
     return {"ok":true}
 static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary={}) -> int:
     var spec: Dictionary=root.get_meta("villa_mission_spec")

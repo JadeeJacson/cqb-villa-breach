@@ -1,6 +1,8 @@
 class_name BreakableProp
 extends RigidBody3D
-## 可破坏小件（素材库 tier=breakable 的 vendored 模型）：桌上的碗碟水壶花盆。
+## 可破坏小件（素材库 tier=breakable 的数据件）：桌上的碗碟水壶花盆。
+## 一期 = vendored glTF（entry.model），二期 = catalog 纯 box/cyl 数据（entry.parts，
+## 经 CatalogKit 渲染，零模型依赖）。
 ##
 ## 弹道互认走掉落枪那套 layer 128（weapon._shoot_ray 的 mask 里有它，nav 烘焙 mask=1
 ## 看不见它，玩家从旁边走过也不绊脚——它们本来就该摆在台面上）。
@@ -8,6 +10,8 @@ extends RigidBody3D
 ## 模型藏掉、按材质撒碎渣（tween 重力，非物理，与 Effects 的碎屑同一思路）、
 ## 按材质放一声碎响（玻璃/陶瓷/金属各走已有的 impact_* 采样）。
 ## 破片雷：EventBus.explosion 里按距离补伤害——雷把桌子掀了小件也该碎。
+
+const CatalogKit = preload("res://scripts/props/catalog_kit.gd")
 
 const MAT_SOUND := {
     "glass": ["impact_glass", Color(0.75, 0.85, 0.9)],
@@ -39,7 +43,10 @@ func _on_explosion(pos: Vector3, _is_flash: bool) -> void:
             shatter()
 
 
-## 从 vendored 数据表实例化一条。失败返回 null（调用方跳过该点）。
+## 从数据条目实例化一条。两种来源：
+##   entry.model  = vendored glTF（一期，11 件真实模型）
+##   entry.parts  = catalog 纯 box/cyl 数据（二期，residential 等包的杂物，零模型依赖）
+## 失败返回 null（调用方跳过该点）。
 static func create(parent: Node3D, entry: Dictionary, at: Vector3) -> BreakableProp:
     var p := BreakableProp.new()
     p.prop_id = String(entry["id"])
@@ -50,12 +57,19 @@ static func create(parent: Node3D, entry: Dictionary, at: Vector3) -> BreakableP
     p.collision_layer = 128
     p.collision_mask = 1 | 4
     p.mass = 0.4
-    var scene: PackedScene = load(String(entry["model"]))
-    if scene == null:
+    if entry.has("model"):
+        var scene: PackedScene = load(String(entry["model"]))
+        if scene == null:
+            p.free()
+            return null
+        p._visual = scene.instantiate()
+        p.add_child(p._visual)
+    elif entry.has("parts"):
+        p._visual = CatalogKit.build_visual(entry)
+        p.add_child(p._visual)
+    else:
         p.free()
         return null
-    p._visual = scene.instantiate()
-    p.add_child(p._visual)
     var size: Array = entry["size"]
     var box := BoxShape3D.new()
     box.size = Vector3(size[0], size[1], size[2])
