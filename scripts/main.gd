@@ -46,7 +46,11 @@ func _ready() -> void:
     # 2026-10-25 三新图转正（制作人指令）：北仓槽位 = 北仓重置（封存行动），与商场重制同款
     # 重定向机制。老北仓几何（depot_builder）留给「经典地图」入口（legacy_depot_launch meta）
     # 与回归（--legacy-depot）。
+    # auto_start=false 的 main.tscn 加载（北仓内「回主菜单」/ 冷启动读档）必须落在
+    # 主菜单：重定向无条件命中时，回菜单会立刻被弹回北仓，玩家永远出不去。
+    # 真实出击（菜单 → REBUILD 重载）恒带 auto_start=true，重定向照旧。
     if Missions.map_key(GameState.mission)=="depot" \
+            and GameState.auto_start \
             and not "--legacy-depot" in OS.get_cmdline_user_args() \
             and not Engine.get_meta("legacy_depot_launch",false):
         Engine.set_meta("depot_reset_launch",true)

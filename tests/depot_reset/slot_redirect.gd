@@ -3,6 +3,8 @@ extends Node
 ## 主菜单选「北仓 · 重置 · 封存行动」→ main.tscn 带 mission=1 起局 →
 ## main.gd 重定向到 depot_reset_mission.tscn，场景自动开局且无失败。
 ## 与 tests/mall_reset/menu_entry.tscn 同一套口径。
+## 2026-10-29 回主菜单修复后两条腿：出击腿 auto_start=true（与 _reload_for_launch
+## 同款）；回菜单腿 auto_start=false 必须留在主菜单，不许被重定向弹回北仓。
 const Runtime = preload("res://scripts/world/depot_reset/mission.gd")
 var passed := 0
 var failed := 0
@@ -18,7 +20,7 @@ func run(tree: SceneTree) -> void:
     tree.current_scene = null
     var mission_backup: int = GameState.mission
     GameState.mission = 1
-    GameState.auto_start = false
+    GameState.auto_start = true
     if tree.change_scene_to_file("res://scenes/main.tscn") != OK:
         check(false,"cannot open main scene")
         AudioManager.request_quit(1)
@@ -38,6 +40,19 @@ func run(tree: SceneTree) -> void:
     while not bool(runtime.get("started")) and Time.get_ticks_msec() - t0 < 60000:
         await tree.process_frame
     check(bool(runtime.get("started")), "redirected mission auto-starts")
+    # 回菜单腿：北仓内「回主菜单」= auto_start=false 的 main.tscn 加载，
+    # 必须真的落在主菜单（修复前被重定向弹回北仓 = 玩家无法退出）。
+    GameState.mission = 1
+    GameState.auto_start = false
+    if tree.change_scene_to_file("res://scenes/main.tscn") != OK:
+        check(false,"cannot reopen main scene for menu leg")
+    else:
+        t0 = Time.get_ticks_msec()
+        while Time.get_ticks_msec() - t0 < 8000:
+            await tree.process_frame
+        var cur: Node = tree.current_scene
+        check(cur != null and not (cur is Runtime), "menu return stays out of depot mission")
+        check(cur != null and int(cur.get("mode")) == 0, "menu return lands in main menu mode")
     GameState.mission = mission_backup
     print("DEPOT_SLOT_REDIRECT passed=%d failed=%d" % [passed,failed])
     AudioManager.request_quit(0 if failed==0 else 1)
