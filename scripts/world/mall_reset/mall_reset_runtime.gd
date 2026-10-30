@@ -81,7 +81,12 @@ func _build() -> void:
     for row: Dictionary in sources.files:
         var path: String = "res://"+row.path
         var bytes_path := path if FileAccess.file_exists(path) else path+".source"
-        if not FileAccess.file_exists(bytes_path) or FileAccess.get_sha256(bytes_path)!=row.sha256:
+        if not FileAccess.file_exists(bytes_path):
+            _fail("Source asset missing: "+row.path)
+            return
+        # 导出包里 res://*.gltf 已重映射为导入产物，sha256 必不匹配——强校验只在工程
+        # 源态有意义（与 villa_breakable_props 同口径），导出态退化为在场校验。
+        if OS.has_feature("editor") and FileAccess.get_sha256(bytes_path)!=row.sha256:
             _fail("Source asset hash mismatch: "+row.path)
             return
     stats.source_assets_verified = sources.files.size()
