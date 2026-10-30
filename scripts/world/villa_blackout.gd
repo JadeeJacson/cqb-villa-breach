@@ -70,16 +70,18 @@ static func apply(sample: Dictionary) -> Dictionary:
         return {"ok": false, "error": "blackout_no_main_lights"}
     var extras := _bind_emissives(sample, keep + flicker + mains)
     env.ambient_light_energy = ambient_off
-    _table_lamp(sample, Vector3(-5.65, 0.812, -10.35), 2350.0, 0.5, 2.9, "WestStudy")
-    _table_lamp(sample, Vector3(-0.35, 4.212, -6.3), 2450.0, 0.5, 2.9, "UpperHall")
+    var lamp_west := _table_lamp(sample, Vector3(-5.65, 0.812, -10.35), 2350.0, 0.5, 2.9, "WestStudy")
+    var lamp_hall := _table_lamp(sample, Vector3(-0.35, 4.212, -6.3), 2450.0, 0.5, 2.9, "UpperHall")
     var breaker := Breaker.new()
     breaker.name = "VillaBreaker"
     breaker.position = BREAKER_AT
     breaker.configure(mains, env, ambient_on, ambient_off)
     sample.root.add_child(breaker)
+    # 台灯锚点随 meta 暴露：villa_breakable_props 据此避让（果盘和台灯曾叠在二层条案同一点）
     return {"ok": true, "breaker": breaker, "main": mains, "keep_on": keep,
         "flicker": flicker, "ambient_on": ambient_on, "ambient_off": ambient_off,
-        "emissive_bound": extras}
+        "emissive_bound": extras,
+        "lamps": [lamp_west.position, lamp_hall.position]}
 
 
 ## 给一盏规格灯挂行为件：能量渐变/闪烁全由 fx 驱动，本文件只管 visible。
@@ -164,9 +166,10 @@ static func _nearest_light(at: Vector3, lights: Array) -> Dictionary:
 ## 自带 LampFx 白炽微闪）。西书房那盏就在「交易名单」物证旁边——停电局里
 ## 玩家摸到书房时第一眼看见的东西。
 static func _table_lamp(sample: Dictionary, at: Vector3, kelvin: float, energy: float,
-        range_m: float, room: String) -> void:
+        range_m: float, room: String) -> Node3D:
     var lamp := Lamp.lamp_table({"on": true, "energy": energy, "range": range_m,
         "kelvin": kelvin, "seed": 31 + room.length()})
     lamp.name = "BlackoutTableLamp_" + room
     lamp.position = at
     sample.visual.add_child(lamp)
+    return lamp

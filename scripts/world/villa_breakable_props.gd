@@ -27,10 +27,15 @@ static func apply(root: Node3D) -> Dictionary:
     for entry: Dictionary in data.props:
         catalog[String(entry["id"])] = entry
     var space := root.get_world_3d().direct_space_state
-    var placed := 0
+    # 停电档的应急台灯是后加的固定摆位（villa_blackout），先来的小件别跟灯叠在同一点
+    var lamps: Array = []
+    if root.has_meta("villa_blackout"):
+        lamps = (root.get_meta("villa_blackout") as Dictionary).get("lamps", [])
+    var placed: Array = []
+    var placed_count := 0
     var skipped := 0
     for spot: Dictionary in _candidate_spots(root, data.spots):
-        if placed >= MAX_PLACED:
+        if placed_count >= MAX_PLACED:
             break
         var entry: Dictionary = catalog.get(String(spot["prop"]), {})
         if entry.is_empty():
@@ -40,12 +45,26 @@ static func apply(root: Node3D) -> Dictionary:
         if at == Vector3.INF:
             skipped += 1
             continue
+        if _too_close(at, placed, 0.35) or _too_close(at, lamps, 0.6):
+            skipped += 1
+            continue
         var prop := BreakableProp.create(root, entry, at)
         if prop == null:
             skipped += 1
             continue
-        placed += 1
-    return {"ok": true, "placed": placed, "skipped": skipped}
+        placed.append(at)
+        placed_count += 1
+    return {"ok": true, "placed": placed_count, "skipped": skipped, "positions": placed}
+
+
+## 已摆点防重叠：同批候选（物证环绕 + JSON 摆点）可能落到同一张桌子的同一点，
+## 0.35m 内直接跳过（宁少摆，不叠罗汉）。
+static func _too_close(at: Vector3, taken: Array, radius: float) -> bool:
+    for t: Variant in taken:
+        var p: Vector3 = t if t is Vector3 else Vector3(t[0], t[1], t[2])
+        if Vector2(at.x - p.x, at.z - p.z).length() < radius:
+            return true
+    return false
 
 
 ## 物证锚点旁的自动候选排前面（物证 position 本来就长在桌面上，命中率最高），
