@@ -566,6 +566,7 @@ func _request_throw(kind: String) -> void:
 
 func _enter() -> void:
     _managed = true
+    weapon.set("fps_managed", true)     # P4 复检：托管期旧 rig 后坐不再叠加；set 对桩武器静默 no-op
     weapon.visible = false
     view.visible = true
     if view.has_method("enter"):
@@ -591,6 +592,7 @@ func _leave() -> void:
     if view != null and view.has_method("cancel_action"):
         view.cancel_action(false)
     _managed = false
+    weapon.set("fps_managed", false)
     if fx != null:
         fx.reset()
     if hitmark != null:

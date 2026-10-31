@@ -29,6 +29,8 @@ var _sway_rot_v := Vector2.ZERO
 var _bob_t := 0.0
 var _bob_w := 0.0
 var _kick_z := 0.0
+var _bolt_tug_z := 0.0        # 拉机柄加性通道（独立弹簧）
+var _bolt_tug_v := 0.0
 var _kick_v := 0.0
 var _lean_lag := 0.0
 
@@ -146,6 +148,11 @@ func _process(delta: float) -> void:
     _kick_v += kacc * delta
     _kick_z += _kick_v * delta
 
+    # 7b) 拉机柄加性通道（P4e：空仓换弹上膛那一下）。独立弹簧，不与后坐叠加打架。
+    var bacc := (0.0 - _bolt_tug_z) * kick_spring_k * 0.8 - _bolt_tug_v * 10.0
+    _bolt_tug_v += bacc * delta
+    _bolt_tug_z += _bolt_tug_v * delta
+
     # 8) 侧身探头：枪基本跟着相机走（RoN 口径——枪贴着视图，人才读得懂"我在往哪边探"）。
     #    2026-10-25 制作人手感裁决：旧版"头横移 0.34m 肩只带走一半 + 反向滚 6.6°"物理上
     #    说得通，但玩家读作"反了"——右探头枪却明显往左偏、枪口斜出准星。现在只保留
@@ -154,7 +161,7 @@ func _process(delta: float) -> void:
     # 机瞄时全部归零：瞄具必须钉在屏幕中轴上，否则红点镜就偏了
     var lean := _lean_lag * (1.0 - ads_t)
 
-    position = _sway_pos + bob + breath + Vector3(-lean * lean_tuck_m, 0.0, _kick_z)
+    position = _sway_pos + bob + breath + Vector3(-lean * lean_tuck_m, 0.0, _kick_z + _bolt_tug_z)
     rotation_degrees = Vector3(
         _sway_rot.x, _sway_rot.y, _sway_rot.y * 0.3 + lean * lean_roll_deg)
 
@@ -164,3 +171,9 @@ func on_shot_fired(kick_back: float, kick_rot: float) -> void:
     _kick_v -= kick_back
     _sway_rot_v.x += randf_range(-0.5, 1.0) * kick_rot
     _sway_rot_v.y += randf_range(-0.5, 0.5) * kick_rot
+
+
+## 拉机柄拽一下（空仓换弹上膛，P4e）：向后拽 + 枪口轻点，独立弹簧自己弹回。
+func bolt_tug() -> void:
+    _bolt_tug_v -= 1.6
+    _sway_rot_v.x += 0.8

@@ -117,6 +117,7 @@ func _ready() -> void:
 
     cam.make_current()
     EventBus.explosion.connect(_on_explosion)
+    EventBus.stats_shot_fired.connect(_on_stats_shot_fired)
 
 
 ## 近爆/近处闪光：屏幕震动按距离衰减
@@ -940,6 +941,31 @@ func damage(amount: float, from_pos: Vector3) -> void:
 ## 外部震动入口（近处爆炸 / 踹门）
 func shake(amount: float) -> void:
     _shake = clampf(_shake + amount, 0.0, 1.0)
+
+
+# --- 开火相机抖动（P4 开火表现；fps_feel 三档同尺：0 关 / 1 减弱 / 2 标准）---
+## 每种枪一发的抖动幅度，与受击/近爆共用 _shake 管线（0~1 叠加、2.4/s 衰减）。
+## 抑制器 ×0.6——连枪口焰都不出的枪不该把画面抖得最凶。
+const FIRE_SHAKE := {
+    "rifle": 0.10, "smg": 0.07, "shotgun": 0.17, "pistol": 0.08, "m490": 0.15, "ir40": 0.12,
+}
+const FIRE_SHAKE_DEFAULT := 0.09
+
+static func fire_shake_for(kind: String, suppressed: bool, feel: int) -> float:
+    var amt: float = FIRE_SHAKE.get(kind, FIRE_SHAKE_DEFAULT)
+    if suppressed:
+        amt *= 0.6
+    return amt * (float(feel) * 0.5)
+
+func _on_stats_shot_fired() -> void:
+    if is_dead or weapon_mgr == null:
+        return
+    var w = weapon_mgr.current()
+    if w == null:
+        return
+    var amt := fire_shake_for(String(w.data.model_kind), bool(w.data.suppressed), GameState.fps_feel)
+    if amt > 0.001:
+        shake(amt)
 
 
 func _die() -> void:

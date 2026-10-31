@@ -28,6 +28,9 @@ var _drum_index := 0
 var _drum_spin := 1.0
 ## Dedicated M870 director owns action time only. Inventory/readiness stay here.
 var m870_managed := false
+## FPS 管线接管步枪槽时由 director 置位：弹道/弹药/音效仍走这里，
+## 但旧 rig 的视图后坐不再叠加（P4 清单「旧 rig 抖动叠加」项，2026-10-31 处理）。
+var fps_managed := false
 var m870_reload_request := Callable()
 var m870_needs_pump := false
 var m870_spent_pending := false
@@ -326,15 +329,18 @@ func try_fire(spread_deg: float) -> bool:
     if any_hit:
         EventBus.stats_shot_hit.emit()
 
-    # viewmodel 后坐
+    # viewmodel 后坐：托管期（fps_managed）姿态管线已给过后坐，旧 rig 的 kick 不再叠加。
+    # USE_FPS_PIPELINE=false 回退时 fps_managed 恒 false，这里照旧全给。
     _kick = 1.0
     _kick_rot = data.recoil_vert * 0.8
-    if _rig != null:
+    if _rig != null and not fps_managed:
         _rig.on_shot_fired(0.012 + data.recoil_vert * 0.012, data.recoil_vert * 0.5)
     _player.add_recoil(data.recoil_vert * randf_range(0.85, 1.15),
             data.recoil_horiz * (1.0 if randf() > 0.5 else -1.0) * randf_range(0.5, 1.3))
     if not bool(data.suppressed):   # 消音器：不出枪口火光、不亮焰光灯
         Effects.muzzle_flash(muzzle_world)
+    # P4 枪口余烟：焰光之后一小口灰烟；抑制器口径小、烟也小
+    Effects.muzzle_smoke(muzzle_world, base_dir, 0.5 if bool(data.suppressed) else 1.0)
     if _m870 != null:
         if not m870_managed:_m870.begin_cycle()
     else:
@@ -588,6 +594,7 @@ func start_reload() -> void:
 ## 所以「打了几发就换」不会凭空多出子弹，也不会把那半匣扔掉。
 func _finish_reload() -> void:
     if m870_managed:return # Tube rounds can only commit at shell_insert.
+    var was_empty := ammo_in_mag == 0   # 空仓换弹：上膛那一下要走拉机柄通道（P4e）
     if ammo_in_mag < data.mag_size and not mags.is_empty():
         var i := _pick_mag()
         var fresh := int(mags[i])
@@ -596,6 +603,10 @@ func _finish_reload() -> void:
             mags.append(ammo_in_mag)
         ammo_in_mag = fresh
     is_reloading = false
+    # P4e：空仓换弹完成 → 拉机柄加性通道拽一下（legacy 视图；FPS 托管视图由
+    # P5 的动作时间线接手，托管下 _rig 后坐已门控、本通道不参与）。
+    if was_empty and _rig != null and not fps_managed:
+        _rig.bolt_tug()
 
 
 func _pick_mag() -> int:
