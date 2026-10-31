@@ -48,6 +48,7 @@ var _truck_enabled := false            # 本局是否启用卡车倒计时
 var _ch: Array[ColorRect] = []        # 准星四臂
 var _ch_dot: ColorRect                # 红点镜的 2D 红点
 var _ch_glow: ColorRect               # 红点外面那圈光晕
+var _door_hint: Label                 # 近门上下文提示（准星下方，5Hz）
 var _hm: Array[ColorRect] = []        # 命中标记四臂
 var _dd: Array[ColorRect] = []        # 受击方向扇形（RoN 式：告诉你子弹从哪来）
 var _dd_rad := 0.0
@@ -106,6 +107,16 @@ func _ready() -> void:
 
 func bind_player(p: Player) -> void:
     player = p
+
+
+## 近门提示文案（door-interaction 3.4）：按门状态给一行按键提示。
+## 纯函数，回归直接喂状态，不必起一扇真门。锁门 F 是推不开的，别骗人按键。
+static func door_hint_text(locked: bool, closed: bool) -> String:
+    if locked:
+        return "门上着锁 · [V] 踹开"
+    if closed:
+        return "开门 [F] · 按住开到底"
+    return "关门 [F]"
 
 
 func _on_player_damaged(hp: float, from: Vector3) -> void:
@@ -403,6 +414,21 @@ func _build_ammo() -> void:
     _ch_dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _ch_dot.visible = false
     _root.add_child(_ch_dot)
+    # 近门提示（door-interaction 3.4）：准星下方一行小字，走 5Hz 重算。
+    # 纯反馈件不进 audit；带投影保 bright 场景可读。
+    _door_hint = Label.new()
+    _door_hint.name = "门提示"
+    _door_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _door_hint.add_theme_font_size_override("font_size", Ui.S_TINY)
+    _door_hint.add_theme_color_override("font_color", Ui.INK)
+    _door_hint.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.75))
+    _door_hint.add_theme_constant_override("shadow_offset_x", 1)
+    _door_hint.add_theme_constant_override("shadow_offset_y", 1)
+    _door_hint.position = Vector2(640 - 180, 388)
+    _door_hint.size = Vector2(360, 22)
+    _door_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _door_hint.visible = false
+    _root.add_child(_door_hint)
     # 命中标记（四斜臂）
     for i in 4:
         var r := ColorRect.new()
@@ -724,6 +750,12 @@ func _process(delta: float) -> void:
 ## 目标行 + 倒计时行（0.2s 一拍）：这一段每拍要扫敌人/人质/物证三组节点、
 ## 问一遍导演、按名字找一次卡车 —— 全是主线程的活，逐帧跑纯属白缴税。
 func _rescan_readouts() -> void:
+    # 近门提示（door-interaction 3.4）：与交互键同一条射线，玩家侧 5Hz 算一次足够。
+    # player 在 _process 里保证非空；门为 null（没瞄准/低姿观察中）就收起来。
+    var door: Door = player.aimed_door()
+    if door != null:
+        _door_hint.text = door_hint_text(door.locked, door.is_closed())
+    _door_hint.visible = door != null
     # 卡车倒计时（仅商场图）
     if _truck_enabled and _truck_timer != null:
         _truck_timer.visible = true

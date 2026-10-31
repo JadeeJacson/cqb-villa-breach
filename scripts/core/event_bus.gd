@@ -17,6 +17,14 @@ signal hostage_died(hostage: Node)                        # 人质伤亡 → 任
 signal hostage_rescued(hostage: Node)                     # 人质获准带铐起立并护送离开危险区
 signal evidence_taken(evidence: Node)                     # 一件物证被封进证物袋
 
+# ---- 门生命周期（door-interaction 3.1：交互可观测。训练课/成就/复盘订阅这个，
+# 不依赖 door.gd 的静态计数。动作发生时发一次，动画逐帧不发。身份不进信号：
+# 成就的「谁干的」走它自己的埋点口径，这里只广播「门发生了什么」）----
+signal door_nudged(door: Node)                            # 点按开了一条缝（crack_open）
+signal door_opened(door: Node)                            # 开到底（按住缓开/踹开/AI 推开/霰弹破锁）
+signal door_closed(door: Node)                            # 关回（玩家 F / AI 带上）
+signal door_kicked(door: Node)                            # 踹门动作（含没踹开的那几脚与 AI 踹锁）
+
 # ---- 战斗反馈 / 统计 ----
 signal hit_confirmed(killed: bool)                       # 玩家命中反馈（HUD 准星）
 signal stats_shot_fired                                  # 玩家扣一次扳机

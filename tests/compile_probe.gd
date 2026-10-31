@@ -149,6 +149,8 @@ const TARGETS := [
     "res://tests/verify_graphics_settings.gd",
     "res://tests/shot_graphics_panel.gd",
     "res://tests/verify_graphics_maps.gd",
+    # door-interaction 3.1/3.4：事件契约套件进 parse 清单
+    "res://tests/verify_door_events.gd",
 ]
 
 

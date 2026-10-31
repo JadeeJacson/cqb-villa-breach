@@ -336,6 +336,7 @@ func crack_open(from: Vector3 = Vector3.INF, pull: bool = false) -> void:
     if _a >= CRACK_ANGLE - 0.001:
         return
     _emit_open_sfx(SoundBus.DOOR_SLOW, -20.0, "door_creak", 0.8)
+    EventBus.door_nudged.emit(self)
     _swing_to(CRACK_ANGLE, CRACK_ANGLE / SWING_TIME, Mode.SWING)
 
 
@@ -347,6 +348,7 @@ func swing_open(from: Vector3 = Vector3.INF, pull: bool = false) -> void:
     if _a >= FULL_ANGLE - 0.001:
         return
     _emit_open_sfx(SoundBus.DOOR_PUSH, -10.0, "door_creak", 1.0)
+    EventBus.door_opened.emit(self)
     _swing_to(FULL_ANGLE, FULL_ANGLE / SWING_TIME, Mode.SWING)
 
 
@@ -416,6 +418,7 @@ func ai_close() -> void:
         return            # 门板是静态盒，把人夹在门板里等于把他钉在门框上
     SoundBus.ping(global_position + Vector3.UP * 1.0, SoundBus.DOOR_PUSH, 0.3, self)
     AudioManager.play_3d("door_close", global_position, -14.0, randf_range(0.9, 1.1), 12.0)
+    EventBus.door_closed.emit(self)
     _swing_to(0.0, _a / AI_CLOSE_TIME, Mode.CLOSE)
 
 
@@ -457,6 +460,7 @@ func hold_open() -> void:
     if locked or _a >= FULL_ANGLE - 0.001:
         return
     _emit_open_sfx(SoundBus.DOOR_SLOW, -20.0, "door_creak", 0.85)
+    EventBus.door_opened.emit(self)
     mode = Mode.HOLD
     _target = FULL_ANGLE
     _rate = HOLD_RATE
@@ -494,6 +498,9 @@ func peek_open() -> void:
 
 ## 踹门 / 枪托砸门 / 冲刺撞门：暴力甩开 + 巨响。上锁的门按 KICK_ODDS 逐脚累加概率。
 func kick(from: Vector3 = Vector3.INF) -> void:
+    if is_open and _a >= FULL_ANGLE - 0.001:
+        return
+    EventBus.door_kicked.emit(self)
     if locked:
         _dir = _dir_from(from)
         _kicks += 1
@@ -505,6 +512,7 @@ func kick(from: Vector3 = Vector3.INF) -> void:
             _swing_to(deg_to_rad(4.0), deg_to_rad(4.0) / 0.06, Mode.SWING)
             return
         _unlock("踹开（第 %d 脚）" % _kicks)
+        EventBus.door_opened.emit(self)
         _swing_to(FULL_ANGLE, FULL_ANGLE / KICK_TIME, Mode.SWING)
         return
     if is_open and _a >= FULL_ANGLE - 0.001:
@@ -512,6 +520,7 @@ func kick(from: Vector3 = Vector3.INF) -> void:
     _dir = _dir_from(from)
     SoundBus.ping(global_position + Vector3.UP * 1.0, SoundBus.DOOR_KICK, 1.0, self)
     AudioManager.play_3d("door_kick", global_position, -2.0, randf_range(0.95, 1.05), 45.0)
+    EventBus.door_opened.emit(self)
     _swing_to(FULL_ANGLE, FULL_ANGLE / KICK_TIME, Mode.SWING)
 
 
@@ -519,9 +528,11 @@ func kick(from: Vector3 = Vector3.INF) -> void:
 func breach() -> void:
     if not locked:
         return
+    EventBus.door_kicked.emit(self)
     SoundBus.ping(global_position + Vector3.UP * 1.0, SoundBus.DOOR_KICK, 1.0, self)
     AudioManager.play_3d("door_kick", global_position, 0.0, randf_range(0.85, 0.95), 50.0)
     _unlock("霰弹破锁")
+    EventBus.door_opened.emit(self)
     _swing_to(FULL_ANGLE, FULL_ANGLE / KICK_TIME, Mode.SWING)
 
 
@@ -559,6 +570,7 @@ func ai_open(from: Vector3 = Vector3.INF) -> void:
     if locked:
         _dir = _dir_from(from)
         _kicks += 1
+        EventBus.door_kicked.emit(self)
         SoundBus.ping(global_position + Vector3.UP * 1.0, SoundBus.DOOR_KICK, 1.0, self)
         AudioManager.play_3d("door_kick", global_position, -3.0, randf_range(0.92, 1.02), 42.0)
         if randf() < float(KICK_ODDS[mini(_kicks - 1, KICK_ODDS.size() - 1)]):
@@ -569,6 +581,7 @@ func ai_open(from: Vector3 = Vector3.INF) -> void:
         return
     _dir = _dir_from(from)
     _emit_open_sfx(SoundBus.DOOR_PUSH, -8.0, "door_creak", 0.95)
+    EventBus.door_opened.emit(self)
     _swing_to(FULL_ANGLE, FULL_ANGLE / AI_TIME, Mode.SWING)
 
 
@@ -577,6 +590,7 @@ func close_door() -> void:
         return
     SoundBus.ping(global_position + Vector3.UP * 1.0, SoundBus.DOOR_PUSH, 0.55, self)
     AudioManager.play_3d("door_close", global_position, -10.0, randf_range(0.9, 1.1), 18.0)
+    EventBus.door_closed.emit(self)
     _swing_to(0.0, _a / SWING_TIME, Mode.CLOSE)
 
 
