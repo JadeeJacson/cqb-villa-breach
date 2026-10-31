@@ -6212,7 +6212,9 @@ func _check_door_v36() -> void:
     _ok(d.open_frac > frac_crack + 0.05, "按住 F 向前走 = 推开（推多少开多少）")
     pl3.call("_tick_door_push", (pl3.global_position - d.global_position).normalized() * 2.0)
     _pump_door(d, 45)
-    _ok(d.open_frac > frac_crack + 0.10, "按住 F 向后走 = 拉开（同一条换算）")
+    # 180° 自由推拉：向后走把门拉过身——门尖翻到玩家这一侧（先收回过闭合面再翻向）
+    var tip_back := (d.tip_world() - d.global_position).dot(n)
+    _ok(tip_back > 0.01 and not d.is_closed(), "按住 F 向后走 = 拉过身（180° 自由推拉，门尖 %.2fm）" % tip_back)
     Input.action_release("interact")
     pl3.call("_on_interact_released")      # 松手结算：抓着期间推动过 → 门固定
     var frac_fixed: float = d.open_frac

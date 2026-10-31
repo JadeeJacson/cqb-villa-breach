@@ -67,10 +67,11 @@ var _low_peek := false           # 低姿门缝观察中
 var _peek_amt := 0.0             # 0..1 压低过渡
 var _push_door: Door = null      # 贴住门按住 F 前后走：推多少开多少（拉同一条换算）
 var _pushed_m := 0.0             # 这扇门已经被我推进了多少米（回归与提示都用它）
-## 抓门（2026-10-31 口径补丁）：开着的门按 F = 抓住；按住期间前后走推拉，
-## 松手时若一次都没推动 = 视作点按 → 关门；推动过 = 门固定在当前角度。
-var _door_grab_angle := 0.0
-var _door_grab_moved := false
+## 抓门（2026-10-31 口径）：开着的门按 F = 抓住；按住期间前后走 180° 自由推拉，
+## 松手时若一次都没驱动过 = 视作点按 → 关门；驱动过 = 门固定在当前角度。
+## 判定只认 drive() 的返回（门自己的开缝动画不算"推动过"——上一版拿开度差
+## 判定，被门自身的收拢动画污染，制作人实测"又关不了门"）。
+var _door_pushed := false
 var _cuff_target: Enemy = null   # 正在「按住上铐」的投降者
 var _cuff_timer := 0.0
 var _rescue_target: Hostage = null   # 正在「按住割带」的人质
@@ -330,8 +331,7 @@ func _on_interact_pressed() -> void:
         # （旧实现这里立刻 close_door，按住 F 想推拉永远先触发关门——制作人实测报的正是这个。）
         _pushed_m = 0.0
         _push_door = door
-        _door_grab_angle = door.open_frac
-        _door_grab_moved = false
+        _door_pushed = false
         return
     if door.locked:
         door.locked_refuse()
@@ -357,8 +357,8 @@ func _release_door_grab() -> void:
     if _push_door.is_closed():
         _push_door = null
         return
-    if not _door_grab_moved and absf(_push_door.open_frac - _door_grab_angle) <= 0.02:
-        _push_door.close_door()          # 没推动 = 这就是一次点按
+    if not _door_pushed:
+        _push_door.close_door()          # 没驱动过 = 这就是一次点按
     _push_door = null
 
 
@@ -374,9 +374,8 @@ func _tick_door_push(wanted: Vector3) -> void:
         return
     if _push_door == null or not is_instance_valid(_push_door) or _push_door.locked:
         return
-    if _push_door.open_frac >= 0.999:
-        _push_door = null
-        return
+    # 全开不清 _push_door：180° 自由推拉下，全开的门正是要能往回拉的
+    # （drive 对 FULL 再往开驱动会返回 false，往回驱动照常收拢）。
     var to_hinge := _push_door.global_position - global_position
     to_hinge.y = 0.0
     var dist := to_hinge.length()
@@ -391,11 +390,10 @@ func _tick_door_push(wanted: Vector3) -> void:
     if absf(metres) <= 0.004:
         return
     # 往前挤＝推，往后退＝拉：同一条换算，方向由位移符号决定（拉也是"退多少开多少"）
-    var got := _push_door.push_door_by(PUSH_RAD_PER_M * absf(metres), cam.global_position, metres < 0.0)
-    if got > 0.0:
+    # 2026-10-31 自由推拉：向前 = 门板远离玩家；向后 = 门板朝玩家来（可过闭合面翻侧）。
+    if _push_door.drive(PUSH_RAD_PER_M * absf(metres), cam.global_position, metres > 0.0):
         _pushed_m += absf(metres)
-        if absf(_push_door.open_frac - _door_grab_angle) > 0.02:
-            _door_grab_moved = true      # 抓着期间真的推动了 → 松手不再当作点按关门
+        _door_pushed = true              # 抓着期间真的驱动过 → 松手门固定在当前角度
 
 
 ## 上铐得按住不放：准心移开、他反水或倒下、自己阵亡，这副铐就白忙

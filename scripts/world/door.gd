@@ -376,6 +376,43 @@ func push_door_by(rad: float, from: Vector3 = Vector3.INF, pull: bool = false) -
     return want - before
 
 
+## 抓门自由推拉（2026-10-31 制作人：不管门往哪边开，开缝状态都要 180° 自由推拉）。
+## away=true：门板远离玩家（推开）；away=false：门板朝玩家来（收拢）。
+## 门开在目标侧的对侧时，先沿当前摆向收回过闭合面，翻到目标侧把剩下的开度用掉
+## —— 同一扇门两面都是路。返回 true = 这一帧真的驱动了门（玩家侧据此判定
+## 「推动过」，抓门松手时没推动过 = 点按关门）。
+func drive(rad: float, from: Vector3, away: bool) -> bool:
+    if rad <= 0.0 or locked:
+        return false
+    var target_side := push_dir(from) if away else pull_dir(from)
+    if _dir == target_side:
+        var want := minf(FULL_ANGLE, _a + rad)
+        if want <= _a + 0.00005:
+            return false
+        _target = want
+        _rate = maxf(_rate, PUSH_RATE)
+        mode = Mode.PUSH
+        return true
+    if _a > 0.001:
+        var remain := _a - rad
+        if remain > 0.0005:
+            _target = remain                  # 沿当前摆向收回（朝闭合面走）
+            _rate = maxf(_rate, PUSH_RATE)
+            mode = Mode.PUSH
+            return true
+        _dir = target_side                    # 收过闭合面：翻到目标侧继续
+        _a = 0.0
+        _target = -remain
+        _rate = maxf(_rate, PUSH_RATE)
+        mode = Mode.PUSH
+        return true
+    _dir = target_side
+    _target = rad
+    _rate = maxf(_rate, PUSH_RATE)
+    mode = Mode.PUSH
+    return true
+
+
 ## 摆向取哪个：给了来人坐标就按推/拉现算，没给（老调用点/测试）就沿用手上的那一侧
 func _dir_for(from: Vector3, pull: bool) -> float:
     # A real hinged leaf cannot jump through its closed plane. Retain the
