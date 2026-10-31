@@ -6214,6 +6214,7 @@ func _check_door_v36() -> void:
     _pump_door(d, 45)
     _ok(d.open_frac > frac_crack + 0.10, "按住 F 向后走 = 拉开（同一条换算）")
     Input.action_release("interact")
+    pl3.call("_on_interact_released")      # 松手结算：抓着期间推动过 → 门固定
     var frac_fixed: float = d.open_frac
     pl3.call("_tick_door_push", (d.global_position - pl3.global_position).normalized() * 2.0)
     _pump_door(d, 30)
@@ -6222,9 +6223,13 @@ func _check_door_v36() -> void:
     var aimed: Object = pl.call("_door_aimed")
     if aimed == d:
         Input.action_release("crouch")
+        # 抓门语义：开着/开缝按 F = 抓住；原样松手（一次没推动）= 视作点按 → 关门
         pl.call("_on_interact_pressed")
+        _pump_door(d, 20)
+        _ok(d.is_cracked() or d.is_open, "抓门先不关门（按住 F 推拉的前提）")
+        pl.call("_on_interact_released")
         _pump_door(d, 45)
-        _ok(not d.is_open, "对着开着的门点按 F 关得上（新口径最后一级）")
+        _ok(not d.is_open, "抓门没推动就松手 = 点按关门（新口径最后一级）")
     else:
         _ok(false, "玩家没站在这扇门前，测不到「按 F 关门」这一步")
     d.close_door()

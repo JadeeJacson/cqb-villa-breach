@@ -67,6 +67,10 @@ var _low_peek := false           # 低姿门缝观察中
 var _peek_amt := 0.0             # 0..1 压低过渡
 var _push_door: Door = null      # 贴住门按住 F 前后走：推多少开多少（拉同一条换算）
 var _pushed_m := 0.0             # 这扇门已经被我推进了多少米（回归与提示都用它）
+## 抓门（2026-10-31 口径补丁）：开着的门按 F = 抓住；按住期间前后走推拉，
+## 松手时若一次都没推动 = 视作点按 → 关门；推动过 = 门固定在当前角度。
+var _door_grab_angle := 0.0
+var _door_grab_moved := false
 var _cuff_target: Enemy = null   # 正在「按住上铐」的投降者
 var _cuff_timer := 0.0
 var _rescue_target: Hostage = null   # 正在「按住割带」的人质
@@ -322,8 +326,12 @@ func _on_interact_pressed() -> void:
             _enter_low_peek(door)
         return
     if not door.is_closed():
-        # 已经开着（哪怕只有一条缝）：按一下就关回去
-        door.close_door()
+        # 开着/开缝：按 F = 抓住门。按住期间前后走推拉；松手时没推动过才算"点按关门"。
+        # （旧实现这里立刻 close_door，按住 F 想推拉永远先触发关门——制作人实测报的正是这个。）
+        _pushed_m = 0.0
+        _push_door = door
+        _door_grab_angle = door.open_frac
+        _door_grab_moved = false
         return
     if door.locked:
         door.locked_refuse()
@@ -339,6 +347,19 @@ func _on_interact_released() -> void:
     _cuff_target = null
     _rescue_target = null
     _revive_target = null
+    _release_door_grab()
+
+## 抓门松手结算：期间推动过 = 门固定在当前角度；一次没动 = 视作点按 → 关门。
+## 开度阈值 0.02（≈4.6°）：走路时手抖带来的微小摆动不算"推过"。
+func _release_door_grab() -> void:
+    if _push_door == null or not is_instance_valid(_push_door):
+        return
+    if _push_door.is_closed():
+        _push_door = null
+        return
+    if not _door_grab_moved and absf(_push_door.open_frac - _door_grab_angle) <= 0.02:
+        _push_door.close_door()          # 没推动 = 这就是一次点按
+    _push_door = null
 
 
 ## 身体推门：把「这一帧想往门里挤多少米」换算成开度。用的是 move_and_slide **之前**的意图位移，
@@ -373,6 +394,8 @@ func _tick_door_push(wanted: Vector3) -> void:
     var got := _push_door.push_door_by(PUSH_RAD_PER_M * absf(metres), cam.global_position, metres < 0.0)
     if got > 0.0:
         _pushed_m += absf(metres)
+        if absf(_push_door.open_frac - _door_grab_angle) > 0.02:
+            _door_grab_moved = true      # 抓着期间真的推动了 → 松手不再当作点按关门
 
 
 ## 上铐得按住不放：准心移开、他反水或倒下、自己阵亡，这副铐就白忙
