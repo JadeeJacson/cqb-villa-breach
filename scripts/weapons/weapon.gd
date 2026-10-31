@@ -694,8 +694,7 @@ func commit_knife_hit(stage: int, token: String) -> bool:
     if person is Enemy:
         var e := person as Enemy
         var to_a := _cam.global_position - e.global_position
-        if Enemy.is_blind_side(to_a.length(), (-e.global_transform.basis.z).dot(to_a.normalized()),
-                int(e.state), e.alertness, e._blind_timer):
+        if Enemy.is_blind_side(to_a.length(), (-e.global_transform.basis.z).dot(to_a.normalized())):
             dmg = 250.0
     # Keep the existing shared Enemy/Hostage policy; no headshot multiplier for a slash.
     apply_hit_on_person(person, "torso", dmg, _cam.global_position)

@@ -30,21 +30,15 @@ func _ready() -> void:
 func _run() -> void:
     GameState.mission = 0
     GameState.difficulty = 0
-    var S: int = EnemyRef.State.PATROL
-    var SUS: int = EnemyRef.State.SUSPICIOUS
-    var AL: int = EnemyRef.State.ALERT
-
-    # ---- 真值表（纯函数，直接喂数字）----
-    _ok(EnemyRef.is_blind_side(1.5, -1.0, S, 10.0, 0.0), "背后+近距+巡逻+低警觉 = 背刺")
-    _ok(EnemyRef.is_blind_side(1.5, -1.0, SUS, 40.0, 0.0), "起疑未举枪仍可背刺（45 门槛下）")
-    _ok(not EnemyRef.is_blind_side(1.5, 1.0, S, 10.0, 0.0), "正对不是背刺")
-    _ok(not EnemyRef.is_blind_side(1.5, 0.0, S, 10.0, 0.0), "正侧 90° 不是背刺")
-    _ok(EnemyRef.is_blind_side(1.5, -0.5, S, 10.0, 0.0), "锥内 -0.5 是背刺")
-    _ok(not EnemyRef.is_blind_side(1.5, -0.2, S, 10.0, 0.0), "锥缘外 -0.2 不是背刺")
-    _ok(not EnemyRef.is_blind_side(2.3, -1.0, S, 10.0, 0.0), "2.3m 超出臂展不是背刺")
-    _ok(not EnemyRef.is_blind_side(1.5, -1.0, AL, 10.0, 0.0), "戒备状态不可背刺（他举着枪）")
-    _ok(not EnemyRef.is_blind_side(1.5, -1.0, S, 50.0, 0.0), "警觉 50 不可背刺（他已回头）")
-    _ok(not EnemyRef.is_blind_side(1.5, -1.0, S, 10.0, 0.5), "被闪致盲不算背刺加成（本就允许正面接近）")
+    # ---- 真值表（纯函数；2026-10-31 制作人简化：只要是背身就能一刀处决）----
+    _ok(EnemyRef.is_blind_side(1.5, -1.0), "背后+近距 = 背刺")
+    _ok(EnemyRef.is_blind_side(1.5, -1.0), "状态无关：背身就成立（戒备/交战者背对你也算）")
+    _ok(not EnemyRef.is_blind_side(1.5, 1.0), "正对不是背刺")
+    _ok(not EnemyRef.is_blind_side(1.5, 0.0), "正侧 90° 不是背刺")
+    _ok(EnemyRef.is_blind_side(1.5, -0.5), "锥内 -0.5 是背刺")
+    _ok(not EnemyRef.is_blind_side(1.5, -0.2), "锥缘外 -0.2 不是背刺")
+    _ok(not EnemyRef.is_blind_side(2.3, -1.0), "2.3m 超出臂展不是背刺")
+    _ok(EnemyRef.is_blind_side(0.4, -1.0), "贴身 0.4m 背身成立")
 
     # ---- MELEE_SWING 声种：表 + 广播 ----
     _ok(is_equal_approx(float(SoundBus.RADIUS[SoundBus.MELEE_SWING]), 4.0), "挥击半径 4m（比 ARREST 6m 还近）")
@@ -88,12 +82,12 @@ func _run() -> void:
         to_a = to_a.normalized()
         v.rotation.y = atan2(to_a.x, to_a.z)          # -basis.z = -to_a：背对袭击者
         var dot_back: float = (-v.global_transform.basis.z).dot(to_a)
-        _ok(EnemyRef.is_blind_side(v.global_position.distance_to(atk.global_position),
-            dot_back, int(v.state), v.alertness, 0.0), "真实哨位背对 → 背刺成立（dot %.2f）" % dot_back)
+        _ok(EnemyRef.is_blind_side(v.global_position.distance_to(atk.global_position), dot_back),
+            "真实哨位背对 → 背刺成立（dot %.2f）" % dot_back)
         v.rotation.y = atan2(-to_a.x, -to_a.z)        # -basis.z = +to_a：正对袭击者
         var dot_front: float = (-v.global_transform.basis.z).dot(to_a)
-        _ok(not EnemyRef.is_blind_side(v.global_position.distance_to(atk.global_position),
-            dot_front, int(v.state), v.alertness, 0.0), "真实哨位正对 → 不是背刺（dot %.2f）" % dot_front)
+        _ok(not EnemyRef.is_blind_side(v.global_position.distance_to(atk.global_position), dot_front),
+            "真实哨位正对 → 不是背刺（dot %.2f）" % dot_front)
         v.rotation.y = 0.0
     else:
         _ok(true, "本布点无 0.8~2m 同房间对（朝向积分由真值表覆盖）")

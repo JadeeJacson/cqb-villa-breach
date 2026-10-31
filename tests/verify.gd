@@ -4158,7 +4158,7 @@ func _tick_door() -> void:
     if _door_stage == 2:                       # 按住：缓速前进，不会瞬间到位
         if _door_frames >= 24:
             var f := _door.open_frac
-            _ok(f > 0.02 and f < 0.6, "按住交互键＝缓速开门（0.2s 只开到 %.0f%%）" % (f * 100.0))
+            _ok(f > 0.02 and f < 0.6, "hold_open()＝缓速开门（0.2s 只开到 %.0f%%）" % (f * 100.0))
             _door.hold_stop()
             _door_frac = _door.open_frac
             _door_stage = 3
@@ -4167,7 +4167,7 @@ func _tick_door() -> void:
     if _door_stage == 3:                       # 松手：停在门缝
         if _door_frames >= 30:
             _ok(absf(_door.open_frac - _door_frac) < 0.01,
-                "松手即停在门缝，可以观察（%.0f%%）" % (_door.open_frac * 100.0))
+                "hold_stop() 停在门缝，可以观察（%.0f%%）" % (_door.open_frac * 100.0))
             _door.close_door()
             _door_stage = 4
             _door_frames = 0
@@ -6124,7 +6124,8 @@ func _check_hold_gate() -> void:
                 absf(sender.global_position.y - hold_one.global_position.y)])
 
 
-## 制作人 2026-10-07 要的六种门行为：点按开小缝 / 身体推多少开多少 / 关得掉 /
+## 制作人 2026-10-07 要的六种门行为（2026-10-31 交互口径重做后 door API 契约不变）：
+## 点按开小缝 / 按住 F 贴门前后走推拉（身体推多少开多少）/ 关得掉 /
 ## 两侧都能开（推或拉）/ 上锁的门（霰弹破锁、连踹必开）/ 小缝可以往里丢闪光弹。
 ## 门的开度是 _physics_process 里推进的，这里同一批步骤块的做法：自己按帧调用它，
 ## 于是一整组检查在一个物理帧里跑完，不必再排十个 stage 去等动画。
@@ -6152,7 +6153,7 @@ func _check_door_v36() -> void:
         "身体前推换算成开度：想推 %.0f° 就推进 %.0f°（推多少开多少）" % [rad_to_deg(want), rad_to_deg(got)])
     d.swing_open(pa)
     _pump_door(d, 45)
-    _ok(d.is_open and d.open_frac > 0.98, "开到底（按住 F 走的就是这条路）")
+    _ok(d.is_open and d.open_frac > 0.98, "开到底（door API；玩家侧现在靠贴门按住 F 前后走）")
     # 推 / 拉要按物理含义断言，不能只断言"两侧相反"—— v3.6 的符号整体反了照样绿，
     # 玩家实际感到的是"门朝自己怀里来"。这里比的是门尖相对门平面往哪边偏。
     d.close_door()
@@ -6167,28 +6168,63 @@ func _check_door_v36() -> void:
     d.crack_open(pa, true)
     _pump_door(d, 45)
     var tip_pull := (d.tip_world() - d.global_position).dot(n)
-    _ok(tip_pull > 0.01, "后退着按 F 是「拉」：门尖往人这一侧走 %.2fm" % tip_pull)
-    # 按住 F 开到底（双击已经取消）：走玩家那条 tick，而不是直接调门的方法
+    _ok(tip_pull > 0.01, "Ctrl+F 拉缝（door API）：门尖往人这一侧走 %.2fm" % tip_pull)
+    # 2026-10-31 交互口径重做：第一级操作只有开缝（默认 F 向内推、Ctrl+F 拉向自己），
+    # 长按开到底废除——开大靠贴门按住 F 前后走。走玩家真正的输入路径而不是直接调门方法。
     d.close_door()
     _pump_door(d, 40)
     var pl2 := _player()
     Input.action_press("interact")
-    pl2.set("_hold_door", d)
-    pl2.set("_hold_pull", false)
-    pl2.set("_hold_fired", false)
-    pl2.set("_hold_started", float(Time.get_ticks_msec()) / 1000.0 - 0.4)
-    pl2.call("_tick_door_hold")
-    _pump_door(d, 50)
+    pl2.call("_on_interact_pressed")       # 点按 F：向内推缝
     Input.action_release("interact")
-    pl2.set("_hold_door", null)
-    _ok(d.open_frac > 0.9, "按住 F 超过 0.22s 就开到底（不再要双击）")
+    _pump_door(d, 45)
+    _ok(d.is_cracked() and not d.is_open, "点按 F 只开一条缝（新口径第一级操作）")
+    var tip_f := (d.tip_world() - d.global_position).dot(n)
+    _ok(tip_f < -0.01, "默认 F 是推缝：门尖往人对面走 %.2fm" % tip_f)
+    d.close_door()
+    _pump_door(d, 40)
+    var ctrl := InputEventKey.new()
+    ctrl.physical_keycode = KEY_CTRL
+    ctrl.pressed = true
+    Input.parse_input_event(ctrl)          # 按住 Ctrl：点按变拉缝
+    Input.flush_buffered_events()          # parse 是排队的，不 flush 同帧查询不到键态
+    Input.action_press("interact")
+    pl2.call("_on_interact_pressed")
+    Input.action_release("interact")
+    var ctrl_up := InputEventKey.new()
+    ctrl_up.physical_keycode = KEY_CTRL
+    ctrl_up.pressed = false
+    Input.parse_input_event(ctrl_up)
+    Input.flush_buffered_events()
+    _pump_door(d, 45)
+    var tip_pull_f := (d.tip_world() - d.global_position).dot(n)
+    _ok(tip_pull_f > 0.01, "Ctrl+F 是拉缝：门尖往人这一侧走 %.2fm" % tip_pull_f)
+    # 贴门按住 F 前后走：推 = 意图位移朝门，拉 = 背门；松手门固定在当前角度
+    d.close_door()
+    _pump_door(d, 40)
+    d.crack_open(pa)
+    _pump_door(d, 45)
+    var pl3 := _player()
+    var frac_crack: float = d.open_frac
+    Input.action_press("interact")
+    pl3.call("_tick_door_push", (d.global_position - pl3.global_position).normalized() * 2.0)
+    _pump_door(d, 45)
+    _ok(d.open_frac > frac_crack + 0.05, "按住 F 向前走 = 推开（推多少开多少）")
+    pl3.call("_tick_door_push", (pl3.global_position - d.global_position).normalized() * 2.0)
+    _pump_door(d, 45)
+    _ok(d.open_frac > frac_crack + 0.10, "按住 F 向后走 = 拉开（同一条换算）")
+    Input.action_release("interact")
+    var frac_fixed: float = d.open_frac
+    pl3.call("_tick_door_push", (d.global_position - pl3.global_position).normalized() * 2.0)
+    _pump_door(d, 30)
+    _ok(absf(d.open_frac - frac_fixed) < 0.01, "松手后门固定在当前角度（不再跟人走）")
     var pl := _player()
     var aimed: Object = pl.call("_door_aimed")
     if aimed == d:
         Input.action_release("crouch")
         pl.call("_on_interact_pressed")
         _pump_door(d, 45)
-        _ok(not d.is_open, "对着开着的门按 F 真的关得上了（制作人的第 3 条；以前这一下是空的）")
+        _ok(not d.is_open, "对着开着的门点按 F 关得上（新口径最后一级）")
     else:
         _ok(false, "玩家没站在这扇门前，测不到「按 F 关门」这一步")
     d.close_door()

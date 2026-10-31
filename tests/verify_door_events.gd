@@ -66,26 +66,30 @@ func _run() -> void:
     door.ai_close()
     _ok(n_closed == 2, "ai_close 发 door_closed（%d）" % n_closed)
 
-    # 锁门：crack_open 静默拒绝；kick 每脚必发 kicked（开没开是 RNG，不进契约）
+    # 锁门：crack_open 静默拒绝；kick 每脚必发 kicked。踹没踹开是 RNG（KICK_ODDS），
+    # 开了会多发一次 opened——**不进契约**，后续断言一律取增量，别把运气写成账。
     var locked_door := Door.create(frame, frame.to_global(Vector3(2, 0, 5.475)), 1.05, -PI * 0.5)
     locked_door.set_physics_process(false)
     locked_door.locked = true
     locked_door.crack_open(frame.global_position)
     _ok(n_nudged == 1 and n_opened == 3, "锁门 crack_open 静默拒绝不发开类事件（%d/%d）" % [n_nudged, n_opened])
+    var k_before: int = n_kicked
     locked_door.kick(frame.global_position)
-    _ok(n_kicked == 2, "锁门 kick 必发 door_kicked（%d）" % n_kicked)
+    _ok(n_kicked == k_before + 1, "锁门 kick 必发 door_kicked（%d）" % n_kicked)
 
-    # 霰弹破锁：kicked + opened 各一次（无 RNG，确定性路径）
+    # 霰弹破锁：kicked + opened 各一次（无 RNG，确定性路径）——断言取增量
     var breach_door := Door.create(frame, frame.to_global(Vector3(2, 0, 7.475)), 1.05, -PI * 0.5)
     breach_door.set_physics_process(false)
     breach_door.locked = true
+    var k2: int = n_kicked
+    var o2: int = n_opened
     breach_door.breach()
-    _ok(n_kicked == 3 and n_opened == 4, "breach 发 door_kicked + door_opened（%d/%d）" % [n_kicked, n_opened])
+    _ok(n_kicked == k2 + 1 and n_opened == o2 + 1, "breach 发 door_kicked + door_opened 各一次")
 
     # 3.4 文案映射：纯函数直接喂状态
     _ok(HUD.door_hint_text(true, true) == "门上着锁 · [V] 踹开", "锁门提示引导踹门而不是骗人按 F")
-    _ok(HUD.door_hint_text(false, true) == "开门 [F] · 按住开到底", "关着的门提示开门与按住语义")
-    _ok(HUD.door_hint_text(false, false) == "关门 [F]", "开着的门提示关门")
+    _ok(HUD.door_hint_text(false, true) == "开缝 [F] · 拉向自己 [Ctrl+F]", "关着的门提示开缝与拉向自己")
+    _ok(HUD.door_hint_text(false, false) == "按住 F 前后走推拉 · 点按 [F] 关门", "开着的门提示按住推拉与关门")
 
     print("[DOOR-EVENTS] checks=%d failed=%d" % [checks, failures])
     AudioManager.request_quit(failures)

@@ -193,7 +193,7 @@ func _screen_hud() -> void:
     hud._ammo_big.text = "17"
     hud._ammo_reserve.text = "/ 62"
     hud._throwables.text = "闪光 ×3　破片 ×2"
-    hud._interact.text = "点按 F 推开一条缝 · 按住 F 开到底 · 后退着按 F 拉开 · V 踹门 · C+F 低姿观察"
+    hud._interact.text = "点按 F 开一条缝 · Ctrl+F 拉向自己 · 贴门按住 F 前后走推拉 · 点按 F 关门 · V 踹门 · C+F 低姿观察"
     for i in 4:
         hud._feed_lines.append({"text": "只跟着听得见的人走 —— 别离开他半步", "t": 4.0, "tier": 2})
     hud._render_feed()

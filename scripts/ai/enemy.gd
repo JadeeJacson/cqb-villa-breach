@@ -189,23 +189,17 @@ static func hear_move_r(hear_mult: float) -> float:
     return HEAR_MOVE_R * hear_mult
 
 
-# --- 背刺判定（潜行片 B，制作人拍板：刀＝致命，只吃背后条件）---
-## 背后 105° 锥内（cos 105° ≈ -0.26）才算"背后"；正面一刀 0.36s 就被抓，别想近身
+# --- 背刺判定（潜行片 B；2026-10-31 制作人简化：**只要是背身就能一刀处决**）---
+## 背后 105° 锥内（cos 105° ≈ -0.26）才算"背后"；正面一刀 0.36s 就被抓，别想近身。
+## 原先的状态/警觉/致盲三道闸按制作人口径全撤：戒备着的人背对你照样能处决——
+## 他背身就是窗口，这才配得上"背刺"两个字。
 const BLIND_SIDE_COS := -0.26
 const BLIND_SIDE_RANGE := 2.2
-## 45 踩着现成的警觉阶梯选的：30 起疑、70 戒备 —— 「他在怀疑但还没举枪」仍可背刺
-const BLIND_SIDE_ALERT_MAX := 45.0
 
 ## 纯函数：这一刀是不是背刺（运行时与回归问同一份代码）。
 ## facing_dot = 目标朝向 · (袭击者-目标) 归一化；< 0 即目标背对袭击者方向。
-## 仅 PATROL/SUSPICIOUS 可背刺（ALERT/COMBAT 的人举着枪，背后捅也黑不到他）；
-## blind_timer > 0 = 被闪光致盲，致盲者按"看不见"处理，本就允许正面接近，不算背刺加成。
-static func is_blind_side(dist: float, facing_dot: float, target_state: int, alertness: float, blind_timer: float) -> bool:
-    if dist > BLIND_SIDE_RANGE or blind_timer > 0.0:
-        return false
-    if target_state != State.PATROL and target_state != State.SUSPICIOUS:
-        return false
-    if alertness >= BLIND_SIDE_ALERT_MAX:
+static func is_blind_side(dist: float, facing_dot: float) -> bool:
+    if dist > BLIND_SIDE_RANGE:
         return false
     return facing_dot < BLIND_SIDE_COS
 

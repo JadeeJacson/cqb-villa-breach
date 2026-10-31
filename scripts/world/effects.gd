@@ -288,15 +288,33 @@ static func death_blood(origin: Vector3) -> void:
 #  枪口焰
 # ============================================================
 
-#  枪口余烟（P4 开火表现）：焰光之后的一小口灰烟。纯 mesh + per-instance
-#  transparency 淡出，不建灯（灯池纪律：灯是最贵的一类）；材质共享一份。
-const SMOKE_LIFE := 0.55
+#  枪口余烟（P4 开火表现）：焰光之后一小撮灰烟。纯 mesh + per-instance
+#  transparency 淡出，不建灯（灯池纪律：灯是最贵的一类）。
+#  2026-10-31 制作人反馈"浅白色方块效果不好"：换成径向渐变软贴图（运行时生成，
+#  中心实、边缘透），一枪三瓣错峰、各自随机漂移与缩放——读作烟而不是几何方块。
+const SMOKE_LIFE := 0.6
 static var _smoke_mat: StandardMaterial3D = null
+static var _smoke_tex: GradientTexture2D = null
 
 static func _smoke_material() -> StandardMaterial3D:
     if _smoke_mat == null:
+        var g := Gradient.new()
+        g.offsets = PackedFloat32Array([0.0, 0.4, 1.0])
+        g.colors = PackedColorArray([
+            Color(0.52, 0.52, 0.56, 0.6),
+            Color(0.44, 0.44, 0.48, 0.28),
+            Color(0.42, 0.42, 0.46, 0.0),
+        ])
+        var t := GradientTexture2D.new()
+        t.gradient = g
+        t.fill = GradientTexture2D.FILL_RADIAL
+        t.fill_from = Vector2(0.5, 0.5)
+        t.fill_to = Vector2(0.5, 0.0)
+        t.width = 64
+        t.height = 64
+        _smoke_tex = t
         _smoke_mat = StandardMaterial3D.new()
-        _smoke_mat.albedo_color = Color(0.78, 0.78, 0.8, 0.5)
+        _smoke_mat.albedo_texture = _smoke_tex
         _smoke_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
         _smoke_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
         _smoke_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
@@ -307,22 +325,26 @@ static func muzzle_smoke(pos: Vector3, dir: Vector3 = Vector3.ZERO, scale_mul: f
     var root := _root()
     if root == null:
         return
-    var p := MeshInstance3D.new()
-    var qm := QuadMesh.new()
-    qm.size = Vector2(0.16, 0.16) * scale_mul
-    p.mesh = qm
-    p.material_override = _smoke_material()
-    p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    p.transparency = 0.3
-    root.add_child(p)
-    p.global_position = pos + Vector3.UP * 0.04
-    var drift := dir * 0.22 + Vector3.UP * 0.5 + Vector3(randf() - 0.5, 0.0, randf() - 0.5) * 0.18
-    var tw := p.create_tween()
-    tw.set_parallel(true)
-    tw.tween_property(p, "global_position", p.global_position + drift, SMOKE_LIFE).set_ease(Tween.EASE_OUT)
-    tw.tween_property(p, "scale", Vector3.ONE * (2.0 * scale_mul), SMOKE_LIFE).set_ease(Tween.EASE_OUT)
-    tw.tween_property(p, "transparency", 1.0, SMOKE_LIFE)
-    tw.chain().tween_callback(p.queue_free)
+    for k in 3:
+        var p := MeshInstance3D.new()
+        var qm := QuadMesh.new()
+        var sz := (0.11 + 0.05 * float(k)) * scale_mul
+        qm.size = Vector2(sz, sz)
+        p.mesh = qm
+        p.material_override = _smoke_material()
+        p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        p.transparency = 0.15 + 0.12 * float(k)      # 后面的瓣更淡，堆出层次
+        root.add_child(p)
+        var jitter := Vector3(randf() - 0.5, randf() * 0.4, randf() - 0.5) * 0.06
+        p.global_position = pos + Vector3.UP * 0.04 + jitter
+        var drift := dir * (0.18 + 0.06 * float(k)) + Vector3.UP * (0.4 + 0.12 * float(k))             + Vector3(randf() - 0.5, 0.0, randf() - 0.5) * 0.22
+        var life := SMOKE_LIFE + 0.08 * float(k)
+        var tw := p.create_tween()
+        tw.set_parallel(true)
+        tw.tween_property(p, "global_position", p.global_position + drift, life).set_ease(Tween.EASE_OUT)
+        tw.tween_property(p, "scale", Vector3.ONE * (2.2 - 0.3 * float(k)) * scale_mul, life).set_ease(Tween.EASE_OUT)
+        tw.tween_property(p, "transparency", 1.0, life)
+        tw.chain().tween_callback(p.queue_free)
 
 
 static func muzzle_flash(pos: Vector3) -> void:

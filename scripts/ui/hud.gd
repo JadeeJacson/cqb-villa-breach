@@ -126,8 +126,8 @@ static func door_hint_text(locked: bool, closed: bool) -> String:
     if locked:
         return "门上着锁 · [V] 踹开"
     if closed:
-        return "开门 [F] · 按住开到底"
-    return "关门 [F]"
+        return "开缝 [F] · 拉向自己 [Ctrl+F]"
+    return "按住 F 前后走推拉 · 点按 [F] 关门"
 
 
 func _on_player_damaged(hp: float, from: Vector3) -> void:

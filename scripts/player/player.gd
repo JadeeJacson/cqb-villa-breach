@@ -17,7 +17,9 @@ const STEP_UP := 0.5             # 走路时自动迈过的矮障碍
 const MANTLE_UP := 1.45          # 跳+向前时可翻越到的台面（箱子/沙发/窗台）
 const LEAN_OFFSET := 0.34
 const LEAN_ANGLE := deg_to_rad(11.0)
-const HOLD_TO_SLOW := 0.22       # 交互键按住这么久＝开到底（点按只开一条缝）
+## 门交互口径（2026-10-31 制作人重做）：第一级操作只有"开小缝"——F 向内推缝、
+## Ctrl+F 拉向自己；长按 F 直接推开已废除。开大靠贴住门按住 F 前后走（身体推门），
+## 任意角度松手门就固定；再点按 F 关门。
 const PUSH_RAD_PER_M := deg_to_rad(120.0)   # 身体往门里挤 1m ≈ 门转 120°（从缝推到底约 0.7m）
 const PUSH_REACH := 1.9          # 离铰链这么远以内才算「我在推这扇门」
 const CUFF_HOLD := 0.8           # 对着投降者按住交互键这么久 = 上铐逮捕
@@ -63,11 +65,7 @@ var _capsule_shape: CapsuleShape3D
 var _shake := 0.0                # 屏幕震动强度（受击/近爆）
 var _low_peek := false           # 低姿门缝观察中
 var _peek_amt := 0.0             # 0..1 压低过渡
-var _hold_door: Door = null      # 正在「按住开到底」的那扇门
-var _hold_started := 0.0
-var _hold_fired := false
-var _hold_pull := false          # 这一次是按推还是按拉（后退着按＝拉）
-var _push_door: Door = null      # 正在「用身体往前推」的门：推多少开多少
+var _push_door: Door = null      # 贴住门按住 F 前后走：推多少开多少（拉同一条换算）
 var _pushed_m := 0.0             # 这扇门已经被我推进了多少米（回归与提示都用它）
 var _cuff_target: Enemy = null   # 正在「按住上铐」的投降者
 var _cuff_timer := 0.0
@@ -324,23 +322,16 @@ func _on_interact_pressed() -> void:
             _enter_low_peek(door)
         return
     if not door.is_closed():
-        # 已经开着（哪怕只有一条缝）：按一下就关回去。以前这里对着已开的门直接 return，
-        # HUD 却写着「关门 [F]」—— 提示是真的、按键是空的
+        # 已经开着（哪怕只有一条缝）：按一下就关回去
         door.close_door()
-        _release_door()
         return
     if door.locked:
         door.locked_refuse()
-        _release_door()
         return
-    # 默认推；只有"正往后退着按"才是拉（门板朝自己这侧倒）—— 拉是少数情况，不该占掉默认
-    _hold_door = door
-    _hold_pull = Input.is_action_pressed("move_back")
-    _hold_fired = false
-    _hold_started = float(Time.get_ticks_msec()) / 1000.0
+    # 第一级操作只有开缝：默认向内推，Ctrl 按着才是拉向自己
     _pushed_m = 0.0
     _push_door = door
-    door.crack_open(cam.global_position, _hold_pull)
+    door.crack_open(cam.global_position, Input.is_physical_key_pressed(KEY_CTRL))
 
 
 func _on_interact_released() -> void:
@@ -348,32 +339,6 @@ func _on_interact_released() -> void:
     _cuff_target = null
     _rescue_target = null
     _revive_target = null
-    _release_door()
-
-
-func _release_door() -> void:
-    # 松 F 只清「按住开到底」的状态。_push_door 不清 —— 制作人的口径是
-    # 「点 F 推开一条缝 → 再往前挤 → 身体推多少，门开多少」，点按完就清掉
-    # _push_door 那条路径根本走不到，玩家实测就报这个 bug。
-    # _push_door 在 _tick_door_push 里靠距离 hysteresis 自动失效。
-    _hold_door = null
-    _hold_fired = false
-
-
-## 按住超过 HOLD_TO_SLOW ＝ 开到底。双击换成了「按住」：双击要抢时间窗，交火里按不准，
-## 而点按只开缝、按住开到底本来就是一对天然语义，不用再多记一个键名。
-func _tick_door_hold() -> void:
-    if _hold_door == null or _hold_fired:
-        return
-    if not is_instance_valid(_hold_door) or not Input.is_action_pressed("interact"):
-        return
-    if float(Time.get_ticks_msec()) / 1000.0 - _hold_started < HOLD_TO_SLOW:
-        return
-    _hold_fired = true
-    if _hold_door.locked:
-        _hold_door.locked_refuse()
-        return
-    _hold_door.swing_open(cam.global_position, _hold_pull)
 
 
 ## 身体推门：把「这一帧想往门里挤多少米」换算成开度。用的是 move_and_slide **之前**的意图位移，
@@ -383,6 +348,9 @@ func _tick_door_hold() -> void:
 ## 玩家再走近时准心 ray 打不到门板 —— 但身体朝铰链挤还是该把门推开。距离 + 移动
 ## 朝向才是「我在推门」的真正依据。
 func _tick_door_push(wanted: Vector3) -> void:
+    # 2026-10-31 新口径：推/拉必须**按住 F**（贴住门前后走），松了手门就固定在当前角度
+    if not Input.is_action_pressed("interact"):
+        return
     if _push_door == null or not is_instance_valid(_push_door) or _push_door.locked:
         return
     if _push_door.open_frac >= 0.999:
@@ -688,9 +656,9 @@ func _update_interact_text() -> void:
         if door.locked:
             current_interact_text = "锁着的门 · V 多踹几脚会开 · 霰弹打门锁一发即开"
         elif door.is_closed():
-            current_interact_text = "点按 F 推开一条缝 · 按住 F 开到底 · 后退着按 F 拉开 · V 踹门 · C+F 低姿观察"
+            current_interact_text = "点按 F 开一条缝 · Ctrl+F 拉向自己 · 贴门按住 F 前后走推拉 · 点按 F 关门 · V 踹门 · C+F 低姿观察"
         elif door.is_cracked():
-            current_interact_text = "按 G 从缝里丢闪光弹 · 往前挤开更多 / 后退拉更多 · 点按 F 关上"
+            current_interact_text = "按 G 从缝里丢闪光弹 · 贴门按住 F 前后走推拉 · 点按 F 关上"
         else:
             current_interact_text = "点按 F 关门"
         return
@@ -813,7 +781,6 @@ func _physics_process(delta: float) -> void:
     move_and_slide()
     _try_mantle(was_on_floor, before, wanted, Input.is_action_pressed("jump"))
     _tick_door_push(wanted)
-    _tick_door_hold()
     if is_on_wall() and _sprinting:
         _try_ram_door()
     _loot_cd -= delta
