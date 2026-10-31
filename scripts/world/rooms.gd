@@ -105,7 +105,7 @@ static func edges(doors: Array) -> Array:
         out.append({"a": a2 if a2 != "" else OUTDOOR, "b": b2 if b2 != "" else OUTDOOR, "door": null})
     for se in STAIR_EDGES:
         if has_room(String(se[0])) and has_room(String(se[1])):
-            out.append({"a": String(se[0]), "b": String(se[1]), "door": null})
+            out.append({"a": String(se[0]), "b": String(se[1]), "door": null, "stair": true})
     return out
 
 

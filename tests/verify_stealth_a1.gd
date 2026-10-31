@@ -10,6 +10,7 @@ const LB = preload("res://scripts/world/level_builder.gd")
 const Hears = preload("res://scripts/core/hears.gd")
 const EnemyRef = preload("res://scripts/ai/enemy.gd")
 const Floors = preload("res://scripts/world/floors.gd")
+const Rooms = preload("res://scripts/world/rooms.gd")
 
 var checks := 0
 var failures := 0
@@ -73,6 +74,21 @@ func _run() -> void:
                 min_pair = [ei, ej]
     _ok(same_atten < 0.0 or is_equal_approx(same_atten, 1.0), "同房间衰减恒 1.0")
     _ok(min_atten < 1.0, "存在异房间衰减 < 1.0（最小 %.2f）" % min_atten)
+
+    # ---- A2 楼梯口径（2026-10-31 拍板「当 bug 修」）：楼梯边 0.45，不再与窗共用 0.7 ----
+    _ok(is_equal_approx(Hears.edge_atten({"a": "地下大厅", "b": "走廊", "door": null, "stair": true}), Hears.STAIRWELL),
+        "楼梯边按 STAIRWELL %.2f 算" % Hears.STAIRWELL)
+    _ok(is_equal_approx(Hears.edge_atten({"a": "客厅", "b": Rooms.OUTDOOR, "door": null}), Hears.INDOOR_OUTDOOR),
+        "窗/外墙边不受楼梯口径影响")
+    # 真实图上的楼梯边全部带 marker 且按新口径算（多跳乘积由 hear_map 的连乘保证）
+    var stair_count := 0
+    var stair_ok := true
+    for e in Hears.edges_cached(doors):
+        if (e as Dictionary).get("stair", false):
+            stair_count += 1
+            if not is_equal_approx(Hears.edge_atten(e), Hears.STAIRWELL):
+                stair_ok = false
+    _ok(stair_count >= 2 and stair_ok, "真实图 %d 条楼梯边全部按 STAIRWELL 算" % stair_count)
 
     # ---- 消费一致性：_on_heard 的「听到没有」与纯函数同口径 ----
     var sh: Enemy = min_pair[0]

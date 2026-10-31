@@ -45,8 +45,14 @@ const SAME_ROOM := 1.0
 const DOOR_OPEN := 0.8
 ## 关着的内门：一道就够把步枪齐射压到「一个房间之外」，也够把抑制枪声糊死
 const DOOR_CLOSED := 0.35
-## 窗、楼梯这种关不上的开口
+## 窗这类关不上的平面开口
 const OPENING := 0.7
+## 楼梯间（2026-10-31 制作人拍板「当 bug 修」）：probe 实测裸步枪穿楼梯 32.2m——
+## 竖向大开口按普通开口 ×0.7 算太宽，等于把整栋楼竖向打通。
+## 玩法口径「楼梯 = 一扇关不上的门」：折返双段 + 地毯按 0.45 算。单跳步枪 46→20.7m
+## （半楼警觉、没人离岗），双跳 B1↔2F 0.20→9.3m，抑制枪单跳 4.1m。
+## 要比这更紧就不是系数的事了，该做成玩法（楼梯口哨位）。
+const STAIRWELL := 0.45
 ## 外墙（室内 ↔ 院子）比内门厚
 const INDOOR_OUTDOOR := 0.55
 ## 门算"开着"的开度门槛。视觉那侧的 `visible_from` 注释写 CRACK(0.28) 而默认参数是 0.15
@@ -63,6 +69,8 @@ static func edge_atten(edge: Dictionary, exempt: Node = null) -> float:
     var b := String(edge["b"])
     var d: Node = edge["door"]
     if d == null:
+        if edge.get("stair", false):
+            return STAIRWELL
         if a == Rooms.OUTDOOR or b == Rooms.OUTDOOR:
             return INDOOR_OUTDOOR
         return OPENING
