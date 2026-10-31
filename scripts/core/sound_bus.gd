@@ -28,6 +28,8 @@ const ARREST := &"arrest"
 const CONTACT := &"contact"
 ## 近战挥击（枪托/匕首，潜行片 B 顺带填「枪托完全无声」的漏洞）：4m 内听见有人挥了东西
 const MELEE_SWING := &"melee_swing"
+## 诱饵罐（潜行片 C）：16m 刻意 ≤ HEAR_MOVE_R 18m——半径内的人一律够格离岗查看
+const NOISE_LURE := &"noise_lure"
 
 ## 基准半径（米）：别墅纵深约 34m，所以步枪枪声全场可闻、抑制器只能糊住一个房间。
 const RADIUS := {
@@ -49,6 +51,7 @@ const RADIUS := {
     ARREST: 6.0,
     CONTACT: 20.0,
     MELEE_SWING: 4.0,
+    NOISE_LURE: 16.0,
 }
 
 ## 每种声音对警觉值的贡献（0~100 累积，30 起疑、70 戒备、看见玩家直接交战）
@@ -71,6 +74,7 @@ const ALERT_GAIN := {
     ARREST: 10.0,
     CONTACT: 26.0,
     MELEE_SWING: 12.0,
+    NOISE_LURE: 20.0,
 }
 
 var _last_pos := Vector3.INF

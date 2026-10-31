@@ -1031,7 +1031,7 @@ func _react_to_sound(pos: Vector3, kind: StringName) -> void:
     # 噩梦档：离岗概率归零（听见动静 ≠ 去找，谁都不沉不住气）、哨位半径收紧。
     # 指名查证类（MATE_DOWN 同伴倒下；片 C 的诱饵罐走同一条）：跳过锚点收束直奔声源 ——
     # 对这两类，「被拽开 7.5m 然后他扭头回来了」不是谨慎，是读不懂现场。
-    var directed := kind == SoundBus.MATE_DOWN
+    var directed := kind == SoundBus.MATE_DOWN or kind == SoundBus.NOISE_LURE
     var reach := ROAM_R if (not _vigilant() and randf() < ROAM_CHANCE) else (VIGIL_HOME_R if _vigilant() else HOME_R)
     var at := (pos if directed else _anchored(pos, reach)) \
         if global_position.distance_to(pos) <= hear_move_r(float(_perc()["hear"])) else global_position

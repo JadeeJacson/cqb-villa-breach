@@ -163,6 +163,8 @@ func _unhandled_input(event: InputEvent) -> void:
         _command_buddy(2)
     elif event.is_action_pressed("squad_frag"):
         _command_buddy(3)
+    elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_J:
+        _throw_noise_lure()
 
 
 # ============================================================
@@ -234,6 +236,25 @@ var _shout_cd := 0.0
 ## 主角报点的冷却：挨一梭子 5 发不能喊 5 遍报点。
 const REPORT_CD := 4.0
 var _report_cd := 0.0
+
+# ============================================================
+#  诱饵罐（潜行片 C）：J 手抛的噪音道具，落地四连响把人从哨位上引开。
+#  数量 3，刻意不进装备面板（那两路的 UI 领地不碰）——按一下就知道还剩几个没意义，
+#  听到四声响之后敌人来没来才是反馈。
+# ============================================================
+const NoisePropScript = preload("res://scripts/world/noise_prop.gd")
+var noise_lures := 3
+
+func _throw_noise_lure() -> void:
+    if is_dead or noise_lures <= 0:
+        return
+    noise_lures -= 1
+    var can: RigidBody3D = NoisePropScript.new()
+    get_tree().current_scene.add_child(can)
+    var fwd := -cam.global_transform.basis.z
+    can.global_position = cam.global_position + fwd * 0.5
+    can.linear_velocity = fwd * 8.0 + Vector3.UP * 2.5
+    AudioManager.play_2d("reload_click", -12.0, 1.3)
 
 func _shout() -> void:
     if _shout_cd > 0.0 or is_dead:

@@ -155,6 +155,9 @@ const TARGETS := [
     "res://tests/verify_stealth_a1.gd",
     # 潜行片 B：背刺判定契约套件进 parse 清单
     "res://tests/verify_stealth_b.gd",
+    # 潜行片 C：诱饵罐本体与契约套件进 parse 清单
+    "res://scripts/world/noise_prop.gd",
+    "res://tests/verify_stealth_c.gd",
 ]
 
 
