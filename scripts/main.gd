@@ -403,6 +403,14 @@ func _unhandled_input(event: InputEvent) -> void:
             hud.notify("敌人战术　%s  [F5 切换]" % GameState.tactics_name(), lvl > 0)
             print("[TACTICS] 切到「%s」" % GameState.tactics_name())
         return
+    # O：S4 自适应导演开关（决定性/公平/±30%，见 adaptive_director.gd）。
+    # 与 P 同一条纪律：局内热键、不持久化、默认关。
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_O:
+        if mode == Mode.RUNNING:
+            GameState.adaptive = not GameState.adaptive
+            hud.notify("自适应导演　%s  [O 切换]" % ("开 · 压力曲线随档案微调 ±30%" if GameState.adaptive else "关"), GameState.adaptive)
+            print("[ADAPTIVE] ", "on" if GameState.adaptive else "off")
+        return
     # P：潜行规则开关（PLAN_stealth §1.5 载体，制作人拍板「不要污染正常模式」）。
     # 只圈别墅（消费侧各自判 mission==0）；热键同一局前后两截，与 F5 同一条纪律。
     # Hears.enabled 是听觉那一路的实际开关，随本位一起拨；默认关＝全部老手感逐字不变。

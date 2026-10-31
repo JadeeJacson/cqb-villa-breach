@@ -14,6 +14,8 @@ var _stair_hop := preload("res://scripts/ai/stair_stall_hop.gd").new()
 const Floors = preload("res://scripts/world/floors.gd")
 ## 潜行规则的听觉介质（hears.gd）：enabled 关着时 eff_radius 恒等半径，逐字零成本
 const Hears = preload("res://scripts/core/hears.gd")
+## S4 自适应导演（决定性/公平/±30%）：GameState.adaptive 关着时 _ad() 恒 1.0
+const Adaptive = preload("res://scripts/world/adaptive_director.gd")
 ## --perf 时给本 tick 与 rig 子段计毫秒（scripts/dev/physics_probe.gd），平时一次布尔判断
 const PhysProbe = preload("res://scripts/dev/physics_probe.gd")
 
@@ -377,6 +379,11 @@ var _has_los := false
 var _los_lost_time := 0.0
 ## 潜行规则（片 E）的视觉确认计量：see_acc ≥ 1.0 才接敌。只在 Hears.enabled 时累积。
 var see_acc := 0.0
+## S4 杠杆摘要（出生时钉死：关卡种子 ⊕ 档案摘要，局内决定性）
+var _ad_digest := 0
+
+func _ad(name: StringName) -> float:
+    return Adaptive.lever(name, _ad_digest) if GameState.adaptive else 1.0
 var _last_seen_pos := Vector3.ZERO
 var _last_seen_valid := false
 var _suspicious_pos := Vector3.ZERO
@@ -532,6 +539,7 @@ func _ready() -> void:
     # 角色不是移动地台，不能继承同伴碰撞产生的垂直平台速度。
     platform_floor_layers = 1 | 4
     add_to_group("enemies")
+    _ad_digest = Adaptive.digest(GameState.pending_seed, GameState.career)
     # 判定体积在 _build_body() 里随关节树一起挂 —— 见 Hitboxes.attach
     _cfg = GameState.scaled_kind(KIND_CFG[kind], GameState.diff_cfg())
     hp = _cfg["hp"]
@@ -912,7 +920,7 @@ func _on_heard(pos: Vector3, radius: float, kind: StringName, source: Node) -> v
         return
     var closeness := clampf(1.0 - d / maxf(radius_eff, 0.001), 0.0, 1.0)
     # 噩梦档听觉灵敏：同样的声音事件按 hear 倍率放大警觉增益（其余档 ×1.0 逐字不变）
-    alertness = clampf(alertness + SoundBus.alert_gain(kind) * (0.45 + 0.55 * closeness) * _hear_mult(), 0.0, 100.0)
+    alertness = clampf(alertness + SoundBus.alert_gain(kind) * (0.45 + 0.55 * closeness) * _hear_mult() * _ad(&"hear"), 0.0, 100.0)
     if kind == SoundBus.GUNSHOT or kind == SoundBus.GUNSHOT_SUPPRESSED:
         _player_fired_timer = 5.0
     # 玩家喊「警察！放下武器！」：听得见就得掉士气，这是招降而不是暴露位置
@@ -924,7 +932,7 @@ func _on_heard(pos: Vector3, radius: float, kind: StringName, source: Node) -> v
         # （B 场景"闪光+突入+喊话 ~70%"靠的就是这一条：闪 → 警觉，但盲着挨喊仍是措手不及）。
         var caught := state == State.PATROL or state == State.SUSPICIOUS or _blind_timer > 0.0
         var face := _has_los or (_player != null and is_instance_valid(_player) and _can_see_node(_player))
-        morale -= shout_morale_hit(face, d, caught)
+        morale -= shout_morale_hit(face, d, caught) * _ad(&"morale")
         # 4B：喊话本身就是一次遭遇评估。**"当面"的判据是喊话距离（<6m），不是他的视线**——
         # CQB 的出其不意恰恰是"你看得见他、他看不见你"（背后清房）：敌人 LOS 在这里必为 false，
         # 拿它做门控会把 A 场景（背后喊话 ~80%）整个锁死成 0%（实测踩过）。
@@ -1244,7 +1252,7 @@ func _on_other_died(enemy: Node) -> void:
             # 目击队友死亡：立即警觉，冲向队友倒下处
             if state == State.PATROL or state == State.SUSPICIOUS:
                 _alert_to(e.global_position)
-            morale -= float(MORALE["witness_death"])
+            morale -= float(MORALE["witness_death"]) * _ad(&"morale")
             _friend_down_t = 10.0               # 4B：传染余温（10s 内的遭遇评估带 +0.15）
             _maybe_hesitate(false)
         else:
@@ -1263,7 +1271,7 @@ func _on_other_died(enemy: Node) -> void:
         # 目击队友死亡：立即警觉，冲向队友倒下处
         if state == State.PATROL or state == State.SUSPICIOUS:
             _alert_to(e.global_position)
-        morale -= float(MORALE["witness_death"])
+        morale -= float(MORALE["witness_death"]) * _ad(&"morale")
         _friend_down_t = 10.0               # 4B：传染余温（10s 内的遭遇评估带 +0.15）
         _maybe_hesitate(false)
 
@@ -1295,7 +1303,7 @@ func _enter_combat(shout: bool) -> void:
             var facing := -global_transform.basis.z
             if facing.dot(to_p.normalized()) < 0.2:
                 _caught_t = 8.0
-    _fire_cooldown = randf_range(0.35, 0.8)   # 接敌犹豫
+    _fire_cooldown = randf_range(0.35, 0.8) * _ad(&"hesitate")   # 接敌犹豫（S4 ±30%）
     _burst_left = 0
     _reposition_cd = 0.0
     # 新一轮交战从"站在原地"开始：上一格掩体是按上一个位置挑的，人挪了它就不挡了

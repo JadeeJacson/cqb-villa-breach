@@ -32,6 +32,11 @@ var fullscreen := false          # F11 切换，持久化
 var suppressor := false          # 步枪/手枪装抑制器：枪声半径 46m → 9m
 var optic := 0                   # 0 红点、1 三倍镜（见 WeaponData.OPTIC_*）
 
+## S4 自适应导演开关（热键 O 切，**不持久化**）：只拨听觉警觉/接敌犹豫/士气
+## 三类"感觉"杠杆，各夹 ±30%；决定性种子 = 关卡种子 ⊕ 档案摘要。
+## 默认关——verify 的警觉精确值断言就是默认档的哨兵。
+var adaptive := false
+
 ## 潜行规则开关（PLAN_stealth §1.5 载体：热键 P 切，**不持久化、不进菜单**）。
 ## 只圈别墅（mission==0）：听觉加介质 / 死亡改「目击或听见」/ 情报走听觉不再瞬移。
 ## 听觉那一路的实际开关是 Hears.enabled（由 main.gd 随本位一起拨），本位是 UI 与

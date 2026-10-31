@@ -158,6 +158,12 @@ const TARGETS := [
     # 潜行片 C：诱饵罐本体与契约套件进 parse 清单
     "res://scripts/world/noise_prop.gd",
     "res://tests/verify_stealth_c.gd",
+    # 潜行片 E/D：视觉计量与 HUD 可读性契约套件进 parse 清单
+    "res://tests/verify_stealth_e.gd",
+    # P4 开火表现与 S4 自适应导演：契约套件与两个新模块进 parse 清单
+    "res://scripts/world/adaptive_director.gd",
+    "res://tests/verify_fire_fx.gd",
+    "res://tests/verify_adaptive.gd",
 ]
 
 
