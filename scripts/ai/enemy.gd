@@ -208,6 +208,25 @@ static func is_blind_side(dist: float, facing_dot: float, target_state: int, ale
     return facing_dot < BLIND_SIDE_COS
 
 
+# --- 视觉确认计量（潜行片 E，制作人拍板：改成计量、面对面仍算快）---
+## 锥内基准：2.8/s → 0.36s 开战（近距正面仍然"当场被抓"）
+const SEE_RATE_CONE := 2.8
+## 锥外（余光）：1.0/s → 1.0s——被看见不再以"看不见"为代价
+const SEE_RATE_OFFCONE := 1.0
+## 蹲着 ×0.62（与视距 ×0.72 是两个维度：更早进不了确认）；亮手电 ×1.35
+const SEE_RATE_CROUCH_K := 0.62
+const SEE_RATE_LIT_K := 1.35
+
+## 确认速率（纯函数）：see_acc ≥ 1.0 才接敌。时段倍率乘现成的 _perc()["see"]。
+static func see_rate(in_cone: bool, crouched: bool, lit: bool, see_mult: float) -> float:
+    var r: float = SEE_RATE_CONE if in_cone else SEE_RATE_OFFCONE
+    if crouched:
+        r *= SEE_RATE_CROUCH_K
+    if lit:
+        r *= SEE_RATE_LIT_K
+    return r * see_mult
+
+
 ## 开局静默（秒）：给玩家一段渗透进场的时间，否则敌人会立刻集火出生点
 const OPENING_GRACE := 3.5
 
@@ -356,6 +375,8 @@ var _patrol_index := 0
 var _nav_active := false
 var _has_los := false
 var _los_lost_time := 0.0
+## 潜行规则（片 E）的视觉确认计量：see_acc ≥ 1.0 才接敌。只在 Hears.enabled 时累积。
+var see_acc := 0.0
 var _last_seen_pos := Vector3.ZERO
 var _last_seen_valid := false
 var _suspicious_pos := Vector3.ZERO
@@ -723,8 +744,10 @@ func _physics_process(delta: float) -> void:
     _vision_timer -= delta
     if _vision_timer <= 0.0:
         _vision_timer = 0.12
-        # 静默期内不做视觉识别（枪声等听觉事件仍可惊醒他们）
-        if _grace <= 0.0:
+        # 静默期内不做视觉识别（枪声等听觉事件仍可惊醒他们）。
+        # 被闪光致盲同样不跑视觉（片 D 顺手修）：瞎着的敌人原来照样 _update_vision
+        # 并能把你切成 COMBAT——只是开火被挡，读起来是"他瞎了却盯着我"。
+        if _grace <= 0.0 and _blind_timer <= 0.0:
             _update_vision()
 
     _update_state(delta)
@@ -743,9 +766,30 @@ func _update_vision() -> void:
         var cbv := node as CharacterBody3D
         _last_seen_vel = Vector3(cbv.velocity.x, 0.0, cbv.velocity.z) if cbv != null else Vector3.ZERO
         if state in [State.PATROL, State.SUSPICIOUS, State.ALERT, State.SEARCH]:
-            _enter_combat(true)
+            # 潜行规则（片 E，制作人拍板：改成计量、面对面仍算快）：看见不再瞬间开战——
+            # 确认计量 ≥1.0 才接敌；期间枪口转向目标（_face_pos 既有机制）。锥内 0.36s、
+            # 锥外 1.0s、蹲更慢、手电更快；对非玩家目标（队友）保持瞬间（计量的靶子是玩家）。
+            if Hears.enabled and GameState.mission == 0 and node is Player:
+                var p := node as Player
+                var to_p := p.global_position + Vector3.UP * 1.15 - _eye_pos()
+                var dist_p := to_p.length()
+                var dir_p := to_p / maxf(dist_p, 0.001)
+                var facing: Vector3 = _rig.gaze_forward() if _rig != null else -global_transform.basis.z
+                var in_cone := facing.dot(dir_p) >= fov_cos_for(state) or dist_p <= SIGHT_NEAR_SENSE
+                see_acc += see_rate(in_cone, p.is_crouched(), p.flashlight_exposure_at(_eye_pos()) > 0.02,
+                    float(_perc()["see"])) * 0.12
+                _face_pos = p.global_position
+                _face_timer = 1.2
+                if see_acc >= 1.0:
+                    see_acc = 0.0
+                    _enter_combat(true)
+            else:
+                _enter_combat(true)
     else:
         _los_lost_time += 0.12
+        # 潜行规则：没看见时确认计量半速回落（"差一眼"的记忆会消退，不是永久仇恨）
+        if Hears.enabled and GameState.mission == 0:
+            see_acc = maxf(0.0, see_acc - 0.5 * see_rate(true, false, false, 1.0) * 0.12)
         if state == State.COMBAT and _los_lost_time > 4.0 and _last_seen_valid:
             _enter_search()
 

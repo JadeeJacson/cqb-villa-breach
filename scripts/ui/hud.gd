@@ -14,6 +14,8 @@ const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 ## 4. 压在 3D 上的字一律带描边 —— 体检帧里 26px 的简报字盖在亮灰地面上就糊。
 
 const Ui := preload("res://scripts/ui/ui_kit.gd")
+## 潜行片 D：噪声读数只在 Hears.enabled（潜行规则）时出现
+const Hears = preload("res://scripts/core/hears.gd")
 
 ## 六区的边框（设计帧 1280×720；窗口拉伸是 canvas_items+keep，所以按这一帧摆）
 const M := Ui.MARGIN            # 屏幕边距，四边同一个数（原来是 24/40/20 混着）
@@ -43,6 +45,9 @@ var _interact: Label
 var _briefing: RichTextLabel        # 简报卡：抬头与正文不同字号，只能富文本
 var _briefing_card: Panel
 var _flashlight_hint: Label
+## 潜行片 D 可读性：有多吵（只认玩家自己出的声）/ 被目击计数。只在潜行规则开着时出现。
+var _noise_lbl: Label
+var _watched_lbl: Label
 var _truck_timer: Label                # 商场图专属：卡车倒计时
 var _truck_enabled := false            # 本局是否启用卡车倒计时
 var _ch: Array[ColorRect] = []        # 准星四臂
@@ -107,6 +112,12 @@ func _ready() -> void:
 
 func bind_player(p: Player) -> void:
     player = p
+
+
+## 噪声读数文案（潜行片 D 纯函数）：这一步会传到 Xm，隔一扇关着的门 Ym（×0.35，
+## hears 的 DOOR_CLOSED——数字向玩家解释"为什么蹲着走隔壁听不见"）。
+static func noise_text(radius: float) -> String:
+    return "噪声 %.0fm · 隔门 %.0fm" % [radius, radius * 0.35]
 
 
 ## 近门提示文案（door-interaction 3.4）：按门状态给一行按键提示。
@@ -315,6 +326,10 @@ func _build_task() -> void:
     _buddy_lbl = _zone_label(_task_box, "", Ui.S_BODY, Ui.OK)
     _buddy_lbl.visible = false
     _flashlight_hint = _zone_label(_task_box, "", Ui.S_TINY, Ui.MUTED)
+    _noise_lbl = _zone_label(_task_box, "", Ui.S_TINY, Ui.MUTED)
+    _noise_lbl.visible = false
+    _watched_lbl = _zone_label(_task_box, "", Ui.S_TINY, Ui.WARN)
+    _watched_lbl.visible = false
     _task_bar = ColorRect.new()
     _task_bar.name = "任务竖标"
     _task_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -756,6 +771,27 @@ func _rescan_readouts() -> void:
     if door != null:
         _door_hint.text = door_hint_text(door.locked, door.is_closed())
     _door_hint.visible = door != null
+    # 潜行可读性（片 D）：有多吵（只认玩家自己出的声）/ 被目击 ×N。
+    # 只在潜行规则开着时出现——默认档 HUD 一个字不变（ui 套件审计的是既有面板）。
+    if Hears.enabled:
+        var ev: Dictionary = SoundBus.last_event()
+        var ev_radius := float(ev.get("radius", 0.0))
+        if ev.get("source") == player and ev_radius > 0.0:
+            _noise_lbl.text = noise_text(ev_radius)
+            _noise_lbl.visible = true
+        else:
+            _noise_lbl.visible = false
+        var watchers := 0
+        for n in get_tree().get_nodes_in_group("enemies"):
+            var en := n as Node
+            var sa: Variant = en.get("see_acc") if en != null else null
+            if en != null and not bool(en.get("is_dead")) and sa != null and float(sa) > 0.1:
+                watchers += 1
+        _watched_lbl.text = "被目击 ×%d" % watchers
+        _watched_lbl.visible = watchers > 0
+    else:
+        _noise_lbl.visible = false
+        _watched_lbl.visible = false
     # 卡车倒计时（仅商场图）
     if _truck_enabled and _truck_timer != null:
         _truck_timer.visible = true

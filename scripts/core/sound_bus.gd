@@ -80,6 +80,7 @@ const ALERT_GAIN := {
 var _last_pos := Vector3.INF
 var _last_kind: StringName = &""
 var _last_radius := 0.0
+var _last_source: Node = null       # 潜行片 D：HUD 噪声读数只认玩家自己出的声
 
 
 ## 广播一次声音事件。gain=1.0 为基准音量；蹲走 0.35、抑制器 0.2 之类由调用方给。
@@ -89,6 +90,7 @@ func ping(pos: Vector3, kind: StringName, gain: float = 1.0, source: Node = null
     _last_pos = pos
     _last_kind = kind
     _last_radius = radius
+    _last_source = source
     heard.emit(pos, radius, kind, source)
 
 
@@ -118,4 +120,4 @@ func step_gain(surf: String) -> float:
 
 ## 最近一次声源（调试/HUD「你有多吵」指示）
 func last_event() -> Dictionary:
-    return {"pos": _last_pos, "kind": _last_kind, "radius": _last_radius}
+    return {"pos": _last_pos, "kind": _last_kind, "radius": _last_radius, "source": _last_source}
