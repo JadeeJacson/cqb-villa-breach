@@ -5,6 +5,8 @@ extends CanvasLayer
 ## 排版：字号与颜色只从 ui_kit 取；居中的标题走 `Ui.label_c`（pos 传的是**中心**）。
 
 const Ui := preload("res://scripts/ui/ui_kit.gd")
+## 画质与性能面板（与主菜单共用同一份实现）
+const GraphicsPanel = preload("res://scripts/ui/graphics_panel.gd")
 
 signal resume_requested
 signal restart_requested
@@ -32,6 +34,8 @@ var _lean_btn: Button
 var _blood_btn: Button
 var _feel_btn: Button
 var _hurt_btn: Button
+## 画质与性能面板：自带的 CanvasLayer（layer 50），压在暂停菜单之上
+var _graphics_panel: CanvasLayer
 
 
 func _ready() -> void:
@@ -143,7 +147,11 @@ func _ready() -> void:
     nvg_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     nvg_panel.visible = false
     add_child(nvg_panel)
-    _mk_btn(root, "夜视设置", Vector2(640, 660), func() -> void: nvg_panel.visible = true)
+    # 底行两个入口：左边夜视设置，右边画质与性能（各 240 宽，430/850 两个中心不打架）。
+    _mk_btn(root, "夜视设置", Vector2(430, 660), func() -> void: nvg_panel.visible = true)
+    _mk_btn(root, "画质与性能", Vector2(850, 660), func() -> void:
+        if _graphics_panel != null:
+            _graphics_panel.open_panel())
     var nvg_bg := ColorRect.new()
     nvg_bg.color = Color(0.02, 0.03, 0.025, 0.98)
     nvg_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -174,6 +182,14 @@ func _ready() -> void:
     _mk_btn(nvg_panel, "关 闭", Vector2(640, 540), func() -> void: nvg_panel.visible = false)
 
     _build_bind_panel()
+    # 画质与性能面板：暂停时也能改（面板继承本菜单的 PROCESS_MODE_WHEN_PAUSED）。
+    _graphics_panel = GraphicsPanel.new()
+    _graphics_panel.name = "画质与性能"
+    add_child(_graphics_panel)
+    # 菜单收起时把面板一起收起：CanvasLayer 的可见性不随父节点走，得自己收。
+    visibility_changed.connect(func() -> void:
+        if not visible and _graphics_panel != null:
+            _graphics_panel.close_panel())
 
 
 ## pos 传的是**中心**（旧写法 `pos - (200,0)` 配 400 宽等价，现在换成 label_c 好让 audit 量得到）

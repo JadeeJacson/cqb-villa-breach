@@ -8,6 +8,11 @@ extends CanvasLayer
 const VIGNETTE := 0.34
 ## 胶片颗粒幅度：0.03 是"盯着墙才看得到"的量级，再大就抢了敌人剪影的注意力
 const GRAIN := 0.03
+## 运行时真值：画质与性能设置层可改（static，所以新建的 PostFX 也读得到）。
+## 作者值仍留在上面的常量里 —— verify.gd 的暗角/颗粒契约量的是作者值，
+## 玩家把画面调成什么样都不该把那条契约弄红。
+static var vignette_amount := VIGNETTE
+static var grain_amount := GRAIN
 
 var hud: HUD = null
 var _mat: ShaderMaterial
@@ -57,8 +62,8 @@ func _process(delta: float) -> void:
     _mat.set_shader_parameter("nvg_gain", _night.gain)
     _mat.set_shader_parameter("nvg_noise", clampf(GameState.nvg_noise, 0.0, 1.0))
     _mat.set_shader_parameter("blind", blind)
-    _mat.set_shader_parameter("vignette", VIGNETTE)
-    _mat.set_shader_parameter("grain", GRAIN)
+    _mat.set_shader_parameter("vignette", vignette_amount)
+    _mat.set_shader_parameter("grain", grain_amount)
     _mat.set_shader_parameter("time", float(Time.get_ticks_msec()) * 0.001)
 
 

@@ -74,20 +74,43 @@ GitHub」是**远程沙箱时期**的产物，在本机不适用，不要再照�
 
 ## 门禁
 
-日常门禁 = 快速四件套（compile + ui + foundation + mission_launch，当前 325 项断言：127+31+110+57，约 20 秒），
+日常门禁 = 快速四件套（compile + ui + foundation + mission_launch，当前 340 项断言：136+37+110+57，约 20 秒），
 `--output` 指到 `F:\Dev\Projects\game-lab\_scratch\regress\...`，不要落进工程：
 
 ```
 python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe --output F:\Dev\Projects\game-lab\_scratch\regress\<名字>
 ```
 
-- 全量回归（`--all`，当前 48 套；`run_regression.py` 共 49 个 SPECS，探索性的 `map_audit` 按设计只在显式点名时跑，
+- 全量回归（`--all`，当前 58 套；`run_regression.py` 共 59 个 SPECS，探索性的 `map_audit` 按设计只在显式点名时跑，
   含 legacy 几何 fixtures 与威慑仪器）只在发布前或大改动后跑：加 `--all`；
   也可 `--suites <名字>...` 挑单套件。跑过的套件才代表该套件的契约，没跑的不借旧数字。
 - 生产别墅另有一套更严的 `tests/run_villa_round2.py`（22 套，含三轮完整实战）。该 runner 在 Windows 上只设
   `XDG_DATA_HOME`，不隔离 `user://`；复跑时额外设 `APPDATA=<工程外目录>`，不要写进真实存档。
 - 首次或大量新增资源后，导入可能超出回归器内置的 180 秒 import 预算；先手动跑
   `--headless --editor --import --quit`（不限时），成功后再给回归加 `--no-import`。
+- **画质与性能设置层**（2026-10-27 新增，`scripts/core/graphics_settings.gd`）：动了设置表、预设、
+  面板、敌人骨骼预算或任何渲染落地路径，要额外跑 `--suites graphics_settings`（85 项）
+  **与 `--suites graphics_maps`（192 项）**。
+  它的两条硬契约是「默认档逐字等于出厂观感」与「每一项玩家都改得动」——
+  这两条红了就是动了已验收的基线，不是设置项本身写错。
+- **跨地图适配要靠 `graphics_maps` 证，不靠推理**（2026-10-27）：七张图逐张启动，
+  验「玩家的选择跨换图存活」与「跟随场景回到那张图自己的作者值」。
+  三个反复踩到的坑，写设置层时先记住：
+  ① `SceneTree.current_scene` 在新场景的 `_ready` 期间**还是上一张图** ——
+     不显式传场景就会把设置落到刚被换掉的那张图上；
+  ② Godot 的**实例 id 是回收复用**的 —— 拿它当键存「作者值基准」会跨图串台
+     （实测双环旅馆拿到了北仓的基准），基准要存在节点自己的 meta 里；
+  ③ **自己补的节点**（阴影预算）不能被当成「地图自带的」再收掉一次 ——
+     `_find_by_script` 要排除它，否则下一轮 apply 就把它删了且不再补。
+- **敌人骨骼的性能旋钮只许开不改判定的**：视觉剔除（`MeshInstance3D.visibility_range_end`）
+  与既有 tier LOD 安全；**骨骼推进降频会通过命中框陈旧改变弹道判定**——
+  `gameplay_rig.gd` 的 `update()` 注释记着一次已回退的实验（「打断腿谈判术」要命中框准）。
+  被缚敌人的刷新率因此不给玩家调，别在别的旋钮上把它偷偷放回来。
+- **面板上有的每一项都要有引擎落点**：写之前先用 `ClassDB.class_get_property_list` /
+  `class_get_method_list` 查这版引擎到底有什么，别照着记忆写。
+  2026-10-27 实测：4.7 的 `Environment` **没有** `ssao_quality`（该项已删）；
+  `Viewport.vrs_mode` 只有 Disabled/Texture/XR；`OS.LowProcessorMode` 没暴露给 GDScript。
+  没有落点的项就**删掉**，别摆一个改不动的假旋钮给玩家。
 - 门禁是**四重守门**：退出码 + 唯一完成标记 + 最低检查数 + 引擎错误数。
   退出码 0 不等于通过；引擎错误即使退出码 0 也算失败。
 - 每套件必须有唯一完成标记和明确的检查数；外部超时、未完成、Parse/Script Error 均算失败。

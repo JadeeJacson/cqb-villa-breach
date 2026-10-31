@@ -153,8 +153,30 @@ func _screen_menu() -> void:
     mm._ach_panel.visible = true
     await _settle()
     _audit("战功与称号面板", mm._ach_panel)
+    await _screen_graphics_entry(mm, "主菜单")
     mm.queue_free()
     await get_tree().process_frame
+
+
+## 画质与性能入口（主菜单右栏 / 暂停菜单底栏）：按下去要真能打开那一层，
+## 且那一层自己的排版要干净。入口本身也是契约 —— 没有入口这套设置等于没做。
+func _screen_graphics_entry(host: Node, where: String) -> void:
+    var btn: Button = null
+    for c in _controls_of(host):
+        # 主菜单那颗写的是「画 质 与 性 能」（字距），暂停菜单那颗是「画质与性能」——
+        # 去掉空格再比，两边都算数。
+        if c is Button and String(c.text).replace(" ", "").contains("画质与性能"):
+            btn = c
+    _ok(btn != null, "%s有「画质与性能」入口" % where)
+    var panel: CanvasLayer = host.get("_graphics_panel") as CanvasLayer
+    if btn == null or panel == null:
+        return
+    btn.pressed.emit()
+    await _settle()
+    _ok(panel.visible, "%s点入口能打开画质与性能面板" % where)
+    _audit("画质与性能面板（%s）" % where, panel)
+    panel.close_panel()
+    await _settle()
 
 
 func _screen_hud() -> void:
@@ -221,6 +243,7 @@ func _screen_pause() -> void:
     pm._bind_panel.visible = true
     await _settle()
     _audit("键位设置面板", pm._bind_panel)
+    await _screen_graphics_entry(pm, "暂停菜单")
     pm.queue_free()
     await get_tree().process_frame
 

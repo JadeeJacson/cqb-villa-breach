@@ -5,6 +5,8 @@ const Missions = preload("res://scripts/world/missions.gd")
 const Scenarios = preload("res://scripts/world/scenarios.gd")
 const Director = preload("res://scripts/world/objective_director.gd")
 const PerfProbe = preload("res://scripts/ui/perf_probe.gd")
+## 画质与性能设置层：启动落地 + 建关之后再落一次（环境效果要等 WorldEnvironment 存在）
+const Gfx = preload("res://scripts/core/graphics_settings.gd")
 ## 图外兜底：掉出地图的人（含 AI）捞回最后一次踩实的位置，见该文件头注明所以
 const LegacyNavigationReady = preload("res://scripts/world/legacy_navigation_ready.gd")
 const WorldNet = preload("res://scripts/world/world_net.gd")
@@ -80,7 +82,10 @@ func _ready() -> void:
     # ~2100 draw 的剔除+提交占满，进图 8-14fps；打开后主线程让出 ~25-30ms/帧。
     # 这与 occlusion.gd 那套「房间 visible=false」自研剔除是两回事（那套因闪烁
     # 被制作人判关），引擎这套是保守的深度剔除，没有可见性伪影。
-    get_viewport().use_occlusion_culling = true
+    # 2026-10-27：开关交给玩家的画质设置层（默认开），这里不再写死。
+    # 场景显式传 self：新场景的 _ready 期间 current_scene 还是上一张图，
+    # 不传的话这一下会落到刚被换掉的图上。
+    Gfx.apply_budgets(self)
 
     # 1. 世界
     map = get_meta("mission_builder", Missions.runtime_builder(GameState.mission))
@@ -129,6 +134,9 @@ func _ready() -> void:
     evidence_count = map.spawn_evidence(self, GameState.pending_seed)
     level_ready = true
     LoadingGate.finish()
+    # 建关之后再落一次场景相关的设置：WorldEnvironment 是 builder 刚建的，
+    # SSAO / 辉光 / 雾 / 色调映射与房间灯限流要落到这一关自己的环境上。
+    Gfx.apply_scene(self)
 
     # 图外兜底（掉出地图的人捞回最后踩实点）：只搬坐标、不进任何结算账
     var net := WorldNet.new()

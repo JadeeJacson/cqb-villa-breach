@@ -16,6 +16,8 @@ extends CanvasLayer
 
 const Ach = preload("res://scripts/core/achievements.gd")
 const Ui := preload("res://scripts/ui/ui_kit.gd")
+## 画质与性能面板（与暂停菜单共用同一份实现）
+const GraphicsPanel = preload("res://scripts/ui/graphics_panel.gd")
 
 signal start_requested(daily: bool)
 signal quit_requested
@@ -44,6 +46,8 @@ var _root: Control
 var _help_panel: Control
 var _loadout_panel: Control
 var _ach_panel: Control
+## 画质与性能面板：自带的 CanvasLayer，压在菜单之上（layer 50）
+var _graphics_panel: CanvasLayer
 var _ach_rt: RichTextLabel
 var _ach_head: Label
 var _sup_btn: Button
@@ -99,6 +103,10 @@ func _ready() -> void:
     _build_help()
     _build_loadout()
     _build_achievements()
+    # 画质与性能：菜单自己的子层（CanvasLayer），盖在菜单之上。
+    _graphics_panel = GraphicsPanel.new()
+    _graphics_panel.name = "画质与性能"
+    add_child(_graphics_panel)
     _refresh_loadout()
     # 左列自适应：摘要折几行、开关多高，要等容器真排完才知道（手算曾低估 12px，
     # 回放开关一度压到速记卡抬头）。卡高按实际内容结算，速记卡跟着下移。
@@ -430,6 +438,11 @@ func _build_rail() -> void:
     lib.custom_minimum_size = Vector2(0, 44)
     lib.pressed.connect(func() -> void: replay_library_requested.emit())
     lib.name = "回放库入口"
+    # 画质与性能：六档预设 + 每一项都能单独调（面板自带一层压暗，吃掉下面的点击）。
+    var gfx := _rail_btn(misc, "画 质 与 性 能", func() -> void:
+        if _graphics_panel != null:
+            _graphics_panel.open_panel())
+    gfx.name = "画质与性能入口"
 
 
 # ============================================================

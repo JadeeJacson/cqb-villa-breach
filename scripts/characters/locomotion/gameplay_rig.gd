@@ -20,6 +20,8 @@ const DeathPresenter=preload("res://scripts/characters/ragdoll/death_presenter.g
 const DeathAftermath=preload("res://scripts/characters/ragdoll/death_aftermath.gd")
 const DeathRegistry=preload("res://scripts/characters/ragdoll/death_registry.gd")
 const DeathAudio=preload("res://scripts/characters/ragdoll/production_death_audio.gd")
+## 画质与性能设置层：敌人视觉剔除距离（只藏外形，不碰判定与命中框）。
+const Gfx=preload("res://scripts/core/graphics_settings.gd")
 const PORTS={"Hips":"pelvis","Spine":"spine01","Chest":"spine02","Neck":"neck01","Head":"head", "Shoulder_L":"clavicle.L","Shoulder_R":"clavicle.R", "UpperArm_L":"upperarm01.L","UpperArm_R":"upperarm01.R", "LowerArm_L":"lowerarm01.L","LowerArm_R":"lowerarm01.R", "Hand_L":"wrist.L","Hand_R":"wrist.R", "Thigh_L":"upperleg01.L","Thigh_R":"upperleg01.R", "Shin_L":"lowerleg01.L","Shin_R":"lowerleg01.R", "Foot_L":"foot.L","Foot_R":"foot.R"}
 const ENDS={"UpperArm_L":"lowerarm01.L","UpperArm_R":"lowerarm01.R","LowerArm_L":"wrist.L","LowerArm_R":"wrist.R","Thigh_L":"lowerleg01.L","Thigh_R":"lowerleg01.R","Shin_L":"foot.L","Shin_R":"foot.R"}
 static var _material_cache:Dictionary={}
@@ -256,6 +258,8 @@ func build(materials:Dictionary) -> void:
     actor.tree_exiting.connect(_on_death_visual_removed,CONNECT_ONE_SHOT)
     if not actor.movement_ready:
         push_error("Gameplay character could not load: "+actor.load_failure);return
+    # 敌人视觉剔除距离：只改 MeshInstance3D 的可见范围，骨骼/碰撞/命中框一概不动。
+    Gfx.apply_actor_visual_range(actor.meshes)
     actor.animation_player.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
     var contract:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/hold/prop-contract.json"))
     var m:Array=contract.muzzle;_muzzle_in_hand=Vector3(m[0],m[1],m[2])

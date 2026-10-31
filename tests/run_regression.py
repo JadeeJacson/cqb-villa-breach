@@ -77,6 +77,8 @@ SPECS = {
     "verify": ("verify.tscn", 900, 802, r"\[TEST\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ops": ("verify_ops.tscn", 600, 230, r"\[OPS\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ui": ("verify_ui.tscn", 90, 21, r"\[UI-TEST\] 通过 \d+ / 共 (\d+)，失败 (\d+)"),
+    "graphics_settings": ("verify_graphics_settings.tscn", 90, 60, r"\[GRAPHICS-SETTINGS\] checks=(\d+) failed=(\d+)"),
+    "graphics_maps": ("verify_graphics_maps.tscn", 1200, 185, r"\[GRAPHICS-MAPS\] checks=(\d+) failed=(\d+)"),
     "buddy": ("probe_buddy.tscn", 300, 72, r"\[PROBE\] 断言 (\d+) 项，失败 (\d+) 项"),
     "intimidation": ("probe_intimidation.tscn", 1050, 10, r"(?m)^断言 (\d+) 项，失败 (\d+) 项$"),
 }

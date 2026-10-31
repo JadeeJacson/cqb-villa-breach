@@ -3,6 +3,10 @@ extends RefCounted
 ## No camera visibility == no LOD. Event/root changes wake immediately, discarding old debt.
 static var enabled:bool=not "--character-reference" in OS.get_cmdline_user_args()
 static var lod_enabled:bool=not "--character-no-lod" in OS.get_cmdline_user_args()
+## 远景档（tier 1：远离镜头 + 真的不动 + 不在画面里）的骨骼推进间隔，秒。
+## 玩家可调（画质与性能设置层 → 敌人与骨骼 → 远景敌人刷新率）。
+## 只管这一档：tier 2（被缚/被铐）恒定 4Hz —— 打断腿谈判术要准命中框，不给降。
+static var far_interval:=1.0/15.0
 var _signature:=0
 var _transform:=Transform3D.IDENTITY
 var _initialized:=false
@@ -24,9 +28,9 @@ func step(delta:float,signature:int,root_transform:Transform3D,eligible:bool,tie
         var full:=_elapsed;_elapsed=0.0;evaluated+=1
         return full
     _stable+=delta
-    # Never freeze the initial settle/transition pose. Far stationary = 15Hz;
+    # Never freeze the initial settle/transition pose. Far stationary = far_interval;
     # stable cuffed/tied presentation = 4Hz (timelines still advance every tick).
-    var interval:=.25 if tier==2 else 1.0/15.0
+    var interval:=.25 if tier==2 else far_interval
     if _stable<.5 or _elapsed+.000001>=interval:
         var full:=_elapsed;_elapsed=0.0;evaluated+=1
         return full

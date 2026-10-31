@@ -1,0 +1,299 @@
+extends CanvasLayer
+## 画质与性能面板：主菜单与暂停菜单共用同一份实现。
+##
+## 表驱动：设置项、选项文案、说明文字**全部**来自 graphics_settings.gd 的 SCHEMA ——
+## 面板里没有第二份清单。加一项设置只需要改那张表，UI 自动多一行，不会两处口径。
+##
+## 版面规矩（沿用 ui_kit 的那把尺）：
+##   * PanelContainer 只装一个 VBox；装饰层另算（不进 audit）。
+##   * 字号与颜色只从 ui_kit 取；居中标题走 Ui.label_c（中心写进 meta，audit 才量得到）。
+##   * 每个设置一行：名字靠左、控件靠右，控件那一列宽度固定 —— 名字长了不会把控件挤歪。
+##   * 分六页（按分组），一页最多九行，不用滚动条：滚动容器会裁字，审计的口径要另算。
+
+const Ui := preload("res://scripts/ui/ui_kit.gd")
+const Gfx := preload("res://scripts/core/graphics_settings.gd")
+
+const PANEL_X := 70.0
+const PANEL_Y := 24.0
+const PANEL_W := 1140.0
+const PANEL_H := 672.0
+const CX := 640.0
+const CTRL_W := 240.0
+
+var _content: VBoxContainer
+var _preset_row: HBoxContainer
+var _tab_row: HBoxContainer
+var _rows: VBoxContainer
+var _hint: Label
+var _status: Label
+var _preset_buttons: Array[Button] = []
+var _tab_buttons: Array[Button] = []
+var _active_group := "display"
+
+
+func _ready() -> void:
+	layer = 50
+	visible = false
+
+	var root := Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(root)
+
+	# 整屏压暗并吃掉点击：面板开着时，下面的菜单按钮不许还能点。
+	var dim := ColorRect.new()
+	dim.color = Color(0.02, 0.025, 0.04, 0.93)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.add_child(dim)
+
+	var panel := PanelContainer.new()
+	panel.name = "画质与性能面板"
+	panel.add_theme_stylebox_override("panel",
+		Ui.panel_style(Color(Ui.PANEL_BG, 1.0), Ui.PANEL_EDGE, 3, 26.0))
+	panel.position = Vector2(PANEL_X, PANEL_Y)
+	panel.size = Vector2(PANEL_W, PANEL_H)
+	root.add_child(panel)
+	# 装饰层先加 → 画在内容下面（档案卡抬头与外角括号）。
+	Ui.deco(panel, Ui.Deco.K_DOSSIER, Vector2.ZERO, Vector2.ZERO,
+		{"pad": Vector2(26.0, 15.6), "tag": "GRAPHICS", "tag2": "画质与性能"})
+
+	_content = VBoxContainer.new()
+	_content.name = "画质与性能/内容"
+	_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_content.add_theme_constant_override("separation", 6)
+	panel.add_child(_content)
+
+	_build_title()
+	_build_presets()
+	_build_tabs()
+	_build_hint()
+	_build_rows()
+	_build_footer()
+
+
+func _build_title() -> void:
+	var t := Ui.label_c(_content, "画 质 与 性 能", Ui.S_TITLE, Ui.INK, CX, 34.0, 1088.0, 36.0, true)
+	t.name = "L:画质与性能标题"
+	var sub := Ui.label(_content, "预设一键切换；每一项也能单独调。改动立刻生效并存档。",
+		Ui.S_TINY, Ui.MUTED, Vector2(0.0, 72.0), Vector2(1088.0, 20.0))
+	sub.name = "L:画质与性能说明"
+
+
+func _build_presets() -> void:
+	_preset_row = HBoxContainer.new()
+	_preset_row.name = "预设行"
+	_preset_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_preset_row.add_theme_constant_override("separation", 8)
+	_preset_row.custom_minimum_size = Vector2(0.0, 44.0)
+	_content.add_child(_preset_row)
+	for p in Gfx.PRESETS:
+		var id := String(p["id"])
+		var b := Ui.button(_preset_row, String(p["name"]), Ui.S_BODY)
+		b.name = "B:预设-" + id
+		b.custom_minimum_size = Vector2(150.0, 40.0)
+		b.pressed.connect(func() -> void: _pick_preset(id))
+		_preset_buttons.append(b)
+	# 「自定义」不是一档预设，是玩家自己调出来的状态：它只显示，不负责套值。
+	var custom_btn := Ui.button(_preset_row, "自定义", Ui.S_BODY)
+	custom_btn.name = "B:预设-custom"
+	custom_btn.custom_minimum_size = Vector2(150.0, 40.0)
+	custom_btn.disabled = true
+	_preset_buttons.append(custom_btn)
+
+
+func _build_tabs() -> void:
+	_tab_row = HBoxContainer.new()
+	_tab_row.name = "分组行"
+	_tab_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_tab_row.add_theme_constant_override("separation", 4)
+	_tab_row.custom_minimum_size = Vector2(0.0, 40.0)
+	_content.add_child(_tab_row)
+	for g in Gfx.GROUPS:
+		var gid := String(g["id"])
+		var b := Ui.button(_tab_row, String(g["name"]), Ui.S_BODY)
+		b.name = "B:分组-" + gid
+		b.custom_minimum_size = Vector2(170.0, 36.0)
+		b.pressed.connect(func() -> void: _pick_group(gid))
+		_tab_buttons.append(b)
+
+
+func _build_hint() -> void:
+	_hint = Ui.label(_content, "把鼠标移到任意一项上，这里会写它的作用。",
+		Ui.S_TINY, Ui.MUTED, Vector2(0.0, 0.0), Vector2(1088.0, 20.0))
+	_hint.name = "L:设置说明"
+	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+
+func _build_rows() -> void:
+	_rows = VBoxContainer.new()
+	_rows.name = "设置行组"
+	_rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rows.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_rows.custom_minimum_size = Vector2(0.0, 360.0)
+	_rows.add_theme_constant_override("separation", 4)
+	_content.add_child(_rows)
+
+
+func _build_footer() -> void:
+	var foot := HBoxContainer.new()
+	foot.name = "底栏"
+	foot.add_theme_constant_override("separation", 8)
+	foot.custom_minimum_size = Vector2(0.0, 40.0)
+	_content.add_child(foot)
+
+	_status = Ui.label(foot, "", Ui.S_TINY, Ui.INK, Vector2.ZERO, Vector2(0.0, 24.0))
+	_status.name = "L:当前档"
+	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+	var reset := Ui.button(foot, "恢复默认", Ui.S_BODY)
+	reset.name = "B:恢复默认"
+	reset.custom_minimum_size = Vector2(130.0, 36.0)
+	reset.pressed.connect(func() -> void:
+		Gfx.reset_to_defaults()
+		refresh())
+	var close := Ui.button(foot, "关 闭", Ui.S_BODY)
+	close.name = "B:关闭设置"
+	close.custom_minimum_size = Vector2(130.0, 36.0)
+	close.pressed.connect(func() -> void: close_panel())
+
+
+# ============================================================
+#  开合
+# ============================================================
+
+func open_panel() -> void:
+	visible = true
+	refresh()
+
+
+func close_panel() -> void:
+	visible = false
+
+
+func toggle_panel() -> void:
+	if visible:
+		close_panel()
+	else:
+		open_panel()
+
+
+## 从设置层把当前真值读回面板。预设改了、手动改了一项、外部改了设置，都走这里。
+func refresh() -> void:
+	for i in Gfx.PRESETS.size():
+		var p: Dictionary = Gfx.PRESETS[i]
+		_paint_preset_button(_preset_buttons[i], String(p["id"]) == Gfx.preset_id)
+	_paint_preset_button(_preset_buttons[_preset_buttons.size() - 1], Gfx.preset_id == "custom")
+	for i in Gfx.GROUPS.size():
+		_paint_tab_button(_tab_buttons[i], String(Gfx.GROUPS[i]["id"]) == _active_group)
+	_rebuild_rows()
+	_status.text = "当前档：%s　·　%s" % [
+		Gfx.preset_name(Gfx.preset_id),
+		"出厂默认" if Gfx.preset_id == "high" else "已自定义"]
+
+
+func _paint_preset_button(b: Button, active: bool) -> void:
+	if b == null:
+		return
+	b.add_theme_color_override("font_color", Ui.AMBER if active else Color(0.88, 0.90, 0.92))
+	b.add_theme_color_override("font_hover_color", Ui.AMBER if active else Color(1.0, 0.90, 0.55))
+
+
+func _paint_tab_button(b: Button, active: bool) -> void:
+	if b == null:
+		return
+	b.add_theme_color_override("font_color", Ui.AMBER if active else Color(0.72, 0.76, 0.82))
+
+
+func _pick_preset(id: String) -> void:
+	Gfx.apply_preset(id)
+	refresh()
+
+
+func _pick_group(gid: String) -> void:
+	_active_group = gid
+	refresh()
+
+
+# ============================================================
+#  行
+# ============================================================
+
+func _rebuild_rows() -> void:
+	for c in _rows.get_children():
+		# 先摘出树再排队释放：只 queue_free 的话，这一帧里旧行还在树上，
+		# 审计会把新旧两套行当成互相压叠。
+		_rows.remove_child(c)
+		c.queue_free()
+	for entry in Gfx.group_entries(_active_group):
+		var row := HBoxContainer.new()
+		row.name = "行-" + String(entry["key"])
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.custom_minimum_size = Vector2(0.0, 32.0)
+		row.add_theme_constant_override("separation", 12)
+		_rows.add_child(row)
+
+		var name_l := Label.new()
+		name_l.name = "L:" + String(entry["name"])
+		name_l.text = String(entry["name"])
+		name_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		Ui.ink(name_l, Ui.S_BODY, Ui.INK)
+		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name_l.custom_minimum_size = Vector2(320.0, 26.0)
+		name_l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(name_l)
+
+		var key := String(entry["key"])
+		var kind := String(entry.get("type", "enum"))
+		var hint := String(entry.get("hint", ""))
+		if kind == "bool":
+			var cb := CheckButton.new()
+			cb.name = "C:" + key
+			cb.focus_mode = Control.FOCUS_NONE
+			cb.button_pressed = bool(Gfx.value_of(key, false))
+			cb.text = "开" if cb.button_pressed else "关"
+			cb.custom_minimum_size = Vector2(CTRL_W, 28.0)
+			cb.tooltip_text = hint
+			cb.toggled.connect(func(on: bool) -> void:
+				Gfx.set_value(key, on)
+				cb.text = "开" if on else "关"
+				_refresh_status()
+			)
+			cb.mouse_entered.connect(func() -> void: _show_hint(hint))
+			row.add_child(cb)
+		else:
+			var ob := OptionButton.new()
+			ob.name = "C:" + key
+			ob.focus_mode = Control.FOCUS_NONE
+			var options: Array = entry.get("options", [])
+			for i in options.size():
+				ob.add_item(String(options[i]), i)
+			ob.selected = clampi(int(Gfx.value_of(key, 0)), 0, maxi(0, options.size() - 1))
+			ob.custom_minimum_size = Vector2(CTRL_W, 28.0)
+			ob.tooltip_text = hint
+			ob.item_selected.connect(func(idx: int) -> void:
+				Gfx.set_value(key, idx)
+				_refresh_status()
+			)
+			ob.mouse_entered.connect(func() -> void: _show_hint(hint))
+			row.add_child(ob)
+
+
+func _show_hint(text: String) -> void:
+	if _hint != null:
+		_hint.text = text
+
+
+func _refresh_status() -> void:
+	if _status != null:
+		_status.text = "当前档：%s　·　%s" % [
+			Gfx.preset_name(Gfx.preset_id),
+			"出厂默认" if Gfx.preset_id == "high" else "已自定义"]
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		close_panel()

@@ -143,6 +143,12 @@ const TARGETS := [
     "res://tests/audio_lifecycle/verify_voice_bank.gd",
     "res://tests/audio_lifecycle/verify_voice_arbitration.gd",
     "res://scripts/core/voice_director.gd",
+    # 2026-10-27 画质与性能设置层：设置表、面板与它的契约套件一起进 parse 清单。
+    "res://scripts/core/graphics_settings.gd",
+    "res://scripts/ui/graphics_panel.gd",
+    "res://tests/verify_graphics_settings.gd",
+    "res://tests/shot_graphics_panel.gd",
+    "res://tests/verify_graphics_maps.gd",
 ]
 
 
