@@ -676,8 +676,18 @@ func commit_knife_hit(stage: int, token: String) -> bool:
     if hit.is_empty():
         return false
     var person: Node = hit.target
+    # 潜行片 B（制作人拍板：刀＝致命，只吃背后条件）：背刺一击致命，不造第二套伤害
+    # 路径——走同一条 apply_hit_on_person，只是伤害给足。目击/听见由 enemy_died 的
+    # 既有链（_on_other_died 的 A1 口径）接管，刀本身不再额外喊话。
+    var dmg := float(hit.damage)
+    if person is Enemy:
+        var e := person as Enemy
+        var to_a := _cam.global_position - e.global_position
+        if Enemy.is_blind_side(to_a.length(), (-e.global_transform.basis.z).dot(to_a.normalized()),
+                int(e.state), e.alertness, e._blind_timer):
+            dmg = 250.0
     # Keep the existing shared Enemy/Hostage policy; no headshot multiplier for a slash.
-    apply_hit_on_person(person, "torso", float(hit.damage), _cam.global_position)
+    apply_hit_on_person(person, "torso", dmg, _cam.global_position)
     AudioManager.play_2d("melee_hit", -8.0)
     if person is Enemy:
         last_hit_head = false

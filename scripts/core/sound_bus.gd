@@ -26,6 +26,8 @@ const ARREST := &"arrest"
 ## 旁人只拿到「那一片」（_react_to_sound 的锚点收束），不再是脸前精确坐标。
 ## 纯逻辑广播——真人声仍走 _say 的语音包；SHOUT 语义留给玩家的招降喊话，别混。
 const CONTACT := &"contact"
+## 近战挥击（枪托/匕首，潜行片 B 顺带填「枪托完全无声」的漏洞）：4m 内听见有人挥了东西
+const MELEE_SWING := &"melee_swing"
 
 ## 基准半径（米）：别墅纵深约 34m，所以步枪枪声全场可闻、抑制器只能糊住一个房间。
 const RADIUS := {
@@ -46,6 +48,7 @@ const RADIUS := {
     MATE_DOWN: 30.0,
     ARREST: 6.0,
     CONTACT: 20.0,
+    MELEE_SWING: 4.0,
 }
 
 ## 每种声音对警觉值的贡献（0~100 累积，30 起疑、70 戒备、看见玩家直接交战）
@@ -67,6 +70,7 @@ const ALERT_GAIN := {
     MATE_DOWN: 50.0,
     ARREST: 10.0,
     CONTACT: 26.0,
+    MELEE_SWING: 12.0,
 }
 
 var _last_pos := Vector3.INF

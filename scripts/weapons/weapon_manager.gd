@@ -417,4 +417,7 @@ func is_knife_equipped() -> bool:
 
 func knife_attack() -> void:
     if is_knife_equipped() and director != null and director.is_managed():
+        # 潜行片 B：挥刀也不无声（4m MELEE_SWING）——与枪托同一口径
+        if _player != null and is_instance_valid(_player):
+            SoundBus.ping(_player.global_position, SoundBus.MELEE_SWING, 1.0, _player)
         director.on_melee()

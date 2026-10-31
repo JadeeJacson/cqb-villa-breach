@@ -179,6 +179,8 @@ func _melee() -> void:
         return # Contact comes from the knife marker; do not also apply instant gun-jab damage.
     if _melee_cd > 0.0 or is_dead:
         return
+    # 潜行片 B：挥击不再是完全无声（4m 内 AI 听见有人挥了东西）——原先这条是白送的漏洞
+    SoundBus.ping(global_position, SoundBus.MELEE_SWING, 1.0, self)
     # Managed M870 commits the existing Player ray at its action hit marker.
     # Rejected actions may not deal invisible damage or consume the cooldown.
     var shotgun=weapon_mgr.m870_director if weapon_mgr!=null else null

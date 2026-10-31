@@ -38,6 +38,7 @@ SPECS = {
     "door_hostage_shove": ("verify_door_hostage_shove.tscn", 120, 9, r"\[DOOR-HOSTAGE-SHOVE\] checks=(\d+) failed=(\d+)"),
     "door_events": ("verify_door_events.tscn", 120, 12, r"\[DOOR-EVENTS\] checks=(\d+) failed=(\d+)"),
     "stealth_a1": ("verify_stealth_a1.tscn", 300, 9, r"\[STEALTH-A1\] checks=(\d+) failed=(\d+)"),
+    "stealth_b": ("verify_stealth_b.tscn", 300, 12, r"\[STEALTH-B\] checks=(\d+) failed=(\d+)"),
     "training_ghost_shots": ("verify_training_ghost_shots.tscn", 120, 15, r"\[GHOST-SHOTS\] checks=(\d+) failed=(\d+)"),
     "achievements": ("probe_achievements.tscn", 900, 150, r"\[PROBE\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ambient_layers": ("verify_ambient_layers.tscn", 90, 20, r"\[AMBIENT\] checks=(\d+) failed=(\d+)"),
