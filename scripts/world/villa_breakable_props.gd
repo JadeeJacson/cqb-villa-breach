@@ -18,12 +18,14 @@ static func apply(root: Node3D) -> Dictionary:
         return {"ok": false, "error": "breakable_manifest_missing"}
     for row: Dictionary in manifest.files:
         var path := "res://" + String(row["path"])
-        if not FileAccess.file_exists(path):
+        if OS.has_feature("editor"):
+            # 工程源态：原始 gltf 在磁盘上，强校验 sha256 防篡改。
+            if not FileAccess.file_exists(path) or FileAccess.get_sha256(path) != String(row["sha256"]):
+                return {"ok": false, "error": "breakable_source_hash_mismatch: " + String(row["path"])}
+        elif not ResourceLoader.exists(path):
+            # 导出包：原始 gltf 不进 pck（res://*.gltf 重映射为导入产物，FileAccess 看
+            # 不到它，sha256 必不匹配）——在场校验只能走重映射感知的 ResourceLoader。
             return {"ok": false, "error": "breakable_source_missing: " + String(row["path"])}
-        # 导出包里 res://*.gltf 已重映射为导入产物，字节不再是仓库原文件，sha256 必不匹配
-        # （打包版别墅建图因此整图失败过）。强校验只对工程源态有意义；导出态做在场校验。
-        if OS.has_feature("editor") and FileAccess.get_sha256(path) != String(row["sha256"]):
-            return {"ok": false, "error": "breakable_source_hash_mismatch: " + String(row["path"])}
     var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA))
     if not data is Dictionary or not data.has("props") or not data.has("spots"):
         return {"ok": false, "error": "breakable_data_invalid"}
