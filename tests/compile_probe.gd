@@ -151,6 +151,8 @@ const TARGETS := [
     "res://tests/verify_graphics_maps.gd",
     # door-interaction 3.1/3.4：事件契约套件进 parse 清单
     "res://tests/verify_door_events.gd",
+    # 潜行片 A1：消费侧契约套件进 parse 清单
+    "res://tests/verify_stealth_a1.gd",
 ]
 
 

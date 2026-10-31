@@ -12,6 +12,8 @@ const Det = preload("res://scripts/ai/deterrence.gd")
 const Ai = preload("res://scripts/ai/ai_common.gd")
 var _stair_hop := preload("res://scripts/ai/stair_stall_hop.gd").new()
 const Floors = preload("res://scripts/world/floors.gd")
+## 潜行规则的听觉介质（hears.gd）：enabled 关着时 eff_radius 恒等半径，逐字零成本
+const Hears = preload("res://scripts/core/hears.gd")
 ## --perf 时给本 tick 与 rig 子段计毫秒（scripts/dev/physics_probe.gd），平时一次布尔判断
 const PhysProbe = preload("res://scripts/dev/physics_probe.gd")
 
@@ -833,9 +835,15 @@ func _on_heard(pos: Vector3, radius: float, kind: StringName, source: Node) -> v
     if source is Enemy:
         return                       # 同伙的枪声不该把他们吓一跳；情报走 alert_share
     var d := global_position.distance_to(pos)
-    if d > radius:
+    # 潜行规则（片 A1）：听觉加介质 —— 半径沿房间图衰减折算到听者侧。Hears.enabled 关着
+    # 时这一行恒等原值，「距离即听到」的默认档逐字不变（verify 3887 那条就是它的哨兵）。
+    # 「拿不准就一定不挡」在 hears.gd 里兜底；踹的那扇门不挡自己（规矩 2）。
+    var radius_eff: float = radius
+    if Hears.enabled:
+        radius_eff = Hears.eff_radius(get_tree().get_nodes_in_group("doors"), pos, global_position, radius)
+    if d > radius_eff:
         return
-    var closeness := clampf(1.0 - d / maxf(radius, 0.001), 0.0, 1.0)
+    var closeness := clampf(1.0 - d / maxf(radius_eff, 0.001), 0.0, 1.0)
     # 噩梦档听觉灵敏：同样的声音事件按 hear 倍率放大警觉增益（其余档 ×1.0 逐字不变）
     alertness = clampf(alertness + SoundBus.alert_gain(kind) * (0.45 + 0.55 * closeness) * _hear_mult(), 0.0, 100.0)
     if kind == SoundBus.GUNSHOT or kind == SoundBus.GUNSHOT_SUPPRESSED:
@@ -998,8 +1006,11 @@ func _react_to_sound(pos: Vector3, kind: StringName) -> void:
     # 而"过去查"能查多远是个体差异：少数个体会离开自家区域（小概率被枪声引走），
     # 大多数仍被夹在哨位附近 —— 制作者要的正是这个分布。
     # 噩梦档：离岗概率归零（听见动静 ≠ 去找，谁都不沉不住气）、哨位半径收紧。
+    # 指名查证类（MATE_DOWN 同伴倒下；片 C 的诱饵罐走同一条）：跳过锚点收束直奔声源 ——
+    # 对这两类，「被拽开 7.5m 然后他扭头回来了」不是谨慎，是读不懂现场。
+    var directed := kind == SoundBus.MATE_DOWN
     var reach := ROAM_R if (not _vigilant() and randf() < ROAM_CHANCE) else (VIGIL_HOME_R if _vigilant() else HOME_R)
-    var at := _anchored(pos, reach) \
+    var at := (pos if directed else _anchored(pos, reach)) \
         if global_position.distance_to(pos) <= hear_move_r(float(_perc()["hear"])) else global_position
     # 破门/爆炸这种动静，直接进戒备状态并把枪口对准声源
     if loud or alertness >= 70.0:
@@ -1151,6 +1162,29 @@ func _on_other_died(enemy: Node) -> void:
         return
     var e := enemy as Enemy
     var d := global_position.distance_to(e.global_position)
+    # 潜行规则（片 A1）：同伴死亡必须「目击或听见」——14m 全知撤掉。目击（14m 内 +
+    # 同层 + 到尸位无墙遮挡）保留原整套；否则只剩一声闷响，ping 一直没调用者的
+    # MATE_DOWN（30m/+50）走遮挡听觉。「在搭档背后动刀」第一次成立：隔壁听声来查，
+    # 两门之外什么都不知道。目击不走 _can_see_node：尸体碰撞层已关（尸体不该挡子弹
+    # 的既有纪律），射线打不到他本人；目击同伴倒下靠点到点的墙遮挡，不问视锥。
+    if Hears.enabled and GameState.mission == 0:
+        if d < 14.0 and Floors.same_floor(GameState.mission, e.global_position, global_position) \
+                and _sees_corpse(e):
+            _witness_deaths += 1
+            alertness = clampf(alertness + 35.0, 0.0, 100.0)
+            if randf() < 0.35:
+                _say("man_down", global_position, -6.0, 24.0)
+            # 目击队友死亡：立即警觉，冲向队友倒下处
+            if state == State.PATROL or state == State.SUSPICIOUS:
+                _alert_to(e.global_position)
+            morale -= float(MORALE["witness_death"])
+            _friend_down_t = 10.0               # 4B：传染余温（10s 内的遭遇评估带 +0.15）
+            _maybe_hesitate(false)
+        else:
+            # source=null：_on_heard 的「同伙枪声不吓人」守卫会丢掉 Enemy 声源；闷响本就匿名。
+            # gain 是半径乘数（clamp 0.02~4.0），1.0 = MATE_DOWN 全径 30m 再走介质衰减。
+            SoundBus.ping(e.global_position + Vector3.UP * 1.0, SoundBus.MATE_DOWN, 1.0, null)
+        return
     # 隔层不算"目击"：楼上倒了一个人，楼下的人听得见枪声（那走听觉），但没看见、也不该冲过去。
     # 以前 14m 球形半径穿楼板，二楼开一枪一楼整队"冲向队友倒下处"。
     # 层号问楼层表（floors.gd），不再各自比高差。
@@ -1165,6 +1199,18 @@ func _on_other_died(enemy: Node) -> void:
         morale -= float(MORALE["witness_death"])
         _friend_down_t = 10.0               # 4B：传染余温（10s 内的遭遇评估带 +0.15）
         _maybe_hesitate(false)
+
+
+## 到尸位的无墙遮挡（潜行规则的「目击」判据）：眼 → 尸位胸口一条只问墙的射线，
+## 没有墙就算看见。不问视锥、不问视距档 —— 同伴在你眼角倒下，不需要"正看着他"。
+func _sees_corpse(e: Enemy) -> bool:
+    var eye := _eye_pos()
+    var aim := e.global_position + Vector3.UP * 1.0
+    var to := aim - eye
+    var dist := to.length()
+    if dist < 0.001:
+        return true
+    return _ray(eye, to / dist, dist, 1).is_empty()
 
 
 # ============================================================
@@ -1195,7 +1241,20 @@ func _enter_combat(shout: bool) -> void:
         # 报的是"我看见的那个人在哪"：看见的是队友就报队友的位置。
         # 以前固定报玩家坐标 —— 等于队友一露头，全楼都知道了玩家藏在哪。
         var seen: Node3D = target if target != null and is_instance_valid(target) else _player
-        EventBus.alert_share.emit(self, seen.global_position)
+        # 潜行规则（片 A1）：情报不再瞬移。8m 内的近旁直接给点（近处听得清，就该知道）；
+        # 其余人只能「听见我喊了一声」—— CONTACT 走遮挡听觉，拿到的是锚点收束后的
+        # 「那一片」，不是脸前坐标。source=null：同伙声源会被 _on_heard 的枪声守卫丢掉。
+        if Hears.enabled and GameState.mission == 0:
+            if seen != null and is_instance_valid(seen):
+                for n in get_tree().get_nodes_in_group("enemies"):
+                    var other := n as Enemy
+                    if other != null and other != self and not other.is_dead \
+                            and other.global_position.distance_to(global_position) < 8.0:
+                        other.alertness = clampf(other.alertness + 55.0, 0.0, 100.0)
+                        other._alert_to(seen.global_position)
+            SoundBus.ping(global_position + Vector3.UP * 1.5, SoundBus.CONTACT, 1.0, null)
+        else:
+            EventBus.alert_share.emit(self, seen.global_position)
         if not _shouted_contact:
             _shouted_contact = true
             _say("contact", global_position, -5.0, 26.0)

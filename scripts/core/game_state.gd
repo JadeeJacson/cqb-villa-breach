@@ -32,6 +32,12 @@ var fullscreen := false          # F11 切换，持久化
 var suppressor := false          # 步枪/手枪装抑制器：枪声半径 46m → 9m
 var optic := 0                   # 0 红点、1 三倍镜（见 WeaponData.OPTIC_*）
 
+## 潜行规则开关（PLAN_stealth §1.5 载体：热键 P 切，**不持久化、不进菜单**）。
+## 只圈别墅（mission==0）：听觉加介质 / 死亡改「目击或听见」/ 情报走听觉不再瞬移。
+## 听觉那一路的实际开关是 Hears.enabled（由 main.gd 随本位一起拨），本位是 UI 与
+## ②③④两类消费的判据。默认关＝全部老手感逐字不变。
+var stealth := false
+
 ## D3 每枪配件：gun_id → {"suppressor": bool, "optic": int}。
 ## 这两行旧全局字段**保留**：没配置的枪回落到它们（老存档零迁移、行为逐位一致），
 ## 装配（weapon_manager）与存档走 per-gun 值 —— D3 验收禁止的「全局布尔包装」

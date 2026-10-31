@@ -7,6 +7,8 @@ const Director = preload("res://scripts/world/objective_director.gd")
 const PerfProbe = preload("res://scripts/ui/perf_probe.gd")
 ## 画质与性能设置层：启动落地 + 建关之后再落一次（环境效果要等 WorldEnvironment 存在）
 const Gfx = preload("res://scripts/core/graphics_settings.gd")
+## 潜行规则的听觉介质（P 热键拨它的 enabled；消费侧在 enemy.gd）
+const Hears = preload("res://scripts/core/hears.gd")
 ## 图外兜底：掉出地图的人（含 AI）捞回最后一次踩实的位置，见该文件头注明所以
 const LegacyNavigationReady = preload("res://scripts/world/legacy_navigation_ready.gd")
 const WorldNet = preload("res://scripts/world/world_net.gd")
@@ -400,6 +402,16 @@ func _unhandled_input(event: InputEvent) -> void:
             var lvl := GameState.tactics_level(GameState.enemy_tactics)
             hud.notify("敌人战术　%s  [F5 切换]" % GameState.tactics_name(), lvl > 0)
             print("[TACTICS] 切到「%s」" % GameState.tactics_name())
+        return
+    # P：潜行规则开关（PLAN_stealth §1.5 载体，制作人拍板「不要污染正常模式」）。
+    # 只圈别墅（消费侧各自判 mission==0）；热键同一局前后两截，与 F5 同一条纪律。
+    # Hears.enabled 是听觉那一路的实际开关，随本位一起拨；默认关＝全部老手感逐字不变。
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_P:
+        if mode == Mode.RUNNING:
+            GameState.stealth = not GameState.stealth
+            Hears.enabled = GameState.stealth
+            hud.notify("潜行规则　%s  [P 切换]" % ("开 · 听觉有遮挡 · 情报只到「那一片」" if GameState.stealth else "关 · 默认手感"), GameState.stealth)
+            print("[STEALTH] ", "on" if GameState.stealth else "off")
         return
     if event.is_action_pressed("ui_cancel") and mode == Mode.RUNNING:
         GameState.save_settings()
