@@ -28,6 +28,23 @@ failures []，qbz 208 网格 / 42,332 三角 / 全长 0.9526m），再进正式�
 `unified_arsenal` 的最低检查数已从 42 抬到实测值 45（`tests/run_regression.py`），
 免得以后少一条断言还照样绿；那一行了别人在途的 classroom 改动，**未随本片提交**。
 
+## 可重建性（贴图与 .blend 都不在库里，这条是交付的前提）
+
+`assets/**/*.png` 与 `art_sources/**/source/` 都被 gitignore，所以仓里只有五模块 glTF +
+`interface.json` + `.gltf.import`（与 ar 一样是 11 个受版本管理的文件）。
+删掉中间件之后从脚本重跑一遍全链：
+
+```
+blender 4.5.4 -t 4 -b --python-exit-code 1 --python .../build_qbz.py      → exit 0
+python .../package_modules.py qbz                                          → exit 0
+blender 4.5.4 -t 4 -b --python-exit-code 1 --python .../test_source.py -- qbz report.json
+                                                                            → exit 0，failures []
+```
+
+五个模块与 `interface.json` 逐个 `cmp` **与提交里的字节完全一致**（core 1,113,364 /
+foreend 928,512 / furniture 641,765 / magazine 450,275 / optic 470,779 bytes）。
+重建产生的 `whole.gltf`/`whole.bin` 再次删除，工作区对 `assets/` 无残留改动。
+
 ## 未通过的闸门与归因
 
 `res://tests/verify.tscn` 整轮：**573 项断言，49 失败，最后 `TIMEOUT，卡在步骤 MALL_WAIT`**。
