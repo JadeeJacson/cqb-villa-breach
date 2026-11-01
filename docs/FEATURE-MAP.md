@@ -40,7 +40,7 @@
 - **六款模型库**：`scenes/labs/weapon_roster_lab.tscn`；A/K/S/G/B/C 分别切换 AR、AK、SMG、管式霰弹枪、BR01、CS01；1–6 视角、M 拆弹匣、Space 运动、R 复位。管式霰弹枪不伪造可拆弹匣。
 - **AR 长导轨**：`scenes/labs/ar_fps_actions_lab.tscn`；**CS01**：`scenes/labs/cs01_fps_actions_lab.tscn`。二者依赖 `tests/` 中的动作审阅夹具，使用测试库存；发行包不含它们时明确禁用，需完整源码工程。
 - **M870**：`scenes/labs/m870_fps_arms_lab.tscn` / `m870_user_model_lab.tscn`；**P17**：`scenes/labs/pistol_model_lab.tscn`。
-- **正式枪械**：十把枪全部进入装备面板候选圈且无解锁门槛；AR-15/BR-01/CS-01/VK-9/M870 FIELD/M490/IR-40 均有独立第一人称视图，M490 折转与 IR-40 转轮保留各自装填动作。实验室入口用于模型与动作观察，不再依赖环境变量换枪。
+- **正式枪械**：十一把枪全部进入装备面板候选圈且无解锁门槛；AR-15/BR-01/QBZ-191/CS-01/VK-9/M870 FIELD/M490/IR-40 均有独立第一人称视图，M490 折转与 IR-40 转轮保留各自装填动作。实验室入口用于模型与动作观察，不再依赖环境变量换枪。
 
 ### 北仓安全边界
 

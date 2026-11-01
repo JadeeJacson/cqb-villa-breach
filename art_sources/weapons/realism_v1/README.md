@@ -32,3 +32,22 @@ godot --path . --resolution 1600x900 res://scenes/labs/realistic_weapon_lab.tscn
 构建阶段 whole.gltf/bin/PNG 是标准导出中间文件，不是交付清单，勿额外提交。发布只提交每把 core / foreend / furniture / magazine / optic.gltf 和 interface.json；运行时 glTF 均包含标准 data URI buffer/PNG，无假 GLB 后缀。source/*.generated.blend 真实生成、另开重验，但完整 LFS 链未建立，未声称源二进制已入仓。
 
 接口详见 docs/WEAPON-REALISM-V1-INTERFACE.md；本轮证据见 docs/qa/weapon-realism-v1/README.md。旧 carbine_v1 和人物训练枪均保留。
+
+## qbz（2026-11-01 入库，第十一把枪的美术侧）
+
+比 ar/ak 高一档细节：208 网格 / 42,332 三角形 / 全长 0.9526 m，锚点集与 ar、br01 逐字相同，
+另带 `WPN_Bolt` 与 `WPN_ChargeHandle` 两个空节点 —— 第一人称 AR 视图把这两件当硬前置，
+少了就整支装配失败回退白盒，所以 `tests/verify_realistic_weapons.gd` 里对 qbz 单独钉了这四条
+（镜座 / 抛壳口朝向 / 拉机柄 / 枪机节点）加一组瞄具互斥断言（`none` / `embedded` / `sq01_frameless`）。
+
+```sh
+blender -t 4 -b --python-exit-code 1 --python art_sources/weapons/realism_v1/tools/build_qbz.py
+python art_sources/weapons/realism_v1/tools/package_modules.py qbz
+blender -t 4 -b --python-exit-code 1 --python art_sources/weapons/realism_v1/tools/test_source.py -- qbz /path/to/source-qbz.json
+python art_sources/weapons/realism_v1/tools/accept.py --godot /path/to/godot --project . --clean /new/empty-project-path --evidence docs/qa/qbz-acceptance-20261101
+```
+
+`accept.py` 这次补齐了隔离工程的复制清单：光学事务那轮之后装配器会 preload
+`weapon_attachment_catalog.gd`、`scripts/optics/*` 与 `assets/models/optics/**`，
+少抄一项会让隔离闸门连解析都过不去，从而**静默不再覆盖任何东西**。
+外形量尺记录与参考照片在仓库外（见 REFERENCES.md 的 qbz 条），构建脚本不读它们。

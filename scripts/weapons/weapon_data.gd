@@ -276,6 +276,7 @@ const CATALOG := [
     {"id": "ar15", "slot": SLOT_PRIMARY},
     {"id": "vk9", "slot": SLOT_PRIMARY},
     {"id": "br01", "slot": SLOT_PRIMARY},
+    {"id": "qbz", "slot": SLOT_PRIMARY},
     {"id": "cs01", "slot": SLOT_PRIMARY},
     {"id": "m870", "slot": SLOT_BREACH},
     {"id": "m870_realism", "slot": SLOT_BREACH},
@@ -317,6 +318,8 @@ static func make(id: String) -> WeaponData:
             return make_rifle()
         "br01":
             return make_br01()
+        "qbz":
+            return make_qbz()
         "cs01":
             return make_cs01()
         "m870":
@@ -390,4 +393,24 @@ static func make_br01() -> WeaponData:
     w.reserve = 80
     w.reload_time = 2.3
     w.recoil_vert = 0.52
+    return w
+
+
+## QBZ：国产小口径步枪那一档。取舍写清楚，免得后面被当成"又一把 AR"。
+## 单发伤害比 5.56 低一点、射速更高、后坐更轻 → 爆发伤害最高的自动步枪，
+## 但每一发更"肉"：25×2 爆头 = 50，打不死 AK 一发爆头能收的人。
+## 穿透与 AK/AR 同档（34）：口径不同不影响"步枪能穿木门和石膏板"这条规则。
+static func make_qbz() -> WeaponData:
+    var w := make_ar15()
+    w.id = "qbz"
+    w.display_name = "QBZ-191 RIFLE"
+    w.rpm = 820.0
+    w.damage = 25.0
+    w.mag_size = 30
+    w.reserve = 90
+    w.reload_time = 2.05
+    w.spread_hip_deg = 3.0
+    w.spread_ads_deg = 0.42
+    w.recoil_vert = 0.34
+    w.recoil_horiz = 0.24
     return w

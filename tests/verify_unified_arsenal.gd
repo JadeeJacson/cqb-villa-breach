@@ -20,15 +20,16 @@ func check(ok: bool, label: String) -> void:
         print("[ARSENAL] FAIL ", label)
 
 func run() -> void:
-    check(Data.CATALOG.size() == 10, "ten distinct weapons")
-    check(Data.ids_for_slot(0).size() == 5 and Data.ids_for_slot(1).size() == 3 and Data.ids_for_slot(2).size() == 2, "5/3/2 slot distribution")
-    check(GameState.gun_choices(0).size() == 5 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2, "all guns available without career unlock")
+    check(Data.CATALOG.size() == 11, "eleven distinct weapons")
+    check(Data.ids_for_slot(0).size() == 6 and Data.ids_for_slot(1).size() == 3 and Data.ids_for_slot(2).size() == 2, "6/3/2 slot distribution")
+    check(GameState.gun_choices(0).size() == 6 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2, "all guns available without career unlock")
     check(GameState.gun_id(0) == "ak", "default remains the actual AK")
     _check_migration()
     var routes := {
         "ak": "res://scripts/fps/ak/fps_ak_v4_view.gd",
         "ar15": "res://scripts/fps/ar/fps_ar_view.gd",
         "br01": "res://scripts/fps/ar/fps_ar_view.gd",
+        "qbz": "res://scripts/fps/ar/fps_ar_view.gd",
         "cs01": "res://scripts/fps/cs01/fps_cs01_view.gd",
         "vk9": "res://scripts/fps/smg/fps_smg_view.gd",
         "m490": "res://scripts/fps/special/fps_special_view.gd",

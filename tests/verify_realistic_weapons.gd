@@ -14,7 +14,7 @@ func meshes(node: Node) -> Array[MeshInstance3D]:
     return result
 
 func _ready() -> void:
-    for family in ["ar","ak","smg"]:
+    for family in ["ar","ak","smg","qbz"]:
         var result := Asset.instantiate_checked(family)
         check(result["root"] != null,"load " + family)
         if result["root"] == null:
@@ -80,6 +80,17 @@ func _ready() -> void:
             check(socket != null,"SMG reusable optic socket")
             check(port != null and port.basis.x.is_equal_approx(Vector3.RIGHT),"SMG casing anchor/direction")
             check(charge != null,"SMG visible charge handle")
+        # 第一人称 AR 视图把这三件当硬前置（拿不到就整支装配失败回退白盒），
+        # 所以新家族必须在素材侧先钉住，别等到导演装配那天才发现少了个节点。
+        if family == "qbz":
+            var socket := Asset.find_named(root,"WPN_OpticSocket")
+            var port := Asset.find_named(root,"WPN_EjectionPort")
+            var charge := Asset.find_named(root,"WPN_ChargeHandle")
+            var bolt := Asset.find_named(root,"WPN_Bolt")
+            check(socket != null,"QBZ reusable optic socket")
+            check(port != null and port.basis.x.is_equal_approx(Vector3.RIGHT),"QBZ casing anchor/direction")
+            check(charge != null,"QBZ visible charge handle")
+            check(bolt != null,"QBZ bolt carrier node")
         var mag := Asset.find_named(root,"WPN_Magazine")
         var body := Asset.find_named(root,"WPN_Body")
         var grip := Asset.find_named(root,"WPN_MagazineGrip")
@@ -135,6 +146,25 @@ func _ready() -> void:
             check(configured.optic == null,"SMG no optic selected")
         else:
             check(configured.optic != null and configured.optic.get_parent() == socket,"SMG shared optic mounted at socket " + optic_id)
+        configured.root.free()
+    # QBZ 走的是 AR 视图那条路：嵌入光学、翻 up 瞄具、共享镜座三件事必须互斥得干净，
+    # 否则玩家换镜之后枪上会同时挂着两套瞄具。
+    for optic_id in ["none","embedded","sq01_frameless"]:
+        var configured := Asset.instantiate_checked("qbz",Asset.BASE,{"optic":optic_id})
+        check(configured.root != null,"QBZ optic option " + optic_id)
+        if configured.root == null:
+            failures.append_array(configured.failures)
+            continue
+        var blade := Asset.find_named(configured.root,"RearApertureBlade")
+        var housing := Asset.find_named(configured.root,"OpticHousing")
+        var mechanical: bool = optic_id in ["none","embedded"]
+        check(blade != null and blade.visible == mechanical,"QBZ flip-up rear sight with " + optic_id)
+        check(housing != null and housing.visible == (optic_id == "embedded"),"QBZ embedded housing with " + optic_id)
+        if optic_id == "none":
+            check(configured.optic == null,"QBZ no optic selected")
+        elif optic_id == "sq01_frameless":
+            var socket := Asset.find_named(configured.root,"WPN_OpticSocket")
+            check(socket != null and configured.optic != null and configured.optic.get_parent() == socket,"QBZ shared optic seated")
         configured.root.free()
     check(Asset.instantiate_checked("unknown")["root"] == null,"reject unknown family")
     check(Asset.instantiate_checked("ar","res://missing_art")["root"] == null,"reject missing assets without fallback")

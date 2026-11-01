@@ -16,7 +16,7 @@ func _ready() -> void:
     var roster := Roster.new()
     add_child(roster)
     await get_tree().process_frame
-    for family in ["ar", "ak", "smg", "shotgun", "br01", "cs01"]:
+    for family in ["ar", "ak", "smg", "shotgun", "br01", "cs01", "qbz"]:
         ok(roster.load_family(family), "loads real asset " + family)
         ok(roster.family == family and roster.model != null, "selected real family " + family)
         ok(roster.magazine == null if family == "shotgun" else roster.magazine != null, "supply type " + family)
@@ -43,6 +43,9 @@ func _ready() -> void:
     event.keycode = KEY_C
     roster._unhandled_key_input(event)
     ok(roster.family == "cs01", "C switches real CS01")
+    event.keycode = KEY_Z
+    roster._unhandled_key_input(event)
+    ok(roster.family == "qbz", "Z switches real QBZ")
     roster.queue_free()
     await get_tree().process_frame
     print("[CONTENT-ROSTER] checks=%d failed=%d" % [checks, failed])

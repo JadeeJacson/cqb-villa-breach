@@ -63,7 +63,7 @@ func setup(p: Player, cam: Camera3D) -> void:
     # 战术手电默认不装）。cs01 / ar_longrail 的镜是枪身自带的嵌入光学，固定红点。
     for d in kinds:
         var att: Dictionary = GameState.attachments_for(String(d.id))
-        var optic_for: int = WeaponData.OPTIC_DOT if d.id in ["ar15", "br01", "cs01", "ar_longrail", "m490", "ir40"] else int(att["optic"])
+        var optic_for: int = WeaponData.OPTIC_DOT if d.id in ["ar15", "br01", "qbz", "cs01", "ar_longrail", "m490", "ir40"] else int(att["optic"])
         WeaponData.apply_loadout(d, bool(att["suppressor"]), optic_for, bool(att["flashlight"]))
     for d in kinds:
         var w := Weapon.new()

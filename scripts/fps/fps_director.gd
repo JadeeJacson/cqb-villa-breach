@@ -104,7 +104,7 @@ func _is_cs01() -> bool:
     return weapon != null and "id" in weapon.data and String(weapon.data.id) == "cs01"
 
 func _is_ar() -> bool:
-    return weapon != null and "id" in weapon.data and String(weapon.data.id) in ["ar15", "ar_longrail", "br01"]
+    return weapon != null and "id" in weapon.data and String(weapon.data.id) in ["ar15", "ar_longrail", "br01", "qbz"]
 
 func _is_smg() -> bool:
     return weapon != null and not _is_cs01() and String(weapon.data.model_kind) == "smg"
@@ -170,7 +170,10 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
         if _is_special() and "family" in v:
             v.family = String(weapon.data.id)
         if _is_ar() and "family" in v:
-            v.family = "br01" if String(weapon.data.id) == "br01" else "ar"
+            # 视图数据驱动：family 就是 realism_v1 下的素材目录名，
+            # 只有真正另开了一套美术的 id 才需要离开默认的 "ar"。
+            var art := String(weapon.data.id)
+            v.family = art if art in ["br01", "qbz"] else "ar"
         if _is_ar() and OS.get_environment("CQB_AR_OPTIC") != "":
             v.optic_id = OS.get_environment("CQB_AR_OPTIC")
         if _is_cs01() and OS.get_environment("CQB_CS01_OPTIC") != "":

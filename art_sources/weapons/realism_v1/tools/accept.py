@@ -4,11 +4,16 @@ p=argparse.ArgumentParser();p.add_argument('--godot',required=True);p.add_argume
 r=pathlib.Path(a.project).resolve();c=pathlib.Path(a.clean).resolve();e=pathlib.Path(a.evidence).resolve();e.mkdir(parents=True,exist_ok=True)
 if c.exists():raise SystemExit('Refusing nonempty/reused clean path; choose a fresh path')
 c.mkdir(parents=True)
-for folder in ['assets/models/weapons/realism_v1','scripts/weapons/labs','scenes/labs','tests']:(c/folder).mkdir(parents=True,exist_ok=True)
+for folder in ['assets/models/weapons/realism_v1','assets/models/optics','scripts/weapons/labs','scripts/optics','scenes/labs','tests']:(c/folder).mkdir(parents=True,exist_ok=True)
 for f in (r/'assets/models/weapons/realism_v1').glob('*/*'):
  if f.name in ['core.gltf','foreend.gltf','furniture.gltf','magazine.gltf','optic.gltf','interface.json']:
   (c/f.relative_to(r)).parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,c/f.relative_to(r))
-for pattern in ['scripts/weapons/labs/realistic_weapon*.gd','scenes/labs/realistic_weapon_lab.tscn','tests/verify_realistic_weapons.*']:
+# Shared optic scenes are a hard dependency of the asset loader since the optic-transaction round;
+# without them the isolated gate cannot even parse, which is how it silently stopped covering anything.
+for f in (r/'assets/models/optics').rglob('*'):
+ if f.is_file():
+  (c/f.relative_to(r)).parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,c/f.relative_to(r))
+for pattern in ['scripts/weapons/labs/realistic_weapon*.gd','scripts/weapons/weapon_attachment_catalog.gd','scripts/optics/*.gd','scripts/optics/*.gdshader','scenes/labs/realistic_weapon_lab.tscn','tests/verify_realistic_weapons.*']:
  for f in r.glob(pattern):shutil.copy2(f,c/f.relative_to(r))
 (c/'project.godot').write_text('config_version=5\n[application]\nconfig/name="Isolated realistic weapons QA"\n[display]\nwindow/size/viewport_width=1600\nwindow/size/viewport_height=900\n[rendering]\nrenderer/rendering_method="gl_compatibility"\nenvironment/defaults/default_clear_color=Color(0.025,0.03,0.038,1)\n')
 records=[]

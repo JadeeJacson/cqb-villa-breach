@@ -1,0 +1,384 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started ÏîÄ¿³õÊ¼»¯ (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | ÕıÔÚÉ¨ÃèÎÄ¼ş½á¹¹¡­¡­[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | ÕıÔÚ¼ÓÔØÈ«¾ÖÀàÃû¡­¡­[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | ÕıÔÚĞ£Ñé GDExtension¡­¡­[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | ÕıÔÚ´´½¨×Ô¶¯¼ÓÔØ½Å±¾¡­¡­[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | ÕıÔÚ³õÊ¼»¯²å¼ş¡­¡­[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | ÕıÔÚÆô¶¯ÎÄ¼şÉ¨Ãè¡­¡­[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started ÕıÔÚ×¢²áÈ«¾ÖÀà¡­¡­ (6 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  28% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started ÕıÔÚÉ¨Ãè¶¯×÷¡­¡­ (38 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | ak_dustcover_toprail.gltf[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | sq01_frameless.gltf[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | sq02_thinframe.gltf[39m[0m
+[   7% ] [90m[1m_update_scan_actions[22m | core.gltf[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | foreend.gltf[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | furniture.gltf[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | magazine.gltf[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | optic.gltf[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | core.gltf[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | foreend.gltf[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | furniture.gltf[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | magazine.gltf[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | optic.gltf[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | core.gltf[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | foreend.gltf[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | furniture.gltf[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | magazine.gltf[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | optic.gltf[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | core.gltf[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | foreend.gltf[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | furniture.gltf[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | magazine.gltf[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | optic.gltf[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | core.gltf[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | magazine.gltf[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | core.gltf[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | foreend.gltf[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | furniture.gltf[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | magazine.gltf[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | optic.gltf[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | core.gltf[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | foreend.gltf[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | furniture.gltf[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | core.gltf[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | foreend.gltf[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | furniture.gltf[39m[0m
+[  92% ] [90m[1m_update_scan_actions[22m | magazine.gltf[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | optic.gltf[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started ÕıÔÚµ¼Èë»òÖØĞÂµ¼Èë×Ê²ú (38 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[   2% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[   5% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[   7% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  10% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  12% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  15% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  17% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  20% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  23% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  25% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  28% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  30% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  33% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  35% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  38% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  41% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  43% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  46% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  48% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  51% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  53% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  56% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  58% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  61% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  64% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  66% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  69% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  71% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  74% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  76% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  79% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  82% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  84% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  87% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  89% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  92% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[  94% ] [90m[1mreimport[22m | ÕıÔÚ×¼±¸ÖØĞÂµ¼ÈëÎÄ¼ş¡­¡­[39m[0m
+[   0% ] [90m[1mreimport[22m | ÕıÔÚÖ´ĞĞÖØĞÂµ¼ÈëµÄÇ°ÖÃ²Ù×÷¡­¡­[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Started ÕıÔÚ×¼±¸ÖØĞÂ¼ÓÔØ³¡¾° (1 steps)[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | ÕıÔÚ·ÖÎö³¡¾° [¿Õ][39m[0m
+[  50% ] [90m[1mpreload_reimporting_scene[22m | ×¼±¸Íê³É¡£[39m[0m
+[92m[ DONE ][39m [1mpreload_reimporting_scene[22m
+[0m
+[   0% ] [90m[1mreimport[22m | foreend.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[   2% ] [90m[1mreimport[22m | furniture.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[   5% ] [90m[1mreimport[22m | magazine.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[   7% ] [90m[1mreimport[22m | optic.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  10% ] [90m[1mreimport[22m | core.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  12% ] [90m[1mreimport[22m | magazine.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  15% ] [90m[1mreimport[22m | core.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  17% ] [90m[1mreimport[22m | foreend.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  20% ] [90m[1mreimport[22m | furniture.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  23% ] [90m[1mreimport[22m | magazine.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  25% ] [90m[1mreimport[22m | optic.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  28% ] [90m[1mreimport[22m | core.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  30% ] [90m[1mreimport[22m | foreend.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  33% ] [90m[1mreimport[22m | furniture.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  35% ] [90m[1mreimport[22m | core.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  38% ] [90m[1mreimport[22m | foreend.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  41% ] [90m[1mreimport[22m | furniture.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  43% ] [90m[1mreimport[22m | magazine.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  46% ] [90m[1mreimport[22m | optic.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  48% ] [90m[1mreimport[22m | ak_dustcover_toprail.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  51% ] [90m[1mreimport[22m | sq01_frameless.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  53% ] [90m[1mreimport[22m | sq02_thinframe.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  56% ] [90m[1mreimport[22m | core.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  58% ] [90m[1mreimport[22m | foreend.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  61% ] [90m[1mreimport[22m | furniture.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  64% ] [90m[1mreimport[22m | magazine.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  66% ] [90m[1mreimport[22m | optic.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  69% ] [90m[1mreimport[22m | core.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  71% ] [90m[1mreimport[22m | foreend.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  74% ] [90m[1mreimport[22m | furniture.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  76% ] [90m[1mreimport[22m | magazine.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  79% ] [90m[1mreimport[22m | optic.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  82% ] [90m[1mreimport[22m | core.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  84% ] [90m[1mreimport[22m | foreend.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  87% ] [90m[1mreimport[22m | furniture.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  89% ] [90m[1mreimport[22m | magazine.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  92% ] [90m[1mreimport[22m | optic.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  94% ] [90m[1mreimport[22m | core.gltf[39m[0m
+[   0% ] [90m[1mimport[22m | Started µ¼Èë³¡¾° (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | µ¼Èë³¡¾°ÖĞ...[39m[0m
+[   1% ] [90m[1mimport[22m | Ö´ĞĞ×Ô¶¨Òå½Å±¾...[39m[0m
+[  99% ] [90m[1mimport[22m | ±£´æÖĞ...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  97% ] [90m[1mreimport[22m | ÕıÔÚ½áÊø×Ê²úµ¼Èë¡­¡­[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started ÕıÔÚµ¼Èë»òÖØĞÂµ¼Èë×Ê²ú (38 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | ÕıÔÚÖ´ĞĞÖØĞÂµ¼ÈëµÄºóÖÃ²Ù×÷¡­¡­[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started ÕıÔÚ¼ÓÔØ±à¼­Æ÷ (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | ÕıÔÚ¼ÓÔØ±à¼­Æ÷²¼¾Ö¡­¡­[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | ÕıÔÚ¼ÓÔØÍ£¿¿Ãæ°å¡­¡­[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m

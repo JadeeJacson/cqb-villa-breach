@@ -7,7 +7,7 @@ const M870Model = preload("res://scripts/weapons/m870_model.gd")
 const RealismM870 = preload("res://scripts/weapons/realism_m870_model.gd")
 const M870View = preload("res://scripts/fps/shotgun/m870_fps_view.gd")
 
-var output := "F:/Dev/Projects/game-lab/_scratch/weapon-unified-visual-20261026"
+var output := "F:/Dev/Projects/game-lab/_scratch/weapon-unified-visual-20261101"
 var cam: Camera3D
 var label: Label
 
@@ -29,7 +29,7 @@ func run() -> void:
     label.position = Vector2(22, 18)
     label.add_theme_font_size_override("font_size", 22)
     canvas.add_child(label)
-    for id in ["ak", "ar15", "vk9", "br01", "cs01", "m490", "ir40", "p17"]:
+    for id in ["ak", "ar15", "vk9", "br01", "qbz", "cs01", "m490", "ir40", "p17"]:
         await _render_director(id)
     await _render_shotgun("m870")
     await _render_shotgun("m870_realism")
@@ -86,7 +86,7 @@ func _render_director(id: String) -> void:
     for pose in [["hip", 0.0], ["ads", 1.0], ["action", 0.0]]:
         view.transform = Transform3D.IDENTITY
         if pose[0] == "action":
-            if id in ["ar15", "br01", "cs01", "vk9", "m490", "ir40"]:
+            if id in ["ar15", "br01", "qbz", "cs01", "vk9", "m490", "ir40"]:
                 view.sync_fps_snapshot({"ads": 0.0, "action": 4, "action_p": 0.5, "action_t": 0.5}, 0.0)
             else:
                 view.sample(0.0)

@@ -14,6 +14,7 @@ const FAMILY_TITLES := {
     "shotgun": "04  PUMP SHOTGUN",
     "br01": "05  BR01 BATTLE RIFLE",
     "cs01": "06  CS01 COMPACT SMG",
+    "qbz": "07  QBZ-191 RIFLE",
 }
 
 
@@ -30,7 +31,7 @@ func build_ui() -> void:
     title = Ui.label(canvas, "", Ui.S_TITLE, Ui.INK, Vector2.ZERO, Vector2.ZERO)
     _roster_note = Ui.label(canvas, "外观与附件观察；不是第一人称动作验收。关闭窗口即可返回内容入口。", Ui.S_TINY, Ui.MUTED, Vector2.ZERO, Vector2.ZERO)
     status = Ui.label(canvas, "", Ui.S_BODY, Ui.GOLD, Vector2.ZERO, Vector2.ZERO)
-    _roster_keys = Ui.label(canvas, "A AR · K AK · S SMG · G 管式霰弹枪 · B BR01 · C CS01", Ui.S_BODY, Ui.INK, Vector2.ZERO, Vector2.ZERO)
+    _roster_keys = Ui.label(canvas, "A AR · K AK · S SMG · G 管式霰弹枪 · B BR01 · C CS01 · Z QBZ", Ui.S_BODY, Ui.INK, Vector2.ZERO, Vector2.ZERO)
     _roster_more = Ui.label(canvas, "1–6 视角 · M 拆弹匣 · Space 运动 · R 复位 · Esc 关闭", Ui.S_TINY, Ui.MUTED, Vector2.ZERO, Vector2.ZERO)
     for label in [title, _roster_note, status, _roster_keys, _roster_more]:
         label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -115,6 +116,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
                 return
             KEY_G:
                 load_family("shotgun")
+                return
+            KEY_Z:
+                load_family("qbz")
                 return
             KEY_M, KEY_SPACE, KEY_R:
                 if magazine == null:
