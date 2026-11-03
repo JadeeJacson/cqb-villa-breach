@@ -1,0 +1,920 @@
+{
+ "version": 1,
+ "units": "metre",
+ "up": "Z",
+ "runtime_up": "Y",
+ "runtime_north": "-Z",
+ "modules": {
+  "shell": "classroom_shell.glb",
+  "furniture": {
+   "V1": "classroom_v1.glb",
+   "V2": "classroom_v2.glb",
+   "V3": "classroom_v3.glb"
+  },
+  "building": "campus_shell.glb"
+ },
+ "colliders": {
+  "room": "classroom_colliders.json",
+  "shell": "campus_colliders.json"
+ },
+ "rooms": [
+  {
+   "id": "A11",
+   "wing": "A",
+   "floor": 1,
+   "index": 1,
+   "variant": "V1",
+   "tier": "A",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A12",
+   "wing": "A",
+   "floor": 1,
+   "index": 2,
+   "variant": "V1",
+   "tier": "A",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    11.44,
+    0.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A13",
+   "wing": "A",
+   "floor": 1,
+   "index": 3,
+   "variant": "V1",
+   "tier": "A",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    22.88,
+    0.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A14",
+   "wing": "A",
+   "floor": 1,
+   "index": 4,
+   "variant": "V2",
+   "tier": "B",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    34.32,
+    0.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A21",
+   "wing": "A",
+   "floor": 2,
+   "index": 1,
+   "variant": "V1",
+   "tier": "B",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    0.0,
+    4.8
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A22",
+   "wing": "A",
+   "floor": 2,
+   "index": 2,
+   "variant": "V3",
+   "tier": "B",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    11.44,
+    4.8
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A23",
+   "wing": "A",
+   "floor": 2,
+   "index": 3,
+   "variant": "V1",
+   "tier": "B",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    22.88,
+    4.8
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A24",
+   "wing": "A",
+   "floor": 2,
+   "index": 4,
+   "variant": "V2",
+   "tier": "B",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    34.32,
+    4.8
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A31",
+   "wing": "A",
+   "floor": 3,
+   "index": 1,
+   "variant": "V1",
+   "tier": "B",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    0.0,
+    8.4
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A32",
+   "wing": "A",
+   "floor": 3,
+   "index": 2,
+   "variant": "V3",
+   "tier": "B",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    11.44,
+    8.4
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A33",
+   "wing": "A",
+   "floor": 3,
+   "index": 3,
+   "variant": "V1",
+   "tier": "B",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    22.88,
+    8.4
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A34",
+   "wing": "A",
+   "floor": 3,
+   "index": 4,
+   "variant": "V2",
+   "tier": "B",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    34.32,
+    8.4
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A41",
+   "wing": "A",
+   "floor": 4,
+   "index": 1,
+   "variant": "V1",
+   "tier": "B",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    0.0,
+    12.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A42",
+   "wing": "A",
+   "floor": 4,
+   "index": 2,
+   "variant": "V3",
+   "tier": "B",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    11.44,
+    12.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A43",
+   "wing": "A",
+   "floor": 4,
+   "index": 3,
+   "variant": "V1",
+   "tier": "B",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    22.88,
+    12.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "A44",
+   "wing": "A",
+   "floor": 4,
+   "index": 4,
+   "variant": "V2",
+   "tier": "B",
+   "yaw_deg": 0.0,
+   "position": [
+    0.0,
+    34.32,
+    12.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B11",
+   "wing": "B",
+   "floor": 1,
+   "index": 1,
+   "variant": "V1",
+   "tier": "A",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    41.24,
+    0.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B12",
+   "wing": "B",
+   "floor": 1,
+   "index": 2,
+   "variant": "V1",
+   "tier": "A",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    29.8,
+    0.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B13",
+   "wing": "B",
+   "floor": 1,
+   "index": 3,
+   "variant": "V1",
+   "tier": "A",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    18.36,
+    0.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B14",
+   "wing": "B",
+   "floor": 1,
+   "index": 4,
+   "variant": "V2",
+   "tier": "B",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    6.92,
+    0.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B21",
+   "wing": "B",
+   "floor": 2,
+   "index": 1,
+   "variant": "V1",
+   "tier": "B",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    41.24,
+    4.8
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B22",
+   "wing": "B",
+   "floor": 2,
+   "index": 2,
+   "variant": "V3",
+   "tier": "B",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    29.8,
+    4.8
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B23",
+   "wing": "B",
+   "floor": 2,
+   "index": 3,
+   "variant": "V1",
+   "tier": "B",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    18.36,
+    4.8
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B24",
+   "wing": "B",
+   "floor": 2,
+   "index": 4,
+   "variant": "V2",
+   "tier": "B",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    6.92,
+    4.8
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B31",
+   "wing": "B",
+   "floor": 3,
+   "index": 1,
+   "variant": "V1",
+   "tier": "B",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    41.24,
+    8.4
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B32",
+   "wing": "B",
+   "floor": 3,
+   "index": 2,
+   "variant": "V3",
+   "tier": "B",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    29.8,
+    8.4
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B33",
+   "wing": "B",
+   "floor": 3,
+   "index": 3,
+   "variant": "V1",
+   "tier": "B",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    18.36,
+    8.4
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B34",
+   "wing": "B",
+   "floor": 3,
+   "index": 4,
+   "variant": "V2",
+   "tier": "B",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    6.92,
+    8.4
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B41",
+   "wing": "B",
+   "floor": 4,
+   "index": 1,
+   "variant": "V1",
+   "tier": "B",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    41.24,
+    12.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B42",
+   "wing": "B",
+   "floor": 4,
+   "index": 2,
+   "variant": "V3",
+   "tier": "B",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    29.8,
+    12.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B43",
+   "wing": "B",
+   "floor": 4,
+   "index": 3,
+   "variant": "V1",
+   "tier": "B",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    18.36,
+    12.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  },
+  {
+   "id": "B44",
+   "wing": "B",
+   "floor": 4,
+   "index": 4,
+   "variant": "V2",
+   "tier": "B",
+   "yaw_deg": 180.0,
+   "position": [
+    47.08,
+    6.92,
+    12.0
+   ],
+   "shell_size": [
+    7.8,
+    9.0,
+    3.4
+   ]
+  }
+ ],
+ "counts": {
+  "rooms": 32,
+  "by_tier": {
+   "A": 6,
+   "B": 26
+  },
+  "by_variant": {
+   "V1": 18,
+   "V2": 8,
+   "V3": 6
+  }
+ },
+ "tier_policy": {
+  "A": {
+   "rigid_bodies": true,
+   "note": "完整变体家具，桌椅为可推动刚体"
+  },
+  "B": {
+   "rigid_bodies": false,
+   "note": "同变体家具，但全部为静态碰撞体"
+  }
+ },
+ "spawn": {
+  "position": [
+   23.54,
+   -16.32,
+   1.7
+  ],
+  "yaw_deg": 0.0
+ },
+ "anchors": [
+  {
+   "id": "arcade_A1",
+   "kind": "arcade",
+   "floor": 1,
+   "wing": "A",
+   "position": [
+    11.0,
+    20.62,
+    0.0
+   ]
+  },
+  {
+   "id": "tower_A1",
+   "kind": "tower_door",
+   "floor": 1,
+   "wing": "A",
+   "position": [
+    10.12,
+    -2.92,
+    0.0
+   ]
+  },
+  {
+   "id": "arcade_A2",
+   "kind": "arcade",
+   "floor": 2,
+   "wing": "A",
+   "position": [
+    11.0,
+    20.62,
+    4.8
+   ]
+  },
+  {
+   "id": "tower_A2",
+   "kind": "tower_door",
+   "floor": 2,
+   "wing": "A",
+   "position": [
+    10.12,
+    -2.92,
+    4.8
+   ]
+  },
+  {
+   "id": "arcade_A3",
+   "kind": "arcade",
+   "floor": 3,
+   "wing": "A",
+   "position": [
+    11.0,
+    20.62,
+    8.4
+   ]
+  },
+  {
+   "id": "tower_A3",
+   "kind": "tower_door",
+   "floor": 3,
+   "wing": "A",
+   "position": [
+    10.12,
+    -2.92,
+    8.4
+   ]
+  },
+  {
+   "id": "arcade_A4",
+   "kind": "arcade",
+   "floor": 4,
+   "wing": "A",
+   "position": [
+    11.0,
+    20.62,
+    12.0
+   ]
+  },
+  {
+   "id": "tower_A4",
+   "kind": "tower_door",
+   "floor": 4,
+   "wing": "A",
+   "position": [
+    10.12,
+    -2.92,
+    12.0
+   ]
+  },
+  {
+   "id": "arcade_B1",
+   "kind": "arcade",
+   "floor": 1,
+   "wing": "B",
+   "position": [
+    36.08,
+    20.62,
+    0.0
+   ]
+  },
+  {
+   "id": "tower_B1",
+   "kind": "tower_door",
+   "floor": 1,
+   "wing": "B",
+   "position": [
+    36.96,
+    44.16,
+    0.0
+   ]
+  },
+  {
+   "id": "arcade_B2",
+   "kind": "arcade",
+   "floor": 2,
+   "wing": "B",
+   "position": [
+    36.08,
+    20.62,
+    4.8
+   ]
+  },
+  {
+   "id": "tower_B2",
+   "kind": "tower_door",
+   "floor": 2,
+   "wing": "B",
+   "position": [
+    36.96,
+    44.16,
+    4.8
+   ]
+  },
+  {
+   "id": "arcade_B3",
+   "kind": "arcade",
+   "floor": 3,
+   "wing": "B",
+   "position": [
+    36.08,
+    20.62,
+    8.4
+   ]
+  },
+  {
+   "id": "tower_B3",
+   "kind": "tower_door",
+   "floor": 3,
+   "wing": "B",
+   "position": [
+    36.96,
+    44.16,
+    8.4
+   ]
+  },
+  {
+   "id": "arcade_B4",
+   "kind": "arcade",
+   "floor": 4,
+   "wing": "B",
+   "position": [
+    36.08,
+    20.62,
+    12.0
+   ]
+  },
+  {
+   "id": "tower_B4",
+   "kind": "tower_door",
+   "floor": 4,
+   "wing": "B",
+   "position": [
+    36.96,
+    44.16,
+    12.0
+   ]
+  },
+  {
+   "id": "bridge_w2",
+   "kind": "bridge_end",
+   "floor": 2,
+   "position": [
+    14.04,
+    20.62,
+    4.8
+   ]
+  },
+  {
+   "id": "bridge_e2",
+   "kind": "bridge_end",
+   "floor": 2,
+   "position": [
+    33.04,
+    20.62,
+    4.8
+   ]
+  },
+  {
+   "id": "bridge_w3",
+   "kind": "bridge_end",
+   "floor": 3,
+   "position": [
+    14.04,
+    20.62,
+    8.4
+   ]
+  },
+  {
+   "id": "bridge_e3",
+   "kind": "bridge_end",
+   "floor": 3,
+   "position": [
+    33.04,
+    20.62,
+    8.4
+   ]
+  },
+  {
+   "id": "bridge_w4",
+   "kind": "bridge_end",
+   "floor": 4,
+   "position": [
+    14.04,
+    20.62,
+    12.0
+   ]
+  },
+  {
+   "id": "bridge_e4",
+   "kind": "bridge_end",
+   "floor": 4,
+   "position": [
+    33.04,
+    20.62,
+    12.0
+   ]
+  }
+ ],
+ "bounds": {
+  "wing_x": [
+   -0.34,
+   12.540000000000001
+  ],
+  "block_y": [
+   -2.3200000000000003,
+   43.56000000000001
+  ],
+  "court_x": [
+   12.540000000000001,
+   34.54
+  ],
+  "floor_z": [
+   0.0,
+   4.8,
+   8.4,
+   12.0
+  ],
+  "roof_top": 15.6,
+  "parapet_z": 16.35
+ }
+}

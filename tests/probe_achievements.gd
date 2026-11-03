@@ -218,7 +218,7 @@ func _check_career_cases() -> void:
         ["veteran_50", _c({"runs": 50}), _c({"runs": 49}), "老兵"],
         ["handcuffs", _c({"arrests_total": 100}), _c({"arrests_total": 99}), "铐不停手"],
         ["flawless_season", _c({"win_streak": 5}), _c({"win_streak": 4}), "全胜赛季"],
-        ["trifecta", _c({"s_missions": {0: true, 1: true, 2: true, 3: true}}),
+        ["trifecta", _c({"s_missions": _s_all_maps()}),
             _c({"s_missions": {0: true, 1: true, 2: true}}), "三图各拿 S"],
         ["collector_half", _c({"ach": _ach_n(21)}), _c({"ach": _ach_n(20)}), "收藏家（过半）"],
     ]
@@ -232,6 +232,15 @@ func _check_career_cases() -> void:
     _ok(not _has("trifecta", _r(), four), "任务表多一张图（还没拿 S）时这条自动还没完成，不是写死三张")
     _ok(_has("trifecta", _r(), _c({"s_missions": {0: true, 1: true, 2: true, 3: true}, "mission_total": 4})),
         "四张图各拿过 S 就该点亮（mission_total 是从任务表读的）")
+
+
+## 任务表现有几张图就喂几张的 S —— 用例跟随表长，别再写死字典字面量
+## （教学楼 10-31 进表后这里就是 5 张；正例写死 3 张的旧账让「三图各拿 S」空红了一轮）
+func _s_all_maps() -> Dictionary:
+    var d := {}
+    for i in Missions.count():
+        d[i] = true
+    return d
 
 
 func _ach_n(n: int) -> Dictionary:
@@ -473,8 +482,9 @@ func _gm_enemy_total() -> int:
 ## 一发子弹不打，把屋里每个人铐走：`arrest()` 只认 SURRENDER 态，所以先把他举手，再当场戴铐。
 ## 这里不追求"玩家真做得到"的操作过程（那是 verify.gd 走位那段的活儿），只证明
 ## **结算账本上这条路存在** —— 也就是这三块牌不是永远拿不到的死牌。
-## 当前别墅任务行带 villa_extraction：清剿收工=全处理 + 物证全收 + 玩家站进撤离圈，
-## 所以这里把三件事一起做掉（都走生产入口：arrest() / take() / 真实位移）。
+## 当前别墅任务行带 villa_extraction：清剿收工=全处理 + 人质全扶起 + 玩家站进撤离圈
+## （物证 2026-11-01 起选收，这里照收不误——它喂「铁证如山」与抑制器门槛），
+## 所以这里把这些事一起做掉（都走生产入口：arrest() / rescue() / take() / 真实位移）。
 func _arrest_all() -> void:
     var n := 0
     for e in get_tree().get_nodes_in_group("enemies"):
@@ -484,6 +494,10 @@ func _arrest_all() -> void:
         foe.state = Enemy.State.SURRENDER
         foe.arrest()
         n += 1
+    for h in get_tree().get_nodes_in_group("hostages"):
+        var hos := h as Hostage
+        if hos != null and hos.state == Hostage.State.TIED:
+            hos.rescue()
     for ev in get_tree().get_nodes_in_group("evidence"):
         var item := ev as Evidence
         if item != null:

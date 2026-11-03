@@ -25,7 +25,7 @@ SPECS = {
     "fps_vk9": ("smg/verify_vk9_fps.tscn", 120, 97, r"\[VK9-FPS\] checks=(\d+) failed=(\d+)"),
     "fps_ar": ("ar/verify_ar_fps.tscn", 120, 97, r"\[AR-FPS\] checks=(\d+) failed=(\d+)"),
     "fps_cs01": ("cs01/verify_cs01_fps.tscn", 120, 97, r"\[CS01-FPS\] checks=(\d+) failed=(\d+)"),
-    "unified_arsenal": ("verify_unified_arsenal.tscn", 180, 42, r"UNIFIED_ARSENAL_DONE checks=(\d+) failed=(\d+)"),
+    "unified_arsenal": ("verify_unified_arsenal.tscn", 180, 45, r"UNIFIED_ARSENAL_DONE checks=(\d+) failed=(\d+)"),
     "m870_fps_arms": ("verify_m870_fps_arms.tscn", 120, 1000, r"M870_FPS_ARMS_DONE checks=(\d+) failed=(\d+)"),
     "m490_break": ("verify_m490_break.tscn", 60, 11, r"\[M490-BREAK\] checks=(\d+) failed=(\d+)"),
     "d3_attachments": ("verify_d3_attachments.tscn", 60, 16, r"\[D3-ATTACH\] checks=(\d+) failed=(\d+)"),
@@ -54,6 +54,7 @@ SPECS = {
     "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
     "mission_launch": ("verify_mission_launch.gd", 30, 57, r"\[MISSION-LAUNCH\] checks=(\d+) failed=(\d+)"),
+    "classroom_smoke": ("classroom/mission_smoke.tscn", 120, 11, r"\[CLASSROOM-COMPLETE\] checks=(\d+) failures=(\d+)"),
     "audit_contract": ("verify_audit_contract.tscn", 90, 28, r"\[AUDIT-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "level_definition": ("verify_level_definition.tscn", 90, 58, r"\[LEVEL-DEFINITION\] checks=(\d+) failed=(\d+)"),
     "door_space": ("verify_door_space.tscn", 90, 64, r"\[DOOR-SPACE\] checks=(\d+) failed=(\d+)"),
@@ -113,7 +114,7 @@ def compatibility_flags_for(name: str, requested: str = "auto") -> list[str]:
         flags.append("--legacy-depot")
     return flags
 
-DEFAULT_SUITES = ["compile", "ui", "foundation", "mission_launch"]
+DEFAULT_SUITES = ["compile", "ui", "foundation", "mission_launch", "classroom_smoke"]
 AUDIT_CATEGORIES = ("doors", "threshold", "navfit", "islands", "anchors", "cover", "holes", "edges", "overlap", "swing")
 ENGINE_ERROR = re.compile(r"SCRIPT ERROR|Parse Error|Compile Error|(?:^|\n)ERROR:")
 
@@ -127,7 +128,14 @@ def assess(name: str, code: int, text: str, timed_out: bool = False, expected_ma
         problems.append("timeout")
     if code != 0:
         problems.append(f"exit={code}")
-    engine_errors = ENGINE_ERROR.findall(text)
+    audit_text = text
+    if name == "map_audit":
+        # islands 类检查会主动探测 nav 断链区域，引擎对无路径查询固有打印
+        # "not find the most reachable polygons"——这是被测行为本身，不算错误。
+        audit_text = re.sub(
+            r"(?m)^ERROR: It's not expect to not find the most reachable polygons\n",
+            "", text)
+    engine_errors = ENGINE_ERROR.findall(audit_text)
     warnings = len(re.findall(r"(?m)^WARNING:", text))
     if engine_errors:
         problems.append(f"engine_errors={len(engine_errors)}")
@@ -297,7 +305,7 @@ def main() -> int:
     parser.add_argument("--suites", nargs="+", choices=SPECS, default=DEFAULT_SUITES)
     parser.add_argument("--all", action="store_true", help="跑除 map_audit 外的全部套件（发布前用）")
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--audit-maps", nargs="+", type=int, choices=range(4), default=[0, 1, 2, 3])
+    parser.add_argument("--audit-maps", nargs="+", type=int, choices=range(5), default=[0, 1, 2, 3, 4])
     parser.add_argument("--audit-only", nargs="+", choices=AUDIT_CATEGORIES)
     parser.add_argument("--trace-audit-paths", action="store_true")
     parser.add_argument("--legacy-villa", action="store_true", help="Compatibility alias for --villa-mode legacy")

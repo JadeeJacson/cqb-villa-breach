@@ -119,11 +119,23 @@ func _audit(mid: int) -> void:
     host.name = "Level%d" % mid
     add_child(host)
     var map: GDScript = Missions.builder(mid)
-    map.build(host)
-    await get_tree().physics_frame
-    await get_tree().physics_frame
-    map.bake_nav(host)
-    var ready := await NavContract.wait_for_region(host.get_meta("nav_region") as NavigationRegion3D)
+    var nav_region: NavigationRegion3D = null
+    if map.has_method("initialize"):
+        # 新式 builder（motel_ring/classroom）：initialize 一体完成装配+烘焙。
+        var built: Dictionary = await map.initialize(host)
+        if not built.get("ok", false):
+            _fatal("map=%d initialize=%s" % [mid, String(built.get("error", ""))])
+            await _dispose_host(host)
+            return
+        var regions := host.find_children("*", "NavigationRegion3D", true, false)
+        nav_region = regions[0] as NavigationRegion3D if regions.size() > 0 else null
+    else:
+        map.build(host)
+        await get_tree().physics_frame
+        await get_tree().physics_frame
+        map.bake_nav(host)
+        nav_region = host.get_meta("nav_region") as NavigationRegion3D
+    var ready := await NavContract.wait_for_region(nav_region)
     if not ready["ready"]:
         _fatal("map=%d readiness=%s" % [mid, String(ready["reason"])])
         await _dispose_host(host)
@@ -201,6 +213,8 @@ func _dispose_host(host: Node3D) -> void:
 func _entry_of(map: GDScript) -> Vector3:
     if map.has_method("get_player_entry"):
         return map.get_player_entry()
+    if map.has_method("get_player_entry_for"):
+        return map.get_player_entry_for(get_tree().current_scene)
     return map.PLAYER_ENTRY
 
 
@@ -328,13 +342,15 @@ func _zone(host: Node3D, n: Node) -> String:
 
 func _gather_nav_points(host: Node3D) -> void:
     _nav_pts.clear()
-    var nav := host.get_meta("nav_region") as NavigationRegion3D
+    var nav: NavigationRegion3D = null
+    if host.has_meta("nav_region"):
+        nav = host.get_meta("nav_region") as NavigationRegion3D
     if nav == null:
         nav = _first_nav_region(host)
     if nav == null:
         _fatal("map=%d missing_navigation_region" % _map_id)
         return
-    var nm := nav.navigation_mesh
+    var nm: NavigationMesh = nav.navigation_mesh
     var raw: PackedVector3Array = nm.get_vertices()
     var seen := {}
     for local_vertex in raw:
@@ -802,7 +818,7 @@ func _check_anchors(entry: Vector3, host: Node3D, builder: GDScript) -> void:
     _collect_grouped(anchors, "enemies", "哨位")
     # 哨位**表**也要整张问一遍：group 里只有被 9m 圈与洗牌挑中的那十几个，
     # 没被挑中的格子今年一次都没查过 —— 北仓那个刷在梯井口正上方的 (-8.6,0.1,-6.8) 就是这么漏的。
-    if builder != null:
+    if builder != null and "SPAWNS" in builder:
         for i in builder.SPAWNS.size():
             anchors.append({"t": "表内哨位[%d]" % i, "p": builder.SPAWNS[i]["pos"] as Vector3})
     _collect_grouped(anchors, "hostages", "人质")

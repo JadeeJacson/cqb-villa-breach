@@ -5,12 +5,12 @@ extends Node
 ##   * 阴影预算：别墅正位自带（外景 builder 建的），别的图一张都没有；
 ##   * WorldEnvironment：双环旅馆整张图都没建 —— 环境项要么补一个等价环境，要么如实说不生效；
 ##   * 房间灯限流 / 房间遮挡剔除：只有老图那套 level_builder 建的图有这套机制。
-## 所以这个套件断言的不是「同一个数字在七张图上相等」，而是
+## 所以这个套件断言的不是「同一个数字在八张图上相等」，而是
 ## **「玩家动过的那一项，在每一张图上都落到了它该落的地方」**。
 ##
 ## 两条纪律：
-##   1. **入口走玩家真正走的那条路**：正位四张图走 main.tscn（北仓/商场在 main.gd 里
-##      重定向到各自的正式关卡场景），经典三张图走 legacy_*_mission.tscn。
+##   1. **入口走玩家真正走的那条路**：正位五张图走 main.tscn（北仓/商场在 main.gd 里
+##      重定向到各自的正式关卡场景；教学楼 2026-11-03 起进这张表），经典三张图走 legacy_*_mission.tscn。
 ##      直接 new 一个 builder 不算数 —— 那测的是 builder，不是这一层。
 ##   2. **断言分两段**：
 ##      「签名段」验证玩家的选择**跨换图存活**（换到下一张图后签名还在）；
@@ -31,6 +31,7 @@ const MAPS: Array = [
 	{"id": "depot_reset", "label": "北仓 · 重置", "mission": 1, "scene": "res://scenes/main.tscn"},
 	{"id": "mall_reset", "label": "商场 · 重制", "mission": 3, "scene": "res://scenes/main.tscn"},
 	{"id": "motel_ring", "label": "双环旅馆", "mission": 2, "scene": "res://scenes/main.tscn"},
+	{"id": "classroom", "label": "教学楼 · 正位", "mission": 4, "scene": "res://scenes/main.tscn"},
 	{"id": "legacy_motel", "label": "经典 · 老夜栖旅舍", "mission": 2, "scene": "res://scenes/dev/legacy_motel_mission.tscn"},
 	{"id": "legacy_depot", "label": "经典 · 老北仓", "mission": 1, "scene": "res://scenes/dev/legacy_depot_mission.tscn"},
 	{"id": "legacy_mall", "label": "经典 · 老商场", "mission": 3, "scene": "res://scenes/dev/legacy_mall_mission.tscn"},
@@ -356,14 +357,14 @@ func _check_budget_switches(label: String, scene: Node) -> void:
 
 
 # ============================================================
-#  6. 全局层：七张图跑完仍然是同一套玩家设置
+#  6. 全局层：八张图跑完仍然是同一套玩家设置
 # ============================================================
 
 func _check_global_layer() -> void:
 	var vp := Gfx.root_viewport()
 	if vp == null:
 		return
-	_ok(is_equal_approx(vp.scaling_3d_scale, 0.6), "七张图跑完，渲染分辨率仍是玩家选的 60%")
+	_ok(is_equal_approx(vp.scaling_3d_scale, 0.6), "八张图跑完，渲染分辨率仍是玩家选的 60%")
 	_ok(UpdateBudget.lod_enabled == true, "敌人表现 LOD 开关在换图后仍然有效")
 	_ok(is_equal_approx(UpdateBudget.far_interval, 1.0 / 15.0),
 		"远景敌人刷新率在换图后仍然是 15Hz（%.3fs）" % UpdateBudget.far_interval)

@@ -47,7 +47,7 @@ const MISSIONS := [
         # objective_director 会调 builder.configure_scenario 把玩法行换成 spec 里的
         # 锚点/波次/分数线）。老夜栖旅舍进「经典地图」入口。
         "builder": "res://scripts/motel_ring/mission_builder.gd",
-        "brief_head": "夜间行动 · 肃清两层旅馆并收齐物证，返回前场撤离圈",
+        "brief_head": "夜间行动 · 肃清两层旅馆、扶起人质，返回前场撤离圈",
         "span_note": "双环围合旅馆 · 1F / 2F · 双楼梯",
         "menu_ops": [0, 1, 2, 3],
         # 分数线与人数口径取自 data/levels/motel_ring/motel.mission.json（spec 是唯一事实）：
@@ -74,6 +74,22 @@ const MISSIONS := [
         # truck_escape 240/180/120 → 720/600/480；par 沿用旧口径（占 std 窗口的
         # 44% / 67% / 94%）→ 265/400/565。全是占位，等制作人窗口里实机跑过再校准。
         "par": [265.0, 400.0, 565.0],
+    },
+    {
+        "id": 4,
+        "map_key": "classroom",
+        "name": "放学后教学楼",
+        "builder": "res://scripts/classroom/mission_builder.gd",
+        # 2026-11-03 新图（10-31 起草）：ClassroomAfterClass 教学楼接入，本图唯一一张日间图。
+        # 几何资产 assets/environment/classroom/，数据管线 tools/build_classroom_data.py。
+        # 四种玩法全开（spec.operations 四行各有 par），72 樘门、17 敌 3 人质；
+        # 已知欠账：教室深处锚点等课桌 nav 修复后才能用（见 spec.note 与 tests/classroom/diag_*）。
+        "brief_head": "日间行动 · 肃清整栋教学楼、扶起人质，返回中庭南端撤离圈",
+        "span_note": "四层教学楼 · 32 间教室 · 两翼夹中庭 · 教室前后各一门",
+        "menu_ops": [0, 1, 2, 3],
+        # 分数线唯一事实是 spec.operations 各行；这里只留清剿那一行，供不走 spec 的旧记账读。
+        # 口径：diag_route 实测走路 546.6m × villa 米/秒（par 未实机校准，待制作人窗口）。
+        "par": [215.0, 290.0, 380.0],
     },
 ]
 
