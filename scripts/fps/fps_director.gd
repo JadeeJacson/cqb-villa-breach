@@ -184,6 +184,9 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
             # 只有真正另开了一套美术的 id 才需要离开默认的 "ar"。
             var art := String(weapon.data.id)
             v.family = art if art in ["br01", "qbz"] else "ar"
+        if String(weapon.data.view_family) == "ar" and "gun_id" in v:
+            # 逐枪演出数据按 id 选：视图据此开自己的专属时间轴（当前仅 ar15）。
+            v.gun_id = String(weapon.data.id)
         if _is_ar() and OS.get_environment("CQB_AR_OPTIC") != "":
             v.optic_id = OS.get_environment("CQB_AR_OPTIC")
         if _is_cs01() and OS.get_environment("CQB_CS01_OPTIC") != "":

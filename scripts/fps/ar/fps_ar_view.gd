@@ -8,6 +8,7 @@ const Materials = preload("res://scripts/fps/ak/fps_v4_materials.gd")
 const Refiner = preload("res://scripts/fps/ak/fps_v4_refiner.gd")
 const HandAction = preload("res://scripts/fps/ak/fps_hand_action.gd")
 const Profile = preload("res://scripts/fps/ar/fps_ar_profile.gd")
+const Ar15Timeline = preload("res://scripts/fps/ar/fps_ar15_reload_timeline.gd")
 const A = preload("res://scripts/fps/core/fps_state_machine.gd").Action
 var arms: Node3D
 var arms_rest: Vector3
@@ -49,6 +50,10 @@ var shot_age := 1.0
 var magazine_visible := true
 var left_target := Vector3.ZERO
 var family := "ar"
+## 导演按 WeaponData.id 写入（出厂为空）。仅 ar15 走专属时间轴演出
+## （fps_ar15_reload_timeline.gd）；qbz / br01 / ar_longrail 保持存量快照路径。
+var gun_id := ""
+var use_timeline := false
 ## Per-family framing (metres): hip_z = hip receiver distance, relief = ADS eye relief.
 ## The "ar" row is the long-rail calibration datum; qbz optic socket sits 7 cm behind its
 ## origin with a 47 cm stock, so pushing its relief deeper shoves the stock into the
@@ -122,6 +127,7 @@ func _ready() -> void:
     mag_rest = magazine.transform; bolt_rest = bolt.position; handle_rest = handle.position
     if optic != null: optic.set_process(false)
     _layer(self)
+    use_timeline = gun_id == "ar15"
     sample(0)
 
 func _build_mag_palm() -> void:
@@ -140,6 +146,16 @@ func _build_mag_palm() -> void:
     var want_n := Vector3.RIGHT
     var want_f := Vector3(0,0.94,-0.34).normalized()
     mag_basis = Basis(want_n,want_f,want_n.cross(want_f)).orthonormalized()*Basis(n,f,n.cross(f)).orthonormalized().inverse()
+## ar15 时间轴携带段：弹匣在「拔出位（武器空间）↔ 腰带点（视图空间）」之间的
+## 全局弧线。两端都取真实全局变换，弧线在视图空间下沉（Ar15Timeline.arc）。
+func _carry_xf(u: float, down: bool) -> Transform3D:
+    var parent3d := magazine.get_parent() as Node3D
+    var out_local := Transform3D(mag_rest.basis, mag_rest.origin + Ar15Timeline.PULL * Ar15Timeline.PULL_DIST)
+    var out_global := parent3d.global_transform * out_local
+    var belt_global := global_transform * Transform3D(Basis.from_euler(Ar15Timeline.CARRY_EULER), Ar15Timeline.BELT)
+    var a := out_global if down else belt_global
+    var b := belt_global if down else out_global
+    return Ar15Timeline.arc(a, b, u, Ar15Timeline.CARRY_DIP)
 func _find_class(node: Node, kind: String):
     if node.is_class(kind): return node
     for child in node.get_children():
@@ -191,11 +207,19 @@ func sample(value: float) -> void:
     var seat: float = markers.mag_seat
     if bool(snapshot.get("charge_only",false)):
         t = lerpf(seat,dur,p)
+    # ar15 专属时间轴：纯数据采样（锚点 = 同一份 profile markers），存量路径不进。
+    var tl := {}
+    if use_timeline and reload_on:
+        tl = Ar15Timeline.sample_reload(t, dur, markers, action == A.RELOAD_EMPTY, mag_rest.origin, bool(snapshot.get("charge_only",false)))
     var tuck := sin(p*PI) if reload_on else 0.0
     # Move the shoulder group with the forward presentation; never stretch bones.
-    arms.position = arms_rest + Vector3(-0.03,0,-0.07)*tuck
-    weapon.position += Vector3(-0.20,0.09,-0.12)*tuck
-    weapon.basis *= Basis(Vector3.UP,0.65*tuck)*Basis(Vector3.FORWARD,0.55*tuck)
+    if not tl.is_empty():
+        arms.position = arms_rest + Ar15Timeline.ARMS_SHIFT * float(tl.present)
+        weapon.transform = weapon_pose(amount) * (tl.weapon_offset as Transform3D)
+    else:
+        arms.position = arms_rest + Vector3(-0.03,0,-0.07)*tuck
+        weapon.position += Vector3(-0.20,0.09,-0.12)*tuck
+        weapon.basis *= Basis(Vector3.UP,0.65*tuck)*Basis(Vector3.FORWARD,0.55*tuck)
     magazine.transform = mag_rest
     magazine.visible = true
     var support := anchor("WPN_Support_L").global_position
@@ -203,7 +227,7 @@ func sample(value: float) -> void:
     var left_rot := 0.0
     var grip_mag := 0.0
     var open_left := 0.0
-    if reload_on:
+    if reload_on and tl.is_empty():
         var mag_hand := anchor("WPN_MagazineGrip")
         var seated_hand := mag_hand.global_position
         # Straight removal along local -Y, then out to the belt. No AK rocking hook.
@@ -240,8 +264,28 @@ func sample(value: float) -> void:
                 grip_mag = 1.0-back
         magazine.position += mag_offset
         if t >= release and t < seat: left_target = mag_hand.global_position
+    # ar15 时间轴应用：弹匣按数据走（武器空间直拉/视图空间弧线/腰带隐藏），
+    # 支撑手目标由 grip 权重在护木↔弹匣握点↔拉机柄之间连续混合。
+    if not tl.is_empty():
+        grip_mag = float(tl.grip_mag)
+        var grip_handle := float(tl.grip_handle)
+        match int(tl.mag_mode):
+            0:
+                magazine.transform = Transform3D(mag_rest.basis, (tl.mag_xf as Transform3D).origin)
+            1:
+                magazine.global_transform = _carry_xf(float(tl.carry_u), bool(tl.carry_down))
+            2:
+                magazine.global_transform = global_transform * (tl.mag_xf as Transform3D)
+        magazine.visible = bool(tl.mag_visible)
+        if grip_mag > 0.0:
+            left_target = left_target.lerp(anchor("WPN_MagazineGrip").global_position, grip_mag)
+        if grip_handle > 0.0:
+            left_target = left_target.lerp(anchor("WPN_ChargeHandle").global_position, grip_handle)
+            left_rot = grip_handle
     var stroke := 0.0
-    if reload_on and action == A.RELOAD_EMPTY:
+    if not tl.is_empty():
+        stroke = float(tl.stroke)
+    elif reload_on and action == A.RELOAD_EMPTY:
         var charge: float = markers.charge_handle
         var start_t := lerpf(seat,charge,0.6)
         stroke = _w(start_t,charge,t)*(1.0-_w(charge,lerpf(charge,dur,0.65),t))
@@ -250,7 +294,7 @@ func sample(value: float) -> void:
     # The hand follows the moving handle, not its pre-stroke position.
     if left_rot > 0:
         left_target += weapon.global_basis*Vector3(0,0,0.045*stroke*left_rot)
-    if reload_on and bool(snapshot.get("charge_only",false)):
+    if reload_on and tl.is_empty() and bool(snapshot.get("charge_only",false)):
         var grip_handle := _w(0,0.28,p)*(1.0-_w(0.64,1,p))
         left_target = support.lerp(handle.global_position,grip_handle)
         grip_mag = grip_handle
