@@ -17,7 +17,7 @@ func _ready() -> void:
 	if initialized.ok:
 		var s:Dictionary=Builder.state(self)
 		var sum:Dictionary=s.summary
-		check("build_summary_counts",int(sum.floors)==4 and int(sum.rooms)==31 and int(sum.props)==584 and int(sum.props_failed)==0 and int(sum.doors)==23,sum)
+		check("build_summary_counts",int(sum.floors)==4 and int(sum.rooms)==31 and int(sum.props)==584 and int(sum.props_failed)==0 and int(sum.doors)==23 and int(s.get("interior_lights",0))>=24,{"summary":sum,"interior_lights":s.get("interior_lights",0)})
 		var navmap:=get_world_3d().navigation_map
 		var probe_path:PackedVector3Array=s.level.nav_path(Builder.point(self,s.spec.entry),Builder.point(self,s.spec.charge))
 		check("owned_navigation_ready",bool(s.navigation.ready) and probe_path.size()>=2,{"ready":s.navigation.ready,"path_points":probe_path.size()})

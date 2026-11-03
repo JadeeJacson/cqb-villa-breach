@@ -33,7 +33,8 @@ static func fit_error(root:Node3D,s:Dictionary,at:Vector3) -> String:
 	if Vector2(at.x-snap.x,at.z-snap.z).length()>.05 or absf(at.y-snap.y)>0.25:return "off_nav"
 	return ""
 ## 环境（site 装配器只管几何，不管天光）：照 classroom_world 的结构自带一份——
-## 傍晚蓝调天空 + 低角度冷色主光。室内照明靠环境光兜底，观感待验收点 A 实机调。
+## 傍晚蓝调天空 + 低角度冷色主光。室内真光源另由 make_interior_lights 按房间补：
+## site 的灯具摆件只有自发光材质、本身不打光，没这一步室内只有环境光兜底。
 static func make_environment() -> Node3D:
 	var env_root:=Node3D.new();env_root.name="TvStationEnv"
 	var we:=WorldEnvironment.new()
@@ -63,6 +64,62 @@ static func make_environment() -> Node3D:
 	sun.rotation_degrees=Vector3(-48.0,-35.0,0.0)
 	env_root.add_child(sun)
 	return env_root
+## 室内真实照明：按房间补 OmniLight3D。位置取该房间灯具摆件（灯板/吊灯/笼灯/
+## 柔光箱）的重心，没灯具的房间用房间中心；大房间（长边 >9m）沿长轴放两盏。
+## 参数照 level_builder._omni 的房屋口径：无阴影、specular 0.3、归 villa_lights
+## 组受 LightBudget 管理（默认不裁、全亮）。户外房间（街道/楼顶）不补。
+const LIGHT_FIXTURES:=["ceiling_panel_light","studio_light_hanging","caged_lamp","softbox_light"]
+static func make_interior_lights(level) -> int:
+	var holder:=Node3D.new()
+	holder.name="InteriorLights"
+	var floors:Dictionary={}
+	var order:Array=[]
+	for f in level.level_data.get("floors",[]):
+		floors[f.id]=float(f.elevation)
+		order.append(f.id)
+	var fixtures:Dictionary={}
+	for p in level.props_data.get("props",[]):
+		if LIGHT_FIXTURES.has(p.kind):
+			if not fixtures.has(p.room):fixtures[p.room]=[]
+			fixtures[p.room].append(Vector3(p.position[0],p.position[1],p.position[2]))
+	var count:=0
+	for r in level.level_data.get("rooms",[]):
+		if bool(r.get("outdoor",false)):continue
+		var b:Array=r.bounds
+		var elev:=float(floors.get(r.floor,0.0))
+		var fi:=order.find(r.floor)
+		var ceil_y:=elev+3.4
+		if fi>=0 and fi+1<order.size():ceil_y=float(floors[order[fi+1]])
+		var cx:=(float(b[0])+float(b[1]))*0.5
+		var cz:=(float(b[2])+float(b[3]))*0.5
+		var pts:Array=fixtures.get(r.id,[])
+		if not pts.is_empty():
+			var sum:=Vector3.ZERO
+			for v in pts:sum+=v
+			var c:Vector3=sum/pts.size()
+			cx=c.x;cz=c.z
+		var w:=float(b[1])-float(b[0])
+		var d:=float(b[3])-float(b[2])
+		var spots:Array=[Vector3(cx,ceil_y-0.35,cz)]
+		if w>9.0 and w>=d:
+			spots=[Vector3(cx-w*0.22,ceil_y-0.35,cz),Vector3(cx+w*0.22,ceil_y-0.35,cz)]
+		elif d>9.0:
+			spots=[Vector3(cx,ceil_y-0.35,cz-d*0.22),Vector3(cx,ceil_y-0.35,cz+d*0.22)]
+		for at in spots:
+			var l:=OmniLight3D.new()
+			l.name="room_light_"+str(r.id)
+			l.light_color=Color(1.0,0.94,0.84)
+			l.light_energy=1.15
+			l.omni_range=clampf(maxf(w,d)*0.78,4.5,10.0)
+			l.omni_attenuation=1.1
+			l.shadow_enabled=false
+			l.light_specular=0.3
+			l.add_to_group("villa_lights")
+			l.position=at
+			holder.add_child(l)
+			count+=1
+	level.add_child(holder)
+	return count
 static func initialize(root:Node3D) -> Dictionary:
 	var spec:=read()
 	if spec.get("version")!=1:return {"ok":false,"error":"invalid_mission_version"}
@@ -71,8 +128,9 @@ static func initialize(root:Node3D) -> Dictionary:
 	var summary:Dictionary=level.build(MAP_DIR)
 	if not bool(summary.get("ok",false)):return {"ok":false,"error":"site_build_failed"}
 	level.add_child(make_environment())
+	var light_count:=make_interior_lights(level)
 	Effects.level_root=level
-	var s:Dictionary={"root":level,"level":level,"nav_region":level.nav_region,"spec":spec,"summary":summary}
+	var s:Dictionary={"root":level,"level":level,"nav_region":level.nav_region,"spec":spec,"summary":summary,"interior_lights":light_count}
 	root.set_meta("tv_station_mission",s)
 	level.set_meta("nav_region",level.nav_region)
 	level.bake_nav()
