@@ -80,6 +80,10 @@ const FAR_SHOT_MIN_M := 16.0
 ## S6-2 房间混响：世界音效走这条总线（RoomReverb 建总线、按听者所在空间调参数）；UI/2D 仍走 Master
 const RoomReverb = preload("res://scripts/core/room_reverb.gd")
 const WORLD_BUS := "World"
+## 分轨总线（P4-5 F2）：语音与环境从 Master 里分出来，玩家可单独调
+## （GameState.voice_volume_db / ambience_volume_db 经 _apply_volume 落地）。
+const VOICE_BUS := "Voice"
+const AMBIENCE_BUS := "Ambience"
 var reverb: Node = null
 
 var _bank: Dictionary = {}
@@ -113,6 +117,7 @@ func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
     # Window-close must retire native audio playback while the tree/driver still run.
     get_tree().auto_accept_quit = false
+    _ensure_mix_buses()
     _build_bank()
     _ui_player = AudioStreamPlayer.new()
     _ui_player.bus = "Master"
@@ -121,6 +126,56 @@ func _ready() -> void:
     reverb = RoomReverb.new()
     reverb.name = "RoomReverb"
     add_child(reverb)
+
+
+## 混音地基（P4-5 F1/F2）：Master 末端挂 Limiter 兜底（多枪+爆炸+语音同帧
+## 叠加时软压不硬削）；建 Voice/Ambience 两条分轨总线（都送 Master，
+## 所以限幅对全链生效）。幂等：已有就不重建，测试反复进出也不叠效果器。
+func _ensure_mix_buses() -> void:
+    var has_limiter := false
+    for i in AudioServer.get_bus_effect_count(0):
+        if AudioServer.get_bus_effect(0, i) is AudioEffectLimiter:
+            has_limiter = true
+    if not has_limiter:
+        var limiter := AudioEffectLimiter.new()
+        limiter.threshold_db = -0.5
+        limiter.ceiling_db = -0.5
+        AudioServer.add_bus_effect(0, limiter)
+    for bus_name in [VOICE_BUS, AMBIENCE_BUS]:
+        if AudioServer.get_bus_index(bus_name) < 0:
+            var idx := AudioServer.bus_count
+            AudioServer.add_bus(idx)
+            AudioServer.set_bus_name(idx, bus_name)
+            AudioServer.set_bus_send(idx, "Master")
+    # GameState 若先于本 autoload 就绪，它的 _apply_volume 当时还找不到这两条
+    # 总线；这里补落一次（顺序反过来时它自己的调用已生效，重落同值无害）。
+    var gs: Node = get_node_or_null("/root/GameState")
+    if gs != null and gs.has_method("_apply_volume"):
+        gs._apply_volume()
+
+
+## 发声上限执行：数 sfx_players 组里在播的，满员就逐出最安静的非语音一条。
+func _enforce_3d_cap() -> void:
+    var live: Array[AudioStreamPlayer3D] = []
+    for n in get_tree().get_nodes_in_group("sfx_players"):
+        var pl := n as AudioStreamPlayer3D
+        if pl != null and pl.playing:
+            live.append(pl)
+    if live.size() < MAX_CONCURRENT_3D:
+        return
+    var victim: AudioStreamPlayer3D = null
+    for pl in live:
+        if bool(pl.get_meta("am_voice", false)):
+            continue
+        if victim == null or pl.volume_db < victim.volume_db:
+            victim = pl
+    if victim == null:
+        for pl in live:
+            if victim == null or pl.volume_db < victim.volume_db:
+                victim = pl
+    if victim != null:
+        victim.stop()
+        victim.queue_free()
 
 
 # ============================================================
@@ -136,13 +191,20 @@ func play_3d(key: String, pos: Vector3, vol_db: float = 0.0, pitch: float = 1.0,
     _play_3d_stream(stream_for(key, _dist_to_listener(pos)), pos, vol_db, pitch, max_dist)
 
 
+## 3D 发声软上限（P4-5 F1）：语音侧有仲裁、音效侧原来没有等价物——交火高峰
+## 同帧能堆几十个播放器。满员时逐出最安静的一条非语音播放器（语音有仲裁
+## 保底、且是信息，不当牺牲品）；全是语音时逐出最安静的语音。
+const MAX_CONCURRENT_3D := 48
+
+
 ## 播一条已经在手的采样（语音包走这条：它们不是 _bank 里的合成音）。
-func _play_3d_stream(stream: AudioStream, pos: Vector3, vol_db: float, pitch: float, max_dist: float) -> void:
+func _play_3d_stream(stream: AudioStream, pos: Vector3, vol_db: float, pitch: float, max_dist: float, is_voice: bool = false) -> void:
     if _draining or _quit_requested:
         return
     var scene := get_tree().current_scene
     if scene == null:
         return
+    _enforce_3d_cap()
     var p := AudioStreamPlayer3D.new()
     p.stream = stream
     p.position = pos
@@ -150,7 +212,10 @@ func _play_3d_stream(stream: AudioStream, pos: Vector3, vol_db: float, pitch: fl
     p.pitch_scale = pitch
     p.max_distance = max_dist
     p.unit_size = 10.0
-    if AudioServer.get_bus_index(WORLD_BUS) >= 0:
+    p.set_meta("am_voice", is_voice)
+    if is_voice and AudioServer.get_bus_index(VOICE_BUS) >= 0:
+        p.bus = VOICE_BUS
+    elif AudioServer.get_bus_index(WORLD_BUS) >= 0:
         p.bus = WORLD_BUS
     p.add_to_group("sfx_players")
     scene.add_child(p)
@@ -370,7 +435,7 @@ func _emit_voice_3d(job: Dictionary) -> void:
     var s := voice_stream(String(job["group"]))
     if s == null:
         return
-    _play_3d_stream(s, job["pos"], float(job["vol_db"]) + _voice_trim_db(String(job["group"])), 1.0, float(job["max_dist"]))
+    _play_3d_stream(s, job["pos"], float(job["vol_db"]) + _voice_trim_db(String(job["group"])), 1.0, float(job["max_dist"]), true)
     VoiceDirector.note_playing(_voice_now(), s.get_length())
 
 
@@ -444,7 +509,7 @@ func _build_voice_pool() -> void:
         return
     for i in VOICE_POOL:
         var p := AudioStreamPlayer.new()
-        p.bus = "Master"
+        p.bus = VOICE_BUS
         add_child(p)
         # 台词放完就把 stream 摘掉：播放器不是一次性节点，别让上一句挂在上面
         p.finished.connect(func() -> void: p.stream = null)
@@ -457,6 +522,7 @@ func start_ambient() -> void:
     if _wind_player != null and is_instance_valid(_wind_player):
         return
     _wind_player = AudioStreamPlayer.new()
+    _wind_player.bus = AMBIENCE_BUS
     _wind_player.stream = _bank["wind"]
     _wind_player.volume_db = -14.0
     add_child(_wind_player)
@@ -472,6 +538,7 @@ func _start_layer(slot: AudioStreamPlayer, key: String, db: float) -> void:
     if not _bank.has(key) or (slot != null and is_instance_valid(slot)):
         return
     var p := AudioStreamPlayer.new()
+    p.bus = AMBIENCE_BUS
     p.stream = _bank[key]
     p.volume_db = db
     add_child(p)
@@ -731,7 +798,9 @@ func _rms(samples: PackedFloat32Array) -> float:
     return sqrt(acc / float(samples.size()))
 
 
-## 多轨叠加（取最长长度）
+## 多轨叠加（取最长长度）。峰值归一化（P4-5 F1）：旧实现逐采样硬钳位，
+## 噪声 ~1.0 + tone ~0.55 的枪声配方峰值段大片触顶、带着烘焙削波合成；
+## 改为超 0.98 才整体等比缩放，波形形状保住、不再削波。
 func _mix(tracks: Array) -> PackedFloat32Array:
     var max_n := 0
     for t in tracks:
@@ -741,8 +810,13 @@ func _mix(tracks: Array) -> PackedFloat32Array:
     for t in tracks:
         for i in t.size():
             out[i] += t[i]
+    var peak := 0.0
     for i in max_n:
-        out[i] = clampf(out[i], -1.0, 1.0)
+        peak = maxf(peak, absf(out[i]))
+    if peak > 0.98:
+        var scale := 0.98 / peak
+        for i in max_n:
+            out[i] *= scale
     return out
 
 

@@ -20,6 +20,8 @@ var best_scores := {}            # "2026-10-01" -> "S"
 # ---- 设置 ----
 var sensitivity := 0.0022        # 鼠标灵敏度（rad / pixel）
 var volume_db := 0.0             # 主音量
+var voice_volume_db := 0.0       # 语音分轨音量（P4-5 F2，0=与总音量齐平）
+var ambience_volume_db := 0.0    # 环境分轨音量（同上）
 var fov := 75.0                  # 基础视场角
 const FEEL_NAMES := ["关", "减弱", "标准"]
 var fps_feel := 2                # 第一人称枪械手感增强层：0 关 / 1 减弱(50%) / 2 标准
@@ -539,6 +541,8 @@ func _load_settings() -> void:
     if cfg.load(SETTINGS_PATH) == OK:
         sensitivity = cfg.get_value("input", "sensitivity", sensitivity)
         volume_db = cfg.get_value("audio", "volume_db", volume_db)
+        voice_volume_db = cfg.get_value("audio", "voice_volume_db", voice_volume_db)
+        ambience_volume_db = cfg.get_value("audio", "ambience_volume_db", ambience_volume_db)
         fov = cfg.get_value("video", "fov", fov)
         fps_feel = clampi(int(cfg.get_value("video", "fps_feel", fps_feel)), 0, 2)
         hurt_fx = clampi(int(cfg.get_value("video", "hurt_fx", hurt_fx)), 0, 2)
@@ -669,6 +673,8 @@ func save_settings() -> void:
     cfg.set_value("input", "crouch_toggle", crouch_toggle)
     cfg.set_value("input", "lean_toggle", lean_toggle)
     cfg.set_value("audio", "volume_db", volume_db)
+    cfg.set_value("audio", "voice_volume_db", voice_volume_db)
+    cfg.set_value("audio", "ambience_volume_db", ambience_volume_db)
     cfg.set_value("video", "fov", fov)
     cfg.set_value("video", "fps_feel", clampi(fps_feel, 0, 2))
     cfg.set_value("video", "hurt_fx", clampi(hurt_fx, 0, 2))
@@ -699,6 +705,13 @@ func _apply_volume() -> void:
     var idx := AudioServer.get_bus_index("Master")
     if idx >= 0:
         AudioServer.set_bus_volume_db(idx, volume_db)
+    # 分轨（P4-5 F2）：总线由 AudioManager 建（autoload 顺序在后时可能还没建），缺了就跳过
+    var vidx := AudioServer.get_bus_index("Voice")
+    if vidx >= 0:
+        AudioServer.set_bus_volume_db(vidx, voice_volume_db)
+    var aidx := AudioServer.get_bus_index("Ambience")
+    if aidx >= 0:
+        AudioServer.set_bus_volume_db(aidx, ambience_volume_db)
 
 
 func record_rank(rank: String) -> void:

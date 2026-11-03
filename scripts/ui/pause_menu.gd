@@ -99,6 +99,28 @@ func _ready() -> void:
         GameState._apply_volume()
     )
 
+    # 分轨音量（P4-5 F2）：语音 / 环境，第二行两个小滑杆（不挪原有控件）
+    for spec in [["语音音量", Vector2(545, 500), "voice"], ["环境音量", Vector2(750, 500), "ambience"]]:
+        _mk_title(root, String(spec[0]), Ui.S_BODY, spec[1])
+        var sub := HSlider.new()
+        sub.min_value = -30.0
+        sub.max_value = 6.0
+        sub.step = 1.0
+        sub.value = GameState.voice_volume_db if spec[2] == "voice" else GameState.ambience_volume_db
+        sub.position = spec[1] + Vector2(0, 20)
+        sub.size = Vector2(180, 20)
+        Ui.style_slider(sub)
+        root.add_child(sub)
+        var which := String(spec[2])
+        sub.value_changed.connect(func(v: float) -> void:
+            if which == "voice":
+                GameState.voice_volume_db = v
+            else:
+                GameState.ambience_volume_db = v
+            GameState._apply_volume()
+            GameState.save_settings()
+        )
+
     # 视场角
     _mk_title(root, "视场角 FOV", Ui.S_BODY, Vector2(890, 450))
     var fov_s := HSlider.new()

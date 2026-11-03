@@ -182,6 +182,29 @@ func _run() -> void:
     check(mp3_count == 0 and wav_count == 1, "RUSH contact line stays on the synth fallback (mp3=%d wav=%d)" % [mp3_count, wav_count])
     foe.free()
 
+    # ---------- ⑥ 混音地基（P4-5 F1/F2）：限幅在位 / 分轨总线 / _mix 不削波 / 发声上限 ----------
+    var has_limiter := false
+    for i in AudioServer.get_bus_effect_count(0):
+        if AudioServer.get_bus_effect(0, i) is AudioEffectLimiter:
+            has_limiter = true
+    check(has_limiter, "master bus carries a limiter")
+    check(AudioServer.get_bus_index(AudioManager.VOICE_BUS) >= 0, "voice bus exists")
+    check(AudioServer.get_bus_index(AudioManager.AMBIENCE_BUS) >= 0, "ambience bus exists")
+    check(AudioManager._voice_players[0].bus == AudioManager.VOICE_BUS, "voice pool rides the voice bus")
+    var mixed: PackedFloat32Array = AudioManager._mix([PackedFloat32Array([1.0, -1.0]), PackedFloat32Array([0.55, -0.55])])
+    check(absf(mixed[0]) <= 0.981 and absf(mixed[1]) <= 0.981, "_mix peak-normalizes instead of clipping")
+    check(is_equal_approx(mixed[0], -mixed[1]), "_mix normalization keeps waveform shape")
+    for i in AudioManager.MAX_CONCURRENT_3D + 6:
+        AudioManager._play_3d_stream(AudioManager._bank["wind"], Vector3.ZERO, -20.0, 1.0, 60.0)
+    var live3d := 0
+    for n in get_tree().get_nodes_in_group("sfx_players"):
+        if (n as AudioStreamPlayer3D).playing:
+            live3d += 1
+    check(live3d <= AudioManager.MAX_CONCURRENT_3D, "3d sfx concurrency capped (%d)" % live3d)
+    for n in get_tree().get_nodes_in_group("sfx_players"):
+        (n as AudioStreamPlayer3D).stop()
+        (n as Node).queue_free()
+
     AudioManager.stop_all()
     await get_tree().process_frame
     # 退出前把原生播放引用等退休：播放器被摘掉不等于 playback 已经退休，
