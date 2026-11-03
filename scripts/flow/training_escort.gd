@@ -8,7 +8,7 @@ extends "res://scripts/flow/training_buddy.gd"
 ## briefing 准备页讲过）。
 
 const Hostage := preload("res://scripts/ai/hostage.gd")
-const Progress := preload("res://scripts/flow/training_progress.gd")
+# Progress 常量继承自基座 training_buddy.gd（P4-4 起基座统一 preload）
 const LESSON_ID := "escort_basics_v1"
 const RING_AT := Vector3(0, 0, -7.5)
 const RING_R := 1.6

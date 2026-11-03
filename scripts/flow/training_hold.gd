@@ -5,7 +5,7 @@ extends "res://scripts/flow/training_buddy.gd"
 ## 无敌人无增援（增援应对是正式局的变数，准备页的规则讲过）；不写生涯；
 ## 进度记在 training_progress（RANGE lessonProgress 模式）。
 
-const Progress := preload("res://scripts/flow/training_progress.gd")
+# Progress 常量继承自基座 training_buddy.gd（P4-4 起基座统一 preload）
 const Objectives = preload("res://scripts/world/objectives.gd")
 const LESSON_ID := "hold_basics_v1"
 const ZONE_AT := Vector3(0, 0, -7.5)

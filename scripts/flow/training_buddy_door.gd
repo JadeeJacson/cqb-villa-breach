@@ -59,7 +59,8 @@ func _physics_process(_delta: float) -> void:
         _button("返回训练选择",return_training)
     elif lesson.done():
         active = false
-        _modal("队友破门与投掷练习完成","正式队友已打开门，并用自身库存完成闪光与破片的真实开缝投掷；已等待两枚实体实际起爆。\n不写生涯；没有验证人质附近拒投、战斗遮挡、上铐或完整实战协同。")
+        var times := Progress.bump("door_basics_v1")
+        _modal("队友破门与投掷练习完成　·　本课已完成 %d 次" % times,"正式队友已打开门，并用自身库存完成闪光与破片的真实开缝投掷；已等待两枚实体实际起爆。\n不写生涯；没有验证人质附近拒投、战斗遮挡、上铐或完整实战协同。")
         _button("重练（正常关门，不补库存）",start_practice)
         _button("返回基础队友训练",return_basic)
         _button("返回训练选择",return_training)

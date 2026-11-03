@@ -9,6 +9,14 @@ extends RefCounted
 const PATH := "user://training_progress.cfg"
 const VERSION := 1
 
+## 全部课程登记（P4-4 S3 补齐：此前只有 defuse/escort/hold 三课在记，
+## 其余六课完成不留痕）：id 与各课 LESSON_ID / bump 调用点一字对应。
+const COURSE_IDS := [
+    "guide_basics_v1", "stance_basics_v1", "throwing_basics_v1",
+    "orders_basics_v1", "door_basics_v1", "cuff_basics_v1",
+    "escort_basics_v1", "hold_basics_v1", "defuse_basics_v1",
+]
+
 static var _cache: Dictionary = {}
 static var _loaded := false
 
@@ -39,3 +47,13 @@ static func bump(lesson_id: String) -> int:
 static func count(lesson_id: String) -> int:
     _file()
     return int(_cache.get(lesson_id, 0))
+
+
+## 已完成过至少一次的课程数（训练总览用：X / COURSE_IDS.size()）
+static func completed_count() -> int:
+    _file()
+    var n := 0
+    for id in COURSE_IDS:
+        if int(_cache.get(id, 0)) > 0:
+            n += 1
+    return n

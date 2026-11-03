@@ -6,7 +6,7 @@ extends "res://scripts/flow/training_buddy.gd"
 ## 无敌人；引信是真的（40s，够从容拆完但拖不得）——引爆即中断，重练重置。
 ## 不写生涯；进度记 training_progress（RANGE lessonProgress 模式）。
 
-const Progress := preload("res://scripts/flow/training_progress.gd")
+# Progress 常量继承自基座 training_buddy.gd（P4-4 起基座统一 preload）
 const Charge := preload("res://scripts/world/charge.gd")
 const LESSON_ID := "defuse_basics_v1"
 const CHARGE_AT := Vector3(2.6, 0.9, -5.0)

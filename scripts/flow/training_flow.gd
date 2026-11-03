@@ -2,6 +2,7 @@ extends Node3D
 ## Optional production-mechanism onboarding. No GameManager, run_started or
 ## run_finished: practice cannot award ranks, achievements, daily wins or records.
 const Briefing = preload("res://scripts/flow/training_briefing.gd")
+const Progress = preload("res://scripts/flow/training_progress.gd")
 const Throwing = preload("res://scripts/flow/training_throwing.gd")
 const Tactics = preload("res://scripts/flow/training_tactics.gd")
 const GhostShots = preload("res://scripts/flow/training_ghost_shots.gd")
@@ -161,7 +162,7 @@ func _button(label: String,action: Callable) -> void:
 
 func _intro() -> void:
     stage = Stage.INTRO
-    _modal("行动前训练 / 可随时跳过","你将进入有武装嫌犯与被绑人质的建筑。先识别、再决定是否开火；举手者应上铐，人质误伤会导致任务失败。\n本训练使用正式玩家、武器、判定盒与交互机制；靶位角色明确关闭自主 AI。训练不计生涯。")
+    _modal("行动前训练 / 可随时跳过","你将进入有武装嫌犯与被绑人质的建筑。先识别、再决定是否开火；举手者应上铐，人质误伤会导致任务失败。\n本训练使用正式玩家、武器、判定盒与交互机制；靶位角色明确关闭自主 AI。训练不计生涯。\n训练进度：已完成课程 %d / %d（各课次数见开场与完成提示）。" % [Progress.completed_count(), Progress.COURSE_IDS.size()])
     _button("开始引导训练",func() -> void: start_practice(true))
     _button("战术练习 · 姿态 / 夜视 / 投掷物",_tactical_menu)
     _button("自由靶场",func() -> void: start_practice(false))
@@ -207,7 +208,8 @@ func _tactics_tick() -> void:
     if tactics.done():
         tactics_active = false
         stage = Stage.INTRO
-        _modal("战术姿态练习完成","已实际完成蹲伏、左右侧倾、夜视切换与恢复、手电切换与恢复。姿态练习不等于交战、队友破门或投掷物教学；不计入生涯。\n可继续基础操练，或进入行动简报。")
+        var times := Progress.bump("stance_basics_v1")
+        _modal("战术姿态练习完成　·　本课已完成 %d 次" % times,"已实际完成蹲伏、左右侧倾、夜视切换与恢复、手电切换与恢复。姿态练习不等于交战、队友破门或投掷物教学；不计入生涯。\n可继续基础操练，或进入行动简报。")
         _button("继续基础操练",func() -> void: start_practice(true))
         _button("继续投掷物练习",start_throwing)
         _button("行动简报",briefing)
@@ -250,7 +252,8 @@ func _throwing_tick() -> void:
     if throwing_lesson.done():
         throwing_active = false
         stage = Stage.INTRO
-        _modal("投掷物练习完成","已使用正式库存投出闪光弹与破片，并等待各自真实引信起爆。库存按真实消耗保留；重置训练才能恢复。未认证所有遮挡/队友协同战术，不计入生涯。")
+        var times := Progress.bump("throwing_basics_v1")
+        _modal("投掷物练习完成　·　本课已完成 %d 次" % times,"已使用正式库存投出闪光弹与破片，并等待各自真实引信起爆。库存按真实消耗保留；重置训练才能恢复。未认证所有遮挡/队友协同战术，不计入生涯。")
         _button("继续基础操练",func() -> void: start_practice(true))
         _button("重练投掷物（保留库存）",start_throwing)
         _button("行动简报",briefing)
@@ -285,6 +288,7 @@ func _process(_delta: float) -> void:
         step = 5
     if step == 5 and not is_instance_valid(evidence):
         step = 6
+        Progress.bump("guide_basics_v1")   # 引导课走完（本链只在引导模式推进）
         briefing()
         return
     var interact := GameState.bound_key_text("interact")

@@ -2,6 +2,7 @@ extends Node3D
 ## Optional live squad practice. No enemies, GameManager, career or run events.
 ## Explicit fresh arena/inventory, not a continuation of the shooting range.
 const Ui = preload("res://scripts/ui/ui_kit.gd")
+const Progress = preload("res://scripts/flow/training_progress.gd")
 const Sample = preload("res://scripts/world/level_sample_builder.gd")
 const Lesson = preload("res://scripts/flow/training_buddy_lesson.gd")
 var lesson = Lesson.new()
@@ -49,18 +50,18 @@ func _ready() -> void:
     EventBus.player_died.connect(_failed)
     level_ready = true
     _modal("队友实操 / 可随时退出","使用正式玩家、队友 AI 与真实导航，练习待命、归队和就地占区。看见他实际执行才算完成，不是只按一下键。\n这是独立安全训练场：无敌人，新场景初始化库存，不写入生涯。尚不教授破门、队友投掷或上铐。")
-    _button("开始队友实操",start_practice)
-    _button("破门与开缝投掷（独立场景）",start_door_training)
-    _button("队友上铐（独立场景）",func() -> void:
+    _button("开始队友实操" + _count_suffix("orders_basics_v1"),start_practice)
+    _button("破门与开缝投掷（独立场景）" + _count_suffix("door_basics_v1"),start_door_training)
+    _button("队友上铐（独立场景）" + _count_suffix("cuff_basics_v1"),func() -> void:
         get_tree().paused = false
         get_tree().change_scene_to_file("res://scenes/flow/training_buddy_cuff.tscn"))
-    _button("护送人质实操（独立场景）",func() -> void:
+    _button("护送人质实操（独立场景）" + _count_suffix("escort_basics_v1"),func() -> void:
         get_tree().paused = false
         get_tree().change_scene_to_file("res://scenes/flow/training_escort.tscn"))
-    _button("驻守实操（独立场景）",func() -> void:
+    _button("驻守实操（独立场景）" + _count_suffix("hold_basics_v1"),func() -> void:
         get_tree().paused = false
         get_tree().change_scene_to_file("res://scenes/flow/training_hold.tscn"))
-    _button("拆弹实操（独立场景）",func() -> void:
+    _button("拆弹实操（独立场景）" + _count_suffix("defuse_basics_v1"),func() -> void:
         get_tree().paused = false
         get_tree().change_scene_to_file("res://scenes/flow/training_defuse.tscn"))
     _button("返回训练选择",return_training)
@@ -149,6 +150,12 @@ func _modal(head: String, body: String) -> void:
         actions.remove_child(child)
         child.queue_free()
 
+## 课程按钮的进度后缀（练过才显示；总览的另一半在各课开场/完成提示里）
+func _count_suffix(lesson_id: String) -> String:
+    var n := Progress.count(lesson_id)
+    return "" if n == 0 else "　·　已完成 %d 次" % n
+
+
 func _button(label: String, callback: Callable) -> void:
     var button := Ui.button(actions,label,17)
     button.custom_minimum_size = Vector2(800,44)
@@ -182,7 +189,8 @@ func _physics_process(delta: float) -> void:
     prompt.text = lesson.instruction(keys) + "\nWASD 移动；Esc 暂停 / 重练 / 返回。只检验安全场基本命令，不等于交战协同验收。"
     if lesson.done():
         active = false
-        _modal("队友基础命令练习完成","已观察到正式队友在待命后留下、归队时实际走近，以及占区后守住原区域。\n不计入生涯；破门、投掷协同、收俘与实战尚未由本训练验证。")
+        var times := Progress.bump("orders_basics_v1")
+        _modal("队友基础命令练习完成　·　本课已完成 %d 次" % times,"已观察到正式队友在待命后留下、归队时实际走近，以及占区后守住原区域。\n不计入生涯；破门、投掷协同、收俘与实战尚未由本训练验证。")
         _button("重练基础命令（不补充库存）",start_practice)
         _button("返回训练选择",return_training)
 

@@ -54,7 +54,8 @@ func _physics_process(delta: float) -> void:
         cuff_complete = true
     if cuff_complete:
         active = false
-        _modal("队友上铐练习完成","已收到此队友当前收俘命令完成，并观察到此训练角色通过正式上铐机制进入已拘捕状态。\n不计生涯；逼降、反水、人质附近作战和实战协同不属于本练习。")
+        var times := Progress.bump("cuff_basics_v1")
+        _modal("队友上铐练习完成　·　本课已完成 %d 次" % times,"已收到此队友当前收俘命令完成，并观察到此训练角色通过正式上铐机制进入已拘捕状态。\n不计生涯；逼降、反水、人质附近作战和实战协同不属于本练习。")
         _button("新建场景重练（重新初始化）",reload_training)
         _button("返回基础队友训练",return_basic)
         _button("返回训练选择",return_training)
