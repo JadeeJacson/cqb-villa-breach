@@ -16,7 +16,7 @@ const Floors = preload("res://scripts/world/floors.gd")
 const SWEEP := 0      # 清剿：现有那局的规则，一个字没改
 const RESCUE := 1     # 解救：割带 → 人质跟着你走到撤离点
 const HOLD := 2       # 守点：在指定区域站满 N 秒，期间敌方增援不断进来
-const RAID := 3       # 突袭：引信走完之前收齐物证并拆掉装置
+const RAID := 3       # 突袭：引信走完之前拆掉装置（物证选收，不挡收工）
 
 const NAMES := ["清剿", "解救", "守点", "突袭"]
 
@@ -25,7 +25,7 @@ const RULES := [
     "屋里每个持枪的人都得有下场：击毙或者戴铐",
     "把背铐人质逐个扶起、一路带到撤离点；不解铐，人必须送完",
     "守住指定区域，站满时限；援军会从外面一直进来",
-    "在引信走完之前收齐物证并拆掉装置",
+    "在引信走完之前拆掉装置；物证选收，不影响收工",
 ]
 
 ## 每种玩法 HUD 目标行的抬头（清剿不用：它走 hud.gd 里原来那套渲染，见 replaces_clear）
@@ -67,9 +67,10 @@ static func hold_done(held: float, need: float) -> bool:
     return need > 0.0 and held >= need
 
 
-## 突袭：装置拆了 **且** 该收的物证都封了袋。只拆弹不收证 = 白跑一趟
-static func raid_done(defused: bool, taken: int, need: int) -> bool:
-    return defused and taken >= need
+## 突袭：装置拆掉就收工。物证不再挡收工（制作人 2026-11-01 口径）——
+## 收证仍是真收益：进结算、喂「铁证如山」和抑制器解锁，只是不再是一道门。
+static func raid_done(defused: bool, _taken: int = 0, _need: int = 0) -> bool:
+    return defused
 
 
 ## 只有清剿沿用 GameManager 里那条「人人有下场」的原判据；其余三种由导演报胜。

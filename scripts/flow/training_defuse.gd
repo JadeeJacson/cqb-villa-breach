@@ -96,13 +96,14 @@ func _physics_process(delta: float) -> void:
         return
     if Engine.get_physics_frames() % 12 == 0:
         _prompt_refresh()
-    # 毕业条件与正式突袭局一字不差：拆弹 + 收证，两样齐了才算
+    # 毕业条件＝完整走一遍全套动作（拆弹 + 收证）；正式局 2026-11-01 起拆弹即收工、物证选收，
+    # 训练课仍要求两样齐 —— 练的是全套手感，不是收工门槛。
     if defused and taken >= evidence.size():
         done = true
         active = false
         var times := Progress.bump(LESSON_ID)
         _modal("拆弹完成　·　本课已完成 %d 次" % times,
-            "读条拆除 + 收齐物证：突袭局的胜负条件你已经完整走了一遍。\n正式局的变数是守装置的嫌犯与读秒压力——行动准备页与安全场之外的实战课。")
+            "读条拆除 + 收齐物证：突袭局的全套动作你已经走了一遍。\n正式局里拆掉装置就收工、物证选收；变数是守装置的嫌犯与读秒压力——行动准备页与安全场之外的实战课。")
         _button("再练一次（重置场景）", func() -> void:
             get_tree().paused = false
             get_tree().reload_current_scene())

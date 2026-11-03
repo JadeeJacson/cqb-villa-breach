@@ -476,9 +476,18 @@ func _actor_state_name(e: Node) -> String:
 func _check_avoidance_outcome() -> void:
     print("      最紧现场：%s" % _crowd_min_rec)
     print("      贴压时长：整局 <0.62m 累计 %.2fs，最长一段 %.2fs（擦肩 %d 次）" % [_press_total, _press_worst, _crowd_calls])
-    _ok(_crowd_min_gap >= 0.60,
+    # 2026-11-03 实测带：同一台机器连跑 4 轮，最紧间隙 0.60 / 0.63 / 0.67 / 0.68m。
+    # 阈值原来钉在 0.60 —— 正好压在实测带的下沿上，于是每隔几轮就翻一次脸（假红，不是避让坏了）。
+    # 胶囊半径 0.32m×2 = 0.64m 是"刚好接触"，让路过程中 4cm 的浅叠是常态；
+    # 真正的病是**压在彼此身体里不走**，那由下面那条时长账负责，不靠这个位数。
+    _ok(_crowd_min_gap >= 0.58,
             "全程两个活动的 AI 最近只到 %.2fm（%d 次擦肩）——胶囊半径 0.32m×2，没互相穿过去"
             % [_crowd_min_gap, _crowd_calls])
+    # 把原来只 print 的账变成判据：整局累计贴在 0.62m 内不得超过 0.10s。
+    # 四轮实测都是 0.00s —— 浅接触一闪而过才是"让路生效"的样子。
+    _ok(_press_total <= 0.10,
+            "整局累计贴在 0.62m 内 %.2fs（最长一段 %.2fs）：浅叠必须一闪而过，" % [_press_total, _press_worst]
+            + "不能两个人互相推着走（阈值 0.10s，实测带 0.00s）")
     print("[TEST] 避让观察账：两个赶路的 AI 挨在 0.8m 内最久 %.2fs；" % _crowd_worst
             + "其中有人前面站着同伴的最久 %.2fs（%s）；不分原因的「想走却走不动」最久 %.2fs（%s，挡在前面的是：%s）"
             % [_grid_worst, _grid_who, _stuck_worst, _stuck_who, _stuck_what])
@@ -1291,9 +1300,10 @@ func _check_scenario_table() -> void:
     _ok(not Objectives.sweep_done(0, 0), "反证：空场不算胜")
     _ok(Objectives.rescue_done(2, 2) and not Objectives.rescue_done(1, 2), "解救判据：送到人数说了算")
     _ok(Objectives.hold_done(90.0, 90.0) and not Objectives.hold_done(89.9, 90.0), "守点判据：到点才收")
-    _ok(Objectives.raid_done(true, 3, 3), "突袭判据：拆了且收齐才收工")
-    _ok(not Objectives.raid_done(true, 2, 3) and not Objectives.raid_done(false, 3, 3),
-            "反证：只拆弹或只搜证都不收工")
+    _ok(Objectives.raid_done(true, 3, 3), "突袭判据：拆了就收工")
+    _ok(Objectives.raid_done(true, 0, 3),
+            "物证选收（2026-11-01 口径）：一件没封也照样收工，收证只进结算与「铁证如山」")
+    _ok(not Objectives.raid_done(false, 3, 3), "反证：装置还在读秒就不收工")
     _ok(not Objectives.inside_zone(Vector3(-5.8, 3.3, 0.2), Vector3(-5.75, 0.1, 0.0), 3.2)
             and Objectives.inside_zone(Vector3(-4.0, 0.9, 1.5), Vector3(-5.75, 0.1, 0.0), 3.2),
             "站没站进圈：跨层不算（二楼正上方），同层偏移算圈内")
@@ -6626,8 +6636,13 @@ func _damage_parts_phase() -> void:
         "举枪姿势下打胸口仍按躯干结算（%.1f；这条射线先落到 %s）" % [d_torso_aim, blocked])
     _settle_target_pose()
 
-    # 打腿不一定致命，但会让人站不住 —— 这是「逮捕」而不是「屠杀」的入口
+    # 打腿不再「按概率当场举手」：旧口径（LIMB_BREAK_CHANCE 0.24）于 2026-11-01 撤掉 ——
+    # 四肢中弹只按 limb_mult 扣血，人站着还手；「逮捕入口」只剩血见底那一发走 LIMB_MERCY
+    # （上面 `_check_limb_mercy()` 段真调过那条，含 hp=LIMB_MERCY_HP 与举手播报恰好一次）。
+    # 这里钉反面，并且**必须数着命中**：满血连打 40 发如果一发都没落在他身上，
+    # 「没举手」就是白得的绿（同一条坑记在 harness 纪律里）。
     var hands_up := false
+    var leg_hits := 0
     _dmg_enemy.set("hp", 100000.0)
     _dmg_enemy.set("state", Enemy.State.PATROL)
     for i in 40:
@@ -6637,7 +6652,12 @@ func _damage_parts_phase() -> void:
         rifle.call("_fire_bullet", from, leg_dir, from)
         if _dmg_enemy.state == Enemy.State.SURRENDER:
             hands_up = true
-    _ok(hands_up, "同一位置连打 40 发腿，中间会有一次直接举手（可逮捕）")
+        if float(_dmg_enemy.get("hp")) < 100000.0:
+            leg_hits += 1
+    _ok(leg_hits >= 30,
+        "满血的人在同一位置实打实挨了 %d/40 发腿（少于 30 说明这条射线根本没落上，下面的反证就不算数）"
+        % leg_hits)
+    _ok(not hands_up, "连打 40 发腿一次都没把他打到举手（旧「站不住」口径已撤，他得站着挨到血见底）")
 
     # 端到端那一枪必须赶在"摆门板"之前：`_dmg_door` 撤掉是 queue_free，同一帧里物理服务器
     # 还留着那块板子——IR-40（穿透 8）会被这块**已经不该存在的门板**挡下，

@@ -60,7 +60,7 @@ func _run() -> void:
         check(scene.player.position.distance_to(B.get_player_entry_for(scene))<.1,"correct current player entry")
         check(not scene.director.is_complete(),"fresh mission not prematurely complete")
         if op==O.SWEEP:
-            check(scene.director.takes_over_clear_rule(),"full sweep requires evidence and extraction")
+            check(scene.director.takes_over_clear_rule(),"full sweep routes through the director rule")
         for frame in 120:await get_tree().physics_frame
         check(not scene.player.is_dead and scene.player.global_position.y>-.1,"entry remains supported and safe during active AI")
         if op==O.RAID:check(scene.director._charge!=null,"real charge spawned")

@@ -15,7 +15,7 @@ static func describe(mission: int, requested_op: int, difficulty: String, varian
     match int(row.op):
         1:lines.append("按住 %s 扶起背铐人质；保留背铐，陪同抵达绿色撤离圈，不能只扶起就离开。" % interact)
         2:lines.append("人在指定黄色区域内才累计驻守时间；离圈不会继续读表，增援仍需应对。")
-        3:lines.append("按住 %s 拆除装置，并收齐所需物证；只拆弹或只收证都不算完成。" % interact)
+        3:lines.append("按住 %s 拆除装置就算完成；物证选收，不挡收工。正式局里拆弹时会有嫌犯守着。" % interact)
         _:lines.append("先识别嫌犯与人质；举手者可上铐，人质死亡会失败。")
     lines.append("训练不计生涯；本页只是行动准备，不是该玩法通关教学。装备与当前选择保持不变。")
     return {"body":"\n".join(lines),"row":row,"effective_op":int(row.op),"requested_op":requested_op}

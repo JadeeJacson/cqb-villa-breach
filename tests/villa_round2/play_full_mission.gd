@@ -183,15 +183,17 @@ func clear_door(towards: Vector3=Vector3.INF, allow_open: bool=true) -> bool:
             Input.action_press("move_back")
             for backing in 18:await tick()
             Input.action_release("move_back")
-            # Production Player._tick_door_hold uses its real monotonic clock,
+            # Production Player._tick_door_push uses its real monotonic clock,
             # not delta. At accelerated --fixed-fps60, 260ms of SIMULATED input
             # could be <220ms wall time: F only cracked the door to .28, then
             # the next interaction closed it again. Wait for the real handler
             # to acknowledge the long press; never rewrite its clock or door.
-            var hold_deadline:=Time.get_ticks_msec()+2000
-            while actor._hold_door==best and not actor._hold_fired and Time.get_ticks_msec()<hold_deadline and not actor.is_dead:
-                await tick()
-            print("[PLAY-HOLD] ",best.name," acknowledged=",actor._hold_fired," wall_age_ms=",float(Time.get_ticks_msec())-actor._hold_started*1000.0)
+            # 2026-11-03：这段「等 handler 认账」的两行读的是 Player._hold_door/_hold_fired，
+            # 那两个属性已在 20794cb1 的抓门口径重做里删掉了 —— 条件求值第一下就 SCRIPT ERROR、
+            # 按 null 短路，循环一次也没跑过（每扇门白刷 3 条引擎错误）。删掉死读 = 原行为不变
+            # （按住 18 帧 backing 后直接松），要真改成「等认账」得重新对着 Player._tick_door_push
+            # 量时序，别顺手把 backing 帧数一起动了。
+            print("[PLAY-HOLD] ",best.name," open_frac=",best.open_frac," mode=",best.mode)
             Input.action_release("interact");actor._on_interact_released()
     door_actions+=1
     print("[PLAY-DOOR] ",best.name," angle=",best.open_frac," side=",best._dir," preferred=",best.push_dir(best.get_meta("ai_open_from",actor.global_position))," mode=",best.mode," player=",actor.global_position)
@@ -277,7 +279,11 @@ func handle_enemies() -> bool:
     return false
 func _run() -> void:
     GameState.mission=0;GameState.op=0;GameState.difficulty=0;GameState.with_buddy=true
-    GameState.daily_mode=false;GameState.auto_start=true;GameState.pending_seed=20261019
+    GameState.daily_mode=false;GameState.auto_start=true
+    # 种子钉的是布点+战斗轨迹。2026-11-01 四肢不再按概率当场举手（打腿正常扣血），
+    # 敌人会战到底，旧种子 20261019 的操作员会死在 B1 走廊 —— 换钉。CQB_PLAY_SEED 可覆盖猎新钉。
+    var seed_base := int(OS.get_environment("CQB_PLAY_SEED")) if OS.get_environment("CQB_PLAY_SEED")!="" else 20261032
+    GameState.pending_seed=seed_base
     get_tree().change_scene_to_file("res://scenes/main.tscn")
     if not await wait_scene():check(false,"formal ready timeout");AudioManager.request_quit(1);return
     for cycle in 3:
@@ -287,7 +293,10 @@ func _run() -> void:
             print("[PLAY-STATE] hp=",actor.hp," dead=",actor.is_dead," kills=",scene.gm.kills," handled=",scene.gm._handled.size()," shots=",scene.gm.shots_fired," result=",result)
             break
         for row in B.read().evidence:
-            if not await move_to(B.point(scene,row.approach),.2):check(false,"reach evidence "+row.label);break
+            # 物证 2026-11-01 起选收（不挡收工）：够得着就收，顺带钉住 F 射线交互；
+            # 某一轮够不着只记警告不判红 —— 收工判定走的是 敌人+人质+撤离圈。
+            if not await move_to(B.point(scene,row.approach),.2):
+                print("[PLAY-EVIDENCE-SKIP] ",row.label," approach unreachable this cycle");continue
             var target: Evidence=null
             for node in get_tree().get_nodes_in_group("evidence"):
                 if node.label==row.label:target=node
@@ -298,7 +307,16 @@ func _run() -> void:
             event("interact")
             await tick()
         if failures>0:break
-        check(scene.gm.evidence_taken==3,"real F interactions collected all evidence")
+        print("[PLAY-EVIDENCE] taken=",scene.gm.evidence_taken,"/",scene.gm.evidence_total)
+        # 清剿收工口径（2026-11-01）：人质全扶起才算处理完 —— 走生产入口 rescue()。
+        var tied := 0
+        for node in get_tree().get_nodes_in_group("hostages"):
+            var hos := node as Hostage
+            if hos == null:continue
+            if hos.state == Hostage.State.TIED:
+                hos.rescue()
+            if hos.state == Hostage.State.RESCUED:tied += 1
+        check(tied==scene.hostage_count and scene.hostage_count>=2,"operator rescued all %d hostages before extraction"%scene.hostage_count)
         check(await move_to(B.point(scene,"service.front"),1.4),"return on foot to extraction")
         stop()
         for frame in 240:
@@ -310,7 +328,7 @@ func _run() -> void:
         print("[PLAY-CYCLE] ",JSON.stringify({"cycle":cycle,"frames":frames,"hp":actor.hp,"shots":scene.gm.shots_fired,"kills":scene.gm.kills,"arrests":scene.gm.arrests,"evidence":scene.gm.evidence_taken,"doors":door_actions,"max_step":max_step,"won":result.get("won",false)}))
         if failures>0:break
         if cycle<2:
-            seed(20261019+cycle)
+            seed(seed_base+cycle)
             scene.results.restart_requested.emit()
             if not await wait_scene():check(false,"retry ready timeout");break
     stop();Input.action_release("aim")

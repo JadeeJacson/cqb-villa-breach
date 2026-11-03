@@ -39,7 +39,8 @@ const UNSTUCK_GIVEUP := 2.2
 ## 整局统计：自救触发了几次、其中几次不得不放弃路径（回归测试读这两个数证明这套逻辑真在跑）
 static var unstuck_runs := 0
 static var nav_giveups := 0
-## 成就「断腿谈判术」：打四肢（腿/胳膊）逼降的人数——两条逼降路径（血见底留活口 + 断肢概率举手）都记
+## 成就「断腿谈判术」：打四肢（腿/胳膊）逼降的人数——2026-11-01 起只剩一条路径：
+## 血见底那一发落在四肢，留 LIMB_MERCY_HP 一丝血跪地举手（旧的「断肢按概率举手」已撤）
 static var limb_submits := 0
 
 # --- 类型参数表 ---
@@ -2867,8 +2868,8 @@ func _apply_flinch(delta: float) -> void:
     _rig.flinch_roll = _flinch_side
 
 
-## 打中四肢：伤害低，但人会站不住／不想打了 —— 这是"逮捕"而非"屠杀"的入口
-const LIMB_BREAK_CHANCE := 0.24
+## 「打腿=逼降」的旧口径已撤：四肢中弹按 limb_mult 正常结算伤害，
+## 只有血条见底那一发走 LIMB_MERCY 跪地举手（铐走他算逮捕的入口保留）。
 
 func take_damage(amount: float, is_head: bool, from_pos: Vector3, attacker: Node3D = null, part: String = "", impact: Dictionary = {}) -> void:
     if state == State.DEAD or amount <= 0.0 or not is_finite(amount):
@@ -2914,12 +2915,6 @@ func take_damage(amount: float, is_head: bool, from_pos: Vector3, attacker: Node
                 _surrender()
             return
         _die(is_head, part, impact, from_pos)
-        return
-
-    # 腿／胳膊中弹：伤不致命，但人会站不住直接举手
-    if part.begins_with("limb") and not out_of_fight() and randf() < LIMB_BREAK_CHANCE:
-        limb_submits += 1
-        _surrender()
         return
 
     # 中弹动作：往后（并朝射手那一侧）一顿，然后自己回正。举手/上铐的人身体归投降动作管，不再叠

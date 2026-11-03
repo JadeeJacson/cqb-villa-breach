@@ -303,9 +303,9 @@ func _check_table() -> void:
     _ok(Objectives.rescue_done(2, 2) and not Objectives.rescue_done(1, 2), "解救判据：送到人数说了算")
     _ok(not Objectives.rescue_done(0, 0), "反证：没人要送时解救不算胜")
     _ok(Objectives.hold_done(90.0, 90.0) and not Objectives.hold_done(89.9, 90.0), "守点判据：到点才收")
-    _ok(Objectives.raid_done(true, 3, 3), "突袭判据：拆了 + 收齐 = 收工")
-    _ok(not Objectives.raid_done(true, 2, 3), "反证：拆了弹但少一件物证不收工")
-    _ok(not Objectives.raid_done(false, 3, 3), "反证：收齐物证但装置还在读秒不收工")
+    _ok(Objectives.raid_done(true, 3, 3), "突袭判据：拆了就收工")
+    _ok(Objectives.raid_done(true, 0, 3), "反证口径更新：物证一件没收也收工（物证选收，2026-11-01）")
+    _ok(not Objectives.raid_done(false, 3, 3), "反证：装置还在读秒不收工")
     _ok(Objectives.is_complete(Objectives.HOLD, {"held": 90.0, "hold_seconds": 90.0}),
             "统一入口 is_complete 与各条判据一致")
     _ok(not Objectives.is_complete(7, {}), "未知玩法编号不判收工（match 落到默认分支）")
@@ -706,13 +706,14 @@ func _tick_raid() -> void:
         await get_tree().physics_frame
     _ok(absf(float(c.get("fuse_left")) - f_after) < 0.001, "拆完之后读秒停住（%.1f 不动）" % f_after)
     _ok(_explosion_seen == 0, "拆掉不该起爆（爆炸事件 %d 次）" % _explosion_seen)
-    # 收工还差物证：一件没收时不该判胜
+    # 收工只认拆弹：物证一件没收也不挡（物证选收，2026-11-01 口径）
     _director.defused = true
     _gm.evidence_taken = 0
     _gm.evidence_total = 3
-    _ok(not bool(_director.is_complete()), "反证：拆了弹但物证一件没收，不算收工")
-    _gm.evidence_taken = 3
-    _ok(bool(_director.is_complete()), "拆弹 + 三处物证收齐 → 突袭判据判收工")
+    _ok(bool(_director.is_complete()), "拆了弹就收工 —— 物证一件没收也不挡")
+    _director.defused = false
+    _ok(not bool(_director.is_complete()), "反证：装置没拆，物证收齐也不收工")
+    _director.defused = true
 
 
 func _tick_detonate() -> void:

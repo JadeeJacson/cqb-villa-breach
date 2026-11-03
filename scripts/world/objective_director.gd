@@ -27,6 +27,7 @@ var map_script = null
 var host: Node3D = null
 
 var evacuated := 0           # 解救：已经走到撤离点的人数
+var rescued := 0             # 已扶起的人质数（不分玩法都记：清剿收工要用人质账）
 var held := 0.0              # 守点：累计站圈秒数
 var defused := false         # 突袭：装置拆掉了
 var _exfil_orders := 0       # 割带后被派去撤离的人质数
@@ -96,6 +97,7 @@ func snapshot() -> Dictionary:
         "handled": _gi("_handled"),
         "enemy_total": _gi("enemy_total"),
         "evacuated": evacuated,
+        "rescued": rescued,
         "hostage_total": _gi("hostage_total"),
         "held": held,
         "hold_seconds": float(row.get("hold_seconds", 0.0)),
@@ -124,8 +126,18 @@ func is_complete() -> bool:
     if bool(row.get("villa_extraction",false)):
         var actor:=get_tree().get_first_node_in_group("player") as Node3D
         var zone: Dictionary=row.exfil
-        return actor!=null and Objectives.sweep_done(_gi("_handled"),_gi("enemy_total")) and _gi("evidence_taken")>=_gi("evidence_total") and Objectives.inside_zone(actor.global_position,zone.center,zone.radius,GameState.mission)
+        # 清剿收工（制作人 2026-11-01 口径）：敌人全处理 + 人质全扶起 + 撤离圈站人。
+        # 物证不是必要条件 —— 选收的物证仍进结算与解锁，但不再是一道门。
+        return actor!=null and Objectives.sweep_done(_gi("_handled"),_gi("enemy_total")) \
+                and _hostages_done() \
+                and Objectives.inside_zone(actor.global_position,zone.center,zone.radius,GameState.mission)
     return Objectives.is_complete(op, snapshot())
+
+
+## 这局有人质才参与判定：全部扶起算处理完（死一个这局早就判负了）
+func _hostages_done() -> bool:
+    var tot := _gi("hostage_total")
+    return tot <= 0 or rescued >= tot
 
 
 # ============================================================
@@ -166,6 +178,7 @@ func _process(delta: float) -> void:
 # ============================================================
 
 func _on_hostage_rescued(hostage: Node) -> void:
+    rescued += 1
     if op != Objectives.RESCUE:
         return
     var z: Dictionary = row.get("exfil", {})
@@ -325,7 +338,11 @@ func _beam(at: Vector3, col: Color) -> void:
 ## （hud 用 split("　·　")，所以这里别换成半角空格，否则整行会挤进主目标那一栏。）
 func objective_line() -> String:
     if bool(row.get("villa_extraction",false)):
-        return "制服 %d/%d　·　物证 %d/%d　·　前院绿圈撤离" % [_gi("_handled"),_gi("enemy_total"),_gi("evidence_taken"),_gi("evidence_total")]
+        var line := "制服 %d/%d" % [_gi("_handled"),_gi("enemy_total")]
+        var tot := _gi("hostage_total")
+        if tot > 0:
+            line += "　·　人质 %d/%d" % [mini(rescued,tot), tot]
+        return line + "　·　前院绿圈撤离"
     match op:
         Objectives.RESCUE:
             var tied := _tied_hostages()
