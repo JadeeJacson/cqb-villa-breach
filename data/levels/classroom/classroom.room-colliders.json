@@ -1422,48 +1422,6 @@
     ]
    },
    {
-    "name": "DoorLeaf",
-    "kind": "static",
-    "center": [
-     1.2471,
-     1.0525,
-     -0.4183
-    ],
-    "size": [
-     0.1464,
-     2.079,
-     0.9309
-    ]
-   },
-   {
-    "name": "DoorVision",
-    "kind": "static",
-    "center": [
-     1.2476,
-     1.52,
-     -0.4183
-    ],
-    "size": [
-     0.0421,
-     0.624,
-     0.3039
-    ]
-   },
-   {
-    "name": "DoorVisionFrame",
-    "kind": "static",
-    "center": [
-     1.2566,
-     1.52,
-     -0.4191
-    ],
-    "size": [
-     0.0396,
-     0.664,
-     0.3432
-    ]
-   },
-   {
     "name": "BoardTrack",
     "kind": "static",
     "center": [
@@ -7320,48 +7278,6 @@
     ]
    },
    {
-    "name": "DoorLeaf.001",
-    "kind": "static",
-    "center": [
-     1.2471,
-     1.0525,
-     -0.4183
-    ],
-    "size": [
-     0.1464,
-     2.079,
-     0.9309
-    ]
-   },
-   {
-    "name": "DoorVision.001",
-    "kind": "static",
-    "center": [
-     1.2476,
-     1.52,
-     -0.4183
-    ],
-    "size": [
-     0.0421,
-     0.624,
-     0.3039
-    ]
-   },
-   {
-    "name": "DoorVisionFrame.001",
-    "kind": "static",
-    "center": [
-     1.2566,
-     1.52,
-     -0.4191
-    ],
-    "size": [
-     0.0396,
-     0.664,
-     0.3432
-    ]
-   },
-   {
     "name": "BoardTrack.001",
     "kind": "static",
     "center": [
@@ -10541,48 +10457,6 @@
      1.064,
      0.059,
      0.136
-    ]
-   },
-   {
-    "name": "DoorLeaf.002",
-    "kind": "static",
-    "center": [
-     1.2471,
-     1.0525,
-     -0.4183
-    ],
-    "size": [
-     0.1464,
-     2.079,
-     0.9309
-    ]
-   },
-   {
-    "name": "DoorVision.002",
-    "kind": "static",
-    "center": [
-     1.2476,
-     1.52,
-     -0.4183
-    ],
-    "size": [
-     0.0421,
-     0.624,
-     0.3039
-    ]
-   },
-   {
-    "name": "DoorVisionFrame.002",
-    "kind": "static",
-    "center": [
-     1.2566,
-     1.52,
-     -0.4191
-    ],
-    "size": [
-     0.0396,
-     0.664,
-     0.3432
     ]
    },
    {
