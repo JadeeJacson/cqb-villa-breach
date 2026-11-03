@@ -6149,11 +6149,11 @@
    "floor": "f3",
    "tier": "fixed",
    "position": [
-    9.535,
+    3.465,
     6.8,
-    9.985
+    5.785
    ],
-   "yaw_deg": 270,
+   "yaw_deg": 90,
    "params": {}
   },
   {
@@ -6163,11 +6163,11 @@
    "floor": "f3",
    "tier": "pushable",
    "position": [
-    8.67,
+    4.33,
     6.8,
-    9.985
+    5.785
    ],
-   "yaw_deg": 73.1,
+   "yaw_deg": 253.1,
    "params": {}
   },
   {
@@ -6220,11 +6220,11 @@
    "floor": "f3",
    "tier": "breakable",
    "position": [
-    9.551,
+    3.449,
     7.55,
-    10.166
+    5.604
    ],
-   "yaw_deg": 270.0,
+   "yaw_deg": 90.0,
    "params": {},
    "on": "office3a.desk_steel2"
   },
@@ -6265,11 +6265,11 @@
    "floor": "f3",
    "tier": "breakable",
    "position": [
-    9.516,
+    3.484,
     7.55,
-    9.758
+    6.012
    ],
-   "yaw_deg": 245.0,
+   "yaw_deg": 65.0,
    "params": {},
    "on": "office3a.desk_steel2"
   },
@@ -6310,7 +6310,7 @@
    "floor": "f3",
    "tier": "fixed",
    "position": [
-    3.995,
+    4.995,
     6.8,
     5.425
    ],
@@ -6339,11 +6339,11 @@
    "floor": "f3",
    "tier": "fixed",
    "position": [
-    5.635,
+    3.34,
     6.8,
-    5.34
+    9.035
    ],
-   "yaw_deg": 0,
+   "yaw_deg": 90,
    "params": {
     "loot": [
      [],
@@ -6364,9 +6364,9 @@
    "position": [
     3.265,
     6.8,
-    5.265
+    12.235
    ],
-   "yaw_deg": 0,
+   "yaw_deg": 180,
    "params": {}
   },
   {

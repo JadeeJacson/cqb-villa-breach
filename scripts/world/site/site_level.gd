@@ -13,6 +13,13 @@ extends Node3D
 ## build() 只做同步构建；烘焙单独 bake_nav() + await wait_nav_ready()，与 LevelBuilder 的
 ## build / bake_nav 分工一致 —— 调用方必须在刷怪 / 路径查询前等导航就绪。
 ## 本装配器不接默认入口、不刷怪、不动存档；任务接线是后续切片的事。
+##
+## 连通性契约靠 NavigationLink3D 兜底：level.json 的每个 portal 与 geometry 的每段楼梯
+## 都生成一条双向链接。原因（2026-11-03 实测）：运行时烘焙在 1.0~1.2m 门洞处的
+## 多边形链接是临界状态——几何汤任何改动都可能让某处门槛的链接翻转（电视台楼梯
+## 改梯道后，o_stair2 链接断开、整个 2F 与楼梯间骨架脱钩，烘焙自检却全绿）。
+## 数据里声明的连通（portals / stairs）本就是契约，用链接显式兑现，不赌烘焙运气；
+## 开阔区域的移动仍走烘焙网格。
 
 const SampleBuilder = preload("res://scripts/world/level_sample_builder.gd")
 
@@ -79,6 +86,7 @@ func build(map_dir: String) -> Dictionary:
     var geo_counts := builder.build(geometry_data)
     var prop_counts := props_builder.build(props_data)
     var door_counts := doors_builder.build(geometry_data.get("doors", []))
+    var link_count := _build_nav_links()
     summary = {
         "ok": true, "map_key": map_key,
         "floors": level_data.get("floors", []).size(),
@@ -87,8 +95,56 @@ func build(map_dir: String) -> Dictionary:
         "windows": geo_counts.windows, "stairs": geo_counts.stairs,
         "doors": door_counts.doors, "locked_doors": door_counts.locked,
         "props": prop_counts.total, "props_failed": prop_counts.failed,
+        "nav_links": link_count,
     }
     return summary
+
+
+## 数据声明的每条连通都兑现为一条 NavigationLink3D（见文件头「连通性契约」）。
+## portal 的 start/end 本就在门洞两侧 0.6m，直接用作链接端点；楼梯端点取梯道
+## 两端内缩 0.3m 的中点（落在梯面网格上）。链接挂在本节点下（不进烘焙）。
+func _build_nav_links() -> int:
+    var holder := Node3D.new()
+    holder.name = "NavLinks"
+    add_child(holder)
+    var count := 0
+    for p in level_data.get("portals", []):
+        var l := NavigationLink3D.new()
+        l.name = "link_" + str(p.get("id", count))
+        l.start_position = Vector3(p.start[0], p.start[1], p.start[2])
+        l.end_position = Vector3(p.end[0], p.end[1], p.end[2])
+        l.bidirectional = bool(p.get("bidirectional", true))
+        holder.add_child(l)
+        count += 1
+    for s in geometry_data.get("stairs", []):
+        var run: Array = s.get("run", [])
+        if run.size() != 4:
+            continue
+        var cx := (float(run[0]) + float(run[1])) * 0.5
+        var cz := (float(run[2]) + float(run[3])) * 0.5
+        var low := Vector3(cx, float(s.get("y0", 0.0)), cz)
+        var high := Vector3(cx, float(s.get("y1", 0.0)), cz)
+        match str(s.get("ascend", "-z")):
+            "-z":
+                low.z = float(run[3]) - 0.3
+                high.z = float(run[2]) + 0.3
+            "+z":
+                low.z = float(run[2]) + 0.3
+                high.z = float(run[3]) - 0.3
+            "-x":
+                low.x = float(run[1]) - 0.3
+                high.x = float(run[0]) + 0.3
+            "+x":
+                low.x = float(run[0]) + 0.3
+                high.x = float(run[1]) - 0.3
+        var l := NavigationLink3D.new()
+        l.name = "link_" + str(s.get("id", count))
+        l.start_position = low
+        l.end_position = high
+        l.bidirectional = true
+        holder.add_child(l)
+        count += 1
+    return count
 
 
 ## 启动异步烘焙（on_thread=true）。调用方随后必须 await wait_nav_ready() 再做路径查询。

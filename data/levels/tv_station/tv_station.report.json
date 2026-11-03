@@ -7,7 +7,7 @@
   "doors": 23,
   "stairs": 3,
   "windows": 29,
-  "wall_boxes": 184,
+  "wall_boxes": 183,
   "slab_boxes": 40,
   "unique_ids": true,
   "props": 584,
@@ -23,11 +23,11 @@
      "islands": []
     },
     "f3": {
-     "walkable_m2": 385.3,
+     "walkable_m2": 385.8,
      "islands": []
     },
     "f4": {
-     "walkable_m2": 526.7,
+     "walkable_m2": 527.8,
      "islands": []
     }
    },
