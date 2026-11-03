@@ -114,6 +114,17 @@ func _run() -> void:
     check(AudioManager._ui_player.stream != null, "empty group still falls back")
     AudioManager.stop_all()
 
+    # ---------- ④b 响度增益表覆盖（P4-5）：每组有 trim、无孤儿、值在合理带 ----------
+    # 响度数值本身由 tools/measure_voice_loudness.py 对表（ffmpeg 实测），这里守结构。
+    var trims: Dictionary = AudioManager.VOICE_GROUP_TRIM_DB
+    for g: String in groups.keys():
+        check(trims.has(g), "loudness trim covers group " + g)
+        if trims.has(g):
+            var t := float(trims[g])
+            check(t >= -16.0 and t <= 0.0, "trim in sane band for " + g)
+    for g: String in trims.keys():
+        check(groups.has(g), "no orphan loudness trim " + g)
+
     # ---------- ⑤ 2D 语音池：台词不能全挤在一个播放器上 ----------
     check(AudioManager._voice_players.size() == AudioManager.VOICE_POOL, "2D voice pool has VOICE_POOL players")
     var ids := {}

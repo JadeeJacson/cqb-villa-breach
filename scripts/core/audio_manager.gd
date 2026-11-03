@@ -10,10 +10,31 @@ const SAMPLE_RATE := 44100
 ## 语音包目录。里面每条文件叫「<分组>_<两位编号>.mp3」，例如 rifle_engage_01.mp3。
 const VOICE_DIR := "res://assets/voice"
 
-## 真人台词比合成音响：TTS 峰值接近满刻度，而合成音是 0.2~0.4 振幅的小 beep。
-## 这里统一压 8dB 再叠调用点自己的音量，混音才和原来的合成音在一个量级。
-## 实机听感要改，只动这一个数。
+## 语音出声音量 = 调用点 vol_db + 本组 trim（_voice_trim_db）。
+## VOICE_TRIM_DB 是没有分组数据时的兜底值（-8dB），分组值见下表。
+## 沿革与实测（2026-11-03 ffmpeg loudnorm 全量 155 条）：旧注释称「TTS 峰值
+## 接近满刻度」与实测不符（真峰值均值 -5.73 dBTP）；真正的离散在**组间响度**：
+## 组均值 -27.0（marksman_engage）～ -19.0 LUFS（player_threat），极差 8 LU，
+## 一刀切 trim 把本就轻的狙击手又压 8dB。下表按目标 -23 LUFS 逐组配平
+## （trim = -8 + (-23 - 组均值)），全组出声响度齐到 ±1 LU 内、整体均值与旧版
+## 基本持平；目标值与组间角色差（如 marksman 是否保留远感）待实机定档。
+## 重测工具：tools/measure_voice_loudness.py（新文件入库后跑它对表）。
 const VOICE_TRIM_DB := -8.0
+const VOICE_GROUP_TRIM_DB := {
+    "buddy_ack": -7.2, "buddy_contact": -8.5, "buddy_down": -8.2,
+    "buddy_engage": -10.0, "buddy_hold": -7.4, "buddy_hurt": -8.2,
+    "enemy_threat": -10.7, "hostage_calm": -9.3, "hostage_hurt": -8.5,
+    "marksman_engage": -4.0, "marksman_flush": -4.9, "marksman_mandown": -4.4,
+    "player_order": -10.1, "player_report": -11.6, "player_threat": -12.0,
+    "rifle_confirmed": -10.7, "rifle_engage": -9.8, "rifle_flank": -10.2,
+    "rifle_flush": -10.8, "rifle_mandown": -8.2, "rifle_reengage": -10.2,
+    "rifle_reload": -10.5, "rifle_surrender": -10.6, "rifle_suspect": -8.1,
+    "rush_engage": -8.7, "rush_flush": -9.0, "rush_mandown": -7.4,
+}
+
+
+func _voice_trim_db(group: String) -> float:
+    return float(VOICE_GROUP_TRIM_DB.get(group, VOICE_TRIM_DB))
 
 ## 2D 语音播放器池大小：台词比音效长，共用一个播放器会被互相掐断，
 ## 池子让「主角报点」和「队友回应」能叠着说。
@@ -349,7 +370,7 @@ func _emit_voice_3d(job: Dictionary) -> void:
     var s := voice_stream(String(job["group"]))
     if s == null:
         return
-    _play_3d_stream(s, job["pos"], float(job["vol_db"]) + VOICE_TRIM_DB, 1.0, float(job["max_dist"]))
+    _play_3d_stream(s, job["pos"], float(job["vol_db"]) + _voice_trim_db(String(job["group"])), 1.0, float(job["max_dist"]))
     VoiceDirector.note_playing(_voice_now(), s.get_length())
 
 
@@ -359,7 +380,7 @@ func _emit_voice_2d(job: Dictionary) -> void:
         return
     var p := _take_voice_player()
     p.stream = s
-    p.volume_db = float(job["vol_db"]) + VOICE_TRIM_DB
+    p.volume_db = float(job["vol_db"]) + _voice_trim_db(String(job["group"]))
     p.pitch_scale = 1.0
     p.play()
     _remember_playback(p)
