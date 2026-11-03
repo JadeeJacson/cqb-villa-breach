@@ -1,0 +1,159 @@
+class_name SiteLevel
+extends Node3D
+## site 关卡装配器：把一个 site 数据目录（<map_key>.level/geometry/props.json）建成完整场景：
+## 几何（site_level_builder）+ 门（site_level_doors，走 CQB 的 Door）+ 摆件（site_level_props，
+## 走摆件库 PropCatalog）+ 导航区。只读数据契约，不 import 生成器内部（见 procedural-city
+## docs/WORKFLOW.md 第 3 节）。
+##
+## 导航的做法（本仓库的新切片口径，与 LevelSampleBuilder 一致）：
+##   - NavigationRegion3D 在赋 mesh / 进地图之前先 configure_navigation_region（仅本区同步迭代）；
+##   - agent / cell 参数逐字取 level.json 的 profile（生成端导航自检用的就是同一套数）；
+##   - 只解析碰撞层 1 的静态体；结构与摆件挂在导航区下参与烘焙，门挂在本节点直下、不进烘焙
+##     （与 LevelBuilder 同例：关着的门不堵导航）。
+## build() 只做同步构建；烘焙单独 bake_nav() + await wait_nav_ready()，与 LevelBuilder 的
+## build / bake_nav 分工一致 —— 调用方必须在刷怪 / 路径查询前等导航就绪。
+## 本装配器不接默认入口、不刷怪、不动存档；任务接线是后续切片的事。
+
+const SampleBuilder = preload("res://scripts/world/level_sample_builder.gd")
+
+var level_data: Dictionary = {}
+var geometry_data: Dictionary = {}
+var props_data: Dictionary = {}
+var nav_region: NavigationRegion3D = null
+var builder: SiteLevelBuilder = null
+var props_builder: SiteLevelProps = null
+var doors_builder: SiteLevelDoors = null
+var summary: Dictionary = {}
+
+## map_dir 形如 res://data/levels/tv_station（目录内含 <map_key>.level.json 等四件数据）。
+## 调用时本节点应已进树（导航地图的 cell 对齐需要 World3D）。返回 summary（含 ok 标志）。
+func build(map_dir: String) -> Dictionary:
+    summary = {"ok": false}
+    var dir := map_dir.trim_suffix("/")
+    var level_name := _find_file(dir, ".level.json")
+    if level_name.is_empty():
+        push_error("SiteLevel: %s 下找不到 *.level.json" % dir)
+        return summary
+    var map_key := level_name.trim_suffix(".level.json")
+    level_data = _read_json(dir + "/" + level_name)
+    geometry_data = _read_json(dir + "/" + map_key + ".geometry.json")
+    props_data = _read_json(dir + "/" + map_key + ".props.json")
+    if level_data.is_empty() or geometry_data.is_empty() or props_data.is_empty():
+        push_error("SiteLevel: %s 数据不完整" % dir)
+        return summary
+
+    var profile: Dictionary = level_data.get("profile", {})
+    nav_region = NavigationRegion3D.new()
+    nav_region.name = "NavRegion"
+    var mesh := NavigationMesh.new()
+    mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
+    mesh.geometry_collision_mask = 1
+    mesh.geometry_source_geometry_mode = NavigationMesh.SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
+    mesh.cell_size = float(profile.get("cell_size", 0.1))
+    mesh.cell_height = float(profile.get("cell_height", 0.05))
+    mesh.agent_radius = float(profile.get("nav_radius", 0.375))
+    mesh.agent_height = float(profile.get("nav_height", 1.8))
+    mesh.agent_max_climb = float(profile.get("max_climb", 0.25))
+    mesh.agent_max_slope = float(profile.get("max_slope", 40.0))
+    # 赋 mesh / 进地图之前配置（LevelSampleBuilder 的新切片边界，不许事后改开关伪装修复）
+    SampleBuilder.configure_navigation_region(nav_region)
+    nav_region.navigation_mesh = mesh
+
+    builder = SiteLevelBuilder.new()
+    builder.name = "Geometry"
+    nav_region.add_child(builder)
+    props_builder = SiteLevelProps.new()
+    props_builder.name = "Props"
+    nav_region.add_child(props_builder)
+    add_child(nav_region)
+    set_meta("nav_region", nav_region)
+    if is_inside_tree():
+        var map := get_world_3d().navigation_map
+        NavigationServer3D.map_set_cell_size(map, mesh.cell_size)
+        NavigationServer3D.map_set_cell_height(map, mesh.cell_height)
+
+    doors_builder = SiteLevelDoors.new()
+    doors_builder.name = "Doors"
+    add_child(doors_builder)
+
+    var geo_counts := builder.build(geometry_data)
+    var prop_counts := props_builder.build(props_data)
+    var door_counts := doors_builder.build(geometry_data.get("doors", []))
+    summary = {
+        "ok": true, "map_key": map_key,
+        "floors": level_data.get("floors", []).size(),
+        "rooms": level_data.get("rooms", []).size(),
+        "walls": geo_counts.walls, "slabs": geo_counts.slabs,
+        "windows": geo_counts.windows, "stairs": geo_counts.stairs,
+        "doors": door_counts.doors, "locked_doors": door_counts.locked,
+        "props": prop_counts.total, "props_failed": prop_counts.failed,
+    }
+    return summary
+
+
+## 启动异步烘焙（on_thread=true）。调用方随后必须 await wait_nav_ready() 再做路径查询。
+func bake_nav() -> void:
+    if nav_region == null:
+        return
+    nav_region.set_meta("nav_iter0", NavigationServer3D.map_get_iteration_id(get_world_3d().navigation_map))
+    nav_region.bake_navigation_mesh(true)
+
+
+## 等导航地图把烘焙结果同步进去（区域登记与地图迭代不在同一帧完成，就绪后再稳几帧）。
+## 超时返回 false 并记错，不把「没等到」当通过。
+func wait_nav_ready(max_frames := 3600, settle_frames := 4) -> bool:
+    if nav_region == null:
+        return false
+    var map := get_world_3d().navigation_map
+    var iter0: int = nav_region.get_meta("nav_iter0", 0)
+    for i in max_frames:
+        await get_tree().physics_frame
+        if nav_region.is_baking():
+            continue
+        if NavigationServer3D.map_get_iteration_id(map) > iter0 \
+                and not NavigationServer3D.map_get_regions(map).is_empty() \
+                and nav_region.navigation_mesh.get_polygon_count() > 0:
+            for j in settle_frames:
+                await get_tree().physics_frame
+            return true
+    push_error("SiteLevel: 导航烘焙 %d 帧内未就绪" % max_frames)
+    return false
+
+
+## 导航路径（端点先吸附到导航面，锚点 y 是地面标高而导航面略高，直接查会得到空路径）。
+func nav_path(from: Vector3, to: Vector3) -> PackedVector3Array:
+    var map := get_world_3d().navigation_map
+    var a := NavigationServer3D.map_get_closest_point(map, from)
+    var b := NavigationServer3D.map_get_closest_point(map, to)
+    return NavigationServer3D.map_get_path(map, a, b, true)
+
+
+## 路径是否真正到达目标：终点与目标的水平距离 ≤ tol 且同层（标高差 ≤ max_vertical）。
+## 锚点 y 是楼面标高、导航面至多高出一个台阶量级，标高差跨层即 ≥3.4，
+## 只看水平距离会把「正下方那层」误判为到达（实测踩过），故加标高闸。
+static func reaches(p: PackedVector3Array, to: Vector3, tol := 0.6, max_vertical := 1.2) -> bool:
+    if p.size() < 2:
+        return false
+    var e := p[p.size() - 1]
+    return Vector2(e.x - to.x, e.z - to.z).length() <= tol and absf(e.y - to.y) <= max_vertical
+
+
+func _find_file(dir: String, suffix: String) -> String:
+    var da := DirAccess.open(dir)
+    if da == null:
+        return ""
+    for f in da.get_files():
+        if f.ends_with(suffix):
+            return f
+    return ""
+
+
+func _read_json(path: String) -> Dictionary:
+    if not FileAccess.file_exists(path):
+        push_error("SiteLevel: 缺文件 %s" % path)
+        return {}
+    var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+    if not parsed is Dictionary:
+        push_error("SiteLevel: %s 不是 JSON 对象" % path)
+        return {}
+    return parsed
