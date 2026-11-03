@@ -3,8 +3,10 @@ extends Node
 ## 建成完整场景，断言几何 / 门 / 摆件计数与数据文件一致，并烘焙导航、逐条验 level.json
 ## 的 routes 在导航上真实可达。
 ## 历史教训（均已修复，留档防再犯）：① 生成端初版楼梯同梯道续行，s_main 的洞口护栏
-## 正横在 s_23 梯脚上，机房/楼顶路线物理不可达——生成端已改交替梯道（procedural-city
-## 109cf4c）。② 烘焙在门洞处的临界链接曾因几何汤改动翻转、令 2F 整体脱钩——装配器
+## 正横在 s_23 梯脚上，机房/楼顶路线物理不可达——生成端先改交替梯道（procedural-city
+## 109cf4c）；2026-11-03 又查出 s_3r 反向叠跑与 s_23 在井道交叉、把 s_23 顶部净高
+## 压到 0.15m（导航靠链接跳过楼梯、测不出来），终局改三段同向叠跑（bcc491c），
+## 本冒烟自此带楼梯净高常驻检查。② 烘焙在门洞处的临界链接曾因几何汤改动翻转、令 2F 整体脱钩——装配器
 ## 现以 NavigationLink3D 兑现 portals/stairs 的连通契约（见 site_level.gd 文件头）。
 ## 跑法：godot --headless --path . res://tests/site_tv_build_smoke.tscn
 ## 完成标记行：site_tv_build_smoke: DONE checks=<n> fails=<n>；退出码 0 = 全过。
@@ -89,6 +91,33 @@ func run() -> void:
                 var p := level.nav_path(anchors[r.from], anchors[r.to])
                 var ok := SiteLevel.reaches(p, anchors[r.to])
                 _check(ok, "路线 %s 不可达（%s → %s，路径点 %d）" % [r.id, r.from, r.to, p.size()])
+            # 楼梯净高常驻检查：沿每段梯的爬升线逐点向上打射线（mask 1 结构层），
+            # 脚底按 run/y0/y1 线性插值；净高 <1.85m（1.8m 胶囊 + 余量）即判失败。
+            for i in 2:
+                await get_tree().physics_frame
+            var space := level.get_world_3d().direct_space_state
+            for st in geometry_data.get("stairs", []):
+                var run: Array = st.run
+                var asc: String = st.ascend
+                var y0 := float(st.y0)
+                var rise := float(st.y1) - y0
+                var worst := 99.0
+                for k in 13:
+                    var from_low := lerpf(0.04, 0.96, float(k) / 12.0)
+                    var feet := y0 + from_low * rise
+                    var pos := Vector3((float(run[0]) + float(run[1])) * 0.5, feet + 0.05,
+                        (float(run[2]) + float(run[3])) * 0.5)
+                    if asc.ends_with("z"):
+                        var len_z := float(run[3]) - float(run[2])
+                        pos.z = float(run[3]) - from_low * len_z if asc == "-z" else float(run[2]) + from_low * len_z
+                    else:
+                        var len_x := float(run[1]) - float(run[0])
+                        pos.x = float(run[1]) - from_low * len_x if asc == "-x" else float(run[0]) + from_low * len_x
+                    var hit := space.intersect_ray(
+                        PhysicsRayQueryParameters3D.create(pos, pos + Vector3.UP * 2.4, 1))
+                    if not hit.is_empty():
+                        worst = minf(worst, float(hit.position.y) - feet)
+                _check(worst >= 1.85, "楼梯 %s 净高不足（最低 %.2fm < 1.85m）" % [st.id, worst])
     else:
         _check(false, "build 失败，跳过导航与路线检查")
 
