@@ -25,6 +25,7 @@ func run() -> void:
     check(GameState.gun_choices(0).size() == 7 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2, "all guns available without career unlock")
     check(GameState.gun_id(0) == "ak", "default remains the actual AK")
     _check_migration()
+    _check_cold_load_attachments()
     var routes := {
         "ak": "res://scripts/fps/ak/fps_ak_v4_view.gd",
         "ar15": "res://scripts/fps/ar/fps_ar_view.gd",
@@ -62,6 +63,43 @@ func _check_migration() -> void:
     check(GameState.loadout_guns[0] == "ar15", "new true AR is not migrated twice")
     GameState.loadout_guns = keep_guns
     GameState.gun_attachments = keep_attachments
+    GameState.save_settings()
+
+
+func _check_cold_load_attachments() -> void:
+    # F1 回归（2026-11-03）：_load_settings 里 per-gun 配件清洗曾排在 career
+    # 赋值之前，冷启动时 is_unlocked 读默认空档，已解锁玩家的满配会被清掉。
+    var keep_guns: Array[String] = GameState.loadout_guns.duplicate()
+    var keep_attachments: Dictionary = GameState.gun_attachments.duplicate(true)
+    var keep_career: Dictionary = GameState.career.duplicate(true)
+    var cfg := ConfigFile.new()
+    cfg.set_value("progress", "career", {"unlocked": {"suppressor": true, "scope": true}})
+    cfg.set_value("loadout", "gun_attachments", {"ak": {"suppressor": true, "optic": 1, "flashlight": true}})
+    cfg.set_value("loadout", "id_version", 1)
+    cfg.set_value("mission", "id_version", 1)
+    cfg.save(GameState.SETTINGS_PATH)
+    GameState.career = {"unlocked": {}}
+    GameState.gun_attachments = {}
+    GameState._load_settings()
+    var row: Dictionary = GameState.gun_attachments.get("ak", {})
+    check(bool(row.get("suppressor", false)) and int(row.get("optic", 0)) == 1,
+        "cold load keeps unlocked per-gun attachments (F1)")
+    # 反向钉：没解锁的存档仍须被收回（清洗的防手改目的不能丢）
+    var cfg2 := ConfigFile.new()
+    cfg2.set_value("progress", "career", {"unlocked": {}})
+    cfg2.set_value("loadout", "gun_attachments", {"ak": {"suppressor": true, "optic": 1}})
+    cfg2.set_value("loadout", "id_version", 1)
+    cfg2.set_value("mission", "id_version", 1)
+    cfg2.save(GameState.SETTINGS_PATH)
+    GameState.career = {"unlocked": {}}
+    GameState.gun_attachments = {}
+    GameState._load_settings()
+    var row2: Dictionary = GameState.gun_attachments.get("ak", {})
+    check(not bool(row2.get("suppressor", false)) and int(row2.get("optic", 0)) == 0,
+        "cold load still revokes locked per-gun attachments")
+    GameState.loadout_guns = keep_guns
+    GameState.gun_attachments = keep_attachments
+    GameState.career = keep_career
     GameState.save_settings()
 
 

@@ -524,6 +524,11 @@ func _load_settings() -> void:
         blood_level = clampi(int(cfg.get_value("video", "blood_level", blood_level)), 0, 2)
         best_scores = cfg.get_value("progress", "best_scores", {})
         records = cfg.get_value("progress", "records", [])
+        # career 必须在任何 is_unlocked() 清洗之前就位：它是解锁判定的数据源。
+        # 原先它排在函数尾部（旧全局字段的复查在它之后、没事），而 D3 每枪配件
+        # 的清洗在 loadout 段就调 is_unlocked —— 冷启动时 career 还是默认空档，
+        # 已解锁玩家的 per-gun 抑制器/倍镜会被静默清掉（2026-11-03 F1 修复）。
+        career = cfg.get_value("progress", "career", career)
         keybinds = cfg.get_value("input", "keybinds", {})
         crouch_toggle = cfg.get_value("input", "crouch_toggle", crouch_toggle)
         lean_toggle = cfg.get_value("input", "lean_toggle", lean_toggle)
@@ -612,7 +617,7 @@ func _load_settings() -> void:
                 migrated_attachments[new_id] = gun_attachments[old_id]
             gun_attachments = migrated_attachments
             cfg.set_value("loadout", "id_version", 1)
-        career = cfg.get_value("progress", "career", career)
+        # career 已在函数前段载入（见彼处注：is_unlocked 的数据源必须先行就位）。
         # 存档是手改得了的（user://settings.cfg 就是个明文文件）：
         # 没解锁的配件一律收回，否则"打出来"这条规则形同虚设
         if suppressor and not is_unlocked("suppressor"):
