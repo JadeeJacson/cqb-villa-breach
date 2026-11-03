@@ -2465,7 +2465,7 @@ func _check_gun_kit(p) -> void:
         for which in ["muzzle", "sight", "port"]:
             if not anch.has(which):
                 bad += " %s 缺锚点 %s" % [d.model_kind, which]
-    _ok(bad == "", "十一把枪的基础零件与三个锚点都登记得到" + bad)
+    _ok(bad == "", "十二把枪的基础零件与三个锚点都登记得到" + bad)
 
     # ③ 穿透阶梯：同口径的枪可以并列，不把排序稳定性误当契约。
     var pens: Array[float] = []
@@ -2473,8 +2473,8 @@ func _check_gun_kit(p) -> void:
         var d := WeaponData.make(String((e as Dictionary)["id"]))
         pens.append(float(d.penetration))
     pens.sort()
-    _ok(pens == [4.0, 6.0, 6.0, 8.0, 12.0, 12.0, 16.0, 34.0, 34.0, 34.0, 34.0],
-        "十一把枪的穿透多重集有序：" + str(pens))
+    _ok(pens == [4.0, 6.0, 6.0, 8.0, 12.0, 12.0, 16.0, 34.0, 34.0, 34.0, 34.0, 34.0],
+        "十二把枪的穿透多重集有序：" + str(pens))
     _ok(not Weapon.can_penetrate(12.0, "wood_door") and not Weapon.can_penetrate(16.0, "wood_door")
             and Weapon.can_penetrate(34.0, "wood_door"),
         "冲锋枪(12)与手枪(16)都穿不过松木门板(20)，步枪(34)穿得过 → 「想打门后的人就得把门打开」这句话是真的")
@@ -2491,8 +2491,8 @@ func _check_gun_kit(p) -> void:
         var d := WeaponData.make(String((e as Dictionary)["id"]))
         loudness.append(float(d.loudness))
     loudness.sort_custom(func(a: float, b: float) -> bool: return a > b)
-    _ok(loudness == [1.45, 1.1, 1.1, 1.0, 1.0, 1.0, 1.0, 0.85, 0.78, 0.78, 0.75],
-        "十一把枪裸响倍率多重集（基准 %dm）：%s" % [g, str(loudness)])
+    _ok(loudness == [1.45, 1.1, 1.1, 1.0, 1.0, 1.0, 1.0, 1.0, 0.85, 0.78, 0.78, 0.75],
+        "十二把枪裸响倍率多重集（基准 %dm）：%s" % [g, str(loudness)])
     var vk := WeaponData.make("vk9")
     var supp := s * float(vk.loudness)
     _ok(supp < 18.0, "VK-9 装抑制器后 %.1fm，比 AI 主动过来查的 18m 小 → 只惊动同一间房" % supp)
@@ -2608,8 +2608,8 @@ func _check_gun_select(p) -> void:
     _ok(GameState.gun_id(1) == "m870", "跨槽 id 仍被挡回该槽默认")
     GameState.loadout_guns = ["vk9", "m870", "p17"]
     _ok(GameState.gun_id(0) == "vk9", "没有任何生涯解锁标记也能直接选 VK-9")
-    _ok(GameState.gun_choices(0).size() == 6 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2,
-        "十一把枪全部进入候选圈（6/3/2）")
+    _ok(GameState.gun_choices(0).size() == 7 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2,
+        "十二把枪全部进入候选圈（7/3/2）")
     GameState.loadout_guns = keep
 
     var n := GameState.gun_choices(0).size()
@@ -5513,7 +5513,7 @@ func _check_less_lethal() -> void:
         var d := WeaponData.make(String((e as Dictionary)["id"]))
         if bool(d.less_lethal):
             tagged += String(d.id) + " "
-    _ok(tagged == "ir40 ", "十一把枪里只有 IR-40 挂低致命弹（挂上的：" + tagged + "）")
+    _ok(tagged == "ir40 ", "十二把枪里只有 IR-40 挂低致命弹（挂上的：" + tagged + "）")
 
     # 人质的致死规则：普通弹该多凶还是多凶，低致命弹在分流处就不该走到这里
     _ok(Hostage.would_die(-1.0, false) and Hostage.would_die(50.0, true),

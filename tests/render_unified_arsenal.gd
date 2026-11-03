@@ -29,7 +29,7 @@ func run() -> void:
     label.position = Vector2(22, 18)
     label.add_theme_font_size_override("font_size", 22)
     canvas.add_child(label)
-    for id in ["ak", "ar15", "vk9", "br01", "qbz", "cs01", "m490", "ir40", "p17"]:
+    for id in ["ak", "ar15", "vk9", "br01", "qbz", "scar_l", "cs01", "m490", "ir40", "p17"]:
         await _render_director(id)
     await _render_shotgun("m870")
     await _render_shotgun("m870_realism")

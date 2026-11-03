@@ -25,7 +25,7 @@ SPECS = {
     "fps_vk9": ("smg/verify_vk9_fps.tscn", 120, 97, r"\[VK9-FPS\] checks=(\d+) failed=(\d+)"),
     "fps_ar": ("ar/verify_ar_fps.tscn", 120, 97, r"\[AR-FPS\] checks=(\d+) failed=(\d+)"),
     "fps_cs01": ("cs01/verify_cs01_fps.tscn", 120, 97, r"\[CS01-FPS\] checks=(\d+) failed=(\d+)"),
-    "unified_arsenal": ("verify_unified_arsenal.tscn", 180, 45, r"UNIFIED_ARSENAL_DONE checks=(\d+) failed=(\d+)"),
+    "unified_arsenal": ("verify_unified_arsenal.tscn", 180, 48, r"UNIFIED_ARSENAL_DONE checks=(\d+) failed=(\d+)"),
     "m870_fps_arms": ("verify_m870_fps_arms.tscn", 120, 1000, r"M870_FPS_ARMS_DONE checks=(\d+) failed=(\d+)"),
     "m490_break": ("verify_m490_break.tscn", 60, 11, r"\[M490-BREAK\] checks=(\d+) failed=(\d+)"),
     "d3_attachments": ("verify_d3_attachments.tscn", 60, 16, r"\[D3-ATTACH\] checks=(\d+) failed=(\d+)"),

@@ -277,6 +277,7 @@ const CATALOG := [
     {"id": "vk9", "slot": SLOT_PRIMARY},
     {"id": "br01", "slot": SLOT_PRIMARY},
     {"id": "qbz", "slot": SLOT_PRIMARY},
+    {"id": "scar_l", "slot": SLOT_PRIMARY},
     {"id": "cs01", "slot": SLOT_PRIMARY},
     {"id": "m870", "slot": SLOT_BREACH},
     {"id": "m870_realism", "slot": SLOT_BREACH},
@@ -320,6 +321,8 @@ static func make(id: String) -> WeaponData:
             return make_br01()
         "qbz":
             return make_qbz()
+        "scar_l":
+            return make_scar_l()
         "cs01":
             return make_cs01()
         "m870":
@@ -413,4 +416,27 @@ static func make_qbz() -> WeaponData:
     w.spread_ads_deg = 0.42
     w.recoil_vert = 0.34
     w.recoil_horiz = 0.24
+    return w
+
+
+## SCAR-L：5.56 同档，短行程活塞那一路。取舍与 QBZ 正好反着来：
+## 射速照真实循环射速 625 RPM 钉，是全自动步枪里最慢的一把 → 爆发最低；
+## 换来的是每一发最稳（后坐比 AR 轻、ADS 散布比 AR 紧），中距离点射不飘。
+## 单发伤害与穿透不另开档：与 AR/AK 同为 27 / 34，步枪穿门穿石膏板那条规则不变。
+## 第一人称走 AK V4 视图（与 ak 同路，不进 AR 专属族）：scar_l_v1 素材是
+## NPC 级单文件世界模型（4104 tris、无 WPN 锚点与模块拆分），不满足 AR 视图的
+## 装配前置；它进枪表靠的是数据与路由，世界模型本体仍只作 NPC/实验室资产。
+static func make_scar_l() -> WeaponData:
+    var w := make_ar15()
+    w.id = "scar_l"
+    w.display_name = "SCAR-L RIFLE"
+    w.rpm = 625.0
+    w.damage = 27.0
+    w.mag_size = 30
+    w.reserve = 90
+    w.reload_time = 2.1
+    w.spread_hip_deg = 3.1
+    w.spread_ads_deg = 0.45
+    w.recoil_vert = 0.36
+    w.recoil_horiz = 0.25
     return w
