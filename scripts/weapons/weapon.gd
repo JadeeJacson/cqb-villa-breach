@@ -573,6 +573,10 @@ func start_reload() -> void:
     if data.model_kind == "knife":
         return
     if m870_managed:
+        # 成就「永远留一手」在 M870 系也要同口径计数（原先分流在计数之前，
+        # 用霰弹打空再装永远不计）：空管且不在装填中才算一次，与通用路径对齐。
+        if ammo_in_mag <= 0 and not is_reloading:
+            dry_reloads += 1
         if m870_reload_request.is_valid():m870_reload_request.call()
         return
     if is_reloading or ammo_in_mag >= data.mag_size or mags.is_empty():

@@ -89,8 +89,9 @@ func handle_input(event:InputEvent) -> bool:
                 wm.throw_changed.emit(kind,"prepare","")
             else:wm.throw_changed.emit(kind,"rejected","weapon_busy")
             return true
-    if event is InputEventKey and event.pressed and not event.echo:
-        if event.keycode==KEY_J:sm.request("inspect");return true
+    # 检视走统一 inspect_weapon 动作（原先硬编码 KEY_J，玩家改键对它无效——P4-2 F2）
+    if InputMap.has_action("inspect_weapon") and event.is_action_pressed("inspect_weapon"):
+        sm.request("inspect");return true
     return false
 func try_switch(index:int) -> bool:
     if not is_managed():return false

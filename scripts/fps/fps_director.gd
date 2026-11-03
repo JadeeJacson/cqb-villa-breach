@@ -520,7 +520,9 @@ func handle_input(event: InputEvent) -> bool:
     if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F9:
         set_gdq(not gdq_on)
         return true
-    if _is_knife() and InputMap.has_action("inspect_weapon") and event.is_action_pressed("inspect_weapon"):
+    # 检视对全部托管枪开放（原先只接匕首：状态机与各枪 profile 的 inspect
+    # 时长早就定义好了，生产输入没接通，其余 10 把枪按 I 无反应——P4-2 F2）。
+    if InputMap.has_action("inspect_weapon") and event.is_action_pressed("inspect_weapon"):
         sm.request(&"inspect")
         return true
     if event.is_action_pressed("fire"):
