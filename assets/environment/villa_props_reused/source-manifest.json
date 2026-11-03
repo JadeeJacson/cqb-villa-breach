@@ -1,6 +1,6 @@
 {
  "repository": "JadeeJacson/asset-library",
- "commit": "3c08c9983364bbe8e94d2ff17aaf6e9755685c22",
+ "commit": "b216aebeb2f9d3d091c12179a4537d8857cd6775",
  "policy": "byte-identical self-contained glTF reuse of catalog tier=breakable props; analytic box collision from catalog size; no external glTF dependencies",
  "files": [
   {
