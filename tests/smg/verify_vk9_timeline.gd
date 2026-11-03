@@ -1,0 +1,166 @@
+extends Node
+## VK-9 换弹时间轴推广验证（未注册套件，手动跑）：
+##   godot --headless --path . tests/smg/verify_vk9_timeline.tscn
+## ① 纯数据——采样对 SmgProfile 语义锚点的对齐/连续性（断言风格同 ar15 样板）；
+## ② 集成——真 Director + 真 SMG 视图（factory 注入 gun_id），弹药只在
+## mag_seat 落账一次、结束时弹匣归位；③ 共存——空 gun_id 视图保持存量路径。
+const Fixtures = preload("res://tests/verify_fps_director.gd")
+const Director = preload("res://scripts/fps/fps_director.gd")
+const View = preload("res://scripts/fps/smg/fps_smg_view.gd")
+const Profile = preload("res://scripts/fps/smg/fps_smg_profile.gd")
+const Timeline = preload("res://scripts/fps/smg/fps_vk9_reload_timeline.gd")
+const A = preload("res://scripts/fps/core/fps_state_machine.gd").Action
+var checks := 0
+var failures: Array[String] = []
+func check(ok: bool, text: String) -> void:
+    checks += 1
+    if not ok: failures.append(text); print("FAIL ", text)
+
+func data1():
+    var d = Fixtures.FakeData.new()
+    d.reload_time = 1.72; d.mag_size = 32; d.rpm = 1050.0
+    return d
+
+func make() -> Dictionary:
+    var r := {"wm":Fixtures.FakeWm.new(),"player":Fixtures.FakePlayer.new(),"rig":Fixtures.FakeRig.new(),"input":{}}
+    add_child(r.wm);add_child(r.player);add_child(r.rig)
+    for i in 3:
+        var w = Fixtures.FakeWeapon.new()
+        w.data.id = "vk9" if i == 0 else "p17"
+        w.data.view_family = "smg" if i == 0 else "pistol"
+        w.data.model_kind = "smg" if i == 0 else "pistol"
+        w.data.rpm = 1050.0; w.data.reload_time = 1.72; w.data.mag_size = 32
+        var full: Array[int] = [32, 32, 32]
+        w.mags = full
+        r.wm.add_child(w); r.wm.weapons.append(w)
+    r.weapon = r.wm.weapons[0]
+    r.d = Director.new(); r.wm.add_child(r.d)
+    r.d.input_source = func(key:String)->bool:return bool(r.input.get(key,false))
+    var factory := func():
+        var v = View.new(); v.use_v4 = true; v.optic_id = "sq01_frameless"; v.gun_id = "vk9"; return v
+    check(r.d.setup(r.wm, r.player, r.rig, factory), "setup real vk9 view")
+    r.d.set_gdq(false); r.d.set_process(false)
+    r.wm.director = r.d; r.d.on_weapon_changed(); r.view = r.d.view
+    return r
+
+func step(r: Dictionary, seconds: float, dt := 1.0/120.0) -> void:
+    for i in int(round(seconds/dt)):
+        r.d.tick(dt)
+        for w in r.wm.weapons: w._fire_cd = maxf(0, w._fire_cd - dt)
+
+func dispose(r: Dictionary) -> void:
+    r.wm.free(); r.player.free(); r.rig.free()
+
+func _ready() -> void:
+    t_data()
+    t_tac()
+    t_empty()
+    t_legacy_coexist()
+    print("[VK9-TIMELINE] checks=", checks, " failed=", failures.size())
+    get_tree().quit(1 if failures.size() > 0 else 0)
+
+## ① 纯数据：锚点对齐与连续性
+func t_data() -> void:
+    var prof := Profile.make(data1())
+    var tac: Dictionary = prof.reload_tac
+    var emp: Dictionary = prof.reload_empty
+    var markers: Dictionary = tac.markers
+    var dur := float(tac.dur)
+    var seat := float(markers.mag_seat)
+    var seated := Vector3(0, -0.045, -0.075)
+    var s0: Dictionary = Timeline.sample_reload(0.0, dur, markers, false, seated)
+    check(float(s0.present) == 0.0 and float(s0.grip_mag) == 0.0, "t=0 present/grip zero")
+    check((s0.mag_xf as Transform3D).origin.is_equal_approx(seated), "t=0 mag seated")
+    var s_end: Dictionary = Timeline.sample_reload(dur, dur, markers, false, seated)
+    check(float(s_end.present) == 0.0 and float(s_end.grip_mag) == 0.0, "t=dur present/grip zero")
+    check((s_end.mag_xf as Transform3D).origin.is_equal_approx(seated), "t=dur mag seated")
+    var pull_end := float(markers.mag_release) + Timeline.PULL_DUR
+    var sp: Dictionary = Timeline.sample_reload(pull_end - 0.001, dur, markers, false, seated)
+    check((sp.mag_xf as Transform3D).origin.distance_to(seated + Timeline.PULL * Timeline.PULL_DIST) < 0.004, "pull end == MagazineOut anchor")
+    var sc0: Dictionary = Timeline.sample_reload(pull_end, dur, markers, false, seated)
+    check(int(sc0.mag_mode) == 1 and float(sc0.carry_u) == 0.0, "carry arc starts exactly at pull end")
+    var sb: Dictionary = Timeline.sample_reload(seat - 0.002, dur, markers, false, seated)
+    check((sb.mag_xf as Transform3D).origin.distance_to(seated) < 0.012, "insert reaches seated at mag_seat")
+    var worst := 0.0
+    var t := 0.0
+    var prev_mode := -1
+    var prev_origin := Vector3.INF
+    var modes: Array[int] = []
+    while t <= dur:
+        var s: Dictionary = Timeline.sample_reload(t, dur, markers, false, seated)
+        check(float(s.present) >= 0.0 and float(s.present) <= 1.0, "present in range")
+        check(float(s.stroke) == 0.0, "tac has no charge stroke")
+        var mode := int(s.mag_mode)
+        if mode != prev_mode:
+            modes.append(mode); prev_mode = mode
+        if mode == 0:
+            var o := (s.mag_xf as Transform3D).origin
+            if prev_origin != Vector3.INF:
+                worst = maxf(worst, o.distance_to(prev_origin))
+            prev_origin = o
+        else:
+            prev_origin = Vector3.INF
+        t += 0.01
+    # 阈值标定同 cs01 口径：插入段峰值速度 ≈1.9 × (0.25/0.26) ≈ 1.83 m/s。
+    check(worst < 0.025, "weapon-space mag path continuous (worst step %.4f)" % worst)
+    check(modes == [0, 1, 2, 1, 0], "phase order weapon->carry->belt->carry->weapon %s" % str(modes))
+    var em: Dictionary = emp.markers
+    var edur := float(emp.dur)
+    var charge := float(em.charge_handle)
+    var sc: Dictionary = Timeline.sample_reload(charge, edur, em, true, seated)
+    check(float(sc.stroke) > 0.95, "empty: stroke peaks at charge_handle marker")
+    var se: Dictionary = Timeline.sample_reload(edur, edur, em, true, seated)
+    check(float(se.stroke) == 0.0 and float(se.grip_handle) == 0.0 and float(se.present) == 0.0, "empty: all weights zero at end")
+    check((se.mag_xf as Transform3D).origin.is_equal_approx(seated), "empty: mag seated at end")
+
+## ② 集成：战术换弹
+func t_tac() -> void:
+    var r := make()
+    step(r, 0.5)
+    check(r.view.use_timeline, "vk9 view uses timeline")
+    var markers: Dictionary = Profile.make(data1()).reload_tac.markers
+    var seat := float(markers.mag_seat)
+    var pull_end := float(markers.mag_release) + Timeline.PULL_DUR
+    r.weapon.ammo_in_mag = 7
+    check(r.d.sm.request(&"reload"), "vk9 tac reload accepted")
+    step(r, pull_end - 0.02)
+    var pulled := (r.view.magazine.transform.origin as Vector3).distance_to(r.view.mag_rest.origin)
+    check(pulled > 0.20, "mag physically pulled out (%.3f)" % pulled)
+    step(r, seat - pull_end - 0.08)
+    check(r.weapon.ammo_in_mag == 7 and r.weapon.finishes == 0, "no ammo commit before mag_seat")
+    step(r, 1.72 - seat + 0.45)
+    check(r.weapon.ammo_in_mag == 32 and r.weapon.finishes == 1, "seat commits exactly once")
+    check(r.view.magazine.transform.is_equal_approx(r.view.mag_rest) and r.view.magazine.visible, "reload finishes seated+visible")
+    check(r.view.solver_failures.is_empty(), "IK targets reachable " + str(r.view.solver_failures.slice(0, 1)))
+    dispose(r)
+
+## ② 集成：空仓换弹（拉机柄段）
+func t_empty() -> void:
+    var r := make()
+    step(r, 0.5)
+    r.weapon.ammo_in_mag = 0
+    check(r.d.sm.request(&"reload"), "vk9 empty reload accepted")
+    var em: Dictionary = Profile.make(data1()).reload_empty.markers
+    var charge := float(em.charge_handle)
+    step(r, charge - 0.12)
+    check(not r.view.handle.position.is_equal_approx(r.view.handle_rest), "charge handle stroked during empty reload")
+    step(r, 0.85)
+    check(r.weapon.finishes == 1, "empty reload commits once")
+    check(r.view.handle.position.is_equal_approx(r.view.handle_rest), "charge handle returned at end")
+    check(r.view.magazine.transform.is_equal_approx(r.view.mag_rest), "empty reload finishes seated")
+    check(r.view.solver_failures.is_empty(), "IK targets reachable (empty) " + str(r.view.solver_failures.slice(0, 1)))
+    dispose(r)
+
+## ③ 共存：空 gun_id 视图走存量快照路径、行为不变（视图级直喂快照；
+## 导演级存量回归由 fps_vk9 套件覆盖，其夹具不写 gun_id）
+func t_legacy_coexist() -> void:
+    var v = View.new()
+    v.use_v4 = true; v.optic_id = "sq01_frameless"
+    add_child(v)
+    check(not v.use_timeline, "empty gun_id view stays on legacy snapshot path")
+    check(v.failure.is_empty(), "legacy view builds " + v.failure)
+    for i in 173:
+        v.sync_fps_snapshot({"action": A.RELOAD_TAC, "action_p": float(i) / 172.0, "ads": 0.0}, 0.01)
+    check(v.magazine.transform.is_equal_approx(v.mag_rest) and v.magazine.visible, "legacy finishes seated+visible")
+    check(v.solver_failures.is_empty(), "legacy IK targets reachable " + str(v.solver_failures.slice(0, 1)))
+    v.free()
