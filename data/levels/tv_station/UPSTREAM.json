@@ -1,0 +1,11 @@
+{
+ "source": "procedural-city godot/site/data (M3, b104f30) + asset-library 9a3d749",
+ "map_key": "tv_station",
+ "files": [
+  "tv_station.level.json",
+  "tv_station.geometry.json",
+  "tv_station.props.json",
+  "tv_station.report.json"
+ ],
+ "note": "生成数据，勿手改；上游改动后由 procedural-city 重新导出再覆盖。"
+}
