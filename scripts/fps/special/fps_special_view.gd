@@ -9,6 +9,8 @@ const Refiner = preload("res://scripts/fps/ak/fps_v4_refiner.gd")
 const HandAction = preload("res://scripts/fps/ak/fps_hand_action.gd")
 const BreakPresent = preload("res://scripts/fps/shotgun/m490_break_present.gd")
 const DrumPresent = preload("res://scripts/fps/launcher/ir40_drum_present.gd")
+const M490Timeline = preload("res://scripts/fps/special/fps_m490_reload_timeline.gd")
+const Ir40Timeline = preload("res://scripts/fps/special/fps_ir40_reload_timeline.gd")
 const A = preload("res://scripts/fps/core/fps_state_machine.gd").Action
 
 var family := "m490"
@@ -23,6 +25,12 @@ var weapon: Node3D
 var optic: Node3D
 var moving: Node3D
 var moving_rest := Transform3D.IDENTITY
+var extractor: Node3D
+var extractor_rest := Vector3.ZERO
+var arms_rest := Vector3.ZERO
+## 两把 special 枪都走各自的专属时间轴数据（m490 折管 / ir40 转轮，动作
+## 原语不同、同一数据驱动框架）；profile 未下发时 tl 为空、回落存量路径。
+var use_timeline := true
 var snapshot := {}
 var profile := {}
 var palms := {}
@@ -72,8 +80,13 @@ func _ready() -> void:
         failure = "missing special moving node"
         return
     moving_rest = moving.transform
+    if family == "m490":
+        extractor = Shared.find_named(weapon, "M490_Extractor")
+        if extractor != null:
+            extractor_rest = extractor.position
     hand_profile = JSON.parse_string(FileAccess.get_file_as_string("res://assets/fps/m870/grip_profile.json"))
     arms.position = _vec(hand_profile.arms_origin_m)
+    arms_rest = arms.position
     for side in ["R", "L"]:
         var wrist := IK.world(skeleton, skeleton.find_bone("wrist." + side))
         var palm := Vector3.ZERO
@@ -148,6 +161,8 @@ func reset_demo() -> void:
     trigger_pull = 0.0
     if moving != null:
         moving.transform = moving_rest
+    if extractor != null:
+        extractor.position = extractor_rest
     if weapon != null:
         sample(0)
 
@@ -166,17 +181,40 @@ func sample(value: float) -> void:
     var action := int(snapshot.get("action", 0))
     var progress := float(snapshot.get("action_p", 0.0))
     var reload_on := action in [A.RELOAD_TAC, A.RELOAD_EMPTY]
-    var bell := sin(progress * PI) if reload_on else 0.0
-    weapon.transform *= Transform3D(Basis(Vector3.UP, 0.28 * bell) * Basis(Vector3.RIGHT, 0.12 * bell), Vector3(-0.06, -0.04, 0.04) * bell)
+    # 专属时间轴：纯数据采样（锚点 = SpecialProfile 的 open/load/close markers，
+    # 由导演随 profile 下发）；profile 未就绪时 tl 为空、走存量铃形路径。
+    var tl := {}
+    if use_timeline and reload_on:
+        var key := "reload_empty" if action == A.RELOAD_EMPTY else "reload_tac"
+        var def: Dictionary = profile.get(key, {})
+        var ddur := float(def.get("dur", 0.0))
+        if ddur > 0.0:
+            if family == "m490":
+                tl = M490Timeline.sample_reload(progress * ddur, ddur, def.get("markers", {}))
+            else:
+                tl = Ir40Timeline.sample_reload(progress * ddur, ddur, def.get("markers", {}))
+    var bell := sin(progress * PI) if reload_on and tl.is_empty() else 0.0
+    if not tl.is_empty():
+        arms.position = arms_rest + (M490Timeline.ARMS_SHIFT if family == "m490" else Ir40Timeline.ARMS_SHIFT) * float(tl.present)
+        weapon.transform *= tl.weapon_offset as Transform3D
+    else:
+        weapon.transform *= Transform3D(Basis(Vector3.UP, 0.28 * bell) * Basis(Vector3.RIGHT, 0.12 * bell), Vector3(-0.06, -0.04, 0.04) * bell)
     moving.transform = moving_rest
     if family == "m490":
-        moving.rotation.x = BreakPresent.angle(progress) if reload_on else 0.0
+        if not tl.is_empty():
+            moving.rotation.x = float(tl.hinge)
+        else:
+            moving.rotation.x = BreakPresent.angle(progress) if reload_on else 0.0
+        if extractor != null:
+            extractor.position = extractor_rest + Vector3(0, 0, float(tl.get("extractor", 0.0)))
     else:
         var eased := DrumPresent.eased(shot_age / DrumPresent.SPIN_TIME)
         var from_angle := DrumPresent.target_angle(maxi(drum_index - 1, 0))
         var to_angle := DrumPresent.target_angle(drum_index)
         moving.rotation.z = lerpf(from_angle, to_angle, eased)
-        if reload_on:
+        if not tl.is_empty():
+            moving.rotation.z += float(tl.drum_angle)
+        elif reload_on:
             moving.rotation.z += sin(progress * PI) * 0.35
     Hands.apply_shapes(skeleton, shapes.get("shapes", {}), {"grip_R": 1.0, "grip_L": 1.0})
     Hands.curl(skeleton, ["finger2-1.R", "finger2-2.R", "finger2-3.R"], [20, 28, 22], maxf(trigger_pull, clampf(1.0 - shot_age / 0.065, 0.0, 1.0)))
@@ -186,6 +224,18 @@ func sample(value: float) -> void:
         target += weapon.global_basis * _vec(hand_profile[side].palm_offset_m)
         if side == "L" and reload_on:
             target += weapon.global_basis * Vector3(0.0, -0.055, 0.045) * bell
+        if side == "L" and not tl.is_empty():
+            if family == "m490" and float(tl.hand_breech) > 0.0:
+                # 膛尾点挂在铰链枢轴系下（= 抽壳器静止位），管身开铰时手跟管走
+                var breech := moving.global_transform * Vector3(0, 0.075, -0.017)
+                breech += weapon.global_basis * _vec(hand_profile[side].palm_offset_m)
+                target = target.lerp(breech, float(tl.hand_breech))
+            elif family == "ir40" and float(tl.hand_drum) > 0.0:
+                # 转轮后脸顶巢位（巢心 (0,0.092,0.025) + 半径 0.043 + 后脸外侧）
+                var drum := weapon.global_transform * Vector3(0.0, 0.135, 0.075)
+                drum += weapon.global_basis * _vec(hand_profile[side].palm_offset_m)
+                drum += weapon.global_basis * Vector3(0, 0, -Ir40Timeline.PRESS_DEPTH) * float(tl.hand_press)
+                target = target.lerp(drum, float(tl.hand_drum))
         var wrist_basis: Basis = weapon.global_basis * reference[side]
         var palm: Vector3 = palms[side]
         var goal := Transform3D(wrist_basis, target - wrist_basis * palm)
