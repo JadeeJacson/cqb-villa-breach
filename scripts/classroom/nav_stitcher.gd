@@ -9,11 +9,58 @@ class_name ClassroomNavStitcher
 ## 切成大量分量（塔南段每层一岛、每间 2F+ 教室一个岛、屋顶碎片等）。
 ## 只缝"岛→主岛"不够：2F 教室岛的近邻是 2F 走廊 comp（非主岛），且
 ## 主岛（1F）与其高度差超一层——必须按全分量近邻图缝合。
+##
+## 支撑物分类（2026-11-03 map_audit 结账补）：原规则只看几何邻近，结果
+## 课桌/自行车架/灌木/实验台的顶面碎片也被链进主导航（NPC 路径可能爬
+## 家具），而草坪等地面碎片被低矮花坛沿的射线遮挡漏链。现按分量顶点
+## 向下射线命中的支撑体名分类：家具/植被顶分量一律不建链；地面类分量
+## 之间标准射线被挡时，允许多试一次 +0.55m 高度射线（跨可跨步的低沿）。
 
 const MAX_HEIGHT_DIFF := 3.7
 const MAX_HORIZONTAL := 4.0
 const MIN_ISLE_POLYS := 2
 const RAY_MASK := 1
+## 支撑体名含以下片段者，其顶面碎片不建链（家具/植被顶）
+const NON_LINK_SUPPORT := ["Desk", "Chair", "Bike", "Shrub", "Tree", "Lab_",
+	"Bench", "Barrow", "Pc", "Fw"]
+## 支撑体名含以下片段者为地面/楼板类（跨低沿放行只对两边都是此类时生效）
+const GROUND_SUPPORT := ["Site_", "Slab_", "Floor"]
+const CLS_UNKNOWN := 0
+const CLS_GROUND := 1
+const CLS_FURNITURE := 2
+
+
+## 分量支撑分类：抽样顶点向下打射线（静态盒各有具名 StaticBody3D，
+## 名为「<盒名>_SH」），按命中名投票。家具票 >= 地面票且 >0 判家具顶；
+## 地面票占优判地面；其余（墙顶、楼梯坡面等）判未知，保持原有行为。
+static func _support_class(space: PhysicsDirectSpaceState3D, pts: Array) -> int:
+	var votes := [0, 0, 0]
+	var n := pts.size()
+	var samples := mini(6, n)
+	for s in samples:
+		var p: Vector3 = pts[int(float(s) * float(n) / float(samples))]
+		var q := PhysicsRayQueryParameters3D.create(
+			p + Vector3(0, 0.25, 0), p - Vector3(0, 0.85, 0), RAY_MASK)
+		var hit := space.intersect_ray(q)
+		if hit.is_empty():
+			continue
+		var nm := String(hit.collider.name).trim_suffix("_SH")
+		var cls := CLS_UNKNOWN
+		for pat in NON_LINK_SUPPORT:
+			if nm.contains(pat):
+				cls = CLS_FURNITURE
+				break
+		if cls == CLS_UNKNOWN:
+			for pat in GROUND_SUPPORT:
+				if nm.contains(pat):
+					cls = CLS_GROUND
+					break
+		votes[cls] += 1
+	if votes[CLS_FURNITURE] > 0 and votes[CLS_FURNITURE] >= votes[CLS_GROUND]:
+		return CLS_FURNITURE
+	if votes[CLS_GROUND] > votes[CLS_FURNITURE]:
+		return CLS_GROUND
+	return CLS_UNKNOWN
 
 
 static func stitch(nav: NavigationRegion3D, world: Node3D) -> int:
@@ -103,6 +150,9 @@ static func stitch(nav: NavigationRegion3D, world: Node3D) -> int:
 			r = cparent[r]
 		return r
 	var space := world.get_world_3d().direct_space_state
+	var classes: Array = []
+	for comp in order:
+		classes.append(_support_class(space, comp.pts))
 	var links := Node3D.new()
 	links.name = "IslandStitchLinks"
 	world.add_child(links)
@@ -112,6 +162,9 @@ static func stitch(nav: NavigationRegion3D, world: Node3D) -> int:
 			var ri: int = cfind.call(i)
 			var rj: int = cfind.call(j)
 			if ri == rj:
+				continue
+			# 家具/植被顶碎片不建链（其顶面不是可站立面）
+			if classes[i] == CLS_FURNITURE or classes[j] == CLS_FURNITURE:
 				continue
 			var A: Dictionary = order[i]
 			var B: Dictionary = order[j]
@@ -152,7 +205,17 @@ static func stitch(nav: NavigationRegion3D, world: Node3D) -> int:
 				Vector3(pa.x, mid_y, pa.z), Vector3(pb.x, mid_y, pb.z),
 				RAY_MASK)
 			if not space.intersect_ray(q).is_empty():
-				continue
+				# 两边都是地面类时再试一次跨低沿：花坛沿/树池沿（≤0.55m）
+				# 会挡住 +0.4 射线，但角色可跨步、碎片本该连通。
+				var stepped := false
+				if classes[i] == CLS_GROUND and classes[j] == CLS_GROUND:
+					var hi_y: float = maxf(pa.y, pb.y) + 0.55
+					var q2 := PhysicsRayQueryParameters3D.create(
+						Vector3(pa.x, hi_y, pa.z), Vector3(pb.x, hi_y, pb.z),
+						RAY_MASK)
+					stepped = space.intersect_ray(q2).is_empty()
+				if not stepped:
+					continue
 			var link := NavigationLink3D.new()
 			link.name = "Stitch_%d" % built
 			link.start_position = pa
