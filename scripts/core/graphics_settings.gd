@@ -154,6 +154,9 @@ const SCHEMA: Array = [
 	 "hint": "按房间整块隐藏家具。曾因闪烁被制作人判关，默认关着。只对有房间数据的老图生效。"},
 	{"key": "light_budget", "name": "房间灯限流", "group": "perf", "type": "bool",
 	 "hint": "只点亮离镜头最近的几盏房间灯。省得多，但灯会一间一间亮起来。只对把灯编进「villa_lights」组的图生效 —— 停电变体靠关灯实现，绝不能在这里开。"},
+	{"key": "light_budget_count", "name": "限流点亮盏数", "group": "perf", "type": "enum",
+	 "options": ["跟随场景", "4 盏", "6 盏", "8 盏", "12 盏"], "meta": [FOLLOW, 4, 6, 8, 12],
+	 "hint": "限流开启时同时点亮的房间灯上限；跟随场景 = 用图自带值（现行 6 盏）。与「同时投影的灯」分工：那个管投影，这个管点亮。"},
 	{"key": "low_processor_mode", "name": "低处理器模式", "group": "perf", "type": "bool",
 	 "hint": "让出 CPU 给别的程序。会让引擎自己降频，帧率上限跟着变。"},
 	{"key": "post_grain", "name": "胶片颗粒", "group": "perf", "type": "enum",
@@ -183,7 +186,7 @@ const PRESETS: Array = [
 		"shadow_casters": 1, "directional_shadow_filter": 1, "directional_shadow_size": 0,
 		"ssao": 2, "glow": 2, "glow_intensity": 1,
 		"fog": 2, "fog_density": 1, "volumetric_fog": false, "ssr": false, "tonemap": 0,
-		"occlusion_culling": true, "room_culling": false, "light_budget": true,
+		"occlusion_culling": true, "room_culling": false, "light_budget": true, "light_budget_count": 1,
 		"low_processor_mode": true, "post_grain": 0, "post_vignette": 0,
 		"actor_visibility": 4, "actor_lod": true, "actor_far_rate": 4}},
 	{"id": "low", "name": "低画质", "values": {
@@ -193,7 +196,7 @@ const PRESETS: Array = [
 		"shadow_casters": 2, "directional_shadow_filter": 2, "directional_shadow_size": 1,
 		"ssao": 2, "glow": 1, "glow_intensity": 1,
 		"fog": 2, "fog_density": 1, "volumetric_fog": false, "ssr": false, "tonemap": 0,
-		"occlusion_culling": true, "room_culling": false, "light_budget": false,
+		"occlusion_culling": true, "room_culling": false, "light_budget": false, "light_budget_count": 1,
 		"low_processor_mode": false, "post_grain": 1, "post_vignette": 1,
 		"actor_visibility": 3, "actor_lod": true, "actor_far_rate": 3}},
 	{"id": "medium", "name": "中", "values": {
@@ -203,7 +206,7 @@ const PRESETS: Array = [
 		"shadow_casters": 4, "directional_shadow_filter": 2, "directional_shadow_size": 2,
 		"ssao": 1, "glow": 1, "glow_intensity": 3,
 		"fog": 0, "fog_density": 0, "volumetric_fog": false, "ssr": false, "tonemap": 0,
-		"occlusion_culling": true, "room_culling": false, "light_budget": false,
+		"occlusion_culling": true, "room_culling": false, "light_budget": false, "light_budget_count": 0,
 		"low_processor_mode": false, "post_grain": 2, "post_vignette": 2,
 		"actor_visibility": 0, "actor_lod": true, "actor_far_rate": 2}},
 	{"id": "high", "name": "高", "values": {
@@ -213,7 +216,7 @@ const PRESETS: Array = [
 		"shadow_casters": 0, "directional_shadow_filter": 0, "directional_shadow_size": 2,
 		"ssao": 0, "glow": 0, "glow_intensity": 0,
 		"fog": 0, "fog_density": 0, "volumetric_fog": false, "ssr": false, "tonemap": 0,
-		"occlusion_culling": true, "room_culling": false, "light_budget": false,
+		"occlusion_culling": true, "room_culling": false, "light_budget": false, "light_budget_count": 0,
 		"low_processor_mode": false, "post_grain": 2, "post_vignette": 2,
 		"actor_visibility": 0, "actor_lod": true, "actor_far_rate": 1}},
 	{"id": "ultra", "name": "最高画质", "values": {
@@ -223,7 +226,7 @@ const PRESETS: Array = [
 		"shadow_casters": 8, "directional_shadow_filter": 5, "directional_shadow_size": 3,
 		"ssao": 1, "glow": 1, "glow_intensity": 4,
 		"fog": 0, "fog_density": 0, "volumetric_fog": true, "ssr": true, "tonemap": 0,
-		"occlusion_culling": true, "room_culling": false, "light_budget": false,
+		"occlusion_culling": true, "room_culling": false, "light_budget": false, "light_budget_count": 3,
 		"low_processor_mode": false, "post_grain": 2, "post_vignette": 2,
 		"actor_visibility": 0, "actor_lod": true, "actor_far_rate": 0}},
 ]
@@ -802,6 +805,8 @@ static func apply_budgets(scene_override: Node = null) -> void:
 	var scene := scene_override if scene_override != null else current_scene()
 	_apply_shadow_budget(scene)
 	LightBudget.cutting = bool(value_of("light_budget", false))
+	var lb_count: Variant = engine_value("light_budget_count")
+	LightBudget.budget = LightBudget.BUDGET if lb_count == null or int(lb_count) == FOLLOW else int(lb_count)
 	OcclusionCuller.enabled = bool(value_of("room_culling", false))
 	# 引擎级遮挡剔除：--cull / --no-cull 是诊断开关，别抢。
 	var vp := root_viewport()

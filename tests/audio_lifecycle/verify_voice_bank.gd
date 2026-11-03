@@ -182,6 +182,24 @@ func _run() -> void:
     check(mp3_count == 0 and wav_count == 1, "RUSH contact line stays on the synth fallback (mp3=%d wav=%d)" % [mp3_count, wav_count])
     foe.free()
 
+    # ---------- ⑥b 合成音库量尺（P4-5 M1）：键集哨兵 + 每条峰值不触顶 ----------
+    # 新配方入库即有参照：峰值 >0.99 说明配方在 _mix 归一化之外还有单轨触顶。
+    check(AudioManager._bank.size() >= 71, "synth bank holds >=71 keys (%d)" % AudioManager._bank.size())
+    for key: String in AudioManager._bank.keys():
+        var st := AudioManager._bank[key] as AudioStreamWAV
+        if st == null:
+            continue
+        var peak := 0.0
+        var data := st.data
+        if st.format == AudioStreamWAV.FORMAT_16_BITS:
+            for i in range(0, data.size() - 1, 2):
+                var v := absf(float(data.decode_s16(i)) / 32768.0)
+                peak = maxf(peak, v)
+        elif st.format == AudioStreamWAV.FORMAT_8_BITS:
+            for i in data.size():
+                peak = maxf(peak, absf(float(data[i]) - 128.0) / 128.0)
+        check(peak <= 0.991, "bank peak sane: %s (%.3f)" % [key, peak])
+
     # ---------- ⑥ 混音地基（P4-5 F1/F2）：限幅在位 / 分轨总线 / _mix 不削波 / 发声上限 ----------
     var has_limiter := false
     for i in AudioServer.get_bus_effect_count(0):

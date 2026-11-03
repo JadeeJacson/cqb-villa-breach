@@ -5,6 +5,10 @@ extends Node
 ## 关掉的那几盏在隔壁房间，中间隔着墙，肉眼本来也看不见。
 
 const BUDGET := 6
+## 生效盏数（P4-5 F3）：默认 = BUDGET（图的出厂值）；画质设置层的
+## 「限流点亮盏数」选了具体值时由 GraphicsSettings.apply_budgets 改写，
+## 跟随场景时复位到 BUDGET。迟滞带恒为 budget+2（原 6/8 的关系）。
+static var budget := BUDGET
 ## 已经亮着的灯要挤到名次 KEEP_UNTIL 以后才熄。6 与 8 之间留一段迟滞：
 ## 只有名次没有迟滞时，玩家在两个房间的门口蹭一步，灯就会整批来回闪。
 ## 但迟滞只决定「谁有资格占名额」，名额本身仍是 6 个 —— 上一版按名次直接放行，
@@ -51,8 +55,9 @@ func _apply(eye: Vector3) -> void:
     ranked.sort_custom(func(a, b): return float(a["d"]) < float(b["d"]))
     # 不裁的时候把名额放到盏数那么多，走同一条分配代码 —— 这样「全亮」与「限流」是同一套逻辑的
     # 两个参数，不是两条分支：账本（lit_peak / dark_peak / nearest_off）在两种模式下都算得出真数。
-    var budget := BUDGET if cutting else ranked.size()
-    var keep_until := KEEP_UNTIL if cutting else ranked.size()
+    var eff_budget := budget   # 静态生效盏数（先取出来，下行局部同名会遮蔽它）
+    var budget := eff_budget if cutting else ranked.size()
+    var keep_until := (eff_budget + 2) if cutting else ranked.size()
     # 名额分配：先给已经亮着的（只认最近 keep_until 盏里的，按名次取，最多占满 budget），
     # 没占满再按名次从近到远补新灯。这样 budget 是硬上限，迟滞只影响「谁优先」。
     var want: Array = []
