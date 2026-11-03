@@ -141,11 +141,13 @@ func t_empty() -> void:
     check(r.view.solver_failures.is_empty(), "IK targets reachable (empty) " + str(r.view.solver_failures.slice(0, 1)))
     dispose(r)
 
-## ③ 共存：qbz 走存量路径、行为不变
+## ③ 共存：qbz 的弹药行为不变（2026-11-04 推广后 qbz 走自己的时间轴数据
+## fps_qbz_reload_timeline.gd，本套件只钉行为口径；qbz 演出细节由
+## verify_ar_rollout 套件覆盖）
 func t_qbz_coexist() -> void:
     var r := make("qbz")
     step(r, 0.5)
-    check(not r.view.use_timeline, "qbz view stays on legacy snapshot path")
+    check(r.view.use_timeline, "qbz view uses its own timeline after rollout")
     r.weapon.ammo_in_mag = 7
     check(r.d.sm.request(&"reload"), "qbz reload accepted")
     step(r, 2.35)

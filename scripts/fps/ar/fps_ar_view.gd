@@ -9,6 +9,8 @@ const Refiner = preload("res://scripts/fps/ak/fps_v4_refiner.gd")
 const HandAction = preload("res://scripts/fps/ak/fps_hand_action.gd")
 const Profile = preload("res://scripts/fps/ar/fps_ar_profile.gd")
 const Ar15Timeline = preload("res://scripts/fps/ar/fps_ar15_reload_timeline.gd")
+const QbzTimeline = preload("res://scripts/fps/ar/fps_qbz_reload_timeline.gd")
+const Br01Timeline = preload("res://scripts/fps/ar/fps_br01_reload_timeline.gd")
 const A = preload("res://scripts/fps/core/fps_state_machine.gd").Action
 var arms: Node3D
 var arms_rest: Vector3
@@ -50,10 +52,13 @@ var shot_age := 1.0
 var magazine_visible := true
 var left_target := Vector3.ZERO
 var family := "ar"
-## 导演按 WeaponData.id 写入（出厂为空）。仅 ar15 走专属时间轴演出
-## （fps_ar15_reload_timeline.gd）；qbz / br01 / ar_longrail 保持存量快照路径。
+## 导演按 WeaponData.id 写入（出厂为空）。命中名单内的枪走各自的专属时间轴
+## 数据文件（ar15 / ar_longrail 共用 ar15 数据——同美术同数值，工厂函数只改
+## id；qbz / br01 各一份）；名单外（如空 id）保持存量快照路径、行为不变。
 var gun_id := ""
 var use_timeline := false
+## 当前枪的携带段参数（视图空间弧线两端/下沉/肩组位移），_ready 按 gun_id 选表。
+var carry_cfg := {}
 ## Per-family framing (metres): hip_z = hip receiver distance, relief = ADS eye relief.
 ## The "ar" row is the long-rail calibration datum; qbz optic socket sits 7 cm behind its
 ## origin with a 47 cm stock, so pushing its relief deeper shoves the stock into the
@@ -127,7 +132,8 @@ func _ready() -> void:
     mag_rest = magazine.transform; bolt_rest = bolt.position; handle_rest = handle.position
     if optic != null: optic.set_process(false)
     _layer(self)
-    use_timeline = gun_id == "ar15"
+    use_timeline = gun_id in ["ar15", "ar_longrail", "qbz", "br01"]
+    carry_cfg = _tl_carry()
     sample(0)
 
 func _build_mag_palm() -> void:
@@ -146,16 +152,39 @@ func _build_mag_palm() -> void:
     var want_n := Vector3.RIGHT
     var want_f := Vector3(0,0.94,-0.34).normalized()
     mag_basis = Basis(want_n,want_f,want_n.cross(want_f)).orthonormalized()*Basis(n,f,n.cross(f)).orthonormalized().inverse()
-## ar15 时间轴携带段：弹匣在「拔出位（武器空间）↔ 腰带点（视图空间）」之间的
-## 全局弧线。两端都取真实全局变换，弧线在视图空间下沉（Ar15Timeline.arc）。
+## 逐枪时间轴分发：gun_id → 对应数据文件的采样/弧线/携带参数。
+## ar_longrail 与 ar15 共用数据（同美术目录、同 interface、同 reload_time）。
+func _tl_sample(t: float, dur: float, markers: Dictionary, empty: bool, from_seat: bool) -> Dictionary:
+    match gun_id:
+        "qbz":
+            return QbzTimeline.sample_reload(t, dur, markers, empty, mag_rest.origin, from_seat)
+        "br01":
+            return Br01Timeline.sample_reload(t, dur, markers, empty, mag_rest.origin, from_seat)
+        _:
+            return Ar15Timeline.sample_reload(t, dur, markers, empty, mag_rest.origin, from_seat)
+
+func _tl_carry() -> Dictionary:
+    match gun_id:
+        "qbz":
+            return {"pull": QbzTimeline.PULL, "dist": QbzTimeline.PULL_DIST, "belt": QbzTimeline.BELT,
+                "euler": QbzTimeline.CARRY_EULER, "dip": QbzTimeline.CARRY_DIP, "arms": QbzTimeline.ARMS_SHIFT}
+        "br01":
+            return {"pull": Br01Timeline.PULL, "dist": Br01Timeline.PULL_DIST, "belt": Br01Timeline.BELT,
+                "euler": Br01Timeline.CARRY_EULER, "dip": Br01Timeline.CARRY_DIP, "arms": Br01Timeline.ARMS_SHIFT}
+        _:
+            return {"pull": Ar15Timeline.PULL, "dist": Ar15Timeline.PULL_DIST, "belt": Ar15Timeline.BELT,
+                "euler": Ar15Timeline.CARRY_EULER, "dip": Ar15Timeline.CARRY_DIP, "arms": Ar15Timeline.ARMS_SHIFT}
+
+## 时间轴携带段：弹匣在「拔出位（武器空间）↔ 腰带点（视图空间）」之间的
+## 全局弧线。两端都取真实全局变换，弧线在视图空间下沉（数据文件的 arc）。
 func _carry_xf(u: float, down: bool) -> Transform3D:
     var parent3d := magazine.get_parent() as Node3D
-    var out_local := Transform3D(mag_rest.basis, mag_rest.origin + Ar15Timeline.PULL * Ar15Timeline.PULL_DIST)
+    var out_local := Transform3D(mag_rest.basis, mag_rest.origin + (carry_cfg.pull as Vector3) * float(carry_cfg.dist))
     var out_global := parent3d.global_transform * out_local
-    var belt_global := global_transform * Transform3D(Basis.from_euler(Ar15Timeline.CARRY_EULER), Ar15Timeline.BELT)
+    var belt_global := global_transform * Transform3D(Basis.from_euler(carry_cfg.euler as Vector3), carry_cfg.belt as Vector3)
     var a := out_global if down else belt_global
     var b := belt_global if down else out_global
-    return Ar15Timeline.arc(a, b, u, Ar15Timeline.CARRY_DIP)
+    return Ar15Timeline.arc(a, b, u, float(carry_cfg.dip))
 func _find_class(node: Node, kind: String):
     if node.is_class(kind): return node
     for child in node.get_children():
@@ -207,14 +236,14 @@ func sample(value: float) -> void:
     var seat: float = markers.mag_seat
     if bool(snapshot.get("charge_only",false)):
         t = lerpf(seat,dur,p)
-    # ar15 专属时间轴：纯数据采样（锚点 = 同一份 profile markers），存量路径不进。
+    # 逐枪时间轴：纯数据采样（锚点 = 同一份 profile markers），存量路径不进。
     var tl := {}
     if use_timeline and reload_on:
-        tl = Ar15Timeline.sample_reload(t, dur, markers, action == A.RELOAD_EMPTY, mag_rest.origin, bool(snapshot.get("charge_only",false)))
+        tl = _tl_sample(t, dur, markers, action == A.RELOAD_EMPTY, bool(snapshot.get("charge_only",false)))
     var tuck := sin(p*PI) if reload_on else 0.0
     # Move the shoulder group with the forward presentation; never stretch bones.
     if not tl.is_empty():
-        arms.position = arms_rest + Ar15Timeline.ARMS_SHIFT * float(tl.present)
+        arms.position = arms_rest + (carry_cfg.get("arms", Ar15Timeline.ARMS_SHIFT) as Vector3) * float(tl.present)
         weapon.transform = weapon_pose(amount) * (tl.weapon_offset as Transform3D)
     else:
         arms.position = arms_rest + Vector3(-0.03,0,-0.07)*tuck
@@ -264,7 +293,7 @@ func sample(value: float) -> void:
                 grip_mag = 1.0-back
         magazine.position += mag_offset
         if t >= release and t < seat: left_target = mag_hand.global_position
-    # ar15 时间轴应用：弹匣按数据走（武器空间直拉/视图空间弧线/腰带隐藏），
+    # 时间轴应用：弹匣按数据走（武器空间直拉/视图空间弧线/腰带隐藏），
     # 支撑手目标由 grip 权重在护木↔弹匣握点↔拉机柄之间连续混合。
     if not tl.is_empty():
         grip_mag = float(tl.grip_mag)
