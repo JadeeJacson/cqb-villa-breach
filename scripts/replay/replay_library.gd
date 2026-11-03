@@ -2,10 +2,12 @@ extends Node3D
 ## File-backed library; opening never instantiates a mission or simulation actor.
 const Ui = preload("res://scripts/ui/ui_kit.gd")
 const Live = preload("res://scripts/replay/live_replay.gd")
+const Session = preload("res://scripts/replay/replay_session.gd")
 var replay: Node
 var status: Label
 var entries: VBoxContainer
 var ui: CanvasLayer
+var _armed_delete := ""
 
 func _ready() -> void:
     get_tree().paused = false
@@ -31,19 +33,49 @@ func _ready() -> void:
 func refresh_list() -> void:
     for child in entries.get_children():
         entries.remove_child(child); child.queue_free()
-    var dir := DirAccess.open("user://replays")
-    if dir == null:
+    _armed_delete = ""
+    var names := Session.library_names()
+    if names.is_empty():
         status.text = "暂无已完成回放；开局前启用录制，结算时自动保存。"
         return
-    var names: Array[String] = []
-    for name in dir.get_directories():
-        if FileAccess.file_exists("user://replays".path_join(name).path_join("session.cqbs")): names.append(name)
-    names.sort(); names.reverse()
     for name in names:
-        var path := "user://replays".path_join(name).path_join("session.cqbs")
-        var button := Ui.button(entries, "播放 · " + name, 20)
-        button.custom_minimum_size = Vector2(1100,48)
+        var path := Session.LIBRARY_ROOT.path_join(name).path_join("session.cqbs")
+        var row := HBoxContainer.new()
+        row.add_theme_constant_override("separation", 8)
+        entries.add_child(row)
+        var button := Ui.button(row, "播放 · " + _label_for(name, Session.read_meta(path)), 20)
+        button.custom_minimum_size = Vector2(920,48)
+        button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         button.pressed.connect(func() -> void:
             status.text = "正在验证全部分段与视觉存档……"
             if not replay.open_file(path): status.text = "无法打开：" + replay.last_error)
-    status.text = "%d 份完整回放。未完成/写入失败的临时目录不会冒充已完成战局。" % names.size()
+        var del := Ui.button(row, "删除", 20)
+        del.custom_minimum_size = Vector2(150,48)
+        del.pressed.connect(func() -> void: _delete_pressed(name, del))
+    status.text = "%d 份完整回放（上限 %d 份，超出自动清最旧）。未完成/写入失败的临时目录不会冒充已完成战局。" % [names.size(), Session.MAX_SAVED]
+
+
+## 行标签：有身份账（P4-4 起的新存档）显示「图 · 玩法 · 难度 · 结果 · 评级」，
+## 老存档没有身份账，回退到时间戳目录名。
+func _label_for(name: String, meta: Dictionary) -> String:
+    if not meta.has("mission"):
+        return name
+    var s := "%s · %s · %s" % [String(meta["mission"]), String(meta["op"]), String(meta["difficulty"])]
+    if meta.has("result"):
+        s += " · " + String(meta["result"])
+    if meta.has("rank") and not String(meta["rank"]).is_empty():
+        s += " · 评级 " + String(meta["rank"])
+    return s
+
+
+## 删除是两步确认：第一次点只武装本行按钮，第二次才真删（删完刷新列表）。
+func _delete_pressed(name: String, button: Button) -> void:
+    if _armed_delete != name:
+        _armed_delete = name
+        button.text = "确认删除？"
+        status.text = "再点一次「确认删除？」将永久删除这一份回放（清单与全部分片）。"
+        return
+    if Session.delete_library_entry(name):
+        refresh_list()
+    else:
+        status.text = "删除失败：" + name

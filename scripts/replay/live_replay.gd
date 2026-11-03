@@ -11,6 +11,10 @@ const Archive = preload("res://scripts/replay/replay_visual_archive.gd")
 var session = Session.new()
 var session_playback = SessionPlayback.new()
 var saved_path := ""
+## 本局身份账（P4-4 S2）：finish 时写进 session 清单 meta——回放库靠它认出
+## 「哪张图、哪种玩法、什么结果」，不再只有时间戳目录名。_finished 先于
+## freeze 到达时填结果；阵亡路径由 _on_player_died 填（两条路都赶在定稿前）。
+var _end_meta := {}
 var static_root: Node3D
 var session_ready := false
 var playback_is_session := false
@@ -57,7 +61,7 @@ func _ready() -> void:
     # Sampling at end of ordinary actor processing preserves final IK/bone poses.
     process_priority = 1000
     EventBus.run_started.connect(begin)
-    EventBus.player_died.connect(freeze)
+    EventBus.player_died.connect(_on_player_died)
     EventBus.run_finished.connect(_finished)
 
 func begin() -> void:
@@ -65,6 +69,7 @@ func begin() -> void:
     _clear_tracks()
     tape = {}
     saved_path = ""
+    _end_meta = {}
     session_ready = false
     playback_is_session = false
     if is_instance_valid(static_root): static_root.free()
@@ -170,6 +175,22 @@ func _fail(reason: String) -> void:
     # Explicit state, not a fake successful replay or silent partial frame.
     print("[LIVE-REPLAY] unavailable: ", reason)
 
+func _on_player_died() -> void:
+    _end_meta["result"] = "失败（阵亡）"
+    freeze()
+
+
+## 清单元数据：三键兼容账（engine/source/visual，旧校验认它们）+ 身份账。
+## 值全是短字符串、总键数远低于格式上限 16（replay_session.validate）。
+func _session_meta() -> Dictionary:
+    var meta := {"engine": Engine.get_version_info().string, "source": "production.mission", "visual": "silent.same-build.v1",
+        "mission": GameState.mission_name(), "op": GameState.op_name(),
+        "difficulty": GameState.diff_name(), "variant": GameState.variant_name()}
+    for k in _end_meta:
+        meta[k] = _end_meta[k]
+    return meta
+
+
 func freeze() -> void:
     if not recording:
         return
@@ -193,15 +214,19 @@ func freeze() -> void:
         composite.remove_child(static_root)
         for track in tracks.values(): composite.remove_child(track.puppet)
         composite.free()
-        if graph.is_empty() or not session.finish({"world": graph}, {"engine": Engine.get_version_info().string, "source": "production.mission", "visual": "silent.same-build.v1"}):
+        if graph.is_empty() or not session.finish({"world": graph}, _session_meta()):
             # Preserve the v1 death buffer even when the full archive is unavailable.
             last_error = "full session not saved: " + archive.last_error + session.last_error
             print("[LIVE-REPLAY] ", last_error)
             return
         saved_path = session.directory.path_join("session.cqbs")
         session_ready = session_playback.load_session(session)
+        Session.prune_library()
 
-func _finished(_result: Dictionary) -> void:
+func _finished(result: Dictionary) -> void:
+    if not result.is_empty():
+        _end_meta["result"] = "胜利" if bool(result.get("won", false)) else "失败"
+        _end_meta["rank"] = String(result.get("rank", ""))
     if recording:
         freeze()
     var results: Node = get_parent().get("results")

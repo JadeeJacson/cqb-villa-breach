@@ -67,6 +67,62 @@ func finish(graphs: Dictionary, meta: Dictionary) -> bool:
     if error != OK: last_error = "manifest atomic rename failed; staging retained"; return false
     return true
 
+## 只读清单元数据（回放库列表用，P4-4 S2）：校验文件头与 SHA-256、解出
+## manifest 的 meta 即返回，**不校验分片**——打开播放时 load_session 仍做
+## 全量校验，列表读坏文件只会得到空字典、回退到时间戳标签。
+static func read_meta(path: String) -> Dictionary:
+    var file := FileAccess.open(path, FileAccess.READ)
+    if file == null or file.get_length() < 49 or file.get_length() > MAX_MANIFEST + 48: return {}
+    if file.get_buffer(8).get_string_from_ascii() != MAGIC: return {}
+    var lengths := file.get_buffer(8)
+    var raw_size := lengths.decode_u32(0); var packed_size := lengths.decode_u32(4)
+    if raw_size < 1 or raw_size > MAX_MANIFEST or packed_size != file.get_length() - 48: return {}
+    var digest := file.get_buffer(32); var packed := file.get_buffer(packed_size); file.close()
+    var hash := HashingContext.new(); hash.start(HashingContext.HASH_SHA256); hash.update(lengths); hash.update(packed)
+    if hash.finish() != digest: return {}
+    var raw := packed.decompress(raw_size, FileAccess.COMPRESSION_GZIP)
+    if raw.size() != raw_size: return {}
+    var data: Variant = bytes_to_var(raw) # object construction is disabled
+    if not data is Dictionary or not data.get("meta") is Dictionary: return {}
+    return data.meta
+
+
+const LIBRARY_ROOT := "user://replays"
+const MAX_SAVED := 24   # 库上限（份）：超出在新局保存后自动清最旧（P4-4 S2）
+
+
+## 完整回放的目录名，新→旧（目录名以微秒时间戳打头，字典序即时间序）。
+static func library_names() -> Array[String]:
+    var names: Array[String] = []
+    var dir := DirAccess.open(LIBRARY_ROOT)
+    if dir == null: return names
+    for name in dir.get_directories():
+        if FileAccess.file_exists(LIBRARY_ROOT.path_join(name).path_join("session.cqbs")):
+            names.append(name)
+    names.sort(); names.reverse()
+    return names
+
+
+## 删一份回放（整个目录：清单 + 全部分片）。名字来自 library_names 的枚举，
+## 仍做一道防穿越检查，绝不接受带路径分隔符的名字。
+static func delete_library_entry(name: String) -> bool:
+    if name.is_empty() or name.contains("/") or name.contains("\\") or name == "..":
+        return false
+    var root := LIBRARY_ROOT.path_join(name)
+    var dir := DirAccess.open(root)
+    if dir == null: return false
+    for f in dir.get_files():
+        DirAccess.remove_absolute(root.path_join(f))
+    return DirAccess.remove_absolute(root) == OK
+
+
+## 只保留最新 keep 份，删更旧的完整回放（写入新局后由 live_replay 调用）。
+static func prune_library(keep: int = MAX_SAVED) -> void:
+    var names := library_names()
+    for i in range(keep, names.size()):
+        delete_library_entry(names[i])
+
+
 func load_session(path: String) -> bool:
     last_error = ""
     var file := FileAccess.open(path, FileAccess.READ)
