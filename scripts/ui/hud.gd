@@ -194,7 +194,8 @@ func _on_explosion(pos: Vector3, is_flash: bool) -> void:
     var d := player.global_position.distance_to(pos)
     if not is_flash:
         return
-    if d < 3.0 or (d < 7.0 and player.eye_forward().dot((pos - player.eye_position()).normalized()) > 0.15):
+    var fs := ThrowableData.spec("flash")
+    if d < float(fs["player_close"]) or (d < float(fs["player_radius"]) and player.eye_forward().dot((pos - player.eye_position()).normalized()) > float(fs["player_dot"])):
         # 峰值刻意不到 1.0：整屏纯白会把后处理的过曝+拖影整个盖掉，糊成一块白板
         var cover := EffectCover.sample(player.get_world_3d().direct_space_state, pos,
             PackedVector3Array([player.eye_position()]), [], EffectCover.SOLID_MASK, true)

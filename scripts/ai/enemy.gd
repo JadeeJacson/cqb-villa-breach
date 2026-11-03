@@ -237,7 +237,6 @@ const FLUSH_MIN_D := 3.5
 const FLUSH_MAX_D := 15.0
 const FLUSH_FRIEND_R := 3.0
 const FLUSH_HOSTAGE_R := 5.0
-const FRAG_FUSE := 2.1          # 与 throwable.gd 的破片雷引信保持一致
 const FLUSH_STILL_SPEED := 0.6    # 目标速度低于这个数才算"他没动"
 ## 整局统计：扔了几次、被安全门拦下几次、落点都在哪（回归读这三个数）
 static var flush_throws := 0
@@ -1197,17 +1196,18 @@ func _pick_cover_threat(from_pos: Vector3) -> Dictionary:
 
 
 func _on_explosion(pos: Vector3, is_flash: bool) -> void:
-    # 闪光致盲：范围内且面向爆点
+    # 闪光致盲：范围内且面向爆点（参数读 ThrowableData 的 flash 表）
+    var fs := ThrowableData.spec("flash")
     var d := global_position.distance_to(pos)
-    if is_flash and d < 9.5:
+    if is_flash and d < float(fs["blind_radius"]):
         var facing := -global_transform.basis.z
         var dir := (pos - global_position).normalized()
-        if d < 3.0 or facing.dot(dir) > 0.05:
+        if d < float(fs["blind_close"]) or facing.dot(dir) > float(fs["blind_dot"]):
             var cover := EffectCover.sample(get_world_3d().direct_space_state, pos,
                 PackedVector3Array([_eye_pos()]), [], EffectCover.SOLID_MASK, true)
             if not cover.ok or float(cover.exposure) <= 0.0:
                 return
-            _blind_timer = maxf(_blind_timer, randf_range(3.8, 4.8))
+            _blind_timer = maxf(_blind_timer, randf_range(float(fs["blind_min"]), float(fs["blind_max"])))
             morale -= float(MORALE["flashbang"])
             alertness = clampf(alertness + 40.0, 0.0, 100.0)
             _maybe_hesitate(false)          # 4B：闪得睁不开眼 = 遭遇评估（B 场景 ~70% 的来源）
@@ -1607,7 +1607,6 @@ const STUN_MAX_D := 13.0
 const STUN_TELEGRAPH := 0.9      # 前摇喊话窗口
 const STUN_FRIEND_R := 6.0       # 落点这么近有同伙就不扔（致盲不认敌我；敌侧致盲半径 9.5，取 6 折中：贴脸必护、远端面向偶发误闪是真实战术的一部分）
 const STUN_STILL_T := 1.5        # 触发门要连续开着这么久才动手（防一帧 LOS 抖动就扔）
-const STUN_FUSE := 1.7           # 与 throwable.gd 的闪光引信一致
 ## 整局统计：扔了几发进攻闪、被安全门拦几次（回归读这两个数证明这套逻辑真在跑）
 static var stun_throws := 0
 static var stun_refused := 0
@@ -1674,10 +1673,11 @@ func _release_stun() -> void:
     if h.length_squared() < 0.2:
         return
     var dir_h := h.normalized()
+    var fs := ThrowableData.spec("flash")
     var tb := Throwable.new()
     tb.kind = "flash"
     tb.instigator = self
-    tb.launch_dir = dir_h * clampf(h.length() / STUN_FUSE, 3.0, 9.0) + Vector3.UP * 2.4
+    tb.launch_dir = dir_h * clampf(h.length() / float(fs["fuse"]), 3.0, float(fs["throw_speed"])) + Vector3.UP * float(fs["throw_up"])
     Effects.root().add_child(tb)
     tb.global_position = global_position + Vector3(0, 1.5, 0) + dir_h * 0.45
 
@@ -1707,10 +1707,11 @@ func _release_grenade() -> void:
     if h.length_squared() < 0.2:
         return
     var dir_h := h.normalized()
+    var fs := ThrowableData.spec("frag")
     var tb := Throwable.new()
     tb.kind = "frag"
     tb.instigator = self
-    tb.launch_dir = dir_h * clampf(h.length() / FRAG_FUSE, 3.0, 9.0) + Vector3.UP * 2.4
+    tb.launch_dir = dir_h * clampf(h.length() / float(fs["fuse"]), 3.0, float(fs["throw_speed"])) + Vector3.UP * float(fs["throw_up"])
     Effects.root().add_child(tb)
     tb.global_position = global_position + Vector3(0, 1.5, 0) + dir_h * 0.45
 

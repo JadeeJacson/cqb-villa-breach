@@ -16,8 +16,16 @@ static var gap_throws := 0
 var rifle_director
 var m870_director
 
-var flash_count := 4
-var frag_count := 3
+var flash_count := ThrowableData.stock("flash")
+var frag_count := ThrowableData.stock("frag")
+
+
+## 补给入口（任务/目标系统用）：库存自此不必整局重置才能恢复。
+func add_throwables(kind: String, n: int) -> void:
+    if kind == "flash":
+        flash_count += n
+    elif kind == "frag":
+        frag_count += n
 
 var weapons: Array[Weapon] = []
 var current_index := 0
@@ -355,8 +363,9 @@ func _release_throw(kind: String) -> bool:
                 through_crack = true
     if through_crack:
         gap_throws += 1          # 成就「缝里塞惊喜」：从门缝塞进去一次（跨局累计，结算取差值）
-    t.launch_dir = dir.normalized() * (4.5 if through_crack else 9.0) \
-        + Vector3.UP * (1.1 if through_crack else 2.4)
+    var ts := ThrowableData.spec(kind)
+    t.launch_dir = dir.normalized() * (float(ts["gap_speed"]) if through_crack else float(ts["throw_speed"])) \
+        + Vector3.UP * (float(ts["gap_up"]) if through_crack else float(ts["throw_up"]))
     var spawn := from + (Vector3.DOWN * 0.25 if through_crack else dir * 0.35 + Vector3.DOWN * 0.05)
     var space := _player.get_world_3d().direct_space_state
     if not through_crack:

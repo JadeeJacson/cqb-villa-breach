@@ -162,13 +162,13 @@ func cancel_defuse() -> void:
 func _detonate() -> void:
     phase = Phase.DETONATED
     var pos := global_position + Vector3(0, 0.12, 0)
-    # 唯一一条爆炸伤害路径：破片雷本体，引信压到 0.05s
+    # 唯一一条爆炸伤害路径：破片雷本体，引信压到 0.05s（走 Throwable.setup
+    # 正式入口，不再戳写 _fuse 私有字段）
     var g := preload("res://scripts/weapons/throwable.gd").new()
-    g.kind = "frag"
+    g.setup("frag", 0.05)
     g.launch_dir = Vector3.ZERO
     get_parent().add_child(g)
     g.position = pos
-    g._fuse = 0.05
     EventBus.charge_detonated.emit(pos)
     queue_free()
 

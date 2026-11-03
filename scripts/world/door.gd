@@ -830,8 +830,7 @@ func _check_trap_trigger() -> void:
 
 
 ## 内部：引信到期就引爆。复用 Effects.explosion + EventBus.explosion 这条路径，
-## 与手雷/闪光弹是同一套演出。trap_dmg > 0 时对范围内 collider 按角色类型打伤害：
-## Player.damage / Enemy.take_damage（5 参数签名：amount, is_head=false, from_pos, attacker=null, part="grenade"）。
+## 与手雷/闪光弹是同一套演出；伤害同样走唯一结算 ExplosionDamage（见函数内注）。
 func _check_trap_detonate() -> void:
     var now := float(Time.get_ticks_msec()) / 1000.0
     if now < trap_detonate_at:
@@ -849,23 +848,14 @@ func _check_trap_detonate() -> void:
         AudioManager.play_3d("explosion", pos, 1.0, 1.0, 50.0)
         Effects.explosion(pos, false)
     if dmg > 0.0 and radius > 0.0:
-        var space := get_world_3d().direct_space_state
-        if space != null:
-            var q := PhysicsShapeQueryParameters3D.new()
-            var shp := SphereShape3D.new()
-            shp.radius = radius
-            q.shape = shp
-            q.transform = Transform3D(Basis(), pos)
-            q.collision_mask = 2 | 8 | SAFE_ACTOR_LAYER
-            var hits := space.intersect_shape(q, 32)
-            for h in hits:
-                var coll: Object = h.get("collider")
-                if coll == null or not is_instance_valid(coll):
-                    continue
-                if coll.has_meta("player") and coll.has_method("damage"):
-                    coll.damage(dmg, pos)
-                elif coll.is_in_group("enemies") and coll.has_method("take_damage"):
-                    coll.take_damage(dmg, false, pos, null, "grenade")
+        # 伤害走唯一结算 ExplosionDamage（2026-11-03 收敛）：原先这里自写一套
+        # 定额、无衰减、无遮挡、且不伤人质/搭档的结算，与手雷行为不一致。
+        # 现口径：峰值 = trap_dmg、线性衰减到 0、带姿态遮挡采样，受害者集合
+        # 与破片雷相同（敌人/人质主曲线、玩家/搭档玩家曲线）。
+        ExplosionDamage.apply(self, pos, {
+            "dmg_peak": dmg, "dmg_floor": 0.0, "lethal_radius": radius,
+            "player_peak": dmg, "player_floor": 0.0, "player_radius": radius,
+            "suppress_radius": 0.0, "suppress_amount": 0.0}, null)
     trap_armed = false
     trap_kind = Trap.NONE
     trap_detonate_at = 0.0

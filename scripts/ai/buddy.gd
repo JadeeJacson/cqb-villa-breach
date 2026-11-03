@@ -16,7 +16,7 @@ const CMD_TIMEOUT := 7.0              # 一道命令最多执行这么久，超�
 const CMD_WAIT_FLASH := 0.55          # 开缝之后等多久丢闪光（等门真的开出一道缝）
 const CMD_STANDOFF := 1.5             # 离门锁这么近才算"到位"
 const KICK_AGAIN := 1.0               # 上锁的门隔这么久再踹一脚
-const FRAG_HOSTAGE_R := 4.5           # 落点这么近有人质就不丢破片弹
+
 const DOWNED_BLEED := 40.0            # 倒地之后没人来拉，撑到这里才算牺牲
 const REVIVE_HOLD := 3.2              # 玩家要按住交互键这么久才拉得起来
 const REVIVE_HP := 70.0               # 拉起来不是满血：他还带着伤
@@ -971,17 +971,18 @@ func _toss_through(d: Door, kind: String) -> bool:
     var into: Vector3 = gap["dir"]
     # 破片弹会杀人：落点附近有人质就不丢。宁可不执行这条命令，
     # 也不能让玩家因为一次顺手的指挥而背上「误伤人质＝任务失败」
-    if kind == "frag" and _hostage_near(at, FRAG_HOSTAGE_R):
+    if kind == "frag" and _hostage_near(at, float(ThrowableData.spec("frag")["hostage_safe_radius"])):
         _toss_reason = "hostage_nearby"
         return false
     if kind == "flash":
         flash_count -= 1
     else:
         frag_count -= 1
+    var ts := ThrowableData.spec(kind)
     var t := Throwable.new()
     t.kind = kind
     t.instigator = self
-    t.launch_dir = into.normalized() * 4.5 + Vector3.UP * 1.1
+    t.launch_dir = into.normalized() * float(ts["gap_speed"]) + Vector3.UP * float(ts["gap_up"])
     Effects.root().add_child(t)
     t.global_position = at + Vector3.DOWN * 0.25
     # Identity-bearing notification after inventory and physical entity exist.

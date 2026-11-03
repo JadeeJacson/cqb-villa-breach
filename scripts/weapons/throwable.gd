@@ -1,13 +1,21 @@
 class_name Throwable
 extends RigidBody3D
-const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
-## 投掷物：闪光弹（1.7s 起爆，致盲视野内敌人+玩家）/ 破片雷（2.1s，范围伤害）。
+## 投掷物：闪光弹 / 破片雷。全部参数（引信/曲线/致盲/初速/库存）读
+## ThrowableData 数据表；破片伤害走唯一结算 ExplosionDamage，不在此自算。
 
 signal detonated(projectile: Throwable)
 
 var instigator: Node3D = null   # 出手时绑定；敌人/搭档的破片不能记在玩家账上
-var kind := "flash"              # "flash" / "frag"
+var kind := "flash"              # ThrowableData.CATALOG 的键："flash" / "frag"
 var launch_dir := Vector3.ZERO
+## 正式配置入口（替代旧的外部戳写 _fuse）：add_child 之前调用，
+## _ready 时 fuse_override >= 0 优先于数据表引信（炸药装置用 0.05s）。
+var fuse_override := -1.0
+
+
+func setup(p_kind: String, p_fuse: float = -1.0) -> void:
+    kind = p_kind
+    fuse_override = p_fuse
 
 ## 成就「一锅端」：单发破片雷同时击中 ≥2 名敌人的起爆次数（跨局累计，结算取快照差值）
 static var multi_frag_booms := 0
@@ -32,7 +40,7 @@ func _ready() -> void:
     shape.shape = s
     add_child(shape)
 
-    _fuse = 1.7 if kind == "flash" else 2.1
+    _fuse = fuse_override if fuse_override >= 0.0 else ThrowableData.fuse(kind)
     GrenadeVisual.build(self, kind)
 
     var pm := PhysicsMaterial.new()
@@ -74,52 +82,9 @@ func _detonate() -> void:
         EventBus.explosion.emit(pos, false)
         AudioManager.play_3d("explosion", pos, 3.0, 1.0, 80.0)
         Effects.explosion(pos, false)
-        if _frag_damage(pos) >= 2:
+        if ExplosionDamage.apply(self, pos, ThrowableData.spec("frag"),
+                instigator if is_instance_valid(instigator) else null) >= 2:
             multi_frag_booms += 1
     # Identity-bearing notification follows actual effects/damage, not an input tap.
     detonated.emit(self)
     queue_free()
-
-
-func _frag_damage(pos: Vector3) -> int:
-    var damaged := 0
-    # 敌人
-    for e in get_tree().get_nodes_in_group("enemies"):
-        var enemy := e as Enemy
-        if enemy == null or enemy.state == enemy.State.DEAD:
-            continue
-        var d := enemy.global_position.distance_to(pos)
-        if d >= 11.0:
-            continue
-        var exposure := _body_exposure(pos, enemy)
-        if exposure <= 0.0:
-            continue
-        if d < 6.5:
-            enemy.take_damage((95.0 * (1.0 - d / 6.5) + 12.0) * exposure, false, pos, instigator if is_instance_valid(instigator) else null, "grenade")
-            damaged += 1
-        else:
-            # Solid cover blocks fragments and near-miss suppression, not the sound event.
-            enemy.add_suppression(0.7 * exposure, pos)
-    # 玩家
-    var p := get_tree().get_first_node_in_group("player") as Player
-    if p != null and not p.is_dead:
-        var d := p.global_position.distance_to(pos)
-        if d < 5.0:
-            var exposure := _body_exposure(pos, p)
-            if exposure > 0.0:
-                p.damage((42.0 * (1.0 - d / 5.0) + 4.0) * exposure, pos)
-    return damaged
-
-
-func _body_exposure(source: Vector3, actor: Node3D) -> float:
-    # Sample the ACTUAL current pose. A fixed standing-head ray would damage a
-    # crouching/low-peeking player or kneeling suspect through cover above their head.
-    # Preserve legacy feet-based radius/falloff and attacker attribution.
-    var feet := actor.global_position
-    var head: Vector3 = (actor as Player).eye_position() if actor is Player else (actor as Enemy)._eye_pos()
-    var result := EffectCover.sample(get_world_3d().direct_space_state, source,
-        PackedVector3Array([feet.lerp(head, 0.15), feet.lerp(head, 0.6), head]))
-    if not result.ok:
-        push_error("Invalid grenade cover query: %s" % str(result.error))
-        return 0.0
-    return float(result.exposure)

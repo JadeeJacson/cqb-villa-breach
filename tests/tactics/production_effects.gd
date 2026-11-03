@@ -72,7 +72,8 @@ func _ready() -> void:
     check(hud.flash_amount() > 0.0, "open player flash")
     reset_actors()
     grenade.instigator = player
-    grenade.call("_frag_damage", source)
+    # 2026-11-03：破片结算收敛到共享服务 ExplosionDamage（原 Throwable._frag_damage），本文件改打服务入口，断言不变。
+    ExplosionDamage.apply(grenade, source, ThrowableData.spec("frag"), grenade.instigator)
     check(enemy.hp < 1000.0, "open enemy frag")
     check(player.hp < 100.0, "open player frag")
     check(enemy.last_hit_by_player, "player attribution preserved")
@@ -83,21 +84,21 @@ func _ready() -> void:
     check(float(enemy.get("_blind_timer")) == 0.0, "wall blocks enemy flash")
     check(is_equal_approx(enemy.morale, 100.0), "wall blocks flash morale penalty")
     check(hud.flash_amount() == 0.0, "wall blocks player flash")
-    grenade.call("_frag_damage", source)
+    ExplosionDamage.apply(grenade, source, ThrowableData.spec("frag"), grenade.instigator)
     check(enemy.hp == 1000.0, "wall blocks enemy frag")
     check(player.hp == 100.0, "wall blocks player frag")
     shield.collision_layer = 4
     await sync()
     reset_actors()
     flash(source)
-    grenade.call("_frag_damage", source)
+    ExplosionDamage.apply(grenade, source, ThrowableData.spec("frag"), grenade.instigator)
     check(float(enemy.get("_blind_timer")) == 0.0 and hud.flash_amount() == 0.0, "door blocks flash")
     check(enemy.hp == 1000.0 and player.hp == 100.0, "door blocks frag")
     shield.position.x = 20.0
     await sync()
     reset_actors()
     grenade.instigator = null
-    grenade.call("_frag_damage", source)
+    ExplosionDamage.apply(grenade, source, ThrowableData.spec("frag"), grenade.instigator)
     check(enemy.hp < 1000.0 and not enemy.last_hit_by_player, "open door and unknown attribution")
     shield.position = Vector3(0, -1, 0)
     (shield.get_child(0).shape as BoxShape3D).size = Vector3(20, 0.3, 20)
@@ -107,7 +108,7 @@ func _ready() -> void:
     await sync()
     reset_actors()
     flash(Vector3(0, -2, 0))
-    grenade.call("_frag_damage", Vector3(0, -2, 0))
+    ExplosionDamage.apply(grenade, Vector3(0, -2, 0), ThrowableData.spec("frag"), grenade.instigator)
     check(float(enemy.get("_blind_timer")) == 0.0 and hud.flash_amount() == 0.0, "floor blocks flash at close radius")
     check(enemy.hp == 1000.0 and player.hp == 100.0, "floor blocks frag")
     # Far near-miss suppression must not pass through a solid wall either.
@@ -116,7 +117,7 @@ func _ready() -> void:
     (shield.get_child(0).shape as BoxShape3D).size = Vector3(12, 6, 0.3)
     await sync()
     reset_actors()
-    grenade.call("_frag_damage", source)
+    ExplosionDamage.apply(grenade, source, ThrowableData.spec("frag"), grenade.instigator)
     check(float(enemy.get("_suppression")) == 0.0, "wall blocks near-miss suppression")
     # Intact panes transmit optical flash, but cannot make the wall behind transparent.
     enemy.position = Vector3(-0.5, 0, -4)
@@ -137,7 +138,7 @@ func _ready() -> void:
     (shield.get_child(0).shape as BoxShape3D).size = Vector3(12, 0.6, 0.3)
     await sync()
     reset_actors()
-    grenade.call("_frag_damage", source)
+    ExplosionDamage.apply(grenade, source, ThrowableData.spec("frag"), grenade.instigator)
     var open_damage := 95.0 * (1.0 - enemy.global_position.distance_to(source) / 6.5) + 12.0
     check(enemy.hp < 1000.0 and enemy.hp > 1000.0 - open_damage, "low cover attenuates actual enemy damage")
     # Actual low player camera/capsule pose, not a synthetic standing-height sample.
@@ -150,7 +151,7 @@ func _ready() -> void:
     capsule_node.position.y = 0.45
     await sync()
     reset_actors()
-    grenade.call("_frag_damage", source)
+    ExplosionDamage.apply(grenade, source, ThrowableData.spec("frag"), grenade.instigator)
     check(player.hp == 100.0, "low player pose has no phantom standing-head exposure")
     Effects.level_root = null
     print("[TACTICAL-E-PRODUCTION-DONE] checks=%d failures=%d" % [checks, failures])

@@ -244,7 +244,9 @@ func _check_grenades() -> void:
         var e := _fixture(Enemy.State.HESITATE, Vector3(10, 0, 0))
         t.set("instigator", source)
         add_child(t)
-        t._frag_damage(Vector3(15, 0, 0))
+        # 2026-11-03：破片结算已收敛到共享服务 ExplosionDamage（原 Throwable._frag_damage），
+        # 本用例改打服务入口，断言口径（伤害 + 按出手人归责）不变。
+        ExplosionDamage.apply(t, Vector3(15, 0, 0), ThrowableData.spec("frag"), source)
         _ok(e.hp < 100 and _gm.roe_violations == (1 if source == _player else 0),
             "真实破片范围伤害按出手人归责（玩家=%s，违规=%d）" % [source == _player, _gm.roe_violations])
         t.free()
