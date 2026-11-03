@@ -4061,26 +4061,6 @@
    ]
   },
   {
-   "id": "s_23.rail_s",
-   "floor": "f3",
-   "part": "rail",
-   "exterior": false,
-   "portal": "s_23",
-   "rooms": [
-    "stairwell3"
-   ],
-   "min": [
-    0.2,
-    6.8,
-    11.475
-   ],
-   "max": [
-    1.4,
-    7.8,
-    11.525
-   ]
-  },
-  {
    "id": "s_23.rail_w",
    "floor": "f3",
    "part": "rail",
@@ -4121,7 +4101,7 @@
    ]
   },
   {
-   "id": "s_3r.rail_n",
+   "id": "s_3r.rail_s",
    "floor": "f4",
    "part": "rail",
    "exterior": false,
@@ -4132,12 +4112,12 @@
    "min": [
     0.2,
     10.2,
-    6.475
+    11.475
    ],
    "max": [
     1.4,
     11.2,
-    6.525
+    11.525
    ]
   },
   {
@@ -5376,7 +5356,7 @@
     6.5,
     11.5
    ],
-   "ascend": "+z",
+   "ascend": "-z",
    "y0": 6.8,
    "y1": 10.2,
    "steps": 19,
