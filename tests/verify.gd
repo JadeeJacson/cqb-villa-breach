@@ -2756,7 +2756,10 @@ func _check_difficulty() -> void:
         "人数随难度单调上升（%d / %d / %d）" % [int(d0["enemies"]), int(d1["enemies"]), int(d2["enemies"])])
     _ok(int(d0["enemies"]) == LevelBuilder.ENEMY_COUNT and int(d0["marksmen"]) == 2 and int(d0["rush"]) == 3,
         "标准档 == 接系统之前的默认排布（12 名 / 2 狙击 / 3 冲锋）")
-    var org: Dictionary = Enemy.KIND_CFG[Enemy.Kind.RIFLE]
+    # S1 同源化后 KIND_CFG 不再存伤害数值：先把伤害带从绑定枪派生出来，
+    # 难度缩放的逐字契约在解析后的表上验（契约本身不变）。
+    var org: Dictionary = Enemy.KIND_CFG[Enemy.Kind.RIFLE].duplicate(true)
+    org["dmg"] = Enemy.damage_band(org)
     var std: Dictionary = GameState.scaled_kind(org, d0)
     var std_dmg: Array = std["dmg"]
     var org_dmg: Array = org["dmg"]

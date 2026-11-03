@@ -44,11 +44,23 @@ static var nav_giveups := 0
 static var limb_submits := 0
 
 # --- 类型参数表 ---
+# 伤害不写死数值（P4-2 S1 同源化）：每类只绑一把枪表里的枪（gun）+ 占其
+# 伤害的比例带（dmg_frac，按绑定枪当前伤害校准：ak 27 / m870 每丸 13 / br01 32），
+# 实际带宽由 damage_band() 从 WeaponData 派生——枪表调伤害，NPC 同步传导；
+# 派生结果与旧写死带逐值相同（[10,14] / [7,11] / [24,32]），契约在回归里钉着。
+# 其余字段（连发/停顿/散布/弹丸数）是行为参数，留在本表。
 const KIND_CFG := {
-    Kind.RIFLE:     {"hp": 100.0, "combat_speed": 3.1, "dmg": [10.0, 14.0], "burst": [3, 5], "burst_cd": 0.11, "pause": [0.85, 1.6], "spread_base": 2.2, "shots": 1, "voice_pitch": 1.0},
-    Kind.RUSH:       {"hp": 70.0,  "combat_speed": 4.1, "dmg": [7.0, 11.0], "burst": [2, 4], "burst_cd": 0.35, "pause": [0.7, 1.3], "spread_base": 6.5, "shots": 6, "voice_pitch": 1.15},
-    Kind.MARKSMAN:   {"hp": 85.0,  "combat_speed": 2.6, "dmg": [24.0, 32.0], "burst": [1, 1], "burst_cd": 0.0, "pause": [1.8, 2.6], "spread_base": 0.7, "shots": 1, "voice_pitch": 0.9},
+    Kind.RIFLE:     {"hp": 100.0, "combat_speed": 3.1, "gun": "ak", "dmg_frac": [10.0 / 27.0, 14.0 / 27.0], "burst": [3, 5], "burst_cd": 0.11, "pause": [0.85, 1.6], "spread_base": 2.2, "shots": 1, "voice_pitch": 1.0},
+    Kind.RUSH:       {"hp": 70.0,  "combat_speed": 4.1, "gun": "m870", "dmg_frac": [7.0 / 13.0, 11.0 / 13.0], "burst": [2, 4], "burst_cd": 0.35, "pause": [0.7, 1.3], "spread_base": 6.5, "shots": 6, "voice_pitch": 1.15},
+    Kind.MARKSMAN:   {"hp": 85.0,  "combat_speed": 2.6, "gun": "br01", "dmg_frac": [24.0 / 32.0, 1.0], "burst": [1, 1], "burst_cd": 0.0, "pause": [1.8, 2.6], "spread_base": 0.7, "shots": 1, "voice_pitch": 0.9},
 }
+
+
+## 某兵种的实际伤害带：绑定枪的枪表伤害 × 比例带（难度缩放由 scaled_kind 在此之后施加）。
+static func damage_band(cfg: Dictionary) -> Array:
+    var gun_dmg := WeaponData.make(String(cfg["gun"])).damage
+    var frac: Array = cfg["dmg_frac"]
+    return [gun_dmg * float(frac[0]), gun_dmg * float(frac[1])]
 
 var kind := Kind.RIFLE
 ## 语音包分组（按兵种）：分组名与 assets/voice/manifest.json 的 group 一致。
@@ -549,7 +561,9 @@ func _ready() -> void:
     add_to_group("enemies")
     _ad_digest = Adaptive.digest(GameState.pending_seed, GameState.career)
     # 判定体积在 _build_body() 里随关节树一起挂 —— 见 Hitboxes.attach
-    _cfg = GameState.scaled_kind(KIND_CFG[kind], GameState.diff_cfg())
+    var base_cfg: Dictionary = KIND_CFG[kind].duplicate(true)
+    base_cfg["dmg"] = damage_band(base_cfg)
+    _cfg = GameState.scaled_kind(base_cfg, GameState.diff_cfg())
     hp = _cfg["hp"]
     _hp_max = hp
     # 每个人扛压能力不同：阈值带随机，避免一屋子人整齐划一地同时举手
@@ -2434,7 +2448,7 @@ func _fire_one_shot() -> void:
     var shots: int = cfg["shots"]
     var last_end := muzzle + aim * 40.0
     for i in shots:
-        var dir := _cone_dir(aim, spread_deg)
+        var dir := Ballistics.cone_dir(aim, spread_deg)
         var hit := _ray(muzzle, dir, 50.0, 1 | 2 | 4)
         var end_pos := muzzle + dir * 50.0
         if not hit.is_empty():
@@ -2469,14 +2483,7 @@ func _fire_one_shot() -> void:
     Effects.muzzle_flash(muzzle)
 
 
-func _cone_dir(base: Vector3, deg: float) -> Vector3:
-    var rad := deg_to_rad(randf_range(0.0, deg))
-    var ang := randf() * TAU
-    var up := Vector3.UP if absf(base.y) < 0.9 else Vector3.RIGHT
-    var right := base.cross(up).normalized()
-    var true_up := right.cross(base).normalized()
-    var t := tan(rad)
-    return (base + right * cos(ang) * t + true_up * sin(ang) * t).normalized()
+
 
 
 # ============================================================

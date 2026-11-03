@@ -11,6 +11,11 @@ extends CharacterBody3D
 ## 走位用 MOVE_MASK（不含 64：跪在门口的人不该把通路堵死）—— 这两个口径是刻意分开的。
 
 const GRAVITY := 18.0
+## 搭档火力口径（P4-2 S1 同源化）：绑枪表 vk9，伤害带 = 其枪表伤害 × 比例
+## （[11,15] 按 vk9 当前 19 点伤害校准，枪表调了同比传导）；原先两处写死
+## 的 randf_range(11, 15) 已删。连发/换弹节奏是行为参数，仍在本文件常数里。
+const BUDDY_GUN := "vk9"
+const BUDDY_DMG_FRAC := [11.0 / 19.0, 15.0 / 19.0]
 const FOLLOW_SPEED := 3.4
 const CMD_TIMEOUT := 7.0              # 一道命令最多执行这么久，超时自动放弃回到跟随（锁门踹不开时不会永远杵在门口）
 const CMD_WAIT_FLASH := 0.55          # 开缝之后等多久丢闪光（等门真的开出一道缝）
@@ -1178,6 +1183,12 @@ func _tick_firing(_delta: float) -> void:
         _fire_cooldown = 0.12 if _burst_left > 0 else randf_range(0.9, 1.5)
 
 
+## 每一发的伤害：绑定枪（BUDDY_GUN）的枪表伤害 × 设计比例带，逐发掷点。
+func _shot_damage() -> float:
+    var d := WeaponData.make(BUDDY_GUN).damage
+    return randf_range(d * BUDDY_DMG_FRAC[0], d * BUDDY_DMG_FRAC[1])
+
+
 func _fire_one_shot() -> void:
     # 命中入口再守一次：直接调用或目标刚切态也不能绕过保护。
     if not is_instance_valid(_target) or not _target.can_be_engaged():
@@ -1187,7 +1198,7 @@ func _fire_one_shot() -> void:
     var aim := (_target.global_position + Vector3.UP * 1.15 - muzzle).normalized()
     var dist := global_position.distance_to(_target.global_position)
     var spread := clampf(1.2 + dist * 0.28, 1.2, 6.0)
-    var dir := _cone_dir(aim, spread)
+    var dir := Ballistics.cone_dir(aim, spread)
     var q := PhysicsRayQueryParameters3D.create(muzzle, muzzle + dir * 50.0, SIGHT_MASK)
     var hit := get_world_3d().direct_space_state.intersect_ray(q)
     var end_pos := muzzle + dir * 50.0
@@ -1196,12 +1207,12 @@ func _fire_one_shot() -> void:
         var c: Object = hit.collider
         var context := {"position": hit.position, "direction": dir, "shot_id": Effects.next_blood_shot()}
         if c == _target:
-            _target.take_damage(randf_range(11.0, 15.0), false, muzzle, self, "torso", context)
+            _target.take_damage(_shot_damage(), false, muzzle, self, "torso", context)
         elif c is Enemy:
             # 子弹是真的：挡在目标前面的另一个持枪嫌犯照样中弹；举手/戴铐的人不算（不替玩家犯处决）
             var other := c as Enemy
             if other.can_be_engaged():
-                other.take_damage(randf_range(11.0, 15.0), false, muzzle, self, "torso", context)
+                other.take_damage(_shot_damage(), false, muzzle, self, "torso", context)
         else:
             Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
     AudioManager.play_3d("buddy_shot", muzzle, -7.0, randf_range(0.97, 1.03), 60.0)
@@ -1210,13 +1221,7 @@ func _fire_one_shot() -> void:
     Effects.muzzle_flash(muzzle)
 
 
-func _cone_dir(base: Vector3, deg: float) -> Vector3:
-    var rad := deg_to_rad(randf_range(0.0, deg))
-    var ang := randf() * TAU
-    var up := Vector3.UP if absf(base.y) < 0.9 else Vector3.RIGHT
-    var right := base.cross(up).normalized()
-    var true_up := right.cross(base).normalized()
-    return (base + right * cos(ang) * tan(rad) + true_up * sin(ang) * tan(rad)).normalized()
+
 
 
 # ============================================================

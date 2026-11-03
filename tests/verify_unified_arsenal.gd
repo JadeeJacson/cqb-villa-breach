@@ -27,6 +27,7 @@ func run() -> void:
     _check_migration()
     _check_cold_load_attachments()
     _check_attachment_applicability()
+    _check_npc_damage_sourcing()
     var routes := {
         "ak": "res://scripts/fps/ak/fps_ak_v4_view.gd",
         "ar15": "res://scripts/fps/ar/fps_ar_view.gd",
@@ -136,6 +137,31 @@ func _check_attachment_applicability() -> void:
         "setter still allows scope on a free-optic gun")
     GameState.gun_attachments = keep_attachments
     GameState.career = keep_career
+
+
+func _check_npc_damage_sourcing() -> void:
+    # P4-2 S1 契约：NPC 伤害改由枪表派生（敌人三兵种各绑一把枪、搭档绑 vk9），
+    # 派生带必须与旧写死值逐值相等——同源化只改来源，不改平衡。
+    var rifle: Array = Enemy.damage_band(Enemy.KIND_CFG[Enemy.Kind.RIFLE])
+    check(absf(float(rifle[0]) - 10.0) < 0.01 and absf(float(rifle[1]) - 14.0) < 0.01,
+        "enemy rifle band derives to [10,14] from ak")
+    var rush: Array = Enemy.damage_band(Enemy.KIND_CFG[Enemy.Kind.RUSH])
+    check(absf(float(rush[0]) - 7.0) < 0.01 and absf(float(rush[1]) - 11.0) < 0.01,
+        "enemy rush band derives to [7,11] from m870 per-pellet")
+    var mm: Array = Enemy.damage_band(Enemy.KIND_CFG[Enemy.Kind.MARKSMAN])
+    check(absf(float(mm[0]) - 24.0) < 0.01 and absf(float(mm[1]) - 32.0) < 0.01,
+        "enemy marksman band derives to [24,32] from br01")
+    check(String(Enemy.KIND_CFG[Enemy.Kind.RIFLE]["gun"]) == "ak"
+        and String(Enemy.KIND_CFG[Enemy.Kind.RUSH]["gun"]) == "m870"
+        and String(Enemy.KIND_CFG[Enemy.Kind.MARKSMAN]["gun"]) == "br01",
+        "enemy kinds bind ak / m870 / br01")
+    check(Buddy.BUDDY_GUN == "vk9", "buddy binds vk9")
+    var vk := Data.make("vk9").damage
+    check(absf(vk * float(Buddy.BUDDY_DMG_FRAC[0]) - 11.0) < 0.01
+        and absf(vk * float(Buddy.BUDDY_DMG_FRAC[1]) - 15.0) < 0.01,
+        "buddy band derives to [11,15] from vk9")
+    check(Ballistics.cone_dir(Vector3.FORWARD, 0.0) == Vector3.FORWARD,
+        "unified cone_dir passes through at zero spread")
 
 
 func _check_director(id: String, expected: String) -> void:

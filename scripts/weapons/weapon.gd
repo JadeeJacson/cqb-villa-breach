@@ -313,7 +313,7 @@ func try_fire(spread_deg: float) -> bool:
 
     _blood_shot_id = Effects.next_blood_shot()
     for i in data.pellets:
-        var dir := _cone_dir(base_dir, spread_deg)
+        var dir := Ballistics.cone_dir(base_dir, spread_deg)
         if _fire_bullet(from, dir, muzzle_world):
             any_hit = true
 
@@ -554,15 +554,7 @@ func _suppress_near_misses(a: Vector3, b: Vector3) -> void:
             enemy.add_suppression(0.34, a)
 
 
-func _cone_dir(base: Vector3, deg: float) -> Vector3:
-    if deg <= 0.01:
-        return base
-    var rad := deg_to_rad(randf_range(0.0, deg))
-    var ang := randf() * TAU
-    var up := Vector3.UP if absf(base.y) < 0.9 else Vector3.RIGHT
-    var right := base.cross(up).normalized()
-    var true_up := right.cross(base).normalized()
-    return (base + right * cos(ang) * tan(rad) + true_up * sin(ang) * tan(rad)).normalized()
+
 
 
 # ============================================================
