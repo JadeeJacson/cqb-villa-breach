@@ -206,3 +206,16 @@ static func step_door_retreat(body: CharacterBody3D, direction: Vector3, origin:
     body.velocity.y -= 18.0 * delta
     body.move_and_slide()
     return (body.global_position-origin).dot(direction) < .875
+
+
+## step_door_retreat 的通用版（躲雷用）：沿 direction 从 origin 最多撤 max_dist。
+## 同样是独立于导航的直给速度步进，碰撞/重力为准；到达距离上限返回 false。
+static func step_flee(body: CharacterBody3D, direction: Vector3, origin: Vector3, max_dist: float, speed: float, delta: float) -> bool:
+    var remaining := max_dist - maxf(0.0,(body.global_position-origin).dot(direction))
+    if remaining <= .025: return false
+    var want := direction * minf(maxf(speed,1.5),remaining/maxf(delta,.001))
+    if body.get("_nav") != null: body.get("_nav").velocity = want
+    body.velocity.x = want.x;body.velocity.z = want.z
+    body.velocity.y -= 18.0 * delta
+    body.move_and_slide()
+    return (body.global_position-origin).dot(direction) < max_dist - .025

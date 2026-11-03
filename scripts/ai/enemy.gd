@@ -238,6 +238,15 @@ const FLUSH_MAX_D := 15.0
 const FLUSH_FRIEND_R := 3.0
 const FLUSH_HOSTAGE_R := 5.0
 const FLUSH_STILL_SPEED := 0.6    # 目标速度低于这个数才算"他没动"
+
+# --- 躲雷（2026-11-03 P4-1 F2）：看见/听见活破片雷落近身就撤 ---
+## 感知半径内、引信还够跑的破片雷，沿背离方向撤至多 FRAG_FLEE_DIST；
+## 同一颗雷只触发一次。致盲中只剩听觉：FRAG_FLEE_NEAR 内才反应。
+const FRAG_FLEE_R := 8.0
+const FRAG_FLEE_NEAR := 3.0
+const FRAG_FLEE_MIN_LEFT := 0.45
+const FRAG_FLEE_DIST := 4.2
+const FRAG_FLEE_TIME := 1.4
 ## 整局统计：扔了几次、被安全门拦下几次、落点都在哪（回归读这三个数）
 static var flush_throws := 0
 static var flush_refused := 0
@@ -358,6 +367,11 @@ var _stuck_total := 0.0
 var _door_retreat_left := 0.0
 var _door_retreat_dir := Vector3.ZERO
 var _door_retreat_origin := Vector3.ZERO
+var _frag_flee_left := 0.0
+var _frag_flee_dir := Vector3.ZERO
+var _frag_flee_origin := Vector3.ZERO
+var _flee_scan := 0.0
+var _flee_seen := {}
 ## 逼掩体：目标静止了多久、冷却还剩多久、前摇还剩多久（>0 就是已经喊过"手雷"了）
 var _flush_still := 0.0
 var _flush_cd := 4.0
@@ -1519,6 +1533,8 @@ func _tick_combat(delta: float) -> void:
     _tick_flush(delta)
     # 噩梦档：他在掩体后蹦来蹦去咬不死 → 朝他面前扔闪光（vigilant 门控，其余档直接返回）
     _tick_stun(delta)
+    # 躲雷感知（撤离动作在下面的移动段执行，优先于导航移动）
+    _tick_frag_flee(delta)
     # 战术层每帧走一遍计时器与蹲/探的连续量（决策仍按下面 _reposition_cd 的拍子）
     _tick_tack(delta)
 
@@ -1532,12 +1548,56 @@ func _tick_combat(delta: float) -> void:
     # 于是找掩体/包抄的 path 请求了却没人走（敌人只转身不开步），重力也不积分，
     # 而 nav.velocity 留着上一条路径的方向 —— 观察账把这种"站着开枪"读成
     # 「想走却走不动、前面没东西」（实测那 2.13s 就是这么来的）。
-    if _nav_active:
+    if _frag_flee_left > 0.0:
+        # 躲雷撤离中：直给速度步进（Ai.step_flee），不走导航、不等决策拍子。
+        _frag_flee_left = maxf(0.0, _frag_flee_left - delta)
+        _stair_hop.pause()
+        if not Ai.step_flee(self, _frag_flee_dir, _frag_flee_origin, FRAG_FLEE_DIST,
+                float(KIND_CFG[kind]["combat_speed"]), delta):
+            _frag_flee_left = 0.0
+    elif _nav_active:
         # 探头那半步要慢下来（0.45 倍），否则读起来是"冲出去"而不是"探出去"。
         # 转移与老行为都按 KIND_CFG 的原速 —— 速度是 V3.1 定过的手感，难度表不缩放它。
         _move(float(KIND_CFG[kind]["combat_speed"]) * _tack_speed(), delta)
     else:
         _hold(delta)
+
+
+## 躲雷感知：0.15s 一扫活着的破片雷。看得见（_sees_point）或已经贴脸
+## （FRAG_FLEE_NEAR 内、听得见落地）才算察觉；察觉后置 _frag_flee_* 状态，
+## 实际撤离在 _tick_combat 的移动段以 Ai.step_flee 执行。
+func _tick_frag_flee(delta: float) -> void:
+    if _frag_flee_left > 0.0:
+        return
+    _flee_scan -= delta
+    if _flee_scan > 0.0:
+        return
+    _flee_scan = 0.15
+    for t in get_tree().get_nodes_in_group("throwables"):
+        var g := t as Throwable
+        if g == null or g.kind != "frag" or not g.is_live():
+            continue
+        var gid := g.get_instance_id()
+        if _flee_seen.has(gid):
+            continue
+        if g.time_left() < FRAG_FLEE_MIN_LEFT:
+            continue
+        var gp := g.global_position
+        var d := global_position.distance_to(gp)
+        if d > FRAG_FLEE_R:
+            continue
+        if d > FRAG_FLEE_NEAR and (_blind_timer > 0.0 or not _sees_point(gp)):
+            continue
+        _flee_seen[gid] = true
+        var away := global_position - gp
+        away.y = 0.0
+        if away.length_squared() < 0.04:
+            away = -global_transform.basis.z
+            away.y = 0.0
+        _frag_flee_dir = away.normalized()
+        _frag_flee_origin = global_position
+        _frag_flee_left = minf(g.time_left(), FRAG_FLEE_TIME)
+        return
 
 
 func _tick_flush(delta: float) -> void:

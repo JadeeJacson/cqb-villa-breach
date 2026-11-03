@@ -44,6 +44,7 @@ var throw_failure := ""
 var _throw_kind := ""
 var _throw_clock := 0.0
 var _throw_view: Node3D
+var _throw_arc: ThrowArc
 var _throw_released := false
 ## 投掷前旧枪是否可见：FPS 导演接管时旧枪是藏着的（可见的是 V4 视图），
 ## 投完不能无条件 `visible = true`，否则旧枪会叠到 V4 手臂上。
@@ -333,6 +334,9 @@ func _throw(kind: String) -> void:
     _throw_view = ThrowView.new()
     vm.holder.add_child(_throw_view)
     _throw_view.setup(kind)
+    if ThrowArc.enabled:
+        _throw_arc = ThrowArc.new()
+        Effects.root().add_child(_throw_arc)
     _throw_prev_visible = current().visible
     current().visible = false
     AudioManager.play_2d("throw_pin", -12.0)
@@ -398,6 +402,22 @@ func _tick_throw(delta: float) -> void:
         return
     _throw_clock += maxf(delta, 0.0)
     if is_instance_valid(_throw_view): _throw_view.pose(_throw_clock)
+    # 预瞄弧线：只在撒手前（prepare）跟随当前瞄准方向重算；门缝塞投走缝位
+    # 出手、弹道不成立，瞄到开缝门时不画。对照 _release_throw 的出口口径。
+    if _throw_arc != null and is_instance_valid(_throw_arc):
+        if _throw_released:
+            _throw_arc.clear()
+        else:
+            var crack = _player.cracked_door_aimed() if _throw_kind == "flash" else null
+            if crack != null and is_instance_valid(crack):
+                _throw_arc.clear()
+            else:
+                var from := _player.eye_position()
+                var dir := _player.eye_forward()
+                var ts := ThrowableData.spec(_throw_kind)
+                var vel := (dir.normalized() * float(ts["throw_speed"]) + Vector3.UP * float(ts["throw_up"])) / Throwable.MASS
+                _throw_arc.update_arc(from + dir * 0.35 + Vector3.DOWN * 0.05, vel,
+                    _player.get_world_3d().direct_space_state)
     if _throw_clock >= 0.42 and not _throw_released:
         _throw_released = true
         if not _release_throw(_throw_kind):
@@ -415,6 +435,8 @@ func _tick_throw(delta: float) -> void:
 func _end_throw(phase: String, reason := "") -> void:
     if is_instance_valid(_throw_view): _throw_view.queue_free()
     _throw_view = null
+    if _throw_arc != null and is_instance_valid(_throw_arc): _throw_arc.queue_free()
+    _throw_arc = null
     current().visible = _throw_prev_visible
     throw_phase = phase
     throw_failure = reason

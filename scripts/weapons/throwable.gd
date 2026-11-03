@@ -5,6 +5,10 @@ extends RigidBody3D
 
 signal detonated(projectile: Throwable)
 
+## 本体质量：_ready 里施加的 launch_dir 是冲量，真实初速 = launch_dir / MASS
+## （ThrowArc 预瞄按此换算，两处必须同源）。
+const MASS := 0.4
+
 var instigator: Node3D = null   # 出手时绑定；敌人/搭档的破片不能记在玩家账上
 var kind := "flash"              # ThrowableData.CATALOG 的键："flash" / "frag"
 var launch_dir := Vector3.ZERO
@@ -16,6 +20,15 @@ var fuse_override := -1.0
 func setup(p_kind: String, p_fuse: float = -1.0) -> void:
     kind = p_kind
     fuse_override = p_fuse
+
+
+## 敌方避雷感知用：还活着（未起爆）/ 引信剩余秒数。
+func is_live() -> bool:
+    return not _done
+
+
+func time_left() -> float:
+    return _fuse
 
 ## 成就「一锅端」：单发破片雷同时击中 ≥2 名敌人的起爆次数（跨局累计，结算取快照差值）
 static var multi_frag_booms := 0
@@ -29,7 +42,8 @@ const GrenadeVisual = preload("res://scripts/tactics/grenade_visual.gd")
 func _ready() -> void:
     collision_layer = 16
     collision_mask = 1 | 4 | 8
-    mass = 0.4
+    mass = MASS
+    add_to_group("throwables")
     continuous_cd = true
     contact_monitor = true
     max_contacts_reported = 4
