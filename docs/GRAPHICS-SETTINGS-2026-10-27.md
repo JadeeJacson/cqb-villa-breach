@@ -12,8 +12,8 @@
 | --- | --- |
 | `scripts/core/graphics_settings.gd` | 设置表（SCHEMA）、六档预设、运行时落地、跨图适配、存档。autoload 名 `GraphicsSettings` |
 | `scripts/ui/graphics_panel.gd` | 面板本体（表驱动生成）。主菜单与暂停菜单共用同一份实现 |
-| `tests/verify_graphics_settings.gd` | 契约套件（74 项断言），另有 `tests/shot_graphics_panel.gd` 出图工具 |
-| `tests/verify_graphics_maps.gd` | **跨地图实测套件**（192 项断言，2026-11-03 加教学楼后 219 项）：逐张图启动，断言设置真的落到那张图 |
+| `tests/verify_graphics_settings.gd` | 契约套件（85 项断言），另有 `tests/shot_graphics_panel.gd` 出图工具 |
+| `tests/verify_graphics_maps.gd` | **跨地图实测套件**（246 项断言 / 九张图，2026-11-03 含教学楼与电视台）：逐张图启动，断言设置真的落到那张图 |
 
 存档写 `user://graphics_settings.cfg`（**独立文件**：不动 `user://settings.cfg` 的既有格式）。
 档名由逐项真值反推 —— 玩家手改过任何一项，档位就落回「自定义」。

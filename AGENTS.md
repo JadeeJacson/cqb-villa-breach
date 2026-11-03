@@ -100,10 +100,10 @@ python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.
   `--headless --editor --import --quit`（不限时），成功后再给回归加 `--no-import`。
 - **画质与性能设置层**（2026-10-27 新增，`scripts/core/graphics_settings.gd`）：动了设置表、预设、
   面板、敌人骨骼预算或任何渲染落地路径，要额外跑 `--suites graphics_settings`（85 项）
-  **与 `--suites graphics_maps`（192 项）**。
+  **与 `--suites graphics_maps`（246 项 / 九张图，2026-11-03 起含电视台）**。
   它的两条硬契约是「默认档逐字等于出厂观感」与「每一项玩家都改得动」——
   这两条红了就是动了已验收的基线，不是设置项本身写错。
-- **跨地图适配要靠 `graphics_maps` 证，不靠推理**（2026-10-27）：七张图逐张启动，
+- **跨地图适配要靠 `graphics_maps` 证，不靠推理**（2026-10-27）：九张图逐张启动（2026-11-03 起含电视台），
   验「玩家的选择跨换图存活」与「跟随场景回到那张图自己的作者值」。
   三个反复踩到的坑，写设置层时先记住：
   ① `SceneTree.current_scene` 在新场景的 `_ready` 期间**还是上一张图** ——

@@ -32,6 +32,7 @@ const MAPS: Array = [
 	{"id": "mall_reset", "label": "商场 · 重制", "mission": 3, "scene": "res://scenes/main.tscn"},
 	{"id": "motel_ring", "label": "双环旅馆", "mission": 2, "scene": "res://scenes/main.tscn"},
 	{"id": "classroom", "label": "教学楼 · 正位", "mission": 4, "scene": "res://scenes/main.tscn"},
+	{"id": "tv_station", "label": "电视台 · 正位", "mission": 5, "scene": "res://scenes/main.tscn"},
 	{"id": "legacy_motel", "label": "经典 · 老夜栖旅舍", "mission": 2, "scene": "res://scenes/dev/legacy_motel_mission.tscn"},
 	{"id": "legacy_depot", "label": "经典 · 老北仓", "mission": 1, "scene": "res://scenes/dev/legacy_depot_mission.tscn"},
 	{"id": "legacy_mall", "label": "经典 · 老商场", "mission": 3, "scene": "res://scenes/dev/legacy_mall_mission.tscn"},
