@@ -49,8 +49,19 @@ var shot_age := 1.0
 var magazine_visible := true
 var left_target := Vector3.ZERO
 var family := "ar"
+## Per-family framing (metres): hip_z = hip receiver distance, relief = ADS eye relief.
+## The "ar" row is the long-rail calibration datum; qbz optic socket sits 7 cm behind its
+## origin with a 47 cm stock, so pushing its relief deeper shoves the stock into the
+## camera - 0.44 is the deepest row that keeps the stock out of the view frustum.
+const FAMILY_FRAMING := {
+    "ar": {"hip_z": -0.34, "relief": 0.34},
+    "br01": {"hip_z": -0.48, "relief": 0.50},
+    "qbz": {"hip_z": -0.48, "relief": 0.40},
+}
+var hip_origin := Vector3(0.12,-0.20,-0.48)
 
 func _ready() -> void:
+    hip_origin.z = float(FAMILY_FRAMING.get(family, FAMILY_FRAMING["br01"]).hip_z)
     if optic_id not in ["none","sq01_frameless","sq02_thinframe"]:
         failure = "AR long-rail FPS candidate supports none/sq01_frameless/sq02_thinframe only"
         push_error(failure); return
@@ -153,11 +164,12 @@ func sync_fps_snapshot(snap: Dictionary, delta: float) -> void:
 func _w(a: float,b: float,x: float) -> float:
     return smoothstep(a,b,x)
 func weapon_pose(value: float) -> Transform3D:
-    var hip := Transform3D(Basis(Vector3.UP,0.047)*Basis(Vector3.RIGHT,-0.02),Vector3(0.12,-0.20,-0.48))
+    var framing: Dictionary = FAMILY_FRAMING.get(family, FAMILY_FRAMING["br01"])
+    var hip := Transform3D(Basis(Vector3.UP,0.047)*Basis(Vector3.RIGHT,-0.02),hip_origin)
     # Actual optic aperture; without optic, retain the virtual alignment datum (no rear mesh).
     var aperture := anchor("OPTIC_Aperture") if optic != null else anchor("WPN_SightRear")
     var center: Vector3 = weapon.global_transform.affine_inverse()*aperture.global_position
-    var ads := Transform3D(Basis.IDENTITY,Vector3(-center.x,-center.y,-profile.eye_relief_m-center.z))
+    var ads := Transform3D(Basis.IDENTITY,Vector3(-center.x,-center.y,-float(framing.relief)-center.z))
     var w := smoothstep(0,1,clampf(value,0,1))
     return Transform3D(hip.basis.slerp(ads.basis,w),hip.origin.lerp(ads.origin,w))
 func sample(value: float) -> void:
