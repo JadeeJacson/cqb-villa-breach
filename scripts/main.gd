@@ -304,6 +304,7 @@ func _start_run() -> void:
     # Actual pose collection currently costs milliseconds on CPU. Explicit
     # opt-in until the production budget is met; never tax every normal mission.
     if Engine.get_meta("cqb_live_replay_enabled", false):
+        # 生产默认 tactical 代；legacy_detail 只供回归钉兼容代契约，无玩家入口（P4-4 S1 定版，详见 live_replay.gd 头注）
         live_replay = (preload("res://scripts/replay/live_replay.gd").new() if Engine.get_meta("cqb_replay_legacy_detail", false) else preload("res://scripts/replay/tactical_replay.gd").new())
         live_replay.name = "LiveReplay"
         add_child(live_replay)

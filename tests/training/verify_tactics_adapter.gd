@@ -23,7 +23,7 @@ func run() -> void:
         if button.text.begins_with("战术练习"):entry = button
     check(entry != null,"tactics entry in actual intro UI")
     if entry != null:entry.pressed.emit()
-    check(training.title.text == "战术练习 / 可单独选择" and training.actions.get_child_count() == 4,"actual entry routes to explicit tactics/throw choice")
+    check(training.title.text == "战术练习 / 可单独选择" and training.actions.get_child_count() == 5,"actual entry routes to explicit tactics/throw choice")
     training.actions.get_child(0).pressed.emit()
     check(training.tactics_active and not get_tree().paused,"actual choice button enters stance lesson")
     training.start_practice(true)

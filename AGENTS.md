@@ -75,7 +75,7 @@ GitHub」是**远程沙箱时期**的产物，在本机不适用，不要再照�
 ## 门禁
 
 日常门禁 = 快速五件套（compile + ui + foundation + mission_launch + classroom_smoke，
-当前 360 项断言：145+37+110+57+11，约 35 秒），
+当前 366 项断言：145+37+116+57+11，约 35 秒），
 `--output` 指到 `F:\Dev\Projects\game-lab\_scratch\regress\...`，不要落进工程：
 
 ```
@@ -92,6 +92,10 @@ python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.
   `tests/classroom/diag_*.gd`，别把冒烟绿当成图做完了。
 - 生产别墅另有一套更严的 `tests/run_villa_round2.py`（22 套，含三轮完整实战）。该 runner 在 Windows 上只设
   `XDG_DATA_HOME`，不隔离 `user://`；复跑时额外设 `APPDATA=<工程外目录>`，不要写进真实存档。
+- **回放/训练专项门禁**（2026-11-03 P4-4 立）：四套 isolated 契约（回放核心、live 控制、
+  live 视觉、训练战术）不在 run_regression 的 SPECS 里，改 `scripts/replay/` 或
+  `scripts/flow/training_*` 时另跑聚合脚本 `python tests/run_isolated_all.py --godot <路径>
+  --output <工程外目录>`，四套全绿才算过。
 - 首次或大量新增资源后，导入可能超出回归器内置的 180 秒 import 预算；先手动跑
   `--headless --editor --import --quit`（不限时），成功后再给回归加 `--no-import`。
 - **画质与性能设置层**（2026-10-27 新增，`scripts/core/graphics_settings.gd`）：动了设置表、预设、

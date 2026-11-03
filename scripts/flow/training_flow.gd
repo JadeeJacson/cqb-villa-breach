@@ -209,7 +209,8 @@ func _tactics_tick() -> void:
         tactics_active = false
         stage = Stage.INTRO
         var times := Progress.bump("stance_basics_v1")
-        _modal("战术姿态练习完成　·　本课已完成 %d 次" % times,"已实际完成蹲伏、左右侧倾、夜视切换与恢复、手电切换与恢复。姿态练习不等于交战、队友破门或投掷物教学；不计入生涯。\n可继续基础操练，或进入行动简报。")
+        # 标题被 adapter 契约逐字钉住（verify_tactics_adapter），次数放正文首行
+        _modal("战术姿态练习完成","本课已完成 %d 次。\n已实际完成蹲伏、左右侧倾、夜视切换与恢复、手电切换与恢复。姿态练习不等于交战、队友破门或投掷物教学；不计入生涯。\n可继续基础操练，或进入行动简报。" % times)
         _button("继续基础操练",func() -> void: start_practice(true))
         _button("继续投掷物练习",start_throwing)
         _button("行动简报",briefing)
@@ -253,7 +254,7 @@ func _throwing_tick() -> void:
         throwing_active = false
         stage = Stage.INTRO
         var times := Progress.bump("throwing_basics_v1")
-        _modal("投掷物练习完成　·　本课已完成 %d 次" % times,"已使用正式库存投出闪光弹与破片，并等待各自真实引信起爆。库存按真实消耗保留；重置训练才能恢复。未认证所有遮挡/队友协同战术，不计入生涯。")
+        _modal("投掷物练习完成","本课已完成 %d 次。\n已使用正式库存投出闪光弹与破片，并等待各自真实引信起爆。库存按真实消耗保留；重置训练才能恢复。未认证所有遮挡/队友协同战术，不计入生涯。" % times)
         _button("继续基础操练",func() -> void: start_practice(true))
         _button("重练投掷物（保留库存）",start_throwing)
         _button("行动简报",briefing)

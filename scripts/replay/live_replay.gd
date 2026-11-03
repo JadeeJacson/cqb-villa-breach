@@ -1,6 +1,14 @@
 extends Node
 ## Actual mission observer. Never emits combat signals or writes live actor state.
 ## Full-session disk chunks plus validated inert prototypes; same installed build.
+##
+## 【三代关系定版，P4-4 S1】回放共三层：核心层（replay_format/recorder/file/
+## player，格式地基）→ 本类（live：整局分片 + 逐骨骼视觉存档，兼容代）→
+## tactical_replay.gd（extends 本类，20Hz 语义快照，**生产默认**）。
+## 生产装配点在 main.gd：默认装 tactical；Engine meta
+## `cqb_replay_legacy_detail` 为真才装本类——该开关**没有任何玩家入口**，
+## 只有回归用它钉住兼容代的字节契约，是测试专用、不是隐藏设置。
+## 本类自此冻结：新能力一律进 tactical 代或核心层，不再往兼容代加。
 const Recorder = preload("res://scripts/replay/replay_recorder.gd")
 const Playback = preload("res://scripts/replay/replay_player.gd")
 const Track = preload("res://scripts/replay/live_visual_track.gd")
@@ -182,10 +190,16 @@ func _on_player_died() -> void:
 
 ## 清单元数据：三键兼容账（engine/source/visual，旧校验认它们）+ 身份账。
 ## 值全是短字符串、总键数远低于格式上限 16（replay_session.validate）。
+## GameState 走懒解析：隔离契约工程里没有这个 autoload，缺了就只写兼容账，
+## 不许因为记账把回放本身弄崩（专项门禁 run_controls_isolated 钉着这条）。
 func _session_meta() -> Dictionary:
-    var meta := {"engine": Engine.get_version_info().string, "source": "production.mission", "visual": "silent.same-build.v1",
-        "mission": GameState.mission_name(), "op": GameState.op_name(),
-        "difficulty": GameState.diff_name(), "variant": GameState.variant_name()}
+    var meta := {"engine": Engine.get_version_info().string, "source": "production.mission", "visual": "silent.same-build.v1"}
+    var gs: Node = get_node_or_null("/root/GameState")
+    if gs != null and gs.has_method("mission_name"):
+        meta["mission"] = gs.mission_name()
+        meta["op"] = gs.op_name()
+        meta["difficulty"] = gs.diff_name()
+        meta["variant"] = gs.variant_name()
     for k in _end_meta:
         meta[k] = _end_meta[k]
     return meta
