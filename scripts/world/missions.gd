@@ -91,6 +91,24 @@ const MISSIONS := [
         # 口径：diag_route 实测走路 546.6m × villa 米/秒（par 未实机校准，待制作人窗口）。
         "par": [215.0, 290.0, 380.0],
     },
+    {
+        "id": 5,
+        "map_key": "tv_station",
+        "name": "深夜电视台",
+        "builder": "res://scripts/world/site/tv_station_mission_builder.gd",
+        # 2026-11-03 新图（P1 接入第 3 步，WIP）：第一张 site 数据驱动的图——几何/摆件
+        # 出自 procedural-city 生成管线 + asset-library 子集 vendor，装配走
+        # scripts/world/site/site_level.gd；任务锚点/分数线以
+        # data/levels/tv_station/tv_station.mission.json 为唯一事实。
+        # 四种玩法全开（spec.operations 四行各有 par），23 樘门、15 敌 2 人质；
+        # 已知欠账：par 是导航巡回实测 709.8m 折算的估算值（未实机校准，验收点 A），
+        # 几何账（map_audit）未结，环境/灯光为首版（见 builder 的 make_environment）。
+        "brief_head": "夜间行动 · 肃清电视台大楼、扶起人质，返回门前街道撤离圈",
+        "span_note": "四层电视台 · 大堂/演播厅/导播间/机房 · 楼顶天线区",
+        "menu_ops": [0, 1, 2, 3],
+        # 分数线唯一事实是 spec.operations 各行；这里只留清剿那一行，供不走 spec 的旧记账读。
+        "par": [280.0, 380.0, 495.0],
+    },
 ]
 
 

@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "map_key": "tv_station",
+ "note": "深夜电视台 v1（WIP）：四玩法全开（清剿/解救/守点/突袭）。几何与锚点源自 procedural-city site 管线（tv_station.level.json）；任务锚点取自 site 锚点与房间内点位，全部经引擎冒烟验过胶囊 fit 与导航可达。site 数据无 a_exit 锚点，撤离点 exit.street 为任务侧定义的门前街道点（紧邻出生点，照教学楼 exit.front 的排法）。par 为估算值：导航巡回实测 709.8m（diag 口径：入口依次走完全部敌哨位/人质/物证再回撤离点）× villa 口径 0.394/0.533/0.695 得清剿行，其余玩法按教学楼相对比例缩放，未实机校准（待验收点 A）。",
+ "entry": "start.player",
+ "buddy": "start.buddy",
+ "exit": "exit.street",
+ "hold": "objective.hold.studio",
+ "charge": "objective.charge.server",
+ "anchors": {
+  "start.player": [
+   0.6,
+   0.0,
+   28.0
+  ],
+  "start.buddy": [
+   2.8,
+   0.0,
+   28.0
+  ],
+  "exit.street": [
+   5.2,
+   0.0,
+   29.6
+  ],
+  "objective.hold.studio": [
+   23.0,
+   3.4,
+   16.75
+  ],
+  "objective.charge.server": [
+   17.0,
+   6.8,
+   17.8
+  ],
+  "ingress.street": [
+   8.5,
+   0.0,
+   30.5
+  ],
+  "ingress.lobby": [
+   5.0,
+   0.0,
+   18.675
+  ],
+  "enemy.security": [
+   13.0,
+   0.0,
+   19.0
+  ],
+  "patrol.f1a": [
+   12.0,
+   0.0,
+   13.75
+  ],
+  "patrol.f1b": [
+   30.0,
+   0.0,
+   13.75
+  ],
+  "enemy.meeting": [
+   13.0,
+   0.0,
+   6.5
+  ],
+  "enemy.storage": [
+   27.0,
+   0.0,
+   18.5
+  ],
+  "enemy.utility": [
+   26.5,
+   0.0,
+   8.0
+  ],
+  "enemy.newsroom": [
+   6.0,
+   3.4,
+   18.5
+  ],
+  "enemy.studio": [
+   27.5,
+   3.4,
+   18.5
+  ],
+  "enemy.green": [
+   15.5,
+   3.4,
+   8.5
+  ],
+  "patrol.f2a": [
+   4.0,
+   3.4,
+   13.75
+  ],
+  "patrol.f2b": [
+   28.0,
+   3.4,
+   13.75
+  ],
+  "enemy.voice": [
+   13.0,
+   3.4,
+   18.3
+  ],
+  "enemy.server": [
+   14.0,
+   6.8,
+   20.0
+  ],
+  "enemy.makeup": [
+   15.5,
+   6.8,
+   8.5
+  ],
+  "enemy.wardrobe": [
+   6.0,
+   6.8,
+   18.5
+  ],
+  "enemy.archive": [
+   26.5,
+   6.8,
+   8.5
+  ],
+  "enemy.roof": [
+   24.0,
+   10.2,
+   10.0
+  ],
+  "hostage.studio": [
+   24.5,
+   3.4,
+   20.0
+  ],
+  "hostage.server": [
+   20.0,
+   6.8,
+   20.5
+  ],
+  "ev.tape.approach": [
+   10.9,
+   3.4,
+   19.8
+  ],
+  "ev.console.approach": [
+   19.0,
+   3.4,
+   15.9
+  ],
+  "ev.server.approach": [
+   18.2,
+   6.8,
+   16.6
+  ]
+ },
+ "enemies": [
+  {
+   "anchor": "enemy.security",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "patrol.f1a",
+   "behavior": "patrol",
+   "route": "f1"
+  },
+  {
+   "anchor": "enemy.meeting",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.storage",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.utility",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.newsroom",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.studio",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.green",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "patrol.f2a",
+   "behavior": "patrol",
+   "route": "f2"
+  },
+  {
+   "anchor": "enemy.voice",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.server",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.makeup",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.wardrobe",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.archive",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.roof",
+   "behavior": "hold"
+  }
+ ],
+ "hostages": [
+  "hostage.studio",
+  "hostage.server"
+ ],
+ "ingress": [
+  "ingress.street",
+  "ingress.lobby"
+ ],
+ "evidence": [
+  {
+   "label": "母带",
+   "approach": "ev.tape.approach",
+   "position": [
+    9.6,
+    3.6,
+    18.15
+   ]
+  },
+  {
+   "label": "导播间硬盘",
+   "approach": "ev.console.approach",
+   "position": [
+    16.6,
+    3.6,
+    16.75
+   ]
+  },
+  {
+   "label": "服务器镜像盘",
+   "approach": "ev.server.approach",
+   "position": [
+    17.0,
+    7.0,
+    17.8
+   ]
+  }
+ ],
+ "operations": [
+  {
+   "op": 0,
+   "initial_mult": 1.0,
+   "par": [
+    280.0,
+    380.0,
+    495.0
+   ]
+  },
+  {
+   "op": 1,
+   "initial_mult": 1.0,
+   "par": [
+    195.0,
+    270.0,
+    345.0
+   ]
+  },
+  {
+   "op": 2,
+   "initial_mult": 1.0,
+   "hold_seconds": 150.0,
+   "par": [
+    170.0,
+    230.0,
+    300.0
+   ]
+  },
+  {
+   "op": 3,
+   "initial_mult": 1.0,
+   "par": [
+    220.0,
+    310.0,
+    395.0
+   ]
+  }
+ ],
+ "patrols": {
+  "f1": [
+   "patrol.f1a",
+   "patrol.f1b"
+  ],
+  "f2": [
+   "patrol.f2a",
+   "patrol.f2b"
+  ]
+ }
+}
