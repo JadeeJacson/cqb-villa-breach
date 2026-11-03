@@ -151,6 +151,25 @@ const DIFF_NAMES := ["标准", "硬核", "噩梦"]
 ##   vigilant=true  打开 enemy.gd 的警戒行为层（开局全警戒/贴掩体/瞄声源/不离岗/探头拉满）
 ##   hear           声音警觉增益倍率（听觉灵敏）
 ##   morale_scale   士气缩放（0.55 = 明显更顽固，看守用独立钉死值）
+## ============================================================
+##  调参通道总账（2026-11-03 P4-3 S3）：影响敌人行为的一共五条通道，
+##  以前职责全靠各通道自己的头注、没有一处合账。调平衡前先看这张表：
+##   ① 难度 DIFF_PLAN（本文件）→ scaled_kind 缩放 hp/dmg/spread/pause 四项
+##      + 噩梦行行为钥匙（vigilant/hear/morale_scale）；enemy._ready 消费。
+##   ② 战术层 enemy_tactics（本文件 F5 档位）→ 门控掩体/蹲/探头/小队协同，
+##      与难度正交、默认全开；enemy 各战术 tick 消费。
+##   ③ 自适应 Adaptive（world/adaptive_director.gd，默认关）→ 只乘三处感觉
+##      杠杆：听觉（_on_heard）、士气（shout/witness）、接敌犹豫（_enter_combat），
+##      消费点清单在该文件头注；关着时恒 1.0、逐字不变。
+##   ④ 时段 PERC_VARIANTS（enemy.gd）→ 按时段给视/听感知倍率，_perc() 消费。
+##   ⑤ 潜行开关 GameState.stealth（仅别墅）→ Hears.enabled 与 see_acc 计量
+##      的启用条件；规则本体在 stealth 相关套件。
+##  乘法关系（最容易踩的一条）：听觉警觉的累加在 enemy._on_heard 一行里
+##  三路相乘——声音增益 × 难度 hear（①，仅噩梦行）× Adaptive hear（③）；
+##  时段 hear（④）不乘这一行、作用在 _react_to_sound 的反应/移动半径上。
+##  动其中一路前先想另外几路。士气同理受 ①morale_scale × MORALE 表 × 性格
+##  temper × ③morale 四路决定。
+## ============================================================
 const DIFF_PLAN := [
     {"enemies": 12, "marksmen": 2, "rush": 3, "hp": 1.0, "dmg": 1.0, "spread": 1.0, "rate": 1.0, "truck_escape": 600.0},
     {"enemies": 14, "marksmen": 3, "rush": 4, "hp": 1.25, "dmg": 1.35, "spread": 0.85, "rate": 0.8, "truck_escape": 480.0},

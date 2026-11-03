@@ -208,6 +208,21 @@ static func step_door_retreat(body: CharacterBody3D, direction: Vector3, origin:
     return (body.global_position-origin).dot(direction) < .875
 
 
+## 点可视原语（P4-3 F2）：from→to 直线无遮挡（命中点距目标 ≤0.35m 算通，
+## 近到 0.2m 内直接算通）。Enemy._sees_point 用它；「看人」的身份判定
+## （如 Buddy 要求命中体就是目标本人）是另一层语义，不在这里。
+static func ray_clear(space: PhysicsDirectSpaceState3D, from: Vector3, to: Vector3, mask: int) -> bool:
+    var d := to - from
+    var dist := d.length()
+    if dist < 0.2:
+        return true
+    var q := PhysicsRayQueryParameters3D.create(from, to, mask)
+    var hit := space.intersect_ray(q)
+    if hit.is_empty():
+        return true
+    return (hit["position"] as Vector3).distance_to(from) > dist - 0.35
+
+
 ## step_door_retreat 的通用版（躲雷用）：沿 direction 从 origin 最多撤 max_dist。
 ## 同样是独立于导航的直给速度步进，碰撞/重力为准；到达距离上限返回 false。
 static func step_flee(body: CharacterBody3D, direction: Vector3, origin: Vector3, max_dist: float, speed: float, delta: float) -> bool:

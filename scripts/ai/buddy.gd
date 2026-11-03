@@ -17,6 +17,10 @@ const GRAVITY := ActorKit.GRAVITY   # 单一真值在 ActorKit（P4-3 S1）
 const BUDDY_GUN := "vk9"
 const BUDDY_DMG_FRAC := [11.0 / 19.0, 15.0 / 19.0]
 const FOLLOW_SPEED := 3.4
+const FOLLOW_BACK := 1.8         # 跟随站位：玩家身后（原先裸写在 FOLLOW 分支，P4-3 M2）
+const FOLLOW_SIDE := 0.9         # 跟随站位：侧偏
+const FOLLOW_ARRIVE := 1.6       # 离站位近于此算到位、停步
+const STAND_DECEL := 12.0        # 站立待命时的水平减速率（原先裸写两处）
 const CMD_TIMEOUT := 7.0              # 一道命令最多执行这么久，超时自动放弃回到跟随（锁门踹不开时不会永远杵在门口）
 const CMD_WAIT_FLASH := 0.55          # 开缝之后等多久丢闪光（等门真的开出一道缝）
 const CMD_STANDOFF := 1.5             # 离门锁这么近才算"到位"
@@ -29,6 +33,8 @@ const DOWNED_BLEED_PER_DMG := 0.06    # 躺着还在挨枪，每点伤害多漏�
 const DOWNED_SHOUT := 4.5             # 倒地呼救的间隔
 const EYE_OFFSET := Vector3(0, 1.55, 0)
 const SIGHT_FOV_COS := cos(deg_to_rad(70.0))    # 队友视野比敌人宽
+const SIGHT_RANGE := 26.0        # 队友感知半径（原先裸写在 _can_see 里）
+
 ## 视线与弹道要读 64 层（`Enemy.SURRENDER_LAYER`）：**以前队友的子弹是直接穿过跪着的人的**
 ## （mask 1|4|8 里没有 64），他可以一发从举手者胸前打过去、落到背后那个人身上。
 ## 加上 64 之后跪着的人第一次成为"能挡枪线的人体"，配套的安全门在 `_tick_firing()` 里
@@ -427,6 +433,11 @@ func _physics_process(delta: float) -> void:
 func _scan_enemies() -> void:
     # 选目标按「威胁分」而不是单纯最近：正在交战/正对着我们的人优先，
     # 当前目标有滞回加成（别每 0.15s 在两个人之间来回甩枪口）。
+    # 感知口径（P4-3 F2 对齐后的成文差异，别当漏接）：队友是「扫描即锁定」——
+    # 0.15s 扫描节拍是他唯一的延迟，**不设敌人那套 see_rate 确认计量**：
+    # 队友是玩家的第二双眼睛，慢半拍的代价由玩家买单，且 foundation/buddy 的
+    # 可见性探针把「看得见即选中」钉成了契约。命中判定也不同：队友要求射线
+    # 命中体就是目标本人（_can_see），敌人看点走 Ai.ray_clear 的容差口径。
     var best: Enemy = null
     var best_s := -INF
     for e in get_tree().get_nodes_in_group("enemies"):
@@ -496,7 +507,7 @@ func _can_see(e: Enemy) -> bool:
     var eye: Vector3 = _rig.gaze_origin() if _rig != null else global_position + EYE_OFFSET
     var to := e.global_position + Vector3.UP * 1.2 - eye
     var dist := to.length()
-    if dist > 26.0:
+    if dist > SIGHT_RANGE:
         return false
     var dir := to / dist
     var facing: Vector3 = _rig.gaze_forward() if _rig != null else -global_transform.basis.z
@@ -540,17 +551,17 @@ func _tick_behavior(delta: float) -> void:
             # 关掉它的原始担心（站着的人被安全速度推着走）不成立：期望速度已经是 0，
             # RVO 给他的安全速度也是 0，他不会漂；留在图里才是对的——别人该绕着他走。
             _nav.velocity = Vector3.ZERO
-            velocity.x = move_toward(velocity.x, 0.0, delta * 12.0)
-            velocity.z = move_toward(velocity.z, 0.0, delta * 12.0)
+            velocity.x = move_toward(velocity.x, 0.0, delta * STAND_DECEL)
+            velocity.z = move_toward(velocity.z, 0.0, delta * STAND_DECEL)
             velocity.y -= GRAVITY * delta
             move_and_slide()
             return
 
     match order:
         Order.FOLLOW:
-            var behind := _player.global_position - _player.global_transform.basis.z * 1.8 + _player.global_transform.basis.x * 0.9
+            var behind := _player.global_position - _player.global_transform.basis.z * FOLLOW_BACK + _player.global_transform.basis.x * FOLLOW_SIDE
             var dist := global_position.distance_to(behind)
-            if dist > 1.6:
+            if dist > FOLLOW_ARRIVE:
                 _nav.target_position = behind
                 _move_nav(FOLLOW_SPEED if dist > 4.0 else FOLLOW_SPEED * 0.55, delta)
             else:

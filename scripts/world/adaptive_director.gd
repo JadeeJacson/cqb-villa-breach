@@ -12,6 +12,13 @@ extends RefCounted
 ## 默认关（GameState.adaptive，O 热键切）：消费侧全部判开关，默认档逐字不变
 ## ——verify 的警觉精确值断言就是默认档的哨兵。杠杆的"值"没有回歸背书，
 ## 它们是手感，最终以制作人窗口里的判定为准。
+##
+## 消费点清单（2026-11-03 P4-3 S3 补账，五条调参通道的总账在 game_state.gd
+## DIFF_PLAN 上方）：全部经 enemy.gd 的 _ad(key)，共三键五处——
+##   hear     → enemy._on_heard 的警觉累加（与难度 hear、时段 hear 相乘）
+##   morale   → enemy 的 shout_morale_hit 结算与两处目击同伴倒地
+##   hesitate → enemy._enter_combat 的接敌开火冷却
+## 新杠杆先在这里登记消费点，再去 enemy.gd 接线。
 
 const CLAMP_LO := 0.7
 const CLAMP_HI := 1.3

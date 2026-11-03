@@ -297,6 +297,13 @@ var hp := 100.0
 var target: Node3D = null          # 当前交战目标：Player 或 Buddy
 ## 警觉值 0~100：所有声音事件按「距离/半径」往里累加，30 起疑去看、70 举枪戒备、看见玩家直接交战
 var alertness := 0.0
+## 警觉阈值与衰减（原先裸字面量散在 _react_to_sound 三处与衰减行，P4-3 M2 收口；
+## 阈值与头注的「30 起疑 / 70 戒备」是同一组数）
+const ALERT_WARY := 30.0
+const ALERT_ALARM := 70.0
+const ALERT_DECAY := 2.6          # 警觉回落（/秒）
+const ALERT_DECAY_VIGIL := 1.3    # 噩梦档回落更慢
+const SUPPRESSION_DECAY := 0.22   # 压制回落（/秒）
 ## ============================================================
 ##  士气参数表（2026-10-11 收口）
 ##  原来这 14 个数散在 6 个函数里（_ready / shout_morale_hit / _on_explosion /
@@ -727,7 +734,7 @@ func _physics_process(delta: float) -> void:
         _player_fired_timer -= delta
     # 压制衰减 / 近战硬直倒计时
     if _suppression > 0.0:
-        _suppression = maxf(0.0, _suppression - delta * 0.22)
+        _suppression = maxf(0.0, _suppression - delta * SUPPRESSION_DECAY)
     if _stun_timer > 0.0:
         _stun_timer -= delta
 
@@ -750,7 +757,7 @@ func _physics_process(delta: float) -> void:
 
     # 警觉值随时间回落：没人再出声，慢慢放回巡逻。
     # 噩梦档回落减半（"始终保持谨慎"）：同样一声枪响，老档 38 秒忘干净，噩梦档 77 秒还端着枪。
-    alertness = maxf(0.0, alertness - delta * (1.3 if _vigilant() else 2.6))
+    alertness = maxf(0.0, alertness - delta * (ALERT_DECAY_VIGIL if _vigilant() else ALERT_DECAY))
     if _face_timer > 0.0:
         _face_timer -= delta
         var to_f := _face_pos - global_position
@@ -1104,8 +1111,8 @@ func _react_to_sound(pos: Vector3, kind: StringName) -> void:
     var at := (pos if directed else _anchored(pos, reach)) \
         if global_position.distance_to(pos) <= hear_move_r(float(_perc()["hear"])) else global_position
     # 破门/爆炸这种动静，直接进戒备状态并把枪口对准声源
-    if loud or alertness >= 70.0:
-        if alertness >= 70.0 and state != State.ALERT:
+    if loud or alertness >= ALERT_ALARM:
+        if alertness >= ALERT_ALARM and state != State.ALERT:
             _enter_alert(at)
         elif state == State.ALERT:
             _nav_to(at)
@@ -1116,7 +1123,7 @@ func _react_to_sound(pos: Vector3, kind: StringName) -> void:
         # 噩梦档"始终瞄着声音方向"：老 1.2s 只够回头看一眼，噩梦档钉住 12s，
         # 直到新信息（新声源/看见目标）覆盖它
         _face_timer = VIGIL_FACE_T if _vigilant() else 1.2
-    elif alertness >= 30.0:
+    elif alertness >= ALERT_WARY:
         _alert_to(at)
 
 
@@ -1752,17 +1759,8 @@ func _release_stun() -> void:
 
 ## "这个点上的身体我看得见于吗"：与 _can_see_node 同一条射线，只是终点是坐标而不是节点
 func _sees_point(at_p: Vector3) -> bool:
-    var eye := _eye_pos()
-    var aim := at_p + Vector3.UP * 1.15
-    var to_p := aim - eye
-    var dist := to_p.length()
-    if dist < 0.2:
-        return true
-    var hit := _ray(eye, to_p / dist, dist, 1 | 2 | 4)
-    if hit.is_empty():
-        return true
-    var hp: Vector3 = hit["position"]
-    return hp.distance_to(eye) > dist - 0.35
+    # 点可视判定已收口到 Ai.ray_clear（与其它「看点」判定共用，P4-3 F2）。
+    return Ai.ray_clear(get_world_3d().direct_space_state, _eye_pos(), at_p + Vector3.UP * 1.15, 1 | 2 | 4)
 
 
 ## 撒手：复用玩家那套 Throwable（破片雷 2.1s 引信、走 EventBus.explosion 的既有范围伤害）
