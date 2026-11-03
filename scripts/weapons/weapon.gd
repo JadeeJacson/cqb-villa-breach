@@ -499,9 +499,6 @@ static func _hit_target(collider: Object) -> Node:
     if collider == null or not collider.has_meta("target"):
         return null
     return collider.get_meta("target") as Node
-    if collider == null or not collider.has_meta("target"):
-        return null
-    return collider.get_meta("target") as Node
 
 
 func _part_mult(part: String) -> float:

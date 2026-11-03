@@ -94,9 +94,11 @@ func set_gun_optic(gun_id: String, kind: int) -> void:
 ## 于是"带哪把"变成一个真决策，而不是又多两个键。
 var loadout_guns: Array[String] = ["ak", "m870", "p17"]
 
-## 这个槽此刻真正能用哪把枪：枪表里有这一号 + 已经解锁（每槽 0 号是默认，永远算解锁）。
-## 校验放在**读**的时候而不是只在写的时候：`user://settings.cfg` 是明文，
-## 改一行就白拿一把没打出来的枪，那"装备是打出来的"这条规则就形同虚设（抑制器/倍镜同理）。
+## 这个槽此刻真正能用哪把枪。校验只有一条：必须是该槽 CATALOG 的成员，
+## 不是就回落该槽首把。**枪本身没有解锁门**（解锁目录 UNLOCKS 里只有抑制器
+## 与倍镜两项，回归有断言钉着 all guns available）——旧注释曾写"已解锁才给用"，
+## 是已废弃设计的残留，2026-11-03 P4-2 M3 按实现改正。校验放在读时同理：
+## settings.cfg 是明文，手改一个不存在的 id 不能让装配拿到空气枪。
 func gun_id(slot: int) -> String:
     var list := WeaponData.ids_for_slot(slot)
     if list.is_empty():
@@ -107,8 +109,7 @@ func gun_id(slot: int) -> String:
     return want
 
 
-## 该槽能循环到的候选：默认那把 + 已解锁的那些。锁着的枪不出现在循环里，
-## 面板上直接写"未解锁 · 需要：…"，玩家不用猜为什么按了没反应。
+## 该槽能循环到的候选 = 该槽全表（枪无解锁门，见 gun_id 注）。
 func gun_choices(slot: int) -> Array[String]:
     var list := WeaponData.ids_for_slot(slot)
     var out: Array[String] = []

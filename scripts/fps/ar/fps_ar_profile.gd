@@ -2,6 +2,10 @@ extends RefCounted
 ## Long-rail AR: straight-in magazine, non-reciprocating rear charging handle.
 ## State-machine marker time is the only action clock; no AK rocking-mag events.
 const Base = preload("res://scripts/fps/core/fps_weapon_profile.gd")
+## 时间缩放基线 = 基枪（ak）的 reload_time：动画时长按它标定，各枪按自己
+## 的 reload_time 等比缩放。基枪数值一改这里必须跟着改——回归有等式断言钉着
+## （原先是散在表达式里的裸常数 2.15，脱锚了没人知道，P4-2 M2）。
+const BASE_RELOAD := 2.15
 static func make(data = null, feel_mult: float = 1.0) -> Dictionary:
     var p := Base.smg()
     p.id = "ar_longrail"
@@ -17,7 +21,7 @@ static func make(data = null, feel_mult: float = 1.0) -> Dictionary:
         p.capacity = int(data.mag_size)
         p.fire_interval = 60.0 / maxf(float(data.rpm), 1.0)
         p.auto = bool(data.auto_fire)
-        scale_time = maxf(float(data.reload_time), 0.3) / 2.15
+        scale_time = maxf(float(data.reload_time), 0.3) / BASE_RELOAD
     scale_time /= maxf(feel_mult, 0.1)
     for key in ["reload_tac", "reload_empty", "reload_charge"]:
         p[key] = p[key].duplicate(true)

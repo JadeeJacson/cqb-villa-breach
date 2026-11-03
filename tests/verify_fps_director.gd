@@ -14,6 +14,7 @@ var _failed := 0
 class FakeData:
     var id := "ak"
     var model_kind := "rifle"
+    var view_family := "ak"   # 与 WeaponData 同名字段：FpsDirector 按它路由视图
     var mag_size := 30
     var reserve := 90
     var rpm := 600.0

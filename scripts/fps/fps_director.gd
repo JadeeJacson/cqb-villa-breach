@@ -97,6 +97,16 @@ var _view_fov := VIEW_FOV
 const KNIFE_VIEW_PATH := "res://scripts/fps/knife/fps_knife_view.gd"
 const KnifeProfile = preload("res://scripts/fps/knife/fps_knife_profile.gd")
 
+## 视图路由表：WeaponData.view_family → 视图脚本（P4-2 M2 显式化）。
+## 原先是 id 名单 + model_kind 的嵌套三元兜底：ak/scar_l 靠「都不是」落进
+## AK 视图，新步枪也会无声继承——现每把枪在数据表里显式声明视图族，
+## 未知族回落 VIEW_PATH（与旧兜底同一落点）。m870 不经此表（专属导演）。
+const VIEW_BY_FAMILY := {
+    "ak": VIEW_PATH, "ar": AR_VIEW_PATH, "cs01": CS01_VIEW_PATH,
+    "smg": SMG_VIEW_PATH, "special": SPECIAL_VIEW_PATH,
+    "pistol": PISTOL_VIEW_PATH, "knife": KNIFE_VIEW_PATH,
+}
+
 func has_slot(index: int) -> bool:
     return _slots.has(index)
 
@@ -163,13 +173,13 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     if view_factory.is_valid():
         v = view_factory.call()
     else:
-        var script = load(SPECIAL_VIEW_PATH if _is_special() else (AR_VIEW_PATH if _is_ar() else (CS01_VIEW_PATH if _is_cs01() else (SMG_VIEW_PATH if _is_smg() else (KNIFE_VIEW_PATH if _is_knife() else (PISTOL_VIEW_PATH if String(weapon.data.model_kind) == "pistol" else VIEW_PATH))))))
+        var script = load(String(VIEW_BY_FAMILY.get(String(weapon.data.view_family), VIEW_PATH)))
         if script == null:
             return false
         v = script.new()
-        if _is_special() and "family" in v:
+        if String(weapon.data.view_family) == "special" and "family" in v:
             v.family = String(weapon.data.id)
-        if _is_ar() and "family" in v:
+        if String(weapon.data.view_family) == "ar" and "family" in v:
             # 视图数据驱动：family 就是 realism_v1 下的素材目录名，
             # 只有真正另开了一套美术的 id 才需要离开默认的 "ar"。
             var art := String(weapon.data.id)

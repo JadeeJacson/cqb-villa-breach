@@ -1,6 +1,8 @@
 extends Node
 
 const Data = preload("res://scripts/weapons/weapon_data.gd")
+const ArProfileT = preload("res://scripts/fps/ar/fps_ar_profile.gd")
+const Cs01ProfileT = preload("res://scripts/fps/cs01/fps_cs01_profile.gd")
 const Fixtures = preload("res://tests/verify_fps_director.gd")
 const Director = preload("res://scripts/fps/fps_director.gd")
 const M870Model = preload("res://scripts/weapons/m870_model.gd")
@@ -28,6 +30,7 @@ func run() -> void:
     _check_cold_load_attachments()
     _check_attachment_applicability()
     _check_npc_damage_sourcing()
+    _check_gun_contracts()
     var routes := {
         "ak": "res://scripts/fps/ak/fps_ak_v4_view.gd",
         "ar15": "res://scripts/fps/ar/fps_ar_view.gd",
@@ -164,6 +167,42 @@ func _check_npc_damage_sourcing() -> void:
         "unified cone_dir passes through at zero spread")
 
 
+func _check_gun_contracts() -> void:
+    # P4-2 M1/M2 逐枪契约：12 把枪的 [伤害, 射速, 弹容, 备弹, 换弹, 穿透]
+    # 逐把钉死（此前只有默认三把在 verify 里有契约，改 br01/scar_l 数值无声无息），
+    # 外加音效键必须真实存在于音库、视图族显式声明且与生产路由一致。
+    # 克隆声明：ar15 与 ak 数值逐字相同、m870_realism 与 m870 逐字相同——
+    # 是有意的克隆（靠视图/模型区分），基函数改值时这两行会一起变红提醒。
+    var rows := {
+        "ak": [27.0, 780.0, 30, 90, 2.15, 34.0, "rifle_shot", "ak"],
+        "ar15": [27.0, 780.0, 30, 90, 2.15, 34.0, "rifle_shot", "ar"],
+        "vk9": [19.0, 1050.0, 32, 96, 1.72, 12.0, "smg_shot", "smg"],
+        "br01": [32.0, 650.0, 20, 80, 2.3, 34.0, "rifle_shot", "ar"],
+        "qbz": [25.0, 820.0, 30, 90, 2.05, 34.0, "rifle_shot", "ar"],
+        "scar_l": [27.0, 625.0, 30, 90, 2.1, 34.0, "rifle_shot", "ak"],
+        "cs01": [19.0, 800.0, 30, 90, 1.72, 12.0, "smg_shot", "cs01"],
+        "m870": [13.0, 68.0, 6, 24, 2.6, 6.0, "shotgun_shot", "m870"],
+        "m870_realism": [13.0, 68.0, 6, 24, 2.6, 6.0, "shotgun_shot", "m870"],
+        "m490": [13.0, 150.0, 2, 16, 1.42, 4.0, "sawed_shot", "special"],
+        "p17": [34.0, 420.0, 17, 68, 1.35, 16.0, "pistol_shot", "pistol"],
+        "ir40": [30.0, 110.0, 5, 15, 2.2, 8.0, "40mm_thump", "special"],
+    }
+    for id in rows:
+        var d = Data.make(String(id))
+        var r: Array = rows[id]
+        var ok: bool = absf(d.damage - float(r[0])) < 0.001 and absf(d.rpm - float(r[1])) < 0.001 \
+            and d.mag_size == int(r[2]) and d.reserve == int(r[3]) \
+            and absf(d.reload_time - float(r[4])) < 0.001 and absf(d.penetration - float(r[5])) < 0.001 \
+            and d.sound_key == String(r[6]) and d.view_family == String(r[7])
+        check(ok, "gun contract holds for %s (numbers/sound/view family)" % id)
+        check(AudioManager._bank.has(d.sound_key), "sound key exists in audio bank for %s" % id)
+    # profile 时间缩放基线与基枪换弹时间的等式：基线脱锚 = 全族动画静默错速
+    check(absf(ArProfileT.BASE_RELOAD - Data.make("ak").reload_time) < 0.001,
+        "AR profile baseline equals ak reload_time")
+    check(absf(Cs01ProfileT.BASE_RELOAD - Data.make("vk9").reload_time) < 0.001,
+        "CS01 profile baseline equals vk9 reload_time")
+
+
 func _check_director(id: String, expected: String) -> void:
     var wm = Fixtures.FakeWm.new()
     var player = Fixtures.FakePlayer.new()
@@ -175,6 +214,7 @@ func _check_director(id: String, expected: String) -> void:
     var data = Data.make(id)
     weapon.data.id = data.id
     weapon.data.model_kind = data.model_kind
+    weapon.data.view_family = data.view_family
     weapon.data.mag_size = data.mag_size
     weapon.data.reserve = data.reserve
     weapon.data.rpm = data.rpm
@@ -214,6 +254,7 @@ func _check_secondary_special() -> void:
         var data = Data.make(id)
         weapon.data.id = data.id
         weapon.data.model_kind = data.model_kind
+        weapon.data.view_family = data.view_family
         weapon.data.mag_size = data.mag_size
         weapon.data.rpm = data.rpm
         weapon.data.reload_time = data.reload_time

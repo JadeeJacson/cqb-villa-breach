@@ -82,6 +82,10 @@ var loudness := 1.0              # 声音半径倍率（SoundBus 基准 × 这�
 var hip_pos := Vector3(0.24, -0.22, -0.46)
 var ads_pos := Vector3(0.0, -0.155, -0.34)
 var model_kind := "pistol"       # pistol / rifle / shotgun
+## FPS 视图族：FpsDirector 按这个字段选第一人称视图（2026-11-03 P4-2 M2）。
+## 原先路由靠 id 名单 + 兜底猜测（新步枪会无声落进 AK 视图），现每把枪在
+## 自己的工厂里显式声明；可选值与 FpsDirector.VIEW_BY_FAMILY 的键一致。
+var view_family := ""
 
 
 static func make_pistol() -> WeaponData:
@@ -108,6 +112,7 @@ static func make_pistol() -> WeaponData:
     w.hip_pos = Vector3(0.22, -0.2, -0.42)
     w.ads_pos = Vector3(0.0, -0.145, -0.32)
     w.model_kind = "pistol"
+    w.view_family = "pistol"
     return w
 
 
@@ -135,6 +140,7 @@ static func make_rifle() -> WeaponData:
     w.hip_pos = Vector3(0.24, -0.22, -0.5)
     w.ads_pos = Vector3(0.0, -0.152, -0.36)
     w.model_kind = "rifle"
+    w.view_family = "ak"
     return w
 
 
@@ -163,6 +169,7 @@ static func make_shotgun() -> WeaponData:
     w.hip_pos = Vector3(0.24, -0.22, -0.5)
     w.ads_pos = Vector3(0.0, -0.15, -0.34)
     w.model_kind = "shotgun"
+    w.view_family = "m870"   # 实际走 M870 专属导演，不经 FpsDirector 路由
     return w
 
 
@@ -208,6 +215,7 @@ static func make_smg() -> WeaponData:
     w.hip_pos = Vector3(0.22, -0.21, -0.44)
     w.ads_pos = Vector3(0.0, -0.15, -0.30)
     w.model_kind = "smg"
+    w.view_family = "smg"
     return w
 
 
@@ -237,6 +245,7 @@ static func make_sawed() -> WeaponData:
     w.sup_avail = false           # 它要的就是那一声
     w.ads_fov = 70.0
     w.ads_speed_factor = 0.90     # 全场最能边走边举的一把
+    w.view_family = "special"
     w.sound_key = "sawed_shot"
     w.loudness = 1.45
     w.hip_pos = Vector3(0.23, -0.2, -0.36)
@@ -276,6 +285,7 @@ static func make_launcher() -> WeaponData:
     w.hip_pos = Vector3(0.23, -0.21, -0.4)
     w.ads_pos = Vector3(0.0, -0.15, -0.3)
     w.model_kind = "launcher"
+    w.view_family = "special"
     return w
 
 
@@ -325,6 +335,9 @@ static func slot_of(id: String) -> int:
 
 
 ## 存档是明文可改的：读到不存在的 id 不能崩、也不能变成"手里没枪"，回落该槽默认那把。
+## 未知 id 的回落约定（全游戏三处，写在这里免得各处猜）：
+## make(未知) → ar15；GameState.gun_id(非法) → 该槽首把；cycle_gun 补位 → ar15。
+## 三处都是「给一把能打的枪、别让流程崩」，语义一致、落点按调用层不同。
 static func make(id: String) -> WeaponData:
     match id:
         "ar15":
@@ -364,6 +377,7 @@ static func make_knife() -> WeaponData:
     d.display_name = "DAGGER"
     d.slot = 3
     d.model_kind = "knife"
+    d.view_family = "knife"
     d.mag_size = 0
     d.reserve = 0
     d.damage = 38.0
@@ -380,6 +394,7 @@ static func make_knife() -> WeaponData:
 static func make_cs01() -> WeaponData:
     var w := make_smg()
     w.id = "cs01"
+    w.view_family = "cs01"
     w.fixed_optic = true   # 枪身自带嵌入光学，固定红点
     w.display_name = "CS-01 COMPACT"
     w.rpm = 800.0
@@ -396,6 +411,7 @@ static func make_ar15() -> WeaponData:
     # 固定红点由派生枪继承（ar_longrail / br01 / qbz 同此口径）；
     # 唯一的例外是 scar_l，它在自己的工厂里显式改回 false。
     w.fixed_optic = true
+    w.view_family = "ar"
     return w
 
 
@@ -450,6 +466,7 @@ static func make_scar_l() -> WeaponData:
     var w := make_ar15()
     w.id = "scar_l"
     w.fixed_optic = false   # 不继承 ar15 的固定红点：SCAR-L 可换瞄具（与旧名单口径一致）
+    w.view_family = "ak"   # 不继承 ar 视图：走 AK V4 视图（素材前置决定，见本工厂头注）
     w.display_name = "SCAR-L RIFLE"
     w.rpm = 625.0
     w.damage = 27.0
