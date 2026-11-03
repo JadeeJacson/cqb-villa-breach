@@ -10,7 +10,7 @@ extends CharacterBody3D
 ## 看与打用 SIGHT_MASK（含 64 层，反水的人才不会在他眼里隐形），
 ## 走位用 MOVE_MASK（不含 64：跪在门口的人不该把通路堵死）—— 这两个口径是刻意分开的。
 
-const GRAVITY := 18.0
+const GRAVITY := ActorKit.GRAVITY   # 单一真值在 ActorKit（P4-3 S1）
 ## 搭档火力口径（P4-2 S1 同源化）：绑枪表 vk9，伤害带 = 其枪表伤害 × 比例
 ## （[11,15] 按 vk9 当前 19 点伤害校准，枪表调了同比传导）；原先两处写死
 ## 的 randf_range(11, 15) 已删。连发/换弹节奏是行为参数，仍在本文件常数里。
@@ -360,13 +360,7 @@ func _build_body() -> void:
 
 
 func _part(mat: StandardMaterial3D, size: Vector3, pos: Vector3) -> MeshInstance3D:
-    var m := MeshInstance3D.new()
-    var b := BoxMesh.new()
-    b.size = size
-    m.mesh = b
-    m.material_override = mat
-    m.position = pos
-    return m
+    return HumanoidRig.box_part(mat, size, pos)
 
 
 # ============================================================

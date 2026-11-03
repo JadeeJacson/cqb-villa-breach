@@ -2,7 +2,7 @@ extends RefCounted
 ## Last-resort stair recovery. Queries only: callers retain movement authority.
 ## No root translation, collision exception, nav target change, or door override.
 const JUMP_SPEED := 5.0
-const GRAVITY := 18.0
+const GRAVITY := ActorKit.GRAVITY   # 单一真值在 ActorKit（P4-3 S1）
 var stall := 0.0
 var cooldown := 0.0
 var attempts := 0

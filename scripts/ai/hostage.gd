@@ -22,7 +22,7 @@ const EVAC_SPEED := 1.55
 const EVAC_ARRIVE := 2.2
 ## 牵引半径：你在这儿他就走，你走远了他停下等你
 const LEASH_R := 8.0
-const GRAVITY := 18.0
+const GRAVITY := ActorKit.GRAVITY   # 单一真值在 ActorKit（P4-3 S1）
 
 var state := State.TIED
 var hp := HP

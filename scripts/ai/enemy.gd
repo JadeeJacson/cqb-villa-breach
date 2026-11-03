@@ -22,7 +22,7 @@ const PhysProbe = preload("res://scripts/dev/physics_probe.gd")
 enum State { PATROL, SUSPICIOUS, ALERT, COMBAT, SEARCH, SURRENDER, ARRESTED, DEAD, HESITATE }
 enum Kind { RIFLE, RUSH, MARKSMAN }
 
-const GRAVITY := 18.0
+const GRAVITY := ActorKit.GRAVITY   # 单一真值在 ActorKit（P4-3 S1）
 const PATROL_SPEED := 1.15
 const SUSPICIOUS_SPEED := 1.9
 const ALERT_SPEED := 1.55
@@ -691,13 +691,7 @@ func _build_body() -> void:
 
 
 func _part(mat: StandardMaterial3D, size: Vector3, pos: Vector3) -> MeshInstance3D:
-    var m := MeshInstance3D.new()
-    var b := BoxMesh.new()
-    b.size = size
-    m.mesh = b
-    m.material_override = mat
-    m.position = pos
-    return m
+    return HumanoidRig.box_part(mat, size, pos)
 
 
 # ============================================================
@@ -3285,20 +3279,15 @@ func _aim_owns_facing() -> bool:
 ##
 ## 所以改成伺服：直接量枪口**实际**的世界仰角，按差值补。再叠加一个 k 做缓动。
 func _set_gun_pitch(world_pitch: float, k: float) -> void:
-    if _gun == null:
+    # 与 buddy.gd 同一把式子（逐字对齐，P4-3 S1）：绕右手握点转 + 左手用两骨 IK
+    # 跟住护木。规矩（哪几个姿势接管、极向量往哪弯）在 HumanoidRig.support_hand_on
+    # 里，敌人和队友共用；原先这里多一层 _aim_support_hand 转发壳，已删。
+    if _gun == null or _rig == null:
         return
     var fwd := -_gun.global_transform.basis.z
     var now := asin(clampf(fwd.y, -1.0, 1.0))
     _gun_pitch += (world_pitch - now) * k
     _gun.transform = HumanoidRig.weapon_pitch_transform(_gun_pitch)
-    _aim_support_hand()
-
-
-## 左手托护木：护木点跟着枪俯仰走，手必须跟着 —— 这是 3C 那套两骨 IK 的唯一消费者。
-## 规矩（哪几个姿势接管、极向量往哪弯）在 HumanoidRig.support_hand_on 里，敌人和队友共用。
-func _aim_support_hand() -> void:
-    if _rig == null:
-        return
     _rig.support_hand_on(_gun)
 
 

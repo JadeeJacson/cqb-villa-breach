@@ -220,6 +220,17 @@ static func weapon_hand_basis() -> Basis:
 ## GRIP_LOCAL 在枪原点下方 8.5cm，绕原点转 30° 会把握把本身挪开 4.3cm（连右手都脱把）。
 ## 运行时（enemy.gd / buddy.gd 的 _set_gun_pitch）与探针共用这一个式子：
 ## 两边各写一份的话，探针量到的就是探针自己的枪，不是游戏里那把。
+## 方块人零件工厂：原 enemy / buddy 各有一份逐字相同的 _part（P4-3 S1 收口至此）。
+static func box_part(mat: StandardMaterial3D, size: Vector3, pos: Vector3) -> MeshInstance3D:
+    var m := MeshInstance3D.new()
+    var b := BoxMesh.new()
+    b.size = size
+    m.mesh = b
+    m.material_override = mat
+    m.position = pos
+    return m
+
+
 static func weapon_pitch_transform(pitch: float) -> Transform3D:
     var base := weapon_hand_local()
     var b2 := base.basis * Basis.from_euler(Vector3(pitch, 0.0, 0.0))
