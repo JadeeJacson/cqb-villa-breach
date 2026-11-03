@@ -2457,11 +2457,12 @@ func _fire_one_shot() -> void:
                 if shots > 1:
                     dmg *= clampf(1.0 - dist / 16.0, 0.35, 1.0)   # 霰弹距离衰减
                 if victim is Player:
-                    (victim as Player).damage(dmg, muzzle)
+                    (victim as Player).take_damage(dmg, false, muzzle, self)
                     if randf() < 0.2:
                         _say("confirmed", global_position, -8.0, 22.0)
                 else:
-                    victim.call("damage", dmg, muzzle)
+                    # 搭档走同一受击协议（原先这里是无类型的 call("damage") 分叉）
+                    (victim as Buddy).take_damage(dmg, false, muzzle, self)
             else:
                 Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
         last_end = end_pos

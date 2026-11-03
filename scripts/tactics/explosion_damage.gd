@@ -64,7 +64,7 @@ static func apply(from: Node3D, pos: Vector3, spec: Dictionary, instigator: Node
 		if d < p_radius:
 			var exposure := _exposure(space, pos, p)
 			if exposure > 0.0:
-				p.damage((p_peak * (1.0 - d / p_radius) + p_floor) * exposure, pos)
+				p.take_damage((p_peak * (1.0 - d / p_radius) + p_floor) * exposure, false, pos, attacker, "grenade")
 	# 搭档：玩家曲线（其 damage 自带死亡/倒地门）
 	for b in tree.get_nodes_in_group("buddies"):
 		var buddy := b as Buddy
@@ -74,7 +74,7 @@ static func apply(from: Node3D, pos: Vector3, spec: Dictionary, instigator: Node
 		if d < p_radius:
 			var exposure := _exposure(space, pos, buddy)
 			if exposure > 0.0:
-				buddy.damage((p_peak * (1.0 - d / p_radius) + p_floor) * exposure, pos)
+				buddy.take_damage((p_peak * (1.0 - d / p_radius) + p_floor) * exposure, false, pos, attacker, "grenade")
 	return damaged_enemies
 
 

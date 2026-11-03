@@ -909,6 +909,15 @@ func _try_ram_door() -> void:
 #  生命
 # ============================================================
 
+## 统一受击协议（P4-3 F1）：四类角色同一签名 take_damage(amount, is_head,
+## from_pos, attacker, part, impact)。玩家没有分部位判定体积（身体即相机），
+## is_head/part/impact 在本类接受但不使用——环境伤害（爆炸等）从此只对接一种
+## 调用形态，不必再为玩家单开一路。damage() 是本协议的两参简写，老调用点保留。
+func take_damage(amount: float, _is_head: bool, from_pos: Vector3,
+        _attacker: Node3D = null, _part: String = "", _impact: Dictionary = {}) -> void:
+    damage(amount, from_pos)
+
+
 func damage(amount: float, from_pos: Vector3) -> void:
     if is_dead:
         return

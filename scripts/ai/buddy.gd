@@ -1222,6 +1222,15 @@ func _fire_one_shot() -> void:
 #  受击 / 指令 / 死亡
 # ============================================================
 
+## 统一受击协议（P4-3 F1）：签名与 Enemy/Hostage/Player 的 take_damage 一致。
+## 本类**不挂 Hitboxes、不做部位判定**——这是当前设计口径（队友吃满额躯干伤、
+## 爆头/断肢机制对他不适用），不是漏接：要给他部位判定先立项改这一条注释。
+## is_head/part/impact 接受但不使用。damage() 是两参简写，老调用点保留。
+func take_damage(amount: float, _is_head: bool, from_pos: Vector3,
+        _attacker: Node3D = null, _part: String = "", _impact: Dictionary = {}) -> void:
+    damage(amount, from_pos)
+
+
 func damage(amount: float, from_pos: Vector3) -> void:
     if is_dead:
         return
