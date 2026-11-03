@@ -19,7 +19,10 @@ func _run() -> void:
     check(player._door_aimed()==null,"door behind suspect cannot steal F")
     player._on_interact_pressed()
     check(player._cuff_target==enemy,"F chooses foreground suspect")
-    check(player._hold_door==null,"F does not open background door")
+    # 2026-11-03：原来这行读 player._hold_door —— 该属性已在 20794cb1 的抓门重做里删了，
+    # 读不存在的属性会 SCRIPT ERROR 后按 null 短路，于是这条**永远为真**（假绿了两个月）。
+    # 现在的抓门状态是 _push_door（+ _door_pushed 记有没有驱动过），改成问真在的那个。
+    check(player._push_door==null,"F does not grab the background door")
     if player._cuff_target!=null:
         for frame in 60:
             if player._cuff_target==null:break
