@@ -161,6 +161,12 @@ func _hidden_from(eye: Vector3, at: Vector3) -> bool:
 ## 贴回导航面：入口附近最靠近的那个导航点；离得太远（>2.5m）说明这压根不在网上，放弃
 func _snap(at: Vector3) -> Vector3:
     var nav_map := _host.get_world_3d().navigation_map
+    # 导航面一次都没同步过时不能问最近点：引擎会刷 "query made before first map
+    # synchronization" 并把垃圾值当结果返回（增援永远在开局之后才来，真局走不到这里，
+    # 但夹具、以及"开局第一帧就有波次到点"的图会——2026-11-03 spawn 套件的引擎报错就是它）。
+    # 未同步就按"不在网上"那条既有分支处理：原样用入口，行为与 >2.5m 完全一致。
+    if NavigationServer3D.map_get_iteration_id(nav_map) == 0:
+        return at
     var p := NavigationServer3D.map_get_closest_point(nav_map, at)
     if p.distance_to(at) > 2.5:
         return at
