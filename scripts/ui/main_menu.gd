@@ -846,15 +846,20 @@ func _refresh_loadout() -> void:
     # 玩家不需要先猜到有个隐藏门槛，再在菜单里纳闷为什么按了没反应
     var sup_ok := GameState.is_unlocked("suppressor")
     var scope_ok := GameState.is_unlocked("scope")
-    _sup_btn.disabled = not sup_ok
-    _optic_btn.disabled = not scope_ok
+    # 适用性同解锁一样上按钮：这把枪装不上就置灰并写明（唯一真值在 WeaponData），
+    # 不再出现「菜单显示已装、三倍镜，实战被静默丢弃」的两张皮（P4-2 F4）。
+    var gear_id: String = GameState.gun_id(_gear_slot)
+    var sup_fits := WeaponData.suppressor_ok(gear_id)
+    var optic_fixed := WeaponData.fixed_optic_of(gear_id)
+    _sup_btn.disabled = not sup_ok or not sup_fits
+    _optic_btn.disabled = not scope_ok or optic_fixed
     # 抑制器/瞄具开关是「当前选中那把枪」的（D3 每枪配件）：标签带枪名，配哪把一眼可见
     var gear_gun: String = GameState.gun_display_name(_gear_slot)
-    var gear_att: Dictionary = GameState.attachments_for(GameState.gun_id(_gear_slot))
+    var gear_att: Dictionary = GameState.attachments_for(gear_id)
     _sup_btn.text = ("抑制器·%s　已装" % gear_gun if bool(gear_att["suppressor"]) else "抑制器·%s　未装" % gear_gun) \
-        if sup_ok else "抑制器　未解锁"
+        if sup_ok and sup_fits else ("抑制器·%s　装不上" % gear_gun if sup_ok else "抑制器　未解锁")
     _optic_btn.text = ("瞄具·%s　三倍镜" % gear_gun if int(gear_att["optic"]) == WeaponData.OPTIC_SCOPE else "瞄具·%s　红点" % gear_gun) \
-        if scope_ok else "瞄具　未解锁"
+        if scope_ok and not optic_fixed else ("瞄具·%s　固定红点" % gear_gun if scope_ok else "瞄具　未解锁")
     _flash_btn.text = "战术手电·%s　已装" % gear_gun if bool(gear_att["flashlight"]) else "战术手电·%s　未装" % gear_gun
     # 三个槽：当前这把 + 下一把没打出来时提示去说明块看门槛。
     # 只有一把可用时按钮置灰 —— 按了没反应比按得动却转不动诚实。

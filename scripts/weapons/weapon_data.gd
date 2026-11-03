@@ -34,6 +34,20 @@ var penetration := 16.0
 var suppressed := false
 ## 出发前能不能装抑制器：破门霰弹枪要的就是那一声响，不给装
 var sup_avail := false
+## 瞄具是否被枪身固定（自带嵌入光学等）：true 时配置的瞄具不生效、恒红点。
+## 这是配件适用性的唯一真值（2026-11-03 P4-2 收口）：原先 weapon_manager 里
+## 有一张按 id 写死的强制红点名单，与数据表两处说法，现统一到本字段。
+var fixed_optic := false
+
+
+## 按 id 查配件适用性（菜单置灰、setter 闸门、装配三处共用同一口径）。
+## 未知 id 按 make() 的回落枪（ar15）算——反正它也装不上出发面板。
+static func suppressor_ok(id: String) -> bool:
+    return make(id).sup_avail
+
+
+static func fixed_optic_of(id: String) -> bool:
+    return make(id).fixed_optic
 ## 低致命弹：命中人体不扣血，直接迫降（走 `Enemy.submit()`，人质则完全不掉血）。
 ## 执行者在 `Weapon.apply_hit_on_person`（V5.7 片 4）——那里是嫌犯与人质共用的唯一分流口，
 ## 所以这条规则只有一处定义，不会一头硬一头漏。
@@ -204,6 +218,7 @@ static func make_sawed() -> WeaponData:
     var w := WeaponData.new()
     w.display_name = "M490 SAWED-OFF"
     w.id = "m490"
+    w.fixed_optic = true   # 锯短枪管只有照门，固定红点口径（与旧名单一致）
     w.slot = 1
     w.auto_fire = false
     w.rpm = 150.0                 # 双管：两发在 0.4s 内出得完
@@ -237,6 +252,7 @@ static func make_launcher() -> WeaponData:
     var w := WeaponData.new()
     w.display_name = "IR-40 LAUNCHER"
     w.id = "ir40"
+    w.fixed_optic = true   # 发射器自带提把瞄具，固定红点口径（与旧名单一致）
     w.slot = 2
     w.auto_fire = false
     w.rpm = 110.0                 # 转轮单动：0.55s 一发
@@ -364,6 +380,7 @@ static func make_knife() -> WeaponData:
 static func make_cs01() -> WeaponData:
     var w := make_smg()
     w.id = "cs01"
+    w.fixed_optic = true   # 枪身自带嵌入光学，固定红点
     w.display_name = "CS-01 COMPACT"
     w.rpm = 800.0
     w.mag_size = 30
@@ -376,6 +393,9 @@ static func make_ar15() -> WeaponData:
     var w := make_rifle()
     w.id = "ar15"
     w.display_name = "AR-15 CARBINE"
+    # 固定红点由派生枪继承（ar_longrail / br01 / qbz 同此口径）；
+    # 唯一的例外是 scar_l，它在自己的工厂里显式改回 false。
+    w.fixed_optic = true
     return w
 
 
@@ -429,6 +449,7 @@ static func make_qbz() -> WeaponData:
 static func make_scar_l() -> WeaponData:
     var w := make_ar15()
     w.id = "scar_l"
+    w.fixed_optic = false   # 不继承 ar15 的固定红点：SCAR-L 可换瞄具（与旧名单口径一致）
     w.display_name = "SCAR-L RIFLE"
     w.rpm = 625.0
     w.damage = 27.0

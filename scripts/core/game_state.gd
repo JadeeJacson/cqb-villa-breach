@@ -68,18 +68,22 @@ func set_gun_flashlight(gun_id: String, on: bool) -> void:
     gun_attachments[gun_id] = att
 
 
-## 写某把枪的抑制器（解锁闸在这里收口：没解锁一律写 false）
+## 写某把枪的抑制器（两道闸在这里收口：没解锁、或这把枪根本装不上
+## （WeaponData.sup_avail 是唯一真值），一律写 false——配置层不许存下实战不认的值）
 func set_gun_suppressor(gun_id: String, on: bool) -> void:
-    if on and not is_unlocked("suppressor"):
+    if on and (not is_unlocked("suppressor") or not WeaponData.suppressor_ok(gun_id)):
         on = false
     var att: Dictionary = gun_attachments.get(gun_id, {})
     att["suppressor"] = on
     gun_attachments[gun_id] = att
 
 
-## 写某把枪的瞄具（同上：三倍镜没解锁一律回落红点）
+## 写某把枪的瞄具（同上：三倍镜没解锁回落红点；枪身固定瞄具
+## （WeaponData.fixed_optic）一律只能红点）
 func set_gun_optic(gun_id: String, kind: int) -> void:
-    if kind != WeaponData.OPTIC_DOT and not is_unlocked("scope"):
+    if WeaponData.fixed_optic_of(gun_id):
+        kind = WeaponData.OPTIC_DOT
+    elif kind != WeaponData.OPTIC_DOT and not is_unlocked("scope"):
         kind = WeaponData.OPTIC_DOT
     var att: Dictionary = gun_attachments.get(gun_id, {})
     att["optic"] = kind

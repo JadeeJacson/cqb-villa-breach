@@ -26,6 +26,7 @@ func run() -> void:
     check(GameState.gun_id(0) == "ak", "default remains the actual AK")
     _check_migration()
     _check_cold_load_attachments()
+    _check_attachment_applicability()
     var routes := {
         "ak": "res://scripts/fps/ak/fps_ak_v4_view.gd",
         "ar15": "res://scripts/fps/ar/fps_ar_view.gd",
@@ -101,6 +102,40 @@ func _check_cold_load_attachments() -> void:
     GameState.gun_attachments = keep_attachments
     GameState.career = keep_career
     GameState.save_settings()
+
+
+func _check_attachment_applicability() -> void:
+    # P4-2 S4/F4 契约：配件适用性的唯一真值在 WeaponData（sup_avail / fixed_optic），
+    # 与旧口径逐字对齐——可装抑制器 8 把、固定红点 7 把（含目录外 ar_longrail）。
+    var sup_ok_ids: Array[String] = []
+    var fixed_ids: Array[String] = []
+    for e in Data.CATALOG:
+        var id := String(e["id"])
+        if Data.make(id).sup_avail:
+            sup_ok_ids.append(id)
+        if Data.make(id).fixed_optic:
+            fixed_ids.append(id)
+    check(sup_ok_ids == ["ak", "ar15", "vk9", "br01", "qbz", "scar_l", "cs01", "p17"],
+        "suppressor applicability set is exactly the eight mountable guns")
+    check(fixed_ids == ["ar15", "br01", "qbz", "cs01", "m490", "ir40"],
+        "fixed-optic set matches the legacy forced-dot list (catalog guns)")
+    check(Data.fixed_optic_of("ar_longrail") and not Data.fixed_optic_of("scar_l"),
+        "ar_longrail fixed, scar_l free (inheritance exception holds)")
+    # setter 闸门：配置层不许存下实战不认的值（解锁已开的前提下仍要拦适用性）
+    var keep_attachments: Dictionary = GameState.gun_attachments.duplicate(true)
+    var keep_career: Dictionary = GameState.career.duplicate(true)
+    GameState.career = {"unlocked": {"suppressor": true, "scope": true}}
+    GameState.set_gun_suppressor("m870", true)
+    check(not bool(GameState.attachments_for("m870")["suppressor"]),
+        "setter refuses suppressor on a gun that cannot mount it")
+    GameState.set_gun_optic("ar15", Data.OPTIC_SCOPE)
+    check(int(GameState.attachments_for("ar15")["optic"]) == Data.OPTIC_DOT,
+        "setter forces dot on a fixed-optic gun")
+    GameState.set_gun_optic("ak", Data.OPTIC_SCOPE)
+    check(int(GameState.attachments_for("ak")["optic"]) == Data.OPTIC_SCOPE,
+        "setter still allows scope on a free-optic gun")
+    GameState.gun_attachments = keep_attachments
+    GameState.career = keep_career
 
 
 func _check_director(id: String, expected: String) -> void:

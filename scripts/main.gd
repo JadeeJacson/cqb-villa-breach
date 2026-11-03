@@ -342,10 +342,13 @@ func _start_run() -> void:
 
     hud.bind_player(player)
     hud.appear()
-    # 简报要把「这一局有多吵」写在脸上，装备选择才有后果
+    # 简报要把「这一局有多吵」写在脸上，装备选择才有后果。
+    # 口径与实战统一走 per-gun（主武器槽）：原先读旧全局字段，玩家给主武器
+    # 单独装了抑制器时简报仍写「无抑制器」（P4-2 S3）。
     var m: Dictionary = Missions.at(GameState.mission)
+    var att0: Dictionary = GameState.attachments_for(GameState.gun_id(0))
     var gun_r := SoundBus.radius_of(SoundBus.GUNSHOT_SUPPRESSED) \
-        if GameState.suppressor else SoundBus.radius_of(SoundBus.GUNSHOT)
+        if bool(att0["suppressor"]) else SoundBus.radius_of(SoundBus.GUNSHOT)
     # 抬头与纵深说明都取**行动行**：清剿行这两栏是现场从任务表合成的（逐字相同），
     # 新玩法各行有自己的目标句。原来这里直接用任务的 brief_head，
     # 于是守点局第一行写着「清除别墅内全部敌人」—— 屏幕上教的是另一种打法。
@@ -358,8 +361,8 @@ func _start_run() -> void:
         story += "\n%s" % String(s)
     hud.show_briefing("%s\n屋内绑着 %d 名人质 · 误伤即任务失败\n桌上 %d 处物证记得收走 · 门可以踹 · 敌人会听声 · 可以投降%s\n出发装备：%s + %s · 步枪枪声半径 %dm（%s）" % [
         head, hostage_count, evidence_count, story,
-        "抑制器" if GameState.suppressor else "无抑制器",
-        "三倍镜" if GameState.optic == WeaponData.OPTIC_SCOPE else "红点", gun_r, span])
+        "抑制器" if bool(att0["suppressor"]) else "无抑制器",
+        "三倍镜" if int(att0["optic"]) == WeaponData.OPTIC_SCOPE else "红点", gun_r, span])
 
     gm.begin(enemy_count, hostage_count, evidence_count)
     EventBus.run_started.emit()

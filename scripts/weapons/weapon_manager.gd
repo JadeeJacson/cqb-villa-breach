@@ -69,10 +69,11 @@ func setup(p: Player, cam: Camera3D) -> void:
     for slot in WeaponData.SLOT_COUNT:
         kinds.append(WeaponData.make(GameState.gun_id(slot)))
     # 出发前选的配件在这里落到枪上：D3 每枪配置（没配置的枪回落旧全局字段，
-    # 战术手电默认不装）。cs01 / ar_longrail 的镜是枪身自带的嵌入光学，固定红点。
+    # 战术手电默认不装）。固定瞄具看数据字段 fixed_optic（唯一真值在 WeaponData，
+    # 原先这里有一张按 id 写死的名单，与数据表两处说法，2026-11-03 已删）。
     for d in kinds:
         var att: Dictionary = GameState.attachments_for(String(d.id))
-        var optic_for: int = WeaponData.OPTIC_DOT if d.id in ["ar15", "br01", "qbz", "cs01", "ar_longrail", "m490", "ir40"] else int(att["optic"])
+        var optic_for: int = WeaponData.OPTIC_DOT if d.fixed_optic else int(att["optic"])
         WeaponData.apply_loadout(d, bool(att["suppressor"]), optic_for, bool(att["flashlight"]))
     for d in kinds:
         var w := Weapon.new()
