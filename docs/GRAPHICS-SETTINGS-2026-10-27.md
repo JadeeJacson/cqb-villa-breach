@@ -13,7 +13,7 @@
 | `scripts/core/graphics_settings.gd` | 设置表（SCHEMA）、六档预设、运行时落地、跨图适配、存档。autoload 名 `GraphicsSettings` |
 | `scripts/ui/graphics_panel.gd` | 面板本体（表驱动生成）。主菜单与暂停菜单共用同一份实现 |
 | `tests/verify_graphics_settings.gd` | 契约套件（74 项断言），另有 `tests/shot_graphics_panel.gd` 出图工具 |
-| `tests/verify_graphics_maps.gd` | **跨地图实测套件**（192 项断言）：逐张图启动，断言设置真的落到那张图 |
+| `tests/verify_graphics_maps.gd` | **跨地图实测套件**（192 项断言，2026-11-03 加教学楼后 219 项）：逐张图启动，断言设置真的落到那张图 |
 
 存档写 `user://graphics_settings.cfg`（**独立文件**：不动 `user://settings.cfg` 的既有格式）。
 档名由逐项真值反推 —— 玩家手改过任何一项，档位就落回「自定义」。
@@ -101,6 +101,13 @@ adaptive_target, blur_passes, fadeout_from, fadeout_to)` —— 那是个**渲�
 七张图逐张实跑（`tests/verify_graphics_maps.gd`，192 项断言全过，引擎错误 0）。
 **入口一律走玩家真正走的那条路**：正位四张图走 `main.tscn`（北仓与商场在 `main.gd` 里
 重定向到各自的正式关卡场景），经典三张图走 `legacy_*_mission.tscn`。
+
+> **2026-11-03 追记**：正位图加到五张（教学楼 id 4），跨图套件现在是**八张图 / 219 项断言全过，
+> 引擎错误 0**。教学楼自带 `CampusEnv/WorldEnvironment`，环境项、阴影预算、敌人视觉剔除
+> 与命中框不受动都逐项落到了这张图上；下面四条结论里凡是说「七张图」的，按八张读，
+> 结论本身没变（房间灯限流仍只对三张经典图生效，房间遮挡剔除在任何一张图上都没有机制）。
+> 一个坑记下来：用 `--maps=<id>` 只跑一张图时，最后那段「全局层」会假红
+> （`far_interval` 要跑完全表才回到玩家签名的 15Hz）——跨图层的东西得整表跑。
 
 | 图 | 入口 | WorldEnvironment | 阴影预算节点 | 房间灯限流机制 | 房间遮挡剔除机制 |
 | --- | --- | --- | --- | --- | --- |
