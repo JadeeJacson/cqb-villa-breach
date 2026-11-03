@@ -767,7 +767,7 @@ func _physics_process(delta: float) -> void:
     if state in [State.SUSPICIOUS, State.ALERT] and alertness < 12.0:
         # 以前这条还要求 not _nav_active，可人只要在走路 _nav_active 就一直是真 ——
         # 结果听见枪声跑出来的人永远回不到巡逻，整栋房子越聚越多。
-        state = State.PATROL
+        _set_state(State.PATROL)
         alertness = 0.0
         if global_position.distance_to(_home()) > 2.0:
             _nav_to(_home())           # 走回自己的哨位再恢复巡逻
@@ -1152,7 +1152,7 @@ func _say(semantic: String, pos: Vector3, vol_db: float, max_dist: float, fallba
 func _enter_alert(pos: Vector3) -> void:
     if state == State.HESITATE or out_of_fight() or state == State.DEAD:
         return        # 4B：不覆盖犹豫/已举手（兜底；_react_to_sound 已挡主路）
-    state = State.ALERT
+    _set_state(State.ALERT)
     stance = "alert"                  # 被惊动之后不再"松懈"：从此进入预瞄账（2026-10-12 3B）
     _suspicious_pos = pos
     _suspect_look_timer = 0.0
@@ -1317,7 +1317,7 @@ func _sees_corpse(e: Enemy) -> bool:
 # ============================================================
 
 func _enter_combat(shout: bool) -> void:
-    state = State.COMBAT
+    _set_state(State.COMBAT)
     _threat_shouted = false        # 新一轮交火：威胁那句重新备着
     # 4B：接敌瞬间他背对/没在看、而且玩家就在近处 = 被打了个措手不及（8s 余温）。
     # 这是 A 场景（背后当面喊话 ~80%）里 caught_off_guard 分的另一半来源。
@@ -1386,13 +1386,13 @@ func _enter_search() -> void:
     # 这一条比"给搜索点夹一根绳"更贴近规格 —— 夹绳会把巡逻兵的"推进"也夹没，
     # 而 2.2 明写只有少数人会推进或绕侧，那些人本来就该走远。
     if not _may_leave_post():
-        state = State.ALERT
+        _set_state(State.ALERT)
         _suspicious_pos = _home()
         _suspect_look_timer = 0.0
         _face_pos = _last_seen_pos
         _face_timer = 2.0
         return
-    state = State.SEARCH
+    _set_state(State.SEARCH)
     _suspect_look_timer = 0.0
     var ang := randf() * TAU
     var plan := search_plan(_last_seen_pos, _last_seen_vel, Vector3(cos(ang), 0.0, sin(ang)) * randf_range(2.5, 4.5))
@@ -1410,7 +1410,7 @@ func _alert_to(pos: Vector3) -> void:
     if alertness >= 70.0:
         _enter_alert(pos)
         return
-    state = State.SUSPICIOUS
+    _set_state(State.SUSPICIOUS)
     stance = "alert"                  # 同上：惊动过一次，就不再算"松懈"（3B）
     _suspicious_pos = pos
     _suspect_look_timer = 0.0
@@ -1419,6 +1419,15 @@ func _alert_to(pos: Vector3) -> void:
     # 据守者：记下"朝哪儿看"，但不发导航目标 —— 听到动静不等于去找（闸门见 _may_leave_post）
     if _may_leave_post():
         _nav_to(pos)
+
+
+## 状态转移的唯一写回点（P4-3 S2 第一步）：此前 15 处裸 state = 散在各 tick、
+## 回调与受击路径里，转移图无从审计；此后本类新代码一律走这里。本体只赋值
+## （+ 将来要加转移日志/契约钩子就加在这里），不改任何转移条件——条件仍在各
+## _enter_* 与 tick 里，变的只是「写回」收成一处。测试与子类直接写 state
+## 字段是另一回事（夹具口径），不在此限。
+func _set_state(to: State) -> void:
+    state = to
 
 
 func _update_state(delta: float) -> void:
@@ -1490,7 +1499,7 @@ func _tick_suspicious(delta: float) -> void:
         # 原地缓慢环顾
         rotation.y += delta * 1.2
         if _suspect_look_timer > 2.6:
-            state = State.PATROL
+            _set_state(State.PATROL)
 
 
 func _tick_search(delta: float) -> void:
@@ -1504,7 +1513,7 @@ func _tick_search(delta: float) -> void:
             _suspect_look_timer = 0.0
             _nav_to(_search_pts.pop_front())
         elif _suspect_look_timer > 3.0:
-            state = State.PATROL
+            _set_state(State.PATROL)
             _suspect_look_timer = 0.0
 
 
@@ -1519,7 +1528,7 @@ func _tick_alert(delta: float) -> void:
         rotation.y += delta * 1.5
     # 举枪缓步搜索：比"去看看"更警觉，但没锁定目标前不开枪
     if _suspect_look_timer > 4.5:
-        state = State.SUSPICIOUS
+        _set_state(State.SUSPICIOUS)
         _suspect_look_timer = 0.0
         alertness = minf(alertness, 45.0)
 
@@ -1537,7 +1546,7 @@ func _tick_combat(delta: float) -> void:
             return
 
     if _player.is_dead:
-        state = State.SEARCH
+        _set_state(State.SEARCH)
         _nav_to(_player.global_position)
         return
 
@@ -2535,7 +2544,7 @@ func _maybe_hesitate(shouted: bool) -> void:
     # 只有闪光+出其不意+喊话+挂彩的完整组合（≈0.92+）才够得着 0.95 的阈值。
     var by_morale := morale <= _morale_floor and temper != 0
     if score >= Det.threshold(temper) or by_morale:
-        state = State.HESITATE
+        _set_state(State.HESITATE)
         _hesitate_t = randf_range(Det.HESITATE_MIN, Det.HESITATE_MAX)
         _nav_active = false
         velocity = Vector3.ZERO
@@ -2636,7 +2645,7 @@ func submit(from_pos: Vector3, attacker: Node3D = null, force: float = 20.0, par
 func _surrender() -> void:
     if state == State.SURRENDER:
         return
-    state = State.SURRENDER
+    _set_state(State.SURRENDER)
     _door_retreat_left = 0.0
     surrendered = true
     # 举手的人换到 SURRENDER_LAYER：玩家的"上铐射线"和枪托近战照样找他（他仍可被打、可被处决），
@@ -2850,7 +2859,7 @@ func arrest() -> void:
     if state != State.SURRENDER:
         return
     _cancel_weapon_pickup("arrested")
-    state = State.ARRESTED
+    _set_state(State.ARRESTED)
     _door_retreat_left = 0.0
     velocity = Vector3.ZERO
     _nav_active = false
@@ -2955,7 +2964,7 @@ func take_damage(amount: float, is_head: bool, from_pos: Vector3, attacker: Node
     if state == State.HESITATE:
         # 有效受击打醒；伤害反应与评分归责是两件事。
         morale -= 15.0
-        state = State.COMBAT
+        _set_state(State.COMBAT)
         _enter_combat(false)
     if out_of_fight():
         _suppression = 1.0
@@ -3020,7 +3029,7 @@ func _die(is_head: bool, part: String = "", impact: Dictionary = {}, from_pos: V
     if not hit_direction.is_finite() or hit_direction.length_squared()<.000001:hit_direction=-global_basis.z
     var death_seed:=int(impact.get("shot_id",hash(str(get_path())+":"+str(part)+":"+str(is_head))))
     var presented:bool=_rig.present_death(hit_position,hit_direction,part,is_head,death_seed,from_pos if part=="grenade" else null)
-    state = State.DEAD
+    _set_state(State.DEAD)
     collision_layer = 0
     collision_mask = 0
     Hitboxes.set_active(self, false)

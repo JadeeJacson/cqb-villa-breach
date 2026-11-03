@@ -43,6 +43,7 @@ func _run() -> void:
     _enemy_source = Enemy.new()  # 只作攻击方身份；不入树、不造另一名场上嫌犯
     await get_tree().physics_frame
     await _check_damage()
+    _check_state_transitions()
     _check_achievements()
     _check_door_floor()
     _check_grenades()
@@ -159,6 +160,31 @@ func _check_damage() -> void:
     hes._maybe_hesitate(true)
     _ok(hes.state == Enemy.State.SURRENDER, "犹豫中再次喊话仍能立即举手")
     hes.free()
+
+
+func _check_state_transitions() -> void:
+    # 状态转移契约种子（P4-3 测试盲区 1）：此前警觉数值与整局观测账都有守，
+    # 但「给定刺激 → 必进某状态」没有直达断言，_enter_* 的门槛改一条只能靠
+    # 场景级断言连带变红。这里钉最承重的四条边 + 两条守卫否定边。
+    _gm.begin(100)
+    var e1 := _fixture(Enemy.State.COMBAT)
+    e1.submit(_player.global_position, _player)
+    _ok(e1.state == Enemy.State.SURRENDER, "transition: COMBAT --submit--> SURRENDER")
+    e1.arrest()
+    _ok(e1.state == Enemy.State.ARRESTED, "transition: SURRENDER --arrest--> ARRESTED")
+    e1.free()
+    var e2 := _fixture(Enemy.State.COMBAT)
+    e2.arrest()
+    _ok(e2.state == Enemy.State.COMBAT, "transition guard: arrest from COMBAT is a no-op")
+    e2.take_damage(1000.0, false, Vector3.ZERO, _player, "torso")
+    _ok(e2.state == Enemy.State.DEAD, "transition: COMBAT --lethal damage--> DEAD")
+    e2.submit(_player.global_position, _player)
+    _ok(e2.state == Enemy.State.DEAD, "transition guard: submit on DEAD is a no-op")
+    e2.free()
+    var e3 := _fixture(Enemy.State.PATROL)
+    e3.take_damage(10.0, false, Vector3.ZERO, _player, "torso")
+    _ok(e3.state == Enemy.State.COMBAT, "transition: PATROL --damaged--> COMBAT")
+    e3.free()
 
 
 func _check_buddy() -> void:

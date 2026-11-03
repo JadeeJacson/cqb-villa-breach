@@ -531,22 +531,10 @@ static func assign_kinds(picked: Array, plan: Dictionary) -> Dictionary:
         var p: Vector3 = SPAWNS[idx]["pos"]
         if p.z <= -6.0 or p.x >= 4.0:
             long_shot.append(idx)
-    var kinds := {}
-    for i in mini(int(plan.get("marksmen", 2)), long_shot.size()):
-        kinds[long_shot[i]] = Enemy.Kind.MARKSMAN
-    # 反应小组 = 表里明写 behavior=="rush" 的那两格。以前按"z>=0 且非狙击手"撒 3 个 RUSH 兵种，
-    # 落点大半是据守岗 —— 兵种跟着坐标、姿态跟着另一套坐标，两边会打架。
-    var rush_left := int(plan.get("rush", 3))
-    for idx in picked:
-        if rush_left <= 0:
-            break
-        if kinds.has(idx):
-            continue
-        if _behavior_for(SPAWNS[idx]["pos"] as Vector3) != "rush":
-            continue
-        kinds[idx] = Enemy.Kind.RUSH
-        rush_left -= 1
-    return kinds
+    # 反应小组 = 表里明写 behavior=="rush" 的那两格。分配尾段与别墅共用一份
+    # （LevelBuilder.assign_kinds_tail，P4-3 M3），候选与 behavior 表是本图的。
+    return LevelBuilder.assign_kinds_tail(plan, long_shot, picked,
+        func(p: Vector3) -> String: return _behavior_for(p), SPAWNS)
 
 
 const PLAN_STD := {"enemies": 12, "marksmen": 2, "rush": 3}

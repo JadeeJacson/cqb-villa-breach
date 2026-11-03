@@ -1234,19 +1234,28 @@ static func assign_kinds(picked: Array, plan: Dictionary) -> Dictionary:
             upstairs.append(idx)
         else:
             ground.append(idx)
+    # 反应小组 = 表里明写 behavior=="rush" 的那几格（本图 1 个：客厅中央）。尾段与北仓共用。
+    return assign_kinds_tail(plan, upstairs, ground,
+        func(p: Vector3) -> String: return _behavior_for(p), SPAWNS)
+
+
+## 兵种分配的共用尾段（P4-3 M3；北仓 DepotBuilder.assign_kinds 共用同一份）：
+## 射手占 marksmen_from 前列（plan.marksmen 夹住）；反应小组（RUSH）只落在
+## behavior=="rush" 的格子上——兵种跟着姿态走，不撒到据守岗（两图在 2026-10-11
+## 据守改造里各栽过一次：以前按坐标撒 RUSH，落点全是据守岗、兵种与姿态打架）。
+## 候选怎么选（别墅看二楼、北仓看长视线）是各图的事，留在各自 assign_kinds；
+## behavior 查表各图一份，经 Callable 传入。
+static func assign_kinds_tail(plan: Dictionary, marksmen_from: Array, rush_from: Array, behavior_of: Callable, spawns: Array) -> Dictionary:
     var kinds := {}   # idx -> Enemy.Kind
-    for i in mini(int(plan.get("marksmen", 2)), upstairs.size()):
-        kinds[upstairs[i]] = Enemy.Kind.MARKSMAN
-    # 反应小组 = 表里明写 behavior=="rush" 的那几格（本图 1 个：客厅中央）。
-    # 以前这里按"一层且 z<0"撒 3 个 RUSH 兵种，落点全是据守岗 —— 兵种与姿态互相打架，
-    # 也让审查稿 2.2 要的"每图 0~2 个反应小组"落空。2026-10-11 据守改造：兵种跟着姿态走。
+    for i in mini(int(plan.get("marksmen", 2)), marksmen_from.size()):
+        kinds[marksmen_from[i]] = Enemy.Kind.MARKSMAN
     var rush_left := int(plan.get("rush", 3))
-    for idx in ground:
+    for idx in rush_from:
         if rush_left <= 0:
             break
         if kinds.has(idx):
             continue
-        if _behavior_for(SPAWNS[idx]["pos"] as Vector3) != "rush":
+        if String(behavior_of.call(spawns[idx]["pos"] as Vector3)) != "rush":
             continue
         kinds[idx] = Enemy.Kind.RUSH
         rush_left -= 1
