@@ -40,6 +40,18 @@ const OVERSHOOT_M := 0.007           # 落座过冲（沿 -PULL，即向上顶�
 const BELT := Vector3(-0.16, -0.29, 0.04)      # 腰带/弹匣包点（视图空间）
 const CARRY_DIP := 0.055                       # 弧线下沉量，避免手持匣走直线
 const CARRY_EULER := Vector3(-0.30, 0.10, 0.45)  # 携带中弹匣在视图空间的握持朝向
+# ---- 手指层（相对语义锚点，秒；通道 0..1，与 sample_reload 同钟） ----
+# 结构与 ar15 样板同构（见 fps_ar15_reload_timeline.gd 的口径注释）；逐枪
+# 差异：vk9 冲锋枪拉柄细小，钩柄幅度收至 0.9。
+const F_OPEN_LEAD := 0.10     # mag_release 前左手开始松开的提前量
+const F_OPEN_PEAK := 0.38     # 拔匣前张开峰值（open_hand 向 rest 的混合比）
+const F_SEAT_OPEN := 0.45     # 落座瞬间松开峰值
+const F_TRIG_IN := 0.12       # 扳机指伸直到位的时长
+const F_CURL_DEG := [10.0, 14.0, 9.0, 11.0, 15.0, 10.0, 11.0, 15.0, 10.0, 9.0, 13.0, 8.0]   # 左 2-5 指握匣微屈（度，与 Hands.FINGERS_L 同序）
+const F_THUMB_DEG := [12.0, 9.0, 5.0]        # 左拇指压匣前面
+const F_HANDLE_DEG := [34.0, 44.0, 26.0, 36.0, 46.0, 28.0, 34.0, 44.0, 26.0, 28.0, 38.0, 22.0]  # 左 2-5 指钩拉机柄
+const F_HANDLE_GAIN := 0.9                  # 逐枪钩柄幅度标量
+const F_TRIGGER_DEG := [-17.0, -24.0, -15.0] # 右食指伸直（负角 = 向掌外伸）
 # ---- 事件反应（Motion.sample 脉冲 + 落座衰减波；只加在枪身呈现上） ----
 const REACTION_GAIN := 2.0
 const RING_DUR := 0.34
@@ -130,6 +142,39 @@ static func sample_reload(t: float, dur: float, markers: Dictionary, empty: bool
         "mag_visible": mag_visible,
         "carry_u": carry_u,
         "carry_down": carry_down,
+    }
+
+## 手指层采样：入参与 sample_reload 同钟同锚（from_seat 时 t 已被视图重映射
+## 到 [seat, dur] 段，与 sample_reload 的 from_seat 支同口径）。四通道起止
+## 严格为 0；视图把通道翻成 Hands.open_hand / Hands.curl 调用，手指姿态不
+## 反过来影响 IK 目标与接触关系。
+static func sample_fingers(t: float, dur: float, markers: Dictionary, empty: bool, from_seat: bool = false) -> Dictionary:
+    var rel := float(markers.get("mag_release", 0.225))
+    var seat := float(markers.get("mag_seat", 1.70))
+    var charge := float(markers.get("charge_handle", dur))
+    var open_l := 0.0
+    var squeeze := 0.0
+    var handle := 0.0
+    var trig := 0.0
+    if from_seat:
+        trig = _prog(seat, seat + F_TRIG_IN, t, 1.0) * (1.0 - _prog(charge + STROKE_RETURN * 0.5, dur, t, 1.0))
+        handle = _prog(seat + 0.02, seat + CHARGE_RISE_B, t, 1.2) * (1.0 - _prog(charge + 0.03, dur - 0.02, t, 1.0))
+    else:
+        # 扳机指：动作开始即离扳机，支撑手归位（空仓为枪机复进）后才回位
+        var out_at := charge + STROKE_RETURN * 0.5 if empty else seat + RETURN_DELAY + RETURN_DUR * 0.5
+        trig = _prog(0.0, F_TRIG_IN, t, 1.0) * (1.0 - _prog(out_at, dur, t, 1.0))
+        # 左手张开：拔匣前松开护木 + 落座瞬间松开弹匣
+        open_l = F_OPEN_PEAK * _prog(rel - F_OPEN_LEAD, rel, t, 1.0) * (1.0 - _prog(rel, rel + PULL_DUR * 0.55, t, 1.0))
+        open_l += F_SEAT_OPEN * _prog(seat - 0.03, seat + 0.08, t, 1.0) * (1.0 - _prog(seat + RETURN_DELAY, seat + RETURN_DELAY + RETURN_DUR, t, 1.0))
+        # 握匣握力：拔出蓄力渐紧、携带保持、落座后泄掉
+        squeeze = _prog(rel - 0.02, rel + PULL_DUR * 0.6, t, 1.2) * (1.0 - _prog(seat + 0.02, seat + SETTLE_DUR + 0.10, t, 1.0))
+        if empty:
+            handle = _prog(seat + CHARGE_RISE_A, seat + CHARGE_RISE_B, t, 1.2) * (1.0 - _prog(charge + 0.03, dur - 0.02, t, 1.0))
+    return {
+        "open_L": clampf(open_l, 0.0, 1.0),
+        "squeeze_L": clampf(squeeze, 0.0, 1.0),
+        "curl_handle": clampf(handle * F_HANDLE_GAIN, 0.0, 1.0),
+        "trigger_R": clampf(trig, 0.0, 1.0),
     }
 
 static func _stroke(t: float, charge: float) -> float:

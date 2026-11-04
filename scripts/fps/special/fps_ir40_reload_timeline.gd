@@ -64,6 +64,37 @@ static func sample_reload(t: float, dur: float, markers: Dictionary) -> Dictiona
         "hand_press": clampf(press, 0.0, 1.0) * clampf(hand_drum, 0.0, 1.0),
     }
 
+# ---- 手指层（相对语义锚点，秒；通道 0..1，与 sample_reload 同钟） ----
+# 左手跟转轮分步同节拍：每巢停驻段收拢压弹（curl_L 脉冲与 sample_reload
+# 的 press 同相位）、换巢转动段微微张开换位（open_L 脉冲）；右手食指：
+# 开巢全程离扳机伸直。
+const F_CURL_DEG := [20.0, 24.0, 14.0, 18.0, 22.0, 12.0, 12.0, 14.0, 9.0, 8.0, 10.0, 6.0]   # 左 2-5 指压 40mm 弹（度，与 Hands.FINGERS_L 同序）
+const F_THUMB_DEG := [14.0, 9.0, 5.0]        # 左拇指抵弹底缘
+const F_TRIGGER_DEG := [-17.0, -24.0, -15.0] # 右食指伸直（负角 = 向掌外伸）
+
+## 手指层采样：三通道起止严格为 0；视图翻成 Hands.open_hand / Hands.curl。
+static func sample_fingers(t: float, dur: float, markers: Dictionary) -> Dictionary:
+    var open := float(markers.get("open", dur * 0.25))
+    var close := float(markers.get("close", dur * 0.80))
+    # 手指包络比手位包络（0.10s 到位）多一口缓动：手指在手落位后才收拢，
+    # 曲线斜率与盒式枪手指层同量级（verify 的 5ms 步差 ≤0.09 口径）。
+    var hand_drum := _prog(open, open + 0.16, t, 1.15) * (1.0 - _prog(close - 0.02, close + 0.14, t, 1.0))
+    var settled := _prog(open + 0.02, open + 0.12, t, 1.0)
+    var press := 0.0
+    var rot_ph := 0.0
+    if t > open and t < close:
+        var u := (t - open) / maxf(close - open, 0.0001)
+        var su := clampf(u, 0.0, 1.0) * float(DrumPresent.CHAMBERS)
+        var frac := su - floorf(su)
+        press = _w(0.05, 0.30, frac) * (1.0 - _w(0.45, 0.70, frac))
+        rot_ph = _w(0.68, 0.86, frac) * (1.0 - _w(0.86, 1.0, frac))
+    var trig := _prog(0.0, open, t, 1.2) * (1.0 - _prog(close, dur, t, 1.0))
+    return {
+        "open_L": clampf(hand_drum * rot_ph * 0.35, 0.0, 1.0),
+        "curl_L": clampf(hand_drum * (0.35 + 0.65 * press * settled), 0.0, 1.0),
+        "trigger_R": clampf(trig, 0.0, 1.0),
+    }
+
 ## 事件反应：压满落账一顿、合巢转轮锁定一磕。只作用于枪身。
 static func _reaction(t: float, load: float, close: float) -> Transform3D:
     var entries: Array = [

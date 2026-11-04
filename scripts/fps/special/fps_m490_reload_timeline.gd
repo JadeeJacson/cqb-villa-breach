@@ -62,6 +62,27 @@ static func sample_reload(t: float, dur: float, markers: Dictionary) -> Dictiona
         "hand_breech": clampf(hand_breech, 0.0, 1.0),
     }
 
+# ---- 手指层（相对语义锚点，秒；通道 0..1，与 sample_reload 同钟） ----
+# 左手：移向膛尾途中张开接壳（open_L 随接近包络）、load 瞬间收拢压壳
+# （curl_L 脉冲对齐落账标记）；右手食指：开膛全程离扳机伸直。
+const F_CURL_DEG := [18.0, 22.0, 12.0, 16.0, 20.0, 12.0, 10.0, 12.0, 8.0, 6.0, 8.0, 5.0]   # 左 2-5 指压壳（度，与 Hands.FINGERS_L 同序）
+const F_THUMB_DEG := [16.0, 10.0, 6.0]       # 左拇指抵壳底缘
+const F_TRIGGER_DEG := [-17.0, -24.0, -15.0] # 右食指伸直（负角 = 向掌外伸）
+
+## 手指层采样：三通道起止严格为 0；视图翻成 Hands.open_hand / Hands.curl。
+static func sample_fingers(t: float, dur: float, markers: Dictionary) -> Dictionary:
+    var open := float(markers.get("open", dur * 0.25))
+    var load := float(markers.get("load", dur * 0.60))
+    var close := float(markers.get("close", dur * 0.80))
+    var reach := _prog(open + 0.02, load - 0.06, t, 1.1) * (1.0 - _prog(load + 0.04, close + 0.05, t, 1.0))
+    var curl_l := 0.85 * _prog(load - 0.10, load, t, 1.2) * (1.0 - _prog(load + 0.04, close + 0.02, t, 1.0))
+    var trig := _prog(0.0, open * 0.8, t, 1.0) * (1.0 - _prog(close, dur, t, 1.0))
+    return {
+        "open_L": clampf(0.5 * reach, 0.0, 1.0),
+        "curl_L": clampf(curl_l, 0.0, 1.0),
+        "trigger_R": clampf(trig, 0.0, 1.0),
+    }
+
 ## 事件反应：开铰管身一沉、压壳一顿、合拢一磕。只作用于枪身。
 static func _reaction(t: float, open: float, load: float, close: float) -> Transform3D:
     var entries: Array = [

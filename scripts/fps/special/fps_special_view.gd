@@ -201,6 +201,7 @@ func sample(value: float) -> void:
     # 专属时间轴：纯数据采样（锚点 = SpecialProfile 的 open/load/close markers，
     # 由导演随 profile 下发）；profile 未就绪时 tl 为空、走存量铃形路径。
     var tl := {}
+    var fl := {}
     if use_timeline and reload_on:
         var key := "reload_empty" if action == A.RELOAD_EMPTY else "reload_tac"
         var def: Dictionary = profile.get(key, {})
@@ -208,8 +209,10 @@ func sample(value: float) -> void:
         if ddur > 0.0:
             if family == "m490":
                 tl = M490Timeline.sample_reload(progress * ddur, ddur, def.get("markers", {}))
+                fl = M490Timeline.sample_fingers(progress * ddur, ddur, def.get("markers", {}))
             else:
                 tl = Ir40Timeline.sample_reload(progress * ddur, ddur, def.get("markers", {}))
+                fl = Ir40Timeline.sample_fingers(progress * ddur, ddur, def.get("markers", {}))
     var bell := sin(progress * PI) if reload_on and tl.is_empty() else 0.0
     if not tl.is_empty():
         arms.position = arms_rest + (M490Timeline.ARMS_SHIFT if family == "m490" else Ir40Timeline.ARMS_SHIFT) * float(tl.present)
@@ -235,6 +238,15 @@ func sample(value: float) -> void:
             moving.rotation.z += sin(progress * PI) * 0.35
     Hands.apply_shapes(skeleton, shapes.get("shapes", {}), {"grip_R": 1.0, "grip_L": 1.0})
     Hands.curl(skeleton, ["finger2-1.R", "finger2-2.R", "finger2-3.R"], [20, 28, 22], maxf(trigger_pull, clampf(1.0 - shot_age / 0.065, 0.0, 1.0)))
+    # 换弹手指层（数据驱动，见时间轴 sample_fingers）：张开/压壳收拢/扳机指
+    # 三通道叠加在形状之上，只写指骨局部旋转、不动 IK 目标；fl 为空行为不变。
+    if not fl.is_empty():
+        Hands.open_hand(skeleton, "L", float(fl.open_L))
+        if float(fl.curl_L) > 0.0:
+            Hands.curl(skeleton, Hands.FINGERS_L, M490Timeline.F_CURL_DEG if family == "m490" else Ir40Timeline.F_CURL_DEG, float(fl.curl_L))
+            Hands.curl(skeleton, Hands.THUMB_L, M490Timeline.F_THUMB_DEG if family == "m490" else Ir40Timeline.F_THUMB_DEG, float(fl.curl_L))
+        if float(fl.trigger_R) > 0.0:
+            Hands.curl(skeleton, Hands.INDEX_R, M490Timeline.F_TRIGGER_DEG if family == "m490" else Ir40Timeline.F_TRIGGER_DEG, float(fl.trigger_R))
     var extra := HandAction.sample(hand_action)
     for side in ["R", "L"]:
         var target: Vector3 = anchor("WPN_Grip_R" if side == "R" else "WPN_Support_L").global_position

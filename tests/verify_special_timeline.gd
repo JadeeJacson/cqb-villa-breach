@@ -60,6 +60,7 @@ func _ready() -> void:
     t_data_ir40()
     t_m490()
     t_ir40()
+    t_fingers_special()
     print("[SPECIAL-TIMELINE] checks=", checks, " failed=", failures.size())
     get_tree().quit(1 if failures.size() > 0 else 0)
 
@@ -154,3 +155,74 @@ func t_ir40() -> void:
     check(r.view.moving.transform.is_equal_approx(r.view.moving_rest), "ir40 drum back at rest orientation after full turn")
     check(r.view.solver_failures.is_empty(), "ir40 IK targets reachable " + str(r.view.solver_failures.slice(0, 1)))
     dispose(r)
+
+## ③ 手指层（数据）：三通道范围/连续/起止归零 + 语义锚定——m490 压壳收拢峰
+## 对齐 load、开膛段张开接壳；ir40 压弹收拢在 (open, close) 内逐巢成峰（≥4）。
+func t_fingers_special() -> void:
+    var prof := prof_for(1.42, 2)
+    var def: Dictionary = prof.reload_empty
+    var markers: Dictionary = def.markers
+    var dur := float(def.dur)
+    var load := float(markers.load)
+    var prev := {}
+    var worst := 0.0
+    var open_pk := 0.0
+    var curl_at_load := 0.0
+    var trig_mid := 0.0
+    var t := 0.0
+    while t <= dur + 0.0001:
+        var f: Dictionary = M490Timeline.sample_fingers(minf(t, dur), dur, markers)
+        for ch in ["open_L", "curl_L", "trigger_R"]:
+            var v := float(f[ch])
+            check(v >= 0.0 and v <= 1.0, "m490 finger " + ch + " in range")
+            if prev.has(ch):
+                worst = maxf(worst, absf(v - float(prev[ch])))
+            prev[ch] = v
+        open_pk = maxf(open_pk, float(f.open_L))
+        if absf(t - load) <= 0.02: curl_at_load = maxf(curl_at_load, float(f.curl_L))
+        if t >= 0.2 and t <= dur - 0.2: trig_mid = maxf(trig_mid, float(f.trigger_R))
+        t += 0.005
+    check(worst <= 0.09, "m490 finger curves continuous (worst 5ms step %.3f)" % worst)
+    check(open_pk >= 0.30, "m490 fingers open to receive shells (%.2f)" % open_pk)
+    check(curl_at_load >= 0.60, "m490 fingers press shells home at load (%.2f)" % curl_at_load)
+    check(trig_mid >= 0.90, "m490 trigger finger indexed while open (%.2f)" % trig_mid)
+    var f0: Dictionary = M490Timeline.sample_fingers(0.0, dur, markers)
+    var f1: Dictionary = M490Timeline.sample_fingers(dur, dur, markers)
+    for ch in ["open_L", "curl_L", "trigger_R"]:
+        check(float(f0[ch]) == 0.0 and float(f1[ch]) == 0.0, "m490 finger " + ch + " zero at both ends")
+    var prof2 := prof_for(2.2, 5)
+    var def2: Dictionary = prof2.reload_empty
+    var markers2: Dictionary = def2.markers
+    var dur2 := float(def2.dur)
+    var open2 := float(markers2.open)
+    var close2 := float(markers2.close)
+    prev.clear()
+    worst = 0.0
+    trig_mid = 0.0
+    var peaks := 0
+    var was_low := true
+    t = 0.0
+    while t <= dur2 + 0.0001:
+        var f: Dictionary = Ir40Timeline.sample_fingers(minf(t, dur2), dur2, markers2)
+        for ch in ["open_L", "curl_L", "trigger_R"]:
+            var v := float(f[ch])
+            check(v >= 0.0 and v <= 1.0, "ir40 finger " + ch + " in range")
+            if prev.has(ch):
+                worst = maxf(worst, absf(v - float(prev[ch])))
+            prev[ch] = v
+        var c := float(f.curl_L)
+        if t > open2 and t < close2:
+            if c >= 0.55 and was_low:
+                peaks += 1
+                was_low = false
+            elif c < 0.45:
+                was_low = true
+        if t >= open2 and t <= close2: trig_mid = maxf(trig_mid, float(f.trigger_R))
+        t += 0.005
+    check(worst <= 0.09, "ir40 finger curves continuous (worst 5ms step %.3f)" % worst)
+    check(peaks >= 4, "ir40 fingers press per chamber (%d peaks)" % peaks)
+    check(trig_mid >= 0.90, "ir40 trigger finger indexed while open (%.2f)" % trig_mid)
+    var g0: Dictionary = Ir40Timeline.sample_fingers(0.0, dur2, markers2)
+    var g1: Dictionary = Ir40Timeline.sample_fingers(dur2, dur2, markers2)
+    for ch in ["open_L", "curl_L", "trigger_R"]:
+        check(float(g0[ch]) == 0.0 and float(g1[ch]) == 0.0, "ir40 finger " + ch + " zero at both ends")

@@ -177,6 +177,25 @@ func _tl_sample(t: float, dur: float, markers: Dictionary, empty: bool, from_sea
         _:
             return Ar15Timeline.sample_reload(t, dur, markers, empty, mag_rest.origin, from_seat)
 
+## 换弹手指层分发：与 _tl_sample 同名单（ar_longrail 共用 ar15 数据）。
+func _tl_fingers(t: float, dur: float, markers: Dictionary, empty: bool, from_seat: bool) -> Dictionary:
+    match gun_id:
+        "qbz":
+            return QbzTimeline.sample_fingers(t, dur, markers, empty, from_seat)
+        "br01":
+            return Br01Timeline.sample_fingers(t, dur, markers, empty, from_seat)
+        _:
+            return Ar15Timeline.sample_fingers(t, dur, markers, empty, from_seat)
+
+func _tl_finger_deg() -> Dictionary:
+    match gun_id:
+        "qbz":
+            return {"curl": QbzTimeline.F_CURL_DEG, "thumb": QbzTimeline.F_THUMB_DEG, "handle": QbzTimeline.F_HANDLE_DEG, "trigger": QbzTimeline.F_TRIGGER_DEG}
+        "br01":
+            return {"curl": Br01Timeline.F_CURL_DEG, "thumb": Br01Timeline.F_THUMB_DEG, "handle": Br01Timeline.F_HANDLE_DEG, "trigger": Br01Timeline.F_TRIGGER_DEG}
+        _:
+            return {"curl": Ar15Timeline.F_CURL_DEG, "thumb": Ar15Timeline.F_THUMB_DEG, "handle": Ar15Timeline.F_HANDLE_DEG, "trigger": Ar15Timeline.F_TRIGGER_DEG}
+
 func _tl_carry() -> Dictionary:
     match gun_id:
         "qbz":
@@ -353,8 +372,24 @@ func sample(value: float) -> void:
     for b in support_fingers:
         skeleton.set_bone_pose_rotation(b,skeleton.get_bone_pose_rotation(b).slerp(support_fingers[b],1.0-grip_mag))
     Hands.apply_shapes(skeleton,shapes.get("shapes",{}),{"grip_R":1.0,"grip_L":1.0-grip_mag,"mag_L":grip_mag})
-    Hands.open_hand(skeleton,"L",open_left)
+    # 换弹手指层（数据驱动，见各枪时间轴 sample_fingers）：张开/握力/钩柄/
+    # 扳机指四通道叠加在形状混合之上，只写指骨局部旋转、不动 IK 目标；
+    # 非时间轴路径 fl 为空、行为与存量逐字一致。
+    var fl := {}
+    var fdeg := {}
+    if use_timeline and reload_on:
+        fl = _tl_fingers(t, dur, markers, action == A.RELOAD_EMPTY, bool(snapshot.get("charge_only",false)))
+        fdeg = _tl_finger_deg()
+    Hands.open_hand(skeleton,"L", float(fl.get("open_L", open_left)))
+    if not fl.is_empty():
+        if float(fl.squeeze_L) > 0.0:
+            Hands.curl(skeleton, Hands.FINGERS_L, fdeg.curl, float(fl.squeeze_L))
+            Hands.curl(skeleton, Hands.THUMB_L, fdeg.thumb, float(fl.squeeze_L))
+        if float(fl.curl_handle) > 0.0:
+            Hands.curl(skeleton, Hands.FINGERS_L, fdeg.handle, float(fl.curl_handle))
     Hands.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],[20,28,22],maxf(trigger_pull,clampf(1.0-shot_age/0.065,0,1)))
+    if not fl.is_empty() and float(fl.trigger_R) > 0.0:
+        Hands.curl(skeleton, Hands.INDEX_R, fdeg.trigger, float(fl.trigger_R))
     # 左肩根后移出画（契约 ROOT_RECESS_*）：纯旋转滚转锁骨，手的 IK 目标不动。
     Frame.apply_left_root_recess(skeleton, global_basis, Frame.ROOT_RECESS_AXIS_L, Frame.ROOT_RECESS_ANGLE_L)
     var extra := HandAction.sample(hand_action)

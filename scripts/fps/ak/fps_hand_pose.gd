@@ -7,6 +7,11 @@ extends RefCounted
 ##   the forearm axis is moved to lowerarm01/lowerarm02 (colinear chain -> wrist position is
 ##   unchanged), then the wrist world basis is restored exactly. Fixes the cuff "candy wrapper".
 const TWIST_SHARE:=[0.38,0.55] # lowerarm01, lowerarm02; wrist keeps the remainder (7%)
+## 换弹手指层的骨名表（骨骼是全家共用 V4 手，骨名即事实、只此一份）：
+## 左手 2-5 指三节、左手拇指三节、右手食指三节（扳机指）。
+const FINGERS_L:=["finger2-1.L","finger2-2.L","finger2-3.L","finger3-1.L","finger3-2.L","finger3-3.L","finger4-1.L","finger4-2.L","finger4-3.L","finger5-1.L","finger5-2.L","finger5-3.L"]
+const THUMB_L:=["finger1-1.L","finger1-2.L","finger1-3.L"]
+const INDEX_R:=["finger2-1.R","finger2-2.R","finger2-3.R"]
 ## 左手托护木是掌心朝上的旋后握法（W3c），腕部相对前臂的扭转常年在 -2.3~-3.0 rad；
 ## 测量值以 TWIST_CENTER 为中心展开到 ±π，避免在 ±π 附近一帧正一帧负、前臂整圈翻转。
 ## 腕部只留 7%：留多了，手套腕口（圆截面）会从压扁的袖口（椭圆截面）里戳出来。

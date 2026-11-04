@@ -56,6 +56,7 @@ func _ready() -> void:
     t_tac()
     t_empty()
     t_legacy_coexist()
+    t_fingers()
     print("[VK9-TIMELINE] checks=", checks, " failed=", failures.size())
     get_tree().quit(1 if failures.size() > 0 else 0)
 
@@ -164,3 +165,61 @@ func t_legacy_coexist() -> void:
     check(v.magazine.transform.is_equal_approx(v.mag_rest) and v.magazine.visible, "legacy finishes seated+visible")
     check(v.solver_failures.is_empty(), "legacy IK targets reachable " + str(v.solver_failures.slice(0, 1)))
     v.free()
+
+## 手指层（数据）：四通道范围/连续/起止归零 + 每个语义 marker 有手指事件锚定
+## （断言口径与 ar15 样板 t_fingers 一致）
+func t_fingers() -> void:
+    var prof := Profile.make()
+    for cfg in [[prof.reload_tac, false], [prof.reload_empty, true]]:
+        var def: Dictionary = cfg[0]
+        var empty: bool = cfg[1]
+        var markers: Dictionary = def.markers
+        var dur := float(def.dur)
+        var rel := float(markers.mag_release)
+        var seat := float(markers.mag_seat)
+        var tag := "empty" if empty else "tac"
+        var prev := {}
+        var worst := 0.0
+        var open_pre := 0.0
+        var open_seat := 0.0
+        var squeeze_pull := 0.0
+        var trig_mid := 0.0
+        var handle_pk := 0.0
+        var t := 0.0
+        while t <= dur + 0.0001:
+            var f: Dictionary = Timeline.sample_fingers(minf(t, dur), dur, markers, empty, false)
+            for ch in ["open_L", "squeeze_L", "curl_handle", "trigger_R"]:
+                var v := float(f[ch])
+                check(v >= 0.0 and v <= 1.0, tag + " finger " + ch + " in range")
+                if prev.has(ch):
+                    worst = maxf(worst, absf(v - float(prev[ch])))
+                prev[ch] = v
+            if t >= rel - 0.13 and t <= rel + 0.02: open_pre = maxf(open_pre, float(f.open_L))
+            if t >= seat and t <= seat + 0.10: open_seat = maxf(open_seat, float(f.open_L))
+            if t >= rel + 0.05 and t <= rel + Timeline.PULL_DUR: squeeze_pull = maxf(squeeze_pull, float(f.squeeze_L))
+            if t >= rel and t <= seat: trig_mid = maxf(trig_mid, float(f.trigger_R))
+            if empty and t >= seat: handle_pk = maxf(handle_pk, float(f.curl_handle))
+            t += 0.005
+        check(worst <= 0.09, tag + " finger curves continuous (worst 5ms step %.3f)" % worst)
+        check(open_pre >= 0.25, tag + " fingers loosen ahead of mag_release (%.2f)" % open_pre)
+        check(open_seat >= 0.30, tag + " fingers release at mag_seat (%.2f)" % open_seat)
+        check(squeeze_pull >= 0.80, tag + " grip firms during pull (%.2f)" % squeeze_pull)
+        check(trig_mid >= 0.90, tag + " trigger finger indexed mid-reload (%.2f)" % trig_mid)
+        if empty:
+            check(handle_pk >= 0.70, "empty fingers hook the charge handle (%.2f)" % handle_pk)
+        var f0: Dictionary = Timeline.sample_fingers(0.0, dur, markers, empty, false)
+        var f1: Dictionary = Timeline.sample_fingers(dur, dur, markers, empty, false)
+        for ch in ["open_L", "squeeze_L", "curl_handle", "trigger_R"]:
+            check(float(f0[ch]) == 0.0 and float(f1[ch]) == 0.0, tag + " finger " + ch + " zero at both ends")
+    var emp: Dictionary = prof.reload_empty
+    var em: Dictionary = emp.markers
+    var edur := float(emp.dur)
+    var eseat := float(em.mag_seat)
+    var pk := 0.0
+    var tt := eseat
+    while tt <= edur + 0.0001:
+        pk = maxf(pk, float(Timeline.sample_fingers(minf(tt, edur), edur, em, true, true).curl_handle))
+        tt += 0.005
+    check(pk >= 0.70, "charge_only fingers hook the handle (%.2f)" % pk)
+    check(float(Timeline.sample_fingers(eseat, edur, em, true, true).trigger_R) == 0.0, "charge_only trigger finger neutral at start")
+    check(float(Timeline.sample_fingers(edur, edur, em, true, true).trigger_R) == 0.0, "charge_only trigger finger neutral at end")

@@ -313,8 +313,21 @@ func sample(value: float) -> void:
     for b in support_fingers:
         skeleton.set_bone_pose_rotation(b,skeleton.get_bone_pose_rotation(b).slerp(support_fingers[b],1.0-grip_mag))
     Hands.apply_shapes(skeleton,shapes.get("shapes",{}),{"grip_R":1.0,"grip_L":1.0-grip_mag,"mag_L":grip_mag})
-    Hands.open_hand(skeleton,"L",open_left)
+    # 换弹手指层（数据驱动，见时间轴 sample_fingers）：四通道叠加在形状混合
+    # 之上，只写指骨局部旋转、不动 IK 目标；非时间轴路径 fl 为空、行为不变。
+    var fl := {}
+    if use_timeline and reload_on:
+        fl = Vk9Timeline.sample_fingers(t, dur, markers, action == A.RELOAD_EMPTY, bool(snapshot.get("charge_only",false)))
+    Hands.open_hand(skeleton,"L", float(fl.get("open_L", open_left)))
+    if not fl.is_empty():
+        if float(fl.squeeze_L) > 0.0:
+            Hands.curl(skeleton, Hands.FINGERS_L, Vk9Timeline.F_CURL_DEG, float(fl.squeeze_L))
+            Hands.curl(skeleton, Hands.THUMB_L, Vk9Timeline.F_THUMB_DEG, float(fl.squeeze_L))
+        if float(fl.curl_handle) > 0.0:
+            Hands.curl(skeleton, Hands.FINGERS_L, Vk9Timeline.F_HANDLE_DEG, float(fl.curl_handle))
     Hands.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],[20,28,22],maxf(trigger_pull,clampf(1.0-shot_age/0.065,0,1)))
+    if not fl.is_empty() and float(fl.trigger_R) > 0.0:
+        Hands.curl(skeleton, Hands.INDEX_R, Vk9Timeline.F_TRIGGER_DEG, float(fl.trigger_R))
     var extra := HandAction.sample(hand_action)
     for side in ["R","L"]:
         var target: Vector3 = anchor("WPN_Grip_R").global_position if side == "R" else left_target

@@ -47,6 +47,8 @@ func _ready() -> void:
     t_tac()
     t_empty()
     t_qbz_coexist()
+    t_fingers()
+    t_finger_geometry()
     print("[AR15-TIMELINE] checks=", checks, " failed=", failures.size())
     get_tree().quit(1 if failures.size() > 0 else 0)
 
@@ -140,6 +142,129 @@ func t_empty() -> void:
     check(r.view.magazine.transform.is_equal_approx(r.view.mag_rest), "empty reload finishes seated")
     check(r.view.solver_failures.is_empty(), "IK targets reachable (empty) " + str(r.view.solver_failures.slice(0, 1)))
     dispose(r)
+
+## ⑤ 手指层（数据）：四通道范围/连续/起止归零 + 每个语义 marker 有手指事件锚定
+func t_fingers() -> void:
+    var prof := Profile.make()
+    for cfg in [[prof.reload_tac, false], [prof.reload_empty, true]]:
+        var def: Dictionary = cfg[0]
+        var empty: bool = cfg[1]
+        var markers: Dictionary = def.markers
+        var dur := float(def.dur)
+        var rel := float(markers.mag_release)
+        var seat := float(markers.mag_seat)
+        var tag := "empty" if empty else "tac"
+        var prev := {}
+        var worst := 0.0
+        var open_pre := 0.0
+        var open_seat := 0.0
+        var squeeze_pull := 0.0
+        var trig_mid := 0.0
+        var handle_pk := 0.0
+        var t := 0.0
+        while t <= dur + 0.0001:
+            var f: Dictionary = Timeline.sample_fingers(minf(t, dur), dur, markers, empty, false)
+            for ch in ["open_L", "squeeze_L", "curl_handle", "trigger_R"]:
+                var v := float(f[ch])
+                check(v >= 0.0 and v <= 1.0, tag + " finger " + ch + " in range")
+                if prev.has(ch):
+                    worst = maxf(worst, absf(v - float(prev[ch])))
+                prev[ch] = v
+            if t >= rel - 0.13 and t <= rel + 0.02: open_pre = maxf(open_pre, float(f.open_L))
+            if t >= seat and t <= seat + 0.10: open_seat = maxf(open_seat, float(f.open_L))
+            if t >= rel + 0.05 and t <= rel + Timeline.PULL_DUR: squeeze_pull = maxf(squeeze_pull, float(f.squeeze_L))
+            if t >= rel and t <= seat: trig_mid = maxf(trig_mid, float(f.trigger_R))
+            if empty and t >= seat: handle_pk = maxf(handle_pk, float(f.curl_handle))
+            t += 0.005
+        check(worst <= 0.09, tag + " finger curves continuous (worst 5ms step %.3f)" % worst)
+        check(open_pre >= 0.25, tag + " fingers loosen ahead of mag_release (%.2f)" % open_pre)
+        check(open_seat >= 0.30, tag + " fingers release at mag_seat (%.2f)" % open_seat)
+        check(squeeze_pull >= 0.80, tag + " grip firms during pull (%.2f)" % squeeze_pull)
+        check(trig_mid >= 0.90, tag + " trigger finger indexed mid-reload (%.2f)" % trig_mid)
+        if empty:
+            check(handle_pk >= 0.70, "empty fingers hook the charge handle (%.2f)" % handle_pk)
+        var f0: Dictionary = Timeline.sample_fingers(0.0, dur, markers, empty, false)
+        var f1: Dictionary = Timeline.sample_fingers(dur, dur, markers, empty, false)
+        for ch in ["open_L", "squeeze_L", "curl_handle", "trigger_R"]:
+            check(float(f0[ch]) == 0.0 and float(f1[ch]) == 0.0, tag + " finger " + ch + " zero at both ends")
+    # charge_only（from_seat 支，t 在 [seat, dur] 段）：钩柄达峰、扳机指两端中立
+    var emp: Dictionary = prof.reload_empty
+    var em: Dictionary = emp.markers
+    var edur := float(emp.dur)
+    var eseat := float(em.mag_seat)
+    var pk := 0.0
+    var tt := eseat
+    while tt <= edur + 0.0001:
+        pk = maxf(pk, float(Timeline.sample_fingers(minf(tt, edur), edur, em, true, true).curl_handle))
+        tt += 0.005
+    check(pk >= 0.70, "charge_only fingers hook the handle (%.2f)" % pk)
+    check(float(Timeline.sample_fingers(eseat, edur, em, true, true).trigger_R) == 0.0, "charge_only trigger finger neutral at start")
+    check(float(Timeline.sample_fingers(edur, edur, em, true, true).trigger_R) == 0.0, "charge_only trigger finger neutral at end")
+
+func _bone_world(view, bone_name: String) -> Vector3:
+    var sk: Skeleton3D = view.skeleton
+    return (sk.global_transform * sk.get_bone_global_pose(sk.find_bone(bone_name))).origin
+
+func _tip_world(view, mid: String, tip: String) -> Vector3:
+    var a := _bone_world(view, mid)
+    var b := _bone_world(view, tip)
+    return b + (b - a) * 0.9
+
+func _find_mesh(n: Node) -> MeshInstance3D:
+    if n is MeshInstance3D: return n
+    for c in n.get_children():
+        var f := _find_mesh(c)
+        if f != null: return f
+    return null
+
+func _signed_aabb(aabb: AABB, p: Vector3) -> float:
+    var mn := aabb.position
+    var mx := aabb.position + aabb.size
+    var ox := maxf(mn.x - p.x, p.x - mx.x)
+    var oy := maxf(mn.y - p.y, p.y - mx.y)
+    var oz := maxf(mn.z - p.z, p.z - mx.z)
+    if ox <= 0.0 and oy <= 0.0 and oz <= 0.0:
+        return maxf(ox, maxf(oy, oz))
+    return Vector3(maxf(ox, 0.0), maxf(oy, 0.0), maxf(oz, 0.0)).length()
+
+## ⑥ 手指层（集成几何，抽样）：战术换弹握匣窗内左手指尖对弹匣网格局部 AABB
+## 的有符号距离不深于 -20mm。口径说明：弯匣的盒松量本身约 18mm（2026-11-04
+## 探针实测：指尖到网格真实表面距离 ≈ 0mm、OBB 口径最坏 -18.4mm，盒角松量
+## 主导），阈值按实测标定——本检查钉的是"手指层不得把指尖再往匣体里推"，
+## 不是绝对穿深；右食指另以指尖离扳机参照点的距离增量验"已离扳机"。
+func t_finger_geometry() -> void:
+    var r := make("ar15")
+    step(r, 0.5)
+    var prof := Profile.make()
+    var markers: Dictionary = prof.reload_tac.markers
+    var rel := float(markers.mag_release)
+    var seat := float(markers.mag_seat)
+    var idle_dist := _tip_world(r.view, "finger2-2.R", "finger2-3.R").distance_to(
+        r.view.anchor("WPN_Grip_R").global_position + r.view.weapon.global_basis * Vector3(0, 0.012, -0.048))
+    r.weapon.ammo_in_mag = 7
+    r.d.sm.request(&"reload")
+    var dt := 1.0 / 120.0
+    var t := 0.0
+    var tick := 0
+    var worst := 1e9
+    var mid_dist := -1.0
+    while t <= 2.15:
+        r.d.tick(dt)
+        for w in r.wm.weapons: w._fire_cd = maxf(0.0, w._fire_cd - dt)
+        t += dt
+        tick += 1
+        if tick % 6 == 0 and t >= rel + 0.02 and t <= seat - 0.02:
+            var mi := _find_mesh(r.view.magazine)
+            var inv: Transform3D = mi.global_transform.affine_inverse()
+            var box: AABB = mi.get_aabb()
+            for f in [2, 3, 4, 5]:
+                var lp: Vector3 = inv * _tip_world(r.view, "finger%d-2.L" % f, "finger%d-3.L" % f)
+                worst = minf(worst, _signed_aabb(box, lp))
+        if t >= 0.95 and t <= 1.05:
+            mid_dist = _tip_world(r.view, "finger2-2.R", "finger2-3.R").distance_to(
+                r.view.anchor("WPN_Grip_R").global_position + r.view.weapon.global_basis * Vector3(0, 0.012, -0.048))
+    check(worst >= -0.020, "fingertips not pushed into magazine box while gripping (worst %.4f m)" % worst)
+    check(mid_dist >= idle_dist + 0.006, "trigger fingertip clears the trigger zone mid-reload (idle %.4f -> %.4f m)" % [idle_dist, mid_dist])
 
 ## ③ 共存：qbz 的弹药行为不变（2026-11-04 推广后 qbz 走自己的时间轴数据
 ## fps_qbz_reload_timeline.gd，本套件只钉行为口径；qbz 演出细节由
