@@ -47,6 +47,9 @@ var caught_count: int = 0
 ## 导航最近点的距离（ctx.nav_snap 提供时实测；只用路径落位时路径点天然在网上记 0）。
 var last_spawn_pos: Vector3 = Vector3.INF
 var spawn_nav_dist: float = -1.0
+## 静电演出强度系数（M4 无障碍「静电强度」档）：mode 按设置写入，
+## 1.0 = 标准、<1 = 低（消散撕裂幅度与脸部增亮同比例收敛）。只管演出，不管规则。
+var fx_static_scale: float = 1.0
 
 var _screens: HorrorScreens
 var _player: Node3D
@@ -140,6 +143,27 @@ func adopt_herald(room: String) -> bool:
 	_spawn_retry_timer = 0.0
 	_spawn_pending = false
 	return true
+
+
+## 无预告模式（M4）的直接生成：跳过 7 秒预告窗，立即尝试实体生成。
+## DORMANT 时以 room 为目标房；已 HERALDED 且目标房相同（主播自提预告被
+## 压掉的那条）时同样在此落位。其余状态不抢。生成规则与 on_herald_due
+## 完全共用 _try_spawn（最远屏幕房/贴网格/禁区），只差「不经屏幕」。
+func spawn_now(room: String) -> bool:
+	if state == DORMANT:
+		if room.begins_with("stairwell"):
+			return false
+		target_room = room
+	elif state == HERALDED and target_room == room:
+		pass
+	else:
+		return false
+	if _try_spawn():
+		return true
+	state = HERALDED
+	_spawn_pending = true
+	_spawn_retry_timer = 0.5
+	return false
 
 
 ## 预告到期（mode 在 screens.advance 交付后调用）：尝试实体生成，
@@ -440,10 +464,10 @@ func _flicker_visual() -> void:
 	var k := 1.0 - clampf(state_timer / maxf(disperse_sec, 0.01), 0.0, 1.0)
 	visible = int(state_timer * 18.0) % 2 == 0
 	if _visual != null:
-		_visual.position.x = sin(state_timer * 80.0) * 0.05 * (0.3 + k)
-		_visual.scale = Vector3(1.0 + 0.3 * k * absf(sin(state_timer * 55.0)), 1.0 - 0.15 * k, 1.0)
+		_visual.position.x = sin(state_timer * 80.0) * 0.05 * (0.3 + k) * fx_static_scale
+		_visual.scale = Vector3(1.0 + 0.3 * k * absf(sin(state_timer * 55.0)) * fx_static_scale, 1.0 - 0.15 * k * fx_static_scale, 1.0)
 	if _face_mat != null:
-		_face_mat.emission_energy_multiplier = 0.7 + 2.0 * k
+		_face_mat.emission_energy_multiplier = 0.7 + 2.0 * k * fx_static_scale
 
 
 ## 消散演出收尾：造型根变换与脸部亮度还原，别把撕裂姿态带进下一次生成。
@@ -581,3 +605,60 @@ static func _face_texture() -> ImageTexture:
 			img.set_pixel(x, y, Color(v, v, v))
 	_static_texture = ImageTexture.create_from_image(img)
 	return _static_texture
+
+
+## 镜面人影贴图（M4 销 M3 留账）：与脸同法生成的静电底噪上叠一副深色
+## 人形剪影（头椭圆 + 肩身梯形，边缘用 smoothstep 软化）——镜子里先有
+## 「噪点」、再有「噪点里站着一个人」，轮廓必须在满面噪点中读得出来：
+## 剪影区把噪点压到 18%，形外保留全幅噪点与行扫描暗带。
+## 剪影比例按 HorrorFigure 的同源尺度取：头心 y≈0.30、肩线 y≈0.46 起。
+static var _mirror_texture_cache: ImageTexture
+
+static func _mirror_texture() -> ImageTexture:
+	if _mirror_texture_cache != null:
+		return _mirror_texture_cache
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261114
+	var w := 128
+	var h := 150
+	var img := Image.create(w, h, false, Image.FORMAT_L8)
+	for y in h:
+		var v_y := float(y) / float(h - 1)
+		for x in w:
+			var v_x := float(x) / float(w - 1)
+			var v := rng.randf()
+			if y % 5 == 4:
+				v *= 0.45
+			# 头：椭圆（心 0.50/0.28，半径 0.175/0.20），边缘软化带
+			var head_e := Vector2((v_x - 0.5) / 0.175, (v_y - 0.28) / 0.20).length()
+			var m_head := 1.0 - smoothstep(0.82, 1.02, head_e)
+			# 身：梯形（肩 y=0.44 半宽 0.15 → 裾 y=1.0 半宽 0.37），顶部软入
+			var half_w := lerpf(0.15, 0.37, clampf((v_y - 0.44) / 0.56, 0.0, 1.0))
+			var m_body := (1.0 - smoothstep(0.88, 1.03, absf(v_x - 0.5) / maxf(half_w, 0.01))) \
+				* smoothstep(0.41, 0.45, v_y)
+			var m := maxf(m_head, m_body)
+			# 核心压暗 0.93（首版 0.82 实拍认不出人形：镜面自发光洗白）
+			v *= 1.0 - 0.93 * m
+			img.set_pixel(x, y, Color(v, v, v))
+	_mirror_texture_cache = ImageTexture.create_from_image(img)
+	return _mirror_texture_cache
+
+
+## 抓获全屏静电贴图（M4 销 M2 留账）：与脸/镜面同法的大幅噪点
+##（256×256，行扫描暗带同口径），给抓获覆膜当质感底，不再是纯色块。
+static var _static_full_cache: ImageTexture
+
+static func _static_full_texture() -> ImageTexture:
+	if _static_full_cache != null:
+		return _static_full_cache
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261121
+	var img := Image.create(256, 256, false, Image.FORMAT_L8)
+	for y in 256:
+		for x in 256:
+			var v := rng.randf()
+			if y % 5 == 4:
+				v *= 0.45
+			img.set_pixel(x, y, Color(v, v, v))
+	_static_full_cache = ImageTexture.create_from_image(img)
+	return _static_full_cache

@@ -55,6 +55,7 @@ func _chapter_events(data: Dictionary, chapter: String) -> Array:
 func _ready() -> void:
 	seed(20261105)
 	HorrorSave.clear_all()
+	HorrorSettings.clear_all()
 	var data := _load_json(DATA_PATH)
 
 	# ---------- 数据组 ----------
@@ -320,6 +321,44 @@ func _ready() -> void:
 	check("m3_caught_prefers_disk_snapshot", mode2.ammo_count == 7 and mode2.caught_count >= 1,
 		{"ammo": mode2.ammo_count, "caught": mode2.caught_count})
 	HorrorSave.clear_all()
+
+	# ---------- M4 章节选择（场景组续）：解锁规则 + kit 开局 + 直达终章 ----------
+	# 建图校验是全局口径（wrong_nav_owner）：mode2 必须先释放（同上文
+	# mode→mode2 的交接法），第三个实例才能干净建图。
+	mode2.queue_free()
+	for i in 5:
+		await get_tree().physics_frame
+	var mode3 = packed.instantiate()
+	add_child(mode3)
+	waited = 0
+	while mode3.get("level_ready") != true and String(mode3.get("build_error")) == "" and waited < 1800:
+		await get_tree().physics_frame
+		waited += 1
+	var locked_chapters: Array = mode3.available_chapters()
+	var locked_start: bool = mode3.start_at_chapter("ch3")
+	HorrorSave.store_ending("cut")
+	var unlocked_all: bool = mode3.available_chapters().size() == 6
+	var ch3_ok: bool = mode3.start_at_chapter("ch3")
+	var ch3_pos: Vector3 = mode3.player.global_position if mode3.player != null else Vector3.INF
+	check("m4_chapter_select_unlock_rules", locked_chapters == ["prologue"] and not locked_start and unlocked_all and ch3_ok
+		and String(mode3.current_chapter) == "ch3" and mode3.progression.gate_unlocked("gate_stair_f3")
+		and mode3.progression.is_achieved("tape_hdd") and mode3.has_pistol and mode3.ammo_count == 27
+		and absf(ch3_pos.y - 6.8) < 1.7,
+		{"locked": locked_chapters, "locked_start": locked_start, "unlocked_all": unlocked_all,
+			"ch3_ok": ch3_ok, "chapter": mode3.current_chapter, "pos": ch3_pos, "ammo": mode3.ammo_count})
+	var fin_ok: bool = mode3.start_at_chapter("finale")
+	var roof_waited := 0
+	while String(mode3.current_room) != "roof" and roof_waited < 120:
+		await get_tree().physics_frame
+		roof_waited += 1
+	mode3.interact("roof_cut")
+	for i in 3:
+		await get_tree().physics_frame
+	check("m4_chapter_select_finale_reaches_ending", fin_ok and String(mode3.current_room) == "roof"
+		and String(mode3.ending) == "cut",
+		{"fin_ok": fin_ok, "room": mode3.current_room, "ending": mode3.ending, "waited": roof_waited})
+	HorrorSave.clear_all()
+	HorrorSettings.clear_all()
 
 	# ---------- 收尾 ----------
 	var failures := checks.filter(func(x): return not x.ok).size()

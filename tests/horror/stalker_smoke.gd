@@ -136,6 +136,7 @@ func _aim_player_at(p: Player, target: Vector3) -> void:
 
 func _ready() -> void:
 	seed(20261105)
+	HorrorSettings.clear_all()  # M4：设置文件跨套件共享 user://，开跑先归零保确定性
 	_data = _load_json(DATA_PATH)
 	var level := _load_json(LEVEL_PATH)
 	_rooms = level.get("rooms", [])
@@ -453,6 +454,38 @@ func _ready() -> void:
 	check("m25_mainline_default_switch_and_grant_guard", default_ok,
 		{"bad_grant": bad_grant, "size_before": size_before, "size_after": wm.weapons.size() if wm != null else -1,
 			"current": wm.current_index if wm != null else -1})
+
+	# ---------- M4 无预告模式（场景组续） ----------
+	# 开无预告后：预告提交被 screens 压掉（pending 恒空、英雄屏卡不切
+	# 预告态），主播冷却被补偿到上限 75；mode 取走被压预告后按补偿
+	# 冷却排直接生成——测试把计时拨到将到期，验证生成真实发生且
+	# 全程没有任何一条预告上屏。
+	mode.stalker.reset_to_dormant()
+	mode.player.flashlight_on = false  # 关手电防生成后立刻被凝视冻住，断言只看生成本身
+	var enc_before: int = mode.encounter_count
+	mode.set_no_herald(true)
+	var nh_armed_setup: bool = mode.no_herald_mode and mode.screens.heralds_suppressed \
+		and mode.stalker.cooldown_sec == 75.0
+	mode.screens.submit_herald("corridor1", {"figure": "anchor"})
+	for i in 5:
+		await get_tree().physics_frame
+	var nh_pending_empty: bool = mode.screens.pending().is_empty()
+	var nh_armed: bool = mode.no_herald_timer_left() > 0.0
+	mode.update_hero_cards()
+	var nh_card_idle: bool = mode.hero_card_state("scr_studio_wall") == "idle"
+	mode.set("_no_herald_timer", 0.05)
+	var nh_waited := 0
+	while mode.stalker.state != HorrorStalker.HUNTING and nh_waited < 600:
+		await get_tree().physics_frame
+		nh_waited += 1
+	check("m4_no_herald_suppresses_and_spawns_directly", nh_armed_setup and nh_pending_empty and nh_armed
+		and nh_card_idle and mode.stalker.state == HorrorStalker.HUNTING
+		and mode.encounter_count == enc_before + 1 and mode.screens.pending().is_empty(),
+		{"setup": nh_armed_setup, "pending_empty": nh_pending_empty, "armed": nh_armed,
+			"card_idle": nh_card_idle, "state": mode.stalker.state, "encounters": mode.encounter_count,
+			"waited": nh_waited})
+	mode.set_no_herald(false)
+	HorrorSettings.clear_all()
 
 	# ---------- 收尾 ----------
 	var failures := checks.filter(func(x): return not x.ok).size()

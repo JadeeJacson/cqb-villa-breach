@@ -115,6 +115,7 @@ func _load_json(path: String) -> Variant:
 
 func _ready() -> void:
 	seed(20261105)
+	HorrorSettings.clear_all()  # M4：设置文件跨套件共享 user://，开跑先归零保确定性
 	# ---------- 数据组 ----------
 	var parsed: Variant = _load_json(DATA_PATH)
 	var level_parsed: Variant = _load_json(LEVEL_PATH)
@@ -346,6 +347,41 @@ func _ready() -> void:
 		and d3.has_fired("ev_c2_hdd") and d3.has_fired("ev_c2_power") and d3.completed_chapters().has("ch2"),
 		{"fired": d3.fired(), "studio_subtitles": studio_subtitles, "completed": d3.completed_chapters()})
 
+	# M4 设置逻辑组：默认值与写读往返（写盘后清掉，场景组以默认设置启动）
+	HorrorSettings.clear_all()
+	var s_def := HorrorSettings.load_settings()
+	var def_ok: bool = String(s_def.get("difficulty", "")) == "normal" and bool(s_def.get("subtitles", false)) == true \
+		and bool(s_def.get("photo_ack", true)) == false and bool(s_def.get("no_herald", true)) == false \
+		and String(s_def.get("static_strength", "")) == "standard"
+	s_def["difficulty"] = "hard"
+	s_def["subtitles"] = false
+	HorrorSettings.save_settings(s_def)
+	var s_back := HorrorSettings.load_settings()
+	check("m4_settings_defaults_and_roundtrip", def_ok and String(s_back.get("difficulty", "")) == "hard"
+		and bool(s_back.get("subtitles", true)) == false,
+		{"defaults_ok": def_ok, "back_difficulty": s_back.get("difficulty"), "back_subtitles": s_back.get("subtitles")})
+	HorrorSettings.clear_all()
+	# M4 章节资源包逻辑组：六章齐备、consumed 引用合法、kit 进程自洽
+	var kit_by_ch: Dictionary = {}
+	for row in data.get("chapter_start_kits", []):
+		if row is Dictionary:
+			kit_by_ch[String(row.get("chapter", ""))] = row
+	var consumed_bad: Array = []
+	for ch in kit_by_ch.keys():
+		for cid in kit_by_ch[ch].get("consumed", []):
+			if not inter_ids.has(String(cid)):
+				consumed_bad.append(String(cid))
+	check("m4_chapter_kits_cover_all_chapters", kit_by_ch.size() == 6 and consumed_bad.is_empty(),
+		{"kits": kit_by_ch.keys(), "bad_consumed": consumed_bad})
+	var prog_kit3 := HorrorProgression.new(data)
+	prog_kit3.restore(kit_by_ch.get("ch3", {}).get("achieved", []), false)
+	var prog_kitf := HorrorProgression.new(data)
+	prog_kitf.restore(kit_by_ch.get("finale", {}).get("achieved", []), true)
+	check("m4_kit_ch3_and_finale_self_consistent", prog_kit3.gate_unlocked("gate_stair_f3")
+		and prog_kit3.is_achieved("tape_hdd") and prog_kitf.gate_unlocked("gate_roof")
+		and prog_kitf.is_achieved("tape_hdd") and prog_kitf.is_achieved("tape_mother") and prog_kitf.is_achieved("tape_image"),
+		{"ch3_stair_f3": prog_kit3.gate_unlocked("gate_stair_f3"), "finale_roof": prog_kitf.gate_unlocked("gate_roof")})
+
 	# ---------- 场景组 ----------
 	var packed: PackedScene = load(MODE_SCENE)
 	var mode = packed.instantiate()
@@ -412,6 +448,47 @@ func _ready() -> void:
 		prompt_waited += 1
 	check("m2_interact_prompt_shows", mode.prompt_visible == true and String(mode.prompt_text).contains("签到"),
 		{"prompt": mode.prompt_text, "waited": prompt_waited})
+
+	# ---------- M4 场景组：难度三档 / 字幕 / 光敏警告 / 静电档 / 音量钳制 ----------
+	mode.reload_settings()
+	mode.set_difficulty("story")
+	var cd_story: float = mode.stalker.cooldown_sec
+	mode.set_difficulty("hard")
+	var cd_hard: float = mode.stalker.cooldown_sec
+	mode.set_difficulty("normal")
+	check("m4_difficulty_three_tiers_cooldown_only", cd_story == 75.0 and cd_hard == 25.0
+		and mode.stalker.cooldown_sec == 45.0
+		and String(HorrorSettings.load_settings().get("difficulty", "")) == "normal",
+		{"story": cd_story, "hard": cd_hard, "normal": mode.stalker.cooldown_sec})
+	mode.set_subtitles(false)
+	mode._show_subtitle("字幕关闭测试")
+	var sub_off: bool = String(mode.last_subtitle) == "字幕关闭测试" and not mode.subtitle_label_visible()
+	mode.set_subtitles(true)
+	check("m4_subtitles_toggle_hides_label_not_text", sub_off and mode.subtitle_label_visible(),
+		{"off_hidden": sub_off, "on_visible": mode.subtitle_label_visible()})
+	var warn_before: bool = mode.warning_required()
+	mode.acknowledge_photosensitivity()
+	check("m4_photosensitivity_warning_ack_persists", warn_before and not mode.warning_required()
+		and bool(HorrorSettings.load_settings().get("photo_ack", false)),
+		{"before": warn_before, "after": mode.warning_required()})
+	mode.set_static_strength("low")
+	var fx_low: bool = mode.static_fx_scale() == 0.45 and mode.stalker.fx_static_scale == 0.45
+	mode.apply_caught()
+	var caught_low: float = mode.caught_overlay_alpha
+	mode.set_static_strength("standard")
+	check("m4_static_strength_scales_caught_overlay", fx_low and absf(caught_low - 0.95 * 0.45) < 0.01,
+		{"fx_low": fx_low, "caught_alpha_low": caught_low})
+	mode.set_volume_cap_db(-20.0)
+	var snd_capped: Dictionary = mode.play_sound_event("mannequin_head")
+	mode.set_volume_cap_db(0.0)
+	var snd_base: Dictionary = mode.play_sound_event("distant_metal")
+	mode.set_volume_cap_db(-6.0)
+	check("m4_sound_volume_cap_clamps_burst_only", float(snd_capped.get("volume_db", 0.0)) == -20.0
+		and (snd_capped.get("keys", []) as Array).has("impact_soft")
+		and float(snd_base.get("volume_db", 0.0)) == -18.0,
+		{"capped": snd_capped, "base": snd_base})
+	HorrorSettings.clear_all()
+	mode.reload_settings()
 
 	# ---------- 收尾 ----------
 	var failures := checks.filter(func(x): return not x.ok).size()

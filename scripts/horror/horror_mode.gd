@@ -53,6 +53,33 @@ var ending: String = ""
 var stalker_banned: bool = false
 ## 镜面人影（M3）：化妆间镜面摆件短暂换静电人影贴图的计时状态。
 var mirror_figure_on: bool = false
+## 设置（M4，HorrorSettings 独立文件 user://channel_zero_settings.json）：
+## 启动读入、开场面板改动即写回。难度只经 horror_difficulty 映射主播冷却。
+var settings: Dictionary = {}
+var subtitles_enabled: bool = true
+var static_strength: String = "standard"
+var volume_cap_db: float = -6.0
+var no_herald_mode: bool = false
+## 遭遇计数（巡猎开始次数）：无预告模式的测试与后续配比复核共用。
+var encounter_count: int = 0
+## 最近一次 sound 事件的播放账（id/keys/实际音量），测试断言音量钳制读它。
+var last_sound: Dictionary = {}
+## 开场门（M4）：以主场景身份运行时先停在警告卡/开始面板，玩家点「开始
+## 值班」或任一章节按钮才放行；测试/捕获以子节点实例化时不设门。
+var start_gate_active: bool = false
+
+var _no_herald_timer: float = -1.0
+var _no_herald_room: String = ""
+var _prev_stalker_state: String = ""
+var _overlay_dim: ColorRect
+var _warning_panel: PanelContainer
+var _start_panel: PanelContainer
+var _chapter_box: VBoxContainer
+var _diff_buttons: Dictionary = {}
+var _opt_subtitles_btn: Button
+var _opt_static_btn: Button
+var _opt_volume_btn: Button
+var _opt_noherald_btn: Button
 
 var _chapter_order: Array = []
 var _save_rooms: Array = []
@@ -60,6 +87,7 @@ var _lighting_lock: bool = false
 var _figures: Dictionary = {}
 var _mannequin_count: int = 0
 var _mirror_meshes: Array = []
+var _mirror_quads: Array = []
 var _mirror_mat: StandardMaterial3D
 var _mirror_timer: float = 0.0
 
@@ -80,7 +108,7 @@ var _hero_cards: Dictionary = {}
 var _room_labels: Dictionary = {}
 var _prompt_label: Label
 var _subtitle_label: Label
-var _caught_rect: ColorRect
+var _caught_rect: TextureRect
 
 func _ready() -> void:
 	_setup()
@@ -93,6 +121,11 @@ func _setup() -> void:
 		progression = HorrorProgression.new(data)
 		screens = HorrorScreens.new(data)
 		director = HorrorDirector.new(data, progression, screens)
+		# 设置先于一切系统读入：难度决定主播初始冷却、无预告决定 screens
+		# 是否压预告，都要在主播/事件跑起来之前落位。
+		settings = HorrorSettings.load_settings()
+		_apply_settings_to_vars()
+		screens.heralds_suppressed = no_herald_mode
 		director.action_sink = Callable(self, "_on_director_action")
 		_interactables = data.get("interactables", [])
 		_save_rooms = data.get("save_rooms", [])
@@ -123,8 +156,196 @@ func _setup() -> void:
 			restored = true
 	if not restored:
 		capture_checkpoint("street")
+	# 恢复可能改了难度/act4（读盘难度与面板设置以恢复值为准），主播冷却在此
+	# 统一对齐一次（act4 下限/无预告补偿都在 stalker_cooldown_target 里收口）。
+	apply_difficulty()
+	_apply_static_strength()
 	level_ready = true
 	print("[CHANNELZERO] level ready, entry=", player.position)
+	call_deferred("_maybe_activate_start_gate")
+
+
+# ============================================================
+#  设置（M4）：HorrorSettings 文件 ↔ 运行时。每个 setter 同步三处——
+#  本类变量、settings 字典（写回文件）、运行时落点（主播冷却/字幕
+#  可见性/静电强度/screens 压预告）。reload_settings 是整表重读入口
+#  （启动与测试用），面板按钮走单个 setter。
+# ============================================================
+
+func _apply_settings_to_vars() -> void:
+	var tiers: Dictionary = (_data.get("meta", {}) as Dictionary).get("stalker_cooldown_sec", {})
+	var d := String(settings.get("difficulty", "normal"))
+	if tiers.has(d):
+		horror_difficulty = d
+	subtitles_enabled = bool(settings.get("subtitles", true))
+	static_strength = String(settings.get("static_strength", "standard"))
+	volume_cap_db = float(settings.get("volume_cap_db", -6.0))
+	no_herald_mode = bool(settings.get("no_herald", false))
+
+
+func reload_settings() -> void:
+	settings = HorrorSettings.load_settings()
+	_apply_settings_to_vars()
+	if screens != null:
+		screens.heralds_suppressed = no_herald_mode
+	apply_difficulty()
+	_apply_static_strength()
+	_push_subtitle_label()
+
+
+func _save_settings() -> void:
+	settings["difficulty"] = horror_difficulty
+	settings["subtitles"] = subtitles_enabled
+	settings["static_strength"] = static_strength
+	settings["volume_cap_db"] = volume_cap_db
+	settings["no_herald"] = no_herald_mode
+	HorrorSettings.save_settings(settings)
+
+
+## 主播冷却的唯一真源：无预告模式取三档上限（没有预告预警，用更长的
+## 冷却补难度）；act4（节目接管）取三档下限（M3 既定口径）；其余按难度档。
+func stalker_cooldown_target() -> float:
+	var tiers: Dictionary = (_data.get("meta", {}) as Dictionary).get("stalker_cooldown_sec", {})
+	if tiers.is_empty():
+		return 45.0
+	if no_herald_mode:
+		var hi := -1.0
+		for k in tiers.keys():
+			hi = maxf(hi, float(tiers[k]))
+		return hi
+	if progression != null and progression.act4_mode():
+		var lo := -1.0
+		for k in tiers.keys():
+			lo = float(tiers[k]) if lo < 0.0 else minf(lo, float(tiers[k]))
+		return lo
+	return float(tiers.get(horror_difficulty, 45.0))
+
+
+func apply_difficulty() -> void:
+	if stalker != null:
+		stalker.cooldown_sec = stalker_cooldown_target()
+
+
+## 难度只改主播冷却一个数（设计纪律：不动伤害/弹药/遭遇数）。
+func set_difficulty(key: String) -> void:
+	var tiers: Dictionary = (_data.get("meta", {}) as Dictionary).get("stalker_cooldown_sec", {})
+	if not tiers.has(key):
+		return
+	horror_difficulty = key
+	_save_settings()
+	apply_difficulty()
+
+
+func set_subtitles(on: bool) -> void:
+	subtitles_enabled = on
+	_save_settings()
+	_push_subtitle_label()
+
+
+func set_static_strength(strength: String) -> void:
+	if strength != "standard" and strength != "low":
+		return
+	static_strength = strength
+	_save_settings()
+	_apply_static_strength()
+
+
+func set_volume_cap_db(db: float) -> void:
+	volume_cap_db = db
+	_save_settings()
+
+
+func set_no_herald(on: bool) -> void:
+	no_herald_mode = on
+	_save_settings()
+	if screens != null:
+		screens.heralds_suppressed = on
+	apply_difficulty()
+
+
+func warning_required() -> bool:
+	return not bool(settings.get("photo_ack", false))
+
+
+func acknowledge_photosensitivity() -> void:
+	settings["photo_ack"] = true
+	HorrorSettings.save_settings(settings)
+
+
+## 静电强度系数：标准 1.0 / 低 0.45。英雄屏卡、主播消散、抓获覆膜、
+## 镜面人影的静电强度都读它——只收演出，不管规则（凝滞/消散阈值不动）。
+func static_fx_scale() -> float:
+	return 0.45 if static_strength == "low" else 1.0
+
+
+func _apply_static_strength() -> void:
+	if stalker != null:
+		stalker.fx_static_scale = static_fx_scale()
+	if _mirror_mat != null:
+		_mirror_mat.emission_energy_multiplier = 0.8 * static_fx_scale()
+
+
+# ============================================================
+#  章节选择（M4）：解锁规则——通关过（本局 ending 或存档 ending 非空）
+#  全章可选；否则只到已到达过的最高章（本局当前章与存档 progress 章
+#  取高）。开局资源走 data.chapter_start_kits（该章起始应有量：此前
+#  章节进程键全达成、弹药按分章账累计、此前点位全标记已消费），
+#  经 _restore_progress 同一条恢复路径生效，不新开后门。
+# ============================================================
+
+func chapter_kit(chapter: String) -> Dictionary:
+	for row in _data.get("chapter_start_kits", []):
+		if row is Dictionary and String(row.get("chapter", "")) == chapter:
+			return row
+	return {}
+
+
+func chapter_title(chapter: String) -> String:
+	for row in _data.get("chapters", []):
+		if row is Dictionary and String(row.get("id", "")) == chapter:
+			return String(row.get("title", chapter))
+	return chapter
+
+
+func available_chapters() -> Array:
+	if ending != "" or HorrorSave.ending_of(HorrorSave.read_save()) != "":
+		return _chapter_order.duplicate()
+	var top := _chapter_order.find(current_chapter)
+	var prog := HorrorSave.progress_of(HorrorSave.read_save())
+	if not prog.is_empty():
+		top = maxi(top, _chapter_order.find(String(prog.get("chapter", "prologue"))))
+	return _chapter_order.slice(0, top + 1)
+
+
+func start_at_chapter(chapter: String) -> bool:
+	if ending != "" or director == null or progression == null:
+		return false
+	if not available_chapters().has(chapter):
+		return false
+	var kit := chapter_kit(chapter)
+	if kit.is_empty():
+		return false
+	var room := String(kit.get("start_room", ""))
+	var at := Builder.get_player_entry_for(self) if room == "street" else _room_center(room)
+	if not at.is_finite():
+		return false
+	for key in _figures.keys():
+		_despawn_figure(key)
+	if stalker != null:
+		stalker.reset_to_dormant()
+	_no_herald_timer = -1.0
+	var prog := {
+		"chapter": chapter, "room": room, "pos": [at.x, at.y, at.z],
+		"achieved": kit.get("achieved", []), "act4": bool(kit.get("act4", false)),
+		"ammo": int(kit.get("ammo", 0)), "shotgun_ammo": int(kit.get("shotgun_ammo", 0)),
+		"has_pistol": bool(kit.get("has_pistol", false)), "has_shotgun": bool(kit.get("has_shotgun", false)),
+		"difficulty": horror_difficulty, "consumed": kit.get("consumed", []),
+	}
+	_restore_progress(prog)
+	# 选章开局同样落盘：退出重进可从这章继续（与存档点同一份 progress）。
+	HorrorSave.store_progress(_progress_dict(room, at))
+	print("[CHANNELZERO] chapter select: ", chapter, " @ ", room)
+	return true
 
 ## 主播接线：依赖全部以 ctx 注入（导航走 SiteLevel.nav_path、房间/楼层/中心点走本类
 ## 对 level.json 的读法、gaze 在本类按玩家相机+真手电判定），状态机本体不碰场景细节。
@@ -302,6 +523,8 @@ func _load_level_rooms() -> void:
 func _physics_process(delta: float) -> void:
 	if not level_ready or director == null:
 		return
+	if start_gate_active:
+		return  # 开场门未放行：全场静止（玩家物理已单独停，见 _maybe_activate_start_gate）
 	if player == null or not is_instance_valid(player):
 		return
 	flashlight_on = player.flashlight_on
@@ -320,7 +543,10 @@ func _physics_process(delta: float) -> void:
 	_update_figures()
 	_update_interact_prompt()
 	update_hero_cards()
-	_claim_director_heralds()
+	if no_herald_mode:
+		_poll_no_herald(delta)
+	else:
+		_claim_director_heralds()
 	# 预告时钟由导演推进；到期交付里 figure=="anchor" 且正是主播在等的那条 → 实体生成。
 	var due := director.advance(delta)
 	if stalker != null:
@@ -333,6 +559,42 @@ func _physics_process(delta: float) -> void:
 					and stalker.target_room == String(item.get("room", "")):
 				stalker.on_herald_due()
 		stalker.tick(delta)
+		if _prev_stalker_state != HorrorStalker.HUNTING and stalker.state == HorrorStalker.HUNTING:
+			encounter_count += 1
+		_prev_stalker_state = stalker.state
+
+
+## 无预告模式（M4）：screens 已把预告提交压进 suppressed 列表（不上屏、
+## 英雄屏卡不切预告态）；这里取走真实预告（figure=anchor、非假预告），
+## 改按补偿冷却（stalker_cooldown_target 的上限档）排一次直接生成——
+## 没有 7 秒未来画面，代价是它出现得更没征兆，所以冷却给足。
+func _poll_no_herald(delta: float) -> void:
+	if screens != null:
+		for item in screens.take_suppressed():
+			if not (item is Dictionary):
+				continue
+			var payload: Variant = item.get("payload", {})
+			if not (payload is Dictionary):
+				continue
+			if String(payload.get("figure", "")) != "anchor" or bool(payload.get("fake", false)):
+				continue
+			_no_herald_room = String(item.get("room", ""))
+			if _no_herald_timer < 0.0:
+				_no_herald_timer = stalker_cooldown_target()
+	if _no_herald_timer >= 0.0:
+		_no_herald_timer -= delta
+		if _no_herald_timer <= 0.0:
+			_no_herald_timer = -1.0
+			if stalker != null and not stalker_banned:
+				var st := stalker.state
+				if st == HorrorStalker.DORMANT or st == HorrorStalker.HERALDED:
+					if not stalker.spawn_now(_no_herald_room):
+						_no_herald_timer = 5.0  # 无合格出生房：5 秒后重试，不丢这场遭遇
+
+
+## 无预告生成计时余量（测试/调试读）：<0 = 未排期。
+func no_herald_timer_left() -> float:
+	return _no_herald_timer
 
 ## 先定楼层（y 最接近的 elevation 且差 <1.7），再在该层 rooms 里做点内判定。
 ## level.json 的 bounds 是 [x_min, x_max, z_min, z_max]（与 Builder 的读法一致）。
@@ -517,9 +779,20 @@ func _collect_lights(node: Node) -> Array:
 
 func _show_subtitle(text: String) -> void:
 	last_subtitle = text
-	if _subtitle_label != null:
-		_subtitle_label.text = text
+	_push_subtitle_label()
 	print("[CHANNELZERO] ", text)
+
+
+## 字幕落 UI 的唯一出口：字幕关时 last_subtitle 照常记录（导演/日志
+## 不受影响），只是 Label 不显示——关的是呈现，不是叙事真值。
+func _push_subtitle_label() -> void:
+	if _subtitle_label != null:
+		_subtitle_label.text = last_subtitle
+		_subtitle_label.visible = subtitles_enabled and last_subtitle != ""
+
+
+func subtitle_label_visible() -> bool:
+	return _subtitle_label != null and _subtitle_label.visible
 
 
 func _on_director_action(action: Dictionary, _event_id: String) -> void:
@@ -529,7 +802,7 @@ func _on_director_action(action: Dictionary, _event_id: String) -> void:
 		"lighting":
 			apply_lighting_state(String(action.get("state", "normal")))
 		"sound":
-			print("[CHANNELZERO] sound: ", String(action.get("id", "")))
+			play_sound_event(String(action.get("id", "")))
 		"spawn_shadow":
 			_spawn_shadow_figure(action)
 		"mirror_figure":
@@ -544,6 +817,33 @@ func _on_director_action(action: Dictionary, _event_id: String) -> void:
 			_apply_ending(String(action.get("id", "")))
 		_:
 			print("[CHANNELZERO] action: ", action)
+
+
+## sound 事件接真音频（M4 销 M2 留账 4）：主线 AudioManager 的程序合成
+## 音库里有可复用的现成键（金属撞击/弹壳/抽带/软物落地/带噪呼啸/心跳，
+## 全部主线既有资产，不新造）。映射口径：事件 id → 音库键 + 基准音量；
+## 实际播放音量 = min(基准, 设置的突发音量上限 volume_cap_db)——钳制
+## 只压突发声、不放大安静声。录音棚求救声（player_sos_future）没有合适
+## 的「玩家本人声线」素材（主线语音全是搭档/敌方台词，借用即穿帮），
+## 按工单口径用静电带噪（whiz）+ 低鸣心跳（heartbeat）组合代偿，
+## 真人声素材列入 M4 结账的缺素材清单。
+const SOUND_MAP := {
+	"distant_metal": {"keys": ["impact_metal"], "db": -18.0},
+	"keys_clatter": {"keys": ["casing_metal"], "db": -12.0},
+	"tape_rewind": {"keys": ["reload_slide"], "db": -10.0},
+	"mannequin_head": {"keys": ["impact_soft"], "db": -8.0},
+	"player_sos_future": {"keys": ["whiz", "heartbeat"], "db": -9.0},
+}
+
+func play_sound_event(id: String) -> Dictionary:
+	var spec: Dictionary = SOUND_MAP.get(id, {})
+	var keys: Array = spec.get("keys", [])
+	var vol := minf(float(spec.get("db", -8.0)), volume_cap_db)
+	last_sound = {"id": id, "keys": keys.duplicate(), "volume_db": vol, "cap_db": volume_cap_db}
+	for key in keys:
+		AudioManager.play_2d(String(key), vol)
+	print("[CHANNELZERO] sound: ", id, " keys=", keys, " vol_db=", vol)
+	return last_sound
 
 
 ## 第四章开场（ev_c4_start）：进程表切 act4 模式 + 环境重排。
@@ -563,15 +863,7 @@ func _apply_act4_environment() -> void:
 		for row in _data.get("screens", []):
 			if row is Dictionary and String(row.get("tier", "")) == "hero":
 				screens.set_screen(String(row.get("id", "")), "rec")
-	if stalker != null:
-		var tiers: Dictionary = (_data.get("meta", {}) as Dictionary).get("stalker_cooldown_sec", {})
-		var floor_sec := -1.0
-		for k in tiers.keys():
-			var v := float(tiers[k])
-			if floor_sec < 0.0 or v < floor_sec:
-				floor_sec = v
-		if floor_sec > 0.0:
-			stalker.cooldown_sec = floor_sec
+	apply_difficulty()  # act4 冷却取下限在 stalker_cooldown_target 里收口（M4）
 
 
 ## 演播厅回访的动线回顾（ev_c4_studio）：字幕文本不在数据里写死，
@@ -666,10 +958,13 @@ func _set_fixtures_emissive(on: bool) -> void:
 
 
 # ============================================================
-#  英雄屏预告卡（M2 第一版）：定位到真实摆件（演播厅 led_wall_curved /
-#  导播间 monitor_wall）朝向房间中心放一块程序化屏面；有本层 pending 预告时
-#  切「预告卡」态（红调自发光 + 目标房名 Label3D），否则待机。
-#  真第二相机渲染只做记录不做实现（性能账见结账），本版是状态卡。
+#  英雄屏预告卡（M2 第一版 + M4 视觉收口）：定位到真实摆件（演播厅
+#  led_wall_curved / 导播间 monitor_wall）朝向房间中心放一块程序化屏面；
+#  有本层 pending 预告时切「预告卡」态（红调自发光 + 目标房名 Label3D），
+#  否则待机。真第二相机渲染只做记录不做实现（性能账见结账），本版是状态卡。
+#  M4 形态裁决（销 M2 留账 5）：led_wall_curved 是 ±27° 分段曲面，平卡
+#  贴面必然与斜段穿插；两块英雄屏统一改「全息投影」语言——卡面带细
+#  边框、卡下方地面立投影基座、一道淡光锥从基座罩向卡面，悬空即设计。
 # ============================================================
 
 const HERO_CARD_PROPS := {"scr_studio_wall": "studio.led_wall_curved1", "scr_control_wall": "control_room.monitor_wall1"}
@@ -711,6 +1006,20 @@ func _setup_hero_cards() -> void:
 		qm.material = mat
 		quad.mesh = qm
 		card.add_child(quad)
+		# 细边框（M4）：比卡面大一圈的暗底亮边四边形垫在卡后，边缘露出一线
+		# 自发光——全息卡的「框」，不再是裸四边形浮在空中。
+		var frame_mat := StandardMaterial3D.new()
+		frame_mat.albedo_color = Color(0.01, 0.012, 0.016)
+		frame_mat.emission_enabled = true
+		frame_mat.emission = Color(0.35, 0.5, 0.75)
+		frame_mat.emission_energy_multiplier = 0.5
+		var frame := MeshInstance3D.new()
+		var fm := QuadMesh.new()
+		fm.size = Vector2(2.34, 1.24)
+		fm.material = frame_mat
+		frame.mesh = fm
+		frame.position = Vector3(0, 0, -0.008)
+		card.add_child(frame)
 		var label := Label3D.new()
 		label.text = "零号频道"
 		label.font_size = 128
@@ -718,8 +1027,41 @@ func _setup_hero_cards() -> void:
 		label.modulate = Color(0.9, 0.95, 1.0)
 		label.position = Vector3(0, 0, 0.03)
 		card.add_child(label)
+		# 投影基座 + 光锥（M4）：基座落在卡正下方的地面上（本房楼层标高），
+		# 光锥从基座向上张开罩住卡面。锥体材质逐卡一份，随卡态变色。
+		var floor_y := 0.0
+		for f in _floors:
+			if f is Dictionary and String(f.get("id", "")) == _floor_of_room(room):
+				floor_y = float(f.get("elevation", 0.0))
+		var card_y := card.global_position.y
+		var base_mat := StandardMaterial3D.new()
+		base_mat.albedo_color = Color(0.05, 0.05, 0.06)
+		base_mat.roughness = 0.55
+		base_mat.metallic = 0.45
+		var pedestal := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.5, 0.1, 0.32)
+		bm.material = base_mat
+		pedestal.mesh = bm
+		pedestal.position = Vector3(0, floor_y + 0.05 - card_y, 0)
+		card.add_child(pedestal)
+		var cone_mat := StandardMaterial3D.new()
+		cone_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		cone_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		cone_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		cone_mat.albedo_color = Color(0.45, 0.65, 1.0, 0.09)  # 0.055 实拍几乎不可见，审图后提到 0.09
+		var cone := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = 1.0
+		cm.bottom_radius = 0.05
+		cm.height = maxf(card_y - floor_y - 0.1, 0.1)
+		cm.material = cone_mat
+		cone.mesh = cm
+		cone.position = Vector3(0, (floor_y + 0.1 - card_y) * 0.5, 0)
+		card.add_child(cone)
 		card.set_meta("card_state", "idle")
-		_hero_cards[screen_id] = {"node": card, "mat": mat, "label": label, "room": room}
+		_hero_cards[screen_id] = {"node": card, "mat": mat, "label": label, "room": room,
+			"cone_mat": cone_mat, "idle_energy": 0.7, "herald_energy": 1.6}
 
 
 func hero_card_state(screen_id: String) -> String:
@@ -743,18 +1085,24 @@ func update_hero_cards() -> void:
 		var node: Node3D = card["node"]
 		var mat: StandardMaterial3D = card["mat"]
 		var label: Label3D = card["label"]
+		var cone_mat: StandardMaterial3D = card.get("cone_mat", null)
+		var fx := static_fx_scale()  # 静电强度档（M4）：卡面亮度与光锥浓度同读
 		if target != "":
 			node.set_meta("card_state", "herald")
 			mat.emission = Color(1.0, 0.3, 0.15)
-			mat.emission_energy_multiplier = 1.6
+			mat.emission_energy_multiplier = float(card.get("herald_energy", 1.6)) * fx
 			label.text = "预告 ▶ " + String(_room_labels.get(target, target))
 			label.modulate = Color(1.0, 0.75, 0.6)
+			if cone_mat != null:
+				cone_mat.albedo_color = Color(1.0, 0.45, 0.25, 0.09 * fx)
 		else:
 			node.set_meta("card_state", "idle")
 			mat.emission = Color(0.25, 0.45, 0.8)
-			mat.emission_energy_multiplier = 0.7
+			mat.emission_energy_multiplier = float(card.get("idle_energy", 0.7)) * fx
 			label.text = "零号频道"
 			label.modulate = Color(0.9, 0.95, 1.0)
+			if cone_mat != null:
+				cone_mat.albedo_color = Color(0.45, 0.65, 1.0, 0.09 * fx)
 
 
 # ============================================================
@@ -765,8 +1113,13 @@ func _setup_ui() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "HorrorUI"
 	add_child(layer)
-	_caught_rect = ColorRect.new()
-	_caught_rect.color = Color(0.8, 0.85, 0.9, 0.0)
+	# 抓获覆膜（M4 销 M2 留账 3）：程序静电噪点纹理平铺，不再是纯色块；
+	# 透明度仍由 caught_overlay_alpha 驱动（_process 里衰减）。
+	_caught_rect = TextureRect.new()
+	_caught_rect.texture = HorrorStalker._static_full_texture()
+	_caught_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_caught_rect.stretch_mode = TextureRect.STRETCH_TILE
+	_caught_rect.modulate = Color(0.8, 0.85, 0.9, 0.0)
 	_caught_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_caught_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(_caught_rect)
@@ -777,6 +1130,7 @@ func _setup_ui() -> void:
 	_subtitle_label.anchor_top = 0.68
 	_subtitle_label.anchor_bottom = 0.76
 	_subtitle_label.add_theme_font_size_override("font_size", 20)
+	_subtitle_label.visible = false
 	layer.add_child(_subtitle_label)
 	_prompt_label = Label.new()
 	_prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -787,13 +1141,191 @@ func _setup_ui() -> void:
 	_prompt_label.add_theme_font_size_override("font_size", 18)
 	_prompt_label.visible = false
 	layer.add_child(_prompt_label)
+	_build_overlay(layer)
+
+
+# ============================================================
+#  开场面板（M4）：光敏警告卡 → 开始面板（难度三档 / 章节选择 /
+#  无障碍与呈现设置 / 无预告开关）。只在以主场景身份运行时经
+#  _maybe_activate_start_gate 亮起；子节点实例化（测试/捕获）时
+#  面板建成但永不显示，start_gate_active 恒假。
+# ============================================================
+
+func _center_panel(layer: CanvasLayer) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.offset_left = -290
+	panel.offset_top = -250
+	panel.offset_right = 290
+	panel.offset_bottom = 250
+	panel.visible = false
+	layer.add_child(panel)
+	return panel
+
+
+func _panel_vbox(panel: PanelContainer) -> VBoxContainer:
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 26)
+	margin.add_theme_constant_override("margin_right", 26)
+	margin.add_theme_constant_override("margin_top", 20)
+	margin.add_theme_constant_override("margin_bottom", 20)
+	panel.add_child(margin)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 10)
+	margin.add_child(vbox)
+	return vbox
+
+
+func _overlay_label(text: String, size: int) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", size)
+	return label
+
+
+func _build_overlay(layer: CanvasLayer) -> void:
+	_overlay_dim = ColorRect.new()
+	_overlay_dim.color = Color(0.02, 0.02, 0.03, 0.78)
+	_overlay_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_overlay_dim.visible = false
+	layer.add_child(_overlay_dim)
+	# 警告卡
+	_warning_panel = _center_panel(layer)
+	var wbox := _panel_vbox(_warning_panel)
+	wbox.add_child(_overlay_label("光 敏 警 告", 26))
+	wbox.add_child(_overlay_label("本作包含闪烁的静电画面、突发光影变化与满屏噪点。若你对闪光敏感，请先把开始面板里的「静电强度」调到「低」。", 16))
+	var ack := Button.new()
+	ack.text = "我知道了"
+	ack.pressed.connect(_on_photo_ack)
+	wbox.add_child(ack)
+	# 开始面板
+	_start_panel = _center_panel(layer)
+	var sbox := _panel_vbox(_start_panel)
+	sbox.add_child(_overlay_label("零 号 频 道", 30))
+	sbox.add_child(_overlay_label("深夜电视台 · 第一人称恐怖线性 · 难度只影响主播冷却", 14))
+	var drow := HBoxContainer.new()
+	drow.add_theme_constant_override("separation", 8)
+	drow.add_child(_overlay_label("难度：", 16))
+	for key in ["story", "normal", "hard"]:
+		var b := Button.new()
+		b.text = {"story": "平静", "normal": "标准", "hard": "直播事故"}[key]
+		b.pressed.connect(func() -> void:
+			set_difficulty(key)
+			_refresh_start_panel())
+		drow.add_child(b)
+		_diff_buttons[key] = b
+	sbox.add_child(drow)
+	sbox.add_child(_overlay_label("章节选择（以该章起始资源包开局）：", 14))
+	_chapter_box = VBoxContainer.new()
+	_chapter_box.add_theme_constant_override("separation", 6)
+	sbox.add_child(_chapter_box)
+	_opt_subtitles_btn = _option_row(sbox, "字幕：", func() -> void:
+		set_subtitles(not subtitles_enabled)
+		_refresh_start_panel())
+	_opt_static_btn = _option_row(sbox, "静电强度：", func() -> void:
+		set_static_strength("low" if static_strength == "standard" else "standard")
+		_refresh_start_panel())
+	_opt_volume_btn = _option_row(sbox, "突发音量上限：", func() -> void:
+		var steps := [0.0, -6.0, -12.0, -20.0]
+		var idx := steps.find(volume_cap_db)
+		set_volume_cap_db(float(steps[(idx + 1) % steps.size()]))
+		_refresh_start_panel())
+	_opt_noherald_btn = _option_row(sbox, "无预告模式：", func() -> void:
+		set_no_herald(not no_herald_mode)
+		_refresh_start_panel())
+	var begin := Button.new()
+	begin.text = "开 始 值 班"
+	begin.pressed.connect(_begin_play)
+	sbox.add_child(begin)
+
+
+func _option_row(parent: VBoxContainer, caption: String, on_press: Callable) -> Button:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	row.add_child(_overlay_label(caption, 16))
+	var b := Button.new()
+	b.pressed.connect(on_press)
+	row.add_child(b)
+	parent.add_child(row)
+	return b
+
+
+func _on_photo_ack() -> void:
+	acknowledge_photosensitivity()
+	_warning_panel.visible = false
+	_show_start_panel()
+
+
+func _show_start_panel() -> void:
+	_refresh_start_panel()
+	_overlay_dim.visible = true
+	_start_panel.visible = true
+
+
+## 面板内容随设置/解锁状态重渲染：难度当前档禁用（=选中态）、章节
+## 按钮按 available_chapters() 重建、各开关回显当前值。
+func _refresh_start_panel() -> void:
+	for key in _diff_buttons.keys():
+		(_diff_buttons[key] as Button).disabled = key == horror_difficulty
+	for child in _chapter_box.get_children():
+		child.queue_free()
+	for chapter in available_chapters():
+		var b := Button.new()
+		b.text = chapter_title(String(chapter)) + "（从这一章开始）"
+		var target := String(chapter)
+		b.pressed.connect(func() -> void:
+			if start_at_chapter(target):
+				_begin_play())
+		_chapter_box.add_child(b)
+	_opt_subtitles_btn.text = "开" if subtitles_enabled else "关"
+	_opt_static_btn.text = "低" if static_strength == "low" else "标准"
+	_opt_volume_btn.text = ("%d dB" % int(volume_cap_db)) if volume_cap_db < 0.0 else "不限制"
+	var noherald_unlocked := ending != "" or HorrorSave.ending_of(HorrorSave.read_save()) != ""
+	_opt_noherald_btn.disabled = not noherald_unlocked
+	_opt_noherald_btn.text = ("开" if no_herald_mode else "关") if noherald_unlocked else "通关后解锁"
+
+
+func _maybe_activate_start_gate() -> void:
+	if start_gate_active or not level_ready:
+		return
+	if get_tree().current_scene != self:
+		return
+	start_gate_active = true
+	if player != null and is_instance_valid(player):
+		player.set_physics_process(false)
+		player.set_process_unhandled_input(false)
+		player.set_process_input(false)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_overlay_dim.visible = true
+	if warning_required():
+		_warning_panel.visible = true
+	else:
+		_show_start_panel()
+
+
+func _begin_play() -> void:
+	if _warning_panel != null:
+		_warning_panel.visible = false
+	if _start_panel != null:
+		_start_panel.visible = false
+	if _overlay_dim != null:
+		_overlay_dim.visible = false
+	if not start_gate_active:
+		return
+	start_gate_active = false
+	if player != null and is_instance_valid(player):
+		player.set_physics_process(true)
+		player.set_process_unhandled_input(true)
+		player.set_process_input(true)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _process(delta: float) -> void:
 	if caught_overlay_alpha > 0.0:
 		caught_overlay_alpha = maxf(0.0, caught_overlay_alpha - delta * 1.2)
 		if _caught_rect != null:
-			_caught_rect.color.a = caught_overlay_alpha
+			_caught_rect.modulate.a = caught_overlay_alpha
 	if _mirror_timer > 0.0:
 		_mirror_timer -= delta
 		if _mirror_timer <= 0.0:
@@ -968,9 +1500,11 @@ func _restore_progress(prog: Dictionary) -> void:
 
 func apply_caught() -> void:
 	caught_count += 1
-	caught_overlay_alpha = 0.95
+	# 静电覆膜峰值读无障碍静电档（低档 0.45 倍）：抓获该发生还发生，
+	# 只是满屏噪点不那么糊脸。
+	caught_overlay_alpha = 0.95 * static_fx_scale()
 	if _caught_rect != null:
-		_caught_rect.color.a = caught_overlay_alpha
+		_caught_rect.modulate.a = caught_overlay_alpha
 	if stalker != null:
 		stalker.reset_to_dormant()
 	# 回滚源（M3）：最近落盘快照优先——它就是玩家最后站过的存档点。
@@ -987,8 +1521,7 @@ func apply_caught() -> void:
 			player.global_position = Vector3(float(dp[0]), float(dp[1]), float(dp[2]))
 		current_room = ""
 		last_subtitle = "信号噪点吞没了你——你回到了存档点。"
-		if _subtitle_label != null:
-			_subtitle_label.text = last_subtitle
+		_push_subtitle_label()
 		print("[CHANNELZERO] caught -> disk checkpoint ", String(disk.get("room", "")))
 		return
 	if checkpoint.is_empty() or progression == null:
@@ -1003,8 +1536,7 @@ func apply_caught() -> void:
 		player.global_position = checkpoint["pos"]
 	current_room = ""
 	last_subtitle = "信号噪点吞没了你——你回到了存档点。"
-	if _subtitle_label != null:
-		_subtitle_label.text = last_subtitle
+	_push_subtitle_label()
 	print("[CHANNELZERO] caught -> checkpoint ", String(checkpoint.get("room", "")))
 
 
@@ -1123,13 +1655,15 @@ func _update_figures() -> void:
 
 # ============================================================
 #  化妆间镜面（M3）：mirror_round_lit 摆件的网格在事件窗内整体换成静电
-#  人影材质（「延迟人影」占位实现，工单口径），计时到点恢复原材质。
+#  人影材质（M4 起贴图带人形剪影，见 HorrorStalker._mirror_texture），
+#  计时到点恢复原材质。
 #  与灯板同法：override 拉起/清零，不动摆件本体材质。
 # ============================================================
 
 func _setup_mirrors() -> void:
 	_mirror_mat = StandardMaterial3D.new()
-	_mirror_mat.albedo_texture = HorrorStalker._face_texture()
+	# M4：镜面贴图换带人形剪影的版本（销 M3「整面噪点无人形轮廓」留账）。
+	_mirror_mat.albedo_texture = HorrorStalker._mirror_texture()
 	_mirror_mat.emission_enabled = true
 	_mirror_mat.emission = Color(0.75, 0.8, 0.85)
 	_mirror_mat.emission_texture = _mirror_mat.albedo_texture
@@ -1145,6 +1679,47 @@ func _setup_mirrors() -> void:
 		var node: Node = by_id.get(String(rec.get("id", "")), null)
 		if node != null:
 			_collect_mirror_meshes(node)
+			_build_mirror_quad(node as Node3D)
+
+
+## 镜面覆盖四边形（M4 审图后加）：摆件网格是图集 UV，自有贴图只采样
+## 到一角、剪影落不进可见区（实拍证伪了纯换材质路线）。改在镜面
+## 正前方 1.2cm 挂一张全 UV 的 quad 承载剪影贴图（英雄屏卡同法），
+## 朝向取「朝向楼层平面中心」的一侧（镜面必朝房间）。事件窗内与
+## 原网格 override 同步显隐，窗外隐藏、原样恢复。
+func _build_mirror_quad(prop: Node3D) -> void:
+	if prop == null:
+		return
+	var visual: MeshInstance3D = null
+	for child in prop.get_children():
+		if child is MeshInstance3D and child.mesh != null:
+			visual = child
+			break
+	if visual == null:
+		return
+	var aabb := visual.get_aabb()
+	var quad := MeshInstance3D.new()
+	var qm := QuadMesh.new()
+	qm.size = Vector2(aabb.size.x * 0.94, aabb.size.y * 0.94)
+	quad.mesh = qm
+	quad.material_override = _mirror_mat
+	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var center := aabb.get_center()
+	var half_depth := aabb.size.z * 0.5 + 0.012
+	var plan_center := Vector3(19.0, center.y, 12.0)
+	var fwd_pos: Vector3 = prop.to_global(center + Vector3(0, 0, half_depth))
+	var back_pos: Vector3 = prop.to_global(center + Vector3(0, 0, -half_depth))
+	var face_sign := 1.0
+	var local_center := center + Vector3(0, 0, half_depth)
+	if back_pos.distance_to(plan_center) < fwd_pos.distance_to(plan_center):
+		face_sign = -1.0
+		local_center = center + Vector3(0, 0, -half_depth)
+	quad.position = local_center
+	if face_sign < 0.0:
+		quad.rotation.y = PI
+	quad.visible = false
+	prop.add_child(quad)
+	_mirror_quads.append(quad)
 
 
 func _collect_mirror_meshes(node: Node) -> void:
@@ -1165,6 +1740,9 @@ func show_mirror_figure() -> void:
 			continue
 		for s in int(row["surfaces"]):
 			mi.set_surface_override_material(s, _mirror_mat)
+	for quad in _mirror_quads:
+		if is_instance_valid(quad):
+			quad.visible = true
 	mirror_figure_on = true
 	_mirror_timer = 2.5
 
@@ -1176,4 +1754,7 @@ func _restore_mirrors() -> void:
 			continue
 		for s in int(row["surfaces"]):
 			mi.set_surface_override_material(s, null)
+	for quad in _mirror_quads:
+		if is_instance_valid(quad):
+			quad.visible = false
 	mirror_figure_on = false
