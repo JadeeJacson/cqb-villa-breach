@@ -200,6 +200,9 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     v.camera = rig.vm_cam
     if "motion_strength" in v:
         v.motion_strength = MOTION_STRENGTH
+    if "frame_data" in v:
+        # AK 家族画框数据（缩放/前移，画框契约）：须在 add_child 触发视图 _ready 前写入。
+        v.frame_data = Profiles.ak().get("frame", {})
     rig.holder.add_child(v)
     if String(v.failure) != "":
         push_warning("FpsDirector: 视图装配失败，回退旧路径：%s" % String(v.failure))

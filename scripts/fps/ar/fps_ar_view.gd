@@ -12,6 +12,7 @@ const Ar15Timeline = preload("res://scripts/fps/ar/fps_ar15_reload_timeline.gd")
 const QbzTimeline = preload("res://scripts/fps/ar/fps_qbz_reload_timeline.gd")
 const Br01Timeline = preload("res://scripts/fps/ar/fps_br01_reload_timeline.gd")
 const A = preload("res://scripts/fps/core/fps_state_machine.gd").Action
+const Frame = preload("res://scripts/fps/core/fps_view_frame.gd")
 var arms: Node3D
 var arms_rest: Vector3
 var skeleton: Skeleton3D
@@ -208,13 +209,21 @@ func sync_fps_snapshot(snap: Dictionary, delta: float) -> void:
     sample(float(snap.get("ads",0)))
 func _w(a: float,b: float,x: float) -> float:
     return smoothstep(a,b,x)
+## 画框适配来源（画框契约）：逐枪数据在 profile.frame；缺失时回落家族表。
+func _framing() -> Dictionary:
+    var fr: Dictionary = profile.get("frame", {})
+    if fr.has("hip_origin") and fr.has("relief"):
+        return fr
+    var f: Dictionary = FAMILY_FRAMING.get(family, FAMILY_FRAMING["br01"])
+    return {"hip_origin": Vector3(hip_origin.x, hip_origin.y, float(f.hip_z)), "relief": float(f.relief)}
+
 func weapon_pose(value: float) -> Transform3D:
-    var framing: Dictionary = FAMILY_FRAMING.get(family, FAMILY_FRAMING["br01"])
-    var hip := Transform3D(Basis(Vector3.UP,0.047)*Basis(Vector3.RIGHT,-0.02),hip_origin)
+    var fr := _framing()
+    var hip := Transform3D(Basis(Vector3.UP,0.047)*Basis(Vector3.RIGHT,-0.02), Vector3(fr.hip_origin))
     # Actual optic aperture; without optic, retain the virtual alignment datum (no rear mesh).
     var aperture := anchor("OPTIC_Aperture") if optic != null else anchor("WPN_SightRear")
     var center: Vector3 = weapon.global_transform.affine_inverse()*aperture.global_position
-    var ads := Transform3D(Basis.IDENTITY,Vector3(-center.x,-center.y,-float(framing.relief)-center.z))
+    var ads := Transform3D(Basis.IDENTITY,Vector3(-center.x,-center.y,-float(fr.relief)-center.z))
     var w := smoothstep(0,1,clampf(value,0,1))
     return Transform3D(hip.basis.slerp(ads.basis,w),hip.origin.lerp(ads.origin,w))
 func sample(value: float) -> void:
@@ -343,7 +352,7 @@ func sample(value: float) -> void:
             palm = palm.lerp(mag_palm,grip_mag)
         var goal := Transform3D(wrist_basis,target-wrist_basis*palm)
         if extra.has(side): goal = HandAction.apply_goal(self,goal,extra[side])
-        var pole := to_global(Vector3(0.48,-0.47,-0.20) if side == "R" else Vector3(-0.8,-0.5,0))
+        var pole := to_global(Frame.POLE_R if side == "R" else Frame.POLE_L)
         var solved := IK.solve(skeleton,side,goal,pole)
         if not solved.ok:
             var label := "%s a%d p%.3f ads%.3f goal%s shoulder%s: %s"%[side,action,p,amount,str(to_local(goal.origin)),str(to_local(IK.world(skeleton,skeleton.find_bone("upperarm01."+side)).origin)),str(solved)]

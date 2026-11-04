@@ -10,6 +10,7 @@ const HandAction = preload("res://scripts/fps/ak/fps_hand_action.gd")
 const Profile = preload("res://scripts/fps/cs01/fps_cs01_profile.gd")
 const Cs01Timeline = preload("res://scripts/fps/cs01/fps_cs01_reload_timeline.gd")
 const A = preload("res://scripts/fps/core/fps_state_machine.gd").Action
+const Frame = preload("res://scripts/fps/core/fps_view_frame.gd")
 var arms: Node3D
 var arms_rest: Vector3
 var skeleton: Skeleton3D
@@ -168,7 +169,8 @@ func sync_fps_snapshot(snap: Dictionary, delta: float) -> void:
 func _w(a: float,b: float,x: float) -> float:
     return smoothstep(a,b,x)
 func weapon_pose(value: float) -> Transform3D:
-    var hip := Transform3D(Basis(Vector3.UP,0.047)*Basis(Vector3.RIGHT,-0.02),Vector3(0.12,-0.20,-0.42))
+    var fr: Dictionary = profile.get("frame", {})
+    var hip := Transform3D(Basis(Vector3.UP,0.047)*Basis(Vector3.RIGHT,-0.02), Vector3(fr.get("hip_origin", Vector3(0.12,-0.20,-0.42))))
     # Actual optic aperture; without optic, retain the virtual alignment datum (no rear mesh).
     var aperture := anchor("OPTIC_Aperture") if optic != null else anchor("WPN_SightRear")
     var center: Vector3 = weapon.global_transform.affine_inverse()*aperture.global_position
@@ -301,7 +303,7 @@ func sample(value: float) -> void:
             palm = palm.lerp(mag_palm,grip_mag)
         var goal := Transform3D(wrist_basis,target-wrist_basis*palm)
         if extra.has(side): goal = HandAction.apply_goal(self,goal,extra[side])
-        var pole := to_global(Vector3(0.48,-0.47,-0.20) if side == "R" else Vector3(-0.8,-0.5,0))
+        var pole := to_global(Frame.POLE_R if side == "R" else Frame.POLE_L)
         var solved := IK.solve(skeleton,side,goal,pole)
         if not solved.ok:
             var label := "%s a%d p%.3f ads%.3f goal%s shoulder%s: %s"%[side,action,p,amount,str(to_local(goal.origin)),str(to_local(IK.world(skeleton,skeleton.find_bone("upperarm01."+side)).origin)),str(solved)]

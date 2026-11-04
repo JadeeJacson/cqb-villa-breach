@@ -9,6 +9,7 @@ const Materials=preload("res://scripts/fps/ak/fps_v4_materials.gd")
 const Refiner=preload("res://scripts/fps/ak/fps_v4_refiner.gd")
 const Motion=preload("res://scripts/fps/pistol/pistol_component_motion.gd")
 const Actions=preload("res://scripts/fps/ak/fps_hand_action.gd")
+const Frame=preload("res://scripts/fps/core/fps_view_frame.gd")
 var seated_transform=Transform3D.IDENTITY
 var out_transform=Transform3D.IDENTITY
 var magazine_grip=Vector3.ZERO
@@ -219,7 +220,7 @@ func sample(value:float) -> void:
         var goal:Transform3D=goals[side]
         if _cancel_t<0.12 and _cancel_goals.has(side):goal=(_cancel_goals[side] as Transform3D).interpolate_with(goal,smoothstep(0,0.12,_cancel_t))
         # Lower/outside elbow plane. Keep the wrist contact, bone origins and lengths fixed.
-        var pole:=Vector3(0.45,-0.85,-0.05) if side=="R" else Vector3(-0.65,-0.85,-0.20)
+        var pole:=Frame.POLE_R if side=="R" else Frame.POLE_L
         var r=IK.solve(skeleton,side,goal,to_global(pole))
         if not r.ok:
             var label=side+":"+str(r)

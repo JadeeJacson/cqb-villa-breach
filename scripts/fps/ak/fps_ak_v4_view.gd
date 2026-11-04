@@ -6,19 +6,21 @@ var refine_report:Dictionary={}
 ## W3c：整副手臂相对视图后移/下沉，肩膀不再贴在眼前 —— 左臂能伸开，前臂从画面左下斜着伸向护木，
 ## 托护木的手腕不用硬折（腕部弯折 ~75° → ~10°，手套腕口不再从袖口里戳出来）。
 ## 只在 _ready 里 contact/reference 标定之后挪，枪与手的接触关系不受影响。
-const VIEW_FORWARD_M:=0.06 # Camera-space -Z. Preserve physical mesh and bone scale.
-const ARMS_OFFSET:=Vector3(0.0,-0.03,0.22-VIEW_FORWARD_M)
-## 2026-10-25 制作人观感裁决：视角与距离不动，**枪身整体缩小一点** → 整套视图模型
-## （枪 + 手臂 + 弹匣 + 弹匣包）×0.90，再前移 (1-0.90)×ADS 眼距 把表观距离补回来
-## ——只变小、不拉近。为什么缩整套而不是只缩枪：接触标定 / 换弹时间轴 / 支撑手
-## profile 全按原尺寸互相标定，整套等比缩放是相似变换、内部关系一个不破；
-## 只缩枪身实测会让弹匣钩点偏 41mm、前臂连续性超 45° 闸（红过一轮，已回退）。
-## 手会跟着小 10%，观感上读作「枪小了」。
-const GUN_SCALE:=0.90
-## 前移补偿：把缩放壳沿 -Z 推 (1-缩放)×ADS 眼距，ADS 的镜-眼距离与表观大小基准不变
-const VM_SHIFT_Z:=-(1.0-GUN_SCALE)*(TARGET_EYE_DISTANCE+VIEW_FORWARD_M)
+const Frame=preload("res://scripts/fps/core/fps_view_frame.gd")
+## 画框数据（画框契约 FpsViewFrame）：导演在 add_child 前按 Profiles.ak() 的
+## frame 写入本变量；实验室直用时为空 → 用契约基准值，与旧常数逐值相同。
+## view_forward_m：整副手臂相对视图后移量（Camera-space -Z，物理网格与骨骼
+## 尺寸不动）；gun_scale：整套视图模型等比缩放（2026-10-25 制作人观感裁决：
+## 视角与距离不动、枪身整体缩小一点——缩整套而非只缩枪，是因为接触标定 /
+## 换弹时间轴 / 支撑手 profile 全按原尺寸互相标定，等比缩放是相似变换、
+## 内部关系一个不破；只缩枪身实测会让弹匣钩点偏 41mm、前臂连续性超 45° 闸）。
+var frame_data:Dictionary={}
+var gun_scale:=Frame.AK_GUN_SCALE
+var view_forward_m:=Frame.AK_VIEW_FORWARD_M
 var vm_scale_node:Node3D
-const POLE_L:=Vector3(-0.65,-0.85,-0.20)   # 左肘朝左下撑开
+## 前移补偿：把缩放壳沿 -Z 推 (1-缩放)×ADS 眼距，ADS 的镜-眼距离与表观大小基准不变
+func _vm_shift_z() -> float:
+    return -(1.0-gun_scale)*(TARGET_EYE_DISTANCE+view_forward_m)
 func _get_arms_asset() -> String:
     return "res://assets/fps/ak/hands_v4/arms_ads.gltf"
 func _ready() -> void:
@@ -26,13 +28,16 @@ func _ready() -> void:
     if not failure.is_empty():return
     shapes=HandPose.load_shapes("res://assets/fps/ak/hands_v4/grip_shapes.json")
     support_profile=JSON.parse_string(FileAccess.get_file_as_string("res://assets/fps/ak/hands_v4/support_grip.json"))
-    arms.position+=ARMS_OFFSET
+    if not frame_data.is_empty():
+        gun_scale=float(frame_data.get("gun_scale",gun_scale))
+        view_forward_m=float(frame_data.get("view_forward_m",view_forward_m))
+    arms.position+=Vector3(0.0,-0.03,0.22-view_forward_m)
     _wrap_viewmodel_scale()
     twist_center_override={"L":0.0,"R":0.0}
-    # 极点常量按同一相似变换换算：to_global 在视图根上算，手臂已挪进缩放壳，
-    # 不换算的话肘部摆向会漂（W*pole = GUN_SCALE*pole + z 前移量）
-    pole_offset["L"]=POLE_L*GUN_SCALE+Vector3(0,0,VM_SHIFT_Z)
-    pole_offset["R"]=Vector3(0.45,-0.85,-0.05)*GUN_SCALE+Vector3(0,0,VM_SHIFT_Z)
+    # 极点（契约共用集）按同一相似变换换算：to_global 在视图根上算，手臂已挪进
+    # 缩放壳，不换算的话肘部摆向会漂（W*pole = gun_scale*pole + z 前移量）
+    pole_offset["L"]=Frame.POLE_L*gun_scale+Vector3(0,0,_vm_shift_z())
+    pole_offset["R"]=Frame.POLE_R*gun_scale+Vector3(0,0,_vm_shift_z())
     # V4 pouches carry magazines upright. The legacy floorplate-up pouch forced
     # an unnecessary half-turn of the support wrist during stow/draw.
     for slot in pouch_slots:slot.rotation=Vector3(0.25,0.20,0.0)
@@ -48,11 +53,11 @@ func _ready() -> void:
 ## reparent（保全局）时本地变换会膨胀 1/0.9，换弹 settle 的 slerp 当场报
 ## 「非正交基」、reparent 残差闸红（实测 9.8mm）。弹匣 A 本就是枪的子节点，不用动。
 func _wrap_viewmodel_scale() -> void:
-    if GUN_SCALE>=0.999:return
+    if gun_scale>=0.999:return
     vm_scale_node=Node3D.new()
     vm_scale_node.name="ViewModelScale"
-    vm_scale_node.scale=Vector3.ONE*GUN_SCALE
-    vm_scale_node.position.z=VM_SHIFT_Z
+    vm_scale_node.scale=Vector3.ONE*gun_scale
+    vm_scale_node.position.z=_vm_shift_z()
     add_child(vm_scale_node)
     arms.reparent(vm_scale_node,false)
     weapon.reparent(vm_scale_node,false)
@@ -67,5 +72,5 @@ func _wrap_viewmodel_scale() -> void:
 ## Move gun and calibrated shoulders forward together. ADS stays on its original ray.
 func _presentation_pose(ads:float) -> Transform3D:
     var pose:Transform3D=super._presentation_pose(ads)
-    pose.origin.z-=VIEW_FORWARD_M
+    pose.origin.z-=view_forward_m
     return pose

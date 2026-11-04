@@ -137,7 +137,9 @@ func anchor(label: String) -> Node3D:
     return Shared.find_named(weapon, label)
 
 func weapon_pose(value: float) -> Transform3D:
-    var hip := Transform3D(Basis(Vector3.UP, 0.045) * Basis(Vector3.RIGHT, -0.02), Vector3(0.14, -0.20, -0.50))
+    # 腰射原点走 profile.frame（画框契约，含 FOV 72→75 相似变换补偿）；缺失时回落旧字面量。
+    var fr: Dictionary = profile.get("frame", {})
+    var hip := Transform3D(Basis(Vector3.UP, 0.045) * Basis(Vector3.RIGHT, -0.02), Vector3(fr.get("hip_origin", Vector3(0.14, -0.20, -0.50))))
     var aperture := anchor("OPTIC_Aperture") if optic != null else anchor("WPN_SightRear")
     var center: Vector3 = weapon.global_transform.affine_inverse() * aperture.global_position
     var relief := float(profile.get("eye_relief_m", 0.50))

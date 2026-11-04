@@ -8,6 +8,8 @@ extends RefCounted
 ## 空仓换弹目前与战术换弹同一条动画（P5 再加拉机柄）；近战/投掷/互动/检视为占位值，实机校准。
 ## 每把枪各自一份：状态机复用，枪的性格（节奏、时长）留在数据里。
 
+const Frame = preload("res://scripts/fps/core/fps_view_frame.gd")
+
 ## AK 战术换弹：视图时间轴 2.80s → 1.93s
 const AK_RELOAD_SPEED := 1.45
 const AK_RELOAD_BASE := {
@@ -39,6 +41,8 @@ static func ak() -> Dictionary:
         "inspect": {"dur": 3.2},
         "reload_tac": reload_def(),
         "reload_empty": reload_def(),
+        # 画框适配（AK 家族）：导演写入视图 frame_data；缺省 = 契约基准值。
+        "frame": {"gun_scale": Frame.AK_GUN_SCALE, "view_forward_m": Frame.AK_VIEW_FORWARD_M},
     }
 
 

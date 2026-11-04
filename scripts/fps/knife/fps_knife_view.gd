@@ -1,6 +1,7 @@
 extends Node3D
 ## Presentation only. One action clock from Director; V4 rotation-only IK, low elbows.
 const IK=preload("res://scripts/characters/ak_integration/ak_contact_ik.gd")
+const Frame=preload("res://scripts/fps/core/fps_view_frame.gd")
 const Hands=preload("res://scripts/fps/ak/fps_hand_pose.gd")
 const Materials=preload("res://scripts/fps/ak/fps_v4_materials.gd")
 const Refiner=preload("res://scripts/fps/ak/fps_v4_refiner.gd")
@@ -171,7 +172,7 @@ func sample(_ads:float) -> void:
     goals.L=Transform3D(lb,lp-lb*(palms.L as Vector3))
     for side in ["R","L"]:
         var goal:Transform3D=goals[side]
-        var pole=Vector3(.45,-.85,-.05) if side=="R" else Vector3(-.65,-.85,-.20)
+        var pole=Frame.POLE_R if side=="R" else Frame.POLE_L
         var result=IK.solve(skeleton,side,goal,to_global(pole))
         if not result.ok:
             var label=side+":"+str(result)
