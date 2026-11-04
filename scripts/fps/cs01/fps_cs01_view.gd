@@ -54,6 +54,11 @@ var left_target := Vector3.ZERO
 ## （fps_cs01_reload_timeline.gd）；空 id 等未命中情形保持存量快照路径。
 var gun_id := ""
 var use_timeline := false
+## 左肩根后移角（弧度）：本家腰射只有袖根穹顶冠部擦入画框下缘，用比
+## 契约 FpsViewFrame.ROOT_RECESS_ANGLE_L 更小的本家滚转角刚好清出
+## （制作人 2026-11-04 裁决：肩根不展示）。滚转轴同契约
+## ROOT_RECESS_AXIS_L；机制与不变量同契约 apply_left_root_recess。
+const ROOT_RECESS_ANGLE_L := 0.30
 
 func _ready() -> void:
     if optic_id not in ["none","sq01_frameless"]:
@@ -294,6 +299,8 @@ func sample(value: float) -> void:
     Hands.apply_shapes(skeleton,shapes.get("shapes",{}),{"grip_R":1.0,"grip_L":1.0-grip_mag,"mag_L":grip_mag})
     Hands.open_hand(skeleton,"L",open_left)
     Hands.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],[20,28,22],maxf(trigger_pull,clampf(1.0-shot_age/0.065,0,1)))
+    # 左肩根后移出画（本家 ROOT_RECESS_ANGLE_L）：纯旋转滚转锁骨，IK 目标不动。
+    Frame.apply_left_root_recess(skeleton, global_basis, Frame.ROOT_RECESS_AXIS_L, ROOT_RECESS_ANGLE_L)
     var extra := HandAction.sample(hand_action)
     for side in ["R","L"]:
         var target: Vector3 = anchor("WPN_Grip_R").global_position if side == "R" else left_target

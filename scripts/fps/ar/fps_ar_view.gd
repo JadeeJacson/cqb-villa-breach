@@ -343,6 +343,8 @@ func sample(value: float) -> void:
     Hands.apply_shapes(skeleton,shapes.get("shapes",{}),{"grip_R":1.0,"grip_L":1.0-grip_mag,"mag_L":grip_mag})
     Hands.open_hand(skeleton,"L",open_left)
     Hands.curl(skeleton,["finger2-1.R","finger2-2.R","finger2-3.R"],[20,28,22],maxf(trigger_pull,clampf(1.0-shot_age/0.065,0,1)))
+    # 左肩根后移出画（契约 ROOT_RECESS_*）：纯旋转滚转锁骨，手的 IK 目标不动。
+    Frame.apply_left_root_recess(skeleton, global_basis, Frame.ROOT_RECESS_AXIS_L, Frame.ROOT_RECESS_ANGLE_L)
     var extra := HandAction.sample(hand_action)
     for side in ["R","L"]:
         var target: Vector3 = anchor("WPN_Grip_R").global_position if side == "R" else left_target

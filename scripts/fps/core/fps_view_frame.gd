@@ -62,6 +62,41 @@ const AK_VIEW_FORWARD_M := 0.06
 const ARM_CULL_MARGIN := 1.0
 
 
+## 左肩根后移（制作人 2026-11-04 裁决）：腰射画面左下角的袖根穹顶
+## （e19ff249 延伸+穹顶收口的那一团）不该展示出来，左大臂肩膀处整体
+## 往后/往下退出画框。实现必须是纯旋转：本项目骨骼契约是 rotation-only
+## （verify_*_fps 的 "rotation-only rig" 断言钉死每根骨的姿态位置/缩放
+## 恒等于基线，平移骨骼是被明文禁止的 hack）。故不平移任何骨骼，而是给
+## clavicle.L 叠加一个视图空间的滚转（轴≈镜头光轴、略向外倾）：锁骨到
+## 上臂根的力臂约 0.21m，滚转把上臂根甩向左下——根部出画，手的 IK 目标
+## （握把/护木/弹匣/拉机柄）一律不动，纯旋转 IK 从新根部重解。
+## 量级受臂展余量约束（ar15 腰射实测：左腕目标已用掉臂展 0.491/0.531、
+## 余量仅约 0.04m）：滚转 0.61 rad 时上臂根位移实测（视图空间）
+## (+0.047, −0.090, +0.015)m——垂降 90mm 为主、后移 15mm、内收 47mm
+## （滚转弧的固有分量），沿臂向投影约 +0.033m，恰在余量内；画面上
+## 根部向下内收退出画框下缘（数值由 ar 家族三态捕获标定）。
+## cs01 只有穹顶冠部擦入下缘，其视图用更小的本家角度（见其同名常量）。
+const ROOT_RECESS_AXIS_L := Vector3(-0.294, 0.0, 0.956)
+const ROOT_RECESS_ANGLE_L := 0.61
+
+## IK 解算前调用：给 clavicle.L 的姿态旋转叠加视图空间滚转（轴 axis_view、
+## 角 angle，均视图空间）。各视图 sample() 每帧先由动画 seek 重置姿态、
+## 再调本函数，故偏移不累积；只改旋转，姿态位置/缩放恒不动。
+static func apply_left_root_recess(skeleton: Skeleton3D, view_basis: Basis, axis_view: Vector3, angle: float) -> void:
+    var bone := skeleton.find_bone("clavicle.L")
+    if bone < 0:
+        return
+    var parent := skeleton.get_bone_parent(bone)
+    if parent < 0:
+        return
+    var parent_basis := (skeleton.global_transform * skeleton.get_bone_global_pose(parent)).basis
+    var r_world := Basis(view_basis * axis_view.normalized(), angle)
+    var r_parent := parent_basis.inverse() * r_world * parent_basis
+    var q := r_parent.get_rotation_quaternion() * skeleton.get_bone_pose_rotation(bone)
+    skeleton.set_bone_pose_rotation(bone, q)
+    skeleton.force_update_all_bone_transforms()
+
+
 static func widen_arm_culling(root: Node) -> void:
     var stack: Array[Node] = [root]
     while not stack.is_empty():
