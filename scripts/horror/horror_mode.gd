@@ -6,6 +6,12 @@ const Builder = preload("res://scripts/world/site/tv_station_mission_builder.gd"
 const DATA_PATH := "res://data/horror/channel_zero.json"
 const LEVEL_PATH := "res://data/levels/tv_station/tv_station.level.json"
 const LIGHT_FACTORS := {"normal": 1.0, "blackout": 0.05, "broadcast": 0.4}
+## 灯具摆件种类（与 tv_station_mission_builder.LIGHT_FIXTURES 同表）：这些摆件的
+## 自发光面板纳入灯光状态表——blackout 熄灭、其余状态点亮（M2 灯光做精）。
+const LIGHT_FIXTURE_KINDS := ["ceiling_panel_light", "studio_light_hanging", "caged_lamp", "softbox_light"]
+## broadcast 分组系数：全楼 0.4 / 2F 层 0.55 / 演播厅 0.85 且点光转红（ON AIR）。
+const BROADCAST_F2_FACTOR := 0.55
+const BROADCAST_STUDIO_FACTOR := 0.85
 
 var director: HorrorDirector
 var progression: HorrorProgression
@@ -24,6 +30,20 @@ var horror_difficulty: String = "normal"
 ## horror 出生配装覆盖：开局无枪（见 _apply_unarmed_start 的能力边界），pickup p17 后置位。
 var unarmed: bool = true
 var has_pistol: bool = false
+var has_shotgun: bool = false
+## 资源计数（horror 侧账，存档回滚的最小实现，设计 3.5）：手枪 spare 发数 / 霰弹发数。
+var ammo_count: int = 0
+var shotgun_ammo: int = 0
+## 武器授予适配层（M2 主线协调方案未批前走默认占位，见 docs/CHANNEL-ZERO-M2.md）：
+## 父级批准主线 API 后只需把 weapon_grant_handler 换成真授予 Callable，事件表不动。
+var weapon_grant_handler: Callable
+## 存档点快照（抓获回滚）：{room, pos, achieved, ammo, has_pistol, has_shotgun}。
+var checkpoint: Dictionary = {}
+var caught_count: int = 0
+var caught_overlay_alpha: float = 0.0
+## 真交互（M2 第一批）：准星指向的交互点与屏幕提示。
+var prompt_text: String = ""
+var prompt_visible: bool = false
 
 var _data: Dictionary = {}
 var _claimed_heralds: Array = []
@@ -31,6 +51,18 @@ var _claimed_heralds: Array = []
 var _rooms: Array = []
 var _floors: Array = []
 var _light_base: Dictionary = {}
+var _light_base_color: Dictionary = {}
+var _fixture_meshes: Array = []
+var fixtures_emissive_on: bool = true
+var _fixture_dark_mat: StandardMaterial3D
+var _interactables: Array = []
+var _consumed_interact: Dictionary = {}
+var _aimed_now: Dictionary = {}
+var _hero_cards: Dictionary = {}
+var _room_labels: Dictionary = {}
+var _prompt_label: Label
+var _subtitle_label: Label
+var _caught_rect: ColorRect
 
 func _ready() -> void:
 	_setup()
@@ -44,6 +76,7 @@ func _setup() -> void:
 		screens = HorrorScreens.new(data)
 		director = HorrorDirector.new(data, progression, screens)
 		director.action_sink = Callable(self, "_on_director_action")
+		_interactables = data.get("interactables", [])
 	var initialized: Dictionary = await Builder.initialize(self)
 	if not bool(initialized.get("ok", false)):
 		build_error = String(initialized.get("error", "builder_failed"))
@@ -54,6 +87,10 @@ func _setup() -> void:
 	add_child(player)
 	_apply_unarmed_start()
 	_setup_stalker(data)
+	_setup_fixtures()
+	_setup_hero_cards()
+	_setup_ui()
+	capture_checkpoint("street")
 	level_ready = true
 	print("[CHANNELZERO] level ready, entry=", player.position)
 
@@ -77,6 +114,8 @@ func _setup_stalker(data: Dictionary) -> void:
 		"player": player,
 		"screens_data": data.get("screens", []),
 		"nav_path": Callable(level, "nav_path") if level != null else Callable(),
+		"nav_snap": Callable(self, "_nav_snap"),
+		"caught": Callable(self, "_on_stalker_caught"),
 		"gaze": Callable(self, "_stalker_gaze"),
 		"room_at": Callable(self, "_room_at"),
 		"room_center": Callable(self, "_room_center"),
@@ -121,7 +160,33 @@ func _stalker_gaze() -> bool:
 	if to.length() > stalker.gaze_max_dist or to.length() < 0.01:
 		return false
 	var forward := -cam.global_transform.basis.z
-	return rad_to_deg(forward.angle_to(to.normalized())) < stalker.gaze_cone_deg
+	if rad_to_deg(forward.angle_to(to.normalized())) >= stalker.gaze_cone_deg:
+		return false
+	# 遮挡（M2 修正 M1 捕获发现）：视线被世界几何挡住就不算「看着它」——隔墙凝滞作废。
+	# 碰撞层 1 = site 静态几何（site_level_builder 的 LAYER_STATIC）；玩家在层 2、
+	# 主播无碰撞体，都不会自挡。关着的门挡视线是正确行为（门体在静态/门层被命中即挡）。
+	return not gaze_line_blocked(origin, target)
+
+
+## 相机→目标点的视线遮挡查询（只取世界几何层 1）。测试可直接调用做正反证。
+func gaze_line_blocked(from: Vector3, to: Vector3) -> bool:
+	var space := get_world_3d().direct_space_state
+	if space == null:
+		return false
+	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
+	query.collide_with_areas = false
+	query.collide_with_bodies = true
+	return not space.intersect_ray(query).is_empty()
+
+
+## 导航最近点吸附（主播出生贴网格用，注入 stalker 的 ctx.nav_snap）。
+func _nav_snap(at: Vector3) -> Vector3:
+	return NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map, at)
+
+
+## 主播抓获回调（状态机已回 DORMANT）：全屏静电占位 + 回存档点 + 资源回滚。
+func _on_stalker_caught() -> void:
+	apply_caught()
 
 ## 房间中心点（bounds 中心 + 楼层标高）；未知房返回非有限值，调用方据此跳过。
 func _room_center(room: String) -> Vector3:
@@ -175,6 +240,10 @@ func _load_level_rooms() -> void:
 	var level := _load_json(LEVEL_PATH)
 	_rooms = level.get("rooms", [])
 	_floors = level.get("floors", [])
+	_room_labels.clear()
+	for row in _rooms:
+		if row is Dictionary:
+			_room_labels[String(row.get("id", ""))] = String(row.get("label", ""))
 
 func _physics_process(delta: float) -> void:
 	if not level_ready or director == null:
@@ -188,9 +257,14 @@ func _physics_process(delta: float) -> void:
 	if room != "" and room != current_room:
 		current_room = room
 		director.enter_room(room)
+		# 存档点（设计 3.5）：进楼梯间即刷新快照——楼梯间是主播禁区，天然安全点。
+		if room.begins_with("stairwell") and String(checkpoint.get("room", "")) != room:
+			capture_checkpoint(room)
 	elif room == "" and current_room != "":
 		# 楼层判定落空（楼梯中段等）时不清空，避免在边界反复重触发。
 		pass
+	_update_interact_prompt()
+	update_hero_cards()
 	_claim_director_heralds()
 	# 预告时钟由导演推进；到期交付里 figure=="anchor" 且正是主播在等的那条 → 实体生成。
 	var due := director.advance(delta)
@@ -239,21 +313,60 @@ func interact(key: String) -> Array:
 func pickup(key: String) -> Array:
 	if director == null:
 		return []
-	if key == "p17":
-		# 导演 flag "pistol" 在事件里落账；真实 P17 视图模型授予受 WeaponManager
-		# 无 add API 所限，留 M2（见 docs/CHANNEL-ZERO-M1.md 留账）。
-		has_pistol = true
+	if key == "p17" or key == "m870":
+		grant_weapon(key)
 	return director.notify("pickup", key)
 
-## 灯光三态：系数乘在每盏灯的初始能量上（首次调用时逐灯记录，防重复相乘）。
+
+## 武器授予适配层：默认走占位（只落 horror 侧账 + 弹药计数），主线 WeaponManager
+## 的真授予 API 方案见 docs/CHANNEL-ZERO-M2.md「主线协调方案」——批准后父级只需
+## 在外部把 weapon_grant_handler 指向真实现，本函数与事件表都不用改。
+func grant_weapon(id: String) -> void:
+	if weapon_grant_handler.is_valid():
+		weapon_grant_handler.call(id)
+		return
+	_default_grant_weapon(id)
+
+
+func _default_grant_weapon(id: String) -> void:
+	match id:
+		"p17":
+			has_pistol = true
+			ammo_count += 12  # 第一章配给（设计 3.5 分章账）
+		"m870":
+			has_shotgun = true
+			shotgun_ammo += 4
+
+## 灯光三态（M2 做精）：按组落——全楼系数 + 楼层组系数 + 演播厅红调，
+## 叠加灯具摆件自发光开关（blackout 熄灭灯板，只剩屏幕类自发光与手电）。
+## 系数乘在每盏灯的初始能量/颜色上（首次调用时逐灯记录，防重复相乘/叠色）。
 func apply_lighting_state(state: String) -> void:
 	lighting_state = state
-	var factor := float(LIGHT_FACTORS.get(state, 1.0))
 	for light in _collect_lights(self):
 		var key: int = light.get_instance_id()
 		if not _light_base.has(key):
 			_light_base[key] = light.light_energy
+			_light_base_color[key] = light.light_color
+		var room := String(light.name).trim_prefix("room_light_")
+		var factor := float(LIGHT_FACTORS.get(state, 1.0))
+		var color: Color = _light_base_color[key]
+		if state == "broadcast":
+			if _floor_of_room(room) == "f2":
+				factor = BROADCAST_F2_FACTOR
+			if room == "studio":
+				factor = BROADCAST_STUDIO_FACTOR
+				color = Color(1.0, 0.22, 0.16)  # ON AIR 红：只染演播厅的点光
 		light.light_energy = float(_light_base[key]) * factor
+		light.light_color = color
+	_set_fixtures_emissive(state != "blackout")
+
+
+## 抽样查询（测试/调试）：某房间的代表点光当前能量与颜色。
+func room_light_sample(room: String) -> Dictionary:
+	for light in _collect_lights(self):
+		if String(light.name) == "room_light_" + room:
+			return {"energy": light.light_energy, "color": light.light_color}
+	return {}
 
 func _collect_lights(node: Node) -> Array:
 	var out: Array = []
@@ -267,6 +380,8 @@ func _on_director_action(action: Dictionary, _event_id: String) -> void:
 	match String(action.get("type", "")):
 		"subtitle":
 			last_subtitle = String(action.get("text", ""))
+			if _subtitle_label != null:
+				_subtitle_label.text = last_subtitle
 			print("[CHANNELZERO] ", last_subtitle)
 		"lighting":
 			apply_lighting_state(String(action.get("state", "normal")))
@@ -276,3 +391,305 @@ func _on_director_action(action: Dictionary, _event_id: String) -> void:
 			print("[CHANNELZERO] spawn_shadow: ", String(action.get("room", "")))
 		_:
 			print("[CHANNELZERO] action: ", action)
+
+
+# ============================================================
+#  灯具摆件自发光（M2）：blackout 时给灯具网格盖一层无自发光的暗材质当「熄灭」，
+#  恢复时清掉 override 回到目录原材质。屏幕类摆件不在灯具表里，永远自发光——
+#  这正是 blackout 态「只剩屏幕光」的构造来源。
+# ============================================================
+
+func _setup_fixtures() -> void:
+	_fixture_dark_mat = StandardMaterial3D.new()
+	_fixture_dark_mat.albedo_color = Color(0.05, 0.05, 0.06)
+	_fixture_dark_mat.roughness = 0.95
+	var state: Dictionary = Builder.state(self)
+	var level: Object = state.get("level", null)
+	if level == null or level.get("props_builder") == null or level.get("props_data") == null:
+		return
+	var by_id: Dictionary = level.props_builder.by_id
+	for rec in level.props_data.get("props", []):
+		if not (rec is Dictionary) or not LIGHT_FIXTURE_KINDS.has(String(rec.get("kind", ""))):
+			continue
+		var node: Node = by_id.get(String(rec.get("id", "")), null)
+		if node != null:
+			_collect_meshes(node)
+
+
+func _collect_meshes(node: Node) -> void:
+	if node is MeshInstance3D and node.mesh != null:
+		_fixture_meshes.append({"mi": node, "surfaces": node.mesh.get_surface_count()})
+	for child in node.get_children():
+		_collect_meshes(child)
+
+
+func fixture_count() -> int:
+	return _fixture_meshes.size()
+
+
+func _set_fixtures_emissive(on: bool) -> void:
+	fixtures_emissive_on = on
+	for row in _fixture_meshes:
+		var mi: MeshInstance3D = row["mi"]
+		if not is_instance_valid(mi):
+			continue
+		for s in int(row["surfaces"]):
+			mi.set_surface_override_material(s, null if on else _fixture_dark_mat)
+
+
+# ============================================================
+#  英雄屏预告卡（M2 第一版）：定位到真实摆件（演播厅 led_wall_curved /
+#  导播间 monitor_wall）朝向房间中心放一块程序化屏面；有本层 pending 预告时
+#  切「预告卡」态（红调自发光 + 目标房名 Label3D），否则待机。
+#  真第二相机渲染只做记录不做实现（性能账见结账），本版是状态卡。
+# ============================================================
+
+const HERO_CARD_PROPS := {"scr_studio_wall": "studio.led_wall_curved1", "scr_control_wall": "control_room.monitor_wall1"}
+
+func _setup_hero_cards() -> void:
+	var state: Dictionary = Builder.state(self)
+	var level: Object = state.get("level", null)
+	if level == null or level.get("props_builder") == null:
+		return
+	var by_id: Dictionary = level.props_builder.by_id
+	for screen_id in HERO_CARD_PROPS.keys():
+		var node: Node = by_id.get(String(HERO_CARD_PROPS[screen_id]), null)
+		if node == null or not (node is Node3D):
+			continue
+		var room := ""
+		for row in _data.get("screens", []):
+			if row is Dictionary and String(row.get("id", "")) == screen_id:
+				room = String(row.get("room", ""))
+		var center := _room_center(room)
+		var at: Vector3 = (node as Node3D).global_position
+		var flat_center := Vector3(center.x, at.y, center.z)
+		var dir := flat_center - Vector3(at.x, at.y, at.z)
+		dir.y = 0.0
+		var card := Node3D.new()
+		card.name = "HeroCard_" + screen_id
+		add_child(card)
+		card.global_position = at + (dir.normalized() * 0.9 if dir.length() > 0.01 else Vector3.ZERO) + Vector3(0, 0.4, 0)
+		if dir.length() > 0.01:
+			card.look_at(Vector3(center.x, card.global_position.y, center.z), Vector3.UP)
+			card.rotate_y(PI)  # QuadMesh/Label3D 的正面是 +Z，look_at 的朝向是 -Z
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color(0.05, 0.07, 0.1)
+		mat.emission_enabled = true
+		mat.emission = Color(0.25, 0.45, 0.8)
+		mat.emission_energy_multiplier = 0.7
+		var quad := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = Vector2(2.2, 1.1)
+		qm.material = mat
+		quad.mesh = qm
+		card.add_child(quad)
+		var label := Label3D.new()
+		label.text = "零号频道"
+		label.font_size = 128
+		label.pixel_size = 0.0022  # 字高 ≈0.28m：6 字预告文案收进 2.2m 卡面（首拍实测过大已修）
+		label.modulate = Color(0.9, 0.95, 1.0)
+		label.position = Vector3(0, 0, 0.03)
+		card.add_child(label)
+		card.set_meta("card_state", "idle")
+		_hero_cards[screen_id] = {"node": card, "mat": mat, "label": label, "room": room}
+
+
+func hero_card_state(screen_id: String) -> String:
+	if not _hero_cards.has(screen_id):
+		return ""
+	return String(_hero_cards[screen_id]["node"].get_meta("card_state", "idle"))
+
+
+func update_hero_cards() -> void:
+	if screens == null:
+		return
+	var pending := screens.pending()
+	for screen_id in _hero_cards.keys():
+		var card: Dictionary = _hero_cards[screen_id]
+		var floor_id := _floor_of_room(String(card["room"]))
+		var target := ""
+		for item in pending:
+			if item is Dictionary and _floor_of_room(String(item.get("room", ""))) == floor_id:
+				target = String(item.get("room", ""))
+				break
+		var node: Node3D = card["node"]
+		var mat: StandardMaterial3D = card["mat"]
+		var label: Label3D = card["label"]
+		if target != "":
+			node.set_meta("card_state", "herald")
+			mat.emission = Color(1.0, 0.3, 0.15)
+			mat.emission_energy_multiplier = 1.6
+			label.text = "预告 ▶ " + String(_room_labels.get(target, target))
+			label.modulate = Color(1.0, 0.75, 0.6)
+		else:
+			node.set_meta("card_state", "idle")
+			mat.emission = Color(0.25, 0.45, 0.8)
+			mat.emission_energy_multiplier = 0.7
+			label.text = "零号频道"
+			label.modulate = Color(0.9, 0.95, 1.0)
+
+
+# ============================================================
+#  UI（M2 最小）：字幕条 + 交互提示 + 抓获静电全屏占位。全部代码建，不动主线 HUD。
+# ============================================================
+
+func _setup_ui() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "HorrorUI"
+	add_child(layer)
+	_caught_rect = ColorRect.new()
+	_caught_rect.color = Color(0.8, 0.85, 0.9, 0.0)
+	_caught_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_caught_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_caught_rect)
+	_subtitle_label = Label.new()
+	_subtitle_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_subtitle_label.anchor_left = 0.15
+	_subtitle_label.anchor_right = 0.85
+	_subtitle_label.anchor_top = 0.68
+	_subtitle_label.anchor_bottom = 0.76
+	_subtitle_label.add_theme_font_size_override("font_size", 20)
+	layer.add_child(_subtitle_label)
+	_prompt_label = Label.new()
+	_prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt_label.anchor_left = 0.25
+	_prompt_label.anchor_right = 0.75
+	_prompt_label.anchor_top = 0.78
+	_prompt_label.anchor_bottom = 0.84
+	_prompt_label.add_theme_font_size_override("font_size", 18)
+	_prompt_label.visible = false
+	layer.add_child(_prompt_label)
+
+
+func _process(delta: float) -> void:
+	if caught_overlay_alpha > 0.0:
+		caught_overlay_alpha = maxf(0.0, caught_overlay_alpha - delta * 1.2)
+		if _caught_rect != null:
+			_caught_rect.color.a = caught_overlay_alpha
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not level_ready:
+		return
+	if event.is_action_pressed("ui_cancel"):
+		return_to_menu()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("interact") and not _aimed_now.is_empty():
+		activate_interactable(_aimed_now)
+
+
+## 回主菜单：走主线现行路径（main.tscn 冷启 auto_start=false 即落菜单），
+## 不改默认入口、不碰存档。
+func return_to_menu() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+
+# ============================================================
+#  真交互第一批（M2）：data.interactables 数据化点位；准星（相机前向锥）命中
+#  最近点 → 提示；interact 键 → mode.interact/pickup。判定函数可独立测。
+# ============================================================
+
+const INTERACT_RANGE := 2.2
+const INTERACT_CONE_DEG := 25.0
+
+func interactable_aimed(from: Vector3, forward: Vector3) -> Dictionary:
+	var best: Dictionary = {}
+	var best_dist := INTERACT_RANGE
+	for row in _interactables:
+		if not (row is Dictionary):
+			continue
+		var id := String(row.get("id", ""))
+		if id == "" or _consumed_interact.has(id):
+			continue
+		var p: Array = row.get("pos", [])
+		if p.size() != 3:
+			continue
+		var at := Vector3(float(p[0]), float(p[1]), float(p[2]))
+		var to := at - from
+		var dist := to.length()
+		if dist > INTERACT_RANGE or dist < 0.01 or dist >= best_dist:
+			continue
+		if rad_to_deg(forward.angle_to(to.normalized())) > INTERACT_CONE_DEG:
+			continue
+		best = row
+		best_dist = dist
+	return best
+
+
+func _update_interact_prompt() -> void:
+	if player == null or player.cam == null:
+		return
+	_aimed_now = interactable_aimed(player.cam.global_position, -player.cam.global_transform.basis.z)
+	if _aimed_now.is_empty():
+		prompt_text = ""
+	else:
+		var verb := "拿取" if String(_aimed_now.get("kind", "")) == "pickup" else "互动"
+		prompt_text = "[F] %s · %s" % [verb, String(_aimed_now.get("label", ""))]
+	prompt_visible = prompt_text != ""
+	if _prompt_label != null:
+		_prompt_label.text = prompt_text
+		_prompt_label.visible = prompt_visible
+
+
+func activate_interactable(row: Dictionary) -> void:
+	var id := String(row.get("id", ""))
+	if id == "" or _consumed_interact.has(id):
+		return
+	_consumed_interact[id] = true
+	_aimed_now = {}
+	prompt_text = ""
+	prompt_visible = false
+	if String(row.get("kind", "")) == "pickup":
+		pickup(id)
+	else:
+		interact(id)
+
+
+# ============================================================
+#  存档点与抓获回滚（M2 最小实现，设计 3.5）：快照 = 进程 achieved + 资源计数 +
+#  武器持有；抓获 = 静电占位 + 送回快照点 + 整体回滚 + 主播回 DORMANT。
+#  章首/楼梯间口径：出生点（街道）为初始快照，之后每进一个新楼梯间刷新。
+# ============================================================
+
+func capture_checkpoint(room: String) -> void:
+	if progression == null:
+		return
+	var pos := Vector3.INF
+	if player != null and is_instance_valid(player):
+		pos = player.global_position
+	if room != "street":
+		var center := _room_center(room)
+		if center.is_finite():
+			pos = center
+	if not pos.is_finite():
+		return
+	checkpoint = {
+		"room": room, "pos": pos,
+		"achieved": progression.achieved(),
+		"ammo": ammo_count, "shotgun_ammo": shotgun_ammo,
+		"has_pistol": has_pistol, "has_shotgun": has_shotgun,
+	}
+
+
+func apply_caught() -> void:
+	caught_count += 1
+	caught_overlay_alpha = 0.95
+	if _caught_rect != null:
+		_caught_rect.color.a = caught_overlay_alpha
+	if stalker != null:
+		stalker.reset_to_dormant()
+	if checkpoint.is_empty() or progression == null:
+		return
+	progression.restore(checkpoint.get("achieved", []), false)
+	ammo_count = int(checkpoint.get("ammo", 0))
+	shotgun_ammo = int(checkpoint.get("shotgun_ammo", 0))
+	has_pistol = bool(checkpoint.get("has_pistol", false))
+	has_shotgun = bool(checkpoint.get("has_shotgun", false))
+	if player != null and is_instance_valid(player):
+		player.global_position = checkpoint["pos"]
+	current_room = ""
+	last_subtitle = "信号噪点吞没了你——你回到了存档点。"
+	if _subtitle_label != null:
+		_subtitle_label.text = last_subtitle
+	print("[CHANNELZERO] caught -> checkpoint ", String(checkpoint.get("room", "")))

@@ -20,6 +20,7 @@ const Ui := preload("res://scripts/ui/ui_kit.gd")
 const GraphicsPanel = preload("res://scripts/ui/graphics_panel.gd")
 
 signal start_requested(daily: bool)
+signal channel_zero_requested
 signal quit_requested
 signal motel_requested
 signal environment_requested
@@ -185,7 +186,9 @@ func _subcol(parent: HBoxContainer, name: String, sep := 8) -> VBoxContainer:
 func _btn(parent: Control, text: String, cb: Callable) -> Button:
     var b := Ui.button(parent, text, Ui.S_LEAD)
     b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    b.custom_minimum_size = Vector2(0, 46)
+    # 46→40（2026-11-05）：中列加了《零号频道》第五颗按钮后总高把「退出」压到
+    # 版本号（y524）上，整列收紧（高 40 / 间隔 7 / 间隔块 6）腾出 44px。
+    b.custom_minimum_size = Vector2(0, 40)
     b.pressed.connect(cb)
     return b
 
@@ -287,7 +290,7 @@ func _build_title() -> void:
 func _build_menu() -> void:
     # 中列只留「开局」与退出：查阅类入口全在右栏，配置在左卡。
     # y 286：标题区现在多了生涯一行（y~236-260），从 246 挪下来让开。
-    var box := _col("按钮列", Vector2(CX - COL_W * 0.5, 286), Vector2(COL_W, 220), 9)
+    var box := _col("按钮列", Vector2(CX - COL_W * 0.5, 286), Vector2(COL_W, 220), 7)
     _hide_on_modal.append(box)
     _btn(box, "开 始 行 动（单 人）", func() -> void:
         GameState.with_buddy = false
@@ -296,7 +299,11 @@ func _build_menu() -> void:
         GameState.with_buddy = true
         start_requested.emit(false))
     _btn(box, "每 日 挑 战", func() -> void: start_requested.emit(true))
-    _spacer(box, 12)
+    # 《零号频道》独立模式入口（2026-11-05 M2）：新增按钮进独立场景，不改默认
+    # 出击配置/存档；horror 场景内 Esc 走它自己的返回路径回本菜单。
+    var cz := _btn(box, "零 号 频 道 · 深夜电视台", func() -> void: channel_zero_requested.emit())
+    cz.tooltip_text = "单楼恐怖线性 · 独立模式（WIP）"
+    _spacer(box, 6)
     var quit := _btn(box, "退 出", func() -> void: quit_requested.emit())
     quit.add_theme_font_size_override("font_size", Ui.S_BODY)
 
@@ -505,8 +512,10 @@ func _build_version() -> void:
     # 中列按钮下方的空地：左下角归速记卡 + 取景框角臂，版本号别再去挤。
     # 挪进中列后它落在了三块面板的开屏区里 —— 面板打开时必须让位（content_hub 的
     # 全菜单审计当场逮住：面板文字与版本号压叠 162px）。
+    # y 524→560（2026-11-05）：中列第五颗按钮（零号频道）落地后「退出」文字块
+    # 底边到 547，与 524 的版本号压叠；版本号下移到 560 让开，仍在中列空地内。
     var ver := Ui.label_c(_root, "开发版本 · Godot 4.7.2", Ui.S_TINY,
-        Color(0.40, 0.42, 0.45), CX, 524.0, 320.0, 20.0)
+        Color(0.40, 0.42, 0.45), CX, 560.0, 320.0, 20.0)
     ver.name = "L:版本"
     _hide_on_modal.append(ver)
 

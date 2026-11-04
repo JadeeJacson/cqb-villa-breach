@@ -254,6 +254,65 @@ func _ready() -> void:
 	prog.set_act4_mode(true)
 	check("act4_relocks_server_gate", server_before_act4 and not prog.gate_unlocked("gate_server"), {"before_act4": server_before_act4, "after_act4": prog.gate_unlocked("gate_server")})
 
+	# ---------- M2 数据组：ch2 转正 / 吓点配比 / 交互点 / 3F 门禁 ----------
+	var ch2_row := _find_row(chapters, "ch2")
+	var ch2_events: Array = []
+	var scare_counts := {"ambient": 0, "herald": 0, "encounter": 0}
+	for e in events:
+		if e is Dictionary and String(e.get("chapter", "")) == "ch2":
+			ch2_events.append(e)
+			var sc := String(e.get("scare", ""))
+			if scare_counts.has(sc):
+				scare_counts[sc] += 1
+	check("m2_ch2_scope_events_and_scare_ratio", String(ch2_row.get("scope", "")) == "m2" and ch2_events.size() == 12 and events.size() <= 40
+		and int(scare_counts["ambient"]) == 3 and int(scare_counts["herald"]) == 3 and int(scare_counts["encounter"]) == 2,
+		{"scope": ch2_row.get("scope"), "ch2_events": ch2_events.size(), "total": events.size(), "scare": scare_counts})
+	var interactables: Array = data.get("interactables", [])
+	var inter_ids: Dictionary = {}
+	var inter_errors: Array = []
+	for row in interactables:
+		if not (row is Dictionary):
+			inter_errors.append("non_dict")
+			continue
+		var iid := String(row.get("id", ""))
+		if iid == "" or inter_ids.has(iid):
+			inter_errors.append("dup_or_empty:" + iid)
+		inter_ids[iid] = true
+		if _find_row(level.get("rooms", []), String(row.get("room", ""))).is_empty():
+			inter_errors.append("bad_room:" + iid)
+		if not ["interact", "pickup"].has(String(row.get("kind", ""))):
+			inter_errors.append("bad_kind:" + iid)
+		var pp: Array = row.get("pos", [])
+		if pp.size() != 3:
+			inter_errors.append("bad_pos:" + iid)
+	for must in ["signin_sheet", "power_f1_main", "power_f2_main", "p17", "m870", "tape_hdd", "tape_mother", "tape_newsroom"]:
+		if not inter_ids.has(must):
+			inter_errors.append("missing:" + must)
+	check("m2_interactables_valid", inter_errors.is_empty() and interactables.size() >= 12, {"errors": inter_errors, "count": interactables.size()})
+	var prog3 := HorrorProgression.new(data)
+	var stair3_initial := prog3.gate_unlocked("gate_stair_f3")
+	prog3.achieve("power_f2_main")
+	var stair3_power_only := prog3.gate_unlocked("gate_stair_f3")
+	prog3.achieve("tape_hdd")
+	check("m2_gate_stair_f3_needs_power_and_hdd", not stair3_initial and not stair3_power_only and prog3.gate_unlocked("gate_stair_f3"),
+		{"initial": stair3_initial, "power_only": stair3_power_only, "both": prog3.gate_unlocked("gate_stair_f3")})
+	# M2 导演组：2F 动线关键链（REC 教学 → 演播厅直播三段字幕 → 硬盘/复电 → 完成 ch2）
+	_sink_log.clear()
+	var trio3 := _make_trio(data)
+	var d3: HorrorDirector = trio3["director"]
+	d3.enter_room("corridor2")
+	d3.enter_room("studio")
+	var studio_subtitles := 0
+	for row in _sink_log:
+		if String(row.get("event_id", "")) == "ev_c2_studio_live" and String(row.action.get("type", "")) == "subtitle":
+			studio_subtitles += 1
+	d3.notify("pickup", "tape_hdd")
+	d3.notify("interact", "power_f2_main")
+	d3.enter_room("stairwell2")
+	check("m2_ch2_director_chain", d3.has_fired("ev_c2_rec") and d3.has_fired("ev_c2_studio_live") and studio_subtitles >= 3
+		and d3.has_fired("ev_c2_hdd") and d3.has_fired("ev_c2_power") and d3.completed_chapters().has("ch2"),
+		{"fired": d3.fired(), "studio_subtitles": studio_subtitles, "completed": d3.completed_chapters()})
+
 	# ---------- 场景组 ----------
 	var packed: PackedScene = load(MODE_SCENE)
 	var mode = packed.instantiate()
@@ -287,6 +346,39 @@ func _ready() -> void:
 	mode.apply_lighting_state("blackout")
 	var energy_blackout := sample_light.light_energy if sample_light != null else -1.0
 	check("lighting_blackout_dims_lights", sample_light != null and energy_normal > 0.0 and energy_blackout < energy_normal * 0.2, {"normal": energy_normal, "blackout": energy_blackout})
+
+	# ---------- M2 场景组：灯板自发光 / broadcast 分组 / 英雄屏卡 / 真交互 ----------
+	mode.apply_lighting_state("blackout")
+	var fixtures_off: bool = mode.fixtures_emissive_on == false and mode.fixture_count() > 50
+	mode.apply_lighting_state("normal")
+	check("m2_fixture_emissive_follows_blackout", fixtures_off and mode.fixtures_emissive_on == true,
+		{"fixtures": mode.fixture_count(), "off_in_blackout": fixtures_off, "on_in_normal": mode.fixtures_emissive_on})
+	mode.apply_lighting_state("broadcast")
+	var studio_sample: Dictionary = mode.room_light_sample("studio")
+	var studio_color: Color = studio_sample.get("color", Color.BLACK)
+	mode.apply_lighting_state("normal")
+	var studio_restored: Dictionary = mode.room_light_sample("studio")
+	var restored_color: Color = studio_restored.get("color", Color.BLACK)
+	check("m2_broadcast_studio_red_onair_and_restore", studio_color.r > 0.9 and studio_color.g < 0.5
+		and float(studio_sample.get("energy", 0.0)) > 0.9 and restored_color.g > 0.9,
+		{"broadcast_color": studio_color, "broadcast_energy": studio_sample.get("energy"), "restored_color": restored_color})
+	mode.screens.submit_herald("studio", {"figure": "anchor"})
+	mode.update_hero_cards()
+	check("m2_hero_card_shows_herald", mode.hero_card_state("scr_studio_wall") == "herald" and mode.hero_card_state("scr_control_wall") == "herald",
+		{"studio_wall": mode.hero_card_state("scr_studio_wall"), "control_wall": mode.hero_card_state("scr_control_wall")})
+	var aimed_front: Dictionary = mode.interactable_aimed(Vector3(5.0, 1.6, 20.4), Vector3(0, 0, -1))
+	var aimed_back: Dictionary = mode.interactable_aimed(Vector3(5.0, 1.6, 20.4), Vector3(0, 0, 1))
+	var aimed_far: Dictionary = mode.interactable_aimed(Vector3(5.0, 1.6, 26.0), Vector3(0, 0, -1))
+	check("m2_interact_aim_api", String(aimed_front.get("id", "")) == "signin_sheet" and aimed_back.is_empty() and aimed_far.is_empty(),
+		{"front": aimed_front.get("id", ""), "back_empty": aimed_back.is_empty(), "far_empty": aimed_far.is_empty()})
+	if mode.player != null:
+		mode.player.position = Vector3(5.0, 0.05, 20.4)
+	var prompt_waited := 0
+	while mode.prompt_visible != true and prompt_waited < 90:
+		await get_tree().physics_frame
+		prompt_waited += 1
+	check("m2_interact_prompt_shows", mode.prompt_visible == true and String(mode.prompt_text).contains("签到"),
+		{"prompt": mode.prompt_text, "waited": prompt_waited})
 
 	# ---------- 收尾 ----------
 	var failures := checks.filter(func(x): return not x.ok).size()

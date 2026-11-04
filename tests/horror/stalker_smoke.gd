@@ -246,6 +246,28 @@ func _ready() -> void:
 		cycles_ok += 1
 	check("full_cycle_10x_no_stuck", cycles_ok == 10, {"cycles_ok": cycles_ok, "final_state": std.state})
 
+	# ⑫ M2 抓获规则：贴身 <1.2m 累计 1.0s 触发；0.9s 后脱离衰减、不触发（反证）
+	_reset_fake_player()
+	_look = false
+	var unit_e := _make_unit()
+	var ste: HorrorStalker = unit_e["st"]
+	var spawned_e := _spawn_unit(unit_e)
+	_fake_player.global_position = ste.global_position + Vector3(0.8, 0, 0)
+	ste.tick(0.45)
+	ste.tick(0.45)
+	var no_catch_at_09 := ste.caught_count == 0 and ste.state == HorrorStalker.HUNTING and ste.catch_time > 0.8
+	_fake_player.global_position = ENTRY
+	ste.tick(1.5)
+	var decayed_clean := ste.catch_time == 0.0 and ste.caught_count == 0
+	_fake_player.global_position = ste.global_position + Vector3(0.8, 0, 0)
+	ste.tick(0.6)
+	ste.tick(0.5)
+	check("m2_catch_after_1s_contact_not_09s", spawned_e and no_catch_at_09 and decayed_clean
+		and ste.caught_count == 1 and ste.state == HorrorStalker.DORMANT,
+		{"at_09": no_catch_at_09, "decayed": decayed_clean, "caught": ste.caught_count, "state": ste.state})
+	_reset_fake_player()
+	_look = true
+
 	# ---------- 场景组：mode 真接线 ----------
 	var packed: PackedScene = load(MODE_SCENE)
 	var mode = packed.instantiate()
@@ -275,6 +297,33 @@ func _ready() -> void:
 		{"ready": mode.get("level_ready"), "disarmed": weapons_disarmed, "heralded": state_heralded,
 			"state": mode.stalker.state if mode.stalker != null else "null", "spawn_room": mode.stalker.spawn_room if mode.stalker != null else "",
 			"spawn_dist": spawn_dist, "hunt_waited": hunt_waited})
+
+	# M2 出生贴网格：落位在导航网上（nav_snap 实测 <0.5m）且离开出生房中心 1m 禁区
+	#（会议桌占位口径：桌在会议室中心带，见结账）。出生房中心由真实 level 数据重算。
+	var spawn_center := _fake_room_center(mode.stalker.spawn_room) if mode.stalker != null else Vector3.INF
+	var spawn_off_center := Vector2(mode.stalker.last_spawn_pos.x - spawn_center.x, mode.stalker.last_spawn_pos.z - spawn_center.z).length() if mode.stalker != null else -1.0
+	check("m2_spawn_on_navmesh_off_room_center", mode.stalker != null and mode.stalker.spawn_nav_dist >= 0.0
+		and mode.stalker.spawn_nav_dist < 0.5 and spawn_off_center > 1.0,
+		{"spawn_room": mode.stalker.spawn_room if mode.stalker != null else "", "nav_dist": mode.stalker.spawn_nav_dist if mode.stalker != null else -1,
+			"off_center": spawn_off_center, "spawn_pos": mode.stalker.last_spawn_pos if mode.stalker != null else Vector3.INF})
+	# M2 gaze 遮挡反证：走廊→会议室的视线被墙挡（同向同距的隔墙版），同室视线不挡
+	var wall_blocked: bool = mode.gaze_line_blocked(Vector3(11.0, 1.6, 13.75), Vector3(15.5, 1.6, 8.75))
+	var room_clear: bool = mode.gaze_line_blocked(Vector3(14.0, 1.6, 10.0), Vector3(17.0, 1.6, 9.0))
+	check("m2_gaze_occlusion_wall_blocks_room_clear", wall_blocked and not room_clear,
+		{"wall_blocked": wall_blocked, "room_clear_blocked": room_clear})
+	# M2 抓获回滚（mode 集成）：快照后改账 → apply_caught → 位置/进程/弹药全回快照、主播回 DORMANT
+	mode.ammo_count = 7
+	mode.capture_checkpoint("stairwell1")
+	var snap_pos: Vector3 = mode.checkpoint.get("pos", Vector3.INF)
+	mode.ammo_count = 99
+	mode.progression.achieve("power_f2_main")
+	mode.apply_caught()
+	var player_back: bool = mode.player != null and mode.player.global_position.distance_to(snap_pos) < 0.6
+	check("m2_caught_rolls_back_to_checkpoint", player_back and mode.ammo_count == 7
+		and not mode.progression.is_achieved("power_f2_main") and mode.stalker.state == HorrorStalker.DORMANT
+		and mode.caught_count >= 1 and mode.caught_overlay_alpha > 0.3,
+		{"player_back": player_back, "ammo": mode.ammo_count, "rolled_back": not mode.progression.is_achieved("power_f2_main"),
+			"stalker": mode.stalker.state, "caught": mode.caught_count, "overlay": mode.caught_overlay_alpha})
 
 	# ---------- 收尾 ----------
 	var failures := checks.filter(func(x): return not x.ok).size()

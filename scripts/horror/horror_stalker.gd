@@ -36,10 +36,23 @@ var gaze_decay_rate: float = 1.5
 var spawn_min_dist: float = 10.0
 var disperse_sec: float = 0.6
 var cooldown_sec: float = 45.0
+## 抓获规则（M2，设计 3.5 存档口径的前置）：HUNTING/FROZEN 中距玩家 < catch_dist
+## 持续累计 catch_sec 秒 → 抓获（回 DORMANT + ctx.caught 回调，演出/回滚在 mode）。
+## 脱离距离后计时按 1:1 衰减不清零，与照射计时同哲学。
+var catch_dist: float = 1.2
+var catch_sec: float = 1.0
+var catch_time: float = 0.0
+var caught_count: int = 0
+## 出生贴网格证据（M2）：last_spawn_pos 为最终落位；spawn_nav_dist 为落位到
+## 导航最近点的距离（ctx.nav_snap 提供时实测；只用路径落位时路径点天然在网上记 0）。
+var last_spawn_pos: Vector3 = Vector3.INF
+var spawn_nav_dist: float = -1.0
 
 var _screens: HorrorScreens
 var _player: Node3D
 var _nav_path: Callable
+var _nav_snap: Callable
+var _caught_cb: Callable
 var _gaze: Callable
 var _room_at: Callable
 var _room_center: Callable
@@ -78,10 +91,14 @@ func setup(ctx: Dictionary) -> void:
 		gaze_decay_rate = float(cfg.get("gaze_decay_rate", gaze_decay_rate))
 		spawn_min_dist = float(cfg.get("spawn_min_dist", spawn_min_dist))
 		disperse_sec = float(cfg.get("disperse_sec", disperse_sec))
+		catch_dist = float(cfg.get("catch_dist", catch_dist))
+		catch_sec = float(cfg.get("catch_sec", catch_sec))
 	cooldown_sec = float(ctx.get("cooldown_sec", cooldown_sec))
 	_screens = ctx.get("screens", null)
 	_player = ctx.get("player", null)
 	_nav_path = ctx.get("nav_path", Callable())
+	_nav_snap = ctx.get("nav_snap", Callable())
+	_caught_cb = ctx.get("caught", Callable())
 	_gaze = ctx.get("gaze", Callable())
 	_room_at = ctx.get("room_at", Callable())
 	_room_center = ctx.get("room_center", Callable())
@@ -181,6 +198,8 @@ func _tick_hunting(dt: float) -> void:
 	if _in_ban_zone():
 		_to_dormant()
 		return
+	if _update_catch(dt):
+		return
 	if _gaze_active():
 		state = FROZEN
 		_tick_frozen(dt)
@@ -194,6 +213,8 @@ func _tick_hunting(dt: float) -> void:
 func _tick_frozen(dt: float) -> void:
 	if _in_ban_zone():
 		_to_dormant()
+		return
+	if _update_catch(dt):
 		return
 	if not _gaze_active():
 		state = HUNTING
@@ -252,9 +273,11 @@ func _try_spawn() -> bool:
 	if best_room == "":
 		return false
 	spawn_room = best_room
-	global_position = _room_center.call(best_room)
+	global_position = _nav_spawn_position(best_room, player_pos)
+	last_spawn_pos = global_position
 	hits = 0
 	gaze_time = 0.0
+	catch_time = 0.0
 	_path = PackedVector3Array()
 	_path_idx = 0
 	_repath_timer = 0.0
@@ -263,9 +286,71 @@ func _try_spawn() -> bool:
 	return true
 
 
+## 出生落位（M2 修正 M1 的房间中心落位）：沿「出生房中心→玩家」导航路径走 1.2m。
+## 路径点由导航服务器给出、天然在网格上；走开 1.2m 同时离开房间中心——会议桌等
+## 大件占位多在中心（M1 捕获实证）。无可用路径时退回中心 + nav_snap 吸附。
+func _nav_spawn_position(room: String, player_pos: Vector3) -> Vector3:
+	var center: Vector3 = _room_center.call(room)
+	var pos := center
+	var on_path := false
+	if _nav_path.is_valid():
+		var path: PackedVector3Array = _nav_path.call(center, player_pos)
+		if path.size() >= 2:
+			pos = _walk_along(path, 1.2)
+			on_path = true
+	if _nav_snap.is_valid():
+		var snapped: Vector3 = _nav_snap.call(pos)
+		if snapped.is_finite():
+			spawn_nav_dist = pos.distance_to(snapped)
+			if not on_path:
+				pos = snapped
+	elif on_path:
+		spawn_nav_dist = 0.0
+	return pos
+
+
+## 沿路径从首点起走 dist 米，返回落点（路径总长不足时返回末点）。
+static func _walk_along(path: PackedVector3Array, dist: float) -> Vector3:
+	var remaining := dist
+	for i in range(1, path.size()):
+		var seg := path[i] - path[i - 1]
+		var len := seg.length()
+		if len <= 0.001:
+			continue
+		if remaining <= len:
+			return path[i - 1] + seg / len * remaining
+		remaining -= len
+	return path[path.size() - 1]
+
+
+## 外部强制回 DORMANT（mode 抓获回滚/调试用）：与自然消散不同路，不进冷却。
+func reset_to_dormant() -> void:
+	catch_time = 0.0
+	_to_dormant()
+
+
+## 抓获计时（HUNTING/FROZEN 共用）：贴身累计满 catch_sec 触发一次抓获。
+## 返回 true 表示本 tick 已抓获（状态已回 DORMANT，调用方不要再推进本帧逻辑）。
+func _update_catch(dt: float) -> bool:
+	var player_pos := _player_pos()
+	if not player_pos.is_finite() or global_position.distance_to(player_pos) >= catch_dist:
+		catch_time = maxf(0.0, catch_time - dt)
+		return false
+	catch_time += dt
+	if catch_time < catch_sec:
+		return false
+	catch_time = 0.0
+	caught_count += 1
+	_to_dormant()
+	if _caught_cb.is_valid():
+		_caught_cb.call()
+	return true
+
+
 func _disperse() -> void:
 	hits = 0
 	gaze_time = 0.0
+	catch_time = 0.0
 	_path = PackedVector3Array()
 	_path_idx = 0
 	state = DISPERSED
@@ -280,6 +365,7 @@ func _to_dormant() -> void:
 	spawn_room = ""
 	hits = 0
 	gaze_time = 0.0
+	catch_time = 0.0
 	state_timer = 0.0
 	_path = PackedVector3Array()
 	_path_idx = 0

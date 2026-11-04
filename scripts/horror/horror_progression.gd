@@ -78,6 +78,16 @@ func act4_mode() -> bool:
 	return _act4
 
 
+## 回滚到某份 achieved 集合（存档点恢复用，M2 抓获规则）：整体替换，不做增量合并。
+func restore(achieved_list: Array, act4: bool = false) -> void:
+	_achieved.clear()
+	for id in achieved_list:
+		var s := str(id)
+		if not s.is_empty():
+			_achieved[s] = true
+	_act4 = act4
+
+
 ## 存档 / 调试用快照：{achieved: [...], act4: bool, gates: {gate_id: unlocked}}。
 func snapshot() -> Dictionary:
 	var gates: Dictionary = {}

@@ -179,6 +179,10 @@ func _ready() -> void:
         if LoadingGate.transition("res://scenes/replay/replay_library.tscn", "回放档案") != OK:
             push_error("Cannot open replay library"))
     menu.start_requested.connect(_on_menu_start)
+    menu.channel_zero_requested.connect(func() -> void:
+        get_tree().paused = false
+        if LoadingGate.transition("res://scenes/horror/channel_zero.tscn", "零号频道 · 深夜电视台") != OK:
+            push_error("Cannot open channel zero"))
     menu.training_requested.connect(func() -> void:
         get_tree().paused = false
         if LoadingGate.transition("res://scenes/flow/training.tscn", "行动前训练") != OK:
