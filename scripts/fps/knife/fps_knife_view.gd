@@ -3,8 +3,10 @@ extends Node3D
 const IK=preload("res://scripts/characters/ak_integration/ak_contact_ik.gd")
 const Frame=preload("res://scripts/fps/core/fps_view_frame.gd")
 const Hands=preload("res://scripts/fps/ak/fps_hand_pose.gd")
-const Materials=preload("res://scripts/fps/ak/fps_v4_materials.gd")
 const Refiner=preload("res://scripts/fps/ak/fps_v4_refiner.gd")
+const ArmMaterials=preload("res://scripts/fps/arms/fps_arm_materials.gd")
+const ArmShape=preload("res://scripts/fps/arms/fps_arm_shape.gd")
+const ArmSleeveSkin=preload("res://scripts/fps/arms/fps_arm_sleeve_skin.gd")
 ## Authored V4 local thumb pose; all other fingers retain the existing knife grip.
 const THUMB_GRIP={
     "finger1-1.R":Quaternion(0.176357135,0.939835846,-0.112965316,-0.269899309),
@@ -29,6 +31,9 @@ var references={}
 var shapes={}
 var contact_error={"R":0.0,"L":0.0}
 var twist_report={"R":{},"L":{}}
+var sleeve_skin=null
+var arm_shape_report={}
+var nail_report={}
 var solver_failures:Array[String]=[]
 var baseline_positions:Array[Vector3]=[]
 var baseline_scales:Array[Vector3]=[]
@@ -46,7 +51,13 @@ func _ready() -> void:
     animation.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
     animation.play("fps_ads");animation.pause();animation.seek(0.4,true)
     skeleton.force_update_all_bone_transforms()
-    Materials.apply(arms);Refiner.refine(arms,skeleton)
+    ArmMaterials.apply(arms);Refiner.refine(arms,skeleton)
+    var sleeves=arms.find_child("FPS_Sleeves",true,false) as MeshInstance3D
+    arm_shape_report=ArmShape.thicken(sleeves)
+    nail_report=ArmMaterials.mark_nails(arms.find_child("FPS_Gloves",true,false) as MeshInstance3D)
+    sleeve_skin=ArmSleeveSkin.new()
+    if not sleeve_skin.setup(sleeves,skeleton):
+        failure="knife sleeve DQ skin setup failed";return
     weapon=load("res://assets/fps/knife/dagger.gltf").instantiate();add_child(weapon)
     grip_anchor=weapon.find_child("WPN_Grip_R",true,false) as Node3D
     if grip_anchor==null:
@@ -180,6 +191,7 @@ func sample(_ads:float) -> void:
             if not solver_failures.has(label):solver_failures.append(label)
         contact_error[side]=IK.world(skeleton,skeleton.find_bone("wrist."+side)).origin.distance_to(goal.origin)
         twist_report[side]=Hands.distribute_twist(skeleton,side,goal.basis,0.0)
+    if sleeve_skin!=null:sleeve_skin.update()
     _prop(a==7 and p>=.20 and p<.30/.85)
 
 func _prop(show:bool) -> void:
