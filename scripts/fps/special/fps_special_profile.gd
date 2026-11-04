@@ -19,7 +19,8 @@ static func make(data = null, feel_mult: float = 1.0) -> Dictionary:
     p.reload_tac = {"dur": duration, "markers": markers.duplicate(true), "commit": "load"}
     p.reload_empty = {"dur": duration, "markers": markers.duplicate(true), "commit": "load"}
     p.reload_charge = {"dur": 0.01, "markers": {}}
-    # 画框适配：FOV 72→75 后按相似变换 ×tan(36°)/tan(37.5°)≈0.947 补偿腰射原点，
-    # 恢复旧表观大小与握把落点（旧字面量 (0.14,-0.20,-0.50)，改后矩阵复核）。
-    p["frame"] = {"hip_origin": Vector3(0.133, -0.189, -0.474)}
+    # 画框适配：FOV 72→75 时曾按相似变换 ×tan(36°)/tan(37.5°)≈0.947 补偿腰射原点
+    # （旧字面量 (0.14,-0.20,-0.50) → (0.133,-0.189,-0.474)）；2026-11-04 前移修订
+    # 再沿视线轴前移至 -0.414（见 FpsViewFrame）。
+    p["frame"] = {"hip_origin": Vector3(0.133, -0.189, -0.414)}
     return p

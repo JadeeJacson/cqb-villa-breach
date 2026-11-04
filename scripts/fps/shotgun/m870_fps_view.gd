@@ -11,6 +11,7 @@ const Materials=preload("res://scripts/fps/ak/fps_v4_materials.gd")
 const Refiner=preload("res://scripts/fps/ak/fps_v4_refiner.gd")
 const Actions=preload("res://scripts/fps/ak/fps_hand_action.gd")
 const Pipe=preload("res://scripts/fps/shotgun/m870_pose_pipeline.gd")
+const Frame=preload("res://scripts/fps/core/fps_view_frame.gd")
 var arms:Node3D
 var arms_rest:=Vector3.ZERO
 var skeleton:Skeleton3D
@@ -54,6 +55,7 @@ func setup(actual_model:Node3D, adapter:Node3D, cam:Camera3D) -> bool:
     if profile.get("format","")!="cqb-m870-fps-grip-v1":failure="invalid M870 hand profile";return false
     model.reparent(self,false);model.transform=Transform3D.IDENTITY
     arms=load("res://assets/fps/ak/hands_v4/arms_ads.gltf").instantiate()
+    Frame.widen_arm_culling(arms)
     arms.position=_vec(profile.arms_origin_m)
     arms_rest=arms.position
     add_child(arms)

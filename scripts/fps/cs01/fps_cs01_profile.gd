@@ -22,5 +22,5 @@ static func make(data = null, feel_mult: float = 1.0) -> Dictionary:
         p[key].dur *= scale_time
         for marker in p[key].markers:
             p[key].markers[marker] *= scale_time
-    p["frame"] = {"hip_origin": Vector3(0.12, -0.20, -0.42)}   # 画框适配：与视图旧字面量同值
+    p["frame"] = {"hip_origin": Vector3(0.12, -0.20, -0.36)}   # 画框适配（2026-11-04 前移修订：z 由 -0.42 前移至 -0.36，见 FpsViewFrame）
     return p

@@ -37,6 +37,7 @@ var hand_prop:MeshInstance3D
 
 func _ready() -> void:
     arms=load("res://assets/fps/ak/hands_v4/arms_ads.gltf").instantiate()
+    Frame.widen_arm_culling(arms)
     arms.position=Vector3(0,-1.65,-0.01)
     add_child(arms)
     skeleton=_find(arms,"Skeleton3D");animation=_find(arms,"AnimationPlayer")
@@ -90,7 +91,7 @@ func sync_state(delta:float,snap:Dictionary,_ammo:int) -> void:
 ## All presentation keys use the Director action clock. Combat markers are unchanged.
 static func idle_pose() -> Transform3D:
     # +Y is blade direction; +Z is the outward broad face presented to the camera.
-    return Transform3D(Basis.from_euler(Vector3(-.12,-.20,.58)),Vector3(.19,-.18,-.40))
+    return Transform3D(Basis.from_euler(Vector3(-.12,-.20,.58)),Vector3(.19,-.18,-.34))
 
 static func _key(rot:Vector3,pos:Vector3) -> Transform3D:
     return Transform3D(Basis.from_euler(rot),pos)

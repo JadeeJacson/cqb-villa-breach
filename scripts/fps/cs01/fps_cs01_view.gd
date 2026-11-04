@@ -61,6 +61,7 @@ func _ready() -> void:
         push_error(failure); return
     var folder := "res://assets/fps/ak/hands_v4/" if use_v4 else "res://assets/fps/ak/hands_v3/"
     arms = load(folder + "arms_ads.gltf").instantiate()
+    Frame.widen_arm_culling(arms)
     arms.position.y = -1.62
     add_child(arms)
     skeleton = _find_class(arms, "Skeleton3D")

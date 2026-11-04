@@ -11,6 +11,7 @@ const BreakPresent = preload("res://scripts/fps/shotgun/m490_break_present.gd")
 const DrumPresent = preload("res://scripts/fps/launcher/ir40_drum_present.gd")
 const M490Timeline = preload("res://scripts/fps/special/fps_m490_reload_timeline.gd")
 const Ir40Timeline = preload("res://scripts/fps/special/fps_ir40_reload_timeline.gd")
+const Frame = preload("res://scripts/fps/core/fps_view_frame.gd")
 const A = preload("res://scripts/fps/core/fps_state_machine.gd").Action
 
 var family := "m490"
@@ -49,6 +50,7 @@ var drum_index := 0
 
 func _ready() -> void:
     arms = load("res://assets/fps/ak/hands_v4/arms_ads.gltf").instantiate()
+    Frame.widen_arm_culling(arms)
     arms.position = Vector3(0, -1.62, 0.0)
     add_child(arms)
     skeleton = _find(arms, "Skeleton3D")

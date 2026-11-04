@@ -6,9 +6,14 @@ extends RefCounted
 ## 落在本契约的包络与容差内。数值检查：tests/verify_view_frame.gd（手动套件，
 ## 读 tests/capture/capture_view_matrix.gd 产出的矩阵目录）。
 ##
-## 数值依据（改前矩阵实测，1280x720、实验室口径）：
-##   基准枪 ak 握把锚点屏幕位 (0.685, 1.047)、ar15 (0.662, 0.913)（uv，原点左上）；
-##   ADS 瞄具锚点偏心全队 ≤ 0.0006（构造性居中）；占比为可见帧减藏枪帧的像素包围盒。
+## 数值依据（矩阵实测，1280x720、实验室口径）：
+##   2026-11-04 首版按 ak/ar15 的持枪位反推地标；同日前移修订（制作人裁决：
+##   旧画框偏后、枪托大面积入画）改以 ar15 前移后构图定标——腰射里枪托主体
+##   出画、仅前端一线留在画面角落，其余枪按同一目视判据逐枪拟合（各枪前移量
+##   与实测值见 view_unify/report.md）。AK 按制作人裁决冻结在首版标定
+##   （"AK 还行，不动"），与 scar_l（同 AK 视图与 frame 数据）列为明文例外。
+##   ADS 瞄具锚点偏心全队 ≤ 0.0006（构造性居中，ADS 由瞄具锚点独立解算、
+##   不随腰射原点变）；占比为可见帧减藏枪帧的像素包围盒。
 
 ## VM 相机视场角：V4 手臂按 75° 标定，导演线（ak/ar/cs01/smg/special/pistol/knife）
 ## 全部枪只用这一个数。profile 里不许再写别的 view_fov。
@@ -18,11 +23,16 @@ const VM_FOV := 75.0
 ## （grip_profile 与 FpsShotgunProfile 旧写的 64 从未在生产生效，2026-11-04 对齐到 72）。
 const SHOTGUN_VM_FOV := 72.0
 
-## 腰射主握把锚点（WPN_Grip_R）的共用落点：基准两枪实测均值。
-const GRIP_TARGET := Vector2(0.674, 0.980)
-## 全队包络（uv）：改前实测 x 0.613..0.700、y 0.789..1.126（牛犊/长枪的几何
-## 散布），四边各放约 0.01..0.015 余量。基准枪另有 ±0.01 的钉死容差（见验证套件）。
-const GRIP_BOX := Rect2(0.60, 0.78, 0.12, 0.36)
+## 腰射主握把锚点（WPN_Grip_R）的共用落点：定标枪 ar15 前移后实测 (0.699, 1.007)。
+const GRIP_TARGET := Vector2(0.70, 1.01)
+## 全队包络（uv）：前移后实测 x 0.626..0.725、y 0.797..1.095，四边各放
+## 约 0.03 余量。定标枪另有 ±0.01 的钉死容差（见验证套件）。
+const GRIP_BOX := Rect2(0.60, 0.76, 0.17, 0.37)
+## 握把落点例外（不查包络、改按各自基线钉死，理由见验证套件 GRIP_PINNED）：
+##   ak / scar_l —— 制作人 2026-11-04 裁决 AK 持枪位冻结，scar_l 与 ak 同视图
+##     同 frame 数据不可分，一并冻结（基线 (0.685, 1.047)，即首版标定值）；
+##   qbz —— 牛犊式布局，握把锚点在机匣后段，全队画框下其投影落到画面下沿外
+##     （实测 (0.827, 1.574)），属布局几何而非取景漂移；改按占比带 + ADS 居中判。
 
 ## ADS 契约：瞄具锚点（OPTIC_Aperture，无瞄具时 WPN_SightRear）落在屏幕中心，
 ## 容差 0.01 uv（实测全队 ≤0.0006，留 16 倍余量给瞄具变体）。
@@ -44,13 +54,33 @@ const POLE_L := Vector3(-0.65, -0.85, -0.20)
 const AK_GUN_SCALE := 0.90
 const AK_VIEW_FORWARD_M := 0.06
 
-## 腰射占比带：枪身像素包围盒宽/高占画面比，按枪类别（改前矩阵实测包络）。
+## 手臂蒙皮网格的视锥剔除余量（米）：引擎按骨骼姿态算的包围盒在手臂伸展
+## 姿态下会把整块手套/袖管剔掉（2026-11-04 画框前移标定实测：ar15 握把前移
+## 0.05m 即触发，骨骼与接触误差均正常、纯渲染剔除）。视图模型常驻画面，
+## 剔除本无收益；余量只放大引擎算出的包围盒，不覆盖它——与 fps_v4_refiner
+## 「不设 custom_aabb」的教训不冲突。各视图在手臂实例化后调 widen_arm_culling。
+const ARM_CULL_MARGIN := 1.0
+
+
+static func widen_arm_culling(root: Node) -> void:
+    var stack: Array[Node] = [root]
+    while not stack.is_empty():
+        var n: Node = stack.pop_back()
+        if n is MeshInstance3D:
+            (n as MeshInstance3D).extra_cull_margin = ARM_CULL_MARGIN
+        for c in n.get_children():
+            stack.append(c)
+
+## 腰射占比带：枪身像素包围盒宽/高占画面比，按枪类别（2026-11-04 前移后
+## 矩阵实测包络，四边各放约 0.03）。步枪带成员为 ar15/ar_longrail/br01/qbz/
+## cs01；ak/scar_l 冻结画框的占比 (0.287, 0.500) 在带外，按例外钉死（验证套件
+## OCC_PINNED），不进本带。
 const OCC_BANDS := {
-    "rifle": {"w": Vector2(0.18, 0.42), "h": Vector2(0.34, 0.52)},
-    "smg": {"w": Vector2(0.42, 0.53), "h": Vector2(0.47, 0.58)},
-    "special": {"w": Vector2(0.38, 0.50), "h": Vector2(0.41, 0.57)},
-    "pistol": {"w": Vector2(0.07, 0.13), "h": Vector2(0.35, 0.43)},
-    "shotgun": {"w": Vector2(0.13, 0.23), "h": Vector2(0.36, 0.49)},
+    "rifle": {"w": Vector2(0.17, 0.38), "h": Vector2(0.31, 0.47)},
+    "smg": {"w": Vector2(0.26, 0.35), "h": Vector2(0.48, 0.58)},
+    "special": {"w": Vector2(0.38, 0.50), "h": Vector2(0.41, 0.60)},
+    "pistol": {"w": Vector2(0.11, 0.19), "h": Vector2(0.34, 0.42)},
+    "shotgun": {"w": Vector2(0.12, 0.24), "h": Vector2(0.35, 0.48)},
 }
 
 const GUN_CLASS := {

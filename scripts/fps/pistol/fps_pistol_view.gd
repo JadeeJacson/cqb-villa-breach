@@ -57,6 +57,7 @@ var hand_prop:MeshInstance3D
 
 func _ready() -> void:
     arms=load("res://assets/fps/ak/hands_v4/arms_ads.gltf").instantiate()
+    Frame.widen_arm_culling(arms)
     arms.position=Vector3(0,-1.65,-0.01)
     add_child(arms)
     skeleton=_find(arms,"Skeleton3D")
