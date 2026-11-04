@@ -193,7 +193,15 @@ static func head_span_local() -> Vector2:
 const WEAPON_MOUNT := Vector3(0.05, -0.06, -0.28)   ## 参考落点（Chest 局部，米）
 const WEAPON_BODY_OFFSET := Vector3(0, 0, -0.16)    ## 枪身相对挂点往前挪：枪托在身后、枪管朝前
 const GRIP_LOCAL := Vector3(0.0, -0.085, 0.0)      ## 右手握持点（枪局部）
-const FORE_LOCAL := Vector3(0.0, -0.03, -0.15)     ## 左手护木握持点（枪局部）
+## 左手护木握持点（枪局部）。2026-11-04 随正式枪模重校：真枪的
+## WPN_Support_L 锚点距握把 ak 0.273 / br01 0.293 / smg(vk9) 0.303 /
+## m870 0.375（m），但臂链总长只有 0.64 且持枪位已用掉约 98% 行程——
+## probe_gunhold 实测目标摆到 -0.28 时左手差 0.133 够不到（IK 夹在极限上）。
+## 故 z 只前移到实测可达带内的 -0.165（-0.19 时静态误差 0.047、走路漂移
+## 0.163 双双出探针线）：左手落在弹匣前/护木后段（握弹匣井的握法），
+## y 按锚点高差（握把上方约 0.02~0.05）取 -0.05。旧值（-0.03, -0.15）是
+## 方块枪时代按枪身中心 -0.16 定的。
+const FORE_LOCAL := Vector3(0.0, -0.05, -0.165)
 
 static var _weapon_hand_local := Transform3D()
 

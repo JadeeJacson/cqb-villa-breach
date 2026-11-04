@@ -675,23 +675,32 @@ func _build_body() -> void:
     _gun.transform = HumanoidRig.weapon_hand_local()
     _rig.joint("Hand_R").add_child(_gun)
     _gun_pitch = 0.0
-    var gun_mat := Effects.mat(Color(0.15, 0.15, 0.17), Color.BLACK, 0.5, 0.5)
-    var gun_len := 0.55 if kind != Kind.MARKSMAN else 0.85
-    var gun_body := _part(gun_mat, Vector3(0.05, 0.08, gun_len), HumanoidRig.WEAPON_BODY_OFFSET)
-    _gun.add_child(gun_body)
-    var gun_mag := _part(gun_mat, Vector3(0.04, 0.12, 0.05),
-        HumanoidRig.WEAPON_BODY_OFFSET + Vector3(0, -0.08, 0.05))
-    _gun.add_child(gun_mag)
-    if kind == Kind.MARKSMAN:
-        # 瞄准镜
-        var scope := _part(gun_mat, Vector3(0.045, 0.045, 0.22),
-            HumanoidRig.WEAPON_BODY_OFFSET + Vector3(0, 0.075, -0.05))
-        _gun.add_child(scope)
     _muzzle = Node3D.new()
-    # 枪口贴在枪管最前端：偏移量 = 枪身中心 + 半长。写死 -0.32 会在改枪长后
-    # 把火光浮在枪管中间十几厘米。
-    _muzzle.position = HumanoidRig.WEAPON_BODY_OFFSET + Vector3(0, 0, -gun_len * 0.5)
     _gun.add_child(_muzzle)
+    # 按配枪上正式枪模：KIND_CFG 绑定的枪经 NpcWeaponVisual 烘成共享网格挂进来
+    # （一把枪全场一份网格），枪口位置随真枪管锚点走。资产不可用时回落到
+    # 下面的方块枪，尺寸/枪口与旧版逐字一致。
+    var gun_id := String(KIND_CFG[kind].get("gun", ""))
+    var visual := NpcWeaponVisual.held_instance(gun_id)
+    if visual != null:
+        _gun.add_child(visual)
+        _muzzle.position = Vector3(0.0, 0.0, NpcWeaponVisual.muzzle_z(gun_id))
+    else:
+        var gun_mat := Effects.mat(Color(0.15, 0.15, 0.17), Color.BLACK, 0.5, 0.5)
+        var gun_len := 0.55 if kind != Kind.MARKSMAN else 0.85
+        var gun_body := _part(gun_mat, Vector3(0.05, 0.08, gun_len), HumanoidRig.WEAPON_BODY_OFFSET)
+        _gun.add_child(gun_body)
+        var gun_mag := _part(gun_mat, Vector3(0.04, 0.12, 0.05),
+            HumanoidRig.WEAPON_BODY_OFFSET + Vector3(0, -0.08, 0.05))
+        _gun.add_child(gun_mag)
+        if kind == Kind.MARKSMAN:
+            # 瞄准镜
+            var scope := _part(gun_mat, Vector3(0.045, 0.045, 0.22),
+                HumanoidRig.WEAPON_BODY_OFFSET + Vector3(0, 0.075, -0.05))
+            _gun.add_child(scope)
+        # 枪口贴在枪管最前端：偏移量 = 枪身中心 + 半长。写死 -0.32 会在改枪长后
+        # 把火光浮在枪管中间十几厘米。
+        _muzzle.position = HumanoidRig.WEAPON_BODY_OFFSET + Vector3(0, 0, -gun_len * 0.5)
 
     # 判定框挂到关节上：以前是写死的局部坐标，跪下/倒地后判定框还停在站立的高度
     Hitboxes.attach(self, _rig)

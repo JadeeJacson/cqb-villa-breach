@@ -357,12 +357,18 @@ func _build_body() -> void:
     _gun.transform = HumanoidRig.weapon_hand_local()
     _rig.joint("Hand_R").add_child(_gun)
     _gun_pitch = 0.0
-    var gun_len := 0.55
-    var gun_body := _part(gun_mat, Vector3(0.05, 0.08, gun_len), HumanoidRig.WEAPON_BODY_OFFSET)
-    _gun.add_child(gun_body)
     _muzzle = Node3D.new()
-    _muzzle.position = HumanoidRig.WEAPON_BODY_OFFSET + Vector3(0, 0, -gun_len * 0.5)
     _gun.add_child(_muzzle)
+    # 与敌人同一条管线按配枪（BUDDY_GUN）上正式枪模；资产不可用回落方块枪。
+    var visual := NpcWeaponVisual.held_instance(BUDDY_GUN)
+    if visual != null:
+        _gun.add_child(visual)
+        _muzzle.position = Vector3(0.0, 0.0, NpcWeaponVisual.muzzle_z(BUDDY_GUN))
+    else:
+        var gun_len := 0.55
+        var gun_body := _part(gun_mat, Vector3(0.05, 0.08, gun_len), HumanoidRig.WEAPON_BODY_OFFSET)
+        _gun.add_child(gun_body)
+        _muzzle.position = HumanoidRig.WEAPON_BODY_OFFSET + Vector3(0, 0, -gun_len * 0.5)
 
 
 func _part(mat: StandardMaterial3D, size: Vector3, pos: Vector3) -> MeshInstance3D:
