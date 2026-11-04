@@ -9,6 +9,22 @@ const GLOVE_NODE := "FPS_Gloves"
 const SLEEVE_NODE := "FPS_Sleeves"
 const META := "v4_refined"
 static var enabled := true       # A/B 对比用
+## 包三子项3 样板开关（默认关）：手指增密 + 袖管布褶的精修项，关时逐字走原
+## 路径（套件与各家族基线零影响）。先在 AR 家族出样板图审图，通过后才逐
+## 家族把开启写进各自视图——本轮不许默认打开，防未审先行推广。
+static var sample_refine := false
+# ---- 样板：手指 ----
+const SAMPLE_TAPER_MID := 0.95    # 中节径向收细（乘在指径向放大上）
+const SAMPLE_TAPER_DISTAL := 0.87 # 远节径向收细
+const SAMPLE_KNUCKLE_NECK := 0.05 # 指节隆起之后的收颈深度（径向比例）
+const SAMPLE_KNUCKLE_NECK_T := 0.34
+const SAMPLE_KNUCKLE_NECK_W := 0.10
+const SAMPLE_KNUCKLE_DORSAL := 0.4  # 指节隆起的背侧加权幅度（腹侧只剩 0.6）
+# ---- 样板：袖管布褶 ----
+const SAMPLE_WRINKLE_AMP := 0.0013
+const SAMPLE_WRINKLE_PERIOD := 0.044
+const SAMPLE_WRINKLE_WOBBLE := 1.5
+const SAMPLE_WRINKLE_INNER := 0.8   # 肘内侧压缩区的额外权重
 
 # ---- 手套 ----
 const FINGER_K := 1.30          # 手指径向放大（相对骨骼轴）
@@ -111,8 +127,21 @@ static func refine_gloves(mi: MeshInstance3D, skeleton: Skeleton3D) -> Dictionar
             var ab: Vector3 = (seg[best][1] as Vector3) - a
             var t := clampf((verts[i] - a).dot(ab) / maxf(ab.length_squared(), 1e-8), 0.0, 1.0)
             var c := a + ab * t
-            var bump := 1.0 + KNUCKLE_BUMP * (1.0 - smoothstep(0.0, KNUCKLE_SPAN, t)) * (1.0 if _is_proximal(names[best]) else 0.5)
-            var k_eff := 1.0 + ((kk / fw) * bump - 1.0) * blend
+            var prox := 1.0 if _is_proximal(names[best]) else 0.5
+            var bump := 1.0 + KNUCKLE_BUMP * (1.0 - smoothstep(0.0, KNUCKLE_SPAN, t)) * prox
+            var k_src := kk / fw
+            if sample_refine:
+                # 指节隆起只长手背侧（腹侧收弱）+ 隆起后收颈 + 逐节收细去香肠感
+                var bnm: String = names[best]
+                var pn: Vector3 = PALM_NORMAL[bnm.substr(bnm.length() - 1)]
+                var axn := ab.normalized()
+                var dorsal := (-pn + axn * pn.dot(axn)).normalized()
+                var rv := verts[i] - c
+                var dfac := 1.0 - SAMPLE_KNUCKLE_DORSAL * (1.0 - clampf(rv.normalized().dot(dorsal), 0.0, 1.0)) if rv.length() > 1e-6 else 1.0
+                var neck := SAMPLE_KNUCKLE_NECK * exp(-pow((t - SAMPLE_KNUCKLE_NECK_T) / SAMPLE_KNUCKLE_NECK_W, 2.0)) * prox
+                bump = 1.0 + KNUCKLE_BUMP * (1.0 - smoothstep(0.0, KNUCKLE_SPAN, t)) * prox * dfac - neck
+                k_src *= _sample_taper(bnm)
+            var k_eff := 1.0 + (k_src * bump - 1.0) * blend
             out[i] = c + (verts[i] - c) * k_eff
         else:
             var side := "R" if verts[i].x > 0.0 else "L"
@@ -143,6 +172,17 @@ static func refine_gloves(mi: MeshInstance3D, skeleton: Skeleton3D) -> Dictionar
 
 static func _is_proximal(nm: String) -> bool:
     return nm.contains("-1.") or nm.contains("-2.")
+
+
+## 样板：按指节序号取收细系数（finger2-3.R 的 “3”）；近节不收、中节/远节递减。
+static func _sample_taper(nm: String) -> float:
+    var dot := nm.rfind(".")
+    var base := nm.substr(0, dot)
+    var dash := base.rfind("-")
+    var idx := int(base.substr(dash + 1))
+    if idx >= 3: return SAMPLE_TAPER_DISTAL
+    if idx == 2: return SAMPLE_TAPER_MID
+    return 1.0
 
 
 ## "finger2-1.R" + 1 -> "finger2-2.R"
@@ -224,6 +264,13 @@ static func _sleeve_vertex(v: Vector3, pts: Array[Vector3], palm_n: Vector3) -> 
     var wr_w := 1.0 - smoothstep(CUFF_BAND, WRINKLE_SPAN, to_end)
     var theta := atan2(along_g, along_f)
     rv2 += rv2.normalized() * sin(TAU * to_end / WRINKLE_PERIOD + 2.0 * theta) * WRINKLE_AMP * wr_w * smoothstep(0.004, CUFF_BAND, to_end)
+    # 5) 样板：全袖低幅布褶（环向软褶，相位随 θ 摆动打破同心环；肘内侧压缩区
+    # 略强；两端淡出并避开袖口既有褶区）
+    if sample_refine:
+        var env := smoothstep(0.02, 0.06, s_at) * (1.0 - smoothstep(total - 0.20, total - 0.12, s_at))
+        if env > 0.0:
+            var inner_boost := 1.0 + SAMPLE_WRINKLE_INNER * elbow_w * maxf(0.0, rv2.normalized().dot(-outward))
+            rv2 += rv2.normalized() * (sin(TAU * s_at / SAMPLE_WRINKLE_PERIOD + SAMPLE_WRINKLE_WOBBLE * theta) * SAMPLE_WRINKLE_AMP * env * inner_boost)
     return c + rv2
 
 
