@@ -1,12 +1,13 @@
 extends RefCounted
 
 const Base = preload("res://scripts/fps/core/fps_weapon_profile.gd")
+const Frame = preload("res://scripts/fps/core/fps_view_frame.gd")
 
 static func make(data = null, feel_mult: float = 1.0) -> Dictionary:
     var p := Base.smg()
     p.id = "special"
     p.eye_relief_m = 0.50
-    p.view_fov = 72.0
+    p.view_fov = Frame.VM_FOV
     var duration := 1.8
     if data != null:
         p.capacity = int(data.mag_size)

@@ -5,8 +5,12 @@ extends RefCounted
 ## and the post-shot pump cycle. It must never use the AK magazine timeline.
 
 const CAPACITY := 6
-const FOV_DEG := 64.0   # 2026-10-25 制作人观感裁决：霰弹枪在视野里偏小 → 视图 FOV 72→64（≈+16% 观感）。
-                         # 不挪枪的几何距离：那样会撞「枪托留 50mm 后坐余量」与「前臂 45° 连续性」两道标定闸。
+const FOV_DEG := 72.0   # 画框契约（FpsViewFrame.SHOTGUN_VM_FOV）：霰弹线例外 72°。
+                         # 沿革：2026-10-25 制作人裁决「霰弹偏小 → FOV 72→64」写进了本文件与
+                         # grip_profile.json，但生产里 WeaponManager._select_director 一直以 72
+                         # 覆盖导演的进场写入，64 从未在生产生效、验收观感即 72。2026-11-04 视角
+                         # 统一把三处来源对齐到生产实效 72（画面零变化），64 的放大意图如需恢复，
+                         # 须同时改 wm 覆盖并重过两道几何标定闸（枪托 50mm 后坐余量/前臂 45° 连续性）。
 const EYE_RELIEF_M := 0.145
 const PUMP_TRAVEL_M := 0.105
 

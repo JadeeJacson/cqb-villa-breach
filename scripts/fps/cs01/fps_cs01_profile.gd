@@ -1,6 +1,7 @@
 extends RefCounted
 ## CS-01 has its own straight-in reload, never AK rocking-mag markers.
 const Base = preload("res://scripts/fps/core/fps_weapon_profile.gd")
+const Frame = preload("res://scripts/fps/core/fps_view_frame.gd")
 ## 时间缩放基线 = vk9/cs01 的 reload_time（同为 1.72）：口径同 ArProfile.BASE_RELOAD，
 ## 回归有等式断言钉着（原先是裸常数，P4-2 M2）。
 const BASE_RELOAD := 1.72
@@ -8,7 +9,7 @@ static func make(data = null, feel_mult: float = 1.0) -> Dictionary:
     var p := Base.smg()
     p.id = "cs01"
     p.eye_relief_m = 0.44
-    p.view_fov = 75.0
+    p.view_fov = Frame.VM_FOV
     p.reload_charge = {"dur":0.72,"markers":{"charge_handle":0.46}}
     var scale_time := 1.0
     if data != null:

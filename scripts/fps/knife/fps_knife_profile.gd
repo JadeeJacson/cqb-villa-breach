@@ -1,8 +1,9 @@
 extends RefCounted
 ## All durations/contact markers share the existing 120 Hz action clock.
+const Frame = preload("res://scripts/fps/core/fps_view_frame.gd")
 static func make() -> Dictionary:
     return {
-        "melee_weapon":true, "ads_disabled":true, "view_fov":72.0,
+        "melee_weapon":true, "ads_disabled":true, "view_fov":Frame.VM_FOV,
         "auto":false, "capacity":0, "ads_time":0.16,
         "draw":{"dur":0.42}, "holster":{"dur":0.28},
         "combo":[

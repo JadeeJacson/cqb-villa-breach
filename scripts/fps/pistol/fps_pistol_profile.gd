@@ -1,10 +1,13 @@
 extends RefCounted
 ## Seconds; the state machine dispatches every marker, including skipped render frames.
 const EYE_RELIEF_M=0.30
-const HIP_POSITION=Vector3(0.15,-0.125,-0.37) # Lower-right only; ADS has its own centered pose.
+const Frame = preload("res://scripts/fps/core/fps_view_frame.gd")
+# FOV 68→75（画框契约）后按相似变换补偿：整位矢量 ×tan(34°)/tan(37.5°)≈0.879，
+# 表观大小与握把落点与 68° 时一致（改前/改后矩阵复核）。
+const HIP_POSITION=Vector3(0.132,-0.110,-0.325) # Lower-right only; ADS has its own centered pose.
 static func make() -> Dictionary:
     return {"id":"pistol", "capacity":17, "auto":false, "fire_interval":0.16,
-        "ads_time":0.13, "view_fov":68.0, "eye_relief_m":EYE_RELIEF_M,
+        "ads_time":0.13, "view_fov":Frame.VM_FOV, "eye_relief_m":EYE_RELIEF_M,
         "presentation_poses":{"throw":{"pos":Vector3(0.025,-0.025,0.015),"rot":Vector3(-4,6,5)}},
         "draw":{"dur":0.36}, "holster":{"dur":0.22},
         "melee":{"dur":0.45,"markers":{"hit":0.15}},
