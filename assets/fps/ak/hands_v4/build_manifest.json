@@ -66,22 +66,24 @@
   "sleeves": [
     {
       "side": "L",
-      "vertices": 1513,
-      "triangles": 3000,
+      "vertices": 1681,
+      "triangles": 3336,
       "cuff": "3-ring inward/back folded annulus; last55mm forearm-owned; glove gauntlet blends forearm to wrist underneath",
-      "hem_boundary_edges": 24
+      "hem_boundary_edges": 24,
+      "shoulder_root": "proximal extension (7 rings, ~0.107m along reversed first segment, tapered) + shallow dome apex at 0.1085m; ring-0 weights (upperarm01); replaces the flat fan cap at s=0 (2026-11-04 fix: cap faced the FP camera after elbow-pole unification); generator build_v4_arms.py carries the same stations, this asset was patched surgically to keep gloves byte-identical"
     },
     {
       "side": "R",
-      "vertices": 1513,
-      "triangles": 3000,
+      "vertices": 1681,
+      "triangles": 3336,
       "cuff": "3-ring inward/back folded annulus; last55mm forearm-owned; glove gauntlet blends forearm to wrist underneath",
-      "hem_boundary_edges": 24
+      "hem_boundary_edges": 24,
+      "shoulder_root": "proximal extension (7 rings, ~0.107m along reversed first segment, tapered) + shallow dome apex at 0.1085m; ring-0 weights (upperarm01); replaces the flat fan cap at s=0 (2026-11-04 fix: cap faced the FP camera after elbow-pole unification); generator build_v4_arms.py carries the same stations, this asset was patched surgically to keep gloves byte-identical"
     }
   ],
   "input_rig_sha256": "52495edbc7be8a3bfd75e50e492f3ef8df5ac3b57ebd47d0a1ddf41f70d6e470",
-  "output_sha256": "db9ab427a780cd066c66eb499e93a83db057e627b88616dfa14be62ffcd9996e",
-  "gltf_bytes": 857625,
+  "output_sha256": "dbee08e1d0dd97924be1d16c5ad1c39afeacd5a16aa417a49a9b13a8dc1dc4c4",
+  "gltf_bytes": 889862,
   "voxel_spacing_m": 0.00165,
   "hand_target_faces_each": 4000,
   "third_person_modified": false,

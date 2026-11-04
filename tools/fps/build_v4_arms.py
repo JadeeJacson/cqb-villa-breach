@@ -106,9 +106,26 @@ def build(args):
   for i in range(rings-1):
    for j in range(seg):
     a=i*seg+j;b=i*seg+(j+1)%seg;c=(i+1)*seg+j;d=(i+1)*seg+(j+1)%seg;F.extend([[a,b,c],[b,d,c]])
-  # Shoulder cap is outside the FPS camera; back hem remains intentionally open into gauntlet.
-  V.append(np.mean(V[:seg],axis=0));UV.append([.5,0]);W.append(W[0]);C.append([0,.5,0,1]);idx=len(V)-1
-  for j in range(seg):F.append([idx,(j+1)%seg,j])
+  # Shoulder root (2026-11-04 fix): the old flat fan cap at s=0 assumed "shoulder cap
+  # is outside the FPS camera". The elbow-pole unification falsified that: in hip
+  # pose the cap faces the camera at the frame's bottom edge (AR/CS01 views) as a
+  # bare cross-section disc. Root-fix in geometry: extend the loft ~0.11m proximally
+  # past points[0] along the reversed first segment, taper, and close with a shallow
+  # dome (deltoid-like), all weighted like ring 0 (upperarm01) so the seam can never
+  # open. Back hem remains intentionally open into gauntlet.
+  center0,u0,v0,rad0,w0=radials[0];back=norm(points[0]-points[1])
+  stations=[(.022,1.0),(.045,.985),(.068,.945),(.086,.855),(.096,.66),(.103,.42),(.107,.17)]
+  ext_base=len(V);prev_ring=list(range(seg))
+  for d,rs in stations:
+   ring=[]
+   for j in range(seg):
+    th=2*np.pi*j/seg;dist=length+d;fold=(.0012+.0016*np.exp(-((dist-.12)/.075)**2))*(.60*np.sin(-d*113+2*th+.7*np.sin(3*th))+.30*np.sin(-d*191-3*th));fold*=np.clip((dist-.020)/.035,0,1)
+    seam=.0006*np.exp(-(np.sin(th-.6)/.07)**2);r=rad0*rs+fold+seam;V.append(center0+back*d+r*(u0*np.cos(th)+v0*np.sin(th)*.92));UV.append([j/seg,-d]);W.append(w0.copy());C.append([0,.5+.5*fold/.004,0,1]);ring.append(len(V)-1)
+   for j in range(seg):
+    a=ring[j];b=ring[(j+1)%seg];c=prev_ring[j];e=prev_ring[(j+1)%seg];F.extend([[a,b,c],[b,e,c]])
+   prev_ring=ring
+  V.append(center0+back*.1085);UV.append([.5,-.1085]);W.append(w0.copy());C.append([0,.5,0,1]);idx=len(V)-1
+  for j in range(seg):F.append([idx,prev_ring[(j+1)%seg],prev_ring[j]])
   mesh=trimesh.Trimesh(V,F,process=False);mesh.fix_normals();weights=np.array(W);ids=np.argsort(-weights,axis=1)[:,:4];ww=np.take_along_axis(weights,ids,axis=1);ww/=ww.sum(1,keepdims=True)
   return [np.array(V),np.array(mesh.vertex_normals),np.array(UV)*np.array([1,35]),ids,ww,np.array(C),np.array(mesh.faces)],{'side':side,'vertices':len(V),'triangles':len(F),'cuff':'3-ring inward/back folded annulus; last55mm forearm-owned; glove gauntlet blends forearm to wrist underneath','hem_boundary_edges':seg}
  def join(parts):
