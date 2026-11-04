@@ -5,8 +5,9 @@ const Asset=preload("res://scripts/weapons/labs/pistol_weapon_asset.gd")
 const Shared=preload("res://scripts/weapons/labs/realistic_weapon_asset.gd")
 const IK=preload("res://scripts/characters/ak_integration/ak_contact_ik.gd")
 const Hands=preload("res://scripts/fps/ak/fps_hand_pose.gd")
-const Materials=preload("res://scripts/fps/ak/fps_v4_materials.gd")
 const Refiner=preload("res://scripts/fps/ak/fps_v4_refiner.gd")
+const ArmMaterials=preload("res://scripts/fps/arms/fps_arm_materials.gd")
+const ArmShape=preload("res://scripts/fps/arms/fps_arm_shape.gd")
 const Motion=preload("res://scripts/fps/pistol/pistol_component_motion.gd")
 const Actions=preload("res://scripts/fps/ak/fps_hand_action.gd")
 const Frame=preload("res://scripts/fps/core/fps_view_frame.gd")
@@ -39,6 +40,8 @@ var references={}
 var palms={}
 var shapes={}
 var twist_report:Dictionary={"L":{},"R":{}}
+var arm_shape_report={}
+var nail_report={}
 var contact_error={"R":0.0,"L":0.0}
 var solver_failures:Array[String]=[]
 var baseline_positions:Array[Vector3]=[]
@@ -67,7 +70,10 @@ func _ready() -> void:
     animation.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
     animation.play("fps_ads");animation.pause();animation.seek(0.4,true)
     skeleton.force_update_all_bone_transforms()
-    Materials.apply(arms);Refiner.refine(arms,skeleton)
+    ArmMaterials.apply(arms);Refiner.refine(arms,skeleton)
+    var sleeves=arms.find_child("FPS_Sleeves",true,false) as MeshInstance3D
+    arm_shape_report=ArmShape.thicken(sleeves)
+    nail_report=ArmMaterials.mark_nails(arms.find_child("FPS_Gloves",true,false) as MeshInstance3D)
     grip_profile=JSON.parse_string(FileAccess.get_file_as_string("res://assets/fps/pistol/grip_profile.json"))
     shapes=Hands.load_shapes("res://assets/fps/ak/hands_v4/grip_shapes.json").get("shapes",{})
     var result=Asset.load_checked(optic_id)
