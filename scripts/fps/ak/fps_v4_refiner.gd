@@ -246,21 +246,76 @@ static func _bind_heads(skin: Skin) -> Array[Vector3]:
     return heads
 
 
-## 用新顶点替换第 0 面：先按位置焊接重算法线（避免 UV 缝处着色断裂），其它数组原样保留。
+## 用新顶点替换第 0 面：按位置焊接重算法线（避免 UV 缝处着色断裂），其它数组原样保留。
+## 焊接按方向聚类：同一位置的面法线只有方向夹角 ≤ NORMAL_CLUSTER_DEG 才并入同一
+## 累加簇；每个顶点最终取与自身原作者法线最接近的簇。若某位置出现近反向的簇
+## （夹角 > NORMAL_CREASE_DEG），说明该处是源素材自带的硬折痕——肘弯内侧有一道
+## 近 174° 折痕即是，无条件焊接会把两侧近反向法线平均成垃圾法线（bind 即有
+## 18 面翻转、姿态下放大为肘弯黑裂带）；这类顶点直接保留原作者法线（资产就是
+## 按它着色的），其余顶点照常取重算簇。UV 缝两侧同向，照常焊接。
+const NORMAL_CLUSTER_DEG := 75.0
+const NORMAL_CREASE_DEG := 120.0
+
 static func _commit(mi: MeshInstance3D, arrays: Array, new_verts: PackedVector3Array) -> void:
     var old: ArrayMesh = mi.mesh
     var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
-    var acc := {}
+    var authored: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+    var has_authored := authored.size() == new_verts.size()
+    var cos_limit := cos(deg_to_rad(NORMAL_CLUSTER_DEG))
+    var acc := {}   # key -> Array[Vector3] 各簇的面积加权法线和
     for t in range(0, idx.size(), 3):
         var a := new_verts[idx[t]]
         var fn := (new_verts[idx[t + 2]] - a).cross(new_verts[idx[t + 1]] - a)   # Godot 正面为顺时针：外法线 = (c-a)×(b-a)
+        if fn.length() < 1e-12: continue
+        var fn_n := fn.normalized()
         for k in 3:
             var key := _qkey(new_verts[idx[t + k]])
-            acc[key] = (acc.get(key, Vector3.ZERO) as Vector3) + fn
+            var clusters: Array = acc.get(key, [])
+            var best_ci := -1
+            var best_dot := cos_limit
+            for ci in clusters.size():
+                var cs: Vector3 = clusters[ci]
+                if cs.length() < 1e-12: continue
+                var d := fn_n.dot(cs.normalized())
+                if d > best_dot: best_dot = d; best_ci = ci
+            if best_ci < 0:
+                clusters.append(fn)
+            else:
+                clusters[best_ci] = (clusters[best_ci] as Vector3) + fn
+            acc[key] = clusters
+    var cos_crease := cos(deg_to_rad(NORMAL_CREASE_DEG))
     var normals := PackedVector3Array()
     normals.resize(new_verts.size())
     for i in new_verts.size():
-        var nn: Vector3 = acc.get(_qkey(new_verts[i]), Vector3.UP)
+        var clusters: Array = acc.get(_qkey(new_verts[i]), [])
+        var nn := Vector3.UP
+        var crease := false
+        if clusters.size() > 1:
+            for ai in clusters.size():
+                var ca: Vector3 = clusters[ai]
+                if ca.length() < 1e-12: continue
+                for bi in range(ai + 1, clusters.size()):
+                    var cb: Vector3 = clusters[bi]
+                    if cb.length() < 1e-12: continue
+                    if ca.normalized().dot(cb.normalized()) < cos_crease: crease = true
+        if crease and has_authored and authored[i].length() > 1e-6:
+            nn = authored[i]
+        elif not clusters.is_empty():
+            var pick: Vector3 = clusters[0]
+            if has_authored and authored[i].length() > 1e-6:
+                var an := authored[i].normalized()
+                var bd := -2.0
+                for ci in clusters.size():
+                    var cs: Vector3 = clusters[ci]
+                    if cs.length() < 1e-12: continue
+                    var d := an.dot(cs.normalized())
+                    if d > bd: bd = d; pick = cs
+            elif clusters.size() > 1:
+                var bl := -1.0
+                for ci in clusters.size():
+                    var cs: Vector3 = clusters[ci]
+                    if cs.length() > bl: bl = cs.length(); pick = cs
+            nn = pick
         normals[i] = nn.normalized() if nn.length() > 1e-12 else Vector3.UP
     var out_arrays := arrays.duplicate()
     out_arrays[Mesh.ARRAY_VERTEX] = new_verts
