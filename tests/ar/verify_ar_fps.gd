@@ -43,7 +43,7 @@ func _ready() -> void:
             check(r.view.anchor("RearSightBase") != null and r.view.anchor("RearSightBase").visible == iron,"attachment optic hides rear sight; iron configuration restores it")
             check(r.view.weapon.scale.is_equal_approx(Vector3.ONE),"AR retains authored metre scale")
             var hip_pose:Transform3D = r.view.weapon_pose(0.0)
-            check(is_equal_approx(hip_pose.origin.z,-0.34),"AR-only hip forward offset")
+            check(is_equal_approx(hip_pose.origin.z,-0.28),"AR-only hip forward offset")
             check(r.d._bolt==null,"director does not double-write AR handle")
             r.input.aim=true;step(r,0.4)
             check(r.view.amount>0.99,"ADS completed")

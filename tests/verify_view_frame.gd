@@ -2,20 +2,36 @@ extends Node
 ## 第一人称画框契约数值检查（手动套件，不注册进 run_regression 的 SPECS）。
 ## 读 tests/capture/capture_view_matrix.gd 产出的矩阵目录（环境变量
 ## CQB_MATRIX_DIR），逐枪核对 FpsViewFrame 契约：VM FOV、腰射握把落点
-## （全队包络；基准枪 ak/ar15 与各自改前实测基线 ±0.01 钉死）、ADS 瞄具
-## 中心偏差 ≤ ADS_DEV_TOL、腰射像素占比落在按类占比带内（像素法与
+## （全队包络；定标枪 ar15 按前移后基线 ±0.01 钉死）、ADS 瞄具中心偏差
+## ≤ ADS_DEV_TOL、腰射像素占比落在按类占比带内（像素法与
 ## view_unify/analyze_matrix.py 同口径：可见帧减藏枪帧、阈值 24、×4 降采样）。
 ## 跑法：
 ##   CQB_MATRIX_DIR=<矩阵目录> godot --headless --path . tests/verify_view_frame.tscn
 const Frame = preload("res://scripts/fps/core/fps_view_frame.gd")
 
-## 基准枪改前实测握把落点（uv）：契约地标 GRIP_TARGET 是两者的均值，
-## 钉死检查按各自基线 ±0.01（= 基准枪画面一个像素都不许漂）。
+## 定标枪 ar15 前移后实测握把落点（uv）：契约地标 GRIP_TARGET 即此值，
+## 钉死检查按基线 ±0.01（= 定标枪画面不许漂）。
 const BENCH_GRIP := {
-    "ak": Vector2(0.685, 1.047),
-    "ar15": Vector2(0.662, 0.913),
+    "ar15": Vector2(0.699, 1.007),
 }
 const BENCH_TOL := 0.01
+
+## 握把例外钉死（不查全队包络，改查各自基线；依据见 FpsViewFrame 契约注记）：
+## ak/scar_l 为制作人裁决冻结的首版标定；qbz 为牛犊布局的画外投影点，
+## 其锚点随原点深度摆幅大，容差放宽到 0.02。
+const GRIP_PINNED := {
+    "ak": Vector2(0.685, 1.047),
+    "scar_l": Vector2(0.685, 1.047),
+    "qbz": Vector2(0.827, 1.574),
+}
+const GRIP_PIN_TOL := {"ak": 0.01, "scar_l": 0.01, "qbz": 0.02}
+
+## 占比例外钉死：ak/scar_l 冻结画框的占比在新步枪带外，按首版实测钉死 ±0.01。
+const OCC_PINNED := {
+    "ak": Vector2(0.287, 0.500),
+    "scar_l": Vector2(0.287, 0.500),
+}
+const OCC_PIN_TOL := 0.01
 
 var checks := 0
 var failed := 0
@@ -52,12 +68,18 @@ func _ready() -> void:
         var g: Array = m.get("grip_uv", [])
         if g.size() == 2:
             var grip := Vector2(float(g[0]), float(g[1]))
-            _check(Frame.GRIP_BOX.has_point(grip),
-                "%s 握把落点 %s 出全队包络 %s" % [gun, grip, Frame.GRIP_BOX])
+            if GRIP_PINNED.has(gun):
+                var pin: Vector2 = GRIP_PINNED[gun]
+                var ptol: float = GRIP_PIN_TOL[gun]
+                _check(absf(grip.x - pin.x) <= ptol and absf(grip.y - pin.y) <= ptol,
+                    "%s 例外握把漂移 %s vs 钉死基线 %s" % [gun, grip, pin])
+            else:
+                _check(Frame.GRIP_BOX.has_point(grip),
+                    "%s 握把落点 %s 出全队包络 %s" % [gun, grip, Frame.GRIP_BOX])
             if BENCH_GRIP.has(gun):
                 var base: Vector2 = BENCH_GRIP[gun]
                 _check(absf(grip.x - base.x) <= BENCH_TOL and absf(grip.y - base.y) <= BENCH_TOL,
-                    "%s 基准枪握把漂移 %s vs 基线 %s" % [gun, grip, base])
+                    "%s 定标枪握把漂移 %s vs 基线 %s" % [gun, grip, base])
         else:
             _check(false, "%s 缺 grip_uv" % gun)
         var d: Array = m.get("ads_dev", [])
@@ -74,6 +96,11 @@ func _ready() -> void:
             var occ := _occupancy(dir, gun)
             if occ.x < 0.0:
                 _check(false, "%s 占比计算失败（缺帧图）" % gun)
+            elif OCC_PINNED.has(gun):
+                var opin: Vector2 = OCC_PINNED[gun]
+                _check(absf(occ.x - opin.x) <= OCC_PIN_TOL and absf(occ.y - opin.y) <= OCC_PIN_TOL,
+                    "%s 例外占比漂移 %.3fx%.3f vs 钉死基线 %s" % [gun, occ.x, occ.y, opin])
+                print("[VIEW-FRAME] %s fov=%.0f occ=%.3fx%.3f relief=%s" % [gun, fov, occ.x, occ.y, str(m.get("relief_eff", "?"))])
             else:
                 var wb: Vector2 = band.w
                 var hb: Vector2 = band.h
