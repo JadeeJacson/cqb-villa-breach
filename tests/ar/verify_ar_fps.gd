@@ -49,7 +49,7 @@ func _ready() -> void:
             check(r.view.amount>0.99,"ADS completed")
             var aim = r.view.anchor("WPN_SightRear" if iron else "OPTIC_Aperture")
             check(absf(aim.global_position.x)<0.0001 and absf(aim.global_position.y)<0.0001,"ADS actual aperture centered")
-            check(is_equal_approx(aim.global_position.z,-0.34),"ADS aperture sits at AR framing relief")
+            check(is_equal_approx(aim.global_position.z,-0.44),"ADS aperture sits at AR framing relief")
             r.input={};step(r,0.4)
             r.input.fire=true;step(r,0.3);r.input.fire=false;step(r,0.2)
             check(r.weapon.shots==4,"780rpm controlled burst consumes 4 fixture rounds")

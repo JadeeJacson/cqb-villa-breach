@@ -32,11 +32,13 @@ static func make(data = null, feel_mult: float = 1.0) -> Dictionary:
     # 逐枪画框适配（画框契约）：腰射原点 + 孔径目镜距，视图 weapon_pose 优先读
     # 这里。2026-11-04 前移修订后与视图 FAMILY_FRAMING 兜底值分工：生产一律走
     # 本表，FAMILY_FRAMING 只保留给无 frame 数据的构造（见 FpsViewFrame）。
+    # relief 于 2026-11-04 包三按托顶黑影判据逐枪重标定（ADS 帧实测，见
+    # FpsViewFrame 契约注记）：ar 0.34→0.44、br01 0.50→0.58、qbz 0.40→0.50。
     var frames := {
-        "ar15": {"hip_origin": Vector3(0.12, -0.20, -0.28), "relief": 0.34},
-        "ar_longrail": {"hip_origin": Vector3(0.12, -0.20, -0.28), "relief": 0.34},
-        "br01": {"hip_origin": Vector3(0.12, -0.20, -0.32), "relief": 0.50},
-        "qbz": {"hip_origin": Vector3(0.12, -0.20, -0.36), "relief": 0.40},
+        "ar15": {"hip_origin": Vector3(0.12, -0.20, -0.28), "relief": 0.44},
+        "ar_longrail": {"hip_origin": Vector3(0.12, -0.20, -0.28), "relief": 0.44},
+        "br01": {"hip_origin": Vector3(0.12, -0.20, -0.32), "relief": 0.58},
+        "qbz": {"hip_origin": Vector3(0.12, -0.20, -0.36), "relief": 0.50},
     }
     var gid := String(data.id) if data != null and "id" in data else "ar_longrail"
     p["frame"] = frames.get(gid, frames["ar_longrail"])

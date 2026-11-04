@@ -44,7 +44,7 @@ func _ready() -> void:
             check(r.view.weapon.scale.is_equal_approx(Vector3.ONE),"CS01 retains authored metre scale")
             var hip_pose:Transform3D = r.view.weapon_pose(0.0)
             check(is_equal_approx(hip_pose.origin.z,-0.36),"CS01-only hip forward offset")
-            check(is_equal_approx(r.view.profile.eye_relief_m,0.44),"CS01-only ADS relief")
+            check(is_equal_approx(r.view.profile.eye_relief_m,0.50),"CS01-only ADS relief")
             check(r.d._bolt==null,"director does not double-write CS01 handle")
             r.input.aim=true;step(r,0.4)
             check(r.view.amount>0.99,"ADS completed")

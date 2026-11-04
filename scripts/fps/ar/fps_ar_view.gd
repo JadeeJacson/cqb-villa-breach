@@ -67,13 +67,16 @@ var use_timeline := false
 ## 当前枪的携带段参数（视图空间弧线两端/下沉/肩组位移），_ready 按 gun_id 选表。
 var carry_cfg := {}
 ## Per-family framing (metres): hip_z = hip receiver distance, relief = ADS eye relief.
-## The "ar" row is the long-rail calibration datum; qbz optic socket sits 7 cm behind its
-## origin with a 47 cm stock, so pushing its relief deeper shoves the stock into the
-## camera - 0.44 is the deepest row that keeps the stock out of the view frustum.
+## The "ar" row is the long-rail calibration datum. Relief rows were re-calibrated
+## 2026-11-04 (pkg3) against the ADS stock-shadow criterion, measured on captured
+## frames: deepening relief moves the whole weapon away from the camera, so the
+## stock top shrinks out of the sight picture (ar15 dome 4.62% -> 0 at 0.44;
+## qbz wedge 4.77% -> 0 at 0.50). The older note here claimed the opposite for
+## qbz; the frame captures disproved it, so it is removed.
 const FAMILY_FRAMING := {
-    "ar": {"hip_z": -0.34, "relief": 0.34},
-    "br01": {"hip_z": -0.48, "relief": 0.50},
-    "qbz": {"hip_z": -0.48, "relief": 0.40},
+    "ar": {"hip_z": -0.34, "relief": 0.44},
+    "br01": {"hip_z": -0.48, "relief": 0.58},
+    "qbz": {"hip_z": -0.48, "relief": 0.50},
 }
 var hip_origin := Vector3(0.12,-0.20,-0.48)
 

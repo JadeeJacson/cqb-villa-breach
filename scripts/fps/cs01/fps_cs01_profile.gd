@@ -8,7 +8,7 @@ const BASE_RELOAD := 1.72
 static func make(data = null, feel_mult: float = 1.0) -> Dictionary:
     var p := Base.smg()
     p.id = "cs01"
-    p.eye_relief_m = 0.44
+    p.eye_relief_m = 0.50
     p.view_fov = Frame.VM_FOV
     p.reload_charge = {"dur":0.72,"markers":{"charge_handle":0.46}}
     var scale_time := 1.0
