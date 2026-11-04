@@ -18,8 +18,15 @@ const RETURN_DELAY := 0.06    # 落座后支撑手开始离匣的延迟
 const RETURN_DUR := 0.36      # 支撑手离匣回到护木的时长
 const CHARGE_RISE_A := 0.10   # 空仓：落座后手开始移向拉机柄的延迟
 const CHARGE_RISE_B := 0.34   # 空仓：手到达拉机柄的时刻（相对落座）
-const STROKE_BACK := 0.17     # 空仓：拉机柄在 charge_handle 标记前开始后拉的时长
-const STROKE_RETURN := 0.30   # 空仓：标记后枪机复进的时长
+const STROKE_BACK := 0.15     # 空仓：拉机柄在 charge_handle 标记前开始后拉的时长
+const STROKE_DWELL := 0.05    # 后拉到位停顿（s）：锁到位再松手，重量感来源
+const STROKE_RETURN := 0.24   # 空仓：标记后枪机复进的时长（弹簧驱动比手拉快）
+# 机械行程（m，2026-11-04 包二按真实量级标定）：AR-15 枪机框行程约
+# 89–95mm（3.5–3.75″，公开资料口径）；拉机柄随枪机框全程，枪机本体行程
+# 短于机框（凸轮解锁段机框空走），故 HANDLE > BOLT。此前视图硬编码
+# 45/35mm 只有真实量级的一半，拉动读作"轻拨"而非"上膛"。
+const HANDLE_TRAVEL := 0.088
+const BOLT_TRAVEL := 0.062
 # ---- 枪身呈现（绕弹匣井枢轴倾斜亮井） ----
 const WELL_PIVOT := Vector3(0, 0.02, -0.108)   # = interface.json WPN_Magwell
 const PRESENT_ROLL := 0.42
@@ -178,7 +185,7 @@ static func sample_fingers(t: float, dur: float, markers: Dictionary, empty: boo
 
 static func _stroke(t: float, charge: float) -> float:
     var back := _prog(charge - STROKE_BACK, charge, t, 1.25)
-    var fwd := _prog(charge + 0.02, charge + 0.02 + STROKE_RETURN, t, 0.8)
+    var fwd := _prog(charge + STROKE_DWELL, charge + STROKE_DWELL + STROKE_RETURN, t, 0.8)
     return back * (1.0 - fwd)
 
 ## 事件反应：拔匣一沉、落座一顿（带衰减铃振）、拉机柄一带。只作用于枪身，

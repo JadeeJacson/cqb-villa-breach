@@ -21,8 +21,15 @@ const RETURN_DELAY := 0.06    # 落座后支撑手开始离匣的延迟
 const RETURN_DUR := 0.36      # 支撑手离匣回到护木的时长
 const CHARGE_RISE_A := 0.10   # 空仓：落座后手开始移向拉机柄的延迟
 const CHARGE_RISE_B := 0.34   # 空仓：手到达拉机柄的时刻（相对落座）
-const STROKE_BACK := 0.17     # 空仓：拉机柄在 charge_handle 标记前开始后拉的时长
-const STROKE_RETURN := 0.28   # 空仓：标记后枪机复进的时长（qbz 缩放后 charge 距动作尾仅 0.31s，比 ar15 的 0.30 收短以保证结束时行程严格归零）
+const STROKE_BACK := 0.16     # 空仓：拉机柄在 charge_handle 标记前开始后拉的时长
+const STROKE_DWELL := 0.04    # 后拉到位停顿（s）：锁到位再松手，重量感来源
+const STROKE_RETURN := 0.24   # 空仓：标记后枪机复进的时长（qbz 缩放后 charge 距动作尾仅 0.31s，DWELL+RETURN 须收进尾窗保证结束归零）
+# 机械行程（m，2026-11-04 包二标定）：QBZ-95 短行程活塞+旋转枪机、牛犊
+# 布局，枪机行程按公开口径长于弹长许多（同类牛犊 AUG 约 102mm 量级），
+# 取 HANDLE 108mm 为类别推算（非原厂数据）；提把内拉柄随枪机全程，枪机
+# 本体行程短于机框。此前视图硬编码 45/35mm 与机构量级不符。
+const HANDLE_TRAVEL := 0.108
+const BOLT_TRAVEL := 0.078
 # ---- 枪身呈现（绕弹匣井枢轴倾斜亮井；牛犊式井在握把后，滚转加大亮井） ----
 const WELL_PIVOT := Vector3(0, -0.034, 0.008)   # = qbz interface.json WPN_Magwell
 const PRESENT_ROLL := 0.52
@@ -179,7 +186,7 @@ static func sample_fingers(t: float, dur: float, markers: Dictionary, empty: boo
 
 static func _stroke(t: float, charge: float) -> float:
     var back := _prog(charge - STROKE_BACK, charge, t, 1.25)
-    var fwd := _prog(charge + 0.02, charge + 0.02 + STROKE_RETURN, t, 0.8)
+    var fwd := _prog(charge + STROKE_DWELL, charge + STROKE_DWELL + STROKE_RETURN, t, 0.8)
     return back * (1.0 - fwd)
 
 ## 事件反应：拔匣一沉、落座一顿（带衰减铃振）、拉机柄一带。只作用于枪身，

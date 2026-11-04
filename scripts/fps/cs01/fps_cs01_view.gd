@@ -297,11 +297,11 @@ func sample(value: float) -> void:
         var charge: float = markers.charge_handle
         var start_t := lerpf(seat,charge,0.6)
         stroke = _w(start_t,charge,t)*(1.0-_w(charge,lerpf(charge,dur,0.65),t))
-    handle.position = handle_rest+Vector3(0,0,0.045*stroke)
-    bolt.position = bolt_rest+Vector3(0,0,0.035*maxf(stroke,sin(clampf(shot_age/0.075,0,1)*PI)))
+    handle.position = handle_rest+Vector3(0,0,Cs01Timeline.HANDLE_TRAVEL*stroke)
+    bolt.position = bolt_rest+Vector3(0,0,Cs01Timeline.BOLT_TRAVEL*maxf(stroke,sin(clampf(shot_age/0.075,0,1)*PI)))
     # The hand follows the moving handle, not its pre-stroke position.
     if left_rot > 0:
-        left_target += weapon.global_basis*Vector3(0,0,0.045*stroke*left_rot)
+        left_target += weapon.global_basis*Vector3(0,0,Cs01Timeline.HANDLE_TRAVEL*stroke*left_rot)
     if reload_on and tl.is_empty() and bool(snapshot.get("charge_only",false)):
         var grip_handle := _w(0,0.28,p)*(1.0-_w(0.64,1,p))
         left_target = support.lerp(handle.global_position,grip_handle)

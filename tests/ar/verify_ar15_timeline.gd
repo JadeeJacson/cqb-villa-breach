@@ -198,6 +198,8 @@ func t_fingers() -> void:
         pk = maxf(pk, float(Timeline.sample_fingers(minf(tt, edur), edur, em, true, true).curl_handle))
         tt += 0.005
     check(pk >= 0.70, "charge_only fingers hook the handle (%.2f)" % pk)
+    var dwell_s: Dictionary = Timeline.sample_reload(float(em.charge_handle) + Timeline.STROKE_DWELL * 0.5, edur, em, true, Vector3.ZERO)
+    check(float(dwell_s.stroke) >= 0.99, "stroke dwells at full travel before release (%.3f)" % float(dwell_s.stroke))
     check(float(Timeline.sample_fingers(eseat, edur, em, true, true).trigger_R) == 0.0, "charge_only trigger finger neutral at start")
     check(float(Timeline.sample_fingers(edur, edur, em, true, true).trigger_R) == 0.0, "charge_only trigger finger neutral at end")
 

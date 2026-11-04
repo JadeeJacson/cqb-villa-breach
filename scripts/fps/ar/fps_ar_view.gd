@@ -196,6 +196,16 @@ func _tl_finger_deg() -> Dictionary:
         _:
             return {"curl": Ar15Timeline.F_CURL_DEG, "thumb": Ar15Timeline.F_THUMB_DEG, "handle": Ar15Timeline.F_HANDLE_DEG, "trigger": Ar15Timeline.F_TRIGGER_DEG}
 
+## 逐枪机械行程（拉柄/枪机，米）：数据在各枪时间轴（HANDLE_TRAVEL/
+## BOLT_TRAVEL）；非时间轴枪走 _tl_sample 的枪同样按 gun_id 取本表。
+func _tl_travel() -> Vector2:
+    match gun_id:
+        "qbz":
+            return Vector2(QbzTimeline.HANDLE_TRAVEL, QbzTimeline.BOLT_TRAVEL)
+        "br01":
+            return Vector2(Br01Timeline.HANDLE_TRAVEL, Br01Timeline.BOLT_TRAVEL)
+    return Vector2(Ar15Timeline.HANDLE_TRAVEL, Ar15Timeline.BOLT_TRAVEL)
+
 func _tl_carry() -> Dictionary:
     match gun_id:
         "qbz":
@@ -359,11 +369,12 @@ func sample(value: float) -> void:
         var charge: float = markers.charge_handle
         var start_t := lerpf(seat,charge,0.6)
         stroke = _w(start_t,charge,t)*(1.0-_w(charge,lerpf(charge,dur,0.65),t))
-    handle.position = handle_rest+Vector3(0,0,0.045*stroke)
-    bolt.position = bolt_rest+Vector3(0,0,0.035*maxf(stroke,sin(clampf(shot_age/0.075,0,1)*PI)))
+    var travel := _tl_travel()
+    handle.position = handle_rest+Vector3(0,0,travel.x*stroke)
+    bolt.position = bolt_rest+Vector3(0,0,travel.y*maxf(stroke,sin(clampf(shot_age/0.075,0,1)*PI)))
     # The hand follows the moving handle, not its pre-stroke position.
     if left_rot > 0:
-        left_target += weapon.global_basis*Vector3(0,0,0.045*stroke*left_rot)
+        left_target += weapon.global_basis*Vector3(0,0,travel.x*stroke*left_rot)
     if reload_on and tl.is_empty() and bool(snapshot.get("charge_only",false)):
         var grip_handle := _w(0,0.28,p)*(1.0-_w(0.64,1,p))
         left_target = support.lerp(handle.global_position,grip_handle)
