@@ -4,8 +4,10 @@ const Asset = preload("res://scripts/weapons/labs/special_weapon_asset.gd")
 const Shared = preload("res://scripts/weapons/labs/realistic_weapon_asset.gd")
 const IK = preload("res://scripts/characters/ak_integration/ak_contact_ik.gd")
 const Hands = preload("res://scripts/fps/ak/fps_hand_pose.gd")
-const Materials = preload("res://scripts/fps/ak/fps_v4_materials.gd")
 const Refiner = preload("res://scripts/fps/ak/fps_v4_refiner.gd")
+const ArmMaterials = preload("res://scripts/fps/arms/fps_arm_materials.gd")
+const ArmShape = preload("res://scripts/fps/arms/fps_arm_shape.gd")
+const ArmSleeveSkin = preload("res://scripts/fps/arms/fps_arm_sleeve_skin.gd")
 const HandAction = preload("res://scripts/fps/ak/fps_hand_action.gd")
 const BreakPresent = preload("res://scripts/fps/shotgun/m490_break_present.gd")
 const DrumPresent = preload("res://scripts/fps/launcher/ir40_drum_present.gd")
@@ -29,6 +31,10 @@ var moving_rest := Transform3D.IDENTITY
 var extractor: Node3D
 var extractor_rest := Vector3.ZERO
 var arms_rest := Vector3.ZERO
+## 材质精修推广：加粗/指甲掩码报告 + DQ 袖子蒙皮驱动（结账与诊断读取）。
+var sleeve_skin = null
+var arm_shape_report := {}
+var nail_report := {}
 ## 两把 special 枪都走各自的专属时间轴数据（m490 折管 / ir40 转轮，动作
 ## 原语不同、同一数据驱动框架）；profile 未下发时 tl 为空、回落存量路径。
 var use_timeline := true
@@ -63,8 +69,15 @@ func _ready() -> void:
     animation.pause()
     animation.seek(0.4, true)
     skeleton.force_update_all_bone_transforms()
-    Materials.apply(arms)
+    ArmMaterials.apply(arms)
     Refiner.refine(arms, skeleton)
+    var sleeves := arms.find_child("FPS_Sleeves", true, false) as MeshInstance3D
+    arm_shape_report = ArmShape.thicken(sleeves)
+    nail_report = ArmMaterials.mark_nails(arms.find_child("FPS_Gloves", true, false) as MeshInstance3D)
+    sleeve_skin = ArmSleeveSkin.new()
+    if not sleeve_skin.setup(sleeves, skeleton):
+        failure = "special sleeve DQ skin setup failed"
+        return
     shapes = Hands.load_shapes("res://assets/fps/ak/hands_v4/grip_shapes.json")
     var result := Asset.instantiate_checked(family)
     if result.root == null:
@@ -254,6 +267,7 @@ func sample(value: float) -> void:
         else:
             Hands.distribute_twist(skeleton, side, goal.basis)
         contact_error[side] = IK.world(skeleton, skeleton.find_bone("wrist." + side)).origin.distance_to(goal.origin)
+    if sleeve_skin != null: sleeve_skin.update()
     if optic != null and camera != null:
         optic.camera = camera
         optic.update_optic()
