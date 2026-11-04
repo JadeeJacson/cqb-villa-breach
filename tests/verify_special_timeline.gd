@@ -14,6 +14,7 @@ const Profile = preload("res://scripts/fps/special/fps_special_profile.gd")
 const M490Timeline = preload("res://scripts/fps/special/fps_m490_reload_timeline.gd")
 const Ir40Timeline = preload("res://scripts/fps/special/fps_ir40_reload_timeline.gd")
 const BreakPresent = preload("res://scripts/fps/shotgun/m490_break_present.gd")
+const Effects = preload("res://scripts/world/effects.gd")
 var checks := 0
 var failures: Array[String] = []
 func check(ok: bool, text: String) -> void:
@@ -61,6 +62,7 @@ func _ready() -> void:
     t_m490()
     t_ir40()
     t_fingers_special()
+    t_casings()
     print("[SPECIAL-TIMELINE] checks=", checks, " failed=", failures.size())
     get_tree().quit(1 if failures.size() > 0 else 0)
 
@@ -226,3 +228,35 @@ func t_fingers_special() -> void:
     var g1: Dictionary = Ir40Timeline.sample_fingers(dur2, dur2, markers2)
     for ch in ["open_L", "curl_L", "trigger_R"]:
         check(float(g0[ch]) == 0.0 and float(g1[ch]) == 0.0, "ir40 finger " + ch + " zero at both ends")
+
+## ④ 退壳实体：开膛时膛内壳经世界弹壳池生成（每动作一次、数量对膛内数），
+## 落账后膛内回满。enter() 显式赋膛内数保证确定性（导演 setup 的 enter 时
+## 机不依赖假库存默认值）。
+func t_casings() -> void:
+    # 弹壳池挂点：与仓库其他特效套件同惯例（Effects.level_root 指向 3D 根；
+    # 本套件根是普通 Node、current_scene 口径取不到，须显式给）
+    var pool_root := Node3D.new()
+    add_child(pool_root)
+    Effects.level_root = pool_root
+    var r := make("m490", 1.42, 2)
+    step(r, 0.5)
+    r.view.enter(2)
+    r.weapon.ammo_in_mag = 1
+    check(r.d.sm.request(&"reload"), "m490 casing run reload accepted")
+    step(r, 1.6)
+    check(r.view.ejected_count == 2, "m490 ejects both chambered shells at extractor peak (got %d)" % r.view.ejected_count)
+    check(r.view.chambered == 2, "m490 chambers refilled after load commit")
+    check(not Effects.casing_layers().is_empty(), "m490 casings live in the shared Effects pool")
+    dispose(r)
+    var r2 := make("ir40", 2.2, 5)
+    step(r2, 0.5)
+    r2.view.enter(5)
+    r2.weapon.ammo_in_mag = 0
+    check(r2.d.sm.request(&"reload"), "ir40 casing run reload accepted")
+    step(r2, 2.5)
+    check(r2.view.ejected_count == 5, "ir40 dumps all five chambers on swing-out (got %d)" % r2.view.ejected_count)
+    check(r2.view.chambered == 5, "ir40 chambers refilled after close commit")
+    check(not Effects.casing_layers().is_empty(), "ir40 casings live in the shared Effects pool")
+    dispose(r2)
+    Effects.level_root = null
+    pool_root.free()

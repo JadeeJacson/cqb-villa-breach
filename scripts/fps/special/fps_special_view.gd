@@ -8,6 +8,7 @@ const Refiner = preload("res://scripts/fps/ak/fps_v4_refiner.gd")
 const ArmMaterials = preload("res://scripts/fps/arms/fps_arm_materials.gd")
 const ArmShape = preload("res://scripts/fps/arms/fps_arm_shape.gd")
 const ArmSleeveSkin = preload("res://scripts/fps/arms/fps_arm_sleeve_skin.gd")
+const Effects = preload("res://scripts/world/effects.gd")
 const HandAction = preload("res://scripts/fps/ak/fps_hand_action.gd")
 const BreakPresent = preload("res://scripts/fps/shotgun/m490_break_present.gd")
 const DrumPresent = preload("res://scripts/fps/launcher/ir40_drum_present.gd")
@@ -35,6 +36,14 @@ var arms_rest := Vector3.ZERO
 var sleeve_skin = null
 var arm_shape_report := {}
 var nail_report := {}
+## 退壳表现计数（视图侧，不参与弹药结算——结算仍归状态机 markers）：
+## chambered = 当前膛内/巢内待退壳数（enter 时由导演弹药数赋值、每次
+## 射击事件 -1、落账后回满）；开膛退壳走世界弹壳池 Effects.eject_casing
+## （与盒式枪同一系统：同初速/重力/落地声/2.6s 寿命/24 枚上限）。
+var chambered := 0
+var ejected_count := 0
+var last_eject_attack := -1
+var last_load_attack := -1
 ## 两把 special 枪都走各自的专属时间轴数据（m490 折管 / ir40 转轮，动作
 ## 原语不同、同一数据驱动框架）；profile 未下发时 tl 为空、回落存量路径。
 var use_timeline := true
@@ -162,12 +171,14 @@ func weapon_pose(value: float) -> Transform3D:
     var w := smoothstep(0.0, 1.0, clampf(value, 0.0, 1.0))
     return Transform3D(hip.basis.slerp(ads.basis, w), hip.origin.lerp(ads.origin, w))
 
-func enter(_ammo_now: int) -> void:
+func enter(ammo_now: int) -> void:
     reset_demo()
+    chambered = clampi(ammo_now, 0, 2 if family == "m490" else DrumPresent.CHAMBERS)
 
 
 func on_fire_event() -> void:
     shot_age = 0.0
+    chambered = maxi(0, chambered - 1)
     if family == "ir40":
         drum_index += 1
 
@@ -279,6 +290,47 @@ func sample(value: float) -> void:
         else:
             Hands.distribute_twist(skeleton, side, goal.basis)
         contact_error[side] = IK.world(skeleton, skeleton.find_bone("wrist." + side)).origin.distance_to(goal.origin)
+    # ---- 退壳实体（每动作一次；口径见 chambered 注释） ----
+    # 置于 sample() 末尾（IK/接触已解算）：退壳是纯表现副作用，纵有异常
+    # 也不许打断本帧姿态管线。
+    # m490：抽壳器顶壳达峰时把膛内壳（≤2）自膛尾向上后弹出；ir40：枪身
+    # present 亮出转轮后脸、支撑手抵达转轮（hand_drum≥0.9）时整排退壳
+    # ——模型无星形退壳器零件，逐壳自转轮后脸同点同向生成（视觉上即整
+    # 排退出，口径如实）。
+    if use_timeline and reload_on and not tl.is_empty():
+        var attack := int(snapshot.get("attack_id", -2))
+        var key2 := "reload_empty" if action == A.RELOAD_EMPTY else "reload_tac"
+        var def2: Dictionary = profile.get(key2, {})
+        var mk2: Dictionary = def2.get("markers", {})
+        var tt2 := progress * float(def2.get("dur", 0.0))
+        if chambered > 0 and attack != last_eject_attack:
+            var fire := false
+            if family == "m490":
+                # extractor 通道是米制（峰值 EXTRACTOR_TRAVEL=12mm），按行程比判达峰
+                fire = float(tl.get("extractor", 0.0)) >= M490Timeline.EXT_TRAVEL * 0.85
+            else:
+                fire = float(tl.get("hand_drum", 0.0)) >= 0.9
+            if fire:
+                last_eject_attack = attack
+                var from: Vector3
+                var dir: Vector3
+                if family == "m490":
+                    # 出膛点抬出膛面 25mm 免被手/机匣遮挡；方向以向上抛为主
+                    # （直冲镜头会在两帧间穿出画面，见包二结账的捕获核验）
+                    from = extractor.global_position + weapon.global_basis * Vector3(0, 0.025, 0.02)
+                    dir = weapon.global_basis * Vector3(0.30, 1.0, 0.42)
+                else:
+                    from = weapon.global_transform * Vector3(0.0, 0.135, 0.075) + weapon.global_basis * Vector3(0, 0, 0.055)
+                    dir = weapon.global_basis * Vector3(0.2, 0.8, -0.35)
+                for i in chambered:
+                    Effects.eject_casing(from, dir.normalized(), true)
+                ejected_count += chambered
+                chambered = 0
+        if attack != last_load_attack:
+            var commit := float(mk2.get("load", -1.0)) if family == "m490" else float(mk2.get("close", -1.0))
+            if commit >= 0.0 and tt2 >= commit:
+                last_load_attack = attack
+                chambered = 2 if family == "m490" else DrumPresent.CHAMBERS
     if sleeve_skin != null: sleeve_skin.update()
     if optic != null and camera != null:
         optic.camera = camera
