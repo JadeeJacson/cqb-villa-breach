@@ -34,8 +34,8 @@ var has_shotgun: bool = false
 ## 资源计数（horror 侧账，存档回滚的最小实现，设计 3.5）：手枪 spare 发数 / 霰弹发数。
 var ammo_count: int = 0
 var shotgun_ammo: int = 0
-## 武器授予适配层（M2 主线协调方案未批前走默认占位，见 docs/CHANNEL-ZERO-M2.md）：
-## 父级批准主线 API 后只需把 weapon_grant_handler 换成真授予 Callable，事件表不动。
+## 武器授予接缝（M2 适配层保留）：默认空 = 走 grant_weapon 内置的真授予
+## （账 → WeaponManager 真枪同步，M2.5）；外部注入 Callable 可整段覆盖授予动作。
 var weapon_grant_handler: Callable
 ## 存档点快照（抓获回滚）：{room, pos, achieved, ammo, has_pistol, has_shotgun}。
 var checkpoint: Dictionary = {}
@@ -121,24 +121,44 @@ func _setup_stalker(data: Dictionary) -> void:
 		"room_center": Callable(self, "_room_center"),
 		"floor_of_room": Callable(self, "_floor_of_room"),
 	})
+	# 命中接线（M2.5）：主线 Weapon 每发弹丸的最终落点经 EventBus.shot_landed
+	# 广播（weapon.gd 注明只在玩家武器路径发）；落点归因在 _on_shot_landed。
+	if not EventBus.shot_landed.is_connected(_on_shot_landed):
+		EventBus.shot_landed.connect(_on_shot_landed)
 
-## horror 出生配装覆盖（只在本模式内调既有接口，不改主线 Player/WeaponManager）：
-## 全槽视图模型隐藏 + 弹匣/备弹清零，开局即无枪可打。能力边界见 docs/CHANNEL-ZERO-M1.md：
-## WeaponManager 没有 add/unarmed 正式 API，P17 的真实授予与刀槽近战的彻底禁用留 M2。
+
+## 命中归因：用真弹丸的真实落点判「打中主播」——不另算射线，散布/穿透/遮挡
+## 全部沿用主线弹道结论。主播身上的受击 Area（Hitboxes.LAYER）会让弹丸停在
+## 体表，落点天然贴身；判据 = 落点落在主播身体圆柱内（以脚下为原点，
+## 半径 0.5、高 0..2.05）。霰弹逐丸广播、逐丸计数：近距离一发多丸命中
+## 自然凑满消散阈值，与设计「1 发 M870 近距离消散」同义。
+func _on_shot_landed(at: Vector3, _normal: Vector3) -> void:
+	if stalker == null or not is_instance_valid(stalker):
+		return
+	if stalker.state != HorrorStalker.HUNTING and stalker.state != HorrorStalker.FROZEN:
+		return
+	var local := at - stalker.global_position
+	if local.y < -0.1 or local.y > 2.05:
+		return
+	if Vector2(local.x, local.z).length() > 0.5:
+		return
+	stalker.register_hit()
+
+## horror 出生配装覆盖（M2.5 起走 WeaponManager 正式 API，方案见
+## docs/CHANNEL-ZERO-M2.md 主线协调节）：四类槽位全禁用（切枪被拒、持枪不开火、
+## 刀不算装备）+ 全槽视图隐藏 + 弹匣/备弹清零，开局即无枪可打。
+## M1 的逐帧压制已删——禁用位是状态而非每帧覆盖，授予时逐类放开即可。
 func _apply_unarmed_start() -> void:
 	unarmed = true
 	if player == null or player.weapon_mgr == null:
 		return
-	for w in player.weapon_mgr.weapons:
+	var wm := player.weapon_mgr
+	for kind in ["pistol", "rifle", "shotgun", "knife"]:
+		wm.set_slot_enabled(kind, false)
+	for w in wm.weapons:
 		w.visible = false
 		w.ammo_in_mag = 0
 		w.mags.clear()
-
-func _hide_weapons() -> void:
-	if player == null or player.weapon_mgr == null:
-		return
-	for w in player.weapon_mgr.weapons:
-		w.visible = false
 
 ## 测试/调试驱动口：直接给主播下预告（走 stalker 自己的 submit_herald 路径）。
 func debug_force_herald(room: String) -> bool:
@@ -251,8 +271,6 @@ func _physics_process(delta: float) -> void:
 	if player == null or not is_instance_valid(player):
 		return
 	flashlight_on = player.flashlight_on
-	if unarmed:
-		_hide_weapons()
 	var room := _room_at(player.global_position)
 	if room != "" and room != current_room:
 		current_room = room
@@ -310,32 +328,114 @@ func interact(key: String) -> Array:
 		return []
 	return director.notify("interact", key)
 
-func pickup(key: String) -> Array:
+func pickup(key: String, amount: int = 0) -> Array:
 	if director == null:
 		return []
 	if key == "p17" or key == "m870":
 		grant_weapon(key)
+	elif key == "pistol_ammo":
+		add_pistol_ammo(amount if amount > 0 else 12)
+	elif key == "shotgun_ammo":
+		add_shotgun_ammo(amount if amount > 0 else 4)
 	return director.notify("pickup", key)
 
 
-## 武器授予适配层：默认走占位（只落 horror 侧账 + 弹药计数），主线 WeaponManager
-## 的真授予 API 方案见 docs/CHANNEL-ZERO-M2.md「主线协调方案」——批准后父级只需
-## 在外部把 weapon_grant_handler 指向真实现，本函数与事件表都不用改。
+## 武器授予（M2.5 真授予）：账先落 horror 侧（p17 首次 +12 发 / m870 首次 +4 发，
+## 与 M1/M2 同口径），再把账同步进 WeaponManager 的真枪（_sync_weapon_state），
+## 最后切到刚授予的枪。weapon_grant_handler 仍可由外部注入覆盖整个授予动作
+## （M2 适配层接缝保留）；注入时 handler 自理账与同步，本函数直接转交。
 func grant_weapon(id: String) -> void:
 	if weapon_grant_handler.is_valid():
 		weapon_grant_handler.call(id)
 		return
-	_default_grant_weapon(id)
-
-
-func _default_grant_weapon(id: String) -> void:
 	match id:
 		"p17":
+			if not has_pistol:
+				ammo_count += 12  # 第一章配给（设计 3.5 分章账）
 			has_pistol = true
-			ammo_count += 12  # 第一章配给（设计 3.5 分章账）
 		"m870":
+			if not has_shotgun:
+				shotgun_ammo += 4
 			has_shotgun = true
-			shotgun_ammo += 4
+		_:
+			return
+	unarmed = false
+	_sync_weapon_state()
+	_switch_to_weapon(id)
+
+
+## 弹药补给（对齐口径同 _sync_weapon_state：账上加数 → 同步进真枪）。
+## 当前数据表尚无弹药拾取点位（45 发是数据层总账），事件表落点时直调本函数；
+## pickup("pistol_ammo") 无 amount 时按 p17 本体配给同额（12）走。
+func add_pistol_ammo(n: int) -> void:
+	if n <= 0:
+		return
+	ammo_count += n
+	if has_pistol:
+		_sync_weapon_state()
+
+
+func add_shotgun_ammo(n: int) -> void:
+	if n <= 0:
+		return
+	shotgun_ammo += n
+	if has_shotgun:
+		_sync_weapon_state()
+
+
+## 对齐口径（horror 账 ↔ 真枪）：账上发数恒等于真枪 (ammo_in_mag + 全部备匣发数)。
+## 同步方向永远是账 → 枪：授予/补给/抓获回滚改完账后调本函数把枪重写成账面状态——
+## 持有：启用该槽、匣内优先装满、余数按满匣拆备匣；未持有：禁用该槽并清空该枪弹药，
+## 若正持着它则收起视图（禁用位保证它切不回来、打不响）。
+func _sync_weapon_state() -> void:
+	if player == null or not is_instance_valid(player) or player.weapon_mgr == null:
+		return
+	_sync_one_weapon("p17", "pistol", has_pistol, ammo_count)
+	_sync_one_weapon("m870", "shotgun", has_shotgun, shotgun_ammo)
+
+
+func _sync_one_weapon(id: String, kind: String, owned: bool, total_rounds: int) -> void:
+	var wm := player.weapon_mgr
+	var idx := _weapon_index(id)
+	if owned:
+		if idx < 0:
+			idx = wm.grant_weapon(id, [])
+		if idx < 0:
+			return
+		wm.set_slot_enabled(kind, true)
+		var w := wm.weapons[idx]
+		var in_mag := mini(total_rounds, w.data.mag_size)
+		w.ammo_in_mag = in_mag
+		w.mags.clear()
+		var rest := total_rounds - in_mag
+		while rest > 0:
+			var chunk := mini(rest, w.data.mag_size)
+			w.mags.append(chunk)
+			rest -= chunk
+	else:
+		wm.set_slot_enabled(kind, false)
+		if idx >= 0:
+			var w := wm.weapons[idx]
+			w.ammo_in_mag = 0
+			w.mags.clear()
+			if wm.current_index == idx:
+				w.visible = false
+
+
+func _weapon_index(id: String) -> int:
+	if player == null or not is_instance_valid(player) or player.weapon_mgr == null:
+		return -1
+	var wm := player.weapon_mgr
+	for i in wm.weapons.size():
+		if wm.weapons[i].data != null and String(wm.weapons[i].data.id) == id:
+			return i
+	return -1
+
+
+func _switch_to_weapon(id: String) -> void:
+	var idx := _weapon_index(id)
+	if idx >= 0 and player != null and is_instance_valid(player) and player.weapon_mgr != null:
+		player.weapon_mgr._switch_to(idx)
 
 ## 灯光三态（M2 做精）：按组落——全楼系数 + 楼层组系数 + 演播厅红调，
 ## 叠加灯具摆件自发光开关（blackout 熄灭灯板，只剩屏幕类自发光与手电）。
@@ -686,6 +786,7 @@ func apply_caught() -> void:
 	shotgun_ammo = int(checkpoint.get("shotgun_ammo", 0))
 	has_pistol = bool(checkpoint.get("has_pistol", false))
 	has_shotgun = bool(checkpoint.get("has_shotgun", false))
+	_sync_weapon_state()  # 回滚的是账，真枪跟着账一起退回快照状态（M2.5 对齐口径）
 	if player != null and is_instance_valid(player):
 		player.global_position = checkpoint["pos"]
 	current_room = ""

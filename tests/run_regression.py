@@ -65,7 +65,7 @@ SPECS = {
     "classroom_smoke": ("classroom/mission_smoke.tscn", 120, 11, r"\[CLASSROOM-COMPLETE\] checks=(\d+) failures=(\d+)"),
     "tv_station_smoke": ("site_tv_launch_smoke.tscn", 120, 11, r"\[TVSTATION-COMPLETE\] checks=(\d+) failures=(\d+)"),
     "horror_smoke": ("horror/channel_zero_smoke.tscn", 300, 30, r"\[CHANNELZERO-COMPLETE\] checks=(\d+) failures=(\d+)"),
-    "stalker_smoke": ("horror/stalker_smoke.tscn", 180, 17, r"\[STALKER-COMPLETE\] checks=(\d+) failures=(\d+)"),
+    "stalker_smoke": ("horror/stalker_smoke.tscn", 180, 24, r"\[STALKER-COMPLETE\] checks=(\d+) failures=(\d+)"),
     "spec_ops_launch": ("verify_spec_ops_launch.tscn", 600, 54, r"\[SPEC-OPS-LAUNCH\] checks=(\d+) failed=(\d+)"),
     "audit_contract": ("verify_audit_contract.tscn", 90, 28, r"\[AUDIT-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "level_definition": ("verify_level_definition.tscn", 90, 58, r"\[LEVEL-DEFINITION\] checks=(\d+) failed=(\d+)"),

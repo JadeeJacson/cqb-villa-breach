@@ -27,6 +27,67 @@ func add_throwables(kind: String, n: int) -> void:
     elif kind == "frag":
         frag_count += n
 
+
+## 授予入口（与 add_throwables 同形态的增量 API；《零号频道》主线协调，
+## 方案见 docs/CHANNEL-ZERO-M2.md）：把 id 对应槽位的枪按「满匣上膛 +
+## mags 列出的备用匣」发到玩家手里，返回 weapons 下标；id 不在枪表
+## （WeaponData.slot_of < 0）返回 -1 且不改任何现状。
+## 同 id 已在槽：原地重发不换节点——M870/FPS 导演在 setup 时捕获了 Weapon
+## 对象引用，换节点会让导演指着旧枪；异 id：新 Weapon 顶替该槽、旧节点释放
+## （顶替步枪槽不重装配 FpsDirector，导演重装配不在本 API 职责内）。
+func grant_weapon(id: String, mags: Array) -> int:
+    var slot := WeaponData.slot_of(id)
+    if slot < 0 or slot >= weapons.size() or _player == null or vm == null:
+        return -1
+    var existing := weapons[slot]
+    if existing != null and existing.data != null and String(existing.data.id) == id:
+        _issue_ammo(existing, mags)
+        return slot
+    var d := WeaponData.make(id)
+    WeaponData.apply_loadout(d, false, WeaponData.OPTIC_DOT, false)  # 默认附件：无消音/红点/战术手电关
+    var w := Weapon.new()
+    vm.holder.add_child(w)
+    w.setup(_player, _cam, d, vm)
+    _issue_ammo(w, mags)
+    w.visible = slot == current_index
+    weapons[slot] = w
+    if existing != null:
+        existing.queue_free()
+    return slot
+
+
+## 发放弹药口径：上膛一满匣 + mags 逐匣入备弹（每匣钳到 mag_size）。
+func _issue_ammo(w: Weapon, mags: Array) -> void:
+    w.ammo_in_mag = w.data.mag_size
+    w.mags.clear()
+    for m in mags:
+        w.mags.append(clampi(int(m), 0, w.data.mag_size))
+
+
+## 槽位启用位：按 WeaponData.model_kind 分四类（pistol/rifle/shotgun/knife），
+## 默认全开——主线对局从不写这个位，行为与旧版逐字一致（「全开时切枪不变」
+## 由 horror 侧场景断言钉住，见 tests/horror/stalker_smoke.gd）。
+## 禁用语义：切到禁用槽被拒（_switch_to）、持禁用类武器开不了火（_try_shoot）、
+## knife 禁用时 is_knife_equipped() 恒 false——player.gd 的近战分流只认
+## is_knife_equipped 这一个入口，所以 player.gd 不需要改。
+## 未登记的 model_kind（smg/sawed/launcher 等）恒视为启用，不在四类管辖内。
+var _slot_enabled := {"pistol": true, "rifle": true, "shotgun": true, "knife": true}
+
+
+func set_slot_enabled(slot_kind: String, on: bool) -> void:
+    if _slot_enabled.has(slot_kind):
+        _slot_enabled[slot_kind] = on
+
+
+func slot_enabled(slot_kind: String) -> bool:
+    return bool(_slot_enabled.get(slot_kind, true))
+
+
+func _kind_enabled(w: Weapon) -> bool:
+    if w == null or w.data == null:
+        return true
+    return slot_enabled(String(w.data.model_kind))
+
 var weapons: Array[Weapon] = []
 var current_index := 0
 var ads_amount := 0.0            # 0 腰射 .. 1 瞄准（平滑过渡）
@@ -264,6 +325,8 @@ func _try_shoot() -> void:
     var w := weapons[current_index]
     if throwing or switching or _swap_target >= 0:
         return
+    if not _kind_enabled(w):
+        return # 持的是被禁用的槽类（如恐怖模式未授予的枪）：不开火。导演路径也经此入口（fps_director 调 _try_shoot）。
     var spread := lerpf(w.data.spread_hip_deg, w.data.spread_ads_deg, ads_amount)
     # 移动惩罚
     var speed := _player.velocity.length()
@@ -280,6 +343,8 @@ func _try_shoot() -> void:
 func _switch_to(index: int) -> void:
     if throwing or index == current_index or index < 0 or index >= weapons.size():
         return
+    if not _kind_enabled(weapons[index]):
+        return # 槽位被禁用：拒绝切换，且必须赶在导演 try_switch 之前——不惊动状态机。
     if weapons[index].data.model_kind == "knife" and (director == null or not director.has_slot(index)):
         return # Never select an invisible knife after a view import failure.
     if director != null and director.try_switch(index):
@@ -445,7 +510,7 @@ func _end_throw(phase: String, reason := "") -> void:
 
 
 func is_knife_equipped() -> bool:
-    return not weapons.is_empty() and current().data.model_kind == "knife"
+    return slot_enabled("knife") and not weapons.is_empty() and current().data.model_kind == "knife"
 
 func knife_attack() -> void:
     if is_knife_equipped() and director != null and director.is_managed():

@@ -66,13 +66,18 @@ var _spawn_retry_timer: float = 0.0
 ## 预告未到期时 tick 绝不生成——「屏幕先播、7 秒后到」是硬规则。
 var _spawn_pending: bool = false
 var _visual: Node3D
+var _rig: HumanoidRig
 var _face_mat: StandardMaterial3D
+var _hitbox: Area3D
+var _anim_speed: float = 0.0
+var _breath_t: float = 0.0
 
 static var _static_texture: ImageTexture
 
 
 func _ready() -> void:
 	_build_visual()
+	_build_hitbox()
 	visible = false
 
 
@@ -184,6 +189,7 @@ func tick(dt: float) -> void:
 			_flicker_visual()
 			if state_timer <= 0.0:
 				visible = false
+				_reset_visual_fx()
 				state = COOLDOWN
 				state_timer = cooldown_sec
 		COOLDOWN:
@@ -192,6 +198,20 @@ func tick(dt: float) -> void:
 				_to_dormant()
 		_:
 			pass
+	_drive_visual(dt)
+
+
+## 造型驱动（M2.5）：骨架走 HumanoidRig 的运动学（巡猎按实际位移速度摆腿摆臂、
+## 站定时回待机），呼吸微浮叠在造型根上，静电脸的噪点贴图持续滚动（信号不稳感）。
+## 逻辑组测试里 tick 注入时间即可驱动，不依赖真实渲染帧。
+func _drive_visual(dt: float) -> void:
+	if _rig != null:
+		_rig.update(dt, _anim_speed if state == HUNTING else 0.0)
+	if _visual != null and state != DISPERSED:
+		_breath_t += dt
+		_visual.position.y = sin(_breath_t * 1.5) * 0.006
+	if _face_mat != null:
+		_face_mat.uv1_offset.y = fmod(_face_mat.uv1_offset.y - dt * 0.45, 1.0)
 
 
 func _tick_hunting(dt: float) -> void:
@@ -207,7 +227,9 @@ func _tick_hunting(dt: float) -> void:
 	# 照射计时在巡猎中按衰减率回落（不清零）：再次对视时接着累计。
 	if gaze_time > 0.0:
 		gaze_time = maxf(0.0, gaze_time - gaze_decay_rate * dt)
+	var before := global_position
 	_move_along_path(dt)
+	_anim_speed = (global_position - before).length() / dt if dt > 0.0 else 0.0
 
 
 func _tick_frozen(dt: float) -> void:
@@ -282,6 +304,8 @@ func _try_spawn() -> bool:
 	_path_idx = 0
 	_repath_timer = 0.0
 	visible = true
+	if _hitbox != null:
+		_hitbox.monitorable = true
 	state = HUNTING
 	return true
 
@@ -351,8 +375,11 @@ func _disperse() -> void:
 	hits = 0
 	gaze_time = 0.0
 	catch_time = 0.0
+	_anim_speed = 0.0
 	_path = PackedVector3Array()
 	_path_idx = 0
+	if _hitbox != null:
+		_hitbox.monitorable = false  # 消散中不再吃弹（register_hit 本来也按状态拒）
 	state = DISPERSED
 	state_timer = disperse_sec
 	visible = true
@@ -366,9 +393,12 @@ func _to_dormant() -> void:
 	hits = 0
 	gaze_time = 0.0
 	catch_time = 0.0
+	_anim_speed = 0.0
 	state_timer = 0.0
 	_path = PackedVector3Array()
 	_path_idx = 0
+	if _hitbox != null:
+		_hitbox.monitorable = false  # 潜伏期无实体：节点 visible 关不掉物理，必须显式关受击体
 	visible = false
 
 
@@ -405,12 +435,32 @@ func _move_along_path(dt: float) -> void:
 
 
 func _flicker_visual() -> void:
-	# 消散占位表现：0.6 秒内形体明灭，真静电散射效果 M2 做精。
+	# 消散演出（M2.5 升级）：0.6 秒内形体明灭 + 横向撕裂（造型根正弦位移/拉伸，
+	# 进程越深撕得越开）+ 静电脸增亮蔓延，最后整副形体熄灭进冷却。
+	var k := 1.0 - clampf(state_timer / maxf(disperse_sec, 0.01), 0.0, 1.0)
 	visible = int(state_timer * 18.0) % 2 == 0
+	if _visual != null:
+		_visual.position.x = sin(state_timer * 80.0) * 0.05 * (0.3 + k)
+		_visual.scale = Vector3(1.0 + 0.3 * k * absf(sin(state_timer * 55.0)), 1.0 - 0.15 * k, 1.0)
+	if _face_mat != null:
+		_face_mat.emission_energy_multiplier = 0.7 + 2.0 * k
+
+
+## 消散演出收尾：造型根变换与脸部亮度还原，别把撕裂姿态带进下一次生成。
+func _reset_visual_fx() -> void:
+	if _visual != null:
+		_visual.position = Vector3.ZERO
+		_visual.scale = Vector3.ONE
+	if _face_mat != null:
+		_face_mat.emission_energy_multiplier = 0.7
 
 
 # ============================================================
-#  视觉（M1 程序化占位，造型终稿 M2）：深色西装人形 1.9m + 静电脸
+#  视觉（M2.5 造型做精）：复用主线 HumanoidRig 关节人形（与嫌犯/人质同源，
+#  动画走 rig.update 的运动学摆动，不接 Enemy 的战斗姿态）——深色西装材质
+#  分层（外套/胸口层/衬衫领口/领带/苍白手脸/黑发/皮鞋）+ 比例微错（纵拉 7%、
+#  横收 6%，约 1.9m 高，还是个人，但比例悄悄不对）+ 静电噪点脸（贴图持续
+#  滚动 = 信号不稳）。M1 的整盒占位至此退役。
 # ============================================================
 
 func _build_visual() -> void:
@@ -418,19 +468,47 @@ func _build_visual() -> void:
 	_visual.name = "Body"
 	add_child(_visual)
 	var suit := StandardMaterial3D.new()
-	suit.albedo_color = Color(0.07, 0.07, 0.09)
-	suit.roughness = 0.9
-	var dark := StandardMaterial3D.new()
-	dark.albedo_color = Color(0.04, 0.04, 0.05)
-	dark.roughness = 0.95
-	_part(suit, Vector3(0.16, 0.9, 0.2), Vector3(-0.1, 0.45, 0))   # 左腿
-	_part(suit, Vector3(0.16, 0.9, 0.2), Vector3(0.1, 0.45, 0))    # 右腿
-	_part(suit, Vector3(0.46, 0.65, 0.26), Vector3(0, 1.225, 0))   # 躯干（西装）
-	_part(suit, Vector3(0.11, 0.62, 0.14), Vector3(-0.3, 1.22, 0)) # 左臂
-	_part(suit, Vector3(0.11, 0.62, 0.14), Vector3(0.3, 1.22, 0))  # 右臂
-	_part(dark, Vector3(0.24, 0.33, 0.26), Vector3(0, 1.735, 0))   # 头
+	suit.albedo_color = Color(0.055, 0.055, 0.075)
+	suit.roughness = 0.88
+	var suit_light := StandardMaterial3D.new()  # 胸口层：比外套浅半档，西装分层
+	suit_light.albedo_color = Color(0.10, 0.10, 0.12)
+	suit_light.roughness = 0.8
+	var pale := StandardMaterial3D.new()  # 手与头：不自然的灰白，像面具也像信号过曝
+	pale.albedo_color = Color(0.42, 0.41, 0.42)
+	pale.roughness = 0.6
+	var hair := StandardMaterial3D.new()
+	hair.albedo_color = Color(0.03, 0.03, 0.035)
+	hair.roughness = 0.95
+	var boots := StandardMaterial3D.new()
+	boots.albedo_color = Color(0.04, 0.04, 0.05)
+	boots.roughness = 0.45
+	_rig = HumanoidRig.new()
+	_rig.name = "Rig"
+	_visual.add_child(_rig)
+	_rig.build({"cloth": suit, "pants": suit, "skin": pale, "vest": suit_light, "helmet": hair, "boots": boots, "eyes": pale})
+	# 不对劲的比例：整副骨架纵向拉长、横向收窄，走近了才察觉。
+	_rig.scale = Vector3(0.94, 1.07, 0.94)
+	# 姿势不用 rig 自带的 POSE_RELAXED（那是持枪者的放松姿：右小臂弯起 82°
+	# 像端着不存在的枪）——主播双臂垂落、只留一点点僵硬的弯折，站着像在等直播。
+	_rig.set_pose({
+		"UpperArm_L": [6.0, 0.0, 7.0], "LowerArm_L": [7.0, 0.0, 0.0],
+		"UpperArm_R": [6.0, 0.0, -7.0], "LowerArm_R": [7.0, 0.0, 0.0],
+		"Chest": [3.0, 0.0, 0.0], "Head": [-2.0, 0.0, 0.0],
+	})
+	# 领口一截衬衫 + 领带：挂 Chest 关节正前方，随骨架一起动。
+	var chest := _rig.joint("Chest")
+	if chest != null:
+		var shirt := StandardMaterial3D.new()
+		shirt.albedo_color = Color(0.62, 0.63, 0.66)
+		shirt.roughness = 0.9
+		_rig_part(chest, shirt, Vector3(0.10, 0.24, 0.012), Vector3(0, 0.10, -0.158))
+		var tie := StandardMaterial3D.new()
+		tie.albedo_color = Color(0.16, 0.02, 0.03)
+		tie.roughness = 0.85
+		_rig_part(chest, tie, Vector3(0.045, 0.20, 0.014), Vector3(0, 0.08, -0.166))
 	_face_mat = StandardMaterial3D.new()
 	_face_mat.albedo_texture = _face_texture()
+	# uv 滚动靠材质默认的 texture_repeat 开启（4.7 实测默认 true），不另设。
 	_face_mat.emission_enabled = true
 	_face_mat.emission = Color(0.75, 0.8, 0.85)
 	_face_mat.emission_energy_multiplier = 0.7
@@ -438,35 +516,68 @@ func _build_visual() -> void:
 	var face := MeshInstance3D.new()
 	face.name = "FaceStatic"
 	var quad := QuadMesh.new()
-	quad.size = Vector2(0.18, 0.24)
+	quad.size = Vector2(0.20, 0.26)
 	quad.material = _face_mat
 	face.mesh = quad
-	face.position = Vector3(0, 1.75, -0.136)
+	# 挂 Head 关节：头颅方块在关节局部 (0,0.13,0)、前脸 z=-0.17，贴面略出 6mm。
+	face.position = Vector3(0, 0.13, -0.176)
 	face.rotation_degrees.y = 180.0
-	_visual.add_child(face)
+	var head := _rig.joint("Head")
+	if head != null:
+		head.add_child(face)
+	else:
+		face.position = Vector3(0, 1.72, -0.176)
+		_visual.add_child(face)
 
 
-func _part(mat: Material, size: Vector3, pos: Vector3) -> MeshInstance3D:
+func _rig_part(parent: Node, mat: Material, size: Vector3, pos: Vector3) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	var box := BoxMesh.new()
 	box.size = size
 	box.material = mat
 	mi.mesh = box
 	mi.position = pos
-	_visual.add_child(mi)
+	parent.add_child(mi)
 	return mi
 
 
+## 受击体（M2.5 命中接线）：一块与身体对齐的 Area3D，走主线分部位判定同层
+## （Hitboxes.LAYER=32，Weapon 的弹道射线 collide_with_areas 命中它后按 meta
+## 「target」认人——apply_hit_on_person 对非 Enemy/Hostage 不结算伤害，弹丸
+## 停在体表，落点经 EventBus.shot_landed 由 mode 归因成 register_hit）。
+## mask=0 不主动探测；monitorable 只在巡猎/凝滞开——Node3D 的 visible 关不掉
+## 物理，潜伏/消散期必须显式关，否则能隔空打中不存在的主播。
+func _build_hitbox() -> void:
+	_hitbox = Area3D.new()
+	_hitbox.name = "Hitbox"
+	_hitbox.collision_layer = Hitboxes.LAYER
+	_hitbox.collision_mask = 0
+	_hitbox.monitoring = false
+	_hitbox.monitorable = false
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.56, 1.95, 0.36)
+	shape.shape = box
+	shape.position = Vector3(0, 0.98, 0)
+	_hitbox.add_child(shape)
+	_hitbox.set_meta("target", self)
+	_hitbox.set_meta("body_part", Hitboxes.TORSO)
+	add_child(_hitbox)
+
+
 ## 静电噪点贴图：固定种子程序生成（不消耗全局 RNG 流），全场共用一份。
+## 横行条纹压暗是信号质感：每 5 行一条暗带，滚动起来像老电视的行扫描。
 static func _face_texture() -> ImageTexture:
 	if _static_texture != null:
 		return _static_texture
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 20261105
-	var img := Image.create(32, 40, false, Image.FORMAT_L8)
-	for y in 40:
-		for x in 32:
+	var img := Image.create(48, 56, false, Image.FORMAT_L8)
+	for y in 56:
+		for x in 48:
 			var v := rng.randf()
+			if y % 5 == 4:
+				v *= 0.45
 			img.set_pixel(x, y, Color(v, v, v))
 	_static_texture = ImageTexture.create_from_image(img)
 	return _static_texture

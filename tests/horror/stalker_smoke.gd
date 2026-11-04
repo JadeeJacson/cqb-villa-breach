@@ -124,6 +124,16 @@ func _reset_fake_player() -> void:
 	_look = true
 	_flash = true
 
+## 把真玩家的视角对正目标点：Player 的朝向由 _yaw/_pitch 在物理帧里落到
+## 本体/相机（player.gd:857-858），测试直接写这两个量再等帧生效。
+func _aim_player_at(p: Player, target: Vector3) -> void:
+	var eye := p.global_position + Vector3(0, 1.6, 0)
+	var d := target - eye
+	p.set("_yaw", atan2(-d.x, -d.z))
+	p.set("_pitch", asin(clampf(d.y / maxf(d.length(), 0.01), -1.0, 1.0)))
+	p.set("_recoil_yaw", 0.0)
+	p.set("_recoil_pitch", 0.0)
+
 func _ready() -> void:
 	seed(20261105)
 	_data = _load_json(DATA_PATH)
@@ -324,6 +334,125 @@ func _ready() -> void:
 		and mode.caught_count >= 1 and mode.caught_overlay_alpha > 0.3,
 		{"player_back": player_back, "ammo": mode.ammo_count, "rolled_back": not mode.progression.is_achieved("power_f2_main"),
 			"stalker": mode.stalker.state, "caught": mode.caught_count, "overlay": mode.caught_overlay_alpha})
+
+	# ---------- M2.5 真授予 / 槽位禁用 / 命中接线（场景组续） ----------
+	var wm = mode.player.weapon_mgr if mode.player != null else null
+	var ammo_before: int = mode.ammo_count
+	# ㉑ 无枪期：四类槽位全禁用，切枪（霰弹槽/刀槽）全拒，刀不算装备
+	var all_disabled: bool = wm != null and not wm.slot_enabled("pistol") and not wm.slot_enabled("rifle") \
+		and not wm.slot_enabled("shotgun") and not wm.slot_enabled("knife")
+	var idx_start: int = wm.current_index if wm != null else -1
+	if wm != null:
+		wm._switch_to(1)
+		wm._switch_to(3)
+	check("m25_unarmed_slots_disabled_switch_rejected", all_disabled and wm != null \
+		and wm.current_index == idx_start and not wm.is_knife_equipped(),
+		{"all_disabled": all_disabled, "current": wm.current_index if wm != null else -1, "knife_eq": wm.is_knife_equipped() if wm != null else null})
+	# ㉒ pickup p17 → 真授予：槽 2 出现真 p17、pistol 槽启用、切到手枪、
+	#    horror 账与真枪发数对齐（账 = 匣内 + 备匣总数）
+	mode.pickup("p17")
+	var p17_idx: int = mode._weapon_index("p17")
+	var equip_waited := 0
+	while wm != null and p17_idx >= 0 and wm.current_index != p17_idx and equip_waited < 300:
+		await get_tree().physics_frame
+		equip_waited += 1
+	var p17_rounds := -1
+	if wm != null and p17_idx >= 0:
+		p17_rounds = wm.weapons[p17_idx].ammo_in_mag + wm.weapons[p17_idx].reserve_rounds()
+	check("m25_p17_real_grant_and_equip", mode.has_pistol and p17_idx == 2 and wm != null \
+		and wm.slot_enabled("pistol") and wm.current_index == p17_idx \
+		and mode.ammo_count == ammo_before + 12 and p17_rounds == mode.ammo_count,
+		{"idx": p17_idx, "current": wm.current_index if wm != null else -1, "waited": equip_waited,
+			"account": mode.ammo_count, "gun_rounds": p17_rounds})
+	# ㉓ 持手枪时步枪槽仍禁用（切 0 被拒）；补给对齐：账 +15 后真枪同步 +15
+	if wm != null:
+		wm._switch_to(0)
+	mode.add_pistol_ammo(15)
+	var p17_rounds2 := -1
+	if wm != null and p17_idx >= 0:
+		p17_rounds2 = wm.weapons[p17_idx].ammo_in_mag + wm.weapons[p17_idx].reserve_rounds()
+	check("m25_rifle_still_disabled_and_ammo_sync", wm != null and wm.current_index == p17_idx \
+		and mode.ammo_count == ammo_before + 27 and p17_rounds2 == mode.ammo_count,
+		{"current": wm.current_index if wm != null else -1, "account": mode.ammo_count, "gun_rounds": p17_rounds2})
+	# ㉔ 命中接线：玩家进 1F 走廊（22m 直道、射界无遮挡——街道口径实测会被
+	#    建筑立面挡枪，见结账）、主播真实预告生成后摆到正前方 2.5m，走真开火
+	#    路径（WeaponManager._try_shoot → Weapon 真弹道 → 落点归因 register_hit）
+	mode.player.global_position = Vector3(28.0, 0.05, 13.75)
+	mode.player.velocity = Vector3.ZERO
+	mode.player.flashlight_on = true
+	var herald25: bool = mode.debug_force_herald("corridor1")
+	var hunt25 := 0
+	while mode.stalker != null and mode.stalker.state != HorrorStalker.HUNTING and hunt25 < 1500:
+		await get_tree().physics_frame
+		hunt25 += 1
+	var st25: HorrorStalker = mode.stalker
+	var anchor25 := Vector3(25.5, 0.0, 13.75)
+	if st25 != null:
+		st25.global_position = anchor25
+		st25.rotation.y = -PI / 2.0
+	_aim_player_at(mode.player, anchor25 + Vector3(0, 1.1, 0))
+	for i in 3:
+		await get_tree().physics_frame
+	if wm != null:
+		wm._try_shoot()
+	var hits_after_one: int = st25.hits if st25 != null else -99
+	# 反证：背对主播（朝 +X 走廊另一头）开一发，落点远离主播身体圆柱，不计数
+	_aim_player_at(mode.player, mode.player.global_position + Vector3(6.0, 1.0, 0))
+	for i in 20:
+		await get_tree().physics_frame
+	if wm != null:
+		wm._try_shoot()
+	var hits_after_back: int = st25.hits if st25 != null else -99
+	check("m25_real_fire_hits_stalker_backfire_no_count", herald25 and st25 != null \
+		and hits_after_one == 1 and hits_after_back == 1,
+		{"herald": herald25, "hunt_waited": hunt25, "after_one": hits_after_one, "after_back": hits_after_back,
+			"state": st25.state if st25 != null else "null"})
+	# ㉕ 正面再两发（每发前重摆位/重瞄准，等开火冷却）：第 3 发走消散
+	for shot in 2:
+		if st25 != null:
+			st25.global_position = anchor25
+			st25.rotation.y = -PI / 2.0
+		_aim_player_at(mode.player, anchor25 + Vector3(0, 1.1, 0))
+		for i in 20:
+			await get_tree().physics_frame
+		if wm != null:
+			wm._try_shoot()
+	check("m25_three_real_hits_disperse", st25 != null and st25.state == HorrorStalker.DISPERSED,
+		{"state": st25.state if st25 != null else "null", "hits_reset": st25.hits if st25 != null else -99})
+	# ㉖ pickup m870 → 真授予：槽 1 真霰弹、shotgun 槽启用、切到霰弹、账=枪 4 发
+	mode.pickup("m870")
+	var m870_idx: int = mode._weapon_index("m870")
+	var equip2_waited := 0
+	while wm != null and m870_idx >= 0 and wm.current_index != m870_idx and equip2_waited < 300:
+		await get_tree().physics_frame
+		equip2_waited += 1
+	var m870_rounds := -1
+	if wm != null and m870_idx >= 0:
+		m870_rounds = wm.weapons[m870_idx].ammo_in_mag + wm.weapons[m870_idx].reserve_rounds()
+	check("m25_m870_real_grant_and_equip", mode.has_shotgun and m870_idx == 1 and wm != null \
+		and wm.slot_enabled("shotgun") and wm.current_index == m870_idx \
+		and mode.shotgun_ammo == 4 and m870_rounds == 4,
+		{"idx": m870_idx, "current": wm.current_index if wm != null else -1, "waited": equip2_waited,
+			"account": mode.shotgun_ammo, "gun_rounds": m870_rounds})
+	# ㉗ 主线默认行为不变（全开 = 出厂语义）：切枪恢复可用；grant 非法 id
+	#    返回 -1 且 weapons 不变（默认全开时 _switch_to 行为与旧版一致的钉子）
+	var default_ok := false
+	var bad_grant := -99
+	var size_before := -1
+	if wm != null:
+		for kind in ["pistol", "rifle", "shotgun", "knife"]:
+			wm.set_slot_enabled(kind, true)
+		size_before = wm.weapons.size()
+		bad_grant = wm.grant_weapon("no_such_gun", [])
+		wm._switch_to(0)
+		var back_waited := 0
+		while wm.current_index != 0 and back_waited < 300:
+			await get_tree().physics_frame
+			back_waited += 1
+		default_ok = bad_grant == -1 and wm.weapons.size() == size_before and wm.current_index == 0
+	check("m25_mainline_default_switch_and_grant_guard", default_ok,
+		{"bad_grant": bad_grant, "size_before": size_before, "size_after": wm.weapons.size() if wm != null else -1,
+			"current": wm.current_index if wm != null else -1})
 
 	# ---------- 收尾 ----------
 	var failures := checks.filter(func(x): return not x.ok).size()
