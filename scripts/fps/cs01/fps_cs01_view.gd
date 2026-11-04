@@ -4,8 +4,10 @@ extends Node3D
 const Asset = preload("res://scripts/weapons/labs/cs01_candidate_asset.gd")
 const IK = preload("res://scripts/characters/ak_integration/ak_contact_ik.gd")
 const Hands = preload("res://scripts/fps/ak/fps_hand_pose.gd")
-const Materials = preload("res://scripts/fps/ak/fps_v4_materials.gd")
 const Refiner = preload("res://scripts/fps/ak/fps_v4_refiner.gd")
+const ArmMaterials = preload("res://scripts/fps/arms/fps_arm_materials.gd")
+const ArmShape = preload("res://scripts/fps/arms/fps_arm_shape.gd")
+const ArmSleeveSkin = preload("res://scripts/fps/arms/fps_arm_sleeve_skin.gd")
 const HandAction = preload("res://scripts/fps/ak/fps_hand_action.gd")
 const Profile = preload("res://scripts/fps/cs01/fps_cs01_profile.gd")
 const Cs01Timeline = preload("res://scripts/fps/cs01/fps_cs01_reload_timeline.gd")
@@ -13,6 +15,10 @@ const A = preload("res://scripts/fps/core/fps_state_machine.gd").Action
 const Frame = preload("res://scripts/fps/core/fps_view_frame.gd")
 var arms: Node3D
 var arms_rest: Vector3
+## 材质精修推广：DQ 袖子蒙皮驱动 + 加粗/指甲掩码报告（结账与诊断读取）。
+var sleeve_skin = null
+var arm_shape_report := {}
+var nail_report := {}
 var skeleton: Skeleton3D
 var animation: AnimationPlayer
 var weapon: Node3D
@@ -98,8 +104,15 @@ func _ready() -> void:
     arms_rest = arms.position
     shapes = Hands.load_shapes(folder+"grip_shapes.json")
     if use_v4:
-        Materials.apply(arms)
+        ArmMaterials.apply(arms)
         Refiner.refine(arms,skeleton)
+        var sleeves := arms.find_child("FPS_Sleeves", true, false) as MeshInstance3D
+        arm_shape_report = ArmShape.thicken(sleeves)
+        nail_report = ArmMaterials.mark_nails(arms.find_child("FPS_Gloves", true, false) as MeshInstance3D)
+        sleeve_skin = ArmSleeveSkin.new()
+        if not sleeve_skin.setup(sleeves, skeleton):
+            failure = "CS01 sleeve DQ skin setup failed"
+            push_error(failure); return
     var result := Asset.instantiate_checked("cs01",Asset.BASE,{"optic":optic_id})
     if result.root == null:
         failure = str(result.failures); push_error(failure); return
@@ -318,5 +331,6 @@ func sample(value: float) -> void:
             if not solver_failures.has(label): solver_failures.append(label)
         else: Hands.distribute_twist(skeleton,side,goal.basis)
         contact_error[side] = IK.world(skeleton,skeleton.find_bone("wrist."+side)).origin.distance_to(goal.origin)
+    if sleeve_skin != null: sleeve_skin.update()
     if optic != null and camera != null:
         optic.camera = camera; optic.update_optic()
