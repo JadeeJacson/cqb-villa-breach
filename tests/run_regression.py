@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Godot 4.7.2 验收入口；退出码、完成标记、样本、引擎报错四重守门。
 
-默认只跑快速四件套：compile + ui + foundation + mission_launch（日常门禁）。
+默认只跑快速六件套：compile + ui + foundation + mission_launch +
+classroom_smoke + tv_station_smoke（日常门禁，两张 spec 图各一份真开局冒烟）。
 完整回归用 --all（含 legacy 几何 fixtures 与威慑仪器，发布前用），
 或 --suites 挑单套件；探索性地图审计需 --suites map_audit，它只检验仪器
 完成情况，map_acceptance 始终是 not_assessed。日志与存档均在工程外。
@@ -116,7 +117,8 @@ def compatibility_flags_for(name: str, requested: str = "auto") -> list[str]:
         flags.append("--legacy-depot")
     return flags
 
-DEFAULT_SUITES = ["compile", "ui", "foundation", "mission_launch", "classroom_smoke"]
+DEFAULT_SUITES = ["compile", "ui", "foundation", "mission_launch", "classroom_smoke",
+                  "tv_station_smoke"]
 AUDIT_CATEGORIES = ("doors", "threshold", "navfit", "islands", "anchors", "cover", "holes", "edges", "overlap", "swing")
 ENGINE_ERROR = re.compile(r"SCRIPT ERROR|Parse Error|Compile Error|(?:^|\n)ERROR:")
 
