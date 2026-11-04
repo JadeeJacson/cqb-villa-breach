@@ -83,6 +83,12 @@ func advance(dt: float) -> Array:
 	return _public_items(due_items)
 
 
+## 清空未到期队列（存档恢复时用：检查点强制补发旧章事件会顺带提交旧预告，
+## 恢复完成后这些「过去的意图」不应再排队等着生成）。
+func clear_pending() -> void:
+	_queue.clear()
+
+
 ## 未到期队列快照 [{room, payload, due}]，顺序同 advance 的交付序。
 func pending() -> Array:
 	var items: Array = _queue.duplicate()

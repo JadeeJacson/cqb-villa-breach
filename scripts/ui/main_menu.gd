@@ -285,6 +285,11 @@ func _build_title() -> void:
     # 生涯一行（原在左卡摘要里，四行选择卡装不下，挪到标题下居中）
     _career_line = _row(box, "", Ui.S_TINY, Color(0.50, 0.52, 0.42))
     _career_line.name = "L:生涯"
+    # 《零号频道》通关角标（M3，只读）：读本模式独立存档的 ending 字段，
+    # 无通关记录就不占这一行；与主线生涯/存档互不相干。
+    var cz_ending := HorrorSave.ending_of(HorrorSave.read_save())
+    if cz_ending != "":
+        _row(box, "零号频道 · 已通关 · 结局：" + ("断电" if cz_ending == "cut" else "播出"), Ui.S_TINY, Ui.GOLD)
 
 
 func _build_menu() -> void:
@@ -299,13 +304,44 @@ func _build_menu() -> void:
         GameState.with_buddy = true
         start_requested.emit(false))
     _btn(box, "每 日 挑 战", func() -> void: start_requested.emit(true))
-    # 《零号频道》独立模式入口（2026-11-05 M2）：新增按钮进独立场景，不改默认
-    # 出击配置/存档；horror 场景内 Esc 走它自己的返回路径回本菜单。
-    var cz := _btn(box, "零 号 频 道 · 深夜电视台", func() -> void: channel_zero_requested.emit())
+    # 《零号频道》独立模式入口（2026-11-05 M2；M3 加继续语义）：新增按钮进
+    # 独立场景，不改默认出击配置/存档；horror 场景内 Esc 走它自己的返回路径。
+    # M3：本模式独立存档（HorrorSave，user://channel_zero_save.json）里有
+    # 进行中快照时，按钮变「继续·第X章」，按下时先立一次性继续意图
+    # （mode 启动时消费它才恢复，平时跑场景不受旧档影响）；通关角标在
+    # 标题区只读展示（_build_title），本列版式与按钮数不动。
+    var cz_progress := HorrorSave.progress_of(HorrorSave.read_save())
+    var cz_text := "零 号 频 道 · 深夜电视台"
+    if not cz_progress.is_empty():
+        cz_text = _cz_spaced("零号频道·继续·" + _cz_chapter_title(String(cz_progress.get("chapter", ""))))
+    var cz := _btn(box, cz_text, func() -> void:
+        if not HorrorSave.progress_of(HorrorSave.read_save()).is_empty():
+            HorrorSave.request_continue()
+        channel_zero_requested.emit())
     cz.tooltip_text = "单楼恐怖线性 · 独立模式（WIP）"
     _spacer(box, 6)
     var quit := _btn(box, "退 出", func() -> void: quit_requested.emit())
     quit.add_theme_font_size_override("font_size", Ui.S_BODY)
+
+
+## 《零号频道》继续按钮的章名：从 horror 数据表读章标题（菜单不硬编码剧情）。
+func _cz_chapter_title(chapter_id: String) -> String:
+    var text := FileAccess.get_file_as_string("res://data/horror/channel_zero.json")
+    if not text.is_empty():
+        var parsed: Variant = JSON.parse_string(text)
+        if parsed is Dictionary:
+            for row in (parsed as Dictionary).get("chapters", []):
+                if row is Dictionary and String(row.get("id", "")) == chapter_id:
+                    return String(row.get("title", chapter_id))
+    return chapter_id
+
+
+## 与既有按钮一致的字距排版（逐字空格）。
+func _cz_spaced(s: String) -> String:
+    var parts: Array = []
+    for ch in s:
+        parts.append(ch)
+    return " ".join(parts)
 
 
 # ============================================================

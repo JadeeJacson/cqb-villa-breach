@@ -37,11 +37,19 @@ func achieved() -> Array:
 
 
 ## 门是否解锁：未知 gate 一律 false（不刷错误日志）。
-## act4_lock 的门在 act4 模式下优先于 initially_unlocked 与 requires 强制锁闭。
+## act4_lock 的门在 act4 模式下优先于 initially_unlocked 与 requires 强制锁闭；
+## 例外（M3 act4 反转表）：带 requires_act4 的门在 act4 下改按该表求值——
+## act4_lock 退化为「默认反锁」，表内条件达成即反转开门（如 gate_server：
+## 正篇靠电力开，act4 里要先切断总控才开——同一张表正反两用）。
 func gate_unlocked(gate_id: String) -> bool:
 	if not _gates.has(gate_id):
 		return false
 	var gate: Dictionary = _gates[gate_id]
+	if _act4 and gate.has("requires_act4"):
+		for req in gate.get("requires_act4", []):
+			if not is_achieved(str(req)):
+				return false
+		return true
 	if _act4 and bool(gate.get("act4_lock", false)):
 		return false
 	if bool(gate.get("initially_unlocked", false)):

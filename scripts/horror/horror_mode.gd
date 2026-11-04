@@ -44,6 +44,24 @@ var caught_overlay_alpha: float = 0.0
 ## 真交互（M2 第一批）：准星指向的交互点与屏幕提示。
 var prompt_text: String = ""
 var prompt_visible: bool = false
+## 当前章节（M3）：由导演已完成章节推导，只进不退；存档/章门槛/继续文案共用。
+var current_chapter: String = "prologue"
+## 结局（M3）："" 未通关 / "cut" 切断 / "carry" 播出。落盘见 HorrorSave。
+var ending: String = ""
+## 结局后主播永不再生（cut 的「消散永不再生」在 carry 侧同样成立：
+## 它已在演播厅坐下，不再巡猎）。
+var stalker_banned: bool = false
+## 镜面人影（M3）：化妆间镜面摆件短暂换静电人影贴图的计时状态。
+var mirror_figure_on: bool = false
+
+var _chapter_order: Array = []
+var _save_rooms: Array = []
+var _lighting_lock: bool = false
+var _figures: Dictionary = {}
+var _mannequin_count: int = 0
+var _mirror_meshes: Array = []
+var _mirror_mat: StandardMaterial3D
+var _mirror_timer: float = 0.0
 
 var _data: Dictionary = {}
 var _claimed_heralds: Array = []
@@ -77,6 +95,10 @@ func _setup() -> void:
 		director = HorrorDirector.new(data, progression, screens)
 		director.action_sink = Callable(self, "_on_director_action")
 		_interactables = data.get("interactables", [])
+		_save_rooms = data.get("save_rooms", [])
+		for row in data.get("chapters", []):
+			if row is Dictionary:
+				_chapter_order.append(String(row.get("id", "")))
 	var initialized: Dictionary = await Builder.initialize(self)
 	if not bool(initialized.get("ok", false)):
 		build_error = String(initialized.get("error", "builder_failed"))
@@ -88,9 +110,19 @@ func _setup() -> void:
 	_apply_unarmed_start()
 	_setup_stalker(data)
 	_setup_fixtures()
+	_setup_mirrors()
 	_setup_hero_cards()
 	_setup_ui()
-	capture_checkpoint("street")
+	# 存档恢复（M3）：只有主菜单立过「继续」一次性意图时才读盘恢复；
+	# 直接跑场景/测试一律新开局，不被旧存档污染。
+	var restored := false
+	if HorrorSave.consume_continue_request():
+		var prog := HorrorSave.progress_of(HorrorSave.read_save())
+		if not prog.is_empty():
+			_restore_progress(prog)
+			restored = true
+	if not restored:
+		capture_checkpoint("street")
 	level_ready = true
 	print("[CHANNELZERO] level ready, entry=", player.position)
 
@@ -233,7 +265,7 @@ func _floor_of_room(room: String) -> String:
 ## figure=="player_self"（ev_p_midnight）是玩家自己的未来影像，不生成实体。
 ## 主播自己 start_herald 的预告带 stalker 标记，已是 HERALDED，不重复认领。
 func _claim_director_heralds() -> void:
-	if screens == null or stalker == null:
+	if screens == null or stalker == null or stalker_banned:
 		return
 	for item in screens.pending():
 		if not (item is Dictionary):
@@ -241,7 +273,9 @@ func _claim_director_heralds() -> void:
 		var payload: Variant = item.get("payload", {})
 		if not (payload is Dictionary) or String(payload.get("figure", "")) != "anchor":
 			continue
-		if payload.has("stalker"):
+		if payload.has("stalker") or bool(payload.get("fake", false)):
+			# stalker 标记 = 主播自提的预告，不重复认领；fake = 假预告（信号撒谎，
+			# 设计第三章规则 3）：照常在屏幕上播，但主播永不认领、到期不生成。
 			continue
 		var sig := String(item.get("room", "")) + "|" + str(float(item.get("due", 0.0)))
 		if _claimed_heralds.has(sig):
@@ -275,12 +309,15 @@ func _physics_process(delta: float) -> void:
 	if room != "" and room != current_room:
 		current_room = room
 		director.enter_room(room)
-		# 存档点（设计 3.5）：进楼梯间即刷新快照——楼梯间是主播禁区，天然安全点。
-		if room.begins_with("stairwell") and String(checkpoint.get("room", "")) != room:
+		# 存档点（设计 3.5）：楼梯间（主播禁区，天然安全点）+ 数据 save_rooms
+		# 指定的休息点（M3：编务办公室=3F 章中第二存档点），进点即刷新快照。
+		if (room.begins_with("stairwell") or _save_rooms.has(room)) and String(checkpoint.get("room", "")) != room:
 			capture_checkpoint(room)
 	elif room == "" and current_room != "":
 		# 楼层判定落空（楼梯中段等）时不清空，避免在边界反复重触发。
 		pass
+	_track_chapter()
+	_update_figures()
 	_update_interact_prompt()
 	update_hero_cards()
 	_claim_director_heralds()
@@ -441,6 +478,8 @@ func _switch_to_weapon(id: String) -> void:
 ## 叠加灯具摆件自发光开关（blackout 熄灭灯板，只剩屏幕类自发光与手电）。
 ## 系数乘在每盏灯的初始能量/颜色上（首次调用时逐灯记录，防重复相乘/叠色）。
 func apply_lighting_state(state: String) -> void:
+	if _lighting_lock:
+		return  # 结局收束后灯光定格（cut 的全楼断电 / carry 的全楼直播），不再响应事件
 	lighting_state = state
 	for light in _collect_lights(self):
 		var key: int = light.get_instance_id()
@@ -476,21 +515,110 @@ func _collect_lights(node: Node) -> Array:
 		out.append_array(_collect_lights(child))
 	return out
 
+func _show_subtitle(text: String) -> void:
+	last_subtitle = text
+	if _subtitle_label != null:
+		_subtitle_label.text = text
+	print("[CHANNELZERO] ", text)
+
+
 func _on_director_action(action: Dictionary, _event_id: String) -> void:
 	match String(action.get("type", "")):
 		"subtitle":
-			last_subtitle = String(action.get("text", ""))
-			if _subtitle_label != null:
-				_subtitle_label.text = last_subtitle
-			print("[CHANNELZERO] ", last_subtitle)
+			_show_subtitle(String(action.get("text", "")))
 		"lighting":
 			apply_lighting_state(String(action.get("state", "normal")))
 		"sound":
 			print("[CHANNELZERO] sound: ", String(action.get("id", "")))
 		"spawn_shadow":
-			print("[CHANNELZERO] spawn_shadow: ", String(action.get("room", "")))
+			_spawn_shadow_figure(action)
+		"mirror_figure":
+			show_mirror_figure()
+		"act4_start":
+			_enter_act4()
+		"recap_subtitle":
+			_show_subtitle(_recap_text())
+		"final_stand":
+			_spawn_figure("final_stand", "roof", "standing", "final")
+		"ending":
+			_apply_ending(String(action.get("id", "")))
 		_:
 			print("[CHANNELZERO] action: ", action)
+
+
+## 第四章开场（ev_c4_start）：进程表切 act4 模式 + 环境重排。
+func _enter_act4() -> void:
+	if progression != null:
+		progression.set_act4_mode(true)
+	_apply_act4_environment()
+	print("[CHANNELZERO] act4: 节目接管电力")
+
+
+## act4 环境（存档恢复到 act4 时同样走这里，保证读档与直达同态）：
+## 屏幕全黑只剩英雄屏 ●REC（设计第四章：不再预告）；主播冷却取难度表
+## 全档下限（无预告的下行用更密的遭遇补节奏，meta 口径见数据注释）。
+func _apply_act4_environment() -> void:
+	if screens != null:
+		screens.set_all("off")
+		for row in _data.get("screens", []):
+			if row is Dictionary and String(row.get("tier", "")) == "hero":
+				screens.set_screen(String(row.get("id", "")), "rec")
+	if stalker != null:
+		var tiers: Dictionary = (_data.get("meta", {}) as Dictionary).get("stalker_cooldown_sec", {})
+		var floor_sec := -1.0
+		for k in tiers.keys():
+			var v := float(tiers[k])
+			if floor_sec < 0.0 or v < floor_sec:
+				floor_sec = v
+		if floor_sec > 0.0:
+			stalker.cooldown_sec = floor_sec
+
+
+## 演播厅回访的动线回顾（ev_c4_studio）：字幕文本不在数据里写死，
+## 按进程真值拼玩家真实走过的关键站——预告过你的节目，现在复述你。
+func _recap_text() -> String:
+	var marks := [["power_f1_main", "复电"], ["tape_guard_log", "值班日志"], ["power_f2_main", "二楼合闸"],
+		["tape_hdd", "导播间硬盘"], ["tape_mother", "母带"], ["power_f3_main", "机房重启"], ["tape_image", "镜像盘"]]
+	var stops: Array = []
+	for pair in marks:
+		if progression != null and progression.is_achieved(String(pair[0])):
+			stops.append(String(pair[1]))
+	if stops.is_empty():
+		return "提词器滚动着今晚的节目单。嘉宾栏，还是空的。"
+	return "提词器滚动着你今晚的动线：" + "、".join(stops) + "。——它全都记得。"
+
+
+## 结局收束（ev_f_cut / ev_f_carry）：一次性的终局状态，此后灯光锁定、
+## 主播永不再生、结局落盘（progress 清空，主菜单角标读 ending）。
+func _apply_ending(id: String) -> void:
+	if ending != "" or (id != "cut" and id != "carry"):
+		return
+	ending = id
+	stalker_banned = true
+	if stalker != null:
+		stalker.reset_to_dormant()
+	_despawn_figure("final_stand")
+	if id == "cut":
+		apply_lighting_state("blackout")
+	else:
+		apply_lighting_state("broadcast")
+		if screens != null:
+			screens.set_all("programme")
+		_spawn_figure("ending_guest", "studio", "seated", "final")
+	_lighting_lock = true
+	HorrorSave.store_ending(id)
+	print("[CHANNELZERO] ending: ", id)
+
+
+## 章节推导：当前章 = 最后一个已完成章的下一章（只进不退）。
+func _track_chapter() -> void:
+	if director == null or _chapter_order.is_empty():
+		return
+	var idx := 0
+	for ch in director.completed_chapters():
+		idx = maxi(idx, _chapter_order.find(ch) + 1)
+	if idx > _chapter_order.find(current_chapter) and idx < _chapter_order.size():
+		current_chapter = String(_chapter_order[idx])
 
 
 # ============================================================
@@ -666,6 +794,10 @@ func _process(delta: float) -> void:
 		caught_overlay_alpha = maxf(0.0, caught_overlay_alpha - delta * 1.2)
 		if _caught_rect != null:
 			_caught_rect.color.a = caught_overlay_alpha
+	if _mirror_timer > 0.0:
+		_mirror_timer -= delta
+		if _mirror_timer <= 0.0:
+			_restore_mirrors()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -701,6 +833,11 @@ func interactable_aimed(from: Vector3, forward: Vector3) -> Dictionary:
 			continue
 		var id := String(row.get("id", ""))
 		if id == "" or _consumed_interact.has(id):
+			continue
+		# 章门槛（M3）：带 min_chapter 的点位在章节未到之前不存在——
+		# 总控切断/手摇柄/楼顶控制台提前摸到会把后续章节的事件链短路。
+		var min_ch := String(row.get("min_chapter", ""))
+		if min_ch != "" and _chapter_order.find(current_chapter) < _chapter_order.find(min_ch):
 			continue
 		var p: Array = row.get("pos", [])
 		if p.size() != 3:
@@ -741,16 +878,31 @@ func activate_interactable(row: Dictionary) -> void:
 	prompt_text = ""
 	prompt_visible = false
 	if String(row.get("kind", "")) == "pickup":
-		pickup(id)
+		# gives/amount（M3 弹药点位）：点位 id 唯一（账面定位），实际入账的
+		# 资源键与发数在行里分开写；无 gives 时按点位 id 本身入账（磁带/武器）。
+		pickup(String(row.get("gives", id)), int(row.get("amount", 0)))
 	else:
 		interact(id)
 
 
 # ============================================================
-#  存档点与抓获回滚（M2 最小实现，设计 3.5）：快照 = 进程 achieved + 资源计数 +
-#  武器持有；抓获 = 静电占位 + 送回快照点 + 整体回滚 + 主播回 DORMANT。
-#  章首/楼梯间口径：出生点（街道）为初始快照，之后每进一个新楼梯间刷新。
+#  存档点与抓获回滚（M2 最小实现 + M3 落盘，设计 3.5）：快照 = 进程 achieved +
+#  资源计数 + 武器持有 + 已消费点位；抓获 = 静电占位 + 送回快照点 + 整体
+#  回滚 + 主播回 DORMANT。存档点：出生街道为初始点，之后楼梯间与数据
+#  save_rooms 的休息点刷新；快照同时写内存（checkpoint）与磁盘
+#  （HorrorSave.progress）——回滚优先读盘（跨会话一致），无盘回落内存。
 # ============================================================
+
+func _progress_dict(room: String, pos: Vector3) -> Dictionary:
+	return {
+		"chapter": current_chapter, "room": room, "pos": [pos.x, pos.y, pos.z],
+		"achieved": progression.achieved(), "act4": progression.act4_mode(),
+		"ammo": ammo_count, "shotgun_ammo": shotgun_ammo,
+		"has_pistol": has_pistol, "has_shotgun": has_shotgun,
+		"difficulty": horror_difficulty,
+		"consumed": _consumed_interact.keys(),
+	}
+
 
 func capture_checkpoint(room: String) -> void:
 	if progression == null:
@@ -770,6 +922,48 @@ func capture_checkpoint(room: String) -> void:
 		"ammo": ammo_count, "shotgun_ammo": shotgun_ammo,
 		"has_pistol": has_pistol, "has_shotgun": has_shotgun,
 	}
+	HorrorSave.store_progress(_progress_dict(room, pos))
+
+
+## 存档恢复（继续一局）：进程/资源/武器/已消费点位整体还原，导演用检查点
+## 兜底把旧章 critical 标记为已发（其进程动作幂等，与盘面 achieved 一致），
+## 顺带提交的旧预告随即清队——恢复的是「站在存档点」的现在，不是过去。
+func _restore_progress(prog: Dictionary) -> void:
+	current_chapter = String(prog.get("chapter", "prologue"))
+	horror_difficulty = String(prog.get("difficulty", horror_difficulty))
+	progression.restore(prog.get("achieved", []), bool(prog.get("act4", false)))
+	ammo_count = int(prog.get("ammo", 0))
+	shotgun_ammo = int(prog.get("shotgun_ammo", 0))
+	has_pistol = bool(prog.get("has_pistol", false))
+	has_shotgun = bool(prog.get("has_shotgun", false))
+	unarmed = not (has_pistol or has_shotgun)
+	_consumed_interact.clear()
+	for cid in prog.get("consumed", []):
+		_consumed_interact[String(cid)] = true
+	director.enter_checkpoint(current_chapter)
+	screens.clear_pending()
+	_claimed_heralds.clear()
+	if progression.act4_mode():
+		_apply_act4_environment()
+	else:
+		# 强制补发会把旧章的灯光事件（如母带断电）重演一遍；恢复点以常态开局，
+		# 别让玩家读档醒来先摸黑（act4 的重排在上面那支里单独成立）。
+		apply_lighting_state("normal")
+	_sync_weapon_state()
+	var p: Array = prog.get("pos", [])
+	var at := Vector3.INF
+	if p.size() == 3:
+		at = Vector3(float(p[0]), float(p[1]), float(p[2]))
+	if at.is_finite() and player != null and is_instance_valid(player):
+		player.global_position = at
+	current_room = ""
+	checkpoint = {
+		"room": String(prog.get("room", "")), "pos": at,
+		"achieved": progression.achieved(),
+		"ammo": ammo_count, "shotgun_ammo": shotgun_ammo,
+		"has_pistol": has_pistol, "has_shotgun": has_shotgun,
+	}
+	print("[CHANNELZERO] restored progress: chapter=", current_chapter, " room=", String(prog.get("room", "")))
 
 
 func apply_caught() -> void:
@@ -779,6 +973,24 @@ func apply_caught() -> void:
 		_caught_rect.color.a = caught_overlay_alpha
 	if stalker != null:
 		stalker.reset_to_dormant()
+	# 回滚源（M3）：最近落盘快照优先——它就是玩家最后站过的存档点。
+	var disk := HorrorSave.progress_of(HorrorSave.read_save())
+	if not disk.is_empty() and progression != null:
+		progression.restore(disk.get("achieved", []), bool(disk.get("act4", false)))
+		ammo_count = int(disk.get("ammo", 0))
+		shotgun_ammo = int(disk.get("shotgun_ammo", 0))
+		has_pistol = bool(disk.get("has_pistol", false))
+		has_shotgun = bool(disk.get("has_shotgun", false))
+		_sync_weapon_state()
+		var dp: Array = disk.get("pos", [])
+		if dp.size() == 3 and player != null and is_instance_valid(player):
+			player.global_position = Vector3(float(dp[0]), float(dp[1]), float(dp[2]))
+		current_room = ""
+		last_subtitle = "信号噪点吞没了你——你回到了存档点。"
+		if _subtitle_label != null:
+			_subtitle_label.text = last_subtitle
+		print("[CHANNELZERO] caught -> disk checkpoint ", String(disk.get("room", "")))
+		return
 	if checkpoint.is_empty() or progression == null:
 		return
 	progression.restore(checkpoint.get("achieved", []), false)
@@ -794,3 +1006,174 @@ func apply_caught() -> void:
 	if _subtitle_label != null:
 		_subtitle_label.text = last_subtitle
 	print("[CHANNELZERO] caught -> checkpoint ", String(checkpoint.get("room", "")))
+
+
+# ============================================================
+#  静态人影（M3，spawn_shadow 实体化第一例）：事件窗内存在的 HorrorFigure。
+#  生命周期三类：
+#  - "guest"：演播厅嘉宾椅人影，直播事件生、母带被取走（ev_c2_mother）后散；
+#  - "room_exit"：人台/绿幕/录音棚类，玩家离开该房间即散；
+#  - "final"：楼顶定格与 carry 结局的演播厅座位，不自动散（结局代码管理）。
+# ============================================================
+
+func _spawn_shadow_figure(action: Dictionary) -> void:
+	var room := String(action.get("room", ""))
+	var variant := String(action.get("variant", ""))
+	if variant == "guest_chair":
+		_spawn_figure("guest_chair", room, "seated", "guest")
+	elif variant == "mannequin":
+		_mannequin_count += 1
+		_spawn_figure("mannequin_%d" % _mannequin_count, room, "standing", "room_exit")
+	else:
+		_spawn_figure("shadow_" + room, room, "standing", "room_exit")
+	print("[CHANNELZERO] spawn_shadow figure: ", room, " variant=", variant)
+
+
+func _prop_global_pos(prop_id: String) -> Vector3:
+	var state: Dictionary = Builder.state(self)
+	var level: Object = state.get("level", null)
+	if level == null or level.get("props_builder") == null:
+		return Vector3.INF
+	var node: Variant = level.props_builder.by_id.get(prop_id, null)
+	if node != null and node is Node3D:
+		return (node as Node3D).global_position
+	return Vector3.INF
+
+
+## 人影落位：优先锚在真实摆件旁（主播台/人台/卫星天线），没有摆件锚的
+## 房间用房间中心偏移 + 导航吸附（别站在家具里，M1 会议桌教训）。
+func _figure_anchor(room: String, key: String) -> Vector3:
+	var center := _room_center(room)
+	match key:
+		"guest_chair", "ending_guest":
+			var desk := _prop_global_pos("studio.news_desk_curved1")
+			if desk.is_finite() and center.is_finite():
+				var dir := center - desk
+				dir.y = 0.0
+				return desk + dir.normalized() * 1.15 if dir.length() > 0.01 else desk
+			return center
+		"final_stand":
+			var dish := _prop_global_pos("roof.satellite_dish1")
+			if dish.is_finite() and center.is_finite():
+				var dir2 := center - dish
+				dir2.y = 0.0
+				return dish + dir2.normalized() * 2.0 if dir2.length() > 0.01 else dish
+			return center
+		_:
+			if key.begins_with("mannequin"):
+				var doll := _prop_global_pos("wardrobe.mannequin1")
+				if doll.is_finite():
+					var side := 0.85 if key == "mannequin_1" else -0.75
+					return doll + Vector3(side, 0.0, 0.35)
+			if center.is_finite():
+				return _nav_snap(center + Vector3(1.2, 0.0, 0.8))
+			return center
+
+
+func _spawn_figure(key: String, room: String, variant: String, lifetime: String) -> void:
+	if _figures.has(key):
+		return
+	var fig := HorrorFigure.new(variant)
+	fig.name = "Figure_" + key
+	add_child(fig)
+	var pos := _figure_anchor(room, key)
+	if pos.is_finite():
+		fig.global_position = pos
+		var center := _room_center(room)
+		if center.is_finite():
+			var look := Vector3(center.x, pos.y, center.z)
+			if look.distance_to(pos) > 0.05:
+				fig.look_at(look, Vector3.UP)
+	_figures[key] = {"node": fig, "room": room, "lifetime": lifetime}
+
+
+func _despawn_figure(key: String) -> void:
+	if not _figures.has(key):
+		return
+	var node: Node = _figures[key]["node"]
+	_figures.erase(key)
+	if is_instance_valid(node):
+		node.queue_free()
+
+
+func figure_present(key: String) -> bool:
+	return _figures.has(key)
+
+
+func figure_count() -> int:
+	return _figures.size()
+
+
+func _update_figures() -> void:
+	if _figures.is_empty():
+		return
+	var dead: Array = []
+	for key in _figures.keys():
+		var row: Dictionary = _figures[key]
+		match String(row.get("lifetime", "")):
+			"guest":
+				if director != null and director.has_fired("ev_c2_mother"):
+					dead.append(key)
+			"room_exit":
+				if current_room != "" and current_room != String(row.get("room", "")):
+					dead.append(key)
+	for key in dead:
+		_despawn_figure(key)
+
+
+# ============================================================
+#  化妆间镜面（M3）：mirror_round_lit 摆件的网格在事件窗内整体换成静电
+#  人影材质（「延迟人影」占位实现，工单口径），计时到点恢复原材质。
+#  与灯板同法：override 拉起/清零，不动摆件本体材质。
+# ============================================================
+
+func _setup_mirrors() -> void:
+	_mirror_mat = StandardMaterial3D.new()
+	_mirror_mat.albedo_texture = HorrorStalker._face_texture()
+	_mirror_mat.emission_enabled = true
+	_mirror_mat.emission = Color(0.75, 0.8, 0.85)
+	_mirror_mat.emission_texture = _mirror_mat.albedo_texture
+	_mirror_mat.emission_energy_multiplier = 0.8  # 1.4 首拍实测整面过曝成白块，压回噪点可读档
+	var state: Dictionary = Builder.state(self)
+	var level: Object = state.get("level", null)
+	if level == null or level.get("props_builder") == null or level.get("props_data") == null:
+		return
+	var by_id: Dictionary = level.props_builder.by_id
+	for rec in level.props_data.get("props", []):
+		if not (rec is Dictionary) or String(rec.get("kind", "")) != "mirror_round_lit":
+			continue
+		var node: Node = by_id.get(String(rec.get("id", "")), null)
+		if node != null:
+			_collect_mirror_meshes(node)
+
+
+func _collect_mirror_meshes(node: Node) -> void:
+	if node is MeshInstance3D and node.mesh != null:
+		_mirror_meshes.append({"mi": node, "surfaces": node.mesh.get_surface_count()})
+	for child in node.get_children():
+		_collect_mirror_meshes(child)
+
+
+func mirror_mesh_count() -> int:
+	return _mirror_meshes.size()
+
+
+func show_mirror_figure() -> void:
+	for row in _mirror_meshes:
+		var mi: MeshInstance3D = row["mi"]
+		if not is_instance_valid(mi):
+			continue
+		for s in int(row["surfaces"]):
+			mi.set_surface_override_material(s, _mirror_mat)
+	mirror_figure_on = true
+	_mirror_timer = 2.5
+
+
+func _restore_mirrors() -> void:
+	for row in _mirror_meshes:
+		var mi: MeshInstance3D = row["mi"]
+		if not is_instance_valid(mi):
+			continue
+		for s in int(row["surfaces"]):
+			mi.set_surface_override_material(s, null)
+	mirror_figure_on = false

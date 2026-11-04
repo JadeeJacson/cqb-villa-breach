@@ -136,6 +136,14 @@ func _ready() -> void:
 	pickup_ids.append_array(_row_ids(resources.get("tapes", [])))
 	var interact_ids := _row_ids(data.get("power_nodes", []))
 	interact_ids.append("signin_sheet")
+	# M3 起 interact 触发键的合法域 = 电源节点 ∪ kind=interact 的交互点
+	#（总控切断/手摇柄/楼顶控制台都是先落点位、再由事件消费）。
+	for irow in _as_rows(data.get("interactables", [])):
+		if irow is Dictionary and String(irow.get("kind", "")) == "interact":
+			var iid := String(irow.get("id", ""))
+			if iid != "" and not interact_ids.has(iid):
+				interact_ids.append(iid)
+	# 弹药点位以 gives 路由入账（pickup 触发键仍是磁带/武器本体，见 pickup_ids）。
 	var trigger_errors: Array = []
 	for row in events:
 		if not (row is Dictionary):
@@ -201,6 +209,31 @@ func _ready() -> void:
 		if row is Dictionary and (bool(row.get("mainline", false)) or String(row.get("kind", "")) == "mainline" or String(row.get("role", "")) == "mainline" or String(row.get("type", "")) == "mainline"):
 			mainline += 1
 	check("resources_ledger_balanced", int(pistol_sum) == 45 and int(pistol_total) == 45 and int(shotgun_sum) == 8 and int(shotgun_total) == 8 and tapes.size() == 7 and mainline == 3, {"pistol_sum": pistol_sum, "pistol_total": pistol_total, "shotgun_sum": shotgun_sum, "shotgun_total": shotgun_total, "tapes": tapes.size(), "mainline": mainline})
+
+	# ---------- M3 弹药点位账：首匣/首发 + 全部点位 = 资源总账，逐章对分章账 ----------
+	var ammo_by_ch: Dictionary = {}
+	var pistol_points := 0
+	var shotgun_points := 0
+	for irow in _as_rows(data.get("interactables", [])):
+		if not (irow is Dictionary):
+			continue
+		var gives := String(irow.get("gives", ""))
+		if gives == "pistol_ammo":
+			var amt := int(irow.get("amount", 0))
+			pistol_points += amt
+			var ch := String(irow.get("chapter", ""))
+			ammo_by_ch[ch] = int(ammo_by_ch.get(ch, 0)) + amt
+		elif gives == "shotgun_ammo":
+			shotgun_points += int(irow.get("amount", 0))
+	var by_chapter: Dictionary = resources.get("pistol_ammo_by_chapter", {})
+	var ammo_ch_ok := true
+	for ch in by_chapter.keys():
+		# ch1 的 12 发由 P17 首匣承担（pickup 本体授予），点位账从 ch2 起对表。
+		var expected_points := int(by_chapter[ch]) - (12 if ch == "ch1" else 0)
+		if int(ammo_by_ch.get(ch, 0)) != expected_points:
+			ammo_ch_ok = false
+	check("m3_ammo_points_balance_ledger", pistol_points + 12 == 45 and shotgun_points + 4 == 8 and ammo_ch_ok,
+		{"pistol_points": pistol_points, "shotgun_points": shotgun_points, "by_chapter_points": ammo_by_ch})
 
 	# ---------- 导演组 ----------
 	_sink_log = []
