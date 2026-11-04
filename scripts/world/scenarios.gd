@@ -406,6 +406,7 @@ static func row_count() -> int:
 
 
 ## 主入口：按（图, 玩法）查一行。
+## 查找顺序：手写行（ROWS）→ spec 派生行（spec 驱动图，见 _spec_row）→ 清剿行。
 ## 找不到就回落到该图的清剿行 —— 存档是明文可改的，读到「北仓·守点」这种没排过的组合
 ## 不能崩、也不能变成"没有目标"，回落之后 HUD 显示的行动名是回落后的那行，屏幕上不撒谎。
 static func lookup(mission: int, op: int) -> Dictionary:
@@ -415,6 +416,9 @@ static func lookup(mission: int, op: int) -> Dictionary:
         for r in ROWS:
             if int(r["mission"]) == m and int(r["op"]) == o:
                 return _fill(r, m)
+        var cfg := _spec_op_cfg(m, o)
+        if not cfg.is_empty():
+            return _spec_row(m, o, cfg)
     return _sweep_row(m)
 
 
@@ -447,6 +451,69 @@ static func _fill(r: Dictionary, mission: int) -> Dictionary:
     out["mission"] = mission
     out["op_name"] = Objectives.name_of(int(r["op"]))
     out["evidence_need"] = int(r.get("evidence_need", -1))
+    return out
+
+
+# ============================================================
+#  spec 派生行（2026-11-04 包一修复）
+#
+#  教学楼 / 电视台是 spec 驱动图：四玩法的分数线与读秒只活在各自的
+#  *.mission.json 里（builder 读的也是同一份），本表不给它们登记手写行。
+#  修复前 lookup 对这两张图的非清剿玩法一律落回清剿行，而主管线在
+#  objective_director.setup 里正是拿 lookup 的行喂 builder.configure_scenario、
+#  builder 按 row.op 出行 —— 于是菜单里选的解救/守点/突袭在导演行被悄悄
+#  换成清剿（builder 的配表再对也没用，它根本没收到那个 op）。
+#  现在手写行没命中时，按任务表登记的 spec 路径在运行时读 operations
+#  派生一行：数字仍只有 spec 一处来源，改 spec 即全线生效，不抄第二份。
+#  进场景后 builder 仍用 configure_scenario 覆写成带锚点/文案/台本的
+#  完整行；本行只负责「不进场景也要能查」的身份与分数线记账
+#  （菜单行动名、结算 par、开局倍率、GameState 切图时的 op 存续）。
+# ============================================================
+
+static var _spec_cache := {}
+
+
+## 这张图的 spec operations 表（没登记 spec 或读不到就空表 —— 回落语义不变）
+static func _spec_operations(mission: int) -> Array:
+    if _spec_cache.has(mission):
+        return _spec_cache[mission]
+    var ops: Array = []
+    var path := String(Missions.at(mission).get("spec", ""))
+    if path != "" and FileAccess.file_exists(path):
+        var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+        if parsed is Dictionary:
+            var raw = parsed.get("operations", [])
+            if raw is Array:
+                ops = raw
+    _spec_cache[mission] = ops
+    return ops
+
+
+static func _spec_op_cfg(mission: int, op: int) -> Dictionary:
+    for row in _spec_operations(mission):
+        if row is Dictionary and int(row.get("op", -1)) == op:
+            return row
+    return {}
+
+
+## 派生行：骨架取清剿行（键齐全、文案取自任务表），身份与数字逐项换成 spec 的。
+## 剧情/台本/点位不在这里编 —— 那是 builder 的活，本行不复制它们。
+static func _spec_row(mission: int, op: int, cfg: Dictionary) -> Dictionary:
+    var out := _sweep_row(mission)
+    var op_name := Objectives.name_of(op)
+    out["op"] = op
+    out["op_name"] = op_name
+    out["name"] = "%s · %s" % [String(Missions.at(mission)["name"]), op_name]
+    out["rule"] = Objectives.rule(op)
+    if cfg.has("par"):
+        var p: Array = []
+        for v in cfg["par"]:
+            p.append(float(v))
+        out["par"] = p
+    out["initial_mult"] = float(cfg.get("initial_mult", 1.0))
+    for key in ["hold_seconds", "fuse", "defuse_hold", "waves", "evidence_need"]:
+        if cfg.has(key):
+            out[key] = cfg[key]
     return out
 
 

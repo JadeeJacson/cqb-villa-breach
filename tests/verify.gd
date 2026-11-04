@@ -1245,7 +1245,9 @@ func _check_scenario_table() -> void:
     _ok(int(Scenarios.lookup(3, Objectives.HOLD)["op"]) == Objectives.SWEEP, "商场没排守点 → 落回清剿")
     _ok(int(Scenarios.lookup(3, Objectives.RESCUE)["op"]) == Objectives.SWEEP, "商场没排解救 → 落回清剿")
     var oob := Scenarios.lookup(99, 99)
-    _ok(int(oob["op"]) == Objectives.SWEEP and int(oob["mission"]) == Missions.count() - 1,
+    # 2026-11-04 包一修复后语义变更：表尾是 spec 驱动的电视台，夹回的玩法 3 在它那儿
+    # 是 spec 派生的真行（突袭），不再落回清剿 —— 这条只钉「夹回表尾且不崩」。
+    _ok(int(oob["op"]) == Objectives.RAID and int(oob["mission"]) == Missions.count() - 1,
             "图 99 × 玩法 99 夹回表尾（落到「%s」）" % str(oob["name"]))
     # 北仓这两行必须是真的排上了（悄悄回落的话，HUD 会显示清剿，玩家以为选错了）
     _ok(int(Scenarios.lookup(1, Objectives.RESCUE)["op"]) == Objectives.RESCUE, "北仓排上了解救")

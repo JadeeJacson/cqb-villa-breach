@@ -56,6 +56,7 @@ SPECS = {
     "mission_launch": ("verify_mission_launch.gd", 30, 57, r"\[MISSION-LAUNCH\] checks=(\d+) failed=(\d+)"),
     "classroom_smoke": ("classroom/mission_smoke.tscn", 120, 11, r"\[CLASSROOM-COMPLETE\] checks=(\d+) failures=(\d+)"),
     "tv_station_smoke": ("site_tv_launch_smoke.tscn", 120, 11, r"\[TVSTATION-COMPLETE\] checks=(\d+) failures=(\d+)"),
+    "spec_ops_launch": ("verify_spec_ops_launch.tscn", 600, 54, r"\[SPEC-OPS-LAUNCH\] checks=(\d+) failed=(\d+)"),
     "audit_contract": ("verify_audit_contract.tscn", 90, 28, r"\[AUDIT-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "level_definition": ("verify_level_definition.tscn", 90, 58, r"\[LEVEL-DEFINITION\] checks=(\d+) failed=(\d+)"),
     "door_space": ("verify_door_space.tscn", 90, 64, r"\[DOOR-SPACE\] checks=(\d+) failed=(\d+)"),

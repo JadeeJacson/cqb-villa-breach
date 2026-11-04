@@ -80,6 +80,9 @@ const MISSIONS := [
         "map_key": "classroom",
         "name": "放学后教学楼",
         "builder": "res://scripts/classroom/mission_builder.gd",
+        # spec 是本图任务数据的唯一事实（builder 与 scenarios 的派生行都读它）；
+        # 这里只登记路径，不抄任何一行数字。
+        "spec": "res://data/levels/classroom/classroom.mission.json",
         # 2026-11-03 新图（10-31 起草）：ClassroomAfterClass 教学楼接入，本图唯一一张日间图。
         # 几何资产 assets/environment/classroom/，数据管线 tools/build_classroom_data.py。
         # 四种玩法全开（spec.operations 四行各有 par），72 樘门、17 敌 3 人质；
@@ -96,6 +99,8 @@ const MISSIONS := [
         "map_key": "tv_station",
         "name": "深夜电视台",
         "builder": "res://scripts/world/site/tv_station_mission_builder.gd",
+        # 同教学楼：spec 路径登记，数字只活在 spec JSON 一处。
+        "spec": "res://data/levels/tv_station/tv_station.mission.json",
         # 2026-11-03 新图（P1 接入第 3 步，WIP）：第一张 site 数据驱动的图——几何/摆件
         # 出自 procedural-city 生成管线 + asset-library 子集 vendor，装配走
         # scripts/world/site/site_level.gd；任务锚点/分数线以

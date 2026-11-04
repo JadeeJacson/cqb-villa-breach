@@ -243,7 +243,9 @@ func _check_table() -> void:
             "北仓守点 S 线（%.0f）比站圈时限（%.0f）长" % [
                 float(dhold["par"][0]), float(dhold["hold_seconds"])])
     var oob: Dictionary = Scenarios.lookup(99, 99)
-    _ok(int(oob["op"]) == Objectives.SWEEP and int(oob["mission"]) == Missions.count() - 1,
+    # 2026-11-04 包一修复后语义变更：表尾电视台是 spec 驱动图，夹回的玩法 3 是
+    # spec 派生的真行（突袭），不再落回清剿 —— 这条只钉「夹回表尾且不崩」。
+    _ok(int(oob["op"]) == Objectives.RAID and int(oob["mission"]) == Missions.count() - 1,
             "越界（图 99 × 玩法 99）夹回表尾且不崩（落到 %s）" % str(oob["name"]))
 
     # —— 分数线自己得说得通
@@ -335,6 +337,12 @@ func _check_table() -> void:
             var bt: Dictionary = r2.get("beats", {})
             if int(r2["op"]) == Objectives.SWEEP:
                 _ok(bt.is_empty(), "%s 不带场上播报（那一局的播报与接系统之前逐字相同）" % str(r2["name"]))
+                continue
+            # spec 驱动图（教学楼/电视台）的 lookup 行是派生记账行：台本只活在
+            # builder 的 configure_scenario 里（进场景后的导演行由它出，台本在那边验）。
+            # 这里只钉派生行如实报自己的玩法，不许再悄悄落回清剿（2026-11-04 包一）。
+            if Missions.at(m2).has("spec"):
+                _ok(int(r2["op"]) == o2, "%s 是 spec 派生行，如实报玩法（op=%d）" % [str(r2["name"]), int(r2["op"])])
                 continue
             _ok(not bt.is_empty(), "%s 带了 %d 句场上播报" % [str(r2["name"]), bt.size()])
             for k in bt:
