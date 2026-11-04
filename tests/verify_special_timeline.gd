@@ -107,7 +107,7 @@ func t_data_ir40() -> void:
         prev = float(s.drum_angle)
     check(mono, "ir40 drum angle monotonic over load window")
     var s75: Dictionary = Ir40Timeline.sample_reload(open + (close - open) * 0.75, dur, markers)
-    check(float(s75.drum_angle) < -PI, "ir40 drum past half turn at 75% of load window (%.3f)" % float(s75.drum_angle))
+    check(float(s75.drum_angle) < -PI, "ir40 drum past half turn at 75%% of load window (%.3f)" % float(s75.drum_angle))
     var sp: Dictionary = Ir40Timeline.sample_reload(open + (close - open) * 0.06, dur, markers)
     check(float(sp.hand_press) > 0.3, "ir40 support hand presses during first chamber dwell (%.3f)" % float(sp.hand_press))
     var sc: Dictionary = Ir40Timeline.sample_reload(close, dur, markers)

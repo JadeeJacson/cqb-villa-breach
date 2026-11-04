@@ -236,5 +236,6 @@ func t_fingers(gun: String, fingers_fn: Callable, pull_dur: float, reload_time: 
         dwell_s = QbzTimeline.sample_reload(float(em.charge_handle) + QbzTimeline.STROKE_DWELL * 0.5, edur, em, true, Vector3.ZERO)
     else:
         dwell_s = Br01Timeline.sample_reload(float(em.charge_handle) + Br01Timeline.STROKE_DWELL * 0.5, edur, em, true, Vector3.ZERO)
-    check(float(dwell_s.stroke) >= 0.99, gun + " stroke dwells at full travel before release (%.3f)" % float(dwell_s.stroke))    check(float(fingers_fn.call(eseat, edur, em, true, true).trigger_R) == 0.0, gun + " charge_only trigger finger neutral at start")
+    check(float(dwell_s.stroke) >= 0.99, gun + " stroke dwells at full travel before release (%.3f)" % float(dwell_s.stroke))
+    check(float(fingers_fn.call(eseat, edur, em, true, true).trigger_R) == 0.0, gun + " charge_only trigger finger neutral at start")
     check(float(fingers_fn.call(edur, edur, em, true, true).trigger_R) == 0.0, gun + " charge_only trigger finger neutral at end")

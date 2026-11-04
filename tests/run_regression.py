@@ -26,6 +26,13 @@ SPECS = {
     "fps_vk9": ("smg/verify_vk9_fps.tscn", 120, 97, r"\[VK9-FPS\] checks=(\d+) failed=(\d+)"),
     "fps_ar": ("ar/verify_ar_fps.tscn", 120, 97, r"\[AR-FPS\] checks=(\d+) failed=(\d+)"),
     "fps_cs01": ("cs01/verify_cs01_fps.tscn", 120, 97, r"\[CS01-FPS\] checks=(\d+) failed=(\d+)"),
+    # 换弹时间轴五套（2026-11-04 包二注册进全量集；默认六件套门禁不加它们）：
+    # 数据层锚点/连续性 + 导演集成 + 手指层（数据 + ar15 几何） + special 退壳。
+    "ar15_timeline": ("ar/verify_ar15_timeline.tscn", 120, 4500, r"\[AR15-TIMELINE\] checks=(\d+) failed=(\d+)"),
+    "ar_rollout": ("ar/verify_ar_rollout.tscn", 120, 8600, r"\[AR-ROLLOUT\] checks=(\d+) failed=(\d+)"),
+    "cs01_timeline": ("cs01/verify_cs01_timeline.tscn", 120, 3400, r"\[CS01-TIMELINE\] checks=(\d+) failed=(\d+)"),
+    "vk9_timeline": ("smg/verify_vk9_timeline.tscn", 120, 3400, r"\[VK9-TIMELINE\] checks=(\d+) failed=(\d+)"),
+    "special_timeline": ("verify_special_timeline.tscn", 120, 2200, r"\[SPECIAL-TIMELINE\] checks=(\d+) failed=(\d+)"),
     "unified_arsenal": ("verify_unified_arsenal.tscn", 180, 48, r"UNIFIED_ARSENAL_DONE checks=(\d+) failed=(\d+)"),
     "m870_fps_arms": ("verify_m870_fps_arms.tscn", 120, 1000, r"M870_FPS_ARMS_DONE checks=(\d+) failed=(\d+)"),
     "m490_break": ("verify_m490_break.tscn", 60, 11, r"\[M490-BREAK\] checks=(\d+) failed=(\d+)"),
