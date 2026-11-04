@@ -307,7 +307,9 @@ def main() -> int:
     parser.add_argument("--suites", nargs="+", choices=SPECS, default=DEFAULT_SUITES)
     parser.add_argument("--all", action="store_true", help="跑除 map_audit 外的全部套件（发布前用）")
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--audit-maps", nargs="+", type=int, choices=range(5), default=[0, 1, 2, 3, 4])
+    # 图表已增至 6 张（2026-11-03 电视台 id=5 入列）：审计范围跟到 6；
+    # 默认集仍是 0..4 —— map_audit 只在显式点名时跑，电视台单独点名 --audit-maps 5。
+    parser.add_argument("--audit-maps", nargs="+", type=int, choices=range(6), default=[0, 1, 2, 3, 4])
     parser.add_argument("--audit-only", nargs="+", choices=AUDIT_CATEGORIES)
     parser.add_argument("--trace-audit-paths", action="store_true")
     parser.add_argument("--legacy-villa", action="store_true", help="Compatibility alias for --villa-mode legacy")

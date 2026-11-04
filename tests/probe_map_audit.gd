@@ -150,7 +150,7 @@ func _audit(mid: int) -> void:
 
     _gather(host)
     _gather_nav_points(host)
-    var entry := _entry_of(map)
+    var entry := _entry_of(map, host)
 
     print("")
     print("################ 图 %d「%s」################" % [mid, _map_name])
@@ -210,11 +210,13 @@ func _dispose_host(host: Node3D) -> void:
         await get_tree().physics_frame
 
 
-func _entry_of(map: GDScript) -> Vector3:
+func _entry_of(map: GDScript, host: Node3D) -> Vector3:
     if map.has_method("get_player_entry"):
         return map.get_player_entry()
     if map.has_method("get_player_entry_for"):
-        return map.get_player_entry_for(get_tree().current_scene)
+        # 状态按 initialize 的 root 存（classroom/tv_station 都是）：必须问建图用的
+        # host，问 current_scene（探针自己）只会拿到空状态、入口落回原点。
+        return map.get_player_entry_for(host)
     return map.PLAYER_ENTRY
 
 
