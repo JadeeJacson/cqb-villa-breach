@@ -136,9 +136,13 @@ func combat() -> bool:
 
 ## 与 play_full_mission.clear_door 同口径（含 2026-11-05 先推后拉修复），
 ## 只去掉别墅专属打印。返回 true = 本次有处理一扇门（调用方重算路径）。
-func clear_door(towards: Vector3 = Vector3.INF, allow_open: bool = true) -> bool:
+## desperate（P1 商场专项）：卡死恢复专用——商场核心门四层同位叠放，
+## 常规选择的射线/已开跳过/方向过滤会把操作员正楔着的那扇门筛掉
+## （实测 614 次 no door selected），desperate 时只保留同层与距离
+## 两条硬过滤，其余全放行，让已开门的对齐穿越分支有机会执行。
+func clear_door(towards: Vector3 = Vector3.INF, allow_open: bool = true, desperate: bool = false) -> bool:
 	var best: Door = null
-	var near := 2.0
+	var near := 2.6 if desperate else 2.0
 	var contact: Door = null
 	for i in actor.get_slide_collision_count():
 		var collider: Object = actor.get_slide_collision(i).get_collider()
@@ -154,14 +158,14 @@ func clear_door(towards: Vector3 = Vector3.INF, allow_open: bool = true) -> bool
 		var gap := Vector2(v.x, v.z).length()
 		if d.is_busy and d != contact:
 			continue
-		if d.is_open and (not allow_open or d != contact):
+		if d.is_open and (not allow_open or d != contact) and not desperate:
 			continue
-		if not d.is_open and d != contact and towards != Vector3.INF:
+		if not d.is_open and d != contact and towards != Vector3.INF and not desperate:
 			var direction := towards - actor.global_position
 			direction.y = 0
 			if direction.length() > .01 and v.normalized().dot(direction.normalized()) < .5:
 				continue
-		if not d.is_busy:
+		if not d.is_busy and not desperate:
 			var aim := d._body.to_global(Vector3(d._width * .5, 1, 0)) if d.is_open else d.opening_center()
 			var query := PhysicsRayQueryParameters3D.create(actor.eye_position(), aim, 1 | 4 | 8 | 64 | 16)
 			query.exclude = [actor.get_rid()]
@@ -172,8 +176,48 @@ func clear_door(towards: Vector3 = Vector3.INF, allow_open: bool = true) -> bool
 			best = d
 			near = gap
 	if best == null:
+		if OS.get_environment("CQB_BATCH_PROBE") != "":
+			print("[BATCH-DOORDBG] no door selected towards=", towards, " at ", actor.global_position)
+			# 逐项复盘最近的门被哪条过滤刷掉（诊断专用，逐帧会刷屏，只取 4m 内最近一扇）
+			var dbg_d: Door = null
+			var dbg_gap := 4.0
+			for node in get_tree().get_nodes_in_group("doors"):
+				var dd := node as Door
+				if dd == null:
+					continue
+				var vv := dd.opening_center() - actor.global_position - Vector3.UP
+				var gg := Vector2(vv.x, vv.z).length()
+				if gg < dbg_gap:
+					dbg_gap = gg
+					dbg_d = dd
+			if dbg_d != null:
+				var vv2 := dbg_d.opening_center() - actor.global_position - Vector3.UP
+				var why := "gap/near"
+				if absf(vv2.y) > .5:
+					why = "y-offset"
+				elif dbg_d.is_busy and dbg_d != contact:
+					why = "busy"
+				elif dbg_d.is_open and (not allow_open or dbg_d != contact):
+					why = "open-skip"
+				elif not dbg_d.is_busy:
+					var aim2 := dbg_d._body.to_global(Vector3(dbg_d._width * .5, 1, 0)) if dbg_d.is_open else dbg_d.opening_center()
+					var q2 := PhysicsRayQueryParameters3D.create(actor.eye_position(), aim2, 1 | 4 | 8 | 64 | 16)
+					q2.exclude = [actor.get_rid()]
+					var hit2 := actor.get_world_3d().direct_space_state.intersect_ray(q2)
+					if hit2.is_empty():
+						why = "ray-miss"
+					elif not hit2.collider.has_meta("door") or hit2.collider.get_meta("door") != dbg_d:
+						why = "ray-other:" + str(hit2.collider)
+					else:
+						why = "passed-but-not-best"
+				print("[BATCH-DOORDBG] nearest ", dbg_d.name, " gap=", dbg_gap, " busy=", dbg_d.is_busy,
+					" open=", dbg_d.is_open, " locked=", dbg_d.locked, " frac=", dbg_d.open_frac,
+					" reject=", why)
 		return false
 	stop()
+	if OS.get_environment("CQB_BATCH_PROBE") != "":
+		print("[BATCH-DOORDBG] door=", best.name, " busy=", best.is_busy, " open=", best.is_open,
+			" locked=", best.locked, " frac=", best.open_frac, " at ", actor.global_position)
 	if best.is_busy:
 		look(best.opening_center())
 		var retreat_from := actor.global_position
@@ -247,6 +291,9 @@ func clear_door(towards: Vector3 = Vector3.INF, allow_open: bool = true) -> bool
 				if best.is_open:
 					break
 			Input.action_release("move_forward")
+			if OS.get_environment("CQB_BATCH_PROBE") != "":
+				print("[BATCH-DOORDBG] push result door=", best.name, " frac ", frac_before,
+					" -> ", best.open_frac, " is_open=", best.is_open, " pull_mode=", pull)
 			if best.is_open or best.open_frac - frac_before >= 0.05:
 				Input.action_release("interact")
 				actor._on_interact_released()
@@ -315,6 +362,8 @@ func move_to(goal: Vector3, reach: float = .2, suspect: Enemy = null, frame_cap:
 				continue
 			if actor.is_on_wall() and stuck > 20:
 				if await clear_door(path[index]):
+					stuck = 0
+				elif await clear_door(path[index], true, true):
 					stuck = 0
 				break
 			look(actor.eye_position() + Vector3(delta.x, 0, delta.z))
