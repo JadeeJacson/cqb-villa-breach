@@ -62,8 +62,14 @@ func tick() -> void:
 
 
 func wait_scene() -> bool:
-	var deadline := Time.get_ticks_msec() + 120000
-	while Time.get_ticks_msec() < deadline:
+	# 就绪等待按物理帧计预算，不按墙钟（P1 批量跑测实证教训）：墙钟
+	# 120s 在沙箱 CPU 争用下会被饿死——关卡构建与等待在同一进程里，
+	# 进程拿不到 CPU 时构建和截止同时冻结不了，反而误杀正常局。
+	# 帧预算只随本进程实际模拟推进，争用下自动放宽；外层仍有
+	# run_batch 的进程级墙钟超时兜底。
+	var waited := 0
+	while waited < 18000:
+		waited += 1
 		var n := get_tree().current_scene
 		if n != null and n.get("player") != null:
 			var ready: bool = n.get("level_ready") == true or n.get("started") == true \
