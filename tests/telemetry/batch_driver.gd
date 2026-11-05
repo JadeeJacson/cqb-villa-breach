@@ -272,9 +272,13 @@ func clear_door(towards: Vector3 = Vector3.INF, allow_open: bool = true) -> bool
 
 
 func move_to(goal: Vector3, reach: float = .2, suspect: Enemy = null, frame_cap: int = 0) -> bool:
-	var deadline := Time.get_ticks_msec() + 60000
+	# 单次移动预算按帧计（3600 帧 = 60 模拟秒），不按墙钟：与 wait_scene
+	# 同一教训（P1 商场专项实证）——墙钟 60s 在沙箱争用下只值十几模拟秒，
+	# 商场跨层路径 70+ 路点走不完就被判不可达，整图 18/18 局只打得完
+	# 首层 4 人；开局/收局探针都证明跨层路径本身存在（raw 13..87）。
+	var start_frames := frames
 	var attempts := 0
-	while Time.get_ticks_msec() < deadline and not actor.is_dead and result.is_empty():
+	while frames - start_frames < 3600 and not actor.is_dead and result.is_empty():
 		if frame_cap > 0 and frames >= frame_cap:
 			return false
 		if suspect != null and ((suspect.is_dead or suspect.state == Enemy.State.ARRESTED) or close_to(suspect)):
@@ -415,7 +419,42 @@ func _run() -> void:
 		AudioManager.request_quit(1)
 		return
 	previous = actor.global_position
+	if OS.get_environment("CQB_BATCH_PROBE") != "":
+		# 导航连通性诊断（P1 商场跨层专项）：同一配置下对比默认地图与
+		# 场景 nav 区域地图、原始坐标与吸附坐标两种查路口径。
+		var wmap: RID = actor.get_world_3d().navigation_map
+		print("[BATCH-PROBE] world_map=", wmap)
+		var nav_node = scene.get("nav")
+		if nav_node != null and nav_node.has_method("get_navigation_map"):
+			print("[BATCH-PROBE] scene_nav_map=", nav_node.get_navigation_map(),
+				" same=", nav_node.get_navigation_map() == wmap)
+		for node in get_tree().get_nodes_in_group("enemies"):
+			var e := node as Enemy
+			if e == null:
+				continue
+			var raw := NavigationServer3D.map_get_path(wmap, actor.global_position,
+				e.global_position, true)
+			var sa := NavigationServer3D.map_get_closest_point(wmap, actor.global_position)
+			var sb := NavigationServer3D.map_get_closest_point(wmap, e.global_position)
+			var snapped := NavigationServer3D.map_get_path(wmap, sa, sb, true)
+			print("[BATCH-PROBE] ", e.name, " at ", e.global_position,
+				" raw=", raw.size(), " snapped=", snapped.size(),
+				" end_snap=", sb.distance_to(e.global_position))
 	var resolved := await handle_enemies(frame_cap)
+	if OS.get_environment("CQB_BATCH_PROBE") != "":
+		# 收局复查：从操作员终点位置再测一次到每个残敌的路径，
+		# 与开局探针对比，定位跨层路径是何时/何地断的。
+		var wmap2: RID = actor.get_world_3d().navigation_map
+		print("[BATCH-PROBE-END] player_final=", actor.global_position,
+			" resolved=", resolved)
+		for node in get_tree().get_nodes_in_group("enemies"):
+			var e := node as Enemy
+			if e == null or e.is_dead or e.state == Enemy.State.ARRESTED:
+				continue
+			var raw2 := NavigationServer3D.map_get_path(wmap2, actor.global_position,
+				e.global_position, true)
+			print("[BATCH-PROBE-END] remaining ", e.name, " at ", e.global_position,
+				" raw=", raw2.size(), " flagged=", e.has_meta("batch_unreachable"))
 	stop()
 	Input.action_release("aim")
 	var dead := 0
