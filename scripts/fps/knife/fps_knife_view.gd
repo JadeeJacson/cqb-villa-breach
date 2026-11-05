@@ -51,7 +51,7 @@ func _ready() -> void:
     animation.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
     animation.play("fps_ads");animation.pause();animation.seek(0.4,true)
     skeleton.force_update_all_bone_transforms()
-    ArmMaterials.apply(arms);Refiner.refine(arms,skeleton)
+    ArmMaterials.apply(arms);Refiner.refine_with_sample(arms,skeleton)
     var sleeves=arms.find_child("FPS_Sleeves",true,false) as MeshInstance3D
     arm_shape_report=ArmShape.thicken(sleeves)
     nail_report=ArmMaterials.mark_nails(arms.find_child("FPS_Gloves",true,false) as MeshInstance3D)

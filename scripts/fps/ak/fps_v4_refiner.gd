@@ -10,8 +10,9 @@ const SLEEVE_NODE := "FPS_Sleeves"
 const META := "v4_refined"
 static var enabled := true       # A/B 对比用
 ## 包三子项3 样板开关（默认关）：手指增密 + 袖管布褶的精修项，关时逐字走原
-## 路径（套件与各家族基线零影响）。先在 AR 家族出样板图审图，通过后才逐
-## 家族把开启写进各自视图——本轮不许默认打开，防未审先行推广。
+## 路径（套件与各家族基线零影响）。2026-11-05 用户裁决「加大布褶幅度后推广
+## 到全家」：推广家族一律走 refine_with_sample() 入口（开→refine→立即复位，
+## 静态开关不外泄）；未点名的家族（ak/m870 冻结）永远走默认关路径。
 static var sample_refine := false
 # ---- 样板：手指 ----
 const SAMPLE_TAPER_MID := 0.95    # 中节径向收细（乘在指径向放大上）
@@ -68,6 +69,14 @@ static func refine(arms: Node, skeleton: Skeleton3D) -> Dictionary:
         report["gloves"] = refine_gloves(g, skeleton)
     if s is MeshInstance3D and not s.has_meta(META):
         report["sleeves"] = refine_sleeves(s, skeleton)
+    return report
+
+
+## 推广家族入口：样板精修只在本次 refine 内生效，返回后开关复位为关。
+static func refine_with_sample(arms: Node, skeleton: Skeleton3D) -> Dictionary:
+    sample_refine = true
+    var report := refine(arms, skeleton)
+    sample_refine = false
     return report
 
 

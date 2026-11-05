@@ -101,7 +101,7 @@ func _ready() -> void:
     shapes = Hands.load_shapes(folder+"grip_shapes.json")
     if use_v4:
         ArmMaterials.apply(arms)
-        Refiner.refine(arms,skeleton)
+        Refiner.refine_with_sample(arms,skeleton)
         var sleeves := arms.find_child("FPS_Sleeves", true, false) as MeshInstance3D
         arm_shape_report = ArmShape.thicken(sleeves)
         nail_report = ArmMaterials.mark_nails(arms.find_child("FPS_Gloves", true, false) as MeshInstance3D)
