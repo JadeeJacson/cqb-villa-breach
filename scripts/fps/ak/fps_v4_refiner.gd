@@ -21,7 +21,7 @@ const SAMPLE_KNUCKLE_NECK_T := 0.34
 const SAMPLE_KNUCKLE_NECK_W := 0.10
 const SAMPLE_KNUCKLE_DORSAL := 0.4  # 指节隆起的背侧加权幅度（腹侧只剩 0.6）
 # ---- 样板：袖管布褶 ----
-const SAMPLE_WRINKLE_AMP := 0.0013
+const SAMPLE_WRINKLE_AMP := 0.0030  # 2026-11-05 推广定档：1.3→3.0mm（2.5/3.0 两档试图后取 3.0，结账 pkg3_rollout）
 const SAMPLE_WRINKLE_PERIOD := 0.044
 const SAMPLE_WRINKLE_WOBBLE := 1.5
 const SAMPLE_WRINKLE_INNER := 0.8   # 肘内侧压缩区的额外权重
