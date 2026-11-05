@@ -331,6 +331,13 @@ func move_to(goal: Vector3, reach: float = .2, suspect: Enemy = null, frame_cap:
 			else:
 				moved_from = actor.global_position
 				stuck = 0
+			if stuck > 90 and index < path.size() - 1:
+				# 卡点跳点（P1 商场专项）：当前路点在楼梯井栏杆对面时，
+				# 直线转向的操作员会顶着栏杆到死；跳到下一路点（多在
+				# 楼梯口内侧）让转向把人带进开口。物理移动、无瞬移，
+				# 采样轨迹仍是真实行走。
+				index += 1
+				stuck = 0
 			if stuck > 180:
 				break
 		attempts += 1
