@@ -42,4 +42,23 @@ static func make(data = null, feel_mult: float = 1.0) -> Dictionary:
     }
     var gid := String(data.id) if data != null and "id" in data else "ar_longrail"
     p["frame"] = frames.get(gid, frames["ar_longrail"])
+    # 逐枪支撑手握法（2026-11-05 精修，捕获定标、结账见 grip_polish 报告）：
+    # 视图只读本表、不按枪分支。字段口径——
+    #   wrist_rot：腕部 IK 目标基底的武器空间欧拉偏移（度，x 俯仰/y 偏航/z 沿
+    #     枪管滚转）；目标原点按新基底重算，掌心接触点仍钉在 WPN_Support_L。
+    #   curl / thumb：保持态手指附加卷曲（度，与 Hands.FINGERS_L / THUMB_L
+    #     同序），权重 (1-grip_mag)(1-curl_handle)，换弹两端与保持姿势连续。
+    #   support_shift（仅 br01）：保持态握点微移（武器空间，米，同权重衰减）；
+    #     br01 锚点在护木后段，微移 14mm 仍在后段范围内（上限 3cm）。
+    # 定性：卡宾组（ar15/ar_longrail）把 C 形握收自然——腕滚转+下沉后拇指离
+    # 导轨顶面贴护木侧面、手指自下包握；qbz 只修腕（下沉+内扣破直腕）+轻贴
+    # 卷曲，握法本体不动；br01 换托底式（大滚转+下沉+握点下移后移，掌心朝上
+    # 托护木下侧、手指自远侧轻扣、拇指放平），与卡宾前伸握明确区分。
+    var grips := {
+        "ar15": {"wrist_rot": Vector3(-10, 0, 16), "curl": [8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 6.0, 6.0, 6.0], "thumb": [12.0, 8.0, 3.0]},
+        "ar_longrail": {"wrist_rot": Vector3(-10, 0, 16), "curl": [8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 6.0, 6.0, 6.0], "thumb": [12.0, 8.0, 3.0]},
+        "br01": {"wrist_rot": Vector3(-16, 0, 30), "curl": [-4.0, 2.0, 8.0, -4.0, 2.0, 8.0, -4.0, 2.0, 8.0, -3.0, 2.0, 6.0], "thumb": [-4.0, 2.0, 0.0], "support_shift": Vector3(0, -0.008, 0.012)},
+        "qbz": {"wrist_rot": Vector3(-12, 0, 12), "curl": [6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 5.0, 5.0, 5.0], "thumb": [10.0, 6.0, 2.0]},
+    }
+    p["grip"] = grips.get(gid, {})
     return p
