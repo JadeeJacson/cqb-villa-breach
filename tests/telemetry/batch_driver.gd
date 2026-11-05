@@ -67,8 +67,17 @@ func wait_scene() -> bool:
 	# 进程拿不到 CPU 时构建和截止同时冻结不了，反而误杀正常局。
 	# 帧预算只随本进程实际模拟推进，争用下自动放宽；外层仍有
 	# run_batch 的进程级墙钟超时兜底。
+	# 就绪等待要帧/墙双预算都耗尽才判负（P1 教学楼专项补证）：纯帧预算
+	# 在主线程空转时会被瞬间烧完，而大图烘焙在后台线程按墙钟推进
+	# （教学楼 1.2 万静态烘焙，240000 帧预算 70 秒即误杀）；纯墙预算
+	# 又会被 CPU 争用饿死（见前注）。两者取 AND：哪个先到都不单独判负。
 	var waited := 0
-	while waited < 18000:
+	var ready_budget := int(OS.get_environment("CQB_BATCH_READY_FRAMES")) \
+		if OS.get_environment("CQB_BATCH_READY_FRAMES") != "" else 18000
+	var ready_wall := int(OS.get_environment("CQB_BATCH_READY_WALL_MS")) \
+		if OS.get_environment("CQB_BATCH_READY_WALL_MS") != "" else 600000
+	var t0 := Time.get_ticks_msec()
+	while waited < ready_budget or Time.get_ticks_msec() - t0 < ready_wall:
 		waited += 1
 		var n := get_tree().current_scene
 		if n != null and n.get("player") != null:
