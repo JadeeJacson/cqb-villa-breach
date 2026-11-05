@@ -1,0 +1,1 @@
+{"_doc":"效果设计 profile「坚韧」（用户授权按效果调参做演示，非标定基线）：截面容量系数调高 -> 翻倒期比值整体下移，预期整栋连着倒下、截面不失效；冲击分档阈值调高、碎裂带收窄 -> 落地只碎接触区、核心保留更多。实际结局以事件账为准。","break_shed":{"frac_of_adjacent":0.08},"impact":{"band_depth_m":[0.8,1.8,1.8],"band_frac":[0.05,0.12,0.22],"extra_frac":0.04,"pred_med_mps":7.5,"pred_strong_mps":16.0},"section_capacity_factor":1.55}
