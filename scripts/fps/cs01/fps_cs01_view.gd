@@ -315,6 +315,15 @@ func sample(value: float) -> void:
     var fl := {}
     if use_timeline and reload_on:
         fl = Cs01Timeline.sample_fingers(t, dur, markers, action == A.RELOAD_EMPTY, bool(snapshot.get("charge_only",false)))
+    # 保持态握法层（profile.grip 数据，口径同 AR 视图）：权重
+    # (1-grip_mag)(1-curl_handle)，换弹两端连续；无数据不执行、行为不变。
+    var grip_cfg: Dictionary = profile.get("grip", {})
+    var hold_w := (1.0 - grip_mag) * (1.0 - float(fl.get("curl_handle", 0.0)))
+    if hold_w > 0.001:
+        if grip_cfg.has("curl"):
+            Hands.curl(skeleton, Hands.FINGERS_L, grip_cfg["curl"], hold_w)
+        if grip_cfg.has("thumb"):
+            Hands.curl(skeleton, Hands.THUMB_L, grip_cfg["thumb"], hold_w)
     Hands.open_hand(skeleton,"L", float(fl.get("open_L", open_left)))
     if not fl.is_empty():
         if float(fl.squeeze_L) > 0.0:
@@ -327,10 +336,17 @@ func sample(value: float) -> void:
         Hands.curl(skeleton, Hands.INDEX_R, Cs01Timeline.F_TRIGGER_DEG, float(fl.trigger_R))
     # 左肩根后移出画（本家 ROOT_RECESS_ANGLE_L）：纯旋转滚转锁骨，IK 目标不动。
     Frame.apply_left_root_recess(skeleton, global_basis, Frame.ROOT_RECESS_AXIS_L, ROOT_RECESS_ANGLE_L)
+    # 逐枪握法数据（profile.grip）：腕部朝向偏移（武器空间欧拉，度）。
+    var grip_basis := Basis.IDENTITY
+    if grip_cfg.has("wrist_rot"):
+        var ge := grip_cfg["wrist_rot"] as Vector3
+        grip_basis = Basis.from_euler(Vector3(deg_to_rad(ge.x), deg_to_rad(ge.y), deg_to_rad(ge.z)))
     var extra := HandAction.sample(hand_action)
     for side in ["R","L"]:
         var target: Vector3 = anchor("WPN_Grip_R").global_position if side == "R" else left_target
         var wrist_basis: Basis = weapon.global_basis*reference[side]
+        if side == "L" and grip_basis != Basis.IDENTITY:
+            wrist_basis = weapon.global_basis * grip_basis * reference[side]
         var palm: Vector3 = contact[side]
         if side == "L":
             wrist_basis = wrist_basis.slerp(weapon.global_basis*mag_basis,grip_mag)

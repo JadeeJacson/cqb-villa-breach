@@ -394,6 +394,17 @@ func sample(value: float) -> void:
     if use_timeline and reload_on:
         fl = _tl_fingers(t, dur, markers, action == A.RELOAD_EMPTY, bool(snapshot.get("charge_only",false)))
         fdeg = _tl_finger_deg()
+    # 保持态握法层（逐枪 profile.grip 数据，见 ArProfile grips 表）：支撑手在
+    # 护木上的手指卷曲微调，权重 (1-grip_mag)(1-curl_handle)——手离护木抓匣
+    # 或钩拉机柄时让位给换弹手指层，换弹两端 grip_mag/curl_handle 均为 0、
+    # 与保持姿势连续。无 grip 数据的枪本块不执行、行为与存量逐字一致。
+    var grip_cfg: Dictionary = profile.get("grip", {})
+    var hold_w := (1.0 - grip_mag) * (1.0 - float(fl.get("curl_handle", 0.0)))
+    if hold_w > 0.001:
+        if grip_cfg.has("curl"):
+            Hands.curl(skeleton, Hands.FINGERS_L, grip_cfg["curl"], hold_w)
+        if grip_cfg.has("thumb"):
+            Hands.curl(skeleton, Hands.THUMB_L, grip_cfg["thumb"], hold_w)
     Hands.open_hand(skeleton,"L", float(fl.get("open_L", open_left)))
     if not fl.is_empty():
         if float(fl.squeeze_L) > 0.0:
@@ -406,10 +417,23 @@ func sample(value: float) -> void:
         Hands.curl(skeleton, Hands.INDEX_R, fdeg.trigger, float(fl.trigger_R))
     # 左肩根后移出画（契约 ROOT_RECESS_*）：纯旋转滚转锁骨，手的 IK 目标不动。
     Frame.apply_left_root_recess(skeleton, global_basis, Frame.ROOT_RECESS_AXIS_L, Frame.ROOT_RECESS_ANGLE_L)
+    # 逐枪握法数据（profile.grip）：腕部朝向偏移（武器空间欧拉，度，进 IK 目标
+    # 基底、按 grip_mag 向弹匣基底 slerp 时自然衰减）与可选的保持态握点微移
+    # （武器空间，米；按保持权重衰减，抓匣/钩柄目标点不受影响）。
+    var grip_basis := Basis.IDENTITY
+    if grip_cfg.has("wrist_rot"):
+        var ge := grip_cfg["wrist_rot"] as Vector3
+        grip_basis = Basis.from_euler(Vector3(deg_to_rad(ge.x), deg_to_rad(ge.y), deg_to_rad(ge.z)))
+    if grip_cfg.has("support_shift"):
+        var shift_w := (1.0 - grip_mag) * (1.0 - clampf(left_rot, 0.0, 1.0))
+        if shift_w > 0.001:
+            left_target += weapon.global_basis * (grip_cfg["support_shift"] as Vector3) * shift_w
     var extra := HandAction.sample(hand_action)
     for side in ["R","L"]:
         var target: Vector3 = anchor("WPN_Grip_R").global_position if side == "R" else left_target
         var wrist_basis: Basis = weapon.global_basis*reference[side]
+        if side == "L" and grip_basis != Basis.IDENTITY:
+            wrist_basis = weapon.global_basis * grip_basis * reference[side]
         var palm: Vector3 = contact[side]
         if side == "L":
             wrist_basis = wrist_basis.slerp(weapon.global_basis*mag_basis,grip_mag)
