@@ -18,6 +18,8 @@
   记一次 stuck 候选，位置取驻留网格中心。阈值是 P0 口径，可 --stuck-sec 改。
 - room_enter 不在运行时记录：由轨迹样本的 room 字段 transitions 推导
   （样本带 room 时）；或用 --rooms-json 外部房间表按坐标补算。
+- doors 段（P1 新增）：door_breach 事件按 1m 位置格聚合（事件里的 door
+  是逐局实例 id、跨局对不齐），给 DefensePlan 的入口集中度做输入。
 - 房间表格式（二选一）：
     {"rooms":[{"id":"g.living","label":"客厅","floor_elev":0.0,
                "bounds":[x0,x1,z0,z1]}, ...]}
@@ -223,6 +225,7 @@ def build_stats(rounds, rooms_arg, stuck_sec):
     dwell_enemy_combat = defaultdict(float)
     flow = Counter()                 # (from_cell, to_cell) 有向转移
     first_contacts = []              # {cell, first_mover}
+    door_cells = defaultdict(lambda: [0, Counter()])   # cell -> [count, {method: n}]
     event_counts = Counter()
     samples_per_round = []
     stuck = []
@@ -295,6 +298,13 @@ def build_stats(rounds, rooms_arg, stuck_sec):
                 if e.get("pos"):
                     first_contacts.append({"cell": list(cell_of(e["pos"])),
                                            "first_mover": e.get("first_mover", "")})
+            elif kind == "door_breach":
+                # P1 新增：按位置格聚合（事件里的 door 是实例 id、跨局不稳定，
+                # 位置格才是可跨局对齐的入口身份；DefensePlan 的入口集中度用它）
+                if e.get("pos"):
+                    c = cell_of(e["pos"])
+                    door_cells[c][0] += 1
+                    door_cells[c][1][e.get("method", "")] += 1
     # 首杀先手率（按格子：玩家先手占比）
     fc_by_cell = defaultdict(lambda: [0, 0])
     for fc in first_contacts:
@@ -387,6 +397,16 @@ def build_stats(rounds, rooms_arg, stuck_sec):
         },
         "rooms": room_rows,
         "rooms_source": "rooms_json" if rooms_arg else ("meta" if meta0.get("rooms") else "none"),
+        "doors": {
+            "note": "door_breach aggregated by 1m position cell (event door ids are per-round instance ids)",
+            "total": int(sum(v[0] for v in door_cells.values())),
+            "by_cell": [
+                {"cell": list(c), "count": int(v[0]),
+                 "share": round(v[0] / max(1, sum(x[0] for x in door_cells.values())), 3),
+                 "methods": dict(v[1])}
+                for c, v in sorted(door_cells.items(), key=lambda kv: -kv[1][0])
+            ],
+        },
         "cover": cover,
         "stuck_derived": stuck,
         "stuck_rule": f"combat-state dwell >= {stuck_sec}s within one 1m cell (offline-derived, P0 rule)",
