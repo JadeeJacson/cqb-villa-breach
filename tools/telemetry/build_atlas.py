@@ -158,8 +158,25 @@ def main() -> int:
         rows = [r for r in results if r["mission"] == mission]
         produced = [r for r in rows if r.get("done") is not None and r["new_jsonl"]]
         failed = [r for r in rows if r not in produced]
+        end_reasons = {"sweep_complete": 0, "operator_dead": 0, "frame_cap": 0, "gm_ended": 0}
+        handled_sum = 0
+        enemies_sum = 0
+        for r in produced:
+            d = r["done"]
+            handled_sum += d.get("handled", 0)
+            enemies_sum += d.get("enemies_total", 0)
+            if d.get("resolved"):
+                end_reasons["sweep_complete"] += 1
+            elif d.get("player_dead"):
+                end_reasons["operator_dead"] += 1
+            elif d.get("frames", 0) >= 15000:
+                end_reasons["frame_cap"] += 1
+            else:
+                end_reasons["gm_ended"] += 1
         entry = {"map": key, "label": label, "attempted": len(rows),
-                 "produced": len(produced), "jsonl_files": len(files)}
+                 "produced": len(produced), "jsonl_files": len(files),
+                 "end_reasons": end_reasons,
+                 "handled_sum": handled_sum, "enemies_sum": enemies_sum}
         if not files:
             entry["error"] = "no jsonl produced"
             summary.append("## %s（%s）\n\n- ⚠️ 无遥测文件产出，见失败局日志。\n" % (key, label))
@@ -251,6 +268,12 @@ def main() -> int:
             ("；失败/未产出局：" + ", ".join("r%02d(exit=%s%s)" % (
                 r["round"], r["exit_code"], ",timeout" if r["timeout"] else "")
                 for r in failed)) if failed else ""))
+        er = entry["end_reasons"]
+        summary.append("- 结束原因：清扫完成 %d / 操作员阵亡 %d / gm 提前结算 %d / 帧上限 %d；"
+                       "敌人处理合计 %d/%d（gm 提前结算多为任务失败条件触发，如人质损失——"
+                       "清扫驱动不做人质保护，此口径下属预期）" % (
+                           er["sweep_complete"], er["operator_dead"], er["gm_ended"],
+                           er["frame_cap"], entry["handled_sum"], entry["enemies_sum"]))
         summary.append("- 轨迹采样 %d；事件 shot %d / hit %d / kill %d / first_contact %d / door_breach %d / throwable %d" % (
             entry["samples"], ev.get("shot", 0), ev.get("hit", 0), ev.get("kill", 0),
             ev.get("first_contact", 0), ev.get("door_breach", 0), ev.get("throwable", 0)))
