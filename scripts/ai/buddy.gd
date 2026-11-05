@@ -47,6 +47,8 @@ const SIGHT_MASK := 1 | 4 | 8 | 64
 ## `_clear_at()`（自救探位）用这一条 —— 挡在他前面的人形确实是要侧身让开的对象。
 const MOVE_MASK := 1 | 2 | 4 | 8
 const Ai = preload("res://scripts/ai/ai_common.gd")
+## Bot 学习 P0 遥测（只记账不参与判定）
+const Telemetry = preload("res://scripts/telemetry/telemetry_recorder.gd")
 var _stair_hop := preload("res://scripts/ai/stair_stall_hop.gd").new()
 ## 净空口径又和这两个不同：选点位问的是"这块地有没有墙/家具/门板"，**不含任何角色层**。
 ## 含了 2 的话，玩家站在哪儿哪儿就"不净空"——实测过这条：占区永远选不出点位，只会退回到站圆心。
@@ -1226,6 +1228,7 @@ func _fire_one_shot() -> void:
                 other.take_damage(_shot_damage(), false, muzzle, self, "torso", context)
         else:
             Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
+    Telemetry.evt("shot", {"shooter": Telemetry.actor_id(self), "shooter_role": "buddy", "weapon": BUDDY_GUN, "pos": Telemetry.v3(muzzle), "target": Telemetry.actor_id(_target), "target_role": Telemetry.role_of(_target), "pellets": 1})
     AudioManager.play_3d("buddy_shot", muzzle, -7.0, randf_range(0.97, 1.03), 60.0)
     SoundBus.ping(muzzle, SoundBus.GUNSHOT, 0.55, self)
     Effects.tracer(muzzle, end_pos)
@@ -1245,6 +1248,7 @@ func _fire_one_shot() -> void:
 ## is_head/part/impact 接受但不使用。damage() 是两参简写，老调用点保留。
 func take_damage(amount: float, _is_head: bool, from_pos: Vector3,
         _attacker: Node3D = null, _part: String = "", _impact: Dictionary = {}) -> void:
+    Telemetry.evt("hit", {"victim": Telemetry.actor_id(self), "victim_role": "buddy", "attacker": Telemetry.actor_id(_attacker), "attacker_role": Telemetry.role_of(_attacker), "amount": snappedf(amount, 0.1), "part": _part, "head": _is_head, "hp_after": snappedf(hp - amount, 0.1), "pos": Telemetry.v3(global_position), "from_pos": Telemetry.v3(from_pos), "dist": snappedf(global_position.distance_to(from_pos), 0.01), "shot_id": int(_impact.get("shot_id", -1))})
     damage(amount, from_pos)
 
 
@@ -1337,6 +1341,7 @@ func revive() -> void:
 
 func _die() -> void:
     if is_dead:return
+    Telemetry.evt("kill", {"victim": Telemetry.actor_id(self), "victim_role": "buddy", "attacker": "", "attacker_role": "", "part": "", "head": false, "pos": Telemetry.v3(global_position), "from_pos": [], "dist": -1.0, "shot_id": -1})
     _stair_hop.pause()
     _command_end("failed", "buddy_dead")
     if is_instance_valid(_body_pose_tween):_body_pose_tween.kill()

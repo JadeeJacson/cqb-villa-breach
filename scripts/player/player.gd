@@ -37,6 +37,8 @@ static var flash_on_frames := 0
 static var melee_kills := 0
 
 const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
+## Bot 学习 P0 遥测（只记账不参与判定）
+const Telemetry = preload("res://scripts/telemetry/telemetry_recorder.gd")
 var current_interact_text := ""
 
 ## 本帧鼠标位移，由视图模型弹簧消费后清零（枪口滞后于视线的来源）
@@ -915,6 +917,7 @@ func _try_ram_door() -> void:
 ## 调用形态，不必再为玩家单开一路。damage() 是本协议的两参简写，老调用点保留。
 func take_damage(amount: float, _is_head: bool, from_pos: Vector3,
         _attacker: Node3D = null, _part: String = "", _impact: Dictionary = {}) -> void:
+    Telemetry.evt("hit", {"victim": Telemetry.actor_id(self), "victim_role": "player", "attacker": Telemetry.actor_id(_attacker), "attacker_role": Telemetry.role_of(_attacker), "amount": snappedf(amount, 0.1), "part": _part, "head": _is_head, "hp_after": snappedf(hp - amount, 0.1), "pos": Telemetry.v3(global_position), "from_pos": Telemetry.v3(from_pos), "dist": snappedf(global_position.distance_to(from_pos), 0.01), "shot_id": int(_impact.get("shot_id", -1))})
     damage(amount, from_pos)
 
 
@@ -932,6 +935,7 @@ func damage(amount: float, from_pos: Vector3) -> void:
         AudioManager.play_voice_2d("player_report", -6.0, "voice_contact",
             {"priority": 2, "source": get_instance_id()})
     if hp <= 0.0:
+        Telemetry.evt("kill", {"victim": Telemetry.actor_id(self), "victim_role": "player", "attacker": "", "attacker_role": "", "part": "", "head": false, "pos": Telemetry.v3(global_position), "from_pos": Telemetry.v3(from_pos), "dist": snappedf(global_position.distance_to(from_pos), 0.01), "shot_id": -1})
         _die()
 
 

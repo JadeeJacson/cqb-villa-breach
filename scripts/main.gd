@@ -13,6 +13,8 @@ const Hears = preload("res://scripts/core/hears.gd")
 const LegacyNavigationReady = preload("res://scripts/world/legacy_navigation_ready.gd")
 const WorldNet = preload("res://scripts/world/world_net.gd")
 const MissionLaunch = preload("res://scripts/flow/mission_launch.gd")
+## Bot 学习 P0 遥测记录（设计第 3 节）：默认开，CQB_TELEMETRY=0 关。
+const TelemetryRecorder = preload("res://scripts/telemetry/telemetry_recorder.gd")
 
 enum Mode { MENU, RUNNING, PAUSED, OVER }
 
@@ -39,6 +41,7 @@ var _menu_time := 0.0
 var _prepared_config: Dictionary = {}
 var _launch_pending := false
 var live_replay: Node
+var telemetry: Node
 
 
 func _ready() -> void:
@@ -371,6 +374,19 @@ func _start_run() -> void:
 
     gm.begin(enemy_count, hostage_count, evidence_count)
     EventBus.run_started.emit()
+    if TelemetryRecorder.enabled():
+        telemetry = TelemetryRecorder.new()
+        telemetry.name = "Telemetry"
+        add_child(telemetry)
+        var tmeta := _telemetry_meta()
+        tmeta["map_id"] = Missions.map_key(GameState.mission)
+        tmeta["map_index"] = GameState.mission
+        tmeta["mode"] = String(scenario.get("name", ""))
+        tmeta["op"] = GameState.op
+        tmeta["seed"] = GameState.pending_seed
+        tmeta["difficulty"] = GameState.difficulty
+        telemetry.begin_round(tmeta)
+        telemetry.bind_player(player)
     Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 
@@ -455,7 +471,39 @@ func _notification(what: int) -> void:
         Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 
+## 遥测局元数据：房间表/掩体点只从关卡现成数据组装（关卡定义 anchors 里
+## role=cover 的点 + cover_points 组的点）；没有这些数据的图两项为空，
+## 遥测照记坐标、房间层留给离线补算，不在此硬凑。
+func _telemetry_meta() -> Dictionary:
+    var rooms: Array = []
+    var covers: Array = []
+    if has_meta("villa_mission"):
+        var s: Dictionary = get_meta("villa_mission")
+        var def = s.get("definition")
+        if def != null:
+            for rid in def.rooms:
+                var r: Dictionary = def.rooms[rid]
+                var fe := 0.0
+                if def.floors.has(r.get("floor")):
+                    fe = float(def.floors[r.get("floor")].get("elevation", 0.0))
+                rooms.append({"id": String(rid), "floor_elev": fe, "bounds": r.get("bounds", [])})
+            for aid in def.anchors:
+                var a: Dictionary = def.anchors[aid]
+                if String(a.get("role", "")) == "cover":
+                    covers.append({"id": String(aid), "pos": a.get("position", [])})
+    for cp in get_tree().get_nodes_in_group("cover_points"):
+        var n := cp as Node3D
+        if n != null:
+            covers.append({"id": "cp_%d" % n.get_instance_id(),
+                "pos": [n.global_position.x, n.global_position.y, n.global_position.z]})
+    return {"rooms": rooms, "cover_points": covers}
+
+
 func _on_run_finished(result: Dictionary) -> void:
+    if telemetry != null:
+        telemetry.finish_round(result)
+        telemetry.queue_free()
+        telemetry = null
     mode = Mode.OVER
     hud.visible = false
     results.show_result(result)

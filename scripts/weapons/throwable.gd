@@ -37,6 +37,8 @@ var _fuse := 1.7
 var _done := false
 var _bounce_cd := 0.0
 const GrenadeVisual = preload("res://scripts/tactics/grenade_visual.gd")
+## Bot 学习 P0 遥测（只记账不参与判定）
+const Telemetry = preload("res://scripts/telemetry/telemetry_recorder.gd")
 
 
 func _ready() -> void:
@@ -82,6 +84,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 
 func _detonate() -> void:
     var pos := global_position
+    Telemetry.evt("throwable", {"kind": kind, "pos": Telemetry.v3(pos), "instigator": Telemetry.actor_id(instigator), "instigator_role": Telemetry.role_of(instigator)})
     SoundBus.ping(pos, SoundBus.FLASHBANG if kind == "flash" else SoundBus.EXPLOSION,
         1.0, instigator if is_instance_valid(instigator) else null)
     if kind == "flash":

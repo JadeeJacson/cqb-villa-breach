@@ -16,6 +16,8 @@ const Objectives = preload("res://scripts/world/objectives.gd")
 const Scenarios = preload("res://scripts/world/scenarios.gd")
 const Reinforcements = preload("res://scripts/world/reinforcements.gd")
 const Charge = preload("res://scripts/world/charge.gd")
+## Bot 学习 P0 遥测（只记账不参与判定）
+const Telemetry = preload("res://scripts/telemetry/telemetry_recorder.gd")
 
 var op := Objectives.SWEEP
 var row: Dictionary = {}
@@ -50,6 +52,7 @@ func _beat(key: String) -> void:
         return
     _beats_seen[key] = true
     EventBus.objective_beat.emit(text, key == "fuse30" or key == "last30")
+    Telemetry.evt("objective", {"key": key, "op": op})
 
 
 func setup(host_node: Node3D, game_manager, builder, mission: int, choice: int) -> void:

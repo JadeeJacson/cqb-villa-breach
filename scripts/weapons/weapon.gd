@@ -9,6 +9,8 @@ extends Node3D
 
 ## 不写 class_name（headless 的全局类表可能没更新），跨文件一律 preload
 const GunKit = preload("res://scripts/weapons/gun_kit.gd")
+## Bot 学习 P0 遥测（只记账不参与判定）
+const Telemetry = preload("res://scripts/telemetry/telemetry_recorder.gd")
 const M870Model = preload("res://scripts/weapons/m870_model.gd")
 const RealismM870Model = preload("res://scripts/weapons/realism_m870_model.gd")
 ## m490 折转铰链的进度→角度纯函数（scripts/fps/shotgun/m490_break_present.gd）
@@ -326,6 +328,7 @@ func try_fire(spread_deg: float) -> bool:
         SoundBus.GUNSHOT_SUPPRESSED if data.suppressed else SoundBus.GUNSHOT,
         data.loudness, _player)
     EventBus.stats_shot_fired.emit()
+    Telemetry.evt("shot", {"shooter": Telemetry.actor_id(_player), "shooter_role": "player", "weapon": String(data.id), "pos": Telemetry.v3(muzzle_world), "pellets": int(data.pellets), "hit": any_hit})
     if any_hit:
         EventBus.stats_shot_hit.emit()
 

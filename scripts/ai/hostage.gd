@@ -8,6 +8,8 @@ extends CharacterBody3D
 ## 这样"护送"这件事是真的要你护，而不是解救后他自顾自跑出画面外。
 
 const Ai = preload("res://scripts/ai/ai_common.gd")
+## Bot 学习 P0 遥测（只记账不参与判定）
+const Telemetry = preload("res://scripts/telemetry/telemetry_recorder.gd")
 const Objectives = preload("res://scripts/world/objectives.gd")
 
 enum State { TIED, RESCUED, DEAD }
@@ -360,11 +362,13 @@ func take_damage(amount: float, is_head: bool, _from: Vector3,
     if state != State.TIED:
         return
     hp -= amount
+    Telemetry.evt("hit", {"victim": Telemetry.actor_id(self), "victim_role": "hostage", "attacker": Telemetry.actor_id(_attacker), "attacker_role": Telemetry.role_of(_attacker), "amount": snappedf(amount, 0.1), "part": _part, "head": is_head, "hp_after": snappedf(hp, 0.1), "pos": Telemetry.v3(global_position), "from_pos": Telemetry.v3(_from), "dist": snappedf(global_position.distance_to(_from), 0.01), "shot_id": int(impact.get("shot_id", -1))})
     # 人质被误伤：语音包 hostage_hurt（"啊——！""救命！有人打中我了！"）
     # 优先级 2：惨叫是"你打错人了"的即时反馈，不能被一串杂音埋掉。
     AudioManager.play_voice_3d("hostage_hurt", global_position, -3.0, 24.0, "voice_man_down",
         {"priority": 2})
     if would_die(hp, is_head):
+        Telemetry.evt("kill", {"victim": Telemetry.actor_id(self), "victim_role": "hostage", "attacker": Telemetry.actor_id(_attacker), "attacker_role": Telemetry.role_of(_attacker), "part": _part, "head": is_head, "pos": Telemetry.v3(global_position), "from_pos": Telemetry.v3(_from), "dist": snappedf(global_position.distance_to(_from), 0.01), "shot_id": int(impact.get("shot_id", -1))})
         _die(is_head,_part,_from,impact)
 
 

@@ -16,6 +16,8 @@ const Floors = preload("res://scripts/world/floors.gd")
 const Hears = preload("res://scripts/core/hears.gd")
 ## S4 自适应导演（决定性/公平/±30%）：GameState.adaptive 关着时 _ad() 恒 1.0
 const Adaptive = preload("res://scripts/world/adaptive_director.gd")
+## Bot 学习 P0 遥测（只记账不参与判定；无记录器时一行空转）
+const Telemetry = preload("res://scripts/telemetry/telemetry_recorder.gd")
 ## --perf 时给本 tick 与 rig 子段计毫秒（scripts/dev/physics_probe.gd），平时一次布尔判断
 const PhysProbe = preload("res://scripts/dev/physics_probe.gd")
 
@@ -1327,6 +1329,8 @@ func _sees_corpse(e: Enemy) -> bool:
 
 func _enter_combat(shout: bool) -> void:
     _set_state(State.COMBAT)
+    var _fc_target: Node3D = target if target != null and is_instance_valid(target) else _player
+    Telemetry.evt("first_contact", {"enemy": Telemetry.actor_id(self), "pos": Telemetry.v3(global_position), "target": Telemetry.actor_id(_fc_target), "target_role": Telemetry.role_of(_fc_target), "target_pos": Telemetry.v3(_fc_target.global_position) if _fc_target != null else []})
     _threat_shouted = false        # 新一轮交火：威胁那句重新备着
     # 4B：接敌瞬间他背对/没在看、而且玩家就在近处 = 被打了个措手不及（8s 余温）。
     # 这是 A 场景（背后当面喊话 ~80%）里 caught_off_guard 分的另一半来源。
@@ -2492,6 +2496,7 @@ func _fire_one_shot() -> void:
     # 曳光画到真实落点（以前固定画瞄准线 40m —— 打偏/打在掩体上时曳光却穿墙飞向你）
     Effects.tracer(muzzle, last_end)
     Effects.muzzle_flash(muzzle)
+    Telemetry.evt("shot", {"shooter": Telemetry.actor_id(self), "shooter_role": "enemy", "weapon": String(_cfg.get("gun", "")), "pos": Telemetry.v3(muzzle), "target": Telemetry.actor_id(t), "target_role": Telemetry.role_of(t), "pellets": shots})
 
 
 
@@ -2978,6 +2983,7 @@ func take_damage(amount: float, is_head: bool, from_pos: Vector3, attacker: Node
     if out_of_fight():
         _suppression = 1.0
     hp -= amount
+    Telemetry.evt("hit", {"victim": Telemetry.actor_id(self), "victim_role": "enemy", "attacker": Telemetry.actor_id(attacker), "attacker_role": Telemetry.role_of(attacker), "amount": snappedf(amount, 0.1), "part": part, "head": is_head, "hp_after": snappedf(hp, 0.1), "pos": Telemetry.v3(global_position), "from_pos": Telemetry.v3(from_pos), "dist": snappedf(global_position.distance_to(from_pos), 0.01), "shot_id": int(impact.get("shot_id", -1))})
     last_hit_head = is_head
     _suppression = clampf(_suppression + 0.45, 0.0, 1.0)
     _stun_timer = maxf(_stun_timer, 0.22)   # 中弹硬直
@@ -2993,6 +2999,7 @@ func take_damage(amount: float, is_head: bool, from_pos: Vector3, attacker: Node
                 limb_submits += 1
                 _surrender()
             return
+        Telemetry.evt("kill", {"victim": Telemetry.actor_id(self), "victim_role": "enemy", "attacker": Telemetry.actor_id(attacker), "attacker_role": Telemetry.role_of(attacker), "part": part, "head": is_head, "pos": Telemetry.v3(global_position), "from_pos": Telemetry.v3(from_pos), "dist": snappedf(global_position.distance_to(from_pos), 0.01), "shot_id": int(impact.get("shot_id", -1))})
         _die(is_head, part, impact, from_pos)
         return
 
