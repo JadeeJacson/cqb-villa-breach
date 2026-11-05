@@ -3,7 +3,10 @@ extends "res://scripts/world/depot_reset/production_lab.gd"
 const DepotManager = preload("res://scripts/world/depot_reset/mission_manager.gd")
 const DepotHUD = preload("res://scripts/world/depot_reset/mission_hud.gd")
 const DepotDirector = preload("res://scripts/world/depot_reset/mission_director.gd")
+const TelemetryRecorder = preload("res://scripts/telemetry/telemetry_recorder.gd")
+const DepotGeometry = preload("res://scripts/world/depot_reset/geometry.gd")
 var gm: GameManager
+var telemetry: Node
 var director: Node
 var hud: HUD
 var results: ResultsScreen
@@ -44,6 +47,21 @@ func _start_session(hostages: int,evidences: int) -> void:
     pause_menu.fullscreen_requested.connect(_fullscreen)
     EventBus.run_finished.connect(_finished)
     gm.begin(total,hostages,evidences)
+    # Bot 学习 P1：重置图不经 main._start_run，记录器在此补装（与 main 同口径，
+    # 只加装配、不改任何结算）。房间/掩体只从关卡现成数据组装。
+    if TelemetryRecorder.enabled():
+        telemetry = TelemetryRecorder.new()
+        telemetry.name = "Telemetry"
+        add_child(telemetry)
+        var tmeta := _telemetry_meta()
+        tmeta["map_id"] = "depot"
+        tmeta["map_index"] = 1
+        tmeta["mode"] = "北仓重置 · 封存行动"
+        tmeta["op"] = GameState.op
+        tmeta["seed"] = seed_value
+        tmeta["difficulty"] = GameState.difficulty
+        telemetry.begin_round(tmeta)
+        telemetry.bind_player(player)
     hud.show_briefing("北仓重置 · 封存行动\n制服全部嫌犯，搜集三处证据，将两名人质护送至西南撤离区后返回。\n人质只有在你八米内才会移动；误伤人质立即失败。\n独立生涯测试入口 · 评级时间线为初始设计值，尚未实玩校准。")
     display.visible = false
     AudioManager.start_ambient()
@@ -81,7 +99,51 @@ func _session_started() -> void:
 func _process(_delta: float) -> void:
     pass # Mission Director owns completion. Never run the lab release-count rule.
 
+## 遥测局元数据：房间/楼层/掩体只读关卡定义现成数据（geometry.read_data），
+## 组装口径与 main._telemetry_meta 一致（bounds = [x0,x1,z0,z1]）。
+func _telemetry_meta() -> Dictionary:
+    var rooms: Array = []
+    var covers: Array = []
+    var d: Dictionary = DepotGeometry.read_data()
+    var elev: Dictionary = {}
+    for f in d.get("floors", []):
+        elev[String(f.get("id", ""))] = float(f.get("elevation", 0.0))
+    var room_rows: Array = []
+    if d.get("rooms") is Array:
+        room_rows = d["rooms"]
+    elif d.get("rooms") is Dictionary:
+        for rid in d["rooms"]:
+            var rr: Dictionary = (d["rooms"] as Dictionary)[rid]
+            rr = rr.duplicate()
+            rr["id"] = String(rid)
+            room_rows.append(rr)
+    for r in room_rows:
+        rooms.append({"id": String(r.get("id", "")), "floor_elev": elev.get(String(r.get("floor", "")), 0.0),
+            "bounds": r.get("bounds", [])})
+    var anchor_rows: Array = []
+    if d.get("anchors") is Array:
+        anchor_rows = d["anchors"]
+    elif d.get("anchors") is Dictionary:
+        for aid in d["anchors"]:
+            var aa: Dictionary = (d["anchors"] as Dictionary)[aid]
+            aa = aa.duplicate()
+            aa["id"] = String(aid)
+            anchor_rows.append(aa)
+    for a in anchor_rows:
+        if String(a.get("role", "")) == "cover":
+            covers.append({"id": String(a.get("id", "")), "pos": a.get("position", [])})
+    for cp in get_tree().get_nodes_in_group("cover_points"):
+        var n := cp as Node3D
+        if n != null:
+            covers.append({"id": "cp_%d" % n.get_instance_id(),
+                "pos": [n.global_position.x, n.global_position.y, n.global_position.z]})
+    return {"rooms": rooms, "cover_points": covers}
+
 func _finished(result: Dictionary) -> void:
+    if telemetry != null:
+        telemetry.finish_round(result)
+        telemetry.queue_free()
+        telemetry = null
     over = true
     result.scenario = "北仓重置 · 封存行动"
     result["depot_reset"] = true

@@ -8,6 +8,7 @@ const Perf = preload("res://scripts/ui/perf_probe.gd")
 const NavigationGate = preload("res://scripts/world/level_sample_builder.gd")
 const Interface = preload("res://scripts/world/mall_reset/mall_reset_interface.gd")
 const Records = preload("res://scripts/world/mall_reset/mall_reset_records.gd")
+const TelemetryRecorder = preload("res://scripts/telemetry/telemetry_recorder.gd")
 const DATA := "res://data/levels/mall_reset/mall_reset."
 @export var encounter_seed := 20261023
 @export var spawn_actors := true
@@ -42,6 +43,7 @@ var shots := 0
 var hits := 0
 var result: Dictionary = {}
 var persist_records := false
+var telemetry: Node
 var _taken: Dictionary = {}
 var menu_camera: Camera3D
 
@@ -230,6 +232,21 @@ func start_action(configured: bool = false) -> void:
     if menu_camera!=null:menu_camera.queue_free()
     _apply_variant()
     _spawn_actors()
+    # Bot 学习 P1：重置图不经 main._start_run，记录器在此补装（正式出击口径
+    # use_game_settings 才装，与 main 同口径，只加装配、不改任何结算）。
+    if use_game_settings and player!=null and TelemetryRecorder.enabled():
+        telemetry = TelemetryRecorder.new()
+        telemetry.name = "Telemetry"
+        add_child(telemetry)
+        var tmeta := _telemetry_meta()
+        tmeta["map_id"] = "mall"
+        tmeta["map_index"] = 3
+        tmeta["mode"] = "商场重置 · 证物撤离"
+        tmeta["op"] = GameState.op
+        tmeta["seed"] = encounter_seed
+        tmeta["difficulty"] = GameState.difficulty
+        telemetry.begin_round(tmeta)
+        telemetry.bind_player(player)
     EventBus.stats_shot_fired.connect(func():
         if not mission_over:shots+=1)
     EventBus.stats_shot_hit.connect(func():
@@ -332,6 +349,27 @@ func _process(delta: float) -> void:
     if not player.current_interact_text.is_empty():hud.text += "\n"+player.current_interact_text
     if mission_over: hud.text += "\n"+("任务完成" if mission_won else "任务失败")+" · F6 重新开始"
 
+## 遥测局元数据：房间/楼层只读本图 level 数据现成表，组装口径与
+## main._telemetry_meta 一致（bounds = [x0,x1,z0,z1]）。
+func _telemetry_meta() -> Dictionary:
+    var rooms: Array = []
+    var covers: Array = []
+    var elev: Dictionary = {}
+    for f in level.get("floors", []):
+        elev[String(f.get("id", ""))] = float(f.get("elevation", 0.0))
+    for r in level.get("rooms", []):
+        rooms.append({"id": String(r.get("id", "")), "floor_elev": elev.get(String(r.get("floor", "")), 0.0),
+            "bounds": r.get("bounds", [])})
+    for a in level.get("anchors", []):
+        if String(a.get("role", "")) == "cover":
+            covers.append({"id": String(a.get("id", "")), "pos": a.get("position", [])})
+    for cp in get_tree().get_nodes_in_group("cover_points"):
+        var n := cp as Node3D
+        if n != null:
+            covers.append({"id": "cp_%d" % n.get_instance_id(),
+                "pos": [n.global_position.x, n.global_position.y, n.global_position.z]})
+    return {"rooms": rooms, "cover_points": covers}
+
 func finish(won: bool) -> void:
     if mission_over: return
     mission_over = true
@@ -343,6 +381,10 @@ func finish(won: bool) -> void:
         if enemy.is_dead:kills+=1
         elif enemy.state==Enemy.State.ARRESTED:arrests+=1
     result = {"version":Records.VERSION,"won":won,"elapsed":elapsed,"evidence":collected,"arrests":arrests,"kills":kills,"shots":shots,"hits":hits,"seed":encounter_seed,"difficulty":GameState.difficulty,"difficulty_name":GameState.diff_name(),"variant":GameState.level_variant,"buddy":with_buddy,"daily":daily_key}
+    if telemetry != null:
+        telemetry.finish_round(result)
+        telemetry.queue_free()
+        telemetry = null
     var saved := false
     if persist_records:
         var key := Records.key_for(GameState.difficulty,with_buddy,GameState.level_variant,daily_key)
