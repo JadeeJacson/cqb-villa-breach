@@ -171,15 +171,39 @@ func clear_door(towards: Vector3=Vector3.INF, allow_open: bool=true) -> bool:
     else:
         look(best.opening_center())
         await tick()
-        # Use the existing pull interaction when the authored safe leaf side
-        # is opposite the operator's approach. Never rewrite Door state.
+        # 先推后拉（2026-11-05 P1 卡门专项实证）：原策略只要来人侧与
+        # ai_open_from 侧不同就一律拉门。但拉门时门板朝操作员摆，而带
+        # ai_open_from 的别墅门有防夹钳制（门板下一姿态碰到战术人员胶囊
+        # 就冻结在当前开度）；service_front 门外是窄角、身后约 0.5m 就是
+        # PlatformParapet，操作员退不出摆弧，开度被钳在 ≈52%，在 is_open
+        # 线（50%）上下横跳，move_to 死循环到超时、整局零战斗。推门时门板
+        # 朝远离操作员一侧摆，身体不在摆弧里、钳制不触发。先试推，推不动
+        # （远侧摆弧被占等）才退回原拉法。两条路都只用真实输入，不改 Door 状态。
         var preferred: Variant=best.get_meta("ai_open_from",actor.global_position)
         var pull: bool=best.push_dir(actor.global_position)!=best.push_dir(preferred)
         if best.locked:event("melee")
         else:
             if pull:Input.action_press("move_back")
+            var frac_before:=best.open_frac
             event("interact")
             Input.action_press("interact")
+            Input.action_release("move_back")
+            Input.action_press("move_forward")
+            for pushing in 90:
+                if actor.is_dead or not result.is_empty():break
+                look(best.opening_center())
+                await tick()
+                if best.is_open:break
+            Input.action_release("move_forward")
+            print("[PLAY-PUSH] ",best.name," open_frac=",best.open_frac," from=",frac_before)
+            if best.is_open or best.open_frac-frac_before>=0.05:
+                Input.action_release("interact");actor._on_interact_released()
+                door_actions+=1
+                print("[PLAY-DOOR] ",best.name," angle=",best.open_frac," side=",best._dir," preferred=",best.push_dir(best.get_meta("ai_open_from",actor.global_position))," mode=",best.mode," player=",actor.global_position)
+                for frame in 30:
+                    if actor.is_dead or not result.is_empty():break
+                    await tick()
+                return true
             Input.action_press("move_back")
             for backing in 18:await tick()
             Input.action_release("move_back")
