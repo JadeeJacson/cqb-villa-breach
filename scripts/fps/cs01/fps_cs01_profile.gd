@@ -23,4 +23,7 @@ static func make(data = null, feel_mult: float = 1.0) -> Dictionary:
         for marker in p[key].markers:
             p[key].markers[marker] *= scale_time
     p["frame"] = {"hip_origin": Vector3(0.12, -0.20, -0.36)}   # 画框适配（2026-11-04 前移修订：z 由 -0.42 前移至 -0.36，见 FpsViewFrame）
+    # 支撑手握法（2026-11-05 精修，字段口径同 ArProfile grips 表）：卡宾口径
+    # 收 C 形握——腕滚转+下沉、拇指离护木上沿贴侧面、手指自下包握；握点不动。
+    p["grip"] = {"wrist_rot": Vector3(-10, 0, 14), "curl": [8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 6.0, 6.0, 6.0], "thumb": [12.0, 8.0, 3.0]}
     return p
