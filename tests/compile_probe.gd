@@ -162,6 +162,8 @@ const TARGETS := [
     "res://tests/verify_stealth_e.gd",
     # P4 开火表现与 S4 自适应导演：契约套件与两个新模块进 parse 清单
     "res://scripts/world/adaptive_director.gd",
+    "res://scripts/telemetry/telemetry_recorder.gd",
+    "res://tests/telemetry/verify_telemetry.gd",
     "res://tests/verify_fire_fx.gd",
     "res://tests/verify_adaptive.gd",
 ]
