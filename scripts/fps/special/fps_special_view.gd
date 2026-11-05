@@ -79,7 +79,7 @@ func _ready() -> void:
     animation.seek(0.4, true)
     skeleton.force_update_all_bone_transforms()
     ArmMaterials.apply(arms)
-    Refiner.refine(arms, skeleton)
+    Refiner.refine_with_sample(arms, skeleton)
     var sleeves := arms.find_child("FPS_Sleeves", true, false) as MeshInstance3D
     arm_shape_report = ArmShape.thicken(sleeves)
     nail_report = ArmMaterials.mark_nails(arms.find_child("FPS_Gloves", true, false) as MeshInstance3D)

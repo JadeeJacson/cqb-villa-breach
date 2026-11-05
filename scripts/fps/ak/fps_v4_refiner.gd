@@ -10,8 +10,9 @@ const SLEEVE_NODE := "FPS_Sleeves"
 const META := "v4_refined"
 static var enabled := true       # A/B 对比用
 ## 包三子项3 样板开关（默认关）：手指增密 + 袖管布褶的精修项，关时逐字走原
-## 路径（套件与各家族基线零影响）。先在 AR 家族出样板图审图，通过后才逐
-## 家族把开启写进各自视图——本轮不许默认打开，防未审先行推广。
+## 路径（套件与各家族基线零影响）。2026-11-05 用户裁决「加大布褶幅度后推广
+## 到全家」：推广家族一律走 refine_with_sample() 入口（开→refine→立即复位，
+## 静态开关不外泄）；未点名的家族（ak/m870 冻结）永远走默认关路径。
 static var sample_refine := false
 # ---- 样板：手指 ----
 const SAMPLE_TAPER_MID := 0.95    # 中节径向收细（乘在指径向放大上）
@@ -21,7 +22,7 @@ const SAMPLE_KNUCKLE_NECK_T := 0.34
 const SAMPLE_KNUCKLE_NECK_W := 0.10
 const SAMPLE_KNUCKLE_DORSAL := 0.4  # 指节隆起的背侧加权幅度（腹侧只剩 0.6）
 # ---- 样板：袖管布褶 ----
-const SAMPLE_WRINKLE_AMP := 0.0013
+const SAMPLE_WRINKLE_AMP := 0.0030  # 2026-11-05 推广定档：1.3→3.0mm（2.5/3.0 两档试图后取 3.0，结账 pkg3_rollout）
 const SAMPLE_WRINKLE_PERIOD := 0.044
 const SAMPLE_WRINKLE_WOBBLE := 1.5
 const SAMPLE_WRINKLE_INNER := 0.8   # 肘内侧压缩区的额外权重
@@ -68,6 +69,14 @@ static func refine(arms: Node, skeleton: Skeleton3D) -> Dictionary:
         report["gloves"] = refine_gloves(g, skeleton)
     if s is MeshInstance3D and not s.has_meta(META):
         report["sleeves"] = refine_sleeves(s, skeleton)
+    return report
+
+
+## 推广家族入口：样板精修只在本次 refine 内生效，返回后开关复位为关。
+static func refine_with_sample(arms: Node, skeleton: Skeleton3D) -> Dictionary:
+    sample_refine = true
+    var report := refine(arms, skeleton)
+    sample_refine = false
     return report
 
 
