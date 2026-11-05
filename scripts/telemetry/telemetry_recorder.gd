@@ -156,9 +156,13 @@ func record_event(kind: String, fields: Dictionary) -> void:
 		var victim := String(fields.get("victim", ""))
 		if String(fields.get("victim_role", "")) == "enemy" and victim != "":
 			_damaged_enemies[victim] = true
-	var row := {"type": "event", "kind": kind, "t": snappedf(_t, 0.001)}
+	# 信封字段（type/kind/t）后写：载荷里同名字段（如投掷物的 kind）不许覆盖信封。
+	var row := {}
 	for key in fields:
 		row[key] = fields[key]
+	row["type"] = "event"
+	row["kind"] = kind
+	row["t"] = snappedf(_t, 0.001)
 	_lines.append(JSON.stringify(row))
 	overhead_usec += Time.get_ticks_usec() - started
 

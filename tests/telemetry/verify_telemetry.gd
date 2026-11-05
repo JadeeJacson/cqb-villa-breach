@@ -74,7 +74,7 @@ func _run() -> void:
     # 同一敌人第二次接敌必须被去重
     Recorder.evt("first_contact", {"enemy": Recorder.actor_id(enemy),
         "pos": Recorder.v3(enemy.global_position), "target": "", "target_role": "", "target_pos": []})
-    Recorder.evt("throwable", {"kind": "flash", "pos": [0.0, 0.0, 0.0],
+    Recorder.evt("throwable", {"throwable_kind": "flash", "pos": [0.0, 0.0, 0.0],
         "instigator": Recorder.actor_id(enemy), "instigator_role": "enemy"})
     Recorder.evt("objective", {"key": "verify_beat", "op": 0})
     rec._sample()
