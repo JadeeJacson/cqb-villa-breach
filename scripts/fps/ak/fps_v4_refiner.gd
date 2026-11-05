@@ -9,6 +9,22 @@ const GLOVE_NODE := "FPS_Gloves"
 const SLEEVE_NODE := "FPS_Sleeves"
 const META := "v4_refined"
 static var enabled := true       # A/B 对比用
+## 包三子项3 样板开关（默认关）：手指增密 + 袖管布褶的精修项，关时逐字走原
+## 路径（套件与各家族基线零影响）。先在 AR 家族出样板图审图，通过后才逐
+## 家族把开启写进各自视图——本轮不许默认打开，防未审先行推广。
+static var sample_refine := false
+# ---- 样板：手指 ----
+const SAMPLE_TAPER_MID := 0.95    # 中节径向收细（乘在指径向放大上）
+const SAMPLE_TAPER_DISTAL := 0.87 # 远节径向收细
+const SAMPLE_KNUCKLE_NECK := 0.05 # 指节隆起之后的收颈深度（径向比例）
+const SAMPLE_KNUCKLE_NECK_T := 0.34
+const SAMPLE_KNUCKLE_NECK_W := 0.10
+const SAMPLE_KNUCKLE_DORSAL := 0.4  # 指节隆起的背侧加权幅度（腹侧只剩 0.6）
+# ---- 样板：袖管布褶 ----
+const SAMPLE_WRINKLE_AMP := 0.0013
+const SAMPLE_WRINKLE_PERIOD := 0.044
+const SAMPLE_WRINKLE_WOBBLE := 1.5
+const SAMPLE_WRINKLE_INNER := 0.8   # 肘内侧压缩区的额外权重
 
 # ---- 手套 ----
 const FINGER_K := 1.30          # 手指径向放大（相对骨骼轴）
@@ -111,8 +127,21 @@ static func refine_gloves(mi: MeshInstance3D, skeleton: Skeleton3D) -> Dictionar
             var ab: Vector3 = (seg[best][1] as Vector3) - a
             var t := clampf((verts[i] - a).dot(ab) / maxf(ab.length_squared(), 1e-8), 0.0, 1.0)
             var c := a + ab * t
-            var bump := 1.0 + KNUCKLE_BUMP * (1.0 - smoothstep(0.0, KNUCKLE_SPAN, t)) * (1.0 if _is_proximal(names[best]) else 0.5)
-            var k_eff := 1.0 + ((kk / fw) * bump - 1.0) * blend
+            var prox := 1.0 if _is_proximal(names[best]) else 0.5
+            var bump := 1.0 + KNUCKLE_BUMP * (1.0 - smoothstep(0.0, KNUCKLE_SPAN, t)) * prox
+            var k_src := kk / fw
+            if sample_refine:
+                # 指节隆起只长手背侧（腹侧收弱）+ 隆起后收颈 + 逐节收细去香肠感
+                var bnm: String = names[best]
+                var pn: Vector3 = PALM_NORMAL[bnm.substr(bnm.length() - 1)]
+                var axn := ab.normalized()
+                var dorsal := (-pn + axn * pn.dot(axn)).normalized()
+                var rv := verts[i] - c
+                var dfac := 1.0 - SAMPLE_KNUCKLE_DORSAL * (1.0 - clampf(rv.normalized().dot(dorsal), 0.0, 1.0)) if rv.length() > 1e-6 else 1.0
+                var neck := SAMPLE_KNUCKLE_NECK * exp(-pow((t - SAMPLE_KNUCKLE_NECK_T) / SAMPLE_KNUCKLE_NECK_W, 2.0)) * prox
+                bump = 1.0 + KNUCKLE_BUMP * (1.0 - smoothstep(0.0, KNUCKLE_SPAN, t)) * prox * dfac - neck
+                k_src *= _sample_taper(bnm)
+            var k_eff := 1.0 + (k_src * bump - 1.0) * blend
             out[i] = c + (verts[i] - c) * k_eff
         else:
             var side := "R" if verts[i].x > 0.0 else "L"
@@ -143,6 +172,17 @@ static func refine_gloves(mi: MeshInstance3D, skeleton: Skeleton3D) -> Dictionar
 
 static func _is_proximal(nm: String) -> bool:
     return nm.contains("-1.") or nm.contains("-2.")
+
+
+## 样板：按指节序号取收细系数（finger2-3.R 的 “3”）；近节不收、中节/远节递减。
+static func _sample_taper(nm: String) -> float:
+    var dot := nm.rfind(".")
+    var base := nm.substr(0, dot)
+    var dash := base.rfind("-")
+    var idx := int(base.substr(dash + 1))
+    if idx >= 3: return SAMPLE_TAPER_DISTAL
+    if idx == 2: return SAMPLE_TAPER_MID
+    return 1.0
 
 
 ## "finger2-1.R" + 1 -> "finger2-2.R"
@@ -224,6 +264,13 @@ static func _sleeve_vertex(v: Vector3, pts: Array[Vector3], palm_n: Vector3) -> 
     var wr_w := 1.0 - smoothstep(CUFF_BAND, WRINKLE_SPAN, to_end)
     var theta := atan2(along_g, along_f)
     rv2 += rv2.normalized() * sin(TAU * to_end / WRINKLE_PERIOD + 2.0 * theta) * WRINKLE_AMP * wr_w * smoothstep(0.004, CUFF_BAND, to_end)
+    # 5) 样板：全袖低幅布褶（环向软褶，相位随 θ 摆动打破同心环；肘内侧压缩区
+    # 略强；两端淡出并避开袖口既有褶区）
+    if sample_refine:
+        var env := smoothstep(0.02, 0.06, s_at) * (1.0 - smoothstep(total - 0.20, total - 0.12, s_at))
+        if env > 0.0:
+            var inner_boost := 1.0 + SAMPLE_WRINKLE_INNER * elbow_w * maxf(0.0, rv2.normalized().dot(-outward))
+            rv2 += rv2.normalized() * (sin(TAU * s_at / SAMPLE_WRINKLE_PERIOD + SAMPLE_WRINKLE_WOBBLE * theta) * SAMPLE_WRINKLE_AMP * env * inner_boost)
     return c + rv2
 
 
@@ -246,21 +293,76 @@ static func _bind_heads(skin: Skin) -> Array[Vector3]:
     return heads
 
 
-## 用新顶点替换第 0 面：先按位置焊接重算法线（避免 UV 缝处着色断裂），其它数组原样保留。
+## 用新顶点替换第 0 面：按位置焊接重算法线（避免 UV 缝处着色断裂），其它数组原样保留。
+## 焊接按方向聚类：同一位置的面法线只有方向夹角 ≤ NORMAL_CLUSTER_DEG 才并入同一
+## 累加簇；每个顶点最终取与自身原作者法线最接近的簇。若某位置出现近反向的簇
+## （夹角 > NORMAL_CREASE_DEG），说明该处是源素材自带的硬折痕——肘弯内侧有一道
+## 近 174° 折痕即是，无条件焊接会把两侧近反向法线平均成垃圾法线（bind 即有
+## 18 面翻转、姿态下放大为肘弯黑裂带）；这类顶点直接保留原作者法线（资产就是
+## 按它着色的），其余顶点照常取重算簇。UV 缝两侧同向，照常焊接。
+const NORMAL_CLUSTER_DEG := 75.0
+const NORMAL_CREASE_DEG := 120.0
+
 static func _commit(mi: MeshInstance3D, arrays: Array, new_verts: PackedVector3Array) -> void:
     var old: ArrayMesh = mi.mesh
     var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
-    var acc := {}
+    var authored: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+    var has_authored := authored.size() == new_verts.size()
+    var cos_limit := cos(deg_to_rad(NORMAL_CLUSTER_DEG))
+    var acc := {}   # key -> Array[Vector3] 各簇的面积加权法线和
     for t in range(0, idx.size(), 3):
         var a := new_verts[idx[t]]
         var fn := (new_verts[idx[t + 2]] - a).cross(new_verts[idx[t + 1]] - a)   # Godot 正面为顺时针：外法线 = (c-a)×(b-a)
+        if fn.length() < 1e-12: continue
+        var fn_n := fn.normalized()
         for k in 3:
             var key := _qkey(new_verts[idx[t + k]])
-            acc[key] = (acc.get(key, Vector3.ZERO) as Vector3) + fn
+            var clusters: Array = acc.get(key, [])
+            var best_ci := -1
+            var best_dot := cos_limit
+            for ci in clusters.size():
+                var cs: Vector3 = clusters[ci]
+                if cs.length() < 1e-12: continue
+                var d := fn_n.dot(cs.normalized())
+                if d > best_dot: best_dot = d; best_ci = ci
+            if best_ci < 0:
+                clusters.append(fn)
+            else:
+                clusters[best_ci] = (clusters[best_ci] as Vector3) + fn
+            acc[key] = clusters
+    var cos_crease := cos(deg_to_rad(NORMAL_CREASE_DEG))
     var normals := PackedVector3Array()
     normals.resize(new_verts.size())
     for i in new_verts.size():
-        var nn: Vector3 = acc.get(_qkey(new_verts[i]), Vector3.UP)
+        var clusters: Array = acc.get(_qkey(new_verts[i]), [])
+        var nn := Vector3.UP
+        var crease := false
+        if clusters.size() > 1:
+            for ai in clusters.size():
+                var ca: Vector3 = clusters[ai]
+                if ca.length() < 1e-12: continue
+                for bi in range(ai + 1, clusters.size()):
+                    var cb: Vector3 = clusters[bi]
+                    if cb.length() < 1e-12: continue
+                    if ca.normalized().dot(cb.normalized()) < cos_crease: crease = true
+        if crease and has_authored and authored[i].length() > 1e-6:
+            nn = authored[i]
+        elif not clusters.is_empty():
+            var pick: Vector3 = clusters[0]
+            if has_authored and authored[i].length() > 1e-6:
+                var an := authored[i].normalized()
+                var bd := -2.0
+                for ci in clusters.size():
+                    var cs: Vector3 = clusters[ci]
+                    if cs.length() < 1e-12: continue
+                    var d := an.dot(cs.normalized())
+                    if d > bd: bd = d; pick = cs
+            elif clusters.size() > 1:
+                var bl := -1.0
+                for ci in clusters.size():
+                    var cs: Vector3 = clusters[ci]
+                    if cs.length() > bl: bl = cs.length(); pick = cs
+            nn = pick
         normals[i] = nn.normalized() if nn.length() > 1e-12 else Vector3.UP
     var out_arrays := arrays.duplicate()
     out_arrays[Mesh.ARRAY_VERTEX] = new_verts
