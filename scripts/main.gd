@@ -17,6 +17,7 @@ const MissionLaunch = preload("res://scripts/flow/mission_launch.gd")
 const TelemetryRecorder = preload("res://scripts/telemetry/telemetry_recorder.gd")
 ## Bot 学习 P1 布防计划运行时（局元数据记账用；刷怪侧接线在各 builder）。
 const DefenseRuntime = preload("res://scripts/telemetry/defense_plan_runtime.gd")
+const BotProf = preload("res://scripts/ai/bot_profile.gd")
 
 enum Mode { MENU, RUNNING, PAUSED, OVER }
 
@@ -287,6 +288,7 @@ func _on_menu_start(daily: bool) -> void:
         GameState.daily_mode = daily
         GameState.daily_seed = int(Time.get_date_string_from_system().replace("-","")) if daily else 0
         GameState.pending_seed = GameState.daily_seed if daily else randi()
+        GameState.bot_profile_id = GameState.profile_for_difficulty()
         Engine.set_meta("mall_reset_launch",true)
         Engine.set_meta("mall_reset_daily",Time.get_date_string_from_system() if daily else "")
         get_tree().change_scene_to_file("res://scenes/dev/mall_reset.tscn")
@@ -304,6 +306,8 @@ func _on_menu_start(daily: bool) -> void:
 func _start_run() -> void:
     if not level_ready or mode != Mode.MENU:
         return
+    # Bot 学习 P2：本局 BotProfile 按难度定（映射表在 GameState）
+    GameState.bot_profile_id = GameState.profile_for_difficulty()
     # Also protect direct/automation callers; a menu selection is not a rebuild.
     if MissionLaunch.requires_rebuild(_prepared_config, _mission_config()):
         _launch_pending = true
@@ -387,6 +391,7 @@ func _start_run() -> void:
         tmeta["op"] = GameState.op
         tmeta["seed"] = GameState.pending_seed
         tmeta["difficulty"] = GameState.difficulty
+        tmeta["bot_profile"] = BotProf.describe()
         # 布防计划身份入元数据（回放/复盘可复现）；分配明细在 begin 之后补记
         # 一条 station_assignment 事件——刷怪发生在遥测建账之前，结果由
         # builder 暂存在场景 meta 上（见各 builder 的 defense_assignment）。

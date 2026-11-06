@@ -16,6 +16,7 @@ const Floors = preload("res://scripts/world/floors.gd")
 const Hears = preload("res://scripts/core/hears.gd")
 ## S4 自适应导演（决定性/公平/±30%）：GameState.adaptive 关着时 _ad() 恒 1.0
 const Adaptive = preload("res://scripts/world/adaptive_director.gd")
+const BotProf = preload("res://scripts/ai/bot_profile.gd")
 ## Bot 学习 P0 遥测（只记账不参与判定；无记录器时一行空转）
 const Telemetry = preload("res://scripts/telemetry/telemetry_recorder.gd")
 ## --perf 时给本 tick 与 rig 子段计毫秒（scripts/dev/physics_probe.gd），平时一次布尔判断
@@ -146,6 +147,28 @@ static func behavior_of_kind(k: int) -> String:
 ## 本局这套类型的参数（KIND_CFG 按难度缩放后的副本）。开火、压制、停顿都读它，
 ## 所以难度只改这一处入口；const 原表不许运行时改（三个类型共用一份）。
 var _cfg: Dictionary = {}
+## BotProfile 本人兵种段（P2 参数收口）：_ready 时按 GameState.bot_profile_id
+## 载入一次，局内不变。_pf 缺键回落代码现值——baseline_v0 与现值逐字相等，
+## 所以默认档行为零漂移（verify_bot_profile 钉住关键参数对照表）。
+var _prof: Dictionary = {}
+
+func _prof_key() -> String:
+    match kind:
+        Kind.RUSH:
+            return "rusher"
+        Kind.MARKSMAN:
+            return "marksman"
+        _:
+            return "infantry"
+
+func _pf(key: String, default: float) -> float:
+    return float(_prof.get(key, default)) if _prof.has(key) else default
+
+## 巡逻视锥走档案，其余状态仍走 fov_cos_for 原表（档案只收了巡逻锥这一格）。
+func _fov_cos(st: int) -> float:
+    if st == State.PATROL:
+        return _pf("vision_cone_cos", SIGHT_FOV_COS)
+    return fov_cos_for(st)
 const SIGHT_FOV_COS := cos(deg_to_rad(55.0))
 ## 起疑/戒备/搜索时视野放宽到 ±75°（端着枪四处扫），但**不是**全向。
 ## 以前只有 PATROL 限视角，其它状态都是 360° 透视 —— 背对玩家在搜房的人照样"看见"身后的你，
@@ -578,9 +601,20 @@ func _ready() -> void:
     _ad_digest = Adaptive.digest(GameState.pending_seed, GameState.career)
     _ad_pressure = Adaptive.pressure_input(GameState.career)
     # 判定体积在 _build_body() 里随关节树一起挂 —— 见 Hitboxes.attach
+    _prof = BotProf.segment(_prof_key())
     var base_cfg: Dictionary = KIND_CFG[kind].duplicate(true)
     base_cfg["dmg"] = damage_band(base_cfg)
     _cfg = GameState.scaled_kind(base_cfg, GameState.diff_cfg())
+    # BotProfile 交战参数覆盖（在难度缩放之后、档案层与难度层分开记账）：
+    # burst_len 是连发数中枢——保持原带宽、只移中枢；burst_gap 直接换间隔。
+    if _prof.has("burst_len"):
+        var bw: Array = _cfg["burst"]
+        var bwid := int(bw[1]) - int(bw[0])
+        var bcen := int(round(_pf("burst_len", float(int(bw[0]) + int(bw[1])) / 2.0)))
+        var blo := maxi(1, bcen - bwid / 2)
+        _cfg["burst"] = [blo, blo + bwid]
+    if _prof.has("burst_gap_ms"):
+        _cfg["burst_cd"] = _pf("burst_gap_ms", float(_cfg["burst_cd"]) * 1000.0) / 1000.0
     hp = _cfg["hp"]
     _hp_max = hp
     # 每个人扛压能力不同：阈值带随机，避免一屋子人整齐划一地同时举手
@@ -592,6 +626,8 @@ func _ready() -> void:
         0: _morale_floor = 6.0
         2: _morale_floor = randf_range(48.0, 58.0)
         _: pass                          # 普通：保持 30~48
+    # BotProfile 投降阈值倍率：作用在性格结算后的最终底线（基线 1.0 不变）
+    _morale_floor *= _pf("surrender_threshold", 1.0)
     _mag = _mag_size()
 
     var shape := CollisionShape3D.new()
@@ -825,9 +861,9 @@ func _update_vision() -> void:
                 var dist_p := to_p.length()
                 var dir_p := to_p / maxf(dist_p, 0.001)
                 var facing: Vector3 = _rig.gaze_forward() if _rig != null else -global_transform.basis.z
-                var in_cone := facing.dot(dir_p) >= fov_cos_for(state) or dist_p <= SIGHT_NEAR_SENSE
+                var in_cone := facing.dot(dir_p) >= _fov_cos(state) or dist_p <= SIGHT_NEAR_SENSE
                 see_acc += see_rate(in_cone, p.is_crouched(), p.flashlight_exposure_at(_eye_pos()) > 0.02,
-                    float(_perc()["see"])) * 0.12
+                    float(_perc()["see"])) * (1.0 if in_cone else _pf("peripheral_alert", 1.0)) * 0.12
                 _face_pos = p.global_position
                 _face_timer = 1.2
                 if see_acc >= 1.0:
@@ -892,7 +928,7 @@ func _can_see_node(n: Node3D) -> bool:
     var near_r := SIGHT_NEAR_SENSE
     if n is Player and (n as Player).is_crouched():
         near_r *= 0.5
-    if facing.dot(dir) < fov_cos_for(state) and dist > near_r:
+    if facing.dot(dir) < _fov_cos(state) and dist > near_r:
         return false
 
     # 视距：夜间 15m，手电打亮那段 30m，蹲着更近，最近开过火 +12，再按时段缩放
@@ -902,7 +938,7 @@ func _can_see_node(n: Node3D) -> bool:
         var p := n as Player
         lit = p.flashlight_exposure_at(eye) > 0.02
         crouched = p.is_crouched()
-    var max_dist := sight_range(lit, crouched, _player_fired_timer > 0.0, float(_perc()["see"]))
+    var max_dist := sight_range(lit, crouched, _player_fired_timer > 0.0, float(_perc()["see"])) * (_pf("vision_range_m", SIGHT_BASE_D) / SIGHT_BASE_D)
     if dist > max_dist:
         return false
 
@@ -962,7 +998,7 @@ func _on_heard(pos: Vector3, radius: float, kind: StringName, source: Node) -> v
         return
     var closeness := clampf(1.0 - d / maxf(radius_eff, 0.001), 0.0, 1.0)
     # 噩梦档听觉灵敏：同样的声音事件按 hear 倍率放大警觉增益（其余档 ×1.0 逐字不变）
-    alertness = clampf(alertness + SoundBus.alert_gain(kind) * (0.45 + 0.55 * closeness) * _hear_mult() * _ad(&"hear"), 0.0, 100.0)
+    alertness = clampf(alertness + SoundBus.alert_gain(kind) * (0.45 + 0.55 * closeness) * _hear_mult() * _ad(&"hear") * _pf("hear_gain", 1.0), 0.0, 100.0)
     if kind == SoundBus.GUNSHOT or kind == SoundBus.GUNSHOT_SUPPRESSED:
         _player_fired_timer = 5.0
     # 玩家喊「警察！放下武器！」：听得见就得掉士气，这是招降而不是暴露位置
@@ -1234,7 +1270,7 @@ func _pick_cover_threat(from_pos: Vector3) -> Dictionary:
         var occ := _occlusion(cp.global_position, eye)
         if occ <= 0.0:
             continue
-        var score := occ * 2.4 - d_self * 0.12
+        var score := occ * 2.4 * _pf("cover_score_w_angle", 1.0) - d_self * 0.12 * _pf("cover_score_w_dist", 1.0)
         if _claimed(cp):
             score -= 0.9
         if score > best_score:
@@ -1268,7 +1304,7 @@ func _on_alert_share(from: Node, target_pos: Vector3) -> void:
     # 2026-10 第 3 批把目击死亡那条修成同层（`_on_other_died` 里的 2.2m 高差门）时，
     # 这一条漏了 —— 于是二楼一个人发现玩家，一楼整栋楼的人都被广播过来。
     # 「同区域」这一半要等地图数据描述给出房间归属表才能做，现在先按同层 + 20m 收口。
-    if global_position.distance_to(from.global_position) < 20.0 \
+    if global_position.distance_to(from.global_position) < _pf("callout_radius_m", 20.0) \
             and Floors.same_floor(GameState.mission, from.global_position, global_position):
         alertness = clampf(alertness + 55.0, 0.0, 100.0)
         # 据守者从这里往下只会被 `_alert_to` 改成"转身抬枪"，目的地不动（见该函数的闸门）
@@ -1295,7 +1331,7 @@ func _on_other_died(enemy: Node) -> void:
             # 目击队友死亡：立即警觉，冲向队友倒下处
             if state == State.PATROL or state == State.SUSPICIOUS:
                 _alert_to(e.global_position)
-            morale -= float(MORALE["witness_death"]) * _ad(&"morale")
+            morale -= float(MORALE["witness_death"]) * _ad(&"morale") * _pf("morale_hit", 1.0)
             _friend_down_t = 10.0               # 4B：传染余温（10s 内的遭遇评估带 +0.15）
             _maybe_hesitate(false)
         else:
@@ -1314,7 +1350,7 @@ func _on_other_died(enemy: Node) -> void:
         # 目击队友死亡：立即警觉，冲向队友倒下处
         if state == State.PATROL or state == State.SUSPICIOUS:
             _alert_to(e.global_position)
-        morale -= float(MORALE["witness_death"]) * _ad(&"morale")
+        morale -= float(MORALE["witness_death"]) * _ad(&"morale") * _pf("morale_hit", 1.0)
         _friend_down_t = 10.0               # 4B：传染余温（10s 内的遭遇评估带 +0.15）
         _maybe_hesitate(false)
 
@@ -1348,7 +1384,7 @@ func _enter_combat(shout: bool) -> void:
             var facing := -global_transform.basis.z
             if facing.dot(to_p.normalized()) < 0.2:
                 _caught_t = 8.0
-    _fire_cooldown = randf_range(0.35, 0.8) * _ad(&"hesitate")   # 接敌犹豫（S4 ±30%）
+    _fire_cooldown = randf_range(0.35, 0.8) * _ad(&"hesitate") * (_pf("reaction_ms", 575.0) / 575.0)   # 接敌犹豫（S4 ±30%）× BotProfile 反应中枢（现行带中枢 575ms 归一）
     _burst_left = 0
     _reposition_cd = 0.0
     # 新一轮交战从"站在原地"开始：上一格掩体是按上一个位置挑的，人挪了它就不挡了
@@ -1600,12 +1636,12 @@ func _tick_combat(delta: float) -> void:
         _frag_flee_left = maxf(0.0, _frag_flee_left - delta)
         _stair_hop.pause()
         if not Ai.step_flee(self, _frag_flee_dir, _frag_flee_origin, FRAG_FLEE_DIST,
-                float(KIND_CFG[kind]["combat_speed"]), delta):
+                float(KIND_CFG[kind]["combat_speed"]) * _pf("advance_speed_pref", 1.0), delta):
             _frag_flee_left = 0.0
     elif _nav_active:
         # 探头那半步要慢下来（0.45 倍），否则读起来是"冲出去"而不是"探出去"。
         # 转移与老行为都按 KIND_CFG 的原速 —— 速度是 V3.1 定过的手感，难度表不缩放它。
-        _move(float(KIND_CFG[kind]["combat_speed"]) * _tack_speed(), delta)
+        _move(float(KIND_CFG[kind]["combat_speed"]) * _pf("advance_speed_pref", 1.0) * _tack_speed(), delta)
     else:
         _hold(delta)
 
@@ -1681,11 +1717,11 @@ func _tick_flush(delta: float) -> void:
     var aim_pt: Vector3 = t.global_position
     if not flush_clear(global_position, aim_pt, _friend_positions(), _hostage_positions()):
         flush_refused += 1
-        _flush_cd = FLUSH_CD * 0.5
+        _flush_cd = _pf("grenade_cooldown_s", FLUSH_CD) * 0.5
         return
     flush_throws += 1
     flush_landings.append({"from": global_position, "to": aim_pt})
-    _flush_cd = FLUSH_CD
+    _flush_cd = _pf("grenade_cooldown_s", FLUSH_CD)
     _flush_windup = FLUSH_TELEGRAPH
     _say("flush", global_position, -6.0, 26.0)
     SoundBus.ping(global_position, SoundBus.SHOUT, 1.0, self)
@@ -2133,9 +2169,9 @@ func _pick_cover() -> Dictionary:
         var occ := _occlusion(cp.global_position, tgt_eye)
         if occ <= 0.0:
             continue            # 为挡不住的格子跑过去，等于背着枪穿过院子
-        var score := occ * 2.4 - d_self * 0.12
+        var score := occ * 2.4 * _pf("cover_score_w_angle", 1.0) - d_self * 0.12 * _pf("cover_score_w_dist", 1.0)
         if Cover.hides_crouched(h):
-            score += 0.35
+            score += 0.35 * _pf("cover_score_w_height", 1.0)
         if _claimed(cp):
             score -= 0.9
         if cp == _cover_cp:
@@ -2207,7 +2243,7 @@ func _tack_decide() -> bool:
 
 func _next_peek_cd() -> float:
     var a := _aggro()
-    var lo := lerpf(PEEK_CD_HI, PEEK_CD_LO, a)
+    var lo := lerpf(PEEK_CD_HI, PEEK_CD_LO, a) * (_pf("peek_cooldown_s", 1.95) / 1.95)   # BotProfile 探头冷却（以现行带中枢 1.95s 归一）
     # 压制角色探头更勤（他就是那挺 base of fire），包抄的人专心走位、少露头
     if _tactics_squad():
         if _role == Role.SUPPRESS:
@@ -2279,12 +2315,12 @@ func _start_peek() -> void:
     if maxf(gl, gr) < 0.45:
         _peek_side = 0.0
         _tack = Tack.PEEK
-        _peek_timer = PEEK_OUT + 0.30
+        _peek_timer = _pf("peek_time_s", PEEK_OUT) + 0.30
         return
     var sgn := -1.0 if gl > gr else 1.0
     _peek_side = sgn
     _tack = Tack.PEEK
-    _peek_timer = PEEK_OUT + 0.30       # 走出去那 0.3m 的时间也算在窗口里
+    _peek_timer = _pf("peek_time_s", PEEK_OUT) + 0.30       # 走出去那 0.3m 的时间也算在窗口里
     _nav_to(global_position + side * sgn * PEEK_STEP)
 
 
@@ -2523,7 +2559,7 @@ func _fire_one_shot() -> void:
 func _update_morale(delta: float) -> void:
     var scale := _morale_scale()      # 今天恒 1.0：DIFF_PLAN 里还没有 morale_scale 这个键
     var cap := float(MORALE["start"])
-    if hp < _hp_max * float(MORALE["wound_half"]):
+    if hp < _hp_max * _pf("retreat_hp_frac", float(MORALE["wound_half"])):
         cap = float(MORALE["cap_wounded"])
     if hp < _hp_max * float(MORALE["wound_quarter"]):
         cap = float(MORALE["cap_critical"])        # 半条命都没了：撑不住几秒就会举手
@@ -2534,7 +2570,7 @@ func _update_morale(delta: float) -> void:
             drain *= Det.COVERED_AIM_DRAIN
         morale -= drain * scale * delta
     else:
-        morale += float(MORALE["recover"]) * delta
+        morale += float(MORALE["recover"]) * float(MORALE["recover"]) / maxf(_pf("morale_recover_s", float(MORALE["recover"])), 0.01) * delta
     morale -= _suppression * float(MORALE["suppression_drain"]) * scale * delta
     morale = clampf(morale, 0.0, cap)
 

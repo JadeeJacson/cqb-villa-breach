@@ -49,6 +49,29 @@ var adaptive := false
 ## adaptive 的差异是刻意的，见 P1_WIRING_REPORT。
 var defense_adaptation := true
 
+## Bot 学习 P2 BotProfile 选择面：本局敌人/搭档读哪份行为参数档案
+## （data/telemetry/bot_profiles/<id>.json，加载器 scripts/ai/bot_profile.gd）。
+## 默认 baseline_v0 = 收口时的代码现值，行为逐字不变（P2 硬门 verify 钉住）。
+## 不进存档：正式开局由 main 按难度映射写入（profile_for_difficulty），
+## 测试/锦标赛驱动可直接写本字段点名档案。rookie 与 baseline_v0 数值等价
+## （rookie 即 gen0 基线），区别只在身份与 derived_from 记账。
+var bot_profile_id := "baseline_v0"
+
+## 难度 → BotProfile 映射（P2 第四件写死，现有难度只有三档）：
+## 标准→rookie、硬核→veteran、噩梦→elite；噩梦且战术档为小队档
+## （enemy_tactics ≥ TACTICS_SQUAD）时升 ace——ace 是末代最优的协同
+## 特化变体，只有真有小队协同的局才吃得到它的协同组参数。
+func profile_for_difficulty() -> String:
+    if difficulty == DIFF_NIGHTMARE and enemy_tactics >= TACTICS_SQUAD:
+        return "ace"
+    match clampi(difficulty, 0, DIFF_PLAN.size() - 1):
+        DIFF_HARD:
+            return "veteran"
+        DIFF_NIGHTMARE:
+            return "elite"
+        _:
+            return "rookie"
+
 ## 潜行规则开关（PLAN_stealth §1.5 载体：热键 P 切，**不持久化、不进菜单**）。
 ## 只圈别墅（mission==0）：听觉加介质 / 死亡改「目击或听见」/ 情报走听觉不再瞬移。
 ## 听觉那一路的实际开关是 Hears.enabled（由 main.gd 随本位一起拨），本位是 UI 与

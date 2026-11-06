@@ -5,6 +5,7 @@ const DepotHUD = preload("res://scripts/world/depot_reset/mission_hud.gd")
 const DepotDirector = preload("res://scripts/world/depot_reset/mission_director.gd")
 const TelemetryRecorder = preload("res://scripts/telemetry/telemetry_recorder.gd")
 const DefenseRuntime = preload("res://scripts/telemetry/defense_plan_runtime.gd")
+const BotProf = preload("res://scripts/ai/bot_profile.gd")
 const DepotGeometry = preload("res://scripts/world/depot_reset/geometry.gd")
 var gm: GameManager
 var telemetry: Node
@@ -17,6 +18,8 @@ var over := false
 func _start_session(hostages: int,evidences: int) -> void:
     GameState.op = 1
     GameState.with_buddy = true
+    # Bot 学习 P2：北仓独立入口同样按难度定本局 BotProfile（与 main 同口径）
+    GameState.bot_profile_id = GameState.profile_for_difficulty()
     # 2026-10-25 北仓槽位转正：试运行不计生涯（与双环旅馆经 motel_ring 场景同款语义）——
     # 封存行动的评级时间线是初始设计值未实玩校准，写进真档案就是冒充验收。
     # 校准后摘掉这行即可归入正式生涯。
@@ -61,6 +64,7 @@ func _start_session(hostages: int,evidences: int) -> void:
         tmeta["op"] = GameState.op
         tmeta["seed"] = seed_value
         tmeta["difficulty"] = GameState.difficulty
+        tmeta["bot_profile"] = BotProf.describe()
         var dp_rt := DefenseRuntime.new()
         dp_rt.setup("depot", GameState.defense_adaptation)
         tmeta["defense_plan"] = dp_rt.describe()

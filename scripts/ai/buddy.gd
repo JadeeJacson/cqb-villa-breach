@@ -15,6 +15,12 @@ const GRAVITY := ActorKit.GRAVITY   # 单一真值在 ActorKit（P4-3 S1）
 ## （[11,15] 按 vk9 当前 19 点伤害校准，枪表调了同比传导）；原先两处写死
 ## 的 randf_range(11, 15) 已删。连发/换弹节奏是行为参数，仍在本文件常数里。
 const BUDDY_GUN := "vk9"
+## BotProfile 搭档段（P2 参数收口）：出生时载入一次；基线值与本人现行
+## 字面量逐字相等（burst 3~5 / 间隔 0.12 / 视锥 cos70° / 感知 26m）。
+var _prof: Dictionary = {}
+
+func _pf(key: String, default: float) -> float:
+    return float(_prof.get(key, default)) if _prof.has(key) else default
 const BUDDY_DMG_FRAC := [11.0 / 19.0, 15.0 / 19.0]
 const FOLLOW_SPEED := 3.4
 const FOLLOW_BACK := 1.8         # 跟随站位：玩家身后（原先裸写在 FOLLOW 分支，P4-3 M2）
@@ -47,6 +53,7 @@ const SIGHT_MASK := 1 | 4 | 8 | 64
 ## `_clear_at()`（自救探位）用这一条 —— 挡在他前面的人形确实是要侧身让开的对象。
 const MOVE_MASK := 1 | 2 | 4 | 8
 const Ai = preload("res://scripts/ai/ai_common.gd")
+const BotProf = preload("res://scripts/ai/bot_profile.gd")
 ## Bot 学习 P0 遥测（只记账不参与判定）
 const Telemetry = preload("res://scripts/telemetry/telemetry_recorder.gd")
 var _stair_hop := preload("res://scripts/ai/stair_stall_hop.gd").new()
@@ -279,6 +286,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _ready() -> void:
+    _prof = BotProf.segment("buddy")
     EventBus.enemy_arrested.connect(_acknowledge_success)
     EventBus.hostage_rescued.connect(_acknowledge_success)
     # 小队命令的键位注册在这里，而不是 `game_state.gd:_register_input()`：
@@ -515,11 +523,11 @@ func _can_see(e: Enemy) -> bool:
     var eye: Vector3 = _rig.gaze_origin() if _rig != null else global_position + EYE_OFFSET
     var to := e.global_position + Vector3.UP * 1.2 - eye
     var dist := to.length()
-    if dist > SIGHT_RANGE:
+    if dist > _pf("vision_range_m", SIGHT_RANGE):
         return false
     var dir := to / dist
     var facing: Vector3 = _rig.gaze_forward() if _rig != null else -global_transform.basis.z
-    if facing.dot(dir) < SIGHT_FOV_COS:
+    if facing.dot(dir) < _pf("vision_cone_cos", SIGHT_FOV_COS):
         return false
     var q := PhysicsRayQueryParameters3D.create(eye, eye + dir * dist, SIGHT_MASK)
     var hit := get_world_3d().direct_space_state.intersect_ray(q)
@@ -1180,7 +1188,8 @@ func _tick_firing(_delta: float) -> void:
         _fire_cooldown = 0.25
         return
     if _burst_left <= 0:
-        _burst_left = randi_range(3, 5)
+        var bc := int(round(_pf("burst_len", 4.0)))
+        _burst_left = randi_range(maxi(1, bc - 1), bc + 1)
         _fire_cooldown = 0.0
         if not _shouted_engage:
             _shouted_engage = true
@@ -1193,7 +1202,7 @@ func _tick_firing(_delta: float) -> void:
         _reload_timer = 2.0
         _fire_cooldown = 2.0
     else:
-        _fire_cooldown = 0.12 if _burst_left > 0 else randf_range(0.9, 1.5)
+        _fire_cooldown = _pf("burst_gap_ms", 120.0) / 1000.0 if _burst_left > 0 else randf_range(0.9, 1.5)
 
 
 ## 每一发的伤害：绑定枪（BUDDY_GUN）的枪表伤害 × 设计比例带，逐发掷点。
