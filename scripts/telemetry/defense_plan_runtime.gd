@@ -59,7 +59,13 @@ func setup(p_map_id: String, on: bool) -> bool:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not parsed is Dictionary:
 		return false
-	var plan: Dictionary = parsed
+	return load_from_dict(parsed, p_map_id)
+
+
+## 计划字典 → 本对象（setup 的后半段单列：verify 喂构造的坏计划验夹具，
+## 不必往 res:// 里写临时文件）。
+func load_from_dict(plan: Dictionary, p_map_id: String) -> bool:
+	map_id = p_map_id
 	if String(plan.get("format", "")) != FORMAT:
 		return false
 	if String(plan.get("map_id", "")) != p_map_id:
