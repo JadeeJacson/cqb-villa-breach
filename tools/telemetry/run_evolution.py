@@ -23,6 +23,12 @@
   250s 与 150s 的可处理数同为个位数，信号同源、墙钟省 40%；
   其余图 15000。首轮 gen0 跑 28 分钟仅完 2/36 局后按此定标重开
   （未消费任何适应度结果，公式与协议未动）。
+  v2 定标（首轮重开后实测再收缩）：商场在 4 并行下单局 269–894s、
+  6 局全 timeout 且操作员仅处理个位数敌人（近零信号），一代 36 局
+  按当时速率需约 5 小时。故每代改 2 局（别墅+北仓，两张操作员能
+  打完、守方有真实交火的图），商场退出训练轮换、只进验收赛（双方
+  同条件）；教学楼/旅馆验证轮换一并取消（验证职能由复古赛与验收
+  的留出图承担）。计划代数改 10 代、预算守卫由调用方给 5.5h。
   设计原案 48×12×40 在本沙箱单局 228–604s 的实测下需数百小时，
   不可达，按工单「宁小而跑完」缩减并如实记录。
 - 断点续跑：state.json 落盘种群与历史，重跑同命令即续。
@@ -170,10 +176,10 @@ def behavior_check(records):
 
 
 def gen_match_plan(gen):
-    third = [3, 4, 2][gen % 3]  # 商场（训练）/ 教学楼（验证）/ 旅馆（验证）轮换
-    maps = [0, 1, third]
+    # v2 定标（见文件头注）：每代 2 局 = 别墅 + 北仓。
+    maps = [0, 1]
     assert HELD_OUT_MAP not in maps, "留出图电视台混入地图池"
-    seeds = [880000 + gen * 1000 + s * 100 + 17 for s in range(3)]
+    seeds = [880000 + gen * 1000 + s * 100 + 17 for s in range(2)]
     return maps, seeds, gen % 3
 
 
@@ -224,7 +230,7 @@ def main() -> int:
             write_profile(profiles_dir, ind["id"], ind["genes"], buddy_seg,
                           "evo_gen%d" % gen)
         maps, seeds, route = gen_match_plan(gen)
-        jobs = [(ind, maps[s], seeds[s], route) for ind in pop for s in range(3)]
+        jobs = [(ind, maps[s], seeds[s], route) for ind in pop for s in range(len(maps))]
         # 长局先发（商场 > 北仓 > 教学楼 > 旅馆 > 别墅的实测墙钟序），
         # 减少一代收尾被单个商场局拖住的尾延迟。
         cost = {3: 5, 1: 4, 4: 3, 2: 2, 0: 1}
