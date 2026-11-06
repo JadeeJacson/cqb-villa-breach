@@ -1,9 +1,10 @@
-# DefensePlan 格式定稿（cqb.defense_plan v1）
+# DefensePlan 格式定稿（cqb.defense_plan v2）
 
 Bot 学习系统 · 局间布防计划（设计文档 `BOT_LEARNING_DESIGN.md` 5.2 的落地格式）。
 生成器：`tools/telemetry/build_defense_plan.py`（离线工具）。
-**本格式在 P1 前半只生成、只审查，不接线**：仓库内没有任何游戏运行时代码
-读取 defense_plan.json（接线是 P1 后半的独立工作，需另行批准）。
+v1（P1 前半）只生成、只审查；**v2（P1 后半）起随游戏落仓并由运行时加载器
+`scripts/telemetry/defense_plan_runtime.gd` 读取**。v2 相对 v1 的变化只有
+第 7 节的楼层拆分，§1–§6 口径不变。
 
 ---
 
@@ -12,7 +13,7 @@ Bot 学习系统 · 局间布防计划（设计文档 `BOT_LEARNING_DESIGN.md` 5
 | 字段 | 类型 | 说明 |
 |---|---|---|
 | `format` | string | 固定 `"cqb.defense_plan"` |
-| `version` | int | 1 |
+| `version` | int | 2（v1 产物仍可被加载器读，见 §7） |
 | `map_id` | string | 与 heatmap_data 的 map_id 一致 |
 | `generated_from` | object | 溯源：`heatmap_file`（文件名）、`heatmap_format`、`heatmap_rounds`（源局数）、`heatmap_event_counts`（源事件计数快照） |
 | `seed` | int | 生成种子；同 heatmap + 同种子 → 产物逐字节一致 |
@@ -40,10 +41,8 @@ Bot 学习系统 · 局间布防计划（设计文档 `BOT_LEARNING_DESIGN.md` 5
 | `multiplier` | 最终倍率 = clamp(1 + `gain_coef` × gain, `clamp_lo`, `clamp_hi`)，默认 gain_coef=1.0、夹 [0.5, 2.0]。再经 §2.1 保底修正 |
 | `floored` | bool，该站位是否被保底规则抬过（审计用） |
 
-已知口径限制：heatmap 的网格是 XZ 柱口径（跨楼层混合，没有楼层维），
-多层图（商场/教学楼/电视台）站位的 route_heat 会混入上下层同柱的热度，
-高增益站位在审查时要结合楼层人工复核；待统计层补楼层维后公式不变、
-输入变准。
+v1 已知口径限制（v2 已解，见 §7）：heatmap 的网格是 XZ 柱口径（跨楼层混合，
+没有楼层维），多层图站位的 route_heat 会混入上下层同柱的热度。
 
 ### 2.1 保底规则（设计 5.2「最低站位不许低于基线 1/3」的实现）
 
@@ -117,3 +116,26 @@ else:                               multiplier = 1.0
   round 到 4 位小数后输出。
 - 自带校验：`--verify-determinism` 同输入同种子跑两遍比对字节，
   不一致 exit 1。图册流水线默认开启。
+
+## 7. v2 楼层拆分（P1 后半）
+
+- `stations[]` 新增 `floor`（层序，定不了层为 −1）与 `floor_unknown`（bool）。
+  定层口径：作者锚点站位用其真实 Y 按该图楼层带划分；遥测反推站位
+  （别墅/商场）用其**来源轨迹的 Y 中位数**定层（生成器内部字段 `floor_y`，
+  不进产物；产物 `pos` 仍是簇质心，与 v1 同坐标口径）。
+- 楼层带与运行时 `scripts/world/floors.gd` 的 BANDS 同源同界（[lo, hi)）；
+  classroom / tv_station 不在 floors.gd 表内，离线侧按实测可行走面标高
+  （教学楼 0/4.8/8.4/12.0、电视台 0/3.4/6.8/10.2）的中点自备带，带表随
+  heatmap 的 `floor_bands` 字段落盘溯源。
+- 热力增益按层隔离：heatmap 新增 `grid.dwell_by_floor` /
+  `grid.flow_top_by_floor`（跨层流线转移不计入任一层）；站位只吃同层
+  dwell + 同层流线，`gain` 也按**本层最大值**归一化。巡逻点热度同理按点定层。
+- `floor_unknown` 的站位 `multiplier` 强制 1.0、`gain` 记 0：定不了层就不奖
+  不罚，不许拿别层的热度冒充。
+- 投掷微调的方向站位仍沿用 XZ 口径（door_breach 跨局只能按位置格聚合，
+  格本身无层身份）；触发条件与幅度不变。
+- `audit` 新增 `heatmap_version`（生成它的 heatmap 格式版本）、
+  `floor_unknown_count`、`floor_fallback_xz`（输入 heatmap 无按层网格时的
+  v1 兼容回落标记，正常 v2 产物恒 false）；`generated_from` 同步带
+  `heatmap_version` 与 `heatmap_floor_model`。
+- 落仓位置：`data/telemetry/defense_plans/<map_id>.json`（六图各一份）。

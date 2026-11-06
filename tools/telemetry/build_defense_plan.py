@@ -25,8 +25,13 @@ import argparse
 import hashlib
 import json
 import math
+import statistics
 import sys
 from pathlib import Path
+
+# 楼层带与 build_heatmap.FLOOR_BANDS 同源（同目录工具，直接引用不另抄一份）。
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_heatmap import FLOOR_BANDS  # noqa: E402
 
 RULES = {
     "coverage_radius_m": 6.0,
@@ -40,6 +45,7 @@ RULES = {
     "patrol_max_multiplier": 1.5,
     "throwable_share_threshold": 0.60,
     "throwable_station_radius_m": 10.0,
+    "floor_isolation": True,    # v2：热力增益按层隔离（见 DEFENSE_PLAN_FORMAT §7）
 }
 
 
@@ -70,6 +76,52 @@ def cell_heat(heatmap: dict, flow_weight: float) -> dict:
             c = tuple(row[end])
             heat[c] = heat.get(c, 0.0) + flow_weight * float(row["count"])
     return heat
+
+
+def floor_bands_of(heatmap: dict) -> list:
+    """楼层带：优先 heatmap 自带的 floor_bands（生成时同源），缺了按 map_id 查表。"""
+    raw = heatmap.get("floor_bands")
+    if raw:
+        return [(float(raw[k][0]), float(raw[k][1])) for k in sorted(raw, key=lambda s: int(s))]
+    return list(FLOOR_BANDS.get(heatmap.get("map_id", ""), []))
+
+
+def floor_of_bands(bands: list, y: float) -> int:
+    for i, (lo, hi) in enumerate(bands):
+        if lo <= y < hi:
+            return i
+    return -1
+
+
+def cell_heat_by_floor(heatmap: dict, flow_weight: float) -> dict:
+    """按层路线热度（v2）：{层序: {(x,z): heat}}，同层 dwell + 同层流线出入。
+    heatmap 没有按层网格（v1 旧产物）时返回 {-2: XZ 全量热度} 作兼容回落，
+    读法在 heat_for_floor 里收口，产物 audit 会注明回落。"""
+    grid = heatmap.get("grid", {})
+    by_floor_raw = grid.get("dwell_by_floor")
+    if not by_floor_raw:
+        return {-2: cell_heat(heatmap, flow_weight)}
+    out = {}
+    flow_raw = grid.get("flow_top_by_floor", {})
+    for fl_key, dwell in by_floor_raw.items():
+        heat = {}
+        for k, v in dwell.items():
+            x, z = (int(t) for t in k.split(","))
+            heat[(x, z)] = heat.get((x, z), 0.0) + float(v)
+        for row in flow_raw.get(fl_key, []):
+            for end in ("from", "to"):
+                c = tuple(row[end])
+                heat[c] = heat.get(c, 0.0) + flow_weight * float(row["count"])
+        out[int(fl_key)] = heat
+    return out
+
+
+def heat_for_floor(by_floor: dict, floor: int) -> dict:
+    if floor in by_floor:
+        return by_floor[floor]
+    if -2 in by_floor:      # v1 heatmap 回落：全层共用 XZ 热度
+        return by_floor[-2]
+    return {}
 
 
 def heat_near(heat: dict, pos, radius: float) -> float:
@@ -103,34 +155,60 @@ def derive_stations(jsonl_paths) -> list:
                 hit = c
                 break
         if hit is None:
-            clusters.append({"centroid": list(pos), "n": 1})
+            clusters.append({"centroid": list(pos), "n": 1, "ys": [float(pos[1])]})
         else:
             n = hit["n"]
             hit["centroid"] = [(hit["centroid"][i] * n + pos[i]) / (n + 1) for i in range(3)]
             hit["n"] = n + 1
+            hit["ys"].append(float(pos[1]))
     clusters.sort(key=lambda c: (round(c["centroid"][0], 2), round(c["centroid"][2], 2)))
-    return [{"id": "derived.%d" % i, "pos": [round(v, 3) for v in c["centroid"]]}
+    # pos 仍取簇质心（与 v1 同口径，站位坐标不因楼层拆分而漂移）；
+    # floor_y 单列 = 来源轨迹 Y 中位数，只用于定层（质心会被跨层噪声拉偏，
+    # 中位数不会）。
+    return [{"id": "derived.%d" % i, "pos": [round(v, 3) for v in c["centroid"]],
+             "floor_y": round(statistics.median(c["ys"]), 3)}
             for i, c in enumerate(clusters)]
 
 
 def generate(heatmap: dict, stations: list, stations_source: str,
              patrols: list, patrols_note: str, seed: int) -> dict:
-    heat = cell_heat(heatmap, RULES["flow_weight"])
+    bands = floor_bands_of(heatmap)
+    by_floor = cell_heat_by_floor(heatmap, RULES["flow_weight"])
+    floor_fallback = -2 in by_floor
+    heat = cell_heat(heatmap, RULES["flow_weight"])   # 仅投掷方向站位沿用 XZ 口径
     payload = canonical_bytes(heatmap)
     digest = int_digest(seed, payload)
 
     rows = []
     heats = []
     for s in stations:
-        h = heat_near(heat, s["pos"], RULES["coverage_radius_m"])
+        # 定层：作者锚点用真实 Y；遥测反推站位用来源轨迹 Y 中位数（floor_y）。
+        fy = float(s.get("floor_y", s["pos"][1]))
+        fl = floor_of_bands(bands, fy)
+        h = heat_near(heat_for_floor(by_floor, fl), s["pos"],
+                      RULES["coverage_radius_m"]) if fl >= 0 else 0.0
         heats.append(h)
         rows.append({"id": str(s["id"]), "pos": [round(float(v), 3) for v in s["pos"]],
-                     "base": 1.0, "route_heat": round(h, 2)})
-    max_heat = max(heats) if heats else 0.0
+                     "base": 1.0, "route_heat": round(h, 2),
+                     "floor": fl, "floor_unknown": fl < 0})
+    # 归一化也按层隔离：gain = 本层 route_heat / 本层最大 route_heat。
+    max_heat_by_floor = {}
+    for r, h in zip(rows, heats):
+        if r["floor"] >= 0:
+            max_heat_by_floor[r["floor"]] = max(max_heat_by_floor.get(r["floor"], 0.0), h)
     floor_min = 1.0 / RULES["floor_fraction"]
     floored = 0
+    floor_unknown = 0
     for r, h in zip(rows, heats):
-        gain = (h / max_heat) if max_heat > 0 else 0.0
+        if r["floor_unknown"]:
+            # 定不了层：权重强制 1.0（不奖不罚），不许拿别层的热度冒充。
+            floor_unknown += 1
+            r["gain"] = 0.0
+            r["multiplier"] = 1.0
+            r["floored"] = False
+            continue
+        mh = max_heat_by_floor.get(r["floor"], 0.0)
+        gain = (h / mh) if mh > 0 else 0.0
         mult = 1.0 + RULES["gain_coef"] * gain
         mult = min(RULES["clamp_hi"], max(RULES["clamp_lo"], mult))
         is_floored = False
@@ -148,7 +226,9 @@ def generate(heatmap: dict, stations: list, stations_source: str,
     if patrols:
         traffics = []
         for p in patrols:
-            t = sum(heat_near(heat, pos, RULES["patrol_radius_m"]) for pos in p["positions"])
+            # 巡逻点热度同样按层隔离：每个点只吃自己那层的路线热度。
+            t = sum(heat_near(heat_for_floor(by_floor, floor_of_bands(bands, float(pos[1]))),
+                              pos, RULES["patrol_radius_m"]) for pos in p["positions"])
             traffics.append(t)
         total_t = sum(traffics)
         for p, t in zip(patrols, traffics):
@@ -210,14 +290,19 @@ def generate(heatmap: dict, stations: list, stations_source: str,
         "patrol_adjusted": patrol_adjusted,
         "throwable_triggered": tweak is not None,
         "inputs_digest": hashlib.sha256(payload).hexdigest()[:16],
+        "heatmap_version": heatmap.get("version", 0),
+        "floor_unknown_count": floor_unknown,
+        "floor_fallback_xz": floor_fallback,
     }
 
     return {
         "format": "cqb.defense_plan",
-        "version": 1,
+        "version": 2,
         "map_id": heatmap.get("map_id", ""),
         "generated_from": {
             "heatmap_format": heatmap.get("format", ""),
+            "heatmap_version": heatmap.get("version", 0),
+            "heatmap_floor_model": heatmap.get("floor_model", ""),
             "heatmap_rounds": heatmap.get("rounds", 0),
             "heatmap_event_counts": heatmap.get("event_counts", {}),
         },

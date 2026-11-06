@@ -47,6 +47,29 @@ from pathlib import Path
 CELL = 1.0
 COMBAT_STATES = {"combat", "alert", "search"}
 
+# 楼层带（P1 后半新增，与运行时 scripts/world/floors.gd 的 BANDS 同源同界）：
+# villa/depot/motel/mall 逐字抄 floors.gd；classroom/tv_station 不在 floors.gd
+# 表内（运行时 floor_of 恒 -1），这里按关卡实测可行走面标高的中点自备带——
+# classroom 标高 0/4.8/8.4/12.0（campus 房间 position.y），tv_station 标高
+# 0/3.4/6.8/10.2（level.json floors），界取相邻标高中点。带序 = 层序，
+# 与样本行 floor 字段（运行时 floors.gd 口径）在有表图上一致。
+FLOOR_BANDS = {
+    "villa": [(-9.0, -1.4), (-1.4, 2.6), (2.6, 4.6), (4.6, 99.0)],
+    "depot": [(-9.0, -1.2), (-1.2, 99.0)],
+    "motel": [(-9.0, 2.6), (2.6, 99.0)],
+    "mall": [(-9.0, -1.6), (-1.6, 2.1), (2.1, 6.3), (6.3, 99.0)],
+    "classroom": [(-9.0, 2.4), (2.4, 6.6), (6.6, 10.2), (10.2, 99.0)],
+    "tv_station": [(-9.0, 1.7), (1.7, 5.1), (5.1, 8.5), (8.5, 99.0)],
+}
+
+
+def floor_of(map_id: str, y: float) -> int:
+    """y 落在哪一层（[lo, hi) 口径，同 floors.gd）；无带/带外返回 -1。"""
+    for i, (lo, hi) in enumerate(FLOOR_BANDS.get(map_id, [])):
+        if lo <= y < hi:
+            return i
+    return -1
+
 
 # ---------------------------------------------------------------- PNG 输出
 class Canvas:
@@ -222,6 +245,8 @@ def build_stats(rounds, rooms_arg, stuck_sec):
     deaths = defaultdict(float)      # 死亡: kill victim pos
     deaths_by_role = defaultdict(lambda: defaultdict(float))
     dwell = defaultdict(float)       # 停留: 全部样本
+    dwell_by_floor = defaultdict(lambda: defaultdict(float))   # 停留按层（P1 后半）
+    flow_by_floor = defaultdict(Counter)                       # 流线按层（同层转移才计）
     dwell_enemy_combat = defaultdict(float)
     flow = Counter()                 # (from_cell, to_cell) 有向转移
     first_contacts = []              # {cell, first_mover}
@@ -238,6 +263,7 @@ def build_stats(rounds, rooms_arg, stuck_sec):
     for ri, rnd in enumerate(rounds):
         samples_per_round.append(len(rnd["samples"]))
         last_cell = {}
+        last_floor = {}
         last_room = {}
         run_cell, run_len, run_state = {}, {}, {}
         dead_actors = set()
@@ -245,13 +271,22 @@ def build_stats(rounds, rooms_arg, stuck_sec):
             actor, pos = s["actor"], s["pos"]
             c = cell_of(pos)
             dwell[c] += 1
+            fl = floor_of(meta0.get("map_id", ""), float(pos[1]))
+            if fl >= 0:
+                dwell_by_floor[fl][c] += 1
             state = s.get("state", "")
             if s["role"] == "enemy" and state in COMBAT_STATES:
                 dwell_enemy_combat[c] += 1
             prev = last_cell.get(actor)
             if prev is not None and prev != c:
                 flow[(prev, c)] += 1
+                # 按层流线：起讫同层才计入该层（跨层转移是楼梯移动，
+                # 不算任一层的平面路线热度）；层号取样本 pos.y 现算，
+                # 不用样本行 floor 字段（classroom/tv 运行时恒 -1）。
+                if last_floor.get(actor) == fl and fl >= 0:
+                    flow_by_floor[fl][(prev, c)] += 1
             last_cell[actor] = c
+            last_floor[actor] = fl
             # stuck 推导：战斗状态下同格连续驻留
             if state in COMBAT_STATES and s.get("hp", 1) > 0:
                 if run_cell.get(actor) == c:
@@ -391,10 +426,17 @@ def build_stats(rounds, rooms_arg, stuck_sec):
             "death_density": grid_out(deaths),
             "death_density_by_role": {role: grid_out(d) for role, d in deaths_by_role.items()},
             "dwell": grid_out(dwell),
+            "dwell_by_floor": {str(fl): grid_out(d) for fl, d in sorted(dwell_by_floor.items())},
             "first_contact": first_contact_grid,
             "flow_top": [{"from": list(a), "to": list(b), "count": n}
                          for (a, b), n in flow.most_common(200)],
+            "flow_top_by_floor": {str(fl): [{"from": list(a), "to": list(b), "count": n}
+                                            for (a, b), n in fc.most_common(200)]
+                                  for fl, fc in sorted(flow_by_floor.items())},
         },
+        "floor_model": "bands-v1 (floors.gd bands + derived bands for classroom/tv_station)",
+        "floor_bands": {str(i): [lo, hi] for i, (lo, hi)
+                        in enumerate(FLOOR_BANDS.get(meta0.get("map_id", ""), []))},
         "rooms": room_rows,
         "rooms_source": "rooms_json" if rooms_arg else ("meta" if meta0.get("rooms") else "none"),
         "doors": {
