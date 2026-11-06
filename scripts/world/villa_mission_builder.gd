@@ -5,6 +5,7 @@ const World=preload("res://scripts/world/villa_exterior_builder.gd")
 const D=preload("res://scripts/world/level_definition.gd")
 const O=preload("res://scripts/world/objectives.gd")
 const SPEC="res://data/levels/villa_round2_mission.json"
+const DefenseRuntime=preload("res://scripts/telemetry/defense_plan_runtime.gd")
 static func read() -> Dictionary:return JSON.parse_string(FileAccess.get_file_as_string(SPEC))
 static func point(root: Node3D, id: String) -> Vector3:
     return D.vec3(root.get_meta("villa_mission").definition.anchors[id].position)
@@ -75,13 +76,29 @@ static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary={}) -> int:
     if vigilant:
         amount=requested
     var rng:=RandomNumberGenerator.new();rng.seed=sd
+    # Bot 学习 P1 布防接线：计划站位是遥测反推口径（derived.*），按坐标对齐
+    # 到锚点。只动「先刷哪几个锚点」：amount<锚点数时按倍率抽选子集（原序刷），
+    # amount>=锚点数时全池必刷、顺序与原轮转逐字一致（choose 的全序回退）。
+    # 未生效时 order=原序，下面的循环与接线前逐字等价（含 rng 消耗序列）。
+    var rt:=DefenseRuntime.new()
+    rt.setup("villa",GameState.defense_adaptation)
+    var dkeys:Array=[];var dweights:Array=[];var dstations:Array=[]
+    for row in anchors:
+        var apos:=point(root,row.anchor)
+        var m:=rt.match_by_pos(apos)
+        dkeys.append(String(row.anchor))
+        dweights.append(float(m["multiplier"]))
+        dstations.append(String(m["id"]) if String(m["id"])!="" else String(row.anchor))
+    var order:=rt.choose(dkeys,dweights,mini(amount,anchors.size()),rt.seed_mix(sd))
+    var assignment:Array=[]
     var dropped:=0
     for i in amount:
-        var row: Dictionary=anchors[i%anchors.size()]
+        var ai:int=order[i%order.size()]
+        var row: Dictionary=anchors[ai]
         var e:=preload("res://scripts/ai/villa_mission_enemy.gd").new()
         e.name="Villa_"+str(i)
         var pos:=point(root,row.anchor)+Vector3.UP*.03
-        if i>=anchors.size():
+        if i>=order.size():
             # 复用锚点的组员：多方向×多距离采样（0.7~2.0m），全失败宁可不生成也不叠在人身上
             var spread:=_spread_from(root,pos,rng)
             if spread==Vector3.INF:
@@ -96,8 +113,13 @@ static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary={}) -> int:
         e.home_yaw=rng.randf_range(-PI,PI)
         e.rotation.y=e.home_yaw
         root.add_child(e)
+        if rt.active():
+            assignment.append({"enemy":e.name,"station":dstations[ai],
+                "weight":dweights[ai],"floor":rt.floor_for_id(dstations[ai])})
     if dropped>0:
         push_warning("VillaMission: %d 名组员无合法分散点，跳过生成（不叠人）"%dropped)
+    if rt.active():
+        root.set_meta("defense_assignment",{"map":"villa","assignments":assignment})
     return amount-dropped
 
 ## 组内分散的派生点（纯几何 + 局部 rng，不碰全局随机流）：

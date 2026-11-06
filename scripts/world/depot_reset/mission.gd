@@ -4,6 +4,7 @@ const DepotManager = preload("res://scripts/world/depot_reset/mission_manager.gd
 const DepotHUD = preload("res://scripts/world/depot_reset/mission_hud.gd")
 const DepotDirector = preload("res://scripts/world/depot_reset/mission_director.gd")
 const TelemetryRecorder = preload("res://scripts/telemetry/telemetry_recorder.gd")
+const DefenseRuntime = preload("res://scripts/telemetry/defense_plan_runtime.gd")
 const DepotGeometry = preload("res://scripts/world/depot_reset/geometry.gd")
 var gm: GameManager
 var telemetry: Node
@@ -60,8 +61,14 @@ func _start_session(hostages: int,evidences: int) -> void:
         tmeta["op"] = GameState.op
         tmeta["seed"] = seed_value
         tmeta["difficulty"] = GameState.difficulty
+        var dp_rt := DefenseRuntime.new()
+        dp_rt.setup("depot", GameState.defense_adaptation)
+        tmeta["defense_plan"] = dp_rt.describe()
+        tmeta["defense_adaptation"] = GameState.defense_adaptation
         telemetry.begin_round(tmeta)
         telemetry.bind_player(player)
+        if has_meta("defense_assignment"):
+            TelemetryRecorder.evt("station_assignment", get_meta("defense_assignment"))
     hud.show_briefing("北仓重置 · 封存行动\n制服全部嫌犯，搜集三处证据，将两名人质护送至西南撤离区后返回。\n人质只有在你八米内才会移动；误伤人质立即失败。\n独立生涯测试入口 · 评级时间线为初始设计值，尚未实玩校准。")
     display.visible = false
     AudioManager.start_ambient()

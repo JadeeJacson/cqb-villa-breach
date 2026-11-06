@@ -2,6 +2,7 @@ extends RefCounted
 ## Opt-in host adapter. Not selected by Missions; full-project integration NOT accepted.
 ## Reuses original CQB classes without forking their behavior or using AI stubs.
 const Geometry = preload("res://scripts/world/depot_reset/geometry.gd")
+const DefenseRuntime = preload("res://scripts/telemetry/defense_plan_runtime.gd")
 const PLAYER_ENTRY := Vector3(-13,.06,21)
 const BUDDY_ENTRY := Vector3(-14.5,.06,21)
 
@@ -30,7 +31,8 @@ static func _rng(sd: int,key: String) -> RandomNumberGenerator:
     rng.seed = sd ^ int(key.hash())
     return rng
 
-static func enemy_layout(sd: int,plan: Dictionary = {}) -> Array:
+## 候选池提取（enemy_layout 与布防接线共用同一份，池子本身不许接线改动）。
+static func _enemy_candidates() -> Array:
     var d := Geometry.read_data()
     var candidates: Array = []
     for a in d.anchors:
@@ -42,6 +44,10 @@ static func enemy_layout(sd: int,plan: Dictionary = {}) -> Array:
                 safe = false
         if safe:
             candidates.append(a.duplicate(true))
+    return candidates
+
+static func enemy_layout(sd: int,plan: Dictionary = {}) -> Array:
+    var candidates: Array = _enemy_candidates()
     var rng := _rng(sd,"depot-enemy-pick")
     for i in range(candidates.size()-1,0,-1):
         var j := rng.randi_range(0,i)
@@ -55,6 +61,29 @@ static func enemy_layout(sd: int,plan: Dictionary = {}) -> Array:
         result[i]["kind"] = 2 if i<int(plan.get("marksmen",2)) else 0
     return result
 
+## Bot 学习 P1 布防接线入口：计划未生效 → 原 enemy_layout 逐字回退；
+## 生效 → 同一候选池按计划倍率加权抽选（kind 仍按结果序分配，与基线同规则）。
+## 返回 [layout, rt]，rt 供 spawn 侧记 station_assignment 审计账。
+static func enemy_layout_defense(sd: int,plan: Dictionary = {}) -> Array:
+    var rt := DefenseRuntime.new()
+    rt.setup("depot",GameState.defense_adaptation)
+    if not rt.active():
+        return [enemy_layout(sd,plan),rt]
+    var candidates: Array = _enemy_candidates()
+    var count := mini(int(plan.get("enemies",12)),candidates.size())
+    var dkeys: Array = []
+    var dweights: Array = []
+    for a in candidates:
+        dkeys.append(String(a.id))
+        dweights.append(rt.weight_for_id(String(a.id)))
+    var picked := rt.choose(dkeys,dweights,count,rt.seed_mix(sd))
+    var result: Array = []
+    for i in picked:
+        result.append(candidates[i])
+    for i in result.size():
+        result[i]["kind"] = 2 if i<int(plan.get("marksmen",2)) else 0
+    return [result,rt]
+
 static func spawn_enemies(root: Node3D,sd: int,plan: Dictionary = {}) -> int:
     var script = load("res://scripts/ai/enemy.gd")
     if script == null or not script.can_instantiate():
@@ -63,7 +92,9 @@ static func spawn_enemies(root: Node3D,sd: int,plan: Dictionary = {}) -> int:
     var holder := Node3D.new()
     holder.name = "Enemies"
     root.add_child(holder)
-    var layout := enemy_layout(sd,plan)
+    var wired := enemy_layout_defense(sd,plan)
+    var layout: Array = wired[0]
+    var rt = wired[1]
     var room_ids: Array = []
     for a in layout:
         var actor = script.new()
@@ -78,6 +109,12 @@ static func spawn_enemies(root: Node3D,sd: int,plan: Dictionary = {}) -> int:
         # No position jitter into untested furniture, and position BEFORE _ready.
         actor.patrol_points.append(actor.position)
         holder.add_child(actor)
+    if rt.active():
+        var assignment: Array = []
+        for a in layout:
+            assignment.append({"enemy":String(a.id),"station":String(a.id),
+                "weight":rt.weight_for_id(String(a.id)),"floor":rt.floor_for_id(String(a.id))})
+        root.set_meta("defense_assignment",{"map":"depot","assignments":assignment})
     # Existing Enemy._ready uses global RNG for personality, intentionally unchanged.
     # Layout repeatability is NOT a claim of replay-identical AI personality.
     return layout.size()

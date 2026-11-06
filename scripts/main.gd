@@ -15,6 +15,8 @@ const WorldNet = preload("res://scripts/world/world_net.gd")
 const MissionLaunch = preload("res://scripts/flow/mission_launch.gd")
 ## Bot 学习 P0 遥测记录（设计第 3 节）：默认开，CQB_TELEMETRY=0 关。
 const TelemetryRecorder = preload("res://scripts/telemetry/telemetry_recorder.gd")
+## Bot 学习 P1 布防计划运行时（局元数据记账用；刷怪侧接线在各 builder）。
+const DefenseRuntime = preload("res://scripts/telemetry/defense_plan_runtime.gd")
 
 enum Mode { MENU, RUNNING, PAUSED, OVER }
 
@@ -385,8 +387,17 @@ func _start_run() -> void:
         tmeta["op"] = GameState.op
         tmeta["seed"] = GameState.pending_seed
         tmeta["difficulty"] = GameState.difficulty
+        # 布防计划身份入元数据（回放/复盘可复现）；分配明细在 begin 之后补记
+        # 一条 station_assignment 事件——刷怪发生在遥测建账之前，结果由
+        # builder 暂存在场景 meta 上（见各 builder 的 defense_assignment）。
+        var dp_rt := DefenseRuntime.new()
+        dp_rt.setup(Missions.map_key(GameState.mission), GameState.defense_adaptation)
+        tmeta["defense_plan"] = dp_rt.describe()
+        tmeta["defense_adaptation"] = GameState.defense_adaptation
         telemetry.begin_round(tmeta)
         telemetry.bind_player(player)
+        if has_meta("defense_assignment"):
+            TelemetryRecorder.evt("station_assignment", get_meta("defense_assignment"))
     Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 

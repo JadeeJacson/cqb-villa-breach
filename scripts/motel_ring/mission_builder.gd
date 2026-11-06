@@ -5,6 +5,7 @@ const D=preload("res://scripts/world/level_definition.gd")
 const Nav=preload("res://scripts/world/level_sample_builder.gd")
 const O=preload("res://scripts/world/objectives.gd")
 const SPEC="res://data/levels/motel_ring/motel.mission.json"
+const DefenseRuntime=preload("res://scripts/telemetry/defense_plan_runtime.gd")
 static func read() -> Dictionary:return JSON.parse_string(FileAccess.get_file_as_string(SPEC))
 static func state(root:Node3D) -> Dictionary:
 	return root.get_meta("motel_mission") if root.has_meta("motel_mission") else {}
@@ -96,16 +97,31 @@ static func spawn_enemies(root:Node3D,sd:int,plan:Dictionary={}) -> int:
 	var tuned:=initial_plan_for(root,plan)
 	var amount:=int(tuned.enemies)
 	var rng:=RandomNumberGenerator.new();rng.seed=sd
-	for i in amount:
+	# Bot 学习 P1 布防接线：只动「选哪几行来刷」（口径同 classroom builder）。
+	var rt:=DefenseRuntime.new()
+	rt.setup("motel",GameState.defense_adaptation)
+	var dkeys:Array=[];var dweights:Array=[]
+	for row in spec.enemies:
+		dkeys.append(String(row.anchor))
+		dweights.append(rt.weight_for_id(String(row.anchor)))
+	var order:=rt.choose(dkeys,dweights,amount,rt.seed_mix(sd))
+	var assignment:Array=[]
+	for n in amount:
+		var i:int=order[n]
 		var row:Dictionary=spec.enemies[i]
 		# Existing production subclass only adds furnished-world path/door handling.
 		var e:=make_enemy()
 		e.name="MotelSuspect_"+str(i)
 		e.position=point(root,row.anchor)+Vector3.UP*.03
-		e.kind=Enemy.Kind.MARKSMAN if i<int(tuned.marksmen) else (Enemy.Kind.RUSH if i<int(tuned.marksmen)+int(tuned.rush) else Enemy.Kind.RIFLE)
-		e.behavior=row.behavior;e.patrol_points=[e.position];e.squad_id=i%3
+		e.kind=Enemy.Kind.MARKSMAN if n<int(tuned.marksmen) else (Enemy.Kind.RUSH if n<int(tuned.marksmen)+int(tuned.rush) else Enemy.Kind.RIFLE)
+		e.behavior=row.behavior;e.patrol_points=[e.position];e.squad_id=n%3
 		e.home_yaw=rng.randf_range(-PI,PI);e.rotation.y=e.home_yaw
 		root.add_child(e)
+		if rt.active():
+			assignment.append({"enemy":e.name,"station":String(row.anchor),
+				"weight":dweights[i],"floor":rt.floor_for_id(String(row.anchor))})
+	if rt.active():
+		root.set_meta("defense_assignment",{"map":"motel","assignments":assignment})
 	return amount
 static func make_hostage() -> Hostage:return preload("res://scripts/motel_ring/mission_hostage.gd").new()
 static func spawn_hostages(root:Node3D,_sd:int) -> int:

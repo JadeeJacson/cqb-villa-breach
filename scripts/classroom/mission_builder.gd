@@ -7,6 +7,7 @@ const Nav=preload("res://scripts/world/level_sample_builder.gd")
 const O=preload("res://scripts/world/objectives.gd")
 const SPEC="res://data/levels/classroom/classroom.mission.json"
 const DOORS="res://data/levels/classroom/classroom.doors.json"
+const DefenseRuntime=preload("res://scripts/telemetry/defense_plan_runtime.gd")
 static func read() -> Dictionary:return JSON.parse_string(FileAccess.get_file_as_string(SPEC))
 static func state(root:Node3D) -> Dictionary:
 	return root.get_meta("classroom_mission") if root.has_meta("classroom_mission") else {}
@@ -139,20 +140,39 @@ static func spawn_enemies(root:Node3D,sd:int,plan:Dictionary={}) -> int:
 	var tuned:=initial_plan_for(root,plan)
 	var amount:=int(tuned.enemies)
 	var rng:=RandomNumberGenerator.new();rng.seed=sd
-	for i in amount:
+	# Bot 学习 P1 布防接线：只动「选哪几行来刷」这一步——站位坐标、行为、
+	# 巡逻路线全是 spec 原文，一个字不改。未生效时 order=原序（逐字回退）。
+	var rt:=DefenseRuntime.new()
+	rt.setup("classroom",GameState.defense_adaptation)
+	var dkeys:Array=[];var dweights:Array=[]
+	for row in spec.enemies:
+		dkeys.append(String(row.anchor))
+		var w:=rt.weight_for_id(String(row.anchor))
+		if row.get("behavior")=="patrol":
+			w*=rt.patrol_multiplier(String(row.get("route","")))
+		dweights.append(w)
+	var order:=rt.choose(dkeys,dweights,amount,rt.seed_mix(sd))
+	var assignment:Array=[]
+	for n in amount:
+		var i:int=order[n]
 		var row:Dictionary=spec.enemies[i]
 		var e:=make_enemy()
 		e.name="ClassroomSuspect_"+str(i)
 		e.position=point(root,row.anchor)+Vector3.UP*.03
-		e.kind=Enemy.Kind.MARKSMAN if i<int(tuned.marksmen) else (Enemy.Kind.RUSH if i<int(tuned.marksmen)+int(tuned.rush) else Enemy.Kind.RIFLE)
+		e.kind=Enemy.Kind.MARKSMAN if n<int(tuned.marksmen) else (Enemy.Kind.RUSH if n<int(tuned.marksmen)+int(tuned.rush) else Enemy.Kind.RIFLE)
 		e.behavior=row.behavior
 		if row.get("behavior")=="patrol" and spec.has("patrols") and spec.patrols.has(row.get("route","")):
 			e.patrol_points=[]
 			for pid in spec.patrols[row.route]:e.patrol_points.append(point(root,pid))
 		else:e.patrol_points=[e.position]
-		e.squad_id=i%3
+		e.squad_id=n%3
 		e.home_yaw=rng.randf_range(-PI,PI);e.rotation.y=e.home_yaw
 		root.add_child(e)
+		if rt.active():
+			assignment.append({"enemy":e.name,"station":String(row.anchor),
+				"weight":dweights[i],"floor":rt.floor_for_id(String(row.anchor))})
+	if rt.active():
+		root.set_meta("defense_assignment",{"map":"classroom","assignments":assignment})
 	return amount
 static func spawn_hostages(root:Node3D,_sd:int) -> int:
 	var spec:Dictionary=state(root).spec

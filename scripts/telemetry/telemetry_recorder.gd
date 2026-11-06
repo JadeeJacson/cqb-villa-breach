@@ -330,6 +330,8 @@ func _flush() -> void:
 		"seed": int(_meta.get("seed", 0)),
 		"difficulty": int(_meta.get("difficulty", 0)),
 		"profile_version": PROFILE_VERSION,
+		"defense_plan": _meta.get("defense_plan", {}),
+		"defense_adaptation": bool(_meta.get("defense_adaptation", false)),
 		"build": String(ProjectSettings.get_setting("application/config/version", "dev")),
 		"started_unix": int(Time.get_unix_time_from_system()),
 		"rooms": _rooms,

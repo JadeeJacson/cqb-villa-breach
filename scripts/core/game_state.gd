@@ -39,6 +39,14 @@ var optic := 0                   # 0 红点、1 三倍镜（见 WeaponData.OPTIC
 ## 默认关——verify 的警觉精确值断言就是默认档的哨兵。
 var adaptive := false
 
+## Bot 学习 P1 布防适应开关（设计 5.2 定版：默认开、幅度保守——倍率在计划
+## 文件里已夹 [0.5, 2.0] 并过保底，运行时加载器再夹一遍）。关 = 所有 builder
+## 走原抽法，站位分配序列与接线前逐字一致（verify_defense_wiring 钉住）。
+## 持久化口径注：adaptive 本身是会话级热键开关、不进存档；本开关在设计里是
+## 「设置项：布防适应 开/关」，故按设置项口径进存档（mission 段），与
+## adaptive 的差异是刻意的，见 P1_WIRING_REPORT。
+var defense_adaptation := true
+
 ## 潜行规则开关（PLAN_stealth §1.5 载体：热键 P 切，**不持久化、不进菜单**）。
 ## 只圈别墅（mission==0）：听觉加介质 / 死亡改「目击或听见」/ 情报走听觉不再瞬移。
 ## 听觉那一路的实际开关是 Hears.enabled（由 main.gd 随本位一起拨），本位是 UI 与
@@ -620,6 +628,7 @@ func _load_settings() -> void:
                 cfg.set_value("progress", "career", career_saved)
             cfg.set_value("mission", "id_version", 1)
         mission = clampi(mid, 0, Missions.count() - 1)
+        defense_adaptation = bool(cfg.get_value("mission", "defense_adaptation", defense_adaptation))
         # 玩法越界夹回表尾（与难度/时段/图同一约定）；读到的组合在这张图上没排上，
         # 由 lookup 回落成该图的清剿 —— 不在这里报错，也不让存档把游戏搞崩
         op = clampi(int(cfg.get_value("mission", "op", op)), 0, Objectives.count() - 1)
@@ -693,6 +702,7 @@ func save_settings() -> void:
     cfg.set_value("mission", "id", mission)
     cfg.set_value("mission", "id_version", 1)
     cfg.set_value("mission", "op", op)
+    cfg.set_value("mission", "defense_adaptation", defense_adaptation)
     cfg.set_value("mission", "enemy_tactics_v2", enemy_tactics)
     cfg.set_value("progress", "best_scores", best_scores)
     cfg.set_value("progress", "records", records)

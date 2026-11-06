@@ -9,6 +9,7 @@ const NavigationGate = preload("res://scripts/world/level_sample_builder.gd")
 const Interface = preload("res://scripts/world/mall_reset/mall_reset_interface.gd")
 const Records = preload("res://scripts/world/mall_reset/mall_reset_records.gd")
 const TelemetryRecorder = preload("res://scripts/telemetry/telemetry_recorder.gd")
+const DefenseRuntime = preload("res://scripts/telemetry/defense_plan_runtime.gd")
 const DATA := "res://data/levels/mall_reset/mall_reset."
 @export var encounter_seed := 20261023
 @export var spawn_actors := true
@@ -44,6 +45,8 @@ var hits := 0
 var result: Dictionary = {}
 var persist_records := false
 var telemetry: Node
+var defense_assignment: Array = []
+var defense_plan_desc: Dictionary = {}
 var _taken: Dictionary = {}
 var menu_camera: Camera3D
 
@@ -245,8 +248,13 @@ func start_action(configured: bool = false) -> void:
         tmeta["op"] = GameState.op
         tmeta["seed"] = encounter_seed
         tmeta["difficulty"] = GameState.difficulty
+        tmeta["defense_plan"] = defense_plan_desc
+        tmeta["defense_adaptation"] = GameState.defense_adaptation
         telemetry.begin_round(tmeta)
         telemetry.bind_player(player)
+        if not defense_assignment.is_empty():
+            TelemetryRecorder.evt("station_assignment",
+                {"map": "mall", "assignments": defense_assignment})
     EventBus.stats_shot_fired.connect(func():
         if not mission_over:shots+=1)
     EventBus.stats_shot_hit.connect(func():
@@ -290,7 +298,26 @@ func _spawn_actors() -> void:
         if count > spots.size():
             _fail("Difficulty needs %d encounter slots, table has %d" % [count, spots.size()])
             return
-        for i in count:
+        # Bot 学习 P1 布防接线：计划站位是遥测反推口径，按坐标对齐 spots。
+        # 只动「选哪几个点刷」；未生效时 order=原序，下面的循环逐字回退。
+        # 投掷微调条目（本图已触发）只记账：敌人无闪光库存可调，见加载器头注。
+        var rt := DefenseRuntime.new()
+        # 未配置的工程场景保留六人基线，接线只认正式出击口径（与遥测装配同门）。
+        rt.setup("mall", GameState.defense_adaptation and use_game_settings)
+        defense_plan_desc = rt.describe()
+        var dkeys: Array = []
+        var dweights: Array = []
+        var dstations: Array = []
+        var dfloors: Array = []
+        for i in spots.size():
+            var m := rt.match_by_pos(spots[i])
+            dkeys.append("spot#"+str(i))
+            dweights.append(float(m["multiplier"]))
+            dstations.append(String(m["id"]) if String(m["id"])!="" else "spot#"+str(i))
+            dfloors.append(int(m["floor"]))
+        var order := rt.choose(dkeys, dweights, count, rt.seed_mix(encounter_seed))
+        for n in count:
+            var i: int = order[n]
             var at: Vector3 = spots[i]
             if not route_report(anchor("mall.a.entry"),at).ok:
                 _fail("Unreachable encounter slot "+str(i))
@@ -301,6 +328,9 @@ func _spawn_actors() -> void:
             enemy.rotation.y = PI*.5
             add_child(enemy)
             enemies.append(enemy)
+            if rt.active():
+                defense_assignment.append({"enemy": "enemy#"+str(n+1),
+                    "station": dstations[i], "weight": dweights[i], "floor": dfloors[i]})
     stats.enemy_count = enemies.size()
     EventBus.run_started.emit()
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
