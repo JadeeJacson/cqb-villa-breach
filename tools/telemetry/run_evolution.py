@@ -19,6 +19,10 @@
   硬编码排除并在启动时自证（池里出现 5 直接退出）。
 - 规模（实测驱动，见报告定标）：种群 12、每代 3 局/个体、计划 8 代，
   墙钟预算守卫（--budget-hours，默认 9）：超时不开启新一代。
+  商场局单局帧上限 9000（150 模拟秒）：操作员跨层未通（P1 已知），
+  250s 与 150s 的可处理数同为个位数，信号同源、墙钟省 40%；
+  其余图 15000。首轮 gen0 跑 28 分钟仅完 2/36 局后按此定标重开
+  （未消费任何适应度结果，公式与协议未动）。
   设计原案 48×12×40 在本沙箱单局 228–604s 的实测下需数百小时，
   不可达，按工单「宁小而跑完」缩减并如实记录。
 - 断点续跑：state.json 落盘种群与历史，重跑同命令即续。
@@ -221,12 +225,16 @@ def main() -> int:
                           "evo_gen%d" % gen)
         maps, seeds, route = gen_match_plan(gen)
         jobs = [(ind, maps[s], seeds[s], route) for ind in pop for s in range(3)]
+        # 长局先发（商场 > 北仓 > 教学楼 > 旅馆 > 别墅的实测墙钟序），
+        # 减少一代收尾被单个商场局拖住的尾延迟。
+        cost = {3: 5, 1: 4, 4: 3, 2: 2, 0: 1}
+        jobs.sort(key=lambda j: -cost[j[1]])
         print("gen %d: %d matches (maps %s route %d)" % (gen, len(jobs), maps, route), flush=True)
         results = {}
         with ThreadPoolExecutor(max_workers=args.parallel) as pool:
             futs = {pool.submit(run_job, Path(args.godot), ROOT, tour_out, m, sd, rt,
-                                ind["id"], args.frames, args.timeout,
-                                str(profiles_dir)): ind["id"]
+                                ind["id"], 9000 if m == 3 else args.frames,
+                                args.timeout, str(profiles_dir)): ind["id"]
                     for (ind, m, sd, rt) in jobs}
             for fut in as_completed(futs):
                 rec = fut.result()
