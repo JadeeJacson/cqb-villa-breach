@@ -410,9 +410,16 @@ var _los_lost_time := 0.0
 var see_acc := 0.0
 ## S4 杠杆摘要（出生时钉死：关卡种子 ⊕ 档案摘要，局内决定性）
 var _ad_digest := 0
+## P1 压力输入（出生时按 career.recent_results 算定，局内不变；
+## -1 = 有效局不足 5，press/relocate 恒 1.0）
+var _ad_pressure := -1.0
 
 func _ad(name: StringName) -> float:
-    return Adaptive.lever(name, _ad_digest) if GameState.adaptive else 1.0
+    if not GameState.adaptive:
+        return 1.0
+    if name == &"press" or name == &"relocate":
+        return Adaptive.pressure_lever(name, _ad_pressure)
+    return Adaptive.lever(name, _ad_digest)
 var _last_seen_pos := Vector3.ZERO
 var _last_seen_valid := false
 var _suspicious_pos := Vector3.ZERO
@@ -569,6 +576,7 @@ func _ready() -> void:
     platform_floor_layers = 1 | 4
     add_to_group("enemies")
     _ad_digest = Adaptive.digest(GameState.pending_seed, GameState.career)
+    _ad_pressure = Adaptive.pressure_input(GameState.career)
     # 判定体积在 _build_body() 里随关节树一起挂 —— 见 Hitboxes.attach
     var base_cfg: Dictionary = KIND_CFG[kind].duplicate(true)
     base_cfg["dmg"] = damage_band(base_cfg)
@@ -1579,7 +1587,9 @@ func _tick_combat(delta: float) -> void:
     _reposition_cd -= delta
     _strafe_flip_cd = maxf(0.0, _strafe_flip_cd - delta)
     if _reposition_cd <= 0.0:
-        _reposition_cd = randf_range(1.4, 2.4)
+        # relocate 杠杆（P1）：换位拍子间隔按杠杆缩放——仍是同一条 randf 流
+        # 只缩放这一次抽样结果，不多消耗随机数；导演关时 _ad 恒 1.0 逐字不变。
+        _reposition_cd = randf_range(1.4, 2.4) / _ad(&"relocate")
         _decide_combat_move()
     # 决策只给目标，执行还得有人每帧走。这一行以前不存在：COMBAT 从头到尾没调过 _move，
     # 于是找掩体/包抄的 path 请求了却没人走（敌人只转身不开步），重力也不积分，
@@ -1949,7 +1959,9 @@ func _decide_combat_move() -> void:
             _strafe_sign = -_strafe_sign
             _strafe_flip_cd = 3.0
         var side := Vector3(-to_p.z, 0.0, to_p.x).normalized() * _strafe_sign
-        _nav_to(global_position + side * randf_range(1.2, 2.2) + to_p.normalized() * (1.0 if dist > 10.0 else -1.0))
+        # press 杠杆（P1）：只缩放 dist>10 时的那 1.0m 前压分量（接敌后前压
+        # 倾向在本式的唯一标量出处）；导演关时 _ad 恒 1.0 逐字不变。
+        _nav_to(global_position + side * randf_range(1.2, 2.2) + to_p.normalized() * ((1.0 * _ad(&"press")) if dist > 10.0 else -1.0))
     elif not _has_los and _last_seen_valid:
         if randf() < 0.3:
             _say("flank", global_position, -7.0, 24.0)

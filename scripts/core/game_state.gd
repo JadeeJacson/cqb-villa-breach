@@ -9,6 +9,8 @@ const Missions = preload("res://scripts/world/missions.gd")
 const Scenarios = preload("res://scripts/world/scenarios.gd")
 ## 玩法表（清剿/解救/守点/突袭 四种）：只有种类数要用它，具体参数一律问行动表
 const Objectives = preload("res://scripts/world/objectives.gd")
+## S4/P1 导演纯函数表（技能估计/压力输入）：apply_career 落账时问它要技能分
+const Adaptive = preload("res://scripts/world/adaptive_director.gd")
 
 var daily_mode := false          # 是否每日挑战
 var daily_seed := 0              # 每日种子（YYYYMMDD）
@@ -747,6 +749,19 @@ func apply_career(result: Dictionary) -> Array[String]:
     var rank_now := str(result.get("rank", "F"))
     if int(_rank_order.get(rank_now, 0)) > int(_rank_order.get(str(career.get("best", "F")), 0)):
         career["best"] = rank_now
+    # Bot 学习 P1：逐局滚动账（最近 20 局）——本仓库唯一的逐局数据源，
+    # 技能估计（本函数下方）与导演压力输入（adaptive_director.pressure_input）
+    # 都只读它。旧档没有这个字段时从空账起攒。北仓重置局走试运行口径
+    # 不进 apply_career（development_run 门），滚动账只记主线图，与生涯账
+    # 本来的口径一致。
+    var recent: Array = career.get("recent_results", []) if career.get("recent_results", []) is Array else []
+    recent.append({"won": bool(result.get("won", false)), "time": float(result.get("time", 0.0)),
+        "par_s": float(result.get("par_s", 0.0)), "mission": int(result.get("mission", -1)), "rank": rank_now})
+    while recent.size() > 20:
+        recent.pop_front()
+    career["recent_results"] = recent
+    # 技能分（设计 5.4）：公式与数据源实况在 adaptive_director.skill_estimate。
+    career["skill"] = int(Adaptive.skill_estimate(career).get("score", 0))
     var unlocked: Dictionary = career.get("unlocked", {})
     var fresh: Array[String] = []
     for u in UNLOCKS:

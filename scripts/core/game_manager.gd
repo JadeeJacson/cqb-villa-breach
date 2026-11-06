@@ -8,6 +8,8 @@ const Missions = preload("res://scripts/world/missions.gd")
 ## 分数线真正的出处是「行动表」：清剿行现场合成自任务表（逐字不变），
 ## 其余玩法各带一条自己推出来的线 —— 守点局的 S 线不可能和清剿局同一个数，那两局要干的事不同。
 const Scenarios = preload("res://scripts/world/scenarios.gd")
+## Bot 学习 P1 技能估计（对手评估档名）：纯函数表，见 adaptive_director.gd
+const Adaptive = preload("res://scripts/world/adaptive_director.gd")
 
 ## 目标导演（main.gd 开局时挂进来）。null ＝ 沿用下面那条「人人有下场」的原判据。
 var director = null
@@ -335,7 +337,12 @@ func _finish(won: bool) -> void:
     result["par_s"]=active_par()[0]
     if director != null:
         result["scenario"]=String(director.row.get("name",result.scenario))
-        result["debrief_text"]=director.debrief(result)
+        # 对手评估（Bot 学习 P1，设计 5.4 的唯一展示）：按本局开打前的档案
+        # 估分定档——与本局敌人出生时吃到的 digest/压力输入同源同刻。
+        # 只加一行，不动导演原文；分数本身不展示（避免把休闲局变成考试）。
+        var dt:String=director.debrief(result)
+        var tier:String=Adaptive.skill_tier_name(int(Adaptive.skill_estimate(GameState.career).get("score",0)))
+        result["debrief_text"]=(dt+"\n" if dt!="" else "")+"对手评估："+tier
     EventBus.run_finished.emit(result)
     if not result.development_run:GameState.record_rank(result.rank)
 
