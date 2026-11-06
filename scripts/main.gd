@@ -288,7 +288,8 @@ func _on_menu_start(daily: bool) -> void:
         GameState.daily_mode = daily
         GameState.daily_seed = int(Time.get_date_string_from_system().replace("-","")) if daily else 0
         GameState.pending_seed = GameState.daily_seed if daily else randi()
-        GameState.bot_profile_id = GameState.profile_for_difficulty()
+        if not Engine.has_meta("cqb_bot_profile_lock"):
+            GameState.bot_profile_id = GameState.profile_for_difficulty()
         Engine.set_meta("mall_reset_launch",true)
         Engine.set_meta("mall_reset_daily",Time.get_date_string_from_system() if daily else "")
         get_tree().change_scene_to_file("res://scenes/dev/mall_reset.tscn")
@@ -306,8 +307,10 @@ func _on_menu_start(daily: bool) -> void:
 func _start_run() -> void:
     if not level_ready or mode != Mode.MENU:
         return
-    # Bot 学习 P2：本局 BotProfile 按难度定（映射表在 GameState）
-    GameState.bot_profile_id = GameState.profile_for_difficulty()
+    # Bot 学习 P2：本局 BotProfile 按难度定（映射表在 GameState）；
+    # 锦标赛/测试锁定（cqb_bot_profile_lock）时不覆盖外部指定的档案。
+    if not Engine.has_meta("cqb_bot_profile_lock"):
+        GameState.bot_profile_id = GameState.profile_for_difficulty()
     # Also protect direct/automation callers; a menu selection is not a rebuild.
     if MissionLaunch.requires_rebuild(_prepared_config, _mission_config()):
         _launch_pending = true

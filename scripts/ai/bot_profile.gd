@@ -26,6 +26,11 @@ static func load_profile(profile_id: String) -> Dictionary:
 		return _cache[profile_id]
 	var out: Dictionary = {}
 	var path := profile_path(profile_id)
+	# 测试/进化工具口：环境变量 CQB_BOT_PROFILE_DIR 指向仓外目录时优先从
+	# 那里读（进化候选档案不入仓）；未设时行为与从前逐字一致。
+	var ext_dir := OS.get_environment("CQB_BOT_PROFILE_DIR")
+	if ext_dir != "" and FileAccess.file_exists(ext_dir.path_join(profile_id + ".json")):
+		path = ext_dir.path_join(profile_id + ".json")
 	if FileAccess.file_exists(path):
 		var f := FileAccess.open(path, FileAccess.READ)
 		if f != null:
