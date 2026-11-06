@@ -70,6 +70,11 @@ def classroom_rooms() -> dict:
             "skipped_non_axis_aligned": skipped}
 
 
+def _anchor_pos(v):
+    """spec.anchors 的值有两种形状：裸位置 [x,y,z] 或 {"position": [x,y,z]}。"""
+    return v["position"] if isinstance(v, dict) else v
+
+
 def stations_for(key: str, map_dir: Path, jsonl_files) -> dict | None:
     """返回 {path, source, count} 或 None（走生成器的 --jsonl 反推）。"""
     if key == "depot":
@@ -90,7 +95,7 @@ def stations_for(key: str, map_dir: Path, jsonl_files) -> dict | None:
             if aid in seen or aid not in anchors:
                 continue
             seen.add(aid)
-            rows.append({"id": aid, "pos": anchors[aid]["position"]})
+            rows.append({"id": aid, "pos": _anchor_pos(anchors[aid])})
         src = "authored"
     else:
         return None     # villa / mall: 站位不在单一数据文件里，用遥测反推
@@ -114,7 +119,7 @@ def patrols_for(key: str, map_dir: Path) -> Path | None:
     anchors = spec.get("anchors", {})
     rows = []
     for rid, point_ids in patrols.items():
-        positions = [anchors[pid]["position"] for pid in point_ids if pid in anchors]
+        positions = [_anchor_pos(anchors[pid]) for pid in point_ids if pid in anchors]
         if positions:
             rows.append({"id": rid, "point_ids": point_ids, "positions": positions})
     if not rows:
