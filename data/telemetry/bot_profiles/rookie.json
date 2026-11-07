@@ -1,4 +1,6 @@
 {
+ "status": "experimental",
+ "note": "难度分档实验性档案：P2 进化验收未过（四图交换比未达线，见 P2_EVOLUTION_REPORT.md），分档分离度未经验证；2026-11-07 经 Turner 裁决按机制合入、标注实验性。",
  "profile_id": "rookie",
  "derived_from": "gen0_baseline(=baseline_v0)",
  "version": 1,

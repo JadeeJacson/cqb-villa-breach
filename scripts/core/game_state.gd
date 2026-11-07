@@ -61,6 +61,10 @@ var bot_profile_id := "baseline_v0"
 ## 标准→rookie、硬核→veteran、噩梦→elite；噩梦且战术档为小队档
 ## （enemy_tactics ≥ TACTICS_SQUAD）时升 ace——ace 是末代最优的协同
 ## 特化变体，只有真有小队协同的局才吃得到它的协同组参数。
+## ⚠ 难度分档为实验性：P2 进化验收四图未达线（训练图交换比需 ≥1.5、
+## 电视台留出需 ≥1.3，均未过，见 P2_EVOLUTION_REPORT），四档分离度未经
+## 验证。2026-11-07 Turner 裁决按机制合入并标注实验性；重验通过前不作
+## 正式难度依据。baseline_v0 与 rookie 数值即代码现值，默认行为不变。
 func profile_for_difficulty() -> String:
     if difficulty == DIFF_NIGHTMARE and enemy_tactics >= TACTICS_SQUAD:
         return "ace"
