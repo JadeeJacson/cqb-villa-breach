@@ -146,6 +146,11 @@ python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.
   钉住 §6.12.5 三条待办的接口与「出厂关闭零漂移」。实现见 `scripts/destruction/breach_wiring.gd`，
   边界与未落地项见 `docs/qa/breach-integration-20261111/README.md`——**开洞几何本体不在本机**，
   不要把接线层绿读成开洞玩法已可玩。
+- **P2 重验（2026-11-11）**：本机单局 41.2 秒（沙箱 228–894 秒是软渲染口径，别再按它缩样本）。
+  143 局大样本验收确认 elite 在三张训练图均不如 rookie，四档 `experimental` 保留；
+  留出图电视台的锦标赛开局有确定性 `wrong_nav_owner` 建图缺陷（单进程复现、
+  `tv_station_smoke` 不复现）。**修好前不要跑完整进化，也不要用留出图交换比下结论**；
+  详见 `docs/qa/p2-reverify-20261111/README.md`。
 - 门禁是**四重守门**：退出码 + 唯一完成标记 + 最低检查数 + 引擎错误数。
   退出码 0 不等于通过；引擎错误即使退出码 0 也算失败。
 - 每套件必须有唯一完成标记和明确的检查数；外部超时、未完成、Parse/Script Error 均算失败。

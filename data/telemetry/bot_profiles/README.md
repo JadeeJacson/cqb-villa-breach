@@ -22,3 +22,7 @@ P2 进化验收**未通过**：独立种子、每图 4 局，精英档对新手�
 `tools/telemetry/DEFENSE_PLAN_FORMAT.md`、`tools/telemetry/run_evolution.py` 的
 适应度与协议注释，以及 2026-11-05~07 的 P0–P2 提交序列（`git log`）。
 原文 `BOT_LEARNING_DESIGN.md` 仍缺失；9 个 unmapped 参数等原文专有内容不要凭推理重造。
+
+2026-11-11 本机大样本重验（每图每档 20 局 / 共 143 局）确认四档分离度仍不成立，
+`status: experimental` **保留**；留出图电视台因建图缺陷本次不可评估。
+详见 `docs/qa/p2-reverify-20261111/README.md`。
