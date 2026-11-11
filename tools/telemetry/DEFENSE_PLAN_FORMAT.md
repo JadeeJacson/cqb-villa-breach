@@ -1,6 +1,7 @@
 # DefensePlan 格式定稿（cqb.defense_plan v2）
 
-Bot 学习系统 · 局间布防计划（设计文档 `BOT_LEARNING_DESIGN.md` 5.2 的落地格式）。
+Bot 学习系统 · 局间布防计划（设计文档 `BOT_LEARNING_DESIGN.md` 5.2 的落地格式；
+该原文在远程沙箱、本机不存在，本机规格补录见 `docs/BOT-LEARNING-P0-P2.md`）。
 生成器：`tools/telemetry/build_defense_plan.py`（离线工具）。
 v1（P1 前半）只生成、只审查；**v2（P1 后半）起随游戏落仓并由运行时加载器
 `scripts/telemetry/defense_plan_runtime.gd` 读取**。v2 相对 v1 的变化只有

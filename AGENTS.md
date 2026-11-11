@@ -77,7 +77,7 @@ GitHub」是**远程沙箱时期**的产物，在本机不适用，不要再照�
 ## 门禁
 
 日常门禁 = 快速六件套（compile + ui + foundation + mission_launch + classroom_smoke +
-tv_station_smoke，2026-11-04 起；当前 377 项断言：145+37+116+57+11+11，约 40 秒），
+tv_station_smoke，2026-11-04 起；当前 379 项断言：147+37+116+57+11+11（2026-11-11 本机实测，compile 较旧账 +2；含 import 全程约 80 秒）），
 `--output` 指到 `F:\Dev\Projects\game-lab\_scratch\regress\...`，不要落进工程：
 
 ```
@@ -133,11 +133,11 @@ python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.
   除默认六件套外另跑 `--suites telemetry defense_wiring bot_profile`（套件名以 `run_regression.py` 的 SPECS 为准）。
   四档难度档案（rookie/veteran/elite/ace）**是实验性产物，P2 进化验收未通过**，重验前不得当作
   正式难度或对外宣称的难度分离度依据；默认 `baseline_v0` 必须保持与接入前逐字一致。
-- **规格文档缺口**：`BOT_LEARNING_DESIGN.md` 与 `P2_EVOLUTION_REPORT.md` 原在远程沙箱
-  `~/workspace/bot_learning_design/`，**本机不存在**。当前可查口径只有
-  `data/telemetry/bot_profiles/README.md`、`tools/telemetry/DEFENSE_PLAN_FORMAT.md`、
-  `tools/telemetry/run_evolution.py` 的注释与 2026-11-05~07 的 P0–P2 提交序列。
-  补回规格前不要凭推理填设计参数。
+- **规格文档**：2026-11-11 已补录 `docs/BOT-LEARNING-P0-P2.md`（按 [代码]/[转述]/[提交]/[缺失]
+  四级证据汇总，含 6.4 适应度公式、6.3 协议、地图池两次定标、验收阈值与结果、本机复现命令）。
+  **原文** `BOT_LEARNING_DESIGN.md` / `P2_EVOLUTION_REPORT.md` 仍在远程沙箱
+  `~/workspace/bot_learning_design/`，本机不存在；9 个 unmapped 参数清单等原文专有内容
+  保持空白，不要凭推理填设计参数。
 - 门禁是**四重守门**：退出码 + 唯一完成标记 + 最低检查数 + 引擎错误数。
   退出码 0 不等于通过；引擎错误即使退出码 0 也算失败。
 - 每套件必须有唯一完成标记和明确的检查数；外部超时、未完成、Parse/Script Error 均算失败。
