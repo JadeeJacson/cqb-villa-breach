@@ -190,8 +190,10 @@ python tools/telemetry/run_acceptance.py --godot <godot-console.exe> --out <工�
 因此不需要改适应度公式、砍帧上限或提前终局——那些都会改变被测对象；
 正确做法是在本机跑、把并行度提到 8、把样本量恢复。
 完整进化（10 代 × 12 种群 × 2 局 = 240 局）按此速率估计 25–40 分钟可跑完，
-2026-11-11 已在本机启动（原被建图缺陷阻断），结论见
-[`docs/qa/p2-evolution-20261111/README.md`](qa/p2-evolution-20261111/README.md)。
+2026-11-11 已在本机**跑完 10 代 / 244 局 / 1.12 小时**（原被建图缺陷阻断），结论见
+[`docs/qa/p2-evolution-20261111/README.md`](qa/p2-evolution-20261111/README.md)：最优 `g9i9`
+经 160 局正式规模复验四图差值全为正、留出图 1.664 达线，说明代数不足是四档不达线的主因；
+但候选仅 1/4 达线（商场 1.053 未达、两图比值无定义），四档仍未替换。
 原阻断项「电视台锦标赛开局 `wrong_nav_owner`」同日已定位并修复（`6a758735`，
 时序竞态：资源已就绪但 server graph 未提交），详见
 [`docs/qa/nav-owner-fix-20261111/README.md`](qa/nav-owner-fix-20261111/README.md)；

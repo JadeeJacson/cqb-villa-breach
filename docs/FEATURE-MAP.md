@@ -70,6 +70,7 @@
 | 教学 / 回放 | [使用说明](TACTICAL-REPLAY.md)、P29 集成 |
 | Bot 学习 P0–P2 | 2026-11-05~07 落仓：遥测记录层（`scripts/telemetry/`）、六图批量跑测（`tools/telemetry/run_batch.py`）、DefensePlan v2 六图计划（`data/telemetry/defense_plans/` + `defense_plan_runtime.gd`）、`BotProfile` 四档档案（`data/telemetry/bot_profiles/`）、锦标赛与 57 基因组进化工具。**P2 进化验收未通过，四档标注实验性**；完整规格 `BOT_LEARNING_DESIGN.md` / `P2_EVOLUTION_REPORT.md` 本机缺失（原远程沙箱路径）；2026-11-11 规格补录见 [Bot 学习 P0–P2](BOT-LEARNING-P0-P2.md)；同日 160 局完整重验 0/4 达线、维持 experimental，见 [重验报告](qa/p2-reverify-20261111/README.md)；电视台正式开局 `wrong_nav_owner` 时序竞态已修（`6a758735`），见[修复报告](qa/nav-owner-fix-20261111/README.md) |
 | 破坏技术接线 | 2026-11-11 落地 `scripts/destruction/breach_wiring.gd`：爆炸入口静态白名单（全仓 4 处 / 2 脚本）、navmesh 重烘焙请求、声音开口边。**出厂关闭零漂移**，`breach_wiring` 29 项全过；开洞几何本体仍在试点分支、本机缺失，端到端集成未完成，见 [接线报告](qa/breach-integration-20261111/README.md) |
+| 完整 10 代进化 | 2026-11-11 本机跑完 244 局 / 1.12 小时，最优 `g9i9` 经 160 局正式规模复验四图差值全为正、留出图 1.664 达线（商场 1.053 未达、两图比值无定义）；证明四档不达线主因是只跑 2 代，但候选仍不满足四图全达线。**候选未写回、四档仍 experimental**，见 [进化报告](qa/p2-evolution-20261111/README.md) |
 | 本轮入口整理 | [本轮记录](qa/content-hub-20261024/README.md)；局部 UI/启动/模型验证不冒充全工程 compile/ui/verify/ops/buddy |
 
 ## 历史与开发入口

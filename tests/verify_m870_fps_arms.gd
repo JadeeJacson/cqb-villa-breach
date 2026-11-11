@@ -86,8 +86,12 @@ func _run() -> void:
     check(not d.weapon.m870_needs_pump,"re-entry visibly recovers pump")
     for action in ["inspect","interact","throw","melee"]:
         if action=="inspect":
-            var key:=InputEventKey.new();key.keycode=KEY_J;key.pressed=true
-            check(d.handle_input(key),"J inspect input reaches director")
+            # P4-2 F2 后检视走统一 inspect_weapon 动作（weapon_manager.gd 注册，
+            # 默认 physical KEY_I，可改键）；照 verify_fps_knife_director.gd:42 的先例
+            # 用 InputEventAction 验「动作到达 director」，不再硬编码旧的 KEY_J。
+            if not InputMap.has_action("inspect_weapon"):InputMap.add_action("inspect_weapon")
+            var key:=InputEventAction.new();key.action="inspect_weapon";key.pressed=true
+            check(d.handle_input(key),"inspect_weapon action reaches director")
         else:check(d.sm.request(action),"request "+action)
         _advance(float(Machine.DUR[action])+0.1)
         check(d.sm.phase=="idle","finish "+action)

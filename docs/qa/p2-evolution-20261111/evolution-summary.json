@@ -1,0 +1,129 @@
+{
+ "date": "2026-11-11",
+ "engine": "4.7.2.stable.official.ed1daf0bf",
+ "config": "run_evolution.py --gens 10 --pop 12 --parallel 8 --budget-hours 3 --frames 15000 --timeout 1800",
+ "maps_per_gen": [
+  0,
+  1
+ ],
+ "matches_per_gen": 24,
+ "generations_completed": 10,
+ "total_matches": 244,
+ "elapsed_hours": 1.12,
+ "seed_plan": "880000 + gen*1000 + s*100 + 17; route = gen % 3 (changes every generation)",
+ "comparability": "CROSS-GENERATION FITNESS IS NOT COMPARABLE: each generation uses different seeds and route. Only retro_vs_gen0 (every 5th generation, fixed seeds 8850xx) is a controlled comparison.",
+ "generations": [
+  {
+   "gen": 0,
+   "best_id": "g0i7",
+   "best_fitness": -14.44,
+   "median_fitness": -84.64,
+   "behavior_flags": [],
+   "retro_vs_gen0": null
+  },
+  {
+   "gen": 1,
+   "best_id": "g1i1",
+   "best_fitness": -1.79,
+   "median_fitness": -33.63,
+   "behavior_flags": [],
+   "retro_vs_gen0": null
+  },
+  {
+   "gen": 2,
+   "best_id": "g2i9",
+   "best_fitness": 7.43,
+   "median_fitness": -21.21,
+   "behavior_flags": [],
+   "retro_vs_gen0": null
+  },
+  {
+   "gen": 3,
+   "best_id": "g3i2",
+   "best_fitness": 36.73,
+   "median_fitness": -36.32,
+   "behavior_flags": [],
+   "retro_vs_gen0": null
+  },
+  {
+   "gen": 4,
+   "best_id": "g4i9",
+   "best_fitness": 8.39,
+   "median_fitness": -21.42,
+   "behavior_flags": [],
+   "retro_vs_gen0": null
+  },
+  {
+   "gen": 5,
+   "best_id": "g5i5",
+   "best_fitness": -6.44,
+   "median_fitness": -76.11,
+   "behavior_flags": [],
+   "retro_vs_gen0": {
+    "g5i5": [
+     -10.569199999999997,
+     -96.9095
+    ],
+    "g0i7": [
+     -81.63470000000001,
+     -100.581
+    ]
+   }
+  },
+  {
+   "gen": 6,
+   "best_id": "g6i5",
+   "best_fitness": 9.45,
+   "median_fitness": -67.46,
+   "behavior_flags": [],
+   "retro_vs_gen0": null
+  },
+  {
+   "gen": 7,
+   "best_id": "g7i6",
+   "best_fitness": 9.33,
+   "median_fitness": -74.1,
+   "behavior_flags": [],
+   "retro_vs_gen0": null
+  },
+  {
+   "gen": 8,
+   "best_id": "g8i2",
+   "best_fitness": 8.13,
+   "median_fitness": -84.54,
+   "behavior_flags": [
+    "engage_dist_out_of_band:0.00"
+   ],
+   "retro_vs_gen0": null
+  },
+  {
+   "gen": 9,
+   "best_id": "g9i9",
+   "best_fitness": 39.36,
+   "median_fitness": -46.52,
+   "behavior_flags": [],
+   "retro_vs_gen0": null
+  }
+ ],
+ "best_overall_by_training_fitness": "g9i9",
+ "retro_gen5": {
+  "g5i5": [
+   -10.569199999999997,
+   -96.9095
+  ],
+  "g0i7": [
+   -81.63470000000001,
+   -100.581
+  ]
+ },
+ "behavior_flags_seen": [
+  "engage_dist_out_of_band:0.00"
+ ],
+ "artifacts": {
+  "work": "F:/Dev/Projects/game-lab/_scratch/evolution-20261111",
+  "profiles": "_scratch/evolution-20261111/profiles/ (outside repo, not written into data/telemetry/bot_profiles/)",
+  "snapshots": "_scratch/evolution-20261111/snapshots/",
+  "summary": "_scratch/evolution-20261111/evolution_summary.json"
+ },
+ "caveat": "Training fitness uses villa+depot only (held-out tv_station excluded by design). No profile was written back to the four shipped tiers."
+}
