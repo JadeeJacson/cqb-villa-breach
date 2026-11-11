@@ -23,8 +23,11 @@ __pycache__/
 
 # Blender 技术样板的可重建二进制中间产物
 art_sources/*.blend
-art_sources/*.blend1
+art_sources/**/*.blend1
 art_sources/*.glb
+
+# 运行 / QA 产物：内容保留在磁盘，只不入库（2026-11-11 整理）
+artifacts/
 
 # Godot 导入生成物的入库口径：源入库，它的 .import 才入库；源不入库的生成缓存一律不入库。
 # - .uid 是脚本身份标识，除 docs/qa（取证快照目录）外一律入库。

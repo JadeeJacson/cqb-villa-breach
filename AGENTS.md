@@ -25,7 +25,9 @@
 GitHub」是**远程沙箱时期**的产物，在本机不适用，不要再照着执行：
 
 - 本机工作区长期存在，不会中途重置。`F:\Dev\Projects\game-lab` 就是唯一工作区，
-  asset-library / cqb-villa-breach / procedural-city 是其中三个独立 clone。
+  asset-library / cqb-villa-breach / procedural-city / destruction-spike 是四个独立 clone。
+  前三者是 HTTPS remote + `main`；`destruction-spike` 是 SSH remote + `master`，
+  且是物理破坏技术验证 spike，不是游戏内容仓，别把它当第四个正位工程。
 - 备份靠 git + 本地目录，不需要 `/data` 那套外部存储。
 - 提交节奏不变（每个可恢复的小阶段先提交，留下检查点），但**推送改为按需**：推之前先跟用户
   确认推哪个分支、什么时候推，不再「每阶段必推」。
@@ -126,6 +128,16 @@ python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.
   2026-10-27 实测：4.7 的 `Environment` **没有** `ssao_quality`（该项已删）；
   `Viewport.vrs_mode` 只有 Disabled/Texture/XR；`OS.LowProcessorMode` 没暴露给 GDScript。
   没有落点的项就**删掉**，别摆一个改不动的假旋钮给玩家。
+- **Bot 学习 P0–P2（2026-11-05~07）**：`data/telemetry/` 下的 DefensePlan / BotProfile 档案是**数据契约**。
+  改 `scripts/ai/bot_profile.gd`、`scripts/telemetry/defense_plan_runtime.gd` 或 `tools/telemetry/` 时，
+  除默认六件套外另跑 `--suites telemetry defense_wiring bot_profile`（套件名以 `run_regression.py` 的 SPECS 为准）。
+  四档难度档案（rookie/veteran/elite/ace）**是实验性产物，P2 进化验收未通过**，重验前不得当作
+  正式难度或对外宣称的难度分离度依据；默认 `baseline_v0` 必须保持与接入前逐字一致。
+- **规格文档缺口**：`BOT_LEARNING_DESIGN.md` 与 `P2_EVOLUTION_REPORT.md` 原在远程沙箱
+  `~/workspace/bot_learning_design/`，**本机不存在**。当前可查口径只有
+  `data/telemetry/bot_profiles/README.md`、`tools/telemetry/DEFENSE_PLAN_FORMAT.md`、
+  `tools/telemetry/run_evolution.py` 的注释与 2026-11-05~07 的 P0–P2 提交序列。
+  补回规格前不要凭推理填设计参数。
 - 门禁是**四重守门**：退出码 + 唯一完成标记 + 最低检查数 + 引擎错误数。
   退出码 0 不等于通过；引擎错误即使退出码 0 也算失败。
 - 每套件必须有唯一完成标记和明确的检查数；外部超时、未完成、Parse/Script Error 均算失败。

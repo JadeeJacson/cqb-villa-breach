@@ -16,4 +16,7 @@ P2 进化验收**未通过**：独立种子、每图 4 局，精英档对新手�
 
 2026-11-07 Turner 裁决：**按机制合入**（加载器、锦标赛/进化工具、四档档案落地），
 难度分档标注为实验性；重验通过前不作正式难度依据。
-全账见 `~/workspace/bot_learning_design/P2_EVOLUTION_REPORT.md`。
+全账原记于 `~/workspace/bot_learning_design/P2_EVOLUTION_REPORT.md`（远程沙箱路径，**本机不存在**）。
+本机可查的口径：本文件、`tools/telemetry/DEFENSE_PLAN_FORMAT.md`、
+`tools/telemetry/run_evolution.py` 的适应度与协议注释，以及 2026-11-05~07 的 P0–P2 提交序列（`git log`）。
+完整规格 `BOT_LEARNING_DESIGN.md` 同样缺失；补回前不要凭推理重造设计参数。
