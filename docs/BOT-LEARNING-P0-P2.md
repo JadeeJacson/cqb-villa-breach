@@ -140,11 +140,13 @@ v1 的 heatmap 是 XZ 柱口径、跨楼层混合；v2 新增 `grid.dwell_by_flo
   四档档案落地，难度分档标注 `experimental`；**重验通过前不作正式难度依据**。
   该结论已写进 `data/telemetry/bot_profiles/*.json` 的 `status` / `note`、
   `GameState.profile_for_difficulty()` 注释、README 与本表。
-- **2026-11-11 本机大样本重验**（每图每档 20 局、独立种子段 990xxx、8 并行、共 143 局）：
-  三张训练图 **120 局全部完成**，elite 均分在每一张都低于 rookie
-  （别墅 −52.87 vs −32.19、北仓 −91.75 vs −79.26、商场 45.16 vs 47.66，交换比 0.948）；
-  留出图电视台因 `wrong_nav_owner` 建图缺陷全部记 −500、本次不可评估。
-  **四档继续维持 experimental**。详见 [`docs/qa/p2-reverify-20261111/README.md`](qa/p2-reverify-20261111/README.md)。
+- **2026-11-11 本机大样本重验（160 局完整版）**（每图每档 20 局、独立种子段 990xxx、
+  8 并行）：修复电视台正式开局建图缺陷后 **160/160 局全部完成**，无 timeout / 无建图失败。
+  elite 均分在**四张图全部低于** rookie（别墅 −52.87 vs −32.19、北仓 −91.75 vs −79.26、
+  商场 45.16 vs 47.66 / 交换比 0.948、留出图电视台 26.60 vs 43.46 / 交换比 0.612 < 1.3），
+  **0/4 达线，四档继续维持 experimental**。
+  详见 [`docs/qa/p2-reverify-20261111/README.md`](qa/p2-reverify-20261111/README.md)。
+  阶段性 143 局版（留出图当时判为不可评估）已作废。
 - 四档来源：`rookie = gen0 基线(=baseline_v0)`、`veteran = gen0 最优(g0i7)`、
   `elite = gen1 最优(g1i5)`、`ace = elite + 协同组精英中位`。
   映射：标准→rookie、硬核→veteran、噩梦→elite、噩梦且小队战术档→ace。
@@ -187,6 +189,10 @@ python tools/telemetry/run_acceptance.py --godot <godot-console.exe> --out <工�
 沙箱记录的 228–894 秒是 Linux 软渲染口径，**瓶颈是环境不是算法**。
 因此不需要改适应度公式、砍帧上限或提前终局——那些都会改变被测对象；
 正确做法是在本机跑、把并行度提到 8、把样本量恢复。
-完整进化（10 代 × 12 种群 × 2 局 = 240 局）按此速率估计 25–40 分钟可跑完。
-当前真正的阻断项是**电视台锦标赛开局的 `wrong_nav_owner` 建图缺陷**，不是算力；
-详见 [`docs/qa/p2-reverify-20261111/README.md`](qa/p2-reverify-20261111/README.md) §3。
+完整进化（10 代 × 12 种群 × 2 局 = 240 局）按此速率估计 25–40 分钟可跑完，
+2026-11-11 已在本机启动（原被建图缺陷阻断），结论见
+[`docs/qa/p2-evolution-20261111/README.md`](qa/p2-evolution-20261111/README.md)。
+原阻断项「电视台锦标赛开局 `wrong_nav_owner`」同日已定位并修复（`6a758735`，
+时序竞态：资源已就绪但 server graph 未提交），详见
+[`docs/qa/nav-owner-fix-20261111/README.md`](qa/nav-owner-fix-20261111/README.md)；
+**修复只让留出图变得可评估，没有翻转四档不达线的结论**。

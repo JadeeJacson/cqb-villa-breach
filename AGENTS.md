@@ -146,11 +146,18 @@ python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.
   钉住 §6.12.5 三条待办的接口与「出厂关闭零漂移」。实现见 `scripts/destruction/breach_wiring.gd`，
   边界与未落地项见 `docs/qa/breach-integration-20261111/README.md`——**开洞几何本体不在本机**，
   不要把接线层绿读成开洞玩法已可玩。
-- **P2 重验（2026-11-11）**：本机单局 41.2 秒（沙箱 228–894 秒是软渲染口径，别再按它缩样本）。
-  143 局大样本验收确认 elite 在三张训练图均不如 rookie，四档 `experimental` 保留；
-  留出图电视台的锦标赛开局有确定性 `wrong_nav_owner` 建图缺陷（单进程复现、
-  `tv_station_smoke` 不复现）。**修好前不要跑完整进化，也不要用留出图交换比下结论**；
-  详见 `docs/qa/p2-reverify-20261111/README.md`。
+- **P2 重验（2026-11-11，160 局完整版）**：本机单局 41.2 秒（沙箱 228–894 秒是
+  软渲染口径，别再按它缩样本）。四图 × 两档 × 20 局 **160/160 全部完成**，
+  elite **四图全不如 rookie**、0/4 达线（留出图交换比 0.612 < 1.3），
+  四档 `experimental` 保留。详见 `docs/qa/p2-reverify-20261111/README.md`。
+- **电视台正式开局建图缺陷已修**（提交 `6a758735`）：`SiteLevel.wait_nav_ready()`
+  旧版只验资源层信号，正式 `main.tscn` 开局下 server graph 未提交就让 `fit_error`
+  查询，于是 `wrong_nav_owner` / `done=false` / 682.9 秒。现复用仓库既有
+  `navigation_status().queryable` 判据显式等 region 查询所有权，单局 43.3 秒正常收局。
+  诊断证据见 `docs/qa/nav-owner-fix-20261111/README.md`。**这是时序竞态不是地图几何缺陷**，
+  以后再看到 `wrong_nav_owner` 先查 region 查询所有权，不要改 `fit_error` 判据或地图数据。
+- **完整进化（2026-11-11）**：10 代 × 12 种群 × 2 局已在本机启动（原被建图缺陷阻断），
+  结论见 `docs/qa/p2-evolution-20261111/README.md`；产物在仓外，不自动写回四档档案。
 - 门禁是**四重守门**：退出码 + 唯一完成标记 + 最低检查数 + 引擎错误数。
   退出码 0 不等于通过；引擎错误即使退出码 0 也算失败。
 - 每套件必须有唯一完成标记和明确的检查数；外部超时、未完成、Parse/Script Error 均算失败。

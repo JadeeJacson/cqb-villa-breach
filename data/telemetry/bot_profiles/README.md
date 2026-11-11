@@ -23,6 +23,8 @@ P2 进化验收**未通过**：独立种子、每图 4 局，精英档对新手�
 适应度与协议注释，以及 2026-11-05~07 的 P0–P2 提交序列（`git log`）。
 原文 `BOT_LEARNING_DESIGN.md` 仍缺失；9 个 unmapped 参数等原文专有内容不要凭推理重造。
 
-2026-11-11 本机大样本重验（每图每档 20 局 / 共 143 局）确认四档分离度仍不成立，
-`status: experimental` **保留**；留出图电视台因建图缺陷本次不可评估。
-详见 `docs/qa/p2-reverify-20261111/README.md`。
+2026-11-11 本机大样本重验（每图每档 20 局 / **共 160 局，全部完成**）确认四档分离度
+仍不成立：elite 四图全不如 rookie、0/4 达线（留出图电视台交换比 0.612 < 1.3）。
+`status: experimental` **保留**。电视台正式开局的 `wrong_nav_owner` 时序竞态已修
+（`6a758735`），留出图本次可评估。详见 `docs/qa/p2-reverify-20261111/README.md`
+与 `docs/qa/nav-owner-fix-20261111/README.md`。
