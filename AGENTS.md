@@ -164,6 +164,8 @@ python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.
   但候选仍不满足「四图全达线」**。
   结论见 `docs/qa/p2-evolution-20261111/README.md`。产物在仓外，**未写回四档**；
   四档 `experimental` 仍保留，替换需先补回规格原文的派生规则与负均分图判据。
+- **全量基线（2026-11-11）**：`--all` 81 套在本机全绿，累计 133936 项检查、
+  0 引擎错误 / 0 timeout（约 24 分钟，最慢 intimidation 399s / ops 185s / verify 112s）。
 - 门禁是**四重守门**：退出码 + 唯一完成标记 + 最低检查数 + 引擎错误数。
   退出码 0 不等于通过；引擎错误即使退出码 0 也算失败。
 - 每套件必须有唯一完成标记和明确的检查数；外部超时、未完成、Parse/Script Error 均算失败。

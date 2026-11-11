@@ -20,7 +20,7 @@
 | 独立 `tests/site_tv_build_smoke.tscn` | **22 项全绿**（`wait_nav_ready` 的第二调用方，不在回归 SPECS 里） |
 | `m870_fps_arms` 单套件（修复后） | **1732 项全绿**，0 失败 / 0 引擎错误 |
 | 全量 `--all` 81 套（首跑，修复前） | **80/81 套绿**，唯一红即 §1 缺陷 2；其余 80 套含 `fps_ak` 81127 项、`verify` 842 项、`ops` 255 项、`intimidation` 10 项全部通过 |
-| 全量 `--all` 81 套（修复后重跑） | 结构化账目 `_scratch/regress/all-final-20261111/summary.json` |
+| 全量 `--all` 81 套（修复后重跑） | **PASS**：81/81 套全绿、累计 **133936 项检查**、0 失败 / 0 引擎错误 / 0 timeout（`m870_fps_arms` 1732/0；最慢套件 intimidation 399s / ops 185s / verify 112s）。账目 `_scratch/regress/all-final-20261111/summary.json` |
 
 两个 smoke 日志的 SHA256 每次都不同（含耗时字段），是固有非确定性，不是改动引起；
 零漂移结论只取前五套确定性日志，此前已有四次基线交叉验证。
