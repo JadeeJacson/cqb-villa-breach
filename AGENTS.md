@@ -84,7 +84,7 @@ tv_station_smoke，2026-11-04 起；当前 377 项断言：145+37+116+57+11+11�
 python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe --output F:\Dev\Projects\game-lab\_scratch\regress\<名字>
 ```
 
-- 全量回归（`--all`，当前 68 套；`run_regression.py` 共 69 个 SPECS，探索性的 `map_audit` 按设计只在显式点名时跑，
+- 全量回归（`--all`，当前 80 套；`run_regression.py` 共 81 个 SPECS，探索性的 `map_audit` 按设计只在显式点名时跑，
   含 legacy 几何 fixtures 与威慑仪器）只在发布前或大改动后跑：加 `--all`；
   也可 `--suites <名字>...` 挑单套件。跑过的套件才代表该套件的契约，没跑的不借旧数字。
 - **第 5 张正位图「放学后教学楼」（id 4，2026-11-03 入库，WIP）**：它唯一的闸门是

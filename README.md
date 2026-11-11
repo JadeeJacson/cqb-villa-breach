@@ -61,6 +61,6 @@ WASD 移动；鼠标左右键开火/瞄准；R 换弹；1–3 枪械槽、4 匕�
 - 功能与观察入口：[功能入口表](docs/FEATURE-MAP.md)；实现索引 `scripts/lab/lab_registry.gd`。
 - 本轮入口改动、验证范围与回退：[整理记录](docs/qa/content-hub-20261024/README.md)。
 - 重点模块：[战术回放](docs/TACTICAL-REPLAY.md)、[北仓](docs/DEPOT-RESET-MAIN-CLOSEOUT.md)、[CS01](docs/CS01-FPS-ACTIONS-2026-10-23.md)、[AR](docs/qa/ar-closeout-20261024/README.md)、[真人语音](docs/VOICE-PACK-2026-10-27.md)。
-- 回归：先导入，再运行 `python tests/run_regression.py --godot /path/to/godot --output /outside/project/qa`。默认跑快速六件套（compile + ui + foundation + mission_launch + classroom_smoke + tv_station_smoke，377 项）；发布前或大改动后加 `--all` 跑全量（68 套），或 `--suites <名字>` 挑单套件。日志/存档放工程外；退出码、完成标记、检查数与引擎错误都必须检查。
+- 回归：先导入，再运行 `python tests/run_regression.py --godot /path/to/godot --output /outside/project/qa`。默认跑快速六件套（compile + ui + foundation + mission_launch + classroom_smoke + tv_station_smoke，377 项）；发布前或大改动后加 `--all` 跑全量（80 套），或 `--suites <名字>` 挑单套件。日志/存档放工程外；退出码、完成标记、检查数与引擎错误都必须检查。
 
 旧版首页和入口表的逐 PR 追加记录已冻结到 [README 归档](docs/archive/README-before-content-hub-20261024.md) / [入口表归档](docs/archive/FEATURE-MAP-before-content-hub-20261024.md)。归档中的 Draft、待合并及通过数字是历史时态，不作为当前状态。历史规划与验收文档已于 2026-10-24 瘦身删除，可从 git 历史查回。
