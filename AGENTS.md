@@ -135,7 +135,8 @@ python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.
 - **Bot 学习 P0–P2（2026-11-05~07）**：`data/telemetry/` 下的 DefensePlan / BotProfile 档案是**数据契约**。
   改 `scripts/ai/bot_profile.gd`、`scripts/telemetry/defense_plan_runtime.gd` 或 `tools/telemetry/` 时，
   除默认六件套外另跑 `--suites telemetry defense_wiring bot_profile`（套件名以 `run_regression.py` 的 SPECS 为准）。
-  四档难度档案（rookie/veteran/elite/ace）**是实验性产物，P2 进化验收未通过**，重验前不得当作
+  四档难度档案（rookie/veteran/elite/ace）与进化体验档 `evolved_g9i9`（DIFF_EVOLVED=3，
+  2026-11-11 制作人拍板接入，数值行=标准档）**都是实验性产物，验收未通过**，转正前不得当作
   正式难度或对外宣称的难度分离度依据；默认 `baseline_v0` 必须保持与接入前逐字一致。
 - **规格文档**：2026-11-11 已补录 `docs/BOT-LEARNING-P0-P2.md`（按 [代码]/[转述]/[提交]/[缺失]
   四级证据汇总，含 6.4 适应度公式、6.3 协议、地图池两次定标、验收阈值与结果、本机复现命令）。
@@ -162,8 +163,11 @@ python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.
   与已合入 `elite` 的 160 局验收 0/4 达线形成反转。
   **说明「四档不达线」主要是只跑 2 代、四档取自 gen0/gen1 的问题，不是方法无效；
   但候选仍不满足「四图全达线」**。
-  结论见 `docs/qa/p2-evolution-20261111/README.md`。产物在仓外，**未写回四档**；
-  四档 `experimental` 仍保留，替换需先补回规格原文的派生规则与负均分图判据。
+  结论见 `docs/qa/p2-evolution-20261111/README.md`。当日制作人拍板把 `g9i9` 接入为
+  **体验档「进化」**（`DIFF_EVOLVED=3`，菜单第四档；数值行逐字抄标准档——10 代进化全部在
+  `difficulty=0` 下训练，同数值才能与「标准」一对一对照；档案 `evolved_g9i9.json` 入仓、
+  `bot_profile` 套件 39 项钉住契约）。四档未动、五份档案全部仍 `experimental`；
+  转正仍需补回规格原文的派生规则与负均分图判据、并四图全达线。
 - **全量基线（2026-11-11）**：`--all` 81 套在本机全绿，累计 133936 项检查、
   0 引擎错误 / 0 timeout（约 24 分钟，最慢 intimidation 399s / ops 185s / verify 112s）。
 - 门禁是**四重守门**：退出码 + 唯一完成标记 + 最低检查数 + 引擎错误数。

@@ -62,7 +62,7 @@ func _run() -> void:
 	_ok(is_equal_approx(float(bud.get("vision_cone_cos", -1)), Buddy.SIGHT_FOV_COS), "buddy vision_cone_cos == Buddy.SIGHT_FOV_COS")
 	_ok(is_equal_approx(float(bud.get("burst_gap_ms", -1)), 120.0), "buddy burst_gap_ms == 120（本人字面量 0.12s）")
 
-	# ---- ③ 难度映射四格 ----
+	# ---- ③ 难度映射五格 ----
 	GameState.bot_profile_id = "baseline_v0"
 	GameState.difficulty = GameState.DIFF_STANDARD
 	_ok(GameState.profile_for_difficulty() == "rookie", "标准 → rookie")
@@ -73,6 +73,16 @@ func _run() -> void:
 	_ok(GameState.profile_for_difficulty() == "elite", "噩梦+战术<小队 → elite")
 	GameState.enemy_tactics = GameState.TACTICS_SQUAD
 	_ok(GameState.profile_for_difficulty() == "ace", "噩梦+小队档 → ace")
+	# 进化体验档（2026-11-11 制作人拍板）：DIFF_EVOLVED → evolved_g9i9。
+	# 数值行逐字抄标准档（DIFF_PLAN[3] == DIFF_PLAN[0]），差异只在 BotProfile。
+	GameState.difficulty = GameState.DIFF_EVOLVED
+	_ok(GameState.profile_for_difficulty() == "evolved_g9i9", "进化档 → evolved_g9i9")
+	var evo_prof: Dictionary = BotProf.load_profile("evolved_g9i9")
+	_ok(not evo_prof.is_empty() and String(evo_prof.get("status", "")) == "experimental"
+		and (evo_prof.get("classes", {}) as Dictionary).size() == 4,
+		"进化档案可加载、标 experimental、四段齐全")
+	_ok(GameState.DIFF_PLAN[3] == GameState.DIFF_PLAN[0], "进化档数值行逐字抄标准行")
+	GameState.difficulty = GameState.DIFF_STANDARD
 
 	# ---- ④ 出生级零漂移（baseline 下 _cfg 与原表逐值同） ----
 	GameState.difficulty = GameState.DIFF_STANDARD

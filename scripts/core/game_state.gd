@@ -57,14 +57,14 @@ var defense_adaptation := true
 ## （rookie 即 gen0 基线），区别只在身份与 derived_from 记账。
 var bot_profile_id := "baseline_v0"
 
-## 难度 → BotProfile 映射（P2 第四件写死，现有难度只有三档）：
-## 标准→rookie、硬核→veteran、噩梦→elite；噩梦且战术档为小队档
-## （enemy_tactics ≥ TACTICS_SQUAD）时升 ace——ace 是末代最优的协同
+## 难度 → BotProfile 映射（P2 第四件写死；2026-11-11 制作人拍板加第五档）：
+## 标准→rookie、硬核→veteran、噩梦→elite、进化→evolved_g9i9；噩梦且战术档
+## 为小队档（enemy_tactics ≥ TACTICS_SQUAD）时升 ace——ace 是末代最优的协同
 ## 特化变体，只有真有小队协同的局才吃得到它的协同组参数。
-## ⚠ 难度分档为实验性：P2 进化验收四图未达线（训练图交换比需 ≥1.5、
-## 电视台留出需 ≥1.3，均未过，见 P2_EVOLUTION_REPORT），四档分离度未经
-## 验证。2026-11-07 Turner 裁决按机制合入并标注实验性；重验通过前不作
-## 正式难度依据。baseline_v0 与 rookie 数值即代码现值，默认行为不变。
+## ⚠ 全部四档（rookie/veteran/elite/ace）与进化体验档 evolved_g9i9 都标
+## experimental：四档 160 局验收 0/4 达线；evolved_g9i9（本机 10 代完整进化
+## 最优 g9i9）160 局复验 1/4 达线（留出图 1.664 达线、商场 1.053 未达）。
+## baseline_v0 与 rookie 数值即代码现值，默认行为不变。
 func profile_for_difficulty() -> String:
     if difficulty == DIFF_NIGHTMARE and enemy_tactics >= TACTICS_SQUAD:
         return "ace"
@@ -73,6 +73,8 @@ func profile_for_difficulty() -> String:
             return "veteran"
         DIFF_NIGHTMARE:
             return "elite"
+        DIFF_EVOLVED:
+            return "evolved_g9i9"
         _:
             return "rookie"
 
@@ -182,7 +184,14 @@ func cycle_gun(slot: int) -> void:
 const DIFF_STANDARD := 0
 const DIFF_HARD := 1
 const DIFF_NIGHTMARE := 2
-const DIFF_NAMES := ["标准", "硬核", "噩梦"]
+## 第四档「进化」（2026-11-11 制作人拍板接入体验）：数值行逐字抄标准档，
+## 只换 BotProfile 为进化最优档案 evolved_g9i9（见 profile_for_difficulty）。
+## 数值抄标准行是刻意的：10 代进化全部在 difficulty=0（标准）下训练，
+## 同数值才能与「标准」档一对一对照出 AI 行为参数的差异；不带噩梦行为钥匙。
+## 仍标 experimental：160 局正式复验仅 1/4 达线，见 data/telemetry/bot_profiles/
+## evolved_g9i9.json 的 note 与 docs/qa/p2-evolution-20261111/。
+const DIFF_EVOLVED := 3
+const DIFF_NAMES := ["标准", "硬核", "噩梦", "进化"]
 ## truck_escape 只有商场消费。2026-10-13 商场重构为四层（步行路程实测 1435.6m，
 ## 目标 27+，约为旧版两倍），倒计时按同比例放宽：240/180/120 → 720/600/480。
 ## 占位值，等制作人窗口里实机跑过再校准（probe_route_len 量路程，missions.gd 对 par）。
@@ -214,6 +223,9 @@ const DIFF_PLAN := [
     {"enemies": 14, "marksmen": 3, "rush": 4, "hp": 1.25, "dmg": 1.35, "spread": 0.85, "rate": 0.8, "truck_escape": 480.0},
     {"enemies": 16, "marksmen": 4, "rush": 4, "hp": 1.35, "dmg": 1.5, "spread": 0.8, "rate": 0.75, "truck_escape": 420.0,
      "vigilant": true, "hear": 1.35, "morale_scale": 0.55},
+    # 进化体验档（DIFF_EVOLVED=3）：逐字抄标准行 —— 训练条件是 difficulty=0，
+    # 同数值只换 AI 参数，体验时才能把「进化」与「标准」的差异归因到行为参数上。
+    {"enemies": 12, "marksmen": 2, "rush": 3, "hp": 1.0, "dmg": 1.0, "spread": 1.0, "rate": 1.0, "truck_escape": 600.0},
 ]
 var difficulty := DIFF_STANDARD
 

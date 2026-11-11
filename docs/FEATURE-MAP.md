@@ -6,7 +6,7 @@
 
 | 功能 | 入口 | 范围 |
 | --- | --- | --- |
-| 单人 / AI 双人 / 每日行动 | 主菜单中间；左侧「出击配置」卡**分四行选**：地图 / 玩法 / 难度 / 时段 | 正位地图：夜袭别墅、北仓 · 重置、双环旅馆、商场 · 重制、**放学后教学楼（WIP，见下一行）**、**深夜电视台（WIP，再下一行）**；难度正式口径 标准/硬核/噩梦；另有实验性 BotProfile 四档（rookie/veteran/elite/ace），重验前不作正式难度依据；别墅时段另含第 4 档「停电」 |
+| 单人 / AI 双人 / 每日行动 | 主菜单中间；左侧「出击配置」卡**分四行选**：地图 / 玩法 / 难度 / 时段 | 正位地图：夜袭别墅、北仓 · 重置、双环旅馆、商场 · 重制、**放学后教学楼（WIP，见下一行）**、**深夜电视台（WIP，再下一行）**；难度 标准/硬核/噩梦 + 体验档「进化」（`DIFF_EVOLVED=3`，2026-11-11 制作人拍板，数值=标准行、挂 `evolved_g9i9`，experimental）；BotProfile 四档（rookie/veteran/elite/ace）亦 experimental；别墅时段另含第 4 档「停电」 |
 | 放学后教学楼 · 正位第 5 张（**WIP**） | 地图行选「放学后教学楼」；玩法行四选（清剿/解救/守点/突袭） | 2026-11-03 入库：四层教学楼、32 间教室、72 樘门（前后各一）、spec 里 17 个哨位 3 名人质（冒烟夹具按 12 人跑），本图唯一一张日间图；走 `scripts/classroom/mission_builder.gd`，锚点/波次/分数线以 `classroom.mission.json` 为唯一事实。**已证**：建图+开局冒烟 11 项（锚点全部可达且胶囊放得下、四玩法可配、前后门成对 32/32、48 件发声小件接线）、跨图设置落地（graphics_maps 第八张）；**未证**：几何账验收（2026-11-11 已跑 `map_audit --audit-maps 4` 并分类入账：241 条候选、跨层查询归因 442/767、硬堵 0、`not_assessed`，见 [分类处置](qa/map-audit-20261111/README.md)）、par 未实机校准、教室深处锚点等课桌 nav 修复 |
 | 深夜电视台 · 正位第 6 张（**WIP**） | 地图行选「深夜电视台」；玩法行四选（清剿/解救/守点/突袭） | 2026-11-03 入库：四层电视台（大堂/演播厅/导播间/机房/楼顶天线区）、23 樘门、584 件摆件、spec 里 15 个哨位 2 名人质（冒烟夹具按 12 人跑）；第一张 site 数据驱动的图，几何出自 procedural-city 生成管线、走 `scripts/world/site/site_level.gd` 现搭，任务层走 `scripts/world/site/tv_station_mission_builder.gd`，锚点/分数线以 `tv_station.mission.json` 为唯一事实。**已证**：开局冒烟 11 项（全 29 锚点可达且胶囊放得下、人质可达撤离点、四玩法可配、注册行）、主管线真开局（main.tscn level_ready、12 敌入场）；**未证**：几何账验收（2026-11-11 已跑 `map_audit --audit-maps 5` 并分类入账：87 条候选、`not_assessed`，见 [分类处置](qa/map-audit-20261111/README.md)）、par 为巡回实测 709.8m 折算的估算值未实机校准（验收点 A）、环境/灯光首版；菜单非清剿玩法在主管线导演行回落清剿一事与教学楼同（平台既有行为，见 README 当前边界） |
 | 《零号频道》单楼恐怖线性（**已贯通，待实机验收点 D**） | 主菜单中列「零号频道」按钮（有进度时文案变「继续 · <章标题>」、通关后标题区有结局角标；或独立场景 `scenes/horror/channel_zero.tscn` 直接运行，Esc 返回主菜单；难度/无障碍/章节选择/无预告模式在 horror 场景开场覆盖层） | 2026-11-05 立项（设计见 `docs/CHANNEL-ZERO-DESIGN.md`）：只用电视台一栋楼的线性恐怖模式，独立于主线任务/存档。M0 三系统（导演/进程/屏幕）+ M1 主播状态机 + M2（2F Vertical Slice、灯光三态、抓获+回滚、真交互、英雄屏预告卡、主菜单入口）+ M2.5 真武器批（结账 `docs/CHANNEL-ZERO-M25.md`）+ M3 全程贯通（结账 `docs/CHANNEL-ZERO-M3.md`）：ch3/ch4/终章落表事件到顶 **40 条**、act4 门禁反转、弹药点位落账（首匣+点位=45/8 断言）、独立存档落盘（`user://channel_zero_save.json`）、双结局（cut 断电/carry 播出，共用终章）、人影系统（嘉宾椅坐姿定格/服装库双人影/终章定格，复用主播 rig）+ **M4 打磨收尾（结账 `docs/CHANNEL-ZERO-M4.md`）**：难度三档只调主播冷却（平静 75/标准 45/直播事故 25，落 `user://channel_zero_settings.json`）、无障碍四项真生效（字幕开关/突发音量钳制/光敏警告首弹/静电强度档）、章节选择（`chapter_start_kits` 数据表，通关全解锁或按到达最高章）、无预告模式（通关解锁，预告全压、冷却上限直接生成）、留账销账批（镜面人形剪影贴图/英雄屏卡改全息投影基座+光锥/ sound 事件接主线合成音库/抓获覆膜换程序静电纹理/枪托 jab 经代码证据判无害保留）；闸门 `horror_smoke` 39 项 + `stalker_smoke` 25 项 + `finale_smoke` 23 项（finale 注册信息在 M3 结账，未进默认六件套）。**未证/留账**：真人从序章玩通任一结局、首通时长实测（估算 ≈105 分钟）、主播脸部滚动与消散撕裂实机观感、英雄屏真第二相机、SOS 玩家声线素材（现为静电+心跳组合）——均挂实机验收点 D 或后续版本，清单见 M4 结账 |
@@ -62,7 +62,7 @@
 | AR 第一人称 | 生产路由已按枪 id 接入（AR 长导轨/CS01/VK9/M870 默认路径；[路由表](WEAPON-ROUTING-2026-10-25.md)）；完整任务、第三人称掉落、Windows 声画与目标 GPU 验收另记 |
 | BR01 / CS01 | [入库记录](WEAPON-INTEGRATION-CLOSEOUT-20261024.md)；BR01 是外观/模型候选，CS01 动作为独立接入；十枪统一整改 `b87106e3` 后正式枪表与解锁以 README 为准 |
 | M870 | 泵动管线已转生产默认；模型、动作接线不等于最终整局/平台验收 |
-| 停电 / 难度 | 别墅停电档 `villa_blackout` 25/0（2026-10-26）；难度正式口径为标准/硬核/噩梦，噩梦带全警戒 AI、人质看守与处决；2026-11-07 起的 BotProfile 四档（rookie/veteran/elite/ace）为实验性、P2 进化验收未通过，不作正式难度依据；停电可见度、噩梦公平性待制作人实机 |
+| 停电 / 难度 | 别墅停电档 `villa_blackout` 25/0（2026-10-26）；难度正式口径为标准/硬核/噩梦，噩梦带全警戒 AI、人质看守与处决；进化体验档（DIFF_EVOLVED=3，数值=标准行 + evolved_g9i9）2026-11-11 起菜单可选、experimental；BotProfile 四档亦 experimental、不作正式难度依据；停电可见度、噩梦公平性待制作人实机 |
 | 人物与死亡 | [人物当前状态](CHARACTER-CURRENT-STATUS-2026-10-21.md)、`qa/character-production-closeout/`；严格落地、综合回归与死亡尖峰仍有独立开放项 |
 | 真人语音 | [语音接入记录](VOICE-PACK-2026-10-27.md)；27 组 155 条台词接进主角/队友/敌人/人质的事件，缺语音包时退回合成音兜底；多人同时说话由仲裁层排成参差的一串；台词不改变 AI 听觉，音量与密度未实机校准 |
 | 北仓 | [任务](DEPOT-RESET-MAIN-CLOSEOUT.md)、[美术](DEPOT-ART-MAIN-CLOSEOUT-20261024.md)；独立任务，人工通关与平台性能另验 |
@@ -70,7 +70,7 @@
 | 教学 / 回放 | [使用说明](TACTICAL-REPLAY.md)、P29 集成 |
 | Bot 学习 P0–P2 | 2026-11-05~07 落仓：遥测记录层（`scripts/telemetry/`）、六图批量跑测（`tools/telemetry/run_batch.py`）、DefensePlan v2 六图计划（`data/telemetry/defense_plans/` + `defense_plan_runtime.gd`）、`BotProfile` 四档档案（`data/telemetry/bot_profiles/`）、锦标赛与 57 基因组进化工具。**P2 进化验收未通过，四档标注实验性**；完整规格 `BOT_LEARNING_DESIGN.md` / `P2_EVOLUTION_REPORT.md` 本机缺失（原远程沙箱路径）；2026-11-11 规格补录见 [Bot 学习 P0–P2](BOT-LEARNING-P0-P2.md)；同日 160 局完整重验 0/4 达线、维持 experimental，见 [重验报告](qa/p2-reverify-20261111/README.md)；电视台正式开局 `wrong_nav_owner` 时序竞态已修（`6a758735`），见[修复报告](qa/nav-owner-fix-20261111/README.md) |
 | 破坏技术接线 | 2026-11-11 落地 `scripts/destruction/breach_wiring.gd`：爆炸入口静态白名单（全仓 4 处 / 2 脚本）、navmesh 重烘焙请求、声音开口边。**出厂关闭零漂移**，`breach_wiring` 29 项全过；开洞几何本体仍在试点分支、本机缺失，端到端集成未完成，见 [接线报告](qa/breach-integration-20261111/README.md) |
-| 完整 10 代进化 | 2026-11-11 本机跑完 244 局 / 1.12 小时，最优 `g9i9` 经 160 局正式规模复验四图差值全为正、留出图 1.664 达线（商场 1.053 未达、两图比值无定义）；证明四档不达线主因是只跑 2 代，但候选仍不满足四图全达线。**候选未写回、四档仍 experimental**，见 [进化报告](qa/p2-evolution-20261111/README.md) |
+| 完整 10 代进化 | 2026-11-11 本机跑完 244 局 / 1.12 小时，最优 `g9i9` 经 160 局正式规模复验四图差值全为正、留出图 1.664 达线（商场 1.053 未达、两图比值无定义）；证明四档不达线主因是只跑 2 代，但候选仍不满足四图全达线。**制作人当日拍板接入为体验档「进化」**（`DIFF_EVOLVED=3`，数值=标准行、挂 `evolved_g9i9`，四档未动、全部 experimental，`bot_profile` 39 项钉住），见 [进化报告](qa/p2-evolution-20261111/README.md) |
 | 本轮入口整理 | [本轮记录](qa/content-hub-20261024/README.md)；局部 UI/启动/模型验证不冒充全工程 compile/ui/verify/ops/buddy |
 
 ## 历史与开发入口
