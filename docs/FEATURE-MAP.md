@@ -69,6 +69,7 @@
 | 双环旅馆 / 商场 | 旅馆记录、商场 R6；具体集成与发行边界以各自后续记录为准 |
 | 教学 / 回放 | [使用说明](TACTICAL-REPLAY.md)、P29 集成 |
 | Bot 学习 P0–P2 | 2026-11-05~07 落仓：遥测记录层（`scripts/telemetry/`）、六图批量跑测（`tools/telemetry/run_batch.py`）、DefensePlan v2 六图计划（`data/telemetry/defense_plans/` + `defense_plan_runtime.gd`）、`BotProfile` 四档档案（`data/telemetry/bot_profiles/`）、锦标赛与 57 基因组进化工具。**P2 进化验收未通过，四档标注实验性**；完整规格 `BOT_LEARNING_DESIGN.md` / `P2_EVOLUTION_REPORT.md` 本机缺失（原远程沙箱路径）；2026-11-11 规格补录见 [Bot 学习 P0–P2](BOT-LEARNING-P0-P2.md) |
+| 破坏技术接线 | 2026-11-11 落地 `scripts/destruction/breach_wiring.gd`：爆炸入口静态白名单（全仓 4 处 / 2 脚本）、navmesh 重烘焙请求、声音开口边。**出厂关闭零漂移**，`breach_wiring` 29 项全过；开洞几何本体仍在试点分支、本机缺失，端到端集成未完成，见 [接线报告](qa/breach-integration-20261111/README.md) |
 | 本轮入口整理 | [本轮记录](qa/content-hub-20261024/README.md)；局部 UI/启动/模型验证不冒充全工程 compile/ui/verify/ops/buddy |
 
 ## 历史与开发入口

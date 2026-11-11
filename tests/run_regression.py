@@ -54,6 +54,8 @@ SPECS = {
     "telemetry": ("telemetry/verify_telemetry.tscn", 300, 16, r"\[TELEMETRY\] checks=(\d+) failed=(\d+)"),
     "defense_wiring": ("telemetry/verify_defense_wiring.tscn", 300, 24, r"\[DEFENSE-WIRING\] checks=(\d+) failed=(\d+)"),
     "bot_profile": ("telemetry/verify_bot_profile.tscn", 300, 20, r"\[BOT-PROFILE\] checks=(\d+) failed=(\d+)"),
+    # 破坏技术接线契约（2026-11-11）：出厂关闭零漂移 + 爆炸入口静态白名单 + 开口边衰减。
+    "breach_wiring": ("destruction/verify_breach_wiring.tscn", 120, 24, r"\[BREACH-WIRING\] checks=(\d+) failed=(\d+)"),
     "training_ghost_shots": ("verify_training_ghost_shots.tscn", 120, 15, r"\[GHOST-SHOTS\] checks=(\d+) failed=(\d+)"),
     "achievements": ("probe_achievements.tscn", 900, 150, r"\[PROBE\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ambient_layers": ("verify_ambient_layers.tscn", 90, 20, r"\[AMBIENT\] checks=(\d+) failed=(\d+)"),

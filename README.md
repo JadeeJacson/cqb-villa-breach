@@ -52,6 +52,9 @@ WASD 移动；鼠标左右键开火/瞄准；R 换弹；1–3 枪械槽、4 匕�
 - **真人语音已接入**（27 组 155 条台词接进主角/队友/敌人/人质的事件，见[语音接入记录](docs/VOICE-PACK-2026-10-27.md)）：台词只负责说出来，**不改变 AI 听觉**；多人同时喊话由仲裁层排成参差的一串（同组去重、单人冷却、最小间隔、关键台词优先）；音量与台词密度**尚未实机校准**，头less 跑不出听感。
 - **画质与性能设置层已接入**（见[画质与性能设置层](docs/GRAPHICS-SETTINGS-2026-10-27.md)）：六档预设 + 33 项逐项可调，改一项即时生效并存档；默认档逐字等于接入前的观感。**九张图逐张实跑过**（跨图套件 246 项断言，2026-11-03 起含教学楼与电视台：环境项与全局项全部落地，房间灯限流只对三张经典图生效，房间遮挡剔除在当前任何一张图上都没有机制）。**各档在 RTX 4060 上的真实帧率收益与观感差尚未实机实测**，头less 只证得了「值落到引擎哪一位」，证不了画面。
 - **Bot 学习 P0–P2（2026-11-05~07 新增）**：P0 遥测记录层与离线统计、P1 六图批量跑测 + DefensePlan v2 六图落仓并由 `scripts/telemetry/defense_plan_runtime.gd` 运行时加载 + 导演 press/relocate 杠杆、P2 `BotProfile` 28 参收口（19 mapped / 9 unmapped）+ 锦标赛运行器 + 57 基因组进化主循环 + 四档档案（`rookie` / `veteran` / `elite` / `ace`）。**四档为实验性**：P2 进化验收四图交换比全部未达线（训练图需 ≥1.5、电视台留出需 ≥1.3；实测商场 1.13、电视台 0.26），单局 228–894 秒只跑完 2 代；2026-11-07 裁决按机制合入，**重验通过前不作正式难度依据**。默认 `bot_profile_id=baseline_v0`，行为与接入前逐字一致。完整规格 `BOT_LEARNING_DESIGN.md` / `P2_EVOLUTION_REPORT.md` 原在远程沙箱 `~/workspace/bot_learning_design/`，**本机缺失**；2026-11-11 已从仓内材料补录规格，见 [Bot 学习 P0–P2](docs/BOT-LEARNING-P0-P2.md)，一手材料见 `data/telemetry/bot_profiles/README.md` 与 `tools/telemetry/DEFENSE_PLAN_FORMAT.md`。
+- **破坏技术接线层已落地**（2026-11-11）：§6.12.5 三条待办的接口与契约在 `scripts/destruction/breach_wiring.gd`，
+  `breach_wiring` 套件 29 项全过、出厂默认关闭零漂移；但**开洞几何本体（试点分支的面板墙 / 键账 / BFS）
+  不在本机**，端到端集成未完成，详见[接线报告](docs/qa/breach-integration-20261111/README.md)。
 - 完整工程综合回归、严格布娃娃落地、完整声画与人工战斗仍有独立未收口项；不借用历史局部通过数字宣称全游戏通过。
 - 目标设备是 Windows RTX 4060 笔记本；2026-10-25 构建在 1080p 原生全屏实测 ≈90 FPS（[证据](docs/qa/g1-windows-20261025/README.md)），但当前 HEAD 与交火/投掷/布娃娃压力样本未重测；Linux 软件渲染不证明达标。
 
@@ -61,6 +64,6 @@ WASD 移动；鼠标左右键开火/瞄准；R 换弹；1–3 枪械槽、4 匕�
 - 功能与观察入口：[功能入口表](docs/FEATURE-MAP.md)；实现索引 `scripts/lab/lab_registry.gd`。
 - 本轮入口改动、验证范围与回退：[整理记录](docs/qa/content-hub-20261024/README.md)。
 - 重点模块：[战术回放](docs/TACTICAL-REPLAY.md)、[北仓](docs/DEPOT-RESET-MAIN-CLOSEOUT.md)、[CS01](docs/CS01-FPS-ACTIONS-2026-10-23.md)、[AR](docs/qa/ar-closeout-20261024/README.md)、[真人语音](docs/VOICE-PACK-2026-10-27.md)。
-- 回归：先导入，再运行 `python tests/run_regression.py --godot /path/to/godot --output /outside/project/qa`。默认跑快速六件套（compile + ui + foundation + mission_launch + classroom_smoke + tv_station_smoke，379 项）；发布前或大改动后加 `--all` 跑全量（80 套），或 `--suites <名字>` 挑单套件。日志/存档放工程外；退出码、完成标记、检查数与引擎错误都必须检查。
+- 回归：先导入，再运行 `python tests/run_regression.py --godot /path/to/godot --output /outside/project/qa`。默认跑快速六件套（compile + ui + foundation + mission_launch + classroom_smoke + tv_station_smoke，379 项）；发布前或大改动后加 `--all` 跑全量（81 套），或 `--suites <名字>` 挑单套件。日志/存档放工程外；退出码、完成标记、检查数与引擎错误都必须检查。
 
 旧版首页和入口表的逐 PR 追加记录已冻结到 [README 归档](docs/archive/README-before-content-hub-20261024.md) / [入口表归档](docs/archive/FEATURE-MAP-before-content-hub-20261024.md)。归档中的 Draft、待合并及通过数字是历史时态，不作为当前状态。历史规划与验收文档已于 2026-10-24 瘦身删除，可从 git 历史查回。

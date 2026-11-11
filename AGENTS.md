@@ -84,7 +84,7 @@ tv_station_smoke，2026-11-04 起；当前 379 项断言：147+37+116+57+11+11�
 python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe --output F:\Dev\Projects\game-lab\_scratch\regress\<名字>
 ```
 
-- 全量回归（`--all`，当前 80 套；`run_regression.py` 共 81 个 SPECS，探索性的 `map_audit` 按设计只在显式点名时跑，
+- 全量回归（`--all`，当前 81 套；`run_regression.py` 共 82 个 SPECS，探索性的 `map_audit` 按设计只在显式点名时跑，
   含 legacy 几何 fixtures 与威慑仪器）只在发布前或大改动后跑：加 `--all`；
   也可 `--suites <名字>...` 挑单套件。跑过的套件才代表该套件的契约，没跑的不借旧数字。
 - **第 5 张正位图「放学后教学楼」（id 4，2026-11-03 入库，WIP）**：闸门是
@@ -142,6 +142,10 @@ python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.
   **原文** `BOT_LEARNING_DESIGN.md` / `P2_EVOLUTION_REPORT.md` 仍在远程沙箱
   `~/workspace/bot_learning_design/`，本机不存在；9 个 unmapped 参数清单等原文专有内容
   保持空白，不要凭推理填设计参数。
+- **破坏技术接线（2026-11-11）**：新增 `breach_wiring` 套件（29 项，进 `--all`、不进默认六件套），
+  钉住 §6.12.5 三条待办的接口与「出厂关闭零漂移」。实现见 `scripts/destruction/breach_wiring.gd`，
+  边界与未落地项见 `docs/qa/breach-integration-20261111/README.md`——**开洞几何本体不在本机**，
+  不要把接线层绿读成开洞玩法已可玩。
 - 门禁是**四重守门**：退出码 + 唯一完成标记 + 最低检查数 + 引擎错误数。
   退出码 0 不等于通过；引擎错误即使退出码 0 也算失败。
 - 每套件必须有唯一完成标记和明确的检查数；外部超时、未完成、Parse/Script Error 均算失败。
