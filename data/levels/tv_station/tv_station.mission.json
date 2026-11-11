@@ -1,7 +1,7 @@
 {
  "version": 1,
  "map_key": "tv_station",
- "note": "深夜电视台 v1（WIP）：四玩法全开（清剿/解救/守点/突袭）。几何与锚点源自 procedural-city site 管线（tv_station.level.json）；任务锚点取自 site 锚点与房间内点位，全部经引擎冒烟验过胶囊 fit 与导航可达。site 数据无 a_exit 锚点，撤离点 exit.street 为任务侧定义的门前街道点（紧邻出生点，照教学楼 exit.front 的排法）。par 为估算值：导航巡回实测 709.8m（diag 口径：入口依次走完全部敌哨位/人质/物证再回撤离点）× villa 口径 0.394/0.533/0.695 得清剿行，其余玩法按教学楼相对比例缩放，未实机校准（待验收点 A）。",
+ "note": "深夜电视台 v1（WIP）：四玩法全开（清剿/解救/守点/突袭）。几何与锚点源自 procedural-city site 管线（tv_station.level.json）；任务锚点取自 site 锚点与房间内点位，全部经引擎冒烟验过胶囊 fit 与导航可达。site 数据无 a_exit 锚点，撤离点 exit.street 为任务侧定义的门前街道点（紧邻出生点，照教学楼 exit.front 的排法）。par 为估算值：导航巡回实测 709.8m（diag 口径：入口依次走完全部敌哨位/人质/物证再回撤离点）× villa 口径 0.394/0.533/0.695 得清剿行，其余玩法按教学楼相对比例缩放，未实机校准（待验收点 A）。 2026-11-11 几何账已跑 map_audit --audit-maps 5 并分类入账（87 条候选、与 11-04 旧账逐项一致、not_assessed，见 docs/qa/map-audit-20261111/README.md）；par 仍挂验收点 A。",
  "entry": "start.player",
  "buddy": "start.buddy",
  "exit": "exit.street",

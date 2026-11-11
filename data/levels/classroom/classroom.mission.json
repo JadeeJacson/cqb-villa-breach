@@ -1,7 +1,7 @@
 {
  "version": 1,
  "map_key": "classroom",
- "note": "放学后教学楼 v7：四玩法全开（清剿/解救/守点/突袭）。教室前后各一门（72 樘门）；4F/B3F 锚点恢复（MST 缝合器全分量连通，17 敌 3 人质）。教室深处锚点待课桌 nav 修复。 par 已按导航实测 546.6m × villa 口径校准（diag_route.gd）。",
+ "note": "放学后教学楼 v7：四玩法全开（清剿/解救/守点/突袭）。教室前后各一门（72 樘门）；4F/B3F 锚点恢复（MST 缝合器全分量连通，17 敌 3 人质）。教室深处锚点待课桌 nav 修复。 par 已按导航实测 546.6m × villa 口径校准（diag_route.gd）。 2026-11-11 几何账已跑 map_audit --audit-maps 4 并分类入账（241 条候选、跨层查询归因 442/767、硬堵 0、not_assessed，见 docs/qa/map-audit-20261111/README.md）；par 仍未实机校准。",
  "entry": "start.player",
  "buddy": "start.buddy",
  "exit": "exit.front",

@@ -87,16 +87,20 @@ python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.
 - 全量回归（`--all`，当前 80 套；`run_regression.py` 共 81 个 SPECS，探索性的 `map_audit` 按设计只在显式点名时跑，
   含 legacy 几何 fixtures 与威慑仪器）只在发布前或大改动后跑：加 `--all`；
   也可 `--suites <名字>...` 挑单套件。跑过的套件才代表该套件的契约，没跑的不借旧数字。
-- **第 5 张正位图「放学后教学楼」（id 4，2026-11-03 入库，WIP）**：它唯一的闸门是
-  `classroom_smoke`（11 项，已在默认六件套里）。`map_audit --audit-maps 4` 那次给的是
-  **候选清单不是验收**（navfit 26 / islands 26 / anchors 19 / edges 60 / overlap 19 / swing 100），
-  几何账未结；动这张图先读 `data/levels/classroom/classroom.mission.json` 的 `note` 与
+- **第 5 张正位图「放学后教学楼」（id 4，2026-11-03 入库，WIP）**：闸门是
+  `classroom_smoke`（11 项，已在默认六件套里）。几何账于 **2026-11-11 重跑并分类入账**：
+  `map_audit --audit-maps 4` 给 241 条候选，767 条 partial 查询中 442 条是跨楼层全对全查询
+  （`end_gap>2m` 的 598 条里 442 条由此产生，非同层断裂），`navfit` 全部 `硬堵 0`；
+  逐类处置见 [`docs/qa/map-audit-20261111/README.md`](docs/qa/map-audit-20261111/README.md)。
+  **仪器仍判 `map_acceptance: not_assessed`，分类入账不等于验收结清**。
+  动这张图先读 `data/levels/classroom/classroom.mission.json` 的 `note` 与
   `tests/classroom/diag_*.gd`，别把冒烟绿当成图做完了。
 - **第 6 张正位图「深夜电视台」（id 5）**：闸门是 `tv_station_smoke`（11 项，2026-11-04 进默认六件套）。
-  几何账已于 2026-11-04 按教学楼先例跑过（`map_audit --audit-maps 5`：doors=3 navfit=26
-  islands=7 anchors=2 edges=46 overlap=3，锚点 65/65 可达）——同为**候选清单不是验收**，
-  逐项处置（全部入账不修：门前落点擦碰、道具顶导航点、屋顶/地块边缘有 main.gd 图外兜底）
-  见包一结账；spec 图四玩法派发由 `spec_ops_launch` 套件钉住（非默认集）。
+  几何账 2026-11-11 复跑 `map_audit --audit-maps 5` 得 87 条候选，与 11-04 旧账逐项一致
+  （doors=3 navfit=26 islands=7 anchors=2 edges=46 overlap=3，锚点 65/65 可达）——
+  同为**候选清单不是验收**，逐项处置（全部入账不修：门前落点擦碰、道具顶导航点、
+  屋顶/地块边缘有 main.gd 图外兜底）见同一份分类处置报告；spec 图四玩法派发由
+  `spec_ops_launch` 套件钉住（非默认集）。
 - 生产别墅另有一套更严的 `tests/run_villa_round2.py`（22 套，含三轮完整实战）。该 runner 在 Windows 上只设
   `XDG_DATA_HOME`，不隔离 `user://`；复跑时额外设 `APPDATA=<工程外目录>`，不要写进真实存档。
 - **回放/训练专项门禁**（2026-11-03 P4-4 立）：四套 isolated 契约（回放核心、live 控制、
