@@ -157,6 +157,14 @@ func bake_nav() -> void:
 
 ## 等导航地图把烘焙结果同步进去（区域登记与地图迭代不在同一帧完成，就绪后再稳几帧）。
 ## 超时返回 false 并记错，不把「没等到」当通过。
+##
+## 2026-11-11 收紧：只检查「资源层有多边形」不足以保证路径查询可用。正式 main.tscn
+## 开局（--fixed-fps 60 + 大装配负载）实测：region 已 791 多边形、map active、迭代 +1，
+## 但 server graph 尚未提交，map_get_closest_point_owner 返回 RID(0)、最近点塌到原点，
+## 于是所有 fit_error 报 wrong_nav_owner、建图失败。独立冒烟场景负载小，靠 settle 帧
+## 侥幸同步完成——这是时序竞态不是地图缺陷。此处复用仓库既有判据
+## LevelSampleBuilder.navigation_status().queryable（证明本 region 拥有查询所有权），
+## 不再赌帧数；与 classroom 走 Nav.bake() 的口径一致。
 func wait_nav_ready(max_frames := 3600, settle_frames := 4) -> bool:
     if nav_region == null:
         return false
@@ -169,10 +177,16 @@ func wait_nav_ready(max_frames := 3600, settle_frames := 4) -> bool:
         if NavigationServer3D.map_get_iteration_id(map) > iter0 \
                 and not NavigationServer3D.map_get_regions(map).is_empty() \
                 and nav_region.navigation_mesh.get_polygon_count() > 0:
+            # bake_finished 排队的 region setter 要先到达 server 再强制地图，
+            # 过早 force 会把旧的空图提交进去（LegacyNavigationReady 的既有教训）。
+            NavigationServer3D.map_force_update(map)
+            var st: Dictionary = SampleBuilder.navigation_status(nav_region)
+            if not bool(st.get("queryable", false)):
+                continue
             for j in settle_frames:
                 await get_tree().physics_frame
             return true
-    push_error("SiteLevel: 导航烘焙 %d 帧内未就绪" % max_frames)
+    push_error("SiteLevel: 导航烘焙 %d 帧内未就绪（或 region 查询所有权未提交）" % max_frames)
     return false
 
 
