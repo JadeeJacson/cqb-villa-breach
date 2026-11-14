@@ -37,6 +37,7 @@ func initialize() -> Dictionary:
     var query: Dictionary = await NavigationReady.wait_queryable(nav, 8000)
     if not bool(query.get("ready", false)):
         return {"ready": false, "reason": "motel_nav_timeout"}
+    preload("res://scripts/tdm/tdm_breakables.gd").place(self, "motel")
     Effects.level_root = get_parent()
     return {"ready": true, "reason": ""}
 
@@ -49,6 +50,11 @@ func spawn_points(team: int) -> Array[Vector3]:
 func route_points(team: int, lane: int) -> Array[Vector3]:
     var pts: Array = LANES[clampi(lane, 0, LANES.size() - 1)]
     return TdmMaps.snap_route(nav, pts, team != 0)
+
+
+## 硬点轮换位（P1）：院心草坪 / 西围栏带 / 车位带。
+func hardpoint_points() -> Array[Vector3]:
+    return [Vector3(-3, 0, -2), Vector3(-14, 0, -4), Vector3(6, 0, -5)]
 
 
 func overview_transform() -> Transform3D:

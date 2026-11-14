@@ -8,11 +8,18 @@ var spawn_protection := 2.0
 
 ## 自由选配：三槽枪从 TDM 自己的配置读（match.config.loadout），
 ## 不碰 GameState.loadout_guns / 主游戏存档。钩子语义见 Player.loadout_gun_id。
+## gungame 三槽同枪（下一生效的进度枪）；武器限制由规则层过闸。
 func loadout_gun_id(slot: int) -> String:
+    if match_controller != null and match_controller.rules != null:
+        if match_controller.rules.mode == "gungame":
+            return String(match_controller.rules.gun_for(0))
     var cfg: Dictionary = match_controller.config if match_controller != null else {}
     var guns: Variant = cfg.get("loadout", [])
     if guns is Array and slot >= 0 and slot < guns.size():
-        return String(guns[slot])
+        var picked := String(guns[slot])
+        if match_controller != null and match_controller.rules != null:
+            return String(match_controller.rules.admit_gun(picked))
+        return picked
     return GameState.gun_id(slot)
 
 
@@ -31,14 +38,26 @@ func _physics_process(delta: float) -> void:
     if match_controller.phase != "running":
         return
     spawn_protection = maxf(0.0, spawn_protection - delta)
+    # 自由观战/死亡镜头下身体原地待命（不走 WASD 位移）。
+    if match_controller.camera_mode != "player":
+        return
     super._physics_process(delta)
     if not is_dead and global_position.y < -4.0:
         match_controller.eliminate_environment(self)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-    if match_controller.phase == "running":
-        super._unhandled_input(event)
+    if match_controller.phase != "running":
+        return
+    # 自由观战/死亡镜头接管输入；死透了也不许走路（旧账：死亡后 WASD 仍驱动）。
+    if match_controller.camera_mode != "player" or is_dead:
+        return
+    if event is InputEventMouseButton and event.pressed             and event.button_index == MOUSE_BUTTON_MIDDLE:
+        # Apex 式 ping（P0）：中键标记敌人/位置，蓝队 AI 响应。
+        match_controller.request_ping(eye_position(), eye_forward())
+        get_viewport().set_input_as_handled()
+        return
+    super._unhandled_input(event)
 
 
 func break_protection() -> void:

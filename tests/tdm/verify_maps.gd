@@ -69,6 +69,17 @@ func run() -> void:
                     check(list[a].distance_to(list[b]) >= 1.0, map_id + " spawns not packed")
         var over: Transform3D = game.overview_transform()
         check(over.origin.y > 8.0, map_id + " overview above the field")
+        var breakable: Node3D = null
+        var breakables := 0
+        for child in game.get_children():
+            if child.has_meta("breakable"):
+                breakables += 1
+                if breakable == null:
+                    breakable = child
+        check(breakables >= 6, map_id + " breakables placed (got " + str(breakables) + ")")
+        if breakable != null:
+            breakable.hit_by_bullet(10.0, Vector3(0, 0, 1), breakable.global_position + Vector3.UP * 0.4)
+            check(bool(breakable.broken), map_id + " breakable shatters under fire")
         game.free()
         await wait_frames(2)
     print("[TDM-MAPS] checks=%d failed=%d" % [checks, failed])

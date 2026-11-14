@@ -148,6 +148,35 @@ func run() -> void:
     check(game.deaths.entries.size() <= 8, "repeated deaths respect corpse budget")
     var unoccupied: Vector3 = game.choose_spawn(1)
     check(unoccupied.is_finite() and game.spawn_clear(unoccupied), "respawn chooses unoccupied candidate")
+
+    # === P0：连杀播报 / ping / 死亡镜头 ===
+    # 受害者必须是橙队（友伤拦截）；冻结树里出生保护永不过期，逐个显式清。
+    game._multikill = 0
+    game._multikill_left = 0.0
+    var m1: Node3D = game.roster[5].actor
+    var m2: Node3D = game.roster[7].actor
+    m1.spawn_protection = 0.0
+    m2.spawn_protection = 0.0
+    game.damage_actor(m1, 1000.0, game.player, false, Vector3.ZERO)
+    game.damage_actor(m2, 1000.0, game.player, false, Vector3.ZERO)
+    check(game.announcements.size() > 0 and game.announcements[-1] == "双杀",
+        "back-to-back kills announce the double")
+    var pings_before: int = game._pings.size()
+    var pinger: Node3D = game.roster[2].actor
+    game.request_ping(game.player.eye_position(),
+        (pinger.global_position - game.player.eye_position()).normalized())
+    check(game._pings.size() == pings_before + 1, "ping drops a marker")
+    check(float(pinger._memory) > 0.0, "ping informs teammates")
+    check(game.camera_mode == "player", "camera returns to player after respawn")
+    game.player.spawn_protection = 0.0
+    game.damage_actor(game.player, 1000.0, game.roster[6].actor, false, Vector3.ZERO)
+    check(game.camera_mode == "death" and game.spectate != null, "player death arms the death cam")
+    game._toggle_free_cam()
+    check(game.camera_mode == "free", "free spectate toggles from the death cam")
+    game._toggle_free_cam()
+    check(game.camera_mode == "death", "toggle returns to the death orbit")
+    game._physics_process(3.1)
+    check(game.camera_mode == "player" and game.spectate == null, "respawn hands the camera back")
     var stale_score: Array = game.scores.duplicate()
     # scores 是 Array[int] 属性：无类型字面量赋值会被拒（Invalid assignment），
     # 走逐元素写入。

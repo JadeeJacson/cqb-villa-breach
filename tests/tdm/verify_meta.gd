@@ -80,7 +80,8 @@ func _check_menu_chain() -> void:
         await get_tree().process_frame
     var tdm_button: Button
     for b: Button in _all_buttons(main):
-        if b.text.contains("团队死斗"):
+        # 精确匹配菜单入口：面板里玩法按钮也叫「团队死斗」，contains 会误按。
+        if b.text == "团队死斗 · 5v5":
             tdm_button = b
     check(tdm_button != null, "menu exposes team deathmatch entry")
     if tdm_button == null:

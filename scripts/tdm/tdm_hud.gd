@@ -51,6 +51,11 @@ var _board_rows: Array[Dictionary] = []
 var _personal: Label
 var _top_title: Label
 var _result_foot: Label
+var _announce_label: Label
+var _announce_left := 0.0
+var _death_info: Label
+var _death_left := 0.0
+var _zone_label: Label
 var _result_title: Label
 var _result_subtitle: Label
 var _result_restart: Button
@@ -99,6 +104,13 @@ func _process(delta: float) -> void:
     _refresh()
     _kill_text.visible = _kill_left > 0.0 and bool(_player_row.get("alive", false))
     _kill_text.modulate.a = minf(1.0, _kill_left / 0.18)
+    if _death_left > 0.0:
+        _death_left = maxf(0.0, _death_left - delta)
+    if _announce_left > 0.0:
+        _announce_left = maxf(0.0, _announce_left - delta)
+        _announce_label.visible = _announce_left > 0.0
+        _announce_label.modulate.a = minf(1.0, _announce_left / 0.45)
+        _announce_label.position.y = 128.0 - (1.0 - minf(1.0, _announce_left / 1.5)) * 14.0
     if was_hit:
         _reticle.queue_redraw()
 
@@ -181,7 +193,22 @@ func _score(team: int) -> int:
 
 
 func _update_top() -> void:
-    _top_title.text = "%s / 团队死斗" % String(_snapshot.get("map_name", ""))
+    _top_title.text = "%s / %s" % [String(_snapshot.get("map_name", "")),
+        String(_snapshot.get("mode_name", "团队死斗"))]
+    _limit.text = String(_snapshot.get("limit_text", "100 杀获胜"))
+    var zone: Variant = _snapshot.get("zone", {})
+    if zone is Dictionary and not (zone as Dictionary).is_empty():
+        var center: Vector3 = (zone as Dictionary).get("center", Vector3.ZERO)
+        var near := "无人"
+        for team in 2:
+            if int(_score(team)) >= 0 and _zone_holds(team):
+                near = "蓝队" if team == 0 else "橙队"
+        _zone_label.text = "占点 %s · 轮换 %ds" % [near, ceili(float((zone as Dictionary).get("left", 0.0)))]
+        _zone_label.visible = true
+    else:
+        _zone_label.visible = false
+
+
     var limit := maxi(1, int(_snapshot.get("limit", 100)))
     for team in 2:
         _scores[team].text = str(_score(team))
@@ -189,7 +216,11 @@ func _update_top() -> void:
     var seconds := maxi(0, ceili(float(_snapshot.get("remaining", 0.0))))
     _clock.text = "%02d:%02d" % [floori(float(seconds) / 60.0), seconds % 60]
     _clock.add_theme_color_override("font_color", Ui.WARN if seconds <= 60 else Ui.INK)
-    _limit.text = "%d 杀获胜" % limit
+
+
+## 硬点占方：占点模式下 zone_hold 由 match 写进快照。
+func _zone_holds(team: int) -> bool:
+    return bool(_snapshot.get("zone_hold_%d" % team, false))
 
 
 func _update_combat() -> void:
@@ -208,6 +239,7 @@ func _update_combat() -> void:
     _protection_text.text = "复活保护 %.1f 秒 · 开火即取消" % protection
     _death.visible = not _player_row.is_empty() and not alive
     _respawn.text = "重返战场 · %d 秒" % maxi(0, ceili(float(_player_row.get("respawn", 0.0))))
+    _death_info.visible = _death_left > 0.0
     _reticle.visible = alive
 
 
@@ -228,7 +260,8 @@ func _update_feed() -> void:
         (row["killer"] as Label).add_theme_color_override("font_color", _team_color(team))
         (row["victim"] as Label).text = _one_line(String(entry.get("victim", "")))
         (row["victim"] as Label).add_theme_color_override("font_color", _team_color(1 - team))
-        (row["kind"] as Label).text = ("爆头" if head else "击杀") if team in [0, 1] else "阵亡"
+        var pen := bool(entry.get("pen", false))
+        (row["kind"] as Label).text = ("穿透" if pen else "") + (("爆头" if head else "击杀") if team in [0, 1] else "阵亡")
         (row["kind"] as Label).add_theme_color_override("font_color", Ui.GOLD if head else Ui.MUTED)
 
 
@@ -352,8 +385,31 @@ func _build() -> void:
     _overlay = _surface(_root, "模态遮罩")
     _rect(_overlay, Vector2.ZERO, Ui.FRAME, Color(0.015, 0.025, 0.04, 0.80))
     _build_board()
+    _zone_label = _label(_top, "", Ui.S_TINY, Ui.GOLD, Vector2(24, 84), Vector2(330, 24))
+    _zone_label.visible = false
+    _death_info = _label(_death, "", Ui.S_BODY, Ui.GOLD, Vector2(12, 12), Vector2(360, 30))
+    _death_info.visible = false
+    _announce_label = _label(_overlay, "", Ui.S_NUM, Ui.GOLD,
+        Vector2(CX - 300, 128), Vector2(600, 76), true, true)
+    _announce_label.visible = false
     _build_result()
     _build_dialog()
+
+
+## 死亡信息（P0 killcam 配套）：被谁击杀 / 爆头 / 穿透。
+func show_death_info(killer_name: String, head: bool, pen: bool) -> void:
+    _death_info.text = "被 %s 击杀%s%s" % [killer_name,
+        " · 爆头" if head else "", " · 穿透" if pen else ""]
+    _death_left = 6.0
+    _death_info.visible = true
+
+
+## 连杀播报（P0）：中央大字 + 音效升调（tier 越高音越高）。
+func announce(text: String, tier: int) -> void:
+    _announce_label.text = text
+    _announce_left = 1.5
+    _announce_label.visible = true
+    AudioManager.play_2d("kill_confirm", -4.0, 1.0 + clampf(float(tier), 0.0, 5.0) * 0.09)
 
 
 func _build_top() -> void:

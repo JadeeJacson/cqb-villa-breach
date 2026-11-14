@@ -10,6 +10,11 @@ const PATH := "user://tdm_settings.json"
 const KILL_LIMITS: Array[int] = [50, 100]
 const TIME_LIMITS: Array[int] = [300, 600]
 const MAPS := ["cargo", "depot", "motel"]
+## 自定义房（P1）：玩法/重生延迟/AI 强度/武器限制。键集与 mode_rules.MODES 同步。
+const MODES := ["tdm", "kc", "hardpoint", "gungame"]
+const RESPAWN_CHOICES: Array[int] = [2, 3, 5]
+const AI_LEVELS := ["rookie", "veteran", "elite"]
+const LOCKS := ["all", "ar", "shotgun", "pistol", "smg"]
 const DEFAULT_MAP := "cargo"
 const DEFAULT_KILL := 100
 const DEFAULT_TIME := 600
@@ -29,16 +34,28 @@ static func read() -> Dictionary:
 static func validated(raw: Dictionary) -> Dictionary:
     var out := {
         "map": DEFAULT_MAP,
+        "mode": "tdm",
         "kill_limit": DEFAULT_KILL,
         "time_limit": DEFAULT_TIME,
+        "respawn_delay": 3,
+        "ai_level": "veteran",
+        "weapon_lock": "all",
         "loadout": DEFAULT_LOADOUT.duplicate(),
     }
     if String(raw.get("map", "")) in MAPS:
         out.map = String(raw["map"])
+    if String(raw.get("mode", "")) in MODES:
+        out.mode = String(raw["mode"])
     if int(raw.get("kill_limit", 0)) in KILL_LIMITS:
         out.kill_limit = int(raw["kill_limit"])
     if int(raw.get("time_limit", 0)) in TIME_LIMITS:
         out.time_limit = int(raw["time_limit"])
+    if int(raw.get("respawn_delay", 0)) in RESPAWN_CHOICES:
+        out.respawn_delay = int(raw["respawn_delay"])
+    if String(raw.get("ai_level", "")) in AI_LEVELS:
+        out.ai_level = String(raw["ai_level"])
+    if String(raw.get("weapon_lock", "")) in LOCKS:
+        out.weapon_lock = String(raw["weapon_lock"])
     var guns: Variant = raw.get("loadout", [])
     if guns is Array and guns.size() == WeaponData.SLOT_COUNT:
         var ok := true

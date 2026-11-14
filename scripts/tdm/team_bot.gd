@@ -34,6 +34,9 @@ var _last_position := Vector3.ZERO
 var _step_distance := 0.0
 var _exclude: Array[RID] = []
 var _corpse_id := -1
+var _gun_id := "ak"
+var _reaction_scale := 1.0
+var _spread_scale := 1.0
 
 
 func _ready() -> void:
@@ -44,8 +47,17 @@ func _ready() -> void:
     _rng.seed = match_controller.match_seed + slot_id * 101 + int(match_controller.roster[slot_id].deaths) * 37
     lane = slot_id % 3
     _route = match_controller.map.route_points(team_id, lane)
-    _weapon = WeaponData.make("ak")
+    # 装备与 AI 强度由规则层/自定义房决定（gungame 按进度、武器限制按类别）。
+    _gun_id = match_controller.rules.gun_for(slot_id) if match_controller.rules != null else "ak"
+    _weapon = WeaponData.make(_gun_id)
     _ammo = _weapon.mag_size
+    match String(match_controller.config.get("ai_level", "veteran")):
+        "rookie":
+            _reaction_scale = 1.8
+            _spread_scale = 1.55
+        "elite":
+            _reaction_scale = 0.62
+            _spread_scale = 0.72
     _scan_clock = _rng.randf_range(0.05, 0.24)
     _last_position = global_position
     var capsule := CollisionShape3D.new()
@@ -86,10 +98,10 @@ func _build_visual() -> void:
     mount.name = "WeaponMount"
     mount.transform = HumanoidRig.weapon_hand_local()
     _visual.joint("Hand_R").add_child(mount)
-    var gun := NpcWeaponVisual.held_instance("ak")
+    var gun := NpcWeaponVisual.held_instance(_gun_id)
     mount.add_child(gun)
     _muzzle = Node3D.new()
-    _muzzle.position.z = NpcWeaponVisual.muzzle_z("ak")
+    _muzzle.position.z = NpcWeaponVisual.muzzle_z(_gun_id)
     mount.add_child(_muzzle)
     Hitboxes.attach(self, _visual)
     _exclude.append(get_rid())
@@ -214,7 +226,7 @@ func _scan() -> void:
             picked = other
             best = score
     if picked != target and picked != null:
-        _reaction = _rng.randf_range(0.24, 0.46)
+        _reaction = _rng.randf_range(0.24, 0.46) * _reaction_scale
     target = picked
     if is_instance_valid(target):
         _last_seen = target.global_position
@@ -224,6 +236,19 @@ func _scan() -> void:
 func _visible(point: Vector3) -> bool:
     var query := PhysicsRayQueryParameters3D.create(eye_position(), point, 1)
     return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+## Ping 响应（P0）：队友标记即改道/换目标——敌人标优先，位置标给记忆。
+func notify_ping(kind: String, at: Vector3, pinged: Node3D = null) -> void:
+    if is_dead or match_controller.phase != "running":
+        return
+    if kind == "enemy" and is_instance_valid(pinged) and not pinged.is_dead:
+        target = pinged
+        _last_seen = pinged.global_position
+    else:
+        _last_seen = at
+    _memory = 4.0
+    _goal_clock = 0.0
 
 
 func _on_heard(point: Vector3, radius: float, _kind: StringName, source: Node) -> void:
@@ -278,7 +303,7 @@ func _try_fire() -> void:
         _goal_clock = 0.0
         _fire_clock = 0.15
         return
-    var spread := deg_to_rad(1.8 + Vector2(velocity.x, velocity.z).length() * 0.3)
+    var spread := deg_to_rad((1.8 + Vector2(velocity.x, velocity.z).length() * 0.3) * _spread_scale)
     var direction := desired.rotated(Vector3.UP, _rng.randf_range(-spread, spread))
     direction = direction.rotated(global_basis.x, _rng.randf_range(-spread, spread))
     var origin := eye_position()

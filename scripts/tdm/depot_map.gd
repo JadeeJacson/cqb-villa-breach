@@ -32,6 +32,7 @@ func initialize() -> Dictionary:
     if nav == null:
         return {"ready": false, "reason": "depot_nav_region_missing"}
     # 构建器把特效根挂在图内；回挂 match 根，match._exit_tree 的清理钩子才认得。
+    preload("res://scripts/tdm/tdm_breakables.gd").place(self, "depot")
     Effects.level_root = get_parent()
     return {"ready": true, "reason": ""}
 
@@ -43,6 +44,11 @@ func spawn_points(team: int) -> Array[Vector3]:
 func route_points(team: int, lane: int) -> Array[Vector3]:
     var pts: Array = LANES[clampi(lane, 0, LANES.size() - 1)]
     return TdmMaps.snap_route(nav, pts, team != 0)
+
+
+## 硬点轮换位（P1）：装卸前场 / 打包区 / 托盘储存三进深。
+func hardpoint_points() -> Array[Vector3]:
+    return [Vector3(0, 0, 15), Vector3(-9, 0, 0), Vector3(2, 0, -8)]
 
 
 func overview_transform() -> Transform3D:

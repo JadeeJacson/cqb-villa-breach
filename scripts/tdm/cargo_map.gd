@@ -154,6 +154,7 @@ func initialize() -> Dictionary:
     var contract: Dictionary = await _validate_playable_points()
     if not contract.ready:
         return _finish(contract)
+    preload("res://scripts/tdm/tdm_breakables.gd").place(self, "cargo")
     return _finish({"ready": true, "reason": "queryable", "polygons": nav.navigation_mesh.get_polygon_count(),
         "checked_points": contract.checked_points, "checked_paths": contract.checked_paths})
 
@@ -199,6 +200,11 @@ func route_points(team: int, lane: int) -> Array[Vector3]:
     for point in points:
         result.append(to_global(Vector3(point.x * turn, point.y + FOOT_CLEARANCE, point.z * turn)))
     return result
+
+
+## 硬点轮换位（P1）：中甲板三点，围绕图八航路的开阔段。
+func hardpoint_points() -> Array[Vector3]:
+    return [Vector3(0, 0, 12), Vector3(0, 0, 0), Vector3(0, 0, -12)]
 
 
 func overview_transform() -> Transform3D:

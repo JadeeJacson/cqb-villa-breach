@@ -7,7 +7,6 @@ const TdmMaps = preload("res://scripts/tdm/tdm_maps.gd")
 const TdmSettings = preload("res://scripts/tdm/tdm_settings.gd")
 const TdmCareer = preload("res://scripts/tdm/tdm_career.gd")
 const DeathRegistry = preload("res://scripts/characters/ragdoll/death_registry.gd")
-const RESPAWN_DELAY := 3.0
 const PROTECTION_TIME := 2.0
 const NAMES := ["你", "蓝队·先锋", "蓝队·侧翼", "蓝队·掩护", "蓝队·游击", "橙队·猎鹰", "橙队·磐石", "橙队·幽灵", "橙队·尖兵", "橙队·守望"]
 
@@ -18,6 +17,9 @@ const NAMES := ["你", "蓝队·先锋", "蓝队·侧翼", "蓝队·掩护", "�
 ## 覆写键：map / kill_limit / time_limit / loadout —— 语义见 tdm_settings.gd。
 var config: Dictionary = {}
 var map_id := "cargo"
+## 模式规则（P1）：tdm/kc/hardpoint/gungame，见 mode_rules.gd。
+var rules: RefCounted
+var respawn_delay := 3.0
 ## 独立生涯（tdm_career）：结算一次性记账，HUD 结算屏读这份。
 var career: Dictionary = {}
 var phase := "loading"
@@ -37,6 +39,15 @@ var _rng := RandomNumberGenerator.new()
 var _feed_clock := 0.0
 var _player_streak := 0
 var _best_streak := 0
+## 连杀播报（P0）：多杀窗口（4s 内连杀计多杀）+ 近期播报记录（HUD/回归共读）。
+var _multikill := 0
+var _multikill_left := 0.0
+var announcements: Array[String] = []
+## 相机模式（P0 killcam + P1 观战）：player / death / free。
+var camera_mode := "player"
+var spectate: Node3D
+var _last_tab_ms := 0
+var _pings: Array = []
 
 
 func _ready() -> void:
@@ -74,6 +85,8 @@ func _ready() -> void:
     map = TdmMaps.build(map_id)
     map.name = "TdmMap_" + map_id
     add_child(map)
+    respawn_delay = clampf(float(config.get("respawn_delay", 3.0)), 1.0, 8.0)
+    rules = preload("res://scripts/tdm/mode_rules.gd").new(self, String(config.get("mode", "tdm")))
     var ready_result: Dictionary = await map.initialize()
     if not ready_result.ready:
         phase = "error"
@@ -109,6 +122,20 @@ func _physics_process(delta: float) -> void:
         if row.respawn <= 0.0:
             if not _spawn(slot):
                 row.respawn = 0.25
+    if _multikill_left > 0.0:
+        _multikill_left = maxf(0.0, _multikill_left - delta)
+        if _multikill_left <= 0.0:
+            _multikill = 0
+    rules.tick(delta)
+    if spectate != null:
+        spectate.step(delta)
+    for i in range(_pings.size() - 1, -1, -1):
+        _pings[i].left = float(_pings[i].left) - delta
+        if float(_pings[i].left) <= 0.0:
+            var node: Node = _pings[i].node
+            if is_instance_valid(node):
+                node.queue_free()
+            _pings.remove_at(i)
     _feed_clock += delta
     if _feed_clock > 5.0 and not feed.is_empty():
         feed.pop_front()
@@ -117,7 +144,17 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventKey and event.physical_keycode == KEY_TAB:
+        if event.pressed and not event.echo:
+            var now := Time.get_ticks_msec()
+            if now - _last_tab_ms < 320:
+                _toggle_free_cam()
+            _last_tab_ms = now
         hud.set_scoreboard(event.pressed)
+        get_viewport().set_input_as_handled()
+    elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_V:
+        # 死亡窗口里 V 在死亡环绕 ↔ 自由飞行之间切（Tab 双击对活人做自由观战）。
+        if player != null and player.is_dead:
+            _toggle_free_cam()
         get_viewport().set_input_as_handled()
     elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_ESCAPE:
         if phase == "running":
@@ -166,6 +203,10 @@ func _spawn(slot: int) -> bool:
     if slot == 0:
         player = actor
         player.cam.make_current()
+        camera_mode = "player"
+        if spectate != null:
+            spectate.queue_free()
+            spectate = null
     return true
 
 
@@ -236,7 +277,7 @@ func damage_actor(victim: Node3D, amount: float, attacker: Node3D, head: bool,
         Effects.blood(position, direction, victim.get_instance_id())
     var killed: bool = victim.hp <= 0.0
     if killed:
-        _eliminate(victim, attacker, head, from_pos, part)
+        _eliminate(victim, attacker, head, from_pos, part, impact)
     return {"accepted": true, "killed": killed}
 
 
@@ -252,12 +293,17 @@ func eliminate_environment(victim: Node3D) -> void:
         _eliminate(victim, null, false, victim.global_position + Vector3.UP, "torso")
 
 
-func _eliminate(victim: Node3D, attacker: Node3D, head: bool, from_pos: Vector3, part: String) -> void:
+func _eliminate(victim: Node3D, attacker: Node3D, head: bool, from_pos: Vector3, part: String,
+        impact: Dictionary = {}) -> void:
     var row := roster[int(victim.slot_id)]
     row.deaths += 1
-    row.respawn = RESPAWN_DELAY
+    row.respawn = respawn_delay
     if int(victim.slot_id) == 0:
         _player_streak = 0
+        _multikill = 0
+        var killer_name := str(roster[int(attacker.slot_id)].name) if _registered(attacker) else "环境"
+        hud.show_death_info(killer_name, head, bool(impact.get("penetrated", false)))
+        _start_death_cam(victim.global_position, attacker if is_instance_valid(attacker) else null)
     var killer_name := "环境"
     var killer_team := -1
     if _registered(attacker) and attacker.team_id != victim.team_id:
@@ -265,17 +311,22 @@ func _eliminate(victim: Node3D, attacker: Node3D, head: bool, from_pos: Vector3,
         killer.kills += 1
         killer_team = int(killer.team)
         killer_name = str(killer.name)
-        scores[killer_team] += 1
+        rules.credit_kill(int(attacker.slot_id), killer_team, int(victim.slot_id), int(row.team))
         if int(attacker.slot_id) == 0:
             _player_streak += 1
             _best_streak = maxi(_best_streak, _player_streak)
-    feed.append({"killer": killer_name, "victim": str(row.name), "team": killer_team, "head": head})
+            _multikill += 1
+            _multikill_left = 4.0
+            _announce_multikill()
+            if _player_streak in [5, 8, 10]:
+                _announce("无人能挡" if _player_streak == 5 else "传奇" if _player_streak == 8 else "主宰",
+                    _player_streak / 5)
+    feed.append({"killer": killer_name, "victim": str(row.name), "team": killer_team, "head": head,
+        "pen": bool(impact.get("penetrated", false))})
     while feed.size() > 5:
         feed.pop_front()
     _feed_clock = 0.0
     victim.on_eliminated(from_pos, part, head)
-    if scores[0] >= score_limit or scores[1] >= score_limit:
-        finish_match()
 
 
 func finish_match() -> void:
@@ -305,6 +356,113 @@ func back_to_menu() -> void:
     LoadingGate.transition("res://scenes/main.tscn", "返回行动菜单")
 
 
+## 多杀播报文案：2=双杀 3=三杀 4=四杀 5+=暴走。
+func _announce_multikill() -> void:
+    if _multikill < 2:
+        return
+    _announce("双杀" if _multikill == 2 else "三杀" if _multikill == 3
+        else "四杀" if _multikill == 4 else "暴走", _multikill - 1)
+
+
+func _announce(text: String, tier: int) -> void:
+    announcements.append(text)
+    while announcements.size() > 8:
+        announcements.pop_front()
+    if hud != null:
+        hud.announce(text, tier)
+
+
+func _start_death_cam(pos: Vector3, attacker: Node3D) -> void:
+    camera_mode = "death"
+    if spectate == null:
+        spectate = preload("res://scripts/tdm/spectate_cam.gd").new()
+        add_child(spectate)
+    var look := attacker.global_position + Vector3.UP * 1.2 if is_instance_valid(attacker) else pos
+    spectate.setup_death(pos + Vector3.UP * 0.8, look)
+    spectate.make_current()
+
+
+## Tab 双击 / 死亡中按 V：自由观战开合。活人进自由观战＝身体原地站立（输入被门）。
+func _toggle_free_cam() -> void:
+    if camera_mode == "free":
+        if player != null and player.is_dead:
+            camera_mode = "death"
+            if spectate != null:
+                spectate.make_current()
+        else:
+            camera_mode = "player"
+            if spectate != null:
+                spectate.queue_free()
+                spectate = null
+            if player != null:
+                player.cam.make_current()
+        return
+    if player == null:
+        return
+    camera_mode = "free"
+    if spectate == null:
+        spectate = preload("res://scripts/tdm/spectate_cam.gd").new()
+        add_child(spectate)
+    spectate.setup_free(player.cam.global_transform)
+    spectate.make_current()
+
+
+## Ping（P0，Apex 式）：中键标记。点到敌方＝敌人标（全队压上），否则位置标。
+func request_ping(from: Vector3, dir: Vector3) -> void:
+    if phase != "running" or player == null or player.is_dead:
+        return
+    var query := PhysicsRayQueryParameters3D.create(from, from + dir * 90.0, 1 | 8 | Hitboxes.LAYER)
+    query.collide_with_areas = true
+    var hit := get_world_3d().direct_space_state.intersect_ray(query)
+    var kind := "point"
+    var at: Vector3 = from + dir * 24.0
+    var pinged: Node3D = null
+    if not hit.is_empty():
+        at = hit.position
+        var collider: Object = hit.collider
+        if collider != null and collider.has_meta("target"):
+            var person := collider.get_meta("target") as Node3D
+            if person != null and person.is_in_group("tdm_combatants")                     and person.team_id != player.team_id and not person.is_dead:
+                kind = "enemy"
+                pinged = person
+                at = person.global_position
+    _place_ping(kind, at)
+    for row in roster:
+        var actor = row.actor
+        if is_instance_valid(actor) and not actor is Player                 and actor.team_id == player.team_id and not actor.is_dead:
+            actor.notify_ping(kind, at, pinged)
+    AudioManager.play_2d("buddy_ack", -6.0, 1.12 if kind == "enemy" else 0.95)
+
+
+func _place_ping(kind: String, at: Vector3) -> void:
+    var holder := Node3D.new()
+    holder.name = "Ping_" + kind
+    add_child(holder)
+    holder.position = at
+    var disc := MeshInstance3D.new()
+    var cyl := CylinderMesh.new()
+    cyl.top_radius = 0.45
+    cyl.bottom_radius = 0.45
+    cyl.height = 0.03
+    disc.mesh = cyl
+    var mat := StandardMaterial3D.new()
+    mat.albedo_color = Color("e04a3a") if kind == "enemy" else Color("4a8fe0")
+    mat.emission_enabled = true
+    mat.emission = mat.albedo_color
+    mat.emission_energy_multiplier = 1.6
+    disc.material_override = mat
+    holder.add_child(disc)
+    var tag := Label3D.new()
+    tag.text = "敌人" if kind == "enemy" else "标记"
+    tag.font_size = 48
+    tag.pixel_size = 0.008
+    tag.position.y = 1.6
+    tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    tag.modulate = mat.albedo_color.lightened(0.25)
+    holder.add_child(tag)
+    _pings.append({"node": holder, "left": 8.0})
+
+
 func get_snapshot() -> Dictionary:
     var rows: Array[Dictionary] = []
     for row in roster:
@@ -327,7 +485,14 @@ func get_snapshot() -> Dictionary:
     return {"phase": phase, "remaining": remaining, "scores": scores.duplicate(), "limit": score_limit,
         "roster": rows, "hp": hp_value, "ammo": ammo, "reserve": reserve, "weapon": weapon_name,
         "protection": protection, "feed": feed.duplicate(), "winner": winner, "error": error,
-        "map_id": map_id, "map_name": TdmMaps.display_name(map_id), "career": career}
+        "map_id": map_id, "map_name": TdmMaps.display_name(map_id), "career": career,
+        "announcements": announcements.duplicate(),
+        "mode": String(config.get("mode", "tdm")),
+        "mode_name": preload("res://scripts/tdm/mode_rules.gd").display_name(String(config.get("mode", "tdm"))),
+        "limit_text": rules.score_label(score_limit) if rules != null else "",
+        "zone": rules.zone_status() if rules != null and rules.mode == "hardpoint" else {},
+        "zone_hold_0": rules.zone_holder() == 0 if rules != null and rules.mode == "hardpoint" else false,
+        "zone_hold_1": rules.zone_holder() == 1 if rules != null and rules.mode == "hardpoint" else false}
 
 
 func _exit_tree() -> void:
