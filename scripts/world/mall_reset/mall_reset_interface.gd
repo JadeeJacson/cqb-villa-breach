@@ -61,12 +61,23 @@ func show_menu() -> void:
     menu = MainMenu.new()
     add_child(menu)
     menu.start_requested.connect(_start)
+    menu.tdm_requested.connect(func() -> void: _open_tdm.call_deferred())
     menu.quit_requested.connect(AudioManager.request_quit)
     menu.environment_requested.connect(func():_scene("res://scenes/dev/villa_art_slice.tscn"))
     menu.labs_requested.connect(func():
         Engine.set_meta("lab_hub_from_game",true)
         _scene("res://scenes/labs/lab_hub.tscn"))
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _open_tdm() -> void:
+    if _scene_pending:return
+    _scene_pending = true
+    get_tree().paused = false
+    var error := LoadingGate.transition("res://scenes/tdm/match.tscn", "团队死斗 · 5v5 · 运输船")
+    if error != OK:
+        _scene_pending = false
+        LoadingGate.finish()
+        push_error("Cannot open team deathmatch from mall: " + str(error))
 
 func _start(daily: bool) -> void:
     if _starting:return

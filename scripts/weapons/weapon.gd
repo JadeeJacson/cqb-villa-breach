@@ -289,6 +289,9 @@ func can_fire() -> bool:
     return not is_reloading and _fire_cd <= 0.0 and ammo_in_mag > 0 and not (m870_managed and m870_needs_pump)
 
 
+signal attack_started
+
+
 func try_fire(spread_deg: float) -> bool:
     if data.model_kind == "knife":
         return false
@@ -300,6 +303,7 @@ func try_fire(spread_deg: float) -> bool:
 
     _fire_cd = 60.0 / data.rpm
     ammo_in_mag -= 1
+    attack_started.emit()
     if m870_managed:
         m870_needs_pump=true
         m870_spent_pending=true
@@ -384,8 +388,11 @@ func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
                 "anchor": (hit.collider as Node).get_parent()}
             var foe := person as Enemy
             var alive_before := foe != null and not foe.is_dead
-            apply_hit_on_person(person, part, dmg * _part_mult(part), muzzle, context)
-            hit_any = true
+            var receipt := apply_hit_on_person(person, part, dmg * _part_mult(part), muzzle, context)
+            hit_any = bool(receipt.get("accepted", true))
+            if receipt.get("accepted", false):
+                last_hit_head = part == Hitboxes.HEAD
+                EventBus.hit_confirmed.emit(bool(receipt.get("killed", false)))
             rest_normal = -dir
             if penetrated:
                 pierce_hits += 1
@@ -423,8 +430,10 @@ func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
 ## ② 回归可以直接对它调（拿真实 Enemy／Hostage），不必先把一发子弹打到那具身体上——
 ##    这个取舍是有代价的：真打中人质会当场把任务判失败（硬约束），
 ##    夹具不该为了验一条弹药规则去砸掉后面一整串断言。
-func apply_hit_on_person(person: Node, part: String, dmg: float, muzzle: Vector3, impact: Dictionary = {}) -> void:
+func apply_hit_on_person(person: Node, part: String, dmg: float, muzzle: Vector3, impact: Dictionary = {}) -> Dictionary:
     var is_head := part == Hitboxes.HEAD
+    if person.has_method("receive_weapon_hit"):
+        return person.receive_weapon_hit(dmg, is_head, muzzle, _player, part, impact)
     var foe := person as Enemy
     if foe != null:
         if data.less_lethal:
@@ -432,12 +441,13 @@ func apply_hit_on_person(person: Node, part: String, dmg: float, muzzle: Vector3
             foe.submit(muzzle, _player, data.damage, part)
         else:
             foe.take_damage(dmg, is_head, muzzle, _player, part, impact)
-        return
+        return {}
     var civ := person as Hostage
     if civ != null:
         if data.less_lethal:
-            return                # 人质吃低致命弹：不掉血、不判死，误伤失败那条硬约束也就不会被触发
+            return {}                # 人质吃低致命弹：不掉血、不判死，误伤失败那条硬约束也就不会被触发
         civ.take_damage(dmg, is_head, muzzle, _player, part, impact)
+    return {}
 
 
 ## 上锁的门：霰弹打在门锁位（±Door.BREACH_RANGE）一发就开。
@@ -678,6 +688,7 @@ func update(delta: float, ads_amount: float, is_current: bool) -> void:
 func commit_knife_hit(stage: int, token: String) -> bool:
     if data.model_kind != "knife" or not is_instance_valid(_player) or _player.is_dead:
         return false
+    attack_started.emit()
     var hit: Dictionary = knife_strike.resolve(_player.get_world_3d().direct_space_state,
         _cam.global_transform, [_player.get_rid()], stage, token)
     if hit.is_empty():
@@ -693,7 +704,11 @@ func commit_knife_hit(stage: int, token: String) -> bool:
         if Enemy.is_blind_side(to_a.length(), (-e.global_transform.basis.z).dot(to_a.normalized())):
             dmg = 250.0
     # Keep the existing shared Enemy/Hostage policy; no headshot multiplier for a slash.
-    apply_hit_on_person(person, "torso", dmg, _cam.global_position)
+    var receipt := apply_hit_on_person(person, "torso", dmg, _cam.global_position)
+    if receipt.has("accepted"):
+        if not receipt.accepted:
+            return false
+        EventBus.hit_confirmed.emit(bool(receipt.get("killed", false)))
     AudioManager.play_2d("melee_hit", -8.0)
     if person is Enemy:
         last_hit_head = false

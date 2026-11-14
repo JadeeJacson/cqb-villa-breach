@@ -1,0 +1,75 @@
+extends Node3D
+## TDM 三图竞技场契约：逐图真建真烧导航，验出生池（≥8 贴导航、不叠）、
+## 航路（≥2 点、逐点可达）、观战位在图上方。一张图一套检查，全部通过才算过。
+
+const TdmMapsFactory = preload("res://scripts/tdm/tdm_maps.gd")
+
+var checks := 0
+var failed := 0
+
+
+func check(value: bool, label: String) -> void:
+    checks += 1
+    if not value:
+        failed += 1
+        print("[FAIL] " + label)
+
+
+func _ready() -> void:
+    run.call_deferred()
+
+
+func wait_frames(count: int) -> void:
+    for frame in count:
+        await get_tree().physics_frame
+
+
+func run() -> void:
+    var maps: Array = TdmMapsFactory.catalog()
+    check(maps.size() >= 3, "factory catalog covers three arenas")
+    for row in maps:
+        var map_id := String(row.id)
+        print("[TEST] map ", map_id)
+        var game := TdmMapsFactory.build(map_id)
+        add_child(game)
+        var started := Time.get_ticks_msec()
+        var result: Dictionary = await game.initialize()
+        check(bool(result.get("ready", false)), map_id + " initializes: " + str(result.get("reason", "")))
+        if not bool(result.get("ready", false)):
+            game.free()
+            continue
+        print("[TEST] map ", map_id, " built in ", Time.get_ticks_msec() - started, "ms")
+        check(game.nav != null and game.nav.enabled, map_id + " nav region present and enabled")
+        var rid: RID = game.nav.get_navigation_map()
+        var pools: Array = []
+        for team in 2:
+            var points: Array = game.spawn_points(team)
+            pools.append(points)
+            check(points.size() >= 8, map_id + " spawn pool team " + str(team) + " >=8 (got " + str(points.size()) + ")")
+            for point: Vector3 in points:
+                var snapped := NavigationServer3D.map_get_closest_point(rid, point)
+                check(snapped.distance_to(point) < 0.3, map_id + " spawn on navigable deck " + str(point))
+            for lane in 3:
+                var route: Array = game.route_points(team, lane)
+                check(route.size() >= 2, map_id + " lane has route " + str(team) + "/" + str(lane))
+                var origin: Vector3 = route[0] if not route.is_empty() else Vector3.ZERO
+                for point: Vector3 in route:
+                    var path := NavigationServer3D.map_get_path(rid, origin, point, true)
+                    check(not path.is_empty() and path[-1].distance_to(point) < 0.45,
+                        map_id + " lane reachable " + str(team) + "/" + str(lane) + " " + str(point))
+                    origin = point
+        for a in pools[0].size():
+            for b in pools[1].size():
+                check(pools[0][a].distance_to(pools[1][b]) > 3.0,
+                    map_id + " team pools separated " + str(a) + "/" + str(b))
+        for team in 2:
+            var list: Array = pools[team]
+            for a in list.size():
+                for b in range(a + 1, list.size()):
+                    check(list[a].distance_to(list[b]) >= 1.0, map_id + " spawns not packed")
+        var over: Transform3D = game.overview_transform()
+        check(over.origin.y > 8.0, map_id + " overview above the field")
+        game.free()
+        await wait_frames(2)
+    print("[TDM-MAPS] checks=%d failed=%d" % [checks, failed])
+    get_tree().quit(1 if failed else 0)

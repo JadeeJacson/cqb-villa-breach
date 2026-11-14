@@ -1,0 +1,185 @@
+extends Node3D
+
+var checks := 0
+var failed := 0
+var game: Node3D
+var hits := 0
+
+
+func check(value: bool, label: String) -> void:
+    checks += 1
+    if not value:
+        failed += 1
+        print("[FAIL] " + label)
+
+
+func _ready() -> void:
+    run.call_deferred()
+
+
+func wait_frames(count: int) -> void:
+    for frame in count:
+        await get_tree().physics_frame
+
+
+func run() -> void:
+    var settings := [GameState.mission, GameState.op, GameState.difficulty, GameState.with_buddy]
+    game = load("res://scenes/tdm/match.tscn").instantiate()
+    get_tree().root.add_child(game)
+    get_tree().current_scene = game
+    var start := Time.get_ticks_msec()
+    while game.phase == "loading" and Time.get_ticks_msec() - start < 45000:
+        await get_tree().process_frame
+    check(game.phase == "running", "real map initializes and starts")
+    if game.phase != "running":
+        complete()
+        return
+    # 冻结 AI 走「树暂停 + PAUSABLE」，不能用 PROCESS_MODE_DISABLED：
+    # DISABLED 会把 body/area 整个踢出物理空间（实测射线全空、
+    # move_and_slide 刷 body->get_space() is null），子弹永远打不到人。
+    # 树暂停 + PAUSABLE 时碰撞体留在空间里（探针 _scratch/probe_tdm 实证）。
+    # 比赛时钟同理只认手动驱动：关掉自动 _physics_process，重生计时才确定。
+    game.combatants.process_mode = Node.PROCESS_MODE_PAUSABLE
+    get_tree().paused = true
+    game.set_physics_process(false)
+    check(game.roster.size() == 10, "ten participants")
+    check(game.opponents(0).size() == 5 and game.opponents(1).size() == 5, "five per team")
+    check(game.get_snapshot().roster.size() == 10, "scoreboard ten participants")
+    check(game.roster[0].actor is Player, "slot zero uses production player")
+    check(game.deaths.max_corpses == 8 and game.deaths.lifetime_seconds < 10.0, "bounded corpse retention")
+    check(settings == [GameState.mission, GameState.op, GameState.difficulty, GameState.with_buddy], "CQB configuration unchanged")
+    check(game.player.weapon_mgr.flash_count == 0 and game.player.weapon_mgr.frag_count == 0, "unsupported throwables not issued")
+    var nav_rid: RID = game.map.nav.get_navigation_map()
+    for team in 2:
+        var points: Array = game.map.spawn_points(team)
+        check(points.size() >= 8, "spawn candidate pool team " + str(team))
+        for point: Vector3 in points:
+            var snapped := NavigationServer3D.map_get_closest_point(nav_rid, point)
+            check(snapped.distance_to(point) < 0.3, "spawn on navigable deck " + str(point))
+        for lane in 3:
+            var route: Array = game.map.route_points(team, lane)
+            check(route.size() >= 2, "team lane has route " + str(team) + "/" + str(lane))
+            var origin: Vector3 = points[0]
+            for point: Vector3 in route:
+                var path := NavigationServer3D.map_get_path(nav_rid, origin, point, true)
+                check(not path.is_empty() and path[-1].distance_to(point) < 0.45, "lane route reachable " + str(point))
+                origin = point
+    for a in game.roster.size():
+        for b in range(a + 1, game.roster.size()):
+            check(game.roster[a].actor.global_position.distance_to(game.roster[b].actor.global_position) >= 1.0, "spawn actors do not overlap")
+    var attacker: Node3D = game.player
+    var victim: Node3D = game.roster[5].actor
+    var ally: Node3D = game.roster[1].actor
+    attacker.spawn_protection = 0.0
+    ally.spawn_protection = 0.0
+    var receipt: Dictionary = game.damage_actor(ally, 200.0, attacker, false, attacker.global_position)
+    check(not receipt.accepted and ally.hp == 100.0, "friendly fire blocked")
+    receipt = game.damage_actor(victim, 200.0, attacker, false, attacker.global_position)
+    check(not receipt.accepted and victim.hp == 100.0, "spawn protection blocks damage")
+    victim.spawn_protection = 0.0
+    for amount in [0.0, -20.0, INF, NAN]:
+        receipt = game.damage_actor(victim, amount, attacker, false, attacker.global_position)
+        check(not receipt.accepted and victim.hp == 100.0, "invalid damage rejected " + str(amount))
+    var before_time: float = game.remaining
+    game.pause_match()
+    receipt = game.damage_actor(victim, 40.0, attacker, false, attacker.global_position)
+    await wait_frames(3)
+    check(not receipt.accepted and game.remaining == before_time, "pause freezes timer and damage")
+    game.resume_match()
+    check(game.phase == "running" and not get_tree().paused, "resume restores match")
+    # resume_match 会把树放出来；后续手术段要的是「冻结但碰撞体在场」，重新上锁。
+    get_tree().paused = true
+    EventBus.hit_confirmed.connect(func(_kill: bool) -> void: hits += 1)
+    attacker.position = Vector3(-2, 20, 0)
+    victim.position = Vector3(-2, 20, -5)
+    victim.rotation = Vector3.ZERO
+    victim._visual.update(1.0 / 60.0, 0.0)
+    await wait_frames(3)
+    var gun: Weapon = attacker.weapon_mgr.current()
+    var aim: Vector3 = Hitboxes.point_at(victim, Hitboxes.TORSO)
+    var from: Vector3 = attacker.eye_position()
+    var hp_before: float = victim.hp
+    var hit: bool = gun._fire_bullet(from, (aim - from).normalized(), from)
+    check(hit and victim.hp < hp_before and hits == 1, "production bullet hits new team character")
+    victim.spawn_protection = 2.0
+    hp_before = victim.hp
+    var hits_before := hits
+    hit = gun._fire_bullet(from, (aim - from).normalized(), from)
+    check(not hit and victim.hp == hp_before and hits == hits_before, "protected bullet has no hit feedback")
+    victim.spawn_protection = 0.0
+    attacker.spawn_protection = 2.0
+    gun._fire_cd = 0.0
+    gun.ammo_in_mag = gun.data.mag_size
+    check(gun.try_fire(0.0) and attacker.spawn_protection == 0.0, "firing removes own protection before damage")
+    var old_id := victim.get_instance_id()
+    var score_before: int = game.scores[0]
+    receipt = game.damage_actor(victim, 1000.0, attacker, true, from, "head")
+    check(receipt.killed and game.scores[0] == score_before + 1, "kill credits opposing team once")
+    check(game.roster[0].kills == 1 and game.roster[5].deaths == 1, "individual kill and death accounting")
+    receipt = game.damage_actor(victim, 1000.0, attacker, true, from, "head")
+    check(not receipt.accepted and game.scores[0] == score_before + 1, "duplicate lethal hit cannot score twice")
+    check(game.feed[-1].head and game.feed[-1].victim == game.roster[5].name, "feed retains kill identity")
+    await wait_frames(2)
+    game._physics_process(2.5)
+    check(not is_instance_valid(game.roster[5].actor), "bot does not respawn early")
+    game._physics_process(0.6)
+    check(is_instance_valid(game.roster[5].actor) and game.roster[5].actor.get_instance_id() != old_id, "bot respawns as new life")
+    check(game.roster[5].actor.hp == 100.0 and game.roster[5].actor.spawn_protection == 2.0, "fresh bot health and protection")
+    attacker.position = game.map.spawn_points(0)[0]
+    var opponent: Node3D = game.roster[6].actor
+    var player_id := attacker.get_instance_id()
+    attacker.spawn_protection = 0.0
+    receipt = game.damage_actor(attacker, 1000.0, opponent, false, opponent.global_position)
+    check(receipt.killed and game.phase == "running", "player death does not finish match")
+    check(game.scores[1] == 1 and game.roster[6].kills == 1, "bot kill of player credited")
+    game._physics_process(3.1)
+    check(game.player.get_instance_id() != player_id and not game.player.is_dead, "player respawns without scene reload")
+    check(game.player.weapon_mgr.current().ammo_in_mag == game.player.weapon_mgr.current().data.mag_size, "respawn restores ammunition")
+    check(game.roster.size() == 10 and game.roster[0].deaths == 1, "respawn retains roster and stats")
+    for round_index in 4:
+        var current: Node3D = game.roster[7].actor
+        current.spawn_protection = 0.0
+        game.damage_actor(current, 1000.0, game.player, false, game.player.global_position)
+        await wait_frames(2)
+        game._physics_process(3.1)
+        check(is_instance_valid(game.roster[7].actor), "repeated respawn " + str(round_index))
+    check(game.deaths.entries.size() <= 8, "repeated deaths respect corpse budget")
+    var unoccupied: Vector3 = game.choose_spawn(1)
+    check(unoccupied.is_finite() and game.spawn_clear(unoccupied), "respawn chooses unoccupied candidate")
+    var stale_score: Array = game.scores.duplicate()
+    # scores 是 Array[int] 属性：无类型字面量赋值会被拒（Invalid assignment），
+    # 走逐元素写入。
+    game.scores[0] = 2
+    game.scores[1] = 2
+    game.remaining = 0.01
+    game._physics_process(0.02)
+    check(game.phase == "finished" and game.winner == -1, "time limit tie")
+    var frozen: Dictionary = game.get_snapshot()
+    game._physics_process(100.0)
+    receipt = game.damage_actor(game.player, 1000.0, game.roster[6].actor, false, Vector3.ZERO)
+    check(not receipt.accepted and game.scores == frozen.scores, "finished match rejects scores and respawns")
+    game.phase = "running"
+    game.scores[0] = 1
+    game.scores[1] = 0
+    game.remaining = 0.01
+    game._physics_process(0.02)
+    check(game.winner == 0, "time limit awards higher score")
+    game.phase = "running"
+    game.remaining = 30.0
+    game.score_limit = 3
+    game.scores[0] = 2
+    game.scores[1] = 1
+    var last: Node3D = game.roster[8].actor
+    last.spawn_protection = 0.0
+    game.damage_actor(last, 1000.0, game.player, false, game.player.global_position)
+    check(game.phase == "finished" and game.winner == 0 and game.scores[0] == 3, "score limit finishes immediately")
+    game.hud.set_scoreboard(true)
+    check(game.get_snapshot().roster[0].player, "scoreboard identifies human")
+    check(settings == [GameState.mission, GameState.op, GameState.difficulty, GameState.with_buddy], "match leaves original configuration intact")
+    print("TDM_SCORE_BEFORE_END_TEST ", stale_score)
+    complete()
+
+
+func complete() -> void:
+    print("[TDM] checks=%d failed=%d" % [checks, failed])
+    get_tree().quit(1 if failed else 0)

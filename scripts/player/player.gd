@@ -125,6 +125,14 @@ func _ready() -> void:
     EventBus.stats_shot_fired.connect(_on_stats_shot_fired)
 
 
+## 装备来源钩子：weapon_manager.setup 建三槽枪时问这里，不直接问 GameState。
+## 主线逐字返回 GameState.gun_id（解锁闸/存档回落都在那一个入口里）；
+## 独立模式（团队死斗）子类覆写成自己的配置表——TDM 的自由选配不许碰主游戏存档。
+## 不能用 grant_weapon 事后顶替：换步枪槽不重装配 FpsDirector，导演会指着旧枪。
+func loadout_gun_id(slot: int) -> String:
+    return GameState.gun_id(slot)
+
+
 ## 近爆/近处闪光：屏幕震动按距离衰减
 func _on_explosion(pos: Vector3, is_flash: bool) -> void:
     var r := 6.0 if is_flash else 11.0

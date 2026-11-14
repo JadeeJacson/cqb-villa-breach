@@ -123,12 +123,13 @@ func setup(p: Player, cam: Camera3D) -> void:
     cam.add_child(vm)
     vm.setup(p, cam)
     var kinds: Array[WeaponData] = []
-    ## 三槽各选一：每槽装哪把由出发前的装备面板决定（`GameState.gun_id(slot)`）。
-    ## 那条函数是唯一的闸——它同时管"枪表里有没有这一号"和"这把打出来了没有"，
-    ## 所以改存档多拿一把枪在这里也会被挡回去。没解锁时它逐字返回 DEFAULT_LOADOUT，
-    ## 也就是制作人两轮实机验过的那三把，回归里有契约断言钉着。
+    ## 三槽各选一：每槽装哪把由出发前的装备面板决定（`Player.loadout_gun_id(slot)`，
+    ## 主线实现就是 `GameState.gun_id`——那条函数是唯一的闸，管"枪表里有没有这一号"
+    ## 和"这把打出来了没有"，改存档多拿一把枪会被挡回去。没解锁时它逐字返回
+    ## DEFAULT_LOADOUT，也就是制作人两轮实机验过的那三把，回归里有契约断言钉着。
+    ## 独立模式（团队死斗）由 Player 子类覆写这个钩子换自己的装备表，不碰存档。
     for slot in WeaponData.SLOT_COUNT:
-        kinds.append(WeaponData.make(GameState.gun_id(slot)))
+        kinds.append(WeaponData.make(_player.loadout_gun_id(slot)))
     # 出发前选的配件在这里落到枪上：D3 每枪配置（没配置的枪回落旧全局字段，
     # 战术手电默认不装）。固定瞄具看数据字段 fixed_optic（唯一真值在 WeaponData，
     # 原先这里有一张按 id 写死的名单，与数据表两处说法，2026-11-03 已删）。

@@ -48,6 +48,11 @@ var telemetry: Node
 
 
 func _ready() -> void:
+    # 独立模式只消费自己的参数一次，回主菜单不再次跳入，也不改出击配置/存档。
+    if "--tdm" in OS.get_cmdline_user_args() and not Engine.has_meta("tdm_cli_consumed"):
+        Engine.set_meta("tdm_cli_consumed", true)
+        _open_tdm.call_deferred()
+        return
     level_ready = false
     # Opt-in native mall launcher; default villa selection and saved settings stay untouched.
     if "--mall" in OS.get_cmdline_user_args() and not Engine.has_meta("mall_cli_consumed"):
@@ -185,6 +190,7 @@ func _ready() -> void:
         if LoadingGate.transition("res://scenes/replay/replay_library.tscn", "回放档案") != OK:
             push_error("Cannot open replay library"))
     menu.start_requested.connect(_on_menu_start)
+    menu.tdm_requested.connect(func() -> void: _open_tdm.call_deferred())
     menu.channel_zero_requested.connect(func() -> void:
         get_tree().paused = false
         if LoadingGate.transition("res://scenes/horror/channel_zero.tscn", "零号频道 · 深夜电视台") != OK:
@@ -240,6 +246,17 @@ func _ready() -> void:
         _start_run()
     else:
         _enter_menu()
+
+
+func _open_tdm() -> void:
+    get_tree().paused = false
+    var error := LoadingGate.transition("res://scenes/tdm/match.tscn", "团队死斗 · 5v5 · 运输船")
+    if error != OK:
+        LoadingGate.finish()
+        push_error("Cannot open team deathmatch: " + str(error))
+        # CLI 提前返回时还没有菜单；转场失败也须回到原入口，不能留在空场景。
+        if menu == null:
+            _ready.call_deferred()
 
 
 func _process(delta: float) -> void:

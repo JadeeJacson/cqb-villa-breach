@@ -1,0 +1,542 @@
+extends CanvasLayer
+## 独立死斗的只读表现层。Tab 调 set_scoreboard；Esc/暂停、复活与结算由 match 处理。
+## 坐标遵循 Ui.FRAME；沿用项目 canvas_items + keep，不再按物理窗口二次缩放。
+
+signal restart_requested
+signal menu_requested
+signal resume_requested
+
+const Ui := preload("res://scripts/ui/ui_kit.gd")
+const TdmCareer = preload("res://scripts/tdm/tdm_career.gd")
+const BLUE := Color("68b9f0")
+const ORANGE := Color("f5a064")
+const CX := Ui.FRAME.x * 0.5
+const FEED_MAX := 5
+
+var _match_node: Node
+var _setup_called := false
+var _snapshot: Dictionary = {}
+var _phase := ""
+var _scoreboard_requested := false
+var _player_row: Dictionary = {}
+var _hit_left := 0.0
+var _kill_left := 0.0
+var _hit_killed := false
+
+var _root: Control
+var _top: Control
+var _combat: Control
+var _overlay: Control
+var _board: Panel
+var _dialog: PanelContainer
+var _result: Control
+var _scores: Array[Label] = []
+var _score_bars: Array[ColorRect] = []
+var _clock: Label
+var _limit: Label
+var _hp: Label
+var _hp_fill: ColorRect
+var _ammo: Label
+var _reserve: Label
+var _weapon: Label
+var _protection: Panel
+var _protection_text: Label
+var _death: Panel
+var _respawn: Label
+var _reticle: Control
+var _kill_text: Label
+var _feed_rows: Array[Dictionary] = []
+var _team_heads: Array[Label] = []
+var _board_rows: Array[Dictionary] = []
+var _personal: Label
+var _top_title: Label
+var _result_foot: Label
+var _result_title: Label
+var _result_subtitle: Label
+var _result_restart: Button
+var _dialog_title: Label
+var _dialog_message: RichTextLabel
+var _resume_button: Button
+var _restart_button: Button
+var _menu_button: Button
+
+
+func setup(match_node: Node) -> void:
+    _match_node = match_node
+    _setup_called = true
+    _hit_left = 0.0
+    _kill_left = 0.0
+    _scoreboard_requested = false
+    if is_node_ready():
+        _refresh()
+
+
+func set_scoreboard(show: bool) -> void:
+    _scoreboard_requested = show
+    if is_node_ready():
+        _sync_visibility()
+        if _board.visible:
+            _update_board()
+
+
+func _ready() -> void:
+    layer = 30
+    process_mode = Node.PROCESS_MODE_ALWAYS
+    _build()
+    EventBus.hit_confirmed.connect(_on_hit_confirmed)
+    _refresh()
+
+
+func _exit_tree() -> void:
+    if EventBus.hit_confirmed.is_connected(_on_hit_confirmed):
+        EventBus.hit_confirmed.disconnect(_on_hit_confirmed)
+
+
+func _process(delta: float) -> void:
+    var was_hit := _hit_left > 0.0
+    _hit_left = maxf(0.0, _hit_left - delta)
+    _kill_left = maxf(0.0, _kill_left - delta)
+    _refresh()
+    _kill_text.visible = _kill_left > 0.0 and bool(_player_row.get("alive", false))
+    _kill_text.modulate.a = minf(1.0, _kill_left / 0.18)
+    if was_hit:
+        _reticle.queue_redraw()
+
+
+func _read_snapshot() -> Dictionary:
+    if not _setup_called:
+        return {"phase": "loading"}
+    if not is_instance_valid(_match_node) or _match_node.is_queued_for_deletion():
+        return {"phase": "error", "error": "比赛节点已不可用，请重开或返回主菜单。"}
+    if not _match_node.has_method("get_snapshot"):
+        return {"phase": "error", "error": "比赛未提供 get_snapshot() 接口。"}
+    var value: Variant = _match_node.call("get_snapshot")
+    if not value is Dictionary:
+        return {"phase": "error", "error": "无法读取比赛快照：返回值不是 Dictionary。"}
+    var data: Dictionary = value
+    if String(data.get("phase", "")) not in ["loading", "running", "paused", "finished", "error"]:
+        return {"phase": "error", "error": "比赛快照缺少有效 phase。"}
+    return data
+
+
+func _refresh() -> void:
+    _snapshot = _read_snapshot()
+    _player_row = {}
+    for entry in _array_field("roster"):
+        if entry is Dictionary and bool(entry.get("player", false)):
+            _player_row = entry
+            break
+    var next_phase := String(_snapshot.get("phase", "loading"))
+    var phase_changed := next_phase != _phase
+    if phase_changed:
+        _phase = next_phase
+        if _phase != "running":
+            _scoreboard_requested = false
+            _hit_left = 0.0
+            _kill_left = 0.0
+            _reticle.queue_redraw()
+            # 即使 match 出错或已经释放，返回菜单的按钮仍能点击。
+            Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    _sync_visibility()
+    _update_top()
+    if _combat.visible:
+        _update_combat()
+        _update_feed()
+    if _board.visible:
+        _update_board()
+    if _result.visible:
+        _update_result()
+    if _dialog.visible:
+        _update_dialog()
+    if phase_changed:
+        if _phase == "paused":
+            _resume_button.grab_focus()
+        elif _phase in ["loading", "error"]:
+            _menu_button.grab_focus()
+        elif _phase == "finished":
+            _result_restart.grab_focus()
+
+
+func _sync_visibility() -> void:
+    var playing := _phase == "running"
+    var scoreboard := playing and _scoreboard_requested
+    var modal := _phase in ["loading", "paused", "finished", "error"]
+    _top.visible = playing
+    _combat.visible = playing and not scoreboard
+    _overlay.visible = modal or scoreboard
+    _overlay.mouse_filter = Control.MOUSE_FILTER_STOP if modal else Control.MOUSE_FILTER_IGNORE
+    _board.visible = scoreboard or _phase == "finished"
+    _dialog.visible = _phase in ["loading", "paused", "error"]
+    _result.visible = _phase == "finished"
+
+
+func _array_field(key: String) -> Array:
+    var value: Variant = _snapshot.get(key, [])
+    return value if value is Array else []
+
+
+func _score(team: int) -> int:
+    var values := _array_field("scores")
+    return maxi(0, int(values[team])) if team < values.size() else 0
+
+
+func _update_top() -> void:
+    _top_title.text = "%s / 团队死斗" % String(_snapshot.get("map_name", ""))
+    var limit := maxi(1, int(_snapshot.get("limit", 100)))
+    for team in 2:
+        _scores[team].text = str(_score(team))
+        _score_bars[team].size.x = 144.0 * clampf(float(_score(team)) / float(limit), 0.0, 1.0)
+    var seconds := maxi(0, ceili(float(_snapshot.get("remaining", 0.0))))
+    _clock.text = "%02d:%02d" % [floori(float(seconds) / 60.0), seconds % 60]
+    _clock.add_theme_color_override("font_color", Ui.WARN if seconds <= 60 else Ui.INK)
+    _limit.text = "%d 杀获胜" % limit
+
+
+func _update_combat() -> void:
+    var alive := not _player_row.is_empty() and bool(_player_row.get("alive", false))
+    var hp := maxf(0.0, float(_snapshot.get("hp", 0.0)))
+    _hp.text = str(ceili(hp))
+    _hp.add_theme_color_override("font_color", Ui.DANGER if hp <= 25.0 else Ui.INK)
+    _hp_fill.size.x = 196.0 * clampf(hp / 100.0, 0.0, 1.0)
+    _hp_fill.color = Ui.DANGER if hp <= 25.0 else BLUE
+    _ammo.text = str(maxi(0, int(_snapshot.get("ammo", 0))))
+    _ammo.add_theme_color_override("font_color", Ui.WARN if int(_snapshot.get("ammo", 0)) == 0 else Ui.INK)
+    _reserve.text = "/ %d" % maxi(0, int(_snapshot.get("reserve", 0)))
+    _weapon.text = _one_line(String(_snapshot.get("weapon", "")))
+    var protection := maxf(0.0, float(_snapshot.get("protection", 0.0)))
+    _protection.visible = alive and protection > 0.0
+    _protection_text.text = "复活保护 %.1f 秒 · 开火即取消" % protection
+    _death.visible = not _player_row.is_empty() and not alive
+    _respawn.text = "重返战场 · %d 秒" % maxi(0, ceili(float(_player_row.get("respawn", 0.0))))
+    _reticle.visible = alive
+
+
+func _update_feed() -> void:
+    # feed 按时间从旧到新；只显示末五条，并把最近的一条放在最上面。
+    var feed := _array_field("feed")
+    for i in FEED_MAX:
+        var row: Dictionary = _feed_rows[i]
+        var index := feed.size() - 1 - i
+        var valid := index >= 0 and feed[index] is Dictionary
+        (row["root"] as Control).visible = valid
+        if not valid:
+            continue
+        var entry: Dictionary = feed[index]
+        var team := int(entry.get("team", 0))
+        var head := bool(entry.get("head", false))
+        (row["killer"] as Label).text = _one_line(String(entry.get("killer", "")))
+        (row["killer"] as Label).add_theme_color_override("font_color", _team_color(team))
+        (row["victim"] as Label).text = _one_line(String(entry.get("victim", "")))
+        (row["victim"] as Label).add_theme_color_override("font_color", _team_color(1 - team))
+        (row["kind"] as Label).text = ("爆头" if head else "击杀") if team in [0, 1] else "阵亡"
+        (row["kind"] as Label).add_theme_color_override("font_color", Ui.GOLD if head else Ui.MUTED)
+
+
+func _update_board() -> void:
+    var roster := _array_field("roster")
+    for team in 2:
+        _team_heads[team].text = "%s  ·  %d" % ["蓝队" if team == 0 else "橙队", _score(team)]
+        var members: Array[Dictionary] = []
+        for entry in roster:
+            if entry is Dictionary and int(entry.get("team", -1)) == team:
+                members.append(entry)
+        members.sort_custom(_rank_before)
+        for index in 5:
+            var row: Dictionary = _board_rows[team * 5 + index]
+            var panel := row["root"] as Panel
+            panel.visible = index < members.size()
+            if not panel.visible:
+                continue
+            var member: Dictionary = members[index]
+            var own := bool(member.get("player", false))
+            var alive := bool(member.get("alive", false))
+            if own != bool(row["own"]):
+                panel.add_theme_stylebox_override("panel", row["self_style"] if own else row["normal_style"])
+                row["own"] = own
+            (row["slot"] as Label).text = "你" if own else "%02d" % int(member.get("slot", 0))
+            (row["name"] as Label).text = _one_line(String(member.get("name", "")))
+            (row["name"] as Label).add_theme_color_override("font_color", Ui.INK if alive else Ui.MUTED)
+            (row["kills"] as Label).text = str(int(member.get("kills", 0)))
+            (row["deaths"] as Label).text = str(int(member.get("deaths", 0)))
+            var status := "存活" if alive else "阵亡"
+            if not alive and _phase != "finished":
+                status += " · %ds" % maxi(0, ceili(float(member.get("respawn", 0.0))))
+            (row["state"] as Label).text = status
+            (row["state"] as Label).add_theme_color_override("font_color", _team_color(team) if alive else Ui.MUTED)
+    _personal.text = "本人 · 击杀 %d / 死亡 %d" % [int(_player_row.get("kills", 0)), int(_player_row.get("deaths", 0))] \
+        if not _player_row.is_empty() else "等待参赛名单"
+
+
+func _rank_before(a: Dictionary, b: Dictionary) -> bool:
+    if int(a.get("kills", 0)) != int(b.get("kills", 0)):
+        return int(a.get("kills", 0)) > int(b.get("kills", 0))
+    if int(a.get("deaths", 0)) != int(b.get("deaths", 0)):
+        return int(a.get("deaths", 0)) < int(b.get("deaths", 0))
+    return int(a.get("slot", 0)) < int(b.get("slot", 0))
+
+
+func _update_result() -> void:
+    var winner := int(_snapshot.get("winner", -1))
+    var player_team := int(_player_row.get("team", -1))
+    var title := "平局"
+    var color := Ui.INK
+    if winner in [0, 1]:
+        title = ("胜利" if winner == player_team else "惜败") if player_team in [0, 1] \
+            else ("蓝队获胜" if winner == 0 else "橙队获胜")
+        color = _team_color(winner)
+    _result_title.text = title
+    _result_title.add_theme_color_override("font_color", color)
+    _result_subtitle.text = "%s · 团队死斗   |   蓝队 %d : %d 橙队   |   本局结束" % [
+        String(_snapshot.get("map_name", "")), _score(0), _score(1)]
+    # 独立生涯落账（finish_match 已记）：本局个人数据 + 生涯总账一行。
+    var career: Dictionary = _snapshot.get("career", {}) if _snapshot.get("career", {}) is Dictionary else {}
+    var streak := int(career.get("best_streak", 0))
+    var line := "本人本局 · 击杀 %d / 死亡 %d" % [int(_player_row.get("kills", 0)), int(_player_row.get("deaths", 0))]
+    if streak > 0:
+        line += " · 生涯最佳连杀 %d" % streak
+    var summary := String(TdmCareer.summary_line(career))
+    if not summary.is_empty():
+        line += "　|　" + summary
+    _result_foot.text = line
+
+
+func _update_dialog() -> void:
+    _resume_button.visible = _phase == "paused"
+    _restart_button.visible = _phase != "loading"
+    match _phase:
+        "paused":
+            _dialog_title.text = "对局已暂停"
+            _dialog_message.text = "比赛计时与复活倒计时已暂停。\n单机 5v5 · 仅击杀计分 · 独立生涯，不计主游戏档案。"
+        "error":
+            _dialog_title.text = "对局暂不可用"
+            var error := String(_snapshot.get("error", ""))
+            _dialog_message.text = error if not error.is_empty() else "比赛未能继续，请重开或返回主菜单。"
+        _:
+            _dialog_title.text = "%s · 准备对局" % String(_snapshot.get("map_name", ""))
+            _dialog_message.text = "正在等待地图与参赛队员就绪。\n本人 + 4 AI 对 5 AI · %d 杀或 %d 分钟。\n可随时返回主菜单。" % [
+                int(_snapshot.get("limit", 100)), int(round(float(_snapshot.get("remaining", 600.0)) / 60.0))]
+
+
+func _on_hit_confirmed(killed: bool) -> void:
+    if _phase != "running" or not bool(_player_row.get("alive", false)):
+        return
+    # 击杀标记的短暂显示不被随后一发普通命中覆盖。
+    if killed or not (_hit_killed and _hit_left > 0.0):
+        _hit_killed = killed
+        _hit_left = 0.32 if killed else 0.16
+    if killed:
+        _kill_left = 0.75
+    _reticle.queue_redraw()
+
+
+func _draw_reticle() -> void:
+    var center := _reticle.size * 0.5
+    for direction in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+        _reticle.draw_line(center + direction * 5.0, center + direction * 11.0, Ui.SHADOW, 4.0, true)
+        _reticle.draw_line(center + direction * 5.0, center + direction * 11.0, Ui.INK, 1.5, true)
+    if _hit_left <= 0.0:
+        return
+    var color := Color(ORANGE if _hit_killed else Color.WHITE, minf(1.0, _hit_left / 0.08))
+    for direction in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+        _reticle.draw_line(center + direction * 7.0, center + direction * 12.0, Ui.SHADOW, 4.0, true)
+        _reticle.draw_line(center + direction * 7.0, center + direction * 12.0, color, 2.0, true)
+
+
+func _build() -> void:
+    _root = _surface(self, "TdmHUD")
+    _top = _surface(_root, "顶部比分")
+    _top.z_index = 1  # Tab 战绩遮罩压暗世界，不压暗比赛比分。
+    _combat = _surface(_root, "战斗读数")
+    _build_top()
+    _build_combat()
+    _overlay = _surface(_root, "模态遮罩")
+    _rect(_overlay, Vector2.ZERO, Ui.FRAME, Color(0.015, 0.025, 0.04, 0.80))
+    _build_board()
+    _build_result()
+    _build_dialog()
+
+
+func _build_top() -> void:
+    _top_title = _label(_top, "运输船 / 团队死斗", Ui.S_BODY, Ui.INK, Vector2(24, 26), Vector2(330, 28), false, true)
+    _label(_top, "单机 · 5v5", Ui.S_TINY, Ui.MUTED, Vector2(24, 56), Vector2(330, 24))
+    for team in 2:
+        var x := 416.0 if team == 0 else 720.0
+        var plate := _plate(_top, "队伍比分%d" % team, Vector2(x, 24), Vector2(144, 76), _team_color(team))
+        _label(plate, "蓝队" if team == 0 else "橙队", Ui.S_TINY, _team_color(team), Vector2(8, 2), Vector2(128, 24), true)
+        _scores.append(_label(plate, "0", Ui.S_TITLE, Ui.INK, Vector2(8, 26), Vector2(128, 44), true, true))
+        _score_bars.append(_rect(plate, Vector2(0, 73), Vector2(0, 3), _team_color(team)))
+    var clock_plate := _plate(_top, "比赛计时", Vector2(568, 24), Vector2(144, 76))
+    _clock = _label(clock_plate, "10:00", Ui.S_TITLE, Ui.INK, Vector2(4, 2), Vector2(136, 40), true, true)
+    _limit = _label(clock_plate, "100 杀获胜", Ui.S_TINY, Ui.MUTED, Vector2(4, 44), Vector2(136, 26), true)
+
+
+func _build_combat() -> void:
+    var health := _plate(_combat, "生命", Vector2(24, 574), Vector2(228, 96), BLUE)
+    _label(health, "HP", Ui.S_BODY, Ui.MUTED, Vector2(16, 16), Vector2(48, 36), false, true)
+    _hp = _label(health, "0", Ui.S_NUM, Ui.INK, Vector2(72, 3), Vector2(140, 68), false, true)
+    _rect(health, Vector2(16, 78), Vector2(196, 4), Color(1, 1, 1, 0.10))
+    _hp_fill = _rect(health, Vector2(16, 78), Vector2(196, 4), BLUE)
+    var ammo_plate := _plate(_combat, "武器弹药", Vector2(948, 560), Vector2(308, 110))
+    _weapon = _label(ammo_plate, "", Ui.S_BODY, Ui.MUTED, Vector2(16, 6), Vector2(276, 28))
+    _ammo = _label(ammo_plate, "0", Ui.S_NUM, Ui.INK, Vector2(16, 34), Vector2(146, 68), false, true)
+    _reserve = _label(ammo_plate, "/ 0", Ui.S_TITLE, Ui.MUTED, Vector2(172, 48), Vector2(120, 46))
+    _protection = _plate(_combat, "复活保护", Vector2(458, 580), Vector2(364, 42), BLUE)
+    _protection_text = _label(_protection, "", Ui.S_BODY, BLUE, Vector2(8, 4), Vector2(348, 34), true)
+    _death = _plate(_combat, "阵亡倒计时", Vector2(440, 290), Vector2(400, 136), ORANGE)
+    _label(_death, "你已阵亡", Ui.S_TITLE, ORANGE, Vector2(16, 14), Vector2(368, 40), true, true)
+    _respawn = _label(_death, "", Ui.S_TITLE, Ui.INK, Vector2(16, 58), Vector2(368, 40), true, true)
+    _label(_death, "自动复活 · Tab 查看战绩", Ui.S_TINY, Ui.MUTED, Vector2(16, 102), Vector2(368, 26), true)
+    _reticle = Control.new()
+    _reticle.name = "准星与命中标记"
+    _reticle.position = Ui.FRAME * 0.5 - Vector2(24, 24)
+    _reticle.size = Vector2(48, 48)
+    _reticle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _combat.add_child(_reticle)
+    _reticle.draw.connect(_draw_reticle)
+    _kill_text = _label(_combat, "击杀确认", Ui.S_BODY, ORANGE, Vector2(CX - 100, 396), Vector2(200, 30), true, true)
+    _kill_text.hide()
+    for i in FEED_MAX:
+        var plate := _plate(_combat, "击杀播报%d" % i, Vector2(908, 124 + i * 38), Vector2(348, 34))
+        _feed_rows.append({
+            "root": plate,
+            "killer": _label(plate, "", Ui.S_TINY, BLUE, Vector2(10, 2), Vector2(138, 30)),
+            "kind": _label(plate, "", Ui.S_TINY, Ui.MUTED, Vector2(150, 2), Vector2(44, 30), true),
+            "victim": _label(plate, "", Ui.S_TINY, ORANGE, Vector2(200, 2), Vector2(138, 30)),
+        })
+    _label(_combat, "WASD 移动 · Shift 疾跑 · C 蹲下 · 左键 开火 · 右键 瞄准 · R 换弹 · Tab 战绩 · Esc 暂停",
+        Ui.S_TINY, Ui.MUTED, Vector2(24, 684), Vector2(1232, 26), true)
+
+
+func _build_board() -> void:
+    _board = _plate(_overlay, "十人战绩表", Vector2(96, 178), Vector2(1088, 370))
+    _label(_board, "对局战绩", Ui.S_TITLE, Ui.INK, Vector2(24, 10), Vector2(340, 40), false, true)
+    _personal = _label(_board, "", Ui.S_BODY, Ui.INK, Vector2(640, 16), Vector2(424, 30))
+    _personal.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+    for team in 2:
+        var x := 24.0 + team * 532.0
+        _team_heads.append(_label(_board, "", Ui.S_LEAD, _team_color(team), Vector2(x, 52), Vector2(508, 32), false, true))
+        for spec in [["位", 8, 28], ["队员", 44, 220], ["击杀", 272, 46], ["死亡", 326, 46], ["状态", 382, 114]]:
+            _label(_board, String(spec[0]), Ui.S_TINY, Ui.MUTED, Vector2(x + float(spec[1]), 88), Vector2(float(spec[2]), 26))
+        for i in 5:
+            var plate := _plate(_board, "战绩%d-%d" % [team, i], Vector2(x, 120 + i * 44), Vector2(508, 40))
+            _board_rows.append({
+                "root": plate, "own": false,
+                "normal_style": plate.get_theme_stylebox("panel"),
+                "self_style": Ui.panel_style(Color(_team_color(team), 0.15), _team_color(team), 2, 0.0),
+                "slot": _label(plate, "", Ui.S_TINY, _team_color(team), Vector2(8, 4), Vector2(28, 32), false, true),
+                "name": _label(plate, "", Ui.S_BODY, Ui.INK, Vector2(44, 4), Vector2(220, 32)),
+                "kills": _label(plate, "", Ui.S_BODY, Ui.INK, Vector2(272, 4), Vector2(46, 32)),
+                "deaths": _label(plate, "", Ui.S_BODY, Ui.MUTED, Vector2(326, 4), Vector2(46, 32)),
+                "state": _label(plate, "", Ui.S_TINY, Ui.MUTED, Vector2(382, 4), Vector2(114, 32)),
+            })
+    _label(_board, "3 秒复活 · 2 秒保护（开火取消） · 无友伤 / 逮捕 / 投降 / 救援 · 独立生涯",
+        Ui.S_TINY, Ui.MUTED, Vector2(24, 340), Vector2(1040, 26), true)
+
+
+func _build_result() -> void:
+    _result = _surface(_overlay, "对局结束")
+    _result_title = _label(_result, "", Ui.S_NUM, Ui.INK, Vector2(240, 60), Vector2(800, 70), true, true)
+    _result_subtitle = _label(_result, "", Ui.S_BODY, Ui.MUTED, Vector2(160, 130), Vector2(960, 30), true)
+    var buttons := HBoxContainer.new()
+    buttons.position = Vector2(400, 580)
+    buttons.size = Vector2(480, 50)
+    buttons.add_theme_constant_override("separation", 16)
+    _result.add_child(buttons)
+    _result_restart = _button(buttons, "再来一局", func() -> void: restart_requested.emit())
+    _button(buttons, "返回主菜单", func() -> void: menu_requested.emit())
+    _result_foot = _label(_result, "", Ui.S_TINY, Ui.MUTED,
+        Vector2(160, 650), Vector2(960, 28), true)
+
+
+func _build_dialog() -> void:
+    _dialog = PanelContainer.new()
+    _dialog.name = "对局模态"
+    _dialog.position = Vector2(380, 176)
+    _dialog.size = Vector2(520, 368)
+    _dialog.add_theme_stylebox_override("panel", Ui.panel_style(Ui.PANEL_BG, Ui.PANEL_EDGE, 3, 24.0))
+    _overlay.add_child(_dialog)
+    var column := VBoxContainer.new()
+    column.add_theme_constant_override("separation", 12)
+    _dialog.add_child(column)
+    _dialog_title = _label(column, "", Ui.S_TITLE, Ui.INK, Vector2.ZERO, Vector2(472, 40), true, true)
+    _dialog_title.set_meta("cx", CX)
+    _dialog_title.custom_minimum_size.y = 40
+    _dialog_message = RichTextLabel.new()
+    _dialog_message.name = "状态详情"
+    _dialog_message.bbcode_enabled = false
+    _dialog_message.custom_minimum_size = Vector2(0, 92)
+    _dialog_message.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    _dialog_message.add_theme_font_override("normal_font", Ui.FONT_REG)
+    _dialog_message.add_theme_font_size_override("normal_font_size", Ui.S_BODY)
+    _dialog_message.add_theme_color_override("default_color", Ui.MUTED)
+    column.add_child(_dialog_message)
+    _resume_button = _button(column, "继续对局", func() -> void: resume_requested.emit())
+    _restart_button = _button(column, "重开本局", func() -> void: restart_requested.emit())
+    _menu_button = _button(column, "返回主菜单", func() -> void: menu_requested.emit())
+
+
+func _surface(parent: Node, title: String) -> Control:
+    var control := Control.new()
+    control.name = title
+    control.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    control.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    parent.add_child(control)
+    return control
+
+
+func _plate(parent: Node, title: String, pos: Vector2, box: Vector2, edge := Ui.PANEL_EDGE) -> Panel:
+    var panel := Panel.new()
+    panel.name = title
+    panel.position = pos
+    panel.size = box
+    panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    panel.add_theme_stylebox_override("panel", Ui.panel_style(Color(Ui.PANEL_BG, 0.91), edge, 2, 0.0))
+    parent.add_child(panel)
+    return panel
+
+
+func _label(parent: Node, text: String, font_size: int, color: Color, pos: Vector2,
+        box: Vector2, centered := false, bold := false) -> Label:
+    var label: Label
+    if centered:
+        label = Ui.label_c(parent, text, font_size, color, pos.x + box.x * 0.5, pos.y, box.x, box.y, bold, 2)
+        # Ui.audit 使用设计帧全局坐标；嵌套面板下的文字也声明真实屏心。
+        if parent is Control:
+            label.set_meta("cx", (parent as Control).global_position.x + pos.x + box.x * 0.5)
+    else:
+        label = Ui.label(parent, text, font_size, color, pos, box, HORIZONTAL_ALIGNMENT_LEFT, bold, 2)
+    label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    label.clip_text = true
+    label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+    label.max_lines_visible = 1
+    return label
+
+
+func _rect(parent: Node, pos: Vector2, box: Vector2, color: Color) -> ColorRect:
+    var rect := ColorRect.new()
+    rect.position = pos
+    rect.size = box
+    rect.color = color
+    rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    parent.add_child(rect)
+    return rect
+
+
+func _button(parent: Control, title: String, callback: Callable) -> Button:
+    var button := Ui.button(parent, title, Ui.S_LEAD, 6.0)
+    button.custom_minimum_size = Vector2(0, 46)
+    button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    button.focus_mode = Control.FOCUS_ALL
+    button.add_theme_stylebox_override("focus", Ui.panel_style(Color(0, 0, 0, 0), BLUE, 2, 0.0))
+    button.pressed.connect(callback)
+    return button
+
+
+func _team_color(team: int) -> Color:
+    if team == 0:
+        return BLUE
+    return ORANGE if team == 1 else Ui.MUTED
+
+
+func _one_line(text: String) -> String:
+    return text.replace("\n", " ").replace("\r", " ").replace("\t", " ")
