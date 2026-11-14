@@ -69,6 +69,15 @@ func run() -> void:
                     check(list[a].distance_to(list[b]) >= 1.0, map_id + " spawns not packed")
         var over: Transform3D = game.overview_transform()
         check(over.origin.y > 8.0, map_id + " overview above the field")
+        var zones: Array = game.hardpoint_points()
+        check(zones.size() == 3, map_id + " three hardpoint zones")
+        for z: Vector3 in zones:
+            var zsnap := NavigationServer3D.map_get_closest_point(rid, z)
+            # 只钉水平偏移：导航面与蓝图 y 常差 0.2-0.3（体素量化，合法），
+            # 水平大偏移才说明点落进了实体/墙里（旧值 0,0,0 落货箱即此类）。
+            var zh := Vector2(zsnap.x - z.x, zsnap.z - z.z).length()
+            check(zh < 0.35, map_id + " hardpoint zone on navigable floor " + str(z)
+                + " (h=" + str(zh) + ")")
         var breakable: Node3D = null
         var breakables := 0
         for child in game.get_children():

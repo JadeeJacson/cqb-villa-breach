@@ -294,7 +294,8 @@ func _on_hit_confirmed(killed: bool) -> void:
         var h = weapon.get("last_hit_head")
         head = h != null and bool(h)
     hitmark.on_hit(killed, head)
-    _sfx("hit_marker", -9.0 if killed else -13.0, 0.78 if killed else 1.0)
+    _sfx("hit_marker", -9.0 if killed else -13.0,
+        (0.78 if killed else 1.0) * (1.24 if head else 1.0))
 
 
 ## 视图侧开火表现：枪口焰/暖光/余烟挂在视图枪的 WPN_Muzzle 上（与手枪同层），拉机柄找到就随开火往复

@@ -36,18 +36,26 @@ func run() -> void:
 
 func _check_settings() -> void:
     # 写→读回环
-    TdmSettings.write({"map": "depot", "kill_limit": 50, "time_limit": 300,
+    TdmSettings.write({"map": "depot", "mode": "kc", "kill_limit": 50, "time_limit": 300,
+        "respawn_delay": 5, "ai_level": "elite", "weapon_lock": "shotgun",
         "loadout": ["qbz", "m490", "ir40"]})
     var back: Dictionary = TdmSettings.read()
     check(back.map == "depot" and int(back.kill_limit) == 50 and int(back.time_limit) == 300,
         "settings roundtrip map/limits")
+    check(String(back.mode) == "kc" and int(back.respawn_delay) == 5
+        and String(back.ai_level) == "elite" and String(back.weapon_lock) == "shotgun",
+        "settings roundtrip mode/respawn/ai/lock")
     check(String(back.loadout[0]) == "qbz" and String(back.loadout[1]) == "m490"
         and String(back.loadout[2]) == "ir40", "settings roundtrip loadout")
     # 坏档（明文可改）全部回落默认，槽位错配的枪不收
-    var dirty: Dictionary = TdmSettings.validated({"map": "atlantis", "kill_limit": 7,
-        "time_limit": 13, "loadout": ["p17", "ak", "m870"]})
+    var dirty: Dictionary = TdmSettings.validated({"map": "atlantis", "mode": "battle_royale",
+        "kill_limit": 7, "time_limit": 13, "respawn_delay": 99, "ai_level": "cheater",
+        "weapon_lock": "railgun", "loadout": ["p17", "ak", "m870"]})
     check(dirty.map == TdmSettings.DEFAULT_MAP and int(dirty.kill_limit) == TdmSettings.DEFAULT_KILL
         and int(dirty.time_limit) == TdmSettings.DEFAULT_TIME, "dirty settings fall back")
+    check(String(dirty.mode) == "tdm" and int(dirty.respawn_delay) == 3
+        and String(dirty.ai_level) == "veteran" and String(dirty.weapon_lock) == "all",
+        "dirty mode/respawn/ai/lock fall back")
     check(String(dirty.loadout[0]) == "ak", "wrong-slot gun rejected to slot default")
     # 越界杀数/局时只收表内值
     var partial: Dictionary = TdmSettings.validated({"kill_limit": 100, "time_limit": 600})

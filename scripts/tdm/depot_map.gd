@@ -46,9 +46,9 @@ func route_points(team: int, lane: int) -> Array[Vector3]:
     return TdmMaps.snap_route(nav, pts, team != 0)
 
 
-## 硬点轮换位（P1）：装卸前场 / 打包区 / 托盘储存三进深。
+## 硬点轮换位（P1）：前场 / 打包区 / 出货区——取生产线锚点附近的可立足面。
 func hardpoint_points() -> Array[Vector3]:
-    return [Vector3(0, 0, 15), Vector3(-9, 0, 0), Vector3(2, 0, -8)]
+    return [Vector3(0, 0, 18), Vector3(-7, 0, -1.5), Vector3(2, 0, 5.5)]
 
 
 func overview_transform() -> Transform3D:

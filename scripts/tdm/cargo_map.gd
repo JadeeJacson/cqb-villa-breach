@@ -202,9 +202,10 @@ func route_points(team: int, lane: int) -> Array[Vector3]:
     return result
 
 
-## 硬点轮换位（P1）：中甲板三点，围绕图八航路的开阔段。
+## 硬点轮换位（P1）：取航路契约点上的开阔段（左舷/中段/右舷南段），
+## 零点不压货箱实体（旧值 0,0,0 落在货箱里，导航吸附会被拒）。
 func hardpoint_points() -> Array[Vector3]:
-    return [Vector3(0, 0, 12), Vector3(0, 0, 0), Vector3(0, 0, -12)]
+    return [Vector3(-6, 0, 7), Vector3(0, 0, -6), Vector3(7, 0, -15.5)]
 
 
 func overview_transform() -> Transform3D:

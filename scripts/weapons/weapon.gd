@@ -36,6 +36,7 @@ var fps_managed := false
 ## 压枪弹道状态（P0）：连发序号 + 距上一发时长（停火 0.35s 归零重启弹道）。
 var spray_index := 0
 var _since_shot := 99.0
+var _hit_sfx_clock := 0.0
 var m870_reload_request := Callable()
 var m870_needs_pump := false
 var m870_spent_pending := false
@@ -414,13 +415,17 @@ func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
                 confirmed = true
                 confirmed_kill = foe.is_dead
                 EventBus.hit_confirmed.emit(foe.is_dead)
-            if confirmed:
+            if confirmed and not fps_managed:
                 # 命中音分层（P0）：爆头更高、四肢更钝，距离拉远压音量；击杀另叠确认音。
+                # 接管中的枪由 fps_director._on_hit_confirmed 播自己的命中音（去重）；
+                # 0.09s 节流兜底霰弹多丸同帧连响。
                 var hit_dist := from.distance_to(hit.position)
                 var pitch := 1.32 if part == Hitboxes.HEAD else 0.88 if part.begins_with("limb") else 1.0
                 if penetrated:
                     pitch *= 0.94
-                AudioManager.play_2d("hit_marker", clampf(-4.0 - hit_dist * 0.12, -18.0, -4.0), pitch)
+                if _hit_sfx_clock <= 0.0:
+                    _hit_sfx_clock = 0.09
+                    AudioManager.play_2d("hit_marker", clampf(-4.0 - hit_dist * 0.12, -18.0, -4.0), pitch)
                 if confirmed_kill:
                     AudioManager.play_2d("kill_confirm", clampf(-6.0 - hit_dist * 0.10, -18.0, -6.0))
             break
@@ -656,6 +661,7 @@ func _pick_mag() -> int:
 ## 弹道时钟：停火 0.35s 后弹道表归零。从 update 拆出，回归直接调它（不拉视图内脏）。
 func advance_spray(delta: float) -> void:
     _since_shot += delta
+    _hit_sfx_clock = maxf(0.0, _hit_sfx_clock - delta)
     if spray_index > 0 and _since_shot > 0.35:
         spray_index = 0
 

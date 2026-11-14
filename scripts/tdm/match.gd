@@ -86,7 +86,6 @@ func _ready() -> void:
     map.name = "TdmMap_" + map_id
     add_child(map)
     respawn_delay = clampf(float(config.get("respawn_delay", 3.0)), 1.0, 8.0)
-    rules = preload("res://scripts/tdm/mode_rules.gd").new(self, String(config.get("mode", "tdm")))
     var ready_result: Dictionary = await map.initialize()
     if not ready_result.ready:
         phase = "error"
@@ -94,6 +93,8 @@ func _ready() -> void:
         push_error("TDM map initialization failed: " + error)
         return
     overview.transform = map.overview_transform()
+    # 规则层等建图完成再建：硬点占点要在导航就绪后吸附（否则 nav 为空）。
+    rules = preload("res://scripts/tdm/mode_rules.gd").new(self, String(config.get("mode", "tdm")))
     GraphicsSettings.apply_scene(self)
     for slot in 10:
         roster.append({"slot": slot, "name": NAMES[slot], "team": 0 if slot < 5 else 1,
@@ -334,6 +335,11 @@ func finish_match() -> void:
         return
     phase = "finished"
     winner = -1 if scores[0] == scores[1] else 0 if scores[0] > scores[1] else 1
+    # 结算屏上不再挂旧 ping：清掉标记层。
+    while not _pings.is_empty():
+        var ping: Dictionary = _pings.pop_back()
+        if is_instance_valid(ping.node):
+            ping.node.queue_free()
     # 独立生涯一次性记账（kill 连杀只记玩家）：结算屏从 career 读总数。
     var player_row: Dictionary = roster[0]
     career = TdmCareer.record_match({
@@ -376,6 +382,7 @@ func _start_death_cam(pos: Vector3, attacker: Node3D) -> void:
     camera_mode = "death"
     if spectate == null:
         spectate = preload("res://scripts/tdm/spectate_cam.gd").new()
+        spectate.process_mode = Node.PROCESS_MODE_PAUSABLE
         add_child(spectate)
     var look := attacker.global_position + Vector3.UP * 1.2 if is_instance_valid(attacker) else pos
     spectate.setup_death(pos + Vector3.UP * 0.8, look)
@@ -402,6 +409,7 @@ func _toggle_free_cam() -> void:
     camera_mode = "free"
     if spectate == null:
         spectate = preload("res://scripts/tdm/spectate_cam.gd").new()
+        spectate.process_mode = Node.PROCESS_MODE_PAUSABLE
         add_child(spectate)
     spectate.setup_free(player.cam.global_transform)
     spectate.make_current()

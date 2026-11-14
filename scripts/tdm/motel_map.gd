@@ -52,9 +52,9 @@ func route_points(team: int, lane: int) -> Array[Vector3]:
     return TdmMaps.snap_route(nav, pts, team != 0)
 
 
-## 硬点轮换位（P1）：院心草坪 / 西围栏带 / 车位带。
+## 硬点轮换位（P1）：院心 / 西围栏带 / 东南开院（躲开花槽与售货机实体）。
 func hardpoint_points() -> Array[Vector3]:
-    return [Vector3(-3, 0, -2), Vector3(-14, 0, -4), Vector3(6, 0, -5)]
+    return [Vector3(-3, 0, -2), Vector3(-14, 0, -4), Vector3(2, 0, -1)]
 
 
 func overview_transform() -> Transform3D:

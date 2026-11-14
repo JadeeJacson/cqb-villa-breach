@@ -55,6 +55,8 @@ func _check_kc() -> void:
     check(game.scores == before, "kc kill does not score directly")
     check(game.rules.tags.size() == 1, "kc kill drops a dog tag")
     var tag_pos: Vector3 = game.rules.tags[0].node.position
+    check(game.rules.nearest_tag(tag_pos + Vector3(5, 0, 0)).distance_to(tag_pos) < 0.01,
+        "nearest tag helper finds the dropped tag")
     # 敌方（tag 队=橙队死者）由蓝队拾取＝确认 +1
     game.player.position = tag_pos
     game.rules.tick(0.05)

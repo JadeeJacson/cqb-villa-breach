@@ -280,9 +280,23 @@ func _choose_goal() -> void:
     elif _memory > 0.0:
         candidate = _last_seen
     else:
-        if global_position.distance_to(_route[_route_index]) < 1.5:
-            _route_index = (_route_index + 1) % _route.size()
-        candidate = _route[_route_index]
+        # 模式目标（P1 补强）：bot 也得玩模式——硬点向占点压、杀确认奔狗牌。
+        var mode := String(match_controller.rules.mode) if match_controller.rules != null else "tdm"
+        if mode == "hardpoint" and _rng.randf() < 0.5:
+            var zone: Vector3 = match_controller.rules.zone_status().center
+            candidate = zone if global_position.distance_to(zone) > 2.2                 else global_position + Vector3(_rng.randf_range(-0.8, 0.8), 0.0, _rng.randf_range(-0.8, 0.8))
+        elif mode == "kc" and _rng.randf() < 0.5:
+            var tag: Vector3 = match_controller.rules.nearest_tag(global_position)
+            if tag.is_finite() and global_position.distance_to(tag) < 28.0:
+                candidate = tag
+            else:
+                if global_position.distance_to(_route[_route_index]) < 1.5:
+                    _route_index = (_route_index + 1) % _route.size()
+                candidate = _route[_route_index]
+        else:
+            if global_position.distance_to(_route[_route_index]) < 1.5:
+                _route_index = (_route_index + 1) % _route.size()
+            candidate = _route[_route_index]
     _goal = NavigationServer3D.map_get_closest_point(_nav.get_navigation_map(), candidate)
     _nav.target_position = _goal
     _goal_clock = _rng.randf_range(0.9, 1.6)

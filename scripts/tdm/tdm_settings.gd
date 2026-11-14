@@ -4,17 +4,20 @@ extends RefCounted
 ## （与《零号频道》HorrorSave 同一口径：独立模式带自己的持久化）。
 ## 存档是明文可改的：读到非法值一律回落默认，不让一局起不来。
 
+const ModeRules = preload("res://scripts/tdm/mode_rules.gd")
+
 const PATH := "user://tdm_settings.json"
 
 ## 可选杀数 / 可选局时（秒）。菜单设置面板与 match 校验共用这一份真值。
 const KILL_LIMITS: Array[int] = [50, 100]
 const TIME_LIMITS: Array[int] = [300, 600]
 const MAPS := ["cargo", "depot", "motel"]
-## 自定义房（P1）：玩法/重生延迟/AI 强度/武器限制。键集与 mode_rules.MODES 同步。
-const MODES := ["tdm", "kc", "hardpoint", "gungame"]
+## 自定义房（P1）：玩法/重生延迟/AI 强度/武器限制。
+## 玩法/武器限制键集单源在 mode_rules（避免两处清单漂移）。
+const MODES := ModeRules.MODES
+const LOCKS := ModeRules.LOCKS
 const RESPAWN_CHOICES: Array[int] = [2, 3, 5]
 const AI_LEVELS := ["rookie", "veteran", "elite"]
-const LOCKS := ["all", "ar", "shotgun", "pistol", "smg"]
 const DEFAULT_MAP := "cargo"
 const DEFAULT_KILL := 100
 const DEFAULT_TIME := 600

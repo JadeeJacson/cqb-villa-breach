@@ -8,6 +8,7 @@ const Ui := preload("res://scripts/ui/ui_kit.gd")
 const TdmSettings = preload("res://scripts/tdm/tdm_settings.gd")
 const TdmCareer = preload("res://scripts/tdm/tdm_career.gd")
 const TdmMaps = preload("res://scripts/tdm/tdm_maps.gd")
+const ModeRules = preload("res://scripts/tdm/mode_rules.gd")
 
 signal start_requested
 
@@ -21,6 +22,10 @@ var _map_buttons: Array[Button] = []
 var _kill_buttons: Array[Button] = []
 var _time_buttons: Array[Button] = []
 var _gun_buttons: Array[Button] = []
+var _mode_buttons: Array[Button] = []
+var _respawn_buttons: Array[Button] = []
+var _ai_buttons: Array[Button] = []
+var _lock_buttons: Array[Button] = []
 var _blurb: Label
 var _career_line: Label
 var _content: VBoxContainer
@@ -46,8 +51,21 @@ func _ready() -> void:
     Ui.label(_content, "独立模式 · 本人 + 4 AI 对 5 AI · 独立生涯，不计主游戏档案",
         Ui.S_TINY, Ui.MUTED, Vector2.ZERO, Vector2(PANEL_W, 18), HORIZONTAL_ALIGNMENT_CENTER)
     _build_map_row()
+    _build_option_row("玩法", TdmSettings.MODES,
+        func(v: Variant) -> String: return String(ModeRules.display_name(String(v))),
+        func(v: Variant) -> void: _cfg.mode = String(v), _mode_buttons)
     _build_choice_row("杀数上限", TdmSettings.KILL_LIMITS, func(v: int) -> String: return "%d 杀" % v,
         func(v: int) -> void: _cfg.kill_limit = v, _kill_buttons)
+    _build_option_row("重生延迟", TdmSettings.RESPAWN_CHOICES,
+        func(v: Variant) -> String: return "%d 秒" % int(v),
+        func(v: Variant) -> void: _cfg.respawn_delay = int(v), _respawn_buttons)
+    _build_option_row("AI 强度", TdmSettings.AI_LEVELS,
+        func(v: Variant) -> String: return {"rookie": "新兵", "veteran": "老兵", "elite": "精英"}.get(String(v), ""),
+        func(v: Variant) -> void: _cfg.ai_level = String(v), _ai_buttons)
+    _build_option_row("武器限制", TdmSettings.LOCKS,
+        func(v: Variant) -> String: return {"all": "不限", "ar": "仅突击步枪", "shotgun": "仅霰弹",
+            "pistol": "仅手枪", "smg": "仅冲锋枪"}.get(String(v), ""),
+        func(v: Variant) -> void: _cfg.weapon_lock = String(v), _lock_buttons)
     _build_choice_row("局时", TdmSettings.TIME_LIMITS, func(v: int) -> String: return "%d 分钟" % (v / 60),
         func(v: int) -> void: _cfg.time_limit = v, _time_buttons)
     _build_loadout_rows()
@@ -100,8 +118,8 @@ func _build_map_row() -> void:
     _blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
-## 通用二选/三选一行：名字靠左、按钮排右（与画质面板同尺）。
-func _build_choice_row(label_text: String, values: Array, fmt: Callable,
+## 通用多选一行（Variant 值：玩法/重生/AI/武器限制用）。
+func _build_option_row(label_text: String, values: Array, fmt: Callable,
         setter: Callable, sink: Array[Button]) -> void:
     _row_label(label_text)
     var row := HBoxContainer.new()
@@ -110,11 +128,18 @@ func _build_choice_row(label_text: String, values: Array, fmt: Callable,
     for v: Variant in values:
         var b := Ui.button(row, String(fmt.call(v)), Ui.S_BODY)
         b.custom_minimum_size = Vector2(140, 40)
-        var value := int(v)
+        var value: Variant = v
         b.pressed.connect(func() -> void:
             setter.call(value)
             _sync())
         sink.append(b)
+
+
+## 数值型选项行：与 _build_option_row 同构，setter 收 int（杀数/局时用）。
+func _build_choice_row(label_text: String, values: Array, fmt: Callable,
+        setter: Callable, sink: Array[Button]) -> void:
+    _build_option_row(label_text, values, fmt,
+        func(v: Variant) -> void: setter.call(int(v)), sink)
 
 
 func _build_loadout_rows() -> void:
@@ -149,17 +174,27 @@ func _row_label(text: String) -> void:
 
 
 func _sync() -> void:
+    # 半装配置（只改了部分键）也照常刷：全部经 .get 回落默认。
+    var cfg := TdmSettings.validated(_cfg)
     for i in _map_buttons.size():
         var entry: Dictionary = TdmMaps.catalog()[i]
-        _map_buttons[i].disabled = String(entry.id) == String(_cfg.map)
-        if String(entry.id) == String(_cfg.map):
+        _map_buttons[i].disabled = String(entry.id) == String(cfg.map)
+        if String(entry.id) == String(cfg.map):
             _blurb.text = String(entry.blurb)
+    for i in _mode_buttons.size():
+        _mode_buttons[i].disabled = String(TdmSettings.MODES[i]) == String(cfg.mode)
+    for i in _respawn_buttons.size():
+        _respawn_buttons[i].disabled = int(TdmSettings.RESPAWN_CHOICES[i]) == int(cfg.respawn_delay)
+    for i in _ai_buttons.size():
+        _ai_buttons[i].disabled = String(TdmSettings.AI_LEVELS[i]) == String(cfg.ai_level)
+    for i in _lock_buttons.size():
+        _lock_buttons[i].disabled = String(TdmSettings.LOCKS[i]) == String(cfg.weapon_lock)
     for i in _kill_buttons.size():
-        _kill_buttons[i].disabled = int(TdmSettings.KILL_LIMITS[i]) == int(_cfg.kill_limit)
+        _kill_buttons[i].disabled = int(TdmSettings.KILL_LIMITS[i]) == int(cfg.kill_limit)
     for i in _time_buttons.size():
-        _time_buttons[i].disabled = int(TdmSettings.TIME_LIMITS[i]) == int(_cfg.time_limit)
+        _time_buttons[i].disabled = int(TdmSettings.TIME_LIMITS[i]) == int(cfg.time_limit)
     for slot in _gun_buttons.size():
-        _gun_buttons[slot].text = _gun_label(String(_cfg.loadout[slot]))
+        _gun_buttons[slot].text = _gun_label(String(cfg.loadout[slot]))
     _career_line.text = TdmCareer.summary_line(TdmCareer.read())
 
 

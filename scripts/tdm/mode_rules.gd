@@ -12,6 +12,8 @@ const MODES := ["tdm", "kc", "hardpoint", "gungame"]
 const GUN_ORDER: Array[String] = ["ak", "ar15", "vk9", "m870", "qbz", "p17", "br01",
     "m490", "scar_l", "ir40", "cs01", "ar_longrail"]
 ## 武器限制（自定义房）：类别 → 首把代表枪（bot 与玩家回落同源）。
+## LOCKS 是选项表的唯一真值（设置面板/存档校验都从这里取）。
+const LOCKS := ["all", "ar", "shotgun", "pistol", "smg"]
 const LOCK_GUNS := {"all": "ak", "ar": "ar15", "shotgun": "m870", "pistol": "p17", "smg": "vk9"}
 const LOCK_IDS := {
     "ar": ["ak", "ar15", "br01", "qbz", "scar_l", "cs01", "ar_longrail"],
@@ -34,7 +36,11 @@ func _init(m: Node3D, mode_id: String) -> void:
     host = m
     mode = mode_id if mode_id in MODES else "tdm"
     if mode == "hardpoint" and m.map != null and m.map.has_method("hardpoint_points"):
-        zone_points = m.map.hardpoint_points()
+        # 占点吸附到导航面：蓝图 y 与烘焙面常差 0.2-0.3（体素量化），
+        # 直接用蓝图点会在"是否站在点上"的判定里吃纵向漂移。
+        var rid: RID = m.map.nav.get_navigation_map()
+        for p: Vector3 in m.map.hardpoint_points():
+            zone_points.append(NavigationServer3D.map_get_closest_point(rid, p))
 
 
 static func display_name(mode_id: String) -> String:
@@ -106,6 +112,21 @@ func admit_gun(id: String) -> String:
     return id if id in list else String(list[0])
 
 
+## 最近狗牌（杀确认 bot 目标用）；无牌返回 INF。
+func nearest_tag(from: Vector3) -> Vector3:
+    var best := Vector3.INF
+    var best_d := INF
+    for tag: Dictionary in tags:
+        var node: Node3D = tag.node
+        if not is_instance_valid(node):
+            continue
+        var d: float = from.distance_to(node.position)
+        if d < best_d:
+            best_d = d
+            best = node.position
+    return best
+
+
 # ==== 杀确认：狗牌 ====
 
 
@@ -153,7 +174,7 @@ func _tick_tags(delta: float) -> void:
         var taken := false
         for row: Dictionary in host.roster:
             var actor = row.actor
-            if not is_instance_valid(actor) or actor.is_dead or actor is Player and actor.is_dead:
+            if not is_instance_valid(actor) or actor.is_dead:
                 continue
             if actor.global_position.distance_to(node.position) > 1.7:
                 continue
