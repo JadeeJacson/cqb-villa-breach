@@ -149,7 +149,9 @@ func _spawn(slot: int) -> bool:
     if not point.is_finite():
         return false
     var old = row.actor
-    if is_instance_valid(old):
+    # 带布娃娃尸体的旧 bot 不在这里释放：注册表 retire 时由 bot 自己补刀
+    # （team_bot._on_corpse_retired），换人不能把尸体从底下抽走。
+    if is_instance_valid(old) and not bool(old.get_meta("tdm_ragdoll", false)):
         old.queue_free()
     var actor: CharacterBody3D = TdmPlayer.new() if slot == 0 else TeamBot.new()
     actor.match_controller = self

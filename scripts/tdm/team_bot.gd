@@ -33,6 +33,7 @@ var _stuck_clock := 0.0
 var _last_position := Vector3.ZERO
 var _step_distance := 0.0
 var _exclude: Array[RID] = []
+var _corpse_id := -1
 
 
 func _ready() -> void:
@@ -341,5 +342,23 @@ func on_eliminated(from_pos: Vector3, part: String, head: bool) -> void:
     _nav.avoidance_enabled = false
     Hitboxes.set_active(self, false)
     var direction := (global_position + Vector3.UP - from_pos).normalized()
-    _visual.present_death(global_position + Vector3.UP, direction, part, head, _rng.randi())
-    queue_free()
+    # 生产布娃娃（与主线 enemy 同管线）：present_death 成功＝SkinnedCharacter 尸套件
+    # （身体/骨架/ragdoll/presenter）已被死亡注册表 adopt（8 具 / 7s，短时口径）。
+    # 尸套件留在本 bot 子树里展示——不能 reparent 摘出去：出树会触发
+    # character_ragdoll._exit_tree 的 simulator 拆除，骨骼当场释放、控制器变僵尸
+    # （death_aftermath/死亡音频随即刷"previously freed"）。bot 不即刻释放，
+    # 注册表 retire 时清套件、我们补刀释放 bot 壳（_on_corpse_retired）；
+    # match._spawn 换人也不再从尸体底下抽树（tdm_ragdoll 标记）。
+    if _visual.present_death(global_position + Vector3.UP, direction, part, head, _rng.randi()) \
+            and _visual.death_registry_id >= 0:
+        set_meta("tdm_ragdoll", true)
+        _corpse_id = _visual.death_registry_id
+        match_controller.deaths.retired.connect(_on_corpse_retired)
+    else:
+        queue_free()
+
+
+## 尸体到期（注册表已清套件）：释放 bot 壳。方法回调随 bot 释放自动断开。
+func _on_corpse_retired(id: int, _reason: String) -> void:
+    if id == _corpse_id and is_instance_valid(self):
+        queue_free()

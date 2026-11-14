@@ -121,7 +121,9 @@ func run() -> void:
     check(game.feed[-1].head and game.feed[-1].victim == game.roster[5].name, "feed retains kill identity")
     await wait_frames(2)
     game._physics_process(2.5)
-    check(not is_instance_valid(game.roster[5].actor), "bot does not respawn early")
+    # 布娃娃尸体留树（tdm_ragdoll）：旧 bot 仍有效但已死透＝没被提前换人。
+    check(not is_instance_valid(game.roster[5].actor) or bool(game.roster[5].actor.is_dead),
+        "bot does not respawn early")
     game._physics_process(0.6)
     check(is_instance_valid(game.roster[5].actor) and game.roster[5].actor.get_instance_id() != old_id, "bot respawns as new life")
     check(game.roster[5].actor.hp == 100.0 and game.roster[5].actor.spawn_protection == 2.0, "fresh bot health and protection")
