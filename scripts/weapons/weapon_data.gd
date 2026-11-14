@@ -63,9 +63,23 @@ var flash_mounted := false
 
 ## 装配件。抑制器换来的是安静：代价是枪更长（腰射飘）、换弹要连它一起拆。
 ## 倍镜换来的是远距离稳：代价是视场窄、贴脸腰射基本没法看。
-static func apply_loadout(d: WeaponData, sup: bool, optic_kind: int, flash := false) -> void:
+static func apply_loadout(d: WeaponData, sup: bool, optic_kind: int, flash := false,
+        mag: String = "std", stock: String = "std") -> void:
     d.optic = optic_kind
     d.flash_mounted = flash
+    # 枪匠一期：弹匣管供弹/换弹节奏，枪托管后坐/散布。
+    if mag == "extended":
+        d.mag_size = int(round(float(d.mag_size) * 1.5))
+        d.reload_time += 0.2
+    elif mag == "quick":
+        d.mag_size = int(round(float(d.mag_size) * 0.85))
+        d.reload_time *= 0.8
+    if stock == "stable":
+        d.spread_ads_deg *= 0.85
+        d.recoil_vert *= 0.85
+    elif stock == "light":
+        d.spread_hip_deg *= 0.9
+        d.recoil_vert *= 1.08
     if sup and d.sup_avail:
         d.suppressed = true
         d.spread_hip_deg += 0.5

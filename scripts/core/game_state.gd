@@ -99,7 +99,23 @@ func attachments_for(gun_id: String) -> Dictionary:
         "suppressor": bool(att.get("suppressor", suppressor)),
         "optic": int(att.get("optic", optic)),
         "flashlight": bool(att.get("flashlight", false)),
+        "mag": String(att.get("mag", "std")),
+        "stock": String(att.get("stock", "std")),
     }
+
+
+## 写某把枪的弹匣（枪匠一期：std/extended/quick，无解锁门槛）
+func set_gun_mag(gun_id: String, value: String) -> void:
+    var att: Dictionary = gun_attachments.get(gun_id, {})
+    att["mag"] = value if value in ["std", "extended", "quick"] else "std"
+    gun_attachments[gun_id] = att
+
+
+## 写某把枪的枪托（枪匠一期：std/stable/light，无解锁门槛）
+func set_gun_stock(gun_id: String, value: String) -> void:
+    var att: Dictionary = gun_attachments.get(gun_id, {})
+    att["stock"] = value if value in ["std", "stable", "light"] else "std"
+    gun_attachments[gun_id] = att
 
 
 ## 写某把枪的战术手电侧挂（无解锁门槛：它是照明工具，不是奖励）

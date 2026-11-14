@@ -33,6 +33,9 @@ var m870_managed := false
 ## FPS 管线接管步枪槽时由 director 置位：弹道/弹药/音效仍走这里，
 ## 但旧 rig 的视图后坐不再叠加（P4 清单「旧 rig 抖动叠加」项，2026-10-31 处理）。
 var fps_managed := false
+## 压枪弹道状态（P0）：连发序号 + 距上一发时长（停火 0.35s 归零重启弹道）。
+var spray_index := 0
+var _since_shot := 99.0
 var m870_reload_request := Callable()
 var m870_needs_pump := false
 var m870_spent_pending := false
@@ -317,9 +320,15 @@ func try_fire(spread_deg: float) -> bool:
     var muzzle_world := _muzzle.global_position
     var any_hit := false
 
+    # 压枪弹道：同表确定性爬升（首发零偏），再叠原有随机锥。
+    _since_shot = 0.0
+    var shot_base := Ballistics.bias_dir(base_dir,
+        Ballistics.pattern_offset(String(data.id), spray_index))
+    spray_index += 1
+
     _blood_shot_id = Effects.next_blood_shot()
     for i in data.pellets:
-        var dir := Ballistics.cone_dir(base_dir, spread_deg)
+        var dir := Ballistics.cone_dir(shot_base, spread_deg)
         if _fire_bullet(from, dir, muzzle_world):
             any_hit = true
 
@@ -385,20 +394,35 @@ func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
             # 那是 Hostage 自己的事，不该在弹道里分两条路写
             part = _torso_behind_limb(hit, part, dir, person)
             var context := {"position": hit.position, "direction": dir, "shot_id": _blood_shot_id,
-                "anchor": (hit.collider as Node).get_parent()}
+                "anchor": (hit.collider as Node).get_parent(), "penetrated": penetrated}
             var foe := person as Enemy
             var alive_before := foe != null and not foe.is_dead
             var receipt := apply_hit_on_person(person, part, dmg * _part_mult(part), muzzle, context)
             hit_any = bool(receipt.get("accepted", true))
+            var confirmed := false
+            var confirmed_kill := false
             if receipt.get("accepted", false):
                 last_hit_head = part == Hitboxes.HEAD
-                EventBus.hit_confirmed.emit(bool(receipt.get("killed", false)))
+                confirmed = true
+                confirmed_kill = bool(receipt.get("killed", false))
+                EventBus.hit_confirmed.emit(confirmed_kill)
             rest_normal = -dir
             if penetrated:
                 pierce_hits += 1
             if alive_before:          # 命中反馈：准星命中标记（击杀变红）；人质、尸体不给
                 last_hit_head = part == Hitboxes.HEAD
+                confirmed = true
+                confirmed_kill = foe.is_dead
                 EventBus.hit_confirmed.emit(foe.is_dead)
+            if confirmed:
+                # 命中音分层（P0）：爆头更高、四肢更钝，距离拉远压音量；击杀另叠确认音。
+                var hit_dist := from.distance_to(hit.position)
+                var pitch := 1.32 if part == Hitboxes.HEAD else 0.88 if part.begins_with("limb") else 1.0
+                if penetrated:
+                    pitch *= 0.94
+                AudioManager.play_2d("hit_marker", clampf(-4.0 - hit_dist * 0.12, -18.0, -4.0), pitch)
+                if confirmed_kill:
+                    AudioManager.play_2d("kill_confirm", clampf(-6.0 - hit_dist * 0.10, -18.0, -6.0))
             break
         var prop := hit.collider as RigidBody3D
         if prop != null and prop.has_meta("pickup_grip"):
@@ -629,7 +653,15 @@ func _pick_mag() -> int:
 #  帧更新（动画）
 # ============================================================
 
+## 弹道时钟：停火 0.35s 后弹道表归零。从 update 拆出，回归直接调它（不拉视图内脏）。
+func advance_spray(delta: float) -> void:
+    _since_shot += delta
+    if spray_index > 0 and _since_shot > 0.35:
+        spray_index = 0
+
+
 func update(delta: float, ads_amount: float, is_current: bool) -> void:
+    advance_spray(delta)
     if data.model_kind == "knife":
         return
     if _m870 != null and not m870_managed:

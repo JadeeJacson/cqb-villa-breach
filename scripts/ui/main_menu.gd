@@ -56,6 +56,8 @@ var _ach_rt: RichTextLabel
 var _ach_head: Label
 var _sup_btn: Button
 var _optic_btn: Button
+var _mag_btn: Button
+var _stock_btn: Button
 var _notes_rt: RichTextLabel
 ## 三个槽的选枪按钮（索引 = 槽位）
 var _gun_btns: Array[Button] = []
@@ -760,6 +762,22 @@ func _build_loadout() -> void:
         GameState.save_settings()
         _refresh_loadout())
 
+    # 枪匠一期：弹匣/枪托两槽，循环切换（无解锁门槛）。
+    _mag_btn = _pbtn(right, "", func() -> void:
+        var gid: String = GameState.gun_id(_gear_slot)
+        var att: Dictionary = GameState.attachments_for(gid)
+        GameState.set_gun_mag(gid, {"std": "extended", "extended": "quick",
+            "quick": "std"}[String(att["mag"])])
+        GameState.save_settings()
+        _refresh_loadout())
+    _stock_btn = _pbtn(right, "", func() -> void:
+        var gid: String = GameState.gun_id(_gear_slot)
+        var att: Dictionary = GameState.attachments_for(gid)
+        GameState.set_gun_stock(gid, {"std": "stable", "stable": "light",
+            "light": "std"}[String(att["stock"])])
+        GameState.save_settings()
+        _refresh_loadout())
+
     _sup_btn = _pbtn(right, "", func() -> void:
         if not GameState.is_unlocked("suppressor"):
             return
@@ -928,6 +946,10 @@ func _refresh_loadout() -> void:
     _optic_btn.text = ("瞄具·%s　三倍镜" % gear_gun if int(gear_att["optic"]) == WeaponData.OPTIC_SCOPE else "瞄具·%s　红点" % gear_gun) \
         if scope_ok and not optic_fixed else ("瞄具·%s　固定红点" % gear_gun if scope_ok else "瞄具　未解锁")
     _flash_btn.text = "战术手电·%s　已装" % gear_gun if bool(gear_att["flashlight"]) else "战术手电·%s　未装" % gear_gun
+    _mag_btn.text = "弹匣·%s　%s" % [gear_gun,
+        {"std": "标准", "extended": "扩容", "quick": "快拔"}.get(String(gear_att.get("mag", "std")), "标准")]
+    _stock_btn.text = "枪托·%s　%s" % [gear_gun,
+        {"std": "标准", "stable": "稳定", "light": "轻量"}.get(String(gear_att.get("stock", "std")), "标准")]
     # 三个槽：当前这把 + 下一把没打出来时提示去说明块看门槛。
     # 只有一把可用时按钮置灰 —— 按了没反应比按得动却转不动诚实。
     _refresh_gun_buttons()

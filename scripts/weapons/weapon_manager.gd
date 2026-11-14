@@ -136,7 +136,8 @@ func setup(p: Player, cam: Camera3D) -> void:
     for d in kinds:
         var att: Dictionary = GameState.attachments_for(String(d.id))
         var optic_for: int = WeaponData.OPTIC_DOT if d.fixed_optic else int(att["optic"])
-        WeaponData.apply_loadout(d, bool(att["suppressor"]), optic_for, bool(att["flashlight"]))
+        WeaponData.apply_loadout(d, bool(att["suppressor"]), optic_for, bool(att["flashlight"]),
+            String(att.get("mag", "std")), String(att.get("stock", "std")))
     for d in kinds:
         var w := Weapon.new()
         vm.holder.add_child(w)
@@ -271,10 +272,9 @@ func _unhandled_input(event: InputEvent) -> void:
         if weapons.size() > 3 and director != null and director.has_slot(3):
             _switch_to(3)
     elif event.is_action_pressed("weapon_next"):
-        var next := (current_index + 1) % weapons.size()
-        if next == 3 and (director == null or not director.has_slot(3)):
-            next = 0
-        _switch_to(next)
+        _cycle_slot(1)
+    elif event.is_action_pressed("weapon_prev"):
+        _cycle_slot(-1)
     elif event.is_action_pressed("throw_flash"):
         _throw("flash")
     elif event.is_action_pressed("throw_frag"):
@@ -340,6 +340,23 @@ func _try_shoot() -> void:
 # ============================================================
 #  切枪
 # ============================================================
+
+## 滚轮/换枪键的循环（weapon_next/weapon_prev）：只在启用槽位之间轮转——
+## 恐怖模式未授予的枪不挡循环（否则从手枪滚滚轮被禁用的步枪槽卡死）。
+## 旧口径逐字保留的部分：看不见的刀槽（director 无槽 3）不进循环；
+## 全部槽位禁用（无枪期）原地不动。主线全开时与旧版轮转结果一致。
+func _cycle_slot(dir: int) -> void:
+    if weapons.is_empty():
+        return
+    var count := weapons.size()
+    for step in range(1, count + 1):
+        var idx := wrapi(current_index + dir * step, 0, count)
+        if idx == 3 and (director == null or not director.has_slot(3)):
+            continue
+        if _kind_enabled(weapons[idx]):
+            _switch_to(idx)
+            return
+
 
 func _switch_to(index: int) -> void:
     if throwing or index == current_index or index < 0 or index >= weapons.size():
