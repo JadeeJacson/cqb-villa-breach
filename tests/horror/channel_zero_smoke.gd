@@ -627,6 +627,25 @@ func _ready() -> void:
 		and mode.director.has_fired("ev_c3_server") and mode.get("_consumed_interact").has("power_f3_main")
 	check("m5_caught_rollback_keeps_events_consistent", f3_live and f3_rolled and f3_redone,
 		{"live": f3_live, "rolled": f3_rolled, "redone": f3_redone})
+	# ⑩ 表现力轮（M5）：雪花屏面/纸张/监控馈源/枪械展示/假镜——结构契约，
+	#    观感走实拍验收。监控口径钉死：4 路馈源 + 阴影图归零（低清灰白无阴影）。
+	var pres: Dictionary = mode.presentation_state()
+	var read_count := 0
+	for row in mode.get("_interactables"):
+		if row is Dictionary and String(row.get("kind", "")) == "read":
+			read_count += 1
+	mode.activate_interactable({"id": "paper_guard_log", "kind": "read", "label": "值班日志", "doc": "guard_log"})
+	var paper_opened: bool = bool(mode.presentation_state().get("paper_open", false))
+	mode._close_paper()
+	var pres2: Dictionary = mode.presentation_state()
+	check("m5_presentation_screens_papers_cctv_guns",
+		int(pres.get("screen_quads", 0)) >= 10 and int(pres.get("papers", 0)) >= 10
+		and read_count >= 10 and paper_opened and not bool(pres2.get("paper_open", true))
+		and int(pres.get("feeds", 0)) == 4 and int(pres.get("feed_quads", 0)) == 5
+		and int(pres.get("feed_shadow_atlas", -1)) == 0
+		and int(pres.get("gun_displays", 0)) == 2 and int(pres.get("gun_visible", 0)) == 2
+		and mode.mirror_mesh_count() >= 3,
+		{"pres": pres, "read_count": read_count, "paper_opened": paper_opened})
 
 	# ---------- 收尾 ----------
 	var failures := checks.filter(func(x): return not x.ok).size()

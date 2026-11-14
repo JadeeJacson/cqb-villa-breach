@@ -3,7 +3,9 @@ extends Node3D
 ## 接上进程（HorrorProgression）/屏幕（HorrorScreens）/导演（HorrorDirector）三件套，
 ## 按玩家所在房间驱动 enter_room 事件。玩法真值在数据与三件套里，本脚本只做场景接线。
 const Builder = preload("res://scripts/world/site/tv_station_mission_builder.gd")
+const GunKit = preload("res://scripts/weapons/gun_kit.gd")
 const DATA_PATH := "res://data/horror/channel_zero.json"
+const DOC_PATH := "res://data/horror/documents.json"
 const LEVEL_PATH := "res://data/levels/tv_station/tv_station.level.json"
 const LIGHT_FACTORS := {"normal": 1.0, "blackout": 0.05, "broadcast": 0.4}
 ## 灯具摆件种类（与 tv_station_mission_builder.LIGHT_FIXTURES 同表）：这些摆件的
@@ -128,6 +130,20 @@ var _equip_rows: Array = []
 var _torch: HorrorFlashlightHand
 ## 房间门牌（M5 补丁二）：门洞旁的房名牌（room_plaques.gd），玩家靠它认门。
 var _plaques: Array = []
+## 表现力轮（M5）：屏幕雪花面 / 纸张 / 监控馈源 / 枪械展示 / 假镜面。
+var _screen_fx: Array = []          # [{mat, room, screen, last_state}]
+var _papers: Array = []             # [{id, doc, node, label}]
+var _paper_textures: Dictionary = {}
+var _paper_title_text: Dictionary = {}
+var _paper_open: bool = false
+var _paper_dim: ColorRect
+var _paper_rect: TextureRect
+var _paper_title: Label
+var _paper_hint: Label
+var _feeds: Array = []              # HorrorCctvFeed（走廊×3 + 大厅）
+var _feed_quads: Array = []         # [{mat, feed_idx}]
+var _gun_displays: Dictionary = {}  # id → {node, pickup_id}
+var _mirror_glass_mat: StandardMaterial3D
 
 func _ready() -> void:
 	_setup()
@@ -165,7 +181,11 @@ func _setup() -> void:
 	_setup_mirrors()
 	_setup_hero_cards()
 	_setup_plaques()
+	_setup_screen_fx()
+	_setup_cctv()
+	_setup_gun_displays()
 	_setup_ui()
+	await _setup_papers()
 	# 存档恢复（M3）：只有主菜单立过「继续」一次性意图时才读盘恢复；
 	# 直接跑场景/测试一律新开局，不被旧存档污染。
 	var restored := false
@@ -311,6 +331,9 @@ func _apply_static_strength() -> void:
 		stalker.fx_static_scale = static_fx_scale()
 	if _mirror_mat != null:
 		_mirror_mat.emission_energy_multiplier = 0.8 * static_fx_scale()
+	# 雪花量跟无障碍档：清 last_state 让屏幕面按新档重落 uniform。
+	for row in _screen_fx:
+		row["last_state"] = ""
 
 
 # ============================================================
@@ -613,6 +636,9 @@ func _physics_process(delta: float) -> void:
 	_update_interact_prompt()
 	_update_guide()
 	_update_equipment_card()
+	_update_screen_fx()
+	_update_cctv()
+	_update_gun_displays()
 	update_hero_cards()
 	if no_herald_mode:
 		_poll_no_herald(delta)
@@ -1201,6 +1227,298 @@ func plaque_info() -> Array:
 
 
 # ============================================================
+#  表现力轮（M5）：屏幕雪花面 / 纸张 / 监控馈源 / 枪械展示 / 假镜面。
+#  口径：全部程序化（shader/渲染到纹理/GunKit 拼枪），不引外部素材；
+#  屏幕静电只出现在屏面（设计第 6 节红线）。
+# ============================================================
+
+## 屏面/镜面贴脸四边形定位（_build_mirror_quad 同口径）：取摆件网格 AABB
+## 朝房间中心的一面，返回本地坐标面位 + 偏航 + 尺寸。
+func _face_frame(prop: Node3D) -> Dictionary:
+	var visual: MeshInstance3D = null
+	for child in prop.get_children():
+		if child is MeshInstance3D and child.mesh != null:
+			visual = child
+			break
+	if visual == null:
+		return {}
+	var aabb := visual.get_aabb()
+	var center := aabb.get_center()
+	var half_depth := aabb.size.z * 0.5 + 0.012
+	var target := _room_center(String(prop.get_meta(&"site_room", "")))
+	if not target.is_finite():
+		target = prop.global_position
+	var fwd: Vector3 = prop.to_global(center + Vector3(0, 0, half_depth))
+	var back: Vector3 = prop.to_global(center + Vector3(0, 0, -half_depth))
+	var local_z := half_depth
+	var yaw := 0.0
+	if back.distance_to(target) < fwd.distance_to(target):
+		local_z = -half_depth
+		yaw = PI
+	return {"local": center + Vector3(0, 0, local_z), "yaw": yaw,
+		"size": Vector2(aabb.size.x, aabb.size.y)}
+
+
+func _screen_face_quad(prop: Node3D, scale: float) -> MeshInstance3D:
+	var f := _face_frame(prop)
+	if f.is_empty():
+		return null
+	var sz: Vector2 = f["size"]
+	var quad := MeshInstance3D.new()
+	var qm := QuadMesh.new()
+	qm.size = Vector2(sz.x * scale, sz.y * scale)
+	quad.mesh = qm
+	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	quad.position = f["local"]
+	quad.rotation.y = float(f["yaw"])
+	prop.add_child(quad)
+	return quad
+
+
+## ① 雪花屏面：全部 monitor/monitor_wall/led_wall 实体屏贴脸一张
+## screen_fx 面（状态表 off/static/programme/rec → 雪花量/色调）。
+## cctv_wall 不在此列（它是监控墙，走 ③ 的真馈源）。
+func _setup_screen_fx() -> void:
+	var state: Dictionary = Builder.state(self)
+	var level: Object = state.get("level", null)
+	if level == null or level.get("props_builder") == null or level.get("props_data") == null:
+		return
+	var room_screen: Dictionary = {}
+	for s in _data.get("screens", []):
+		if s is Dictionary:
+			room_screen[String(s.get("room", ""))] = String(s.get("id", ""))
+	var by_id: Dictionary = level.props_builder.by_id
+	for rec in level.props_data.get("props", []):
+		if not (rec is Dictionary):
+			continue
+		var kind := String(rec.get("kind", ""))
+		if kind not in ["monitor", "monitor_wall", "led_wall_curved"]:
+			continue
+		# 保安值班室那台监视器吃真馈源（_setup_cctv），不再叠雪花面——两面同位会 z-fight。
+		if String(rec.get("id", "")) == "guard.monitor1":
+			continue
+		var room := String(rec.get("room", ""))
+		if not room_screen.has(room):
+			continue
+		var node: Node = by_id.get(String(rec.get("id", "")), null)
+		if node == null or not (node is Node3D):
+			continue
+		var quad := _screen_face_quad(node as Node3D, 0.92)
+		if quad == null:
+			continue
+		var mat := HorrorScreenFx.material(static_fx_scale())
+		quad.material_override = mat
+		_screen_fx.append({"mat": mat, "room": room, "screen": room_screen[room], "last_state": ""})
+	print("[CHANNELZERO] screen_fx quads=", _screen_fx.size())
+
+
+func _update_screen_fx() -> void:
+	if screens == null:
+		return
+	var scale := static_fx_scale()
+	for row in _screen_fx:
+		var st := screens.screen_state(String(row["screen"]))
+		if st == String(row["last_state"]):
+			continue
+		row["last_state"] = st
+		HorrorScreenFx.apply_state(row["mat"], st, scale)
+
+
+## ③ 监控馈源（低清 160×90 灰白、阴影图归零、cull 只留结构+角色）：
+## 走廊×3 + 大厅共 4 路真画面，2×2 挂保安室监控墙；保安值班室监视器给
+## 大厅一路。激活门控=玩家在一层（离层 UPDATE_DISABLED 整台停渲）。
+func _setup_cctv() -> void:
+	var state: Dictionary = Builder.state(self)
+	var level: Object = state.get("level", null)
+	if level == null or level.get("props_builder") == null:
+		return
+	var world := get_world_3d()
+	var specs := [
+		[Vector3(12.5, 2.7, 13.75), Vector3(30.0, 2.2, 13.75)],   # 1F 走廊·东望
+		[Vector3(12.5, 6.1, 13.75), Vector3(30.0, 5.6, 13.75)],   # 2F 走廊·东望
+		[Vector3(12.5, 9.5, 13.75), Vector3(30.0, 9.0, 13.75)],   # 3F 走廊·东望
+		[Vector3(1.8, 2.7, 21.2), Vector3(9.5, 1.6, 13.2)],       # 大厅·看前台/安检口
+	]
+	for spec in specs:
+		var feed := HorrorCctvFeed.new()
+		feed.setup(world, spec[0], spec[1])
+		add_child(feed.viewport)
+		_feeds.append(feed)
+	var by_id: Dictionary = level.props_builder.by_id
+	var wall: Node3D = by_id.get("security.cctv_wall1", null)
+	if wall != null:
+		_build_feed_grid(wall, [0, 1, 2, 3])
+	var mon: Node3D = by_id.get("guard.monitor1", null)
+	if mon != null:
+		var quad := _screen_face_quad(mon, 0.92)
+		if quad != null:
+			var mat := HorrorScreenFx.material(static_fx_scale())
+			HorrorScreenFx.apply_feed(mat, _feeds[3].texture(), static_fx_scale())
+			quad.material_override = mat
+			_feed_quads.append({"mat": mat, "feed_idx": 3})
+	print("[CHANNELZERO] cctv feeds=", _feeds.size(), " quads=", _feed_quads.size())
+
+
+## 监控墙 2×2 馈源网格：贴脸面位上摆 cols×rows 张子面，每面一路馈源。
+func _build_feed_grid(prop: Node3D, feed_idx: Array) -> void:
+	var f := _face_frame(prop)
+	if f.is_empty():
+		return
+	var holder := Node3D.new()
+	holder.position = f["local"]
+	holder.rotation.y = float(f["yaw"])
+	prop.add_child(holder)
+	var sz: Vector2 = f["size"]
+	var gap := 0.012
+	var w := sz.x * 0.94
+	var h := sz.y * 0.94
+	for i in feed_idx.size():
+		var col := i % 2
+		var row := i >> 1
+		var mat := HorrorScreenFx.material(static_fx_scale())
+		var fi := int(feed_idx[i])
+		if fi >= 0 and fi < _feeds.size():
+			HorrorScreenFx.apply_feed(mat, _feeds[fi].texture(), static_fx_scale())
+		var quad := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = Vector2(w * 0.5 - gap, h * 0.5 - gap)
+		qm.material = mat
+		quad.mesh = qm
+		quad.position = Vector3((float(col) - 0.5) * (w * 0.5 + gap), (0.5 - float(row)) * (h * 0.5 + gap), 0.001)
+		quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		holder.add_child(quad)
+		_feed_quads.append({"mat": mat, "feed_idx": fi})
+
+
+func _update_cctv() -> void:
+	if _feeds.is_empty() or player == null or not is_instance_valid(player):
+		return
+	var want: bool = player.global_position.y < 2.0   # 玩家在一层（监控墙所在层）
+	for feed in _feeds:
+		feed.set_active(want)
+
+
+## ④ 枪械展示：P17/M870 世界态模型摆在保安室拾取点桌上（GunKit 主线同款
+## 程序化拼枪，不引外部素材）；拾取（interact 点被消费）后收枪。
+func _setup_gun_displays() -> void:
+	var specs := [
+		["p17", "pistol", Vector3(19.0, 1.07, 18.5), -18.0],
+		["m870", "shotgun", Vector3(20.5, 1.07, 20.0), 12.0],
+	]
+	for spec in specs:
+		var root := Node3D.new()
+		root.name = "GunDisplay_" + String(spec[0])
+		GunKit.build(String(spec[1]), root)
+		root.position = spec[2]
+		# 侧躺桌面：滚转 -90° 把枪放倒（枪口仍水平），再按 yaw 摆点自然偏角
+		root.rotation_degrees = Vector3(0.0, float(spec[3]), -90.0)
+		add_child(root)
+		_gun_displays[String(spec[0])] = {"node": root, "pickup_id": String(spec[0])}
+	print("[CHANNELZERO] gun displays=", _gun_displays.size())
+
+
+func _update_gun_displays() -> void:
+	for row in _gun_displays.values():
+		var node: Node3D = row["node"]
+		if is_instance_valid(node):
+			node.visible = not _consumed_interact.has(String(row["pickup_id"]))
+
+
+## ② 纸张：documents.json 的文档渲染到纹理（每份一张，运行时零开销），
+## 按 papers 表摆桌面/地面薄面；全部注册成 kind=read 交互点（F 全屏读、
+## 不消费可反复读）。阅读面板在 _setup_ui 建。
+func _setup_papers() -> void:
+	var docs := _load_json(DOC_PATH)
+	var by_doc: Dictionary = {}
+	for d in docs.get("docs", []):
+		if d is Dictionary:
+			by_doc[String(d.get("id", ""))] = d
+	var maker := HorrorPaperTex.new()
+	for rec in docs.get("papers", []):
+		if not (rec is Dictionary):
+			continue
+		var doc_id := String(rec.get("doc", ""))
+		var doc: Dictionary = by_doc.get(doc_id, {})
+		if doc.is_empty():
+			continue
+		if not _paper_textures.has(doc_id):
+			var tex: Texture2D = await maker.make(self, String(doc.get("title", "")), String(doc.get("body", "")))
+			_paper_textures[doc_id] = tex
+			_paper_title_text[doc_id] = String(doc.get("title", ""))
+		var paper_tex: Texture2D = _paper_textures[doc_id]
+		if paper_tex == null:
+			continue
+		var p: Array = rec.get("pos", [])
+		if p.size() != 3:
+			continue
+		var quad := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = Vector2(0.30, 0.42)
+		var mat := StandardMaterial3D.new()
+		mat.albedo_texture = paper_tex
+		mat.roughness = 0.92
+		mat.emission_enabled = true
+		mat.emission = Color(0.9, 0.88, 0.8)
+		mat.emission_texture = paper_tex
+		mat.emission_energy_multiplier = 0.12
+		qm.material = mat
+		quad.mesh = qm
+		quad.position = Vector3(float(p[0]), float(p[1]), float(p[2]))
+		quad.rotation_degrees = Vector3(-90.0 + float(rec.get("tilt_deg", 0.0)), float(rec.get("yaw_deg", 0.0)), 0.0)
+		quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(quad)
+		_papers.append({"id": String(rec.get("id", "")), "doc": doc_id, "node": quad})
+		_interactables.append({
+			"id": String(rec.get("id", "")), "kind": "read", "label": String(doc.get("title", "纸张")),
+			"pos": [float(p[0]), float(p[1]), float(p[2])], "room": String(rec.get("room", "")), "doc": doc_id,
+		})
+	print("[CHANNELZERO] papers=", _papers.size())
+
+
+func _open_paper(doc_id: String) -> void:
+	if _paper_rect == null or not _paper_textures.has(doc_id):
+		return
+	_paper_rect.texture = _paper_textures[doc_id]
+	if _paper_title != null:
+		_paper_title.text = String(_paper_title_text.get(doc_id, ""))
+	_paper_open = true
+	_set_paper_visible(true)
+
+
+func _close_paper() -> void:
+	_paper_open = false
+	_set_paper_visible(false)
+
+
+func _set_paper_visible(on: bool) -> void:
+	for node in [_paper_dim, _paper_rect, _paper_title, _paper_hint]:
+		if node != null:
+			node.visible = on
+
+
+## 表现力状态（测试直读）：屏幕面/纸张/馈源/枪模/阅读面板的关键计数与状态。
+func presentation_state() -> Dictionary:
+	var active := 0
+	for feed in _feeds:
+		if feed.active:
+			active += 1
+	var atlas := -1
+	if not _feeds.is_empty() and _feeds[0].viewport != null:
+		atlas = _feeds[0].viewport.positional_shadow_atlas_size
+	var gun_visible := 0
+	for row in _gun_displays.values():
+		if is_instance_valid(row["node"]) and (row["node"] as Node3D).visible:
+			gun_visible += 1
+	return {
+		"screen_quads": _screen_fx.size(), "papers": _papers.size(),
+		"feeds": _feeds.size(), "feed_quads": _feed_quads.size(),
+		"feeds_active": active, "feed_shadow_atlas": atlas,
+		"gun_displays": _gun_displays.size(), "gun_visible": gun_visible,
+		"paper_open": _paper_open,
+	}
+
+
+# ============================================================
 #  UI（M2 最小 + M5 收口）：字幕条 + 交互提示 + 抓获静电全屏占位 +
 #  节目单引导卡 + 值班装备卡。全部代码建，不动主线 HUD。
 #  层级契约（M5）：HorrorUI 的 layer=6 —— 视图枪渲染在 CanvasLayer 5
@@ -1246,7 +1564,50 @@ func _setup_ui() -> void:
 	layer.add_child(_prompt_label)
 	_build_guide_card(layer)
 	_build_equip_card(layer)
+	_build_paper_reader(layer)
 	_build_overlay(layer)
+
+
+## 阅读面板（表现力轮②）：全屏纸样 + 标题 + 收起提示；任意键收起。
+func _build_paper_reader(layer: CanvasLayer) -> void:
+	_paper_dim = ColorRect.new()
+	_paper_dim.color = Color(0.02, 0.02, 0.03, 0.88)
+	_paper_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_paper_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_paper_dim.visible = false
+	layer.add_child(_paper_dim)
+	_paper_rect = TextureRect.new()
+	_paper_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_paper_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_paper_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_paper_rect.offset_left = 240.0
+	_paper_rect.offset_right = -240.0
+	_paper_rect.offset_top = 28.0
+	_paper_rect.offset_bottom = -28.0
+	_paper_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_paper_rect.visible = false
+	layer.add_child(_paper_rect)
+	_paper_title = Label.new()
+	_paper_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_paper_title.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	_paper_title.offset_top = 8.0
+	_paper_title.offset_bottom = 34.0
+	_paper_title.add_theme_font_size_override("font_size", 15)
+	_paper_title.add_theme_color_override("font_color", Color(0.75, 0.72, 0.62))
+	_outline_label(_paper_title, 3)
+	_paper_title.visible = false
+	layer.add_child(_paper_title)
+	_paper_hint = Label.new()
+	_paper_hint.text = "按任意键收起"
+	_paper_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_paper_hint.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_paper_hint.offset_top = -32.0
+	_paper_hint.offset_bottom = -10.0
+	_paper_hint.add_theme_font_size_override("font_size", 12)
+	_paper_hint.add_theme_color_override("font_color", Color(0.55, 0.58, 0.62))
+	_outline_label(_paper_hint, 3)
+	_paper_hint.visible = false
+	layer.add_child(_paper_hint)
 
 
 ## 文字描边：字幕/提示压在视图枪（层 5）上必须能读——暗描边比底板更不抢氛围。
@@ -1648,6 +2009,12 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not level_ready:
 		return
+	if _paper_open:
+		# 阅读面板吃掉一切按键（含 Esc——先收纸再谈回菜单）。
+		if event is InputEventKey and event.pressed and not event.echo:
+			_close_paper()
+			get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("ui_cancel"):
 		return_to_menu()
 		get_viewport().set_input_as_handled()
@@ -1706,7 +2073,8 @@ func _update_interact_prompt() -> void:
 	if _aimed_now.is_empty():
 		prompt_text = ""
 	else:
-		var verb := "拿取" if String(_aimed_now.get("kind", "")) == "pickup" else "互动"
+		var kind := String(_aimed_now.get("kind", ""))
+		var verb := "拿取" if kind == "pickup" else ("阅读" if kind == "read" else "互动")
 		prompt_text = "[F] %s · %s" % [verb, String(_aimed_now.get("label", ""))]
 	prompt_visible = prompt_text != ""
 	if _prompt_label != null:
@@ -1718,10 +2086,14 @@ func activate_interactable(row: Dictionary) -> void:
 	var id := String(row.get("id", ""))
 	if id == "" or _consumed_interact.has(id):
 		return
-	_consumed_interact[id] = true
 	_aimed_now = {}
 	prompt_text = ""
 	prompt_visible = false
+	if String(row.get("kind", "")) == "read":
+		# 阅读不消费：纸留在桌上，可反复读（消费位只给一次性交互/拾取）。
+		_open_paper(String(row.get("doc", "")))
+		return
+	_consumed_interact[id] = true
 	if String(row.get("kind", "")) == "pickup":
 		# gives/amount（M3 弹药点位）：点位 id 唯一（账面定位），实际入账的
 		# 资源键与发数在行里分开写；无 gives 时按点位 id 本身入账（磁带/武器）。
@@ -2003,6 +2375,13 @@ func _setup_mirrors() -> void:
 	_mirror_mat.emission = Color(0.75, 0.8, 0.85)
 	_mirror_mat.emission_texture = _mirror_mat.albedo_texture
 	_mirror_mat.emission_energy_multiplier = 0.8  # 1.4 首拍实测整面过曝成白块，压回噪点可读档
+	# 假镜面（M5 表现力轮⑤）：贴脸 quad 常驻高反射玻璃面（金属 1.0/粗糙 0.05，
+	# 吃房间 ReflectionProbe 的环境反射——Godot 无内置 SSR，探针是黑暗场景里
+	# 最像镜子的便宜做法）；镜面人影事件换 _mirror_mat，散场换回玻璃。
+	_mirror_glass_mat = StandardMaterial3D.new()
+	_mirror_glass_mat.albedo_color = Color(0.045, 0.055, 0.065)
+	_mirror_glass_mat.metallic = 1.0
+	_mirror_glass_mat.roughness = 0.05
 	var state: Dictionary = Builder.state(self)
 	var level: Object = state.get("level", null)
 	if level == null or level.get("props_builder") == null or level.get("props_data") == null:
@@ -2015,6 +2394,12 @@ func _setup_mirrors() -> void:
 		if node != null:
 			_collect_mirror_meshes(node)
 			_build_mirror_quad(node as Node3D)
+	# 化妆间反射探针（UPDATE_ONCE 静态捕捉一次）：镜面玻璃的反射源。
+	var probe := ReflectionProbe.new()
+	probe.size = Vector3(11.5, 3.2, 8.0)
+	probe.position = Vector3(15.5, 8.3, 8.75)
+	probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	add_child(probe)
 
 
 ## 镜面覆盖四边形（M4 审图后加）：摆件网格是图集 UV，自有贴图只采样
@@ -2037,7 +2422,6 @@ func _build_mirror_quad(prop: Node3D) -> void:
 	var qm := QuadMesh.new()
 	qm.size = Vector2(aabb.size.x * 0.94, aabb.size.y * 0.94)
 	quad.mesh = qm
-	quad.material_override = _mirror_mat
 	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var center := aabb.get_center()
 	var half_depth := aabb.size.z * 0.5 + 0.012
@@ -2052,7 +2436,8 @@ func _build_mirror_quad(prop: Node3D) -> void:
 	quad.position = local_center
 	if face_sign < 0.0:
 		quad.rotation.y = PI
-	quad.visible = false
+	quad.material_override = _mirror_glass_mat
+	quad.visible = true
 	prop.add_child(quad)
 	_mirror_quads.append(quad)
 
@@ -2077,6 +2462,7 @@ func show_mirror_figure() -> void:
 			mi.set_surface_override_material(s, _mirror_mat)
 	for quad in _mirror_quads:
 		if is_instance_valid(quad):
+			quad.material_override = _mirror_mat
 			quad.visible = true
 	mirror_figure_on = true
 	_mirror_timer = 2.5
@@ -2091,5 +2477,6 @@ func _restore_mirrors() -> void:
 			mi.set_surface_override_material(s, null)
 	for quad in _mirror_quads:
 		if is_instance_valid(quad):
-			quad.visible = false
+			quad.material_override = _mirror_glass_mat
+			quad.visible = true
 	mirror_figure_on = false
