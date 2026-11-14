@@ -62,6 +62,7 @@ func _check_kc() -> void:
     game.rules.tick(0.05)
     check(int(game.scores[0]) == int(before[0]) + 1, "enemy tag pickup confirms the kill")
     check(game.rules.tags.is_empty(), "confirmed tag is consumed")
+    check(String(game.feed[-1].kind) == "确认", "confirmed pickup words the feed")
     # 友拾＝deny：橙队死者掉的牌被橙队捡走，不加分
     var enemy2: Node3D = game.roster[7].actor
     enemy2.spawn_protection = 0.0
@@ -73,6 +74,7 @@ func _check_kc() -> void:
     var before_deny: Array = game.scores.duplicate()
     game.rules.tick(0.05)
     check(game.scores == before_deny and game.rules.tags.is_empty(), "friendly pickup denies without score")
+    check(String(game.feed[-1].kind) == "没收", "deny pickup words the feed")
     game.free()
     await wait_frames(2)
 

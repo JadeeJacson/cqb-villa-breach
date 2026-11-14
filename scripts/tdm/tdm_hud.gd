@@ -261,7 +261,10 @@ func _update_feed() -> void:
         (row["victim"] as Label).text = _one_line(String(entry.get("victim", "")))
         (row["victim"] as Label).add_theme_color_override("font_color", _team_color(1 - team))
         var pen := bool(entry.get("pen", false))
-        (row["kind"] as Label).text = ("穿透" if pen else "") + (("爆头" if head else "击杀") if team in [0, 1] else "阵亡")
+        var kind_text := String(entry.get("kind", ""))
+        if kind_text.is_empty():
+            kind_text = ("爆头" if head else "击杀") if team in [0, 1] else "阵亡"
+        (row["kind"] as Label).text = ("穿透" if pen else "") + kind_text
         (row["kind"] as Label).add_theme_color_override("font_color", Ui.GOLD if head else Ui.MUTED)
 
 

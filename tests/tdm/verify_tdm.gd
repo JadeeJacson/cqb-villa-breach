@@ -207,6 +207,35 @@ func run() -> void:
     game.hud.set_scoreboard(true)
     check(game.get_snapshot().roster[0].player, "scoreboard identifies human")
     check(settings == [GameState.mission, GameState.op, GameState.difficulty, GameState.with_buddy], "match leaves original configuration intact")
+
+    # === P2 起步件：连杀奖励三档（每条命每档一次，死亡清账）===
+    game.phase = "running"
+    game._streak_awards.clear()
+    game._player_streak = 3
+    game._award_streak()
+    check(game._streak_awards.has(3) and game._uav_left > 0.0, "3-streak arms the recon sweep")
+    var marked := 0
+    for row in game.roster:
+        var actor = row.actor
+        if is_instance_valid(actor) and not actor is Player and int(row.team) == 1:
+            for c in actor.get_children():
+                if c.name == "UavMark":
+                    marked += 1
+    check(marked >= 3, "recon marks the enemy team")
+    game.player.weapon_mgr.current().ammo_in_mag = 0
+    game._player_streak = 5
+    game._award_streak()
+    check(game._streak_awards.has(5) and game.player.weapon_mgr.current().ammo_in_mag > 0,
+        "resupply refills the player")
+    game._player_streak = 7
+    game._award_streak()
+    check(game._streak_awards.has(7) and game._artillery_left > 0.0,
+        "artillery warns for 3s before it hits")
+    game._award_streak()
+    check(game._streak_awards.size() == 3, "each tier fires once per life")
+    game.player.spawn_protection = 0.0
+    game.damage_actor(game.player, 1000.0, game.roster[6].actor, false, Vector3.ZERO)
+    check(game._streak_awards.is_empty(), "death clears the streak ledger")
     print("TDM_SCORE_BEFORE_END_TEST ", stale_score)
     complete()
 

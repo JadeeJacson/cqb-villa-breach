@@ -34,6 +34,7 @@ var _last_position := Vector3.ZERO
 var _step_distance := 0.0
 var _exclude: Array[RID] = []
 var _corpse_id := -1
+var _hold_long := false
 var _gun_id := "ak"
 var _reaction_scale := 1.0
 var _spread_scale := 1.0
@@ -284,7 +285,12 @@ func _choose_goal() -> void:
         var mode := String(match_controller.rules.mode) if match_controller.rules != null else "tdm"
         if mode == "hardpoint" and _rng.randf() < 0.5:
             var zone: Vector3 = match_controller.rules.zone_status().center
-            candidate = zone if global_position.distance_to(zone) > 2.2                 else global_position + Vector3(_rng.randf_range(-0.8, 0.8), 0.0, _rng.randf_range(-0.8, 0.8))
+            if global_position.distance_to(zone) > 2.2:
+                candidate = zone
+            else:
+                # 点内架枪：贴点边定驻位、拉长目标周期——不是绕圈巡逻。
+                candidate = zone + Vector3(_rng.randf_range(-2.2, 2.2), 0.0, _rng.randf_range(-2.2, 2.2))
+                _hold_long = true
         elif mode == "kc" and _rng.randf() < 0.5:
             var tag: Vector3 = match_controller.rules.nearest_tag(global_position)
             if tag.is_finite() and global_position.distance_to(tag) < 28.0:
@@ -299,7 +305,8 @@ func _choose_goal() -> void:
             candidate = _route[_route_index]
     _goal = NavigationServer3D.map_get_closest_point(_nav.get_navigation_map(), candidate)
     _nav.target_position = _goal
-    _goal_clock = _rng.randf_range(0.9, 1.6)
+    _goal_clock = _rng.randf_range(2.4, 4.2) if _hold_long else _rng.randf_range(0.9, 1.6)
+    _hold_long = false
 
 
 func _try_fire() -> void:

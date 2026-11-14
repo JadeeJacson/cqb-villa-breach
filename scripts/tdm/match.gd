@@ -43,6 +43,14 @@ var _best_streak := 0
 var _multikill := 0
 var _multikill_left := 0.0
 var announcements: Array[String] = []
+## 连杀奖励（P2 起步件，CoD 式三档）：3=侦察扫描(6s 敌显形) 5=补给空投(全队补弹)
+## 7=区域炮击(3s 警告后轰敌群)。每条命每档只发一次，死亡清账。
+var _streak_awards: Dictionary = {}
+var _uav_left := 0.0
+var _uav_marks: Array = []
+var _artillery_left := 0.0
+var _artillery_target := Vector3.ZERO
+var _artillery_fx: Node3D
 ## 相机模式（P0 killcam + P1 观战）：player / death / free。
 var camera_mode := "player"
 var spectate: Node3D
@@ -128,6 +136,17 @@ func _physics_process(delta: float) -> void:
         if _multikill_left <= 0.0:
             _multikill = 0
     rules.tick(delta)
+    if _uav_left > 0.0:
+        _uav_left = maxf(0.0, _uav_left - delta)
+        if _uav_left <= 0.0:
+            while not _uav_marks.is_empty():
+                var mark: Node = _uav_marks.pop_back()
+                if is_instance_valid(mark):
+                    mark.queue_free()
+    if _artillery_left > 0.0:
+        _artillery_left = maxf(0.0, _artillery_left - delta)
+        if _artillery_left <= 0.0:
+            _artillery_blast()
     if spectate != null:
         spectate.step(delta)
     for i in range(_pings.size() - 1, -1, -1):
@@ -302,6 +321,7 @@ func _eliminate(victim: Node3D, attacker: Node3D, head: bool, from_pos: Vector3,
     if int(victim.slot_id) == 0:
         _player_streak = 0
         _multikill = 0
+        _streak_awards.clear()
         var killer_name := str(roster[int(attacker.slot_id)].name) if _registered(attacker) else "环境"
         hud.show_death_info(killer_name, head, bool(impact.get("penetrated", false)))
         _start_death_cam(victim.global_position, attacker if is_instance_valid(attacker) else null)
@@ -316,6 +336,7 @@ func _eliminate(victim: Node3D, attacker: Node3D, head: bool, from_pos: Vector3,
         if int(attacker.slot_id) == 0:
             _player_streak += 1
             _best_streak = maxi(_best_streak, _player_streak)
+            _award_streak()
             _multikill += 1
             _multikill_left = 4.0
             _announce_multikill()
@@ -360,6 +381,121 @@ func back_to_menu() -> void:
     get_tree().paused = false
     GameState.auto_start = false
     LoadingGate.transition("res://scenes/main.tscn", "返回行动菜单")
+
+
+## 连杀发奖：每条命每档一次。3=侦察 5=补给 7=炮击。
+func _award_streak() -> void:
+    var tier := 7 if _player_streak >= 7 else 5 if _player_streak >= 5 else 3 if _player_streak >= 3 else 0
+    if tier == 0 or _streak_awards.has(tier):
+        return
+    _streak_awards[tier] = true
+    match tier:
+        3:
+            _streak_uav()
+        5:
+            _streak_airdrop()
+        7:
+            _streak_artillery()
+
+
+## 侦察扫描：6s 内全部敌方头上顶标记（no_depth_test 穿墙可见）。
+func _streak_uav() -> void:
+    _uav_left = 6.0
+    for row in roster:
+        var actor = row.actor
+        if not is_instance_valid(actor) or actor is Player or actor.is_dead:
+            continue
+        if int(row.team) == 0:
+            continue
+        var mark := Label3D.new()
+        mark.name = "UavMark"
+        mark.text = "敌"
+        mark.font_size = 40
+        mark.pixel_size = 0.008
+        mark.position.y = 2.3
+        mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+        mark.no_depth_test = true
+        mark.modulate = Color("ff5a4a")
+        actor.add_child(mark)
+        _uav_marks.append(mark)
+    _announce("侦察扫描开启", 3)
+    AudioManager.play_2d("buddy_ack", -4.0, 1.25)
+
+
+## 补给空投：玩家与蓝队 bot 全部弹药补齐。
+func _streak_airdrop() -> void:
+    if is_instance_valid(player) and player.weapon_mgr != null:
+        for w in player.weapon_mgr.weapons:
+            if w != null and w.data != null:
+                w.ammo_in_mag = w.data.mag_size
+                w.mags.clear()
+                for i in 3:
+                    w.mags.append(w.data.mag_size)
+    for row in roster:
+        var actor = row.actor
+        if is_instance_valid(actor) and not actor is Player and int(row.team) == 0                 and not actor.is_dead and actor._weapon != null:
+            actor._ammo = actor._weapon.mag_size
+    _announce("补给空投", 5)
+    AudioManager.play_2d("buddy_ack", -4.0, 1.4)
+
+
+## 区域炮击：锁定敌群质心，3s 红圈警告后轰 7m 半径（80 伤，计玩家击杀）。
+func _streak_artillery() -> void:
+    var center := Vector3.ZERO
+    var count := 0
+    for row in roster:
+        var actor = row.actor
+        if is_instance_valid(actor) and not actor is Player and not actor.is_dead                 and int(row.team) != 0:
+            center += actor.global_position
+            count += 1
+    if count == 0:
+        return
+    _artillery_target = center / float(count)
+    _artillery_left = 3.0
+    _artillery_fx = Node3D.new()
+    _artillery_fx.name = "炮击警报"
+    add_child(_artillery_fx)
+    _artillery_fx.position = _artillery_target
+    var disc := MeshInstance3D.new()
+    var cyl := CylinderMesh.new()
+    cyl.top_radius = 7.0
+    cyl.bottom_radius = 7.0
+    cyl.height = 0.05
+    disc.mesh = cyl
+    var mat := StandardMaterial3D.new()
+    mat.albedo_color = Color("e0402a")
+    mat.emission_enabled = true
+    mat.emission = Color("e0402a")
+    mat.emission_energy_multiplier = 1.2
+    mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    mat.albedo_color.a = 0.4
+    disc.material_override = mat
+    _artillery_fx.add_child(disc)
+    var tag := Label3D.new()
+    tag.text = "炮击警报"
+    tag.font_size = 56
+    tag.pixel_size = 0.01
+    tag.position.y = 2.4
+    tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    tag.no_depth_test = true
+    tag.modulate = Color("ffb0a0")
+    _artillery_fx.add_child(tag)
+    _announce("区域炮击", 7)
+    AudioManager.play_2d("buddy_engage", -4.0, 0.9)
+
+
+func _artillery_blast() -> void:
+    if is_instance_valid(_artillery_fx):
+        _artillery_fx.queue_free()
+        _artillery_fx = null
+    if phase != "running":
+        return
+    AudioManager.play_3d("explosion", _artillery_target, -6.0, 1.0, 120.0)
+    for row in roster:
+        var actor = row.actor
+        if is_instance_valid(actor) and not actor is Player and not actor.is_dead                 and int(row.team) != 0 and actor.global_position.distance_to(_artillery_target) <= 7.0:
+            damage_actor(actor, 80.0, player, false, _artillery_target, "torso",
+                {"position": actor.global_position + Vector3.UP, "direction": Vector3.DOWN})
 
 
 ## 多杀播报文案：2=双杀 3=三杀 4=四杀 5+=暴走。

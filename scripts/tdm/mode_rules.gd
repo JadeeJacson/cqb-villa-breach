@@ -157,7 +157,8 @@ func _spawn_tag(victim_slot: int, victim_team: int) -> void:
     tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     tag.modulate = Color("f0e2a0")
     holder.add_child(tag)
-    tags.append({"node": holder, "team": victim_team, "left": 20.0, "base_y": at.y, "spin": 0.0})
+    tags.append({"node": holder, "team": victim_team, "owner": str(row.name),
+        "left": 20.0, "base_y": at.y, "spin": 0.0})
 
 
 func _tick_tags(delta: float) -> void:
@@ -179,9 +180,15 @@ func _tick_tags(delta: float) -> void:
             if actor.global_position.distance_to(node.position) > 1.7:
                 continue
             var team := int(row.team)
-            if team != int(tag.team):
+            var confirmed := team != int(tag.team)
+            if confirmed:
                 host.scores[team] += 1   # 确认：敌方狗牌 +1
-            # 友拾＝deny（拿走对方确认机会），不加分。
+            # 友拾＝deny（拿走对方确认机会），不加分；播报给「确认/没收」词面。
+            host.feed.append({"killer": str(row.name), "victim": String(tag.owner),
+                "team": team if confirmed else -1, "head": false, "pen": false,
+                "kind": "确认" if confirmed else "没收"})
+            while host.feed.size() > 5:
+                host.feed.pop_front()
             taken = true
             break
         if taken or float(tag.left) <= 0.0:
