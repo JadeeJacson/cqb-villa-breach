@@ -26,7 +26,7 @@
 
 ## 门禁（2026-11-14 本机实测，全部 0 引擎错误）
 
-- 恐怖三套件：horror_smoke **49/0**（38 旧 + 11 新 M5 断言）、stalker_smoke 25/0、finale_smoke 23/0。
+- 恐怖三套件：horror_smoke **50/0**（38 旧 + 12 新 M5 断言）、stalker_smoke 25/0、finale_smoke 23/0。
 - 快速六件套：compile 147 + ui 37 + foundation 116 + mission_launch 57 + classroom 11 + tv_station 11 = 379/0。
 - 共享文件影响面：verify **842/0**、fps_state 218/0、fps_director 104/0、tdm 198/0。
 - 实拍验收：`_scratch/cz_ui_after2/` 四帧（字幕压枪/装备卡双枪/交互提示），场景化探针
@@ -42,12 +42,14 @@
    赋给 `VBoxContainer` 类型变量）时 `run()` 整个不执行且无报错，表现为「引擎挂死
    无输出」；`print` 还走 stdout 缓冲、进程被 timeout 杀掉即全丢。**探针一律场景化
    （.tscn 主场景 + Node 脚本）+ 进度走 printerr + 墙钟看门狗 + 完成看文件标记**。
-3. **抓获回滚既有缺口（本轮发现未修，待裁决）**：`apply_caught` 把 progression
-   回滚到存档点 achieved，但导演 `_fired` 不回滚、`_consumed_interact` 也不回滚——
+3. **抓获回滚既有缺口（`7096eebd` 已修）**：`apply_caught` 把 progression
+   回滚到存档点 achieved，但导演 `_fired` 与 `_consumed_interact` 原先不回滚——
    在「互动过关键节点（如合闸）→ 尚未走到下一个楼梯间存档点 → 被抓」的窗口里，
    该节点成就被回滚掉且事件永不重发，`ev_c1_follow` 的 requires 从此不可满足=
-   章节链卡死。修法涉及导演 fired 语义（或 caught 时补 enter_checkpoint+按盘面
-   achieved 反注销 fired），属结构改动，留给制作人拍板。
+   章节链卡死。修法=三态同点回卷：快照补全 fired+consumed（内存/磁盘同），
+   `HorrorDirector.restore_fired` 整体替换，apply_caught 两支走
+   `_rollback_event_state`；旧存档无 fired 键只回 consumed（下次落盘自愈）。
+   契约 `m5_caught_rollback_keeps_events_consistent`（激活→抓获→回卷→再激活）。
 
 ## 未验收
 
