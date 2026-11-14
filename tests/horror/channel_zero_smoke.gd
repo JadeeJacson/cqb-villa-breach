@@ -495,8 +495,10 @@ func _ready() -> void:
 	var ui_layer: CanvasLayer = mode.get_node_or_null("HorrorUI")
 	check("m5_horror_ui_layer_above_viewmodel", ui_layer != null and ui_layer.layer > 5 and ui_layer.layer < 10,
 		{"layer": ui_layer.layer if ui_layer != null else -1})
-	# ② 装备卡无枪不出卡（此组在任何 pickup 之前读）。
+	# ② 装备卡无枪不出卡（此组在任何 pickup 之前读）；无枪期手持手电、
+	#    不许有任何枪件可见（FpsDirector 装配即点亮步枪视图是根因，M5 补丁）。
 	var equip0: bool = not mode.get("_equip_box").visible
+	var hand0: Dictionary = mode.handheld_state()
 	# ③ 节目单链：签到 → 一章开门键 → 装备/磁带 → 上楼。power_f1_main 用直接
 	#    achieve（本套件 409 行已触发过 ev_c1_power，事件不重发是既有语义）。
 	var g0: Dictionary = mode.guide_state()
@@ -530,6 +532,8 @@ func _ready() -> void:
 	check("m5_equip_card_rows_and_ammo", equip0 and p17_row.contains("P17") and p17_row.contains("12")
 		and rows_now == 2 and all_text.contains("M870") and all_text.contains("4 /"),
 		{"unarmed_hidden": equip0, "p17_row": p17_row, "rows": rows_now, "text": all_text})
+	check("m5_unarmed_shows_flashlight_not_rifle", bool(hand0.get("torch", false)) and int(hand0.get("gun_views", -1)) == 0,
+		{"hand0": hand0})
 	# ④ 缺件回落：二章主线键齐了但母带还没拿——主线必须先喊母带（上楼顶要用），
 	#    这是 roof 键（gate_roof 要三盘主线磁带）的软锁防线。
 	mode.interact("power_f2_main")
@@ -568,6 +572,10 @@ func _ready() -> void:
 		await get_tree().physics_frame
 		w3 += 1
 	var cycled_back: int = wm.current_index
+	# ⑥b 授予后：手电收起、真视图由切枪机构点亮（不许再有手电在手）。
+	var hand1: Dictionary = mode.handheld_state()
+	check("m5_granted_hides_torch_shows_gun", not bool(hand1.get("torch", true)) and int(hand1.get("gun_views", 0)) >= 1,
+		{"hand1": hand1, "w1": w1, "w2": w2, "w3": w3})
 	for kind in ["pistol", "rifle", "shotgun", "knife"]:
 		wm.set_slot_enabled(kind, false)
 	var frozen_idx: int = wm.current_index

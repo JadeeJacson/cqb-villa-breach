@@ -124,6 +124,8 @@ var _guide_flash: float = 0.0
 var _equip_box: PanelContainer
 var _equip_title: Label
 var _equip_rows: Array = []
+## 无枪期手持手电（M5 补丁）：FpsDirector 装配即点亮步枪视图，无枪期改端手电。
+var _torch: HorrorFlashlightHand
 
 func _ready() -> void:
 	_setup()
@@ -435,6 +437,45 @@ func _apply_unarmed_start() -> void:
 		w.visible = false
 		w.ammo_in_mag = 0
 		w.mags.clear()
+	_refresh_unarmed_view()
+
+
+## 无枪期手持手电（M5）：`w.visible=false` 只藏旧路径 Weapon 节点，FpsDirector
+## 的手臂+枪视图在 setup 时就被 _enter 点亮了——无枪期把 holder 下全部枪件
+## 收起、换程序化手持手电（flashlight_hand.gd）；持枪后只收手电，真视图由
+## 切枪机构（_commit_switch→on_weapon_changed→_enter）自己点亮——本函数绝不
+## 代它亮视图（多枪视图同亮就是事故），只做减法。
+func _refresh_unarmed_view() -> void:
+	if player == null or not is_instance_valid(player) or player.weapon_mgr == null:
+		return
+	var wm := player.weapon_mgr
+	if wm.vm == null:
+		return
+	unarmed = not has_pistol and not has_shotgun
+	if _torch == null and unarmed:
+		_torch = HorrorFlashlightHand.new()
+		wm.vm.holder.add_child(_torch)
+	if _torch != null:
+		_torch.visible = unarmed
+		_torch.set_on(flashlight_on)
+		if not unarmed:
+			return
+	for child in wm.vm.holder.get_children():
+		if child == _torch:
+			continue
+		if child is Node3D:
+			(child as Node3D).visible = false
+
+
+## 手持状态（测试直读）：{torch: 手电在手, gun_views: 可见枪件数}。
+func handheld_state() -> Dictionary:
+	var guns := 0
+	var torch := _torch != null and _torch.visible
+	if player != null and is_instance_valid(player) and player.weapon_mgr != null and player.weapon_mgr.vm != null:
+		for child in player.weapon_mgr.vm.holder.get_children():
+			if child != _torch and child is Node3D and (child as Node3D).visible:
+				guns += 1
+	return {"torch": torch, "gun_views": guns}
 
 ## 测试/调试驱动口：直接给主播下预告（走 stalker 自己的 submit_herald 路径）。
 func debug_force_herald(room: String) -> bool:
@@ -551,6 +592,8 @@ func _physics_process(delta: float) -> void:
 	if player == null or not is_instance_valid(player):
 		return
 	flashlight_on = player.flashlight_on
+	if _torch != null:
+		_torch.set_on(flashlight_on)
 	var room := _room_at(player.global_position)
 	if room != "" and room != current_room:
 		current_room = room
@@ -716,6 +759,7 @@ func _sync_weapon_state() -> void:
 		return
 	_sync_one_weapon("p17", "pistol", has_pistol, ammo_count)
 	_sync_one_weapon("m870", "shotgun", has_shotgun, shotgun_ammo)
+	_refresh_unarmed_view()
 
 
 func _sync_one_weapon(id: String, kind: String, owned: bool, total_rounds: int) -> void:
