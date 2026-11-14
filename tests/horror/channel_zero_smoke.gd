@@ -598,6 +598,20 @@ func _ready() -> void:
 	mode._push_guide_label()
 	check("m5_guide_toggle_and_ending_hides", guide_off and guide_end,
 		{"off": guide_off, "end_hidden": guide_end})
+	# ⑧ 房间门牌：门洞旁挂房名牌（现实口径），任务文本里的房间要能被认出来——
+	#    配电线缆间那块牌必须在 d_utility 的走廊侧（玩家找不着电缆室是本条的由来）。
+	var plaques: Array = mode.plaque_info()
+	var ptexts := PackedStringArray()
+	var utility_at := Vector3.INF
+	for row in plaques:
+		ptexts.append(String(row.get("text", "")))
+		if String(row.get("portal", "")) == "d_utility" and String(row.get("named", "")) == "utility":
+			utility_at = row.get("pos", Vector3.INF)
+	var utility_ok: bool = utility_at.is_finite() and utility_at.distance_to(Vector3(26.5, 1.6, 12.5)) < 1.6 \
+		and utility_at.z > 12.5
+	check("m5_room_plaques_name_doors", plaques.size() >= 30 and ptexts.has("配电线缆间")
+		and ptexts.has("保安值班室") and utility_ok,
+		{"count": plaques.size(), "utility_at": utility_at})
 
 	# ---------- 收尾 ----------
 	var failures := checks.filter(func(x): return not x.ok).size()

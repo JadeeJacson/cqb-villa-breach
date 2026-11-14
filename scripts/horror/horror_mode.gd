@@ -126,6 +126,8 @@ var _equip_title: Label
 var _equip_rows: Array = []
 ## 无枪期手持手电（M5 补丁）：FpsDirector 装配即点亮步枪视图，无枪期改端手电。
 var _torch: HorrorFlashlightHand
+## 房间门牌（M5 补丁二）：门洞旁的房名牌（room_plaques.gd），玩家靠它认门。
+var _plaques: Array = []
 
 func _ready() -> void:
 	_setup()
@@ -162,6 +164,7 @@ func _setup() -> void:
 	_setup_fixtures()
 	_setup_mirrors()
 	_setup_hero_cards()
+	_setup_plaques()
 	_setup_ui()
 	# 存档恢复（M3）：只有主菜单立过「继续」一次性意图时才读盘恢复；
 	# 直接跑场景/测试一律新开局，不被旧存档污染。
@@ -1172,6 +1175,29 @@ func update_hero_cards() -> void:
 			label.modulate = Color(0.9, 0.95, 1.0)
 			if cone_mat != null:
 				cone_mat.albedo_color = Color(0.45, 0.65, 1.0, 0.09 * fx)
+
+
+# ============================================================
+#  房间门牌（M5 补丁二）：门洞旁挂房名牌，任务文本里的房间（配电线缆间/保安
+#  值班室/…）从此能被认出来。构建/朝向/探墙全在 HorrorRoomPlaques，本处只接线。
+# ============================================================
+
+func _setup_plaques() -> void:
+	var level := _load_json(LEVEL_PATH)
+	# decor 纯视觉摆件没有碰撞体，挡牌只能靠摆件网格的世界 AABB 判。
+	var blocked: Array = []
+	var state: Dictionary = Builder.state(self)
+	var built: Object = state.get("level", null)
+	if built != null and built.props_builder != null:
+		for node in built.props_builder.by_id.values():
+			blocked.append_array(HorrorRoomPlaques.collect_mesh_boxes(node))
+	_plaques = HorrorRoomPlaques.build(self, level, blocked)
+	print("[CHANNELZERO] plaques=", _plaques.size())
+
+
+## 门牌清单（测试直读）：[{text, pos, portal, named, side}]。
+func plaque_info() -> Array:
+	return _plaques
 
 
 # ============================================================
