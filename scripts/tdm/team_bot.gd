@@ -83,6 +83,34 @@ func _ready() -> void:
     _choose_goal()
 
 
+## 军备竞赛热换枪：进阶后立即换枪（弹药重置满匣、手里的视图拔旧挂新）。
+func apply_gun(id: String) -> void:
+    if is_dead:
+        return
+    _gun_id = id
+    _weapon = WeaponData.make(id)
+    _ammo = _weapon.mag_size
+    var mount: Node3D = _visual.joint("Hand_R").get_node("WeaponMount")
+    for c in mount.get_children():
+        c.queue_free()
+    var visual_id := _visual_family()
+    var gun_visual := NpcWeaponVisual.held_instance(visual_id)
+    if gun_visual != null:
+        mount.add_child(gun_visual)
+    _muzzle = Node3D.new()
+    _muzzle.position.z = NpcWeaponVisual.muzzle_z(visual_id)
+    mount.add_child(_muzzle)
+
+
+## 手里那把的皮：NPC 视觉库只有 ak/br01/vk9/m870 四族，其余 id 按槽类回落
+## （行为层走真 _weapon 数据，视觉只是皮）。
+func _visual_family() -> String:
+    if NpcWeaponVisual.supported(_gun_id):
+        return _gun_id
+    var kind := String(_weapon.model_kind)
+    return "m870" if kind == "shotgun" else ("vk9" if kind == "smg" else "ak")
+
+
 func _build_visual() -> void:
     _visual = TeamRig.new()
     _visual.name = "Rig"
@@ -99,10 +127,12 @@ func _build_visual() -> void:
     mount.name = "WeaponMount"
     mount.transform = HumanoidRig.weapon_hand_local()
     _visual.joint("Hand_R").add_child(mount)
-    var gun := NpcWeaponVisual.held_instance(_gun_id)
-    mount.add_child(gun)
+    var visual_id := _visual_family()
+    var gun := NpcWeaponVisual.held_instance(visual_id)
+    if gun != null:
+        mount.add_child(gun)
     _muzzle = Node3D.new()
-    _muzzle.position.z = NpcWeaponVisual.muzzle_z(_gun_id)
+    _muzzle.position.z = NpcWeaponVisual.muzzle_z(visual_id)
     mount.add_child(_muzzle)
     Hitboxes.attach(self, _visual)
     _exclude.append(get_rid())

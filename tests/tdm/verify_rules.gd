@@ -114,12 +114,22 @@ func _check_gungame() -> void:
     game.damage_actor(victim, 1000.0, game.player, false, victim.global_position)
     check(int(game.rules.levels[0]) == 1, "kill advances the ladder")
     check(String(game.rules.gun_for(0)) == "ar15", "next gun is the second rung")
-    # 下一生效：重生后的玩家手里是新枪
+    # 热换枪：杀完手里立刻是下一把（经典军备节奏，不等重生），三槽同枪
+    check(String(game.player.weapon_mgr.current().data.id) == "ar15",
+        "kill hot-swaps the player to the next gun immediately")
+    check(String(game.player.weapon_mgr.weapons[1].data.id) == "ar15"
+        and String(game.player.weapon_mgr.weapons[2].data.id) == "ar15",
+        "hot swap rebuilds every slot on the ladder gun")
+    # bot 击杀同样进阶即换
     game.player.spawn_protection = 0.0
     game.damage_actor(game.player, 1000.0, game.roster[6].actor, false, Vector3.ZERO)
+    check(int(game.rules.levels[6]) == 1, "bot kill advances its own ladder")
+    check(String(game.roster[6].actor._weapon.id) == "ar15",
+        "bot kill hot-swaps the bot's gun")
+    # 重生沿用当前阶
     game._physics_process(3.1)
     check(String(game.player.weapon_mgr.current().data.id) == "ar15",
-        "respawned player carries the advanced gun")
+        "respawn keeps the advanced gun")
     # 打完全表即胜
     game.rules.levels[0] = game.rules.GUN_ORDER.size() - 1
     var final_victim: Node3D = game.roster[7].actor

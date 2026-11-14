@@ -68,7 +68,21 @@ func credit_kill(killer_slot: int, killer_team: int, victim_slot: int, victim_te
         "gungame":
             if killer_slot >= 0:
                 levels[killer_slot] = int(levels.get(killer_slot, 0)) + 1
+                _hot_swap(killer_slot)
     _check_win()
+
+
+## 进阶即换（热换枪）：玩家整槽重建（导演重挂），bot 换枪+视图。
+## 不再等重生——经典军备竞赛的节奏就是杀完手里立刻是下一把。
+func _hot_swap(slot: int) -> void:
+    var actor = host.roster[slot].actor
+    if not is_instance_valid(actor) or actor.is_dead:
+        return
+    var next := gun_for(slot)
+    if actor is Player:
+        actor.weapon_mgr.rebuild_loadout([next, next, next])
+    elif actor.has_method("apply_gun"):
+        actor.apply_gun(next)
 
 
 ## 每帧驱动：狗牌拾取/过期、硬点计时、轮换。

@@ -13,6 +13,8 @@ const USE_FPS_PIPELINE := true
 const M870Director = preload("res://scripts/fps/shotgun/m870_fps_director.gd")
 ## 成就「缝里塞惊喜」的账：玩家从门缝塞进闪光弹的次数（跨局累计，结算取快照差值）
 static var gap_throws := 0
+## 整槽重建（军备竞赛热换枪）后广播：持有 Weapon 引用的订阅方（出生保护等）重连。
+signal loadout_rebuilt
 var rifle_director
 var m870_director
 
@@ -54,6 +56,43 @@ func grant_weapon(id: String, mags: Array) -> int:
     if existing != null:
         existing.queue_free()
     return slot
+
+
+## 整槽重建（军备竞赛热换枪，P2）：释放旧枪、按 ids 重建三槽、第一人称导演整体重挂。
+## grant_weapon 只敢同 id 补弹——异 id 顶替步枪槽会让导演指着旧枪；这里补的就是那一步：
+## 导演的 _slots 缓存持 Weapon 引用，拆掉重建（_attach_director 走生产验证过的挂载路）。
+## ids 长度须满 SLOT_COUNT 且每个 id 在枪表内，否则整批不动。
+func rebuild_loadout(ids: Array) -> bool:
+    if _player == null or vm == null or ids.size() < WeaponData.SLOT_COUNT:
+        return false
+    for slot in WeaponData.SLOT_COUNT:
+        if WeaponData.slot_of(String(ids[slot])) < 0:
+            return false
+    # 1) 拆导演：它们缓存着即将释放的 Weapon 引用，先脱钩。
+    if rifle_director != null:
+        rifle_director.queue_free()
+        rifle_director = null
+    if m870_director != null:
+        m870_director.queue_free()
+        m870_director = null
+    director = null
+    # 2) 逐槽换枪（同 grant_weapon 的构建口径：满匣 + 3 备匣）。
+    for slot in WeaponData.SLOT_COUNT:
+        var existing: Weapon = weapons[slot]
+        if is_instance_valid(existing):
+            existing.queue_free()
+        var d := WeaponData.make(String(ids[slot]))
+        WeaponData.apply_loadout(d, false, WeaponData.OPTIC_DOT, false)
+        var w := Weapon.new()
+        vm.holder.add_child(w)
+        w.setup(_player, _cam, d, vm)
+        _issue_ammo(w, [d.mag_size, d.mag_size, d.mag_size])
+        w.visible = slot == current_index
+        weapons[slot] = w
+    # 3) 重挂导演（setup 自寻槽；枪表里没 m870 就自动放弃泵动管线）。
+    _attach_director()
+    loadout_rebuilt.emit()
+    return true
 
 
 ## 发放弹药口径：上膛一满匣 + mags 逐匣入备弹（每匣钳到 mag_size）。

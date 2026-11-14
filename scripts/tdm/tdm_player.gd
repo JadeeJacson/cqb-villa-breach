@@ -31,7 +31,15 @@ func _ready() -> void:
     weapon_mgr.frag_count = 0
     for weapon in weapon_mgr.weapons:
         weapon.attack_started.connect(break_protection)
+    # 热换枪重建后重连出生保护（新 Weapon 实例没有旧连接）。
+    weapon_mgr.loadout_rebuilt.connect(_rebind_attack_started)
     add_to_group("tdm_combatants")
+
+
+func _rebind_attack_started() -> void:
+    for weapon in weapon_mgr.weapons:
+        if weapon != null and not weapon.attack_started.is_connected(break_protection):
+            weapon.attack_started.connect(break_protection)
 
 
 func _physics_process(delta: float) -> void:

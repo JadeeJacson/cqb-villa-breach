@@ -29,6 +29,11 @@ static var _cache := {}    # gun_id -> {"mesh","offset","muzzle_z"}；失败为�
 static var _warned := {}
 
 
+## 该 id 有没有手持视觉（查询用，不改装配行为）：m870 契约 GLB 或家族表内。
+static func supported(gun_id: String) -> bool:
+    return gun_id == "m870" or FAMILY.has(gun_id)
+
+
 ## 挂进 WeaponMount 的视觉节点（局部变换已含握把对位偏移）；失败返回 null。
 static func held_instance(gun_id: String) -> MeshInstance3D:
     var baked := _bake(gun_id)
