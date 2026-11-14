@@ -144,6 +144,18 @@ func enter_checkpoint(chapter: String) -> Array:
 func has_fired(id: String) -> bool:
 	return _fired.has(id)
 
+
+## 抓获回滚（M5 留案兑现）：已发事件表整体换回快照，与 progression.restore
+## 同语义——整体替换不做增量合并。必须与 achieved/consumed 同点回卷：
+## achieved 回滚而 fired 不回滚 = 关键节点（合闸/拾枪）成就丢了、事件永不重发、
+## requires 永不满足 = 章节链卡死（2026-11-14 发现的留案缺口）。
+func restore_fired(ids: Array) -> void:
+	_fired.clear()
+	for id in ids:
+		var s := str(id)
+		if not s.is_empty():
+			_fired[s] = true
+
 func fired() -> Array:
 	var out: Array = _fired.keys()
 	out.sort()

@@ -504,7 +504,7 @@ func _ready() -> void:
 	var g0: Dictionary = mode.guide_state()
 	mode.interact("signin_sheet")
 	var g1: Dictionary = mode.guide_state()
-	mode.progression.achieve("power_f1_main")
+	mode.interact("power_f1_main")   # 476 行的抓获回滚已把 ev_c1_power 回卷，真实路径可重发
 	mode.pickup("p17")
 	var g2: Dictionary = mode.guide_state()
 	mode._update_equipment_card()
@@ -612,6 +612,21 @@ func _ready() -> void:
 	check("m5_room_plaques_name_doors", plaques.size() >= 30 and ptexts.has("配电线缆间")
 		and ptexts.has("保安值班室") and utility_ok,
 		{"count": plaques.size(), "utility_at": utility_at})
+	# ⑨ 抓获回滚一致性（M5 留案兑现）：consumed/fired 必须与 achieved 同点回卷。
+	#    旧账=合闸后、走到下一存档点前被抓 → 成就丢失+交互点已消费+事件永不重发
+	#    = ev_c1_follow requires 永不满足卡章节链。全周期：激活→抓获→三态回卷→再激活可重发。
+	var f3_row := {"id": "power_f3_main", "kind": "interact", "label": "服务器重启", "pos": [20.5, 7.8, 21.0], "room": "server"}
+	mode.activate_interactable(f3_row)
+	var f3_live: bool = mode.progression.is_achieved("power_f3_main") \
+		and mode.get("_consumed_interact").has("power_f3_main") and mode.director.has_fired("ev_c3_server")
+	mode.apply_caught()
+	var f3_rolled: bool = not mode.progression.is_achieved("power_f3_main") \
+		and not mode.get("_consumed_interact").has("power_f3_main") and not mode.director.has_fired("ev_c3_server")
+	mode.activate_interactable(f3_row)
+	var f3_redone: bool = mode.progression.is_achieved("power_f3_main") \
+		and mode.director.has_fired("ev_c3_server") and mode.get("_consumed_interact").has("power_f3_main")
+	check("m5_caught_rollback_keeps_events_consistent", f3_live and f3_rolled and f3_redone,
+		{"live": f3_live, "rolled": f3_rolled, "redone": f3_redone})
 
 	# ---------- 收尾 ----------
 	var failures := checks.filter(func(x): return not x.ok).size()

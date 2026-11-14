@@ -1746,6 +1746,7 @@ func _progress_dict(room: String, pos: Vector3) -> Dictionary:
 		"has_pistol": has_pistol, "has_shotgun": has_shotgun,
 		"difficulty": horror_difficulty,
 		"consumed": _consumed_interact.keys(),
+		"fired": director.fired() if director != null else [],
 	}
 
 
@@ -1766,6 +1767,8 @@ func capture_checkpoint(room: String) -> void:
 		"achieved": progression.achieved(),
 		"ammo": ammo_count, "shotgun_ammo": shotgun_ammo,
 		"has_pistol": has_pistol, "has_shotgun": has_shotgun,
+		"consumed": _consumed_interact.keys(),
+		"fired": director.fired() if director != null else [],
 	}
 	HorrorSave.store_progress(_progress_dict(room, pos))
 
@@ -1785,6 +1788,10 @@ func _restore_progress(prog: Dictionary) -> void:
 	_consumed_interact.clear()
 	for cid in prog.get("consumed", []):
 		_consumed_interact[String(cid)] = true
+	# 有 fired 键就按快照还原（更保真）；随后 enter_checkpoint 照旧兜底补发
+	# 旧章缺失的 critical（快照+强制补发是安全超集）。旧存档无此键=行为不变。
+	if director != null and prog.has("fired"):
+		director.restore_fired(prog.get("fired", []))
 	director.enter_checkpoint(current_chapter)
 	screens.clear_pending()
 	_claimed_heralds.clear()
@@ -1811,6 +1818,19 @@ func _restore_progress(prog: Dictionary) -> void:
 	print("[CHANNELZERO] restored progress: chapter=", current_chapter, " room=", String(prog.get("room", "")))
 
 
+## 抓获回滚的事件态回卷（M5 留案兑现）：consumed/fired 必须与 achieved 同点回卷。
+## 旧账只回 achieved 不回 fired/consumed——关键节点（合闸/拾枪）成就丢了、
+## 交互点已消费、事件永不重发，ev_c1_follow 的 requires 永不满足 = 章节链卡死
+## （窗口：互动过关键节点后、走到下一楼梯间存档点前被抓）。旧存档无 fired 键
+## 时只回卷 consumed、fired 保持现状（历史行为，留给下一次落盘自愈）。
+func _rollback_event_state(snap: Dictionary) -> void:
+	_consumed_interact.clear()
+	for cid in snap.get("consumed", []):
+		_consumed_interact[str(cid)] = true
+	if director != null and snap.has("fired"):
+		director.restore_fired(snap.get("fired", []))
+
+
 func apply_caught() -> void:
 	caught_count += 1
 	# 静电覆膜峰值读无障碍静电档（低档 0.45 倍）：抓获该发生还发生，
@@ -1824,6 +1844,7 @@ func apply_caught() -> void:
 	var disk := HorrorSave.progress_of(HorrorSave.read_save())
 	if not disk.is_empty() and progression != null:
 		progression.restore(disk.get("achieved", []), bool(disk.get("act4", false)))
+		_rollback_event_state(disk)
 		ammo_count = int(disk.get("ammo", 0))
 		shotgun_ammo = int(disk.get("shotgun_ammo", 0))
 		has_pistol = bool(disk.get("has_pistol", false))
@@ -1840,6 +1861,7 @@ func apply_caught() -> void:
 	if checkpoint.is_empty() or progression == null:
 		return
 	progression.restore(checkpoint.get("achieved", []), false)
+	_rollback_event_state(checkpoint)
 	ammo_count = int(checkpoint.get("ammo", 0))
 	shotgun_ammo = int(checkpoint.get("shotgun_ammo", 0))
 	has_pistol = bool(checkpoint.get("has_pistol", false))
