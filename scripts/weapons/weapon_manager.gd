@@ -269,7 +269,7 @@ func _unhandled_input(event: InputEvent) -> void:
     elif event.is_action_pressed("weapon_3"):
         _switch_to(2)
     elif InputMap.has_action("weapon_knife") and event.is_action_pressed("weapon_knife"):
-        if weapons.size() > 3 and director != null and director.has_slot(3):
+        if weapons.size() > 3 and _knife_slot_live():
             _switch_to(3)
     elif event.is_action_pressed("weapon_next"):
         _cycle_slot(1)
@@ -341,17 +341,25 @@ func _try_shoot() -> void:
 #  切枪
 # ============================================================
 
+## 刀槽可用 = FPS 导演认领槽 3。M870Director 没有 has_slot 接口（泵动管线
+## 只管霰弹槽）——对缺失方法直接调用会抛 SCRIPT ERROR（2026-11-14 horror_smoke
+## 实证），必须先 has_method 探测；无接口一律视为「刀槽不在」，与旧版
+## 「拒绝看不见的刀」同语义，只是把崩溃换成拒绝。
+func _knife_slot_live() -> bool:
+    return director != null and director.has_method("has_slot") and director.has_slot(3)
+
+
 ## 滚轮/换枪键的循环（weapon_next/weapon_prev）：只在启用槽位之间轮转——
 ## 恐怖模式未授予的枪不挡循环（否则从手枪滚滚轮被禁用的步枪槽卡死）。
-## 旧口径逐字保留的部分：看不见的刀槽（director 无槽 3）不进循环；
-## 全部槽位禁用（无枪期）原地不动。主线全开时与旧版轮转结果一致。
+## 旧口径逐字保留的部分：看不见的刀槽不进循环；全部槽位禁用（无枪期）
+## 原地不动。主线全开时与旧版轮转结果一致。
 func _cycle_slot(dir: int) -> void:
     if weapons.is_empty():
         return
     var count := weapons.size()
     for step in range(1, count + 1):
         var idx := wrapi(current_index + dir * step, 0, count)
-        if idx == 3 and (director == null or not director.has_slot(3)):
+        if idx == 3 and not _knife_slot_live():
             continue
         if _kind_enabled(weapons[idx]):
             _switch_to(idx)
@@ -363,7 +371,7 @@ func _switch_to(index: int) -> void:
         return
     if not _kind_enabled(weapons[index]):
         return # 槽位被禁用：拒绝切换，且必须赶在导演 try_switch 之前——不惊动状态机。
-    if weapons[index].data.model_kind == "knife" and (director == null or not director.has_slot(index)):
+    if weapons[index].data.model_kind == "knife" and not _knife_slot_live():
         return # Never select an invisible knife after a view import failure.
     if director != null and director.try_switch(index):
         return                    # 接管期间：状态机管收枪→生效→拔枪，生效那一刻回调 _commit_switch

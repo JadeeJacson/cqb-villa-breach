@@ -7,6 +7,7 @@ extends RefCounted
 ##   difficulty       "story"|"normal"|"hard"——只映射主播冷却三档
 ##                    （meta.stalker_cooldown_sec），纪律：不碰伤害/弹药/遭遇数。
 ##   subtitles        bool，字幕开关（默认开）。
+##   guide            bool，节目单引导卡开关（默认开，M5 收口）。
 ##   volume_cap_db    float，突发音量上限：sound 事件播放音量的天花板（dB）。
 ##   static_strength  "standard"|"low"，静电覆盖强度档（英雄屏卡/消散/
 ##                    抓获/镜面的静电强度统一读它，见 HorrorMode.static_fx_scale）。
@@ -22,6 +23,7 @@ static func defaults() -> Dictionary:
 		"version": SETTINGS_VERSION,
 		"difficulty": "normal",
 		"subtitles": true,
+		"guide": true,
 		"volume_cap_db": -6.0,
 		"static_strength": "standard",
 		"photo_ack": false,

@@ -57,6 +57,7 @@ var mirror_figure_on: bool = false
 ## 启动读入、开场面板改动即写回。难度只经 horror_difficulty 映射主播冷却。
 var settings: Dictionary = {}
 var subtitles_enabled: bool = true
+var guide_enabled: bool = true
 var static_strength: String = "standard"
 var volume_cap_db: float = -6.0
 var no_herald_mode: bool = false
@@ -77,6 +78,7 @@ var _start_panel: PanelContainer
 var _chapter_box: VBoxContainer
 var _diff_buttons: Dictionary = {}
 var _opt_subtitles_btn: Button
+var _opt_guide_btn: Button
 var _opt_static_btn: Button
 var _opt_volume_btn: Button
 var _opt_noherald_btn: Button
@@ -109,6 +111,19 @@ var _room_labels: Dictionary = {}
 var _prompt_label: Label
 var _subtitle_label: Label
 var _caught_rect: TextureRect
+## 节目单引导（M5 收口）：data.objectives 表 → 当前该去哪。纯呈现层——
+## 不改事件链/门禁，只把既有 spine 折叠成一行「今晚节目单」。
+var _objectives: Array = []
+var _guide_box: PanelContainer
+var _guide_title: Label
+var _guide_main: Label
+var _guide_next: Label
+var _guide_flash: float = 0.0
+## 值班装备卡（M5 收口）：已授予武器 + 弹匣/备弹读数 + 切枪提示。
+## 恐怖模式没有主线 HUD（弹药是全程稀缺资源，必须能看见）。
+var _equip_box: PanelContainer
+var _equip_title: Label
+var _equip_rows: Array = []
 
 func _ready() -> void:
 	_setup()
@@ -178,6 +193,7 @@ func _apply_settings_to_vars() -> void:
 	if tiers.has(d):
 		horror_difficulty = d
 	subtitles_enabled = bool(settings.get("subtitles", true))
+	guide_enabled = bool(settings.get("guide", true))
 	static_strength = String(settings.get("static_strength", "standard"))
 	volume_cap_db = float(settings.get("volume_cap_db", -6.0))
 	no_herald_mode = bool(settings.get("no_herald", false))
@@ -196,6 +212,7 @@ func reload_settings() -> void:
 func _save_settings() -> void:
 	settings["difficulty"] = horror_difficulty
 	settings["subtitles"] = subtitles_enabled
+	settings["guide"] = guide_enabled
 	settings["static_strength"] = static_strength
 	settings["volume_cap_db"] = volume_cap_db
 	settings["no_herald"] = no_herald_mode
@@ -240,6 +257,12 @@ func set_subtitles(on: bool) -> void:
 	subtitles_enabled = on
 	_save_settings()
 	_push_subtitle_label()
+
+
+func set_guide(on: bool) -> void:
+	guide_enabled = on
+	_save_settings()
+	_push_guide_label()
 
 
 func set_static_strength(strength: String) -> void:
@@ -542,6 +565,8 @@ func _physics_process(delta: float) -> void:
 	_track_chapter()
 	_update_figures()
 	_update_interact_prompt()
+	_update_guide()
+	_update_equipment_card()
 	update_hero_cards()
 	if no_herald_mode:
 		_poll_no_herald(delta)
@@ -1106,12 +1131,18 @@ func update_hero_cards() -> void:
 
 
 # ============================================================
-#  UI（M2 最小）：字幕条 + 交互提示 + 抓获静电全屏占位。全部代码建，不动主线 HUD。
+#  UI（M2 最小 + M5 收口）：字幕条 + 交互提示 + 抓获静电全屏占位 +
+#  节目单引导卡 + 值班装备卡。全部代码建，不动主线 HUD。
+#  层级契约（M5）：HorrorUI 的 layer=6 —— 视图枪渲染在 CanvasLayer 5
+#  （viewmodel_rig.gd），字幕/提示/卡必须压枪；仍低于主线 HUD(10)/命中(11)。
 # ============================================================
+
+const HORROR_UI_LAYER := 6
 
 func _setup_ui() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "HorrorUI"
+	layer.layer = HORROR_UI_LAYER
 	add_child(layer)
 	# 抓获覆膜（M4 销 M2 留账 3）：程序静电噪点纹理平铺，不再是纯色块；
 	# 透明度仍由 caught_overlay_alpha 驱动（_process 里衰减）。
@@ -1130,6 +1161,7 @@ func _setup_ui() -> void:
 	_subtitle_label.anchor_top = 0.68
 	_subtitle_label.anchor_bottom = 0.76
 	_subtitle_label.add_theme_font_size_override("font_size", 20)
+	_outline_label(_subtitle_label, 5)
 	_subtitle_label.visible = false
 	layer.add_child(_subtitle_label)
 	_prompt_label = Label.new()
@@ -1139,9 +1171,216 @@ func _setup_ui() -> void:
 	_prompt_label.anchor_top = 0.78
 	_prompt_label.anchor_bottom = 0.84
 	_prompt_label.add_theme_font_size_override("font_size", 18)
+	_outline_label(_prompt_label, 4)
 	_prompt_label.visible = false
 	layer.add_child(_prompt_label)
+	_build_guide_card(layer)
+	_build_equip_card(layer)
 	_build_overlay(layer)
+
+
+## 文字描边：字幕/提示压在视图枪（层 5）上必须能读——暗描边比底板更不抢氛围。
+func _outline_label(label: Label, width: int) -> void:
+	label.add_theme_color_override("font_outline_color", Color(0.02, 0.02, 0.03, 0.92))
+	label.add_theme_constant_override("outline_size", width)
+
+
+## 卡片底板：低透明深色 + 细边，弱化「游戏 UI 感」、保住暗场可读。
+func _card_panel() -> PanelContainer:
+	var panel := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.04, 0.05, 0.07, 0.72)
+	style.border_color = Color(0.30, 0.36, 0.44, 0.32)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(2)
+	style.content_margin_left = 12.0
+	style.content_margin_right = 12.0
+	style.content_margin_top = 8.0
+	style.content_margin_bottom = 8.0
+	panel.add_theme_stylebox_override("panel", style)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return panel
+
+
+# ------------------------------------------------------------
+#  节目单引导卡（M5）：data.objectives 折叠成「今晚节目单」一行主线 +
+#  一行后续，变化时轻微提亮。定位=广播语境的节目流程，不是任务追踪器。
+# ------------------------------------------------------------
+
+func _build_guide_card(layer: CanvasLayer) -> void:
+	_objectives = _data.get("objectives", [])
+	if _objectives.is_empty():
+		return
+	_guide_box = _card_panel()
+	_guide_box.anchor_left = 0.0
+	_guide_box.anchor_top = 0.0
+	_guide_box.anchor_right = 0.0
+	_guide_box.anchor_bottom = 0.0
+	_guide_box.offset_left = 18.0
+	_guide_box.offset_top = 14.0
+	_guide_box.offset_right = 368.0
+	_guide_box.offset_bottom = 130.0
+	layer.add_child(_guide_box)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 4)
+	_guide_box.add_child(vbox)
+	_guide_title = Label.new()
+	_guide_title.add_theme_font_size_override("font_size", 11)
+	_guide_title.add_theme_color_override("font_color", Color(0.60, 0.68, 0.78))
+	_outline_label(_guide_title, 3)
+	vbox.add_child(_guide_title)
+	_guide_main = Label.new()
+	_guide_main.add_theme_font_size_override("font_size", 15)
+	_guide_main.add_theme_color_override("font_color", Color(0.93, 0.94, 0.96))
+	_outline_label(_guide_main, 3)
+	vbox.add_child(_guide_main)
+	_guide_next = Label.new()
+	_guide_next.add_theme_font_size_override("font_size", 12)
+	_guide_next.add_theme_color_override("font_color", Color(0.68, 0.74, 0.82))
+	_outline_label(_guide_next, 3)
+	vbox.add_child(_guide_next)
+	_update_guide()
+
+
+## 单个目标是否完成。done 键的三命名空间（数据表只写键名，不写来源）：
+## "ending" 结局伪键 / "ch:x" 章节已越过（current_chapter 推导）/
+## 其余 = 进程键 achieved ∪ 已消费交互点 ∪ 已触发事件 id（存档恢复后
+## critical 事件由 enter_checkpoint 补发，consumed/achieved 都在盘上）。
+func _guide_key_done(key: String) -> bool:
+	if key == "ending":
+		return ending != ""
+	if key.begins_with("ch:"):
+		var ch := key.trim_prefix("ch:")
+		var at := _chapter_order.find(current_chapter)
+		return at > _chapter_order.find(ch) \
+			or (director != null and director.completed_chapters().has(ch))
+	if progression != null and progression.is_achieved(key):
+		return true
+	if _consumed_interact.has(key):
+		return true
+	return director != null and director.has_fired(key)
+
+
+func _objective_done(row: Dictionary) -> bool:
+	for key in row.get("done", []):
+		if _guide_key_done(String(key)):
+			return true
+	return false
+
+
+## 节目单推导（测试直读）：{chapter, main, next}。chain 顺序即主线脊柱——
+## 未完成的第一条是主线，第二条是「接下来」；结局后整卡收起。
+func guide_state() -> Dictionary:
+	var out := {"chapter": "", "main": "", "next": ""}
+	if ending != "":
+		return out
+	var undone: Array = []
+	for row in _objectives:
+		if row is Dictionary and not _objective_done(row):
+			undone.append(row)
+	if undone.is_empty():
+		return out
+	var first: Dictionary = undone[0]
+	out["chapter"] = String(first.get("chapter", ""))
+	out["main"] = String(first.get("text", ""))
+	if undone.size() > 1:
+		out["next"] = String((undone[1] as Dictionary).get("text", ""))
+	return out
+
+
+func _push_guide_label() -> void:
+	if _guide_box == null:
+		return
+	_guide_box.visible = guide_enabled and ending == ""
+
+
+## 每帧（物理帧）刷新：文本变化时整卡闪一下提亮再落回半透，提示「节目单翻页了」。
+func _update_guide() -> void:
+	if _guide_box == null:
+		return
+	_push_guide_label()
+	if not _guide_box.visible:
+		return
+	var state := guide_state()
+	var ch := String(state["chapter"])
+	_guide_title.text = ("今晚节目单 · " + chapter_title(ch)) if ch != "" else "今晚节目单"
+	var main := String(state["main"])
+	_guide_main.text = ("▶ " + main) if main != "" else "今晚的节目单，播完了。"
+	_guide_next.text = ("　" + String(state["next"])) if String(state["next"]) != "" else ""
+	if _guide_main.text != _guide_main.get_meta("last_text", ""):
+		_guide_main.set_meta("last_text", _guide_main.text)
+		_guide_flash = 1.0
+	_guide_flash = maxf(0.0, _guide_flash - 0.012)
+	_guide_box.modulate.a = 0.88 + 0.12 * _guide_flash
+
+
+# ------------------------------------------------------------
+#  值班装备卡（M5）：已授予武器 + 弹匣/备弹 + 切枪提示。恐怖模式没有
+#  主线 HUD，而弹药是设计 3.5 的稀缺资源——看不见就没法做经济决策。
+# ------------------------------------------------------------
+
+func _build_equip_card(layer: CanvasLayer) -> void:
+	_equip_box = _card_panel()
+	_equip_box.anchor_left = 0.0
+	_equip_box.anchor_top = 1.0
+	_equip_box.anchor_right = 0.0
+	_equip_box.anchor_bottom = 1.0
+	_equip_box.offset_left = 18.0
+	_equip_box.offset_top = -132.0
+	_equip_box.offset_right = 318.0
+	_equip_box.offset_bottom = -18.0
+	_equip_box.visible = false
+	layer.add_child(_equip_box)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 3)
+	_equip_box.add_child(vbox)
+	_equip_title = Label.new()
+	_equip_title.add_theme_font_size_override("font_size", 11)
+	_equip_title.add_theme_color_override("font_color", Color(0.52, 0.60, 0.70))
+	_outline_label(_equip_title, 3)
+	_equip_title.text = "值班装备"
+	vbox.add_child(_equip_title)
+	for row in [["p17", "P17 手枪"], ["m870", "M870 霰弹"]]:
+		var label := Label.new()
+		label.add_theme_font_size_override("font_size", 13)
+		_outline_label(label, 3)
+		vbox.add_child(label)
+		_equip_rows.append({"id": row[0], "label": label})
+
+
+## 装备卡刷新：持有集合变了重建可见行，弹药读数逐帧对齐真枪（账=枪口径）。
+## 行首数字 = 该枪的真实键位（weapon_N 的 N，槽位+1），与主线键位逐字一致。
+func _update_equipment_card() -> void:
+	if _equip_box == null:
+		return
+	var owned: Array = []
+	if has_pistol:
+		owned.append("p17")
+	if has_shotgun:
+		owned.append("m870")
+	_equip_box.visible = not owned.is_empty()
+	if not _equip_box.visible:
+		return
+	var wm = player.weapon_mgr if player != null and is_instance_valid(player) else null
+	for row in _equip_rows:
+		var label: Label = row["label"]
+		var id := String(row["id"])
+		label.visible = owned.has(id)
+		if not label.visible:
+			continue
+		var idx := _weapon_index(id)
+		var w = wm.weapons[idx] if wm != null and idx >= 0 and idx < wm.weapons.size() else null
+		var mag := 0
+		var reserve := 0
+		if w != null:
+			mag = int(w.ammo_in_mag)
+			reserve = int(w.reserve_rounds())
+		var key_num := idx + 1
+		var name := "P17 手枪" if id == "p17" else "M870 霰弹"
+		label.text = "%d  %s    %d / %d" % [key_num, name, mag, reserve]
+		var is_current: bool = wm != null and idx == wm.current_index
+		label.add_theme_color_override("font_color",
+			Color(0.93, 0.94, 0.96) if is_current else Color(0.58, 0.63, 0.70))
 
 
 # ============================================================
@@ -1223,6 +1462,9 @@ func _build_overlay(layer: CanvasLayer) -> void:
 	_opt_subtitles_btn = _option_row(sbox, "字幕：", func() -> void:
 		set_subtitles(not subtitles_enabled)
 		_refresh_start_panel())
+	_opt_guide_btn = _option_row(sbox, "节目单引导：", func() -> void:
+		set_guide(not guide_enabled)
+		_refresh_start_panel())
 	_opt_static_btn = _option_row(sbox, "静电强度：", func() -> void:
 		set_static_strength("low" if static_strength == "standard" else "standard")
 		_refresh_start_panel())
@@ -1279,6 +1521,7 @@ func _refresh_start_panel() -> void:
 				_begin_play())
 		_chapter_box.add_child(b)
 	_opt_subtitles_btn.text = "开" if subtitles_enabled else "关"
+	_opt_guide_btn.text = "开" if guide_enabled else "关"
 	_opt_static_btn.text = "低" if static_strength == "low" else "标准"
 	_opt_volume_btn.text = ("%d dB" % int(volume_cap_db)) if volume_cap_db < 0.0 else "不限制"
 	var noherald_unlocked := ending != "" or HorrorSave.ending_of(HorrorSave.read_save()) != ""

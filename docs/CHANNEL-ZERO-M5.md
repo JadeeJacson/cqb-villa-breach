@@ -1,0 +1,54 @@
+# 《零号频道》M5 收口轮结账（2026-11-14）
+
+> 范围：制作人三条实机反馈——①字幕被枪的显示层盖住 ②要不破坏氛围的任务引导
+> ③可以切换装备。纯呈现层收口，事件链/门禁/主播规则一概未动。
+
+## 交付
+
+| 项 | 落点 | 说明 |
+|---|---|---|
+| 字幕压枪 | `horror_mode.gd` `_setup_ui` | `HorrorUI` CanvasLayer **layer 1 → 6**：视图枪渲染在层 5（`viewmodel_rig.gd` canvas.layer=5），字幕/提示/卡片必须压枪；仍低于主线 HUD(10)/命中(11)。字幕与交互提示加暗描边（比底板更不抢氛围），亮墙/枪身前可读。抓获静电覆膜同层受益（不再被枪穿帮）。 |
+| 节目单引导 | `channel_zero.json` `objectives` 表 + `horror_mode.gd` 引导卡 | 15 步主线脊柱（签到→复电→直播→嘉宾→尾声→终章）折叠成左上角「今晚节目单」卡：主线一行（▶ 提亮）+ 后续一行（暗）。定位=广播语境的节目流程单，不是任务追踪器；开始面板新增「节目单引导」开关（默认开，`HorrorSettings.guide`）。 |
+| 值班装备卡 | `horror_mode.gd` `_build_equip_card` | 左下角：已授予武器 + 键位号（=真实键位 2/3）+ 弹匣/备弹读数 + 当前枪高亮。恐怖模式没有主线 HUD，而弹药是设计 3.5 的稀缺资源——看不见就没法做经济决策。无枪不出卡。 |
+| 切枪循环 | `weapon_manager.gd` `_cycle_slot` | `weapon_next`/`weapon_prev`（滚轮上下）只在**启用槽位**间轮转：恐怖模式未授予的枪不挡循环（旧口径从手枪滚滚轮被禁用的步枪槽卡死）；`weapon_prev` 原先注册了输入但没接线，补上。主线全开时轮转结果与旧版逐字一致。 |
+
+## objectives 表口径（数据即真值，非程序可改）
+
+- 字段：`id` / `chapter` / `text` / `done`（**任一**键达成即完成）。
+- done 键三命名空间：`ending`（结局伪键）/ `ch:x`（章节已越过，由 current_chapter
+  或 completed_chapters 推导）/ 其余 = 进程键 achieved ∪ 已消费交互点 ∪ 已触发
+  事件 id（存档恢复后 critical 事件由 enter_checkpoint 补发，consumed/achieved
+  在盘上，跨会话一致）。
+- **缺件回落是软锁防线**：`gate_roof` 要三盘主线磁带（含母带），母带只在二章
+  演播厅——玩家跳过它时节目单主线会先喊「演播厅 · 母带（上楼顶要用）」再放行三楼线。
+
+## 门禁（2026-11-14 本机实测，全部 0 引擎错误）
+
+- 恐怖三套件：horror_smoke **46/0**（38 旧 + 8 新 M5 断言）、stalker_smoke 25/0、finale_smoke 23/0。
+- 快速六件套：compile 147 + ui 37 + foundation 116 + mission_launch 57 + classroom 11 + tv_station 11 = 379/0。
+- 共享文件影响面：verify **842/0**、fps_state 218/0、fps_director 104/0、tdm 198/0。
+- 实拍验收：`_scratch/cz_ui_after2/` 四帧（字幕压枪/装备卡双枪/交互提示），场景化探针
+  `res://_scratch/probe_cz_ui/cz_capture.tscn`。
+
+## 坑（本机实证，都写进了代码注释）
+
+1. **`director.has_slot` 只有 FpsDirector 有**——M870Director（泵动管线）没这接口，
+   对缺失方法直接调用抛 SCRIPT ERROR（horror_smoke 首跑逮住：`_cycle_slot` 刀槽判定
+   炸掉后滚轮回退半途而废）。`_knife_slot_live()` 先 `has_method` 探测；同款调用在
+   `weapon_knife` 分支与 `_switch_to` 刀槽守卫共三处，已全部换用该口。
+2. **`--script` 模式在本机不可靠探针**：脚本里有 lazy 编译错（如 `PanelContainer`
+   赋给 `VBoxContainer` 类型变量）时 `run()` 整个不执行且无报错，表现为「引擎挂死
+   无输出」；`print` 还走 stdout 缓冲、进程被 timeout 杀掉即全丢。**探针一律场景化
+   （.tscn 主场景 + Node 脚本）+ 进度走 printerr + 墙钟看门狗 + 完成看文件标记**。
+3. **抓获回滚既有缺口（本轮发现未修，待裁决）**：`apply_caught` 把 progression
+   回滚到存档点 achieved，但导演 `_fired` 不回滚、`_consumed_interact` 也不回滚——
+   在「互动过关键节点（如合闸）→ 尚未走到下一个楼梯间存档点 → 被抓」的窗口里，
+   该节点成就被回滚掉且事件永不重发，`ev_c1_follow` 的 requires 从此不可满足=
+   章节链卡死。修法涉及导演 fired 语义（或 caught 时补 enter_checkpoint+按盘面
+   achieved 反注销 fired），属结构改动，留给制作人拍板。
+
+## 未验收
+
+- 实机手感：节目单卡位置/透明度、装备卡观感、滚轮切枪手感、字幕描边浓度（截图过
+  一轮视觉，最终定标在实机）。
+- 开始面板「节目单引导」开关实机点验。

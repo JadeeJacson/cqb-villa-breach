@@ -490,6 +490,107 @@ func _ready() -> void:
 	HorrorSettings.clear_all()
 	mode.reload_settings()
 
+	# ---------- M5 收口组：字幕层级 / 节目单引导 / 值班装备卡 / 切枪循环 ----------
+	# ① 字幕层必须压住视图枪（viewmodel_rig 的 CanvasLayer=5）——层号是唯一契约。
+	var ui_layer: CanvasLayer = mode.get_node_or_null("HorrorUI")
+	check("m5_horror_ui_layer_above_viewmodel", ui_layer != null and ui_layer.layer > 5 and ui_layer.layer < 10,
+		{"layer": ui_layer.layer if ui_layer != null else -1})
+	# ② 装备卡无枪不出卡（此组在任何 pickup 之前读）。
+	var equip0: bool = not mode.get("_equip_box").visible
+	# ③ 节目单链：签到 → 一章开门键 → 装备/磁带 → 上楼。power_f1_main 用直接
+	#    achieve（本套件 409 行已触发过 ev_c1_power，事件不重发是既有语义）。
+	var g0: Dictionary = mode.guide_state()
+	mode.interact("signin_sheet")
+	var g1: Dictionary = mode.guide_state()
+	mode.progression.achieve("power_f1_main")
+	mode.pickup("p17")
+	var g2: Dictionary = mode.guide_state()
+	mode._update_equipment_card()
+	var p17_row := ""
+	for row in mode.get("_equip_rows"):
+		if row["label"].visible:
+			p17_row += String(row["label"].text)
+	mode.pickup("m870")
+	mode._update_equipment_card()
+	var rows_now := 0
+	var all_text := ""
+	for row in mode.get("_equip_rows"):
+		if row["label"].visible:
+			rows_now += 1
+			all_text += String(row["label"].text) + "|"
+	mode.pickup("tape_guard_log")
+	mode.director.notify("enter_room", "stairwell1")
+	var g3: Dictionary = mode.guide_state()
+	check("m5_guide_chain_tracks_progression",
+		String(g0.get("main", "")).contains("签到表") and String(g0.get("chapter", "")) == "prologue"
+		and String(g1.get("main", "")).contains("配电线缆间") and String(g1.get("next", "")).contains("保安室")
+		and String(g2.get("main", "")).contains("值班日志")
+		and String(g3.get("main", "")).contains("配电柜") and String(g3.get("chapter", "")) == "ch2",
+		{"g0": g0, "g1": g1, "g2": g2, "g3": g3})
+	check("m5_equip_card_rows_and_ammo", equip0 and p17_row.contains("P17") and p17_row.contains("12")
+		and rows_now == 2 and all_text.contains("M870") and all_text.contains("4 /"),
+		{"unarmed_hidden": equip0, "p17_row": p17_row, "rows": rows_now, "text": all_text})
+	# ④ 缺件回落：二章主线键齐了但母带还没拿——主线必须先喊母带（上楼顶要用），
+	#    这是 roof 键（gate_roof 要三盘主线磁带）的软锁防线。
+	mode.interact("power_f2_main")
+	mode.pickup("tape_hdd")
+	var g4: Dictionary = mode.guide_state()
+	check("m5_guide_mother_tape_leftover_before_f3", String(g4.get("main", "")).contains("母带"),
+		{"g4": g4})
+	# ⑤ ch: 命名空间：二章 chapter_complete（stairwell2 事件）后 g_f2_up 记完成。
+	mode.pickup("tape_mother")
+	var g5: Dictionary = mode.guide_state()
+	mode.director.notify("enter_room", "stairwell2")
+	var g6: Dictionary = mode.guide_state()
+	check("m5_guide_chapter_done_namespace",
+		String(g5.get("main", "")).contains("上三楼")
+		and String(g6.get("main", "")).contains("机房") and String(g6.get("chapter", "")) == "ch3",
+		{"g5": g5, "g6": g6})
+	# ⑥ 切枪循环：滚轮口径只在启用槽位间轮转——从手枪（槽 2）滚滚轮跳过禁用的
+	#    步枪槽（0）落到霰弹（槽 1）再滚回来；全禁用（无枪期）原地不动。
+	var wm = mode.player.weapon_mgr
+	var idx_p17: int = mode._weapon_index("p17")
+	var idx_m870: int = mode._weapon_index("m870")
+	wm._switch_to(idx_p17)
+	var w1 := 0
+	while wm.current_index != idx_p17 and w1 < 120:
+		await get_tree().physics_frame
+		w1 += 1
+	wm._cycle_slot(1)
+	var w2 := 0
+	while wm.current_index != idx_m870 and w2 < 120:
+		await get_tree().physics_frame
+		w2 += 1
+	var cycled_fwd: int = wm.current_index
+	wm._cycle_slot(-1)
+	var w3 := 0
+	while wm.current_index != idx_p17 and w3 < 120:
+		await get_tree().physics_frame
+		w3 += 1
+	var cycled_back: int = wm.current_index
+	for kind in ["pistol", "rifle", "shotgun", "knife"]:
+		wm.set_slot_enabled(kind, false)
+	var frozen_idx: int = wm.current_index
+	wm._cycle_slot(1)
+	var frozen_after: int = wm.current_index
+	check("m5_weapon_cycle_skips_disabled_slots",
+		cycled_fwd == idx_m870 and cycled_back == idx_p17 and frozen_after == frozen_idx
+		and not wm.slot_enabled("rifle"),
+		{"p17": idx_p17, "m870": idx_m870, "fwd": cycled_fwd, "back": cycled_back,
+			"frozen": frozen_after, "w1": w1, "w2": w2, "w3": w3})
+	# ⑦ 引导开关与结局收卡：设置可关（不破坏氛围的玩家控制权）；结局后整卡收起。
+	mode.set_guide(false)
+	var guide_off: bool = not mode.get("_guide_box").visible
+	mode.set_guide(true)
+	mode.ending = "cut"
+	mode._push_guide_label()
+	var guide_end: bool = not mode.get("_guide_box").visible \
+		and String(mode.guide_state().get("main", "")) == ""
+	mode.ending = ""
+	mode._push_guide_label()
+	check("m5_guide_toggle_and_ending_hides", guide_off and guide_end,
+		{"off": guide_off, "end_hidden": guide_end})
+
 	# ---------- 收尾 ----------
 	var failures := checks.filter(func(x): return not x.ok).size()
 	var report: Dictionary = {"scope": "channel_zero m0 smoke", "engine": Engine.get_version_info().string, "checks": checks, "failures": failures}
