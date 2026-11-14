@@ -12,6 +12,7 @@
 | 值班装备卡 | `horror_mode.gd` `_build_equip_card` | 左下角：已授予武器 + 键位号（=真实键位 2/3）+ 弹匣/备弹读数 + 当前枪高亮。恐怖模式没有主线 HUD，而弹药是设计 3.5 的稀缺资源——看不见就没法做经济决策。无枪不出卡。 |
 | 切枪循环 | `weapon_manager.gd` `_cycle_slot` | `weapon_next`/`weapon_prev`（滚轮上下）只在**启用槽位**间轮转：恐怖模式未授予的枪不挡循环（旧口径从手枪滚滚轮被禁用的步枪槽卡死）；`weapon_prev` 原先注册了输入但没接线，补上。主线全开时轮转结果与旧版逐字一致。 |
 | 无枪期手持手电 | `flashlight_hand.gd`（新）+ `horror_mode._refresh_unarmed_view` | 开局无枪却端着没子弹的 AKM：FpsDirector 装配时就 `_enter` 点亮步枪视图，`w.visible=false` 只藏旧路径 Weapon 节点。现在无枪期把 holder 下全部枪件收起、换程序化手电筒+拳握（VM_LAYER 只进视图相机、挂 vm.holder 吃摆动；镜面/头部光溢出跟 `Player.flashlight_on`）；持枪后只收手电，真视图由切枪机构自己点亮（本函数只做减法，不代亮视图——多枪视图同亮是事故）。构图三拍教训：拳不能贴相机（透视放大成板）、筒轴不能顺视线（压缩成团，抬 38° 给侧影）、镜面朝外要靠头部光溢出读开关。 |
+| 房间门牌 | `room_plaques.gd`（新） | 任务文本说「配电线缆间」玩家却认不出哪扇门——按现实门牌在门洞旁挂房名牌：写「门后那间房」，挂进门前一侧右手法位，corridor*/street 通道不挂牌，36 块。择位两级避让：物理射线探墙贴墙（门叶层 4 不算挡）+ 摆件世界 AABB 判遮挡换侧（decor 纯视觉无碰撞体，射线看不见——d_utility 右侧实测被吸音板挡牌，实拍逮住）。牌面暗金属板+浅色描边房名（Label3D 未光照，暗场可读）。 |
 
 ## objectives 表口径（数据即真值，非程序可改）
 
@@ -25,7 +26,7 @@
 
 ## 门禁（2026-11-14 本机实测，全部 0 引擎错误）
 
-- 恐怖三套件：horror_smoke **48/0**（38 旧 + 10 新 M5 断言）、stalker_smoke 25/0、finale_smoke 23/0。
+- 恐怖三套件：horror_smoke **49/0**（38 旧 + 11 新 M5 断言）、stalker_smoke 25/0、finale_smoke 23/0。
 - 快速六件套：compile 147 + ui 37 + foundation 116 + mission_launch 57 + classroom 11 + tv_station 11 = 379/0。
 - 共享文件影响面：verify **842/0**、fps_state 218/0、fps_director 104/0、tdm 198/0。
 - 实拍验收：`_scratch/cz_ui_after2/` 四帧（字幕压枪/装备卡双枪/交互提示），场景化探针
