@@ -24,6 +24,18 @@
 - **缺件回落是软锁防线**：`gate_roof` 要三盘主线磁带（含母带），母带只在二章
   演播厅——玩家跳过它时节目单主线会先喊「演播厅 · 母带（上楼顶要用）」再放行三楼线。
 
+## 表现力轮（2026-11-15，`621ad7ee`）
+
+| 项 | 落点 | 说明 |
+|---|---|---|
+| 雪花屏 | `screen_fx.gdshader` + `screen_fx.gd` | 11 张实体屏贴脸屏面，状态表驱动（off/static/programme/rec）；时间驱动 ALU 噪点+扫描线+滚条，静电只在屏面；无障碍档缩雪花量。 |
+| 纸张阅读 | `paper_tex.gd` + `documents.json` | 8 份文档渲染到纹理、11 张桌面/地面散纸；kind=read 交互点（不消费可反复读）+ 全屏阅读面板。 |
+| 真监控 | `cctv_feed.gd` | 走廊×3+大厅 4 路 160×90 灰白馈源，2×2 挂保安室监控墙+值班室监视器 1 路；阴影图归零（`positional_shadow_atlas_size=0` 实证可用）、cull 只留结构+角色、离层整台停渲。 |
+| 枪械摆台 | GunKit 世界态 | P17/M870 侧躺拾取点桌面，拾取收枪、回滚退枪。 |
+| 假镜 | 镜面玻璃 quad + ReflectionProbe | 化妆间镜面常驻金属玻璃（探针环境反射），人影事件换剪影面散场换回。 |
+
+坑两条：`look_at` 不在树里抛 Node not inside tree（用 `look_at_from_position`）；headless 渲染是 dummy、`frame_post_draw` 不发会死等卡建图（纸面 headless 给占位色、post_draw 有界等待）。guard.monitor1 吃真馈源不叠雪花面（同位 z-fight）。
+
 ## 门禁（2026-11-14 本机实测，全部 0 引擎错误）
 
 - 恐怖三套件：horror_smoke **50/0**（38 旧 + 12 新 M5 断言）、stalker_smoke 25/0、finale_smoke 23/0。
