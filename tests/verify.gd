@@ -2824,10 +2824,13 @@ func _check_difficulty() -> void:
             sniper_upstairs = false
     _ok(sniper_upstairs, "加出来的狙击手仍然排在二楼（有纵深才叫狙击）")
 
-    # 越界编号必须夹回来：存档是 user:// 下的明文文件，手改一个 7 不能让索引炸掉
+    # 越界编号必须夹回来：存档是 user:// 下的明文文件，手改一个 7 不能让索引炸掉。
+    # 钉的是「表尾」不是某个具体档：DIFF_EVOLVED=3 进表后表尾是进化档（抄的标准行），
+    # 旧断言钉死 DIFF_PLAN[2]（噩梦）属于四档接入时漏重基的契约漂移。
+    var d_tail: Dictionary = GameState.DIFF_PLAN[GameState.DIFF_PLAN.size() - 1]
     var keep := GameState.difficulty
     GameState.difficulty = 7
-    _ok(int(GameState.diff_cfg()["enemies"]) == int(d2["enemies"]), "越界的难度编号被夹到最高档")
+    _ok(int(GameState.diff_cfg()["enemies"]) == int(d_tail["enemies"]), "越界的难度编号被夹到最高档")
     GameState.difficulty = keep
     _ok(GameState.diff_name() == "标准", "本局仍按标准档进行（检查完就还原，不污染后面的步骤）")
 
