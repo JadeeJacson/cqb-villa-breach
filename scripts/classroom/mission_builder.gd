@@ -39,6 +39,8 @@ static func initialize(root:Node3D) -> Dictionary:
 	# profile 与全图同源（cell/agent 覆盖真实胶囊）；cell 0.125→0.1：
 	# 教学楼拼接碰撞体多，缝宽 0.05~0.15m，0.125 栅格采不到接缝的桥接 cell。
 	mesh.cell_size=0.1;mesh.cell_height=0.1
+	# ⚠️ 半径不要抬到 0.42 以上：实测 0.42 会把 0.86~0.9m 的门洞整条蚀掉，
+	# B21 的门点直接掉出 navmesh（诊断 init=false: off_nav）。门宽是硬约束。
 	mesh.agent_radius=0.375;mesh.agent_height=1.875
 	mesh.agent_max_climb=0.25;mesh.agent_max_slope=40.0
 	mesh.geometry_parsed_geometry_type=NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
