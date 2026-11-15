@@ -449,7 +449,7 @@ func _on_shot_landed(at: Vector3, _normal: Vector3) -> void:
 	stalker.register_hit()
 
 ## horror 出生配装覆盖（M2.5 起走 WeaponManager 正式 API，方案见
-## docs/CHANNEL-ZERO-M2.md 主线协调节）：四类槽位全禁用（切枪被拒、持枪不开火、
+## docs/CHANNEL-ZERO-CLOSEOUT.md#channel-zero-m2 主线协调节）：四类槽位全禁用（切枪被拒、持枪不开火、
 ## 刀不算装备）+ 全槽视图隐藏 + 弹匣/备弹清零，开局即无枪可打。
 ## M1 的逐帧压制已删——禁用位是状态而非每帧覆盖，授予时逐类放开即可。
 func _apply_unarmed_start() -> void:

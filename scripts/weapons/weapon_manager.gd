@@ -31,7 +31,7 @@ func add_throwables(kind: String, n: int) -> void:
 
 
 ## 授予入口（与 add_throwables 同形态的增量 API；《零号频道》主线协调，
-## 方案见 docs/CHANNEL-ZERO-M2.md）：把 id 对应槽位的枪按「满匣上膛 +
+## 方案见 docs/CHANNEL-ZERO-CLOSEOUT.md#channel-zero-m2）：把 id 对应槽位的枪按「满匣上膛 +
 ## mags 列出的备用匣」发到玩家手里，返回 weapons 下标；id 不在枪表
 ## （WeaponData.slot_of < 0）返回 -1 且不改任何现状。
 ## 同 id 已在槽：原地重发不换节点——M870/FPS 导演在 setup 时捕获了 Weapon

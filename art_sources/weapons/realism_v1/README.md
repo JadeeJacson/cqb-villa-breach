@@ -31,7 +31,7 @@ godot --path . --resolution 1600x900 res://scenes/labs/realistic_weapon_lab.tscn
 
 构建阶段 whole.gltf/bin/PNG 是标准导出中间文件，不是交付清单，勿额外提交。发布只提交每把 core / foreend / furniture / magazine / optic.gltf 和 interface.json；运行时 glTF 均包含标准 data URI buffer/PNG，无假 GLB 后缀。source/*.generated.blend 真实生成、另开重验，但完整 LFS 链未建立，未声称源二进制已入仓。
 
-接口详见 docs/WEAPON-REALISM-V1-INTERFACE.md；本轮证据见 docs/qa/weapon-realism-v1/README.md。旧 carbine_v1 和人物训练枪均保留。
+接口详见 docs/WEAPONS-SPEC.md#weapon-realism-v1-interface；本轮证据见 docs/qa/weapon-realism-v1/README.md。旧 carbine_v1 和人物训练枪均保留。
 
 ## qbz（2026-11-01 入库，第十一把枪的美术侧）
 

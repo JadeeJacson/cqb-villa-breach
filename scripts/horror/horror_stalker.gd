@@ -11,7 +11,7 @@ extends Node3D
 ## - 消散双路径：照射满时 或 register_hit 累计 hits_to_disperse 次。
 ## - 楼梯间禁区：目标房或玩家进 stairwell* → 转 DORMANT 并 despawn（无屏幕处它进不去）。
 ## 移动：ctx 注入的 nav_path 逐路点运动学推进（不复用 Enemy 的战斗 AI/物理体，
-## 理由与替代关系见 docs/CHANNEL-ZERO-M1.md）。tick(dt) 可注入时间，测试不依赖真实帧。
+## 理由与替代关系见 docs/CHANNEL-ZERO-CLOSEOUT.md#channel-zero-m1）。tick(dt) 可注入时间，测试不依赖真实帧。
 
 const DORMANT := "DORMANT"
 const HERALDED := "HERALDED"

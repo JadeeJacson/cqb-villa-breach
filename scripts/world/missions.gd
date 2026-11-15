@@ -67,7 +67,7 @@ const MISSIONS := [
         "brief_head": "夜间行动 · 在劫匪的卡车开走前拦截商场里的雷管帮交易团伙",
         "span_note": "商场 56×48 m，地下停车场 + 两层卖场 + 交易层，中庭采光井贯通四层",
         # 2026-10-13 missions 对调：商场进 3 号终章位（叙事顺序 别墅→北仓→旅舍→商场，
-        # 制作人拍板见 docs/producer-decisions-2026-10-13.md；同日商场重构为四层结构）。
+        # 制作人拍板见 docs/PRODUCER-DECISIONS.md#producer-decisions-2026-10-13；同日商场重构为四层结构）。
         # 商场是限时图：卡车倒计时（truck_escape，difficulty 表）是硬约束，倒计时归零前
         # 没清完即任务失败。2026-10-13 四层重构后重推（probe_route_len 实测：目标 36 个、
         # 导航路程合计 1435.6m、最远一格 88m，约为旧版两倍）：

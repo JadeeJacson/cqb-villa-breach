@@ -1,7 +1,7 @@
 # Agent 接手入口
 
 开始制作前先读 `docs/ENGINEERING-STANDARDS.md`（怎么改、怎么验）和
-`docs/MASTER-PLAN-2026-10-23.md`（产品方向与阶段账）。
+`docs/MASTER-PLAN.md#master-plan-2026-10-23`（产品方向与阶段账）。
 
 ## 本机环境（固定，不要换）
 
@@ -84,14 +84,14 @@ tv_station_smoke，2026-11-04 起；当前 379 项断言：147+37+116+57+11+11�
 python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe --output F:\Dev\Projects\game-lab\_scratch\regress\<名字>
 ```
 
-- 全量回归（`--all`，当前 81 套；`run_regression.py` 共 82 个 SPECS，探索性的 `map_audit` 按设计只在显式点名时跑，
+- 全量回归（`--all`，当前 87 套；`run_regression.py` 共 88 个 SPECS（2026-11-15 实测，含 tdm×5 + spray），探索性的 `map_audit` 按设计只在显式点名时跑，
   含 legacy 几何 fixtures 与威慑仪器）只在发布前或大改动后跑：加 `--all`；
   也可 `--suites <名字>...` 挑单套件。跑过的套件才代表该套件的契约，没跑的不借旧数字。
 - **第 5 张正位图「放学后教学楼」（id 4，2026-11-03 入库，WIP）**：闸门是
   `classroom_smoke`（11 项，已在默认六件套里）。几何账于 **2026-11-11 重跑并分类入账**：
   `map_audit --audit-maps 4` 给 241 条候选，767 条 partial 查询中 442 条是跨楼层全对全查询
   （`end_gap>2m` 的 598 条里 442 条由此产生，非同层断裂），`navfit` 全部 `硬堵 0`；
-  逐类处置见 [`docs/qa/map-audit-20261111/README.md`](docs/qa/map-audit-20261111/README.md)。
+  逐类处置见 [`docs/qa/BOT-LEARNING-20261111.md#map-audit-20261111`](docs/qa/BOT-LEARNING-20261111.md#map-audit-20261111)。
   **仪器仍判 `map_acceptance: not_assessed`，分类入账不等于验收结清**。
   动这张图先读 `data/levels/classroom/classroom.mission.json` 的 `note` 与
   `tests/classroom/diag_*.gd`，别把冒烟绿当成图做完了。
@@ -150,12 +150,12 @@ python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.
 - **P2 重验（2026-11-11，160 局完整版）**：本机单局 41.2 秒（沙箱 228–894 秒是
   软渲染口径，别再按它缩样本）。四图 × 两档 × 20 局 **160/160 全部完成**，
   elite **四图全不如 rookie**、0/4 达线（留出图交换比 0.612 < 1.3），
-  四档 `experimental` 保留。详见 `docs/qa/p2-reverify-20261111/README.md`。
+  四档 `experimental` 保留。详见 `docs/qa/BOT-LEARNING-20261111.md#p2-reverify-20261111`。
 - **电视台正式开局建图缺陷已修**（提交 `6a758735`）：`SiteLevel.wait_nav_ready()`
   旧版只验资源层信号，正式 `main.tscn` 开局下 server graph 未提交就让 `fit_error`
   查询，于是 `wrong_nav_owner` / `done=false` / 682.9 秒。现复用仓库既有
   `navigation_status().queryable` 判据显式等 region 查询所有权，单局 43.3 秒正常收局。
-  诊断证据见 `docs/qa/nav-owner-fix-20261111/README.md`。**这是时序竞态不是地图几何缺陷**，
+  诊断证据见 `docs/qa/BOT-LEARNING-20261111.md#nav-owner-fix-20261111`。**这是时序竞态不是地图几何缺陷**，
   以后再看到 `wrong_nav_owner` 先查 region 查询所有权，不要改 `fit_error` 判据或地图数据。
 - **完整进化（2026-11-11）**：10 代 × 12 种群 × 2 局（244 局 / 1.12 小时）已在本机跑完，
   最优 `g9i9`，gen5 复古赛在固定种子上明显优于 gen0；**正式规模 160 局**独立种子复验里
@@ -163,7 +163,7 @@ python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.
   与已合入 `elite` 的 160 局验收 0/4 达线形成反转。
   **说明「四档不达线」主要是只跑 2 代、四档取自 gen0/gen1 的问题，不是方法无效；
   但候选仍不满足「四图全达线」**。
-  结论见 `docs/qa/p2-evolution-20261111/README.md`。当日制作人拍板把 `g9i9` 接入为
+  结论见 `docs/qa/BOT-LEARNING-20261111.md#p2-evolution-20261111`。当日制作人拍板把 `g9i9` 接入为
   **体验档「进化」**（`DIFF_EVOLVED=3`，菜单第四档；数值行逐字抄标准档——10 代进化全部在
   `difficulty=0` 下训练，同数值才能与「标准」一对一对照；档案 `evolved_g9i9.json` 入仓、
   `bot_profile` 套件 39 项钉住契约）。四档未动、五份档案全部仍 `experimental`；

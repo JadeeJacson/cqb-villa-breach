@@ -145,7 +145,7 @@ v1 的 heatmap 是 XZ 柱口径、跨楼层混合；v2 新增 `grid.dwell_by_flo
   elite 均分在**四张图全部低于** rookie（别墅 −52.87 vs −32.19、北仓 −91.75 vs −79.26、
   商场 45.16 vs 47.66 / 交换比 0.948、留出图电视台 26.60 vs 43.46 / 交换比 0.612 < 1.3），
   **0/4 达线，四档继续维持 experimental**。
-  详见 [`docs/qa/p2-reverify-20261111/README.md`](qa/p2-reverify-20261111/README.md)。
+  详见 [`docs/qa/BOT-LEARNING-20261111.md#p2-reverify-20261111`](qa/BOT-LEARNING-20261111.md#p2-reverify-20261111)。
   阶段性 143 局版（留出图当时判为不可评估）已作废。
 - 四档来源：`rookie = gen0 基线(=baseline_v0)`、`veteran = gen0 最优(g0i7)`、
   `elite = gen1 最优(g1i5)`、`ace = elite + 协同组精英中位`。
@@ -191,10 +191,10 @@ python tools/telemetry/run_acceptance.py --godot <godot-console.exe> --out <工�
 正确做法是在本机跑、把并行度提到 8、把样本量恢复。
 完整进化（10 代 × 12 种群 × 2 局 = 240 局）按此速率估计 25–40 分钟可跑完，
 2026-11-11 已在本机**跑完 10 代 / 244 局 / 1.12 小时**（原被建图缺陷阻断），结论见
-[`docs/qa/p2-evolution-20261111/README.md`](qa/p2-evolution-20261111/README.md)：最优 `g9i9`
+[`docs/qa/BOT-LEARNING-20261111.md#p2-evolution-20261111`](qa/BOT-LEARNING-20261111.md#p2-evolution-20261111)：最优 `g9i9`
 经 160 局正式规模复验四图差值全为正、留出图 1.664 达线，说明代数不足是四档不达线的主因；
 但候选仅 1/4 达线（商场 1.053 未达、两图比值无定义），四档仍未替换。
 原阻断项「电视台锦标赛开局 `wrong_nav_owner`」同日已定位并修复（`6a758735`，
 时序竞态：资源已就绪但 server graph 未提交），详见
-[`docs/qa/nav-owner-fix-20261111/README.md`](qa/nav-owner-fix-20261111/README.md)；
+[`docs/qa/BOT-LEARNING-20261111.md#nav-owner-fix-20261111`](qa/BOT-LEARNING-20261111.md#nav-owner-fix-20261111)；
 **修复只让留出图变得可评估，没有翻转四档不达线的结论**。

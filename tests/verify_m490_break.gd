@@ -2,7 +2,7 @@ extends Node3D
 ## m490 折转双管动作机的最小行为契约：铰链结构重挂、开→抛壳→合拢的进度几何、
 ## 开铰期间不可开火、弹药结算仍走 Weapon 原路径（整匣制不变）。
 ## 纯呈现层切片（折转语义 + 枪口上翘几何）；专属手臂模型未做，显式标记见
-## docs/WEAPON-ROUTING-2026-10-25.md。
+## docs/WEAPONS-SPEC.md#weapon-routing-2026-10-25。
 
 const M490BreakPresent = preload("res://scripts/fps/shotgun/m490_break_present.gd")
 
