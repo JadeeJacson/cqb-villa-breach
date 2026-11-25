@@ -23,4 +23,13 @@ python -m unittest discover -s tests/tools -p 'test_windows_build.py' -v
 - 官方 Godot 原生 ConfigFile 已验证 Web / Linux / Windows preset；Windows 为 x86_64 内嵌 PCK。
 - 全部 `tests/tools` 214 个单测另有 5 个既有错误：3 个缺 `docs/qa/fps-hands-feel/thumb-edge-boundary.json`，2 个既有 art 源指纹不匹配；相关文件本轮未改，不把专项构建工具通过写成全部工具通过。
 
+### 2026-11-25 实际导出与启动冒烟
+
+- 源修订：`83655d9f39a5df4936947ff836b04297ecf4d83e`；引擎：`4.7.2.stable.official.ed1daf0bf`。
+- 输出：`F:\Dev\Projects\game-lab\_scratch\release\cqb-windows-20261125\game\VillaBreach.exe`。
+- 导入 13.48s / 0 引擎错误；导出 64.31s / 0 引擎错误；官方 debug/release 模板 SHA256 已写入 `build-manifest.json`。
+- 产物：316,515,480 字节，AMD64 PE32+，内嵌 PCK；SHA256 `5a12f51e17138d5be381232982995230a1fe90713508fb042b4aaf6721f8ed08`。
+- 隔离 `APPDATA` 后以 `--headless --quit-after 180` 启动，退出码 0，日志无 `SCRIPT ERROR` / `ERROR:`，见 `runtime-startup.log`。
+- 边界：只证明导出包能启动到主菜单；完整首局、存档退出重进、分辨率/输入、4060 长时帧率与陌生玩家验收仍为 `not_assessed`。
+
 模板路径说明：Linux默认查找原XDG_DATA_HOME（或~/.local/share）下godot/export_templates/4.7.2.stable，也可显式`--templates`。因日志/存档隔离改变XDG_DATA_HOME，脚本会预检并复制官方Windows debug/release x86_64模板到隔离目录、记录SHA256，避免模板被隔离后找不到。模板单测使用合成文件，不是实际Windows导出。
