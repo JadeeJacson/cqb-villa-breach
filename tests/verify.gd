@@ -2467,7 +2467,7 @@ func _check_gun_kit(p) -> void:
         for which in ["muzzle", "sight", "port"]:
             if not anch.has(which):
                 bad += " %s 缺锚点 %s" % [d.model_kind, which]
-    _ok(bad == "", "十二把枪的基础零件与三个锚点都登记得到" + bad)
+    _ok(bad == "", "十三把枪的基础零件与三个锚点都登记得到" + bad)
 
     # ③ 穿透阶梯：同口径的枪可以并列，不把排序稳定性误当契约。
     var pens: Array[float] = []
@@ -2475,8 +2475,8 @@ func _check_gun_kit(p) -> void:
         var d := WeaponData.make(String((e as Dictionary)["id"]))
         pens.append(float(d.penetration))
     pens.sort()
-    _ok(pens == [4.0, 6.0, 6.0, 8.0, 12.0, 12.0, 16.0, 34.0, 34.0, 34.0, 34.0, 34.0],
-        "十二把枪的穿透多重集有序：" + str(pens))
+    _ok(pens == [4.0, 6.0, 6.0, 8.0, 12.0, 12.0, 16.0, 34.0, 34.0, 34.0, 34.0, 34.0, 34.0],
+        "十三把枪的穿透多重集有序：" + str(pens))
     _ok(not Weapon.can_penetrate(12.0, "wood_door") and not Weapon.can_penetrate(16.0, "wood_door")
             and Weapon.can_penetrate(34.0, "wood_door"),
         "冲锋枪(12)与手枪(16)都穿不过松木门板(20)，步枪(34)穿得过 → 「想打门后的人就得把门打开」这句话是真的")
@@ -2493,8 +2493,8 @@ func _check_gun_kit(p) -> void:
         var d := WeaponData.make(String((e as Dictionary)["id"]))
         loudness.append(float(d.loudness))
     loudness.sort_custom(func(a: float, b: float) -> bool: return a > b)
-    _ok(loudness == [1.45, 1.1, 1.1, 1.0, 1.0, 1.0, 1.0, 1.0, 0.85, 0.78, 0.78, 0.75],
-        "十二把枪裸响倍率多重集（基准 %dm）：%s" % [g, str(loudness)])
+    _ok(loudness == [1.45, 1.1, 1.1, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.85, 0.78, 0.78, 0.75],
+        "十三把枪裸响倍率多重集（基准 %dm）：%s" % [g, str(loudness)])
     var vk := WeaponData.make("vk9")
     var supp := s * float(vk.loudness)
     _ok(supp < 18.0, "VK-9 装抑制器后 %.1fm，比 AI 主动过来查的 18m 小 → 只惊动同一间房" % supp)
@@ -2594,7 +2594,7 @@ func _check_gun_kit(p) -> void:
 
 ## 三槽各选一：全部枪械免解锁，目录与跨槽校验仍在读侧执行。
 func _check_gun_select(p) -> void:
-    print("[TEST] 十枪自由选择与槽位")
+    print("[TEST] 十三枪自由选择与槽位")
     var ids := ""
     for w in (p.get("weapon_mgr") as Node).get("weapons") as Array:
         ids += String((w as Weapon).data.id) + " "
@@ -2610,8 +2610,8 @@ func _check_gun_select(p) -> void:
     _ok(GameState.gun_id(1) == "m870", "跨槽 id 仍被挡回该槽默认")
     GameState.loadout_guns = ["vk9", "m870", "p17"]
     _ok(GameState.gun_id(0) == "vk9", "没有任何生涯解锁标记也能直接选 VK-9")
-    _ok(GameState.gun_choices(0).size() == 7 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2,
-        "十二把枪全部进入候选圈（7/3/2）")
+    _ok(GameState.gun_choices(0).size() == 8 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2,
+        "十三把枪全部进入候选圈（8/3/2）")
     GameState.loadout_guns = keep
 
     var n := GameState.gun_choices(0).size()

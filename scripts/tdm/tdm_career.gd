@@ -5,6 +5,7 @@ extends RefCounted
 ## 明文存档可改：只累加合法的非负整数，坏字段当 0 处理，永不崩、不给负数。
 
 const PATH := "user://tdm_career.json"
+const TdmRank = preload("res://scripts/tdm/tdm_rank.gd")
 
 
 static func read() -> Dictionary:
@@ -25,8 +26,13 @@ static func validated(raw: Dictionary) -> Dictionary:
         "kills": _nat(raw.get("kills", 0)),
         "deaths": _nat(raw.get("deaths", 0)),
         "best_streak": _nat(raw.get("best_streak", 0)),
+        "rank_points": _nat(raw.get("rank_points", 0)),
         "map_matches": _nat_map(raw.get("map_matches", {})),
         "map_wins": _nat_map(raw.get("map_wins", {})),
+        "mode_matches": _nat_map(raw.get("mode_matches", {})),
+        "mode_wins": _nat_map(raw.get("mode_wins", {})),
+        "bomb_plants": _nat(raw.get("bomb_plants", 0)),
+        "bomb_defuses": _nat(raw.get("bomb_defuses", 0)),
     }
 
 
@@ -51,7 +57,11 @@ static func record_match(result: Dictionary) -> Dictionary:
     career.matches += 1
     career.kills += _nat(result.get("kills", 0))
     career.deaths += _nat(result.get("deaths", 0))
+    career.bomb_plants += _nat(result.get("bomb_plants", 0))
+    career.bomb_defuses += _nat(result.get("bomb_defuses", 0))
     career.best_streak = maxi(int(career.best_streak), _nat(result.get("streak", 0)))
+    # 段位分：胜场/K-D/连杀结算，单局净分由 TdmRank 钳制；总分不为负。
+    career.rank_points = maxi(0, int(career.rank_points) + TdmRank.points_for(result))
     var winner := int(result.get("winner", -1))
     var player_team := int(result.get("player_team", 0))
     if winner < 0:
@@ -69,6 +79,15 @@ static func record_match(result: Dictionary) -> Dictionary:
             mw[map_id] = int(mw.get(map_id, 0)) + 1
         career.map_matches = mm
         career.map_wins = mw
+    var mode_id := String(result.get("mode", "tdm"))
+    if mode_id != "":
+        var mode_matches: Dictionary = career.mode_matches
+        var mode_wins: Dictionary = career.mode_wins
+        mode_matches[mode_id] = int(mode_matches.get(mode_id, 0)) + 1
+        if winner == player_team:
+            mode_wins[mode_id] = int(mode_wins.get(mode_id, 0)) + 1
+        career.mode_matches = mode_matches
+        career.mode_wins = mode_wins
     var f := FileAccess.open(PATH, FileAccess.WRITE)
     if f != null:
         f.store_string(JSON.stringify(career, "  "))
@@ -86,4 +105,7 @@ static func summary_line(career: Dictionary) -> String:
     var kills := int(career.get("kills", 0))
     var deaths := int(career.get("deaths", 0))
     var kd := float(kills) if deaths == 0 else float(kills) / float(deaths)
-    return "死斗生涯 · %d 局 · %d 胜 · K/D %.1f" % [matches, int(career.get("wins", 0)), kd]
+    var summary := "死斗生涯 · %d 局 · %d 胜 · K/D %.1f" % [matches, int(career.get("wins", 0)), kd]
+    if int(career.get("bomb_plants", 0)) > 0 or int(career.get("bomb_defuses", 0)) > 0:
+        summary += " · 安放 %d / 拆除 %d" % [int(career.get("bomb_plants", 0)), int(career.get("bomb_defuses", 0))]
+    return summary

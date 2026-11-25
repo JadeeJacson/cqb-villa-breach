@@ -77,16 +77,17 @@ GitHub」是**远程沙箱时期**的产物，在本机不适用，不要再照�
 ## 门禁
 
 日常门禁 = 快速六件套（compile + ui + foundation + mission_launch + classroom_smoke +
-tv_station_smoke，2026-11-04 起；当前 379 项断言：147+37+116+57+11+11（2026-11-11 本机实测，compile 较旧账 +2；含 import 全程约 80 秒）），
+tv_station_smoke，2026-11-04 起；当前 385 项断言：153+37+116+57+11+11（2026-11-25 本机实测；含 import 全程约 80 秒）），
 `--output` 指到 `F:\Dev\Projects\game-lab\_scratch\regress\...`，不要落进工程：
 
 ```
 python tests/run_regression.py --godot F:\Dev\Projects\game-lab\engines\godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe --output F:\Dev\Projects\game-lab\_scratch\regress\<名字>
 ```
 
-- 全量回归（`--all`，当前 87 套；`run_regression.py` 共 88 个 SPECS（2026-11-15 实测，含 tdm×5 + spray），探索性的 `map_audit` 按设计只在显式点名时跑，
+- 全量回归（`--all`，当前 97 套；`run_regression.py` 共 98 个 SPECS（2026-11-25），探索性的 `map_audit` 按设计只在显式点名时跑，
   含 legacy 几何 fixtures 与威慑仪器）只在发布前或大改动后跑：加 `--all`；
   也可 `--suites <名字>...` 挑单套件。跑过的套件才代表该套件的契约，没跑的不借旧数字。
+- **全量基线（2026-11-25）**：最终代码覆盖 97 套、180538 项、0 引擎错误。首轮 `verify` 3 条旧枪表断言已同步；同步后首复跑 6 条已知门交互时序波动，第二复跑 `verify` 842/0。中途失败不删除、不改写成一次全绿。
 - **第 5 张正位图「放学后教学楼」（id 4，2026-11-03 入库，WIP）**：闸门是
   `classroom_smoke`（11 项，已在默认六件套里）。几何账于 **2026-11-11 重跑并分类入账**：
   `map_audit --audit-maps 4` 给 241 条候选，767 条 partial 查询中 442 条是跨楼层全对全查询

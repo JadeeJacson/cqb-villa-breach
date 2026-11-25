@@ -22,9 +22,11 @@ func check(ok: bool, label: String) -> void:
         print("[ARSENAL] FAIL ", label)
 
 func run() -> void:
-    check(Data.CATALOG.size() == 12, "twelve distinct weapons")
-    check(Data.ids_for_slot(0).size() == 7 and Data.ids_for_slot(1).size() == 3 and Data.ids_for_slot(2).size() == 2, "7/3/2 slot distribution")
-    check(GameState.gun_choices(0).size() == 7 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2, "all guns available without career unlock")
+    # 2026-11-17 军备末阶修复：ar_longrail 注册进 CATALOG（原为目录外的迁移身份），
+    # 枪表 12→13、主武器 7→8。下面的配件集合断言同口径更新。
+    check(Data.CATALOG.size() == 13, "thirteen distinct weapons")
+    check(Data.ids_for_slot(0).size() == 8 and Data.ids_for_slot(1).size() == 3 and Data.ids_for_slot(2).size() == 2, "8/3/2 slot distribution")
+    check(GameState.gun_choices(0).size() == 8 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2, "all guns available without career unlock")
     check(GameState.gun_id(0) == "ak", "default remains the actual AK")
     _check_migration()
     _check_cold_load_attachments()
@@ -109,8 +111,9 @@ func _check_cold_load_attachments() -> void:
 
 
 func _check_attachment_applicability() -> void:
-    # P4-2 S4/F4 契约：配件适用性的唯一真值在 WeaponData（sup_avail / fixed_optic），
-    # 与旧口径逐字对齐——可装抑制器 8 把、固定红点 7 把（含目录外 ar_longrail）。
+    # P4-2 S4/F4 契约：配件适用性的唯一真值在 WeaponData（sup_avail / fixed_optic）。
+    # ar_longrail 入目录后（2026-11-17 军备末阶修复，克隆 ar15）：
+    # 可装抑制器 8→9 把、固定红点目录内 6→7 把。
     var sup_ok_ids: Array[String] = []
     var fixed_ids: Array[String] = []
     for e in Data.CATALOG:
@@ -119,9 +122,9 @@ func _check_attachment_applicability() -> void:
             sup_ok_ids.append(id)
         if Data.make(id).fixed_optic:
             fixed_ids.append(id)
-    check(sup_ok_ids == ["ak", "ar15", "vk9", "br01", "qbz", "scar_l", "cs01", "p17"],
-        "suppressor applicability set is exactly the eight mountable guns")
-    check(fixed_ids == ["ar15", "br01", "qbz", "cs01", "m490", "ir40"],
+    check(sup_ok_ids == ["ak", "ar15", "ar_longrail", "vk9", "br01", "qbz", "scar_l", "cs01", "p17"],
+        "suppressor applicability set is exactly the nine mountable guns")
+    check(fixed_ids == ["ar15", "ar_longrail", "br01", "qbz", "cs01", "m490", "ir40"],
         "fixed-optic set matches the legacy forced-dot list (catalog guns)")
     check(Data.fixed_optic_of("ar_longrail") and not Data.fixed_optic_of("scar_l"),
         "ar_longrail fixed, scar_l free (inheritance exception holds)")

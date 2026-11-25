@@ -49,6 +49,9 @@ func _ready() -> void:
     continuous_cd = true
     contact_monitor = true
     max_contacts_reported = 4
+    # 引信只在 _integrate_forces 里倒数：落定睡着的雷会停止倒数、永不引爆
+    # （实测零初速雷约 1 秒即睡）。雷必须醒着等引信走完。
+    can_sleep = false
 
     var shape := CollisionShape3D.new()
     var s := SphereShape3D.new()

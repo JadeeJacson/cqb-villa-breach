@@ -8,6 +8,9 @@ signal resume_requested
 
 const Ui := preload("res://scripts/ui/ui_kit.gd")
 const TdmCareer = preload("res://scripts/tdm/tdm_career.gd")
+const TdmRank = preload("res://scripts/tdm/tdm_rank.gd")
+const CombatStyle = preload("res://scripts/tdm/combat_style.gd")
+const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 const BLUE := Color("68b9f0")
 const ORANGE := Color("f5a064")
 const CX := Ui.FRAME.x * 0.5
@@ -28,6 +31,8 @@ var _top: Control
 var _combat: Control
 var _overlay: Control
 var _board: Panel
+var _board_note: Label
+var _flash_white: ColorRect
 var _dialog: PanelContainer
 var _result: Control
 var _scores: Array[Label] = []
@@ -43,6 +48,7 @@ var _protection: Panel
 var _protection_text: Label
 var _death: Panel
 var _respawn: Label
+var _death_hint: Label
 var _reticle: Control
 var _kill_text: Label
 var _feed_rows: Array[Dictionary] = []
@@ -50,12 +56,17 @@ var _team_heads: Array[Label] = []
 var _board_rows: Array[Dictionary] = []
 var _personal: Label
 var _top_title: Label
+var _style_label: Label
+var _control_hint: Label
 var _result_foot: Label
 var _announce_label: Label
 var _announce_left := 0.0
 var _death_info: Label
 var _death_left := 0.0
 var _zone_label: Label
+var _round_label: Label
+var _objective_label: Label
+var _interaction_label: Label
 var _result_title: Label
 var _result_subtitle: Label
 var _result_restart: Button
@@ -89,18 +100,24 @@ func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
     _build()
     EventBus.hit_confirmed.connect(_on_hit_confirmed)
+    EventBus.explosion.connect(_on_flash_explosion)
     _refresh()
 
 
 func _exit_tree() -> void:
     if EventBus.hit_confirmed.is_connected(_on_hit_confirmed):
         EventBus.hit_confirmed.disconnect(_on_hit_confirmed)
+    if EventBus.explosion.is_connected(_on_flash_explosion):
+        EventBus.explosion.disconnect(_on_flash_explosion)
 
 
 func _process(delta: float) -> void:
     var was_hit := _hit_left > 0.0
     _hit_left = maxf(0.0, _hit_left - delta)
     _kill_left = maxf(0.0, _kill_left - delta)
+    if _flash_white != null and _flash_white.modulate.a > 0.0:
+        # 致盲白屏自然衰减（峰值 0.72 ≈ 0.8 秒可视，与主 HUD 口径一致）
+        _flash_white.modulate.a = maxf(0.0, _flash_white.modulate.a - delta * 0.9)
     _refresh()
     _kill_text.visible = _kill_left > 0.0 and bool(_player_row.get("alive", false))
     _kill_text.modulate.a = minf(1.0, _kill_left / 0.18)
@@ -192,9 +209,44 @@ func _score(team: int) -> int:
     return maxi(0, int(values[team])) if team < values.size() else 0
 
 
+func _combat_style() -> String:
+    return CombatStyle.validated(_snapshot.get("style", CombatStyle.DEFAULT))
+
+
 func _update_top() -> void:
     _top_title.text = "%s / %s" % [String(_snapshot.get("map_name", "")),
         String(_snapshot.get("mode_name", "团队死斗"))]
+    _top_title.tooltip_text = _top_title.text
+    _style_label.text = "%s · 单机 5v5" % CombatStyle.display_name(_combat_style())
+    _style_label.tooltip_text = CombatStyle.description(_combat_style())
+    var demolition := String(_snapshot.get("mode", "")) == "demolition"
+    if demolition:
+        _style_label.text = "%s · %s" % [String(_snapshot.get("role", "")), CombatStyle.display_name(_combat_style())]
+        if bool(_snapshot.get("training", false)):
+            _style_label.text += " · 训练"
+    var mobile := _combat_style() == CombatStyle.MOBILE
+    var hints: Array[String] = ["WASD 移动"]
+    if mobile:
+        hints.append("Shift 冲刺")
+    hints.append("C 蹲下" + ("（冲刺中再按＝滑铲）" if mobile else ""))
+    hints.append("左键 开火")
+    if mobile:
+        hints.append("右键 ADS")
+        hints.append("G 闪光 · B 破片")
+    hints.append("R 换弹")
+    hints.append("1/2/3 换武器")
+    if demolition:
+        hints.append("F 安放 / 拆除 / 拾取")
+        hints.append("V 队友观战")
+    hints.append("Tab 战绩 · Esc 暂停")
+    _control_hint.text = " · ".join(hints)
+    if _board_note != null:
+        _board_note.text = "3 秒复活 · 2 秒保护（开火取消） · %s · 独立生涯" % [
+            "无友伤 / 逮捕 / 救援 · G 闪光 · B 破片" if mobile else "无友伤 / 逮捕 / 投降 / 救援 · 无投掷"]
+        if demolition:
+            _board_note.text = "先赢 5 回合 · 第 5 回合换边 · 阵亡后 V 切换队友 · 爆破禁用自由观战"
+            if bool(_snapshot.get("training", false)):
+                _board_note.text = "爆破训练 · 第 2 回合换边 · 先赢 2 回合 · 不计生涯 · V 队友观战"
     _limit.text = String(_snapshot.get("limit_text", "100 杀获胜"))
     var zone: Variant = _snapshot.get("zone", {})
     if zone is Dictionary and not (zone as Dictionary).is_empty():
@@ -207,7 +259,15 @@ func _update_top() -> void:
         _zone_label.visible = true
     else:
         _zone_label.visible = false
-
+    _round_label.visible = demolition
+    _objective_label.visible = demolition
+    if demolition:
+        var bomb: Dictionary = _snapshot.get("bomb", {}) if _snapshot.get("bomb", {}) is Dictionary else {}
+        var phase := String(bomb.get("phase", ""))
+        var site := String(bomb.get("site", ""))
+        _round_label.text = "第 %d 回合 · %s%s" % [int(bomb.get("round", 0)),
+            String(bomb.get("phase_label", phase)), " · %s 包点" % site if not site.is_empty() else ""]
+        _objective_label.text = _bomb_objective(bomb, phase)
 
     var limit := maxi(1, int(_snapshot.get("limit", 100)))
     for team in 2:
@@ -221,6 +281,32 @@ func _update_top() -> void:
 ## 硬点占方：占点模式下 zone_hold 由 match 写进快照。
 func _zone_holds(team: int) -> bool:
     return bool(_snapshot.get("zone_hold_%d" % team, false))
+
+
+func _bomb_objective(bomb: Dictionary, phase: String) -> String:
+    var role := String(_snapshot.get("role", ""))
+    var state := String(bomb.get("bomb_state", "none"))
+    var site := String(bomb.get("site", ""))
+    match phase:
+        "prepare":
+            return "准备阶段 · %d 秒后交火" % maxi(0, ceili(float(bomb.get("remaining", 0.0))))
+        "round_end":
+            return "%s · %d 秒后下一回合" % [String(bomb.get("reason_label", "回合结束")),
+                maxi(0, ceili(float(bomb.get("remaining", 0.0))))]
+        "match_end":
+            return "比赛结束"
+        "planted":
+            if role == "防守方":
+                return "炸弹已安放 %s · 前往拆除" % site
+            return "守住 %s 包点 · 等待引爆" % site
+        "live":
+            if role == "进攻方":
+                if state == "carried":
+                    return "携带炸弹 · 前往 A / B 包点"
+                if state == "dropped":
+                    return "炸弹已掉落 · 立即回收"
+            return "阻止进攻方安放炸弹"
+    return ""
 
 
 func _update_combat() -> void:
@@ -239,7 +325,17 @@ func _update_combat() -> void:
     _protection_text.text = "复活保护 %.1f 秒 · 开火即取消" % protection
     _death.visible = not _player_row.is_empty() and not alive
     _respawn.text = "重返战场 · %d 秒" % maxi(0, ceili(float(_player_row.get("respawn", 0.0))))
-    _death_info.visible = _death_left > 0.0
+    if String(_snapshot.get("mode", "")) == "demolition":
+        _respawn.text = "回合结束自动归队"
+        _death_hint.text = "Tab 查看战绩 · V 切换队友"
+        _death_info.text = "观战 %s · V 切换 · 禁自由飞行" % String(_snapshot.get("spectate_name", "等待队友"))
+        _death_info.visible = true
+    else:
+        _death_hint.text = "自动复活 · Tab 查看战绩"
+    _death_info.visible = _death_info.visible and (_death_left > 0.0 or String(_snapshot.get("mode", "")) == "demolition")
+    var interaction := String(_snapshot.get("interaction_text", ""))
+    _interaction_label.text = interaction
+    _interaction_label.visible = not interaction.is_empty()
     _reticle.visible = alive
 
 
@@ -322,17 +418,27 @@ func _update_result() -> void:
         color = _team_color(winner)
     _result_title.text = title
     _result_title.add_theme_color_override("font_color", color)
-    _result_subtitle.text = "%s · 团队死斗   |   蓝队 %d : %d 橙队   |   本局结束" % [
-        String(_snapshot.get("map_name", "")), _score(0), _score(1)]
+    _result_subtitle.text = "%s · %s · %s   |   蓝队 %d : %d 橙队   |   本局结束" % [
+        CombatStyle.display_name(_combat_style()), String(_snapshot.get("map_name", "")),
+        String(_snapshot.get("mode_name", "团队死斗")), _score(0), _score(1)]
+    _result_subtitle.tooltip_text = _result_subtitle.text
     # 独立生涯落账（finish_match 已记）：本局个人数据 + 生涯总账一行。
     var career: Dictionary = _snapshot.get("career", {}) if _snapshot.get("career", {}) is Dictionary else {}
     var streak := int(career.get("best_streak", 0))
     var line := "本人本局 · 击杀 %d / 死亡 %d" % [int(_player_row.get("kills", 0)), int(_player_row.get("deaths", 0))]
+    if String(_snapshot.get("mode", "")) == "demolition":
+        line += " · 安放 %d / 拆除 %d" % [int(_snapshot.get("bomb_plants", 0)), int(_snapshot.get("bomb_defuses", 0))]
+        if bool(_snapshot.get("training", false)):
+            line += " · 训练不计生涯"
     if streak > 0:
         line += " · 生涯最佳连杀 %d" % streak
     var summary := String(TdmCareer.summary_line(career))
     if not summary.is_empty():
         line += "　|　" + summary
+    # 段位行（P2-3）：段内进度直接可见，结算页不只有「再开一局」的理由。
+    var rank_line := TdmRank.summary_line(career)
+    if not rank_line.is_empty():
+        line += "　|　" + rank_line
     _result_foot.text = line
 
 
@@ -342,15 +448,18 @@ func _update_dialog() -> void:
     match _phase:
         "paused":
             _dialog_title.text = "对局已暂停"
-            _dialog_message.text = "比赛计时与复活倒计时已暂停。\n单机 5v5 · 仅击杀计分 · 独立生涯，不计主游戏档案。"
+            _dialog_message.text = "%s · %s\n比赛计时与复活倒计时已暂停。\n单机 5v5 · 独立生涯，不计主游戏档案。" % [
+                CombatStyle.display_name(_combat_style()), String(_snapshot.get("mode_name", "团队死斗"))]
         "error":
             _dialog_title.text = "对局暂不可用"
             var error := String(_snapshot.get("error", ""))
             _dialog_message.text = error if not error.is_empty() else "比赛未能继续，请重开或返回主菜单。"
         _:
             _dialog_title.text = "%s · 准备对局" % String(_snapshot.get("map_name", ""))
-            _dialog_message.text = "正在等待地图与参赛队员就绪。\n本人 + 4 AI 对 5 AI · %d 杀或 %d 分钟。\n可随时返回主菜单。" % [
-                int(_snapshot.get("limit", 100)), int(round(float(_snapshot.get("remaining", 600.0)) / 60.0))]
+            _dialog_message.text = "%s · %s\n正在等待地图与参赛队员就绪。\n本人 + 4 AI 对 5 AI · %s · %d 分钟。\n可随时返回主菜单。" % [
+                CombatStyle.display_name(_combat_style()), String(_snapshot.get("mode_name", "团队死斗")),
+                String(_snapshot.get("limit_text", "100 杀获胜")),
+                int(round(float(_snapshot.get("remaining", 600.0)) / 60.0))]
 
 
 func _on_hit_confirmed(killed: bool) -> void:
@@ -390,13 +499,52 @@ func _build() -> void:
     _build_board()
     _zone_label = _label(_top, "", Ui.S_TINY, Ui.GOLD, Vector2(24, 84), Vector2(330, 24))
     _zone_label.visible = false
-    _death_info = _label(_death, "", Ui.S_BODY, Ui.GOLD, Vector2(12, 12), Vector2(360, 30))
+    _round_label = _label(_top, "", Ui.S_TINY, Ui.GOLD, Vector2(24, 108), Vector2(330, 24))
+    _objective_label = _label(_top, "", Ui.S_BODY, Ui.INK, Vector2(370, 108), Vector2(540, 28), true)
+    _round_label.visible = false
+    _objective_label.visible = false
+    _interaction_label = _label(_combat, "", Ui.S_LEAD, Ui.GOLD,
+        Vector2(440, 516), Vector2(400, 38), true)
+    _interaction_label.visible = false
+    _death_info = _label(_death, "", Ui.S_TINY, Ui.GOLD, Vector2(12, 92), Vector2(376, 22))
     _death_info.visible = false
     _announce_label = _label(_overlay, "", Ui.S_NUM, Ui.GOLD,
         Vector2(CX - 300, 128), Vector2(600, 76), true, true)
     _announce_label.visible = false
     _build_result()
     _build_dialog()
+    # 闪光白屏（最顶层）：alpha 由 _process 自然衰减，_on_flash_explosion 只抬峰。
+    _flash_white = ColorRect.new()
+    _flash_white.name = "闪光白屏"
+    _flash_white.color = Color(1, 1, 1, 1)
+    _flash_white.modulate.a = 0.0
+    _flash_white.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _flash_white.set_anchors_preset(Control.PRESET_FULL_RECT)
+    add_child(_flash_white)
+
+
+func _on_flash_explosion(pos: Vector3, is_flash: bool) -> void:
+    # 闪光致盲口径与主 HUD 一致：半径/近距必盲/面向点积 + EffectCover 遮蔽采样。
+    if not is_flash or not _setup_called:
+        return
+    if not is_instance_valid(_match_node) or _match_node.player == null:
+        return
+    var p: Player = _match_node.player
+    if p.is_dead:
+        return
+    var fs := ThrowableData.spec("flash")
+    var d := p.global_position.distance_to(pos)
+    if d >= float(fs["player_radius"]) and d >= float(fs["player_close"]):
+        return
+    if d >= float(fs["player_close"]) \
+            and p.eye_forward().dot((pos - p.eye_position()).normalized()) <= float(fs["player_dot"]):
+        return
+    var cover := EffectCover.sample(p.get_world_3d().direct_space_state, pos,
+        PackedVector3Array([p.eye_position()]), [], EffectCover.SOLID_MASK, true)
+    if not cover.ok or float(cover.exposure) <= 0.0:
+        return
+    _flash_white.modulate.a = maxf(_flash_white.modulate.a, 0.72)
+    AudioManager.play_2d("flash_ring", -4.0)
 
 
 ## 死亡信息（P0 killcam 配套）：被谁击杀 / 爆头 / 穿透。
@@ -417,7 +565,8 @@ func announce(text: String, tier: int) -> void:
 
 func _build_top() -> void:
     _top_title = _label(_top, "运输船 / 团队死斗", Ui.S_BODY, Ui.INK, Vector2(24, 26), Vector2(330, 28), false, true)
-    _label(_top, "单机 · 5v5", Ui.S_TINY, Ui.MUTED, Vector2(24, 56), Vector2(330, 24))
+    _style_label = _label(_top, "", Ui.S_TINY, Ui.GOLD, Vector2(24, 56), Vector2(330, 24))
+    _style_label.name = "当前风格"
     for team in 2:
         var x := 416.0 if team == 0 else 720.0
         var plate := _plate(_top, "队伍比分%d" % team, Vector2(x, 24), Vector2(144, 76), _team_color(team))
@@ -441,10 +590,10 @@ func _build_combat() -> void:
     _reserve = _label(ammo_plate, "/ 0", Ui.S_TITLE, Ui.MUTED, Vector2(172, 48), Vector2(120, 46))
     _protection = _plate(_combat, "复活保护", Vector2(458, 580), Vector2(364, 42), BLUE)
     _protection_text = _label(_protection, "", Ui.S_BODY, BLUE, Vector2(8, 4), Vector2(348, 34), true)
-    _death = _plate(_combat, "阵亡倒计时", Vector2(440, 290), Vector2(400, 136), ORANGE)
-    _label(_death, "你已阵亡", Ui.S_TITLE, ORANGE, Vector2(16, 14), Vector2(368, 40), true, true)
-    _respawn = _label(_death, "", Ui.S_TITLE, Ui.INK, Vector2(16, 58), Vector2(368, 40), true, true)
-    _label(_death, "自动复活 · Tab 查看战绩", Ui.S_TINY, Ui.MUTED, Vector2(16, 102), Vector2(368, 26), true)
+    _death = _plate(_combat, "阵亡倒计时", Vector2(440, 278), Vector2(400, 152), ORANGE)
+    _label(_death, "你已阵亡", Ui.S_TITLE, ORANGE, Vector2(16, 6), Vector2(368, 34), true, true)
+    _respawn = _label(_death, "", Ui.S_TITLE, Ui.INK, Vector2(16, 49), Vector2(368, 32), true, true)
+    _death_hint = _label(_death, "自动复活 · Tab 查看战绩", Ui.S_TINY, Ui.MUTED, Vector2(16, 119), Vector2(368, 20), true)
     _reticle = Control.new()
     _reticle.name = "准星与命中标记"
     _reticle.position = Ui.FRAME * 0.5 - Vector2(24, 24)
@@ -462,8 +611,9 @@ func _build_combat() -> void:
             "kind": _label(plate, "", Ui.S_TINY, Ui.MUTED, Vector2(150, 2), Vector2(44, 30), true),
             "victim": _label(plate, "", Ui.S_TINY, ORANGE, Vector2(200, 2), Vector2(138, 30)),
         })
-    _label(_combat, "WASD 移动 · Shift 疾跑 · C 蹲下 · 左键 开火 · 右键 瞄准 · R 换弹 · Tab 战绩 · Esc 暂停",
-        Ui.S_TINY, Ui.MUTED, Vector2(24, 684), Vector2(1232, 26), true)
+    _control_hint = _label(_combat, "", Ui.S_TINY, Ui.MUTED,
+        Vector2(24, 684), Vector2(1232, 26), true)
+    _control_hint.name = "风格操作提示"
 
 
 func _build_board() -> void:
@@ -488,7 +638,7 @@ func _build_board() -> void:
                 "deaths": _label(plate, "", Ui.S_BODY, Ui.MUTED, Vector2(326, 4), Vector2(46, 32)),
                 "state": _label(plate, "", Ui.S_TINY, Ui.MUTED, Vector2(382, 4), Vector2(114, 32)),
             })
-    _label(_board, "3 秒复活 · 2 秒保护（开火取消） · 无友伤 / 逮捕 / 投降 / 救援 · 独立生涯",
+    _board_note = _label(_board, "3 秒复活 · 2 秒保护（开火取消） · 无友伤 / 逮捕 / 投降 / 救援 · 独立生涯",
         Ui.S_TINY, Ui.MUTED, Vector2(24, 340), Vector2(1040, 26), true)
 
 
@@ -504,7 +654,11 @@ func _build_result() -> void:
     _result_restart = _button(buttons, "再来一局", func() -> void: restart_requested.emit())
     _button(buttons, "返回主菜单", func() -> void: menu_requested.emit())
     _result_foot = _label(_result, "", Ui.S_TINY, Ui.MUTED,
-        Vector2(160, 650), Vector2(960, 28), true)
+        Vector2(80, 638), Vector2(1120, 72), true)
+    _result_foot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    _result_foot.max_lines_visible = -1
+    _result_foot.clip_text = false
+    _result_foot.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 
 
 func _build_dialog() -> void:

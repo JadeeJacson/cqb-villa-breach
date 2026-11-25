@@ -78,6 +78,10 @@ var data: WeaponData
 var ammo_in_mag := 0
 var mags: Array[int] = []      # 备用弹匣：每个元素是这一匣现有的子弹数（满匣优先取）
 var is_reloading := false
+## TDM 技能特长乘数锚点：默认 1.0＝主线与旧存档行为逐字不变。
+## 只由 TDM 按 perks 在开局设置；武器重建（gun game 热换）后由 TdmPlayer 重挂。
+var reload_time_scale := 1.0
+var spread_scale := 1.0
 
 var _player: Player
 var _cam: Camera3D
@@ -316,6 +320,7 @@ func try_fire(spread_deg: float) -> bool:
         _drum_index += 1
         _drum_spin = 0.0
 
+    spread_deg = _player.fire_spread(data, spread_deg)
     var from := _player.eye_position()
     var base_dir := _player.eye_forward()
     var muzzle_world := _muzzle.global_position
@@ -329,7 +334,7 @@ func try_fire(spread_deg: float) -> bool:
 
     _blood_shot_id = Effects.next_blood_shot()
     for i in data.pellets:
-        var dir := Ballistics.cone_dir(shot_base, spread_deg)
+        var dir := Ballistics.cone_dir(shot_base, spread_deg * spread_scale)
         if _fire_bullet(from, dir, muzzle_world):
             any_hit = true
 
@@ -616,7 +621,7 @@ func start_reload() -> void:
     if ammo_in_mag <= 0:
         dry_reloads += 1
     is_reloading = true
-    _reload_timer = data.reload_time
+    _reload_timer = data.reload_time * reload_time_scale
     _slide_sound_done = false
     if data.id == "m490":
         _break_spent = data.mag_size - ammo_in_mag
@@ -680,7 +685,7 @@ func update(delta: float, ads_amount: float, is_current: bool) -> void:
     # 换弹推进（状态机，避免 await 悬挂在场景重载时）
     if is_reloading and not m870_managed:
         _reload_timer -= delta
-        if not _slide_sound_done and _reload_timer < data.reload_time * 0.45:
+        if not _slide_sound_done and _reload_timer < data.reload_time * reload_time_scale * 0.45:
             _slide_sound_done = true
             AudioManager.play_2d("reload_slide", -12.0)
         if _break_pivot != null:

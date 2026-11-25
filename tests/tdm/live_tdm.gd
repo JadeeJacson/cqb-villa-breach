@@ -1,7 +1,13 @@
 extends Node3D
 
+@export var combat_style := "mobile"
+@export var match_map := "cargo"
+## 场地半宽边界（x, z）：cargo 甲板 28×56 → 半宽 (14, 28)，容量外还有舷墙缓冲；
+## freight 堆场 40×44 → 半宽 (20, 22)。别的小图各自在场景里覆写。
+@export var match_bounds := Vector2(14.0, 28.0)
 var checks := 0
 var failed := 0
+var frame_ms: Array[float] = []
 var game: Node3D
 var shots := [0, 0]
 var travelled := {}
@@ -20,6 +26,23 @@ func check(value: bool, label: String) -> void:
 
 func _ready() -> void:
     run.call_deferred()
+
+
+func _process(delta: float) -> void:
+    if is_instance_valid(game) and game.phase == "running" and DisplayServer.get_name() != "headless":
+        frame_ms.append(delta * 1000.0)
+
+
+func frame_metrics() -> Dictionary:
+    if frame_ms.is_empty():
+        return {"rendered": false}
+    frame_ms.sort()
+    var total := 0.0
+    for value in frame_ms:
+        total += value
+    var p99 := frame_ms[mini(frame_ms.size() - 1, int(ceil(frame_ms.size() * 0.99)) - 1)]
+    return {"rendered": true, "frames": frame_ms.size(), "mean_fps": 1000.0 * frame_ms.size() / maxf(total, 0.001),
+        "p99_frame_ms": p99, "worst_frame_ms": frame_ms[-1]}
 
 
 func capture(label: String) -> void:
@@ -43,15 +66,15 @@ func sample() -> void:
         var distance: float = actor.distance_travelled
         travelled[row.slot] = float(travelled.get(row.slot, 0.0)) + distance - float(previous_distance.get(id, 0.0))
         previous_distance[id] = distance
-        if not actor.global_position.is_finite() or absf(actor.global_position.x) > 16.0 or absf(actor.global_position.z) > 31.0:
-            check(false, "actor remained inside ship: " + str(row.slot))
+        if not actor.global_position.is_finite() or absf(actor.global_position.x) > match_bounds.x or absf(actor.global_position.z) > match_bounds.y:
+            check(false, "actor remained inside arena: " + str(row.slot))
 
 
 func run() -> void:
     capture_dir = OS.get_environment("TDM_CAPTURE_DIR")
     game = load("res://scenes/tdm/match.tscn").instantiate()
     # 对局配置走注入（45s 测试局）：match 先从 TdmSettings 落默认，注入键再覆盖。
-    game.config = {"time_limit": 45, "kill_limit": 100, "map": "cargo"}
+    game.config = {"time_limit": 45, "kill_limit": 100, "map": match_map, "style": combat_style}
     get_tree().root.add_child(game)
     get_tree().current_scene = game
     var began := Time.get_ticks_msec()
@@ -115,7 +138,7 @@ func run() -> void:
     await capture("04-results")
     print("TDM_LIVE_METRICS ", JSON.stringify({"scores": game.scores, "shots": shots,
         "shooters": bot_shooters.keys(), "distance": travelled, "corpses": game.deaths.entries.size(),
-        "elapsed_wall_ms": Time.get_ticks_msec() - started}))
+        "elapsed_wall_ms": Time.get_ticks_msec() - started, "style": combat_style, "frame_metrics": frame_metrics()}))
     complete()
 
 

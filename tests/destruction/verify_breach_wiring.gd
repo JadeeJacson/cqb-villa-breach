@@ -75,27 +75,31 @@ func _run() -> void:
 	_ok(Wiring.hearing_edges(base) == base, "关闭时 hearing_edges 逐字返回原数组")
 	_ok(Wiring.openings.is_empty() and Wiring.rebakes == 0, "关闭时开口与重烘焙计数为 0")
 
-	# ---- ② 爆炸入口静态白名单：全仓不许出现第三个发射点 ----
+	# ---- ② 爆炸入口静态白名单：全仓不许出现未审计发射点 ----
 	var hits: Dictionary = {}
 	_scan("res://scripts", hits)
 	var total := 0
 	for k in hits:
 		total += int(hits[k])
-	_ok(total == 4, "全仓 EventBus.explosion.emit 共 4 处（实得 %d）" % total)
-	_ok(hits.size() == 2, "发射点只分布在 2 个脚本（实得 %d）" % hits.size())
+	_ok(total == 5, "全仓 EventBus.explosion.emit 共 5 处（实得 %d）" % total)
+	_ok(hits.size() == 3, "发射点分布在 3 个脚本（实得 %d）" % hits.size())
 	var throwable := "res://scripts/weapons/throwable.gd"
 	var door := "res://scripts/world/door.gd"
+	var demolition := "res://scripts/tdm/match.gd"
 	_ok(int(hits.get(throwable, 0)) == 2, "throwable.gd 手雷/闪光两处")
 	_ok(int(hits.get(door, 0)) == 2, "door.gd 门陷阱/破门炸药两处")
+	_ok(int(hits.get(demolition, 0)) == 1, "match.gd 爆破引信一处")
 	var t_text := FileAccess.get_file_as_string(throwable)
 	var d_text := FileAccess.get_file_as_string(door)
-	_ok(t_text.contains("Effects.explosion(") and d_text.contains("Effects.explosion("),
-		"两个发射点都走 Effects.explosion 演出")
+	var m_text := FileAccess.get_file_as_string(demolition)
+	_ok(t_text.contains("Effects.explosion(") and d_text.contains("Effects.explosion(")
+		and m_text.contains("Effects.explosion("), "三个发射点都走 Effects.explosion 演出")
 	_ok(t_text.count("EventBus.explosion.emit(pos, true)") == 1
 		and t_text.count("EventBus.explosion.emit(pos, false)") == 1
 		and d_text.count("EventBus.explosion.emit(pos, true)") == 1
-		and d_text.count("EventBus.explosion.emit(pos, false)") == 1,
-		"四个发射点各有 is_flash true/false 分流")
+		and d_text.count("EventBus.explosion.emit(pos, false)") == 1
+		and m_text.count("EventBus.explosion.emit(pos, false)") == 1,
+		"五个发射点各有 is_flash true/false 分流")
 
 	# ---- ③ 开启后爆炸分流记账 ----
 	Wiring.enabled = true
@@ -129,7 +133,22 @@ func _run() -> void:
 	Wiring.enabled = false
 	_ok(Wiring.hearing_edges(base).size() == base.size(), "再次关闭即不再追加开口")
 
-	# ---- ⑥ 复位 ----
+	# ---- ⑥ 实例作用域 ----
+	var first := Node3D.new()
+	var second := Node3D.new()
+	Wiring.enabled = false
+	Wiring.owner = null
+	Wiring.reset()
+	_ok(Wiring.claim(first), "first map can claim breach wiring")
+	_ok(not Wiring.claim(second), "second map cannot steal an active owner")
+	Wiring.release(second)
+	_ok(Wiring.enabled and Wiring.owner == first, "non-owner release leaves the active map untouched")
+	Wiring.release(first)
+	_ok(not Wiring.enabled and Wiring.owner == null, "owner release restores factory scope")
+	first.free()
+	second.free()
+
+	# ---- ⑦ 复位 ----
 	Wiring.reset()
 	_ok(Wiring.blasts.is_empty() and Wiring.openings.is_empty() and Wiring.rebakes == 0,
 		"收尾复位，不污染后续套件")

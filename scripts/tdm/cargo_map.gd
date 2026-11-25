@@ -80,9 +80,9 @@ func initialize() -> Dictionary:
     mesh.cell_height = NavigationServer3D.map_get_cell_height(map_rid)
     mesh.agent_radius = ceilf(CAPSULE_RADIUS / mesh.cell_size) * mesh.cell_size
     mesh.agent_height = ceilf(CAPSULE_HEIGHT / mesh.cell_height) * mesh.cell_height
-    mesh.edge_max_error = 0.3
-    mesh.detail_sample_distance = 0.5
-    mesh.detail_sample_max_error = 0.1
+    mesh.edge_max_error = 0.5
+    mesh.detail_sample_distance = 1.0
+    mesh.detail_sample_max_error = 0.2
     mesh.agent_max_climb = maxf(0.2, mesh.cell_height)
     mesh.agent_max_slope = 35.0
     mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS

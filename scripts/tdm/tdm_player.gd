@@ -1,5 +1,7 @@
 extends Player
 
+const CombatStyle = preload("res://scripts/tdm/combat_style.gd")
+
 var match_controller: Node
 var team_id := 0
 var slot_id := 0
@@ -27,8 +29,14 @@ func _ready() -> void:
     super._ready()
     flashlight_on = false
     flashlight.visible = false
-    weapon_mgr.flash_count = 0
-    weapon_mgr.frag_count = 0
+    # 战术道具按风格配给（S2c，2026-11-18）：机动 2 闪光 + 2 破片（gun game 热换不清账）；
+    # 经典维持零投掷（throw_allowed() 同口径双重闸门）。每次出生重建实例，天然按命重置。
+    if match_controller.config.get("style", CombatStyle.DEFAULT) == CombatStyle.MOBILE:
+        weapon_mgr.flash_count = 2
+        weapon_mgr.frag_count = 2
+    else:
+        weapon_mgr.flash_count = 0
+        weapon_mgr.frag_count = 0
     for weapon in weapon_mgr.weapons:
         weapon.attack_started.connect(break_protection)
     # 热换枪重建后重连出生保护（新 Weapon 实例没有旧连接）。
@@ -40,10 +48,14 @@ func _rebind_attack_started() -> void:
     for weapon in weapon_mgr.weapons:
         if weapon != null and not weapon.attack_started.is_connected(break_protection):
             weapon.attack_started.connect(break_protection)
+    # gun game 热换重建武器实例：重挂技能特长乘数（默认 1.0，主线不触发）。
+    if match_controller != null and match_controller.has_method("apply_player_perks"):
+        match_controller.apply_player_perks()
 
 
 func _physics_process(delta: float) -> void:
-    if match_controller.phase != "running":
+    if not match_controller.controls_active():
+        velocity = Vector3.ZERO
         return
     spawn_protection = maxf(0.0, spawn_protection - delta)
     # 自由观战/死亡镜头下身体原地待命（不走 WASD 位移）。
@@ -55,7 +67,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-    if match_controller.phase != "running":
+    if not match_controller.controls_active():
         return
     # 自由观战/死亡镜头接管输入；死透了也不许走路（旧账：死亡后 WASD 仍驱动）。
     if match_controller.camera_mode != "player" or is_dead:
@@ -66,6 +78,76 @@ func _unhandled_input(event: InputEvent) -> void:
         get_viewport().set_input_as_handled()
         return
     super._unhandled_input(event)
+
+
+func classic_style() -> bool:
+    return is_instance_valid(match_controller) and match_controller.config.get("style", CombatStyle.DEFAULT) == CombatStyle.CLASSIC
+
+
+func aim_requested() -> bool:
+    return not classic_style() and super.aim_requested()
+
+
+func sprint_requested() -> bool:
+    return not classic_style() and super.sprint_requested()
+
+
+func movement_speed(crouched: bool, sprinting: bool, ads: bool, peek: float, ads_factor: float) -> float:
+    if not classic_style():
+        return super.movement_speed(crouched, sprinting, ads, peek, ads_factor)
+    return CombatStyle.movement_speed(String(weapon_mgr.current().data.model_kind), crouched)
+
+
+func movement_acceleration() -> float:
+    if classic_style() and is_on_floor():
+        return 28.0
+    return super.movement_acceleration()
+
+
+func head_bob_scale() -> float:
+    return 0.35 if classic_style() else 1.0
+
+
+func fire_spread(data: WeaponData, requested: float) -> float:
+    if not classic_style():
+        return requested + (2.2 if is_sliding() else 0.0)
+    return CombatStyle.classic_spread(data, Vector2(velocity.x, velocity.z).length(), not is_on_floor())
+
+
+# ---- 滑铲（机动风格）：真实缩胶囊 + 速度突发衰减，经典风格一律关闭 ----
+func slide_enabled() -> bool:
+    return not classic_style()
+
+
+func slide_duration() -> float:
+    return 0.85
+
+
+func slide_burst(sprint_speed: float) -> float:
+    return maxf(sprint_speed * 1.3, 6.2)
+
+
+func slide_steering() -> float:
+    return 2.2
+
+
+func throw_allowed() -> bool:
+    # 经典风格禁投掷（HUD 底栏同口径）；机动风格 G 闪光 / B 破片。
+    return not classic_style()
+
+
+func _lean_input() -> float:
+    return 0.0 if classic_style() else super._lean_input()
+
+
+func _try_mantle(was_on_floor: bool, before: Vector3, wanted: Vector3, jumping: bool) -> void:
+    if not classic_style():
+        super._try_mantle(was_on_floor, before, wanted, jumping)
+
+
+func add_recoil(vert_deg: float, horiz_deg: float) -> void:
+    var scale := 0.7 if classic_style() else 1.0
+    super.add_recoil(vert_deg * scale, horiz_deg * scale)
 
 
 func break_protection() -> void:
@@ -138,10 +220,13 @@ func _throw_noise_lure() -> void:
 
 
 func _on_interact_pressed() -> void:
+    if match_controller.rules.mode == "demolition" and match_controller.try_bomb_interact(slot_id):
+        return
     pass
 
 
 func _on_interact_released() -> void:
+    match_controller.cancel_bomb_interaction(slot_id)
     pass
 
 
@@ -150,6 +235,9 @@ func _command_buddy(_what: int) -> void:
 
 
 func _update_interact_text() -> void:
+    if match_controller.rules.mode == "demolition":
+        current_interact_text = match_controller.bomb_prompt(slot_id)
+        return
     current_interact_text = ""
 
 

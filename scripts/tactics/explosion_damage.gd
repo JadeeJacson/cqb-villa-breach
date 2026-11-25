@@ -59,7 +59,7 @@ static func apply(from: Node3D, pos: Vector3, spec: Dictionary, instigator: Node
 				false, pos, attacker, "grenade")
 	# 玩家：玩家曲线
 	var p := tree.get_first_node_in_group("player") as Player
-	if p != null and not p.is_dead:
+	if p != null and not p.is_dead and not p.is_in_group("tdm_combatants"):
 		var d := p.global_position.distance_to(pos)
 		if d < p_radius:
 			var exposure := _exposure(space, pos, p)
@@ -75,6 +75,23 @@ static func apply(from: Node3D, pos: Vector3, spec: Dictionary, instigator: Node
 			var exposure := _exposure(space, pos, buddy)
 			if exposure > 0.0:
 				buddy.take_damage((p_peak * (1.0 - d / p_radius) + p_floor) * exposure, false, pos, attacker, "grenade")
+	# TDM 交战者（独立对战）：玩家曲线，结算走各自对局的 damage_actor——
+	# 友军免疫/坚韧特长/出生保护/击杀账全在对局规则里，这里只负责把伤害送进去。
+	# 主游戏不存在 tdm_combatants 组，此段零漂移。
+	for c in tree.get_nodes_in_group("tdm_combatants"):
+		var combatant := c as Node3D
+		if combatant == null or combatant.is_dead:
+			continue
+		var d := combatant.global_position.distance_to(pos)
+		if d >= p_radius:
+			continue
+		var exposure := _exposure(space, pos, combatant)
+		if exposure <= 0.0:
+			continue
+		combatant.receive_weapon_hit((p_peak * (1.0 - d / p_radius) + p_floor) * exposure,
+			false, pos, attacker, "grenade", {"position": pos, "direction": (combatant.global_position - pos).normalized(),
+				"bomb_credit": bool(spec.get("bomb_credit", false)),
+				"credit_slot": int(spec.get("credit_slot", -1))})
 	return damaged_enemies
 
 

@@ -314,6 +314,7 @@ const SLOT_SIDEARM := 2           # 键位 3
 const CATALOG := [
     {"id": "ak", "slot": SLOT_PRIMARY},
     {"id": "ar15", "slot": SLOT_PRIMARY},
+    {"id": "ar_longrail", "slot": SLOT_PRIMARY},
     {"id": "vk9", "slot": SLOT_PRIMARY},
     {"id": "br01", "slot": SLOT_PRIMARY},
     {"id": "qbz", "slot": SLOT_PRIMARY},

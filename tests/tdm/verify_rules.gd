@@ -130,6 +130,12 @@ func _check_gungame() -> void:
     game._physics_process(3.1)
     check(String(game.player.weapon_mgr.current().data.id) == "ar15",
         "respawn keeps the advanced gun")
+    for gun_id: String in game.rules.GUN_ORDER:
+        check(WeaponData.slot_of(gun_id) >= 0, "ladder weapon registered: " + gun_id)
+    game.rules.levels[0] = game.rules.GUN_ORDER.size() - 2
+    game.rules.credit_kill(0, 0, 5, 1)
+    check(String(game.player.weapon_mgr.current().data.id) == String(game.rules.GUN_ORDER[-1]),
+        "penultimate kill equips actual final ladder weapon")
     # 打完全表即胜
     game.rules.levels[0] = game.rules.GUN_ORDER.size() - 1
     var final_victim: Node3D = game.roster[7].actor

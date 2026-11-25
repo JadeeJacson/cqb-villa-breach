@@ -40,6 +40,7 @@ func setup(manager,actor,vm) -> bool:
     weapon.m870_managed=true
     weapon.m870_reload_request=func():sm.request("reload")
     view.visible=false
+    sm.action_speed_query=_action_speed
     sm.ammo_query=func():return weapon.ammo_in_mag
     sm.reserve_query=func():return weapon.reserve_rounds()
     sm.ready_query=func():return not weapon.m870_needs_pump
@@ -73,7 +74,25 @@ func set_dead(value:bool) -> void:
         sm.dead=false;on_weapon_changed()
 
 func _pressed(action:String) -> bool:
-    return bool(input_source.call(action)) if input_source.is_valid() else Input.is_action_pressed(action)
+    if input_source.is_valid():return bool(input_source.call(action)) # Test-only injection.
+    if action=="aim":return player.aim_requested()
+    return Input.is_action_pressed(action)
+func _action_speed(phase:String) -> float:
+    var scale:=1.0
+    if phase in ["load_begin","shell","load_end","pump"] and "reload_time_scale" in weapon:
+        scale=float(weapon.reload_time_scale)
+    elif phase in ["draw","holster"] and "swap_time_scale" in wm:
+        scale=float(wm.swap_time_scale)
+    return 1.0/maxf(scale,0.01) if is_finite(scale) else 1.0
+func dispose() -> void:
+    set_dead(true)
+    weapon.m870_managed=false
+    weapon.m870_reload_request=Callable()
+    if sm.event_emitted.is_connected(_event):sm.event_emitted.disconnect(_event)
+    sm.action_speed_query=Callable()
+    sm.ammo_query=Callable();sm.reserve_query=Callable();sm.ready_query=Callable()
+    if is_instance_valid(view):view.queue_free()
+    _fire_latch=false
 func handle_input(event:InputEvent) -> bool:
     if not is_managed():return false
     if event.is_action_pressed("fire"):_fire_latch=true;return true
@@ -111,6 +130,7 @@ func tick(dt:float) -> void:
     _was_on_floor=grounded
     _fall_speed=velocity.y
     var inp:={"ads":_pressed("aim"),"fire":_pressed("fire") or _fire_latch,
+        "ads_speed_scale":wm.ads_speed_scale if "ads_speed_scale" in wm else 1.0,
         "sprint":bool(player.get("_sprinting")),"on_floor":grounded,
         "crouch":player.is_crouched()}
     _fire_latch=false

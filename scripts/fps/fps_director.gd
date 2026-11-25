@@ -68,6 +68,7 @@ var _managed := false
 var _dead := false
 var _profile: Dictionary = {}
 var _reload_speed := Profiles.AK_RELOAD_SPEED
+var _reload_action_rate := 1.0
 var _serial := 0
 var _throw_kind := "flash"
 var _fire_latch := false
@@ -638,6 +639,7 @@ func _new_machine() -> void:
     if sm != null and sm.event_emitted.is_connected(_on_event):
         sm.event_emitted.disconnect(_on_event)
     sm = Machine.new(_profile, SEED + _serial)
+    sm.action_speed_query = _action_speed
     sm.mag_query = func() -> int: return int(weapon.ammo_in_mag)
     sm.reserve_query = func() -> int: return int(weapon.reserve_rounds())
     if _snapshot_reload():
@@ -661,6 +663,7 @@ func tick(delta: float) -> void:
         "sprint": bool(player.get("_sprinting")),
         "crouch": player.is_crouched() if player.has_method("is_crouched") else false,
         "ads": _pressed("aim"),
+        "ads_speed_scale": wm.ads_speed_scale if "ads_speed_scale" in wm else 1.0,
         "fire": _pressed("fire") or _fire_latch,
     }
     _fire_latch = false
@@ -684,7 +687,7 @@ func tick(delta: float) -> void:
     elif view.has_method("sync_state"):
         view.sync_state(delta, snap, int(weapon.ammo_in_mag))
     elif float(view.rate) != 0.0:
-        view.advance(delta)
+        view.advance(delta * _reload_action_rate)
         if _view_end_pending:
             _view_end_pending = false
             if float(view.rate) != 0.0:
@@ -729,9 +732,38 @@ func _drive_hand_action(snap: Dictionary) -> void:
 
 
 func _pressed(action: String) -> bool:
+    # Explicit test input injection is not a production input path.
     if input_source.is_valid():
         return bool(input_source.call(action))
+    if action == "aim":
+        return player.aim_requested()
     return Input.is_action_pressed(action)
+
+
+func _action_speed(action: int) -> float:
+    var scale := 1.0
+    if _is_reload(action) and "reload_time_scale" in weapon:
+        scale = float(weapon.reload_time_scale)
+    elif action in [Machine.Action.DRAW, Machine.Action.HOLSTER] and "swap_time_scale" in wm:
+        scale = float(wm.swap_time_scale)
+    return 1.0 / maxf(scale, 0.01) if is_finite(scale) else 1.0
+
+
+## Hot loadout replacement must retire holder-owned views as well as this node.
+func dispose() -> void:
+    _leave()
+    if sm != null:
+        if sm.event_emitted.is_connected(_on_event):
+            sm.event_emitted.disconnect(_on_event)
+        sm.action_speed_query = Callable()
+        sm.mag_query = Callable()
+        sm.reserve_query = Callable()
+        sm.charge_query = Callable()
+    for cached in _slots.values():
+        if is_instance_valid(cached.view):
+            cached.view.queue_free()
+    _slots.clear()
+    _fire_latch = false
 
 
 ## 准星红点：视图自带真实红点瞄具，HUD 那颗 2D 点在接管期间隐藏（临时手段，P6 重写 HUD 时换成正式接口）
@@ -944,6 +976,7 @@ func _sfx(key: String, db: float, pitch: float) -> void:
 # ---- 换弹：状态机管时间与结算，视图管手与弹匣 ----
 
 func _begin_view_reload() -> void:
+    _reload_action_rate = sm.action_rate
     # Weapon 的内置换弹计时器让位给状态机：保持“换弹中”状态，由 reload_commit 事件调 _finish_reload
     weapon.is_reloading = true
     weapon._reload_timer = 1.0e6

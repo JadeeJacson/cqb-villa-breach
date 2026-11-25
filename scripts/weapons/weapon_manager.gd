@@ -68,11 +68,22 @@ func rebuild_loadout(ids: Array) -> bool:
     for slot in WeaponData.SLOT_COUNT:
         if WeaponData.slot_of(String(ids[slot])) < 0:
             return false
+    # Retire pending actions before replacing their Weapon/view references.
+    if throwing:
+        _end_throw("cancelled", "loadout_rebuilt")
+    _cancel_swap_tween()
+    _swap_target = -1
+    _swap_timer = 0.0
+    switching = false
+    ads_amount = 0.0
+    vm.ads_t = 0.0
     # 1) 拆导演：它们缓存着即将释放的 Weapon 引用，先脱钩。
     if rifle_director != null:
+        rifle_director.dispose()
         rifle_director.queue_free()
         rifle_director = null
     if m870_director != null:
+        m870_director.dispose()
         m870_director.queue_free()
         m870_director = null
     director = null
@@ -86,6 +97,9 @@ func rebuild_loadout(ids: Array) -> bool:
         var w := Weapon.new()
         vm.holder.add_child(w)
         w.setup(_player, _cam, d, vm)
+        # Player/per-slot action policy survives replacement; rebuilt listeners may override it.
+        if is_instance_valid(existing):
+            w.reload_time_scale = existing.reload_time_scale
         _issue_ammo(w, [d.mag_size, d.mag_size, d.mag_size])
         w.visible = slot == current_index
         weapons[slot] = w
@@ -131,6 +145,9 @@ var weapons: Array[Weapon] = []
 var current_index := 0
 var ads_amount := 0.0            # 0 腰射 .. 1 瞄准（平滑过渡）
 var switching := false
+## TDM 技能特长乘数锚点：默认 1.0＝主线行为不变，仅 TDM 开局按 perks 设置。
+var swap_time_scale := 1.0
+var ads_speed_scale := 1.0
 var vm: ViewModelRig             # 视图模型骨架：枪由它下面那台同步相机画
 var director = null              # FpsDirector（USE_FPS_PIPELINE 且有步枪槽时才有）
 
@@ -138,6 +155,8 @@ var _player: Player
 var _cam: Camera3D
 var _swap_timer := 0.0
 var _swap_target := -1
+var _swap_tween: Tween
+var _swap_duration_scale := 1.0
 const ThrowView = preload("res://scripts/tactics/throw_view.gd")
 var throw_phase := "idle"
 var throw_failure := ""
@@ -336,8 +355,8 @@ func _process(delta: float) -> void:
         director.tick(delta)
     else:
         # ADS 平滑
-        var want_ads := not throwing and Input.is_action_pressed("aim") and not weapons[current_index].is_reloading
-        ads_amount = move_toward(ads_amount, 1.0 if want_ads else 0.0, delta * 7.0)
+        var want_ads := not throwing and _player.aim_requested() and not weapons[current_index].is_reloading
+        ads_amount = move_toward(ads_amount, 1.0 if want_ads else 0.0, delta * 7.0 * ads_speed_scale)
         vm.ads_t = ads_amount         # 视图模型的摆动随机压低
 
     # FOV 过渡
@@ -385,7 +404,8 @@ func _try_shoot() -> void:
 ## 实证），必须先 has_method 探测；无接口一律视为「刀槽不在」，与旧版
 ## 「拒绝看不见的刀」同语义，只是把崩溃换成拒绝。
 func _knife_slot_live() -> bool:
-    return director != null and director.has_method("has_slot") and director.has_slot(3)
+    var owner = rifle_director if rifle_director != null else director
+    return owner != null and owner.has_method("has_slot") and owner.has_slot(3)
 
 
 ## 滚轮/换枪键的循环（weapon_next/weapon_prev）：只在启用槽位之间轮转——
@@ -414,11 +434,13 @@ func _switch_to(index: int) -> void:
         return # Never select an invisible knife after a view import failure.
     if director != null and director.try_switch(index):
         return                    # 接管期间：状态机管收枪→生效→拔枪，生效那一刻回调 _commit_switch
+    _cancel_swap_tween()
     _swap_target = index
-    _swap_timer = 0.18
+    _swap_duration_scale = maxf(swap_time_scale, 0.01) if is_finite(swap_time_scale) else 1.0
+    _swap_timer = 0.18 * _swap_duration_scale
     var w := weapons[current_index]
-    var tw := _player.create_tween()
-    tw.tween_property(w, "position:y", w.position.y - 0.22, 0.16)
+    _swap_tween = _player.create_tween()
+    _swap_tween.tween_property(w, "position:y", w.position.y - 0.22, 0.16 * _swap_duration_scale)
     AudioManager.play_2d("reload_click", -18.0)
 
 
@@ -426,16 +448,24 @@ func _apply_switch() -> void:
     _commit_switch(_swap_target)
 
 
+func _cancel_swap_tween() -> void:
+    if _swap_tween != null and _swap_tween.is_valid():
+        _swap_tween.kill()
+    _swap_tween = null
+
+
 ## 切枪生效：旧路径在下收计时到点时调；接管期间由状态机的 swap 事件调
 func _commit_switch(index: int) -> void:
+    _cancel_swap_tween()
+    var duration_scale := _swap_duration_scale if _swap_target >= 0 else (maxf(swap_time_scale, 0.01) if is_finite(swap_time_scale) else 1.0)
     weapons[current_index].visible = false
     current_index = index
     _swap_target = -1
     var w := weapons[current_index]
     w.visible = true
     w.position = w.data.hip_pos + Vector3(0, -0.2, 0)
-    var tw := _player.create_tween()
-    tw.tween_property(w, "position", w.data.hip_pos, 0.14)
+    _swap_tween = _player.create_tween()
+    _swap_tween.tween_property(w, "position", w.data.hip_pos, 0.14 * duration_scale)
     if rifle_director != null:rifle_director.on_weapon_changed()
     if m870_director != null:m870_director.on_weapon_changed()
     _select_director()
@@ -447,6 +477,9 @@ func _commit_switch(index: int) -> void:
 
 func _throw(kind: String) -> void:
     if kind not in ["flash", "frag"] or throwing or _player.is_dead:
+        return
+    if not _player.throw_allowed():
+        throw_changed.emit(kind, "rejected", "style")
         return
     if switching or _swap_target >= 0 or current().is_reloading:
         throw_changed.emit(kind, "rejected", "weapon_busy")

@@ -166,6 +166,12 @@ const TARGETS := [
     "res://tests/telemetry/verify_telemetry.gd",
     "res://tests/verify_fire_fx.gd",
     "res://tests/verify_adaptive.gd",
+    "res://scripts/tdm/bomb_rules.gd",
+    "res://scripts/tdm/freight_map.gd",
+    "res://scripts/destruction/panel_wall.gd",
+    "res://tests/tdm/verify_demolition.gd",
+    "res://tests/destruction/verify_panel_wall.gd",
+    "res://tests/destruction/verify_breach_slice.gd",
 ]
 
 

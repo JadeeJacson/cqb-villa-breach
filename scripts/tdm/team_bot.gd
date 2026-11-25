@@ -1,6 +1,8 @@
 extends CharacterBody3D
 
 const TeamRig = preload("res://scripts/tdm/team_rig.gd")
+const CombatStyle = preload("res://scripts/tdm/combat_style.gd")
+const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 
 var match_controller: Node
 var team_id := 0
@@ -38,6 +40,16 @@ var _hold_long := false
 var _gun_id := "ak"
 var _reaction_scale := 1.0
 var _spread_scale := 1.0
+# 滑铲（机动风格）：沿导航方向的短促爆发 + 蹲姿权重；冷却用对局种子驱动，可复现。
+var _slide_t := 0.0
+var _slide_speed0 := 0.0
+var _slide_cd := 0.0
+var _was_engaging := false
+# 战术道具（机动风格）：每条命 1 闪光 + 1 破片；致盲/引信/伤害全走真实管线。
+var _blind_t := 0.0
+var _flash_count := 0
+var _frag_count := 0
+var _throw_cd := 0.0
 
 
 func _ready() -> void:
@@ -74,12 +86,17 @@ func _ready() -> void:
     _nav.path_desired_distance = 0.45
     _nav.target_desired_distance = 0.65
     _nav.avoidance_enabled = true
-    _nav.max_speed = 3.6
+    _nav.max_speed = maxf(3.6, _movement_speed(false))
     _nav.avoidance_priority = 0.4 + float(slot_id) * 0.04
     _nav.velocity_computed.connect(_move_safe)
     add_child(_nav)
     _build_visual()
     SoundBus.heard.connect(_on_heard)
+    EventBus.explosion.connect(_on_explosion)
+    # 战术道具按风格配给（每次出生重建实例，天然按命重置）。
+    if match_controller.config.get("style", CombatStyle.DEFAULT) == CombatStyle.MOBILE:
+        _flash_count = 1
+        _frag_count = 1
     _choose_goal()
 
 
@@ -90,6 +107,8 @@ func apply_gun(id: String) -> void:
     _gun_id = id
     _weapon = WeaponData.make(id)
     _ammo = _weapon.mag_size
+    _reload_clock = 0.0
+    _nav.max_speed = maxf(3.6, _movement_speed(false))
     var mount: Node3D = _visual.joint("Hand_R").get_node("WeaponMount")
     for c in mount.get_children():
         c.queue_free()
@@ -154,7 +173,8 @@ func _build_visual() -> void:
 
 
 func _physics_process(delta: float) -> void:
-    if is_dead or match_controller.phase != "running":
+    if is_dead or not match_controller.controls_active():
+        velocity = Vector3.ZERO
         return
     spawn_protection = maxf(0.0, spawn_protection - delta)
     _scan_clock -= delta
@@ -162,14 +182,23 @@ func _physics_process(delta: float) -> void:
     _reaction -= delta
     _memory = maxf(0.0, _memory - delta)
     _goal_clock -= delta
-    if _reload_clock > 0.0:
-        _reload_clock -= delta
-        if _reload_clock <= 0.0:
-            _ammo = _weapon.mag_size
+    _tick_reload(delta)
+    _blind_t = maxf(0.0, _blind_t - delta)
+    _throw_cd = maxf(0.0, _throw_cd - delta)
     if _scan_clock <= 0.0:
         _scan_clock = 0.18 + _rng.randf_range(0.0, 0.06)
         _scan()
     var engaging: bool = is_instance_valid(target) and not target.is_dead
+    # 滑铲触发：机动风格、刚进入交战、跑动速度足、在地面、冷却已好。
+    _slide_cd = maxf(0.0, _slide_cd - delta)
+    if _slide_t <= 0.0 and _slide_cd <= 0.0 and engaging and not _was_engaging \
+            and is_on_floor() and Vector2(velocity.x, velocity.z).length() > 3.0 \
+            and match_controller.config.get("style", CombatStyle.DEFAULT) == CombatStyle.MOBILE:
+        _slide_t = 0.7
+        _slide_speed0 = 6.2
+        _slide_cd = 5.0 + _rng.randf_range(0.0, 3.0)
+        AudioManager.play_3d("step_metal", global_position, -20.0, 0.75, 18.0)
+    _was_engaging = engaging
     if engaging:
         var aim_point := _aim_point(target)
         var offset := aim_point - eye_position()
@@ -178,20 +207,28 @@ func _physics_process(delta: float) -> void:
         _visual.set_gaze_target(aim_point)
         if _reaction <= 0.0 and _fire_clock <= 0.0 and _reload_clock <= 0.0:
             _try_fire()
+        if _reaction <= 0.0 and _blind_t <= 0.0:
+            _tick_bot_throw(aim_point, delta)
     else:
         _visual.set_gaze_target(Vector3.ZERO, false)
         _visual.aim_pitch = 0.0
-    if _goal_clock <= 0.0 or global_position.distance_to(_goal) < 0.9:
+    _tick_bot_objective()
+    var objective_interaction: bool = match_controller.rules != null \
+        and match_controller.rules.mode == "demolition" and match_controller.rules.interactor == slot_id
+    if not objective_interaction and (_goal_clock <= 0.0 or global_position.distance_to(_goal) < 0.9):
         _choose_goal()
     var next := _nav.get_next_path_position()
     var direction := next - global_position
     direction.y = 0.0
-    var speed := 3.4
-    if engaging:
-        speed = 1.7
-        if _reload_clock > 0.0:
-            speed = 3.2
+    var speed := _movement_speed(engaging)
+    if _slide_t > 0.0:
+        # 滑铲爆发：沿当前导航方向短促加速衰减到交战速度；滑完回正常步速。
+        _slide_t = maxf(0.0, _slide_t - delta)
+        speed = maxf(_movement_speed(engaging), _slide_speed0 * (_slide_t / 0.7))
     var wanted := direction.normalized() * speed if direction.length() > 0.15 else Vector3.ZERO
+    if objective_interaction:
+        wanted = Vector3.ZERO
+        _nav.target_position = global_position
     if not engaging and wanted.length_squared() > 0.1:
         rotation.y = lerp_angle(rotation.y, atan2(-wanted.x, -wanted.z), minf(delta * 7.0, 1.0))
     _nav.velocity = wanted
@@ -212,6 +249,7 @@ func _physics_process(delta: float) -> void:
         _stuck_clock = 0.0
     _visual.recoil = maxf(0.0, _visual.recoil - delta * 7.0)
     _visual.flinch = maxf(0.0, _visual.flinch - delta * 4.0)
+    _visual.crouch = 1.0 if _slide_t > 0.0 else 0.0   # 滑铲=真蹲姿权重，rig 自己平滑
     _visual.update(delta, Vector2(velocity.x, velocity.z).length())
     if _step_distance > 1.9:
         _step_distance = 0.0
@@ -241,6 +279,8 @@ func _aim_point(actor: Node3D) -> Vector3:
 
 
 func _scan() -> void:
+    if _blind_t > 0.0:
+        return   # 致盲：不进新目标，等自然恢复（已锁目标在触发时已脱锁）
     var picked: Node3D
     var best := INF
     for other: Node3D in match_controller.opponents(team_id):
@@ -313,7 +353,13 @@ func _choose_goal() -> void:
     else:
         # 模式目标（P1 补强）：bot 也得玩模式——硬点向占点压、杀确认奔狗牌。
         var mode := String(match_controller.rules.mode) if match_controller.rules != null else "tdm"
-        if mode == "hardpoint" and _rng.randf() < 0.5:
+        if mode == "demolition":
+            candidate = match_controller.rules.objective_for(slot_id)
+            if not candidate.is_finite():
+                candidate = _route[_route_index]
+            if global_position.distance_to(candidate) < 1.2:
+                _hold_long = true
+        elif mode == "hardpoint" and _rng.randf() < 0.5:
             var zone: Vector3 = match_controller.rules.zone_status().center
             if global_position.distance_to(zone) > 2.2:
                 candidate = zone
@@ -339,14 +385,114 @@ func _choose_goal() -> void:
     _hold_long = false
 
 
+func _tick_bot_objective() -> void:
+    if match_controller.rules == null or match_controller.rules.mode != "demolition":
+        return
+    if is_dead or not match_controller.rules.active_actor(slot_id):
+        return
+    if match_controller.try_bomb_interact(slot_id):
+        _goal_clock = 0.0
+
+
+func _movement_speed(engaging: bool) -> float:
+    if match_controller.config.get("style", CombatStyle.DEFAULT) == CombatStyle.CLASSIC:
+        return CombatStyle.movement_speed(String(_weapon.model_kind), false)
+    return (3.2 if _reload_clock > 0.0 else 1.7) if engaging else 3.4
+
+
+func _tick_reload(delta: float) -> void:
+    if _reload_clock <= 0.0:
+        return
+    _reload_clock = maxf(0.0, _reload_clock - delta)
+    if _reload_clock == 0.0:
+        _ammo = _weapon.mag_size
+
+
+func _shot_spread() -> float:
+    var speed := Vector2(velocity.x, velocity.z).length()
+    if match_controller.config.get("style", CombatStyle.DEFAULT) == CombatStyle.CLASSIC:
+        return CombatStyle.classic_spread(_weapon, speed, not is_on_floor()) * _spread_scale
+    # 保留机动 AK 的瞄准误差；霰弹等枪不能比自己的举枪散布还准。
+    return maxf(1.8 + speed * 0.3, _weapon.spread_ads_deg) * _spread_scale
+
+
+## 与 Ballistics.cone_dir 同分布，但不消耗全局随机源（bot 由对局种子驱动）。
+func _pellet_direction(base: Vector3, spread: float) -> Vector3:
+    if spread <= 0.01:
+        return base
+    var rad := deg_to_rad(_rng.randf_range(0.0, spread))
+    var angle := _rng.randf() * TAU
+    var up := Vector3.UP if absf(base.y) < 0.9 else Vector3.RIGHT
+    var right := base.cross(up).normalized()
+    var true_up := right.cross(base).normalized()
+    return (base + right * cos(angle) * tan(rad) + true_up * sin(angle) * tan(rad)).normalized()
+
+
+## 战术道具（机动风格）：交战且反应已过、未致盲时按距离窗+种子随机出手。
+## 出手走真实 Throwable（引信/物理/唯一结算 ExplosionDamage），不做 bot 专属假雷。
+func _tick_bot_throw(aim_point: Vector3, _delta: float) -> void:
+    if _throw_cd > 0.0 or _flash_count + _frag_count <= 0:
+        return
+    var dist := global_position.distance_to(aim_point)
+    var kind := ""
+    if _flash_count > 0 and dist > 6.0 and dist < 20.0 and _rng.randf() < 0.35:
+        kind = "flash"
+    elif _frag_count > 0 and dist > 4.5 and dist < 16.0 and _rng.randf() < 0.3:
+        kind = "frag"
+    if kind.is_empty():
+        return
+    if kind == "flash":
+        _flash_count -= 1
+    else:
+        _frag_count -= 1
+    _throw_cd = 6.0
+    _spawn_throwable(kind, aim_point)
+
+
+func _spawn_throwable(kind: String, aim_point: Vector3) -> void:
+    var from := eye_position()
+    var dir := (aim_point + Vector3.UP * 0.8 - from).normalized()
+    var t := Throwable.new()
+    t.kind = kind
+    t.instigator = self
+    var ts := ThrowableData.spec(kind)
+    # 与玩家同一套出手约定：launch_dir 是冲量，真实初速 = launch_dir / MASS。
+    t.launch_dir = dir * float(ts["throw_speed"]) + Vector3.UP * float(ts["throw_up"])
+    Effects.root().add_child(t)
+    t.global_position = from + dir * 0.4
+    AudioManager.play_3d("throw_pin", global_position, -16.0, 1.0, 14.0)
+
+
+func _on_explosion(pos: Vector3, is_flash: bool) -> void:
+    # 闪光致盲：口径与 Enemy 一致（半径+面向+遮蔽采样），时长读同一张 flash 表。
+    if is_dead or not is_flash or match_controller.phase != "running":
+        return
+    var fs := ThrowableData.spec("flash")
+    var d := global_position.distance_to(pos)
+    if d >= float(fs["blind_radius"]):
+        return
+    var facing := -global_transform.basis.z
+    var dir := (pos - global_position).normalized()
+    if d >= float(fs["blind_close"]) and facing.dot(dir) <= float(fs["blind_dot"]):
+        return
+    var cover := EffectCover.sample(get_world_3d().direct_space_state, pos,
+        PackedVector3Array([eye_position()]), [], EffectCover.SOLID_MASK, true)
+    if not cover.ok or float(cover.exposure) <= 0.0:
+        return
+    _blind_t = maxf(_blind_t, _rng.randf_range(float(fs["blind_min"]), float(fs["blind_max"])))
+    target = null   # 致盲即脱锁：不能隔着眼罩继续跟枪
+
+
 func _try_fire() -> void:
-    if not is_instance_valid(target) or target.is_dead or not _visible(_aim_point(target)):
+    if is_dead or match_controller.phase != "running" or _reload_clock > 0.0 or _fire_clock > 0.0:
+        return
+    if not is_instance_valid(target) or target.is_dead:
         return
     var desired := (_aim_point(target) - eye_position()).normalized()
     if (-global_basis.z).dot(Vector3(desired.x, 0.0, desired.z).normalized()) < 0.92:
         return
     if _ammo <= 0:
-        _reload_clock = 2.2
+        _reload_clock = _weapon.reload_time
         AudioManager.play_3d("reload_click", global_position, -18.0, 1.0, 16.0)
         return
     var clear_query := PhysicsRayQueryParameters3D.create(eye_position(), _muzzle.global_position, 1)
@@ -354,43 +500,109 @@ func _try_fire() -> void:
         _goal_clock = 0.0
         _fire_clock = 0.15
         return
-    var spread := deg_to_rad((1.8 + Vector2(velocity.x, velocity.z).length() * 0.3) * _spread_scale)
-    var direction := desired.rotated(Vector3.UP, _rng.randf_range(-spread, spread))
-    direction = direction.rotated(global_basis.x, _rng.randf_range(-spread, spread))
     var origin := eye_position()
-    var end := origin + direction * 60.0
-    var query := PhysicsRayQueryParameters3D.create(origin, end, 1 | 2 | Hitboxes.LAYER, _exclude)
-    query.collide_with_areas = true
-    var hit := get_world_3d().direct_space_state.intersect_ray(query)
-    if not hit.is_empty():
-        var person: Node = hit.collider.get_meta("target", hit.collider)
+    # 选敌仍须 _scan 的视线；已锁定目标的遮挡交给真弹道，不能在此先拒绝木板穿透。
+    # 友军停火只看基准瞄准线，不能拿随机丸否决/退款已经发出的整轮齐射。
+    var baseline := _shoot_ray(origin, desired)
+    if not baseline.is_empty():
+        var person: Node = baseline.collider.get_meta("target", baseline.collider)
         if person.is_in_group("tdm_combatants") and person.team_id == team_id:
             _goal_clock = 0.0
             _fire_clock = 0.18
             return
+    # damage_actor 可同步触发军备热换枪：这一轮的枪、枪口与随机方向必须先固定。
+    var data := _weapon
+    var muzzle := _muzzle.global_position
+    var spread := _shot_spread()
+    var directions: Array[Vector3] = []
+    for pellet in data.pellets:
+        if data.pellets > 1:
+            directions.append(_pellet_direction(desired, spread))
+        else:
+            # 单丸保留原 AK 的随机调用次序与瞄准偏移。
+            var rad := deg_to_rad(spread)
+            var direction := desired.rotated(Vector3.UP, _rng.randf_range(-rad, rad))
+            directions.append(direction.rotated(global_basis.x, _rng.randf_range(-rad, rad)))
     spawn_protection = 0.0
     _ammo -= 1
     shots_fired += 1
     _burst_left -= 1
-    _fire_clock = 60.0 / _weapon.rpm
+    _fire_clock = 60.0 / data.rpm
     if _burst_left <= 0:
         _burst_left = _rng.randi_range(3, 6)
         _fire_clock += _rng.randf_range(0.25, 0.55)
     _visual.recoil = 1.0
-    if not hit.is_empty():
+    for direction in directions:
+        _fire_pellet(origin, direction, muzzle, data)
+    Effects.muzzle_flash(muzzle)
+    AudioManager.play_3d(data.sound_key, muzzle, -12.0, _rng.randf_range(0.97, 1.03), 65.0)
+    SoundBus.ping(global_position, SoundBus.GUNSHOT, 1.0, self)
+
+
+func _shoot_ray(origin: Vector3, direction: Vector3) -> Dictionary:
+    var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * 60.0,
+        1 | 2 | Hitboxes.LAYER | 128, _exclude)
+    query.collide_with_areas = true
+    return get_world_3d().direct_space_state.intersect_ray(query)
+
+
+func _fire_pellet(origin: Vector3, direction: Vector3, muzzle: Vector3, data: WeaponData) -> void:
+    var pos := origin
+    var end := origin + direction * 60.0
+    var damage := data.damage
+    var penetrated := false
+    # 与 Weapon 一样最多两段：可穿一层立面，每次穿透伤害减半；人体/散件一律截停。
+    for segment in 2:
+        var hit := _shoot_ray(pos, direction)
+        if hit.is_empty():
+            break
         end = hit.position
         var person: Node = hit.collider.get_meta("target", hit.collider)
+        if person.is_in_group("tdm_combatants") and person.team_id == team_id:
+            break
         if person.has_method("receive_weapon_hit"):
             var part := str(hit.collider.get_meta("body_part", "torso"))
-            var multiplier := _weapon.headshot_mult if part == "head" else _weapon.limb_mult if part.begins_with("limb") else 1.0
-            person.receive_weapon_hit(_weapon.damage * multiplier, part == "head", origin, self, part,
-                {"position": hit.position, "direction": direction})
-        else:
-            Effects.impact(hit.position, hit.normal, "metal")
-    Effects.tracer(_muzzle.global_position, end, true)
-    Effects.muzzle_flash(_muzzle.global_position)
-    AudioManager.play_3d(_weapon.sound_key, _muzzle.global_position, -12.0, _rng.randf_range(0.97, 1.03), 65.0)
-    SoundBus.ping(global_position, SoundBus.GUNSHOT, 1.0, self)
+            part = _torso_behind_limb(hit, part, direction, person)
+            var multiplier := data.headshot_mult if part == "head" else data.limb_mult if part.begins_with("limb") else 1.0
+            person.receive_weapon_hit(damage * multiplier, part == "head", origin, self, part,
+                {"position": hit.position, "direction": direction, "penetrated": penetrated,
+                    "anchor": (hit.collider as Node).get_parent()})
+            break
+        var prop := hit.collider as RigidBody3D
+        if prop != null and prop.has_meta("pickup_grip"):
+            prop.sleeping = false
+            var kick := clampf(data.damage * 0.16, 2.2, 6.5) * (0.55 if data.pellets > 1 else 1.0)
+            prop.apply_impulse(direction.normalized() * kick, hit.position - prop.global_position)
+            Effects.prop_impact(hit.position, hit.normal)
+            break
+        if prop is BreakableProp and prop.has_meta("breakable"):
+            prop.hit_by_bullet(damage, direction, hit.position)
+            Effects.prop_impact(hit.position, hit.normal)
+            break
+        Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
+        var material := String(hit.collider.get_meta("pen_mat", ""))
+        if material.is_empty() and bool(hit.collider.get_meta("thin_wall", false)):
+            material = "drywall"
+        if absf(hit.normal.y) > 0.4 or not Weapon.can_penetrate(data.penetration, material):
+            break
+        penetrated = true
+        damage *= 0.5
+        pos = hit.position + direction * 0.08
+    Effects.tracer(muzzle, end, true)
+
+
+## 同玩家：仅同一人的躯干在手臂后 0.45m 内时，举枪臂不抢躯干伤害。
+func _torso_behind_limb(hit: Dictionary, part: String, direction: Vector3, person: Node) -> String:
+    if not part.begins_with("limb"):
+        return part
+    var pos: Vector3 = hit.position + direction * 0.02
+    var query := PhysicsRayQueryParameters3D.create(pos, pos + direction * 0.45, Hitboxes.LAYER, _exclude)
+    query.collide_with_areas = true
+    var second := get_world_3d().direct_space_state.intersect_ray(query)
+    if not second.is_empty() and second.collider.get_meta("target", second.collider) == person \
+            and String(second.collider.get_meta("body_part", "")) == Hitboxes.TORSO:
+        return Hitboxes.TORSO
+    return part
 
 
 func receive_weapon_hit(amount: float, head: bool, from_pos: Vector3,
@@ -425,7 +637,9 @@ func on_eliminated(from_pos: Vector3, part: String, head: bool) -> void:
     # （death_aftermath/死亡音频随即刷"previously freed"）。bot 不即刻释放，
     # 注册表 retire 时清套件、我们补刀释放 bot 壳（_on_corpse_retired）；
     # match._spawn 换人也不再从尸体底下抽树（tdm_ragdoll 标记）。
-    if _visual.present_death(global_position + Vector3.UP, direction, part, head, _rng.randi()) \
+    var blast_part := "torso" if part == "grenade" else part
+    var blast_origin: Variant = from_pos if part == "grenade" else null
+    if _visual.present_death(global_position + Vector3.UP, direction, blast_part, head, _rng.randi(), blast_origin) \
             and _visual.death_registry_id >= 0:
         set_meta("tdm_ragdoll", true)
         _corpse_id = _visual.death_registry_id

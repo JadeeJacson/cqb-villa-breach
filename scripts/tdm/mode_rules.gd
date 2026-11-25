@@ -1,13 +1,13 @@
 extends RefCounted
-## 对局规则层（P1）：四模式只差计分/装备推进/胜负，对局框架
-## （重生/伤害/播报/相机/布娃娃）全部共用。
+## 对局规则层（P1）：五种模式只差计分/装备推进/胜负，对局框架
+## （重生/伤害/播报/相机/布娃娃）全部共用；demolition 由 bomb_rules 独立驱动回合。
 ##   tdm      击杀即分（现行口径）
 ##   kc       杀确认：击杀掉狗牌，敌拾＋1 分、友拾＝没收（deny）
 ##   hardpoint 硬点：单点占控计时得分，无人占或两队同占不计分，60s 轮换三点
 ##   gungame  军备竞赛：杀一个晋一把（12 把），下一生效；率先打完全表者胜
 ## 纯规则对象：场景节点（狗牌）挂 match 下，判定用距离查询（不进物理层）。
 
-const MODES := ["tdm", "kc", "hardpoint", "gungame"]
+const MODES := ["tdm", "kc", "hardpoint", "gungame", "demolition"]
 ## 军备轮换表：12 把主/破门/副武器混排（末把 ar_longrail 收尾）。
 const GUN_ORDER: Array[String] = ["ak", "ar15", "vk9", "m870", "qbz", "p17", "br01",
     "m490", "scar_l", "ir40", "cs01", "ar_longrail"]
@@ -44,7 +44,8 @@ func _init(m: Node3D, mode_id: String) -> void:
 
 
 static func display_name(mode_id: String) -> String:
-    return {"tdm": "团队死斗", "kc": "杀确认", "hardpoint": "硬点", "gungame": "军备竞赛"}.get(mode_id, "团队死斗")
+    return {"tdm": "团队死斗", "kc": "杀确认", "hardpoint": "硬点", "gungame": "军备竞赛",
+        "demolition": "爆破"}.get(mode_id, "团队死斗")
 
 
 func score_label(limit: int) -> String:

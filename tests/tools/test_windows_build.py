@@ -21,7 +21,9 @@ class WindowsBuildTests(unittest.TestCase):
         for data in (None,b'',b'MZ'):
             if data is not None:p.write_bytes(data)
             with self.assertRaises(B.BuildError):B.check_executable(p)
-        p.write_bytes(self.pe());link=self.root/'link.exe';link.symlink_to(p)
+        p.write_bytes(self.pe());link=self.root/'link.exe'
+        try:link.symlink_to(p)
+        except OSError as ex:self.skipTest("symlink creation unavailable: "+str(ex))
         with self.assertRaises(B.BuildError):B.check_executable(link)
     def test_reject_corrupt_headers_and_missing_pack(self):
         for index,replacement in [(0,b'ZZ'),(0x3c,b'\xff'*4),(128,b'NOPE'),(132,b'\x4c\x01'),(152,b'\x0b\x01'),(1972,b'FAIL'),(2044,b'FAIL')]:
@@ -58,7 +60,8 @@ class WindowsBuildTests(unittest.TestCase):
         self.assertFalse((self.root/'out').exists())
     def test_symlink_template_rejected(self):
         templates=self.root/'templates';templates.mkdir();real=self.root/'real';real.write_bytes(b'template')
-        (templates/'windows_release_x86_64.exe').symlink_to(real)
+        try:(templates/'windows_release_x86_64.exe').symlink_to(real)
+        except OSError as ex:self.skipTest("symlink creation unavailable: "+str(ex))
         (templates/'windows_debug_x86_64.exe').write_bytes(b'template')
         with self.assertRaises(B.BuildError):B.stage_templates(self.root/'out',templates)
     def test_output_inside_project_rejected(self):

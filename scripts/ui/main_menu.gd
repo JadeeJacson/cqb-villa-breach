@@ -328,7 +328,7 @@ func _build_menu() -> void:
     var tdm := _btn(box, "团队死斗 · 5v5", func() -> void:
         if _tdm_panel != null:
             _tdm_panel.open_panel())
-    tdm.tooltip_text = "正式模式 · 本人 + 4 AI 对 5 AI · 三张竞技场 · 杀数/局时/装备自选 · 独立生涯"
+    tdm.tooltip_text = "正式模式 · 本人 + 4 AI 对 5 AI · 四张竞技场 · 五种玩法含双包点爆破 · 独立生涯"
     # 《零号频道》独立模式入口（2026-11-05 M2；M3 加继续语义）：新增按钮进
     # 独立场景，不改默认出击配置/存档；horror 场景内 Esc 走它自己的返回路径。
     # M3：本模式独立存档（HorrorSave，user://channel_zero_save.json）里有

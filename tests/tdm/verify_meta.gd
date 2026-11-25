@@ -5,6 +5,8 @@ extends Node3D
 
 const TdmSettings = preload("res://scripts/tdm/tdm_settings.gd")
 const TdmCareer = preload("res://scripts/tdm/tdm_career.gd")
+const TdmRank = preload("res://scripts/tdm/tdm_rank.gd")
+const TdmPerks = preload("res://scripts/tdm/tdm_perks.gd")
 
 var checks := 0
 var failed := 0
@@ -61,6 +63,15 @@ func _check_settings() -> void:
     var partial: Dictionary = TdmSettings.validated({"kill_limit": 100, "time_limit": 600})
     check(int(partial.kill_limit) == 100 and int(partial.time_limit) == 600,
         "listed limits accepted")
+    var demolition: Dictionary = TdmSettings.validated({"map": "cargo", "mode": "demolition"})
+    check(String(demolition.mode) == "demolition" and String(demolition.map) == "freight",
+        "demolition always validates onto the dual-site map")
+    TdmSettings.request_training()
+    check(TdmSettings.training_requested and TdmSettings.consume_training_request() \
+        and not TdmSettings.training_requested, "training request is consumed once")
+    TdmSettings.request_training()
+    TdmSettings.cancel_training_request()
+    check(not TdmSettings.training_requested, "failed transition can roll back training request")
 
 
 func _check_career() -> void:
@@ -78,6 +89,57 @@ func _check_career() -> void:
     check(int(drawn.draws) == int(updated.draws) + 1, "career draw counted")
     check(String(TdmCareer.summary_line({})).is_empty(), "empty career has no summary")
     check(String(TdmCareer.summary_line(drawn)).contains("死斗生涯"), "career summary line")
+    var bomb: Dictionary = TdmCareer.record_match({"winner": 0, "player_team": 0,
+        "map_id": "freight", "mode": "demolition", "kills": 3, "deaths": 2, "streak": 0,
+        "bomb_plants": 2, "bomb_defuses": 1})
+    check(int(bomb.mode_matches.get("demolition", 0)) == int(drawn.mode_matches.get("demolition", 0)) + 1,
+        "career counts demolition matches")
+    check(int(bomb.mode_wins.get("demolition", 0)) == int(drawn.mode_wins.get("demolition", 0)) + 1,
+        "career counts demolition wins")
+    check(int(bomb.bomb_plants) == int(drawn.bomb_plants) + 2 and int(bomb.bomb_defuses) == int(drawn.bomb_defuses) + 1,
+        "career counts player plants and defuses")
+    check(String(TdmCareer.summary_line(bomb)).contains("安放"), "career summary exposes bomb objectives")
+
+    # 段位（P2-3）：8 段纯本地评级，分数推导段位、单局净分钳制、坏档回落。
+    check(TdmRank.TIERS.size() == 8 and String(TdmRank.TIERS[0].name) == "青铜"
+        and String(TdmRank.TIERS[7].name) == "传奇", "eight tiers bronze to legend")
+    check(String(TdmRank.name_for(0)) == "青铜" and String(TdmRank.name_for(120)) == "黑铁"
+        and String(TdmRank.name_for(2200)) == "传奇", "tier thresholds map correctly")
+    var win: int = TdmRank.points_for({"winner": 0, "player_team": 0, "kills": 10, "deaths": 2, "streak": 5})
+    var loss: int = TdmRank.points_for({"winner": 1, "player_team": 0, "kills": 2, "deaths": 10, "streak": 0})
+    var draw: int = TdmRank.points_for({"winner": -1, "player_team": 0, "kills": 5, "deaths": 5, "streak": 0})
+    check(win > 0 and win > draw and draw > loss and loss >= -18, "win/draw/loss point ordering")
+    check(TdmRank.points_for({"winner": 0, "player_team": 0, "kills": 999, "deaths": 0, "streak": 99}) <= 80,
+        "single match points capped")
+    var dirty_rank: Dictionary = TdmCareer.validated({"rank_points": -50})
+    check(int(dirty_rank.rank_points) == 0, "negative rank points fall back to zero")
+    var before_rank: Dictionary = TdmCareer.read()
+    var ranked: Dictionary = TdmCareer.record_match({"winner": 0, "player_team": 0,
+        "map_id": "cargo", "kills": 8, "deaths": 2, "streak": 6})
+    check(int(ranked.rank_points) == int(before_rank.rank_points)
+        + TdmRank.points_for({"winner": 0, "player_team": 0, "kills": 8, "deaths": 2, "streak": 6}),
+        "rank points accumulate on settlement")
+    var fake: Dictionary = {"matches": 3, "rank_points": 350}
+    check(String(TdmRank.name_for(int(fake.rank_points))) == "白银"
+        and String(TdmRank.summary_line(fake)).contains("白银"), "rank summary reads derived tier")
+    check(not String(TdmRank.summary_line(fake)).is_empty()
+        and String(TdmRank.summary_line({})).is_empty(), "rank summary stays empty for blank career")
+
+    # 技能特长（P2-2）：12 选表、三槽校验、重复/非法回落、存档回环。
+    check(TdmPerks.DEFS.size() == 13 and TdmPerks.ids().size() == 13,
+        "twelve perks plus the empty slot")
+    var legal_perks: Array[String] = TdmPerks.validated(["quick_reload", "tough", "scavenger"])
+    check(legal_perks[0] == "quick_reload" and legal_perks[1] == "tough"
+        and legal_perks[2] == "scavenger", "perk slots accept legal ids")
+    var dirty_perks: Array[String] = TdmPerks.validated(["cheater", "tough", "tough"])
+    check(dirty_perks[0].is_empty() and dirty_perks[1] == "tough" and dirty_perks[2].is_empty(),
+        "illegal and duplicate perks fall back to empty")
+    TdmSettings.write({"perks": ["hardline", "", "steady_aim"]})
+    var perk_back: Dictionary = TdmSettings.read()
+    check(String(perk_back.perks[0]) == "hardline" and String(perk_back.perks[2]) == "steady_aim",
+        "perk settings roundtrip")
+    check(String(TdmPerks.display_name("lightweight")) == "轻装上阵"
+        and not String(TdmPerks.desc("quick_swap")).is_empty(), "perk labels and descriptions resolve")
 
 
 func _check_menu_chain() -> void:

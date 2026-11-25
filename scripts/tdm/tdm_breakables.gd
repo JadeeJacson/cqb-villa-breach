@@ -46,6 +46,13 @@ const SPOTS := {
         ["crate", Vector3(2.2, 0, 2.2)], ["carton", Vector3(-2.2, 0, 6.2)],
         ["barrel", Vector3(9.2, 0, 2.2)], ["crate", Vector3(-8.2, 0, 6.2)],
     ],
+    "freight": [
+        ["crate", Vector3(-6.4, 0, 6.4)], ["carton", Vector3(-5.6, 0, 5.7)],
+        ["barrel", Vector3(6.4, 0, -6.4)], ["crate", Vector3(5.6, 0, -5.7)],
+        ["carton", Vector3(0.6, 0, 12.4)], ["barrel", Vector3(-0.6, 0, -12.4)],
+        ["crate", Vector3(12.6, 0, -8.4)], ["carton", Vector3(11.8, 0, -7.7)],
+        ["barrel", Vector3(-12.6, 0, 8.4)], ["crate", Vector3(-11.8, 0, 7.7)],
+    ],
 }
 
 

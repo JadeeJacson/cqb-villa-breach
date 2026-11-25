@@ -6,7 +6,10 @@ const DUR := {"draw":0.46,"holster":0.25,"fire":0.8833333333,"pump":0.70,
     "load_begin":0.36,"shell":0.62,"load_end":0.36,"melee":0.64,
     "throw":0.85,"interact":0.50,"inspect":3.40}
 var phase := "idle"
-var ticks := 0
+var ticks := 0.0
+var action_speed_query: Callable
+var action_rate := 1.0
+var _reload_rate := 1.0
 var serial := 0
 var acc := 0.0
 var ads := 0.0
@@ -60,7 +63,13 @@ func request(kind: String, arg := -1) -> bool:
     return false
 
 func _begin(next: String) -> void:
-    phase=next;ticks=0;serial+=1;_sent.clear()
+    # One canonical action clock feeds both markers and the hand/gun snapshot.
+    # Keep the same rate through the whole tube reload, including its final pump.
+    var speed:=float(action_speed_query.call(next)) if action_speed_query.is_valid() else 1.0
+    if not is_finite(speed) or speed<=0.0:speed=1.0
+    if next=="load_begin":_reload_rate=speed
+    action_rate=_reload_rate if next in ["load_begin","shell","load_end"] or (next=="pump" and phase=="load_end") else speed
+    phase=next;ticks=0.0;serial+=1;_sent.clear()
     event_emitted.emit("begin",{"phase":phase,"serial":serial})
 
 func cancel(is_dead := false) -> void:
@@ -83,11 +92,11 @@ func step(dt: float, inp: Dictionary) -> void:
 func _tick() -> void:
     var sprint:=bool(inputs.get("sprint",false)) and not bool(inputs.get("ads",false))
     sprint_w=move_toward(sprint_w,1.0 if sprint and phase=="idle" else 0.0,STEP*8)
-    ads=move_toward(ads,1.0 if phase in ["idle","fire","pump"] and bool(inputs.get("ads",false)) and not sprint else 0.0,STEP/0.19)
+    ads=move_toward(ads,1.0 if phase in ["idle","fire","pump"] and bool(inputs.get("ads",false)) and not sprint else 0.0,STEP*maxf(float(inputs.get("ads_speed_scale",1.0)),0.01)/0.19)
     crouch_w=move_toward(crouch_w,1.0 if inputs.get("crouch",false) else 0.0,STEP*8)
     air_w=move_toward(air_w,0.0 if inputs.get("on_floor",true) else 1.0,STEP*8)
     if phase=="idle":return
-    ticks+=1
+    ticks+=action_rate
     var t:=ticks*STEP
     # Marker signals are synchronous: death, switching, or another action may
     # cancel/replace this generation while a listener is handling the marker.
@@ -103,7 +112,9 @@ func _tick() -> void:
         "throw":_marker("release",0.30,t)
         "interact":_marker("use",0.25,t)
     if dead or serial!=action_serial or phase!=action_phase:return
-    if t+1e-9<float(DUR[phase]):return
+    # Retiming uses the existing 120Hz marker/end boundaries, not an unquantized
+    # duration (otherwise fractional rates accumulate a different tube-load length).
+    if ticks+1e-9<ceilf(float(DUR[phase])/STEP-1e-9):return
     match phase:
         "load_begin":_begin("load_end" if stop_load else "shell")
         "shell":
@@ -118,7 +129,7 @@ func _tick() -> void:
         _:_begin("idle")
 
 func _marker(label: String, at: float, t: float) -> void:
-    if t+1e-9<at or _sent.has(label):return
+    if t+1e-9<ceilf(at/STEP-1e-9)*STEP or _sent.has(label):return
     _sent[label]=true
     event_emitted.emit(label,{"serial":serial,"phase":phase})
 
@@ -127,5 +138,5 @@ func snapshot() -> Dictionary:
         "pump":3,"melee":6,"throw":7,"interact":8,"inspect":9}.get(phase,0))
     var duration:=float(DUR.get(phase,1.0))
     return {"action":action,"action_t":ticks*STEP,"action_p":clampf(ticks*STEP/duration,0,1),
-        "phase":phase,"ads":ads,"sprint":sprint_w,"crouch":crouch_w,
+        "phase":phase,"action_rate":action_rate,"ads":ads,"sprint":sprint_w,"crouch":crouch_w,
         "air":air_w,"land":0.0,"hit":0.0}

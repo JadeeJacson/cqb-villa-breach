@@ -62,6 +62,9 @@ var _bob_time := 0.0
 var _bob_offset := 0.0
 var _step_accum := 0.0
 var _sprinting := false
+## TDM 技能特长锚点：默认 1.0＝主线行为不变（速度轻装 / 脚步静步）。
+var tdm_speed_scale := 1.0
+var tdm_step_gain_scale := 1.0
 var _capsule: CollisionShape3D
 var _capsule_shape: CapsuleShape3D
 var _shake := 0.0                # 屏幕震动强度（受击/近爆）
@@ -144,6 +147,64 @@ func _on_explosion(pos: Vector3, is_flash: bool) -> void:
 # ============================================================
 #  输入
 # ============================================================
+
+func aim_requested() -> bool:
+    return Input.is_action_pressed("aim")
+
+
+func sprint_requested() -> bool:
+    return Input.is_action_pressed("sprint")
+
+
+func movement_speed(crouched: bool, sprinting: bool, ads: bool, peek: float, ads_factor: float) -> float:
+    return locomotion_speed(crouched, sprinting, ads, peek, ads_factor)
+
+
+func movement_acceleration() -> float:
+    return 10.0 if is_on_floor() else 3.0
+
+
+func head_bob_scale() -> float:
+    return 1.0
+
+
+func fire_spread(data: WeaponData, requested: float) -> float:
+    return requested
+
+
+# ---- 滑铲（钩子默认全关：主线对局行为逐字不变；TDM 机动风格覆盖开启）----
+## 真实碰撞口径：滑铲复用蹲下那套碰撞胶囊（1.8→1.25 真缩），镜头高度跟随
+## _crouch_amt，不做"压镜头冒充滑铲"。触发＝上一帧在冲刺、这一帧按下蹲；
+## 方向锁死、速度线性衰减到蹲速、允许少量摇杆修向；跳跃＝取消滑铲并保留水平动量。
+var _slide_t := 0.0
+var _slide_dir := Vector3.ZERO
+var _slide_speed0 := 0.0
+var _prev_sprinting := false
+
+
+func slide_enabled() -> bool:
+    return false
+
+
+func slide_duration() -> float:
+    return 0.85
+
+
+func slide_burst(sprint_speed: float) -> float:
+    return maxf(sprint_speed * 1.3, 6.0)
+
+
+func slide_steering() -> float:
+    return 0.0
+
+
+func is_sliding() -> bool:
+    return _slide_t > 0.0
+
+
+func throw_allowed() -> bool:
+    return true
+
 
 func _unhandled_input(event: InputEvent) -> void:
     if is_dead:
@@ -767,8 +828,8 @@ func _physics_process(delta: float) -> void:
         move_and_slide()
         return
 
-    # 蹲 / 低姿门缝观察（镜头压到地面）
-    var want_crouch := _wants_crouch()
+    # 蹲 / 低姿门缝观察（镜头压到地面）；滑铲期间强制按蹲姿算（真缩胶囊）
+    var want_crouch := _wants_crouch() or is_sliding()
     if _low_peek and not Input.is_action_pressed("crouch"):
         _low_peek = false
     _peek_amt = lerpf(_peek_amt, 1.0 if _low_peek else 0.0, delta * 10.0)
@@ -779,7 +840,7 @@ func _physics_process(delta: float) -> void:
     _eye_y = lerpf(lerpf(EYE_STAND, EYE_CROUCH, _crouch_amt), LOW_PEEK_EYE, _peek_amt)
 
     # 速度
-    _sprinting = Input.is_action_pressed("sprint") and not want_crouch \
+    _sprinting = sprint_requested() and not want_crouch \
         and Input.get_vector("move_left", "move_right", "move_forward", "move_back").y < -0.1 \
         and is_on_floor()
     # 速度整段抽成 `locomotion_speed` 纯函数（运行时与回归共用一份）。
@@ -790,14 +851,42 @@ func _physics_process(delta: float) -> void:
     var ads_factor := 0.72
     if weapon_mgr != null:
         ads_factor = weapon_mgr.current_ads_speed()
-    var speed := locomotion_speed(want_crouch, _sprinting, ads_on, _peek_amt, ads_factor)
+    var speed := movement_speed(want_crouch, _sprinting, ads_on, _peek_amt, ads_factor)
+    speed *= tdm_speed_scale   # TDM 轻装特长；默认 1.0，主线行为不变
+
+    # 滑铲触发：上一帧在冲刺、这一帧按下蹲。want_crouch 已含 is_sliding，
+    # 本帧 _sprinting 必为假，所以用上一帧的 _prev_sprinting 判定"冲刺中按蹲"。
+    if slide_enabled() and _slide_t <= 0.0 and is_on_floor() and _prev_sprinting \
+            and Input.is_action_just_pressed("crouch"):
+        _slide_speed0 = slide_burst(movement_speed(false, true, ads_on, _peek_amt, ads_factor) * tdm_speed_scale)
+        var flat := Vector3(velocity.x, 0.0, velocity.z)
+        _slide_dir = flat.normalized() if flat.length() > 0.5 else -global_basis.z
+        _slide_dir.y = 0.0
+        _slide_t = slide_duration()
+        var surf := LevelBuilder.surface_at(get_world_3d().direct_space_state, global_position)
+        AudioManager.play_2d("step_" + surf, -13.0, 0.72)
+    _prev_sprinting = _sprinting
 
     var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
     var dir := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 
-    var accel := 10.0 if is_on_floor() else 3.0
-    velocity.x = lerpf(velocity.x, dir.x * speed, delta * accel)
-    velocity.z = lerpf(velocity.z, dir.z * speed, delta * accel)
+    if _slide_t > 0.0:
+        # 滑铲接管水平速度：锁方向 + 线性衰减到蹲速（speed 已是蹲速档）；摇杆小幅修向。
+        _slide_t -= delta
+        _slide_dir = _slide_dir.rotated(Vector3.UP, -input_dir.x * slide_steering() * delta).normalized()
+        var k := clampf(_slide_t / maxf(slide_duration(), 0.001), 0.0, 1.0)
+        var slide_speed := maxf(speed, _slide_speed0 * k)
+        velocity.x = _slide_dir.x * slide_speed
+        velocity.z = _slide_dir.z * slide_speed
+        if Input.is_action_just_pressed("jump"):
+            _slide_t = 0.0          # 跳跃取消滑铲：保留水平动量，交给正常跳跃
+            velocity.y = JUMP_SPEED
+        elif not is_on_floor():
+            _slide_t = 0.0          # 滑出崖边：滑铲结束，动量交给抛物线
+    else:
+        var accel := movement_acceleration()
+        velocity.x = lerpf(velocity.x, dir.x * speed, delta * accel)
+        velocity.z = lerpf(velocity.z, dir.z * speed, delta * accel)
 
     if is_on_floor():
         if Input.is_action_just_pressed("jump") and not want_crouch:
@@ -823,11 +912,11 @@ func _physics_process(delta: float) -> void:
     var lean_input := _lean_input()
     _lean = lerpf(_lean, lean_input, delta * 10.0)
 
-    # 头部晃动 + 脚步
+    # 头部晃动 + 脚步（滑铲是滑行：没有步点，落地才恢复）
     var h_speed := Vector2(velocity.x, velocity.z).length()
-    if was_on_floor and h_speed > 0.6:
+    if was_on_floor and h_speed > 0.6 and not is_sliding():
         _bob_time += delta * (6.0 + h_speed * 1.6)
-        _bob_offset = sin(_bob_time) * 0.022 * clampf(h_speed / WALK_SPEED, 0.0, 1.2)
+        _bob_offset = sin(_bob_time) * 0.022 * clampf(h_speed / WALK_SPEED, 0.0, 1.2) * head_bob_scale()
         _step_accum += h_speed * delta
         var step_interval := 1.85
         if want_crouch:
@@ -850,7 +939,7 @@ func _physics_process(delta: float) -> void:
                 pitch = 0.88
             # 踩在什么地面上：音色换一套，传播半径也按材质缩放（草地吸音、铁皮最响）
             var surf := LevelBuilder.surface_at(get_world_3d().direct_space_state, global_position)
-            gain *= SoundBus.step_gain(surf)
+            gain *= SoundBus.step_gain(surf) * tdm_step_gain_scale
             SoundBus.ping(global_position, kind, gain, self)
             AudioManager.play_2d("step_" + surf, vol, pitch)
     else:

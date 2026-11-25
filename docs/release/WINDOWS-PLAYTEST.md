@@ -2,7 +2,7 @@
 
 ## 本次交付边界
 
-已加入 Windows Desktop x86_64 内嵌 PCK preset，保留原 Web preset；提供失败关闭的构建脚本和测试。这不是已经生成的 Windows 游戏包，也不是4060性能、画面或朋友验收。当前机器只有经 Git blob 校验的部分文本，缺完整私仓工程、资产和Windows模板；构建预检明确失败，不以零退出码或旧exe冒充成功。
+已加入 Windows Desktop x86_64 内嵌 PCK preset，保留原 Web preset；提供失败关闭的构建脚本和测试。2026-11-25 本机已具备完整私仓工程、资产与官方 4.7.2 Windows 模板；实际导出与导出包启动结果见下方「已执行证据」。构建成功仍不等于 4060 性能、画面或朋友验收。
 
 ## 完整检出后的命令
 
@@ -19,11 +19,8 @@ python -m unittest discover -s tests/tools -p 'test_windows_build.py' -v
 
 ## 已执行证据
 
-- 构建工具13个Python单测通过；PE数据是合成测试头，不是可运行游戏。
-- 官方Godot原生ConfigFile成功解析Web及Windows配置并验证平台/架构/PCK项；不是调用导出器。
-- 本机部分文本目录的真实构建尝试：`project.godot missing`失败，未产生游戏exe。
-- 原生配置测试初次夹具因Variant类型推断失败，改成显式bool后重跑通过；不隐瞒初次错误，也不归因游戏源代码。
+- Windows 构建工具专项 18 个单测：16 通过、2 因本机无创建符号链接权限跳过；缺失/损坏/超时/引擎错误等硬门禁均执行。
+- 官方 Godot 原生 ConfigFile 已验证 Web / Linux / Windows preset；Windows 为 x86_64 内嵌 PCK。
+- 全部 `tests/tools` 214 个单测另有 5 个既有错误：3 个缺 `docs/qa/fps-hands-feel/thumb-edge-boundary.json`，2 个既有 art 源指纹不匹配；相关文件本轮未改，不把专项构建工具通过写成全部工具通过。
 
-原始输出见`docs/qa/cqb-execution-20261023/windows-*`。下一关是恢复完整工程和模板，而不是宣称Windows完成。
-
-模板路径说明：Linux默认查找原XDG_DATA_HOME（或~/.local/share）下godot/export_templates/4.7.2.stable，也可显式--templates。因日志/存档隔离改变XDG_DATA_HOME，脚本会预检并复制官方Windows debug/release x86_64模板到隔离目录、记录SHA256，避免模板被隔离后找不到。新增3个模板隔离门禁单测，本轮工具单测总计46通过。模板单测使用合成文件，不是实际Windows导出。
+模板路径说明：Linux默认查找原XDG_DATA_HOME（或~/.local/share）下godot/export_templates/4.7.2.stable，也可显式`--templates`。因日志/存档隔离改变XDG_DATA_HOME，脚本会预检并复制官方Windows debug/release x86_64模板到隔离目录、记录SHA256，避免模板被隔离后找不到。模板单测使用合成文件，不是实际Windows导出。

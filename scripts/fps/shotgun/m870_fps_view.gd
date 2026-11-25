@@ -130,7 +130,8 @@ func cancel() -> void:
 
 func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
     if not failure.is_empty():return
-    snapshot=snap;clock+=dt;_recover_t+=dt
+    var action_dt:=dt*float(snap.get("action_rate",1.0))
+    snapshot=snap;clock+=dt;_recover_t+=action_dt
     var ads:=float(snap.get("ads",0.0))
     var phase:=String(snap.get("phase","idle"));var t:=float(snap.get("action_t",0))
     var p:=float(snap.get("action_p",0))
@@ -158,7 +159,7 @@ func sample(dt:float,snap:Dictionary,events:Array=[]) -> void:
     elif phase=="shell":load_weight=1.0
     elif phase=="load_end":load_weight=1.0-smoothstep(0,1,p)
     # Cancellation must unwind the gun roll too, not only blend the detached hand.
-    _load_weight=move_toward(_load_weight,load_weight,maxf(dt,0.0)/0.20)
+    _load_weight=move_toward(_load_weight,load_weight,maxf(action_dt,0.0)/0.20)
     load_weight=_load_weight
     var roll:=Basis(Vector3.FORWARD,deg_to_rad(float(profile.load_roll_deg))*load_weight)
     var pivot:=Vector3(0,-0.06,0.025)

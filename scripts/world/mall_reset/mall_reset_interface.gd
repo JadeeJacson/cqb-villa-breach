@@ -75,6 +75,7 @@ func _open_tdm() -> void:
     get_tree().paused = false
     var error := LoadingGate.transition("res://scenes/tdm/match.tscn", "团队死斗 · 5v5 · 运输船")
     if error != OK:
+        preload("res://scripts/tdm/tdm_settings.gd").cancel_training_request()
         _scene_pending = false
         LoadingGate.finish()
         push_error("Cannot open team deathmatch from mall: " + str(error))

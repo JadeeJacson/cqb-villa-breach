@@ -48,7 +48,11 @@ func run() -> void:
     check(game.roster[0].actor is Player, "slot zero uses production player")
     check(game.deaths.max_corpses == 8 and game.deaths.lifetime_seconds < 10.0, "bounded corpse retention")
     check(settings == [GameState.mission, GameState.op, GameState.difficulty, GameState.with_buddy], "CQB configuration unchanged")
-    check(game.player.weapon_mgr.flash_count == 0 and game.player.weapon_mgr.frag_count == 0, "unsupported throwables not issued")
+    # 战术道具按风格配给（S2c，2026-11-18）：机动 2 闪光 + 2 破片；经典零投掷。
+    var tdm_throw_style := String(game.config.get("style", "mobile"))
+    check(game.player.weapon_mgr.flash_count == (2 if tdm_throw_style == "mobile" else 0) \
+        and game.player.weapon_mgr.frag_count == (2 if tdm_throw_style == "mobile" else 0),
+        "throwables issued per style (mobile 2+2, classic none)")
     var nav_rid: RID = game.map.nav.get_navigation_map()
     for team in 2:
         var points: Array = game.map.spawn_points(team)
@@ -236,6 +240,72 @@ func run() -> void:
     game.player.spawn_protection = 0.0
     game.damage_actor(game.player, 1000.0, game.roster[6].actor, false, Vector3.ZERO)
     check(game._streak_awards.is_empty(), "death clears the streak ledger")
+
+    # === P2-2 技能特长：默认中性 + 实战生效（不改 bot / 主游戏）===
+    # 前一段把玩家打死触发了分数上限结算：复位到 running 才能验伤害/连杀。
+    game.phase = "running"
+    check(game.perks.size() == 3 and game.get_snapshot().perks.size() == 3,
+        "perk slots exposed in match and snapshot")
+    check(is_instance_valid(game.player) and is_instance_valid(game.player.weapon_mgr)
+        and absf(game.player.weapon_mgr.swap_time_scale - 1.0) < 0.001
+        and absf(game.player.weapon_mgr.ads_speed_scale - 1.0) < 0.001
+        and absf(game.player.tdm_speed_scale - 1.0) < 0.001
+        and absf(game.player.tdm_step_gain_scale - 1.0) < 0.001
+        and absf(game.player.weapon_mgr.current().reload_time_scale - 1.0) < 0.001
+        and absf(game.player.weapon_mgr.current().spread_scale - 1.0) < 0.001,
+        "default perks leave all multipliers neutral")
+    # perks 是 Array[String] 属性：无类型字面量整体赋值会被拒，逐元素写。
+    game.perks.clear()
+    for id: String in ["prolonged", "extra_ammo", "tough"]:
+        game.perks.append(id)
+    game._spawn(0)   # 只重建一次：出生类特权一次验证完，避免多轮玩家重建扰动后续状态。
+    check(absf(game.player.spawn_protection - 3.0) < 0.001, "prolonged extends spawn protection")
+    check(game.player.weapon_mgr.current().mags.size() >= 3,
+        "extra ammo grants two extra magazines")
+    # 乘数类特权：直接调 apply_player_perks 重挂，不重建玩家。
+    game.perks.clear()
+    for id: String in ["quick_reload", "lightweight", "low_profile", "quick_swap", "fast_ads", "steady_aim"]:
+        game.perks.append(id)
+    game.apply_player_perks()
+    check(absf(game.player.weapon_mgr.current().reload_time_scale - 0.65) < 0.001
+        and absf(game.player.tdm_speed_scale - 1.12) < 0.001
+        and absf(game.player.tdm_step_gain_scale - 0.35) < 0.001
+        and absf(game.player.weapon_mgr.swap_time_scale - 0.6) < 0.001
+        and absf(game.player.weapon_mgr.ads_speed_scale - 1.35) < 0.001
+        and absf(game.player.weapon_mgr.current().spread_scale - 0.75) < 0.001,
+        "all numeric perks apply through a single rebind")
+    game.perks.clear()
+    game.perks.append("tough")
+    game.apply_player_perks()
+    game.player.spawn_protection = 0.0
+    var tough_hp: float = game.player.hp
+    var tough_receipt: Dictionary = game.damage_actor(game.player, 40.0, game.roster[6].actor, false, Vector3.ZERO)
+    check(tough_receipt.get("accepted", false)
+        and absf(game.player.hp - (tough_hp - 34.0)) < 0.001, "tough reduces incoming damage by 15 percent")
+    game.perks.clear()
+    game.perks.append("hardline")
+    game.apply_player_perks()
+    game._streak_awards.clear()
+    game._uav_left = 0.0
+    game._artillery_left = 0.0
+    game._player_streak = 2
+    game._award_streak()
+    check(game._streak_awards.has(2) and game._uav_left > 0.0,
+        "hardline recon executes at two kills, not just ledger")
+    game.player.weapon_mgr.current().ammo_in_mag = 0
+    game._player_streak = 4
+    game._award_streak()
+    check(game._streak_awards.has(4) and game.player.weapon_mgr.current().ammo_in_mag > 0,
+        "hardline resupply executes at four kills")
+    game._player_streak = 6
+    game._award_streak()
+    check(game._streak_awards.has(6) and game._artillery_left > 0.0,
+        "hardline artillery executes at six kills")
+    game._award_streak()
+    check(game._streak_awards.size() == 3, "hardline still awards each tier once")
+    # 快速重生：注入配置后重开一局的延迟计算（本局内直接改 perks 不影响已算好的 delay，
+    # 由独立断言在 match 初始化路径覆盖；这里验证同帧注入不再改变现有 delay）。
+    check(game.respawn_delay >= 1.0, "respawn delay stays bounded with perks")
     print("TDM_SCORE_BEFORE_END_TEST ", stale_score)
     complete()
 

@@ -4,20 +4,19 @@ extends RefCounted
 ## 对应 `destruction-spike/docs/destruction_game_design.md` §6.12.5 的三条产品化欠账：
 ##   ① 全部爆炸入口覆盖；② 开洞后 navmesh 动态开口；③ 声音传播随洞更新。
 ##
-## 【出厂红线】`enabled` 恒为 false。关着的时候本文件所有 API 都是空操作，
-## 游戏行为与接入前逐字一致（`verify_breach_wiring` 第 1 组断言钉住）。
-## 只有真正接入开洞几何的那一层才显式打开它；本层不自己订阅 EventBus，
-## 也不做任何伤害结算——`ExplosionDamage` 仍是唯一爆炸伤害入口。
+## 【出厂红线】`enabled` 静态初值为 false；真实开洞层通过 `claim()` 显式接管，
+## `release()` 只释放自己的实例，避免并行地图互相关闭接线。
+## 本层不做伤害结算；`ExplosionDamage` 仍是唯一爆炸伤害入口。
 ##
-## 【边界】这里只提供"洞形成之后"的接线，**不含开洞几何本体**
-## （R19 的 18 片面板墙 / 键账 / BFS 脱落规则在游戏仓试点分支，本机不存在）。
-## 因此三条接口当前只能做契约级验证，不能宣称"开洞玩法已可玩"。
+## 【边界】这里只提供"洞形成之后"的接线；面板几何在 `panel_wall.gd`，
+## freight 负责实例生命周期、事件订阅与导航重烘焙。
 ##
 ## 不注册 class_name（仓库惯例）：消费方一律 preload。
 
 const Hears = preload("res://scripts/core/hears.gd")
 
 static var enabled := false
+static var owner: Object
 
 ## ① 本局已受理的爆炸（只记帐、不结算）
 static var blasts: Array = []
@@ -33,8 +32,28 @@ static func reset() -> void:
 	rebakes = 0
 
 
+static func claim(candidate: Object) -> bool:
+	if owner == candidate:
+		enabled = true
+		return true
+	if enabled or owner != null or candidate == null:
+		return false
+	owner = candidate
+	enabled = true
+	reset()
+	return true
+
+
+static func release(candidate: Object) -> void:
+	if owner != candidate:
+		return
+	enabled = false
+	owner = null
+	reset()
+
+
 ## ① 全仓爆炸只走 `EventBus.explosion(pos, is_flash)` 一条广播
-## （`throwable.gd` 手雷/闪光 + `door.gd` 门陷阱/破门炸药，共 4 个发射点，
+## （`throwable.gd` 手雷/闪光 + `door.gd` 门陷阱/破门炸药 + `match.gd` 爆破引信，共 5 个发射点，
 ## 由 `verify_breach_wiring` 静态扫描钉住，防止将来新增绕过路径）。
 ## 本函数按 is_flash 分流记账，闪光与破片不混。
 static func note_blast(pos: Vector3, is_flash: bool) -> void:

@@ -49,14 +49,13 @@ WASD 移动；鼠标左右键开火/瞄准；R 换弹；1–3 枪械槽、4 匕�
 - **第 6 张正位图「深夜电视台」（id 5）已入库，状态是 WIP**：四玩法都排了，入口在主菜单地图行可见；本站是第一张 site 数据驱动的图——几何/摆件由 procedural-city 生成管线产出、经 `scripts/world/site/site_level.gd` 在引擎内现搭（23 樘门、584 件摆件、15 敌 2 人质）。已证的是开局冒烟（`tv_station_smoke` 11 项：全 29 锚点可达且胶囊放得下、人质可达撤离点、四玩法可配、注册行正确）与主管线真开局（main.tscn 实跑 level_ready、12 敌入场）；**没证的**是几何账**验收**（2026-11-11 已跑 `map_audit --audit-maps 5` 并分类入账：87 条候选、与 11-04 旧账逐项一致、全部入账不修，仪器仍判 `not_assessed`；详见[分类处置](docs/qa/BOT-LEARNING-20261111.md#map-audit-20261111)）与分数线（par 由导航巡回实测 709.8m 折算的估算值，未实机校准，待验收点 A），环境/灯光为首版。另注：菜单选非清剿玩法时主管线导演行回落清剿，是 spec 驱动图与教学楼共享的既有平台行为（`Scenarios.lookup` 无本图行），非本图独有，接线层按教学楼原样镜像、未单独改判据。
 - **两条口径改动（2026-11-01 制作人拍）**：① 突袭局的物证改为**选收**——拆掉装置就收工，收证只进结算、喂「铁证如山」与抑制器解锁，不再是一道门；② **打腿不再按概率当场举手**（旧 `LIMB_BREAK_CHANCE` 0.24 已撤）——四肢中弹按 ×0.45 正常掉血，只有血见底那一发落在四肢才留一丝血跪地举手，「可逮捕」的入口因此只剩这一条。
 - 新实验入口是导航整理，不代表所有实验都经过本轮实玩。北仓重置仍拒绝共享生涯，未绕过其安全保护。
+- **团队死斗线已扩到四张竞技场、五种玩法**：运输船 / 北仓 / 夜栖旅舍 / 货运中转场；死斗 / 杀确认 / 硬点 / 军备竞赛 / 双包点爆破。爆破固定在 freight，含攻守 Bot、安放/拆除、回合 HUD、换边、阵亡后队友受限观战、独立训练入口与安放/拆除生涯统计；设置与生涯仍不碰主游戏档案。
 - **真人语音已接入**（27 组 155 条台词接进主角/队友/敌人/人质的事件，见[语音接入记录](docs/VOICE-PACK.md#voice-pack-2026-10-27)）：台词只负责说出来，**不改变 AI 听觉**；多人同时喊话由仲裁层排成参差的一串（同组去重、单人冷却、最小间隔、关键台词优先）；音量与台词密度**尚未实机校准**，头less 跑不出听感。
 - **画质与性能设置层已接入**（见[画质与性能设置层](docs/GRAPHICS-SETTINGS-2026-10-27.md)）：六档预设 + 33 项逐项可调，改一项即时生效并存档；默认档逐字等于接入前的观感。**九张图逐张实跑过**（跨图套件 246 项断言，2026-11-03 起含教学楼与电视台：环境项与全局项全部落地，房间灯限流只对三张经典图生效，房间遮挡剔除在当前任何一张图上都没有机制）。**各档在 RTX 4060 上的真实帧率收益与观感差尚未实机实测**，头less 只证得了「值落到引擎哪一位」，证不了画面。
 - **Bot 学习 P0–P2（2026-11-05~07 新增）**：P0 遥测记录层与离线统计、P1 六图批量跑测 + DefensePlan v2 六图落仓并由 `scripts/telemetry/defense_plan_runtime.gd` 运行时加载 + 导演 press/relocate 杠杆、P2 `BotProfile` 28 参收口（19 mapped / 9 unmapped）+ 锦标赛运行器 + 57 基因组进化主循环 + 四档档案（`rookie` / `veteran` / `elite` / `ace`）。**四档为实验性**：P2 进化验收四图交换比全部未达线（训练图需 ≥1.5、电视台留出需 ≥1.3；实测商场 1.13、电视台 0.26），单局 228–894 秒只跑完 2 代；2026-11-07 裁决按机制合入，**重验通过前不作正式难度依据**。默认 `bot_profile_id=baseline_v0`，行为与接入前逐字一致。完整规格 `BOT_LEARNING_DESIGN.md` / `P2_EVOLUTION_REPORT.md` 原在远程沙箱 `~/workspace/bot_learning_design/`，**本机缺失**；2026-11-11 已从仓内材料补录规格，见 [Bot 学习 P0–P2](docs/BOT-LEARNING-P0-P2.md)，一手材料见 `data/telemetry/bot_profiles/README.md` 与 `tools/telemetry/DEFENSE_PLAN_FORMAT.md`。2026-11-11 **160 局完整重验**（修复电视台正式开局建图缺陷后四图全部可评估）确认 elite 四图全不如 rookie、0/4 达线，四档维持实验性，见[重验报告](docs/qa/BOT-LEARNING-20261111.md#p2-reverify-20261111)；缺陷诊断见[修复报告](docs/qa/BOT-LEARNING-20261111.md#nav-owner-fix-20261111)。
-- **破坏技术接线层已落地**（2026-11-11）：§6.12.5 三条待办的接口与契约在 `scripts/destruction/breach_wiring.gd`，
-  `breach_wiring` 套件 29 项全过、出厂默认关闭零漂移；但**开洞几何本体（试点分支的面板墙 / 键账 / BFS）
-  不在本机**，端到端集成未完成，详见[接线报告](docs/qa/breach-integration-20261111/README.md)。
+- **破坏技术已接入货运中转场**（2026-11-25）：`panel_wall.gd` 的 9 片面板 / 20 键账 / 延迟原子几何提交已通过组件契约；freight 中央两间侧翼房共用两道可炸面板墙，真实爆炸事件会开洞、登记听觉开口边并在整批面板提交后重烘焙导航。双房间切片实测跨房路径 **42.57m → 6.84m**，复位后恢复原路线。`BreachWiring` 出厂仍关闭，仅 freight 显式启用并在离场时关闭；实机听感、多姿态 LOS 与 4060 帧率仍待本人验收，见[接线报告](docs/qa/breach-integration-20261111/README.md)。
 - 完整工程综合回归、严格布娃娃落地、完整声画与人工战斗仍有独立未收口项；不借用历史局部通过数字宣称全游戏通过。
-- 目标设备是 Windows RTX 4060 笔记本；2026-10-25 构建在 1080p 原生全屏实测 ≈90 FPS（[证据](docs/qa/g1-windows-20261025/README.md)），但当前 HEAD 与交火/投掷/布娃娃压力样本未重测；Linux 软件渲染不证明达标。
+- 目标设备是 Windows RTX 4060 笔记本；2026-11-25 freight 爆破脚本采样（1280×720 / Vulkan / 1325 帧）平均 **128.82 FPS**、p99 **44.34ms**、最坏 **149.28ms**，23 张截图已逐张目检。该样本含脚本驱动安放与破坏，不是持续实战或全画质横评，最坏帧与 4060 长时稳定性仍待本人验收；历史 2026-10-25 ≈90 FPS 仅作旧基线。
 
 ## 制作与验证
 
@@ -64,6 +63,6 @@ WASD 移动；鼠标左右键开火/瞄准；R 换弹；1–3 枪械槽、4 匕�
 - 功能与观察入口：[功能入口表](docs/FEATURE-MAP.md)；实现索引 `scripts/lab/lab_registry.gd`。
 - 本轮入口改动、验证范围与回退：[整理记录](docs/qa/content-hub-20261024/README.md)。
 - 重点模块：[战术回放](docs/REPLAY.md#tactical-replay)、[北仓](docs/DEPOT-RESET-LEDGER.md#depot-reset-main-closeout)、[CS01](docs/WEAPONS-BUILD-LOG.md#cs01-fps-actions-2026-10-23)、[AR](docs/qa/ar-closeout-20261024/CLOSEOUT.md)、[真人语音](docs/VOICE-PACK.md#voice-pack-2026-10-27)。
-- 回归：先导入，再运行 `python tests/run_regression.py --godot /path/to/godot --output /outside/project/qa`。默认跑快速六件套（compile + ui + foundation + mission_launch + classroom_smoke + tv_station_smoke，379 项）；发布前或大改动后加 `--all` 跑全量（当前 87 套 / 88 SPECS，2026-11-15 实测；全量基线仍是 2026-11-11 的 81 套 133936 项，新增 tdm×5 + spray 未跑过全量），或 `--suites <名字>` 挑单套件。日志/存档放工程外；退出码、完成标记、检查数与引擎错误都必须检查。
+- 回归：先导入，再运行 `python tests/run_regression.py --godot /path/to/godot --output /outside/project/qa`。默认跑快速六件套（compile + ui + foundation + mission_launch + classroom_smoke + tv_station_smoke，当前 **385 项**）；发布前或大改动后加 `--all` 跑全量（当前 97 套 / 98 SPECS，`map_audit` 仍只在显式点名时跑），或 `--suites <名字>` 挑单套件。2026-11-25 最终代码覆盖 97 套、180538 项、0 引擎错误；`verify` 首轮有 3 条旧枪表断言，同步后首复跑出现 6 条已知门交互时序波动，第二复跑 842/0，全部次数均保留。日志/存档放工程外；退出码、完成标记、检查数与引擎错误都必须检查。
 
 旧版首页和入口表的逐 PR 追加记录已冻结到 [README 归档](docs/archive/README-before-content-hub-20261024.md) / [入口表归档](docs/archive/FEATURE-MAP-before-content-hub-20261024.md)。归档中的 Draft、待合并及通过数字是历史时态，不作为当前状态。历史规划与验收文档已于 2026-10-24 瘦身删除，可从 git 历史查回。

@@ -3,7 +3,7 @@ extends RefCounted
 ## 第一人称状态机（纯逻辑，不依赖任何节点/场景，可在 headless 下逐帧推演）。
 ##
 ## 分层：移动层 Move、动作层 Action、瞄准层 ads(0..1 连续)、受击层 hit(叠加，不打断动作)。
-## 时间：内部固定 120Hz 整数 tick，step(dt) 只累加；4Hz~240Hz 的外部帧率得到同一串事件。
+## 时间：内部固定 120Hz 墙钟 tick，动作相位按锁存速率推进；4Hz~240Hz 的外部帧率得到同一串事件。
 ## 弹药：唯一权威在 Weapon。本机只通过 mag_query/reserve_query 读取，
 ##       开火发 "shot"、换弹在提交标记（如 mag_seat）发 "reload_commit"，由 Weapon 在事件里结算。
 ##       未到提交标记就被取消的换弹不会结算。
@@ -48,6 +48,10 @@ var mag_query: Callable = Callable()
 var reserve_query: Callable = Callable()
 ## Optional per-weapon chamber latch (absent = original behavior).
 var charge_query: Callable = Callable()
+## Only the action clock is retimed; fire cadence, movement and input buffers use wall ticks.
+## Latch at begin so a perk change cannot move an in-flight commit relative to its pose.
+var action_speed_query: Callable = Callable()
+var action_rate := 1.0
 var _charge_only := false
 var rng := RandomNumberGenerator.new()
 
@@ -70,7 +74,7 @@ var _inp: Dictionary = {}
 var _acc := 0.0
 var _tick_n := 0
 var _act_id := 0
-var _act_tick := 0
+var _act_tick := 0.0
 var _act_dur := 0
 var _markers: Array = []
 var _marker_i := 0
@@ -262,7 +266,7 @@ func _emit(event_name: StringName, data: Dictionary) -> void:
 func _tick() -> void:
     _tick_n += 1
     if dead:
-        ads = move_toward(ads, 0.0, TICK / maxf(float(profile.get("ads_time", 0.16)), 0.01))
+        ads = move_toward(ads, 0.0, TICK * maxf(float(_inp.get("ads_speed_scale", 1.0)), 0.01) / maxf(float(profile.get("ads_time", 0.16)), 0.01))
         sprint_w = move_toward(sprint_w, 0.0, TICK / 0.15)
         hit = move_toward(hit, 0.0, TICK * 3.0)
         return
@@ -337,13 +341,13 @@ func _update_ads() -> void:
     if want and action == Action.INSPECT:
         _cancel(&"ads")
     var allowed := not bool(profile.get("ads_disabled", false)) and not sprinting and not (action in ADS_BLOCKED)
-    ads = move_toward(ads, 1.0 if (want and allowed) else 0.0, TICK / maxf(float(profile.get("ads_time", 0.16)), 0.01))
+    ads = move_toward(ads, 1.0 if (want and allowed) else 0.0, TICK * maxf(float(_inp.get("ads_speed_scale", 1.0)), 0.01) / maxf(float(profile.get("ads_time", 0.16)), 0.01))
 
 
 func _update_action() -> void:
     if action == Action.NONE:
         return
-    _act_tick += 1
+    _act_tick += action_rate
     var id := _act_id
     while _marker_i < _markers.size() and int(_markers[_marker_i][0]) <= _act_tick:
         var m: Array = _markers[_marker_i]
@@ -486,7 +490,10 @@ func _begin(a: int, def_key: StringName, reason: String) -> void:
         def = profile.combo[_combo_stage - 1]
     _act_id += 1
     action = a
-    _act_tick = 0
+    action_rate = float(action_speed_query.call(a)) if action_speed_query.is_valid() else 1.0
+    if not is_finite(action_rate) or action_rate <= 0.0:
+        action_rate = 1.0
+    _act_tick = 0.0
     _act_dur = _ticks(float(def.get("dur", 0.1)))
     _committed = false
     _charge_only = def_key == &"reload_charge"

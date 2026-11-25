@@ -56,6 +56,8 @@ SPECS = {
     "bot_profile": ("telemetry/verify_bot_profile.tscn", 300, 20, r"\[BOT-PROFILE\] checks=(\d+) failed=(\d+)"),
     # 破坏技术接线契约（2026-11-11）：出厂关闭零漂移 + 爆炸入口静态白名单 + 开口边衰减。
     "breach_wiring": ("destruction/verify_breach_wiring.tscn", 120, 24, r"\[BREACH-WIRING\] checks=(\d+) failed=(\d+)"),
+    "panel_wall": ("destruction/verify_panel_wall.tscn", 90, 20, r"\[PANEL-WALL\] checks=(\d+) failed=(\d+)"),
+    "breach_slice": ("destruction/verify_breach_slice.tscn", 180, 16, r"\[BREACH-SLICE\] checks=(\d+) failed=(\d+)"),
     "training_ghost_shots": ("verify_training_ghost_shots.tscn", 120, 15, r"\[GHOST-SHOTS\] checks=(\d+) failed=(\d+)"),
     "achievements": ("probe_achievements.tscn", 900, 150, r"\[PROBE\] 断言 (\d+) 项，失败 (\d+) 项"),
     "ambient_layers": ("verify_ambient_layers.tscn", 90, 20, r"\[AMBIENT\] checks=(\d+) failed=(\d+)"),
@@ -72,6 +74,16 @@ SPECS = {
     "tdm_maps": ("tdm/verify_maps.tscn", 300, 80, r"\[TDM-MAPS\] checks=(\d+) failed=(\d+)"),
     "tdm_meta": ("tdm/verify_meta.tscn", 180, 19, r"\[TDM-META\] checks=(\d+) failed=(\d+)"),
     "tdm_rules": ("tdm/verify_rules.tscn", 240, 18, r"\[TDM-RULES\] checks=(\d+) failed=(\d+)"),
+    "tdm_style": ("tdm/verify_style.tscn", 180, 30, r"\[TDM-STYLE\] checks=(\d+) failed=(\d+)"),
+    "tdm_classic_live": ("tdm/live_tdm_classic.tscn", 360, 20, r"\[TDM-LIVE\] checks=(\d+) failed=(\d+)"),
+    "tdm_freight_live": ("tdm/live_tdm_freight.tscn", 360, 20, r"\[TDM-LIVE\] checks=(\d+) failed=(\d+)"),
+    "bomb_rules": ("tdm/verify_bomb_rules.gd", 45, 35, r"\[BOMB-RULES\] checks=(\d+) failed=(\d+)"),
+    "demolition_live": ("tdm/verify_demolition.tscn", 180, 20, r"\[DEMOLITION-LIVE\] checks=(\d+) failed=(\d+)"),
+    "tdm_bot_weapons": ("tdm/verify_bot_weapons.tscn", 180, 100, r"\[BOT-WEAPONS\] checks=(\d+) failed=(\d+)"),
+    "tdm_style_ui": ("tdm/verify_style_ui.tscn", 180, 40000, r"\[TDM-STYLE-UI\] checks=(\d+) failed=(\d+)"),
+    # FPS 倍率贯通专项（2026-11-17 接手注册）：ADS/切枪/换弹倍率经正式动作时钟、
+    # 手部动画与实际提交点；Player.aim_requested() 统一 ADS 输入。784 项。
+    "fps_policy": ("tdm/verify_fps_policy.tscn", 240, 700, r"\[FPS-POLICY\] checks=(\d+) failed=(\d+)"),
     "spray": ("verify_spray.tscn", 60, 16, r"\[SPRAY\] checks=(\d+) failed=(\d+)"),
     "classroom_smoke": ("classroom/mission_smoke.tscn", 120, 11, r"\[CLASSROOM-COMPLETE\] checks=(\d+) failures=(\d+)"),
     "tv_station_smoke": ("site_tv_launch_smoke.tscn", 120, 11, r"\[TVSTATION-COMPLETE\] checks=(\d+) failures=(\d+)"),

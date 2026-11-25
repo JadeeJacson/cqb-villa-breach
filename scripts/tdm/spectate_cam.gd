@@ -7,6 +7,7 @@ extends Camera3D
 var mode := "death"
 var focus := Vector3.ZERO
 var look_target := Vector3.ZERO
+var follow_target: Node3D
 var _orbit := 0.0
 var _yaw := 0.0
 var _pitch := -0.2
@@ -29,12 +30,22 @@ func setup_free(from: Transform3D) -> void:
     _pitch = euler.x
 
 
+func setup_follow(target: Node3D) -> void:
+    mode = "follow"
+    follow_target = target
+    far = 450.0
+
+
 func step(delta: float) -> void:
     if mode == "death":
         _orbit += delta * 0.35
         var eye := focus + Vector3(cos(_orbit) * 4.5, 2.2, sin(_orbit) * 4.5)
         global_position = eye
         look_at(look_target, Vector3.UP)
+    elif mode == "follow" and is_instance_valid(follow_target):
+        var forward := -follow_target.global_basis.z
+        global_position = follow_target.global_position + Vector3.UP * 1.65 + forward * 0.28
+        look_at(follow_target.global_position + Vector3.UP * 1.45 + forward * 8.0, Vector3.UP)
     # free 模式由 _unhandled_input 驱动，这里不做位移。
 
 
