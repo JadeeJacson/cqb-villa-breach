@@ -125,6 +125,7 @@ func _ready() -> void:
 
     cam.make_current()
     EventBus.explosion.connect(_on_explosion)
+    EventBus.breach_opened.connect(_on_breach_opened)
     EventBus.stats_shot_fired.connect(_on_stats_shot_fired)
 
 
@@ -142,6 +143,16 @@ func _on_explosion(pos: Vector3, is_flash: bool) -> void:
     var d := global_position.distance_to(pos)
     if d < r:
         shake((1.0 - d / r) * (0.35 if is_flash else 0.95))
+
+
+## 墙体破坏丰富化（效果）：附近墙体破洞成型 → 相机中等震动（"轰然后墙塌开"）。
+## 与爆炸的瞬时震语义不同（爆炸即点 vs 洞成型），freight 两者叠加读成先炸后塌。
+## 距离衰减，比爆炸震略弱（0.6 < 0.95）。
+func _on_breach_opened(pos: Vector3) -> void:
+    var r := 10.0
+    var d := global_position.distance_to(pos)
+    if d < r:
+        shake((1.0 - d / r) * 0.6)
 
 
 # ============================================================
@@ -300,6 +311,15 @@ func _commit_melee_hit() -> void:
         var door: Door = collider.get_meta("door")
         if door.is_closed():
             door.kick(cam.global_position)
+    elif collider != null and collider.has_meta("destructible_panel"):
+        # 墙体破坏丰富化（玩法）：枪托砸墙——小半径、单下只抠一小块，
+        # 要连着砸才扩得出缺口（石膏板几下就穿、混凝土几乎砸不动，材质手感在此体现）。
+        # 比霰弹（0.7）更小的半径，近战是"没带破门枪时的笨办法"。
+        var panel: Node3D = collider.get_meta("destructible_panel") as Node3D
+        if panel != null and panel.has_method("apply_blast"):
+            panel.apply_blast(hit.position, {"radius": 0.45, "in_dir": fwd,
+                "source": "melee_breach"})
+            Effects.impact(hit.position, hit.normal, "concrete")
 
 
 # ============================================================
