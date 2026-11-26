@@ -8,6 +8,7 @@ signal player_died                                       # 玩家死亡
 
 # ---- 世界 / AI 侧 ----
 signal explosion(pos: Vector3, is_flash: bool)           # 爆炸/闪光弹起爆（致盲演出，不是声音）
+signal breach_opened(pos: Vector3)                       # P3 计划-突袭：墙体破洞形成（守方按动静重新布防）
 signal enemy_died(enemy: Node)                           # 敌人死亡（带 enemy 引用）
 signal enemy_surrendered(enemy: Node)                     # 敌人投降
 signal enemy_arrested(enemy: Node)                        # 投降者被上铐逮捕

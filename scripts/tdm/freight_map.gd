@@ -258,7 +258,7 @@ func _on_blast(pos: Vector3, is_flash: bool) -> void:
         if bool(result.get("accepted", false)) and int(panel.geometry_revision) != before:
             changed = true
     if changed and not _breach_opening_registered:
-        _breach_opening_registered = BreachWiring.register_opening("freight_west", "freight_east")
+        _breach_opening_registered = BreachWiring.register_opening("freight_west", "freight_east", pos)
 
 
 func _on_panel_geometry_changed(_revision: int) -> void:

@@ -658,6 +658,7 @@ func _ready() -> void:
 
     SoundBus.heard.connect(_on_heard)
     EventBus.explosion.connect(_on_explosion)
+    EventBus.breach_opened.connect(_on_breach_opened)
     EventBus.enemy_died.connect(_on_other_died)
     EventBus.alert_share.connect(_on_alert_share)
     EventBus.run_started.connect(func() -> void:
@@ -1180,6 +1181,32 @@ func _react_to_sound(pos: Vector3, kind: StringName) -> void:
         _face_timer = VIGIL_FACE_T if _vigilant() else 1.2
     elif alertness >= ALERT_WARY:
         _alert_to(at)
+
+
+## P3 计划-突袭：墙体破洞 → 守方按动静重新布防。
+## 与瞬态声音反应（_react_to_sound）的区别：破洞是结构性改变（新通路 opened），
+## 附近守方扩大活动半径朝破洞方向重新部署，而不只是转头看一眼。
+## 只影响非战斗/非犹豫的附近敌人；远处敌人不受影响（不横穿整栋楼）。
+const BREACH_RELOCATE_R := 18.0     # 听到破洞并响应的最大距离
+const BREACH_REACH := 12.0          # 重新布防的活动半径（大于 HOME_R 7.5）
+func _on_breach_opened(pos: Vector3) -> void:
+    if state == State.COMBAT or state == State.HESITATE or state == State.DEAD:
+        return
+    if not pos.is_finite():
+        return
+    var dist := global_position.distance_to(pos)
+    if dist > BREACH_RELOCATE_R:
+        return
+    # 破洞是大动静：警觉抬到戒备线以上，朝破洞方向重新布防（扩大半径）。
+    alertness = maxf(alertness, ALERT_ALARM)
+    var at := _anchored(pos, BREACH_REACH)
+    if state == State.ALERT:
+        _nav_to(at)
+        _suspicious_pos = at
+    else:
+        _enter_alert(at)
+    _face_pos = pos
+    _face_timer = VIGIL_FACE_T if _vigilant() else 2.5
 
 
 # ============================================================

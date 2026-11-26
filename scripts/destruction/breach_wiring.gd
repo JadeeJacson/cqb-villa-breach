@@ -80,10 +80,12 @@ static func request_rebake(nav: Object) -> bool:
 ## ③ `Rooms.edges()` 的边里 `door == null` 即「窗 / 开口，永远通」，
 ## 破洞按同一口径登记成开口边，`Hears.edge_atten` 会给出 `OPENING` 系数。
 ## 定不出房间、或两侧同一房间时不登记（与 `rooms.gd:edges` 的跳过规则一致）。
-static func register_opening(room_a: String, room_b: String) -> bool:
+static func register_opening(room_a: String, room_b: String, pos: Vector3 = Vector3.ZERO) -> bool:
 	if not enabled or room_a == "" or room_b == "" or room_a == room_b:
 		return false
 	openings.append({"a": room_a, "b": room_b, "door": null})
+	# P3 计划-突袭：破洞形成广播，守方按动静重新布防（enemy._on_breach_opened）。
+	EventBus.breach_opened.emit(pos)
 	return true
 
 
