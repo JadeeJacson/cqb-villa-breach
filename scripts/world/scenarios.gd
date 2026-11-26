@@ -518,9 +518,10 @@ static func _spec_row(mission: int, op: int, cfg: Dictionary) -> Dictionary:
 
 
 ## 选单用的平铺列表：图 × 玩法。0 号必须是别墅·清剿（制作人验过的那一局是默认局）
+## P1 主菜单聚焦：跳过 menu_hidden 的 WIP 图（实验室仍可玩）；0 号默认局不变。
 static func menu_list() -> Array:
     var out: Array = []
-    for m in Missions.count():
+    for m in Missions.menu_missions():
         for o in ops_for(m):
             out.append(lookup(m, o))
     return out
@@ -550,9 +551,10 @@ static func menu_index(mission: int, op: int) -> int:
 # ============================================================
 
 ## 正位地图列表（菜单「地图」行）：带版本标注的显示名
+## P1 主菜单聚焦：跳过 menu_hidden 的 WIP 图（实验室仍可玩）。
 static func menu_maps() -> Array:
     var out: Array = []
-    for i in Missions.count():
+    for i in Missions.menu_missions():
         out.append({"mission": i, "label": Missions.menu_name_of(i)})
     return out
 

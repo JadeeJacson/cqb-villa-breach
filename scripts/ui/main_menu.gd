@@ -600,7 +600,13 @@ func _sel_arrow(parent: Control, text: String, cb: Callable) -> void:
 func _step_select(which: int, step: int) -> void:
     match which:
         0:
-            GameState.mission = posmod(GameState.mission + step, Missions.count())
+            # P1 主菜单聚焦：地图行沿首屏可见表循环（跳过 WIP 图，实验室仍可玩）。
+            # 当前 mission 若是 WIP 图（读档/实验室进入），先夹到可见表最近一格再翻。
+            var visible := Missions.menu_missions()
+            var vi := visible.find(GameState.mission)
+            if vi < 0:
+                vi = 0
+            GameState.mission = int(visible[posmod(vi + step, visible.size())])
             # 换图后当前玩法可能不在新图的玩法表里（如从别墅守点切到北仓重置）→ 夹回表内
             var ops := Scenarios.menu_ops(GameState.mission)
             if not ops.has(GameState.op):

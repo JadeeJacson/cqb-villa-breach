@@ -196,6 +196,31 @@ const ENTRIES := [
         "status": "实验 / WIP"
     },
     {
+        # P1 主菜单聚焦（2026-11-26）：WIP 图移出首屏地图行后，从这里仍可玩。
+        # --mission=N 压过存档（game_state._mission_from_cmdline），--auto 直接开局，
+        # 走 main.gd 主管线（spec 派生行），共享生涯；无需 bootstrap/独立存档。
+        "id": "classroom_play",
+        "title": "放学后教学楼 · 行动（WIP）",
+        "scene": "res://scenes/main.tscn",
+        "user_args": ["--mission=4", "--auto"],
+        "category": "maps",
+        "note": "第 5 张正位图，日间教学楼；几何账与分数线未实机校准（验收点 A）。",
+        "tier": "whitebox",
+        "group": "地图",
+        "status": "实验 / WIP"
+    },
+    {
+        "id": "tv_station_play",
+        "title": "深夜电视台 · 行动（WIP）",
+        "scene": "res://scenes/main.tscn",
+        "user_args": ["--mission=5", "--auto"],
+        "category": "maps",
+        "note": "第 6 张正位图，site 数据驱动；par 估算未实机校准（验收点 A）。零号频道恐怖模式另见主菜单。",
+        "tier": "whitebox",
+        "group": "地图",
+        "status": "实验 / WIP"
+    },
+    {
         "id": "carbine_model_lab",
         "tier": "whitebox",
         "group": "枪械",

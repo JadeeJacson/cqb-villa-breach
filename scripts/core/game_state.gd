@@ -259,7 +259,10 @@ func mission_name() -> String:
     return Missions.name_of(clampi(mission, 0, Missions.count() - 1))
 
 func cycle_mission() -> void:
-    mission = (clampi(mission, 0, Missions.count() - 1) + 1) % Missions.count()
+    # P1 主菜单聚焦：沿首屏可见表循环（跳过 WIP 图），与 main_menu 地图行同口径。
+    var visible := Missions.menu_missions()
+    var vi := visible.find(mission)
+    mission = int(visible[posmod((vi if vi >= 0 else 0) + 1, visible.size())])
     # 换图之后这一图没排上的玩法要回落（北仓/商场只有清剿），否则读档的人会停在
     # "北仓·守点"这种表里不存在的组合上，屏幕上写着守点、判据却是清剿 —— 那是在撒谎
     op = int(Scenarios.lookup(mission, op).get("op", 0))

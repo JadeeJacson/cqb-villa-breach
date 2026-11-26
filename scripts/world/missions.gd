@@ -90,6 +90,10 @@ const MISSIONS := [
         "brief_head": "日间行动 · 肃清整栋教学楼、扶起人质，返回中庭南端撤离圈",
         "span_note": "四层教学楼 · 32 间教室 · 两翼夹中庭 · 教室前后各一门",
         "menu_ops": [0, 1, 2, 3],
+        # P1 主菜单聚焦（2026-11-26）：WIP 图移出首屏地图行循环，收进实验室「地图」分类
+        # （lab_registry classroom_play / tv_station_play，--mission=N --auto 走主管线）。
+        # 只影响菜单可见性，不改 id / count() / 存档映射；回归仍钉 count()==6。
+        "menu_hidden": true,
         # 分数线唯一事实是 spec.operations 各行；这里只留清剿那一行，供不走 spec 的旧记账读。
         # 口径：diag_route 实测走路 546.6m × villa 米/秒（par 未实机校准，待制作人窗口）。
         "par": [215.0, 290.0, 380.0],
@@ -111,6 +115,8 @@ const MISSIONS := [
         "brief_head": "夜间行动 · 肃清电视台大楼、扶起人质，返回门前街道撤离圈",
         "span_note": "四层电视台 · 大堂/演播厅/导播间/机房 · 楼顶天线区",
         "menu_ops": [0, 1, 2, 3],
+        # P1 主菜单聚焦（2026-11-26）：同教学楼，WIP 移出首屏，实验室可玩。
+        "menu_hidden": true,
         # 分数线唯一事实是 spec.operations 各行；这里只留清剿那一行，供不走 spec 的旧记账读。
         "par": [280.0, 380.0, 495.0],
     },
@@ -119,6 +125,17 @@ const MISSIONS := [
 
 static func count() -> int:
     return MISSIONS.size()
+
+
+## 首屏地图行可见的任务 id（P1 主菜单聚焦）：跳过 menu_hidden 的 WIP 图。
+## 不改 count() / at() / id —— WIP 图仍在表里、存档仍可明文存其 id、实验室仍可玩。
+## 表里没有任何可见图时回落全表，杜绝「菜单空转」。
+static func menu_missions() -> Array:
+    var out: Array = []
+    for m in MISSIONS:
+        if not bool(m.get("menu_hidden", false)):
+            out.append(int(m["id"]))
+    return out if not out.is_empty() else range(MISSIONS.size())
 
 
 ## 编号越界一律夹回表内（与 difficulty / level_variant 同一约定）：
