@@ -39,13 +39,16 @@ var _buddy_hold_pos: Vector3 = Vector3.ZERO
 var _buddy_hold_set: bool = false
 var _buddy_room_btns: Dictionary = {}
 var _buddy_lbl: Label = null
+var _softwall: Dictionary = {}
 
 
 ## def=关卡 definition（rooms/portals/anchors/floors）；spec=mission spec（entry/ingress）；
-## brief=简报常驻文本；detail=折叠详情文本。
-func setup(def: Object, spec: Dictionary, brief: String, detail: String) -> void:
+## brief=简报常驻文本；detail=折叠详情文本；softwall=别墅软墙标注（可炸隔断，
+## {at:[x,y,z],a,b}，墙体破坏丰富化 H；无软墙时传空，平面图不画）。
+func setup(def: Object, spec: Dictionary, brief: String, detail: String, softwall: Dictionary = {}) -> void:
 	_def = def
 	_spec = spec
+	_softwall = softwall
 	_brief_text = brief
 	_detail_text = detail
 	_selected_entry = String(spec.get("entry", ""))
@@ -304,6 +307,18 @@ func _world_to_map(x: float, z: float) -> Vector2:
 	return Vector2(ox + (x - wb.position.x) * scale, oy + (z - wb.position.y) * scale)
 
 
+## 按标高取所在楼层 id（取 elevation ≤ y+0.5 的最高层）。软墙标注判定楼层用。
+func _floor_id_at_y(y: float) -> String:
+	var best := ""
+	var best_e := -1.0e9
+	for f in _floors:
+		var e := float(f.get("elev", 0.0))
+		if e <= y + 0.5 and e > best_e:
+			best_e = e
+			best = String(f.get("id", ""))
+	return best
+
+
 func _draw_map() -> void:
 	if _def == null or _map_control == null:
 		return
@@ -351,6 +366,19 @@ func _draw_map() -> void:
 		c.draw_rect(Rect2(bp - Vector2(7, 7), Vector2(14, 14)), Color(0.35, 0.6, 1.0), true)
 		c.draw_string(ThemeDB.fallback_font, bp + Vector2(10, 4), "搭档",
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.35, 0.6, 1.0))
+	# 墙体破坏丰富化 H：别墅软墙（可炸石膏隔断）标注——仅当该软墙在本楼层。
+	if not _softwall.is_empty():
+		var sw_at: Array = _softwall.get("at", [])
+		if sw_at.size() == 3:
+			var sw_y := float(sw_at[1])
+			var sw_floor := _floor_id_at_y(sw_y)
+			if sw_floor == cur_floor:
+				var sp := _world_to_map(float(sw_at[0]), float(sw_at[2])) - _map_rect.position
+				# 橙色虚线感：画成一段斜纹短线 + 「可炸」标签。
+				c.draw_line(sp + Vector2(-14, 0), sp + Vector2(14, 0), Color(1.0, 0.55, 0.2), 3.0)
+				c.draw_line(sp + Vector2(-14, -4), sp + Vector2(14, -4), Color(1.0, 0.55, 0.2, 0.6), 1.5)
+				c.draw_string(ThemeDB.fallback_font, sp + Vector2(-8, 8), "可炸隔断",
+					HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1.0, 0.62, 0.25))
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

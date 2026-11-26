@@ -493,7 +493,9 @@ func _open_plan() -> void:
     layer.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
     layer.name = "PlanLayer"
     plan_panel = PlanPanel.new()
-    plan_panel.setup(def, spec, brief, detail)
+    # 别墅软墙（墙体破坏丰富化 H）：若有可炸隔断，传给计划面板在平面图标注。
+    var softwall: Dictionary = get_meta("villa_soft_wall") if has_meta("villa_soft_wall") else {}
+    plan_panel.setup(def, spec, brief, detail, softwall)
     plan_panel.close_requested.connect(_close_plan)
     plan_panel.entry_chosen.connect(_apply_plan_entry)
     plan_panel.buddy_hold_chosen.connect(_apply_plan_buddy)
