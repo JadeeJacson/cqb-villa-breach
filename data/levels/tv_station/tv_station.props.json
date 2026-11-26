@@ -658,7 +658,7 @@
   },
   {
    "id": "guard.desk_steel1",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "guard",
    "floor": "f1",
    "tier": "fixed",
@@ -680,7 +680,7 @@
   },
   {
    "id": "guard.chair_office1",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "guard",
    "floor": "f1",
    "tier": "pushable",
@@ -1487,7 +1487,7 @@
   },
   {
    "id": "office1f.desk_steel1",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "office1f",
    "floor": "f1",
    "tier": "fixed",
@@ -1507,7 +1507,7 @@
   },
   {
    "id": "office1f.chair_office1",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "office1f",
    "floor": "f1",
    "tier": "pushable",
@@ -1523,7 +1523,7 @@
   },
   {
    "id": "office1f.desk_steel2",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "office1f",
    "floor": "f1",
    "tier": "fixed",
@@ -1543,7 +1543,7 @@
   },
   {
    "id": "office1f.chair_office2",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "office1f",
    "floor": "f1",
    "tier": "pushable",
@@ -1894,7 +1894,7 @@
   },
   {
    "id": "meeting1.chair_office1",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "meeting1",
    "floor": "f1",
    "tier": "pushable",
@@ -1908,7 +1908,7 @@
   },
   {
    "id": "meeting1.chair_office2",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "meeting1",
    "floor": "f1",
    "tier": "pushable",
@@ -1922,7 +1922,7 @@
   },
   {
    "id": "meeting1.chair_office3",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "meeting1",
    "floor": "f1",
    "tier": "pushable",
@@ -2835,7 +2835,7 @@
   },
   {
    "id": "newsroom.desk_steel1",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "fixed",
@@ -2849,7 +2849,7 @@
   },
   {
    "id": "newsroom.chair_office1",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "pushable",
@@ -2863,7 +2863,7 @@
   },
   {
    "id": "newsroom.desk_steel2",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "fixed",
@@ -2877,7 +2877,7 @@
   },
   {
    "id": "newsroom.chair_office2",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "pushable",
@@ -2891,7 +2891,7 @@
   },
   {
    "id": "newsroom.desk_steel3",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "fixed",
@@ -2905,7 +2905,7 @@
   },
   {
    "id": "newsroom.chair_office3",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "pushable",
@@ -2919,7 +2919,7 @@
   },
   {
    "id": "newsroom.desk_steel4",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "fixed",
@@ -2933,7 +2933,7 @@
   },
   {
    "id": "newsroom.chair_office4",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "pushable",
@@ -2947,7 +2947,7 @@
   },
   {
    "id": "newsroom.desk_steel5",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "fixed",
@@ -2961,7 +2961,7 @@
   },
   {
    "id": "newsroom.chair_office5",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "pushable",
@@ -2975,7 +2975,7 @@
   },
   {
    "id": "newsroom.desk_steel6",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "fixed",
@@ -2989,7 +2989,7 @@
   },
   {
    "id": "newsroom.desk_steel7",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "fixed",
@@ -3003,7 +3003,7 @@
   },
   {
    "id": "newsroom.chair_office6",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "pushable",
@@ -3017,7 +3017,7 @@
   },
   {
    "id": "newsroom.desk_steel8",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "fixed",
@@ -3031,7 +3031,7 @@
   },
   {
    "id": "newsroom.chair_office7",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "pushable",
@@ -4771,7 +4771,7 @@
   },
   {
    "id": "office2.desk_steel1",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "office2",
    "floor": "f2",
    "tier": "fixed",
@@ -4785,7 +4785,7 @@
   },
   {
    "id": "office2.chair_office1",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "office2",
    "floor": "f2",
    "tier": "pushable",
@@ -4799,7 +4799,7 @@
   },
   {
    "id": "office2.desk_steel2",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "office2",
    "floor": "f2",
    "tier": "fixed",
@@ -4813,7 +4813,7 @@
   },
   {
    "id": "office2.chair_office2",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "office2",
    "floor": "f2",
    "tier": "pushable",
@@ -4827,7 +4827,7 @@
   },
   {
    "id": "office2.desk_steel3",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "office2",
    "floor": "f2",
    "tier": "fixed",
@@ -4841,7 +4841,7 @@
   },
   {
    "id": "office2.chair_office3",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "office2",
    "floor": "f2",
    "tier": "pushable",
@@ -5575,7 +5575,7 @@
   },
   {
    "id": "edit.desk_steel1",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "edit",
    "floor": "f2",
    "tier": "fixed",
@@ -5589,7 +5589,7 @@
   },
   {
    "id": "edit.chair_office1",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "edit",
    "floor": "f2",
    "tier": "pushable",
@@ -5603,7 +5603,7 @@
   },
   {
    "id": "edit.desk_steel2",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "edit",
    "floor": "f2",
    "tier": "fixed",
@@ -5617,7 +5617,7 @@
   },
   {
    "id": "edit.chair_office2",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "edit",
    "floor": "f2",
    "tier": "pushable",
@@ -5631,7 +5631,7 @@
   },
   {
    "id": "edit.desk_steel3",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "edit",
    "floor": "f2",
    "tier": "fixed",
@@ -5645,7 +5645,7 @@
   },
   {
    "id": "edit.chair_office3",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "edit",
    "floor": "f2",
    "tier": "pushable",
@@ -5659,7 +5659,7 @@
   },
   {
    "id": "edit.desk_steel4",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "edit",
    "floor": "f2",
    "tier": "fixed",
@@ -5673,7 +5673,7 @@
   },
   {
    "id": "edit.chair_office4",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "edit",
    "floor": "f2",
    "tier": "pushable",
@@ -6116,7 +6116,7 @@
   },
   {
    "id": "office3a.desk_steel1",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "office3a",
    "floor": "f3",
    "tier": "fixed",
@@ -6130,7 +6130,7 @@
   },
   {
    "id": "office3a.chair_office1",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "office3a",
    "floor": "f3",
    "tier": "pushable",
@@ -6144,7 +6144,7 @@
   },
   {
    "id": "office3a.desk_steel2",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "office3a",
    "floor": "f3",
    "tier": "fixed",
@@ -6158,7 +6158,7 @@
   },
   {
    "id": "office3a.chair_office2",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "office3a",
    "floor": "f3",
    "tier": "pushable",
@@ -6172,7 +6172,7 @@
   },
   {
    "id": "office3a.desk_steel3",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "office3a",
    "floor": "f3",
    "tier": "fixed",
@@ -6186,7 +6186,7 @@
   },
   {
    "id": "office3a.chair_office3",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "office3a",
    "floor": "f3",
    "tier": "pushable",
@@ -7012,7 +7012,7 @@
   },
   {
    "id": "archive.desk_steel1",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "archive",
    "floor": "f3",
    "tier": "fixed",
@@ -7026,7 +7026,7 @@
   },
   {
    "id": "archive.chair_office1",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "archive",
    "floor": "f3",
    "tier": "pushable",
@@ -7910,7 +7910,7 @@
   },
   {
    "id": "server.desk_steel1",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "server",
    "floor": "f3",
    "tier": "fixed",
@@ -7924,7 +7924,7 @@
   },
   {
    "id": "server.chair_office1",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "server",
    "floor": "f3",
    "tier": "pushable",
@@ -8118,7 +8118,7 @@
   },
   {
    "id": "office3b.desk_steel1",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "office3b",
    "floor": "f3",
    "tier": "fixed",
@@ -8132,7 +8132,7 @@
   },
   {
    "id": "office3b.chair_office1",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "office3b",
    "floor": "f3",
    "tier": "pushable",
@@ -8146,7 +8146,7 @@
   },
   {
    "id": "office3b.desk_steel2",
-   "kind": "desk_steel",
+   "kind": "broadcast_producer_desk_real",
    "room": "office3b",
    "floor": "f3",
    "tier": "fixed",
@@ -8160,7 +8160,7 @@
   },
   {
    "id": "office3b.chair_office2",
-   "kind": "chair_office",
+   "kind": "cantilever_chair_real",
    "room": "office3b",
    "floor": "f3",
    "tier": "pushable",

@@ -12,6 +12,7 @@ const _CATALOG: JSON = preload("../catalog/catalog.json")
 ## 摆件包：每个包是一个 JSON（结构同 catalog.json 的 kinds / materials），启动后合并进目录。
 ## 新增一个包 = 把 JSON 放进 catalog/packs/ 并在这里加一行 preload（preload 才能随导出打包）。
 const _PACKS: Array[JSON] = [
+	preload("../catalog/packs/realism_expansion_b.json"),
 	preload("../catalog/packs/realism_expansion_i.json"),
 	preload("../catalog/packs/realism_expansion_m.json"),
 	preload("../catalog/packs/realism_expansion_n.json"),

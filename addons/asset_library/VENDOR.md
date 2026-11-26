@@ -4,10 +4,12 @@
 P2 增补：JadeeJacson/asset-library @ 7c6b7eb3（2026-11-26 同步 N/O/P 三包）。
 范围：只含电视台关卡（data/levels/tv_station）用到的部分——
 props/ 全部脚本、catalog/catalog.json + capability_profiles.json +
-lod_material_reuse.json、packs 中 8 个包（tv_station / residential /
-retail / realism_expansion_i / realism_expansion_m / realism_expansion_n /
-realism_expansion_o / realism_expansion_p）、带模型摆件的 glTF。
+lod_material_reuse.json、packs 中 9 个包（tv_station / residential /
+retail / realism_expansion_b / realism_expansion_i / realism_expansion_m /
+realism_expansion_n / realism_expansion_o / realism_expansion_p）、带模型摆件的 glTF。
 prop_catalog.gd 的 _PACKS 已按此裁剪（上游为 27 包）。
+P2 批 C（2026-11-26）：增补 b 包（visitor_chair_sled_real 办公椅等），
+替换电视台 chair_office / desk_steel 办公纯色盒。
 
 P2 零号频道精品化（2026-11-26）：新增 N（演播室）/O（导播间）/P（新闻编辑）
 三包真模型 + PBR 贴图资产（studio_tv_55 / 电视墙 / 多画面监视墙 / 主播台 /
