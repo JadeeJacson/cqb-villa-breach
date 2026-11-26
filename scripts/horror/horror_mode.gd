@@ -640,6 +640,7 @@ func _physics_process(delta: float) -> void:
 	_update_cctv()
 	_update_gun_displays()
 	update_hero_cards()
+	_update_hero_feeds()
 	if no_herald_mode:
 		_poll_no_herald(delta)
 	else:
@@ -1158,8 +1159,14 @@ func _setup_hero_cards() -> void:
 		cone.position = Vector3(0, (floor_y + 0.1 - card_y) * 0.5, 0)
 		card.add_child(cone)
 		card.set_meta("card_state", "idle")
+		# P2 英雄屏真第二相机：预告态渲染主播意图幻影站在预告房间的真画面。
+		# 复用 cctv_feed 三闸成本口径（256p/阴影0/cull限制）；意图卡保留为回落。
+		var feed := HorrorHeroFeed.new()
+		feed.setup(get_world_3d(), self)
+		add_child(feed.viewport)
 		_hero_cards[screen_id] = {"node": card, "mat": mat, "label": label, "room": room,
-			"cone_mat": cone_mat, "idle_energy": 0.7, "herald_energy": 1.6}
+			"cone_mat": cone_mat, "idle_energy": 0.7, "herald_energy": 1.6,
+			"feed": feed, "cam_pos": at}
 
 
 func hero_card_state(screen_id: String) -> String:
@@ -1185,6 +1192,7 @@ func update_hero_cards() -> void:
 		var label: Label3D = card["label"]
 		var cone_mat: StandardMaterial3D = card.get("cone_mat", null)
 		var fx := static_fx_scale()  # 静电强度档（M4）：卡面亮度与光锥浓度同读
+		var feed: HorrorHeroFeed = card.get("feed", null)
 		if target != "":
 			node.set_meta("card_state", "herald")
 			mat.emission = Color(1.0, 0.3, 0.15)
@@ -1193,6 +1201,12 @@ func update_hero_cards() -> void:
 			label.modulate = Color(1.0, 0.75, 0.6)
 			if cone_mat != null:
 				cone_mat.albedo_color = Color(1.0, 0.45, 0.25, 0.09 * fx)
+			# P2 真第二相机：幻影站到预告房间，卡面吃馈源纹理（保留发光边框/光锥）。
+			if feed != null:
+				var center := _room_center(target)
+				feed.show_herald(center, card.get("cam_pos", node.global_position))
+				mat.albedo_texture = feed.texture()
+				mat.emission_texture = feed.texture()
 		else:
 			node.set_meta("card_state", "idle")
 			mat.emission = Color(0.25, 0.45, 0.8)
@@ -1201,6 +1215,10 @@ func update_hero_cards() -> void:
 			label.modulate = Color(0.9, 0.95, 1.0)
 			if cone_mat != null:
 				cone_mat.albedo_color = Color(0.45, 0.65, 1.0, 0.09 * fx)
+			if feed != null:
+				feed.hide_herald()
+				mat.albedo_texture = null
+				mat.emission_texture = null
 
 
 # ============================================================
@@ -1396,6 +1414,34 @@ func _update_cctv() -> void:
 	var want: bool = player.global_position.y < 2.0   # 玩家在一层（监控墙所在层）
 	for feed in _feeds:
 		feed.set_active(want)
+
+
+## P2 英雄屏馈源激活门控：只激活玩家所在层的英雄屏（每层 ≤2 块），离层整台停渲。
+## 与 cctv 同口径（UPDATE_DISABLED = 一像素都不画），控第二相机渲染预算。
+func _update_hero_feeds() -> void:
+	if _hero_cards.is_empty() or player == null or not is_instance_valid(player):
+		return
+	var player_floor := _floor_at_y(player.global_position.y)
+	for screen_id in _hero_cards.keys():
+		var card: Dictionary = _hero_cards[screen_id]
+		var feed: HorrorHeroFeed = card.get("feed", null)
+		if feed == null:
+			continue
+		var card_floor := _floor_of_room(String(card["room"]))
+		feed.set_active(card_floor == player_floor)
+
+
+## 按标高取楼层 id（英雄屏激活门控用）：取 elevation ≤ y 的最高层。
+func _floor_at_y(y: float) -> String:
+	var best := ""
+	var best_e := -INF
+	for f in _floors:
+		if f is Dictionary:
+			var e := float(f.get("elevation", 0.0))
+			if e <= y + 0.5 and e > best_e:
+				best_e = e
+				best = String(f.get("id", ""))
+	return best
 
 
 ## ④ 枪械展示：P17/M870 世界态模型摆在保安室拾取点桌上（GunKit 主线同款
