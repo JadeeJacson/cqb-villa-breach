@@ -5,13 +5,18 @@ extends RefCounted
 ## 外观合并：同一摆件的静态部件按材质合成一个 ArrayMesh（每材质 1 个 draw call），抽屉 / 柜门单独成件。
 
 const _CATALOG: JSON = preload("../catalog/catalog.json")
-## 【CQB vendor 子集】本副本只随电视台关卡 vendor 了 5 个包（见 addons/asset_library/VENDOR.md）；
+## 【CQB vendor 子集】本副本随电视台关卡 vendor 了 8 个包（见 addons/asset_library/VENDOR.md）；
 ## 上游 asset-library 的 _PACKS 为全量 27 包，重新同步时按 VENDOR.md 的口径再裁剪。
+## P2 零号频道精品化（2026-11-26）：新增 N/O/P 三包演播室/导播间/新闻编辑真模型资产
+##（studio_tv/电视墙/监视墙/主播台/导播台/ON AIR 灯/影视灯等），补电视台白盒美术。
 ## 摆件包：每个包是一个 JSON（结构同 catalog.json 的 kinds / materials），启动后合并进目录。
 ## 新增一个包 = 把 JSON 放进 catalog/packs/ 并在这里加一行 preload（preload 才能随导出打包）。
 const _PACKS: Array[JSON] = [
 	preload("../catalog/packs/realism_expansion_i.json"),
 	preload("../catalog/packs/realism_expansion_m.json"),
+	preload("../catalog/packs/realism_expansion_n.json"),
+	preload("../catalog/packs/realism_expansion_o.json"),
+	preload("../catalog/packs/realism_expansion_p.json"),
 	preload("../catalog/packs/tv_station.json"),
 	preload("../catalog/packs/residential.json"),
 	preload("../catalog/packs/retail.json"),
