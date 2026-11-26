@@ -91,7 +91,7 @@
   },
   {
    "id": "lobby.monitor1",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "lobby",
    "floor": "f1",
    "tier": "breakable",
@@ -458,7 +458,7 @@
   },
   {
    "id": "security.monitor1",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "security",
    "floor": "f1",
    "tier": "breakable",
@@ -473,7 +473,7 @@
   },
   {
    "id": "security.monitor2",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "security",
    "floor": "f1",
    "tier": "breakable",
@@ -713,7 +713,7 @@
   },
   {
    "id": "guard.monitor1",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "guard",
    "floor": "f1",
    "tier": "breakable",
@@ -3060,7 +3060,7 @@
   },
   {
    "id": "newsroom.monitor1",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "breakable",
@@ -3075,7 +3075,7 @@
   },
   {
    "id": "newsroom.monitor2",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "breakable",
@@ -3105,7 +3105,7 @@
   },
   {
    "id": "newsroom.monitor3",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "breakable",
@@ -3120,7 +3120,7 @@
   },
   {
    "id": "newsroom.monitor4",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "breakable",
@@ -3150,7 +3150,7 @@
   },
   {
    "id": "newsroom.monitor5",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "newsroom",
    "floor": "f2",
    "tier": "breakable",
@@ -3772,7 +3772,7 @@
   },
   {
    "id": "voice_booth.headphones1",
-   "kind": "headphones",
+   "kind": "broadcast_headset_real",
    "room": "voice_booth",
    "floor": "f2",
    "tier": "breakable",
@@ -3787,7 +3787,7 @@
   },
   {
    "id": "voice_booth.headphones2",
-   "kind": "headphones",
+   "kind": "broadcast_headset_real",
    "room": "voice_booth",
    "floor": "f2",
    "tier": "breakable",
@@ -4082,7 +4082,7 @@
   },
   {
    "id": "control_room.mixing_console1",
-   "kind": "mixing_console",
+   "kind": "vision_switcher_console_real",
    "room": "control_room",
    "floor": "f2",
    "tier": "fixed",
@@ -4096,7 +4096,7 @@
   },
   {
    "id": "control_room.directors_chair1",
-   "kind": "directors_chair",
+   "kind": "broadcast_operator_chair_real",
    "room": "control_room",
    "floor": "f2",
    "tier": "pushable",
@@ -4110,7 +4110,7 @@
   },
   {
    "id": "control_room.directors_chair2",
-   "kind": "directors_chair",
+   "kind": "broadcast_operator_chair_real",
    "room": "control_room",
    "floor": "f2",
    "tier": "pushable",
@@ -4124,7 +4124,7 @@
   },
   {
    "id": "control_room.headphones1",
-   "kind": "headphones",
+   "kind": "broadcast_headset_real",
    "room": "control_room",
    "floor": "f2",
    "tier": "breakable",
@@ -4139,7 +4139,7 @@
   },
   {
    "id": "control_room.headphones2",
-   "kind": "headphones",
+   "kind": "broadcast_headset_real",
    "room": "control_room",
    "floor": "f2",
    "tier": "breakable",
@@ -4379,7 +4379,7 @@
   },
   {
    "id": "studio.studio_camera1",
-   "kind": "studio_camera",
+   "kind": "broadcast_camera_pedestal_real",
    "room": "studio",
    "floor": "f2",
    "tier": "fixed",
@@ -4393,7 +4393,7 @@
   },
   {
    "id": "studio.studio_camera2",
-   "kind": "studio_camera",
+   "kind": "broadcast_camera_pedestal_real",
    "room": "studio",
    "floor": "f2",
    "tier": "fixed",
@@ -4407,7 +4407,7 @@
   },
   {
    "id": "studio.softbox_light1",
-   "kind": "softbox_light",
+   "kind": "softbox_studio_light_real",
    "room": "studio",
    "floor": "f2",
    "tier": "pushable",
@@ -4421,7 +4421,7 @@
   },
   {
    "id": "studio.softbox_light2",
-   "kind": "softbox_light",
+   "kind": "softbox_studio_light_real",
    "room": "studio",
    "floor": "f2",
    "tier": "pushable",
@@ -4855,7 +4855,7 @@
   },
   {
    "id": "office2.monitor1",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "office2",
    "floor": "f2",
    "tier": "breakable",
@@ -4870,7 +4870,7 @@
   },
   {
    "id": "office2.monitor2",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "office2",
    "floor": "f2",
    "tier": "breakable",
@@ -5183,7 +5183,7 @@
   },
   {
    "id": "greenscreen.studio_camera1",
-   "kind": "studio_camera",
+   "kind": "broadcast_camera_pedestal_real",
    "room": "greenscreen",
    "floor": "f2",
    "tier": "fixed",
@@ -5197,7 +5197,7 @@
   },
   {
    "id": "greenscreen.studio_camera2",
-   "kind": "studio_camera",
+   "kind": "broadcast_camera_pedestal_real",
    "room": "greenscreen",
    "floor": "f2",
    "tier": "fixed",
@@ -5211,7 +5211,7 @@
   },
   {
    "id": "greenscreen.softbox_light1",
-   "kind": "softbox_light",
+   "kind": "softbox_studio_light_real",
    "room": "greenscreen",
    "floor": "f2",
    "tier": "pushable",
@@ -5225,7 +5225,7 @@
   },
   {
    "id": "greenscreen.softbox_light2",
-   "kind": "softbox_light",
+   "kind": "softbox_studio_light_real",
    "room": "greenscreen",
    "floor": "f2",
    "tier": "pushable",
@@ -5239,7 +5239,7 @@
   },
   {
    "id": "greenscreen.softbox_light3",
-   "kind": "softbox_light",
+   "kind": "softbox_studio_light_real",
    "room": "greenscreen",
    "floor": "f2",
    "tier": "pushable",
@@ -5253,7 +5253,7 @@
   },
   {
    "id": "greenscreen.directors_chair1",
-   "kind": "directors_chair",
+   "kind": "broadcast_operator_chair_real",
    "room": "greenscreen",
    "floor": "f2",
    "tier": "pushable",
@@ -5687,7 +5687,7 @@
   },
   {
    "id": "edit.monitor1",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "edit",
    "floor": "f2",
    "tier": "breakable",
@@ -5702,7 +5702,7 @@
   },
   {
    "id": "edit.monitor2",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "edit",
    "floor": "f2",
    "tier": "breakable",
@@ -5717,7 +5717,7 @@
   },
   {
    "id": "edit.monitor3",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "edit",
    "floor": "f2",
    "tier": "breakable",
@@ -5732,7 +5732,7 @@
   },
   {
    "id": "edit.monitor4",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "edit",
    "floor": "f2",
    "tier": "breakable",
@@ -5747,7 +5747,7 @@
   },
   {
    "id": "edit.headphones1",
-   "kind": "headphones",
+   "kind": "broadcast_headset_real",
    "room": "edit",
    "floor": "f2",
    "tier": "breakable",
@@ -6230,7 +6230,7 @@
   },
   {
    "id": "office3a.monitor1",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "office3a",
    "floor": "f3",
    "tier": "breakable",
@@ -7938,7 +7938,7 @@
   },
   {
    "id": "server.monitor1",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "server",
    "floor": "f3",
    "tier": "breakable",
@@ -8189,7 +8189,7 @@
   },
   {
    "id": "office3b.monitor1",
-   "kind": "monitor",
+   "kind": "camera_field_monitor_emissive_real",
    "room": "office3b",
    "floor": "f3",
    "tier": "breakable",

@@ -1250,17 +1250,28 @@ func plaque_info() -> Array:
 #  屏幕静电只出现在屏面（设计第 6 节红线）。
 # ============================================================
 
+## 递归找第一个 MeshInstance3D（P2 真模型摆件的网格在 Model 子节点内）。
+func _first_mesh(node: Node) -> MeshInstance3D:
+	for child in node.get_children():
+		if child is MeshInstance3D and (child as MeshInstance3D).mesh != null:
+			return child as MeshInstance3D
+		var found := _first_mesh(child)
+		if found != null:
+			return found
+	return null
+
+
 ## 屏面/镜面贴脸四边形定位（_build_mirror_quad 同口径）：取摆件网格 AABB
 ## 朝房间中心的一面，返回本地坐标面位 + 偏航 + 尺寸。
 func _face_frame(prop: Node3D) -> Dictionary:
-	var visual: MeshInstance3D = null
-	for child in prop.get_children():
-		if child is MeshInstance3D and child.mesh != null:
-			visual = child
-			break
+	# P2 真模型摆件：网格在 Model 子节点内（PropCatalog._add_model），不在直接子级；
+	# 递归找第一个 MeshInstance3D。primitive 摆件的 Visual 仍是第一个直接网格子节点，行为不变。
+	var visual: MeshInstance3D = _first_mesh(prop)
 	if visual == null:
 		return {}
-	var aabb := visual.get_aabb()
+	# AABB 变换到 prop 本地空间（嵌套 Model 有自身变换；直接子网格时 rel≈单位阵，数值不变）。
+	var rel := prop.global_transform.affine_inverse() * visual.global_transform
+	var aabb := rel * visual.get_aabb()
 	var center := aabb.get_center()
 	var half_depth := aabb.size.z * 0.5 + 0.012
 	var target := _room_center(String(prop.get_meta(&"site_room", "")))
@@ -1310,7 +1321,13 @@ func _setup_screen_fx() -> void:
 		if not (rec is Dictionary):
 			continue
 		var kind := String(rec.get("kind", ""))
-		if kind not in ["monitor", "monitor_wall", "led_wall_curved"]:
+		# P2 摆件真模型化：monitor 已换 camera_field_monitor_emissive_real 等真模型屏，
+		# 识别集随之扩展——它们同样是实体屏，雪花面行为不变（guard.monitor1 按 id 例外不受影响）。
+		if kind not in ["monitor", "monitor_wall", "led_wall_curved",
+				"camera_field_monitor_emissive_real", "confidence_monitor_emissive_real",
+				"studio_floor_monitor_emissive_real", "lower_third_preview_monitor_real",
+				"newsroom_tv_emissive_real", "multiview_monitor_wall_emissive_real",
+				"studio_tv_wall_array_emissive_real", "studio_tv_55_emissive_real"]:
 			continue
 		# 保安值班室那台监视器吃真馈源（_setup_cctv），不再叠雪花面——两面同位会 z-fight。
 		if String(rec.get("id", "")) == "guard.monitor1":
