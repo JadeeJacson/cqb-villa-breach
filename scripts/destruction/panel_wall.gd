@@ -437,6 +437,31 @@ func geometry_status() -> Dictionary:
 		"queryable": is_inside_tree() and committed_revision > 0 and committed_revision == geometry_revision
 			and Engine.get_physics_frames() >= _query_after_frame}
 
+## 墙体破坏丰富化（玩法维度）：缺口尺寸分级——观察缝/射击孔/突入口。
+## 按缺失面积占整墙比例分级，给战术选择读（小洞窥视/射击，大洞突入）。
+## 阈值：>0 观察缝（peek）；>=12% 射击孔（firing）；>=35% 突入口（breach）。
+func breach_level() -> String:
+	var l := ledger()
+	var total := float(l["wall_total"])
+	if total <= 0.0:
+		return "intact"
+	var missing_frac := float(l["missing_area"]) / maxf(float(l["wall_total"]) * _avg_shard_area(), 0.001)
+	if float(l["missing_area"]) <= 0.0:
+		return "intact"
+	if missing_frac >= 0.35:
+		return "breach"
+	if missing_frac >= 0.12:
+		return "firing"
+	return "peek"
+
+
+func _avg_shard_area() -> float:
+	var sum := 0.0
+	for rec in shards.values():
+		sum += float(rec["area"])
+	return sum / maxf(shards.size(), 1)
+
+
 func ledger() -> Dictionary:
 	var counts := {"structure": 0, "detached": 0, "vanished": 0, "missing_area": 0.0,
 		"wall_total": shards.size(), "bonds_total": bonds.size(),
