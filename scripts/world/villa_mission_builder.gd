@@ -67,6 +67,11 @@ static func initialize(root: Node3D) -> Dictionary:
     var props2: Dictionary=preload("res://scripts/world/villa_interactive_props.gd").apply(root)
     if not bool(props2.ok):return {"ok":false,"error":String(props2.error)}
     root.set_meta("villa_interactive_props",props2)
+    # 主线软墙（墙体破坏丰富化 H）：出厂关闭，别墅逐字不变；
+    # --villa-soft-wall 开启才在地下室加一道可炸石膏隔断（不替换验收墙）。
+    var softwall: Dictionary=preload("res://scripts/world/villa_soft_wall.gd").apply(s,root)
+    if not softwall.is_empty() and not bool(softwall.ok):return {"ok":false,"error":String(softwall.error)}
+    if not softwall.is_empty():root.set_meta("villa_soft_wall_result",softwall)
     return {"ok":true}
 static func spawn_enemies(root: Node3D, sd: int, plan: Dictionary={}) -> int:
     var spec: Dictionary=root.get_meta("villa_mission_spec")
