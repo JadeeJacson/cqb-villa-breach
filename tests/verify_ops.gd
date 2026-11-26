@@ -352,15 +352,19 @@ func _check_table() -> void:
 
     # —— 平铺列表：每张图至少一行清剿，别墅多出三种玩法
     # 结构式判据（不是写死的数）：每张图一条合成的清剿行 ＋ 行动表里为该图登记的每一行
-    var expect_menu: int = Missions.count() + Scenarios.row_count()
+    # P1 主菜单聚焦：menu_list 只含首屏可见图（menu_hidden 的 WIP 图收进实验室），
+    # 故按可见图数 menu_missions().size() 计，而非全表 Missions.count()。
+    var visible_maps: int = Missions.menu_missions().size()
+    var expect_menu: int = visible_maps + Scenarios.row_count()
     _ok(Scenarios.menu_count() == expect_menu,
-            "行动表平铺 %d 个 ＝ 每张图一条清剿(%d) ＋ 排上的新玩法(%d)" % [
-                Scenarios.menu_count(), Missions.count(), Scenarios.row_count()])
+            "行动表平铺 %d 个 ＝ 每张可见图一条清剿(%d) ＋ 排上的新玩法(%d)" % [
+                Scenarios.menu_count(), visible_maps, Scenarios.row_count()])
     _ok(Scenarios.row_count() >= 5, "至少 5 行非清剿玩法（别墅 3 ＋ 北仓 2，实际 %d）" % Scenarios.row_count())
     _ok(int(Scenarios.menu_at(0)["op"]) == Objectives.SWEEP and int(Scenarios.menu_at(0)["mission"]) == 0,
             "平铺 0 号＝别墅·清剿（默认局不能变）")
     _ok(Scenarios.menu_index(0, Objectives.HOLD) == 2, "别墅·守点在列表第 3 格")
-    _ok(int(Scenarios.menu_at(99)["mission"]) == Missions.count() - 1, "越界编号夹到表尾")
+    var last_visible: int = int(Missions.menu_missions()[-1])
+    _ok(int(Scenarios.menu_at(99)["mission"]) == last_visible, "越界编号夹到表尾（末位可见图）")
 
 
 # ============================================================
