@@ -238,6 +238,7 @@ func _commit_geometry() -> void:
 	for id in _debris:
 		(_debris[id]["body"] as RigidBody3D).add_collision_exception_with(body)
 	# Budget affects visual debris only, never structure, bonds, or hole geometry.
+	var had_detach := not _pending_debris.is_empty()
 	for pending in _pending_debris:
 		var id := int(pending["id"])
 		if _debris.size() >= maxi(0, max_active_fragments):
@@ -247,6 +248,13 @@ func _commit_geometry() -> void:
 	_pending_debris.clear()
 	committed_revision = revision
 	_query_after_frame = Engine.get_physics_frames() + 1
+	# 墙体破坏丰富化（效果维度）：本次提交有碎片脱落才喷粉尘+碎屑+闪光+闷响，
+	# 粉尘量按材质缩放。复位/无破坏（had_detach=false）不喷；预算0仍喷（脱落真实发生）。
+	if had_detach:
+		var burst_at := global_position + Vector3.UP * (_height * 0.5)
+		if not blast_events.is_empty():
+			burst_at = (blast_events[-1] as Dictionary).get("center_global", burst_at)
+		Effects.breach_burst(burst_at, global_basis.z, float(_breach_prof.get("dust", 1.0)))
 	geometry_changed.emit(revision)
 
 func _retire_body(body: PhysicsBody3D) -> void:

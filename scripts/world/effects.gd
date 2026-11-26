@@ -218,6 +218,37 @@ static func _dust(pos: Vector3, normal: Vector3) -> void:
         tw.chain().tween_callback(d.queue_free)
 
 
+## 墙体破坏丰富化（效果维度）：破墙粉尘爆发 + 碎屑 + 闪光 + 声响。
+## dust_mul 按材质粉尘量缩放（石膏板粉尘大、混凝土碎块重粉尘少）。
+## 与弹着点 _dust 的区别：量大、扩散广、持续久，配破墙低频闷响。
+static func breach_burst(pos: Vector3, normal: Vector3, dust_mul: float = 1.0) -> void:
+    var root := _root()
+    if root == null:
+        return
+    var n := clampi(int(10 * dust_mul), 4, 26)
+    for i in n:
+        var d := MeshInstance3D.new()
+        var sz := randf_range(0.08, 0.2)
+        d.mesh = _box_mesh(Vector3(sz, sz, sz))
+        var shade := randf_range(0.36, 0.5)
+        d.material_override = mat(Color(shade, shade * 0.96, shade * 0.9))
+        d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        root.add_child(d)
+        d.global_position = pos + normal * 0.05
+        var spread := Vector3(randf_range(-1, 1), randf_range(0.1, 1.2), randf_range(-1, 1))
+        var target := pos + (normal * 1.2 + spread).normalized() * randf_range(0.6, 1.8)
+        var dur := randf_range(0.6, 1.1)
+        var tw := root.create_tween()
+        tw.set_parallel(true)
+        tw.tween_property(d, "global_position", target, dur)
+        tw.tween_property(d, "scale", Vector3(0.001, 0.001, 0.001), dur)
+        tw.chain().tween_callback(d.queue_free)
+    # 爆心闪光（短促）
+    _flash_light(root, pos)
+    # 破墙低频闷响（复用爆炸音）
+    AudioManager.play_3d("explosion", pos, -4.0, 1.0, 40.0)
+
+
 static func _sparks(pos: Vector3, normal: Vector3, color: Color, count: int, hot: bool = true, size: float = 0.02) -> void:
     var root := _root()
     if root == null:
