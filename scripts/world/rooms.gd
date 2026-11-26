@@ -13,6 +13,7 @@ extends RefCounted
 ## 拿不准就一定不剔，这是这套系统唯一的硬规则。
 
 const OUTDOOR := "OUTDOOR"
+const BreachWiring = preload("res://scripts/destruction/breach_wiring.gd")
 
 ## name, x0, x1, z0, z1, y0, y1
 const TABLE := [
@@ -106,6 +107,10 @@ static func edges(doors: Array) -> Array:
     for se in STAIR_EDGES:
         if has_room(String(se[0])) and has_room(String(se[1])):
             out.append({"a": String(se[0]), "b": String(se[1]), "door": null, "stair": true})
+    # 墙体破坏丰富化（用途维度）：破洞登记成开口边（door=null → OPENING 衰减），
+    # 声音沿新洞口传播——破墙制造诱饵/声东击西的听觉基础。
+    # BreachWiring 关闭时 hearing_edges 逐字返回原数组，老手感不变。
+    out = BreachWiring.hearing_edges(out)
     return out
 
 

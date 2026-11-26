@@ -84,6 +84,8 @@ static func register_opening(room_a: String, room_b: String, pos: Vector3 = Vect
 	if not enabled or room_a == "" or room_b == "" or room_a == room_b:
 		return false
 	openings.append({"a": room_a, "b": room_b, "door": null})
+	# 墙体破坏丰富化（用途维度）：新开口边进房间图，听觉缓存须失效重算。
+	Hears.invalidate()
 	# P3 计划-突袭：破洞形成广播，守方按动静重新布防（enemy._on_breach_opened）。
 	EventBus.breach_opened.emit(pos)
 	return true
