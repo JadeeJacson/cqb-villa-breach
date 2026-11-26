@@ -194,6 +194,18 @@
 > P3 验证：compile153/ui37/foundation116/mission_launch57/ops255/verify842/buddy72/breach_wiring34/breach_slice17/panel_wall30 全 0 错误。
 > 剩余验证指标（同图 5 局 ≥3 入口方案、六成局非门入口、规划中位 <90s、盲测 5 人 ≥4 独立完成）需实机/盲测，挂人工裁决。
 
+### 墙体破坏丰富化（2026-11-26，用户明确扩展授权）
+
+| 切片 | 维度 | 状态 | 提交 |
+|---|---|---|---|
+| A 材质差异化破坏 | 玩法 | 完成 | `45feeb05`；5 材质属性表（drywall/plaster/wood/concrete/brick：抗爆/碎块速度/粉尘/质量）；探针 radius1.2 石膏板 12㎡>木板 4.5㎡>混凝土 1.5㎡ |
+| B 霰弹/大口径破墙 | 玩法 | 完成 | `2133f96b`；weapon._try_breach_panel 命中面板+霰弹/高伤害+近距≤6m 小半径爆破，逐发扩缺口；步枪不穿墙逼用破门枪/炸药 |
+| C 破墙粉尘爆发 | 效果 | 完成 | `5b6da8fe`；Effects.breach_burst 粉尘团（材质缩放）+闪光+闷响，有脱落才喷 |
+| D 破洞改变声音传播 | 用途 | 完成 | `06f2d12d`；rooms.edges 接入 hearing_edges（此前定义无消费方），破洞→开口边 0.7 衰减，诱饵/声东击西听觉基础；关闭逐字还原 |
+
+> 验证：compile153/verify842/panel_wall30/breach_slice17/breach_wiring34 全 0 错误。
+> 待丰富：缺口尺寸分级战术 UI、近战破墙、混凝土多次破坏进度、破墙相机震动。
+
 ## 6. 变更日志
 
 - 2026-11-26：立账。基线 HEAD `de7afce7`，工作树干净。基线回归九套件 **444 项全绿 / 0 引擎错误**（§1 已回填）。存量修复确认 §3（spec 玩法回落 2026-11-04 已修，本轮 tv_station/classroom 冒烟复验绿）。P0 完成判据达成。
