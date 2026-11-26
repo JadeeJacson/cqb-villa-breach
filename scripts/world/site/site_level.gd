@@ -68,6 +68,9 @@ func build(map_dir: String) -> Dictionary:
 
     builder = SiteLevelBuilder.new()
     builder.name = "Geometry"
+    # P2 精品化：建筑面程序化 PBR 材质（噪点反照率/粗糙度），打破纯色白盒塑料感。
+    # 色调沿用原配色口径，只补表面颗粒；glass 仍走 builder 默认透明材质。
+    builder.materials = SiteMaterials.building_set()
     nav_region.add_child(builder)
     props_builder = SiteLevelProps.new()
     props_builder.name = "Props"
