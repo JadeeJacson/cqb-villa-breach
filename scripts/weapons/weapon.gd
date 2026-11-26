@@ -447,6 +447,7 @@ func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
             break
         Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
         _try_breach_lock(hit)
+        _try_breach_panel(hit, dir)
         if not _penetrates(hit.collider, hit.normal):
             break
         penetrated = true
@@ -495,6 +496,30 @@ func _try_breach_lock(hit: Dictionary) -> void:
         return
     if hit.position.distance_to(door.latch_world()) <= Door.BREACH_RANGE:
         door.breach()
+
+
+## 墙体破坏丰富化（玩法维度）：霰弹/大口径近距离破坏面板墙。
+## 与破门枪同一设计观——步枪穿得过去却炸不开墙，逼玩家把破门枪端出来或用炸药。
+## 命中面板皮肤（destructible_panel meta）且 pellets>1（霰弹）或高伤害时，
+## 在命中点小半径爆破；多次射击逐步扩大缺口（观察缝→射击孔→突入口）。
+func _try_breach_panel(hit: Dictionary, dir: Vector3) -> void:
+    var collider: Object = hit.get("collider")
+    if collider == null or not collider.has_meta("destructible_panel"):
+        return
+    var panel: Node3D = collider.get_meta("destructible_panel") as Node3D
+    if panel == null or not panel.has_method("apply_blast"):
+        return
+    var is_shotgun := data.pellets > 1
+    var is_heavy := data.damage >= 40.0
+    if not (is_shotgun or is_heavy):
+        return
+    # 近距离才有效（霰弹扩散随距离衰减）；半径小，逐发扩缺口。
+    var dist: float = (hit.position as Vector3).distance_to(_cam.global_position)
+    if dist > 6.0:
+        return
+    var radius := 0.7 if is_shotgun else 0.5
+    panel.apply_blast(hit.position, {"radius": radius, "in_dir": dir.normalized(),
+        "source": "weapon_breach"})
 
 
 ## 打飞掉落的枪械：冲量沿弹道方向、在命中点上施加（偏心命中自带自旋）。
