@@ -98,6 +98,14 @@
 
 > 此项不列为待修缺陷；README「当前边界」中「菜单非清剿回落清剿」表述为旧时态，以代码现状为准。
 
+### 存量测试缺陷（独立列账，不混入增强验收）
+
+| 项 | 根因 | 证据 | 状态 |
+|---|---|---|---|
+| `tests/character_locomotion/preview.gd:86` 斜走脚宽断言 `left.x-right.x>.10` | **断言过严**：要求所有相位双脚 x 间距恒 >0.10m，但斜走步态脚前后交错时瞬时 x 间距自然过零（实测 walk_forward_left 相位 0.5/0.65 为 -0.023/-0.033m，属正常生物力学）。原代码（未增强）同一行同样红，**非 P1 增强引入**。权威脚部质量测试 `directional_foot_quality`（真实脚代理 3D 间距 + 滑动量）原代码与增强后均 64/0 全绿，证明步态本身正确。 | `_scratch/regress/gait-smoke-orig.log`（原代码红）/ `gait-footquality-orig.log` 与 `gait-footquality-enhanced.log`（均 64/0） | 待制作人裁决：改断言为「3D 脚代理间距」或「站姿相位脚宽」（建议复用 directional_foot_quality 判据），不擅自改角色测试契约 |
+
+> preview 冒烟不在默认回归 SPECS（独立预览工具），其红不阻塞默认门禁；列账待裁决。
+
 ## 4. 阶段验收门（P1–P4）
 
 | 阶段 | 结构门（AI） | 人工裁决门 |

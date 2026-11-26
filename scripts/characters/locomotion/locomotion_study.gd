@@ -101,12 +101,29 @@ func author_motion(name:String,sk:Skeleton3D,spec_override:Dictionary={}) -> Ani
         if crouched:bob=-.009*cos(phase*TAU*2.0)
         if stationary:bob=-.003*cos(phase*TAU*2.0);sway=0.0
         if leaning:bob=0.0;sway=0.0
-        move_global(sk,pelvis,Vector3(sway,bob-(.06 if not crouched and not leaning else 0.0),0))
+        # Boutique gait layer (P1): weight transfer / overshoot / hysteresis.
+        # Pure periodic terms -> seamless loop; idle/lean/stationary untouched.
+        # Feet trajectories unchanged: this only shapes pelvis/chest, so foot
+        # contact and leg IK error stay within the authored contract.
+        var gait_weight:=0.0
+        var chest_lag:=0.0
+        var chest_over:=0.0
+        if not leaning and not stationary:
+            var gait_scale:float=(1.5 if running else (.55 if crouched else 1.0))
+            # Weight shifts over the stance foot (L stance at phase 0 -> +x).
+            gait_weight=.020*gait_scale*cos(phase*TAU)
+            # Chest counter-rotation lags the pelvis ~1/8 cycle (organic wind-up).
+            chest_lag=wave-0.70710678*sin(phase*TAU+PI*.25)
+            # Lean overshoots then settles at each step landing (2/cycle).
+            chest_over=.010*gait_scale*sin(phase*TAU*2.0+PI*.35)
+        move_global(sk,pelvis,Vector3(sway+gait_weight,bob-(.06 if not crouched and not leaning else 0.0),0))
         var hip_yaw:=wave*(.065 if not crouched else .035)
         if leaning:hip_yaw=0.0
         PoseSolver.set_global_basis(sk,pelvis,Basis(Vector3.UP,hip_yaw)*sk.get_bone_global_pose(pelvis).basis)
         var chest_basis:=sk.get_bone_global_pose(chest).basis
-        chest_basis=Basis(Vector3.RIGHT,.12 if running else .025)*Basis(Vector3.UP,-hip_yaw*.6)*chest_basis
+        var chest_pitch:float=(.12 if running else .025)+chest_over
+        var chest_yaw:float=-hip_yaw*.6-(.065 if not crouched else .035)*.6*chest_lag
+        chest_basis=Basis(Vector3.RIGHT,chest_pitch)*Basis(Vector3.UP,chest_yaw)*chest_basis
         PoseSolver.set_global_basis(sk,chest,chest_basis)
         if leaning:lean_from_waist(sk,roll)
         var right:=sk.get_bone_global_pose(chest)*right_local
