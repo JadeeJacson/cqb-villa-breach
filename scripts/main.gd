@@ -383,6 +383,12 @@ func _start_run() -> void:
         else:
             buddy.position = map.BUDDY_ENTRY
         buddy.rotation.y = PI
+        # P3 计划-突袭：规划阶段预置的搭档站位（Engine meta 跨重载），开局走到该点占区。
+        if Engine.has_meta("plan_buddy_hold"):
+            var hp: Array = Engine.get_meta("plan_buddy_hold")
+            if hp.size() == 3:
+                buddy.command_hold_at(Vector3(float(hp[0]), float(hp[1]), float(hp[2])))
+            Engine.remove_meta("plan_buddy_hold")
 
     hud.bind_player(player)
     hud.appear()
@@ -490,6 +496,7 @@ func _open_plan() -> void:
     plan_panel.setup(def, spec, brief, detail)
     plan_panel.close_requested.connect(_close_plan)
     plan_panel.entry_chosen.connect(_apply_plan_entry)
+    plan_panel.buddy_hold_chosen.connect(_apply_plan_buddy)
     layer.add_child(plan_panel)
     add_child(layer)
     Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -509,6 +516,11 @@ func _apply_plan_entry(entry_id: String) -> void:
     Engine.set_meta("plan_entry_override", entry_id)
     _close_plan()
     _restart_run()
+
+
+func _apply_plan_buddy(pos: Vector3) -> void:
+    # 搭档预置站位经 Engine meta 跨重载；_start_run 创建 buddy 后 command_hold_at。
+    Engine.set_meta("plan_buddy_hold", [pos.x, pos.y, pos.z])
 
 
 func _unhandled_input(event: InputEvent) -> void:

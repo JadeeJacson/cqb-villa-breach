@@ -8,6 +8,7 @@ extends Control
 ## 本面板只做规划呈现与选择，不改默认入口/存档格式；选择经信号交 main 处理。
 
 signal entry_chosen(entry_id: String)
+signal buddy_hold_chosen(pos: Vector3)
 signal close_requested
 
 const ROOM_FILL := Color(0.16, 0.19, 0.24, 0.9)
@@ -34,6 +35,10 @@ var _map_control: Control = null
 var _detail_panel: Control = null
 var _detail_toggle: Button = null
 var _floor_lbl: Label = null
+var _buddy_hold_pos: Vector3 = Vector3.ZERO
+var _buddy_hold_set: bool = false
+var _buddy_room_btns: Dictionary = {}
+var _buddy_lbl: Label = null
 
 
 ## def=关卡 definition（rooms/portals/anchors/floors）；spec=mission spec（entry/ingress）；
@@ -135,8 +140,10 @@ func _build_ui() -> void:
 	add_child(_map_control)
 	# 右侧：简报常驻 + 折叠详情 + 入口选择
 	_build_side_panel()
-	# 底部按钮
-	_mk_button("按此入口重开", Vector2(40, 680), func() -> void:
+	# 底部按钮：统一应用入口 + 搭档站位，重开本局生效。
+	_mk_button("按此计划重开", Vector2(40, 680), func() -> void:
+		if _buddy_hold_set:
+			buddy_hold_chosen.emit(_buddy_hold_pos)
 		if not _selected_entry.is_empty():
 			entry_chosen.emit(_selected_entry))
 	_mk_button("关 闭", Vector2(220, 680), func() -> void: close_requested.emit())
@@ -192,6 +199,51 @@ func _build_side_panel() -> void:
 		_entry_btns[eid] = btn
 		ey += 44.0
 	_refresh_entry_buttons()
+	# P3 搭档站位：选当前楼层一个房间作搭档占区点（规划预置）。
+	var buddy_lbl := Label.new()
+	buddy_lbl.text = "搭档站位（选房间）"
+	buddy_lbl.add_theme_font_size_override("font_size", 18)
+	buddy_lbl.add_theme_color_override("font_color", Color(0.9, 0.85, 0.6))
+	buddy_lbl.position = Vector2(sx + 220, 430)
+	add_child(buddy_lbl)
+	_buddy_lbl = Label.new()
+	_buddy_lbl.position = Vector2(sx + 220, 458)
+	_buddy_lbl.add_theme_font_size_override("font_size", 14)
+	_buddy_lbl.add_theme_color_override("font_color", ENTRY_COL)
+	_buddy_lbl.text = "未指定（默认跟随）"
+	add_child(_buddy_lbl)
+	var by := 485.0
+	var count := 0
+	if _def != null:
+		var cur_floor: String = String(_floors[_floor_idx].id) if not _floors.is_empty() else ""
+		for rid in _def.rooms:
+			var r: Dictionary = _def.rooms[rid]
+			if String(r.get("floor", "")) != cur_floor:
+				continue
+			if count >= 5:
+				break
+			var room_id: String = String(rid)
+			var btn := _mk_button(String(r.get("label", rid)).substr(0, 12), Vector2(sx + 220, by), func() -> void: _select_buddy_room(room_id))
+			btn.size = Vector2(180, 32)
+			_buddy_room_btns[room_id] = btn
+			by += 36.0
+			count += 1
+
+
+func _select_buddy_room(rid: String) -> void:
+	if _def == null or not _def.rooms.has(rid):
+		return
+	var b: Array = _def.rooms[rid].get("bounds", [])
+	if b.size() != 4:
+		return
+	var fe := 0.0
+	var floor_id: String = String(_def.rooms[rid].get("floor", ""))
+	if _def.floors.has(floor_id):
+		fe = float(_def.floors[floor_id].get("elevation", 0.0))
+	_buddy_hold_pos = Vector3((float(b[0]) + float(b[1])) * 0.5, fe, (float(b[2]) + float(b[3])) * 0.5)
+	_buddy_hold_set = true
+	_buddy_lbl.text = "占区：" + String(_def.rooms[rid].get("label", rid))
+	_map_control.queue_redraw()
 
 
 func _entry_label(e: Dictionary) -> String:
@@ -293,6 +345,12 @@ func _draw_map() -> void:
 		c.draw_circle(mp, 8.0, col)
 		c.draw_string(ThemeDB.fallback_font, mp + Vector2(10, 4), String(e.id),
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 12, col)
+	# P3 搭档预置站位标记（蓝色方块）
+	if _buddy_hold_set:
+		var bp := _world_to_map(_buddy_hold_pos.x, _buddy_hold_pos.z) - _map_rect.position
+		c.draw_rect(Rect2(bp - Vector2(7, 7), Vector2(14, 14)), Color(0.35, 0.6, 1.0), true)
+		c.draw_string(ThemeDB.fallback_font, bp + Vector2(10, 4), "搭档",
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.35, 0.6, 1.0))
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

@@ -733,11 +733,17 @@ func _end_trip() -> void:
 
 ## 下令那一刻他站在哪儿，哪儿就是圆心。
 func command_hold_area() -> void:
+    command_hold_at(global_position)
+
+
+## P3 计划-突袭：规划阶段预置搭档站位——走到指定点占区（而非当前位置）。
+## 与 command_hold_area 同一套占区逻辑，只是 sector_at 由规划给定。
+func command_hold_at(pos: Vector3) -> void:
     if not _can_command(Order.SECTOR):
         return
     _begin_command(Order.SECTOR)
     _execute_command()
-    sector_at = global_position
+    sector_at = pos
     _sector_scan = 0.0
     _sector_post = SECTOR_NONE
     _sector_door = null
