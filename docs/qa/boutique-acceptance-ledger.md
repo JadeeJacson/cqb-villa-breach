@@ -181,6 +181,19 @@
 | D 每日突袭 Roguelite | 与「做深不加图」既定方向相反；守方 AI 在未见布局零证据，程序化拆自己的台；难度最高 | 封存，不排期 |
 | Bot 学习四档（rookie/veteran/elite/ace）转正 | P2 进化验收 0/4 达线，维持 experimental；默认 baseline_v0 逐字不动 | 实验性，不作正式难度依据 |
 
+### P3 进度（2026-11-26，计划-突袭模式）
+
+| 切片 | 状态 | 提交/证据 |
+|---|---|---|
+| 平面图规划界面 + 多入口选择 | 完成 | `6e313055`；PlanPanel 读 definition 渲染平面图（房间/门洞/入口），简报常驻+折叠（制作人 10-13 口径），4 入口（entry+3 ingress）；入口经 Engine meta 覆盖 spec.entry 不改存档；探针出生点 (-2,9.4)→(1.5,-15.5) 闭环 |
+| 局中破洞→守方重新布防通道 | 完成 | `a7ed36e3`；EventBus.breach_opened + enemy._on_breach_opened（附近 ≤18m 守方警觉→70、活动半径 12m 重新部署，远处不受影响）；探针近敌 state0→2 远敌不动 |
+| 搭档规划层（预置站位） | 完成 | `5bb65806`；buddy.command_hold_at + PlanPanel 站位选择 + 平面图标记；探针 sector_at 正确、hold_area 回归正常 |
+| 主线可破坏软墙标图 + 面板墙接入 | 待做 | 别墅软墙候选识别 + panel_wall 组件接线（freight 已有样板） |
+| 爆破回合结算复用 | 待做 | TDM 现成回合结算接入主线突袭 |
+
+> P3 验证：compile153/ui37/foundation116/mission_launch57/ops255/verify842/buddy72/breach_wiring34/breach_slice17/panel_wall30 全 0 错误。
+> 剩余验证指标（同图 5 局 ≥3 入口方案、六成局非门入口、规划中位 <90s、盲测 5 人 ≥4 独立完成）需实机/盲测，挂人工裁决。
+
 ## 6. 变更日志
 
 - 2026-11-26：立账。基线 HEAD `de7afce7`，工作树干净。基线回归九套件 **444 项全绿 / 0 引擎错误**（§1 已回填）。存量修复确认 §3（spec 玩法回落 2026-11-04 已修，本轮 tv_station/classroom 冒烟复验绿）。P0 完成判据达成。
