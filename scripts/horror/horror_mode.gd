@@ -186,6 +186,7 @@ func _setup() -> void:
 	_setup_gun_displays()
 	_setup_ui()
 	await _setup_papers()
+	await _settle_props()   # 物理同步一帧后把枪/纸贴到真实台面（修漂浮）
 	# 存档恢复（M3）：只有主菜单立过「继续」一次性意图时才读盘恢复；
 	# 直接跑场景/测试一律新开局，不被旧存档污染。
 	var restored := false
@@ -1461,6 +1462,75 @@ func _floor_at_y(y: float) -> String:
 	return best
 
 
+## 表现层落位（实机缺陷修复）：枪/纸的候选 Y 是硬编码（且抄自隔壁房台面），
+## XZ 下方往往是空地 → 悬空。复用 villa_breakable_props 的射线口径：从候选上方
+## 向下找最近的上表面（法线朝上的台面或地板），贴到其顶面，绝不留悬空值。
+## 返回命中面上表面 y；斜面/未命中返回 INF（调用方保持原位）。
+func _surface_top(space: PhysicsDirectSpaceState3D, at: Vector3) -> float:
+	var from := Vector3(at.x, at.y + 1.2, at.z)
+	var q := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 3.2, 1 | 4)
+	var hit := space.intersect_ray(q)
+	if hit.is_empty():
+		return INF
+	if (hit["normal"] as Vector3).dot(Vector3.UP) < 0.90:
+		return INF                    # 斜面/墙裙不算可放置面
+	return (hit["position"] as Vector3).y
+
+
+## 一个节点（含子 MeshInstance）的世界 AABB 底面 y。枪零件原点不一，按可见包围盒贴合。
+func _world_bottom(node: Node3D) -> float:
+	var best := INF
+	for c in node.get_children():
+		if c is VisualInstance3D:
+			var va: AABB = (c as VisualInstance3D).get_global_transform() * (c as VisualInstance3D).get_aabb()
+			best = minf(best, va.position.y)
+	return best
+
+
+## 把子树渲染层从视图层复位回世界层 1：GunKit 给每件枪网格打 VM_LAYER(1<<9)
+## 是给「视图枪」用的，摆台枪留在该层 → 主相机不画、只被视图相机经 CanvasLayer 贴屏
+## → 永远浮在 3D 上穿墙。复位后主相机正常渲染且被墙遮挡。同 villa_living_builder 先例。
+func _restore_world_layer(node: Node) -> void:
+	for c in node.get_children():
+		if c is VisualInstance3D:
+			(c as VisualInstance3D).layers = 1
+		_restore_world_layer(c)
+
+
+## 物理碰撞同步一帧后，把枪/纸贴到下方最近的上表面（台面优先、地板兜底），
+## 落差限幅 ±1.5m 防跨层误贴。落位在几何/碰撞就绪后做（_ready 里 await）。
+func _settle_props() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var space := get_world_3d().direct_space_state
+	if space == null:
+		return
+	for row in _gun_displays.values():
+		var node: Node3D = row["node"]
+		if not is_instance_valid(node):
+			continue
+		var bottom := _world_bottom(node)
+		if bottom >= INF:
+			continue
+		var top := _surface_top(space, node.global_position)
+		if top >= INF:
+			continue
+		var dy := (top + 0.004) - bottom
+		if absf(dy) <= 1.5:
+			node.global_position.y += dy
+	for rec in _papers:
+		var quad: Node3D = rec["node"]
+		if not is_instance_valid(quad):
+			continue
+		var t := _surface_top(space, quad.global_position)
+		if t >= INF:
+			continue
+		var dy2 := (t + 0.006) - quad.global_position.y
+		if absf(dy2) <= 1.5:
+			quad.global_position.y += dy2
+		rec["pos"] = [quad.global_position.x, quad.global_position.y, quad.global_position.z]
+
+
 ## ④ 枪械展示：P17/M870 世界态模型摆在保安室拾取点桌上（GunKit 主线同款
 ## 程序化拼枪，不引外部素材）；拾取（interact 点被消费）后收枪。
 func _setup_gun_displays() -> void:
@@ -1476,6 +1546,9 @@ func _setup_gun_displays() -> void:
 		# 侧躺桌面：滚转 -90° 把枪放倒（枪口仍水平），再按 yaw 摆点自然偏角
 		root.rotation_degrees = Vector3(0.0, float(spec[3]), -90.0)
 		add_child(root)
+		# 摆台枪复位到世界层：否则留在视图层 VM_LAYER → 主相机不画、被视图相机
+		# 经 CanvasLayer 贴屏 → 浮在 3D 上穿墙（实机缺陷）。复位后被墙正常遮挡。
+		_restore_world_layer(root)
 		_gun_displays[String(spec[0])] = {"node": root, "pickup_id": String(spec[0])}
 	print("[CHANNELZERO] gun displays=", _gun_displays.size())
 
