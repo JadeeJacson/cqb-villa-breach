@@ -32,6 +32,7 @@ var _thick := 0.2
 var _width := 4.0
 var _height := 3.0
 var _mat_wall: StandardMaterial3D
+var _breach_prof: Dictionary = {}
 var _skin_body: StaticBody3D
 var _skin_mi: MeshInstance3D
 var _pending_debris: Array = []
@@ -66,6 +67,7 @@ func _restore_data() -> void:
 	_width = float(data["meta"]["wall_w"])
 	_height = float(data["meta"]["wall_h"])
 	_mat_wall = Materials.create(material_role)
+	_breach_prof = Materials.breach_profile(material_role)
 	for f in data["fragments"]:
 		var id := int(f["id"])
 		var cen := Vector2(float(f["centroid"][0]), float(f["centroid"][1]))
@@ -100,6 +102,11 @@ func apply_blast(center_global: Vector3, spec: Dictionary) -> Dictionary:
 	# Input and output are world-space; the source blast formula runs panel-local.
 	var in_dir := (global_basis.inverse() * direction).normalized()
 	var source := String(spec.get("source", "panel_blast"))
+	# 材质差异化破坏：抗爆抬高有效半径门槛（混凝土同当量炸开的洞更小），
+	# 碎块速度按材质缩放（石膏板轻脆飞得快、混凝土碎块沉）。
+	var resistance := float(_breach_prof.get("resistance", 1.0))
+	var frag_speed := float(_breach_prof.get("frag_speed", 1.0))
+	var eff_radius := radius / maxf(resistance, 0.1)
 	var direct: Array = []
 	var broken0 := _broken_bond_count()
 	for id in shards:
@@ -108,13 +115,13 @@ func apply_blast(center_global: Vector3, spec: Dictionary) -> Dictionary:
 			continue
 		var rp: Vector3 = rec["rest_pos"]
 		var d := rp.distance_to(center)
-		if d > radius:
+		if d > eff_radius:
 			continue
-		var falloff := clampf(1.15 - d / radius, 0.3, 1.0)
+		var falloff := clampf(1.15 - d / eff_radius, 0.3, 1.0)
 		var radial := rp - center
 		radial.y = 0.0
 		radial = radial.normalized() if radial.length() > 0.05 else Vector3.ZERO
-		var vel := (in_dir + radial * 0.6 + Vector3.UP * 0.32).normalized() * BLAST_SPEED * falloff
+		var vel := (in_dir + radial * 0.6 + Vector3.UP * 0.32).normalized() * BLAST_SPEED * falloff * frag_speed
 		direct.append(id)
 		_detach(id, vel, source)
 	var cascade: Array = []
@@ -261,7 +268,7 @@ func _spawn_debris(pending: Dictionary) -> void:
 		verts[i] -= rec["rest_pos"] as Vector3
 	var rb := RigidBody3D.new()
 	rb.name = "PanelFragment_%d" % id
-	rb.mass = maxf(0.001, float(rec["mass"]))
+	rb.mass = maxf(0.001, float(rec["mass"]) * float(_breach_prof.get("debris_mass", 1.0)))
 	rb.collision_layer = DEBRIS_LAYER
 	rb.collision_mask = WORLD_LAYER
 	rb.contact_monitor = true
