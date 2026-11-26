@@ -35,6 +35,7 @@ var post: PostFX
 var menu: MainMenu
 var results: ResultsScreen
 var pause_menu: PauseMenu
+var plan_panel: PlanPanel
 var menu_cam: Camera3D
 var enemy_count := 0
 var hostage_count := 0
@@ -229,6 +230,14 @@ func _ready() -> void:
     pause_menu.restart_requested.connect(_restart_run)
     pause_menu.menu_requested.connect(_back_to_menu)
     pause_menu.fullscreen_requested.connect(toggle_fullscreen)
+    # P3 计划-突袭：行动计划面板（平面图 + 入口选择）。
+    plan_panel = PlanPanel.new()
+    plan_panel.visible = false
+    plan_panel.z_index = 100
+    add_child(plan_panel)
+    pause_menu.plan_requested.connect(_open_plan)
+    plan_panel.close_requested.connect(_close_plan)
+    plan_panel.entry_chosen.connect(_apply_plan_entry)
 
     EventBus.run_finished.connect(_on_run_finished)
     EventBus.player_died.connect(_on_player_died)
@@ -447,6 +456,59 @@ func _resume() -> void:
     pause_menu.visible = false
     mode = Mode.RUNNING
     Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+
+# ============================================================
+#  P3 计划-突袭：行动计划面板（平面图 + 入口选择 + 简报折叠）
+# ============================================================
+
+func _open_plan() -> void:
+    if not has_meta("villa_mission"):
+        return  # 目前仅别墅有 definition 平面图数据
+    var s: Dictionary = get_meta("villa_mission")
+    var def = s.get("definition")
+    if def == null:
+        return
+    var spec: Dictionary = get_meta("villa_mission_spec") if has_meta("villa_mission_spec") else {}
+    var m: Dictionary = Missions.at(GameState.mission)
+    var head := String(scenario.get("brief_head", m.get("brief_head", "")))
+    var span := String(scenario.get("span_note", m.get("span_note", "")))
+    var brief := "%s\n%s" % [head, span]
+    var detail := ""
+    for st in scenario.get("story", []):
+        detail += "%s\n" % String(st)
+    detail += "\n屋内 %d 名人质 · %d 处物证\n敌人会听声 · 可以投降 · 门可以踹" % [hostage_count, evidence_count]
+    # 每次打开重建面板（入口选择/楼层态重置）；CanvasLayer 压在暂停菜单(40)之上。
+    var old_layer := get_node_or_null("PlanLayer")
+    if old_layer != null:
+        old_layer.queue_free()
+    var layer := CanvasLayer.new()
+    layer.layer = 60
+    layer.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+    layer.name = "PlanLayer"
+    plan_panel = PlanPanel.new()
+    plan_panel.setup(def, spec, brief, detail)
+    plan_panel.close_requested.connect(_close_plan)
+    plan_panel.entry_chosen.connect(_apply_plan_entry)
+    layer.add_child(plan_panel)
+    add_child(layer)
+    Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+
+func _close_plan() -> void:
+    var layer := get_node_or_null("PlanLayer")
+    if layer != null:
+        layer.queue_free()
+    plan_panel = null
+    Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+
+func _apply_plan_entry(entry_id: String) -> void:
+    # 入口选择经 Engine meta 跨场景重载传递（同进程）；villa_mission_builder.initialize
+    # 读取覆盖 spec.entry，不改 JSON/存档格式。重开本局生效。
+    Engine.set_meta("plan_entry_override", entry_id)
+    _close_plan()
+    _restart_run()
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -29,6 +29,12 @@ static func fit_error(root: Node3D, sample: Dictionary, at: Vector3) -> String:
 static func initialize(root: Node3D) -> Dictionary:
     var spec:=read()
     if spec.get("version")!=1:return {"ok":false,"error":"invalid_mission_version"}
+    # P3 计划-突袭：行动计划面板选定的入口经 Engine meta 传入（同进程跨重载），
+    # 覆盖 spec.entry；不改 JSON/存档。锚点存在性在下方 ids 校验里照常验。
+    if Engine.has_meta("plan_entry_override"):
+        var ov:=String(Engine.get_meta("plan_entry_override"))
+        if not ov.is_empty():spec.entry=ov
+        Engine.remove_meta("plan_entry_override")
     var s: Dictionary=World.create(root)
     if not s.ok:return s
     var nav: Dictionary=await World.bake(s.root)

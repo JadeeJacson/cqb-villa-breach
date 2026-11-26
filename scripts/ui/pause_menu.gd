@@ -12,6 +12,7 @@ signal resume_requested
 signal restart_requested
 signal menu_requested
 signal fullscreen_requested
+signal plan_requested
 
 # 可重绑定动作（不含鼠标键的 fire/aim）
 const BINDINGS := [
@@ -69,6 +70,8 @@ func _ready() -> void:
         _bind_panel.visible = true
         _refresh_bind_texts()
     )
+    # P3 计划-突袭：行动计划面板（平面图 + 入口选择 + 简报折叠）。
+    _mk_btn(root, "行 动 计 划", Vector2(900, 190), func() -> void: plan_requested.emit())
 
     # 灵敏度
     _mk_title(root, "鼠标灵敏度", Ui.S_BODY, Vector2(430, 450))
