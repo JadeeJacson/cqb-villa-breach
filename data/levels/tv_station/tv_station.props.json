@@ -2205,7 +2205,7 @@
   },
   {
    "id": "utility.server_rack1",
-   "kind": "server_rack",
+   "kind": "broadcast_rack_tall_real",
    "room": "utility",
    "floor": "f1",
    "tier": "fixed",
@@ -2219,7 +2219,7 @@
   },
   {
    "id": "utility.server_rack2",
-   "kind": "server_rack",
+   "kind": "broadcast_rack_tall_real",
    "room": "utility",
    "floor": "f1",
    "tier": "fixed",
@@ -3956,7 +3956,7 @@
   },
   {
    "id": "equipment.server_rack1",
-   "kind": "server_rack",
+   "kind": "broadcast_rack_tall_real",
    "room": "equipment",
    "floor": "f2",
    "tier": "fixed",
@@ -3970,7 +3970,7 @@
   },
   {
    "id": "equipment.server_rack2",
-   "kind": "server_rack",
+   "kind": "broadcast_rack_tall_real",
    "room": "equipment",
    "floor": "f2",
    "tier": "fixed",
@@ -3984,7 +3984,7 @@
   },
   {
    "id": "equipment.server_rack3",
-   "kind": "server_rack",
+   "kind": "broadcast_rack_tall_real",
    "room": "equipment",
    "floor": "f2",
    "tier": "fixed",
@@ -7840,7 +7840,7 @@
   },
   {
    "id": "server.server_rack1",
-   "kind": "server_rack",
+   "kind": "broadcast_rack_tall_real",
    "room": "server",
    "floor": "f3",
    "tier": "fixed",
@@ -7854,7 +7854,7 @@
   },
   {
    "id": "server.server_rack2",
-   "kind": "server_rack",
+   "kind": "broadcast_rack_tall_real",
    "room": "server",
    "floor": "f3",
    "tier": "fixed",
@@ -7868,7 +7868,7 @@
   },
   {
    "id": "server.server_rack3",
-   "kind": "server_rack",
+   "kind": "broadcast_rack_tall_real",
    "room": "server",
    "floor": "f3",
    "tier": "fixed",
@@ -7882,7 +7882,7 @@
   },
   {
    "id": "server.server_rack4",
-   "kind": "server_rack",
+   "kind": "broadcast_rack_tall_real",
    "room": "server",
    "floor": "f3",
    "tier": "fixed",
@@ -7896,7 +7896,7 @@
   },
   {
    "id": "server.server_rack5",
-   "kind": "server_rack",
+   "kind": "broadcast_rack_tall_real",
    "room": "server",
    "floor": "f3",
    "tier": "fixed",
