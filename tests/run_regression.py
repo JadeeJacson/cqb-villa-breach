@@ -77,6 +77,8 @@ SPECS = {
     "tdm_style": ("tdm/verify_style.tscn", 180, 30, r"\[TDM-STYLE\] checks=(\d+) failed=(\d+)"),
     "tdm_classic_live": ("tdm/live_tdm_classic.tscn", 360, 20, r"\[TDM-LIVE\] checks=(\d+) failed=(\d+)"),
     "tdm_freight_live": ("tdm/live_tdm_freight.tscn", 360, 20, r"\[TDM-LIVE\] checks=(\d+) failed=(\d+)"),
+    "tdm_motel_live": ("tdm/live_tdm_motel.tscn", 360, 20, r"\[TDM-LIVE\] checks=(\d+) failed=(\d+)"),
+    "tdm_ffa_live": ("tdm/live_tdm_ffa.tscn", 360, 20, r"\[TDM-LIVE\] checks=(\d+) failed=(\d+)"),
     "bomb_rules": ("tdm/verify_bomb_rules.gd", 45, 35, r"\[BOMB-RULES\] checks=(\d+) failed=(\d+)"),
     "demolition_live": ("tdm/verify_demolition.tscn", 180, 20, r"\[DEMOLITION-LIVE\] checks=(\d+) failed=(\d+)"),
     "tdm_bot_weapons": ("tdm/verify_bot_weapons.tscn", 180, 100, r"\[BOT-WEAPONS\] checks=(\d+) failed=(\d+)"),

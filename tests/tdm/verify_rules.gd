@@ -38,8 +38,82 @@ func run() -> void:
     await _check_kc()
     await _check_hardpoint()
     await _check_gungame()
+    await _check_ffa()
     print("[TDM-RULES] checks=%d failed=%d" % [checks, failed])
     get_tree().quit(1 if failed else 0)
+
+
+## 个人战（FFA，2026-12-04 试水）：十人各为一队、击杀计个人分、达标即胜、
+## 时限最高分定胜者（并列＝平局）。固定双环旅馆（motel 槽位新图）。
+func _check_ffa() -> void:
+    # 绑定契约在设置校验层（与爆破→freight 同口径）：raw 配置经 validated 落到 motel。
+    var TdmSettings = preload("res://scripts/tdm/tdm_settings.gd")
+    check(String(TdmSettings.validated({"mode": "ffa", "map": "cargo"}).map) == "motel",
+        "ffa validates onto the motel ring arena")
+    var game := _boot({"mode": "ffa", "kill_limit": 50, "time_limit": 600, "map": "motel"})
+    var began := Time.get_ticks_msec()
+    while game.phase == "loading" and Time.get_ticks_msec() - began < 60000:
+        await get_tree().process_frame
+    check(game.phase == "running", "ffa match starts")
+    check(game.scores.size() == 10, "ffa scores are per combatant")
+    var teams: Array[int] = []
+    for row: Dictionary in game.roster:
+        teams.append(int(row.team))
+    check(teams == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "ffa gives every combatant a unique team")
+    check(game.opponents(0).size() == 9, "ffa player faces all nine others")
+    check(game.opponents(5).size() == 9, "ffa bot faces all nine others")
+    # 全员互敌：任意两人之间伤害都受理（出生保护显式清）
+    var a: Node3D = game.roster[3].actor
+    var b: Node3D = game.roster[7].actor
+    a.spawn_protection = 0.0
+    b.spawn_protection = 0.0
+    var receipt: Dictionary = game.damage_actor(b, 30.0, a, false, a.global_position)
+    check(receipt.accepted, "ffa has no friendly fire immunity between any two")
+    # 击杀计个人分：玩家杀 slot5 → scores[0]+1；bot 杀 bot → 击杀者 slot+1
+    var victim: Node3D = game.roster[5].actor
+    victim.spawn_protection = 0.0
+    game.damage_actor(victim, 1000.0, game.player, false, victim.global_position)
+    check(int(game.scores[0]) == 1 and int(game.scores[5]) == 0, "ffa kill credits the killer slot only")
+    var victim2: Node3D = game.roster[8].actor
+    victim2.spawn_protection = 0.0
+    var killer_bot: Node3D = game.roster[2].actor
+    killer_bot.spawn_protection = 0.0
+    game.damage_actor(victim2, 1000.0, killer_bot, false, killer_bot.global_position)
+    check(int(game.scores[2]) == 1, "ffa bot kill credits its own slot")
+    check(int(game.scores[1]) == 0, "ffa former teammate does not share the score")
+    # 达标即胜：把玩家分抬到上限-1，再杀一个 → finished，winner=0
+    game.scores[0] = game.score_limit - 1
+    var victim3: Node3D = game.roster[6].actor
+    victim3.spawn_protection = 0.0
+    game.damage_actor(victim3, 1000.0, game.player, false, victim3.global_position)
+    check(game.phase == "finished" and game.winner == 0, "ffa score limit finishes with the player as winner")
+    game.free()
+    await wait_frames(2)
+    # 时限收局：最高个人分者胜；并列＝平局
+    var timed := _boot({"mode": "ffa", "kill_limit": 100, "time_limit": 600, "map": "motel"})
+    began = Time.get_ticks_msec()
+    while timed.phase == "loading" and Time.get_ticks_msec() - began < 60000:
+        await get_tree().process_frame
+    check(timed.phase == "running", "ffa timed fixture starts")
+    timed.scores[4] = 7
+    timed.scores[9] = 3
+    timed.remaining = 0.01
+    timed._physics_process(0.02)
+    check(timed.phase == "finished" and timed.winner == 4, "ffa time limit awards the top scorer")
+    timed.free()
+    await wait_frames(2)
+    var tied := _boot({"mode": "ffa", "kill_limit": 100, "time_limit": 600, "map": "motel"})
+    began = Time.get_ticks_msec()
+    while tied.phase == "loading" and Time.get_ticks_msec() - began < 60000:
+        await get_tree().process_frame
+    check(tied.phase == "running", "ffa tie fixture starts")
+    tied.scores[1] = 5
+    tied.scores[6] = 5
+    tied.remaining = 0.01
+    tied._physics_process(0.02)
+    check(tied.phase == "finished" and tied.winner == -1, "ffa tied top scores draw")
+    tied.free()
+    await wait_frames(2)
 
 
 func _check_kc() -> void:

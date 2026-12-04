@@ -37,6 +37,11 @@ var _dialog: PanelContainer
 var _result: Control
 var _scores: Array[Label] = []
 var _score_bars: Array[ColorRect] = []
+var _score_heads: Array[Label] = []
+## 个人战（FFA）十人排名榜：与团队双列 5+5 并存，按快照 mode 切换可见性。
+var _ffa_rows: Array[Dictionary] = []
+var _ffa_heads: Array[Label] = []
+var _team_col_heads: Array[Label] = []
 var _clock: Label
 var _limit: Label
 var _hp: Label
@@ -220,10 +225,13 @@ func _update_top() -> void:
     _style_label.text = "%s · 单机 5v5" % CombatStyle.display_name(_combat_style())
     _style_label.tooltip_text = CombatStyle.description(_combat_style())
     var demolition := String(_snapshot.get("mode", "")) == "demolition"
+    var ffa := String(_snapshot.get("mode", "")) == "ffa"
     if demolition:
         _style_label.text = "%s · %s" % [String(_snapshot.get("role", "")), CombatStyle.display_name(_combat_style())]
         if bool(_snapshot.get("training", false)):
             _style_label.text += " · 训练"
+    elif ffa:
+        _style_label.text = "%s · 单机 10 人混战" % CombatStyle.display_name(_combat_style())
     var mobile := _combat_style() == CombatStyle.MOBILE
     var hints: Array[String] = ["WASD 移动"]
     if mobile:
@@ -238,6 +246,8 @@ func _update_top() -> void:
     if demolition:
         hints.append("F 安放 / 拆除 / 拾取")
         hints.append("V 队友观战")
+    else:
+        hints.append("F 开门 / 关门")
     hints.append("Tab 战绩 · Esc 暂停")
     _control_hint.text = " · ".join(hints)
     if _board_note != null:
@@ -247,6 +257,8 @@ func _update_top() -> void:
             _board_note.text = "先赢 5 回合 · 第 5 回合换边 · 阵亡后 V 切换队友 · 爆破禁用自由观战"
             if bool(_snapshot.get("training", false)):
                 _board_note.text = "爆破训练 · 第 2 回合换边 · 先赢 2 回合 · 不计生涯 · V 队友观战"
+        elif ffa:
+            _board_note.text = "十人混战各自为战 · 3 秒复活 · 2 秒保护（开火取消） · 率先达标或时限最高分者胜 · 独立生涯"
     _limit.text = String(_snapshot.get("limit_text", "100 杀获胜"))
     var zone: Variant = _snapshot.get("zone", {})
     if zone is Dictionary and not (zone as Dictionary).is_empty():
@@ -270,9 +282,22 @@ func _update_top() -> void:
         _objective_label.text = _bomb_objective(bomb, phase)
 
     var limit := maxi(1, int(_snapshot.get("limit", 100)))
-    for team in 2:
-        _scores[team].text = str(_score(team))
-        _score_bars[team].size.x = 144.0 * clampf(float(_score(team)) / float(limit), 0.0, 1.0)
+    _score_heads[0].text = "本人" if ffa else "蓝队"
+    _score_heads[1].text = "全场最高" if ffa else "橙队"
+    if ffa:
+        # 个人战：左＝本人击杀，右＝全场最高（含本人）；条长按达标进度。
+        var values := _array_field("scores")
+        var top := 0
+        for v in values:
+            top = maxi(top, int(v))
+        _scores[0].text = str(_score(0))
+        _scores[1].text = str(top)
+        _score_bars[0].size.x = 144.0 * clampf(float(_score(0)) / float(limit), 0.0, 1.0)
+        _score_bars[1].size.x = 144.0 * clampf(float(top) / float(limit), 0.0, 1.0)
+    else:
+        for team in 2:
+            _scores[team].text = str(_score(team))
+            _score_bars[team].size.x = 144.0 * clampf(float(_score(team)) / float(limit), 0.0, 1.0)
     var seconds := maxi(0, ceili(float(_snapshot.get("remaining", 0.0))))
     _clock.text = "%02d:%02d" % [floori(float(seconds) / 60.0), seconds % 60]
     _clock.add_theme_color_override("font_color", Ui.WARN if seconds <= 60 else Ui.INK)
@@ -366,7 +391,18 @@ func _update_feed() -> void:
 
 func _update_board() -> void:
     var roster := _array_field("roster")
+    var ffa := String(_snapshot.get("mode", "")) == "ffa"
+    for head in _ffa_heads:
+        head.visible = ffa
+    for head in _team_col_heads:
+        head.visible = not ffa
+    if ffa:
+        _update_ffa_board(roster)
+        return
+    for row in _ffa_rows:
+        (row["root"] as Panel).visible = false
     for team in 2:
+        _team_heads[team].visible = true
         _team_heads[team].text = "%s  ·  %d" % ["蓝队" if team == 0 else "橙队", _score(team)]
         var members: Array[Dictionary] = []
         for entry in roster:
@@ -399,6 +435,43 @@ func _update_board() -> void:
         if not _player_row.is_empty() else "等待参赛名单"
 
 
+## 个人战排名榜：十人单列按击杀降序（同分少死者前），本人行高亮。
+func _update_ffa_board(roster: Array) -> void:
+    for head in _team_heads:
+        head.visible = false
+    for row in _board_rows:
+        (row["root"] as Panel).visible = false
+    var members: Array[Dictionary] = []
+    for entry in roster:
+        if entry is Dictionary:
+            members.append(entry)
+    members.sort_custom(_rank_before)
+    for index in _ffa_rows.size():
+        var row: Dictionary = _ffa_rows[index]
+        var panel := row["root"] as Panel
+        panel.visible = index < members.size()
+        if not panel.visible:
+            continue
+        var member: Dictionary = members[index]
+        var own := bool(member.get("player", false))
+        var alive := bool(member.get("alive", false))
+        if own != bool(row["own"]):
+            panel.add_theme_stylebox_override("panel", row["self_style"] if own else row["normal_style"])
+            row["own"] = own
+        (row["rank"] as Label).text = "%02d" % (index + 1)
+        (row["name"] as Label).text = _one_line(String(member.get("name", "")))
+        (row["name"] as Label).add_theme_color_override("font_color", Ui.INK if alive else Ui.MUTED)
+        (row["kills"] as Label).text = str(int(member.get("kills", 0)))
+        (row["deaths"] as Label).text = str(int(member.get("deaths", 0)))
+        var status := "存活" if alive else "阵亡"
+        if not alive and _phase != "finished":
+            status += " · %ds" % maxi(0, ceili(float(member.get("respawn", 0.0))))
+        (row["state"] as Label).text = status
+        (row["state"] as Label).add_theme_color_override("font_color", BLUE if alive else Ui.MUTED)
+    _personal.text = "本人 · 击杀 %d / 死亡 %d" % [int(_player_row.get("kills", 0)), int(_player_row.get("deaths", 0))] \
+        if not _player_row.is_empty() else "等待参赛名单"
+
+
 func _rank_before(a: Dictionary, b: Dictionary) -> bool:
     if int(a.get("kills", 0)) != int(b.get("kills", 0)):
         return int(a.get("kills", 0)) > int(b.get("kills", 0))
@@ -410,17 +483,35 @@ func _rank_before(a: Dictionary, b: Dictionary) -> bool:
 func _update_result() -> void:
     var winner := int(_snapshot.get("winner", -1))
     var player_team := int(_player_row.get("team", -1))
+    var ffa := String(_snapshot.get("mode", "")) == "ffa"
     var title := "平局"
     var color := Ui.INK
-    if winner in [0, 1]:
+    if ffa:
+        # 个人战：winner=夺魁 slot（-1 并列）；本人夺魁＝胜利，他人＝惜败。
+        if winner >= 0:
+            title = "胜利" if winner == 0 else "惜败"
+            color = BLUE if winner == 0 else ORANGE
+    elif winner in [0, 1]:
         title = ("胜利" if winner == player_team else "惜败") if player_team in [0, 1] \
             else ("蓝队获胜" if winner == 0 else "橙队获胜")
         color = _team_color(winner)
     _result_title.text = title
     _result_title.add_theme_color_override("font_color", color)
-    _result_subtitle.text = "%s · %s · %s   |   蓝队 %d : %d 橙队   |   本局结束" % [
-        CombatStyle.display_name(_combat_style()), String(_snapshot.get("map_name", "")),
-        String(_snapshot.get("mode_name", "团队死斗")), _score(0), _score(1)]
+    if ffa:
+        var winner_name := "并列"
+        var top := 0
+        for entry in _array_field("roster"):
+            if entry is Dictionary:
+                top = maxi(top, int(entry.get("kills", 0)))
+                if int(entry.get("slot", -1)) == winner:
+                    winner_name = String(entry.get("name", ""))
+        _result_subtitle.text = "%s · %s · %s   |   夺魁 %s · %d 杀   |   本局结束" % [
+            CombatStyle.display_name(_combat_style()), String(_snapshot.get("map_name", "")),
+            String(_snapshot.get("mode_name", "个人战")), winner_name, top]
+    else:
+        _result_subtitle.text = "%s · %s · %s   |   蓝队 %d : %d 橙队   |   本局结束" % [
+            CombatStyle.display_name(_combat_style()), String(_snapshot.get("map_name", "")),
+            String(_snapshot.get("mode_name", "团队死斗")), _score(0), _score(1)]
     _result_subtitle.tooltip_text = _result_subtitle.text
     # 独立生涯落账（finish_match 已记）：本局个人数据 + 生涯总账一行。
     var career: Dictionary = _snapshot.get("career", {}) if _snapshot.get("career", {}) is Dictionary else {}
@@ -448,16 +539,18 @@ func _update_dialog() -> void:
     match _phase:
         "paused":
             _dialog_title.text = "对局已暂停"
-            _dialog_message.text = "%s · %s\n比赛计时与复活倒计时已暂停。\n单机 5v5 · 独立生涯，不计主游戏档案。" % [
-                CombatStyle.display_name(_combat_style()), String(_snapshot.get("mode_name", "团队死斗"))]
+            _dialog_message.text = "%s · %s\n比赛计时与复活倒计时已暂停。\n%s · 独立生涯，不计主游戏档案。" % [
+                CombatStyle.display_name(_combat_style()), String(_snapshot.get("mode_name", "团队死斗")),
+                "单机 10 人混战" if String(_snapshot.get("mode", "")) == "ffa" else "单机 5v5"]
         "error":
             _dialog_title.text = "对局暂不可用"
             var error := String(_snapshot.get("error", ""))
             _dialog_message.text = error if not error.is_empty() else "比赛未能继续，请重开或返回主菜单。"
         _:
             _dialog_title.text = "%s · 准备对局" % String(_snapshot.get("map_name", ""))
-            _dialog_message.text = "%s · %s\n正在等待地图与参赛队员就绪。\n本人 + 4 AI 对 5 AI · %s · %d 分钟。\n可随时返回主菜单。" % [
+            _dialog_message.text = "%s · %s\n正在等待地图与参赛队员就绪。\n%s · %s · %d 分钟。\n可随时返回主菜单。" % [
                 CombatStyle.display_name(_combat_style()), String(_snapshot.get("mode_name", "团队死斗")),
+                "10 人混战 · 各自为战" if String(_snapshot.get("mode", "")) == "ffa" else "本人 + 4 AI 对 5 AI",
                 String(_snapshot.get("limit_text", "100 杀获胜")),
                 int(round(float(_snapshot.get("remaining", 600.0)) / 60.0))]
 
@@ -570,7 +663,7 @@ func _build_top() -> void:
     for team in 2:
         var x := 416.0 if team == 0 else 720.0
         var plate := _plate(_top, "队伍比分%d" % team, Vector2(x, 24), Vector2(144, 76), _team_color(team))
-        _label(plate, "蓝队" if team == 0 else "橙队", Ui.S_TINY, _team_color(team), Vector2(8, 2), Vector2(128, 24), true)
+        _score_heads.append(_label(plate, "蓝队" if team == 0 else "橙队", Ui.S_TINY, _team_color(team), Vector2(8, 2), Vector2(128, 24), true))
         _scores.append(_label(plate, "0", Ui.S_TITLE, Ui.INK, Vector2(8, 26), Vector2(128, 44), true, true))
         _score_bars.append(_rect(plate, Vector2(0, 73), Vector2(0, 3), _team_color(team)))
     var clock_plate := _plate(_top, "比赛计时", Vector2(568, 24), Vector2(144, 76))
@@ -625,7 +718,7 @@ func _build_board() -> void:
         var x := 24.0 + team * 532.0
         _team_heads.append(_label(_board, "", Ui.S_LEAD, _team_color(team), Vector2(x, 52), Vector2(508, 32), false, true))
         for spec in [["位", 8, 28], ["队员", 44, 220], ["击杀", 272, 46], ["死亡", 326, 46], ["状态", 382, 114]]:
-            _label(_board, String(spec[0]), Ui.S_TINY, Ui.MUTED, Vector2(x + float(spec[1]), 88), Vector2(float(spec[2]), 26))
+            _team_col_heads.append(_label(_board, String(spec[0]), Ui.S_TINY, Ui.MUTED, Vector2(x + float(spec[1]), 88), Vector2(float(spec[2]), 26)))
         for i in 5:
             var plate := _plate(_board, "战绩%d-%d" % [team, i], Vector2(x, 120 + i * 44), Vector2(508, 40))
             _board_rows.append({
@@ -638,6 +731,24 @@ func _build_board() -> void:
                 "deaths": _label(plate, "", Ui.S_BODY, Ui.MUTED, Vector2(326, 4), Vector2(46, 32)),
                 "state": _label(plate, "", Ui.S_TINY, Ui.MUTED, Vector2(382, 4), Vector2(114, 32)),
             })
+    # 个人战（FFA）十人排名榜：单列按击杀排序，与团队双列并存、按 mode 切换。
+    for spec in [["名次", 8, 44], ["参战者", 60, 300], ["击杀", 380, 60], ["死亡", 460, 60], ["状态", 540, 160]]:
+        var head := _label(_board, String(spec[0]), Ui.S_TINY, Ui.MUTED, Vector2(24 + float(spec[1]), 88), Vector2(float(spec[2]), 26))
+        head.visible = false
+        _ffa_heads.append(head)
+    for i in 10:
+        var plate := _plate(_board, "个人战绩%d" % i, Vector2(24, 116 + i * 22), Vector2(1040, 20))
+        plate.visible = false
+        _ffa_rows.append({
+            "root": plate, "own": false,
+            "normal_style": plate.get_theme_stylebox("panel"),
+            "self_style": Ui.panel_style(Color(BLUE, 0.15), BLUE, 2, 0.0),
+            "rank": _label(plate, "", Ui.S_TINY, Ui.MUTED, Vector2(8, 0), Vector2(44, 20), false, true),
+            "name": _label(plate, "", Ui.S_TINY, Ui.INK, Vector2(60, 0), Vector2(300, 20)),
+            "kills": _label(plate, "", Ui.S_TINY, Ui.INK, Vector2(380, 0), Vector2(60, 20)),
+            "deaths": _label(plate, "", Ui.S_TINY, Ui.MUTED, Vector2(460, 0), Vector2(60, 20)),
+            "state": _label(plate, "", Ui.S_TINY, Ui.MUTED, Vector2(540, 0), Vector2(160, 20)),
+        })
     _board_note = _label(_board, "3 秒复活 · 2 秒保护（开火取消） · 无友伤 / 逮捕 / 投降 / 救援 · 独立生涯",
         Ui.S_TINY, Ui.MUTED, Vector2(24, 340), Vector2(1040, 26), true)
 

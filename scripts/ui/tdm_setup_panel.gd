@@ -225,12 +225,16 @@ func _select_mode(mode: String) -> void:
     _cfg.mode = mode
     if mode == "demolition":
         _cfg.map = "freight"
+    elif mode == "ffa":
+        _cfg.map = "motel"
     _sync()
 
 
 func _select_map(map_id: String) -> void:
     _cfg.map = map_id
     if map_id != "freight" and String(_cfg.mode) == "demolition":
+        _cfg.mode = "tdm"
+    elif map_id != "motel" and String(_cfg.mode) == "ffa":
         _cfg.mode = "tdm"
     _sync()
 
@@ -314,9 +318,11 @@ func _sync() -> void:
     var cfg := TdmSettings.validated(_cfg)
     var classic := String(cfg.style) == CombatStyle.CLASSIC
     var demolition := String(cfg.mode) == "demolition"
-    _start_button.text = "开 始 爆 破" if demolition else "开 始 死 斗"
+    var ffa := String(cfg.mode) == "ffa"
+    _start_button.text = "开 始 爆 破" if demolition else ("开 始 个 人 战" if ffa else "开 始 死 斗")
     _mode_note.text = "爆破固定货运中转场 · 先赢 5 回合 · 第 5 回合换边 · 杀数/局时/重生设置不生效" if demolition \
-        else "同一套 5v5 对局框架 · 模式规则独立计分"
+        else ("个人战固定双环旅馆 · 十人混战各自为战 · 击杀计个人分 · 率先达标或时限最高分者胜" if ffa \
+        else "同一套 5v5 对局框架 · 模式规则独立计分")
     for i in _style_buttons.size():
         var style: String = CombatStyle.STYLES[i]
         var selected := style == String(cfg.style)

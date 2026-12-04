@@ -56,6 +56,9 @@ static func validated(raw: Dictionary) -> Dictionary:
         out.mode = String(raw["mode"])
     if out.mode == "demolition":
         out.map = "freight"
+    # 个人战（2026-12-04 试水）：先只在双环旅馆（motel 槽位新图）开，仿爆破绑定。
+    if out.mode == "ffa":
+        out.map = "motel"
     if int(raw.get("kill_limit", 0)) in KILL_LIMITS:
         out.kill_limit = int(raw["kill_limit"])
     if int(raw.get("time_limit", 0)) in TIME_LIMITS:

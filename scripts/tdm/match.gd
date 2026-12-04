@@ -13,6 +13,8 @@ const BombRules = preload("res://scripts/tdm/bomb_rules.gd")
 const ModeRules = preload("res://scripts/tdm/mode_rules.gd")
 const PROTECTION_TIME := 2.0
 const NAMES := ["你", "蓝队·先锋", "蓝队·侧翼", "蓝队·掩护", "蓝队·游击", "橙队·猎鹰", "橙队·磐石", "橙队·幽灵", "橙队·尖兵", "橙队·守望"]
+## 个人战（FFA）呼号：没有队伍，十个独立参战者（slot0 仍是玩家）。
+const FFA_NAMES := ["你", "猎鹰", "磐石", "幽灵", "尖兵", "守望", "先锋", "侧翼", "掩护", "游击"]
 
 @export var match_seed := 20261113
 @export var score_limit := 100
@@ -126,10 +128,16 @@ func _ready() -> void:
     overview.transform = map.overview_transform()
     GraphicsSettings.apply_scene(self)
     _unlock_arena_doors()
-    for slot in 10:
-        roster.append({"slot": slot, "name": NAMES[slot], "team": 0 if slot < 5 else 1,
-            "kills": 0, "deaths": 0, "player": slot == 0, "actor": null, "respawn": 0.0})
     var mode_id := String(config.get("mode", "tdm"))
+    # 个人战（FFA，2026-12-04 试水）：每人一队（team=slot）——opponents/免伤/索敌
+    # 全部按 team_id 比较，零改动即全员互敌；scores 扩为按人，HUD 个人榜同源。
+    var ffa := mode_id == "ffa"
+    if ffa:
+        scores.resize(10)
+    for slot in 10:
+        roster.append({"slot": slot, "name": (FFA_NAMES if ffa else NAMES)[slot],
+            "team": slot if ffa else (0 if slot < 5 else 1),
+            "kills": 0, "deaths": 0, "player": slot == 0, "actor": null, "respawn": 0.0})
     if mode_id == "demolition":
         rules = BombRules.new(self)
         rules.phase_changed.connect(_on_bomb_phase)
@@ -253,7 +261,8 @@ func resume_match() -> void:
 
 func _spawn(slot: int) -> bool:
     var row := roster[slot]
-    var point := choose_spawn(int(row.team))
+    # FFA：team=slot，出生带只有两个——按 slot 奇偶轮换池，离所有敌人远者胜。
+    var point := choose_spawn(int(row.team) % 2 if rules != null and rules.mode == "ffa" else int(row.team))
     if not point.is_finite():
         return false
     var old = row.actor
@@ -688,8 +697,12 @@ func finish_match() -> void:
     if phase != "running":
         return
     phase = "finished"
-    winner = int(rules.winner) if rules.mode == "demolition" \
-        else (-1 if scores[0] == scores[1] else 0 if scores[0] > scores[1] else 1)
+    if rules.mode == "demolition":
+        winner = int(rules.winner)
+    elif rules.mode == "ffa":
+        winner = _ffa_winner()
+    else:
+        winner = -1 if scores[0] == scores[1] else 0 if scores[0] > scores[1] else 1
     # 结算屏上不再挂旧 ping：清掉标记层。
     while not _pings.is_empty():
         var ping: Dictionary = _pings.pop_back()
@@ -708,6 +721,22 @@ func finish_match() -> void:
         })
     combatants.process_mode = Node.PROCESS_MODE_DISABLED
     Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+
+## 个人战胜者：最高个人分的 slot；并列最高＝平局（-1）。生涯 winner==player_team(0)
+## 语义不变：玩家夺魁记胜，他人夺魁记负，平局记平。
+func _ffa_winner() -> int:
+    var best := -1
+    var best_score := -1
+    var tie := false
+    for s in scores.size():
+        if scores[s] > best_score:
+            best_score = scores[s]
+            best = s
+            tie = false
+        elif scores[s] == best_score:
+            tie = true
+    return -1 if tie else best
 
 
 func restart_match() -> void:
@@ -742,13 +771,15 @@ func _award_streak() -> void:
 
 
 ## 侦察扫描：6s 内全部敌方头上顶标记（no_depth_test 穿墙可见）。
+## FFA：没有友军，除玩家外全员是敌。
 func _streak_uav() -> void:
     _uav_left = 6.0
+    var ffa: bool = rules.mode == "ffa"
     for row in roster:
         var actor = row.actor
         if not is_instance_valid(actor) or actor is Player or actor.is_dead:
             continue
-        if int(row.team) == 0:
+        if not ffa and int(row.team) == 0:
             continue
         var mark := Label3D.new()
         mark.name = "UavMark"
@@ -765,7 +796,7 @@ func _streak_uav() -> void:
     AudioManager.play_2d("buddy_ack", -4.0, 1.25)
 
 
-## 补给空投：玩家与蓝队 bot 全部弹药补齐。
+## 补给空投：玩家与蓝队 bot 全部弹药补齐。FFA 没有队友：只补玩家自己。
 func _streak_airdrop() -> void:
     if is_instance_valid(player) and player.weapon_mgr != null:
         for w in player.weapon_mgr.weapons:
@@ -774,6 +805,10 @@ func _streak_airdrop() -> void:
                 w.mags.clear()
                 for i in 3:
                     w.mags.append(w.data.mag_size)
+    if rules.mode == "ffa":
+        _announce("补给空投", 5)
+        AudioManager.play_2d("buddy_ack", -4.0, 1.4)
+        return
     for row in roster:
         var actor = row.actor
         if is_instance_valid(actor) and not actor is Player and int(row.team) == 0                 and not actor.is_dead and actor._weapon != null:
@@ -783,12 +818,14 @@ func _streak_airdrop() -> void:
 
 
 ## 区域炮击：锁定敌群质心，3s 红圈警告后轰 7m 半径（80 伤，计玩家击杀）。
+## FFA：除玩家外全员是敌。
 func _streak_artillery() -> void:
     var center := Vector3.ZERO
     var count := 0
+    var ffa: bool = rules.mode == "ffa"
     for row in roster:
         var actor = row.actor
-        if is_instance_valid(actor) and not actor is Player and not actor.is_dead                 and int(row.team) != 0:
+        if is_instance_valid(actor) and not actor is Player and not actor.is_dead                 and (ffa or int(row.team) != 0):
             center += actor.global_position
             count += 1
     if count == 0:
@@ -834,9 +871,10 @@ func _artillery_blast() -> void:
     if phase != "running":
         return
     AudioManager.play_3d("explosion", _artillery_target, -6.0, 1.0, 120.0)
+    var ffa: bool = rules.mode == "ffa"
     for row in roster:
         var actor = row.actor
-        if is_instance_valid(actor) and not actor is Player and not actor.is_dead                 and int(row.team) != 0 and actor.global_position.distance_to(_artillery_target) <= 7.0:
+        if is_instance_valid(actor) and not actor is Player and not actor.is_dead                 and (ffa or int(row.team) != 0) and actor.global_position.distance_to(_artillery_target) <= 7.0:
             damage_actor(actor, 80.0, player, false, _artillery_target, "torso",
                 {"position": actor.global_position + Vector3.UP, "direction": Vector3.DOWN})
 

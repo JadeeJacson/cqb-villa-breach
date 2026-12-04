@@ -5,9 +5,11 @@ extends RefCounted
 ##   kc       杀确认：击杀掉狗牌，敌拾＋1 分、友拾＝没收（deny）
 ##   hardpoint 硬点：单点占控计时得分，无人占或两队同占不计分，60s 轮换三点
 ##   gungame  军备竞赛：杀一个晋一把（12 把），下一生效；率先打完全表者胜
+##   ffa      个人战（2026-12-04 试水，固定双环旅馆）：十人各为一队（team=slot），
+##            击杀计个人分（host.scores[slot]），率先达标或时限最高分者胜
 ## 纯规则对象：场景节点（狗牌）挂 match 下，判定用距离查询（不进物理层）。
 
-const MODES := ["tdm", "kc", "hardpoint", "gungame", "demolition"]
+const MODES := ["tdm", "kc", "hardpoint", "gungame", "demolition", "ffa"]
 ## 军备轮换表：12 把主/破门/副武器混排（末把 ar_longrail 收尾）。
 const GUN_ORDER: Array[String] = ["ak", "ar15", "vk9", "m870", "qbz", "p17", "br01",
     "m490", "scar_l", "ir40", "cs01", "ar_longrail"]
@@ -45,7 +47,7 @@ func _init(m: Node3D, mode_id: String) -> void:
 
 static func display_name(mode_id: String) -> String:
     return {"tdm": "团队死斗", "kc": "杀确认", "hardpoint": "硬点", "gungame": "军备竞赛",
-        "demolition": "爆破"}.get(mode_id, "团队死斗")
+        "demolition": "爆破", "ffa": "个人战"}.get(mode_id, "团队死斗")
 
 
 func score_label(limit: int) -> String:
@@ -56,14 +58,20 @@ func score_label(limit: int) -> String:
             return "%d 分获胜" % limit
         "gungame":
             return "率先打完 %d 把" % GUN_ORDER.size()
+        "ffa":
+            return "%d 杀获胜" % limit
     return "%d 杀获胜" % limit
 
 
-## 击杀入账：tdm 立即计分；kc 掉狗牌；hardpoint 杀人不计分；gungame 进阶。
+## 击杀入账：tdm 立即计分；kc 掉狗牌；hardpoint 杀人不计分；gungame 进阶；
+## ffa 计个人分（team=slot，scores 已按人扩容）。
 func credit_kill(killer_slot: int, killer_team: int, victim_slot: int, victim_team: int) -> void:
     match mode:
         "tdm":
             host.scores[killer_team] += 1
+        "ffa":
+            if killer_slot >= 0 and killer_slot < host.scores.size():
+                host.scores[killer_slot] += 1
         "kc":
             _spawn_tag(victim_slot, victim_team)
         "gungame":
@@ -102,6 +110,12 @@ func _check_win() -> void:
         for key: Variant in levels:
             if int(levels[key]) >= GUN_ORDER.size():
                 host.scores[int(host.roster[int(key)].team)] = host.score_limit
+                host.finish_match()
+                return
+        return
+    if mode == "ffa":
+        for s in host.scores.size():
+            if host.scores[s] >= host.score_limit:
                 host.finish_match()
                 return
         return

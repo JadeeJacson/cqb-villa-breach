@@ -59,9 +59,9 @@ func run() -> void:
     _panel.open_panel()
     await _settle()
     check(_panel.visible, "real setup panel opens")
-    check(_panel._style_buttons.size() == 2 and _panel._mode_buttons.size() == 5
+    check(_panel._style_buttons.size() == 2 and _panel._mode_buttons.size() == 6
         and _panel._map_buttons.size() == Maps.catalog().size(),
-        "two styles retain five modes and the catalog map set")
+        "two styles retain six modes and the catalog map set")
     check(_panel._gun_buttons.size() == WeaponData.SLOT_COUNT, "existing weapon button references retained")
     var selected: Array = _panel._cfg.perks.duplicate()
     for style: String in CombatStyle.STYLES:
@@ -84,6 +84,14 @@ func run() -> void:
     _panel._select_map("cargo")
     check(String(_panel._cfg.map) == "cargo" and String(_panel._cfg.mode) == "tdm",
         "leaving freight returns to a respawn mode")
+    _panel._select_mode("ffa")
+    check(String(_panel._cfg.mode) == "ffa" and String(_panel._cfg.map) == "motel",
+        "ffa selects the motel ring arena")
+    check(_panel._start_button.text == "开 始 个 人 战" and _panel._mode_note.text.contains("十人混战"),
+        "ffa start button and note name the free-for-all")
+    _panel._select_map("depot")
+    check(String(_panel._cfg.map) == "depot" and String(_panel._cfg.mode) == "tdm",
+        "leaving motel returns ffa to a respawn mode")
     _panel._perk_buttons[0].pressed.emit()
     check(_panel._cfg.perks != selected, "mobile perk button changes selection")
     selected = _panel._cfg.perks.duplicate()

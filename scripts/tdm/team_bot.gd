@@ -130,11 +130,25 @@ func _visual_family() -> String:
     return "m870" if kind == "shotgun" else ("vk9" if kind == "smg" else "ak")
 
 
+## 个人战（FFA）：没有队伍，按 slot 给十个可分辨的独立配色（玩家不在 bot 表里）。
+const FFA_COLORS: Array[Color] = [
+    Color(0.08, 0.35, 0.65), Color(0.78, 0.22, 0.08), Color(0.18, 0.55, 0.25),
+    Color(0.62, 0.48, 0.12), Color(0.45, 0.20, 0.60), Color(0.15, 0.55, 0.60),
+    Color(0.70, 0.30, 0.45), Color(0.40, 0.45, 0.50), Color(0.55, 0.60, 0.20),
+    Color(0.30, 0.30, 0.75),
+]
+
+
+func _ffa_mode() -> bool:
+    return match_controller.rules != null and match_controller.rules.mode == "ffa"
+
+
 func _build_visual() -> void:
     _visual = TeamRig.new()
     _visual.name = "Rig"
     add_child(_visual)
-    var color := Color(0.08, 0.35, 0.65) if team_id == 0 else Color(0.78, 0.22, 0.08)
+    var color := FFA_COLORS[slot_id % FFA_COLORS.size()] if _ffa_mode() \
+        else (Color(0.08, 0.35, 0.65) if team_id == 0 else Color(0.78, 0.22, 0.08))
     _visual.build({
         "cloth": CharacterMaterials.fabric(color),
         "skin": Effects.mat(Color(0.55, 0.42, 0.34)),
@@ -160,13 +174,14 @@ func _build_visual() -> void:
     _visual.set_pose_named("aim")
     _visual.aim_weight = 1.0
     _visual.update(1.0 / 60.0, 0.0)
-    if team_id == 0:
+    # 团队玩法只给蓝队（友军）挂名牌；FFA 全员挂——十个独立对手要能认出谁是谁。
+    if team_id == 0 or _ffa_mode():
         var tag := Label3D.new()
         tag.text = str(match_controller.roster[slot_id].name)
         tag.font_size = 32
         tag.pixel_size = 0.006
         tag.position.y = 2.12
-        tag.modulate = Color(0.35, 0.76, 1.0)
+        tag.modulate = Color(0.35, 0.76, 1.0) if team_id == 0 else color.lightened(0.35)
         tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
         tag.no_depth_test = false
         add_child(tag)

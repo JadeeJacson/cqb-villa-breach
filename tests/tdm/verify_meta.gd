@@ -66,6 +66,11 @@ func _check_settings() -> void:
     var demolition: Dictionary = TdmSettings.validated({"map": "cargo", "mode": "demolition"})
     check(String(demolition.mode) == "demolition" and String(demolition.map) == "freight",
         "demolition always validates onto the dual-site map")
+    var ffa: Dictionary = TdmSettings.validated({"map": "cargo", "mode": "ffa"})
+    check(String(ffa.mode) == "ffa" and String(ffa.map) == "motel",
+        "ffa always validates onto the motel ring arena")
+    check(String(TdmSettings.MODES[-1]) == "ffa" and TdmSettings.MODES.size() == 6,
+        "mode catalog exposes six modes including ffa")
     TdmSettings.request_training()
     check(TdmSettings.training_requested and TdmSettings.consume_training_request() \
         and not TdmSettings.training_requested, "training request is consumed once")

@@ -2,6 +2,8 @@ extends Node3D
 
 @export var combat_style := "mobile"
 @export var match_map := "cargo"
+## 玩法注入（2026-12-04）：空 = 走 TdmSettings 默认（tdm）；场景可覆写（如 ffa）。
+@export var match_mode := ""
 ## 场地半宽边界（x, z）：cargo 甲板 28×56 → 半宽 (14, 28)，容量外还有舷墙缓冲；
 ## freight 堆场 40×44 → 半宽 (20, 22)。别的小图各自在场景里覆写。
 @export var match_bounds := Vector2(14.0, 28.0)
@@ -10,6 +12,7 @@ var failed := 0
 var frame_ms: Array[float] = []
 var game: Node3D
 var shots := [0, 0]
+var ffa := false
 var travelled := {}
 var previous_shots := {}
 var previous_distance := {}
@@ -59,7 +62,9 @@ func sample() -> void:
             continue
         var id: int = actor.get_instance_id()
         var count: int = actor.shots_fired
-        shots[int(row.team)] += count - int(previous_shots.get(id, 0))
+        # FFA team=slot（0..9）：shots 仍是两桶聚合（slot<5 / ≥5），只作交火证据。
+        var bucket := int(row.slot) / 5 if ffa else int(row.team)
+        shots[bucket] += count - int(previous_shots.get(id, 0))
         previous_shots[id] = count
         if count > 0:
             bot_shooters[row.slot] = true
@@ -75,6 +80,8 @@ func run() -> void:
     game = load("res://scenes/tdm/match.tscn").instantiate()
     # 对局配置走注入（45s 测试局）：match 先从 TdmSettings 落默认，注入键再覆盖。
     game.config = {"time_limit": 45, "kill_limit": 100, "map": match_map, "style": combat_style}
+    if not match_mode.is_empty():
+        game.config.mode = match_mode
     get_tree().root.add_child(game)
     get_tree().current_scene = game
     var began := Time.get_ticks_msec()
@@ -84,6 +91,7 @@ func run() -> void:
     if game.phase != "running":
         complete()
         return
+    ffa = game.rules != null and game.rules.mode == "ffa"
     await capture("01-player-spawn")
     game.hud.set_scoreboard(true)
     await capture("02-scoreboard")
@@ -97,6 +105,8 @@ func run() -> void:
     var movement_checked := false
     var movement_origin := Vector3.ZERO
     var movement_actor: Player
+    var movement_walked := 0.0
+    var movement_last_pos := Vector3.ZERO
     var started := Time.get_ticks_msec()
     while game.phase == "running" and Time.get_ticks_msec() - started < 150000:
         await get_tree().physics_frame
@@ -104,15 +114,32 @@ func run() -> void:
         if game.remaining < 42.0 and game.remaining > 34.0:
             saw_absence = saw_absence or game.player.is_dead
             absent_shots = shots[0] + shots[1]
+        # 移动窗口等玩家真的活着再开（FFA 十人互敌烈度高，固定时刻可能仍在重生倒计时）。
+        # FFA 下 1.5s 窗口内可能被打死/重生换位：改为「按住期间累计真实位移 >0.3m」，
+        # 每帧采样存活时的位移增量，达标即过；死亡只暂停累计，不清零已走的路。
         if game.remaining < 29.0 and not movement_started and not game.player.is_dead:
             movement_started = true
             movement_actor = game.player
             movement_origin = game.player.global_position
+            movement_last_pos = game.player.global_position
+            movement_walked = 0.0
             Input.action_press("move_forward")
-        if game.remaining < 27.5 and movement_started and not movement_checked:
-            movement_checked = true
-            Input.action_release("move_forward")
-            check(is_instance_valid(movement_actor) and movement_actor.global_position.distance_to(movement_origin) > 0.3, "real player movement responds to input")
+        if movement_started and not movement_checked:
+            if game.player.is_dead:
+                Input.action_release("move_forward")
+                movement_started = false
+            else:
+                if is_instance_valid(movement_actor) and movement_actor.get_instance_id() == game.player.get_instance_id():
+                    movement_walked += game.player.global_position.distance_to(movement_last_pos)
+                movement_last_pos = game.player.global_position
+                if movement_walked > 0.3:
+                    movement_checked = true
+                    Input.action_release("move_forward")
+                    check(true, "real player movement responds to input")
+                elif game.remaining < 24.0:
+                    movement_checked = true
+                    Input.action_release("move_forward")
+                    check(false, "real player movement responds to input")
         if game.remaining < 22.0 and not capture_combat:
             capture_combat = true
             game.overview.make_current()
@@ -126,8 +153,16 @@ func run() -> void:
     check(game.roster[0].deaths >= 1 and is_instance_valid(game.player), "player returns from respawn")
     check(shots[0] > 0, "blue AI engages")
     check(shots[1] > 0, "orange AI engages")
-    check(game.scores[0] > 0, "blue team earns real kills")
-    check(game.scores[1] > 0, "orange team earns real kills")
+    if ffa:
+        # FFA：scores 按人（10 桶）；交火证据＝至少两个不同参战者拿到击杀。
+        var scorers := 0
+        for s in game.scores:
+            if s > 0:
+                scorers += 1
+        check(scorers >= 2, "ffa multiple combatants earn real kills")
+    else:
+        check(game.scores[0] > 0, "blue team earns real kills")
+        check(game.scores[1] > 0, "orange team earns real kills")
     check(bot_shooters.size() >= 5, "multiple bots take part rather than one duel")
     for slot in range(1, 10):
         check(float(travelled.get(slot, 0.0)) > 3.0, "bot leaves spawn " + str(slot))
