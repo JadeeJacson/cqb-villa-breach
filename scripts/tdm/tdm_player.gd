@@ -219,10 +219,19 @@ func _throw_noise_lure() -> void:
     pass
 
 
+## 5v5 门交互（2026-12-04 制作人口径）：按 F 直接开到底 / 直接关上，不走主线的
+## 开缝—抓门推拉—松手关门三段式。爆破的按住 F 安包/拆包优先（先判炸弹），
+## 门摆向仍按来人现场算，所以两侧都能开。锁门由 match 建图后统一解锁。
 func _on_interact_pressed() -> void:
     if match_controller.rules.mode == "demolition" and match_controller.try_bomb_interact(slot_id):
         return
-    pass
+    var door := _door_aimed()
+    if door == null:
+        return
+    if door.is_open:
+        door.close_door()
+    else:
+        door.swing_open(cam.global_position)
 
 
 func _on_interact_released() -> void:
@@ -237,6 +246,10 @@ func _command_buddy(_what: int) -> void:
 func _update_interact_text() -> void:
     if match_controller.rules.mode == "demolition":
         current_interact_text = match_controller.bomb_prompt(slot_id)
+        return
+    var door := _door_aimed()
+    if door != null:
+        current_interact_text = "按 F 关门" if door.is_open else "按 F 开门"
         return
     current_interact_text = ""
 

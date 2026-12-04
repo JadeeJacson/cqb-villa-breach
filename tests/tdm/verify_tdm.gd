@@ -307,7 +307,71 @@ func run() -> void:
     # 由独立断言在 match 初始化路径覆盖；这里验证同帧注入不再改变现有 delay）。
     check(game.respawn_delay >= 1.0, "respawn delay stays bounded with perks")
     print("TDM_SCORE_BEFORE_END_TEST ", stale_score)
+    game.free()
+    await wait_frames(2)
+    await _check_door_interaction()
     complete()
+
+
+## 门交互契约（5v5 按 F 直接开关）：真建 depot（有门），冻结树后把玩家摆到
+## 一扇能瞄准的门前的走廊侧，走真实 F 回调验「关→开→关」与 HUD 提示。
+## 反证：原版 _on_interact_pressed 只处理爆破，门分支被吞 → 本段在修复前必红。
+func _check_door_interaction() -> void:
+    var door_game: Node3D = load("res://scenes/tdm/match.tscn").instantiate()
+    door_game.config = {"map": "depot", "mode": "tdm", "kill_limit": 100, "time_limit": 600}
+    get_tree().root.add_child(door_game)
+    get_tree().current_scene = door_game
+    var began := Time.get_ticks_msec()
+    while door_game.phase == "loading" and Time.get_ticks_msec() - began < 60000:
+        await get_tree().process_frame
+    check(door_game.phase == "running", "door fixture match starts on depot")
+    if door_game.phase != "running":
+        door_game.free()
+        return
+    door_game.combatants.process_mode = Node.PROCESS_MODE_PAUSABLE
+    get_tree().paused = true
+    door_game.set_physics_process(false)
+    var doors: Array[Node] = get_tree().get_nodes_in_group("doors")
+    check(doors.size() > 0, "depot arena has doors")
+    var all_unlocked := true
+    for n in doors:
+        if n is Door and n.locked:
+            all_unlocked = false
+    check(all_unlocked, "arena doors are unlocked for F toggle")
+    var target: Door = null
+    for n in doors:
+        var d := n as Door
+        if d == null:
+            continue
+        var center := d.opening_center()
+        var from := center + d.global_transform.basis.z * 1.3
+        door_game.player.position = Vector3(from.x, d.global_position.y, from.z)
+        door_game.player.cam.look_at(center, Vector3.UP)
+        if door_game.player._door_aimed() == d:
+            target = d
+            break
+    check(target != null, "player can aim at an arena door")
+    if target == null:
+        get_tree().paused = false
+        door_game.free()
+        return
+    door_game.player._update_interact_text()
+    check(door_game.player.current_interact_text.contains("F"), "door prompt teaches F")
+    check(String(door_game.get_snapshot().interaction_text).contains("F"), "snapshot exposes door prompt")
+    check(target.is_closed(), "door starts closed")
+    door_game.player._on_interact_pressed()
+    for step in 12:
+        target._physics_process(0.05)
+    check(target.is_open, "F opens the door fully")
+    door_game.player._update_interact_text()
+    check(door_game.player.current_interact_text.contains("关"), "open door prompt offers close")
+    door_game.player._on_interact_pressed()
+    for step in 12:
+        target._physics_process(0.05)
+    check(target.is_closed(), "F closes the door again")
+    get_tree().paused = false
+    door_game.free()
+    await wait_frames(2)
 
 
 func complete() -> void:

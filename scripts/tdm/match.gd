@@ -125,6 +125,7 @@ func _ready() -> void:
         return
     overview.transform = map.overview_transform()
     GraphicsSettings.apply_scene(self)
+    _unlock_arena_doors()
     for slot in 10:
         roster.append({"slot": slot, "name": NAMES[slot], "team": 0 if slot < 5 else 1,
             "kills": 0, "deaths": 0, "player": slot == 0, "actor": null, "respawn": 0.0})
@@ -281,6 +282,14 @@ func _spawn(slot: int) -> bool:
             spectate.queue_free()
             spectate = null
     return true
+
+
+## 5v5 门交互（2026-12-04）：竞技场按 F 直接开关门，锁门没有破门玩法承接，
+## 建图后统一解锁（TDM 独立建图实例，不影响主线/经典地图的锁门与破门课）。
+func _unlock_arena_doors() -> void:
+    for n in get_tree().get_nodes_in_group("doors"):
+        if n is Door:
+            n.locked = false
 
 
 func locked_gun(lock: String) -> String:
@@ -973,7 +982,9 @@ func get_snapshot() -> Dictionary:
     var limit_value := int(rules.rounds_to_win) if demolition else score_limit
     var bomb: Dictionary = rules.snapshot() if demolition else {}
     var role: String = rules.role_label(int(roster[0].team)) if demolition else ""
-    var interaction_text := bomb_prompt(0) if demolition else ""
+    # 非爆破模式透出玩家自己的交互提示（门开关）；爆破仍走 bomb_prompt 的进度文案。
+    var interaction_text := bomb_prompt(0) if demolition \
+        else (player.current_interact_text if is_instance_valid(player) else "")
     var spectate_name := ""
     if camera_mode == "spectate" and _spectate_slot >= 0:
         spectate_name = String(roster[_spectate_slot].name)
