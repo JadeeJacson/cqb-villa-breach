@@ -149,6 +149,35 @@ P0 全部可并行 ──→ P1 模式族（规则层）──→ P2 连杀/特�
 | 性能 | RTX 4060 Laptop / 1280×720 / 1325 帧：平均 128.82 FPS、p99 44.34ms、最坏 149.28ms | 长时实战与各画质档 |
 | 出包 | Windows x86_64 内嵌 PCK 已导出（316,515,480 字节，SHA256 已入 manifest）；隔离存档启动退出码 0、0 引擎错误 | 冷启动、完整首局、存档重进 |
 
+## 7. 状态补记（2026-12-04）
+
+- **5v5 门交互修复 + 按 F 直接开关**（提交 `4f6e506a`）：根因是 `tdm_player.gd` 重写
+  `_on_interact_pressed`/`_update_interact_text` 时只迁了爆破逻辑，门分支被整体吞掉
+  （非爆破按 F 无动作、无提示）。现按 F 直接开到底/直接关上（`swing_open(cam)`/`close_door`，
+  两侧可开），建图后 `_unlock_arena_doors` 统一解锁（depot 1 锁 / 老 motel 7 锁不再挡 F），
+  HUD 快照透出「按 F 开门/关门」。爆破安包/拆包优先不变；主线 `door.gd`/`player.gd` 零改动。
+  `verify_tdm` 新增门交互契约段（先红后绿：原版 5 条红 → 修复后 225/0）。
+- **旅馆槽位换双环旅馆新图**（提交 `5bac7cee`）：竞技场 motel 从老夜栖旅舍（`motel_builder`）
+  换成主线正位新图（`motel_ring/mission_builder` 生产线复用，新增 `tdm/motel_ring_map.gd`）。
+  map key 保持 `motel`（旧存档/生涯分图账兼容），display_name 改「双环旅馆」；老适配器
+  `motel_map.gd` 原样保留可单文件回退。出生带=南前场/北外廊，三航路穿西廊/大堂/东廊，
+  硬点=庭院/大堂/东休息厅；可破坏散件摆点同步换图。主线建造器/关卡数据零改动。
+- **个人战 FFA（WIP 试水，固定双环旅馆）**：第六种玩法。十人各为一队（team=slot，
+  opponents/免伤/索敌零改动即全员互敌），scores 扩为按人，击杀计个人分，率先达标或
+  时限最高分者胜（并列＝平局，winner=夺魁 slot，生涯 winner==0 语义不变）。
+  HUD：本人+全场最高比分、十人排名榜、夺魁结算；连杀奖励 FFA 只惠及玩家（空投不补 bot、
+  炮击/侦察覆盖除玩家外全员）；bot 独立配色+全员名牌。设置层仿爆破→freight 做
+  ffa→motel 双向绑定；生涯 mode_matches/mode_wins 开放字典自动入账，不改存档格式。
+  **未验证**：实机节奏/平衡、4060 帧率与画面（headless 不替代实机）；试水范围仅新旅馆。
+- **门禁（2026-12-04 本机实测）**：默认六件套 385/0 + TDM 影响面 15 套全绿：
+  tdm 225 / tdm_live 25 / tdm_maps 1301 / tdm_meta 43 / tdm_rules 55 / tdm_style 62 /
+  tdm_classic_live 25 / tdm_freight_live 25 / tdm_motel_live 25（新增）/ tdm_ffa_live 24（新增）/
+  bomb_rules 43 / demolition_live 29 / tdm_bot_weapons 114 / tdm_style_ui 44279 / fps_policy 784。
+  日志 `_scratch/regress/tdm-final-20261204/`；fps_policy 首轮在 21 套连跑负载下 240s 超时
+  （无引擎错误、无失败断言），单独复跑 222.96s 784/0 通过，两次结果均保留。
+- 新增套件注册：`tdm_motel_live` / `tdm_ffa_live`（live_tdm.gd 加 match_mode 注入与
+  FFA 计分/移动窗口口径；移动验证改累计位移，容忍高烈度打断）。
+
 ## 5. 状态补记（2026-11-17）
 
 - **P2-1 连杀奖励三档**：已落地（`8db0eaba`），本文上方仍保留原始规划表，状态以本补记为准。
