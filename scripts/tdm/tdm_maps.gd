@@ -6,13 +6,14 @@ extends RefCounted
 ##   overview_transform() -> Transform3D          # 观战相机位
 ##   nav: NavigationRegion3D
 ## 地图实现：cargo（运输船，原创）/ depot（北仓重置生产线原图复用）/
-## motel（夜栖旅舍 motel_builder 原图复用）/ freight（原创港区堆场，含双包点与破坏切片）。
+## motel（双环旅馆 motel_ring 生产线原图复用，2026-12-04 换图；老夜栖旅舍适配器
+## 保留在 motel_map.gd 供回退）/ freight（原创港区堆场，含双包点与破坏切片）。
 ## 复用图只加出生池/航路，几何/贴图/光照/导航零改动。
 ## catalog() 是设置面板与文案的唯一真值；display_name 同源。
 
 const CargoMap = preload("res://scripts/tdm/cargo_map.gd")
 const DepotMap = preload("res://scripts/tdm/depot_map.gd")
-const MotelMap = preload("res://scripts/tdm/motel_map.gd")
+const MotelRingMap = preload("res://scripts/tdm/motel_ring_map.gd")
 const FreightMap = preload("res://scripts/tdm/freight_map.gd")
 
 
@@ -20,7 +21,7 @@ static func catalog() -> Array:
     return [
         {"id": "cargo", "name": "运输船", "blurb": "原创近海支线货轮「MERIDIAN / 07」· 甲板集装箱丛林 · 快节奏"},
         {"id": "depot", "name": "北仓", "blurb": "北仓货运站生产线原图 · 库房大院 · 中距交火"},
-        {"id": "motel", "name": "夜栖旅舍", "blurb": "公路旅舍生产线原图 · 院落客房 · 贴脸 CQB"},
+        {"id": "motel", "name": "双环旅馆", "blurb": "双环围合旅馆生产线原图 · 客房回廊+中央庭院 · 两层贴脸 CQB"},
         {"id": "freight", "name": "货运中转场", "blurb": "原创港区堆场「PORT / 12」· 黄昏门机廊柱 · 宽走廊滑铲线 · 普通爆破双包点同图"},
     ]
 
@@ -37,7 +38,7 @@ static func build(map_id: String) -> Node3D:
         "depot":
             return DepotMap.new()
         "motel":
-            return MotelMap.new()
+            return MotelRingMap.new()
         "freight":
             return FreightMap.new()
         _:

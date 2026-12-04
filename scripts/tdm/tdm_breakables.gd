@@ -39,12 +39,13 @@ const SPOTS := {
         ["crate", Vector3(12.4, 0, -6.2)], ["carton", Vector3(4.2, 0, 2.2)],
         ["barrel", Vector3(-16.2, 0, 16.2)], ["crate", Vector3(12.2, 0, 16.2)],
     ],
+    # 双环旅馆（2026-12-04 换图）：庭院四角 / 东西外廊 / 大堂南墙 / 前场南缘。
     "motel": [
-        ["crate", Vector3(-11.5, 0, -1.2)], ["carton", Vector3(-10.6, 0, -1.9)],
-        ["barrel", Vector3(8.2, 0, -3.2)], ["crate", Vector3(7.3, 0, -3.9)],
-        ["carton", Vector3(-15.2, 0, 2.2)], ["barrel", Vector3(-5.2, 0, -8.2)],
-        ["crate", Vector3(2.2, 0, 2.2)], ["carton", Vector3(-2.2, 0, 6.2)],
-        ["barrel", Vector3(9.2, 0, 2.2)], ["crate", Vector3(-8.2, 0, 6.2)],
+        ["crate", Vector3(-7.2, 0, -4.2)], ["carton", Vector3(-6.3, 0, -4.5)],
+        ["barrel", Vector3(7.2, 0, 4.2)], ["crate", Vector3(6.3, 0, 4.5)],
+        ["carton", Vector3(-17.2, 0, 8.0)], ["barrel", Vector3(17.2, 0, -8.0)],
+        ["crate", Vector3(-4.5, 0, 12.2)], ["carton", Vector3(5.0, 0, 12.2)],
+        ["barrel", Vector3(-12.0, 0, 20.2)], ["crate", Vector3(12.0, 0, 20.2)],
     ],
     "freight": [
         ["crate", Vector3(-6.4, 0, 6.4)], ["carton", Vector3(-5.6, 0, 5.7)],
