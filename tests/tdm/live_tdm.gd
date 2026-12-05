@@ -92,6 +92,35 @@ func run() -> void:
         complete()
         return
     ffa = game.rules != null and game.rules.mode == "ffa"
+    if ffa:
+        # 出生优化契约（2026-12-05）：开局全员散布在核心区（|x|≤16,|z|≤13，
+        # 即庭院/客房/大堂/休息厅），两两 ≥2m，且 ≥8 人离最近敌人 ≥4m。
+        var born: Array[Vector3] = []
+        for row: Dictionary in game.roster:
+            var actor: Node3D = row.actor
+            if is_instance_valid(actor) and not actor.is_dead:
+                born.append(actor.global_position)
+        check(born.size() == 10, "ffa all ten spawn alive")
+        var in_core := true
+        for p in born:
+            if absf(p.x) > 16.0 or absf(p.z) > 13.0:
+                in_core = false
+        check(in_core, "ffa opening positions stay inside the core (court/rooms/lobby)")
+        var too_close := 0
+        var spread_ok := 0
+        for i in born.size():
+            var nearest := 100.0
+            for j in born.size():
+                if i == j:
+                    continue
+                var d: float = born[i].distance_to(born[j])
+                nearest = minf(nearest, d)
+            if nearest < 2.0:
+                too_close += 1
+            if nearest >= 4.0:
+                spread_ok += 1
+        check(too_close == 0, "ffa no two open within 2m")
+        check(spread_ok >= 8, "ffa most combatants open >=4m from nearest enemy")
     await capture("01-player-spawn")
     game.hud.set_scoreboard(true)
     await capture("02-scoreboard")

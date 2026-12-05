@@ -67,6 +67,33 @@ func run() -> void:
             for a in list.size():
                 for b in range(a + 1, list.size()):
                     check(list[a].distance_to(list[b]) >= 1.0, map_id + " spawns not packed")
+        # 个人战专属池（双环旅馆适配器提供）：≥10 个候选、全部贴导航、落在核心区
+        # （|x|≤16 且 |z|≤13：庭院/一层客房/大堂/东休息厅，不含两端边缘带）、彼此 ≥2m。
+        if game.has_method("ffa_spawn_points"):
+            var ffa_points: Array = game.ffa_spawn_points()
+            check(ffa_points.size() >= 10,
+                map_id + " ffa spawn pool >=10 (got " + str(ffa_points.size()) + ")")
+            var in_core := true
+            var on_nav := true
+            for point: Vector3 in ffa_points:
+                var snap := NavigationServer3D.map_get_closest_point(rid, point)
+                if Vector2(snap.x - point.x, snap.z - point.z).length() >= 0.3:
+                    on_nav = false
+                if absf(point.x) > 16.0 or absf(point.z) > 13.0:
+                    in_core = false
+            check(on_nav, map_id + " ffa pool all on navigable floor")
+            check(in_core, map_id + " ffa pool stays in the core (court/rooms/lobby/lounge)")
+            var packed := false
+            for a in ffa_points.size():
+                for b in range(a + 1, ffa_points.size()):
+                    if ffa_points[a].distance_to(ffa_points[b]) < 2.0:
+                        packed = true
+            check(not packed, map_id + " ffa spawns not packed (<2m)")
+            var far := 0
+            for point: Vector3 in ffa_points:
+                if point.distance_to(Vector3(0, 0, 0)) <= 13.0:
+                    far += 1
+            check(far >= ffa_points.size() * 0.5, map_id + " ffa pool centered on the courtyard")
         var over: Transform3D = game.overview_transform()
         check(over.origin.y > 8.0, map_id + " overview above the field")
         var zones: Array = game.hardpoint_points()

@@ -27,7 +27,27 @@ const LANES: Array = [
     [Vector3(12, 0, 18), Vector3(17.2, 0, 12), Vector3(17.2, 0, 0), Vector3(17.2, 0, -12), Vector3(8, 0, -14.2)],
 ]
 
+## 个人战（FFA）出生池（2026-12-05 制作人口径）：十人不再从两端边缘带开局，
+## 而是散布进「中央庭院 + 一层客房 + 大堂 + 东休息厅」核心区。坐标取自关卡蓝图
+## 房间边界（data/levels/motel_ring/motel.level.json，bounds=[x0,x1,z0,z1]），
+## 每边内缩约 1.1m 避开墙体与门框；采样后再过「能否沿导航走到庭院」连通性关，
+## 防止把人生成在被家具封死的孤格里。只用 1F（导航主战场在首层，2F 留给战术机动）。
+const FFA_SPAWN_ZONES := [
+    {"id": "court", "x0": -6.9, "x1": 6.9, "z0": -3.9, "z1": 3.9},
+    {"id": "lobby", "x0": -4.9, "x1": 1.3, "z0": 8.5, "z1": 11.9},
+    {"id": "lounge_e", "x0": 11.5, "x1": 14.9, "z0": -1.4, "z1": 1.4},
+    {"id": "f1.n1", "x0": -9.3, "x1": -6.3, "z0": -9.7, "z1": -8.5},
+    {"id": "f1.n2", "x0": -4.1, "x1": -1.1, "z0": -9.7, "z1": -8.5},
+    {"id": "f1.n3", "x0": 3.5, "x1": 6.1, "z0": -9.7, "z1": -8.5},
+    {"id": "f1.w1", "x0": -12.7, "x1": -11.5, "z0": 2.5, "z1": 6.3},
+    {"id": "f1.e1", "x0": 11.5, "x1": 12.7, "z0": -6.3, "z1": -3.6},
+    {"id": "f1.e2", "x0": 11.5, "x1": 12.7, "z0": 3.6, "z1": 6.3},
+]
+## 连通性锚点＝中央庭院硬点位：每个候选都必须能沿导航走到这里。
+const FFA_ANCHOR := Vector3(-3.2, 0, 0)
+
 var nav: NavigationRegion3D
+var _ffa_pool: Array[Vector3] = []
 
 
 func initialize() -> Dictionary:
@@ -49,6 +69,32 @@ func initialize() -> Dictionary:
 func spawn_points(team: int) -> Array[Vector3]:
     return TdmMaps.sample_zone(nav, SPAWN_ZONES[team if team >= 0 and team < SPAWN_ZONES.size() else 0],
         1.2, 0.4, 2.2)
+
+
+## 个人战出生池（契约：match.choose_spawn 在 ffa 下改取这里）。九个核心区别名采样
+## → 逐点验「能沿导航走到中央庭院」，走不到的（被家具封死的孤格）丢掉；跨区再做
+## 2.0m 去重，保证十个参战者既有得挑、又不会挤在同一间房。结果缓存（图不变则池不变）。
+func ffa_spawn_points() -> Array[Vector3]:
+    if not _ffa_pool.is_empty():
+        return _ffa_pool
+    var out: Array[Vector3] = []
+    if nav == null or nav.get_navigation_map() == RID():
+        return out
+    var rid: RID = nav.get_navigation_map()
+    for zone: Dictionary in FFA_SPAWN_ZONES:
+        for point: Vector3 in TdmMaps.sample_zone(nav, zone, 1.1, 0.4, 1.6):
+            var path := NavigationServer3D.map_get_path(rid, point, FFA_ANCHOR, true)
+            if path.size() < 2 or path[-1].distance_to(FFA_ANCHOR) > 1.2:
+                continue
+            var clear := true
+            for kept: Vector3 in out:
+                if kept.distance_to(point) < 2.0:
+                    clear = false
+                    break
+            if clear:
+                out.append(point)
+    _ffa_pool = out
+    return out
 
 
 func route_points(team: int, lane: int) -> Array[Vector3]:

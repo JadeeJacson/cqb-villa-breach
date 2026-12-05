@@ -261,8 +261,8 @@ func resume_match() -> void:
 
 func _spawn(slot: int) -> bool:
     var row := roster[slot]
-    # FFA：team=slot，出生带只有两个——按 slot 奇偶轮换池，离所有敌人远者胜。
-    var point := choose_spawn(int(row.team) % 2 if rules != null and rules.mode == "ffa" else int(row.team))
+    # FFA：team=slot 全员互敌；核心区散布与间距由 choose_spawn 的 FFA 池口径处理。
+    var point := choose_spawn(int(row.team))
     if not point.is_finite():
         return false
     var old = row.actor
@@ -536,10 +536,19 @@ func apply_player_perks() -> void:
             w.mags.append(w.data.mag_size)
 
 
+## 个人战（2026-12-05 制作人口径）：出生点离任何敌人至少这么远才「合格」；
+## 核心区挤不下时退而求其次，取全员中离敌最远的候选。
+const FFA_MIN_ENEMY_DIST := 6.0
+
+
 func choose_spawn(team: int) -> Vector3:
+    # FFA 池由地图适配器提供（双环旅馆核心区）；没有专属池的图回退团队带。
+    var ffa: bool = rules != null and rules.mode == "ffa"
+    var pool: Array = map.ffa_spawn_points() if ffa and map.has_method("ffa_spawn_points") \
+        else map.spawn_points(team)
     var best := Vector3.INF
     var best_score := -INF
-    for candidate: Vector3 in map.spawn_points(team):
+    for candidate: Vector3 in pool:
         if not spawn_clear(candidate):
             continue
         var score := _rng.randf_range(0.0, 2.0)
@@ -551,7 +560,12 @@ func choose_spawn(team: int) -> Vector3:
                 other.global_position + Vector3.UP * 1.2, 1)
             if get_world_3d().direct_space_state.intersect_ray(query).is_empty():
                 visible_enemies += 1
-        score += nearest - float(visible_enemies) * 60.0
+        if ffa:
+            # 混战开局要「散」：间距达标者绝对优先，其次离敌群远、被看到少。
+            score += nearest - float(visible_enemies) * 12.0 \
+                + (1000.0 if nearest >= FFA_MIN_ENEMY_DIST else 0.0)
+        else:
+            score += nearest - float(visible_enemies) * 60.0
         if score > best_score:
             best = candidate
             best_score = score
