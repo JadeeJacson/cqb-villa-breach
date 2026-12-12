@@ -75,20 +75,23 @@ static func apply(from: Node3D, pos: Vector3, spec: Dictionary, instigator: Node
 			var exposure := _exposure(space, pos, buddy)
 			if exposure > 0.0:
 				buddy.take_damage((p_peak * (1.0 - d / p_radius) + p_floor) * exposure, false, pos, attacker, "grenade")
-	# TDM 交战者（独立对战）：玩家曲线，结算走各自对局的 damage_actor——
-	# 友军免疫/坚韧特长/出生保护/击杀账全在对局规则里，这里只负责把伤害送进去。
+	# TDM 交战者（独立对战）：走**主曲线**（2026-12-08 制作人第 2 条「手榴弹似乎没有伤害」）。
+	# 原来这里用玩家曲线（42 峰值 / 4 底 / 5m 半径）：3 米外只掉 20 点血，再叠上呼吸回血
+	# 等于没炸。主曲线是 95 峰值 / 12 底 / 6.5m —— 与主线敌人吃的完全是同一条。
+	# 结算仍走各自对局的 damage_actor：友军免疫 / 坚韧特长 / 出生保护 / 击杀账全在对局规则里。
+	# 爆破用的 spec 两条曲线逐字相同（180/20/8m），所以这一改不动炸弹口径。
 	# 主游戏不存在 tdm_combatants 组，此段零漂移。
 	for c in tree.get_nodes_in_group("tdm_combatants"):
 		var combatant := c as Node3D
 		if combatant == null or combatant.is_dead:
 			continue
 		var d := combatant.global_position.distance_to(pos)
-		if d >= p_radius:
+		if d >= lethal:
 			continue
 		var exposure := _exposure(space, pos, combatant)
 		if exposure <= 0.0:
 			continue
-		combatant.receive_weapon_hit((p_peak * (1.0 - d / p_radius) + p_floor) * exposure,
+		combatant.receive_weapon_hit((peak * (1.0 - d / lethal) + floor_d) * exposure,
 			false, pos, attacker, "grenade", {"position": pos, "direction": (combatant.global_position - pos).normalized(),
 				"bomb_credit": bool(spec.get("bomb_credit", false)),
 				"credit_slot": int(spec.get("credit_slot", -1))})

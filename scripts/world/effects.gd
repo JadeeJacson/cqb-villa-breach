@@ -453,16 +453,25 @@ static func explosion(pos: Vector3, is_flash: bool) -> void:
     var root := _root()
     if root == null:
         return
-    # 火球 / 闪体
+    # 火球 / 闪体。**独立材质**（不用 mat() 的缓存）：这颗球要淡出，
+    # 改缓存材质会把别的爆炸一起变成透明的。
     var ball := MeshInstance3D.new()
     var sph := SphereMesh.new()
     sph.radius = 0.3
     sph.height = 0.6
     ball.mesh = sph
+    var ball_mat := StandardMaterial3D.new()
+    ball_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    ball_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    ball_mat.emission_enabled = true
     if is_flash:
-        ball.material_override = mat(Color(1, 1, 1), Color(8, 8, 7), 0.2)
+        ball_mat.albedo_color = Color(1, 1, 1)
+        ball_mat.emission = Color(8, 8, 7)
     else:
-        ball.material_override = mat(Color(1, 0.45, 0.1), Color(3, 1.2, 0.2), 0.4)
+        ball_mat.albedo_color = Color(1, 0.45, 0.1)
+        ball_mat.emission = Color(3, 1.2, 0.2)
+    ball.material_override = ball_mat
+    ball.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     root.add_child(ball)
     ball.global_position = pos
     var light := OmniLight3D.new()
@@ -475,24 +484,186 @@ static func explosion(pos: Vector3, is_flash: bool) -> void:
     var tw := root.create_tween()
     tw.set_parallel(true)
     tw.tween_property(ball, "scale", Vector3.ONE * (2.6 if not is_flash else 1.6), 0.22)
+    # 原来 0.22s 到了直接消失：加上淡出，火球是"收"掉的不是"啪"一下没的。
+    tw.tween_property(ball_mat, "albedo_color:a", 0.0, 0.22)
     tw.tween_property(light, "light_energy", 0.0, 0.3)
     tw.chain().tween_callback(ball.queue_free)
     _free_later(light, 0.35)
-    if not is_flash:
-        # 烟
-        var smoke := MeshInstance3D.new()
-        var s2 := SphereMesh.new()
-        s2.radius = 0.5
-        s2.height = 1.0
-        smoke.mesh = s2
-        smoke.material_override = mat(Color(0.2, 0.2, 0.2), Color(0.05, 0.05, 0.05), 1.0)
-        root.add_child(smoke)
-        smoke.global_position = pos
-        var tw2 := root.create_tween()
-        tw2.set_parallel(true)
-        tw2.tween_property(smoke, "scale", Vector3.ONE * 3.5, 0.9)
-        tw2.tween_property(smoke, "global_position", smoke.global_position + Vector3.UP * 1.2, 0.9)
-        tw2.chain().tween_callback(smoke.queue_free)
+    if is_flash:
+        return
+    # 破片雷的四件套（2026-12-08 制作人第 6 条，对所有模式生效）：
+    # 火星 / 冲击波环 / 烟 / 焦痕。闪光弹只有上面那团白光，不加这些。
+    _explosion_sparks(root, pos)
+    _explosion_ring(root, pos)
+    _explosion_smoke(root, pos)
+    _explosion_scorch(root, pos)
+
+
+## 火星 / 破片：向四面八方喷一批发光小条，带重力落回地上。CPUParticles3D 不吃着色器
+## 编译（兼容渲染器与 headless 都稳），一次性爆开后自己收。
+static func _explosion_sparks(root: Node3D, pos: Vector3) -> void:
+    var p := CPUParticles3D.new()
+    p.one_shot = true
+    p.emitting = false
+    p.amount = 28
+    p.lifetime = 0.55
+    p.explosiveness = 0.95
+    p.direction = Vector3.UP
+    p.spread = 180.0
+    p.initial_velocity_min = 5.0
+    p.initial_velocity_max = 13.0
+    p.gravity = Vector3(0, -14.0, 0)
+    p.scale_amount_min = 0.4
+    p.scale_amount_max = 1.0
+    var strip := BoxMesh.new()
+    strip.size = Vector3(0.035, 0.035, 0.12)
+    p.mesh = strip
+    var m := StandardMaterial3D.new()
+    m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    m.albedo_color = Color(1.0, 0.72, 0.28)
+    m.emission_enabled = true
+    m.emission = Color(4.0, 2.2, 0.6)
+    p.material_override = m
+    p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    root.add_child(p)
+    p.global_position = pos
+    p.emitting = true
+    _free_later(p, 1.2)
+
+
+## 冲击波环：贴地一圈快速扩开的亮环，0.3s 内淡掉。环要细、要淡 —— 粗了就是一张盘子。
+static func _explosion_ring(root: Node3D, pos: Vector3) -> void:
+    var ring := MeshInstance3D.new()
+    var torus := TorusMesh.new()
+    torus.inner_radius = 0.93
+    torus.outer_radius = 1.0
+    torus.rings = 40
+    torus.ring_segments = 6
+    ring.mesh = torus
+    var m := StandardMaterial3D.new()
+    m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    m.cull_mode = BaseMaterial3D.CULL_DISABLED
+    m.albedo_color = Color(1.0, 0.88, 0.68, 0.38)
+    ring.material_override = m
+    ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    root.add_child(ring)
+    ring.global_position = pos + Vector3.UP * 0.12
+    ring.scale = Vector3(0.4, 0.4, 0.4)
+    var tw := root.create_tween()
+    tw.set_parallel(true)
+    tw.tween_property(ring, "scale", Vector3(5.5, 0.3, 5.5), 0.3) \
+        .set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    tw.tween_property(m, "albedo_color:a", 0.0, 0.3)
+    tw.chain().tween_callback(ring.queue_free)
+
+
+## 烟：五团朝天的软片（与枪口余烟同一张径向渐变贴图 + 逐实例 transparency），
+## 原来那颗不透明的黑球是"几何方块"，改成会散会淡的烟。
+static func _explosion_smoke(root: Node3D, pos: Vector3) -> void:
+    for k in 5:
+        var puff := MeshInstance3D.new()
+        var quad := QuadMesh.new()
+        quad.size = Vector2(1.6, 1.6)
+        puff.mesh = quad
+        puff.material_override = _blast_smoke_material()
+        puff.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        root.add_child(puff)
+        var ang := float(k) * 1.2566
+        puff.global_position = pos + Vector3(cos(ang) * 0.35, 0.3 + 0.25 * float(k), sin(ang) * 0.35)
+        puff.scale = Vector3.ONE * (0.7 + 0.15 * float(k))
+        puff.transparency = 0.1
+        var tw := root.create_tween()
+        tw.set_parallel(true)
+        tw.tween_property(puff, "scale", Vector3.ONE * (2.4 + 0.3 * float(k)), 1.4) \
+            .set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+        tw.tween_property(puff, "global_position",
+            puff.global_position + Vector3(cos(ang) * 0.5, 1.5, sin(ang) * 0.5), 1.4)
+        tw.tween_property(puff, "transparency", 1.0, 1.4) \
+            .set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+        tw.chain().tween_callback(puff.queue_free)
+
+
+static var _blast_smoke_mat: StandardMaterial3D = null
+
+## 爆炸烟的软片材质：比枪口余烟那套更黑、更暖（烧过的东西）。
+static func _blast_smoke_material() -> StandardMaterial3D:
+    if _blast_smoke_mat == null:
+        var g := Gradient.new()
+        g.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+        g.colors = PackedColorArray([
+            Color(0.26, 0.24, 0.22, 0.85),
+            Color(0.21, 0.20, 0.19, 0.5),
+            Color(0.18, 0.18, 0.18, 0.0),
+        ])
+        var t := GradientTexture2D.new()
+        t.gradient = g
+        t.fill = GradientTexture2D.FILL_RADIAL
+        t.fill_from = Vector2(0.5, 0.5)
+        t.fill_to = Vector2(0.5, 0.0)
+        t.width = 64
+        t.height = 64
+        _blast_smoke_mat = StandardMaterial3D.new()
+        _blast_smoke_mat.albedo_texture = t
+        _blast_smoke_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+        _blast_smoke_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+        _blast_smoke_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+    return _blast_smoke_mat
+
+
+## 焦痕：往下打一条射线找地面，贴一张**中心实、边缘虚**的黑圆片，几秒后淡掉。
+## 找不到地面（半空引爆）就什么都不留 —— 不在空中画一块悬空的影子。
+static func _explosion_scorch(root: Node3D, pos: Vector3) -> void:
+    if not root.is_inside_tree():
+        return
+    var space := root.get_world_3d().direct_space_state
+    var query := PhysicsRayQueryParameters3D.create(pos + Vector3.UP * 0.2, pos + Vector3.DOWN * 2.5, 1)
+    var hit := space.intersect_ray(query)
+    if hit.is_empty():
+        return
+    var disc := MeshInstance3D.new()
+    var cyl := CylinderMesh.new()
+    cyl.top_radius = 1.25
+    cyl.bottom_radius = 1.25
+    cyl.height = 0.02
+    cyl.radial_segments = 24
+    disc.mesh = cyl
+    disc.material_override = _scorch_material()
+    disc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    root.add_child(disc)
+    var n: Vector3 = hit.normal
+    var basis := Basis.IDENTITY if absf(n.dot(Vector3.UP)) > 0.99 else Basis(Quaternion(Vector3.UP, n))
+    disc.global_transform = Transform3D(basis, hit.position + n * 0.02)
+    var tw := root.create_tween()
+    tw.tween_interval(6.0)
+    tw.tween_property(disc, "transparency", 1.0, 2.0)
+    tw.tween_callback(disc.queue_free)
+
+
+static var _scorch_mat: StandardMaterial3D = null
+
+## 焦痕材质：圆片的端面 UV 是一张内接圆，径向渐变正好把硬边化成烧灼的虚边。
+static func _scorch_material() -> StandardMaterial3D:
+    if _scorch_mat == null:
+        var g := Gradient.new()
+        g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+        g.colors = PackedColorArray([
+            Color(0.02, 0.02, 0.02, 0.62),
+            Color(0.03, 0.03, 0.03, 0.42),
+            Color(0.04, 0.04, 0.04, 0.0),
+        ])
+        var t := GradientTexture2D.new()
+        t.gradient = g
+        t.fill = GradientTexture2D.FILL_RADIAL
+        t.fill_from = Vector2(0.5, 0.5)
+        t.fill_to = Vector2(0.5, 0.0)
+        t.width = 64
+        t.height = 64
+        _scorch_mat = StandardMaterial3D.new()
+        _scorch_mat.albedo_texture = t
+        _scorch_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+        _scorch_mat.roughness = 1.0
+    return _scorch_mat
 
 
 # ============================================================

@@ -306,6 +306,86 @@ func run() -> void:
     # 快速重生：注入配置后重开一局的延迟计算（本局内直接改 perks 不影响已算好的 delay，
     # 由独立断言在 match 初始化路径覆盖；这里验证同帧注入不再改变现有 delay）。
     check(game.respawn_delay >= 1.0, "respawn delay stays bounded with perks")
+
+    # === 2026-12-08 制作人三条：呼吸回血 / 手榴弹按主曲线 / 走过掉枪补弹 ===
+    # 先把这三条要用的局内环境清干净：前面几段把分数上限打到 3、还留着一发炮击在倒计时，
+    # 不清掉的话推帧时会炸到人、或者直接结算（结算后 damage_actor 一律拒收）。
+    game.phase = "running"
+    game.remaining = 120.0
+    game.score_limit = 100
+    game.scores[0] = 0
+    game.scores[1] = 0
+    game._artillery_left = 0.0
+    game._uav_left = 0.0
+    game._streak_awards.clear()
+    game._multikill_left = 0.0
+    # 前面的结算把 combatants 设成了 PROCESS_MODE_DISABLED（body 被踢出物理空间），
+    # 推帧时导航回调再走到 move_and_slide 就刷 body->get_space() is null。
+    # 回到与本套件其余部分一致的「冻结但在空间里」口径。
+    game.combatants.process_mode = Node.PROCESS_MODE_PAUSABLE
+    # 呼吸回血：挨打后 5 秒才开始，每秒 12，回满为止。时间戳走对局时钟，
+    # 所以这里手动推帧就能验（冻结树里墙上时间几乎不走）。
+    var regen_actor: Node3D = game.roster[9].actor
+    regen_actor.spawn_protection = 0.0
+    game.damage_actor(regen_actor, 40.0, game.player, false, game.player.global_position)
+    var hp_after_hit: float = regen_actor.hp
+    check(hp_after_hit < 100.0, "regen: victim actually lost health")
+    game._physics_process(4.9)
+    check(regen_actor.hp == hp_after_hit, "regen waits out the five second delay")
+    game._physics_process(0.5)
+    check(regen_actor.hp > hp_after_hit, "regen restores health after the delay")
+    game._physics_process(8.0)
+    check(is_equal_approx(regen_actor.hp, 100.0), "regen tops out at full health")
+
+    # 手榴弹：5v5 里按主曲线（95 峰值 / 12 底 / 6.5m）结算，不再用玩家曲线
+    # （原来 3 米外只掉 20 点血）。找一个 2m 内无遮挡的方向放爆点，量到的伤害必须逐字等于主曲线。
+    # 全员先垫到 1000 血：这一发只量伤害、不量生死 —— 真把人炸死的话，尸体注册表满了会让
+    # bot 当场释放，导航回调随后打到已经释放的身体上（body->get_space() is null）。
+    for row in game.roster:
+        var alive: Node3D = row.actor
+        if is_instance_valid(alive) and not alive.is_dead:
+            alive.hp = 1000.0
+    var boom_victim: Node3D = game.roster[6].actor
+    boom_victim.spawn_protection = 0.0
+    var chest: Vector3 = boom_victim.global_position + Vector3.UP * 1.1
+    var boom_at := Vector3.INF
+    for side: Vector3 in [Vector3(0, 0, 2), Vector3(0, 0, -2), Vector3(2, 0, 0), Vector3(-2, 0, 0)]:
+        var candidate := boom_victim.global_position + side + Vector3.UP * 0.9
+        var probe := PhysicsRayQueryParameters3D.create(chest, candidate, 1 | 4)
+        if game.get_world_3d().direct_space_state.intersect_ray(probe).is_empty():
+            boom_at = candidate
+            break
+    check(boom_at.is_finite(), "grenade fixture found an unobstructed side")
+    if boom_at.is_finite():
+        var boom_d: float = boom_victim.global_position.distance_to(boom_at)
+        var exposure := ExplosionDamage._exposure(game.get_world_3d().direct_space_state, boom_at, boom_victim)
+        var hp_before_boom: float = boom_victim.hp
+        ExplosionDamage.apply(game, boom_at, ThrowableData.spec("frag"), null)
+        var expected_boom: float = (95.0 * (1.0 - boom_d / 6.5) + 12.0) * exposure
+        check(exposure > 0.0 and is_equal_approx(hp_before_boom - boom_victim.hp, expected_boom),
+            "frag damage on a TDM combatant follows the lethal curve (got %.1f, want %.1f, exposure %.2f)"
+            % [hp_before_boom - boom_victim.hp, expected_boom, exposure])
+
+    # 走过掉枪补弹：bot 阵亡时把手里那把丢成道具（层 128 + dropped_weapons 组），
+    # 玩家走到旁边摸一个弹匣，且同一件只给一次。
+    var loot_victim: Node3D = game.roster[4].actor
+    loot_victim.spawn_protection = 0.0
+    loot_victim.hp = 100.0
+    game.damage_actor(loot_victim, 1000.0, null, false, loot_victim.global_position)
+    await wait_frames(2)
+    var dropped: Array = get_tree().get_nodes_in_group("dropped_weapons")
+    check(dropped.size() > 0, "eliminated bot drops its gun")
+    if dropped.size() > 0:
+        var prop := dropped[0] as RigidBody3D
+        check(prop != null and prop.collision_layer == 128, "dropped gun sits on layer 128")
+        if prop != null:
+            var active: Weapon = game.player.weapon_mgr.current()
+            var mags_before: int = active.mags.size()
+            game.player.global_position = prop.global_position
+            game.player._tick_ammo_loot()
+            check(active.mags.size() == mags_before + 1, "walking over the gun grants one magazine")
+            check(prop.has_meta("ammo_looted"), "looted gun is marked so it only pays once")
+
     print("TDM_SCORE_BEFORE_END_TEST ", stale_score)
     game.free()
     await wait_frames(2)

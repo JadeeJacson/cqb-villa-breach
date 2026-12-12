@@ -49,17 +49,21 @@ static func build(map_id: String) -> Node3D:
 ## 每个候选吸附到导航面，贴不上（≥snap_max，被家具/墙体占住）就丢弃。
 ## 返回吸附后的点——确定性给定同一张建好的图，测试的「出生点贴导航」契约
 ## （≤0.3）由构造保证。min_sep 去重防出生叠罗汉。
+## zone 里可以带 "y"（楼层标高，默认 0）：二楼出生带就靠它 —— 贴不上该层的导航时
+## 吸附点会掉回一楼，垂直距离 3.3m 远超 snap_max，于是整条带自动作废，不会把人
+## 生成进墙体里。
 static func sample_zone(nav: NavigationRegion3D, zone: Dictionary, step := 4.0,
         snap_max := 0.4, min_sep := 2.5) -> Array[Vector3]:
     var out: Array[Vector3] = []
     if nav == null or nav.get_navigation_map() == RID():
         return out
     var rid := nav.get_navigation_map()
+    var y := float(zone.get("y", 0.0))
     var x := float(zone.x0)
     while x <= float(zone.x1) + 0.01:
         var z := float(zone.z0)
         while z <= float(zone.z1) + 0.01:
-            var want := Vector3(x, 0.0, z)
+            var want := Vector3(x, y, z)
             var snapped := NavigationServer3D.map_get_closest_point(rid, want)
             if snapped.distance_to(want) <= snap_max:
                 var clear := true

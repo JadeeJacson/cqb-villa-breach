@@ -847,7 +847,7 @@ func _rect(parent: Node, pos: Vector2, box: Vector2, color: Color) -> ColorRect:
 
 
 func _button(parent: Control, title: String, callback: Callable) -> Button:
-    var button := Ui.button(parent, title, Ui.S_LEAD, 6.0)
+    var button := Ui.button(parent, title, Ui.S_LEAD)
     button.custom_minimum_size = Vector2(0, 46)
     button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     button.focus_mode = Control.FOCUS_ALL

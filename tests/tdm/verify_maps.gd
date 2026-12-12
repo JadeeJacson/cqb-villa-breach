@@ -67,6 +67,17 @@ func run() -> void:
             for a in list.size():
                 for b in range(a + 1, list.size()):
                     check(list[a].distance_to(list[b]) >= 1.0, map_id + " spawns not packed")
+        # 2026-12-08 制作人第 4 条：二楼要有复活点。四张图里只有双环旅馆真有二层
+        # （f2 标高 3.3），所以只对它钉这条；点全部来自导航吸附，贴不上二层的带会返回空，
+        # 这条就会红 —— 也就是「二楼其实没有可走的面」被当场抓住。
+        if map_id == "motel":
+            var upper := 0
+            for team in 2:
+                for point: Vector3 in pools[team]:
+                    if point.y > 2.0:
+                        upper += 1
+            check(upper >= 6, "motel has second-floor spawn points (got " + str(upper) + ")")
+            print("[TEST] motel second-floor spawn points: ", upper)
         # 个人战专属池（双环旅馆适配器提供）：≥10 个候选、全部贴导航、落在核心区
         # （|x|≤16 且 |z|≤13：庭院/一层客房/大堂/东休息厅，不含两端边缘带）、彼此 ≥2m。
         if game.has_method("ffa_spawn_points"):
@@ -116,6 +127,29 @@ func run() -> void:
         if breakable != null:
             breakable.hit_by_bullet(10.0, Vector3(0, 0, 1), breakable.global_position + Vector3.UP * 0.4)
             check(bool(breakable.broken), map_id + " breakable shatters under fire")
+        # 2026-12-08 制作人第 5 条：5v5 的窗玻璃可碎可穿。四张图里只有双环旅馆有真玻璃，
+        # 其余三张一块都不该有（运输船的"窗"是不透明金属板，北仓/货运中转场没有窗）。
+        var glass_panes := 0
+        var tagged := 0
+        var pane_body: StaticBody3D = null
+        for node in game.find_children("*", "StaticBody3D", true, false):
+            if not node.has_meta("glass_fx"):
+                continue
+            glass_panes += 1
+            if String(node.get_meta("pen_mat", "")) == "glass" and bool(node.get_meta("thin_wall", false)):
+                tagged += 1
+            if pane_body == null:
+                pane_body = node as StaticBody3D
+        if map_id == "motel":
+            check(glass_panes >= 20, "motel windows carry breakable glass (panes=" + str(glass_panes) + ")")
+            check(tagged == glass_panes, "every motel pane is penetrable glass (pen_mat + thin_wall)")
+            if pane_body != null:
+                var fx: Node = pane_body.get_meta("glass_fx")
+                fx.shatter(pane_body.global_position, Vector3(0, 0, 1))
+                check(bool(fx.broken) and pane_body.collision_layer == 0,
+                    "a shattered pane opens the hole (layer 0)")
+        else:
+            check(glass_panes == 0, map_id + " has no breakable glass panes (got " + str(glass_panes) + ")")
         game.free()
         await wait_frames(2)
     print("[TDM-MAPS] checks=%d failed=%d" % [checks, failed])

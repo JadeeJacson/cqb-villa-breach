@@ -94,6 +94,9 @@ func _spawn_shards(at: Vector3, dir: Vector3) -> void:
     if root == null:
         return
     var center: Vector3 = global_position
+    # 碎片按**这块玻璃自己的朝向**铺开：原来直接用世界轴，窗子只要不是正对 X/Y
+    # （比如沿 Z 展开的那排窗），碎片就会横着铺到墙里去。
+    var basis := global_transform.basis.orthonormalized()
     var hit: Vector3 = at if at != Vector3.INF else center
     var out: Vector3 = dir if dir != Vector3.ZERO else (center - hit).normalized()
     if out == Vector3.ZERO:
@@ -106,7 +109,7 @@ func _spawn_shards(at: Vector3, dir: Vector3) -> void:
         var a := float(i) * 2.39996
         var rr := sqrt(t) * 0.46
         var lp := Vector3(cos(a) * rr * width, sin(a) * rr * height, 0.0)
-        var world := center + lp
+        var world := center + basis * lp
         var near := 1.0 - clampf(world.distance_to(hit) / maxf(width, height), 0.0, 1.0)
         var b := RigidBody3D.new()
         b.collision_layer = 0
@@ -130,7 +133,7 @@ func _spawn_shards(at: Vector3, dir: Vector3) -> void:
         b.add_child(col)
         root.add_child(b)
         b.global_position = world
-        var spread := Vector3(cos(a), sin(a) * 0.4 + 0.35, 0.0)
+        var spread := basis * Vector3(cos(a), sin(a) * 0.4 + 0.35, 0.0)
         b.linear_velocity = out * (1.1 + 2.6 * near) + spread * (0.7 + 0.9 * near)
         var h := absi(hash(get_instance_id() * 31 + i)) % 1000
         b.angular_velocity = Vector3(sin(float(h)) * 9.0, cos(float(h) * 1.7) * 9.0,

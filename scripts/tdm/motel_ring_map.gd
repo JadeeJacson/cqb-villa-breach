@@ -9,6 +9,7 @@ extends Node3D
 
 const Builder = preload("res://scripts/motel_ring/mission_builder.gd")
 const TdmMaps = preload("res://scripts/tdm/tdm_maps.gd")
+const SiteBuilder = preload("res://scripts/motel_ring/site_builder.gd")
 
 ## 出生带：蓝=南侧前场西段（玩家入口一侧），橙=北侧外廊（后巷一侧）。
 ## 两带相距 ≥28m，跨队出生池分离由构造保证；外廊净宽约 1.65m（导航半径 0.375），
@@ -16,6 +17,14 @@ const TdmMaps = preload("res://scripts/tdm/tdm_maps.gd")
 const SPAWN_ZONES := [
     {"x0": -17.0, "x1": -2.0, "z0": 16.0, "z1": 20.0},
     {"x0": -16.0, "x1": 16.0, "z0": -14.8, "z1": -13.6},
+]
+## 二楼出生带（2026-12-08 制作人第 4 条：二楼原来一个复活点都没有）。
+## 取各自那一侧的 2F 外廊中段 —— 蓝=南外廊西段（f2.out.s，z13..15.4），
+## 橙=北外廊（f2.out.n，z-15.4..-13）；"y": 3.3 是 f2 的标高（motel.level.json）。
+## 两带都在自家一楼出生带的正上方，二楼出生的人下楼就是自家半场。
+const SPAWN_ZONES_2F := [
+    {"x0": -16.0, "x1": -4.0, "z0": 13.6, "z1": 14.8, "y": 3.3},
+    {"x0": -16.0, "x1": 16.0, "z0": -14.8, "z1": -13.6, "y": 3.3},
 ]
 ## 三条南北走廊（蓝队自前场北上；橙队同走廊反向）：
 ## 西线沿外廊西段穿西楼梯间进内环西廊到庭院；中线穿大堂/内环南廊直抵北外廊；
@@ -51,7 +60,11 @@ var _ffa_pool: Array[Vector3] = []
 
 
 func initialize() -> Dictionary:
+    # 5v5 的窗玻璃可碎可穿（2026-12-08 制作人第 5 条）：只在建图期间打开，建完立刻关回去，
+    # 主线旅馆的窗保持原样（挡子弹、挡视线、打不碎）—— 死斗的一条规定不改主线地图。
+    SiteBuilder.glass_breakable = true
     var result: Dictionary = await Builder.initialize(self)
+    SiteBuilder.glass_breakable = false
     if not bool(result.get("ok", false)):
         return {"ready": false, "reason": str(result.get("error", "motel_ring_build_failed"))}
     # motel_ring 建造器把导航节点放在状态字典（root meta "motel_mission"），
@@ -67,8 +80,20 @@ func initialize() -> Dictionary:
 
 
 func spawn_points(team: int) -> Array[Vector3]:
-    return TdmMaps.sample_zone(nav, SPAWN_ZONES[team if team >= 0 and team < SPAWN_ZONES.size() else 0],
-        1.2, 0.4, 2.2)
+    var idx := team if team >= 0 and team < SPAWN_ZONES.size() else 0
+    var out := TdmMaps.sample_zone(nav, SPAWN_ZONES[idx], 1.2, 0.4, 2.2)
+    # 二楼带与一楼带合并成一个池：选点逻辑（match.choose_spawn）照旧按「离敌远 + 少被看见」
+    # 打分，不额外偏好楼层。贴不上二楼导航时这条带返回空，池子退化成原来的一楼那份。
+    out.append_array(TdmMaps.sample_zone(nav, SPAWN_ZONES_2F[idx], 1.2, 0.4, 2.2))
+    return out
+
+
+## 开局出生带：只用一楼（match.choose_spawn 在开局那一轮取这份）。
+## 二楼点留给**复活** —— 制作人第 4 条要的是「二楼有复活点」；开局两边都从二楼下的话，
+## 接火要晚十几秒（实测：45 秒测试局前 11 秒一枪不开）。
+func opening_spawn_points(team: int) -> Array[Vector3]:
+    var idx := team if team >= 0 and team < SPAWN_ZONES.size() else 0
+    return TdmMaps.sample_zone(nav, SPAWN_ZONES[idx], 1.2, 0.4, 2.2)
 
 
 ## 个人战出生池（契约：match.choose_spawn 在 ffa 下改取这里）。九个核心区别名采样

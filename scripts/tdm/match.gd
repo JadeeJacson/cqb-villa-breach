@@ -12,6 +12,12 @@ const CombatStyle = preload("res://scripts/tdm/combat_style.gd")
 const BombRules = preload("res://scripts/tdm/bomb_rules.gd")
 const ModeRules = preload("res://scripts/tdm/mode_rules.gd")
 const PROTECTION_TIME := 2.0
+## 呼吸回血（2026-12-08 制作人第 1 条）：几秒没挨打就把血慢慢补回满。
+## 玩家与 bot 走同一套（对称），所以这是一条模式规则而不是玩家特权；
+## 爆破模式不做 —— 回合制，残血留到下一回合是它的玩法。
+const REGEN_DELAY := 5.0      # 距上次挨打多久之后才开始回
+const REGEN_RATE := 12.0      # 每秒回多少点
+const REGEN_MAX := 100.0      # 回到多少为止（满血；测试里把血设成 1000 的不会被往下压）
 const NAMES := ["你", "蓝队·先锋", "蓝队·侧翼", "蓝队·掩护", "蓝队·游击", "橙队·猎鹰", "橙队·磐石", "橙队·幽灵", "橙队·尖兵", "橙队·守望"]
 ## 个人战（FFA）呼号：没有队伍，十个独立参战者（slot0 仍是玩家）。
 const FFA_NAMES := ["你", "猎鹰", "磐石", "幽灵", "尖兵", "守望", "先锋", "侧翼", "掩护", "游击"]
@@ -26,6 +32,8 @@ var map_id := "cargo"
 ## 模式规则（P1）：tdm/kc/hardpoint/gungame，见 mode_rules.gd。
 var rules: RefCounted
 var respawn_delay := 3.0
+## 对局时钟（秒）：只认 _physics_process 的 delta，与重生计时同一口径。
+var _clock := 0.0
 ## 独立生涯（tdm_career）：结算一次性记账，HUD 结算屏读这份。
 var career: Dictionary = {}
 var phase := "loading"
@@ -152,7 +160,7 @@ func _ready() -> void:
     else:
         rules = ModeRules.new(self, mode_id)
     for slot in 10:
-        if not _spawn(slot):
+        if not _spawn(slot, true):
             phase = "error"
             error = "出生区没有可用的安全落点"
             return
@@ -163,6 +171,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
     if phase != "running":
         return
+    _clock += delta
     if rules.mode == "demolition":
         if _round_spawn_pending:
             if not _respawn_round():
@@ -186,6 +195,7 @@ func _physics_process(delta: float) -> void:
                 if not _spawn(slot):
                     row.respawn = 0.25
         rules.tick(delta)
+        _tick_regen(delta)
     if _multikill_left > 0.0:
         _multikill_left = maxf(0.0, _multikill_left - delta)
         if _multikill_left <= 0.0:
@@ -259,10 +269,10 @@ func resume_match() -> void:
     Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 
-func _spawn(slot: int) -> bool:
+func _spawn(slot: int, opening := false) -> bool:
     var row := roster[slot]
     # FFA：team=slot 全员互敌；核心区散布与间距由 choose_spawn 的 FFA 池口径处理。
-    var point := choose_spawn(int(row.team))
+    var point := choose_spawn(int(row.team), opening)
     if not point.is_finite():
         return false
     var old = row.actor
@@ -541,11 +551,18 @@ func apply_player_perks() -> void:
 const FFA_MIN_ENEMY_DIST := 6.0
 
 
-func choose_spawn(team: int) -> Vector3:
+func choose_spawn(team: int, opening := false) -> Vector3:
     # FFA 池由地图适配器提供（双环旅馆核心区）；没有专属池的图回退团队带。
     var ffa: bool = rules != null and rules.mode == "ffa"
-    var pool: Array = map.ffa_spawn_points() if ffa and map.has_method("ffa_spawn_points") \
-        else map.spawn_points(team)
+    var pool: Array
+    if ffa and map.has_method("ffa_spawn_points"):
+        pool = map.ffa_spawn_points()
+    elif opening and map.has_method("opening_spawn_points"):
+        # 开局只走一楼带（2026-12-08）：二楼点是给**复活**用的。开局两边都从二楼下，
+        # 十几秒才接上火 —— 实测 45 秒测试局里前 11 秒一枪不开。
+        pool = map.opening_spawn_points(team)
+    else:
+        pool = map.spawn_points(team)
     var best := Vector3.INF
     var best_score := -INF
     for candidate: Vector3 in pool:
@@ -634,6 +651,7 @@ func damage_actor(victim: Node3D, amount: float, attacker: Node3D, head: bool,
     if victim is Player and TdmPerks.has(perks, "tough"):
         amount *= 0.85   # 坚韧：仅玩家、仅 TDM，出生保护/无效伤害判定在前不受影响
     victim.hp = maxf(0.0, float(victim.hp) - amount)
+    victim.set_meta("tdm_hurt_at", _clock)
     victim.on_hit(from_pos)
     if not victim is Player:
         var position: Vector3 = impact.get("position", victim.global_position + Vector3.UP * 1.2)
@@ -650,6 +668,26 @@ func _registered(actor: Node3D) -> bool:
         return false
     var slot: int = actor.slot_id
     return slot >= 0 and slot < roster.size() and roster[slot].actor == actor
+
+
+## 呼吸回血：距上次挨打超过 REGEN_DELAY 才开始，每秒 REGEN_RATE，回满为止。
+## 掉过血才有「上次挨打」这个时间戳；没挨过打的人本来就是满血，不进这条。
+## 时间戳用对局时钟 `_clock`（只认 _physics_process 的 delta），不用墙上时间：
+## 冻结的回归夹具靠手动推帧验这条，墙上时间在那种夹具里几乎不走。
+func _tick_regen(delta: float) -> void:
+    for row in roster:
+        var actor: Node3D = row.actor
+        if not is_instance_valid(actor) or actor.is_dead:
+            continue
+        var hp := float(actor.hp)
+        if hp >= REGEN_MAX:
+            continue
+        var hurt_at := float(actor.get_meta("tdm_hurt_at", -1.0))
+        if hurt_at < 0.0 or _clock - hurt_at < REGEN_DELAY:
+            continue
+        actor.hp = minf(REGEN_MAX, hp + REGEN_RATE * delta)
+
+
 
 
 func eliminate_environment(victim: Node3D) -> void:
