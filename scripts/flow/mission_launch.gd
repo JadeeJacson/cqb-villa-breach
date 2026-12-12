@@ -9,8 +9,10 @@ const START := "start"
 const REBUILD := "rebuild"
 
 
-static func capture(mission: int, op: int, difficulty: int, variant: int, seed: int) -> Dictionary:
-    return {"mission": mission, "op": op, "difficulty": difficulty, "variant": variant, "seed": seed}
+static func capture(mission: int, op: int, difficulty: int, variant: int, seed: int,
+        profile: String = "") -> Dictionary:
+    return {"mission": mission, "op": op, "difficulty": difficulty, "variant": variant, "seed": seed,
+        "profile": profile}
 
 
 static func valid(config: Dictionary) -> bool:
@@ -27,7 +29,7 @@ static func requires_rebuild(prepared: Dictionary, selected: Dictionary) -> bool
     for field in FIELDS:
         if prepared[field] != selected[field]:
             return true
-    return false
+    return prepared.get("profile", "") != selected.get("profile", "")
 
 
 static func decide(prepared: Dictionary, selected: Dictionary, ready: bool,

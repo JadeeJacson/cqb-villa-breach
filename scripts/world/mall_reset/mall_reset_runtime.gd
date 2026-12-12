@@ -230,8 +230,9 @@ func start_action(configured: bool = false) -> void:
     persist_records = configured
     in_menu = false
     if configured:
+        GameState.prepare_bot_profile()
         with_buddy = GameState.with_buddy
-        if daily_key.is_empty() and GameState.daily_mode:daily_key = Time.get_date_string_from_system()
+        if daily_key.is_empty():daily_key = GameState.daily_key()
         if encounter_seed==20261023:encounter_seed = GameState.pending_seed
     if menu_camera!=null:menu_camera.queue_free()
     _apply_variant()

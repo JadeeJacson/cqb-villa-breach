@@ -1,5 +1,5 @@
 extends Node3D
-## 游戏入口：构建关卡 → 烘焙导航 → 生成敌人 → 菜单/开局/暂停/结算 状态机。
+## 冷启动只进菜单。确认出击后按本局配置选择场景、建图并启动。
 
 const Missions = preload("res://scripts/world/missions.gd")
 const Scenarios = preload("res://scripts/world/scenarios.gd")
@@ -19,6 +19,7 @@ const TelemetryRecorder = preload("res://scripts/telemetry/telemetry_recorder.gd
 const DefenseRuntime = preload("res://scripts/telemetry/defense_plan_runtime.gd")
 const BotProf = preload("res://scripts/ai/bot_profile.gd")
 ## 菜单背景机位：室内慢推镜头串 + 压黑转场（机位表与体检在 menu_cam_path.gd）
+const MenuRoutes = preload("res://scripts/flow/menu_routes.gd")
 const MenuCam = preload("res://scripts/ui/menu_cam.gd")
 
 enum Mode { MENU, RUNNING, PAUSED, OVER }
@@ -45,52 +46,46 @@ var evidence_count := 0
 var level_ready := false         # bake+spawn 全部走完（verify 等它，别数半建成场景）
 var _prepared_config: Dictionary = {}
 var _launch_pending := false
+var _menu_only := false
 var live_replay: Node
 var telemetry: Node
 
 
 func _ready() -> void:
-    # 独立模式只消费自己的参数一次，回主菜单不再次跳入，也不改出击配置/存档。
-    if "--tdm" in OS.get_cmdline_user_args() and not Engine.has_meta("tdm_cli_consumed"):
+    var args := OS.get_cmdline_user_args()
+    if "--tdm" in args and not Engine.has_meta("tdm_cli_consumed"):
         Engine.set_meta("tdm_cli_consumed", true)
         _open_tdm.call_deferred()
         return
-    level_ready = false
-    # Opt-in native mall launcher; default villa selection and saved settings stay untouched.
-    if "--mall" in OS.get_cmdline_user_args() and not Engine.has_meta("mall_cli_consumed"):
-        Engine.set_meta("mall_cli_consumed",true)
+    if "--mall" in args and not Engine.has_meta("mall_cli_consumed"):
+        Engine.set_meta("mall_cli_consumed", true)
         GameState.mission = 3
-    # 2026-10-25 三新图转正（制作人指令）：北仓槽位 = 北仓重置（封存行动），与商场重制同款
-    # 重定向机制。老北仓几何（depot_builder）留给「经典地图」入口（legacy_depot_launch meta）
-    # 与回归（--legacy-depot）。
-    # auto_start=false 的 main.tscn 加载（北仓内「回主菜单」/ 冷启动读档）必须落在
-    # 主菜单：重定向无条件命中时，回菜单会立刻被弹回北仓，玩家永远出不去。
-    # 真实出击（菜单 → REBUILD 重载）恒带 auto_start=true，重定向照旧。
-    if Missions.map_key(GameState.mission)=="depot" \
-            and GameState.auto_start \
-            and not "--legacy-depot" in OS.get_cmdline_user_args() \
-            and not Engine.get_meta("legacy_depot_launch",false):
-        Engine.set_meta("depot_reset_launch",true)
-        LoadingGate.begin("北仓 · 封存行动", "构建关卡 …")
+    if "--auto" in args and not Engine.has_meta("cqb_auto_consumed"):
+        Engine.set_meta("cqb_auto_consumed", true)
+        GameState.auto_start = true
+    if GameState.fullscreen:
+        get_window().mode = Window.MODE_FULLSCREEN
+
+    var target := "" if has_meta("mission_builder") else Missions.runtime_scene(GameState.mission)
+    if not GameState.auto_start:
+        # 旧图夹具和显式预览需要完整关卡。普通菜单绝不把背景当成可开局的世界。
+        var preview := has_meta("mission_builder") or "--preview-world" in args \
+            or "--legacy-villa" in args or "--legacy-depot" in args or "--legacy-mall" in args
+        if not preview or not target.is_empty():
+            _show_front_menu()
+            return
+    elif not target.is_empty():
         GameState.auto_start = false
-        get_tree().change_scene_to_file.call_deferred("res://scenes/dev/depot_reset_mission.tscn")
+        _open_mission_scene.call_deferred(target)
         return
-    if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args() \
-            and not Engine.get_meta("legacy_mall_launch",false):
-        Engine.set_meta("mall_reset_launch",true)
-        Engine.set_meta("mall_reset_show_menu",not GameState.auto_start and not "--auto" in OS.get_cmdline_user_args())
-        LoadingGate.begin("商场 · 证物撤离", "构建关卡 …")
-        GameState.auto_start = false
-        get_tree().change_scene_to_file.call_deferred("res://scenes/dev/mall_reset.tscn")
-        return
+
+    GameState.prepare_bot_profile()
     _prepared_config = _mission_config()
     # 加载门：建图要好几秒（几何 + 异步导航网 + 生怪），冷启动也不能黑屏干等。
     # 门只在有人 begin 过才显示；hold() 挡住"换景即收"，构建完（level_ready）自己 finish。
     LoadingGate.begin(GameState.scenario_name(), "构建关卡几何")
     LoadingGate.hold()
     # 不设置 PROCESS_MODE_ALWAYS：暂停必须真的冻住敌人、玩家与计时
-    if GameState.fullscreen:
-        get_window().mode = Window.MODE_FULLSCREEN
     # 引擎遮挡剔除（与 art slice 同款）：墙的 BoxOccluder3D 在 builder 里早已生成
     # （villa_living_builder / villa_full_builder），但主场景从没打开过这个开关 ——
     # 2026-10-24 实测（RTX4060，--seed 固定 A/B）：不开时 GPU 只挂 6%，主线程被
@@ -103,7 +98,7 @@ func _ready() -> void:
     Gfx.apply_budgets(self)
 
     # 1. 世界
-    map = get_meta("mission_builder", Missions.runtime_builder(GameState.mission))
+    map = get_meta("mission_builder") if has_meta("mission_builder") else Missions.runtime_builder(GameState.mission)
     if map.has_method("initialize"):
         var built: Dictionary = await map.initialize(self)
         if not built.ok:
@@ -184,46 +179,6 @@ func _ready() -> void:
     add_child(results)
     pause_menu = PauseMenu.new()
     add_child(pause_menu)
-    menu = MainMenu.new()
-    add_child(menu)
-
-    menu.replay_library_requested.connect(func() -> void:
-        get_tree().paused = false
-        if LoadingGate.transition("res://scenes/replay/replay_library.tscn", "回放档案") != OK:
-            push_error("Cannot open replay library"))
-    menu.start_requested.connect(_on_menu_start)
-    menu.tdm_requested.connect(func() -> void: _open_tdm.call_deferred())
-    menu.channel_zero_requested.connect(func() -> void:
-        get_tree().paused = false
-        if LoadingGate.transition("res://scenes/horror/channel_zero.tscn", "零号频道 · 深夜电视台") != OK:
-            push_error("Cannot open channel zero"))
-    menu.training_requested.connect(func() -> void:
-        get_tree().paused = false
-        if LoadingGate.transition("res://scenes/flow/training.tscn", "行动前训练") != OK:
-            push_error("Cannot open production training"))
-    menu.quit_requested.connect(AudioManager.request_quit)
-    menu.environment_requested.connect(func() -> void:
-        get_tree().paused = false
-        var error: Error = LoadingGate.transition("res://scenes/dev/villa_art_slice.tscn", "别墅 · 旧切片预览")
-        if error != OK:
-            push_error("Cannot open furnished villa preview"))
-    menu.motel_requested.connect(func() -> void:
-        get_tree().paused = false
-        var error: Error = LoadingGate.transition("res://scenes/dev/motel_ring_select.tscn", "夜栖旅馆 · 双环行动")
-        if error != OK:
-            push_error("Cannot open rebuilt motel selection"))
-    menu.legacy_maps_requested.connect(func() -> void:
-        get_tree().paused = false
-        var error: Error = LoadingGate.transition("res://scenes/dev/legacy_maps.tscn", "经典地图")
-        if error != OK:
-            push_error("Cannot open legacy maps page"))
-    menu.labs_requested.connect(func() -> void:
-        get_tree().paused = false
-        Engine.set_meta("lab_hub_from_game", true)
-        var error: Error = LoadingGate.transition("res://scenes/labs/lab_hub.tscn", "内容与实验室")
-        if error != OK:
-            push_error("Cannot open lab hub"))
-
     results.restart_requested.connect(_restart_run)
     results.menu_requested.connect(_back_to_menu)
 
@@ -231,43 +186,69 @@ func _ready() -> void:
     pause_menu.restart_requested.connect(_restart_run)
     pause_menu.menu_requested.connect(_back_to_menu)
     pause_menu.fullscreen_requested.connect(toggle_fullscreen)
-    # P3 计划-突袭：行动计划面板（平面图 + 入口选择）。
-    plan_panel = PlanPanel.new()
-    plan_panel.visible = false
-    plan_panel.z_index = 100
-    add_child(plan_panel)
+    # 平面图由 _open_plan 在首次请求时创建。
     pause_menu.plan_requested.connect(_open_plan)
-    plan_panel.close_requested.connect(_close_plan)
-    plan_panel.entry_chosen.connect(_apply_plan_entry)
 
     EventBus.run_finished.connect(_on_run_finished)
     EventBus.player_died.connect(_on_player_died)
 
     AudioManager.start_ambient()
 
-    # 开发用开关：`godot --path . -- --auto` 直接开局，停在主菜单那一步跳过。
-    # 它存在的理由不是省两次点击：headless 与离线渲染（--write-movie）都摸不到鼠标，
-    # 而"撤离圈画没画出来、HUD 那几行排不排得下"这类问题只有渲染出来的帧能回答。
-    if "--auto" in OS.get_cmdline_user_args():
-        GameState.auto_start = true
-
     if GameState.auto_start:
         GameState.auto_start = false
         _start_run()
     else:
+        _make_menu()
         _enter_menu()
 
 
+func _open_mission_scene(target: String) -> void:
+    var key := Missions.map_key(GameState.mission)
+    var flag := key + "_reset_launch"
+    Engine.set_meta(flag, true)
+    if key == "mall":
+        Engine.set_meta("mall_reset_daily", GameState.daily_key())
+    var err := LoadingGate.transition(target, GameState.scenario_name())
+    if err != OK:
+        Engine.remove_meta(flag)
+        if key == "mall":
+            Engine.remove_meta("mall_reset_daily")
+        GameState.auto_start = true
+        _show_build_failure("mission_scene: " + error_string(err))
+
+
 func _open_tdm() -> void:
-    get_tree().paused = false
-    var error := LoadingGate.transition("res://scenes/tdm/match.tscn", "团队死斗 · 5v5 · 运输船")
-    if error != OK:
-        preload("res://scripts/tdm/tdm_settings.gd").cancel_training_request()
-        LoadingGate.finish()
-        push_error("Cannot open team deathmatch: " + str(error))
-        # CLI 提前返回时还没有菜单；转场失败也须回到原入口，不能留在空场景。
-        if menu == null:
-            _ready.call_deferred()
+    if MenuRoutes.open_tdm() != OK:
+        _ready.call_deferred()
+
+
+func _make_menu() -> void:
+    menu = MainMenu.new()
+    add_child(menu)
+    MenuRoutes.bind_menu(menu, _on_menu_start)
+
+
+func _show_front_menu() -> void:
+    _menu_only = true
+    GameState.select_daily(false)
+    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    _make_menu()
+    LoadingGate.finish()
+    AudioManager.start_ambient()
+    # 首屏先接受输入。背景只装配别墅的一楼陈设，不等待导航，也不创建角色。
+    await get_tree().process_frame
+    if not is_inside_tree() or _launch_pending:
+        return
+    var wing := preload("res://scripts/world/villa_living_builder.gd")
+    var built: Dictionary = wing.create_backdrop(self)
+    if not built.ok:
+        push_warning("菜单背景不可用：" + str(built.error))
+        return
+    Gfx.apply_scene(self)
+    menu_cam = MenuCam.new()
+    menu_cam.name = "MenuCam"
+    add_child(menu_cam)
+    menu_cam.setup(self, "villa_living")
 
 
 func _enter_menu() -> void:
@@ -285,7 +266,7 @@ func _enter_menu() -> void:
 
 func _mission_config() -> Dictionary:
     return MissionLaunch.capture(GameState.mission, GameState.op, GameState.difficulty,
-        GameState.level_variant, GameState.pending_seed)
+        GameState.level_variant, GameState.pending_seed, GameState.selected_bot_profile())
 
 
 func _reload_for_launch() -> void:
@@ -294,31 +275,19 @@ func _reload_for_launch() -> void:
     if error != OK:
         GameState.auto_start = false
         _launch_pending = false
-        menu.visible = false
+        if menu != null:
+            menu.visible = false
         _show_build_failure("launch_reload: " + str(error))
 
 
 func _on_menu_start(daily: bool) -> void:
     var route: String = MissionLaunch.decide(_prepared_config, _mission_config(),
-        level_ready, mode == Mode.MENU, _launch_pending, daily)
+        _menu_only or level_ready, mode == Mode.MENU, _launch_pending, daily)
     if route == MissionLaunch.REJECT:
         return
     _launch_pending = true
     AudioManager.play_2d("ui_click")
-    if Missions.map_key(GameState.mission)=="mall" and not "--legacy-mall" in OS.get_cmdline_user_args():
-        GameState.daily_mode = daily
-        GameState.daily_seed = int(Time.get_date_string_from_system().replace("-","")) if daily else 0
-        GameState.pending_seed = GameState.daily_seed if daily else randi()
-        if not Engine.has_meta("cqb_bot_profile_lock"):
-            GameState.bot_profile_id = GameState.profile_for_difficulty()
-        Engine.set_meta("mall_reset_launch",true)
-        Engine.set_meta("mall_reset_daily",Time.get_date_string_from_system() if daily else "")
-        get_tree().change_scene_to_file("res://scenes/dev/mall_reset.tscn")
-        return
-    GameState.daily_mode = daily
-    if daily:
-        GameState.daily_seed = int(Time.get_date_string_from_system().replace("-", ""))
-        GameState.pending_seed = GameState.daily_seed
+    GameState.select_daily(daily)
     if route == MissionLaunch.REBUILD:
         _reload_for_launch()
     else:
@@ -328,10 +297,6 @@ func _on_menu_start(daily: bool) -> void:
 func _start_run() -> void:
     if not level_ready or mode != Mode.MENU:
         return
-    # Bot 学习 P2：本局 BotProfile 按难度定（映射表在 GameState）；
-    # 锦标赛/测试锁定（cqb_bot_profile_lock）时不覆盖外部指定的档案。
-    if not Engine.has_meta("cqb_bot_profile_lock"):
-        GameState.bot_profile_id = GameState.profile_for_difficulty()
     # Also protect direct/automation callers; a menu selection is not a rebuild.
     if MissionLaunch.requires_rebuild(_prepared_config, _mission_config()):
         _launch_pending = true
@@ -349,7 +314,8 @@ func _start_run() -> void:
     if menu_cam != null:
         menu_cam.queue_free()
         menu_cam = null
-    menu.visible = false
+    if menu != null:
+        menu.visible = false
 
     player = Player.new()
     add_child(player)
@@ -444,8 +410,7 @@ func _restart_run() -> void:
 
 
 func _back_to_menu() -> void:
-    GameState.daily_mode = false
-    GameState.pending_seed = randi()
+    GameState.start_normal()
     GameState.auto_start = false
     get_tree().paused = false
     get_tree().reload_current_scene()
@@ -566,7 +531,8 @@ func toggle_fullscreen() -> void:
     GameState.fullscreen = win.mode != Window.MODE_FULLSCREEN
     win.mode = Window.MODE_FULLSCREEN if GameState.fullscreen else Window.MODE_WINDOWED
     GameState.save_settings()
-    pause_menu.refresh_fullscreen_label()
+    if pause_menu != null:
+        pause_menu.refresh_fullscreen_label()
     if mode == Mode.RUNNING:
         Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
     AudioManager.play_2d("ui_click", -14.0)

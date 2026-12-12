@@ -260,11 +260,12 @@ func show_result(result: Dictionary) -> void:
     for c in _best.get_children():
         c.queue_free()
     var b0 := _best.get_child_count()
-    var date_str := Time.get_date_string_from_system()
+    var date_str := String(result.get("daily_key", GameState.today_str()))
     if bool(result.get("development_run",false)):
         _line(_best, "重制试运行 · 不记生涯 / 排行 / 解锁", Ui.S_BODY, Ui.GOLD)
     elif result["daily"] and GameState.best_scores.has(date_str):
-        _line(_best, "每日挑战 · 今日最佳 %s" % GameState.best_scores[date_str], Ui.S_TINY, Ui.GOLD)
+        var day := "今日" if date_str == GameState.today_str() else date_str
+        _line(_best, "每日挑战 · %s最佳 %s" % [day, GameState.best_scores[date_str]], Ui.S_TINY, Ui.GOLD)
     elif result["daily"]:
         _line(_best, "每日挑战 · 今日首次成绩", Ui.S_TINY, Ui.MUTED)
     else:

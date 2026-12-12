@@ -1,4 +1,4 @@
-extends Node
+extends Node3D
 ## 菜单背景机位：室内慢推镜头串，镜头之间压黑转场 —— 绝不飞过墙。
 ##
 ## 旧版是一条外圈环绕（半径 21 m、高 7.5 m 俯视）：拍到的是屋顶和院子，而且外圈那条
@@ -25,12 +25,12 @@ var _fallback := false
 func setup(root: Node3D, map_key: String) -> void:
     cam = Camera3D.new()
     cam.fov = 66.0
-    root.add_child(cam)
+    add_child(cam)
     cam.make_current()
     # 压黑层压在主菜单（layer 20）之下、3D 之上：转场时字还在，只把背景吃掉。
     var layer := CanvasLayer.new()
     layer.layer = 19
-    root.add_child(layer)
+    add_child(layer)
     _fade = ColorRect.new()
     _fade.color = Color(0.0, 0.0, 0.0, 1.0)
     _fade.set_anchors_preset(Control.PRESET_FULL_RECT)
