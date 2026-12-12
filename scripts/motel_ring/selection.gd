@@ -1,5 +1,13 @@
 extends Control
-## Independent motel entry; choices never write progression or settings to disk.
+## 独立重制地图入口（双环旅馆）；本页的选择不写生涯、不写设置。
+##
+## 样式（2026-12-07 方向 C）：这一页原来自带一套青绿色板（172b2b / 223a38 / 718474 …），
+## 和主菜单那套不是一家人 —— 现在底色、卡片、字号、颜色全部走 ui_kit 与 theme.tres。
+## 但**布局契约一个字没动**：panel / scroll 两个节点名、四个行动按钮 ≥44px、
+## 以及「键盘焦点能滚到每一颗按钮」这条（tests/motel_ring/mission_selection.gd 在五种
+## 视口尺寸下量它，含 390×844 竖屏）—— 所以按钮用 Ui.button 之后必须把焦点模式还回去，
+## Ui.button 工厂默认是 FOCUS_NONE。
+const Ui := preload("res://scripts/ui/ui_kit.gd")
 const MISSION = "res://scenes/dev/motel_ring_mission.tscn"
 var actions: Array[Button] = []
 var team: CheckBox
@@ -14,17 +22,16 @@ func _ready() -> void:
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     var bg := ColorRect.new()
-    bg.color = Color("172b2b")
+    bg.color = Color(Ui.SCRIM, 1.0)
     bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(bg)
     panel = PanelContainer.new()
-    var style := StyleBoxFlat.new()
-    style.bg_color = Color("223a38")
-    style.border_color = Color("718474")
-    style.set_border_width_all(1)
-    style.set_content_margin_all(24)
-    panel.add_theme_stylebox_override("panel", style)
+    # pad 传 25 而不是 24：panel_style 的上下边距是 pad*0.6，24 会得到 14.4 ——
+    # 滚动页高度就成了小数，而 scroll_vertical 只能取整，最底下那颗按钮会差 0.8px 露不全
+    # （实测：960×640 下 back 按钮底边比滚动区底边低 0.8px，键盘可达那条判据翻脸）。
+    panel.add_theme_stylebox_override("panel",
+        Ui.panel_style(Color(Ui.PANEL_BG, 1.0), Ui.PANEL_EDGE, 3, 25.0))
     add_child(panel)
     scroll = ScrollContainer.new()
     scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -34,9 +41,9 @@ func _ready() -> void:
     col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     col.add_theme_constant_override("separation", 12)
     scroll.add_child(col)
-    line(col, "NIGHTFALL LODGE / COURTYARD RING", 16, Color("c5b89a"))
-    line(col, "夜栖旅馆 · 双环行动", 30, Color("eee7d7"))
-    line(col, "两层围合 · 16 间客房 · 双楼梯 · 内外廊换位", 18, Color("c5d2c6"))
+    tline(col, "NIGHTFALL LODGE / COURTYARD RING", &"HeaderLabel")
+    tline(col, "夜栖旅馆 · 双环行动", &"TitleLabel")
+    tline(col, "两层围合 · 16 间客房 · 双楼梯 · 内外廊换位", &"MutedLabel")
     for i in 4:
         var operation := i
         var b := button(col, ["清剿｜控制嫌犯，收集物证并撤离", "解救｜释放两名人质，护送至前场", "守点｜守住办公室，阻止三路增援", "突袭｜找到二层装置，拆除后撤离"][i])
@@ -46,7 +53,6 @@ func _ready() -> void:
     team.text = "携带 AI 队友"
     team.button_pressed = GameState.with_buddy
     team.custom_minimum_size.y = 44
-    team.add_theme_font_size_override("font_size", 18)
     col.add_child(team)
     var row := HBoxContainer.new()
     row.add_theme_constant_override("separation", 12)
@@ -59,11 +65,11 @@ func _ready() -> void:
     variant.pressed.connect(func() -> void:
         GameState.level_variant = posmod(GameState.level_variant + 1, 3)
         refresh())
-    config = line(col, "", 18, Color("c5d2c6"))
+    config = tline(col, "", &"ValueLabel")
     refresh()
-    line(col, "F 交互 · X 喊话 · Esc 暂停；队友 F1 跟随 / F2 待命。", 16, Color("c5d2c6"))
-    line(col, "独立重制地图；本入口不写入旧生涯、解锁或排行榜。", 16, Color("c5b89a"))
-    error_label = line(col, "", 16, Color("ffbe9d"))
+    tline(col, "F 交互 · X 喊话 · Esc 暂停；队友 F1 跟随 / F2 待命。", &"MutedLabel")
+    tline(col, "独立重制地图；本入口不写入旧生涯、解锁或排行榜。", &"DimLabel")
+    error_label = tline(col, "", &"WarnLabel")
     error_label.visible = false
     back = button(col, "返回游戏主菜单")
     back.pressed.connect(back_to_game)
@@ -78,23 +84,22 @@ func _fit() -> void:
     panel.size = extent
     panel.position = (size - extent) * 0.5
 
-func line(parent: Node, text: String, font_size: int, color: Color) -> Label:
+## 一行只挂主题变体的字（字号 / 颜色 / 字距全由 theme.tres 决定），自动折行。
+func tline(parent: Node, text: String, variation: StringName) -> Label:
     var label := Label.new()
     label.text = text
     label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    label.add_theme_font_size_override("font_size", font_size)
-    label.add_theme_color_override("font_color", color)
+    label.theme_type_variation = variation
     parent.add_child(label)
+    Ui.pair_font(label, variation)
     return label
 
 func button(parent: Node, text: String) -> Button:
-    var b := Button.new()
-    b.text = text
+    var b := Ui.button(parent, text, -1, &"PanelButton")
     b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     b.custom_minimum_size = Vector2(0, 44)
-    b.add_theme_font_size_override("font_size", 18)
     b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    parent.add_child(b)
+    b.focus_mode = Control.FOCUS_ALL      # Ui.button 默认 FOCUS_NONE，这页要键盘可达
     return b
 
 func refresh() -> void:
@@ -110,7 +115,7 @@ func launch(operation: int) -> void:
     GameState.with_buddy = team.button_pressed
     GameState.daily_mode = false
     GameState.pending_seed = 0
-    var error := get_tree().change_scene_to_file(MISSION)
+    var error := LoadingGate.transition(MISSION, "夜栖旅馆 · 双环行动")
     if error != OK:
         _transitioning = false
         error_label.text = "无法载入地图，请检查资源完整性：" + str(error)
@@ -123,7 +128,7 @@ func back_to_game() -> void:
     _transitioning = true
     GameState.auto_start = false
     GameState.daily_mode = false
-    var error := get_tree().change_scene_to_file("res://scenes/main.tscn")
+    var error := LoadingGate.transition("res://scenes/main.tscn", "主菜单")
     if error != OK:
         _transitioning = false
         error_label.text = "无法返回主菜单：" + str(error)

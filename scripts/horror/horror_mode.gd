@@ -4,6 +4,7 @@ extends Node3D
 ## 按玩家所在房间驱动 enter_room 事件。玩法真值在数据与三件套里，本脚本只做场景接线。
 const Builder = preload("res://scripts/world/site/tv_station_mission_builder.gd")
 const GunKit = preload("res://scripts/weapons/gun_kit.gd")
+const PromptRow = preload("res://scripts/ui/prompt_row.gd")
 const DATA_PATH := "res://data/horror/channel_zero.json"
 const DOC_PATH := "res://data/horror/documents.json"
 const LEVEL_PATH := "res://data/levels/tv_station/tv_station.level.json"
@@ -110,7 +111,8 @@ var _consumed_interact: Dictionary = {}
 var _aimed_now: Dictionary = {}
 var _hero_cards: Dictionary = {}
 var _room_labels: Dictionary = {}
-var _prompt_label: Label
+## 交互提示：与主 HUD 同一个控件（scripts/ui/prompt_row.gd），键帽样式只有一份。
+var _prompt_row: Control
 var _subtitle_label: Label
 var _caught_rect: TextureRect
 ## 节目单引导（M5 收口）：data.objectives 表 → 当前该去哪。纯呈现层——
@@ -1688,16 +1690,11 @@ func _setup_ui() -> void:
 	_outline_label(_subtitle_label, 5)
 	_subtitle_label.visible = false
 	layer.add_child(_subtitle_label)
-	_prompt_label = Label.new()
-	_prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_prompt_label.anchor_left = 0.25
-	_prompt_label.anchor_right = 0.75
-	_prompt_label.anchor_top = 0.78
-	_prompt_label.anchor_bottom = 0.84
-	_prompt_label.add_theme_font_size_override("font_size", 18)
-	_outline_label(_prompt_label, 4)
-	_prompt_label.visible = false
-	layer.add_child(_prompt_label)
+	# 落点在字幕（0.68~0.76）下面那一带，和主 HUD 一样是键帽 + 动词 + 次行。
+	_prompt_row = PromptRow.new()
+	_prompt_row.cx = 640.0
+	_prompt_row.top = 562.0
+	layer.add_child(_prompt_row)
 	_build_guide_card(layer)
 	_build_equip_card(layer)
 	_build_paper_reader(layer)
@@ -2208,14 +2205,18 @@ func _update_interact_prompt() -> void:
 	_aimed_now = interactable_aimed(player.cam.global_position, -player.cam.global_transform.basis.z)
 	if _aimed_now.is_empty():
 		prompt_text = ""
+		if _prompt_row != null:
+			_prompt_row.hide_prompt()
 	else:
 		var kind := String(_aimed_now.get("kind", ""))
 		var verb := "拿取" if kind == "pickup" else ("阅读" if kind == "read" else "互动")
-		prompt_text = "[F] %s · %s" % [verb, String(_aimed_now.get("label", ""))]
+		var label := String(_aimed_now.get("label", ""))
+		if _prompt_row != null:
+			_prompt_row.show_prompt("按", "F", verb, [label] if label != "" else [])
+			prompt_text = _prompt_row.text
+		else:
+			prompt_text = "[F] %s · %s" % [verb, label]
 	prompt_visible = prompt_text != ""
-	if _prompt_label != null:
-		_prompt_label.text = prompt_text
-		_prompt_label.visible = prompt_visible
 
 
 func activate_interactable(row: Dictionary) -> void:
@@ -2225,6 +2226,8 @@ func activate_interactable(row: Dictionary) -> void:
 	_aimed_now = {}
 	prompt_text = ""
 	prompt_visible = false
+	if _prompt_row != null:
+		_prompt_row.hide_prompt()
 	if String(row.get("kind", "")) == "read":
 		# 阅读不消费：纸留在桌上，可反复读（消费位只给一次性交互/拾取）。
 		_open_paper(String(row.get("doc", "")))

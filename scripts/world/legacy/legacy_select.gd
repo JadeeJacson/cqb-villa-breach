@@ -18,22 +18,21 @@ func _ready() -> void:
     add_child(root)
 
     var dim := ColorRect.new()
-    dim.color = Color(0.02, 0.03, 0.05, 0.86)
+    dim.color = Color(Ui.SCRIM, 0.88)
     dim.set_anchors_preset(Control.PRESET_FULL_RECT)
     dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
     root.add_child(dim)
-    Ui.vignette(root, 0.6)
-    Ui.scanlines(root, 0.10)
-    Ui.deco(root, Ui.Deco.K_BRACKETS, Vector2.ZERO, Vector2.ZERO,
-        {"pad": Vector2(14.0, 14.0), "arm": 30.0, "col": Color(Ui.AMBER, 0.55)}, true)
-    Ui.deco(root, Ui.Deco.K_TOPBAR, Vector2(28.0, 14.0), Vector2(1224.0, 28.0),
-        {"tag": "ARCHIVE", "tag2": "经典地图", "col": Ui.AMBER})
+    # 风格层（2026-12-07 方向 C）：整屏一块深色 + 抬头一行琥珀小字。
+    # 暗角 / 扫描线 / 取景括号 / 「ARCHIVE」机位栏那一套（2026-10-22）撤了 ——
+    # 这一页和主菜单得是同一套界面，不是在上面再套一层取景器。
+    Ui.tlabel(root, "经典地图 · ARCHIVE", &"HeaderLabel", Vector2(CX - 400.0, 44.0),
+        Vector2(800.0, 22.0), HORIZONTAL_ALIGNMENT_CENTER, CX)
 
-    var title := Ui.label_c(root, "经 典 地 图", Ui.S_HERO, Color(0.96, 0.93, 0.85),
-        CX, 84.0, 640.0, 80.0, true)
-    title.add_theme_font_override("font", Ui.font_spaced(true, 6))
-    var sub := Ui.label_c(root, "老图为体验保留 · 玩法与分数线按当年口径，不计正位进度",
-        Ui.S_TINY, Ui.MUTED, CX, 168.0, 720.0, 24.0)
+    Ui.tlabel(root, "经 典 地 图", &"HeroLabel", Vector2(CX - 320.0, 84.0),
+        Vector2(640.0, 80.0), HORIZONTAL_ALIGNMENT_CENTER, CX)
+    Ui.tlabel(root, "老图为体验保留 · 玩法与分数线按当年口径，不计正位进度",
+        &"MutedLabel", Vector2(CX - 360.0, 186.0), Vector2(720.0, 24.0),
+        HORIZONTAL_ALIGNMENT_CENTER, CX)
 
     var col := VBoxContainer.new()
     col.name = "经典卡列"
@@ -50,14 +49,14 @@ func _ready() -> void:
     _card(col, "别墅 · 旧切片预览", "历史美术切片 · 非完整行动",
         "res://scenes/dev/villa_art_slice.tscn", -1)
 
-    var back := Ui.button(col, "返 回 主 菜 单", Ui.S_BODY)
+    var back := Ui.button(col, "返 回 主 菜 单", -1, &"PanelButton")
     back.custom_minimum_size = Vector2(0, 40)
     back.pressed.connect(func() -> void: _go("res://scenes/main.tscn", "主菜单"))
 
 
 ## 一张老图卡：按钮 + 说明行
 func _card(parent: VBoxContainer, text: String, note: String, scene: String, op: int) -> void:
-    var b := Ui.button(parent, text, Ui.S_LEAD)
+    var b := Ui.button(parent, text, -1, &"PanelButton")
     b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     b.custom_minimum_size = Vector2(0, 46)
     b.pressed.connect(func() -> void: _go(scene, text, op))
@@ -77,7 +76,7 @@ func _depot_card(parent: VBoxContainer) -> void:
     parent.add_child(row)
     for def in [["清剿", Objectives.SWEEP], ["解救", Objectives.RESCUE], ["守点", Objectives.HOLD]]:
         var op := int(def[1])
-        var b := Ui.button(row, "北仓 · 老图 · %s" % String(def[0]), Ui.S_LEAD)
+        var b := Ui.button(row, "北仓 · 老图 · %s" % String(def[0]), -1, &"PanelButton")
         b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         b.custom_minimum_size = Vector2(0, 46)

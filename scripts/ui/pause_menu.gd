@@ -26,6 +26,7 @@ const BINDINGS := [
 ]
 
 var _bind_panel: Control
+var _root: Control                       # 整页（压暗 + 全部控件）：打开时它自己淡入
 var _bind_buttons: Dictionary = {}     # action -> Button
 var _awaiting_action := ""
 var _hint: Label
@@ -47,23 +48,23 @@ func _ready() -> void:
     var root := Control.new()
     root.set_anchors_preset(Control.PRESET_FULL_RECT)
     add_child(root)
+    _root = root
 
     var dim := ColorRect.new()
-    dim.color = Color(0.02, 0.02, 0.04, 0.78)
+    dim.color = Color(Ui.SCRIM, 0.88)
     dim.set_anchors_preset(Control.PRESET_FULL_RECT)
     root.add_child(dim)
 
-    # 风格层（2026-10-22）：暗角 + 扫描线 + 取景括号 + 「HOLD」机位栏。纯装饰，不进 audit。
-    Ui.vignette(root, 0.6)
-    Ui.scanlines(root, 0.10)
-    Ui.deco(root, Ui.Deco.K_BRACKETS, Vector2.ZERO, Vector2.ZERO,
-        {"pad": Vector2(14, 14), "arm": 30.0}, true)
-    Ui.deco(root, Ui.Deco.K_TOPBAR, Vector2(28, 14), Vector2(1224, 28),
-        {"mode": Ui.Deco.M_PAUSE, "tag": "HOLD", "tag2": "SYSTEM STANDBY", "col": Ui.AMBER})
+    # 风格层（2026-12-07 方向 C）：整屏一块深色 + 抬头一行琥珀小字。
+    # 暗角 / 扫描线 / 取景括号 / 「HOLD」机位栏那一套（2026-10-22）撤了 ——
+    # 暂停菜单和主菜单得是同一套界面，不是在上面再套一层取景器。
+    Ui.tlabel(root, "行动暂停 · HOLD", &"HeaderLabel", Vector2(640 - 400, 44),
+        Vector2(800, 22), HORIZONTAL_ALIGNMENT_CENTER, 640)
 
-    var pause_title := _mk_title(root, "已 暂 停", Ui.S_NUM, Vector2(640, 90))
+    var pause_title := _mk_title(root, "已 暂 停", Ui.S_NUM, Vector2(640, 84))
     Ui.ink(pause_title, Ui.S_NUM, Ui.INK, true, 0)
-    _mk_btn(root, "继 续", Vector2(640, 190), func() -> void: resume_requested.emit())
+    _mk_btn(root, "继 续", Vector2(640, 190), func() -> void: resume_requested.emit(),
+        &"PrimaryButton")
     _mk_btn(root, "重 开 本 局", Vector2(640, 255), func() -> void: restart_requested.emit())
     _mk_btn(root, "返 回 主 菜 单", Vector2(640, 320), func() -> void: menu_requested.emit())
     _mk_btn(root, "键 位 设 置", Vector2(640, 385), func() -> void:
@@ -181,8 +182,6 @@ func _ready() -> void:
     nvg_bg.color = Color(0.02, 0.03, 0.025, 0.98)
     nvg_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     nvg_panel.add_child(nvg_bg)
-    Ui.deco(nvg_panel, Ui.Deco.K_BRACKETS, Vector2.ZERO, Vector2.ZERO,
-        {"pad": Vector2(40, 40), "arm": 44.0, "col": Color(Ui.OK, 0.55)}, true)
     _mk_title(nvg_panel, "夜 视 镜", Ui.S_TITLE, Vector2(640, 180))
     _mk_title(nvg_panel, "切换键可重绑 · 夜视不向敌人发光", Ui.S_BODY, Vector2(640, 235))
     for index in 2:
@@ -215,6 +214,35 @@ func _ready() -> void:
     visibility_changed.connect(func() -> void:
         if not visible and _graphics_panel != null:
             _graphics_panel.close_panel())
+    visibility_changed.connect(_play_open)
+
+
+## 打开时整页淡入 0.16s：暂停那一下从游戏画面里"浮"出来，而不是啪地盖上去。
+## **只动不透明度**——控件位置尺寸一个字不动，audit 的判据量不到变化。
+func _play_open() -> void:
+    if not visible or _root == null:
+        return
+    _root.modulate.a = 0.0
+    var tw := create_tween()
+    tw.tween_property(_root, "modulate:a", 1.0, 0.16) \
+        .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+## 悬停高亮淡入：主题里的 hover 是「啪」地换一块底色，这里给每颗按钮一份自己的
+## hover 样式盒，从全透明推到主题那个值（0.12s）。同样不碰几何。
+func _hover_fade(b: Button) -> void:
+    var src := b.get_theme_stylebox("hover") as StyleBoxFlat
+    if src == null or src.bg_color.a <= 0.0:
+        return
+    var sb := src.duplicate() as StyleBoxFlat
+    var target := sb.bg_color.a
+    sb.bg_color.a = 0.0
+    b.add_theme_stylebox_override("hover", sb)
+    b.mouse_entered.connect(func() -> void:
+        sb.bg_color.a = 0.0
+        var tw := create_tween()
+        tw.tween_property(sb, "bg_color:a", target, 0.12) \
+            .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT))
 
 
 ## pos 传的是**中心**（旧写法 `pos - (200,0)` 配 400 宽等价，现在换成 label_c 好让 audit 量得到）
@@ -222,10 +250,12 @@ func _mk_title(parent: Control, text: String, size: int, pos: Vector2) -> Label:
     return Ui.label_c(parent, text, size, Ui.INK, pos.x, pos.y, 400, size + 12)
 
 
-func _mk_btn(parent: Control, text: String, pos: Vector2, cb: Callable) -> Button:
-    var b := Ui.button(parent, text, Ui.S_LEAD)
+func _mk_btn(parent: Control, text: String, pos: Vector2, cb: Callable,
+        variation := &"PanelButton") -> Button:
+    var b := Ui.button(parent, text, -1, variation)
     b.position = pos - Vector2(120, 0)
     b.size = Vector2(240, 44)
+    _hover_fade(b)
     b.pressed.connect(cb)
     return b
 
@@ -274,8 +304,6 @@ func _build_bind_panel() -> void:
     border.size = Vector2(804, 644)
     _bind_panel.add_child(border)
     _bind_panel.move_child(border, 1)
-    Ui.deco(_bind_panel, Ui.Deco.K_DOSSIER, Vector2(240, 40), Vector2(800, 640),
-        {"tag": "KEY BINDINGS", "tag2": "SEC-04 · 键位"})
 
     _mk_title(_bind_panel, "键 位 设 置", Ui.S_TITLE, Vector2(640, 78))
     _mk_title(_bind_panel, "点击按键位 → 按新键 · Esc 取消", Ui.S_TINY, Vector2(640, 112))
@@ -300,7 +328,7 @@ func _build_bind_panel() -> void:
 
         # 键位那颗按钮挤在 32px 的行距里：上下留 2px 内边距，
         # 用默认的 8px 会把最小高度顶到 40 → 实测相邻两行压叠 9px
-        var b := Ui.button(_bind_panel, "", Ui.S_BODY, 2.0)
+        var b := Ui.button(_bind_panel, "", Ui.S_BODY)
         b.position = Vector2(base_x + 120, y - 2)
         b.size = Vector2(120, 28)
         var action_name: String = def[0]

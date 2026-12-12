@@ -33,7 +33,7 @@ var _honor: VBoxContainer
 var _best: VBoxContainer
 var _body: VBoxContainer
 var _left: VBoxContainer
-var _rank_frame: Control      # 评级「印章框」（纯装饰，随评级换色）
+var _rank_rule: ColorRect      # 评级上面那截标线（纯装饰，随评级换色）
 
 
 func _ready() -> void:
@@ -45,24 +45,28 @@ func _ready() -> void:
     _root.visible = false
 
     var dim := ColorRect.new()
-    dim.color = Color(0.02, 0.02, 0.04, 0.86)
+    dim.color = Color(Ui.SCRIM, 0.90)
     dim.set_anchors_preset(Control.PRESET_FULL_RECT)
     dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _root.add_child(dim)
 
-    # 风格层（2026-10-22）：暗角 + 扫描线 + 取景括号 + 「DEBRIEF」机位栏（PLAYBACK 模式）。纯装饰。
-    Ui.vignette(_root, 0.55)
-    Ui.scanlines(_root, 0.10)
-    Ui.deco(_root, Ui.Deco.K_BRACKETS, Vector2.ZERO, Vector2.ZERO,
-        {"pad": Vector2(14, 14), "arm": 30.0}, true)
-    Ui.deco(_root, Ui.Deco.K_TOPBAR, Vector2(28, 14), Vector2(1224, 28),
-        {"mode": Ui.Deco.M_PLAY, "tag": "DEBRIEF", "tag2": "MISSION REPORT", "col": Ui.AMBER})
+    # 风格层（2026-12-07 方向 C）：整屏一块深色 + 抬头一行琥珀小字。
+    # 取景括号 / REC 顶栏 / 扫描线 / 档案框那一套（2026-10-22）全撤了 ——
+    # 菜单是"没有框"的，结算屏再画一层取景器就像两套界面叠在一起。
+    Ui.tlabel(_root, "行动结算 · DEBRIEF", &"HeaderLabel", Vector2(CX - 450.0, 12.0),
+        Vector2(900.0, 22.0), HORIZONTAL_ALIGNMENT_CENTER, CX)
 
-    _title = Ui.label_c(_root, "", Ui.S_TITLE, Ui.INK, CX, 34, 900, 36, true)
+    _title = Ui.tlabel(_root, "", &"TitleLabel", Vector2(CX - 450.0, 38.0),
+        Vector2(900.0, 36.0), HORIZONTAL_ALIGNMENT_CENTER, CX)
 
-    # 评级印章框：先于左列加入 → 画在评级字母后面
-    _rank_frame = Ui.deco(_root, Ui.Deco.K_DOSSIER, Vector2(RANK_X - 120.0, 98.0),
-        Vector2(240.0, 172.0), {"tag": "GRADE", "tag2": "评级"})
+    # 评级：一截琥珀短线 + 大字母（印章框撤了，字母自己就是印章）
+    _rank_rule = ColorRect.new()
+    _rank_rule.name = "评级标线"
+    _rank_rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _rank_rule.color = Color(Ui.AMBER, 0.60)
+    _rank_rule.position = Vector2(RANK_X - 20.0, 98.0)
+    _rank_rule.size = Vector2(40.0, 2.0)
+    _root.add_child(_rank_rule)
 
     # 左列：评级 + 本地排行。旧版所有东西挤在一列居中，统计块 17 行装进 240px 的框
     # （竖溢 270px），尾巴直接盖在两颗按钮上 —— 分成两列之后各自都装得下。
@@ -107,10 +111,10 @@ func _ready() -> void:
     btns.size = Vector2(300, 120)
     btns.add_theme_constant_override("separation", 10)
     _root.add_child(btns)
-    _mk_btn(btns, "再 来 一 次（R）", func() -> void: restart_requested.emit())
-    _mk_btn(btns, "返 回 主 菜 单", func() -> void: menu_requested.emit())
+    _mk_btn(btns, "再 来 一 次（R）", func() -> void: restart_requested.emit(), &"PrimaryButton")
+    _mk_btn(btns, "返 回 主 菜 单", func() -> void: menu_requested.emit(), &"PanelButton")
 
-    _replay_button = Ui.button(_root, "查看战局回放", Ui.S_BODY)
+    _replay_button = Ui.button(_root, "查看战局回放", -1, &"PanelButton")
     _replay_button.position = Vector2(930, 630)
     _replay_button.size = Vector2(300, 44)
     _replay_button.disabled = true
@@ -154,8 +158,8 @@ func _line(parent: Control, text: String, sz: int, col: Color, wrap := true) -> 
     return l
 
 
-func _mk_btn(parent: Control, text: String, cb: Callable) -> void:
-    var b := Ui.button(parent, text, Ui.S_BODY)
+func _mk_btn(parent: Control, text: String, cb: Callable, variation: StringName) -> void:
+    var b := Ui.button(parent, text, -1, variation)
     b.custom_minimum_size = Vector2(300, 44)
     b.pressed.connect(cb)
 
@@ -186,8 +190,7 @@ func show_result(result: Dictionary) -> void:
         "F": Color(0.85, 0.3, 0.25),
     }
     _tint(_rank, rank_colors[rk])
-    _rank_frame.set("col", Color(rank_colors[rk], 0.60))
-    _rank_frame.queue_redraw()
+    _rank_rule.color = Color(rank_colors[rk], 0.60)
     _stamp_rank()
     _rank_note.text = "本图 S 线 %ds" % int(result.get("par_s", 0)) \
         if float(result.get("par_s", 0.0)) > 0.0 else ""
@@ -283,16 +286,16 @@ func show_result(result: Dictionary) -> void:
     _reveal(_best.get_children().slice(b0), 0.20)
 
 
-## 评级「盖章」：印章框从略大缩回原位 + 字母淡入。动的是装饰框与 modulate，
+## 评级「盖章」：那截标线从宽收窄 + 字母淡入。动的是装饰线与 modulate，
 ## 不碰评级 Label 的 scale / position —— audit 量的几何一格不变。
 ## Tween 设成「暂停也走」：结算时树若处于暂停，不能让字母卡在透明里。
 func _stamp_rank() -> void:
     _rank.modulate.a = 0.0
-    _rank_frame.pivot_offset = _rank_frame.size * 0.5
-    _rank_frame.scale = Vector2(1.14, 1.14)
+    _rank_rule.pivot_offset = _rank_rule.size * 0.5
+    _rank_rule.scale = Vector2(2.4, 1.0)
     var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
-    tw.tween_property(_rank_frame, "scale", Vector2.ONE, 0.28) \
-        .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+    tw.tween_property(_rank_rule, "scale", Vector2.ONE, 0.28) \
+        .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
     tw.tween_property(_rank, "modulate:a", 1.0, 0.22)
 
 

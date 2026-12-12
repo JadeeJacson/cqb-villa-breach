@@ -13,6 +13,9 @@ const GRAIN := 0.03
 ## 玩家把画面调成什么样都不该把那条契约弄红。
 static var vignette_amount := VIGNETTE
 static var grain_amount := GRAIN
+## 阵亡演出：0 = 正常，1 = 世界抽干成灰并压暗。GameManager 在玩家倒地时把它推上去。
+## 这一层在 HUD 之下 —— 3D 世界与枪一起变灰，弹药数、准星这些界面字仍然清晰。
+static var desat_amount := 0.0
 
 var hud: HUD = null
 var _mat: ShaderMaterial
@@ -30,6 +33,7 @@ var _deband_previous := false
 
 func _ready() -> void:
     layer = 7
+    desat_amount = 0.0      # 每次新场景自带一份后处理：上一局死在灰里，这一局不许接着灰
     _mat = ShaderMaterial.new()
     _mat.shader = _shader()
     var rect := ColorRect.new()
@@ -64,6 +68,7 @@ func _process(delta: float) -> void:
     _mat.set_shader_parameter("blind", blind)
     _mat.set_shader_parameter("vignette", vignette_amount)
     _mat.set_shader_parameter("grain", grain_amount)
+    _mat.set_shader_parameter("desat", desat_amount)
     _mat.set_shader_parameter("time", float(Time.get_ticks_msec()) * 0.001)
 
 
@@ -76,6 +81,7 @@ render_mode blend_disabled;
 uniform sampler2D screen : hint_screen_texture, filter_linear_mipmap;
 uniform float vignette = 0.34;
 uniform float grain = 0.03;
+uniform float desat = 0.0;
 uniform float blind = 0.0;
 uniform float time = 0.0;
 uniform float nvg = 0.0;
@@ -110,6 +116,12 @@ void fragment() {
         }
         col = mix(col, smear / 5.0, clamp(blind * 1.6, 0.0, 1.0));
         col += vec3(1.0, 0.97, 0.9) * blind * blind * 0.9;
+    }
+
+    if (desat > 0.001) {
+        // 阵亡：先抽色再压暗，压暗只到 0.72 —— 全黑会把「倒在哪儿」这个信息一起吃掉
+        float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        col = mix(col, vec3(lum) * 0.72, desat);
     }
 
     float d = distance(uv, vec2(0.5, 0.5)) * 1.42;

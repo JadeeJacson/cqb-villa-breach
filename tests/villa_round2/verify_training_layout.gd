@@ -30,7 +30,7 @@ func _practice_fits(scene: Node, name_tag: String) -> void:
     check(scene.prompt.visible and not scene.panel.visible,name_tag+": practice prompt visible")
     check(not rectangle.intersects(scene.hud._task_box.get_global_rect()),name_tag+": no objective/light HUD overlap")
     check(not rectangle.intersects(scene.hud._time_box.get_global_rect()),name_tag+": no timer overlap")
-    check(not rectangle.intersects(scene.hud._interact.get_global_rect()),name_tag+": center interaction remains clear")
+    check(not rectangle.intersects(scene.hud._prompt.get_global_rect()),name_tag+": center interaction remains clear")
     check(scene.prompt.get_minimum_size().y <= scene.prompt.size.y,name_tag+": wrapped text fits allocated height")
     check(scene.prompt.autowrap_mode == TextServer.AUTOWRAP_WORD_SMART and scene.prompt.vertical_alignment == VERTICAL_ALIGNMENT_TOP,name_tag+": readable top-aligned wrapping")
     check(_opaque(scene.prompt,"normal"),name_tag+": readable backing on bright world")

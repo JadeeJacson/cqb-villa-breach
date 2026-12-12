@@ -14,6 +14,8 @@ const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 ## 4. 压在 3D 上的字一律带描边 —— 体检帧里 26px 的简报字盖在亮灰地面上就糊。
 
 const Ui := preload("res://scripts/ui/ui_kit.gd")
+## 交互提示那一块（键帽 + 动词 + 次行）。样式只在这一个文件里，恐怖模式用的是同一份。
+const PromptRow := preload("res://scripts/ui/prompt_row.gd")
 ## 潜行片 D：噪声读数只在 Hears.enabled（潜行规则）时出现
 const Hears = preload("res://scripts/core/hears.gd")
 
@@ -23,6 +25,8 @@ const RIGHT_X := Ui.FRAME.x - M # 右边界定死一个，右侧所有读数对�
 const FEED_MAX := 6             # 消息栈最多几行，多了从最旧那条挤掉
 const HP_W := 240.0             # 血条宽：_update_hp 与血条底共用这一个数
 const BRIEF_W := 728.0          # 简报卡里正文的宽度（卡片 = 这个数 + 两侧 26 内边距）
+# 交互提示的竖向落点：准星 360、门提示 388~410、弹药区 596 起 —— 这一带是空的。
+const PROMPT_TOP := 498.0
 
 var player: Player = null
 
@@ -41,7 +45,7 @@ var _buddy_downed_announced := false
 var _timer: Label
 var _feed_box: VBoxContainer        # 消息栈：一行一个 Label，才能分色分级
 var _feed_rows: Array[Label] = []
-var _interact: Label
+var _prompt: Control                # 交互提示整块（键帽 + 动词 + 次行），中心钉在 640
 var _briefing: RichTextLabel        # 简报卡：抬头与正文不同字号，只能富文本
 var _briefing_card: Panel
 var _flashlight_hint: Label
@@ -72,9 +76,6 @@ var _ammo_box: VBoxContainer
 # 风格层（2026-10-22）：下面这些全是装饰/反馈件，不承载必读信息，也不进 audit
 var _task_bar: ColorRect               # 任务区左侧的琥珀竖标
 var _feed_pips: Array[ColorRect] = []  # 消息栈右侧的分级色标（跟 TIER_COLOR 同色）
-var _interact_plate: Panel             # 交互提示底板（琥珀左右边）
-var _interact_shown := false
-var _interact_tween: Tween
 var _brief_tween: Tween
 # 读数节流（2026-10-25）：目标行与倒计时每 0.2s 重算一次就够 —— 每帧扫敌人/人质/物证
 # 四组节点 + 按名字找卡车，是主线程（本来就 CPU 饱和）白缴的税；准星/受击仍逐帧。
@@ -225,7 +226,8 @@ func _build() -> void:
     _root.set_anchors_preset(Control.PRESET_FULL_RECT)
     _root.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(_root)
-    Ui.vignette(_root, 0.30)      # 取景器暗角：压在所有 HUD 件的最底下
+    # 风格层（2026-12-07 方向 C）：HUD 不再垫一层取景器暗角 —— 暗角是后处理那一份
+    # （PostFX.vignette_amount，玩家能在画质面板里调），界面上再叠一层只会让四角发灰。
 
     _build_briefing()
     _build_task()
@@ -234,26 +236,16 @@ func _build() -> void:
     _build_vitals()
     _build_ammo()
 
-    # 交互提示：真居中。原来这里写的是 `position=(640,560) + 宽 500 + 居中对齐`，
-    # 那个 640 是**左上角**，于是这行字实际画在 842~938（中心 890，偏右 250px）——
-    # 和简报那一屏是同一个坑，简报已经改过，这两行是漏网的。
-    # 框给两行高 + 折行：门那一行有五种按法（点按开缝 / 按住开到底 / 后退着按 / V 踹 / C+F 观察），
-    # 折成两行读，比删掉其中一种诚实。
-    # 底板先于文字加入 → 画在字后面；位置/尺寸每帧跟着文字走（_update_interact_plate）
-    _interact_plate = Panel.new()
-    _interact_plate.name = "交互底板"
-    _interact_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    var plate_sb := StyleBoxFlat.new()
-    plate_sb.bg_color = Color(0.02, 0.03, 0.05, 0.58)
-    plate_sb.border_color = Ui.AMBER
-    plate_sb.border_width_left = 3
-    plate_sb.border_width_right = 3
-    _interact_plate.add_theme_stylebox_override("panel", plate_sb)
-    _interact_plate.visible = false
-    _root.add_child(_interact_plate)
-    _interact = Ui.label_c(_root, "", Ui.S_LEAD, Ui.INK, Ui.FRAME.x * 0.5, 538.0, 640.0, 58.0, true, 3)
-    _interact.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    _interact.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+    _build_prompt()
+
+
+# ---- 交互提示：主行 = 「按住/点按」+ 键帽 + 动词，其余按法降成下面一行灰字 ----
+# 样式全在 scripts/ui/prompt_row.gd 里（恐怖模式共用同一份），这里只管落点。
+func _build_prompt() -> void:
+    _prompt = PromptRow.new()
+    _prompt.cx = Ui.FRAME.x * 0.5
+    _prompt.top = PROMPT_TOP
+    _root.add_child(_prompt)
 
 
 ## 分区里的一个文本行：带描边（压在 3D 上必须有），宽度只吃自己那份（SHRINK_BEGIN），
@@ -299,9 +291,8 @@ func _build_briefing() -> void:
     _briefing_card.position = Vector2(Ui.FRAME.x * 0.5 - 390.0, 56.0)
     _briefing_card.size = Vector2(780, 60)
     _root.add_child(_briefing_card)
-    # 档案卡抬头：铺满整张卡（锚点），在文字之下；抬头字画在卡片外沿的留白里
-    Ui.deco(_briefing_card, Ui.Deco.K_DOSSIER, Vector2.ZERO, Vector2.ZERO,
-        {"tag": "MISSION BRIEFING", "tag2": "行动简报", "col": Ui.AMBER}, true)
+    # 档案框抬头（2026-10-22）撤了：卡片第一行本来就是行动名（见 _briefing_bbcode），
+    # 再在外沿画一层「MISSION BRIEFING」等于同一件事说两遍。
 
     _briefing = RichTextLabel.new()
     _briefing.name = "L:简报"
@@ -346,9 +337,6 @@ func _build_time() -> void:
     _timer = _zone_label(_time_box, "00:00", Ui.S_LEAD, Ui.INK, true, true)
     _truck_timer = _zone_label(_time_box, "", Ui.S_BODY, Ui.WARN, false, true)
     _truck_timer.visible = false
-    # REC 红点：钉在计时数字左边的留白里（数字右对齐，最宽也不过 60px）
-    Ui.deco(_root, Ui.Deco.K_REC_DOT, Vector2(RIGHT_X - 88.0, 26.0), Vector2(10.0, 10.0),
-        {"col": Ui.REC_RED})
 
 
 # ---- 右侧：消息栈。一行一个 Label 才能分级上色（原来一整块琥珀色，击毙和电台词一个样）----
@@ -386,10 +374,10 @@ func _build_vitals() -> void:
     _hp_fill.position = Vector2(M + 1, top + 33)
     _hp_fill.size = Vector2(HP_W - 2, 8)
     _root.add_child(_hp_fill)
-    # 血条 10% 刻度 + 「HP」小标：数字右侧的留白里（三位数最宽 ~40px，标签从 +44 起）
-    Ui.deco(_root, Ui.Deco.K_TICKS, Vector2(M, top + 32.0), Vector2(HP_W, 10.0))
-    Ui.deco(_root, Ui.Deco.K_TEXT, Vector2(M + 44.0, top + 8.0), Vector2(30.0, 14.0),
-        {"tag": "HP", "col": Color(Ui.MUTED, 0.9)})
+    # 「HP」小标留在数字右侧的留白里（三位数最宽 ~40px，标签从 +44 起）；
+    # 血条上那排 10% 刻度撤了 —— 它不量任何东西，只是让一条 10px 的条看起来像仪表。
+    Ui.label(_root, "HP", Ui.S_TINY, Color(Ui.MUTED, 0.9), Vector2(M + 44.0, top + 8.0),
+        Vector2(30.0, 14.0), HORIZONTAL_ALIGNMENT_LEFT, false, 3)
 
 
 # ---- 右下：弹药。武器名 / 弹匣+备弹 / 投掷物，整列贴右边界 ----
@@ -678,8 +666,11 @@ func _process(delta: float) -> void:
         _buddy_lbl.visible = false
 
     # 交互提示：简报期间让位（那 5.5 秒屏上只有简报，读字的时候不需要提示按键）
-    _interact.text = "" if _briefing_active() else player.current_interact_text
-    _update_interact_plate()
+    if _briefing_active():
+        show_prompt("", "", "", [])
+    else:
+        show_prompt(player.interact_prefix, player.interact_key, player.interact_verb,
+            player.interact_hints, player.interact_progress)
 
     # 准星
     var spread := 8.0
@@ -938,32 +929,10 @@ func _tint_ammo(mag: int, data: Resource, reserve: int) -> void:
     _tint(_ammo_reserve, Ui.DANGER if reserve <= 0 else Ui.MUTED)
 
 
-## 交互提示底板：跟着文字的宽/行数走；只在「从无到有」那一下弹出（文字逐帧变，如进度百分比，不重放）。
-func _update_interact_plate() -> void:
-    var txt := _interact.text
-    if txt == "":
-        _interact_plate.visible = false
-        _interact_shown = false
-        return
-    var w := minf(Ui.text_width(_interact, txt), _interact.size.x) + 40.0
-    var lines := maxi(_interact.get_line_count(), 1)
-    var h := float(lines) * float(_interact.get_line_height()) + 14.0
-    var cx := _interact.position.x + _interact.size.x * 0.5
-    var bottom := _interact.position.y + _interact.size.y + 2.0
-    _interact_plate.size = Vector2(w, h)
-    _interact_plate.position = Vector2(cx - w * 0.5, bottom - h)
-    _interact_plate.pivot_offset = Vector2(w * 0.5, h * 0.5)
-    _interact_plate.visible = true
-    if not _interact_shown:
-        _interact_shown = true
-        if _interact_tween != null and _interact_tween.is_valid():
-            _interact_tween.kill()
-        _interact_plate.scale = Vector2(0.9, 0.9)
-        _interact_plate.modulate.a = 0.0
-        _interact_tween = create_tween().set_parallel(true)
-        _interact_tween.tween_property(_interact_plate, "scale", Vector2.ONE, 0.16) \
-            .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-        _interact_tween.tween_property(_interact_plate, "modulate:a", 1.0, 0.12)
+## 交互提示唯一入口，转给 prompt_row（样式只有一份；恐怖模式也用同一个控件）。
+func show_prompt(prefix: String, key: String, verb: String, hints: Array,
+        progress := -1.0) -> void:
+    _prompt.show_prompt(prefix, key, verb, hints, progress)
 
 
 func _on_buddy_command(buddy: Node, _id: int, action: int, phase: String, reason: String) -> void:

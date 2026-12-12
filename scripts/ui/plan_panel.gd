@@ -1,5 +1,7 @@
 class_name PlanPanel
 extends Control
+
+const Ui := preload("res://scripts/ui/ui_kit.gd")
 ## P3「计划-突袭」行动计划面板：平面图规划界面（制作人 2026-10-13 简报口径）。
 ## 从暂停菜单打开，读关卡 definition（rooms/portals/anchors）渲染俯视平面图：
 ##   - 房间按楼层填色 + 房名；门洞画线；入口锚点画标记。
@@ -11,13 +13,15 @@ signal entry_chosen(entry_id: String)
 signal buddy_hold_chosen(pos: Vector3)
 signal close_requested
 
+## 房间填色是平面图自己的事（两级深度用来区分相邻房间），不进界面谱系；
+## 门 / 入口 / 文字这几个颜色一律从 ui_kit 取，不再各拄一份。
 const ROOM_FILL := Color(0.16, 0.19, 0.24, 0.9)
 const ROOM_FILL_ALT := Color(0.20, 0.23, 0.28, 0.9)
 const ROOM_EDGE := Color(0.42, 0.46, 0.52)
-const DOOR_COL := Color(0.85, 0.68, 0.3)
-const ENTRY_COL := Color(0.35, 0.85, 0.55)
-const ENTRY_SEL_COL := Color(1.0, 0.85, 0.3)
-const LABEL_COL := Color(0.75, 0.78, 0.82)
+const DOOR_COL := Ui.AMBER
+const ENTRY_COL := Ui.OK
+const ENTRY_SEL_COL := Ui.AMBER
+const LABEL_COL := Ui.MUTED
 
 var _def: Object = null
 var _spec: Dictionary = {}
@@ -109,7 +113,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	# 暗底
 	var bg := ColorRect.new()
-	bg.color = Color(0.02, 0.03, 0.05, 0.94)
+	bg.color = Color(Ui.SCRIM, 0.94)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
@@ -119,20 +123,12 @@ func _ready() -> void:
 
 func _build_ui() -> void:
 	# 标题
-	var title := Label.new()
-	title.text = "行动计划 · 平面图"
-	title.add_theme_font_size_override("font_size", 26)
-	title.add_theme_color_override("font_color", Color(0.9, 0.85, 0.6))
-	title.position = Vector2(40, 24)
-	add_child(title)
+	Ui.tlabel(self, "行动暂停 · 计划", &"HeaderLabel", Vector2(40, 8), Vector2(600, 22))
+	Ui.tlabel(self, "行动计划 · 平面图", &"TitleLabel", Vector2(40, 28), Vector2(600, 34))
 	# 楼层切换
 	var floor_prev := _mk_button("◀ 楼层", Vector2(40, 60), func() -> void: _step_floor(-1))
 	var floor_next := _mk_button("楼层 ▶", Vector2(150, 60), func() -> void: _step_floor(1))
-	_floor_lbl = Label.new()
-	_floor_lbl.position = Vector2(270, 64)
-	_floor_lbl.add_theme_font_size_override("font_size", 18)
-	_floor_lbl.add_theme_color_override("font_color", LABEL_COL)
-	add_child(_floor_lbl)
+	_floor_lbl = Ui.label(self, "", Ui.S_BODY, Ui.MUTED, Vector2(270, 62), Vector2(220, 26))
 	_update_floor_label()
 	# 平面图绘制区
 	_map_control = Control.new()
@@ -155,19 +151,16 @@ func _build_ui() -> void:
 func _build_side_panel() -> void:
 	var sx := 840.0
 	# 简报常驻
-	var brief_lbl := Label.new()
-	brief_lbl.text = "简报"
-	brief_lbl.add_theme_font_size_override("font_size", 20)
-	brief_lbl.add_theme_color_override("font_color", Color(0.9, 0.85, 0.6))
-	brief_lbl.position = Vector2(sx, 90)
-	add_child(brief_lbl)
+	Ui.tlabel(self, "简报", &"HeaderLabel", Vector2(sx, 90), Vector2(400, 22))
 	var brief := RichTextLabel.new()
 	brief.bbcode_enabled = true
 	brief.fit_content = true
 	brief.scroll_active = false
 	brief.position = Vector2(sx, 120)
 	brief.size = Vector2(400, 80)
-	brief.add_theme_color_override("default_color", LABEL_COL)
+	brief.add_theme_font_override("normal_font", Ui.FONT_REG)
+	brief.add_theme_font_override("bold_font", Ui.FONT_BOLD)
+	brief.add_theme_color_override("default_color", Ui.INK)
 	brief.text = _brief_text
 	add_child(brief)
 	# 折叠详情
@@ -184,17 +177,14 @@ func _build_side_panel() -> void:
 	detail.fit_content = true
 	detail.scroll_active = true
 	detail.size = Vector2(400, 160)
-	detail.add_theme_color_override("default_color", Color(0.6, 0.63, 0.68))
+	detail.add_theme_font_override("normal_font", Ui.FONT_REG)
+	detail.add_theme_font_override("bold_font", Ui.FONT_BOLD)
+	detail.add_theme_color_override("default_color", Ui.MUTED)
 	detail.text = _detail_text
 	_detail_panel.add_child(detail)
 	add_child(_detail_panel)
 	# 入口选择
-	var entry_lbl := Label.new()
-	entry_lbl.text = "入口方案"
-	entry_lbl.add_theme_font_size_override("font_size", 20)
-	entry_lbl.add_theme_color_override("font_color", Color(0.9, 0.85, 0.6))
-	entry_lbl.position = Vector2(sx, 430)
-	add_child(entry_lbl)
+	Ui.tlabel(self, "入口方案", &"HeaderLabel", Vector2(sx, 430), Vector2(400, 22))
 	var ey := 465.0
 	for e in _entries:
 		var eid: String = e.id
@@ -203,18 +193,10 @@ func _build_side_panel() -> void:
 		ey += 44.0
 	_refresh_entry_buttons()
 	# P3 搭档站位：选当前楼层一个房间作搭档占区点（规划预置）。
-	var buddy_lbl := Label.new()
-	buddy_lbl.text = "搭档站位（选房间）"
-	buddy_lbl.add_theme_font_size_override("font_size", 18)
-	buddy_lbl.add_theme_color_override("font_color", Color(0.9, 0.85, 0.6))
-	buddy_lbl.position = Vector2(sx + 220, 430)
-	add_child(buddy_lbl)
-	_buddy_lbl = Label.new()
-	_buddy_lbl.position = Vector2(sx + 220, 458)
-	_buddy_lbl.add_theme_font_size_override("font_size", 14)
-	_buddy_lbl.add_theme_color_override("font_color", ENTRY_COL)
-	_buddy_lbl.text = "未指定（默认跟随）"
-	add_child(_buddy_lbl)
+	Ui.tlabel(self, "搭档站位（选房间）", &"HeaderLabel", Vector2(sx + 220, 430),
+		Vector2(200, 22))
+	_buddy_lbl = Ui.label(self, "未指定（默认跟随）", Ui.S_TINY, Ui.OK,
+		Vector2(sx + 220, 458), Vector2(200, 20))
 	var by := 485.0
 	var count := 0
 	if _def != null:
@@ -289,12 +271,10 @@ func _update_floor_label() -> void:
 
 
 func _mk_button(text: String, pos: Vector2, cb: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
+	var b := Ui.button(self, text, -1, &"PanelButton")
 	b.position = pos
 	b.size = Vector2(160, 36)
 	b.pressed.connect(cb)
-	add_child(b)
 	return b
 
 
@@ -339,7 +319,7 @@ func _draw_map() -> void:
 		c.draw_rect(rect, ROOM_FILL if idx % 2 == 0 else ROOM_FILL_ALT, true)
 		c.draw_rect(rect, ROOM_EDGE, false, 1.5)
 		var lbl := String(r.get("label", rid))
-		c.draw_string(ThemeDB.fallback_font, rect.position + Vector2(4, 14), lbl,
+		c.draw_string(Ui.FONT_REG, rect.position + Vector2(4, 14), lbl,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 12, LABEL_COL)
 		idx += 1
 	# 门洞
@@ -358,13 +338,13 @@ func _draw_map() -> void:
 		var mp := _world_to_map(float(p[0]), float(p[2])) - _map_rect.position
 		var col := ENTRY_SEL_COL if e.id == _selected_entry else ENTRY_COL
 		c.draw_circle(mp, 8.0, col)
-		c.draw_string(ThemeDB.fallback_font, mp + Vector2(10, 4), String(e.id),
+		c.draw_string(Ui.FONT_REG, mp + Vector2(10, 4), String(e.id),
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 12, col)
 	# P3 搭档预置站位标记（蓝色方块）
 	if _buddy_hold_set:
 		var bp := _world_to_map(_buddy_hold_pos.x, _buddy_hold_pos.z) - _map_rect.position
 		c.draw_rect(Rect2(bp - Vector2(7, 7), Vector2(14, 14)), Color(0.35, 0.6, 1.0), true)
-		c.draw_string(ThemeDB.fallback_font, bp + Vector2(10, 4), "搭档",
+		c.draw_string(Ui.FONT_REG, bp + Vector2(10, 4), "搭档",
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.35, 0.6, 1.0))
 	# 墙体破坏丰富化 H：别墅软墙（可炸石膏隔断）标注——仅当该软墙在本楼层。
 	if not _softwall.is_empty():
@@ -377,7 +357,7 @@ func _draw_map() -> void:
 				# 橙色虚线感：画成一段斜纹短线 + 「可炸」标签。
 				c.draw_line(sp + Vector2(-14, 0), sp + Vector2(14, 0), Color(1.0, 0.55, 0.2), 3.0)
 				c.draw_line(sp + Vector2(-14, -4), sp + Vector2(14, -4), Color(1.0, 0.55, 0.2, 0.6), 1.5)
-				c.draw_string(ThemeDB.fallback_font, sp + Vector2(-8, 8), "可炸隔断",
+				c.draw_string(Ui.FONT_REG, sp + Vector2(-8, 8), "可炸隔断",
 					HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1.0, 0.62, 0.25))
 
 

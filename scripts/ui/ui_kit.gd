@@ -11,12 +11,26 @@ extends RefCounted
 
 const FONT_REG := preload("res://fonts/NotoSansSC-Regular.ttf")
 const FONT_BOLD := preload("res://fonts/NotoSansSC-Bold.ttf")
+## 展示层的拉丁与数字：Barlow Condensed SemiBold（OFL 1.1，许可证随字体入库）。
+## 它字库里没有中文，**必须**带 fallback —— 中文与缺字落回 Noto；行的上下高度取
+## 两层里高的那个（实测与纯 Noto 逐字相同，版式不会因为换字面而上下抖）。
+const FONT_LATIN := preload("res://fonts/BarlowCondensed-SemiBold.ttf")
+## 关掉就是「全 Noto」：出对照图、以及制作人觉得不好看时一条常量退回。
+static var latin_enabled := true
+static var _latin_reg: FontVariation = null
+static var _latin_bold: FontVariation = null
 ## 装饰层（边角括号 / 档案卡抬头 / 机位栏…）。纯绘制，不进 audit，见该文件头注释
 const Deco := preload("res://scripts/ui/ui_deco.gd")
 
 ## 设计帧：所有绝对坐标都按这一帧摆，窗口拉伸走 project.godot 的 canvas_items + keep
 const FRAME := Vector2(1280, 720)
 const MARGIN := 24.0    # 四边同一个数（HUD 与菜单共用一条边距）
+
+## 游戏名（2026-12-07 制作人改名）。窗口标题在 loading_gate 里按这个设，
+## 主菜单那一行也读这里 —— 名字只存一处，改名不会漏掉某个界面。
+const GAME_TITLE := "夜入"
+const GAME_TITLE_LATIN := "NIGHT ENTRY"
+const GAME_TITLE_FULL := "夜入 · NIGHT ENTRY"
 
 # ============================================================
 #  字号：五档正文 + 一档展示（原来满屏是 13~150 共 18 种）
@@ -52,14 +66,40 @@ const REC_RED := Color(0.88, 0.20, 0.18)
 const PANEL_BG := Color(0.035, 0.045, 0.065, 0.97)
 const PANEL_EDGE := Color(0.26, 0.29, 0.34)
 
+# ---- 方向 C（2026-12-07 拍板）：电影感 ----
+# 抽屉/面板的整块深色底（不靠描边和圆角分开层级），以及「这条现在不能选」的灰。
+const SCRIM := Color(0.02, 0.03, 0.04)
+const DIM := Color(0.44, 0.47, 0.51)
+
 # ============================================================
 #  控件工厂
 # ============================================================
 
+## 展示层字体：窄体管拉丁与数字，中文落回 Noto（bold 决定回退到哪一份）。
+static func latin(bold := false) -> Font:
+    if bold:
+        if _latin_bold == null:
+            _latin_bold = FontVariation.new()
+            _latin_bold.base_font = FONT_LATIN
+            _latin_bold.fallbacks = [FONT_BOLD]
+        return _latin_bold
+    if _latin_reg == null:
+        _latin_reg = FontVariation.new()
+        _latin_reg.base_font = FONT_LATIN
+        _latin_reg.fallbacks = [FONT_REG]
+    return _latin_reg
+
+
 ## 给任意文本控件上字体、字号、颜色与描边。描边是 HUD 的命：
 ## 体检帧里 26px 的简报字压过亮灰地面就糊，纯靠这层黑边救回来。
+##
+## 展示档（S_NUM 46px 起）走窄体拉丁：弹药数、评级字母这类「一眼要认出来」的字。
+## 正文档不动 —— 正文里中文占绝大多数，换字面只会让同一屏出现两种数字。
 static func ink(c: Control, sz: int, col: Color, bold := false, outline := 0) -> void:
-    c.add_theme_font_override("font", FONT_BOLD if bold else FONT_REG)
+    var face: Font = FONT_BOLD if bold else FONT_REG
+    if latin_enabled and sz >= S_NUM:
+        face = latin(bold)
+    c.add_theme_font_override("font", face)
     c.add_theme_font_size_override("font_size", sz)
     c.add_theme_color_override("font_color", col)
     if outline > 0:
@@ -111,50 +151,112 @@ static func panel_style(bg := Color(0.04, 0.05, 0.08, 0.97),
     return sb
 
 
-const BTN_BG := Color(0.06, 0.075, 0.10, 0.78)
-const BTN_EDGE := Color(0.35, 0.38, 0.42)
-const BTN_EDGE_HI := Color(0.95, 0.80, 0.40)
+## 抽屉底：整块不透明深色 + 只留一条极淡的左边线。
+## 与 panel_style 的区别在语义上：面板是"浮在画面上的一块"，抽屉是"从右边推出来盖住画面"，
+## 所以它不透明、不圆角、不描四边。
+static func drawer_style() -> StyleBoxFlat:
+    var sb := StyleBoxFlat.new()
+    sb.bg_color = Color(SCRIM, 1.0)
+    sb.border_color = Color(1.0, 1.0, 1.0, 0.14)
+    sb.border_width_left = 1
+    sb.set_corner_radius_all(0)
+    sb.content_margin_left = 34.0
+    sb.content_margin_right = 34.0
+    sb.content_margin_top = 28.0
+    sb.content_margin_bottom = 28.0
+    return sb
 
 
 ## 按钮工厂。宽度由**调用方给的容器**决定，绝不让文字把按钮撑大 ——
 ## 主菜单那列按钮中心量出来是 642/700/663/640…，就是文字撑破了 `pos-(w/2,0)` 的居中假设。
-static func button(parent: Node, text: String, sz := S_LEAD, pad := 8.0) -> Button:
+##
+## 2026-12-07（方向 C 拍板）：颜色与五种状态的底板全部出自 res://ui/theme.tres，
+## 这里不再各抄一份 StyleBox —— 抄一份就等于样式有两处，改一处另一处不会跟着动。
+## `variation` 填 theme.tres 里的类型变体名（MenuItem / PrimaryButton / LinkItem /
+## PanelButton / ConfigArrow）；留空就是基础 Button。`sz` 传 -1 表示字号也交给变体。
+static func button(parent: Node, text: String, sz := S_LEAD,
+        variation := &"") -> Button:
     var b := Button.new()
     b.name = "B:" + text.left(10)
     b.text = text
     b.focus_mode = Control.FOCUS_NONE
-    b.add_theme_font_override("font", FONT_REG)
-    b.add_theme_font_size_override("font_size", sz)
-    b.add_theme_color_override("font_color", Color(0.88, 0.90, 0.92))
-    b.add_theme_color_override("font_hover_color", Color(1.0, 0.90, 0.55))
-    b.add_theme_color_override("font_pressed_color", Color(1.0, 0.82, 0.40))
-    b.add_theme_color_override("font_disabled_color", Color(0.46, 0.48, 0.52))
-    var sb := StyleBoxFlat.new()
-    sb.bg_color = BTN_BG
-    sb.border_color = BTN_EDGE
-    sb.set_border_width_all(1)
-    sb.border_width_left = 3          # 左侧强调条：悬停时变宽变琥珀，是这套按钮唯一的动效
-    sb.set_corner_radius_all(2)
-    sb.content_margin_left = 22.0
-    sb.content_margin_right = 22.0
-    sb.content_margin_top = pad
-    sb.content_margin_bottom = pad
-    b.add_theme_stylebox_override("normal", sb)
-    b.add_theme_stylebox_override("hover", _btn_state(sb, BTN_EDGE_HI, Color(0.15, 0.13, 0.08, 0.88), 6))
-    b.add_theme_stylebox_override("pressed", _btn_state(sb, BTN_EDGE_HI, Color(0.22, 0.17, 0.08, 0.92), 8))
-    b.add_theme_stylebox_override("disabled", _btn_state(sb, Color(0.22, 0.24, 0.27)))
+    if variation != &"":
+        b.theme_type_variation = variation
+    if sz > 0:
+        b.add_theme_font_size_override("font_size", sz)
     parent.add_child(b)
     return b
 
 
-static func _btn_state(base: StyleBoxFlat, edge: Color, bg := Color(), left := -1) -> StyleBoxFlat:
-    var s := base.duplicate()
-    s.border_color = edge
-    if bg.a > 0.0:
-        s.bg_color = bg
-    if left >= 0:
-        s.border_width_left = left       # 只改边线粗细；content_margin 是显式给的，排版不动
-    return s
+## 只挂主题变体的 Label：字号 / 颜色 / 字距 / 阴影全由 theme.tres 决定。
+## 与 `label()` 的分工：label() 是"这一处我要指定的颜色和字号"，tlabel 是"这一处我要那套样式"。
+## 居中时必须把 cx 传进来 —— audit 的偏心判据靠这个 meta 才量得出"到底正不正"。
+##
+## 唯一的例外是**字体**：抬头 / 副标题 / 大标题这三个变体的拉丁部分换成窄体
+## （见 `_pair_font`），所以这三个变体上会有一条 font override。
+static func tlabel(parent: Node, text: String, variation: StringName, pos: Vector2,
+        box: Vector2, align := HORIZONTAL_ALIGNMENT_LEFT, cx := -1.0) -> Label:
+    var l := Label.new()
+    l.name = "L:" + text.left(12).replace("\n", "⏎")
+    l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    l.text = text
+    l.theme_type_variation = variation
+    l.position = pos
+    l.size = box
+    l.horizontal_alignment = align
+    if cx >= 0.0:
+        l.set_meta("cx", cx)
+    parent.add_child(l)
+    pair_font(l, variation)
+    return l
+
+
+## 展示层变体（抬头 / 副标题 / 大标题）的字体配对：拉丁与数字走窄体，中文落回变体自己那份。
+## `tlabel()` 内部已经调过；**自己 new Label 再挂变体**的页面（旅馆选择页、主菜单容器里的字）
+## 调这一句，否则同一屏里会出现两种拉丁字面。
+## 标签必须已经在树上 —— `get_theme_font()` 要沿树往上找主题。
+static func pair_font(l: Label, variation: StringName) -> void:
+    if not latin_enabled:
+        return
+    if variation != &"HeaderLabel" and variation != &"SubtitleLabel" \
+            and variation != &"HeroLabel":
+        return
+    var base := l.get_theme_font("font")
+    if base == null:
+        return
+    var fv := FontVariation.new()
+    fv.base_font = FONT_LATIN
+    fv.fallbacks = [base]
+    if base is FontVariation:
+        fv.spacing_glyph = (base as FontVariation).spacing_glyph
+    l.add_theme_font_override("font", fv)
+
+
+## 一侧压暗：横向线性渐变，左浓右淡（或反过来），用来把 3D 背景让给文字那一侧。
+## offsets 必须显式给 —— Gradient 只写 colors 时 offsets 退化成 [0,1]，
+## 第三个色标会被静默丢掉，整块渐变变成"几乎均匀的深色 + 一条硬边"（2026-12-07 实测）。
+static func scrim(parent: Node, from_left := true, strength := 0.92,
+        reach := 0.72) -> TextureRect:
+    var g := Gradient.new()
+    g.offsets = PackedFloat32Array([0.0, reach * 0.55, reach, 1.0])
+    g.colors = PackedColorArray([
+        Color(SCRIM, strength), Color(SCRIM, strength * 0.80),
+        Color(SCRIM, strength * 0.22), Color(SCRIM, 0.0)])
+    var gt := GradientTexture2D.new()
+    gt.gradient = g
+    gt.fill_from = Vector2(0.0, 0.0)
+    gt.fill_to = Vector2(1.0, 0.0) if from_left else Vector2(0.0, 0.0)
+    gt.width = 512
+    gt.height = 4
+    var t := TextureRect.new()
+    t.name = "压暗"
+    t.texture = gt
+    t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    t.stretch_mode = TextureRect.STRETCH_SCALE
+    t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    t.set_anchors_preset(Control.PRESET_FULL_RECT)
+    parent.add_child(t)
+    return t
 
 
 # ============================================================
@@ -227,20 +329,47 @@ static func drawn_rect(c: Control, txt: String) -> Rect2:
     var box := Rect2(c.global_position, c.size)
     var mins := c.get_combined_minimum_size()
     var wraps := (c is Label and (c as Label).autowrap_mode != TextServer.AUTOWRAP_OFF) \
+        or (c is Button and (c as Button).autowrap_mode != TextServer.AUTOWRAP_OFF) \
         or (c is RichTextLabel)
     var w: float = box.size.x if wraps else maxf(mins.x, 0.0)
     var h: float = maxf(mins.y, 0.0)
     var align := HORIZONTAL_ALIGNMENT_LEFT
+    # 按钮的字画在**内容区**里（底板内边距以内），不是画在整块框里：
+    # 左对齐的条目字在框左缘往里 18px，量错了会把压叠判成"没交叠"；
+    # 竖向同理 —— 键位表那排按钮行距 32px 而最小高度 40px，按整块框量会报相邻两行压叠 9px，
+    # 可字只有 24px 高、上下各留 8px，实际一个字都没碰到。
+    # Label 不动：它的竖向对齐有顶/中/底三档，旧的量法已经在四块界面上验过了。
+    var ml := 0.0
+    var mr := 0.0
+    var mt := 0.0
+    var mb := 0.0
+    var is_btn := false
     if c is Label:
         align = (c as Label).horizontal_alignment
-    elif c is Button or c is RichTextLabel:
+    elif c is Button:
+        is_btn = true
+        var b := c as Button
+        align = b.alignment
+        var sb := b.get_theme_stylebox("normal")
+        if sb != null:
+            ml = sb.get_margin(SIDE_LEFT)
+            mr = sb.get_margin(SIDE_RIGHT)
+            mt = sb.get_margin(SIDE_TOP)
+            mb = sb.get_margin(SIDE_BOTTOM)
+        w = maxf(w - ml - mr, 0.0)
+        h = maxf(h - mt - mb, 0.0)
+    elif c is RichTextLabel:
         align = HORIZONTAL_ALIGNMENT_CENTER
-    var x0 := box.position.x
+    var avail := box.size.x - ml - mr
+    var x0 := box.position.x + ml
     if align == HORIZONTAL_ALIGNMENT_CENTER:
-        x0 += (box.size.x - w) * 0.5
+        x0 += (avail - w) * 0.5
     elif align == HORIZONTAL_ALIGNMENT_RIGHT:
-        x0 += box.size.x - w
-    var dr := Rect2(x0, box.position.y, w, h)
+        x0 += avail - w
+    var y0 := box.position.y
+    if is_btn:
+        y0 += mt + (box.size.y - mt - mb - h) * 0.5
+    var dr := Rect2(x0, y0, w, h)
     # 装在滚动容器里的东西按**滚动口**裁一刀：成就目录的 RichTextLabel 自己就是 1050 高
     # （fit_content + ScrollContainer 就是这么商量的），可玩家一次只看得见那 400。
     var host := _scroll_host(c)

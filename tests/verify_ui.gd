@@ -17,6 +17,7 @@ extends Node
 const Ui := preload("res://scripts/ui/ui_kit.gd")
 const Objectives := preload("res://scripts/world/objectives.gd")
 const Gate := preload("res://scripts/ui/loading_gate.gd")
+const LegacySelect := preload("res://scripts/world/legacy/legacy_select.gd")
 
 var _checks := 0
 var _errors := 0
@@ -39,6 +40,8 @@ func _ready() -> void:
 func _run() -> void:
     await _audit_nonvisual_nodes()
     await _screen_menu()
+    await _screen_legacy()
+    await _screen_plan()
     await _screen_loading()
     await _screen_hud()
     await _screen_pause()
@@ -98,6 +101,41 @@ func _screen_loading() -> void:
     gate.queue_free()
     await get_tree().process_frame
 
+## 「经典地图」页（2026-12-07 方向 C 改完新增的门）：
+## 这一页以前不在任何一屏的审计里，所以它能一直顶着旧的取景器装饰层不变。
+func _screen_legacy() -> void:
+    var page := LegacySelect.new()
+    add_child(page)
+    await _settle()
+    _audit("经典地图页", page)
+    var cards := 0
+    for c in _controls_of(page):
+        if c is Button and c.is_visible_in_tree() and c.text.contains("老图"):
+            cards += 1
+    _ok(cards == 5, "老图卡五张都在（实际 %d 张）" % cards)
+    page.queue_free()
+    await get_tree().process_frame
+
+
+## 行动计划面板（2026-12-07 方向 C 改完新增的门）：
+## 以前它一行 ui_kit 都不引（纯 Button.new + 手写字号颜色，平面图里的中文房名还用的是引擎兼容字体），
+## 所以一直没人量它。def 传 null 时它仍然把静态版式搭完（标题 / 三个小标题 / 底行两颗按钮）。
+func _screen_plan() -> void:
+    var panel := PlanPanel.new()
+    add_child(panel)
+    panel.setup(null, {}, "别人 · 清剿
+一层干净再上二层。", "细节")
+    await _settle()
+    _audit("行动计划面板", panel)
+    var flat := 0
+    for c in _controls_of(panel):
+        if c is Button and c.theme_type_variation == &"PanelButton":
+            flat += 1
+    _ok(flat == 5, "面板五颗按钮全是 PanelButton（实际 %d 颗）" % flat)
+    panel.queue_free()
+    await get_tree().process_frame
+
+
 func _screen_menu() -> void:
     GameState.career["runs"] = 37
     GameState.career["wins"] = 21
@@ -133,8 +171,9 @@ func _screen_menu() -> void:
     mm._loadout_panel.visible = true
     await _settle()
     _audit("装备与配件面板", mm._loadout_panel)
-    # 七颗主菜单按钮必须同宽同中心：旧版实测中心 642/700/663/640…，
+    # 主行动与四个开局条目必须同宽同左缘：旧版实测中心 642/700/663/640…，
     # 因为 Button 的最小尺寸跟着文字长，把 `pos - (140,0)` 的居中假设顶破了。
+    # 方向 C（2026-12-07）改成左列版式后，这条判据从"同中心"换成"同左缘 + 同宽"。
     # 只认「按钮列」那一根 VBox：面板里也有按钮，它们的坐标是面板内的，混进来就是假红。
     var widths := {}
     var off := 0
@@ -143,9 +182,9 @@ func _screen_menu() -> void:
             continue
         widths[int(c.size.x)] = true
         # 容器里的子节点 position 是**父节点内**的坐标（这里是 0），要拿屏幕位置得用 global_position
-        if absf(c.global_position.x + c.size.x * 0.5 - 640.0) > 1.0:
+        if absf(c.global_position.x - 84.0) > 1.0:
             off += 1
-    _ok(off == 0, "主菜单按钮中心全部落在 640（偏心的 %d 颗）" % off)
+    _ok(off == 0, "主菜单按钮左缘全部对齐 84（偏的 %d 颗）" % off)
     _ok(widths.size() == 1, "主菜单按钮同宽（实测量出 %d 种宽度）" % widths.size())
 
     mm._loadout_panel.visible = false
@@ -193,7 +232,8 @@ func _screen_hud() -> void:
     hud._ammo_big.text = "17"
     hud._ammo_reserve.text = "/ 62"
     hud._throwables.text = "闪光 ×3　破片 ×2"
-    hud._interact.text = "点按 F 开一条缝 · Ctrl+F 拉向自己 · 贴门按住 F 前后走推拉 · 点按 F 关门 · V 踹门 · C+F 低姿观察"
+    hud.show_prompt("点按", "F", "开一条缝",
+        ["Ctrl+F 拉向自己", "贴门按住 F 前后走推拉", "点按 F 关门", "V 踹门", "C+F 低姿观察"])
     for i in 4:
         hud._feed_lines.append({"text": "只跟着听得见的人走 —— 别离开他半步", "t": 4.0, "tier": 2})
     hud._render_feed()
@@ -201,10 +241,16 @@ func _screen_hud() -> void:
     _audit("HUD 战斗中", hud)
 
     # 交互提示必须真的居中：旧版框从 640 起、宽 500、居中对齐 → 字画在 842~938
-    var ir := Rect2(hud._interact.global_position, hud._interact.size)
+    var ir := Rect2(hud._prompt.global_position, hud._prompt.size)
     _ok(absf(ir.position.x + ir.size.x * 0.5 - 640.0) <= 1.0,
         "交互提示中心在 640（实际 %.0f）" % (ir.position.x + ir.size.x * 0.5))
     _ok(ir.end.x <= 1280.0 and ir.end.y <= 720.0, "交互提示整框在屏内")
+    # 上面两条量的是框，框里得真有东西：主行 = 键帽 + 动词，次行在主行下面。
+    _ok(hud._prompt.visible and hud._prompt.cap.visible and hud._prompt.verb_label.text != "",
+        "交互提示主行有键帽和动词")
+    _ok(hud._prompt.hints_label.visible and hud._prompt.hints_label.global_position.y
+            > hud._prompt.verb_label.global_position.y + hud._prompt.verb_label.size.y,
+        "其余按法降级到主行下面那一行")
     # 消息栈分级：四档四个色，不能又退回一色（旧版整栈一个琥珀，击毙和电台词长得一样）
     var seen := {}
     for k in [HUD.TIER_TACTIC, HUD.TIER_ORDER, HUD.TIER_RADIO, HUD.TIER_ALERT]:

@@ -42,7 +42,7 @@ func _practice_fits(scene: Node) -> void:
     for i in 5: await get_tree().process_frame
     var rectangle: Rect2 = scene.prompt.get_global_rect()
     check(Rect2(Vector2.ZERO,Vector2(1280,720)).encloses(rectangle),"practice prompt stays inside design frame")
-    check(not rectangle.intersects(scene.hud._task_box.get_global_rect()) and not rectangle.intersects(scene.hud._time_box.get_global_rect()) and not rectangle.intersects(scene.hud._interact.get_global_rect()),"practice prompt clears real HUD objectives, timer and center interaction")
+    check(not rectangle.intersects(scene.hud._task_box.get_global_rect()) and not rectangle.intersects(scene.hud._time_box.get_global_rect()) and not rectangle.intersects(scene.hud._prompt.get_global_rect()),"practice prompt clears real HUD objectives, timer and center interaction")
     check(scene.prompt.get_minimum_size().y <= scene.prompt.size.y,"full real instruction fits allocated height")
 func _capture(tag: String) -> void:
     var output := OS.get_environment("BUDDY_TRAINING_CAPTURE_DIR")

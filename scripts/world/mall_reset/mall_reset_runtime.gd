@@ -5,6 +5,7 @@ signal mission_finished(won: bool)
 const Builder = preload("res://scripts/world/mall_reset/site/site_builder.gd")
 const Dressing = preload("res://scripts/world/mall_reset/mall_reset_dressing.gd")
 const Perf = preload("res://scripts/ui/perf_probe.gd")
+const Ui := preload("res://scripts/ui/ui_kit.gd")
 const NavigationGate = preload("res://scripts/world/level_sample_builder.gd")
 const Interface = preload("res://scripts/world/mall_reset/mall_reset_interface.gd")
 const Records = preload("res://scripts/world/mall_reset/mall_reset_records.gd")
@@ -434,25 +435,12 @@ func _make_hud() -> void:
     var canvas := CanvasLayer.new()
     canvas.layer = 10 # Above production viewmodel (5), below modal interface (30).
     add_child(canvas)
-    hud = Label.new()
-    hud.position = Vector2(18,18)
-    hud.text = "正在构建商场与四层导航，请稍候…"
-    hud.add_theme_font_override("font",load("res://fonts/NotoSansSC-Regular.ttf"))
-    hud.add_theme_font_size_override("font_size",17)
-    hud.add_theme_color_override("font_shadow_color",Color.BLACK)
-    hud.add_theme_constant_override("shadow_offset_x",2)
-    hud.add_theme_constant_override("shadow_offset_y",2)
-    hud.add_theme_color_override("font_color",Color("edf2ee"))
-    hud.add_theme_color_override("font_outline_color",Color("101820"))
-    hud.add_theme_constant_override("outline_size",6)
-    canvas.add_child(hud)
-    ammo_hud = Label.new()
-    hud.add_child(ammo_hud)
-    ammo_hud.position = Vector2(1010,620)
-    ammo_hud.add_theme_font_size_override("font_size",20)
-    ammo_hud.add_theme_font_override("font",load("res://fonts/NotoSansSC-Regular.ttf"))
-    ammo_hud.add_theme_color_override("font_outline_color",Color("101820"))
-    ammo_hud.add_theme_constant_override("outline_size",6)
+    # 字号与描边改走 ui_kit（17 / 20 与原来一致，描边从 6 收到主线 HUD 那份 3）：
+    # 这一层原本自己 load 字体、自己定 edf2ee / 101820，和主 HUD 不是一套。
+    hud = Ui.label(canvas, "正在构建商场与四层导航，请稍候…", Ui.S_BODY, Ui.INK,
+        Vector2(18, 18), Vector2(900, 300), HORIZONTAL_ALIGNMENT_LEFT, false, 3)
+    ammo_hud = Ui.label(hud, "", Ui.S_LEAD, Ui.INK, Vector2(1010, 620), Vector2(260, 60),
+        HORIZONTAL_ALIGNMENT_LEFT, true, 3)
 func _lighting() -> void:
     var env := WorldEnvironment.new()
     env.name = "MallEnvironment"

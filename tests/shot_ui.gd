@@ -18,6 +18,9 @@ var _save_backup: Dictionary = {}
 
 
 func _ready() -> void:
+    # 出对照图用：CQB_UI_FONT=noto 时关掉窄体拉丁（ui_kit.latin_enabled），其余一字不变。
+    if OS.get_environment("CQB_UI_FONT") == "noto":
+        Ui.latin_enabled = false
     # 结算那一屏会走 apply_career() / add_record() → 写 user://settings.cfg。
     # 出图工具不该改制作人的生涯档案（实测：污染过的存档让下一轮回归里
     # 「三倍镜只在 A 级以上解锁」那条假红），所以进门前抄一份，出门原样还回去。
@@ -97,7 +100,7 @@ func _shot_menu() -> void:
 
     var mm := MainMenu.new()
     add_child(mm)
-    await _snap("ui_01_menu.png")
+    await _snap("ui_01_menu.png", 1.0)
     _audit("主菜单", mm)
 
     mm._help_panel.visible = true
@@ -129,7 +132,7 @@ func _shot_loading() -> void:
     var gate = load("res://scripts/ui/loading_gate.gd").new()
     add_child(gate)
     gate.begin("别墅 · 带人出来", "烘焙导航网")
-    await _snap("ui_04b_loading.png")
+    await _snap("ui_04b_loading.png", 0.4)
     _audit("加载门", gate)
     gate.finish()
     await get_tree().create_timer(0.6).timeout
@@ -160,10 +163,22 @@ func _shot_hud() -> void:
     hud._briefing_time = 0.0
     hud._show_briefing(false)
     _hud_objective(hud, "需制服 4 / 12", "3 人待上铐 · 人质 1 / 2 待解缚 · 证据 3 处待收")
-    hud._interact.text = "按住 F 上铐"
+    hud.show_prompt("按住", "F", "上铐", ["打死他就是处决，S/A 别想拿"])
     _hud_feed(hud, 6)
     await _snap("ui_06_hud_sweep.png")
     _audit("HUD 战斗中", hud)
+
+    # --- B2. 交互提示最满的一档：关着的门（主行一个键帽 + 五种其余按法）---
+    hud.show_prompt("点按", "F", "开一条缝",
+        ["Ctrl+F 拉向自己", "贴门按住 F 前后走推拉", "点按 F 关门", "V 踹门", "C+F 低姿观察"])
+    await _snap("ui_06b_hud_door.png")
+    _audit("HUD 门提示（最满）", hud)
+
+    # --- B3. 长按类：主行动没有键帽，靠下面那条 2px 进度条 ---
+    hud.show_prompt("", "", "上铐中 45%", ["按住别松手"], 0.45)
+    await _snap("ui_06c_hud_hold.png")
+    _audit("HUD 长按进度", hud)
+    hud.show_prompt("按住", "F", "上铐", ["打死他就是处决，S/A 别想拿"])
 
     # --- C. 守点局：时间区那行读秒 ＋ 成就提示条 ---
     _hud_objective(hud, "守住 一层客厅", "32 / 90 s · 圈内 · 增援 2 人已到")
@@ -202,7 +217,7 @@ func _hud_static(hud: HUD) -> void:
     hud._ch[3].position = Vector2(640 + gap, 360 - 1)
     hud._ch_dot.visible = true
     hud._ch_glow.visible = true
-    hud._interact.text = ""
+    hud.show_prompt("", "", "", [])
     _hud_objective(hud, "需制服 8 / 12", "")
 
 
@@ -239,7 +254,7 @@ func _shot_pause() -> void:
     var pm := PauseMenu.new()
     add_child(pm)
     pm.visible = true
-    await _snap("ui_08_pause.png")
+    await _snap("ui_08_pause.png", 0.35)
     _audit("暂停菜单", pm)
     pm._bind_panel.visible = true
     await _snap("ui_09_bind.png")
@@ -270,7 +285,7 @@ func _shot_results() -> void:
         "ach_new": ["民不为敌", "省弹药"],
         "daily": false,
     })
-    await _snap("ui_10_result_win.png")
+    await _snap("ui_10_result_win.png", 1.2)
     _audit("结算屏(胜·信息最满)", r)
 
     r.show_result({
@@ -283,7 +298,7 @@ func _shot_results() -> void:
         "badges": [], "badges_dark": ["鲁莽", "人质杀手"],
         "ach_new": [], "daily": false,
     })
-    await _snap("ui_11_result_lose.png")
+    await _snap("ui_11_result_lose.png", 1.2)
     _audit("结算屏(败·带耻辱柱)", r)
     r.queue_free()
     await get_tree().process_frame
@@ -304,7 +319,11 @@ func _audit(tag: String, node: Node) -> void:
         print("[UI-尺]   · " + String(s))
 
 
-func _snap(name: String) -> void:
+func _snap(name: String, settle := 0.0) -> void:
+    # settle：这一屏带进场动效（主菜单整页淡入、结算屏逐行揭示）时，先把动效等完再拍，
+    # 否则拍到的是半透明的中途帧 —— 那种图查不出排版问题，只会让人以为字发灰。
+    if settle > 0.0:
+        await get_tree().create_timer(settle).timeout
     for i in 4:
         await get_tree().process_frame
     # 自标注：把文件名烧进画面（最上层）——先加层、等它真的画进帧里再取图，
@@ -326,7 +345,7 @@ func _snap(name: String) -> void:
     var hud := get_tree().get_first_node_in_group("ui_shot_hud") as HUD
     if hud != null:
         print("[UI] %s  目标行=「%s」 简报=%s 交互=「%s」" % [
-            name, hud._objective.text, str(hud._briefing_card.visible), hud._interact.text])
+            name, hud._objective.text, str(hud._briefing_card.visible), hud._prompt.text])
         print("[UI]      简报卡框=%s 富文本框=%s 内容高=%.0f 文本=%s" % [
             str(hud._briefing_card.size), str(hud._briefing.size),
             hud._briefing.get_content_height(),

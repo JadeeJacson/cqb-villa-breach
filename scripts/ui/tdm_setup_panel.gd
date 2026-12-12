@@ -249,7 +249,7 @@ func _flow(parent: Control) -> HFlowContainer:
 
 func _choice_button(parent: Control, text: String, width: float, height: float,
         font_size: int = Ui.S_BODY) -> Button:
-    var b := Ui.button(parent, text, font_size, 6)
+    var b := Ui.button(parent, text, font_size)
     # 默认左右留白 44px 不适合密集配置；只改本面板，不动共享样式。
     for state in ["normal", "hover", "pressed", "disabled"]:
         var box := b.get_theme_stylebox(state).duplicate() as StyleBoxFlat

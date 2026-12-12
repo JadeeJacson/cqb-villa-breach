@@ -21,6 +21,7 @@ const CX := 640.0
 const CTRL_W := 240.0
 
 var _content: VBoxContainer
+var _root: Control
 var _preset_row: HBoxContainer
 var _tab_row: HBoxContainer
 var _rows: VBoxContainer
@@ -38,10 +39,11 @@ func _ready() -> void:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(root)
+	_root = root
 
 	# 整屏压暗并吃掉点击：面板开着时，下面的菜单按钮不许还能点。
 	var dim := ColorRect.new()
-	dim.color = Color(0.02, 0.025, 0.04, 0.93)
+	dim.color = Color(Ui.SCRIM, 0.93)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	root.add_child(dim)
@@ -53,9 +55,8 @@ func _ready() -> void:
 	panel.position = Vector2(PANEL_X, PANEL_Y)
 	panel.size = Vector2(PANEL_W, PANEL_H)
 	root.add_child(panel)
-	# 装饰层先加 → 画在内容下面（档案卡抬头与外角括号）。
-	Ui.deco(panel, Ui.Deco.K_DOSSIER, Vector2.ZERO, Vector2.ZERO,
-		{"pad": Vector2(26.0, 15.6), "tag": "GRAPHICS", "tag2": "画质与性能"})
+	# 档案卡抬头（2022-10-22）撤了：面板第一行本来就是「画 质 与 性 能」，
+	# 外沿再画一层 GRAPHICS 等于同一件事说两遍。
 
 	_content = VBoxContainer.new()
 	_content.name = "画质与性能/内容"
@@ -165,6 +166,11 @@ func _build_footer() -> void:
 func open_panel() -> void:
 	visible = true
 	refresh()
+	# 打开时整页淡入 0.14s（只动不透明度，控件几何一格不变）。
+	_root.modulate.a = 0.0
+	var tw := create_tween()
+	tw.tween_property(_root, "modulate:a", 1.0, 0.14) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 func close_panel() -> void:

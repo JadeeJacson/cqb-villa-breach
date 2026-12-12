@@ -18,6 +18,8 @@ const TelemetryRecorder = preload("res://scripts/telemetry/telemetry_recorder.gd
 ## Bot 学习 P1 布防计划运行时（局元数据记账用；刷怪侧接线在各 builder）。
 const DefenseRuntime = preload("res://scripts/telemetry/defense_plan_runtime.gd")
 const BotProf = preload("res://scripts/ai/bot_profile.gd")
+## 菜单背景机位：室内慢推镜头串 + 压黑转场（机位表与体检在 menu_cam_path.gd）
+const MenuCam = preload("res://scripts/ui/menu_cam.gd")
 
 enum Mode { MENU, RUNNING, PAUSED, OVER }
 
@@ -36,12 +38,11 @@ var menu: MainMenu
 var results: ResultsScreen
 var pause_menu: PauseMenu
 var plan_panel: PlanPanel
-var menu_cam: Camera3D
+var menu_cam: Node
 var enemy_count := 0
 var hostage_count := 0
 var evidence_count := 0
 var level_ready := false         # bake+spawn 全部走完（verify 等它，别数半建成场景）
-var _menu_time := 0.0
 var _prepared_config: Dictionary = {}
 var _launch_pending := false
 var live_replay: Node
@@ -70,7 +71,7 @@ func _ready() -> void:
             and not "--legacy-depot" in OS.get_cmdline_user_args() \
             and not Engine.get_meta("legacy_depot_launch",false):
         Engine.set_meta("depot_reset_launch",true)
-        LoadingGate.begin("北仓 · 重置 · 封存行动", "构建关卡 …")
+        LoadingGate.begin("北仓 · 封存行动", "构建关卡 …")
         GameState.auto_start = false
         get_tree().change_scene_to_file.call_deferred("res://scenes/dev/depot_reset_mission.tscn")
         return
@@ -78,7 +79,7 @@ func _ready() -> void:
             and not Engine.get_meta("legacy_mall_launch",false):
         Engine.set_meta("mall_reset_launch",true)
         Engine.set_meta("mall_reset_show_menu",not GameState.auto_start and not "--auto" in OS.get_cmdline_user_args())
-        LoadingGate.begin("商场 · 重制 · 证物撤离", "构建关卡 …")
+        LoadingGate.begin("商场 · 证物撤离", "构建关卡 …")
         GameState.auto_start = false
         get_tree().change_scene_to_file.call_deferred("res://scenes/dev/mall_reset.tscn")
         return
@@ -269,23 +270,16 @@ func _open_tdm() -> void:
             _ready.call_deferred()
 
 
-func _process(delta: float) -> void:
-    if mode == Mode.MENU and menu_cam != null:
-        _menu_time += delta * 0.06
-        var r := 21.0
-        menu_cam.position = Vector3(cos(_menu_time) * r, 7.5 + sin(_menu_time * 0.7) * 1.5, sin(_menu_time) * r + 3.0)
-        menu_cam.look_at(Vector3(0, 2.0, 0))
-
-
 func _enter_menu() -> void:
     mode = Mode.MENU
     GameState.daily_mode = false
     # Keep the seed that actually built/spawned this world. Retry/menu entry
     # already choose a new seed before reloading; rerolling here breaks identity.
-    menu_cam = Camera3D.new()
-    menu_cam.fov = 62.0
+    # 机位由 MenuCam 自己走时序（镜头串 + 压黑），这里只负责把它挂上去。
+    menu_cam = MenuCam.new()
+    menu_cam.name = "MenuCam"
     add_child(menu_cam)
-    menu_cam.make_current()
+    menu_cam.setup(self, Missions.map_key(GameState.mission))
     Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 

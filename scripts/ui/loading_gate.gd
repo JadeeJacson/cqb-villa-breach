@@ -22,9 +22,17 @@ const Ui := preload("res://scripts/ui/ui_kit.gd")
 const BAR_W := 320.0
 const SWEEP_W := 84.0
 const FADE := 0.35          # 收门的淡出秒数
+## 开门时内容自己淡入的秒数。**底色那一层不参与**：门的职责是把换景那一下藏住，
+## 底色只要有一帧是半透明，旧场景/新场景的第一帧就漏出来了；内容淡入只是质感。
+const OPEN_FADE := 0.22
+## 最短显示时间：换景只花了几十毫秒时，门闪一下就没了 —— 那一下比多等半秒更难受。
+## 只卡「自动收」那条路；main.tscn 长构建后自己 finish() 不受它拖累。
+const MIN_SHOW := 0.6
 const FORCE_FADE := 30.0    # 兜底：begin 后超这数还没 finish 就强制收（防卡死在门上）
 
 var _root: Control
+var _content: Control                  # 门里的内容层（抬头/标题/准星/进度槽），开门时它淡入
+var _open_left := 0.0                  # 开门淡入还剩几秒
 var _title: Label
 var _status: Label
 var _bar_bg: ColorRect
@@ -44,6 +52,9 @@ func _ready() -> void:
     # ALWAYS：转场发生在 pause 解除之后本来就不暂停，但兜底任何时序下动画都不该冻住
     process_mode = Node.PROCESS_MODE_ALWAYS
     visible = false
+    # 窗口标题在运行时设，不动 project.godot 的 config/name：那个名字决定
+    # 用户数据目录（%APPDATA%\Godot\app_userdata\「config/name」\），改了生涯存档就成孤儿。
+    get_window().title = Ui.GAME_TITLE_FULL
     _build()
 
 
@@ -61,6 +72,8 @@ func begin(title := "", sub := "载入中") -> void:
     _anim_t = 0.0
     _scene_at_begin = get_tree().current_scene
     _root.modulate.a = 1.0
+    _content.modulate.a = 0.0
+    _open_left = OPEN_FADE
     _root.mouse_filter = Control.MOUSE_FILTER_STOP     # 加载期间吞掉点击，别漏到旧界面上
     visible = true
 
@@ -125,12 +138,15 @@ func _process(delta: float) -> void:
         finish()          # 兜底：转场失败也不能把玩家永远关在门里
         return
 
-    # 简易动画两件：四臂准星慢转 + 进度段来回扫
+    # 简易动画三件：开门内容淡入 + 四臂准星慢转 + 进度段来回扫
+    if _open_left > 0.0:
+        _open_left = maxf(0.0, _open_left - delta)
+        _content.modulate.a = 1.0 - _open_left / OPEN_FADE
     _reticle.rotation_degrees = _anim_t * 42.0
     _sweep.position.x = _bar_bg.position.x + absf(sin(_anim_t * 1.7)) * (BAR_W - SWEEP_W)
 
     # 自动收：门开着、没被 hold、current_scene 已换人 → 新场景已在画面上了
-    if not _held and _scene_at_begin != null \
+    if not _held and _begin_age >= MIN_SHOW and _scene_at_begin != null \
             and get_tree().current_scene != _scene_at_begin:
         finish()
 
@@ -147,19 +163,27 @@ func _build() -> void:
     add_child(_root)
 
     var bg := ColorRect.new()
-    bg.color = Color(0.02, 0.025, 0.04, 1.0)
+    bg.color = Color(Ui.SCRIM, 1.0)
     bg.set_anchors_preset(Control.PRESET_FULL_RECT)
     bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _root.add_child(bg)
-    Ui.vignette(_root, 0.5)
-    Ui.scanlines(_root, 0.08)
-    Ui.deco(_root, Ui.Deco.K_BRACKETS, Vector2.ZERO, Vector2.ZERO,
-        {"pad": Vector2(14.0, 14.0), "arm": 30.0, "col": Color(Ui.AMBER, 0.55)}, true)
-    Ui.deco(_root, Ui.Deco.K_TOPBAR, Vector2(28.0, 14.0), Vector2(1224.0, 28.0),
-        {"tag": "LOADING", "tag2": "场景部署中", "col": Ui.AMBER})
+    # 内容层：整页同尺寸、零偏移，所以下面这些绝对坐标一个都不用改；
+    # 它只负责开门那 0.22s 的淡入，底色（bg）始终不透明。
+    _content = Control.new()
+    _content.name = "内容"
+    _content.set_anchors_preset(Control.PRESET_FULL_RECT)
+    _content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _root.add_child(_content)
+    # 风格层（2026-12-07 方向 C）：一块纯深色 + 抬头一行琥珀小字。
+    # 暗角 / 扫描线 / 取景括号 / 「LOADING」机位栏那一套（2026-10-22）撤了 ——
+    # 加载门和主菜单得是同一套界面，不是在上面再套一层取景器。
+    Ui.tlabel(_content, "场景部署 · LOADING", &"HeaderLabel", Vector2(640.0 - 400.0, 44.0),
+        Vector2(800.0, 22.0), HORIZONTAL_ALIGNMENT_CENTER, 640.0)
 
-    _title = Ui.label_c(_root, "", Ui.S_TITLE, Ui.INK, Ui.FRAME.x * 0.5, 300.0, 640.0, 40.0, true)
-    _status = Ui.label_c(_root, "", Ui.S_BODY, Ui.MUTED, Ui.FRAME.x * 0.5, 452.0, 640.0, 28.0)
+    _title = Ui.tlabel(_content, "", &"TitleLabel", Vector2(640.0 - 320.0, 300.0),
+        Vector2(640.0, 40.0), HORIZONTAL_ALIGNMENT_CENTER, 640.0)
+    _status = Ui.tlabel(_content, "", &"MutedLabel", Vector2(640.0 - 320.0, 452.0),
+        Vector2(640.0, 28.0), HORIZONTAL_ALIGNMENT_CENTER, 640.0)
 
     # 四臂准星：HUD 命中标记的同款臂，绕屏心慢转——「在干活」的心跳
     _reticle = Control.new()
@@ -167,7 +191,7 @@ func _build() -> void:
     _reticle.size = Vector2(80.0, 80.0)
     _reticle.pivot_offset = Vector2(40.0, 40.0)
     _reticle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    _root.add_child(_reticle)
+    _content.add_child(_reticle)
     for i in 4:
         var arm := ColorRect.new()
         arm.color = Color(Ui.AMBER, 0.85)
@@ -185,10 +209,10 @@ func _build() -> void:
     _bar_bg.position = Vector2(Ui.FRAME.x * 0.5 - BAR_W * 0.5, 498.0)
     _bar_bg.size = Vector2(BAR_W, 3.0)
     _bar_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    _root.add_child(_bar_bg)
+    _content.add_child(_bar_bg)
     _sweep = ColorRect.new()
     _sweep.color = Ui.AMBER
     _sweep.size = Vector2(SWEEP_W, 3.0)
     _sweep.position = _bar_bg.position
     _sweep.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    _root.add_child(_sweep)
+    _content.add_child(_sweep)

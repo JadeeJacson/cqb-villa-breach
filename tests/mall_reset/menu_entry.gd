@@ -1,6 +1,6 @@
 extends Node
 ## 商场重制的正位入口（2026-10-25 三新图转正后）：
-## 主菜单「地图」行选商场 · 重制 → 开始行动 → main.gd 重定向到 mall_reset.tscn。
+## 主菜单「地图」行选商场 → 开始行动 → main.gd 重定向到 mall_reset.tscn。
 ## 原先的侧边独立入口已移除（老图统一进「经典地图」页）。
 const Runtime = preload("res://scripts/world/mall_reset/mall_reset_runtime.gd")
 const Missions = preload("res://scripts/world/missions.gd")
@@ -20,8 +20,8 @@ func run(tree: SceneTree) -> void:
     for i in 3:await tree.process_frame
     GameState.mission = 3
     menu._refresh_loadout()
-    check(String(menu._sel_values[0].text) == Missions.menu_name_of(3) + "" or String(menu._sel_values[0].text) == "商场 · 重制",
-        "map row shows mall reset (%s)" % String(menu._sel_values[0].text))
+    check(String(menu._sel_values[0].text) == Missions.name_of(3),
+        "map row shows mall slot (%s)" % String(menu._sel_values[0].text))
     check(String(menu._sel_values[1].text) == "证物撤离",
         "op row shows mall op label (%s)" % String(menu._sel_values[1].text))
     menu._help_panel.visible = true
