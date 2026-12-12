@@ -33,6 +33,12 @@ class State extends RefCounted:
     var daily_mode := false
     var daily_seed := 0
     var auto_start := false
+    func selected_bot_profile() -> String:
+        return ""
+    func select_daily(enable: bool) -> void:
+        daily_mode = enable
+        daily_seed = int(Time.get_date_string_from_system().replace("-","")) if enable else 0
+        if enable: pending_seed = daily_seed
 class Audio extends RefCounted:
     var clicks := 0
     func play_2d(_key: String) -> void:
@@ -51,6 +57,7 @@ var tree := SceneEffects.new()
 var menu := Menu.new()
 var mode := Mode.MENU
 var level_ready := true
+var _menu_only := false
 var _launch_pending := false
 var _prepared_config: Dictionary = MissionLaunch.capture(0, 0, 1, 0, 20261023)
 var started := 0
@@ -84,6 +91,14 @@ func _initialize() -> void:
         check(changed.GameState.auto_start and not changed.GameState.daily_mode, "reload carries normal intent " + field)
         changed._on_menu_start(false)
         check(changed.tree.reloads == 1, "double rebuild blocked " + field)
+    var front = Fixture.new()
+    front._menu_only = true
+    front.level_ready = false
+    front._prepared_config = {}
+    front.GameState.mission = 1
+    front._on_menu_start(false)
+    check(front.tree.reloads == 1 and front.GameState.auto_start, "front menu starts a fresh deployment")
+    check(front.started == 0, "menu scenery can never be a mission")
     var direct = Fixture.new()
     direct.GameState.mission = 3
     direct._start_run()

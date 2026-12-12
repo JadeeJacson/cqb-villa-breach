@@ -39,6 +39,9 @@ func _initialize() -> void:
         check(Launch.decide(built, built, true, false, false, daily) == Launch.REJECT, "not menu")
         check(Launch.decide(built, built, true, true, true, daily) == Launch.REJECT, "double click")
     check(Launch.decide({}, built, true, true, false, false) == Launch.REBUILD, "old caller no snapshot")
+    var swapped := built.duplicate()
+    swapped.profile = "other"
+    check(Launch.requires_rebuild(built, swapped), "actor profile affects a prepared world")
     var runtime_only: Dictionary = built.duplicate()
     runtime_only["fov"] = 90.0
     runtime_only["with_buddy"] = true

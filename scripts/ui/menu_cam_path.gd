@@ -27,9 +27,9 @@ const SIDE_SHIFT := 0.26
 ## 别墅镜头。from/to 是推镜起止点，look 是视线落点（推镜过程中视线不动 = 镜头朝主体压过去）。
 ## 坐标逐字取自审计机位表，房间包围盒一并记在 note 里便于对照。
 const VILLA := [
-    {"name": "客厅", "from": Vector3(-7.3, 1.62, 4.3), "to": Vector3(-5.5, 1.62, 2.5),
+    {"name": "客厅", "backdrop": true, "from": Vector3(-7.3, 1.62, 4.3), "to": Vector3(-5.5, 1.62, 2.5),
         "look": Vector3(-4.0, 0.85, 1.0), "note": "villa.living [-8,0]x[-3,5]"},
-    {"name": "餐厅", "from": Vector3(0.7, 1.62, 3.3), "to": Vector3(2.0, 1.62, 1.7),
+    {"name": "餐厅", "backdrop": true, "from": Vector3(0.7, 1.62, 3.3), "to": Vector3(2.0, 1.62, 1.7),
         "look": Vector3(3.0, 0.85, 0.5), "note": "villa.dining [0,6]x[-3,4]"},
     {"name": "厨房", "from": Vector3(5.2, 1.62, -5.8), "to": Vector3(4.0, 1.62, -5.5),
         "look": Vector3(1.5, 0.9, -4.6), "note": "service.kitchen [0,6]x[-7,-3] 横看整间"},
@@ -41,7 +41,7 @@ const VILLA := [
         "look": Vector3(-5.1, 0.85, -8.5), "note": "west.study [-8,-2.2]x[-11,-6]"},
     {"name": "酒窖", "from": Vector3(-1.4, -1.58, -2.6), "to": Vector3(-1.5, -1.58, -4.8),
         "look": Vector3(-1.5, -2.35, -5.5), "note": "b1.wine [-3,0]x[-9,-2]"},
-    {"name": "门廊", "from": Vector3(0.7, 1.62, 7.3), "to": Vector3(2.4, 1.62, 6.3),
+    {"name": "门廊", "backdrop": true, "from": Vector3(0.7, 1.62, 7.3), "to": Vector3(2.4, 1.62, 6.3),
         "look": Vector3(3.0, 0.85, 6.0), "note": "villa.gallery [0,6]x[4,8]"},
 ]
 
@@ -49,7 +49,12 @@ const VILLA := [
 ## 当前这张图能用的镜头（已体检）。一张都挑不出来就返回空数组，调用方退回外圈环绕。
 static func shots(root: Node3D, map_key: String) -> Array:
     var pool: Array = []
-    if map_key == "villa":
+    if map_key == "villa_living":
+        # 轻量菜单仅装配客餐厅一翼，不能把镜头推到不存在的楼层。
+        for shot in VILLA:
+            if shot.get("backdrop", false):
+                pool.append(shot)
+    elif map_key == "villa":
         pool = VILLA.duplicate(true)
     if pool.is_empty():
         pool = generated(root)

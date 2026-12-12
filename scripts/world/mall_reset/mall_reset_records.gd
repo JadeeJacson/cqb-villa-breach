@@ -4,7 +4,10 @@ const PATH := "user://mall_reset_v3.cfg"
 const VERSION := "mall_reset_r3"
 
 static func key_for(difficulty: int, buddy: bool, variant: int, daily: String) -> String:
-    return "%s/d%d/b%d/v%d/%s" % [VERSION,clampi(difficulty,0,2),int(buddy),clampi(variant,0,2),daily if not daily.is_empty() else "free"]
+    # 保留历史 d0..d2。旧 d2 是聚合记录，无法可靠拆分，进化从独立 d3 开始。
+    var slot := clampi(difficulty, 0, GameState.DIFF_PLAN.size() - 1)
+    return "%s/d%d/b%d/v%d/%s" % [VERSION, slot, int(buddy), clampi(variant, 0, 2),
+        daily if not daily.is_empty() else "free"]
 
 static func read_record(key: String, path: String = PATH) -> Dictionary:
     var cfg := ConfigFile.new()

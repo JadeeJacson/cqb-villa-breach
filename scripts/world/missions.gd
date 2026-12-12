@@ -21,6 +21,7 @@ const MISSIONS := [
     {
         "id": 1,
         "map_key": "depot",
+        "runtime_scene": "res://scenes/dev/depot_reset_mission.tscn",
         "name": "北仓",
         "builder": "res://scripts/world/depot_builder.gd",
         # 2026-10-25 三新图转正（制作人指令）：北仓槽位 = 北仓重置（封存行动）。
@@ -57,6 +58,7 @@ const MISSIONS := [
     {
         "id": 3,
         "map_key": "mall",
+        "runtime_scene": "res://scenes/dev/mall_reset.tscn",
         "name": "商场",
         "builder": "res://scripts/world/mall_builder.gd",
         # 2026-10-25 三新图转正：商场槽位 = 商场重制（四层证物撤离，main.gd 重定向）。
@@ -166,6 +168,15 @@ static func par(i: int) -> Array:
 ## Runtime defaults to the furnished villa; legacy builder() stays stable for old probes.
 static func uses_furnished_villa(i: int) -> bool:
     return map_key(i)=="villa" and not "--legacy-villa" in OS.get_cmdline_user_args()
+
+
+## 独立行动只在出击时接管场景。经典页显式指定的 builder 始终优先。
+static func runtime_scene(i: int) -> String:
+    var key := map_key(i)
+    if key.is_empty() or ("--legacy-" + key) in OS.get_cmdline_user_args() \
+            or Engine.get_meta("legacy_" + key + "_launch", false):
+        return ""
+    return String(at(i).get("runtime_scene", ""))
 
 
 static func runtime_builder(i: int) -> GDScript:

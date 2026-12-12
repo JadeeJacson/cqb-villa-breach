@@ -70,7 +70,7 @@ static func _resources(spec: Dictionary) -> Dictionary:
                 or row.get("file") != row.id + ".gltf" or not row.get("sha256") is String:
             return _fail("invalid_asset_entry")
         var path: String = DIRECTORY + row.file
-        if not ResourceLoader.exists(path) or FileAccess.get_sha256(path) != row.sha256:
+        if not ResourceLoader.exists(path) or (OS.has_feature("editor") and FileAccess.get_sha256(path) != row.sha256):
             return _fail("missing_or_changed_asset: " + row.id)
         var resource: Resource = load(path)
         if not resource is PackedScene:
@@ -229,6 +229,15 @@ static func _convex(parent: Node3D, name: String, points: PackedVector3Array, su
     parent.add_child(body)
 
 static func create(parent: Node3D, spec_path: String = SPEC) -> Dictionary:
+    return _assemble(parent, spec_path, false)
+
+
+## 共用材质和家具装配。菜单没有物理世界、任务标记或全局 Effects 所有权。
+static func create_backdrop(parent: Node3D) -> Dictionary:
+    return _assemble(parent, SPEC, true)
+
+
+static func _assemble(parent: Node3D, spec_path: String, backdrop: bool) -> Dictionary:
     if parent == null or not parent.is_inside_tree():
         return _fail("parent_not_in_world")
     var basis: Basis = parent.global_basis
@@ -290,6 +299,9 @@ static func create(parent: Node3D, spec_path: String = SPEC) -> Dictionary:
             root.free()
             return _fail("unbound_shared_material: " + name)
     parent.add_child(root)
+    if backdrop:
+        var light_setup := _lighting(root, spec)
+        return {"ok": true, "root": root, "environment": light_setup.environment}
     Effects.level_root = root
     var nav := NavigationRegion3D.new()
     nav.name = "NavigationSource"

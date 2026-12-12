@@ -349,8 +349,11 @@ func _finish(won: bool) -> void:
         var dt:String=director.debrief(result)
         var tier:String=Adaptive.skill_tier_name(int(Adaptive.skill_estimate(GameState.career).get("score",0)))
         result["debrief_text"]=(dt+"\n" if dt!="" else "")+"对手评估："+tier
+    # 结算屏在信号回调中立即读取成绩，必须先更新，并固定本局挑战日期。
+    if result.daily and not result.development_run:
+        GameState.record_rank(result.rank)
+        result["daily_key"] = GameState.daily_key()
     EventBus.run_finished.emit(result)
-    if not result.development_run:GameState.record_rank(result.rank)
 
 
 ## 失败原因（外部 setter 写入：truck_escaped 等机制）

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Godot 4.7.2 验收入口；退出码、完成标记、样本、引擎报错四重守门。
 
+日常小改可用 --quick，验证出击路由、菜单、成绩和节目单，不建完整地图。
 默认只跑快速六件套：compile + ui + foundation + mission_launch +
 classroom_smoke + tv_station_smoke（日常门禁，两张 spec 图各一份真开局冒烟）。
 完整回归用 --all（含 legacy 几何 fixtures 与威慑仪器，发布前用），
@@ -68,6 +69,8 @@ SPECS = {
     "tactical_replay": ("villa_round2/verify_tactical_replay.tscn", 180, 90, r"\[TACTICAL-REPLAY-DONE\] checks=(\d+) failures=(\d+)"),
     "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
+    "program_guide": ("horror/program_guide.tscn", 30, 13, r"\[PROGRAM-GUIDE\] checks=(\d+) failed=(\d+)"),
+    "launch_state": ("verify_launch_state.tscn", 45, 100, r"\[LAUNCH-STATE\] checks=(\d+) failed=(\d+)"),
     "mission_launch": ("verify_mission_launch.gd", 30, 57, r"\[MISSION-LAUNCH\] checks=(\d+) failed=(\d+)"),
     "tdm": ("tdm/verify_tdm.tscn", 180, 100, r"\[TDM\] checks=(\d+) failed=(\d+)"),
     "tdm_live": ("tdm/live_tdm.tscn", 360, 20, r"\[TDM-LIVE\] checks=(\d+) failed=(\d+)"),
@@ -154,6 +157,7 @@ def compatibility_flags_for(name: str, requested: str = "auto") -> list[str]:
         flags.append("--legacy-depot")
     return flags
 
+QUICK_SUITES = ["mission_launch", "launch_state", "program_guide", "ui"]
 DEFAULT_SUITES = ["compile", "ui", "foundation", "mission_launch", "classroom_smoke",
                   "tv_station_smoke"]
 AUDIT_CATEGORIES = ("doors", "threshold", "navfit", "islands", "anchors", "cover", "holes", "edges", "overlap", "swing")
@@ -343,8 +347,10 @@ def duplicate_global_classes(root: Path) -> dict[str, list[str]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
-    parser.add_argument("--suites", nargs="+", choices=SPECS, default=DEFAULT_SUITES)
-    parser.add_argument("--all", action="store_true", help="跑除 map_audit 外的全部套件（发布前用）")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--quick", action="store_true", help="只验菜单、开局、成绩和节目单，不建完整地图")
+    selection.add_argument("--suites", nargs="+", choices=SPECS, default=DEFAULT_SUITES)
+    selection.add_argument("--all", action="store_true", help="跑除 map_audit 外的全部套件（发布前用）")
     parser.add_argument("--output", type=Path)
     # 图表已增至 6 张（2026-11-03 电视台 id=5 入列）：审计范围跟到 6；
     # 默认集仍是 0..4 —— map_audit 只在显式点名时跑，电视台单独点名 --audit-maps 5。
@@ -356,7 +362,9 @@ def main() -> int:
                         help="Default auto: geometry-specific fixtures use legacy; formal/runtime gates use the shipped map")
     parser.add_argument("--no-import", action="store_true", help="Only after a successful import")
     args = parser.parse_args()
-    if args.all:
+    if args.quick:
+        args.suites = QUICK_SUITES
+    elif args.all:
         args.suites = [name for name in SPECS if name != "map_audit"]
     duplicates = duplicate_global_classes(ROOT)
     if duplicates:

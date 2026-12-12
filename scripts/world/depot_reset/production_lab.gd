@@ -7,6 +7,7 @@ var display: Label
 var started := false
 var terminal := ""
 var seed_value := 20261023
+var game_flow := false
 var _handled: Dictionary = {}
 var rescued := 0
 var evidence := 0
@@ -17,7 +18,9 @@ func _ready() -> void:
     # （Engine meta depot_reset_launch），允许跑在共享档案 —— 前提是任务自身挂
     # development_run（试运行不计生涯，par 未实玩校准），不会写制作人的真档案。
     # 直接开场景 / 走实验室 bootstrap 的老入口仍要求隔离档案，口径不变。
-    var game_flow := bool(Engine.get_meta("depot_reset_launch", false))
+    game_flow = bool(Engine.get_meta("depot_reset_launch", false))
+    if Engine.has_meta("depot_reset_launch"):
+        Engine.remove_meta("depot_reset_launch")
     if not game_flow and (not bool(ProjectSettings.get_setting("application/config/use_custom_user_dir",false)) or ProjectSettings.get_setting("application/config/custom_user_dir_name","")!="VillaBreachDepotResetLab" or OS.get_user_data_dir().get_file()!="VillaBreachDepotResetLab"):
         push_error("Use tools/depot_reset/production_fixture.py; refusing shared career data")
         get_tree().quit(2)
@@ -32,7 +35,9 @@ func _ready() -> void:
     var game_state := get_node("/root/GameState")
     game_state.mission = 1
     game_state.op = 0
-    game_state.daily_mode = false
+    game_state.select_daily(false)
+    if game_flow:
+        game_state.prepare_bot_profile()
     for arg in OS.get_cmdline_user_args():
         if arg.begins_with("--depot-seed="):
             seed_value = int(arg.split("=")[1])

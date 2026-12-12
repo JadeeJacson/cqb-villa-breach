@@ -19,8 +19,6 @@ var over := false
 func _start_session(hostages: int,evidences: int) -> void:
     GameState.op = 1
     GameState.with_buddy = true
-    # Bot 学习 P2：北仓独立入口同样按难度定本局 BotProfile（与 main 同口径）
-    GameState.bot_profile_id = GameState.profile_for_difficulty()
     # 2026-10-25 北仓槽位转正：试运行不计生涯（与双环旅馆经 motel_ring 场景同款语义）——
     # 封存行动的评级时间线是初始设计值未实玩校准，写进真档案就是冒充验收。
     # 校准后摘掉这行即可归入正式生涯。
@@ -174,7 +172,13 @@ func _resume() -> void:
 func _restart() -> void:
     get_tree().paused = false
     Engine.time_scale = 1.0
-    get_tree().reload_current_scene()
+    if game_flow:
+        Engine.set_meta("depot_reset_launch", true)
+    var error := get_tree().reload_current_scene()
+    if error != OK:
+        if game_flow:
+            Engine.remove_meta("depot_reset_launch")
+        push_error("Cannot restart depot: " + error_string(error))
 
 func _return_to_game() -> void:
     get_tree().paused = true
@@ -206,7 +210,7 @@ func _return_to_game() -> void:
     menu_button.pressed.connect(func() -> void:
         get_tree().paused = false
         GameState.auto_start = false
-        GameState.pending_seed = randi()
+        GameState.start_normal()
         if get_tree().change_scene_to_file("res://scenes/main.tscn") != OK:
             push_error("Cannot return to main menu"))
     var quit_button := Ui.button(box, "退出游戏", -1, &"PanelButton")

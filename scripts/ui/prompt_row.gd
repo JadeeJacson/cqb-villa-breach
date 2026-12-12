@@ -33,7 +33,8 @@ var bar: ColorRect
 var _scrim: TextureRect
 var _shown := false
 var _tween: Tween
-var _last := "\u0000"
+var _last_hints: Array = []
+var _progress := -1.0
 
 
 func _init() -> void:
@@ -109,14 +110,19 @@ func _make_label(name_tag: String, sz: int, col: Color, bold := false, parent: N
 ## progress 长按进度（<0 = 这条提示没有进度条）。
 func show_prompt(prefix: String, key: String, verb: String, hints: Array,
         progress := -1.0) -> void:
-    text = _compose(prefix, key, verb, hints)
     if verb == "" and hints.is_empty():
         hide_prompt()
         return
-    var stamp := "%s|%s|%s|%s|%.3f" % [prefix, key, verb, str(hints), progress]
-    if stamp == _last:
-        return                       # 逐帧调用：字没变就不重排（进度条那几帧除外）
-    _last = stamp
+    # 长按期间只有进度变化。复用已量好的宽度，也不重拼文本或格式化整组参数。
+    if _shown and prefix_label.text == prefix and key_label.text == key and verb_label.text == verb \
+            and _last_hints == hints and bar.visible == (progress >= 0.0):
+        if bar.visible and progress != _progress:
+            _progress = progress
+            bar.size.x = bar_bg.size.x * clampf(progress, 0.0, 1.0)
+        return
+    _last_hints = hints.duplicate()
+    _progress = progress
+    text = _compose(prefix, key, verb, hints)
     prefix_label.text = prefix
     prefix_label.visible = prefix != ""
     key_label.text = key
@@ -139,8 +145,9 @@ func show_prompt(prefix: String, key: String, verb: String, hints: Array,
 
 
 func hide_prompt() -> void:
+    if not _shown:
+        return
     text = ""
-    _last = "\u0000"
     visible = false
     _shown = false
 

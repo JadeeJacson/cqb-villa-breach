@@ -52,10 +52,20 @@ var defense_adaptation := true
 ## Bot 学习 P2 BotProfile 选择面：本局敌人/搭档读哪份行为参数档案
 ## （data/telemetry/bot_profiles/<id>.json，加载器 scripts/ai/bot_profile.gd）。
 ## 默认 baseline_v0 = 收口时的代码现值，行为逐字不变（P2 硬门 verify 钉住）。
-## 不进存档：正式开局由 main 按难度映射写入（profile_for_difficulty），
+## 不进存档：开局在创建角色之前调用 prepare_bot_profile，
 ## 测试/锦标赛驱动可直接写本字段点名档案。rookie 与 baseline_v0 数值等价
 ## （rookie 即 gen0 基线），区别只在身份与 derived_from 记账。
 var bot_profile_id := "baseline_v0"
+
+
+## 角色在 _ready 里缓存档案，必须早于建图和 add_child。锁定时保留外部指定值。
+func selected_bot_profile() -> String:
+    return bot_profile_id if Engine.has_meta("cqb_bot_profile_lock") else profile_for_difficulty()
+
+
+func prepare_bot_profile() -> void:
+    bot_profile_id = selected_bot_profile()
+
 
 ## 难度 → BotProfile 映射（P2 第四件写死；2026-11-11 制作人拍板加第五档）：
 ## 标准→rookie、硬核→veteran、噩梦→elite、进化→evolved_g9i9；噩梦且战术档
@@ -579,16 +589,31 @@ func today_str() -> String:
     return Time.get_date_string_from_system()
 
 
+## 开局时间决定挑战归属，跨午夜重试或结算沿用开局日期。
+func daily_key() -> String:
+    if not daily_mode:
+        return ""
+    var stamp := str(daily_seed)
+    if stamp.length() != 8:
+        return today_str()
+    return "%s-%s-%s" % [stamp.left(4), stamp.substr(4, 2), stamp.right(2)]
+
+
+func select_daily(enabled: bool) -> void:
+    daily_mode = enabled
+    daily_seed = today_int() if enabled else 0
+    if enabled:
+        pending_seed = daily_seed
+
+
 func start_daily() -> void:
-    daily_mode = true
-    daily_seed = today_int()
-    pending_seed = daily_seed
+    select_daily(true)
     auto_start = true
     get_tree().reload_current_scene()
 
 
 func start_normal() -> void:
-    daily_mode = false
+    select_daily(false)
     pending_seed = randi()
 
 
@@ -785,9 +810,14 @@ func _apply_volume() -> void:
 
 
 func record_rank(rank: String) -> void:
-    if daily_mode:
-        best_scores[today_str()] = rank
-        save_settings()
+    if not daily_mode or not _rank_order.has(rank):
+        return
+    var key := daily_key()
+    var best := str(best_scores.get(key, ""))
+    if int(_rank_order[rank]) <= int(_rank_order.get(best, -1)):
+        return
+    best_scores[key] = rank
+    save_settings()
 
 
 # ============================================================

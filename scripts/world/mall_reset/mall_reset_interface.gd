@@ -1,6 +1,7 @@
 extends CanvasLayer
 ## Presentation/input only. World simulation remains pausable; panels still process.
 const Ui = preload("res://scripts/ui/ui_kit.gd")
+const MenuRoutes = preload("res://scripts/flow/menu_routes.gd")
 var runtime: Node3D
 var pause_menu: PauseMenu
 var menu: MainMenu
@@ -60,32 +61,15 @@ func show_menu() -> void:
     result_panel.hide()
     menu = MainMenu.new()
     add_child(menu)
-    menu.start_requested.connect(_start)
-    menu.tdm_requested.connect(func() -> void: _open_tdm.call_deferred())
-    menu.quit_requested.connect(AudioManager.request_quit)
-    menu.environment_requested.connect(func():_scene("res://scenes/dev/villa_art_slice.tscn"))
-    menu.labs_requested.connect(func():
-        Engine.set_meta("lab_hub_from_game",true)
-        _scene("res://scenes/labs/lab_hub.tscn"))
+    MenuRoutes.bind_menu(menu, _start)
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-func _open_tdm() -> void:
-    if _scene_pending:return
-    _scene_pending = true
-    get_tree().paused = false
-    var error := LoadingGate.transition("res://scenes/tdm/match.tscn", "团队死斗 · 5v5 · 运输船")
-    if error != OK:
-        preload("res://scripts/tdm/tdm_settings.gd").cancel_training_request()
-        _scene_pending = false
-        LoadingGate.finish()
-        push_error("Cannot open team deathmatch from mall: " + str(error))
 
 func _start(daily: bool) -> void:
     if _starting:return
     _starting = true
-    GameState.daily_mode = daily
-    GameState.daily_seed = int(Time.get_date_string_from_system().replace("-","")) if daily else 0
-    GameState.pending_seed = GameState.daily_seed if daily else randi()
+    GameState.select_daily(daily)
+    if not daily:
+        GameState.pending_seed = randi()
     if GameState.mission!=3:
         GameState.auto_start = true
         _scene("res://scenes/main.tscn")
@@ -137,9 +121,8 @@ func retry() -> void:
 
 func back_to_menu() -> void:
     GameState.auto_start = false
-    Engine.set_meta("mall_reset_launch",true)
-    Engine.set_meta("mall_reset_show_menu",true)
-    _scene("res://scenes/dev/mall_reset.tscn")
+    GameState.start_normal()
+    _scene("res://scenes/main.tscn")
 
 func toggle_fullscreen() -> void:
     var window := get_window()
