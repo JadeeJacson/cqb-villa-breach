@@ -117,12 +117,8 @@ var _subtitle_label: Label
 var _caught_rect: TextureRect
 ## 节目单引导（M5 收口）：data.objectives 表 → 当前该去哪。纯呈现层——
 ## 不改事件链/门禁，只把既有 spine 折叠成一行「今晚节目单」。
-var _objectives: Array = []
+var _guide := preload("res://scripts/horror/program_guide.gd").new()
 var _guide_box: PanelContainer
-var _guide_title: Label
-var _guide_main: Label
-var _guide_next: Label
-var _guide_flash: float = 0.0
 ## 值班装备卡（M5 收口）：已授予武器 + 弹匣/备弹读数 + 切枪提示。
 ## 恐怖模式没有主线 HUD（弹药是全程稀缺资源，必须能看见）。
 var _equip_box: PanelContainer
@@ -637,7 +633,7 @@ func _physics_process(delta: float) -> void:
 	_track_chapter()
 	_update_figures()
 	_update_interact_prompt()
-	_update_guide()
+	_update_guide(delta)
 	_update_equipment_card()
 	_update_screen_fx()
 	_update_cctv()
@@ -1772,37 +1768,16 @@ func _card_panel() -> PanelContainer:
 # ------------------------------------------------------------
 
 func _build_guide_card(layer: CanvasLayer) -> void:
-	_objectives = _data.get("objectives", [])
-	if _objectives.is_empty():
+	var objectives: Array = _data.get("objectives", [])
+	if objectives.is_empty():
 		return
 	_guide_box = _card_panel()
-	_guide_box.anchor_left = 0.0
-	_guide_box.anchor_top = 0.0
-	_guide_box.anchor_right = 0.0
-	_guide_box.anchor_bottom = 0.0
-	_guide_box.offset_left = 18.0
-	_guide_box.offset_top = 14.0
-	_guide_box.offset_right = 368.0
-	_guide_box.offset_bottom = 130.0
+	_guide.setup(_guide_box, objectives, _guide_key_done, chapter_title, _outline_label)
 	layer.add_child(_guide_box)
-	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 4)
-	_guide_box.add_child(vbox)
-	_guide_title = Label.new()
-	_guide_title.add_theme_font_size_override("font_size", 11)
-	_guide_title.add_theme_color_override("font_color", Color(0.60, 0.68, 0.78))
-	_outline_label(_guide_title, 3)
-	vbox.add_child(_guide_title)
-	_guide_main = Label.new()
-	_guide_main.add_theme_font_size_override("font_size", 15)
-	_guide_main.add_theme_color_override("font_color", Color(0.93, 0.94, 0.96))
-	_outline_label(_guide_main, 3)
-	vbox.add_child(_guide_main)
-	_guide_next = Label.new()
-	_guide_next.add_theme_font_size_override("font_size", 12)
-	_guide_next.add_theme_color_override("font_color", Color(0.68, 0.74, 0.82))
-	_outline_label(_guide_next, 3)
-	vbox.add_child(_guide_next)
+	if progression != null:
+		progression.progress_changed.connect(_guide.invalidate)
+	if director != null:
+		director.events_changed.connect(_guide.invalidate)
 	_update_guide()
 
 
@@ -1817,7 +1792,7 @@ func _guide_key_done(key: String) -> bool:
 		var ch := key.trim_prefix("ch:")
 		var at := _chapter_order.find(current_chapter)
 		return at > _chapter_order.find(ch) \
-			or (director != null and director.completed_chapters().has(ch))
+			or (director != null and director.has_completed(ch))
 	if progression != null and progression.is_achieved(key):
 		return true
 	if _consumed_interact.has(key):
@@ -1825,57 +1800,22 @@ func _guide_key_done(key: String) -> bool:
 	return director != null and director.has_fired(key)
 
 
-func _objective_done(row: Dictionary) -> bool:
-	for key in row.get("done", []):
-		if _guide_key_done(String(key)):
-			return true
-	return false
-
-
-## 节目单推导（测试直读）：{chapter, main, next}。chain 顺序即主线脊柱——
-## 未完成的第一条是主线，第二条是「接下来」；结局后整卡收起。
 func guide_state() -> Dictionary:
-	var out := {"chapter": "", "main": "", "next": ""}
-	if ending != "":
-		return out
-	var undone: Array = []
-	for row in _objectives:
-		if row is Dictionary and not _objective_done(row):
-			undone.append(row)
-	if undone.is_empty():
-		return out
-	var first: Dictionary = undone[0]
-	out["chapter"] = String(first.get("chapter", ""))
-	out["main"] = String(first.get("text", ""))
-	if undone.size() > 1:
-		out["next"] = String((undone[1] as Dictionary).get("text", ""))
-	return out
+	return _guide.state(ending != "")
 
 
 func _push_guide_label() -> void:
 	if _guide_box == null:
 		return
-	_guide_box.visible = guide_enabled and ending == ""
+	var show_card := guide_enabled and ending == ""
+	if _guide_box.visible != show_card:
+		_guide_box.visible = show_card
 
 
-## 每帧（物理帧）刷新：文本变化时整卡闪一下提亮再落回半透，提示「节目单翻页了」。
-func _update_guide() -> void:
-	if _guide_box == null:
-		return
+func _update_guide(delta: float = 0.0) -> void:
 	_push_guide_label()
-	if not _guide_box.visible:
-		return
-	var state := guide_state()
-	var ch := String(state["chapter"])
-	_guide_title.text = ("今晚节目单 · " + chapter_title(ch)) if ch != "" else "今晚节目单"
-	var main := String(state["main"])
-	_guide_main.text = ("▶ " + main) if main != "" else "今晚的节目单，播完了。"
-	_guide_next.text = ("　" + String(state["next"])) if String(state["next"]) != "" else ""
-	if _guide_main.text != _guide_main.get_meta("last_text", ""):
-		_guide_main.set_meta("last_text", _guide_main.text)
-		_guide_flash = 1.0
-	_guide_flash = maxf(0.0, _guide_flash - 0.012)
-	_guide_box.modulate.a = 0.88 + 0.12 * _guide_flash
+	if _guide_box != null and _guide_box.visible:
+		_guide.tick(delta, current_chapter)
 
 
 # ------------------------------------------------------------
@@ -2233,6 +2173,7 @@ func activate_interactable(row: Dictionary) -> void:
 		_open_paper(String(row.get("doc", "")))
 		return
 	_consumed_interact[id] = true
+	_guide.invalidate()
 	if String(row.get("kind", "")) == "pickup":
 		# gives/amount（M3 弹药点位）：点位 id 唯一（账面定位），实际入账的
 		# 资源键与发数在行里分开写；无 gives 时按点位 id 本身入账（磁带/武器）。
@@ -2297,6 +2238,7 @@ func _restore_progress(prog: Dictionary) -> void:
 	has_shotgun = bool(prog.get("has_shotgun", false))
 	unarmed = not (has_pistol or has_shotgun)
 	_consumed_interact.clear()
+	_guide.invalidate()
 	for cid in prog.get("consumed", []):
 		_consumed_interact[String(cid)] = true
 	# 有 fired 键就按快照还原（更保真）；随后 enter_checkpoint 照旧兜底补发
@@ -2336,6 +2278,7 @@ func _restore_progress(prog: Dictionary) -> void:
 ## 时只回卷 consumed、fired 保持现状（历史行为，留给下一次落盘自愈）。
 func _rollback_event_state(snap: Dictionary) -> void:
 	_consumed_interact.clear()
+	_guide.invalidate()
 	for cid in snap.get("consumed", []):
 		_consumed_interact[str(cid)] = true
 	if director != null and snap.has("fired"):

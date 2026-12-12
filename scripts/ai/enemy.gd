@@ -420,6 +420,9 @@ var _flee_seen := {}
 var _flush_still := 0.0
 var _flush_cd := 4.0
 var _flush_windup := 0.0
+const Appearance = preload("res://scripts/characters/enemy_appearance.gd")
+const PALETTES := {Kind.RUSH: Appearance.OCHRE, Kind.MARKSMAN: Appearance.NAVY}
+var _appearance := Appearance.new()
 var _visual: Node3D            # 身体根（倒地时整体旋转用；就是关节树本身）
 var _rig: HumanoidRig          # 关节树：姿势、走路、后坐力、受击都由它驱动
 var _gun: Node3D
@@ -675,43 +678,8 @@ func _ready() -> void:
 # ============================================================
 
 func _build_body() -> void:
-    # 类型配色：步枪黑 / 冲锋橙 / 狙击深蓝
-    var cloth_col := Color(0.13, 0.13, 0.16)
-    match kind:
-        Kind.RUSH:
-            cloth_col = Color(0.32, 0.14, 0.08)
-        Kind.MARKSMAN:
-            cloth_col = Color(0.06, 0.1, 0.24)
-    var eye_col := Color(0.5, 0.05, 0.05)
-    var eye_em := Color(4.0, 0.4, 0.4)
-    if kind == Kind.MARKSMAN:
-        eye_col = Color(0.05, 0.3, 0.5)      # 狙击手冷蓝镜片
-        eye_em = Color(0.3, 1.6, 3.0)
-    elif kind == Kind.RUSH:
-        eye_col = Color(0.6, 0.25, 0.02)    # 冲锋兵橙红
-        eye_em = Color(4.5, 1.6, 0.3)
-
-    # --- 关节树：20 个关节，躯干/四肢都是真正的关节，原地旋转的整块方框没有了
-    _visual = preload("res://scripts/characters/locomotion/gameplay_rig.gd").new()
-    _visual.name = "Rig"
-    add_child(_visual)
-    _rig = _visual
-    _rig.build({
-        "cloth": CharacterMaterials.fabric(cloth_col),
-        "skin": Effects.mat(Color(0.55, 0.42, 0.34), Color.BLACK, 0.8),
-        "vest": CharacterMaterials.fabric(cloth_col.darkened(0.35), true),
-        "helmet": CharacterMaterials.rigid(cloth_col.lightened(0.12)),
-        "boots": CharacterMaterials.rigid(Color(0.09, 0.09, 0.1), true),
-    })
-
-    # 眼睛挂在头关节上 —— 抬头低头时眼睛跟着走，不会像原来那样钉在固定高度
-    var eye_mat := Effects.mat(eye_col, eye_em, 0.3)
-    var head := _rig.joint("Head")
-    for side in [-1.0, 1.0]:
-        var eye := _part(eye_mat, HumanoidRig.EYE_SIZE, Vector3(
-            HumanoidRig.EYE_LOCAL_X * side, HumanoidRig.EYE_LOCAL_Y, HumanoidRig.EYE_LOCAL_Z))
-        eye.name = "Eye_L" if side < 0 else "Eye_R"
-        head.add_child(eye)
+    _rig = _appearance.build(self, PALETTES.get(kind, Appearance.CHARCOAL))
+    _visual = _rig
 
     # --- 枪：挂在**右手**上。躯干前倾时枪跟着走，手举起来时枪也跟着举起来 ——
     # 挂 Chest 的老问题是手由姿势独立算出、枪却钉在胸口，两者毫无约束，
@@ -760,11 +728,6 @@ func _part(mat: StandardMaterial3D, size: Vector3, pos: Vector3) -> MeshInstance
 # ============================================================
 #  感知
 # ============================================================
-
-## Rendering does not advance root facing, aim inputs or the visible skeleton.
-func _process(_delta: float) -> void:
-    pass
-
 
 ## 逻辑层（固定 60Hz 物理帧）：感知、状态机、寻路与 move_and_slide。
 ## 以前整套 AI 都跑在 _process 里：move_and_slide 在渲染帧里调用（帧率越高越抖、
@@ -2749,25 +2712,7 @@ func _surrender() -> void:
     _rig.begin_surrender(_gun != null and _gun.visible)
     _rig.set_pose_named("kneel")
 
-    # 头顶白旗（反水时要摘掉，故命名）。挂在头关节上，跪着的时候旗也跟着低下来。
-    var head := _rig.joint("Head")
-    var flag := MeshInstance3D.new()
-    var b := BoxMesh.new()
-    b.size = Vector3(0.22, 0.14, 0.01)
-    flag.mesh = b
-    flag.name = "WhiteFlag"
-    flag.material_override = Effects.mat(Color(0.92, 0.92, 0.92))
-    head.add_child(flag)
-    flag.position = Vector3(0, 0.46, 0)
-    var pole := MeshInstance3D.new()
-    var pb := BoxMesh.new()
-    pb.size = Vector3(0.02, 0.3, 0.02)
-    pole.mesh = pb
-    pole.name = "FlagPole"
-    pole.material_override = Effects.mat(Color(0.8, 0.75, 0.65))
-    head.add_child(pole)
-    pole.position = Vector3(0.11, 0.36, 0)
-
+    _appearance.show_flag()
     _say("surrender", global_position, -2.0, 60.0)
     # 4B 传染（2.4）：同伴看见有人跪了，10s 内的遭遇评估带 friend_down_recent 分
     for o in get_tree().get_nodes_in_group("enemies"):
@@ -2918,7 +2863,7 @@ func _tick_weapon_pickup(delta: float) -> void:
             surrendered = false
             collision_layer = 8
             collision_mask = 1 | 2 | 4 | 8
-            _remove_flag()
+            _appearance.remove_flag()
             _rig.set_pose_named("relaxed")
             morale = _morale_floor + float(MORALE["rebel_bonus"])
             _enter_combat(false)
@@ -2932,16 +2877,6 @@ func _tick_weapon_pickup(delta: float) -> void:
 #  逮捕
 # ============================================================
 
-## 白旗和旗杆现在挂在头关节上（跪着的时候旗要跟着低下来），
-## 所以两处「撤旗」都走这一个函数，别再各自去 _visual 底下找。
-func _remove_flag() -> void:
-    var head := _rig.joint("Head")
-    if head == null:
-        return
-    for n in [head.get_node_or_null("WhiteFlag"), head.get_node_or_null("FlagPole")]:
-        if n != null:
-            n.queue_free()
-
 ## 玩家按住交互键把人铐上：撤白旗、手绕到背后，之后不再感知也不再反水。
 ## 判定体积故意留着 —— 上铐的人仍能被一枪打死，打死他算「处决」，评分要付代价。
 func arrest() -> void:
@@ -2954,24 +2889,14 @@ func arrest() -> void:
     _nav_active = false
     _stun_timer = 0.0
 
-    _remove_flag()
+    _appearance.remove_flag()
 
     # Early arrest remains immediately protected, but hands finish their safe
     # drop/down/behind path rather than teleporting behind a still-held rifle.
     _rig.begin_cuff(_gun != null and _gun.visible)
     _rig.set_pose_named("cuffed")
 
-    var cuffs := MeshInstance3D.new()
-    var cm := BoxMesh.new()
-    cm.size = Vector3(0.30, 0.07, 0.09)
-    cuffs.mesh = cm
-    cuffs.name = "Cuffs"
-    cuffs.visible = false
-    cuffs.material_override = Effects.mat(Color(0.35, 0.32, 0.28))
-    _rig.joint("Hips").add_child(cuffs)
-    # 挂在**身后**的腰窝（与人质束带共用 HumanoidRig.BIND_LOCAL）—— 手就并在那儿。
-    # 原来这行是身前 -0.20，于是手铐浮在小腹上、被铐的人看着像摊手要人抱。
-    cuffs.position = HumanoidRig.BIND_LOCAL
+    _appearance.add_cuffs()
 
     AudioManager.play_3d("reload_click", global_position, -4.0, randf_range(0.9, 1.1))
     SoundBus.ping(global_position, SoundBus.ARREST, 1.0, self)
@@ -3421,11 +3346,7 @@ func _update_rig(delta: float) -> void:
             _gun.visible = false
         if _gun == null or not _gun.visible:
             _rig.restraint.acknowledge_weapon_release()
-    var cuffs := _rig.joint("Hips").get_node_or_null("Cuffs") as Node3D
-    if cuffs != null:
-        cuffs.visible = state == State.ARRESTED and _rig.restraint.phase() == "cuffed_hold"
-        if cuffs.visible:
-            cuffs.global_position = (_rig.point_of("Hand_L") + _rig.point_of("Hand_R")) * .5
+    _appearance.update_cuffs(state == State.ARRESTED)
     # 脚步：rig 每跨过半步 step_serial 加 1，步频跟着速度变也不会连响或漏响
     if speed > 0.3 and is_on_floor() and _rig.step_serial != steps_before:
         AudioManager.play_3d("enemy_footstep", global_position, -14.0, randf_range(0.9, 1.1), 14.0)

@@ -7,6 +7,8 @@ extends RefCounted
 ## 检查点兜底：enter_checkpoint 把目标章之前所有章节的 critical 事件强制补发。
 ## 本类只管事件编排，不碰场景节点；进程真值在 HorrorProgression，屏幕真值在 HorrorScreens。
 
+signal events_changed
+
 var action_sink: Callable
 
 var _data: Dictionary
@@ -76,6 +78,7 @@ func _fire_event(ev: Dictionary) -> void:
 		if row is Dictionary:
 			_execute_action(row, id)
 	_executing.erase(id)
+	events_changed.emit()
 
 func _execute_action(action: Dictionary, event_id: String) -> void:
 	match String(action.get("type", "")):
@@ -155,11 +158,15 @@ func restore_fired(ids: Array) -> void:
 		var s := str(id)
 		if not s.is_empty():
 			_fired[s] = true
+	events_changed.emit()
 
 func fired() -> Array:
 	var out: Array = _fired.keys()
 	out.sort()
 	return out
+
+func has_completed(chapter: String) -> bool:
+	return _completed.has(chapter)
 
 func completed_chapters() -> Array:
 	return _completed.duplicate()

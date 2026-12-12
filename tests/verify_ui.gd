@@ -251,6 +251,18 @@ func _screen_hud() -> void:
     _ok(hud._prompt.hints_label.visible and hud._prompt.hints_label.global_position.y
             > hud._prompt.verb_label.global_position.y + hud._prompt.verb_label.size.y,
         "其余按法降级到主行下面那一行")
+    var hints := ["完成后自动保存"]
+    hud.show_prompt("按住", "F", "确认", hints, 0.25)
+    hud.show_prompt("按住", "F", "确认", hints, 0.75)
+    _ok(is_equal_approx(hud._prompt.bar.size.x, hud._prompt.bar_bg.size.x * 0.75),
+        "长按同一条提示时进度条会持续刷新")
+    hints[0] = "已保存"
+    hud.show_prompt("按住", "F", "确认", hints)
+    _ok(not hud._prompt.bar.visible and hud._prompt.hints_label.text == "已保存",
+        "同数组原地修改和进度条开关会触发更新")
+    hud._prompt.hide_prompt()
+    hud.show_prompt("按住", "F", "确认", hints)
+    _ok(hud._prompt.visible and hud._prompt.text.contains("已保存"), "隐藏后同一条提示可以再次出现")
     # 消息栈分级：四档四个色，不能又退回一色（旧版整栈一个琥珀，击毙和电台词长得一样）
     var seen := {}
     for k in [HUD.TIER_TACTIC, HUD.TIER_ORDER, HUD.TIER_RADIO, HUD.TIER_ALERT]:

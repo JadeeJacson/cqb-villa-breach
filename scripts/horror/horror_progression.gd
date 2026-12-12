@@ -5,6 +5,8 @@ extends RefCounted
 ## initially_unlocked 的门初始即开；act4 模式下带 act4_lock 的门强制锁闭
 ## （同一张进程表正反两用，见设计文档 3.3）。不依赖 SceneTree / 节点。
 
+signal progress_changed
+
 var _gates: Dictionary = {}
 var _achieved: Dictionary = {}
 var _act4: bool = false
@@ -20,9 +22,10 @@ func _init(data: Dictionary) -> void:
 
 ## 记下一个已达成的进程标记（电力节点 id / 磁带 id / flag id 等，同一命名空间）。
 func achieve(id: String) -> void:
-	if id.is_empty():
+	if id.is_empty() or _achieved.has(id):
 		return
 	_achieved[id] = true
+	progress_changed.emit()
 
 
 func is_achieved(id: String) -> bool:
@@ -94,6 +97,7 @@ func restore(achieved_list: Array, act4: bool = false) -> void:
 		if not s.is_empty():
 			_achieved[s] = true
 	_act4 = act4
+	progress_changed.emit()
 
 
 ## 存档 / 调试用快照：{achieved: [...], act4: bool, gates: {gate_id: unlocked}}。
