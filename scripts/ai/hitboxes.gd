@@ -46,7 +46,10 @@ const RIG_PARTS := [
 
 ## 部位的世界中心（考虑身体朝向与左右）。四肢两块，side 决定取哪一侧。
 static func point_at(owner: Node3D, part: String, side: int = 1) -> Vector3:
-    var rig := owner.get_meta("hitbox_rig", null) as HumanoidRig
+    # 不带关节树时（老调用方 / 平铺判定框）meta 里根本没有这个键：
+    # set_meta(key, null) 是「删除」而不是「写空」，所以必须先看 has_meta，
+    # 否则每次取点都往控制台刷一条 ERROR（实测一发一刷，一千多行）。
+    var rig := (owner.get_meta("hitbox_rig") as HumanoidRig) if owner.has_meta("hitbox_rig") else null
     if rig != null:
         var lookup := {
             "head": "Head", "torso": "Chest",

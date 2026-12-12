@@ -110,8 +110,23 @@ func head_bob_scale() -> float:
 
 func fire_spread(data: WeaponData, requested: float) -> float:
     if not classic_style():
-        return requested + (2.2 if is_sliding() else 0.0)
+        # 机动风格：不看传进来的腰射值，整条锥由风格法重算（举到位归零）。
+        # 同一函数也被 current_spread_px 调用，所以准星显示的就是这条。
+        return CombatStyle.mobile_spread(data, weapon_mgr.ads_amount,
+            Vector2(velocity.x, velocity.z).length(), not is_on_floor(), is_sliding())
     return CombatStyle.classic_spread(data, Vector2(velocity.x, velocity.z).length(), not is_on_floor())
+
+
+## 机动风格不开压枪图：弹道严格沿准星走，"上抬"由相机后坐表达（指哪打哪）。
+## 经典风格维持主线的确定性弹道图 —— 那是它 CF 味的一部分。
+func spray_pattern_enabled() -> bool:
+    return classic_style()
+
+
+func fire_shake_scale() -> float:
+    if classic_style():
+        return 1.0
+    return CombatStyle.mobile_shake_scale(String(weapon_mgr.current().data.model_kind))
 
 
 # ---- 滑铲（机动风格）：真实缩胶囊 + 速度突发衰减，经典风格一律关闭 ----
@@ -146,8 +161,14 @@ func _try_mantle(was_on_floor: bool, before: Vector3, wanted: Vector3, jumping: 
 
 
 func add_recoil(vert_deg: float, horiz_deg: float) -> void:
-    var scale := 0.7 if classic_style() else 1.0
-    super.add_recoil(vert_deg * scale, horiz_deg * scale)
+    if classic_style():
+        super.add_recoil(vert_deg * 0.7, horiz_deg * 0.7)
+        return
+    # 机动风格：散布归零了，后坐就得真的看得见 —— 抬量按枪族补射速差，
+    # 绝对量仍来自每把枪自己的 recoil_vert/horiz（含配件修正），枪与枪不一样。
+    var kind := String(weapon_mgr.current().data.model_kind)
+    super.add_recoil(vert_deg * CombatStyle.mobile_recoil_vert(kind),
+        horiz_deg * CombatStyle.mobile_recoil_horiz(kind))
 
 
 func break_protection() -> void:
@@ -254,5 +275,5 @@ func _update_interact_text() -> void:
     current_interact_text = ""
 
 
-func _tick_ammo_loot() -> void:
-    pass
+## 弹药拾取走 Player 的原实现（2026-12-08 制作人第 3 条）：这里原来把它短路成空函数，
+## 所以 5v5 里走过敌人掉的枪什么也拿不到。掉枪的来源见 team_bot._drop_gun_prop。

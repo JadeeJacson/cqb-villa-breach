@@ -143,6 +143,11 @@ func _reset(gun := "ak", spread_scale := 0.0) -> void:
     shooter._reload_clock = 0.0
     shooter._burst_left = 4
     shooter._spread_scale = spread_scale
+    # 本夹具只验弹道/弹药/结算，不验档位量级：把档位附加项清零，否则「scale 是否生效」
+    # 的判据会被锥下限和瞄点偏差混进来（档位的账在 tdm_feel 套件里钉）。
+    shooter._spread_floor = 0.0
+    shooter._aim_error_deg = 0.0
+    shooter._aim_lag = 0.0
     shooter._rng.seed = 20261117
     shooter.shots_fired = 0
 

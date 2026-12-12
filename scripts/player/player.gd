@@ -40,6 +40,13 @@ const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 ## Bot 学习 P0 遥测（只记账不参与判定）
 const Telemetry = preload("res://scripts/telemetry/telemetry_recorder.gd")
 var current_interact_text := ""
+## 交互提示的结构化四件套（HUD 排版用）。整句仍由它们拼出来写进 current_interact_text，
+## 所以回归里那几条「提示里得出现上铐 / 保留背铐 / 扶起中 / 证据 / F / 关」一个字不用改。
+var interact_prefix := ""          # 「按住」/「点按」；主行不是按键时为空
+var interact_key := ""             # 主行动按的键：F / V / C+F / G …
+var interact_verb := ""            # 主行动动词
+var interact_hints: Array = []     # 其余按法，整段文字；主行下面那行灰字
+var interact_progress := -1.0      # 长按进度 0..1；<0 = 这条提示没有进度条
 
 ## 本帧鼠标位移，由视图模型弹簧消费后清零（枪口滞后于视线的来源）
 var look_delta := Vector2.ZERO
@@ -181,6 +188,17 @@ func head_bob_scale() -> float:
 
 func fire_spread(data: WeaponData, requested: float) -> float:
     return requested
+
+
+## 弹道是否叠加确定性压枪图（Ballistics.pattern_offset）。关掉它 = 子弹严格沿准星走，
+## 上抬只由相机后坐表达（TDM 机动风格用）。主线保持 true：那张弹道图是已验收手感的一部分。
+func spray_pattern_enabled() -> bool:
+    return true
+
+
+## 开火屏幕抖动的风格倍率，与 fps_feel 三档相乘（关闭档仍是零抖动）。
+func fire_shake_scale() -> float:
+    return 1.0
 
 
 # ---- 滑铲（钩子默认全关：主线对局行为逐字不变；TDM 机动风格覆盖开启）----
@@ -744,61 +762,92 @@ func grant_stash_ammo(mags_n: int = 1) -> void:
 ## 交互提示文本（HUD 直接用）
 func _update_interact_text() -> void:
     if _low_peek:
-        current_interact_text = "低姿门缝观察 · 松开 C 或按 F 起身"
+        _set_prompt("", "", "低姿门缝观察", ["松开 C 或按 F 起身"])
         return
     if _revive_target != null:
         # 动词跟 HUD 那句「按住 F 救起」对上：同一件事全场只叫一个名
-        current_interact_text = "救起中 %.0f%% · 按住别松手 · 他还差 %ds 就断气" % [
-            clampf(_revive_timer / Buddy.REVIVE_HOLD, 0.0, 1.0) * 100.0,
-            int(ceil(_revive_target.bleed_left))]
+        _set_prompt("", "", "救起中 %.0f%%" % (clampf(_revive_timer / Buddy.REVIVE_HOLD, 0.0, 1.0) * 100.0),
+            ["按住别松手", "他还差 %ds 就断气" % int(ceil(_revive_target.bleed_left))],
+            clampf(_revive_timer / Buddy.REVIVE_HOLD, 0.0, 1.0))
         return
     if _cuff_target != null:
-        current_interact_text = "上铐中 %.0f%% · 按住别松手" % (clampf(_cuff_timer / CUFF_HOLD, 0.0, 1.0) * 100.0)
+        _set_prompt("", "", "上铐中 %.0f%%" % (clampf(_cuff_timer / CUFF_HOLD, 0.0, 1.0) * 100.0),
+            ["按住别松手"], clampf(_cuff_timer / CUFF_HOLD, 0.0, 1.0))
         return
     if _rescue_target != null:
-        current_interact_text = "扶起中 %.0f%% · 按住别松手" % (clampf(_rescue_timer / Hostage.CUT_HOLD, 0.0, 1.0) * 100.0)
+        _set_prompt("", "", "扶起中 %.0f%%" % (clampf(_rescue_timer / Hostage.CUT_HOLD, 0.0, 1.0) * 100.0),
+            ["按住别松手"], clampf(_rescue_timer / Hostage.CUT_HOLD, 0.0, 1.0))
         return
     var fallen := _buddy_downed_aimed()
     if fallen != null:
-        current_interact_text = "按住 F 救起 %s · 他还在流血，剩 %ds" % [
-            fallen.call_sign, int(ceil(fallen.bleed_left))]
+        _set_prompt("按住", "F", "救起 %s" % fallen.call_sign,
+            ["他还在流血，剩 %ds" % int(ceil(fallen.bleed_left))])
         return
     var door := _door_aimed()
     if door != null:
         if door.locked:
-            current_interact_text = "锁着的门 · V 多踹几脚会开 · 霰弹打门锁一发即开"
+            _set_prompt("", "", "锁着的门", ["V 多踹几脚会开", "霰弹打门锁一发即开"])
         elif door.is_closed():
-            current_interact_text = "点按 F 开一条缝 · Ctrl+F 拉向自己 · 贴门按住 F 前后走推拉 · 点按 F 关门 · V 踹门 · C+F 低姿观察"
+            _set_prompt("点按", "F", "开一条缝",
+                ["Ctrl+F 拉向自己", "贴门按住 F 前后走推拉", "点按 F 关门", "V 踹门", "C+F 低姿观察"])
         elif door.is_cracked():
-            current_interact_text = "按 G 从缝里丢闪光弹 · 贴门按住 F 前后走推拉 · 点按 F 关上"
+            _set_prompt("按", "G", "从缝里丢闪光弹", ["贴门按住 F 前后走推拉", "点按 F 关上"])
         else:
-            current_interact_text = "点按 F 关门"
+            _set_prompt("点按", "F", "关门")
         return
     var breaker: Variant = _breaker_in_reach()
     if breaker != null:
-        current_interact_text = "总配电箱 · 点按 F %s" % ["拉闸断电" if breaker.powered else "合闸送电"]
+        _set_prompt("点按", "F", "拉闸断电" if breaker.powered else "合闸送电", ["总配电箱"])
         return
     var furniture: Variant = _interactive_aimed()
     if furniture != null:
-        current_interact_text = furniture.prompt()
+        # 家具自己的提示里已经写了键（"按 F 收好"）；没写的（"开门"/"门锁着"）交互键一样是 F。
+        var verb: String = furniture.prompt()
+        if verb.begins_with("按 F "):
+            verb = verb.substr(5)
+        _set_prompt("按", "F", verb)
         return
     if _buddy_aimed() != null:
         # 指着队友就能派活（制作人的第 8 条）。没有门可指派时这两条键什么都不做，
         # 所以提示只在真有门的时候出现，不教玩家去按一个当下无意义的键。
         if _door_ordered() != null:
-            current_interact_text = "指着队友：Z 破门 · U 开缝 + 闪光 · N 开缝 + 手雷"
+            _set_prompt("", "", "指着队友", ["Z 破门", "U 开缝 + 闪光", "N 开缝 + 手雷"])
+        else:
+            _set_prompt("", "", "")
         return
     if _suspect_aimed() != null:
-        current_interact_text = "按住 F 上铐 · 打死他就是处决，S/A 别想拿"
+        _set_prompt("按住", "F", "上铐", ["打死他就是处决，S/A 别想拿"])
         return
     if _hostage_aimed() != null:
-        current_interact_text = "按住 F 扶起人质（保留背铐）· 人质死亡 = 任务失败"
+        _set_prompt("按住", "F", "扶起人质（保留背铐）", ["人质死亡 = 任务失败"])
         return
     var ev := _evidence_aimed()
     if ev != null:
-        current_interact_text = "按 F 收取证据：%s · 桌上还有线索没带走" % ev.label
+        _set_prompt("按", "F", "收取证据：%s" % ev.label, ["桌上还有线索没带走"])
         return
-    current_interact_text = ""
+    _set_prompt("", "", "")
+
+
+## 一处写死「键怎么读」：整句 = 前缀 + 键 + 动词，其余按法用「 · 」接在后面。
+func _set_prompt(prefix: String, key: String, verb: String, hints: Array = [],
+        progress := -1.0) -> void:
+    interact_prefix = prefix
+    interact_key = key
+    interact_verb = verb
+    interact_hints = hints
+    interact_progress = progress
+    if verb == "" and hints.is_empty():
+        current_interact_text = ""
+        return
+    var head := verb
+    if key != "":
+        head = (prefix + " " if prefix != "" else "") + key + " " + verb
+    elif prefix != "":
+        head = prefix + " " + verb
+    var parts: Array = [head]
+    for h in hints:
+        parts.append(String(h))
+    current_interact_text = " · ".join(parts)
 
 
 # ============================================================
@@ -1081,7 +1130,8 @@ func _on_stats_shot_fired() -> void:
     var w = weapon_mgr.current()
     if w == null:
         return
-    var amt := fire_shake_for(String(w.data.model_kind), bool(w.data.suppressed), GameState.fps_feel)
+    var amt := fire_shake_for(String(w.data.model_kind), bool(w.data.suppressed),
+        GameState.fps_feel) * fire_shake_scale()
     if amt > 0.001:
         shake(amt)
 

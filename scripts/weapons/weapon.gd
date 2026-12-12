@@ -327,9 +327,13 @@ func try_fire(spread_deg: float) -> bool:
     var any_hit := false
 
     # 压枪弹道：同表确定性爬升（首发零偏），再叠原有随机锥。
+    # TDM 机动风格关掉这张图（Player.spray_pattern_enabled）：子弹严格沿准星走，
+    # 上抬全部由相机后坐表达，弹着不再偷偷偏离准星。
     _since_shot = 0.0
-    var shot_base := Ballistics.bias_dir(base_dir,
-        Ballistics.pattern_offset(String(data.id), spray_index))
+    var pattern := Vector2.ZERO
+    if _player.spray_pattern_enabled():
+        pattern = Ballistics.pattern_offset(String(data.id), spray_index)
+    var shot_base := Ballistics.bias_dir(base_dir, pattern)
     spray_index += 1
 
     _blood_shot_id = Effects.next_blood_shot()
@@ -445,6 +449,21 @@ func _fire_bullet(from: Vector3, dir: Vector3, muzzle: Vector3) -> bool:
             (prop as BreakableProp).hit_by_bullet(dmg, dir, hit.position)
             Effects.prop_impact(hit.position, hit.normal)
             break
+        var hit_obj := hit.collider as Object
+        if hit_obj != null and hit_obj.has_meta("glass_fx"):
+            # 玻璃（2026-12-08 制作人第 5 条）：这一发把它打碎，并**继续往前飞**——
+            # 玻璃在 MATERIAL_PEN 里（阈值 5），穿透段照旧打对折；穿透力不够的枪这发
+            # 停在玻璃上，但玻璃照样碎。GlassFx.shatter 自己把碰撞层清零，
+            # 所以第二段射线不会又撞回同一块玻璃。玻璃不留弹孔（它已经没了）。
+            var fx: Object = hit_obj.get_meta("glass_fx")
+            if fx != null and fx.has_method("shatter"):
+                fx.shatter(hit.position, dir)
+            if not _penetrates(hit.collider, hit.normal):
+                break
+            penetrated = true
+            dmg *= 0.5
+            pos = hit.position + dir * 0.08
+            continue
         Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
         _try_breach_lock(hit)
         _try_breach_panel(hit, dir)

@@ -270,6 +270,8 @@ func current_spread_px() -> float:
     spread += clampf(speed * 0.25, 0.0, 2.2)
     if not _player.is_on_floor():
         spread += 2.5
+    # 与 _try_shoot 共用同一条玩家侧重映射（TDM 两种风格各自改写），准星不再报第二套口径
+    spread = _player.fire_spread(w.data, spread)
     return spread * 9.0
 
 

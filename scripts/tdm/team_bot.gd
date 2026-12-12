@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 const TeamRig = preload("res://scripts/tdm/team_rig.gd")
 const CombatStyle = preload("res://scripts/tdm/combat_style.gd")
+const TdmAi = preload("res://scripts/tdm/tdm_ai.gd")
 const EffectCover = preload("res://scripts/tactics/effect_occlusion.gd")
 
 var match_controller: Node
@@ -40,6 +41,14 @@ var _hold_long := false
 var _gun_id := "ak"
 var _reaction_scale := 1.0
 var _spread_scale := 1.0
+# 档位带来的三项「打得不准」的账（真值表见 tdm_ai.gd）：
+#   _spread_floor 散布锥下限、_aim_lag 瞄点滞后、_aim_error_deg 本轮点射系统性偏差
+var _spread_floor := 0.0
+var _aim_lag := 0.0
+var _aim_error_deg := 0.0
+var _burst_min := 3
+var _burst_max := 6
+var _aim_bias := Vector2.ZERO
 # 滑铲（机动风格）：沿导航方向的短促爆发 + 蹲姿权重；冷却用对局种子驱动，可复现。
 var _slide_t := 0.0
 var _slide_speed0 := 0.0
@@ -64,13 +73,14 @@ func _ready() -> void:
     _gun_id = match_controller.rules.gun_for(slot_id) if match_controller.rules != null else "ak"
     _weapon = WeaponData.make(_gun_id)
     _ammo = _weapon.mag_size
-    match String(match_controller.config.get("ai_level", "veteran")):
-        "rookie":
-            _reaction_scale = 1.8
-            _spread_scale = 1.55
-        "elite":
-            _reaction_scale = 0.62
-            _spread_scale = 0.72
+    var level: Dictionary = TdmAi.row(String(match_controller.config.get("ai_level", TdmAi.DEFAULT)))
+    _reaction_scale = float(level["reaction_scale"])
+    _spread_scale = float(level["spread_scale"])
+    _spread_floor = float(level["spread_floor"])
+    _aim_lag = float(level["lag_s"])
+    _aim_error_deg = float(level["error_deg"])
+    _burst_min = int(level["burst"][0])
+    _burst_max = int(level["burst"][1])
     _scan_clock = _rng.randf_range(0.05, 0.24)
     _last_position = global_position
     var capsule := CollisionShape3D.new()
@@ -215,7 +225,7 @@ func _physics_process(delta: float) -> void:
         AudioManager.play_3d("step_metal", global_position, -20.0, 0.75, 18.0)
     _was_engaging = engaging
     if engaging:
-        var aim_point := _aim_point(target)
+        var aim_point := _aim_at(target)
         var offset := aim_point - eye_position()
         rotation.y = lerp_angle(rotation.y, atan2(-offset.x, -offset.z), minf(delta * 10.0, 1.0))
         _visual.aim_pitch = atan2(offset.y, Vector2(offset.x, offset.z).length())
@@ -293,6 +303,29 @@ func _aim_point(actor: Node3D) -> Vector3:
     return Hitboxes.point_at(actor, Hitboxes.TORSO)
 
 
+## 档位把「实时直读坐标的自瞄」降级成人类级的滞后估计：
+##   1) 瞄点按目标当前速度往回退 _aim_lag 秒 —— 横向变速/急停从此真有回报；
+##   2) 整轮点射带一个系统性偏差 _aim_bias（±_aim_error_deg）—— 新兵是"打不散"，
+##      不是"随机飘"，所以你会看到一串弹着整体偏一侧。
+## 不消耗随机源：偏差在索敌/断点时投一次，这里只做确定性的几何变换。
+func _aim_at(actor: Node3D) -> Vector3:
+    var point := _aim_point(actor)
+    if _aim_lag > 0.0 and actor is CharacterBody3D:
+        point -= (actor as CharacterBody3D).velocity * _aim_lag
+    if _aim_error_deg > 0.0:
+        var dist := global_position.distance_to(actor.global_position)
+        if dist > 0.5:
+            var fwd := (point - eye_position()).normalized()
+            var side := Vector3(-fwd.z, 0.0, fwd.x).normalized()
+            var metres := tan(deg_to_rad(_aim_error_deg)) * dist
+            point += side * _aim_bias.x * metres + Vector3.UP * _aim_bias.y * metres
+    return point
+
+
+func _reroll_aim_bias() -> void:
+    _aim_bias = Vector2(_rng.randf_range(-1.0, 1.0), _rng.randf_range(-1.0, 1.0))
+
+
 func _scan() -> void:
     if _blind_t > 0.0:
         return   # 致盲：不进新目标，等自然恢复（已锁目标在触发时已脱锁）
@@ -313,6 +346,7 @@ func _scan() -> void:
             best = score
     if picked != target and picked != null:
         _reaction = _rng.randf_range(0.24, 0.46) * _reaction_scale
+        _reroll_aim_bias()
     target = picked
     if is_instance_valid(target):
         _last_seen = target.global_position
@@ -425,10 +459,11 @@ func _tick_reload(delta: float) -> void:
 
 func _shot_spread() -> float:
     var speed := Vector2(velocity.x, velocity.z).length()
+    # 下限是加性的：乘性缩放在「经典风格 + 站定」时基数只剩 0.18°，三档乘完都是激光。
     if match_controller.config.get("style", CombatStyle.DEFAULT) == CombatStyle.CLASSIC:
-        return CombatStyle.classic_spread(_weapon, speed, not is_on_floor()) * _spread_scale
+        return CombatStyle.classic_spread(_weapon, speed, not is_on_floor()) * _spread_scale + _spread_floor
     # 保留机动 AK 的瞄准误差；霰弹等枪不能比自己的举枪散布还准。
-    return maxf(1.8 + speed * 0.3, _weapon.spread_ads_deg) * _spread_scale
+    return maxf(1.8 + speed * 0.3, _weapon.spread_ads_deg) * _spread_scale + _spread_floor
 
 
 ## 与 Ballistics.cone_dir 同分布，但不消耗全局随机源（bot 由对局种子驱动）。
@@ -503,7 +538,7 @@ func _try_fire() -> void:
         return
     if not is_instance_valid(target) or target.is_dead:
         return
-    var desired := (_aim_point(target) - eye_position()).normalized()
+    var desired := (_aim_at(target) - eye_position()).normalized()
     if (-global_basis.z).dot(Vector3(desired.x, 0.0, desired.z).normalized()) < 0.92:
         return
     if _ammo <= 0:
@@ -544,8 +579,9 @@ func _try_fire() -> void:
     _burst_left -= 1
     _fire_clock = 60.0 / data.rpm
     if _burst_left <= 0:
-        _burst_left = _rng.randi_range(3, 6)
+        _burst_left = _rng.randi_range(_burst_min, _burst_max)
         _fire_clock += _rng.randf_range(0.25, 0.55)
+        _reroll_aim_bias()
     _visual.recoil = 1.0
     for direction in directions:
         _fire_pellet(origin, direction, muzzle, data)
@@ -594,6 +630,19 @@ func _fire_pellet(origin: Vector3, direction: Vector3, muzzle: Vector3, data: We
             prop.hit_by_bullet(damage, direction, hit.position)
             Effects.prop_impact(hit.position, hit.normal)
             break
+        if hit.collider != null and hit.collider.has_meta("glass_fx"):
+            # 玻璃（2026-12-08 制作人第 5 条）：打碎 + 继续往前，判据与玩家那条同源
+            # （pen_mat="glass" 的阈值 5，穿透力不够就停在这块玻璃上）。
+            var fx: Object = hit.collider.get_meta("glass_fx")
+            if fx != null and fx.has_method("shatter"):
+                fx.shatter(hit.position, direction)
+            if absf(hit.normal.y) > 0.4 \
+                    or not Weapon.can_penetrate(data.penetration, String(hit.collider.get_meta("pen_mat", ""))):
+                break
+            penetrated = true
+            damage *= 0.5
+            pos = hit.position + direction * 0.08
+            continue
         Effects.impact(hit.position, hit.normal, Effects.surf_of(hit))
         var material := String(hit.collider.get_meta("pen_mat", ""))
         if material.is_empty() and bool(hit.collider.get_meta("thin_wall", false)):
@@ -644,6 +693,7 @@ func on_eliminated(from_pos: Vector3, part: String, head: bool) -> void:
     collision_mask = 0
     _nav.avoidance_enabled = false
     Hitboxes.set_active(self, false)
+    _drop_gun_prop()
     var direction := (global_position + Vector3.UP - from_pos).normalized()
     # 生产布娃娃（与主线 enemy 同管线）：present_death 成功＝SkinnedCharacter 尸套件
     # （身体/骨架/ragdoll/presenter）已被死亡注册表 adopt（8 具 / 7s，短时口径）。
@@ -667,3 +717,25 @@ func on_eliminated(from_pos: Vector3, part: String, head: bool) -> void:
 func _on_corpse_retired(id: int, _reason: String) -> void:
     if id == _corpse_id and is_instance_valid(self):
         queue_free()
+
+
+## 阵亡掉枪（2026-12-08 制作人第 3 条）：手里那把的皮复制成一件落地道具，
+## 走主线 enemy 掉枪的同一条管线 —— Effects.drop_prop（按网格算碰撞盒、9 秒寿命、
+## 场上最多 10 件）+ 层 128 + dropped_weapons 组。玩家走过顺手摸一个弹匣
+## （Player._tick_ammo_loot；TdmPlayer 原来把它短路成空函数，现已放开）。
+## 挂点上的那把同时藏掉，否则尸体手上还留着一把一模一样的。
+func _drop_gun_prop() -> void:
+    var hand := _visual.joint("Hand_R") if _visual != null else null
+    var mount := hand.get_node_or_null("WeaponMount") if hand != null else null
+    if mount == null:
+        return
+    for child in mount.get_children():
+        var gun := child as Node3D
+        if gun == null or gun == _muzzle:
+            continue
+        var prop := Effects.drop_prop(gun)
+        if prop != null:
+            prop.collision_layer = 128
+            prop.add_to_group("dropped_weapons")
+        gun.visible = false
+        return

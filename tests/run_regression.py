@@ -82,6 +82,8 @@ SPECS = {
     "bomb_rules": ("tdm/verify_bomb_rules.gd", 45, 35, r"\[BOMB-RULES\] checks=(\d+) failed=(\d+)"),
     "demolition_live": ("tdm/verify_demolition.tscn", 180, 20, r"\[DEMOLITION-LIVE\] checks=(\d+) failed=(\d+)"),
     "tdm_bot_weapons": ("tdm/verify_bot_weapons.tscn", 180, 100, r"\[BOT-WEAPONS\] checks=(\d+) failed=(\d+)"),
+    # 5v5 手感契约（2026-12-08）：机动风格「举枪归零 + 后坐靠相机」与 bot 强度档真值表
+    "tdm_feel": ("tdm/verify_feel.tscn", 240, 80, r"\[TDM-FEEL\] checks=(\d+) failed=(\d+)"),
     "tdm_style_ui": ("tdm/verify_style_ui.tscn", 180, 40000, r"\[TDM-STYLE-UI\] checks=(\d+) failed=(\d+)"),
     # FPS 倍率贯通专项（2026-11-17 接手注册）：ADS/切枪/换弹倍率经正式动作时钟、
     # 手部动画与实际提交点；Player.aim_requested() 统一 ADS 输入。784 项。
