@@ -55,6 +55,7 @@ func _ready() -> void:
 
 
 func begin(total: int, hostages: int = 0, evidences: int = 0) -> void:
+    PostFX.desat_amount = 0.0
     # Cancel any delayed death finalizer from the previous round before reset.
     if GameState.slowmo_done.is_connected(_on_player_died_slowmo):
         GameState.slowmo_done.disconnect(_on_player_died_slowmo)
@@ -141,6 +142,11 @@ func _on_player_died() -> void:
         is_running = false
         AudioManager.play_2d("slowmo", -8.0, 0.85)
         GameState.do_slowmo(0.45, 1.7)
+        # 倒地演出的第二件：世界抽干成灰。慢动作那 1.7s 是**真实秒**（Timer 忽略时间缩放），
+        # 所以这条补间也得忽略时间缩放，否则窗口里只走完不到一半。
+        var tw := create_tween()
+        tw.set_ignore_time_scale(true)
+        tw.tween_method(func(v: float) -> void: PostFX.desat_amount = v, 0.0, 1.0, 1.2)             .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
         _pending_win = false
         # 慢动作结束后结算
         if not GameState.slowmo_done.is_connected(_on_player_died_slowmo):

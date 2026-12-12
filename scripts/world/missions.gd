@@ -24,10 +24,10 @@ const MISSIONS := [
         "name": "北仓",
         "builder": "res://scripts/world/depot_builder.gd",
         # 2026-10-25 三新图转正（制作人指令）：北仓槽位 = 北仓重置（封存行动）。
-        # 地图行显示 menu_name，玩法行只有一条（menu_ops=[0]），op_label 是它的名字；
+        # 玩法行只有一条（menu_ops=[0]），op_label 是它的名字；地图行不再写「· 重置」——
+        # 那是开发期的版本标记，老图早就挪进「经典地图」入口了，玩家看到的只有「北仓」。
         # 正局由 main.gd 重定向到 depot_reset_mission.tscn（与商场同款机制），
         # 老北仓几何（depot_builder）保留给「经典地图」入口与回归（--legacy-depot）。
-        "menu_name": "北仓 · 重置",
         "op_label": "封存行动",
         "menu_ops": [0],
         "brief_head": "夜间行动 · 清除北仓内外全部敌人",
@@ -61,7 +61,6 @@ const MISSIONS := [
         "builder": "res://scripts/world/mall_builder.gd",
         # 2026-10-25 三新图转正：商场槽位 = 商场重制（四层证物撤离，main.gd 重定向）。
         # 老商场（mall_builder）走「经典地图」入口 / 回归 --legacy-mall。
-        "menu_name": "商场 · 重制",
         "op_label": "证物撤离",
         "menu_ops": [0],
         "brief_head": "夜间行动 · 在劫匪的卡车开走前拦截商场里的雷管帮交易团伙",
@@ -153,12 +152,6 @@ static func map_key(i: int) -> String:
 
 static func name_of(i: int) -> String:
     return String(at(i)["name"])
-
-
-## 菜单「地图」行显示名（2026-10-25 三新图转正后，正位地图带版本标注；默认与 name 同）
-static func menu_name_of(i: int) -> String:
-    var m := at(i)
-    return String(m.get("menu_name", m["name"]))
 
 
 static func builder(i: int) -> GDScript:

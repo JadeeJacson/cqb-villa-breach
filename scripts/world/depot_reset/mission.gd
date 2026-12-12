@@ -7,6 +7,7 @@ const TelemetryRecorder = preload("res://scripts/telemetry/telemetry_recorder.gd
 const DefenseRuntime = preload("res://scripts/telemetry/defense_plan_runtime.gd")
 const BotProf = preload("res://scripts/ai/bot_profile.gd")
 const DepotGeometry = preload("res://scripts/world/depot_reset/geometry.gd")
+const Ui := preload("res://scripts/ui/ui_kit.gd")
 var gm: GameManager
 var telemetry: Node
 var director: Node
@@ -186,7 +187,7 @@ func _return_to_game() -> void:
     menu.process_mode = Node.PROCESS_MODE_ALWAYS
     add_child(menu)
     var shade := ColorRect.new()
-    shade.color = Color(.025,.035,.045,.97)
+    shade.color = Color(Ui.SCRIM, 0.97)
     shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     menu.add_child(shade)
     var box := VBoxContainer.new()
@@ -196,26 +197,20 @@ func _return_to_game() -> void:
     menu.add_child(box)
     var title := Label.new()
     title.text = "北仓重置 · 封存行动\n试运行 · 不计生涯（评级时间线未实玩校准）"
-    title.add_theme_font_size_override("font_size",28)
+    title.theme_type_variation = &"TitleLabel"
     box.add_child(title)
-    var start_button := Button.new()
-    start_button.text = "重新部署"
+    var start_button := Ui.button(box, "重新部署", -1, &"PrimaryButton")
     start_button.pressed.connect(_restart)
-    box.add_child(start_button)
     # 2026-10-25 转正：从主菜单进来的人要能回主菜单（原先只有实验室口径的 退出游戏）
-    var menu_button := Button.new()
-    menu_button.text = "回主菜单"
+    var menu_button := Ui.button(box, "回主菜单", -1, &"PanelButton")
     menu_button.pressed.connect(func() -> void:
         get_tree().paused = false
         GameState.auto_start = false
         GameState.pending_seed = randi()
         if get_tree().change_scene_to_file("res://scenes/main.tscn") != OK:
             push_error("Cannot return to main menu"))
-    box.add_child(menu_button)
-    var quit_button := Button.new()
-    quit_button.text = "退出游戏"
+    var quit_button := Ui.button(box, "退出游戏", -1, &"PanelButton")
     quit_button.pressed.connect(AudioManager.request_quit)
-    box.add_child(quit_button)
 
 func _fullscreen() -> void:
     GameState.fullscreen = not GameState.fullscreen

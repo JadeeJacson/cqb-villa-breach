@@ -13,6 +13,11 @@ extends Node3D
 
 const LAYER_STATIC := 1
 const LAYER_DOOR := 4
+const GlassFx := preload("res://scripts/props/prop_glass_fx.gd")
+## 玻璃可碎 / 可穿（2026-12-08 制作人第 5 条，5v5 专用）：默认关。
+## 由 TDM 适配器（motel_ring_map.gd）在 initialize 前打开、建完关回去 ——
+## 主线旅馆的窗户保持原样，不因为死斗的一条规定改了主线地图的视线与弹道。
+static var glass_breakable := false
 
 func _ready() -> void:
 	if build_on_ready and not geometry_path.is_empty():
@@ -77,8 +82,24 @@ func _box(body: StaticBody3D, id: String, mn: Vector3, mx: Vector3, mat_key: Str
 	body.add_child(shape)
 
 ## 窗：玻璃（有碰撞，挡人 / 挡导航，可见）+ 四根窗框（只可见）。墙洞本身由 geometry 里的 sill / lintel 墙段形成。
+##
+## glass_breakable 打开时（5v5 专用，2026-12-08 制作人第 5 条）：每扇窗的玻璃单独成一个
+## StaticBody3D，带 pen_mat="glass"（穿透表阈值 5）+ thin_wall，并挂上行为件 GlassFx。
+## 整栋楼共用一个 body 的话，子弹命中的 collider 是"楼"——既没有 pen_mat 可穿，
+## 也分不清打中的是哪一扇窗，碎不了。默认关：主线旅馆的窗保持原样（挡子弹、挡视线、打不碎）。
 func _window(body: StaticBody3D, win: Dictionary) -> void:
-	_box(body, win.id + "_glass", _v(win.min), _v(win.max), "glass")
+	var glass_body: StaticBody3D = body
+	if glass_breakable:
+		glass_body = StaticBody3D.new()
+		glass_body.name = String(win.id) + "_glass"
+		glass_body.collision_layer = LAYER_STATIC
+		glass_body.collision_mask = 0
+		glass_body.set_meta("pen_mat", "glass")
+		glass_body.set_meta("thin_wall", true)
+		body.add_child(glass_body)
+	_box(glass_body, win.id + "_glass", _v(win.min), _v(win.max), "glass")
+	if glass_breakable:
+		_attach_glass_fx(glass_body, win)
 	var ax: bool = win.axis == "z"
 	var c: float = win.c
 	var lo: float = win.centre - win.width * 0.5
@@ -100,6 +121,21 @@ func _window(body: StaticBody3D, win: Dictionary) -> void:
 		mesh.material_override = materials.get("frame", materials.get("wall_int"))
 		mesh.position = (mn + mx) * 0.5
 		body.add_child(mesh)
+
+## 给一扇可碎窗挂行为件：碎裂 / 碎片 / 破窗声（AI 听得见）/ 爆炸波及都在 GlassFx 里。
+## 行为件按「自己的局部 X 是窗的展开方向」铺碎片，所以沿 Z 展开的窗要转 90°。
+func _attach_glass_fx(pane: StaticBody3D, win: Dictionary) -> void:
+	var size := _v(win.max) - _v(win.min)
+	var fx := GlassFx.new()
+	fx.name = "GlassFx"
+	fx.pane_body = pane
+	fx.pane_visual = pane.get_node_or_null(String(win.id) + "_glass") as MeshInstance3D
+	fx.width = maxf(size.x, size.z)
+	fx.height = size.y
+	if size.z > size.x:
+		fx.rotation.y = PI * 0.5
+	pane.add_child(fx)
+
 
 func _stairs(body: StaticBody3D, st: Dictionary) -> void:
 	var run: Array = st.run

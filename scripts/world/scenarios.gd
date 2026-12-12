@@ -550,15 +550,6 @@ static func menu_index(mission: int, op: int) -> int:
 #  菜单不再走「图 × 玩法」平铺列表，而是地图一行、玩法一行各自翻。
 # ============================================================
 
-## 正位地图列表（菜单「地图」行）：带版本标注的显示名
-## P1 主菜单聚焦：跳过 menu_hidden 的 WIP 图（实验室仍可玩）。
-static func menu_maps() -> Array:
-    var out: Array = []
-    for i in Missions.menu_missions():
-        out.append({"mission": i, "label": Missions.menu_name_of(i)})
-    return out
-
-
 ## 这张图在正位菜单上提供哪些玩法：任务表 menu_ops 显式给（北仓重置/商场重制只有
 ## 一条自家玩法），没给就回落到 ops_for（清剿 + 行动表里排了的）。
 static func menu_ops(mission: int) -> Array[int]:
