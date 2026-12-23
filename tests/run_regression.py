@@ -89,6 +89,7 @@ SPECS = {
     "lotus_jar": ("visuals/test_lotus_jar.tscn", 90, 30, r"(?m)^\[LOTUS-JAR\] checks=(\d+) failed=(\d+)$"),
     "leaf_silhouette": ("visuals/test_leaf_silhouette.gd", 45, 23, r"(?m)^\[LEAF-SILHOUETTE\] checks=(\d+) failed=(\d+)$"),
     "neutral_blink": ("visuals/test_neutral_blink.gd", 75, 28, r"(?m)^\[NEUTRAL-BLINK\] checks=(\d+) failed=(\d+)$"),
+    "portrait_orbit": ("visuals/test_portrait_orbit.tscn", 100, 15, r"(?m)^\[PORTRAIT-ORBIT\] checks=(\d+) failed=(\d+)$"),
     "portrait_studio_lights": ("visuals/test_portrait_studio_lights.tscn", 100, 34, r"(?m)^\[PORTRAIT-LIGHT\] checks=(\d+) failed=(\d+)$"),
     "portrait_glance": ("visuals/test_portrait_glance.tscn", 100, 24, r"(?m)^\[PORTRAIT-GLANCE\] checks=(\d+) failed=(\d+)$"),
     "portrait_exhibit": ("visuals/test_portrait_exhibit.tscn", 95, 34, r"(?m)^\[PORTRAIT-EXHIBIT\] checks=(\d+) failed=(\d+)$"),

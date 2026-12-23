@@ -16,6 +16,7 @@ const CLIPS := ["ready_idle","aim_idle","walk_ready","crouch_ready","crouch_walk
 const LABELS := ["1 Ready","2 Aim study","3 Walk","4 Crouch","5 Crouch walk","6 Hands up","7 Cuffed","8 Scan","9 Fingers"]
 var actor: Node3D
 var camera: Camera3D
+var _studio_sweep: MeshInstance3D
 var status: Label
 var yaw := 0.45
 var elevation := 0.24
@@ -60,6 +61,12 @@ func _ready() -> void:
     material.cull_mode = BaseMaterial3D.CULL_DISABLED
     floor.material_override = material
     floor.position.y = -0.002
+    if portrait_exhibit:
+        # The decorative sweep moves with the viewing azimuth. It still
+        # receives the figure's floor shadow but must not become a moving
+        # shadow-casting wall between the three fixed studio lights.
+        floor.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        _studio_sweep = floor
     add_child(floor)
     var key := DirectionalLight3D.new()
     key.rotation_degrees = Vector3(-48,155,0)
@@ -152,6 +159,12 @@ func _place_camera() -> void:
     else:
         camera.position = focus + Vector3(sin(yaw)*distance,sin(elevation)*distance,-cos(yaw)*distance)
     camera.look_at(focus,Vector3.UP)
+    if is_instance_valid(_studio_sweep):
+        # Camera is on the (sin(yaw), -cos(yaw)) side of the actor. Keep the
+        # +Z curved wall on the opposite side, including at the 7 m zoom limit.
+        var heading:=wrapf(-yaw,-PI,PI)
+        if not is_equal_approx(_studio_sweep.rotation.y,heading):
+            _studio_sweep.rotation.y=heading
 
 func _face_pivot() -> Vector3:
     var sk: Skeleton3D = actor.skeleton

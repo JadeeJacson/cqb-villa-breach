@@ -31,3 +31,5 @@ python tools/art/compose_portrait_exhibit.py /absolute/proof /absolute/portrait-
 ```
 
 参考：[Godot 官方：键盘与手柄的 UI 导航、焦点以及初始 grab_focus](https://docs.godotengine.org/en/stable/tutorials/ui/gui_navigation.html)。
+
+后续修订：[360° 环绕时背景不会遮住角色](portrait-orbit.md)。
