@@ -27,9 +27,11 @@ static func _pot(r_top: float, r_bot: float, h: float, mat: Material, soil_seed:
     prof.append(Vector2(r_top, h))
     prof.append(Vector2(r_top - rim * 0.35, h + 0.004))
     prof.append(Vector2(r_top - rim * 1.35, h * 0.80))
-    prof.append(Vector2(r_top - rim * 1.5, h * 0.06))
+    # 内底半径沿底部收窄，不能用上口半径（锥形盆会在下半部穿过外壁）。
+    prof.append(Vector2(r_bot - rim, maxf(h * 0.06, 0.016)))
     prof.append(Vector2(0.0, 0.012))
-    root.add_child(G.lathe(prof, 18, mat))
+    # 本组花盆使用单面正确绕序及等角唇口法线（其他车削件暂不变化）。
+    root.add_child(G.lathe(prof, 18, mat, Vector3.ZERO, 1.0, true, true))
     # 土面：低于盆口 4mm，盆沿才会在土上投出一圈
     var soil := G.node(G.mesh_cyl(r_top - rim * 1.6, 0.02, 16),
         M.surface("soil", {"seed": soil_seed}), Vector3(0, h - 0.022, 0))

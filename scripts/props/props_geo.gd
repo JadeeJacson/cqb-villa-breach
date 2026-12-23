@@ -99,7 +99,8 @@ static func mesh_quad(w: float, h: float, vertical: bool = false) -> PlaneMesh:
 ## profile 是 (半径, 高度) 的点列，自下而上。radius=0 的首尾自动收口成顶/底面。
 ## 高度按 profile 的最低点为原点，输出网格的局部原点在 y=0（放在桌面上才对得上）。
 static func lathe(profile: PackedVector2Array, seg: int = 20, mat: Material = null,
-        pos: Vector3 = Vector3.ZERO, uv_repeat: float = 1.0, outward_faces := false) -> MeshInstance3D:
+        pos: Vector3 = Vector3.ZERO, uv_repeat: float = 1.0, outward_faces := false,
+        balanced_corners := false) -> MeshInstance3D:
     if profile.size() < 2:
         return null
     var st := SurfaceTool.new()
@@ -112,6 +113,15 @@ static func lathe(profile: PackedVector2Array, seg: int = 20, mat: Material = nu
         var a: Vector2 = profile[maxi(i - 1, 0)]
         var b: Vector2 = profile[mini(i + 1, n - 1)]
         var t := b - a
+        if balanced_corners:
+            # 半径微变的短唇口和长盆壁等权取夹角平分线，避免唇口法线被长边拉翻。
+            # 轴心没有圆周方向：两端底盖/内底法线必须沿 Y。
+            if profile[i].x == 0.0 and (i == 0 or i == n - 1):
+                nrm[i] = Vector2(0.0, -1.0 if i == 0 else 1.0)
+                continue
+            var tangent := (profile[i] - a).normalized() + (b - profile[i]).normalized()
+            if tangent.length_squared() > 0.000001:
+                t = tangent
         var nv := Vector2(t.y, -t.x)
         if nv.length_squared() < 0.000001:
             nv = Vector2(1.0, 0.0)
