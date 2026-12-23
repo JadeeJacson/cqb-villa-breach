@@ -5,6 +5,8 @@ signal exhibit_close_requested
 const ExhibitUi:=preload("res://scripts/characters/v2/portrait_exhibit_ui.gd")
 var _exhibit_ui:ExhibitUi
 var _exhibit_return_still:=false
+const Glance:=preload("res://scripts/characters/v2/portrait_glance.gd")
+var _glance:Glance
 const Smile := preload("res://scripts/characters/v2/portrait_smile_study.gd")
 const Greeting := preload("res://scripts/characters/v2/greeting_study.gd")
 const NeutralIdle := preload("res://scripts/characters/v2/neutral_idle_study.gd")
@@ -176,6 +178,10 @@ func set_portrait_view(activate: bool) -> void:
         camera.fov = _body_view.fov
         _body_view.clear()
     if not portrait_view:
+        # A hidden face-only button must not leave a keyboard visitor stranded.
+        if portrait_exhibit and get_viewport().gui_get_focus_owner() in [_blink_button,_smile_button,_exhibit_ui.glance]:
+            _framing_button.grab_focus()
+        if _glance!=null:_glance.cancel()
         _cancel_blink()
         _smile.cancel()
     _smile_button.visible=portrait_view
@@ -183,6 +189,8 @@ func set_portrait_view(activate: bool) -> void:
     _blink_button.visible = portrait_view
     _blink_button.disabled = not portrait_view or _blink_shape < 0
     if portrait_exhibit:
+        _exhibit_ui.glance.visible=portrait_view
+        _exhibit_ui.glance.disabled=not portrait_view or _glance==null
         _framing_button.text="返回全身     F" if portrait_view else "近看面部     F"
     else:
         _framing_button.text = "Full figure  [F]" if portrait_view else "Frame face  [F]"
@@ -215,6 +223,12 @@ func _make_exhibit()->void:
     _framing_button.disabled=_eye_left<0 or _eye_right<0
     _blink_button.hide();_blink_button.disabled=true
     _smile_button.hide();_smile_button.disabled=true
+    _exhibit_ui.glance.hide();_exhibit_ui.glance.disabled=true
+    if actor.skeleton!=null:
+        var gesture:=Glance.new()
+        if gesture.configure(actor.skeleton):
+            gesture.name="VoluntaryPortraitGlance";actor.skeleton.add_child(gesture);_glance=gesture
+        else:gesture.free()
     _exhibit_ui.wave.disabled=actor.animation_player==null or not actor.animation_player.has_animation(Greeting.CLIP)
     _exhibit_ui.rest.disabled=actor.animation_player==null or not actor.animation_player.has_animation(NeutralIdle.CLIP)
 
@@ -226,6 +240,9 @@ func _exhibit_wave()->void:
     if actor.current_clip!=str(Greeting.CLIP):_exhibit_return_still=paused
     if portrait_view:set_portrait_view(false)
     _select(str(Greeting.CLIP))
+
+func _exhibit_glance()->void:
+    if portrait_view and _glance!=null:_glance.begin()
 
 func _exhibit_frame()->void:
     set_portrait_view(not portrait_view)
@@ -409,6 +426,7 @@ func _unhandled_input(event: InputEvent) -> void:
             match event.keycode:
                 KEY_F: _exhibit_frame()
                 KEY_M: _start_smile()
+                KEY_G: _exhibit_glance()
                 KEY_V: _start_blink()
                 KEY_H: _exhibit_wave()
                 KEY_N: _exhibit_rest()

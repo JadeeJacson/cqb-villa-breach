@@ -6,6 +6,7 @@ var status:Label
 var frame:Button
 var blink:Button
 var smile:Button
+var glance:Button
 var wave:Button
 var rest:Button
 var freeze:Button
@@ -42,6 +43,7 @@ func setup(view:Node)->void:
     frame=_button(stack,"GalleryFraming","近看面部     F","在原来的全身机位与眼部定位的肖像机位之间切换。",view._exhibit_frame)
     blink=_button(stack,"GalleryBlink","眨眼一次     V","演示一次眼睑闭合与张开，不改变身体姿态。",view._start_blink)
     smile=_button(stack,"GallerySmile","轻轻一笑     M","轻抬嘴角后恢复，也可以同时眨眼。",view._start_smile)
+    glance=_button(stack,"GalleryGlance","看向一侧     G","双眼一起看向一侧，再回到正中。下次向另一侧看。",view._exhibit_glance)
     freeze=_button(stack,"GalleryPause","暂停身体     P","只暂停身体动作，仍可检查脸部表情。",view._exhibit_toggle_pause)
     status=_label(stack,"GalleryStatus","",15,Ui.GOLD)
     var bottom:=PanelContainer.new();bottom.name="Navigation";root.add_child(bottom)
