@@ -141,8 +141,8 @@
       "id": "coffee_table",
       "file": "coffee_table.gltf",
       "type": "geometry",
-      "sha256": "fa07f9933a003273e1731d0f12fc17f545a7af63df1f649b0d21a7e9a8185ba5",
-      "bytes": 97257,
+      "sha256": "bfda17db72bfa2d32c486a429e0a8bbcdee720bb2042719a7d44a9f84682e847",
+      "bytes": 97599,
       "meshes": 2,
       "nodes": 2,
       "primitives": 2,
@@ -173,8 +173,8 @@
       "id": "side_table",
       "file": "side_table.gltf",
       "type": "geometry",
-      "sha256": "e6d9654ae4880a3b7a20fa7d0deb1aa0aa6ed78fa211ccb6f7aab6b3a7476fc2",
-      "bytes": 40507,
+      "sha256": "e2ecc7dc59833114759e2ee6ae3771b9136443ab8d5d909ece025918de5bed38",
+      "bytes": 40895,
       "meshes": 3,
       "nodes": 3,
       "primitives": 3,
@@ -291,8 +291,8 @@
       "id": "floor_lamp",
       "file": "floor_lamp.gltf",
       "type": "geometry",
-      "sha256": "63bc512f80fcaae4c71669d2834823b64d16135385867d34e2710d5366c4f8d7",
-      "bytes": 45326,
+      "sha256": "5ec2b6e36ae7380fb651f4882d8f5ea33019dece58fb9eb4dbed91f51d434c5b",
+      "bytes": 45628,
       "meshes": 4,
       "nodes": 4,
       "primitives": 4,
@@ -567,5 +567,58 @@
     }
   ],
   "geometry_origin": "Original project Blender authoring; no downloaded furniture/character model.",
-  "layout_origin": "Redesigned for furnished sightlines and circulation, not an obligatory copy of old box maps."
+  "layout_origin": "Redesigned for furnished sightlines and circulation, not an obligatory copy of old box maps.",
+  "lathe_uv_repair": {
+    "tool": "tools/art/repair_villa_lathe_uv.py",
+    "tool_sha256": "13c41f8b43ac655e165b52b9fdd7c26d6f8716dc0cf6292ee52ee50c8a2c12c2",
+    "geometry_origin": "Original authored glTF; positions, normals, triangles and node transforms preserved",
+    "assets": {
+      "coffee_table": {
+        "from_sha256": "fa07f9933a003273e1731d0f12fc17f545a7af63df1f649b0d21a7e9a8185ba5",
+        "to_sha256": "bfda17db72bfa2d32c486a429e0a8bbcdee720bb2042719a7d44a9f84682e847",
+        "meshes": {
+          "coffee_table__VL_Walnut": {
+            "caps_repaired": 104,
+            "seams_repaired": 12,
+            "extra_vertices": 8,
+            "collapsed_before": 104,
+            "collapsed_after": 0
+          }
+        }
+      },
+      "side_table": {
+        "from_sha256": "e6d9654ae4880a3b7a20fa7d0deb1aa0aa6ed78fa211ccb6f7aab6b3a7476fc2",
+        "to_sha256": "e2ecc7dc59833114759e2ee6ae3771b9136443ab8d5d909ece025918de5bed38",
+        "meshes": {
+          "side_table__VL_Walnut": {
+            "caps_repaired": 60,
+            "seams_repaired": 8,
+            "extra_vertices": 5,
+            "collapsed_before": 60,
+            "collapsed_after": 0
+          },
+          "side_table__VL_Stone": {
+            "caps_repaired": 76,
+            "seams_repaired": 6,
+            "extra_vertices": 4,
+            "collapsed_before": 76,
+            "collapsed_after": 0
+          }
+        }
+      },
+      "floor_lamp": {
+        "from_sha256": "63bc512f80fcaae4c71669d2834823b64d16135385867d34e2710d5366c4f8d7",
+        "to_sha256": "5ec2b6e36ae7380fb651f4882d8f5ea33019dece58fb9eb4dbed91f51d434c5b",
+        "meshes": {
+          "floor_lamp__VL_FabricOat": {
+            "caps_repaired": 0,
+            "seams_repaired": 12,
+            "extra_vertices": 7,
+            "collapsed_before": 0,
+            "collapsed_after": 0
+          }
+        }
+      }
+    }
+  }
 }

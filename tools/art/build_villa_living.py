@@ -260,9 +260,22 @@ def lathe(name,center,profile,mat,segments=32):
     # Cylindrical metre UVs preserve believable wood/fabric scale.
     layer=mesh.uv_layers.new(name='UVMap')
     for face in mesh.polygons:
+        sectors={v % segments for v in face.vertices}
+        # Only these textured lathe finishes need separate planar cap UVs
+        # and a split angular seam. Flat ceramics/metal keep their old contract.
+        textured=mat in {'VL_Walnut','VL_Stone','VL_FabricOat'}
+        cap=textured and len({v // segments for v in face.vertices})==1
+        seam=textured and 0 in sectors and segments-1 in sectors
+        tile=TILE.get(mat,1)
         for loop in face.loop_indices:
             i=mesh.loops[loop].vertex_index;ring=i//segments
-            layer.data[loop].uv=(i%segments/segments,profile[ring][0]/TILE.get(mat,1))
+            if cap:
+                co=mesh.vertices[i].co
+                layer.data[loop].uv=(co.x/tile,co.y/tile)
+            else:
+                sector=i%segments
+                u=1.0 if seam and sector==0 else sector/segments
+                layer.data[loop].uv=(u,profile[ring][0]/tile)
     return ob
 
 
