@@ -9,10 +9,11 @@
   "binary_source_versioning": "not_yet_configured; generated source rebuildable; hand-edited files not overwritten",
   "source_sha256": {
     "data/levels/villa_living_wing.json": "6235c136ad6bc1d77e861ca1203b017b619f03ac14b4b694de826c0caf698c02",
-    "tools/art/build_villa_living.py": "912087ff2e38096b6b4ab57f64b9d7ee7c061be205a87cf9c57bd0417388c9c6",
-    "tools/art/prepare_villa_textures.py": "54e5c2ccd43ac8b914b3d3335663ca2d64fd86794edc14fb9aece36e6fd8a612",
+    "tools/art/build_villa_living.py": "6a59338bd2eae62c18f14997ec730df246c4dd589a2008432d45406582115950",
+    "tools/art/prepare_villa_textures.py": "d6809c95e876b0c1f6ed3b88efbf140c3dc05c2c807368ff9989330790b98ff7",
     "tools/art/embed_gltf.py": "dc0fdeae5a21f090ff4caf2f15ef6666ddd4613f821b8c61c3688cb959925bfd",
-    "data/art/villa_texture_sources.json": "da7113d2d7bd0f23da7d412400ac735cdc98e6e6fca33141c486e554bf828cc0"
+    "data/art/villa_texture_sources.json": "da7113d2d7bd0f23da7d412400ac735cdc98e6e6fca33141c486e554bf828cc0",
+    "tools/art/villa_book_layout.py": "7ddb9c489dab0c95c2339a5a658271a87ce4b05fba7392700754825332abd547"
   },
   "texture_provenance": "data/art/villa_texture_sources.json",
   "assets": [
@@ -190,8 +191,8 @@
       "id": "sideboard",
       "file": "sideboard.gltf",
       "type": "geometry",
-      "sha256": "f3121e3baf8ee7461fecd81e96ab75b4eaeb1551397a96d0d2d8ceffc0e057f8",
-      "bytes": 149037,
+      "sha256": "5eb6b38b422c86279d65426d9dce23eeb583790fee3d30c58a5e4ceebc0ee1f1",
+      "bytes": 157571,
       "meshes": 9,
       "nodes": 9,
       "primitives": 9,
@@ -213,8 +214,8 @@
       "id": "media_console",
       "file": "media_console.gltf",
       "type": "geometry",
-      "sha256": "d8991df14f5674e7dbf31baa0c8e6337b9f27ea0aa8de90739997d9c89452c55",
-      "bytes": 112971,
+      "sha256": "cee567e06bf5915360b570a013913650e7e95b4482b5d7f0011db157f1bcdf16",
+      "bytes": 119799,
       "meshes": 8,
       "nodes": 8,
       "primitives": 8,
@@ -235,8 +236,8 @@
       "id": "bookcase",
       "file": "bookcase.gltf",
       "type": "geometry",
-      "sha256": "9db87276c84a7571d8249fca280fe8a2c541fdf0a7d12a18b098329519e2d6dc",
-      "bytes": 425179,
+      "sha256": "1b26f88bf2054557e358983869f7fd2606f5dfb7f72cf99bed2de0b6b351cb49",
+      "bytes": 493790,
       "meshes": 8,
       "nodes": 8,
       "primitives": 8,
@@ -700,5 +701,44 @@
         }
       }
     }
+  },
+  "clothbound_books": {
+    "bookcase": {
+      "before": "9db87276c84a7571d8249fca280fe8a2c541fdf0a7d12a18b098329519e2d6dc",
+      "after": "1b26f88bf2054557e358983869f7fd2606f5dfb7f72cf99bed2de0b6b351cb49",
+      "books": {
+        "VL_Paper": 10,
+        "VL_BookGreen": 9,
+        "VL_BookOchre": 7,
+        "VL_BookBlue": 7
+      }
+    },
+    "sideboard": {
+      "before": "f3121e3baf8ee7461fecd81e96ab75b4eaeb1551397a96d0d2d8ceffc0e057f8",
+      "after": "5eb6b38b422c86279d65426d9dce23eeb583790fee3d30c58a5e4ceebc0ee1f1",
+      "books": {
+        "VL_Paper": 2,
+        "VL_BookGreen": 1,
+        "VL_BookOchre": 1,
+        "VL_BookBlue": 1
+      }
+    },
+    "media_console": {
+      "before": "d8991df14f5674e7dbf31baa0c8e6337b9f27ea0aa8de90739997d9c89452c55",
+      "after": "cee567e06bf5915360b570a013913650e7e95b4482b5d7f0011db157f1bcdf16",
+      "books": {
+        "VL_Paper": 1,
+        "VL_BookGreen": 1,
+        "VL_BookOchre": 1,
+        "VL_BookBlue": 1
+      }
+    }
+  },
+  "full_export_source_sha256": {
+    "data/levels/villa_living_wing.json": "6235c136ad6bc1d77e861ca1203b017b619f03ac14b4b694de826c0caf698c02",
+    "tools/art/build_villa_living.py": "912087ff2e38096b6b4ab57f64b9d7ee7c061be205a87cf9c57bd0417388c9c6",
+    "tools/art/prepare_villa_textures.py": "54e5c2ccd43ac8b914b3d3335663ca2d64fd86794edc14fb9aece36e6fd8a612",
+    "tools/art/embed_gltf.py": "dc0fdeae5a21f090ff4caf2f15ef6666ddd4613f821b8c61c3688cb959925bfd",
+    "data/art/villa_texture_sources.json": "da7113d2d7bd0f23da7d412400ac735cdc98e6e6fca33141c486e554bf828cc0"
   }
 }

@@ -26,6 +26,8 @@ parser.add_argument('--textures', required=True, type=Path)
 args = parser.parse_args(ARGS)
 ROOT = args.project.resolve()
 TEX = args.textures.resolve()
+sys.path.insert(0, str(ROOT / 'tools/art'))
+from villa_book_layout import blender_uv as bind_book_uv
 SPEC_PATH = ROOT / 'data/levels/villa_living_wing.json'
 SPEC = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
 OUT = ROOT / 'assets/environment/villa_living'
@@ -459,7 +461,8 @@ def books(x,y,z,n=5):
     palette=['VL_Paper','VL_BookGreen','VL_BookOchre','VL_BookBlue']
     for i in range(n):
         w=.028+(i%3)*.012;h=.23+(i%4)*.026
-        box('Book_%02d'%i,[x+i*.044,y+h/2,z],[w,h,.17],palette[i%4],.002)
+        book=box('Book_%02d'%i,[x+i*.044,y+h/2,z],[w,h,.17],palette[i%4],.002)
+        bind_book_uv(book,i%4)
         box('SpineBand',[x+i*.044,y+h*.78,z-.087],[w*.7,.009,.003],'VL_Brass',0)
 
 begin('sideboard')
@@ -766,7 +769,7 @@ for family,mat in CATALOG.items():
     plane=bpy.context.object;plane.data.materials.append(mat)
     export('material_'+family,[plane],True)
     bpy.data.objects.remove(plane,do_unlink=True)
-source_paths=[SPEC_PATH,ROOT/'tools/art/build_villa_living.py',ROOT/'tools/art/prepare_villa_textures.py',ROOT/'tools/art/embed_gltf.py',ROOT/'data/art/villa_texture_sources.json']
+source_paths=[SPEC_PATH,ROOT/'tools/art/build_villa_living.py',ROOT/'tools/art/villa_book_layout.py',ROOT/'tools/art/prepare_villa_textures.py',ROOT/'tools/art/embed_gltf.py',ROOT/'data/art/villa_texture_sources.json']
 manifest={'version':1,'stage':SPEC['art_stage'],'units':'metre','runtime_up':'Y','runtime_north':'-Z',
  'blender_version':bpy.app.version_string,'generated_blend':'art_sources/villa_living.generated.blend',
  'binary_source_versioning':'not_yet_configured; generated source rebuildable; hand-edited files not overwritten',

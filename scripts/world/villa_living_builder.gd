@@ -21,6 +21,19 @@ const LEAF_SURFACES := [
     &"dining_props__VL_LeafLight",
 ]
 const LEAF_FINISH := "res://assets/environment/villa_leaf_finish/veined_leaf_template.tres"
+const BOOK_FINISH := "res://assets/environment/villa_books/bindings.tres"
+# Only upright merged volumes have the four printed sleeve charts. Other
+# paper surfaces and horizontal coffee-table books keep their old finishes.
+const BOOK_PREFIXES := ["bookcase", "media_console", "sideboard"]
+const BOOK_BINDINGS := ["VL_Paper", "VL_BookGreen", "VL_BookOchre", "VL_BookBlue"]
+static func is_clothbound_book(node_name: String, binding: String) -> bool:
+    if binding not in BOOK_BINDINGS:
+        return false
+    for family in BOOK_PREFIXES:
+        if node_name==family+"__"+binding:
+            return true
+    return false
+
 const BOUNDS_TOLERANCE := .002
 
 static func _fail(message: String) -> Dictionary:
@@ -152,6 +165,10 @@ static func _materials(scenes: Dictionary, bindings: Dictionary) -> Dictionary:
     if leaf == null or leaf.albedo_texture == null or leaf.roughness_texture == null or leaf.normal_texture == null:
         return _fail("incomplete_leaf_finish")
     shared[leaf.resource_name] = leaf
+    var books := load(BOOK_FINISH) as StandardMaterial3D
+    if books == null or books.albedo_texture == null or books.metallic_texture == null or books.roughness_texture != books.metallic_texture:
+        return _fail("incomplete_bound_book_finish")
+    shared[books.resource_name] = books
     return {"ok": true, "shared": shared, "catalogs": catalogs}
 
 ## The authored 3.65 x 3.90 m rug used metre-projected linen UVs (0.65m/tile).
@@ -202,6 +219,8 @@ static func _apply_materials(node: Node, shared: Dictionary, counts: Dictionary)
             # ceramic objects (cups and vases) keep their distinct original finish.
             elif binding == "VL_Ceramic" and node.name == &"dining_props__VL_Ceramic" and shared.has("VL_ShorelineGlaze"):
                 binding = "VL_ShorelineGlaze"
+            elif is_clothbound_book(node.name, binding) and shared.has("VL_ClothboundEditions"):
+                binding = "VL_ClothboundEditions"
             elif node.name in LEAF_SURFACES and binding in ["VL_Leaf", "VL_LeafLight"] and shared.has("VL_LeafFinishTemplate"):
                 var finish_name := "VL_Veined" + binding.trim_prefix("VL_")
                 if not shared.has(finish_name):
