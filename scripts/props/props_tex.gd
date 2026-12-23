@@ -45,26 +45,45 @@ static func _path(key: String, role: String) -> String:
     return _dir() + "/" + key.md5_text() + "." + role + ".res"
 
 
-## 内存没有就看磁盘。至少要有一个 albedo（或裂纹那种只有 alpha 的）才算命中。
-static func _cached(key: String) -> Dictionary:
-    # 注意这里必须直接读 _cache：这个函数本身就是所有生成器的查表入口，
-    # 写成 _cached(key) 会自递归（第一版就是这么把整轮炸出 stack overflow 的）
+## A material cache entry is a bundle, not any one of its files. An interrupted
+## first-run bake must not freeze the material into a partially textured state.
+static func _complete(out: Dictionary, roles: Array[String], size: int) -> bool:
+    if out.size() != roles.size():
+        return false
+    for role in roles:
+        var image := out.get(role) as Texture2D
+        if image == null or image.get_width() != size or image.get_height() != size:
+            return false
+    return true
+
+
+static func _cached(key: String, size: int, roles: Array[String] = ["albedo", "normal", "rough"]) -> Dictionary:
+    # Read the memory dictionary directly; never recurse through this lookup.
     if _cache.has(key):
-        return _cache[key]
+        var out: Dictionary = _cache[key]
+        if _complete(out, roles, size):
+            return out
+        _cache.erase(key)
     if not disk_enabled:
         return {}
-    var roles := ["albedo", "normal", "rough", "alpha"]
+    # Check all required files first, before loading or exposing any partial data.
+    var paths := {}
+    for role in roles:
+        var path := _path(key, role)
+        if not FileAccess.file_exists(path):
+            return {}
+        paths[role] = path
     var out := {}
-    for r in roles:
-        var path := _path(key, r)
-        if ResourceLoader.exists(path):
-            out[r] = load(path)
-    if out.is_empty():
-        return {}
+    for role in roles:
+        # Bypass ResourceLoader's path cache: a repaired file at the same path
+        # must be read from disk, not replaced by its previously invalid resource.
+        var texture := ResourceLoader.load(paths[role], "", ResourceLoader.CACHE_MODE_IGNORE) as Texture2D
+        if texture == null or texture.get_width() != size or texture.get_height() != size:
+            return {}
+        out[role] = texture
     disk_hits += 1
-    _cache[key] = out        # 只回填内存；再走 _store 会把刚读出来的图又写回去一遍
+    _cache[key] = out
     return out
-
 
 static func _store(key: String, out: Dictionary) -> void:
     _cache[key] = out
@@ -283,7 +302,7 @@ static func rough_from_albedo(px: PackedByteArray, size: int, base: float, span:
 static func wood(tone: Color, seed: int, planks: int = 4, size: int = S_LARGE,
         grain_gain: float = 1.0, seam_dark: float = 0.55) -> Dictionary:
     var key := "wood|%s|%d|%d|%d|%f|%f" % [tone.to_html(), seed, planks, size, grain_gain, seam_dark]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -334,7 +353,7 @@ static func veneer(tone: Color, seed: int, size: int = S_STD) -> Dictionary:
 ## 木箱板／胶合板：毛、有碎屑边、颜色发灰
 static func crate(tone: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "crate|%s|%d|%d" % [tone.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -382,7 +401,7 @@ static func _knot(pu: float, v: float, idx: int, off: float, seed: int) -> float
 static func fabric(base: Color, seed: int, thread: int = 40, size: int = S_STD,
         wear: float = 0.22) -> Dictionary:
     var key := "fabric|%s|%d|%d|%d|%f" % [base.to_html(), seed, thread, size, wear]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -416,7 +435,7 @@ static func fabric(base: Color, seed: int, thread: int = 40, size: int = S_STD,
 ## 皮革：颗粒 + 裂纹沟 + 高光变化。用于沙发、皮椅、公文包。
 static func leather(base: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "leather|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -443,7 +462,7 @@ static func leather(base: Color, seed: int, size: int = S_STD) -> Dictionary:
 ## 地毯／长毛垫：颜色 + 强法线（绒毛方向感）
 static func carpet(base: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "carpet|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -469,7 +488,7 @@ static func carpet(base: Color, seed: int, size: int = S_STD) -> Dictionary:
 ## 带图案的手工地毯（不平铺，整面用一次）：边框 + 中心菱形 + 流苏色带
 static func rug(base: Color, accent: Color, seed: int, size: int = S_LARGE) -> Dictionary:
     var key := "rug|%s|%s|%d|%d" % [base.to_html(), accent.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -515,7 +534,7 @@ static func rug(base: Color, accent: Color, seed: int, size: int = S_LARGE) -> D
 ## 灰泥墙：低频凹凸 + 针孔 + 批刀痕。侧光下墙面有真正的颗粒。
 static func plaster(base: Color, seed: int, size: int = S_LARGE, bump: float = 1.0) -> Dictionary:
     var key := "plaster|%s|%d|%d|%f" % [base.to_html(), seed, size, bump]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -543,7 +562,7 @@ static func plaster(base: Color, seed: int, size: int = S_LARGE, bump: float = 1
 ## 乳胶漆墙面：比灰泥平，带滚涂微起伏与磕碰脏迹
 static func wall_paint(base: Color, seed: int, size: int = S_LARGE) -> Dictionary:
     var key := "wall_paint|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -570,7 +589,7 @@ static func wall_paint(base: Color, seed: int, size: int = S_LARGE) -> Dictionar
 ## 瓷砖：格线 + 每片色差 + 釉面高光（粗糙图给低值）
 static func tile(base: Color, grout: Color, seed: int, grid: int = 6, size: int = S_STD) -> Dictionary:
     var key := "tile|%s|%s|%d|%d|%d" % [base.to_html(), grout.to_html(), seed, grid, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -605,7 +624,7 @@ static func tile(base: Color, grout: Color, seed: int, grid: int = 6, size: int 
 ## 大理石／石英台面：湍流纹 + 细晶粒
 static func marble(base: Color, vein: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "marble|%s|%s|%d|%d" % [base.to_html(), vein.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -641,7 +660,7 @@ static func marble(base: Color, vein: Color, seed: int, size: int = S_STD) -> Di
 ## u 方向用整数周期，所以绕球一圈接缝无缝（与 vnoise 那条 x=0/x=1 一致性同源）。
 static func globe_map(ocean: Color, land: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "globe|%s|%s|%d|%d" % [ocean.to_html(), land.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -703,7 +722,7 @@ const SPINE_PALETTE := [
 
 static func book_spines(seed: int, size: int = S_STD) -> Dictionary:
     var key := "spines|%d|%d" % [seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     # 先把这一排书排出来：宽度 3%~7.5%，颜色/顶高/烫金/是否歪，各由 hash 定
@@ -791,7 +810,7 @@ static func book_spines(seed: int, size: int = S_STD) -> Dictionary:
 ## 水泥／地砖：砂感 + 麻面 + 边角磕碰
 static func concrete(base: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "concrete|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -822,7 +841,7 @@ static func concrete(base: Color, seed: int, size: int = S_STD) -> Dictionary:
 ## 拉丝金属：各向异性条纹（粗糙图沿一个方向拉长）
 static func brushed_metal(base: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "brushed|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -848,7 +867,7 @@ static func brushed_metal(base: Color, seed: int, size: int = S_STD) -> Dictiona
 ## 旧金属：锈斑 + 掉漆（给掩体、锅炉、车库件用）
 static func rusty_metal(base: Color, rust: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "rust|%s|%s|%d|%d" % [base.to_html(), rust.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -876,7 +895,7 @@ static func rusty_metal(base: Color, rust: Color, seed: int, size: int = S_STD) 
 ## 陶瓷／珐琅：几乎平的白面 + 极轻微釉下色散
 static func ceramic(base: Color, seed: int, size: int = S_PETITE) -> Dictionary:
     var key := "ceramic|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -899,7 +918,7 @@ static func ceramic(base: Color, seed: int, size: int = S_PETITE) -> Dictionary:
 ## 纸张／标签：纤维 + 泛黄边
 static func paper(base: Color, seed: int, size: int = S_PETITE) -> Dictionary:
     var key := "paper|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -929,7 +948,7 @@ static func paper(base: Color, seed: int, size: int = S_PETITE) -> Dictionary:
 ## 土壤：团粒 + 碎屑 + 少量小石
 static func soil(seed: int, size: int = S_STD) -> Dictionary:
     var key := "soil|%d|%d" % [seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -959,7 +978,7 @@ static func soil(seed: int, size: int = S_STD) -> Dictionary:
 ## 叶片贴图（RGBA：A 是叶形剪影）。kind: broad/monstera/blade/pine/dead
 static func leaf(kind: String, tint: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "leaf|%s|%s|%d|%d" % [kind, tint.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size, ["albedo", "normal"])
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1040,7 +1059,7 @@ static func _leaf_vein(kind: String, u: float, v: float) -> float:
 ## 画布内容。style: landscape/portrait/abstract/still/photo
 static func artwork(style: String, seed: int, size: int = S_STD) -> Dictionary:
     var key := "art|%s|%d|%d" % [style, seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1250,7 +1269,7 @@ static func _paint_craquelure(px: PackedByteArray, hpx: PackedByteArray, size: i
 ## 帧数很少（8 帧循环），因为内容是 CPU 算的；生成结果进缓存。
 static func tv_frame(kind: String, phase: int, size: int = S_STD) -> Dictionary:
     var key := "tv|%s|%d|%d" % [kind, phase, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size, ["albedo"])
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1339,7 +1358,7 @@ static func tv_frame(kind: String, phase: int, size: int = S_STD) -> Dictionary:
 ## 已裂但未掉的玻璃：放射裂纹 alpha（贴到整块面上）
 static func crack_pattern(seed: int, size: int = S_PETITE) -> Dictionary:
     var key := "crack|%d|%d" % [seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size, ["alpha"])
     if not hit.is_empty():
         return hit
     return _crack_out(key, _crack_bytes(seed, size), size)
@@ -1442,7 +1461,7 @@ static func kelvin_normalized(k: float) -> Color:
 ## 复用 crack_pattern 已经算出的那份字节。
 static func cracked_glass_map(tint: Color, clarity: float, seed: int, size: int = S_PETITE) -> Dictionary:
     var key := "crackglass|%s|%f|%d|%d" % [tint.to_html(), clarity, seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size, ["albedo"])
     if not hit.is_empty():
         return hit
     var ck := "crackbytes|crack|%d|%d" % [seed, size]
@@ -1472,7 +1491,7 @@ static func checker_tile(a: Color, b: Color, grout: Color, cells: int, seed: int
         size: int = S_STD) -> Dictionary:
     var key := "checker|%s|%s|%s|%d|%d|%d" % [a.to_html(), b.to_html(), grout.to_html(),
         cells, seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1508,7 +1527,7 @@ static func checker_tile(a: Color, b: Color, grout: Color, cells: int, seed: int
 ## 拼花地板（酒店 / 博物馆）：人字纹，每块小板自己的色相与磨损
 static func parquet(tone: Color, seed: int, size: int = S_STD, blocks: int = 6) -> Dictionary:
     var key := "parquet|%s|%d|%d|%d" % [tone.to_html(), seed, size, blocks]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1545,7 +1564,7 @@ static func parquet(tone: Color, seed: int, size: int = S_STD, blocks: int = 6) 
 static func brick(tone: Color, mortar: Color, seed: int, rows: int = 8,
         size: int = S_STD) -> Dictionary:
     var key := "brick|%s|%s|%d|%d|%d" % [tone.to_html(), mortar.to_html(), seed, rows, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1585,7 +1604,7 @@ static func flagstone(a: Color, b: Color, joint: Color, cells: int, seed: int,
         size: int = S_STD) -> Dictionary:
     var key := "flag|%s|%s|%s|%d|%d|%d" % [a.to_html(), b.to_html(), joint.to_html(),
         cells, seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1627,7 +1646,7 @@ static func flagstone(a: Color, b: Color, joint: Color, cells: int, seed: int,
 static func concrete_panel(base: Color, seed: int, cells_x: int = 3,
         size: int = S_STD) -> Dictionary:
     var key := "conpanel|%s|%d|%d|%d" % [base.to_html(), seed, cells_x, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var maps := concrete(base, seed, size)
@@ -1664,7 +1683,7 @@ static func concrete_panel(base: Color, seed: int, cells_x: int = 3,
 ## 中式瓦（屋顶）：一排排半筒瓦 + 瓦沟积灰。立体感几乎全靠法线（hump 给得很重）。
 static func roof_tile(tone: Color, seed: int, cols: int = 9, size: int = S_STD) -> Dictionary:
     var key := "rooftile|%s|%d|%d|%d" % [tone.to_html(), seed, cols, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1702,7 +1721,7 @@ static func roof_tile(tone: Color, seed: int, cols: int = 9, size: int = S_STD) 
 static func pattern_carpet(base: Color, accent: Color, seed: int,
         size: int = S_STD) -> Dictionary:
     var key := "pcarpet|%s|%s|%d|%d" % [base.to_html(), accent.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1785,7 +1804,7 @@ static func plate(text: String, bg: Color, fg: Color, size: int = S_PETITE,
     # 给它换前缀比整体升 CACHE_VERSION 便宜（整套重算要几分钟，只重算号牌是毫秒级）。
     var key := "plate2|%s|%s|%s|%d|%d" % [text, bg.to_html(), fg.to_html(), size,
         1 if frame else 0]
-    var hit := _cached(key)
+    var hit := _cached(key, size, ["albedo"])
     if not hit.is_empty():
         return hit
     var px := _alloc(size, 1.0)
@@ -1832,7 +1851,7 @@ static func plate(text: String, bg: Color, fg: Color, size: int = S_PETITE,
 static func pegplate(base: Color, hole: Color, pitch: float, seed: int,
         size: int = S_STD) -> Dictionary:
     var key := "peg|%s|%s|%f|%d|%d" % [base.to_html(), hole.to_html(), pitch, seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
