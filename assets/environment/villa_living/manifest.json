@@ -9,11 +9,12 @@
   "binary_source_versioning": "not_yet_configured; generated source rebuildable; hand-edited files not overwritten",
   "source_sha256": {
     "data/levels/villa_living_wing.json": "6235c136ad6bc1d77e861ca1203b017b619f03ac14b4b694de826c0caf698c02",
-    "tools/art/build_villa_living.py": "6a59338bd2eae62c18f14997ec730df246c4dd589a2008432d45406582115950",
+    "tools/art/build_villa_living.py": "697004edb19715c320b8cdff44011407937029287db868a6e62a74482dbe14b8",
     "tools/art/prepare_villa_textures.py": "d6809c95e876b0c1f6ed3b88efbf140c3dc05c2c807368ff9989330790b98ff7",
     "tools/art/embed_gltf.py": "dc0fdeae5a21f090ff4caf2f15ef6666ddd4613f821b8c61c3688cb959925bfd",
     "data/art/villa_texture_sources.json": "da7113d2d7bd0f23da7d412400ac735cdc98e6e6fca33141c486e554bf828cc0",
-    "tools/art/villa_book_layout.py": "7ddb9c489dab0c95c2339a5a658271a87ce4b05fba7392700754825332abd547"
+    "tools/art/villa_book_layout.py": "7ddb9c489dab0c95c2339a5a658271a87ce4b05fba7392700754825332abd547",
+    "tools/art/villa_cushion_panels.py": "be6ffde43bfd5ba43a9a066b7ac5b44c6a4602b15d232e5e2cf71e8de0a3b44e"
   },
   "texture_provenance": "data/art/villa_texture_sources.json",
   "assets": [
@@ -89,12 +90,12 @@
       "id": "sofa",
       "file": "sofa.gltf",
       "type": "geometry",
-      "sha256": "6a6adca12e47ad9be7f9083b748f0b6f93f268a42a20a885c42c5e655b8e2270",
-      "bytes": 322761,
+      "sha256": "85dcf0881344f3c21da8287c01b638e99f11f94fdb502d7773257e2d19bcec89",
+      "bytes": 320921,
       "meshes": 6,
       "nodes": 6,
       "primitives": 6,
-      "triangles": 8860,
+      "triangles": 8804,
       "embedded_images": 0,
       "material_names": [
         "VL_Walnut",
@@ -750,5 +751,12 @@
     "seam_triangles_before": 20,
     "target_sha256": "ebc2b1c03ffbb5754d2631ecf411ccb3e8fe495a88af6be14a80792e59a383d3",
     "tool": "tools/art/repair_villa_spun_brass.py"
+  },
+  "sewn_sofa_cushions": {
+    "source_sha256": "6a6adca12e47ad9be7f9083b748f0b6f93f268a42a20a885c42c5e655b8e2270",
+    "target_sha256": "85dcf0881344f3c21da8287c01b638e99f11f94fdb502d7773257e2d19bcec89",
+    "per_cover_triangles_before": 588,
+    "per_cover_triangles_after": 560,
+    "tool": "tools/art/repair_villa_sofa_cushions.py"
   }
 }

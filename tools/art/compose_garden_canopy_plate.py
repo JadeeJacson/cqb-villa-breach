@@ -2,7 +2,7 @@ from pathlib import Path
 import argparse
 from PIL import Image,ImageDraw,ImageFont
 import numpy as np
-from check_garden_canopy_export import Tree
+from native_material_glb import MaterialGLB
 P=Path(__file__).resolve().parents[2]
 parser=argparse.ArgumentParser(description="Lay out the fixed-camera comparison and project its measured tip markers.")
 parser.add_argument("poses",type=Path);parser.add_argument("renders",type=Path);parser.add_argument("output",type=Path)
@@ -22,7 +22,7 @@ for i,(key,title,time) in enumerate([('rest','静止','00  /  原姿态'),('gust
     native=Image.open(F/(key+'.jpg')).convert('RGB')
     photo=native.crop((84,4,485,364)).resize((360,323),Image.Resampling.LANCZOS)
     plate.paste(photo,(x,y))
-    tree=Tree(args.poses/(key+'.glb'));p=tree.attr('VL_VeinedLeafLight','POSITION')[143]*1.55
+    tree=MaterialGLB(args.poses/(key+'.glb'));p=tree.attr('VL_VeinedLeafLight','POSITION')[143]*1.55
     p=p[[0,2,1]]*np.array([1,-1,1]);px=np.array([310,210])+np.array([np.dot(p-target,right),-np.dot(p-target,up)])*620/.54
     cx=round(x+(px[0]-84)*360/401);cy=round(y+(px[1]-4)*323/360)
     base_x=round(x+(297.1496879-84)*360/401)

@@ -37,6 +37,13 @@ static func is_clothbound_book(node_name: String, binding: String) -> bool:
             return true
     return false
 
+# Only the two original scatter pillows on the living-room sofa wear these
+# covers. Armchairs and dining pads still share their old plain olive linen.
+const SCATTER_COVERS := {
+    &"sofa__VL_FabricOlive": ["VL_FabricOlive", "VL_FernLinen", "res://assets/environment/villa_cushions/olive_woven.jpg"],
+    &"sofa__VL_FabricRust": ["VL_FabricRust", "VL_LozengeLinen", "res://assets/environment/villa_cushions/rust_woven.jpg"],
+}
+
 const BOUNDS_TOLERANCE := .002
 
 static func _fail(message: String) -> Dictionary:
@@ -176,6 +183,16 @@ static func _materials(scenes: Dictionary, bindings: Dictionary) -> Dictionary:
     if brass == null or brass.roughness_texture == null or brass.normal_texture == null:
         return _fail("incomplete_spun_brass")
     shared[brass.resource_name] = brass
+    for row:Array in SCATTER_COVERS.values():
+        var weave:=load(row[2]) as Texture2D
+        if weave==null or not shared.has(row[0]):return _fail("incomplete_sofa_cover")
+        var cloth:StandardMaterial3D=shared[row[0]].duplicate()
+        cloth.resource_name=row[1]
+        # The authored dye already includes the original olive/rust tint.
+        cloth.albedo_color=Color.WHITE
+        cloth.albedo_texture=weave
+        cloth.metallic=0.0
+        shared[row[1]]=cloth
     return {"ok": true, "shared": shared, "catalogs": catalogs}
 
 ## The authored 3.65 x 3.90 m rug used metre-projected linen UVs (0.65m/tile).
@@ -237,6 +254,8 @@ static func _apply_materials(node: Node, shared: Dictionary, counts: Dictionary)
                 binding = "VL_SpunBrass"
             elif is_clothbound_book(node.name, binding) and shared.has("VL_ClothboundEditions"):
                 binding = "VL_ClothboundEditions"
+            elif SCATTER_COVERS.has(node.name) and binding==SCATTER_COVERS[node.name][0]:
+                binding=SCATTER_COVERS[node.name][1]
             elif node.name in LEAF_SURFACES and binding in ["VL_Leaf", "VL_LeafLight"] and shared.has("VL_LeafFinishTemplate"):
                 var finish_name := "VL_Veined" + binding.trim_prefix("VL_")
                 if not shared.has(finish_name):
@@ -250,6 +269,11 @@ static func _apply_materials(node: Node, shared: Dictionary, counts: Dictionary)
             if shared.has(binding):
                 node.set_surface_override_material(i, shared[binding])
                 counts[binding] = int(counts.get(binding, 0)) + 1
+                if SCATTER_COVERS.has(node.name) and binding==SCATTER_COVERS[node.name][1]:
+                    # The finished pillow is the only use of the rust source.
+                    # Catalog coverage counts its live linen base/normal/ORM;
+                    # the finish key separately identifies the dyed draw.
+                    counts[old.resource_name]=int(counts.get(old.resource_name,0))+1
         if emissive_only:
             # Diffusers/opal globes must not enclose the physical source in an
             # opaque shadow. The metal housing still casts its real shadow.

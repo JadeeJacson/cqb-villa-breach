@@ -28,6 +28,7 @@ ROOT = args.project.resolve()
 TEX = args.textures.resolve()
 sys.path.insert(0, str(ROOT / 'tools/art'))
 from villa_book_layout import blender_uv as bind_book_uv
+from villa_cushion_panels import blender_mesh as build_scatter_panels
 SPEC_PATH = ROOT / 'data/levels/villa_living_wing.json'
 SPEC = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
 OUT = ROOT / 'assets/environment/villa_living'
@@ -407,7 +408,10 @@ for i,x in enumerate([-.915,0,.915]):
     back=cushion('Back_%d'%i,[x,.71,.32],[.88,.47,.20],'VL_FabricOat')
     back.rotation_euler.x=math.radians(-9)
 for i,(x,z,mat,a) in enumerate([(-1.1,.07,'VL_FabricOlive',-11),(.98,.09,'VL_FabricRust',13)]):
-    pillow=cushion('Scatter_%d'%i,[x,.72,z],[.43,.43,.14],mat)
+    label='Scatter_%d'%i
+    pillow=bpy.data.objects.new(label,build_scatter_panels(label,i))
+    bpy.context.collection.objects.link(pillow);pillow.location=point((x,.72,z))
+    register(pillow,label,mat)
     pillow.rotation_euler.x=math.radians(-12);pillow.rotation_euler.y=math.radians(a)
 
 begin('armchair')
@@ -779,7 +783,7 @@ for family,mat in CATALOG.items():
     plane=bpy.context.object;plane.data.materials.append(mat)
     export('material_'+family,[plane],True)
     bpy.data.objects.remove(plane,do_unlink=True)
-source_paths=[SPEC_PATH,ROOT/'tools/art/build_villa_living.py',ROOT/'tools/art/villa_book_layout.py',ROOT/'tools/art/prepare_villa_textures.py',ROOT/'tools/art/embed_gltf.py',ROOT/'data/art/villa_texture_sources.json']
+source_paths=[SPEC_PATH,ROOT/'tools/art/build_villa_living.py',ROOT/'tools/art/villa_book_layout.py',ROOT/'tools/art/villa_cushion_panels.py',ROOT/'tools/art/prepare_villa_textures.py',ROOT/'tools/art/embed_gltf.py',ROOT/'data/art/villa_texture_sources.json']
 manifest={'version':1,'stage':SPEC['art_stage'],'units':'metre','runtime_up':'Y','runtime_north':'-Z',
  'blender_version':bpy.app.version_string,'generated_blend':'art_sources/villa_living.generated.blend',
  'binary_source_versioning':'not_yet_configured; generated source rebuildable; hand-edited files not overwritten',

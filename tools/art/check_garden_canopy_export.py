@@ -1,28 +1,8 @@
 """Measure independent native rest/gust snapshots of the existing Villa garden tree."""
 import argparse
-import hashlib
-import json
-import struct
 from pathlib import Path
 import numpy as np
-
-class Tree:
-    def __init__(self,path):
-        raw=path.read_bytes()
-        if raw[:4]!=b"glTF" or struct.unpack_from("<I",raw,8)[0]!=len(raw):raise ValueError("not a full GLB")
-        n=struct.unpack_from("<I",raw,12)[0];self.doc=json.loads(raw[20:20+n]);self.buf=raw[28+n:]
-        self.parts={self.doc["materials"][p["material"]]["name"]:p for mesh in self.doc["meshes"] for p in mesh["primitives"]}
-    def arr(self,i):
-        a=self.doc["accessors"][i];v=self.doc["bufferViews"][a["bufferView"]]
-        dt=np.dtype({5121:"u1",5123:"<u2",5125:"<u4",5126:"<f4"}[a["componentType"]]);k={"SCALAR":1,"VEC2":2,"VEC3":3,"VEC4":4}[a["type"]]
-        return np.ndarray((a["count"],k),dt,self.buf,a.get("byteOffset",0)+v.get("byteOffset",0),(v.get("byteStride",k*dt.itemsize),dt.itemsize)).copy()
-    def attr(self,mat,a):return self.arr(self.parts[mat]["attributes"][a]).astype(float)
-    def icons(self):
-        result=[]
-        for im in self.doc["images"]:
-            v=self.doc["bufferViews"][im["bufferView"]];off=v.get("byteOffset",0)
-            result.append(hashlib.sha256(self.buf[off:off+v["byteLength"]]).hexdigest())
-        return result
+from native_material_glb import MaterialGLB
 
 def verify(folder,baseline):
     checks=0
@@ -30,19 +10,19 @@ def verify(folder,baseline):
         nonlocal checks
         checks+=1
         if not ok:raise AssertionError(msg)
-    rest=Tree(folder/"rest.glb")
+    rest=MaterialGLB(folder/"rest.glb")
     if baseline:
         ck(baseline.read_bytes()==(folder/"rest.glb").read_bytes(),"undisturbed real rest is byte-identical to previous stage")
     leaves={"VL_VeinedLeaf":130,"VL_VeinedLeafLight":66}
     fixed={"VL_CeramicDark","VL_Soil","VL_Walnut"}
-    ck(set(rest.parts)==fixed|set(leaves) and len(rest.icons())==8,"original five surfaces / eight images")
+    ck(set(rest.parts)==fixed|set(leaves) and len(rest.images())==8,"original five surfaces / eight images")
     ck(sum(rest.arr(p["indices"]).size//3 for p in rest.parts.values())==6540,"entire real tree triangle budget")
     ck(all(np.allclose(n["scale"],[1.55]*3,atol=.000001) for n in rest.doc["nodes"] if "mesh" in n),"real shared uniform scale")
     poses={m:[] for m in leaves}
     for name in ("gust-a","gust-b"):
-        current=Tree(folder/(name+".glb"));ck(set(current.parts)==set(rest.parts),"same five surfaces")
+        current=MaterialGLB(folder/(name+".glb"));ck(set(current.parts)==set(rest.parts),"same five surfaces")
         ck(rest.doc["nodes"]==current.doc["nodes"] and rest.doc["materials"]==current.doc["materials"],"all transforms and production materials unchanged")
-        ck(rest.icons()==current.icons(),"original eight embedded image payloads unchanged")
+        ck(rest.images()==current.images(),"original eight embedded image payloads unchanged")
         for m in rest.parts:
             ck(rest.parts[m]["attributes"].keys()==current.parts[m]["attributes"].keys(),m+" original attributes")
             indices=rest.arr(rest.parts[m]["indices"]).reshape(-1,3)
