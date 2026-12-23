@@ -30,3 +30,5 @@ blender -b --python tools/art/render_neutral_rest.py -- /absolute/path/glbs /abs
 ```
 
 参考：[Godot Animation（位置、旋转及尺度轨道）](https://docs.godotengine.org/en/4.7/classes/class_animation.html)、[Godot Skeleton3D](https://docs.godotengine.org/en/4.7/classes/class_skeleton3d.html)、[Godot MeshInstance3D](https://docs.godotengine.org/en/4.7/classes/class_meshinstance3d.html)。
+
+后续表演修订：[双手手指的自然放松曲线](neutral-digits.md)。原先的身体呼吸轨与历史验证保留。

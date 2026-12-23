@@ -18,10 +18,51 @@ static func _arm_directions() -> Dictionary:
         directions["wrist."+side] = Vector3(sign_x*.13,-.987,-.06).normalized()
     return directions
 
+# A relaxed hand is not the straight splayed authoring pose. Add a small
+# bend towards the palm in each finger's own rest coordinate system; keep
+# thumbs, wrist alignment, lengths and the original skinning untouched.
+# Only this optional neutral art clip uses the added rotations.
+static func _relaxed_digits(sk: Skeleton3D) -> Dictionary:
+    var bends := [[4.0,11.0,6.0], [5.0,15.0,7.0], [7.0,17.0,9.0], [9.0,19.0,11.0]]
+    var result := {}
+    for side: String in ["L","R"]:
+        var wrist:=sk.find_bone("wrist."+side)
+        var index:=sk.find_bone("finger2-1."+side)
+        var middle:=sk.find_bone("finger3-1."+side)
+        var little:=sk.find_bone("finger5-1."+side)
+        if mini(mini(wrist,index),mini(middle,little))<0:return {}
+        var center:=sk.get_bone_global_rest(middle).origin
+        var long_axis:=(center-sk.get_bone_global_rest(wrist).origin).normalized()
+        var across:=sk.get_bone_global_rest(index).origin-sk.get_bone_global_rest(little).origin
+        across=(across-long_axis*long_axis.dot(across)).normalized()
+        # Left and right imported finger chains are mirrored. The palmar
+        # normal, not a guessed global X axis, gives a consistent soft curl.
+        var palm:Vector3=across.cross(long_axis).normalized()*(1.0 if side=="R" else -1.0)
+        if palm.length_squared()<.99:return {}
+        for digit in range(2,6):
+            for segment in range(1,4):
+                var name:="finger%d-%d.%s"%[digit,segment,side]
+                var i:=sk.find_bone(name)
+                if i<0:return {}
+                var global_rest:=sk.get_bone_global_rest(i)
+                var original:=global_rest.basis.orthonormalized()
+                var direction:=original.y.normalized()
+                if segment<3:
+                    var child:=sk.find_bone("finger%d-%d.%s"%[digit,segment+1,side])
+                    if child<0:return {}
+                    direction=(sk.get_bone_global_rest(child).origin-global_rest.origin).normalized()
+                var bend_axis:=direction.cross(palm).normalized()
+                if bend_axis.length_squared()<.99:return {}
+                var local_axis:=(original.inverse()*bend_axis).normalized()
+                result[name]=Quaternion(local_axis,deg_to_rad(bends[digit-2][segment-1]))
+    return result
+
 static func make_animation(sk: Skeleton3D, root_path: NodePath) -> Animation:
     if sk == null or sk.get_bone_count() != 164:
         return null
     var directions := _arm_directions()
+    var digits := _relaxed_digits(sk)
+    if digits.size()!=24:return null
     for name: String in directions:
         if sk.find_bone(name) < 0:
             return null
@@ -45,6 +86,8 @@ static func make_animation(sk: Skeleton3D, root_path: NodePath) -> Animation:
             var aim := Quaternion(original.y.normalized(), directions[name] as Vector3)
             var wanted := Basis(aim) * original
             local = parent_basis.inverse() * wanted
+        elif digits.has(name):
+            local = local * Basis(digits[name] as Quaternion)
         var q := local.orthonormalized().get_rotation_quaternion().normalized()
         rotations.append(q)
         world_bases.append(parent_basis * Basis(q))
