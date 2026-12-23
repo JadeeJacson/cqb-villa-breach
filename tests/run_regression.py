@@ -75,6 +75,7 @@ SPECS = {
     "villa_stone_finish": ("visuals/test_villa_stone_finish.tscn", 90, 36, r"(?m)^\[VILLA-STONE-FINISH\] checks=(\d+) failed=(\d+)$"),
     "villa_lathe_uv": ("visuals/test_villa_lathe_uv.tscn", 90, 28, r"(?m)^\[VILLA-LATHE-UV\] checks=(\d+) failed=(\d+)$"),
     "villa_spun_brass": ("visuals/test_villa_spun_brass.tscn", 90, 22, r"(?m)^\[SPUN-BRASS\] checks=(\d+) failed=(\d+)$"),
+    "villa_tide_vessel": ("visuals/test_villa_tide_vessel.tscn", 100, 19, r"(?m)^\[TIDE-VESSEL\] checks=(\d+) failed=(\d+)$"),
     "villa_gallery": ("visuals/test_villa_gallery.tscn", 100, 48, r"(?m)^\[VILLA-GALLERY\] checks=(\d+) failed=(\d+)$"),
     "villa_books": ("visuals/test_villa_books.tscn", 100, 67, r"(?m)^\[VILLA-BOOKS\] checks=(\d+) failed=(\d+)$"),
     "villa_leaf_finish": ("visuals/test_villa_leaf_finish.tscn", 100, 74, r"(?m)^\[VILLA-LEAF-FINISH\] checks=(\d+) failed=(\d+)$"),

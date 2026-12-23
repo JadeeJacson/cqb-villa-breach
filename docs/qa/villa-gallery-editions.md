@@ -35,3 +35,5 @@ blender -b --python tools/art/render_villa_gallery.py -- /absolute/after /absolu
 ```
 
 参考：[Godot 图片导入：显存压缩与 mipmap](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_images.html)、[BaseMaterial3D 的 UV 和纹理过滤](https://docs.godotengine.org/en/stable/classes/class_basematerial3d.html)。
+
+画廊同一组家具的后续原创陶器：[潮碗前后对照](villa-tide-vessel.md)。

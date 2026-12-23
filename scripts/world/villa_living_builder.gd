@@ -5,6 +5,7 @@ const CurtainBreeze := preload("res://scripts/world/curtain_breeze.gd")
 ## static collision are distinct. Missing assets/materials fail, never box-fallback.
 const Definition = preload("res://scripts/world/level_definition.gd")
 const Gallery := preload("res://scripts/world/villa_gallery_finish.gd")
+const TideVessel := preload("res://scripts/world/villa_tide_vessel.gd")
 const Sample = preload("res://scripts/world/level_sample_builder.gd")
 const SPEC := "res://data/levels/villa_living_wing.json"
 const DIRECTORY := "res://assets/environment/villa_living/"
@@ -416,6 +417,7 @@ static func _assemble(parent: Node3D, spec_path: String, backdrop: bool) -> Dict
             root.free()
             return _fail("wrong_imported_scale_or_axis: " + name)
         matched += 1
+    var gallery_cache := {}
     for row in spec.instances:
         var instance: Node3D = assets.scenes[row.asset].instantiate()
         instance.name = row.id.replace(".", "_")
@@ -428,6 +430,9 @@ static func _assemble(parent: Node3D, spec_path: String, backdrop: bool) -> Dict
         if row.asset == "relief_art" and not Gallery.bind(instance, row.id, materials.shared):
             root.free()
             return _fail("invalid_gallery_print: " + row.id)
+        if row.asset == "sideboard" and not TideVessel.bind(instance, row.id, gallery_cache):
+            root.free()
+            return _fail("invalid_gallery_vessel: " + row.id)
         if row.asset == "curtain":
             CurtainBreeze.attach(instance, backdrop)
         elif row.asset == "garden_tree":
