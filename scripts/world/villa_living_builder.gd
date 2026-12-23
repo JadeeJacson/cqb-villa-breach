@@ -1,4 +1,5 @@
 extends RefCounted
+const CurtainBreeze := preload("res://scripts/world/curtain_breeze.gd")
 ## Furnished slice: imported reusable visuals, shared PBR resources and simplified
 ## static collision are distinct. Missing assets/materials fail, never box-fallback.
 const Definition = preload("res://scripts/world/level_definition.gd")
@@ -294,6 +295,8 @@ static func _assemble(parent: Node3D, spec_path: String, backdrop: bool) -> Dict
         instance.set_meta("asset_id", row.asset)
         visual.add_child(instance)
         _apply_materials(instance, materials.shared, counts)
+        if row.asset == "curtain":
+            CurtainBreeze.attach(instance, backdrop)
     for name in spec.material_bindings:
         if int(counts.get(name, 0)) == 0:
             root.free()
