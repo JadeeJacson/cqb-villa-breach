@@ -76,8 +76,8 @@ func run()->void:
             shared=mat
         var handles:=0
         for mi:MeshInstance3D in visual.find_children("*","MeshInstance3D",true,false):
-            if mi!=shell and G.tri_count(mi)==36:handles+=1
-        ck(handles==2 and item.find_children("*","CollisionObject3D",true,false).is_empty(),name_+" both original handles and art-only scope")
+            if mi!=shell and G.tri_count(mi)>0:handles+=1
+        ck(handles==2 and item.find_children("*","CollisionObject3D",true,false).is_empty(),name_+" two handles and art-only scope")
         var args:=OS.get_cmdline_user_args()
         if args.size()==1:
             var doc:=GLTFDocument.new();var state:=GLTFState.new();var err:=doc.append_from_scene(item,state)

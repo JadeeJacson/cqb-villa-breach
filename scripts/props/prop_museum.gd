@@ -22,7 +22,6 @@ const MARBLE := Color(0.84, 0.83, 0.80)
 const BRONZE := Color(0.36, 0.28, 0.16)
 const STEEL_DARK := Color(0.20, 0.21, 0.23)
 const FABRIC_GREY := Color(0.30, 0.30, 0.33)
-const TERRA := Color(0.52, 0.30, 0.20)
 const GLASS_TINT := Color(0.70, 0.83, 0.87)
 
 
@@ -163,18 +162,9 @@ static func amphora(opts: Dictionary) -> Node3D:
     var root := Node3D.new()
     var h := float(opts.get("h", 0.58))
     var s := float(opts.get("scale", 1.0))
-    var seed := int(opts.get("seed", 2061))
-    var clay := M.surface("ceramic", {"color": TERRA, "seed": seed + 1,
-        "uv": Vector3(2, 2, 1)})
     root.add_child(AmphoraFinish.make_body(h,s))
-    # 两只耳：从口沿扫到肩，对称两份
-    for sx in [-1.0, 1.0]:
-        var pts := PackedVector3Array()
-        pts.append(Vector3(sx * 0.085 * s, 0.93 * h, 0))
-        pts.append(Vector3(sx * 0.175 * s, 0.80 * h, 0))
-        pts.append(Vector3(sx * 0.185 * s, 0.58 * h, 0))
-        pts.append(Vector3(sx * 0.135 * s, 0.46 * h, 0))
-        root.add_child(G.sweep(pts, 0.014 * s, clay, Vector3.ZERO, false, 7))
+    for side in [-1.0,1.0]:
+        root.add_child(AmphoraFinish.make_handle(h,s,side))
     return root
 
 

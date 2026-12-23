@@ -82,6 +82,7 @@ SPECS = {
     "mug_handle": ("props/test_mug_handle.gd", 90, 42, r"(?m)^\[MUG-HANDLE\] checks=(\d+) failed=(\d+)$"),
     "plant_wind_settle": ("visuals/test_plant_wind_settle.gd", 90, 72, r"(?m)^\[PLANT-WIND-SETTLE\] checks=(\d+) failed=(\d+)$"),
     "planter_shell": ("visuals/test_planter_shell.gd", 90, 80, r"(?m)^\[PLANTER-SHELL\] checks=(\d+) failed=(\d+)$"),
+    "museum_ears": ("visuals/test_museum_ears.tscn", 90, 24, r"(?m)^\[MUSEUM-EARS\] checks=(\d+) failed=(\d+)$"),
     "museum_amphora": ("visuals/test_museum_amphora.tscn", 90, 29, r"(?m)^\[MUSEUM-AMPHORA\] checks=(\d+) failed=(\d+)$"),
     "lotus_vessel": ("visuals/test_lotus_vessel.tscn", 90, 16, r"(?m)^\[LOTUS-VESSEL\] checks=(\d+) failed=(\d+)$"),
     "lotus_jar": ("visuals/test_lotus_jar.tscn", 90, 30, r"(?m)^\[LOTUS-JAR\] checks=(\d+) failed=(\d+)$"),
