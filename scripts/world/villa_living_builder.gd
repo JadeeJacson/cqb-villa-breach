@@ -12,6 +12,15 @@ const MANIFEST := DIRECTORY + "manifest.json"
 const SLAB_SURFACES := [&"coffee_table__VL_Stone", &"side_table__VL_Stone", &"sideboard__VL_Stone"]
 const SLAB_MATERIAL := "res://assets/environment/villa_honed_stone/honed_slab.tres"
 const PLATE_GLAZE := "res://assets/environment/villa_tableware/shoreline_glaze.tres"
+# Only the authored lanceolate leaf charts use the finish; dining stems and
+# all other flat green surfaces retain their original materials.
+const LEAF_SURFACES := [
+    &"plant_large__VL_Leaf", &"plant_large__VL_LeafLight",
+    &"garden_tree__VL_Leaf", &"garden_tree__VL_LeafLight",
+    &"garden__VL_Leaf", &"garden__VL_LeafLight",
+    &"dining_props__VL_LeafLight",
+]
+const LEAF_FINISH := "res://assets/environment/villa_leaf_finish/veined_leaf_template.tres"
 const BOUNDS_TOLERANCE := .002
 
 static func _fail(message: String) -> Dictionary:
@@ -139,6 +148,10 @@ static func _materials(scenes: Dictionary, bindings: Dictionary) -> Dictionary:
     if glaze == null or glaze.albedo_texture == null or glaze.roughness_texture == null:
         return _fail("incomplete_dining_glaze")
     shared[glaze.resource_name] = glaze
+    var leaf := load(LEAF_FINISH) as StandardMaterial3D
+    if leaf == null or leaf.albedo_texture == null or leaf.roughness_texture == null or leaf.normal_texture == null:
+        return _fail("incomplete_leaf_finish")
+    shared[leaf.resource_name] = leaf
     return {"ok": true, "shared": shared, "catalogs": catalogs}
 
 ## The authored 3.65 x 3.90 m rug used metre-projected linen UVs (0.65m/tile).
@@ -189,6 +202,16 @@ static func _apply_materials(node: Node, shared: Dictionary, counts: Dictionary)
             # ceramic objects (cups and vases) keep their distinct original finish.
             elif binding == "VL_Ceramic" and node.name == &"dining_props__VL_Ceramic" and shared.has("VL_ShorelineGlaze"):
                 binding = "VL_ShorelineGlaze"
+            elif node.name in LEAF_SURFACES and binding in ["VL_Leaf", "VL_LeafLight"] and shared.has("VL_LeafFinishTemplate"):
+                var finish_name := "VL_Veined" + binding.trim_prefix("VL_")
+                if not shared.has(finish_name):
+                    var leaf: StandardMaterial3D = shared["VL_LeafFinishTemplate"].duplicate()
+                    # Preserve the two imported tints rather than replacing the
+                    # curated greenery palette. They share the same three maps.
+                    leaf.albedo_color = (old as StandardMaterial3D).albedo_color
+                    leaf.resource_name = finish_name
+                    shared[finish_name] = leaf
+                binding = finish_name
             if shared.has(binding):
                 node.set_surface_override_material(i, shared[binding])
                 counts[binding] = int(counts.get(binding, 0)) + 1

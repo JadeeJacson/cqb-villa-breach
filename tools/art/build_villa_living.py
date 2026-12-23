@@ -573,19 +573,32 @@ def leaf(name,base,direction,length,width,mat):
     side=d.cross(Vector((0,1,0)))
     if side.length<.01:side=Vector((1,0,0))
     side.normalize();up=side.cross(d).normalized()
-    verts=[]
+    verts=[];uvs=[];rows=[]
     for i in range(9):
         t=i/8;mid=a+d*length*t+up*.032*math.sin(math.pi*t)
         spread=width*.5*(math.sin(math.pi*t)**.7)
-        for j in [-1,0,1]:
-            p=mid+side*j*spread-up*(abs(j)*.010*math.sin(math.pi*t))
-            verts.append(tuple(point(p)))
+        if i in (0,8):
+            # Each pointed end needs only one vertex, not three coincident
+            # vertices and the zero-area triangles they create.
+            rows.append([len(verts)]*3)
+            verts.append(tuple(point(mid)));uvs.append((.5,t))
+        else:
+            row=[]
+            for j in [-1,0,1]:
+                p=mid+side*j*spread-up*(abs(j)*.010*math.sin(math.pi*t))
+                row.append(len(verts));verts.append(tuple(point(p)));uvs.append((.5+.5*j,t))
+            rows.append(row)
     faces=[]
     for i in range(8):
-        k=i*3;faces.extend([(k,k+1,k+4,k+3),(k+1,k+2,k+5,k+4)])
+        lo,hi=rows[i],rows[i+1]
+        for face in [(lo[0],lo[1],hi[1],hi[0]),(lo[1],lo[2],hi[2],hi[1])]:
+            faces.append(tuple(dict.fromkeys(face))) # pointed ends become triangles
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
     ob=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(ob);register(ob,name,mat)
-    for p in mesh.polygons:p.use_smooth=True
+    layer=mesh.uv_layers.new(name='UVMap')
+    for p in mesh.polygons:
+        p.use_smooth=True
+        for loop in p.loop_indices:layer.data[loop].uv=uvs[mesh.loops[loop].vertex_index]
 
 begin('plant_large')
 lathe('Planter',[0,0,0],[(0,.245),(.025,.267),(.52,.318),(.58,.32),(.595,.309),(.578,.291),(.55,.294)],'VL_CeramicDark',40)

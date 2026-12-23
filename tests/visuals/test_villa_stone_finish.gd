@@ -49,10 +49,13 @@ func _ready() -> void:
                     var expected: Material = slab if furniture else stone
                     correct = correct and expected != null and current == expected
                 else:
-                    other_ok = other_ok and current == registry.shared.get(original.resource_name)
+                    var expected_name := original.resource_name
+                    if mesh_part.name in Builder.LEAF_SURFACES and original.resource_name in ["VL_Leaf", "VL_LeafLight"]:
+                        expected_name = "VL_Veined" + original.resource_name.trim_prefix("VL_")
+                    other_ok = other_ok and current == registry.shared.get(expected_name)
         ck(targets == 1 if furniture else targets > 0, key + ": intended real stone surfaces exist")
         ck(correct, key + ": stone gets exactly the intended shared resource")
-        ck(other_ok, key + ": all other material bindings unchanged")
+        ck(other_ok, key + ": all other material bindings match their scoped finish")
         prop.free()
     if slab != null:
         ck(slab.albedo_texture != null and slab.albedo_texture != stone.albedo_texture, "no floor grout in color")

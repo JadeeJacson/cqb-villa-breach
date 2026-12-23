@@ -395,12 +395,12 @@
       "id": "plant_large",
       "file": "plant_large.gltf",
       "type": "geometry",
-      "sha256": "a228f1fac64d5159a09b0f74a32d1e7f72388917fcb7fa0d0ca8462b87e31259",
-      "bytes": 268103,
+      "sha256": "ef41e419a44ba8e872e50c11685af7859410c74953c73ee36b10d6c06e90b768",
+      "bytes": 318625,
       "meshes": 5,
       "nodes": 5,
       "primitives": 5,
-      "triangles": 7324,
+      "triangles": 6540,
       "embedded_images": 0,
       "material_names": [
         "VL_CeramicDark",
@@ -414,12 +414,12 @@
       "id": "garden_tree",
       "file": "garden_tree.gltf",
       "type": "geometry",
-      "sha256": "9b38ffeab96f64427fcb73e3ed1f3769774305c455514aa177c06e93c56d1d1b",
-      "bytes": 268437,
+      "sha256": "33ab7f64159db0c408eff3ce8835034e60ff5e57c07a4795e524227161341b15",
+      "bytes": 318959,
       "meshes": 5,
       "nodes": 5,
       "primitives": 5,
-      "triangles": 7324,
+      "triangles": 6540,
       "embedded_images": 0,
       "material_names": [
         "VL_CeramicDark",
@@ -453,12 +453,12 @@
       "id": "dining_props",
       "file": "dining_props.gltf",
       "type": "geometry",
-      "sha256": "570a2ab11ef9ee94aef6f2e0c89f156cd65d790db2286c208b5c65f753ac6f19",
-      "bytes": 295646,
+      "sha256": "8840475485b9b9455fcb75eb5dab663fb11f62ed7d94ee97a430a4f5219fe0e8",
+      "bytes": 298889,
       "meshes": 7,
       "nodes": 7,
       "primitives": 7,
-      "triangles": 7292,
+      "triangles": 7244,
       "embedded_images": 0,
       "material_names": [
         "VL_CeramicDark",
@@ -474,12 +474,12 @@
       "id": "garden",
       "file": "garden.gltf",
       "type": "geometry",
-      "sha256": "de503db29053c1dedfeac1092f5af5a349680069bf97b5c563ee831f01cdbec6",
-      "bytes": 437633,
+      "sha256": "6679bfa24a085187ae0656b89c9adacc11504141d4066af724741dcb638bba4d",
+      "bytes": 455896,
       "meshes": 6,
       "nodes": 6,
       "primitives": 6,
-      "triangles": 11516,
+      "triangles": 11236,
       "embedded_images": 0,
       "material_names": [
         "VL_Stone",
@@ -616,6 +616,86 @@
             "extra_vertices": 7,
             "collapsed_before": 0,
             "collapsed_after": 0
+          }
+        }
+      }
+    }
+  },
+  "leaf_uv_finish": {
+    "tool": "tools/art/repair_villa_leaf_uv.py",
+    "tool_sha256": "ec4950a7a0240ed17bc96f2e275a377d7c5f7fd98c2862930ebc7ae73dd6275c",
+    "geometry_origin": "Original Villa lanceolate leaves; valid indexed corners unchanged, coincident tip faces removed",
+    "assets": {
+      "plant_large": {
+        "from_sha256": "a228f1fac64d5159a09b0f74a32d1e7f72388917fcb7fa0d0ca8462b87e31259",
+        "to_sha256": "ef41e419a44ba8e872e50c11685af7859410c74953c73ee36b10d6c06e90b768",
+        "meshes": {
+          "plant_large__VL_LeafLight": {
+            "leaves": 66,
+            "triangles_before": 2112,
+            "triangles_after": 1848,
+            "removed_zero_area": 264,
+            "vertices": 1782
+          },
+          "plant_large__VL_Leaf": {
+            "leaves": 130,
+            "triangles_before": 4160,
+            "triangles_after": 3640,
+            "removed_zero_area": 520,
+            "vertices": 3510
+          }
+        }
+      },
+      "garden_tree": {
+        "from_sha256": "9b38ffeab96f64427fcb73e3ed1f3769774305c455514aa177c06e93c56d1d1b",
+        "to_sha256": "33ab7f64159db0c408eff3ce8835034e60ff5e57c07a4795e524227161341b15",
+        "meshes": {
+          "garden_tree__VL_LeafLight": {
+            "leaves": 66,
+            "triangles_before": 2112,
+            "triangles_after": 1848,
+            "removed_zero_area": 264,
+            "vertices": 1782
+          },
+          "garden_tree__VL_Leaf": {
+            "leaves": 130,
+            "triangles_before": 4160,
+            "triangles_after": 3640,
+            "removed_zero_area": 520,
+            "vertices": 3510
+          }
+        }
+      },
+      "garden": {
+        "from_sha256": "de503db29053c1dedfeac1092f5af5a349680069bf97b5c563ee831f01cdbec6",
+        "to_sha256": "6679bfa24a085187ae0656b89c9adacc11504141d4066af724741dcb638bba4d",
+        "meshes": {
+          "garden__VL_LeafLight": {
+            "leaves": 24,
+            "triangles_before": 768,
+            "triangles_after": 672,
+            "removed_zero_area": 96,
+            "vertices": 648
+          },
+          "garden__VL_Leaf": {
+            "leaves": 46,
+            "triangles_before": 1472,
+            "triangles_after": 1288,
+            "removed_zero_area": 184,
+            "vertices": 1242
+          }
+        }
+      },
+      "dining_props": {
+        "from_sha256": "570a2ab11ef9ee94aef6f2e0c89f156cd65d790db2286c208b5c65f753ac6f19",
+        "to_sha256": "8840475485b9b9455fcb75eb5dab663fb11f62ed7d94ee97a430a4f5219fe0e8",
+        "meshes": {
+          "dining_props__VL_LeafLight": {
+            "leaves": 12,
+            "triangles_before": 384,
+            "triangles_after": 336,
+            "removed_zero_area": 48,
+            "vertices": 324
           }
         }
       }

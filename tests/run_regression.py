@@ -74,6 +74,7 @@ SPECS = {
     "villa_dining_glaze": ("visuals/test_villa_dining_glaze.tscn", 90, 41, r"(?m)^\[VILLA-DINING-GLAZE\] checks=(\d+) failed=(\d+)$"),
     "villa_stone_finish": ("visuals/test_villa_stone_finish.tscn", 90, 36, r"(?m)^\[VILLA-STONE-FINISH\] checks=(\d+) failed=(\d+)$"),
     "villa_lathe_uv": ("visuals/test_villa_lathe_uv.tscn", 90, 28, r"(?m)^\[VILLA-LATHE-UV\] checks=(\d+) failed=(\d+)$"),
+    "villa_leaf_finish": ("visuals/test_villa_leaf_finish.tscn", 100, 74, r"(?m)^\[VILLA-LEAF-FINISH\] checks=(\d+) failed=(\d+)$"),
     "plate_legibility": ("visuals/test_plate_legibility.gd", 100, 33, r"(?m)^\[PLATE-LEGIBILITY\] checks=(\d+) failed=(\d+)$"),
     "mug_handle": ("props/test_mug_handle.gd", 90, 42, r"(?m)^\[MUG-HANDLE\] checks=(\d+) failed=(\d+)$"),
     "plant_wind_settle": ("visuals/test_plant_wind_settle.gd", 90, 72, r"(?m)^\[PLANT-WIND-SETTLE\] checks=(\d+) failed=(\d+)$"),
