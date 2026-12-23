@@ -9,7 +9,7 @@ extends RefCounted
 
 const M = preload("res://scripts/props/props_mat.gd")
 const G = preload("res://scripts/props/props_geo.gd")
-const Fx = preload("res://scripts/props/prop_clock_fx.gd")
+const ClockFinish = preload("res://scripts/props/archive_clock_finish.gd")
 const Clutter = preload("res://scripts/props/prop_clutter.gd")
 
 const FRAME_WOOD := Color(0.24, 0.15, 0.09)
@@ -114,58 +114,17 @@ static func clock_wall(opts: Dictionary) -> Node3D:
     var seed := int(opts.get("seed", 181))
     var body_mat := M.surface("veneer", {"tone": Color(0.26, 0.17, 0.11), "seed": seed + 1})
     # 钟面的圈要"朝向 +Z"，所以是这一处**需要**转 90°（环默认躺在 XZ）
-    var ring := G.node(G.mesh_torus(r, 0.022, 18), body_mat, Vector3(0, 0, 0.012),
-        Vector3(PI * 0.5, 0, 0))
-    root.add_child(ring)
-    root.add_child(G.node(G.mesh_cyl(r, 0.022, 20),
-        M.surface("solid", {"color": Color(0.10, 0.09, 0.08), "rough": 0.7}),
-        Vector3(0, 0, 0.0), Vector3(PI * 0.5, 0, 0)))
-    var face := G.node(G.mesh_quad(r * 1.72, r * 1.72, true),
-        M.surface("paper", {"color": Color(0.88, 0.86, 0.78), "seed": seed + 2}),
-        Vector3(0, 0, 0.014))
-    root.add_child(face)
-    # 12 个刻度
-    var tick_mat := M.surface("solid", {"color": Color(0.10, 0.10, 0.10), "rough": 0.6})
-    for i in 12:
-        var a := float(i) / 12.0 * TAU
-        var long := i % 3 == 0
-        var t := G.node(G.mesh_box(Vector3(0.008 if long else 0.005,
-            0.024 if long else 0.014, 0.002)), tick_mat,
-            Vector3(sin(a) * r * 0.80, cos(a) * r * 0.80, 0.017))
-        t.rotation.z = -a
-        root.add_child(t)
-    # 三根针：各自一个转轴节点，fx 只转节点
-    var hand_root := Node3D.new()
-    hand_root.name = "Hands"
-    hand_root.position = Vector3(0, 0, 0.019)
-    root.add_child(hand_root)
-    var hour := _hand(hand_root, r * 0.46, 0.013, 0.004, M.surface("solid",
-        {"color": Color(0.08, 0.08, 0.08), "rough": 0.5}))
-    var minute := _hand(hand_root, r * 0.68, 0.010, 0.004, M.surface("solid",
-        {"color": Color(0.08, 0.08, 0.08), "rough": 0.5}))
-    var second := _hand(hand_root, r * 0.74, 0.005, 0.003,
-        M.surface("emissive", {"color": Color(0.55, 0.10, 0.06), "energy": 0.2}))
-    root.add_child(G.node(G.mesh_cyl(0.010, 0.008, 10),
-        M.surface("metal", {"color": FRAME_GILT, "seed": seed + 3}),
-        Vector3(0, 0, 0.022), Vector3(PI * 0.5, 0, 0)))
-    var fx := Fx.new()
-    fx.name = "ClockFx"
-    fx.hour = hour
-    fx.minute = minute
-    fx.second = second
-    fx.tick_sweep = float(opts.get("tick_sweep", 0.10))
-    root.add_child(fx)
+    var bezel:=G.mesh_torus(r,.022,18)
+    bezel.rings=28;bezel.ring_segments=8
+    var ring:=G.node(bezel,body_mat,Vector3(0,0,.012),Vector3(PI*.5,0,0))
+    ring.name="ClockBezel";root.add_child(ring)
+    var case_mesh:=G.mesh_cyl(r,.022,32);case_mesh.rings=0
+    var case:=G.node(case_mesh,M.surface("solid",{"color":Color(.10,.09,.08),"rough":.7}),
+        Vector3.ZERO,Vector3(PI*.5,0,0))
+    case.name="ClockCase";root.add_child(case)
+    # The paper used to be a square with corners visible outside the bezel.
+    ClockFinish.build(root,Vector3(0,0,.014),r*.890625,float(opts.get("tick_sweep",.10)))
     return root
-
-
-## 一根针：pivot 在原点，针体往 +Y 伸出，重心偏后一点才像金属片
-static func _hand(parent: Node3D, len: float, wid: float, thick: float, mat: Material) -> Node3D:
-    var pivot := Node3D.new()
-    parent.add_child(pivot)
-    pivot.add_child(G.node(G.mesh_box(Vector3(wid, len, thick)), mat, Vector3(0, len * 0.42, 0)))
-    pivot.add_child(G.node(G.mesh_box(Vector3(wid * 0.9, len * 0.22, thick)), mat,
-        Vector3(0, -len * 0.12, 0)))
-    return pivot
 
 
 ## 墙上搁板：板 + 两个三角托 + 上面顺手摆的书和小物

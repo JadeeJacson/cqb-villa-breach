@@ -1,5 +1,6 @@
 extends RefCounted
 ## Stage2: world-mounted joinery, modest surface texture and room identity.
+const ClockFinish:=preload("res://scripts/props/archive_clock_finish.gd")
 const Art=preload("res://scripts/world/villa_basement_dressing.gd")
 const G=preload("res://scripts/world/villa_basement_geometry.gd")
 static func surface(base: Color, kind: String) -> ImageTexture:
@@ -60,11 +61,15 @@ static func apply(sample: Dictionary, mats: Dictionary) -> void:
     # Archive wall clock sits on existing north wall, clear of cabinet/door.
     var clock:=Art.cyl(root,"ClockRim",Vector3(-3.95,-1.17,-13.865),.19,.035,mats.metal)
     clock.rotation.x=PI*.5
+    (clock.mesh as CylinderMesh).radial_segments=36;(clock.mesh as CylinderMesh).rings=0
     var face:=Art.cyl(root,"ClockFace",Vector3(-3.95,-1.17,-13.842),.168,.01,mats.paper)
     face.rotation.x=PI*.5
-    Art.cube(root,"ClockHour",Vector3(-3.985,-1.15,-13.831),Vector3(.08,.016,.008),mats.black)
-    var hand:=Art.cube(root,"ClockMinute",Vector3(-3.95,-1.115,-13.831),Vector3(.012,.12,.008),mats.black)
-    hand.rotation.z=-.30
+    (face.mesh as CylinderMesh).radial_segments=36;(face.mesh as CylinderMesh).rings=0
+    # The printed disk stays inside the original face, on its front (+Z).
+    # Retain the exact existing case, mount, and room palette beneath it.
+    var movement_mount:=Node3D.new()
+    movement_mount.name="ArchiveClockMovement";root.add_child(movement_mount)
+    ClockFinish.build(movement_mount,Vector3(-3.95,-1.17,-13.8358),.1665)
     # Small notice sheets inset on the framed board, not unexplained giant signage.
     for x in [-.40,.05,.45]:
         var board: Node3D=root.get_node("LoungeBoard")

@@ -115,6 +115,7 @@ SPECS = {
     "prop_roughness": ("visuals/test_prop_roughness.gd", 30, 23, r"(?m)^\[PROP-ROUGHNESS\] checks=(\d+) failed=(\d+)$"),
     "character_fabric": ("visuals/test_character_fabric.gd", 30, 15, r"(?m)^\[CHARACTER-FABRIC\] checks=(\d+) failed=(\d+)$"),
     "tv_timeline": ("props/test_tv_timeline.gd", 45, 19, r"(?m)^\[TV-TIMELINE\] checks=(\d+) failed=(\d+)$"),
+    "archive_clock": ("visuals/test_archive_clock.tscn", 100, 38, r"(?m)^\[ARCHIVE-CLOCK\] checks=(\d+) failed=(\d+)$"),
     "clock_motion": ("props/test_clock_motion.gd", 30, 12, r"(?m)^\[CLOCK-MOTION\] checks=(\d+) failed=(\d+)$"),
     "loading_gate": ("ui/test_loading_gate.gd", 40, 26, r"(?m)^\[LOADING-GATE\] checks=(\d+) failed=(\d+)$"),
     "program_guide": ("horror/program_guide.tscn", 30, 13, r"\[PROGRAM-GUIDE\] checks=(\d+) failed=(\d+)"),
