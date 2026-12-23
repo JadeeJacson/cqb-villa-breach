@@ -19,8 +19,8 @@
       "node": "Skin_HeadNeck",
       "source_mesh": "Skin_HeadNeck",
       "primary": true,
-      "bytes": 847096,
-      "sha256": "54efe189baf70268b0c6f6603a71d88a7cf892f11944ab7c704f9b9e446be81e"
+      "bytes": 847403,
+      "sha256": "0e6350084481e3d76bb7370a213a8d05ef9f3435d0e400b3882b3e79fc88e477"
     },
     {
       "path": "parts/01_Articulated_Gloves.gltf",

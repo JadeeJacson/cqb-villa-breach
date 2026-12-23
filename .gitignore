@@ -41,6 +41,11 @@ assets/**/*.jpg.import
 # Original print atlas (not an extracted glTF cache); the game loads it directly.
 !assets/environment/mall_reset/cafe/seasonal_menu_atlas.png
 !assets/environment/mall_reset/cafe/seasonal_menu_atlas.png.import
+# Authored neutral PBR textures, not glTF importer sidecars.
+!assets/characters/v2/neutral_detail/neutral_skin_normal.png
+!assets/characters/v2/neutral_detail/neutral_skin_normal.png.import
+!assets/characters/v2/neutral_detail/neutral_skin_mr.png
+!assets/characters/v2/neutral_detail/neutral_skin_mr.png.import
 *.translation
 docs/qa/**/*.uid
 docs/qa/**/*.import

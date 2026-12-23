@@ -70,6 +70,7 @@ SPECS = {
     "tactical_replay": ("villa_round2/verify_tactical_replay.tscn", 180, 90, r"\[TACTICAL-REPLAY-DONE\] checks=(\d+) failures=(\d+)"),
     "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE (res://[^\r\n]+) -> OK$"),
+    "neutral_skin": ("visuals/test_neutral_skin.gd", 45, 15, r"(?m)^\[NEUTRAL-SKIN\] checks=(\d+) failed=(\d+)$"),
     "neutral_brow": ("visuals/test_neutral_brow_fit.gd", 45, 12, r"(?m)^\[NEUTRAL-BROW\] checks=(\d+) failed=(\d+)$"),
     "prop_mipmaps": ("visuals/test_prop_mipmaps.gd", 45, 47, r"(?m)^\[PROP-MIPMAPS\] checks=(\d+) failed=(\d+)$"),
     "prop_normals": ("visuals/test_prop_normal_channel.gd", 45, 64, r"(?m)^\[PROP-NORMAL-CHANNEL\] checks=(\d+) failed=(\d+)$"),
