@@ -86,6 +86,7 @@ SPECS = {
     "prop_mipmaps": ("visuals/test_prop_mipmaps.gd", 45, 47, r"(?m)^\[PROP-MIPMAPS\] checks=(\d+) failed=(\d+)$"),
     "prop_normals": ("visuals/test_prop_normal_channel.gd", 45, 64, r"(?m)^\[PROP-NORMAL-CHANNEL\] checks=(\d+) failed=(\d+)$"),
     "prop_cache": ("visuals/test_prop_cache_integrity.gd", 30, 18, r"(?m)^\[PROP-CACHE\] checks=(\d+) failed=(\d+)$"),
+    "prop_noise_lifetime": ("visuals/test_prop_noise_lifetime.gd", 150, 38, r"(?m)^\[PROP-NOISE-LIFETIME\] checks=(\d+) failed=(\d+)$"),
     "curtain_breeze": ("visuals/test_curtain_breeze.tscn", 60, 120, r"(?m)^\[CURTAIN-BREEZE\] checks=(\d+) failed=(\d+)$"),
     "interface_motion": ("ui/test_interface_motion.tscn", 80, 36, r"(?m)^\[INTERFACE-MOTION\] checks=(\d+) failed=(\d+)$"),
     "graphics_keyboard": ("ui/test_graphics_keyboard.tscn", 65, 27, r"(?m)^\[GRAPHICS-KEYBOARD\] checks=(\d+) failed=(\d+)$"),

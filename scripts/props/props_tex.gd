@@ -157,6 +157,8 @@ static func has_tex(key: String) -> bool:
 ## 只清内存映射；磁盘缓存留着（那是启动速度的来源）。要真清干净用 wipe_disk_cache()。
 static func clear_cache() -> void:
     _cache.clear()
+    _lattice.clear()
+    _lattice_payload_bytes = 0
 
 
 # ============================================================
@@ -172,10 +174,15 @@ static func _hash2(ix: int, iy: int, seed: int) -> float:
 
 
 ## 双线性值噪声，格点按 period 取模 → 无缝平铺。x/y 取 0..1。
-## 每个 (period, seed) 的格点值只算一次哈希、存进表里，之后每次采样是 4 个数组读 + 2 次插值：
+## 格点表在热循环中复用 (period, seed)，每次采样是 4 个数组读 + 2 次插值。
+## 有界保留跨材质的近期表；不同关卡/种子不能让查找表无限增长：
 ## 没这层表时整套贴图 21 秒、木纹一张 1.2 秒，哈希链是热循环里最贵的一项。
 static var _lattice: Dictionary = {}
+static var _lattice_payload_bytes := 0
 const LATTICE_MAX_PERIOD := 160
+# 两个上限分别约束 Float32 数据及小格点表的字典条目；纹理缓存不受影响。
+const LATTICE_PAYLOAD_LIMIT := 2 * 1024 * 1024
+const LATTICE_TABLE_LIMIT := 256
 
 
 static func _lat(period: int, seed: int) -> PackedFloat32Array:
@@ -190,6 +197,14 @@ static func _lat(period: int, seed: int) -> PackedFloat32Array:
         for i in p:
             a[j * p + i] = _hash2(i, j, seed)
     _lattice[key] = a
+    _lattice_payload_bytes += a.size() * 4
+    # Dictionary 保持插入顺序；仅在 miss 后淘汰最早的表，不在逐像素 hit 上维护次序。
+    # 被淘汰的表仍可由同一确定性哈希重建。
+    while _lattice_payload_bytes > LATTICE_PAYLOAD_LIMIT or _lattice.size() > LATTICE_TABLE_LIMIT:
+        var oldest: int = _lattice.keys()[0]
+        var old_table: PackedFloat32Array = _lattice[oldest]
+        _lattice_payload_bytes -= old_table.size() * 4
+        _lattice.erase(oldest)
     return a
 
 
