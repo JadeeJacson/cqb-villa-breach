@@ -3,6 +3,7 @@ extends RefCounted
 ## Props hug walls and leave door pockets, room centres and crossing lanes clear:
 ## encounter slots sit in every corner-shop centre, evidence in 3f.security and
 ## b1.shop_ws, and both must stay reachable for real navigation.
+const CafeMenu := preload("res://scripts/world/mall_reset/cafe_menu_card.gd")
 const ROOT := "res://assets/environment/mall_reset/reused/"
 var materials: Dictionary = {}
 var scenes: Dictionary = {}
@@ -354,10 +355,12 @@ func _lobby(props: Node3D, center: Vector3, y: float, floor_id: String) -> void:
 func _cafe(props: Node3D, center: Vector3, y: float, floor_id: String) -> void:
     # x -22..-8, z 10..18; service door pocket at (-22, 13.3).
     model(props,"shop_counter_real",center+Vector3(-3,0,-2),0,true)
-    model(props,"checkout_terminal_real",center+Vector3(-3,1,-2))
+    # The imported counter's flat worktop is 0.96 m high; keep the full bases on it.
+    model(props,"checkout_terminal_real",center+Vector3(-3,.96,-2))
     retail(props,"fridge_display",center+Vector3(4,0,-2))
-    model(props,"menu_clip_stand_real",center+Vector3(-3.2,.98,-1.55))
-    model(props,"retail_paper_cup_stack_real",center+Vector3(-2.7,.98,-1.7))
+    var stand := model(props,"menu_clip_stand_real",center+Vector3(-3.26,.96,-1.79))
+    CafeMenu.attach(stand, floor_id)
+    model(props,"retail_paper_cup_stack_real",center+Vector3(-2.7,.96,-1.77))
     _dining_set(props,center+Vector3(3,-0.0,1.5))
     _dining_set(props,center+Vector3(-3,0,1.5))
     model(props,"water_pitcher_enamel_real",center+Vector3(3,.77,1.5))

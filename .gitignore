@@ -38,6 +38,9 @@ assets/**/*.png
 assets/**/*.jpg
 assets/**/*.png.import
 assets/**/*.jpg.import
+# Original print atlas (not an extracted glTF cache); the game loads it directly.
+!assets/environment/mall_reset/cafe/seasonal_menu_atlas.png
+!assets/environment/mall_reset/cafe/seasonal_menu_atlas.png.import
 *.translation
 docs/qa/**/*.uid
 docs/qa/**/*.import
