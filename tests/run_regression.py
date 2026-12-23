@@ -76,6 +76,7 @@ SPECS = {
     "plate_legibility": ("visuals/test_plate_legibility.gd", 100, 33, r"(?m)^\[PLATE-LEGIBILITY\] checks=(\d+) failed=(\d+)$"),
     "plant_wind_settle": ("visuals/test_plant_wind_settle.gd", 90, 72, r"(?m)^\[PLANT-WIND-SETTLE\] checks=(\d+) failed=(\d+)$"),
     "leaf_silhouette": ("visuals/test_leaf_silhouette.gd", 45, 23, r"(?m)^\[LEAF-SILHOUETTE\] checks=(\d+) failed=(\d+)$"),
+    "neutral_blink": ("visuals/test_neutral_blink.gd", 75, 28, r"(?m)^\[NEUTRAL-BLINK\] checks=(\d+) failed=(\d+)$"),
     "neutral_skin": ("visuals/test_neutral_skin.gd", 45, 15, r"(?m)^\[NEUTRAL-SKIN\] checks=(\d+) failed=(\d+)$"),
     "neutral_brow": ("visuals/test_neutral_brow_fit.gd", 45, 12, r"(?m)^\[NEUTRAL-BROW\] checks=(\d+) failed=(\d+)$"),
     "portrait_framing": ("visuals/test_portrait_framing.tscn", 75, 30, r"(?m)^\[PORTRAIT-FRAMING\] checks=(\d+) failed=(\d+)$"),

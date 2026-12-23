@@ -14,6 +14,10 @@ sys.path.insert(0,str(TOOLS))
 from fit_eyebrows import TextGltf
 import bake_skin_detail as bake
 import skin_detail as detail
+if __package__:
+    from .test_neutral_blink_asset import source_without_blink
+else:
+    from test_neutral_blink_asset import source_without_blink
 BASE=ROOT/'assets/characters/v2'
 HEAD=BASE/detail.TARGET
 DATA=BASE/detail.SUBDIR
@@ -28,7 +32,7 @@ class NeutralSkinAssetTest(unittest.TestCase):
         self.assertLessEqual(len(file),880000)
         # Remove ONLY the material overlay and its two references; the previous
         # accepted head must be byte-for-byte recoverable (not just same vertex count).
-        base=self._without_detail(doc)
+        base=self._without_detail(source_without_blink(doc))
         untouched=json.dumps(base,ensure_ascii=False,separators=(',',':')).encode()
         self.assertEqual(hashlib.sha256(untouched).hexdigest(),'54efe189baf70268b0c6f6603a71d88a7cf892f11944ab7c704f9b9e446be81e')
 
@@ -44,7 +48,8 @@ class NeutralSkinAssetTest(unittest.TestCase):
     def test_pack_repeat_and_preserve_future_artist_maps(self):
         with tempfile.TemporaryDirectory() as folder:
             out=Path(folder);head=out/detail.TARGET;head.parent.mkdir();row={'path':detail.TARGET}
-            packed=HEAD.read_bytes();raw=self._without_detail(json.loads(packed))
+            packed=json.dumps(source_without_blink(json.loads(HEAD.read_bytes())),ensure_ascii=False,separators=(',',':')).encode()
+            raw=self._without_detail(json.loads(packed))
             head.write_text(json.dumps(raw,separators=(',',':')))
             self.assertTrue(detail.apply_package(out,[row],DATA))
             self.assertEqual(packed,head.read_bytes())

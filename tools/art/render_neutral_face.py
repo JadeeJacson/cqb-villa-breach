@@ -1,13 +1,17 @@
 """Offscreen material comparison; same neutral bind pose, lens, lights, render seed."""
-import base64, json, os, sys, tempfile
+import base64, json, math, os, sys, tempfile
 import bpy
 from pathlib import Path
 from mathutils import Vector
 args = sys.argv[sys.argv.index('--')+1:]
-if len(args) not in (3,4) or (len(args)==4 and args[3] not in ("close","portrait")):
- raise SystemExit("usage: blender -b --python render_neutral_face.py -- HEAD.gltf DETAILS.gltf out.png [close|portrait]")
+if not 3 <= len(args) <= 6 or (len(args)>=4 and args[3] not in ("close","portrait")):
+ raise SystemExit("usage: blender -b --python render_neutral_face.py -- HEAD.gltf DETAILS.gltf out.png [close|portrait [blink_weight [yaw_degrees]]]")
 before, eyes, out = args[:3]
-scale = args[3] if len(args)==4 else "close"
+scale = args[3] if len(args)>=4 else "close"
+weight = float(args[4]) if len(args)>=5 else None
+yaw = float(args[5]) if len(args)>=6 else 0.0
+if weight is not None and not 0.0 <= weight <= 1.0: raise ValueError("Expected weight in [0, 1]")
+if not math.isfinite(yaw) or abs(yaw)>60: raise ValueError("Expected a portrait angle within 60 degrees")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 # Only keep renderable eye/brow surfaces from this mechanism-independent
 # portrait comparison. Original joint mappings and bindings are left intact.
@@ -24,6 +28,11 @@ with tempfile.TemporaryDirectory() as temp:
  clean=Path(temp)/'neutral_eyes.gltf';clean.write_text(json.dumps(eye_doc,separators=(',',':')), encoding='utf-8')
  for file in (before,clean):
   bpy.ops.import_scene.gltf(filepath=str(Path(file).resolve()))
+if weight is not None:
+ channels = [o.data.shape_keys.key_blocks['NeutralBlink'] for o in bpy.data.objects
+             if o.type=='MESH' and o.data.shape_keys and 'NeutralBlink' in o.data.shape_keys.key_blocks]
+ if len(channels)!=1: raise ValueError("Expected the original neutral head's single native morph")
+ channels[0].value=weight
 for o in bpy.data.objects:
  if o.type=='ARMATURE':
   o.animation_data_clear();o.data.pose_position='REST'
@@ -41,8 +50,14 @@ if scale == 'portrait':
  aim=Vector((0,.10,1.674));point(cam,aim)
  cam.data.ortho_scale=.318
  s.render.resolution_y=480
+if yaw:
+ from mathutils import Matrix
+ cam.location=aim+Matrix.Rotation(math.radians(yaw),3,'Z')@(cam.location-aim)
+ point(cam,aim)
 for name,pos,energy,size in [('Softbox',(.27,.49,1.96),9,.22),('Fill',(-.31,.35,1.69),2,.29),('Rim',(-.25,-.2,1.89),5,.2)]:
  light=bpy.data.lights.new(name,'AREA');light.energy=energy;light.shape='DISK';light.size=size
  o=bpy.data.objects.new(name,light);s.collection.objects.link(o);o.location=pos;point(o,aim)
-s.render.image_settings.file_format='PNG';s.render.filepath=str(Path(out).resolve())
+s.render.image_settings.file_format='JPEG' if Path(out).suffix.lower() in ('.jpg','.jpeg') else 'PNG'
+s.render.image_settings.quality=93
+s.render.filepath=str(Path(out).resolve())
 bpy.ops.render.render(write_still=True)

@@ -15,6 +15,13 @@ var paused := false
 # This is a camera view of the neutral face, not a pose or a bone modifier.
 var portrait_view := false
 var _framing_button: Button
+var _blink_button: Button
+var _blink_head: MeshInstance3D
+var _blink_shape := -1
+var _blink_time := -1.0
+const BLINK_CLOSE := .090
+const BLINK_HOLD := .035
+const BLINK_OPEN := .145
 var _eye_left := -1
 var _eye_right := -1
 var _body_view: Dictionary = {}
@@ -137,6 +144,10 @@ func set_portrait_view(activate: bool) -> void:
         distance = _body_view.distance
         camera.fov = _body_view.fov
         _body_view.clear()
+    if not portrait_view:
+        _cancel_blink()
+    _blink_button.visible = portrait_view
+    _blink_button.disabled = not portrait_view or _blink_shape < 0
     _framing_button.text = "Full figure  [F]" if portrait_view else "Frame face  [F]"
     _place_camera()
 
@@ -169,6 +180,30 @@ func _make_ui() -> void:
     _framing_button.disabled = _eye_left < 0 or _eye_right < 0
     _framing_button.pressed.connect(func() -> void: set_portrait_view(not portrait_view))
     layer.add_child(_framing_button)
+    _blink_button = Button.new()
+    _blink_button.name = "BlinkOnce"
+    _blink_button.text = "Blink once  [V]"
+    _blink_button.tooltip_text = "Preview one eyelid movement; the body pose is unchanged."
+    _blink_button.focus_mode = Control.FOCUS_ALL
+    _blink_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+    _blink_button.offset_left = -192
+    _blink_button.offset_right = -26
+    _blink_button.offset_top = 72
+    _blink_button.offset_bottom = 113
+    _blink_button.visible = false
+    _blink_button.disabled = true
+    _blink_button.pressed.connect(_start_blink)
+    layer.add_child(_blink_button)
+    if actor != null and actor.load_failure.is_empty():
+        for item in actor.meshes:
+            var part := item as MeshInstance3D
+            if part == null or part.get_blend_shape_count() == 0:
+                continue
+            var index := part.find_blend_shape_by_name("NeutralBlink")
+            if index >= 0:
+                _blink_head = part
+                _blink_shape = index
+                break
     var panel := VBoxContainer.new()
     panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
     panel.offset_left = 24
@@ -213,13 +248,40 @@ func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo:
         if event.keycode>=KEY_1 and event.keycode<=KEY_9: _select(CLIPS[event.keycode-KEY_1])
         elif event.keycode == KEY_F: set_portrait_view(not portrait_view)
+        elif event.keycode == KEY_V: _start_blink()
         elif event.keycode == KEY_B: overlay.visible = not overlay.visible
         elif event.keycode == KEY_SPACE:
             paused = not paused
             if paused: actor.animation_player.pause()
             else: actor.animation_player.play()
 
-func _process(_delta: float) -> void:
+# Lab only. No looping, no writes to skeletal tracks or to other mesh instances.
+func _start_blink() -> void:
+    if portrait_view and _blink_shape >= 0 and _blink_time < 0.0:
+        _blink_time = 0.0
+
+func _cancel_blink() -> void:
+    if _blink_time >= 0.0:
+        _blink_head.set_blend_shape_value(_blink_shape, 0.0)
+        _blink_time = -1.0
+
+func _advance_blink(delta: float) -> void:
+    if _blink_time < 0.0:
+        return
+    _blink_time += delta
+    var opening := BLINK_CLOSE + BLINK_HOLD
+    if _blink_time >= opening + BLINK_OPEN:
+        _cancel_blink()
+        return
+    var amount := 1.0
+    if _blink_time < BLINK_CLOSE:
+        amount = smoothstep(0.0, BLINK_CLOSE, _blink_time)
+    elif _blink_time > opening:
+        amount = 1.0 - smoothstep(opening, opening + BLINK_OPEN, _blink_time)
+    _blink_head.set_blend_shape_value(_blink_shape, amount)
+
+func _process(delta: float) -> void:
+    _advance_blink(delta)
     if portrait_view:
         var next_pivot := _face_pivot()
         if not next_pivot.is_equal_approx(focus):
