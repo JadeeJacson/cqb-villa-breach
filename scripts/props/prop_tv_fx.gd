@@ -36,10 +36,10 @@ func _ready() -> void:
 
 
 func set_channel(ch: String) -> void:
-    if ch == channel and _switch <= 0.0:
+    if ch == channel:
         return
     channel = ch
-    _switch = 0.22
+    _switch = 0.0 if ch == "off" else 0.22
     _build(ch)
 
 
@@ -55,11 +55,15 @@ func toggle_channel() -> String:
 func _build(ch: String) -> void:
     _mats.clear()
     _lum.clear()
-    for i in frames:
+    # Standby is one static glass material: do not generate six identical pictures.
+    var frame_count := 1 if ch == "off" else maxi(1, frames)
+    for i in frame_count:
         var m: StandardMaterial3D = M.surface("screen", {"channel": ch, "phase": i, "size": size})
         _mats.append(m)
         _lum.append(_avg_luma(m))
+    _phase = posmod(_phase, _mats.size())
     _write()
+    set_process(ch != "off")
 
 
 ## 平均亮度从贴图上直接读，而不是凭"新闻台应该多亮"写死 —— 换一张图，光就跟着变。
@@ -89,13 +93,19 @@ static func _avg_luma(m: StandardMaterial3D) -> float:
 
 
 func _process(delta: float) -> void:
-    _t += delta
-    if _switch > 0.0:
-        _switch -= delta
+    if channel == "off" or _mats.is_empty() or delta <= 0.0:
+        return
+    var was_switching := _switch > 0.0
+    _switch = maxf(0.0, _switch - delta)
     var step := 1.0 / maxf(fps, 0.5)
-    if _t >= step:
-        _t -= step
-        _phase = (_phase + 1) % frames
+    _t += delta
+    var elapsed_frames := floori(_t / step)
+    if elapsed_frames > 0:
+        # Time controls the shown frame; a hitch skips past expired frames in
+        # one update instead of replaying them over the next several renders.
+        _t = fmod(_t, step)
+        _phase = posmod(_phase + elapsed_frames, _mats.size())
+    if elapsed_frames > 0 or (was_switching and _switch == 0.0):
         _write()
 
 
@@ -113,7 +123,7 @@ func _write() -> void:
     var show_static := _switch > 0.0
     var idx := _phase
     if show_static:
-        idx = posmod(idx * 3 + _seed, frames)
+        idx = posmod(idx * 3 + _seed, _mats.size())
     if screen_mi != null and idx < _mats.size():
         screen_mi.material_override = _mats[idx]
     if light != null and idx < _lum.size():
