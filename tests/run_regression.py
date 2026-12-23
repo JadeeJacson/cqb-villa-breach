@@ -10,6 +10,7 @@ classroom_smoke + tv_station_smoke（日常门禁，两张 spec 图各一份真�
 """
 from __future__ import annotations
 import argparse
+from collections import Counter
 import hashlib
 import json
 import os
@@ -68,7 +69,7 @@ SPECS = {
     "interactive_props": ("verify_interactive_props.tscn", 300, 24, r"\[INTERACTIVE\] checks=(\d+) failed=(\d+)"),
     "tactical_replay": ("villa_round2/verify_tactical_replay.tscn", 180, 90, r"\[TACTICAL-REPLAY-DONE\] checks=(\d+) failures=(\d+)"),
     "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),
-    "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
+    "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE (res://[^\r\n]+) -> OK$"),
     "loading_gate": ("ui/test_loading_gate.gd", 30, 17, r"(?m)^\[LOADING-GATE\] checks=(\d+) failed=(\d+)$"),
     "program_guide": ("horror/program_guide.tscn", 30, 13, r"\[PROGRAM-GUIDE\] checks=(\d+) failed=(\d+)"),
     "launch_state": ("verify_launch_state.tscn", 45, 100, r"\[LAUNCH-STATE\] checks=(\d+) failed=(\d+)"),
@@ -230,10 +231,31 @@ def assess(name: str, code: int, text: str, timed_out: bool = False, expected_ma
                 problems.append("invalid_audit_report")
     elif name == "compile":
         target_text = (ROOT / "tests/compile_probe.gd").read_text(encoding="utf-8")
-        expected = len(re.findall(r'^\s*"res://[^\n]+",?\s*$', target_text, re.M))
+        # Count each declared path, not just the total: a repeated or unrelated OK
+        # line must never stand in for an uncompiled script. Fail closed if the
+        # probe's literal-array format changes rather than dropping unknown rows.
+        manifest = re.search(r"(?ms)^const TARGETS := \[\s*?\n(.*?)^\]", target_text)
+        expected = []
+        if manifest:
+            for row in manifest[1].splitlines():
+                if not row.strip() or row.lstrip().startswith("#"):
+                    continue
+                path = re.fullmatch(r'\s*"(res://[^"\r\n]+)"\s*,?\s*(?:#.*)?', row)
+                if not path:
+                    problems.append("invalid_compile_manifest")
+                    break
+                expected.append(path[1])
+        if not expected or len(set(expected)) != len(expected):
+            problems.append("empty_or_duplicate_compile_targets")
+        actual = Counter(matches)
         checks = len(matches)
-        if checks != expected or checks == 0:
-            problems.append(f"compiled={checks}/expected={expected}")
+        missing = sorted(set(expected) - actual.keys())
+        unexpected = sorted(actual.keys() - set(expected))
+        repeated = sorted(name for name, count in actual.items() if count > 1)
+        if missing or unexpected or repeated:
+            problems.append("compile_coverage_mismatch")
+            extra.update(compile_missing=missing, compile_unexpected=unexpected,
+                         compile_repeated=repeated)
     elif len(matches) != 1:
         problems.append(f"completion_markers={len(matches)}")
     else:
