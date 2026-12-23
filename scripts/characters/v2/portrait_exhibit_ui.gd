@@ -13,6 +13,11 @@ var freeze:Button
 var leave:Button
 var lighting:Button
 var light_caption:Label
+var orbit_readout:Label
+var _view:Node
+var _camera_sync_pending:=false
+const TURN_STEP:=PI/12.0
+const ELEVATION_STEP:=.10
 const Lighting:=preload("res://scripts/characters/v2/portrait_studio_lights.gd")
 
 func _label(parent:Node,id:String,value:String,size:int,color:Color)->Label:
@@ -27,9 +32,11 @@ func _button(parent:Node,id:String,value:String,tip:String,action:Callable)->But
     b.name=id;b.tooltip_text=tip;b.custom_minimum_size=Vector2(230,40)
     b.alignment=HORIZONTAL_ALIGNMENT_LEFT
     Keyboard.enable(b);b.pressed.connect(action)
+    b.pressed.connect(_queue_camera_sync)
     return b
 
 func setup(view:Node)->void:
+    _view=view
     name="PortraitExhibition"
     var root:=Control.new();root.name="Overlay";root.mouse_filter=Control.MOUSE_FILTER_IGNORE
     add_child(root);root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -53,7 +60,7 @@ func setup(view:Node)->void:
     bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT);bottom.offset_left=24;bottom.offset_top=-177;bottom.offset_right=294;bottom.offset_bottom=-24
     bottom.add_theme_stylebox_override("panel",Ui.panel_style(Color(.059,.072,.079,.94),Color(.38,.41,.40),2,12))
     var rows:=VBoxContainer.new();bottom.add_child(rows);rows.add_theme_constant_override("separation",3)
-    _label(rows,"CameraGuide","拖动 / A、D 转动 · 滚轮 / −、+ 缩放",14,Ui.MUTED)
+    _label(rows,"CameraGuide","拖动转视角 · 滚轮缩放",14,Ui.MUTED)
     _button(rows,"GalleryRecenter","视角复位     R","只复位当前机位，保留正在展示的动作。",view._exhibit_recenter)
     leave=_button(rows,"GalleryClose","关闭展厅     Esc","只关闭这个独立展厅窗口。",view._exhibit_close)
     # Keep extra studio controls clear of the face and the full-height
@@ -67,6 +74,8 @@ func setup(view:Node)->void:
     lighting=_button(light_rows,"GalleryLight","切换灯光     L","",view._exhibit_next_light)
     lighting.custom_minimum_size=Vector2(198,38)
     show_light(0)
+    _build_orbit_controls(root)
+    _sync_camera_status()
     # Queue focus only after real layout. An unopened study has no controls in
     # the main menu and cannot steal its focus.
     rest.call_deferred("grab_focus")
@@ -76,3 +85,82 @@ func show_light(index:int)->void:
     var next:int=(index+1)%Lighting.LABELS.size()
     lighting.tooltip_text=Lighting.NOTES[index]+" 下一种："+Lighting.LABELS[next]+"。"
     lighting.accessibility_name="当前"+Lighting.LABELS[index]+"，切换至"+Lighting.LABELS[next]
+
+
+# Digital equivalents for every existing pointer-only camera axis, only in the
+# independent neutral exhibition. Keep the old studio and exit focus order.
+func _build_orbit_controls(root:Control)->void:
+    var panel:=PanelContainer.new();panel.name="OrbitControls";root.add_child(panel)
+    panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+    panel.offset_left=-265;panel.offset_right=-24;panel.offset_top=-241;panel.offset_bottom=-24
+    panel.add_theme_stylebox_override("panel",Ui.panel_style(Color(.059,.072,.079,.94),Color(.38,.41,.40),2,12))
+    var stack:=VBoxContainer.new();stack.add_theme_constant_override("separation",6);panel.add_child(stack)
+    _label(stack,"OrbitTitle","观察机位",17,Ui.INK)
+    orbit_readout=_label(stack,"OrbitReadout","",14,Ui.GOLD)
+    var grid:=GridContainer.new();grid.columns=2
+    grid.add_theme_constant_override("h_separation",6);grid.add_theme_constant_override("v_separation",6)
+    stack.add_child(grid)
+    _orbit_button(grid,"OrbitLeft","左转  A","向左转动观察机位，A 键",func():_orbit(-TURN_STEP,0.0))
+    _orbit_button(grid,"OrbitRight","右转  D","向右转动观察机位，D 键",func():_orbit(TURN_STEP,0.0))
+    _orbit_button(grid,"OrbitUp","抬高  W","抬高观察机位，W 键",func():_orbit(0.0,ELEVATION_STEP))
+    _orbit_button(grid,"OrbitDown","压低  S","压低观察机位，S 键",func():_orbit(0.0,-ELEVATION_STEP))
+    _orbit_button(grid,"OrbitNear","靠近  +","靠近观察，等号或加号键",func():_zoom(-1.0))
+    _orbit_button(grid,"OrbitFar","远离  −","远离观察，减号键",func():_zoom(1.0))
+
+func _orbit_button(parent:Control,id:String,label:String,accessible:String,action:Callable)->void:
+    var button:=Ui.button(parent,label,Ui.S_BODY)
+    button.name=id;button.custom_minimum_size=Vector2(100,40)
+    button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+    button.accessibility_name=accessible;button.tooltip_text=accessible+"。仅调整摄影机。"
+    Keyboard.enable(button);button.pressed.connect(action)
+
+func _orbit(yaw:float,elevation:float)->void:
+    if not is_instance_valid(_view):return
+    _view.yaw+=yaw
+    # Exactly the existing pointer-drag interval; no new camera range.
+    _view.elevation=clampf(_view.elevation+elevation,-.05,.60)
+    _view._place_camera()
+    _sync_camera_status()
+
+func _zoom(direction:float)->void:
+    if not is_instance_valid(_view):return
+    _view._exhibit_zoom(direction)
+    _sync_camera_status()
+
+func _queue_camera_sync()->void:
+    if not _camera_sync_pending:
+        _camera_sync_pending=true
+        _sync_camera_status.call_deferred()
+
+func _sync_camera_status()->void:
+    _camera_sync_pending=false
+    if orbit_readout==null or not is_instance_valid(_view):return
+    var angle:=roundi(rad_to_deg(wrapf(_view.yaw,0.0,TAU)))%360
+    var tilt:=roundi(rad_to_deg(_view.elevation))
+    var text:="方位 %d°　俯仰 %d°　%.2fm"%[angle,tilt,_view.distance]
+    if orbit_readout.text!=text:orbit_readout.text=text
+
+# Observe real pointer and any existing recenter/frame shortcut, then update the
+# camera readout after normal input dispatch. No idle/per-frame polling.
+func _input(event:InputEvent)->void:
+    if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+        _queue_camera_sync()
+    elif event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+        _queue_camera_sync()
+    elif event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_F,KEY_R,KEY_H]:
+        _queue_camera_sync()
+
+# Identical digital and on-screen button callbacks. This is a gallery-only
+# handler before the historical viewer's fallback unhandled-input dispatch.
+func _unhandled_key_input(event:InputEvent)->void:
+    if not (event is InputEventKey and event.pressed and not event.echo):return
+    match event.keycode:
+        KEY_A:_orbit(-TURN_STEP,0.0)
+        KEY_D:_orbit(TURN_STEP,0.0)
+        KEY_W:_orbit(0.0,ELEVATION_STEP)
+        KEY_S:_orbit(0.0,-ELEVATION_STEP)
+        KEY_EQUAL,KEY_PLUS,KEY_KP_ADD:_zoom(-1.0)
+        KEY_MINUS,KEY_KP_SUBTRACT:_zoom(1.0)
+        KEY_R:_view._exhibit_recenter();_sync_camera_status()
+        _:return
+    get_viewport().set_input_as_handled()
