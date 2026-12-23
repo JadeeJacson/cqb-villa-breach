@@ -70,6 +70,7 @@ SPECS = {
     "tactical_replay": ("villa_round2/verify_tactical_replay.tscn", 180, 90, r"\[TACTICAL-REPLAY-DONE\] checks=(\d+) failures=(\d+)"),
     "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE (res://[^\r\n]+) -> OK$"),
+    "lamp_startup": ("props/test_lamp_startup.gd", 45, 20, r"(?m)^\[LAMP-STARTUP\] checks=(\d+) failed=(\d+)$"),
     "walk_camera": ("ui/test_walk_camera_comfort.tscn", 60, 24, r"(?m)^\[WALK-CAMERA\] checks=(\d+) failed=(\d+)$"),
     "character_fall": ("character_gameplay/jump_motion_contract.tscn", 30, 40, r"(?m)^\[JUMP-MOTION-CONTRACT\] checks=(\d+) failed=(\d+)$"),
     "prop_roughness": ("visuals/test_prop_roughness.gd", 30, 23, r"(?m)^\[PROP-ROUGHNESS\] checks=(\d+) failed=(\d+)$"),

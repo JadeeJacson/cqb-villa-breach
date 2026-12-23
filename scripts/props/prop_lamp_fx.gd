@@ -40,6 +40,8 @@ var _strike := 0.0        # 荧光灯启动：还没点着的累计时间
 
 
 func _ready() -> void:
+    # An initially unpowered lamp is cold; do not spend the first frames cooling a filament that never lit.
+    _warm = 1.0 if on else 0.0
     _seed_i = absi(hash(get_instance_id())) % 9973
     if light != null and not light.is_in_group("villa_lights"):
         light.add_to_group("villa_lights")
@@ -146,8 +148,9 @@ func _write(lit: float, glow: float) -> void:
     if filament != null and filament.material_override is StandardMaterial3D:
         var fm := filament.material_override as StandardMaterial3D
         fm.emission_energy_multiplier = maxf(base_filament * glow, 0.0)
-        # 灯丝没热起来时是暗红色，不是"变暗的白"
-        fm.emission = Tex.kelvin_to_rgb(clampf(600.0 + 2100.0 * glow, 600.0, kelvin))
+        # A warming filament changes hue up to its own rating. Tubes/LEDs keep their authored tint.
+        if mode == Mode.INCANDESCENT:
+            fm.emission = Tex.kelvin_to_rgb(lerpf(600.0, kelvin, clampf(glow, 0.0, 1.0)))
     if envelope != null and envelope.material_override is StandardMaterial3D:
         var em := envelope.material_override as StandardMaterial3D
         if em.emission_enabled:

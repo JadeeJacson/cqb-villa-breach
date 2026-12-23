@@ -33,10 +33,20 @@ static func bulb_node(r: float, kelvin: float, on: bool, with_light: bool,
         energy: float, light_range: float) -> Dictionary:
     var root := Node3D.new()
     root.name = "Bulb"
-    var env_mat := (M.surface("bulb", {"on": on, "glow": Tex.kelvin_to_rgb(kelvin)}) \
+    # Switchable glass retains its emissive capability even when constructed cold.
+    var env_mat := (M.surface("bulb", {"on": true, "glow": Tex.kelvin_to_rgb(kelvin)}) \
         as StandardMaterial3D).duplicate() as StandardMaterial3D
-    var fil_mat := (M.surface("filament", {"color": Tex.kelvin_to_rgb(kelvin), "energy": 6.0}) \
-        as StandardMaterial3D).duplicate() as StandardMaterial3D
+    if not on:
+        env_mat.emission_energy_multiplier = 0.0
+    # An unshaded material copy drops its hidden emission properties in Godot 4.7.
+    # Give this switchable wire its own lit surface, with separate cold metal and hot emission.
+    var fil_mat := StandardMaterial3D.new()
+    fil_mat.albedo_color = Color(0.12, 0.085, 0.055)
+    fil_mat.metallic = 0.6
+    fil_mat.roughness = 0.48
+    fil_mat.emission_enabled = true
+    fil_mat.emission = Tex.kelvin_to_rgb(kelvin)
+    fil_mat.emission_energy_multiplier = 6.0 if on else 0.0
 
     # 玻璃壳：从螺口颈往上鼓出一个 A 形
     var glass := PackedVector2Array()
