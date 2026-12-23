@@ -3,6 +3,7 @@ const CurtainBreeze := preload("res://scripts/world/curtain_breeze.gd")
 ## Furnished slice: imported reusable visuals, shared PBR resources and simplified
 ## static collision are distinct. Missing assets/materials fail, never box-fallback.
 const Definition = preload("res://scripts/world/level_definition.gd")
+const Gallery := preload("res://scripts/world/villa_gallery_finish.gd")
 const Sample = preload("res://scripts/world/level_sample_builder.gd")
 const SPEC := "res://data/levels/villa_living_wing.json"
 const DIRECTORY := "res://assets/environment/villa_living/"
@@ -385,6 +386,9 @@ static func _assemble(parent: Node3D, spec_path: String, backdrop: bool) -> Dict
         instance.set_meta("asset_id", row.asset)
         visual.add_child(instance)
         _apply_materials(instance, materials.shared, counts)
+        if row.asset == "relief_art" and not Gallery.bind(instance, row.id, materials.shared):
+            root.free()
+            return _fail("invalid_gallery_print: " + row.id)
         if row.asset == "curtain":
             CurtainBreeze.attach(instance, backdrop)
     for name in spec.material_bindings:
