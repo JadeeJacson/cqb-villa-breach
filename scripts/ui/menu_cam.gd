@@ -41,18 +41,39 @@ func setup(root: Node3D, map_key: String) -> void:
     if _fallback:
         push_warning("[菜单机位] %s 没有可用室内镜头，退回外圈环绕" % map_key)
     _t = 0.0
-    _apply()
+    if _fallback:
+        _apply_orbit()
+    else:
+        _apply()
+    if not GameState.menu_background_motion:
+        _hold_still()
+
+
+func _hold_still() -> void:
+    # Keep the exact currently composed view. If paused during a fade, the time
+    # already corresponds to a fixed start/end pose; keep it at that endpoint.
+    if not _fallback:
+        var dur := float(_shots[_index].get("seconds", 9.0))
+        _t = clampf(_t, FADE, FADE + dur)
+    _fade.color.a = 0.0
+
+
+func _apply_orbit() -> void:
+    cam.position = Vector3(cos(_orbit) * FALLBACK_R,
+        7.5 + sin(_orbit * 0.7) * 1.5, sin(_orbit) * FALLBACK_R + 3.0)
+    cam.look_at(Vector3(0.0, 2.0, 0.0))
+    _fade.color.a = 0.0
 
 
 func _process(delta: float) -> void:
     if cam == null:
         return
+    if not GameState.menu_background_motion:
+        _hold_still()
+        return
     if _fallback:
         _orbit += delta * 0.06
-        cam.position = Vector3(cos(_orbit) * FALLBACK_R,
-            7.5 + sin(_orbit * 0.7) * 1.5, sin(_orbit) * FALLBACK_R + 3.0)
-        cam.look_at(Vector3(0.0, 2.0, 0.0))
-        _fade.color.a = 0.0
+        _apply_orbit()
         return
     _t += delta
     var dur := float(_shots[_index].get("seconds", 9.0))

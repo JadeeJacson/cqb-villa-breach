@@ -31,6 +31,9 @@ var walk_camera_bob := 2:
     set(value):
         walk_camera_bob = clampi(value, 0, WALK_BOB_NAMES.size() - 1)
 
+## Still/animated main menu preview, independent of in-game walk motion and quality.
+var menu_background_motion := true
+
 const FEEL_NAMES := ["关", "减弱", "标准"]
 var fps_feel := 2                # 第一人称枪械手感增强层：0 关 / 1 减弱(50%) / 2 标准
 var hurt_fx := 2                 # 第一人称受击画面（边缘血丝等）：0 关 / 1 减弱(50%) / 2 标准
@@ -644,6 +647,7 @@ func _load_settings() -> void:
         ambience_volume_db = cfg.get_value("audio", "ambience_volume_db", ambience_volume_db)
         fov = cfg.get_value("video", "fov", fov)
         walk_camera_bob = int(cfg.get_value("video", "walk_camera_bob", 2))
+        menu_background_motion = bool(cfg.get_value("video", "menu_background_motion", true))
         fps_feel = clampi(int(cfg.get_value("video", "fps_feel", fps_feel)), 0, 2)
         hurt_fx = clampi(int(cfg.get_value("video", "hurt_fx", hurt_fx)), 0, 2)
         fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
@@ -757,6 +761,11 @@ func _load_settings() -> void:
     _apply_keybinds()
 
 
+func toggle_menu_background_motion() -> void:
+    menu_background_motion = not menu_background_motion
+    save_settings()
+
+
 func cycle_walk_camera_bob() -> void:
     walk_camera_bob = (walk_camera_bob + 1) % WALK_BOB_NAMES.size()
     save_settings()
@@ -783,6 +792,7 @@ func save_settings() -> void:
     cfg.set_value("audio", "ambience_volume_db", ambience_volume_db)
     cfg.set_value("video", "fov", fov)
     cfg.set_value("video", "walk_camera_bob", walk_camera_bob)
+    cfg.set_value("video", "menu_background_motion", menu_background_motion)
     cfg.set_value("video", "fps_feel", clampi(fps_feel, 0, 2))
     cfg.set_value("video", "hurt_fx", clampi(hurt_fx, 0, 2))
     cfg.set_value("video", "nvg_strength", _finite_setting(nvg_strength, 0.6, 1.4, 1.0))

@@ -28,6 +28,7 @@ var _rows: VBoxContainer
 var _hint: Label
 var _status: Label
 var _walk_bob: Button
+var _menu_background: Button
 var _preset_buttons: Array[Button] = []
 var _tab_buttons: Array[Button] = []
 var _active_group := "display"
@@ -158,9 +159,18 @@ func _build_footer() -> void:
 		GameState.cycle_walk_camera_bob()
 		_refresh_walk_bob())
 	_refresh_walk_bob()
+	_menu_background = Ui.button(foot, "", Ui.S_BODY)
+	_menu_background.name = "MenuBackgroundMotion"
+	_menu_background.focus_mode = Control.FOCUS_ALL
+	_menu_background.custom_minimum_size = Vector2(210.0, 36.0)
+	_menu_background.tooltip_text = "保留当前主菜单场景，停止慢推镜头和压黑转场。不影响游戏内画面。"
+	_menu_background.pressed.connect(func() -> void:
+		GameState.toggle_menu_background_motion()
+		_refresh_menu_background())
+	_refresh_menu_background()
 
 	var reset := Ui.button(foot, "恢复默认", Ui.S_BODY)
-	reset.tooltip_text = "只恢复画质预设；保留行走镜头偏好。"
+	reset.tooltip_text = "只恢复画质预设；保留行走与菜单镜头偏好。"
 	reset.name = "B:恢复默认"
 	reset.custom_minimum_size = Vector2(130.0, 36.0)
 	reset.pressed.connect(func() -> void:
@@ -202,8 +212,13 @@ func _refresh_walk_bob() -> void:
 	_walk_bob.text = "行走镜头晃动：" + String(GameState.WALK_BOB_NAMES[GameState.walk_camera_bob])
 
 
+func _refresh_menu_background() -> void:
+	_menu_background.text = "菜单背景：" + ("动态" if GameState.menu_background_motion else "静止")
+
+
 func refresh() -> void:
 	_refresh_walk_bob()
+	_refresh_menu_background()
 	for i in Gfx.GROUPS.size():
 		_paint_tab_button(_tab_buttons[i], String(Gfx.GROUPS[i]["id"]) == _active_group)
 	_rebuild_rows()

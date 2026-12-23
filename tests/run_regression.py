@@ -70,6 +70,7 @@ SPECS = {
     "tactical_replay": ("villa_round2/verify_tactical_replay.tscn", 180, 90, r"\[TACTICAL-REPLAY-DONE\] checks=(\d+) failures=(\d+)"),
     "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE (res://[^\r\n]+) -> OK$"),
+    "menu_background": ("ui/test_menu_background.tscn", 45, 23, r"(?m)^\[MENU-BACKGROUND\] checks=(\d+) failed=(\d+)$"),
     "cafe_print_map": ("mall_reset/cafe_print_map.tscn", 90, 4, r"(?m)^\[MALL-CAFE-MAP\] checks=(\d+) failed=(\d+)$"),
     "cafe_print": ("mall_reset/cafe_print.gd", 60, 51, r"(?m)^\[CAFE-PRINT\] checks=(\d+) failed=(\d+)$"),
     "lamp_startup": ("props/test_lamp_startup.gd", 45, 20, r"(?m)^\[LAMP-STARTUP\] checks=(\d+) failed=(\d+)$"),
