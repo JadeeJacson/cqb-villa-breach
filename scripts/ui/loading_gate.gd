@@ -52,6 +52,7 @@ func _ready() -> void:
     # ALWAYS：转场发生在 pause 解除之后本来就不暂停，但兜底任何时序下动画都不该冻住
     process_mode = Node.PROCESS_MODE_ALWAYS
     visible = false
+    set_process_input(false)
     set_process(false)
     # 窗口标题在运行时设，不动 project.godot 的 config/name：那个名字决定
     # 用户数据目录（%APPDATA%\Godot\app_userdata\「config/name」\），改了生涯存档就成孤儿。
@@ -91,6 +92,7 @@ func _begin_from(scene_id: int, title: String, sub: String) -> void:
     _sync_motion(GameState.ui_reduced_motion)
     _root.mouse_filter = Control.MOUSE_FILTER_STOP     # 加载期间吞掉点击，别漏到旧界面上
     visible = true
+    set_process_input(true)
     set_process(true)
 
 
@@ -145,8 +147,17 @@ func reload(title := "") -> Error:
 #  帧驱动
 # ============================================================
 
+# A mouse-blocking Control alone cannot stop input going to a focused Button
+# behind it. Consume GUI navigation before the viewport dispatches it. Do not
+# steal focus: a destination menu can set its own focus while it is covered.
+func _input(event: InputEvent) -> void:
+    if event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion or event is InputEventAction:
+        get_viewport().set_input_as_handled()
+
+
 func _close_now() -> void:
     visible = false
+    set_process_input(false)
     set_process(false)
     _finishing = false
     _root.mouse_filter = Control.MOUSE_FILTER_IGNORE

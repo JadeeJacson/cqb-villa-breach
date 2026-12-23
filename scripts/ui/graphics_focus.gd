@@ -69,5 +69,10 @@ static func start_from_tab(button: BaseButton) -> void:
 	var viewport := button.get_viewport()
 	if viewport.gui_get_focus_owner() != null:
 		return
+	# Menu _input can run before the autoload's input filter. Do not claim
+	# the first Tab for a covered menu (or for a different native window).
+	var gate := button.get_node_or_null("/root/LoadingGate") as CanvasLayer
+	if gate != null and gate.visible and gate.get_viewport() == viewport:
+		return
 	button.grab_focus()
 	viewport.set_input_as_handled()

@@ -32,6 +32,14 @@ func _run()->void:
 	_ok(entry!=null and entry.focus_mode==Control.FOCUS_ALL,"real main-menu entry accepts keyboard focus")
 	var startup_owner:=_focused()
 	if startup_owner:startup_owner.release_focus()
+	LoadingGate.begin("加载中的菜单")
+	LoadingGate.hold()
+	await _key(KEY_TAB)
+	_ok(_focused()==null,"the real menu cannot bootstrap a first Tab underneath a held loading overlay")
+	LoadingGate.finish()
+	await get_tree().create_timer(0.55).timeout
+	_ok(not LoadingGate.visible,"test has fully revealed the real menu before checking navigation")
+	if _focused():_focused().release_focus()
 	for i in 24:
 		await _key(KEY_TAB)
 		if _focused()==entry:break
@@ -144,6 +152,15 @@ func _run()->void:
 	var pentry:=_button_named(pause,"画质与性能")
 	var ppanel:=pause.get("_graphics_panel") as PanelScript
 	_ok(pentry!=null and pentry.focus_mode==Control.FOCUS_ALL,"pause menu exposes its own keyboard entry")
+	if _focused():_focused().release_focus()
+	LoadingGate.begin("加载中的暂停菜单")
+	LoadingGate.hold()
+	await _key(KEY_TAB)
+	_ok(_focused()==null,"first Tab cannot focus a hidden pause menu while the tree is paused")
+	await _key(KEY_ESCAPE)
+	_ok(resumes[0]==0,"Escape during the transition does not resume the covered pause menu")
+	LoadingGate.finish()
+	await get_tree().create_timer(0.55).timeout
 	if pentry!=null and pentry.focus_mode==Control.FOCUS_ALL:pentry.grab_focus()
 	await _key(KEY_ENTER)
 	_ok(ppanel.visible and _focused()!=null and ppanel._root.is_ancestor_of(_focused()),"pause entry opens its own modal")
