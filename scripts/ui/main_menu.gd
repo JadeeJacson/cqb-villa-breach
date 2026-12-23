@@ -16,6 +16,7 @@ extends CanvasLayer
 
 const Ach := preload("res://scripts/core/achievements.gd")
 const Ui := preload("res://scripts/ui/ui_kit.gd")
+const Motion := preload("res://scripts/ui/ui_motion.gd")
 ## 画质与性能面板（与暂停菜单共用同一份实现）
 const GraphicsPanel = preload("res://scripts/ui/graphics_panel.gd")
 const TdmSetupPanel = preload("res://scripts/ui/tdm_setup_panel.gd")
@@ -89,6 +90,7 @@ var _career_line: Label
 ## 底行那条行动速记：定时换一条战术小贴士
 var _tip_label: Label
 var _tip_idx := 0
+var _tip_timer: Timer
 ## 回放录制开关（文本开关：关 / 开）
 var _replay_btn: Button
 ## 右「出击配置」卡：地图 / 玩法 / 难度 / 环境四行，主页直接点，不用钻装备面板
@@ -132,6 +134,8 @@ func _ready() -> void:
     for panel in [_help_panel, _loadout_panel, _ach_panel]:
         (panel as Control).visibility_changed.connect(_sync_cards)
     _sync_cards()
+    GameState.ui_motion_changed.connect(_sync_motion)
+    _sync_motion(GameState.ui_reduced_motion)
     _play_entrance()
 
 
@@ -142,6 +146,14 @@ func _ready() -> void:
 ## 进场：整页从黑里按块浮出来。
 ## **只动不透明度**——位置尺寸一个字不动，所以 audit 的四条判据、
 ## 「左缘对齐 84」「同宽」这些契约全都量不到变化，也不会因为动画中途被量而翻脸。
+func _sync_motion(reduced: bool) -> void:
+    if reduced:
+        Motion.settle(self)
+        _tip_timer.stop()
+    elif _tip_timer.is_stopped():
+        _tip_timer.start()
+
+
 func _play_entrance() -> void:
     var blocks: Array[Control] = []
     for child in _root.get_children():
@@ -157,6 +169,7 @@ func _play_entrance() -> void:
         tw.tween_interval(0.045 * float(i))
         tw.tween_property(c, "modulate:a", 1.0, 0.30) \
             .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+        Motion.track(self, tw)
 
 
 ## 悬停高亮淡入：主题里的 hover 是「啪」地换一块底色，这里给每颗按钮一份自己的
@@ -173,7 +186,8 @@ func _hover_fade(b: Button) -> void:
         sb.bg_color.a = 0.0
         var tw := create_tween()
         tw.tween_property(sb, "bg_color:a", target, 0.12) \
-            .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT))
+            .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+        Motion.track(self, tw))
 
 
 # ============================================================
@@ -487,7 +501,8 @@ func _build_footer() -> void:
     _hide_on_modal.append(_tip_label)
     var timer := Timer.new()
     timer.wait_time = 7.5
-    timer.autostart = true
+    timer.autostart = not GameState.ui_reduced_motion
+    _tip_timer = timer
     timer.timeout.connect(_next_tip)
     add_child(timer)
 
@@ -555,13 +570,14 @@ func _sync_cards() -> void:
 
 
 func _next_tip() -> void:
-    if _tip_label == null or not is_instance_valid(_tip_label):
+    if GameState.ui_reduced_motion or _tip_label == null or not is_instance_valid(_tip_label):
         return
     _tip_idx = (_tip_idx + 1) % TIPS.size()
     var tw := create_tween()
     tw.tween_property(_tip_label, "modulate:a", 0.0, 0.25)
     tw.tween_callback(func() -> void: _tip_label.text = String(TIPS[_tip_idx]))
     tw.tween_property(_tip_label, "modulate:a", 1.0, 0.35)
+    Motion.track(self, tw)
 
 
 # ============================================================

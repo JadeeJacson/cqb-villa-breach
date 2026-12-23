@@ -5,6 +5,7 @@ extends CanvasLayer
 ## 排版：字号与颜色只从 ui_kit 取；居中的标题走 `Ui.label_c`（pos 传的是**中心**）。
 
 const Ui := preload("res://scripts/ui/ui_kit.gd")
+const Motion := preload("res://scripts/ui/ui_motion.gd")
 ## 画质与性能面板（与主菜单共用同一份实现）
 const GraphicsPanel = preload("res://scripts/ui/graphics_panel.gd")
 
@@ -217,6 +218,12 @@ func _ready() -> void:
         if not visible and _graphics_panel != null:
             _graphics_panel.close_panel())
     visibility_changed.connect(_play_open)
+    GameState.ui_motion_changed.connect(_sync_motion)
+
+
+func _sync_motion(reduced: bool) -> void:
+    if reduced:
+        Motion.settle(self)
 
 
 ## 打开时整页淡入 0.16s：暂停那一下从游戏画面里"浮"出来，而不是啪地盖上去。
@@ -228,6 +235,7 @@ func _play_open() -> void:
     var tw := create_tween()
     tw.tween_property(_root, "modulate:a", 1.0, 0.16) \
         .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+    Motion.track(self, tw)
 
 
 ## 悬停高亮淡入：主题里的 hover 是「啪」地换一块底色，这里给每颗按钮一份自己的
@@ -244,7 +252,8 @@ func _hover_fade(b: Button) -> void:
         sb.bg_color.a = 0.0
         var tw := create_tween()
         tw.tween_property(sb, "bg_color:a", target, 0.12) \
-            .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT))
+            .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+        Motion.track(self, tw))
 
 
 ## pos 传的是**中心**（旧写法 `pos - (200,0)` 配 400 宽等价，现在换成 label_c 好让 audit 量得到）

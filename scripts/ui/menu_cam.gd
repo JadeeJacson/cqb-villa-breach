@@ -45,7 +45,7 @@ func setup(root: Node3D, map_key: String) -> void:
         _apply_orbit()
     else:
         _apply()
-    if not GameState.menu_background_motion:
+    if not GameState.menu_motion_enabled():
         _hold_still()
 
 
@@ -68,7 +68,7 @@ func _apply_orbit() -> void:
 func _process(delta: float) -> void:
     if cam == null:
         return
-    if not GameState.menu_background_motion:
+    if not GameState.menu_motion_enabled():
         _hold_still()
         return
     if _fallback:

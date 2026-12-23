@@ -11,6 +11,7 @@ extends CanvasLayer
 ##   * 分六页（按分组），一页最多九行，不用滚动条：滚动容器会裁字，审计的口径要另算。
 
 const Ui := preload("res://scripts/ui/ui_kit.gd")
+const Motion := preload("res://scripts/ui/ui_motion.gd")
 const Keyboard := preload("res://scripts/ui/graphics_focus.gd")
 const Gfx := preload("res://scripts/core/graphics_settings.gd")
 
@@ -76,6 +77,7 @@ func _ready() -> void:
 	_build_hint()
 	_build_rows()
 	_build_footer()
+	GameState.ui_motion_changed.connect(_sync_motion)
 
 
 func _build_title() -> void:
@@ -175,7 +177,7 @@ func _build_footer() -> void:
 	_refresh_menu_background()
 
 	var reset := Ui.button(foot, "恢复默认", Ui.S_BODY)
-	reset.tooltip_text = "只恢复画质预设；保留行走与菜单镜头偏好。"
+	reset.tooltip_text = "只恢复画质预设；保留行走、菜单镜头与减少界面动效偏好。"
 	reset.name = "B:恢复默认"
 	reset.custom_minimum_size = Vector2(130.0, 36.0)
 	reset.pressed.connect(func() -> void:
@@ -212,6 +214,14 @@ func open_panel() -> void:
 	var tw := create_tween()
 	tw.tween_property(_root, "modulate:a", 1.0, 0.14) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	Motion.track(self, tw)
+
+
+func _sync_motion(reduced: bool) -> void:
+	if reduced:
+		Motion.settle(self)
+	if visible:
+		refresh()
 
 
 func close_panel() -> void:
@@ -236,7 +246,9 @@ func _refresh_walk_bob() -> void:
 
 
 func _refresh_menu_background() -> void:
-	_menu_background.text = "菜单背景：" + ("动态" if GameState.menu_background_motion else "静止")
+	_menu_background.text = "菜单背景：" + ("动态" if GameState.menu_motion_enabled() else "静止")
+	_menu_background.disabled = GameState.ui_reduced_motion
+	_menu_background.tooltip_text = "减少界面动效已暂停背景镜头；关闭后恢复你原有的动态/静止偏好。" if GameState.ui_reduced_motion else "保留当前主菜单场景，停止慢推镜头和压黑转场。不影响游戏内画面。"
 
 
 func refresh() -> void:
@@ -354,6 +366,34 @@ func _rebuild_rows() -> void:
 			)
 			ob.mouse_entered.connect(func() -> void: _show_hint(hint))
 			row.add_child(ob)
+	if _active_group == "display":
+		_add_motion_row()
+
+
+## Personal comfort does not belong to the graphics preset schema. Keep its
+## control in the display section and in the existing keyboard focus grid.
+func _add_motion_row() -> void:
+	var row := HBoxContainer.new()
+	row.name = "行-ui_reduced_motion"
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.custom_minimum_size = Vector2(0.0, 32.0)
+	row.add_theme_constant_override("separation", 12)
+	_rows.add_child(row)
+	var label := Label.new()
+	label.name = "L:减少界面动效"
+	label.text = "减少界面动效（辅助选项）"
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Ui.ink(label, Ui.S_BODY, Ui.INK)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.custom_minimum_size = Vector2(320.0, 26.0)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(label)
+	var control := Ui.button(row, "减少" if GameState.ui_reduced_motion else "标准", Ui.S_BODY)
+	control.name = "UiReducedMotion"
+	control.custom_minimum_size = Vector2(CTRL_W, 28.0)
+	control.tooltip_text = "暂停菜单镜头、提示切换与加载装饰动画；界面立即呈现。不改变游戏内视点或画质。"
+	control.pressed.connect(GameState.toggle_ui_motion)
+	control.mouse_entered.connect(func() -> void: _show_hint(control.tooltip_text))
 
 
 func _focus_hint(button: BaseButton) -> void:

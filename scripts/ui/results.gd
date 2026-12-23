@@ -10,6 +10,7 @@ extends CanvasLayer
 ## 统计是真正的两列表格（旧版用空格堆，中文字宽不等，一列对不齐）。
 
 const Ui := preload("res://scripts/ui/ui_kit.gd")
+const Motion := preload("res://scripts/ui/ui_motion.gd")
 ## 行动表：结算那句收尾台词按「图 × 玩法 × 结果」从这儿取（新脚本不进全局类表，只能 preload）
 const Scenarios = preload("res://scripts/world/scenarios.gd")
 
@@ -38,6 +39,7 @@ var _rank_rule: ColorRect      # 评级上面那截标线（纯装饰，随评�
 
 func _ready() -> void:
     layer = 30
+    GameState.ui_motion_changed.connect(_sync_motion)
     _root = Control.new()
     _root.set_anchors_preset(Control.PRESET_FULL_RECT)
     _root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -290,6 +292,11 @@ func show_result(result: Dictionary) -> void:
 ## 评级「盖章」：那截标线从宽收窄 + 字母淡入。动的是装饰线与 modulate，
 ## 不碰评级 Label 的 scale / position —— audit 量的几何一格不变。
 ## Tween 设成「暂停也走」：结算时树若处于暂停，不能让字母卡在透明里。
+func _sync_motion(reduced: bool) -> void:
+    if reduced:
+        Motion.settle(self)
+
+
 func _stamp_rank() -> void:
     _rank.modulate.a = 0.0
     _rank_rule.pivot_offset = _rank_rule.size * 0.5
@@ -298,6 +305,7 @@ func _stamp_rank() -> void:
     tw.tween_property(_rank_rule, "scale", Vector2.ONE, 0.28) \
         .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
     tw.tween_property(_rank, "modulate:a", 1.0, 0.22)
+    Motion.track(self, tw)
 
 
 ## 账目逐行淡入：整段 ≤ 0.3s 排完，不拖玩家手速（按 R 随时重开）。
@@ -314,6 +322,7 @@ func _reveal(items: Array, base_delay: float) -> void:
         var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
         tw.tween_interval(base_delay + step * float(i))
         tw.tween_property(c, "modulate:a", 1.0, 0.12)
+        Motion.track(self, tw)
 
 
 ## 收尾台词的取法与判档：与 objective_director.debrief() 同一套 key，

@@ -79,6 +79,7 @@ SPECS = {
     "prop_normals": ("visuals/test_prop_normal_channel.gd", 45, 64, r"(?m)^\[PROP-NORMAL-CHANNEL\] checks=(\d+) failed=(\d+)$"),
     "prop_cache": ("visuals/test_prop_cache_integrity.gd", 30, 18, r"(?m)^\[PROP-CACHE\] checks=(\d+) failed=(\d+)$"),
     "curtain_breeze": ("visuals/test_curtain_breeze.tscn", 60, 120, r"(?m)^\[CURTAIN-BREEZE\] checks=(\d+) failed=(\d+)$"),
+    "interface_motion": ("ui/test_interface_motion.tscn", 80, 36, r"(?m)^\[INTERFACE-MOTION\] checks=(\d+) failed=(\d+)$"),
     "graphics_keyboard": ("ui/test_graphics_keyboard.tscn", 65, 27, r"(?m)^\[GRAPHICS-KEYBOARD\] checks=(\d+) failed=(\d+)$"),
     "menu_background": ("ui/test_menu_background.tscn", 45, 23, r"(?m)^\[MENU-BACKGROUND\] checks=(\d+) failed=(\d+)$"),
     "cafe_print_map": ("mall_reset/cafe_print_map.tscn", 90, 4, r"(?m)^\[MALL-CAFE-MAP\] checks=(\d+) failed=(\d+)$"),
@@ -90,7 +91,7 @@ SPECS = {
     "character_fabric": ("visuals/test_character_fabric.gd", 30, 15, r"(?m)^\[CHARACTER-FABRIC\] checks=(\d+) failed=(\d+)$"),
     "tv_timeline": ("props/test_tv_timeline.gd", 45, 19, r"(?m)^\[TV-TIMELINE\] checks=(\d+) failed=(\d+)$"),
     "clock_motion": ("props/test_clock_motion.gd", 30, 12, r"(?m)^\[CLOCK-MOTION\] checks=(\d+) failed=(\d+)$"),
-    "loading_gate": ("ui/test_loading_gate.gd", 30, 17, r"(?m)^\[LOADING-GATE\] checks=(\d+) failed=(\d+)$"),
+    "loading_gate": ("ui/test_loading_gate.gd", 40, 26, r"(?m)^\[LOADING-GATE\] checks=(\d+) failed=(\d+)$"),
     "program_guide": ("horror/program_guide.tscn", 30, 13, r"\[PROGRAM-GUIDE\] checks=(\d+) failed=(\d+)"),
     "launch_state": ("verify_launch_state.tscn", 45, 100, r"\[LAUNCH-STATE\] checks=(\d+) failed=(\d+)"),
     "mission_launch": ("verify_mission_launch.gd", 30, 57, r"\[MISSION-LAUNCH\] checks=(\d+) failed=(\d+)"),
@@ -435,7 +436,7 @@ def main() -> int:
         target, budget, _, _ = SPECS[name]
         switches = ["--script"] if target.endswith(".gd") else []
         suite_args = [*switches, f"res://tests/{target}"]
-        if name == "loading_gate":
+        if name in {"loading_gate", "interface_motion"}:
             # 用模拟帧时间复现渐入/最短显示/淡出，不能把无界 headless 帧率当 60 Hz。
             suite_args = ["--fixed-fps", "60", *suite_args]
         expected_maps = None

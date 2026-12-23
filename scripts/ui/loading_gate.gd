@@ -57,6 +57,8 @@ func _ready() -> void:
     # 用户数据目录（%APPDATA%\Godot\app_userdata\「config/name」\），改了生涯存档就成孤儿。
     get_window().title = Ui.GAME_TITLE_FULL
     _build()
+    GameState.ui_motion_changed.connect(_sync_motion)
+    _sync_motion(GameState.ui_reduced_motion)
 
 
 # ============================================================
@@ -80,10 +82,13 @@ func _begin_from(scene_id: int, title: String, sub: String) -> void:
     _finishing = false
     _begin_age = 0.0
     _anim_t = 0.0
+    _reticle.rotation_degrees = 0.0
+    _sweep.position.x = _bar_bg.position.x
     _scene_id_at_begin = scene_id
     _root.modulate.a = 1.0
     _content.modulate.a = 0.0
     _open_left = OPEN_FADE
+    _sync_motion(GameState.ui_reduced_motion)
     _root.mouse_filter = Control.MOUSE_FILTER_STOP     # 加载期间吞掉点击，别漏到旧界面上
     visible = true
     set_process(true)
@@ -112,6 +117,8 @@ func finish() -> void:
     _finishing = true
     _held = false
     _fade_left = FADE
+    if GameState.ui_reduced_motion:
+        _close_now()
 
 
 ## SceneTree 接单后才遮住旧界面。换景当帧就可能卸载旧场景，先记它的 ID。
@@ -138,19 +145,33 @@ func reload(title := "") -> Error:
 #  帧驱动
 # ============================================================
 
+func _close_now() -> void:
+    visible = false
+    set_process(false)
+    _finishing = false
+    _root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func _sync_motion(reduced: bool) -> void:
+    _bar_bg.visible = not reduced
+    _sweep.visible = not reduced
+    if reduced:
+        if _finishing:
+            _close_now()
+        _content.modulate.a = 1.0
+        _open_left = 0.0
+        _reticle.rotation_degrees = 0.0
+
+
 func _process(delta: float) -> void:
     if not visible:
         return
-    _anim_t += delta
 
     if _finishing:
         _fade_left -= delta
         _root.modulate.a = clampf(_fade_left / FADE, 0.0, 1.0)
         if _fade_left <= 0.0:
-            visible = false
-            set_process(false)
-            _finishing = false
-            _root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            _close_now()
         return
 
     _begin_age += delta
@@ -159,11 +180,13 @@ func _process(delta: float) -> void:
         return
 
     # 简易动画三件：开门内容淡入 + 四臂准星慢转 + 进度段来回扫
-    if _open_left > 0.0:
-        _open_left = maxf(0.0, _open_left - delta)
-        _content.modulate.a = 1.0 - _open_left / OPEN_FADE
-    _reticle.rotation_degrees = _anim_t * 42.0
-    _sweep.position.x = _bar_bg.position.x + absf(sin(_anim_t * 1.7)) * (BAR_W - SWEEP_W)
+    if not GameState.ui_reduced_motion:
+        _anim_t += delta
+        if _open_left > 0.0:
+            _open_left = maxf(0.0, _open_left - delta)
+            _content.modulate.a = 1.0 - _open_left / OPEN_FADE
+        _reticle.rotation_degrees = _anim_t * 42.0
+        _sweep.position.x = _bar_bg.position.x + absf(sin(_anim_t * 1.7)) * (BAR_W - SWEEP_W)
 
     # 自动收：门开着、没被 hold、current_scene 已换人 → 新场景已在画面上了
     if not _held and _begin_age >= MIN_SHOW:
