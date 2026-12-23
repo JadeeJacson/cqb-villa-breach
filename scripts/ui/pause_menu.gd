@@ -37,6 +37,7 @@ var _blood_btn: Button
 var _feel_btn: Button
 var _hurt_btn: Button
 ## 画质与性能面板：自带的 CanvasLayer（layer 50），压在暂停菜单之上
+var _graphics_entry: Button
 var _graphics_panel: CanvasLayer
 
 
@@ -175,9 +176,10 @@ func _ready() -> void:
     add_child(nvg_panel)
     # 底行两个入口：左边夜视设置，右边画质与性能（各 240 宽，430/850 两个中心不打架）。
     _mk_btn(root, "夜视设置", Vector2(430, 660), func() -> void: nvg_panel.visible = true)
-    _mk_btn(root, "画质与性能", Vector2(850, 660), func() -> void:
+    _graphics_entry = _mk_btn(root, "画质与性能", Vector2(850, 660), func() -> void:
         if _graphics_panel != null:
             _graphics_panel.open_panel())
+    GraphicsPanel.Keyboard.enable(_graphics_entry)
     var nvg_bg := ColorRect.new()
     nvg_bg.color = Color(0.02, 0.03, 0.025, 0.98)
     nvg_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -390,6 +392,16 @@ func _refresh_bind_texts() -> void:
             b.text = "按 新 键 ..."
         else:
             b.text = _current_key_str(action_name)
+
+
+func _input(event: InputEvent) -> void:
+    if not GraphicsPanel.Keyboard.is_navigation_tab(event):
+        return
+    if not visible or _graphics_panel == null or _graphics_panel.visible or _awaiting_action != "":
+        return
+    if (_bind_panel != null and _bind_panel.visible) or (has_node("NightVisionSettings") and get_node("NightVisionSettings").visible):
+        return
+    GraphicsPanel.Keyboard.start_from_tab(_graphics_entry)
 
 
 func _unhandled_input(event: InputEvent) -> void:

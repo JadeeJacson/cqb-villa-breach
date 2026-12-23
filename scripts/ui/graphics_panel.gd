@@ -11,6 +11,7 @@ extends CanvasLayer
 ##   * 分六页（按分组），一页最多九行，不用滚动条：滚动容器会裁字，审计的口径要另算。
 
 const Ui := preload("res://scripts/ui/ui_kit.gd")
+const Keyboard := preload("res://scripts/ui/graphics_focus.gd")
 const Gfx := preload("res://scripts/core/graphics_settings.gd")
 
 const PANEL_X := 70.0
@@ -19,11 +20,14 @@ const PANEL_W := 1140.0
 const PANEL_H := 672.0
 const CX := 640.0
 const CTRL_W := 240.0
+const KEYBOARD_HINT := "Tab / Shift+Tab 切换，回车选择，Esc 关闭。聚焦或悬停设置项可查看说明。"
 
 var _content: VBoxContainer
 var _root: Control
 var _preset_row: HBoxContainer
 var _tab_row: HBoxContainer
+var _footer: HBoxContainer
+var _return_focus: Control
 var _rows: VBoxContainer
 var _hint: Label
 var _status: Label
@@ -121,7 +125,7 @@ func _build_tabs() -> void:
 
 
 func _build_hint() -> void:
-	_hint = Ui.label(_content, "把鼠标移到任意一项上，这里会写它的作用。",
+	_hint = Ui.label(_content, KEYBOARD_HINT,
 		Ui.S_TINY, Ui.MUTED, Vector2(0.0, 0.0), Vector2(1088.0, 20.0))
 	_hint.name = "L:设置说明"
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -139,6 +143,7 @@ func _build_rows() -> void:
 
 func _build_footer() -> void:
 	var foot := HBoxContainer.new()
+	_footer = foot
 	foot.name = "底栏"
 	foot.add_theme_constant_override("separation", 8)
 	foot.custom_minimum_size = Vector2(0.0, 40.0)
@@ -187,8 +192,21 @@ func _build_footer() -> void:
 # ============================================================
 
 func open_panel() -> void:
+	if not visible:
+		_return_focus = get_viewport().gui_get_focus_owner()
 	visible = true
 	refresh()
+	# Receiving focus must not activate a different graphics preset.
+	for i in Gfx.PRESETS.size():
+		if String(Gfx.PRESETS[i]["id"]) == Gfx.preset_id:
+			_preset_buttons[i].grab_focus()
+			break
+	var owner := get_viewport().gui_get_focus_owner()
+	if owner == null or not _root.is_ancestor_of(owner):
+		for i in Gfx.GROUPS.size():
+			if String(Gfx.GROUPS[i]["id"]) == _active_group:
+				_tab_buttons[i].grab_focus()
+				break
 	# 打开时整页淡入 0.14s（只动不透明度，控件几何一格不变）。
 	_root.modulate.a = 0.0
 	var tw := create_tween()
@@ -197,7 +215,12 @@ func open_panel() -> void:
 
 
 func close_panel() -> void:
+	if not visible:
+		return
 	visible = false
+	if is_instance_valid(_return_focus) and _return_focus.is_inside_tree() and _return_focus.is_visible_in_tree() and _return_focus.focus_mode != Control.FOCUS_NONE:
+		_return_focus.grab_focus()
+	_return_focus = null
 
 
 func toggle_panel() -> void:
@@ -217,12 +240,29 @@ func _refresh_menu_background() -> void:
 
 
 func refresh() -> void:
+	var owner := get_viewport().gui_get_focus_owner()
+	var keep: StringName = owner.name if owner != null and _rows.is_ancestor_of(owner) else &""
 	_refresh_walk_bob()
 	_refresh_menu_background()
 	for i in Gfx.GROUPS.size():
 		_paint_tab_button(_tab_buttons[i], String(Gfx.GROUPS[i]["id"]) == _active_group)
 	_rebuild_rows()
 	_refresh_status()
+	Keyboard.rebuild(_preset_row, _tab_row, _rows, _footer)
+	for control in _content.find_children("*", "BaseButton", true, false):
+		var button := control as BaseButton
+		var callback := _focus_hint.bind(button)
+		if not button.disabled and not button.focus_entered.is_connected(callback):
+			button.focus_entered.connect(callback)
+	if visible and keep != &"":
+		var replacement := _rows.find_child(String(keep), true, false) as Control
+		if replacement != null:
+			replacement.grab_focus()
+		else:
+			for i in Gfx.GROUPS.size():
+				if String(Gfx.GROUPS[i]["id"]) == _active_group:
+					_tab_buttons[i].grab_focus()
+					break
 
 
 func _paint_preset_button(b: Button, active: bool) -> void:
@@ -288,7 +328,6 @@ func _rebuild_rows() -> void:
 		if kind == "bool":
 			var cb := CheckButton.new()
 			cb.name = "C:" + key
-			cb.focus_mode = Control.FOCUS_NONE
 			cb.button_pressed = bool(Gfx.value_of(key, false))
 			cb.text = "开" if cb.button_pressed else "关"
 			cb.custom_minimum_size = Vector2(CTRL_W, 28.0)
@@ -303,7 +342,6 @@ func _rebuild_rows() -> void:
 		else:
 			var ob := OptionButton.new()
 			ob.name = "C:" + key
-			ob.focus_mode = Control.FOCUS_NONE
 			var options: Array = entry.get("options", [])
 			for i in options.size():
 				ob.add_item(String(options[i]), i)
@@ -316,6 +354,10 @@ func _rebuild_rows() -> void:
 			)
 			ob.mouse_entered.connect(func() -> void: _show_hint(hint))
 			row.add_child(ob)
+
+
+func _focus_hint(button: BaseButton) -> void:
+	_show_hint(button.tooltip_text if not button.tooltip_text.is_empty() else KEYBOARD_HINT)
 
 
 func _show_hint(text: String) -> void:

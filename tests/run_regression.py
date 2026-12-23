@@ -77,6 +77,7 @@ SPECS = {
     "prop_normals": ("visuals/test_prop_normal_channel.gd", 45, 64, r"(?m)^\[PROP-NORMAL-CHANNEL\] checks=(\d+) failed=(\d+)$"),
     "prop_cache": ("visuals/test_prop_cache_integrity.gd", 30, 18, r"(?m)^\[PROP-CACHE\] checks=(\d+) failed=(\d+)$"),
     "curtain_breeze": ("visuals/test_curtain_breeze.tscn", 60, 120, r"(?m)^\[CURTAIN-BREEZE\] checks=(\d+) failed=(\d+)$"),
+    "graphics_keyboard": ("ui/test_graphics_keyboard.tscn", 65, 27, r"(?m)^\[GRAPHICS-KEYBOARD\] checks=(\d+) failed=(\d+)$"),
     "menu_background": ("ui/test_menu_background.tscn", 45, 23, r"(?m)^\[MENU-BACKGROUND\] checks=(\d+) failed=(\d+)$"),
     "cafe_print_map": ("mall_reset/cafe_print_map.tscn", 90, 4, r"(?m)^\[MALL-CAFE-MAP\] checks=(\d+) failed=(\d+)$"),
     "cafe_print": ("mall_reset/cafe_print.gd", 60, 51, r"(?m)^\[CAFE-PRINT\] checks=(\d+) failed=(\d+)$"),

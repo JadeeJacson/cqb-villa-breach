@@ -68,6 +68,7 @@ var _help_panel: Control
 var _loadout_panel: Control
 var _ach_panel: Control
 ## 画质与性能面板：自带的 CanvasLayer，压在菜单之上（layer 50）
+var _graphics_entry: Button
 var _graphics_panel: CanvasLayer
 var _tdm_panel: CanvasLayer
 var _ach_rt: RichTextLabel
@@ -441,9 +442,10 @@ func _build_links() -> void:
         _refresh_achievements()
         _ach_panel.visible = true)
     _link(row, "已保存回放", func() -> void: replay_library_requested.emit())
-    _link(row, "画质与性能", func() -> void:
+    _graphics_entry = _link(row, "画质与性能", func() -> void:
         if _graphics_panel != null:
             _graphics_panel.open_panel())
+    GraphicsPanel.Keyboard.enable(_graphics_entry)
     _link(row, "退出", func() -> void: quit_requested.emit())
 
 
@@ -522,6 +524,16 @@ func _step_select(which: int, step: int) -> void:
             GameState.level_variant = posmod(GameState.level_variant + step, GameState.variant_count())
     GameState.save_settings()
     _refresh_loadout()
+
+
+func _input(event: InputEvent) -> void:
+    if not GraphicsPanel.Keyboard.is_navigation_tab(event):
+        return
+    if not visible or _graphics_panel == null or _graphics_panel.visible:
+        return
+    if (_tdm_panel != null and _tdm_panel.visible) or (_help_panel != null and _help_panel.visible) or (_loadout_panel != null and _loadout_panel.visible) or (_ach_panel != null and _ach_panel.visible):
+        return
+    GraphicsPanel.Keyboard.start_from_tab(_graphics_entry)
 
 
 func _refresh_select() -> void:
