@@ -91,7 +91,7 @@ func _run()->void:
     hits=Tex.disk_hits;saves=Tex.disk_saves
     result=Tex.leaf("broad",TONE,SEED,SIZE)
     _ok(_same(result,leaf,["albedo","normal"],SIZE) and Tex.disk_hits==hits+1 and Tex.disk_saves==saves,"valid two-role foliage bundle is reused")
-    for pair in [["tv|news|1|%d"%SIZE,channel],["plate2|CAFE|%s|%s|%d|1"%[Color.WHITE.to_html(),TONE.to_html(),SIZE],plate]]:
+    for pair in [["tv|news|1|%d"%SIZE,channel],["plate3|CAFE|%s|%s|%d|1"%[Color.WHITE.to_html(),TONE.to_html(),SIZE],plate]]:
         ResourceSaver.save(pair[1].albedo,Tex._path(pair[0],"albedo"))
     hits=Tex.disk_hits;saves=Tex.disk_saves
     _ok(_same(Tex.tv_frame("news",1,SIZE),channel,["albedo"],SIZE),"single-role screen frame unchanged")

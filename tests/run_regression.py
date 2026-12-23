@@ -70,6 +70,7 @@ SPECS = {
     "tactical_replay": ("villa_round2/verify_tactical_replay.tscn", 180, 90, r"\[TACTICAL-REPLAY-DONE\] checks=(\d+) failures=(\d+)"),
     "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE (res://[^\r\n]+) -> OK$"),
+    "plate_legibility": ("visuals/test_plate_legibility.gd", 100, 33, r"(?m)^\[PLATE-LEGIBILITY\] checks=(\d+) failed=(\d+)$"),
     "leaf_silhouette": ("visuals/test_leaf_silhouette.gd", 45, 23, r"(?m)^\[LEAF-SILHOUETTE\] checks=(\d+) failed=(\d+)$"),
     "neutral_skin": ("visuals/test_neutral_skin.gd", 45, 15, r"(?m)^\[NEUTRAL-SKIN\] checks=(\d+) failed=(\d+)$"),
     "neutral_brow": ("visuals/test_neutral_brow_fit.gd", 45, 12, r"(?m)^\[NEUTRAL-BROW\] checks=(\d+) failed=(\d+)$"),

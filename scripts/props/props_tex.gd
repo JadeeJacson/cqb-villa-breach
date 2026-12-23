@@ -1869,48 +1869,52 @@ const DIGIT_5X7 := {
 
 
 static func plate(text: String, bg: Color, fg: Color, size: int = S_PETITE,
-        frame: bool = true) -> Dictionary:
-    # 键前缀从 "plate|" 改成 "plate2|"：这次修的是**字形上下颠倒**（gy 少翻一次），
-    # 内容变了但键没变的话，磁盘上那张旧图会被当命中端回来 —— 只改一个生成器时
-    # 给它换前缀比整体升 CACHE_VERSION 便宜（整套重算要几分钟，只重算号牌是毫秒级）。
-    var key := "plate2|%s|%s|%s|%d|%d" % [text, bg.to_html(), fg.to_html(), size,
+        frame: bool = true, face_aspect: float = 0.0) -> Dictionary:
+    # 只有号牌换缓存版本；带实体尺寸的牌各自保留正确字宽。
+    var aspect := snappedf(maxf(0.0, face_aspect), 0.0001)
+    var key := "plate3|%s|%s|%s|%d|%d" % [text, bg.to_html(), fg.to_html(), size,
         1 if frame else 0]
+    if aspect > 0.0:
+        key += "|%.4f" % aspect
     var hit := _cached(key, size, ["albedo"])
     if not hit.is_empty():
         return hit
     var px := _alloc(size, 1.0)
     var chars := text.to_upper()
-    var cw := maxi(chars.length(), 1)
-    var slot := 1.0 / float(cw)
+    var cells := maxi(1, chars.length() * 6 - 1)
+    # 一列字距；两端不带多余空列。按 texel 中心采样，不让边框吃掉笔画。
+    var lines: Array[String] = ["", "", "", "", "", "", ""]
+    for i in chars.length():
+        var rows: Array = DIGIT_5X7.get(chars[i], DIGIT_5X7[" "])
+        for r in 7:
+            if i != 0:
+                lines[r] += "0"
+            lines[r] += String(rows[r])
+    var dot_u := 0.84 / float(cells)
+    var dot_v := 0.80 / 7.0
+    if aspect > 0.0:
+        # 贴图是正方形，实体标牌不是：点在世界空间应为正方形。
+        dot_u = minf(dot_u, dot_v / aspect)
+        dot_v = dot_u * aspect
+    var left := (1.0 - dot_u * cells) * 0.5
+    var top := (1.0 - dot_v * 7) * 0.5
     for y in size:
-        var v := float(y) / float(size)
+        var v := (float(y) + 0.5) / float(size)
+        var gy := floori((v - top) / dot_v)
+        # 竖 quad 的 UV 第 0 行在上；保持字形朝上。
+        var row := lines[gy] if gy >= 0 and gy < 7 else ""
         for x in size:
-            var u := float(x) / float(size)
+            var u := (float(x) + 0.5) / float(size)
             var col := bg
             if frame:
-                # 双层边：外深内浅，号牌立刻像"做了个框"而不是一块色板
-                var e := minf(minf(u, 1.0 - u), minf(v, 1.0 - v))
-                if e < 0.035:
+                var edge := minf(minf(u, 1.0 - u), minf(v, 1.0 - v))
+                if edge < 0.035:
                     col = fg.darkened(0.55)
-                elif e < 0.055:
+                elif edge < 0.055:
                     col = bg.lightened(0.18)
-            var t := u * 0.88 + 0.06
-            var ty := v * 0.86 + 0.07
-            var ci := clampi(int(t / slot), 0, cw - 1)
-            var ch := String(chars[ci])
-            var lx := (t - float(ci) * slot) / slot
-            var ly := (ty - 0.06) / 0.88
-            if lx >= 0.06 and lx <= 0.94 and ly >= 0.0 and ly <= 1.0:
-                var rows: Array = DIGIT_5X7.get(ch, DIGIT_5X7[" "])
-                var gx := int(lx * 5.0)
-                # ly 是"从贴图第 0 行往下"的比例，而竖 quad 的第 0 行就在**网格顶部**
-                # （见 tests/probe_uv_dir.gd）。所以字形自己的第 0 行（顶）要落在 ly=0，
-                # 不能写成 (1.0 - ly) —— 那样每个字都是上下颠倒的：W 变 M、N 变 И、2 变 S。
-                # 这个错在截图里才看得出来：墨量/左右重心两条判据都抓不住它。
-                var gy := int(ly * 7.0)
-                if gy >= 0 and gy < 7 and gx >= 0 and gx < 5:
-                    if String(rows[gy])[gx] == "1":
-                        col = fg
+            var gx := floori((u - left) / dot_u)
+            if gx >= 0 and gx < row.length() and row[gx] == "1":
+                col = fg
             _put(px, size, x, y, col.r, col.g, col.b)
     var out := {"albedo": make_tex(px, size, true)}
     _store(key, out)

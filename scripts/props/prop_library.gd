@@ -106,7 +106,7 @@ static func _loose_books(out: Node3D, span: float, base_y: float, z: float,
 static func _plate_quad(w: float, h: float, text: String, bg: Color, fg: Color,
         size: int = 128) -> MeshInstance3D:
     return G.node(G.mesh_quad(w, h, true), M.surface("plate", {
-        "text": text, "color": bg, "accent": fg, "size": size}))
+        "text": text, "color": bg, "accent": fg, "size": size, "face_aspect": w / h}))
 
 
 # ============================================================

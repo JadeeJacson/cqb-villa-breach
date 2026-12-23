@@ -231,7 +231,7 @@ static func surface(kind: String, p: Dictionary = {}) -> StandardMaterial3D:
             maps = Base.plate(String(p.get("text", "000")),
                 p.get("color", Color(0.14, 0.24, 0.44)),
                 p.get("accent", Color(0.92, 0.92, 0.90)), _size(p, Base.S_PETITE),
-                bool(p.get("frame", true)))
+                bool(p.get("frame", true)), float(p.get("face_aspect", 0.0)))
             m.albedo_texture = maps["albedo"]
             m.albedo_texture_force_srgb = true
             m.roughness = 0.35
