@@ -11,6 +11,7 @@ const MANIFEST := DIRECTORY + "manifest.json"
 # are cut from a single slab; floors, stairs and garden stone retain their grout.
 const SLAB_SURFACES := [&"coffee_table__VL_Stone", &"side_table__VL_Stone", &"sideboard__VL_Stone"]
 const SLAB_MATERIAL := "res://assets/environment/villa_honed_stone/honed_slab.tres"
+const PLATE_GLAZE := "res://assets/environment/villa_tableware/shoreline_glaze.tres"
 const BOUNDS_TOLERANCE := .002
 
 static func _fail(message: String) -> Dictionary:
@@ -134,6 +135,10 @@ static func _materials(scenes: Dictionary, bindings: Dictionary) -> Dictionary:
     if slab == null or slab.albedo_texture == null or slab.roughness_texture == null:
         return _fail("incomplete_furniture_stone_finish")
     shared[slab.resource_name] = slab
+    var glaze := load(PLATE_GLAZE) as StandardMaterial3D
+    if glaze == null or glaze.albedo_texture == null or glaze.roughness_texture == null:
+        return _fail("incomplete_dining_glaze")
+    shared[glaze.resource_name] = glaze
     return {"ok": true, "shared": shared, "catalogs": catalogs}
 
 ## The authored 3.65 x 3.90 m rug used metre-projected linen UVs (0.65m/tile).
@@ -180,6 +185,10 @@ static func _apply_materials(node: Node, shared: Dictionary, counts: Dictionary)
             var binding := old.resource_name
             if binding == "VL_Stone" and node.name in SLAB_SURFACES and shared.has("VL_HonedSlab"):
                 binding = "VL_HonedSlab"
+            # This authored import joins six plates into one surface. Other cream
+            # ceramic objects (cups and vases) keep their distinct original finish.
+            elif binding == "VL_Ceramic" and node.name == &"dining_props__VL_Ceramic" and shared.has("VL_ShorelineGlaze"):
+                binding = "VL_ShorelineGlaze"
             if shared.has(binding):
                 node.set_surface_override_material(i, shared[binding])
                 counts[binding] = int(counts.get(binding, 0)) + 1

@@ -64,3 +64,8 @@ docs/qa/**/*.import
 !assets/characters/v2/neutral_detail/neutral_iris_color.png.import
 !assets/characters/v2/neutral_detail/neutral_sclera_color.png
 !assets/characters/v2/neutral_detail/neutral_sclera_color.png.import
+# Original dining-set glaze artwork, not extracted third-party sidecars.
+!assets/environment/villa_tableware/shoreline_glaze.png
+!assets/environment/villa_tableware/shoreline_glaze.png.import
+!assets/environment/villa_tableware/shoreline_roughness.png
+!assets/environment/villa_tableware/shoreline_roughness.png.import
