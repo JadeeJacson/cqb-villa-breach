@@ -9,7 +9,7 @@
   "binary_source_versioning": "not_yet_configured; generated source rebuildable; hand-edited files not overwritten",
   "source_sha256": {
     "data/levels/villa_living_wing.json": "6235c136ad6bc1d77e861ca1203b017b619f03ac14b4b694de826c0caf698c02",
-    "tools/art/build_villa_living.py": "697004edb19715c320b8cdff44011407937029287db868a6e62a74482dbe14b8",
+    "tools/art/build_villa_living.py": "f6bbe685d0ed98ffdce1fe6990b0dd8a06196bd36e9507bf313db9a225d210f4",
     "tools/art/prepare_villa_textures.py": "d6809c95e876b0c1f6ed3b88efbf140c3dc05c2c807368ff9989330790b98ff7",
     "tools/art/embed_gltf.py": "dc0fdeae5a21f090ff4caf2f15ef6666ddd4613f821b8c61c3688cb959925bfd",
     "data/art/villa_texture_sources.json": "da7113d2d7bd0f23da7d412400ac735cdc98e6e6fca33141c486e554bf828cc0",
@@ -37,7 +37,7 @@
       "id": "surfaces",
       "file": "surfaces.gltf",
       "type": "geometry",
-      "sha256": "97e6784bccc1f2edc2d616bde13fca777ebd49940eb00ffcc8f48c2dc275b807",
+      "sha256": "7840eeb0d0a18b420113fc9376981e96e0b9c0710541c82475c8aebd9cf018fc",
       "bytes": 13852,
       "meshes": 7,
       "nodes": 7,
@@ -758,5 +758,70 @@
     "per_cover_triangles_before": 588,
     "per_cover_triangles_after": 560,
     "tool": "tools/art/repair_villa_sofa_cushions.py"
+  },
+  "floor_top_chart_repair": {
+    "tool": "tools/art/repair_villa_floor_charts.py",
+    "tool_sha256": "43466073daedc6334ed71871d0442bf60ad4c67864221c435bed484fdb4920e8",
+    "from_sha256": "97e6784bccc1f2edc2d616bde13fca777ebd49940eb00ffcc8f48c2dc275b807",
+    "to_sha256": "7840eeb0d0a18b420113fc9376981e96e0b9c0710541c82475c8aebd9cf018fc",
+    "geometry_origin": "Original floor indices, positions, transforms and sides preserved. Only four top vertex UV/normal pairs per slab updated.",
+    "floors": {
+      "FloorLiving": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 0,
+        "anchor_xz": [
+          -4,
+          1
+        ]
+      },
+      "FloorEntry": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 0,
+        "anchor_xz": [
+          -2,
+          6.5
+        ]
+      },
+      "FloorDining": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 4,
+        "anchor_xz": [
+          -4,
+          1
+        ]
+      },
+      "FloorGallery": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 4,
+        "anchor_xz": [
+          -2,
+          6.5
+        ]
+      },
+      "FloorLower": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 4,
+        "anchor_xz": [
+          -2,
+          6.5
+        ]
+      },
+      "FloorUpper": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 4,
+        "anchor_xz": [
+          3,
+          -3.9
+        ]
+      },
+      "FloorUpperGallery": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 2,
+        "anchor_xz": [
+          3,
+          -3.9
+        ]
+      }
+    }
   }
 }

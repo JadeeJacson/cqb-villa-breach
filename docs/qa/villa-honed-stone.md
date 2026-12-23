@@ -20,3 +20,5 @@ blender -b -t 4 --python tools/art/render_villa_stone_review.py -- /tmp/stone-re
 - 离线检查烘焙重现、纹理首尾连续、颜色/粗糙度范围和长直边界。按每一整行或整列的平均颜色梯度比较，旧地砖两个方向的最强直线分别为中位数的 18.56 倍和 5.69 倍，新台面是 1.80 倍和 1.75 倍；不会把石头里正常的自然色差误当作接缝。
 - 比较图由 Godot 4.7.2 导出三个正式道具、实例材质和几何，再由固定摄影位置、灯光、随机种子的 Blender Cycles CPU 离线渲染。不是 Windows 或游戏实时截图。未改默认相机、渲染预设或玩法。
 - 依据：[Godot StandardMaterial3D（粗糙度与非金属材质）](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html)、[纹理导入与 mipmap](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_images.html)。纹理无需下载第三方素材。
+
+地面自身的后续修订：[七块真实地板的连续铺装与平面法线](villa-floor-charts.md)。仍不影响这里的独立石台面材质。

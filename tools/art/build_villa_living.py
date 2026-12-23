@@ -200,6 +200,35 @@ def uv_project(ob, metres):
             uv.data[i].uv = (co[axes[0]] / metres, co[axes[1]] / metres)
 
 
+# Each connected floor installation is laid as one continuous chart. Keep
+# the existing appearance of the living room, entry and upper gallery as
+# its phase reference; adjacent room pieces use those same origins.
+FLOOR_INSTALL_ORIGINS = {
+    'FloorLiving': (-4, 1), 'FloorDining': (-4, 1),
+    'FloorEntry': (-2, 6.5), 'FloorGallery': (-2, 6.5), 'FloorLower': (-2, 6.5),
+    'FloorUpperGallery': (3, -3.9), 'FloorUpper': (3, -3.9),
+}
+
+
+def floor_top_chart(ob, name, metres):
+    anchor_x, anchor_z = FLOOR_INSTALL_ORIGINS[name]
+    mesh = ob.data
+    uv = mesh.uv_layers.active.data
+    # Preserve the original side/bottom chart and loop normals. The actual
+    # top of this unbevelled slab is perfectly flat; smoothing its vertical
+    # side faces into that plane manufactures a lighting seam at every joint.
+    normals = [tuple(n.vector) for n in mesh.corner_normals]
+    for face in mesh.polygons:
+        if face.normal.z < .9999:
+            continue
+        for i in face.loop_indices:
+            co = mesh.vertices[mesh.loops[i].vertex_index].co + ob.location
+            uv[i].uv = ((co.x-anchor_x)/metres, (co.y+anchor_z)/metres)
+            normals[i] = (0, 0, 1)
+    mesh.normals_split_custom_set(normals)
+    mesh.update()
+
+
 def box(name, center, size, mat='VL_Walnut', bevel=.01, segments=3):
     bpy.ops.mesh.primitive_cube_add(size=1, location=point(center))
     ob = bpy.context.object
@@ -207,7 +236,10 @@ def box(name, center, size, mat='VL_Walnut', bevel=.01, segments=3):
     bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
     register(ob,name,mat)
     uv_project(ob,TILE.get(mat,1))
-    return finish(ob,min(bevel,min(size)*.45),segments)
+    ob = finish(ob,min(bevel,min(size)*.45),segments)
+    if CURRENT_NAME == 'surfaces' and name in FLOOR_INSTALL_ORIGINS and bevel == 0:
+        floor_top_chart(ob,name,TILE[mat])
+    return ob
 
 
 def rounded(name, center, size, mat, radius=.16, corners=8):

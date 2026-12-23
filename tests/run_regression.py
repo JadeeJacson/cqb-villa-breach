@@ -72,6 +72,7 @@ SPECS = {
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE (res://[^\r\n]+) -> OK$"),
     "villa_rug_finish": ("visuals/test_villa_rug_finish.tscn", 90, 22, r"(?m)^\[VILLA-RUG-FINISH\] checks=(\d+) failed=(\d+)$"),
     "villa_dining_glaze": ("visuals/test_villa_dining_glaze.tscn", 90, 41, r"(?m)^\[VILLA-DINING-GLAZE\] checks=(\d+) failed=(\d+)$"),
+    "villa_floor_charts": ("visuals/test_villa_floor_charts.tscn", 100, 48, r"(?m)^\[VILLA-FLOOR-CHARTS\] checks=(\d+) failed=(\d+)$"),
     "villa_stone_finish": ("visuals/test_villa_stone_finish.tscn", 90, 36, r"(?m)^\[VILLA-STONE-FINISH\] checks=(\d+) failed=(\d+)$"),
     "villa_lathe_uv": ("visuals/test_villa_lathe_uv.tscn", 90, 28, r"(?m)^\[VILLA-LATHE-UV\] checks=(\d+) failed=(\d+)$"),
     "villa_spun_brass": ("visuals/test_villa_spun_brass.tscn", 90, 22, r"(?m)^\[SPUN-BRASS\] checks=(\d+) failed=(\d+)$"),
