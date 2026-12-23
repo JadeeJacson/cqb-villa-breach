@@ -80,6 +80,7 @@ SPECS = {
     "mug_handle": ("props/test_mug_handle.gd", 90, 42, r"(?m)^\[MUG-HANDLE\] checks=(\d+) failed=(\d+)$"),
     "plant_wind_settle": ("visuals/test_plant_wind_settle.gd", 90, 72, r"(?m)^\[PLANT-WIND-SETTLE\] checks=(\d+) failed=(\d+)$"),
     "planter_shell": ("visuals/test_planter_shell.gd", 90, 80, r"(?m)^\[PLANTER-SHELL\] checks=(\d+) failed=(\d+)$"),
+    "lotus_jar": ("visuals/test_lotus_jar.tscn", 90, 30, r"(?m)^\[LOTUS-JAR\] checks=(\d+) failed=(\d+)$"),
     "leaf_silhouette": ("visuals/test_leaf_silhouette.gd", 45, 23, r"(?m)^\[LEAF-SILHOUETTE\] checks=(\d+) failed=(\d+)$"),
     "neutral_blink": ("visuals/test_neutral_blink.gd", 75, 28, r"(?m)^\[NEUTRAL-BLINK\] checks=(\d+) failed=(\d+)$"),
     "neutral_rest": ("visuals/test_neutral_rest.tscn", 90, 31, r"(?m)^\[NEUTRAL-REST\] checks=(\d+) failed=(\d+)$"),
