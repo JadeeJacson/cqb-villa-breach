@@ -83,8 +83,8 @@
       "node": "Equipment_BoneBound",
       "source_mesh": "Equipment_BoneBound",
       "primary": false,
-      "bytes": 517257,
-      "sha256": "34d7fc3a6a4d3b0e42e29c8783f08b2d7cc2ae6d4d06eee7075d6cd0a5b63147"
+      "bytes": 517297,
+      "sha256": "23e1ee4455ebceb74e64abbfa29029ee48be90010982d788716bc84e31d2f9b2"
     },
     {
       "path": "parts/09_Equipment_BoneBound__Pants_Charcoal.gltf",

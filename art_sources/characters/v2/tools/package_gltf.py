@@ -3,6 +3,7 @@ No proprietary importer, binary-as-text file, or runtime base64 decoder is used.
 The skin hierarchy and inverse-bind table are identical across every module.
 """
 import argparse,base64,copy,hashlib,json,pathlib,struct
+from fit_eyebrows import fit_package
 
 def unpack(path):
     raw=path.read_bytes(); magic,version,total=struct.unpack_from('<4sII',raw)
@@ -111,6 +112,8 @@ def package(source,dest):
             if len(encoded)>880000:raise ValueError(f'Text module exceeds delivery cap: {filename} {len(encoded)}')
             (dest/filename).write_bytes(encoded)
             entries.append({'path':filename,'node':name,'source_mesh':source_name,'primary':source_name=='Skin_HeadNeck','bytes':len(encoded),'sha256':hashlib.sha256(encoded).hexdigest()})
+    # Only the generic eyebrow primitive is fitted to its donor head surface.
+    fit_package(dest,entries)
     manifest={'schema_version':1,'source_glb_sha256':hashlib.sha256(raw).hexdigest(),'expected_bones':len(doc['skins'][0]['joints']),'clips':[a['name'] for a in doc.get('animations',[])],'modules':entries,'motion_track_pruning':track_info}
     (dest/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     return manifest
