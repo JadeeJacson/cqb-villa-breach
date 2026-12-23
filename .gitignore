@@ -49,3 +49,6 @@ assets/**/*.jpg.import
 *.translation
 docs/qa/**/*.uid
 docs/qa/**/*.import
+# Authored villa rug maps: loaded directly by the shared living-wing material.
+!assets/environment/villa_textile_finish/living_rug_*.jpg
+!assets/environment/villa_textile_finish/living_rug_*.jpg.import

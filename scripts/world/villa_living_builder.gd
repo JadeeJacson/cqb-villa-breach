@@ -123,8 +123,36 @@ static func _materials(scenes: Dictionary, bindings: Dictionary) -> Dictionary:
         m.ao_texture = m.roughness_texture
         m.ao_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
         m.ao_light_affect = .35
+        if name == "VL_Rug" and not _rug_finish(m):
+            return _fail("incomplete_rug_finish")
         shared[name] = m
     return {"ok": true, "shared": shared, "catalogs": catalogs}
+
+## The authored 3.65 x 3.90 m rug used metre-projected linen UVs (0.65m/tile).
+## Reuse its existing mesh and material registry, but fit a continuous woven
+## border across the whole face. This is specific to the rug, not upholstered
+## furniture or curtains using the same catalog. Source tint remains editable.
+static func _rug_finish(m: StandardMaterial3D) -> bool:
+    const ROOT := "res://assets/environment/villa_textile_finish/"
+    var color := load(ROOT + "living_rug_albedo.jpg") as Texture2D
+    var normal := load(ROOT + "living_rug_normal.jpg") as Texture2D
+    var orm := load(ROOT + "living_rug_orm.jpg") as Texture2D
+    if color == null or normal == null or orm == null:
+        return false
+    m.albedo_texture = color
+    m.normal_texture = normal
+    m.normal_enabled = true
+    m.roughness_texture = orm
+    m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+    m.ao_texture = orm
+    m.ao_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+    m.metallic = 0.0
+    m.metallic_texture = null
+    m.texture_repeat = false
+    m.uv1_scale = Vector3(.65 / 3.65, .65 / 3.90, 1.0)
+    # Imported plane UV is (x / .65, 1 + z / .65). Centre the complete design.
+    m.uv1_offset = Vector3(.5, .5 - .65 / 3.90, 0.0)
+    return true
 
 static func _apply_materials(node: Node, shared: Dictionary, counts: Dictionary) -> void:
     if node is MeshInstance3D and node.mesh != null:
