@@ -69,6 +69,7 @@ SPECS = {
     "tactical_replay": ("villa_round2/verify_tactical_replay.tscn", 180, 90, r"\[TACTICAL-REPLAY-DONE\] checks=(\d+) failures=(\d+)"),
     "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),
     "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
+    "loading_gate": ("ui/test_loading_gate.gd", 30, 17, r"(?m)^\[LOADING-GATE\] checks=(\d+) failed=(\d+)$"),
     "program_guide": ("horror/program_guide.tscn", 30, 13, r"\[PROGRAM-GUIDE\] checks=(\d+) failed=(\d+)"),
     "launch_state": ("verify_launch_state.tscn", 45, 100, r"\[LAUNCH-STATE\] checks=(\d+) failed=(\d+)"),
     "mission_launch": ("verify_mission_launch.gd", 30, 57, r"\[MISSION-LAUNCH\] checks=(\d+) failed=(\d+)"),
@@ -392,6 +393,9 @@ def main() -> int:
         target, budget, _, _ = SPECS[name]
         switches = ["--script"] if target.endswith(".gd") else []
         suite_args = [*switches, f"res://tests/{target}"]
+        if name == "loading_gate":
+            # 用模拟帧时间复现渐入/最短显示/淡出，不能把无界 headless 帧率当 60 Hz。
+            suite_args = ["--fixed-fps", "60", *suite_args]
         expected_maps = None
         if name == "map_audit":
             expected_maps = list(dict.fromkeys(args.audit_maps))

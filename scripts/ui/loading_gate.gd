@@ -43,7 +43,7 @@ var _held := false                     # main.tscn 长构建：不许自动收
 var _finishing := false
 var _fade_left := 0.0
 var _begin_age := 0.0
-var _scene_at_begin: Node = null
+var _scene_id_at_begin := 0             # 不保留即将被 SceneTree 释放的旧节点
 var _anim_t := 0.0
 
 
@@ -52,6 +52,7 @@ func _ready() -> void:
     # ALWAYS：转场发生在 pause 解除之后本来就不暂停，但兜底任何时序下动画都不该冻住
     process_mode = Node.PROCESS_MODE_ALWAYS
     visible = false
+    set_process(false)
     # 窗口标题在运行时设，不动 project.godot 的 config/name：那个名字决定
     # 用户数据目录（%APPDATA%\Godot\app_userdata\「config/name」\），改了生涯存档就成孤儿。
     get_window().title = Ui.GAME_TITLE_FULL
@@ -64,18 +65,28 @@ func _ready() -> void:
 
 ## 显示加载门。title 是要去哪（行动名/场景名），sub 是当前在干嘛。
 func begin(title := "", sub := "载入中") -> void:
+    _begin_from(_current_scene_id(), title, sub)
+
+
+func _current_scene_id() -> int:
+    var scene := get_tree().current_scene
+    return scene.get_instance_id() if scene != null else 0
+
+
+func _begin_from(scene_id: int, title: String, sub: String) -> void:
     _title.text = title if title != "" else "载入中"
     _status.text = sub
     _held = false
     _finishing = false
     _begin_age = 0.0
     _anim_t = 0.0
-    _scene_at_begin = get_tree().current_scene
+    _scene_id_at_begin = scene_id
     _root.modulate.a = 1.0
     _content.modulate.a = 0.0
     _open_left = OPEN_FADE
     _root.mouse_filter = Control.MOUSE_FILTER_STOP     # 加载期间吞掉点击，别漏到旧界面上
     visible = true
+    set_process(true)
 
 
 ## 长构建场景（main.tscn）在 _ready 里叫这一声：构建跨数秒，不许换景即收。
@@ -103,16 +114,24 @@ func finish() -> void:
     _fade_left = FADE
 
 
-## begin + 换场景。返回 change_scene_to_file 的错误码（调用方照旧 push_error）。
+## SceneTree 接单后才遮住旧界面。换景当帧就可能卸载旧场景，先记它的 ID。
 func transition(path: String, title := "") -> Error:
-    begin(title)
-    return get_tree().change_scene_to_file(path)
+    var previous_id := _current_scene_id()
+    var error := get_tree().change_scene_to_file(path)
+    if error == OK:
+        _begin_from(previous_id, title, "载入中")
+    return error
 
 
 ## begin + 重载当前场景（开局 / 重开 / 回菜单那条 reload_current_scene 的路）。
 func reload(title := "") -> Error:
-    begin(title)
-    return get_tree().reload_current_scene()
+    var previous_id := _current_scene_id()
+    if previous_id == 0:
+        return ERR_UNCONFIGURED
+    var error := get_tree().reload_current_scene()
+    if error == OK:
+        _begin_from(previous_id, title, "载入中")
+    return error
 
 
 # ============================================================
@@ -129,6 +148,7 @@ func _process(delta: float) -> void:
         _root.modulate.a = clampf(_fade_left / FADE, 0.0, 1.0)
         if _fade_left <= 0.0:
             visible = false
+            set_process(false)
             _finishing = false
             _root.mouse_filter = Control.MOUSE_FILTER_IGNORE
         return
@@ -146,9 +166,10 @@ func _process(delta: float) -> void:
     _sweep.position.x = _bar_bg.position.x + absf(sin(_anim_t * 1.7)) * (BAR_W - SWEEP_W)
 
     # 自动收：门开着、没被 hold、current_scene 已换人 → 新场景已在画面上了
-    if not _held and _begin_age >= MIN_SHOW and _scene_at_begin != null \
-            and get_tree().current_scene != _scene_at_begin:
-        finish()
+    if not _held and _begin_age >= MIN_SHOW:
+        var current_id := _current_scene_id()
+        if current_id != 0 and current_id != _scene_id_at_begin:
+            finish()
 
 
 # ============================================================
