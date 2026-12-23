@@ -57,3 +57,10 @@ docs/qa/**/*.import
 !assets/environment/villa_honed_stone/slab_albedo.jpg.import
 !assets/environment/villa_honed_stone/slab_roughness.png
 !assets/environment/villa_honed_stone/slab_roughness.png.import
+# Original neutral face material images (not extracted glTF sidecars).
+!assets/characters/v2/neutral_detail/neutral_brow_fibres.png
+!assets/characters/v2/neutral_detail/neutral_brow_fibres.png.import
+!assets/characters/v2/neutral_detail/neutral_iris_color.png
+!assets/characters/v2/neutral_detail/neutral_iris_color.png.import
+!assets/characters/v2/neutral_detail/neutral_sclera_color.png
+!assets/characters/v2/neutral_detail/neutral_sclera_color.png.import

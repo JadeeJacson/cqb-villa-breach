@@ -4,6 +4,7 @@ The skin hierarchy and inverse-bind table are identical across every module.
 """
 import argparse,base64,copy,hashlib,json,pathlib,struct
 from fit_eyebrows import fit_package
+from face_finish import apply_package as apply_neutral_face_finish
 from skin_detail import BASE_GLB_SHA256 as NEUTRAL_SKIN_SOURCE, apply_package as apply_neutral_skin_detail
 
 def unpack(path):
@@ -117,7 +118,9 @@ def package(source,dest):
     fit_package(dest,entries)
     source_sha256=hashlib.sha256(raw).hexdigest()
     # Other authoring probes and future replacement art do not opt in automatically.
-    if source_sha256==NEUTRAL_SKIN_SOURCE:apply_neutral_skin_detail(dest,entries)
+    if source_sha256==NEUTRAL_SKIN_SOURCE:
+        apply_neutral_skin_detail(dest,entries)
+        apply_neutral_face_finish(dest,entries)
     manifest={'schema_version':1,'source_glb_sha256':source_sha256,'expected_bones':len(doc['skins'][0]['joints']),'clips':[a['name'] for a in doc.get('animations',[])],'modules':entries,'motion_track_pruning':track_info}
     (dest/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     return manifest
