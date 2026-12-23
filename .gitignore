@@ -52,3 +52,8 @@ docs/qa/**/*.import
 # Authored villa rug maps: loaded directly by the shared living-wing material.
 !assets/environment/villa_textile_finish/living_rug_*.jpg
 !assets/environment/villa_textile_finish/living_rug_*.jpg.import
+# Original honed furniture slab, baked by tools/art/build_villa_stone_finish.py.
+!assets/environment/villa_honed_stone/slab_albedo.jpg
+!assets/environment/villa_honed_stone/slab_albedo.jpg.import
+!assets/environment/villa_honed_stone/slab_roughness.png
+!assets/environment/villa_honed_stone/slab_roughness.png.import

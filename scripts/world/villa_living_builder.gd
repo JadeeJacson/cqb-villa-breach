@@ -7,6 +7,10 @@ const Sample = preload("res://scripts/world/level_sample_builder.gd")
 const SPEC := "res://data/levels/villa_living_wing.json"
 const DIRECTORY := "res://assets/environment/villa_living/"
 const MANIFEST := DIRECTORY + "manifest.json"
+# Embedded source meshes are reused unchanged. Only these exact stone surfaces
+# are cut from a single slab; floors, stairs and garden stone retain their grout.
+const SLAB_SURFACES := [&"coffee_table__VL_Stone", &"side_table__VL_Stone", &"sideboard__VL_Stone"]
+const SLAB_MATERIAL := "res://assets/environment/villa_honed_stone/honed_slab.tres"
 const BOUNDS_TOLERANCE := .002
 
 static func _fail(message: String) -> Dictionary:
@@ -126,6 +130,10 @@ static func _materials(scenes: Dictionary, bindings: Dictionary) -> Dictionary:
         if name == "VL_Rug" and not _rug_finish(m):
             return _fail("incomplete_rug_finish")
         shared[name] = m
+    var slab := load(SLAB_MATERIAL) as StandardMaterial3D
+    if slab == null or slab.albedo_texture == null or slab.roughness_texture == null:
+        return _fail("incomplete_furniture_stone_finish")
+    shared[slab.resource_name] = slab
     return {"ok": true, "shared": shared, "catalogs": catalogs}
 
 ## The authored 3.65 x 3.90 m rug used metre-projected linen UVs (0.65m/tile).
@@ -169,9 +177,12 @@ static func _apply_materials(node: Node, shared: Dictionary, counts: Dictionary)
                 # Reuse plain bronze/glass/ceramic/emissive resources across assets,
                 # but don't mutate the imported PackedScene's cached materials.
                 shared[old.resource_name] = old.duplicate()
-            if shared.has(old.resource_name):
-                node.set_surface_override_material(i, shared[old.resource_name])
-                counts[old.resource_name] = int(counts.get(old.resource_name, 0)) + 1
+            var binding := old.resource_name
+            if binding == "VL_Stone" and node.name in SLAB_SURFACES and shared.has("VL_HonedSlab"):
+                binding = "VL_HonedSlab"
+            if shared.has(binding):
+                node.set_surface_override_material(i, shared[binding])
+                counts[binding] = int(counts.get(binding, 0)) + 1
         if emissive_only:
             # Diffusers/opal globes must not enclose the physical source in an
             # opaque shadow. The metal housing still casts its real shadow.
