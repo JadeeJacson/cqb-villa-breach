@@ -10,12 +10,14 @@ var launches:=0
 var landings:=0
 var _armed:=false
 var _was_grounded:=false
+var _contact_air_weight:=0.0
 var _indices:Array[int]=[]
 var _ready:Array[Transform3D]=[]
 var _flight:Array[Transform3D]=[]
 var _landing:Array[Transform3D]=[]
 var _pelvis:=-1
 func build(sk:Skeleton3D,ready:Array[Transform3D])->void:
+    _indices.clear()
     _ready=ready.duplicate()
     _pelvis=sk.find_bone("pelvis")
     for side:String in ["L","R"]:
@@ -45,13 +47,15 @@ func _author(sk:Skeleton3D,pelvis_drop:float,lift:float,stagger:float)->Array[Tr
         Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,foot,Solver.point(sk,"lowerleg01."+side)+Vector3(0,0,.4))
     return Solver.snapshot(sk)
 func cancel()->void:
-    phase="grounded";clock=0.0;_armed=false;_was_grounded=false
+    phase="grounded";clock=0.0;_armed=false;_was_grounded=false;_contact_air_weight=0.0
 func active()->bool:return phase!="grounded"
 func advance(delta:float,grounded:bool,vertical_speed:float,protected:bool=false)->void:
     if protected:cancel();return
     if not is_finite(delta) or delta<=0.0 or not is_finite(vertical_speed):return
     if grounded:
         if phase in ["takeoff","airborne"]:
+            # Keep the visible pose on early contact; a brief step may never reach full tuck.
+            _contact_air_weight=smoothstep(0.0,TAKEOFF_SECONDS,clock)
             phase="landing";clock=0.0;landings+=1
         elif phase=="landing":
             clock+=minf(delta,.1)
@@ -69,17 +73,20 @@ func advance(delta:float,grounded:bool,vertical_speed:float,protected:bool=false
     _was_grounded=grounded
 func apply(sk:Skeleton3D)->void:
     if not active() or _flight.is_empty():return
-    var weight:=1.0
+    # Losing support without an upward launch must ease in just like a powered jump.
+    var weight:=smoothstep(0.0,TAKEOFF_SECONDS,clock)
     var target:Array[Transform3D]=_flight
-    if phase=="takeoff":weight=smoothstep(0.0,TAKEOFF_SECONDS,clock)
-    elif phase=="landing":
+    if phase=="landing":
         # Set feet down promptly, then absorb and release the landing over .22s.
         target=_landing
         weight=1.0-smoothstep(.08,LAND_SECONDS,clock)
     for index in _indices:
+        var base:=sk.get_bone_pose(index)
         var local_target:Transform3D=target[index]
-        if phase=="landing":local_target=_flight[index].interpolate_with(local_target,smoothstep(0.0,.06,clock))
-        sk.set_bone_pose(index,sk.get_bone_pose(index).interpolate_with(local_target,weight))
+        if phase=="landing":
+            var contact:=base.interpolate_with(_flight[index],_contact_air_weight)
+            local_target=contact.interpolate_with(local_target,smoothstep(0.0,.06,clock))
+        sk.set_bone_pose(index,base.interpolate_with(local_target,weight))
     # Translation only: preserve authored upper body orientation and shared grip.
     if phase=="landing":
         var compression:=sin(clampf(clock/LAND_SECONDS,0.0,1.0)*PI)
