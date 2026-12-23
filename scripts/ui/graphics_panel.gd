@@ -27,6 +27,7 @@ var _tab_row: HBoxContainer
 var _rows: VBoxContainer
 var _hint: Label
 var _status: Label
+var _walk_bob: Button
 var _preset_buttons: Array[Button] = []
 var _tab_buttons: Array[Button] = []
 var _active_group := "display"
@@ -147,7 +148,19 @@ func _build_footer() -> void:
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
+	# Personal comfort control, separate from quality presets and their reset button.
+	_walk_bob = Ui.button(foot, "", Ui.S_BODY)
+	_walk_bob.name = "WalkCameraBob"
+	_walk_bob.focus_mode = Control.FOCUS_ALL
+	_walk_bob.custom_minimum_size = Vector2(245.0, 36.0)
+	_walk_bob.tooltip_text = "调整行走时镜头上下起伏的幅度。不会改变蹲下时的视点高度，也不随画质预设重置。"
+	_walk_bob.pressed.connect(func() -> void:
+		GameState.cycle_walk_camera_bob()
+		_refresh_walk_bob())
+	_refresh_walk_bob()
+
 	var reset := Ui.button(foot, "恢复默认", Ui.S_BODY)
+	reset.tooltip_text = "只恢复画质预设；保留行走镜头偏好。"
 	reset.name = "B:恢复默认"
 	reset.custom_minimum_size = Vector2(130.0, 36.0)
 	reset.pressed.connect(func() -> void:
@@ -185,7 +198,12 @@ func toggle_panel() -> void:
 
 
 ## 从设置层把当前真值读回面板。预设改了、手动改了一项、外部改了设置，都走这里。
+func _refresh_walk_bob() -> void:
+	_walk_bob.text = "行走镜头晃动：" + String(GameState.WALK_BOB_NAMES[GameState.walk_camera_bob])
+
+
 func refresh() -> void:
+	_refresh_walk_bob()
 	for i in Gfx.GROUPS.size():
 		_paint_tab_button(_tab_buttons[i], String(Gfx.GROUPS[i]["id"]) == _active_group)
 	_rebuild_rows()

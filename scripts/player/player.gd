@@ -1020,7 +1020,8 @@ func _physics_process(delta: float) -> void:
     _recoil_yaw = lerpf(_recoil_yaw, 0.0, decay)
 
     # 应用相机
-    rig.position.y = _eye_y + _bob_offset
+    # Only attenuate the cosmetic walk offset: retain authored posture, step timing and style.
+    rig.position.y = _eye_y + _bob_offset * (0.5 * GameState.walk_camera_bob)
     rig.position.x = _lean * LEAN_OFFSET
     rotation.y = _yaw + _recoil_yaw
     cam.rotation.x = clampf(_pitch + _recoil_pitch, -1.45, 1.45)

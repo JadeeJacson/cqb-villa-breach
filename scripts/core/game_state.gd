@@ -25,6 +25,12 @@ var volume_db := 0.0             # 主音量
 var voice_volume_db := 0.0       # 语音分轨音量（P4-5 F2，0=与总音量齐平）
 var ambience_volume_db := 0.0    # 环境分轨音量（同上）
 var fov := 75.0                  # 基础视场角
+## Independent comfort option, deliberately not part of any graphics quality preset.
+const WALK_BOB_NAMES := ["关闭", "减弱 50%", "标准"]
+var walk_camera_bob := 2:
+    set(value):
+        walk_camera_bob = clampi(value, 0, WALK_BOB_NAMES.size() - 1)
+
 const FEEL_NAMES := ["关", "减弱", "标准"]
 var fps_feel := 2                # 第一人称枪械手感增强层：0 关 / 1 减弱(50%) / 2 标准
 var hurt_fx := 2                 # 第一人称受击画面（边缘血丝等）：0 关 / 1 减弱(50%) / 2 标准
@@ -637,6 +643,7 @@ func _load_settings() -> void:
         voice_volume_db = cfg.get_value("audio", "voice_volume_db", voice_volume_db)
         ambience_volume_db = cfg.get_value("audio", "ambience_volume_db", ambience_volume_db)
         fov = cfg.get_value("video", "fov", fov)
+        walk_camera_bob = int(cfg.get_value("video", "walk_camera_bob", 2))
         fps_feel = clampi(int(cfg.get_value("video", "fps_feel", fps_feel)), 0, 2)
         hurt_fx = clampi(int(cfg.get_value("video", "hurt_fx", hurt_fx)), 0, 2)
         fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
@@ -750,6 +757,11 @@ func _load_settings() -> void:
     _apply_keybinds()
 
 
+func cycle_walk_camera_bob() -> void:
+    walk_camera_bob = (walk_camera_bob + 1) % WALK_BOB_NAMES.size()
+    save_settings()
+
+
 func cycle_fps_feel() -> void:
     fps_feel = (fps_feel + 1) % 3
     save_settings()
@@ -770,6 +782,7 @@ func save_settings() -> void:
     cfg.set_value("audio", "voice_volume_db", voice_volume_db)
     cfg.set_value("audio", "ambience_volume_db", ambience_volume_db)
     cfg.set_value("video", "fov", fov)
+    cfg.set_value("video", "walk_camera_bob", walk_camera_bob)
     cfg.set_value("video", "fps_feel", clampi(fps_feel, 0, 2))
     cfg.set_value("video", "hurt_fx", clampi(hurt_fx, 0, 2))
     cfg.set_value("video", "nvg_strength", _finite_setting(nvg_strength, 0.6, 1.4, 1.0))
