@@ -186,16 +186,10 @@ func toggle_panel() -> void:
 
 ## 从设置层把当前真值读回面板。预设改了、手动改了一项、外部改了设置，都走这里。
 func refresh() -> void:
-	for i in Gfx.PRESETS.size():
-		var p: Dictionary = Gfx.PRESETS[i]
-		_paint_preset_button(_preset_buttons[i], String(p["id"]) == Gfx.preset_id)
-	_paint_preset_button(_preset_buttons[_preset_buttons.size() - 1], Gfx.preset_id == "custom")
 	for i in Gfx.GROUPS.size():
 		_paint_tab_button(_tab_buttons[i], String(Gfx.GROUPS[i]["id"]) == _active_group)
 	_rebuild_rows()
-	_status.text = "当前档：%s　·　%s" % [
-		Gfx.preset_name(Gfx.preset_id),
-		"出厂默认" if Gfx.preset_id == "high" else "已自定义"]
+	_refresh_status()
 
 
 func _paint_preset_button(b: Button, active: bool) -> void:
@@ -203,6 +197,12 @@ func _paint_preset_button(b: Button, active: bool) -> void:
 		return
 	b.add_theme_color_override("font_color", Ui.AMBER if active else Color(0.88, 0.90, 0.92))
 	b.add_theme_color_override("font_hover_color", Ui.AMBER if active else Color(1.0, 0.90, 0.55))
+	# 自定义只读标记使用 disabled 状态的字体颜色，不会读取 font_color。
+	if b.disabled:
+		if active:
+			b.add_theme_color_override("font_disabled_color", Ui.AMBER)
+		else:
+			b.remove_theme_color_override("font_disabled_color")
 
 
 func _paint_tab_button(b: Button, active: bool) -> void:
@@ -291,10 +291,17 @@ func _show_hint(text: String) -> void:
 
 
 func _refresh_status() -> void:
-	if _status != null:
-		_status.text = "当前档：%s　·　%s" % [
-			Gfx.preset_name(Gfx.preset_id),
-			"出厂默认" if Gfx.preset_id == "high" else "已自定义"]
+	# 只更新档位信息，别销毁当前行里正接收操作的控件。
+	var current := Gfx.preset_id
+	for i in Gfx.PRESETS.size():
+		var p: Dictionary = Gfx.PRESETS[i]
+		_paint_preset_button(_preset_buttons[i], String(p["id"]) == current)
+	_paint_preset_button(_preset_buttons[_preset_buttons.size() - 1], current == "custom")
+	_status.text = "当前档：" + Gfx.preset_name(current)
+	if current == "high":
+		_status.text += "　·　出厂默认"
+	elif current != "custom":
+		_status.text += "　·　预设"
 
 
 func _unhandled_input(event: InputEvent) -> void:

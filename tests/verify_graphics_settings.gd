@@ -407,9 +407,46 @@ func _check_panel() -> void:
 	await _settle()
 	_ok(int(Gfx.value_of("msaa")) == 3, "点「最高画质」预设后 MSAA 变成 8×")
 	_ok(int(Gfx.value_of("shadow_atlas")) == 3, "点「最高画质」预设后阴影贴图变成 8192")
+	# 与玩家的控件信号走同一条路：改一项、再改回，按钮和底栏都应即时跟上。
+	panel._pick_group("display")
+	var named: Button = panel._preset_row.find_child("B:预设-ultra".validate_node_name(), false, false)
+	var custom: Button = panel._preset_row.find_child("B:预设-custom".validate_node_name(), false, false)
+	_ok(panel._status.text == "当前档：最高画质　·　预设", "具名预设不会被底栏标为自定义")
+	var selector: OptionButton = panel._rows.find_child("C:resolution_scale".validate_node_name(), true, false)
+	_ok(selector != null and named != null and custom != null, "能找到分辨率、最高画质和自定义控件")
+	if selector != null and named != null and custom != null:
+		var original := selector.selected
+		var changed := (original + 1) % selector.item_count
+		selector.select(changed)
+		selector.item_selected.emit(changed)
+		_ok(Gfx.preset_id == "custom" and custom.disabled and
+			custom.get_theme_color("font_disabled_color") == Ui.AMBER and
+			named.get_theme_color("font_color") != Ui.AMBER,
+			"单项变动后：上次预设取消高亮；只读的自定义标记点亮")
+		_ok(panel._status.text == "当前档：自定义", "自定义底栏只写一次档名")
+		_ok(panel._rows.find_child("C:resolution_scale".validate_node_name(), true, false) == selector,
+			"刷新档位标记不重建正在操作的控件")
+		selector.select(original)
+		selector.item_selected.emit(original)
+		_ok(Gfx.preset_id == "ultra" and named.get_theme_color("font_color") == Ui.AMBER and
+			custom.get_theme_color("font_disabled_color") != Ui.AMBER and
+			panel._status.text == "当前档：最高画质　·　预设",
+			"改回原值时恢复对应预设的底栏和高亮")
 	panel._pick_preset("high")
 	await _settle()
 	_ok(int(Gfx.value_of("msaa")) == 2, "点回「高」预设后 MSAA 回到 4×")
+	_ok(panel._status.text == "当前档：高　·　出厂默认", "默认档继续注明出厂默认")
+	panel._pick_group("render")
+	var toggle: CheckButton = panel._rows.find_child("C:taa".validate_node_name(), true, false)
+	_ok(toggle != null, "能找到时间抗锯齿开关")
+	if toggle != null and custom != null:
+		var initial_toggle := toggle.button_pressed
+		toggle.button_pressed = not initial_toggle
+		_ok(Gfx.preset_id == "custom" and custom.get_theme_color("font_disabled_color") == Ui.AMBER,
+			"布尔开关与下拉框一样会点亮自定义标记")
+		toggle.button_pressed = initial_toggle
+		_ok(Gfx.preset_id == "high" and panel._status.text.ends_with("出厂默认"),
+			"复原开关后重新识别为出厂预设")
 	panel.close_panel()
 	await get_tree().process_frame
 
