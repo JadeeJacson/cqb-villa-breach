@@ -1,5 +1,6 @@
 extends Node3D
 const Actor = preload("res://scripts/characters/v2/character_v2.gd")
+const NeutralIdle := preload("res://scripts/characters/v2/neutral_idle_study.gd")
 const CLIPS := ["ready_idle","aim_idle","walk_ready","crouch_ready","crouch_walk","kneel_hands_up","cuffed_idle","look_scan","finger_articulation"]
 const LABELS := ["1 Ready","2 Aim study","3 Walk","4 Crouch","5 Crouch walk","6 Hands up","7 Cuffed","8 Scan","9 Fingers"]
 var actor: Node3D
@@ -160,7 +161,7 @@ func _make_ui() -> void:
     title.add_theme_font_size_override("font_size",24)
     layer.add_child(title)
     var subtitle := Label.new()
-    subtitle.text = "164 deform bones | 9 baked clips | CC0 human foundation | not gameplay-integrated"
+    subtitle.text = "164 deform bones | 9 baked clips + neutral rest | CC0 human foundation | not gameplay-integrated"
     subtitle.position = Vector2(28,60)
     subtitle.add_theme_font_size_override("font_size",15)
     layer.add_child(subtitle)
@@ -223,15 +224,34 @@ func _make_ui() -> void:
         button.custom_minimum_size = Vector2(90,42)
         button.pressed.connect(_select.bind(CLIPS[i]))
         buttons.add_child(button)
+    var neutral := Button.new()
+    neutral.name = "NeutralRest"
+    neutral.text = "Neutral rest [N]"
+    neutral.tooltip_text = "Relaxed standing and gentle breathing (independent art study)"
+    neutral.focus_mode = Control.FOCUS_ALL
+    # The nine existing pose buttons already use nearly the full bottom row.
+    # Keep the new unarmed study alongside the portrait controls instead of
+    # pushing another button off the visible canvas.
+    neutral.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+    neutral.offset_left = -212
+    neutral.offset_right = -26
+    neutral.offset_top = 119
+    neutral.offset_bottom = 160
+    neutral.disabled = actor == null or actor.animation_player == null or not actor.animation_player.has_animation(NeutralIdle.CLIP)
+    neutral.pressed.connect(_select.bind(str(NeutralIdle.CLIP)))
+    layer.add_child(neutral)
     var help := Label.new()
-    help.text = "Drag: orbit  |  Wheel: zoom  |  Space: pause  |  B: bones  |  F: face / figure  |  1-9: pose"
+    help.text = "Drag: orbit  |  Wheel: zoom  |  Space: pause  |  B: bones  |  F: face / figure  |  1-9: pose  |  N: neutral rest"
     help.add_theme_font_size_override("font_size",14)
     panel.add_child(help)
 
 func _select(clip: String) -> void:
     if actor.play_study_clip(clip):
         paused = false
-        status.text = clip + "  /  training rifle hidden in unarmed states"
+        if clip == str(NeutralIdle.CLIP):
+            status.text = "Neutral rest / slow breathing"
+        else:
+            status.text = clip + "  /  training rifle hidden in unarmed states"
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
@@ -249,6 +269,7 @@ func _unhandled_input(event: InputEvent) -> void:
         if event.keycode>=KEY_1 and event.keycode<=KEY_9: _select(CLIPS[event.keycode-KEY_1])
         elif event.keycode == KEY_F: set_portrait_view(not portrait_view)
         elif event.keycode == KEY_V: _start_blink()
+        elif event.keycode == KEY_N: _select(str(NeutralIdle.CLIP))
         elif event.keycode == KEY_B: overlay.visible = not overlay.visible
         elif event.keycode == KEY_SPACE:
             paused = not paused
