@@ -21,6 +21,10 @@ func frames(count: int) -> void:
         await get_tree().process_frame
 
 func sample(fx: Breeze) -> Vector3:
+    # An initially still or distant display uses the stock mesh, which has no
+    # blend tracks. Its logical pose is the original (zero displacement).
+    if fx.fabric.get_blend_shape_count()==0:
+        return Vector3(fx._clock,0.0,0.0)
     return Vector3(fx._clock, fx.fabric.get_blend_shape_value(0), fx.fabric.get_blend_shape_value(1))
 
 func poses(fx: Array) -> Array:

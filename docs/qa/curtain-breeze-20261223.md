@@ -19,3 +19,5 @@ python3 tests/run_regression.py --godot /path/to/godot --suites curtain_breeze m
 Godot 4.7.2。分别实际构建菜单预览、真实客餐厅场景，共八张布面，验证两个形变目标、同一共享网格、亚麻材质、默认姿态、顶端固定、法线、UV、三角索引、独立相位、轨道与吊环不动、菜单静止及恢复。用 Godot 自己的 `bake_mesh_from_current_blend_shape_mix()` 获取三种真实混合结果：最大偏移 0.034546 m，顶部顶点最大位移为零。原始程序没有形变资源，基础 13 项里 9 项失败；完整新版 120/120。
 
 同一真实布面与金属配件由 Godot 导出，Blender Cycles CPU 固定棚灯和相机同时展示两个极端与静止下摆；底部折线从这三份实际顶点数据绘制。这里没有宣称实时游戏画质、GPU 性能或 Windows 实机观感已经验收。
+
+后续修订：[窗帘在远处恢复原始 LOD 及专用投影网格](curtain-distance.md)，近处保持这里的原动画，菜单中途静止保留当时的褶皱。

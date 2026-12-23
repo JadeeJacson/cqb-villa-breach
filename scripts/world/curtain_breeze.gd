@@ -5,9 +5,17 @@ extends Node
 const CLOTH_NAME := "curtain__VL_Curtain"
 const EXCURSION := .034
 const PERIOD := 8.5
+# One full-strength ambient breeze nearby; at normal viewing distance fade
+# the tiny hem movement to zero before restoring the imported mesh and LODs.
+const FADE_START := 10.0
+const RESTORE_SOURCE := 16.0
 static var _source: Mesh
 static var _animated_mesh: ArrayMesh
 var fabric: MeshInstance3D
+var _stock: Mesh
+var _paint: Material
+var _dynamic := false
+var _unsupported := false
 var menu_preview := false
 var _clock := 0.0
 var _phase := 0.0
@@ -16,16 +24,11 @@ static func attach(panel: Node3D, backdrop: bool) -> void:
     var cloth := panel.get_node_or_null(CLOTH_NAME) as MeshInstance3D
     if cloth == null or cloth.mesh == null or panel.has_node("CurtainBreeze"): return
     if cloth.mesh.get_surface_count()!=1 or cloth.get_blend_shape_count()!=0: return
-    if _animated_mesh==null or _source!=cloth.mesh:
-        _source=cloth.mesh
-        _animated_mesh=_build_shape_mesh(_source)
-    if _animated_mesh==null:return
-    var override:=cloth.get_surface_override_material(0)
-    cloth.mesh=_animated_mesh
-    if override!=null:cloth.set_surface_override_material(0,override)
     var controller:=new()
     controller.name="CurtainBreeze"
     controller.fabric=cloth
+    controller._stock=cloth.mesh
+    controller._paint=cloth.get_surface_override_material(0)
     controller.menu_preview=backdrop
     controller._phase=float(posmod(String(panel.name).hash(),360))*PI/180.0
     panel.add_child(controller)
@@ -35,13 +38,47 @@ func _ready()->void:
         # The entire backdrop is assembled before entry to the tree. Apply
         # this here, after Godot enables scripted _process during entry.
         GameState.menu_motion_changed.connect(set_process)
-        set_process(GameState.menu_motion_enabled())
+        var enabled:=GameState.menu_motion_enabled()
+        set_process(enabled)
+        # A static-at-opening backdrop keeps its stock mesh. A preference
+        # changed later freezes the current pose instead of resetting it.
+        if not enabled:return
+    _set_dynamic(_distance_fade()>0.0)
+
+func _distance_fade()->float:
+    var camera:=get_viewport().get_camera_3d()
+    # Offline direct art previews/exports without a camera sample the complete
+    # authored animation, as they did before. Live scenes use distance only.
+    if camera==null:return 1.0
+    var point:=fabric.to_global(_stock.get_aabb().get_center())
+    return 1.0-smoothstep(FADE_START,RESTORE_SOURCE,camera.global_position.distance_to(point))
+
+func _set_dynamic(enabled:bool)->void:
+    if _dynamic==enabled or _unsupported:return
+    if enabled:
+        if _animated_mesh==null or _source!=_stock:
+            _source=_stock
+            _animated_mesh=_build_shape_mesh(_source)
+        if _animated_mesh==null:
+            _unsupported=true
+            set_process(false)
+            return
+        fabric.mesh=_animated_mesh
+    else:
+        # The original ArrayMesh retains its imported position-only shadow
+        # mesh and all four native LOD levels; never use a stale posed shadow.
+        fabric.mesh=_stock
+    if _paint!=null:fabric.set_surface_override_material(0,_paint)
+    _dynamic=enabled
 
 func _process(delta:float)->void:
     if menu_preview and not GameState.menu_motion_enabled():return
-    if not is_instance_valid(fabric) or not is_finite(delta) or delta<=0:return
+    if _unsupported or not is_instance_valid(fabric) or not is_finite(delta) or delta<=0:return
     _clock+=delta
-    var mix:=smoothstep(0.0,.8,_clock)*sin(_clock*TAU/PERIOD+_phase)
+    var fade:=_distance_fade()
+    _set_dynamic(fade>0.0)
+    if not _dynamic:return
+    var mix:=fade*smoothstep(0.0,.8,_clock)*sin(_clock*TAU/PERIOD+_phase)
     fabric.set_blend_shape_value(0,maxf(mix,0.0))
     fabric.set_blend_shape_value(1,maxf(-mix,0.0))
 
