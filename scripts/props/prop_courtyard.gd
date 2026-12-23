@@ -281,7 +281,15 @@ static func lotus_jar(opts: Dictionary) -> Node3D:
     prof.append(Vector2(0.33, 0.80))
     prof.append(Vector2(0.325, 0.83))
     prof.append(Vector2(0.29, 0.80))
-    root.add_child(G.lathe(prof, 20, glaze))
+    # Close the previously open lip with a simplified cavity extending well
+    # below the water. Retain the entire original outer profile. The shared
+    # lathe defaults are historical: only this vessel opts into clockwise
+    # front faces, balanced corners and a single exact revolution.
+    prof.append(Vector2(0.205, 0.065))
+    prof.append(Vector2(0.0, 0.065))
+    var vessel := G.lathe(prof, 20, glaze, Vector3.ZERO, 1.0, true, true)
+    vessel.name = "GlazedLotusVessel"
+    root.add_child(vessel)
     # 水面：低一点、暗一点、粗糙给满 —— 缸里看的是反光不是波纹
     var water := G.node(G.mesh_cyl(0.285, 0.012, 18), M.surface("glass", {
         "tint": Color(0.10, 0.18, 0.20), "clarity": 0.30}), Vector3(0, 0.74, 0))
