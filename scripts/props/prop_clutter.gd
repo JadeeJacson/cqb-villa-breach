@@ -127,21 +127,32 @@ static func mug_ceramic(opts: Dictionary) -> Node3D:
     prof.append(Vector2(0.033, 0.088))
     prof.append(Vector2(0.032, 0.010))
     prof.append(Vector2(0.0, 0.008))
-    root.add_child(G.lathe(prof, 11, cm))
+    root.add_child(G.lathe(prof, 14, cm, Vector3.ZERO, 1.0, true))
     # 杯底的阴影：内壁朝上看得到一圈暗，不然杯子像个空心塑料
     root.add_child(G.node(G.mesh_cyl(0.030, 0.006, 14),
         M.surface("solid", {"color": Color(0.30, 0.28, 0.26), "rough": 0.8}),
         Vector3(0, 0.030, 0)))
-    # 把手：一段 C 形扫掠 + 两个接点
-    var arc := PackedVector3Array()
+    # 把手两端收进陶瓷壁厚，不能露在杯外，也不应穿到内腔。
+    # 中段仍留给手指。沿固定 Z 轴扫掠，竖直处不会把截面扭转。
+    var arc := PackedVector3Array([Vector3(0.0335, 0.026, 0)])
     for i in 7:
-        var a := -PI * 0.42 + float(i) / 6.0 * PI * 0.84
-        arc.append(Vector3(0.050 + cos(a) * 0.020, 0.052 + sin(a) * 0.030, 0))
-    root.add_child(G.sweep(arc, 0.0065, cm, Vector3(0, 0, 0), false, 4))
-    # 杯口一圈釉线
-    root.add_child(G.node(G.mesh_torus(0.039, 0.0022, 10),
+        var a := -PI * 0.5 + float(i) * PI / 6.0
+        arc.append(Vector3(0.0465 + cos(a) * 0.0235, 0.051 + sin(a) * 0.025, 0))
+    arc.append(Vector3(0.0343, 0.076, 0))
+    # 路径开放、截面闭合：开放路径的 sweep_profile 需要显式重复首点。
+    var ring := PackedVector2Array()
+    for i in 7:
+        var a := float(i) * TAU / 7.0
+        ring.append(Vector2(cos(a), sin(a)) * 0.0065)
+    ring.append(ring[0])
+    root.add_child(G.sweep_profile(arc, ring, cm, Vector3.ZERO, false, Vector3.BACK, true))
+    # 杯口釉边和杯体共用 14 个角向采样点；不再叠一只相位不同的粗多边形环。
+    var glaze_edge := PackedVector2Array([
+        Vector2(0.03945, 0.0895), Vector2(0.04030, 0.0915),
+        Vector2(0.04035, 0.09225), Vector2(0.03970, 0.09255), Vector2(0.03755, 0.09095)])
+    root.add_child(G.lathe(glaze_edge, 14,
         M.surface("solid", {"color": Color(0.30, 0.36, 0.46), "rough": 0.3}),
-        Vector3(0, 0.092, 0)))
+        Vector3.ZERO, 1.0, true))
     return root
 
 

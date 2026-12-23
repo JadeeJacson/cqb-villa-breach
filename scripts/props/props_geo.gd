@@ -99,7 +99,7 @@ static func mesh_quad(w: float, h: float, vertical: bool = false) -> PlaneMesh:
 ## profile 是 (半径, 高度) 的点列，自下而上。radius=0 的首尾自动收口成顶/底面。
 ## 高度按 profile 的最低点为原点，输出网格的局部原点在 y=0（放在桌面上才对得上）。
 static func lathe(profile: PackedVector2Array, seg: int = 20, mat: Material = null,
-        pos: Vector3 = Vector3.ZERO, uv_repeat: float = 1.0) -> MeshInstance3D:
+        pos: Vector3 = Vector3.ZERO, uv_repeat: float = 1.0, outward_faces := false) -> MeshInstance3D:
     if profile.size() < 2:
         return null
     var st := SurfaceTool.new()
@@ -116,7 +116,8 @@ static func lathe(profile: PackedVector2Array, seg: int = 20, mat: Material = nu
         if nv.length_squared() < 0.000001:
             nv = Vector2(1.0, 0.0)
         nrm[i] = nv.normalized()
-    var ring := seg + 1
+    # 审核过的单面外壳使用 Godot 顺时针正面；其他既有成品先保留原输出。
+    var ring := seg if outward_faces else seg + 1
     for i in range(n - 1):
         var p0: Vector2 = profile[i]
         var p1: Vector2 = profile[i + 1]
@@ -137,10 +138,19 @@ static func lathe(profile: PackedVector2Array, seg: int = 20, mat: Material = nu
             var n01 := Vector3(m0.x * cos(a1), m0.y, m0.x * sin(a1))
             var n10 := Vector3(m1.x * cos(a0), m1.y, m1.x * sin(a0))
             var n11 := Vector3(m1.x * cos(a1), m1.y, m1.x * sin(a1))
-            _tri(st, c0, d0, d1, Vector2(u0, v0), Vector2(u0, v1), Vector2(u1, v1),
-                n00, n10, n11)
-            _tri(st, c0, d1, c1, Vector2(u0, v0), Vector2(u1, v1), Vector2(u1, v0),
-                n00, n11, n01)
+            if outward_faces:
+                # 低/高半径为零时只需一个三角；末段回到起点，不多绕一个扇区。
+                if p1.x != 0.0:
+                    _tri(st, c0, d1, d0, Vector2(u0, v0), Vector2(u1, v1), Vector2(u0, v1),
+                        n00, n11, n10)
+                if p0.x != 0.0:
+                    _tri(st, c0, c1, d1, Vector2(u0, v0), Vector2(u1, v0), Vector2(u1, v1),
+                        n00, n01, n11)
+            else:
+                _tri(st, c0, d0, d1, Vector2(u0, v0), Vector2(u0, v1), Vector2(u1, v1),
+                    n00, n10, n11)
+                _tri(st, c0, d1, c1, Vector2(u0, v0), Vector2(u1, v1), Vector2(u1, v0),
+                    n00, n11, n01)
     var am := st.commit()
     if am == null:
         return null
@@ -183,7 +193,7 @@ static func _tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3,
 ## 在竖直那两条边上会翻符号（up 与切线平行时改用了 RIGHT），四条边的深度方向对不上，角就豁开。
 static func sweep_profile(path: PackedVector3Array, profile: PackedVector2Array,
         mat: Material = null, pos: Vector3 = Vector3.ZERO, closed: bool = false,
-        axis: Vector3 = Vector3.ZERO) -> MeshInstance3D:
+        axis: Vector3 = Vector3.ZERO, round_normals := false) -> MeshInstance3D:
     if path.size() < 2 or profile.size() < 2:
         return null
     var st := SurfaceTool.new()
@@ -235,10 +245,15 @@ static func sweep_profile(path: PackedVector3Array, profile: PackedVector2Array,
             if nn0.length_squared() < 1e-9:
                 nn0 = Vector2(1, 0)
             nn0 = nn0.normalized()
+            # 只有以原点为圆心的圆管才能按半径平滑法线；线脚仍用每面的法线。
+            var nn1 := nn0
+            if round_normals:
+                nn0 = a0.normalized()
+                nn1 = a1.normalized()
             var n00v: Vector3 = r0["x"] * nn0.x + r0["y"] * nn0.y
-            var n01v: Vector3 = r0["x"] * nn0.x + r0["y"] * nn0.y
+            var n01v: Vector3 = r0["x"] * nn1.x + r0["y"] * nn1.y
             var n10v: Vector3 = r1["x"] * nn0.x + r1["y"] * nn0.y
-            var n11v: Vector3 = r1["x"] * nn0.x + r1["y"] * nn0.y
+            var n11v: Vector3 = r1["x"] * nn1.x + r1["y"] * nn1.y
             _tri(st, v00, v10, v11, Vector2(t0, 0), Vector2(t0, 1), Vector2(t1, 1),
                 n00v, n10v, n11v)
             _tri(st, v00, v11, v01, Vector2(t0, 0), Vector2(t1, 1), Vector2(t1, 0),
