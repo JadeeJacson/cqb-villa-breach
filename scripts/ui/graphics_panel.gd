@@ -78,6 +78,7 @@ func _ready() -> void:
 	_build_rows()
 	_build_footer()
 	GameState.ui_motion_changed.connect(_sync_motion)
+	GameState.steady_fixture_lights_changed.connect(_sync_steady_lights)
 
 
 func _build_title() -> void:
@@ -224,6 +225,13 @@ func _sync_motion(reduced: bool) -> void:
 		refresh()
 
 
+func _sync_steady_lights(enabled: bool) -> void:
+	# Do not rebuild controls while the player is operating this row.
+	var control := _rows.find_child("SteadyFixtureLights", true, false) as Button
+	if control != null:
+		control.text = "稳定" if enabled else "标准"
+
+
 func close_panel() -> void:
 	if not visible:
 		return
@@ -367,32 +375,39 @@ func _rebuild_rows() -> void:
 			ob.mouse_entered.connect(func() -> void: _show_hint(hint))
 			row.add_child(ob)
 	if _active_group == "display":
-		_add_motion_row()
+		_add_comfort_row("ui_reduced_motion", "减少界面动效", "UiReducedMotion",
+			"减少" if GameState.ui_reduced_motion else "标准",
+			"暂停菜单镜头、提示切换与加载装饰动画；界面立即呈现。不改变游戏内视点或画质。",
+			GameState.toggle_ui_motion)
+		_add_comfort_row("steady_fixture_lights", "室内装饰灯闪烁", "SteadyFixtureLights",
+			"稳定" if GameState.steady_fixture_lights else "标准",
+			"稳定台灯、荧光灯和故障灯的装饰闪烁，保留电源开关；其他灯光与画面效果不变。",
+			GameState.toggle_steady_fixture_lights)
 
 
 ## Personal comfort does not belong to the graphics preset schema. Keep its
 ## control in the display section and in the existing keyboard focus grid.
-func _add_motion_row() -> void:
+func _add_comfort_row(id: String, caption: String, control_id: String, value: String, hint: String, action: Callable) -> void:
 	var row := HBoxContainer.new()
-	row.name = "行-ui_reduced_motion"
+	row.name = "行-" + id
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.custom_minimum_size = Vector2(0.0, 32.0)
 	row.add_theme_constant_override("separation", 12)
 	_rows.add_child(row)
 	var label := Label.new()
-	label.name = "L:减少界面动效"
-	label.text = "减少界面动效（辅助选项）"
+	label.name = "L:" + caption
+	label.text = caption + "（辅助选项）"
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	Ui.ink(label, Ui.S_BODY, Ui.INK)
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.custom_minimum_size = Vector2(320.0, 26.0)
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(label)
-	var control := Ui.button(row, "减少" if GameState.ui_reduced_motion else "标准", Ui.S_BODY)
-	control.name = "UiReducedMotion"
+	var control := Ui.button(row, value, Ui.S_BODY)
+	control.name = control_id
 	control.custom_minimum_size = Vector2(CTRL_W, 28.0)
-	control.tooltip_text = "暂停菜单镜头、提示切换与加载装饰动画；界面立即呈现。不改变游戏内视点或画质。"
-	control.pressed.connect(GameState.toggle_ui_motion)
+	control.tooltip_text = hint
+	control.pressed.connect(action)
 	control.mouse_entered.connect(func() -> void: _show_hint(control.tooltip_text))
 
 

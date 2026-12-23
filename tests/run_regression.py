@@ -93,6 +93,7 @@ SPECS = {
     "prop_noise_lifetime": ("visuals/test_prop_noise_lifetime.gd", 150, 38, r"(?m)^\[PROP-NOISE-LIFETIME\] checks=(\d+) failed=(\d+)$"),
     "curtain_breeze": ("visuals/test_curtain_breeze.tscn", 60, 120, r"(?m)^\[CURTAIN-BREEZE\] checks=(\d+) failed=(\d+)$"),
     "interface_motion": ("ui/test_interface_motion.tscn", 80, 36, r"(?m)^\[INTERFACE-MOTION\] checks=(\d+) failed=(\d+)$"),
+    "steady_fixtures": ("ui/test_steady_fixtures.tscn", 95, 43, r"(?m)^\[STEADY-FIXTURES\] checks=(\d+) failed=(\d+)$"),
     "graphics_keyboard": ("ui/test_graphics_keyboard.tscn", 65, 27, r"(?m)^\[GRAPHICS-KEYBOARD\] checks=(\d+) failed=(\d+)$"),
     "menu_background": ("ui/test_menu_background.tscn", 45, 23, r"(?m)^\[MENU-BACKGROUND\] checks=(\d+) failed=(\d+)$"),
     "backdrop_rest": ("ui/test_backdrop_rest.tscn", 90, 18, r"(?m)^\[BACKDROP-REST\] checks=(\d+) failed=(\d+)$"),
@@ -450,7 +451,7 @@ def main() -> int:
         target, budget, _, _ = SPECS[name]
         switches = ["--script"] if target.endswith(".gd") else []
         suite_args = [*switches, f"res://tests/{target}"]
-        if name in {"loading_gate", "interface_motion", "backdrop_rest"}:
+        if name in {"loading_gate", "interface_motion", "backdrop_rest", "steady_fixtures"}:
             # 用模拟帧时间复现渐入/最短显示/淡出，不能把无界 headless 帧率当 60 Hz。
             suite_args = ["--fixed-fps", "60", *suite_args]
         expected_maps = None

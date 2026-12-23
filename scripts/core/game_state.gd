@@ -54,6 +54,22 @@ var ui_reduced_motion := false:
             menu_motion_changed.emit(not value)
 
 
+## A presentation preference only for fixtures using LampFx. Deliberately
+## independent of menu motion, rendering presets and other light effects.
+signal steady_fixture_lights_changed(enabled: bool)
+var steady_fixture_lights := false:
+    set(value):
+        if steady_fixture_lights == value:
+            return
+        steady_fixture_lights = value
+        steady_fixture_lights_changed.emit(value)
+
+
+func toggle_steady_fixture_lights() -> void:
+    steady_fixture_lights = not steady_fixture_lights
+    save_settings()
+
+
 func menu_motion_enabled() -> bool:
     return menu_background_motion and not ui_reduced_motion
 
@@ -672,6 +688,7 @@ func _load_settings() -> void:
         walk_camera_bob = int(cfg.get_value("video", "walk_camera_bob", 2))
         menu_background_motion = bool(cfg.get_value("video", "menu_background_motion", true))
         ui_reduced_motion = bool(cfg.get_value("video", "ui_reduced_motion", false))
+        steady_fixture_lights = bool(cfg.get_value("video", "steady_fixture_lights", false))
         fps_feel = clampi(int(cfg.get_value("video", "fps_feel", fps_feel)), 0, 2)
         hurt_fx = clampi(int(cfg.get_value("video", "hurt_fx", hurt_fx)), 0, 2)
         fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
@@ -823,6 +840,7 @@ func save_settings() -> void:
     cfg.set_value("video", "walk_camera_bob", walk_camera_bob)
     cfg.set_value("video", "menu_background_motion", menu_background_motion)
     cfg.set_value("video", "ui_reduced_motion", ui_reduced_motion)
+    cfg.set_value("video", "steady_fixture_lights", steady_fixture_lights)
     cfg.set_value("video", "fps_feel", clampi(fps_feel, 0, 2))
     cfg.set_value("video", "hurt_fx", clampi(hurt_fx, 0, 2))
     cfg.set_value("video", "nvg_strength", _finite_setting(nvg_strength, 0.6, 1.4, 1.0))
