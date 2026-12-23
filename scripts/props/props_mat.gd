@@ -15,6 +15,9 @@ extends RefCounted
 ##   所以灯的色温要在材质/灯色上自己给（props_tex.kelvin_to_rgb），设 lumens/temperature 不生效。
 
 const Base = preload("res://scripts/props/props_tex.gd")
+# _alloc(size, value) stores a flat roughness in RGB, with opaque alpha.
+# Worn/painted roughness maps instead encode their varying values in alpha.
+const GRAY_ROUGH := BaseMaterial3D.TEXTURE_CHANNEL_RED
 
 static var _mats: Dictionary = {}
 
@@ -55,7 +58,7 @@ static func surface(kind: String, p: Dictionary = {}) -> StandardMaterial3D:
         "fabric":
             maps = Base.fabric(p.get("color", Color(0.2, 0.28, 0.24)), int(p.get("seed", 5)),
                 int(p.get("thread", 32)), _size(p, Base.S_STD), float(p.get("wear", 0.22)))
-            _apply(m, maps, {"rough": 0.93})
+            _apply(m, maps, {"rough": 0.93}, GRAY_ROUGH)
         "leather":
             maps = Base.leather(p.get("color", Color(0.28, 0.17, 0.12)), int(p.get("seed", 6)),
                 _size(p, Base.S_STD))
@@ -63,20 +66,20 @@ static func surface(kind: String, p: Dictionary = {}) -> StandardMaterial3D:
         "carpet":
             maps = Base.carpet(p.get("color", Color(0.36, 0.27, 0.22)), int(p.get("seed", 7)),
                 _size(p, Base.S_STD))
-            _apply(m, maps, {"rough": 0.96})
+            _apply(m, maps, {"rough": 0.96}, GRAY_ROUGH)
         "rug":
             maps = Base.rug(p.get("color", Color(0.36, 0.2, 0.18)),
                 p.get("accent", Color(0.72, 0.58, 0.3)), int(p.get("seed", 8)),
                 _size(p, Base.S_LARGE))
-            _apply(m, maps, {"rough": 0.95})
+            _apply(m, maps, {"rough": 0.95}, GRAY_ROUGH)
         "plaster":
             maps = Base.plaster(p.get("color", Color(0.62, 0.6, 0.55)), int(p.get("seed", 9)),
                 _size(p, Base.S_LARGE), float(p.get("bump", 1.0)))
-            _apply(m, maps, {"rough": 0.88})
+            _apply(m, maps, {"rough": 0.88}, GRAY_ROUGH)
         "wall":
             maps = Base.wall_paint(p.get("color", Color(0.70, 0.68, 0.62)), int(p.get("seed", 10)),
                 _size(p, Base.S_LARGE))
-            _apply(m, maps, {"rough": 0.80})
+            _apply(m, maps, {"rough": 0.80}, GRAY_ROUGH)
         "tile":
             maps = Base.tile(p.get("color", Color(0.78, 0.80, 0.80)),
                 p.get("grout", Color(0.50, 0.50, 0.48)), int(p.get("seed", 11)),
@@ -98,7 +101,7 @@ static func surface(kind: String, p: Dictionary = {}) -> StandardMaterial3D:
         "concrete":
             maps = Base.concrete(p.get("color", Color(0.42, 0.42, 0.43)), int(p.get("seed", 13)),
                 _size(p, Base.S_STD))
-            _apply(m, maps, {"rough": 0.9})
+            _apply(m, maps, {"rough": 0.9}, GRAY_ROUGH)
         "metal":
             maps = Base.brushed_metal(p.get("color", Color(0.62, 0.63, 0.66)), int(p.get("seed", 14)),
                 _size(p, Base.S_STD))
@@ -115,7 +118,7 @@ static func surface(kind: String, p: Dictionary = {}) -> StandardMaterial3D:
         "paper":
             maps = Base.paper(p.get("color", Color(0.86, 0.84, 0.78)), int(p.get("seed", 17)),
                 _size(p, Base.S_PETITE))
-            _apply(m, maps, {"rough": 0.86})
+            _apply(m, maps, {"rough": 0.86}, GRAY_ROUGH)
         "spines":
             # 一整排书脊（见 props_tex.book_spines 那段注释：为什么画进贴图而不是逐本建模）。
             # uv 由调用方按"每本多宽"给，别让一张图被拉成一色条。
@@ -123,7 +126,7 @@ static func surface(kind: String, p: Dictionary = {}) -> StandardMaterial3D:
             _apply(m, maps, {"rough": 0.74, "spec": 0.35})
         "soil":
             maps = Base.soil(int(p.get("seed", 18)), _size(p, Base.S_STD))
-            _apply(m, maps, {"rough": 0.95})
+            _apply(m, maps, {"rough": 0.95}, GRAY_ROUGH)
         "leaf":
             maps = Base.leaf(String(p.get("kind", "broad")), p.get("color", Color(0.12, 0.34, 0.14)),
                 int(p.get("seed", 19)), _size(p, Base.S_STD))
@@ -135,7 +138,7 @@ static func surface(kind: String, p: Dictionary = {}) -> StandardMaterial3D:
         "art":
             maps = Base.artwork(String(p.get("style", "landscape")), int(p.get("seed", 20)),
                 _size(p, Base.S_STD))
-            _apply(m, maps, {"rough": 0.5})
+            _apply(m, maps, {"rough": 0.5}, GRAY_ROUGH)
         "glass":
             m = glass(p.get("tint", Color(0.62, 0.78, 0.86)), float(p.get("clarity", 0.16)))
         "cracked_glass":
@@ -185,7 +188,7 @@ static func surface(kind: String, p: Dictionary = {}) -> StandardMaterial3D:
             # 灯罩：织物 + 从里面透出来的光（emission 强度由调用方按灯的状态给）
             maps = Base.fabric(p.get("color", Color(0.72, 0.6, 0.42)), int(p.get("seed", 22)),
                 32, _size(p, Base.S_PETITE), 0.12)
-            _apply(m, maps, {"rough": 0.9})
+            _apply(m, maps, {"rough": 0.9}, GRAY_ROUGH)
             m.emission_enabled = true
             m.emission = p.get("glow", Base.kelvin_to_rgb(2700.0))
             m.emission_energy_multiplier = float(p.get("glow_energy", 0.55))
@@ -204,26 +207,26 @@ static func surface(kind: String, p: Dictionary = {}) -> StandardMaterial3D:
             maps = Base.brick(p.get("color", Color(0.42, 0.24, 0.19)),
                 p.get("mortar", Color(0.62, 0.60, 0.55)),
                 int(p.get("seed", 25)), int(p.get("rows", 8)), _size(p, Base.S_STD))
-            _apply(m, maps, {"rough": 0.88})
+            _apply(m, maps, {"rough": 0.88}, GRAY_ROUGH)
         "flagstone":
             maps = Base.flagstone(p.get("color", Color(0.52, 0.51, 0.48)),
                 p.get("color2", Color(0.44, 0.43, 0.40)),
                 p.get("joint", Color(0.30, 0.29, 0.26)),
                 int(p.get("cells", 5)), int(p.get("seed", 26)), _size(p, Base.S_STD))
-            _apply(m, maps, {"rough": 0.86})
+            _apply(m, maps, {"rough": 0.86}, GRAY_ROUGH)
         "conpanel":
             maps = Base.concrete_panel(p.get("color", Color(0.52, 0.52, 0.50)),
                 int(p.get("seed", 27)), int(p.get("cells_x", 3)), _size(p, Base.S_STD))
-            _apply(m, maps, {"rough": 0.9})
+            _apply(m, maps, {"rough": 0.9}, GRAY_ROUGH)
         "roof_tile":
             maps = Base.roof_tile(p.get("color", Color(0.26, 0.28, 0.31)),
                 int(p.get("seed", 28)), int(p.get("cols", 9)), _size(p, Base.S_STD))
-            _apply(m, maps, {"rough": 0.74})
+            _apply(m, maps, {"rough": 0.74}, GRAY_ROUGH)
         "pattern_carpet":
             maps = Base.pattern_carpet(p.get("color", Color(0.30, 0.14, 0.13)),
                 p.get("accent", Color(0.62, 0.50, 0.30)), int(p.get("seed", 29)),
                 _size(p, Base.S_STD))
-            _apply(m, maps, {"rough": 0.95})
+            _apply(m, maps, {"rough": 0.95}, GRAY_ROUGH)
         "plate":
             maps = Base.plate(String(p.get("text", "000")),
                 p.get("color", Color(0.14, 0.24, 0.44)),
@@ -238,7 +241,7 @@ static func surface(kind: String, p: Dictionary = {}) -> StandardMaterial3D:
             maps = Base.pegplate(p.get("color", Color(0.72, 0.68, 0.60)),
                 p.get("hole", Color(0.16, 0.15, 0.14)), float(p.get("pitch", 0.10)),
                 int(p.get("seed", 30)), _size(p, Base.S_STD))
-            _apply(m, maps, {"rough": 0.72})
+            _apply(m, maps, {"rough": 0.72}, GRAY_ROUGH)
         "solid":
             m.albedo_color = p.get("color", Color(0.6, 0.6, 0.6))
             m.roughness = float(p.get("rough", 0.8))
@@ -254,7 +257,8 @@ static func surface(kind: String, p: Dictionary = {}) -> StandardMaterial3D:
 
 
 ## 把 maps（albedo/normal/rough）装进材质
-static func _apply(m: StandardMaterial3D, maps: Dictionary, o: Dictionary) -> void:
+static func _apply(m: StandardMaterial3D, maps: Dictionary, o: Dictionary,
+        rough_channel := BaseMaterial3D.TEXTURE_CHANNEL_ALPHA) -> void:
     var alb: Texture2D = maps.get("albedo", null)
     if alb != null:
         m.albedo_texture = alb
@@ -267,8 +271,9 @@ static func _apply(m: StandardMaterial3D, maps: Dictionary, o: Dictionary) -> vo
     var rgh: Texture2D = maps.get("rough", null)
     if rgh != null:
         m.roughness_texture = rgh
-        # 工厂把数据写在 alpha 通道（见 props_tex._put 的 1,1,1,a 写法）
-        m.roughness_texture_channel = 3
+        # 与生成器对齐：带变化的 1,1,1,a 图读 alpha；不透明灰阶图读红通道。
+        # 只修正取样，不更改现有 .res 缓存，也不额外生成贴图。
+        m.roughness_texture_channel = rough_channel
         m.roughness = 1.0
     else:
         m.roughness = float(o.get("rough", 0.8))
