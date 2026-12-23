@@ -55,6 +55,9 @@ static func _path(key: String, role: String) -> String:
     var disk_role := role
     if role == "normal" and key.get_slice("|", 0) in NORMAL_V2_KEYS:
         disk_role = "normal-height2"
+    # Only the two newly painted silhouettes need fresh albedo + relief files.
+    if key.begins_with("leaf|broad|") or key.begins_with("leaf|monstera|"):
+        disk_role += "-contour2"
     return _dir() + "/" + key.md5_text() + "." + disk_role + ".res"
 
 
@@ -1031,13 +1034,12 @@ static func leaf(kind: String, tint: Color, seed: int, size: int = S_STD) -> Dic
     var px := _alloc(size)
     var hpx := _alloc(size)
     for y in size:
-        var v := float(y) / float(size)          # 0 = 叶尖，1 = 叶柄（贴图竖着放）
+        var v := float(y) / float(size)          # curved_quad: V=0 接叶柄，V=1 到叶尖。
         for x in size:
             var u := float(x) / float(size)
             var shape := _leaf_shape(kind, u, v, seed)
             var vein := _leaf_vein(kind, u, v)
             var blot := fbm(u * 1.6, v * 1.6, 6, 3, seed)
-            var edge_dark := 1.0 - _sstep(0.0, 0.18, shape) * 0.0
             var tone := 0.78 + blot * 0.34 - vein * 0.20 + (1.0 - v) * 0.06
             var curl := absf(u - 0.5) * 2.0
             var r: float = tint.r * tone * (1.0 - curl * 0.14)
@@ -1047,7 +1049,7 @@ static func leaf(kind: String, tint: Color, seed: int, size: int = S_STD) -> Dic
                 r = tint.r * tone * 1.1
                 g = tint.g * tone * 0.9
                 b = tint.b * tone * 0.7
-            var a := clampf(shape * 14.0, 0.0, 1.0) * edge_dark
+            var a := clampf(shape * 14.0, 0.0, 1.0)
             _put(px, size, x, y, r, g, b, a)
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, 0.5 + vein * 0.35 + curl * 0.22 - (1.0 - shape) * 0.4)
     var out := {
@@ -1063,18 +1065,40 @@ static func _leaf_shape(kind: String, u: float, v: float, seed: int) -> float:
     var mid := absf(u - 0.5) * 2.0                # 0 中轴 → 1 边缘
     match kind:
         "broad":
-            var w := 0.92 * pow(maxf(1.0 - pow(maxf(v - 0.12, 0.0) / 0.9, 2.4), 0.0), 0.55)
-            return w - mid
+            # The pivot lies at V=0. Bring the edge out progressively from a
+            # narrow petiole; avoid the old full-width flat end at the hinge.
+            var envelope := pow(maxf(sin(PI * pow(v, 0.8)), 0.0), 0.75)
+            return 0.92 * envelope + 0.061 * pow(1.0 - v, 7.0) - mid
         "monstera":
-            var w := 0.95 * pow(maxf(1.0 - pow(maxf(v - 0.08, 0.0) / 0.92, 2.0), 0.0), 0.5)
-            var s := w - mid
-            # 龟背竹的裂口：从边缘往里切几道槽
-            var slots := absf(_sin0((v * 9.4 + _hash2(seed, 3, seed) * 2.0) * 180.0))
-            if mid > 0.30 and slots > 0.72:
-                s -= (mid - 0.30) * 1.6
-            if v > 0.86:
-                s -= (v - 0.86) * 1.8
-            return s
+            var envelope := pow(maxf(sin(PI * pow(v, 0.79)), 0.0), 0.62)
+            var width := 0.96 * envelope + 0.06 * pow(1.0 - v, 7.0)
+            var contour := width - mid
+            if contour <= 0.0 or mid < 0.19:
+                return contour
+            # Each split tapers as it approaches the midrib, opening and
+            # curving toward the outer margin. Offset alternate sides so
+            # the leaf is not two identically cut sets of horizontal teeth.
+            var side := 1.0 if u > 0.5 else -1.0
+            var drift := float(posmod(seed, 13) - 6) * 0.0012
+            for lobe in 4:
+                var alternating := 1.0 if lobe % 2 == 0 else -1.0
+                var stop := 0.21 + float(lobe) * 0.012 + 0.035 * side * alternating
+                var outward := mid - stop
+                if outward <= 0.0:
+                    continue
+                var root_v := 0.137 + float(lobe) * 0.164 + alternating * 0.009 + side * (0.021 + alternating * 0.009) + drift
+                var center := root_v + (0.22 + 0.018 * alternating) * outward + 0.065 * outward * outward
+                var gap := (0.005 + (0.051 + 0.010 * alternating + 0.006 * side) * outward) * _sstep(0.0, 0.10, outward)
+                var boundary := 6.0 * (absf(v - center) - gap)
+                contour = minf(contour, lerpf(0.20, boundary, _sstep(0.0, 0.12, outward)))
+            # One small enclosed window on either side, away from the midrib.
+            # The right and left windows do not share the same size or height.
+            var hole_mid := 0.435 + 0.045 * side
+            var along := mid - hole_mid
+            var hole_v := 0.405 + 0.047 * side + drift + 0.23 * along
+            var a := along / (0.106 + 0.015 * side)
+            var b := (v - hole_v) / (0.017 - 0.002 * side)
+            return minf(contour, (a * a + b * b - 1.0) * 0.14)
         "blade":
             var w := 0.34 * (1.0 - pow(clampf(v / 0.98, 0.0, 1.0), 2.6))
             return w - mid
