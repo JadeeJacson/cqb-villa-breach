@@ -3,6 +3,9 @@ extends Node3D
 ## AnimationPlayer is the only bone writer in this study, not a gameplay adapter.
 signal study_loaded
 signal study_failed(reason: String)
+# Only the standalone original V2 character viewer opts into this social clip.
+var enable_greeting_study := false
+const Greeting := preload("res://scripts/characters/v2/greeting_study.gd")
 const NeutralIdle := preload("res://scripts/characters/v2/neutral_idle_study.gd")
 @export var asset_root := "res://assets/characters/v2/"
 @export var initial_clip := "ready_idle"
@@ -74,7 +77,8 @@ func _ready() -> void:
     # Optional original V2 art-only library; derivative study rigs and all
     # original baked clips keep their existing contracts.
     if asset_root == "res://assets/characters/v2/":
-        NeutralIdle.install(skeleton, animation_player)
+        if NeutralIdle.install(skeleton, animation_player) and enable_greeting_study:
+            Greeting.install(skeleton, animation_player)
     study_loaded.emit()
     play_study_clip(initial_clip, 0.0)
 
@@ -147,7 +151,7 @@ func play_study_clip(clip: String, blend_seconds := 0.12) -> bool:
     if not load_failure.is_empty() or animation_player == null or not animation_player.has_animation(clip):
         return false
     current_clip = clip
-    var armed := not clip in ["kneel_hands_up", "cuffed_idle", "finger_articulation", str(NeutralIdle.CLIP)]
+    var armed := not clip in ["kneel_hands_up", "cuffed_idle", "finger_articulation", str(NeutralIdle.CLIP), str(Greeting.CLIP)]
     for mesh in weapon_meshes:
         mesh.visible = armed
     for mesh in cuff_meshes:

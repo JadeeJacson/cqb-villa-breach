@@ -1,5 +1,6 @@
 extends Node3D
 const Actor = preload("res://scripts/characters/v2/character_v2.gd")
+const Greeting := preload("res://scripts/characters/v2/greeting_study.gd")
 const NeutralIdle := preload("res://scripts/characters/v2/neutral_idle_study.gd")
 const CLIPS := ["ready_idle","aim_idle","walk_ready","crouch_ready","crouch_walk","kneel_hands_up","cuffed_idle","look_scan","finger_articulation"]
 const LABELS := ["1 Ready","2 Aim study","3 Walk","4 Crouch","5 Crouch walk","6 Hands up","7 Cuffed","8 Scan","9 Fingers"]
@@ -73,6 +74,7 @@ func _ready() -> void:
     add_child(camera)
     _place_camera()
     actor = Actor.new()
+    actor.enable_greeting_study = true
     add_child(actor)
     overlay = MeshInstance3D.new()
     overlay.mesh = lines
@@ -87,6 +89,7 @@ func _ready() -> void:
     if not actor.load_failure.is_empty():
         status.text = "FAILED: " + actor.load_failure
         return
+    actor.animation_player.animation_finished.connect(_clip_finished)
     _select("ready_idle")
     if not OS.get_environment("CQB_CAPTURE_PATH").is_empty():
         _capture()
@@ -161,7 +164,7 @@ func _make_ui() -> void:
     title.add_theme_font_size_override("font_size",24)
     layer.add_child(title)
     var subtitle := Label.new()
-    subtitle.text = "164 deform bones | 9 baked clips + neutral rest | CC0 human foundation | not gameplay-integrated"
+    subtitle.text = "164 deform bones | 9 baked clips + optional art studies | CC0 human foundation | not gameplay-integrated"
     subtitle.position = Vector2(28,60)
     subtitle.add_theme_font_size_override("font_size",15)
     layer.add_child(subtitle)
@@ -240,16 +243,35 @@ func _make_ui() -> void:
     neutral.disabled = actor == null or actor.animation_player == null or not actor.animation_player.has_animation(NeutralIdle.CLIP)
     neutral.pressed.connect(_select.bind(str(NeutralIdle.CLIP)))
     layer.add_child(neutral)
+    var hello := Button.new()
+    hello.name = "FriendlyGreeting"
+    hello.text = "Say hello  [H]"
+    hello.tooltip_text = "Wave once with an open hand, then return to neutral rest."
+    hello.focus_mode = Control.FOCUS_ALL
+    hello.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+    hello.offset_left = -212
+    hello.offset_right = -26
+    hello.offset_top = 166
+    hello.offset_bottom = 207
+    hello.disabled = actor == null or actor.animation_player == null or not actor.animation_player.has_animation(Greeting.CLIP)
+    hello.pressed.connect(_select.bind(str(Greeting.CLIP)))
+    layer.add_child(hello)
     var help := Label.new()
-    help.text = "Drag: orbit  |  Wheel: zoom  |  Space: pause  |  B: bones  |  F: face / figure  |  1-9: pose  |  N: neutral rest"
+    help.text = "Drag: orbit  |  Wheel: zoom  |  Space: pause  |  B: bones  |  F: face / figure  |  1-9: pose  |  N: rest  |  H: hello"
     help.add_theme_font_size_override("font_size",14)
     panel.add_child(help)
+
+func _clip_finished(clip: StringName) -> void:
+    if clip == Greeting.CLIP and actor.current_clip == str(clip):
+        _select(str(NeutralIdle.CLIP))
 
 func _select(clip: String) -> void:
     if actor.play_study_clip(clip):
         paused = false
         if clip == str(NeutralIdle.CLIP):
             status.text = "Neutral rest / slow breathing"
+        elif clip == str(Greeting.CLIP):
+            status.text = "Say hello / open-hand wave, then rest"
         else:
             status.text = clip + "  /  training rifle hidden in unarmed states"
 
@@ -269,6 +291,7 @@ func _unhandled_input(event: InputEvent) -> void:
         if event.keycode>=KEY_1 and event.keycode<=KEY_9: _select(CLIPS[event.keycode-KEY_1])
         elif event.keycode == KEY_F: set_portrait_view(not portrait_view)
         elif event.keycode == KEY_V: _start_blink()
+        elif event.keycode == KEY_H: _select(str(Greeting.CLIP))
         elif event.keycode == KEY_N: _select(str(NeutralIdle.CLIP))
         elif event.keycode == KEY_B: overlay.visible = not overlay.visible
         elif event.keycode == KEY_SPACE:

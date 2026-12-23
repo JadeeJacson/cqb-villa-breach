@@ -83,3 +83,31 @@ static func bake(item: MeshInstance3D, sk: Skeleton3D) -> Dictionary:
     if maximum_rest_error>.0001:
         return {"ok":false,"error":"rest reconstruction error %f"%maximum_rest_error}
     return {"ok":true,"mesh":mesh,"rest_error":maximum_rest_error}
+
+static func save_visible_pose(anchor: Node,actor: Node3D,path: String) -> Dictionary:
+    var group:=Node3D.new()
+    group.name="NeutralRestReview"
+    anchor.add_child(group)
+    for item: MeshInstance3D in actor.meshes:
+        if not item.is_visible_in_tree():continue
+        var result:=bake(item,actor.skeleton)
+        if not result.ok:
+            push_error("Neutral art export failed: "+str(item.name)+": "+str(result.error))
+            group.free()
+            return result
+        var baked: ArrayMesh=result.mesh
+        print("NEUTRAL_REVIEW_BIND ",item.name," rest_error_m=",result.rest_error)
+        var piece:=MeshInstance3D.new()
+        piece.name=item.name
+        piece.mesh=baked
+        group.add_child(piece)
+        piece.global_transform=item.global_transform
+        for i in baked.get_surface_count():
+            piece.set_surface_override_material(i,item.get_active_material(i))
+    var doc:=GLTFDocument.new()
+    var state:=GLTFState.new()
+    var err:=doc.append_from_scene(group,state)
+    if err==OK:err=doc.write_to_filesystem(state,path)
+    var count:=group.get_child_count()
+    group.free()
+    return {"ok":err==OK,"error":error_string(err),"count":count}

@@ -38,33 +38,10 @@ func _finite_pose(sk: Skeleton3D) -> bool:
     return true
 
 func _export_pose(actor: Node3D,path: String) -> void:
-    var group:=Node3D.new()
-    group.name="NeutralRestReview"
-    add_child(group)
-    for item: MeshInstance3D in actor.meshes:
-        if not item.is_visible_in_tree():continue
-        var result:=ReviewExport.bake(item,actor.skeleton)
-        if not result.ok:
-            push_error("Neutral art export failed: "+str(item.name)+": "+str(result.error))
-            failed+=1
-            continue
-        var baked: ArrayMesh=result.mesh
-        print("NEUTRAL_REVIEW_BIND ",item.name," rest_error_m=",result.rest_error)
-        var piece:=MeshInstance3D.new()
-        piece.name=item.name
-        piece.mesh=baked
-        group.add_child(piece)
-        piece.global_transform=item.global_transform
-        for i in baked.get_surface_count():
-            piece.set_surface_override_material(i,item.get_active_material(i))
-    var doc:=GLTFDocument.new()
-    var state:=GLTFState.new()
-    var err:=doc.append_from_scene(group,state)
-    if err==OK:err=doc.write_to_filesystem(state,path)
-    if err!=OK:
-        push_error("Neutral pose export failed: "+error_string(err))
+    var result:=ReviewExport.save_visible_pose(self,actor,path)
+    if not result.ok:
+        push_error("Neutral pose export failed: "+str(result))
         failed+=1
-    group.free()
 
 func _run() -> void:
     var lab:=LabScene.instantiate()

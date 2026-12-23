@@ -84,6 +84,7 @@ SPECS = {
     "lotus_jar": ("visuals/test_lotus_jar.tscn", 90, 30, r"(?m)^\[LOTUS-JAR\] checks=(\d+) failed=(\d+)$"),
     "leaf_silhouette": ("visuals/test_leaf_silhouette.gd", 45, 23, r"(?m)^\[LEAF-SILHOUETTE\] checks=(\d+) failed=(\d+)$"),
     "neutral_blink": ("visuals/test_neutral_blink.gd", 75, 28, r"(?m)^\[NEUTRAL-BLINK\] checks=(\d+) failed=(\d+)$"),
+    "greeting_study": ("visuals/test_greeting_study.tscn", 95, 25, r"(?m)^\[GREETING-STUDY\] checks=(\d+) failed=(\d+)$"),
     "neutral_rest": ("visuals/test_neutral_rest.tscn", 90, 31, r"(?m)^\[NEUTRAL-REST\] checks=(\d+) failed=(\d+)$"),
     "neutral_skin": ("visuals/test_neutral_skin.gd", 45, 15, r"(?m)^\[NEUTRAL-SKIN\] checks=(\d+) failed=(\d+)$"),
     "neutral_brow": ("visuals/test_neutral_brow_fit.gd", 45, 12, r"(?m)^\[NEUTRAL-BROW\] checks=(\d+) failed=(\d+)$"),
