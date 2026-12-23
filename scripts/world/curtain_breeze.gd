@@ -30,8 +30,15 @@ static func attach(panel: Node3D, backdrop: bool) -> void:
     controller._phase=float(posmod(String(panel.name).hash(),360))*PI/180.0
     panel.add_child(controller)
 
+func _ready()->void:
+    if menu_preview:
+        # The entire backdrop is assembled before entry to the tree. Apply
+        # this here, after Godot enables scripted _process during entry.
+        GameState.menu_motion_changed.connect(set_process)
+        set_process(GameState.menu_motion_enabled())
+
 func _process(delta:float)->void:
-    if menu_preview and not GameState.menu_background_motion:return
+    if menu_preview and not GameState.menu_motion_enabled():return
     if not is_instance_valid(fabric) or not is_finite(delta) or delta<=0:return
     _clock+=delta
     var mix:=smoothstep(0.0,.8,_clock)*sin(_clock*TAU/PERIOD+_phase)

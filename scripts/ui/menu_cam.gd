@@ -45,8 +45,17 @@ func setup(root: Node3D, map_key: String) -> void:
         _apply_orbit()
     else:
         _apply()
-    if not GameState.menu_motion_enabled():
+    if not GameState.menu_motion_changed.is_connected(_sync_motion):
+        GameState.menu_motion_changed.connect(_sync_motion)
+    _sync_motion(GameState.menu_motion_enabled())
+
+
+func _sync_motion(enabled: bool) -> void:
+    # Settle the current fade once, then don't dispatch idle callbacks while
+    # the background is static. Resuming keeps this camera and its shot clock.
+    if not enabled:
         _hold_still()
+    set_process(enabled)
 
 
 func _hold_still() -> void:

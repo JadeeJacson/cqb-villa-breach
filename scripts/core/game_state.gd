@@ -32,7 +32,14 @@ var walk_camera_bob := 2:
         walk_camera_bob = clampi(value, 0, WALK_BOB_NAMES.size() - 1)
 
 ## Still/animated main menu preview, independent of in-game walk motion and quality.
-var menu_background_motion := true
+signal menu_motion_changed(enabled: bool)
+var menu_background_motion := true:
+    set(value):
+        if menu_background_motion == value:
+            return
+        menu_background_motion = value
+        if not ui_reduced_motion:
+            menu_motion_changed.emit(value)
 
 ## Accessibility preference for nonessential menu/loading motion. Independent
 ## of render presets and of all in-world camera/character motion.
@@ -43,6 +50,8 @@ var ui_reduced_motion := false:
             return
         ui_reduced_motion = value
         ui_motion_changed.emit(value)
+        if menu_background_motion:
+            menu_motion_changed.emit(not value)
 
 
 func menu_motion_enabled() -> bool:
