@@ -100,8 +100,10 @@ static func mesh_quad(w: float, h: float, vertical: bool = false) -> PlaneMesh:
 ## 高度按 profile 的最低点为原点，输出网格的局部原点在 y=0（放在桌面上才对得上）。
 static func lathe(profile: PackedVector2Array, seg: int = 20, mat: Material = null,
         pos: Vector3 = Vector3.ZERO, uv_repeat: float = 1.0, outward_faces := false,
-        balanced_corners := false) -> MeshInstance3D:
-    if profile.size() < 2:
+        balanced_corners := false, chart_v := PackedFloat32Array()) -> MeshInstance3D:
+    # Optional V for each profile ring separates interior/exterior art charts;
+    # every existing caller still gets the original metre-based V coordinates.
+    if profile.size() < 2 or (not chart_v.is_empty() and chart_v.size() != profile.size()):
         return null
     var st := SurfaceTool.new()
     st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -133,6 +135,8 @@ static func lathe(profile: PackedVector2Array, seg: int = 20, mat: Material = nu
         var p1: Vector2 = profile[i + 1]
         var m0: Vector2 = nrm[i]
         var m1: Vector2 = nrm[i + 1]
+        var t0: float = p0.y if chart_v.is_empty() else chart_v[i]
+        var t1: float = p1.y if chart_v.is_empty() else chart_v[i + 1]
         for j in ring:
             var a0 := float(j) / float(seg) * TAU_
             var a1 := float(j + 1) / float(seg) * TAU_
@@ -151,15 +155,15 @@ static func lathe(profile: PackedVector2Array, seg: int = 20, mat: Material = nu
             if outward_faces:
                 # 低/高半径为零时只需一个三角；末段回到起点，不多绕一个扇区。
                 if p1.x != 0.0:
-                    _tri(st, c0, d1, d0, Vector2(u0, v0), Vector2(u1, v1), Vector2(u0, v1),
+                    _tri(st, c0, d1, d0, Vector2(u0, t0), Vector2(u1, t1), Vector2(u0, t1),
                         n00, n11, n10)
                 if p0.x != 0.0:
-                    _tri(st, c0, c1, d1, Vector2(u0, v0), Vector2(u1, v0), Vector2(u1, v1),
+                    _tri(st, c0, c1, d1, Vector2(u0, t0), Vector2(u1, t0), Vector2(u1, t1),
                         n00, n01, n11)
             else:
-                _tri(st, c0, d0, d1, Vector2(u0, v0), Vector2(u0, v1), Vector2(u1, v1),
+                _tri(st, c0, d0, d1, Vector2(u0, t0), Vector2(u0, t1), Vector2(u1, t1),
                     n00, n10, n11)
-                _tri(st, c0, d1, c1, Vector2(u0, v0), Vector2(u1, v1), Vector2(u1, v0),
+                _tri(st, c0, d1, c1, Vector2(u0, t0), Vector2(u1, t1), Vector2(u1, t0),
                     n00, n11, n01)
     var am := st.commit()
     if am == null:
