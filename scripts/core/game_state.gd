@@ -21,6 +21,8 @@ var best_scores := {}            # "2026-10-01" -> "S"
 
 # ---- 设置 ----
 var sensitivity := 0.0022        # 鼠标灵敏度（rad / pixel）
+signal master_mute_changed(muted: bool)
+var master_muted := false
 var volume_db := 0.0             # 主音量
 var voice_volume_db := 0.0       # 语音分轨音量（P4-5 F2，0=与总音量齐平）
 var ambience_volume_db := 0.0    # 环境分轨音量（同上）
@@ -678,9 +680,13 @@ func restart() -> void:
 # ============================================================
 
 func _load_settings() -> void:
+    var old_mute := master_muted
+    master_muted = false
     var cfg := ConfigFile.new()
     if cfg.load(SETTINGS_PATH) == OK:
         sensitivity = cfg.get_value("input", "sensitivity", sensitivity)
+        var stored_mute: Variant = cfg.get_value("audio", "master_muted", false)
+        master_muted = stored_mute if stored_mute is bool else false
         volume_db = cfg.get_value("audio", "volume_db", volume_db)
         voice_volume_db = cfg.get_value("audio", "voice_volume_db", voice_volume_db)
         ambience_volume_db = cfg.get_value("audio", "ambience_volume_db", ambience_volume_db)
@@ -799,6 +805,8 @@ func _load_settings() -> void:
         if optic != WeaponData.OPTIC_DOT and not is_unlocked("scope"):
             optic = WeaponData.OPTIC_DOT
     _apply_volume()
+    if old_mute != master_muted:
+        master_mute_changed.emit(master_muted)
     _apply_keybinds()
 
 
@@ -833,6 +841,7 @@ func save_settings() -> void:
     cfg.set_value("input", "keybinds", keybinds)
     cfg.set_value("input", "crouch_toggle", crouch_toggle)
     cfg.set_value("input", "lean_toggle", lean_toggle)
+    cfg.set_value("audio", "master_muted", master_muted)
     cfg.set_value("audio", "volume_db", volume_db)
     cfg.set_value("audio", "voice_volume_db", voice_volume_db)
     cfg.set_value("audio", "ambience_volume_db", ambience_volume_db)
@@ -867,10 +876,27 @@ func save_settings() -> void:
     _apply_volume()
 
 
+## Master mute is an output gate, not a gain preset. Preserve all saved keys
+## when this stand-alone switch is the only thing the person changed.
+func set_master_muted(value: bool) -> Error:
+    if master_muted == value:
+        return OK
+    master_muted = value
+    _apply_volume()
+    master_mute_changed.emit(value)
+    var cfg := ConfigFile.new()
+    var status := cfg.load(SETTINGS_PATH)
+    if status != OK and status != ERR_FILE_NOT_FOUND:
+        return status
+    cfg.set_value("audio", "master_muted", value)
+    return cfg.save(SETTINGS_PATH)
+
+
 func _apply_volume() -> void:
     var idx := AudioServer.get_bus_index("Master")
     if idx >= 0:
         AudioServer.set_bus_volume_db(idx, volume_db)
+        AudioServer.set_bus_mute(idx, master_muted)
     # 分轨（P4-5 F2）：总线由 AudioManager 建（autoload 顺序在后时可能还没建），缺了就跳过
     var vidx := AudioServer.get_bus_index("Voice")
     if vidx >= 0:

@@ -18,6 +18,7 @@ const Ach := preload("res://scripts/core/achievements.gd")
 const Ui := preload("res://scripts/ui/ui_kit.gd")
 const Motion := preload("res://scripts/ui/ui_motion.gd")
 ## 画质与性能面板（与暂停菜单共用同一份实现）
+const MasterMute := preload("res://scripts/ui/master_mute_control.gd")
 const GraphicsPanel = preload("res://scripts/ui/graphics_panel.gd")
 const TdmSetupPanel = preload("res://scripts/ui/tdm_setup_panel.gd")
 
@@ -70,6 +71,7 @@ var _loadout_panel: Control
 var _ach_panel: Control
 ## 画质与性能面板：自带的 CanvasLayer，压在菜单之上（layer 50）
 var _graphics_entry: Button
+var _mute_entry: Button
 var _graphics_panel: CanvasLayer
 var _tdm_panel: CanvasLayer
 var _ach_rt: RichTextLabel
@@ -133,6 +135,8 @@ func _ready() -> void:
     _refresh_loadout()
     for panel in [_help_panel, _loadout_panel, _ach_panel]:
         (panel as Control).visibility_changed.connect(_sync_cards)
+    _graphics_panel.visibility_changed.connect(_sync_cards)
+    _tdm_panel.visibility_changed.connect(_sync_cards)
     _sync_cards()
     GameState.ui_motion_changed.connect(_sync_motion)
     _sync_motion(GameState.ui_reduced_motion)
@@ -460,6 +464,7 @@ func _build_links() -> void:
         if _graphics_panel != null:
             _graphics_panel.open_panel())
     GraphicsPanel.Keyboard.enable(_graphics_entry)
+    _mute_entry = MasterMute.add_to(_root,_graphics_entry)
     _link(row, "退出", func() -> void: quit_requested.emit())
 
 
@@ -567,6 +572,9 @@ func _sync_cards() -> void:
     for c in _hide_on_modal:
         if c != null:
             (c as Control).visible = not modal
+    if _mute_entry:
+        _mute_entry.visible = not modal and (_graphics_panel == null or not _graphics_panel.visible) \
+            and (_tdm_panel == null or not _tdm_panel.visible)
 
 
 func _next_tip() -> void:

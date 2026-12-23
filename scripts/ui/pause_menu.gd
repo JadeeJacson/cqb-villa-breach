@@ -7,6 +7,7 @@ extends CanvasLayer
 const Ui := preload("res://scripts/ui/ui_kit.gd")
 const Motion := preload("res://scripts/ui/ui_motion.gd")
 ## 画质与性能面板（与主菜单共用同一份实现）
+const MasterMute := preload("res://scripts/ui/master_mute_control.gd")
 const GraphicsPanel = preload("res://scripts/ui/graphics_panel.gd")
 
 signal resume_requested
@@ -181,6 +182,7 @@ func _ready() -> void:
         if _graphics_panel != null:
             _graphics_panel.open_panel())
     GraphicsPanel.Keyboard.enable(_graphics_entry)
+    var mute_entry := MasterMute.add_to(root,_graphics_entry)
     var nvg_bg := ColorRect.new()
     nvg_bg.color = Color(0.02, 0.03, 0.025, 0.98)
     nvg_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -213,6 +215,11 @@ func _ready() -> void:
     _graphics_panel = GraphicsPanel.new()
     _graphics_panel.name = "画质与性能"
     add_child(_graphics_panel)
+    var sync_mute_visibility := func() -> void:
+        mute_entry.visible = not (_bind_panel.visible or nvg_panel.visible or _graphics_panel.visible)
+    for cover in [_bind_panel, nvg_panel, _graphics_panel]:
+        cover.visibility_changed.connect(sync_mute_visibility)
+    sync_mute_visibility.call()
     # 菜单收起时把面板一起收起：CanvasLayer 的可见性不随父节点走，得自己收。
     visibility_changed.connect(func() -> void:
         if not visible and _graphics_panel != null:

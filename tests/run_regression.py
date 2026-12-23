@@ -100,6 +100,7 @@ SPECS = {
     "interface_motion": ("ui/test_interface_motion.tscn", 80, 36, r"(?m)^\[INTERFACE-MOTION\] checks=(\d+) failed=(\d+)$"),
     "steady_fixtures": ("ui/test_steady_fixtures.tscn", 95, 43, r"(?m)^\[STEADY-FIXTURES\] checks=(\d+) failed=(\d+)$"),
     "graphics_keyboard": ("ui/test_graphics_keyboard.tscn", 65, 27, r"(?m)^\[GRAPHICS-KEYBOARD\] checks=(\d+) failed=(\d+)$"),
+    "master_mute": ("ui/test_master_mute.tscn", 90, 27, r"(?m)^\[MASTER-MUTE\] checks=(\d+) failed=(\d+)$"),
     "menu_background": ("ui/test_menu_background.tscn", 45, 23, r"(?m)^\[MENU-BACKGROUND\] checks=(\d+) failed=(\d+)$"),
     "backdrop_rest": ("ui/test_backdrop_rest.tscn", 90, 18, r"(?m)^\[BACKDROP-REST\] checks=(\d+) failed=(\d+)$"),
     "cafe_print_map": ("mall_reset/cafe_print_map.tscn", 90, 4, r"(?m)^\[MALL-CAFE-MAP\] checks=(\d+) failed=(\d+)$"),

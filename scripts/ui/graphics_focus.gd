@@ -1,5 +1,6 @@
 extends RefCounted
-## Navigation applies only to the graphics modal and its own two launch buttons.
+## The grid belongs to the graphics modal; its focus outline is also reusable
+## by explicitly keyboard-enabled menu controls such as the output switch.
 ## Leave gameplay and the shared UI button factory untouched.
 
 const Ui := preload("res://scripts/ui/ui_kit.gd")
