@@ -22,6 +22,7 @@ const LEAF_SURFACES := [
     &"dining_props__VL_LeafLight",
 ]
 const LEAF_FINISH := "res://assets/environment/villa_leaf_finish/veined_leaf_template.tres"
+const SPUN_BRASS := "res://assets/environment/villa_spun_brass/turned_brass.tres"
 const BOOK_FINISH := "res://assets/environment/villa_books/bindings.tres"
 # Only upright merged volumes have the four printed sleeve charts. Other
 # paper surfaces and horizontal coffee-table books keep their old finishes.
@@ -170,6 +171,10 @@ static func _materials(scenes: Dictionary, bindings: Dictionary) -> Dictionary:
     if books == null or books.albedo_texture == null or books.metallic_texture == null or books.roughness_texture != books.metallic_texture:
         return _fail("incomplete_bound_book_finish")
     shared[books.resource_name] = books
+    var brass := load(SPUN_BRASS) as StandardMaterial3D
+    if brass == null or brass.roughness_texture == null or brass.normal_texture == null:
+        return _fail("incomplete_spun_brass")
+    shared[brass.resource_name] = brass
     return {"ok": true, "shared": shared, "catalogs": catalogs}
 
 ## The authored 3.65 x 3.90 m rug used metre-projected linen UVs (0.65m/tile).
@@ -220,6 +225,15 @@ static func _apply_materials(node: Node, shared: Dictionary, counts: Dictionary)
             # ceramic objects (cups and vases) keep their distinct original finish.
             elif binding == "VL_Ceramic" and node.name == &"dining_props__VL_Ceramic" and shared.has("VL_ShorelineGlaze"):
                 binding = "VL_ShorelineGlaze"
+            elif binding == "VL_Brass" and node.name == &"pendant_round__VL_Brass" and shared.has("VL_SpunBrassTemplate"):
+                if not shared.has("VL_SpunBrass"):
+                    var brass := shared["VL_SpunBrassTemplate"].duplicate() as StandardMaterial3D
+                    brass.resource_name = "VL_SpunBrass"
+                    # Preserve the actual imported metal tint. Its highlight
+                    # comes from existing scene lights and the local finish.
+                    brass.albedo_color = (old as StandardMaterial3D).albedo_color
+                    shared[brass.resource_name] = brass
+                binding = "VL_SpunBrass"
             elif is_clothbound_book(node.name, binding) and shared.has("VL_ClothboundEditions"):
                 binding = "VL_ClothboundEditions"
             elif node.name in LEAF_SURFACES and binding in ["VL_Leaf", "VL_LeafLight"] and shared.has("VL_LeafFinishTemplate"):

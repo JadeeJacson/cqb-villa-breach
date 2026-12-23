@@ -310,8 +310,8 @@
       "id": "pendant_round",
       "file": "pendant_round.gltf",
       "type": "geometry",
-      "sha256": "810195da86d5ec815820c4b501d16c51b7f1b32a9ae986ede721a5d1494d3059",
-      "bytes": 54281,
+      "sha256": "ebc2b1c03ffbb5754d2631ecf411ccb3e8fe495a88af6be14a80792e59a383d3",
+      "bytes": 54751,
       "meshes": 3,
       "nodes": 3,
       "primitives": 3,
@@ -740,5 +740,15 @@
     "tools/art/prepare_villa_textures.py": "54e5c2ccd43ac8b914b3d3335663ca2d64fd86794edc14fb9aece36e6fd8a612",
     "tools/art/embed_gltf.py": "dc0fdeae5a21f090ff4caf2f15ef6666ddd4613f821b8c61c3688cb959925bfd",
     "data/art/villa_texture_sources.json": "da7113d2d7bd0f23da7d412400ac735cdc98e6e6fca33141c486e554bf828cc0"
+  },
+  "spun_brass_chart": {
+    "source_sha256": "810195da86d5ec815820c4b501d16c51b7f1b32a9ae986ede721a5d1494d3059",
+    "triangles": 960,
+    "split_vertices": 11,
+    "collapsed_before": 96,
+    "collapsed_after": 0,
+    "seam_triangles_before": 20,
+    "target_sha256": "ebc2b1c03ffbb5754d2631ecf411ccb3e8fe495a88af6be14a80792e59a383d3",
+    "tool": "tools/art/repair_villa_spun_brass.py"
   }
 }

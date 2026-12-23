@@ -240,7 +240,7 @@ def rod(name,a,b,radius,mat='VL_BlackMetal',vertices=12):
     return ob
 
 
-def lathe(name,center,profile,mat,segments=32):
+def lathe(name,center,profile,mat,segments=32,arc_uv=False):
     vertices=[]
     for y,r in profile:
         for i in range(segments):
@@ -261,6 +261,10 @@ def lathe(name,center,profile,mat,segments=32):
     for poly in mesh.polygons:poly.use_smooth=len(poly.vertices)==4
     # Cylindrical metre UVs preserve believable wood/fabric scale.
     layer=mesh.uv_layers.new(name='UVMap')
+    profile_arc=[0.0]
+    if arc_uv:
+        for a,b in zip(profile,profile[1:]):
+            profile_arc.append(profile_arc[-1]+math.dist(a,b))
     for face in mesh.polygons:
         sectors={v % segments for v in face.vertices}
         # Only these textured lathe finishes need separate planar cap UVs
@@ -271,7 +275,13 @@ def lathe(name,center,profile,mat,segments=32):
         tile=TILE.get(mat,1)
         for loop in face.loop_indices:
             i=mesh.loops[loop].vertex_index;ring=i//segments
-            if cap:
+            if arc_uv:
+                sector=i%segments
+                u=1.0 if sector==0 and segments-1 in sectors else sector/segments
+                # glTF flips V; keep turning marks continuous from rim over
+                # the outer wall, the rolled opening and the inner surface.
+                layer.data[loop].uv=(u,1-profile_arc[ring]/profile_arc[-1])
+            elif cap:
                 co=mesh.vertices[i].co
                 layer.data[loop].uv=(co.x/tile,co.y/tile)
             else:
@@ -534,7 +544,7 @@ rod('ShadeSupport',[-.17,1.82,0],[.17,1.82,0],.0025,'VL_BlackMetal')
 begin('pendant_round')
 for x in [-.20,.20]:rod('Suspension',[x,3.18,0],[x,2.67,0],.0018,'VL_BlackMetal',8)
 lathe('CeilingRose',[0,3.15,0],[(0,.10),(.03,.10),(.045,.087)],'VL_BlackMetal',24)
-lathe('Shade',[0,2.51,0],[(0,.34),(.025,.35),(.23,.26),(.31,.095),(.32,.04),(.308,.037),(.302,.087),(.22,.249),(.025,.338),(0,.328),(0,.34)],'VL_Brass',48)
+lathe('Shade',[0,2.51,0],[(0,.34),(.025,.35),(.23,.26),(.31,.095),(.32,.04),(.308,.037),(.302,.087),(.22,.249),(.025,.338),(0,.328),(0,.34)],'VL_Brass',48,arc_uv=True)
 lathe('OpalDiffuser',[0,2.51,0],[(0,.31),(.015,.325),(.024,.31)],'VL_Practical',40)
 
 begin('pendant_linear')
