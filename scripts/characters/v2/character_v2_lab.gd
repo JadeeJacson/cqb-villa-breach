@@ -1,5 +1,10 @@
 extends Node3D
 const Actor = preload("res://scripts/characters/v2/character_v2.gd")
+signal exhibit_close_requested
+@export var portrait_exhibit:=false
+const ExhibitUi:=preload("res://scripts/characters/v2/portrait_exhibit_ui.gd")
+var _exhibit_ui:ExhibitUi
+var _exhibit_return_still:=false
 const Smile := preload("res://scripts/characters/v2/portrait_smile_study.gd")
 const Greeting := preload("res://scripts/characters/v2/greeting_study.gd")
 const NeutralIdle := preload("res://scripts/characters/v2/neutral_idle_study.gd")
@@ -88,13 +93,32 @@ func _ready() -> void:
     overlay.material_override = bone_material
     overlay.visible = false
     add_child(overlay)
-    _make_ui()
+    _resolve_portrait_model()
+    if portrait_exhibit:
+        _make_exhibit()
+    else:
+        _make_ui()
     if not actor.load_failure.is_empty():
         status.text = "FAILED: " + actor.load_failure
         return
     actor.animation_player.animation_finished.connect(_clip_finished)
-    _select("ready_idle")
-    if not OS.get_environment("CQB_CAPTURE_PATH").is_empty():
+    if portrait_exhibit:
+        # Display the actual neutral frame immediately, without a crossfade
+        # from the asset's old technical-viewer startup pose.
+        if actor.play_study_clip(str(NeutralIdle.CLIP),0.0):
+            actor.animation_player.advance(0.0)
+            # The historical viewer is also used from standalone --script
+            # studies, which resolve preloads before autoloads are registered.
+            var settings:=get_node_or_null("/root/GameState")
+            if settings!=null and bool(settings.get("ui_reduced_motion")):
+                _exhibit_toggle_pause()
+            else:
+                _exhibit_status()
+        else:
+            status.text="当前安装缺少自然站姿。"
+    else:
+        _select("ready_idle")
+    if not portrait_exhibit and not OS.get_environment("CQB_CAPTURE_PATH").is_empty():
         _capture()
 
 func _studio_backdrop() -> ArrayMesh:
@@ -158,8 +182,82 @@ func set_portrait_view(activate: bool) -> void:
     _smile_button.disabled=not portrait_view or _smile.head==null
     _blink_button.visible = portrait_view
     _blink_button.disabled = not portrait_view or _blink_shape < 0
-    _framing_button.text = "Full figure  [F]" if portrait_view else "Frame face  [F]"
+    if portrait_exhibit:
+        _framing_button.text="返回全身     F" if portrait_view else "近看面部     F"
+    else:
+        _framing_button.text = "Full figure  [F]" if portrait_view else "Frame face  [F]"
     _place_camera()
+
+func _resolve_portrait_model()->void:
+    if actor != null and actor.skeleton != null and actor.load_failure.is_empty():
+        _eye_left = actor.skeleton.find_bone("eye.L")
+        _eye_right = actor.skeleton.find_bone("eye.R")
+    if actor != null and actor.load_failure.is_empty():
+        for item in actor.meshes:
+            var part := item as MeshInstance3D
+            if part == null or part.get_blend_shape_count() == 0:
+                continue
+            var index := part.find_blend_shape_by_name("NeutralBlink")
+            if index >= 0:
+                _blink_head = part
+                _blink_shape = index
+                break
+    for entry:Dictionary in actor.manifest.get("modules",[]):
+        if entry.get("primary",false):
+            _smile.attach(_blink_head,String(entry.get("sha256","")))
+            break
+
+
+func _make_exhibit()->void:
+    _exhibit_ui=ExhibitUi.new();add_child(_exhibit_ui);_exhibit_ui.setup(self)
+    status=_exhibit_ui.status;_framing_button=_exhibit_ui.frame
+    _blink_button=_exhibit_ui.blink;_smile_button=_exhibit_ui.smile
+    _framing_button.disabled=_eye_left<0 or _eye_right<0
+    _blink_button.hide();_blink_button.disabled=true
+    _smile_button.hide();_smile_button.disabled=true
+    _exhibit_ui.wave.disabled=actor.animation_player==null or not actor.animation_player.has_animation(Greeting.CLIP)
+    _exhibit_ui.rest.disabled=actor.animation_player==null or not actor.animation_player.has_animation(NeutralIdle.CLIP)
+
+func _exhibit_rest()->void:
+    _exhibit_return_still=false
+    _select(str(NeutralIdle.CLIP))
+
+func _exhibit_wave()->void:
+    if actor.current_clip!=str(Greeting.CLIP):_exhibit_return_still=paused
+    if portrait_view:set_portrait_view(false)
+    _select(str(Greeting.CLIP))
+
+func _exhibit_frame()->void:
+    set_portrait_view(not portrait_view)
+
+func _exhibit_toggle_pause()->void:
+    if actor.animation_player==null:return
+    paused=not paused
+    if paused:actor.animation_player.pause()
+    else:actor.animation_player.play()
+    _exhibit_status()
+
+func _exhibit_status()->void:
+    if _exhibit_ui==null:return
+    var current:="挥手问好" if actor.current_clip==str(Greeting.CLIP) else "自然站姿"
+    status.text=("已暂停 · " if paused else "正在展示 · ")+current
+    _exhibit_ui.freeze.text="继续身体     P" if paused else "暂停身体     P"
+
+func _exhibit_recenter()->void:
+    if portrait_view:
+        focus=_face_pivot();yaw=.12;elevation=.06;distance=.62
+    else:
+        focus=Vector3(0,.90,0);yaw=.45;elevation=.24;distance=4.0
+    _place_camera()
+
+func _exhibit_zoom(direction:float)->void:
+    var step:=.045 if portrait_view else .25
+    distance=clampf(distance+direction*step,FACE_NEAR if portrait_view else 2.0,FACE_FAR if portrait_view else 7.0)
+    _place_camera()
+
+func _exhibit_close()->void:
+    exhibit_close_requested.emit()
+    if get_tree().current_scene==self:get_tree().quit()
 
 func _make_ui() -> void:
     var layer := CanvasLayer.new()
@@ -184,9 +282,6 @@ func _make_ui() -> void:
     _framing_button.offset_right = -26
     _framing_button.offset_top = 25
     _framing_button.offset_bottom = 66
-    if actor != null and actor.skeleton != null and actor.load_failure.is_empty():
-        _eye_left = actor.skeleton.find_bone("eye.L")
-        _eye_right = actor.skeleton.find_bone("eye.R")
     _framing_button.disabled = _eye_left < 0 or _eye_right < 0
     _framing_button.pressed.connect(func() -> void: set_portrait_view(not portrait_view))
     layer.add_child(_framing_button)
@@ -204,16 +299,6 @@ func _make_ui() -> void:
     _blink_button.disabled = true
     _blink_button.pressed.connect(_start_blink)
     layer.add_child(_blink_button)
-    if actor != null and actor.load_failure.is_empty():
-        for item in actor.meshes:
-            var part := item as MeshInstance3D
-            if part == null or part.get_blend_shape_count() == 0:
-                continue
-            var index := part.find_blend_shape_by_name("NeutralBlink")
-            if index >= 0:
-                _blink_head = part
-                _blink_shape = index
-                break
     var panel := VBoxContainer.new()
     panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
     panel.offset_left = 24
@@ -262,10 +347,6 @@ func _make_ui() -> void:
     hello.disabled = actor == null or actor.animation_player == null or not actor.animation_player.has_animation(Greeting.CLIP)
     hello.pressed.connect(_select.bind(str(Greeting.CLIP)))
     layer.add_child(hello)
-    for entry:Dictionary in actor.manifest.get("modules",[]):
-        if entry.get("primary",false):
-            _smile.attach(_blink_head,String(entry.get("sha256","")))
-            break
     _smile_button=Button.new()
     _smile_button.name="SmileOnce"
     _smile_button.text="Smile once  [M]"
@@ -287,11 +368,23 @@ func _make_ui() -> void:
 
 func _clip_finished(clip: StringName) -> void:
     if clip == Greeting.CLIP and actor.current_clip == str(clip):
-        _select(str(NeutralIdle.CLIP))
+        if portrait_exhibit and _exhibit_return_still:
+            _exhibit_return_still=false
+            actor.play_study_clip(str(NeutralIdle.CLIP),0.0)
+            actor.animation_player.seek(0,true)
+            actor.animation_player.advance(0)
+            paused=false
+            _exhibit_toggle_pause()
+        else:
+            _select(str(NeutralIdle.CLIP))
 
 func _select(clip: String) -> void:
+    if portrait_exhibit and clip not in [str(NeutralIdle.CLIP),str(Greeting.CLIP)]:return
     if actor.play_study_clip(clip):
         paused = false
+        if portrait_exhibit:
+            _exhibit_status()
+            return
         if clip == str(NeutralIdle.CLIP):
             status.text = "Neutral rest / slow breathing"
         elif clip == str(Greeting.CLIP):
@@ -312,6 +405,23 @@ func _unhandled_input(event: InputEvent) -> void:
             distance = minf(FACE_FAR if portrait_view else 7.0, distance + step)
         _place_camera()
     if event is InputEventKey and event.pressed and not event.echo:
+        if portrait_exhibit:
+            match event.keycode:
+                KEY_F: _exhibit_frame()
+                KEY_M: _start_smile()
+                KEY_V: _start_blink()
+                KEY_H: _exhibit_wave()
+                KEY_N: _exhibit_rest()
+                KEY_P: _exhibit_toggle_pause()
+                KEY_A: yaw-=PI/12.0;_place_camera()
+                KEY_D: yaw+=PI/12.0;_place_camera()
+                KEY_MINUS,KEY_KP_SUBTRACT: _exhibit_zoom(1.0)
+                KEY_EQUAL,KEY_PLUS,KEY_KP_ADD: _exhibit_zoom(-1.0)
+                KEY_R: _exhibit_recenter()
+                KEY_ESCAPE: _exhibit_close()
+                _: return
+            get_viewport().set_input_as_handled()
+            return
         if event.keycode>=KEY_1 and event.keycode<=KEY_9: _select(CLIPS[event.keycode-KEY_1])
         elif event.keycode == KEY_F: set_portrait_view(not portrait_view)
         elif event.keycode == KEY_M: _start_smile()

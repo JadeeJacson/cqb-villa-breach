@@ -454,7 +454,7 @@ func _build_links() -> void:
     labs_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
     row.add_child(labs_box)
     _hide_on_modal.append(labs_box)
-    _link(labs_box, "内容与实验室", func() -> void: labs_requested.emit(),
+    var content_entry:=_link(labs_box, "内容与实验室", func() -> void: labs_requested.emit(),
         "武器 · 人物 · 新地图 · 历史")
     _link(row, "战功与称号", func() -> void:
         _refresh_achievements()
@@ -465,6 +465,13 @@ func _build_links() -> void:
             _graphics_panel.open_panel())
     GraphicsPanel.Keyboard.enable(_graphics_entry)
     _mute_entry = MasterMute.add_to(_root,_graphics_entry)
+    # Preserve the established first Tab and audio switch, then offer content
+    # browsing without forcing players to reach for the mouse.
+    GraphicsPanel.Keyboard.enable(content_entry)
+    _mute_entry.focus_next=_mute_entry.get_path_to(content_entry)
+    content_entry.focus_previous=content_entry.get_path_to(_mute_entry)
+    content_entry.focus_next=content_entry.get_path_to(_graphics_entry)
+    _graphics_entry.focus_previous=_graphics_entry.get_path_to(content_entry)
     _link(row, "退出", func() -> void: quit_requested.emit())
 
 

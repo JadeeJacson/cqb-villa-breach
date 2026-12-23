@@ -38,6 +38,16 @@ const ENTRIES := [
         "featured": true
     },
     {
+        "id": "neutral_portrait_exhibit",
+        "tier": "whitebox",
+        "group": "人物",
+        "title": "人物小像 · 站姿、问候与表情",
+        "scene": "res://scenes/labs/neutral_portrait_exhibit.tscn",
+        "note": "独立的无武装人物展厅：自然呼吸、挥手、近看眨眼与微笑。不进入任务，也不改档案。",
+        "category": "character",
+        "status": "互动展厅"
+    },
+    {
         "id": "character_v2_lab",
         "tier": "whitebox",
         "group": "人物",

@@ -1,0 +1,56 @@
+extends CanvasLayer
+## Gallery controls are deliberately separate from the historical rig/debug UI.
+const Ui:=preload("res://scripts/ui/ui_kit.gd")
+const Keyboard:=preload("res://scripts/ui/graphics_focus.gd")
+var status:Label
+var frame:Button
+var blink:Button
+var smile:Button
+var wave:Button
+var rest:Button
+var freeze:Button
+var leave:Button
+
+func _label(parent:Node,id:String,value:String,size:int,color:Color)->Label:
+    var l:=Label.new()
+    l.name=id;l.text=value;l.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    Ui.ink(l,size,color)
+    parent.add_child(l)
+    return l
+
+func _button(parent:Node,id:String,value:String,tip:String,action:Callable)->Button:
+    var b:=Ui.button(parent,value,Ui.S_BODY)
+    b.name=id;b.tooltip_text=tip;b.custom_minimum_size=Vector2(230,40)
+    b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+    Keyboard.enable(b);b.pressed.connect(action)
+    return b
+
+func setup(view:Node)->void:
+    name="PortraitExhibition"
+    var root:=Control.new();root.name="Overlay";root.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    add_child(root);root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    var panel:=PanelContainer.new();panel.name="Guide";root.add_child(panel)
+    panel.position=Vector2(24,24);panel.custom_minimum_size=Vector2(270,0)
+    panel.add_theme_stylebox_override("panel",Ui.panel_style(Color(.059,.072,.079,.94),Color(.38,.41,.40),2,15))
+    var stack:=VBoxContainer.new();stack.name="GuideRows";stack.add_theme_constant_override("separation",7);panel.add_child(stack)
+    _label(stack,"Edition","FIGURE STUDIES     /     01",14,Color(.75,.66,.47))
+    _label(stack,"ExhibitTitle","人物小像",30,Ui.INK)
+    _label(stack,"Intro","看一眼站姿，再走近看表情。",16,Ui.MUTED)
+    var rule:=HSeparator.new();stack.add_child(rule)
+    rest=_button(stack,"GalleryRest","自然站姿     N","放下手臂，恢复自然呼吸。",view._exhibit_rest)
+    wave=_button(stack,"GalleryWave","挥手问好     H","回到全身机位，挥一次手，随后自然放下。",view._exhibit_wave)
+    frame=_button(stack,"GalleryFraming","近看面部     F","在原来的全身机位与眼部定位的肖像机位之间切换。",view._exhibit_frame)
+    blink=_button(stack,"GalleryBlink","眨眼一次     V","演示一次眼睑闭合与张开，不改变身体姿态。",view._start_blink)
+    smile=_button(stack,"GallerySmile","轻轻一笑     M","轻抬嘴角后恢复，也可以同时眨眼。",view._start_smile)
+    freeze=_button(stack,"GalleryPause","暂停身体     P","只暂停身体动作，仍可检查脸部表情。",view._exhibit_toggle_pause)
+    status=_label(stack,"GalleryStatus","",15,Ui.GOLD)
+    var bottom:=PanelContainer.new();bottom.name="Navigation";root.add_child(bottom)
+    bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT);bottom.offset_left=24;bottom.offset_top=-177;bottom.offset_right=294;bottom.offset_bottom=-24
+    bottom.add_theme_stylebox_override("panel",Ui.panel_style(Color(.059,.072,.079,.94),Color(.38,.41,.40),2,12))
+    var rows:=VBoxContainer.new();bottom.add_child(rows);rows.add_theme_constant_override("separation",3)
+    _label(rows,"CameraGuide","拖动 / A、D 转动 · 滚轮 / −、+ 缩放",14,Ui.MUTED)
+    _button(rows,"GalleryRecenter","视角复位     R","只复位当前机位，保留正在展示的动作。",view._exhibit_recenter)
+    leave=_button(rows,"GalleryClose","关闭展厅     Esc","只关闭这个独立展厅窗口。",view._exhibit_close)
+    # Queue focus only after real layout. An unopened study has no controls in
+    # the main menu and cannot steal its focus.
+    rest.call_deferred("grab_focus")
