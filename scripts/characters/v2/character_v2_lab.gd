@@ -1,5 +1,6 @@
 extends Node3D
 const Actor = preload("res://scripts/characters/v2/character_v2.gd")
+const Smile := preload("res://scripts/characters/v2/portrait_smile_study.gd")
 const Greeting := preload("res://scripts/characters/v2/greeting_study.gd")
 const NeutralIdle := preload("res://scripts/characters/v2/neutral_idle_study.gd")
 const CLIPS := ["ready_idle","aim_idle","walk_ready","crouch_ready","crouch_walk","kneel_hands_up","cuffed_idle","look_scan","finger_articulation"]
@@ -17,6 +18,8 @@ var paused := false
 # This is a camera view of the neutral face, not a pose or a bone modifier.
 var portrait_view := false
 var _framing_button: Button
+var _smile:=Smile.new()
+var _smile_button:Button
 var _blink_button: Button
 var _blink_head: MeshInstance3D
 var _blink_shape := -1
@@ -150,6 +153,9 @@ func set_portrait_view(activate: bool) -> void:
         _body_view.clear()
     if not portrait_view:
         _cancel_blink()
+        _smile.cancel()
+    _smile_button.visible=portrait_view
+    _smile_button.disabled=not portrait_view or _smile.head==null
     _blink_button.visible = portrait_view
     _blink_button.disabled = not portrait_view or _blink_shape < 0
     _framing_button.text = "Full figure  [F]" if portrait_view else "Frame face  [F]"
@@ -256,6 +262,24 @@ func _make_ui() -> void:
     hello.disabled = actor == null or actor.animation_player == null or not actor.animation_player.has_animation(Greeting.CLIP)
     hello.pressed.connect(_select.bind(str(Greeting.CLIP)))
     layer.add_child(hello)
+    for entry:Dictionary in actor.manifest.get("modules",[]):
+        if entry.get("primary",false):
+            _smile.attach(_blink_head,String(entry.get("sha256","")))
+            break
+    _smile_button=Button.new()
+    _smile_button.name="SmileOnce"
+    _smile_button.text="Smile once  [M]"
+    _smile_button.tooltip_text="A brief, closed-mouth smile. Does not change the body pose."
+    _smile_button.focus_mode=Control.FOCUS_ALL
+    _smile_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+    _smile_button.offset_left=-212
+    _smile_button.offset_right=-26
+    _smile_button.offset_top=213
+    _smile_button.offset_bottom=254
+    _smile_button.visible=false
+    _smile_button.disabled=true
+    _smile_button.pressed.connect(_start_smile)
+    layer.add_child(_smile_button)
     var help := Label.new()
     help.text = "Drag: orbit  |  Wheel: zoom  |  Space: pause  |  B: bones  |  F: face / figure  |  1-9: pose  |  N: rest  |  H: hello"
     help.add_theme_font_size_override("font_size",14)
@@ -290,6 +314,7 @@ func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo:
         if event.keycode>=KEY_1 and event.keycode<=KEY_9: _select(CLIPS[event.keycode-KEY_1])
         elif event.keycode == KEY_F: set_portrait_view(not portrait_view)
+        elif event.keycode == KEY_M: _start_smile()
         elif event.keycode == KEY_V: _start_blink()
         elif event.keycode == KEY_H: _select(str(Greeting.CLIP))
         elif event.keycode == KEY_N: _select(str(NeutralIdle.CLIP))
@@ -300,6 +325,9 @@ func _unhandled_input(event: InputEvent) -> void:
             else: actor.animation_player.play()
 
 # Lab only. No looping, no writes to skeletal tracks or to other mesh instances.
+func _start_smile()->void:
+    if portrait_view:_smile.start()
+
 func _start_blink() -> void:
     if portrait_view and _blink_shape >= 0 and _blink_time < 0.0:
         _blink_time = 0.0
@@ -326,6 +354,7 @@ func _advance_blink(delta: float) -> void:
 
 func _process(delta: float) -> void:
     _advance_blink(delta)
+    _smile.advance(delta)
     if portrait_view:
         var next_pivot := _face_pivot()
         if not next_pivot.is_equal_approx(focus):

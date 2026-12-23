@@ -4,12 +4,14 @@ import bpy
 from pathlib import Path
 from mathutils import Vector
 args = sys.argv[sys.argv.index('--')+1:]
-if not 3 <= len(args) <= 6 or (len(args)>=4 and args[3] not in ("close","portrait")):
- raise SystemExit("usage: blender -b --python render_neutral_face.py -- HEAD.gltf DETAILS.gltf out.png [close|portrait [blink_weight [yaw_degrees]]]")
+if not 3 <= len(args) <= 7 or (len(args)>=4 and args[3] not in ("close","portrait","mouth")):
+ raise SystemExit("usage: blender -b --python render_neutral_face.py -- HEAD.gltf DETAILS.gltf out.png [close|portrait|mouth [shape_weight [yaw_degrees [NeutralBlink|PortraitSmile]]]]")
 before, eyes, out = args[:3]
 scale = args[3] if len(args)>=4 else "close"
 weight = float(args[4]) if len(args)>=5 else None
 yaw = float(args[5]) if len(args)>=6 else 0.0
+shape=args[6] if len(args)>=7 else "NeutralBlink"
+if shape not in ("NeutralBlink","PortraitSmile"): raise ValueError("Unknown portrait expression")
 if weight is not None and not 0.0 <= weight <= 1.0: raise ValueError("Expected weight in [0, 1]")
 if not math.isfinite(yaw) or abs(yaw)>60: raise ValueError("Expected a portrait angle within 60 degrees")
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -29,9 +31,9 @@ with tempfile.TemporaryDirectory() as temp:
  for file in (before,clean):
   bpy.ops.import_scene.gltf(filepath=str(Path(file).resolve()))
 if weight is not None:
- channels = [o.data.shape_keys.key_blocks['NeutralBlink'] for o in bpy.data.objects
-             if o.type=='MESH' and o.data.shape_keys and 'NeutralBlink' in o.data.shape_keys.key_blocks]
- if len(channels)!=1: raise ValueError("Expected the original neutral head's single native morph")
+ channels = [o.data.shape_keys.key_blocks[shape] for o in bpy.data.objects
+             if o.type=='MESH' and o.data.shape_keys and shape in o.data.shape_keys.key_blocks]
+ if len(channels)!=1: raise ValueError("Expected one reviewed facial channel on the actual head")
  channels[0].value=weight
 for o in bpy.data.objects:
  if o.type=='ARMATURE':
@@ -50,6 +52,9 @@ if scale == 'portrait':
  aim=Vector((0,.10,1.674));point(cam,aim)
  cam.data.ortho_scale=.318
  s.render.resolution_y=480
+if scale == 'mouth':
+ aim=Vector((0,.13,1.610));point(cam,aim);cam.data.ortho_scale=.150
+ s.render.resolution_y=330
 if yaw:
  from mathutils import Matrix
  cam.location=aim+Matrix.Rotation(math.radians(yaw),3,'Z')@(cam.location-aim)
