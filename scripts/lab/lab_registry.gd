@@ -43,7 +43,7 @@ const ENTRIES := [
         "group": "人物",
         "title": "人物小像 · 站姿、问候与表情",
         "scene": "res://scenes/labs/neutral_portrait_exhibit.tscn",
-        "note": "独立的无武装人物展厅：自然呼吸、挥手、近看眨眼、微笑与侧看的眼神。不进入任务，也不改档案。",
+        "note": "独立的无武装人物展厅：自然呼吸、挥手、近看眨眼、微笑与侧看；按 L 比较柔光、北窗和暖侧光。不进入任务，也不改档案。",
         "category": "character",
         "status": "互动展厅"
     },

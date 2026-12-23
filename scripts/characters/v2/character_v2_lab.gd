@@ -3,6 +3,8 @@ const Actor = preload("res://scripts/characters/v2/character_v2.gd")
 signal exhibit_close_requested
 @export var portrait_exhibit:=false
 const ExhibitUi:=preload("res://scripts/characters/v2/portrait_exhibit_ui.gd")
+const StudioLamps:=preload("res://scripts/characters/v2/portrait_studio_lights.gd")
+var _exhibit_lamps:StudioLamps
 var _exhibit_ui:ExhibitUi
 var _exhibit_return_still:=false
 const Glance:=preload("res://scripts/characters/v2/portrait_glance.gd")
@@ -97,6 +99,8 @@ func _ready() -> void:
     add_child(overlay)
     _resolve_portrait_model()
     if portrait_exhibit:
+        _exhibit_lamps=StudioLamps.new()
+        _exhibit_lamps.configure(environment.environment,key,fill,rim)
         _make_exhibit()
     else:
         _make_ui()
@@ -259,6 +263,11 @@ func _exhibit_status()->void:
     var current:="挥手问好" if actor.current_clip==str(Greeting.CLIP) else "自然站姿"
     status.text=("已暂停 · " if paused else "正在展示 · ")+current
     _exhibit_ui.freeze.text="继续身体     P" if paused else "暂停身体     P"
+
+func _exhibit_next_light()->void:
+    if not portrait_exhibit or _exhibit_lamps==null:return
+    _exhibit_lamps.next()
+    _exhibit_ui.show_light(_exhibit_lamps.current)
 
 func _exhibit_recenter()->void:
     if portrait_view:
@@ -427,6 +436,7 @@ func _unhandled_input(event: InputEvent) -> void:
                 KEY_F: _exhibit_frame()
                 KEY_M: _start_smile()
                 KEY_G: _exhibit_glance()
+                KEY_L: _exhibit_next_light()
                 KEY_V: _start_blink()
                 KEY_H: _exhibit_wave()
                 KEY_N: _exhibit_rest()

@@ -11,6 +11,9 @@ var wave:Button
 var rest:Button
 var freeze:Button
 var leave:Button
+var lighting:Button
+var light_caption:Label
+const Lighting:=preload("res://scripts/characters/v2/portrait_studio_lights.gd")
 
 func _label(parent:Node,id:String,value:String,size:int,color:Color)->Label:
     var l:=Label.new()
@@ -53,6 +56,23 @@ func setup(view:Node)->void:
     _label(rows,"CameraGuide","拖动 / A、D 转动 · 滚轮 / −、+ 缩放",14,Ui.MUTED)
     _button(rows,"GalleryRecenter","视角复位     R","只复位当前机位，保留正在展示的动作。",view._exhibit_recenter)
     leave=_button(rows,"GalleryClose","关闭展厅     Esc","只关闭这个独立展厅窗口。",view._exhibit_close)
+    # Keep extra studio controls clear of the face and the full-height
+    # actions on the left. The button is still in the ordinary Tab chain.
+    var studio:=PanelContainer.new();studio.name="Studio";root.add_child(studio)
+    studio.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+    studio.offset_left=-265;studio.offset_right=-24;studio.offset_top=24
+    studio.add_theme_stylebox_override("panel",Ui.panel_style(Color(.059,.072,.079,.94),Color(.38,.41,.40),2,12))
+    var light_rows:=VBoxContainer.new();light_rows.add_theme_constant_override("separation",4);studio.add_child(light_rows)
+    light_caption=_label(light_rows,"GalleryLightCaption","",15,Ui.GOLD)
+    lighting=_button(light_rows,"GalleryLight","切换灯光     L","",view._exhibit_next_light)
+    lighting.custom_minimum_size=Vector2(198,38)
+    show_light(0)
     # Queue focus only after real layout. An unopened study has no controls in
     # the main menu and cannot steal its focus.
     rest.call_deferred("grab_focus")
+
+func show_light(index:int)->void:
+    light_caption.text="灯光  %d / %d　%s"%[index+1,Lighting.LABELS.size(),Lighting.LABELS[index]]
+    var next:int=(index+1)%Lighting.LABELS.size()
+    lighting.tooltip_text=Lighting.NOTES[index]+" 下一种："+Lighting.LABELS[next]+"。"
+    lighting.accessibility_name="当前"+Lighting.LABELS[index]+"，切换至"+Lighting.LABELS[next]
