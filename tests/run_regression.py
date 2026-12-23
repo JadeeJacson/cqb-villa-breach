@@ -77,6 +77,7 @@ SPECS = {
     "leaf_silhouette": ("visuals/test_leaf_silhouette.gd", 45, 23, r"(?m)^\[LEAF-SILHOUETTE\] checks=(\d+) failed=(\d+)$"),
     "neutral_skin": ("visuals/test_neutral_skin.gd", 45, 15, r"(?m)^\[NEUTRAL-SKIN\] checks=(\d+) failed=(\d+)$"),
     "neutral_brow": ("visuals/test_neutral_brow_fit.gd", 45, 12, r"(?m)^\[NEUTRAL-BROW\] checks=(\d+) failed=(\d+)$"),
+    "portrait_framing": ("visuals/test_portrait_framing.tscn", 75, 30, r"(?m)^\[PORTRAIT-FRAMING\] checks=(\d+) failed=(\d+)$"),
     "neutral_face_finish": ("visuals/test_neutral_face_finish.gd", 45, 23, r"(?m)^\[NEUTRAL-FACE-FINISH\] checks=(\d+) failed=(\d+)$"),
     "prop_mipmaps": ("visuals/test_prop_mipmaps.gd", 45, 47, r"(?m)^\[PROP-MIPMAPS\] checks=(\d+) failed=(\d+)$"),
     "prop_normals": ("visuals/test_prop_normal_channel.gd", 45, 64, r"(?m)^\[PROP-NORMAL-CHANNEL\] checks=(\d+) failed=(\d+)$"),

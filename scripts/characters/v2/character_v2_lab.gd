@@ -12,6 +12,14 @@ var focus := Vector3(0,0.90,0)
 var lines := ImmediateMesh.new()
 var overlay: MeshInstance3D
 var paused := false
+# This is a camera view of the neutral face, not a pose or a bone modifier.
+var portrait_view := false
+var _framing_button: Button
+var _eye_left := -1
+var _eye_right := -1
+var _body_view: Dictionary = {}
+const FACE_NEAR := .40
+const FACE_FAR := .95
 
 func _ready() -> void:
     get_viewport().msaa_3d = Viewport.MSAA_4X
@@ -93,8 +101,44 @@ func _studio_backdrop() -> ArrayMesh:
     return surface.commit()
 
 func _place_camera() -> void:
-    camera.position = focus + Vector3(sin(yaw)*distance,sin(elevation)*distance,-cos(yaw)*distance)
+    if portrait_view:
+        # Preserve radius even when looking down from above the brow.
+        var horizontal := cos(elevation) * distance
+        camera.position = focus + Vector3(sin(yaw)*horizontal, sin(elevation)*distance, -cos(yaw)*horizontal)
+    else:
+        camera.position = focus + Vector3(sin(yaw)*distance,sin(elevation)*distance,-cos(yaw)*distance)
     camera.look_at(focus,Vector3.UP)
+
+func _face_pivot() -> Vector3:
+    var sk: Skeleton3D = actor.skeleton
+    var left := sk.get_bone_global_pose(_eye_left).origin
+    var right := sk.get_bone_global_pose(_eye_right).origin
+    # Bone transforms live in skeleton space. Bias below the eyes to include
+    # the chin and brows instead of centering a cropped pair of eyes.
+    return to_local(sk.to_global((left + right) * .5)) - Vector3.UP * .035
+
+func set_portrait_view(activate: bool) -> void:
+    if activate == portrait_view or _framing_button == null or _framing_button.disabled:
+        return
+    if activate:
+        _body_view = {"focus": focus, "yaw": yaw, "elevation": elevation,
+            "distance": distance, "fov": camera.fov}
+        portrait_view = true
+        focus = _face_pivot()
+        yaw = .12
+        elevation = .06
+        distance = .62
+        camera.fov = 32.0
+    else:
+        portrait_view = false
+        focus = _body_view.focus
+        yaw = _body_view.yaw
+        elevation = _body_view.elevation
+        distance = _body_view.distance
+        camera.fov = _body_view.fov
+        _body_view.clear()
+    _framing_button.text = "Full figure  [F]" if portrait_view else "Frame face  [F]"
+    _place_camera()
 
 func _make_ui() -> void:
     var layer := CanvasLayer.new()
@@ -109,6 +153,22 @@ func _make_ui() -> void:
     subtitle.position = Vector2(28,60)
     subtitle.add_theme_font_size_override("font_size",15)
     layer.add_child(subtitle)
+    _framing_button = Button.new()
+    _framing_button.name = "PortraitFraming"
+    _framing_button.text = "Frame face  [F]"
+    _framing_button.tooltip_text = "F: compare facial details / restore the previous full-figure view"
+    _framing_button.focus_mode = Control.FOCUS_ALL
+    _framing_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+    _framing_button.offset_left = -192
+    _framing_button.offset_right = -26
+    _framing_button.offset_top = 25
+    _framing_button.offset_bottom = 66
+    if actor != null and actor.skeleton != null and actor.load_failure.is_empty():
+        _eye_left = actor.skeleton.find_bone("eye.L")
+        _eye_right = actor.skeleton.find_bone("eye.R")
+    _framing_button.disabled = _eye_left < 0 or _eye_right < 0
+    _framing_button.pressed.connect(func() -> void: set_portrait_view(not portrait_view))
+    layer.add_child(_framing_button)
     var panel := VBoxContainer.new()
     panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
     panel.offset_left = 24
@@ -129,7 +189,7 @@ func _make_ui() -> void:
         button.pressed.connect(_select.bind(CLIPS[i]))
         buttons.add_child(button)
     var help := Label.new()
-    help.text = "Drag: orbit  |  Wheel: zoom  |  Space: pause  |  B: bones  |  1-9: pose"
+    help.text = "Drag: orbit  |  Wheel: zoom  |  Space: pause  |  B: bones  |  F: face / figure  |  1-9: pose"
     help.add_theme_font_size_override("font_size",14)
     panel.add_child(help)
 
@@ -144,11 +204,15 @@ func _unhandled_input(event: InputEvent) -> void:
         elevation = clampf(elevation+event.relative.y*0.004,-0.05,0.60)
         _place_camera()
     if event is InputEventMouseButton and event.pressed:
-        if event.button_index == MOUSE_BUTTON_WHEEL_UP: distance = maxf(2.0,distance-0.25)
-        elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN: distance = minf(7.0,distance+0.25)
+        var step := .045 if portrait_view else .25
+        if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+            distance = maxf(FACE_NEAR if portrait_view else 2.0, distance - step)
+        elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+            distance = minf(FACE_FAR if portrait_view else 7.0, distance + step)
         _place_camera()
     if event is InputEventKey and event.pressed and not event.echo:
         if event.keycode>=KEY_1 and event.keycode<=KEY_9: _select(CLIPS[event.keycode-KEY_1])
+        elif event.keycode == KEY_F: set_portrait_view(not portrait_view)
         elif event.keycode == KEY_B: overlay.visible = not overlay.visible
         elif event.keycode == KEY_SPACE:
             paused = not paused
@@ -156,6 +220,11 @@ func _unhandled_input(event: InputEvent) -> void:
             else: actor.animation_player.play()
 
 func _process(_delta: float) -> void:
+    if portrait_view:
+        var next_pivot := _face_pivot()
+        if not next_pivot.is_equal_approx(focus):
+            focus = next_pivot
+            _place_camera()
     if overlay == null or not overlay.visible or actor.skeleton == null: return
     lines.clear_surfaces()
     lines.surface_begin(Mesh.PRIMITIVE_LINES)
@@ -176,6 +245,8 @@ func _capture() -> void:
         distance = 1.85
         camera.fov = 34.0
         _place_camera()
+    if view == "portrait":
+        set_portrait_view(true)
     var clip := OS.get_environment("CQB_CAPTURE_CLIP")
     if not clip.is_empty(): _select(clip)
     for i in 8: await get_tree().process_frame

@@ -130,3 +130,7 @@ Blender 脚本失败时部分进程可能仍 exit 0，必须核对终止标记�
 入口start-character-v2-stand-crouch-lab.bat；门槛、命令、失败和证据见docs/qa/character-v2-stand-crouch/README.md。鞋服袖领裤脚仍粗糙，非最终美术/通用接地/生产状态机。举手↔跪下与真正换弹尚未制作验收；不接管并行服务翼#3或枪械模型，保留PR #5及原起居翼历史，整栋别墅/入口/任务行为优先级不变。
 
 主游戏verify/ops/UI/Buddy全量、Windows4060、真实音频、瞄准/换弹/游戏事件、命中区/布娃娃/LOD/生产整合与完整二进制LFS链未验收。GitHub Checks本轮403、commit status为零结果pending，不称平台CI成功、不绕保护，仅普通merge。人体CC0与插件代码许可沿用既有分离声明。
+
+## 面部材质与构图预览
+
+在 `scenes/labs/character_v2_lab.tscn` 按 **F** 或点右上角 **Frame face [F]**，镜头会跟随当前姿态的脸部；再次切换恢复先前的全身机位，不会换动作或改变暂停状态。可用无武装的 `finger_articulation` 对照眉毛和虹膜。见[操作与实测图](../../../docs/qa/portrait-framing.md)。
