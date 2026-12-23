@@ -1,4 +1,5 @@
 extends RefCounted
+const GardenCanopy := preload("res://scripts/world/garden_canopy_breeze.gd")
 const CurtainBreeze := preload("res://scripts/world/curtain_breeze.gd")
 ## Furnished slice: imported reusable visuals, shared PBR resources and simplified
 ## static collision are distinct. Missing assets/materials fail, never box-fallback.
@@ -405,6 +406,8 @@ static func _assemble(parent: Node3D, spec_path: String, backdrop: bool) -> Dict
             return _fail("invalid_gallery_print: " + row.id)
         if row.asset == "curtain":
             CurtainBreeze.attach(instance, backdrop)
+        elif row.asset == "garden_tree":
+            GardenCanopy.attach(instance, backdrop)
     for name in spec.material_bindings:
         if int(counts.get(name, 0)) == 0:
             root.free()

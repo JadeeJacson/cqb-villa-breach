@@ -101,6 +101,8 @@ SPECS = {
     "prop_normals": ("visuals/test_prop_normal_channel.gd", 45, 64, r"(?m)^\[PROP-NORMAL-CHANNEL\] checks=(\d+) failed=(\d+)$"),
     "prop_cache": ("visuals/test_prop_cache_integrity.gd", 30, 18, r"(?m)^\[PROP-CACHE\] checks=(\d+) failed=(\d+)$"),
     "prop_noise_lifetime": ("visuals/test_prop_noise_lifetime.gd", 150, 38, r"(?m)^\[PROP-NOISE-LIFETIME\] checks=(\d+) failed=(\d+)$"),
+    "garden_canopy_banks": ("visuals/check_garden_canopy_banks.gd", 60, 18, r"(?m)^\[CANOPY-BANKS\] checks=(\d+) failed=(\d+)$"),
+    "garden_canopy": ("visuals/test_garden_canopy.tscn", 100, 98, r"(?m)^\[GARDEN-CANOPY\] checks=(\d+) failed=(\d+)$"),
     "curtain_breeze": ("visuals/test_curtain_breeze.tscn", 60, 120, r"(?m)^\[CURTAIN-BREEZE\] checks=(\d+) failed=(\d+)$"),
     "interface_motion": ("ui/test_interface_motion.tscn", 80, 36, r"(?m)^\[INTERFACE-MOTION\] checks=(\d+) failed=(\d+)$"),
     "steady_fixtures": ("ui/test_steady_fixtures.tscn", 95, 43, r"(?m)^\[STEADY-FIXTURES\] checks=(\d+) failed=(\d+)$"),

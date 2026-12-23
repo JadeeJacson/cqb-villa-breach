@@ -40,3 +40,5 @@ blender -b --python tools/art/render_villa_leaf_finish.py -- /absolute/path/glbs
 ```
 
 依据：[OpenStax Biology 2e：叶片主脉及分支脉络](https://openstax.org/books/biology-2e/pages/30-4-leaves)、[Godot StandardMaterial3D 贴图、粗糙度与法线](https://docs.godotengine.org/en/4.7/tutorials/3d/standard_material_3d.html)。这是项目原创的通用叶面艺术参考，不宣称特定植物品种的科学复刻。
+
+后续：[别墅庭园的叶尖弯曲与风位对照](garden-canopy-breeze.md)。只有正式庭园两棵树在近处使用形态；室内盆栽与餐桌枝叶继续保持原状。
