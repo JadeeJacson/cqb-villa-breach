@@ -12,6 +12,7 @@ extends RefCounted
 
 const M = preload("res://scripts/props/props_mat.gd")
 const G = preload("res://scripts/props/props_geo.gd")
+const DeskLaptop := preload("res://scripts/props/desk_laptop_finish.gd")
 const Clutter = preload("res://scripts/props/prop_clutter.gd")
 
 const SOFA_GREEN := Color(0.20, 0.28, 0.24)
@@ -461,14 +462,14 @@ static func desk_wood(opts: Dictionary) -> Node3D:
     var laptop := G.node(G.mesh_box(Vector3(0.34, 0.012, 0.24)),
         M.surface("metal", {"color": Color(0.42, 0.43, 0.45), "seed": seed + 3}),
         Vector3(-0.12, h + 0.026, -0.02))
+    laptop.name = "DeskNotebook"
     laptop.rotation.y = 0.12
     root.add_child(laptop)
     var lid := G.node(G.mesh_box(Vector3(0.34, 0.22, 0.010)),
         M.surface("metal", {"color": Color(0.42, 0.43, 0.45), "seed": seed + 4}),
-        Vector3(-0.12, h + 0.13, -0.135))
-    lid.rotation.x = -0.18
-    lid.rotation.y = 0.12
-    root.add_child(lid)
+        Vector3.ZERO)
+    lid.name = "NotebookLid"
+    DeskLaptop.install(laptop,lid)
     return root
 
 
