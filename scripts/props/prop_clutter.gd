@@ -368,31 +368,21 @@ static func radio_alarm(opts: Dictionary) -> Node3D:
     for i in 9:
         root.add_child(G.node(G.mesh_box(Vector3(0.006, 0.055, 0.003)), grille,
             Vector3(-0.055 + float(i) * 0.0075, 0.055, 0.061)))
-    # LED 时间：一个暗红底 + 四段数字（用四个小盒当"7 段"，比贴一张字更耐看）
+    # The original dark display and emissive color remain. Use one native
+    # mesh for four true digits, set to the ambient clock before entering.
     var led_bg := M.surface("solid", {"color": Color(0.05, 0.02, 0.02), "rough": 0.4})
     root.add_child(G.node(G.mesh_box(Vector3(0.095, 0.042, 0.004)), led_bg, Vector3(0.045, 0.062, 0.061)))
     var seg := M.surface("emissive", {"color": Color(0.95, 0.22, 0.12), "energy": 3.4})
-    var digits := Node3D.new()
+    var digits := MeshInstance3D.new()
     digits.name = "Digits"
+    digits.material_override = seg
     digits.position = Vector3(0.045, 0.062, 0.0635)
     root.add_child(digits)
-    for i in 4:
-        var x := -0.034 + float(i) * 0.0225
-        if i == 2:
-            # 冒号那一位：两个点
-            for yy in [-0.006, 0.008]:
-                digits.add_child(G.node(G.mesh_box(Vector3(0.004, 0.004, 0.002)), seg,
-                    Vector3(x, yy, 0)))
-            continue
-        for k in 7:
-            var on := _seg_on(k, seed + i * 3)
-            if not on:
-                continue
-            var horiz := k < 3
-            var hy := 0.012 - float(k % 3) * 0.012
-            digits.add_child(G.node(G.mesh_box(Vector3(0.014 if horiz else 0.0035,
-                0.0035 if horiz else 0.011, 0.002)), seg,
-                Vector3(x + (0.0 if horiz else 0.006 * (1.0 - float(k % 4) / 2.0)), hy, 0)))
+    var fx := preload("res://scripts/props/radio_alarm_display.gd").new()
+    fx.name = "AlarmDisplay"
+    fx.display = digits
+    fx.sample_seconds(0.0)
+    root.add_child(fx)
     # 两个旋钮 + 顶上一根天线
     var brass := M.surface("metal", {"color": Color(0.42, 0.40, 0.36), "seed": seed + 2})
     for i in 2:
@@ -407,16 +397,3 @@ static func radio_alarm(opts: Dictionary) -> Node3D:
         Vector3(0.098, 0.026, 0.061)))
     return root
 
-
-## 7 段数码的哪一段亮（按种子的固定表，不是随机 —— 同一种子同一串数字）
-static func _seg_on(k: int, salt: int) -> bool:
-    var table := [
-        [1, 1, 1, 0, 1, 1, 1],     # 8
-        [1, 0, 1, 1, 1, 1, 1],     # 9
-        [1, 1, 1, 1, 0, 0, 1],     # 3
-        [1, 1, 0, 1, 1, 0, 1],     # 5
-        [1, 0, 1, 1, 0, 0, 0],     # 0
-        [0, 0, 1, 0, 0, 1, 1],     # 2
-    ]
-    var row: Array = table[absi(salt) % table.size()]
-    return k < row.size() and int(row[k]) == 1
