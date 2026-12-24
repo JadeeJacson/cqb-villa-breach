@@ -12,6 +12,7 @@ extends RefCounted
 
 const M = preload("res://scripts/props/props_mat.gd")
 const G = preload("res://scripts/props/props_geo.gd")
+const BedLinen := preload("res://scripts/props/bed_linen_finish.gd")
 const BedThrow := preload("res://scripts/props/bed_throw_finish.gd")
 const DeskLaptop := preload("res://scripts/props/desk_laptop_finish.gd")
 const Clutter = preload("res://scripts/props/prop_clutter.gd")
@@ -281,18 +282,18 @@ static func bed_double(opts: Dictionary) -> Node3D:
     var fb_z := d * 0.5 - 0.04
     root.add_child(G.node(G.mesh_box(Vector3(w, 0.46, 0.05)), wood, Vector3(0, 0.42, fb_z)))
     # 床垫 + 被褥：被子是一条鼓起的超椭球，翻边是另一块略小的
-    root.add_child(G.rounded_box(Vector3(w - 0.10, 0.26, d - 0.14), 9.0, linen,
+    root.add_child(BedLinen.panel(Vector3(w - 0.10, 0.26, d - 0.14), 9.0, linen,
         Vector3(0, frame_h + 0.13, 0), 14))
-    var quilt := G.rounded_box(Vector3(w - 0.06, 0.14, d * 0.62), 5.0,
+    var quilt := BedLinen.panel(Vector3(w - 0.06, 0.14, d * 0.62), 5.0,
         M.surface("fabric", {"color": Color(0.30, 0.34, 0.40), "seed": seed + 3, "thread": 30,
             "uv": Vector3(3, 3, 3)}), Vector3(0, frame_h + 0.30, d * 0.13), 12)
     quilt.name = "BedCoverlet"
     root.add_child(quilt)
-    root.add_child(G.rounded_box(Vector3(w - 0.10, 0.07, 0.34), 3.6, linen,
+    root.add_child(BedLinen.panel(Vector3(w - 0.10, 0.07, 0.34), 3.6, linen,
         Vector3(0, frame_h + 0.36, -d * 0.20), 10))
     # 两个枕头：压扁的圆角块，各歪一点
     for sx in [-1.0, 1.0]:
-        var p := G.rounded_box(Vector3(0.62, 0.14, 0.36), 3.2,
+        var p := BedLinen.panel(Vector3(0.62, 0.14, 0.36), 3.2,
             M.surface("fabric", {"color": Color(0.86, 0.85, 0.82), "seed": seed + 4,
                 "thread": 36, "size": 128}),
             Vector3(sx * 0.42, frame_h + 0.32, -d * 0.5 + 0.32), 10)
