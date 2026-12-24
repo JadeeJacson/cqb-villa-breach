@@ -34,29 +34,116 @@ static func book_standalone(opts: Dictionary) -> Node3D:
     var seed := int(opts.get("seed", 1))
     var root := Node3D.new()
     var cover: Color = opts.get("cover", SPINE_COLORS[seed % SPINE_COLORS.size()])
-    var size := Vector3(t, ln, dp)
-    var page := Vector3(t * 0.90, ln - 0.012, dp - 0.008)
-    var page_pos := Vector3(t * 0.05, 0.0, 0.0)
-    var foil_size := Vector3(0.004, ln - 0.03, 0.006)
-    var foil_pos := Vector3(-t * 0.5 + 0.004, 0.0, dp * 0.5 - 0.012)
+    var size := Vector3(ln, t, dp) if flat else Vector3(t, ln, dp)
+    var board := minf(0.0024, t * 0.14)
+    var spine := minf(0.004, dp * 0.06)
+    # A connected U-section cover leaves the fore-edge and head/tail of the
+    # actual paper block visible. No coplanar page and cover faces.
+    var rule_clearance := 0.00015
+    var binding := M.surface("solid", {"color": cover, "rough": 0.62})
+    var casing := G.node(_book_cover_shell(t, ln, dp, board, spine, rule_clearance), binding)
+    casing.name = "BoundBookCover"
+    root.add_child(casing)
+    var inset_y := minf(0.006, ln * 0.06)
+    var fore := -dp * 0.5 + minf(0.004, dp * 0.06)
+    var back := dp * 0.5 - rule_clearance - spine
+    # Only the three exposed cuts, no hidden coplanar faces inside the solid
+    # binding. This keeps the original 36-triangle book drawing budget.
+    var leaves := G.node(_book_page_edges(t * 0.5 - board, ln * 0.5 - inset_y, fore, back),
+        M.surface("paper", {"color": Color(0.86, 0.83, 0.72), "seed": seed + 3, "size": 64}))
+    leaves.name = "BoundBookPages"
+    root.add_child(leaves)
+    # Inlaid brass ink: one thin quad at the existing exterior envelope,
+    # rather than an emissive buried box. Total 36 triangles for this book.
+    var rule := SurfaceTool.new()
+    rule.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var rx := minf(0.002, t * 0.075)
+    var ry := ln * 0.5 - minf(0.015, ln * 0.12)
+    var a := Vector3(-rx, -ry, dp * 0.5)
+    var b := Vector3(-rx, ry, dp * 0.5)
+    var c := Vector3(rx, ry, dp * 0.5)
+    var d := Vector3(rx, -ry, dp * 0.5)
+    _book_tri(rule, a, b, c, Vector3.BACK)
+    _book_tri(rule, a, c, d, Vector3.BACK)
+    var foil := G.node(rule.commit(), M.surface("solid", {"color": Color(0.55, 0.45, 0.22),
+        "metal": 0.72, "rough": 0.42}))
+    foil.name = "BoundBookSpineRule"
+    root.add_child(foil)
     if flat:
-        size = Vector3(ln, t, dp)
-        page = Vector3(ln - 0.012, t - 0.006, dp * 0.90)
-        page_pos = Vector3(0.0, 0.0, dp * 0.05)
-        foil_size = Vector3(ln - 0.03, 0.004, 0.006)
-        foil_pos = Vector3(0.0, t * 0.5 - 0.006, -dp * 0.5 + 0.012)
-    root.add_child(G.node(G.mesh_box(size),
-        M.surface("solid", {"color": cover, "rough": 0.62})))
-    # 书口：比封面缩一点，露出一叠纸的边（纸的浅色在暗房里非常显眼）
-    root.add_child(G.node(G.mesh_box(page),
-        M.surface("paper", {"color": Color(0.86, 0.83, 0.72), "seed": seed + 3, "size": 64}),
-        page_pos))
-    # 封面一道压印烫边
-    root.add_child(G.node(G.mesh_box(foil_size),
-        M.surface("emissive", {"color": Color(0.55, 0.45, 0.22), "energy": 0.15}), foil_pos))
+        # Lay the same solid book on its rear cover. Its page edge faces +Z.
+        var lay := Transform3D(Basis(Vector3.UP, Vector3.RIGHT, Vector3.FORWARD), Vector3.ZERO)
+        for part: MeshInstance3D in root.get_children():
+            part.transform = lay * part.transform
     root.set_meta("half_h", size.y * 0.5)
     root.set_meta("book_size", size)
     return root
+
+
+static func _book_cover_shell(t: float, height: float, depth: float, board: float, spine: float,
+        recess: float) -> ArrayMesh:
+    # Eight clockwise points in the XZ section, extruded along the full book
+    # height. Two boards and their spine form one continuous closed solid.
+    var x := t * 0.5
+    var z := depth * 0.5
+    var end := z - recess
+    var outline := PackedVector2Array([Vector2(-x, -z), Vector2(-x, end), Vector2(x, end),
+        Vector2(x, -z), Vector2(x-board, -z), Vector2(x-board, end-spine),
+        Vector2(-x+board, end-spine), Vector2(-x+board, -z)])
+    var st := SurfaceTool.new()
+    st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var bottom := PackedVector3Array()
+    var top := PackedVector3Array()
+    for p in outline:
+        bottom.append(Vector3(p.x, -height*0.5, p.y))
+        top.append(Vector3(p.x, height*0.5, p.y))
+    var caps := Geometry2D.triangulate_polygon(outline)
+    for i in range(0, caps.size(), 3):
+        var a := caps[i]
+        var b := caps[i+1]
+        var c := caps[i+2]
+        _book_tri(st, bottom[a], bottom[b], bottom[c], Vector3.DOWN)
+        _book_tri(st, top[a], top[b], top[c], Vector3.UP)
+    var clockwise := Geometry2D.is_polygon_clockwise(outline)
+    for i in outline.size():
+        var j := (i+1)%outline.size()
+        var edge := outline[j]-outline[i]
+        var n := Vector3(-edge.y, 0, edge.x).normalized()
+        if not clockwise: n = -n
+        _book_tri(st, bottom[i], top[i], top[j], n)
+        _book_tri(st, bottom[i], top[j], bottom[j], n)
+    st.index()
+    return st.commit()
+
+
+static func _book_page_edges(x: float, y: float, fore: float, back: float) -> ArrayMesh:
+    var st := SurfaceTool.new()
+    st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    # These meet the hidden inside surfaces of the covers and spine. The
+    # page cuts are visible, with no overlapping hidden box faces.
+    _book_quad(st, [Vector3(-x,-y,fore),Vector3(x,-y,fore),
+        Vector3(x,y,fore),Vector3(-x,y,fore)], Vector3.FORWARD)
+    for side: float in [-1.0, 1.0]:
+        _book_quad(st, [Vector3(-x,side*y,fore),Vector3(x,side*y,fore),
+            Vector3(x,side*y,back),Vector3(-x,side*y,back)], Vector3.UP*side)
+    st.index()
+    return st.commit()
+
+
+static func _book_quad(st: SurfaceTool, v: Array, n: Vector3) -> void:
+    var uv := [Vector2(0,1),Vector2(1,1),Vector2(1,0),Vector2(0,0)]
+    var winding: float = (v[2]-v[0]).cross(v[1]-v[0]).dot(n)
+    var ids := [0,1,2,0,2,3] if winding>0 else [0,2,1,0,3,2]
+    for i: int in ids:
+        st.set_normal(n);st.set_uv(uv[i]);st.add_vertex(v[i])
+
+
+static func _book_tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, n: Vector3) -> void:
+    var pts := [a, b, c] if (c-a).cross(b-a).dot(n) > 0.0 else [a, c, b]
+    for p: Vector3 in pts:
+        st.set_normal(n)
+        st.set_uv(Vector2(p.z, p.y) if absf(n.x)>.5 else
+            (Vector2(p.x, p.z) if absf(n.y)>.5 else Vector2(p.x,p.y)))
+        st.add_vertex(p)
 
 
 static func books_stack(opts: Dictionary) -> Node3D:
