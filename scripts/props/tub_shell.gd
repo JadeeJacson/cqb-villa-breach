@@ -64,11 +64,13 @@ static func towel(width:float)->ArrayMesh:
     var v:=0.0
     for j in range(line.size()-1):
         var next_v:=v+(line[j] as Vector2).distance_to(line[j+1])
-        for i in 12:
+        # The old odd columns sit exactly midway along these linear pleat
+        # facets. Keep crests/troughs, without splitting every quad twice.
+        for i in 6:
             var pts:=PackedVector3Array()
             var uvs:=PackedVector2Array()
             for uv in [Vector2i(i,j),Vector2i(i+1,j),Vector2i(i+1,j+1),Vector2i(i,j+1)]:
-                var u:=float(uv.x)/12.0
+                var u:=float(uv.x)/6.0
                 var section:Vector2=line[uv.y]
                 var pleat:=0.0025*(1.0-cos(u*TAU*3))
                 var direction:=Vector2(-1,0) if uv.y<3 else (Vector2.UP*-1 if uv.y<5 else Vector2.RIGHT)
@@ -80,3 +82,21 @@ static func towel(width:float)->ArrayMesh:
         v=next_v
     st.generate_tangents();st.index()
     return st.commit()
+
+static func fixture_tube(radius:float, height:float)->CylinderMesh:
+    var tube:=CylinderMesh.new()
+    tube.top_radius=radius;tube.bottom_radius=radius;tube.height=height
+    tube.radial_segments=10;tube.rings=0
+    # The lower end of both cylinders is recessed into a solid surface.
+    tube.cap_bottom=false
+    return tube
+
+static func drain_face()->ArrayMesh:
+    # Flat chrome insert, with its perimeter seated in the porcelain.
+    var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    for i in 14:
+        var a:=Vector2(cos(i*TAU/14),sin(i*TAU/14))
+        var b:=Vector2(cos((i+1)*TAU/14),sin((i+1)*TAU/14))
+        _face(st,Vector3.ZERO,Vector3(a.x,0,a.y)*.027,Vector3(b.x,0,b.y)*.027,
+            Vector2(.5,.5),Vector2(.5,.5)+a*.5,Vector2(.5,.5)+b*.5)
+    st.generate_tangents();st.index();return st.commit()

@@ -271,15 +271,15 @@ static func bathtub(opts: Dictionary) -> Node3D:
     var x := w * 0.28
     var z := -d * 0.5 + 0.040
     # The mixer stands on the flat rear lip instead of hovering above the bath.
-    root.add_child(G.node(G.mesh_cyl(0.020, 0.23, 10), chrome, Vector3(x,h+.112,z)))
-    var spout := G.node(G.mesh_cyl(0.015, 0.145, 10), chrome, Vector3(x,h+.21,z+.065))
+    root.add_child(G.node(Shell.fixture_tube(0.020, 0.23), chrome, Vector3(x,h+.112,z)))
+    var spout := G.node(Shell.fixture_tube(0.015, 0.145), chrome, Vector3(x,h+.21,z+.065))
     spout.rotation.x = PI * 0.5 + 0.19
     root.add_child(spout)
     root.add_child(G.sweep(PackedVector3Array([
         Vector3(x+.012,h+.13,z),Vector3(x+.045,h+.025,z+.091),
         Vector3(x+.036,h-.04,z+.13),Vector3(x+.005,h+.19,z+.125)]),
         0.007, chrome, Vector3.ZERO, false, 5))
-    var drain := G.node(G.mesh_cyl(.027,.003,14),chrome,Vector3(x,.106,0))
+    var drain := G.node(Shell.drain_face(),chrome,Vector3(x,.1053,0))
     drain.name = "BathDrain"
     root.add_child(drain)
     var cloth := G.node(Shell.towel(w),

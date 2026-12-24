@@ -26,7 +26,8 @@ func _initialize()->void:
         var all:=PackedVector3Array()
         for item in tub.find_children("*","MeshInstance3D",true,false):
             all.append_array((item as MeshInstance3D).transform * (item as MeshInstance3D).mesh.get_faces())
-        ck(all.size()/3 <= 800,"geometry budget")
+        print("BATH_TRIANGLES ",all.size()/3)
+        ck(all.size()/3 <= 440,"bathtub factory catalog triangle budget (440)")
         for row in [.15,.31,.46]:
             for x in [-.3,0.0,.3]:
                 var ft:=first(all,Vector3(x*width,row,.8),Vector3.FORWARD)
@@ -55,6 +56,19 @@ func _initialize()->void:
             ck(bounds.position.z<.28 and bounds.end.z>.40 and bounds.end.y>.56,"linen crosses rim")
         else:
             ck(false,"continuous enamel shell")
+        var drain:=tub.get_node_or_null("BathDrain") as MeshInstance3D
+        if drain:
+            var drain_faces:=drain.transform*drain.mesh.get_faces()
+            var hit:=first(drain_faces,Vector3(width*.28+.002,1,.002),Vector3.DOWN)
+            ck(is_finite(hit) and absf(1.0-hit-.105)<.0005,"flush visible drain")
+            ck(drain_faces.size()/3==14,"flat chrome inlay uses only its visible fan")
+        var cloth:=tub.get_node_or_null("BathLinen") as MeshInstance3D
+        if cloth:
+            ck(cloth.mesh.get_faces().size()/3==84,"pleat silhouette without redundant halfway columns")
+            var f:=cloth.mesh.get_faces()
+            var front:=first(f,Vector3(-width*.18,.31,.8),Vector3.FORWARD)
+            var crown:=first(f,Vector3(-width*.18,1,.347),Vector3.DOWN)
+            ck(front<.399 and absf(1.0-crown-.575)<.007,"exterior drape and folded crown remain visible")
         tub.free()
     print("[ENAMEL-TUB] checks=%d failed=%d" % [checks,failed])
     quit(int(failed>0))
