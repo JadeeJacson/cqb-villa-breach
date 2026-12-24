@@ -16,6 +16,9 @@ const Nod := preload("res://scripts/characters/v2/portrait_nod.gd")
 var _nod:Nod
 var light_caption:Label
 var orbit_readout:Label
+var _panels: Array[Control] = []
+var _restore: Button
+var _focus_before_hide: Control
 var _view:Node
 var _camera_sync_pending:=false
 const TURN_STEP:=PI/12.0
@@ -89,10 +92,39 @@ func setup(view:Node)->void:
     nod_button.disabled=_nod==null
     show_light(0)
     _build_orbit_controls(root)
+    _panels.assign([panel,bottom,studio,root.get_node("OrbitControls")])
+    var hide_button := Ui.button(light_rows,"收起面板     F2",Ui.S_BODY)
+    hide_button.name="HideGalleryPanels"
+    hide_button.custom_minimum_size=Vector2(198,40)
+    _restore=Ui.button(root,"显示面板     F2",Ui.S_BODY)
+    _restore.name="RestoreGalleryPanels"
+    _restore.position=Vector2(24,24)
+    _restore.custom_minimum_size=Vector2(144,40)
+    _restore.hide()
+    for button: Button in [hide_button,_restore]:
+        Keyboard.enable(button)
+        button.accessibility_name=button.text.strip_edges().replace("     ","，")
+        button.tooltip_text="切换展厅面板，不改变动作、灯光或机位。"
+        button.pressed.connect(_toggle_panels)
     _sync_camera_status()
     # Queue focus only after real layout. An unopened study has no controls in
     # the main menu and cannot steal its focus.
     rest.call_deferred("grab_focus")
+
+# Preserve where the visitor was in the keyboard sequence without rebuilding
+# any controls. The small restore button stays reachable with mouse and Tab.
+func _toggle_panels()->void:
+    var hiding := not _restore.visible
+    if hiding:
+        _focus_before_hide=get_viewport().gui_get_focus_owner()
+    _restore.visible=hiding
+    for panel in _panels: panel.visible=not hiding
+    if hiding:
+        _restore.grab_focus()
+    elif is_instance_valid(_focus_before_hide) and _focus_before_hide.is_visible_in_tree() and _focus_before_hide.focus_mode!=Control.FOCUS_NONE:
+        _focus_before_hide.grab_focus()
+    else:
+        rest.grab_focus()
 
 func _start_nod()->void:
     if _nod!=null:_nod.begin()
@@ -172,6 +204,9 @@ func _input(event:InputEvent)->void:
 func _unhandled_key_input(event:InputEvent)->void:
     if not (event is InputEventKey and event.pressed and not event.echo):return
     match event.keycode:
+        KEY_F2:
+            if event.is_command_or_control_pressed() or event.alt_pressed or event.shift_pressed or event.meta_pressed:return
+            _toggle_panels()
         KEY_J:_start_nod()
         KEY_A:_orbit(-TURN_STEP,0.0)
         KEY_D:_orbit(TURN_STEP,0.0)
