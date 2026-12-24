@@ -8,6 +8,10 @@ const CENTERS := [Vector2(0,.014),Vector2(.006,.007),Vector2(.006,-.007),
     Vector2(0,-.014),Vector2(-.006,-.007),Vector2(-.006,.007),Vector2.ZERO]
 const DIGIT_X := [-.035,-.014,.014,.035]
 
+# Identical immutable digit geometry is shared, not the material or clock state.
+# Keyed by normalized minute; a bounded FIFO also handles arbitrary QA times.
+const MAX_CACHED_MINUTES := 16
+static var _meshes: Dictionary[int, ArrayMesh] = {}
 var display: MeshInstance3D
 var displayed_minute := -1
 
@@ -29,6 +33,16 @@ func apply_minute(minute: int) -> void:
     if not is_instance_valid(display):return
     if value==displayed_minute and display.mesh!=null:return
     displayed_minute=value
+    if _meshes.has(value):
+        display.mesh = _meshes[value]
+        return
+    var geometry := _make_digits(value)
+    if _meshes.size() >= MAX_CACHED_MINUTES:
+        _meshes.erase(_meshes.keys()[0])
+    _meshes[value] = geometry
+    display.mesh = geometry
+
+static func _make_digits(value: int) -> ArrayMesh:
     var hour := floori(float(value)/60.0)
     var mins := value%60
     var digits := [floori(float(hour)/10.0),hour%10,floori(float(mins)/10.0),mins%10]
@@ -44,7 +58,7 @@ func apply_minute(minute: int) -> void:
     for y in [-.0045,.0045]:
         _dot(st, Vector2(0,y))
     st.index()
-    display.mesh=st.commit()
+    return st.commit()
 
 static func _segment(st: SurfaceTool, center: Vector2, vertical: bool) -> void:
     var length := .0055 if not vertical else .0048
