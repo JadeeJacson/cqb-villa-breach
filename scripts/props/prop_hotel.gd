@@ -263,37 +263,29 @@ static func bathtub(opts: Dictionary) -> Node3D:
     var h := 0.56
     var seed := int(opts.get("seed", 1121))
     var cer := M.surface("ceramic", {"color": PORCELAIN, "seed": seed + 1})
-    var t := 0.055
-    root.add_child(G.node(G.mesh_box(Vector3(w, h, t)), cer, Vector3(0, h * 0.5, -d * 0.5)))
-    for sx in [-1.0, 1.0]:
-        root.add_child(G.node(G.mesh_box(Vector3(t, h, d - t)), cer,
-            Vector3(sx * (w * 0.5 - t * 0.5), h * 0.5, t * 0.5)))
-    root.add_child(G.node(G.mesh_box(Vector3(w - t * 2.0, t, d - t * 2.0)), cer,
-        Vector3(0, 0.06, 0)))
-    # 缸沿：四圈压边的板，瓷砖缸沿没有它会像纸盒
-    for sx in [-1.0, 1.0]:
-        root.add_child(G.node(G.mesh_box(Vector3(0.075, 0.028, d + 0.05)), cer,
-            Vector3(sx * (w * 0.5 - 0.037), h + 0.012, 0)))
-    for sz in [-1.0, 1.0]:
-        root.add_child(G.node(G.mesh_box(Vector3(w + 0.05, 0.028, 0.075)), cer,
-            Vector3(0, h + 0.012, sz * (d * 0.5 - 0.037))))
-    # 龙头 + 手持花洒 + 软管
+    const Shell := preload("res://scripts/props/tub_shell.gd")
+    var shell := G.node(Shell.mesh(w,d,h), cer, Vector3.ZERO)
+    shell.name = "EnamelShell"
+    root.add_child(shell)
     var chrome := M.surface("metal", {"color": Color(0.72, 0.73, 0.76), "seed": seed + 2})
-    root.add_child(G.node(G.mesh_cyl(0.022, 0.30, 10), chrome,
-        Vector3(w * 0.5 - 0.10, h + 0.16, -d * 0.5 + 0.06)))
-    var spout := G.node(G.mesh_cyl(0.016, 0.16, 8), chrome,
-        Vector3(w * 0.5 - 0.10, h + 0.30, -d * 0.5 + 0.14))
-    spout.rotation.x = PI * 0.5 - 0.5
+    var x := w * 0.28
+    var z := -d * 0.5 + 0.040
+    # The mixer stands on the flat rear lip instead of hovering above the bath.
+    root.add_child(G.node(G.mesh_cyl(0.020, 0.23, 10), chrome, Vector3(x,h+.112,z)))
+    var spout := G.node(G.mesh_cyl(0.015, 0.145, 10), chrome, Vector3(x,h+.21,z+.065))
+    spout.rotation.x = PI * 0.5 + 0.19
     root.add_child(spout)
     root.add_child(G.sweep(PackedVector3Array([
-        Vector3(w * 0.5 - 0.06, h + 0.10, -d * 0.5 + 0.04),
-        Vector3(w * 0.5 + 0.02, h - 0.10, -d * 0.5 + 0.10),
-        Vector3(w * 0.5 - 0.02, h + 0.02, -d * 0.5 + 0.16)]),
-        0.009, chrome, Vector3.ZERO, false, 5))
-    # 搭在缸沿上的浴巾
-    root.add_child(G.node(G.curtain_mesh(0.44, 0.70, 5, 0.045, 8),
-        M.surface("fabric", {"color": TOWEL, "seed": seed + 3, "thread": 20, "size": 128}),
-        Vector3(-w * 0.28, h - 0.06, 0.02)))
+        Vector3(x+.012,h+.13,z),Vector3(x+.045,h+.025,z+.091),
+        Vector3(x+.036,h-.04,z+.13),Vector3(x+.005,h+.19,z+.125)]),
+        0.007, chrome, Vector3.ZERO, false, 5))
+    var drain := G.node(G.mesh_cyl(.027,.003,14),chrome,Vector3(x,.106,0))
+    drain.name = "BathDrain"
+    root.add_child(drain)
+    var cloth := G.node(Shell.towel(w),
+        M.surface("fabric", {"color": TOWEL, "seed": seed + 3, "thread": 20, "size": 128}), Vector3.ZERO)
+    cloth.name = "BathLinen"
+    root.add_child(cloth)
     return root
 
 
