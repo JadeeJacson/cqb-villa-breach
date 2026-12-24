@@ -12,7 +12,7 @@ extends RefCounted
 
 const M = preload("res://scripts/props/props_mat.gd")
 const G = preload("res://scripts/props/props_geo.gd")
-const BedLinen := preload("res://scripts/props/bed_linen_finish.gd")
+const FabricChart := preload("res://scripts/props/bed_linen_finish.gd")
 const SofaThrow := preload("res://scripts/props/sofa_arm_throw.gd")
 const BedThrow := preload("res://scripts/props/bed_throw_finish.gd")
 const DeskLaptop := preload("res://scripts/props/desk_laptop_finish.gd")
@@ -56,7 +56,7 @@ static func sofa_3seat(opts: Dictionary) -> Node3D:
     var wood_leg := M.surface("veneer", {"tone": WOOD_DARK, "seed": seed + 3})
 
     # 座框：底盒 + 后背板（后背比座面高出一截，软包才有个靠的东西）
-    root.add_child(G.rounded_box(Vector3(w, 0.24, d - 0.14), 7.0, cloth_dark,
+    root.add_child(FabricChart.panel(Vector3(w, 0.24, d - 0.14), 7.0, cloth_dark,
         Vector3(0, 0.20, 0.02), 12))
     root.add_child(G.node(G.mesh_box(Vector3(w, seat_h + 0.30, 0.16)), cloth_dark,
         Vector3(0, (seat_h + 0.30) * 0.5 + 0.06, -d * 0.5 + 0.11)))
@@ -64,18 +64,18 @@ static func sofa_3seat(opts: Dictionary) -> Node3D:
     var cw := (w - 0.30) / 3.0
     for i in 3:
         var cx := -((w - 0.30) * 0.5) + cw * (float(i) + 0.5)
-        root.add_child(G.rounded_box(Vector3(cw - 0.02, 0.17, d - 0.26), 4.6, cloth,
+        root.add_child(FabricChart.panel(Vector3(cw - 0.02, 0.17, d - 0.26), 4.6, cloth,
             Vector3(cx, seat_h - 0.02, 0.05), 12))
         # 靠背垫：往后仰 12°，贴在背板上
-        var bc := G.rounded_box(Vector3(cw - 0.03, 0.36, 0.16), 4.2, cloth,
+        var bc := FabricChart.panel(Vector3(cw - 0.03, 0.36, 0.16), 4.2, cloth,
             Vector3(cx, seat_h + 0.24, -d * 0.5 + 0.20), 12)
         bc.rotation.x = 0.21
         root.add_child(bc)
     # 两个扶手：软包 + 顶面略鼓
     for sx in [-1.0, 1.0]:
-        root.add_child(G.rounded_box(Vector3(0.17, seat_h + 0.14, d - 0.10), 6.0, cloth_dark,
+        root.add_child(FabricChart.panel(Vector3(0.17, seat_h + 0.14, d - 0.10), 6.0, cloth_dark,
             Vector3(sx * (w * 0.5 - 0.085), (seat_h + 0.14) * 0.5 + 0.06, 0.02), 12))
-        root.add_child(G.rounded_box(Vector3(0.19, 0.09, d - 0.06), 3.6, cloth,
+        root.add_child(FabricChart.panel(Vector3(0.19, 0.09, d - 0.06), 3.6, cloth,
             Vector3(sx * (w * 0.5 - 0.085), seat_h + 0.17, 0.02), 10))
     # 扶手前沿的一圈滚边（sweep 出来的圆线，光在上面走出一条高光）
     var piping := M.surface("fabric", {"color": Color(0.34, 0.40, 0.34), "seed": seed + 4,
@@ -94,7 +94,7 @@ static func sofa_3seat(opts: Dictionary) -> Node3D:
         Vector3(w * 0.5 - 0.085, seat_h + 0.215, 0.03))
     thr.name = "WovenArmThrow"
     root.add_child(thr)
-    var pil := G.rounded_box(Vector3(0.40, 0.13, 0.40), 3.4,
+    var pil := FabricChart.panel(Vector3(0.40, 0.13, 0.40), 3.4,
         M.surface("fabric", {"color": Color(0.48, 0.36, 0.28), "seed": seed + 6, "thread": 26}),
         Vector3(-w * 0.5 + 0.42, seat_h + 0.10, -0.02), 10)
     pil.rotation.z = 0.28
@@ -284,18 +284,18 @@ static func bed_double(opts: Dictionary) -> Node3D:
     var fb_z := d * 0.5 - 0.04
     root.add_child(G.node(G.mesh_box(Vector3(w, 0.46, 0.05)), wood, Vector3(0, 0.42, fb_z)))
     # 床垫 + 被褥：被子是一条鼓起的超椭球，翻边是另一块略小的
-    root.add_child(BedLinen.panel(Vector3(w - 0.10, 0.26, d - 0.14), 9.0, linen,
+    root.add_child(FabricChart.panel(Vector3(w - 0.10, 0.26, d - 0.14), 9.0, linen,
         Vector3(0, frame_h + 0.13, 0), 14))
-    var quilt := BedLinen.panel(Vector3(w - 0.06, 0.14, d * 0.62), 5.0,
+    var quilt := FabricChart.panel(Vector3(w - 0.06, 0.14, d * 0.62), 5.0,
         M.surface("fabric", {"color": Color(0.30, 0.34, 0.40), "seed": seed + 3, "thread": 30,
             "uv": Vector3(3, 3, 3)}), Vector3(0, frame_h + 0.30, d * 0.13), 12)
     quilt.name = "BedCoverlet"
     root.add_child(quilt)
-    root.add_child(BedLinen.panel(Vector3(w - 0.10, 0.07, 0.34), 3.6, linen,
+    root.add_child(FabricChart.panel(Vector3(w - 0.10, 0.07, 0.34), 3.6, linen,
         Vector3(0, frame_h + 0.36, -d * 0.20), 10))
     # 两个枕头：压扁的圆角块，各歪一点
     for sx in [-1.0, 1.0]:
-        var p := BedLinen.panel(Vector3(0.62, 0.14, 0.36), 3.2,
+        var p := FabricChart.panel(Vector3(0.62, 0.14, 0.36), 3.2,
             M.surface("fabric", {"color": Color(0.86, 0.85, 0.82), "seed": seed + 4,
                 "thread": 36, "size": 128}),
             Vector3(sx * 0.42, frame_h + 0.32, -d * 0.5 + 0.32), 10)

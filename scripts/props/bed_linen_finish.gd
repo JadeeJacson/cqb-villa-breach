@@ -1,8 +1,9 @@
 extends RefCounted
-## Tailored local planar charts for this bed's five fabric pieces only.
-## Meshes can be shared by repeated beds; fabric colors/seed stay per prop.
+## Tailored local planar charts for selected upholstered props.
+## Meshes can be shared by repeated panels; fabric colors/seed stay per prop.
 const G := preload("res://scripts/props/props_geo.gd")
 const TILE_METERS := .24
+const MAX_CACHED_PANELS := 64
 static var _panels:Dictionary = {}
 
 static func _uv(v:Vector3,n:Vector3)->Vector2:
@@ -29,6 +30,10 @@ static func panel(size:Vector3,power:float,mat:StandardMaterial3D,pos:Vector3,se
         var mesh:=ArrayMesh.new()
         mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
         mesh.regen_normal_maps()
+        # Nonstandard furniture widths must not keep every old mesh alive
+        # for the remainder of the session. Existing instances retain theirs.
+        if _panels.size() >= MAX_CACHED_PANELS:
+            _panels.erase(_panels.keys()[0])
         _panels[key]=mesh
         original.free()
     return G.node(_panels[key],mat,pos)
