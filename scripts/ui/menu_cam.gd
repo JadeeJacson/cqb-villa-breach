@@ -20,6 +20,8 @@ var _t := 0.0
 var _orbit := 0.0
 var _fade: ColorRect
 var _fallback := false
+var _window_focused := true
+var _skip_resume_delta := false
 
 
 func setup(root: Node3D, map_key: String) -> void:
@@ -47,6 +49,12 @@ func setup(root: Node3D, map_key: String) -> void:
         _apply()
     if not GameState.menu_motion_changed.is_connected(_sync_motion):
         GameState.menu_motion_changed.connect(_sync_motion)
+    var window := get_window()
+    if not window.focus_entered.is_connected(_on_window_focus_entered):
+        window.focus_entered.connect(_on_window_focus_entered)
+        window.focus_exited.connect(_on_window_focus_exited)
+    # A headless viewport has no OS window to ask. Signals still control it.
+    _window_focused = DisplayServer.get_name() == "headless" or window.has_focus()
     _sync_motion(GameState.menu_motion_enabled())
 
 
@@ -55,7 +63,20 @@ func _sync_motion(enabled: bool) -> void:
     # the background is static. Resuming keeps this camera and its shot clock.
     if not enabled:
         _hold_still()
-    set_process(enabled)
+    set_process(enabled and _window_focused)
+
+
+func _on_window_focus_exited() -> void:
+    _window_focused = false
+    set_process(false)
+
+
+func _on_window_focus_entered() -> void:
+    if not _window_focused:
+        # Don't consume time accumulated while the window was in the background.
+        _skip_resume_delta = true
+        _window_focused = true
+        set_process(GameState.menu_motion_enabled())
 
 
 func _hold_still() -> void:
@@ -75,10 +96,13 @@ func _apply_orbit() -> void:
 
 
 func _process(delta: float) -> void:
-    if cam == null:
+    if cam == null or not _window_focused:
         return
     if not GameState.menu_motion_enabled():
         _hold_still()
+        return
+    if _skip_resume_delta:
+        _skip_resume_delta = false
         return
     if _fallback:
         _orbit += delta * 0.06
