@@ -13,3 +13,19 @@ python3 tests/run_regression.py --godot /path/to/godot --suites tv_timeline cloc
 依据：[Godot Node 的 `_process(delta)` 和 `set_process()`](https://docs.godotengine.org/en/stable/classes/class_node.html)。这里验证的是实际使用的帧索引、停/启和显示结果，并未声称测得任何特定 GPU 的帧率提升。
 
 正式工程本阶段：电视时间线 19/19，连同时钟、台灯、材质缓存、mip、编译和菜单背景共 7 个套件、292/292，0 项引擎错误。
+
+## 座式、壁挂电视：保留屏幕亮度，复用真实亮度采样
+
+两种正式道具原来在构造第一帧时使用作者设置的 `screen_energy`（默认 1.15），进入场景换上播放材质后却统一退回 1.10。现在每一帧、换台、关机再唤醒都沿用本机指定的发光倍率。不同亮度的电视各用自己的材质但共享同一套画面像素，原本独立的室内光源强度 `screen_light` 不变。这里的倍率是材质参数，未声称显示器亮度按相同比例变化。
+
+原控制器每次进入一个频道会对每张缓存贴图重新调用 `Texture2D.get_image()`，再扫描 16×16 个样点；同一台电视来回切换，或多台播放同一频道，都会重复。现在每张真实节目贴图首次求得平均亮度后，只保留一个标量供其他电视复用。没有存放纹理的全局强引用，不新建贴图、不写磁盘。资源发出 changed 时失效，下一次使用会重新读取；没有图片时使用原来的临时回退值。其他材质的诊断接口仍能重新读取实际像素。
+
+**Godot 4.7.2 验证：** 通过正式的座式和壁挂道具入口，为它们设置不同的屏幕和光源强度，遍历实际六个频道、31 张节目/待机纹理。旧版本 24 项针对性检查有 13 项失败；新版连同纹理生命周期、资源替换和无强引用检查 **34/34**。专门验证了每个频道的原始采样值、节目纹理身份、材质隔离以及待机与唤醒。另有 9 套原有回归 **399/399**，无引擎错误和回归警告，统一运行器未改。
+
+**隔离 CPU 采样：** 无窗口同机、预热后重复 9 组、每组交替换台 80 次。旧版中位数 **17.14 ms/组**，新版 **2.37 ms/组**，约 7.2 倍。不是单帧耗时或整场景帧率，也没有验证实际显卡回读耗时。无窗口驱动在 ImageTexture 原地更新后会发出失效通知，但可能仍返回旧的后端像素；已将重新采样的结果对照真实读值，并另换真实纹理资源验证从 0.1428 更新为 0.8177。
+
+```sh
+godot --headless --path . --script res://tests/props/test_tv_frame_cache.gd
+```
+
+依据：[Godot Texture2D.get_image()](https://docs.godotengine.org/en/stable/classes/class_texture2d.html#class-texture2d-method-get-image) 返回独立图像、在实际渲染后端可能需要从 GPU 取回数据；[Resource.changed](https://docs.godotengine.org/en/stable/classes/class_resource.html#class-resource-signal-changed) 用来使缓存失效。
