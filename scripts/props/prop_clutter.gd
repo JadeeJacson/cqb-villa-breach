@@ -358,23 +358,82 @@ static func picture_small(opts: Dictionary) -> Node3D:
     var lean := 0.20
     var holder := Node3D.new()
     holder.rotation.x = -lean
+    # The tilted backing's lowest edge is on the shelf, never inside it.
+    holder.position.y = sin(lean)*0.005
     root.add_child(holder)
     var frame_mat := M.surface("metal", {"color": Color(0.46, 0.44, 0.40), "seed": seed + 1})
     holder.add_child(G.node(G.mesh_box(Vector3(w, h, 0.010)), frame_mat, Vector3(0, h * 0.5, 0)))
-    holder.add_child(G.node(G.mesh_quad(w - 0.026, h - 0.026, true),
+    holder.add_child(G.node(_picture_plane(w-0.026,h-0.026),
         M.surface("art", {"style": "photo", "seed": seed + 2, "size": 128}),
         Vector3(0, h * 0.5, 0.0065)))
-    # 玻璃面：一条反光，压在照片前面 0.5mm
     var gl := M.surface("glass", {"tint": Color(0.8, 0.86, 0.9), "clarity": 0.10})
-    holder.add_child(G.node(G.mesh_quad(w - 0.024, h - 0.024, true), gl,
-        Vector3(0, h * 0.5, 0.0078)))
-    # 后撑
-    var kick := G.node(G.mesh_box(Vector3(w * 0.62, h * 0.80, 0.006)),
-        M.surface("solid", {"color": Color(0.24, 0.22, 0.20), "rough": 0.8}),
-        Vector3(0, h * 0.34, -0.036))
-    kick.rotation.x = 0.55
+    holder.add_child(G.node(_picture_plane(w-0.024,h-0.024),gl,Vector3(0,h*0.5,0.0078)))
+
+    # Solve a decorative kick-board between the actual rear hinge and the
+    # tabletop. Its lower end is cut horizontal; its top enters the backing,
+    # rather than crossing through the picture or penetrating the shelf.
+    var hinge := holder.transform * Vector3(0,h*0.67,-0.0065)
+    var foot := Vector3(0,0,-h*0.40)
+    var theta := atan2(hinge.z-foot.z,hinge.y-foot.y)
+    var kick := G.node(_picture_kickboard(w*0.62,hinge.distance_to(foot),0.006,tan(theta)),
+        M.surface("solid", {"color":Color(0.24,0.22,0.20),"rough":0.8}))
+    kick.name = "FrameKickstand"
     holder.add_child(kick)
+    kick.transform = holder.transform.affine_inverse() * Transform3D(Basis(Vector3.RIGHT,theta),(hinge+foot)*0.5)
+
+    # A real recessed aperture over the unchanged print and glass. Their
+    # planar surfaces need only two triangles each, leaving room for the
+    # bevel and inner walls without increasing this prop's 40 face cost.
+    var rim := G.node(_picture_rim(w,h),frame_mat,Vector3(0,h*0.5,0))
+    rim.name = "FrameRaisedRim"
+    holder.add_child(rim)
     return root
+
+
+static func _picture_plane(w:float,h:float)->PlaneMesh:
+    var plane:=PlaneMesh.new()
+    plane.size=Vector2(w,h)
+    plane.orientation=PlaneMesh.FACE_Z
+    plane.subdivide_width=0;plane.subdivide_depth=0
+    return plane
+
+
+static func _picture_rim(w:float,h:float)->ArrayMesh:
+    var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var outer:=PackedVector3Array();var inner:=PackedVector3Array();var recess:=PackedVector3Array()
+    for corner:Vector2 in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:
+        outer.append(Vector3(corner.x*w*.5,corner.y*h*.5,.005))
+        inner.append(Vector3(corner.x*(w-.024)*.5,corner.y*(h-.024)*.5,.011))
+        recess.append(Vector3(inner[-1].x,inner[-1].y,.0055))
+    for i in 4:
+        var j:=(i+1)%4
+        var bevel:=(inner[j]-outer[i]).cross(outer[j]-outer[i]).normalized()
+        if bevel.z<0:bevel=-bevel
+        _book_tri(st,outer[i],outer[j],inner[j],bevel)
+        _book_tri(st,outer[i],inner[j],inner[i],bevel)
+        var edge:=inner[j]-inner[i]
+        var into_aperture:=Vector3(-edge.y,edge.x,0).normalized()
+        _book_tri(st,inner[i],inner[j],recess[j],into_aperture)
+        _book_tri(st,inner[i],recess[j],recess[i],into_aperture)
+    st.index();return st.commit()
+
+
+static func _picture_kickboard(w:float,length:float,depth:float,slope:float)->ArrayMesh:
+    var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var bottom:=PackedVector3Array();var top:=PackedVector3Array()
+    for corner:Vector2 in [Vector2(-1,-1),Vector2(-1,1),Vector2(1,1),Vector2(1,-1)]:
+        var z:=corner.y*depth*.5
+        bottom.append(Vector3(corner.x*w*.5,-length*.5+slope*z,z))
+        top.append(Vector3(corner.x*w*.5,length*.5,z))
+    # The horizontal bottom is against the tabletop, and the top is buried
+    # in the backing hinge. Do not draw hidden end faces there.
+    for i in 4:
+        var j:=(i+1)%4
+        var e:=top[j]-top[i]
+        var normal:=Vector3(-e.z,0,e.x).normalized()
+        _book_tri(st,bottom[i],top[i],top[j],normal)
+        _book_tri(st,bottom[i],top[j],bottom[j],normal)
+    st.index();return st.commit()
 
 
 ## 闹钟收音机：LED 时间在走（这一件的"活着"靠数字，不靠光）
