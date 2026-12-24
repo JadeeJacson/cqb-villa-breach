@@ -12,6 +12,8 @@ var rest:Button
 var freeze:Button
 var leave:Button
 var lighting:Button
+const Nod := preload("res://scripts/characters/v2/portrait_nod.gd")
+var _nod:Nod
 var light_caption:Label
 var orbit_readout:Label
 var _view:Node
@@ -73,12 +75,27 @@ func setup(view:Node)->void:
     light_caption=_label(light_rows,"GalleryLightCaption","",15,Ui.GOLD)
     lighting=_button(light_rows,"GalleryLight","切换灯光     L","",view._exhibit_next_light)
     lighting.custom_minimum_size=Vector2(198,38)
+    # Install only on the neutral artwork visible in this exhibition.
+    var candidate:=Nod.new()
+    if candidate.configure(view.actor.skeleton):
+        _nod=candidate
+        _nod.name="VoluntaryPortraitNod"
+        view.actor.skeleton.add_child(_nod)
+    else:
+        candidate.free()
+    var nod_button:=_button(light_rows,"GalleryNod","轻轻点头     J","低头示意一次，再自然抬起；不会让身体恢复播放。",_start_nod)
+    nod_button.custom_minimum_size=Vector2(198,40)
+    nod_button.accessibility_name="轻轻点头一次，J 键"
+    nod_button.disabled=_nod==null
     show_light(0)
     _build_orbit_controls(root)
     _sync_camera_status()
     # Queue focus only after real layout. An unopened study has no controls in
     # the main menu and cannot steal its focus.
     rest.call_deferred("grab_focus")
+
+func _start_nod()->void:
+    if _nod!=null:_nod.begin()
 
 func show_light(index:int)->void:
     light_caption.text="灯光  %d / %d　%s"%[index+1,Lighting.LABELS.size(),Lighting.LABELS[index]]
@@ -155,6 +172,7 @@ func _input(event:InputEvent)->void:
 func _unhandled_key_input(event:InputEvent)->void:
     if not (event is InputEventKey and event.pressed and not event.echo):return
     match event.keycode:
+        KEY_J:_start_nod()
         KEY_A:_orbit(-TURN_STEP,0.0)
         KEY_D:_orbit(TURN_STEP,0.0)
         KEY_W:_orbit(0.0,ELEVATION_STEP)
