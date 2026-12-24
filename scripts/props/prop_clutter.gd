@@ -289,13 +289,33 @@ static func vase_ceramic(opts: Dictionary) -> Node3D:
     prof.append(Vector2(0.040 * k, 0.240 * k))
     prof.append(Vector2(0.046 * k, 0.285 * k))
     prof.append(Vector2(0.040 * k, 0.290 * k))
-    prof.append(Vector2(0.0, 0.286 * k))
-    root.add_child(G.lathe(prof, 18,
-        M.surface("ceramic", {"color": Color(0.28, 0.38, 0.46), "seed": seed + 1})))
-    # 口沿一圈描金
-    root.add_child(G.node(G.mesh_torus(0.044 * k, 0.0028 * k, 16),
-        M.surface("metal", {"color": Color(0.58, 0.46, 0.22), "seed": seed + 2}),
-        Vector3(0, 0.288 * k, 0)))
+    # Continue through the actual rim into a hollow ceramic wall rather
+    # than sealing the neck with a sloping disk. Preserve every stock outer
+    # profile ring and the original floor anchor.
+    prof.append(Vector2(0.034 * k, 0.289 * k))
+    prof.append(Vector2(0.037 * k, 0.281 * k))
+    prof.append(Vector2(0.032 * k, 0.242 * k))
+    prof.append(Vector2(0.051 * k, 0.191 * k))
+    prof.append(Vector2(0.078 * k, 0.121 * k))
+    prof.append(Vector2(0.068 * k, 0.072 * k))
+    prof.append(Vector2(0.040 * k, 0.016 * k))
+    prof.append(Vector2(0.0, 0.014 * k))
+    var chart := PackedFloat32Array([0.0])
+    for i in range(1,prof.size()):
+        chart.append(chart[i-1] + prof[i].distance_to(prof[i-1])/(TAU*0.09*k))
+    var clay := G.lathe(prof,18,
+        M.surface("ceramic", {"color": Color(0.28, 0.38, 0.46), "seed": seed + 1}),
+        Vector3.ZERO,1.0,true,true,chart)
+    clay.name = "OpenCeramicVase"
+    root.add_child(clay)
+    # Keep the gold accent in contact with the real rolled lip. A modest
+    # radial tube count leaves budget for the inside of the pottery.
+    var torus := G.mesh_torus(0.043*k,0.0028*k,18)
+    torus.ring_segments=6
+    var gilt := G.node(torus, M.surface("metal", {"color":Color(0.58,0.46,0.22), "seed":seed+2}),
+        Vector3(0,0.288*k,0))
+    gilt.name = "VaseGoldLip"
+    root.add_child(gilt)
     return root
 
 
