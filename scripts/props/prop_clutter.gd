@@ -247,21 +247,30 @@ static func plate_stack(opts: Dictionary) -> Node3D:
     var root := Node3D.new()
     var seed := int(opts.get("seed", 641))
     var cm := M.surface("ceramic", {"color": Color(0.88, 0.89, 0.90), "seed": seed + 1})
-    var prof := PackedVector2Array()
-    prof.append(Vector2(0.0, 0.0))
-    prof.append(Vector2(0.055, 0.004))
-    prof.append(Vector2(0.100, 0.014))
-    prof.append(Vector2(0.122, 0.020))
-    prof.append(Vector2(0.118, 0.012))
-    prof.append(Vector2(0.052, 0.002))
-    prof.append(Vector2(0.0, 0.000))
+    # Trace the underside from its raised center to the support ring, then
+    # the outer bowl/rim and finally the gently concave inner food surface.
+    # The old profile had its inner surface below the outer one and the
+    # historical winding turned visible glaze faces inward.
+    var prof := PackedVector2Array([Vector2(0.0,0.003), Vector2(0.052,0.0),
+        Vector2(0.114,0.012), Vector2(0.122,0.016), Vector2(0.116,0.020),
+        Vector2(0.052,0.008), Vector2(0.0,0.007)])
+    # Advance V by the physical meridian length relative to the outer
+    # circumference. The shallow rim must not squeeze the entire glaze map
+    # into the dish's two centimeters of height.
+    var chart := PackedFloat32Array([0.0])
+    for i in range(1, prof.size()):
+        chart.append(chart[i-1] + prof[i].distance_to(prof[i-1]) / (TAU * 0.122))
+    var first := G.lathe(prof, 16, cm, Vector3.ZERO, 1.0, true, true, chart)
+    # The foot ring of each plate rests on the inner surface of the one below.
+    # Preserve diameter, glaze and count; identical concentric profiles share
+    # their mesh and align their polygon rings, avoiding rim intersections.
+    var turn := float(posmod(seed,40)) * 0.02
     for i in 4:
-        var pl := G.lathe(prof, 11, cm)
-        pl.position = Vector3(float((seed + i * 13) % 5 - 2) * 0.004, float(i) * 0.016,
-            float((seed + i * 7) % 3 - 1) * 0.004)
-        pl.rotation.y = float(absi(hash(seed + i)) % 40) * 0.02
+        var pl := first if i==0 else G.node(first.mesh, cm)
+        pl.name = "NestedPlate" + str(i)
+        pl.position.y = float(i) * 0.008
+        pl.rotation.y = turn
         root.add_child(pl)
-    # 最上面一只倒了扣着（一叠盘子总有一只反的）
     return root
 
 
