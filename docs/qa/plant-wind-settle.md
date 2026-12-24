@@ -15,3 +15,5 @@ python3 tests/run_regression.py --godot /path/to/godot --suites plant_wind_settl
 - 这是植物工厂的定向回归，不是完整游戏导入、整图游玩或 Windows GPU 画面/帧率验收。可在项目现有的道具实验场查看盆栽。
 
 实现参考：[Godot 4.7 的 smoothstep 插值](https://docs.godotengine.org/en/4.7/classes/class_@globalscope.html#class-globalscope-method-smoothstep)及 [Node3D 的局部变换](https://docs.godotengine.org/en/stable/classes/class_node3d.html#class-node3d-property-transform)。
+
+远距性能后续修订：[五种盆栽的距离渐隐与停止逐叶写入](plant-wind-distance.md)。
