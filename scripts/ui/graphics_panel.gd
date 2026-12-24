@@ -36,6 +36,9 @@ var _walk_bob: Button
 var _menu_background: Button
 var _preset_buttons: Array[Button] = []
 var _tab_buttons: Array[Button] = []
+var _custom_guard: ConfirmationDialog
+var _guard_origin: Button
+var _guard_target := ""
 var _active_group := "display"
 
 
@@ -101,7 +104,7 @@ func _build_presets() -> void:
 		var b := Ui.button(_preset_row, String(p["name"]), Ui.S_BODY)
 		b.name = "B:预设-" + id
 		b.custom_minimum_size = Vector2(150.0, 40.0)
-		b.pressed.connect(func() -> void: _pick_preset(id))
+		b.pressed.connect(func() -> void: _request_preset(id, b))
 		_preset_buttons.append(b)
 	# 「自定义」不是一档预设，是玩家自己调出来的状态：它只显示，不负责套值。
 	var custom_btn := Ui.button(_preset_row, "自定义", Ui.S_BODY)
@@ -194,9 +197,7 @@ func _build_footer() -> void:
 	reset.tooltip_text = "只恢复画质预设；保留行走、菜单镜头与减少界面动效偏好。"
 	reset.name = "B:恢复默认"
 	reset.custom_minimum_size = Vector2(130.0, 36.0)
-	reset.pressed.connect(func() -> void:
-		Gfx.reset_to_defaults()
-		refresh())
+	reset.pressed.connect(func() -> void: _request_preset("", reset))
 	var close := Ui.button(foot, "关 闭", Ui.S_BODY)
 	close.name = "B:关闭设置"
 	close.custom_minimum_size = Vector2(130.0, 36.0)
@@ -249,6 +250,10 @@ func close_panel() -> void:
 	if not visible:
 		return
 	visible = false
+	if _custom_guard != null:
+		_custom_guard.hide()
+		_guard_origin = null
+		_guard_target = ""
 	if is_instance_valid(_return_focus) and _return_focus.is_inside_tree() and _return_focus.is_visible_in_tree() and _return_focus.focus_mode != Control.FOCUS_NONE:
 		_return_focus.grab_focus()
 	_return_focus = null
@@ -319,8 +324,50 @@ func _paint_tab_button(b: Button, active: bool) -> void:
 	b.add_theme_color_override("font_color", Ui.AMBER if active else Color(0.72, 0.76, 0.82))
 
 
+# A named preset can be selected again; unsaved combinations cannot.
+# Leave one-click switching between named presets intact.
+func _request_preset(id: String, origin: Button) -> void:
+	if Gfx.preset_id != "custom":
+		_pick_preset(id)
+		return
+	if _custom_guard == null:
+		_custom_guard = ConfirmationDialog.new()
+		_custom_guard.name = "ConfirmReplaceCustom"
+		_custom_guard.title = "替换自定义画质"
+		_custom_guard.exclusive = true
+		_custom_guard.transient = true
+		_custom_guard.cancel_button_text = "保留自定义"
+		_custom_guard.ok_button_text = "确认替换"
+		_root.add_child(_custom_guard)
+		Ui.ink(_custom_guard.get_label(), Ui.S_BODY, Ui.INK)
+		for b: Button in [_custom_guard.get_cancel_button(), _custom_guard.get_ok_button()]:
+			Ui.ink(b, Ui.S_BODY, Ui.INK)
+			Keyboard.enable(b)
+		_custom_guard.confirmed.connect(_finish_preset_request.bind(true))
+		_custom_guard.canceled.connect(_finish_preset_request.bind(false))
+	_guard_origin = origin
+	_guard_target = id
+	var target := "默认画质" if id.is_empty() else "预设「%s」" % Gfx.preset_name(id)
+	_custom_guard.dialog_text = "切换到%s将替换当前自定义画质。\n不会更改个人舒适度选项。" % target
+	_custom_guard.popup_centered()
+	_custom_guard.get_cancel_button().grab_focus()
+
+func _finish_preset_request(accepted: bool) -> void:
+	var origin := _guard_origin
+	var target := _guard_target
+	_guard_origin = null
+	_guard_target = ""
+	if not visible or not is_instance_valid(origin):
+		return
+	if accepted:
+		_pick_preset(target)
+	origin.grab_focus.call_deferred()
+
 func _pick_preset(id: String) -> void:
-	Gfx.apply_preset(id)
+	if id.is_empty():
+		Gfx.reset_to_defaults()
+	else:
+		Gfx.apply_preset(id)
 	refresh()
 
 
