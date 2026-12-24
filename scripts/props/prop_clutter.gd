@@ -177,11 +177,20 @@ static func bottle_wine(opts: Dictionary) -> Node3D:
     prof.append(Vector2(0.0105, 0.19))
     prof.append(Vector2(0.0125, 0.215))
     prof.append(Vector2(0.0, 0.22))
-    root.add_child(G.lathe(prof, 16, gm))
-    # 瓶里的酒：液面到肩，酒体是一块略小于内径的圆柱
+    # Closed clockwise shell: only one turn around each ring, no zero-area
+    # axis quads. Keep the silhouette and the original coloured glass.
+    var shell := G.lathe(prof, 16, gm, Vector3.ZERO, 1.0, true, true)
+    shell.name = "BottleGlass"
+    root.add_child(shell)
+    # A single liquid body narrows with the shoulder. The former pair of
+    # cylinders had a visible air gap halfway up and a floating narrow plug.
     var wine := M.surface("glass", {"tint": Color(0.28, 0.04, 0.06), "clarity": 0.85})
-    root.add_child(G.node(G.mesh_cyl(0.0335, 0.062, 14), wine, Vector3(0, 0.037, 0)))
-    root.add_child(G.node(G.mesh_cyl(0.0095, 0.055, 12), wine, Vector3(0, 0.102, 0)))
+    var fill := PackedVector2Array([
+        Vector2(0, 0.006), Vector2(0.0335, 0.006), Vector2(0.0335, 0.069),
+        Vector2(0.0305, 0.095), Vector2(0.0095, 0.1295), Vector2(0, 0.1295)])
+    var liquid := G.lathe(fill, 16, wine, Vector3.ZERO, 1.0, true, true)
+    liquid.name = "BottleContents"
+    root.add_child(liquid)
     # 标签纸（绕瓶一圈的薄筒）+ 瓶口的锡帽
     var paper := M.surface("paper", {"color": Color(0.86, 0.80, 0.62), "seed": seed + 1,
         "size": 64})
