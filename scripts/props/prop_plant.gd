@@ -116,23 +116,58 @@ static func plant_broadleaf(opts: Dictionary) -> Node3D:
     var trunk_mat := M.surface("veneer", {"tone": Color(0.24, 0.19, 0.13), "seed": seed + 3})
     var leaf_mat := M.surface("leaf", {"kind": "broad", "color": Color(0.08, 0.24, 0.10),
         "seed": seed + 4})
-    # 主干：略微 S 形
-    root.add_child(G.sweep(PackedVector3Array([Vector3(0, 0.20, 0), Vector3(0.025, 0.44, 0.01),
-        Vector3(-0.015, 0.70, 0.0)]), 0.024, trunk_mat, Vector3.ZERO, false, 8))
     var n := int(opts.get("leaves", 13))
+    # Preserve the original lower S curve, then grow its visible upper stem
+    # far enough to support the highest original branch. No branch above a
+    # trunk that ends at .70m.
+    var trunk := PackedVector3Array([Vector3(0, 0.20, 0), Vector3(0.025, 0.44, 0.01),
+        Vector3(-0.015, 0.70, 0.0)])
+    # Taper the wooden stem toward its growing tip instead of extending a
+    # uniform thick stake through the leaves.
+    var radii := PackedFloat32Array([0.024,0.020,0.015])
+    var top := maxf(0.70, 0.30 + 0.62 * float(maxi(n-1,0))/float(maxi(n,1)) + 0.032)
+    if top > 0.701:
+        trunk.append(Vector3(0.012,top,-0.008))
+        radii.append(0.009)
+    var tree := _plant_tube(trunk, 0.024, 8, Vector3.BACK, trunk_mat, true, "broadleaf", radii)
+    tree.name = "BroadleafTrunk"
+    root.add_child(tree)
+    var petiole_mat := M.surface("solid", {"color": Color(0.18, 0.24, 0.14), "rough": 0.7})
     for i in n:
         var t := float(i) / float(n)
         var a := float(i) * 2.399 + float(seed % 9) * 0.3     # 黄金角排叶，不会叠成一排
         var y := 0.30 + t * 0.62
-        var stem := Vector3(cos(a) * 0.02, y, sin(a) * 0.02)
+        # Sample the very same trunk curve the native mesh uses; enter
+        # its solid circumference before branching out to the old tip.
+        var radius_here := _trunk_radius_at_height(trunk,radii,y)
+        var embed := clampf(radius_here*cos(PI/8.0)-0.0065,0.0,0.010)
+        var stem := _trunk_at_height(trunk,y) + Vector3(cos(a)*embed,0,sin(a)*embed)
         var tip := Vector3(cos(a) * (0.16 + 0.12 * t), y + 0.10 - 0.14 * t,
             sin(a) * (0.16 + 0.12 * t))
-        _petiole(root, stem, stem.lerp(tip, 0.5) + Vector3(0, 0.035, 0), tip,
-            0.006, M.surface("solid", {"color": Color(0.18, 0.24, 0.14), "rough": 0.7}))
+        var axis := Vector3(stem.z-tip.z,0,tip.x-stem.x).normalized()
+        var branch := _plant_tube(PackedVector3Array([stem,stem.lerp(tip,0.5)+Vector3(0,0.035,0),tip]),
+            0.006,5,axis,petiole_mat,false,"broadleaf")
+        branch.name = "BroadleafStem" + str(i)
+        root.add_child(branch)
         _leaf(root, pivots, tip, Vector3(-0.35 - 0.35 * t, -a + PI * 0.5, 0.2 * (i % 3 - 1)),
             0.13, 0.20, 0.10, 0.05, leaf_mat, i % 2 == 1)
     _add_fx(root, pivots, float(opts.get("amp", 0.04)))
     return root
+
+
+
+static func _trunk_at_height(path: PackedVector3Array, y: float) -> Vector3:
+    for i in range(1,path.size()):
+        if y <= path[i].y:
+            return path[i-1].lerp(path[i],clampf((y-path[i-1].y)/(path[i].y-path[i-1].y),0.0,1.0))
+    return path[-1]
+
+
+static func _trunk_radius_at_height(path: PackedVector3Array, radii: PackedFloat32Array, y: float) -> float:
+    for i in range(1,path.size()):
+        if y<=path[i].y:
+            return lerpf(radii[i-1],radii[i],clampf((y-path[i-1].y)/(path[i].y-path[i-1].y),0.0,1.0))
+    return radii[-1]
 
 
 ## 垂吊绿植：三根吊绳 + 盆 + 下垂的藤（藤上的小叶往下长）
@@ -199,6 +234,12 @@ static func plant_hanging(opts: Dictionary) -> Node3D:
 ## circular cross-section (the legacy open sweep left one side missing).
 static func _hanging_tube(path: PackedVector3Array, radius: float, sides: int,
         axis: Vector3, mat: Material, tip_cap: bool) -> MeshInstance3D:
+    return _plant_tube(path,radius,sides,axis,mat,tip_cap,"hanging")
+
+
+static func _plant_tube(path: PackedVector3Array, radius: float, sides: int,
+        axis: Vector3, mat: Material, tip_cap: bool, label: String,
+        profile := PackedFloat32Array()) -> MeshInstance3D:
     var rings: Array[PackedVector3Array] = []
     var normals: Array[PackedVector3Array] = []
     var distances := PackedFloat32Array([0.0])
@@ -206,13 +247,24 @@ static func _hanging_tube(path: PackedVector3Array, radius: float, sides: int,
         var before := path[maxi(0,i-1)]
         var after := path[mini(path.size()-1,i+1)]
         var tangent := (after-before).normalized()
-        var right := axis.cross(tangent).normalized()
+        # For a planar hanging vine the axis already is perpendicular.
+        # Project the frame into the normal plane for a spatial main stem.
+        var side := (axis - tangent * axis.dot(tangent)).normalized()
+        if side.length_squared()<0.000001:
+            var ref := Vector3.RIGHT if absf(tangent.x)<.9 else Vector3.UP
+            side = (ref - tangent * ref.dot(tangent)).normalized()
+        var right := side.cross(tangent).normalized()
         var ring:=PackedVector3Array()
         var ns:=PackedVector3Array()
+        var current_radius:=radius if profile.is_empty() else profile[i]
+        var slope:=0.0
+        if not profile.is_empty():
+            slope=(profile[mini(path.size()-1,i+1)]-profile[maxi(0,i-1)])/maxf(after.distance_to(before),0.00001)
         for j in sides:
             var angle:=TAU*float(j)/float(sides)
-            var n:=right*cos(angle)+axis*sin(angle)
-            ns.append(n);ring.append(path[i]+n*radius)
+            var radial:=right*cos(angle)+side*sin(angle)
+            var n:=(radial-tangent*slope).normalized()
+            ns.append(n);ring.append(path[i]+radial*current_radius)
         rings.append(ring);normals.append(ns)
         if i>0:distances.append(distances[i-1]+path[i].distance_to(path[i-1])/(TAU*radius))
     var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -237,8 +289,8 @@ static func _hanging_tube(path: PackedVector3Array, radius: float, sides: int,
                 [tangent,tangent,tangent],[Vector2(.5,.5),Vector2(.5,.5)+Vector2(cos(a),sin(a))*.5,
                     Vector2(.5,.5)+Vector2(cos(b),sin(b))*.5])
     var item:=G.node(st.commit(),mat)
-    item.set_meta("hanging_radial_sides",sides)
-    item.set_meta("hanging_tip_cap",tip_cap)
+    item.set_meta(label+"_radial_sides",sides)
+    item.set_meta(label+"_tip_cap",tip_cap)
     return item
 
 
