@@ -59,15 +59,33 @@ static func install(sk: Skeleton3D, player: AnimationPlayer) -> bool:
     var across := _point(sk,"finger2-1.R")-_point(sk,"finger5-1.R")
     across = (across - long_axis * long_axis.dot(across)).normalized()
     var palm_inverse := Basis(across, long_axis, across.cross(long_axis)).inverse()
+    # Solve only ancestors that can affect a moving joint. The library still
+    # carries the complete 164-bone pose, including the unchanged left side.
+    # Include fixed metacarpal links between the animated wrist and fingers.
+    var needed := PackedByteArray()
+    needed.resize(n)
+    for joint: int in moving:
+        var ancestor_index := joint
+        while ancestor_index >= 0 and needed[ancestor_index] == 0:
+            needed[ancestor_index] = 1
+            ancestor_index = sk.get_bone_parent(ancestor_index)
+    var chain := PackedInt32Array()
+    var parents := PackedInt32Array()
+    parents.resize(n)
+    var world: Array[Basis] = []
+    world.resize(n)
+    for i in n:
+        if needed[i]:
+            chain.append(i)
+            parents[i] = sk.get_bone_parent(i)
     for step_index in STEPS+1:
         var time := LENGTH * step_index / STEPS
         var lift := smoothstep(0, .84, time) * (1.0-smoothstep(2.24,LENGTH,time))
         var beat := cos(TAU*(time-1.16)/.74)*smoothstep(.80,1.05,time)*(1.0-smoothstep(2.0,2.26,time))
         var sway := Basis(Vector3.BACK, deg_to_rad(3.0+beat*15.0))
         var hand_map := sway * palm_inverse
-        var world: Array[Basis] = []
-        for i in n:
-            var parent := sk.get_bone_parent(i)
+        for i in chain:
+            var parent := parents[i]
             var ancestor := Basis.IDENTITY if parent < 0 else world[parent]
             var local := neutral[i]
             if moving.has(i):
@@ -89,5 +107,5 @@ static func install(sk: Skeleton3D, player: AnimationPlayer) -> bool:
                 # would compound offsets at the wrist.
                 local = (ancestor.inverse()*target).orthonormalized().get_rotation_quaternion().normalized()
                 animation.rotation_track_insert_key(tracks[i],time,neutral[i].slerp(local,lift).normalized())
-            world.append(ancestor * Basis(local))
+            world[i] = ancestor * Basis(local)
     return library.add_animation(&"hello_once",animation) == OK
