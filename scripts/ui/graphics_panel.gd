@@ -21,7 +21,7 @@ const PANEL_W := 1140.0
 const PANEL_H := 672.0
 const CX := 640.0
 const CTRL_W := 240.0
-const KEYBOARD_HINT := "Tab / Shift+Tab 切换，回车选择，Esc 关闭。聚焦或悬停设置项可查看说明。"
+const KEYBOARD_HINT := "Tab / Shift+Tab 切换，回车选择，Ctrl+PgUp / PgDn 切页，Esc 关闭。"
 
 var _content: VBoxContainer
 var _root: Control
@@ -123,6 +123,19 @@ func _build_tabs() -> void:
 		var b := Ui.button(_tab_row, String(g["name"]), Ui.S_BODY)
 		b.name = "B:分组-" + gid
 		b.custom_minimum_size = Vector2(170.0, 36.0)
+		# Use a persistent underline as well as colour, independent of focus.
+		b.toggle_mode = true
+		var mark := ColorRect.new()
+		mark.name = "CurrentGroupMark"
+		mark.color = Ui.AMBER
+		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		mark.focus_mode = Control.FOCUS_NONE
+		b.add_child(mark)
+		mark.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+		mark.offset_left = -15
+		mark.offset_right = 15
+		mark.offset_top = -6
+		mark.offset_bottom = -3
 		b.pressed.connect(func() -> void: _pick_group(gid))
 		_tab_buttons.append(b)
 
@@ -301,6 +314,8 @@ func _paint_preset_button(b: Button, active: bool) -> void:
 func _paint_tab_button(b: Button, active: bool) -> void:
 	if b == null:
 		return
+	b.set_pressed_no_signal(active)
+	b.get_node("CurrentGroupMark").visible = active
 	b.add_theme_color_override("font_color", Ui.AMBER if active else Color(0.72, 0.76, 0.82))
 
 
@@ -451,3 +466,22 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		close_panel()
+
+# Focus the selected group without applying a preset or changing any setting.
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not visible or not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if not event.ctrl_pressed or event.shift_pressed or event.alt_pressed or event.meta_pressed:
+		return
+	var step := 0
+	match event.keycode:
+		KEY_PAGEUP: step = -1
+		KEY_PAGEDOWN: step = 1
+		_: return
+	for i in Gfx.GROUPS.size():
+		if Gfx.GROUPS[i].id == _active_group:
+			var next_index := posmod(i + step, Gfx.GROUPS.size())
+			_pick_group(str(Gfx.GROUPS[next_index].id))
+			_tab_buttons[next_index].grab_focus()
+			get_viewport().set_input_as_handled()
+			return
