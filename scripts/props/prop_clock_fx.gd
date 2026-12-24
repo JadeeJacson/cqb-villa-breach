@@ -15,8 +15,18 @@ const STEP_PEAK := 0.07
 const STEP_SETTLED := 0.18
 
 
+func _enter_tree() -> void:
+    # Decorative clocks share the engine's monotonic time. Sample before the
+    # first draw, and again after reparenting/re-entry, not a frame later.
+    _apply_time(_sample_seconds())
+
+
+func _sample_seconds() -> float:
+    return float(Time.get_ticks_msec()) / 1000.0 * rate
+
+
 func _process(_delta: float) -> void:
-    _apply_time(float(Time.get_ticks_msec()) / 1000.0 * rate)
+    _apply_time(_sample_seconds())
 
 
 func _apply_time(secs: float) -> void:
@@ -46,5 +56,5 @@ func _second_position(secs: float) -> float:
 
 ## 给实验场与回归读：此刻秒针指到第几格（0..59）
 func second_tick() -> int:
-    var secs := float(Time.get_ticks_msec()) / 1000.0 * rate
+    var secs := _sample_seconds()
     return int(floorf(secs)) % 60

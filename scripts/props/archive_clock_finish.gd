@@ -91,5 +91,7 @@ static func build(parent:Node3D,center:Vector3,radius:float,tick_sweep:=.10)->No
     var pin:=MeshInstance3D.new();pin.name="HandBoss";pin.mesh=_cap
     pin.rotation.x=PI/2;pin.position.z=.053;unit.add_child(pin)
     var fx:=ClockFx.new();fx.name="ClockFx";fx.hour=pointers[0];fx.minute=pointers[1];fx.second=pointers[2]
-    fx.tick_sweep=tick_sweep;parent.add_child(fx);fx._apply_time(0)
+    # Detached art previews start at the authored dial pose. If the parent is
+    # already live, _enter_tree immediately replaces it with the shared time.
+    fx.tick_sweep=tick_sweep;fx._apply_time(0);parent.add_child(fx)
     return unit
