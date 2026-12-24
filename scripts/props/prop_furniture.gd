@@ -13,6 +13,7 @@ extends RefCounted
 const M = preload("res://scripts/props/props_mat.gd")
 const G = preload("res://scripts/props/props_geo.gd")
 const BedLinen := preload("res://scripts/props/bed_linen_finish.gd")
+const SofaThrow := preload("res://scripts/props/sofa_arm_throw.gd")
 const BedThrow := preload("res://scripts/props/bed_throw_finish.gd")
 const DeskLaptop := preload("res://scripts/props/desk_laptop_finish.gd")
 const Clutter = preload("res://scripts/props/prop_clutter.gd")
@@ -89,8 +90,9 @@ static func sofa_3seat(opts: Dictionary) -> Node3D:
     # 沙发上随手放的东西：一条毯子搭在扶手上 + 一个抱枕
     var throw_mat := M.surface("fabric", {"color": Color(0.42, 0.30, 0.26), "seed": seed + 5,
         "thread": 24})
-    var thr := G.node(G.curtain_mesh(0.55, 0.70, 4, 0.045, 8), throw_mat,
-        Vector3(w * 0.5 - 0.10, seat_h + 0.12, 0.12), Vector3(PI * 0.5, 0, 0))
+    var thr := G.node(SofaThrow.mesh(d), throw_mat,
+        Vector3(w * 0.5 - 0.085, seat_h + 0.215, 0.03))
+    thr.name = "WovenArmThrow"
     root.add_child(thr)
     var pil := G.rounded_box(Vector3(0.40, 0.13, 0.40), 3.4,
         M.surface("fabric", {"color": Color(0.48, 0.36, 0.28), "seed": seed + 6, "thread": 26}),
