@@ -601,16 +601,33 @@ static func tv_console(opts: Dictionary) -> Node3D:
     var wood := M.surface("wood", {"tone": WOOD_DARK, "seed": seed + 1, "planks": 3,
         "uv": Vector3(3, 1, 2)})
     root.add_child(G.node(G.mesh_box(Vector3(w, 0.028, d)), wood, Vector3(0, h, 0)))
-    root.add_child(G.node(G.mesh_box(Vector3(w - 0.06, h - 0.14, d - 0.04)), wood,
-        Vector3(0, (h - 0.14) * 0.5 + 0.06, 0)))
-    # 两个开放格（里面各一件设备）+ 中间一个抽屉
-    for sx in [-1.0, 1.0]:
-        root.add_child(G.node(G.mesh_box(Vector3(0.62, 0.26, 0.014)),
-            M.surface("solid", {"color": Color(0.10, 0.10, 0.11), "rough": 0.85}),
-            Vector3(sx * 0.78, h * 0.52, -d * 0.5 + 0.03)))
-        root.add_child(G.node(G.mesh_box(Vector3(0.48, 0.08, 0.30)),
-            M.surface("solid", {"color": Color(0.14, 0.14, 0.16), "rough": 0.6}),
-            Vector3(sx * 0.78, 0.20, 0)))
+    # Real open cabinet bays. An opaque, full-depth box used to hide both
+    # receivers and most of the two rear panels. The base sits on the legs.
+    var carcass_w := w - 0.06
+    var carcass_d := d - 0.04
+    var shelf_top := 0.10
+    var cap_bottom := h - 0.014
+    var side_t := 0.028
+    var span := cap_bottom - shelf_top
+    root.add_child(G.node(G.mesh_box(Vector3(carcass_w, 0.04, carcass_d)), wood,
+        Vector3(0, shelf_top - 0.02, 0)))
+    var sides := G.mesh_box(Vector3(side_t, span, carcass_d))
+    for sign_x: float in [-1.0, 1.0]:
+        root.add_child(G.node(sides, wood,
+            Vector3(sign_x * (carcass_w - side_t) * 0.5, shelf_top + span * 0.5, 0)))
+    # Close the centre only. Its front meets the back face of the drawer.
+    root.add_child(G.node(G.mesh_box(Vector3(0.62, span, carcass_d + 0.008)), wood,
+        Vector3(0, shelf_top + span * 0.5, 0.004)))
+    var rear_mat := M.surface("solid", {"color": Color(0.10, 0.10, 0.11), "rough": 0.85})
+    var bay_w := (carcass_w - 0.62) * 0.5 - side_t
+    var rear_mesh := G.mesh_box(Vector3(bay_w, span, 0.014))
+    var receiver_mesh := G.mesh_box(Vector3(0.48, 0.08, 0.30))
+    var receiver_mat := M.surface("solid", {"color": Color(0.14, 0.14, 0.16), "rough": 0.6})
+    for sx: float in [-1.0, 1.0]:
+        root.add_child(G.node(rear_mesh, rear_mat,
+            Vector3(sx * (0.31 + bay_w * 0.5), shelf_top + span * 0.5, -carcass_d * 0.5 + 0.007)))
+        root.add_child(G.node(receiver_mesh, receiver_mat,
+            Vector3(sx * 0.78, shelf_top + 0.04, 0)))
     root.add_child(G.door_panel(0.52, 0.22, 0.016, wood,
         M.surface("metal", {"color": Color(0.56, 0.44, 0.22), "seed": seed + 2}),
         Vector3(0, h * 0.52, d * 0.5 - 0.004)))
