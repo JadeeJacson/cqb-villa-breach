@@ -19,6 +19,11 @@ var orbit_readout:Label
 var _panels: Array[Control] = []
 var _restore: Button
 var _focus_before_hide: Control
+# Exhibition-only: no processing until the visitor opts in to moving eyelids.
+const BLINK_DELAYS := [3.7, 4.8, 3.1, 5.4, 4.2]
+var _cadence_button: Button
+var _cadence_timer: Timer
+var _cadence_step := 0
 var _view:Node
 var _camera_sync_pending:=false
 const TURN_STEP:=PI/12.0
@@ -90,6 +95,7 @@ func setup(view:Node)->void:
     nod_button.custom_minimum_size=Vector2(198,40)
     nod_button.accessibility_name="轻轻点头一次，J 键"
     nod_button.disabled=_nod==null
+    _build_blink_cadence(light_rows)
     show_light(0)
     _build_orbit_controls(root)
     _panels.assign([panel,bottom,studio,root.get_node("OrbitControls")])
@@ -125,6 +131,54 @@ func _toggle_panels()->void:
         _focus_before_hide.grab_focus()
     else:
         rest.grab_focus()
+
+func _build_blink_cadence(parent: Control) -> void:
+    _cadence_timer = Timer.new()
+    _cadence_timer.name = "PortraitBlinkInterval"
+    _cadence_timer.one_shot = true
+    add_child(_cadence_timer)
+    _cadence_timer.timeout.connect(_on_cadence_tick)
+    _cadence_button = Ui.button(parent, "近景自动眨眼：关", Ui.S_BODY)
+    _cadence_button.name = "PortraitAutoBlink"
+    _cadence_button.toggle_mode = true
+    _cadence_button.accessibility_name = "近景自动眨眼"
+    _cadence_button.tooltip_text = "仅在面部近景中偶尔眨眼。默认关闭，不影响身体姿态。"
+    _cadence_button.accessibility_description = _cadence_button.tooltip_text
+    _cadence_button.custom_minimum_size = Vector2(198, 40)
+    Keyboard.enable(_cadence_button)
+    _cadence_button.toggled.connect(_toggle_cadence)
+    # The viewer sets local visibility before updating the disabled flag.
+    # Defer reconciliation until both have been applied.
+    blink.visibility_changed.connect(_sync_cadence, CONNECT_DEFERRED)
+    # A manual demonstration starts a fresh quiet interval.
+    blink.pressed.connect(_restart_cadence)
+
+func _toggle_cadence(enabled: bool) -> void:
+    _cadence_button.text = "近景自动眨眼：开" if enabled else "近景自动眨眼：关"
+    _cadence_step = 0
+    _restart_cadence()
+
+func _cadence_allowed() -> bool:
+    # Local visible tracks the viewer's framing, unlike is_visible_in_tree()
+    # which would stop the animation when the visitor hides the F2 overlay.
+    return _cadence_button.button_pressed and blink.visible and not blink.disabled
+
+func _sync_cadence() -> void:
+    if not _cadence_allowed():
+        _cadence_timer.stop()
+    elif _cadence_timer.is_stopped():
+        _cadence_timer.start(BLINK_DELAYS[_cadence_step])
+
+func _restart_cadence() -> void:
+    _cadence_timer.stop()
+    _sync_cadence()
+
+func _on_cadence_tick() -> void:
+    if not _cadence_allowed():
+        return
+    _view._start_blink()
+    _cadence_step = (_cadence_step + 1) % BLINK_DELAYS.size()
+    _cadence_timer.start(BLINK_DELAYS[_cadence_step])
 
 func _start_nod()->void:
     if _nod!=null:_nod.begin()
@@ -192,6 +246,9 @@ func _sync_camera_status()->void:
 # Observe real pointer and any existing recenter/frame shortcut, then update the
 # camera readout after normal input dispatch. No idle/per-frame polling.
 func _input(event:InputEvent)->void:
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
+        if _cadence_allowed():
+            _restart_cadence()
     if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
         _queue_camera_sync()
     elif event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
