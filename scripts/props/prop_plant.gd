@@ -142,13 +142,17 @@ static func plant_hanging(opts: Dictionary) -> Node3D:
     var drop := float(opts.get("drop", 0.20))
     var rope_mat := M.surface("fabric", {"color": Color(0.42, 0.36, 0.26), "seed": seed + 1,
         "thread": 18})
-    var ring_r := 0.10
+    # The glazed lip is at r=.135, y=-drop. Bury the three suspension
+    # ends in its solid rounded edge, instead of leaving them in the cavity.
+    var ring_r := 0.132
     for i in 3:
         var a := float(i) / 3.0 * TAU
-        root.add_child(G.sweep(PackedVector3Array([Vector3(0, 0, 0),
+        var rope := _hanging_tube(PackedVector3Array([Vector3(0, 0, 0),
             Vector3(cos(a) * ring_r * 0.7, -drop * 0.55, sin(a) * ring_r * 0.7),
-            Vector3(cos(a) * ring_r, -drop, sin(a) * ring_r)]), 0.0045, rope_mat,
-            Vector3.ZERO, false, 5))
+            Vector3(cos(a) * ring_r, -drop + 0.0015, sin(a) * ring_r)]),
+            0.0045, 6, Vector3(-sin(a),0,cos(a)), rope_mat, false)
+        rope.name = "HangingRope" + str(i)
+        root.add_child(rope)
     var pot := _pot(0.135, 0.105, 0.15,
         M.surface("ceramic", {"color": Color(0.78, 0.76, 0.70), "seed": seed + 2}), seed + 3)
     pot.position = Vector3(0, -drop - 0.15, 0)
@@ -164,17 +168,86 @@ static func plant_hanging(opts: Dictionary) -> Node3D:
         var z := sin(a) * 0.12
         var y0 := -drop - 0.14
         var fall := 0.24 + 0.34 * float((seed + i * 43) % 5) / 5.0
-        root.add_child(G.sweep(PackedVector3Array([Vector3(x, y0, z),
-            Vector3(x * 1.25, y0 - fall * 0.45, z * 1.25),
-            Vector3(x * 1.05, y0 - fall, z * 1.05)]), 0.004, vine_mat, Vector3.ZERO, false, 4))
-        # 藤上的小叶：沿藤分布，头朝下（rotation.x 让 +Y 的叶片翻向地面）
+        # Preserve all three falling-stem points, extending their roots
+        # through the actual soil and over (not through) the pot's top edge.
+        var soil_root := Vector3(cos(a) * 0.087, -drop - 0.017, sin(a) * 0.087)
+        var drape := Vector3(cos(a) * 0.139, -drop + 0.012, sin(a) * 0.139)
+        var from := Vector3(x, y0, z)
+        var mid := Vector3(x * 1.25, y0 - fall * 0.45, z * 1.25)
+        var tip := Vector3(x * 1.05, y0 - fall, z * 1.05)
+        var vine := _hanging_tube(PackedVector3Array([soil_root, drape, from, mid, tip]),
+            0.004, 5, Vector3(-sin(a),0,cos(a)), vine_mat, true)
+        vine.name = "HangingVine" + str(i)
+        root.add_child(vine)
+        # Follow the same piecewise stem the mesh builder actually sweeps.
+        # The leaf hinge stays fixed there during the local wind rotation.
         for k in 4:
             var t := 0.18 + float(k) * 0.22
-            var lp := Vector3(x * (1.0 + 0.22 * t), y0 - fall * t, z * (1.0 + 0.22 * t))
-            _leaf(root, pivots, lp, Vector3(PI - 0.25 * float(k % 3), -a, 0.4 * (k % 2)),
+            var lp := from.lerp(mid, t / 0.45) if t <= 0.45 else mid.lerp(tip, (t - 0.45) / 0.55)
+            var leaf := _leaf(root, pivots, lp, Vector3(PI - 0.25 * float(k % 3), -a, 0.4 * (k % 2)),
                 0.055, 0.075, 0.06, 0.03, leaf_mat, k % 2 == 1)
+            leaf.name = "HangingLeaf%d_%d" % [i,k]
+            # Inner leaves retain their subdivisions; their narrow visible
+            # petiole starts at the vine, not four millimeters behind it.
+            leaf.get_child(0).position.z = 0.0
     _add_fx(root, pivots, float(opts.get("amp", 0.03)))
     return root
+
+
+## The hanging ropes and vines all lie in an authored radial plane. Use its
+## fixed normal for each ring to avoid frame flips at the bends and close the
+## circular cross-section (the legacy open sweep left one side missing).
+static func _hanging_tube(path: PackedVector3Array, radius: float, sides: int,
+        axis: Vector3, mat: Material, tip_cap: bool) -> MeshInstance3D:
+    var rings: Array[PackedVector3Array] = []
+    var normals: Array[PackedVector3Array] = []
+    var distances := PackedFloat32Array([0.0])
+    for i in path.size():
+        var before := path[maxi(0,i-1)]
+        var after := path[mini(path.size()-1,i+1)]
+        var tangent := (after-before).normalized()
+        var right := axis.cross(tangent).normalized()
+        var ring:=PackedVector3Array()
+        var ns:=PackedVector3Array()
+        for j in sides:
+            var angle:=TAU*float(j)/float(sides)
+            var n:=right*cos(angle)+axis*sin(angle)
+            ns.append(n);ring.append(path[i]+n*radius)
+        rings.append(ring);normals.append(ns)
+        if i>0:distances.append(distances[i-1]+path[i].distance_to(path[i-1])/(TAU*radius))
+    var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    for i in range(path.size()-1):
+        for j in sides:
+            var k:=(j+1)%sides
+            var u0:=float(j)/float(sides);var u1:=float(j+1)/float(sides)
+            var v0:=distances[i];var v1:=distances[i+1]
+            _tube_tri(st,[rings[i][j],rings[i+1][j],rings[i+1][k]],
+                [normals[i][j],normals[i+1][j],normals[i+1][k]],
+                [Vector2(u0,v0),Vector2(u0,v1),Vector2(u1,v1)])
+            _tube_tri(st,[rings[i][j],rings[i+1][k],rings[i][k]],
+                [normals[i][j],normals[i+1][k],normals[i][k]],
+                [Vector2(u0,v0),Vector2(u1,v1),Vector2(u1,v0)])
+    if tip_cap:
+        var last:=path.size()-1
+        var tangent:=(path[last]-path[last-1]).normalized()
+        for j in sides:
+            var k:=(j+1)%sides
+            var a:=TAU*float(j)/float(sides);var b:=TAU*float(k)/float(sides)
+            _tube_tri(st,[path[last],rings[last][j],rings[last][k]],
+                [tangent,tangent,tangent],[Vector2(.5,.5),Vector2(.5,.5)+Vector2(cos(a),sin(a))*.5,
+                    Vector2(.5,.5)+Vector2(cos(b),sin(b))*.5])
+    var item:=G.node(st.commit(),mat)
+    item.set_meta("hanging_radial_sides",sides)
+    item.set_meta("hanging_tip_cap",tip_cap)
+    return item
+
+
+static func _tube_tri(st:SurfaceTool, p:Array,n:Array,uv:Array)->void:
+    var outward:float=(p[2]-p[0]).cross(p[1]-p[0]).dot(n[0]+n[1]+n[2])
+    # This local fixture's tube ordering is stable; retain the normal and
+    # texture pairing even if a reversed tangent would require a swap.
+    for i:int in ([0,1,2] if outward>0 else [0,2,1]):
+        st.set_normal(n[i]);st.set_uv(uv[i]);st.add_vertex(p[i])
 
 
 ## 枯死的盆栽：黄叶 + 光杆 + 地上掉落的叶子（这屋没人住的读数点）
