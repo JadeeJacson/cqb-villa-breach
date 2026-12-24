@@ -9,12 +9,13 @@
   "binary_source_versioning": "not_yet_configured; generated source rebuildable; hand-edited files not overwritten",
   "source_sha256": {
     "data/levels/villa_living_wing.json": "6235c136ad6bc1d77e861ca1203b017b619f03ac14b4b694de826c0caf698c02",
-    "tools/art/build_villa_living.py": "f6bbe685d0ed98ffdce1fe6990b0dd8a06196bd36e9507bf313db9a225d210f4",
+    "tools/art/build_villa_living.py": "359e485f6a69fceadf2a2288dfd3107bbf41cb88951ba40fc341e93fbfe5528c",
     "tools/art/prepare_villa_textures.py": "d6809c95e876b0c1f6ed3b88efbf140c3dc05c2c807368ff9989330790b98ff7",
     "tools/art/embed_gltf.py": "dc0fdeae5a21f090ff4caf2f15ef6666ddd4613f821b8c61c3688cb959925bfd",
     "data/art/villa_texture_sources.json": "da7113d2d7bd0f23da7d412400ac735cdc98e6e6fca33141c486e554bf828cc0",
     "tools/art/villa_book_layout.py": "7ddb9c489dab0c95c2339a5a658271a87ce4b05fba7392700754825332abd547",
-    "tools/art/villa_cushion_panels.py": "be6ffde43bfd5ba43a9a066b7ac5b44c6a4602b15d232e5e2cf71e8de0a3b44e"
+    "tools/art/villa_cushion_panels.py": "be6ffde43bfd5ba43a9a066b7ac5b44c6a4602b15d232e5e2cf71e8de0a3b44e",
+    "tools/art/villa_bentwood_uv.py": "d56ffc31a9032d1682207ba34f31f384186f520560f0dc60294eba229e7a685d"
   },
   "texture_provenance": "data/art/villa_texture_sources.json",
   "assets": [
@@ -126,8 +127,8 @@
       "id": "dining_chair",
       "file": "dining_chair.gltf",
       "type": "geometry",
-      "sha256": "8cdc0457cd747361c90b21ea5b0023257c03774e6fd09b43b679c996c5149a82",
-      "bytes": 94707,
+      "sha256": "ec056ae16d40fba56d0211e12d6f0f2d758f0a1a2fdd309c2bc4b3241df09c1e",
+      "bytes": 100167,
       "meshes": 3,
       "nodes": 3,
       "primitives": 3,
@@ -823,5 +824,16 @@
         ]
       }
     }
+  },
+  "bentwood_uv_repair": {
+    "tool": "tools/art/villa_bentwood_uv.py",
+    "tool_sha256": "d56ffc31a9032d1682207ba34f31f384186f520560f0dc60294eba229e7a685d",
+    "from_sha256": "8cdc0457cd747361c90b21ea5b0023257c03774e6fd09b43b679c996c5149a82",
+    "to_sha256": "ec056ae16d40fba56d0211e12d6f0f2d758f0a1a2fdd309c2bc4b3241df09c1e",
+    "geometry_origin": "Original bentwood shell and all triangle-corner positions and normals preserved. Rechart UV only; split shared corners where a rim island requires it.",
+    "triangles": 864,
+    "collapsed_before": 116,
+    "collapsed_after": 0,
+    "extra_vertices": 128
   }
 }

@@ -29,6 +29,7 @@ TEX = args.textures.resolve()
 sys.path.insert(0, str(ROOT / 'tools/art'))
 from villa_book_layout import blender_uv as bind_book_uv
 from villa_cushion_panels import blender_mesh as build_scatter_panels
+from villa_bentwood_uv import author_uv as bentwood_uv
 SPEC_PATH = ROOT / 'data/levels/villa_living_wing.json'
 SPEC = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
 OUT = ROOT / 'assets/environment/villa_living'
@@ -477,6 +478,7 @@ for iy in range(4):
 mesh=bpy.data.meshes.new('CurvedPlywood');mesh.from_pydata(vertices,[],faces);mesh.update()
 ob=bpy.data.objects.new('CurvedPlywood',mesh);bpy.context.collection.objects.link(ob);register(ob,'CurvedPlywood','VL_Walnut')
 uv_project(ob,1.3);activate(ob);mod=ob.modifiers.new('Plywood thickness','SOLIDIFY');mod.thickness=.012;bpy.ops.object.modifier_apply(modifier=mod.name);finish(ob,.004,2)
+bentwood_uv(ob)
 for x in [-.22,.22]:rod('BackSupport',[x,.45,.19],[x,.74,.25],.014,'VL_Walnut',12)
 
 begin('coffee_table')
@@ -815,7 +817,7 @@ for family,mat in CATALOG.items():
     plane=bpy.context.object;plane.data.materials.append(mat)
     export('material_'+family,[plane],True)
     bpy.data.objects.remove(plane,do_unlink=True)
-source_paths=[SPEC_PATH,ROOT/'tools/art/build_villa_living.py',ROOT/'tools/art/villa_book_layout.py',ROOT/'tools/art/villa_cushion_panels.py',ROOT/'tools/art/prepare_villa_textures.py',ROOT/'tools/art/embed_gltf.py',ROOT/'data/art/villa_texture_sources.json']
+source_paths=[SPEC_PATH,ROOT/'tools/art/build_villa_living.py',ROOT/'tools/art/villa_book_layout.py',ROOT/'tools/art/villa_cushion_panels.py',ROOT/'tools/art/villa_bentwood_uv.py',ROOT/'tools/art/prepare_villa_textures.py',ROOT/'tools/art/embed_gltf.py',ROOT/'data/art/villa_texture_sources.json']
 manifest={'version':1,'stage':SPEC['art_stage'],'units':'metre','runtime_up':'Y','runtime_north':'-Z',
  'blender_version':bpy.app.version_string,'generated_blend':'art_sources/villa_living.generated.blend',
  'binary_source_versioning':'not_yet_configured; generated source rebuildable; hand-edited files not overwritten',
