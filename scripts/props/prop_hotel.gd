@@ -119,16 +119,28 @@ static func luggage_cart(opts: Dictionary) -> Node3D:
     var brass := M.surface("metal", {"color": BRASS, "seed": seed + 1})
     var carpet := M.surface("solid", {"color": Color(0.20, 0.18, 0.16), "rough": 0.9})
     root.add_child(G.node(G.mesh_box(Vector3(0.66, 0.05, 0.52)), carpet, Vector3(0, 0.20, 0)))
-    for sx in [-0.28, 0.28]:
-        for sz in [-0.21, 0.21]:
-            root.add_child(G.node(G.mesh_cyl(0.017, 1.02, 8), brass,
-                Vector3(sx, 0.72, sz)))
-            var wheel := G.node(G.mesh_cyl(0.055, 0.026, 10),
-                M.surface("solid", {"color": Color(0.12, 0.12, 0.13), "rough": 0.7}),
-                Vector3(sx, 0.06, sz), Vector3(0, 0, PI * 0.5))
-            root.add_child(wheel)
-    root.add_child(G.node(G.mesh_box(Vector3(0.66, 0.04, 0.52)), brass, Vector3(0, 1.24, 0)))
-    root.add_child(G.node(G.mesh_box(Vector3(0.70, 0.04, 0.06)), brass, Vector3(0, 1.30, 0.0)))
+    var hoop := preload("res://scripts/props/cart_brass_hoop.gd").mesh()
+    for z in [-0.21, 0.21]:
+        var rail := G.node(hoop, brass, Vector3(0, 0, z))
+        rail.name = "RearBrassHoop" if z < 0 else "FrontBrassHoop"
+        root.add_child(rail)
+    var crossbar := G.mesh_cyl(0.013, 0.42, 8)
+    crossbar.rings = 0
+    # The ends terminate inside the brass hoops; neither cap is exposed.
+    crossbar.cap_top = false
+    crossbar.cap_bottom = false
+    root.add_child(G.node(crossbar, brass, Vector3(0, 1.30, 0), Vector3(PI * 0.5, 0, 0)))
+    var tread := G.mesh_cyl(0.055, 0.026, 12)
+    tread.rings = 0
+    var rubber := M.surface("solid", {"color": Color(0.12, 0.12, 0.13), "rough": 0.7})
+    var fork := G.mesh_box(Vector3(0.013, 0.122, 0.030))
+    for x in [-0.28, 0.28]:
+        for z in [-0.21, 0.21]:
+            var wheel := G.node(tread, rubber, Vector3(x, 0.055, z), Vector3(0, 0, PI * 0.5))
+            wheel.name = "Caster"
+            root.add_child(wheel,true)
+            for side in [-1.0,1.0]:
+                root.add_child(G.node(fork, brass, Vector3(x + side * 0.019, 0.116, z)))
     # 捆带：两条从台面绕过去的深色带子
     for sz in [-0.16, 0.16]:
         root.add_child(G.node(G.mesh_box(Vector3(0.70, 0.03, 0.05)),
