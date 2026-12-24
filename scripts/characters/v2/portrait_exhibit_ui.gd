@@ -16,6 +16,11 @@ const Nod := preload("res://scripts/characters/v2/portrait_nod.gd")
 var _nod:Nod
 var light_caption:Label
 var orbit_readout:Label
+# Two per-visit camera bookmarks. Do not keep a stale face-space pivot, alter
+# the lens, or change pose/lighting when recalling the inspection angle.
+var _marks:Dictionary={}
+var _save_mark:Button
+var _load_mark:Button
 var _panels: Array[Control] = []
 const Compact:=preload("res://scripts/characters/v2/portrait_compact_controls.gd")
 var _compact:Compact
@@ -200,7 +205,7 @@ func show_light(index:int)->void:
 func _build_orbit_controls(root:Control)->void:
     var panel:=PanelContainer.new();panel.name="OrbitControls";root.add_child(panel)
     panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-    panel.offset_left=-265;panel.offset_right=-24;panel.offset_top=-241;panel.offset_bottom=-24
+    panel.offset_left=-265;panel.offset_right=-24;panel.offset_top=-283;panel.offset_bottom=-24
     panel.add_theme_stylebox_override("panel",Ui.panel_style(Color(.059,.072,.079,.94),Color(.38,.41,.40),2,12))
     var stack:=VBoxContainer.new();stack.add_theme_constant_override("separation",6);panel.add_child(stack)
     _label(stack,"OrbitTitle","观察机位",17,Ui.INK)
@@ -215,12 +220,41 @@ func _build_orbit_controls(root:Control)->void:
     _orbit_button(grid,"OrbitNear","靠近  +","靠近观察，等号或加号键",func():_zoom(-1.0))
     _orbit_button(grid,"OrbitFar","远离  −","远离观察，减号键",func():_zoom(1.0))
 
-func _orbit_button(parent:Control,id:String,label:String,accessible:String,action:Callable)->void:
+    _save_mark=_orbit_button(grid,"SaveAngle","记住  F3","记住当前机位的角度和距离，F3 键",_remember_angle)
+    _load_mark=_orbit_button(grid,"LoadAngle","返回  F4","返回当前机位记住的角度和距离，F4 键",_recall_angle)
+    # Framing updates this face-only button even when the F2 overlay is hidden.
+    blink.visibility_changed.connect(_queue_camera_sync)
+    _sync_marks()
+
+func _sync_marks()->void:
+    if _load_mark==null:return
+    var saved:=_marks.has(blink.visible)
+    var framing:="近景" if blink.visible else "全身"
+    _load_mark.disabled=not saved
+    _save_mark.text="更新  F3" if saved else "记住  F3"
+    _save_mark.tooltip_text=("%s已记住角度。F3 更新，F4 返回。" % framing) if saved else ("%s尚未记住角度，按 F3 保存。" % framing)
+    _save_mark.accessibility_description=_save_mark.tooltip_text
+
+func _remember_angle()->void:
+    _marks[blink.visible]=Vector3(_view.yaw,_view.elevation,_view.distance)
+    _sync_marks()
+
+func _recall_angle()->void:
+    if not _marks.has(blink.visible):return
+    var saved:Vector3=_marks[blink.visible]
+    _view.yaw=saved.x
+    _view.elevation=saved.y
+    _view.distance=saved.z
+    _view._place_camera()
+    _sync_camera_status()
+
+func _orbit_button(parent:Control,id:String,label:String,accessible:String,action:Callable)->Button:
     var button:=Ui.button(parent,label,Ui.S_BODY)
     button.name=id;button.custom_minimum_size=Vector2(100,40)
     button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
     button.accessibility_name=accessible;button.tooltip_text=accessible+"。仅调整摄影机。"
     Keyboard.enable(button);button.pressed.connect(action)
+    return button
 
 func _orbit(yaw:float,elevation:float)->void:
     if not is_instance_valid(_view):return
@@ -242,6 +276,7 @@ func _queue_camera_sync()->void:
 
 func _sync_camera_status()->void:
     _camera_sync_pending=false
+    _sync_marks()
     if orbit_readout==null or not is_instance_valid(_view):return
     var angle:=roundi(rad_to_deg(wrapf(_view.yaw,0.0,TAU)))%360
     var tilt:=roundi(rad_to_deg(_view.elevation))
@@ -269,6 +304,10 @@ func _unhandled_key_input(event:InputEvent)->void:
         KEY_F2:
             if event.is_command_or_control_pressed() or event.alt_pressed or event.shift_pressed or event.meta_pressed:return
             _toggle_panels()
+        KEY_F3,KEY_F4:
+            if event.is_command_or_control_pressed() or event.alt_pressed or event.shift_pressed or event.meta_pressed:return
+            if event.keycode==KEY_F3:_remember_angle()
+            else:_recall_angle()
         KEY_J:_start_nod()
         KEY_A:_orbit(-TURN_STEP,0.0)
         KEY_D:_orbit(TURN_STEP,0.0)
