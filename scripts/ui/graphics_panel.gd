@@ -352,6 +352,7 @@ func _rebuild_rows() -> void:
 			cb.text = "开" if cb.button_pressed else "关"
 			cb.custom_minimum_size = Vector2(CTRL_W, 28.0)
 			cb.tooltip_text = hint
+			_describe_row(cb, name_l.text, hint)
 			cb.toggled.connect(func(on: bool) -> void:
 				Gfx.set_value(key, on)
 				cb.text = "开" if on else "关"
@@ -368,6 +369,7 @@ func _rebuild_rows() -> void:
 			ob.selected = clampi(int(Gfx.value_of(key, 0)), 0, maxi(0, options.size() - 1))
 			ob.custom_minimum_size = Vector2(CTRL_W, 28.0)
 			ob.tooltip_text = hint
+			_describe_row(ob, name_l.text, hint)
 			ob.item_selected.connect(func(idx: int) -> void:
 				Gfx.set_value(key, idx)
 				_refresh_status()
@@ -407,8 +409,17 @@ func _add_comfort_row(id: String, caption: String, control_id: String, value: St
 	control.name = control_id
 	control.custom_minimum_size = Vector2(CTRL_W, 28.0)
 	control.tooltip_text = hint
+	_describe_row(control, caption, hint)
 	control.pressed.connect(action)
 	control.mouse_entered.connect(func() -> void: _show_hint(control.tooltip_text))
+
+
+## Godot Button appends its visible (translated) text to an explicit
+## accessibility name. Keep only the stable label here: when the choice
+## changes it is neither repeated nor stranded in an obsolete announcement.
+func _describe_row(control: Button, caption: String, hint: String) -> void:
+	control.accessibility_name = caption
+	control.accessibility_description = hint
 
 
 func _focus_hint(button: BaseButton) -> void:
