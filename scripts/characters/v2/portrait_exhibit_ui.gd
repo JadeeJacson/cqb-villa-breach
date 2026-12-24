@@ -17,6 +17,8 @@ var _nod:Nod
 var light_caption:Label
 var orbit_readout:Label
 var _panels: Array[Control] = []
+const Compact:=preload("res://scripts/characters/v2/portrait_compact_controls.gd")
+var _compact:Compact
 var _restore: Button
 var _focus_before_hide: Control
 # Exhibition-only: no processing until the visitor opts in to moving eyelids.
@@ -112,6 +114,8 @@ func setup(view:Node)->void:
         button.accessibility_name=button.text.strip_edges().replace("     ","，")
         button.tooltip_text="切换展厅面板，不改变动作、灯光或机位。"
         button.pressed.connect(_toggle_panels)
+    _compact=Compact.new()
+    _compact.install(root,_panels)
     _sync_camera_status()
     # Queue focus only after real layout. An unopened study has no controls in
     # the main menu and cannot steal its focus.
@@ -125,6 +129,7 @@ func _toggle_panels()->void:
         _focus_before_hide=get_viewport().gui_get_focus_owner()
     _restore.visible=hiding
     for panel in _panels: panel.visible=not hiding
+    _compact.set_panels_shown(not hiding)
     if hiding:
         _restore.grab_focus()
     elif is_instance_valid(_focus_before_hide) and _focus_before_hide.is_visible_in_tree() and _focus_before_hide.focus_mode!=Control.FOCUS_NONE:
