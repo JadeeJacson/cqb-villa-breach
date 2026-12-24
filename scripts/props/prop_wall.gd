@@ -83,28 +83,59 @@ static func paint_abstract(opts: Dictionary) -> Node3D:
     return _framed(o, mat)
 
 
-## 挂镜：水银面（metallic=1、rough=0.02）+ 铅框 + 背板。
-## 说清边界：这台 4.7 的 SSR 默认关，工程也没开反射探针，所以镜子里**看不到房间**，
-## 只会给出一片偏暗的金属反光与高光条。要真反出场景得单开一项（见 PROPS.md 的待拍事项）。
+## 挂镜：保留使用现有环境照明的银镜和平面中心，四边磨斜面各自反光。
+## 没有场景捕捉、额外灯光或自发光贴片；不承诺实时房间镜像。
 static func mirror_wall(opts: Dictionary) -> Node3D:
     var root := Node3D.new()
     var w := float(opts.get("w", 0.70))
     var h := float(opts.get("h", 0.94))
     var seed := int(opts.get("seed", 171))
     var mirror := M.surface("solid", {"color": Color(0.62, 0.68, 0.72), "metal": 1.0, "rough": 0.025})
-    root.add_child(G.node(G.mesh_box(Vector3(w - 0.02, h - 0.02, 0.010)),
-        M.surface("solid", {"color": Color(0.12, 0.13, 0.14), "rough": 0.8}), Vector3(0, 0, 0.008)))
-    root.add_child(G.node(G.mesh_quad(w - 0.07, h - 0.07, true), mirror, Vector3(0, 0, 0.020)))
+    # 原背面仍在距墙 3mm 处，前面接住镜片和木框，不留悬浮的缝隙。
+    root.add_child(G.node(G.mesh_box(Vector3(w - 0.02, h - 0.02, 0.023)),
+        M.surface("solid", {"color": Color(0.12, 0.13, 0.14), "rough": 0.8}), Vector3(0, 0, 0.0145)))
+    var pane := G.node(_mirror_pane(w, h), mirror)
+    pane.name = "SilveredPane"
+    root.add_child(pane)
     var frame := G.sweep_profile(G.frame_path(w - 0.05, h - 0.05),
         G.moulding_profile(0.05, 0.045, 0.4),
         M.surface("veneer", {"tone": Color(0.22, 0.15, 0.10), "seed": seed + 1}),
         Vector3(0, 0, 0.026), true, Vector3(0, 0, 1))
     root.add_child(frame)
-    # 镜面斜看得到的一道竖向高光条（比"整面均匀发亮"更像玻璃）
-    root.add_child(G.node(G.mesh_quad((w - 0.07) * 0.22, h - 0.10, true),
-        M.surface("emissive", {"color": Color(0.10, 0.12, 0.16), "energy": 0.35}),
-        Vector3(-(w * 0.14), 0, 0.0225)))
     return root
+
+
+static func _mirror_pane(w: float, h: float) -> ArrayMesh:
+    # The original mitred wood moulding sweeps along a rectangle. Offset its
+    # inner corners in the same diagonal direction for square or tall sizes.
+    var track := Vector2(w - 0.05, h - 0.05)
+    var inset := Vector2(track.y, track.x).normalized() * 0.05
+    var aperture := track * 0.5 - inset
+    var edge := aperture + inset * 0.48
+    var bevel := minf(0.014, minf(aperture.x, aperture.y) * 0.12)
+    var flat := aperture - Vector2.ONE * bevel
+    var outer := PackedVector3Array()
+    var inner := PackedVector3Array()
+    for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+        outer.append(Vector3(corner.x * edge.x, corner.y * edge.y, 0.026))
+        inner.append(Vector3(corner.x * flat.x, corner.y * flat.y, 0.039))
+    var st := SurfaceTool.new()
+    st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    _mirror_face(st, inner[0], inner[1], inner[2], inner[3])
+    for i in 4:
+        var j := (i + 1) % 4
+        _mirror_face(st, outer[i], outer[j], inner[j], inner[i])
+    st.index()
+    return st.commit()
+
+
+static func _mirror_face(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
+    var n := (b - a).cross(d - a).normalized()
+    # Clockwise winding in Godot, hard normals on each ground facet.
+    for p: Vector3 in [a, d, c, a, c, b]:
+        st.set_normal(n)
+        st.set_uv(Vector2(p.x, -p.y))
+        st.add_vertex(p)
 
 
 ## 挂钟：金属圈 + 纸面刻度 + 三根针（时分秒，秒针一跳一跳）
