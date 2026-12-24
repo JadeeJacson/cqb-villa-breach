@@ -12,34 +12,68 @@ var expressive:ArrayMesh
 var time:=-1.0
 var last_build_usec:=0
 
-static func displacement(p:Vector3)->Vector3:
-    # Mesh space, metres, for the shipped neutral head. Move both skin and lip
-    # surfaces with exactly the same continuous field, including their seam.
-    var x:=absf(p.x)
-    if x<=.003 or x>=.076 or p.y<=1.565 or p.y>=1.660 or p.z>=-.090:return Vector3.ZERO
-    var front:=1.0-smoothstep(-.140,-.090,p.z)
-    var outskirts:=smoothstep(1.565,1.580,p.y)*(1.0-smoothstep(1.648,1.660,p.y))
-    var corner:=smoothstep(.003,.030,x)*(1.0-smoothstep(.033,.074,x))
-    var cheek:=smoothstep(.017,.043,x)*(1.0-smoothstep(.043,.076,x))
-    var a:float=corner*exp(-pow((p.y-1.606)/.026,2))*front*outskirts
-    var b:float=cheek*exp(-pow((p.y-1.630)/.014,2))*front*outskirts
-    return .87*Vector3(signf(p.x)*(.0059*a+.0012*b),.0078*a+.0024*b,.0020*a-.0009*b)
+static func _ramp_derivative(lo:float, hi:float, x:float) -> float:
+    if x<=lo or x>=hi:return 0.0
+    var t:=(x-lo)/(hi-lo)
+    return 6.0*t*(1.0-t)/(hi-lo)
 
-static func _jacobian(p:Vector3)->Basis:
-    var step:=.00010
-    var gx:=(displacement(p+Vector3.RIGHT*step)-displacement(p-Vector3.RIGHT*step))/(2*step)
-    var gy:=(displacement(p+Vector3.UP*step)-displacement(p-Vector3.UP*step))/(2*step)
-    var gz:=(displacement(p+Vector3.BACK*step)-displacement(p-Vector3.BACK*step))/(2*step)
-    return Basis(Vector3.RIGHT+gx,Vector3.UP+gy,Vector3.BACK+gz)
+
+static func _weighted(s:float, a:float, b:float)->Vector3:
+    return .87*Vector3(s*(.0059*a+.0012*b),.0078*a+.0024*b,.0020*a-.0009*b)
+
+
+## One evaluation of the two separable cheek/lip fields. Origin carries
+## the original position delta; basis carries the local deformation gradient
+## used for normals and tangents. At rest both are exactly identity/zero.
+static func _field(p:Vector3, gradient:bool)->Transform3D:
+    var x:=absf(p.x)
+    if x<=.003 or x>=.076 or p.y<=1.565 or p.y>=1.660 or p.z>=-.090:
+        return Transform3D.IDENTITY
+    var s:=signf(p.x)
+    var front:=1.0-smoothstep(-.140,-.090,p.z)
+    var y0:=smoothstep(1.565,1.580,p.y)
+    var y1:=1.0-smoothstep(1.648,1.660,p.y)
+    var outskirts:=y0*y1
+    var x0:=smoothstep(.003,.030,x)
+    var x1:=1.0-smoothstep(.033,.074,x)
+    var x2:=smoothstep(.017,.043,x)
+    var x3:=1.0-smoothstep(.043,.076,x)
+    var corner:=x0*x1
+    var cheek:=x2*x3
+    var g:=exp(-pow((p.y-1.606)/.026,2))
+    var h:=exp(-pow((p.y-1.630)/.014,2))
+    var a:=corner*g*front*outskirts
+    var b:=cheek*h*front*outskirts
+    var delta:=_weighted(s,a,b)
+    if not gradient or delta.is_zero_approx():
+        return Transform3D(Basis.IDENTITY,delta)
+
+    # Reuse those exact shape weights rather than resampling the complete
+    # field six more times per affected vertex for centered differences.
+    var dcorner:=(_ramp_derivative(.003,.030,x)*x1-x0*_ramp_derivative(.033,.074,x))*s
+    var dcheek:=(_ramp_derivative(.017,.043,x)*x3-x2*_ramp_derivative(.043,.076,x))*s
+    var dskirts:=_ramp_derivative(1.565,1.580,p.y)*y1-y0*_ramp_derivative(1.648,1.660,p.y)
+    var dfront:=-_ramp_derivative(-.140,-.090,p.z)
+    var gx:=_weighted(s,dcorner*g*front*outskirts,dcheek*h*front*outskirts)
+    var gy:=_weighted(s,corner*g*front*(dskirts-2.0*(p.y-1.606)/(.026*.026)*outskirts),
+        cheek*h*front*(dskirts-2.0*(p.y-1.630)/(.014*.014)*outskirts))
+    var gz:=_weighted(s,corner*g*dfront*outskirts,cheek*h*dfront*outskirts)
+    return Transform3D(Basis(Vector3.RIGHT+gx,Vector3.UP+gy,Vector3.BACK+gz),delta)
+
+
+static func displacement(p:Vector3)->Vector3:
+    return _field(p,false).origin
+
 
 static func _shape(base:Array)->Array:
     var verts:PackedVector3Array=base[Mesh.ARRAY_VERTEX].duplicate()
     var normals:PackedVector3Array=base[Mesh.ARRAY_NORMAL].duplicate()
     var tangents:PackedFloat32Array=base[Mesh.ARRAY_TANGENT].duplicate()
     for i in verts.size():
-        var offset:=displacement(verts[i])
+        var field:=_field(verts[i],true)
+        var offset:=field.origin
         if offset.is_zero_approx():continue
-        var jac:=_jacobian(verts[i])
+        var jac:=field.basis
         verts[i]+=offset
         # Normals follow inverse transpose; tangents follow the deformation
         # and are projected orthogonal to the new normal, retaining handedness.
