@@ -9,13 +9,14 @@
   "binary_source_versioning": "not_yet_configured; generated source rebuildable; hand-edited files not overwritten",
   "source_sha256": {
     "data/levels/villa_living_wing.json": "6235c136ad6bc1d77e861ca1203b017b619f03ac14b4b694de826c0caf698c02",
-    "tools/art/build_villa_living.py": "359e485f6a69fceadf2a2288dfd3107bbf41cb88951ba40fc341e93fbfe5528c",
+    "tools/art/build_villa_living.py": "a392504de2bf10da4b066d72a694aeb69a651644f51514c9c48b193452b5957d",
     "tools/art/prepare_villa_textures.py": "d6809c95e876b0c1f6ed3b88efbf140c3dc05c2c807368ff9989330790b98ff7",
     "tools/art/embed_gltf.py": "dc0fdeae5a21f090ff4caf2f15ef6666ddd4613f821b8c61c3688cb959925bfd",
     "data/art/villa_texture_sources.json": "da7113d2d7bd0f23da7d412400ac735cdc98e6e6fca33141c486e554bf828cc0",
     "tools/art/villa_book_layout.py": "7ddb9c489dab0c95c2339a5a658271a87ce4b05fba7392700754825332abd547",
     "tools/art/villa_cushion_panels.py": "be6ffde43bfd5ba43a9a066b7ac5b44c6a4602b15d232e5e2cf71e8de0a3b44e",
-    "tools/art/villa_bentwood_uv.py": "d56ffc31a9032d1682207ba34f31f384186f520560f0dc60294eba229e7a685d"
+    "tools/art/villa_bentwood_uv.py": "d56ffc31a9032d1682207ba34f31f384186f520560f0dc60294eba229e7a685d",
+    "tools/art/villa_wood_rod_uv.py": "2d56ce8f2793cc8330eba5d61d2fea0e6d7879362e3ff2debe6c7745b6794dba"
   },
   "texture_provenance": "data/art/villa_texture_sources.json",
   "assets": [
@@ -111,7 +112,7 @@
       "id": "armchair",
       "file": "armchair.gltf",
       "type": "geometry",
-      "sha256": "1fa0ab6b54a32b8bc87eeff69b8c5d7b79d6d65f7d52e1e66d83b07614fcf977",
+      "sha256": "9876494158d819f6158c6934b984e7516b9241ff893c3e2030c129d3817d11b7",
       "bytes": 113681,
       "meshes": 2,
       "nodes": 2,
@@ -127,7 +128,7 @@
       "id": "dining_chair",
       "file": "dining_chair.gltf",
       "type": "geometry",
-      "sha256": "ec056ae16d40fba56d0211e12d6f0f2d758f0a1a2fdd309c2bc4b3241df09c1e",
+      "sha256": "c1128541c9896557ce03504eba652ce8e61b3e73152c873abae487955f6b7067",
       "bytes": 100167,
       "meshes": 3,
       "nodes": 3,
@@ -835,5 +836,26 @@
     "collapsed_before": 116,
     "collapsed_after": 0,
     "extra_vertices": 128
+  },
+  "wood_rod_uv_repair": {
+    "tool": "tools/art/villa_wood_rod_uv.py",
+    "tool_sha256": "2d56ce8f2793cc8330eba5d61d2fea0e6d7879362e3ff2debe6c7745b6794dba",
+    "geometry_origin": "Only original cylinder atlas UV coordinates rescaled. Existing positions, normals, indices, seam topology, material maps and authored placements remain.",
+    "assets": {
+      "armchair": {
+        "rods": 6,
+        "triangles": 360,
+        "uv_vertices": 396,
+        "from_sha256": "1fa0ab6b54a32b8bc87eeff69b8c5d7b79d6d65f7d52e1e66d83b07614fcf977",
+        "to_sha256": "9876494158d819f6158c6934b984e7516b9241ff893c3e2030c129d3817d11b7"
+      },
+      "dining_chair": {
+        "rods": 6,
+        "triangles": 328,
+        "uv_vertices": 364,
+        "from_sha256": "ec056ae16d40fba56d0211e12d6f0f2d758f0a1a2fdd309c2bc4b3241df09c1e",
+        "to_sha256": "c1128541c9896557ce03504eba652ce8e61b3e73152c873abae487955f6b7067"
+      }
+    }
   }
 }

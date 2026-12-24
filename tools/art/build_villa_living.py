@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT / 'tools/art'))
 from villa_book_layout import blender_uv as bind_book_uv
 from villa_cushion_panels import blender_mesh as build_scatter_panels
 from villa_bentwood_uv import author_uv as bentwood_uv
+from villa_wood_rod_uv import author_uv as wood_rod_uv
 SPEC_PATH = ROOT / 'data/levels/villa_living_wing.json'
 SPEC = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
 OUT = ROOT / 'assets/environment/villa_living'
@@ -271,6 +272,8 @@ def rod(name,a,b,radius,mat='VL_BlackMetal',vertices=12):
     ob.rotation_mode='QUATERNION';ob.rotation_quaternion=(vb-va).to_track_quat('Z','Y')
     register(ob,name,mat)
     for poly in ob.data.polygons:poly.use_smooth=len(poly.vertices)==4
+    if mat == 'VL_Walnut' and CURRENT_NAME in {'armchair','dining_chair'} and name in {'SplayedLeg','ArmUpright','TaperedLeg','BackSupport'}:
+        wood_rod_uv(ob,a,b,radius,vertices)
     return ob
 
 
@@ -817,7 +820,7 @@ for family,mat in CATALOG.items():
     plane=bpy.context.object;plane.data.materials.append(mat)
     export('material_'+family,[plane],True)
     bpy.data.objects.remove(plane,do_unlink=True)
-source_paths=[SPEC_PATH,ROOT/'tools/art/build_villa_living.py',ROOT/'tools/art/villa_book_layout.py',ROOT/'tools/art/villa_cushion_panels.py',ROOT/'tools/art/villa_bentwood_uv.py',ROOT/'tools/art/prepare_villa_textures.py',ROOT/'tools/art/embed_gltf.py',ROOT/'data/art/villa_texture_sources.json']
+source_paths=[SPEC_PATH,ROOT/'tools/art/build_villa_living.py',ROOT/'tools/art/villa_book_layout.py',ROOT/'tools/art/villa_cushion_panels.py',ROOT/'tools/art/villa_bentwood_uv.py',ROOT/'tools/art/villa_wood_rod_uv.py',ROOT/'tools/art/prepare_villa_textures.py',ROOT/'tools/art/embed_gltf.py',ROOT/'data/art/villa_texture_sources.json']
 manifest={'version':1,'stage':SPEC['art_stage'],'units':'metre','runtime_up':'Y','runtime_north':'-Z',
  'blender_version':bpy.app.version_string,'generated_blend':'art_sources/villa_living.generated.blend',
  'binary_source_versioning':'not_yet_configured; generated source rebuildable; hand-edited files not overwritten',

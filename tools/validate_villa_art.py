@@ -15,7 +15,7 @@ from validate_level_assets import inspect, PREFIX
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_PATHS = {'data/levels/villa_living_wing.json', 'data/art/villa_texture_sources.json',
-                'tools/art/build_villa_living.py', 'tools/art/villa_book_layout.py', 'tools/art/villa_cushion_panels.py', 'tools/art/villa_bentwood_uv.py', 'tools/art/prepare_villa_textures.py', 'tools/art/embed_gltf.py'}
+                'tools/art/build_villa_living.py', 'tools/art/villa_book_layout.py', 'tools/art/villa_cushion_panels.py', 'tools/art/villa_bentwood_uv.py', 'tools/art/villa_wood_rod_uv.py', 'tools/art/prepare_villa_textures.py', 'tools/art/embed_gltf.py'}
 SIZE = {5120:1,5121:1,5122:2,5123:2,5125:4,5126:4}
 CHANNELS = {'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}
 FORMAT = {5120:'b',5121:'B',5122:'h',5123:'H',5125:'I',5126:'f'}
