@@ -7,6 +7,11 @@ const Definition = preload("res://scripts/world/level_definition.gd")
 static var _materials: Dictionary = {}
 const Art = preload("res://scripts/world/depot_reset/art.gd")
 const SurfaceDetail = preload("res://scripts/world/depot_reset/surface.gdshader")
+const SurfaceScan = preload("res://scripts/world/depot_reset/surface_scan.gdshader")
+const Scans = preload("res://scripts/world/materials/realistic_surfaces.gd")
+
+static func scan_structure_enabled() -> bool:
+    return OS.get_environment("CQB_DEPOT_SCAN_STRUCTURE") != "0"
 
 static func v(a: Array) -> Vector3:
     return Vector3(float(a[0]),float(a[1]),float(a[2]))
@@ -19,8 +24,10 @@ static func read_data() -> Dictionary:
     return result.definition.data
 
 static func material(key: String) -> Material:
-    if _materials.has(key):
-        return _materials[key]
+    var scan := scan_structure_enabled() and key in ["concrete","wall"]
+    var cache_key := "scan:"+key if scan else key
+    if _materials.has(cache_key):
+        return _materials[cache_key]
     var palette := {"wall":Color("c8c4b6"),"concrete":Color("85847c"),"asphalt":Color("343b3f"),"wood":Color("785438"),"wood_light":Color("af8b60"),"wood_dark":Color("4b3729"),"metal":Color("8d9699"),"metal_dark":Color("353c43"),"fabric":Color("6c756b"),"fabric_dark":Color("333d43"),"plastic":Color("5d6567"),"glass":Color("576b74"),"paper":Color("ddd5bd"),"ceramic":Color("c6cec7"),"screen":Color("183c48"),"cardboard":Color("a58b65"),"black":Color("20272a"),"white":Color("d3d8d1"),"red":Color("9b3932"),"gold":Color("ba9a51"),"cable_blue":Color("365d72"),"cable_orange":Color("b66031"),"cable_yellow":Color("c3a94a"),"grey_steel":Color("788385"),"light_panel":Color("e0e5d0"),"led":Color("88c6b5")}
     var m := StandardMaterial3D.new()
     m.albedo_color = palette.get(key,Color("a1aaa3"))
@@ -50,6 +57,21 @@ static func material(key: String) -> Material:
         m.roughness = .78
     elif key in ["wood","wood_light","wood_dark"]:
         kind = 4
+    if scan:
+        var scanned := ShaderMaterial.new()
+        scanned.shader = SurfaceScan
+        var texture_key := "concrete" if key=="concrete" else "plaster"
+        var textures := Scans.texture_set(texture_key)
+        scanned.set_shader_parameter("surface_albedo",textures[0])
+        scanned.set_shader_parameter("surface_normal",textures[1])
+        scanned.set_shader_parameter("surface_orm",textures[2])
+        scanned.set_shader_parameter("tint",m.albedo_color)
+        scanned.set_shader_parameter("surface_kind",kind)
+        scanned.set_shader_parameter("base_roughness",m.roughness)
+        scanned.set_shader_parameter("metres",1.8 if key=="concrete" else 1.0)
+        scanned.set_shader_parameter("scan_linear_mean",Vector3(.312,.306,.241) if key=="concrete" else Vector3(.680,.654,.629))
+        _materials[cache_key] = scanned
+        return scanned
     if kind>=0:
         var detailed := ShaderMaterial.new()
         detailed.shader = SurfaceDetail
