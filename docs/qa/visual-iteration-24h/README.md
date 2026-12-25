@@ -17,3 +17,13 @@ Godot 4.7.2-stable（官方 ed1daf0bf）独立导入实际北仓 level/recipes�
 `DEPOT_SCAN_CONTRACT checks=22 failures=0`。首轮误把源 43 墙段直接当成批次最小值，并重复执行了自动分批，发现真实 `Geometry.build` 已进行 chunk batching 后修正为比较实际原生产批数，不修改任何数据以满足错误断言。复跑全绿。运行：`godot --headless --path . res://tests/depot_scan_structure_contract.tscn`。GPU shader 编译/性能仍未测，当前 CPU 结构证明不等于真正帧率改善。
 
 下一步：选择实际有差异的其他地图或共享家具表面策略。优先采用已有视图的实证而非全局替换；继续复用原素材，无新增用户复测任务。
+
+## P2 · 环廊旅舍原有建筑饰面升级
+
+源提交 `4853a3479bbb4e98bb9141d6bda899e845d18118`。实际 `MotelRingWorld` 继承的 preview build_world 在既有装饰之后调用 `art_finish.apply`；旧 `finish.gdshader` 有双层墙色、腰线、瓷砖网格、地毯程序噪声和混凝土接缝。墙/地毯/露天混凝土仍缺扫描法线，不用商城材质风格覆盖。
+
+- `art_finish.gd` 保持原色、楼层分带、原分配规则以及全部摆件、灯和装饰逻辑。只将原三类饰面改成对应 Plaster001、Fabric082A（近似短织物地毯）、Concrete026；复用原9张 CC0 贴图。旧瓷砖及原屋顶、窗、栏杆和台阶仍不改。织物和混凝土相应板的背面用灰泥，不把地面织物贴到顶板下表面；单片元只选三个纹理采样。世界米尺度、归一化原 albedo 线性均值保留旅舍配色。无新网格、灯、贴图文件或每帧脚本。选定材质的正常贴图/粗糙度/环境遮蔽为视觉候选，不是已证实的 GPU 质量或性能提升。
+- `CQB_MOTEL_SCAN_FINISH=0` 回到原 `finish.gdshader`；若纹理输入缺失也保留旧 shader。原结构饰面逻辑抽出为 `apply_structure`，仍由 `apply` 原入口调用。旧材质纹理与额外摆件不变。
+- Godot 4.7.2 ed1daf0bf，实际旅舍 82 房间 level、345 墙记录（含10栏杆）、129 楼板及实际 SiteBuilder→Finish.apply_structure；9 张原扫描哈希匹配。禁用预览门，隔离未用门/玻璃行为件占位，不实例化摆件或整游戏。旧档/新档同 616 可见结构实例与504个隔离结构碰撞，逐实例位置、网格 AABB、面数或实例数不变。实际更换 335 墙/窗台/过梁饰面、33 地毯、9 露天混凝土，共377；31 原瓷砖、208 其他材质保持原样。6304/6304 合同断言（包含逐实例和逐参数检查，不是6304独立场景）。`godot --headless --path . res://tests/motel_ring_scan_finish_contract.tscn`。无完整地图 GPU/原生帧率测试。
+
+下一步：检查旅舍实际灯具与天花板的装配关系或非战斗共享视觉资源预算；只做源数据可证明的缺口，不额外堆叠照明。

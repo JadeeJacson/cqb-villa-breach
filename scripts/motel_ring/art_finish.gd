@@ -1,10 +1,35 @@
 extends RefCounted
 ## Authored finish pass. Existing geometry/collision/door leaves remain authoritative.
 const ShaderFile=preload("res://assets/motel_ring/finish.gdshader")
+const ScanShader=preload("res://assets/motel_ring/finish_scan.gdshader")
+const SharedSurfaces=preload("res://scripts/world/materials/realistic_surfaces.gd")
+# Preserve the authored palette and tile layout; only these three finish
+# roles gain a scan. No extra geometry is generated.
+const SCAN_ROLES := {
+    0: ["plaster",Vector3(.680,.654,.629),1.0,.55,.30],
+    2: ["fabric",Vector3(.465,.476,.485),.24,.60,.35],
+    3: ["concrete",Vector3(.312,.306,.241),1.2,.48,.42],
+}
 static func surface(color:String,kind:int=0,module:float=.6,band:bool=false)->ShaderMaterial:
     var m:=ShaderMaterial.new();m.shader=ShaderFile
     m.set_shader_parameter("base_color",Color(color));m.set_shader_parameter("lower_color",Color("405b55"))
     m.set_shader_parameter("finish_kind",kind);m.set_shader_parameter("module",module);m.set_shader_parameter("wall_band",band)
+    if OS.get_environment("CQB_MOTEL_SCAN_FINISH")!="0" and SCAN_ROLES.has(kind):
+        var role: Array = SCAN_ROLES[kind]
+        var maps: Array = SharedSurfaces.texture_set(role[0])
+        var plaster: Array = maps if kind==0 else SharedSurfaces.texture_set("plaster")
+        if maps.size()==3 and plaster.size()==3 and not maps.has(null) and not plaster.has(null):
+            m.shader=ScanShader
+            m.set_shader_parameter("base_color",Color(color));m.set_shader_parameter("lower_color",Color("405b55"))
+            m.set_shader_parameter("finish_kind",kind);m.set_shader_parameter("module",module);m.set_shader_parameter("wall_band",band)
+            for i in 3:
+                var channel: String = ["albedo","normal","orm"][i]
+                m.set_shader_parameter("scan_"+channel,maps[i])
+                m.set_shader_parameter("plaster_"+channel,plaster[i])
+            m.set_shader_parameter("scan_mean",role[1])
+            m.set_shader_parameter("scan_metres",role[2])
+            m.set_shader_parameter("scan_strength",role[3])
+            m.set_shader_parameter("normal_strength",role[4])
     return m
 static func box(w:Node3D,id:String,at:Vector3,size:Vector3,material:Material,floor:String)->MeshInstance3D:
     var n:=MeshInstance3D.new();n.name=id;var mesh:=BoxMesh.new();mesh.size=size;n.mesh=mesh;n.position=at;n.material_override=material
@@ -14,7 +39,7 @@ static func sign_at(w:Node3D,at:Vector3,text:String,floor:String,yaw:float=0.0,w
     var label:=Label3D.new();label.text=text;label.font_size=36;label.pixel_size=.0038;label.outline_size=0;label.modulate=Color("eee4ce")
     label.position=at+Vector3(sin(yaw),0,cos(yaw))*.012;label.rotation.y=yaw
     w.add_child(label);w.floor_tags[label]=floor;label.set_meta("motel_sign",true)
-static func apply(w:Node3D)->Dictionary:
+static func apply_structure(w:Node3D)->int:
     var room_map:Dictionary={}
     for r in w.level.rooms:room_map[r.id]=r
     var body:Node=w.structure.get_node("Structure")
@@ -31,6 +56,10 @@ static func apply(w:Node3D)->Dictionary:
         if n!=null:
             if mats.has(purpose):n.material_override=mats[purpose]
             if row.get("outdoor",false) and purpose=="corridor":n.material_override=exterior
+    return mats.size()+2
+
+static func apply(w:Node3D)->Dictionary:
+    var finish_surfaces:=apply_structure(w)
     # Replace placeholder dark fabric shrubs with botanical-looking leaf volumes.
     var planters:=0
     for id in w.props.by_id:
@@ -75,7 +104,7 @@ static func apply(w:Node3D)->Dictionary:
     for x in [-12.0,-8.5,8.5,12.0]:box(w,"ParkingPaint",Vector3(x,.012,17.4),Vector3(.07,.012,2.0),paint,"f1")
     # Gutters under roof edge, inside the existing solid wall envelope (no new collision).
     for z in [-13.08,13.08]:box(w,"Gutter",Vector3(0,6.36,z),Vector3(32.1,.10,.08),w.mat("364a48"),"f2")
-    return {"finish_surfaces":mats.size()+2,"planters_refinished":planters,"wayfinding_signs":get_sign_count(w)}
+    return {"finish_surfaces":finish_surfaces,"planters_refinished":planters,"wayfinding_signs":get_sign_count(w)}
 static func get_sign_count(w:Node)->int:
     var count:=0
     for child in w.get_children():
