@@ -570,6 +570,26 @@
         "path": "README.md",
         "blob": "b46997cda831d9ce82df38991fb9e860ad1871b2",
         "destination": "materials/SUBWAY-ATTRIBUTION.md"
+      },
+      {
+        "path": "subway/textures/corrugated_metal/CorrugatedSteel007C_2K_Color.png",
+        "blob": "ace1ee551b82bdc5ebf79761a18e07ee4ee999b9",
+        "destination": "materials/steel_color.png"
+      },
+      {
+        "path": "subway/textures/corrugated_metal/CorrugatedSteel007C_2K_NormalGL.png",
+        "blob": "3dd7d1bc14e65ccc95b0517f45ef0ee056fc3237",
+        "destination": "materials/steel_normal.png"
+      },
+      {
+        "path": "subway/textures/corrugated_metal/CorrugatedSteel007C_2K_Roughness.png",
+        "blob": "fadcb7dac2a5811d2c452b39e5ad6b03c75c24e3",
+        "destination": "materials/steel_rough.png"
+      },
+      {
+        "path": "subway/textures/corrugated_metal/CorrugatedSteel007C_2K_Metalness.png",
+        "blob": "b29a1351146f630da276e576332d844498dadf23",
+        "destination": "materials/steel_metal.png"
       }
     ]
   }
