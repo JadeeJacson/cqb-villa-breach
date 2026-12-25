@@ -20,3 +20,8 @@ capability_profiles.json / lod_material_reuse.json 三件套上游已含 N–Q �
 重新同步：从 asset-library 覆盖上述文件，按同样口径裁剪 _PACKS，
 并复跑 tests/site_tv_vendor_smoke.gd。模型缺失只警告 + 灰盒、smoke 不报错，
 同步后须另查无「无法加载」警告。
+
+2026-12-25 CQB 本地 N2 补丁：`prop_primitive_visual.gd` 提取原 primitive 合并逻辑，
+默认材质维持原 256 暖缓存，自定义材质改用独立 256 弱引用索引。
+`prop_catalog.gd` 保留 `_merged_mesh` / `clear_visual_cache` 入口并委托该模块。
+上游重新同步时保留/重放这三处本地修改，并复跑 `tests/prop_visual_cache_contract.tscn`。

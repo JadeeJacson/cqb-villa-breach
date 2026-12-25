@@ -1,7 +1,8 @@
 extends RefCounted
 ## Shared gated visual palette. Materials are passed via the scene's existing
 ## builder interface; no global mutation of base caches, no lights or geometry.
-## The existing bounded PropCatalog mesh cache can retain its material handles.
+## PropCatalog N2 shares custom primitive meshes by weak reference unless
+## the legacy warm-cache rollback is explicitly selected.
 const Surfaces := preload("res://scripts/world/materials/realistic_surfaces.gd")
 const SlabShader := preload("res://scripts/world/materials/scan_slab.gdshader")
 const VERSION := "site-scan-v1"
