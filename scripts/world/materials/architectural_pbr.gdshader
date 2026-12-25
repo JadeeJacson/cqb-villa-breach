@@ -20,6 +20,10 @@ uniform int surface_kind = 0;
 // M4 candidate: less intense, broader stone highlights. The false branch
 // preserves the exact measured M1/M2 surface response.
 uniform bool finish_v2 = false;
+// M6: face mask (+X,-X,+Z,-Z) and true exported floor datum. Zero mask is
+// deliberately the exact historic material path; no duplicate wall geometry.
+uniform vec4 commercial_wall_faces = vec4(0.0);
+uniform float commercial_wall_base_y = 0.0;
 varying vec3 world_position;
 varying vec3 world_normal;
 
@@ -64,7 +68,31 @@ void fragment() {
 	vec3 orm;
 	float detail_strength = 0.55;
 	float y = world_position.y;
-	if (surface_kind == 1 && n.y > 0.7) {
+	float wall_height = y - commercial_wall_base_y;
+	bool commercial_face = surface_kind == 0 && (
+		(n.x > 0.7 && commercial_wall_faces.x > 0.5) ||
+		(n.x < -0.7 && commercial_wall_faces.y > 0.5) ||
+		(n.z > 0.7 && commercial_wall_faces.z > 0.5) ||
+		(n.z < -0.7 && commercial_wall_faces.w > 0.5));
+	if (commercial_face && wall_height >= 0.0 && wall_height < 1.08) {
+		// Honed stone in a low, physically plausible wall skirt. Use the
+		// existing CC0 stone set and one projection, not an extra mesh/decal.
+		uv = vec2(projected.x, wall_height) / 0.8;
+		base = texture(floor_albedo, uv).rgb;
+		normal_map = texture(floor_normal, uv).rgb;
+		orm = texture(floor_orm, uv).rgb;
+		float neutral = dot(base, vec3(0.2126,0.7152,0.0722));
+		base = mix(base, vec3(neutral), 0.64) * vec3(0.91,0.94,0.96);
+		// Restrained low skirting and subtle vertical panel joints.
+		float foot = 1.0 - smoothstep(0.12,0.13,wall_height);
+		float joint = narrow_joint(vec2(projected.x / 0.9,0.5),0.0025);
+		float cap = smoothstep(1.056,1.063,wall_height);
+		base *= mix(1.0,0.58,foot);
+		base *= mix(1.0,0.83,joint);
+		base *= mix(1.0,0.8,cap);
+		ROUGHNESS = clamp(orm.g * 0.75 + 0.18,0.58,0.88);
+		detail_strength = 0.42;
+	} else if (surface_kind == 1 && n.y > 0.7) {
 		if (y < -0.2) {
 			uv *= 0.5;
 			base = texture(service_albedo, uv).rgb;
@@ -97,7 +125,11 @@ void fragment() {
 		normal_map = texture(plaster_normal, uv).rgb;
 		orm = texture(plaster_orm, uv).rgb;
 		ROUGHNESS = clamp(orm.g, 0.66, 0.96);
-		if (n.y < -0.7 && surface_kind != 0) {
+		if (commercial_face) {
+			// Avoid a second skirting strip at the top of tall walls: use the
+			// actual floor datum only for the material below, paint above.
+			base *= vec3(0.94,0.92,0.89);
+		} else if (n.y < -0.7 && surface_kind != 0) {
 			float tile_line = narrow_joint(projected / 0.6, 0.003);
 			base *= mix(vec3(0.78, 0.79, 0.80), vec3(0.35, 0.37, 0.38), tile_line * 0.68);
 			detail_strength = 0.45;
@@ -118,5 +150,5 @@ void fragment() {
 	ALBEDO = base;
 	AO = orm.r;
 	METALLIC = 0.0;
-	SPECULAR = finish_v2 && surface_kind == 1 && n.y > 0.7 && y >= -0.2 ? 0.37 : 0.48;
+	SPECULAR = commercial_face && wall_height >= 0.0 && wall_height < 1.08 ? 0.38 : (finish_v2 && surface_kind == 1 && n.y > 0.7 && y >= -0.2 ? 0.37 : 0.48);
 }

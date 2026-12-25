@@ -70,6 +70,10 @@ static func architecture(surface_kind: int, finish_v2 := false) -> ShaderMateria
 	material.shader = ARCH_SHADER
 	material.set_shader_parameter("surface_kind", surface_kind)
 	material.set_shader_parameter("finish_v2", finish_v2)
+	# Explicit zero mask preserves the historical paint response; commercial
+	# wall planner sets it only on selected source faces.
+	material.set_shader_parameter("commercial_wall_faces", Vector4.ZERO)
+	material.set_shader_parameter("commercial_wall_base_y", 0.0)
 	for entry in [["floor","tile"],["service","service_tile"],["plaster","plaster"],["concrete","concrete"]]:
 		var textures: Array = texture_set(entry[1])
 		material.set_shader_parameter(entry[0] + "_albedo", textures[0])

@@ -51,7 +51,7 @@ func run() -> void:
 	var expected_size := Vector2i(int(args.get("width","0")),int(args.get("height","0")))
 	var warmup := float(args.get("warmup","0"))
 	var sample_seconds := float(args.get("sample","0"))
-	if arm not in ["legacy","m1","m2","m4","m5"] or not directory.is_absolute_path() or not expected_user.is_absolute_path() or not inside(OS.get_user_data_dir(),expected_user) or warmup < 2.0 or sample_seconds < 5.0 or expected_size.x <= 0 or expected_size.y <= 0:
+	if arm not in ["legacy","m1","m2","m4","m5","m6"] or not directory.is_absolute_path() or not expected_user.is_absolute_path() or not inside(OS.get_user_data_dir(),expected_user) or warmup < 2.0 or sample_seconds < 5.0 or expected_size.x <= 0 or expected_size.y <= 0:
 		fail("invalid options or user:// not isolated; launch with tools/mall_visual_bench/run.py")
 		return
 	if not DirAccess.dir_exists_absolute(directory):
@@ -62,9 +62,10 @@ func run() -> void:
 		return
 	var expected_legacy := "1" if arm == "legacy" else "0"
 	var expected_m1 := "1" if arm == "m1" else "0"
-	var expected_finish := "1" if arm in ["m4","m5"] else "0"
-	var expected_foliage := "1" if arm == "m5" else "0"
-	if OS.get_environment("CQB_MALL_LEGACY_LOOK") != expected_legacy or OS.get_environment("CQB_MALL_M1_LIGHTING") != expected_m1 or OS.get_environment("CQB_MALL_FINISH_V2") != expected_finish or OS.get_environment("CQB_MALL_ROOTED_FOLIAGE") != expected_foliage:
+	var expected_finish := "1" if arm in ["m4","m5","m6"] else "0"
+	var expected_foliage := "1" if arm in ["m5","m6"] else "0"
+	var expected_wall := "1" if arm == "m6" else "0"
+	if OS.get_environment("CQB_MALL_LEGACY_LOOK") != expected_legacy or OS.get_environment("CQB_MALL_M1_LIGHTING") != expected_m1 or OS.get_environment("CQB_MALL_FINISH_V2") != expected_finish or OS.get_environment("CQB_MALL_ROOTED_FOLIAGE") != expected_foliage or OS.get_environment("CQB_MALL_COMMERCIAL_WALLS") != expected_wall:
 		fail("profile flags do not match arm")
 		return
 
@@ -121,11 +122,15 @@ func run() -> void:
 	var fittings: Dictionary = mall.stats.get("fixture_fittings",{})
 	var greenery: Dictionary = mall.stats.get("dressing",{}).get("rooted_foliage",{})
 	var foliage_profile: String = mall.stats.get("foliage_profile","")
-	if foliage_profile != ("mall-rooted-foliage-v1" if arm == "m5" else "legacy-spheres") or (arm == "m5" and greenery.get("pots",0) <= 0) or (arm != "m5" and not greenery.is_empty()):
+	var commercial: Dictionary = mall.stats.get("commercial_walls",{})
+	if (arm == "m6" and (commercial.get("profile","") != "mall-commercial-walls-v1" or commercial.get("walls",0) <= 0)) or (arm != "m6" and not commercial.is_empty()):
+		fail("runtime did not build requested wall profile")
+		return
+	if foliage_profile != ("mall-rooted-foliage-v1" if arm in ["m5","m6"] else "legacy-spheres") or (arm in ["m5","m6"] and greenery.get("pots",0) <= 0) or (arm not in ["m5","m6"] and not greenery.is_empty()):
 		fail("runtime did not actually build requested foliage profile")
 		return
-	var expected_profile := "legacy" if arm == "legacy" else ("mall-pbr-v2" if arm in ["m4","m5"] else "mall-pbr-v1")
-	var local_lights := arm in ["m2","m4","m5"]
+	var expected_profile := "legacy" if arm == "legacy" else ("mall-pbr-v2" if arm in ["m4","m5","m6"] else "mall-pbr-v1")
+	var local_lights := arm in ["m2","m4","m5","m6"]
 	if actual_profile != expected_profile or lights.get("spot",-1) != (7 if local_lights else 0) or fittings.get("rooms",0) != (7 if local_lights else 0):
 		fail("runtime did not actually build the selected visual profile")
 		return
@@ -191,7 +196,7 @@ func run() -> void:
 		"settings":graphics.values.duplicate(true),
 		"engine_max_fps":Engine.max_fps,"vsync":DisplayServer.window_get_vsync_mode(),
 		"user_dir":OS.get_user_data_dir(),"build_ms":mall.stats.get("build_ms",-1),
-		"visual_profile":actual_profile,"lights":lights,"fittings":fittings,"foliage_profile":foliage_profile,"greenery":greenery,
+		"visual_profile":actual_profile,"lights":lights,"fittings":fittings,"foliage_profile":foliage_profile,"greenery":greenery,"commercial_walls":commercial,
 		"warmup_s":warmup,"sample_s":sample_seconds,"columns":COLUMNS,"views":results,
 		"gpu_frame_ms":null # No GPU timing query; wall time must never be called GPU time.
 	}
