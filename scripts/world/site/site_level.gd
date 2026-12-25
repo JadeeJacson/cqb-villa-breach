@@ -22,6 +22,7 @@ extends Node3D
 ## 开阔区域的移动仍走烘焙网格。
 
 const ScanProfile := preload("res://scripts/world/materials/site_scan_profile.gd")
+const FoldedCurtain := preload("res://scripts/world/materials/folded_curtain_visual.gd")
 const SampleBuilder = preload("res://scripts/world/level_sample_builder.gd")
 
 var level_data: Dictionary = {}
@@ -92,6 +93,9 @@ func build(map_dir: String) -> Dictionary:
 
     var geo_counts := builder.build(geometry_data)
     var prop_counts := props_builder.build(props_data)
+    var curtain_stats: Dictionary = {}
+    if scanned:
+        curtain_stats = FoldedCurtain.install(props_builder.by_id,props_data.get("props",[]),geometry_data)
     var door_counts := doors_builder.build(geometry_data.get("doors", []))
     var link_count := _build_nav_links()
     summary = {
@@ -104,6 +108,8 @@ func build(map_dir: String) -> Dictionary:
         "props": prop_counts.total, "props_failed": prop_counts.failed,
         "nav_links": link_count,
     }
+    if not curtain_stats.is_empty():
+        summary.folded_curtains = curtain_stats
     return summary
 
 
