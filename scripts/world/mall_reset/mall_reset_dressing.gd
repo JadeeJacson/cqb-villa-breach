@@ -5,7 +5,9 @@ extends RefCounted
 ## b1.shop_ws, and both must stay reachable for real navigation.
 const ROOT := "res://assets/environment/mall_reset/reused/"
 const VisualProfile := preload("res://scripts/world/mall_reset/mall_visual_profile.gd")
+const FixtureLighting := preload("res://scripts/world/mall_reset/mall_fixture_lighting.gd")
 var use_realistic_materials := false
+var use_local_fixtures := false
 var materials: Dictionary = {}
 var scenes: Dictionary = {}
 var instances := 0
@@ -181,7 +183,7 @@ func build(root: Node3D, level: Dictionary) -> Dictionary:
             "shop_wn","shop_ws","shop_en","shop_es":
                 _shop(props,room,local_id,room.floor,center,y,b)
             # gallery_w/e are short open connectors and stay clear.
-        if room.purpose not in ["stairwell", "courtyard", "atrium"]:
+        if room.purpose not in ["stairwell", "courtyard", "atrium"] and not (use_local_fixtures and FixtureLighting.has_fixture(room)):
             box(props,Vector3(minf(3.0,(b[1]-b[0])*.5),.04,.18),center+Vector3(0,3.05,0),"led_warm",false)
 
     _identity(root,level,elevations)
@@ -728,8 +730,9 @@ func _finish_interiors(root: Node3D, level: Dictionary, elevations: Dictionary) 
             box(detail,Vector3(5.8,.12,6.6),Vector3(x,y+3.17,z),"metal_dark",false)
             for dx in [-2.1,2.1]:
                 box(detail,Vector3(.11,.08,5.4),Vector3(x+dx,y+3.06,z),"black",false)
-                for dz in [-2.0,0.0,2.0]:
-                    box(detail,Vector3(.3,.12,.38),Vector3(x+dx,y+2.97,z+dz),"led_warm",false)
+                if not (use_local_fixtures and FixtureLighting.has_fixture(room)):
+                    for dz in [-2.0,0.0,2.0]:
+                        box(detail,Vector3(.3,.12,.38),Vector3(x+dx,y+2.97,z+dz),"led_warm",false)
             # Merchandise on existing wall fixtures, never a new floor obstruction.
             if room.floor in ["1f","2f"]:
                 for dz in [-2.4,2.4]:

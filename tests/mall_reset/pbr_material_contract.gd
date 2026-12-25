@@ -106,16 +106,29 @@ func run() -> void:
 		world.add_child(parent)
 		dressing.retail(parent,"gondola_shelf",Vector3.ZERO)
 		dressing.retail(parent,"gondola_shelf",Vector3(1.5,0,0))
+		# The dummy renderer returns identity for MultiMesh transform reads.
+		# Preserve a separate CPU-side record from the actual batching input
+		# before the original nodes are freed. Renderer buffer verification
+		# requires a real rendering backend.
+		var groups: Dictionary = {}
+		dressing._collect_batches(parent,groups)
+		var batch_plan: Array = []
+		for rows: Array in groups.values():
+			var matrices: Array = []
+			for mi: MeshInstance3D in rows:
+				matrices.append(str(parent.global_transform.affine_inverse()*mi.global_transform))
+			batch_plan.append([str(rows[0].mesh.get_aabb()),matrices])
 		var batches: int = dressing.batch_primitives(parent)
 		var snapshot: Array = []
 		_geometry_snapshot(parent,snapshot)
-		snapshots.append({"geometry":snapshot,"batches":batches,"instances":dressing.instances,"meshes":dressing.meshes,"bodies":dressing.bodies,"savings":dressing.compound_savings})
+		snapshots.append({"geometry":snapshot,"batch_plan":batch_plan,"batches":batches,"instances":dressing.instances,"meshes":dressing.meshes,"bodies":dressing.bodies,"savings":dressing.compound_savings})
 		parent.free()
 	print("FIXTURE_BATCHES baseline=",snapshots[0].batches," pbr=",snapshots[1].batches," geometry_records=",snapshots[0].geometry.size())
 	for sample_index in mini(snapshots[0].geometry.size(),snapshots[1].geometry.size()):
 		if snapshots[0].geometry[sample_index]!=snapshots[1].geometry[sample_index]:
 			print("FIXTURE FIRST DIFF ",snapshots[0].geometry[sample_index], " -> ",snapshots[1].geometry[sample_index]); break
-	check(snapshots[0] == snapshots[1],"fixture geometry and MultiMesh batching unchanged")
+	check(snapshots[0].batch_plan == snapshots[1].batch_plan,"actual pre-batching fixture transforms and groups unchanged")
+	check(snapshots[0] == snapshots[1],"fixture geometry and MultiMesh batch counts unchanged")
 	print("MALL_PBR_CONTRACT checks=%d failures=%d structure=%s textures=%d probes=%d" % [checks,failures,JSON.stringify(enhanced.counts),assets,probes])
 	world.free()
 	quit(0 if failures == 0 else 1)
