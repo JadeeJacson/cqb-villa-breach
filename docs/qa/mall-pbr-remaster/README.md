@@ -1,4 +1,4 @@
-# 商场真实感改造 · 阶段 M1 / M2（WIP）
+# 商场真实感改造 · 阶段 M1 / M2 / M3（WIP）
 
 用户要求优先商城、尽可能写实、重视性能、阶段性提交同一个 PR #91。不改 main。此阶段已经接入实际商场 `mall_reset_runtime.gd` 与 `mall_reset_dressing.gd`，**不只是技术展厅**。这是一条可回退的材质/局部反射改造，未更动地图坐标、门、碰撞、导航、AI、任务或存档。
 
@@ -51,10 +51,44 @@ godot --headless --path . --script res://tests/mall_reset/fixture_lighting_contr
 godot --headless --path . --script res://tests/mall_reset/pbr_material_contract.gd
 ```
 
+## M3 · 本机三组视觉和性能对照工具
+
+**本切片交付的是测量工具，不是已经测出的帧率或商城视觉验收。** 在当前 PR checkout 的 Godot 4.7.2 工程根目录，用 Windows PowerShell 运行（默认寻找仓库 AGENTS.md 指定的 Godot 路径）：
+
+```powershell
+python tools/mall_visual_bench/run.py
+```
+
+若引擎路径不同，显式加 `--godot "你的 Godot 4.7.2 console.exe 路径"`；工程已导入可加 `--skip-import`。默认一次 import、再顺序运行三个独立窗口/进程（Legacy、M1-only、M2），1280×720，生产 GraphicsSettings 高画质配置，固定 100% 3D 渲染比例，禁 VSync/限帧。每处 8 秒 warmup 后 12 秒真实墙钟采样，每组 3 个实际房间静态观察机位（北廊、入口、家居店），共 9 张 Godot 原生 PNG。仅采样约 3 分钟，另有地图构建和可能的导入时间。运行时保持窗口可见、笔记本插电且不要操作，关闭其他重负载应用。如果选错显卡，可指定实际 Godot 设备索引 `--gpu-index N`（不能假定索引）。
+
+没有新增地图副本：`tests/mall_reset/visual_bench.tscn` 直接实例化现有 `mall_reset_runtime.gd`，沿用正式商城 geometry、level、实际 glTF、材质和照明的原有构建路径，使用其检查模式（不生成角色/战斗内容、无正式存档、禁用菜单输入并隐藏游戏 HUD）。同一高画质的设置只改进程内值，不调用保存设置的 API；各个子进程重定向 APPDATA/XDG，检查实际 `user://` 路径属隔离目录。原游戏提交、地图和用户存档不被工具修改；场景作者值的材质/光照差异正是实验变量。此处是纯环境测量，**不是实际游玩或整局帧率**。
+
+运行结束读取控制台打印的输出目录（默认系统临时目录下 `cqb-mall-visual-bench`，不入仓）：
+
+- `summary.csv` / `summary.json`：每组逐机位样本数、实际墙钟帧间隔 p50/p95/p99、平均 FPS、process/physics monitor 读数、draw call / 渲染对象 / primitive 数量、GPU 适配器和真实使用的画质设置。
+- `frames.csv`：每帧原始采样，按 arm/view/frame 分开，便于复核长尾与离群。
+- `legacy/`、`m1/`、`m2/`：每组实际 PNG、完整原始 `result.json` 与 `engine.log`；失败保留中间文件，不产出成功汇总。引擎错误、超时、缺完成标记、缺截图/分辨率不符、空渲染计数、不同设备/画质/机位、伪造 headless、错误实际灯具档均拒绝。
+- 帧时间是相邻主循环 process_frame 的单调墙钟间隔，其中含 CPU、提交、等待等；Performance 的 process/physics 是引擎监视器，不代表全部 CPU；本工具不查询总 GPU 帧时间，因此该列明确为 null，不从 FPS 推算。截图读回发生在采样窗口之后。图形驱动可强制同步，温度/缓存/后台负载和执行顺序也会影响比较；必要时加 `--order m2,m1,legacy` 反向再跑一次。默认不自动判视觉通过或帧率提高。
+
+**如何验收：** 先对照三档同机位 PNG，重点看天花板与吊杆、金属外壳、灯具亮度与扩散、石材与木柜、过暗/串光/异常反射；再比较 M2 对 M1 的 p95/p99 与平均、核对 draw/objects，不因为局部光源半径缩小就默认更快。把 `summary.json`、`summary.csv` 与三组截图发回即可分析，只有需要追查单帧才看 `frames.csv` 和原始日志。确保先过这一门槛，再扩大商城改造和推广其他地图。
+
+### M3 离线可验证部分
+
+- 准确 Godot 4.7.2，隔离工程导入与新 benchmark GDScript/tscn 加载成功；真实商城 level 导出相机规划与隔离路径契约 19/19。headless 拒绝路径真实执行、退出 2、未产生截图/性能结果。
+- Python 输出契约 12 个测试全过：分位数公式、正确样本计算，以及错误渲染器/档位/分辨率、空渲染计数、坏帧、少视点、截断 PNG、用户路径越界、设备/画质/机位不一致等反证。测试内容为合成夹具，**不是游戏跑分**。
+- 未在云电脑上实际启动完整私人商城（仍无完整 checkout/原生 Forward+ 硬件），未测试真实 Windows 进程窗口/截图/帧率；因此第一次运行若有集成错误保留 engine.log，依报错修复，不把上述 19/12 当成实机验收。
+
+本地可单独复跑契约：
+
+```powershell
+godot --headless --path . --script res://tests/mall_reset/visual_bench_view_contract.gd
+python -m unittest discover -s tools/mall_visual_bench -p "test_run.py"
+```
+
 ## 后续阶段（持续在同一 PR）
 
 1. M2 先实施 1F 北廊/南廊、入口与四角店局部灯具（上述候选）；中庭保留原补光，其他楼层暂未改。根据真实画面及性能确认是否扩大覆盖。
-2. M3 商场的实际硬件帧时间/视觉对照与性能优化：同机、同路线、同分辨率对比 legacy 与 PBR；记录 p50/p95/p99、draw call、材质/纹理数量和实际视觉证据。不以 headless 或离线渲染代替。
+2. M3 工具已就绪，等待实际硬件三组图像及帧时间（同机、同画质、同机位）。不以 headless 或离线渲染代替。
 3. 商场效果成熟后才逐图推广到用户其他地图；复用材质库，不为每图重复 24 张贴图。先保证材质、照明、结构美术可信，角色动画/物理表现使用实验室已验证候选独立接入，不改变实际玩法判定。
 
 回退：从同一 PR 分支运行 legacy 环境变量，或切回 main；不新增 PR、不覆盖原历史评测。
