@@ -37,3 +37,13 @@ Godot 4.7.2-stable（官方 ed1daf0bf）独立导入实际北仓 level/recipes�
 - Godot 4.7.2 ed1daf0bf 隔离实际完整旅舍 level/geometry 数据、真实新 helper 和原分配条件。72→71可见面板，71/71足迹接触真实板底，原面板中心至顶板底0.45m，72→1独立mesh以及72→1独立material，原面板外观参数不变；含空/不完整/远板和最近板合成对照、默认开关与旧档回退，367/367断言通过。测试脚本首轮有一处推断类型错误，显式类型后复跑无错误。只验证该 helper 和生产调用点差异；未启动完整旅舍或GPU渲染。命令：`godot --headless --path . res://tests/motel_ring_ceiling_fixture_contract.tscn`。
 
 下一轮优先独立其他地图或通用环境视觉预算、资源生命周期；避免仅因阶段数量而堆叠装饰。
+
+## P4 · 别墅室外植栽：从球体拼接到扎根叶片
+
+源提交 `f6d79af625339389eab2482ba6becff7231da8b7`。别墅已有大量成熟导入模型、真实材质和精细家具，不做全图强制替换。实际 `villa_exterior_builder` 读取10行室外家具（7个已包含土面和花槽的 planter、2 bench、1 table）；原 Outdoor kit 每个 planter 的叶形由12个缩放旋转的低模 SphereMesh 表示。选择这一确实可改善的纯装饰视觉入口，移除球体近似但保留原槽体、土面、带饰、位置与材质。
+
+- 新的 `materials/rooted_rosette.gd` 构建三个交错层级的15片曲面叶，叶根深入实际 Soil 顶面3mm，弯曲高度和宽度按原尺寸约束；轻量顶点色保留原 exterior leaf/leaf_light 配色，中央脊和过渡法线，不下载纹理、不用透明卡片、不增加灯/碰撞/每帧代码或修改全局随机数。单叶36三角形，每盒540三角形，单网格单不透明双面材质；全7个共用一个材质。开关 `CQB_VILLA_ROOTED_ROSETTES=0` 回到原12球体，原其他家具不改。
+- 实际 Godot 4.7.2 ed1daf0bf 隔离加载原完整 Outdoor/Kit/Art 源依赖及10个实际数据行，未运行完整别墅地图。两档10个家具/原花槽几何变换、101个原碰撞尺寸与变换一致。84→7叶片可见网格（-91.7%），实际叶片三角形6720→3780（-43.75%），7×15=105片曲面叶；15个根/纹理颜色数组/法线/原尺寸边界/固定 local seed 均检查。54/54断言通过。首轮重复网格对比发现测试把64位源高度先转为32位Vector3后再计算土面，改为按源数值计算（生产实现不变），完全重复。使用实际 CourtyardPlanter 旧/新 Godot 网格数组和色参数由 Blender CPU 做并排离线预览，确认曲面轮廓与根部接触；原成熟场景材质、Forward+ 光照、GPU/FPS仍未验收。
+- 运行：`godot --headless --path . res://tests/villa_rosette_contract.tscn`。仅局部装饰几何/资源对象/三角形证据，不将此推导为全地图实际 GPU draw call 或 FPS 提升。
+
+下一步：考虑可独立验证的通用环境资源预算或其他差异明确的视觉缺口，不扰动别墅成熟的导入资产或照明质量策略。
