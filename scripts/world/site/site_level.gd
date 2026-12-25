@@ -21,6 +21,7 @@ extends Node3D
 ## 数据里声明的连通（portals / stairs）本就是契约，用链接显式兑现，不赌烘焙运气；
 ## 开阔区域的移动仍走烘焙网格。
 
+const ScanProfile := preload("res://scripts/world/materials/site_scan_profile.gd")
 const SampleBuilder = preload("res://scripts/world/level_sample_builder.gd")
 
 var level_data: Dictionary = {}
@@ -70,10 +71,13 @@ func build(map_dir: String) -> Dictionary:
     builder.name = "Geometry"
     # P2 精品化：建筑面程序化 PBR 材质（噪点反照率/粗糙度），打破纯色白盒塑料感。
     # 色调沿用原配色口径，只补表面颗粒；glass 仍走 builder 默认透明材质。
-    builder.materials = SiteMaterials.building_set()
+    var scanned: bool = ScanProfile.enabled(map_key)
+    builder.materials = ScanProfile.building_set() if scanned else SiteMaterials.building_set()
     nav_region.add_child(builder)
     props_builder = SiteLevelProps.new()
     props_builder.name = "Props"
+    if scanned:
+        props_builder.materials = ScanProfile.prop_set(PropMaterials.default())
     nav_region.add_child(props_builder)
     add_child(nav_region)
     set_meta("nav_region", nav_region)
