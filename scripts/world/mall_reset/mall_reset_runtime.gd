@@ -6,6 +6,7 @@ const Builder = preload("res://scripts/world/mall_reset/site/site_builder.gd")
 const Dressing = preload("res://scripts/world/mall_reset/mall_reset_dressing.gd")
 const VisualProfile := preload("res://scripts/world/mall_reset/mall_visual_profile.gd")
 const FixtureLighting := preload("res://scripts/world/mall_reset/mall_fixture_lighting.gd")
+const Foliage := preload("res://scripts/world/mall_reset/mall_planter_foliage.gd")
 const Perf = preload("res://scripts/ui/perf_probe.gd")
 const Ui := preload("res://scripts/ui/ui_kit.gd")
 const NavigationGate = preload("res://scripts/world/level_sample_builder.gd")
@@ -22,6 +23,7 @@ const DATA := "res://data/levels/mall_reset/mall_reset."
 var _pbr_enabled := false
 var _fixture_enabled := false
 var _finish_v2_enabled := false
+var _rooted_foliage_enabled := false
 var level: Dictionary
 var geometry: Dictionary
 var nav: NavigationRegion3D
@@ -156,10 +158,13 @@ func _build() -> void:
     dressing.use_realistic_materials = _pbr_enabled
     _finish_v2_enabled = _pbr_enabled and FixtureLighting.enabled() and VisualProfile.finish_v2_enabled()
     dressing.use_finish_v2 = _finish_v2_enabled
+    _rooted_foliage_enabled = _finish_v2_enabled and dress_map and Foliage.enabled()
+    dressing.use_rooted_foliage = _rooted_foliage_enabled
     _fixture_enabled = _pbr_enabled and dress_map and FixtureLighting.enabled()
     dressing.use_local_fixtures = _fixture_enabled
     if _pbr_enabled: VisualProfile.install_structure(builder.materials,_finish_v2_enabled)
     stats.visual_profile = (VisualProfile.FINISH_V2 if _finish_v2_enabled else VisualProfile.VERSION) if _pbr_enabled else "legacy"
+    stats.foliage_profile = Foliage.VERSION if _rooted_foliage_enabled else "legacy-spheres"
     stats.structure = builder.build()
     builder.get_node("Doors").free()
     for row: Dictionary in geometry.doors:

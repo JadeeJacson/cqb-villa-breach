@@ -6,9 +6,13 @@ extends RefCounted
 const ROOT := "res://assets/environment/mall_reset/reused/"
 const VisualProfile := preload("res://scripts/world/mall_reset/mall_visual_profile.gd")
 const FixtureLighting := preload("res://scripts/world/mall_reset/mall_fixture_lighting.gd")
+const Foliage := preload("res://scripts/world/mall_reset/mall_planter_foliage.gd")
 var use_realistic_materials := false
 var use_local_fixtures := false
 var use_finish_v2 := false
+var use_rooted_foliage := false
+var planter_sources: Array[Dictionary] = []
+var planter_bounds_rejected := 0
 var materials: Dictionary = {}
 var scenes: Dictionary = {}
 var instances := 0
@@ -94,6 +98,10 @@ func model(parent: Node3D, key: String, at: Vector3, yaw: float = 0.0, solid: bo
     instance.position = at
     instance.rotation.y = yaw
     if solid: _mesh_collisions(instance)
+    if use_rooted_foliage and key in Foliage.KEYS:
+        var planter := Foliage.source(instance,key)
+        if not planter.is_empty(): planter_sources.append(planter)
+        else: planter_bounds_rejected += 1
     instances += 1
     real_instances += 1
     return instance
@@ -190,7 +198,11 @@ func build(root: Node3D, level: Dictionary) -> Dictionary:
     _identity(root,level,elevations)
     _finish_interiors(root,level,elevations)
     var batches := batch_primitives(root)
-    return {"compound_body_savings":compound_savings,"collision_shapes_preserved":true,"primitive_batches":batches,"instances":instances,"real_model_instances":real_instances,"collision_bodies":bodies-compound_savings,"primitive_meshes":meshes}
+    var counts := {"compound_body_savings":compound_savings,"collision_shapes_preserved":true,"primitive_batches":batches,"instances":instances,"real_model_instances":real_instances,"collision_bodies":bodies-compound_savings,"primitive_meshes":meshes}
+    if use_rooted_foliage:
+        counts.rooted_foliage = Foliage.install(root,planter_sources)
+        counts.rooted_foliage.rejected_bounds = planter_bounds_rejected
+    return counts
 
 # --- Corner shops -----------------------------------------------------------
 # Outer wall (x edge) carries the single service/core door at dz=-0.7; the
@@ -756,20 +768,21 @@ func _finish_interiors(root: Node3D, level: Dictionary, elevations: Dictionary) 
             if not use_finish_v2:
                 for dx in [-9.0,-6.0,-3.0,0.0,3.0,6.0,9.0]:
                     box(detail,Vector3(.10,.20,4.8),Vector3(x+dx,y+3.10,z),"wood_light",false)
-            for dx in [-8.0,8.0]:
-                for leaf in 5:
-                    var foliage := MeshInstance3D.new()
-                    var mesh := SphereMesh.new()
-                    mesh.radius = .29
-                    mesh.height = .75
-                    mesh.radial_segments = 6
-                    mesh.rings = 3
-                    foliage.mesh = mesh
-                    foliage.material_override = material("identity_2f")
-                    detail.add_child(foliage)
-                    foliage.position = Vector3(x+dx+(leaf-2)*.24,y+1.64,z+1.65)
-                    foliage.rotation.z = (leaf-2)*.17
-                    meshes += 1
+            if not use_rooted_foliage:
+                for dx in [-8.0,8.0]:
+                    for leaf in 5:
+                        var foliage := MeshInstance3D.new()
+                        var mesh := SphereMesh.new()
+                        mesh.radius = .29
+                        mesh.height = .75
+                        mesh.radial_segments = 6
+                        mesh.rings = 3
+                        foliage.mesh = mesh
+                        foliage.material_override = material("identity_2f")
+                        detail.add_child(foliage)
+                        foliage.position = Vector3(x+dx+(leaf-2)*.24,y+1.64,z+1.65)
+                        foliage.rotation.z = (leaf-2)*.17
+                        meshes += 1
             if not use_finish_v2:
                 for i in 2:
                     var ad := sign_at(detail,ads[id][i],Vector3(x+(6.0 if i==1 else -6.0),y+1.9,z-4.93 if id=="gallery_n" else z+4.93))
