@@ -138,10 +138,24 @@ python tools/mall_visual_bench/run.py --order m2,m4
 
 Godot 4.7.2 实际 level/geometry、SiteBuilder/SiteDoor 和全部 24 个扫描纹理（manifest SHA-256 一致）隔离测试：`MALL_COMMERCIAL_WALL_CONTRACT checks=561 failures=0`，验证合成正反例、重叠区间去重、后勤/栏杆/过梁排除，及实际每段网格材质、面 mask 和楼层标高、结构/碰撞变换与 AABB 不变。初次查找原始 ID 含点的节点失败：Godot 将节点名的点归一为下划线（原有行为），测试改按真实节点名查询并显式失败处理；复跑发现历史墙面默认 uniform 读取为 null，改为明确设置零 mask 后全绿。M1 79/79、相机契约 19/19、Python 15/15，headless 真实跑分仍拒绝。用实际扫描图对颜色分带做了离线 albedo 检查，不是原生着色器光照截图；未冒称完整私有工程的 Forward+ GPU 编译、视觉或帧率通过。
 
+## M7 · 静态箱体空间批处理（集中验收候选）
+
+之前原生首轮三个固定机位约 1,961–4,554 个 draw calls。现有 Dressing 将同材质、同空间格但不同箱体尺寸的家具拆成独立 MultiMesh。M7 仅对兼容的默认静态 BoxMesh 使用共享单位立方体和实例尺寸缩放，保留原 16m × 4.2m × 16m 空间分组；不合并楼层或导入的 GLTF、不改非箱体网格。
+
+- 仅接受默认无细分、正尺寸、无原缩放/剪切、默认可见与投影状态、无透明/各向异性/高度图/UV2 等特殊材质的箱体。允许当前已知世界三平面 PBR 贴图通道或无贴图纯色；局部 UV、新材质纹理通道等回退到原精确尺寸批次。
+- Godot 4.7.2 官方源码 [material.cpp](https://github.com/godotengine/godot/blob/4.7.2-stable/scene/resources/material.cpp#L1356-L1406) 说明世界三平面取样以 MODEL_MATRIX 转至世界坐标，TBN 由世界方向生成；[Forward+ 源码](https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl#L339-L350) 使用实例模型基矩阵，随后归一化 TBN。仅对轴向箱体与正尺寸缩放验证世界面法线方向与每个角点一致；不把这个推导推广到任意网格。实际 GPU 着色仍待集中检查。
+- 实际四层 level + retail catalog 的真实 Dressing 生产路径，24 个扫描纹理 SHA256 一致；无关私有 GLTF 和字体由隔离夹具替换，不代表完整游戏。旧精确尺寸分组 **529→314（−40.6%）**，1,758 个箱体与 21,096 个三角形不变，1,223 个原程序构件碰撞形状及世界变换保持一致。每个箱体八角点、世界 AABB、三轴面法线、同格同材质、原始实例集合逐项检查；M5 植槽 GLTF 包围盒、真实导入物件和整体地图不计入这些数值。
+- 检查 `MALL_UNIT_BOX_CONTRACT checks=20 failures=0`，M1 回归 79/79（旧零售样本分组仍为 39/39），Python 原生工具 16/16；headless 真实跑分拒绝退出 2。headless 渲染器不能读取真实 GPU MultiMesh buffer，因此这里验证 CPU 计划和实际创建的批次数/实例数，不声称实测 draw calls 或 FPS。较大批次可能降低裁剪粒度，实际三机位还需要看墙钟 p95/p99 和可见 primitives，而不仅看组数。无额外几何、灯、材质或碰撞。
+- `CQB_MALL_UNIT_BOX_BATCHES=0` 回退 M6。M7 是默认 PR 候选，基准工具显式隔离所有历史档次。现在不再逐阶段请用户复测；方便时一次集中检查 M2（首轮实测基线）与 M7（累计改造），或需要隔离批处理影响时比较 M6/M7：
+```powershell
+python tools/mall_visual_bench/run.py --order m2,m7
+```
+此命令供后续一次验收，不要求立刻运行。验收先判断黑色吊顶、悬空杂物、花槽接触和墙面观感，再对照每机位帧时间/渲染计数，必要时只在出现异常时做 M6/M7 隔离。其余地图暂不盲目复制未验证的方案。
+
 ## 后续阶段（持续在同一 PR）
 
 1. M2 先实施 1F 北廊/南廊、入口与四角店局部灯具（上述候选）；中庭保留原补光，其他楼层暂未改。根据真实画面及性能确认是否扩大覆盖。
-2. M3 首轮已取得真实原生三组结果；M4–M6 按实际画面清理与丰富，用户要求不逐轮复测，继续独立工程/视觉检查，待集中验收。
+2. M3 首轮已取得真实原生三组结果；M4–M7 按实际画面清理、丰富及静态批处理优化，用户要求不逐轮复测，已完成本批独立检查，待方便时集中验收。
 3. 商场效果成熟后才逐图推广到用户其他地图；复用材质库，不为每图重复 24 张贴图。先保证材质、照明、结构美术可信，角色动画/物理表现使用实验室已验证候选独立接入，不改变实际玩法判定。
 
 回退：从同一 PR 分支运行 legacy 环境变量，或切回 main；不新增 PR、不覆盖原历史评测。

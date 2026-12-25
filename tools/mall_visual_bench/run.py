@@ -17,7 +17,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 SCENE = "res://tests/mall_reset/visual_bench.tscn"
 DEFAULT_GODOT = Path(r"F:\Dev\Projects\game-lab\engines\godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe")
-ARMS = ("legacy", "m1", "m2", "m4", "m5", "m6")
+ARMS = ("legacy", "m1", "m2", "m4", "m5", "m6", "m7")
 VIEWS = ("1f.gallery_n", "1f.lobby", "1f.shop_es")
 COLUMNS = ("frame_wall_ms", "process_monitor_ms", "physics_monitor_ms", "draw_calls", "primitives", "rendered_objects")
 ERROR = re.compile(r"(?m)^\s*(?:SCRIPT ERROR:|ERROR:|Parse Error:|MALL_VISUAL_BENCH_FAILED)")
@@ -67,13 +67,17 @@ def validate_result(report: dict, arm: str, folder: Path, user_root: Path,
             "resolution scale or frame cap differs")
     actual_user = Path(report["user_dir"]).resolve()
     require(actual_user.is_relative_to(user_root.resolve()), "user:// not isolated")
-    require(report.get("visual_profile") == ("legacy" if arm == "legacy" else "mall-pbr-v2" if arm in ("m4", "m5", "m6") else "mall-pbr-v1"), "wrong runtime visual profile")
-    require(report.get("lights", {}).get("omni") == (41 if arm in ("m2", "m4", "m5", "m6") else 44) and
-            report.get("lights", {}).get("spot") == (7 if arm in ("m2", "m4", "m5", "m6") else 0), "wrong runtime light count")
-    require(report.get("fittings", {}).get("rooms", 0) == (7 if arm in ("m2", "m4", "m5", "m6") else 0), "wrong runtime fitting count")
-    require(report.get("foliage_profile") == ("mall-rooted-foliage-v1" if arm in ("m5", "m6") else "legacy-spheres") and (report.get("greenery", {}).get("pots", 0) > 0 if arm in ("m5", "m6") else not report.get("greenery")), "wrong foliage profile")
+    require(report.get("visual_profile") == ("legacy" if arm == "legacy" else "mall-pbr-v2" if arm in ("m4", "m5", "m6", "m7") else "mall-pbr-v1"), "wrong runtime visual profile")
+    require(report.get("lights", {}).get("omni") == (41 if arm in ("m2", "m4", "m5", "m6", "m7") else 44) and
+            report.get("lights", {}).get("spot") == (7 if arm in ("m2", "m4", "m5", "m6", "m7") else 0), "wrong runtime light count")
+    require(report.get("fittings", {}).get("rooms", 0) == (7 if arm in ("m2", "m4", "m5", "m6", "m7") else 0), "wrong runtime fitting count")
+    require(report.get("foliage_profile") == ("mall-rooted-foliage-v1" if arm in ("m5", "m6", "m7") else "legacy-spheres") and (report.get("greenery", {}).get("pots", 0) > 0 if arm in ("m5", "m6", "m7") else not report.get("greenery")), "wrong foliage profile")
     commercial = report.get("commercial_walls", {})
-    require((commercial.get("profile") == "mall-commercial-walls-v1" and commercial.get("walls", 0) > 0) if arm == "m6" else not commercial, "wrong commercial wall profile")
+    require((commercial.get("profile") == "mall-commercial-walls-v1" and commercial.get("walls", 0) > 0) if arm in ("m6", "m7") else not commercial, "wrong commercial wall profile")
+    batches = report.get("unit_box_batches", {})
+    require((batches.get("profile") == "mall-unit-box-batches-v1" and
+             batches.get("exact_size_groups", 0) > batches.get("groups", 0) > 0 and
+             batches.get("unit_instances", 0) > 0) if arm == "m7" else not batches, "wrong static box batching profile")
     require(report.get("columns") == list(COLUMNS) and report.get("gpu_frame_ms") is None, "wrong sample schema")
     require(report.get("warmup_s") == warmup and report.get("sample_s") == sample, "wrong timing settings")
     views = report.get("views", [])
@@ -141,9 +145,10 @@ def child_env(user_root: Path, arm: str | None = None) -> dict[str, str]:
     if arm is not None:
         env["CQB_MALL_LEGACY_LOOK"] = "1" if arm == "legacy" else "0"
         env["CQB_MALL_M1_LIGHTING"] = "1" if arm == "m1" else "0"
-        env["CQB_MALL_FINISH_V2"] = "1" if arm in ("m4", "m5", "m6") else "0"
-        env["CQB_MALL_ROOTED_FOLIAGE"] = "1" if arm in ("m5", "m6") else "0"
-        env["CQB_MALL_COMMERCIAL_WALLS"] = "1" if arm == "m6" else "0"
+        env["CQB_MALL_FINISH_V2"] = "1" if arm in ("m4", "m5", "m6", "m7") else "0"
+        env["CQB_MALL_ROOTED_FOLIAGE"] = "1" if arm in ("m5", "m6", "m7") else "0"
+        env["CQB_MALL_COMMERCIAL_WALLS"] = "1" if arm in ("m6", "m7") else "0"
+        env["CQB_MALL_UNIT_BOX_BATCHES"] = "1" if arm == "m7" else "0"
     return env
 
 
@@ -172,7 +177,7 @@ def main() -> int:
     parser.add_argument("--height", type=int, default=720)
     parser.add_argument("--warmup", type=float, default=8.0)
     parser.add_argument("--sample", type=float, default=12.0)
-    parser.add_argument("--order", default="legacy,m1,m2", help="two to six distinct arms from legacy,m1,m2,m4,m5,m6 (e.g. m5,m6; reverse to check order bias)")
+    parser.add_argument("--order", default="legacy,m1,m2", help="two to seven distinct arms from legacy,m1,m2,m4,m5,m6,m7 (e.g. m2,m7; reverse to check order bias)")
     parser.add_argument("--gpu-index", type=int, default=None, help="optional Godot device index")
     parser.add_argument("--skip-import", action="store_true", help="only if this checkout was already imported with Godot 4.7.2")
     args = parser.parse_args()

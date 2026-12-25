@@ -151,14 +151,27 @@ class OutputContract(unittest.TestCase):
         with self.assertRaises(ValueError):
             run.validate_result(report,"m6",self.folder,self.user,self.size,2,5)
 
+    def test_m7_batch_profile_is_distinct(self):
+        report=copy.deepcopy(self.report)
+        report.update(arm="m7",visual_profile="mall-pbr-v2",foliage_profile="mall-rooted-foliage-v1",greenery={"pots":24},commercial_walls={"profile":"mall-commercial-walls-v1","walls":60},unit_box_batches={"profile":"mall-unit-box-batches-v1","exact_size_groups":529,"groups":314,"unit_instances":1758})
+        run.validate_result(report,"m7",self.folder,self.user,self.size,2,5)
+        report["arm"]="m6"
+        with self.assertRaises(ValueError):
+            run.validate_result(report,"m6",self.folder,self.user,self.size,2,5)
+        report["arm"]="m7"
+        report["unit_box_batches"]["groups"]=529
+        with self.assertRaises(ValueError):
+            run.validate_result(report,"m7",self.folder,self.user,self.size,2,5)
+
     def test_profile_env_does_not_inherit_conflicting_switches(self):
-        for arm,legacy,m1,finish,foliage,wall in [("legacy","1","0","0","0","0"),("m1","0","1","0","0","0"),("m2","0","0","0","0","0"),("m4","0","0","1","0","0"),("m5","0","0","1","1","0"),("m6","0","0","1","1","1")]:
+        for arm,legacy,m1,finish,foliage,wall in [("legacy","1","0","0","0","0"),("m1","0","1","0","0","0"),("m2","0","0","0","0","0"),("m4","0","0","1","0","0"),("m5","0","0","1","1","0"),("m6","0","0","1","1","1"),("m7","0","0","1","1","1")]:
             env=run.child_env(self.user,arm)
             self.assertEqual(env["CQB_MALL_LEGACY_LOOK"],legacy)
             self.assertEqual(env["CQB_MALL_M1_LIGHTING"],m1)
             self.assertEqual(env["CQB_MALL_FINISH_V2"],finish)
             self.assertEqual(env["CQB_MALL_ROOTED_FOLIAGE"],foliage)
             self.assertEqual(env["CQB_MALL_COMMERCIAL_WALLS"],wall)
+            self.assertEqual(env["CQB_MALL_UNIT_BOX_BATCHES"],"1" if arm=="m7" else "0")
             self.assertTrue(Path(env["APPDATA"]).is_relative_to(self.user))
             self.assertTrue(Path(env["XDG_DATA_HOME"]).is_relative_to(self.user))
 

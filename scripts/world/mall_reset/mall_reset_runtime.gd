@@ -161,6 +161,7 @@ func _build() -> void:
     dressing.use_finish_v2 = _finish_v2_enabled
     _rooted_foliage_enabled = _finish_v2_enabled and dress_map and Foliage.enabled()
     dressing.use_rooted_foliage = _rooted_foliage_enabled
+    dressing.use_unit_box_batches = _rooted_foliage_enabled and CommercialWalls.enabled() and Dressing.unit_box_batches_enabled()
     _fixture_enabled = _pbr_enabled and dress_map and FixtureLighting.enabled()
     dressing.use_local_fixtures = _fixture_enabled
     if _pbr_enabled: VisualProfile.install_structure(builder.materials,_finish_v2_enabled)
