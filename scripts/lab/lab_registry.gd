@@ -8,8 +8,20 @@ const TIER_ORDER := [TIER_INTEGRATION, TIER_WHITEBOX, TIER_ARCHIVE]
 const TIER_TITLES := {TIER_INTEGRATION: "接入样板", TIER_WHITEBOX: "独立实验", TIER_ARCHIVE: "历史对照"}
 const TIER_NOTES := {TIER_INTEGRATION: "隔离样板不代表正式任务完成。", TIER_WHITEBOX: "独立窗口观察。", TIER_ARCHIVE: "保留原入口与回归引用。"}
 const CATEGORIES := {"featured": "推荐", "weapons": "武器", "character": "人物", "maps": "地图", "systems": "表现 / 回放", "archive": "历史"}
-const FEATURED_ORDER := ["ar_fps_actions", "cs01_fps_actions", "m870_fps_arms", "weapon_roster", "depot_reset_mission", "locomotion_m3"]
+const FEATURED_ORDER := ["open_effects_lab", "ar_fps_actions", "cs01_fps_actions", "m870_fps_arms", "weapon_roster", "depot_reset_mission", "locomotion_m3"]
 const ENTRIES := [
+    {
+        "id": "open_effects_lab",
+        "tier": "whitebox",
+        "group": "开源技术实验",
+        "title": "Open Effects · 综合效果实验版",
+        "scene": "res://scenes/labs/open_effects_lab.tscn",
+        "note": "独立光照/镜面/材质/道具对照场；准备脚本可接入主动布娃娃、Motion Matching 和手臂动作观察。不替换正式角色。",
+        "category": "systems",
+        "status": "实验 / WIP",
+        "source_only": true,
+        "featured": true
+    },
     {
         "id": "locomotion_m3",
         "tier": "integration",
@@ -540,3 +552,4 @@ static func browse(category: String, query: String = "") -> Array:
     if category == "featured" and needle.is_empty():
         found.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return FEATURED_ORDER.find(a["id"]) < FEATURED_ORDER.find(b["id"]))
     return found
+

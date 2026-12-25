@@ -1,0 +1,576 @@
+{
+  "ragdoll": {
+    "repository": "DanilKhmyrov/godot-active-ragdoll",
+    "commit": "09c62fdcc74f4706cad5a7a2a6d66fec1e53e99e",
+    "files": [
+      {
+        "path": "LICENSE",
+        "blob": "c66a9c56d535263c2b0ecbc216a9874c544eda37",
+        "destination": "ragdoll/LICENSE"
+      },
+      {
+        "path": "addons/active_ragdoll/LICENSE",
+        "blob": "c66a9c56d535263c2b0ecbc216a9874c544eda37",
+        "destination": "ragdoll/addons/active_ragdoll/LICENSE"
+      },
+      {
+        "path": "addons/active_ragdoll/active_ragdoll.gd",
+        "blob": "95bd414f04834f3be4f33858a7db711933f709fb",
+        "destination": "ragdoll/addons/active_ragdoll/active_ragdoll.gd"
+      },
+      {
+        "path": "addons/active_ragdoll/active_ragdoll.gd.uid",
+        "blob": "17c548bf5a09628efe88d7c799ef013fece18ee6",
+        "destination": "ragdoll/addons/active_ragdoll/active_ragdoll.gd.uid"
+      },
+      {
+        "path": "addons/active_ragdoll/bone_length_guard.gd",
+        "blob": "3ffbfe5e91929de69839133e3ae86b0d890b1196",
+        "destination": "ragdoll/addons/active_ragdoll/bone_length_guard.gd"
+      },
+      {
+        "path": "addons/active_ragdoll/bone_length_guard.gd.uid",
+        "blob": "3e5c761d1b3d4961fcf7aab2e12f189314708238",
+        "destination": "ragdoll/addons/active_ragdoll/bone_length_guard.gd.uid"
+      },
+      {
+        "path": "addons/active_ragdoll/crawl_modifier.gd",
+        "blob": "210df64a96dd49e0d897123c12bd005491041bba",
+        "destination": "ragdoll/addons/active_ragdoll/crawl_modifier.gd"
+      },
+      {
+        "path": "addons/active_ragdoll/crawl_modifier.gd.uid",
+        "blob": "933e8f77007f6760906e545f4e74721726a30e3b",
+        "destination": "ragdoll/addons/active_ragdoll/crawl_modifier.gd.uid"
+      },
+      {
+        "path": "addons/active_ragdoll/lean_modifier.gd",
+        "blob": "7b5bfff6abf1228f56f6980ddbb0f87414d3be5c",
+        "destination": "ragdoll/addons/active_ragdoll/lean_modifier.gd"
+      },
+      {
+        "path": "addons/active_ragdoll/lean_modifier.gd.uid",
+        "blob": "ddf4fbf2fa8f70da52e7260eed75ebd2207dcfca",
+        "destination": "ragdoll/addons/active_ragdoll/lean_modifier.gd.uid"
+      },
+      {
+        "path": "addons/active_ragdoll/plugin.cfg",
+        "blob": "b4dd6230427cc6956602c1d688ee276dbf9c09cd",
+        "destination": "ragdoll/addons/active_ragdoll/plugin.cfg"
+      },
+      {
+        "path": "addons/active_ragdoll/plugin.gd",
+        "blob": "4d11859eb0ea272a242dbfe743fdfc400e60a34f",
+        "destination": "ragdoll/addons/active_ragdoll/plugin.gd"
+      },
+      {
+        "path": "addons/active_ragdoll/plugin.gd.uid",
+        "blob": "ed34e8172ca9523800c493f108ad3587173f71f2",
+        "destination": "ragdoll/addons/active_ragdoll/plugin.gd.uid"
+      },
+      {
+        "path": "addons/active_ragdoll/ragdoll_builder.gd",
+        "blob": "be672b4300874d0a6b6ba393627d3f96ed06c4aa",
+        "destination": "ragdoll/addons/active_ragdoll/ragdoll_builder.gd"
+      },
+      {
+        "path": "addons/active_ragdoll/ragdoll_builder.gd.uid",
+        "blob": "2cf31afb73d95a32976138025752105c45f9fae6",
+        "destination": "ragdoll/addons/active_ragdoll/ragdoll_builder.gd.uid"
+      },
+      {
+        "path": "addons/active_ragdoll/ragdoll_profile.gd",
+        "blob": "7af3e1cc5220b1acfa09d7aea026b946b4e2a876",
+        "destination": "ragdoll/addons/active_ragdoll/ragdoll_profile.gd"
+      },
+      {
+        "path": "addons/active_ragdoll/ragdoll_profile.gd.uid",
+        "blob": "bf5a0f0260a8df2fcca6e69b2e0b02d3c3608b5a",
+        "destination": "ragdoll/addons/active_ragdoll/ragdoll_profile.gd.uid"
+      },
+      {
+        "path": "addons/active_ragdoll/target_pose_modifier.gd",
+        "blob": "c0e4bf1ba22425394e2dd2b0d64fe8dd58825988",
+        "destination": "ragdoll/addons/active_ragdoll/target_pose_modifier.gd"
+      },
+      {
+        "path": "addons/active_ragdoll/target_pose_modifier.gd.uid",
+        "blob": "ec7e649bb8b21ce67847d6a3c95b5adc6719737e",
+        "destination": "ragdoll/addons/active_ragdoll/target_pose_modifier.gd.uid"
+      },
+      {
+        "path": "demo/character.gd",
+        "blob": "a5a47ff851ca9a2a542207baa11b26b2c8b539f2",
+        "destination": "ragdoll/demo/character.gd"
+      },
+      {
+        "path": "demo/character.gd.uid",
+        "blob": "19469dcefb12ce0fcc54d9c4016f6880976109fc",
+        "destination": "ragdoll/demo/character.gd.uid"
+      },
+      {
+        "path": "demo/character.tscn",
+        "blob": "641fe282b3649bf6420ea8ec8c85ef9ec0cdf423",
+        "destination": "ragdoll/demo/character.tscn"
+      },
+      {
+        "path": "demo/crate.gd",
+        "blob": "d4c13b335b6702910617e14728faceae04cc93ad",
+        "destination": "ragdoll/demo/crate.gd"
+      },
+      {
+        "path": "demo/crate.gd.uid",
+        "blob": "e4108888a06d82195ed36db9923998a003506180",
+        "destination": "ragdoll/demo/crate.gd.uid"
+      },
+      {
+        "path": "demo/demo.gd",
+        "blob": "a1ab34b339da02712fb7dbae78868a2f2846e5c7",
+        "destination": "ragdoll/demo/demo.gd"
+      },
+      {
+        "path": "demo/demo.gd.uid",
+        "blob": "c4906aeadfb8ae869efcff91276789c329adc24c",
+        "destination": "ragdoll/demo/demo.gd.uid"
+      },
+      {
+        "path": "demo/demo.tscn",
+        "blob": "f08ba663acd67676eabf8d647b86803deaa865fb",
+        "destination": "ragdoll/demo/demo.tscn"
+      },
+      {
+        "path": "demo/getup_front.gd",
+        "blob": "58f9128cc6218f9b724f47ae9e0d44a27bbb1092",
+        "destination": "ragdoll/demo/getup_front.gd"
+      },
+      {
+        "path": "demo/getup_front.gd.uid",
+        "blob": "b45e13d90e23915874a5ea997c95064dc81d3b43",
+        "destination": "ragdoll/demo/getup_front.gd.uid"
+      },
+      {
+        "path": "demo/grid.gdshader",
+        "blob": "06b8c3734b2fd70a069b1a20f113b1450c2844b6",
+        "destination": "ragdoll/demo/grid.gdshader"
+      },
+      {
+        "path": "demo/grid.gdshader.uid",
+        "blob": "85cf3e59ac9de2d83c5b0df6267f7a4937f1c6ef",
+        "destination": "ragdoll/demo/grid.gdshader.uid"
+      },
+      {
+        "path": "demo/mannequin/LICENSE-UAL2.txt",
+        "blob": "43cf8d1c2253acecdef0f2a42817ff0b150ab5bd",
+        "destination": "ragdoll/demo/mannequin/LICENSE-UAL2.txt"
+      },
+      {
+        "path": "demo/mannequin/LICENSE.txt",
+        "blob": "07cc9a8bbd7155e313e56ae8b8f2eed0aa81ac5a",
+        "destination": "ragdoll/demo/mannequin/LICENSE.txt"
+      },
+      {
+        "path": "demo/mannequin/getup.glb",
+        "blob": "d1789fdf9131083154f40422d99281c3341e4dc5",
+        "destination": "ragdoll/demo/mannequin/getup.glb"
+      },
+      {
+        "path": "demo/mannequin/getup.glb.import",
+        "blob": "a7b3d1065ec6e1f0e8b67bb4fc28c6cd05dc0690",
+        "destination": "ragdoll/demo/mannequin/getup.glb.import"
+      },
+      {
+        "path": "demo/mannequin/getup_bonemap.tres",
+        "blob": "b350639b2b6d137f2be0c54869765af82c14ff8f",
+        "destination": "ragdoll/demo/mannequin/getup_bonemap.tres"
+      },
+      {
+        "path": "demo/mannequin/mannequin.glb",
+        "blob": "8ce67624ba3bb4d2ca20a4ac188fe38ceaaab97e",
+        "destination": "ragdoll/demo/mannequin/mannequin.glb"
+      },
+      {
+        "path": "demo/mannequin/mannequin.glb.import",
+        "blob": "ebd94206fb99f229dcfabdbef86e431300d9f3f2",
+        "destination": "ragdoll/demo/mannequin/mannequin.glb.import"
+      },
+      {
+        "path": "demo/mannequin/mannequin_bonemap.tres",
+        "blob": "8f9b6d6624c7e5eec18d710accd82c66d31a7864",
+        "destination": "ragdoll/demo/mannequin/mannequin_bonemap.tres"
+      },
+      {
+        "path": "project.godot",
+        "blob": "e76a43f0132645e51910357c915d05630e33edd2",
+        "destination": "ragdoll/project.godot"
+      }
+    ]
+  },
+  "motion": {
+    "repository": "ItsAshn/godot-motion-matching",
+    "commit": "4caa8cd5a7d3ebedc2605b92b284a16c519a4c7a",
+    "files": [
+      {
+        "path": "LICENSE",
+        "blob": "5b0c4eaa7b50586708175f8787bac6e20af06523",
+        "destination": "motion/LICENSE"
+      },
+      {
+        "path": "addons/motion_matching/LICENSE",
+        "blob": "5b0c4eaa7b50586708175f8787bac6e20af06523",
+        "destination": "motion/addons/motion_matching/LICENSE"
+      },
+      {
+        "path": "addons/motion_matching/core/mm_ik.gd",
+        "blob": "a2f57bb286eeb948b0dfbd6de80098ba97f65092",
+        "destination": "motion/addons/motion_matching/core/mm_ik.gd"
+      },
+      {
+        "path": "addons/motion_matching/core/mm_ik.gd.uid",
+        "blob": "d7fe841eea5662aa4b54fb113f9692f5c5a1f4cc",
+        "destination": "motion/addons/motion_matching/core/mm_ik.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/core/mm_math.gd",
+        "blob": "1ff083392c9a7f3b376e0c4eedfae072b65ad3fb",
+        "destination": "motion/addons/motion_matching/core/mm_math.gd"
+      },
+      {
+        "path": "addons/motion_matching/core/mm_math.gd.uid",
+        "blob": "f4e58ddf9f699451c68c94252a42421023b4b114",
+        "destination": "motion/addons/motion_matching/core/mm_math.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/core/mm_pose_sampler.gd",
+        "blob": "87308a4abe4b0ac445911894435b7a0b06f9e5b3",
+        "destination": "motion/addons/motion_matching/core/mm_pose_sampler.gd"
+      },
+      {
+        "path": "addons/motion_matching/core/mm_pose_sampler.gd.uid",
+        "blob": "cec52f7658e4429db3d460c80eab22e8fbb2fe44",
+        "destination": "motion/addons/motion_matching/core/mm_pose_sampler.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/core/mm_setup.gd",
+        "blob": "649589a8dd35beadebd4985440975416ebe0dd93",
+        "destination": "motion/addons/motion_matching/core/mm_setup.gd"
+      },
+      {
+        "path": "addons/motion_matching/core/mm_setup.gd.uid",
+        "blob": "bd761e33c4a0639b849bbf9d0243cdab3258c70d",
+        "destination": "motion/addons/motion_matching/core/mm_setup.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/core/mm_skeleton_utils.gd",
+        "blob": "996b82398b195818406edf8955c755b75d937905",
+        "destination": "motion/addons/motion_matching/core/mm_skeleton_utils.gd"
+      },
+      {
+        "path": "addons/motion_matching/core/mm_skeleton_utils.gd.uid",
+        "blob": "adfc498d891e39322c9400cb5803c5f7b9632d45",
+        "destination": "motion/addons/motion_matching/core/mm_skeleton_utils.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/editor/mm_inspector_plugin.gd",
+        "blob": "21dd9ab14e684ff6c0c6510d67614f97ce799165",
+        "destination": "motion/addons/motion_matching/editor/mm_inspector_plugin.gd"
+      },
+      {
+        "path": "addons/motion_matching/editor/mm_inspector_plugin.gd.uid",
+        "blob": "6eabfb83fc5196bca931443fa8b37b09f86bcebc",
+        "destination": "motion/addons/motion_matching/editor/mm_inspector_plugin.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/editor/mm_setup_tool.gd",
+        "blob": "c99a7a6ac7df7a251b2e53aad61e81f3f9c4d9f0",
+        "destination": "motion/addons/motion_matching/editor/mm_setup_tool.gd"
+      },
+      {
+        "path": "addons/motion_matching/editor/mm_setup_tool.gd.uid",
+        "blob": "f09b747a92e763a31c75c2749b8003a27fd59be0",
+        "destination": "motion/addons/motion_matching/editor/mm_setup_tool.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_clip.svg",
+        "blob": "6147d09859805cc4e445581e8153077b8c088f97",
+        "destination": "motion/addons/motion_matching/icons/mm_clip.svg"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_clip.svg.import",
+        "blob": "af147efbfc242388a54ea1494a1a2a315f52e023",
+        "destination": "motion/addons/motion_matching/icons/mm_clip.svg.import"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_controller.svg",
+        "blob": "2775b42b1e4322ac993d70e11e030ca97c008e46",
+        "destination": "motion/addons/motion_matching/icons/mm_controller.svg"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_controller.svg.import",
+        "blob": "9902233a45092be4cb5086b3d1ae4d178ac9ee11",
+        "destination": "motion/addons/motion_matching/icons/mm_controller.svg.import"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_database.svg",
+        "blob": "b99da28045da017818cfdcc7397236ae205bf83e",
+        "destination": "motion/addons/motion_matching/icons/mm_database.svg"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_database.svg.import",
+        "blob": "4b75be2a0732c7d5811a718624d36481cafba0a2",
+        "destination": "motion/addons/motion_matching/icons/mm_database.svg.import"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_debug.svg",
+        "blob": "6e39c452b47c06389ec4e1418c8d5c3d0cd642df",
+        "destination": "motion/addons/motion_matching/icons/mm_debug.svg"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_debug.svg.import",
+        "blob": "3e5bbd5c6994a855d542199dca9f32159906499e",
+        "destination": "motion/addons/motion_matching/icons/mm_debug.svg.import"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_foot_ik.svg",
+        "blob": "d06594c93b53e3612e815e95917ef09c57fd1555",
+        "destination": "motion/addons/motion_matching/icons/mm_foot_ik.svg"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_foot_ik.svg.import",
+        "blob": "90d589ec24abb366c104fcc9fbb4439cd5bb335b",
+        "destination": "motion/addons/motion_matching/icons/mm_foot_ik.svg.import"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_hand_ik.svg",
+        "blob": "c7a87d35545d495788e3b6aa75501248304ec19b",
+        "destination": "motion/addons/motion_matching/icons/mm_hand_ik.svg"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_hand_ik.svg.import",
+        "blob": "33eff9fc76573f6482e74b0ba450cff7c3cd9f3f",
+        "destination": "motion/addons/motion_matching/icons/mm_hand_ik.svg.import"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_schema.svg",
+        "blob": "2dcf0ed53efa0fa745470943e96060d89ff50941",
+        "destination": "motion/addons/motion_matching/icons/mm_schema.svg"
+      },
+      {
+        "path": "addons/motion_matching/icons/mm_schema.svg.import",
+        "blob": "37265c94020f791d023a7db62080ae43032f4ab4",
+        "destination": "motion/addons/motion_matching/icons/mm_schema.svg.import"
+      },
+      {
+        "path": "addons/motion_matching/icons/motion_matcher.svg",
+        "blob": "291c6b009f4b6c176f2c6900abc62adde3c8f9a1",
+        "destination": "motion/addons/motion_matching/icons/motion_matcher.svg"
+      },
+      {
+        "path": "addons/motion_matching/icons/motion_matcher.svg.import",
+        "blob": "4db20725b2604dbe9964774d9d277e68d29be4e6",
+        "destination": "motion/addons/motion_matching/icons/motion_matcher.svg.import"
+      },
+      {
+        "path": "addons/motion_matching/nodes/mm_character_controller.gd",
+        "blob": "9101dfc6d54ff4a1199d8dec84c0ce7a4bb7cc06",
+        "destination": "motion/addons/motion_matching/nodes/mm_character_controller.gd"
+      },
+      {
+        "path": "addons/motion_matching/nodes/mm_character_controller.gd.uid",
+        "blob": "dc7ff4afcfb3ae34a23880e0a2576277e2011c3d",
+        "destination": "motion/addons/motion_matching/nodes/mm_character_controller.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/nodes/mm_debug_draw.gd",
+        "blob": "dd2e4049777a7b5174a0d7b79ca3c92b24c1beaa",
+        "destination": "motion/addons/motion_matching/nodes/mm_debug_draw.gd"
+      },
+      {
+        "path": "addons/motion_matching/nodes/mm_debug_draw.gd.uid",
+        "blob": "80c57f216a589bfa3e026e70f5a75291ca0cd1f9",
+        "destination": "motion/addons/motion_matching/nodes/mm_debug_draw.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/nodes/mm_foot_ik.gd",
+        "blob": "37ca2984306c345cf4729c21198c455a86a7a792",
+        "destination": "motion/addons/motion_matching/nodes/mm_foot_ik.gd"
+      },
+      {
+        "path": "addons/motion_matching/nodes/mm_foot_ik.gd.uid",
+        "blob": "5476734204175c176c2afd8901091114f8470f32",
+        "destination": "motion/addons/motion_matching/nodes/mm_foot_ik.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/nodes/mm_hand_ik.gd",
+        "blob": "5b8cc5d9143af3188cd461b041fad60e635fe7b4",
+        "destination": "motion/addons/motion_matching/nodes/mm_hand_ik.gd"
+      },
+      {
+        "path": "addons/motion_matching/nodes/mm_hand_ik.gd.uid",
+        "blob": "205ae9297d16c853ab3acfefdd94e06fae1f4fea",
+        "destination": "motion/addons/motion_matching/nodes/mm_hand_ik.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/nodes/motion_matcher.gd",
+        "blob": "33fe40854d3200b199f9956036714ce9de42fc5f",
+        "destination": "motion/addons/motion_matching/nodes/motion_matcher.gd"
+      },
+      {
+        "path": "addons/motion_matching/nodes/motion_matcher.gd.uid",
+        "blob": "0c6bbc0a095e47ef2a4ce397db4f3dd1dc36afbe",
+        "destination": "motion/addons/motion_matching/nodes/motion_matcher.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/plugin.cfg",
+        "blob": "86474be148df7236d190532ad47c4ce56822ca6c",
+        "destination": "motion/addons/motion_matching/plugin.cfg"
+      },
+      {
+        "path": "addons/motion_matching/plugin.gd",
+        "blob": "bc18eeb4d172c931d77f7ceeab9e473074bec5ae",
+        "destination": "motion/addons/motion_matching/plugin.gd"
+      },
+      {
+        "path": "addons/motion_matching/plugin.gd.uid",
+        "blob": "02de05c3a7d192dbe58f48c4efc882405a9ac4f1",
+        "destination": "motion/addons/motion_matching/plugin.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/resources/mm_clip.gd",
+        "blob": "63446584759f10774bca362d934b2ee2b2ecbb4e",
+        "destination": "motion/addons/motion_matching/resources/mm_clip.gd"
+      },
+      {
+        "path": "addons/motion_matching/resources/mm_clip.gd.uid",
+        "blob": "b1b19f17ee221fe2edeb12eaaafca793f97e6dbf",
+        "destination": "motion/addons/motion_matching/resources/mm_clip.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/resources/mm_database.gd",
+        "blob": "640d9f32c1304ddf6fd76bfc9ebea4421ad48038",
+        "destination": "motion/addons/motion_matching/resources/mm_database.gd"
+      },
+      {
+        "path": "addons/motion_matching/resources/mm_database.gd.uid",
+        "blob": "c4483834d01fc05551919bb57ef051a5caaf7e73",
+        "destination": "motion/addons/motion_matching/resources/mm_database.gd.uid"
+      },
+      {
+        "path": "addons/motion_matching/resources/mm_schema.gd",
+        "blob": "b9ee86fb32ea17d1c4428bae23607ce94d4ebde3",
+        "destination": "motion/addons/motion_matching/resources/mm_schema.gd"
+      },
+      {
+        "path": "addons/motion_matching/resources/mm_schema.gd.uid",
+        "blob": "0801047a4703255ca9bb199d613240f4ce631e46",
+        "destination": "motion/addons/motion_matching/resources/mm_schema.gd.uid"
+      },
+      {
+        "path": "demo/assets/README.md",
+        "blob": "9e36729c745ea05edb452a72313350ffc379a3e5",
+        "destination": "motion/demo/assets/README.md"
+      },
+      {
+        "path": "demo/build_demo.gd",
+        "blob": "d9ce8c05d13dc61f21ccdd649290959b42ceb461",
+        "destination": "motion/demo/build_demo.gd"
+      },
+      {
+        "path": "demo/build_demo.gd.uid",
+        "blob": "a728a684d03ad2dc8e1dede49e91fd82a31705ac",
+        "destination": "motion/demo/build_demo.gd.uid"
+      },
+      {
+        "path": "demo/grid.gdshader",
+        "blob": "acb7c2c25c1ef2a2dc5e4cfd54f974b761f6ff0c",
+        "destination": "motion/demo/grid.gdshader"
+      },
+      {
+        "path": "demo/grid.gdshader.uid",
+        "blob": "d0b49709def207a6fb0bb9c13f8a0387ff2499c3",
+        "destination": "motion/demo/grid.gdshader.uid"
+      },
+      {
+        "path": "demo/scripts/demo_player.gd",
+        "blob": "fd832a18cbf618a45faace57b6c4ddd1221498d6",
+        "destination": "motion/demo/scripts/demo_player.gd"
+      },
+      {
+        "path": "demo/scripts/demo_player.gd.uid",
+        "blob": "85ccfe1060db0b397b342e7a3dbd1cc25e12148e",
+        "destination": "motion/demo/scripts/demo_player.gd.uid"
+      },
+      {
+        "path": "demo/scripts/orbit_camera.gd",
+        "blob": "352478da07f000f7534a3fe5f3c08564a6f7be86",
+        "destination": "motion/demo/scripts/orbit_camera.gd"
+      },
+      {
+        "path": "demo/scripts/orbit_camera.gd.uid",
+        "blob": "727ce82b1716544132fd82fcfb2505826ea06337",
+        "destination": "motion/demo/scripts/orbit_camera.gd.uid"
+      },
+      {
+        "path": "project.godot",
+        "blob": "a096cb33e7017987b8d91da97c5ec4385ac0f0fa",
+        "destination": "motion/project.godot"
+      }
+    ]
+  },
+  "arms": {
+    "repository": "gdquest-demos/godot-4-FPS-arms",
+    "commit": "c76bc362b488e71c375837226eebdb15f5e4e5b2",
+    "files": [
+      {
+        "path": "LICENSE",
+        "blob": "8811c7f7b393c62854b809a7aa781a6867f19f78",
+        "destination": "arms/LICENSE"
+      },
+      {
+        "path": "assets/fps_arms.glb",
+        "blob": "07cd2d7315a758d00f679c027c9e9aaa63183165",
+        "destination": "arms/assets/fps_arms.glb"
+      }
+    ]
+  },
+  "subway": {
+    "repository": "mikatomik/Godot-4-Overgrown-Subway-Demo",
+    "commit": "b3d0d0f8f13561aa9edc787a9fa0322939784ab6",
+    "files": [
+      {
+        "path": "subway/textures/small_tiles/Tiles085_1K_Color.png",
+        "blob": "a20fb485273e082b7b913f4303a5560183e49ed4",
+        "destination": "materials/tile_color.png"
+      },
+      {
+        "path": "subway/textures/small_tiles/Tiles085_1K_NormalGL.png",
+        "blob": "bfde79a1c085c216a3949ec10271943ed18ecf28",
+        "destination": "materials/tile_normal.png"
+      },
+      {
+        "path": "subway/textures/small_tiles/Tiles085_1K_Roughness.png",
+        "blob": "ca8451868923b2765348a479a3333fef3e19b0a6",
+        "destination": "materials/tile_rough.png"
+      },
+      {
+        "path": "subway/textures/rough_wood/Wood062_1K_Color.png",
+        "blob": "3f19a8d7f8da70b70baf48c495034b22d66ab99b",
+        "destination": "materials/wood_color.png"
+      },
+      {
+        "path": "subway/textures/rough_wood/Wood062_1K_NormalGL.png",
+        "blob": "65a507ee095130eb2edbeaa22a03246a0cd2a35d",
+        "destination": "materials/wood_normal.png"
+      },
+      {
+        "path": "subway/textures/rough_wood/Wood062_1K_Roughness.png",
+        "blob": "66500b9e309f98f35a2835fb57b8f2c727d86112",
+        "destination": "materials/wood_rough.png"
+      },
+      {
+        "path": "README.md",
+        "blob": "b46997cda831d9ce82df38991fb9e860ad1871b2",
+        "destination": "materials/SUBWAY-ATTRIBUTION.md"
+      }
+    ]
+  }
+}
