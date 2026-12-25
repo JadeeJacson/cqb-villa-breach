@@ -62,6 +62,14 @@ static func shell(lab: Node3D) -> void:
 	var brass: StandardMaterial3D = lab._material(Color("#ba9a66"), 0.32, 0.8)
 	var ceiling: StandardMaterial3D = lab._material(Color("#343d44"), 0.86)
 	var lane: StandardMaterial3D = lab._material(Color("#303b42"), 0.30, 0.25)
+	# Physical scan maps even on the small surfaces that otherwise read as a white model.
+	lab.register_shared_finish(shell_mat,"plaster",1.0,Color("#abb2b6"),0.90,0.0)
+	lab.register_shared_finish(charcoal,"plaster",0.5,Color("#3c474d"),0.88,0.0)
+	lab.register_shared_finish(black_metal,"steel",0.6,Color("#65717a"),0.85,1.0)
+	lab.register_shared_finish(brushed,"steel",0.6,Color("#d4d8da"),0.70,1.0)
+	lab.register_shared_finish(brass,"steel",0.45,Color("#d9b77a"),0.70,1.0)
+	lab.register_shared_finish(ceiling,"plaster",0.65,Color("#777e83"),0.94,0.0)
+	lab.register_shared_finish(lane,"tile",0.9,Color("#626d74"),0.78,0.0)
 	var light_warm := emission(Color("#fff0d7"), 3.0)
 	var light_edge := emission(Color("#ffba66"), 1.3)
 	var light_cool := emission(Color("#a1d7e9"), 1.2)
@@ -132,6 +140,9 @@ static func displays(lab: Node3D) -> void:
 	var base: StandardMaterial3D = lab._material(Color("#34444b"),0.42,0.35)
 	var rim: StandardMaterial3D = lab._material(Color("#a5a7a7"),0.24,0.95)
 	var matte: StandardMaterial3D = lab._material(Color("#252c32"),0.62)
+	lab.register_shared_finish(base,"steel",0.65,Color("#6c858e"),0.84,1.0)
+	lab.register_shared_finish(rim,"steel",0.52,Color("#bfc6c9"),0.70,1.0)
+	lab.register_shared_finish(matte,"plaster",0.48,Color("#41484d"),0.88,0.0)
 	var edge := emission(Color("#eeb36f"),0.7)
 	var samples := [
 		{"title":"01  POLISHED", "color":Color("#c3cbd0"),"metal":1.0,"rough":0.06},

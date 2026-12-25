@@ -4,6 +4,8 @@ extends RefCounted
 ## encounter slots sit in every corner-shop centre, evidence in 3f.security and
 ## b1.shop_ws, and both must stay reachable for real navigation.
 const ROOT := "res://assets/environment/mall_reset/reused/"
+const VisualProfile := preload("res://scripts/world/mall_reset/mall_visual_profile.gd")
+var use_realistic_materials := false
 var materials: Dictionary = {}
 var scenes: Dictionary = {}
 var instances := 0
@@ -24,6 +26,7 @@ func material(key: String) -> StandardMaterial3D:
         m.emission = Color("ffe2ab")
         m.emission_energy_multiplier = 1.2
     if key in ["metal", "metal_dark"]: m.metallic = .65
+    if use_realistic_materials: VisualProfile.dress_material(m, key)
     materials[key] = m
     return m
 

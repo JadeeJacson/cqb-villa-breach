@@ -1,5 +1,6 @@
 extends Node3D
 ## Source-only visual laboratory. Does not use gameplay autoloads, save files, AI or combat.
+const SharedSurfaces = preload("res://scripts/world/materials/realistic_surfaces.gd")
 const GALLERY = preload("res://scripts/lab/open_effects/gallery.gd")
 const MIRROR = preload("res://scripts/lab/open_effects/mirror/mirror.tscn")
 const RUNTIME = "res://tools/open_effects_lab/runtime"
@@ -40,6 +41,7 @@ var moving_sample: MeshInstance3D
 var lights: Array[Light3D] = []
 var spawned_count := 0
 var cached_textures: Dictionary = {}
+var shared_finished_materials: Array[Dictionary] = []
 
 func _ready() -> void:
 	_build()
@@ -89,6 +91,21 @@ func _material(color: Color, roughness: float, metallic := 0.0) -> StandardMater
 	mat.roughness = roughness
 	mat.metallic = metallic
 	return mat
+
+func register_shared_finish(material: StandardMaterial3D, kind: String, metres: float, tint: Color, roughness: float, metallic: float, triplanar := true) -> void:
+	shared_finished_materials.append({"material":material,"kind":kind,"metres":metres,"tint":tint,"roughness":roughness,"metallic":metallic,"triplanar":triplanar,
+		"base_color":material.albedo_color,"base_roughness":material.roughness,"base_metallic":material.metallic})
+
+func _apply_shared_finishes() -> void:
+	for row in shared_finished_materials:
+		var mat: StandardMaterial3D = row.material
+		if use_assets:
+			SharedSurfaces.finish(mat,row.kind,row.metres,row.tint,row.roughness,row.metallic,row.triplanar)
+		else:
+			SharedSurfaces.plain(mat)
+			mat.albedo_color = row.base_color
+			mat.roughness = row.base_roughness
+			mat.metallic = row.base_metallic
 
 func _texture(relative_path: String) -> Texture2D:
 	if cached_textures.has(relative_path):
@@ -250,6 +267,7 @@ func _build() -> void:
 	player.add_child(camera)
 
 func _apply_mode() -> void:
+	_apply_shared_finishes()
 	environment.ssao_enabled = enhanced
 	environment.ssil_enabled = enhanced
 	environment.ssr_enabled = enhanced
@@ -313,6 +331,8 @@ func _create_cloth() -> void:
 	fabric_mesh.subdivide_depth = 14
 	var fabric := _material(Color("#7b989d"), 0.93)
 	fabric.cull_mode = BaseMaterial3D.CULL_DISABLED
+	register_shared_finish(fabric,"fabric",0.4,Color("#9bb9be"),1.0,0.0,false)
+	if use_assets: SharedSurfaces.finish(fabric,"fabric",0.4,Color("#9bb9be"),1.0,0.0,false)
 	fabric_mesh.material = fabric
 	cloth.mesh = fabric_mesh
 	cloth.position = Vector3(-3.5, 1.71, 2.15)
@@ -333,6 +353,8 @@ func _create_cloth() -> void:
 
 func _toggle_cloth() -> void:
 	if cloth_release:
+		var old_material: Material = cloth.mesh.surface_get_material(0)
+		shared_finished_materials = shared_finished_materials.filter(func(row): return row.material != old_material)
 		remove_child(cloth)
 		cloth.queue_free()
 		_create_cloth()
@@ -482,7 +504,7 @@ func _update_status() -> void:
 	status.text = "光照 %s  |  镜面 %s  |  材质 %s  |  地面 %s" % [
 		"增强" if enhanced else "基础",
 		"平面反射" if planar else "普通表面",
-		("扫描纹理+金属" if metal_ready else "扫描纹理") if use_assets and materials_ready else ("未准备资产" if not materials_ready else "纯色"),
+		("扫描纹理+金属" if metal_ready else "扫描纹理") if use_assets and materials_ready else ("共享扫描/扩展未准备" if use_assets else "纯色"),
 		"湿润对照" if wet_floor else "干燥",
 	]
 

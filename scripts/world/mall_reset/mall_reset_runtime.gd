@@ -4,6 +4,7 @@ signal built
 signal mission_finished(won: bool)
 const Builder = preload("res://scripts/world/mall_reset/site/site_builder.gd")
 const Dressing = preload("res://scripts/world/mall_reset/mall_reset_dressing.gd")
+const VisualProfile := preload("res://scripts/world/mall_reset/mall_visual_profile.gd")
 const Perf = preload("res://scripts/ui/perf_probe.gd")
 const Ui := preload("res://scripts/ui/ui_kit.gd")
 const NavigationGate = preload("res://scripts/world/level_sample_builder.gd")
@@ -16,6 +17,8 @@ const DATA := "res://data/levels/mall_reset/mall_reset."
 @export var spawn_actors := true
 @export var spawn_hostiles := true
 @export var dress_map := true
+@export var realistic_visuals := true
+var _pbr_enabled := false
 var level: Dictionary
 var geometry: Dictionary
 var nav: NavigationRegion3D
@@ -146,6 +149,10 @@ func _build() -> void:
     glass.cull_mode = BaseMaterial3D.CULL_DISABLED
     glass.roughness = .15
     builder.materials.glass = glass
+    _pbr_enabled = realistic_visuals and VisualProfile.enabled()
+    dressing.use_realistic_materials = _pbr_enabled
+    if _pbr_enabled: VisualProfile.install_structure(builder.materials)
+    stats.visual_profile = VisualProfile.VERSION if _pbr_enabled else "legacy"
     stats.structure = builder.build()
     builder.get_node("Doors").free()
     for row: Dictionary in geometry.doors:
@@ -162,6 +169,7 @@ func _build() -> void:
         return
     _architecture_details(dressing,glass)
     _lighting()
+    stats.reflection_probes = VisualProfile.install_probes(world, level) if _pbr_enabled else 0
     var map := get_world_3d().navigation_map
     NavigationServer3D.map_set_cell_size(map,mesh.cell_size)
     NavigationServer3D.map_set_cell_height(map,mesh.cell_height)
@@ -460,6 +468,7 @@ func _lighting() -> void:
     setting.glow_intensity = .55
     setting.glow_bloom = .04
     setting.glow_hdr_threshold = 1.1
+    if _pbr_enabled: VisualProfile.tune_environment(setting)
     env.environment = setting
     add_child(env)
     var sun := DirectionalLight3D.new()

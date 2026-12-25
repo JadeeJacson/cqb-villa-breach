@@ -27,6 +27,18 @@ func _ready() -> void:
 	expect(mirror_camera.environment == lab.reflected_environment and not lab.reflected_environment.ssr_enabled, "mirror matched environment without nested SSR")
 	expect(lab.get_node_or_null("InspectionLane") != null, "gallery modular architecture")
 	expect(lab.get_node_or_null("GalleryTitle") is Label3D, "in-world signage")
+	expect(lab.shared_finished_materials.size() >= 10, "shared gallery surfaces registered")
+	var ceiling: MeshInstance3D = lab.get_node("CeilingBody/Ceiling")
+	var bench: MeshInstance3D = lab.get_node("WorkbenchTopBody/WorkbenchTop")
+	expect(ceiling.material_override.albedo_texture != null and ceiling.material_override.normal_enabled, "ceiling actual PBR scan")
+	expect(bench.material_override.albedo_texture != null and bench.material_override.normal_enabled, "workbench actual PBR scan")
+	var shared_count: int = lab.shared_finished_materials.size()
+	lab.use_assets = false
+	lab._apply_mode()
+	expect(ceiling.material_override.albedo_texture == null and bench.material_override.albedo_texture == null, "gallery PBR comparison off")
+	lab.use_assets = true
+	lab._apply_mode()
+	expect(ceiling.material_override.albedo_texture != null and bench.material_override.albedo_texture != null, "gallery PBR comparison restored")
 	expect(lab.cloth is SoftBody3D and lab.cloth_pins.size() == 2, "cloth and two corner pins")
 	if lab.cloth_pins.size() == 2:
 		await get_tree().physics_frame
@@ -41,6 +53,7 @@ func _ready() -> void:
 		expect(free_point.is_finite() and free_point.distance_to(initial_point) > 0.04, "free cloth corner physically moves")
 		lab._toggle_cloth()
 		expect(not lab.cloth_release and lab.cloth.is_point_pinned(lab.cloth_pins[1]), "reset repins fabric")
+		expect(lab.shared_finished_materials.size() == shared_count, "fabric reset retires old material registration")
 	var dry_rough: float = lab.floor_material.roughness
 	lab.wet_floor = true
 	lab._apply_mode()
