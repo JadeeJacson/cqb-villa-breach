@@ -51,7 +51,7 @@ func run() -> void:
 	var expected_size := Vector2i(int(args.get("width","0")),int(args.get("height","0")))
 	var warmup := float(args.get("warmup","0"))
 	var sample_seconds := float(args.get("sample","0"))
-	if arm not in ["legacy","m1","m2"] or not directory.is_absolute_path() or not expected_user.is_absolute_path() or not inside(OS.get_user_data_dir(),expected_user) or warmup < 2.0 or sample_seconds < 5.0 or expected_size.x <= 0 or expected_size.y <= 0:
+	if arm not in ["legacy","m1","m2","m4"] or not directory.is_absolute_path() or not expected_user.is_absolute_path() or not inside(OS.get_user_data_dir(),expected_user) or warmup < 2.0 or sample_seconds < 5.0 or expected_size.x <= 0 or expected_size.y <= 0:
 		fail("invalid options or user:// not isolated; launch with tools/mall_visual_bench/run.py")
 		return
 	if not DirAccess.dir_exists_absolute(directory):
@@ -62,7 +62,8 @@ func run() -> void:
 		return
 	var expected_legacy := "1" if arm == "legacy" else "0"
 	var expected_m1 := "1" if arm == "m1" else "0"
-	if OS.get_environment("CQB_MALL_LEGACY_LOOK") != expected_legacy or OS.get_environment("CQB_MALL_M1_LIGHTING") != expected_m1:
+	var expected_finish := "1" if arm == "m4" else "0"
+	if OS.get_environment("CQB_MALL_LEGACY_LOOK") != expected_legacy or OS.get_environment("CQB_MALL_M1_LIGHTING") != expected_m1 or OS.get_environment("CQB_MALL_FINISH_V2") != expected_finish:
 		fail("profile flags do not match arm")
 		return
 
@@ -117,7 +118,9 @@ func run() -> void:
 	var actual_profile: String = mall.stats.get("visual_profile","")
 	var lights: Dictionary = mall.stats.get("fixture_lights",{})
 	var fittings: Dictionary = mall.stats.get("fixture_fittings",{})
-	if actual_profile != ("legacy" if arm == "legacy" else "mall-pbr-v1") or lights.get("spot",-1) != (7 if arm == "m2" else 0) or fittings.get("rooms",0) != (7 if arm == "m2" else 0):
+	var expected_profile := "legacy" if arm == "legacy" else ("mall-pbr-v2" if arm == "m4" else "mall-pbr-v1")
+	var local_lights := arm in ["m2","m4"]
+	if actual_profile != expected_profile or lights.get("spot",-1) != (7 if local_lights else 0) or fittings.get("rooms",0) != (7 if local_lights else 0):
 		fail("runtime did not actually build the selected visual profile")
 		return
 	# Hide only the mall's gameplay UI; retain GraphicsSettings post effects.

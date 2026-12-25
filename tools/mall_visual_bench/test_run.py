@@ -126,11 +126,21 @@ class OutputContract(unittest.TestCase):
                            run.child_env(self.user), log, 10)
         self.assertIn("SCRIPT ERROR", log.read_text(encoding="utf-8"))
 
+    def test_m4_candidate_identified_separately(self):
+        report = copy.deepcopy(self.report)
+        report["arm"] = "m4"
+        report["visual_profile"] = "mall-pbr-v2"
+        run.validate_result(report, "m4", self.folder, self.user, self.size, 2, 5)
+        report["visual_profile"] = "mall-pbr-v1"
+        with self.assertRaises(ValueError):
+            run.validate_result(report, "m4", self.folder, self.user, self.size, 2, 5)
+
     def test_profile_env_does_not_inherit_conflicting_switches(self):
-        for arm,legacy,m1 in [("legacy","1","0"),("m1","0","1"),("m2","0","0")]:
+        for arm,legacy,m1,finish in [("legacy","1","0","0"),("m1","0","1","0"),("m2","0","0","0"),("m4","0","0","1")]:
             env=run.child_env(self.user,arm)
             self.assertEqual(env["CQB_MALL_LEGACY_LOOK"],legacy)
             self.assertEqual(env["CQB_MALL_M1_LIGHTING"],m1)
+            self.assertEqual(env["CQB_MALL_FINISH_V2"],finish)
             self.assertTrue(Path(env["APPDATA"]).is_relative_to(self.user))
             self.assertTrue(Path(env["XDG_DATA_HOME"]).is_relative_to(self.user))
 

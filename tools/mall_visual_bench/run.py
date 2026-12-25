@@ -1,4 +1,4 @@
-"""Run a three-arm *native* mall environment benchmark; standard library only."""
+"""Run a multi-arm *native* mall environment benchmark; standard library only."""
 from __future__ import annotations
 
 import argparse
@@ -17,7 +17,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 SCENE = "res://tests/mall_reset/visual_bench.tscn"
 DEFAULT_GODOT = Path(r"F:\Dev\Projects\game-lab\engines\godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe")
-ARMS = ("legacy", "m1", "m2")
+ARMS = ("legacy", "m1", "m2", "m4")
 VIEWS = ("1f.gallery_n", "1f.lobby", "1f.shop_es")
 COLUMNS = ("frame_wall_ms", "process_monitor_ms", "physics_monitor_ms", "draw_calls", "primitives", "rendered_objects")
 ERROR = re.compile(r"(?m)^\s*(?:SCRIPT ERROR:|ERROR:|Parse Error:|MALL_VISUAL_BENCH_FAILED)")
@@ -67,10 +67,10 @@ def validate_result(report: dict, arm: str, folder: Path, user_root: Path,
             "resolution scale or frame cap differs")
     actual_user = Path(report["user_dir"]).resolve()
     require(actual_user.is_relative_to(user_root.resolve()), "user:// not isolated")
-    require(report.get("visual_profile") == ("legacy" if arm == "legacy" else "mall-pbr-v1"), "wrong runtime visual profile")
-    require(report.get("lights", {}).get("omni") == (41 if arm == "m2" else 44) and
-            report.get("lights", {}).get("spot") == (7 if arm == "m2" else 0), "wrong runtime light count")
-    require(report.get("fittings", {}).get("rooms", 0) == (7 if arm == "m2" else 0), "wrong runtime fitting count")
+    require(report.get("visual_profile") == ("legacy" if arm == "legacy" else "mall-pbr-v2" if arm == "m4" else "mall-pbr-v1"), "wrong runtime visual profile")
+    require(report.get("lights", {}).get("omni") == (41 if arm in ("m2", "m4") else 44) and
+            report.get("lights", {}).get("spot") == (7 if arm in ("m2", "m4") else 0), "wrong runtime light count")
+    require(report.get("fittings", {}).get("rooms", 0) == (7 if arm in ("m2", "m4") else 0), "wrong runtime fitting count")
     require(report.get("columns") == list(COLUMNS) and report.get("gpu_frame_ms") is None, "wrong sample schema")
     require(report.get("warmup_s") == warmup and report.get("sample_s") == sample, "wrong timing settings")
     views = report.get("views", [])
@@ -138,6 +138,7 @@ def child_env(user_root: Path, arm: str | None = None) -> dict[str, str]:
     if arm is not None:
         env["CQB_MALL_LEGACY_LOOK"] = "1" if arm == "legacy" else "0"
         env["CQB_MALL_M1_LIGHTING"] = "1" if arm == "m1" else "0"
+        env["CQB_MALL_FINISH_V2"] = "1" if arm == "m4" else "0"
     return env
 
 
@@ -166,12 +167,12 @@ def main() -> int:
     parser.add_argument("--height", type=int, default=720)
     parser.add_argument("--warmup", type=float, default=8.0)
     parser.add_argument("--sample", type=float, default=12.0)
-    parser.add_argument("--order", default="legacy,m1,m2", help="permutation of legacy,m1,m2 (repeat in reverse to check order bias)")
+    parser.add_argument("--order", default="legacy,m1,m2", help="two to four distinct arms from legacy,m1,m2,m4 (e.g. m2,m4; reverse to check order bias)")
     parser.add_argument("--gpu-index", type=int, default=None, help="optional Godot device index")
     parser.add_argument("--skip-import", action="store_true", help="only if this checkout was already imported with Godot 4.7.2")
     args = parser.parse_args()
     order = args.order.split(",")
-    if not args.godot or sorted(order) != sorted(ARMS) or not (640 <= args.width <= 3840 and 360 <= args.height <= 2160) or not (2 <= args.warmup <= 60 and 5 <= args.sample <= 120) or (args.gpu_index is not None and args.gpu_index < 0):
+    if not args.godot or not (2 <= len(order) <= len(ARMS) and len(set(order)) == len(order) and all(a in ARMS for a in order)) or not (640 <= args.width <= 3840 and 360 <= args.height <= 2160) or not (2 <= args.warmup <= 60 and 5 <= args.sample <= 120) or (args.gpu_index is not None and args.gpu_index < 0):
         parser.error("provide Godot 4.7.2 and valid resolution, order, warmup, sample and GPU index")
     godot = shutil.which(args.godot) or str(Path(args.godot).expanduser().resolve())
     version = subprocess.run([godot, "--version"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30, check=True).stdout
@@ -204,12 +205,13 @@ def main() -> int:
             if reports:
                 compare_context(next(iter(reports.values())), report)
             reports[arm] = report
-        summary = [row for arm in ARMS for row in summarize(reports[arm])]
+        selected = [arm for arm in ARMS if arm in reports]
+        summary = [row for arm in selected for row in summarize(reports[arm])]
         frames = [{"arm": arm, "view": view["id"], "frame": i+1, **dict(zip(COLUMNS, row, strict=True))}
-                  for arm in ARMS for view in reports[arm]["views"] for i, row in enumerate(view["frames"])]
+                  for arm in selected for view in reports[arm]["views"] for i, row in enumerate(view["frames"])]
         write_csv(output / "summary.csv", summary)
         write_csv(output / "frames.csv", frames)
-        meta = {key: reports[ARMS[0]][key] for key in ("version", "version_hash", "renderer", "adapter", "vendor", "resolution", "settings")}
+        meta = {key: reports[selected[0]][key] for key in ("version", "version_hash", "renderer", "adapter", "vendor", "resolution", "settings")}
         result = {"status": "measurement_complete_visual_review_pending", "order": order, "machine": meta,
                   "note": "Whole-frame wall intervals; GPU time unavailable; no automatic visual or performance pass.",
                   "summary": summary}

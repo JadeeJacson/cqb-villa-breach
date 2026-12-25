@@ -65,10 +65,11 @@ static func solid(kind: String, metres: float, tint: Color, roughness: float, me
 	finish(material, kind, metres, tint, roughness, metallic)
 	return material
 
-static func architecture(surface_kind: int) -> ShaderMaterial:
+static func architecture(surface_kind: int, finish_v2 := false) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = ARCH_SHADER
 	material.set_shader_parameter("surface_kind", surface_kind)
+	material.set_shader_parameter("finish_v2", finish_v2)
 	for entry in [["floor","tile"],["service","service_tile"],["plaster","plaster"],["concrete","concrete"]]:
 		var textures: Array = texture_set(entry[1])
 		material.set_shader_parameter(entry[0] + "_albedo", textures[0])

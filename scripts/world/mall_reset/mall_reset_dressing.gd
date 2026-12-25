@@ -8,6 +8,7 @@ const VisualProfile := preload("res://scripts/world/mall_reset/mall_visual_profi
 const FixtureLighting := preload("res://scripts/world/mall_reset/mall_fixture_lighting.gd")
 var use_realistic_materials := false
 var use_local_fixtures := false
+var use_finish_v2 := false
 var materials: Dictionary = {}
 var scenes: Dictionary = {}
 var instances := 0
@@ -28,7 +29,7 @@ func material(key: String) -> StandardMaterial3D:
         m.emission = Color("ffe2ab")
         m.emission_energy_multiplier = 1.2
     if key in ["metal", "metal_dark"]: m.metallic = .65
-    if use_realistic_materials: VisualProfile.dress_material(m, key)
+    if use_realistic_materials: VisualProfile.dress_material(m, key, use_finish_v2)
     materials[key] = m
     return m
 
@@ -323,12 +324,14 @@ func _shop(props: Node3D, room: Dictionary, local_id: String, floor_id: String, 
             model(props,"paper_bag_real",at.call(-s_out*1.6,2.6,.98))
             model(props,"paper_bag_real",at.call(-s_out*2.4,2.6,.98))
             model(props,"suggestion_box_locked_real",at.call(-s_out*1.4,2.85,.98))
-    var back_sign := sign_at(props,"员工通道",Vector3(b[0]+.15 if west else b[1]-.15,y+2.72,center.z),yaw_in)
-    back_sign.font_size = 28
-    back_sign.pixel_size = .006
+    if not use_finish_v2:
+        var back_sign := sign_at(props,"员工通道",Vector3(b[0]+.15 if west else b[1]-.15,y+2.72,center.z),yaw_in)
+        back_sign.font_size = 28
+        back_sign.pixel_size = .006
     var fascia: String = {"b1":"metal_dark","1f":"wood_light","2f":"beige","3f":"red"}[floor_id]
     box(props,Vector3((b[1]-b[0])-.4,.25,.12),Vector3(center.x,y+2.6,b[3]-.15),fascia,false)
-    sign_at(props,room.label,Vector3(center.x,y+2.8,b[3]-.3))
+    if not use_finish_v2:
+        sign_at(props,room.label,Vector3(center.x,y+2.8,b[3]-.3))
 
 func _dining_set(props: Node3D, at: Vector3, chairs: int = 2) -> void:
     model(props,"dining_table_oak_real",at,0,true)
@@ -445,7 +448,8 @@ func _kiosk(props: Node3D, at: Vector3) -> void:
     retail(props,"snack_box",at+Vector3(-.45,1.05,.2))
     retail(props,"drink_bottles",at+Vector3(.3,1.05,.15))
     model(props,"price_stand_real",at+Vector3(.75,1.05,.25))
-    sign_at(props,"限时精选",at+Vector3(0,1.95,.62))
+    if not use_finish_v2:
+        sign_at(props,"限时精选",at+Vector3(0,1.95,.62))
 
 func _atrium(props: Node3D, center: Vector3, floor_id: String, y: float) -> void:
     # 12x8 hall with open edges to the galleries; keep the N-S crossing clear.
@@ -458,7 +462,8 @@ func _atrium(props: Node3D, center: Vector3, floor_id: String, y: float) -> void
                 box(props,Vector3(.09,1.35,.09),island+Vector3(dx,1.75,.6),"metal_dark",false)
             retail(props,"snack_box",island+Vector3(-.4,1.05,.2))
             retail(props,"drink_bottles",island+Vector3(.35,1.05,.15))
-            sign_at(props,"服务岛",island+Vector3(0,1.95,.8))
+            if not use_finish_v2:
+                sign_at(props,"服务岛",island+Vector3(0,1.95,.8))
         model(props,"rectangular_planter_trough_real",center+Vector3(-3.9,0,-3.4),0,true)
         model(props,"rectangular_planter_trough_real",center+Vector3(3.9,0,-3.4),0,true)
         model(props,"planter_ceramic_real",center+Vector3(-3.9,0,3.4),0,true)
@@ -683,7 +688,7 @@ func _identity(root: Node3D, level: Dictionary, elevations: Dictionary) -> void:
             board.font_size = 36
             board.pixel_size = .006
             board.modulate = Color("f0eee1")
-        if id in ["service_w","service_e"]:
+        if not use_finish_v2 and id in ["service_w","service_e"]:
             sign_at(root,"疏散梯 ↑   "+room.floor.to_upper()+"\n后勤区域 · 非营业通道",Vector3(x,y+2.3,b[2]+.15))
 
 ## Final visual layer is deliberately collision-free and above/against existing fixtures.
@@ -727,7 +732,7 @@ func _finish_interiors(root: Node3D, level: Dictionary, elevations: Dictionary) 
                 poster.pixel_size = .004
                 poster.modulate = Color("f0eee1")
             # Individual ceiling rafts and recessed-looking track lights, above 2.6m.
-            box(detail,Vector3(5.8,.12,6.6),Vector3(x,y+3.17,z),"metal_dark",false)
+            box(detail,Vector3(5.8,.12,6.6),Vector3(x,y+3.17,z),"ceiling_panel" if use_finish_v2 else "metal_dark",false)
             for dx in [-2.1,2.1]:
                 box(detail,Vector3(.11,.08,5.4),Vector3(x+dx,y+3.06,z),"black",false)
                 if not (use_local_fixtures and FixtureLighting.has_fixture(room)):
@@ -746,9 +751,11 @@ func _finish_interiors(root: Node3D, level: Dictionary, elevations: Dictionary) 
                             else:
                                 box(detail,Vector3(.12,.26,.19),pos,"wood_light" if column%2==0 else "white",false)
         if id in ["gallery_n","gallery_s"]:
-            # A suspended architectural rhythm frames, rather than fills, the atrium.
-            for dx in [-9.0,-6.0,-3.0,0.0,3.0,6.0,9.0]:
-                box(detail,Vector3(.10,.20,4.8),Vector3(x+dx,y+3.10,z),"wood_light",false)
+            # M4: remove the floating decorative ribs seen in the native review.
+            # They are not structural members or actual lamp supports.
+            if not use_finish_v2:
+                for dx in [-9.0,-6.0,-3.0,0.0,3.0,6.0,9.0]:
+                    box(detail,Vector3(.10,.20,4.8),Vector3(x+dx,y+3.10,z),"wood_light",false)
             for dx in [-8.0,8.0]:
                 for leaf in 5:
                     var foliage := MeshInstance3D.new()
@@ -763,26 +770,30 @@ func _finish_interiors(root: Node3D, level: Dictionary, elevations: Dictionary) 
                     foliage.position = Vector3(x+dx+(leaf-2)*.24,y+1.64,z+1.65)
                     foliage.rotation.z = (leaf-2)*.17
                     meshes += 1
-            for i in 2:
-                var ad := sign_at(detail,ads[id][i],Vector3(x+(6.0 if i==1 else -6.0),y+1.9,z-4.93 if id=="gallery_n" else z+4.93))
-                ad.font_size = 26
-                ad.pixel_size = .005
-                ad.modulate = Color("e8d9b0")
+            if not use_finish_v2:
+                for i in 2:
+                    var ad := sign_at(detail,ads[id][i],Vector3(x+(6.0 if i==1 else -6.0),y+1.9,z-4.93 if id=="gallery_n" else z+4.93))
+                    ad.font_size = 26
+                    ad.pixel_size = .005
+                    ad.modulate = Color("e8d9b0")
         if id in ["lobby","south_w","south_e","gallery_w","gallery_e"] or (id=="atrium" and room.floor in ["b1","1f"]):
-            box(detail,Vector3(minf(7.0,b[1]-b[0]-1.0),.12,minf(5.0,b[3]-b[2]-1.0)),Vector3(x,y+3.17,z),"metal_dark",false)
-            for dx in [-1.8,1.8]:
-                box(detail,Vector3(.11,.08,minf(4.0,b[3]-b[2]-1.4)),Vector3(x+dx,y+3.06,z),"black",false)
-        if id=="lobby":
-            # Directory high on the north fascia, leaving every doorway untouched.
+            box(detail,Vector3(minf(7.0,b[1]-b[0]-1.0),.12,minf(5.0,b[3]-b[2]-1.0)),Vector3(x,y+3.17,z),"ceiling_panel" if use_finish_v2 else "metal_dark",false)
+            # These two rails do not carry fixtures. Keep the actual shop
+            # tracks above, but remove unused public-area rails in M4.
+            if not use_finish_v2:
+                for dx in [-1.8,1.8]:
+                    box(detail,Vector3(.11,.08,minf(4.0,b[3]-b[2]-1.4)),Vector3(x+dx,y+3.06,z),"black",false)
+        if id=="lobby" and not use_finish_v2:
+            # This second directory has no backing board; keep only the mounted one in _identity.
             var board := sign_at(detail,"南 门 / SOUTH GATE    "+room.floor.to_upper()+"\n3F 餐饮 · 管理室    2F 阅读 · 生活\n1F 零售 · 服务    B1 仓储 · 收货",Vector3(x,y+2.75,b[3]-.18),PI)
             board.font_size = 28
             board.pixel_size = .005
-        if id in ["service_w","service_e","service_turn"] or room.purpose=="stairwell":
+        if not use_finish_v2 and (id in ["service_w","service_e","service_turn"] or room.purpose=="stairwell"):
             var sign := sign_at(detail,"安 全 出 口 / EXIT  →\n"+room.floor.to_upper()+"  疏散楼梯 · 保持畅通",Vector3(x,y+2.4,b[2]+.18))
             sign.font_size = 28
             sign.pixel_size = .005
             sign.modulate = Color("8bd8ab")
-        if room.id in ["3f.security","b1.shop_ws"]:
+        if not use_finish_v2 and room.id in ["3f.security","b1.shop_ws"]:
             var task := sign_at(detail,"管理办公室 · 行动目标" if room.floor=="3f" else "收货仓储 · 行动目标",Vector3(x,y+2.6,b[3]-.2))
             task.font_size = 32
             task.pixel_size = .005

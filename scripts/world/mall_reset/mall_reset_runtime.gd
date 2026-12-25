@@ -21,6 +21,7 @@ const DATA := "res://data/levels/mall_reset/mall_reset."
 @export var realistic_visuals := true
 var _pbr_enabled := false
 var _fixture_enabled := false
+var _finish_v2_enabled := false
 var level: Dictionary
 var geometry: Dictionary
 var nav: NavigationRegion3D
@@ -153,10 +154,12 @@ func _build() -> void:
     builder.materials.glass = glass
     _pbr_enabled = realistic_visuals and VisualProfile.enabled()
     dressing.use_realistic_materials = _pbr_enabled
+    _finish_v2_enabled = _pbr_enabled and FixtureLighting.enabled() and VisualProfile.finish_v2_enabled()
+    dressing.use_finish_v2 = _finish_v2_enabled
     _fixture_enabled = _pbr_enabled and dress_map and FixtureLighting.enabled()
     dressing.use_local_fixtures = _fixture_enabled
-    if _pbr_enabled: VisualProfile.install_structure(builder.materials)
-    stats.visual_profile = VisualProfile.VERSION if _pbr_enabled else "legacy"
+    if _pbr_enabled: VisualProfile.install_structure(builder.materials,_finish_v2_enabled)
+    stats.visual_profile = (VisualProfile.FINISH_V2 if _finish_v2_enabled else VisualProfile.VERSION) if _pbr_enabled else "legacy"
     stats.structure = builder.build()
     builder.get_node("Doors").free()
     for row: Dictionary in geometry.doors:
@@ -485,8 +488,10 @@ func _lighting() -> void:
     add_child(sun)
     stats.fixture_lights = FixtureLighting.install_lights(world,level,_fixture_enabled)
     var marker := Dressing.new()
-    marker.sign_at(world,"撤离集合点\n收集两份证物并控制全部嫌犯",anchor("mall.a.exit")+Vector3.UP*2.3)
-    var entrance := marker.sign_at(world,"南 门 商 场",Vector3(0,3.15,18.4))
+    if not _finish_v2_enabled:
+        marker.sign_at(world,"撤离集合点\n收集两份证物并控制全部嫌犯",anchor("mall.a.exit")+Vector3.UP*2.3)
+    # This sign has a real facade panel. Align it with the panel face in M4.
+    var entrance := marker.sign_at(world,"南 门 商 场",Vector3(0,3.15,18.305 if _finish_v2_enabled else 18.4))
     entrance.font_size = 40
     entrance.pixel_size = .006
     entrance.modulate = Color("f4ead6")

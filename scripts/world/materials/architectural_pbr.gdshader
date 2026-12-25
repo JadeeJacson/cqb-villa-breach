@@ -17,6 +17,9 @@ uniform sampler2D concrete_normal : hint_normal, filter_linear_mipmap_anisotropi
 uniform sampler2D concrete_orm : filter_linear_mipmap_anisotropic, repeat_enable;
 // 0 wall; 1 slab/stair; 2 roof. All exposed slab undersides use ceiling plaster.
 uniform int surface_kind = 0;
+// M4 candidate: less intense, broader stone highlights. The false branch
+// preserves the exact measured M1/M2 surface response.
+uniform bool finish_v2 = false;
 varying vec3 world_position;
 varying vec3 world_normal;
 
@@ -78,7 +81,7 @@ void fragment() {
 			float grout = narrow_joint(projected / 0.9, 0.003);
 			base = mix(base, base * 0.45, grout * 0.6);
 			base *= y > 8.1 ? vec3(1.02, 0.96, 0.90) : vec3(1.0);
-			ROUGHNESS = clamp(orm.g * 0.57 + 0.08, 0.22, 0.62);
+			ROUGHNESS = finish_v2 ? clamp(orm.g * 0.68 + 0.16, 0.36, 0.75) : clamp(orm.g * 0.57 + 0.08, 0.22, 0.62);
 		}
 	} else if (surface_kind == 2 && n.y > 0.7) {
 		uv *= 0.5;
@@ -115,5 +118,5 @@ void fragment() {
 	ALBEDO = base;
 	AO = orm.r;
 	METALLIC = 0.0;
-	SPECULAR = 0.48;
+	SPECULAR = finish_v2 && surface_kind == 1 && n.y > 0.7 && y >= -0.2 ? 0.37 : 0.48;
 }

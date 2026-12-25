@@ -5,13 +5,17 @@ extends RefCounted
 const Surfaces := preload("res://scripts/world/materials/realistic_surfaces.gd")
 const MAX_PROBES := 4
 const VERSION := "mall-pbr-v1"
+const FINISH_V2 := "mall-pbr-v2"
 
 static func enabled() -> bool:
 	return OS.get_environment("CQB_MALL_LEGACY_LOOK") != "1"
 
-static func install_structure(materials: Dictionary) -> void:
+static func finish_v2_enabled() -> bool:
+	return OS.get_environment("CQB_MALL_FINISH_V2") != "0"
+
+static func install_structure(materials: Dictionary, finish_v2 := false) -> void:
 	var wall := Surfaces.architecture(0)
-	var slab := Surfaces.architecture(1)
+	var slab := Surfaces.architecture(1,finish_v2)
 	materials["wall_ext"] = wall
 	materials["wall_int"] = wall
 	materials["slab"] = slab
@@ -22,7 +26,26 @@ static func install_structure(materials: Dictionary) -> void:
 	materials["frame"] = metal
 	# Existing glass, door builders, penetration metadata and colliders untouched.
 
-static func dress_material(material: StandardMaterial3D, key: String) -> void:
+## Painted metal is a dielectric coating, not bare reflective steel. Reuse
+## the existing fine plaster scan as a micro-surface approximation, not a new
+## painted-metal scan. Use a uniform roughness, avoiding unnecessary ORM
+## samples on the broadly uniform coating. Colour and normal remain textured.
+static func _painted_finish(material: StandardMaterial3D, tint: Color, roughness: float) -> void:
+	Surfaces.finish(material,"plaster",0.8,tint,roughness,0.0)
+	material.normal_scale = 0.22
+	material.roughness_texture = null
+	material.ao_enabled = false
+	material.ao_texture = null
+
+static func dress_material(material: StandardMaterial3D, key: String, finish_v2 := false) -> void:
+	if finish_v2:
+		if key == "metal_dark":
+			_painted_finish(material,Color("#74828a"),0.84)
+			return
+		if key == "ceiling_panel":
+			# Separate a large matte suspended panel from shelf/casing metal.
+			_painted_finish(material,Color("#a3aaa9"),0.92)
+			return
 	match key:
 		"metal":
 			Surfaces.finish(material, "steel", 0.65, Color("#c7cbce"), 0.82, 1.0)
