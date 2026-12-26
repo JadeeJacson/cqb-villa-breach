@@ -47,3 +47,12 @@
 - 别墅 P4/P5 是叶片/家具网格，不是整图扫描材质改造。原 `villa_visual_quality.gd` 已对有贴图的标准材质开启各向异性；上层布料已有程序化纹理，服务区已有独立PBR管线（`villa_upper_builder.gd`/`villa_service_builder.gd`）。不套用商城颜色、不把未改部分冒称已覆盖。
 
 **决策**：第二轮先做普通木材/织物的独立原色校准对照，量化相同真实贴图在原乘色和受控归一化下的色彩与细节；不立即全图提高亮度或更改正式环境的光照。N1和M1的旧材质、兼容路径与历史RTX结果不动。Q1a 无修改游戏运行时或新素材；Q1b 重点将校准与独立材质展场可视化联系起来，按可验证结果选择狭窄候选，避免影响实际游戏可见性。
+
+## Q1a2 · 独立原色校准展场（Q1b 前的实际对照）
+
+源提交 `c26b83a7df971673fbc066c92d1d20012ce3c29c`，12月26日 12:08 UTC−6 轮次。新增独立 `scenes/labs/material_calibration.tscn`，只用于美术校准，不挂载正式地图或游戏环境。取电视台原 PropMaterials 五个普通木/织物颜色、原扫描六张 CC0 纹理以及实际 Q1a 均值。Mall 的乘色 tint 本身不一定是旧原始锚点，不把它当作目标白度。无外部新素材或代码，借鉴官方 GI/Graphics Settings 演示用固定对照场景分离变量的思路。
+
+- 四个对照档：Flat（原颜色锚点）、Raw（贴图直乘）、35% correction（线性域将直乘与归一化混合35%）、Normalized（按 P8 受控相对细节，.65强度和[.45,1.75]钳制）。使用同一个 shader、同一 1.9×.82×.16m BoxMesh、20个材质实例，同一灯与固定正交相机、同一 normal/ORM 输入。三个纹理读取，无新引擎设置、无物理、无每帧脚本。这个工具不声称复刻原 StandardMaterial 光照，而是将 albedo 乘色的影响单独展示。正式游戏材质不变。
+- CPU source-pixel 对照 `python tools/material_calibration_preview.py --image material-q1.png --report material-q1.json`，仅模拟线性 albedo 颜色再转 sRGB，不模拟 GPU/法线/光照。实际源色五行各档平均线性亮度相对于 flat：三种木材 raw 9.88–10.12%、35% 41.39–41.55%、normalized 99.91%；两种织物 raw 47.51%、35% 65.88%、normalized 100.0%。[可复跑数据](q1b-calibration.json)。图中保留木纹明暗细节，35%是从旧外观逐步回到原色的可选保守试验档，非默认推荐。
+- Godot 4.7.2 ed1daf0bf 真扫描6纹理 SHA256核对，17个未修改的拉取文件Git blob核对；实际隔离资源导入无ERROR/WARNING。独立合同185/185（同一网格/三张纹理/每行原颜色和参数/唯一光及相机/无碰撞），一键runner真实1/1，runner单测14/14。白名单现在18项，历史 `--suite day` 七项保持。运行 `python tools/run_visual_contracts.py --case q1-calibration`。用编辑器直接运行此独立场景（建议16:9），无需启动正式游戏，亦不需要用户逐轮测试。
+- 仅 source-pixel 证据和 headless 资源/结构检查，尚未实证 Forward+ shader 编译、灯光画面、GPU时间。没有在正式地图启用，不改变原始灯光、全局色调或材质。本轮结束后继续审查独立展场的反射和质量设置，以固定参数比较，不对照明全局作猜测性调整。
