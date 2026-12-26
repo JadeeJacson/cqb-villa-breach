@@ -86,3 +86,11 @@ Godot 4.7.2-stable（官方 ed1daf0bf）独立导入实际北仓 level/recipes�
 - 仅在实际旅舍 `preview.build_world`（World共享）的原 props.build 后设置 MeshInstance 的 surface override；不修改 default、原共享 ArrayMesh/cache、其他材质或节点，场景共3个新 ShaderMaterial。仅已证实纯 primitive kinds，原材质指针准确匹配，已有自定义 override 或含模型 recipe 跳过。P6庭院花槽、玻璃、屏幕、自发光、金属与原 glTF全保持。开关 `CQB_MOTEL_FURNITURE_SCAN=0`（新场景构建）回原样，不改变其他地图。
 - Godot 4.7.2 ed1daf0bf 隔离实际完整 catalog/props、原 Factory、6张真实扫描哈希匹配；实例化223实际纯 primitive 行，17 GLTF 行未实例化且代码明确不处理；98个真实家具/197 surface override，214原碰撞及33个唯一原网格引用、AABB、变换、三角形不变。3个场景材质弱引用在释放所有场景实例后0个存活；默认材质和新创建的原缓存实例无修改。1906/1906断言通过，P6 81/81回归通过，P7 runner 14/14测试通过，真实 runner P6/P8 2/2。未运行完整旅舍、GPU shader编译、原生画面、FPS或VRAM；局部低成本是设计目标，不是实测。
 - 一键入口相应新增第17个合同，`--suite day` 现包括7个运行时 P1–P6/P8 合同（P7仅工具）。独立命令：`godot --headless --path . res://tests/motel_furniture_scan_contract.tscn`。下一轮优先整批源回归或有明确证据的通用问题，不无目的加纹理。
+
+## P9 · 最新版本七项环境合同集中回归
+
+源提交 `de726bd881eb928d9a921bcd484c85f9576bd5a2`，2026-12-26 08:11 UTC。此次不扩展运行时功能，按 P7/P8 现有一键入口在同一隔离项目集中验证当前实际源。88个拉取文件逐一验证 Git blob SHA；其中北仓15个真实 GLTF 和12张混凝土/灰泥/织物/木纹扫描图另外通过原 manifest SHA-256 验证。
+
+- `python tools/run_visual_contracts.py --suite day --godot <Godot 4.7.2> --out <new-directory>`：官方 ed1daf0bf，一次成功 import，七个独立进程全部通过，无 ERROR/WARNING。P1 22、P2 6304、P3 367、P4 54、P5 1981、P6 81、P8 1906，共10,715个合同断言（不是10,715个独立测试）。runner 单元测试14/14。
+- [结构化结果](p9-day-contracts.json) 保存真实运行记录。北仓原合同注入无关门占位；旅舍 P2 原合同关闭预览门和玻璃行为，隔离项目仅为未使用的两依赖提供类型占位；P8按原范围实例化223个 primitive 记录，不加载17个导入模型。其余实际源和记录无替换。与此前单独隔离验证不同，这次七个合同使用同一当前源快照和一次导入。
+- 不代表整个仓库17项合约全部已运行，也不是完整游戏启动或真实 GPU shader 编译、画面、FPS/显存测量。完整主游戏与原生 RTX 验收仍未完成。无新增运行时代码或资产，原回退开关不变。
