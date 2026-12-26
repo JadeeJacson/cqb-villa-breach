@@ -24,3 +24,26 @@
 * [V-Sekai planar reflection](https://github.com/V-Sekai/godot_planar_reflection)：原实验已有平面反射基础，仅审读展示场反射质量/成本；可选精确投影依赖引擎分支，不移植引擎补丁，不新增实时镜面于游戏。
 
 官方 demo 项目 [MIT 许可](https://github.com/godotengine/godot-demo-projects/blob/master/LICENSE.md)；master 滚动，实际借用先选 Godot 4.7.2 兼容提交、锁定 SHA、核对每个资产条款并注明许可证/出处。以上是参考候选，不等于已接入。优先自行实现可验证的最小切片而不是整包引入；无明确许可不导入。
+
+## Q1a · 统一材质审计：木纹双乘压暗与原色锚点差异
+
+源提交 `ea4870d9ff5300648c37ced58166fa865c066c37`，2026-12-26 10:08（UTC−6）轮次。新增可复用只读素材统计工具 `tools/audit_scan_materials.py`（QA可选依赖 Pillow，非游戏运行时依赖），按原 manifest 逐一验证 SHA-256、字节数和尺寸；25个实际文件另核 Git blob SHA。先测全部8组24张原 CC0 贴图，2/2 合成 WebP、通道与损坏 hash 回归测试通过。[结构化结果](q1a-scan-audit.json)。复跑：`python tools/audit_scan_materials.py --out scan-audit-new.json`（输出必须不存在）。Albedo按sRGB解码后按256级通道直方图精确计算线性均值，法线/ORM按原数据通道统计、不作sRGB解码；不测GPU或实际显示像素。
+
+| 扫描素材 | Albedo 线性平均亮度 | ORM G平均粗糙度 | ORM B平均金属度 |
+|---|---:|---:|---:|
+| Wood062 | 0.0945 | 0.6781 | 0.0108 |
+| Fabric082A | 0.4744 | 0.8532 | 0.0050 |
+| Concrete026 | 0.3024 | 0.5264 | 0.0074 |
+| Plaster001 | 0.6580 | 0.7904 | 0.0011 |
+| Tiles078 | 0.2570 | 0.0690 | 0.0029 |
+| Tiles085 | 0.0484 | 0.5562 | 0.0074 |
+| Metal010 | 0.2570 | 0.4300 | 0.9949 |
+| Cardboard001 | 0.2936 | 0.6428 | 0.0057 |
+
+对实际五环境已改视觉入口的静态审计：
+- 商场 M1/M4 `mall_visual_profile.gd` 的普通木制展台色通过 `realistic_surfaces.finish` 与 Wood062 相乘，浅木虽 tint #fff0d6，扫描自身已深。按 sRGB tint→线性后逐通道乘扫描均值，再点乘 (0.2126, 0.7152, 0.0722)，它的材质输入平均亮度保留未贴图 tint 的9.57%，深木9.70%。M4 已对真实地砖的极低 raw roughness 设钳制 [.36,.75]；防止将本身抛光的纹理按原 .069 roughness 盲目套用。后勤旧砖原材质很暗，先保留场所风格。
+- 电视台 N1 `site_scan_profile.prop_set` 同样用已带颜色的默认 StandardMaterial 与木/织物相乘。实际 `PropMaterials.default` 源及九包 material_defs 检查五角色无覆盖。普通木/浅木/深木输入亮度分别保留10.12%/9.88%/10.04%；织物及深织物约47.51%。这证明 Albedo 双乘显著压暗的候选风险，不代表已观察到真实游戏黑屏。玻璃、自发光、原贴图、金属不参与此次调色。
+- 北仓 P1 `surface_scan.gdshader` 已用实测扫描均值归一化；旅舍 P2/P8 `finish_scan.gdshader` / `furniture_scan.gdshader` 也使用中性细节系数，Wood062 实测均值(.1223,.0886,.0710)、Fabric(.4647,.4762,.4854)与既有常量一致。以逐通道实测均值、.65强度和 [.45,1.75] 钳制模拟 P8，Wood平均调制(0.9994,0.9991,0.9989)，织物(1,1,1)，非真实片元采样。
+- 别墅 P4/P5 是叶片/家具网格，不是整图扫描材质改造。原 `villa_visual_quality.gd` 已对有贴图的标准材质开启各向异性；上层布料已有程序化纹理，服务区已有独立PBR管线（`villa_upper_builder.gd`/`villa_service_builder.gd`）。不套用商城颜色、不把未改部分冒称已覆盖。
+
+**决策**：第二轮先做普通木材/织物的独立原色校准对照，量化相同真实贴图在原乘色和受控归一化下的色彩与细节；不立即全图提高亮度或更改正式环境的光照。N1和M1的旧材质、兼容路径与历史RTX结果不动。Q1a 无修改游戏运行时或新素材；Q1b 重点将校准与独立材质展场可视化联系起来，按可验证结果选择狭窄候选，避免影响实际游戏可见性。
