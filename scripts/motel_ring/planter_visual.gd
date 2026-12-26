@@ -7,7 +7,7 @@ const SoilTop:=1.312
 static var _soil_mesh: BoxMesh
 static var _soil_material: StandardMaterial3D
 
-static func install(root: Node3D, id: String) -> bool:
+static func install(root: Node3D, id: String, trimmed_meshes: Variant = null) -> bool:
     if OS.get_environment("CQB_MOTEL_ROOTED_PLANTERS")=="0":
         return false
     if root.get_meta("motel_kind","")!="motel_planter":
@@ -34,8 +34,19 @@ static func install(root: Node3D, id: String) -> bool:
         return false
     # The existing wooden rim and grey vessel remain exact; never alter
     # the shared catalog mesh or the independently authored body shapes.
-    var existing:=visual.mesh.duplicate() as ArrayMesh
-    existing.surface_remove(shrub)
+    # Within one art-build pass only, share the identical immutable trimmed
+    # vessel resource by its original mesh handle. No cross-scene cache,
+    # and never share between different source resources or mutate a source.
+    var source := visual.mesh as ArrayMesh
+    var reuse := trimmed_meshes is Dictionary and OS.get_environment("CQB_MOTEL_SHARED_PLANTER_MESH")!="0"
+    var existing: ArrayMesh
+    if reuse:
+        existing=trimmed_meshes.get(source) as ArrayMesh
+    if existing==null:
+        existing=source.duplicate() as ArrayMesh
+        existing.surface_remove(shrub)
+        if reuse:
+            trimmed_meshes[source]=existing
     visual.mesh=existing
     if _soil_mesh==null:
         _soil_mesh=BoxMesh.new()

@@ -62,10 +62,11 @@ static func apply_structure(w:Node3D)->int:
 static func apply_planters(w:Node3D)->int:
     # Prefer catalog-verified rooted plants, with the existing look as fallback.
     var planters:=0
+    var trimmed_meshes: Dictionary={} # only this cosmetic build pass owns the cache
     for id in w.props.by_id:
         if not String(id).begins_with("court.planter"):continue
         var n:Node3D=w.props.by_id[id]
-        if PlanterVisual.install(n,String(id)):
+        if PlanterVisual.install(n,String(id),trimmed_meshes):
             planters+=1
             continue
         for child in n.get_children():

@@ -47,6 +47,7 @@ CASES = (
     Case("p4-villa-rosette", "tests/villa_rosette_contract.tscn", "VILLA_ROSETTE_CONTRACT", True),
     Case("p5-villa-indices", "tests/villa_indexed_detail_contract.tscn", "VILLA_INDEX_CONTRACT", True),
     Case("p6-motel-planters", "tests/motel_rooted_planters_contract.tscn", "MOTEL_PLANTER_CONTRACT", True),
+    Case("q3-planter-mesh", "tests/motel_planter_mesh_sharing_contract.tscn", "MOTEL_PLANTER_MESH_CONTRACT"),
     Case("q1-reflection", "tests/reflection_calibration_contract.gd", "REFLECTION_CALIBRATION_CONTRACT"),
     Case("q1-calibration", "tests/material_calibration_contract.gd", "MATERIAL_CALIBRATION_CONTRACT"),
     Case("p8-motel-furniture", "tests/motel_furniture_scan_contract.tscn", "MOTEL_FURNITURE_CONTRACT", True),
@@ -57,7 +58,7 @@ FLAGS = (
     "CQB_SITE_SCAN_LOOK", "CQB_PROP_WEAK_VISUAL_CACHE", "CQB_SITE_FOLDED_CURTAINS",
     "CQB_DEPOT_SCAN_STRUCTURE", "CQB_MOTEL_SCAN_FINISH", "CQB_MOTEL_MOUNTED_FIXTURES",
     "CQB_VILLA_ROOTED_ROSETTES", "CQB_VILLA_INDEXED_DETAILS", "CQB_MOTEL_ROOTED_PLANTERS",
-    "CQB_MOTEL_FURNITURE_SCAN",
+    "CQB_MOTEL_FURNITURE_SCAN", "CQB_MOTEL_SHARED_PLANTER_MESH",
 )
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 ERROR = re.compile(r"^\s*(?:SCRIPT ERROR|ERROR):", re.MULTILINE)
@@ -154,7 +155,7 @@ def save_summary(output: Path, summary: dict) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", help="Godot console executable path (or GODOT environment variable)")
-    parser.add_argument("--suite", choices=("all", "day"), default="all", help="all 19 environment contracts or seven current day contracts")
+    parser.add_argument("--suite", choices=("all", "day"), default="all", help="all 20 environment contracts or seven current day contracts")
     parser.add_argument("--case", action="append", choices=[case.name for case in CASES], help="select one or more specific cases instead of suite")
     parser.add_argument("--list", action="store_true", help="list test entry points without executing anything")
     parser.add_argument("--out", type=Path, help="new, non-existing log folder")

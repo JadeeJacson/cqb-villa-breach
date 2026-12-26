@@ -64,3 +64,12 @@
 - 独立 `scenes/labs/reflection_calibration.tscn` 只有固定摄影棚面板、同一球 Mesh 的六个材质球（tile介质及steel金属各三档粗糙度 .16/.46/.82，单独固定粗糙度以避免把ORM G纹理混入这一变量），一个正交相机、一个不投影灯、一只 UPDATE_ONCE 封闭静态 ReflectionProbe；面板用于产生可辨识的环境反射，不加真实场景装饰。三个档：F1 Linear 无probe；F2 Linear 开probe；F3 AGX 开probe。前两档只变probe可见性，后两档只变 tone mapper，其他灯光/相机/材质身份几何及曝光相同；不宣称视觉亮度相等。明确禁用SSR、SSAO、SSIL、SDFGI、fog、glow，不增加地图照明开销。Forward+ 非 headless 才允许 F2/F3，其他后端显示不可用并回 F1；未知选项亦安全回退。场景专属配置，不写全局设置或用户资料。支持 `-- --profile=linear|probe|agx` 初始值，编辑器直接运行此场景即可并用 F1/F2/F3 比较。
 - Godot 4.7.2 ed1daf0bf 独立导入，32个未修改源blob、12张纹理SHA-256核对。新 57/57，原Q1a2 185/185，runner单测14/14；真实runner两项2/2，零ERROR/WARNING。[结果](q1b-reflection-contracts.json)。测试在 dummy renderer 下另模拟 Forward+ capability=true，检查环境属性切换与不变项，不冒称反射图或实际GPU渲染。白名单19项；原 day 七项不变。命令 `python tools/run_visual_contracts.py --case q1-reflection --case q1-calibration`。
 - 当前未实测原生 Forward+、曝光/反射外观及真实花费，不把该研究设置推广至正式地图，也没有改原Open Effects lab或游戏照明。下一个时段优先真实资源开销审计与普通装饰共享，避免继续叠加无GPU验收的反射档。
+
+## Q3a · 同一场景内旅舍花槽饰面网格去重
+
+源提交 `52a556ac0c60757a1778957fa6cc06557ab69051`，12月26日16:08 UTC−6轮次。P6已将原四个花槽的圆柱绿植替换为实际扎根叶片，但 `planter_visual.gd` 每个实例都 duplicate 同一原目录 ArrayMesh 再删同一个 shrub surface。四个槽共四份完全相同的灰槽/木沿网格资源，没必要。选这个已经明确验证的普通装饰部件，不改原始目录、形状、节点、用途或场景可见性。
+
+- `art_finish.apply_planters` 单一美术构建 pass 持有局部 Dictionary，`PlanterVisual.install` 在原完整 recipe/默认材质指针等检查通过后，以实际原 Mesh 资源身份为 key，首次 duplicate 并删旧 shrub 面，后续同源共享已裁剪的网格。不同原 mesh 即使数值一样也不共享。原源 mesh 不动，8份不同种子的连续叶片、soil、所有原材质引用和 AABB/变换/数组不动；一轮结束缓存释放，不增长期全局持有。 `CQB_MOTEL_SHARED_PLANTER_MESH=0` 回 P6 完全独立复制；原 `CQB_MOTEL_ROOTED_PLANTERS=0` 旧外观保持。
+- 实际四槽最小隔离项目：唯一普通槽/沿 mesh 4→1，CPU逻辑 packed 数组 10,368→2,592 bytes（减少7,776 B / 75%，**只是该小切片唯一数组**）；原8个叶片网格继续各自不同，源 mesh三面不被改。两个场景分别生成各自共享网格；释放场景后的新 mesh 弱引用存活数为0；同场景故意给一个槽不同源 handle，产生2个独立裁剪资源。不是GPU显存、draw call或帧率。
+- Godot 4.7.2 ed1daf0bf 实际原文件32 blob SHA、6扫描纹理manifest SHA256；一次资源导入后真实runner三项3/3（新23、P6 81、P8 1906）零ERROR/WARNING，runner 14/14。首次测试误把 Godot 自动递增的 CollisionShape3D 节点名当稳定标识，经实际 diff 定位后按固定顺序的类型/位姿/尺寸比较，未改变生产代码或放宽几何约束复跑成功。[证据](q3a-planter-mesh-contracts.json)。新增第20项白名单；`--suite day` 原7项保持。单项 `python tools/run_visual_contracts.py --case q3-planter-mesh`。
+- 本轮是在已有正式美术适配上的等价资源去重，未增加视觉层级、碰撞或灯光。由于单个切片节省很小，下一轮审查更有价值的真实普通装饰或资源生命周期重复，避免把它包装成整图FPS飞跃。
