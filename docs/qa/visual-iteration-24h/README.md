@@ -94,3 +94,10 @@ Godot 4.7.2-stable（官方 ed1daf0bf）独立导入实际北仓 level/recipes�
 - `python tools/run_visual_contracts.py --suite day --godot <Godot 4.7.2> --out <new-directory>`：官方 ed1daf0bf，一次成功 import，七个独立进程全部通过，无 ERROR/WARNING。P1 22、P2 6304、P3 367、P4 54、P5 1981、P6 81、P8 1906，共10,715个合同断言（不是10,715个独立测试）。runner 单元测试14/14。
 - [结构化结果](p9-day-contracts.json) 保存真实运行记录。北仓原合同注入无关门占位；旅舍 P2 原合同关闭预览门和玻璃行为，隔离项目仅为未使用的两依赖提供类型占位；P8按原范围实例化223个 primitive 记录，不加载17个导入模型。其余实际源和记录无替换。与此前单独隔离验证不同，这次七个合同使用同一当前源快照和一次导入。
 - 不代表整个仓库17项合约全部已运行，也不是完整游戏启动或真实 GPU shader 编译、画面、FPS/显存测量。完整主游戏与原生 RTX 验收仍未完成。无新增运行时代码或资产，原回退开关不变。
+
+## P10 · 通用材质、资源生命周期与幕布集中回归
+
+源提交 `0acc1c01c83381e12a03ee7116972401039a1e79`，2026-12-26 10:14 UTC。将 N1–N3 现有合同纳入同一次隔离导入后的三进程回归，检查最新共享材质源未破坏之前的电视台试点。67个原始文件 Git blob SHA 逐一核对，18张扫描纹理独立 SHA-256 核对。实际 TV station geometry/props、九包目录、PropMaterials、PrimitiveVisual、SiteLevelBuilder/Props 和三项原合同均来自该提交；为避免启动无关功能，隔离 PropCatalog 保留原数据合并/查询，create 仅允许实际无碰撞 `curtain_black` 记录走真实 PrimitiveVisual；Effects.mat 为仅提供原材质参数的夹具。未启动完整工厂或游戏。
+
+- 官方 Godot 4.7.2 ed1daf0bf：`--case site-materials --case prop-cache --case site-curtains`，3/3、1186断言、一次导入与全部进程零 ERROR/WARNING；实际 N1 46、N2 1101、N3 39。N1 624条结构记录不变、10角色升级；N2 旧回退档48 mesh/54 material 对新档0/0；N3 3面原幕布共享1个网格、3180三角。与 P9 合计两套隔离项目覆盖10/17白名单合同、11,901断言，仍不是整仓库一键全套运行。
+- [结构化结果](p10-shared-contracts.json)；本次不改运行时代码。未实测 Forward+、FPS/显存或商城原 Texture RID 退出警告。后续重点为收尾验收而非叠加无原生反馈的新材质。

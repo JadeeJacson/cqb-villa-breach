@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "headless_visual_contracts",
+  "started_utc": "2026-12-26T10:14:34.367992+00:00",
+  "gpu_or_fps_measured": false,
+  "status": "passed",
+  "selected": [
+    "site-materials",
+    "prop-cache",
+    "site-curtains"
+  ],
+  "version": "4.7.2.stable.official.ed1daf0bf",
+  "import": {
+    "exit_code": 0,
+    "process_error": null,
+    "elapsed_s": 16.008,
+    "errors": 0,
+    "warnings": 0
+  },
+  "cases": [
+    {
+      "name": "site-materials",
+      "path": "tests/site_scan_profile_contract.tscn",
+      "marker": "SITE_SCAN_CONTRACT",
+      "log": "site-materials.log",
+      "exit_code": 0,
+      "process_error": null,
+      "elapsed_s": 0.996,
+      "errors": 0,
+      "warnings": 0,
+      "status": "passed",
+      "checks": 46,
+      "failures": 0,
+      "reasons": []
+    },
+    {
+      "name": "prop-cache",
+      "path": "tests/prop_visual_cache_contract.tscn",
+      "marker": "PROP_VISUAL_CACHE_CONTRACT",
+      "log": "prop-cache.log",
+      "exit_code": 0,
+      "process_error": null,
+      "elapsed_s": 1.32,
+      "errors": 0,
+      "warnings": 0,
+      "status": "passed",
+      "checks": 1101,
+      "failures": 0,
+      "reasons": []
+    },
+    {
+      "name": "site-curtains",
+      "path": "tests/site_folded_curtain_contract.tscn",
+      "marker": "SITE_CURTAIN_CONTRACT",
+      "log": "site-curtains.log",
+      "exit_code": 0,
+      "process_error": null,
+      "elapsed_s": 0.965,
+      "errors": 0,
+      "warnings": 0,
+      "status": "passed",
+      "checks": 39,
+      "failures": 0,
+      "reasons": []
+    }
+  ],
+  "passed_cases": 3,
+  "finished_utc": "2026-12-26T10:14:54.479297+00:00",
+  "source_commit": "0acc1c01c83381e12a03ee7116972401039a1e79",
+  "verified_original_git_blobs": 67,
+  "verified_scan_textures": 18,
+  "total_assertions": 1186,
+  "scope": "Isolated source project; 67 original Git blobs verified before local fixture replacement. Actual nine-pack catalogue records and original data merge/query code, actual PrimitiveVisual/PropMaterials, TV geometry/props, actual tests. PropCatalog.create replaced by fixture limited to nonphysical curtain_black using real PrimitiveVisual; Effects.mat minimal material fixture. Not entire factory, game, native rendering, GPU or FPS."
+}
