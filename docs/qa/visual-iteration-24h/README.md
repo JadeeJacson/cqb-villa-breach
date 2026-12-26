@@ -77,3 +77,12 @@ Godot 4.7.2-stable（官方 ed1daf0bf）独立导入实际北仓 level/recipes�
 - 自带测试：`python -m unittest discover -s tests/tools -p test_visual_contract_runner.py`。这只证明 runner 的判定/错误路径，非游戏 GPU 验收。
 
 以后方便时只需一次集中验收，不要求逐阶段复测：上述 headless runner 核对结构和素材合同；可选的商城原生对照仍用 `python tools/mall_visual_bench/run.py --order m2,m7`（裸命令是历史 legacy/M1/M2，不包含当前新候选；运行仅覆盖商城，不是全图或 GPU time）。其他地图看一遍正常环境外观即可。
+
+## P8 · 环廊旅舍普通家具真实木纹和织物（不复制基础网格）
+
+源提交 `a8d4ba36ed32204c5ec1e3ab428893504d092e9c`。P2 已改建筑面，旅舍独立 PropFactory 的普通家具仍用无贴图的 StandardMaterial3D。真实 props 240条，其中223条纯 primitive、17条含已导入真实模型；选中14种普通家具（床、柜、桌椅、架等）98条，木、深木、织物三类原始材质角色。不把商城调色覆盖到旅舍，不替换真实 GLTF。
+
+- 新 `furniture_scan.gdshader` 两套既有 CC0 Wood062/Fabric082A 的6张图，物件局部米尺度、轴向投影每片元一个 albedo/normal/ORM triplet；保留原 base_color 和 roughness 锚点。直接把 Wood062乘到原深木 tint 会成近黑，实测线性 RGB 均值约(.122,.089,.071)，Fabric(.465,.476,.485)，归一化并限制明暗变化。以原贴图逐像素计算（非游戏渲染）：正常木纹的平均色乘数约(1.001,.997,.999)，深木(1.001,.997,.999)，织物(1.000,1.000,1.000)，避免大面积降亮度；真实光照表面仍需 GPU 验收。法线和粗糙度变化为候选。
+- 仅在实际旅舍 `preview.build_world`（World共享）的原 props.build 后设置 MeshInstance 的 surface override；不修改 default、原共享 ArrayMesh/cache、其他材质或节点，场景共3个新 ShaderMaterial。仅已证实纯 primitive kinds，原材质指针准确匹配，已有自定义 override 或含模型 recipe 跳过。P6庭院花槽、玻璃、屏幕、自发光、金属与原 glTF全保持。开关 `CQB_MOTEL_FURNITURE_SCAN=0`（新场景构建）回原样，不改变其他地图。
+- Godot 4.7.2 ed1daf0bf 隔离实际完整 catalog/props、原 Factory、6张真实扫描哈希匹配；实例化223实际纯 primitive 行，17 GLTF 行未实例化且代码明确不处理；98个真实家具/197 surface override，214原碰撞及33个唯一原网格引用、AABB、变换、三角形不变。3个场景材质弱引用在释放所有场景实例后0个存活；默认材质和新创建的原缓存实例无修改。1906/1906断言通过，P6 81/81回归通过，P7 runner 14/14测试通过，真实 runner P6/P8 2/2。未运行完整旅舍、GPU shader编译、原生画面、FPS或VRAM；局部低成本是设计目标，不是实测。
+- 一键入口相应新增第17个合同，`--suite day` 现包括7个运行时 P1–P6/P8 合同（P7仅工具）。独立命令：`godot --headless --path . res://tests/motel_furniture_scan_contract.tscn`。下一轮优先整批源回归或有明确证据的通用问题，不无目的加纹理。

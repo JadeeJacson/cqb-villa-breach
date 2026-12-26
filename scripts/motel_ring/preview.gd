@@ -66,6 +66,7 @@ func build_world(with_preview_doors: bool = true) -> void:
 	props.props_path = "res://data/levels/motel_ring/motel.props.json"
 	add_child(props)
 	build_counts["props"] = props.build()
+	preload("res://scripts/motel_ring/furniture_scan.gd").apply(props.by_id)
 	decorate()
 	build_counts["tactical"] = preload("res://scripts/motel_ring/tactical_fitout.gd").build(self)
 	build_counts["finish"] = preload("res://scripts/motel_ring/art_finish.gd").apply(self)

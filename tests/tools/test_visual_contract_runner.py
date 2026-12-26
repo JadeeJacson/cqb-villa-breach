@@ -75,7 +75,7 @@ class VisualContractRunnerTests(unittest.TestCase):
         sink = io.StringIO()
         with redirect_stdout(sink), patch.object(runner, "locate_godot", side_effect=AssertionError("list must not start Godot")):
             self.assertEqual(runner.main(["--list", "--suite", "day"]), 0)
-        self.assertEqual(len(sink.getvalue().splitlines()), 6)
+        self.assertEqual(len(sink.getvalue().splitlines()), 7)
 
     def test_script_and_scene_commands(self):
         with tempfile.TemporaryDirectory() as folder:
