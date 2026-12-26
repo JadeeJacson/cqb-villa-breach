@@ -66,3 +66,14 @@ Godot 4.7.2-stable（官方 ed1daf0bf）独立导入实际北仓 level/recipes�
 - `godot --headless --path . res://tests/motel_rooted_planters_contract.tscn`。隔离只创建原4个槽，并通过实际美术入口；未启动全图或其他导入模型，未实测GPU、显存、FPS，也未做实际游戏画面对比。
 
 下一轮如有独立的环境视觉／渲染资源缺口可继续，否则优先整批回归、验收基础设施和收尾。
+
+## P7 · 一次性纯视觉回归入口（不要求逐阶段实测）
+
+源提交 `e8b9565e7f8a696533e88a6eefaa95381b8d2731`。此前每个阶段都有可独立执行的 Godot 合同，但需要记住 IDE、script/scene 的不同命令和判定标记，不适合一次集中验收。新增标准库 Python `tools/run_visual_contracts.py`，不修改任何运行时游戏内容、不替换或运行 native FPS bench。
+
+- `python tools/run_visual_contracts.py`：执行16个明确白名单环境视觉合同（商城 M1/M2/M4–M7 + 机位规划、通用 N1–N3、P1–P6）。不运行角色、枪械、玩法、AI或全工程测试。默认检查 Godot 4.7.2，按既有 Windows 路径、PATH、`GODOT` 环境变量或 `--godot` 指定一次。首次编辑器资源导入只做一次，已确认资源导入时可 `--skip-import`。每个 case 单独进程和临时用户 profile，清除该研究的旧回退开关（仅子进程、不中断用户当前设置）。输出目录必须全新，逐 case 保存 stdout/stderr 日志、耗时、退出码、判定标记与 JSON summary；不写用户档案、不自动上传。
+- 必须同时满足正确唯一标记、正数断言、零失败、零退出码且无 ERROR 行。超时/缺失标记/重复标记/进程非零均失败；警告单独记数，非忽略错误。版本不符明确报阻塞，除非显式允许比较。可按 `--suite day`（仅P1–P6）、`--case p3-motel-fixtures --case p6-motel-planters` 或 `--list` 选取；完整输出在开头打印的 Output 目录。
+- Python runner 14/14 unit tests 通过，包括实际 timeout 日志保存、错误标记、非零退出码、临时 profile、脚本/场景入口。Godot 4.7.2 ed1daf0bf 当前真实源隔离项目通过 runner 的一次实际 import 与4个独立合同进程：P3 367/367、P4 54/54、P5 1981/1981、P6 81/81，4/4，零 engine ERROR/WARNING。隔离未包含整项目、其他 map GLTF/PBR等；不能称16/16完整集通过。
+- 自带测试：`python -m unittest discover -s tests/tools -p test_visual_contract_runner.py`。这只证明 runner 的判定/错误路径，非游戏 GPU 验收。
+
+以后方便时只需一次集中验收，不要求逐阶段复测：上述 headless runner 核对结构和素材合同；可选的商城原生对照仍用 `python tools/mall_visual_bench/run.py --order m2,m7`（裸命令是历史 legacy/M1/M2，不包含当前新候选；运行仅覆盖商城，不是全图或 GPU time）。其他地图看一遍正常环境外观即可。
