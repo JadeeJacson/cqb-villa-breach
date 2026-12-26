@@ -56,3 +56,11 @@
 - CPU source-pixel 对照 `python tools/material_calibration_preview.py --image material-q1.png --report material-q1.json`，仅模拟线性 albedo 颜色再转 sRGB，不模拟 GPU/法线/光照。实际源色五行各档平均线性亮度相对于 flat：三种木材 raw 9.88–10.12%、35% 41.39–41.55%、normalized 99.91%；两种织物 raw 47.51%、35% 65.88%、normalized 100.0%。[可复跑数据](q1b-calibration.json)。图中保留木纹明暗细节，35%是从旧外观逐步回到原色的可选保守试验档，非默认推荐。
 - Godot 4.7.2 ed1daf0bf 真扫描6纹理 SHA256核对，17个未修改的拉取文件Git blob核对；实际隔离资源导入无ERROR/WARNING。独立合同185/185（同一网格/三张纹理/每行原颜色和参数/唯一光及相机/无碰撞），一键runner真实1/1，runner单测14/14。白名单现在18项，历史 `--suite day` 七项保持。运行 `python tools/run_visual_contracts.py --case q1-calibration`。用编辑器直接运行此独立场景（建议16:9），无需启动正式游戏，亦不需要用户逐轮测试。
 - 仅 source-pixel 证据和 headless 资源/结构检查，尚未实证 Forward+ shader 编译、灯光画面、GPU时间。没有在正式地图启用，不改变原始灯光、全局色调或材质。本轮结束后继续审查独立展场的反射和质量设置，以固定参数比较，不对照明全局作猜测性调整。
+
+## Q1b · 固定反射/色调映射影棚对照
+
+源提交 `6b530651dbbb6cbd347c2a17712272e8986e0bc1`，12月26日14:08 UTC−6轮次。审读 [官方 GI demo](https://github.com/godotengine/godot-demo-projects/tree/cae8dc567a56d3e7936f171bcb85f0ccb9634ad0/3d/global_illumination) 的4.7项目和说明，按其可开关 ReflectionProbe 对照思路自行实现独立影棚；[Graphics Settings](https://github.com/godotengine/godot-demo-projects/tree/2e50cceea4d46b2547995eef0b3eb5d0b97c83eb/3d/graphics_settings) 仅参考 capability gating。官方 MIT 软件许可证已核对，GI示例地图单独CC BY 4.0；不借用其地图、代码或素材。使用已有 Tiles078/Metal010 六张真实CC0图，另外复用此前原色校准展场的六纹理回归。没有新增外部资产与依赖。
+
+- 独立 `scenes/labs/reflection_calibration.tscn` 只有固定摄影棚面板、同一球 Mesh 的六个材质球（tile介质及steel金属各三档粗糙度 .16/.46/.82，单独固定粗糙度以避免把ORM G纹理混入这一变量），一个正交相机、一个不投影灯、一只 UPDATE_ONCE 封闭静态 ReflectionProbe；面板用于产生可辨识的环境反射，不加真实场景装饰。三个档：F1 Linear 无probe；F2 Linear 开probe；F3 AGX 开probe。前两档只变probe可见性，后两档只变 tone mapper，其他灯光/相机/材质身份几何及曝光相同；不宣称视觉亮度相等。明确禁用SSR、SSAO、SSIL、SDFGI、fog、glow，不增加地图照明开销。Forward+ 非 headless 才允许 F2/F3，其他后端显示不可用并回 F1；未知选项亦安全回退。场景专属配置，不写全局设置或用户资料。支持 `-- --profile=linear|probe|agx` 初始值，编辑器直接运行此场景即可并用 F1/F2/F3 比较。
+- Godot 4.7.2 ed1daf0bf 独立导入，32个未修改源blob、12张纹理SHA-256核对。新 57/57，原Q1a2 185/185，runner单测14/14；真实runner两项2/2，零ERROR/WARNING。[结果](q1b-reflection-contracts.json)。测试在 dummy renderer 下另模拟 Forward+ capability=true，检查环境属性切换与不变项，不冒称反射图或实际GPU渲染。白名单19项；原 day 七项不变。命令 `python tools/run_visual_contracts.py --case q1-reflection --case q1-calibration`。
+- 当前未实测原生 Forward+、曝光/反射外观及真实花费，不把该研究设置推广至正式地图，也没有改原Open Effects lab或游戏照明。下一个时段优先真实资源开销审计与普通装饰共享，避免继续叠加无GPU验收的反射档。
