@@ -3,6 +3,7 @@ extends RefCounted
 const ShaderFile=preload("res://assets/motel_ring/finish.gdshader")
 const ScanShader=preload("res://assets/motel_ring/finish_scan.gdshader")
 const SharedSurfaces=preload("res://scripts/world/materials/realistic_surfaces.gd")
+const PlanterVisual=preload("res://scripts/motel_ring/planter_visual.gd")
 # Preserve the authored palette and tile layout; only these three finish
 # roles gain a scan. No extra geometry is generated.
 const SCAN_ROLES := {
@@ -58,13 +59,15 @@ static func apply_structure(w:Node3D)->int:
             if row.get("outdoor",false) and purpose=="corridor":n.material_override=exterior
     return mats.size()+2
 
-static func apply(w:Node3D)->Dictionary:
-    var finish_surfaces:=apply_structure(w)
-    # Replace placeholder dark fabric shrubs with botanical-looking leaf volumes.
+static func apply_planters(w:Node3D)->int:
+    # Prefer catalog-verified rooted plants, with the existing look as fallback.
     var planters:=0
     for id in w.props.by_id:
         if not String(id).begins_with("court.planter"):continue
         var n:Node3D=w.props.by_id[id]
+        if PlanterVisual.install(n,String(id)):
+            planters+=1
+            continue
         for child in n.get_children():
             if child is MeshInstance3D:
                 var source:=child.mesh as ArrayMesh
@@ -80,6 +83,11 @@ static func apply(w:Node3D)->Dictionary:
             leaf.mesh=mesh;leaf.material_override=w.mat("536a45" if k%2==0 else "364d38")
             leaf.position=Vector3(-.55+k*.25,1.64+sin(k*1.7)*.10,sin(k*2.4)*.24);n.add_child(leaf)
         planters+=1
+    return planters
+
+static func apply(w:Node3D)->Dictionary:
+    var finish_surfaces:=apply_structure(w)
+    var planters:=apply_planters(w)
     # Signs sit flush on actual wall faces, never across an opening or a path.
     for fid in ["f1","f2"]:
         var y:=0.0 if fid=="f1" else 3.3

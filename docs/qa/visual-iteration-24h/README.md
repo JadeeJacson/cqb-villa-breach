@@ -56,3 +56,13 @@ Godot 4.7.2-stable（官方 ed1daf0bf）独立导入实际北仓 level/recipes�
 - Godot 4.7.2 ed1daf0bf：实际 Kit/Outdoor 实现，20个上层家具、10个室外家具实际记录和上层原四条额外被面缝线；其余场景未启动，使用同一测试材质字典（已从原 Art palette/叶色初始化，未加载整图导入纹理）。原 282 个可见网格，265个隔离碰撞形状/位姿相同；255个使用新索引化的实例（含重复缓存实例）、91个唯一变更网格。展开三角形逐顶点位置、法线、UV、颜色完全相等，所有材质引用和 AABB 一致。受影响实例顶点记录 35,676→24,752（-30.62%）；91个唯一资源的逻辑 CPU 顶点/法线/UV/32位索引数组字节 448,896→344,368（-23.29%，减少104,528字节），不是 GPU buffer、VRAM 或整个地图内存。同样的三角形和实例数，不能宣称 draw calls/FPS 改善。
 - `VILLA_INDEX_CONTRACT checks=1981 failures=0`，P4 植栽 54/54 原合同复跑通过。测试首轮类型推断明确化后复跑，无实际生产逻辑差异。命令：`godot --headless --path . res://tests/villa_indexed_detail_contract.tscn`。
 - 下一轮考虑更有意义的跨地图视觉资源或环境美术缺口；避免将小幅局部数组节省包装成全局性能飞跃。
+
+## P6 · 将已验证的扎根叶片推广到旅舍庭院
+
+源提交 `d55afd8d306f20caf3186906518529d5e8f02dda`。旅舍实际 catalog 的 `motel_planter` 是2×1.25×1.4灰色槽体、1.8×0.1×1.2木顶沿、两个原 fabric_dark 圆柱体，ArtFinish 另叠加五个悬起的球体叶。实际 props 中恰好4个 `court.planter`。不能直接把别墅小槽尺寸套用，选择该具体 primitive recipe。
+
+- 新 `planter_visual.gd` 验证实际 catalog 完整 recipe（JSON数值类型一致）、原三面材质引用与实际 root kind；不认识的素材保留旧路径。只 duplicate 现有 ArrayMesh，再移除原两个圆柱的唯一 fabric surface；原灰槽和木顶沿顶点/材质完全保留，原共享 catalog mesh 不修改。原顶沿1.3m，在内侧放12mm薄土面，两个10叶紧凑 rosette 根部深入土面3mm。坡度、尺寸、原色与原圆柱高度适配，无新物理节点、纹理、灯光或每帧脚本。P4 helper 增加可选 compact（6段、10叶），P4默认15叶/9段不变。 `CQB_MOTEL_ROOTED_PLANTERS=0` 回原 cylinder+五球路径。
+- Godot 4.7.2 ed1daf0bf 实际完整 catalog JSON / props JSON + 原 MotelRingPropFactory、ArtFinish.apply_planters、RootedRosette 及原材质。4个真实槽的原变换、4个原隔离碰撞尺寸与变换、灰槽/木沿两套真实数组材质均不变，共享源三面 mesh 未修改。旧24→新16可见网格；32→20面材质 surface（非原生 draw call）；3072→2064三角形（-32.81%），80片曲面叶。81/81合同通过；P4默认档 54/54回归通过。首轮 catalog 比较发现 JSON 整数解析为 float，与代码整数 literal 不相等，使用准确 float recipe 后复跑，是真实源匹配而非放宽门槛。初次失败不作为完成。
+- `godot --headless --path . res://tests/motel_rooted_planters_contract.tscn`。隔离只创建原4个槽，并通过实际美术入口；未启动全图或其他导入模型，未实测GPU、显存、FPS，也未做实际游戏画面对比。
+
+下一轮如有独立的环境视觉／渲染资源缺口可继续，否则优先整批回归、验收基础设施和收尾。

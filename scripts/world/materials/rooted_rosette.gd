@@ -16,7 +16,7 @@ static func foliage_material() -> StandardMaterial3D:
         _material.metallic=0.0
     return _material
 
-static func create(size: Vector3, soil_top: float, dark: Color, light: Color, seed: int) -> MeshInstance3D:
+static func create(size: Vector3, soil_top: float, dark: Color, light: Color, seed: int, compact: bool=false) -> MeshInstance3D:
     var available := size.y-soil_top
     var random := RandomNumberGenerator.new()
     random.seed=seed
@@ -24,7 +24,8 @@ static func create(size: Vector3, soil_top: float, dark: Color, light: Color, se
     builder.begin(Mesh.PRIMITIVE_TRIANGLES)
     # Stagger three tiers: longer spreading leaves, middle leaves, and
     # narrower upright buds. Each base starts 3mm inside the soil.
-    var tiers := [[6,.32,.078,.43,.23],[6,.24,.065,.68,.13],[3,.135,.043,.91,.06]]
+    var tiers := [[4,.32,.085,.43,.23],[4,.24,.073,.68,.13],[2,.135,.052,.91,.06]] if compact else [[6,.32,.078,.43,.23],[6,.24,.065,.68,.13],[3,.135,.043,.91,.06]]
+    var segments := 6 if compact else SEGMENTS
     for tier in tiers.size():
         var config: Array=tiers[tier]
         for leaf in int(config[0]):
@@ -36,10 +37,10 @@ static func create(size: Vector3, soil_top: float, dark: Color, light: Color, se
             var rise: float=config[3]*random.randf_range(.93,1.02)
             var arch: float=config[4]
             var tint := dark.lerp(light,random.randf_range(.15,.72))
-            for segment in SEGMENTS:
+            for segment in segments:
                 for side in 2:
                     for point: Vector2i in [Vector2i(segment,side),Vector2i(segment+1,side),Vector2i(segment+1,side+1),Vector2i(segment,side),Vector2i(segment+1,side+1),Vector2i(segment,side+1)]:
-                        var t:=float(point.x)/SEGMENTS
+                        var t:=float(point.x)/segments
                         var across:=float(point.y-1)
                         var taper:=.018+.982*pow(maxf(sin(PI*t),0.0),.79)
                         var plan:=radial*(.012+length*t)+cross*(across*width*taper)
@@ -57,6 +58,6 @@ static func create(size: Vector3, soil_top: float, dark: Color, light: Color, se
     node.mesh=builder.commit()
     node.material_override=foliage_material()
     node.set_meta("soft_foliage_no_cover",true)
-    node.set_meta("rooted_leaf_count",LEAF_COUNT)
+    node.set_meta("rooted_leaf_count",10 if compact else LEAF_COUNT)
     node.set_meta("soil_top",soil_top)
     return node
