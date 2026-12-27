@@ -87,7 +87,7 @@ func run()->void:
             for bone in scene.skeleton.get_bone_count():
                 check(scene.skeleton.get_bone_pose_rotation(bone).is_finite(),"finite target pose")
             check(not scene.select_motion("unknown"),"unapproved clip ignored")
-            for mode in ["conservative","compact"]:
+            for mode in ["conservative","conservative_low","compact"]:
                 if FileAccess.file_exists(scene.BUDGET_PATHS[mode]):
                     scene.player.seek(.37,true)
                     check(scene.select_budget(mode),"prepared budget variant")
@@ -95,14 +95,36 @@ func run()->void:
                     check(is_equal_approx(scene.player.current_animation_position,.37),"same phase after budget switch")
                     check(scene.skeleton.get_bone_count()==53,"budget retains rig")
                     check(scene.model.find_children("*","MeshInstance3D",true,false).size()==9,"budget retains mesh parts")
+                    var budget_triangles:=0
+                    var oral_parts:=0
                     var normal_size:=Vector2i.ZERO
                     var hair_size:=Vector2i.ZERO
                     for mesh:MeshInstance3D in scene.model.find_children("*","MeshInstance3D",true,false):
                         var mat:=mesh.mesh.surface_get_material(0) as StandardMaterial3D
+                        for surface in mesh.mesh.get_surface_count():
+                            var arrays:=mesh.mesh.surface_get_arrays(surface)
+                            var tri:int=(arrays[Mesh.ARRAY_INDEX].size() if arrays[Mesh.ARRAY_INDEX]!=null else arrays[Mesh.ARRAY_VERTEX].size())/3
+                            budget_triangles+=tri
+                            if mode=="conservative_low" and ("teeth_base" in mesh.name or "tongue01" in mesh.name):
+                                oral_parts+=1
+                                check(tri==(1780 if "teeth_base" in mesh.name else 224),"exact reduced oral mesh triangles")
+                                var bone_indices:PackedInt32Array=arrays[Mesh.ARRAY_BONES]
+                                var weights:PackedFloat32Array=arrays[Mesh.ARRAY_WEIGHTS]
+                                var width:int=weights.size()/arrays[Mesh.ARRAY_VERTEX].size()
+                                var head:int=scene.skeleton.find_bone("head")
+                                var all_rigid:=true
+                                for i in arrays[Mesh.ARRAY_VERTEX].size():
+                                    var sum_head:=0.0
+                                    for j in width:
+                                        if bone_indices[i*width+j]==head:sum_head+=weights[i*width+j]
+                                    if not is_equal_approx(sum_head,1.0):all_rigid=false
+                                check(all_rigid,"oral LOD remains fully attached to head")
                         if "casualsuit01" in mesh.name and mat.normal_texture!=null:
                             normal_size=Vector2i(mat.normal_texture.get_width(),mat.normal_texture.get_height())
                         if "short01" in mesh.name and mat.albedo_texture!=null:
                             hair_size=Vector2i(mat.albedo_texture.get_width(),mat.albedo_texture.get_height())
+                    check(budget_triangles==(41650 if mode=="conservative_low" else 47214),"expected geometry budget")
+                    if mode=="conservative_low":check(oral_parts==2,"exactly two regenerated mouth parts")
                     check(normal_size==Vector2i(2048,2048),"normal map resolution unchanged")
                     var expected_hair:=1024 if mode=="compact" else 2048
                     check(hair_size==Vector2i(expected_hair,expected_hair),"expected hair texture dimensions")

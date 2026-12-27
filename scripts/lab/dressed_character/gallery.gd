@@ -7,9 +7,10 @@ const MOTION_CLIPS := ["Idle","Walk","Walk_Formal"]
 const BUDGET_PATHS := {
     "original":MOTION,
     "conservative":"res://artifacts/character_dressed_lab/human-motion-conservative.glb",
-    "compact":"res://artifacts/character_dressed_lab/human-motion-compact.glb"
+    "compact":"res://artifacts/character_dressed_lab/human-motion-compact.glb",
+    "conservative_low":"res://artifacts/character_dressed_lab/human-motion-conservative-low.glb"
 }
-const BUDGET_MODES := ["original","conservative","compact"]
+const BUDGET_MODES := ["original","conservative","conservative_low","compact"]
 # Mesh sole height minima from the 12-phase actual CPU skeleton samples.
 # These are fixed offsets for an independent in-place art display only.
 const DISPLAY_OFFSET := {"Idle":.0366,"Walk":.0299,"Walk_Formal":.0298}
@@ -181,7 +182,7 @@ func select_view(next:String)->bool:
             camera.size=.62
             camera.position=Vector3(.12,.55,2)
             camera.look_at(Vector3(0,.23,0))
-    caption.text="DRESSED CHARACTER / %s / %s\nF1 Full  F2 Portrait  F3 Back  F4 Original/Fitted  F5 Ankles\nF6 Idle  F7 Walk  F8 Formal walk  F9 Static  F10 Texture A/B"%[view,active_motion+" / "+budget_mode if not active_motion.is_empty() else ("fitted" if fitted else "original")]
+    caption.text="DRESSED CHARACTER / %s / %s\nF1 Full  F2 Portrait  F3 Back  F4 Original/Fitted  F5 Ankles\nF6 Idle  F7 Walk  F8 Formal walk  F9 Static  F10 Asset budget A/B"%[view,active_motion+" / "+budget_mode if not active_motion.is_empty() else ("fitted" if fitted else "original")]
     return true
 
 func _unhandled_key_input(event:InputEvent)->void:

@@ -87,3 +87,19 @@ godot --headless --path . --script res://tests/dressed_character_contract.gd
 blender -b --python tools/character_visual_lab/dressed/render_budget.py -- --asset artifacts/character_dressed_lab/human-motion-conservative.glb --out budget-preview.png
 ```
 原始GLB不覆盖，按严格源SHA、同源重跑逐字节相同。证据 [d3a-evidence.json](d3a-evidence.json) 含每张真实纹理散列、尺寸及编码误差。后续若做网格预算，只做独立视觉LOD及像素/形变对照；不因文件变小宣称实际运行帧率提升。
+
+
+## D3b · 独立几何LOD：只先降低刚性口腔内部几何
+
+D3a 的真实人物47,214三角形中，牙齿7,120、舌448是较高但没有表情/口腔动作的内部模型。实际逐顶点检视源GLB：牙齿4,494与舌253顶点均只有一个权重为1的头骨（skin joint44，原53骨）。因此优先做低风险、可证实的刚性内层几何候选；避免先大面积简化受多骨影响的服装、手/脸/头发。不能假定所有角度永远看不见口腔，所以保留全量几何，仅在独立普通动作艺术场提供显式低档。
+
+- Blender 4.3.2 对真实牙齿/舌源网格采用 Collapse decimate 比例25%/50%，源权重原本严格刚性，生成的新网格仍100%绑定原头骨。牙齿7,120→1,780三角形、4494→1465顶点；舌448→224、253→137。再把两个处理后的primitive accessors回填到**准确 D3a 保守纹理 GLB**，不是用 Blender 重新导出整个人物替换。原节点/骨架/材质/纹理/动作/mesh metadata逐项一致，237个其他bufferView数据逐字节相等，仅12个口腔几何bufferView变更；没有新图、骨、动作、功能。源47,214→41,650三角形（−11.78%），对应GLB 12,537,928→12,340,996 B（−1.57%；相对D2b原始文件约−41.88%）。不是GPU显存、FPS或真实draw-call结果。
+- 实际几何静态双向采样：牙齿原→低逐4494顶点到最近表面p95=0.478mm、最大1.176mm，低→原1465顶点p95=0.421mm、最大0.715mm；舌原→低253顶点p95=0.255mm、最大0.391mm、低→原137顶点p95=0.217mm、最大0.296mm。这里只是离散顶点与表面最近点距离，并非完整曲面Hausdorff或所有开合口形变的误差。两网格都保持头骨刚性，原动作字节不变。
+- Blender CPU 实际保守/低档动作GLB各三幅512×512固定同seed 32samples、同光照、idle同相位的正面和斜侧超近脸、walk同相位全身。全身逐像素RGB完全相同；近脸正面/斜侧RGB RMS 0.0264/0.0350（8bit），目视此闭口普通姿态没有可辨别口腔变化。未做说话张口/极端相机或原生 GPU；保留原完整档。
+- Godot 4.7.2 实际独立场新增几何候选切换，保持动画相位、骨架/部件数量、法线/头发纹理尺寸以及两口腔网格每顶点head刚性；**161/161离线断言通过**（含D2b/D3a回归），零ERROR/WARNING。同一源重建候选字节一致，SHA256 `5c65e52f1bc17e4d9e2991331d26f049657d2810769dd5e504d2712616887fbc`。新增F10 `conservative_low` 供与保守同纹理全几何档对照。同一时刻仅展示一个，原角色和真实游戏设置不变。
+
+```text
+python tools/character_visual_lab/dressed/prepare_oral_lod.py --blender <Blender 4.3.2 executable>
+godot --headless --path . --script res://tests/dressed_character_contract.gd
+```
+先按D3a准备保守资产。实际几何审计 `blender -b --python tools/character_visual_lab/dressed/audit_oral.py -- --source artifacts/character_dressed_lab/human-motion-conservative.glb --candidate artifacts/character_dressed_lab/human-motion-conservative-low.glb --out oral-audit.json`；同机位 `render_oral.py -- --asset <对应GLB> --out <目录>`。原程序和源数据不变，不覆盖已有生成物。下一步若探索多骨服装简化须单独核对实际姿态变形与轮廓，不能只看面数。
