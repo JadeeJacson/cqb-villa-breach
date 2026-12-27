@@ -103,3 +103,32 @@ python tools/character_visual_lab/dressed/prepare_oral_lod.py --blender <Blender
 godot --headless --path . --script res://tests/dressed_character_contract.gd
 ```
 先按D3a准备保守资产。实际几何审计 `blender -b --python tools/character_visual_lab/dressed/audit_oral.py -- --source artifacts/character_dressed_lab/human-motion-conservative.glb --candidate artifacts/character_dressed_lab/human-motion-conservative-low.glb --out oral-audit.json`；同机位 `render_oral.py -- --asset <对应GLB> --out <目录>`。原程序和源数据不变，不覆盖已有生成物。下一步若探索多骨服装简化须单独核对实际姿态变形与轮廓，不能只看面数。
+
+
+## D3c · 多骨服装远观LOD：从实际变形筛选比例
+
+在 D3b 低口腔档基础上，真实日常衣着 mesh（包含衬衫、裤子，16,672三角形）拥有多骨权重，不能像刚性内部牙齿那样直接大幅简化。用 Blender 4.3.2 本地独立候选在休息姿态进行 Collapse decimate、保留原有插值骨权重；试了65%和80%三角形目标比例。仅回填筛选后的**单个服装primitive**，不使用重新导出的整个角色。原骨架顺序、53骨、节点层级/原材质、原九个网格引用、动画、原贴图、口腔与其余模型不变；本步243个非目标bufferView逐字节相等，只6个服装bufferView替换（含顶点、法线、UV、关节、权重、index）。
+
+实际 Blender 三普通clip × 8相位的双向采样最近表面，以及原衣物内层皮肤点、袜上沿点筛查。每相位实际骨骼变形，比较相同动画相位的源和候选。误差单位mm；不是连续曲面 Hausdorff，也不是全姿态/物理碰撞。
+
+| 候选 | 服装三角形 | 源→低最高相位p95 | 源→低最大 | 低→源最高p95 | 低→源最大 |
+|---|---:|---:|---:|---:|---:|
+| 65% | 10,836 | 0.521 | 10.513 | 0.330 | 2.940 |
+| 80% | 13,337 | 0.280 | 6.261 | 0.146 | 5.459 |
+
+65%候选源→低最差点位于躯干部侧方，在步态中多骨变形的局部误差较大；32个生成顶点在导出前拥有超过四个权重。80%候选11个生成顶点超四权重，最高舍弃权重约0.01418，实际 glTF 四权重归一化。两候选采样中袜沿超过1mm外侧均0，与源一致；原在衣物内侧的可用皮肤样本没有出现新>1mm外侧点。该指标只覆盖选定区域与24相位，不保证所有穿模。
+
+- 同光照、随机种子12、同32 samples Cycles CPU真实模型4个固定视图（领口idle、步行两帧、裤脚近景），原低口腔高服装对照：65%固定图RGB RMS约1.31/0.71/0.70/1.24；80%约0.77/0.44/0.44/0.80。实际80%近看褶皱、衣领和裤脚轮廓与原接近，未见明显新增白斑；65%虽然更省，但局部形变误差较大。**选择80%作为谨慎远观服装候选**，更高质量的原服装档保留。固定画面指标并非所有角度真实原生效果。
+- 合并 D3b 两内层几何和该服装候选后，源全角色47,214→38,315三角形（约−18.85%）；D3b 41,650→38,315，文件12,340,996→12,233,520 B，较 D2b 原21,235,496 B 减约42.39%。文件体积与几何数量不是实际GPU显存或FPS。SHA256 `944b2ca642ba539b6df5af76550e3728c1fb1e46c178694e079695577bd9c8d5`，同源真实重建字节一致。
+- Godot4.7.2独立实际模型加入可选 F10 `conservative_far` 档，与保守全服装/低口腔档对照，保持动画与相位；全部实际服装skin权重归一化且关节索引有效，实际三角形预算、口腔刚性、9 mesh、53骨及源测试通过，**179/179**离线断言、零ERROR/WARNING。未修改主游戏，无GPU/实际全场FPS证据。保守档适合近观，far档仅作为独立候选，不自行接入角色或自动切换逻辑。
+
+```text
+python tools/character_visual_lab/dressed/prepare_cloth_lod.py --blender <Blender 4.3.2 executable>
+godot --headless --path . --script res://tests/dressed_character_contract.gd
+```
+先准备D3b。真实动作姿态审查：
+```text
+blender -b --python tools/character_visual_lab/dressed/audit_cloth.py -- --source artifacts/character_dressed_lab/human-motion-conservative-low.glb --candidate artifacts/character_dressed_lab/human-motion-conservative-far.glb --out cloth-audit.json
+blender -b --python tools/character_visual_lab/dressed/render_cloth.py -- --asset artifacts/character_dressed_lab/human-motion-conservative-far.glb --out cloth-preview
+```
+保留原资产供逐相位比对。证据[d3c-evidence.json](d3c-evidence.json)。后续优先考虑真实布料和手部视觉表现、集中回归；不再盲目压缩。

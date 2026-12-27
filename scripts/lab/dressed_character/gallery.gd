@@ -8,9 +8,10 @@ const BUDGET_PATHS := {
     "original":MOTION,
     "conservative":"res://artifacts/character_dressed_lab/human-motion-conservative.glb",
     "compact":"res://artifacts/character_dressed_lab/human-motion-compact.glb",
-    "conservative_low":"res://artifacts/character_dressed_lab/human-motion-conservative-low.glb"
+    "conservative_low":"res://artifacts/character_dressed_lab/human-motion-conservative-low.glb",
+    "conservative_far":"res://artifacts/character_dressed_lab/human-motion-conservative-far.glb"
 }
-const BUDGET_MODES := ["original","conservative","conservative_low","compact"]
+const BUDGET_MODES := ["original","conservative","conservative_low","conservative_far","compact"]
 # Mesh sole height minima from the 12-phase actual CPU skeleton samples.
 # These are fixed offsets for an independent in-place art display only.
 const DISPLAY_OFFSET := {"Idle":.0366,"Walk":.0299,"Walk_Formal":.0298}
