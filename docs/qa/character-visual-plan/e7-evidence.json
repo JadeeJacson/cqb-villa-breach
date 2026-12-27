@@ -1,0 +1,189 @@
+{
+  "scope": "Independent decorative material specimens; no collision, lighting or gameplay",
+  "source_textures": {
+    "plaster_albedo.webp": "1c7e32d74e1fdde06de278d4b8107d17111ebd6dfd13876ddc4578d9f1151db5",
+    "plaster_normal.webp": "128518d34356467d4c6c788551f7a9da51962e817a8ce33b1c4049839dbe3361",
+    "plaster_orm.webp": "ef8d29ed736cb29a5db57e91e92a93cc5ce4922ca0a703ac83b6e9d6b39a3600",
+    "wood_albedo.webp": "12c0ebe52273c318e304973f1c1db62275e6b894e290563867eaf62e4286e765",
+    "wood_normal.webp": "86bd29d5e696c06eaa45dbe25a79b2cb1d64f045af2390416438b33f89b7531b",
+    "wood_orm.webp": "7baf2c6dbc6188e7e4be7dce55208e6d209d902954ffd51d4b9ba2dbe20ad0cf",
+    "steel_albedo.webp": "f97baeea89dbdef204fa37e4f6869be159d5c61950011b414e67f071116a69db",
+    "steel_normal.webp": "f7595201bcee1d337004d0b0c9a36f23c1d66673652dfe46d8094aa98f92649b",
+    "steel_orm.webp": "4055184a8e937f78563eb5221de37eb1731f301cb003bdebe4e311594c75045d",
+    "tile_albedo.webp": "987910fbfa61222e5635f3465033e140334f97ebd94eb2a63d39bf8920378909",
+    "tile_normal.webp": "cfd597bde8c99a9a858d257a134230675c91e65b5c236d879c336ad8a33b3b05",
+    "tile_orm.webp": "70406bda3ad4d6e7125432cb71ec2e933645b1fc087ed54c3876d79679ca2a75"
+  },
+  "results": [
+    {
+      "specimen": "column",
+      "quality": "high",
+      "sha256": "6e40aa68adcc40972585bb22ff656bedf22cccfb320dc2abeeb1710e399b6940",
+      "bytes": 1585124,
+      "triangles": 4700,
+      "material_meshes": 5,
+      "bounds_metres": [
+        [
+          -0.3319999873638153,
+          -0.3319999873638153,
+          0.0
+        ],
+        [
+          0.3319999873638153,
+          0.3319999873638153,
+          2.4000000953674316
+        ]
+      ],
+      "embedded_source_images": {
+        "tile_normal.webp": "cfd597bde8c99a9a858d257a134230675c91e65b5c236d879c336ad8a33b3b05",
+        "tile_albedo.webp": "987910fbfa61222e5635f3465033e140334f97ebd94eb2a63d39bf8920378909",
+        "tile_orm.webp": "70406bda3ad4d6e7125432cb71ec2e933645b1fc087ed54c3876d79679ca2a75",
+        "steel_normal.webp": "f7595201bcee1d337004d0b0c9a36f23c1d66673652dfe46d8094aa98f92649b",
+        "steel_albedo.webp": "f97baeea89dbdef204fa37e4f6869be159d5c61950011b414e67f071116a69db",
+        "steel_orm.webp": "4055184a8e937f78563eb5221de37eb1731f301cb003bdebe4e311594c75045d",
+        "plaster_normal.webp": "128518d34356467d4c6c788551f7a9da51962e817a8ce33b1c4049839dbe3361",
+        "plaster_albedo.webp": "1c7e32d74e1fdde06de278d4b8107d17111ebd6dfd13876ddc4578d9f1151db5",
+        "plaster_orm.webp": "ef8d29ed736cb29a5db57e91e92a93cc5ce4922ca0a703ac83b6e9d6b39a3600",
+        "wood_normal.webp": "86bd29d5e696c06eaa45dbe25a79b2cb1d64f045af2390416438b33f89b7531b",
+        "wood_albedo.webp": "12c0ebe52273c318e304973f1c1db62275e6b894e290563867eaf62e4286e765",
+        "wood_orm.webp": "7baf2c6dbc6188e7e4be7dce55208e6d209d902954ffd51d4b9ba2dbe20ad0cf"
+      },
+      "duplicate_build_identical": true,
+      "renders": {
+        "wide": "6e31a40a82529215bc30279e1a1cdaca5d0965112d536f9dae9d11cf658e04ed",
+        "detail": "7cd1810764bccedae52dbff3ecbe120bce74e44e7c81a75d45466553fc5c4caf"
+      }
+    },
+    {
+      "specimen": "column",
+      "quality": "low",
+      "sha256": "5f47c71fc636915cc37c76046ecf1236324336ad285011093c31fa19e5179ef8",
+      "bytes": 1442336,
+      "triangles": 1100,
+      "material_meshes": 5,
+      "bounds_metres": [
+        [
+          -0.3319999873638153,
+          -0.3319999873638153,
+          0.0
+        ],
+        [
+          0.3319999873638153,
+          0.3319999873638153,
+          2.4000000953674316
+        ]
+      ],
+      "embedded_source_images": {
+        "tile_normal.webp": "cfd597bde8c99a9a858d257a134230675c91e65b5c236d879c336ad8a33b3b05",
+        "tile_albedo.webp": "987910fbfa61222e5635f3465033e140334f97ebd94eb2a63d39bf8920378909",
+        "tile_orm.webp": "70406bda3ad4d6e7125432cb71ec2e933645b1fc087ed54c3876d79679ca2a75",
+        "steel_normal.webp": "f7595201bcee1d337004d0b0c9a36f23c1d66673652dfe46d8094aa98f92649b",
+        "steel_albedo.webp": "f97baeea89dbdef204fa37e4f6869be159d5c61950011b414e67f071116a69db",
+        "steel_orm.webp": "4055184a8e937f78563eb5221de37eb1731f301cb003bdebe4e311594c75045d",
+        "plaster_normal.webp": "128518d34356467d4c6c788551f7a9da51962e817a8ce33b1c4049839dbe3361",
+        "plaster_albedo.webp": "1c7e32d74e1fdde06de278d4b8107d17111ebd6dfd13876ddc4578d9f1151db5",
+        "plaster_orm.webp": "ef8d29ed736cb29a5db57e91e92a93cc5ce4922ca0a703ac83b6e9d6b39a3600",
+        "wood_normal.webp": "86bd29d5e696c06eaa45dbe25a79b2cb1d64f045af2390416438b33f89b7531b",
+        "wood_albedo.webp": "12c0ebe52273c318e304973f1c1db62275e6b894e290563867eaf62e4286e765",
+        "wood_orm.webp": "7baf2c6dbc6188e7e4be7dce55208e6d209d902954ffd51d4b9ba2dbe20ad0cf"
+      },
+      "duplicate_build_identical": true,
+      "renders": {
+        "wide": "ec3116cef9d48df5de6405d03076fdb5b29af07c1e6d7838e186e1f7b4ea4635",
+        "detail": "0334e7513a4c5178331e21f10e2d984da1c6c613f4f4af651cf8a984ce558996"
+      }
+    },
+    {
+      "specimen": "ceiling",
+      "quality": "high",
+      "sha256": "e117d8bb50025fea0c8c37219e9a7a2cfb1b27b73cf2fef803631af18e2e41a4",
+      "bytes": 1249688,
+      "triangles": 2820,
+      "material_meshes": 5,
+      "bounds_metres": [
+        [
+          -0.9079999923706055,
+          -0.6000000238418579,
+          -0.03350000083446503
+        ],
+        [
+          0.9079999923706055,
+          0.6000000238418579,
+          0.12000000476837158
+        ]
+      ],
+      "embedded_source_images": {
+        "steel_normal.webp": "f7595201bcee1d337004d0b0c9a36f23c1d66673652dfe46d8094aa98f92649b",
+        "steel_albedo.webp": "f97baeea89dbdef204fa37e4f6869be159d5c61950011b414e67f071116a69db",
+        "steel_orm.webp": "4055184a8e937f78563eb5221de37eb1731f301cb003bdebe4e311594c75045d",
+        "plaster_normal.webp": "128518d34356467d4c6c788551f7a9da51962e817a8ce33b1c4049839dbe3361",
+        "plaster_albedo.webp": "1c7e32d74e1fdde06de278d4b8107d17111ebd6dfd13876ddc4578d9f1151db5",
+        "plaster_orm.webp": "ef8d29ed736cb29a5db57e91e92a93cc5ce4922ca0a703ac83b6e9d6b39a3600",
+        "wood_normal.webp": "86bd29d5e696c06eaa45dbe25a79b2cb1d64f045af2390416438b33f89b7531b",
+        "wood_albedo.webp": "12c0ebe52273c318e304973f1c1db62275e6b894e290563867eaf62e4286e765",
+        "wood_orm.webp": "7baf2c6dbc6188e7e4be7dce55208e6d209d902954ffd51d4b9ba2dbe20ad0cf"
+      },
+      "duplicate_build_identical": true,
+      "renders": {
+        "wide": "deba0936d5d7094d94d79dbd75cb244401ea8fa8d662e61738be29b35303e36f",
+        "detail": "740bb8143e1699e5e04113dfa86ea75f96e66c7714b291f81c137417ad99d318"
+      }
+    },
+    {
+      "specimen": "ceiling",
+      "quality": "low",
+      "sha256": "efe59506c58ae4aec7916da138d36197c4cfa506f2fd16408515b780229c4ae3",
+      "bytes": 1166032,
+      "triangles": 660,
+      "material_meshes": 5,
+      "bounds_metres": [
+        [
+          -0.9079999923706055,
+          -0.6000000238418579,
+          -0.03350000083446503
+        ],
+        [
+          0.9079999923706055,
+          0.6000000238418579,
+          0.12000000476837158
+        ]
+      ],
+      "embedded_source_images": {
+        "steel_normal.webp": "f7595201bcee1d337004d0b0c9a36f23c1d66673652dfe46d8094aa98f92649b",
+        "steel_albedo.webp": "f97baeea89dbdef204fa37e4f6869be159d5c61950011b414e67f071116a69db",
+        "steel_orm.webp": "4055184a8e937f78563eb5221de37eb1731f301cb003bdebe4e311594c75045d",
+        "plaster_normal.webp": "128518d34356467d4c6c788551f7a9da51962e817a8ce33b1c4049839dbe3361",
+        "plaster_albedo.webp": "1c7e32d74e1fdde06de278d4b8107d17111ebd6dfd13876ddc4578d9f1151db5",
+        "plaster_orm.webp": "ef8d29ed736cb29a5db57e91e92a93cc5ce4922ca0a703ac83b6e9d6b39a3600",
+        "wood_normal.webp": "86bd29d5e696c06eaa45dbe25a79b2cb1d64f045af2390416438b33f89b7531b",
+        "wood_albedo.webp": "12c0ebe52273c318e304973f1c1db62275e6b894e290563867eaf62e4286e765",
+        "wood_orm.webp": "7baf2c6dbc6188e7e4be7dce55208e6d209d902954ffd51d4b9ba2dbe20ad0cf"
+      },
+      "duplicate_build_identical": true,
+      "renders": {
+        "wide": "0f70545f847b91136cdd33476cebba8752076341a524aebf5c426bd11d519e1c",
+        "detail": "39c80401ea8606aacc7a9f1cf8c4d3cee0d582a4340c9b186002a8c181bc0e0c"
+      }
+    }
+  ],
+  "godot": {
+    "version": "4.7.2.stable.official.ed1daf0bf",
+    "headless_contract": "97/97",
+    "log_sha256": "175e1b45551ff9934803a4cd52c6345d7627e03f66825a791c9e4826f8d4b224",
+    "scope": "Actual GLB load in isolated art scene, not native rendering"
+  },
+  "render": {
+    "engine": "Blender 4.3.2 Cycles CPU",
+    "samples": 32,
+    "resolution": [
+      900,
+      720
+    ],
+    "seed": 27,
+    "views": [
+      "wide",
+      "detail"
+    ],
+    "native_gpu": false
+  }
+}
