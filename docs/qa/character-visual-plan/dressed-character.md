@@ -22,3 +22,20 @@ godot --headless --path . --script res://tests/dressed_character_contract.gd
 blender -b --python tools/character_visual_lab/dressed/render.py -- --asset-dir artifacts/character_dressed_lab
 ```
 Godot可执行文件使用实际4.7.2路径。渲染为CPU审查，不需GPU。下轮优先D2：真实普通姿势/衣着形态验证和针对目视瑕疵的小改动；先解决素材和变形问题，再做纹理预算和资源LOD，对比原始数据保真，未达写实目标不推广。
+
+## D2a · 裤脚夹层修复与鞋面材质
+
+D1全身渲染观察腿下部两处浅色斑。实际导出GLB同机位近拍，与仅在 Blender 审查中隐藏鞋袜层的对照：斑点随鞋层消失，确认来源是鞋袜上沿与裤子表面穿插，并非裤子UV原贴图。鞋面原粗糙度 .20 过于闪亮。用 Blender 对外观数据量化检查真实夹层：在原始上袜148个采样顶点中，右侧6个顶点沿最近衣物表面法线外侧超过1mm，最大约2.58mm；不是完整连续曲面碰撞检测。
+
+- 首个20%平滑内收候选仍在近拍留下较小浅斑，因此不选用。第二轮固定原鞋模型上袜中心，0.09–0.16m 区间平滑过渡，以上部隐蔽袜层35%局部内收，重算相应法线；原下部1566个顶点逐字节不变，仅172个上袜顶点位置/相应法线局部调整，最大22.94mm。原鞋粗糙度 .20→.58，原纹理、拓扑、骨架权重、关节、所有其它二进制范围不变。候选 SHA256 `add076e560d40b86ddbdc979b0aafc6477a1c4f9bca7c14f4edfbc53216da474`，同源重跑字节一致。严格限定D1已验证的源GLB SHA，不适用于别的鞋或人物，保持原文件。
+- Blender CPU 24 samples 同机位实际资产近照对照：原两处明显白斑消失、鞋面由刺眼大片反射变得更接近旧皮革/布鞋；未观察到新的明显白斑。此处仍保留袖口/裤脚原褶皱和原鞋形。原生 GPU 画面和更多动作未验收。
+- 真实 Blender 骨架三种静态普通姿势（静止、左右轻微迈步姿势）变形后，逐姿势148点，用实际衣物网格BVH最近表面法线投影；原始三姿势均6个超过1mm（约2.58mm），候选三姿势均0个，不能当成完整走路/无所有穿模证明。没有运行时玩法或物理交互变动。
+- Godot 4.7.2 隔离场实际候选加载及 A/B 单个模型切换47/47合同通过，零ERROR/WARNING；保持 47,214 三角形、53骨、9有skin和纹理mesh、4不透明材质，F4原始/候选、F5裤脚近机位；有新产物才优先展示候选，缺产物仍可用原D1，不改原游戏。未声称帧率/显存下降。
+
+本地重建（先有 D1）：
+```text
+python tools/character_visual_lab/dressed/fit_shoes.py
+blender -b --python tools/character_visual_lab/dressed/ankle_pose_audit.py -- --asset-dir artifacts/character_dressed_lab
+godot --headless --path . --script res://tests/dressed_character_contract.gd
+```
+保留原始GLB不覆盖。实际鞋层定位及前后图可重跑：`blender -b --python tools/character_visual_lab/dressed/render_ankles.py -- --asset-dir artifacts/character_dressed_lab --variant original`（候选 fitted；诊断遮鞋时 `--hide-shoes`）。下一步D2b普通人形动画、D3纹理/网格预算，仍需质量对照，不增加无关功能。

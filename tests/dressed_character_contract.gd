@@ -39,6 +39,23 @@ func run()->void:
         check(scene.select_view("back") and scene.camera.position.z<0,"back view")
         check(not scene.select_view("unknown") and scene.view=="back","unknown mode rejected")
         check(scene.select_view("full") and scene.camera.position.z>0,"full view restores")
+        if FileAccess.file_exists(scene.FITTED):
+            check(scene.fitted,"fitted candidate chosen")
+            check(scene.select_view("ankles") and scene.camera.size<1.0,"fixed ankle view")
+            var fitted_material:StandardMaterial3D
+            for node:MeshInstance3D in scene.model.find_children("*","MeshInstance3D",true,false):
+                if "shoes02" in node.name:
+                    fitted_material=node.mesh.surface_get_material(0)
+            check(fitted_material!=null and is_equal_approx(fitted_material.roughness,.58),"calibrated shoe roughness")
+            check(scene.use_fitted(false) and not scene.fitted,"restore original")
+            var baseline_material:StandardMaterial3D
+            for node:MeshInstance3D in scene.model.find_children("*","MeshInstance3D",true,false):
+                if "shoes02" in node.name:
+                    baseline_material=node.mesh.surface_get_material(0)
+            check(baseline_material!=null and is_equal_approx(baseline_material.roughness,.2),"original shoe material preserved")
+            check(scene.use_fitted(true) and scene.fitted,"restore fitted")
+            check(scene.model.find_children("*","MeshInstance3D",true,false).size()==9,"single fitted asset")
+            check(scene.find_children("*","Skeleton3D",true,false).size()==1,"no duplicate rig")
     check(scene.find_children("*","PhysicsBody3D",true,false).is_empty(),"no physics/gameplay")
     var empty=load("res://scripts/lab/dressed_character/gallery.gd").new()
     check(not empty.load_asset("res://not-present.glb"),"missing asset graceful")

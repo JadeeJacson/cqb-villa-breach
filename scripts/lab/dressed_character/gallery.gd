@@ -1,11 +1,13 @@
 extends Node3D
 ## Independent ordinary clothed character art review. No gameplay actor.
 const ASSET := "res://artifacts/character_dressed_lab/human-opaque.glb"
+const FITTED := "res://artifacts/character_dressed_lab/human-fitted.glb"
 var model: Node3D
 var skeleton: Skeleton3D
 var camera: Camera3D
 var caption: Label
 var view := "full"
+var fitted:=false
 
 func _ready()->void:
     var world:=WorldEnvironment.new()
@@ -49,10 +51,16 @@ func _ready()->void:
     select_view("full")
     if not load_asset(ASSET):
         caption.text="DRESSED CHARACTER STUDY | asset not prepared\npython tools/character_visual_lab/dressed/prepare.py --blender <executable>"
+    elif FileAccess.file_exists(FITTED):
+        use_fitted(true)
 
 func load_asset(path:String)->bool:
     if not FileAccess.file_exists(path) or model!=null:
         return false
+    return _replace_model(path)
+
+func _replace_model(path:String)->bool:
+    if not FileAccess.file_exists(path): return false
     var doc:=GLTFDocument.new()
     var state:=GLTFState.new()
     if doc.append_from_file(path,state)!=OK:
@@ -64,13 +72,25 @@ func load_asset(path:String)->bool:
     if rigs.size()!=1:
         candidate.free()
         return false
+    var old:=model
     model=candidate
     add_child(model)
+    if is_instance_valid(old):
+        remove_child(old)
+        old.free()
     skeleton=rigs[0]
     return true
 
+func use_fitted(value:bool)->bool:
+    if model==null: return false
+    if value==fitted: return true
+    if not _replace_model(FITTED if value else ASSET): return false
+    fitted=value
+    select_view(view)
+    return true
+
 func select_view(next:String)->bool:
-    if next not in ["full","portrait","back"]:
+    if next not in ["full","portrait","back","ankles"]:
         return false
     view=next
     match view:
@@ -86,7 +106,11 @@ func select_view(next:String)->bool:
             camera.size=2.08
             camera.position=Vector3(.7,1.3,-4)
             camera.look_at(Vector3(0,.85,0))
-    caption.text="DRESSED CHARACTER / %s\nF1 Full  F2 Portrait  F3 Back / CC0 system assets"%view
+        "ankles":
+            camera.size=.62
+            camera.position=Vector3(.12,.55,2)
+            camera.look_at(Vector3(0,.23,0))
+    caption.text="DRESSED CHARACTER / %s / %s\nF1 Full  F2 Portrait  F3 Back  F4 Original/Fitted  F5 Ankles"%[view,"fitted" if fitted else "original"]
     return true
 
 func _unhandled_key_input(event:InputEvent)->void:
@@ -95,3 +119,5 @@ func _unhandled_key_input(event:InputEvent)->void:
             KEY_F1: select_view("full")
             KEY_F2: select_view("portrait")
             KEY_F3: select_view("back")
+            KEY_F4: use_fitted(not fitted)
+            KEY_F5: select_view("ankles")
