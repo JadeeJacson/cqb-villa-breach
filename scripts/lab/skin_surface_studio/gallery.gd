@@ -4,8 +4,9 @@ const ROOT := "res://artifacts/character_dressed_lab/"
 const FILES := {
     "body": ["human-motion-conservative.glb", "human-motion-skin-fine.glb"],
     "arms": ["human-arms-motion.glb", "human-arms-skin-fine.glb"],
+    "portrait": ["human-motion-conservative.glb", "human-motion-facial-art.glb"],
 }
-const CLIP := {"body": "Idle", "arms": "OpenHandsLift"}
+const CLIP := {"body": "Idle", "arms": "OpenHandsLift", "portrait": "Idle"}
 const PHASE := {"body": 0.875, "arms": 1.0}
 var kind := "body"
 var candidate_enabled := false
@@ -71,9 +72,15 @@ func choose_art(new_kind: String, new_candidate: bool) -> bool:
     player = new_player
     kind = new_kind
     candidate_enabled = new_candidate
-    player.play(clip)
-    player.seek(PHASE[kind], true)
-    player.pause()
+    if kind == "portrait":
+        player.stop()
+        var rigs := model.find_children("*", "Skeleton3D", true, false)
+        for rig in rigs:
+            (rig as Skeleton3D).reset_bone_poses()
+    else:
+        player.play(clip)
+        player.seek(PHASE[kind], true)
+        player.pause()
     set_camera()
     update_label()
     return true
@@ -84,6 +91,11 @@ func set_camera() -> void:
         camera.size = 0.48
         camera.position = Vector3(0.28, 1.59, 2.6)
         camera.look_at(Vector3(0, 1.52, 0))
+    elif kind == "portrait":
+        camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+        camera.size = 0.39
+        camera.position = Vector3(0, 1.62248, 2.2)
+        camera.look_at(Vector3(0, 1.60748, 0))
     else:
         camera.projection = Camera3D.PROJECTION_PERSPECTIVE
         camera.fov = 48.0
@@ -99,7 +111,7 @@ func set_lighting(value: bool) -> void:
     update_label()
 
 func update_label() -> void:
-    label.text = "SKIN SURFACE STUDY | %s | %s | %s\nF1 original  F2 fine  F3 body/arms  F4 light" % [kind, "fine" if candidate_enabled else "original", "grazing" if grazing else "soft"]
+    label.text = "SKIN SURFACE STUDY | %s | %s | %s\nF1 original  F2 candidate  F3 body/arms  F4 light  F5 portrait" % [kind, "candidate" if candidate_enabled else "original", "grazing" if grazing else "soft"]
 
 func _unhandled_key_input(event: InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo:
@@ -108,3 +120,4 @@ func _unhandled_key_input(event: InputEvent) -> void:
             KEY_F2: choose_art(kind, true)
             KEY_F3: choose_art("arms" if kind == "body" else "body", candidate_enabled)
             KEY_F4: set_lighting(not grazing)
+            KEY_F5: choose_art("portrait", false)
