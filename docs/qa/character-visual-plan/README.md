@@ -43,3 +43,16 @@ python tools/character_visual_lab/prepare.py
 godot --headless --path . --script res://tests/character_visual_contract.gd
 ```
 审计：`python tools/character_visual_lab/verify_asset.py --source <pinned-file>`。若使用 Windows 路径安装的 Godot，请以实际 console 可执行文件替代 godot。继续把布娃娃独立展示、第一人称手臂外观、虚构非功能道具美术与原生验收作为后续切片；不把前一轮上游演示或本次普通动作当完成。
+
+
+## C3 · 手臂外观研究：仅本地学习，不推广
+
+同步推进第一人称视觉的独立素材审查。确认 GDQuest 原始 `fps_arms.glb` 的固定 Git blob 07cd2d7315a758d00f679c027c9e9aaa63183165，以及[固定提交的许可](https://github.com/gdquest-demos/godot-4-FPS-arms/blob/c76bc362b488e71c375837226eebdb15f5e4e5b2/LICENSE)，美术 CC BY-NC-SA 4.0。只保留普通 Idle/Walk 动画和原一份手臂 mesh / 50骨，无额外道具或功能，0.24s动画混合。处理脚本独立、明确手动运行，支持复用原 Open Effects 本地缓存；输出在 gitignore 的 artifacts 内，不随PR分发任何该许可的模型。生成物附带归属、许可与修改说明。源834,996→435,296 bytes（−47.9%，不是GPU内存），Godot 4.7.2 实际隔离运行62/62断言，C1回归79/79；零引擎ERROR/WARNING。独立外观场 `scenes/labs/arms_visual.tscn`，F1 idle，F2 walk，F3固定近镜头/外部美术观察。
+
+**美术结论：不建议将该模型直接作为正式写实手臂。** 用实际导出的两条动画资产进行 Blender CPU 固定近机位预览，发现原素材是白色无纹理手臂、外观明显简化，且手臂收束姿态缺乏真实衣袖/手套细节。该场仅用于评估渲染构图、骨架完整性和动画导入，未通过写实美术门槛；不把它作为游戏角色替换方案或已完成正式第一人称。未验证原生图像与性能。后续若选真实有服饰细节的独立合法资产再做质量对照。
+
+```text
+python tools/character_visual_lab/prepare_arms.py
+godot --headless --path . --script res://tests/arms_visual_contract.gd
+```
+可用 `--source <原始固定GLB>`；没有资产则场景显示准备提示。非商业研究用途，勿随游戏发布。C2、C4及最终原生验收仍独立。

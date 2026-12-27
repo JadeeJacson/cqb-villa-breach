@@ -20,8 +20,8 @@ def git_blob(data):
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
 
 
-def neutral_glb(data):
-    if git_blob(data) != EXPECTED:
+def neutral_glb(data, expected=EXPECTED, clips=CLIPS):
+    if git_blob(data) != expected:
         raise ValueError("Mannequin source Git blob mismatch")
     magic, version, size = struct.unpack_from("<4sII", data)
     if (magic, version, size) != (b"glTF", 2, len(data)):
@@ -30,8 +30,8 @@ def neutral_glb(data):
     if tag != b"JSON":
         raise ValueError("Missing GLB JSON")
     gltf = json.loads(data[20:20 + length])
-    gltf["animations"] = [clip for clip in gltf["animations"] if clip["name"] in CLIPS]
-    if {clip["name"] for clip in gltf["animations"]} != CLIPS:
+    gltf["animations"] = [clip for clip in gltf["animations"] if clip["name"] in clips]
+    if {clip["name"] for clip in gltf["animations"]} != clips:
         raise ValueError("Approved animation clips missing")
     # Retain only neutral clips in the public animation table. Compact the
     # buffers used by the selected mesh, skin and clips; no inactive payload.
