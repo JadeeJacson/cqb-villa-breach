@@ -39,3 +39,26 @@ blender -b --python tools/character_visual_lab/dressed/ankle_pose_audit.py -- --
 godot --headless --path . --script res://tests/dressed_character_contract.gd
 ```
 保留原始GLB不覆盖。实际鞋层定位及前后图可重跑：`blender -b --python tools/character_visual_lab/dressed/render_ankles.py -- --asset-dir artifacts/character_dressed_lab --variant original`（候选 fitted；诊断遮鞋时 `--hide-shoes`）。下一步D2b普通人形动画、D3纹理/网格预算，仍需质量对照，不增加无关功能。
+
+
+## D2b · 普通动作适配：真实像素验收拒绝坏候选
+
+先复用 C1 的 Quaternius CC0 原四条普通动作精确裁剪资产（SHA256 `08d3dcb5fba5f1c498cfb42e75b2b68af9c5d78d8c3715a6bea69ef84ba44b57`，“Idle”“Idle_Talking”“Walk”“Walk_Formal”对应原片段）与D2a固定拟合着衣人形。参考 [Godot 4.7 官方骨架重定向](https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/retargeting_3d_skeletons.html)，先在独立测试工程把两个53骨架经 Humanoid BoneMap 重命名、调整轴和静态轮廓，实际共享动画；9相位测量旋转角差最大约0.0012rad，归一化髋部位置差小于6e−8。但使用真实导出的动作GLB在 Blender CPU 渲染发现**严重领口/胸前穿插、手指破碎拉伸、鞋底浮起**（原实际网格鞋底最低点约0.072–0.1m），因此**明确拒绝该方案**。不能凭角度一致就推向产品。该失败实验只在临时隔离项目，没有入库其映射或资产。
+
+改为在 Blender 使用原始 D2a 骨架、身体与衣服形态不动，通过原源普通动作采样，按目标原骨轴和肢段方向求解局部旋转、按髋部高度比例映射源相对位移，仅迁移普通身体动作。目视比较原骨架候选、轻微放松手指候选、最后目标手腕静态休息姿势候选；选用最后一版（手腕局部旋转取原始休息姿势、随前臂运动，不迁移源手腕扭转，四指各三段固定温和放松，仅用于艺术展示），消除了明显爪状姿态。手部精细运动仍为固定中性近似。三条保留片段 idle/普通walk/formal walk，Idle_Talking 暂不采用（最初方案采样也观察到袜层越界）。不使用其他动作或骨骼控制逻辑。
+
+### 无损保留真实 D2a 外观数据
+
+- 30fps采样分别76/41/41帧，源2.5s、1.3333s、1.3333s；22身体/手腕旋转通道、24固定手指姿势通道和仅髋部一条位移通道，每段47通道。没有复制全骨骼位置、缩放、真实操作或其他功能。独立本地烘焙和重打包，不修改源模型。
+- 从 Blender 导出中只提取白名单动画 channel/accessor 到准确 D2a GLB。对53骨原始节点名称与层级、局部平移/四元数/缩放核对误差分别≤3.73e−7/1.14e−6/6.56e−6；**原全部二进制数据前缀逐字节一致，原节点、皮肤、几何、材质、贴图、原accessor/bufferView记录全部相等**。固定鞋袜校准保留。候选21,235,496 B vs 原21,153,028 B，仅增加82,468 B（约0.39%文件大小），SHA256 `abd528bdbe74357f00de2a2628295065a9855bcc5525aa31fa4530be6b484174`；真实隔离重建同SHA逐字节一致。模型仍53骨、9加权网格、47,214三角形、10纹理。
+- 用实际最终烘焙GLB重新导入 Blender，3个普通片段每段12相位的实际皮肤变形：148袜上沿顶点×36相位，最近衣物表面法线投影超过1mm的采样全部0（非完整连续曲面穿模证明）。实际脚底最低点原始采样范围 idle −0.03651→−0.03541m、walk −0.02989→−0.01272m、formal walk −0.02977→−0.01451m；艺术展场按每片段固定展示Y偏移 +0.0366/+0.0299/+0.0298m 让最低抽样贴地、残余≤约17.2mm。不做每帧补偿，不代表完整步态、脚滑修正或正式控制器。Blender CPU 32 samples 480×600同实际导出源待机及两步行关键相位渲染，目视领口/手指不再出现首方案明显破坏，手腕自然度改善；不是游戏实时图像。
+- Godot 4.7.2 官方版本真实D2b独立场景，**125/125**离线断言通过，零ERROR/WARNING，包含原D1/D2a回归、三真实片段时长和实际骨骼旋转、53骨全有限、9加权网格与原三角形数量、静态恢复单一骨架。F6 idle、F7 walk、F8 formal walk、F9回静态，切换0.28s混合。没有实际运行项目角色、GPU或任何游戏行为。
+
+### 使用
+```text
+python tools/character_visual_lab/prepare.py
+python tools/character_visual_lab/dressed/fit_shoes.py
+python tools/character_visual_lab/dressed/prepare_motion.py --blender <Blender 4.3.2 executable>
+godot --headless --path . --script res://tests/dressed_character_contract.gd
+```
+已有各资产时直接保留；需先完成D1。prepare_motion 使用隔离 Blender 配置、准确两个输入SHA，生成可回退的本地 `human-motion.glb`，原D1/D2a不覆盖。可使用 `--source`、`--target` 提供已经准备的精确GLB。实际姿态审计与渲染可运行 `blender -b --python tools/character_visual_lab/dressed/audit_motion.py -- --asset artifacts/character_dressed_lab/human-motion.glb --out motion-audit.json` 和 `blender -b --python tools/character_visual_lab/dressed/render_motion.py -- --asset artifacts/character_dressed_lab/human-motion.glb --out motion-preview`。下一轮按计划独立做纹理资源预算，不改当前身体骨架和动作数据。

@@ -2,12 +2,19 @@ extends Node3D
 ## Independent ordinary clothed character art review. No gameplay actor.
 const ASSET := "res://artifacts/character_dressed_lab/human-opaque.glb"
 const FITTED := "res://artifacts/character_dressed_lab/human-fitted.glb"
+const MOTION := "res://artifacts/character_dressed_lab/human-motion.glb"
+const MOTION_CLIPS := ["Idle","Walk","Walk_Formal"]
+# Mesh sole height minima from the 12-phase actual CPU skeleton samples.
+# These are fixed offsets for an independent in-place art display only.
+const DISPLAY_OFFSET := {"Idle":.0366,"Walk":.0299,"Walk_Formal":.0298}
 var model: Node3D
 var skeleton: Skeleton3D
 var camera: Camera3D
 var caption: Label
 var view := "full"
 var fitted:=false
+var active_motion:=""
+var player:AnimationPlayer
 
 func _ready()->void:
     var world:=WorldEnvironment.new()
@@ -59,7 +66,7 @@ func load_asset(path:String)->bool:
         return false
     return _replace_model(path)
 
-func _replace_model(path:String)->bool:
+func _replace_model(path:String,expect_motion:bool=false)->bool:
     if not FileAccess.file_exists(path): return false
     var doc:=GLTFDocument.new()
     var state:=GLTFState.new()
@@ -72,6 +79,16 @@ func _replace_model(path:String)->bool:
     if rigs.size()!=1:
         candidate.free()
         return false
+    var players:=candidate.find_children("*","AnimationPlayer",true,false)
+    if expect_motion:
+        if players.size()!=1:
+            candidate.free()
+            return false
+        var names:=Array((players[0] as AnimationPlayer).get_animation_list())
+        names.sort()
+        if names!=MOTION_CLIPS:
+            candidate.free()
+            return false
     var old:=model
     model=candidate
     add_child(model)
@@ -79,13 +96,31 @@ func _replace_model(path:String)->bool:
         remove_child(old)
         old.free()
     skeleton=rigs[0]
+    player=(players[0] as AnimationPlayer) if expect_motion else null
     return true
 
 func use_fitted(value:bool)->bool:
     if model==null: return false
-    if value==fitted: return true
+    if value==fitted and active_motion.is_empty(): return true
     if not _replace_model(FITTED if value else ASSET): return false
     fitted=value
+    active_motion=""
+    select_view(view)
+    return true
+
+func select_motion(clip:String)->bool:
+    if model==null or clip not in MOTION_CLIPS: return false
+    if active_motion.is_empty():
+        if not _replace_model(MOTION,true): return false
+        for name in MOTION_CLIPS:
+            player.get_animation(name).loop_mode=Animation.LOOP_LINEAR
+    if active_motion==clip: return true
+    var blend:=0.0 if active_motion.is_empty() else .28
+    player.play(clip,blend)
+    player.advance(0)
+    active_motion=clip
+    fitted=true
+    model.position.y=DISPLAY_OFFSET[clip]
     select_view(view)
     return true
 
@@ -110,7 +145,7 @@ func select_view(next:String)->bool:
             camera.size=.62
             camera.position=Vector3(.12,.55,2)
             camera.look_at(Vector3(0,.23,0))
-    caption.text="DRESSED CHARACTER / %s / %s\nF1 Full  F2 Portrait  F3 Back  F4 Original/Fitted  F5 Ankles"%[view,"fitted" if fitted else "original"]
+    caption.text="DRESSED CHARACTER / %s / %s\nF1 Full  F2 Portrait  F3 Back  F4 Original/Fitted  F5 Ankles\nF6 Idle  F7 Walk  F8 Formal walk  F9 Static"%[view,active_motion if not active_motion.is_empty() else ("fitted" if fitted else "original")]
     return true
 
 func _unhandled_key_input(event:InputEvent)->void:
@@ -121,3 +156,7 @@ func _unhandled_key_input(event:InputEvent)->void:
             KEY_F3: select_view("back")
             KEY_F4: use_fitted(not fitted)
             KEY_F5: select_view("ankles")
+            KEY_F6: select_motion("Idle")
+            KEY_F7: select_motion("Walk")
+            KEY_F8: select_motion("Walk_Formal")
+            KEY_F9: use_fitted(FileAccess.file_exists(FITTED))
