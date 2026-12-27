@@ -4,6 +4,12 @@ const ASSET := "res://artifacts/character_dressed_lab/human-opaque.glb"
 const FITTED := "res://artifacts/character_dressed_lab/human-fitted.glb"
 const MOTION := "res://artifacts/character_dressed_lab/human-motion.glb"
 const MOTION_CLIPS := ["Idle","Walk","Walk_Formal"]
+const BUDGET_PATHS := {
+    "original":MOTION,
+    "conservative":"res://artifacts/character_dressed_lab/human-motion-conservative.glb",
+    "compact":"res://artifacts/character_dressed_lab/human-motion-compact.glb"
+}
+const BUDGET_MODES := ["original","conservative","compact"]
 # Mesh sole height minima from the 12-phase actual CPU skeleton samples.
 # These are fixed offsets for an independent in-place art display only.
 const DISPLAY_OFFSET := {"Idle":.0366,"Walk":.0299,"Walk_Formal":.0298}
@@ -14,6 +20,7 @@ var caption: Label
 var view := "full"
 var fitted:=false
 var active_motion:=""
+var budget_mode:="original"
 var player:AnimationPlayer
 
 func _ready()->void:
@@ -111,7 +118,11 @@ func use_fitted(value:bool)->bool:
 func select_motion(clip:String)->bool:
     if model==null or clip not in MOTION_CLIPS: return false
     if active_motion.is_empty():
-        if not _replace_model(MOTION,true): return false
+        var path:String=BUDGET_PATHS[budget_mode]
+        if not FileAccess.file_exists(path):
+            budget_mode="original"
+            path=MOTION
+        if not _replace_model(path,true): return false
         for name in MOTION_CLIPS:
             player.get_animation(name).loop_mode=Animation.LOOP_LINEAR
     if active_motion==clip: return true
@@ -123,6 +134,31 @@ func select_motion(clip:String)->bool:
     model.position.y=DISPLAY_OFFSET[clip]
     select_view(view)
     return true
+
+func select_budget(value:String)->bool:
+    if value not in BUDGET_MODES or not FileAccess.file_exists(BUDGET_PATHS[value]):
+        return false
+    if value==budget_mode: return true
+    if active_motion.is_empty():
+        budget_mode=value
+        return select_motion("Idle")
+    var clip:=active_motion
+    var time:=player.current_animation_position
+    if not _replace_model(BUDGET_PATHS[value],true): return false
+    for name in MOTION_CLIPS:
+        player.get_animation(name).loop_mode=Animation.LOOP_LINEAR
+    budget_mode=value
+    player.play(clip,0)
+    player.seek(time,true)
+    model.position.y=DISPLAY_OFFSET[clip]
+    select_view(view)
+    return true
+
+func cycle_budget()->void:
+    var current:=BUDGET_MODES.find(budget_mode)
+    for step in range(1,BUDGET_MODES.size()):
+        var next:String=BUDGET_MODES[(current+step)%BUDGET_MODES.size()]
+        if select_budget(next): return
 
 func select_view(next:String)->bool:
     if next not in ["full","portrait","back","ankles"]:
@@ -145,7 +181,7 @@ func select_view(next:String)->bool:
             camera.size=.62
             camera.position=Vector3(.12,.55,2)
             camera.look_at(Vector3(0,.23,0))
-    caption.text="DRESSED CHARACTER / %s / %s\nF1 Full  F2 Portrait  F3 Back  F4 Original/Fitted  F5 Ankles\nF6 Idle  F7 Walk  F8 Formal walk  F9 Static"%[view,active_motion if not active_motion.is_empty() else ("fitted" if fitted else "original")]
+    caption.text="DRESSED CHARACTER / %s / %s\nF1 Full  F2 Portrait  F3 Back  F4 Original/Fitted  F5 Ankles\nF6 Idle  F7 Walk  F8 Formal walk  F9 Static  F10 Texture A/B"%[view,active_motion+" / "+budget_mode if not active_motion.is_empty() else ("fitted" if fitted else "original")]
     return true
 
 func _unhandled_key_input(event:InputEvent)->void:
@@ -160,3 +196,4 @@ func _unhandled_key_input(event:InputEvent)->void:
             KEY_F7: select_motion("Walk")
             KEY_F8: select_motion("Walk_Formal")
             KEY_F9: use_fitted(FileAccess.file_exists(FITTED))
+            KEY_F10: cycle_budget()

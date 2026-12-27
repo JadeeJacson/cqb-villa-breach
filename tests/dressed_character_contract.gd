@@ -87,6 +87,28 @@ func run()->void:
             for bone in scene.skeleton.get_bone_count():
                 check(scene.skeleton.get_bone_pose_rotation(bone).is_finite(),"finite target pose")
             check(not scene.select_motion("unknown"),"unapproved clip ignored")
+            for mode in ["conservative","compact"]:
+                if FileAccess.file_exists(scene.BUDGET_PATHS[mode]):
+                    scene.player.seek(.37,true)
+                    check(scene.select_budget(mode),"prepared budget variant")
+                    check(scene.budget_mode==mode and scene.active_motion=="Walk_Formal","same clip after budget switch")
+                    check(is_equal_approx(scene.player.current_animation_position,.37),"same phase after budget switch")
+                    check(scene.skeleton.get_bone_count()==53,"budget retains rig")
+                    check(scene.model.find_children("*","MeshInstance3D",true,false).size()==9,"budget retains mesh parts")
+                    var normal_size:=Vector2i.ZERO
+                    var hair_size:=Vector2i.ZERO
+                    for mesh:MeshInstance3D in scene.model.find_children("*","MeshInstance3D",true,false):
+                        var mat:=mesh.mesh.surface_get_material(0) as StandardMaterial3D
+                        if "casualsuit01" in mesh.name and mat.normal_texture!=null:
+                            normal_size=Vector2i(mat.normal_texture.get_width(),mat.normal_texture.get_height())
+                        if "short01" in mesh.name and mat.albedo_texture!=null:
+                            hair_size=Vector2i(mat.albedo_texture.get_width(),mat.albedo_texture.get_height())
+                    check(normal_size==Vector2i(2048,2048),"normal map resolution unchanged")
+                    var expected_hair:=1024 if mode=="compact" else 2048
+                    check(hair_size==Vector2i(expected_hair,expected_hair),"expected hair texture dimensions")
+                    check(scene.select_budget("original"),"explicit return to original budget")
+                    check(is_equal_approx(scene.player.current_animation_position,.37),"original phase restored")
+            check(not scene.select_budget("unknown"),"unapproved budget rejected")
             check(scene.use_fitted(true) and scene.active_motion.is_empty(),"return static fitted")
             check(scene.find_children("*","Skeleton3D",true,false).size()==1,"one rig after motion")
     check(scene.find_children("*","PhysicsBody3D",true,false).is_empty(),"no physics/gameplay")

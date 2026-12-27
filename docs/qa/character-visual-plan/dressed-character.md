@@ -62,3 +62,28 @@ python tools/character_visual_lab/dressed/prepare_motion.py --blender <Blender 4
 godot --headless --path . --script res://tests/dressed_character_contract.gd
 ```
 已有各资产时直接保留；需先完成D1。prepare_motion 使用隔离 Blender 配置、准确两个输入SHA，生成可回退的本地 `human-motion.glb`，原D1/D2a不覆盖。可使用 `--source`、`--target` 提供已经准备的精确GLB。实际姿态审计与渲染可运行 `blender -b --python tools/character_visual_lab/dressed/audit_motion.py -- --asset artifacts/character_dressed_lab/human-motion.glb --out motion-audit.json` 和 `blender -b --python tools/character_visual_lab/dressed/render_motion.py -- --asset artifacts/character_dressed_lab/human-motion.glb --out motion-preview`。下一轮按计划独立做纹理资源预算，不改当前身体骨架和动作数据。
+
+
+## D3a · 纹理预算：近看保真与更轻候选
+
+从 D2b 确切 SHA 的完整真实动作 GLB 建立两种独立资产，目标仅压缩模型文件字节，不改变原人物几何/骨架/贴图语义或动作。使用 Pillow 逐张解析原10纹理，确认为不透明漫反射的衬衫、鞋、舌、皮肤四张以 JPEG quality95 4:4:4 保存；原高精法线、眼睛、眉毛、睫毛、头发、牙齿等透明纹理在保守档**原数据不改**。源 RGBA 不透明图逐张验证 alpha 全255 后方转 RGB，原透明图不误转 JPEG。紧凑档额外仅头发/牙齿2048→1024保留alpha、舌1024→512，不修改法线纹理。生成两份真实 glTF Core PNG/JPEG 模型资源，源文件不改、仅重排 bufferView 字节偏移；239个非图片 bufferView 数据逐字节一致。nodes/skins/meshes/materials/textures/samplers/animations/accessors/scenes 元数据逐项相等。无玩法/物理改动，无新外部素材。
+
+| 独立预算档 | GLB大小 | 文件减少 | 全部源纹理像素 |
+|---|---:|---:|---:|
+| D2b原始 | 21,235,496 B | – | 24,641,536 |
+| conservative | 12,537,928 B | 40.96% | 24,641,536 |
+| compact | 10,115,672 B | 52.36% | 17,563,648（−28.72%） |
+
+- 保守档四张重新编码纹理源RGB PSNR 44.82–46.27 dB。紧凑档头发和牙齿下采样再上采样时源RGB PSNR 27.73/20.80 dB、alpha RMS11.95/10.47，不能因为当前缩小画面看不出就保证所有近景。建议近脸优先保守档，紧凑档远距离候选，原始继续保留。**文件字节与源像素计数不是GPU实际显存或帧率**，JPEG也不保证运行时纹理占用减少。
+- 实际导出的三种 GLB（原、保守、紧凑）在 Blender 4.3.2 CPU 重导入相同 idle 相位，固定底面偏移/光照/相机/随机种子32 samples，640×640脸/上衣。目视保守档脸部与衣服纹理基本无可辨别变化；紧凑档同画面仍相似但远近多视角/细发丝/口腔未验证。固定图RGB RMS分别0.396/0.457（8bit）且 PSNR56.17/54.94dB，仅这次离线近脸画面差异。实际纹理和渲染审查均通过保守候选；紧凑是实验档。
+- Godot 4.7.2 真实独立模型切换、同普通片段/相位、复现原法线2048及头发不同分辨率、53骨及9个mesh、原D2a/D2b合同，**144/144**断言、零ERROR/WARNING。F10循环已准备的原始/保守/紧凑；切换只展示一个模型、相位不重置，旧资源释放不宣称GPU实际释放/显存；缺预算候选继续使用原始。图像质量和三角形/动画不因PNG/JPEG封装混淆。
+
+### 可选重建和检查
+```text
+# Pillow 是独立素材工具依赖，不是游戏运行时依赖。
+python tools/character_visual_lab/dressed/texture_budget.py --profile conservative
+python tools/character_visual_lab/dressed/texture_budget.py --profile compact
+godot --headless --path . --script res://tests/dressed_character_contract.gd
+blender -b --python tools/character_visual_lab/dressed/render_budget.py -- --asset artifacts/character_dressed_lab/human-motion-conservative.glb --out budget-preview.png
+```
+原始GLB不覆盖，按严格源SHA、同源重跑逐字节相同。证据 [d3a-evidence.json](d3a-evidence.json) 含每张真实纹理散列、尺寸及编码误差。后续若做网格预算，只做独立视觉LOD及像素/形变对照；不因文件变小宣称实际运行帧率提升。
