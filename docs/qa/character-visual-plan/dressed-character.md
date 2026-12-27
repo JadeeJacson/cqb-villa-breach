@@ -132,3 +132,21 @@ blender -b --python tools/character_visual_lab/dressed/audit_cloth.py -- --sourc
 blender -b --python tools/character_visual_lab/dressed/render_cloth.py -- --asset artifacts/character_dressed_lab/human-motion-conservative-far.glb --out cloth-preview
 ```
 保留原资产供逐相位比对。证据[d3c-evidence.json](d3c-evidence.json)。后续优先考虑真实布料和手部视觉表现、集中回归；不再盲目压缩。
+
+## D4 · 独立近手臂美术研究：真实衣袖与皮肤
+
+不是原游戏的角色、交互或控制。用 D3a 保守日常人物资产，仅截取左右手和普通衬衫袖口/上臂衣料，保留源 CC0 素材许可与来源链。手来自原手部两个完整几何连通块，衣袖来自臂部骨骼权重筛选的三角面。实际纹理、UV、法线、肤色、骨权重、13个原手部 morph 和53骨层级/绑定矩阵保留；截取了两个网格（双手6,472三角形、两袖4,148三角形，共10,620），三张原纹理。非手臂部件不显示，两个固定近景中衣袖根部位于画边或外部。
+
+在 Blender 4.3.2 单独制作两段两秒普通空手动画 OpenHandsIdle / OpenHandsLift。只回填30个手臂/手指关节的旋转通道（不复制平移、缩放、其余身体原动作或模型重导出网格）；最终保留静态子集 BIN 的全部5,106,724字节，文件5,148,484字节。Godot 导入时移除无变化通道，剩28个旋转轨道/clip。
+实际最终GLB重新导入 Blender，以固定摄影机、800×450、32 samples Cycles CPU渲染两帧，与制作时原画面8bit RGB RMS 0.0278/0.0338；目视手部和布料细节、剪影接近。初始重导入预览错误未选择实际动画，修复后重新渲染不同相位；仅这两帧，不能证明全相位无穿模或实际Godot画质。
+独立场景与Godot 4.7.2实际GLB离线合同 **76/76** 通过，零引擎错误/警告。只提供固定视角、两段普通手部美术展示，无持物、无物理体、无游戏角色接入。
+
+```text
+python tools/character_visual_lab/dressed/prepare_arms_study.py --blender <Blender 4.3.2 executable> --source artifacts/character_dressed_lab/human-motion-conservative.glb --output-dir artifacts/character_dressed_lab
+godot --path . res://scenes/labs/dressed_arms_visual.tscn
+godot --headless --path . --script res://tests/dressed_arms_visual_contract.gd
+```
+
+先准备D3a保守档。F1/F2切换普通空手展示动作，运行时仅加载一份本地GLB资产；原正式场景无改动。保留高几何/高纹理真实来源，后续如需扩展艺术动作，应继续在独立展台做多相位真实可视接受。证据[d4-evidence.json](d4-evidence.json)。
+
+同一源重新执行完整准备流程，最终GLB SHA256 字节一致：`307c7c4a00bf1f1efa1693e15d2ad5ee6fd0c678691459cf4a10be248bc4646e`。
