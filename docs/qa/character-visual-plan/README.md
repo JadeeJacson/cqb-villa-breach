@@ -22,3 +22,24 @@
 - 模型资源优先自制或 CC0/明确允许再分发的原创虚构道具；未完成逐文件许可审计之前不导入、不声称已获取资产。现有环境 CC0 PBR 可作为通用表面材质参考。
 
 范围：纯视觉与独立非战斗演示，原游戏角色/武器流程、AI、伤害、物理交互、视线/控制和任务判定不修改。先做可验证的简单表现，避免在未看到原生画面前把动画框架或模型堆进正式游戏。现有第一人称/人物/布娃娃实验入口不删除。
+
+
+## C0/C1 · 第一轮实现：真实骨架与动画过渡对照（2026-12-27）
+
+用户已要求开始执行，制作周期缩短但验收质量不降低。先完成一个能真实运行、可重复获取资产的纯视觉切片，再推进其余人物表现。此轮采用原生 AnimationPlayer 自定义混合时长，而非先引入 AnimationTree/Motion Matching；因为当前只比较两种过渡方式，单一播放器足够，减少资源与图层干扰。不是生产角色控制器。
+
+- **真实素材**：原实验已锁定的 Quaternius [CC0 mannequin](https://github.com/DanilKhmyrov/godot-active-ragdoll/blob/09c62fdcc74f4706cad5a7a2a6d66fec1e53e99e/demo/mannequin/mannequin.glb)，[模型许可](https://github.com/DanilKhmyrov/godot-active-ragdoll/blob/09c62fdcc74f4706cad5a7a2a6d66fec1e53e99e/demo/mannequin/LICENSE.txt) / [动画许可](https://github.com/DanilKhmyrov/godot-active-ragdoll/blob/09c62fdcc74f4706cad5a7a2a6d66fec1e53e99e/demo/mannequin/LICENSE-UAL2.txt) 均已核对 CC0 1.0。原始 53 骨关节、13,744 三角形、材质及 mesh 数据保持；并非最终写实人物美术资产。
+- `tools/character_visual_lab/prepare.py` 只接受固定 Git blob SHA，优先读取既有 Open Effects 本地缓存，也可明确指定已下载文件。生成 4 个普通动作（idle、idle talking、walk、formal walk），重打包所需 accessor/bufferView，产物 6,671,104→1,279,976 B（−80.8%，是**资产文件长度**，不是运行时内存或帧率）。不覆盖已有产物，单独 `artifacts/character_visual_lab/`（原 gitignore），无自动联网、无本地用户配置更改。保留源许可归属。
+- 独立场景 `scenes/labs/character_visual.tscn`，同一人形资源两份实例，左侧即时切换，右侧0.28s原生动画混合。F1 idle、F2 talking、F3 walk、F4 formal walk、F5 近/宽固定镜头。只展示原地循环，不声称为实际 locomotion、已解决脚滑或手部穿模。无角色控制、物理体或运行时玩法集成。资产缺失时显示准备指令，原游戏不动。
+- Godot 4.7.2 ed1daf0bf 隔离资源导入完成，运行实际源资产合同 **79/79**（零ERROR/WARNING）。包含真实两具53骨、4个动作验证、共享 animation resource、53骨逐点有限值与切换后状态，0.15秒抽样最大骨姿态差 0.797250 rad，0.75秒后差 0.000691 rad。说明混合真实发生和收敛，**不是视觉舒适度或实际运动质量的评分**。独立 Python 审计 1,287 个保留 accessor payload 与元数据一致，源节点/材质/骨关节/动画通道及插值保持；同源生成字节一致、改坏源被拒绝。不加入原 22 项环境合同名单（本展场需单独准备资产）。
+- Blender CPU 用同一裁剪 GLB 的真实骨架与 idle 关键帧完成 640×640 离线 48 sample 预览，已目视检查。这是素材与姿态的审查，不是 Godot 展场原生截图。全身可见，素材为风格化标准人形，不能当作写实正式人物。原生GPU、动画过渡视觉、正式角色适配仍未验证。
+
+### 独立运行
+```powershell
+python tools/character_visual_lab/prepare.py
+```
+如果具备原 Open Effects runtime，会复用原文件；也可 `--source <path-to-pinned-mannequin.glb>`。已有本地输出不覆盖。打开 Godot 编辑器并运行 `scenes/labs/character_visual.tscn`（F6）。可选离线合同（准备资产后）：
+```text
+godot --headless --path . --script res://tests/character_visual_contract.gd
+```
+审计：`python tools/character_visual_lab/verify_asset.py --source <pinned-file>`。若使用 Windows 路径安装的 Godot，请以实际 console 可执行文件替代 godot。继续把布娃娃独立展示、第一人称手臂外观、虚构非功能道具美术与原生验收作为后续切片；不把前一轮上游演示或本次普通动作当完成。
