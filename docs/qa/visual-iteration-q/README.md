@@ -73,3 +73,11 @@
 - 实际四槽最小隔离项目：唯一普通槽/沿 mesh 4→1，CPU逻辑 packed 数组 10,368→2,592 bytes（减少7,776 B / 75%，**只是该小切片唯一数组**）；原8个叶片网格继续各自不同，源 mesh三面不被改。两个场景分别生成各自共享网格；释放场景后的新 mesh 弱引用存活数为0；同场景故意给一个槽不同源 handle，产生2个独立裁剪资源。不是GPU显存、draw call或帧率。
 - Godot 4.7.2 ed1daf0bf 实际原文件32 blob SHA、6扫描纹理manifest SHA256；一次资源导入后真实runner三项3/3（新23、P6 81、P8 1906）零ERROR/WARNING，runner 14/14。首次测试误把 Godot 自动递增的 CollisionShape3D 节点名当稳定标识，经实际 diff 定位后按固定顺序的类型/位姿/尺寸比较，未改变生产代码或放宽几何约束复跑成功。[证据](q3a-planter-mesh-contracts.json)。新增第20项白名单；`--suite day` 原7项保持。单项 `python tools/run_visual_contracts.py --case q3-planter-mesh`。
 - 本轮是在已有正式美术适配上的等价资源去重，未增加视觉层级、碰撞或灯光。由于单个切片节省很小，下一轮审查更有价值的真实普通装饰或资源生命周期重复，避免把它包装成整图FPS飞跃。
+
+## Q3b · 独立叶片 LOD 几何与预算对照
+
+源提交 `3d4f42ac21dff3df7f1bb4aaa3817bf1007b1eb0`，12月26日18:08 UTC−6轮次。先查实际别墅两张床的尺寸分别为1.5×1.12×2.2m、1.8×1.12×2.3m，四条纵向和四条横向布缝参数不重复，因此不增加缝线共享缓存。将时间用于独立装饰 LOD 研究。参考 [Godot 4.7官方LOD示例](https://github.com/godotengine/godot-demo-projects/tree/cae8dc567a56d3e7936f171bcb85f0ccb9634ad0/3d/occlusion_culling_mesh_lod)（项目4.7、官方MIT软件许可证已核对）及 [可见范围文档](https://docs.godotengine.org/en/4.7/tutorials/3d/visibility_ranges.html)；只参考A/B和滞回机制，无上游代码、资产或遮挡剔除接入。
+
+- 独立 `scenes/labs/foliage_lod.tscn` 使用真实 P4 原15叶9段 rosette，按原索引顺序每隔3段保留一个横截面，原根部、叶尖、叶片数量、保留顶点位置/UV/颜色/法线和同一不透明材质不变；不是P6减少叶数的compact方案。单个装饰展台（1株、1盆、1灯、1固定35° FOV相机），F1固定全量、F2固定简化、F3自动比较；方向键每次改变固定观察轴距离0.25m，出程>5.5m切简化、回程<4.5m切回，非每帧脚本、不启用透明渐变。此为可控演示的 CPU 事件切换，**不是**已接入引擎自动屏幕空间LOD、HLOD或真正地图可见范围。
+- 同一实例源三角形540→180（−66.67%），顶点记录450→180（−60%）；抽样各跳过横截面对相邻保留点的弦误差最大23.29mm（非屏幕空间/完整曲面距离或视觉容差判定），保留法线量化误差最大0.0000723。两个 mesh 同时保存在展场供比较，不能当成内存减少；只有一株节点正在选择其中一个 mesh。阈值只是试验参数，尚未经GPU/实际视觉验证，不传播到任何地图。
+- Godot 4.7.2 ed1daf0bf 原 rosette、runner与runner测试3个源文件 Git blob 核验，独立真实导入及新合同1/1（1646/1646断言，零ERROR/WARNING），runner14/14。[结构化证据](q3b-foliage-lod-contracts.json)。白名单21项、历史day七项不变。头部数据为源网格计数非FPS。运行 `python tools/run_visual_contracts.py --case q3-foliage-lod`，独立编辑器场景可自行对照，不要求用户逐项测试。没有改正式游戏的光照、几何、可见性或全局设置；后续继续独立环境动效与收尾。

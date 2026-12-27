@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "headless_visual_contracts",
+  "started_utc": "2026-12-27T00:07:31.407572+00:00",
+  "gpu_or_fps_measured": false,
+  "status": "passed",
+  "selected": [
+    "q3-foliage-lod"
+  ],
+  "version": "4.7.2.stable.official.ed1daf0bf",
+  "import": {
+    "exit_code": 0,
+    "process_error": null,
+    "elapsed_s": 10.684,
+    "errors": 0,
+    "warnings": 0
+  },
+  "cases": [
+    {
+      "name": "q3-foliage-lod",
+      "path": "tests/foliage_lod_contract.gd",
+      "marker": "FOLIAGE_LOD_CONTRACT",
+      "log": "q3-foliage-lod.log",
+      "exit_code": 0,
+      "process_error": null,
+      "elapsed_s": 0.817,
+      "errors": 0,
+      "warnings": 0,
+      "status": "passed",
+      "checks": 1646,
+      "failures": 0,
+      "reasons": []
+    }
+  ],
+  "passed_cases": 1,
+  "finished_utc": "2026-12-27T00:07:43.510931+00:00",
+  "source_head": "3d4f42ac21dff3df7f1bb4aaa3817bf1007b1eb0",
+  "isolation": "Independent gallery, original rooted_rosette.gd and runner/test inputs hash-verified; no other scenes loaded; dummy renderer.",
+  "geometry": {
+    "full_triangles": 540,
+    "reduced_triangles": 180,
+    "full_vertices": 450,
+    "reduced_vertices": 180,
+    "max_sampled_chord_error_m": 0.0232898108661175,
+    "max_retained_normal_error": 0.0000722682161722332
+  },
+  "runner_unit_tests": {
+    "passed": 14,
+    "total": 14
+  }
+}
