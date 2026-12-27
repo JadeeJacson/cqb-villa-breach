@@ -56,3 +56,19 @@ python tools/character_visual_lab/prepare_arms.py
 godot --headless --path . --script res://tests/arms_visual_contract.gd
 ```
 可用 `--source <原始固定GLB>`；没有资产则场景显示准备提示。非商业研究用途，勿随游戏发布。C2、C4及最终原生验收仍独立。
+
+
+## C2 · 独立被动布娃娃展示
+
+以 C1 已验证的中性标准人形为唯一可见模型，复用固定 MIT 开源 Active Ragdoll [两个原始构建文件](https://github.com/DanilKhmyrov/godot-active-ragdoll/tree/09c62fdcc74f4706cad5a7a2a6d66fec1e53e99e/addons/active_ragdoll)：`ragdoll_builder.gd`、`ragdoll_profile.gd` 和 LICENSE（原 Git blob 逐一核实，原样保留，模板放在独立工具目录）；参考原 BoneMap 导入配方调整路径，仅用于本展场。没有导入其他 active 行为脚本或角色控制代码。固定模型使用原生骨架重定向、15个实际 PhysicalBone3D；仅静态展场地面与被动重力，未加自碰撞或任何外界操作。独立项目生成于既有 gitignore 的 artifacts 中，C1裁剪资产 SHA256核验；不影响原游戏或原 Open Effects runtime。
+
+- 一次准备：先运行 C1 的 `python tools/character_visual_lab/prepare.py`（已准备则保留），再 `python tools/character_visual_lab/prepare_ragdoll.py`。打开 `artifacts/character_ragdoll_visual_lab/project/project.godot` 这个独立项目，F5运行；F1复位至普通静止姿势，F2让展台上的中性模型被动重力模拟。
+- 精确 Godot 4.7.2 ed1daf0bf、Jolt、全新生成独立项目导入和真实物理解算测试：**44/44**断言，通过3次释放/复位，零 ERROR/WARNING。初始普通 idle 姿势实际加载，15个物理骨全部有限、位置在展场测试范围。第一轮根部观察点高度1.0235→0.1407m，模拟后段60帧抽样最大骨体位移0.030584m；每次复位只保留一套15骨。是真实 headless 物理模拟，不是播放动画或GPU画面。
+- 这些数值仅表明独立人形有重力响应、能逐渐静止及复位；未完成原生画面、表面穿模/自然感逐帧视觉验收、正式人物适配或真实性能验证。自碰撞未启用，保留该独立候选，不宣称完整写实角色物理。
+
+可选合同：
+```text
+godot --headless --path artifacts/character_ragdoll_visual_lab/project --editor --import --quit
+godot --headless --path artifacts/character_ragdoll_visual_lab/project --fixed-fps 60 --script res://contract.gd
+```
+测试读取实际重定向人形；首次发现导入器会去掉动画名 `_Loop` 后缀，按实际 `Idle` 修正并从新生成项目重新导入验证。原C1/C3依旧独立。
