@@ -1,0 +1,97 @@
+extends Node3D
+## Independent ordinary clothed character art review. No gameplay actor.
+const ASSET := "res://artifacts/character_dressed_lab/human-opaque.glb"
+var model: Node3D
+var skeleton: Skeleton3D
+var camera: Camera3D
+var caption: Label
+var view := "full"
+
+func _ready()->void:
+    var world:=WorldEnvironment.new()
+    world.environment=Environment.new()
+    world.environment.background_mode=Environment.BG_COLOR
+    world.environment.background_color=Color("#263642")
+    world.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
+    world.environment.ambient_light_color=Color("#d7e4f0")
+    world.environment.ambient_light_energy=.65
+    add_child(world)
+    var key:=DirectionalLight3D.new()
+    key.rotation_degrees=Vector3(-47,-29,0)
+    key.light_color=Color("#ffead8")
+    key.light_energy=2.0
+    key.shadow_enabled=true
+    add_child(key)
+    var rim:=DirectionalLight3D.new()
+    rim.rotation_degrees=Vector3(-31,145,0)
+    rim.light_color=Color("#b4d8fc")
+    rim.light_energy=.65
+    add_child(rim)
+    var plinth:=MeshInstance3D.new()
+    var floor_mesh:=BoxMesh.new()
+    floor_mesh.size=Vector3(8,.1,8)
+    plinth.mesh=floor_mesh
+    var floor_material:=StandardMaterial3D.new()
+    floor_material.albedo_color=Color("#485663")
+    floor_material.roughness=.9
+    plinth.material_override=floor_material
+    plinth.position.y=-.05
+    add_child(plinth)
+    camera=Camera3D.new()
+    camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+    camera.current=true
+    add_child(camera)
+    var overlay:=CanvasLayer.new()
+    add_child(overlay)
+    caption=Label.new()
+    caption.position=Vector2(16,12)
+    overlay.add_child(caption)
+    select_view("full")
+    if not load_asset(ASSET):
+        caption.text="DRESSED CHARACTER STUDY | asset not prepared\npython tools/character_visual_lab/dressed/prepare.py --blender <executable>"
+
+func load_asset(path:String)->bool:
+    if not FileAccess.file_exists(path) or model!=null:
+        return false
+    var doc:=GLTFDocument.new()
+    var state:=GLTFState.new()
+    if doc.append_from_file(path,state)!=OK:
+        return false
+    var candidate:=doc.generate_scene(state) as Node3D
+    if candidate==null:
+        return false
+    var rigs:=candidate.find_children("*","Skeleton3D",true,false)
+    if rigs.size()!=1:
+        candidate.free()
+        return false
+    model=candidate
+    add_child(model)
+    skeleton=rigs[0]
+    return true
+
+func select_view(next:String)->bool:
+    if next not in ["full","portrait","back"]:
+        return false
+    view=next
+    match view:
+        "full":
+            camera.size=2.08
+            camera.position=Vector3(.85,1.3,4)
+            camera.look_at(Vector3(0,.85,0))
+        "portrait":
+            camera.size=.62
+            camera.position=Vector3(.35,1.6,2.5)
+            camera.look_at(Vector3(0,1.48,0))
+        "back":
+            camera.size=2.08
+            camera.position=Vector3(.7,1.3,-4)
+            camera.look_at(Vector3(0,.85,0))
+    caption.text="DRESSED CHARACTER / %s\nF1 Full  F2 Portrait  F3 Back / CC0 system assets"%view
+    return true
+
+func _unhandled_key_input(event:InputEvent)->void:
+    if event is InputEventKey and event.pressed and not event.echo:
+        match event.keycode:
+            KEY_F1: select_view("full")
+            KEY_F2: select_view("portrait")
+            KEY_F3: select_view("back")
