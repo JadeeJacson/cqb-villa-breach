@@ -1,11 +1,13 @@
 extends Node3D
 ## Independent open-hand cosmetic art display. Fixed camera, no player control.
 const MODEL_PATH := "res://artifacts/character_dressed_lab/human-arms-motion.glb"
+const FINE_PATH := "res://artifacts/character_dressed_lab/human-arms-skin-fine.glb"
 const CLIPS := ["OpenHandsIdle", "OpenHandsLift"]
 var model: Node3D
 var skeleton: Skeleton3D
 var player: AnimationPlayer
 var caption: Label
+var fine_surface := false
 
 func _ready() -> void:
     var world := WorldEnvironment.new()
@@ -39,7 +41,12 @@ func _ready() -> void:
         caption.text = "OPEN HANDS ART STUDY | prepare local art asset first"
 
 func load_art(path: String) -> bool:
-    if model != null or not FileAccess.file_exists(path):
+    if model != null:
+        return false
+    return _replace_art(path)
+
+func _replace_art(path: String) -> bool:
+    if not FileAccess.file_exists(path):
         return false
     var document := GLTFDocument.new()
     var state := GLTFState.new()
@@ -59,8 +66,12 @@ func load_art(path: String) -> bool:
     if names != CLIPS:
         candidate.free()
         return false
+    var old := model
     model = candidate
     add_child(model)
+    if is_instance_valid(old):
+        remove_child(old)
+        old.free()
     skeleton = rigs[0]
     player = players[0]
     for clip in CLIPS:
@@ -72,11 +83,35 @@ func select_clip(clip: String) -> bool:
         return false
     player.play(clip)
     player.advance(0)
-    caption.text = "OPEN HANDS ART STUDY | " + clip + " | F1 idle / F2 lift"
+    update_caption(clip)
     return true
+
+func select_surface(value: bool) -> bool:
+    if player == null:
+        return false
+    if value == fine_surface:
+        return true
+    var clip := player.current_animation
+    if clip not in CLIPS:
+        return false
+    var phase := player.current_animation_position
+    var playing := player.is_playing()
+    if not _replace_art(FINE_PATH if value else MODEL_PATH):
+        return false
+    fine_surface = value
+    player.play(clip, 0.0)
+    player.seek(phase, true)
+    if not playing:
+        player.pause()
+    update_caption(clip)
+    return true
+
+func update_caption(clip: String) -> void:
+    caption.text = "OPEN HANDS ART STUDY | %s | %s | F1 idle / F2 lift / F3 surface" % [clip, "fine" if fine_surface else "original"]
 
 func _unhandled_key_input(event: InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo:
         match event.keycode:
             KEY_F1: select_clip(CLIPS[0])
             KEY_F2: select_clip(CLIPS[1])
+            KEY_F3: select_surface(not fine_surface)
