@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "kind": "headless_visual_contracts",
+  "started_utc": "2026-12-27T06:08:33.855034+00:00",
+  "gpu_or_fps_measured": false,
+  "status": "passed",
+  "selected": [
+    "p6-motel-planters",
+    "q3-planter-mesh",
+    "p8-motel-furniture"
+  ],
+  "version": "4.7.2.stable.official.ed1daf0bf",
+  "import": {
+    "exit_code": 0,
+    "process_error": null,
+    "elapsed_s": 9.016,
+    "errors": 0,
+    "warnings": 0
+  },
+  "cases": [
+    {
+      "name": "p6-motel-planters",
+      "path": "tests/motel_rooted_planters_contract.tscn",
+      "marker": "MOTEL_PLANTER_CONTRACT",
+      "log": "p6-motel-planters.log",
+      "exit_code": 0,
+      "process_error": null,
+      "elapsed_s": 0.889,
+      "errors": 0,
+      "warnings": 0,
+      "status": "passed",
+      "checks": 81,
+      "failures": 0,
+      "reasons": []
+    },
+    {
+      "name": "q3-planter-mesh",
+      "path": "tests/motel_planter_mesh_sharing_contract.tscn",
+      "marker": "MOTEL_PLANTER_MESH_CONTRACT",
+      "log": "q3-planter-mesh.log",
+      "exit_code": 0,
+      "process_error": null,
+      "elapsed_s": 0.883,
+      "errors": 0,
+      "warnings": 0,
+      "status": "passed",
+      "checks": 23,
+      "failures": 0,
+      "reasons": []
+    },
+    {
+      "name": "p8-motel-furniture",
+      "path": "tests/motel_furniture_scan_contract.tscn",
+      "marker": "MOTEL_FURNITURE_CONTRACT",
+      "log": "p8-motel-furniture.log",
+      "exit_code": 0,
+      "process_error": null,
+      "elapsed_s": 0.896,
+      "errors": 0,
+      "warnings": 0,
+      "status": "passed",
+      "checks": 1906,
+      "failures": 0,
+      "reasons": []
+    }
+  ],
+  "passed_cases": 3,
+  "finished_utc": "2026-12-27T06:08:46.473414+00:00",
+  "source_head": "5e74f3c088de9b24ca4933cc98631516a7a39712",
+  "source_git_blob_verified": 48,
+  "texture_manifest_sha256_verified": 6,
+  "runner_unit_tests": {
+    "passed": 14,
+    "total": 14
+  },
+  "isolation": "Actual static motel prop catalog, authored props, original visual scripts and decoration fixtures; no game scene loaded; 17 imported prop models excluded by P8 contract; dummy renderer.",
+  "total_assertions": 2010,
+  "measurements": {
+    "old_unique_vessels": 4,
+    "new_unique_vessels": 1,
+    "old_logical_bytes": 10368,
+    "new_logical_bytes": 2592,
+    "retained_after_free": 0,
+    "distinct_plants": 8,
+    "furniture_materials_retained": 0
+  }
+}
