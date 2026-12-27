@@ -47,6 +47,7 @@ CASES = (
     Case("p4-villa-rosette", "tests/villa_rosette_contract.tscn", "VILLA_ROSETTE_CONTRACT", True),
     Case("p5-villa-indices", "tests/villa_indexed_detail_contract.tscn", "VILLA_INDEX_CONTRACT", True),
     Case("p6-motel-planters", "tests/motel_rooted_planters_contract.tscn", "MOTEL_PLANTER_CONTRACT", True),
+    Case("q2-foliage-motion", "tests/foliage_motion_contract.gd", "FOLIAGE_MOTION_CONTRACT"),
     Case("q3-foliage-lod", "tests/foliage_lod_contract.gd", "FOLIAGE_LOD_CONTRACT"),
     Case("q3-planter-mesh", "tests/motel_planter_mesh_sharing_contract.tscn", "MOTEL_PLANTER_MESH_CONTRACT"),
     Case("q1-reflection", "tests/reflection_calibration_contract.gd", "REFLECTION_CALIBRATION_CONTRACT"),
@@ -156,7 +157,7 @@ def save_summary(output: Path, summary: dict) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", help="Godot console executable path (or GODOT environment variable)")
-    parser.add_argument("--suite", choices=("all", "day"), default="all", help="all 21 environment contracts or seven current day contracts")
+    parser.add_argument("--suite", choices=("all", "day"), default="all", help="all 22 environment contracts or seven current day contracts")
     parser.add_argument("--case", action="append", choices=[case.name for case in CASES], help="select one or more specific cases instead of suite")
     parser.add_argument("--list", action="store_true", help="list test entry points without executing anything")
     parser.add_argument("--out", type=Path, help="new, non-existing log folder")

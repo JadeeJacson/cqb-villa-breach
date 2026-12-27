@@ -81,3 +81,11 @@
 - 独立 `scenes/labs/foliage_lod.tscn` 使用真实 P4 原15叶9段 rosette，按原索引顺序每隔3段保留一个横截面，原根部、叶尖、叶片数量、保留顶点位置/UV/颜色/法线和同一不透明材质不变；不是P6减少叶数的compact方案。单个装饰展台（1株、1盆、1灯、1固定35° FOV相机），F1固定全量、F2固定简化、F3自动比较；方向键每次改变固定观察轴距离0.25m，出程>5.5m切简化、回程<4.5m切回，非每帧脚本、不启用透明渐变。此为可控演示的 CPU 事件切换，**不是**已接入引擎自动屏幕空间LOD、HLOD或真正地图可见范围。
 - 同一实例源三角形540→180（−66.67%），顶点记录450→180（−60%）；抽样各跳过横截面对相邻保留点的弦误差最大23.29mm（非屏幕空间/完整曲面距离或视觉容差判定），保留法线量化误差最大0.0000723。两个 mesh 同时保存在展场供比较，不能当成内存减少；只有一株节点正在选择其中一个 mesh。阈值只是试验参数，尚未经GPU/实际视觉验证，不传播到任何地图。
 - Godot 4.7.2 ed1daf0bf 原 rosette、runner与runner测试3个源文件 Git blob 核验，独立真实导入及新合同1/1（1646/1646断言，零ERROR/WARNING），runner14/14。[结构化证据](q3b-foliage-lod-contracts.json)。白名单21项、历史day七项不变。头部数据为源网格计数非FPS。运行 `python tools/run_visual_contracts.py --case q3-foliage-lod`，独立编辑器场景可自行对照，不要求用户逐项测试。没有改正式游戏的光照、几何、可见性或全局设置；后续继续独立环境动效与收尾。
+
+## Q2 · 独立非物理叶片微动研究
+
+源提交 `fc1860d1d7c1fef0b6b4020c775e7b4f59c34446`，12月26日20:08 UTC−6轮次。在 Q3b 原同一株15叶 rosette 之外另做固定观察的美术展场，参考 [Godot 4.7 spatial shader](https://docs.godotengine.org/en/4.7/tutorials/shaders/shader_reference/spatial_shader.html) 的本地顶点、TIME 与 [GeometryInstance3D边界](https://docs.godotengine.org/en/4.7/classes/class_geometryinstance3d.html) 的 extra_cull_margin；原创小型shader，无外部代码、粒子、雾或素材导入。正式地图、原植栽材质及旧场景未改。
+
+- `scenes/labs/foliage_motion.tscn` 一株原始网格+盆、固定35°相机及同一不投影灯。F1静态（零振幅）、F2固定相位0、F3固定相位π、F4连续4秒周期；同一ShaderMaterial，UV.y平方权重使根部位移严格0，根尖方向缓慢变化，水平位移上限25mm、Y不变。按模型位置产生连续相位差，不用物理、骨骼或每物体逐帧脚本，不增加透明、纹理采样或新灯；场景局部26mm包围盒余量。原平滑法线保留，未重新求变形法线；显示材质仅用于固定比较，不保证与游戏原StandardMaterial亮度相同。TIME受引擎时间缩放，F2/F3用于可重复固定相位。
+- 真实450个顶点（其中45个根部）、540三角形，16相位逐点 CPU参考抽样：最大25.0000004mm（浮点误差），全部根固定、水平偏移在26mm扩大边界、源点/索引/颜色/UV/法线数组完全未改；F1零位移，两个固定相位相反。**CPU参考不是 GPU shader执行或实时动画外观验证**；没有帧率结论。运动成本并非零，顶点三角函数增加，视觉效果尚待独立场景原生检查。
+- Godot 4.7.2 ed1daf0bf，8个未修改拉取文件Git blob核验，实际隔离导入与runner两项2/2：Q2新16,052/16,052（大量逐点断言，不是16,052独立任务）、Q3b回归1,646/1,646，零ERROR/WARNING，runner14/14。[证据](q2-foliage-motion-contracts.json)。现白名单22项，历史day七项保留。命令 `python tools/run_visual_contracts.py --case q2-foliage-motion --case q3-foliage-lod`。尚不传播到实际地图，后续优先集中回归和证据梳理，不继续堆叠未经原生验证的效果。
