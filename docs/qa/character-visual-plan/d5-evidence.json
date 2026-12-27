@@ -1,0 +1,106 @@
+{
+  "code_ref": "742c942b7f6ec60064e158eba8483f065db81563",
+  "base_ref": "511bd999a1a84fbc5c525b3df7ee6454e9eed60b",
+  "checked_utc_date": "2026-12-27",
+  "scope": "Independent isolated noncombat art scenes; minimal project settings; no full project or native GPU.",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "blender": "4.3.2",
+  "source_git_blob_checks": {
+    "docs/qa/character-visual-plan/README.md": "799a50c84237a567549fe62a9500f7c5425dcf72",
+    "docs/qa/character-visual-plan/d1-evidence.json": "503357c6ebc4dc4a4e54ce40a680b1b946f970b2",
+    "docs/qa/character-visual-plan/d2a-evidence.json": "20a23dbcf6f6543c5726d09b2c6bb4556d065603",
+    "docs/qa/character-visual-plan/d2b-evidence.json": "79761a4b2913cd7dc2be047030d44789e2f6af47",
+    "docs/qa/character-visual-plan/d3a-evidence.json": "3d11f6416d74e3f3ce0a6c5526894e42cee4476f",
+    "docs/qa/character-visual-plan/d3b-evidence.json": "b5e51ad2f5df91600d73f8ef5e677eb62ecabc76",
+    "docs/qa/character-visual-plan/d3c-evidence.json": "d53b325fd8a82152e4f84db4c35ef5af723488b3",
+    "docs/qa/character-visual-plan/d4-evidence.json": "6c5f5c01381c01626481da93b1d7f8e3dd3d5176",
+    "docs/qa/character-visual-plan/dressed-character.md": "e77d9189b1ca16acda80131f98d8b03880a3deed",
+    "scenes/labs/dressed_arms_visual.tscn": "5d19398113ddb30f91a28fcc296da5bd234f6cd0",
+    "scenes/labs/dressed_character.tscn": "43797424eeb62fd2cf848ca312940c4746d17893",
+    "scripts/lab/dressed_arms_visual/gallery.gd": "424dbe1b19f9c0e7909b55cdf062514d7a064638",
+    "scripts/lab/dressed_character/gallery.gd": "72136a07da3272bd7ef1aebacc00dcd83917535c",
+    "scripts/lab/dressed_character/gallery.gd.uid": "08c62554ab3df77a4912d74a14f8308d7428664a",
+    "tests/dressed_arms_visual_contract.gd": "067640d0c67d2f242fb203654233821371ea4d56",
+    "tests/dressed_character_contract.gd": "5f2eb88d97826e7a31b6181f816c05a569ea73d7",
+    "tests/dressed_character_contract.gd.uid": "16df0d7fa1775b2e8ddc3579c3fe3dba9e7488be",
+    "tools/character_visual_lab/dressed/decimate_cloth.py": "271040e7b7f8825579b30e88e3456961cc377775",
+    "tools/character_visual_lab/dressed/decimate_oral.py": "cda168966be218a91211624edc2a6d2bc3bc625a",
+    "tools/character_visual_lab/dressed/fit_shoes.py": "977b354e08eb467e79f496ad9ee0925d12a00c73",
+    "tools/character_visual_lab/dressed/prepare_cloth_lod.py": "f9e12f486cd92023dc97a3870a31ea03d196b40f",
+    "tools/character_visual_lab/dressed/prepare_oral_lod.py": "cfac663158f895e7474f639e72a4973dd8b0dc5d",
+    "tools/character_visual_lab/dressed/texture_budget.py": "70d4ebe76152d1e5421ddc8bd104f3ac8e1f35d6",
+    "tools/character_visual_lab/dressed/transplant_cloth.py": "cadca0e256a55f5340566e472aae7e452b5a60f8",
+    "tools/character_visual_lab/dressed/transplant_oral.py": "92af187aea2e193d7ac164fddab339b719873af8"
+  },
+  "glb_assets": {
+    "human-opaque.glb": {
+      "sha256": "f50dfbb10ba24cd7141943c3e71f3b1a7c58cd184a42c8c22b2271054abf3972",
+      "bytes": 21153044,
+      "origin": "restored_pinned_asset"
+    },
+    "human-fitted.glb": {
+      "sha256": "add076e560d40b86ddbdc979b0aafc6477a1c4f9bca7c14f4edfbc53216da474",
+      "bytes": 21153028,
+      "origin": "rebuilt_from_pinned_source"
+    },
+    "human-motion.glb": {
+      "sha256": "abd528bdbe74357f00de2a2628295065a9855bcc5525aa31fa4530be6b484174",
+      "bytes": 21235496,
+      "origin": "restored_pinned_asset"
+    },
+    "human-motion-conservative.glb": {
+      "sha256": "cd43caec6c0d201631105e533b0972a1e3c8cd5338ffa8735d93fa76961918f0",
+      "bytes": 12537928,
+      "origin": "rebuilt_from_pinned_source"
+    },
+    "human-motion-compact.glb": {
+      "sha256": "38ca17771dd0f4594caac6036f12888dfd94a1f88cd67e890ccfa75d03caaff5",
+      "bytes": 10115672,
+      "origin": "rebuilt_from_pinned_source"
+    },
+    "human-motion-conservative-low.glb": {
+      "sha256": "5c65e52f1bc17e4d9e2991331d26f049657d2810769dd5e504d2712616887fbc",
+      "bytes": 12340996,
+      "origin": "rebuilt_from_pinned_source"
+    },
+    "human-motion-conservative-far.glb": {
+      "sha256": "944b2ca642ba539b6df5af76550e3728c1fb1e46c178694e079695577bd9c8d5",
+      "bytes": 12233520,
+      "origin": "rebuilt_from_pinned_source"
+    },
+    "human-arms-motion.glb": {
+      "sha256": "307c7c4a00bf1f1efa1693e15d2ad5ee6fd0c678691459cf4a10be248bc4646e",
+      "bytes": 5148484,
+      "origin": "restored_pinned_asset"
+    }
+  },
+  "checks": {
+    "contracts": 2,
+    "assertions": 255,
+    "passed": 255,
+    "godot_errors": 0,
+    "godot_warnings": 0
+  },
+  "logs": {
+    "import": {
+      "sha256": "0ce7f15b789bf9a60441a1db5ad2cb13bb3f8016f3f19b53127f066a6d9b1159",
+      "exit_code": 0,
+      "marker": null
+    },
+    "full_body": {
+      "sha256": "3918b388852afc4e2331a4c8e1f9993bc556f67f62d50743fccf89b833b306e1",
+      "exit_code": 0,
+      "marker": "DRESSED_CHARACTER_CONTRACT checks=179 failures=0"
+    },
+    "arms": {
+      "sha256": "2f6bc0231eb1d81c05a38c73a848f66411ab2a3a964b03d6043dd9767fc85cb7",
+      "exit_code": 0,
+      "marker": "DRESSED_ARMS_VISUAL_CONTRACT 76/76"
+    }
+  },
+  "notes": [
+    "Blender intermediate exports reported unavailable optional Draco, multi-image sampler and >4 influence warnings; final GLBs are byte-identical to pinned results. No claim of Blender warning-free or GPU performance.",
+    "Dressed full-body and arms assertions cover different contracts and do not sum prior repeated stages. The original repository project was not opened.",
+    "Three original source GLBs were restored, five variants rebuilt; all 8 bytes match pinned hashes."
+  ]
+}
