@@ -1,0 +1,161 @@
+{
+  "scope": "Fresh isolated delivery acceptance; no full game, native GPU, or changes to the independent neutral replay physics.",
+  "code_ref": "88ad0cc1877fee6117175b47ef1bff8ed73400c8",
+  "packages": {
+    "D5": {
+      "name": "CQB-D-stage-verified-art-assets.zip",
+      "bytes": 104824773,
+      "sha256": "59c74885306c6bdbb3f14f91e0f470935a1d62d2f3efcaf0d03c570d52ff10ab",
+      "entries": 23,
+      "evidence_git_blob": "fbfceed3244e3b15cce6879f1804812f3d6f6bdf"
+    },
+    "E4": {
+      "name": "CQB-E4-neutral-replay-evidence.zip",
+      "bytes": 17238582,
+      "sha256": "e54fc7d605efb7c8cf3f04577c5eef07648e18f1e1bd046d7eb5e1e8227445f0",
+      "entries": 11,
+      "evidence_git_blob": "10937ab8519c1dcae60e3154240439a89f18d7cc"
+    },
+    "E5": {
+      "name": "CQB-E5-unified-near-art-add-on.zip",
+      "bytes": 16102237,
+      "sha256": "da2835ee55884ca91e820658b686b61bcd218258de09b31def9a18197f000473",
+      "entries": 7,
+      "evidence_git_blob": "684c624d13302ae171572d8bbfde3b75b90a8584"
+    },
+    "E9": {
+      "name": "CQB-E9-complete-finish-collection.zip",
+      "bytes": 19514924,
+      "sha256": "79bf07f14de8f8a69dd3e55772d61f252e1516434556073d3bfdbae8a95107bb",
+      "entries": 71,
+      "evidence_git_blob": "c0c4de2d00bb750304a5ff15320b06e5e3cb36fa"
+    },
+    "E10": {
+      "name": "CQB-E10-finish-gallery-addon.zip",
+      "bytes": 20870,
+      "sha256": "e63f8c143a9860f51129aa50a118d20a823c9475d6f25e078a2f4f50a1a7a403",
+      "entries": 12,
+      "evidence_git_blob": "b3296d9fefd997079441538f5408dd3508e7a2bf"
+    }
+  },
+  "character_assets": {
+    "human-opaque.glb": {
+      "sha256": "f50dfbb10ba24cd7141943c3e71f3b1a7c58cd184a42c8c22b2271054abf3972",
+      "bytes": 21153044
+    },
+    "human-fitted.glb": {
+      "sha256": "add076e560d40b86ddbdc979b0aafc6477a1c4f9bca7c14f4edfbc53216da474",
+      "bytes": 21153028
+    },
+    "human-motion.glb": {
+      "sha256": "abd528bdbe74357f00de2a2628295065a9855bcc5525aa31fa4530be6b484174",
+      "bytes": 21235496
+    },
+    "human-motion-conservative.glb": {
+      "sha256": "cd43caec6c0d201631105e533b0972a1e3c8cd5338ffa8735d93fa76961918f0",
+      "bytes": 12537928
+    },
+    "human-motion-compact.glb": {
+      "sha256": "38ca17771dd0f4594caac6036f12888dfd94a1f88cd67e890ccfa75d03caaff5",
+      "bytes": 10115672
+    },
+    "human-motion-conservative-low.glb": {
+      "sha256": "5c65e52f1bc17e4d9e2991331d26f049657d2810769dd5e504d2712616887fbc",
+      "bytes": 12340996
+    },
+    "human-motion-conservative-far.glb": {
+      "sha256": "944b2ca642ba539b6df5af76550e3728c1fb1e46c178694e079695577bd9c8d5",
+      "bytes": 12233520
+    },
+    "human-arms-motion.glb": {
+      "sha256": "307c7c4a00bf1f1efa1693e15d2ad5ee6fd0c678691459cf4a10be248bc4646e",
+      "bytes": 5148484
+    },
+    "human-motion-near-art.glb": {
+      "sha256": "22148468204ba1d4af04adffb33be41f21bb7dc40ce9c89109d406589937f06c",
+      "bytes": 12946836
+    },
+    "human-arms-skin-fine.glb": {
+      "sha256": "f581f5591438be53bdc3be4babbf9ab28b8bd2e6be0a49423f855d6c39fbc544",
+      "bytes": 5557400
+    }
+  },
+  "video_streams": {
+    "CQB-E3-ordinary-body-blend-review.mp4": {
+      "sha256": "9f6fd697e93cde7f36a9e1f2dfb3ffdaafff4302327cd302f78d6616d0328b49",
+      "bytes": 1097307,
+      "frames": 108,
+      "seconds": 6.0,
+      "fps": 18.0,
+      "audio": false
+    },
+    "CQB-E3-ordinary-open-hands-review.mp4": {
+      "sha256": "7f2197528f22398ab5e556e4586e26d3c582ef0f9d864073c6495fed7b929a76",
+      "bytes": 282760,
+      "frames": 72,
+      "seconds": 4.0,
+      "fps": 18.0,
+      "audio": false
+    },
+    "CQB-E4-actual-neutral-mannequin-replay.mp4": {
+      "sha256": "7ed39c4bdcc9e05e7a17f5ffa206ff2b8afeb0214a06fa967f50bad7158543a1",
+      "bytes": 431687,
+      "frames": 81,
+      "seconds": 4.05,
+      "fps": 20.0,
+      "audio": false
+    }
+  },
+  "neutral_replay_quality": {
+    "samples_verified": 81,
+    "worst_tick": 30,
+    "minimum_y_m": -0.1111750528216362,
+    "worst_records_below_1cm": 5715,
+    "settled_tick": 240,
+    "settled_minimum_y_m": -0.07196187227964401,
+    "settled_records_below_1cm": 1240,
+    "visual_quality_gate": "FAILED",
+    "scope": "read-only recomputation from saved independent mannequin replay, no simulation changes"
+  },
+  "verified_evidence_git_blobs": {
+    "d5-evidence.json": "fbfceed3244e3b15cce6879f1804812f3d6f6bdf",
+    "e3-evidence.json": "1f9d30255bc90cf61627ba5b290294d8cf5095e5",
+    "e4-evidence.json": "10937ab8519c1dcae60e3154240439a89f18d7cc",
+    "e5-evidence.json": "684c624d13302ae171572d8bbfde3b75b90a8584",
+    "e9-evidence.json": "c0c4de2d00bb750304a5ff15320b06e5e3cb36fa",
+    "e10-evidence.json": "b3296d9fefd997079441538f5408dd3508e7a2bf"
+  },
+  "fresh_character_project_git_blobs": {
+    "scenes/labs/dressed_character.tscn": "43797424eeb62fd2cf848ca312940c4746d17893",
+    "scenes/labs/dressed_arms_visual.tscn": "5d19398113ddb30f91a28fcc296da5bd234f6cd0",
+    "scripts/lab/dressed_character/gallery.gd": "8f2137ffc5e2300fac8f5f06f0cd0e129cb04f6d",
+    "scripts/lab/dressed_arms_visual/gallery.gd": "36a1596228b9e960c8bd8a933c356176cb4e9077",
+    "tests/dressed_character_contract.gd": "5f2eb88d97826e7a31b6181f816c05a569ea73d7",
+    "tests/dressed_arms_visual_contract.gd": "067640d0c67d2f242fb203654233821371ea4d56",
+    "tests/unified_art_profiles_contract.gd": "2362a04d1efeec218ca010a7402bbf79fd24496c",
+    "scenes/labs/ordinary_motion_compare.tscn": "7f02d4dc67db7e3202f8a60dca94ca62f53de2ba",
+    "scripts/lab/ordinary_motion_compare/gallery.gd": "80729dbb659c8e03e1aab599c3f33b2a6111d886",
+    "tests/ordinary_motion_compare_contract.gd": "acae04879dd12fc159859eed15d6a6b9b7685ed2"
+  },
+  "fresh_character_godot": {
+    "version": "4.7.2.stable.official.ed1daf0bf",
+    "contracts": {
+      "dressed_character_contract": {
+        "marker": "DRESSED_CHARACTER_CONTRACT checks=179 failures=0",
+        "sha256": "3918b388852afc4e2331a4c8e1f9993bc556f67f62d50743fccf89b833b306e1"
+      },
+      "dressed_arms_visual_contract": {
+        "marker": "DRESSED_ARMS_VISUAL_CONTRACT 76/76",
+        "sha256": "2f6bc0231eb1d81c05a38c73a848f66411ab2a3a964b03d6043dd9767fc85cb7"
+      },
+      "unified_art_profiles_contract": {
+        "marker": "UNIFIED_ART_PROFILES_CONTRACT 23/23",
+        "sha256": "cdbf9de25d73f1711a6c5e5510f8c7d94f106efe2da93bd0bea99d15d6b7da50"
+      },
+      "ordinary_motion_compare_contract": {
+        "marker": "ORDINARY_MOTION_COMPARE_CONTRACT 16/16",
+        "sha256": "4e9f5d9eed61703115f590166cb039b3a62375a6a04e9be25132bbebba754e98"
+      }
+    }
+  }
+}
