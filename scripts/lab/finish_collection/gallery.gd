@@ -4,6 +4,7 @@ const ASSET_ROOT := "res://artifacts/finish_collection/"
 var art: Node3D
 var quality := "high"
 var palette := "sage"
+var sharing_enabled := false
 var caption: Label
 
 func _ready() -> void:
@@ -80,7 +81,57 @@ func stage_specimen(root:Node3D,model:Node3D,pos:Vector3,angle:float) -> void:
     if lower!=INF:
         holder.position.y+=pos.y-lower
 
-func choose_collection(value:String,colorway:String) -> bool:
+# Scope texture reuse to this independent display transaction. The dictionary is
+# local to choose_collection: current meshes own the only surviving references.
+const TEXTURE_ROLES := {
+    "albedo_texture":"color",
+    "normal_texture":"normal",
+    "roughness_texture":"linear",
+    "metallic_texture":"linear",
+}
+
+func decoded_texture_key(texture:Texture2D, role:String, memo:Dictionary) -> String:
+    # Restrict to ordinary decoded ImageTexture, not procedural/compressed resources.
+    if not texture is ImageTexture:
+        return ""
+    var identity:="[%s,%s]" % [texture.get_instance_id(),role]
+    if memo.has(identity):
+        return memo[identity]
+    var image:=texture.get_image()
+    if image==null or image.is_empty():
+        return ""
+    var context:=HashingContext.new()
+    var data:=image.get_data()
+    if context.start(HashingContext.HASH_SHA256)!=OK or context.update(data)!=OK:
+        return ""
+    var key:="%s|%s|%s|%s|%s|%s|%s" % [
+        role,texture.get_class(),image.get_width(),image.get_height(),
+        image.get_format(),image.has_mipmaps(),context.finish().hex_encode()
+    ]
+    memo[identity]=key
+    return key
+
+func collect_textures(model:Node3D,pool:Dictionary,memo:Dictionary,assign:bool) -> void:
+    for mesh:MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
+        for index in mesh.mesh.get_surface_count():
+            var material:=mesh.mesh.surface_get_material(index) as StandardMaterial3D
+            if material==null:
+                continue
+            for property in TEXTURE_ROLES:
+                var texture:=material.get(property) as Texture2D
+                if texture==null:
+                    continue
+                var key:=decoded_texture_key(texture,TEXTURE_ROLES[property],memo)
+                if key.is_empty():
+                    continue
+                if not pool.has(key):
+                    pool[key]=texture
+                elif assign and pool[key]!=texture:
+                    # Only candidate materials are modified. Existing active art
+                    # remains untouched, including if any candidate load fails.
+                    material.set(property,pool[key])
+
+func choose_collection(value:String,colorway:String,reuse_textures:bool=false) -> bool:
     if value not in ["high","low"] or colorway not in ["neutral","sage"]:
         return false
     var models:Array[Node3D]=[]
@@ -90,6 +141,13 @@ func choose_collection(value:String,colorway:String) -> bool:
             for created in models:created.free()
             return false
         models.append(candidate)
+    if reuse_textures:
+        var pool:Dictionary={}
+        var memo:Dictionary={}
+        if is_instance_valid(art):
+            collect_textures(art,pool,memo,false)
+        for model in models:
+            collect_textures(model,pool,memo,true)
     var staging:=Node3D.new()
     staging.visible=false
     add_child(staging)
@@ -105,12 +163,14 @@ func choose_collection(value:String,colorway:String) -> bool:
     art.visible=true
     quality=value
     palette=colorway
-    caption.text="FINISH COLLECTION | %s | %s | F1 high  F2 low  F3 bench palette" % [quality,palette]
+    sharing_enabled=reuse_textures
+    caption.text="FINISH COLLECTION | %s | %s | texture reuse %s | F1 high  F2 low  F3 palette  F4 reuse" % [quality,palette,"on" if sharing_enabled else "off"]
     return true
 
 func _unhandled_key_input(event:InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo:
         match event.keycode:
-            KEY_F1:choose_collection("high",palette)
-            KEY_F2:choose_collection("low",palette)
-            KEY_F3:choose_collection(quality,"neutral" if palette=="sage" else "sage")
+            KEY_F1:choose_collection("high",palette,sharing_enabled)
+            KEY_F2:choose_collection("low",palette,sharing_enabled)
+            KEY_F3:choose_collection(quality,"neutral" if palette=="sage" else "sage",sharing_enabled)
+            KEY_F4:choose_collection(quality,palette,not sharing_enabled)
