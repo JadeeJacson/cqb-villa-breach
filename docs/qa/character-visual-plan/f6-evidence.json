@@ -1,0 +1,334 @@
+{
+  "scope": "F-stage final audit, independent art only; E baseline to F5, not all historical PR changes",
+  "base": "7d983dd77a3e44d741f372f3f2d963e94324f4dd",
+  "head": "448badbc8a7be3627d0655418525da91aa51a7ba",
+  "main_base": "511bd999a1a84fbc5c525b3df7ee6454e9eed60b",
+  "incremental_commits": 5,
+  "paths_by_top_level": {
+    "docs": 11,
+    "scenes": 3,
+    "scripts": 3,
+    "tests": 3,
+    "tools": 16
+  },
+  "source_blob_audit": [
+    {
+      "path": "docs/qa/character-visual-plan/f1-evidence.json",
+      "local": "ceb67d2776f2bd9b7e07acd6fc64804b49fd5314",
+      "remote": "ceb67d2776f2bd9b7e07acd6fc64804b49fd5314",
+      "match": true,
+      "bytes": 10177
+    },
+    {
+      "path": "docs/qa/character-visual-plan/f1-native-finish-acceptance.md",
+      "local": "ec89cdce51f748c9bbf9a74b50fcb5c589f21dff",
+      "remote": "ec89cdce51f748c9bbf9a74b50fcb5c589f21dff",
+      "match": true,
+      "bytes": 3972
+    },
+    {
+      "path": "docs/qa/character-visual-plan/f2-costume-colorway.md",
+      "local": "c9ae91372fd125395fd4768a755d9f0ccfba01b6",
+      "remote": "c9ae91372fd125395fd4768a755d9f0ccfba01b6",
+      "match": true,
+      "bytes": 2677
+    },
+    {
+      "path": "docs/qa/character-visual-plan/f2-evidence.json",
+      "local": "aec58103511b6dc58acd6a03822446c0bbb0b367",
+      "remote": "aec58103511b6dc58acd6a03822446c0bbb0b367",
+      "match": true,
+      "bytes": 4490
+    },
+    {
+      "path": "docs/qa/character-visual-plan/f3-cloth-hand-art.md",
+      "local": "d40e0736e51ffd29319494391ec06e4270551645",
+      "remote": "d40e0736e51ffd29319494391ec06e4270551645",
+      "match": true,
+      "bytes": 3733
+    },
+    {
+      "path": "docs/qa/character-visual-plan/f3-evidence.json",
+      "local": "cf930d60d969c9c4be494133bd207a7189823ca4",
+      "remote": "cf930d60d969c9c4be494133bd207a7189823ca4",
+      "match": true,
+      "bytes": 21760
+    },
+    {
+      "path": "docs/qa/character-visual-plan/f3-projected-seams.json",
+      "local": "6643486dab0a0621ab47e8937ee537b65eb4e66d",
+      "remote": "6643486dab0a0621ab47e8937ee537b65eb4e66d",
+      "match": true,
+      "bytes": 38828
+    },
+    {
+      "path": "docs/qa/character-visual-plan/f4-enamel-collectible-art.md",
+      "local": "623634fa7abb9bca493888a3b8e52a439697aee2",
+      "remote": "623634fa7abb9bca493888a3b8e52a439697aee2",
+      "match": true,
+      "bytes": 4127
+    },
+    {
+      "path": "docs/qa/character-visual-plan/f4-evidence.json",
+      "local": "91d16731ea5fea6b52cf006343a41f09aed6ec0a",
+      "remote": "91d16731ea5fea6b52cf006343a41f09aed6ec0a",
+      "match": true,
+      "bytes": 40611
+    },
+    {
+      "path": "docs/qa/character-visual-plan/f5-consolidated-native-acceptance.md",
+      "local": "3a2c3fc6b0fd0147ef1e4dafafc1e8778741ffb7",
+      "remote": "3a2c3fc6b0fd0147ef1e4dafafc1e8778741ffb7",
+      "match": true,
+      "bytes": 4732
+    },
+    {
+      "path": "docs/qa/character-visual-plan/f5-evidence.json",
+      "local": "c52d13e664124ee54f53a80a64f2857222aa1a25",
+      "remote": "c52d13e664124ee54f53a80a64f2857222aa1a25",
+      "match": true,
+      "bytes": 23292
+    },
+    {
+      "path": "scenes/labs/cloth_hand.tscn",
+      "local": "d78be3fc9cdd8b0625416587c33dcb4d2e015678",
+      "remote": "d78be3fc9cdd8b0625416587c33dcb4d2e015678",
+      "match": true,
+      "bytes": 188
+    },
+    {
+      "path": "scenes/labs/costume_colorway.tscn",
+      "local": "86cdba86c4704328c83cb934ffd63bcdbded2559",
+      "remote": "86cdba86c4704328c83cb934ffd63bcdbded2559",
+      "match": true,
+      "bytes": 199
+    },
+    {
+      "path": "scenes/labs/enamel_collectible.tscn",
+      "local": "38f58794e978b89a012c9a48cc17404277e99fe7",
+      "remote": "38f58794e978b89a012c9a48cc17404277e99fe7",
+      "match": true,
+      "bytes": 201
+    },
+    {
+      "path": "scripts/lab/cloth_hand/gallery.gd",
+      "local": "73e57c34024aa38e4e2b9979295add2cd4a19c6e",
+      "remote": "73e57c34024aa38e4e2b9979295add2cd4a19c6e",
+      "match": true,
+      "bytes": 2835
+    },
+    {
+      "path": "scripts/lab/costume_colorway/gallery.gd",
+      "local": "051db95eb70eb255ac8817585215a8e3996250a6",
+      "remote": "051db95eb70eb255ac8817585215a8e3996250a6",
+      "match": true,
+      "bytes": 5444
+    },
+    {
+      "path": "scripts/lab/enamel_collectible/gallery.gd",
+      "local": "b8f467c3b0c81f3d01125385c77cfa2adb39dc54",
+      "remote": "b8f467c3b0c81f3d01125385c77cfa2adb39dc54",
+      "match": true,
+      "bytes": 7193
+    },
+    {
+      "path": "tests/cloth_hand_contract.gd",
+      "local": "07fae9316d46d25a16d11ed230abf817e638ea0e",
+      "remote": "07fae9316d46d25a16d11ed230abf817e638ea0e",
+      "match": true,
+      "bytes": 3658
+    },
+    {
+      "path": "tests/costume_colorway_contract.gd",
+      "local": "0238911c0ccbcd8729442f22b77c463bb5369625",
+      "remote": "0238911c0ccbcd8729442f22b77c463bb5369625",
+      "match": true,
+      "bytes": 4055
+    },
+    {
+      "path": "tests/enamel_collectible_contract.gd",
+      "local": "f83f623ffbfeaf81322f10868bc34a7d2c077574",
+      "remote": "f83f623ffbfeaf81322f10868bc34a7d2c077574",
+      "match": true,
+      "bytes": 5199
+    },
+    {
+      "path": "tools/art_acceptance_suite/probe.gd",
+      "local": "07d57463956efce07a0032c811dbc2c12bc09cc1",
+      "remote": "07d57463956efce07a0032c811dbc2c12bc09cc1",
+      "match": true,
+      "bytes": 9510
+    },
+    {
+      "path": "tools/art_acceptance_suite/run.py",
+      "local": "c65d040a2234431dfea91d30cfcd8cda350f1c65",
+      "remote": "c65d040a2234431dfea91d30cfcd8cda350f1c65",
+      "match": true,
+      "bytes": 17164
+    },
+    {
+      "path": "tools/art_acceptance_suite/test_run.py",
+      "local": "3d27febe090f554b2814d97cc6dd1e7aa29de9c4",
+      "remote": "3d27febe090f554b2814d97cc6dd1e7aa29de9c4",
+      "match": true,
+      "bytes": 5057
+    },
+    {
+      "path": "tools/character_visual_lab/build_enamel_collectible.py",
+      "local": "6294a9b534efe0df12e3958dc8c00a808fa3c4e4",
+      "remote": "6294a9b534efe0df12e3958dc8c00a808fa3c4e4",
+      "match": true,
+      "bytes": 9147
+    },
+    {
+      "path": "tools/character_visual_lab/dressed/build_cloth_hand.py",
+      "local": "60348647742c8cd8dc70b90055454342845ebb63",
+      "remote": "60348647742c8cd8dc70b90055454342845ebb63",
+      "match": true,
+      "bytes": 12383
+    },
+    {
+      "path": "tools/character_visual_lab/dressed/build_costume_colorway.py",
+      "local": "c164a1ebf338f921e7dda96385986d3e9880af88",
+      "remote": "c164a1ebf338f921e7dda96385986d3e9880af88",
+      "match": true,
+      "bytes": 3614
+    },
+    {
+      "path": "tools/character_visual_lab/dressed/project_cloth_seams.py",
+      "local": "255aa47cec9dd27fe53eedc0131ae029770bbe65",
+      "remote": "255aa47cec9dd27fe53eedc0131ae029770bbe65",
+      "match": true,
+      "bytes": 3553
+    },
+    {
+      "path": "tools/character_visual_lab/dressed/render_cloth_hand.py",
+      "local": "2c9f209b253bd88d776d8380bf866cd3bb46ef60",
+      "remote": "2c9f209b253bd88d776d8380bf866cd3bb46ef60",
+      "match": true,
+      "bytes": 3245
+    },
+    {
+      "path": "tools/character_visual_lab/dressed/render_cloth_hand_sequence.py",
+      "local": "8b1884301796a26810a1ea5ba02e93deec91f533",
+      "remote": "8b1884301796a26810a1ea5ba02e93deec91f533",
+      "match": true,
+      "bytes": 3813
+    },
+    {
+      "path": "tools/character_visual_lab/dressed/render_costume_colorway.py",
+      "local": "86a22e3895a27307b8f2b53f94fb84857e868966",
+      "remote": "86a22e3895a27307b8f2b53f94fb84857e868966",
+      "match": true,
+      "bytes": 4027
+    },
+    {
+      "path": "tools/character_visual_lab/prepare_collectible_materials.py",
+      "local": "f70416ee0501cfb64b36c76a2a10333b5714e4e7",
+      "remote": "f70416ee0501cfb64b36c76a2a10333b5714e4e7",
+      "match": true,
+      "bytes": 3005
+    },
+    {
+      "path": "tools/character_visual_lab/render_collectible_presentation.py",
+      "local": "23d87931e59f3d31c09dbf8c053fe82b3d7da202",
+      "remote": "23d87931e59f3d31c09dbf8c053fe82b3d7da202",
+      "match": true,
+      "bytes": 8266
+    },
+    {
+      "path": "tools/character_visual_lab/render_enamel_collectible.py",
+      "local": "37b2d2c0d4bdc32872fc0cd7a6fb02fafac5a8e6",
+      "remote": "37b2d2c0d4bdc32872fc0cd7a6fb02fafac5a8e6",
+      "match": true,
+      "bytes": 2526
+    },
+    {
+      "path": "tools/finish_art_acceptance/probe.gd",
+      "local": "17d982cff174f43de3cec17af8771ea523936282",
+      "remote": "17d982cff174f43de3cec17af8771ea523936282",
+      "match": true,
+      "bytes": 7532
+    },
+    {
+      "path": "tools/finish_art_acceptance/run.py",
+      "local": "dd116514266293ef358abe10abdfbc97e3e3285b",
+      "remote": "dd116514266293ef358abe10abdfbc97e3e3285b",
+      "match": true,
+      "bytes": 12711
+    },
+    {
+      "path": "tools/finish_art_acceptance/test_run.py",
+      "local": "785e7322ef1af1d30611ce7caf5209f3173c01ed",
+      "remote": "785e7322ef1af1d30611ce7caf5209f3173c01ed",
+      "match": true,
+      "bytes": 3321
+    }
+  ],
+  "package_and_video_integrity": {
+    "CQB-D-stage-verified-art-assets.zip": {
+      "sha256": "59c74885306c6bdbb3f14f91e0f470935a1d62d2f3efcaf0d03c570d52ff10ab",
+      "bytes": 104824773,
+      "entries": 26,
+      "crc_all_pass": true
+    },
+    "CQB-E5-unified-near-art-add-on.zip": {
+      "sha256": "da2835ee55884ca91e820658b686b61bcd218258de09b31def9a18197f000473",
+      "bytes": 16102237,
+      "entries": 10,
+      "crc_all_pass": true
+    },
+    "CQB-E9-complete-finish-collection.zip": {
+      "sha256": "79bf07f14de8f8a69dd3e55772d61f252e1516434556073d3bfdbae8a95107bb",
+      "bytes": 19514924,
+      "entries": 89,
+      "crc_all_pass": true
+    },
+    "CQB-F2-colorway-evidence.zip": {
+      "sha256": "c83c6960c697c49e526e337aa6b8cdd919534256b5d2c648dad540016d298a95",
+      "bytes": 4480273,
+      "entries": 30,
+      "crc_all_pass": true
+    },
+    "CQB-F3-cloth-hand-art.zip": {
+      "sha256": "fe6635eb3246a342dc0d43a70d14a81086ef89bb61f3364471047e915c658ca4",
+      "bytes": 14250525,
+      "entries": 50,
+      "crc_all_pass": true
+    },
+    "CQB-F4-enamel-collectible-art.zip": {
+      "sha256": "e499a1a9bc7205de50856586d6fad3ec5b0d9c0c09bf24c94177f4a9c81901af",
+      "bytes": 13092285,
+      "entries": 49,
+      "crc_all_pass": true
+    },
+    "CQB-F3-cloth-hand-art-review.mp4": {
+      "sha256": "bb42006a98bd8120847b351838e0b22a0a1fa99b9a81c74b20b3b328dc6ea34d",
+      "bytes": 481472,
+      "resolution": [
+        768,
+        484
+      ],
+      "fps": "18/1",
+      "frames": 72,
+      "seconds": 4,
+      "audio": false
+    },
+    "CQB-F4-enamel-collectible-review.mp4": {
+      "sha256": "ede3fb4cce60aaffd6dc3706ec1b51553cee489b1b32a4b250736ea2f27e5bb8",
+      "bytes": 591635,
+      "resolution": [
+        768,
+        484
+      ],
+      "fps": "18/1",
+      "frames": 72,
+      "seconds": 4,
+      "audio": false
+    }
+  },
+  "actual_pack_suite": "f5-evidence.json: five ZIP store input, 43 required asset hashes, 8 isolated smoke loads; native refusal, no GPU measurements",
+  "formal_game_integration": false,
+  "native_gpu_measured": false,
+  "notes": "No new game-wide regression. Exact package CRCs/MP4 streams and 36 source blobs checked; no prior metrics repeated as novel gains. F-stage art independent; older PR stages contain other map candidates."
+}

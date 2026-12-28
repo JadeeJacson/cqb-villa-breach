@@ -104,3 +104,7 @@ godot --headless --path artifacts/character_ragdoll_visual_lab/project --fixed-f
 ## E 阶段验收与交接
 
 [独立美术与资源候选阶段总结](E-SUMMARY.md) · [实际交付/复算证据](e11-evidence.json)。本阶段保留真实中性人偶视觉失败以及原生 GPU 未验收门槛，不改变正式地图或角色。原始素材、近观增量、环境共享包及可选纹理对象复用的使用路径见总结。
+
+## F 阶段 · 统一独立美术与原生验收
+
+[F阶段总结与一次性验收](F-SUMMARY.md) · [最终交付和范围审查](f6-evidence.json)。实际 F1–F5 源码及五份已交付 ZIP 的独立加载已经核实；原生 GPU、正式人物/地图整合及 E4 中性人偶视觉失败仍明确保留。
