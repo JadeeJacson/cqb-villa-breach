@@ -1,0 +1,184 @@
+{
+  "source_textures": {
+    "fabric_albedo.webp": "fe3ee2fbf3814f252b236ba07cee0ceee6b1b4816c7357015acf8a33928aebcd",
+    "fabric_normal.webp": "17b4a0e7b25d2d84c8f4f961e8b18955e0e74dfe0c9579b9b37e05ad17ce3d61",
+    "fabric_orm.webp": "56f6816630323233120e90af4534656038f9dc702904d3024a5352ef9f5ba526",
+    "wood_albedo.webp": "12c0ebe52273c318e304973f1c1db62275e6b894e290563867eaf62e4286e765",
+    "wood_normal.webp": "86bd29d5e696c06eaa45dbe25a79b2cb1d64f045af2390416438b33f89b7531b",
+    "wood_orm.webp": "7baf2c6dbc6188e7e4be7dce55208e6d209d902954ffd51d4b9ba2dbe20ad0cf",
+    "steel_albedo.webp": "f97baeea89dbdef204fa37e4f6869be159d5c61950011b414e67f071116a69db",
+    "steel_normal.webp": "f7595201bcee1d337004d0b0c9a36f23c1d66673652dfe46d8094aa98f92649b",
+    "steel_orm.webp": "4055184a8e937f78563eb5221de37eb1731f301cb003bdebe4e311594c75045d"
+  },
+  "results": [
+    {
+      "quality": "high",
+      "sha256": "bf83adba2f315e4864087c9199e674befa7c4c2b5dea9ef4c7e4b2d9ae6612e0",
+      "bytes": 1095812,
+      "triangles": 6368,
+      "material_meshes": 5,
+      "bounds_metres": [
+        [
+          -0.8999999761581421,
+          -0.2980000078678131,
+          0.0
+        ],
+        [
+          0.8999999761581421,
+          0.2980000078678131,
+          0.5049999952316284
+        ]
+      ],
+      "cushions": 3,
+      "continuous_welts": 3,
+      "palette": "neutral",
+      "embedded_source_images": {
+        "wood_normal.webp": "86bd29d5e696c06eaa45dbe25a79b2cb1d64f045af2390416438b33f89b7531b",
+        "wood_albedo.webp": "12c0ebe52273c318e304973f1c1db62275e6b894e290563867eaf62e4286e765",
+        "wood_orm.webp": "7baf2c6dbc6188e7e4be7dce55208e6d209d902954ffd51d4b9ba2dbe20ad0cf",
+        "steel_normal.webp": "f7595201bcee1d337004d0b0c9a36f23c1d66673652dfe46d8094aa98f92649b",
+        "steel_albedo.webp": "f97baeea89dbdef204fa37e4f6869be159d5c61950011b414e67f071116a69db",
+        "steel_orm.webp": "4055184a8e937f78563eb5221de37eb1731f301cb003bdebe4e311594c75045d",
+        "fabric_normal.webp": "17b4a0e7b25d2d84c8f4f961e8b18955e0e74dfe0c9579b9b37e05ad17ce3d61",
+        "fabric_albedo.webp": "fe3ee2fbf3814f252b236ba07cee0ceee6b1b4816c7357015acf8a33928aebcd",
+        "fabric_orm.webp": "56f6816630323233120e90af4534656038f9dc702904d3024a5352ef9f5ba526"
+      },
+      "repeat_identical": true,
+      "renders": {
+        "wide": "6e834ec9105f246d0b499e26033d32f4fc292c56f702583abaab1034e9c320a3",
+        "detail": "415979bb4fccf2aaddfd5224b6bd070244d18018fdf613e971c1ffa9fd8e5668"
+      }
+    },
+    {
+      "quality": "low",
+      "sha256": "4d5f09640aad1190f647db6c4812889aaf902ea0d83da3f45b451e0c667cadf9",
+      "bytes": 908340,
+      "triangles": 1304,
+      "material_meshes": 5,
+      "bounds_metres": [
+        [
+          -0.8999999761581421,
+          -0.2980000078678131,
+          0.0
+        ],
+        [
+          0.8999999761581421,
+          0.2980000078678131,
+          0.5049999952316284
+        ]
+      ],
+      "cushions": 3,
+      "continuous_welts": 3,
+      "palette": "neutral",
+      "embedded_source_images": {
+        "wood_normal.webp": "86bd29d5e696c06eaa45dbe25a79b2cb1d64f045af2390416438b33f89b7531b",
+        "wood_albedo.webp": "12c0ebe52273c318e304973f1c1db62275e6b894e290563867eaf62e4286e765",
+        "wood_orm.webp": "7baf2c6dbc6188e7e4be7dce55208e6d209d902954ffd51d4b9ba2dbe20ad0cf",
+        "steel_normal.webp": "f7595201bcee1d337004d0b0c9a36f23c1d66673652dfe46d8094aa98f92649b",
+        "steel_albedo.webp": "f97baeea89dbdef204fa37e4f6869be159d5c61950011b414e67f071116a69db",
+        "steel_orm.webp": "4055184a8e937f78563eb5221de37eb1731f301cb003bdebe4e311594c75045d",
+        "fabric_normal.webp": "17b4a0e7b25d2d84c8f4f961e8b18955e0e74dfe0c9579b9b37e05ad17ce3d61",
+        "fabric_albedo.webp": "fe3ee2fbf3814f252b236ba07cee0ceee6b1b4816c7357015acf8a33928aebcd",
+        "fabric_orm.webp": "56f6816630323233120e90af4534656038f9dc702904d3024a5352ef9f5ba526"
+      },
+      "repeat_identical": true,
+      "renders": {
+        "wide": "48320aa65b38ffb2ffff58ebe37cf9f9261b55c1e9eaab4a84ea2a955876f8d8",
+        "detail": "7e944a3615d1ead03577363544d901fd6c87588a9bd6a1e4a96b88789efd96a1"
+      }
+    },
+    {
+      "quality": "high",
+      "sha256": "26303060eda2da30e6414006c4255bd86ed42ac609b59dc80ac165a3774011ab",
+      "bytes": 1095852,
+      "triangles": 6368,
+      "material_meshes": 5,
+      "bounds_metres": [
+        [
+          -0.8999999761581421,
+          -0.2980000078678131,
+          0.0
+        ],
+        [
+          0.8999999761581421,
+          0.2980000078678131,
+          0.5049999952316284
+        ]
+      ],
+      "cushions": 3,
+      "continuous_welts": 3,
+      "palette": "sage",
+      "embedded_source_images": {
+        "wood_normal.webp": "86bd29d5e696c06eaa45dbe25a79b2cb1d64f045af2390416438b33f89b7531b",
+        "wood_albedo.webp": "12c0ebe52273c318e304973f1c1db62275e6b894e290563867eaf62e4286e765",
+        "wood_orm.webp": "7baf2c6dbc6188e7e4be7dce55208e6d209d902954ffd51d4b9ba2dbe20ad0cf",
+        "steel_normal.webp": "f7595201bcee1d337004d0b0c9a36f23c1d66673652dfe46d8094aa98f92649b",
+        "steel_albedo.webp": "f97baeea89dbdef204fa37e4f6869be159d5c61950011b414e67f071116a69db",
+        "steel_orm.webp": "4055184a8e937f78563eb5221de37eb1731f301cb003bdebe4e311594c75045d",
+        "fabric_normal.webp": "17b4a0e7b25d2d84c8f4f961e8b18955e0e74dfe0c9579b9b37e05ad17ce3d61",
+        "fabric_albedo.webp": "fe3ee2fbf3814f252b236ba07cee0ceee6b1b4816c7357015acf8a33928aebcd",
+        "fabric_orm.webp": "56f6816630323233120e90af4534656038f9dc702904d3024a5352ef9f5ba526"
+      },
+      "repeat_identical": true,
+      "renders": {
+        "wide": "b73705d741a888ee180f400060c304ada1a1a586c935831c7d360eede912f8f2",
+        "detail": "3e5138d1a4fbc69819f05b4d03102d49151f8d734d1ba95dbb672c3b26386783"
+      }
+    },
+    {
+      "quality": "low",
+      "sha256": "03de7ce031d5a76bbe7a42124ba5f43902a429f1cb38566c36b9d7972a1c4a27",
+      "bytes": 908380,
+      "triangles": 1304,
+      "material_meshes": 5,
+      "bounds_metres": [
+        [
+          -0.8999999761581421,
+          -0.2980000078678131,
+          0.0
+        ],
+        [
+          0.8999999761581421,
+          0.2980000078678131,
+          0.5049999952316284
+        ]
+      ],
+      "cushions": 3,
+      "continuous_welts": 3,
+      "palette": "sage",
+      "embedded_source_images": {
+        "wood_normal.webp": "86bd29d5e696c06eaa45dbe25a79b2cb1d64f045af2390416438b33f89b7531b",
+        "wood_albedo.webp": "12c0ebe52273c318e304973f1c1db62275e6b894e290563867eaf62e4286e765",
+        "wood_orm.webp": "7baf2c6dbc6188e7e4be7dce55208e6d209d902954ffd51d4b9ba2dbe20ad0cf",
+        "steel_normal.webp": "f7595201bcee1d337004d0b0c9a36f23c1d66673652dfe46d8094aa98f92649b",
+        "steel_albedo.webp": "f97baeea89dbdef204fa37e4f6869be159d5c61950011b414e67f071116a69db",
+        "steel_orm.webp": "4055184a8e937f78563eb5221de37eb1731f301cb003bdebe4e311594c75045d",
+        "fabric_normal.webp": "17b4a0e7b25d2d84c8f4f961e8b18955e0e74dfe0c9579b9b37e05ad17ce3d61",
+        "fabric_albedo.webp": "fe3ee2fbf3814f252b236ba07cee0ceee6b1b4816c7357015acf8a33928aebcd",
+        "fabric_orm.webp": "56f6816630323233120e90af4534656038f9dc702904d3024a5352ef9f5ba526"
+      },
+      "repeat_identical": true,
+      "renders": {
+        "wide": "7241d3cbe5ab3e57f54933cfa872f4224dfbfa21b9b2112ead3d88f76253154b",
+        "detail": "a20d4779a1693560c674e72c947961f573658863f682788eebae2eddb39fc30e"
+      }
+    }
+  ],
+  "palette_ab": "only textile baseColorFactor; BIN and all other GLB JSON identical",
+  "render": {
+    "engine": "Blender 4.3.2 Cycles CPU",
+    "resolution": [
+      1000,
+      720
+    ],
+    "samples": 48,
+    "seed": 27,
+    "native_gpu": false
+  },
+  "godot": {
+    "version": "4.7.2.stable.official.ed1daf0bf",
+    "headless_contract": "104/104",
+    "log_sha256": "122e8471b1a7af3f883a08b3c46944e60ba7e6c55148433f35176c9df396047f",
+    "scope": "actual independent gallery asset load, not native rendering"
+  }
+}

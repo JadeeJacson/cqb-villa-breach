@@ -1,0 +1,55 @@
+{
+  "source_parent": "e7429b5a7545b83dccaecfad1a5b020a92125f49",
+  "source_sha256": "f50dfbb10ba24cd7141943c3e71f3b1a7c58cd184a42c8c22b2271054abf3972",
+  "candidate_sha256": "add076e560d40b86ddbdc979b0aafc6477a1c4f9bca7c14f4edfbc53216da474",
+  "changed_upper_vertices": 172,
+  "untouched_lower_vertices": 1566,
+  "max_displacement_m": 0.022940348225486226,
+  "old_roughness": 0.2,
+  "new_roughness": 0.58,
+  "other_binary_ranges_equal": true,
+  "metadata_keys_equal": [
+    "nodes",
+    "skins",
+    "images",
+    "meshes",
+    "bufferViews",
+    "textures",
+    "animations"
+  ],
+  "pose_audit": {
+    "metric": "nearest surface normal projection over 1mm, upper sock vertex sample; not complete mesh intersection",
+    "sampled_per_pose": 148,
+    "rest": {
+      "old": 6,
+      "new": 0,
+      "max_old_m": 0.00258210685569793
+    },
+    "left_forward": {
+      "old": 6,
+      "new": 0,
+      "max_old_m": 0.0025792616652324796
+    },
+    "right_forward": {
+      "old": 6,
+      "new": 0,
+      "max_old_m": 0.0025785350590012968
+    }
+  },
+  "render": {
+    "backend": "Blender 4.3.2 Cycles CPU",
+    "samples": 24,
+    "actual_asset": true,
+    "first_20percent_candidate_rejected": true,
+    "selected_35percent_candidate": "no obvious light patches in same fixed camera"
+  },
+  "godot": {
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "checks": 47,
+    "failures": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "native_gpu_measured": false,
+  "production_changed": false
+}

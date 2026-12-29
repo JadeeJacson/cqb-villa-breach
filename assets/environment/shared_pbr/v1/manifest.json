@@ -1,0 +1,175 @@
+{
+  "license": "CC0-1.0",
+  "license_url": "https://docs.ambientcg.com/license/",
+  "channels": "albedo sRGB, normal OpenGL, ORM linear RGB",
+  "sources": {
+    "tile": {
+      "asset": "Tiles078",
+      "source_url": "https://ambientcg.com/a/Tiles078",
+      "download_url": "https://ambientcg.com/get?file=Tiles078_1K-JPG.zip",
+      "source_sha256": "145849a58ab5b82598e094cbef30abe51bcc0e473fa2e697115e25c1a1617829",
+      "resolution": 1024,
+      "files": {
+        "tile_albedo.webp": {
+          "sha256": "987910fbfa61222e5635f3465033e140334f97ebd94eb2a63d39bf8920378909",
+          "bytes": 159570
+        },
+        "tile_normal.webp": {
+          "sha256": "cfd597bde8c99a9a858d257a134230675c91e65b5c236d879c336ad8a33b3b05",
+          "bytes": 4440
+        },
+        "tile_orm.webp": {
+          "sha256": "70406bda3ad4d6e7125432cb71ec2e933645b1fc087ed54c3876d79679ca2a75",
+          "bytes": 84572
+        }
+      }
+    },
+    "service_tile": {
+      "asset": "Tiles085",
+      "source_url": "https://ambientcg.com/a/Tiles085",
+      "download_url": "https://ambientcg.com/get?file=Tiles085_1K-JPG.zip",
+      "source_sha256": "b4665ec27ba625ec760abe820374c472508c0d2c239df1f9de1558e959236141",
+      "resolution": 1024,
+      "files": {
+        "service_tile_albedo.webp": {
+          "sha256": "393b5b9806f2c16a6e0be3cfb71cd9c05e4529d2f244e558f6abd71d1269de33",
+          "bytes": 212034
+        },
+        "service_tile_normal.webp": {
+          "sha256": "c97fcbb03c06e5686671e60c4a66563dfa3f93e3586a6270211387b63664db74",
+          "bytes": 364128
+        },
+        "service_tile_orm.webp": {
+          "sha256": "04a95700fd0657fe69e88f077cd174834c151cb8a8205bf24e7c21ef2585ca2c",
+          "bytes": 324046
+        }
+      }
+    },
+    "plaster": {
+      "asset": "Plaster001",
+      "source_url": "https://ambientcg.com/a/Plaster001",
+      "download_url": "https://ambientcg.com/get?file=Plaster001_1K-JPG.zip",
+      "source_sha256": "944b4831016e42ace4a89422e4e7190912ca2f7fed6f561354c48ec7bb54d3a4",
+      "resolution": 768,
+      "files": {
+        "plaster_albedo.webp": {
+          "sha256": "1c7e32d74e1fdde06de278d4b8107d17111ebd6dfd13876ddc4578d9f1151db5",
+          "bytes": 31390
+        },
+        "plaster_normal.webp": {
+          "sha256": "128518d34356467d4c6c788551f7a9da51962e817a8ce33b1c4049839dbe3361",
+          "bytes": 258692
+        },
+        "plaster_orm.webp": {
+          "sha256": "ef8d29ed736cb29a5db57e91e92a93cc5ce4922ca0a703ac83b6e9d6b39a3600",
+          "bytes": 28932
+        }
+      }
+    },
+    "steel": {
+      "asset": "Metal010",
+      "source_url": "https://ambientcg.com/a/Metal010",
+      "download_url": "https://ambientcg.com/get?file=Metal010_1K-JPG.zip",
+      "source_sha256": "01b03853f1937aaa98870228912f7f73eb574af3b12035b7b4e1fd879a6039ea",
+      "resolution": 512,
+      "files": {
+        "steel_albedo.webp": {
+          "sha256": "f97baeea89dbdef204fa37e4f6869be159d5c61950011b414e67f071116a69db",
+          "bytes": 22384
+        },
+        "steel_normal.webp": {
+          "sha256": "f7595201bcee1d337004d0b0c9a36f23c1d66673652dfe46d8094aa98f92649b",
+          "bytes": 3074
+        },
+        "steel_orm.webp": {
+          "sha256": "4055184a8e937f78563eb5221de37eb1731f301cb003bdebe4e311594c75045d",
+          "bytes": 47844
+        }
+      }
+    },
+    "wood": {
+      "asset": "Wood062",
+      "source_url": "https://ambientcg.com/a/Wood062",
+      "download_url": "https://ambientcg.com/get?file=Wood062_1K-JPG.zip",
+      "source_sha256": "abd8b27b50b3f7e4b41abb15729a6c86736c9a48d69af755bb8772639a57bc28",
+      "resolution": 768,
+      "files": {
+        "wood_albedo.webp": {
+          "sha256": "12c0ebe52273c318e304973f1c1db62275e6b894e290563867eaf62e4286e765",
+          "bytes": 181852
+        },
+        "wood_normal.webp": {
+          "sha256": "86bd29d5e696c06eaa45dbe25a79b2cb1d64f045af2390416438b33f89b7531b",
+          "bytes": 341936
+        },
+        "wood_orm.webp": {
+          "sha256": "7baf2c6dbc6188e7e4be7dce55208e6d209d902954ffd51d4b9ba2dbe20ad0cf",
+          "bytes": 203462
+        }
+      }
+    },
+    "fabric": {
+      "asset": "Fabric082A",
+      "source_url": "https://ambientcg.com/a/Fabric082A",
+      "download_url": "https://ambientcg.com/get?file=Fabric082A_1K-JPG.zip",
+      "source_sha256": "d9d2688fee6cd78733df349befffad23ee283b71747cb02fc03f514044235511",
+      "resolution": 512,
+      "files": {
+        "fabric_albedo.webp": {
+          "sha256": "fe3ee2fbf3814f252b236ba07cee0ceee6b1b4816c7357015acf8a33928aebcd",
+          "bytes": 7290
+        },
+        "fabric_normal.webp": {
+          "sha256": "17b4a0e7b25d2d84c8f4f961e8b18955e0e74dfe0c9579b9b37e05ad17ce3d61",
+          "bytes": 2596
+        },
+        "fabric_orm.webp": {
+          "sha256": "56f6816630323233120e90af4534656038f9dc702904d3024a5352ef9f5ba526",
+          "bytes": 26092
+        }
+      }
+    },
+    "cardboard": {
+      "asset": "Cardboard001",
+      "source_url": "https://ambientcg.com/a/Cardboard001",
+      "download_url": "https://ambientcg.com/get?file=Cardboard001_1K-JPG.zip",
+      "source_sha256": "59c1f49dcac80ece23a95b4445127a4d56e3e05b9ffd0b051fd793bb2afc2230",
+      "resolution": 512,
+      "files": {
+        "cardboard_albedo.webp": {
+          "sha256": "f650a23130c480b9624bb672eb262e1b2289f962dc9d82ff79a195f4e65c7440",
+          "bytes": 19206
+        },
+        "cardboard_normal.webp": {
+          "sha256": "16342daf5cc4572e121e6e2d1b7c9bcedbd4b37cad7530fd3be4e7dc506f4107",
+          "bytes": 30812
+        },
+        "cardboard_orm.webp": {
+          "sha256": "e16152cd6a2ef4c32e8b765f2963ed9e84be0050b64482838cfe58912ee1f2f8",
+          "bytes": 28050
+        }
+      }
+    },
+    "concrete": {
+      "asset": "Concrete026",
+      "source_url": "https://ambientcg.com/a/Concrete026",
+      "download_url": "https://ambientcg.com/get?file=Concrete026_1K-JPG.zip",
+      "source_sha256": "72ac6b14736920468483b6d5c88c029addaca68cb91a5258c5cd91a37bcf0415",
+      "resolution": 512,
+      "files": {
+        "concrete_albedo.webp": {
+          "sha256": "4937cdaded528013a23e3f230b7a007e635267e5e62533e53cc2f317e9341317",
+          "bytes": 117220
+        },
+        "concrete_normal.webp": {
+          "sha256": "2c926a0e680745f3bb3c094fd1b7ec3dd2d0783162fae89df4b509184196f0c8",
+          "bytes": 143136
+        },
+        "concrete_orm.webp": {
+          "sha256": "849882fb66a1ef56bda51acea4ea7cea3a135ed462e84a717149249e3e0c9098",
+          "bytes": 85300
+        }
+      }
+    }
+  }
+}

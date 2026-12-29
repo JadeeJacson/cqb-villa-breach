@@ -1,0 +1,134 @@
+{
+  "scope": "independent ordinary costume colorway, no gameplay",
+  "source_ref": "2545a8e3e151202c5f8bba57924fa900c8552adf",
+  "glb_manifest": {
+    "body-warm-slate.glb": {
+      "source_sha256": "22148468204ba1d4af04adffb33be41f21bb7dc40ce9c89109d406589937f06c",
+      "output_sha256": "8274cd6efa229158cf8358d6f35cf2b3f292e72a30799462e9dd61cf81eaf74e",
+      "file_bytes": 12946872,
+      "source_bytes": 12946836,
+      "bin_sha256": "76d8ed9121032b905214875a01830de618d91a661852352b80b0b6bf07e1c1ae",
+      "bin_bytes": 12880392,
+      "material_index": 3,
+      "original_texture_sha256": "9fbcf4e838bd67f03c5d27a406d46b5d597d4b045f3b3bf267b2fffd98bf95ff",
+      "linear_factor": [
+        1.0,
+        0.94,
+        0.66,
+        1.0
+      ]
+    },
+    "body-graphite.glb": {
+      "source_sha256": "22148468204ba1d4af04adffb33be41f21bb7dc40ce9c89109d406589937f06c",
+      "output_sha256": "a75398d39519374ff5f62984935bb435dbf2050ff85921be905d13b60853c4f6",
+      "file_bytes": 12946876,
+      "source_bytes": 12946836,
+      "bin_sha256": "76d8ed9121032b905214875a01830de618d91a661852352b80b0b6bf07e1c1ae",
+      "bin_bytes": 12880392,
+      "material_index": 3,
+      "original_texture_sha256": "9fbcf4e838bd67f03c5d27a406d46b5d597d4b045f3b3bf267b2fffd98bf95ff",
+      "linear_factor": [
+        0.78,
+        0.65,
+        0.49,
+        1.0
+      ]
+    },
+    "arms-warm-slate.glb": {
+      "source_sha256": "f581f5591438be53bdc3be4babbf9ab28b8bd2e6be0a49423f855d6c39fbc544",
+      "output_sha256": "7be478fab7ece56c844394840af1fa0dc6c593f43133a0fe911640e2c4a3c190",
+      "file_bytes": 5557436,
+      "source_bytes": 5557400,
+      "bin_sha256": "62a0ef23f3079b3b3ae32658c1e5f64aec38750085f88191b694290bbd744543",
+      "bin_bytes": 5521208,
+      "material_index": 0,
+      "original_texture_sha256": "9fbcf4e838bd67f03c5d27a406d46b5d597d4b045f3b3bf267b2fffd98bf95ff",
+      "linear_factor": [
+        1.0,
+        0.94,
+        0.66,
+        1.0
+      ]
+    },
+    "arms-graphite.glb": {
+      "source_sha256": "f581f5591438be53bdc3be4babbf9ab28b8bd2e6be0a49423f855d6c39fbc544",
+      "output_sha256": "5db2d339ebb23c79389482b220b826c469b6be08b61ad031ca8d09e4e19752f4",
+      "file_bytes": 5557440,
+      "source_bytes": 5557400,
+      "bin_sha256": "62a0ef23f3079b3b3ae32658c1e5f64aec38750085f88191b694290bbd744543",
+      "bin_bytes": 5521208,
+      "material_index": 0,
+      "original_texture_sha256": "9fbcf4e838bd67f03c5d27a406d46b5d597d4b045f3b3bf267b2fffd98bf95ff",
+      "linear_factor": [
+        0.78,
+        0.65,
+        0.49,
+        1.0
+      ]
+    }
+  },
+  "renderer": "Blender 4.3.2 Cycles CPU, 48 samples, no denoise, seed37",
+  "images": {
+    "arms-original.png": {
+      "sha256": "1b1a17c4bff7a72759439df7427c184a130a303345b644524cc4854411418aa0",
+      "bytes": 604046,
+      "resolution": [
+        900,
+        540
+      ],
+      "rgb_rms_from_original": 0.0
+    },
+    "arms-warm-slate.png": {
+      "sha256": "eb4cb534a62400b005d3c7d676923d3640f34ab3c26c7564198cace35af02906",
+      "bytes": 598495,
+      "resolution": [
+        900,
+        540
+      ],
+      "rgb_rms_from_original": 3.947471104481109
+    },
+    "arms-graphite.png": {
+      "sha256": "fb750185864b1aa793dd7039b5321c95ff39f2853cf1e18bdbb3e63fa8eedca1",
+      "bytes": 596004,
+      "resolution": [
+        900,
+        540
+      ],
+      "rgb_rms_from_original": 7.29616755855593
+    },
+    "body-original.png": {
+      "sha256": "3cc2001e1512613aaaa1ee87d18eec1d87e8b0f3c9626c8888129b778faea034",
+      "bytes": 830193,
+      "resolution": [
+        720,
+        900
+      ],
+      "rgb_rms_from_original": 0.0
+    },
+    "body-warm-slate.png": {
+      "sha256": "4d284dfdd6493e0e7247298d3c50a25fdf487d8dd6a323e380d77e66275d2a72",
+      "bytes": 826434,
+      "resolution": [
+        720,
+        900
+      ],
+      "rgb_rms_from_original": 3.419329961678351
+    },
+    "body-graphite.png": {
+      "sha256": "c885d95f3fa466a9801c1af3f7e66e8defc875e02ea6e08a40c9f173492dec98",
+      "bytes": 820055,
+      "resolution": [
+        720,
+        900
+      ],
+      "rgb_rms_from_original": 6.49514843473961
+    }
+  },
+  "godot": {
+    "version": "4.7.2.stable.official.ed1daf0bf",
+    "actual_contract": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nCOSTUME_COLORWAY_CONTRACT 149/149\n",
+    "native_gpu_verified": false
+  },
+  "selected": "both optional; original default",
+  "notes": "Color alone, not new costume, game actor or combat motion."
+}

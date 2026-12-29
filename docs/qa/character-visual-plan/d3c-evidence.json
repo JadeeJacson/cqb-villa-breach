@@ -1,0 +1,78 @@
+{
+  "source_parent": "df42f71525152fac537816c8ef2f18c9707c0d92",
+  "source_sha256": "5c65e52f1bc17e4d9e2991331d26f049657d2810769dd5e504d2712616887fbc",
+  "candidate_sha256": "944b2ca642ba539b6df5af76550e3728c1fb1e46c178694e079695577bd9c8d5",
+  "source_total_triangles": 47214,
+  "post_oral_triangles": 41650,
+  "candidate_triangles": 38315,
+  "source_bytes": 12340996,
+  "candidate_bytes": 12233520,
+  "changed_views": 6,
+  "untouched_views": 243,
+  "deterministic": true,
+  "samples": {
+    "clips": 3,
+    "phases_per_clip": 8,
+    "method": "actual Blender skinned garment bidirectional sampled vertex nearest surface and nearest normal skin/sock checks; not continuous mesh"
+  },
+  "profiles": {
+    "ratio65": {
+      "garment_triangles": 10836,
+      "garment_vertices": 5918,
+      "over4_weights": 32,
+      "source_to_low_max_p95_m": 0.0005211607203818858,
+      "source_to_low_max_m": 0.010512996464967728,
+      "low_to_source_max_p95_m": 0.00033027512836270034,
+      "low_to_source_max_m": 0.0029399136546999216,
+      "max_sock_outside": 0,
+      "max_new_skin_outside": 0,
+      "same_pose_cpu_rgb_rms": [
+        1.3133,
+        0.7115,
+        0.7026,
+        1.2425
+      ],
+      "decision": "not selected: larger local deviation"
+    },
+    "ratio80": {
+      "garment_triangles": 13337,
+      "garment_vertices": 7182,
+      "over4_weights": 11,
+      "max_discarded_weight": 0.01418442465364933,
+      "source_to_low_max_p95_m": 0.0002795086766127497,
+      "source_to_low_max_m": 0.006261464674025774,
+      "low_to_source_max_p95_m": 0.00014550256310030818,
+      "low_to_source_max_m": 0.005459122359752655,
+      "max_sock_outside": 0,
+      "max_new_skin_outside": 0,
+      "same_pose_cpu_rgb_rms": [
+        0.7698,
+        0.4427,
+        0.4397,
+        0.8024
+      ],
+      "decision": "selected only as independent cautious far candidate"
+    }
+  },
+  "render": {
+    "renderer": "Blender 4.3.2 Cycles CPU",
+    "actual_asset": true,
+    "seed": 12,
+    "samples": 32,
+    "fixed_views": [
+      "collar idle",
+      "walk phase .2",
+      "walk phase .58",
+      "cuffs walk"
+    ]
+  },
+  "godot": {
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "checks": 179,
+    "failures": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "gpu_measured": false,
+  "production_changed": false
+}

@@ -6,9 +6,13 @@ extends RefCounted
 ## 1024 级 PBR 图（assets/fps/ar/arm_materials/material_tiles.json）。
 const SHADER = preload("res://scripts/fps/arms/fps_arm_surface.gdshader")
 const TILES := "res://assets/fps/ar/arm_materials/material_tiles.json"
+const SHARED_TILES = preload("res://scripts/fps/arms/fps_arm_tile_cache.gd")
 static var _tex_cache: Dictionary = {}
 
 static func _textures() -> Dictionary:
+    if OS.get_environment("CQB_FPS_ARM_SHARED_TEXTURES") == "1":
+        var shared := SHARED_TILES.textures()
+        if not shared.is_empty(): return shared
     if not _tex_cache.is_empty(): return _tex_cache
     var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TILES))
     for key in doc.textures_png_base64:

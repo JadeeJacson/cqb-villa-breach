@@ -1,0 +1,308 @@
+{
+  "source_commit": "c3fda2263b1cd770b88c0e4efb5e7353df203c79",
+  "embedded": [
+    {
+      "original": "02_Combat_Shirt_Left.gltf",
+      "source_sha256": "9f43a12c2a5f673fdc067e2f402eb05b8cdbee1fd4a7988bddbfb671de29753f",
+      "candidate_sha256": "ace64c9631e797249721b521d3a6cc1c1a86303170a3c83332aafbb4c38154ac",
+      "original_bytes": 857138,
+      "candidate_bytes": 1657670,
+      "original_buffer_sha256": "b09dd5900c4f8de3fa8b9a26baeae80d126d8fc14bd2773cb6655d8db156e284",
+      "original_texture_sha256": "f7e757a386b3d75278a778ccc58c2890e6cbcd7c535f7715dea9e15cc4aa0f74",
+      "new_colour_sha256": "fd087fd272ade40eb53ace6131d5be64513323ff7f8d043093d756b254fea06d",
+      "new_normal_sha256": "a8b7e67bc24b19e252509b900aadc3794506366cb5d750216038b45d7175753f",
+      "level": 0.75,
+      "original_buffer_prefix_exact": true,
+      "geometry_rig_unchanged": true,
+      "joint_count": 164,
+      "source_rgb_mean": [
+        41.53939437866211,
+        59.53939437866211,
+        62.53939437866211
+      ],
+      "derived_rgb_mean": [
+        41.54021072387695,
+        59.538818359375,
+        62.53847885131836
+      ],
+      "normal_xy_std": [
+        6.205828524253017,
+        6.1927447679535845
+      ]
+    },
+    {
+      "original": "02_Combat_Shirt_Left.gltf",
+      "source_sha256": "9f43a12c2a5f673fdc067e2f402eb05b8cdbee1fd4a7988bddbfb671de29753f",
+      "candidate_sha256": "491d39c69f7cf1cdef6f75ea1284260cd6b724ab536a55a94715797235e40a80",
+      "original_bytes": 857138,
+      "candidate_bytes": 1732186,
+      "original_buffer_sha256": "b09dd5900c4f8de3fa8b9a26baeae80d126d8fc14bd2773cb6655d8db156e284",
+      "original_texture_sha256": "f7e757a386b3d75278a778ccc58c2890e6cbcd7c535f7715dea9e15cc4aa0f74",
+      "new_colour_sha256": "8ec3b8f4c30be0ebcf5321f2816707d308839829adf05268dd832e7f62e40f27",
+      "new_normal_sha256": "a8b7e67bc24b19e252509b900aadc3794506366cb5d750216038b45d7175753f",
+      "level": 1.5,
+      "original_buffer_prefix_exact": true,
+      "geometry_rig_unchanged": true,
+      "joint_count": 164,
+      "source_rgb_mean": [
+        41.53939437866211,
+        59.53939437866211,
+        62.53939437866211
+      ],
+      "derived_rgb_mean": [
+        41.53953170776367,
+        59.53959655761719,
+        62.53950500488281
+      ],
+      "normal_xy_std": [
+        6.205828524253017,
+        6.1927447679535845
+      ]
+    },
+    {
+      "original": "02_Combat_Shirt_Right.gltf",
+      "source_sha256": "b742731125ebd2f1066ad6789a95bd1c58c02253958075c9c05541bf4730726b",
+      "candidate_sha256": "74c62f37ceff403995340fb9fa007afde2b2c2dcc339a0d754fffa90b6af55a3",
+      "original_bytes": 857844,
+      "candidate_bytes": 1658376,
+      "original_buffer_sha256": "8e0640f5f8c89298d2febf5890141a91b06dddcf8d51239f2d45e794dc1b3c33",
+      "original_texture_sha256": "f7e757a386b3d75278a778ccc58c2890e6cbcd7c535f7715dea9e15cc4aa0f74",
+      "new_colour_sha256": "fd087fd272ade40eb53ace6131d5be64513323ff7f8d043093d756b254fea06d",
+      "new_normal_sha256": "a8b7e67bc24b19e252509b900aadc3794506366cb5d750216038b45d7175753f",
+      "level": 0.75,
+      "original_buffer_prefix_exact": true,
+      "geometry_rig_unchanged": true,
+      "joint_count": 164,
+      "source_rgb_mean": [
+        41.53939437866211,
+        59.53939437866211,
+        62.53939437866211
+      ],
+      "derived_rgb_mean": [
+        41.54021072387695,
+        59.538818359375,
+        62.53847885131836
+      ],
+      "normal_xy_std": [
+        6.205828524253017,
+        6.1927447679535845
+      ]
+    },
+    {
+      "original": "02_Combat_Shirt_Right.gltf",
+      "source_sha256": "b742731125ebd2f1066ad6789a95bd1c58c02253958075c9c05541bf4730726b",
+      "candidate_sha256": "3c3857ba5457c927635159f3579279f15da20882f65832240edc5eaea7b95e2f",
+      "original_bytes": 857844,
+      "candidate_bytes": 1732892,
+      "original_buffer_sha256": "8e0640f5f8c89298d2febf5890141a91b06dddcf8d51239f2d45e794dc1b3c33",
+      "original_texture_sha256": "f7e757a386b3d75278a778ccc58c2890e6cbcd7c535f7715dea9e15cc4aa0f74",
+      "new_colour_sha256": "8ec3b8f4c30be0ebcf5321f2816707d308839829adf05268dd832e7f62e40f27",
+      "new_normal_sha256": "a8b7e67bc24b19e252509b900aadc3794506366cb5d750216038b45d7175753f",
+      "level": 1.5,
+      "original_buffer_prefix_exact": true,
+      "geometry_rig_unchanged": true,
+      "joint_count": 164,
+      "source_rgb_mean": [
+        41.53939437866211,
+        59.53939437866211,
+        62.53939437866211
+      ],
+      "derived_rgb_mean": [
+        41.53953170776367,
+        59.53959655761719,
+        62.53950500488281
+      ],
+      "normal_xy_std": [
+        6.205828524253017,
+        6.1927447679535845
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "original": "02_Combat_Shirt_Left.gltf",
+      "source_sha256": "9f43a12c2a5f673fdc067e2f402eb05b8cdbee1fd4a7988bddbfb671de29753f",
+      "candidate_sha256": "f0fb9fd6970a0162a34741bbe71bf441c784b32c7caec94197e8fc1eb9f2d1d6",
+      "original_bytes": 857138,
+      "candidate_bytes": 857386,
+      "original_buffer_sha256": "b09dd5900c4f8de3fa8b9a26baeae80d126d8fc14bd2773cb6655d8db156e284",
+      "original_texture_sha256": "f7e757a386b3d75278a778ccc58c2890e6cbcd7c535f7715dea9e15cc4aa0f74",
+      "new_colour_sha256": "fd087fd272ade40eb53ace6131d5be64513323ff7f8d043093d756b254fea06d",
+      "new_normal_sha256": "a8b7e67bc24b19e252509b900aadc3794506366cb5d750216038b45d7175753f",
+      "level": 0.75,
+      "shared_texture_files": true,
+      "original_buffer_prefix_exact": true,
+      "geometry_rig_unchanged": true,
+      "joint_count": 164,
+      "source_rgb_mean": [
+        41.53939437866211,
+        59.53939437866211,
+        62.53939437866211
+      ],
+      "derived_rgb_mean": [
+        41.54021072387695,
+        59.538818359375,
+        62.53847885131836
+      ],
+      "normal_xy_std": [
+        6.205828524253017,
+        6.1927447679535845
+      ]
+    },
+    {
+      "original": "02_Combat_Shirt_Left.gltf",
+      "source_sha256": "9f43a12c2a5f673fdc067e2f402eb05b8cdbee1fd4a7988bddbfb671de29753f",
+      "candidate_sha256": "2a267d47f75ebd927697e315235a28a668dfd9dd91998f09fcd4e8adf0c03e24",
+      "original_bytes": 857138,
+      "candidate_bytes": 857386,
+      "original_buffer_sha256": "b09dd5900c4f8de3fa8b9a26baeae80d126d8fc14bd2773cb6655d8db156e284",
+      "original_texture_sha256": "f7e757a386b3d75278a778ccc58c2890e6cbcd7c535f7715dea9e15cc4aa0f74",
+      "new_colour_sha256": "8ec3b8f4c30be0ebcf5321f2816707d308839829adf05268dd832e7f62e40f27",
+      "new_normal_sha256": "a8b7e67bc24b19e252509b900aadc3794506366cb5d750216038b45d7175753f",
+      "level": 1.5,
+      "shared_texture_files": true,
+      "original_buffer_prefix_exact": true,
+      "geometry_rig_unchanged": true,
+      "joint_count": 164,
+      "source_rgb_mean": [
+        41.53939437866211,
+        59.53939437866211,
+        62.53939437866211
+      ],
+      "derived_rgb_mean": [
+        41.53953170776367,
+        59.53959655761719,
+        62.53950500488281
+      ],
+      "normal_xy_std": [
+        6.205828524253017,
+        6.1927447679535845
+      ]
+    },
+    {
+      "original": "02_Combat_Shirt_Right.gltf",
+      "source_sha256": "b742731125ebd2f1066ad6789a95bd1c58c02253958075c9c05541bf4730726b",
+      "candidate_sha256": "6b6313a16b9a35996f33a72a54e3741132fbaeea1b6ef305bcd95c930d5ed6ca",
+      "original_bytes": 857844,
+      "candidate_bytes": 858092,
+      "original_buffer_sha256": "8e0640f5f8c89298d2febf5890141a91b06dddcf8d51239f2d45e794dc1b3c33",
+      "original_texture_sha256": "f7e757a386b3d75278a778ccc58c2890e6cbcd7c535f7715dea9e15cc4aa0f74",
+      "new_colour_sha256": "fd087fd272ade40eb53ace6131d5be64513323ff7f8d043093d756b254fea06d",
+      "new_normal_sha256": "a8b7e67bc24b19e252509b900aadc3794506366cb5d750216038b45d7175753f",
+      "level": 0.75,
+      "shared_texture_files": true,
+      "original_buffer_prefix_exact": true,
+      "geometry_rig_unchanged": true,
+      "joint_count": 164,
+      "source_rgb_mean": [
+        41.53939437866211,
+        59.53939437866211,
+        62.53939437866211
+      ],
+      "derived_rgb_mean": [
+        41.54021072387695,
+        59.538818359375,
+        62.53847885131836
+      ],
+      "normal_xy_std": [
+        6.205828524253017,
+        6.1927447679535845
+      ]
+    },
+    {
+      "original": "02_Combat_Shirt_Right.gltf",
+      "source_sha256": "b742731125ebd2f1066ad6789a95bd1c58c02253958075c9c05541bf4730726b",
+      "candidate_sha256": "5d33ed438ef301e73bee483becb0cb60ba66656a1209e2034dc7ee48bc12a79e",
+      "original_bytes": 857844,
+      "candidate_bytes": 858092,
+      "original_buffer_sha256": "8e0640f5f8c89298d2febf5890141a91b06dddcf8d51239f2d45e794dc1b3c33",
+      "original_texture_sha256": "f7e757a386b3d75278a778ccc58c2890e6cbcd7c535f7715dea9e15cc4aa0f74",
+      "new_colour_sha256": "8ec3b8f4c30be0ebcf5321f2816707d308839829adf05268dd832e7f62e40f27",
+      "new_normal_sha256": "a8b7e67bc24b19e252509b900aadc3794506366cb5d750216038b45d7175753f",
+      "level": 1.5,
+      "shared_texture_files": true,
+      "original_buffer_prefix_exact": true,
+      "geometry_rig_unchanged": true,
+      "joint_count": 164,
+      "source_rgb_mean": [
+        41.53939437866211,
+        59.53939437866211,
+        62.53939437866211
+      ],
+      "derived_rgb_mean": [
+        41.53953170776367,
+        59.53959655761719,
+        62.53950500488281
+      ],
+      "normal_xy_std": [
+        6.205828524253017,
+        6.1927447679535845
+      ]
+    }
+  ],
+  "shared_equivalence": [
+    {
+      "variant": "fine",
+      "module": "02_Combat_Shirt_Left.gltf",
+      "new_texture_bytes_identical": true,
+      "texture_hashes": [
+        "fd087fd272ade40eb53ace6131d5be64513323ff7f8d043093d756b254fea06d",
+        "a8b7e67bc24b19e252509b900aadc3794506366cb5d750216038b45d7175753f"
+      ]
+    },
+    {
+      "variant": "fine",
+      "module": "02_Combat_Shirt_Right.gltf",
+      "new_texture_bytes_identical": true,
+      "texture_hashes": [
+        "fd087fd272ade40eb53ace6131d5be64513323ff7f8d043093d756b254fea06d",
+        "a8b7e67bc24b19e252509b900aadc3794506366cb5d750216038b45d7175753f"
+      ]
+    },
+    {
+      "variant": "visible",
+      "module": "02_Combat_Shirt_Left.gltf",
+      "new_texture_bytes_identical": true,
+      "texture_hashes": [
+        "8ec3b8f4c30be0ebcf5321f2816707d308839829adf05268dd832e7f62e40f27",
+        "a8b7e67bc24b19e252509b900aadc3794506366cb5d750216038b45d7175753f"
+      ]
+    },
+    {
+      "variant": "visible",
+      "module": "02_Combat_Shirt_Right.gltf",
+      "new_texture_bytes_identical": true,
+      "texture_hashes": [
+        "8ec3b8f4c30be0ebcf5321f2816707d308839829adf05268dd832e7f62e40f27",
+        "a8b7e67bc24b19e252509b900aadc3794506366cb5d750216038b45d7175753f"
+      ]
+    }
+  ],
+  "godot": {
+    "version": "4.7.2 official ed1daf0bf",
+    "embedded": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nPASS left fine\nPASS left visible\nPASS right fine\nPASS right visible\nG2_PASS 2008\n",
+    "shared": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nPASS left fine\nPASS left visible\nPASS right fine\nPASS right visible\nG2_PASS 2008\n",
+    "import_error_warning_count": 0
+  },
+  "blender": {
+    "samples": 48,
+    "device": "CPU",
+    "images": {
+      "fine-close.png": "3b69113aedf14218ed9316ddb6829e4616e8b179f8d0e85b9a03d2c7b05e5b39",
+      "fine-full.png": "04dcdf89006c636fe9fe8efc8c53923fccd1d35be0e4bc3b217879cac6d606e9",
+      "original-close.png": "843777ae9e72f39c8b4bc7b71ac265ad7279e90e951eaf6afbb5365e4b3cf76a",
+      "original-full.png": "aad3e428fab8a557fcce6e60324e6f75d94e42cb45ce062ccd79c62bffe6de6e",
+      "visible-close.png": "2a56e00f5bf7e51cd79b577871c526cc99471f07cf69b9ebd4bbd9de30bcd130",
+      "visible-full.png": "241109d50de9173caa31aae12585445cd67099bf8115fe62f9305d4331189460"
+    }
+  },
+  "candidate_judgment": "Fine optional; visible rejected due to overly mottled appearance; neither passes production adoption; no native GPU.",
+  "fine_package_bytes": {
+    "candidates": 3316046,
+    "shared": 2315621
+  },
+  "visible_package_bytes": {
+    "candidates": 3465078,
+    "shared": 2371508
+  }
+}

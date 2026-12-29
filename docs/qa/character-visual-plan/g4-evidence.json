@@ -1,0 +1,125 @@
+{
+  "source_commit": "0e2b89c85e1adf747586f98e6a7a390b4ad42f5c",
+  "source_blobs": {
+    "assets/fps/ar/arm_materials/material_tiles.json": "a89e4d468f41d9dc309deaa5bb9f496b1d55ffca",
+    "scripts/fps/arms/fps_arm_materials.gd": "dbf79f618269d3e5bb828e47f1c19ffd6628e8f8",
+    "scripts/fps/ar/fps_ar_materials.gd": "e4fd19d2422baa585b9d09eaa1e5bf2f969c6cd8",
+    "scripts/fps/arms/fps_arm_surface.gdshader": "deac2a0d1069e7af342485fc3bf6a01f132795bc",
+    "scripts/fps/ar/fps_ar_surface.gdshader": "74cc1814ad993b1fa002ff98ee754010a5a9a7e2"
+  },
+  "source_tile_sha256": "bdad4e1ed01536659a1642c1df15017404d5d24002344898c519f4b3328ff668",
+  "initial": {
+    "baseline": {
+      "cold_four_group_apply_us": 804196,
+      "image_assertions": 96,
+      "independent_materials": 8,
+      "logical_decoded_mipmap_bytes": 33554424,
+      "shared": false,
+      "texture_identities": 8
+    },
+    "shared": {
+      "cold_four_group_apply_us": 293336,
+      "image_assertions": 96,
+      "independent_materials": 8,
+      "logical_decoded_mipmap_bytes": 16777212,
+      "shared": true,
+      "texture_identities": 4
+    },
+    "rollback": {
+      "cold_four_group_apply_us": 956976,
+      "image_assertions": 96,
+      "independent_materials": 8,
+      "logical_decoded_mipmap_bytes": 33554424,
+      "shared": false,
+      "texture_identities": 8
+    }
+  },
+  "counterbalanced_repeat_order": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1
+  ],
+  "repeat_runs": [
+    {
+      "cold_four_group_apply_us": 1015472,
+      "image_assertions": 96,
+      "independent_materials": 8,
+      "logical_decoded_mipmap_bytes": 33554424,
+      "shared": false,
+      "texture_identities": 8
+    },
+    {
+      "cold_four_group_apply_us": 436714,
+      "image_assertions": 96,
+      "independent_materials": 8,
+      "logical_decoded_mipmap_bytes": 16777212,
+      "shared": true,
+      "texture_identities": 4
+    },
+    {
+      "cold_four_group_apply_us": 326687,
+      "image_assertions": 96,
+      "independent_materials": 8,
+      "logical_decoded_mipmap_bytes": 16777212,
+      "shared": true,
+      "texture_identities": 4
+    },
+    {
+      "cold_four_group_apply_us": 715090,
+      "image_assertions": 96,
+      "independent_materials": 8,
+      "logical_decoded_mipmap_bytes": 33554424,
+      "shared": false,
+      "texture_identities": 8
+    },
+    {
+      "cold_four_group_apply_us": 313496,
+      "image_assertions": 96,
+      "independent_materials": 8,
+      "logical_decoded_mipmap_bytes": 16777212,
+      "shared": true,
+      "texture_identities": 4
+    },
+    {
+      "cold_four_group_apply_us": 742867,
+      "image_assertions": 96,
+      "independent_materials": 8,
+      "logical_decoded_mipmap_bytes": 33554424,
+      "shared": false,
+      "texture_identities": 8
+    },
+    {
+      "cold_four_group_apply_us": 970645,
+      "image_assertions": 96,
+      "independent_materials": 8,
+      "logical_decoded_mipmap_bytes": 33554424,
+      "shared": false,
+      "texture_identities": 8
+    },
+    {
+      "cold_four_group_apply_us": 414117,
+      "image_assertions": 96,
+      "independent_materials": 8,
+      "logical_decoded_mipmap_bytes": 16777212,
+      "shared": true,
+      "texture_identities": 4
+    }
+  ],
+  "median_us": {
+    "legacy": 856756.0,
+    "shared": 370402.0
+  },
+  "intentional_corrupt_test": {
+    "recovery": true,
+    "expected_decode_errors": 3,
+    "dictionary_copy_does_not_remove_cached_images": true
+  },
+  "normal_run_errors_warnings": 0,
+  "scope": "actual existing pure visual arm material scripts on neutral mesh groups, not existing game scenes, shader pixels, GPU memory or FPS",
+  "default_enabled": false
+}

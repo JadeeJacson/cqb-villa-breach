@@ -4,6 +4,10 @@ signal built
 signal mission_finished(won: bool)
 const Builder = preload("res://scripts/world/mall_reset/site/site_builder.gd")
 const Dressing = preload("res://scripts/world/mall_reset/mall_reset_dressing.gd")
+const VisualProfile := preload("res://scripts/world/mall_reset/mall_visual_profile.gd")
+const FixtureLighting := preload("res://scripts/world/mall_reset/mall_fixture_lighting.gd")
+const Foliage := preload("res://scripts/world/mall_reset/mall_planter_foliage.gd")
+const CommercialWalls := preload("res://scripts/world/mall_reset/mall_commercial_walls.gd")
 const Perf = preload("res://scripts/ui/perf_probe.gd")
 const Ui := preload("res://scripts/ui/ui_kit.gd")
 const NavigationGate = preload("res://scripts/world/level_sample_builder.gd")
@@ -16,6 +20,11 @@ const DATA := "res://data/levels/mall_reset/mall_reset."
 @export var spawn_actors := true
 @export var spawn_hostiles := true
 @export var dress_map := true
+@export var realistic_visuals := true
+var _pbr_enabled := false
+var _fixture_enabled := false
+var _finish_v2_enabled := false
+var _rooted_foliage_enabled := false
 var level: Dictionary
 var geometry: Dictionary
 var nav: NavigationRegion3D
@@ -146,6 +155,23 @@ func _build() -> void:
     glass.cull_mode = BaseMaterial3D.CULL_DISABLED
     glass.roughness = .15
     builder.materials.glass = glass
+    _pbr_enabled = realistic_visuals and VisualProfile.enabled()
+    dressing.use_realistic_materials = _pbr_enabled
+    _finish_v2_enabled = _pbr_enabled and FixtureLighting.enabled() and VisualProfile.finish_v2_enabled()
+    dressing.use_finish_v2 = _finish_v2_enabled
+    _rooted_foliage_enabled = _finish_v2_enabled and dress_map and Foliage.enabled()
+    dressing.use_rooted_foliage = _rooted_foliage_enabled
+    dressing.use_unit_box_batches = _rooted_foliage_enabled and CommercialWalls.enabled() and Dressing.unit_box_batches_enabled()
+    _fixture_enabled = _pbr_enabled and dress_map and FixtureLighting.enabled()
+    dressing.use_local_fixtures = _fixture_enabled
+    if _pbr_enabled: VisualProfile.install_structure(builder.materials,_finish_v2_enabled)
+    stats.visual_profile = (VisualProfile.FINISH_V2 if _finish_v2_enabled else VisualProfile.VERSION) if _pbr_enabled else "legacy"
+    stats.foliage_profile = Foliage.VERSION if _rooted_foliage_enabled else "legacy-spheres"
+    stats.commercial_walls = {}
+    if _rooted_foliage_enabled and CommercialWalls.enabled():
+        var wall_finish := CommercialWalls.install(level,geometry)
+        builder.wall_material_overrides = wall_finish.overrides
+        stats.commercial_walls = wall_finish.stats
     stats.structure = builder.build()
     builder.get_node("Doors").free()
     for row: Dictionary in geometry.doors:
@@ -162,6 +188,8 @@ func _build() -> void:
         return
     _architecture_details(dressing,glass)
     _lighting()
+    stats.fixture_fittings = FixtureLighting.install_fittings(world,level,geometry,dressing.material("metal_dark"),dressing.material("led_warm")) if _fixture_enabled else {}
+    stats.reflection_probes = VisualProfile.install_probes(world, level) if _pbr_enabled else 0
     var map := get_world_3d().navigation_map
     NavigationServer3D.map_set_cell_size(map,mesh.cell_size)
     NavigationServer3D.map_set_cell_height(map,mesh.cell_height)
@@ -460,6 +488,7 @@ func _lighting() -> void:
     setting.glow_intensity = .55
     setting.glow_bloom = .04
     setting.glow_hdr_threshold = 1.1
+    if _pbr_enabled: VisualProfile.tune_environment(setting)
     env.environment = setting
     add_child(env)
     var sun := DirectionalLight3D.new()
@@ -469,31 +498,12 @@ func _lighting() -> void:
     sun.shadow_enabled = true
     sun.directional_shadow_max_distance = 65
     add_child(sun)
-    # Zoned fixture lighting per floor: warm retail palettes above, cool utility
-    # light in B1. Shadowless omnis keep the shadow-budget cost on the sun only.
-    var tones := {"b1":Color("c9dcec"),"1f":Color("ffe4bb"),"2f":Color("e9edf4"),"3f":Color("ffd9a8")}
-    var energies := {"b1":.9,"1f":1.1,"2f":1.0,"3f":1.05}
-    for floor: Dictionary in level.floors:
-        var y := float(floor.elevation)+2.9
-        for spot in [[0.0,-7.0],[0.0,7.0],[-9.0,0.0],[9.0,0.0],[0.0,0.0],[0.0,14.0],[-15.0,14.0],[15.0,14.0],[0.0,-14.0]]:
-            var light := OmniLight3D.new()
-            light.position = Vector3(spot[0],y,spot[1])
-            light.omni_range = 15.0
-            light.light_energy = energies[floor.id]
-            light.light_color = tones[floor.id]
-            light.shadow_enabled = false
-            world.add_child(light)
-        for x in [-25.0,25.0]:
-            var stair := OmniLight3D.new()
-            stair.position = Vector3(x,y-0.2,-9.0)
-            stair.omni_range = 9.0
-            stair.light_energy = .7
-            stair.light_color = tones[floor.id]
-            stair.shadow_enabled = false
-            world.add_child(stair)
+    stats.fixture_lights = FixtureLighting.install_lights(world,level,_fixture_enabled)
     var marker := Dressing.new()
-    marker.sign_at(world,"撤离集合点\n收集两份证物并控制全部嫌犯",anchor("mall.a.exit")+Vector3.UP*2.3)
-    var entrance := marker.sign_at(world,"南 门 商 场",Vector3(0,3.15,18.4))
+    if not _finish_v2_enabled:
+        marker.sign_at(world,"撤离集合点\n收集两份证物并控制全部嫌犯",anchor("mall.a.exit")+Vector3.UP*2.3)
+    # This sign has a real facade panel. Align it with the panel face in M4.
+    var entrance := marker.sign_at(world,"南 门 商 场",Vector3(0,3.15,18.305 if _finish_v2_enabled else 18.4))
     entrance.font_size = 40
     entrance.pixel_size = .006
     entrance.modulate = Color("f4ead6")

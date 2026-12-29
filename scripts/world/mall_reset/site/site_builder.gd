@@ -8,6 +8,8 @@ extends Node3D
 @export_file("*.json") var geometry_path := ""
 @export var materials: Dictionary = {}  # 键：wall_ext / wall_int / slab / roof / rail / stair / door / glass / frame，值：Material
 @export var build_on_ready := true
+## Optional visual-only per-wall material map; absent keys use the original palette.
+var wall_material_overrides: Dictionary = {}
 
 const LAYER_STATIC := 1
 const LAYER_DOOR := 4
@@ -32,7 +34,7 @@ func build() -> Dictionary:
 	var counts := {"walls": 0, "slabs": 0, "doors": 0, "stairs": 0, "windows": 0}
 	for w in g.get("walls", []):
 		var key := "rail" if w.part == "rail" else ("wall_ext" if w.exterior else "wall_int")
-		_box(structure, w.id, _v(w.min), _v(w.max), key)
+		_box(structure, w.id, _v(w.min), _v(w.max), key, wall_material_overrides.get(w.id))
 		counts.walls += 1
 	for s in g.get("slabs", []):
 		_box(structure, s.id, _v(s.min), _v(s.max), "roof" if s.get("roof", false) else "slab")
@@ -55,7 +57,7 @@ func build() -> Dictionary:
 func _v(a: Array) -> Vector3:
 	return Vector3(a[0], a[1], a[2])
 
-func _box(body: StaticBody3D, id: String, mn: Vector3, mx: Vector3, mat_key: String) -> void:
+func _box(body: StaticBody3D, id: String, mn: Vector3, mx: Vector3, mat_key: String, override: Material = null) -> void:
 	var size := mx - mn
 	var centre := (mn + mx) * 0.5
 	var mesh := MeshInstance3D.new()
@@ -63,7 +65,7 @@ func _box(body: StaticBody3D, id: String, mn: Vector3, mx: Vector3, mat_key: Str
 	var bm := BoxMesh.new()
 	bm.size = size
 	mesh.mesh = bm
-	mesh.material_override = materials.get(mat_key)
+	mesh.material_override = override if override != null else materials.get(mat_key)
 	mesh.position = centre
 	body.add_child(mesh)
 	var shape := CollisionShape3D.new()
