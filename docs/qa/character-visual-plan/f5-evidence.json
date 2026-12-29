@@ -1,0 +1,567 @@
+{
+  "scope": "actual full isolated art suite from five delivered ZIP files; no native screenshot/timing; no gameplay",
+  "source_ref": "a8720b427447b786d6ebd9bf3f776941c22ee134",
+  "source_git_blobs": {
+    "scripts/lab/dressed_character/gallery.gd": "8f2137ffc5e2300fac8f5f06f0cd0e129cb04f6d",
+    "scripts/lab/dressed_arms_visual/gallery.gd": "36a1596228b9e960c8bd8a933c356176cb4e9077",
+    "scripts/lab/cloth_hand/gallery.gd": "73e57c34024aa38e4e2b9979295add2cd4a19c6e",
+    "scripts/lab/enamel_collectible/gallery.gd": "b8f467c3b0c81f3d01125385c77cfa2adb39dc54",
+    "scripts/lab/finish_collection/gallery.gd": "6facb941f685719ad37f355c8579cbb9246f8808",
+    "tools/finish_art_acceptance/run.py": "dd116514266293ef358abe10abdfbc97e3e3285b",
+    "tools/finish_art_acceptance/probe.gd": "17d982cff174f43de3cec17af8771ea523936282",
+    "docs/qa/character-visual-plan/e9-evidence.json": "c0c4de2d00bb750304a5ff15320b06e5e3cb36fa"
+  },
+  "actual_inputs": {
+    "asset_sha256": {
+      "artifacts/character_dressed_lab/human-opaque.glb": "f50dfbb10ba24cd7141943c3e71f3b1a7c58cd184a42c8c22b2271054abf3972",
+      "artifacts/character_dressed_lab/human-fitted.glb": "add076e560d40b86ddbdc979b0aafc6477a1c4f9bca7c14f4edfbc53216da474",
+      "artifacts/character_dressed_lab/human-motion.glb": "abd528bdbe74357f00de2a2628295065a9855bcc5525aa31fa4530be6b484174",
+      "artifacts/character_dressed_lab/human-motion-near-art.glb": "22148468204ba1d4af04adffb33be41f21bb7dc40ce9c89109d406589937f06c",
+      "artifacts/character_dressed_lab/human-motion-conservative-far.glb": "944b2ca642ba539b6df5af76550e3728c1fb1e46c178694e079695577bd9c8d5",
+      "artifacts/character_dressed_lab/human-arms-motion.glb": "307c7c4a00bf1f1efa1693e15d2ad5ee6fd0c678691459cf4a10be248bc4646e",
+      "artifacts/character_dressed_lab/human-arms-skin-fine.glb": "f581f5591438be53bdc3be4babbf9ab28b8bd2e6be0a49423f855d6c39fbc544",
+      "artifacts/cloth_hand_lab/hands-cloth-selected.glb": "c92454c53086a6c95a6e9968a0f78303c5ae17451ca09e976d31779aa7729868",
+      "artifacts/enamel_collectible_lab/enamel-seagull-high.glb": "a3efcb24eba7287d4218fb8c4e8bf85977b58e3a2081894deeb91cf3384cf842",
+      "artifacts/enamel_collectible_lab/enamel-seagull-low.glb": "6014897cadd2f8105df8bb46f96744c917a2978a679561db854406b6cfe32e5b"
+    },
+    "finish_assets": {
+      "bench-neutral-high.gltf": {
+        "sha256": "8841728c8fd99638cf50e7735617ad02108c09f3d3def8545ba44fc056b50dcc",
+        "bytes": 8048
+      },
+      "buffers/44274f4410e45866a6767799f790c288b8d3cdf66e05c3ed7c613e792d59682c.bin": {
+        "sha256": "44274f4410e45866a6767799f790c288b8d3cdf66e05c3ed7c613e792d59682c",
+        "bytes": 251424
+      },
+      "images/86bd29d5e696c06eaa45dbe25a79b2cb1d64f045af2390416438b33f89b7531b.webp": {
+        "sha256": "86bd29d5e696c06eaa45dbe25a79b2cb1d64f045af2390416438b33f89b7531b",
+        "bytes": 341936
+      },
+      "images/12c0ebe52273c318e304973f1c1db62275e6b894e290563867eaf62e4286e765.webp": {
+        "sha256": "12c0ebe52273c318e304973f1c1db62275e6b894e290563867eaf62e4286e765",
+        "bytes": 181852
+      },
+      "images/7baf2c6dbc6188e7e4be7dce55208e6d209d902954ffd51d4b9ba2dbe20ad0cf.webp": {
+        "sha256": "7baf2c6dbc6188e7e4be7dce55208e6d209d902954ffd51d4b9ba2dbe20ad0cf",
+        "bytes": 203462
+      },
+      "images/f7595201bcee1d337004d0b0c9a36f23c1d66673652dfe46d8094aa98f92649b.webp": {
+        "sha256": "f7595201bcee1d337004d0b0c9a36f23c1d66673652dfe46d8094aa98f92649b",
+        "bytes": 3074
+      },
+      "images/f97baeea89dbdef204fa37e4f6869be159d5c61950011b414e67f071116a69db.webp": {
+        "sha256": "f97baeea89dbdef204fa37e4f6869be159d5c61950011b414e67f071116a69db",
+        "bytes": 22384
+      },
+      "images/4055184a8e937f78563eb5221de37eb1731f301cb003bdebe4e311594c75045d.webp": {
+        "sha256": "4055184a8e937f78563eb5221de37eb1731f301cb003bdebe4e311594c75045d",
+        "bytes": 47844
+      },
+      "images/17b4a0e7b25d2d84c8f4f961e8b18955e0e74dfe0c9579b9b37e05ad17ce3d61.webp": {
+        "sha256": "17b4a0e7b25d2d84c8f4f961e8b18955e0e74dfe0c9579b9b37e05ad17ce3d61",
+        "bytes": 2596
+      },
+      "images/fe3ee2fbf3814f252b236ba07cee0ceee6b1b4816c7357015acf8a33928aebcd.webp": {
+        "sha256": "fe3ee2fbf3814f252b236ba07cee0ceee6b1b4816c7357015acf8a33928aebcd",
+        "bytes": 7290
+      },
+      "images/56f6816630323233120e90af4534656038f9dc702904d3024a5352ef9f5ba526.webp": {
+        "sha256": "56f6816630323233120e90af4534656038f9dc702904d3024a5352ef9f5ba526",
+        "bytes": 26092
+      },
+      "bench-neutral-low.gltf": {
+        "sha256": "905c7bf0ff7bd23bf702020007c3c960ff5f2da3a75906a1b617337819c1bd6d",
+        "bytes": 8008
+      },
+      "buffers/713eff1b84fbcfb2148ffbcbd6e74c24eba3b15ca06d65464181436809bb0b00.bin": {
+        "sha256": "713eff1b84fbcfb2148ffbcbd6e74c24eba3b15ca06d65464181436809bb0b00",
+        "bytes": 63984
+      },
+      "bench-sage-high.gltf": {
+        "sha256": "889aa76e1f68733ec68cf95f024df83a0a08718f051c3a224245d3d8739910f5",
+        "bytes": 8087
+      },
+      "bench-sage-low.gltf": {
+        "sha256": "e81eb4787e8d44942db0e2e8d4d161d6ea0f7f81b1a46a09e00657d126ac4786",
+        "bytes": 8047
+      },
+      "ceiling-high.gltf": {
+        "sha256": "3bab73d70930b86ea2887f4a2f9b40e65a394c04a396b736e1d31d60075f2b44",
+        "bytes": 7989
+      },
+      "buffers/87274267f00ff3b30bbeea473a88e1a8d5cab699ccedd663199c8feae0911765.bin": {
+        "sha256": "87274267f00ff3b30bbeea473a88e1a8d5cab699ccedd663199c8feae0911765",
+        "bytes": 122328
+      },
+      "images/128518d34356467d4c6c788551f7a9da51962e817a8ce33b1c4049839dbe3361.webp": {
+        "sha256": "128518d34356467d4c6c788551f7a9da51962e817a8ce33b1c4049839dbe3361",
+        "bytes": 258692
+      },
+      "images/1c7e32d74e1fdde06de278d4b8107d17111ebd6dfd13876ddc4578d9f1151db5.webp": {
+        "sha256": "1c7e32d74e1fdde06de278d4b8107d17111ebd6dfd13876ddc4578d9f1151db5",
+        "bytes": 31390
+      },
+      "images/ef8d29ed736cb29a5db57e91e92a93cc5ce4922ca0a703ac83b6e9d6b39a3600.webp": {
+        "sha256": "ef8d29ed736cb29a5db57e91e92a93cc5ce4922ca0a703ac83b6e9d6b39a3600",
+        "bytes": 28932
+      },
+      "ceiling-low.gltf": {
+        "sha256": "13a98a166d62c0ac75d289312fe6b3d8ca3a63b82937c262bbf7daa219275b7d",
+        "bytes": 7944
+      },
+      "buffers/642f9f175ff742ff69600aba912dc1300233d7a8169047b10ce37193f62dadaf.bin": {
+        "sha256": "642f9f175ff742ff69600aba912dc1300233d7a8169047b10ce37193f62dadaf",
+        "bytes": 38712
+      },
+      "column-high.gltf": {
+        "sha256": "1b3ae41a0ceef35f79b4c44041a5de4cad7ffa1a7785246c36ba797790c36664",
+        "bytes": 8540
+      },
+      "buffers/c683ff086d2ae640be89c8c66323c95ba6b4eed1a40dc19883a85979e47033d6.bin": {
+        "sha256": "c683ff086d2ae640be89c8c66323c95ba6b4eed1a40dc19883a85979e47033d6",
+        "bytes": 208680
+      },
+      "images/cfd597bde8c99a9a858d257a134230675c91e65b5c236d879c336ad8a33b3b05.webp": {
+        "sha256": "cfd597bde8c99a9a858d257a134230675c91e65b5c236d879c336ad8a33b3b05",
+        "bytes": 4440
+      },
+      "images/987910fbfa61222e5635f3465033e140334f97ebd94eb2a63d39bf8920378909.webp": {
+        "sha256": "987910fbfa61222e5635f3465033e140334f97ebd94eb2a63d39bf8920378909",
+        "bytes": 159570
+      },
+      "images/70406bda3ad4d6e7125432cb71ec2e933645b1fc087ed54c3876d79679ca2a75.webp": {
+        "sha256": "70406bda3ad4d6e7125432cb71ec2e933645b1fc087ed54c3876d79679ca2a75",
+        "bytes": 84572
+      },
+      "column-low.gltf": {
+        "sha256": "aa66b18265f85ec4999067188b517297d2a359a1312ec5ad49a6ad4e3a27a2d0",
+        "bytes": 8494
+      },
+      "buffers/45c74ee140d8fd019ecb96741578b97ec4b36c2befb917ed4b39671bcc366cec.bin": {
+        "sha256": "45c74ee140d8fd019ecb96741578b97ec4b36c2befb917ed4b39671bcc366cec",
+        "bytes": 65928
+      },
+      "retail-counter-high.gltf": {
+        "sha256": "4b80a0322d527ddc14272622ea26baceafeb152c65760cd939589a7a14d02949",
+        "bytes": 6839
+      },
+      "buffers/b8eca460fbc2dafaa54325c90bb0d147bfc439a8839c62e5612f9fcd9cbb09c7.bin": {
+        "sha256": "b8eca460fbc2dafaa54325c90bb0d147bfc439a8839c62e5612f9fcd9cbb09c7",
+        "bytes": 241824
+      },
+      "retail-counter-low.gltf": {
+        "sha256": "f74ba061dc6fc7738f87663133033e56afa341873abdab0b7dd4ae1f5c85820f",
+        "bytes": 6800
+      },
+      "buffers/dd36ce24e31a96e9926c53446ea63ff99034f33b46877d1f528ff5b9ac4f9999.bin": {
+        "sha256": "dd36ce24e31a96e9926c53446ea63ff99034f33b46877d1f528ff5b9ac4f9999",
+        "bytes": 75744
+      }
+    },
+    "sources": {
+      "scripts/lab/dressed_character/gallery.gd": "0cace05ec86a9fc995c606d8eeb06b3ed0ec054c3aef4b09bd21912b36b181ec",
+      "scripts/lab/dressed_arms_visual/gallery.gd": "31a444ad4299948b91d8548fc18897eb4454d50e9ac0ef5a4f87ae0b52860761",
+      "scripts/lab/cloth_hand/gallery.gd": "043d22ce39882aa5546a800b4feb7f0c5aaeb5dda5d3ed6f2cd758c1a56d7fbb",
+      "scripts/lab/enamel_collectible/gallery.gd": "76817dbf0fb3b2b059181732b4436e15ecfc59fbb9335c7efe90208bbb2c3b6c",
+      "tools/art_acceptance_suite/probe.gd": "674e7b849fce29b14e95bc34575e79bc7fbf26549df58376ea42264594b40ac2",
+      "tools/art_acceptance_suite/run.py": "a20430c3f3e78c18d4ee32f0c7bc233621eebc006c02ee09adb1e2681b62e92f",
+      "scripts/lab/finish_collection/gallery.gd": "f8bfedb7b5a53ebd556888516076d4477077d323a468bdcaf913b613ae156cca",
+      "tools/finish_art_acceptance/run.py": "281186af392b589f4e4136dbfbbb791c8becb6595502dbe2a6f51227f3ae5ef0",
+      "tools/finish_art_acceptance/probe.gd": "e01707942c9bd55948df5699ca576f75ca53440c093b078ca235a5424990d758"
+    },
+    "power_note": "not recorded",
+    "scope": "isolated fixed-camera art galleries only; no production scenes",
+    "pack_records": {
+      "CQB-D-stage-verified-art-assets.zip": {
+        "sha256": "59c74885306c6bdbb3f14f91e0f470935a1d62d2f3efcaf0d03c570d52ff10ab",
+        "bytes": 104824773,
+        "required_members": 5
+      },
+      "CQB-E5-unified-near-art-add-on.zip": {
+        "sha256": "da2835ee55884ca91e820658b686b61bcd218258de09b31def9a18197f000473",
+        "bytes": 16102237,
+        "required_members": 2
+      },
+      "CQB-F3-cloth-hand-art.zip": {
+        "sha256": "fe6635eb3246a342dc0d43a70d14a81086ef89bb61f3364471047e915c658ca4",
+        "bytes": 14250525,
+        "required_members": 1
+      },
+      "CQB-F4-enamel-collectible-art.zip": {
+        "sha256": "e499a1a9bc7205de50856586d6fad3ec5b0d9c0c09bf24c94177f4a9c81901af",
+        "bytes": 13092285,
+        "required_members": 2
+      },
+      "CQB-E9-complete-finish-collection.zip": {
+        "sha256": "79bf07f14de8f8a69dd3e55772d61f252e1516434556073d3bfdbae8a95107bb",
+        "bytes": 19514924,
+        "required_members": 33
+      }
+    }
+  },
+  "actual_smoke_runs": [
+    {
+      "id": "character-art/body-01-smoke-near",
+      "report": {
+        "adapter": "",
+        "adapter_type": 0,
+        "api": "",
+        "camera_fov": 75.0,
+        "camera_projection": 1,
+        "camera_size": 2.07999992370605,
+        "camera_transform": "[X: (0.978159, 0.0, -0.207859), Y: (-0.022736, 0.994, -0.106994), Z: (0.206612, 0.109383, 0.97229), O: (0.85, 1.3, 4.0)]",
+        "display": "headless",
+        "gpu_viewport_ms": null,
+        "group": "body",
+        "hardware_candidate": false,
+        "mesh_groups": 9,
+        "mode": "smoke",
+        "pose": {
+          "budget": "near_art",
+          "clip": "Idle",
+          "phase_s": 0.8,
+          "view": "full"
+        },
+        "quality": "near",
+        "renderer": "forward_plus",
+        "requested_sample_s": 12.0,
+        "requested_warmup_s": 5.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "rows": [],
+        "schema": "character-art-acceptance-v1",
+        "screenshot": null,
+        "status": "load_only_no_native_metrics",
+        "triangles": 47214,
+        "vendor": "",
+        "version": "4.7.2-stable (official)",
+        "version_hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "wall_frame_ms": null
+      },
+      "log": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nCHARACTER_ART_ACCEPTANCE_SMOKE near 47214 triangles; no native metrics\n"
+    },
+    {
+      "id": "character-art/body-02-smoke-far",
+      "report": {
+        "adapter": "",
+        "adapter_type": 0,
+        "api": "",
+        "camera_fov": 75.0,
+        "camera_projection": 1,
+        "camera_size": 2.07999992370605,
+        "camera_transform": "[X: (0.978159, 0.0, -0.207859), Y: (-0.022736, 0.994, -0.106994), Z: (0.206612, 0.109383, 0.97229), O: (0.85, 1.3, 4.0)]",
+        "display": "headless",
+        "gpu_viewport_ms": null,
+        "group": "body",
+        "hardware_candidate": false,
+        "mesh_groups": 9,
+        "mode": "smoke",
+        "pose": {
+          "budget": "conservative_far",
+          "clip": "Idle",
+          "phase_s": 0.8,
+          "view": "full"
+        },
+        "quality": "far",
+        "renderer": "forward_plus",
+        "requested_sample_s": 12.0,
+        "requested_warmup_s": 5.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "rows": [],
+        "schema": "character-art-acceptance-v1",
+        "screenshot": null,
+        "status": "load_only_no_native_metrics",
+        "triangles": 38315,
+        "vendor": "",
+        "version": "4.7.2-stable (official)",
+        "version_hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "wall_frame_ms": null
+      },
+      "log": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nCHARACTER_ART_ACCEPTANCE_SMOKE far 38315 triangles; no native metrics\n"
+    },
+    {
+      "id": "character-art/collectible-01-smoke-high",
+      "report": {
+        "adapter": "",
+        "adapter_type": 0,
+        "api": "",
+        "camera_fov": 48.0,
+        "camera_projection": 0,
+        "camera_size": 0.280000001192093,
+        "camera_transform": "[X: (-1.0, 0.0, 0.0), Y: (0.0, 0.681726, 0.731608), Z: (-0.0, 0.731608, -0.681726), O: (0.0, 1.63, 0.04)]",
+        "display": "headless",
+        "gpu_viewport_ms": null,
+        "group": "collectible",
+        "hardware_candidate": false,
+        "mesh_groups": 6,
+        "mode": "smoke",
+        "pose": {
+          "art_rotation_degrees": 21.9999980926514,
+          "art_time_s": 3.0,
+          "clip": "OpenHandsLift",
+          "phase_s": 1.0,
+          "view": "hands"
+        },
+        "quality": "high",
+        "renderer": "forward_plus",
+        "requested_sample_s": 12.0,
+        "requested_warmup_s": 5.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "rows": [],
+        "schema": "character-art-acceptance-v1",
+        "screenshot": null,
+        "status": "load_only_no_native_metrics",
+        "triangles": 7520,
+        "vendor": "",
+        "version": "4.7.2-stable (official)",
+        "version_hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "wall_frame_ms": null
+      },
+      "log": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nCHARACTER_ART_ACCEPTANCE_SMOKE high 7520 triangles; no native metrics\n"
+    },
+    {
+      "id": "character-art/collectible-02-smoke-low",
+      "report": {
+        "adapter": "",
+        "adapter_type": 0,
+        "api": "",
+        "camera_fov": 48.0,
+        "camera_projection": 0,
+        "camera_size": 0.280000001192093,
+        "camera_transform": "[X: (-1.0, 0.0, 0.0), Y: (0.0, 0.681726, 0.731608), Z: (-0.0, 0.731608, -0.681726), O: (0.0, 1.63, 0.04)]",
+        "display": "headless",
+        "gpu_viewport_ms": null,
+        "group": "collectible",
+        "hardware_candidate": false,
+        "mesh_groups": 6,
+        "mode": "smoke",
+        "pose": {
+          "art_rotation_degrees": 21.9999980926514,
+          "art_time_s": 3.0,
+          "clip": "OpenHandsLift",
+          "phase_s": 1.0,
+          "view": "hands"
+        },
+        "quality": "low",
+        "renderer": "forward_plus",
+        "requested_sample_s": 12.0,
+        "requested_warmup_s": 5.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "rows": [],
+        "schema": "character-art-acceptance-v1",
+        "screenshot": null,
+        "status": "load_only_no_native_metrics",
+        "triangles": 1160,
+        "vendor": "",
+        "version": "4.7.2-stable (official)",
+        "version_hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "wall_frame_ms": null
+      },
+      "log": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nCHARACTER_ART_ACCEPTANCE_SMOKE low 1160 triangles; no native metrics\n"
+    },
+    {
+      "id": "character-art/hands-01-smoke-fine",
+      "report": {
+        "adapter": "",
+        "adapter_type": 0,
+        "api": "",
+        "camera_fov": 48.0,
+        "camera_projection": 0,
+        "camera_size": 1.0,
+        "camera_transform": "[X: (-1.0, 0.0, 0.0), Y: (0.0, 0.681726, 0.731608), Z: (-0.0, 0.731608, -0.681726), O: (0.0, 1.63, 0.04)]",
+        "display": "headless",
+        "gpu_viewport_ms": null,
+        "group": "hands",
+        "hardware_candidate": false,
+        "mesh_groups": 2,
+        "mode": "smoke",
+        "pose": {
+          "clip": "OpenHandsLift",
+          "graphite": true,
+          "phase_s": 0.8,
+          "profile": "fine"
+        },
+        "quality": "fine",
+        "renderer": "forward_plus",
+        "requested_sample_s": 12.0,
+        "requested_warmup_s": 5.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "rows": [],
+        "schema": "character-art-acceptance-v1",
+        "screenshot": null,
+        "status": "load_only_no_native_metrics",
+        "triangles": 10620,
+        "vendor": "",
+        "version": "4.7.2-stable (official)",
+        "version_hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "wall_frame_ms": null
+      },
+      "log": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nCHARACTER_ART_ACCEPTANCE_SMOKE fine 10620 triangles; no native metrics\n"
+    },
+    {
+      "id": "character-art/hands-02-smoke-cloth",
+      "report": {
+        "adapter": "",
+        "adapter_type": 0,
+        "api": "",
+        "camera_fov": 48.0,
+        "camera_projection": 0,
+        "camera_size": 1.0,
+        "camera_transform": "[X: (-1.0, 0.0, 0.0), Y: (0.0, 0.681726, 0.731608), Z: (-0.0, 0.731608, -0.681726), O: (0.0, 1.63, 0.04)]",
+        "display": "headless",
+        "gpu_viewport_ms": null,
+        "group": "hands",
+        "hardware_candidate": false,
+        "mesh_groups": 2,
+        "mode": "smoke",
+        "pose": {
+          "clip": "OpenHandsLift",
+          "graphite": true,
+          "phase_s": 0.8,
+          "profile": "cloth"
+        },
+        "quality": "cloth",
+        "renderer": "forward_plus",
+        "requested_sample_s": 12.0,
+        "requested_warmup_s": 5.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "rows": [],
+        "schema": "character-art-acceptance-v1",
+        "screenshot": null,
+        "status": "load_only_no_native_metrics",
+        "triangles": 10620,
+        "vendor": "",
+        "version": "4.7.2-stable (official)",
+        "version_hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "wall_frame_ms": null
+      },
+      "log": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nCHARACTER_ART_ACCEPTANCE_SMOKE cloth 10620 triangles; no native metrics\n"
+    },
+    {
+      "id": "finish/01-smoke-high",
+      "report": {
+        "adapter": "",
+        "adapter_type": 0,
+        "api": "",
+        "camera_size": 4.3899998664856,
+        "camera_transform": "[X: (0.995232, 0.0, -0.097533), Y: (-0.02696, 0.961038, -0.275098), Z: (0.093733, 0.276416, 0.956456), O: (1.2, 4.0, 10.0)]",
+        "display": "headless",
+        "gpu_viewport_ms": null,
+        "hardware_candidate": false,
+        "mesh_groups": 19,
+        "mode": "smoke",
+        "palette": "sage",
+        "quality": "high",
+        "renderer": "forward_plus",
+        "requested_sample_s": 12.0,
+        "requested_warmup_s": 5.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "rows": [],
+        "schema": "finish-art-acceptance-v1",
+        "screenshot": null,
+        "status": "load_only_no_native_metrics",
+        "texture_reuse": false,
+        "triangles": 19152,
+        "vendor": "",
+        "version": "4.7.2-stable (official)",
+        "version_hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "wall_frame_ms": null
+      },
+      "log": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nFINISH_ART_ACCEPTANCE_SMOKE high 19152 triangles; no native metrics\n"
+    },
+    {
+      "id": "finish/02-smoke-low",
+      "report": {
+        "adapter": "",
+        "adapter_type": 0,
+        "api": "",
+        "camera_size": 4.3899998664856,
+        "camera_transform": "[X: (0.995232, 0.0, -0.097533), Y: (-0.02696, 0.961038, -0.275098), Z: (0.093733, 0.276416, 0.956456), O: (1.2, 4.0, 10.0)]",
+        "display": "headless",
+        "gpu_viewport_ms": null,
+        "hardware_candidate": false,
+        "mesh_groups": 19,
+        "mode": "smoke",
+        "palette": "sage",
+        "quality": "low",
+        "renderer": "forward_plus",
+        "requested_sample_s": 12.0,
+        "requested_warmup_s": 5.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "rows": [],
+        "schema": "finish-art-acceptance-v1",
+        "screenshot": null,
+        "status": "load_only_no_native_metrics",
+        "texture_reuse": false,
+        "triangles": 4296,
+        "vendor": "",
+        "version": "4.7.2-stable (official)",
+        "version_hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "wall_frame_ms": null
+      },
+      "log": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nFINISH_ART_ACCEPTANCE_SMOKE low 4296 triangles; no native metrics\n"
+    }
+  ],
+  "actual_summary": {
+    "status": "load_only_no_native_metrics",
+    "finish_runs": 2,
+    "character_prop_runs": 6,
+    "native_gpu_frame_time_measured": false,
+    "character_timing_order": "AB",
+    "character_timing": [],
+    "notes": "Only fixed independent galleries. No visual/native pass until actual visual review; no formal game scenes, player control or GPU VRAM claim."
+  },
+  "actual_native_headless_rejection": {
+    "exit_code": 3,
+    "report": {
+      "adapter": "",
+      "adapter_type": 0,
+      "api": "",
+      "display": "headless",
+      "gpu_viewport_ms": null,
+      "group": "hands",
+      "hardware_candidate": false,
+      "mode": "timing",
+      "quality": "cloth",
+      "renderer": "forward_plus",
+      "rows": [],
+      "schema": "character-art-acceptance-v1",
+      "screenshot": null,
+      "status": "unmeasured_no_verified_forward_plus_hardware",
+      "vendor": "",
+      "version": "4.7.2-stable (official)",
+      "version_hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "wall_frame_ms": null
+    },
+    "log": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nCHARACTER_ART_ACCEPTANCE_FAILED: native Forward+ GPU unavailable; no rendering or performance data\n"
+  },
+  "synthetic_validator_tests": {
+    "passed": 12,
+    "total": 12
+  },
+  "native_gpu_measured": false,
+  "native_screenshot": false
+}

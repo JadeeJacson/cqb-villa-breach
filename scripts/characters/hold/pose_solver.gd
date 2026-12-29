@@ -20,21 +20,22 @@ static func apply(sk: Skeleton3D, pose: Array[Transform3D]) -> void:
     sk.force_update_all_bone_transforms()
 static func point(sk: Skeleton3D, name: String) -> Vector3:
     return sk.get_bone_global_pose(sk.find_bone(name)).origin
-static func set_global_basis(sk: Skeleton3D, bone: int, basis: Basis) -> void:
+static func set_global_basis(sk: Skeleton3D, bone: int, basis: Basis, commit: bool = true) -> void:
     var parent := sk.get_bone_parent(bone)
     var parent_basis := sk.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY
     sk.set_bone_pose_rotation(bone,(parent_basis.inverse()*basis).orthonormalized().get_rotation_quaternion())
-    sk.force_update_all_bone_transforms()
+    if commit: sk.force_update_all_bone_transforms()
 static func align(sk: Skeleton3D, bone: int, from: Vector3, to: Vector3) -> void:
     if from.length()<0.00001 or to.length()<0.00001:return
     var delta := Quaternion(from.normalized(),to.normalized())
     set_global_basis(sk,bone,Basis(delta)*sk.get_bone_global_pose(bone).basis)
-static func arm(sk: Skeleton3D, side: String, goal: Transform3D, pole: Vector3) -> float:
-    return limb(sk,"upperarm01."+side,"lowerarm01."+side,"wrist."+side,goal,pole)
+static func arm(sk: Skeleton3D, side: String, goal: Transform3D, pole: Vector3, commit: bool = true) -> float:
+    return limb(sk,"upperarm01."+side,"lowerarm01."+side,"wrist."+side,goal,pole,commit)
 ## Godot 4.7.2 get_bone_global_pose() updates its dirty ancestor chain natively.
 ## Keep sequential dependencies (including roll joints and scaled chains), but do
 ## not traverse/notify the WHOLE skeleton after every individual rotation write.
-## A final full commit is retained for callers that consume pose_updated.
+## Default is an immediate commit for standalone callers. Inside the production
+## pose pass, defer until _sync_ports(), before same-tick hitboxes and death capture.
 static func _set_dependency_basis(sk:Skeleton3D,bone:int,basis:Basis) -> void:
     var parent:=sk.get_bone_parent(bone)
     var parent_basis:=sk.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY
@@ -43,7 +44,7 @@ static func _align_dependency(sk:Skeleton3D,bone:int,from:Vector3,to:Vector3) ->
     if from.length()<.00001 or to.length()<.00001:return
     var delta:=Quaternion(from.normalized(),to.normalized())
     _set_dependency_basis(sk,bone,Basis(delta)*sk.get_bone_global_pose(bone).basis)
-static func limb(sk: Skeleton3D, upper_name: String, lower_name: String, end_name: String, goal: Transform3D, pole: Vector3) -> float:
+static func limb(sk: Skeleton3D, upper_name: String, lower_name: String, end_name: String, goal: Transform3D, pole: Vector3, commit: bool = true) -> float:
     if not batched_limbs:return _limb_reference(sk,upper_name,lower_name,end_name,goal,pole)
     var upper := sk.find_bone(upper_name)
     var lower := sk.find_bone(lower_name)
@@ -66,7 +67,7 @@ static func limb(sk: Skeleton3D, upper_name: String, lower_name: String, end_nam
     hand=sk.get_bone_global_pose(wrist).origin
     _align_dependency(sk,lower,hand-elbow,goal.origin-elbow)
     _set_dependency_basis(sk,wrist,goal.basis)
-    sk.force_update_all_bone_transforms()
+    if commit: sk.force_update_all_bone_transforms()
     return sk.get_bone_global_pose(wrist).origin.distance_to(goal.origin)
 static func _limb_reference(sk: Skeleton3D, upper_name: String, lower_name: String, end_name: String, goal: Transform3D, pole: Vector3) -> float:
     var upper := sk.find_bone(upper_name)

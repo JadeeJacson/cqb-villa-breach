@@ -68,8 +68,9 @@ static func _screen(root: Node3D, w: float, h: float, t: float, cy: float,
     # 边框：一圈比屏幕大一圈的深色框，屏幕压在它前面 1mm
     root.add_child(G.node(G.mesh_box(Vector3(sw + 0.02, sh + 0.02, 0.008)), bezel_mat,
         Vector3(0, cy, t * 0.5 - 0.002)))
+    var display_emission:=float(opts.get("screen_energy",1.15))
     var screen_mat := M.surface("screen", {"channel": String(opts.get("channel", "news")),
-        "phase": 0, "size": 128, "energy": float(opts.get("screen_energy", 1.15))})
+        "phase": 0, "size": 128, "energy": display_emission})
     var screen_mi := G.node(G.mesh_quad(sw, sh, true), screen_mat,
         Vector3(0, cy, t * 0.5 + 0.006))
     root.add_child(screen_mi)
@@ -98,6 +99,7 @@ static func _screen(root: Node3D, w: float, h: float, t: float, cy: float,
     fx.light = light
     fx.standby = standby
     fx.channel = String(opts.get("channel", "news"))
+    fx.display_emission = display_emission
     fx.base_energy = float(opts.get("screen_light", 0.62))
     fx.size = 128
     root.add_child(fx)

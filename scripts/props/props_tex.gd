@@ -28,6 +28,16 @@ static var _cache: Dictionary = {}
 ## 所以每张图落一份到 user://propcache/<版本>/，第二次启动直接 load —— 不进仓库、不改 .gitignore。
 ## CACHE_VERSION：生成算法一改（参数、噪声、配色）就升一位，否则旧缓存会把"改过了"当成命中。
 const CACHE_VERSION := "p1"
+# Only the affected normal maps change identity; healthy albedo/roughness and
+# the already-correct red-height normal families keep their existing files.
+const NORMAL_V2_KEYS := [
+    "wood", "crate", "fabric", "leather", "carpet", "rug", "plaster", "wall_paint",
+    "tile", "marble", "concrete", "brushed", "rust", "ceramic", "paper", "soil",
+    "leaf", "art", "checker", "parquet", "brick", "flag", "conpanel", "rooftile",
+    "pcarpet", "peg",
+]
+const HEIGHT_RED := 0
+const HEIGHT_ALPHA := 3
 static var _disk_dir := ""
 static var disk_hits := 0
 static var disk_saves := 0
@@ -42,28 +52,75 @@ static func _dir() -> String:
 
 
 static func _path(key: String, role: String) -> String:
-    return _dir() + "/" + key.md5_text() + "." + role + ".res"
+    var disk_role := role
+    if role == "normal" and key.get_slice("|", 0) in NORMAL_V2_KEYS:
+        disk_role = "normal-height2"
+    # Only the two newly painted silhouettes need fresh albedo + relief files.
+    if key.begins_with("leaf|broad|") or key.begins_with("leaf|monstera|"):
+        disk_role += "-contour2"
+    return _dir() + "/" + key.md5_text() + "." + disk_role + ".res"
 
 
-## 内存没有就看磁盘。至少要有一个 albedo（或裂纹那种只有 alpha 的）才算命中。
-static func _cached(key: String) -> Dictionary:
-    # 注意这里必须直接读 _cache：这个函数本身就是所有生成器的查表入口，
-    # 写成 _cached(key) 会自递归（第一版就是这么把整轮炸出 stack overflow 的）
+## A material cache entry is a bundle, not any one of its files. An interrupted
+## first-run bake must not freeze the material into a partially textured state.
+static func _complete(out: Dictionary, roles: Array[String], size: int) -> bool:
+    if out.size() != roles.size():
+        return false
+    for role in roles:
+        var image := out.get(role) as Texture2D
+        if image == null or image.get_width() != size or image.get_height() != size:
+            return false
+    return true
+
+
+static func _cached(key: String, size: int, roles: Array[String] = ["albedo", "normal", "rough"]) -> Dictionary:
+    # Read the memory dictionary directly; never recurse through this lookup.
     if _cache.has(key):
-        return _cache[key]
+        var out: Dictionary = _cache[key]
+        if _complete(out, roles, size):
+            return out
+        _cache.erase(key)
     if not disk_enabled:
         return {}
-    var roles := ["albedo", "normal", "rough", "alpha"]
+    # Check all required files first, before loading or exposing any partial data.
+    var paths := {}
+    for role in roles:
+        var path := _path(key, role)
+        if not FileAccess.file_exists(path):
+            return {}
+        paths[role] = path
     var out := {}
-    for r in roles:
-        var path := _path(key, r)
-        if ResourceLoader.exists(path):
-            out[r] = load(path)
-    if out.is_empty():
-        return {}
+    for role in roles:
+        # Bypass ResourceLoader's path cache: a repaired file at the same path
+        # must be read from disk, not replaced by its previously invalid resource.
+        var texture := ResourceLoader.load(paths[role], "", ResourceLoader.CACHE_MODE_IGNORE) as Texture2D
+        if texture == null or texture.get_width() != size or texture.get_height() != size:
+            return {}
+        out[role] = texture
+    # Old caches may contain exactly the right base pixels, but no mip chain.
+    # Enrich those resources directly rather than rerunning procedural bakes.
+    for role in roles:
+        var texture: Texture2D = out[role]
+        var upgraded := _ensure_mipmaps(texture, role == "normal")
+        if upgraded != texture:
+            out[role] = upgraded
+            if ResourceSaver.save(upgraded, paths[role]) == OK:
+                disk_saves += 1
     disk_hits += 1
-    _cache[key] = out        # 只回填内存；再走 _store 会把刚读出来的图又写回去一遍
+    _cache[key] = out
     return out
+
+
+static func _ensure_mipmaps(texture: Texture2D, normal_map: bool) -> Texture2D:
+    var img := texture.get_image()
+    if img == null or img.has_mipmaps() or (img.get_width() == 1 and img.get_height() == 1):
+        return texture
+    if img.generate_mipmaps(normal_map) != OK:
+        return texture
+    var upgraded := ImageTexture.create_from_image(img)
+    for label in texture.get_meta_list():
+        upgraded.set_meta(label, texture.get_meta(label))
+    return upgraded
 
 
 static func _store(key: String, out: Dictionary) -> void:
@@ -100,6 +157,8 @@ static func has_tex(key: String) -> bool:
 ## 只清内存映射；磁盘缓存留着（那是启动速度的来源）。要真清干净用 wipe_disk_cache()。
 static func clear_cache() -> void:
     _cache.clear()
+    _lattice.clear()
+    _lattice_payload_bytes = 0
 
 
 # ============================================================
@@ -115,10 +174,15 @@ static func _hash2(ix: int, iy: int, seed: int) -> float:
 
 
 ## 双线性值噪声，格点按 period 取模 → 无缝平铺。x/y 取 0..1。
-## 每个 (period, seed) 的格点值只算一次哈希、存进表里，之后每次采样是 4 个数组读 + 2 次插值：
+## 格点表在热循环中复用 (period, seed)，每次采样是 4 个数组读 + 2 次插值。
+## 有界保留跨材质的近期表；不同关卡/种子不能让查找表无限增长：
 ## 没这层表时整套贴图 21 秒、木纹一张 1.2 秒，哈希链是热循环里最贵的一项。
 static var _lattice: Dictionary = {}
+static var _lattice_payload_bytes := 0
 const LATTICE_MAX_PERIOD := 160
+# 两个上限分别约束 Float32 数据及小格点表的字典条目；纹理缓存不受影响。
+const LATTICE_PAYLOAD_LIMIT := 2 * 1024 * 1024
+const LATTICE_TABLE_LIMIT := 256
 
 
 static func _lat(period: int, seed: int) -> PackedFloat32Array:
@@ -133,6 +197,14 @@ static func _lat(period: int, seed: int) -> PackedFloat32Array:
         for i in p:
             a[j * p + i] = _hash2(i, j, seed)
     _lattice[key] = a
+    _lattice_payload_bytes += a.size() * 4
+    # Dictionary 保持插入顺序；仅在 miss 后淘汰最早的表，不在逐像素 hit 上维护次序。
+    # 被淘汰的表仍可由同一确定性哈希重建。
+    while _lattice_payload_bytes > LATTICE_PAYLOAD_LIMIT or _lattice.size() > LATTICE_TABLE_LIMIT:
+        var oldest: int = _lattice.keys()[0]
+        var old_table: PackedFloat32Array = _lattice[oldest]
+        _lattice_payload_bytes -= old_table.size() * 4
+        _lattice.erase(oldest)
     return a
 
 
@@ -193,10 +265,14 @@ static func _cos0(deg: float) -> float:
 ## false 是法线/粗糙/高度这类数据图（按原始值采样）。
 ## 实测这台 4.7 的 Texture2D **没有 set_flag/Flags 枚举**（has_method("set_flag") = false），
 ## 所以过滤方式与平铺只能在材质侧设：BaseMaterial3D.texture_filter / uv1_scale。
-static func make_tex(bytes: PackedByteArray, size: int, srgb: bool) -> ImageTexture:
+static func make_tex(bytes: PackedByteArray, size: int, srgb: bool, normal_map: bool = false) -> ImageTexture:
     var img := Image.create_from_data(size, size, false, Image.FORMAT_RGBA8, bytes)
     if img == null:
         return null
+    # The material already uses mip filtering, but ImageTexture needs actual levels.
+    # Normal levels are vectors: specifically renormalize only those, never roughness or colour.
+    if size > 1:
+        img.generate_mipmaps(normal_map)
     var t := ImageTexture.create_from_image(img)
     t.set_meta("srgb", srgb)
     return t
@@ -242,16 +318,17 @@ static func _alloc(size: int, fill: float = 1.0, alpha: float = 1.0) -> PackedBy
     return px
 
 
-## 高度图 → 法线图（Sobel）。strength 越大凹凸越深。数据图，不走 srgb。
-static func normal_from_height(px: PackedByteArray, size: int, strength: float) -> PackedByteArray:
+## Periodic central differences from the channel containing actual height.
+## Some generators pack height in alpha, others use grayscale RGB; never confuse them.
+static func normal_from_height(px: PackedByteArray, size: int, strength: float,
+        height_channel: int = HEIGHT_RED) -> PackedByteArray:
     var out := _alloc(size, 0.5)
     for y in size:
         for x in size:
-            var h := _h(px, size, x, y)
-            var hl := _h(px, size, posmod(x - 1, size), y)
-            var hr := _h(px, size, posmod(x + 1, size), y)
-            var hd := _h(px, size, x, posmod(y - 1, size))
-            var hu := _h(px, size, x, posmod(y + 1, size))
+            var hl := _h(px, size, posmod(x - 1, size), y, height_channel)
+            var hr := _h(px, size, posmod(x + 1, size), y, height_channel)
+            var hd := _h(px, size, x, posmod(y - 1, size), height_channel)
+            var hu := _h(px, size, x, posmod(y + 1, size), height_channel)
             var dx := (hl - hr) * strength
             var dy := (hd - hu) * strength
             var nz := 1.0
@@ -260,8 +337,15 @@ static func normal_from_height(px: PackedByteArray, size: int, strength: float) 
     return out
 
 
-static func _h(px: PackedByteArray, size: int, x: int, y: int) -> float:
-    return float(px[(y * size + x) * 4]) / 255.0
+static func _h(px: PackedByteArray, size: int, x: int, y: int, height_channel: int) -> float:
+    return float(px[(y * size + x) * 4 + height_channel]) / 255.0
+
+
+static func _flat_normal(size: int) -> PackedByteArray:
+    var out := _alloc(size, 0.5)
+    for i in range(2, out.size(), 4):
+        out[i] = 255
+    return out
 
 
 ## 亮度扰动（把同一张 albedo 用作粗糙图的省事写法：越暗越粗糙）
@@ -283,7 +367,7 @@ static func rough_from_albedo(px: PackedByteArray, size: int, base: float, span:
 static func wood(tone: Color, seed: int, planks: int = 4, size: int = S_LARGE,
         grain_gain: float = 1.0, seam_dark: float = 0.55) -> Dictionary:
     var key := "wood|%s|%d|%d|%d|%f|%f" % [tone.to_html(), seed, planks, size, grain_gain, seam_dark]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -319,7 +403,7 @@ static func wood(tone: Color, seed: int, planks: int = 4, size: int = S_LARGE,
                 0.5 + grain * 0.9 + knot * 0.3 - seam_px * 0.85)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 2.4), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 2.4, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(rough_from_albedo(px, size, 0.62, 0.22), size, false),
     }
     _store(key, out)
@@ -334,7 +418,7 @@ static func veneer(tone: Color, seed: int, size: int = S_STD) -> Dictionary:
 ## 木箱板／胶合板：毛、有碎屑边、颜色发灰
 static func crate(tone: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "crate|%s|%d|%d" % [tone.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -351,7 +435,7 @@ static func crate(tone: Color, seed: int, size: int = S_STD) -> Dictionary:
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, 0.5 + (fuzz - 0.5) * 0.5 + streak * 0.25)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 1.8), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 1.8, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(rough_from_albedo(px, size, 0.72, 0.20), size, false),
     }
     _store(key, out)
@@ -382,7 +466,7 @@ static func _knot(pu: float, v: float, idx: int, off: float, seed: int) -> float
 static func fabric(base: Color, seed: int, thread: int = 40, size: int = S_STD,
         wear: float = 0.22) -> Dictionary:
     var key := "fabric|%s|%d|%d|%d|%f" % [base.to_html(), seed, thread, size, wear]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -406,7 +490,7 @@ static func fabric(base: Color, seed: int, thread: int = 40, size: int = S_STD,
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, bump * 0.55 + rib * 0.25 + (fuzz - 0.5) * 0.35)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 1.5), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 1.5, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.92), size, false),
     }
     _store(key, out)
@@ -416,7 +500,7 @@ static func fabric(base: Color, seed: int, thread: int = 40, size: int = S_STD,
 ## 皮革：颗粒 + 裂纹沟 + 高光变化。用于沙发、皮椅、公文包。
 static func leather(base: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "leather|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -433,7 +517,7 @@ static func leather(base: Color, seed: int, size: int = S_STD) -> Dictionary:
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, 0.55 + (grain - 0.5) * 0.5 - crack * 0.5)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 1.9), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 1.9, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(rough_from_albedo(px, size, 0.45, 0.30), size, false),
     }
     _store(key, out)
@@ -443,7 +527,7 @@ static func leather(base: Color, seed: int, size: int = S_STD) -> Dictionary:
 ## 地毯／长毛垫：颜色 + 强法线（绒毛方向感）
 static func carpet(base: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "carpet|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -459,7 +543,7 @@ static func carpet(base: Color, seed: int, size: int = S_STD) -> Dictionary:
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, pile)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 3.2), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 3.2, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.95), size, false),
     }
     _store(key, out)
@@ -469,7 +553,7 @@ static func carpet(base: Color, seed: int, size: int = S_STD) -> Dictionary:
 ## 带图案的手工地毯（不平铺，整面用一次）：边框 + 中心菱形 + 流苏色带
 static func rug(base: Color, accent: Color, seed: int, size: int = S_LARGE) -> Dictionary:
     var key := "rug|%s|%s|%d|%d" % [base.to_html(), accent.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -501,7 +585,7 @@ static func rug(base: Color, accent: Color, seed: int, size: int = S_LARGE) -> D
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, pile * 0.6 + border * 0.25 + dia * 0.2)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 2.6), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 2.6, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.94), size, false),
     }
     _store(key, out)
@@ -515,7 +599,7 @@ static func rug(base: Color, accent: Color, seed: int, size: int = S_LARGE) -> D
 ## 灰泥墙：低频凹凸 + 针孔 + 批刀痕。侧光下墙面有真正的颗粒。
 static func plaster(base: Color, seed: int, size: int = S_LARGE, bump: float = 1.0) -> Dictionary:
     var key := "plaster|%s|%d|%d|%f" % [base.to_html(), seed, size, bump]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -533,7 +617,7 @@ static func plaster(base: Color, seed: int, size: int = S_LARGE, bump: float = 1
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, clampf(0.5 + (hgt - 0.5) * bump, 0.0, 1.0))
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 2.2 * bump), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 2.2 * bump, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.88), size, false),
     }
     _store(key, out)
@@ -543,7 +627,7 @@ static func plaster(base: Color, seed: int, size: int = S_LARGE, bump: float = 1
 ## 乳胶漆墙面：比灰泥平，带滚涂微起伏与磕碰脏迹
 static func wall_paint(base: Color, seed: int, size: int = S_LARGE) -> Dictionary:
     var key := "wall_paint|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -560,7 +644,7 @@ static func wall_paint(base: Color, seed: int, size: int = S_LARGE) -> Dictionar
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, 0.5 + (roller - 0.5) * 0.5)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 0.9), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 0.9, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.8), size, false),
     }
     _store(key, out)
@@ -570,7 +654,7 @@ static func wall_paint(base: Color, seed: int, size: int = S_LARGE) -> Dictionar
 ## 瓷砖：格线 + 每片色差 + 釉面高光（粗糙图给低值）
 static func tile(base: Color, grout: Color, seed: int, grid: int = 6, size: int = S_STD) -> Dictionary:
     var key := "tile|%s|%s|%d|%d|%d" % [base.to_html(), grout.to_html(), seed, grid, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -595,7 +679,7 @@ static func tile(base: Color, grout: Color, seed: int, grid: int = 6, size: int 
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, 0.12 if in_grout else 0.62)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 2.4), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 2.4, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(rpx, size, false),
     }
     _store(key, out)
@@ -605,7 +689,7 @@ static func tile(base: Color, grout: Color, seed: int, grid: int = 6, size: int 
 ## 大理石／石英台面：湍流纹 + 细晶粒
 static func marble(base: Color, vein: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "marble|%s|%s|%d|%d" % [base.to_html(), vein.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -626,7 +710,7 @@ static func marble(base: Color, vein: Color, seed: int, size: int = S_STD) -> Di
             _put(rpx, size, x, y, 1.0, 1.0, 1.0, 0.14 + t * 0.12 + (crystal - 0.5) * 0.06)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(_alloc(size, 0.5), size, false),
+        "normal": make_tex(_flat_normal(size), size, false, true),
         "rough": make_tex(rpx, size, false),
     }
     _store(key, out)
@@ -641,7 +725,7 @@ static func marble(base: Color, vein: Color, seed: int, size: int = S_STD) -> Di
 ## u 方向用整数周期，所以绕球一圈接缝无缝（与 vnoise 那条 x=0/x=1 一致性同源）。
 static func globe_map(ocean: Color, land: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "globe|%s|%s|%d|%d" % [ocean.to_html(), land.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -677,7 +761,7 @@ static func globe_map(ocean: Color, land: Color, seed: int, size: int = S_STD) -
             _put(rpx, size, x, y, 1.0, 1.0, 1.0, 0.30 if is_land else 0.20)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 1.8), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 1.8, HEIGHT_RED), size, false, true),
         "rough": make_tex(rpx, size, false),
     }
     _store(key, out)
@@ -703,7 +787,7 @@ const SPINE_PALETTE := [
 
 static func book_spines(seed: int, size: int = S_STD) -> Dictionary:
     var key := "spines|%d|%d" % [seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     # 先把这一排书排出来：宽度 3%~7.5%，颜色/顶高/烫金/是否歪，各由 hash 定
@@ -781,7 +865,7 @@ static func book_spines(seed: int, size: int = S_STD) -> Dictionary:
             _put(rpx, size, x, y, 1.0, 1.0, 1.0, rgh)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 2.4), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 2.4, HEIGHT_RED), size, false, true),
         "rough": make_tex(rpx, size, false),
     }
     _store(key, out)
@@ -791,7 +875,7 @@ static func book_spines(seed: int, size: int = S_STD) -> Dictionary:
 ## 水泥／地砖：砂感 + 麻面 + 边角磕碰
 static func concrete(base: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "concrete|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -808,7 +892,7 @@ static func concrete(base: Color, seed: int, size: int = S_STD) -> Dictionary:
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, 0.5 + (sand - 0.5) * 0.6 - pit)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 1.6), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 1.6, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.9), size, false),
     }
     _store(key, out)
@@ -822,7 +906,7 @@ static func concrete(base: Color, seed: int, size: int = S_STD) -> Dictionary:
 ## 拉丝金属：各向异性条纹（粗糙图沿一个方向拉长）
 static func brushed_metal(base: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "brushed|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -838,7 +922,7 @@ static func brushed_metal(base: Color, seed: int, size: int = S_STD) -> Dictiona
             _put(rpx, size, x, y, 1.0, 1.0, 1.0, clampf(0.24 + (streak - 0.5) * 0.4, 0.05, 0.8))
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(rpx, size, 0.7), size, false),
+        "normal": make_tex(normal_from_height(rpx, size, 0.7, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(rpx, size, false),
     }
     _store(key, out)
@@ -848,7 +932,7 @@ static func brushed_metal(base: Color, seed: int, size: int = S_STD) -> Dictiona
 ## 旧金属：锈斑 + 掉漆（给掩体、锅炉、车库件用）
 static func rusty_metal(base: Color, rust: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "rust|%s|%s|%d|%d" % [base.to_html(), rust.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -866,7 +950,7 @@ static func rusty_metal(base: Color, rust: Color, seed: int, size: int = S_STD) 
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, 0.5 + (grit - 0.5) * 0.4 + flake * 0.28)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 2.2), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 2.2, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(rough_from_albedo(px, size, 0.5, 0.45), size, false),
     }
     _store(key, out)
@@ -876,7 +960,7 @@ static func rusty_metal(base: Color, rust: Color, seed: int, size: int = S_STD) 
 ## 陶瓷／珐琅：几乎平的白面 + 极轻微釉下色散
 static func ceramic(base: Color, seed: int, size: int = S_PETITE) -> Dictionary:
     var key := "ceramic|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -889,7 +973,7 @@ static func ceramic(base: Color, seed: int, size: int = S_PETITE) -> Dictionary:
             _put(px, size, x, y, base.r * shade, base.g * shade, base.b * shade)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(_alloc(size, 0.5), size, false),
+        "normal": make_tex(_flat_normal(size), size, false, true),
         "rough": make_tex(rough_from_albedo(px, size, 0.14, 0.10), size, false),
     }
     _store(key, out)
@@ -899,7 +983,7 @@ static func ceramic(base: Color, seed: int, size: int = S_PETITE) -> Dictionary:
 ## 纸张／标签：纤维 + 泛黄边
 static func paper(base: Color, seed: int, size: int = S_PETITE) -> Dictionary:
     var key := "paper|%s|%d|%d" % [base.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -915,7 +999,7 @@ static func paper(base: Color, seed: int, size: int = S_PETITE) -> Dictionary:
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, 0.5 + (fib - 0.5) * 0.6)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 0.7), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 0.7, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.85), size, false),
     }
     _store(key, out)
@@ -929,7 +1013,7 @@ static func paper(base: Color, seed: int, size: int = S_PETITE) -> Dictionary:
 ## 土壤：团粒 + 碎屑 + 少量小石
 static func soil(seed: int, size: int = S_STD) -> Dictionary:
     var key := "soil|%d|%d" % [seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -949,7 +1033,7 @@ static func soil(seed: int, size: int = S_STD) -> Dictionary:
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, clod * 0.7 + grit * 0.3)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 2.6), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 2.6, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.95), size, false),
     }
     _store(key, out)
@@ -959,19 +1043,18 @@ static func soil(seed: int, size: int = S_STD) -> Dictionary:
 ## 叶片贴图（RGBA：A 是叶形剪影）。kind: broad/monstera/blade/pine/dead
 static func leaf(kind: String, tint: Color, seed: int, size: int = S_STD) -> Dictionary:
     var key := "leaf|%s|%s|%d|%d" % [kind, tint.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size, ["albedo", "normal"])
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
     var hpx := _alloc(size)
     for y in size:
-        var v := float(y) / float(size)          # 0 = 叶尖，1 = 叶柄（贴图竖着放）
+        var v := float(y) / float(size)          # curved_quad: V=0 接叶柄，V=1 到叶尖。
         for x in size:
             var u := float(x) / float(size)
             var shape := _leaf_shape(kind, u, v, seed)
             var vein := _leaf_vein(kind, u, v)
             var blot := fbm(u * 1.6, v * 1.6, 6, 3, seed)
-            var edge_dark := 1.0 - _sstep(0.0, 0.18, shape) * 0.0
             var tone := 0.78 + blot * 0.34 - vein * 0.20 + (1.0 - v) * 0.06
             var curl := absf(u - 0.5) * 2.0
             var r: float = tint.r * tone * (1.0 - curl * 0.14)
@@ -981,12 +1064,12 @@ static func leaf(kind: String, tint: Color, seed: int, size: int = S_STD) -> Dic
                 r = tint.r * tone * 1.1
                 g = tint.g * tone * 0.9
                 b = tint.b * tone * 0.7
-            var a := clampf(shape * 14.0, 0.0, 1.0) * edge_dark
+            var a := clampf(shape * 14.0, 0.0, 1.0)
             _put(px, size, x, y, r, g, b, a)
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, 0.5 + vein * 0.35 + curl * 0.22 - (1.0 - shape) * 0.4)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 1.4), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 1.4, HEIGHT_ALPHA), size, false, true),
     }
     _store(key, out)
     return out
@@ -997,18 +1080,40 @@ static func _leaf_shape(kind: String, u: float, v: float, seed: int) -> float:
     var mid := absf(u - 0.5) * 2.0                # 0 中轴 → 1 边缘
     match kind:
         "broad":
-            var w := 0.92 * pow(maxf(1.0 - pow(maxf(v - 0.12, 0.0) / 0.9, 2.4), 0.0), 0.55)
-            return w - mid
+            # The pivot lies at V=0. Bring the edge out progressively from a
+            # narrow petiole; avoid the old full-width flat end at the hinge.
+            var envelope := pow(maxf(sin(PI * pow(v, 0.8)), 0.0), 0.75)
+            return 0.92 * envelope + 0.061 * pow(1.0 - v, 7.0) - mid
         "monstera":
-            var w := 0.95 * pow(maxf(1.0 - pow(maxf(v - 0.08, 0.0) / 0.92, 2.0), 0.0), 0.5)
-            var s := w - mid
-            # 龟背竹的裂口：从边缘往里切几道槽
-            var slots := absf(_sin0((v * 9.4 + _hash2(seed, 3, seed) * 2.0) * 180.0))
-            if mid > 0.30 and slots > 0.72:
-                s -= (mid - 0.30) * 1.6
-            if v > 0.86:
-                s -= (v - 0.86) * 1.8
-            return s
+            var envelope := pow(maxf(sin(PI * pow(v, 0.79)), 0.0), 0.62)
+            var width := 0.96 * envelope + 0.06 * pow(1.0 - v, 7.0)
+            var contour := width - mid
+            if contour <= 0.0 or mid < 0.19:
+                return contour
+            # Each split tapers as it approaches the midrib, opening and
+            # curving toward the outer margin. Offset alternate sides so
+            # the leaf is not two identically cut sets of horizontal teeth.
+            var side := 1.0 if u > 0.5 else -1.0
+            var drift := float(posmod(seed, 13) - 6) * 0.0012
+            for lobe in 4:
+                var alternating := 1.0 if lobe % 2 == 0 else -1.0
+                var stop := 0.21 + float(lobe) * 0.012 + 0.035 * side * alternating
+                var outward := mid - stop
+                if outward <= 0.0:
+                    continue
+                var root_v := 0.137 + float(lobe) * 0.164 + alternating * 0.009 + side * (0.021 + alternating * 0.009) + drift
+                var center := root_v + (0.22 + 0.018 * alternating) * outward + 0.065 * outward * outward
+                var gap := (0.005 + (0.051 + 0.010 * alternating + 0.006 * side) * outward) * _sstep(0.0, 0.10, outward)
+                var boundary := 6.0 * (absf(v - center) - gap)
+                contour = minf(contour, lerpf(0.20, boundary, _sstep(0.0, 0.12, outward)))
+            # One small enclosed window on either side, away from the midrib.
+            # The right and left windows do not share the same size or height.
+            var hole_mid := 0.435 + 0.045 * side
+            var along := mid - hole_mid
+            var hole_v := 0.405 + 0.047 * side + drift + 0.23 * along
+            var a := along / (0.106 + 0.015 * side)
+            var b := (v - hole_v) / (0.017 - 0.002 * side)
+            return minf(contour, (a * a + b * b - 1.0) * 0.14)
         "blade":
             var w := 0.34 * (1.0 - pow(clampf(v / 0.98, 0.0, 1.0), 2.6))
             return w - mid
@@ -1040,7 +1145,7 @@ static func _leaf_vein(kind: String, u: float, v: float) -> float:
 ## 画布内容。style: landscape/portrait/abstract/still/photo
 static func artwork(style: String, seed: int, size: int = S_STD) -> Dictionary:
     var key := "art|%s|%d|%d" % [style, seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1059,7 +1164,7 @@ static func artwork(style: String, seed: int, size: int = S_STD) -> Dictionary:
     _paint_craquelure(px, hpx, size, seed)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 1.1), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 1.1, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.55), size, false),
     }
     _store(key, out)
@@ -1239,7 +1344,7 @@ static func _paint_craquelure(px: PackedByteArray, hpx: PackedByteArray, size: i
             px[i + 1] = int(clampf(float(px[i + 1]) / 255.0 + dark, 0.0, 1.0) * 255.0)
             px[i + 2] = int(clampf(float(px[i + 2]) / 255.0 + dark, 0.0, 1.0) * 255.0)
             _put(hpx, size, x, y, 1.0, 1.0, 1.0,
-                float(hpx[(y * size + x) * 4]) / 255.0 + weave * 2.0 - crack * 0.5)
+                float(hpx[(y * size + x) * 4 + HEIGHT_ALPHA]) / 255.0 + weave * 2.0 - crack * 0.5)
 
 
 # ============================================================
@@ -1250,7 +1355,7 @@ static func _paint_craquelure(px: PackedByteArray, hpx: PackedByteArray, size: i
 ## 帧数很少（8 帧循环），因为内容是 CPU 算的；生成结果进缓存。
 static func tv_frame(kind: String, phase: int, size: int = S_STD) -> Dictionary:
     var key := "tv|%s|%d|%d" % [kind, phase, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size, ["albedo"])
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1339,7 +1444,7 @@ static func tv_frame(kind: String, phase: int, size: int = S_STD) -> Dictionary:
 ## 已裂但未掉的玻璃：放射裂纹 alpha（贴到整块面上）
 static func crack_pattern(seed: int, size: int = S_PETITE) -> Dictionary:
     var key := "crack|%d|%d" % [seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size, ["alpha"])
     if not hit.is_empty():
         return hit
     return _crack_out(key, _crack_bytes(seed, size), size)
@@ -1442,7 +1547,7 @@ static func kelvin_normalized(k: float) -> Color:
 ## 复用 crack_pattern 已经算出的那份字节。
 static func cracked_glass_map(tint: Color, clarity: float, seed: int, size: int = S_PETITE) -> Dictionary:
     var key := "crackglass|%s|%f|%d|%d" % [tint.to_html(), clarity, seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size, ["albedo"])
     if not hit.is_empty():
         return hit
     var ck := "crackbytes|crack|%d|%d" % [seed, size]
@@ -1472,7 +1577,7 @@ static func checker_tile(a: Color, b: Color, grout: Color, cells: int, seed: int
         size: int = S_STD) -> Dictionary:
     var key := "checker|%s|%s|%s|%d|%d|%d" % [a.to_html(), b.to_html(), grout.to_html(),
         cells, seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1498,7 +1603,7 @@ static func checker_tile(a: Color, b: Color, grout: Color, cells: int, seed: int
             _put(rpx, size, x, y, 1.0, 1.0, 1.0, 0.85 if in_grout else 0.10 + wear * 0.12)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 2.2), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 2.2, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(rpx, size, false),
     }
     _store(key, out)
@@ -1508,7 +1613,7 @@ static func checker_tile(a: Color, b: Color, grout: Color, cells: int, seed: int
 ## 拼花地板（酒店 / 博物馆）：人字纹，每块小板自己的色相与磨损
 static func parquet(tone: Color, seed: int, size: int = S_STD, blocks: int = 6) -> Dictionary:
     var key := "parquet|%s|%d|%d|%d" % [tone.to_html(), seed, size, blocks]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1534,7 +1639,7 @@ static func parquet(tone: Color, seed: int, size: int = S_STD, blocks: int = 6) 
                 0.5 + (grain - 0.5) * 0.5 + (0.0 if seam > 0.9 else -0.5))
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 1.8), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 1.8, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(rough_from_albedo(px, size, 0.42, 0.24), size, false),
     }
     _store(key, out)
@@ -1545,7 +1650,7 @@ static func parquet(tone: Color, seed: int, size: int = S_STD, blocks: int = 6) 
 static func brick(tone: Color, mortar: Color, seed: int, rows: int = 8,
         size: int = S_STD) -> Dictionary:
     var key := "brick|%s|%s|%d|%d|%d" % [tone.to_html(), mortar.to_html(), seed, rows, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1572,7 +1677,7 @@ static func brick(tone: Color, mortar: Color, seed: int, rows: int = 8,
                 0.12 if in_mortar else 0.62 + jit * 0.10 + (grit - 0.5) * 0.2)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 2.8), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 2.8, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.88), size, false),
     }
     _store(key, out)
@@ -1585,7 +1690,7 @@ static func flagstone(a: Color, b: Color, joint: Color, cells: int, seed: int,
         size: int = S_STD) -> Dictionary:
     var key := "flag|%s|%s|%s|%d|%d|%d" % [a.to_html(), b.to_html(), joint.to_html(),
         cells, seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1616,7 +1721,7 @@ static func flagstone(a: Color, b: Color, joint: Color, cells: int, seed: int,
                 0.16 if in_joint else 0.66 + (wear - 0.5) * 0.4)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 2.6), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 2.6, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.86), size, false),
     }
     _store(key, out)
@@ -1627,7 +1732,7 @@ static func flagstone(a: Color, b: Color, joint: Color, cells: int, seed: int,
 static func concrete_panel(base: Color, seed: int, cells_x: int = 3,
         size: int = S_STD) -> Dictionary:
     var key := "conpanel|%s|%d|%d|%d" % [base.to_html(), seed, cells_x, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var maps := concrete(base, seed, size)
@@ -1654,7 +1759,7 @@ static func concrete_panel(base: Color, seed: int, cells_x: int = 3,
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, 0.10 if in_seam else 0.55 - bolt * 0.5)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 2.0), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 2.0, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.9), size, false),
     }
     _store(key, out)
@@ -1664,7 +1769,7 @@ static func concrete_panel(base: Color, seed: int, cells_x: int = 3,
 ## 中式瓦（屋顶）：一排排半筒瓦 + 瓦沟积灰。立体感几乎全靠法线（hump 给得很重）。
 static func roof_tile(tone: Color, seed: int, cols: int = 9, size: int = S_STD) -> Dictionary:
     var key := "rooftile|%s|%d|%d|%d" % [tone.to_html(), seed, cols, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1691,7 +1796,7 @@ static func roof_tile(tone: Color, seed: int, cols: int = 9, size: int = S_STD) 
                 + (grit - 0.5) * 0.2)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 3.4), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 3.4, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.78), size, false),
     }
     _store(key, out)
@@ -1702,7 +1807,7 @@ static func roof_tile(tone: Color, seed: int, cols: int = 9, size: int = S_STD) 
 static func pattern_carpet(base: Color, accent: Color, seed: int,
         size: int = S_STD) -> Dictionary:
     var key := "pcarpet|%s|%s|%d|%d" % [base.to_html(), accent.to_html(), seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1727,7 +1832,7 @@ static func pattern_carpet(base: Color, accent: Color, seed: int,
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, pile * 0.6 + t * 0.25 + border * 0.2)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 2.8), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 2.8, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.95), size, false),
     }
     _store(key, out)
@@ -1779,48 +1884,52 @@ const DIGIT_5X7 := {
 
 
 static func plate(text: String, bg: Color, fg: Color, size: int = S_PETITE,
-        frame: bool = true) -> Dictionary:
-    # 键前缀从 "plate|" 改成 "plate2|"：这次修的是**字形上下颠倒**（gy 少翻一次），
-    # 内容变了但键没变的话，磁盘上那张旧图会被当命中端回来 —— 只改一个生成器时
-    # 给它换前缀比整体升 CACHE_VERSION 便宜（整套重算要几分钟，只重算号牌是毫秒级）。
-    var key := "plate2|%s|%s|%s|%d|%d" % [text, bg.to_html(), fg.to_html(), size,
+        frame: bool = true, face_aspect: float = 0.0) -> Dictionary:
+    # 只有号牌换缓存版本；带实体尺寸的牌各自保留正确字宽。
+    var aspect := snappedf(maxf(0.0, face_aspect), 0.0001)
+    var key := "plate3|%s|%s|%s|%d|%d" % [text, bg.to_html(), fg.to_html(), size,
         1 if frame else 0]
-    var hit := _cached(key)
+    if aspect > 0.0:
+        key += "|%.4f" % aspect
+    var hit := _cached(key, size, ["albedo"])
     if not hit.is_empty():
         return hit
     var px := _alloc(size, 1.0)
     var chars := text.to_upper()
-    var cw := maxi(chars.length(), 1)
-    var slot := 1.0 / float(cw)
+    var cells := maxi(1, chars.length() * 6 - 1)
+    # 一列字距；两端不带多余空列。按 texel 中心采样，不让边框吃掉笔画。
+    var lines: Array[String] = ["", "", "", "", "", "", ""]
+    for i in chars.length():
+        var rows: Array = DIGIT_5X7.get(chars[i], DIGIT_5X7[" "])
+        for r in 7:
+            if i != 0:
+                lines[r] += "0"
+            lines[r] += String(rows[r])
+    var dot_u := 0.84 / float(cells)
+    var dot_v := 0.80 / 7.0
+    if aspect > 0.0:
+        # 贴图是正方形，实体标牌不是：点在世界空间应为正方形。
+        dot_u = minf(dot_u, dot_v / aspect)
+        dot_v = dot_u * aspect
+    var left := (1.0 - dot_u * cells) * 0.5
+    var top := (1.0 - dot_v * 7) * 0.5
     for y in size:
-        var v := float(y) / float(size)
+        var v := (float(y) + 0.5) / float(size)
+        var gy := floori((v - top) / dot_v)
+        # 竖 quad 的 UV 第 0 行在上；保持字形朝上。
+        var row := lines[gy] if gy >= 0 and gy < 7 else ""
         for x in size:
-            var u := float(x) / float(size)
+            var u := (float(x) + 0.5) / float(size)
             var col := bg
             if frame:
-                # 双层边：外深内浅，号牌立刻像"做了个框"而不是一块色板
-                var e := minf(minf(u, 1.0 - u), minf(v, 1.0 - v))
-                if e < 0.035:
+                var edge := minf(minf(u, 1.0 - u), minf(v, 1.0 - v))
+                if edge < 0.035:
                     col = fg.darkened(0.55)
-                elif e < 0.055:
+                elif edge < 0.055:
                     col = bg.lightened(0.18)
-            var t := u * 0.88 + 0.06
-            var ty := v * 0.86 + 0.07
-            var ci := clampi(int(t / slot), 0, cw - 1)
-            var ch := String(chars[ci])
-            var lx := (t - float(ci) * slot) / slot
-            var ly := (ty - 0.06) / 0.88
-            if lx >= 0.06 and lx <= 0.94 and ly >= 0.0 and ly <= 1.0:
-                var rows: Array = DIGIT_5X7.get(ch, DIGIT_5X7[" "])
-                var gx := int(lx * 5.0)
-                # ly 是"从贴图第 0 行往下"的比例，而竖 quad 的第 0 行就在**网格顶部**
-                # （见 tests/probe_uv_dir.gd）。所以字形自己的第 0 行（顶）要落在 ly=0，
-                # 不能写成 (1.0 - ly) —— 那样每个字都是上下颠倒的：W 变 M、N 变 И、2 变 S。
-                # 这个错在截图里才看得出来：墨量/左右重心两条判据都抓不住它。
-                var gy := int(ly * 7.0)
-                if gy >= 0 and gy < 7 and gx >= 0 and gx < 5:
-                    if String(rows[gy])[gx] == "1":
-                        col = fg
+            var gx := floori((u - left) / dot_u)
+            if gx >= 0 and gx < row.length() and row[gx] == "1":
+                col = fg
             _put(px, size, x, y, col.r, col.g, col.b)
     var out := {"albedo": make_tex(px, size, true)}
     _store(key, out)
@@ -1832,7 +1941,7 @@ static func plate(text: String, bg: Color, fg: Color, size: int = S_PETITE,
 static func pegplate(base: Color, hole: Color, pitch: float, seed: int,
         size: int = S_STD) -> Dictionary:
     var key := "peg|%s|%s|%f|%d|%d" % [base.to_html(), hole.to_html(), pitch, seed, size]
-    var hit := _cached(key)
+    var hit := _cached(key, size)
     if not hit.is_empty():
         return hit
     var px := _alloc(size)
@@ -1858,7 +1967,7 @@ static func pegplate(base: Color, hole: Color, pitch: float, seed: int,
             _put(hpx, size, x, y, 1.0, 1.0, 1.0, 0.20 if in_hole else 0.55 + ring * 0.25)
     var out := {
         "albedo": make_tex(px, size, true),
-        "normal": make_tex(normal_from_height(hpx, size, 1.6), size, false),
+        "normal": make_tex(normal_from_height(hpx, size, 1.6, HEIGHT_ALPHA), size, false, true),
         "rough": make_tex(_alloc(size, 0.72), size, false),
     }
     _store(key, out)

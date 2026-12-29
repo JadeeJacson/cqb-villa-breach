@@ -1,6 +1,7 @@
 extends RefCounted
 ## Outdoor timber/metal bench and modular planted vessel; leaves are soft visual foliage, NOT cover.
 const Kit=preload("res://scripts/world/villa_furniture_kit.gd")
+const Rosette=preload("res://scripts/world/materials/rooted_rosette.gd")
 static func build(parent: Node3D,nav: Node3D,row: Dictionary,m: Dictionary) -> Node3D:
     if row.kind=="table":return Kit.build(parent,nav,row,m)
     var p:=Node3D.new()
@@ -35,20 +36,25 @@ static func build(parent: Node3D,nav: Node3D,row: Dictionary,m: Dictionary) -> N
         for y in [box_h*.25,box_h*.75]:
             Kit.part(p,body,"MetalBand",Vector3(0,y,d*.5-.008),Vector3(w-.04,.025,.016),m.metal)
             Kit.part(p,body,"MetalBand",Vector3(0,y,-d*.5+.008),Vector3(w-.04,.025,.016),m.metal)
-        for i in 12:
-            var angle: float=i*TAU/12.0
-            var leaf:=MeshInstance3D.new()
-            leaf.name="SoftLeaf_%02d" % i
-            var mesh:=SphereMesh.new()
-            mesh.radius=1.0
-            mesh.height=2.0
-            mesh.radial_segments=8
-            mesh.rings=4
-            leaf.mesh=mesh
-            leaf.scale=Vector3(w*.065,(h-box_h)*.49,d*.11)
-            leaf.position=Vector3(cos(angle)*w*.19,box_h+(h-box_h)*.40,sin(angle)*d*.17)
-            leaf.rotation=Vector3(sin(angle)*.6,angle,cos(angle)*.6)
-            leaf.material_override=m.leaf if i%3 else m.leaf_light
-            leaf.set_meta("soft_foliage_no_cover",true)
-            p.add_child(leaf)
+        if OS.get_environment("CQB_VILLA_ROOTED_ROSETTES")!="0":
+            # The existing Soil visible box has its top at box_h-.025.
+            var plant:=Rosette.create(Vector3(w,h,d),box_h-.025,m.leaf.albedo_color,m.leaf_light.albedo_color,String(row.id).hash())
+            p.add_child(plant)
+        else:
+            for i in 12:
+                var angle: float=i*TAU/12.0
+                var leaf:=MeshInstance3D.new()
+                leaf.name="SoftLeaf_%02d" % i
+                var mesh:=SphereMesh.new()
+                mesh.radius=1.0
+                mesh.height=2.0
+                mesh.radial_segments=8
+                mesh.rings=4
+                leaf.mesh=mesh
+                leaf.scale=Vector3(w*.065,(h-box_h)*.49,d*.11)
+                leaf.position=Vector3(cos(angle)*w*.19,box_h+(h-box_h)*.40,sin(angle)*d*.17)
+                leaf.rotation=Vector3(sin(angle)*.6,angle,cos(angle)*.6)
+                leaf.material_override=m.leaf if i%3 else m.leaf_light
+                leaf.set_meta("soft_foliage_no_cover",true)
+                p.add_child(leaf)
     return p

@@ -22,6 +22,8 @@ func run(tree: SceneTree) -> void:
     GameState.mission = 1
     GameState.bot_profile_id = "baseline_v0"
     GameState.difficulty = GameState.DIFF_EVOLVED
+    GameState.with_buddy = false
+    GameState.pending_seed = 123456
     GameState.auto_start = true
     if tree.change_scene_to_file("res://scenes/main.tscn") != OK:
         check(false,"cannot open main scene")
@@ -44,13 +46,21 @@ func run(tree: SceneTree) -> void:
     check(bool(runtime.get("started")), "redirected mission auto-starts")
     check(not Engine.has_meta("depot_reset_launch"), "depot consumes one-shot launch flag")
     _check_profile(runtime, "evolved_g9i9")
+    check(runtime.seed_value == 123456, "depot honors the selected seed")
+    check(not GameState.with_buddy and tree.get_nodes_in_group("buddies").is_empty(), "solo has no buddy")
+    check(GameState.op == 0 and runtime.director.op == 1, "menu identity independent of rescue rules")
+    check(runtime.get_meta("development_run",false), "trial still excluded from career")
     # 回菜单腿：北仓内「回主菜单」= auto_start=false 的 main.tscn 加载，
     # 必须真的落在主菜单（修复前被重定向弹回北仓 = 玩家无法退出）。
-    GameState.mission = 1
-    GameState.auto_start = false
-    if tree.change_scene_to_file("res://scenes/main.tscn") != OK:
-        check(false,"cannot reopen main scene for menu leg")
-    else:
+    runtime._return_to_game()
+    var back := false
+    for button in runtime.find_children("*","Button",true,false):
+        if button.text == "回主菜单" and button.is_visible_in_tree():
+            button.pressed.emit()
+            back = true
+            break
+    check(back, "return button available")
+    if back:
         t0 = Time.get_ticks_msec()
         while Time.get_ticks_msec() - t0 < 8000:
             await tree.process_frame
@@ -62,7 +72,16 @@ func run(tree: SceneTree) -> void:
         if cur != null and cur.get("menu") != null:
             check(cur.map == null and not cur.level_ready, "no legacy world behind the menu")
             # 保持设置不变，再点一次。旧路由会在这里直接进入旧北仓。
-            cur.menu.start_requested.emit(false)
+            check(cur.menu._sel_values[1].text == "封存行动", "correct operation after return")
+            check(cur.menu._replay_btn.disabled, "depot replay not offered")
+            var team: Button
+            var gated := false
+            for button in cur.menu.find_children("*","Button",true,false):
+                if button.text.begins_with("每日挑战"): gated = button.disabled
+                if button.text.begins_with("双人小队"): team = button
+            check(gated, "daily disabled on depot")
+            check(team != null and not team.disabled, "buddy action offered")
+            if team != null: team.pressed.emit()
             t0 = Time.get_ticks_msec()
             while Time.get_ticks_msec() - t0 < 30000:
                 await tree.process_frame
@@ -71,7 +90,23 @@ func run(tree: SceneTree) -> void:
             var reentered := tree.current_scene is Runtime and bool(tree.current_scene.get("started"))
             check(reentered, "same-selection reentry starts the production depot")
             if reentered:
+                check(GameState.with_buddy and tree.get_nodes_in_group("buddies").size()==1, "exactly one teammate")
                 _check_profile(tree.current_scene, "evolved_g9i9")
+                var before_id := tree.current_scene.get_instance_id()
+                var seed_before: int = tree.current_scene.seed_value
+                tree.current_scene.pause_menu.restart_requested.emit()
+                t0 = Time.get_ticks_msec()
+                var restarted := false
+                while Time.get_ticks_msec()-t0<60000:
+                    await tree.process_frame
+                    if tree.current_scene is Runtime and tree.current_scene.get_instance_id()!=before_id and tree.current_scene.started:
+                        restarted = true
+                        break
+                check(restarted,"restart creates a fresh playable depot")
+                if restarted:
+                    check(tree.current_scene.seed_value==seed_before,"restart retains chosen seed")
+                    check(GameState.with_buddy and tree.get_nodes_in_group("buddies").size()==1,"restart retains exactly one buddy")
+                    check(not tree.paused and not Engine.has_meta("depot_reset_launch"),"restart consumes flag and resumes simulation")
         else:
             check(false, "front menu not available")
     GameState.mission = mission_backup

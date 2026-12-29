@@ -1,0 +1,60 @@
+extends SceneTree
+var checks:=0
+var failures:=0
+func check(ok:bool,label:String)->void:
+    checks+=1
+    if not ok:
+        failures+=1
+        printerr("FAIL ",label)
+func _initialize()->void:
+    call_deferred("run")
+func run()->void:
+    var scene=load("res://studio.tscn").instantiate()
+    root.add_child(scene)
+    await physics_frame
+    check(scene.skeleton!=null,"renamed humanoid skeleton")
+    check(scene.puppet.bones.size()==15,"15 physical bones")
+    print("NEUTRAL_IMPORTED_CLIPS=",scene.animation.get_animation_list())
+    check(scene.animation.assigned_animation=="Idle" and scene.animation.current_animation_position>.3,"neutral source pose actually applied")
+    check(not scene.released and not scene.puppet.simulator.active,"initial animated pose")
+    var hips: PhysicalBone3D=scene.puppet.bones["Hips"]
+    var before:=hips.global_position.y
+    scene.release_model()
+    check(scene.released and scene.puppet.simulator.active,"passive simulator enabled")
+    for frame in 180:
+        await physics_frame
+    var positions:Array[Vector3]=[]
+    for body:PhysicalBone3D in scene.puppet.bones.values():
+        positions.append(body.global_position)
+    for frame in 60:
+        await physics_frame
+    var max_shift:=0.0
+    var index:=0
+    for body:PhysicalBone3D in scene.puppet.bones.values():
+        max_shift=maxf(max_shift,body.global_position.distance_to(positions[index]))
+        index+=1
+    print("PASSIVE_LAST_60_FRAME_MAX_SHIFT=%.6f"%max_shift)
+    check(max_shift<.20,"passive pose settles without continued large motion")
+    var after:=hips.global_position.y
+    print("PASSIVE_HIPS_BEFORE=%.4f AFTER=%.4f"%[before,after])
+    check(after<before-.25,"gravity changes mannequin pose")
+    for body:PhysicalBone3D in scene.puppet.bones.values():
+        check(body.global_position.is_finite(),"finite body position")
+        check(body.global_position.y>-.3 and body.global_position.y<2.8,"bounded vertical position")
+    scene.reset_model()
+    await physics_frame
+    check(not scene.released and not scene.puppet.simulator.active,"reset disables simulator")
+    check(scene.puppet.bones.size()==15,"reset rebuilds one rig")
+    check(scene.puppet.bones["Hips"].global_position.y>after+.25,"reset restores raised pose")
+    for cycle in 2:
+        scene.release_model()
+        for frame in 120:
+            await physics_frame
+        check(scene.puppet.bones["Hips"].global_position.y<before-.25,"repeat passive release")
+        scene.reset_model()
+        await physics_frame
+        check(scene.find_children("*","PhysicalBone3D",true,false).size()==15,"no duplicated physical rig after reset")
+    scene.free()
+    await process_frame
+    print("PASSIVE_MANNEQUIN_CONTRACT checks=%d failures=%d"%[checks,failures])
+    quit(0 if failures==0 else 1)

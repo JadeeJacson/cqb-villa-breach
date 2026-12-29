@@ -420,7 +420,7 @@ const DEFS := {
     "cloche_display": {"cn": "玻璃罩展台（木台 + lathe 钟罩 + 一碗三币）",
         "size": Vector3(0.62, 1.30, 0.62), "anchor": "floor", "body": true, "cover": true,
         "tris": 910, "build": "cloche_display", "replaces": ""},
-    "amphora": {"cn": "双耳陶瓶（lathe 瓶身 + 两道纹带 + 两只扫掠耳）",
+    "amphora": {"cn": "双耳陶瓶（芦叶彩陶纹带、厚口沿与内壁）",
         "size": Vector3(0.42, 0.60, 0.34), "anchor": "surface", "body": false,
         "tris": 1170, "build": "amphora", "replaces": ""},
     "mosaic_panel": {"cn": "地面镶嵌展板（外圈石材 + 中间一块花心拼花）",

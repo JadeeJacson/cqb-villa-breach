@@ -106,7 +106,7 @@ static func _loose_books(out: Node3D, span: float, base_y: float, z: float,
 static func _plate_quad(w: float, h: float, text: String, bg: Color, fg: Color,
         size: int = 128) -> MeshInstance3D:
     return G.node(G.mesh_quad(w, h, true), M.surface("plate", {
-        "text": text, "color": bg, "accent": fg, "size": size}))
+        "text": text, "color": bg, "accent": fg, "size": size, "face_aspect": w / h}))
 
 
 # ============================================================
@@ -540,22 +540,46 @@ static func newspaper_rack(opts: Dictionary) -> Node3D:
             Vector3(0, y, 0.02))
         tier.rotation.x = -0.38
         root.add_child(tier)
-        # 每层两到三份叠起来的报纸：薄薄一摞，角度各异
-        for k in 2:
-            var hh := 0.018 + float(absi(hash(seed + ti * 17 + k * 5)) % 12) / 1000.0
-            var b := Basis(Vector3(0.32, hh, 0.24), Vector3(0, 0, 0), Vector3(0, 0, 0))
-            b = Basis(Vector3(1, 0, 0), -0.38) * b
-            stacks.append(Transform3D(b, Vector3(-0.18 + float(k) * 0.34,
-                y + 0.02 + hh * 0.5, 0.04 - hh * 0.4)))
-    root.add_child(G.multi(unit, paper, stacks))
+        stacks.append_array(_newspaper_poses(w, seed, ti, tier.transform))
+    var folded_papers := G.multi(unit, paper, stacks)
+    folded_papers.name = "NewspaperStacks"
+    root.add_child(folded_papers)
     root.add_child(G.node(G.mesh_box(Vector3(w - 0.04, 0.03, 0.10)), steel,
         Vector3(0, 1.16, -0.16)))
     var sign := _plate_quad(0.46, 0.11, String(opts.get("text", "NEWS")),
         Color(0.34, 0.10, 0.09), Color(0.92, 0.90, 0.82), 128)
     sign.position = Vector3(0, 1.30, -0.14)
     sign.rotation.x = -0.16
+    # The printed face previously floated above the rail. A slim backing and
+    # one centered metal bracket connect it without changing its printed UVs.
+    var backing := G.node(G.mesh_box(Vector3(0.46, 0.11, 0.012)), steel,
+        sign.position + sign.basis * Vector3(0, 0, -0.007), sign.rotation)
+    backing.name = "NewspaperSignBacking"
+    root.add_child(backing)
+    var bracket := G.node(G.mesh_box(Vector3(0.034, 0.115, 0.022)), steel,
+        Vector3(0, 1.2225, -0.155))
+    bracket.name = "NewspaperSignBracket"
+    root.add_child(bracket)
     root.add_child(sign)
     return root
+
+
+## Six decorative folded-paper stacks. Work in shelf-local coordinates so
+## the entire bottom face rests exactly on the sloped board; only the paper
+## poses change, not the rack, sign, material or instance count.
+static func _newspaper_poses(w: float, seed: int, tier: int, shelf: Transform3D) -> Array[Transform3D]:
+    var result: Array[Transform3D] = []
+    var inside := maxf(w - 0.04, 0.001)
+    var gap := minf(0.02, inside * 0.05)
+    var paper_width := minf(0.32, (inside - gap) * 0.46)
+    for k in 2:
+        var hh := 0.018 + float(absi(hash(seed + tier * 17 + k * 5)) % 12) / 1000.0
+        # The unit BoxMesh needs three orthogonal scale columns, not a
+        # single diagonal column and two zeros (which flattened the papers).
+        var scale_basis := Basis.from_scale(Vector3(paper_width, hh, 0.24))
+        var center := Vector3((float(k) - 0.5) * (paper_width + gap), 0.008 + hh * 0.5, 0.02)
+        result.append(shelf * Transform3D(scale_basis, center))
+    return result
 
 
 ## 档案盒一排：牛皮纸盒（实例化，每只宽度/高度略不同）+ 白标签 + 一只斜靠的盖子

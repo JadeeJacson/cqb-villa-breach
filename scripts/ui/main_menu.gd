@@ -16,7 +16,9 @@ extends CanvasLayer
 
 const Ach := preload("res://scripts/core/achievements.gd")
 const Ui := preload("res://scripts/ui/ui_kit.gd")
+const Motion := preload("res://scripts/ui/ui_motion.gd")
 ## 画质与性能面板（与暂停菜单共用同一份实现）
+const MasterMute := preload("res://scripts/ui/master_mute_control.gd")
 const GraphicsPanel = preload("res://scripts/ui/graphics_panel.gd")
 const TdmSetupPanel = preload("res://scripts/ui/tdm_setup_panel.gd")
 
@@ -68,6 +70,8 @@ var _help_panel: Control
 var _loadout_panel: Control
 var _ach_panel: Control
 ## 画质与性能面板：自带的 CanvasLayer，压在菜单之上（layer 50）
+var _graphics_entry: Button
+var _mute_entry: Button
 var _graphics_panel: CanvasLayer
 var _tdm_panel: CanvasLayer
 var _ach_rt: RichTextLabel
@@ -88,8 +92,10 @@ var _career_line: Label
 ## 底行那条行动速记：定时换一条战术小贴士
 var _tip_label: Label
 var _tip_idx := 0
+var _tip_timer: Timer
 ## 回放录制开关（文本开关：关 / 开）
 var _replay_btn: Button
+var _daily_btn: Button
 ## 右「出击配置」卡：地图 / 玩法 / 难度 / 环境四行，主页直接点，不用钻装备面板
 var _select_card: Control
 var _sel_values: Array[Label] = []      # 0 地图 1 玩法 2 难度 3 环境
@@ -130,7 +136,11 @@ func _ready() -> void:
     _refresh_loadout()
     for panel in [_help_panel, _loadout_panel, _ach_panel]:
         (panel as Control).visibility_changed.connect(_sync_cards)
+    _graphics_panel.visibility_changed.connect(_sync_cards)
+    _tdm_panel.visibility_changed.connect(_sync_cards)
     _sync_cards()
+    GameState.ui_motion_changed.connect(_sync_motion)
+    _sync_motion(GameState.ui_reduced_motion)
     _play_entrance()
 
 
@@ -141,6 +151,14 @@ func _ready() -> void:
 ## 进场：整页从黑里按块浮出来。
 ## **只动不透明度**——位置尺寸一个字不动，所以 audit 的四条判据、
 ## 「左缘对齐 84」「同宽」这些契约全都量不到变化，也不会因为动画中途被量而翻脸。
+func _sync_motion(reduced: bool) -> void:
+    if reduced:
+        Motion.settle(self)
+        _tip_timer.stop()
+    elif _tip_timer.is_stopped():
+        _tip_timer.start()
+
+
 func _play_entrance() -> void:
     var blocks: Array[Control] = []
     for child in _root.get_children():
@@ -156,6 +174,7 @@ func _play_entrance() -> void:
         tw.tween_interval(0.045 * float(i))
         tw.tween_property(c, "modulate:a", 1.0, 0.30) \
             .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+        Motion.track(self, tw)
 
 
 ## 悬停高亮淡入：主题里的 hover 是「啪」地换一块底色，这里给每颗按钮一份自己的
@@ -172,7 +191,8 @@ func _hover_fade(b: Button) -> void:
         sb.bg_color.a = 0.0
         var tw := create_tween()
         tw.tween_property(sb, "bg_color:a", target, 0.12) \
-            .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT))
+            .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+        Motion.track(self, tw))
 
 
 # ============================================================
@@ -263,11 +283,9 @@ func _build_menu() -> void:
         GameState.with_buddy = true
         start_requested.emit(false))
 
-    var d := Time.get_date_string_from_system()
-    var best := String(GameState.best_scores.get(d, ""))
-    var daily := _item(box, "每日挑战" + ("　·　今日最佳 %s" % best if best != "" else ""),
-        func() -> void: start_requested.emit(true))
-    daily.tooltip_text = "每日挑战 · %s　·　固定种子，全天同一局" % d
+    _daily_btn = _item(box, "每日挑战", func() -> void:
+        if Missions.allows_daily(GameState.mission):
+            start_requested.emit(true))
 
     # 上面三条是同一场行动的几种开法，下面两条是另外两套玩法（各自的场景、存档与生涯）。
     # 平铺成一根列表时玩家分不出这两类，所以中间插一道分组抬头。
@@ -406,6 +424,10 @@ func _arrow(text: String, cb: Callable) -> Button:
 func _refresh_replay() -> void:
     if _replay_btn == null:
         return
+    _replay_btn.disabled = not Missions.allows_replay(GameState.mission)
+    if _replay_btn.disabled:
+        _replay_btn.text = "战术回放　此图暂不支持"
+        return
     _replay_btn.text = "战术回放录制　%s" % (
         "开" if bool(Engine.get_meta("cqb_live_replay_enabled", false)) else "关")
 
@@ -435,15 +457,24 @@ func _build_links() -> void:
     labs_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
     row.add_child(labs_box)
     _hide_on_modal.append(labs_box)
-    _link(labs_box, "内容与实验室", func() -> void: labs_requested.emit(),
+    var content_entry:=_link(labs_box, "内容与实验室", func() -> void: labs_requested.emit(),
         "武器 · 人物 · 新地图 · 历史")
     _link(row, "战功与称号", func() -> void:
         _refresh_achievements()
         _ach_panel.visible = true)
     _link(row, "已保存回放", func() -> void: replay_library_requested.emit())
-    _link(row, "画质与性能", func() -> void:
+    _graphics_entry = _link(row, "画质与性能", func() -> void:
         if _graphics_panel != null:
             _graphics_panel.open_panel())
+    GraphicsPanel.Keyboard.enable(_graphics_entry)
+    _mute_entry = MasterMute.add_to(_root,_graphics_entry)
+    # Preserve the established first Tab and audio switch, then offer content
+    # browsing without forcing players to reach for the mouse.
+    GraphicsPanel.Keyboard.enable(content_entry)
+    _mute_entry.focus_next=_mute_entry.get_path_to(content_entry)
+    content_entry.focus_previous=content_entry.get_path_to(_mute_entry)
+    content_entry.focus_next=content_entry.get_path_to(_graphics_entry)
+    _graphics_entry.focus_previous=_graphics_entry.get_path_to(content_entry)
     _link(row, "退出", func() -> void: quit_requested.emit())
 
 
@@ -485,7 +516,8 @@ func _build_footer() -> void:
     _hide_on_modal.append(_tip_label)
     var timer := Timer.new()
     timer.wait_time = 7.5
-    timer.autostart = true
+    timer.autostart = not GameState.ui_reduced_motion
+    _tip_timer = timer
     timer.timeout.connect(_next_tip)
     add_child(timer)
 
@@ -524,9 +556,35 @@ func _step_select(which: int, step: int) -> void:
     _refresh_loadout()
 
 
+func _input(event: InputEvent) -> void:
+    if not GraphicsPanel.Keyboard.is_navigation_tab(event):
+        return
+    if not visible or _graphics_panel == null or _graphics_panel.visible:
+        return
+    if (_tdm_panel != null and _tdm_panel.visible) or (_help_panel != null and _help_panel.visible) or (_loadout_panel != null and _loadout_panel.visible) or (_ach_panel != null and _ach_panel.visible):
+        return
+    GraphicsPanel.Keyboard.start_from_tab(_graphics_entry)
+
+
 func _refresh_select() -> void:
     if _sel_values.size() < 4:
         return
+    var id := GameState.mission
+    var ops := Scenarios.menu_ops(id)
+    if not ops.has(GameState.op) and not ops.is_empty():
+        GameState.op = ops[0]
+    _refresh_replay()
+    var today := Time.get_date_string_from_system()
+    var best := String(GameState.best_scores.get(today, ""))
+    _daily_btn.disabled = not Missions.allows_daily(id)
+    _daily_btn.tooltip_text = "每日挑战 · %s　·　固定种子" % today
+    if _daily_btn.disabled:
+        _daily_btn.text = "每日挑战 · 暂不可用"
+        _daily_btn.tooltip_text = "封存行动试运行期间不计每日成绩"
+    elif not Missions.runtime_scene(id).is_empty():
+        _daily_btn.text = "每日挑战 · 独立记录"
+    else:
+        _daily_btn.text = "每日挑战" + ("　·　今日最佳 %s" % best if best != "" else "")
     _sel_values[0].text = Missions.name_of(GameState.mission)
     _sel_values[1].text = Scenarios.op_display(GameState.mission, GameState.op)
     _sel_values[2].text = GameState.diff_name()
@@ -540,16 +598,20 @@ func _sync_cards() -> void:
     for c in _hide_on_modal:
         if c != null:
             (c as Control).visible = not modal
+    if _mute_entry:
+        _mute_entry.visible = not modal and (_graphics_panel == null or not _graphics_panel.visible) \
+            and (_tdm_panel == null or not _tdm_panel.visible)
 
 
 func _next_tip() -> void:
-    if _tip_label == null or not is_instance_valid(_tip_label):
+    if GameState.ui_reduced_motion or _tip_label == null or not is_instance_valid(_tip_label):
         return
     _tip_idx = (_tip_idx + 1) % TIPS.size()
     var tw := create_tween()
     tw.tween_property(_tip_label, "modulate:a", 0.0, 0.25)
     tw.tween_callback(func() -> void: _tip_label.text = String(TIPS[_tip_idx]))
     tw.tween_property(_tip_label, "modulate:a", 1.0, 0.35)
+    Motion.track(self, tw)
 
 
 # ============================================================

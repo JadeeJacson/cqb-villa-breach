@@ -14,6 +14,7 @@ extends RefCounted
 ## 素材层在这里只负责"这个洞口长什么样"。
 
 const M = preload("res://scripts/props/props_mat.gd")
+const LotusFinish := preload("res://scripts/props/lotus_jar_finish.gd")
 const G = preload("res://scripts/props/props_geo.gd")
 const PlantFxScript = preload("res://scripts/props/prop_plant_fx.gd")
 
@@ -280,38 +281,20 @@ static func lotus_jar(opts: Dictionary) -> Node3D:
     prof.append(Vector2(0.33, 0.80))
     prof.append(Vector2(0.325, 0.83))
     prof.append(Vector2(0.29, 0.80))
-    root.add_child(G.lathe(prof, 20, glaze))
+    # Close the previously open lip with a simplified cavity extending well
+    # below the water. Retain the entire original outer profile. The shared
+    # lathe defaults are historical: only this vessel opts into clockwise
+    # front faces, balanced corners and a single exact revolution.
+    prof.append(Vector2(0.205, 0.065))
+    prof.append(Vector2(0.0, 0.065))
+    var vessel := G.lathe(prof, 20, glaze, Vector3.ZERO, 1.0, true, true)
+    vessel.name = "GlazedLotusVessel"
+    root.add_child(vessel)
     # 水面：低一点、暗一点、粗糙给满 —— 缸里看的是反光不是波纹
     var water := G.node(G.mesh_cyl(0.285, 0.012, 18), M.surface("glass", {
         "tint": Color(0.10, 0.18, 0.20), "clarity": 0.30}), Vector3(0, 0.74, 0))
     root.add_child(water)
-    var leaf_mat := M.surface("leaf", {"kind": "broad", "color": LEAF_GREEN,
-        "seed": seed + 5})
-    for i in 3:
-        var a := float(i) / 3.0 * TAU + 0.6
-        var pad := G.node(G.curved_quad(0.26, 0.26, 0.30, 0.10, 5), leaf_mat,
-            Vector3(cos(a) * 0.13, 0.762 + float(i) * 0.004, sin(a) * 0.13))
-        pad.rotation.x = -PI * 0.5
-        pad.rotation.z = a
-        root.add_child(pad)
-    # 一朵荷花：三圈花瓣朝上张开
-    var flower := Node3D.new()
-    flower.position = Vector3(-0.10, 0.80, -0.09)
-    root.add_child(flower)
-    var petal_mat := M.surface("leaf", {"kind": "broad",
-        "color": Color(0.88, 0.62, 0.68), "seed": seed + 6})
-    for ring in 2:
-        for i in 5:
-            var a2 := float(i) / 5.0 * TAU + float(ring) * 0.63
-            var petal := G.node(G.curved_quad(0.075, 0.13, 0.35, 0.16, 4), petal_mat,
-                Vector3(cos(a2) * (0.035 + float(ring) * 0.03), 0.03 + float(ring) * 0.035,
-                    sin(a2) * (0.035 + float(ring) * 0.03)))
-            petal.rotation.y = -a2
-            petal.rotation.x = -0.95 + float(ring) * 0.45
-            flower.add_child(petal)
-    flower.add_child(G.node(G.mesh_cyl(0.016, 0.030, 8),
-        M.surface("emissive", {"color": Color(0.90, 0.80, 0.30), "energy": 0.4}),
-        Vector3(0, 0.055, 0)))
+    LotusFinish.dress(root, seed)
     return root
 
 

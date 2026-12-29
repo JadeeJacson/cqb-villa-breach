@@ -60,6 +60,7 @@ var _yaw := 0.0
 var _pitch := 0.0
 var _recoil_pitch := 0.0
 var _recoil_yaw := 0.0
+var long_gun_clearance := 0.0
 var _lean := 0.0                 # -1 左 .. +1 右
 var _crouch_amt := 0.0           # 0 站 .. 1 蹲
 var _crouch_latched := false     # 切换模式下的蹲伏锁
@@ -555,7 +556,10 @@ static func _body_of(node: Object) -> Vector3:
 
 
 func _door_aimed() -> Door:
-    var hit := _interact_ray()
+    return _door_from_hit(_interact_ray())
+
+
+func _door_from_hit(hit: Dictionary) -> Door:
     if hit.is_empty():
         return null
     var collider: Object = hit.collider
@@ -739,7 +743,10 @@ func _interact_ray() -> Dictionary:
 
 ## 可交互家具（抽屉/柜门）：与门同一条交互射线命中层 1——识别标记见 interactive_prop.gd
 func _interactive_aimed() -> Variant:
-    var hit := _interact_ray()
+    return _prop_from_hit(_interact_ray())
+
+
+func _prop_from_hit(hit: Dictionary) -> Variant:
     if hit.is_empty():
         return null
     var c: Object = hit.collider
@@ -761,6 +768,7 @@ func grant_stash_ammo(mags_n: int = 1) -> void:
 
 ## 交互提示文本（HUD 直接用）
 func _update_interact_text() -> void:
+    long_gun_clearance = 0.0
     if _low_peek:
         _set_prompt("", "", "低姿门缝观察", ["松开 C 或按 F 起身"])
         return
@@ -783,7 +791,11 @@ func _update_interact_text() -> void:
         _set_prompt("按住", "F", "救起 %s" % fallen.call_sign,
             ["他还在流血，剩 %ds" % int(ceil(fallen.bleed_left))])
         return
-    var door := _door_aimed()
+    # One query from the current (including lean) eye position for both prompts and the viewmodel.
+    var hit := _interact_ray()
+    if not hit.is_empty() and hit.collider is CollisionObject3D and (hit.collider.collision_layer & 5) != 0:
+        long_gun_clearance = 1.0 - smoothstep(.31,.84,cam.global_position.distance_to(hit.position))
+    var door := _door_from_hit(hit)
     if door != null:
         if door.locked:
             _set_prompt("", "", "锁着的门", ["V 多踹几脚会开", "霰弹打门锁一发即开"])
@@ -799,7 +811,7 @@ func _update_interact_text() -> void:
     if breaker != null:
         _set_prompt("点按", "F", "拉闸断电" if breaker.powered else "合闸送电", ["总配电箱"])
         return
-    var furniture: Variant = _interactive_aimed()
+    var furniture: Variant = _prop_from_hit(hit)
     if furniture != null:
         # 家具自己的提示里已经写了键（"按 F 收好"）；没写的（"开门"/"门锁着"）交互键一样是 F。
         var verb: String = furniture.prompt()
@@ -1020,7 +1032,8 @@ func _physics_process(delta: float) -> void:
     _recoil_yaw = lerpf(_recoil_yaw, 0.0, decay)
 
     # 应用相机
-    rig.position.y = _eye_y + _bob_offset
+    # Only attenuate the cosmetic walk offset: retain authored posture, step timing and style.
+    rig.position.y = _eye_y + _bob_offset * (0.5 * GameState.walk_camera_bob)
     rig.position.x = _lean * LEAN_OFFSET
     rotation.y = _yaw + _recoil_yaw
     cam.rotation.x = clampf(_pitch + _recoil_pitch, -1.45, 1.45)

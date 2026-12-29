@@ -33,10 +33,20 @@ static func bulb_node(r: float, kelvin: float, on: bool, with_light: bool,
         energy: float, light_range: float) -> Dictionary:
     var root := Node3D.new()
     root.name = "Bulb"
-    var env_mat := (M.surface("bulb", {"on": on, "glow": Tex.kelvin_to_rgb(kelvin)}) \
+    # Switchable glass retains its emissive capability even when constructed cold.
+    var env_mat := (M.surface("bulb", {"on": true, "glow": Tex.kelvin_to_rgb(kelvin)}) \
         as StandardMaterial3D).duplicate() as StandardMaterial3D
-    var fil_mat := (M.surface("filament", {"color": Tex.kelvin_to_rgb(kelvin), "energy": 6.0}) \
-        as StandardMaterial3D).duplicate() as StandardMaterial3D
+    if not on:
+        env_mat.emission_energy_multiplier = 0.0
+    # An unshaded material copy drops its hidden emission properties in Godot 4.7.
+    # Give this switchable wire its own lit surface, with separate cold metal and hot emission.
+    var fil_mat := StandardMaterial3D.new()
+    fil_mat.albedo_color = Color(0.12, 0.085, 0.055)
+    fil_mat.metallic = 0.6
+    fil_mat.roughness = 0.48
+    fil_mat.emission_enabled = true
+    fil_mat.emission = Tex.kelvin_to_rgb(kelvin)
+    fil_mat.emission_energy_multiplier = 6.0 if on else 0.0
 
     # 玻璃壳：从螺口颈往上鼓出一个 A 形
     var glass := PackedVector2Array()
@@ -48,7 +58,7 @@ static func bulb_node(r: float, kelvin: float, on: bool, with_light: bool,
     glass.append(Vector2(0.0300 * s, 0.084 * s))
     glass.append(Vector2(0.0170 * s, 0.098 * s))
     glass.append(Vector2(0.0000 * s, 0.102 * s))
-    var envelope := G.lathe(glass, 11, env_mat, Vector3(0, 0.0185 * s, 0))
+    var envelope := G.lathe(glass, 11, env_mat, Vector3.ZERO, 1.0, true, true)
 
     # 螺口：黄铜车削 + 4 圈螺纹
     var base := PackedVector2Array()
@@ -58,7 +68,7 @@ static func bulb_node(r: float, kelvin: float, on: bool, with_light: bool,
     base.append(Vector2(0.0125 * s, 0.020 * s))
     base.append(Vector2(0.0100 * s, 0.022 * s))
     base.append(Vector2(0.0, 0.0235 * s))
-    root.add_child(G.lathe(base, 10, M.surface("metal", {"color": BRASS, "seed": 71})))
+    root.add_child(G.lathe(base, 10, M.surface("metal", {"color": BRASS, "seed": 71}), Vector3.ZERO, 1.0, true, true))
     for i in 3:
         var th := G.mesh_torus(0.0123 * s, 0.0013 * s, 7)
         root.add_child(G.node(th, M.surface("metal", {"color": BRASS, "seed": 72}),
@@ -132,10 +142,11 @@ static func bulb_bare(opts: Dictionary) -> Node3D:
     socket.append(Vector2(0.017, 0.040))
     socket.append(Vector2(0.0, 0.042))
     root.add_child(G.lathe(socket, 12, M.surface("ceramic", {"color": PORCELAIN, "seed": 81}),
-        Vector3(0, -drop - 0.042, 0)))
+        Vector3(0, -drop - 0.042, 0), 1.0, true, true))
     var b := bulb_node(0.033, kelvin, on, true, float(opts.get("energy", 1.35)),
         float(opts.get("range", 5.4)))
-    b["node"].position = Vector3(0, -drop - 0.040, 0)
+    b["node"].rotation.x = PI
+    b["node"].position = Vector3(0, -drop - 0.042 + 0.016, 0)
     root.add_child(b["node"])
     return root
 
@@ -202,8 +213,8 @@ static func lamp_pendant(opts: Dictionary) -> Node3D:
     canopy.append(Vector2(0.055, -0.028))
     canopy.append(Vector2(0.062, -0.006))
     canopy.append(Vector2(0.0, 0.0))
-    root.add_child(G.lathe(G.lathe_shift(canopy), 14,
-        M.surface("metal", {"color": BRASS, "seed": 101})))
+    root.add_child(G.lathe(canopy, 14,
+        M.surface("metal", {"color": BRASS, "seed": 101}), Vector3.ZERO, 1.0, true, true))
     root.add_child(G.sweep(PackedVector3Array([Vector3(0, -0.02, 0),
         Vector3(0.006, -drop * 0.55, 0.003), Vector3(0, -drop, 0)]), 0.0042,
         M.surface("fabric", {"color": Color(0.30, 0.26, 0.20), "seed": 102, "thread": 22}),
@@ -216,10 +227,11 @@ static func lamp_pendant(opts: Dictionary) -> Node3D:
     socket.append(Vector2(0.020, 0.052))
     socket.append(Vector2(0.0, 0.054))
     root.add_child(G.lathe(socket, 14, M.surface("metal", {"color": BRASS, "seed": 103}),
-        Vector3(0, -drop - 0.054, 0)))
+        Vector3(0, -drop - 0.054, 0), 1.0, true, true))
     var b := bulb_node(0.030, kelvin, on, true, float(opts.get("energy", 1.15)),
         float(opts.get("range", 5.0)))
-    b["node"].position = Vector3(0, -drop - 0.052, 0)
+    b["node"].rotation.x = PI
+    b["node"].position = Vector3(0, -drop - 0.054 + 0.015, 0)
     root.add_child(b["node"])
     # 玻璃球罩（开口的，能看见里面的灯丝）
     var globe_mat := (M.surface("glass", {"tint": Color(0.88, 0.90, 0.86), "clarity": 0.14}) \

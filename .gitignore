@@ -38,6 +38,34 @@ assets/**/*.png
 assets/**/*.jpg
 assets/**/*.png.import
 assets/**/*.jpg.import
+# Original print atlas (not an extracted glTF cache); the game loads it directly.
+!assets/environment/mall_reset/cafe/seasonal_menu_atlas.png
+!assets/environment/mall_reset/cafe/seasonal_menu_atlas.png.import
+# Authored neutral PBR textures, not glTF importer sidecars.
+!assets/characters/v2/neutral_detail/neutral_skin_normal.png
+!assets/characters/v2/neutral_detail/neutral_skin_normal.png.import
+!assets/characters/v2/neutral_detail/neutral_skin_mr.png
+!assets/characters/v2/neutral_detail/neutral_skin_mr.png.import
 *.translation
 docs/qa/**/*.uid
 docs/qa/**/*.import
+# Authored villa rug maps: loaded directly by the shared living-wing material.
+!assets/environment/villa_textile_finish/living_rug_*.jpg
+!assets/environment/villa_textile_finish/living_rug_*.jpg.import
+# Original honed furniture slab, baked by tools/art/build_villa_stone_finish.py.
+!assets/environment/villa_honed_stone/slab_albedo.jpg
+!assets/environment/villa_honed_stone/slab_albedo.jpg.import
+!assets/environment/villa_honed_stone/slab_roughness.png
+!assets/environment/villa_honed_stone/slab_roughness.png.import
+# Original neutral face material images (not extracted glTF sidecars).
+!assets/characters/v2/neutral_detail/neutral_brow_fibres.png
+!assets/characters/v2/neutral_detail/neutral_brow_fibres.png.import
+!assets/characters/v2/neutral_detail/neutral_iris_color.png
+!assets/characters/v2/neutral_detail/neutral_iris_color.png.import
+!assets/characters/v2/neutral_detail/neutral_sclera_color.png
+!assets/characters/v2/neutral_detail/neutral_sclera_color.png.import
+# Original dining-set glaze artwork, not extracted third-party sidecars.
+!assets/environment/villa_tableware/shoreline_glaze.png
+!assets/environment/villa_tableware/shoreline_glaze.png.import
+!assets/environment/villa_tableware/shoreline_roughness.png
+!assets/environment/villa_tableware/shoreline_roughness.png.import

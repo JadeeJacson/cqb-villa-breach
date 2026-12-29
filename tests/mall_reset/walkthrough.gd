@@ -10,14 +10,18 @@ func check(ok: bool,label: String) -> void:
     if ok:passed+=1;print("PASS ",label)
     else:failed+=1;push_error("FAIL "+label)
 func _ready() -> void:
-    GameState.with_buddy = false
+    var squad := "--buddy" in OS.get_cmdline_user_args()
+    var book_first := "--book-first" in OS.get_cmdline_user_args()
+    GameState.with_buddy = squad
     runtime = Runtime.new()
     runtime.spawn_hostiles = false
-    runtime.with_buddy = false
+    runtime.with_buddy = squad
     add_child(runtime)
     await runtime.built
     check(runtime.nav_ready,"final dressed world builds")
     if not runtime.nav_ready:AudioManager.request_quit(1);return
+    check(is_instance_valid(runtime.buddy)==squad,"selected squad size")
+    check(not runtime.can_extract(runtime.exit_point),"empty hands at the exit do not finish")
     for door: Door in runtime.doors.values():door.swing_open()
     for i in 120:await get_tree().physics_frame
     var finishes := 0
@@ -34,7 +38,9 @@ func _ready() -> void:
     var plan: Control = runtime.interface.floorplan
     check(not plan.objectives()[0].done and not plan.objectives()[1].done,"evidence markers initially outstanding")
     check(not plan.objectives()[2].done,"exit marker initially locked")
-    for index in 2:
+    var sequence := [1,0] if book_first else [0,1]
+    for step in 2:
+        var index: int = sequence[step]
         var id: String = "mall.a.office" if index==0 else "mall.a.evidence"
         var goal: Vector3 = runtime.anchor(id)+Vector3(0,0,1.1)
         var reached := await walk_to(goal)
@@ -48,10 +54,12 @@ func _ready() -> void:
         check(runtime.player._evidence_aimed()==evidence,"actual first-person ray targets "+id)
         runtime.player._on_interact_pressed()
         for i in 3:await get_tree().physics_frame
-        check(runtime.collected==index+1,"actual Player F interaction collects "+id)
+        check(runtime.collected==step+1,"actual Player F interaction collects "+id)
         check(plan.objectives()[index].done,"floorplan marks collected objective "+id)
     if runtime.collected==2:
         check(plan.objectives()[2].done,"real evidence collection unlocks exit marker")
+        check(not runtime.can_extract(runtime.player.position),"must physically return to plaza")
+        check("1F" in runtime.hud.text,"guide directs player to the exit floor")
         var reached := await walk_to(runtime.anchor("mall.a.exit"))
         check(reached,"continuous Player movement returns to south plaza")
         for i in 5:await get_tree().physics_frame

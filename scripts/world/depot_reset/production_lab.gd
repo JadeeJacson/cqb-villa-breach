@@ -31,13 +31,16 @@ func _ready() -> void:
     display.position = Vector2(18,18)
     display.add_theme_font_size_override("font_size",18)
     canvas.add_child(display)
-    display.text = "DEPOT RESET — UNACCEPTED REAL-ACTOR LAB / building"
+    display.text = "北仓 · 正在布置封存行动"
     var game_state := get_node("/root/GameState")
     game_state.mission = 1
     game_state.op = 0
     game_state.select_daily(false)
     if game_flow:
+        seed_value = game_state.pending_seed
         game_state.prepare_bot_profile()
+    else:
+        game_state.with_buddy = true
     for arg in OS.get_cmdline_user_args():
         if arg.begins_with("--depot-seed="):
             seed_value = int(arg.split("=")[1])
@@ -65,10 +68,11 @@ func _ready() -> void:
     add_child(player)
     if not _check_weapon_startup():
         return
-    var buddy = buddy_script.new()
-    buddy.position = Builder.BUDDY_ENTRY
-    add_child(buddy)
-    if not _check_actor_startup(total+hostage_count+1):
+    if game_state.with_buddy:
+        var buddy = buddy_script.new()
+        buddy.position = Builder.BUDDY_ENTRY
+        add_child(buddy)
+    if not _check_actor_startup(total+hostage_count+int(game_state.with_buddy)):
         return
     var bus := get_node("/root/EventBus")
     bus.enemy_died.connect(_enemy_handled)

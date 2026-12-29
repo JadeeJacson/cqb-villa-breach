@@ -1,0 +1,275 @@
+{
+  "source_ref": "15937ebe812e6114ce8e58dc838ddf09bb1fe994",
+  "scope": "Independent ordinary character/empty hands skin art. No production character or gameplay.",
+  "renderer_probe": {
+    "display": "not configured",
+    "drm_device": "not present",
+    "vulkan_icd": "not present",
+    "dummy_xorg": "failed to establish local listening sockets",
+    "result": "No native render evidence; use Blender CPU for fixed visual comparisons."
+  },
+  "render": {
+    "blender": "4.3.2",
+    "renderer": "Cycles CPU",
+    "samples": 48,
+    "seed": 12,
+    "body_resolution": [
+      640,
+      640
+    ],
+    "arms_resolution": [
+      640,
+      360
+    ],
+    "lighting": [
+      "soft",
+      "grazing"
+    ],
+    "pose": [
+      "Idle 35%",
+      "OpenHandsLift 50%"
+    ],
+    "images": 20
+  },
+  "trials": {
+    "body": {
+      "subtle": {
+        "source_sha256": "cd43caec6c0d201631105e533b0972a1e3c8cd5338ffa8735d93fa76961918f0",
+        "output_sha256": "43de7ba017ac16f879a9eb087d687dd1698745bcf31671eb064bd0017fddbba8",
+        "profile": "subtle",
+        "source_bytes": 12537928,
+        "output_bytes": 13004380,
+        "original_binary_prefix_bytes": 12471856,
+        "normal_texture_bytes": 327206,
+        "roughness_texture_bytes": 138859,
+        "map_size": [
+          512,
+          512
+        ],
+        "seed": 67231,
+        "geometry_animations_original": true,
+        "roughness_min": 0.4209840015078847,
+        "roughness_max": 0.536301560416721,
+        "roughness_average": 0.479150493359093,
+        "normal_xy_amplitude": 0.12388507316859042,
+        "cpu_render_rgb_rms_8bit": {
+          "soft": 0.486,
+          "grazing": 0.8299
+        },
+        "render_sha256": {
+          "soft": "c11275565fe7814139ef9799d8bcf75d5ee88049676a4fe65ea643b4323fb1c0",
+          "grazing": "23ce3dd140e10877b3a5f89b1e26ffdfcc59d2df3c7a3b2c8e7d3f6275883d69"
+        }
+      },
+      "medium": {
+        "source_sha256": "cd43caec6c0d201631105e533b0972a1e3c8cd5338ffa8735d93fa76961918f0",
+        "output_sha256": "0f73c3856e6544175701d9ecc1f0b4ded6d522a37b091b47076b0371f94b5b61",
+        "profile": "medium",
+        "source_bytes": 12537928,
+        "output_bytes": 13146500,
+        "original_binary_prefix_bytes": 12471856,
+        "normal_texture_bytes": 467853,
+        "roughness_texture_bytes": 140330,
+        "map_size": [
+          512,
+          512
+        ],
+        "seed": 67231,
+        "geometry_animations_original": true,
+        "roughness_min": 0.38,
+        "roughness_max": 0.5855172348170505,
+        "roughness_average": 0.47795006491042547,
+        "normal_xy_amplitude": 0.31537042121696773,
+        "cpu_render_rgb_rms_8bit": {
+          "soft": 1.0495,
+          "grazing": 1.9077
+        },
+        "render_sha256": {
+          "soft": "a93659f79f93b98bf16557d4d6a7a09917b744908bbb2a24f9d96a63502f94be",
+          "grazing": "ff030014a2ee25ef0f898c21400f9f5dbe828608d4f4a25b734194691ce821de"
+        }
+      },
+      "fine": {
+        "source_sha256": "cd43caec6c0d201631105e533b0972a1e3c8cd5338ffa8735d93fa76961918f0",
+        "output_sha256": "4afeeceda73b5b07469f385dc4ab18375a02e71a0b0786267bea59ce01e46469",
+        "profile": "fine",
+        "source_bytes": 12537928,
+        "output_bytes": 14163308,
+        "original_binary_prefix_bytes": 12471856,
+        "normal_texture_bytes": 1072471,
+        "roughness_texture_bytes": 552524,
+        "map_size": [
+          1024,
+          1024
+        ],
+        "seed": 67231,
+        "geometry_animations_original": true,
+        "roughness_min": 0.4388319934365761,
+        "roughness_max": 0.5345986900689346,
+        "roughness_average": 0.48979618667581737,
+        "normal_xy_amplitude": 0.07604981621888389,
+        "cpu_render_rgb_rms_8bit": {
+          "soft": 0.3185,
+          "grazing": 0.5529
+        },
+        "render_sha256": {
+          "soft": "1532a833bf461a12ede5da34375f6e02943d6a7ba116984fb01872a5b1780b69",
+          "grazing": "ea0ffd882956a7a43bea8f86360f91b9ee85095d967edebdc2e35d537494463b"
+        }
+      },
+      "fine_compact": {
+        "source_sha256": "cd43caec6c0d201631105e533b0972a1e3c8cd5338ffa8735d93fa76961918f0",
+        "output_sha256": "25679bb1a4b0ba12500ee7ab00ba9523164bce50dafcc982c6ec35257ee37971",
+        "profile": "fine_compact",
+        "source_bytes": 12537928,
+        "output_bytes": 12946848,
+        "original_binary_prefix_bytes": 12471856,
+        "normal_texture_bytes": 268554,
+        "roughness_texture_bytes": 139977,
+        "map_size": [
+          512,
+          512
+        ],
+        "seed": 67231,
+        "geometry_animations_original": true,
+        "roughness_min": 0.44692226041646504,
+        "roughness_max": 0.5315506430467045,
+        "roughness_average": 0.48996776328049674,
+        "normal_xy_amplitude": 0.07196077321382369,
+        "cpu_render_rgb_rms_8bit": {
+          "soft": 0.3274,
+          "grazing": 0.5792
+        },
+        "render_sha256": {
+          "soft": "672f75e2783ac7334ce78a2806c258f4e915a694380cbfacba13ddf5c1e89a70",
+          "grazing": "e4fcd2bf4f80f5eb2a8ab5928852ba06383f2c5618ac0e127aba64baf299ec3a"
+        }
+      }
+    },
+    "arms": {
+      "subtle": {
+        "source_sha256": "307c7c4a00bf1f1efa1693e15d2ad5ee6fd0c678691459cf4a10be248bc4646e",
+        "output_sha256": "ad302732f11e2e930803ac4b3116a6b175534046b351b92c2f813e8b10cbc066",
+        "profile": "subtle",
+        "source_bytes": 5148484,
+        "output_bytes": 5614932,
+        "original_binary_prefix_bytes": 5112672,
+        "normal_texture_bytes": 327206,
+        "roughness_texture_bytes": 138859,
+        "map_size": [
+          512,
+          512
+        ],
+        "seed": 67231,
+        "geometry_animations_original": true,
+        "roughness_min": 0.4209840015078847,
+        "roughness_max": 0.536301560416721,
+        "roughness_average": 0.479150493359093,
+        "normal_xy_amplitude": 0.12388507316859042,
+        "cpu_render_rgb_rms_8bit": {
+          "soft": 0.5838,
+          "grazing": 0.7252
+        },
+        "render_sha256": {
+          "soft": "3adbc111d8dcef88e705e3fc7bb99426f159058127495b45c49bfa59e3b34f73",
+          "grazing": "ee555ab67d2c864526ced0fd58cb8b3e0b0536a3c584b578af191d1ee1f707b9"
+        }
+      },
+      "medium": {
+        "source_sha256": "307c7c4a00bf1f1efa1693e15d2ad5ee6fd0c678691459cf4a10be248bc4646e",
+        "output_sha256": "12cb99cab9980b53898abc3128db0efc4fdfbd8ab83abad57f19cccb9f60c129",
+        "profile": "medium",
+        "source_bytes": 5148484,
+        "output_bytes": 5757052,
+        "original_binary_prefix_bytes": 5112672,
+        "normal_texture_bytes": 467853,
+        "roughness_texture_bytes": 140330,
+        "map_size": [
+          512,
+          512
+        ],
+        "seed": 67231,
+        "geometry_animations_original": true,
+        "roughness_min": 0.38,
+        "roughness_max": 0.5855172348170505,
+        "roughness_average": 0.47795006491042547,
+        "normal_xy_amplitude": 0.31537042121696773,
+        "cpu_render_rgb_rms_8bit": {
+          "soft": 1.3023,
+          "grazing": 1.608
+        },
+        "render_sha256": {
+          "soft": "85cb0aa7a9e50786bb0d03a8ff90922f53bddbef8bc66e2780133f7ba0327d4c",
+          "grazing": "353dcd1fc7a260ec82e2233dd66ed901f06dc01c5f12a39db06f5e3ee2ecad8a"
+        }
+      },
+      "fine": {
+        "source_sha256": "307c7c4a00bf1f1efa1693e15d2ad5ee6fd0c678691459cf4a10be248bc4646e",
+        "output_sha256": "b49786fc2acb81b34dd96e62da15920bdb34a9a2d069065bea2635ef8df5c8d7",
+        "profile": "fine",
+        "source_bytes": 5148484,
+        "output_bytes": 6773860,
+        "original_binary_prefix_bytes": 5112672,
+        "normal_texture_bytes": 1072471,
+        "roughness_texture_bytes": 552524,
+        "map_size": [
+          1024,
+          1024
+        ],
+        "seed": 67231,
+        "geometry_animations_original": true,
+        "roughness_min": 0.4388319934365761,
+        "roughness_max": 0.5345986900689346,
+        "roughness_average": 0.48979618667581737,
+        "normal_xy_amplitude": 0.07604981621888389,
+        "cpu_render_rgb_rms_8bit": {
+          "soft": 0.3623,
+          "grazing": 0.4124
+        },
+        "render_sha256": {
+          "soft": "a9229801649772c0ccff5808234ab7f3cce5a678b0a5244b5573d6e693c114ee",
+          "grazing": "9cea136212e404388e646cb4cb9f990b344f86a7b2ffb3824d5eded196a3673c"
+        }
+      },
+      "fine_compact": {
+        "source_sha256": "307c7c4a00bf1f1efa1693e15d2ad5ee6fd0c678691459cf4a10be248bc4646e",
+        "output_sha256": "f581f5591438be53bdc3be4babbf9ab28b8bd2e6be0a49423f855d6c39fbc544",
+        "profile": "fine_compact",
+        "source_bytes": 5148484,
+        "output_bytes": 5557400,
+        "original_binary_prefix_bytes": 5112672,
+        "normal_texture_bytes": 268554,
+        "roughness_texture_bytes": 139977,
+        "map_size": [
+          512,
+          512
+        ],
+        "seed": 67231,
+        "geometry_animations_original": true,
+        "roughness_min": 0.44692226041646504,
+        "roughness_max": 0.5315506430467045,
+        "roughness_average": 0.48996776328049674,
+        "normal_xy_amplitude": 0.07196077321382369,
+        "cpu_render_rgb_rms_8bit": {
+          "soft": 0.3866,
+          "grazing": 0.4814
+        },
+        "render_sha256": {
+          "soft": "5e61a0ba2b1a21684652b79ac7c390cbde4311ebdc4881eb6df13608ea2a916a",
+          "grazing": "00586d4bfad21a2ac5ad8c9590ba85d74eff554c76be546837c69bd77ea9e7ff"
+        }
+      }
+    }
+  },
+  "selection": "fine_compact only as an optional detail candidate. Medium creates uneven blotchy/specular look; subtle still broad variation; 1024 fine adds unnecessary bytes for similar selected views. Original remains default.",
+  "godot": {
+    "version": "4.7.2.stable.official.ed1daf0bf",
+    "final_contract_passed": 58,
+    "final_contract_total": 58,
+    "engine_errors": 0,
+    "engine_warnings": 0,
+    "scope": "isolated GLB import and fixed studio switching; not native rendering."
+  },
+  "determinism": "Selected body and arms independently rebuilt; final GLB bytes identical.",
+  "limitations": "Procedural microtexture, not captured real human skin. Fixed two poses and two light settings only. No native renderer, GPU timings, whole game, or production integration. Small visual difference is not proof of photorealism."
+}

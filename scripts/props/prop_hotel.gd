@@ -119,16 +119,28 @@ static func luggage_cart(opts: Dictionary) -> Node3D:
     var brass := M.surface("metal", {"color": BRASS, "seed": seed + 1})
     var carpet := M.surface("solid", {"color": Color(0.20, 0.18, 0.16), "rough": 0.9})
     root.add_child(G.node(G.mesh_box(Vector3(0.66, 0.05, 0.52)), carpet, Vector3(0, 0.20, 0)))
-    for sx in [-0.28, 0.28]:
-        for sz in [-0.21, 0.21]:
-            root.add_child(G.node(G.mesh_cyl(0.017, 1.02, 8), brass,
-                Vector3(sx, 0.72, sz)))
-            var wheel := G.node(G.mesh_cyl(0.055, 0.026, 10),
-                M.surface("solid", {"color": Color(0.12, 0.12, 0.13), "rough": 0.7}),
-                Vector3(sx, 0.06, sz), Vector3(0, 0, PI * 0.5))
-            root.add_child(wheel)
-    root.add_child(G.node(G.mesh_box(Vector3(0.66, 0.04, 0.52)), brass, Vector3(0, 1.24, 0)))
-    root.add_child(G.node(G.mesh_box(Vector3(0.70, 0.04, 0.06)), brass, Vector3(0, 1.30, 0.0)))
+    var hoop := preload("res://scripts/props/cart_brass_hoop.gd").mesh()
+    for z in [-0.21, 0.21]:
+        var rail := G.node(hoop, brass, Vector3(0, 0, z))
+        rail.name = "RearBrassHoop" if z < 0 else "FrontBrassHoop"
+        root.add_child(rail)
+    var crossbar := G.mesh_cyl(0.013, 0.42, 8)
+    crossbar.rings = 0
+    # The ends terminate inside the brass hoops; neither cap is exposed.
+    crossbar.cap_top = false
+    crossbar.cap_bottom = false
+    root.add_child(G.node(crossbar, brass, Vector3(0, 1.30, 0), Vector3(PI * 0.5, 0, 0)))
+    var tread := G.mesh_cyl(0.055, 0.026, 12)
+    tread.rings = 0
+    var rubber := M.surface("solid", {"color": Color(0.12, 0.12, 0.13), "rough": 0.7})
+    var fork := G.mesh_box(Vector3(0.013, 0.122, 0.030))
+    for x in [-0.28, 0.28]:
+        for z in [-0.21, 0.21]:
+            var wheel := G.node(tread, rubber, Vector3(x, 0.055, z), Vector3(0, 0, PI * 0.5))
+            wheel.name = "Caster"
+            root.add_child(wheel,true)
+            for side in [-1.0,1.0]:
+                root.add_child(G.node(fork, brass, Vector3(x + side * 0.019, 0.116, z)))
     # 捆带：两条从台面绕过去的深色带子
     for sz in [-0.16, 0.16]:
         root.add_child(G.node(G.mesh_box(Vector3(0.70, 0.03, 0.05)),
@@ -183,8 +195,8 @@ static func bathroom_sink(opts: Dictionary) -> Node3D:
         "uv": Vector3(2, 2, 1), "size": 128})
     var chrome := M.surface("metal", {"color": Color(0.72, 0.73, 0.76), "seed": seed + 3})
     root.add_child(G.node(G.mesh_box(Vector3(w, 0.72, 0.48)), tilem, Vector3(0, 0.36, 0)))
-    root.add_child(G.node(G.mesh_box(Vector3(w + 0.04, 0.045, 0.52)),
-        M.surface("marble", {"seed": seed + 4, "uv": Vector3(2, 2, 1)}), Vector3(0, 0.745, 0)))
+    root.add_child(G.node(G.mesh_box(Vector3(w + 0.04, 0.0475, 0.52)),
+        M.surface("marble", {"seed": seed + 4, "uv": Vector3(2, 2, 1)}), Vector3(0, 0.74375, 0)))
     # 柜门两扇 + 缝
     for sx in [-1.0, 1.0]:
         root.add_child(G.door_panel(w * 0.44, 0.56, 0.016, tilem, chrome,
@@ -199,20 +211,71 @@ static func bathroom_sink(opts: Dictionary) -> Node3D:
     outer.append(Vector2(0.170, 0.135))
     outer.append(Vector2(0.150, 0.10))
     outer.append(Vector2(0.0, 0.055))
-    root.add_child(G.lathe(outer, 18, cer, Vector3(0, 0.768, 0)))
-    # 龙头：立管 + 弯嘴 + 两个把手
-    root.add_child(G.node(G.mesh_cyl(0.018, 0.14, 10), chrome, Vector3(0, 0.84, -0.16)))
-    var spout := G.node(G.mesh_cyl(0.013, 0.10, 8), chrome, Vector3(0, 0.91, -0.11))
-    spout.rotation.x = PI * 0.5 - 0.35
+    # Keep the silhouette; clockwise front faces, no duplicate seam or axis quads.
+    outer.insert(outer.size() - 1, Vector2(0.022, 0.055))
+    var arc := PackedFloat32Array([0.0])
+    for i in range(1, outer.size()):
+        arc.append(arc[-1] + outer[i].distance_to(outer[i-1]))
+    var deck_y := 0.7675
+    var bowl := G.lathe(outer, 18, cer, Vector3(0, deck_y, 0), 1.0, true, true, arc)
+    bowl.name = "VesselBowl"
+    root.add_child(bowl)
+    var plug := G.node(G.mesh_cyl(0.017, 0.002, 12), chrome, Vector3(0, deck_y + 0.055, 0))
+    plug.name = "DrainStopper"
+    root.add_child(plug)
+    # Stand on the rear deck, not inside the basin. The outlet clears the rim.
+    var stem := G.node(G.mesh_cyl(0.015, 0.177, 8), chrome, Vector3(0, deck_y + 0.0885, -0.219))
+    stem.name = "MixerStem"
+    root.add_child(stem)
+    var spout := G.node(G.mesh_box(Vector3(0.027, 0.018, 0.121)), chrome,
+        Vector3(0, deck_y + 0.169, -0.161))
+    spout.name = "MixerSpout"
     root.add_child(spout)
-    for sx in [-0.055, 0.055]:
-        root.add_child(G.node(G.mesh_cyl(0.014, 0.03, 8), chrome,
-            Vector3(sx, 0.83, -0.16)))
-    # 一条挂在侧边的毛巾（curved_quad 会自己垂出褶）
-    root.add_child(G.node(G.curtain_mesh(0.24, 0.44, 4, 0.03, 8),
-        M.surface("fabric", {"color": TOWEL, "seed": seed + 5, "thread": 20, "size": 128}),
-        Vector3(w * 0.5 - 0.06, 0.52, 0.20)))
+    for sx in [-0.066, 0.066]:
+        root.add_child(G.node(G.mesh_cyl(0.016, 0.033, 8), chrome,
+            Vector3(sx, deck_y + 0.0165, -0.219)))
+    # A folded guest towel around a short side rail, not embedded in the cabinet.
+    var rail_x := w * 0.5 + 0.025
+    for z in [-0.115, 0.115]:
+        root.add_child(G.node(G.mesh_box(Vector3(0.027, 0.014, 0.014)), chrome,
+            Vector3(w * 0.5 + 0.013, 0.668, z)))
+    var bar := G.node(G.mesh_box(Vector3(0.010, 0.012, 0.244)), chrome,
+        Vector3(rail_x, 0.668, 0))
+    bar.name = "GuestRail"
+    root.add_child(bar)
+    var cloth := G.node(_guest_towel_mesh(), M.surface("fabric",
+        {"color": TOWEL, "seed": seed + 5, "thread": 20, "size": 128}), Vector3(rail_x, 0.668, 0))
+    cloth.name = "GuestTowel"
+    root.add_child(cloth)
     return root
+
+
+# Five longitudinal strips: inner hem, crown on the rail, longer outer hem.
+static func _guest_towel_mesh() -> ArrayMesh:
+    var st := SurfaceTool.new()
+    st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var line := PackedVector2Array([Vector2(-0.009,-0.155), Vector2(-0.007,0.003),
+        Vector2(-0.004,0.007), Vector2(0.004,0.007), Vector2(0.007,0.003), Vector2(0.010,-0.245)])
+    var distance := 0.0
+    for row in range(line.size()-1):
+        var next := distance + line[row].distance_to(line[row+1])
+        for col in 8:
+            var corners := PackedVector3Array()
+            var uvs := PackedVector2Array()
+            for ij: Vector2i in [Vector2i(col,row),Vector2i(col+1,row),Vector2i(col+1,row+1),Vector2i(col,row+1)]:
+                var u := ij.x / 8.0
+                var xy := line[ij.y]
+                var fold := clampf(-xy.y / 0.12, 0.0, 1.0) * sin(u * TAU * 2.0)
+                corners.append(Vector3(xy.x + fold * 0.003, xy.y + fold * 0.002, (u-0.5)*0.19))
+                uvs.append(Vector2(u,(distance if ij.y == row else next)/0.19))
+            for k in [0,2,1,0,3,2]:
+                st.set_uv(uvs[k])
+                st.add_vertex(corners[k])
+        distance = next
+    st.generate_normals()
+    st.generate_tangents()
+    st.index()
+    return st.commit()
 
 
 ## 马桶：水箱 + 座体（lathe 出 bowl 的鼓肚）+ 圈 + 盖 + 冲水按钮
@@ -263,37 +326,29 @@ static func bathtub(opts: Dictionary) -> Node3D:
     var h := 0.56
     var seed := int(opts.get("seed", 1121))
     var cer := M.surface("ceramic", {"color": PORCELAIN, "seed": seed + 1})
-    var t := 0.055
-    root.add_child(G.node(G.mesh_box(Vector3(w, h, t)), cer, Vector3(0, h * 0.5, -d * 0.5)))
-    for sx in [-1.0, 1.0]:
-        root.add_child(G.node(G.mesh_box(Vector3(t, h, d - t)), cer,
-            Vector3(sx * (w * 0.5 - t * 0.5), h * 0.5, t * 0.5)))
-    root.add_child(G.node(G.mesh_box(Vector3(w - t * 2.0, t, d - t * 2.0)), cer,
-        Vector3(0, 0.06, 0)))
-    # 缸沿：四圈压边的板，瓷砖缸沿没有它会像纸盒
-    for sx in [-1.0, 1.0]:
-        root.add_child(G.node(G.mesh_box(Vector3(0.075, 0.028, d + 0.05)), cer,
-            Vector3(sx * (w * 0.5 - 0.037), h + 0.012, 0)))
-    for sz in [-1.0, 1.0]:
-        root.add_child(G.node(G.mesh_box(Vector3(w + 0.05, 0.028, 0.075)), cer,
-            Vector3(0, h + 0.012, sz * (d * 0.5 - 0.037))))
-    # 龙头 + 手持花洒 + 软管
+    const Shell := preload("res://scripts/props/tub_shell.gd")
+    var shell := G.node(Shell.mesh(w,d,h), cer, Vector3.ZERO)
+    shell.name = "EnamelShell"
+    root.add_child(shell)
     var chrome := M.surface("metal", {"color": Color(0.72, 0.73, 0.76), "seed": seed + 2})
-    root.add_child(G.node(G.mesh_cyl(0.022, 0.30, 10), chrome,
-        Vector3(w * 0.5 - 0.10, h + 0.16, -d * 0.5 + 0.06)))
-    var spout := G.node(G.mesh_cyl(0.016, 0.16, 8), chrome,
-        Vector3(w * 0.5 - 0.10, h + 0.30, -d * 0.5 + 0.14))
-    spout.rotation.x = PI * 0.5 - 0.5
+    var x := w * 0.28
+    var z := -d * 0.5 + 0.040
+    # The mixer stands on the flat rear lip instead of hovering above the bath.
+    root.add_child(G.node(Shell.fixture_tube(0.020, 0.23), chrome, Vector3(x,h+.112,z)))
+    var spout := G.node(Shell.fixture_tube(0.015, 0.145), chrome, Vector3(x,h+.21,z+.065))
+    spout.rotation.x = PI * 0.5 + 0.19
     root.add_child(spout)
     root.add_child(G.sweep(PackedVector3Array([
-        Vector3(w * 0.5 - 0.06, h + 0.10, -d * 0.5 + 0.04),
-        Vector3(w * 0.5 + 0.02, h - 0.10, -d * 0.5 + 0.10),
-        Vector3(w * 0.5 - 0.02, h + 0.02, -d * 0.5 + 0.16)]),
-        0.009, chrome, Vector3.ZERO, false, 5))
-    # 搭在缸沿上的浴巾
-    root.add_child(G.node(G.curtain_mesh(0.44, 0.70, 5, 0.045, 8),
-        M.surface("fabric", {"color": TOWEL, "seed": seed + 3, "thread": 20, "size": 128}),
-        Vector3(-w * 0.28, h - 0.06, 0.02)))
+        Vector3(x+.012,h+.13,z),Vector3(x+.045,h+.025,z+.091),
+        Vector3(x+.036,h-.04,z+.13),Vector3(x+.005,h+.19,z+.125)]),
+        0.007, chrome, Vector3.ZERO, false, 5))
+    var drain := G.node(Shell.drain_face(),chrome,Vector3(x,.1053,0))
+    drain.name = "BathDrain"
+    root.add_child(drain)
+    var cloth := G.node(Shell.towel(w),
+        M.surface("fabric", {"color": TOWEL, "seed": seed + 3, "thread": 20, "size": 128}), Vector3.ZERO)
+    cloth.name = "BathLinen"
+    root.add_child(cloth)
     return root
 
 

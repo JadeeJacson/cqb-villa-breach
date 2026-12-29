@@ -26,6 +26,11 @@ parser.add_argument('--textures', required=True, type=Path)
 args = parser.parse_args(ARGS)
 ROOT = args.project.resolve()
 TEX = args.textures.resolve()
+sys.path.insert(0, str(ROOT / 'tools/art'))
+from villa_book_layout import blender_uv as bind_book_uv
+from villa_cushion_panels import blender_mesh as build_scatter_panels
+from villa_bentwood_uv import author_uv as bentwood_uv
+from villa_wood_rod_uv import author_uv as wood_rod_uv
 SPEC_PATH = ROOT / 'data/levels/villa_living_wing.json'
 SPEC = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
 OUT = ROOT / 'assets/environment/villa_living'
@@ -197,6 +202,35 @@ def uv_project(ob, metres):
             uv.data[i].uv = (co[axes[0]] / metres, co[axes[1]] / metres)
 
 
+# Each connected floor installation is laid as one continuous chart. Keep
+# the existing appearance of the living room, entry and upper gallery as
+# its phase reference; adjacent room pieces use those same origins.
+FLOOR_INSTALL_ORIGINS = {
+    'FloorLiving': (-4, 1), 'FloorDining': (-4, 1),
+    'FloorEntry': (-2, 6.5), 'FloorGallery': (-2, 6.5), 'FloorLower': (-2, 6.5),
+    'FloorUpperGallery': (3, -3.9), 'FloorUpper': (3, -3.9),
+}
+
+
+def floor_top_chart(ob, name, metres):
+    anchor_x, anchor_z = FLOOR_INSTALL_ORIGINS[name]
+    mesh = ob.data
+    uv = mesh.uv_layers.active.data
+    # Preserve the original side/bottom chart and loop normals. The actual
+    # top of this unbevelled slab is perfectly flat; smoothing its vertical
+    # side faces into that plane manufactures a lighting seam at every joint.
+    normals = [tuple(n.vector) for n in mesh.corner_normals]
+    for face in mesh.polygons:
+        if face.normal.z < .9999:
+            continue
+        for i in face.loop_indices:
+            co = mesh.vertices[mesh.loops[i].vertex_index].co + ob.location
+            uv[i].uv = ((co.x-anchor_x)/metres, (co.y+anchor_z)/metres)
+            normals[i] = (0, 0, 1)
+    mesh.normals_split_custom_set(normals)
+    mesh.update()
+
+
 def box(name, center, size, mat='VL_Walnut', bevel=.01, segments=3):
     bpy.ops.mesh.primitive_cube_add(size=1, location=point(center))
     ob = bpy.context.object
@@ -204,7 +238,10 @@ def box(name, center, size, mat='VL_Walnut', bevel=.01, segments=3):
     bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
     register(ob,name,mat)
     uv_project(ob,TILE.get(mat,1))
-    return finish(ob,min(bevel,min(size)*.45),segments)
+    ob = finish(ob,min(bevel,min(size)*.45),segments)
+    if CURRENT_NAME == 'surfaces' and name in FLOOR_INSTALL_ORIGINS and bevel == 0:
+        floor_top_chart(ob,name,TILE[mat])
+    return ob
 
 
 def rounded(name, center, size, mat, radius=.16, corners=8):
@@ -235,10 +272,12 @@ def rod(name,a,b,radius,mat='VL_BlackMetal',vertices=12):
     ob.rotation_mode='QUATERNION';ob.rotation_quaternion=(vb-va).to_track_quat('Z','Y')
     register(ob,name,mat)
     for poly in ob.data.polygons:poly.use_smooth=len(poly.vertices)==4
+    if mat == 'VL_Walnut' and CURRENT_NAME in {'armchair','dining_chair'} and name in {'SplayedLeg','ArmUpright','TaperedLeg','BackSupport'}:
+        wood_rod_uv(ob,a,b,radius,vertices)
     return ob
 
 
-def lathe(name,center,profile,mat,segments=32):
+def lathe(name,center,profile,mat,segments=32,arc_uv=False):
     vertices=[]
     for y,r in profile:
         for i in range(segments):
@@ -259,10 +298,33 @@ def lathe(name,center,profile,mat,segments=32):
     for poly in mesh.polygons:poly.use_smooth=len(poly.vertices)==4
     # Cylindrical metre UVs preserve believable wood/fabric scale.
     layer=mesh.uv_layers.new(name='UVMap')
+    profile_arc=[0.0]
+    if arc_uv:
+        for a,b in zip(profile,profile[1:]):
+            profile_arc.append(profile_arc[-1]+math.dist(a,b))
     for face in mesh.polygons:
+        sectors={v % segments for v in face.vertices}
+        # Only these textured lathe finishes need separate planar cap UVs
+        # and a split angular seam. Flat ceramics/metal keep their old contract.
+        textured=mat in {'VL_Walnut','VL_Stone','VL_FabricOat'}
+        cap=textured and len({v // segments for v in face.vertices})==1
+        seam=textured and 0 in sectors and segments-1 in sectors
+        tile=TILE.get(mat,1)
         for loop in face.loop_indices:
             i=mesh.loops[loop].vertex_index;ring=i//segments
-            layer.data[loop].uv=(i%segments/segments,profile[ring][0]/TILE.get(mat,1))
+            if arc_uv:
+                sector=i%segments
+                u=1.0 if sector==0 and segments-1 in sectors else sector/segments
+                # glTF flips V; keep turning marks continuous from rim over
+                # the outer wall, the rolled opening and the inner surface.
+                layer.data[loop].uv=(u,1-profile_arc[ring]/profile_arc[-1])
+            elif cap:
+                co=mesh.vertices[i].co
+                layer.data[loop].uv=(co.x/tile,co.y/tile)
+            else:
+                sector=i%segments
+                u=1.0 if seam and sector==0 else sector/segments
+                layer.data[loop].uv=(u,profile[ring][0]/tile)
     return ob
 
 
@@ -382,7 +444,10 @@ for i,x in enumerate([-.915,0,.915]):
     back=cushion('Back_%d'%i,[x,.71,.32],[.88,.47,.20],'VL_FabricOat')
     back.rotation_euler.x=math.radians(-9)
 for i,(x,z,mat,a) in enumerate([(-1.1,.07,'VL_FabricOlive',-11),(.98,.09,'VL_FabricRust',13)]):
-    pillow=cushion('Scatter_%d'%i,[x,.72,z],[.43,.43,.14],mat)
+    label='Scatter_%d'%i
+    pillow=bpy.data.objects.new(label,build_scatter_panels(label,i))
+    bpy.context.collection.objects.link(pillow);pillow.location=point((x,.72,z))
+    register(pillow,label,mat)
     pillow.rotation_euler.x=math.radians(-12);pillow.rotation_euler.y=math.radians(a)
 
 begin('armchair')
@@ -416,6 +481,7 @@ for iy in range(4):
 mesh=bpy.data.meshes.new('CurvedPlywood');mesh.from_pydata(vertices,[],faces);mesh.update()
 ob=bpy.data.objects.new('CurvedPlywood',mesh);bpy.context.collection.objects.link(ob);register(ob,'CurvedPlywood','VL_Walnut')
 uv_project(ob,1.3);activate(ob);mod=ob.modifiers.new('Plywood thickness','SOLIDIFY');mod.thickness=.012;bpy.ops.object.modifier_apply(modifier=mod.name);finish(ob,.004,2)
+bentwood_uv(ob)
 for x in [-.22,.22]:rod('BackSupport',[x,.45,.19],[x,.74,.25],.014,'VL_Walnut',12)
 
 begin('coffee_table')
@@ -446,7 +512,8 @@ def books(x,y,z,n=5):
     palette=['VL_Paper','VL_BookGreen','VL_BookOchre','VL_BookBlue']
     for i in range(n):
         w=.028+(i%3)*.012;h=.23+(i%4)*.026
-        box('Book_%02d'%i,[x+i*.044,y+h/2,z],[w,h,.17],palette[i%4],.002)
+        book=box('Book_%02d'%i,[x+i*.044,y+h/2,z],[w,h,.17],palette[i%4],.002)
+        bind_book_uv(book,i%4)
         box('SpineBand',[x+i*.044,y+h*.78,z-.087],[w*.7,.009,.003],'VL_Brass',0)
 
 begin('sideboard')
@@ -518,7 +585,7 @@ rod('ShadeSupport',[-.17,1.82,0],[.17,1.82,0],.0025,'VL_BlackMetal')
 begin('pendant_round')
 for x in [-.20,.20]:rod('Suspension',[x,3.18,0],[x,2.67,0],.0018,'VL_BlackMetal',8)
 lathe('CeilingRose',[0,3.15,0],[(0,.10),(.03,.10),(.045,.087)],'VL_BlackMetal',24)
-lathe('Shade',[0,2.51,0],[(0,.34),(.025,.35),(.23,.26),(.31,.095),(.32,.04),(.308,.037),(.302,.087),(.22,.249),(.025,.338),(0,.328),(0,.34)],'VL_Brass',48)
+lathe('Shade',[0,2.51,0],[(0,.34),(.025,.35),(.23,.26),(.31,.095),(.32,.04),(.308,.037),(.302,.087),(.22,.249),(.025,.338),(0,.328),(0,.34)],'VL_Brass',48,arc_uv=True)
 lathe('OpalDiffuser',[0,2.51,0],[(0,.31),(.015,.325),(.024,.31)],'VL_Practical',40)
 
 begin('pendant_linear')
@@ -560,19 +627,32 @@ def leaf(name,base,direction,length,width,mat):
     side=d.cross(Vector((0,1,0)))
     if side.length<.01:side=Vector((1,0,0))
     side.normalize();up=side.cross(d).normalized()
-    verts=[]
+    verts=[];uvs=[];rows=[]
     for i in range(9):
         t=i/8;mid=a+d*length*t+up*.032*math.sin(math.pi*t)
         spread=width*.5*(math.sin(math.pi*t)**.7)
-        for j in [-1,0,1]:
-            p=mid+side*j*spread-up*(abs(j)*.010*math.sin(math.pi*t))
-            verts.append(tuple(point(p)))
+        if i in (0,8):
+            # Each pointed end needs only one vertex, not three coincident
+            # vertices and the zero-area triangles they create.
+            rows.append([len(verts)]*3)
+            verts.append(tuple(point(mid)));uvs.append((.5,t))
+        else:
+            row=[]
+            for j in [-1,0,1]:
+                p=mid+side*j*spread-up*(abs(j)*.010*math.sin(math.pi*t))
+                row.append(len(verts));verts.append(tuple(point(p)));uvs.append((.5+.5*j,t))
+            rows.append(row)
     faces=[]
     for i in range(8):
-        k=i*3;faces.extend([(k,k+1,k+4,k+3),(k+1,k+2,k+5,k+4)])
+        lo,hi=rows[i],rows[i+1]
+        for face in [(lo[0],lo[1],hi[1],hi[0]),(lo[1],lo[2],hi[2],hi[1])]:
+            faces.append(tuple(dict.fromkeys(face))) # pointed ends become triangles
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
     ob=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(ob);register(ob,name,mat)
-    for p in mesh.polygons:p.use_smooth=True
+    layer=mesh.uv_layers.new(name='UVMap')
+    for p in mesh.polygons:
+        p.use_smooth=True
+        for loop in p.loop_indices:layer.data[loop].uv=uvs[mesh.loops[loop].vertex_index]
 
 begin('plant_large')
 lathe('Planter',[0,0,0],[(0,.245),(.025,.267),(.52,.318),(.58,.32),(.595,.309),(.578,.291),(.55,.294)],'VL_CeramicDark',40)
@@ -740,7 +820,7 @@ for family,mat in CATALOG.items():
     plane=bpy.context.object;plane.data.materials.append(mat)
     export('material_'+family,[plane],True)
     bpy.data.objects.remove(plane,do_unlink=True)
-source_paths=[SPEC_PATH,ROOT/'tools/art/build_villa_living.py',ROOT/'tools/art/prepare_villa_textures.py',ROOT/'tools/art/embed_gltf.py',ROOT/'data/art/villa_texture_sources.json']
+source_paths=[SPEC_PATH,ROOT/'tools/art/build_villa_living.py',ROOT/'tools/art/villa_book_layout.py',ROOT/'tools/art/villa_cushion_panels.py',ROOT/'tools/art/villa_bentwood_uv.py',ROOT/'tools/art/villa_wood_rod_uv.py',ROOT/'tools/art/prepare_villa_textures.py',ROOT/'tools/art/embed_gltf.py',ROOT/'data/art/villa_texture_sources.json']
 manifest={'version':1,'stage':SPEC['art_stage'],'units':'metre','runtime_up':'Y','runtime_north':'-Z',
  'blender_version':bpy.app.version_string,'generated_blend':'art_sources/villa_living.generated.blend',
  'binary_source_versioning':'not_yet_configured; generated source rebuildable; hand-edited files not overwritten',

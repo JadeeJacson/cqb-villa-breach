@@ -1,11 +1,50 @@
 extends RefCounted
+const GardenCanopy := preload("res://scripts/world/garden_canopy_breeze.gd")
+const CurtainBreeze := preload("res://scripts/world/curtain_breeze.gd")
 ## Furnished slice: imported reusable visuals, shared PBR resources and simplified
 ## static collision are distinct. Missing assets/materials fail, never box-fallback.
 const Definition = preload("res://scripts/world/level_definition.gd")
+const Gallery := preload("res://scripts/world/villa_gallery_finish.gd")
+const TideVessel := preload("res://scripts/world/villa_tide_vessel.gd")
 const Sample = preload("res://scripts/world/level_sample_builder.gd")
 const SPEC := "res://data/levels/villa_living_wing.json"
 const DIRECTORY := "res://assets/environment/villa_living/"
 const MANIFEST := DIRECTORY + "manifest.json"
+# Embedded source meshes are reused unchanged. Only these exact stone surfaces
+# are cut from a single slab; floors, stairs and garden stone retain their grout.
+const SLAB_SURFACES := [&"coffee_table__VL_Stone", &"side_table__VL_Stone", &"sideboard__VL_Stone"]
+const SLAB_MATERIAL := "res://assets/environment/villa_honed_stone/honed_slab.tres"
+const PLATE_GLAZE := "res://assets/environment/villa_tableware/shoreline_glaze.tres"
+# Only the authored lanceolate leaf charts use the finish; dining stems and
+# all other flat green surfaces retain their original materials.
+const LEAF_SURFACES := [
+    &"plant_large__VL_Leaf", &"plant_large__VL_LeafLight",
+    &"garden_tree__VL_Leaf", &"garden_tree__VL_LeafLight",
+    &"garden__VL_Leaf", &"garden__VL_LeafLight",
+    &"dining_props__VL_LeafLight",
+]
+const LEAF_FINISH := "res://assets/environment/villa_leaf_finish/veined_leaf_template.tres"
+const SPUN_BRASS := "res://assets/environment/villa_spun_brass/turned_brass.tres"
+const BOOK_FINISH := "res://assets/environment/villa_books/bindings.tres"
+# Only upright merged volumes have the four printed sleeve charts. Other
+# paper surfaces and horizontal coffee-table books keep their old finishes.
+const BOOK_PREFIXES := ["bookcase", "media_console", "sideboard"]
+const BOOK_BINDINGS := ["VL_Paper", "VL_BookGreen", "VL_BookOchre", "VL_BookBlue"]
+static func is_clothbound_book(node_name: String, binding: String) -> bool:
+    if binding not in BOOK_BINDINGS:
+        return false
+    for family in BOOK_PREFIXES:
+        if node_name==family+"__"+binding:
+            return true
+    return false
+
+# Only the two original scatter pillows on the living-room sofa wear these
+# covers. Armchairs and dining pads still share their old plain olive linen.
+const SCATTER_COVERS := {
+    &"sofa__VL_FabricOlive": ["VL_FabricOlive", "VL_FernLinen", "res://assets/environment/villa_cushions/olive_woven.jpg"],
+    &"sofa__VL_FabricRust": ["VL_FabricRust", "VL_LozengeLinen", "res://assets/environment/villa_cushions/rust_woven.jpg"],
+}
+
 const BOUNDS_TOLERANCE := .002
 
 static func _fail(message: String) -> Dictionary:
@@ -122,8 +161,66 @@ static func _materials(scenes: Dictionary, bindings: Dictionary) -> Dictionary:
         m.ao_texture = m.roughness_texture
         m.ao_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
         m.ao_light_affect = .35
+        if name == "VL_Rug" and not _rug_finish(m):
+            return _fail("incomplete_rug_finish")
         shared[name] = m
+    var slab := load(SLAB_MATERIAL) as StandardMaterial3D
+    if slab == null or slab.albedo_texture == null or slab.roughness_texture == null:
+        return _fail("incomplete_furniture_stone_finish")
+    shared[slab.resource_name] = slab
+    var glaze := load(PLATE_GLAZE) as StandardMaterial3D
+    if glaze == null or glaze.albedo_texture == null or glaze.roughness_texture == null:
+        return _fail("incomplete_dining_glaze")
+    shared[glaze.resource_name] = glaze
+    var leaf := load(LEAF_FINISH) as StandardMaterial3D
+    if leaf == null or leaf.albedo_texture == null or leaf.roughness_texture == null or leaf.normal_texture == null:
+        return _fail("incomplete_leaf_finish")
+    shared[leaf.resource_name] = leaf
+    var books := load(BOOK_FINISH) as StandardMaterial3D
+    if books == null or books.albedo_texture == null or books.metallic_texture == null or books.roughness_texture != books.metallic_texture:
+        return _fail("incomplete_bound_book_finish")
+    shared[books.resource_name] = books
+    var brass := load(SPUN_BRASS) as StandardMaterial3D
+    if brass == null or brass.roughness_texture == null or brass.normal_texture == null:
+        return _fail("incomplete_spun_brass")
+    shared[brass.resource_name] = brass
+    for row:Array in SCATTER_COVERS.values():
+        var weave:=load(row[2]) as Texture2D
+        if weave==null or not shared.has(row[0]):return _fail("incomplete_sofa_cover")
+        var cloth:StandardMaterial3D=shared[row[0]].duplicate()
+        cloth.resource_name=row[1]
+        # The authored dye already includes the original olive/rust tint.
+        cloth.albedo_color=Color.WHITE
+        cloth.albedo_texture=weave
+        cloth.metallic=0.0
+        shared[row[1]]=cloth
     return {"ok": true, "shared": shared, "catalogs": catalogs}
+
+## The authored 3.65 x 3.90 m rug used metre-projected linen UVs (0.65m/tile).
+## Reuse its existing mesh and material registry, but fit a continuous woven
+## border across the whole face. This is specific to the rug, not upholstered
+## furniture or curtains using the same catalog. Source tint remains editable.
+static func _rug_finish(m: StandardMaterial3D) -> bool:
+    const ROOT := "res://assets/environment/villa_textile_finish/"
+    var color := load(ROOT + "living_rug_albedo.jpg") as Texture2D
+    var normal := load(ROOT + "living_rug_normal.jpg") as Texture2D
+    var orm := load(ROOT + "living_rug_orm.jpg") as Texture2D
+    if color == null or normal == null or orm == null:
+        return false
+    m.albedo_texture = color
+    m.normal_texture = normal
+    m.normal_enabled = true
+    m.roughness_texture = orm
+    m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+    m.ao_texture = orm
+    m.ao_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+    m.metallic = 0.0
+    m.metallic_texture = null
+    m.texture_repeat = false
+    m.uv1_scale = Vector3(.65 / 3.65, .65 / 3.90, 1.0)
+    # Imported plane UV is (x / .65, 1 + z / .65). Centre the complete design.
+    m.uv1_offset = Vector3(.5, .5 - .65 / 3.90, 0.0)
+    return true
 
 static func _apply_materials(node: Node, shared: Dictionary, counts: Dictionary) -> void:
     if node is MeshInstance3D and node.mesh != null:
@@ -140,9 +237,44 @@ static func _apply_materials(node: Node, shared: Dictionary, counts: Dictionary)
                 # Reuse plain bronze/glass/ceramic/emissive resources across assets,
                 # but don't mutate the imported PackedScene's cached materials.
                 shared[old.resource_name] = old.duplicate()
-            if shared.has(old.resource_name):
-                node.set_surface_override_material(i, shared[old.resource_name])
-                counts[old.resource_name] = int(counts.get(old.resource_name, 0)) + 1
+            var binding := old.resource_name
+            if binding == "VL_Stone" and node.name in SLAB_SURFACES and shared.has("VL_HonedSlab"):
+                binding = "VL_HonedSlab"
+            # This authored import joins six plates into one surface. Other cream
+            # ceramic objects (cups and vases) keep their distinct original finish.
+            elif binding == "VL_Ceramic" and node.name == &"dining_props__VL_Ceramic" and shared.has("VL_ShorelineGlaze"):
+                binding = "VL_ShorelineGlaze"
+            elif binding == "VL_Brass" and node.name == &"pendant_round__VL_Brass" and shared.has("VL_SpunBrassTemplate"):
+                if not shared.has("VL_SpunBrass"):
+                    var brass := shared["VL_SpunBrassTemplate"].duplicate() as StandardMaterial3D
+                    brass.resource_name = "VL_SpunBrass"
+                    # Preserve the actual imported metal tint. Its highlight
+                    # comes from existing scene lights and the local finish.
+                    brass.albedo_color = (old as StandardMaterial3D).albedo_color
+                    shared[brass.resource_name] = brass
+                binding = "VL_SpunBrass"
+            elif is_clothbound_book(node.name, binding) and shared.has("VL_ClothboundEditions"):
+                binding = "VL_ClothboundEditions"
+            elif SCATTER_COVERS.has(node.name) and binding==SCATTER_COVERS[node.name][0]:
+                binding=SCATTER_COVERS[node.name][1]
+            elif node.name in LEAF_SURFACES and binding in ["VL_Leaf", "VL_LeafLight"] and shared.has("VL_LeafFinishTemplate"):
+                var finish_name := "VL_Veined" + binding.trim_prefix("VL_")
+                if not shared.has(finish_name):
+                    var leaf: StandardMaterial3D = shared["VL_LeafFinishTemplate"].duplicate()
+                    # Preserve the two imported tints rather than replacing the
+                    # curated greenery palette. They share the same three maps.
+                    leaf.albedo_color = (old as StandardMaterial3D).albedo_color
+                    leaf.resource_name = finish_name
+                    shared[finish_name] = leaf
+                binding = finish_name
+            if shared.has(binding):
+                node.set_surface_override_material(i, shared[binding])
+                counts[binding] = int(counts.get(binding, 0)) + 1
+                if SCATTER_COVERS.has(node.name) and binding==SCATTER_COVERS[node.name][1]:
+                    # The finished pillow is the only use of the rust source.
+                    # Catalog coverage counts its live linen base/normal/ORM;
+                    # the finish key separately identifies the dyed draw.
+                    counts[old.resource_name]=int(counts.get(old.resource_name,0))+1
         if emissive_only:
             # Diffusers/opal globes must not enclose the physical source in an
             # opaque shadow. The metal housing still casts its real shadow.
@@ -285,6 +417,7 @@ static func _assemble(parent: Node3D, spec_path: String, backdrop: bool) -> Dict
             root.free()
             return _fail("wrong_imported_scale_or_axis: " + name)
         matched += 1
+    var gallery_cache := {}
     for row in spec.instances:
         var instance: Node3D = assets.scenes[row.asset].instantiate()
         instance.name = row.id.replace(".", "_")
@@ -294,6 +427,16 @@ static func _assemble(parent: Node3D, spec_path: String, backdrop: bool) -> Dict
         instance.set_meta("asset_id", row.asset)
         visual.add_child(instance)
         _apply_materials(instance, materials.shared, counts)
+        if row.asset == "relief_art" and not Gallery.bind(instance, row.id, materials.shared):
+            root.free()
+            return _fail("invalid_gallery_print: " + row.id)
+        if row.asset == "sideboard" and not TideVessel.bind(instance, row.id, gallery_cache):
+            root.free()
+            return _fail("invalid_gallery_vessel: " + row.id)
+        if row.asset == "curtain":
+            CurtainBreeze.attach(instance, backdrop)
+        elif row.asset == "garden_tree":
+            GardenCanopy.attach(instance, backdrop)
     for name in spec.material_bindings:
         if int(counts.get(name, 0)) == 0:
             root.free()

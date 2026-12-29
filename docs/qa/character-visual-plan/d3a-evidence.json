@@ -1,0 +1,429 @@
+{
+  "source_parent": "7196349eb613aea7803d5fcc06e45db2c10f704b",
+  "source_motion_sha256": "abd528bdbe74357f00de2a2628295065a9855bcc5525aa31fa4530be6b484174",
+  "profiles": {
+    "conservative": {
+      "profile": "conservative",
+      "source_sha256": "abd528bdbe74357f00de2a2628295065a9855bcc5525aa31fa4530be6b484174",
+      "candidate_sha256": "cd43caec6c0d201631105e533b0972a1e3c8cd5338ffa8735d93fa76961918f0",
+      "source_bytes": 21235496,
+      "candidate_bytes": 12537928,
+      "source_texture_pixels": 24641536,
+      "candidate_texture_pixels": 24641536,
+      "changed_image_views": 4,
+      "all_non_image_view_payloads_equal": true,
+      "images": [
+        {
+          "name": "eyebrow004",
+          "source_size": [
+            512,
+            512
+          ],
+          "candidate_size": [
+            512,
+            512
+          ],
+          "source_bytes": 88931,
+          "candidate_bytes": 88931,
+          "encoding": "unchanged",
+          "rgb_psnr_db": null,
+          "alpha_rms": 0,
+          "source_sha256": "899b2ae3d6d46bef093b8da0fa2e2c21f07f7565b5e13c57139d1288a3a8e27e",
+          "candidate_sha256": "899b2ae3d6d46bef093b8da0fa2e2c21f07f7565b5e13c57139d1288a3a8e27e"
+        },
+        {
+          "name": "eyelashes01",
+          "source_size": [
+            512,
+            512
+          ],
+          "candidate_size": [
+            512,
+            512
+          ],
+          "source_bytes": 91600,
+          "candidate_bytes": 91600,
+          "encoding": "unchanged",
+          "rgb_psnr_db": null,
+          "alpha_rms": 0,
+          "source_sha256": "4b69c0fff2648874460e9caf80c31413c444218a5c50afebc425aeaa65484a35",
+          "candidate_sha256": "4b69c0fff2648874460e9caf80c31413c444218a5c50afebc425aeaa65484a35"
+        },
+        {
+          "name": "brown_eye",
+          "source_size": [
+            1024,
+            1024
+          ],
+          "candidate_size": [
+            1024,
+            1024
+          ],
+          "source_bytes": 610817,
+          "candidate_bytes": 610817,
+          "encoding": "unchanged",
+          "rgb_psnr_db": null,
+          "alpha_rms": 0,
+          "source_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+          "candidate_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+        },
+        {
+          "name": "male_casualsuit01_normal",
+          "source_size": [
+            2048,
+            2048
+          ],
+          "candidate_size": [
+            2048,
+            2048
+          ],
+          "source_bytes": 1738660,
+          "candidate_bytes": 1738660,
+          "encoding": "unchanged",
+          "rgb_psnr_db": null,
+          "alpha_rms": null,
+          "source_sha256": "ff029fc5a3350ebc72813cdf050afcffd23064c7701d99e664572713cfa98a5f",
+          "candidate_sha256": "ff029fc5a3350ebc72813cdf050afcffd23064c7701d99e664572713cfa98a5f"
+        },
+        {
+          "name": "male_casualsuit01_diffuse",
+          "source_size": [
+            2048,
+            2048
+          ],
+          "candidate_size": [
+            2048,
+            2048
+          ],
+          "source_bytes": 5531728,
+          "candidate_bytes": 939859,
+          "encoding": "JPEG95-444",
+          "rgb_psnr_db": 44.823,
+          "alpha_rms": 0,
+          "source_sha256": "3fd0bba5dcbdea0ac427f644a6c7c298938f7369b8f96626621ce1e88989394e",
+          "candidate_sha256": "9fbcf4e838bd67f03c5d27a406d46b5d597d4b045f3b3bf267b2fffd98bf95ff"
+        },
+        {
+          "name": "shoes02_diffuse",
+          "source_size": [
+            1024,
+            1024
+          ],
+          "candidate_size": [
+            1024,
+            1024
+          ],
+          "source_bytes": 1282057,
+          "candidate_bytes": 342505,
+          "encoding": "JPEG95-444",
+          "rgb_psnr_db": 45.416,
+          "alpha_rms": 0,
+          "source_sha256": "efef94ea34b0e0c2283095cb47a9e0389b55449c61a4f4972d0ad4d2bf06b4f0",
+          "candidate_sha256": "f71428dccc7c6e2b2368ce8161382e75e70eb426af3370e09e098b4d5a269707"
+        },
+        {
+          "name": "short01_diffuse",
+          "source_size": [
+            2048,
+            2048
+          ],
+          "candidate_size": [
+            2048,
+            2048
+          ],
+          "source_bytes": 2354146,
+          "candidate_bytes": 2354146,
+          "encoding": "unchanged",
+          "rgb_psnr_db": null,
+          "alpha_rms": 0,
+          "source_sha256": "f34a0957184e3d1e911ed59245f874f8d4843f61ee44ff49f43edb4be0196949",
+          "candidate_sha256": "f34a0957184e3d1e911ed59245f874f8d4843f61ee44ff49f43edb4be0196949"
+        },
+        {
+          "name": "teeth",
+          "source_size": [
+            2048,
+            2048
+          ],
+          "candidate_size": [
+            2048,
+            2048
+          ],
+          "source_bytes": 1799930,
+          "candidate_bytes": 1799930,
+          "encoding": "unchanged",
+          "rgb_psnr_db": null,
+          "alpha_rms": 0,
+          "source_sha256": "d0afb57869c6fbb56b98f5efc4aec629ee7593e70d8dd2bfb9de923acfb65f43",
+          "candidate_sha256": "d0afb57869c6fbb56b98f5efc4aec629ee7593e70d8dd2bfb9de923acfb65f43"
+        },
+        {
+          "name": "tongue01_diffuse",
+          "source_size": [
+            1024,
+            1024
+          ],
+          "candidate_size": [
+            1024,
+            1024
+          ],
+          "source_bytes": 625419,
+          "candidate_bytes": 163785,
+          "encoding": "JPEG95-444",
+          "rgb_psnr_db": 46.074,
+          "alpha_rms": null,
+          "source_sha256": "3150be398e48e8ba1feac164c3143c16c0b2e959d9ffb6155f0171f59cfb4ea9",
+          "candidate_sha256": "051908abfec9750b4d8760787d3945ec4ecf852626643d4d02df29ed226cd200"
+        },
+        {
+          "name": "young_lightskinned_male_diffuse3",
+          "source_size": [
+            2048,
+            2048
+          ],
+          "candidate_size": [
+            2048,
+            2048
+          ],
+          "source_bytes": 3593099,
+          "candidate_bytes": 888607,
+          "encoding": "JPEG95-444",
+          "rgb_psnr_db": 46.266,
+          "alpha_rms": null,
+          "source_sha256": "f50016a5507fc687dc8df06599c8ea48de950cd185de33a71cafc1319ddab4d5",
+          "candidate_sha256": "c3f7e8926258e68383868068e8fea12ec2d895cbc863348585a7e9e0c0498fa1"
+        }
+      ]
+    },
+    "compact": {
+      "profile": "compact",
+      "source_sha256": "abd528bdbe74357f00de2a2628295065a9855bcc5525aa31fa4530be6b484174",
+      "candidate_sha256": "38ca17771dd0f4594caac6036f12888dfd94a1f88cd67e890ccfa75d03caaff5",
+      "source_bytes": 21235496,
+      "candidate_bytes": 10115672,
+      "source_texture_pixels": 24641536,
+      "candidate_texture_pixels": 17563648,
+      "changed_image_views": 6,
+      "all_non_image_view_payloads_equal": true,
+      "images": [
+        {
+          "name": "eyebrow004",
+          "source_size": [
+            512,
+            512
+          ],
+          "candidate_size": [
+            512,
+            512
+          ],
+          "source_bytes": 88931,
+          "candidate_bytes": 88931,
+          "encoding": "unchanged",
+          "rgb_psnr_db": null,
+          "alpha_rms": 0,
+          "source_sha256": "899b2ae3d6d46bef093b8da0fa2e2c21f07f7565b5e13c57139d1288a3a8e27e",
+          "candidate_sha256": "899b2ae3d6d46bef093b8da0fa2e2c21f07f7565b5e13c57139d1288a3a8e27e"
+        },
+        {
+          "name": "eyelashes01",
+          "source_size": [
+            512,
+            512
+          ],
+          "candidate_size": [
+            512,
+            512
+          ],
+          "source_bytes": 91600,
+          "candidate_bytes": 91600,
+          "encoding": "unchanged",
+          "rgb_psnr_db": null,
+          "alpha_rms": 0,
+          "source_sha256": "4b69c0fff2648874460e9caf80c31413c444218a5c50afebc425aeaa65484a35",
+          "candidate_sha256": "4b69c0fff2648874460e9caf80c31413c444218a5c50afebc425aeaa65484a35"
+        },
+        {
+          "name": "brown_eye",
+          "source_size": [
+            1024,
+            1024
+          ],
+          "candidate_size": [
+            1024,
+            1024
+          ],
+          "source_bytes": 610817,
+          "candidate_bytes": 610817,
+          "encoding": "unchanged",
+          "rgb_psnr_db": null,
+          "alpha_rms": 0,
+          "source_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+          "candidate_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+        },
+        {
+          "name": "male_casualsuit01_normal",
+          "source_size": [
+            2048,
+            2048
+          ],
+          "candidate_size": [
+            2048,
+            2048
+          ],
+          "source_bytes": 1738660,
+          "candidate_bytes": 1738660,
+          "encoding": "unchanged",
+          "rgb_psnr_db": null,
+          "alpha_rms": null,
+          "source_sha256": "ff029fc5a3350ebc72813cdf050afcffd23064c7701d99e664572713cfa98a5f",
+          "candidate_sha256": "ff029fc5a3350ebc72813cdf050afcffd23064c7701d99e664572713cfa98a5f"
+        },
+        {
+          "name": "male_casualsuit01_diffuse",
+          "source_size": [
+            2048,
+            2048
+          ],
+          "candidate_size": [
+            2048,
+            2048
+          ],
+          "source_bytes": 5531728,
+          "candidate_bytes": 939859,
+          "encoding": "JPEG95-444",
+          "rgb_psnr_db": 44.823,
+          "alpha_rms": 0,
+          "source_sha256": "3fd0bba5dcbdea0ac427f644a6c7c298938f7369b8f96626621ce1e88989394e",
+          "candidate_sha256": "9fbcf4e838bd67f03c5d27a406d46b5d597d4b045f3b3bf267b2fffd98bf95ff"
+        },
+        {
+          "name": "shoes02_diffuse",
+          "source_size": [
+            1024,
+            1024
+          ],
+          "candidate_size": [
+            1024,
+            1024
+          ],
+          "source_bytes": 1282057,
+          "candidate_bytes": 342505,
+          "encoding": "JPEG95-444",
+          "rgb_psnr_db": 45.416,
+          "alpha_rms": 0,
+          "source_sha256": "efef94ea34b0e0c2283095cb47a9e0389b55449c61a4f4972d0ad4d2bf06b4f0",
+          "candidate_sha256": "f71428dccc7c6e2b2368ce8161382e75e70eb426af3370e09e098b4d5a269707"
+        },
+        {
+          "name": "short01_diffuse",
+          "source_size": [
+            2048,
+            2048
+          ],
+          "candidate_size": [
+            1024,
+            1024
+          ],
+          "source_bytes": 2354146,
+          "candidate_bytes": 1047680,
+          "encoding": "PNG-alpha-resize",
+          "rgb_psnr_db": 27.729,
+          "alpha_rms": 11.948648210306047,
+          "source_sha256": "f34a0957184e3d1e911ed59245f874f8d4843f61ee44ff49f43edb4be0196949",
+          "candidate_sha256": "fd4b9e9a54f9361dd206a2cfa64cce062e240f9828e3f4502d14ee63056b044c"
+        },
+        {
+          "name": "teeth",
+          "source_size": [
+            2048,
+            2048
+          ],
+          "candidate_size": [
+            1024,
+            1024
+          ],
+          "source_bytes": 1799930,
+          "candidate_bytes": 799852,
+          "encoding": "PNG-alpha-resize",
+          "rgb_psnr_db": 20.803,
+          "alpha_rms": 10.465157931667552,
+          "source_sha256": "d0afb57869c6fbb56b98f5efc4aec629ee7593e70d8dd2bfb9de923acfb65f43",
+          "candidate_sha256": "334eedbbccbc5d56e4ca699d961138b794e38f731e2f00fd07a76312778088cc"
+        },
+        {
+          "name": "tongue01_diffuse",
+          "source_size": [
+            1024,
+            1024
+          ],
+          "candidate_size": [
+            512,
+            512
+          ],
+          "source_bytes": 625419,
+          "candidate_bytes": 48122,
+          "encoding": "JPEG95-444",
+          "rgb_psnr_db": 42.401,
+          "alpha_rms": null,
+          "source_sha256": "3150be398e48e8ba1feac164c3143c16c0b2e959d9ffb6155f0171f59cfb4ea9",
+          "candidate_sha256": "64034144557be280e47871107833479e8703db3cdffffb7e5b9020c892c677b1"
+        },
+        {
+          "name": "young_lightskinned_male_diffuse3",
+          "source_size": [
+            2048,
+            2048
+          ],
+          "candidate_size": [
+            2048,
+            2048
+          ],
+          "source_bytes": 3593099,
+          "candidate_bytes": 888607,
+          "encoding": "JPEG95-444",
+          "rgb_psnr_db": 46.266,
+          "alpha_rms": null,
+          "source_sha256": "f50016a5507fc687dc8df06599c8ea48de950cd185de33a71cafc1319ddab4d5",
+          "candidate_sha256": "c3f7e8926258e68383868068e8fea12ec2d895cbc863348585a7e9e0c0498fa1"
+        }
+      ]
+    }
+  },
+  "non_image_buffer_views_equal": 239,
+  "metadata_equal": [
+    "nodes",
+    "skins",
+    "meshes",
+    "materials",
+    "textures",
+    "samplers",
+    "animations",
+    "accessors",
+    "scenes"
+  ],
+  "deterministic_output": true,
+  "cpu_fixed_render": {
+    "renderer": "Blender 4.3.2 Cycles CPU",
+    "actual_glb": true,
+    "seed": 12,
+    "samples": 32,
+    "resolution": [
+      640,
+      640
+    ],
+    "conservative_rms": 0.3962090459251488,
+    "compact_rms": 0.45666540735075756,
+    "conservative_psnr_db": 56.17231587314301,
+    "compact_psnr_db": 54.938841312413025
+  },
+  "godot": {
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "checks": 144,
+    "failures": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "gpu_measured": false,
+  "production_changed": false,
+  "recommendation": "conservative for close inspection, compact experimental; original retained"
+}

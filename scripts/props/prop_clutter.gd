@@ -34,29 +34,116 @@ static func book_standalone(opts: Dictionary) -> Node3D:
     var seed := int(opts.get("seed", 1))
     var root := Node3D.new()
     var cover: Color = opts.get("cover", SPINE_COLORS[seed % SPINE_COLORS.size()])
-    var size := Vector3(t, ln, dp)
-    var page := Vector3(t * 0.90, ln - 0.012, dp - 0.008)
-    var page_pos := Vector3(t * 0.05, 0.0, 0.0)
-    var foil_size := Vector3(0.004, ln - 0.03, 0.006)
-    var foil_pos := Vector3(-t * 0.5 + 0.004, 0.0, dp * 0.5 - 0.012)
+    var size := Vector3(ln, t, dp) if flat else Vector3(t, ln, dp)
+    var board := minf(0.0024, t * 0.14)
+    var spine := minf(0.004, dp * 0.06)
+    # A connected U-section cover leaves the fore-edge and head/tail of the
+    # actual paper block visible. No coplanar page and cover faces.
+    var rule_clearance := 0.00015
+    var binding := M.surface("solid", {"color": cover, "rough": 0.62})
+    var casing := G.node(_book_cover_shell(t, ln, dp, board, spine, rule_clearance), binding)
+    casing.name = "BoundBookCover"
+    root.add_child(casing)
+    var inset_y := minf(0.006, ln * 0.06)
+    var fore := -dp * 0.5 + minf(0.004, dp * 0.06)
+    var back := dp * 0.5 - rule_clearance - spine
+    # Only the three exposed cuts, no hidden coplanar faces inside the solid
+    # binding. This keeps the original 36-triangle book drawing budget.
+    var leaves := G.node(_book_page_edges(t * 0.5 - board, ln * 0.5 - inset_y, fore, back),
+        M.surface("paper", {"color": Color(0.86, 0.83, 0.72), "seed": seed + 3, "size": 64}))
+    leaves.name = "BoundBookPages"
+    root.add_child(leaves)
+    # Inlaid brass ink: one thin quad at the existing exterior envelope,
+    # rather than an emissive buried box. Total 36 triangles for this book.
+    var rule := SurfaceTool.new()
+    rule.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var rx := minf(0.002, t * 0.075)
+    var ry := ln * 0.5 - minf(0.015, ln * 0.12)
+    var a := Vector3(-rx, -ry, dp * 0.5)
+    var b := Vector3(-rx, ry, dp * 0.5)
+    var c := Vector3(rx, ry, dp * 0.5)
+    var d := Vector3(rx, -ry, dp * 0.5)
+    _book_tri(rule, a, b, c, Vector3.BACK)
+    _book_tri(rule, a, c, d, Vector3.BACK)
+    var foil := G.node(rule.commit(), M.surface("solid", {"color": Color(0.55, 0.45, 0.22),
+        "metal": 0.72, "rough": 0.42}))
+    foil.name = "BoundBookSpineRule"
+    root.add_child(foil)
     if flat:
-        size = Vector3(ln, t, dp)
-        page = Vector3(ln - 0.012, t - 0.006, dp * 0.90)
-        page_pos = Vector3(0.0, 0.0, dp * 0.05)
-        foil_size = Vector3(ln - 0.03, 0.004, 0.006)
-        foil_pos = Vector3(0.0, t * 0.5 - 0.006, -dp * 0.5 + 0.012)
-    root.add_child(G.node(G.mesh_box(size),
-        M.surface("solid", {"color": cover, "rough": 0.62})))
-    # 书口：比封面缩一点，露出一叠纸的边（纸的浅色在暗房里非常显眼）
-    root.add_child(G.node(G.mesh_box(page),
-        M.surface("paper", {"color": Color(0.86, 0.83, 0.72), "seed": seed + 3, "size": 64}),
-        page_pos))
-    # 封面一道压印烫边
-    root.add_child(G.node(G.mesh_box(foil_size),
-        M.surface("emissive", {"color": Color(0.55, 0.45, 0.22), "energy": 0.15}), foil_pos))
+        # Lay the same solid book on its rear cover. Its page edge faces +Z.
+        var lay := Transform3D(Basis(Vector3.UP, Vector3.RIGHT, Vector3.FORWARD), Vector3.ZERO)
+        for part: MeshInstance3D in root.get_children():
+            part.transform = lay * part.transform
     root.set_meta("half_h", size.y * 0.5)
     root.set_meta("book_size", size)
     return root
+
+
+static func _book_cover_shell(t: float, height: float, depth: float, board: float, spine: float,
+        recess: float) -> ArrayMesh:
+    # Eight clockwise points in the XZ section, extruded along the full book
+    # height. Two boards and their spine form one continuous closed solid.
+    var x := t * 0.5
+    var z := depth * 0.5
+    var end := z - recess
+    var outline := PackedVector2Array([Vector2(-x, -z), Vector2(-x, end), Vector2(x, end),
+        Vector2(x, -z), Vector2(x-board, -z), Vector2(x-board, end-spine),
+        Vector2(-x+board, end-spine), Vector2(-x+board, -z)])
+    var st := SurfaceTool.new()
+    st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var bottom := PackedVector3Array()
+    var top := PackedVector3Array()
+    for p in outline:
+        bottom.append(Vector3(p.x, -height*0.5, p.y))
+        top.append(Vector3(p.x, height*0.5, p.y))
+    var caps := Geometry2D.triangulate_polygon(outline)
+    for i in range(0, caps.size(), 3):
+        var a := caps[i]
+        var b := caps[i+1]
+        var c := caps[i+2]
+        _book_tri(st, bottom[a], bottom[b], bottom[c], Vector3.DOWN)
+        _book_tri(st, top[a], top[b], top[c], Vector3.UP)
+    var clockwise := Geometry2D.is_polygon_clockwise(outline)
+    for i in outline.size():
+        var j := (i+1)%outline.size()
+        var edge := outline[j]-outline[i]
+        var n := Vector3(-edge.y, 0, edge.x).normalized()
+        if not clockwise: n = -n
+        _book_tri(st, bottom[i], top[i], top[j], n)
+        _book_tri(st, bottom[i], top[j], bottom[j], n)
+    st.index()
+    return st.commit()
+
+
+static func _book_page_edges(x: float, y: float, fore: float, back: float) -> ArrayMesh:
+    var st := SurfaceTool.new()
+    st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    # These meet the hidden inside surfaces of the covers and spine. The
+    # page cuts are visible, with no overlapping hidden box faces.
+    _book_quad(st, [Vector3(-x,-y,fore),Vector3(x,-y,fore),
+        Vector3(x,y,fore),Vector3(-x,y,fore)], Vector3.FORWARD)
+    for side: float in [-1.0, 1.0]:
+        _book_quad(st, [Vector3(-x,side*y,fore),Vector3(x,side*y,fore),
+            Vector3(x,side*y,back),Vector3(-x,side*y,back)], Vector3.UP*side)
+    st.index()
+    return st.commit()
+
+
+static func _book_quad(st: SurfaceTool, v: Array, n: Vector3) -> void:
+    var uv := [Vector2(0,1),Vector2(1,1),Vector2(1,0),Vector2(0,0)]
+    var winding: float = (v[2]-v[0]).cross(v[1]-v[0]).dot(n)
+    var ids := [0,1,2,0,2,3] if winding>0 else [0,2,1,0,3,2]
+    for i: int in ids:
+        st.set_normal(n);st.set_uv(uv[i]);st.add_vertex(v[i])
+
+
+static func _book_tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, n: Vector3) -> void:
+    var pts := [a, b, c] if (c-a).cross(b-a).dot(n) > 0.0 else [a, c, b]
+    for p: Vector3 in pts:
+        st.set_normal(n)
+        st.set_uv(Vector2(p.z, p.y) if absf(n.x)>.5 else
+            (Vector2(p.x, p.z) if absf(n.y)>.5 else Vector2(p.x,p.y)))
+        st.add_vertex(p)
 
 
 static func books_stack(opts: Dictionary) -> Node3D:
@@ -90,11 +177,20 @@ static func bottle_wine(opts: Dictionary) -> Node3D:
     prof.append(Vector2(0.0105, 0.19))
     prof.append(Vector2(0.0125, 0.215))
     prof.append(Vector2(0.0, 0.22))
-    root.add_child(G.lathe(prof, 16, gm))
-    # 瓶里的酒：液面到肩，酒体是一块略小于内径的圆柱
+    # Closed clockwise shell: only one turn around each ring, no zero-area
+    # axis quads. Keep the silhouette and the original coloured glass.
+    var shell := G.lathe(prof, 16, gm, Vector3.ZERO, 1.0, true, true)
+    shell.name = "BottleGlass"
+    root.add_child(shell)
+    # A single liquid body narrows with the shoulder. The former pair of
+    # cylinders had a visible air gap halfway up and a floating narrow plug.
     var wine := M.surface("glass", {"tint": Color(0.28, 0.04, 0.06), "clarity": 0.85})
-    root.add_child(G.node(G.mesh_cyl(0.0335, 0.062, 14), wine, Vector3(0, 0.037, 0)))
-    root.add_child(G.node(G.mesh_cyl(0.0095, 0.055, 12), wine, Vector3(0, 0.102, 0)))
+    var fill := PackedVector2Array([
+        Vector2(0, 0.006), Vector2(0.0335, 0.006), Vector2(0.0335, 0.069),
+        Vector2(0.0305, 0.095), Vector2(0.0095, 0.1295), Vector2(0, 0.1295)])
+    var liquid := G.lathe(fill, 16, wine, Vector3.ZERO, 1.0, true, true)
+    liquid.name = "BottleContents"
+    root.add_child(liquid)
     # 标签纸（绕瓶一圈的薄筒）+ 瓶口的锡帽
     var paper := M.surface("paper", {"color": Color(0.86, 0.80, 0.62), "seed": seed + 1,
         "size": 64})
@@ -127,21 +223,32 @@ static func mug_ceramic(opts: Dictionary) -> Node3D:
     prof.append(Vector2(0.033, 0.088))
     prof.append(Vector2(0.032, 0.010))
     prof.append(Vector2(0.0, 0.008))
-    root.add_child(G.lathe(prof, 11, cm))
+    root.add_child(G.lathe(prof, 14, cm, Vector3.ZERO, 1.0, true))
     # 杯底的阴影：内壁朝上看得到一圈暗，不然杯子像个空心塑料
     root.add_child(G.node(G.mesh_cyl(0.030, 0.006, 14),
         M.surface("solid", {"color": Color(0.30, 0.28, 0.26), "rough": 0.8}),
         Vector3(0, 0.030, 0)))
-    # 把手：一段 C 形扫掠 + 两个接点
-    var arc := PackedVector3Array()
+    # 把手两端收进陶瓷壁厚，不能露在杯外，也不应穿到内腔。
+    # 中段仍留给手指。沿固定 Z 轴扫掠，竖直处不会把截面扭转。
+    var arc := PackedVector3Array([Vector3(0.0335, 0.026, 0)])
     for i in 7:
-        var a := -PI * 0.42 + float(i) / 6.0 * PI * 0.84
-        arc.append(Vector3(0.050 + cos(a) * 0.020, 0.052 + sin(a) * 0.030, 0))
-    root.add_child(G.sweep(arc, 0.0065, cm, Vector3(0, 0, 0), false, 4))
-    # 杯口一圈釉线
-    root.add_child(G.node(G.mesh_torus(0.039, 0.0022, 10),
+        var a := -PI * 0.5 + float(i) * PI / 6.0
+        arc.append(Vector3(0.0465 + cos(a) * 0.0235, 0.051 + sin(a) * 0.025, 0))
+    arc.append(Vector3(0.0343, 0.076, 0))
+    # 路径开放、截面闭合：开放路径的 sweep_profile 需要显式重复首点。
+    var ring := PackedVector2Array()
+    for i in 7:
+        var a := float(i) * TAU / 7.0
+        ring.append(Vector2(cos(a), sin(a)) * 0.0065)
+    ring.append(ring[0])
+    root.add_child(G.sweep_profile(arc, ring, cm, Vector3.ZERO, false, Vector3.BACK, true))
+    # 杯口釉边和杯体共用 14 个角向采样点；不再叠一只相位不同的粗多边形环。
+    var glaze_edge := PackedVector2Array([
+        Vector2(0.03945, 0.0895), Vector2(0.04030, 0.0915),
+        Vector2(0.04035, 0.09225), Vector2(0.03970, 0.09255), Vector2(0.03755, 0.09095)])
+    root.add_child(G.lathe(glaze_edge, 14,
         M.surface("solid", {"color": Color(0.30, 0.36, 0.46), "rough": 0.3}),
-        Vector3(0, 0.092, 0)))
+        Vector3.ZERO, 1.0, true))
     return root
 
 
@@ -149,21 +256,30 @@ static func plate_stack(opts: Dictionary) -> Node3D:
     var root := Node3D.new()
     var seed := int(opts.get("seed", 641))
     var cm := M.surface("ceramic", {"color": Color(0.88, 0.89, 0.90), "seed": seed + 1})
-    var prof := PackedVector2Array()
-    prof.append(Vector2(0.0, 0.0))
-    prof.append(Vector2(0.055, 0.004))
-    prof.append(Vector2(0.100, 0.014))
-    prof.append(Vector2(0.122, 0.020))
-    prof.append(Vector2(0.118, 0.012))
-    prof.append(Vector2(0.052, 0.002))
-    prof.append(Vector2(0.0, 0.000))
+    # Trace the underside from its raised center to the support ring, then
+    # the outer bowl/rim and finally the gently concave inner food surface.
+    # The old profile had its inner surface below the outer one and the
+    # historical winding turned visible glaze faces inward.
+    var prof := PackedVector2Array([Vector2(0.0,0.003), Vector2(0.052,0.0),
+        Vector2(0.114,0.012), Vector2(0.122,0.016), Vector2(0.116,0.020),
+        Vector2(0.052,0.008), Vector2(0.0,0.007)])
+    # Advance V by the physical meridian length relative to the outer
+    # circumference. The shallow rim must not squeeze the entire glaze map
+    # into the dish's two centimeters of height.
+    var chart := PackedFloat32Array([0.0])
+    for i in range(1, prof.size()):
+        chart.append(chart[i-1] + prof[i].distance_to(prof[i-1]) / (TAU * 0.122))
+    var first := G.lathe(prof, 16, cm, Vector3.ZERO, 1.0, true, true, chart)
+    # The foot ring of each plate rests on the inner surface of the one below.
+    # Preserve diameter, glaze and count; identical concentric profiles share
+    # their mesh and align their polygon rings, avoiding rim intersections.
+    var turn := float(posmod(seed,40)) * 0.02
     for i in 4:
-        var pl := G.lathe(prof, 11, cm)
-        pl.position = Vector3(float((seed + i * 13) % 5 - 2) * 0.004, float(i) * 0.016,
-            float((seed + i * 7) % 3 - 1) * 0.004)
-        pl.rotation.y = float(absi(hash(seed + i)) % 40) * 0.02
+        var pl := first if i==0 else G.node(first.mesh, cm)
+        pl.name = "NestedPlate" + str(i)
+        pl.position.y = float(i) * 0.008
+        pl.rotation.y = turn
         root.add_child(pl)
-    # 最上面一只倒了扣着（一叠盘子总有一只反的）
     return root
 
 
@@ -182,13 +298,33 @@ static func vase_ceramic(opts: Dictionary) -> Node3D:
     prof.append(Vector2(0.040 * k, 0.240 * k))
     prof.append(Vector2(0.046 * k, 0.285 * k))
     prof.append(Vector2(0.040 * k, 0.290 * k))
-    prof.append(Vector2(0.0, 0.286 * k))
-    root.add_child(G.lathe(prof, 18,
-        M.surface("ceramic", {"color": Color(0.28, 0.38, 0.46), "seed": seed + 1})))
-    # 口沿一圈描金
-    root.add_child(G.node(G.mesh_torus(0.044 * k, 0.0028 * k, 16),
-        M.surface("metal", {"color": Color(0.58, 0.46, 0.22), "seed": seed + 2}),
-        Vector3(0, 0.288 * k, 0)))
+    # Continue through the actual rim into a hollow ceramic wall rather
+    # than sealing the neck with a sloping disk. Preserve every stock outer
+    # profile ring and the original floor anchor.
+    prof.append(Vector2(0.034 * k, 0.289 * k))
+    prof.append(Vector2(0.037 * k, 0.281 * k))
+    prof.append(Vector2(0.032 * k, 0.242 * k))
+    prof.append(Vector2(0.051 * k, 0.191 * k))
+    prof.append(Vector2(0.078 * k, 0.121 * k))
+    prof.append(Vector2(0.068 * k, 0.072 * k))
+    prof.append(Vector2(0.040 * k, 0.016 * k))
+    prof.append(Vector2(0.0, 0.014 * k))
+    var chart := PackedFloat32Array([0.0])
+    for i in range(1,prof.size()):
+        chart.append(chart[i-1] + prof[i].distance_to(prof[i-1])/(TAU*0.09*k))
+    var clay := G.lathe(prof,18,
+        M.surface("ceramic", {"color": Color(0.28, 0.38, 0.46), "seed": seed + 1}),
+        Vector3.ZERO,1.0,true,true,chart)
+    clay.name = "OpenCeramicVase"
+    root.add_child(clay)
+    # Keep the gold accent in contact with the real rolled lip. A modest
+    # radial tube count leaves budget for the inside of the pottery.
+    var torus := G.mesh_torus(0.043*k,0.0028*k,18)
+    torus.ring_segments=6
+    var gilt := G.node(torus, M.surface("metal", {"color":Color(0.58,0.46,0.22), "seed":seed+2}),
+        Vector3(0,0.288*k,0))
+    gilt.name = "VaseGoldLip"
+    root.add_child(gilt)
     return root
 
 
@@ -231,23 +367,82 @@ static func picture_small(opts: Dictionary) -> Node3D:
     var lean := 0.20
     var holder := Node3D.new()
     holder.rotation.x = -lean
+    # The tilted backing's lowest edge is on the shelf, never inside it.
+    holder.position.y = sin(lean)*0.005
     root.add_child(holder)
     var frame_mat := M.surface("metal", {"color": Color(0.46, 0.44, 0.40), "seed": seed + 1})
     holder.add_child(G.node(G.mesh_box(Vector3(w, h, 0.010)), frame_mat, Vector3(0, h * 0.5, 0)))
-    holder.add_child(G.node(G.mesh_quad(w - 0.026, h - 0.026, true),
+    holder.add_child(G.node(_picture_plane(w-0.026,h-0.026),
         M.surface("art", {"style": "photo", "seed": seed + 2, "size": 128}),
         Vector3(0, h * 0.5, 0.0065)))
-    # 玻璃面：一条反光，压在照片前面 0.5mm
     var gl := M.surface("glass", {"tint": Color(0.8, 0.86, 0.9), "clarity": 0.10})
-    holder.add_child(G.node(G.mesh_quad(w - 0.024, h - 0.024, true), gl,
-        Vector3(0, h * 0.5, 0.0078)))
-    # 后撑
-    var kick := G.node(G.mesh_box(Vector3(w * 0.62, h * 0.80, 0.006)),
-        M.surface("solid", {"color": Color(0.24, 0.22, 0.20), "rough": 0.8}),
-        Vector3(0, h * 0.34, -0.036))
-    kick.rotation.x = 0.55
+    holder.add_child(G.node(_picture_plane(w-0.024,h-0.024),gl,Vector3(0,h*0.5,0.0078)))
+
+    # Solve a decorative kick-board between the actual rear hinge and the
+    # tabletop. Its lower end is cut horizontal; its top enters the backing,
+    # rather than crossing through the picture or penetrating the shelf.
+    var hinge := holder.transform * Vector3(0,h*0.67,-0.0065)
+    var foot := Vector3(0,0,-h*0.40)
+    var theta := atan2(hinge.z-foot.z,hinge.y-foot.y)
+    var kick := G.node(_picture_kickboard(w*0.62,hinge.distance_to(foot),0.006,tan(theta)),
+        M.surface("solid", {"color":Color(0.24,0.22,0.20),"rough":0.8}))
+    kick.name = "FrameKickstand"
     holder.add_child(kick)
+    kick.transform = holder.transform.affine_inverse() * Transform3D(Basis(Vector3.RIGHT,theta),(hinge+foot)*0.5)
+
+    # A real recessed aperture over the unchanged print and glass. Their
+    # planar surfaces need only two triangles each, leaving room for the
+    # bevel and inner walls without increasing this prop's 40 face cost.
+    var rim := G.node(_picture_rim(w,h),frame_mat,Vector3(0,h*0.5,0))
+    rim.name = "FrameRaisedRim"
+    holder.add_child(rim)
     return root
+
+
+static func _picture_plane(w:float,h:float)->PlaneMesh:
+    var plane:=PlaneMesh.new()
+    plane.size=Vector2(w,h)
+    plane.orientation=PlaneMesh.FACE_Z
+    plane.subdivide_width=0;plane.subdivide_depth=0
+    return plane
+
+
+static func _picture_rim(w:float,h:float)->ArrayMesh:
+    var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var outer:=PackedVector3Array();var inner:=PackedVector3Array();var recess:=PackedVector3Array()
+    for corner:Vector2 in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:
+        outer.append(Vector3(corner.x*w*.5,corner.y*h*.5,.005))
+        inner.append(Vector3(corner.x*(w-.024)*.5,corner.y*(h-.024)*.5,.011))
+        recess.append(Vector3(inner[-1].x,inner[-1].y,.0055))
+    for i in 4:
+        var j:=(i+1)%4
+        var bevel:=(inner[j]-outer[i]).cross(outer[j]-outer[i]).normalized()
+        if bevel.z<0:bevel=-bevel
+        _book_tri(st,outer[i],outer[j],inner[j],bevel)
+        _book_tri(st,outer[i],inner[j],inner[i],bevel)
+        var edge:=inner[j]-inner[i]
+        var into_aperture:=Vector3(-edge.y,edge.x,0).normalized()
+        _book_tri(st,inner[i],inner[j],recess[j],into_aperture)
+        _book_tri(st,inner[i],recess[j],recess[i],into_aperture)
+    st.index();return st.commit()
+
+
+static func _picture_kickboard(w:float,length:float,depth:float,slope:float)->ArrayMesh:
+    var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var bottom:=PackedVector3Array();var top:=PackedVector3Array()
+    for corner:Vector2 in [Vector2(-1,-1),Vector2(-1,1),Vector2(1,1),Vector2(1,-1)]:
+        var z:=corner.y*depth*.5
+        bottom.append(Vector3(corner.x*w*.5,-length*.5+slope*z,z))
+        top.append(Vector3(corner.x*w*.5,length*.5,z))
+    # The horizontal bottom is against the tabletop, and the top is buried
+    # in the backing hinge. Do not draw hidden end faces there.
+    for i in 4:
+        var j:=(i+1)%4
+        var e:=top[j]-top[i]
+        var normal:=Vector3(-e.z,0,e.x).normalized()
+        _book_tri(st,bottom[i],top[i],top[j],normal)
+        _book_tri(st,bottom[i],top[j],bottom[j],normal)
+    st.index();return st.commit()
 
 
 ## 闹钟收音机：LED 时间在走（这一件的"活着"靠数字，不靠光）
@@ -261,31 +456,21 @@ static func radio_alarm(opts: Dictionary) -> Node3D:
     for i in 9:
         root.add_child(G.node(G.mesh_box(Vector3(0.006, 0.055, 0.003)), grille,
             Vector3(-0.055 + float(i) * 0.0075, 0.055, 0.061)))
-    # LED 时间：一个暗红底 + 四段数字（用四个小盒当"7 段"，比贴一张字更耐看）
+    # The original dark display and emissive color remain. Use one native
+    # mesh for four true digits, set to the ambient clock before entering.
     var led_bg := M.surface("solid", {"color": Color(0.05, 0.02, 0.02), "rough": 0.4})
     root.add_child(G.node(G.mesh_box(Vector3(0.095, 0.042, 0.004)), led_bg, Vector3(0.045, 0.062, 0.061)))
     var seg := M.surface("emissive", {"color": Color(0.95, 0.22, 0.12), "energy": 3.4})
-    var digits := Node3D.new()
+    var digits := MeshInstance3D.new()
     digits.name = "Digits"
+    digits.material_override = seg
     digits.position = Vector3(0.045, 0.062, 0.0635)
     root.add_child(digits)
-    for i in 4:
-        var x := -0.034 + float(i) * 0.0225
-        if i == 2:
-            # 冒号那一位：两个点
-            for yy in [-0.006, 0.008]:
-                digits.add_child(G.node(G.mesh_box(Vector3(0.004, 0.004, 0.002)), seg,
-                    Vector3(x, yy, 0)))
-            continue
-        for k in 7:
-            var on := _seg_on(k, seed + i * 3)
-            if not on:
-                continue
-            var horiz := k < 3
-            var hy := 0.012 - float(k % 3) * 0.012
-            digits.add_child(G.node(G.mesh_box(Vector3(0.014 if horiz else 0.0035,
-                0.0035 if horiz else 0.011, 0.002)), seg,
-                Vector3(x + (0.0 if horiz else 0.006 * (1.0 - float(k % 4) / 2.0)), hy, 0)))
+    var fx := preload("res://scripts/props/radio_alarm_display.gd").new()
+    fx.name = "AlarmDisplay"
+    fx.display = digits
+    fx.sample_seconds(0.0)
+    root.add_child(fx)
     # 两个旋钮 + 顶上一根天线
     var brass := M.surface("metal", {"color": Color(0.42, 0.40, 0.36), "seed": seed + 2})
     for i in 2:
@@ -300,16 +485,3 @@ static func radio_alarm(opts: Dictionary) -> Node3D:
         Vector3(0.098, 0.026, 0.061)))
     return root
 
-
-## 7 段数码的哪一段亮（按种子的固定表，不是随机 —— 同一种子同一串数字）
-static func _seg_on(k: int, salt: int) -> bool:
-    var table := [
-        [1, 1, 1, 0, 1, 1, 1],     # 8
-        [1, 0, 1, 1, 1, 1, 1],     # 9
-        [1, 1, 1, 1, 0, 0, 1],     # 3
-        [1, 1, 0, 1, 1, 0, 1],     # 5
-        [1, 0, 1, 1, 0, 0, 0],     # 0
-        [0, 0, 1, 0, 0, 1, 1],     # 2
-    ]
-    var row: Array = table[absi(salt) % table.size()]
-    return k < row.size() and int(row[k]) == 1

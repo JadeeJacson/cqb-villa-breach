@@ -10,6 +10,7 @@ classroom_smoke + tv_station_smoke（日常门禁，两张 spec 图各一份真�
 """
 from __future__ import annotations
 import argparse
+from collections import Counter
 import hashlib
 import json
 import os
@@ -68,7 +69,63 @@ SPECS = {
     "interactive_props": ("verify_interactive_props.tscn", 300, 24, r"\[INTERACTIVE\] checks=(\d+) failed=(\d+)"),
     "tactical_replay": ("villa_round2/verify_tactical_replay.tscn", 180, 90, r"\[TACTICAL-REPLAY-DONE\] checks=(\d+) failures=(\d+)"),
     "harness_contract": ("verify_harness_contract.tscn", 90, 31, r"\[HARNESS-CONTRACT\] checks=(\d+) failed=(\d+)"),
-    "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE res://[^\n]+ -> OK$"),
+    "compile": ("compile_probe.gd", 90, 1, r"(?m)^PROBE (res://[^\r\n]+) -> OK$"),
+    "villa_rug_finish": ("visuals/test_villa_rug_finish.tscn", 90, 22, r"(?m)^\[VILLA-RUG-FINISH\] checks=(\d+) failed=(\d+)$"),
+    "villa_dining_glaze": ("visuals/test_villa_dining_glaze.tscn", 90, 41, r"(?m)^\[VILLA-DINING-GLAZE\] checks=(\d+) failed=(\d+)$"),
+    "villa_floor_charts": ("visuals/test_villa_floor_charts.tscn", 100, 48, r"(?m)^\[VILLA-FLOOR-CHARTS\] checks=(\d+) failed=(\d+)$"),
+    "villa_stone_finish": ("visuals/test_villa_stone_finish.tscn", 90, 36, r"(?m)^\[VILLA-STONE-FINISH\] checks=(\d+) failed=(\d+)$"),
+    "villa_lathe_uv": ("visuals/test_villa_lathe_uv.tscn", 90, 28, r"(?m)^\[VILLA-LATHE-UV\] checks=(\d+) failed=(\d+)$"),
+    "villa_spun_brass": ("visuals/test_villa_spun_brass.tscn", 90, 22, r"(?m)^\[SPUN-BRASS\] checks=(\d+) failed=(\d+)$"),
+    "villa_tide_vessel": ("visuals/test_villa_tide_vessel.tscn", 100, 19, r"(?m)^\[TIDE-VESSEL\] checks=(\d+) failed=(\d+)$"),
+    "villa_gallery": ("visuals/test_villa_gallery.tscn", 100, 48, r"(?m)^\[VILLA-GALLERY\] checks=(\d+) failed=(\d+)$"),
+    "villa_books": ("visuals/test_villa_books.tscn", 100, 67, r"(?m)^\[VILLA-BOOKS\] checks=(\d+) failed=(\d+)$"),
+    "villa_leaf_finish": ("visuals/test_villa_leaf_finish.tscn", 100, 74, r"(?m)^\[VILLA-LEAF-FINISH\] checks=(\d+) failed=(\d+)$"),
+    "plate_legibility": ("visuals/test_plate_legibility.gd", 100, 33, r"(?m)^\[PLATE-LEGIBILITY\] checks=(\d+) failed=(\d+)$"),
+    "mug_handle": ("props/test_mug_handle.gd", 90, 42, r"(?m)^\[MUG-HANDLE\] checks=(\d+) failed=(\d+)$"),
+    "plant_wind_settle": ("visuals/test_plant_wind_settle.gd", 90, 72, r"(?m)^\[PLANT-WIND-SETTLE\] checks=(\d+) failed=(\d+)$"),
+    "planter_shell": ("visuals/test_planter_shell.gd", 90, 80, r"(?m)^\[PLANTER-SHELL\] checks=(\d+) failed=(\d+)$"),
+    "museum_ears": ("visuals/test_museum_ears.tscn", 90, 24, r"(?m)^\[MUSEUM-EARS\] checks=(\d+) failed=(\d+)$"),
+    "museum_amphora": ("visuals/test_museum_amphora.tscn", 90, 29, r"(?m)^\[MUSEUM-AMPHORA\] checks=(\d+) failed=(\d+)$"),
+    "lotus_vessel": ("visuals/test_lotus_vessel.tscn", 90, 16, r"(?m)^\[LOTUS-VESSEL\] checks=(\d+) failed=(\d+)$"),
+    "lotus_jar": ("visuals/test_lotus_jar.tscn", 90, 30, r"(?m)^\[LOTUS-JAR\] checks=(\d+) failed=(\d+)$"),
+    "leaf_silhouette": ("visuals/test_leaf_silhouette.gd", 45, 23, r"(?m)^\[LEAF-SILHOUETTE\] checks=(\d+) failed=(\d+)$"),
+    "neutral_blink": ("visuals/test_neutral_blink.gd", 75, 28, r"(?m)^\[NEUTRAL-BLINK\] checks=(\d+) failed=(\d+)$"),
+    "portrait_orbit": ("visuals/test_portrait_orbit.tscn", 100, 15, r"(?m)^\[PORTRAIT-ORBIT\] checks=(\d+) failed=(\d+)$"),
+    "portrait_studio_lights": ("visuals/test_portrait_studio_lights.tscn", 100, 34, r"(?m)^\[PORTRAIT-LIGHT\] checks=(\d+) failed=(\d+)$"),
+    "portrait_glance": ("visuals/test_portrait_glance.tscn", 100, 24, r"(?m)^\[PORTRAIT-GLANCE\] checks=(\d+) failed=(\d+)$"),
+    "portrait_exhibit": ("visuals/test_portrait_exhibit.tscn", 95, 34, r"(?m)^\[PORTRAIT-EXHIBIT\] checks=(\d+) failed=(\d+)$"),
+    "portrait_smile": ("visuals/test_portrait_smile.tscn", 95, 28, r"(?m)^\[PORTRAIT-SMILE\] checks=(\d+) failed=(\d+)$"),
+    "greeting_study": ("visuals/test_greeting_study.tscn", 95, 25, r"(?m)^\[GREETING-STUDY\] checks=(\d+) failed=(\d+)$"),
+    "neutral_rest": ("visuals/test_neutral_rest.tscn", 90, 31, r"(?m)^\[NEUTRAL-REST\] checks=(\d+) failed=(\d+)$"),
+    "neutral_skin": ("visuals/test_neutral_skin.gd", 45, 15, r"(?m)^\[NEUTRAL-SKIN\] checks=(\d+) failed=(\d+)$"),
+    "neutral_brow": ("visuals/test_neutral_brow_fit.gd", 45, 12, r"(?m)^\[NEUTRAL-BROW\] checks=(\d+) failed=(\d+)$"),
+    "portrait_framing": ("visuals/test_portrait_framing.tscn", 75, 30, r"(?m)^\[PORTRAIT-FRAMING\] checks=(\d+) failed=(\d+)$"),
+    "neutral_face_finish": ("visuals/test_neutral_face_finish.gd", 45, 23, r"(?m)^\[NEUTRAL-FACE-FINISH\] checks=(\d+) failed=(\d+)$"),
+    "prop_mipmaps": ("visuals/test_prop_mipmaps.gd", 45, 47, r"(?m)^\[PROP-MIPMAPS\] checks=(\d+) failed=(\d+)$"),
+    "prop_normals": ("visuals/test_prop_normal_channel.gd", 45, 64, r"(?m)^\[PROP-NORMAL-CHANNEL\] checks=(\d+) failed=(\d+)$"),
+    "prop_cache": ("visuals/test_prop_cache_integrity.gd", 30, 18, r"(?m)^\[PROP-CACHE\] checks=(\d+) failed=(\d+)$"),
+    "prop_noise_lifetime": ("visuals/test_prop_noise_lifetime.gd", 150, 38, r"(?m)^\[PROP-NOISE-LIFETIME\] checks=(\d+) failed=(\d+)$"),
+    "sofa_cushions": ("visuals/test_sofa_cushions.tscn", 90, 56, r"(?m)^\[SOFA-CUSHIONS\] checks=(\d+) failed=(\d+)$"),
+    "garden_canopy_banks": ("visuals/check_garden_canopy_banks.gd", 60, 18, r"(?m)^\[CANOPY-BANKS\] checks=(\d+) failed=(\d+)$"),
+    "garden_canopy": ("visuals/test_garden_canopy.tscn", 100, 98, r"(?m)^\[GARDEN-CANOPY\] checks=(\d+) failed=(\d+)$"),
+    "curtain_breeze": ("visuals/test_curtain_breeze.tscn", 60, 120, r"(?m)^\[CURTAIN-BREEZE\] checks=(\d+) failed=(\d+)$"),
+    "interface_motion": ("ui/test_interface_motion.tscn", 80, 36, r"(?m)^\[INTERFACE-MOTION\] checks=(\d+) failed=(\d+)$"),
+    "steady_fixtures": ("ui/test_steady_fixtures.tscn", 95, 43, r"(?m)^\[STEADY-FIXTURES\] checks=(\d+) failed=(\d+)$"),
+    "graphics_keyboard": ("ui/test_graphics_keyboard.tscn", 65, 31, r"(?m)^\[GRAPHICS-KEYBOARD\] checks=(\d+) failed=(\d+)$"),
+    "master_mute": ("ui/test_master_mute.tscn", 90, 27, r"(?m)^\[MASTER-MUTE\] checks=(\d+) failed=(\d+)$"),
+    "menu_background": ("ui/test_menu_background.tscn", 45, 23, r"(?m)^\[MENU-BACKGROUND\] checks=(\d+) failed=(\d+)$"),
+    "backdrop_rest": ("ui/test_backdrop_rest.tscn", 90, 18, r"(?m)^\[BACKDROP-REST\] checks=(\d+) failed=(\d+)$"),
+    "cafe_print_map": ("mall_reset/cafe_print_map.tscn", 90, 4, r"(?m)^\[MALL-CAFE-MAP\] checks=(\d+) failed=(\d+)$"),
+    "cafe_print": ("mall_reset/cafe_print.gd", 60, 51, r"(?m)^\[CAFE-PRINT\] checks=(\d+) failed=(\d+)$"),
+    "lamp_startup": ("props/test_lamp_startup.gd", 45, 20, r"(?m)^\[LAMP-STARTUP\] checks=(\d+) failed=(\d+)$"),
+    "walk_camera": ("ui/test_walk_camera_comfort.tscn", 60, 24, r"(?m)^\[WALK-CAMERA\] checks=(\d+) failed=(\d+)$"),
+    "character_fall": ("character_gameplay/jump_motion_contract.tscn", 30, 40, r"(?m)^\[JUMP-MOTION-CONTRACT\] checks=(\d+) failed=(\d+)$"),
+    "prop_roughness": ("visuals/test_prop_roughness.gd", 30, 23, r"(?m)^\[PROP-ROUGHNESS\] checks=(\d+) failed=(\d+)$"),
+    "character_fabric": ("visuals/test_character_fabric.gd", 30, 15, r"(?m)^\[CHARACTER-FABRIC\] checks=(\d+) failed=(\d+)$"),
+    "tv_timeline": ("props/test_tv_timeline.gd", 45, 19, r"(?m)^\[TV-TIMELINE\] checks=(\d+) failed=(\d+)$"),
+    "archive_clock": ("visuals/test_archive_clock.tscn", 100, 38, r"(?m)^\[ARCHIVE-CLOCK\] checks=(\d+) failed=(\d+)$"),
+    "clock_motion": ("props/test_clock_motion.gd", 30, 12, r"(?m)^\[CLOCK-MOTION\] checks=(\d+) failed=(\d+)$"),
+    "loading_gate": ("ui/test_loading_gate.gd", 40, 42, r"(?m)^\[LOADING-GATE\] checks=(\d+) failed=(\d+)$"),
     "program_guide": ("horror/program_guide.tscn", 30, 13, r"\[PROGRAM-GUIDE\] checks=(\d+) failed=(\d+)"),
     "launch_state": ("verify_launch_state.tscn", 45, 100, r"\[LAUNCH-STATE\] checks=(\d+) failed=(\d+)"),
     "mission_launch": ("verify_mission_launch.gd", 30, 57, r"\[MISSION-LAUNCH\] checks=(\d+) failed=(\d+)"),
@@ -229,10 +286,31 @@ def assess(name: str, code: int, text: str, timed_out: bool = False, expected_ma
                 problems.append("invalid_audit_report")
     elif name == "compile":
         target_text = (ROOT / "tests/compile_probe.gd").read_text(encoding="utf-8")
-        expected = len(re.findall(r'^\s*"res://[^\n]+",?\s*$', target_text, re.M))
+        # Count each declared path, not just the total: a repeated or unrelated OK
+        # line must never stand in for an uncompiled script. Fail closed if the
+        # probe's literal-array format changes rather than dropping unknown rows.
+        manifest = re.search(r"(?ms)^const TARGETS := \[\s*?\n(.*?)^\]", target_text)
+        expected = []
+        if manifest:
+            for row in manifest[1].splitlines():
+                if not row.strip() or row.lstrip().startswith("#"):
+                    continue
+                path = re.fullmatch(r'\s*"(res://[^"\r\n]+)"\s*,?\s*(?:#.*)?', row)
+                if not path:
+                    problems.append("invalid_compile_manifest")
+                    break
+                expected.append(path[1])
+        if not expected or len(set(expected)) != len(expected):
+            problems.append("empty_or_duplicate_compile_targets")
+        actual = Counter(matches)
         checks = len(matches)
-        if checks != expected or checks == 0:
-            problems.append(f"compiled={checks}/expected={expected}")
+        missing = sorted(set(expected) - actual.keys())
+        unexpected = sorted(actual.keys() - set(expected))
+        repeated = sorted(name for name, count in actual.items() if count > 1)
+        if missing or unexpected or repeated:
+            problems.append("compile_coverage_mismatch")
+            extra.update(compile_missing=missing, compile_unexpected=unexpected,
+                         compile_repeated=repeated)
     elif len(matches) != 1:
         problems.append(f"completion_markers={len(matches)}")
     else:
@@ -392,6 +470,9 @@ def main() -> int:
         target, budget, _, _ = SPECS[name]
         switches = ["--script"] if target.endswith(".gd") else []
         suite_args = [*switches, f"res://tests/{target}"]
+        if name in {"loading_gate", "interface_motion", "backdrop_rest", "steady_fixtures"}:
+            # 用模拟帧时间复现渐入/最短显示/淡出，不能把无界 headless 帧率当 60 Hz。
+            suite_args = ["--fixed-fps", "60", *suite_args]
         expected_maps = None
         if name == "map_audit":
             expected_maps = list(dict.fromkeys(args.audit_maps))

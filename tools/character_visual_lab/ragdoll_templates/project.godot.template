@@ -1,0 +1,8 @@
+config_version=5
+[application]
+config/name="Passive mannequin physics studio"
+run/main_scene="res://studio.tscn"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+[physics]
+3d/physics_engine="Jolt Physics"

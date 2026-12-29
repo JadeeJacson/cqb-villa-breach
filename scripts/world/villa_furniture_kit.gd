@@ -17,7 +17,8 @@ static func _face(st: SurfaceTool, points: Array, normal: Vector3) -> void:
             st.set_uv(Vector2(p.x+p.z,p.y))
             st.add_vertex(p)
 static func bevel(size: Vector3, amount: float=.008) -> ArrayMesh:
-    var key:=str(size)+str(amount)
+    var indexed := OS.get_environment("CQB_VILLA_INDEXED_DETAILS")!="0"
+    var key:=("indexed:" if indexed else "")+str(size)+str(amount)
     if cache.has(key):return cache[key]
     var h:=size*.5
     var b: float=minf(amount,minf(h.x,minf(h.y,h.z))*.4)
@@ -64,6 +65,8 @@ static func bevel(size: Vector3, amount: float=.008) -> ArrayMesh:
                     p[axis]=h[axis]*signs[axis]
                     points.append(p)
                 _face(st,points,signs.normalized())
+    # Index only identical full vertex records; hard edge normals and UVs remain distinct.
+    if indexed: st.index()
     var mesh:=st.commit()
     cache[key]=mesh
     return mesh
@@ -169,6 +172,7 @@ static func stitch(parent: Node3D,id: String,size: Vector3,along_x: bool,fixed: 
         _face(st,points,Vector3.UP)
     var node:=MeshInstance3D.new()
     node.name=id
+    if OS.get_environment("CQB_VILLA_INDEXED_DETAILS")!="0": st.index()
     node.mesh=st.commit()
     node.material_override=mat
     parent.add_child(node)

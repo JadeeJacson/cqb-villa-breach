@@ -37,6 +37,20 @@ func _ready() -> void:
     print("BUDDY_DISTANCE before=",initial," after=",final," at=",buddy.position)
     check(final<initial-3.0 and final<4.0,"real Buddy follows through entrance via baked navigation")
     buddy.set_order(Buddy.Order.HOLD)
+    # Reproduce sustained obstruction without depending on avoidance thread timing.
+    buddy.set_physics_process(false)
+    buddy._nav.target_position = Vector3(-3,0,10)
+    for i in 4:await get_tree().physics_frame
+    buddy._avoid_stall = 1.0
+    buddy._avoid_give = 0.0
+    buddy.velocity = Vector3.ZERO
+    buddy._move_nav(2.0,1.0/60)
+    check(buddy._avoid_give>0 and buddy._rig.tactical.mode=="yield","stalled path triggers a visible sidestep")
+    var serial: int = buddy._rig.tactical.serial
+    buddy.velocity = Vector3.ZERO
+    buddy._move_nav(2.0,1.0/60)
+    check(buddy._rig.tactical.serial==serial,"consecutive blocked frames do not restart the action")
+    buddy.set_physics_process(true)
     # Production physics crossing a dressed shop threshold with actual open Door.
     var door: Door = runtime.doors["1f.p.south_w.service_w"]
     door.swing_open(Vector3(-23,0,14))

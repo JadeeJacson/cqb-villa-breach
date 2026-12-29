@@ -24,7 +24,7 @@ func begin_yield(direction:float,amount:float=1.0) -> bool:
     return _begin(YIELD,signf(direction),clampf(amount,0.0,1.0))
 func react_to_pressure(direction:float,amount:float) -> bool:
     # A stronger pressure event may replace a weaker one; door/yield ownership wins.
-    if mode in [THRESHOLD,YIELD]:return false
+    if mode in [THRESHOLD,YIELD] or not is_finite(amount) or amount<=0.0:return false
     if mode==PRESSURE and amount<=strength:return false
     return _begin(PRESSURE,signf(direction),clampf(amount,0.0,1.0))
 func _begin(next:String,direction:float,amount:float) -> bool:
@@ -47,9 +47,16 @@ func _recompute() -> void:
     if mode==THRESHOLD:
         chest_roll=deg_to_rad(4.0)*side*envelope;weapon_compress=.045*envelope;pelvis_shift=.028*side*envelope
     elif mode==YIELD:
-        chest_roll=deg_to_rad(6.0)*side*envelope;chest_pitch=deg_to_rad(3.0)*envelope;weapon_compress=.065*envelope;pelvis_shift=.040*side*envelope
+        chest_roll=deg_to_rad(6.0)*side*weight
+        chest_pitch=deg_to_rad(3.0)*weight
+        weapon_compress=.065*weight
+        pelvis_shift=.040*side*weight
     elif mode==PRESSURE:
-        chest_roll=deg_to_rad(5.0)*side*envelope*strength;chest_pitch=-deg_to_rad(5.0)*envelope*strength;weapon_compress=.055*envelope*strength
+        # Torso braces first, arms follow. Both settle by the original 300 ms deadline.
+        weight=strength*smoothstep(0.0,.20,t)*(1.0-smoothstep(.20,1.0,t))
+        chest_roll=deg_to_rad(5.0)*side*weight
+        chest_pitch=-deg_to_rad(5.0)*weight
+        weapon_compress=.055*strength*smoothstep(.08,.34,t)*(1.0-smoothstep(.34,1.0,t))
 func sample() -> Dictionary:
     return {"mode":mode,"weight":weight,"side":side,"chest_pitch":chest_pitch,"chest_roll":chest_roll,"weapon_compress":weapon_compress,"pelvis_shift":pelvis_shift}
 func apply_current(sk:Skeleton3D,support:Transform3D) -> void:

@@ -11,6 +11,7 @@ extends RefCounted
 ## `light_budget.gd` 的限流线上（玩家走到哪都掉帧），所以三个灯头里只有中间那盏带光源，
 ## 另外两盏是自发光网格 —— 看着一样亮，账差三倍。
 
+const AmphoraFinish := preload("res://scripts/props/museum_amphora_finish.gd")
 const M = preload("res://scripts/props/props_mat.gd")
 const G = preload("res://scripts/props/props_geo.gd")
 const Wall = preload("res://scripts/props/prop_wall.gd")
@@ -21,7 +22,6 @@ const MARBLE := Color(0.84, 0.83, 0.80)
 const BRONZE := Color(0.36, 0.28, 0.16)
 const STEEL_DARK := Color(0.20, 0.21, 0.23)
 const FABRIC_GREY := Color(0.30, 0.30, 0.33)
-const TERRA := Color(0.52, 0.30, 0.20)
 const GLASS_TINT := Color(0.70, 0.83, 0.87)
 
 
@@ -157,41 +157,14 @@ static func cloche_display(opts: Dictionary) -> Node3D:
     return root
 
 
-## 双耳陶瓶：lathe 瓶身 + 两道扫出来的耳 + 一圈暗色纹带
+## 双耳陶瓶：有厚度的陶壳、环绕瓶腹的芦叶彩绘和两只扫掠耳。
 static func amphora(opts: Dictionary) -> Node3D:
     var root := Node3D.new()
     var h := float(opts.get("h", 0.58))
     var s := float(opts.get("scale", 1.0))
-    var seed := int(opts.get("seed", 2061))
-    var clay := M.surface("ceramic", {"color": TERRA, "seed": seed + 1,
-        "uv": Vector3(2, 2, 1)})
-    var dark := M.surface("solid", {"color": Color(0.16, 0.10, 0.09), "rough": 0.62})
-    var body := PackedVector2Array()
-    body.append(Vector2(0.0, 0.0))
-    body.append(Vector2(0.055 * s, 0.0))
-    body.append(Vector2(0.062 * s, 0.02 * h))
-    body.append(Vector2(0.115 * s, 0.16 * h))
-    body.append(Vector2(0.150 * s, 0.34 * h))
-    body.append(Vector2(0.135 * s, 0.52 * h))
-    body.append(Vector2(0.080 * s, 0.68 * h))
-    body.append(Vector2(0.070 * s, 0.86 * h))
-    body.append(Vector2(0.095 * s, 0.95 * h))
-    body.append(Vector2(0.088 * s, 1.0 * h))
-    body.append(Vector2(0.0, 1.0 * h))
-    root.add_child(G.lathe(body, 16, clay))
-    # 纹带：两道，一粗一细（希腊瓶画就是靠这两圈读出来的）
-    root.add_child(G.node(G.mesh_torus(0.148 * s, 0.010 * h, 16), dark,
-        Vector3(0, 0.36 * h, 0)))
-    root.add_child(G.node(G.mesh_torus(0.082 * s, 0.006 * h, 14), dark,
-        Vector3(0, 0.74 * h, 0)))
-    # 两只耳：从口沿扫到肩，对称两份
-    for sx in [-1.0, 1.0]:
-        var pts := PackedVector3Array()
-        pts.append(Vector3(sx * 0.085 * s, 0.93 * h, 0))
-        pts.append(Vector3(sx * 0.175 * s, 0.80 * h, 0))
-        pts.append(Vector3(sx * 0.185 * s, 0.58 * h, 0))
-        pts.append(Vector3(sx * 0.135 * s, 0.46 * h, 0))
-        root.add_child(G.sweep(pts, 0.014 * s, clay, Vector3.ZERO, false, 7))
+    root.add_child(AmphoraFinish.make_body(h,s))
+    for side in [-1.0,1.0]:
+        root.add_child(AmphoraFinish.make_handle(h,s,side))
     return root
 
 

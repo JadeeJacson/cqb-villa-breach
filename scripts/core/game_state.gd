@@ -21,10 +21,60 @@ var best_scores := {}            # "2026-10-01" -> "S"
 
 # ---- 设置 ----
 var sensitivity := 0.0022        # 鼠标灵敏度（rad / pixel）
+signal master_mute_changed(muted: bool)
+var master_muted := false
 var volume_db := 0.0             # 主音量
 var voice_volume_db := 0.0       # 语音分轨音量（P4-5 F2，0=与总音量齐平）
 var ambience_volume_db := 0.0    # 环境分轨音量（同上）
 var fov := 75.0                  # 基础视场角
+## Independent comfort option, deliberately not part of any graphics quality preset.
+const WALK_BOB_NAMES := ["关闭", "减弱 50%", "标准"]
+var walk_camera_bob := 2:
+    set(value):
+        walk_camera_bob = clampi(value, 0, WALK_BOB_NAMES.size() - 1)
+
+## Still/animated main menu preview, independent of in-game walk motion and quality.
+signal menu_motion_changed(enabled: bool)
+var menu_background_motion := true:
+    set(value):
+        if menu_background_motion == value:
+            return
+        menu_background_motion = value
+        if not ui_reduced_motion:
+            menu_motion_changed.emit(value)
+
+## Accessibility preference for nonessential menu/loading motion. Independent
+## of render presets and of all in-world camera/character motion.
+signal ui_motion_changed(reduced: bool)
+var ui_reduced_motion := false:
+    set(value):
+        if ui_reduced_motion == value:
+            return
+        ui_reduced_motion = value
+        ui_motion_changed.emit(value)
+        if menu_background_motion:
+            menu_motion_changed.emit(not value)
+
+
+## A presentation preference only for fixtures using LampFx. Deliberately
+## independent of menu motion, rendering presets and other light effects.
+signal steady_fixture_lights_changed(enabled: bool)
+var steady_fixture_lights := false:
+    set(value):
+        if steady_fixture_lights == value:
+            return
+        steady_fixture_lights = value
+        steady_fixture_lights_changed.emit(value)
+
+
+func toggle_steady_fixture_lights() -> void:
+    steady_fixture_lights = not steady_fixture_lights
+    save_settings()
+
+
+func menu_motion_enabled() -> bool:
+    return menu_background_motion and not ui_reduced_motion
+
 const FEEL_NAMES := ["关", "减弱", "标准"]
 var fps_feel := 2                # 第一人称枪械手感增强层：0 关 / 1 减弱(50%) / 2 标准
 var hurt_fx := 2                 # 第一人称受击画面（边缘血丝等）：0 关 / 1 减弱(50%) / 2 标准
@@ -630,13 +680,21 @@ func restart() -> void:
 # ============================================================
 
 func _load_settings() -> void:
+    var old_mute := master_muted
+    master_muted = false
     var cfg := ConfigFile.new()
     if cfg.load(SETTINGS_PATH) == OK:
         sensitivity = cfg.get_value("input", "sensitivity", sensitivity)
+        var stored_mute: Variant = cfg.get_value("audio", "master_muted", false)
+        master_muted = stored_mute if stored_mute is bool else false
         volume_db = cfg.get_value("audio", "volume_db", volume_db)
         voice_volume_db = cfg.get_value("audio", "voice_volume_db", voice_volume_db)
         ambience_volume_db = cfg.get_value("audio", "ambience_volume_db", ambience_volume_db)
         fov = cfg.get_value("video", "fov", fov)
+        walk_camera_bob = int(cfg.get_value("video", "walk_camera_bob", 2))
+        menu_background_motion = bool(cfg.get_value("video", "menu_background_motion", true))
+        ui_reduced_motion = bool(cfg.get_value("video", "ui_reduced_motion", false))
+        steady_fixture_lights = bool(cfg.get_value("video", "steady_fixture_lights", false))
         fps_feel = clampi(int(cfg.get_value("video", "fps_feel", fps_feel)), 0, 2)
         hurt_fx = clampi(int(cfg.get_value("video", "hurt_fx", hurt_fx)), 0, 2)
         fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
@@ -747,7 +805,24 @@ func _load_settings() -> void:
         if optic != WeaponData.OPTIC_DOT and not is_unlocked("scope"):
             optic = WeaponData.OPTIC_DOT
     _apply_volume()
+    if old_mute != master_muted:
+        master_mute_changed.emit(master_muted)
     _apply_keybinds()
+
+
+func toggle_ui_motion() -> void:
+    ui_reduced_motion = not ui_reduced_motion
+    save_settings()
+
+
+func toggle_menu_background_motion() -> void:
+    menu_background_motion = not menu_background_motion
+    save_settings()
+
+
+func cycle_walk_camera_bob() -> void:
+    walk_camera_bob = (walk_camera_bob + 1) % WALK_BOB_NAMES.size()
+    save_settings()
 
 
 func cycle_fps_feel() -> void:
@@ -766,10 +841,15 @@ func save_settings() -> void:
     cfg.set_value("input", "keybinds", keybinds)
     cfg.set_value("input", "crouch_toggle", crouch_toggle)
     cfg.set_value("input", "lean_toggle", lean_toggle)
+    cfg.set_value("audio", "master_muted", master_muted)
     cfg.set_value("audio", "volume_db", volume_db)
     cfg.set_value("audio", "voice_volume_db", voice_volume_db)
     cfg.set_value("audio", "ambience_volume_db", ambience_volume_db)
     cfg.set_value("video", "fov", fov)
+    cfg.set_value("video", "walk_camera_bob", walk_camera_bob)
+    cfg.set_value("video", "menu_background_motion", menu_background_motion)
+    cfg.set_value("video", "ui_reduced_motion", ui_reduced_motion)
+    cfg.set_value("video", "steady_fixture_lights", steady_fixture_lights)
     cfg.set_value("video", "fps_feel", clampi(fps_feel, 0, 2))
     cfg.set_value("video", "hurt_fx", clampi(hurt_fx, 0, 2))
     cfg.set_value("video", "nvg_strength", _finite_setting(nvg_strength, 0.6, 1.4, 1.0))
@@ -796,10 +876,27 @@ func save_settings() -> void:
     _apply_volume()
 
 
+## Master mute is an output gate, not a gain preset. Preserve all saved keys
+## when this stand-alone switch is the only thing the person changed.
+func set_master_muted(value: bool) -> Error:
+    if master_muted == value:
+        return OK
+    master_muted = value
+    _apply_volume()
+    master_mute_changed.emit(value)
+    var cfg := ConfigFile.new()
+    var status := cfg.load(SETTINGS_PATH)
+    if status != OK and status != ERR_FILE_NOT_FOUND:
+        return status
+    cfg.set_value("audio", "master_muted", value)
+    return cfg.save(SETTINGS_PATH)
+
+
 func _apply_volume() -> void:
     var idx := AudioServer.get_bus_index("Master")
     if idx >= 0:
         AudioServer.set_bus_volume_db(idx, volume_db)
+        AudioServer.set_bus_mute(idx, master_muted)
     # 分轨（P4-5 F2）：总线由 AudioManager 建（autoload 顺序在后时可能还没建），缺了就跳过
     var vidx := AudioServer.get_bus_index("Voice")
     if vidx >= 0:

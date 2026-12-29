@@ -24,10 +24,11 @@ const _PACKS: Array[JSON] = [
 ]
 
 static var _merged: Dictionary = {}
-# Bounded cache shares immutable primitive visuals, never physics or instance state.
-static var _primitive_mesh_cache: Dictionary = {}
+# Visual-only mesh cache; lifecycle and mesh construction are independent
+# of all prop behavior, transforms and imported model paths.
+const PrimitiveVisual := preload("res://addons/asset_library/props/prop_primitive_visual.gd")
 static func clear_visual_cache() -> void:
-	_primitive_mesh_cache.clear()
+	PrimitiveVisual.clear()
 
 static func data() -> Dictionary:
 	if _merged.is_empty():
@@ -189,54 +190,7 @@ static func _add_model(root: Node3D, p: Dictionary, kind: String) -> void:
 		root.add_child(ph)
 
 static func _merged_mesh(parts: Array, mats: Dictionary) -> MeshInstance3D:
-	if parts.is_empty():
-		return null
-	var identities: Array = []
-	for part in parts:
-		var material = mats.get(part.get("mat", "plastic"))
-		identities.append(material.get_instance_id() if material is Resource else 0)
-	var cache_key := JSON.stringify(parts) + str(identities)
-	if _primitive_mesh_cache.has(cache_key):
-		var cached := MeshInstance3D.new()
-		cached.name = "Visual"
-		cached.mesh = _primitive_mesh_cache[cache_key]
-		return cached
-	var by_mat := {}
-	for p in parts:
-		var m: String = p.get("mat", "plastic")
-		if not by_mat.has(m):
-			var st := SurfaceTool.new()
-			st.begin(Mesh.PRIMITIVE_TRIANGLES)
-			by_mat[m] = st
-		var st: SurfaceTool = by_mat[m]
-		var prim: Mesh
-		if p.has("box"):
-			var bm := BoxMesh.new()
-			bm.size = _v3(p.box)
-			prim = bm
-		else:
-			var cm := CylinderMesh.new()
-			cm.top_radius = p.cyl[0]
-			cm.bottom_radius = p.cyl[0]
-			cm.height = p.cyl[1]
-			cm.radial_segments = 12
-			cm.rings = 1
-			prim = cm
-		var xf := Transform3D(Basis(Vector3.UP, deg_to_rad(float(p.get("rot_y", 0.0)))), _v3(p.pos))
-		st.append_from(prim, 0, xf)
-	var mesh := ArrayMesh.new()
-	for m in by_mat:
-		var st: SurfaceTool = by_mat[m]
-		st.generate_normals()
-		st.commit(mesh)
-		mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(m))
-	var mi := MeshInstance3D.new()
-	mi.name = "Visual"
-	mi.mesh = mesh
-	if _primitive_mesh_cache.size() >= 256:
-		_primitive_mesh_cache.erase(_primitive_mesh_cache.keys()[0])
-	_primitive_mesh_cache[cache_key] = mesh
-	return mi
+	return PrimitiveVisual.build(parts,mats,PropMaterials.default())
 
 static func _static_body(kind: String) -> StaticBody3D:
 	var s := StaticBody3D.new()

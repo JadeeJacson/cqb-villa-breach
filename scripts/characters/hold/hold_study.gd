@@ -1,6 +1,7 @@
 extends "res://scripts/characters/hold/hold_input.gd"
 ## Isolated M3 study, not a production AI/state adapter.
 ## AnimationPlayer remains the ONLY visible bone writer. Bridge keys are prepared on a detached solver.
+const Perf=preload("res://scripts/characters/locomotion/character_perf.gd")
 const PoseSolver=preload("res://scripts/characters/hold/pose_solver.gd")
 const HOLD_ROOT="res://assets/characters/hold/"
 const DIAGNOSTIC=["kneel_hands_up","cuffed_idle","finger_articulation"]
@@ -15,7 +16,9 @@ var pose_cache:Dictionary={}
 var support_grip:=Transform3D.IDENTITY
 var _bridge_library:AnimationLibrary
 func _ready() -> void:
+    var tick:=Perf.start()
     super._ready()
+    tick=Perf.phase("spawn_modules",tick)
     if not load_failure.is_empty():return
     var definition:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(HOLD_ROOT+"animations.json"))
     if definition.is_empty():_fail("Missing hold animations");return
@@ -39,6 +42,7 @@ func _ready() -> void:
     scratch.free()
     hold_initialized=true
     play_study_clip("ready_idle",0.0)
+    Perf.phase("spawn_hold",tick)
 func _matrix(rows:Array) -> Transform3D:
     return Transform3D(Basis(Vector3(rows[0][0],rows[1][0],rows[2][0]),Vector3(rows[0][1],rows[1][1],rows[2][1]),Vector3(rows[0][2],rows[1][2],rows[2][2])),Vector3(rows[0][3],rows[1][3],rows[2][3]))
 func _pose_at(animation:Animation,time:float,scratch:Skeleton3D) -> Array[Transform3D]:

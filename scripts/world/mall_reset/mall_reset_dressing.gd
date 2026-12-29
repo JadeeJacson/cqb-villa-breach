@@ -3,7 +3,19 @@ extends RefCounted
 ## Props hug walls and leave door pockets, room centres and crossing lanes clear:
 ## encounter slots sit in every corner-shop centre, evidence in 3f.security and
 ## b1.shop_ws, and both must stay reachable for real navigation.
+const CafeMenu := preload("res://scripts/world/mall_reset/cafe_menu_card.gd")
 const ROOT := "res://assets/environment/mall_reset/reused/"
+const VisualProfile := preload("res://scripts/world/mall_reset/mall_visual_profile.gd")
+const FixtureLighting := preload("res://scripts/world/mall_reset/mall_fixture_lighting.gd")
+const Foliage := preload("res://scripts/world/mall_reset/mall_planter_foliage.gd")
+var use_realistic_materials := false
+var use_local_fixtures := false
+var use_finish_v2 := false
+var use_rooted_foliage := false
+var use_unit_box_batches := false
+var unit_box_batch_stats: Dictionary = {}
+var planter_sources: Array[Dictionary] = []
+var planter_bounds_rejected := 0
 var materials: Dictionary = {}
 var scenes: Dictionary = {}
 var instances := 0
@@ -24,6 +36,7 @@ func material(key: String) -> StandardMaterial3D:
         m.emission = Color("ffe2ab")
         m.emission_energy_multiplier = 1.2
     if key in ["metal", "metal_dark"]: m.metallic = .65
+    if use_realistic_materials: VisualProfile.dress_material(m, key, use_finish_v2)
     materials[key] = m
     return m
 
@@ -88,6 +101,10 @@ func model(parent: Node3D, key: String, at: Vector3, yaw: float = 0.0, solid: bo
     instance.position = at
     instance.rotation.y = yaw
     if solid: _mesh_collisions(instance)
+    if use_rooted_foliage and key in Foliage.KEYS:
+        var planter := Foliage.source(instance,key)
+        if not planter.is_empty(): planter_sources.append(planter)
+        else: planter_bounds_rejected += 1
     instances += 1
     real_instances += 1
     return instance
@@ -178,13 +195,19 @@ func build(root: Node3D, level: Dictionary) -> Dictionary:
             "shop_wn","shop_ws","shop_en","shop_es":
                 _shop(props,room,local_id,room.floor,center,y,b)
             # gallery_w/e are short open connectors and stay clear.
-        if room.purpose not in ["stairwell", "courtyard", "atrium"]:
+        if room.purpose not in ["stairwell", "courtyard", "atrium"] and not (use_local_fixtures and FixtureLighting.has_fixture(room)):
             box(props,Vector3(minf(3.0,(b[1]-b[0])*.5),.04,.18),center+Vector3(0,3.05,0),"led_warm",false)
 
     _identity(root,level,elevations)
     _finish_interiors(root,level,elevations)
     var batches := batch_primitives(root)
-    return {"compound_body_savings":compound_savings,"collision_shapes_preserved":true,"primitive_batches":batches,"instances":instances,"real_model_instances":real_instances,"collision_bodies":bodies-compound_savings,"primitive_meshes":meshes}
+    var counts := {"compound_body_savings":compound_savings,"collision_shapes_preserved":true,"primitive_batches":batches,"instances":instances,"real_model_instances":real_instances,"collision_bodies":bodies-compound_savings,"primitive_meshes":meshes}
+    if use_unit_box_batches:
+        counts.unit_box_batches = unit_box_batch_stats
+    if use_rooted_foliage:
+        counts.rooted_foliage = Foliage.install(root,planter_sources)
+        counts.rooted_foliage.rejected_bounds = planter_bounds_rejected
+    return counts
 
 # --- Corner shops -----------------------------------------------------------
 # Outer wall (x edge) carries the single service/core door at dz=-0.7; the
@@ -318,12 +341,14 @@ func _shop(props: Node3D, room: Dictionary, local_id: String, floor_id: String, 
             model(props,"paper_bag_real",at.call(-s_out*1.6,2.6,.98))
             model(props,"paper_bag_real",at.call(-s_out*2.4,2.6,.98))
             model(props,"suggestion_box_locked_real",at.call(-s_out*1.4,2.85,.98))
-    var back_sign := sign_at(props,"员工通道",Vector3(b[0]+.15 if west else b[1]-.15,y+2.72,center.z),yaw_in)
-    back_sign.font_size = 28
-    back_sign.pixel_size = .006
+    if not use_finish_v2:
+        var back_sign := sign_at(props,"员工通道",Vector3(b[0]+.15 if west else b[1]-.15,y+2.72,center.z),yaw_in)
+        back_sign.font_size = 28
+        back_sign.pixel_size = .006
     var fascia: String = {"b1":"metal_dark","1f":"wood_light","2f":"beige","3f":"red"}[floor_id]
     box(props,Vector3((b[1]-b[0])-.4,.25,.12),Vector3(center.x,y+2.6,b[3]-.15),fascia,false)
-    sign_at(props,room.label,Vector3(center.x,y+2.8,b[3]-.3))
+    if not use_finish_v2:
+        sign_at(props,room.label,Vector3(center.x,y+2.8,b[3]-.3))
 
 func _dining_set(props: Node3D, at: Vector3, chairs: int = 2) -> void:
     model(props,"dining_table_oak_real",at,0,true)
@@ -354,10 +379,12 @@ func _lobby(props: Node3D, center: Vector3, y: float, floor_id: String) -> void:
 func _cafe(props: Node3D, center: Vector3, y: float, floor_id: String) -> void:
     # x -22..-8, z 10..18; service door pocket at (-22, 13.3).
     model(props,"shop_counter_real",center+Vector3(-3,0,-2),0,true)
-    model(props,"checkout_terminal_real",center+Vector3(-3,1,-2))
+    # The imported counter's flat worktop is 0.96 m high; keep the full bases on it.
+    model(props,"checkout_terminal_real",center+Vector3(-3,.96,-2))
     retail(props,"fridge_display",center+Vector3(4,0,-2))
-    model(props,"menu_clip_stand_real",center+Vector3(-3.2,.98,-1.55))
-    model(props,"retail_paper_cup_stack_real",center+Vector3(-2.7,.98,-1.7))
+    var stand := model(props,"menu_clip_stand_real",center+Vector3(-3.26,.96,-1.79))
+    CafeMenu.attach(stand, floor_id)
+    model(props,"retail_paper_cup_stack_real",center+Vector3(-2.7,.96,-1.77))
     _dining_set(props,center+Vector3(3,-0.0,1.5))
     _dining_set(props,center+Vector3(-3,0,1.5))
     model(props,"water_pitcher_enamel_real",center+Vector3(3,.77,1.5))
@@ -440,7 +467,8 @@ func _kiosk(props: Node3D, at: Vector3) -> void:
     retail(props,"snack_box",at+Vector3(-.45,1.05,.2))
     retail(props,"drink_bottles",at+Vector3(.3,1.05,.15))
     model(props,"price_stand_real",at+Vector3(.75,1.05,.25))
-    sign_at(props,"限时精选",at+Vector3(0,1.95,.62))
+    if not use_finish_v2:
+        sign_at(props,"限时精选",at+Vector3(0,1.95,.62))
 
 func _atrium(props: Node3D, center: Vector3, floor_id: String, y: float) -> void:
     # 12x8 hall with open edges to the galleries; keep the N-S crossing clear.
@@ -453,7 +481,8 @@ func _atrium(props: Node3D, center: Vector3, floor_id: String, y: float) -> void
                 box(props,Vector3(.09,1.35,.09),island+Vector3(dx,1.75,.6),"metal_dark",false)
             retail(props,"snack_box",island+Vector3(-.4,1.05,.2))
             retail(props,"drink_bottles",island+Vector3(.35,1.05,.15))
-            sign_at(props,"服务岛",island+Vector3(0,1.95,.8))
+            if not use_finish_v2:
+                sign_at(props,"服务岛",island+Vector3(0,1.95,.8))
         model(props,"rectangular_planter_trough_real",center+Vector3(-3.9,0,-3.4),0,true)
         model(props,"rectangular_planter_trough_real",center+Vector3(3.9,0,-3.4),0,true)
         model(props,"planter_ceramic_real",center+Vector3(-3.9,0,3.4),0,true)
@@ -593,36 +622,94 @@ func _staff(props: Node3D, center: Vector3, y: float) -> void:
     model(props,"waste_bin_real",center+Vector3(2.4,0,-1.6),0,true)
     model(props,"suggestion_box_locked_real",center+Vector3(-2.5,0,-1.6))
 
+## Candidate uses the same spatial cells and only stock, static, opaque boxes.
+## Keep the historical exact-size groups for rollback and for materials that
+## depend on local UVs, texture channels outside our world-space PBR contract,
+## or nondefault mesh/instance state.
+static func unit_box_batches_enabled() -> bool:
+    return OS.get_environment("CQB_MALL_UNIT_BOX_BATCHES") != "0"
+
+static func unit_box_eligible(mi: MeshInstance3D) -> bool:
+    var mesh := mi.mesh as BoxMesh
+    var mat := mi.material_override as StandardMaterial3D
+    if mesh == null or mat == null or mesh.size.x <= 0 or mesh.size.y <= 0 or mesh.size.z <= 0 or not mesh.size.is_finite():
+        return false
+    # Forward+ MultiMesh uses its model basis for normals. Axis-aligned
+    # box face normals keep their direction under positive size scaling;
+    # do not normalize shear, negative scale, or already-scaled transforms.
+    var basis := mi.global_transform.basis
+    if basis.determinant() <= 0 or not basis.is_equal_approx(basis.orthonormalized()):
+        return false
+    if mesh.subdivide_width != 0 or mesh.subdivide_height != 0 or mesh.subdivide_depth != 0 or mesh.flip_faces or mesh.add_uv2 or mesh.material != null:
+        return false
+    if mi.get_surface_override_material(0) != null or mi.material_overlay != null or mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_ON or mi.layers != 1 or not mi.is_visible_in_tree():
+        return false
+    if mi.visibility_range_begin != 0 or mi.visibility_range_end != 0 or mi.extra_cull_margin != 0 or mi.custom_aabb != AABB():
+        return false
+    if mat.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED or mat.anisotropy_enabled or mat.heightmap_enabled or mat.uv2_triplanar or mat.detail_enabled or mat.billboard_mode != BaseMaterial3D.BILLBOARD_DISABLED:
+        return false
+    # Restrict textured variants to the existing world-space scan channels.
+    # New/custom local-UV materials fall back rather than assuming equivalence.
+    for property in mat.get_property_list():
+        var field: String = property.name
+        if field.ends_with("_texture") and mat.get(field) is Texture2D:
+            if field not in ["albedo_texture","normal_texture","roughness_texture","metallic_texture","ao_texture"] or not (mat.uv1_triplanar and mat.uv1_world_triplanar):
+                return false
+    return not mat.ao_on_uv2
+
+static func _cell(mi: MeshInstance3D) -> Vector3i:
+    var p: Vector3 = mi.global_position
+    return Vector3i(floori(p.x/16),floori((p.y+3.6)/4.2),floori(p.z/16))
+
+static func _unit_transform(root: Node3D, mi: MeshInstance3D) -> Transform3D:
+    return root.global_transform.affine_inverse()*mi.global_transform*Transform3D(Basis.from_scale(mi.mesh.size),Vector3.ZERO)
+
 func batch_primitives(root: Node3D) -> int:
     var groups: Dictionary = {}
-    _collect_batches(root,groups)
+    _collect_batches(root,groups,use_unit_box_batches)
+    var unit: BoxMesh
+    var baseline: Dictionary = {}
+    var unit_groups := 0
+    var unit_instances := 0
+    if use_unit_box_batches:
+        unit = BoxMesh.new()
+        unit.size = Vector3.ONE
+        _collect_batches(root,baseline,false)
     for key: String in groups:
         var rows: Array = groups[key]
+        var normalized := key.begins_with("unit:")
         var batch := MultiMeshInstance3D.new()
         var multi := MultiMesh.new()
         multi.transform_format = MultiMesh.TRANSFORM_3D
-        multi.mesh = rows[0].mesh
+        multi.mesh = unit if normalized else rows[0].mesh
         multi.instance_count = rows.size()
         batch.multimesh = multi
         batch.material_override = rows[0].material_override
         root.add_child(batch)
+        if normalized:
+            unit_groups += 1
+            unit_instances += rows.size()
         for i in rows.size():
             var mi: MeshInstance3D = rows[i]
-            multi.set_instance_transform(i,root.global_transform.affine_inverse()*mi.global_transform)
+            # Only the render-instance transform is scaled. Reparent exact
+            # original child/collider transforms before freeing the old mesh.
+            multi.set_instance_transform(i,_unit_transform(root,mi) if normalized else root.global_transform.affine_inverse()*mi.global_transform)
             for child in mi.get_children(): child.reparent(root,true)
             mi.free()
+    if use_unit_box_batches:
+        unit_box_batch_stats = {"profile":"mall-unit-box-batches-v1","exact_size_groups":baseline.size(),"groups":groups.size(),"unit_groups":unit_groups,"unit_instances":unit_instances}
     return groups.size()
 
-func _collect_batches(node: Node, groups: Dictionary) -> void:
-    if node is MeshInstance3D and node.get_meta("mall_primitive",false):
-        var size: Vector3 = node.mesh.size
-        # Spatially bounded batches: avoid one store drawing every identical shelf on all floors.
-        var p: Vector3 = node.global_position
-        var cell := Vector3i(floori(p.x/16),floori((p.y+3.6)/4.2),floori(p.z/16))
-        var key := str(cell)+str(size)+str(node.material_override.get_instance_id())
+func _collect_batches(node: Node, groups: Dictionary, normalize := false) -> void:
+    if node is MeshInstance3D and node.get_meta("mall_primitive",false) and node.mesh is BoxMesh and node.material_override != null:
+        # Same cells as the historical batching; no cross-floor merging.
+        var cell := _cell(node)
+        var key := str(cell)+str(node.mesh.size)+str(node.material_override.get_instance_id())
+        if normalize and unit_box_eligible(node):
+            key = "unit:"+str(cell)+str(node.material_override.get_instance_id())
         if not groups.has(key): groups[key] = []
         groups[key].append(node)
-    for child in node.get_children(): _collect_batches(child,groups)
+    for child in node.get_children(): _collect_batches(child,groups,normalize)
 
 ## Group only non-cover bodies within one fixture and penetration material.
 ## Every CollisionShape3D/world transform is preserved: not an inflated AABB proxy.
@@ -678,7 +765,7 @@ func _identity(root: Node3D, level: Dictionary, elevations: Dictionary) -> void:
             board.font_size = 36
             board.pixel_size = .006
             board.modulate = Color("f0eee1")
-        if id in ["service_w","service_e"]:
+        if not use_finish_v2 and id in ["service_w","service_e"]:
             sign_at(root,"疏散梯 ↑   "+room.floor.to_upper()+"\n后勤区域 · 非营业通道",Vector3(x,y+2.3,b[2]+.15))
 
 ## Final visual layer is deliberately collision-free and above/against existing fixtures.
@@ -722,11 +809,12 @@ func _finish_interiors(root: Node3D, level: Dictionary, elevations: Dictionary) 
                 poster.pixel_size = .004
                 poster.modulate = Color("f0eee1")
             # Individual ceiling rafts and recessed-looking track lights, above 2.6m.
-            box(detail,Vector3(5.8,.12,6.6),Vector3(x,y+3.17,z),"metal_dark",false)
+            box(detail,Vector3(5.8,.12,6.6),Vector3(x,y+3.17,z),"ceiling_panel" if use_finish_v2 else "metal_dark",false)
             for dx in [-2.1,2.1]:
                 box(detail,Vector3(.11,.08,5.4),Vector3(x+dx,y+3.06,z),"black",false)
-                for dz in [-2.0,0.0,2.0]:
-                    box(detail,Vector3(.3,.12,.38),Vector3(x+dx,y+2.97,z+dz),"led_warm",false)
+                if not (use_local_fixtures and FixtureLighting.has_fixture(room)):
+                    for dz in [-2.0,0.0,2.0]:
+                        box(detail,Vector3(.3,.12,.38),Vector3(x+dx,y+2.97,z+dz),"led_warm",false)
             # Merchandise on existing wall fixtures, never a new floor obstruction.
             if room.floor in ["1f","2f"]:
                 for dz in [-2.4,2.4]:
@@ -740,43 +828,50 @@ func _finish_interiors(root: Node3D, level: Dictionary, elevations: Dictionary) 
                             else:
                                 box(detail,Vector3(.12,.26,.19),pos,"wood_light" if column%2==0 else "white",false)
         if id in ["gallery_n","gallery_s"]:
-            # A suspended architectural rhythm frames, rather than fills, the atrium.
-            for dx in [-9.0,-6.0,-3.0,0.0,3.0,6.0,9.0]:
-                box(detail,Vector3(.10,.20,4.8),Vector3(x+dx,y+3.10,z),"wood_light",false)
-            for dx in [-8.0,8.0]:
-                for leaf in 5:
-                    var foliage := MeshInstance3D.new()
-                    var mesh := SphereMesh.new()
-                    mesh.radius = .29
-                    mesh.height = .75
-                    mesh.radial_segments = 6
-                    mesh.rings = 3
-                    foliage.mesh = mesh
-                    foliage.material_override = material("identity_2f")
-                    detail.add_child(foliage)
-                    foliage.position = Vector3(x+dx+(leaf-2)*.24,y+1.64,z+1.65)
-                    foliage.rotation.z = (leaf-2)*.17
-                    meshes += 1
-            for i in 2:
-                var ad := sign_at(detail,ads[id][i],Vector3(x+(6.0 if i==1 else -6.0),y+1.9,z-4.93 if id=="gallery_n" else z+4.93))
-                ad.font_size = 26
-                ad.pixel_size = .005
-                ad.modulate = Color("e8d9b0")
+            # M4: remove the floating decorative ribs seen in the native review.
+            # They are not structural members or actual lamp supports.
+            if not use_finish_v2:
+                for dx in [-9.0,-6.0,-3.0,0.0,3.0,6.0,9.0]:
+                    box(detail,Vector3(.10,.20,4.8),Vector3(x+dx,y+3.10,z),"wood_light",false)
+            if not use_rooted_foliage:
+                for dx in [-8.0,8.0]:
+                    for leaf in 5:
+                        var foliage := MeshInstance3D.new()
+                        var mesh := SphereMesh.new()
+                        mesh.radius = .29
+                        mesh.height = .75
+                        mesh.radial_segments = 6
+                        mesh.rings = 3
+                        foliage.mesh = mesh
+                        foliage.material_override = material("identity_2f")
+                        detail.add_child(foliage)
+                        foliage.position = Vector3(x+dx+(leaf-2)*.24,y+1.64,z+1.65)
+                        foliage.rotation.z = (leaf-2)*.17
+                        meshes += 1
+            if not use_finish_v2:
+                for i in 2:
+                    var ad := sign_at(detail,ads[id][i],Vector3(x+(6.0 if i==1 else -6.0),y+1.9,z-4.93 if id=="gallery_n" else z+4.93))
+                    ad.font_size = 26
+                    ad.pixel_size = .005
+                    ad.modulate = Color("e8d9b0")
         if id in ["lobby","south_w","south_e","gallery_w","gallery_e"] or (id=="atrium" and room.floor in ["b1","1f"]):
-            box(detail,Vector3(minf(7.0,b[1]-b[0]-1.0),.12,minf(5.0,b[3]-b[2]-1.0)),Vector3(x,y+3.17,z),"metal_dark",false)
-            for dx in [-1.8,1.8]:
-                box(detail,Vector3(.11,.08,minf(4.0,b[3]-b[2]-1.4)),Vector3(x+dx,y+3.06,z),"black",false)
-        if id=="lobby":
-            # Directory high on the north fascia, leaving every doorway untouched.
+            box(detail,Vector3(minf(7.0,b[1]-b[0]-1.0),.12,minf(5.0,b[3]-b[2]-1.0)),Vector3(x,y+3.17,z),"ceiling_panel" if use_finish_v2 else "metal_dark",false)
+            # These two rails do not carry fixtures. Keep the actual shop
+            # tracks above, but remove unused public-area rails in M4.
+            if not use_finish_v2:
+                for dx in [-1.8,1.8]:
+                    box(detail,Vector3(.11,.08,minf(4.0,b[3]-b[2]-1.4)),Vector3(x+dx,y+3.06,z),"black",false)
+        if id=="lobby" and not use_finish_v2:
+            # This second directory has no backing board; keep only the mounted one in _identity.
             var board := sign_at(detail,"南 门 / SOUTH GATE    "+room.floor.to_upper()+"\n3F 餐饮 · 管理室    2F 阅读 · 生活\n1F 零售 · 服务    B1 仓储 · 收货",Vector3(x,y+2.75,b[3]-.18),PI)
             board.font_size = 28
             board.pixel_size = .005
-        if id in ["service_w","service_e","service_turn"] or room.purpose=="stairwell":
+        if not use_finish_v2 and (id in ["service_w","service_e","service_turn"] or room.purpose=="stairwell"):
             var sign := sign_at(detail,"安 全 出 口 / EXIT  →\n"+room.floor.to_upper()+"  疏散楼梯 · 保持畅通",Vector3(x,y+2.4,b[2]+.18))
             sign.font_size = 28
             sign.pixel_size = .005
             sign.modulate = Color("8bd8ab")
-        if room.id in ["3f.security","b1.shop_ws"]:
+        if not use_finish_v2 and room.id in ["3f.security","b1.shop_ws"]:
             var task := sign_at(detail,"管理办公室 · 行动目标" if room.floor=="3f" else "收货仓储 · 行动目标",Vector3(x,y+2.6,b[3]-.2))
             task.font_size = 32
             task.pixel_size = .005

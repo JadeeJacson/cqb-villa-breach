@@ -33,6 +33,12 @@ var on := true
 var extras: Array = []
 
 ## 运行时
+# This fixture-only comfort path starts from the values actually last written,
+# even when selected during an irregular tube strike or in a paused menu.
+var _steady := false
+var _last_lit := 0.0
+var _last_glow := 0.0
+const STEADY_RISE := .45
 var _warm := 1.0          # 预热进度 0..1（白炽灯丝的热惯性）
 var _t := 0.0
 var _seed_i := 0
@@ -40,10 +46,27 @@ var _strike := 0.0        # 荧光灯启动：还没点着的累计时间
 
 
 func _ready() -> void:
+    # An initially unpowered lamp is cold; do not spend the first frames cooling a filament that never lit.
+    _warm = 1.0 if on else 0.0
     _seed_i = absi(hash(get_instance_id())) % 9973
+    # The prop toolkit can also run standalone without a game autoload.
+    var prefs := get_node_or_null("/root/GameState")
+    if prefs != null and prefs.has_signal("steady_fixture_lights_changed"):
+        _steady = bool(prefs.get("steady_fixture_lights"))
+        prefs.connect("steady_fixture_lights_changed", _set_steady)
     if light != null and not light.is_in_group("villa_lights"):
         light.add_to_group("villa_lights")
     _write(1.0 if on else 0.0, 1.0 if on else 0.0)
+
+
+func _set_steady(enabled: bool) -> void:
+    if enabled == _steady:
+        return
+    _steady = enabled
+    if not enabled:
+        # Do not replay a cold-start sequence when a powered fixture was steady.
+        _warm = _last_glow if on else 0.0
+        _strike = 1.6 if on else 0.0
 
 
 func set_on(v: bool) -> void:
@@ -53,6 +76,8 @@ func set_on(v: bool) -> void:
     if not on:
         _warm = 0.0 if mode == Mode.INCANDESCENT else 1.0
         _strike = 0.0
+        if _steady:
+            _write(0.0, 0.0)
 
 
 func toggle() -> void:
@@ -65,6 +90,13 @@ func is_on() -> bool:
 
 func _process(delta: float) -> void:
     _t += delta
+    if _steady:
+        if not on:
+            _write(0.0, 0.0)
+        else:
+            var step := maxf(delta, 0.0) / STEADY_RISE
+            _write(move_toward(_last_lit, 1.0, step), move_toward(_last_glow, 1.0, step))
+        return
     if mode == Mode.INCANDESCENT:
         # 热惯性：灯丝 ~0.45s 升到全亮，光比灯丝再慢半拍（玻璃壳和房间亮起来要更久一点）
         var goal := 1.0 if on else 0.0
@@ -141,13 +173,16 @@ func _faulty() -> float:
 
 
 func _write(lit: float, glow: float) -> void:
+    _last_lit = lit
+    _last_glow = glow
     if light != null:
         light.light_energy = base_energy * lit
     if filament != null and filament.material_override is StandardMaterial3D:
         var fm := filament.material_override as StandardMaterial3D
         fm.emission_energy_multiplier = maxf(base_filament * glow, 0.0)
-        # 灯丝没热起来时是暗红色，不是"变暗的白"
-        fm.emission = Tex.kelvin_to_rgb(clampf(600.0 + 2100.0 * glow, 600.0, kelvin))
+        # A warming filament changes hue up to its own rating. Tubes/LEDs keep their authored tint.
+        if mode == Mode.INCANDESCENT:
+            fm.emission = Tex.kelvin_to_rgb(lerpf(600.0, kelvin, clampf(glow, 0.0, 1.0)))
     if envelope != null and envelope.material_override is StandardMaterial3D:
         var em := envelope.material_override as StandardMaterial3D
         if em.emission_enabled:

@@ -9,10 +9,14 @@
   "binary_source_versioning": "not_yet_configured; generated source rebuildable; hand-edited files not overwritten",
   "source_sha256": {
     "data/levels/villa_living_wing.json": "6235c136ad6bc1d77e861ca1203b017b619f03ac14b4b694de826c0caf698c02",
-    "tools/art/build_villa_living.py": "912087ff2e38096b6b4ab57f64b9d7ee7c061be205a87cf9c57bd0417388c9c6",
-    "tools/art/prepare_villa_textures.py": "54e5c2ccd43ac8b914b3d3335663ca2d64fd86794edc14fb9aece36e6fd8a612",
+    "tools/art/build_villa_living.py": "a392504de2bf10da4b066d72a694aeb69a651644f51514c9c48b193452b5957d",
+    "tools/art/prepare_villa_textures.py": "d6809c95e876b0c1f6ed3b88efbf140c3dc05c2c807368ff9989330790b98ff7",
     "tools/art/embed_gltf.py": "dc0fdeae5a21f090ff4caf2f15ef6666ddd4613f821b8c61c3688cb959925bfd",
-    "data/art/villa_texture_sources.json": "da7113d2d7bd0f23da7d412400ac735cdc98e6e6fca33141c486e554bf828cc0"
+    "data/art/villa_texture_sources.json": "da7113d2d7bd0f23da7d412400ac735cdc98e6e6fca33141c486e554bf828cc0",
+    "tools/art/villa_book_layout.py": "7ddb9c489dab0c95c2339a5a658271a87ce4b05fba7392700754825332abd547",
+    "tools/art/villa_cushion_panels.py": "be6ffde43bfd5ba43a9a066b7ac5b44c6a4602b15d232e5e2cf71e8de0a3b44e",
+    "tools/art/villa_bentwood_uv.py": "d56ffc31a9032d1682207ba34f31f384186f520560f0dc60294eba229e7a685d",
+    "tools/art/villa_wood_rod_uv.py": "2d56ce8f2793cc8330eba5d61d2fea0e6d7879362e3ff2debe6c7745b6794dba"
   },
   "texture_provenance": "data/art/villa_texture_sources.json",
   "assets": [
@@ -35,7 +39,7 @@
       "id": "surfaces",
       "file": "surfaces.gltf",
       "type": "geometry",
-      "sha256": "97e6784bccc1f2edc2d616bde13fca777ebd49940eb00ffcc8f48c2dc275b807",
+      "sha256": "7840eeb0d0a18b420113fc9376981e96e0b9c0710541c82475c8aebd9cf018fc",
       "bytes": 13852,
       "meshes": 7,
       "nodes": 7,
@@ -88,12 +92,12 @@
       "id": "sofa",
       "file": "sofa.gltf",
       "type": "geometry",
-      "sha256": "6a6adca12e47ad9be7f9083b748f0b6f93f268a42a20a885c42c5e655b8e2270",
-      "bytes": 322761,
+      "sha256": "85dcf0881344f3c21da8287c01b638e99f11f94fdb502d7773257e2d19bcec89",
+      "bytes": 320921,
       "meshes": 6,
       "nodes": 6,
       "primitives": 6,
-      "triangles": 8860,
+      "triangles": 8804,
       "embedded_images": 0,
       "material_names": [
         "VL_Walnut",
@@ -108,7 +112,7 @@
       "id": "armchair",
       "file": "armchair.gltf",
       "type": "geometry",
-      "sha256": "1fa0ab6b54a32b8bc87eeff69b8c5d7b79d6d65f7d52e1e66d83b07614fcf977",
+      "sha256": "9876494158d819f6158c6934b984e7516b9241ff893c3e2030c129d3817d11b7",
       "bytes": 113681,
       "meshes": 2,
       "nodes": 2,
@@ -124,8 +128,8 @@
       "id": "dining_chair",
       "file": "dining_chair.gltf",
       "type": "geometry",
-      "sha256": "8cdc0457cd747361c90b21ea5b0023257c03774e6fd09b43b679c996c5149a82",
-      "bytes": 94707,
+      "sha256": "c1128541c9896557ce03504eba652ce8e61b3e73152c873abae487955f6b7067",
+      "bytes": 100167,
       "meshes": 3,
       "nodes": 3,
       "primitives": 3,
@@ -141,8 +145,8 @@
       "id": "coffee_table",
       "file": "coffee_table.gltf",
       "type": "geometry",
-      "sha256": "fa07f9933a003273e1731d0f12fc17f545a7af63df1f649b0d21a7e9a8185ba5",
-      "bytes": 97257,
+      "sha256": "bfda17db72bfa2d32c486a429e0a8bbcdee720bb2042719a7d44a9f84682e847",
+      "bytes": 97599,
       "meshes": 2,
       "nodes": 2,
       "primitives": 2,
@@ -173,8 +177,8 @@
       "id": "side_table",
       "file": "side_table.gltf",
       "type": "geometry",
-      "sha256": "e6d9654ae4880a3b7a20fa7d0deb1aa0aa6ed78fa211ccb6f7aab6b3a7476fc2",
-      "bytes": 40507,
+      "sha256": "e2ecc7dc59833114759e2ee6ae3771b9136443ab8d5d909ece025918de5bed38",
+      "bytes": 40895,
       "meshes": 3,
       "nodes": 3,
       "primitives": 3,
@@ -190,8 +194,8 @@
       "id": "sideboard",
       "file": "sideboard.gltf",
       "type": "geometry",
-      "sha256": "f3121e3baf8ee7461fecd81e96ab75b4eaeb1551397a96d0d2d8ceffc0e057f8",
-      "bytes": 149037,
+      "sha256": "5eb6b38b422c86279d65426d9dce23eeb583790fee3d30c58a5e4ceebc0ee1f1",
+      "bytes": 157571,
       "meshes": 9,
       "nodes": 9,
       "primitives": 9,
@@ -213,8 +217,8 @@
       "id": "media_console",
       "file": "media_console.gltf",
       "type": "geometry",
-      "sha256": "d8991df14f5674e7dbf31baa0c8e6337b9f27ea0aa8de90739997d9c89452c55",
-      "bytes": 112971,
+      "sha256": "cee567e06bf5915360b570a013913650e7e95b4482b5d7f0011db157f1bcdf16",
+      "bytes": 119799,
       "meshes": 8,
       "nodes": 8,
       "primitives": 8,
@@ -235,8 +239,8 @@
       "id": "bookcase",
       "file": "bookcase.gltf",
       "type": "geometry",
-      "sha256": "9db87276c84a7571d8249fca280fe8a2c541fdf0a7d12a18b098329519e2d6dc",
-      "bytes": 425179,
+      "sha256": "1b26f88bf2054557e358983869f7fd2606f5dfb7f72cf99bed2de0b6b351cb49",
+      "bytes": 493790,
       "meshes": 8,
       "nodes": 8,
       "primitives": 8,
@@ -291,8 +295,8 @@
       "id": "floor_lamp",
       "file": "floor_lamp.gltf",
       "type": "geometry",
-      "sha256": "63bc512f80fcaae4c71669d2834823b64d16135385867d34e2710d5366c4f8d7",
-      "bytes": 45326,
+      "sha256": "5ec2b6e36ae7380fb651f4882d8f5ea33019dece58fb9eb4dbed91f51d434c5b",
+      "bytes": 45628,
       "meshes": 4,
       "nodes": 4,
       "primitives": 4,
@@ -309,8 +313,8 @@
       "id": "pendant_round",
       "file": "pendant_round.gltf",
       "type": "geometry",
-      "sha256": "810195da86d5ec815820c4b501d16c51b7f1b32a9ae986ede721a5d1494d3059",
-      "bytes": 54281,
+      "sha256": "ebc2b1c03ffbb5754d2631ecf411ccb3e8fe495a88af6be14a80792e59a383d3",
+      "bytes": 54751,
       "meshes": 3,
       "nodes": 3,
       "primitives": 3,
@@ -395,12 +399,12 @@
       "id": "plant_large",
       "file": "plant_large.gltf",
       "type": "geometry",
-      "sha256": "a228f1fac64d5159a09b0f74a32d1e7f72388917fcb7fa0d0ca8462b87e31259",
-      "bytes": 268103,
+      "sha256": "ef41e419a44ba8e872e50c11685af7859410c74953c73ee36b10d6c06e90b768",
+      "bytes": 318625,
       "meshes": 5,
       "nodes": 5,
       "primitives": 5,
-      "triangles": 7324,
+      "triangles": 6540,
       "embedded_images": 0,
       "material_names": [
         "VL_CeramicDark",
@@ -414,12 +418,12 @@
       "id": "garden_tree",
       "file": "garden_tree.gltf",
       "type": "geometry",
-      "sha256": "9b38ffeab96f64427fcb73e3ed1f3769774305c455514aa177c06e93c56d1d1b",
-      "bytes": 268437,
+      "sha256": "33ab7f64159db0c408eff3ce8835034e60ff5e57c07a4795e524227161341b15",
+      "bytes": 318959,
       "meshes": 5,
       "nodes": 5,
       "primitives": 5,
-      "triangles": 7324,
+      "triangles": 6540,
       "embedded_images": 0,
       "material_names": [
         "VL_CeramicDark",
@@ -453,12 +457,12 @@
       "id": "dining_props",
       "file": "dining_props.gltf",
       "type": "geometry",
-      "sha256": "570a2ab11ef9ee94aef6f2e0c89f156cd65d790db2286c208b5c65f753ac6f19",
-      "bytes": 295646,
+      "sha256": "8840475485b9b9455fcb75eb5dab663fb11f62ed7d94ee97a430a4f5219fe0e8",
+      "bytes": 298889,
       "meshes": 7,
       "nodes": 7,
       "primitives": 7,
-      "triangles": 7292,
+      "triangles": 7244,
       "embedded_images": 0,
       "material_names": [
         "VL_CeramicDark",
@@ -474,12 +478,12 @@
       "id": "garden",
       "file": "garden.gltf",
       "type": "geometry",
-      "sha256": "de503db29053c1dedfeac1092f5af5a349680069bf97b5c563ee831f01cdbec6",
-      "bytes": 437633,
+      "sha256": "6679bfa24a085187ae0656b89c9adacc11504141d4066af724741dcb638bba4d",
+      "bytes": 455896,
       "meshes": 6,
       "nodes": 6,
       "primitives": 6,
-      "triangles": 11516,
+      "triangles": 11236,
       "embedded_images": 0,
       "material_names": [
         "VL_Stone",
@@ -567,5 +571,291 @@
     }
   ],
   "geometry_origin": "Original project Blender authoring; no downloaded furniture/character model.",
-  "layout_origin": "Redesigned for furnished sightlines and circulation, not an obligatory copy of old box maps."
+  "layout_origin": "Redesigned for furnished sightlines and circulation, not an obligatory copy of old box maps.",
+  "lathe_uv_repair": {
+    "tool": "tools/art/repair_villa_lathe_uv.py",
+    "tool_sha256": "13c41f8b43ac655e165b52b9fdd7c26d6f8716dc0cf6292ee52ee50c8a2c12c2",
+    "geometry_origin": "Original authored glTF; positions, normals, triangles and node transforms preserved",
+    "assets": {
+      "coffee_table": {
+        "from_sha256": "fa07f9933a003273e1731d0f12fc17f545a7af63df1f649b0d21a7e9a8185ba5",
+        "to_sha256": "bfda17db72bfa2d32c486a429e0a8bbcdee720bb2042719a7d44a9f84682e847",
+        "meshes": {
+          "coffee_table__VL_Walnut": {
+            "caps_repaired": 104,
+            "seams_repaired": 12,
+            "extra_vertices": 8,
+            "collapsed_before": 104,
+            "collapsed_after": 0
+          }
+        }
+      },
+      "side_table": {
+        "from_sha256": "e6d9654ae4880a3b7a20fa7d0deb1aa0aa6ed78fa211ccb6f7aab6b3a7476fc2",
+        "to_sha256": "e2ecc7dc59833114759e2ee6ae3771b9136443ab8d5d909ece025918de5bed38",
+        "meshes": {
+          "side_table__VL_Walnut": {
+            "caps_repaired": 60,
+            "seams_repaired": 8,
+            "extra_vertices": 5,
+            "collapsed_before": 60,
+            "collapsed_after": 0
+          },
+          "side_table__VL_Stone": {
+            "caps_repaired": 76,
+            "seams_repaired": 6,
+            "extra_vertices": 4,
+            "collapsed_before": 76,
+            "collapsed_after": 0
+          }
+        }
+      },
+      "floor_lamp": {
+        "from_sha256": "63bc512f80fcaae4c71669d2834823b64d16135385867d34e2710d5366c4f8d7",
+        "to_sha256": "5ec2b6e36ae7380fb651f4882d8f5ea33019dece58fb9eb4dbed91f51d434c5b",
+        "meshes": {
+          "floor_lamp__VL_FabricOat": {
+            "caps_repaired": 0,
+            "seams_repaired": 12,
+            "extra_vertices": 7,
+            "collapsed_before": 0,
+            "collapsed_after": 0
+          }
+        }
+      }
+    }
+  },
+  "leaf_uv_finish": {
+    "tool": "tools/art/repair_villa_leaf_uv.py",
+    "tool_sha256": "ec4950a7a0240ed17bc96f2e275a377d7c5f7fd98c2862930ebc7ae73dd6275c",
+    "geometry_origin": "Original Villa lanceolate leaves; valid indexed corners unchanged, coincident tip faces removed",
+    "assets": {
+      "plant_large": {
+        "from_sha256": "a228f1fac64d5159a09b0f74a32d1e7f72388917fcb7fa0d0ca8462b87e31259",
+        "to_sha256": "ef41e419a44ba8e872e50c11685af7859410c74953c73ee36b10d6c06e90b768",
+        "meshes": {
+          "plant_large__VL_LeafLight": {
+            "leaves": 66,
+            "triangles_before": 2112,
+            "triangles_after": 1848,
+            "removed_zero_area": 264,
+            "vertices": 1782
+          },
+          "plant_large__VL_Leaf": {
+            "leaves": 130,
+            "triangles_before": 4160,
+            "triangles_after": 3640,
+            "removed_zero_area": 520,
+            "vertices": 3510
+          }
+        }
+      },
+      "garden_tree": {
+        "from_sha256": "9b38ffeab96f64427fcb73e3ed1f3769774305c455514aa177c06e93c56d1d1b",
+        "to_sha256": "33ab7f64159db0c408eff3ce8835034e60ff5e57c07a4795e524227161341b15",
+        "meshes": {
+          "garden_tree__VL_LeafLight": {
+            "leaves": 66,
+            "triangles_before": 2112,
+            "triangles_after": 1848,
+            "removed_zero_area": 264,
+            "vertices": 1782
+          },
+          "garden_tree__VL_Leaf": {
+            "leaves": 130,
+            "triangles_before": 4160,
+            "triangles_after": 3640,
+            "removed_zero_area": 520,
+            "vertices": 3510
+          }
+        }
+      },
+      "garden": {
+        "from_sha256": "de503db29053c1dedfeac1092f5af5a349680069bf97b5c563ee831f01cdbec6",
+        "to_sha256": "6679bfa24a085187ae0656b89c9adacc11504141d4066af724741dcb638bba4d",
+        "meshes": {
+          "garden__VL_LeafLight": {
+            "leaves": 24,
+            "triangles_before": 768,
+            "triangles_after": 672,
+            "removed_zero_area": 96,
+            "vertices": 648
+          },
+          "garden__VL_Leaf": {
+            "leaves": 46,
+            "triangles_before": 1472,
+            "triangles_after": 1288,
+            "removed_zero_area": 184,
+            "vertices": 1242
+          }
+        }
+      },
+      "dining_props": {
+        "from_sha256": "570a2ab11ef9ee94aef6f2e0c89f156cd65d790db2286c208b5c65f753ac6f19",
+        "to_sha256": "8840475485b9b9455fcb75eb5dab663fb11f62ed7d94ee97a430a4f5219fe0e8",
+        "meshes": {
+          "dining_props__VL_LeafLight": {
+            "leaves": 12,
+            "triangles_before": 384,
+            "triangles_after": 336,
+            "removed_zero_area": 48,
+            "vertices": 324
+          }
+        }
+      }
+    }
+  },
+  "clothbound_books": {
+    "bookcase": {
+      "before": "9db87276c84a7571d8249fca280fe8a2c541fdf0a7d12a18b098329519e2d6dc",
+      "after": "1b26f88bf2054557e358983869f7fd2606f5dfb7f72cf99bed2de0b6b351cb49",
+      "books": {
+        "VL_Paper": 10,
+        "VL_BookGreen": 9,
+        "VL_BookOchre": 7,
+        "VL_BookBlue": 7
+      }
+    },
+    "sideboard": {
+      "before": "f3121e3baf8ee7461fecd81e96ab75b4eaeb1551397a96d0d2d8ceffc0e057f8",
+      "after": "5eb6b38b422c86279d65426d9dce23eeb583790fee3d30c58a5e4ceebc0ee1f1",
+      "books": {
+        "VL_Paper": 2,
+        "VL_BookGreen": 1,
+        "VL_BookOchre": 1,
+        "VL_BookBlue": 1
+      }
+    },
+    "media_console": {
+      "before": "d8991df14f5674e7dbf31baa0c8e6337b9f27ea0aa8de90739997d9c89452c55",
+      "after": "cee567e06bf5915360b570a013913650e7e95b4482b5d7f0011db157f1bcdf16",
+      "books": {
+        "VL_Paper": 1,
+        "VL_BookGreen": 1,
+        "VL_BookOchre": 1,
+        "VL_BookBlue": 1
+      }
+    }
+  },
+  "full_export_source_sha256": {
+    "data/levels/villa_living_wing.json": "6235c136ad6bc1d77e861ca1203b017b619f03ac14b4b694de826c0caf698c02",
+    "tools/art/build_villa_living.py": "912087ff2e38096b6b4ab57f64b9d7ee7c061be205a87cf9c57bd0417388c9c6",
+    "tools/art/prepare_villa_textures.py": "54e5c2ccd43ac8b914b3d3335663ca2d64fd86794edc14fb9aece36e6fd8a612",
+    "tools/art/embed_gltf.py": "dc0fdeae5a21f090ff4caf2f15ef6666ddd4613f821b8c61c3688cb959925bfd",
+    "data/art/villa_texture_sources.json": "da7113d2d7bd0f23da7d412400ac735cdc98e6e6fca33141c486e554bf828cc0"
+  },
+  "spun_brass_chart": {
+    "source_sha256": "810195da86d5ec815820c4b501d16c51b7f1b32a9ae986ede721a5d1494d3059",
+    "triangles": 960,
+    "split_vertices": 11,
+    "collapsed_before": 96,
+    "collapsed_after": 0,
+    "seam_triangles_before": 20,
+    "target_sha256": "ebc2b1c03ffbb5754d2631ecf411ccb3e8fe495a88af6be14a80792e59a383d3",
+    "tool": "tools/art/repair_villa_spun_brass.py"
+  },
+  "sewn_sofa_cushions": {
+    "source_sha256": "6a6adca12e47ad9be7f9083b748f0b6f93f268a42a20a885c42c5e655b8e2270",
+    "target_sha256": "85dcf0881344f3c21da8287c01b638e99f11f94fdb502d7773257e2d19bcec89",
+    "per_cover_triangles_before": 588,
+    "per_cover_triangles_after": 560,
+    "tool": "tools/art/repair_villa_sofa_cushions.py"
+  },
+  "floor_top_chart_repair": {
+    "tool": "tools/art/repair_villa_floor_charts.py",
+    "tool_sha256": "43466073daedc6334ed71871d0442bf60ad4c67864221c435bed484fdb4920e8",
+    "from_sha256": "97e6784bccc1f2edc2d616bde13fca777ebd49940eb00ffcc8f48c2dc275b807",
+    "to_sha256": "7840eeb0d0a18b420113fc9376981e96e0b9c0710541c82475c8aebd9cf018fc",
+    "geometry_origin": "Original floor indices, positions, transforms and sides preserved. Only four top vertex UV/normal pairs per slab updated.",
+    "floors": {
+      "FloorLiving": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 0,
+        "anchor_xz": [
+          -4,
+          1
+        ]
+      },
+      "FloorEntry": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 0,
+        "anchor_xz": [
+          -2,
+          6.5
+        ]
+      },
+      "FloorDining": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 4,
+        "anchor_xz": [
+          -4,
+          1
+        ]
+      },
+      "FloorGallery": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 4,
+        "anchor_xz": [
+          -2,
+          6.5
+        ]
+      },
+      "FloorLower": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 4,
+        "anchor_xz": [
+          -2,
+          6.5
+        ]
+      },
+      "FloorUpper": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 4,
+        "anchor_xz": [
+          3,
+          -3.9
+        ]
+      },
+      "FloorUpperGallery": {
+        "top_vertices": 4,
+        "phase_changed_vertices": 2,
+        "anchor_xz": [
+          3,
+          -3.9
+        ]
+      }
+    }
+  },
+  "bentwood_uv_repair": {
+    "tool": "tools/art/villa_bentwood_uv.py",
+    "tool_sha256": "d56ffc31a9032d1682207ba34f31f384186f520560f0dc60294eba229e7a685d",
+    "from_sha256": "8cdc0457cd747361c90b21ea5b0023257c03774e6fd09b43b679c996c5149a82",
+    "to_sha256": "ec056ae16d40fba56d0211e12d6f0f2d758f0a1a2fdd309c2bc4b3241df09c1e",
+    "geometry_origin": "Original bentwood shell and all triangle-corner positions and normals preserved. Rechart UV only; split shared corners where a rim island requires it.",
+    "triangles": 864,
+    "collapsed_before": 116,
+    "collapsed_after": 0,
+    "extra_vertices": 128
+  },
+  "wood_rod_uv_repair": {
+    "tool": "tools/art/villa_wood_rod_uv.py",
+    "tool_sha256": "2d56ce8f2793cc8330eba5d61d2fea0e6d7879362e3ff2debe6c7745b6794dba",
+    "geometry_origin": "Only original cylinder atlas UV coordinates rescaled. Existing positions, normals, indices, seam topology, material maps and authored placements remain.",
+    "assets": {
+      "armchair": {
+        "rods": 6,
+        "triangles": 360,
+        "uv_vertices": 396,
+        "from_sha256": "1fa0ab6b54a32b8bc87eeff69b8c5d7b79d6d65f7d52e1e66d83b07614fcf977",
+        "to_sha256": "9876494158d819f6158c6934b984e7516b9241ff893c3e2030c129d3817d11b7"
+      },
+      "dining_chair": {
+        "rods": 6,
+        "triangles": 328,
+        "uv_vertices": 364,
+        "from_sha256": "ec056ae16d40fba56d0211e12d6f0f2d758f0a1a2fdd309c2bc4b3241df09c1e",
+        "to_sha256": "c1128541c9896557ce03504eba652ce8e61b3e73152c873abae487955f6b7067"
+      }
+    }
+  }
 }

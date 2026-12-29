@@ -5,7 +5,9 @@ extends CanvasLayer
 ## 排版：字号与颜色只从 ui_kit 取；居中的标题走 `Ui.label_c`（pos 传的是**中心**）。
 
 const Ui := preload("res://scripts/ui/ui_kit.gd")
+const Motion := preload("res://scripts/ui/ui_motion.gd")
 ## 画质与性能面板（与主菜单共用同一份实现）
+const MasterMute := preload("res://scripts/ui/master_mute_control.gd")
 const GraphicsPanel = preload("res://scripts/ui/graphics_panel.gd")
 
 signal resume_requested
@@ -37,6 +39,7 @@ var _blood_btn: Button
 var _feel_btn: Button
 var _hurt_btn: Button
 ## 画质与性能面板：自带的 CanvasLayer（layer 50），压在暂停菜单之上
+var _graphics_entry: Button
 var _graphics_panel: CanvasLayer
 
 
@@ -175,9 +178,11 @@ func _ready() -> void:
     add_child(nvg_panel)
     # 底行两个入口：左边夜视设置，右边画质与性能（各 240 宽，430/850 两个中心不打架）。
     _mk_btn(root, "夜视设置", Vector2(430, 660), func() -> void: nvg_panel.visible = true)
-    _mk_btn(root, "画质与性能", Vector2(850, 660), func() -> void:
+    _graphics_entry = _mk_btn(root, "画质与性能", Vector2(850, 660), func() -> void:
         if _graphics_panel != null:
             _graphics_panel.open_panel())
+    GraphicsPanel.Keyboard.enable(_graphics_entry)
+    var mute_entry := MasterMute.add_to(root,_graphics_entry)
     var nvg_bg := ColorRect.new()
     nvg_bg.color = Color(0.02, 0.03, 0.025, 0.98)
     nvg_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -210,11 +215,22 @@ func _ready() -> void:
     _graphics_panel = GraphicsPanel.new()
     _graphics_panel.name = "画质与性能"
     add_child(_graphics_panel)
+    var sync_mute_visibility := func() -> void:
+        mute_entry.visible = not (_bind_panel.visible or nvg_panel.visible or _graphics_panel.visible)
+    for cover in [_bind_panel, nvg_panel, _graphics_panel]:
+        cover.visibility_changed.connect(sync_mute_visibility)
+    sync_mute_visibility.call()
     # 菜单收起时把面板一起收起：CanvasLayer 的可见性不随父节点走，得自己收。
     visibility_changed.connect(func() -> void:
         if not visible and _graphics_panel != null:
             _graphics_panel.close_panel())
     visibility_changed.connect(_play_open)
+    GameState.ui_motion_changed.connect(_sync_motion)
+
+
+func _sync_motion(reduced: bool) -> void:
+    if reduced:
+        Motion.settle(self)
 
 
 ## 打开时整页淡入 0.16s：暂停那一下从游戏画面里"浮"出来，而不是啪地盖上去。
@@ -226,6 +242,7 @@ func _play_open() -> void:
     var tw := create_tween()
     tw.tween_property(_root, "modulate:a", 1.0, 0.16) \
         .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+    Motion.track(self, tw)
 
 
 ## 悬停高亮淡入：主题里的 hover 是「啪」地换一块底色，这里给每颗按钮一份自己的
@@ -242,7 +259,8 @@ func _hover_fade(b: Button) -> void:
         sb.bg_color.a = 0.0
         var tw := create_tween()
         tw.tween_property(sb, "bg_color:a", target, 0.12) \
-            .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT))
+            .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+        Motion.track(self, tw))
 
 
 ## pos 传的是**中心**（旧写法 `pos - (200,0)` 配 400 宽等价，现在换成 label_c 好让 audit 量得到）
@@ -390,6 +408,16 @@ func _refresh_bind_texts() -> void:
             b.text = "按 新 键 ..."
         else:
             b.text = _current_key_str(action_name)
+
+
+func _input(event: InputEvent) -> void:
+    if not GraphicsPanel.Keyboard.is_navigation_tab(event):
+        return
+    if not visible or _graphics_panel == null or _graphics_panel.visible or _awaiting_action != "":
+        return
+    if (_bind_panel != null and _bind_panel.visible) or (has_node("NightVisionSettings") and get_node("NightVisionSettings").visible):
+        return
+    GraphicsPanel.Keyboard.start_from_tab(_graphics_entry)
 
 
 func _unhandled_input(event: InputEvent) -> void:

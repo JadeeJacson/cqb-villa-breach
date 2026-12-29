@@ -18,6 +18,9 @@ var standby: MeshInstance3D = null
 var channel := "news"
 var frames := 6
 var fps := 6.0
+# Screen emission belongs to the program frames; the room's OmniLight uses
+# base_energy independently. Keep the factory-specified optical setting.
+var display_emission := 1.15
 var base_energy := 0.62
 var size := 128
 
@@ -36,10 +39,10 @@ func _ready() -> void:
 
 
 func set_channel(ch: String) -> void:
-    if ch == channel and _switch <= 0.0:
+    if ch == channel:
         return
     channel = ch
-    _switch = 0.22
+    _switch = 0.0 if ch == "off" else 0.22
     _build(ch)
 
 
@@ -55,22 +58,48 @@ func toggle_channel() -> String:
 func _build(ch: String) -> void:
     _mats.clear()
     _lum.clear()
-    for i in frames:
-        var m: StandardMaterial3D = M.surface("screen", {"channel": ch, "phase": i, "size": size})
+    # Standby is one static glass material: do not generate six identical pictures.
+    var frame_count := 1 if ch == "off" else maxi(1, frames)
+    for i in frame_count:
+        var m: StandardMaterial3D = M.surface("screen", {"channel": ch, "phase": i, "size": size, "energy": display_emission})
         _mats.append(m)
-        _lum.append(_avg_luma(m))
+        _lum.append(_shared_luma(m))
+    _phase = posmod(_phase, _mats.size())
     _write()
+    set_process(ch != "off")
 
 
 ## 平均亮度从贴图上直接读，而不是凭"新闻台应该多亮"写死 —— 换一张图，光就跟着变。
 ## 16×16 网格抽样（不是逐像素，也不指望 mipmap：get_region 读不到 mipmap 的级别）。
-static func _avg_luma(m: StandardMaterial3D) -> float:
-    var t: Texture2D = m.albedo_texture
-    if t == null:
-        return 0.5
-    var im := t.get_image()
-    if im == null:
-        return 0.5
+const FRAME_LUMA_META := &"_villa_tv_frame_luma_v1"
+
+# Only used for production program textures. The scalar belongs to the
+# texture, not to a TV or a light; two sets may use different emission without
+# duplicating images or GPU readbacks. No global cache holds textures alive.
+static func _shared_luma(m:StandardMaterial3D)->float:
+    var texture:=m.albedo_texture
+    if texture==null:return 0.5
+    if texture.has_meta(FRAME_LUMA_META):return float(texture.get_meta(FRAME_LUMA_META))
+    var image:=texture.get_image()
+    if image==null or image.is_empty():return 0.5
+    var value:=_sample_image(image)
+    texture.set_meta(FRAME_LUMA_META,value)
+    # Resource change invalidates even if a caller updates pixels in-place.
+    # Bind a weak ref: a signal must not keep its own texture alive.
+    texture.changed.connect(_invalidate_frame.bind(weakref(texture)),CONNECT_ONE_SHOT)
+    return value
+
+static func _invalidate_frame(reference:WeakRef)->void:
+    var texture:=reference.get_ref() as Texture2D
+    if texture!=null and texture.has_meta(FRAME_LUMA_META):texture.remove_meta(FRAME_LUMA_META)
+
+# Kept as a fresh independent computation for diagnostics and arbitrary materials.
+static func _avg_luma(m:StandardMaterial3D)->float:
+    if m.albedo_texture==null:return 0.5
+    var image:=m.albedo_texture.get_image()
+    return _sample_image(image) if image!=null and not image.is_empty() else 0.5
+
+static func _sample_image(im:Image)->float:
     var w := im.get_width()
     var h := im.get_height()
     var step := maxi(w / 16, 1)
@@ -89,13 +118,19 @@ static func _avg_luma(m: StandardMaterial3D) -> float:
 
 
 func _process(delta: float) -> void:
-    _t += delta
-    if _switch > 0.0:
-        _switch -= delta
+    if channel == "off" or _mats.is_empty() or delta <= 0.0:
+        return
+    var was_switching := _switch > 0.0
+    _switch = maxf(0.0, _switch - delta)
     var step := 1.0 / maxf(fps, 0.5)
-    if _t >= step:
-        _t -= step
-        _phase = (_phase + 1) % frames
+    _t += delta
+    var elapsed_frames := floori(_t / step)
+    if elapsed_frames > 0:
+        # Time controls the shown frame; a hitch skips past expired frames in
+        # one update instead of replaying them over the next several renders.
+        _t = fmod(_t, step)
+        _phase = posmod(_phase + elapsed_frames, _mats.size())
+    if elapsed_frames > 0 or (was_switching and _switch == 0.0):
         _write()
 
 
@@ -113,7 +148,7 @@ func _write() -> void:
     var show_static := _switch > 0.0
     var idx := _phase
     if show_static:
-        idx = posmod(idx * 3 + _seed, frames)
+        idx = posmod(idx * 3 + _seed, _mats.size())
     if screen_mi != null and idx < _mats.size():
         screen_mi.material_override = _mats[idx]
     if light != null and idx < _lum.size():

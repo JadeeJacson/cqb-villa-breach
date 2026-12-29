@@ -21,6 +21,7 @@ func _ready() -> void:
     t_enums()
     t_pose_math()
     t_recoil()
+    t_handling()
     t_land()
     t_actions()
     t_sprint_ads()
@@ -324,3 +325,33 @@ func t_determinism() -> void:
         if not (out[0][i] as Transform3D).is_equal_approx(out[1][i]):
             same = false
     check(same, "pipeline replay identical")
+
+
+func t_handling() -> void:
+    var kick := {}
+    for id in ["ak","ar15","m870"]:
+        var pipe := Pipe.new()
+        pipe.handling = Pipe.HANDLING[id]
+        pipe.feel = 1.0
+        pipe.reset(false)
+        pipe.on_shot(Vector2.ZERO,0.0)
+        var at_30 := pipe.step(1.0/30,{}, {})
+        kick[id] = pipe.parts.spring_pos.z
+        pipe.reset(false)
+        pipe.on_shot(Vector2.ZERO,0.0)
+        for i in 4: pipe.step(1.0/120,{}, {})
+        check(pipe.xf.is_equal_approx(at_30),id+" recoil cadence independence")
+        for i in 120: pipe.step(1.0/120,{}, {})
+        check(pipe.xf.is_equal_approx(Transform3D.IDENTITY),id+" settled")
+        pipe.step(.2,{"clearance":1.0},{})
+        check(pipe.parts.spring_pos.z>.05,id+" close wall retracts stock")
+        pipe.step(.1,{"clearance":1.0,"ads":1.0},{})
+        check(pipe.xf.is_equal_approx(Transform3D.IDENTITY),id+" sights exempt")
+        pipe.reset(false)
+        check(pipe.step(0.0,{},{}).is_equal_approx(Transform3D.IDENTITY),id+" no tuck after switch")
+        var plain := Pipe.new()
+        plain.reset(false)
+        pipe.feel = 0.0
+        for test in [pipe,plain]: test.on_shot(Vector2.ZERO,.5)
+        check(pipe.step(.05,{"clearance":1.0},{})==plain.step(.05,{},{}),id+" off keeps old curve")
+    check(kick.m870>kick.ak and kick.ak>kick.ar15,"three distinct impulses")

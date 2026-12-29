@@ -85,6 +85,7 @@ var _restraint_entry:Array[Transform3D]=[]
 var _restraint_feet:Dictionary={}
 var _restraint_hands:Dictionary={}
 func _capture_restraint() -> void:
+    tactical.cancel()
     _restraint_entry=Solver.snapshot(actor.skeleton)
     for side:String in ["L","R"]:
         _restraint_feet[side]=actor.skeleton.get_bone_global_pose(_bone("foot."+side))
@@ -134,7 +135,9 @@ func _release_death_weapon(_visual:Node3D,_world:Node3D,inherited_velocity:Vecto
     # Death can arrive on the spawn frame, before update() caches WeaponMount.
     if not is_instance_valid(_gun):_gun=joint("Hand_R").get_node_or_null("WeaponMount")
     if _gun==null or not is_instance_valid(_gun) or not _gun.visible or actor==null or actor.weapon_meshes.is_empty():return null
+    var prop_tick:=Perf.start()
     var result:=drop_visual_weapon(_gun)
+    Perf.phase("death_prop",prop_tick)
     if is_instance_valid(result):result.linear_velocity+=inherited_velocity
     return result
 func _ensure_death_presenter() -> String:
@@ -167,10 +170,13 @@ func present_death(hit_position:Vector3,hit_direction:Vector3,part:String,is_hea
     if is_instance_valid(death_presenter) and death_presenter.started:return true
     if not hit_position.is_finite() or not hit_direction.is_finite():return false
     var direction:=hit_direction.normalized() if hit_direction.length_squared()>.000001 else -global_basis.z
+    var tick:=Perf.start()
     var handoff:=make_death_handoff(hit_position,direction,DEATH_IMPULSE_NS,part,is_head,seed)
     var body:=get_parent() as CharacterBody3D
     var root_velocity:Vector3=body.velocity if body!=null else Vector3.ZERO
+    tick=Perf.phase("death_capture",tick)
     var failure:=_ensure_death_presenter()
+    tick=Perf.phase("death_setup",tick)
     if not failure.is_empty():
         var scale_detail:=str(actor.skeleton.global_basis.get_scale()) if is_instance_valid(actor) and is_instance_valid(actor.skeleton) else "unavailable"
         push_warning("Production ragdoll setup rejected: "+failure+" scale="+scale_detail)
@@ -185,6 +191,7 @@ func present_death(hit_position:Vector3,hit_direction:Vector3,part:String,is_hea
     else:
         context.death_effect={"kind":"gun"}
     failure=death_presenter.present(context)
+    tick=Perf.phase("death_present",tick)
     if not failure.is_empty():push_warning("Production ragdoll presentation rejected: "+failure);return false
     # The observer belongs to the registry-owned kit, not the surviving gameplay
     # root. Audio failure must never stack a legacy death over live physics.
@@ -198,6 +205,7 @@ func present_death(hit_position:Vector3,hit_direction:Vector3,part:String,is_hea
     death_registry_id=death_registry.adopt(actor,death_presenter,death_aftermath)
     tactical.cancel();cue.kind="none";cue.has_hand=false;turn.reset();jump_motion.cancel()
     if death_registry_id<0:push_warning("Production corpse was presented but registry adoption failed")
+    Perf.phase("death_adopt",tick)
     return true # Physics already started: never stack a legacy fallback now.
 func _apply_restraint(delta:float) -> void:
     restraint.advance(delta)
@@ -243,8 +251,9 @@ func _apply_gaze(delta:float) -> void:
     var blend:=1.0-exp(-delta*12.0)
     _gaze_yaw=lerp_angle(_gaze_yaw,yaw,blend);_gaze_pitch=lerpf(_gaze_pitch,pitch,blend)
     var facing:=upper_basis*Basis(Vector3.UP,_gaze_yaw)*Basis(Vector3.RIGHT,_gaze_pitch-cue.nod_pitch())*Vector3.FORWARD
-    UpperBody.orient_head(actor.skeleton,facing)
+    UpperBody.orient_head(actor.skeleton,facing,not Solver.batched_limbs)
 func build(materials:Dictionary) -> void:
+    var tick:=Perf.start()
     super.build(materials)
     _toss_rng.seed=hash(str(get_parent().get_path()))
     joint("Root").visible=false
@@ -254,7 +263,9 @@ func build(materials:Dictionary) -> void:
     for port:String in joints:
         for child:Node in (joints[port] as Node3D).get_children():
             if child is MeshInstance3D:_legacy_meshes.append(child);child.visible=false
+    tick=Perf.phase("spawn_ports",tick)
     actor=Actor.new();actor.name="SkinnedCharacter";add_child(actor)
+    tick=Perf.phase("spawn_actor",tick)
     actor.tree_exiting.connect(_on_death_visual_removed,CONNECT_ONE_SHOT)
     if not actor.movement_ready:
         push_error("Gameplay character could not load: "+actor.load_failure);return
@@ -271,6 +282,7 @@ func build(materials:Dictionary) -> void:
     cue.build(actor.skeleton,actor.pose_cache)
     _tint(materials)
     _sync_ports()
+    Perf.phase("spawn_bind",tick)
 func _bone(name:String) -> int:
     return int(_bone_indices.get(name,-1))
 func _bone_point(name:String) -> Vector3:
@@ -408,18 +420,18 @@ func update(delta:float,speed:float,pose_full:bool=true) -> void:
             sk.set_bone_pose_rotation(i,sk.get_bone_pose_rotation(i)*Quaternion.IDENTITY.slerp(deltas[n],_aim_mix))
         var chest:=_bone("spine02")
         sk.set_bone_pose_rotation(chest,sk.get_bone_pose_rotation(chest)*Quaternion(Vector3.RIGHT,_pitch_mix-recoil*.055-flinch*.10)*Quaternion(Vector3.BACK,flinch_roll*flinch*.08))
-        sk.force_update_all_bone_transforms()
+        if not Solver.batched_limbs: sk.force_update_all_bone_transforms()
         # Neutral correction is faded out while moving; crouch/lean/restraint
         # keep their authored paths. Apply BEFORE contact/weapon/turn solvers.
-        UpperBody.natural_stand(sk,(1.0-smoothstep(.04,.35,speed))*(1.0-(0.0 if restraint.bound else clampf(crouch,0,1))) if not crouched else 0.0)
+        UpperBody.natural_stand(sk,(1.0-smoothstep(.04,.35,speed))*(1.0-(0.0 if restraint.bound else clampf(crouch,0,1))) if not crouched else 0.0,not Solver.batched_limbs)
         Actor.lower_right_elbow(sk)
         var right:=sk.get_bone_global_pose(_bone("wrist.R"))
-        Solver.arm(sk,"L",right*actor.support_grip,_bone_point("lowerarm01.L"))
+        Solver.arm(sk,"L",right*actor.support_grip,_bone_point("lowerarm01.L"),not Solver.batched_limbs)
         _carry_ready=lerpf(_carry_ready,1.0-_aim_mix,1.0-exp(-delta*10.0))
         var run_target:float=(1.0-_aim_mix)*clampf((speed-1.85)/.70,0.0,1.0) if wanted=="run_forward" else 0.0
         _run_carry=lerpf(_run_carry,run_target,1.0-exp(-delta*10.0))
         var phase:float=actor.animation_player.current_animation_position/maxf(actor.animation_player.current_animation_length,.001)
-        UpperBody.weapon_carry(sk,actor.support_grip,_carry_ready,_run_carry,phase,-_pitch_mix,_butt_in_hand)
+        UpperBody.weapon_carry(sk,actor.support_grip,_carry_ready,_run_carry,phase,-_pitch_mix,_butt_in_hand,not Solver.batched_limbs)
         tactical.apply_current(sk,actor.support_grip)
         Actor.lean_from_waist(sk,-_lean_mix*deg_to_rad(35.0))
         if jump_motion.active():turn.reset()
@@ -428,7 +440,7 @@ func update(delta:float,speed:float,pose_full:bool=true) -> void:
         _contact_feet(body,sk)
         _perf_phase=Perf.phase("feet",_perf_phase)
         _apply_gaze(delta)
-        UpperBody.aim_head_toward_weapon(sk,_aim_mix)
+        UpperBody.aim_head_toward_weapon(sk,_aim_mix,not Solver.batched_limbs)
         cue.apply_arm(sk)
     if special!="":turn.reset()
     if restraint.mode=="standing_bound":
@@ -497,7 +509,7 @@ func _contact_feet(body:CharacterBody3D,sk:Skeleton3D) -> void:
         if absf(correction)>.35:continue
         foot.origin=sk.to_local(world+Vector3.UP*correction)
         var knee:=_bone_point("lowerleg01."+side)+Vector3(0,0,.3)
-        Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,foot,knee)
+        Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,foot,knee,not Solver.batched_limbs)
         ground_contacts+=1
 func _sync_ports() -> void:
     var sk:Skeleton3D=actor.skeleton
@@ -612,18 +624,35 @@ func _bake_prop_cpu(mesh:MeshInstance3D,bake_space:Transform3D=Transform3D.IDENT
         var bones:PackedInt32Array=arrays[Mesh.ARRAY_BONES]
         var weights:PackedFloat32Array=arrays[Mesh.ARRAY_WEIGHTS]
         var influences:=bones.size()/vertices.size()
-        for v in vertices.size():
-            var point:=Vector3.ZERO;var normal:=Vector3.ZERO
-            for k in int(influences):
-                var index:int=v*int(influences)+k;var weight:=weights[index]
-                if weight<=0.0:continue
-                var bind:=bones[index]
-                var transform:Transform3D=bind_frames[bind]
-                point+=(transform*vertices[v])*weight
-                if not normals.is_empty():normal+=transform.basis*normals[v]*weight
-            vertices[v]=bake_space*point
-            if not normals.is_empty():normals[v]=(bake_space.basis*normal).normalized()
+        # A rigid surface can use packed vector transforms. Validate every
+        # influence first, and keep bind and bake operations in reference order.
+        var rigid:=_rigid_bind(bones,weights,vertices.size())
+        if rigid>=0:
+            var frame:Transform3D=bind_frames[rigid]
+            vertices=bake_space*(frame*vertices)
+            if not normals.is_empty():
+                normals=Transform3D(bake_space.basis,Vector3.ZERO)*(Transform3D(frame.basis,Vector3.ZERO)*normals)
+                for v in normals.size():normals[v]=normals[v].normalized()
+        else:
+            for v in vertices.size():
+                var point:=Vector3.ZERO;var normal:=Vector3.ZERO
+                for k in int(influences):
+                    var index:int=v*int(influences)+k;var weight:=weights[index]
+                    if weight<=0.0:continue
+                    var bind:=bones[index]
+                    var transform:Transform3D=bind_frames[bind]
+                    point+=(transform*vertices[v])*weight
+                    if not normals.is_empty():normal+=transform.basis*normals[v]*weight
+                vertices[v]=bake_space*point
+                if not normals.is_empty():normals[v]=(bake_space.basis*normal).normalized()
         arrays[Mesh.ARRAY_VERTEX]=vertices;arrays[Mesh.ARRAY_NORMAL]=normals
         arrays[Mesh.ARRAY_BONES]=null;arrays[Mesh.ARRAY_WEIGHTS]=null;arrays[Mesh.ARRAY_TANGENT]=null
         result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
     return result
+
+static func _rigid_bind(bones:PackedInt32Array,weights:PackedFloat32Array,count:int) -> int:
+    if count==0 or bones.size()!=4*count or weights.size()!=bones.size():return -1
+    var first:=bones[0]
+    for i in range(0,bones.size(),4):
+        if bones[i]!=first or weights[i]!=1.0 or weights[i+1]!=0.0 or weights[i+2]!=0.0 or weights[i+3]!=0.0:return -1
+    return first

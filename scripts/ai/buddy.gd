@@ -970,6 +970,8 @@ func _tick_cmd(delta: float) -> void:
         elif not cmd_door.is_open:
             cmd_door.ai_open(global_position)
         if cmd_door.is_open:
+            if _rig!=null and _rig.has_method("begin_door_transition"):
+                _rig.call("begin_door_transition",cmd_door.side_of(global_position))
             _finish_cmd()
         return
     # 开缝＋投掷（闪光 / 破片）：缝没到位就继续推，到位了等一会儿再丢
@@ -1076,6 +1078,10 @@ func _move_nav(speed: float, delta: float) -> void:
             velocity, _yield_side(dir))
     _avoid_fresh = false
     _avoid_stall = st["stall"]
+    # Only trigger on the leading edge of the sidestep, never restart every frame.
+    if _avoid_give<=0.0 and st["give"]>0.0 and not _engaged and _reload_timer<=0.0:
+        if _rig!=null and _rig.has_method("begin_supported_yield"):
+            _rig.call("begin_supported_yield",st["side_now"],.75)
     _avoid_give = st["give"]
     _avoid_side_now = st["side_now"]
     want = st["want"]

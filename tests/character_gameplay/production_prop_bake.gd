@@ -10,6 +10,14 @@ func run() -> void:
     Effects.level_root = self
     var enemy := Enemy.new(); add_child(enemy); enemy.set_process(false); enemy.set_physics_process(false)
     var rig: Node = enemy._rig
+    var bones := PackedInt32Array([2,0,0,0,2,0,0,0])
+    var weights := PackedFloat32Array([1,0,0,0,1,0,0,0])
+    expect(rig._rigid_bind(bones,weights,2)==2,"single bind accepted")
+    weights[7]=.001
+    expect(rig._rigid_bind(bones,weights,2)==-1,"secondary weight on last vertex uses blend")
+    weights[7]=0
+    bones[4]=3
+    expect(rig._rigid_bind(bones,weights,2)==-1,"different final bind uses blend")
     var max_point_error := 0.0; var max_normal_error := 0.0
     var optimized_times: Array[float] = []; var reference_times: Array[float] = []
     for pose in 4:

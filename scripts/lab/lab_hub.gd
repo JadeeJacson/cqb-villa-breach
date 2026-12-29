@@ -2,6 +2,7 @@ extends Control
 ## One player-facing content index, from both main menu and standalone launcher.
 const Registry := preload("res://scripts/lab/lab_registry.gd")
 const Launcher := preload("res://scripts/lab/lab_launcher.gd")
+const Keyboard:=preload("res://scripts/ui/graphics_focus.gd")
 const Ui := preload("res://scripts/ui/ui_kit.gd")
 const META_FROM_GAME := "lab_hub_from_game"
 
@@ -21,6 +22,7 @@ func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     _build()
     _refresh()
+    (_tabs[_category] as Button).call_deferred("grab_focus")
 
 func _build() -> void:
     var bg := ColorRect.new()
@@ -42,6 +44,7 @@ func _build() -> void:
     root.add_child(tabs)
     for category in Registry.CATEGORIES:
         var button := Ui.button(tabs, String(Registry.CATEGORIES[category]), Ui.S_BODY)
+        Keyboard.enable(button)
         button.toggle_mode = true
         button.custom_minimum_size = Vector2(106, 36)
         button.pressed.connect(_select.bind(String(category)))
@@ -56,6 +59,7 @@ func _build() -> void:
     _count = _label("", Ui.S_TINY, Ui.GOLD)
     root.add_child(_count)
     _scroll = ScrollContainer.new()
+    _scroll.follow_focus=true
     _scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
     _scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
     root.add_child(_scroll)
@@ -70,6 +74,7 @@ func _build() -> void:
     _status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     foot.add_child(_status)
     var back := Ui.button(foot, "返回主菜单" if _from_game else "关闭入口", Ui.S_BODY)
+    Keyboard.enable(back)
     back.name = "返回按钮"
     back.custom_minimum_size = Vector2(164, 40)
     back.pressed.connect(_leave)
@@ -113,6 +118,7 @@ func _row(entry: Dictionary) -> Control:
     button.custom_minimum_size.y = 36
     var reason := Launcher.unavailable_reason(entry)
     button.disabled = not reason.is_empty()
+    Keyboard.enable(button)
     button.tooltip_text = reason if not reason.is_empty() else "在独立窗口打开；关闭该窗口即可回到入口。"
     if reason.is_empty():
         button.pressed.connect(_open.bind(entry))
@@ -135,12 +141,17 @@ func _open(entry: Dictionary) -> void:
     if not reason.is_empty():
         _status.text = reason
         return
-    var pid := Launcher.spawn(entry)
+    var pid := _spawn_entry(entry)
     if pid > 0:
         _status.text = "已打开：%s。关闭实验窗口后继续浏览。" % entry["title"]
     else:
         _status.text = "启动失败，请检查工程资源与引擎；入口仍可继续使用。"
         push_error("content hub cannot start %s (pid=%d)" % [entry["scene"], pid])
+
+# A single launch boundary. A headless integration test supplies its display
+# arguments here; production always uses the untouched registry entry.
+func _spawn_entry(entry:Dictionary)->int:
+    return Launcher.spawn(entry)
 
 func _leave() -> void:
     if _from_game:

@@ -66,6 +66,7 @@ func build_world(with_preview_doors: bool = true) -> void:
 	props.props_path = "res://data/levels/motel_ring/motel.props.json"
 	add_child(props)
 	build_counts["props"] = props.build()
+	preload("res://scripts/motel_ring/furniture_scan.gd").apply(props.by_id)
 	decorate()
 	build_counts["tactical"] = preload("res://scripts/motel_ring/tactical_fitout.gd").build(self)
 	build_counts["finish"] = preload("res://scripts/motel_ring/art_finish.gd").apply(self)
@@ -83,6 +84,7 @@ static func glass_mat() -> StandardMaterial3D:
 	return m
 
 func decorate() -> void:
+	var fixtures := preload("res://scripts/motel_ring/ceiling_fixtures.gd").new()
 	var room_map: Dictionary = {}
 	for r in level.rooms:room_map[r.id] = r
 	var palettes := {"guest_room":mat("8c826e"),"guest_alcove":mat("8c826e"),"bathroom":mat("c2c5b9"),"corridor":mat("738b85"),"lobby":mat("b7a28a"),"dining":mat("b7a28a"),"courtyard":mat("8d9c80"),"street":mat("727b7d")}
@@ -105,17 +107,12 @@ func decorate() -> void:
 			light.light_color = Color("ffe8bf")
 			light.light_energy = .42
 			add_child(light)
-			var fixture := MeshInstance3D.new()
-			var box := BoxMesh.new()
-			box.size = Vector3(.45,.045,.18)
-			fixture.mesh = box
-			var glow := mat("fff3d7")
-			glow.emission_enabled = true
-			glow.emission = Color("ffe0aa")
-			fixture.material_override = glow
-			fixture.position = center
-			add_child(fixture)
-			floor_tags[fixture] = r.floor
+			# Cosmetic diffuser attaches to a real authored ceiling. Keep the
+			# original light at its existing position and settings.
+			var fixture := fixtures.make(geo.slabs,center)
+			if fixture != null:
+				add_child(fixture)
+				floor_tags[fixture] = r.floor
 	# Room number belongs over the actual corridor entry, not an arbitrary room wall.
 	for door in geo.doors:
 		if not String(door.id).ends_with(".entry"):continue
