@@ -14,7 +14,13 @@ func _ready() -> void:
     GameState.with_buddy = false
     GameState.level_variant = 1
     GameState.pending_seed = 90123
-    GameState.daily_mode = false
+    var daily := "--daily" in OS.get_cmdline_user_args()
+    GameState.daily_mode = daily
+    if daily:
+        GameState.daily_seed = 20261229
+        GameState.pending_seed = GameState.daily_seed
+    var other_key := Records.key_for(0,false,1,"" if daily else "2026-12-29")
+    var untouched := Records.read_record(other_key)
     add_child(runtime)
     await runtime.built
     check(runtime.nav_ready and runtime.failure.is_empty(),"release world builds")
@@ -22,13 +28,28 @@ func _ready() -> void:
     var count := int(GameState.diff_cfg().enemies)
     check(count==12 and runtime.enemies.size()==count,"standard production roster")
     check(runtime.stats.get("directory_count")==9,"two stair signs per floor and one office sign")
+    # Check the authored approach side from eye height against actual world collision.
+    var space := runtime.get_world_3d().direct_space_state
+    var signs := 0
+    for wall: Dictionary in runtime.geometry.walls:
+        if wall.part!="lintel":continue
+        var board := runtime.world.get_node_or_null("Directory_"+String(wall.portal).replace(".","_")) as MeshInstance3D
+        if board==null:continue
+        signs+=1
+        var back := board.position.z-board.mesh.get_aabb().size.z*.5
+        check(absf(back-wall.max[2])<.001 and board.position.y-.17>=wall.min[1] and board.position.y+.17<=wall.max[1],"board flush on "+wall.portal)
+        var label := board.get_child(1) as Label3D
+        var eye := board.global_position+Vector3(0,-1.1,2.4)
+        var ray := PhysicsRayQueryParameters3D.create(eye,label.global_position,1|4)
+        check(label.global_basis.z.dot(eye-label.global_position)>0 and space.intersect_ray(ray).is_empty(),"approach to "+wall.portal)
+    check(signs==9,"all nine directory boards inspected")
     var paint := runtime.world.get_node_or_null("ExtractionPaint") as MeshInstance3D
     check(paint!=null and paint.position.distance_to(runtime.anchor("mall.a.exit"))<.02, "exit marking follows the objective")
     for path in [["entry","office","evidence","exit"],["entry","evidence","office","exit"]]:
         for i in 3:
             check(runtime.route_report(runtime.anchor("mall.a."+path[i]),runtime.anchor("mall.a."+path[i+1])).ok,"connected route "+path[i]+" to "+path[i+1])
     check(runtime.buddy==null,"solo entry does not secretly spawn a buddy")
-    check(runtime.encounter_seed==90123,"action seed passed to production encounter")
+    check(runtime.encounter_seed==GameState.pending_seed,"action seed passed to production encounter")
     check(runtime.get_node("MallSun").light_energy>.7,"day selection applied to actual lighting")
     var ui: CanvasLayer = runtime.interface
     ui.pause()
@@ -59,6 +80,8 @@ func _ready() -> void:
         enemy.state = Enemy.State.SURRENDER
     runtime.player.set_physics_process(false)
     runtime.player.position = runtime.anchor("mall.a.exit")
+    await get_tree().process_frame
+    check("先取任一证物" in runtime.hud.text and not runtime.can_extract(runtime.player.position),"explain missing evidence at exit")
     check(runtime.hostiles_remaining()==count,"all raised hands are still outstanding until restrained")
     var first := 1 if "--book-first" in OS.get_cmdline_user_args() else 0
     runtime.evidence[first].take()
@@ -74,6 +97,7 @@ func _ready() -> void:
     for enemy in runtime.enemies.slice(0,-1):enemy.arrest()
     await get_tree().process_frame
     check(runtime.last_contact_at>=0 and not runtime.mission_over,"last unresolved actor starts timer")
+    for i in 4:await get_tree().process_frame
     runtime.enemies[-1].arrest()
     check(runtime.hostiles_remaining()==0,"real Enemy.arrest controls the full roster")
     check(runtime.can_extract(runtime.player.position),"real cuffing plus evidence unlocks physical exit")
@@ -84,11 +108,15 @@ func _ready() -> void:
     check(ui.result_panel.visible and runtime.result.arrests==count,"debrief displays real arrest count")
     check(runtime.result.get("last_contact_s",-1)>0,"final contact duration survives debrief")
     check(runtime.result.get("return_s",-1.0)>=0 and runtime.result.area_clear_s>=runtime.result.evidence_complete_s,"split timings recorded")
+    check(runtime.result.get("last_surrender_s",-1)>0 and is_equal_approx(runtime.result.last_surrender_s,runtime.result.last_contact_s),"last surrendered actor waits for restraint")
+    var viewport := Rect2(0,0,1280,720)
+    check(viewport.encloses(ui.result_panel.get_global_rect()) and ui.result_panel.get_global_rect().encloses(ui.result_label.get_global_rect()),"debrief text and panel fit")
     runtime.finish(true)
     check(emissions.count==1,"finish event and record are committed at most once")
-    var key := Records.key_for(0,false,1,"")
+    var key := Records.key_for(0,false,1,"2026-12-29" if daily else "")
     var record := Records.read_record(key)
-    check(record.get("wins",0)>=1 and record.last.seed==90123,"independent versioned result roundtrips")
+    check(record.get("wins",0)>=1 and record.last.seed==GameState.pending_seed,"independent versioned result roundtrips")
+    check(Records.read_record(other_key)==untouched,"daily and free scores stay isolated")
     check(key!=Records.key_for(0,true,1,"") and key!=Records.key_for(0,false,1,"2026-10-23"),"solo/buddy/daily are distinct leaderboards")
     var test_path := "user://mall_records_contract.cfg"
     DirAccess.remove_absolute(ProjectSettings.globalize_path(test_path))

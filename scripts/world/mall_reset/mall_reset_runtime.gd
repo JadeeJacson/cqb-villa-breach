@@ -54,6 +54,8 @@ var elapsed := 0.0
 var evidence_complete_at := -1.0
 var area_clear_at := -1.0
 var last_contact_at := -1.0
+var _last_was_surrendering := false
+var _last_surrender_seconds := 0.0
 var exit_point := Vector3.ZERO
 var _hud_signature: Array = []
 var _ammo_text := ""
@@ -413,6 +415,11 @@ func _process(delta: float) -> void:
         if not is_instance_valid(enemy) or enemy.is_dead or enemy.state==Enemy.State.ARRESTED: continue
         remaining += 1
         if enemy.state==Enemy.State.SURRENDER: surrendering += 1
+    # Charge the preceding unpaused interval to the last observed state.
+    # A surrender can be interrupted. Do not attribute all subsequent time to it.
+    if _last_was_surrendering and area_clear_at<0:
+        _last_surrender_seconds += delta
+    _last_was_surrendering = remaining==1 and surrendering==1
     if remaining==1 and last_contact_at<0: last_contact_at = elapsed
     if remaining==0 and area_clear_at<0: area_clear_at = elapsed
     if collected==2 and remaining==0 and can_extract(player.global_position):
@@ -472,6 +479,7 @@ func finish(won: bool) -> void:
     result["area_clear_s"] = area_clear_at
     if last_contact_at>=0 and area_clear_at>=last_contact_at:
         result["last_contact_s"] = area_clear_at-last_contact_at
+        result["last_surrender_s"] = _last_surrender_seconds
     if won and area_clear_at>=0 and evidence_complete_at>=0:
         result["return_s"] = maxf(0.0,elapsed-maxf(area_clear_at,evidence_complete_at))
     if telemetry != null:
@@ -501,7 +509,7 @@ func _make_hud() -> void:
     # 这一层原本自己 load 字体、自己定 edf2ee / 101820，和主 HUD 不是一套。
     hud = Ui.label(canvas, "正在构建商场与四层导航，请稍候…", Ui.S_BODY, Ui.INK,
         Vector2(18, 18), Vector2(900, 300), HORIZONTAL_ALIGNMENT_LEFT, false, 3)
-    ammo_hud = Ui.label(hud, "", Ui.S_LEAD, Ui.INK, Vector2(1010, 620), Vector2(260, 60),
+    ammo_hud = Ui.label(hud, "", Ui.S_LEAD, Ui.INK, Vector2(984, 620), Vector2(260, 60),
         HORIZONTAL_ALIGNMENT_LEFT, true, 3)
 func _lighting() -> void:
     var env := WorldEnvironment.new()

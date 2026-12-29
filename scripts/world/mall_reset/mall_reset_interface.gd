@@ -94,7 +94,9 @@ func show_result(result: Dictionary, saved: bool) -> void:
     result_label.text += "\n%s · %s · 种子 %d" % [result.difficulty_name,"双人小队" if result.buddy else "单人",result.seed]
     result_label.text += "\n"+("已保存新商场独立记录，不计入旧图评级。" if saved else "检查模式／记录未写入；未修改旧图档案。")
     if result.has("last_contact_s"):
-        result_label.text += "\n最后一名目标处理用时 %.1f s" % result.last_contact_s
+        result_label.text += "\n最后一名目标 %.1f 秒" % result.last_contact_s
+        if result.has("last_surrender_s"):
+            result_label.text += "   ·   其中待上铐 %.1f 秒" % result.last_surrender_s
     if result.has("return_s"):
         result_label.text += "\n证物齐全 %.0f s   ·   区域安全 %.0f s   ·   返回撤离点 %.0f s" % [result.evidence_complete_s,result.area_clear_s,result.return_s]
     result_panel.show()
