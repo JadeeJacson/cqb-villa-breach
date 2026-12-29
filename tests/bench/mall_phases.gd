@@ -20,6 +20,7 @@ func run() -> void:
     GameState.level_variant = 1
     GameState.daily_mode = false
     runtime.spawn_actors = false
+    runtime.prepare_roster = true
     add_child(runtime)
     await runtime.built
     if not runtime.nav_ready:

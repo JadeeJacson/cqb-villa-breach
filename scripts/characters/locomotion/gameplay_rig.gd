@@ -624,18 +624,35 @@ func _bake_prop_cpu(mesh:MeshInstance3D,bake_space:Transform3D=Transform3D.IDENT
         var bones:PackedInt32Array=arrays[Mesh.ARRAY_BONES]
         var weights:PackedFloat32Array=arrays[Mesh.ARRAY_WEIGHTS]
         var influences:=bones.size()/vertices.size()
-        for v in vertices.size():
-            var point:=Vector3.ZERO;var normal:=Vector3.ZERO
-            for k in int(influences):
-                var index:int=v*int(influences)+k;var weight:=weights[index]
-                if weight<=0.0:continue
-                var bind:=bones[index]
-                var transform:Transform3D=bind_frames[bind]
-                point+=(transform*vertices[v])*weight
-                if not normals.is_empty():normal+=transform.basis*normals[v]*weight
-            vertices[v]=bake_space*point
-            if not normals.is_empty():normals[v]=(bake_space.basis*normal).normalized()
+        # A rigid surface can use packed vector transforms. Validate every
+        # influence first, and keep bind and bake operations in reference order.
+        var rigid:=_rigid_bind(bones,weights,vertices.size())
+        if rigid>=0:
+            var frame:Transform3D=bind_frames[rigid]
+            vertices=bake_space*(frame*vertices)
+            if not normals.is_empty():
+                normals=Transform3D(bake_space.basis,Vector3.ZERO)*(Transform3D(frame.basis,Vector3.ZERO)*normals)
+                for v in normals.size():normals[v]=normals[v].normalized()
+        else:
+            for v in vertices.size():
+                var point:=Vector3.ZERO;var normal:=Vector3.ZERO
+                for k in int(influences):
+                    var index:int=v*int(influences)+k;var weight:=weights[index]
+                    if weight<=0.0:continue
+                    var bind:=bones[index]
+                    var transform:Transform3D=bind_frames[bind]
+                    point+=(transform*vertices[v])*weight
+                    if not normals.is_empty():normal+=transform.basis*normals[v]*weight
+                vertices[v]=bake_space*point
+                if not normals.is_empty():normals[v]=(bake_space.basis*normal).normalized()
         arrays[Mesh.ARRAY_VERTEX]=vertices;arrays[Mesh.ARRAY_NORMAL]=normals
         arrays[Mesh.ARRAY_BONES]=null;arrays[Mesh.ARRAY_WEIGHTS]=null;arrays[Mesh.ARRAY_TANGENT]=null
         result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
     return result
+
+static func _rigid_bind(bones:PackedInt32Array,weights:PackedFloat32Array,count:int) -> int:
+    if count==0 or bones.size()!=4*count or weights.size()!=bones.size():return -1
+    var first:=bones[0]
+    for i in range(0,bones.size(),4):
+        if bones[i]!=first or weights[i]!=1.0 or weights[i+1]!=0.0 or weights[i+2]!=0.0 or weights[i+3]!=0.0:return -1
+    return first

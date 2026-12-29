@@ -45,6 +45,11 @@ var mission_won := false
 var ammo_hud: Label
 var hud: Label
 var world: Node3D
+# Keep imported resources alive for this one roster only. Never share nodes or poses.
+const ArmTiles = preload("res://scripts/fps/arms/fps_arm_materials.gd")
+var _tiles_worker: Thread
+var prepare_roster := false
+var _prepared: Array[Resource] = []
 var _start_ms := 0
 var interface: CanvasLayer
 var use_game_settings := false
@@ -99,6 +104,12 @@ func _build() -> void:
     # Present the loading HUD before synchronous structure/import work.
     await get_tree().process_frame
     await get_tree().process_frame
+    var prepare := (spawn_actors or prepare_roster) and not in_menu and not "--mall-cold" in OS.get_cmdline_user_args()
+    if prepare and ArmTiles.needs_images() and not OS.has_feature("web"):
+        _tiles_worker = Thread.new()
+        if _tiles_worker.start(ArmTiles.decode_images)!=OK:
+            _tiles_worker = null
+            push_warning("Mall arm tiles will load synchronously")
     var sources: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/environment/mall_reset/reused/source-manifest.json"))
     if not sources is Dictionary or not sources.has("files"):
         _fail("Missing source asset manifest")
@@ -213,6 +224,8 @@ func _build() -> void:
     var result := {"done":false}
     NavigationServer3D.bake_from_source_geometry_data_async(mesh,source,func():result.done=true)
     var deadline := Time.get_ticks_msec()+60000
+    if prepare:
+        await _prepare_resources(result)
     while not result.done and Time.get_ticks_msec()<deadline: await get_tree().process_frame
     if not result.done:
         _fail("NavMesh bake timeout; no actors spawned")
@@ -255,6 +268,38 @@ func _build() -> void:
     print("MALL_RESET_READY ",JSON.stringify(stats))
     built.emit()
 
+func _prepare_resources(bake: Dictionary) -> void:
+    # Use time already spent waiting for navigation. Load at most one resource per
+    # frame and stop as soon as baking completes. Normal spawn retains all checks.
+    var paths := PackedStringArray(["res://assets/fps/ak/hands_v4/arms_ads.gltf"])
+    if with_buddy or spawn_hostiles:
+        const ROOT := "res://assets/characters/hold/"
+        var modules: Variant = JSON.parse_string(FileAccess.get_file_as_string(ROOT+"manifest.json"))
+        if modules is Dictionary:
+            for row: Dictionary in modules.get("modules",[]):
+                paths.append(ROOT.path_join(row.path).simplify_path())
+        var clips: Variant = JSON.parse_string(FileAccess.get_file_as_string(ROOT+"animations.json"))
+        if clips is Dictionary:
+            for row: Dictionary in clips.get("clips",{}).values():
+                paths.append(ROOT.path_join(row.path))
+    var peak := 0
+    var total := 0
+    for path in paths:
+        if bake.done:break
+        var tick := Time.get_ticks_usec()
+        var resource := ResourceLoader.load(path)
+        if resource!=null:_prepared.append(resource)
+        var cost := Time.get_ticks_usec()-tick
+        peak = maxi(peak,cost)
+        total += cost
+        await get_tree().process_frame
+    var join_tick := Time.get_ticks_usec()
+    if _tiles_worker!=null:
+        var images: Dictionary = _tiles_worker.wait_to_finish()
+        _tiles_worker = null
+        ArmTiles.publish_images(images)
+    stats.prepared = {"resources":_prepared.size(),"peak_us":peak,"total_us":total,"tile_join_us":Time.get_ticks_usec()-join_tick}
+
 func route_report(a: Vector3, b: Vector3) -> Dictionary:
     if nav == null or not nav_ready: return {"ok":false,"reason":"not_ready"}
     var map := nav.get_navigation_map()
@@ -278,6 +323,7 @@ func start_action(configured: bool = false) -> void:
     if menu_camera!=null:menu_camera.queue_free()
     _apply_variant()
     _spawn_actors()
+    _prepared.clear()
     # Bot 学习 P1：重置图不经 main._start_run，记录器在此补装（正式出击口径
     # use_game_settings 才装，与 main 同口径，只加装配、不改任何结算）。
     if use_game_settings and player!=null and TelemetryRecorder.enabled():
@@ -596,6 +642,9 @@ func _architecture_details(dressing: RefCounted, glass: StandardMaterial3D) -> v
         dressing.box(world,Vector3(width,.15,.09),Vector3(cx,roof_y-.03,z),"metal_dark",false)
 
 func _exit_tree() -> void:
+    if _tiles_worker!=null:
+        _tiles_worker.wait_to_finish()
+        _tiles_worker = null
     AudioManager.stop_all()
     if not is_instance_valid(Effects.level_root) or is_ancestor_of(Effects.level_root):Effects.level_root = null
     # Exit from a paused scene must never strand the next scene in paused state.

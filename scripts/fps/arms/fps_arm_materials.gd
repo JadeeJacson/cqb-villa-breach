@@ -14,14 +14,39 @@ static func _textures() -> Dictionary:
         var shared := SHARED_TILES.textures()
         if not shared.is_empty(): return shared
     if not _tex_cache.is_empty(): return _tex_cache
-    var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TILES))
-    for key in doc.textures_png_base64:
-        var image := Image.new()
-        var error := image.load_png_from_buffer(Marshalls.base64_to_raw(doc.textures_png_base64[key]))
-        if error != OK: push_error("FPS arm tile decode failed: " + key); return {}
-        image.generate_mipmaps()
-        _tex_cache[key] = ImageTexture.create_from_image(image)
+    publish_images(decode_images())
     return _tex_cache
+
+static func needs_images() -> bool:
+    return _tex_cache.is_empty() and OS.get_environment("CQB_FPS_ARM_SHARED_TEXTURES") != "1"
+
+## No scene, rendering or shared cache access here. May run on a loader thread.
+static func decode_images() -> Dictionary:
+    var doc: Variant = JSON.parse_string(FileAccess.get_file_as_string(TILES))
+    if not doc is Dictionary or not doc.get("textures_png_base64") is Dictionary:
+        push_error("FPS arm tile document missing")
+        return {}
+    var images := {}
+    for key in SHARED_TILES.KEYS:
+        var encoded: Variant = doc.textures_png_base64.get(key)
+        var image := Image.new()
+        if not encoded is String or image.load_png_from_buffer(Marshalls.base64_to_raw(encoded))!=OK or image.generate_mipmaps()!=OK:
+            push_error("FPS arm tile decode failed: "+key)
+            return {}
+        images[key] = image
+    return images
+
+## Publish only a complete set on the main thread. Each view owns its material.
+static func publish_images(images: Dictionary) -> void:
+    if not _tex_cache.is_empty() or images.size()!=SHARED_TILES.KEYS.size():return
+    var textures := {}
+    for key in SHARED_TILES.KEYS:
+        var texture := ImageTexture.create_from_image(images[key])
+        if texture==null:
+            push_error("FPS arm tile upload failed: "+key)
+            return
+        textures[key] = texture
+    _tex_cache = textures
 
 static func apply(arms: Node) -> void:
     _walk(arms, _textures())
