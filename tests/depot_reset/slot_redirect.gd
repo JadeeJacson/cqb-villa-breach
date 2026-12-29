@@ -92,6 +92,21 @@ func run(tree: SceneTree) -> void:
             if reentered:
                 check(GameState.with_buddy and tree.get_nodes_in_group("buddies").size()==1, "exactly one teammate")
                 _check_profile(tree.current_scene, "evolved_g9i9")
+                var before_id := tree.current_scene.get_instance_id()
+                var seed_before: int = tree.current_scene.seed_value
+                tree.current_scene.pause_menu.restart_requested.emit()
+                t0 = Time.get_ticks_msec()
+                var restarted := false
+                while Time.get_ticks_msec()-t0<60000:
+                    await tree.process_frame
+                    if tree.current_scene is Runtime and tree.current_scene.get_instance_id()!=before_id and tree.current_scene.started:
+                        restarted = true
+                        break
+                check(restarted,"restart creates a fresh playable depot")
+                if restarted:
+                    check(tree.current_scene.seed_value==seed_before,"restart retains chosen seed")
+                    check(GameState.with_buddy and tree.get_nodes_in_group("buddies").size()==1,"restart retains exactly one buddy")
+                    check(not tree.paused and not Engine.has_meta("depot_reset_launch"),"restart consumes flag and resumes simulation")
         else:
             check(false, "front menu not available")
     GameState.mission = mission_backup
