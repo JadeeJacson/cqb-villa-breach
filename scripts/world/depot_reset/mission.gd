@@ -17,8 +17,7 @@ var pause_menu: PauseMenu
 var over := false
 
 func _start_session(hostages: int,evidences: int) -> void:
-    GameState.op = 1
-    GameState.with_buddy = true
+    # The director owns RESCUE rules. Preserve the menu operation and squad choice.
     # 2026-10-25 北仓槽位转正：试运行不计生涯（与双环旅馆经 motel_ring 场景同款语义）——
     # 封存行动的评级时间线是初始设计值未实玩校准，写进真档案就是冒充验收。
     # 校准后摘掉这行即可归入正式生涯。
@@ -72,7 +71,7 @@ func _start_session(hostages: int,evidences: int) -> void:
         telemetry.bind_player(player)
         if has_meta("defense_assignment"):
             TelemetryRecorder.evt("station_assignment", get_meta("defense_assignment"))
-    hud.show_briefing("北仓重置 · 封存行动\n制服全部嫌犯，搜集三处证据，将两名人质护送至西南撤离区后返回。\n人质只有在你八米内才会移动；误伤人质立即失败。\n独立生涯测试入口 · 评级时间线为初始设计值，尚未实玩校准。")
+    hud.show_briefing("北仓重置 · 封存行动\n制服全部嫌犯，搜集三处证据，将两名人质护送至西南撤离区后返回。\n人质只有在你八米内才会移动；误伤人质立即失败。\n试运行 · 本局不计入生涯成绩。")
     display.visible = false
     AudioManager.start_ambient()
 

@@ -95,6 +95,7 @@ var _tip_idx := 0
 var _tip_timer: Timer
 ## 回放录制开关（文本开关：关 / 开）
 var _replay_btn: Button
+var _daily_btn: Button
 ## 右「出击配置」卡：地图 / 玩法 / 难度 / 环境四行，主页直接点，不用钻装备面板
 var _select_card: Control
 var _sel_values: Array[Label] = []      # 0 地图 1 玩法 2 难度 3 环境
@@ -282,11 +283,9 @@ func _build_menu() -> void:
         GameState.with_buddy = true
         start_requested.emit(false))
 
-    var d := Time.get_date_string_from_system()
-    var best := String(GameState.best_scores.get(d, ""))
-    var daily := _item(box, "每日挑战" + ("　·　今日最佳 %s" % best if best != "" else ""),
-        func() -> void: start_requested.emit(true))
-    daily.tooltip_text = "每日挑战 · %s　·　固定种子，全天同一局" % d
+    _daily_btn = _item(box, "每日挑战", func() -> void:
+        if Missions.allows_daily(GameState.mission):
+            start_requested.emit(true))
 
     # 上面三条是同一场行动的几种开法，下面两条是另外两套玩法（各自的场景、存档与生涯）。
     # 平铺成一根列表时玩家分不出这两类，所以中间插一道分组抬头。
@@ -424,6 +423,10 @@ func _arrow(text: String, cb: Callable) -> Button:
 
 func _refresh_replay() -> void:
     if _replay_btn == null:
+        return
+    _replay_btn.disabled = not Missions.allows_replay(GameState.mission)
+    if _replay_btn.disabled:
+        _replay_btn.text = "战术回放　此图暂不支持"
         return
     _replay_btn.text = "战术回放录制　%s" % (
         "开" if bool(Engine.get_meta("cqb_live_replay_enabled", false)) else "关")
@@ -566,6 +569,22 @@ func _input(event: InputEvent) -> void:
 func _refresh_select() -> void:
     if _sel_values.size() < 4:
         return
+    var id := GameState.mission
+    var ops := Scenarios.menu_ops(id)
+    if not ops.has(GameState.op) and not ops.is_empty():
+        GameState.op = ops[0]
+    _refresh_replay()
+    var today := Time.get_date_string_from_system()
+    var best := String(GameState.best_scores.get(today, ""))
+    _daily_btn.disabled = not Missions.allows_daily(id)
+    _daily_btn.tooltip_text = "每日挑战 · %s　·　固定种子" % today
+    if _daily_btn.disabled:
+        _daily_btn.text = "每日挑战 · 暂不可用"
+        _daily_btn.tooltip_text = "封存行动试运行期间不计每日成绩"
+    elif not Missions.runtime_scene(id).is_empty():
+        _daily_btn.text = "每日挑战 · 独立记录"
+    else:
+        _daily_btn.text = "每日挑战" + ("　·　今日最佳 %s" % best if best != "" else "")
     _sel_values[0].text = Missions.name_of(GameState.mission)
     _sel_values[1].text = Scenarios.op_display(GameState.mission, GameState.op)
     _sel_values[2].text = GameState.diff_name()

@@ -30,6 +30,7 @@ const MISSIONS := [
         # 正局由 main.gd 重定向到 depot_reset_mission.tscn（与商场同款机制），
         # 老北仓几何（depot_builder）保留给「经典地图」入口与回归（--legacy-depot）。
         "op_label": "封存行动",
+        "daily_enabled": false,
         "menu_ops": [0],
         "brief_head": "夜间行动 · 清除北仓内外全部敌人",
         "span_note": "库房单层，装卸口朝南开",
@@ -177,6 +178,14 @@ static func runtime_scene(i: int) -> String:
             or Engine.get_meta("legacy_" + key + "_launch", false):
         return ""
     return String(at(i).get("runtime_scene", ""))
+
+
+static func allows_daily(i: int) -> bool:
+    return runtime_scene(i).is_empty() or bool(at(i).get("daily_enabled", true))
+
+
+static func allows_replay(i: int) -> bool:
+    return runtime_scene(i).is_empty()
 
 
 static func runtime_builder(i: int) -> GDScript:
