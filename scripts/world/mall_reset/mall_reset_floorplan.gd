@@ -36,15 +36,21 @@ func _draw() -> void:
         var height: float = elevations[floor_index].elevation
         if absf(a.y-height)>.5:continue
         draw_line(point(a.x,a.z),point(b.x,b.z),Color("87c6ba"),3)
+    draw_string(font,Vector2(725,105),"行动清单",HORIZONTAL_ALIGNMENT_LEFT,-1,18,Color("dbe2df"))
+    var line := 140
     for objective: Dictionary in objectives():
         var at: Vector3 = runtime.anchor(objective.id)
+        var target_floor: int = runtime.Guide.floor_for(at.y)
+        var tint := Color("83b8a8") if objective.done else Color("efd18b")
+        draw_string(font,Vector2(725,line),ORDER[target_floor].to_upper()+"  "+objective.caption,HORIZONTAL_ALIGNMENT_LEFT,-1,14,tint)
+        line += 28
         var y: float = runtime.level.floors[floor_index].elevation
         if absf(at.y-y)>.5:continue
         var pos := point(at.x,at.z)
         var tone := Color("83b8a8") if objective.done else Color("efd18b")
         draw_circle(pos,6,tone)
         draw_arc(pos,10,0,TAU,24,tone,1.5)
-        draw_string(font,Vector2(22,60),objective.caption,HORIZONTAL_ALIGNMENT_LEFT,-1,16,tone)
+        draw_string(font,Vector2(12,60),objective.caption,HORIZONTAL_ALIGNMENT_LEFT,-1,16,tone)
     if runtime.player!=null:
         var p: Vector3 = runtime.player.position
         var height: float = runtime.level.floors[floor_index].elevation
@@ -53,7 +59,7 @@ func _draw() -> void:
             draw_circle(pos,6,Color("e6f5ff"))
             var forward := Vector2(-sin(runtime.player.rotation.y),-cos(runtime.player.rotation.y))
             draw_line(pos,pos+forward*18,Color.WHITE,3)
-    draw_string(font,Vector2(22,20),ORDER[floor_index].to_upper()+"  楼层示意 · 非施工图",HORIZONTAL_ALIGNMENT_LEFT,-1,20,ACCENT[floor_index])
+    draw_string(font,Vector2(22,20),ORDER[floor_index].to_upper()+"  南门商场",HORIZONTAL_ALIGNMENT_LEFT,-1,20,ACCENT[floor_index])
     draw_string(font,Vector2(22,460),"白点：你的位置   金点：待办 / 绿点：已完成   青线：连接口   蓝区：东西疏散梯",HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("dbe2df"))
 
 ## Shared by rendering and regression: collected evidence must not look outstanding.

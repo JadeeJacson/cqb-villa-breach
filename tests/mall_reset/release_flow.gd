@@ -19,7 +19,14 @@ func _ready() -> void:
     await runtime.built
     check(runtime.nav_ready and runtime.failure.is_empty(),"release world builds")
     if not runtime.nav_ready:AudioManager.request_quit(1);return
-    check(runtime.enemies.size()==9,"relaxed action honors production nine-defender plan")
+    var count := int(GameState.diff_cfg().enemies)
+    check(count==12 and runtime.enemies.size()==count,"standard production roster")
+    check(runtime.stats.get("directory_count")==9,"two stair signs per floor and one office sign")
+    var paint := runtime.world.get_node_or_null("ExtractionPaint") as MeshInstance3D
+    check(paint!=null and paint.position.distance_to(runtime.anchor("mall.a.exit"))<.02, "exit marking follows the objective")
+    for path in [["entry","office","evidence","exit"],["entry","evidence","office","exit"]]:
+        for i in 3:
+            check(runtime.route_report(runtime.anchor("mall.a."+path[i]),runtime.anchor("mall.a."+path[i+1])).ok,"connected route "+path[i]+" to "+path[i+1])
     check(runtime.buddy==null,"solo entry does not secretly spawn a buddy")
     check(runtime.encounter_seed==90123,"action seed passed to production encounter")
     check(runtime.get_node("MallSun").light_energy>.7,"day selection applied to actual lighting")
@@ -52,21 +59,27 @@ func _ready() -> void:
         enemy.state = Enemy.State.SURRENDER
     runtime.player.set_physics_process(false)
     runtime.player.position = runtime.anchor("mall.a.exit")
-    check(runtime.hostiles_remaining()==9,"all raised hands are still outstanding until restrained")
-    runtime.evidence[0].take()
-    runtime._on_evidence_taken(runtime.evidence[0])
+    check(runtime.hostiles_remaining()==count,"all raised hands are still outstanding until restrained")
+    var first := 1 if "--book-first" in OS.get_cmdline_user_args() else 0
+    runtime.evidence[first].take()
+    runtime._on_evidence_taken(runtime.evidence[first])
     check(runtime.collected==1,"duplicate evidence event is idempotent")
-    runtime.evidence[1].take()
+    await get_tree().process_frame
+    check(("前往 3F" if first==1 else "前往 B1") in runtime.hud.text, "show only remaining target")
+    runtime.evidence[1-first].take()
+    await get_tree().process_frame
+    check("上铐" in runtime.hud.text and "F1/F2" not in runtime.hud.text,"solo reminder for surrendered actors")
     check(not runtime.can_extract(runtime.player.position),"evidence plus unarrested surrender cannot finish")
     # Actual Enemy.arrest invokes cuffing transition, not a fabricated state for this check.
     for enemy in runtime.enemies:enemy.arrest()
-    check(runtime.hostiles_remaining()==0,"real Enemy.arrest controls all nine defenders")
+    check(runtime.hostiles_remaining()==0,"real Enemy.arrest controls the full roster")
     check(runtime.can_extract(runtime.player.position),"real cuffing plus evidence unlocks physical exit")
     var emissions := {"count":0}
     runtime.mission_finished.connect(func(_won):emissions.count+=1)
     for i in 3:await get_tree().process_frame
     check(runtime.mission_over and runtime.mission_won,"action completes only after actual arrests and exit")
-    check(ui.result_panel.visible and runtime.result.arrests==9,"debrief displays real arrest count")
+    check(ui.result_panel.visible and runtime.result.arrests==count,"debrief displays real arrest count")
+    check(runtime.result.get("return_s",-1.0)>=0 and runtime.result.area_clear_s>=runtime.result.evidence_complete_s,"split timings recorded")
     runtime.finish(true)
     check(emissions.count==1,"finish event and record are committed at most once")
     var key := Records.key_for(0,false,1,"")

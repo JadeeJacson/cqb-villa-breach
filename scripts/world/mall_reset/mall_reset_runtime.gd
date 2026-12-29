@@ -2,6 +2,7 @@ extends Node3D
 ## Four-floor mall action. Keeps legacy mall scores/versioned records separate.
 signal built
 signal mission_finished(won: bool)
+const Guide = preload("res://scripts/world/mall_reset/mall_wayfinding.gd")
 const Builder = preload("res://scripts/world/mall_reset/site/site_builder.gd")
 const Dressing = preload("res://scripts/world/mall_reset/mall_reset_dressing.gd")
 const VisualProfile := preload("res://scripts/world/mall_reset/mall_visual_profile.gd")
@@ -50,6 +51,11 @@ var in_menu := false
 var with_buddy := true
 var daily_key := ""
 var elapsed := 0.0
+var evidence_complete_at := -1.0
+var area_clear_at := -1.0
+var exit_point := Vector3.ZERO
+var _hud_signature: Array = []
+var _ammo_text := ""
 var shots := 0
 var hits := 0
 var result: Dictionary = {}
@@ -186,6 +192,9 @@ func _build() -> void:
     if not _glass_physics(builder):
         _fail("Exported glass collider mismatch")
         return
+    exit_point = anchor("mall.a.exit")
+    if dress_map and _finish_v2_enabled:
+        stats.directory_count = Guide.install(world,geometry,dressing,exit_point)
     _architecture_details(dressing,glass)
     _lighting()
     stats.fixture_fittings = FixtureLighting.install_fittings(world,level,geometry,dressing.material("metal_dark"),dressing.material("led_warm")) if _fixture_enabled else {}
@@ -370,6 +379,7 @@ func _on_evidence_taken(item: Evidence) -> void:
     _taken[item.get_instance_id()] = true
     _taken[item.get_meta("mall_objective_id","")] = true
     collected += 1
+    if collected == 2: evidence_complete_at = elapsed
 
 func hostiles_remaining() -> int:
     var total := 0
@@ -378,7 +388,7 @@ func hostiles_remaining() -> int:
     return total
 
 func can_extract(at: Vector3) -> bool:
-    return nav_ready and not mission_over and collected==2 and hostiles_remaining()==0 and at.distance_to(anchor("mall.a.exit"))<2.2
+    return nav_ready and not mission_over and collected==2 and hostiles_remaining()==0 and at.distance_to(exit_point)<Guide.EXIT_RADIUS
 
 func _process(delta: float) -> void:
     if hud==null: return
@@ -391,23 +401,38 @@ func _process(delta: float) -> void:
     if player==null:
         hud.text = "商场已就绪 · 检查模式"
         return
-    if not mission_over:
-        elapsed += delta
-        if player.is_dead: finish(false)
-        elif can_extract(player.global_position): finish(true)
-    var floor_label := "B1" if player.position.y < -1.6 else ("1F" if player.position.y<2.1 else ("2F" if player.position.y<6.3 else "3F"))
+    if mission_over: return
+    elapsed += delta
+    if player.is_dead:
+        finish(false)
+        return
+    var remaining := 0
+    var surrendering := 0
+    for enemy in enemies:
+        if not is_instance_valid(enemy) or enemy.is_dead or enemy.state==Enemy.State.ARRESTED: continue
+        remaining += 1
+        if enemy.state==Enemy.State.SURRENDER: surrendering += 1
+    if remaining==0 and area_clear_at<0: area_clear_at = elapsed
+    if collected==2 and remaining==0 and can_extract(player.global_position):
+        finish(true)
+        return
     if player.weapon_mgr!=null:
         var weapon = player.weapon_mgr.current()
-        ammo_hud.text = "%02d  /  %d 匣\n%s" % [weapon.ammo_in_mag,weapon.mags_remaining(),"换弹中…" if weapon.is_reloading else "R 换弹 · 滚轮切换"]
-    hud.text = "南门商场  /  %s   HP %d   %02d:%02d\n" % [floor_label,player.hp,int(elapsed)/60,int(elapsed)%60]
-    hud.text += "证物 %d/2  ·  待处理嫌犯 %d\n" % [collected,hostiles_remaining()]
-    if collected==2 and hostiles_remaining()==0:
-        hud.text += "区域已控制 → 返回 1F 南广场东侧撤离\n"
-    else:
-        hud.text += "目标：3F 管理室记录 / B1 仓储账本 · 控制全部嫌犯\n"
-    hud.text += "F 交互  ·  F1/F2 队友  ·  M 楼层图  ·  Esc 帮助/暂停"
-    if not player.current_interact_text.is_empty():hud.text += "\n"+player.current_interact_text
-    if mission_over: hud.text += "\n"+("任务完成" if mission_won else "任务失败")+" · F6 重新开始"
+        var ammo := "%02d  /  %d 匣\n%s" % [weapon.ammo_in_mag,weapon.mags_remaining(),"换弹中…" if weapon.is_reloading else "R 换弹 · 滚轮切换"]
+        if ammo != _ammo_text:
+            _ammo_text = ammo
+            ammo_hud.text = ammo
+    var floor_id := Guide.floor_for(player.position.y)
+    var distance := ceili(player.position.distance_to(exit_point)) if collected==2 and remaining==0 else 0
+    var state := [floor_id,int(player.hp),int(elapsed),collected,remaining,surrendering,distance,player.current_interact_text]
+    if state==_hud_signature: return
+    _hud_signature = state
+    var text := "南门商场  /  %s    HP %d    %02d:%02d\n" % [Guide.FLOORS[floor_id],player.hp,int(elapsed)/60,int(elapsed)%60]
+    text += "证物 %d/2   ·   待处理 %d   ·   待上铐 %d\n" % [collected,remaining,surrendering]
+    text += Guide.instruction(_taken,remaining,surrendering,player.position,exit_point)
+    text += "\nF 交互" + ("  ·  F1/F2 队友" if with_buddy else "") + "  ·  M 楼层图  ·  Esc 暂停"
+    if not player.current_interact_text.is_empty(): text += "\n"+player.current_interact_text
+    hud.text = text
 
 ## 遥测局元数据：房间/楼层只读本图 level 数据现成表，组装口径与
 ## main._telemetry_meta 一致（bounds = [x0,x1,z0,z1]）。
@@ -441,6 +466,10 @@ func finish(won: bool) -> void:
         if enemy.is_dead:kills+=1
         elif enemy.state==Enemy.State.ARRESTED:arrests+=1
     result = {"version":Records.VERSION,"won":won,"elapsed":elapsed,"evidence":collected,"arrests":arrests,"kills":kills,"shots":shots,"hits":hits,"seed":encounter_seed,"difficulty":GameState.difficulty,"difficulty_name":GameState.diff_name(),"variant":GameState.level_variant,"buddy":with_buddy,"daily":daily_key}
+    result["evidence_complete_s"] = evidence_complete_at
+    result["area_clear_s"] = area_clear_at
+    if won and area_clear_at>=0 and evidence_complete_at>=0:
+        result["return_s"] = maxf(0.0,elapsed-maxf(area_clear_at,evidence_complete_at))
     if telemetry != null:
         telemetry.finish_round(result)
         telemetry.queue_free()
