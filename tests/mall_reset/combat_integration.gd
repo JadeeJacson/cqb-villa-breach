@@ -23,6 +23,30 @@ func _ready() -> void:
     player.position = Vector3(-18,8.48,-17.25)
     for i in 4:await get_tree().physics_frame
     player.cam.look_at(target.global_position+Vector3.UP*1.1)
+    # A narrow door jamb on the sight line. Moving the eye past its edge must
+    # release the viewmodel without changing the player's body or consuming ammo.
+    var jamb := StaticBody3D.new()
+    jamb.collision_layer = 4
+    var collider := CollisionShape3D.new()
+    var box := BoxShape3D.new()
+    box.size = Vector3(.14,.8,.08)
+    collider.shape = box
+    jamb.add_child(collider)
+    runtime.add_child(jamb)
+    jamb.global_transform = player.cam.global_transform.translated(player.eye_forward()*.4)
+    await get_tree().physics_frame
+    player._update_interact_text()
+    check(player.long_gun_clearance>.9,"door jamb compresses long gun")
+    var origin := player.global_position
+    player.rig.position.x = .24
+    player._update_interact_text()
+    check(player.long_gun_clearance==0.0 and player.global_position==origin,"leaning beyond edge clears gun without body motion")
+    player.rig.position.x = 0.0
+    jamb.queue_free()
+    await get_tree().process_frame
+    await get_tree().physics_frame
+    player._update_interact_text()
+    check(player.long_gun_clearance==0.0,"opening the line restores clearance")
     var q := PhysicsRayQueryParameters3D.create(player.eye_position(),player.eye_position()+player.eye_forward()*10,1|4|Hitboxes.LAYER)
     q.collide_with_areas = true
     var hit := runtime.get_world_3d().direct_space_state.intersect_ray(q)

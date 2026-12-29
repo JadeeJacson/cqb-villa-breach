@@ -1,7 +1,7 @@
 extends RefCounted
 ## Ordered action layer after base locomotion/aim; no processing or gameplay RNG.
 const Solver=preload("res://scripts/characters/hold/pose_solver.gd")
-static func weapon_carry(sk:Skeleton3D,support:Transform3D,ready:float,run:float,phase:float,aim_elevation:float,butt_local:Vector3) -> void:
+static func weapon_carry(sk:Skeleton3D,support:Transform3D,ready:float,run:float,phase:float,aim_elevation:float,butt_local:Vector3,commit:bool=true) -> void:
     var chest:=sk.find_bone("spine02")
     var wave:=sin(phase*TAU)
     var twice:=sin(phase*TAU*2.0)
@@ -9,7 +9,7 @@ static func weapon_carry(sk:Skeleton3D,support:Transform3D,ready:float,run:float
     # counter gait; the elbows absorb a small shared grip path below the chest.
     var chest_frame:=sk.get_bone_global_pose(chest)
     var counter:=Basis(Vector3.UP,-wave*.045*run)*Basis(Vector3.BACK,wave*.025*run)
-    Solver.set_global_basis(sk,chest,counter*chest_frame.basis)
+    Solver.set_global_basis(sk,chest,counter*chest_frame.basis,commit)
     var hand:=sk.get_bone_global_pose(sk.find_bone("wrist.R"))
     # Existing prop contract's butt is kept near the shoulder while muzzle dips.
     # Rotate complete grip/prop, then solve both arms: never tilt only the gun.
@@ -26,8 +26,8 @@ static func weapon_carry(sk:Skeleton3D,support:Transform3D,ready:float,run:float
     for side:String in ["R","L"]:
         var shoulder:=Solver.point(sk,"upperarm01."+side)
         var pole:=shoulder+Vector3(-.16,-.40,.02+wave*.025*run) if side=="R" else shoulder+Vector3(.15,-.25,.12-wave*.025*run)
-        Solver.arm(sk,side,goal if side=="R" else goal*support,pole)
-static func orient_head(sk:Skeleton3D,world_direction:Vector3) -> void:
+        Solver.arm(sk,side,goal if side=="R" else goal*support,pole,commit)
+static func orient_head(sk:Skeleton3D,world_direction:Vector3,commit:bool=true) -> void:
     if world_direction.length_squared()<.00001:return
     var desired:Vector3=(sk.global_basis.inverse()*world_direction).normalized()
     var actual:=sk.get_bone_global_pose(sk.find_bone("head")).basis.z.normalized()
@@ -39,9 +39,9 @@ static func orient_head(sk:Skeleton3D,world_direction:Vector3) -> void:
     for i in names.size():
         var bone:=sk.find_bone(names[i])
         var partial:=Basis(Quaternion.IDENTITY.slerp(delta,shares[i]))
-        Solver.set_global_basis(sk,bone,partial*sk.get_bone_global_pose(bone).basis)
+        Solver.set_global_basis(sk,bone,partial*sk.get_bone_global_pose(bone).basis,commit)
 
-static func natural_stand(sk:Skeleton3D,weight:float) -> void:
+static func natural_stand(sk:Skeleton3D,weight:float,commit:bool=true) -> void:
     weight=clampf(weight,0,1)
     if weight<.00001:return
     var head_forward:=sk.global_basis*sk.get_bone_global_pose(sk.find_bone("head")).basis.z
@@ -54,22 +54,22 @@ static func natural_stand(sk:Skeleton3D,weight:float) -> void:
     var parent_basis:=sk.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY
     var p:=sk.get_bone_pose_position(pelvis)
     sk.set_bone_pose_position(pelvis,p+parent_basis.inverse()*Vector3(0,-.012*weight,0))
-    sk.force_update_all_bone_transforms()
+    if commit: sk.force_update_all_bone_transforms()
     # A small hip hinge plus a softer rounded upper back, not a straight or
     # reverse-arched attention stance. Native skeleton +Z is forward.
     for segment:Array in [["spine05","spine01",3.0,12.0],["spine01","neck01",14.0,20.0]]:
         var bone:=sk.find_bone(segment[0])
         var line:=Solver.point(sk,segment[1])-Solver.point(sk,segment[0])
         var correction:=clampf(deg_to_rad(segment[2])-atan2(line.z,line.y),-deg_to_rad(segment[3]),deg_to_rad(segment[3]))*weight
-        Solver.set_global_basis(sk,bone,Basis(Vector3.RIGHT,correction)*sk.get_bone_global_pose(bone).basis)
+        Solver.set_global_basis(sk,bone,Basis(Vector3.RIGHT,correction)*sk.get_bone_global_pose(bone).basis,commit)
     for side:String in ["L","R"]:
         var pole:=Solver.point(sk,"upperleg01."+side)+Vector3(0,-.3,.5)
-        Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,feet[side],pole)
+        Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,feet[side],pole,commit)
     # The correction changes torso balance, not gaze intent. Bound standing has
     # no later gaze pass, so preserve head direction here too.
-    orient_head(sk,head_forward)
+    orient_head(sk,head_forward,commit)
 
-static func aim_head_toward_weapon(sk:Skeleton3D,weight:float) -> void:
+static func aim_head_toward_weapon(sk:Skeleton3D,weight:float,commit:bool=true) -> void:
     weight=clampf(weight,0.0,1.0)
     if weight<.00001:return
     var head:=sk.get_bone_global_pose(sk.find_bone("head"))
@@ -92,5 +92,5 @@ static func aim_head_toward_weapon(sk:Skeleton3D,weight:float) -> void:
     var shares:=[.30,.25,.25,.20]
     for i in names.size():
         var bone:=sk.find_bone(names[i])
-        Solver.set_global_basis(sk,bone,Basis(forward,angle*shares[i])*sk.get_bone_global_pose(bone).basis)
+        Solver.set_global_basis(sk,bone,Basis(forward,angle*shares[i])*sk.get_bone_global_pose(bone).basis,commit)
     # All rotations are around the gaze ray: no aim retarget, no skull scaling.

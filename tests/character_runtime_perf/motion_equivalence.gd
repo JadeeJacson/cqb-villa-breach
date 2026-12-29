@@ -33,6 +33,7 @@ func run()->void:
     var total_frames:=0
     for row in cases:
         var max_position:=0.0;var max_angle:=0.0;var max_grip:=0.0;var finite:=true;var worst_bone:=""
+        var hitboxes_match := true
         var plant_anchors:Dictionary={};var max_plant_drift:=0.0;var plant_samples:=0
         for frame in 45:
             await get_tree().physics_frame
@@ -42,6 +43,16 @@ func run()->void:
                 actor.velocity=row.v+Vector3(0,-.1,0);actor.move_and_slide()
                 Solver.batched_limbs=actor==b;Budget.enabled=actor==b
                 actor._update_rig(1.0/60.0)
+            var boxes_a: Array = a._rig._hit_shapes
+            var boxes_b: Array = b._rig._hit_shapes
+            if boxes_a.is_empty() or boxes_a.size()!=boxes_b.size():
+                hitboxes_match = false
+            else:
+                for i in boxes_a.size():
+                    var x: Transform3D = boxes_a[i].global_transform
+                    var y: Transform3D = boxes_b[i].global_transform
+                    if x.origin.distance_to(y.origin)>.0001 or x.basis.x.distance_to(y.basis.x)>.001 or x.basis.y.distance_to(y.basis.y)>.001:
+                        hitboxes_match = false
             var sk_a:Skeleton3D=a._rig.actor.skeleton;var sk_b:Skeleton3D=b._rig.actor.skeleton
             for i in sk_a.get_bone_count():
                 var x:=sk_a.get_bone_global_pose(i);var y:=sk_b.get_bone_global_pose(i)
@@ -68,6 +79,7 @@ func run()->void:
                         max_plant_drift=maxf(max_plant_drift,Vector2(foot.x-anchor.x,foot.z-anchor.z).length());plant_samples+=1
                     else:plant_anchors.erase(side)
             total_frames+=1
+        expect(hitboxes_match,row.id+" same-tick collision shapes")
         expect(finite,row.id+" finite local poses")
         expect(max_position<.0001 and max_angle<.001,row.id+" optimized IK matches reference")
         expect(a._rig.movement==b._rig.movement,row.id+" resolves same movement")

@@ -244,7 +244,7 @@ func _apply_gaze(delta:float) -> void:
     var blend:=1.0-exp(-delta*12.0)
     _gaze_yaw=lerp_angle(_gaze_yaw,yaw,blend);_gaze_pitch=lerpf(_gaze_pitch,pitch,blend)
     var facing:=upper_basis*Basis(Vector3.UP,_gaze_yaw)*Basis(Vector3.RIGHT,_gaze_pitch-cue.nod_pitch())*Vector3.FORWARD
-    UpperBody.orient_head(actor.skeleton,facing)
+    UpperBody.orient_head(actor.skeleton,facing,not Solver.batched_limbs)
 func build(materials:Dictionary) -> void:
     super.build(materials)
     _toss_rng.seed=hash(str(get_parent().get_path()))
@@ -409,18 +409,18 @@ func update(delta:float,speed:float,pose_full:bool=true) -> void:
             sk.set_bone_pose_rotation(i,sk.get_bone_pose_rotation(i)*Quaternion.IDENTITY.slerp(deltas[n],_aim_mix))
         var chest:=_bone("spine02")
         sk.set_bone_pose_rotation(chest,sk.get_bone_pose_rotation(chest)*Quaternion(Vector3.RIGHT,_pitch_mix-recoil*.055-flinch*.10)*Quaternion(Vector3.BACK,flinch_roll*flinch*.08))
-        sk.force_update_all_bone_transforms()
+        if not Solver.batched_limbs: sk.force_update_all_bone_transforms()
         # Neutral correction is faded out while moving; crouch/lean/restraint
         # keep their authored paths. Apply BEFORE contact/weapon/turn solvers.
-        UpperBody.natural_stand(sk,(1.0-smoothstep(.04,.35,speed))*(1.0-(0.0 if restraint.bound else clampf(crouch,0,1))) if not crouched else 0.0)
+        UpperBody.natural_stand(sk,(1.0-smoothstep(.04,.35,speed))*(1.0-(0.0 if restraint.bound else clampf(crouch,0,1))) if not crouched else 0.0,not Solver.batched_limbs)
         Actor.lower_right_elbow(sk)
         var right:=sk.get_bone_global_pose(_bone("wrist.R"))
-        Solver.arm(sk,"L",right*actor.support_grip,_bone_point("lowerarm01.L"))
+        Solver.arm(sk,"L",right*actor.support_grip,_bone_point("lowerarm01.L"),not Solver.batched_limbs)
         _carry_ready=lerpf(_carry_ready,1.0-_aim_mix,1.0-exp(-delta*10.0))
         var run_target:float=(1.0-_aim_mix)*clampf((speed-1.85)/.70,0.0,1.0) if wanted=="run_forward" else 0.0
         _run_carry=lerpf(_run_carry,run_target,1.0-exp(-delta*10.0))
         var phase:float=actor.animation_player.current_animation_position/maxf(actor.animation_player.current_animation_length,.001)
-        UpperBody.weapon_carry(sk,actor.support_grip,_carry_ready,_run_carry,phase,-_pitch_mix,_butt_in_hand)
+        UpperBody.weapon_carry(sk,actor.support_grip,_carry_ready,_run_carry,phase,-_pitch_mix,_butt_in_hand,not Solver.batched_limbs)
         tactical.apply_current(sk,actor.support_grip)
         Actor.lean_from_waist(sk,-_lean_mix*deg_to_rad(35.0))
         if jump_motion.active():turn.reset()
@@ -429,7 +429,7 @@ func update(delta:float,speed:float,pose_full:bool=true) -> void:
         _contact_feet(body,sk)
         _perf_phase=Perf.phase("feet",_perf_phase)
         _apply_gaze(delta)
-        UpperBody.aim_head_toward_weapon(sk,_aim_mix)
+        UpperBody.aim_head_toward_weapon(sk,_aim_mix,not Solver.batched_limbs)
         cue.apply_arm(sk)
     if special!="":turn.reset()
     if restraint.mode=="standing_bound":
@@ -498,7 +498,7 @@ func _contact_feet(body:CharacterBody3D,sk:Skeleton3D) -> void:
         if absf(correction)>.35:continue
         foot.origin=sk.to_local(world+Vector3.UP*correction)
         var knee:=_bone_point("lowerleg01."+side)+Vector3(0,0,.3)
-        Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,foot,knee)
+        Solver.limb(sk,"upperleg01."+side,"lowerleg01."+side,"foot."+side,foot,knee,not Solver.batched_limbs)
         ground_contacts+=1
 func _sync_ports() -> void:
     var sk:Skeleton3D=actor.skeleton
