@@ -35,6 +35,7 @@ func setup(manager,actor,vm) -> bool:
     weapon=wm.weapons[slot]
     view=View.new();view.name="M870_FPS_Arms";rig.holder.add_child(view)
     view.pipe.gdq=gdq
+    view.pipe.handling=view.pipe.HANDLING[String(weapon.data.id)]
     if not view.setup(weapon._model,weapon._m870,rig.vm_cam):
         push_error(view.failure);return false
     weapon.m870_managed=true
@@ -140,6 +141,7 @@ func tick(dt:float) -> void:
     var snap:Dictionary=sm.snapshot()
     snap["speed"]=Vector2(velocity.x,velocity.z).length()
     snap["vy"]=velocity.y
+    if "long_gun_clearance" in player:snap["clearance"]=player.long_gun_clearance
     if "_yaw" in player and "_pitch" in player and dt>1.0e-5:
         var yaw:=rad_to_deg(float(player._yaw))
         var pitch:=rad_to_deg(float(player._pitch))
@@ -151,6 +153,7 @@ func tick(dt:float) -> void:
         _seen_feel=GameState.fps_feel
         view.pipe.gdq=gdq if _seen_feel>0 else null
         view.pipe.gdq_gain=float([0.0,0.5,1.0][_seen_feel])
+        view.pipe.feel=view.pipe.gdq_gain
     view.sample(dt,snap)
     fx.tick(dt)
     weapon._update_optic(sm.ads)

@@ -3005,6 +3005,8 @@ func take_damage(amount: float, is_head: bool, from_pos: Vector3, attacker: Node
 
     # 中弹动作：往后（并朝射手那一侧）一顿，然后自己回正。举手/上铐的人身体归投降动作管，不再叠
     if not out_of_fight():
+        if _rig!=null and _rig.has_method("cancel_tactical_action"):
+            _rig.call("cancel_tactical_action")
         _flinch = maxf(_flinch, flinch_rad(part, amount))
         _flinch_side = flinch_roll(global_transform.basis.x, from_pos - global_position)
 
@@ -3021,6 +3023,10 @@ func add_suppression(amount: float, from_pos: Vector3) -> void:
     if state == State.DEAD or out_of_fight():
         return
     _suppression = clampf(_suppression + amount, 0.0, 1.0)
+    # Near misses brace the shoulders. Direct hits retain the existing flinch.
+    if amount>0 and _flinch<=0 and _rig!=null and _rig.has_method("react_to_pressure"):
+        var side := flinch_roll(global_basis.x,from_pos-global_position)
+        _rig.call("react_to_pressure",side,_suppression)
     if _suppression >= 0.4 and state in [State.PATROL, State.SUSPICIOUS, State.SEARCH]:
         _last_seen_pos = from_pos
         _last_seen_valid = true

@@ -71,7 +71,10 @@ func _ready() -> void:
     check("上铐" in runtime.hud.text and "F1/F2" not in runtime.hud.text,"solo reminder for surrendered actors")
     check(not runtime.can_extract(runtime.player.position),"evidence plus unarrested surrender cannot finish")
     # Actual Enemy.arrest invokes cuffing transition, not a fabricated state for this check.
-    for enemy in runtime.enemies:enemy.arrest()
+    for enemy in runtime.enemies.slice(0,-1):enemy.arrest()
+    await get_tree().process_frame
+    check(runtime.last_contact_at>=0 and not runtime.mission_over,"last unresolved actor starts timer")
+    runtime.enemies[-1].arrest()
     check(runtime.hostiles_remaining()==0,"real Enemy.arrest controls the full roster")
     check(runtime.can_extract(runtime.player.position),"real cuffing plus evidence unlocks physical exit")
     var emissions := {"count":0}
@@ -79,6 +82,7 @@ func _ready() -> void:
     for i in 3:await get_tree().process_frame
     check(runtime.mission_over and runtime.mission_won,"action completes only after actual arrests and exit")
     check(ui.result_panel.visible and runtime.result.arrests==count,"debrief displays real arrest count")
+    check(runtime.result.get("last_contact_s",-1)>0,"final contact duration survives debrief")
     check(runtime.result.get("return_s",-1.0)>=0 and runtime.result.area_clear_s>=runtime.result.evidence_complete_s,"split timings recorded")
     runtime.finish(true)
     check(emissions.count==1,"finish event and record are committed at most once")

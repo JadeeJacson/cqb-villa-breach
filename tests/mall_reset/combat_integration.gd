@@ -28,11 +28,19 @@ func _ready() -> void:
     var hit := runtime.get_world_3d().direct_space_state.intersect_ray(q)
     print("COMBAT_RAY origin=",player.eye_position()," dir=",player.eye_forward()," target=",target.position," hit=",hit)
     var hp := target.hp
+    target.add_suppression(.25,player.global_position)
+    check(target._rig.tactical.mode=="pressure" and target.hp==hp,"near miss braces without damage")
     var weapon: Weapon = player.weapon_mgr.weapons[player.weapon_mgr.current_index]
     var ammo := weapon.ammo_in_mag
     check(weapon.try_fire(0.0),"production Weapon.try_fire accepts a live round")
     check(weapon.ammo_in_mag==ammo-1,"production weapon consumes exactly one round")
     check(target.hp<hp,"real raycast/Hitboxes/Enemy damage pipeline hits 3F defender")
+    check(not target._rig.tactical.active(),"direct hit hands off to flinch")
+    var other: Enemy = runtime.enemies[0]
+    other.add_suppression(.25,player.global_position)
+    other._surrender()
+    other.add_suppression(.4,player.global_position)
+    check(not other._rig.tactical.active(),"surrender protects the hands from pressure")
     runtime.collected = 2
     check(not runtime.can_extract(runtime.anchor("mall.a.exit")),"evidence cannot bypass six active hostiles")
     target.hp = 0

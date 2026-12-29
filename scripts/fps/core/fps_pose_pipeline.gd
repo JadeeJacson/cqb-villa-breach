@@ -78,6 +78,19 @@ var gdq_gain := 1.0          # 手感增强层强度 0..1（设置项“减弱�
 ## 调试/测试用：各层最后一次的贡献
 var parts := {}
 
+# Only the viewmodel is affected. Barricade clearance never moves the camera or ray origin.
+# x = push, y = climb, z = return frequency. Unlisted slots keep the original spring.
+const HANDLING := {
+    "ak":Vector3(1.15,1.22,33.0),
+    "ar15":Vector3(.94,.94,39.0),
+    "ar_longrail":Vector3(.94,.94,39.0),
+    "m870":Vector3(1.58,1.48,29.0),
+    "m870_realism":Vector3(1.58,1.48,29.0),
+}
+var handling := Vector3.ZERO
+var feel := 0.0
+var _near := 0.0
+var _near_target := 0.0
 var _acc := 0.0
 var _phase := 0.0
 var _kp := Vector3.ZERO     # 弹簧层位置 / 速度
@@ -103,6 +116,8 @@ var _tgt := {}
 
 ## 回到“枪在下方、马上要抬起”的初始状态（首次拔枪/切回这把枪时用）。
 func reset(low: bool = true) -> void:
+    _near = 0.0
+    _near_target = 0.0
     _kp = Vector3.ZERO
     _kpv = Vector3.ZERO
     _kr = Vector3.ZERO
@@ -127,8 +142,9 @@ func reset(low: bool = true) -> void:
 ## 开火冲量。jitter 来自状态机（种子化）。
 func on_shot(jitter: Vector2, ads: float) -> void:
     var s := lerpf(1.0, RECOIL_ADS_SCALE, clampf(ads, 0.0, 1.0))
-    _kpv.z += RECOIL_BACK_V * s
-    _krv.x += RECOIL_PITCH_V * s
+    var gain := feel if handling.z>0.0 else 0.0
+    _kpv.z += RECOIL_BACK_V * s * lerpf(1.0,handling.x,gain)
+    _krv.x += RECOIL_PITCH_V * s * lerpf(1.0,handling.y,gain)
     _krv.y += jitter.x * RECOIL_YAW_V * s
     _krv.z += jitter.y * RECOIL_ROLL_V * s
 
@@ -156,6 +172,9 @@ func step(dt: float, snap: Dictionary, motion: Dictionary, events: Array = []) -
                 on_jump()
     _acc = minf(_acc + maxf(dt, 0.0), MAX_CATCHUP)
     var a := int(snap.get("action", 0))
+    _near_target = 0.0
+    if handling.z>0.0 and a in [A_NONE,A_FIRE]:
+        _near_target = clampf(float(snap.get("clearance",0.0)),0.0,1.0)
     if _detect_change(snap):
         _low_start = _low_w
         var first := _action_target(a, float(snap.get("action_p", 0.0)))
@@ -191,8 +210,10 @@ func _detect_change(snap: Dictionary) -> bool:
 
 func _tick(action: int, speed: float) -> void:
     # 后坐弹簧
-    var kk := RECOIL_OMEGA * RECOIL_OMEGA
-    var kc := 2.0 * RECOIL_ZETA * RECOIL_OMEGA
+    _near = move_toward(_near,_near_target,TICK*8.0)
+    var omega := lerpf(RECOIL_OMEGA,handling.z,feel) if handling.z>0.0 else RECOIL_OMEGA
+    var kk := omega * omega
+    var kc := 2.0 * RECOIL_ZETA * omega
     _kpv += (-_kp * kk - _kpv * kc) * TICK
     _kp += _kpv * TICK
     _krv += (-_kr * kk - _krv * kc) * TICK
@@ -242,6 +263,10 @@ func _compose(snap: Dictionary) -> void:
     kpos += Vector3(-hd.x * HIT_KICK_POS.x, -HIT_KICK_POS.y, HIT_KICK_POS.z) * hf * calm
     var krot: Vector3 = _kr + _lr * calm + (AIR["rot"] as Vector3) * air * calm + (CROUCH["rot"] as Vector3) * crouch
     krot += Vector3(-HIT_KICK_ROT.x, 0.0, -hd.x * HIT_KICK_ROT.z) * hf * calm
+    var tuck := smoothstep(0.0,1.0,_near)*feel*(1.0-ads)*(1.0-sw)
+    if tuck>0.0:
+        kpos += Vector3(.018,-.022,.055)*tuck
+        krot += Vector3(-11.0,9.0,5.0)*tuck
     parts = {"sprint_pos": spos, "action_pos": apos, "spring_pos": kpos, "env": _env, "low": _low_w}
     xf = _pose_xf(spos, srot) * _pose_xf(apos, arot) * _pose_xf(kpos, krot)
 

@@ -53,6 +53,7 @@ var daily_key := ""
 var elapsed := 0.0
 var evidence_complete_at := -1.0
 var area_clear_at := -1.0
+var last_contact_at := -1.0
 var exit_point := Vector3.ZERO
 var _hud_signature: Array = []
 var _ammo_text := ""
@@ -412,6 +413,7 @@ func _process(delta: float) -> void:
         if not is_instance_valid(enemy) or enemy.is_dead or enemy.state==Enemy.State.ARRESTED: continue
         remaining += 1
         if enemy.state==Enemy.State.SURRENDER: surrendering += 1
+    if remaining==1 and last_contact_at<0: last_contact_at = elapsed
     if remaining==0 and area_clear_at<0: area_clear_at = elapsed
     if collected==2 and remaining==0 and can_extract(player.global_position):
         finish(true)
@@ -468,6 +470,8 @@ func finish(won: bool) -> void:
     result = {"version":Records.VERSION,"won":won,"elapsed":elapsed,"evidence":collected,"arrests":arrests,"kills":kills,"shots":shots,"hits":hits,"seed":encounter_seed,"difficulty":GameState.difficulty,"difficulty_name":GameState.diff_name(),"variant":GameState.level_variant,"buddy":with_buddy,"daily":daily_key}
     result["evidence_complete_s"] = evidence_complete_at
     result["area_clear_s"] = area_clear_at
+    if last_contact_at>=0 and area_clear_at>=last_contact_at:
+        result["last_contact_s"] = area_clear_at-last_contact_at
     if won and area_clear_at>=0 and evidence_complete_at>=0:
         result["return_s"] = maxf(0.0,elapsed-maxf(area_clear_at,evidence_complete_at))
     if telemetry != null:

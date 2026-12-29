@@ -85,6 +85,7 @@ var _restraint_entry:Array[Transform3D]=[]
 var _restraint_feet:Dictionary={}
 var _restraint_hands:Dictionary={}
 func _capture_restraint() -> void:
+    tactical.cancel()
     _restraint_entry=Solver.snapshot(actor.skeleton)
     for side:String in ["L","R"]:
         _restraint_feet[side]=actor.skeleton.get_bone_global_pose(_bone("foot."+side))

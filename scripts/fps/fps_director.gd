@@ -392,6 +392,7 @@ func _vm_layers(root: Node) -> int:
 func _build_profile() -> void:
     var d = weapon.data
     pipe.presentation_poses = {}
+    pipe.handling = pipe.HANDLING.get(String(d.id) if "id" in d else "",Vector3.ZERO)
     if _snapshot_reload():
         _profile = _snapshot_profile()
         view.profile = _profile
@@ -431,6 +432,7 @@ func set_gdq(on: bool) -> void:
     _gdq.reset()
     if pipe != null:
         pipe.gdq = _gdq if on else null
+        pipe.feel = pipe.gdq_gain if on else 0.0
     if view != null and not on and "trigger_pull" in view:
         view.trigger_pull = 0.0
     _gdq_pending = true
@@ -458,6 +460,7 @@ func apply_levels(fl: int, hl: int, env_off: bool = false) -> void:
         _seen_feel = fl
         pipe.gdq_gain = float(LEVEL_GAIN[fl])
         var want := fl > 0 and not env_off
+        pipe.feel = pipe.gdq_gain if want else 0.0
         if want != gdq_on or _gdq == null:
             set_gdq(want)
     if hl != _seen_hurt:
@@ -678,6 +681,7 @@ func tick(delta: float) -> void:
     _tick_fx(delta)
     if _gdq_pending:
         _apply_gdq_profile()
+    if "long_gun_clearance" in player: snap["clearance"] = player.long_gun_clearance
     view.transform = pipe.step(delta, snap, _motion(delta, inp), evs)
     if gdq_on and _gdq != null and "trigger_pull" in view:
         view.trigger_pull = float(_gdq.trigger)
