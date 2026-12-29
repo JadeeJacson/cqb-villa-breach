@@ -25,7 +25,7 @@ Windows 也可使用原有 `start-game.bat`；引擎路径不符合脚本约定�
 
 商场从 1F 入场，按 M 查看楼层，3F 管理室和 B1 仓储可任选先后。投降者须上铐，区域安全且证物齐全后返回南门外绿圈。新增近墙收枪、分枪型后坐反馈和队友让路动作。效果实验室保留独立入口。
 
-[交接与后续阶段计划](docs/qa/cqb-next-handoff-20261229.md) · [改动、复测命令与性能对照](docs/qa/cqb-four-stages-20261229.md) · Windows 画面、手感与 GPU 仍待实机验收。
+[A–D 接手复测与 Windows 内部试玩包记录](docs/qa/cqb-ad-validation-20261229.md) · [交接与后续阶段计划](docs/qa/cqb-next-handoff-20261229.md) · [改动、复测命令与性能对照](docs/qa/cqb-four-stages-20261229.md) · Windows 画面、手感与 GPU 仍待实机验收。
 
 ## 现在去哪看
 
