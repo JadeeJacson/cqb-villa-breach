@@ -9,6 +9,7 @@ const VisualProfile := preload("res://scripts/world/mall_reset/mall_visual_profi
 const FixtureLighting := preload("res://scripts/world/mall_reset/mall_fixture_lighting.gd")
 const Foliage := preload("res://scripts/world/mall_reset/mall_planter_foliage.gd")
 const CommercialWalls := preload("res://scripts/world/mall_reset/mall_commercial_walls.gd")
+const CharacterPerf = preload("res://scripts/characters/locomotion/character_perf.gd")
 const Perf = preload("res://scripts/ui/perf_probe.gd")
 const Ui := preload("res://scripts/ui/ui_kit.gd")
 const NavigationGate = preload("res://scripts/world/level_sample_builder.gd")
@@ -310,11 +311,13 @@ func start_action(configured: bool = false) -> void:
 func _spawn_actors() -> void:
     seed(encounter_seed)
     stats.encounter_seed = encounter_seed
+    var spawn_tick := CharacterPerf.start()
     player = Player.new()
     player.name = "Player"
     player.position = anchor("mall.a.player")+Vector3.UP*.08
     add_child(player)
     player.cam.current = true
+    CharacterPerf.phase("spawn_player",spawn_tick)
     if with_buddy:
         buddy = Buddy.new()
         buddy.name = "Buddy"
@@ -361,15 +364,18 @@ func _spawn_actors() -> void:
         for n in count:
             var i: int = order[n]
             var at: Vector3 = spots[i]
+            spawn_tick = CharacterPerf.start()
             if not route_report(anchor("mall.a.entry"),at).ok:
                 _fail("Unreachable encounter slot "+str(i))
                 return
+            spawn_tick = CharacterPerf.phase("spawn_route",spawn_tick)
             var enemy := Enemy.new()
             enemy.position = at+Vector3.UP*.08
             enemy.behavior = "hold"
             enemy.rotation.y = PI*.5
             add_child(enemy)
             enemies.append(enemy)
+            CharacterPerf.phase("spawn_enemy",spawn_tick)
             if rt.active():
                 defense_assignment.append({"enemy": "enemy#"+str(n+1),
                     "station": dstations[i], "weight": dweights[i], "floor": dfloors[i]})

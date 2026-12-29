@@ -35,10 +35,14 @@ func run() -> void:
         viewport_rid = get_viewport().get_viewport_rid()
         RenderingServer.viewport_set_measure_render_time(viewport_rid,true)
     await window("empty")
+    Meter.reset()
+    Meter.enabled = true
     var start := Time.get_ticks_usec()
     runtime.start_action(true)
     runtime.persist_records = false
     print("MALL_SPAWN_US ",Time.get_ticks_usec()-start)
+    Meter.enabled = false
+    print("MALL_SPAWN_PARTS ",JSON.stringify(Meter.snapshot()))
     if runtime.enemies.size()!=12 or runtime.player==null:
         push_error("expected standard roster")
         AudioManager.request_quit(1)
@@ -50,9 +54,13 @@ func run() -> void:
     for enemy in runtime.enemies:
         enemy.add_suppression(.55,runtime.player.global_position)
     await window("alert")
+    Meter.reset()
+    Meter.enabled = true
     start = Time.get_ticks_usec()
     for i in 8: runtime.enemies[i]._die(false)
     print("MALL_HANDOFF_US ",Time.get_ticks_usec()-start)
+    Meter.enabled = false
+    print("MALL_HANDOFF_PARTS ",JSON.stringify(Meter.snapshot()))
     await window("eight_down")
     if rendered: RenderingServer.viewport_set_measure_render_time(viewport_rid,false)
     print("MALL_PHASES_DONE")

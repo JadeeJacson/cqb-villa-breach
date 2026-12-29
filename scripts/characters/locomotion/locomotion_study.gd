@@ -34,12 +34,14 @@ func _ready() -> void:
     if not hold_initialized:return
     var library:=_shared_movement
     if library==null:
+        var tick:=Perf.start()
         library=AnimationLibrary.new()
         var scratch:=PoseSolver.clone_skeleton(skeleton);add_child(scratch)
         for name:String in MOTIONS:
             library.add_animation(name,author_motion(name,scratch))
         scratch.free()
         _shared_movement=library
+        Perf.phase("spawn_author_motion",tick)
     animation_player.add_animation_library("move",library)
     movement_ready=true
     set_movement("idle",0.0)

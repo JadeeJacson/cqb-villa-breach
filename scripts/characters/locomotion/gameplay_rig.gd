@@ -135,7 +135,9 @@ func _release_death_weapon(_visual:Node3D,_world:Node3D,inherited_velocity:Vecto
     # Death can arrive on the spawn frame, before update() caches WeaponMount.
     if not is_instance_valid(_gun):_gun=joint("Hand_R").get_node_or_null("WeaponMount")
     if _gun==null or not is_instance_valid(_gun) or not _gun.visible or actor==null or actor.weapon_meshes.is_empty():return null
+    var prop_tick:=Perf.start()
     var result:=drop_visual_weapon(_gun)
+    Perf.phase("death_prop",prop_tick)
     if is_instance_valid(result):result.linear_velocity+=inherited_velocity
     return result
 func _ensure_death_presenter() -> String:
@@ -168,10 +170,13 @@ func present_death(hit_position:Vector3,hit_direction:Vector3,part:String,is_hea
     if is_instance_valid(death_presenter) and death_presenter.started:return true
     if not hit_position.is_finite() or not hit_direction.is_finite():return false
     var direction:=hit_direction.normalized() if hit_direction.length_squared()>.000001 else -global_basis.z
+    var tick:=Perf.start()
     var handoff:=make_death_handoff(hit_position,direction,DEATH_IMPULSE_NS,part,is_head,seed)
     var body:=get_parent() as CharacterBody3D
     var root_velocity:Vector3=body.velocity if body!=null else Vector3.ZERO
+    tick=Perf.phase("death_capture",tick)
     var failure:=_ensure_death_presenter()
+    tick=Perf.phase("death_setup",tick)
     if not failure.is_empty():
         var scale_detail:=str(actor.skeleton.global_basis.get_scale()) if is_instance_valid(actor) and is_instance_valid(actor.skeleton) else "unavailable"
         push_warning("Production ragdoll setup rejected: "+failure+" scale="+scale_detail)
@@ -186,6 +191,7 @@ func present_death(hit_position:Vector3,hit_direction:Vector3,part:String,is_hea
     else:
         context.death_effect={"kind":"gun"}
     failure=death_presenter.present(context)
+    tick=Perf.phase("death_present",tick)
     if not failure.is_empty():push_warning("Production ragdoll presentation rejected: "+failure);return false
     # The observer belongs to the registry-owned kit, not the surviving gameplay
     # root. Audio failure must never stack a legacy death over live physics.
@@ -199,6 +205,7 @@ func present_death(hit_position:Vector3,hit_direction:Vector3,part:String,is_hea
     death_registry_id=death_registry.adopt(actor,death_presenter,death_aftermath)
     tactical.cancel();cue.kind="none";cue.has_hand=false;turn.reset();jump_motion.cancel()
     if death_registry_id<0:push_warning("Production corpse was presented but registry adoption failed")
+    Perf.phase("death_adopt",tick)
     return true # Physics already started: never stack a legacy fallback now.
 func _apply_restraint(delta:float) -> void:
     restraint.advance(delta)
@@ -246,6 +253,7 @@ func _apply_gaze(delta:float) -> void:
     var facing:=upper_basis*Basis(Vector3.UP,_gaze_yaw)*Basis(Vector3.RIGHT,_gaze_pitch-cue.nod_pitch())*Vector3.FORWARD
     UpperBody.orient_head(actor.skeleton,facing,not Solver.batched_limbs)
 func build(materials:Dictionary) -> void:
+    var tick:=Perf.start()
     super.build(materials)
     _toss_rng.seed=hash(str(get_parent().get_path()))
     joint("Root").visible=false
@@ -255,7 +263,9 @@ func build(materials:Dictionary) -> void:
     for port:String in joints:
         for child:Node in (joints[port] as Node3D).get_children():
             if child is MeshInstance3D:_legacy_meshes.append(child);child.visible=false
+    tick=Perf.phase("spawn_ports",tick)
     actor=Actor.new();actor.name="SkinnedCharacter";add_child(actor)
+    tick=Perf.phase("spawn_actor",tick)
     actor.tree_exiting.connect(_on_death_visual_removed,CONNECT_ONE_SHOT)
     if not actor.movement_ready:
         push_error("Gameplay character could not load: "+actor.load_failure);return
@@ -272,6 +282,7 @@ func build(materials:Dictionary) -> void:
     cue.build(actor.skeleton,actor.pose_cache)
     _tint(materials)
     _sync_ports()
+    Perf.phase("spawn_bind",tick)
 func _bone(name:String) -> int:
     return int(_bone_indices.get(name,-1))
 func _bone_point(name:String) -> Vector3:
