@@ -34,6 +34,8 @@ func run()->void:
             buddy._tick_cmd(1.0/60.0);door._physics_process(1.0/60.0);buddy._update_rig(1.0/60.0)
         expect(buddy.command_phase=="completed" and buddy.order==Buddy.Order.FOLLOW,kind+" completed through real command executor")
         expect(door.is_open if kind=="breach" else door.is_cracked() or door.is_open,kind+" actual door changed")
+        if kind=="breach":
+            expect(buddy._rig.tactical.mode=="threshold","opening the door starts the threshold motion")
         if kind!="breach":
             var thrown:=0
             for child in get_children():

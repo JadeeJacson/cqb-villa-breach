@@ -65,16 +65,19 @@ func _ready() -> void:
     other._surrender()
     other.add_suppression(.4,player.global_position)
     check(not other._rig.tactical.active(),"surrender protects the hands from pressure")
+    other.arrest()
+    other.add_suppression(.5,player.global_position)
+    check(other.state==Enemy.State.ARRESTED and not other._rig.tactical.active(),"restraint keeps ownership after another near miss")
     runtime.collected = 2
-    check(not runtime.can_extract(runtime.anchor("mall.a.exit")),"evidence cannot bypass six active hostiles")
+    check(not runtime.can_extract(runtime.anchor("mall.a.exit")),"evidence cannot bypass remaining hostiles")
     target.hp = 0
     target.is_dead = true
     target.state = Enemy.State.DEAD
-    check(runtime.hostiles_remaining()==5,"dead defender excluded from remaining count")
+    check(runtime.hostiles_remaining()==4,"dead defender excluded from remaining count")
     target.is_dead = false
     target.state = Enemy.State.SURRENDER
-    check(runtime.hostiles_remaining()==6,"unrestrained surrender cannot bypass collection and arrest")
+    check(runtime.hostiles_remaining()==5,"unrestrained surrender cannot bypass collection and arrest")
     target.state = Enemy.State.ARRESTED
-    check(runtime.hostiles_remaining()==5,"only actual arrested state is counted as controlled")
+    check(runtime.hostiles_remaining()==4,"only actual arrested state is counted as controlled")
     print("MALL_COMBAT passed=%d failed=%d" % [passed,failed])
     AudioManager.request_quit(0 if failed==0 else 1)
