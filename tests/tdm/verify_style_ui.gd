@@ -44,8 +44,10 @@ func _settle() -> void:
 
 func run() -> void:
     print("[STYLE-UI] user_dir=" + OS.get_user_data_dir())
-    if not OS.get_user_data_dir().replace("\\", "/").contains("/_scratch/"):
-        check(false, "APPDATA must be isolated in the workspace scratch directory")
+    var user_dir := OS.get_user_data_dir().replace("\\", "/")
+    var project_dir := ProjectSettings.globalize_path("res://").replace("\\", "/").trim_suffix("/")
+    if user_dir.begins_with(project_dir + "/") or not user_dir.contains("tdm_style_ui"):
+        check(false, "user data must be isolated from the project and named for this suite")
         _complete()
         return
     var main_config := [GameState.mission, GameState.op, GameState.difficulty, GameState.with_buddy]
