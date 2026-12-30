@@ -129,6 +129,9 @@ SPECS = {
     "program_guide": ("horror/program_guide.tscn", 30, 13, r"\[PROGRAM-GUIDE\] checks=(\d+) failed=(\d+)"),
     "launch_state": ("verify_launch_state.tscn", 45, 100, r"\[LAUNCH-STATE\] checks=(\d+) failed=(\d+)"),
     "mission_launch": ("verify_mission_launch.gd", 30, 57, r"\[MISSION-LAUNCH\] checks=(\d+) failed=(\d+)"),
+    "mall_loading_exit": ("mall_reset/loading_exit.tscn", 100, 1, r"(?m)^MALL_LOADING_EXIT checks=(\d+) failed=(\d+)$"),
+    "mall_production_entry": ("mall_reset/production_entry.tscn", 120, 11, r"(?m)^MALL_PRODUCTION_ENTRY passed=(\d+) failed=(\d+)$"),
+    "mall_scene_transition": ("mall_reset/scene_transition.tscn", 120, 5, r"(?m)^MALL_SCENE_TRANSITION passed=(\d+) failed=(\d+)$"),
     "tdm": ("tdm/verify_tdm.tscn", 180, 100, r"\[TDM\] checks=(\d+) failed=(\d+)"),
     "tdm_live": ("tdm/live_tdm.tscn", 360, 20, r"\[TDM-LIVE\] checks=(\d+) failed=(\d+)"),
     "tdm_maps": ("tdm/verify_maps.tscn", 300, 80, r"\[TDM-MAPS\] checks=(\d+) failed=(\d+)"),
@@ -470,9 +473,12 @@ def main() -> int:
         target, budget, _, _ = SPECS[name]
         switches = ["--script"] if target.endswith(".gd") else []
         suite_args = [*switches, f"res://tests/{target}"]
-        if name in {"loading_gate", "interface_motion", "backdrop_rest", "steady_fixtures"}:
-            # 用模拟帧时间复现渐入/最短显示/淡出，不能把无界 headless 帧率当 60 Hz。
+        if name in {"loading_gate", "interface_motion", "backdrop_rest", "steady_fixtures",
+                    "mall_loading_exit", "mall_production_entry", "mall_scene_transition"}:
+            # 用模拟帧时间复现界面时序与场景切换，不能把无界 headless 帧率当 60 Hz。
             suite_args = ["--fixed-fps", "60", *suite_args]
+        if name == "mall_production_entry":
+            suite_args += ["--", "--mall"]
         expected_maps = None
         if name == "map_audit":
             expected_maps = list(dict.fromkeys(args.audit_maps))
