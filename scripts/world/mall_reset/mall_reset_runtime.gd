@@ -48,6 +48,7 @@ var world: Node3D
 # Keep imported resources alive for this one roster only. Never share nodes or poses.
 const ArmTiles = preload("res://scripts/fps/arms/fps_arm_materials.gd")
 var _tiles_worker: Thread
+var _navigation_worker: Thread
 var prepare_roster := false
 var _prepared: Array[Resource] = []
 var _start_ms := 0
@@ -218,18 +219,25 @@ func _build() -> void:
     NavigationServer3D.map_set_cell_size(map,mesh.cell_size)
     NavigationServer3D.map_set_cell_height(map,mesh.cell_height)
     await get_tree().physics_frame
-    # Parse on main thread, bake off-thread, then wait for queryable server ownership.
+    # Parse on the main thread. Own the bake worker so scene teardown can join
+    # it before the navigation server shuts down. Publish the mesh after joining.
     var source := NavigationMeshSourceGeometryData3D.new()
     NavigationServer3D.parse_source_geometry_data(mesh,source,nav)
-    var result := {"done":false}
-    NavigationServer3D.bake_from_source_geometry_data_async(mesh,source,func():result.done=true)
+    _navigation_worker = Thread.new()
+    var bake_error := _navigation_worker.start(NavigationServer3D.bake_from_source_geometry_data.bind(mesh,source))
+    if bake_error != OK:
+        _navigation_worker = null
+        _fail("Could not start NavMesh bake: " + error_string(bake_error))
+        return
     var deadline := Time.get_ticks_msec()+60000
     if prepare:
-        await _prepare_resources(result)
-    while not result.done and Time.get_ticks_msec()<deadline: await get_tree().process_frame
-    if not result.done:
+        await _prepare_resources()
+    while _navigation_worker.is_alive() and Time.get_ticks_msec()<deadline:
+        await get_tree().process_frame
+    if _navigation_worker.is_alive():
         _fail("NavMesh bake timeout; no actors spawned")
         return
+    _join_navigation_worker()
     nav.navigation_mesh = mesh
     var ready_deadline := Time.get_ticks_msec()+8000
     var frame := 0
@@ -268,7 +276,7 @@ func _build() -> void:
     print("MALL_RESET_READY ",JSON.stringify(stats))
     built.emit()
 
-func _prepare_resources(bake: Dictionary) -> void:
+func _prepare_resources() -> void:
     # Use time already spent waiting for navigation. Load at most one resource per
     # frame and stop as soon as baking completes. Normal spawn retains all checks.
     var paths := PackedStringArray(["res://assets/fps/ak/hands_v4/arms_ads.gltf"])
@@ -285,7 +293,7 @@ func _prepare_resources(bake: Dictionary) -> void:
     var peak := 0
     var total := 0
     for path in paths:
-        if bake.done:break
+        if not _navigation_worker.is_alive():break
         var tick := Time.get_ticks_usec()
         var resource := ResourceLoader.load(path)
         if resource!=null:_prepared.append(resource)
@@ -641,7 +649,13 @@ func _architecture_details(dressing: RefCounted, glass: StandardMaterial3D) -> v
         var z := lerpf(bounds[2],bounds[3],float(i)/2)
         dressing.box(world,Vector3(width,.15,.09),Vector3(cx,roof_y-.03,z),"metal_dark",false)
 
+func _join_navigation_worker() -> void:
+    if _navigation_worker != null:
+        _navigation_worker.wait_to_finish()
+        _navigation_worker = null
+
 func _exit_tree() -> void:
+    _join_navigation_worker()
     if _tiles_worker!=null:
         _tiles_worker.wait_to_finish()
         _tiles_worker = null
