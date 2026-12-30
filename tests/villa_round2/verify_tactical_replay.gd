@@ -5,22 +5,32 @@ func _run() -> void:
     Engine.set_meta("cqb_live_replay_enabled",false)
     GameState.mission=0; GameState.op=0; GameState.difficulty=0
     GameState.auto_start=false; GameState.with_buddy=true; GameState.pending_seed=20261019
-    get_tree().change_scene_to_file("res://scenes/main.tscn")
+    check(get_tree().change_scene_to_file("res://scenes/main.tscn") == OK,"open the shared front menu")
+    var front := await ready_scene(true)
+    check(front != null,"shared front menu ready before deployment")
+    if front == null: await _finish(); return
+    front.menu.start_requested.emit(false)
     var off := await ready_scene()
     check(off != null,"opt-out mission ready")
     if off == null: await _finish(); return
-    check(off.live_replay == null,"manual OFF allocates no recorder, track, or disk session")
-    var toggle: CheckButton = off.menu._root.find_child("战局回放开关",true,false)
-    check(not toggle.button_pressed,"manual toggle reflects OFF")
-    toggle.set_pressed(true)
-    check(Engine.get_meta("cqb_live_replay_enabled",false),"actual menu toggle opts in")
-    GameState.auto_start=true
-    get_tree().change_scene_to_file("res://scenes/main.tscn")
+    check(off.player is Player and off.live_replay == null,"manual OFF mission deploys without a recorder, track, or disk session")
+    off.pause_menu.menu_requested.emit()
+    front = await ready_scene(true)
+    check(front != null,"return to the shared front menu after opt-out deployment")
+    if front == null: await _finish(); return
+    var toggle: Button = front.menu._replay_btn
+    var can_toggle := toggle != null and not toggle.disabled and toggle.is_visible_in_tree()
+    check(can_toggle and toggle.text.ends_with("关"),"manual toggle is available and reflects OFF")
+    if not can_toggle: await _finish(); return
+    toggle.pressed.emit()
+    check(Engine.get_meta("cqb_live_replay_enabled",false) and toggle.text.ends_with("开"),"actual menu toggle opts in")
+    front.menu.start_requested.emit(false)
     var scene := await ready_scene()
     check(scene != null,"opt-in actual mission ready")
     if scene == null: await _finish(); return
     var replay: Node = scene.live_replay
     check(replay != null and replay.get_script().resource_path.ends_with("tactical_replay.gd"),"default is compact tactical recorder")
+    if replay == null: await _finish(); return
     for i in 120: await get_tree().physics_frame
     check(replay.recording and replay.last_error.is_empty(),"tactical sampling runs: "+replay.last_error)
     check(replay.capture_samples.is_empty(),"production recording retains no diagnostic sample history by default")
