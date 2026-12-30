@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mall_reset/mall_reset_runtime.gd" id="1"]
+[ext_resource type="Script" path="res://tests/mall_reset/loading_exit.gd" id="2"]
+
+[node name="MallReset" type="Node3D"]
+script = ExtResource("1")
+
+[node name="LoadingExitController" type="Node" parent="."]
+script = ExtResource("2")
